@@ -163,7 +163,7 @@ export const dialogBodyVariants = cva('grid min-h-0 overflow-y-auto', {
  * Sectioned centre: 36px from the body content (body 16 + footer 20; owner 2026-10-28); a hairline only with dividers.
  * Edge: the former Sheet band with a transparent hairline that shows with dividers.
  */
-export const dialogFooterVariants = cva('flex items-center justify-end gap-8 [&>[data-slot=button]]:h-control-sm', {
+export const dialogFooterVariants = cva('flex items-center justify-end gap-8 [&>[data-slot=button]]:h-control-md', {
   variants: {
     placement: { center: '', right: 'shrink-0 border-t', bottom: 'shrink-0 border-t' },
     frame: { compact: 'mt-4 flex-wrap', sectioned: '' },

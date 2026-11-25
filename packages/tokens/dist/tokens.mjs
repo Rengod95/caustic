@@ -6925,20 +6925,20 @@ export default {
   },
   "size": {
     "control": {
-      "2xs": 20,
-      "xs": 24,
-      "sm": 28,
-      "md": 32,
-      "lg": 40,
-      "xl": 48
-    },
-    "control-compact": {
-      "2xs": 18,
-      "xs": 22,
+      "xs": 20,
       "sm": 24,
       "md": 28,
-      "lg": 36,
-      "xl": 44
+      "lg": 32,
+      "xl": 40,
+      "2xl": 48
+    },
+    "control-compact": {
+      "xs": 18,
+      "sm": 22,
+      "md": 24,
+      "lg": 28,
+      "xl": 36,
+      "2xl": 44
     },
     "field": {
       "xs": 32,

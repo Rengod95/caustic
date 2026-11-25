@@ -19,10 +19,10 @@ export const canvasHintVariants = cva('animate-enter enter-scale relative flex i
     },
     shadow: { none: 'shadow-none [--cs-shadow:none]', '1': 'glass-shadow-1 shadow-1', '2': 'glass-shadow-2 shadow-2', '3': 'glass-shadow-3 shadow-3', '4': 'glass-shadow-4 shadow-4', '5': 'glass-shadow-5 shadow-5' },
     size: {
-      xs: 'h-control-xs gap-10 px-8 text-caption',
-      sm: 'h-control-sm gap-12 px-10 text-small',
-      md: 'h-control-md gap-16 px-12 text-small',
-      lg: 'h-control-lg gap-20 px-14 text-body',
+      xs: 'h-control-sm gap-10 px-8 text-caption',
+      sm: 'h-control-md gap-12 px-10 text-small',
+      md: 'h-control-lg gap-16 px-12 text-small',
+      lg: 'h-control-xl gap-20 px-14 text-body',
     },
   },
   compoundVariants: [

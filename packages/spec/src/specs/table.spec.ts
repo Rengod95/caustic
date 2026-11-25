@@ -92,7 +92,7 @@ export default defineSpec({
     { slot: 'heading', when: { size: 'lg' }, expect: { height: 40, padX: 16 } },
     { slot: 'root', when: { radius: 'lg' }, expect: { radius: 'md' } },
     { slot: 'root', when: { shadow: '2' }, expect: { shadow: '2' } },
-    { slot: 'page', expect: { height: 'control-md', radius: 'sm', padX: 8, fg: 'text.secondary', text: 'body', gap: 4 }, note: 'The current page (aria-current) is styled under state selected. Min width 32 (control-md); tabular numerals; hover neutral.hover with text.primary.' },
+    { slot: 'page', expect: { height: 'control-lg', radius: 'sm', padX: 8, fg: 'text.secondary', text: 'body', gap: 4 }, note: 'The current page (aria-current) is styled under state selected. Min width 32 (control-lg); tabular numerals; hover neutral.hover with text.primary.' },
     { slot: 'page', when: { state: 'selected' }, expect: { bg: 'control.raised', fg: 'text.primary', edge: 'control.edge', weight: 600 }, note: 'Segment thumb (PROPOSAL §4 B2, owner 2026-10-25): control.raised fill and a 1px inset control.edge; control.raised-hover under the pointer; focus draws the ring next to the edge. One depth cue (d8f79e8): no elevation, no frost.' },
   ],
   behavior: {

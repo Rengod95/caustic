@@ -35,8 +35,8 @@ export const paginationButton = cva([
     radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     size: {
-      xs: 'h-control-xs min-h-control-xs min-w-control-xs text-caption', sm: 'h-control-sm min-h-control-sm min-w-control-sm text-small font-medium',
-      md: 'h-control-md min-h-control-md min-w-control-md text-body', lg: 'h-control-lg min-h-control-lg min-w-control-lg text-body font-medium',
+      xs: 'h-control-sm min-h-control-sm min-w-control-sm text-caption', sm: 'h-control-md min-h-control-md min-w-control-md text-small font-medium',
+      md: 'h-control-lg min-h-control-lg min-w-control-lg text-body', lg: 'h-control-xl min-h-control-xl min-w-control-xl text-body font-medium',
     },
   },
   compoundVariants: [

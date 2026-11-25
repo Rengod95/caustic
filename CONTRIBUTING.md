@@ -42,7 +42,7 @@ The registries are generated; do not edit them. Run `pnpm registry` after adding
 - **Styling:**
   - Use Tailwind classes in cva only, and merge them with `cn()` from `lib/cn.ts`.
   - Write class strings as static literals. G2 rejects template-built class names.
-  - Use token utilities only, for example `bg-surface-base`, `h-control-md`, `rounded-xl`, `text-ui-dense`, `shadow-1`, `duration-fast`.
+  - Use token utilities only, for example `bg-surface-base`, `h-control-lg`, `rounded-xl`, `text-ui-dense`, `shadow-1`, `duration-fast`.
   - The theme resets every Tailwind namespace, so `bg-red-500` or `p-7` does not compile. G2 flags them.
   - Arbitrary values may reference `var(--cs-*)`. The only literal lengths allowed are the hairlines 0.5px, 1px, 1.5px and 2px. Never use a literal color, `!important`, inline styles or CSS files.
   - Box dimensions (padding, margin, gap, width, height, min/max) must be a scale step or a named size token. A `calc(var(--spacing)*N)` box dimension is rejected; positions (top/left/translate) may derive from it. If no token fits, report a token request instead of working around it.

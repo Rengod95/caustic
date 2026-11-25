@@ -10,7 +10,7 @@ export default defineSpec({
   slots: [
     { name: 'root', el: 'div', description: 'Vertical stack, 12px gap. data-space = the current space.' },
     { name: 'header', el: 'div', parent: 'root', description: 'Space-between row: swatch and readout on the left (10px apart), the space switch on the right.' },
-    { name: 'well', el: 'span', parent: 'header', description: '40px swatch of the current color (control-lg), lg radius, inset hairline.' },
+    { name: 'well', el: 'span', parent: 'header', description: '40px swatch of the current color (control-xl), lg radius, inset hairline.' },
     { name: 'readout', el: 'span', parent: 'header', description: 'The current value as channel pairs in the current space ("L 0.66  C 0.17  H 42°", "H 22°  S 80%  L 58%", "# E2763F"): ui-md medium with tabular figures in text.primary, each channel letter in text.tertiary regular, pairs 10px apart. Not a CSS string.' },
     { name: 'channel', el: 'span', parent: 'readout', description: 'One pair: the channel letter (tertiary) and its value, 4px apart.' },
     { name: 'mode', el: 'any', parent: 'header', required: false, description: 'SegmentedControl xs (radio group, aria-label spaceLabel "Color space") with OKLCH, HSL and HEX: switches the rows. Hidden when spaces has one entry.' },
@@ -50,14 +50,14 @@ export default defineSpec({
   },
   styles: [
     { slot: 'root', expect: { gap: 12 } },
-    { slot: 'well', expect: { height: 'control-lg', width: 'control-lg', radius: 'md', edge: 'border.subtle' }, note: 'Fill is the current oklch color (owner 2026-10-27: the swatch is the one place that shows the whole colour, so it is larger than the 32px specimen). Specimen hairline is oklch(0 0 0 / .1).' },
+    { slot: 'well', expect: { height: 'control-xl', width: 'control-xl', radius: 'md', edge: 'border.subtle' }, note: 'Fill is the current oklch color (owner 2026-10-27: the swatch is the one place that shows the whole colour, so it is larger than the 32px specimen). Specimen hairline is oklch(0 0 0 / .1).' },
     { slot: 'readout', expect: { text: 'body', fg: 'text.primary', gap: 10 }, note: 'Owner 2026-10-27: the mono oklch() string read as dated; the readout is channel pairs with tertiary letters.' },
     { slot: 'rows', expect: { gap: 12 } },
     { slot: 'note', expect: { text: 'caption', fg: 'text.tertiary' }, note: 'Specimen line-height is 17px (hint is 18px).' },
     { slot: 'root', when: { radius: 'xl' }, expect: { radius: 'md' } },
     { slot: 'root', when: { shadow: '2' }, expect: { shadow: '2' } },
-    { slot: 'well', when: { size: 'lg' }, expect: { height: 'control-xl', width: 'control-xl' } },
-    { slot: 'well', when: { size: 'xs' }, expect: { height: 'control-md', width: 'control-md', radius: 'sm' } },
+    { slot: 'well', when: { size: 'lg' }, expect: { height: 'control-2xl', width: 'control-2xl' } },
+    { slot: 'well', when: { size: 'xs' }, expect: { height: 'control-lg', width: 'control-lg', radius: 'sm' } },
     { slot: 'hex', when: { state: 'space-hex' }, expect: { gap: 10 } },
   ],
   behavior: {

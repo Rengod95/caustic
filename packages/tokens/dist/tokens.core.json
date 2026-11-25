@@ -5528,42 +5528,42 @@
   },
   "size": {
     "control": {
-      "2xs": {
+      "xs": {
         "$type": "dimension",
         "$value": {
           "value": 20,
           "unit": "px"
         }
       },
-      "xs": {
+      "sm": {
         "$type": "dimension",
         "$value": {
           "value": 24,
           "unit": "px"
         }
       },
-      "sm": {
+      "md": {
         "$type": "dimension",
         "$value": {
           "value": 28,
           "unit": "px"
         }
       },
-      "md": {
+      "lg": {
         "$type": "dimension",
         "$value": {
           "value": 32,
           "unit": "px"
         }
       },
-      "lg": {
+      "xl": {
         "$type": "dimension",
         "$value": {
           "value": 40,
           "unit": "px"
         }
       },
-      "xl": {
+      "2xl": {
         "$type": "dimension",
         "$value": {
           "value": 48,

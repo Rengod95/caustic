@@ -133,7 +133,7 @@ const MockComposer = () => (
     <span className="p-6 text-small font-medium text-text-secondary">Make the pricing cards feel premium</span>
     <div className="flex items-center gap-4">
       <span className="flex-1" />
-      <button type="button" aria-label="Send" className="grid size-control-sm place-items-center rounded-full bg-ink-solid text-ink-on [&_svg]:size-icon-md">
+      <button type="button" aria-label="Send" className="grid size-control-md place-items-center rounded-full bg-ink-solid text-ink-on [&_svg]:size-icon-md">
         <ArrowUp />
       </button>
     </div>

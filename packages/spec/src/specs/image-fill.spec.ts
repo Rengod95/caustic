@@ -69,7 +69,7 @@ export default defineSpec({
     { slot: 'stage', expect: { radius: 'md', height: 'size-image-preview-h' }, note: 'Owner 2026-10-27 (proposal A): a 1px border.subtle edge over the image, drawn by the ::after overlay (z 10), so it shows in every mode.' },
     { slot: 'image', when: { mode: 'crop' }, expect: { radius: 'sm' } },
     { slot: 'crop-frame', when: { mode: 'crop' }, expect: { radius: 'xs', opacity: 1 }, note: '1.5px dashed canvas.handle frame, 999px black 35 % shadow. Opacity 0 in the other modes.' },
-    { slot: 'crop-edit', when: { state: 'crop-mode' }, expect: { height: 'control-xs' }, note: 'Over the stage top-right corner, 8px in.' },
+    { slot: 'crop-edit', when: { state: 'crop-mode' }, expect: { height: 'control-sm' }, note: 'Over the stage top-right corner, 8px in.' },
     { slot: 'controls', expect: { gap: 8 } },
     { slot: 'file', expect: { gap: 8, text: 'small', weight: 400 }, note: 'Owner 2026-10-27 (proposal B): the name truncates, the facts keep their width.' },
     { slot: 'file-name', expect: { fg: 'text.tertiary', font: 'mono', text: 'code' } },

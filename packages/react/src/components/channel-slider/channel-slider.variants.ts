@@ -23,10 +23,10 @@ export const channelSliderShapeVariants = cva('', {
 export const channelSliderWellVariants = cva('shrink-0 bg-(color:--c) shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]', {
   variants: {
     size: {
-      xs: 'size-control-md rounded-sm',
-      sm: 'size-control-compact-lg rounded-sm',
-      md: 'size-control-lg rounded-md',
-      lg: 'size-control-xl rounded-md',
+      xs: 'size-control-lg rounded-sm',
+      sm: 'size-control-compact-xl rounded-sm',
+      md: 'size-control-xl rounded-md',
+      lg: 'size-control-2xl rounded-md',
     },
   },
   defaultVariants: { size: 'md' },

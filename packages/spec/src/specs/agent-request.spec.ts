@@ -58,7 +58,7 @@ export default defineSpec({
     { slot: 'summary', expect: { gap: 8 } },
     { slot: 'footer', expect: { bg: 'surface.raised', border: 'border.subtle', padX: 12, padTop: 10, padBottom: 12, gap: 6 }, note: 'Bottom takes 2px more under the agent rim; a non-agent tone or ghost is 10 / 10.' },
     { slot: 'footer', when: { tone: 'neutral' }, expect: { padTop: 10, padBottom: 10 } },
-    { slot: 'action', expect: { bg: 'ink.solid', fg: 'ink.on', height: 'control-sm' }, note: 'The first action: Build it (primary).' },
+    { slot: 'action', expect: { bg: 'ink.solid', fg: 'ink.on', height: 'control-md' }, note: 'The first action: Build it (primary).' },
     { slot: 'root', when: { variant: 'soft', tone: 'info' }, expect: { bg: 'info.soft' } },
     { slot: 'root', when: { tone: 'neutral' }, expect: { bg: 'surface.base', shadow: '2' }, note: 'A non-agent tone keeps the solid card and swaps the spectrum rim for a 1px tone border rim (inset outline).' },
     { slot: 'root', when: { radius: 'md' }, expect: { radius: 'sm' } },

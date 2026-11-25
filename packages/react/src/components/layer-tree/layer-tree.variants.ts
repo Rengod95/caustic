@@ -43,10 +43,10 @@ export const layerTreeRowVariants = cva(
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       variant: { solid: '', soft: '', outline: '', ghost: '' },
       size: {
-        xs: 'h-control-xs text-caption',
+        xs: 'h-control-sm text-caption',
         sm: 'h-26 text-small font-medium',
-        md: 'h-control-sm text-body',
-        lg: 'h-control-md text-body',
+        md: 'h-control-md text-body',
+        lg: 'h-control-lg text-body',
       },
       /** A row added after the tree mounted (an expanded branch's child) rises once; rows present at mount stay still. */
       enter: { true: 'animate-rise', false: '' },
@@ -112,7 +112,7 @@ export const layerTreeLabelVariants = cva('min-w-0 flex-1 truncate group-data-[c
 
 /** Type tag after the name: 18px, info tint. An extra 8px leading margin (14px from the name in all) keeps a long, truncated
  *  name from running into it. */
-export const layerTreeTagVariants = cva('ms-8 inline-flex h-control-compact-2xs flex-none items-center rounded-xs bg-category-component-soft px-6 text-caption font-semibold text-category-component');
+export const layerTreeTagVariants = cva('ms-8 inline-flex h-control-compact-xs flex-none items-center rounded-xs bg-category-component-soft px-6 text-caption font-semibold text-category-component');
 
 /** Trailing cluster. Any svg a consumer puts here is 14px and tertiary (primary on the primary row, disabled colour on a hidden row). */
 export const layerTreeEndVariants = cva([
@@ -188,7 +188,7 @@ export const layerTreeDropVariants = cva(
 export const layerTreeGhostVariants = cva(
   'glass glass-thick glass-shadow-4 pointer-events-none absolute left-(--ghost-x) top-(--ghost-y) z-10 flex items-center gap-6 rounded-sm px-10 text-text-primary',
   {
-    variants: { size: { xs: 'h-control-xs text-caption', sm: 'h-26 text-small font-medium', md: 'h-control-sm text-body', lg: 'h-control-md text-body' } },
+    variants: { size: { xs: 'h-control-sm text-caption', sm: 'h-26 text-small font-medium', md: 'h-control-md text-body', lg: 'h-control-lg text-body' } },
     defaultVariants: { size: 'md' },
   },
 );

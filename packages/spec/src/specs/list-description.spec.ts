@@ -43,7 +43,7 @@ export default defineSpec({
   },
   styles: [
     { slot: 'root', expect: { bg: 'surface.translucent', edge: 'border.subtle', radius: 'md' }, note: 'Identical to List root: one depth cue (d8f79e8), the 1px inset hairline and no elevation; no frost (542df1d).' },
-    { slot: 'row', expect: { minHeight: 'control-compact-xl', padX: 14, padY: 6, gap: 12, text: 'body', fg: 'text.primary' }, note: 'Grid columns: size-list-term (140), minmax(0, 1fr), auto. At 480px and narrower: columns 1fr and auto, the term spans the first row.' },
+    { slot: 'row', expect: { minHeight: 'control-compact-2xl', padX: 14, padY: 6, gap: 12, text: 'body', fg: 'text.primary' }, note: 'Grid columns: size-list-term (140), minmax(0, 1fr), auto. At 480px and narrower: columns 1fr and auto, the term spans the first row.' },
     { slot: 'term', expect: { fg: 'text.tertiary', text: 'body' } },
     { slot: 'value', expect: { fg: 'text.primary', text: 'body' } },
     { slot: 'value', when: { mono: true }, expect: { font: 'mono', text: 'code' } },
@@ -55,7 +55,7 @@ export default defineSpec({
     { slot: 'root', when: { variant: 'solid' }, expect: { bg: 'surface.base' } },
     { slot: 'root', when: { radius: 'lg' }, expect: { radius: 'md' } },
     { slot: 'root', when: { shadow: '2' }, expect: { shadow: '2' } },
-    { slot: 'row', when: { size: 'lg' }, expect: { minHeight: 'control-xl', padX: 16, text: 'body' } },
+    { slot: 'row', when: { size: 'lg' }, expect: { minHeight: 'control-2xl', padX: 16, text: 'body' } },
   ],
   behavior: {
     keyboard: {

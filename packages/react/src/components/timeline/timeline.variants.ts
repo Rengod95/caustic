@@ -35,7 +35,7 @@ export const timelineRowVariants = cva(
         ghost: 'hover:bg-neutral-hover',
       },
       // A little block padding (owner 2026-10-28) so the two text lines do not touch the row edge: md 40 → 44.
-      size: { xs: 'min-h-control-sm py-2', sm: 'min-h-control-md py-4', md: 'min-h-control-lg py-4', lg: 'min-h-control-xl py-6' },
+      size: { xs: 'min-h-control-md py-2', sm: 'min-h-control-lg py-4', md: 'min-h-control-xl py-4', lg: 'min-h-control-2xl py-6' },
     },
     compoundVariants: [
       { variant: 'soft', tone: 'neutral', className: 'bg-neutral-soft hover:bg-neutral-soft-hover' },
@@ -123,7 +123,7 @@ export const timelineMarkerSpineVariants = cva('absolute bottom-2 w-[1px] bg-bor
 });
 
 export const timelineMarkerVariants = cva('inline-grid place-items-center rounded-full', {
-  variants: { size: { xs: 'size-control-xs', sm: 'size-control-sm', md: 'size-control-md', lg: 'size-control-lg' } },
+  variants: { size: { xs: 'size-control-sm', sm: 'size-control-md', md: 'size-control-lg', lg: 'size-control-xl' } },
   defaultVariants: { size: 'md' },
 });
 
@@ -142,10 +142,10 @@ export const timelineIconVariants = cva('grid place-items-center rounded-full', 
       ghost: 'bg-transparent text-text-secondary',
     },
     size: {
-      xs: 'size-control-xs [&>svg]:size-icon-sm',
-      sm: 'size-control-sm [&>svg]:size-icon-sm',
-      md: 'size-control-md [&>svg]:size-icon-md',
-      lg: 'size-control-lg [&>svg]:size-icon-lg',
+      xs: 'size-control-sm [&>svg]:size-icon-sm',
+      sm: 'size-control-md [&>svg]:size-icon-sm',
+      md: 'size-control-lg [&>svg]:size-icon-md',
+      lg: 'size-control-xl [&>svg]:size-icon-lg',
     },
   },
   compoundVariants: [

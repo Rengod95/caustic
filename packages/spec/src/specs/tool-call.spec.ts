@@ -57,7 +57,7 @@ export default defineSpec({
     { slot: 'icon', expect: { bg: 'transparent', fg: 'text.secondary', height: 'icon-sm', width: 'icon-sm' }, note: 'No tile behind the icon (owner 2026-10-28).' },
     { slot: 'name', expect: { font: 'mono', text: 'code', fg: 'text.primary' } },
     { slot: 'detail', expect: { fg: 'text.tertiary' } },
-    { slot: 'status', expect: { bg: 'neutral.track', fg: 'text.tertiary', radius: 'full', padX: 6, height: 'control-xs' } },
+    { slot: 'status', expect: { bg: 'neutral.track', fg: 'text.tertiary', radius: 'full', padX: 6, height: 'control-sm' } },
     { slot: 'status', when: { status: 'failed' }, expect: { bg: 'danger.tint', fg: 'danger.text' } },
     { slot: 'body', expect: { bg: 'transparent', padX: 10, padTop: 0, padBottom: 10 }, note: 'The body reads on the card background; no border-top separator.' },
     { slot: 'root', when: { status: 'failed' }, expect: { bg: 'surface.base', edge: 'danger.border' }, note: 'Failed: danger.border edge and the danger.tint status pill; header and body keep the card\'s one background.' },

@@ -87,11 +87,11 @@ export default defineSpec({
     { slot: 'position', expect: { gap: 6 } },
     { slot: 'size', expect: { gap: 6 } },
     { slot: 'flip', expect: { gap: 4 } },
-    { slot: 'mode', when: { widthMode: 'fill' }, expect: { bg: 'neutral.tint', fg: 'text.tertiary', radius: 'xs', height: 'control-compact-2xs', padX: 6, gap: 2, text: 'caption', weight: 500 }, note: 'Soft and quiet (owner 2026-10-28): 18px tall, 11px / 500, padding-inline 5px, chevron size-chevron-xs (10px), margin-inline-end 4px inside the field. The neutral tint fill with no edge, tertiary text, neutral.graphic glyph and chevron; hover neutral.hover with primary text, pressed neutral.pressed. A glyph and the label name the mode, no hue encodes it.' },
+    { slot: 'mode', when: { widthMode: 'fill' }, expect: { bg: 'neutral.tint', fg: 'text.tertiary', radius: 'xs', height: 'control-compact-xs', padX: 6, gap: 2, text: 'caption', weight: 500 }, note: 'Soft and quiet (owner 2026-10-28): 18px tall, 11px / 500, padding-inline 5px, chevron size-chevron-xs (10px), margin-inline-end 4px inside the field. The neutral tint fill with no edge, tertiary text, neutral.graphic glyph and chevron; hover neutral.hover with primary text, pressed neutral.pressed. A glyph and the label name the mode, no hue encodes it.' },
     { slot: 'mode', when: { widthMode: 'fill', state: 'hover' }, expect: { bg: 'neutral.hover', fg: 'text.primary' } },
     { slot: 'mode', when: { widthMode: 'fill', state: 'active' }, expect: { bg: 'neutral.pressed' } },
     { slot: 'mode-icon', when: { widthMode: 'fill' }, expect: { fg: 'neutral.graphic', height: 'icon-xs', width: 'icon-xs' } },
-    { slot: 'mode', when: { widthMode: 'hug' }, expect: { bg: 'neutral.tint', fg: 'text.tertiary', radius: 'xs', height: 'control-compact-2xs' } },
+    { slot: 'mode', when: { widthMode: 'hug' }, expect: { bg: 'neutral.tint', fg: 'text.tertiary', radius: 'xs', height: 'control-compact-xs' } },
     { slot: 'flip-x', expect: { bg: 'neutral.tint', fg: 'text.tertiary' }, note: 'Soft at rest (owner 2026-10-28, option 3): neutral.tint fill like the mode pills, tertiary text, neutral.graphic glyph; neutral.hover and primary text under the pointer. Pressed: the chip neutral selection.' },
   ],
   behavior: {

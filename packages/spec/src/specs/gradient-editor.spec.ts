@@ -122,7 +122,7 @@ export default defineSpec({
     { slot: 'row', when: { state: 'row-selected' }, expect: { bg: 'selection.fill', fg: 'selection.on' }, note: 'The selected row inverts (owner 2026-10-26, proposal B): selection.fill, selection.on text, no edge.' },
     { slot: 'row', when: { state: 'row-disabled-selected' }, expect: { bg: 'disabled.fill' }, note: 'A disabled editor drops the inversion.' },
     { slot: 'row-position', expect: { width: 64 } },
-    { slot: 'summary', expect: { fg: 'text.tertiary', text: 'caption', weight: 600, gap: 4, height: 'control-xs' }, note: 'Owner 2026-10-27: "Start & end" uses the same type as the "Stops" title.' },
+    { slot: 'summary', expect: { fg: 'text.tertiary', text: 'caption', weight: 600, gap: 4, height: 'control-sm' }, note: 'Owner 2026-10-27: "Start & end" uses the same type as the "Stops" title.' },
     { slot: 'details-body', expect: { gap: 6 } },
     { slot: 'strip', expect: { radius: 'sm', height: 26 } },
     { slot: 'strip-bar', expect: { radius: 'sm', edge: 'swatch.edge' } },

@@ -58,13 +58,13 @@ export const calendarHeaderVariants = cva('flex items-center justify-between px-
 
 /** The title is a button that opens the month/year picker: the month title plus a small chevron, neutral.hover on hover. */
 export const calendarTitleVariants = cva(
-  'group inline-flex h-control-xs items-center gap-4 rounded-sm px-6 text-body font-medium text-text-primary outline-none transition-control hover:bg-neutral-hover focus-visible:focus-ring data-[state=open]:bg-neutral-hover',
+  'group inline-flex h-control-sm items-center gap-4 rounded-sm px-6 text-body font-medium text-text-primary outline-none transition-control hover:bg-neutral-hover focus-visible:focus-ring data-[state=open]:bg-neutral-hover',
 );
 
 /** No column gap: the range span is one continuous box per week. The rows keep a 2px gap. */
 export const calendarGridVariants = cva('grid grid-cols-7 gap-x-0 gap-y-2 text-center');
 
-export const calendarWeekdayVariants = cva('grid h-control-xs place-items-center text-caption font-medium text-text-tertiary');
+export const calendarWeekdayVariants = cva('grid h-control-sm place-items-center text-caption font-medium text-text-tertiary');
 
 /**
  * A day cell. Selected endpoints fill with the tone solid (accent by default: the on state; hover moves to solid-hover); the days
@@ -97,7 +97,7 @@ export const calendarDayVariants = cva(
         info: 'data-[selected]:bg-info-solid data-[selected]:text-info-on data-[selected]:hover:bg-info-solid-hover',
         agent: 'data-[selected]:bg-agent-solid data-[selected]:text-agent-on data-[selected]:hover:bg-agent-solid-hover',
       },
-      size: { xs: 'h-control-sm text-small font-medium', sm: 'h-control-md text-small font-medium', md: 'h-calendar-day text-body', lg: 'h-control-lg text-body font-medium' },
+      size: { xs: 'h-control-md text-small font-medium', sm: 'h-control-lg text-small font-medium', md: 'h-calendar-day text-body', lg: 'h-control-xl text-body font-medium' },
     },
     defaultVariants: { tone: 'accent', size: 'md' },
   },
@@ -114,5 +114,5 @@ export const calendarPickerColumnVariants = cva('relative grid max-h-listbox-max
 
 /** A month or year row: 32px, md radius, neutral.hover on hover; the shown month and year use the selected utility. */
 export const calendarPickerOptionVariants = cva(
-  'flex h-control-md shrink-0 cursor-default select-none items-center rounded-sm px-10 text-body tabular-nums text-text-primary outline-none transition-control hover:bg-neutral-hover focus-visible:focus-ring data-[selected]:selected data-[selected]:hover:bg-selection-fill-hover',
+  'flex h-control-lg shrink-0 cursor-default select-none items-center rounded-sm px-10 text-body tabular-nums text-text-primary outline-none transition-control hover:bg-neutral-hover focus-visible:focus-ring data-[selected]:selected data-[selected]:hover:bg-selection-fill-hover',
 );

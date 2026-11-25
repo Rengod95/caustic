@@ -67,7 +67,7 @@ export default defineSpec({
     { slot: 'stage', expect: { bg: 'bg.inset', radius: 'md', padX: 14, padY: 14 } },
     { slot: 'sample', expect: { fg: 'text.primary', text: 'stat' }, note: 'Specimen 30px / 34.5px, tracking −0.02em, weight from the wght axis; stat is 30px / 34px / 600 with −0.035em tracking, so weight and tracking are overridden by the axis values and font-variation-settings.' },
     { slot: 'axes', expect: { gap: 8 } },
-    { slot: 'axis', expect: { gap: 8, height: 'control-md' } },
+    { slot: 'axis', expect: { gap: 8, height: 'control-lg' } },
     { slot: 'axis-tag', expect: { fg: 'text.secondary', text: 'code-sm' } },
     { slot: 'axis-field', expect: { width: 'size-axis-field-w' } },
     { slot: 'features', expect: { gap: 6 } },

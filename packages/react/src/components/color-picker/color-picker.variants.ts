@@ -35,7 +35,7 @@ export const colorPickerTypesVariants = cva(['flex gap-2 px-8 pt-8', 'animate-en
 
 export const colorPickerTypeVariants = cva(
   [
-    'grid size-control-sm shrink-0 cursor-pointer place-items-center rounded-sm outline-none',
+    'grid size-control-md shrink-0 cursor-pointer place-items-center rounded-sm outline-none',
     'transition-control press-sm',
     'hover:bg-neutral-hover hover:text-text-primary focus-visible:shadow-focus',
     // Checked inverts (selected utility: ink fill, paper glyph, no edge); disabled drops the inversion to disabled colour.
@@ -95,13 +95,13 @@ export const colorPickerPreviewVariants = cva(
 );
 
 export const colorPickerFieldsVariants = cva(
-  'grid h-control-md grid-cols-[var(--cs-size-picker-format-w)_1fr_var(--cs-size-picker-alpha-w)] gap-4',
+  'grid h-control-lg grid-cols-[var(--cs-size-picker-format-w)_1fr_var(--cs-size-picker-alpha-w)] gap-4',
 );
 
 // An inline select (owner 2026-10-27, proposal C): label and chevron only, no well until hover, so it does not read as a text field.
 export const colorPickerFormatVariants = cva(
   [
-    'flex h-control-md w-picker-format-w cursor-pointer items-center justify-between rounded-sm bg-transparent pr-6 pl-8 text-small font-normal text-text-primary outline-none',
+    'flex h-control-lg w-picker-format-w cursor-pointer items-center justify-between rounded-sm bg-transparent pr-6 pl-8 text-small font-normal text-text-primary outline-none',
     'transition-control hover:bg-neutral-hover focus-visible:shadow-focus',
     '[&_svg]:size-icon-xs [&_svg]:text-text-tertiary',
   ],

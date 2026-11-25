@@ -215,7 +215,7 @@ export function NumberField({
             {...props}
           />
           {unit != null && <span data-slot="number-field-unit" className={numberFieldUnitVariants({ size })}>{unit}</span>}
-          {trailing != null && <span data-slot="number-field-trailing" className="mr-2 inline-grid size-control-xs shrink-0 place-items-center rounded-sm text-text-tertiary in-data-[disabled]:text-disabled-text [&_svg]:size-icon-sm">{trailing}</span>}
+          {trailing != null && <span data-slot="number-field-trailing" className="mr-2 inline-grid size-control-sm shrink-0 place-items-center rounded-sm text-text-tertiary in-data-[disabled]:text-disabled-text [&_svg]:size-icon-sm">{trailing}</span>}
           {locked && <span data-slot="number-field-lock" aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] outline-1 -outline-offset-1 outline-dashed outline-border-control" />}
         </>
       )}

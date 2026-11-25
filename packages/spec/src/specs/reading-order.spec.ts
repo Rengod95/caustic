@@ -36,7 +36,7 @@ export default defineSpec({
     variant: { type: "'solid' | 'soft' | 'outline' | 'ghost'", default: 'ghost', description: 'Row emphasis, set on the list: ghost = no fill until hover (default); soft = tone soft rows; outline = a 1px tone border edge; solid = raised control rows with the control edge.' },
     radius: { type: "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'", default: 'md', description: 'Row radius; unset keeps md.' },
     shadow: { type: "'none' | '1' | '2' | '3' | '4' | '5'", default: 'none', description: 'Row elevation; unset is flat.' },
-    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Steps the row height and type: xs control-xs / ui-xs, sm control-sm / ui-dense, md menu-item 30 / ui-dense, lg control-lg / ui.' },
+    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Steps the row height and type: xs control-sm / ui-xs, sm control-md / ui-dense, md menu-item 30 / ui-dense, lg control-xl / ui.' },
     order: { type: 'string[]', description: 'Controlled order: the item ids from first to last.' },
     defaultOrder: { type: 'string[]', description: 'Uncontrolled initial order. Defaults to the order of the children.' },
     'aria-label': { type: 'string', required: true, description: 'Accessible name of the list.' },
@@ -63,7 +63,7 @@ export default defineSpec({
     { slot: 'row', when: { variant: 'outline', tone: 'accent' }, expect: { edge: 'accent.border' } },
     { slot: 'row', when: { radius: 'none' }, expect: { radius: 'none' } },
     { slot: 'row', when: { shadow: '1' }, expect: { shadow: '1' } },
-    { slot: 'row', when: { size: 'lg' }, expect: { height: 'control-lg', text: 'body' } },
+    { slot: 'row', when: { size: 'lg' }, expect: { height: 'control-xl', text: 'body' } },
   ],
   behavior: {
     keyboard: {

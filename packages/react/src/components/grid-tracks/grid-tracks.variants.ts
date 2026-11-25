@@ -17,7 +17,7 @@ export const gridTracksHeading = cva('text-caption font-semibold text-text-terti
 
 /** One track row: as tall as the NumberField beside the switch (32px); lg rows are 40px. */
 export const gridTracksRow = cva('animate-rise flex items-center gap-6', {
-  variants: { size: { xs: 'h-control-md', sm: 'h-control-md', md: 'h-control-md', lg: 'h-control-lg' } },
+  variants: { size: { xs: 'h-control-lg', sm: 'h-control-lg', md: 'h-control-lg', lg: 'h-control-xl' } },
   defaultVariants: { size: 'md' },
 });
 
@@ -30,10 +30,10 @@ export const gridTracksIndex = cva('w-16 shrink-0 text-left font-mono text-code-
 export const gridTracksUnit = cva('inline-grid shrink-0 grid-flow-col auto-cols-fr gap-px bg-neutral-track p-2', {
   variants: {
     size: {
-      xs: 'h-control-xs rounded-sm',
-      sm: 'h-control-sm rounded-sm',
-      md: 'h-control-md rounded-sm',
-      lg: 'h-control-lg rounded-md',
+      xs: 'h-control-sm rounded-sm',
+      sm: 'h-control-md rounded-sm',
+      md: 'h-control-lg rounded-sm',
+      lg: 'h-control-xl rounded-md',
     },
   },
   defaultVariants: { size: 'md' },
@@ -51,10 +51,10 @@ export const gridTracksUnitItem = cva(
   {
     variants: {
       size: {
-        xs: 'h-control-2xs min-w-28 rounded-xs text-caption font-semibold',
-        sm: 'h-control-xs min-w-32 rounded-sm text-caption',
-        md: 'h-control-sm min-w-40 rounded-sm text-caption',
-        lg: 'h-control-md min-w-48 rounded-sm px-10 text-small font-medium',
+        xs: 'h-control-xs min-w-28 rounded-xs text-caption font-semibold',
+        sm: 'h-control-sm min-w-32 rounded-sm text-caption',
+        md: 'h-control-md min-w-40 rounded-sm text-caption',
+        lg: 'h-control-lg min-w-48 rounded-sm px-10 text-small font-medium',
       },
     },
     defaultVariants: { size: 'md' },
@@ -83,10 +83,10 @@ export const gridTracksAdd = cva(
         ghost: 'border-transparent bg-transparent text-text-secondary hover:bg-neutral-hover hover:text-text-primary',
       },
       size: {
-        xs: 'h-control-sm text-caption [&_svg]:size-icon-xs',
-        sm: 'h-control-md text-small font-medium [&_svg]:size-icon-sm',
+        xs: 'h-control-md text-caption [&_svg]:size-icon-xs',
+        sm: 'h-control-lg text-small font-medium [&_svg]:size-icon-sm',
         md: 'h-add-row text-body [&_svg]:size-icon-sm',
-        lg: 'h-control-xl text-body font-medium [&_svg]:size-icon-md',
+        lg: 'h-control-2xl text-body font-medium [&_svg]:size-icon-md',
       },
     },
     compoundVariants: [

@@ -9,7 +9,7 @@ export default defineFixture({
   render: ({ shortcut = '⌘Z', ...props }) => (
     <div className="grid h-96 w-192 place-items-end justify-center">
       <Tooltip content="Undo" shortcut={shortcut as string} inline {...props} defaultOpen={props.delayDuration === 0 ? (props.defaultOpen as boolean) : true}>
-        <button type="button" aria-label="Undo" className="inline-grid size-control-md place-items-center rounded-sm text-text-secondary [&_svg]:size-icon-md"><Undo2 /></button>
+        <button type="button" aria-label="Undo" className="inline-grid size-control-lg place-items-center rounded-sm text-text-secondary [&_svg]:size-icon-md"><Undo2 /></button>
       </Tooltip>
     </div>
   ),

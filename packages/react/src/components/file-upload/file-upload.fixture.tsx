@@ -18,7 +18,7 @@ export default defineFixture({
   },
   examples: {
     'file-upload': () => (
-      <div className="grid w-full max-w-[calc(var(--cs-size-dialog-md)+var(--cs-size-control-lg))] gap-16">
+      <div className="grid w-full max-w-[calc(var(--cs-size-dialog-md)+var(--cs-size-control-xl))] gap-16">
         <FileUpload hint={hint} files={[rows.uploading, rows.done, rows.warning, rows.error]} />
       </div>
     ),

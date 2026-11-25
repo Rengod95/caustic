@@ -43,9 +43,9 @@ export default defineSpec({
     onPressedChange: { payload: 'boolean', when: 'a toggle button is activated; the argument is the new on state' },
   },
   styles: [
-    { slot: 'root', expect: { bg: 'transparent', fg: 'text.secondary', radius: 'md', height: 'control-md', width: 'control-md' } },
-    { slot: 'root', when: { size: 'sm' }, expect: { height: 'control-sm', width: 'control-sm', radius: 'md' }, note: 'lg, as in Button (owner 2026-10-29: one step rounder than fields).' },
-    { slot: 'root', when: { size: 'xs' }, expect: { height: 'control-xs', width: 'control-xs', radius: 'sm' }, note: 'Owner 2026-10-27 (B): an invisible ::after (inset -2px) widens the xs hit area to 28px without changing the layout.' },
+    { slot: 'root', expect: { bg: 'transparent', fg: 'text.secondary', radius: 'md', height: 'control-lg', width: 'control-lg' } },
+    { slot: 'root', when: { size: 'sm' }, expect: { height: 'control-md', width: 'control-md', radius: 'md' }, note: 'lg, as in Button (owner 2026-10-29: one step rounder than fields).' },
+    { slot: 'root', when: { size: 'xs' }, expect: { height: 'control-sm', width: 'control-sm', radius: 'sm' }, note: 'Owner 2026-10-27 (B): an invisible ::after (inset -2px) widens the xs hit area to 28px without changing the layout.' },
     { slot: 'root', when: { state: 'hover' }, expect: { bg: 'neutral.hover', fg: 'text.primary' } },
     { slot: 'root', when: { state: 'pressed' }, expect: { bg: 'selection.fill', fg: 'selection.on' }, note: 'Pressed inverts (owner 2026-10-26, proposal B): ink fill, paper icon, no edge. Pressed + hover: selection.fill-hover. Disabled + pressed drops the inversion (disabled.fill, disabled.text).' },
     { slot: 'root', when: { pressed: false }, expect: { bg: 'neutral.well', fg: 'text.secondary' }, note: 'A toggle without a size is sm (28px, 16px icon, lg radius; owner 2026-10-28, icon-toggle proposal 2); a plain IconButton keeps md (the gateway passes size explicitly, so the default is shown by example icon-toggle-states). Owner 2026-10-27 (A, from icon-toggle): a ghost toggle that is off rests on the neutral well, so it reads as a toggle before it is pressed. Other variants keep their own rest fill; a disabled toggle drops the well.' },
@@ -65,7 +65,7 @@ export default defineSpec({
     { slot: 'root', when: { variant: 'outline', tone: 'info' }, expect: { bg: 'transparent', fg: 'info.text', edge: 'info.border' } },
     { slot: 'root', when: { tone: 'success' }, expect: { bg: 'transparent', fg: 'success.text' } },
     { slot: 'root', when: { shadow: '2' }, expect: { shadow: '2' } },
-    { slot: 'root', when: { size: 'lg' }, expect: { height: 'control-lg', width: 'control-lg', radius: 'md' } },
+    { slot: 'root', when: { size: 'lg' }, expect: { height: 'control-xl', width: 'control-xl', radius: 'md' } },
     { slot: 'icon', when: { size: 'lg' }, expect: { height: 'icon-lg', width: 'icon-lg' } },
   ],
   behavior: {

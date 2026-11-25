@@ -31,7 +31,7 @@ export const emptyStateOrb = cva('', {
 
 export const emptyStateIcon = cva('grid place-items-center rounded-md bg-neutral-track text-text-secondary [&_svg]:size-empty-glyph', {
   variants: {
-    size: { xs: 'size-control-md rounded-md [&_svg]:size-icon-md', sm: 'size-control-lg', md: 'size-control-xl', lg: 'size-control-xl' },
+    size: { xs: 'size-control-lg rounded-md [&_svg]:size-icon-md', sm: 'size-control-xl', md: 'size-control-2xl', lg: 'size-control-2xl' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     // soft = today's tile (neutral track, secondary glyph). The presets dashed and agent draw the soft tile.
     variant: { solid: '', soft: '', outline: '', ghost: '', dashed: '', agent: '' },
@@ -107,10 +107,10 @@ export const emptyStateText = cva('grid justify-items-center', {
 export const emptyStateMedia = cva('flex items-center justify-center text-text-secondary', {
   variants: {
     size: {
-      xs: 'gap-6 [&_img]:max-h-control-sm [&_svg]:size-icon-md',
-      sm: 'gap-8 [&_img]:max-h-control-md [&_svg]:size-icon-lg',
-      md: 'gap-8 [&_img]:max-h-control-xl [&_svg]:size-icon-xl',
-      lg: 'gap-12 [&_img]:max-h-control-xl [&_svg]:size-icon-xl',
+      xs: 'gap-6 [&_img]:max-h-control-md [&_svg]:size-icon-md',
+      sm: 'gap-8 [&_img]:max-h-control-lg [&_svg]:size-icon-lg',
+      md: 'gap-8 [&_img]:max-h-control-2xl [&_svg]:size-icon-xl',
+      lg: 'gap-12 [&_img]:max-h-control-2xl [&_svg]:size-icon-xl',
     },
   },
   defaultVariants: { size: 'md' },

@@ -21,7 +21,7 @@ export default defineSpec({
     variant: { type: "'solid' | 'soft' | 'outline' | 'ghost'", default: 'outline', description: 'Emphasis: solid fill, soft fill, keycap edge (default) or text only.' },
     radius: { type: "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'", default: 'xs', description: 'Corner radius (radius token); unset keeps xs.' },
     shadow: { type: "'none' | '1' | '2' | '3' | '4' | '5'", default: 'none', description: 'Elevation (elevation token); unset is flat.' },
-    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'sm', description: 'Cap height and type: xs 16 / micro, sm size-kbd-h 18 / label (today), md control-2xs 20 / ui-sm, lg control-xs 24 / ui; every size adds the 0.06em chord tracking.' },
+    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'sm', description: 'Cap height and type: xs 16 / micro, sm size-kbd-h 18 / label (today), md control-xs 20 / ui-sm, lg control-sm 24 / ui; every size adds the 0.06em chord tracking.' },
   },
   styles: [
     { slot: 'root', expect: { bg: 'neutral.well', fg: 'text.tertiary', edge: 'border.default', radius: 'xs', height: 'size-kbd-h' }, note: 'A resting key cap: neutral.well with a border.default hairline and a 1px bottom lip in the same colour; no blur, no elevation. Type: the label role (size, line height, weight) with 0.06em tracking (the caption tracking token) so the glyphs of a chord (⌘⇧K) read apart (owner 2026-10-27, B); the text key would assert the role tracking (0), so it is not used here.' },
@@ -30,7 +30,7 @@ export default defineSpec({
     { slot: 'root', when: { variant: 'soft', tone: 'danger' }, expect: { bg: 'danger.soft', fg: 'danger.text' } },
     { slot: 'root', when: { radius: 'full' }, expect: { radius: 'full' } },
     { slot: 'root', when: { shadow: '2' }, expect: { shadow: '2' } },
-    { slot: 'root', when: { size: 'lg' }, expect: { height: 'control-xs' }, note: 'ui role with the 0.06em chord tracking.' },
+    { slot: 'root', when: { size: 'lg' }, expect: { height: 'control-sm' }, note: 'ui role with the 0.06em chord tracking.' },
   ],
   policies: ['P6'],
   usage: ['One Kbd per chord: <Kbd>⌘K</Kbd>. The glyphs carry 0.06em tracking so modifier glyphs and the key read as separate symbols.'],

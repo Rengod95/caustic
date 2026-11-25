@@ -77,7 +77,7 @@ export default defineSpec({
     { slot: 'hint', expect: { fg: 'text.tertiary', text: 'caption' } },
     { slot: 'binding', expect: { gap: 8, bg: 'neutral.well', radius: 'md', padX: 12, padY: 12 }, note: 'Owner 2026-10-27 (A): a well per reference, no hairline.' },
     { slot: 'path', expect: { font: 'mono', bg: 'neutral.track', fg: 'text.secondary', radius: 'sm' }, note: 'Owner 2026-10-27 (B + memo): the path is a tag, made with Badge (neutral soft, radius sm).' },
-    { slot: 'raw-toggle', expect: { height: 'control-sm', padX: 8, radius: 'sm', text: 'small', fg: 'text.secondary', gap: 4, cursor: 'pointer' } },
+    { slot: 'raw-toggle', expect: { height: 'control-md', padX: 8, radius: 'sm', text: 'small', fg: 'text.secondary', gap: 4, cursor: 'pointer' } },
     { slot: 'raw-toggle', when: { state: 'hover' }, expect: { bg: 'neutral.hover', fg: 'text.primary' } },
     { slot: 'raw-toggle', when: { state: 'focus-visible' }, expect: { ring: 'focus' } },
     { slot: 'raw-toggle', when: { state: 'disabled' }, expect: { fg: 'disabled.text' } },

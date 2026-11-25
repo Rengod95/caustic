@@ -88,7 +88,7 @@ export default defineSpec({
     { slot: 'path', expect: { fg: 'text.primary' } },
     { slot: 'endpoint', expect: { fg: 'text.primary' } },
     { slot: 'handle', expect: { cursor: 'grab' }, note: 'Fill control.thumb, stroke ink.solid 2px (owner 2026-10-27, proposal A: accent read as a selection), r 5.' },
-    { slot: 'preset', expect: { height: 'control-xs', text: 'small' }, note: 'Owner 2026-10-27: the sm chips (20px, ui-xs) were too small; Chip md.' },
+    { slot: 'preset', expect: { height: 'control-sm', text: 'small' }, note: 'Owner 2026-10-27: the sm chips (20px, ui-xs) were too small; Chip md.' },
     { slot: 'handle', when: { state: 'handle-focus' }, expect: { ring: 'focus' } },
     { slot: 'presets', expect: { gap: 6 } },
     { slot: 'stage', expect: { bg: 'bg.inset', radius: 'md', height: 56 } },

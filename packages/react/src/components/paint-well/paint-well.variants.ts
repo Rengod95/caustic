@@ -40,7 +40,7 @@ export const paintWellVariants = cva('flex min-w-0 flex-col gap-8', {
 
 /** Well, hex and alpha (or Detach) in one row; size steps the row height (xs 22 · sm 24 · md 28 · lg 36), the parts follow. */
 export const paintWellRowVariants = cva('grid grid-cols-[auto_1fr_var(--cs-size-field-alpha-w)] items-center gap-6', {
-  variants: { size: { xs: 'h-control-xs', sm: 'h-control-sm', md: 'h-control-md', lg: 'h-control-lg' } },
+  variants: { size: { xs: 'h-control-sm', sm: 'h-control-md', md: 'h-control-lg', lg: 'h-control-xl' } },
   defaultVariants: { size: 'md' },
 });
 
@@ -58,6 +58,6 @@ export const paintWellTokenVariants = cva([
 
 /**
  * The error message (owner 2026-10-28): one thin row in a box, no glyph. danger.soft fill with a 1px danger.border edge,
- * the fields' lg radius, 8px inline and 2px block padding around hint text in danger.text (22px, a control-xs row).
+ * the fields' lg radius, 8px inline and 2px block padding around hint text in danger.text (22px, a control-sm row).
  */
-export const paintWellMessageVariants = cva('animate-rise flex min-h-control-xs items-center rounded-md bg-danger-soft px-8 py-2 text-caption text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]');
+export const paintWellMessageVariants = cva('animate-rise flex min-h-control-sm items-center rounded-md bg-danger-soft px-8 py-2 text-caption text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]');

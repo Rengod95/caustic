@@ -65,10 +65,10 @@ export const listDescriptionRow = cva(
   {
     variants: {
       size: {
-        xs: 'min-h-control-md px-12 py-4 text-small font-medium',
+        xs: 'min-h-control-lg px-12 py-4 text-small font-medium',
         sm: 'min-h-field-sm px-12 py-4 text-body',
         md: 'min-h-field-lg px-14 py-6 text-body',
-        lg: 'min-h-control-xl px-16 py-8 text-body font-medium',
+        lg: 'min-h-control-2xl px-16 py-8 text-body font-medium',
       },
     },
     defaultVariants: { size: 'md' },

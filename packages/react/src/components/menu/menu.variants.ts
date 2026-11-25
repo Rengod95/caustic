@@ -91,7 +91,7 @@ export const menuItemVariants = cva([
       info: 'text-info-text', agent: 'text-agent-text',
     },
     /** Item height and type: xs 24 · sm 28 · md 30 (menu-item) · lg 36 (compact density steps). */
-    size: { xs: 'h-control-sm text-small font-medium', sm: 'h-control-md', md: 'h-menu-item', lg: 'h-control-lg text-body font-medium' },
+    size: { xs: 'h-control-md text-small font-medium', sm: 'h-control-lg', md: 'h-menu-item', lg: 'h-control-xl text-body font-medium' },
   },
   defaultVariants: { tone: 'neutral', size: 'md' },
 });

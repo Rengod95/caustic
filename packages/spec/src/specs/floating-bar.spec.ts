@@ -54,7 +54,7 @@ export default defineSpec({
   },
   styles: [
     { slot: 'root', when: { size: 'xs' }, expect: { padX: 2, padY: 2, shadow: '4' } },
-    { slot: 'item', when: { size: 'xs' }, expect: { height: 'control-xs', width: 'control-xs' } },
+    { slot: 'item', when: { size: 'xs' }, expect: { height: 'control-sm', width: 'control-sm' } },
     { slot: 'icon', when: { size: 'xs' }, expect: { height: 'icon-xs', width: 'icon-xs' } },
     { slot: 'root', when: { tone: 'accent' }, expect: { bg: 'accent.tint' }, note: 'Solid with a tone: the material is the tone tint (opaque).' },
     { slot: 'root', when: { variant: 'soft', tone: 'info' }, expect: { bg: 'info.soft' } },
@@ -72,7 +72,7 @@ export default defineSpec({
     { slot: 'group', when: { orientation: 'vertical' }, expect: { gap: 2 }, note: 'A column of items with a 2px gap.' },
     { slot: 'item', expect: { bg: 'transparent', fg: 'text.secondary', radius: 'toolbar-item', height: 'size-toolbar-item', width: 'size-toolbar-item' } },
     { slot: 'item', when: { size: 'md' }, expect: { height: 'size-toolbar-item-md', width: 'size-toolbar-item-md' } },
-    { slot: 'item', when: { size: 'sm' }, expect: { height: 'control-sm', width: 'control-sm' } },
+    { slot: 'item', when: { size: 'sm' }, expect: { height: 'control-md', width: 'control-md' } },
     { slot: 'item', when: { state: 'hover' }, expect: { bg: 'neutral.hover', fg: 'text.primary' } },
     { slot: 'item', when: { state: 'active' }, expect: { bg: 'neutral.selected', fg: 'text.primary' }, note: 'The current tool is a location, not a selection (owner 2026-10-27, O4): neutral.selected, primary icon and shortcut, no edge. Hover on it is neutral.selected-hover; disabled drops the fill.' },
     { slot: 'item', when: { state: 'pressed' }, expect: { bg: 'selection.fill', fg: 'selection.on' }, note: 'Toggle on, as IconButton pressed: inverted (owner 2026-10-26, proposal B), ink fill, paper icon, no edge; hover is selection.fill-hover.' },

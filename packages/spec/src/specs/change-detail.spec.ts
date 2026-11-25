@@ -43,7 +43,7 @@ export default defineSpec({
   },
   styles: [
     { slot: 'item', expect: { padY: 8, gap: 4 }, note: 'Column gap is 8px; 1px border.subtle on the top edge except the first row.' },
-    { slot: 'kind', expect: { bg: 'info.soft', fg: 'info.text', radius: 'xs', height: 'control-compact-2xs', padX: 6, text: 'caption' }, note: 'min-width 32px (space-8): the tag column is even, the paths start on one line.' },
+    { slot: 'kind', expect: { bg: 'info.soft', fg: 'info.text', radius: 'xs', height: 'control-compact-xs', padX: 6, text: 'caption' }, note: 'min-width 32px (space-8): the tag column is even, the paths start on one line.' },
     { slot: 'kind', when: { kind: 'add' }, expect: { bg: 'success.soft', fg: 'success.text' } },
     { slot: 'kind', when: { kind: 'del' }, expect: { bg: 'danger.soft', fg: 'danger.text' } },
     { slot: 'path', expect: { fg: 'text.primary', font: 'mono', text: 'code-sm', weight: 400 }, note: 'Specimen is the mono role at 11.5px regular; mono-md (11.5 / 18, 500) with the weight overridden.' },
@@ -57,7 +57,7 @@ export default defineSpec({
     { slot: 'kind', when: { variant: 'outline', kind: 'del' }, expect: { bg: 'transparent', fg: 'danger.text', edge: 'danger.border' } },
     { slot: 'root', when: { radius: 'lg' }, expect: { radius: 'md' } },
     { slot: 'root', when: { shadow: '2' }, expect: { shadow: '2' } },
-    { slot: 'kind', when: { size: 'lg' }, expect: { height: 'control-compact-xs' } },
+    { slot: 'kind', when: { size: 'lg' }, expect: { height: 'control-compact-sm' } },
     { slot: 'path', when: { size: 'sm' }, expect: { text: 'code-sm', weight: 400 } },
   ],
   behavior: { pointer: ['read-only'] },

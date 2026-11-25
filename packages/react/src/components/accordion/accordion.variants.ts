@@ -76,7 +76,7 @@ export const accordionTriggerVariants = cva(
   ],
   {
     variants: {
-      size: { xs: 'min-h-control-sm text-small font-medium', sm: 'min-h-control-md text-body', md: 'min-h-control-xl text-body font-medium', lg: 'min-h-control-xl py-10 text-body font-medium' },
+      size: { xs: 'min-h-control-md text-small font-medium', sm: 'min-h-control-lg text-body', md: 'min-h-control-2xl text-body font-medium', lg: 'min-h-control-2xl py-10 text-body font-medium' },
       variant: {
         flush: 'hover:bg-neutral-hover',
         separated: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-neutral-hover',

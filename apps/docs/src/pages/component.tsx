@@ -23,6 +23,22 @@ const axes = (spec: Spec): { name: string; values: string[]; default: string; de
   ...(spec.sizes ? [{ name: 'size', values: spec.sizes.values, default: spec.sizes.default, description: undefined }] : []),
 ];
 
+/** Props typed as a union of string literals ('a' | 'b') that are not already variant axes: the playground offers them too. */
+const unionValues = (type: string): string[] | null => {
+  const parts = type.split('|').map(p => p.trim()).filter(p => p !== 'undefined');
+  if (parts.length < 2 || !parts.every(p => /^'[^']*'$/.test(p))) return null;
+  return parts.map(p => p.slice(1, -1));
+};
+const unionProps = (spec: Spec): { name: string; values: string[]; default: string }[] => {
+  const taken = new Set(axes(spec).map(a => a.name));
+  return Object.entries(spec.props).flatMap(([name, p]) => {
+    const values = taken.has(name) ? null : unionValues(p.type);
+    if (!values) return [];
+    const d = typeof p.default === 'string' ? p.default.replace(/^'|'$/g, '') : '';
+    return [{ name, values: d && values.includes(d) ? values : ['(unset)', ...values], default: d && values.includes(d) ? d : '(unset)' }];
+  });
+};
+
 // ───────────────────────── Playground
 
 function AxisControl({ axis, value, onChange }: { axis: ReturnType<typeof axes>[number]; value: string; onChange: (v: string) => void }) {
@@ -50,13 +66,13 @@ const brief = (v: unknown): string => {
 };
 
 function Playground({ spec, fx }: { spec: Spec; fx: Fixture }) {
-  const axisList = axes(spec);
+  const axisList = [...axes(spec), ...unionProps(spec)];
   const [values, setValues] = useState<Record<string, unknown>>(() => defaultsFor(spec));
   const [flags, setFlags] = useState<Record<string, boolean>>({});
   const [log, setLog] = useState<string[]>([]);
   const booleans = Object.entries(spec.props).filter(([k, p]) => p.type.trim() === 'boolean' && k !== 'asChild');
   const recorders = useMemo(() => Object.fromEntries(Object.keys(spec.events).map(name => [name, (...args: unknown[]) => setLog(l => [`${name}(${args.map(brief).filter(Boolean).join(', ')})`, ...l].slice(0, 6))])), [spec]);
-  const props = { ...recorders, ...values, ...flags };
+  const props = { ...recorders, ...Object.fromEntries(Object.entries(values).filter(([, v]) => v !== '(unset)')), ...flags };
   if (axisList.length === 0 && booleans.length === 0 && Object.keys(spec.events).length === 0) {
     return <Specimen title="Default"><Boundary label={`${spec.id} playground`}>{frameOf(fx)(fx.render({}))}</Boundary></Specimen>;
   }

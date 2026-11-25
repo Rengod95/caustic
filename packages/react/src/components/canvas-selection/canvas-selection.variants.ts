@@ -79,8 +79,8 @@ export const canvasSelectionLabelVariants = cva('absolute -bottom-24 left-1/2 in
     chipSize: {
       xs: 'h-14 px-4 font-mono text-code-sm',
       sm: 'h-16 px-6 font-mono text-code-sm',
-      md: 'h-control-compact-2xs px-6 font-mono text-code-sm',
-      lg: 'h-control-compact-xs px-8 font-mono text-code-sm',
+      md: 'h-control-compact-xs px-6 font-mono text-code-sm',
+      lg: 'h-control-compact-sm px-8 font-mono text-code-sm',
     },
   },
   compoundVariants: [

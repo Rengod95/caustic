@@ -48,7 +48,7 @@ export default defineSpec({
     { slot: 'label', expect: { text: 'small', weight: 400, fg: 'text.tertiary', gap: 6 } },
     { slot: 'value', expect: { text: 'stat', fg: 'text.primary' }, note: '30 / 34 / 600, tracking -0.035em, tabular-nums. No token role exists (see token requests: stat).' },
     { slot: 'unit', expect: { text: 'body', fg: 'text.tertiary' }, note: 'Specimen is 14px / 500 with tracking 0; ui-lg matches size and weight.' },
-    { slot: 'delta', expect: { bg: 'transparent', fg: 'success.graphic', height: 'control-2xs', padX: 0, gap: 4, text: 'caption', weight: 600 }, note: 'Owner 2026-10-27: no pill (three filled pills per row were louder than the value) and a brighter colour than the text step: the tone graphic slot. Design over contrast: graphic text sits below 4.5:1 on surface.base in light; the meaning is in the words and the arrow, not the colour.' },
+    { slot: 'delta', expect: { bg: 'transparent', fg: 'success.graphic', height: 'control-xs', padX: 0, gap: 4, text: 'caption', weight: 600 }, note: 'Owner 2026-10-27: no pill (three filled pills per row were louder than the value) and a brighter colour than the text step: the tone graphic slot. Design over contrast: graphic text sits below 4.5:1 on surface.base in light; the meaning is in the words and the arrow, not the colour.' },
     { slot: 'delta', when: { deltaTone: 'bad' }, expect: { bg: 'transparent', fg: 'danger.graphic' } },
     { slot: 'delta', when: { variant: 'solid', tone: 'accent' }, expect: { fg: 'accent.on' }, note: 'On a solid card the delta turns to the tone on colour with the other text parts (no pill to carry the graphic colour).' },
     { slot: 'trend', expect: { gap: 8 } },

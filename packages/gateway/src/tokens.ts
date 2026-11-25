@@ -35,7 +35,7 @@ export async function tokenIndex(): Promise<TokenIndex> {
   return cache;
 }
 
-/** Resolves a dimension token key (control-md, field-lg, icon-sm, hit) to px. */
+/** Resolves a dimension token key (control-lg, field-lg, icon-sm, hit) to px. */
 export function dimPx(t: TokenIndex, key: string | number): number | null {
   if (typeof key === 'number') return key;
   if (/^\d+(\.\d+)?$/.test(key)) return Number(key);

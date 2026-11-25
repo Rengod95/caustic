@@ -43,7 +43,7 @@ export const readingOrderRowVariants = cva(
         xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
       },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-      size: { xs: 'h-control-xs text-caption', sm: 'h-control-sm text-body', md: 'h-menu-item text-body', lg: 'h-control-lg text-body' },
+      size: { xs: 'h-control-sm text-caption', sm: 'h-control-md text-body', md: 'h-menu-item text-body', lg: 'h-control-xl text-body' },
     },
     compoundVariants: [
       { variant: 'soft', tone: 'neutral', className: 'bg-neutral-soft hover:bg-neutral-soft-hover' },

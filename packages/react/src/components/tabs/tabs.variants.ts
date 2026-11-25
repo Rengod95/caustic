@@ -57,10 +57,10 @@ export const tabsTriggerVariants = cva(
       },
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       size: {
-        xs: 'h-control-xs text-small font-medium',
-        sm: 'h-control-sm text-small font-medium',
+        xs: 'h-control-sm text-small font-medium',
+        sm: 'h-control-md text-small font-medium',
         md: 'h-tab-h text-body font-medium',
-        lg: 'h-control-lg text-body font-medium',
+        lg: 'h-control-xl text-body font-medium',
       },
       // The default key keeps the own corner (md on pills, none on underline tabs); every other key sets that radius token.
       radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: '', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },

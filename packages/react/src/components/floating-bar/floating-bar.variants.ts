@@ -89,8 +89,8 @@ export const floatingBarItemVariants = cva(
       size: {
         lg: 'size-toolbar-item press',
         md: 'size-toolbar-item-md press',
-        sm: 'size-control-sm press-sm',
-        xs: 'size-control-xs press-sm',
+        sm: 'size-control-md press-sm',
+        xs: 'size-control-sm press-sm',
       },
     },
     defaultVariants: { size: 'lg' },

@@ -16,8 +16,8 @@ export const kbdVariants = cva('inline-flex items-center justify-center gap-2 fo
     size: {
       xs: 'h-16 min-w-16 rounded-xs px-4 text-caption font-semibold',
       sm: 'h-kbd-h min-w-kbd-h rounded-xs px-4 text-caption font-medium',
-      md: 'h-control-2xs min-w-control-2xs rounded-xs px-6 text-small font-medium',
-      lg: 'h-control-xs min-w-control-xs rounded-sm px-6 text-body',
+      md: 'h-control-xs min-w-control-xs rounded-xs px-6 text-small font-medium',
+      lg: 'h-control-sm min-w-control-sm rounded-sm px-6 text-body',
     },
   },
   compoundVariants: [

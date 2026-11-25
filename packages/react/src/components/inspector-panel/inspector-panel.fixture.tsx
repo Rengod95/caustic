@@ -21,11 +21,11 @@ function Panel(props: Partial<InspectorPanelProps>) {
           title="Fill"
           actions={<><IconButton size="xs" label="Styles"><Sparkles /></IconButton><IconButton size="xs" label="Add fill"><Plus /></IconButton></>}
         />
-        <div className="h-control-md" />
+        <div className="h-control-lg" />
       </InspectorSection>
       <InspectorSection aria-labelledby={undefined} aria-label={`Effects ${id}`}>
         <InspectorSectionHeader title="Effects" />
-        <div className="h-control-md" />
+        <div className="h-control-lg" />
       </InspectorSection>
     </InspectorPanel>
   );

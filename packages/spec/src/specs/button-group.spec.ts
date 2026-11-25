@@ -38,7 +38,7 @@ export default defineSpec({
   styles: [
     { slot: 'root', expect: { bg: 'neutral.track', radius: 'md', padX: 2, padY: 2, gap: 2 } },
     { slot: 'root', when: { density: 'tight' }, expect: { padX: 2, padY: 2 } },
-    { slot: 'item', expect: { height: 'control-md', width: 'control-md', radius: 'sm', fg: 'text.secondary' } },
+    { slot: 'item', expect: { height: 'control-lg', width: 'control-lg', radius: 'sm', fg: 'text.secondary' } },
     { slot: 'item', when: { state: 'hover' }, expect: { bg: 'control.raised', edge: 'control.edge', fg: 'text.primary' }, note: 'Owner 2026-10-27 (B, from align-bar): the ghost neutral.hover sat too close to the track fill; hover reads as the segmented thumb (raised fill, control edge).' },
     { slot: 'root', when: { variant: 'soft', tone: 'accent' }, expect: { bg: 'accent.tint' } },
     { slot: 'root', when: { variant: 'solid' }, expect: { bg: 'surface.base' } },
@@ -46,7 +46,7 @@ export default defineSpec({
     { slot: 'root', when: { variant: 'ghost' }, expect: { bg: 'transparent' } },
     { slot: 'root', when: { radius: 'full' }, expect: { radius: 'full' } },
     { slot: 'root', when: { shadow: '2' }, expect: { shadow: '2' } },
-    { slot: 'item', when: { size: 'sm' }, expect: { height: 'control-sm', width: 'control-sm' } },
+    { slot: 'item', when: { size: 'sm' }, expect: { height: 'control-md', width: 'control-md' } },
     { slot: 'separator', when: { size: 'lg' }, expect: { height: 32 } },
     { slot: 'separator', expect: { bg: 'divider.line', width: 1, height: 24 }, note: 'A divider is its own role (E15), not a border token used as a fill. Owner 2026-10-27 (A, from align-bar): 6px on each side.' },
   ],

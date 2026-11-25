@@ -97,7 +97,7 @@ export default defineSpec({
     { slot: 'model', when: { state: 'hover' }, expect: { bg: 'neutral.hover', fg: 'text.primary' } },
     { slot: 'usage', expect: { fg: 'accent.solid', height: 'size-usage-ring', width: 'size-usage-ring' }, note: 'Token request: size-usage-ring 22. The arc strokes currentColor; the track is neutral.track.' },
     { slot: 'usage', when: { state: 'disabled' }, expect: { fg: 'disabled.text' } },
-    { slot: 'send', expect: { bg: 'ink.solid', fg: 'ink.on', edge: 'control.edge', radius: 'full', height: 'control-sm', width: 'control-sm' }, note: 'This is IconButton tone ink, shape circle, size sm. One depth cue (d8f79e8): the control.edge hairline, no elevation.' },
+    { slot: 'send', expect: { bg: 'ink.solid', fg: 'ink.on', edge: 'control.edge', radius: 'full', height: 'control-md', width: 'control-md' }, note: 'This is IconButton tone ink, shape circle, size sm. One depth cue (d8f79e8): the control.edge hairline, no elevation.' },
     { slot: 'send', when: { state: 'loading' }, expect: { bg: 'ink.solid', fg: 'ink.on' }, note: 'Stop form keeps the ink solid of send (hover and pressed stay inside solid). The glyph is a 9px square with a 2px radius (token request).' },
   ],
   behavior: {

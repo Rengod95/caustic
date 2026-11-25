@@ -20,7 +20,7 @@ type DesignSystem = Awaited<ReturnType<typeof __unstable__loadDesignSystem>>;
 export type Theme = {
   /** null when the class compiles; otherwise why not ('utility' or 'variant'). */
   verdict(cls: string): null | { kind: 'utility' | 'variant'; variant?: string };
-  /** Theme key remainders by namespace (color → text-primary, surface-base …; spacing → control-md …), for the
+  /** Theme key remainders by namespace (color → text-primary, surface-base …; spacing → control-lg …), for the
    *  "looks like a utility" heuristic. */
   vocabulary: Map<string, Set<string>>;
   suggest(cls: string): string[];

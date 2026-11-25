@@ -121,7 +121,7 @@ export default defineSpec({
     { slot: 'root', when: { state: 'row', size: 'xs' }, expect: { gap: 8 } },
     { slot: 'label', when: { state: 'row' }, expect: { fg: 'text.secondary', text: 'caption', width: 'size-slider-label-w' } },
     { slot: 'label', when: { state: 'row', size: 'lg' }, expect: { text: 'small' } },
-    { slot: 'field', when: { state: 'row' }, expect: { width: 'size-slider-field-w' }, note: 'Number field is 32px (control-md) tall; the unit is tertiary.' },
+    { slot: 'field', when: { state: 'row' }, expect: { width: 'size-slider-field-w' }, note: 'Number field is 32px (control-lg) tall; the unit is tertiary.' },
     { slot: 'track', when: { state: 'row' }, expect: { bg: 'neutral.track', height: 4, radius: 'xs' } },
     // Levels (was StepSlider track)
     { slot: 'root', when: { state: 'levels' }, expect: { gap: 8 } },

@@ -44,7 +44,7 @@ export default defineSpec({
     onValueCommit: { payload: 'number', when: 'the pointer is released or a key step ends' },
   },
   styles: [
-    { slot: 'root', expect: { bg: 'neutral.well', edge: 'border.default', radius: 'full', height: 'control-md', width: 'control-md', cursor: 'grab' } },
+    { slot: 'root', expect: { bg: 'neutral.well', edge: 'border.default', radius: 'full', height: 'control-lg', width: 'control-lg', cursor: 'grab' } },
     { slot: 'root', when: { state: 'focus-visible' }, expect: { ring: 'focus' } },
     { slot: 'needle', when: { state: 'focus-visible' }, expect: { bg: 'accent.graphic' }, note: 'Owner 2026-10-27 (proposal B): the needle and hub take accent.graphic while focused, so the part that answers the arrow keys is marked.' },
     { slot: 'tick', expect: { bg: 'border.strong', width: 1, height: 3 }, note: 'Owner 2026-10-27 (proposal A): the 0° tick; 90° and 270° are 3 × 1.' },
@@ -58,7 +58,7 @@ export default defineSpec({
     { slot: 'root', when: { variant: 'soft', tone: 'warning' }, expect: { bg: 'warning.tint' } },
     { slot: 'root', when: { radius: 'md' }, expect: { radius: 'sm' } },
     { slot: 'root', when: { shadow: '2' }, expect: { shadow: '2' } },
-    { slot: 'root', when: { size: 'lg' }, expect: { height: 'control-lg', width: 'control-lg' } },
+    { slot: 'root', when: { size: 'lg' }, expect: { height: 'control-xl', width: 'control-xl' } },
     { slot: 'needle', when: { size: 'lg' }, expect: { width: 14 } },
     { slot: 'hub', expect: { bg: 'neutral.graphic', radius: 'full', width: 4, height: 4 } },
   ],

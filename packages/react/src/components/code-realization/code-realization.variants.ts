@@ -18,10 +18,10 @@ export const codeRealizationPhaseVariants = cva('inline-flex flex-none items-cen
     variant: { solid: '', soft: '', outline: '', ghost: '' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     size: {
-      xs: 'h-control-compact-2xs px-6 text-caption font-semibold',
-      sm: 'h-control-2xs px-8 text-caption font-medium',
-      md: 'h-control-xs px-8 text-caption font-medium',
-      lg: 'h-control-sm px-10 text-small font-medium',
+      xs: 'h-control-compact-xs px-6 text-caption font-semibold',
+      sm: 'h-control-xs px-8 text-caption font-medium',
+      md: 'h-control-sm px-8 text-caption font-medium',
+      lg: 'h-control-md px-10 text-small font-medium',
     },
     radius: { none: '', '2xs': '', xs: '', sm: '', md: '', lg: '', xl: '', '2xl': '', '3xl': '', '4xl': '', full: '' },
     shadow: { none: '', '1': '', '2': '', '3': '', '4': '', '5': '' },
@@ -89,7 +89,7 @@ export const codeRealizationFilesVariants = cva('m-0 grid list-none gap-px p-0')
  *  hover steps the tint to the soft fill (other rows hover with neutral.hover). */
 export const codeRealizationFileVariants = cva('grid grid-cols-[auto_1fr_auto] items-center gap-8 rounded-sm px-8 text-small font-normal text-text-primary transition-colors duration-quick ease-standard animate-rise', {
   variants: {
-    fileSize: { xs: 'h-24', sm: 'h-28', md: 'h-menu-item', lg: 'h-control-md' },
+    fileSize: { xs: 'h-24', sm: 'h-28', md: 'h-menu-item', lg: 'h-control-lg' },
     fileTone: {
       neutral: 'hover:bg-neutral-hover', accent: 'hover:bg-neutral-hover', success: 'hover:bg-neutral-hover', info: 'hover:bg-neutral-hover', agent: 'hover:bg-neutral-hover',
       warning: 'bg-warning-tint hover:bg-warning-soft', danger: 'bg-danger-tint hover:bg-danger-soft',
@@ -115,7 +115,7 @@ export const codeRealizationRemovedVariants = cva('text-diff-remove-text');
 export const codeRealizationFooterVariants = cva('flex items-center justify-between gap-8');
 export const codeRealizationTargetVariants = cva(
   [
-    'flex h-control-md w-target-w items-center justify-between gap-8 rounded-sm bg-neutral-well px-10 text-left font-ui text-small font-normal text-text-primary outline-none',
+    'flex h-control-lg w-target-w items-center justify-between gap-8 rounded-sm bg-neutral-well px-10 text-left font-ui text-small font-normal text-text-primary outline-none',
   ],
   {
     variants: {

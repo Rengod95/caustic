@@ -82,7 +82,7 @@ export default defineSpec({
     { slot: 'item', expect: { bg: 'surface.base', edge: 'border.subtle', radius: 'md', gap: 10, padY: 10 }, note: 'One depth cue: the opaque surface.base fill and a 1px border.subtle hairline, no elevation (surface.translucent retired 2026-10-27). Padding is 10 10 10 12: 12px on the left, 10px elsewhere (the trailing action is 24px).' },
     { slot: 'item', when: { status: 'error' }, expect: { edge: 'danger.border-strong' } },
     { slot: 'item', when: { status: 'warning' }, expect: { edge: 'warning.border-strong' } },
-    { slot: 'item-icon', expect: { bg: 'neutral.track', fg: 'text.secondary', radius: 'sm', width: 'control-md', height: 'control-md' } },
+    { slot: 'item-icon', expect: { bg: 'neutral.track', fg: 'text.secondary', radius: 'sm', width: 'control-lg', height: 'control-lg' } },
     { slot: 'item-icon', when: { status: 'error' }, expect: { bg: 'danger.soft', fg: 'danger.text' } },
     { slot: 'item-icon', when: { status: 'warning' }, expect: { bg: 'warning.soft', fg: 'warning.text' } },
     { slot: 'item-text', expect: { gap: 4 } },

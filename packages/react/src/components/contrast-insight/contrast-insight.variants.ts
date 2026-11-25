@@ -61,7 +61,7 @@ export const contrastInsightLevelsVariants = cva('mt-8 flex flex-wrap gap-6');
 
 /** One level badge: soft status tint, a check, a triangle or a cross so the result is not only color. */
 export const contrastInsightLevelVariants = cva(
-  'inline-flex h-control-compact-xs items-center gap-4 rounded-sm px-8 text-caption font-semibold transition-colors duration-quick ease-standard [&_svg]:size-icon-xs [&_svg]:flex-none',
+  'inline-flex h-control-compact-sm items-center gap-4 rounded-sm px-8 text-caption font-semibold transition-colors duration-quick ease-standard [&_svg]:size-icon-xs [&_svg]:flex-none',
   {
     variants: {
       result: {

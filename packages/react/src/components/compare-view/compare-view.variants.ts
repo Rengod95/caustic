@@ -34,9 +34,9 @@ export const compareViewLabelVariants = cva('absolute top-10 z-10 grid place-ite
   variants: {
     labelSize: {
       xs: 'h-16 px-6 text-caption font-semibold',
-      sm: 'h-control-compact-2xs px-8 text-caption',
-      md: 'h-control-2xs px-8 text-caption',
-      lg: 'h-control-xs px-10 text-small font-medium',
+      sm: 'h-control-compact-xs px-8 text-caption',
+      md: 'h-control-xs px-8 text-caption',
+      lg: 'h-control-sm px-10 text-small font-medium',
     },
     side: { before: 'left-10', after: 'right-10' },
     labelVariant: {

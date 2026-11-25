@@ -125,7 +125,7 @@ export function Dialog({
       {title != null && children != null ? <DialogBody>{children}</DialogBody> : children}
       {footer != null && <DialogFooter>{footer}</DialogFooter>}
       {frame === 'compact' && showClose && (
-        <Close data-slot="dialog-close" {...(closeLabel !== undefined ? { 'aria-label': closeLabel } : {})} className="absolute right-10 top-10 inline-grid size-control-sm place-items-center rounded-sm text-text-secondary outline-none transition-control press-sm hover:bg-neutral-hover hover:text-text-primary focus-visible:shadow-focus [&_svg]:size-icon-md">
+        <Close data-slot="dialog-close" {...(closeLabel !== undefined ? { 'aria-label': closeLabel } : {})} className="absolute right-10 top-10 inline-grid size-control-md place-items-center rounded-sm text-text-secondary outline-none transition-control press-sm hover:bg-neutral-hover hover:text-text-primary focus-visible:shadow-focus [&_svg]:size-icon-md">
           <X />
         </Close>
       )}
@@ -195,7 +195,7 @@ export function DialogHeader({ className, children, ...props }: ComponentProps<'
   const alert = ctx.kind === 'alert';
   return (
     <div data-slot="dialog-header" className={cn(dialogHeaderVariants({ placement: ctx.placement, dividers: ctx.dividers, size: ctx.size }), className)} {...props}>
-      {ctx.icon != null && <span data-slot="dialog-icon" aria-hidden className={cn('inline-grid size-control-lg shrink-0 place-items-center rounded-md [&_svg]:size-icon-lg', alert ? 'bg-danger-soft text-danger-text' : 'bg-neutral-track text-text-secondary')}>{ctx.icon}</span>}
+      {ctx.icon != null && <span data-slot="dialog-icon" aria-hidden className={cn('inline-grid size-control-xl shrink-0 place-items-center rounded-md [&_svg]:size-icon-lg', alert ? 'bg-danger-soft text-danger-text' : 'bg-neutral-track text-text-secondary')}>{ctx.icon}</span>}
       <div data-slot="dialog-heading" className="grid min-w-0 flex-1 gap-4">{children}</div>
       {ctx.showClose && (
         <DialogClose asChild>

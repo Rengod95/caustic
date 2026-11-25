@@ -18,7 +18,7 @@ export default defineFixture({
           ...specimenRows,
           { name: 'radius.field', from: '6', to: '8' },
           { name: 'space.stack.md', from: '12', to: '16' },
-          { name: 'size.control-md', from: '32', to: '36' },
+          { name: 'size.control-lg', from: '32', to: '36' },
           { name: 'color.accent.solid', from: 'blue.9', to: 'indigo.9' },
         ]} />
       </div>

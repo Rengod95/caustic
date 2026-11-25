@@ -44,7 +44,7 @@ const fontTrigger = (o: ComboboxOptionData | undefined, { mixed }: { mixed: bool
   const f = o ? FONTS[o.value] : undefined;
   return (
     <span className="flex min-w-0 items-center gap-8">
-      <span aria-hidden="true" data-italic={f?.italic || undefined} className="w-control-compact-xs shrink-0 text-center text-title-sm font-normal [font-family:var(--face)] data-[italic]:italic" style={face(f?.css ?? '')}>Aa</span>
+      <span aria-hidden="true" data-italic={f?.italic || undefined} className="w-control-compact-sm shrink-0 text-center text-title-sm font-normal [font-family:var(--face)] data-[italic]:italic" style={face(f?.css ?? '')}>Aa</span>
       <span data-mixed={mixed || undefined} className="min-w-0 truncate text-body font-medium data-[mixed]:italic data-[mixed]:text-text-secondary">{mixed ? 'Mixed' : o?.label}</span>
     </span>
   );

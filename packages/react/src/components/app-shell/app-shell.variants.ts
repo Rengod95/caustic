@@ -59,7 +59,7 @@ export const appShellSkipVariants = cva(
 );
 
 export const appShellTitlebarVariants = cva('flex flex-none items-center', {
-  variants: { size: { xs: 'h-control-md gap-6', sm: 'h-control-lg gap-8', md: 'h-studio-titlebar-h gap-10', lg: 'h-control-xl gap-12' } },
+  variants: { size: { xs: 'h-control-lg gap-6', sm: 'h-control-xl gap-8', md: 'h-studio-titlebar-h gap-10', lg: 'h-control-2xl gap-12' } },
   defaultVariants: { size: 'md' },
 });
 
@@ -103,7 +103,7 @@ export const appShellStageVariants = cva([
 export const appShellOverlayVariants = cva('pointer-events-none absolute inset-0 z-20 *:pointer-events-auto');
 
 /** The statusbar (C-03): a 28px strip under the body, inside the window inset. */
-export const appShellStatusbarVariants = cva('flex h-control-sm flex-none items-center gap-4 font-ui text-body text-text-secondary');
+export const appShellStatusbarVariants = cva('flex h-control-md flex-none items-center gap-4 font-ui text-body text-text-secondary');
 
 export const appShellStatusbarCellVariants = cva('inline-flex min-w-0 items-center gap-6', {
   variants: { align: { start: '', end: 'ms-auto' } },

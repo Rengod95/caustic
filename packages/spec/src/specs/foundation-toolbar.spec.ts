@@ -64,7 +64,7 @@ export default defineSpec({
   },
   styles: [
     { slot: 'root', when: { size: 'xs' }, expect: { padX: 2, padY: 2, gap: 4 } },
-    { slot: 'domain', when: { size: 'xs' }, expect: { minHeight: 'control-md', width: 40, padX: 4, padY: 4, gap: 4 } },
+    { slot: 'domain', when: { size: 'xs' }, expect: { minHeight: 'control-lg', width: 40, padX: 4, padY: 4, gap: 4 } },
     { slot: 'domain-icon', when: { size: 'xs' }, expect: { height: 'icon-sm', width: 'icon-sm' } },
     { slot: 'root', when: { size: 'lg' }, expect: { padX: 8, padY: 8, gap: 12 } },
     { slot: 'root', when: { tone: 'accent' }, expect: { bg: 'accent.tint' } },
@@ -74,9 +74,9 @@ export default defineSpec({
     { slot: 'root', expect: { material: 'regular', radius: 'toolbar', padX: 6, padY: 6, gap: 10, shadow: '4' }, note: 'Owner 2026-10-27: a little more room between the bar line and the domain row.' },
     { slot: 'bar', expect: { gap: 6 } },
     { slot: 'actions', expect: { gap: 2 } },
-    { slot: 'add', expect: { height: 'control-xs', width: 'control-xs', radius: 'sm', fg: 'text.secondary' } },
+    { slot: 'add', expect: { height: 'control-sm', width: 'control-sm', radius: 'sm', fg: 'text.secondary' } },
     { slot: 'domains', expect: { gap: 2, padX: 2, padY: 2 } },
-    { slot: 'domain', expect: { bg: 'transparent', fg: 'text.secondary', radius: 'sm', minHeight: 'control-xl', width: 64, padX: 6, padY: 6, gap: 6, text: 'caption' }, note: 'Owner 2026-10-27: one shared 64px minimum width so Color, Spacing, … read as equal tiles (the fixture labels all fit inside it), and 6px between icon and label.' },
+    { slot: 'domain', expect: { bg: 'transparent', fg: 'text.secondary', radius: 'sm', minHeight: 'control-2xl', width: 64, padX: 6, padY: 6, gap: 6, text: 'caption' }, note: 'Owner 2026-10-27: one shared 64px minimum width so Color, Spacing, … read as equal tiles (the fixture labels all fit inside it), and 6px between icon and label.' },
     { slot: 'domain', when: { state: 'hover' }, expect: { bg: 'neutral.hover', fg: 'text.primary' } },
     { slot: 'domain', when: { state: 'pressed' }, expect: { bg: 'neutral.selected', fg: 'text.primary' }, note: 'The chosen domain: aria-pressed, neutral (owner 2026-10-27, O4: neutral.selected, primary icon and label, no edge; hover on it is neutral.selected-hover; disabled drops the fill). The state sets defaultDomain "color", the FIRST domain of the fixture.' },
     { slot: 'domain', when: { state: 'focus-visible' }, expect: { ring: 'focus' } },
@@ -130,6 +130,6 @@ export default defineSpec({
     'Fixture render(props): families [presentation, behavioral, relationship] with defaultFamily "presentation"; domains color (palette icon), spacing (ruler), sizing (frame), radius (square-dashed), stroke (minus), shadow (layers), typography (type), opacity (eye), labels Color, Spacing, Sizing, Radius, Stroke, Shadow, Type, Opacity; NO domain is chosen in the plain render (so the first domain is the tab stop and nothing is pressed), and the pressed state sets defaultDomain "color" so the FIRST domain is the pressed one; onAdd given; children the Themes Button; actions the settings IconButton; the frame is 560px wide so the row fits without scrolling. Hover and focus-visible are forced on the first domain.',
     'Example "row": the fixture with defaultDomain "color" on the canvas dot-grid stage (padding 28, content centered), layout row. Example "compact": the same toolbar in a 300px wide frame with layout "compact" and the picker showing its closed search field (placeholder "Find a domain").',
     'Radix: none. The domain row roving focus is hand-written, like FloatingBar (open question there: add @radix-ui/react-toolbar, or keep the local hook).',
-    'Token requests: none expected. The domain button minimum height is control-xl (48) and its minimum width the 64px spacing step (owner 2026-10-27: equal tiles); a longer label still grows its tile.',
+    'Token requests: none expected. The domain button minimum height is control-2xl (48) and its minimum width the 64px spacing step (owner 2026-10-27: equal tiles); a longer label still grows its tile.',
   ],
 });

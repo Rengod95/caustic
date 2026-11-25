@@ -57,7 +57,7 @@ export default defineSpec({
     { slot: 'indicator', when: { state: 'selected', tone: 'success' }, expect: { bg: 'success.solid' } },
     { slot: 'trigger', when: { state: 'selected', variant: 'soft' }, expect: { bg: 'accent.soft', fg: 'accent.text', radius: 'sm' } },
     { slot: 'trigger', when: { state: 'selected', variant: 'solid', tone: 'neutral' }, expect: { bg: 'selection.fill', fg: 'selection.on' }, note: 'A neutral solid tab is a selected item and inverts (owner 2026-10-26).' },
-    { slot: 'trigger', when: { size: 'lg' }, expect: { height: 'control-lg', text: 'body' } },
+    { slot: 'trigger', when: { size: 'lg' }, expect: { height: 'control-xl', text: 'body' } },
     { slot: 'trigger', when: { variant: 'soft', radius: 'full' }, expect: { radius: 'full' } },
     { slot: 'list', when: { shadow: '1' }, expect: { shadow: '1' } },
   ],

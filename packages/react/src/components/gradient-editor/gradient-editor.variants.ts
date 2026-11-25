@@ -128,5 +128,5 @@ export const gradientRowVariants = cva(
 );
 
 export const gradientSummaryVariants = cva(
-  'flex h-control-xs cursor-pointer list-none items-center gap-4 text-caption font-semibold text-text-tertiary outline-none focus-visible:shadow-focus [&::-webkit-details-marker]:hidden',
+  'flex h-control-sm cursor-pointer list-none items-center gap-4 text-caption font-semibold text-text-tertiary outline-none focus-visible:shadow-focus [&::-webkit-details-marker]:hidden',
 );

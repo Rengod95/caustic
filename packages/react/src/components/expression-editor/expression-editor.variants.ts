@@ -25,7 +25,7 @@ export const expressionEditorPathVariants = cva('justify-self-start font-mono');
 
 // ghost (default) is today's quiet trigger: secondary text, neutral hover. The other variants follow the button emphasis.
 export const expressionEditorToggleVariants = cva([
-  'inline-flex h-control-sm w-fit cursor-pointer items-center gap-4 rounded-sm px-8 text-left font-ui text-small font-medium text-text-secondary outline-none',
+  'inline-flex h-control-md w-fit cursor-pointer items-center gap-4 rounded-sm px-8 text-left font-ui text-small font-medium text-text-secondary outline-none',
   'transition-control focus-visible:shadow-focus',
   'disabled:pointer-events-none disabled:text-disabled-text',
 ], {

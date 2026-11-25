@@ -50,7 +50,7 @@ export const toggleGroupItem = cva(
         agent: 'data-[state=on]:text-agent-text',
       },
       // Icon targets at 28px and under press with press-sm, larger ones with press (both 0.98).
-      size: { xs: 'size-control-xs press-sm', sm: 'size-control-sm press-sm', md: 'size-control-md press', lg: 'size-control-lg press' },
+      size: { xs: 'size-control-sm press-sm', sm: 'size-control-md press-sm', md: 'size-control-lg press', lg: 'size-control-xl press' },
     },
     defaultVariants: { tone: 'neutral', size: 'md' },
   },

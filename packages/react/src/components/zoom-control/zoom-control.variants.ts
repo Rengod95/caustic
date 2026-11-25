@@ -34,7 +34,7 @@ export const zoomButtonVariants = cva(
     '[&_svg]:size-icon-sm',
   ],
   {
-    variants: { size: { xs: 'size-control-xs', sm: 'size-control-inline', md: 'size-control-sm', lg: 'size-control-md' } },
+    variants: { size: { xs: 'size-control-sm', sm: 'size-control-inline', md: 'size-control-md', lg: 'size-control-lg' } },
     defaultVariants: { size: 'md' },
   },
 );
@@ -63,10 +63,10 @@ export const zoomReadoutVariants = cva(
       size: { xs: '', sm: '', md: '', lg: '' },
     },
     compoundVariants: [
-      { readout: 'menu', size: 'xs', className: 'h-control-xs' },
+      { readout: 'menu', size: 'xs', className: 'h-control-sm' },
       { readout: 'menu', size: 'sm', className: 'h-control-inline' },
-      { readout: 'menu', size: 'md', className: 'h-control-sm' },
-      { readout: 'menu', size: 'lg', className: 'h-control-md' },
+      { readout: 'menu', size: 'md', className: 'h-control-md' },
+      { readout: 'menu', size: 'lg', className: 'h-control-lg' },
     ],
     defaultVariants: { readout: 'menu', tone: 'neutral', size: 'md' },
   },

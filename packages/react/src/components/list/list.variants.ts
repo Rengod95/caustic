@@ -210,7 +210,7 @@ export const listRowVariants = cva(
 
 /** The row box: flex, 12 gap, 14 / 8 padding, minimum height by size. On the li, or on the sliding body of a swipe row. */
 export const listRowBoxVariants = cva('flex items-center gap-12 px-14 py-8', {
-  variants: { size: { xs: 'min-h-control-lg', sm: 'min-h-control-xl', md: 'min-h-list-row', lg: 'min-h-64' } },
+  variants: { size: { xs: 'min-h-control-xl', sm: 'min-h-control-2xl', md: 'min-h-list-row', lg: 'min-h-64' } },
   defaultVariants: { size: 'md' },
 });
 
@@ -455,8 +455,8 @@ export const listAddVariants = cva(
       { surface: 'opaque', size: 'sm', className: 'py-8 text-small font-medium' },
       { surface: 'opaque', size: 'md', className: 'py-10 text-body' },
       { surface: 'opaque', size: 'lg', className: 'py-10 text-body' },
-      { surface: 'grouped', size: 'xs', className: 'min-h-control-lg' },
-      { surface: 'grouped', size: 'sm', className: 'min-h-control-xl' },
+      { surface: 'grouped', size: 'xs', className: 'min-h-control-xl' },
+      { surface: 'grouped', size: 'sm', className: 'min-h-control-2xl' },
       { surface: 'grouped', size: 'md', className: 'min-h-list-row' },
       { surface: 'grouped', size: 'lg', className: 'min-h-64' },
     ],

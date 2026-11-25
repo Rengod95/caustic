@@ -39,7 +39,7 @@ export const changeDetailKindVariants = cva('mr-4 inline-grid min-w-32 place-ite
       del: 'bg-danger-soft text-danger-text',
     },
     variant: { soft: '', solid: '', outline: '', ghost: '' },
-    size: { xs: 'h-16', sm: 'h-16', md: 'h-control-compact-2xs', lg: 'h-control-compact-xs' },
+    size: { xs: 'h-16', sm: 'h-16', md: 'h-control-compact-xs', lg: 'h-control-compact-sm' },
   },
   compoundVariants: [
     { kind: 'mod', variant: 'solid', class: 'bg-info-solid text-info-on' },

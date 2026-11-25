@@ -38,7 +38,7 @@ export const cardStatShapeVariants = cva('', {
  * value). The colour is the tone graphic step, the brighter one, not the text step.
  */
 export const cardStatDeltaVariants = cva(
-  'inline-flex h-control-2xs items-center gap-4 font-ui text-caption font-semibold [&_svg]:size-12',
+  'inline-flex h-control-xs items-center gap-4 font-ui text-caption font-semibold [&_svg]:size-12',
   {
     variants: {
       deltaTone: {

@@ -45,9 +45,9 @@ export const inputVariants = cva(
       addons: { true: '', false: '' },
     },
     compoundVariants: [
-      { variant: 'sunken', size: 'sm', className: 'h-control-md rounded-md px-10' },
-      { variant: 'sunken', size: 'md', className: 'h-control-md rounded-md px-10' },
-      { variant: 'sunken', size: 'lg', className: 'h-control-md rounded-md px-10' },
+      { variant: 'sunken', size: 'sm', className: 'h-control-lg rounded-md px-10' },
+      { variant: 'sunken', size: 'md', className: 'h-control-lg rounded-md px-10' },
+      { variant: 'sunken', size: 'lg', className: 'h-control-lg rounded-md px-10' },
       // solid × tone
       { variant: 'solid', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-accent-border-strong)]' },
       { variant: 'solid', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-border-strong)]' },

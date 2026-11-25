@@ -26,10 +26,10 @@ export const buttonVariants = cva(
       // the fields take the control scale, so this changes nothing there) for a button beside a field.
       fieldHeight: { true: '', false: '' },
       size: {
-        xs: 'h-control-xs gap-4 px-8 text-small font-medium rounded-sm [&_svg]:size-icon-sm',
-        sm: 'h-control-sm gap-6 px-10 text-body font-medium rounded-md [&_svg]:size-icon-md',
-        md: 'h-control-md gap-6 px-12 text-body font-medium rounded-md [&_svg]:size-icon-md',
-        lg: 'h-control-lg gap-6 px-16 text-body font-medium rounded-md [&_svg]:size-icon-md',
+        xs: 'h-control-sm gap-4 px-8 text-small font-medium rounded-sm [&_svg]:size-icon-sm',
+        sm: 'h-control-md gap-6 px-10 text-body font-medium rounded-md [&_svg]:size-icon-md',
+        md: 'h-control-lg gap-6 px-12 text-body font-medium rounded-md [&_svg]:size-icon-md',
+        lg: 'h-control-xl gap-6 px-16 text-body font-medium rounded-md [&_svg]:size-icon-md',
       },
     },
     compoundVariants: [

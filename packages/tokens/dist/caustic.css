@@ -534,22 +534,22 @@
   --cs-radius-full: 999px;
 
   /* size */
-  --cs-control-2xs: 20px;
-  --cs-control-xs: 24px;
-  --cs-control-sm: 28px;
-  --cs-control-md: 32px;
-  --cs-control-lg: 40px;
-  --cs-control-xl: 48px;
+  --cs-control-xs: 20px;
+  --cs-control-sm: 24px;
+  --cs-control-md: 28px;
+  --cs-control-lg: 32px;
+  --cs-control-xl: 40px;
+  --cs-control-2xl: 48px;
   --cs-field-xs: 32px;
   --cs-field-sm: 36px;
   --cs-field-md: 40px;
   --cs-field-lg: 44px;
-  --cs-control-compact-2xs: 18px;
-  --cs-control-compact-xs: 22px;
-  --cs-control-compact-sm: 24px;
-  --cs-control-compact-md: 28px;
-  --cs-control-compact-lg: 36px;
-  --cs-control-compact-xl: 44px;
+  --cs-control-compact-xs: 18px;
+  --cs-control-compact-sm: 22px;
+  --cs-control-compact-md: 24px;
+  --cs-control-compact-lg: 28px;
+  --cs-control-compact-xl: 36px;
+  --cs-control-compact-2xl: 44px;
   --cs-field-compact-xs: 28px;
   --cs-field-compact-sm: 32px;
   --cs-field-compact-md: 36px;
@@ -2517,12 +2517,12 @@
 }
 
 :root[data-density="compact"] {
-  --cs-control-2xs: 18px;
-  --cs-control-xs: 22px;
-  --cs-control-sm: 24px;
-  --cs-control-md: 28px;
-  --cs-control-lg: 36px;
-  --cs-control-xl: 44px;
+  --cs-control-xs: 18px;
+  --cs-control-sm: 22px;
+  --cs-control-md: 24px;
+  --cs-control-lg: 28px;
+  --cs-control-xl: 36px;
+  --cs-control-2xl: 44px;
   --cs-field-xs: 28px;
   --cs-field-sm: 32px;
   --cs-field-md: 36px;

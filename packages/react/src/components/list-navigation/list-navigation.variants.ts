@@ -45,15 +45,15 @@ export const listNavigationHeading = cva('flex items-center justify-between', {
 /**
  * The heading action wrapper. The IconButton xs box is 24 around a 14 glyph, so with the box on the 10px end padding the
  * glyph sat 5px inside the counts and chevrons of the items (owner 2026-10-28: the + did not line up). The wrapper pulls the
- * box out by that 5px, (control-xs − icon-sm) / 2, so the glyph's end edge lands on the item column; the hit area is unchanged.
+ * box out by that 5px, (control-sm − icon-sm) / 2, so the glyph's end edge lands on the item column; the hit area is unchanged.
  * pages keeps page-list's header: the button box ends on the column edge (the rows there have no end padding to match).
  */
 export const listNavigationHeadingAction = cva('flex items-center', {
   variants: {
     kind: {
-      navigation: '-me-[calc((var(--cs-control-xs)-var(--cs-icon-sm))/2)]',
+      navigation: '-me-[calc((var(--cs-control-sm)-var(--cs-icon-sm))/2)]',
       pages: '',
-      sessions: '-me-[calc((var(--cs-control-xs)-var(--cs-icon-sm))/2)]',
+      sessions: '-me-[calc((var(--cs-control-sm)-var(--cs-icon-sm))/2)]',
     },
   },
   defaultVariants: { kind: 'navigation' },
@@ -93,18 +93,18 @@ export const listNavigationLink = cva(
       size: { xs: '', sm: '', md: '', lg: '' },
     },
     compoundVariants: [
-      { kind: 'navigation', size: 'xs', className: 'h-control-sm text-small font-medium' },
+      { kind: 'navigation', size: 'xs', className: 'h-control-md text-small font-medium' },
       { kind: 'navigation', size: 'sm', className: 'h-menu-item text-body' },
       { kind: 'navigation', size: 'md', className: 'h-tab-h text-body' },
-      { kind: 'navigation', size: 'lg', className: 'h-control-lg text-body font-medium' },
-      { kind: 'pages', size: 'xs', className: 'h-control-sm text-caption' },
-      { kind: 'pages', size: 'sm', className: 'h-control-md text-small font-medium' },
+      { kind: 'navigation', size: 'lg', className: 'h-control-xl text-body font-medium' },
+      { kind: 'pages', size: 'xs', className: 'h-control-md text-caption' },
+      { kind: 'pages', size: 'sm', className: 'h-control-lg text-small font-medium' },
       { kind: 'pages', size: 'md', className: 'h-menu-item text-body' },
-      { kind: 'pages', size: 'lg', className: 'h-control-lg text-body' },
-      { kind: 'sessions', size: 'xs', className: 'h-control-xs text-caption' },
-      { kind: 'sessions', size: 'sm', className: 'h-control-sm text-body' },
-      { kind: 'sessions', size: 'md', className: 'h-control-md text-body' },
-      { kind: 'sessions', size: 'lg', className: 'h-control-lg text-body' },
+      { kind: 'pages', size: 'lg', className: 'h-control-xl text-body' },
+      { kind: 'sessions', size: 'xs', className: 'h-control-sm text-caption' },
+      { kind: 'sessions', size: 'sm', className: 'h-control-md text-body' },
+      { kind: 'sessions', size: 'md', className: 'h-control-lg text-body' },
+      { kind: 'sessions', size: 'lg', className: 'h-control-xl text-body' },
     ],
     defaultVariants: { kind: 'navigation', size: 'md' },
   },
@@ -160,7 +160,7 @@ export const listNavigationCheck = cva('size-icon-sm animate-pop stroke-[2.5]');
  */
 export const listNavigationCount = cva('ms-auto shrink-0 font-ui', {
   variants: {
-    hot: { true: 'grid h-control-compact-2xs min-w-control-compact-2xs place-items-center rounded-full px-6 font-semibold', false: '' },
+    hot: { true: 'grid h-control-compact-xs min-w-control-compact-xs place-items-center rounded-full px-6 font-semibold', false: '' },
     kind: {
       navigation: 'text-caption tabular-nums',
       pages: 'text-caption',
@@ -250,7 +250,7 @@ export const listNavigationSubLink = cva(
   ],
   {
     variants: {
-      size: { xs: 'h-control-xs text-caption', sm: 'h-control-sm text-small font-medium', md: 'h-menu-item text-body', lg: 'h-control-md text-body' },
+      size: { xs: 'h-control-sm text-caption', sm: 'h-control-md text-small font-medium', md: 'h-menu-item text-body', lg: 'h-control-lg text-body' },
       // The row begins at its list's start padding (right of the guides); one tree indent inside it the text lands under the
       // parent label on level 2 (22 + 14 = 36) and one tree indent further on level 3 (36 + 14 = 50), as before.
       depth: { 2: 'ps-tree-indent', 3: 'ps-tree-indent' },

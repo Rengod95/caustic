@@ -55,7 +55,7 @@ export default defineSpec({
     { slot: 'item', when: { tone: 'success' }, expect: { fg: 'success.text' } },
     { slot: 'root', when: { radius: 'xl' }, expect: { radius: 'md' } },
     { slot: 'root', when: { shadow: '2' }, expect: { shadow: '2' } },
-    { slot: 'item', when: { size: 'lg' }, expect: { height: 'control-lg', text: 'body' } },
+    { slot: 'item', when: { size: 'lg' }, expect: { height: 'control-xl', text: 'body' } },
     { slot: 'root', expect: { material: 'thick', radius: 'md', padX: 4, padY: 4, gap: 4, shadow: '4' } },
     { slot: 'heading', expect: { fg: 'text.tertiary', text: 'caption', padX: 8, padY: 6 }, note: 'Owner 2026-10-28 (C): the uppercase tracked caption, as the List heading, so the groups read at a glance (menuHeadingVariants case caps; Select still uses case label). Padding 5 8 with 3px / 1px margins.' },
     { slot: 'item', expect: { height: 'size-menu-item', padX: 8, gap: 8, radius: 'md', text: 'body', fg: 'text.primary' } },

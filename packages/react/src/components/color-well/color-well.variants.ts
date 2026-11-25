@@ -12,7 +12,7 @@ export const colorWellVariants = cva(
   {
     variants: {
       appearance: { flat: '', checker: 'checker' },
-      size: { xs: 'size-16 rounded-xs', sm: 'size-control-2xs rounded-sm', md: 'size-control-md rounded-sm', lg: 'size-control-lg rounded-md' },
+      size: { xs: 'size-16 rounded-xs', sm: 'size-control-xs rounded-sm', md: 'size-control-lg rounded-sm', lg: 'size-control-xl rounded-md' },
       // Common props (lib/common-props.ts): variant and tone draw the edge on the paint layer (colorWellPaintVariants);
       // radius / shadow are applied by ColorWell with radiusClass / shadowClass after these classes.
       variant: { solid: '', soft: '', outline: '', ghost: '' },

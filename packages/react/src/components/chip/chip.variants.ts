@@ -46,10 +46,10 @@ export const chipVariants = cva(
       tone: { neutral: '', accent: '', info: '', success: '', warning: '', danger: '', agent: '' },
       shape: { pill: 'rounded-full', rounded: '' },
       size: {
-        xs: 'h-control-compact-2xs gap-4 px-6 text-caption font-medium',
-        sm: 'h-control-2xs gap-6 px-8 text-caption font-medium',
-        md: 'h-control-xs gap-6 px-8 text-small font-medium',
-        lg: 'h-control-sm gap-6 px-10 text-body font-medium',
+        xs: 'h-control-compact-xs gap-4 px-6 text-caption font-medium',
+        sm: 'h-control-xs gap-6 px-8 text-caption font-medium',
+        md: 'h-control-sm gap-6 px-8 text-small font-medium',
+        lg: 'h-control-md gap-6 px-10 text-body font-medium',
       },
       // Common props (lib/common-props.ts): the axes mirror the spec; Chip applies radiusClass / shadowClass after its own
       // classes, so unset keeps the pill (or rounded-form md) radius and no elevation.

@@ -5,13 +5,13 @@ import { Separator } from './separator.tsx';
 
 export default defineFixture({
   id: 'separator',
-  render: props => <div className="flex h-control-sm w-240 items-center"><Separator decorative={false} {...props} /></div>,
+  render: props => <div className="flex h-control-md w-240 items-center"><Separator decorative={false} {...props} /></div>,
   examples: {
     'separator-and-spinner': () => (
       <div className="grid gap-14">
         <Separator />
         <Separator label="or continue with" />
-        <div className="flex h-control-sm flex-wrap items-center gap-12">
+        <div className="flex h-control-md flex-wrap items-center gap-12">
           <span className="text-small">Draft</span><Separator orientation="vertical" />
           <span className="text-small">3 frames</span><Separator orientation="vertical" />
           <span className="text-small">Edited 2m ago</span>

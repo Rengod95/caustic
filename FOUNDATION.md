@@ -217,6 +217,37 @@ hover, pressed, selected는 아래 면 위에 겹치는 반투명 층(`fill-hove
 - 제목과 라벨 옆의 개수는 글자로 쓴다. 개수 배지 컴포넌트는 두지 않는다.
 - 설명은 `text-secondary`, 메타는 `text-tertiary`로 쓴다. 목록 제목은 medium(500)이다.
 
+## Style props 규격 (결정 D8)
+
+모든 active 컴포넌트는 아래 규격으로 style props를 둔다. 스펙의 `variants`와 `sizes`가 기준이고, 문서 사이트의 Playground는 스펙을 그대로 읽어 모든 축을 조작하게 한다.
+
+**1. 축은 모양이 실제로 바뀔 때만 둔다.** 화면에서 차이가 없는 축은 그 컴포넌트에 두지 않는다. 1.0처럼 모든 컴포넌트에 공통 축을 기계적으로 붙이지 않는다.
+
+**2. 공통 축은 이름과 값을 고정한다.** 공통 축을 두는 컴포넌트는 아래 값 가운데 일부만 쓸 수 있고, 새 값을 더하지 않는다.
+
+| 축 | 값 | 기준 |
+|---|---|---|
+| `size` | `xs` `sm` `md` `lg` `xl` | 컨트롤은 `control-*` 높이(20, 24, 28, 32, 40), 행은 `row-*` 높이를 따른다. 기본값은 `md`다 |
+| `tone` | `neutral` `success` `warning` `danger` `info` | 상태 색만 나타낸다. `agent`, `accent`는 없다. 강조는 `variant="solid"`와 `neutral`(잉크)로 나타낸다 |
+| `variant` | `solid` `soft` `outline` `ghost` | 공통 네 값이다. 컴포넌트 고유 값은 스펙의 `description`에 이유를 적고 따로 둔다(예: tabs `underline`, input `sunken`, card `dashed`) |
+| `radius` | `none` `xs` `sm` `md` `lg` `xl` `full` | 모서리 토큰 이름과 같다. 모서리를 바꿀 이유가 있는 컴포넌트(카드, 칩, 단추류, 떠 있는 패널)에만 둔다 |
+| `shadow` | `none` `sm` `md` `lg` | "깊이" 표의 높이 그림자와 같다. 떠 있는 컴포넌트(카드, popover, menu, dialog, toast, floating-bar)에만 둔다 |
+
+**3. 고유 축은 정해진 이름만 쓴다.**
+
+| 축 | 뜻 | 예 |
+|---|---|---|
+| `placement` | 화면이나 기준 요소에 대한 위치 | dialog center/right/bottom, side-panel start/end |
+| `orientation` | 배치 방향 | horizontal/vertical |
+| `kind` | 내용의 종류 | code-diff add/remove, agent-request proposal/review |
+| `status` | 진행 상태 | pending/answered, idle/working |
+| `author` | 말한 쪽 | user/agent/system |
+| `layout` | 안쪽 배치 모양 | alert inline/page, choice-group card/tile |
+
+이 표에 없는 축이 필요하면 먼저 이 표에 더한다. 같은 뜻을 다른 이름으로 두지 않는다.
+
+**4. 다른 축과 뜻이 겹치는 축은 합친다.** meter `level`과 card-stat `deltaTone`은 `tone`으로, chip `shape`는 `radius`로, side-panel `side`는 `placement`로, choice-group `appearance`는 `layout`으로 합친다. accent가 없어지면서 뜻이 사라진 `eyebrowStyle`, `iconTone`, `selectedFill`과 자식 내용으로 알 수 있는 segmented-control `content`는 지운다.
+
 ## 브라우저 기준
 
 OKLCH, `color-mix()`, `linear()` 곡선: Chrome·Edge 113 이상, Safari 17 이상, Firefox 128 이상. squircle 모서리는 Chromium 139 이상이 필요하고, 그 밖에서는 위에 적은 대로 원호로 그린다.

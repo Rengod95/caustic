@@ -74,13 +74,13 @@ export const sidePanelVariants = cva(
 );
 
 /**
- * Header row. size steps its height and the title (md = control-xl 48 / title-4, today). The component passes
+ * Header row. size steps its height and the title (md = control-2xl 48 / title-4, today). The component passes
  * dividers only once the body has scrolled, so the hairline never doubles a first row's own line at rest.
  */
 export const sidePanelHeaderVariants = cva('group/side-panel-header flex flex-none items-center gap-8 border-b px-inset-regular-x transition-colors duration-quick ease-standard', {
   variants: {
     dividers: { true: 'border-border-subtle', false: 'border-transparent' },
-    size: { xs: 'min-h-control-md py-4', sm: 'min-h-control-lg py-6', md: 'min-h-control-xl py-8', lg: 'min-h-control-xl py-10' },
+    size: { xs: 'min-h-control-lg py-4', sm: 'min-h-control-xl py-6', md: 'min-h-control-2xl py-8', lg: 'min-h-control-2xl py-10' },
   },
   defaultVariants: { dividers: true, size: 'md' },
 });

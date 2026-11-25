@@ -51,7 +51,7 @@ export const strokeEditorEndsRowVariants = cva('col-span-3 grid grid-cols-subgri
 export const strokeEditorExtraRowVariants = cva('col-span-3 grid grid-cols-subgrid items-center');
 
 /** Section 2: the preview line in its own neutral.well, 32px high, inset 12px. */
-export const strokeEditorPreviewVariants = cva('grid h-control-md items-center rounded-sm bg-neutral-well px-12');
+export const strokeEditorPreviewVariants = cva('grid h-control-lg items-center rounded-sm bg-neutral-well px-12');
 
 /** Section 3: the side widths, under a divider.line rule. */
 export const strokeEditorWidthsVariants = cva('flex min-w-0 flex-col gap-8 border-t border-divider-line pt-12');

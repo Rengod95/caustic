@@ -77,7 +77,7 @@ export const constraintsListboxVariants = cva('absolute inset-x-0 top-full z-10 
 
 /** One option; the selected one inverts (selected utility). */
 export const constraintsOptionVariants = cva(
-  'flex h-control-sm cursor-pointer items-center justify-between gap-8 rounded-sm bg-transparent px-8 text-left outline-none hover:bg-neutral-hover focus-visible:shadow-focus aria-selected:not-disabled:selected aria-selected:not-disabled:hover:bg-selection-fill-hover transition-control press',
+  'flex h-control-md cursor-pointer items-center justify-between gap-8 rounded-sm bg-transparent px-8 text-left outline-none hover:bg-neutral-hover focus-visible:shadow-focus aria-selected:not-disabled:selected aria-selected:not-disabled:hover:bg-selection-fill-hover transition-control press',
 );
 
 export const constraintsColumnVariants = cva('grid gap-8');

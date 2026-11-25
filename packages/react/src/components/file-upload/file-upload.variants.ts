@@ -94,7 +94,7 @@ export const fileItemVariants = cva(
 export type FileItemVariantProps = VariantProps<typeof fileItemVariants>;
 
 /** The 32px file-type tile: neutral.track / secondary; a failed file danger.soft / danger.text, a warning warning.soft / warning.text (owner 2026-10-27, proposal C). */
-export const fileItemIconVariants = cva('grid size-control-md place-items-center rounded-sm [&_svg]:size-icon-sm', {
+export const fileItemIconVariants = cva('grid size-control-lg place-items-center rounded-sm [&_svg]:size-icon-sm', {
   variants: {
     status: {
       done: 'bg-neutral-track text-text-secondary', uploading: 'bg-neutral-track text-text-secondary',

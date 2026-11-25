@@ -62,7 +62,7 @@ export const foundationToolbarDomainsVariants = cva([
 ]);
 
 export const foundationToolbarDomainVariants = cva([
-  'inline-flex min-h-control-xl min-w-64 shrink-0 cursor-pointer select-none flex-col items-center justify-center gap-6 whitespace-nowrap rounded-sm p-6 font-ui text-caption font-medium text-text-secondary outline-none',
+  'inline-flex min-h-control-2xl min-w-64 shrink-0 cursor-pointer select-none flex-col items-center justify-center gap-6 whitespace-nowrap rounded-sm p-6 font-ui text-caption font-medium text-text-secondary outline-none',
   'transition-control press',
   'hover:bg-neutral-hover hover:text-text-primary focus-visible:shadow-focus',
   // The chosen domain is neutral (owner 2026-10-27, O4): neutral-selected fill, primary icon and label, no edge.
@@ -73,7 +73,7 @@ export const foundationToolbarDomainVariants = cva([
   // The domain tile steps with the toolbar size: height 32, 40 and 48 (md and lg) minimum, padding 4 below md. Every tile
   // shares one minimum width wide enough for the usual labels (owner 2026-10-27), so the row reads as equal tiles: 40, 48,
   // 64 (md and lg). Icon to label: 6px (4 at xs).
-  variants: { size: { xs: 'min-h-control-md min-w-40 gap-4 p-4', sm: 'min-h-control-lg min-w-48 p-4', md: '', lg: '' } },
+  variants: { size: { xs: 'min-h-control-lg min-w-40 gap-4 p-4', sm: 'min-h-control-xl min-w-48 p-4', md: '', lg: '' } },
   defaultVariants: { size: 'md' },
 });
 

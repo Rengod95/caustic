@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 // Common props (owner 2026-10-26). variant is the row emphasis: ghost = no fill until hover (today); soft = the tone soft
 // row; outline = a 1px tone border edge; solid = a raised control row with the control edge. tone colours the soft /
 // outline row. radius / shadow shape the row (null when unset keeps md and flat). size steps the row height (field-
-// compact sm / md / lg; control-md at xs) and the label type (md = 36px / ui-sm, today).
+// compact sm / md / lg; control-lg at xs) and the label type (md = 36px / ui-sm, today).
 export const stackRowVariants = cva(
   'animate-rise transition-control group/stack-row grid grid-cols-[auto_1fr_auto_auto] items-center gap-6 rounded-sm pl-4 pr-2 font-ui',
   {
@@ -20,7 +20,7 @@ export const stackRowVariants = cva(
         xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
       },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-      size: { xs: 'h-control-md', sm: 'h-field-compact-sm', md: 'h-field-compact-md', lg: 'h-field-compact-lg' },
+      size: { xs: 'h-control-lg', sm: 'h-field-compact-sm', md: 'h-field-compact-md', lg: 'h-field-compact-lg' },
       // A row that acts as one target (it has an onClick, and is not disabled or reserved) presses like a control.
       pressable: { true: 'press', false: '' },
     },
@@ -50,7 +50,7 @@ export const stackRowLeadVariants = cva('inline-flex shrink-0 transition-control
   variants: {
     lead: {
       swatch: 'group-data-[state=hidden]/stack-row:opacity-64',
-      icon: 'size-control-2xs place-items-center rounded-xs bg-neutral-track text-text-secondary [&_svg]:size-icon-sm group-data-[state=hidden]/stack-row:text-disabled-text',
+      icon: 'size-control-xs place-items-center rounded-xs bg-neutral-track text-text-secondary [&_svg]:size-icon-sm group-data-[state=hidden]/stack-row:text-disabled-text',
     },
   },
   defaultVariants: { lead: 'swatch' },

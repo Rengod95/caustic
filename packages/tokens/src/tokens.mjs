@@ -269,9 +269,9 @@ export const inset = { compact: [12, 12], regular: [16, 16] };
 export const radius = { none: 0, xs: 4, sm: 8, md: 14, lg: 20, xl: 24, full: 999 };
 
 export const size = {
-  control: { '2xs': 20, xs: 24, sm: 28, md: 32, lg: 40, xl: 48 },
-  'control-compact': { '2xs': 18, xs: 22, sm: 24, md: 28, lg: 36, xl: 44 },
-  // xs is the field of an xs control row (32 = control-md, so xs fields sit with md buttons by default).
+  control: { xs: 20, sm: 24, md: 28, lg: 32, xl: 40, '2xl': 48 },
+  'control-compact': { xs: 18, sm: 22, md: 24, lg: 28, xl: 36, '2xl': 44 },
+  // xs is the field of an xs control row (32 = control-lg, so xs fields sit with md buttons by default).
   field: { xs: 32, sm: 36, md: 40, lg: 44 },
   'field-compact': { xs: 28, sm: 32, md: 36, lg: 40 },
   icon: { xs: 12, sm: 14, md: 16, lg: 20, xl: 24 },

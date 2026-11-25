@@ -87,7 +87,7 @@ export default defineSpec({
   },
   styles: [
     { slot: 'root', expect: { gap: 4, text: 'body' }, note: '3px (owner 2026-10-27: the 1px rows were too tight).' },
-    { slot: 'row', expect: { height: 'control-sm', padX: 6, gap: 6, radius: 'sm', fg: 'text.secondary', text: 'body' }, note: 'Specimen radius is 7px (between sm 6 and md 8); md is used. Left padding is 6px + depth x 14px, set through --depth (size-tree-indent). The icon in the specimen is 15px in the tree and 14px in the plain list; 14 (icon-sm) is used for both.' },
+    { slot: 'row', expect: { height: 'control-md', padX: 6, gap: 6, radius: 'sm', fg: 'text.secondary', text: 'body' }, note: 'Specimen radius is 7px (between sm 6 and md 8); md is used. Left padding is 6px + depth x 14px, set through --depth (size-tree-indent). The icon in the specimen is 15px in the tree and 14px in the plain list; 14 (icon-sm) is used for both.' },
     { slot: 'row', when: { state: 'hover' }, expect: { bg: 'neutral.hover' } },
     { slot: 'row', when: { state: 'focus-visible' }, expect: { ring: 'focus' }, note: 'Inset ring on the focused row.' },
     { slot: 'row', when: { state: 'selected' }, expect: { bg: 'neutral.pressed', fg: 'text.primary' }, note: 'Neutral selection (owner 2026-10-27, O3 = decision 3 B), one step lighter than neutral.selected (owner follow-up: the checked rows read too dark): neutral.pressed, primary text, the check, no edge; neutral.selected under the pointer; focus is the plain ring.' },
@@ -100,7 +100,7 @@ export default defineSpec({
     { slot: 'icon', when: { state: 'component' }, expect: { fg: 'category.component' } },
     { slot: 'icon', when: { state: 'hidden' }, expect: { fg: 'disabled.text' } },
     { slot: 'label', when: { state: 'hidden' }, expect: { fg: 'disabled.text' } },
-    { slot: 'tag', expect: { bg: 'category.component-soft', fg: 'category.component', height: 'control-compact-2xs', padX: 6, radius: 'xs', text: 'caption' }, note: '8px leading margin (14px from the name with the row gap).' },
+    { slot: 'tag', expect: { bg: 'category.component-soft', fg: 'category.component', height: 'control-compact-xs', padX: 6, radius: 'xs', text: 'caption' }, note: '8px leading margin (14px from the name with the row gap).' },
     { slot: 'end', expect: { gap: 4 } },
     { slot: 'check', when: { state: 'selected' }, expect: { fg: 'text.primary', height: 'icon-sm', width: 'icon-sm' }, note: 'The selection mark beside the neutral fill. currentColor glyph, stroke 1.75 like the other end glyphs.' },
     { slot: 'check', when: { state: 'multi-selected' }, expect: { fg: 'text.primary', height: 'icon-sm', width: 'icon-sm' }, note: 'Every selected row carries the check, primary or not.' },
@@ -112,7 +112,7 @@ export default defineSpec({
     { slot: 'lock', expect: { fg: 'text.tertiary', height: 'icon-sm', width: 'icon-sm' } },
     { slot: 'lock', when: { state: 'locked' }, expect: { fg: 'disabled.text' } },
     { slot: 'drop-indicator', when: { state: 'drop-before' }, expect: { bg: 'accent.solid', height: 2, radius: 'xs' }, note: 'The 8px dot at its start is a ring of the same color (surface fill, 1.5px accent ring).' },
-    { slot: 'ghost', expect: { material: 'thick', shadow: '4', radius: 'sm', height: 'control-sm', padX: 10, gap: 6, text: 'body' } },
+    { slot: 'ghost', expect: { material: 'thick', shadow: '4', radius: 'sm', height: 'control-md', padX: 10, gap: 6, text: 'body' } },
     { slot: 'row', when: { state: 'drop-inside', tone: 'danger' }, expect: { bg: 'danger.soft' }, note: 'The dashed outline takes danger.border-strong.' },
     { slot: 'row', when: { state: 'drop-inside', variant: 'outline' }, expect: { edge: 'accent.solid' }, note: 'The outline variant keeps the 1.5px solid edge (opt-in).' },
     { slot: 'row', when: { state: 'drop-inside', variant: 'solid' }, expect: { bg: 'accent.solid', fg: 'accent.on' } },
@@ -120,7 +120,7 @@ export default defineSpec({
     { slot: 'row', when: { state: 'selected', tone: 'danger' }, expect: { bg: 'neutral.pressed' }, note: 'Selection never takes the tone.' },
     { slot: 'row', when: { radius: 'sm' }, expect: { radius: 'sm' } },
     { slot: 'root', when: { shadow: '2' }, expect: { shadow: '2' } },
-    { slot: 'row', when: { size: 'lg' }, expect: { height: 'control-md', text: 'body' } },
+    { slot: 'row', when: { size: 'lg' }, expect: { height: 'control-lg', text: 'body' } },
   ],
   behavior: {
     keyboard: {

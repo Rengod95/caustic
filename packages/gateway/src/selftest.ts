@@ -61,13 +61,13 @@ const mutations: Mutation[] = [
   { name: 'literal color', file: V, from: 'bg-ink-solid text-ink-on', to: 'bg-[#111318] text-ink-on', expect: ['G2:arbitrary-value', 'G3:tokens'], skip: 'G4' },
   { name: 'non-token color', file: V, from: 'bg-danger-soft text-danger-text', to: 'bg-red-500 text-danger-text', expect: ['G2:non-token-class'], skip: 'G4' },
   { name: 'wrong hover token', file: V, from: 'hover:bg-ink-solid-hover', to: 'hover:bg-ink-solid', expect: ['G3:tokens'], skip: 'G4' },
-  { name: 'off-scale padding', file: V, from: 'h-control-md gap-1.5 px-3', to: 'h-control-md gap-1.5 px-9', expect: ['G2:space-scale', 'G3:tokens'] }, // 36px: between scale steps 8 and 10
-  { name: 'wrong radius', file: V, from: 'h-control-md gap-1.5 px-3 text-ui-strong rounded-md', to: 'h-control-md gap-1.5 px-3 text-ui-strong rounded-xl', expect: ['G3:tokens'], skip: 'G4' },
+  { name: 'off-scale padding', file: V, from: 'h-control-lg gap-1.5 px-3', to: 'h-control-lg gap-1.5 px-9', expect: ['G2:space-scale', 'G3:tokens'] }, // 36px: between scale steps 8 and 10
+  { name: 'wrong radius', file: V, from: 'h-control-lg gap-1.5 px-3 text-ui-strong rounded-md', to: 'h-control-lg gap-1.5 px-3 text-ui-strong rounded-xl', expect: ['G3:tokens'], skip: 'G4' },
   { name: 'missing variant value', file: V, from: "        ghost: 'bg-transparent", to: "        quiet: 'bg-transparent", expect: ['G2:variants'], skip: 'G4' },
   { name: 'spectrum outside agent', file: V, from: "ink: 'bg-ink-solid", to: "ink: 'agent-rim bg-ink-solid", expect: ['G5:P2 spectrum'], skip: 'G4' },
   { name: 'gradient on a button', file: V, from: "secondary: 'bg-control-raised", to: "secondary: 'bg-linear-to-b bg-control-raised", expect: ['G5:P3 flat'], skip: 'G4' },
   { name: 'dark: variant', file: V, from: 'hover:bg-control-raised-hover', to: 'hover:bg-control-raised-hover dark:bg-ink-solid', expect: ['G2:no-dark-variant'], skip: 'G4' },
-  { name: 'spacing calc loophole', file: V, from: 'h-control-md gap-1.5 px-3', to: 'h-control-md gap-1.5 px-[calc(var(--spacing)*7)]', expect: ['G2:space-scale'], skip: 'G3,G4,G5' },
+  { name: 'spacing calc loophole', file: V, from: 'h-control-lg gap-1.5 px-3', to: 'h-control-lg gap-1.5 px-[calc(var(--spacing)*7)]', expect: ['G2:space-scale'], skip: 'G3,G4,G5' },
   { name: 'misspelt token variable', file: V, from: 'bg-danger-soft text-danger-text', to: 'bg-[var(--cs-color-danger-sofft)] text-danger-text', expect: ['G2:unknown-var'], skip: 'G3,G4,G5' },
   { name: 'missing data-slot', file: C, from: 'data-slot="button"\n', to: '\n', expect: ['G2:data-slot', 'G3:anatomy'], skip: 'G4' },
   { name: 'loading does not block click', file: C, from: 'onClick={inert ? undefined : onClick}', to: 'onClick={disabled ? undefined : onClick}', expect: ['G3:behavior'], skip: 'G4' },

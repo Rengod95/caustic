@@ -59,7 +59,7 @@ export default defineSpec({
     { slot: 'ratio', expect: { fg: 'text.primary', text: 'display' }, note: 'Tabular numerals.' },
     { slot: 'unit', expect: { fg: 'success.text', text: 'body', weight: 500 }, note: 'Owner 2026-10-27 (proposal A): the unit takes the text colour of the best result reached (success when a level passes, warning when only AA large does, danger when none), data-result on the slot.' },
     { slot: 'levels', expect: { gap: 6 } },
-    { slot: 'level', expect: { bg: 'success.soft', fg: 'success.text', radius: 'sm', height: 'control-compact-xs', padX: 8, gap: 4, text: 'caption' }, note: 'The glyph is 11px with a 3px stroke in the specimen; icon-xs (12) is used.' },
+    { slot: 'level', expect: { bg: 'success.soft', fg: 'success.text', radius: 'sm', height: 'control-compact-sm', padX: 8, gap: 4, text: 'caption' }, note: 'The glyph is 11px with a 3px stroke in the specimen; icon-xs (12) is used.' },
     { slot: 'level', when: { result: 'warning' }, expect: { bg: 'warning.soft', fg: 'warning.text' } },
     { slot: 'level', when: { result: 'fail' }, expect: { bg: 'danger.soft', fg: 'danger.text' } },
     { slot: 'sample', expect: { text: 'title-lg', radius: 'md', height: 'size-contrast-sample-h', width: 'size-contrast-sample-w', edge: 'swatch.edge' }, note: 'The "Aa" uses the sample text role (22 / 26, 600). Specimen edge is 8% black; swatch.edge is 10%.' },

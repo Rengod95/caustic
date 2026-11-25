@@ -26,7 +26,7 @@ export const StyleExpect = z.object({
   ring: z.enum(['focus', 'focus-field', 'none']).optional().describe('focus treatment present in box-shadow'),
   shadow: z.string().optional().describe('box-shadow contains elevation-N'),
   radius: z.string().optional().describe('border-radius = radius token key (md, xl, panel, toolbar, full…)'),
-  height: z.union([z.string(), z.number()]).optional().describe('height = size token (control-md, field-md, icon-md) or px number'),
+  height: z.union([z.string(), z.number()]).optional().describe('height = size token (control-lg, field-md, icon-md) or px number'),
   minHeight: z.union([z.string(), z.number()]).optional(),
   width: z.union([z.string(), z.number()]).optional(),
   padX: z.union([z.string(), z.number()]).optional().describe('padding-inline: px number or inset token'),

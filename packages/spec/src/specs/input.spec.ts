@@ -64,7 +64,7 @@ export default defineSpec({
     { slot: 'root', when: { variant: 'sunken', state: 'invalid-disabled' }, expect: { bg: 'disabled.fill', edge: 'disabled.border' } },
     { slot: 'root', when: { state: 'readonly-disabled' }, expect: { bg: 'disabled.fill', edge: 'disabled.border' }, note: 'Disabled wins over readonly: no inset fill or subtle edge.' },
     { slot: 'control', when: { state: 'readonly-disabled' }, expect: { fg: 'disabled.text' } },
-    { slot: 'root', when: { variant: 'sunken' }, expect: { bg: 'neutral.well', height: 'control-md', radius: 'md', padX: 10 } },
+    { slot: 'root', when: { variant: 'sunken' }, expect: { bg: 'neutral.well', height: 'control-lg', radius: 'md', padX: 10 } },
     { slot: 'root', when: { variant: 'sunken', state: 'hover' }, expect: { bg: 'neutral.hover' } },
     { slot: 'root', when: { variant: 'sunken', state: 'invalid' }, expect: { bg: 'neutral.well', edge: 'danger.border-strong' }, note: 'Same invalid edge as the default field; no danger fill.' },
     { slot: 'root', when: { variant: 'sunken', state: 'focus-within' }, expect: { bg: 'surface.base', ring: 'focus-field' } },

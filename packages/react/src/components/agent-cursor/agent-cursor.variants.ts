@@ -20,10 +20,10 @@ export const agentCursorTagVariants = cva(
       },
       shadow: { none: 'shadow-none [--cs-shadow:none]', '1': 'glass-shadow-1 shadow-1', '2': 'glass-shadow-2 shadow-2', '3': 'glass-shadow-3 shadow-3', '4': 'glass-shadow-4 shadow-4', '5': 'glass-shadow-5 shadow-5' },
       size: {
-        xs: 'h-control-compact-2xs px-6 text-caption font-semibold',
-        sm: 'h-control-2xs px-8 text-caption',
-        md: 'h-control-compact-xs px-8 text-caption font-medium',
-        lg: 'h-control-sm px-10 text-small font-medium',
+        xs: 'h-control-compact-xs px-6 text-caption font-semibold',
+        sm: 'h-control-xs px-8 text-caption',
+        md: 'h-control-compact-sm px-8 text-caption font-medium',
+        lg: 'h-control-md px-10 text-small font-medium',
       },
     },
     compoundVariants: [

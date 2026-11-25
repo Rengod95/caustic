@@ -73,7 +73,7 @@ export default defineSpec({
     { slot: 'action', when: { state: 'row-hover' }, expect: { opacity: 1 } },
     { slot: 'action', when: { binding: 'mixed' }, expect: { opacity: 1 }, note: 'The mixed count badge is always shown.' },
     { slot: 'property', expect: { fg: 'text.secondary', gap: 6, text: 'caption', weight: 500 } },
-    { slot: 'selector', expect: { bg: 'accent.soft', fg: 'text.primary', radius: 'sm', height: 'control-md', gap: 6, padStart: 4, padEnd: 6, font: 'mono', text: 'code-sm', weight: 400 }, note: 'Specimen text is the mono role at 11.5px regular.' },
+    { slot: 'selector', expect: { bg: 'accent.soft', fg: 'text.primary', radius: 'sm', height: 'control-lg', gap: 6, padStart: 4, padEnd: 6, font: 'mono', text: 'code-sm', weight: 400 }, note: 'Specimen text is the mono role at 11.5px regular.' },
     { slot: 'selector', when: { binding: 'mixed' }, expect: { bg: 'warning.soft', edge: 'warning.border-strong' }, note: 'The edge is the warning border-strong slot (step 7), not the solid colour borrowed as a 1px border.' },
     { slot: 'selector', when: { state: 'focus-visible' }, expect: { ring: 'focus' } },
     { slot: 'link', expect: { fg: 'accent.text', height: 'icon-xs', width: 'icon-xs' } },
@@ -92,7 +92,7 @@ export default defineSpec({
     { slot: 'selector', when: { tone: 'danger', binding: 'mixed' }, expect: { bg: 'warning.soft', edge: 'warning.border-strong' }, note: 'Mixed wins over the tone.' },
     { slot: 'row', when: { radius: 'md' }, expect: { radius: 'sm' } },
     { slot: 'row', when: { shadow: '1' }, expect: { shadow: '1' } },
-    { slot: 'selector', when: { size: 'lg' }, expect: { height: 'control-lg', text: 'code', weight: 400 } },
+    { slot: 'selector', when: { size: 'lg' }, expect: { height: 'control-xl', text: 'code', weight: 400 } },
   ],
   behavior: {
     keyboard: {

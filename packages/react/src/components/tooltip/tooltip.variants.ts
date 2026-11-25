@@ -26,10 +26,10 @@ export const tooltipVariants = cva(
         ghost: '[--tip-bg:var(--cs-color-surface-raised)] text-text-primary',
       },
       size: {
-        xs: 'min-h-control-xs gap-8 px-6 py-2 text-caption',
-        sm: 'min-h-control-xs px-8 py-4 text-small font-medium',
-        md: 'min-h-control-sm px-8 py-6 text-small font-medium',
-        lg: 'min-h-control-md px-10 py-6 text-body',
+        xs: 'min-h-control-sm gap-8 px-6 py-2 text-caption',
+        sm: 'min-h-control-sm px-8 py-4 text-small font-medium',
+        md: 'min-h-control-md px-8 py-6 text-small font-medium',
+        lg: 'min-h-control-lg px-10 py-6 text-body',
       },
       // The default key keeps the component's own corner and shadow (''); every other key sets that token (the radiusClass / shadowClass names of common-props.ts, written out so Tailwind, which scans ./components only, generates them).
       radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: '', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },

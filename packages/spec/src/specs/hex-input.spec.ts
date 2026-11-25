@@ -41,7 +41,7 @@ export default defineSpec({
     onDraftChange: { payload: "{ text: string; value: string | null; error: 'empty' | 'syntax' | null; dirty: boolean }", when: 'the text changes by typing, paste or Escape, and when a commit clears it. value is the normalized uppercase digits or null; error is syntax for an invalid length or character, empty for blank text on a field that is not mixed (on a mixed field blank keeps the mixed value, commits nothing and reports error null, dirty false); dirty is true while the text differs from the committed value.' },
     onValueChange: { payload: 'string', when: 'a valid value (3, 4, 6 or 8 hex digits) is committed with Enter or blur; the payload is uppercase' } },
   styles: [
-    { slot: 'root', expect: { bg: 'neutral.well', radius: 'md', height: 'control-md', padX: 8, gap: 6, font: 'mono', text: 'code-sm', weight: 400 }, note: 'Specimen text is the mono role at 11.5px; mono-md is 11.5px / 18px at weight 500, so weight 400 is applied.' },
+    { slot: 'root', expect: { bg: 'neutral.well', radius: 'md', height: 'control-lg', padX: 8, gap: 6, font: 'mono', text: 'code-sm', weight: 400 }, note: 'Specimen text is the mono role at 11.5px; mono-md is 11.5px / 18px at weight 500, so weight 400 is applied.' },
     { slot: 'root', when: { state: 'focus-within' }, expect: { bg: 'surface.base', ring: 'focus-field' } },
     { slot: 'root', when: { state: 'invalid' }, expect: { bg: 'neutral.well', edge: 'danger.border-strong' }, note: 'The invalid edge only; no danger fill.' },
     { slot: 'root', when: { state: 'invalid-focus' }, expect: { edge: 'danger.border-strong', ring: 'focus' }, note: 'Invalid + focus shows both: the danger edge stays and the outer focus ring is added.' },
@@ -55,7 +55,7 @@ export default defineSpec({
     { slot: 'root', when: { variant: 'ghost' }, expect: { bg: 'transparent' } },
     { slot: 'root', when: { radius: 'full' }, expect: { radius: 'full' } },
     { slot: 'root', when: { shadow: '1' }, expect: { shadow: '1' } },
-    { slot: 'root', when: { size: 'lg' }, expect: { height: 'control-lg', radius: 'md', padX: 10 } },
+    { slot: 'root', when: { size: 'lg' }, expect: { height: 'control-xl', radius: 'md', padX: 10 } },
     { slot: 'root', when: { state: 'mixed' }, expect: { bg: 'neutral.well' } },
   ],
   behavior: {

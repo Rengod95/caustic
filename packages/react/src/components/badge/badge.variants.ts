@@ -29,10 +29,10 @@ export const badgeVariants = cva(
       },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
       size: {
-        xs: 'h-control-compact-2xs text-caption font-semibold',
-        sm: 'h-control-2xs text-caption',
-        md: 'h-control-xs text-small font-medium',
-        lg: 'h-control-sm text-body',
+        xs: 'h-control-compact-xs text-caption font-semibold',
+        sm: 'h-control-xs text-caption',
+        md: 'h-control-sm text-small font-medium',
+        lg: 'h-control-md text-body',
       },
       lead: { false: '', true: 'gap-6 ps-4 pe-8' },
     },
@@ -132,9 +132,9 @@ export const badgeMonoVariants = cva(
       },
       size: {
         xs: 'h-18 gap-4 pl-2 pr-4 font-mono text-code-sm',
-        sm: 'h-control-2xs pl-4 pr-6 text-code-sm',
-        md: 'h-control-xs pl-4 pr-8 text-code-sm',
-        lg: 'h-control-sm pl-6 pr-10 text-code-sm',
+        sm: 'h-control-xs pl-4 pr-6 text-code-sm',
+        md: 'h-control-sm pl-4 pr-8 text-code-sm',
+        lg: 'h-control-md pl-6 pr-10 text-code-sm',
       },
       // md is the form's own corner (''); every other key sets that token.
       radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: '', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },

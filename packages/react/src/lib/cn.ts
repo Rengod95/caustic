@@ -3,7 +3,7 @@ import { extendTailwindMerge } from 'tailwind-merge';
 import scales from '../../../tokens/dist/tw-merge.json' with { type: 'json' };
 
 // tailwind-merge must know Caustic's named scales so conflicting utilities resolve correctly:
-// h-field-md vs h-control-md (same group, last wins), text-ui (size) vs text-text-primary (color).
+// h-field-md vs h-control-lg (same group, last wins), text-ui (size) vs text-text-primary (color).
 // The names are generated from the token build, so they never drift from the theme.
 const twMerge = extendTailwindMerge({
   extend: {

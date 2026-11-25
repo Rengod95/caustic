@@ -63,7 +63,7 @@ export default defineSpec({
     { slot: 'root', when: { inline: true, defaultOpen: true, variant: 'soft', tone: 'accent' }, expect: { bg: 'accent.soft' } },
     { slot: 'root', when: { inline: true, defaultOpen: true, radius: 'lg' }, expect: { radius: 'md' } },
     { slot: 'root', when: { inline: true, defaultOpen: true, shadow: '2' }, expect: { shadow: '2' } },
-    { slot: 'option', when: { inline: true, defaultOpen: true, size: 'lg' }, expect: { height: 'control-lg' } },
+    { slot: 'option', when: { inline: true, defaultOpen: true, size: 'lg' }, expect: { height: 'control-xl' } },
     { slot: 'trigger', when: { size: 'lg' }, expect: { height: 'field-lg' } },
   ],
   behavior: {

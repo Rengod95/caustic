@@ -8,7 +8,7 @@ export default defineFixture({
   render: props => <div className="w-dialog-md"><TagInput aria-label="Keywords" placeholder="Add keyword" {...props} /></div>,
   examples: {
     'tag-input': () => (
-      <div className="grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-lg))] gap-16">
+      <div className="grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16">
         <Field label="Keywords" hint="The agent uses keywords to find related frames.">
           <TagInput defaultValue={['pricing', 'checkout', 'dark mode']} placeholder="Add keyword" />
         </Field>

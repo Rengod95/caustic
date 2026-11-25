@@ -61,10 +61,10 @@ export default defineSpec({
   styles: [
     { slot: 'root', expect: { material: 'thick', radius: 'md', padX: 12, padY: 12, gap: 8, shadow: '4', width: 'size-calendar' } },
     { slot: 'header', expect: { padX: 2 } },
-    { slot: 'title-button', expect: { height: 'control-xs', radius: 'sm', padX: 6, gap: 4 } },
+    { slot: 'title-button', expect: { height: 'control-sm', radius: 'sm', padX: 6, gap: 4 } },
     { slot: 'title', expect: { fg: 'text.primary', text: 'body', weight: 600 } },
     { slot: 'grid', expect: { gap: 2 }, note: 'The 2px is the row gap; the column gap is 0 so the range span is continuous.' },
-    { slot: 'weekday', expect: { fg: 'text.tertiary', text: 'caption', height: 'control-xs' }, note: 'Specimen is 11px / 500; closest role is label (11.5px).' },
+    { slot: 'weekday', expect: { fg: 'text.tertiary', text: 'caption', height: 'control-sm' }, note: 'Specimen is 11px / 500; closest role is label (11.5px).' },
     { slot: 'day', expect: { height: 'size-calendar-day', radius: 'sm', text: 'body', fg: 'text.primary' } },
     { slot: 'day', expect: { bg: 'neutral.track' }, note: 'The first day cell is today (Oct 1): a grey fill, no dot (owner 2026-10-27). Selected or in range, the selection fill wins.' },
     { slot: 'day', when: { state: 'hover' }, expect: { bg: 'neutral.selected' }, note: 'Hover on today steps to neutral.selected; any other day hovers neutral.hover (not probed: the first day cell is today).' },
@@ -76,11 +76,11 @@ export default defineSpec({
     { slot: 'root', when: { variant: 'outline' }, expect: { bg: 'transparent', edge: 'accent.border' } },
     { slot: 'root', when: { radius: 'lg' }, expect: { radius: 'md' } },
     { slot: 'root', when: { shadow: '2' }, expect: { shadow: '2' } },
-    { slot: 'day', when: { size: 'lg' }, expect: { height: 'control-lg', text: 'body' } },
-    { slot: 'day', when: { size: 'xs' }, expect: { height: 'control-sm', text: 'small' } },
+    { slot: 'day', when: { size: 'lg' }, expect: { height: 'control-xl', text: 'body' } },
+    { slot: 'day', when: { size: 'xs' }, expect: { height: 'control-md', text: 'small' } },
     { slot: 'outside-day', expect: { fg: 'disabled.text', height: 'size-calendar-day', radius: 'sm', text: 'body' } },
     { slot: 'footer', expect: { gap: 6, padTop: 12, padBottom: 0 } },
-    { slot: 'shortcut', expect: { bg: 'neutral.track', fg: 'text.primary', radius: 'full', height: 'control-2xs', padX: 8, text: 'caption', weight: 500 }, note: 'Rendered with Chip size sm.' },
+    { slot: 'shortcut', expect: { bg: 'neutral.track', fg: 'text.primary', radius: 'full', height: 'control-xs', padX: 8, text: 'caption', weight: 500 }, note: 'Rendered with Chip size sm.' },
   ],
   behavior: {
     keyboard: {

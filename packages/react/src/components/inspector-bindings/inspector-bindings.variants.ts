@@ -69,10 +69,10 @@ export const inspectorBindingsSelectorVariants = cva(
       },
       binding: { bound: '', mixed: '' },
       size: {
-        xs: 'h-control-xs font-mono text-code-sm',
-        sm: 'h-control-sm font-mono text-code-sm',
-        md: 'h-control-md font-mono text-code-sm',
-        lg: 'h-control-lg font-mono text-code',
+        xs: 'h-control-sm font-mono text-code-sm',
+        sm: 'h-control-md font-mono text-code-sm',
+        md: 'h-control-lg font-mono text-code-sm',
+        lg: 'h-control-xl font-mono text-code',
       },
     },
     compoundVariants: [

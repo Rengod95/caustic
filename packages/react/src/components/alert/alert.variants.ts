@@ -7,7 +7,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 //   radius / shadow on the root (an elevation replaces the inset edge: both are box-shadow); size steps height, padding, type.
 // Alert's own axes (round 3: Banner folded in as layout page; Banner's round 1 axes kept):
 //   layout     inline (default) = the card / form notice: three-column grid, ui-dense, md 44;
-//              page = the former Banner: full-width flex row, ui, md 48 (control-xl). Size steps differ per layout.
+//              page = the former Banner: full-width flex row, ui, md 48 (control-2xl). Size steps differ per layout.
 //   placement  inline (default) = the rounded box with the tone edge all round; page = spans the page: no radius and only
 //              the bottom tone edge (soft and outline), so it reads as a strip across the region.
 //   emphasis   tone (default) = the whole message in the tone text; lead = the message in text.primary and only the <b>
@@ -54,14 +54,14 @@ export const alertVariants = cva(
       size: { xs: '', sm: '', md: '', lg: '' },
     },
     compoundVariants: [
-      { layout: 'inline', size: 'xs', className: 'min-h-control-md gap-8 py-6 pl-10 text-small font-medium' },
-      { layout: 'inline', size: 'sm', className: 'min-h-control-lg gap-8 py-8 pl-12 text-small font-medium' },
+      { layout: 'inline', size: 'xs', className: 'min-h-control-lg gap-8 py-6 pl-10 text-small font-medium' },
+      { layout: 'inline', size: 'sm', className: 'min-h-control-xl gap-8 py-8 pl-12 text-small font-medium' },
       { layout: 'inline', size: 'md', className: 'min-h-field-lg gap-10 py-10 pl-12 text-body' },
-      { layout: 'inline', size: 'lg', className: 'min-h-control-xl gap-12 py-12 pl-14 text-body' },
-      { layout: 'page', size: 'xs', className: 'min-h-control-md gap-8 py-4 pl-10 text-small font-medium' },
-      { layout: 'page', size: 'sm', className: 'min-h-control-lg gap-10 py-6 pl-12 text-small font-medium' },
-      { layout: 'page', size: 'md', className: 'min-h-control-xl gap-12 py-8 pl-14 text-body' },
-      { layout: 'page', size: 'lg', className: 'min-h-control-xl gap-12 py-12 pl-16 text-body font-medium' },
+      { layout: 'inline', size: 'lg', className: 'min-h-control-2xl gap-12 py-12 pl-14 text-body' },
+      { layout: 'page', size: 'xs', className: 'min-h-control-lg gap-8 py-4 pl-10 text-small font-medium' },
+      { layout: 'page', size: 'sm', className: 'min-h-control-xl gap-10 py-6 pl-12 text-small font-medium' },
+      { layout: 'page', size: 'md', className: 'min-h-control-2xl gap-12 py-8 pl-14 text-body' },
+      { layout: 'page', size: 'lg', className: 'min-h-control-2xl gap-12 py-12 pl-16 text-body font-medium' },
       { layout: 'inline', trailing: true, className: 'pr-10' },
       { layout: 'inline', trailing: false, className: 'pr-12' },
       { layout: 'page', trailing: true, className: 'pr-8' },
