@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radius2Class, type Radius2, type Shadow2, type Tone2 } from '../../lib/common-props.ts';
+import { gap2Class, radius2Class, type Radius2, type Shadow2, type Tone2 } from '../../lib/common-props.ts';
 
 // Foundation 2.0 (FOUNDATION 색, 상태, 정책 1). The checked circle carries the emphasis, and its "on" colour is ink: the
 // neutral tone is surface-inverse with text-inverse as the dot. Status tones take only their own colours. Common props,
@@ -16,18 +16,20 @@ export const radioGroupVariants = cva('flex', {
   variants: {
     orientation: { horizontal: 'flex-row flex-wrap items-center', vertical: 'flex-col' },
     size: { xs: '', sm: '', md: '', lg: '' },
+    // Space between items (D8 gap axis). auto keeps the gap of the size and orientation below.
+    gap: gap2Class,
   },
   compoundVariants: [
-    { orientation: 'horizontal', size: 'xs', className: 'gap-8' },
-    { orientation: 'horizontal', size: 'sm', className: 'gap-10' },
-    { orientation: 'horizontal', size: 'md', className: 'gap-12' },
-    { orientation: 'horizontal', size: 'lg', className: 'gap-16' },
-    { orientation: 'vertical', size: 'xs', className: 'gap-4' },
-    { orientation: 'vertical', size: 'sm', className: 'gap-6' },
-    { orientation: 'vertical', size: 'md', className: 'gap-8' },
-    { orientation: 'vertical', size: 'lg', className: 'gap-10' },
+    { gap: 'auto', orientation: 'horizontal', size: 'xs', className: 'gap-8' },
+    { gap: 'auto', orientation: 'horizontal', size: 'sm', className: 'gap-10' },
+    { gap: 'auto', orientation: 'horizontal', size: 'md', className: 'gap-12' },
+    { gap: 'auto', orientation: 'horizontal', size: 'lg', className: 'gap-16' },
+    { gap: 'auto', orientation: 'vertical', size: 'xs', className: 'gap-4' },
+    { gap: 'auto', orientation: 'vertical', size: 'sm', className: 'gap-6' },
+    { gap: 'auto', orientation: 'vertical', size: 'md', className: 'gap-8' },
+    { gap: 'auto', orientation: 'vertical', size: 'lg', className: 'gap-10' },
   ],
-  defaultVariants: { orientation: 'vertical', size: 'md' },
+  defaultVariants: { orientation: 'vertical', size: 'md', gap: 'auto' },
 });
 
 export const radioItemVariants = cva(

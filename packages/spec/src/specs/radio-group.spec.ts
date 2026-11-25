@@ -16,6 +16,7 @@ export default defineSpec({
     { name: 'description', el: 'span', parent: 'label', required: false, description: 'Item with a description only: a quiet second line under the name, text-tertiary, text-caption, 2px under the name; dims with a disabled item.' },
   ],
   variants: {
+    gap: { values: ['auto', 'none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'auto', description: 'Space between items (D8). auto keeps the gap of the size and orientation (vertical 4 / 6 / 8 / 10, horizontal 8 / 10 / 12 / 16); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.' },
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Colour of the checked circle. neutral (default) is ink; a status tone takes its solid fill (solid), wash and edge (soft), or edge and dot (outline). Set on the group; every item reads it.' },
     variant: { values: ['solid', 'soft', 'outline', 'ghost'], default: 'solid', description: 'Emphasis of the checked circle: solid = ink (neutral) or the tone solid fill, with the dot in text-inverse or the tone on colour (default); soft = tone wash, tone edge, tone text dot; outline = surface fill, 1.5px tone solid edge, tone solid dot; ghost = the control edge stays, tone solid dot only.' },
   },
@@ -25,6 +26,7 @@ export default defineSpec({
     disabled: { props: { disabled: true } },
   },
   props: {
+    gap: { type: "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'auto', description: 'Space between items: auto or a gap token.' },
     description: { type: 'ReactNode', description: 'RadioGroupItem: quiet second line under the label. The label then wraps over several lines with the circle aligned to the first line, and the chosen item adds weight to its name. Absent keeps the single-line label.' },
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Colour of the checked circle. neutral (default) is ink; a status tone takes its solid fill (solid), wash and edge (soft), or edge and dot (outline). Set on the group; every item reads it.' },
     variant: { type: "'solid' | 'soft' | 'outline' | 'ghost'", default: 'solid', description: 'Emphasis of the checked circle: solid = ink (neutral) or the tone solid fill, with the dot in text-inverse or the tone on colour (default); soft = tone wash, tone edge, tone text dot; outline = surface fill, 1.5px tone solid edge, tone solid dot; ghost = the control edge stays, tone solid dot only.' },

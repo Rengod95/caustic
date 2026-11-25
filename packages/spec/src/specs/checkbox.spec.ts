@@ -5,11 +5,11 @@ export default defineSpec({
   name: 'Checkbox',
   category: 'form',
   status: 'ready',
-  purpose: 'Selects an option in a form; supports a mixed state for partial selections.',
+  purpose: 'Selects an option in a form; supports a mixed state for partial selections. When the user checks the box, the check draws in.',
   role: 'checkbox',
   slots: [
     { name: 'root', el: 'button', role: 'checkbox', description: '20px box by default (size lg; owner 2026-10-27 asked for 1–2px more than the former 18px md).' },
-    { name: 'indicator', el: 'span', parent: 'root', description: 'Check mark or mixed dash.' },
+    { name: 'indicator', el: 'span', parent: 'root', description: 'Check mark or mixed dash. The check is drawn in over 220ms when the user checks the box; a box that starts checked shows it whole. Instant under reduced motion. The mixed dash pops in.' },
   ],
   variants: {
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Colour of the checked and mixed box. neutral is ink, the default; the status tones colour the box only. The unchecked box is the same in every tone.' },
@@ -80,5 +80,6 @@ export default defineSpec({
     'Mark a choice that fails validation with invalid; the danger edge stays visible under focus.',
     'Use size sm or md in dense tables and lists; lg is the default.',
     'Use radio-group when the user must pick exactly one option.',
+    'The check draws in when the user checks the box. A box that starts checked shows the finished check; reduced motion shows the check at once.',
   ],
 });

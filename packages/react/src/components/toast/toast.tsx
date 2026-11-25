@@ -3,7 +3,7 @@ import { Check, CircleAlert, Info, TriangleAlert, X } from '../../icons/index.ts
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { cn } from '../../lib/cn.ts';
-import type { Radius2, Shadow2, Tone2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Radius2, Shadow2, Tone2 } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { toastMain, toastMark, toastVariants, toastViewport, type ToastLegacyTone, type ToastTone, type ToastVariant } from './toast.variants.ts';
@@ -33,7 +33,7 @@ export interface ToastProps extends Omit<ComponentProps<'div'>, 'title'> {
   /** @deprecated 1.0 surface, removed in phase 5. The one 2.0 surface is surface-raised; every value maps to it. */
   variant?: ToastVariant | undefined;
   /** Corner radius of the panel; unset is md (14). */
-  radius?: Radius2 | LegacyRadius | undefined;
+  radius?: BlockRadius2 | LegacyRadius | undefined;
   /** Height shadow of the floating panel: md (default), sm, lg for a larger one, or none. */
   shadow?: Shadow2 | LegacyShadow | undefined;
   /** xs / sm / md / lg: type, padding and glyph step together. */

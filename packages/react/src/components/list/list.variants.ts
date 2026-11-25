@@ -300,9 +300,10 @@ export const listValueVariants = cva('whitespace-nowrap text-small font-medium t
 /** Trailing cluster; relative so it paints above the stretched trigger. */
 export const listEndVariants = cva('relative flex flex-none items-center gap-6 whitespace-nowrap text-small font-medium text-text-tertiary');
 
-/** Working marker: a 6px ring that breathes, shown only while the agent works on the row (status working). A static ring stands in for DotOrb until Caustic has one. */
+/** Working marker: the moving ink DotOrb (12px, progress kind; still under reduced motion or over the live budget), shown
+ *  only while the agent works on the row (status working). D6: status marks are DotOrb. */
 export const listOrbVariants = cva('', {
-  variants: { status: { idle: '', working: 'inline-block size-6 rounded-full border-[1.5px] border-text-tertiary animate-breathe' } },
+  variants: { status: { idle: '', working: 'inline-flex size-icon-xs shrink-0 items-center justify-center' } },
   defaultVariants: { status: 'idle' },
 });
 
@@ -395,7 +396,7 @@ export const listActionVariants = cva(
   },
 );
 
-export const listActionIconVariants = cva('size-icon-md [&_svg]:size-icon-md');
+export const listActionIconVariants = cva('inline-flex size-icon-md shrink-0 items-center justify-center [&_svg]:size-icon-md');
 export const listActionLabelVariants = cva('');
 
 /** Hover tools (rowActions hover): faded in on row hover or focus within; always visible without hover (touch). Above the

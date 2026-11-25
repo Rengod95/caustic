@@ -242,7 +242,7 @@ export function Combobox({
       <button
         key={o.value} id={optionId(i)} type="button" role="option" tabIndex={-1} aria-selected={chosen} aria-disabled={off || undefined}
         data-slot="combobox-option" data-selected={chosen ? '' : undefined} data-highlighted={active === i ? '' : undefined} data-disabled={off ? '' : undefined}
-        className={cn('group', menuItemVariants(), comboboxOptionVariants())}
+        className={cn('group', menuItemVariants({ size: size ?? 'md' }), comboboxOptionVariants())}
         onMouseDown={e => e.preventDefault()}
         onMouseMove={() => { if (!off) setActive(i); }}
         onClick={() => { if (!off) { choose(o); if (!popup) focusInput(); } }}
@@ -272,7 +272,7 @@ export function Combobox({
       className={cn(!popup && menuSurfaceVariants(), comboboxListboxVariants({ mode, grouped }))}
     >
       {matches.length === 0 && emptyMessage != null
-        ? <div role="option" aria-disabled="true" aria-selected="false" data-slot="combobox-empty" className={comboboxEmptyVariants()}>{emptyMessage}</div>
+        ? <div role="option" aria-disabled="true" aria-selected="false" data-slot="combobox-empty" className={comboboxEmptyVariants({ size: size ?? 'md' })}>{emptyMessage}</div>
         : sections.map((s, si) => {
           if (s.label == null) return <Fragment key="options">{s.options.map(optionRow)}</Fragment>;
           const headingId = `${listId}-g${si}`;
@@ -280,7 +280,7 @@ export function Combobox({
             <Fragment key={headingId}>
               {si > 0 && <div role="presentation" data-slot="combobox-separator" className={menuSeparatorVariants()} />}
               <div role="group" aria-labelledby={headingId} data-slot="combobox-group" className={comboboxGroupVariants()}>
-                <div id={headingId} data-slot="combobox-heading" className={menuHeadingVariants({ caps: true })}>{s.label}</div>
+                <div id={headingId} data-slot="combobox-heading" className={menuHeadingVariants({ caps: true, size: size ?? 'md' })}>{s.label}</div>
                 {s.options.map(optionRow)}
               </div>
             </Fragment>

@@ -1,5 +1,6 @@
 'use client';
 import { Check, X } from '../../icons/index.ts';
+import { DotOrb } from '../../effects/dot-orb.tsx';
 import type { ComponentProps, MouseEvent, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { radius2Class, type Radius2, type Tone2 } from '../../lib/common-props.ts';
@@ -10,14 +11,12 @@ import { chipCheckVariants, chipCountVariants, chipIconVariants, chipRemoveVaria
 export type ChipVariant = 'solid' | 'soft' | 'outline' | 'ghost' | 'dashed' | 'surface';
 
 /** Height: xs 20px, sm 24px. */
-export type ChipSize = 'xs' | 'sm';
+export type ChipSize = 'xs' | 'sm' | 'md' | 'lg';
 
 /** @deprecated 1.0 value, removed in phase 5 */
 export type ChipLegacyTone = 'accent' | 'agent';
 /** @deprecated 1.0 value, removed in phase 5 */
 export type ChipLegacyRadius = '2xs' | '2xl' | '3xl' | '4xl';
-/** @deprecated 1.0 value, removed in phase 5 */
-export type ChipLegacySize = 'md' | 'lg';
 
 export interface ChipProps extends Omit<ComponentProps<'button'>, 'children' | 'onToggle'> {
   /** Emphasis: soft (default), solid (ink), outline, ghost, dashed (add-new) or surface (token form). */
@@ -31,7 +30,7 @@ export interface ChipProps extends Omit<ComponentProps<'button'>, 'children' | '
   /** @deprecated use radius: pill = full, rounded = sm */
   shape?: 'pill' | 'rounded';
   /** Height: xs 20px, sm 24px (default). */
-  size?: ChipSize | ChipLegacySize;
+  size?: ChipSize;
   /** Leading icon. */
   icon?: ReactNode;
   /** Leading status dot (in the text color). */
@@ -80,15 +79,8 @@ function toRadius(radius: Radius2 | ChipLegacyRadius | undefined, shape: 'pill' 
   }
 }
 
-function toSize(size: ChipSize | ChipLegacySize | undefined): ChipSize {
-  switch (size) {
-    case undefined:
-    case 'md':
-    case 'lg':
-      return 'sm';
-    default:
-      return size;
-  }
+function toSize(size: ChipSize | undefined): ChipSize {
+  return size ?? 'sm';
 }
 
 /** The one chip: filter, quick option, toggle or removable reference. A button only when interactive. */
@@ -111,9 +103,9 @@ export function Chip({
   const content = (
     <>
       {/* The on state is carried by aria-pressed and this check, never by the fill alone. */}
-      {toggle && on ? <span data-slot="chip-check" aria-hidden className={chipCheckVariants({ token })}><Check aria-hidden /></span> : null}
-      {icon ? <span data-slot="chip-icon" aria-hidden className={chipIconVariants({ token })}>{icon}</span> : null}
-      {dot ? <span data-slot="chip-dot" aria-hidden className="size-6 shrink-0 rounded-full bg-current" /> : null}
+      {toggle && on ? <span data-slot="chip-check" aria-hidden className={chipCheckVariants({ size: sz })}><Check aria-hidden /></span> : null}
+      {icon ? <span data-slot="chip-icon" aria-hidden className={chipIconVariants({ size: sz, token })}>{icon}</span> : null}
+      {dot ? <span data-slot="chip-dot" aria-hidden className="inline-flex size-icon-xs shrink-0 items-center justify-center"><DotOrb state="listening" tone="current" kind="mark" size={12} live={false} /></span> : null}
       <span data-slot="chip-label">{children}</span>
       {count !== undefined && count !== null ? <span data-slot="chip-count" className={chipCountVariants()}>{count}</span> : null}
       {removable ? (
@@ -121,7 +113,7 @@ export function Chip({
           type="button"
           data-slot="chip-remove"
           aria-label={typeof children === 'string' ? `${removeLabel} ${children}` : removeLabel}
-          className={chipRemoveVariants({ token })}
+          className={chipRemoveVariants({ size: sz, token })}
           onClick={onRemove}
         >
           <X aria-hidden />
@@ -135,7 +127,7 @@ export function Chip({
     'data-tone': hue,
     'data-radius': corner,
     'data-size': sz,
-    className: cn(chipVariants({ variant: emphasis, tone: hue, size: sz, token, interactive }), radius2Class[corner], className),
+    className: cn(chipVariants({ variant: emphasis, tone: hue, size: sz, removable, token, interactive }), radius2Class[corner], className),
   };
 
   if (interactive) {

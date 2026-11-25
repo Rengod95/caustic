@@ -69,25 +69,24 @@ export const progressRingTrack = cva('absolute inset-0 rounded-[inherit] border-
   ],
 });
 
-// Ring arc: neutral = the ink (surface-inverse), a hue = its status solid. Indeterminate is one quarter arc turning
-// (animate-spinner, stopped by reduced motion); determinate is the whole ring masked clockwise from 12 o'clock to the
-// value (the mask only reads alpha; the colour var is any opaque token). The value is the registered --cs-progress, so
-// a change sweeps the arc (duration-base) instead of jumping.
+// Ring arc: neutral = the ink (surface-inverse), a hue = its status solid. Determinate is the whole ring masked clockwise from
+// 12 o'clock to the value (the mask only reads alpha; the colour var is any opaque token). The value is the registered
+// --cs-progress, so a change sweeps the arc (duration-base) instead of jumping. Indeterminate has no arc: the indicator is a
+// centred DotOrb (connecting, live; see progress.tsx) in the text colour set here (neutral is the ink, so no class).
 export const progressRingIndicator = cva('absolute inset-0 rounded-[inherit] border-solid', {
   variants: {
     size: { xs: 'border-[1.5px]', sm: 'border-[1.5px]', md: 'border-2', lg: 'border-2' },
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     indeterminate: {
-      true: 'border-transparent animate-spinner',
+      true: 'grid place-items-center border-transparent',
       false: '[mask-image:conic-gradient(var(--cs-color-surface-inverse)_var(--cs-progress),transparent_0)] transition-[--cs-progress] duration-base ease-standard',
     },
   },
   compoundVariants: [
-    { indeterminate: true, tone: 'neutral', className: 'border-t-surface-inverse' },
-    { indeterminate: true, tone: 'success', className: 'border-t-success-solid' },
-    { indeterminate: true, tone: 'warning', className: 'border-t-warning-solid' },
-    { indeterminate: true, tone: 'danger', className: 'border-t-danger-solid' },
-    { indeterminate: true, tone: 'info', className: 'border-t-info-solid' },
+    { indeterminate: true, tone: 'success', className: 'text-success-solid' },
+    { indeterminate: true, tone: 'warning', className: 'text-warning-solid' },
+    { indeterminate: true, tone: 'danger', className: 'text-danger-solid' },
+    { indeterminate: true, tone: 'info', className: 'text-info-solid' },
     { indeterminate: false, tone: 'neutral', className: 'border-surface-inverse' },
     { indeterminate: false, tone: 'success', className: 'border-success-solid' },
     { indeterminate: false, tone: 'warning', className: 'border-warning-solid' },

@@ -230,7 +230,8 @@ hover, pressed, selected는 아래 면 위에 겹치는 반투명 층(`fill-hove
 | `size` | `xs` `sm` `md` `lg` `xl` | 컨트롤은 `control-*` 높이(20, 24, 28, 32, 40), 행은 `row-*` 높이를 따른다. 기본값은 `md`다 |
 | `tone` | `neutral` `success` `warning` `danger` `info` | 상태 색만 나타낸다. `agent`, `accent`는 없다. 강조는 `variant="solid"`와 `neutral`(잉크)로 나타낸다 |
 | `variant` | `solid` `soft` `outline` `ghost` | 공통 네 값이다. 컴포넌트 고유 값은 스펙의 `description`에 이유를 적고 따로 둔다(예: tabs `underline`, input `sunken`, card `dashed`) |
-| `radius` | `none` `xs` `sm` `md` `lg` `xl` `full` | 모서리 토큰 이름과 같다. 모서리를 바꿀 이유가 있는 컴포넌트(카드, 칩, 단추류, 떠 있는 패널)에만 둔다 |
+| `radius` | `none` `xs` `sm` `md` `lg` `xl` `full` | 모서리 토큰 이름과 같다. 모서리를 바꿀 이유가 있는 컴포넌트에만 둔다. `full`은 한 덩어리로 된 단일형 컴포넌트(단추, 아이콘 단추, 배지, 칩, 입력란, 뼈대)만 받는다. 여러 항목을 담는 컨테이너와 복합 컴포넌트(대화상자, 메뉴, 팝오버, 목록, 표, 탭, 토스트, 세그먼트 컨트롤, 스테퍼, 알림)는 `full`을 받지 않는다 |
+| `gap` | `auto` `none` `xs` `sm` `md` `lg` `xl` | 항목을 여러 개 나열하는 컴포넌트(라디오 묶음, 탭, 목록, 선택 묶음, 태그 입력, 아코디언처럼 목록 성격인 것)는 반드시 둔다. `auto`는 크기와 방향에 맞춘 컴포넌트 기본 간격이고, 나머지는 의미 간격 토큰(0, 4, 8, 12, 16, 24)이다. 항목이 선으로 이어지는 스테퍼 레일처럼 간격이 모양을 깨는 곳에는 두지 않는다 |
 | `shadow` | `none` `sm` `md` `lg` | "깊이" 표의 높이 그림자와 같다. 떠 있는 컴포넌트(카드, popover, menu, dialog, toast, floating-bar)에만 둔다 |
 
 **3. 고유 축은 정해진 이름만 쓴다.**
@@ -245,6 +246,28 @@ hover, pressed, selected는 아래 면 위에 겹치는 반투명 층(`fill-hove
 | `layout` | 안쪽 배치 모양 | alert inline/page, choice-group card/tile |
 
 이 표에 없는 축이 필요하면 먼저 이 표에 더한다. 같은 뜻을 다른 이름으로 두지 않는다.
+
+**5. 같은 계열은 크기 척도를 하나로 쓴다.** 같은 크기 이름은 계열 안 어디서나 같은 높이, 여백, 글, 아이콘이다.
+
+| 계열 | 컴포넌트 | xs | sm | md | lg | 기본 |
+|---|---|---|---|---|---|---|
+| 컨트롤 | 단추, 아이콘 단추 | 24 | 28 | 32 | 40 | md |
+| 입력란 | 입력란, 여러 줄 입력, select 트리거, combobox | 32 | 36 | 40 | 44 | md |
+| 선택지 행 | menu 항목, select 선택지, combobox 선택지와 행 | 32 | 36 | 40 | 44 | menu xs, select·combobox는 트리거와 같은 이름 |
+| 태그 | 칩, 배지 | 20 | 24 | 28 | 32 | 칩 sm, 배지 xs |
+| 표 행 | 표 | `sm` 28 | `md` 32 | `lg` 36 | `xl` 40 | md |
+| 스위치 트랙 | 스위치 | 28×16 | 34×20 | 40×24 | 48×28 | md |
+
+- 선택지 행: 좌우 여백 8, 10, 12, 12, 아이콘과 글 사이 8, 8, 10, 10, 글은 `body`, 아이콘 16. 28px 행은 두지 않는다. select와 combobox는 트리거와 선택지 행이 같은 이름이면 같은 높이다. 항목 모서리는 `sm`이고 `md` 패널 안에서 동심이다.
+- 태그: 좌우 여백 6, 8, 10, 12, 글 `caption`, `small`, `body`, `body`, 아이콘 12, 12, 14, 16. 지우기(×) 단추는 칩 글 색(variant와 tone)을 따른다. 평소 64%, 누르거나 올리면 100%와 같은 색 12% 바탕이다.
+- 표 칸: 행 높이는 최소 높이이고, 위아래 여백 4, 6, 8, 10으로 모든 크기에서 20px 내용 상자를 남긴다. 두 줄 칸도 위아래 여백이 같다.
+
+**6. 아이콘과 글을 한 줄에 둘 때(구속).** 모든 컴포넌트가 지킨다.
+- 아이콘 상자는 정사각형이고 `inline-flex items-center justify-center`로 글리프를 가운데 둔다.
+- 높이가 정해진 컨트롤(단추, 칩, 배지, 입력란, 선택지 행)은 `items-center`로 아이콘 중심과 글 중심을 맞추고, 줄 높이가 컨트롤 높이를 밀어내지 않게 한다.
+- 글이 여러 줄이 될 수 있으면 `items-start`로 두고 아이콘 상자 높이를 첫 줄의 줄 높이와 같게 해서 첫 줄에 맞춘다. 여러 줄 묶음에 `items-center`를 쓰지 않는다.
+- 크기가 다른 글을 한 줄에 둘 때는 `items-baseline`으로 기준선을 맞춘다. 아이콘이 섞이면 기준선 대신 첫 줄 상자에 맞춘다.
+- 같은 종류의 줄은 시작선, 기준선, 끝선이 서로 맞는다(예: 메뉴 제목은 항목 글이 시작하는 자리에서 시작한다).
 
 **4. 다른 축과 뜻이 겹치는 축은 합친다.** meter `level`과 card-stat `deltaTone`은 `tone`으로, chip `shape`는 `radius`로, side-panel `side`는 `placement`로, choice-group `appearance`는 `layout`으로 합친다. accent가 없어지면서 뜻이 사라진 `eyebrowStyle`, `iconTone`, `selectedFill`과 자식 내용으로 알 수 있는 segmented-control `content`는 지운다.
 

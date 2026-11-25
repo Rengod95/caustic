@@ -3,7 +3,8 @@ import { cva, type VariantProps } from 'class-variance-authority';
 // Badge (2.0). tone is the colour family, variant the emphasis. Neutral is ink: its solid is surface-inverse with
 // text-inverse, its soft is fill-pressed with text-secondary. A status tone takes its own wash (soft), solid, edge
 // (outline) and text. Colour is set per tone and variant in compounds, so no two colour classes meet on one element.
-// radius: full (pill) by default; xs is the square tag. size steps the height: xs 18 · sm 20 · md 24 · lg 28.
+// radius: full (pill) by default; xs is the square tag. size is the tag scale shared with Chip (D8): height 20 / 24 / 28 / 32,
+// text caption / small / body / body, padding 6 / 8 / 10 / 12, icon 12 / 12 / 14 / 16. Default xs (a badge sits beside text).
 // lead (the folded ContrastChip) adds its padding in compounds, so ps/pe never stack with px.
 export const badgeVariants = cva(
   'inline-flex shrink-0 items-center gap-4 whitespace-nowrap font-ui font-medium',
@@ -15,20 +16,18 @@ export const badgeVariants = cva(
         none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full',
       },
       size: {
-        xs: 'h-control-compact-xs text-caption font-semibold',
-        sm: 'h-control-xs text-caption',
-        md: 'h-control-sm text-small font-medium',
-        lg: 'h-control-md text-body',
+        xs: 'h-control-xs text-caption',
+        sm: 'h-control-sm text-small',
+        md: 'h-control-md gap-6 text-body',
+        lg: 'h-control-lg gap-6 text-body',
       },
       lead: { false: '', true: 'gap-6 ps-4 pe-8' },
     },
     compoundVariants: [
       { lead: false, size: 'xs', className: 'px-6' },
       { lead: false, size: 'sm', className: 'px-8' },
-      { lead: false, size: 'md', className: 'px-8' },
-      { lead: false, size: 'lg', className: 'px-10' },
-      { lead: true, size: 'md', className: 'text-caption' },
-      { lead: true, size: 'lg', className: 'text-small font-medium' },
+      { lead: false, size: 'md', className: 'px-10' },
+      { lead: false, size: 'lg', className: 'px-12' },
       { tone: 'neutral', variant: 'soft', className: 'bg-fill-pressed text-text-secondary' },
       { tone: 'success', variant: 'soft', className: 'bg-success-wash text-success-text' },
       { tone: 'warning', variant: 'soft', className: 'bg-warning-wash text-warning-text' },
@@ -50,20 +49,20 @@ export const badgeVariants = cva(
       { tone: 'danger', variant: 'ghost', className: 'bg-transparent text-danger-text' },
       { tone: 'info', variant: 'ghost', className: 'bg-transparent text-info-text' },
     ],
-    defaultVariants: { tone: 'neutral', variant: 'soft', radius: 'full', size: 'sm', lead: false },
+    defaultVariants: { tone: 'neutral', variant: 'soft', radius: 'full', size: 'xs', lead: false },
   },
 );
 
 export type BadgeVariantProps = VariantProps<typeof badgeVariants>;
 
 /** Leading icon: 12px (14px at lg). In the mono form it is the token kind icon: 12px at every size, text.tertiary. */
-export const badgeIconVariants = cva('inline-flex shrink-0 [&_svg]:size-full', {
+export const badgeIconVariants = cva('inline-flex shrink-0 items-center justify-center [&_svg]:size-full', {
   variants: {
-    size: { xs: 'size-icon-xs', sm: 'size-icon-xs', md: 'size-icon-xs', lg: 'size-icon-sm' },
+    size: { xs: 'size-icon-xs', sm: 'size-icon-xs', md: 'size-icon-sm', lg: 'size-icon-md' },
     mono: { false: '', true: 'text-text-tertiary' },
   },
-  compoundVariants: [{ mono: true, size: 'lg', className: 'size-icon-xs' }],
-  defaultVariants: { size: 'sm', mono: false },
+  compoundVariants: [{ mono: true, size: ['md', 'lg'], className: 'size-icon-xs' }],
+  defaultVariants: { size: 'xs', mono: false },
 });
 
 /**
@@ -90,25 +89,25 @@ export const badgeMonoVariants = cva(
         ghost: 'bg-transparent text-text',
       },
       size: {
-        xs: 'h-18 gap-4 pl-2 pr-4 font-mono text-code-sm',
-        sm: 'h-control-xs pl-4 pr-6 text-code-sm',
-        md: 'h-control-sm pl-4 pr-8 text-code-sm',
-        lg: 'h-control-md pl-6 pr-10 text-code-sm',
+        xs: 'h-control-xs gap-4 pl-2 pr-6 text-code-sm',
+        sm: 'h-control-sm pl-4 pr-8 text-code-sm',
+        md: 'h-control-md pl-4 pr-10 text-code-sm',
+        lg: 'h-control-lg pl-6 pr-12 text-code',
       },
       radius: {
         none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full',
       },
     },
-    defaultVariants: { tone: 'neutral', variant: 'soft', radius: 'sm', size: 'sm' },
+    defaultVariants: { tone: 'neutral', variant: 'soft', radius: 'sm', size: 'xs' },
   },
 );
 
-/** The colour swatch (from TokenChip): 12 / 14 / 16 / 16px, xs radius. The ring is border (not a swatch edge): white and paper swatches vanished on the sunken well. The fill is --swatch, set by Badge. */
+/** The colour swatch (from TokenChip): 12 / 14 / 16 / 20px, xs radius. The ring is border (not a swatch edge): white and paper swatches vanished on the sunken well. The fill is --swatch, set by Badge. */
 export const badgeSwatchVariants = cva(
   'inline-flex shrink-0 overflow-hidden rounded-xs bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
   {
-    variants: { size: { xs: 'size-icon-xs', sm: 'size-icon-sm', md: 'size-icon-md', lg: 'size-icon-md' } },
-    defaultVariants: { size: 'sm' },
+    variants: { size: { xs: 'size-icon-xs', sm: 'size-icon-sm', md: 'size-icon-md', lg: 'size-icon-lg' } },
+    defaultVariants: { size: 'xs' },
   },
 );
 
@@ -118,13 +117,13 @@ export const badgeMonoLabelClass = 'min-w-0 max-w-(--cs-size-graph-node-w) overf
 /**
  * The lead badge (from ContrastChip): the tone's solid with its on colour, no edge, so the grade reads as a badge and not
  * as part of the label. On a solid badge it turns the other way (wash, tone text) so it still stands out. Neutral uses ink.
- * 16px tall (14 at xs).
+ * 14 / 16 / 20 / 24px tall: the badge height minus 6 (xs) or 8.
  */
 export const badgeLeadVariants = cva('inline-flex items-center rounded-xs px-4 text-caption font-semibold', {
   variants: {
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     on: { solid: '', soft: '', outline: '', ghost: '' },
-    size: { xs: 'h-14', sm: 'h-icon-md', md: 'h-icon-md', lg: 'h-icon-md' },
+    size: { xs: 'h-14', sm: 'h-icon-md', md: 'h-icon-lg', lg: 'h-icon-xl' },
   },
   compoundVariants: [
     { on: ['soft', 'outline', 'ghost'], tone: 'neutral', className: 'bg-surface-inverse text-text-inverse' },
@@ -138,5 +137,5 @@ export const badgeLeadVariants = cva('inline-flex items-center rounded-xs px-4 t
     { on: 'solid', tone: 'danger', className: 'bg-danger-wash text-danger-text' },
     { on: 'solid', tone: 'info', className: 'bg-info-wash text-info-text' },
   ],
-  defaultVariants: { tone: 'neutral', on: 'soft', size: 'sm' },
+  defaultVariants: { tone: 'neutral', on: 'soft', size: 'xs' },
 });

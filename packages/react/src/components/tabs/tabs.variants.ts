@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { radius2Class, type Radius, type Radius2, type Size2, type Tone, type Tone2, type Variant } from '../../lib/common-props.ts';
+import { gap2Class, radius2Class, type Radius, type Radius2, type Size2, type Tone, type Tone2, type Variant } from '../../lib/common-props.ts';
 
 // Axes (FOUNDATION D8). Tabs are not floating, so there is no shadow axis.
 // variant underline is component-specific: text tabs on a hairline, one 2px bar under the selected tab. soft and ghost are
@@ -57,12 +57,18 @@ export const tabsVariants = cva('flex flex-col', {
 export const tabsListVariants = cva('relative group/tabs-list flex', {
   variants: {
     variant: {
-      underline: 'gap-20 border-b border-border-subtle',
-      soft: 'gap-4',
-      ghost: 'gap-4',
+      underline: 'border-b border-border-subtle',
+      soft: '',
+      ghost: '',
     },
+    // Space between triggers (D8 gap axis). auto: 20 on underline, 4 between pills.
+    gap: gap2Class,
   },
-  defaultVariants: { variant: 'underline' },
+  compoundVariants: [
+    { gap: 'auto', variant: 'underline', className: 'gap-20' },
+    { gap: 'auto', variant: ['soft', 'ghost'], className: 'gap-4' },
+  ],
+  defaultVariants: { variant: 'underline', gap: 'auto' },
 });
 
 export const tabsTriggerVariants = cva(

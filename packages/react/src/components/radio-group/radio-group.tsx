@@ -2,7 +2,7 @@
 import { createContext, useContext, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { Radius2, Shadow2, Size2, Tone2, Variant } from '../../lib/common-props.ts';
+import type { Gap2, Radius2, Shadow2, Size2, Tone2, Variant } from '../../lib/common-props.ts';
 import {
   radioGroupVariants, radioIndicatorVariants, radioItemVariants, radioLabelVariants, radioNameVariants,
   toRadius2, toShadow2, toTone2, type LegacyRadius, type LegacyShadow, type LegacyTone,
@@ -27,6 +27,8 @@ const RadioCtx = createContext<Ctx | null>(null);
 
 /** tone, variant and size apply to every item: tone and variant colour the checked circle, size steps it. */
 export interface RadioGroupProps extends Omit<ComponentProps<'div'>, 'onChange' | 'defaultValue'> {
+  /** Space between items: auto (the size's own gap) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24. */
+  gap?: Gap2;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
@@ -42,7 +44,7 @@ export interface RadioGroupProps extends Omit<ComponentProps<'div'>, 'onChange' 
   shadow?: Shadow2 | LegacyShadow;
 }
 
-export function RadioGroup({ value, defaultValue = '', onValueChange, disabled = false, orientation = 'vertical', tone, variant, radius, shadow, size, className, children, ...props }: RadioGroupProps) {
+export function RadioGroup({ value, defaultValue = '', onValueChange, disabled = false, orientation = 'vertical', tone, variant, radius, shadow, size, gap, className, children, ...props }: RadioGroupProps) {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
   // One Tab stop (WAI-ARIA radio group, owner 2026-10-28 proposal C): the checked enabled item, or the first enabled item
@@ -68,7 +70,7 @@ export function RadioGroup({ value, defaultValue = '', onValueChange, disabled =
   return (
     <RadioCtx.Provider value={{ value: current, select: setCurrent, disabled, stop, tone: toTone2(tone), variant, radius: toRadius2(radius), shadow: toShadow2(shadow), size }}>
       <div ref={ref} role="radiogroup" data-slot="radio-group" aria-orientation={orientation} aria-disabled={disabled || undefined} onKeyDown={onKeyDown}
-        className={cn(radioGroupVariants({ orientation, size }), className)} {...props}>
+        className={cn(radioGroupVariants({ orientation, size, gap }), className)} {...props}>
         {children}
       </div>
     </RadioCtx.Provider>

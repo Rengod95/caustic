@@ -1,21 +1,21 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
 // StatusDot (C-23): the tone is on the mark only; the label is always text.secondary.
-// The mark is a 6px ring with a 1.5px stroke, never a solid disc: FOUNDATION 2.0 draws every status dot as a DotOrb and
-// has no solid status dot. DotOrb is not in packages/react (the app's canvas DotOrb lives in Fresnel), so this static ring
-// stands in for it until a Caustic DotOrb exists.
+// The mark is a 12px DotOrb, never a solid disc or a ring: FOUNDATION 2.0 (D6) draws every status dot as a DotOrb.
+// Tone to DotOrb tone: neutral is 'ink' (greyscale, so no colour class); success, warning, danger and info are the DotOrb tones of the
+// same name, each in one hue read from the mark's text colour (text-success, text-warning, text-danger, text-info).
+// 'on' is the mark on a solid Badge: DotOrb tone 'current' with no colour class, so the orb takes the badge's own text colour.
 export const statusDotVariants = cva('inline-flex items-center gap-6 whitespace-nowrap font-ui');
 
-// "on" is for a mark on a solid Badge: the ring takes the badge's on colour so it does not sink into the solid fill.
-export const statusDotMarkVariants = cva('inline-block size-6 flex-none rounded-full border-[1.5px]', {
+export const statusDotMarkVariants = cva('inline-flex size-12 flex-none items-center justify-center', {
   variants: {
     tone: {
-      neutral: 'border-text-tertiary',
-      success: 'border-success',
-      warning: 'border-warning',
-      danger: 'border-danger',
-      info: 'border-info',
-      on: 'border-current',
+      neutral: '',
+      success: 'text-success',
+      warning: 'text-warning',
+      danger: 'text-danger',
+      info: 'text-info',
+      on: '',
     },
   },
   defaultVariants: { tone: 'neutral' },

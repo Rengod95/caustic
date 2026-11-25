@@ -20,13 +20,13 @@ export default defineSpec({
   ],
   variants: {
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'success', description: 'success = something finished; info = neutral news; warning = finished with a caveat; danger = a failure (role alert, never auto-dismisses); neutral = plain text, no glyph. Tone colours only the glyph (and the detail on danger).' },
-    radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'full'], default: 'md', description: 'Corner of the panel. md (14) is the default.' },
+    radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'md', description: 'Corner of the panel. md (14) is the default.' },
     shadow: { values: ['none', 'sm', 'md', 'lg'], default: 'md', description: 'Height shadow of the floating panel: md (default) for a toast; lg for a larger panel; none is flat.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
   props: {
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'success', description: 'Status glyph colour. Danger also sets the detail to danger-text and the role to alert. neutral shows plain text with no glyph.' },
-    radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'", default: 'md', description: 'Corner of the panel by radius token.' },
+    radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'md', description: 'Corner of the panel by radius token.' },
     shadow: { type: "'none' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Height shadow of the floating panel.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'xs / sm / md / lg: minimum height 32 / 40 / 48 / 64px, block padding 4 / 6 / 8 / 10, start padding 8 / 10 / 12 / 14, end padding 8 / 10 / 12 / 14 (4 less when an action or close button ends the row), gap to the buttons 6 / 8 / 8 / 10, type small (xs) or body (sm to lg), glyph 14 / 16 / 16 / 20.' },
     title: { type: 'ReactNode', required: true, description: 'What happened.' },

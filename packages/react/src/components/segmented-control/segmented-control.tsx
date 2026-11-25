@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useIndicator } from '../../hooks/use-indicator.ts';
-import type { Radius2, Shadow2, Size2, Tone2, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius2, Radius2, Shadow2, Size2, Tone2, Variant } from '../../lib/common-props.ts';
 import {
   segmentedControlVariants, segmentedItemVariants, segmentedThumbVariants,
   toRadius2, toShadow2, toTone2, type LegacyRadius, type LegacyShadow, type LegacyTone,
@@ -39,7 +39,7 @@ export interface SegmentedControlProps extends Omit<ComponentProps<typeof R.Root
   /** Track and selection treatment. */
   variant?: Variant;
   /** Track radius. md is the default. */
-  radius?: Radius2 | LegacyRadius;
+  radius?: BlockRadius2 | LegacyRadius;
   size?: SegmentSize;
   /** @deprecated 1.0 value, removed in phase 5: use variant (raised = solid, outline = outline, subtle = ghost). */
   appearance?: Appearance;

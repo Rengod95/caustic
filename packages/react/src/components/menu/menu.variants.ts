@@ -98,19 +98,39 @@ export function menuSurfaceVariants(props: MenuSurfaceProps = {}): string {
  * heading, so the groups read at a glance; caps false is the earlier sentence-case label role, kept as the default for the
  * importers that have not moved yet (Select).
  */
-export const menuHeadingVariants = cva('mb-2 mt-4 px-8 py-6 text-text-tertiary', {
-  variants: { caps: { false: 'text-caption font-medium', true: 'text-caption font-medium uppercase' } },
-  defaultVariants: { caps: false },
+export const menuHeadingVariants = cva('mb-2 mt-4 py-6 text-text-tertiary', {
+  variants: {
+    caps: { false: 'text-caption font-medium', true: 'text-caption font-medium uppercase' },
+    // The heading starts where the item label starts (the item's inline padding, optionRowSize).
+    size: { xs: 'px-8', sm: 'px-10', md: 'px-12', lg: 'px-12' },
+  },
+  defaultVariants: { caps: false, size: 'xs' },
 });
 
 /**
- * One action or choice. Radius md is the item corner as the 2.0 build renders it. Rows are 4px apart, the same as the
+ * The option row scale (D8), shared by every row that lists choices in a floating surface: Menu items, Select options,
+ * Combobox options and rows. The same size name is the same row everywhere:
+ *   xs 32 (row-md) · sm 36 (row-lg) · md 40 (row-xl) · lg 44 (row-2xl); inline padding 8 / 10 / 12 / 12, gap 8 / 8 / 10 / 10,
+ *   body text, 16px icons centred on the row (items-center on a single-line row; a two-line row grows from min-height).
+ * There is no 28px row (owner 2026-11-25: too thin).
+ */
+export const optionRowSize = {
+  xs: 'min-h-row-md gap-8 px-8',
+  sm: 'min-h-row-lg gap-8 px-10',
+  md: 'min-h-row-xl gap-10 px-12',
+  lg: 'min-h-row-2xl gap-10 px-12',
+} as const;
+export type OptionRowSize = keyof typeof optionRowSize;
+
+/**
+ * One action or choice. The item corner is sm, concentric inside the md surface. Rows are 4px apart, the same as the
  * surface padding (owner 2026-11-12). Hover and the keyboard highlight share fill-hover; a destructive item uses danger-wash
  * under the pointer and the highlight (owner 2026-10-28, A). The selected item takes fill-selected and keeps its text colours;
  * the trailing check marks the choice. Disabled is colour: a disabled selected item is surface-muted with disabled text.
  */
 export const menuItemVariants = cva([
-  'flex w-full min-w-0 cursor-pointer items-center gap-8 rounded-md px-8 text-left outline-none transition-control',
+  // Item corner sm (8): concentric inside the md (14) surface with its 4px padding (P5).
+  'flex w-full min-w-0 cursor-pointer items-center rounded-sm text-left text-body outline-none transition-control',
   'hover:bg-fill-hover data-[highlighted]:bg-fill-hover',
   // No focus ring on items (owner 2026-10-28): focus follows the pointer, and the highlight fill already marks the active
   // item for keyboard users, so the ring is suppressed. Select options inherit this.
@@ -124,12 +144,10 @@ export const menuItemVariants = cva([
     tone: {
       neutral: 'text-text', success: 'text-success-text', warning: 'text-warning-text', danger: 'text-danger-text', info: 'text-info-text',
     },
-    /** Item height and type: xs 28 (control-md) · sm 32 (control-lg) · md 30 (menu-item) · lg 40 (control-xl). */
-    size: {
-      xs: 'h-control-md text-small font-medium', sm: 'h-control-lg text-body', md: 'h-menu-item text-body', lg: 'h-control-xl text-body font-medium',
-    },
+    /** The option row scale (optionRowSize): xs 32 · sm 36 · md 40 · lg 44. */
+    size: optionRowSize,
   },
-  defaultVariants: { tone: 'neutral', size: 'md' },
+  defaultVariants: { tone: 'neutral', size: 'xs' },
 });
 
 /**
@@ -154,3 +172,4 @@ export const menuEndVariants = cva('ml-auto flex shrink-0 items-center gap-4 tex
 
 /** A 1px rule. The list gap (4px) spaces it from the rows, so it has no vertical margin of its own. */
 export const menuSeparatorVariants = cva('mx-8 h-px shrink-0 bg-border-subtle');
+

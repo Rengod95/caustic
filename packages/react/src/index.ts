@@ -3,6 +3,10 @@ export { cn } from './lib/cn.ts';
 export { ToneScopeContext, useToneScope, type ToneScope } from './lib/tone-scope.ts';
 export { useControllableState } from './hooks/use-controllable-state.ts';
 export { useScrub, scrubValue } from './hooks/use-scrub.ts';
+export * from './lib/motion-presets.tsx';
+export { EASE, DUR, SHIFT, ENTER_BLUR, SPRING } from './lib/motion.ts';
+export { DrawnCheck } from './effects/drawn-check.tsx';
+export { DotOrb, ProgressOrb, type DotOrbProps, type DotOrbTone, type DotOrbSize } from './effects/dot-orb.tsx';
 
 export * from './components/accordion/index.ts';
 export * from './components/activity-tree/index.ts';

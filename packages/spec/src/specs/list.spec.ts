@@ -47,8 +47,9 @@ export default defineSpec({
     { name: 'status', el: 'div', parent: 'root', required: false, role: 'status', description: 'Reorder: visually hidden polite live region. Announces pick up, each move, drop and cancel with the item name and position.' },
   ],
   variants: {
+    gap: { values: ['auto', 'none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'auto', description: 'Space between rows (D8). auto: rows touch with hairlines between; a token lays the rows out as a separated stack: none 0, xs 4, sm 8, md 12, lg 16, xl 24.' },
     variant: { values: ['grouped', 'opaque', 'soft', 'outline', 'ghost'], default: 'grouped', description: 'List surface. grouped (default, component-specific) = the inset-grouped surface: surface fill with the shadow-edge hairline (a status tone draws the edge in its -edge colour). opaque (component-specific, from AppendList) = the same fill with compact rows with a full-width top edge, the semibold heading and the add row (a status tone fills it with its -wash). soft = the tone wash fill (surface-muted for neutral), no edge; outline = no fill, the tone edge (border for neutral); ghost = no fill, no edge.' },
-    radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'full'], default: 'md', description: 'Corner radius of the surface by radius token. Default md (14).' },
+    radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'md', description: 'Corner radius of the surface by radius token. Default md (14).' },
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'List: the colour of the surface edge (grouped, outline) or fill (soft, opaque), the selection marks and the held grip (neutral = ink). ListRow: the title colour; danger = a destructive row (put it alone in its own list). "default" is the deprecated alias of neutral on ListRow.' },
     status: { values: ['idle', 'working'], default: 'idle', description: 'working = the agent is working on this row: shows a breathing status ring in the trailing cluster.' },
   },
@@ -73,8 +74,9 @@ export default defineSpec({
     dragging: { props: { dragging: true } },
   },
   props: {
+    gap: { type: "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'auto', description: 'Space between rows: auto or a gap token.' },
     variant: { type: "'grouped' | 'opaque' | 'soft' | 'outline' | 'ghost'", default: 'grouped', description: 'List surface; see the variant axis.' },
-    radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'", default: 'md', description: 'Corner radius of the surface by radius token. Default md.' },
+    radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'md', description: 'Corner radius of the surface by radius token. Default md.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Row minimum height 40 · 48 · 52 · 64. xs for dense pickers, sm for settings rows with an icon tile, md for people, files and choices, lg for media rows. Opaque: row type and padding (xs ui-xs · sm ui-sm · md ui-dense · lg ui). Set on List; a row may override it.' },
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'List and ListRow prop; see the tone axis.' },
     status: { type: "'idle' | 'working'", default: 'idle', description: 'ListRow prop. working = the agent is working on this row.' },

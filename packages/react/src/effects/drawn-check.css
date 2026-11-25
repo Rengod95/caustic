@@ -1,0 +1,37 @@
+/* Drawn check (`drawn-check.tsx`). The check is 1em square by default. Callers set the size with className.
+   The size sits in the components layer, so a utility such as `size-icon-sm` (utilities layer) overrides it.
+   The stroke reveals left to right with a clip-path, not a dash, because a non-scaling stroke ignores pathLength.
+   The path runs from x 4 to x 20 on the 24-unit grid. The clip opens from 88% to fully open, so the round caps of any stroke width stay in view. */
+@layer components {
+  .drawn-check {
+    width: 1em;
+    height: 1em;
+    flex: none;
+  }
+
+  .drawn-check[data-draw="true"] {
+    animation: drawn-check-draw 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Reduced motion: the finished check shows at once */
+  @media (prefers-reduced-motion: reduce) {
+    .drawn-check[data-draw="true"] {
+      animation: none;
+    }
+  }
+
+  :root[data-motion="reduce"] .drawn-check[data-draw="true"] {
+    animation: none;
+  }
+}
+
+@keyframes drawn-check-draw {
+  from {
+    clip-path: inset(0 88% 0 0);
+  }
+
+  /* Ends fully open, so a thick stroke (the checkbox draws 3) keeps its round end cap. */
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}

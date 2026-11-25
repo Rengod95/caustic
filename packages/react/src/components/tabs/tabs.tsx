@@ -2,7 +2,7 @@
 import * as T from '@radix-ui/react-tabs';
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius2, Tone2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Radius2, Tone2, Gap2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useIndicator } from '../../hooks/use-indicator.ts';
 import {
@@ -10,7 +10,7 @@ import {
   type TabsLegacyRadius, type TabsLegacyTone, type TabsLegacyVariant, type TabsSize, type TabsVariant,
 } from './tabs.variants.ts';
 
-interface Ctx { disabled: boolean; variant?: TabsVariant | undefined; radius?: Radius2 | undefined; size?: TabsSize | undefined; value?: string | undefined }
+interface Ctx { disabled: boolean; gap?: Gap2 | undefined; variant?: TabsVariant | undefined; radius?: Radius2 | undefined; size?: TabsSize | undefined; value?: string | undefined }
 const TabsCtx = createContext<Ctx>({ disabled: false });
 
 /** The snappy duration in ms (--cs-duration-snappy, read from the stylesheet; 210 when none defines it). */
@@ -31,17 +31,19 @@ export interface TabsProps extends Omit<ComponentProps<typeof T.Root>, 'value' |
   /** underline (default): text tabs on a hairline with a 2px bar under the selected one; soft: the selected pill on a tint; ghost: the selected pill in the tone's text, no fill. */
   variant?: TabsVariant | TabsLegacyVariant;
   /** Pill corner by radius token. Underline tabs draw none. */
-  radius?: Radius2 | TabsLegacyRadius;
+  radius?: BlockRadius2 | TabsLegacyRadius;
   /** Trigger height and type: xs 24, sm 28, md 34 (default), lg 40. */
   size?: TabsSize;
+  /** Space between triggers: auto (underline 20, pills 4) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24. */
+  gap?: Gap2;
 }
 
 /** Underlined text tabs (or pill tabs, see variant). Compose with TabsList, TabsTrigger and TabsContent. */
-export function Tabs({ value, defaultValue = '', onValueChange, disabled = false, tone, variant, radius, size, className, ...props }: TabsProps) {
+export function Tabs({ value, defaultValue = '', onValueChange, disabled = false, tone, variant, radius, size, gap, className, ...props }: TabsProps) {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const look = resolveTabsVariant(variant) ?? 'underline';
   return (
-    <TabsCtx.Provider value={{ disabled, variant: look, radius: resolveTabsRadius(radius), size, value: current }}>
+    <TabsCtx.Provider value={{ disabled, gap, variant: look, radius: resolveTabsRadius(radius), size, value: current }}>
       <T.Root data-slot="tabs" data-variant={look} value={current} onValueChange={setCurrent} className={cn(tabsVariants({ tone: resolveTabsTone(tone) }), className)} {...props} />
     </TabsCtx.Provider>
   );
@@ -73,7 +75,7 @@ export function TabsList({ className, children, ...props }: ComponentProps<typeo
       ref={ref}
       onPointerDownCapture={() => { pointer.current = true; }} onKeyDownCapture={() => { pointer.current = false; }}
       data-slot="tabs-list" data-moving={moves ? '' : undefined}
-      className={cn(tabsListVariants({ variant }), className)} {...props}
+      className={cn(tabsListVariants({ variant, gap: ctx.gap ?? 'auto' }), className)} {...props}
     >
       {box && variant !== 'ghost' && (
         <span

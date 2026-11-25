@@ -1,8 +1,8 @@
 'use client';
-import { Check } from '../../icons/index.ts';
-import type { ComponentProps } from 'react';
+import { useState, type ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Shadow, Tone2, Variant } from '../../lib/common-props.ts';
+import { DrawnCheck } from '../../effects/drawn-check.tsx';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { checkboxMarkVariants, checkboxShapeVariants, checkboxVariants, toRadius2, toShadow2, toTone2, type LegacyTone } from './checkbox.variants.ts';
 
@@ -31,6 +31,14 @@ export function Checkbox({
 }: CheckboxProps) {
   const [state, setState] = useControllableState<CheckedState>({ value: checked, defaultValue: defaultChecked, onChange: onCheckedChange });
   const on = state === true, mixed = state === 'indeterminate';
+  // draw turns on in the render where the box becomes checked while mounted, so the check draws in. A box that starts checked
+  // shows its finished check.
+  const [wasOn, setWasOn] = useState(on);
+  const [draw, setDraw] = useState(false);
+  if (on !== wasOn) {
+    setWasOn(on);
+    setDraw(on);
+  }
   return (
     <button
       type="button"
@@ -45,7 +53,7 @@ export function Checkbox({
       {...props}
     >
       <span data-slot="checkbox-indicator" aria-hidden className="col-start-1 row-start-1 inline-grid place-items-center">
-        {on && <Check className={cn(checkboxMarkVariants({ size }))} />}
+        {on && <DrawnCheck draw={draw} strokeWidth={3} className={checkboxMarkVariants({ size })} />}
         {mixed && <span className="h-2 w-8 rounded-xs bg-current animate-pop" />}
       </span>
     </button>

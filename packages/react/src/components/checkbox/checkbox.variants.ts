@@ -80,8 +80,11 @@ export const checkboxShapeVariants = cva('', {
   },
 });
 
-/** The check mark (or the mixed dash) centered in the box; it steps with the box size. */
-export const checkboxMarkVariants = cva('stroke-3 animate-pop', {
+/**
+ * The check mark centered in the box; it steps with the box size. The check is a DrawnCheck (stroke 3, drawn in over 220ms when the
+ * box is checked by the user, instant under reduced motion). The mixed dash is not in this mark: it keeps its own pop.
+ */
+export const checkboxMarkVariants = cva('', {
   variants: { size: { xs: 'size-10', sm: 'size-icon-xs', md: 'size-icon-sm', lg: 'size-icon-md' } },
   defaultVariants: { size: 'lg' },
 });

@@ -25,7 +25,7 @@ export default defineSpec({
   variants: {
     placement: { values: ['center', 'right', 'bottom'], default: 'center', description: 'center = the dialog (compact or sectioned); right = the side sheet; bottom = the bottom sheet with the grabber. Edge placements are always sectioned.' },
     kind: { values: ['dialog', 'alert'], default: 'dialog', description: 'dialog = Radix Dialog (role dialog, outside press closes); alert = role alertdialog, a Radix AlertDialog in portal mode (outside press does not close), danger icon tile.' },
-    radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'full'], default: 'lg', description: 'Corner radius of every corner. Unset = the placement radius: centre and right lg on every corner; bottom xl on the top corners and lg below. Another key rounds every corner with that token.' },
+    radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'lg', description: 'Corner radius of every corner. Unset = the placement radius: centre and right lg on every corner; bottom xl on the top corners and lg below. Another key rounds every corner with that token.' },
     shadow: { values: ['none', 'sm', 'md', 'lg'], default: 'lg', description: 'Height shadow of the surface; none removes it. The surface is always the opaque surface-raised fill.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
@@ -35,7 +35,7 @@ export default defineSpec({
   props: {
     placement: { type: "'center' | 'right' | 'bottom'", default: 'center', description: 'Where the surface sits. right and bottom are the sheets (Sheet is the named preset).' },
     kind: { type: "'dialog' | 'alert'", default: 'dialog', description: 'Dialog or alert dialog.' },
-    radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'", default: 'lg', description: 'Corner radius. Unset = the placement radius.' },
+    radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'lg', description: 'Corner radius. Unset = the placement radius.' },
     shadow: { type: "'none' | 'sm' | 'md' | 'lg'", default: 'lg', description: 'Height shadow of the surface.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Centre: the width step. Compact xs 280 (popover-md) with the compact inset and an 8px gap, sm 320 (xs pads 10px); sectioned xs 320, sm 380 (modal-sm, the alert width); md 480, lg 640 for both. Edge: steps the band padding (xs 12, sm 14, md 16, lg 20 inline), the body gap and the title; lg also takes the sm close button.' },
     dividers: { type: 'boolean', default: false, description: 'Hairlines (border.subtle) under the header and above the footer of the sectioned frame. Off by default (owner 2026-10-28): the bands are separated by space only. On, the body takes its full top padding (edge md 16px, centre 16px). No effect on the compact frame.' },

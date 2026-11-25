@@ -96,7 +96,7 @@ export default defineSpec({
   styles: [
     { slot: 'root', expect: { gap: 6 } },
     { slot: 'listbox', expect: { material: 'thick', radius: 'md', padX: 4, padY: 4, gap: 4, shadow: '4' }, note: 'inline mode: identical to the menu surface. max-height 220px (size-listbox-max) with overflow-y auto; min-width 0 (it follows the input width).' },
-    { slot: 'option', expect: { minHeight: 'size-menu-item', padX: 8, gap: 8, radius: 'md', text: 'body', fg: 'text.primary' } },
+    { slot: 'option', expect: { minHeight: 'row-xl', padX: 12, gap: 10, radius: 'sm', text: 'body', fg: 'text' }, note: 'Option row scale on the combobox size (default md), the same as Menu and Select.' },
     { slot: 'option', when: { state: 'hover' }, expect: { bg: 'neutral.hover' }, note: 'Hover and the keyboard highlight are the grey fill only: no edge and no focus ring (DOM focus stays on the input; owner 2026-10-27).' },
     { slot: 'option', when: { state: 'selected' }, expect: { bg: 'neutral.selected', fg: 'text.primary' }, note: 'The chosen option takes the light neutral.selected fill, keeps its text colours and shows the trailing check (owner 2026-11-12, as the menu item); never accent soft or the focus ring. Hover or highlight on it is neutral.selected-hover. A disabled chosen option is disabled.fill with disabled text.' },
     { slot: 'check', when: { state: 'selected' }, expect: { fg: 'text.secondary', width: 'icon-sm', height: 'icon-sm' }, note: 'text.secondary on the light selected fill.' },
@@ -122,7 +122,7 @@ export default defineSpec({
     { slot: 'tile', when: { state: 'popup-option-disabled' }, expect: { bg: 'disabled.fill', fg: 'disabled.text' } },
     { slot: 'option', when: { state: 'popup-option-disabled' }, expect: { fg: 'disabled.text' }, note: 'Disabled is colour, not opacity.' },
     { slot: 'footer', when: { mode: 'popup' }, expect: { gap: 4 } },
-    { slot: 'row', when: { mode: 'popup' }, expect: { minHeight: 'size-menu-item', padX: 8, padY: 0, gap: 8, radius: 'md', text: 'body', fg: 'text.tertiary' } },
+    { slot: 'row', when: { mode: 'popup' }, expect: { minHeight: 'row-xl', padX: 12, padY: 0, gap: 10, radius: 'sm', text: 'body', fg: 'text-tertiary' } },
     { slot: 'row', when: { mode: 'popup', state: 'row-hover' }, expect: { bg: 'neutral.hover' } },
     { slot: 'row-label', when: { mode: 'popup' }, expect: { fg: 'text.tertiary' }, note: 'shimmer (owner 2026-10-28, model menu): the agent shimmer sweeps the tertiary label toward text.primary, so the row reads as an action waiting to happen, not a disabled option. Reduced motion stops the sweep.' },
   ],

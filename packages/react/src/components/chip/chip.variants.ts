@@ -30,12 +30,18 @@ export const chipVariants = cva(
         surface: 'bg-surface text-text shadow-edge focus-visible:shadow-[inset_0_0_0_1px_var(--color-border),var(--cs-focus)] disabled:bg-surface-muted disabled:shadow-none',
       },
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
+      // The tag scale (D8, shared with Badge): height control-xs…lg 20 / 24 / 28 / 32, text caption / small / body / body,
+      // inline padding 6 / 8 / 10 / 12, gap 4 / 4 / 6 / 6. Icon boxes: chipIconVariants.
       size: {
-        xs: 'h-control-xs gap-6 text-caption font-medium',
-        sm: 'h-control-sm gap-6 text-small font-medium',
+        xs: 'h-control-xs gap-4 px-6 text-caption font-medium',
+        sm: 'h-control-sm gap-4 px-8 text-small font-medium',
+        md: 'h-control-md gap-6 px-10 text-body font-medium',
+        lg: 'h-control-lg gap-6 px-12 text-body font-medium',
       },
-      // The token form (any corner below full) pads 8px at the start and 6px at the end, where the × sits.
-      token: { true: 'pl-8 pr-6', false: 'px-8' },
+      // A removable chip ends on the × target: the end padding is the space that keeps the target concentric (removable
+      // compounds below).
+      removable: { true: '', false: '' },
+      token: { true: '', false: '' },
       // Set by Chip: a chip is a button (onClick, pressed or defaultPressed) or a static span.
       interactive: { true: 'cursor-pointer press', false: '' },
     },
@@ -84,29 +90,51 @@ export const chipVariants = cva(
       // its ink or wash under them.
       { interactive: true, className: 'hover:bg-[linear-gradient(var(--color-fill-hover),var(--color-fill-hover))] active:bg-[linear-gradient(var(--color-fill-pressed),var(--color-fill-pressed))]' },
       { interactive: true, variant: 'dashed', tone: 'neutral', className: 'hover:text-text' },
+
+      // Removable: the × target (chipRemoveVariants) sits 2px (xs, sm) or 4px (md, lg) from the end.
+      { removable: true, size: 'xs', className: 'pe-2' },
+      { removable: true, size: 'sm', className: 'pe-4' },
+      { removable: true, size: 'md', className: 'pe-4' },
+      { removable: true, size: 'lg', className: 'pe-6' },
     ],
-    defaultVariants: { variant: 'soft', tone: 'neutral', size: 'sm', token: false, interactive: false },
+    defaultVariants: { variant: 'soft', tone: 'neutral', size: 'sm', removable: false, token: false, interactive: false },
   },
 );
 
-export const chipIconVariants = cva('inline-flex shrink-0 [&_svg]:size-full', {
-  // The pill icon (a status tick, a plus) sits 2px further from its label; the token icon is 13px and dims with the label.
-  variants: { token: { true: 'size-chip-icon text-text-tertiary in-disabled:text-text-disabled', false: 'me-2 size-icon-xs' } },
-  defaultVariants: { token: false },
+// Icon boxes per size: 12 / 12 / 14 / 16, centred in the control height (the chip is items-center with a fixed height,
+// so the icon centre and the text centre meet). The token icon dims with the label.
+const iconSize = { xs: 'size-icon-xs', sm: 'size-icon-xs', md: 'size-icon-sm', lg: 'size-icon-md' } as const;
+
+export const chipIconVariants = cva('inline-flex shrink-0 items-center justify-center [&_svg]:size-full', {
+  variants: { size: iconSize, token: { true: 'text-text-tertiary in-disabled:text-text-disabled', false: '' } },
+  defaultVariants: { size: 'sm', token: false },
 });
 
-/** Leading check of an on toggle chip: sized like the icon, in the chip's own text colour (currentColor), 2px more room before the label. */
-export const chipCheckVariants = cva('me-2 inline-flex shrink-0 animate-pop [&_svg]:size-full', {
-  variants: { token: { true: 'size-chip-icon', false: 'size-icon-xs' } },
-  defaultVariants: { token: false },
+/** Leading check of an on toggle chip: sized like the icon, in the chip's own text colour (currentColor). */
+export const chipCheckVariants = cva('inline-flex shrink-0 items-center justify-center animate-pop [&_svg]:size-full', {
+  variants: { size: iconSize },
+  defaultVariants: { size: 'sm' },
 });
 
-/** The × target: fully round on the pill, concentric with its end; xs radius on the token form. */
+/**
+ * The × target. It takes the chip's own text colour (currentColor), so it follows variant and tone: the tone's -text on
+ * soft, outline, ghost, dashed and surface, the on colour on solid and on an inverted (pressed) chip. At rest it is dimmed
+ * to 64%; hover and press show it at full strength over a tint of the same colour (12% / 20%), which reads on light,
+ * dark, wash and solid faces alike. Fully round on the pill, xs radius on the token form; the box is the chip height
+ * minus 4px (xs, sm) or 8px (md, lg), the glyph 10 / 12 / 12 / 14.
+ */
 export const chipRemoveVariants = cva(
-  'inline-grid size-icon-md shrink-0 place-items-center text-text-tertiary outline-none transition-control press-sm hover:bg-fill-hover hover:text-text focus-visible:shadow-focus [&_svg]:size-icon-xs',
+  [
+    'inline-grid shrink-0 place-items-center text-current opacity-64 outline-none transition-control press-sm',
+    'hover:opacity-100 hover:bg-[color-mix(in_oklab,currentColor_12%,transparent)] active:bg-[color-mix(in_oklab,currentColor_20%,transparent)]',
+    'focus-visible:opacity-100 focus-visible:shadow-focus in-disabled:opacity-100',
+  ],
   {
-    variants: { token: { true: 'rounded-xs', false: 'rounded-full' } },
-    defaultVariants: { token: false },
+    variants: {
+      size: { xs: 'size-16 [&_svg]:size-10', sm: 'size-20 [&_svg]:size-icon-xs', md: 'size-20 [&_svg]:size-icon-xs', lg: 'size-24 [&_svg]:size-icon-sm' },
+      token: { true: 'rounded-xs', false: 'rounded-full' },
+    },
+    defaultVariants: { size: 'sm', token: false },
   },
 );
 

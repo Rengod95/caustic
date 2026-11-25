@@ -1,3 +1,4 @@
+import { optionRowSize } from '../menu/menu.variants.ts';
 import { cva } from 'class-variance-authority';
 
 /**
@@ -50,14 +51,15 @@ export const comboboxGroupVariants = cva('grid gap-4');
  * with two-line content (renderOption). Applied after the menu item classes.
  */
 export const comboboxOptionVariants = cva([
-  'h-auto min-h-menu-item',
-  'data-[selected]:not-data-[disabled]:bg-neutral-selected',
-  'data-[selected]:not-data-[disabled]:hover:bg-neutral-selected-hover data-[selected]:not-data-[disabled]:data-[highlighted]:bg-neutral-selected-hover',
-  'data-[disabled]:data-[selected]:bg-disabled-fill',
+  // Height, padding and gap come from the option row scale (menuItemVariants size = optionRowSize); the row grows from its
+  // min-height with two-line content. Selected is the same fill-selected as Menu and Select.
+  'data-[selected]:not-data-[disabled]:bg-fill-selected',
+  'data-[selected]:not-data-[disabled]:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))] data-[selected]:not-data-[disabled]:data-[highlighted]:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
+  'data-[disabled]:data-[selected]:bg-surface-muted',
 ]);
 
 /** Leading swatch, icon or tile: 16px icons, tertiary (the chosen option keeps it). Direct icons only, so a tile keeps its own glyph size. */
-export const comboboxLeadingVariants = cva('inline-flex shrink-0 items-center text-text-tertiary group-data-[disabled]:text-disabled-text [&>svg]:size-icon-md');
+export const comboboxLeadingVariants = cva('inline-flex shrink-0 items-center justify-center text-text-tertiary group-data-[disabled]:text-text-disabled [&>svg]:size-icon-md');
 
 /** Label and description on one baseline (owner 2026-10-28, model menu): the label keeps its width, the description truncates first. */
 export const comboboxTextVariants = cva('flex min-w-0 flex-1 items-baseline gap-8');
@@ -79,7 +81,10 @@ export const comboboxMetaVariants = cva('ml-auto shrink-0 text-caption text-text
 /** Trailing badge (Project, Missing) of an option that is not chosen; the check takes its place on the chosen one. */
 export const comboboxBadgeVariants = cva('inline-flex shrink-0 items-center');
 
-export const comboboxEmptyVariants = cva('flex h-menu-item items-center px-8 text-body text-text-tertiary');
+export const comboboxEmptyVariants = cva('flex items-center text-body text-text-tertiary', {
+  variants: { size: optionRowSize },
+  defaultVariants: { size: 'md' },
+});
 
 /**
  * popup mode: the panel is the Menu surface (thick glass, 2xl, 6px padding, elevation 4) holding the search, the listbox
@@ -116,9 +121,12 @@ export const comboboxFooterVariants = cva('grid gap-4');
  * draws the ring.
  */
 export const comboboxRowVariants = cva([
-  'flex min-h-menu-item w-full min-w-0 cursor-pointer items-center gap-8 rounded-md px-8 text-left text-body text-text-tertiary outline-none',
-  'hover:bg-neutral-hover focus-visible:bg-neutral-hover focus-visible:shadow-focus transition-control press',
-]);
+  'flex w-full min-w-0 cursor-pointer items-center rounded-sm text-left text-body text-text-tertiary outline-none',
+  'hover:bg-fill-hover focus-visible:bg-fill-hover focus-visible:shadow-focus transition-control press',
+], {
+  variants: { size: optionRowSize },
+  defaultVariants: { size: 'md' },
+});
 
 /**
  * The row label. shimmer (owner 2026-10-28, model menu): the agent shimmer sweeps the tertiary label, so the row reads as

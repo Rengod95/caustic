@@ -86,7 +86,7 @@ export function Alert({
     >
       {/* Controls inside (free action, links in the message, dismiss) take the alert tone unless they set their own (lib/tone-scope.ts) */}
       <ToneScopeContext value={{ tone: t, variant: v }}>
-      <span data-slot="alert-icon" aria-hidden="true" className={cn(alertIcon({ tone: t, variant: v, size }))}>{icon ?? defaultIcon[t]}</span>
+      <span data-slot="alert-icon" aria-hidden="true" className={cn(alertIcon({ tone: t, variant: v, size }))}>{/* zero-width space: gives the box a text baseline (alertIcon) */}{'\u200B'}{icon ?? defaultIcon[t]}</span>
       <div data-slot="alert-body" className={alertBody({ layout: l })}>{children}</div>
       {hasAction && (
         <div data-slot="alert-action" className="flex flex-none items-center gap-6">

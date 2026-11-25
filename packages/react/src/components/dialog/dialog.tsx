@@ -4,7 +4,7 @@ import * as D from '@radix-ui/react-dialog';
 import { X } from '../../icons/index.ts';
 import { createContext, use, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius2, Shadow2, Tone, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius2, Radius2, Shadow2, Tone, Variant } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { ToneScopeContext } from '../../lib/tone-scope.ts';
 import { Button } from '../button/button.tsx';
@@ -57,7 +57,7 @@ export interface DialogProps extends Omit<ComponentProps<typeof D.Content>, 'chi
    */
   size?: DialogSize | undefined;
   /** Corner radius of every corner; unset keeps the placement radius (centre and right lg, bottom xl on top and lg below). */
-  radius?: Radius2 | LegacyRadius | undefined;
+  radius?: BlockRadius2 | LegacyRadius | undefined;
   /** Height shadow of the surface; unset = lg. */
   shadow?: Shadow2 | LegacyShadow | undefined;
   /** @deprecated 1.0 value, removed in phase 5: the surface has no hue. No effect. */

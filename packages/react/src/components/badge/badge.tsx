@@ -2,7 +2,7 @@
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius2, Size2, Tone2, Variant } from '../../lib/common-props.ts';
-import { statusDotMarkVariants } from '../status-dot/status-dot.variants.ts';
+import { DotOrb } from '../../effects/dot-orb.tsx';
 import {
   badgeIconVariants, badgeLeadVariants, badgeMonoLabelClass, badgeMonoVariants, badgeSwatchVariants, badgeVariants,
 } from './badge.variants.ts';
@@ -54,7 +54,7 @@ export function Badge({
   const tone: Tone2 = toneProp === undefined || isLegacyTone(toneProp) ? 'neutral' : toneProp;
   const legacyVariant: Variant | undefined = toneProp === 'solid' || toneProp === 'outline' ? toneProp : toneProp === 'accent' ? 'solid' : undefined;
   const variant: Variant = variantProp ?? legacyVariant ?? 'soft';
-  const sz = size ?? 'sm';
+  const sz = size ?? 'xs';
   const hasLead = present(lead);
   const r: Radius2 | undefined = radiusProp === undefined ? undefined : isLegacyRadius(radiusProp) ? legacyRadius[radiusProp] : radiusProp;
   // The deprecated square shape wins over the default pill but not over another explicit radius. The mono and lead forms
@@ -73,7 +73,8 @@ export function Badge({
         </span>
       ) : null}
       {icon ? <span data-slot="badge-icon" aria-hidden className={badgeIconVariants({ size: sz, mono })}>{icon}</span> : null}
-      {dot ? <span data-slot="badge-dot" aria-hidden className={statusDotMarkVariants({ tone: variant === 'solid' ? 'on' : tone })} /> : null}
+      {/* The status mark is the still DotOrb (D6) in the badge text colour, so it follows tone and variant. */}
+      {dot ? <span data-slot="badge-dot" aria-hidden className="inline-flex size-icon-xs shrink-0 items-center justify-center"><DotOrb state="listening" tone="current" kind="mark" size={12} live={false} /></span> : null}
       {hasLead ? <span data-slot="badge-lead" className={badgeLeadVariants({ tone, on: variant, size: sz })}>{lead}</span> : null}
       {mono && present(children) ? (
         // A long path truncates from the front so the useful end (".solid") stays visible: the label runs rtl (ellipsis at

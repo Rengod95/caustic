@@ -36,15 +36,16 @@ export const fieldLabelVariants = cva('inline-flex items-center gap-4 text-body 
   defaultVariants: { size: 'md' },
 });
 
-/** Shared by the hint and the three messages: an inline row, 5px gap, hint type. */
-export const fieldMessageVariants = cva('inline-flex items-center gap-6 text-caption animate-rise');
+/** Shared by the hint and the three messages: an inline row, 6px gap, caption type (11/16). A message can wrap, so the
+ *  row is items-start and the icon box is one caption line high (16): the icon sits on the first line (D8 §6). */
+export const fieldMessageVariants = cva('inline-flex items-start gap-6 text-caption animate-rise');
 
-/** The 13px glyph that leads a message. */
-export const fieldIconVariants = cva('inline-flex size-chip-icon shrink-0 [&_svg]:size-full');
+/** The 12px glyph that leads a message, centred in a box one caption line high (16 × 12). */
+export const fieldIconVariants = cva('inline-flex h-16 w-icon-xs shrink-0 items-center justify-center [&_svg]:size-icon-xs');
 
 // ghost (default) is the plain hint: tertiary text. A tone colours it; soft, outline and solid box it (sm radius, 4 / 8).
 // Neutral soft is the neutral wash (surface-muted); neutral solid is the ink (surface-inverse with text-inverse).
-export const fieldHintVariants = cva('inline-flex items-center gap-6 text-caption text-text-tertiary animate-rise', {
+export const fieldHintVariants = cva('inline-flex items-start gap-6 text-caption text-text-tertiary animate-rise', {
   variants: {
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     variant: { solid: '', soft: '', outline: '', ghost: '' },

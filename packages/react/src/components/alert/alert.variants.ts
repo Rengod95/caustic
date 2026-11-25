@@ -31,11 +31,13 @@ const SOFT = {
 } as const;
 
 export const alertVariants = cva(
-  'animate-enter items-center font-ui',
+  // Icon, message and actions align on the first text baseline (D8 §6): a wrapped message keeps the icon on its first
+  // line. content-center centres that first line in the min-height, so a one-line alert stays centred.
+  'animate-enter items-baseline content-center font-ui',
   {
     variants: {
       variant: { outline: 'bg-surface text-text', soft: '' },
-      layout: { inline: 'grid grid-cols-[auto_minmax(0,1fr)_auto] rounded-md', page: 'flex w-full rounded-none' },
+      layout: { inline: 'grid grid-cols-[auto_minmax(0,1fr)_auto] rounded-md', page: 'flex w-full flex-wrap rounded-none' },
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       // A trailing xs control (action or dismiss) sits concentric with the corner, so the end padding tightens
       // (inline 10, page 8) only when one is present. Classes per layout in compoundVariants.
@@ -68,11 +70,14 @@ export const alertVariants = cva(
 );
 
 /** The status icon: the status mark colour on the default variant; on soft it takes the -text ink with the message. */
+// The icon box carries a zero-width space (alert.tsx) so it has a text baseline: it joins the row's baseline alignment and
+// sits centred on the first line of the message.
 export const alertIcon = cva('inline-flex flex-none items-center justify-center', {
   variants: {
     variant: { outline: '', soft: 'text-current' },
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-    size: { xs: 'size-icon-sm [&_svg]:size-icon-sm', sm: 'size-icon-md [&_svg]:size-icon-md', md: 'size-icon-md [&_svg]:size-icon-md', lg: 'size-icon-lg [&_svg]:size-icon-lg' },
+    // The box is one text line high (h-lh) so its zero-width text and the glyph share the first line's centre.
+    size: { xs: 'h-lh w-icon-sm [&_svg]:size-icon-sm', sm: 'h-lh w-icon-md [&_svg]:size-icon-md', md: 'h-lh w-icon-md [&_svg]:size-icon-md', lg: 'h-lh w-icon-lg [&_svg]:size-icon-lg' },
   },
   compoundVariants: [
     { variant: 'outline', tone: 'neutral', className: 'text-text-tertiary' },

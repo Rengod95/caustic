@@ -18,7 +18,7 @@ export default defineSpec({
   variants: {
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Status colour of the panel rim (solid, outline, ghost) or wash (soft). Neutral draws no rim on solid and ghost; outline neutral draws the border colour.' },
     variant: { values: ['solid', 'soft', 'outline', 'ghost'], default: 'solid', description: 'Panel emphasis. solid (default) = raised fill with the shadow (a hued tone adds a 1px rim in its edge colour); soft = the tone wash (the arrow follows); outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating panel is never see-through).' },
-    radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'full'], default: 'md', description: 'Corner radius of the panel. Default md (14).' },
+    radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'md', description: 'Corner radius of the panel. Default md (14).' },
     shadow: { values: ['none', 'sm', 'md', 'lg'], default: 'md', description: 'Elevation of the panel. Default md; none = flat. A ghost panel defaults to none.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
@@ -28,7 +28,7 @@ export default defineSpec({
   props: {
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Status colour of the panel rim (solid, outline, ghost) or wash (soft).' },
     variant: { type: "'solid' | 'soft' | 'outline' | 'ghost'", default: 'solid', description: 'Panel emphasis. solid (default) = raised fill with the shadow; soft = the tone wash (the arrow follows); outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating panel is never see-through).' },
-    radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'", default: 'md', description: 'Corner radius of the panel.' },
+    radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'md', description: 'Corner radius of the panel.' },
     shadow: { type: "'none' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Elevation of the panel. Default md; a ghost panel defaults to none.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Width and inset: xs 240 with 10px padding and small type · sm 240 with 14px padding · md 280 with 14px padding · lg 320 with 20px padding. Max 100% of the container.' },
     trigger: { type: "'click' | 'hover'", default: 'click', description: 'How it opens. click = Popover with interactive content; hover = HoverCard preview that opens on hover and keyboard focus of its anchor.' },

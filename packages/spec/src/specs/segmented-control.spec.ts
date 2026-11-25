@@ -17,7 +17,7 @@ export default defineSpec({
   variants: {
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Colour of the checked segment: neutral (default) = ink, text on the raised thumb (solid) or fill-selected (soft, outline, ghost); a status tone = its wash and text colour (on the solid thumb only the label takes the tone text).' },
     variant: { values: ['solid', 'soft', 'outline', 'ghost'], default: 'solid', description: 'Track and selection: solid = sunken track with a border-subtle edge and the raised thumb (default); soft = sunken track without the edge, tone wash selection; outline = transparent track with a border edge and a flat selection; ghost = no track, flat selection.' },
-    radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'full'], default: 'md', description: 'Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none and full also set the segments.' },
+    radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'md', description: 'Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none and full also set the segments.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
   states: {
@@ -29,7 +29,7 @@ export default defineSpec({
   props: {
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Colour of the checked segment: neutral (default) = ink, text on the raised thumb (solid) or fill-selected (soft, outline, ghost); a status tone = its wash and text colour (on the solid thumb only the label takes the tone text).' },
     variant: { type: "'solid' | 'soft' | 'outline' | 'ghost'", default: 'solid', description: 'Track and selection: solid = sunken track with a border-subtle edge and the raised thumb (default); soft = sunken track without the edge, tone wash selection; outline = transparent track with a border edge and a flat selection; ghost = no track, flat selection.' },
-    radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'", default: 'md', description: 'Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none and full also set the segments.' },
+    radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'md', description: 'Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none and full also set the segments.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Segment height and type: xs segment-xs 22 / small, sm segment-sm 24 / body, md segment-md 26 / body (default), lg segment-lg 32 / body. The track pads segment-pad (4). Under data-density="desktop" the pad is 3 and the segments 18 / 22 / 26 / 34, so the outer heights are 24 / 28 / 32 / 40 like the other controls.' },
     value: { type: 'string', description: 'Controlled value.' },
     defaultValue: { type: 'string', description: 'Uncontrolled initial value.' },
@@ -40,14 +40,12 @@ export default defineSpec({
   events: { onValueChange: { payload: 'string', when: 'a segment is selected by click or arrow key' } },
   styles: [
     { slot: 'root', expect: { bg: 'bg-sunken', edge: 'border-subtle', radius: 'md', padX: 4, padY: 4, gap: 2 } },
-    { slot: 'root', when: { radius: 'full' }, expect: { radius: 'full' } },
     { slot: 'root', when: { variant: 'outline' }, expect: { bg: 'transparent', edge: 'border' } },
     { slot: 'root', when: { variant: 'ghost' }, expect: { bg: 'transparent' }, note: 'No hairline: the track edge is removed.' },
     { slot: 'root', when: { variant: 'soft' }, expect: { bg: 'bg-sunken' }, note: 'Sunken track without the hairline.' },
     { slot: 'root', when: { radius: 'none' }, expect: { radius: 'none' } },
     { slot: 'item', expect: { height: 'size-segment-md', padX: 10, radius: 'sm', text: 'body', weight: 500, gap: 6, fg: 'text-secondary' }, note: 'The segment radius is sm: the md track less its 4px inset.' },
     { slot: 'item', when: { size: 'xs' }, expect: { height: 'size-segment-xs', padX: 8, radius: 'sm', text: 'small' } },
-    { slot: 'item', when: { radius: 'full' }, expect: { radius: 'full' } },
     { slot: 'item', when: { size: 'lg' }, expect: { height: 'size-segment-lg', padX: 12, radius: 'sm', text: 'body', weight: 500 } },
     { slot: 'item', when: { state: 'hover' }, expect: { fg: 'text' } },
     { slot: 'item', when: { state: 'selected' }, expect: { bg: 'surface-raised', fg: 'text', shadow: 'sm' }, note: 'The segment thumb: raised surface under one height shadow (elevation 1 in 1.0, now sm; owner 2026-10-28, proposal A), so the floated thumb reads like the Switch and Tabs thumbs on bg-sunken.' },

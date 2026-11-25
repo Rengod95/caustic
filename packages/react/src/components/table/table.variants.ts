@@ -72,7 +72,7 @@ export const tableVariants = cva('w-full overflow-hidden font-ui text-text', {
  *  grid and would not travel with the sticky cell. */
 export const tableHeadingVariants = cva('sticky top-0 z-10 whitespace-nowrap bg-surface-raised text-small font-medium text-text-tertiary', {
   variants: {
-    size: { sm: 'h-row-sm px-8', md: 'h-row-md px-12', lg: 'h-row-lg px-12', xl: 'h-row-xl px-16' },
+    size: { sm: 'h-row-sm px-8 py-4', md: 'h-row-md px-12 py-6', lg: 'h-row-lg px-12 py-8', xl: 'h-row-xl px-16 py-10' },
     dividers: { true: 'shadow-[inset_0_-1px_0_var(--cs-color-border-subtle)]', false: '' },
   },
   defaultVariants: { size: 'md', dividers: true },
@@ -103,14 +103,17 @@ export const tableRowVariants = cva('transition-colors duration-quick ease-stand
   defaultVariants: { size: 'md', selection: 'multiple', dividers: true, pickable: false },
 });
 
-/** Data cell: follows the row height, with matching padding and type. */
-export const tableCellVariants = cva('text-text transition-colors duration-quick ease-standard', {
+/** Data cell. The row height is a minimum (a table cell grows with its content); the block padding leaves the same 20px
+ *  content box in every size (28 − 2 × 4, 32 − 2 × 6, 36 − 2 × 8, 40 − 2 × 10), so a one-line cell sits centred and a
+ *  two-line cell (name over email, avatar beside) keeps the same space above and below instead of touching the hairlines.
+ *  Cells are vertically centred; regular weight in every size (emphasis belongs to the content, not the size). */
+export const tableCellVariants = cva('align-middle text-text transition-colors duration-quick ease-standard', {
   variants: {
     size: {
-      sm: 'h-row-sm px-8 text-small font-medium',
-      md: 'h-row-md px-12 text-body',
-      lg: 'h-row-lg px-12 text-body font-medium',
-      xl: 'h-row-xl px-16 text-body font-medium',
+      sm: 'h-row-sm px-8 py-4 text-small',
+      md: 'h-row-md px-12 py-6 text-body',
+      lg: 'h-row-lg px-12 py-8 text-body',
+      xl: 'h-row-xl px-16 py-10 text-body',
     },
   },
   defaultVariants: { size: 'md' },

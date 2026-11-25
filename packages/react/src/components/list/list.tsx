@@ -6,7 +6,8 @@ import {
   type ReactElement, type ReactNode, type Ref,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Radius2, Size, Tone, Tone2, Variant } from '../../lib/common-props.ts';
+import { DotOrb } from '../../effects/dot-orb.tsx';
+import { gap2Class, type Radius, type BlockRadius2, type Gap2, type Radius2, type Size, type Tone, type Tone2, type Variant } from '../../lib/common-props.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
@@ -101,7 +102,9 @@ interface ListBaseProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'on
   /** Status colour of the surface edge or fill, the selection marks and the held grip. neutral (default) is ink. */
   tone?: Tone2 | LegacyTone;
   /** Corner radius of the surface. Default md. */
-  radius?: Radius2 | LegacyRadius;
+  radius?: BlockRadius2 | LegacyRadius;
+  /** Space between rows (D8): auto (rows touch, hairlines between) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24, which lays the rows out as a separated stack. */
+  gap?: Gap2;
   /** @deprecated 1.0 value, removed in phase 5. The list is not floating: ignored. */
   shadow?: 'none' | LegacyShadow;
   /** Caption inside the surface above the rows; also the accessible name. */
@@ -173,7 +176,7 @@ const rowText = (title: ReactNode) => (typeof title === 'string' ? title : undef
  */
 export function List(props: ListProps) {
   const {
-    size = 'md', tone, variant, radius, shadow: _shadow, heading, headingEnd, headingBand = false, dividers = true, 'aria-label': ariaLabel, disabled = false,
+    size = 'md', tone, variant, radius, gap = 'auto', shadow: _shadow, heading, headingEnd, headingBand = false, dividers = true, 'aria-label': ariaLabel, disabled = false,
     selectionMode = 'none', indicator = 'check', value, defaultValue, onValueChange, selection: selectionProp,
     reorderable = false, order, defaultOrder, onReorder, numbered = false, reorder: reorderProp, rowActions = 'none',
     handleLabel, instructions, announce, className, children, onKeyDown, ref, ...rest
@@ -262,7 +265,7 @@ export function List(props: ListProps) {
             aria-labelledby={selection && heading != null ? headingId : undefined} aria-label={selection && heading == null ? ariaLabel : undefined}
             className={cn(
               listVariants({ tone: listTone, variant: surfaceVariant, radius: toRadius(radius) }), surface === 'opaque' && listOpaqueVariants({ size }),
-              listBehaviourVariants({ marks, grip: marks }), listDividersVariants({ dividers }), className,
+              listBehaviourVariants({ marks, grip: marks }), listDividersVariants({ dividers }), gap !== 'auto' && cn('grid', gap2Class[gap]), className,
             )}
             onKeyDown={(e: KeyboardEvent<HTMLDivElement>) => { onKeyDown?.(e); selection?.onKeyDown(e); }}
             {...rest}
@@ -453,7 +456,7 @@ export function ListRow({
       {(end != null || status === 'working') && (
         <div data-slot="list-end" className={listEndVariants()}>
           {end}
-          {status === 'working' && <span data-slot="list-orb" aria-hidden className={listOrbVariants({ status })} />}
+          {status === 'working' && <span data-slot="list-orb" aria-hidden className={listOrbVariants({ status })}><DotOrb state="working" tone="ink" kind="progress" size={12} /></span>}
         </div>
       )}
       {actionsMode === 'hover' && (

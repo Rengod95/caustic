@@ -32,7 +32,7 @@ export default defineSpec({
   props: {
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Status colour of the trigger: the edge on outline, the wash on soft. neutral keeps the plain border. A select has no accent; emphasis is not a tone.' },
     variant: { type: "'outline' | 'soft'", default: 'outline', description: 'Field emphasis, as Input: outline (default) is a white field with a 1px edge; soft is a grey well with no edge, for a select on a grey panel. The listbox is the same Menu surface in both.' },
-    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Steps the trigger (xs field-xs 32, sm field-sm 36, md field-md 40, lg field-lg 44) and the option rows (menu item xs 24, sm 28, md 30, lg 36). Under data-density="desktop" the fields take the control scale (xs 24 · sm 28 · md 32 · lg 40), the same heights as Button.' },
+    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Steps the trigger (xs field-xs 32, sm field-sm 36, md field-md 40, lg field-lg 44) and the option rows on the same name (option row scale xs 32, sm 36, md 40, lg 44, the same as Menu and Combobox), so trigger and rows are the same height. Under data-density="desktop" the fields take the control scale (xs 24 · sm 28 · md 32 · lg 40), the same heights as Button.' },
     value: { type: 'string', description: 'Controlled value.' },
     defaultValue: { type: 'string', description: 'Uncontrolled initial value.' },
     open: { type: 'boolean', description: 'Controlled open state.' },
@@ -60,7 +60,7 @@ export default defineSpec({
     { slot: 'trigger', when: { variant: 'soft', tone: 'danger' }, expect: { bg: 'danger.wash' } },
     { slot: 'trigger', when: { invalid: true }, expect: { edge: 'danger.edge' } },
     { slot: 'trigger', when: { state: 'disabled' }, expect: { bg: 'surface.muted', fg: 'text.disabled', edge: 'border.subtle' }, note: 'Disabled is a colour, not opacity.' },
-    { slot: 'option', expect: { height: 'size-menu-item', padX: 8, gap: 8, radius: 'md', text: 'body', fg: 'text' } },
+    { slot: 'option', expect: { minHeight: 'row-xl', padX: 12, gap: 10, radius: 'sm', text: 'body', fg: 'text' }, note: 'Default size md: the option row md.' },
     { slot: 'option', when: { state: 'hover' }, expect: { bg: 'fill.hover' } },
     { slot: 'option', when: { state: 'selected' }, expect: { bg: 'fill.selected', fg: 'text' }, note: 'The chosen option takes the fill.selected layer, keeps its text colour and shows the trailing check. Hover or highlight on it adds the fill.hover overlay over that layer. A disabled chosen option is surface.muted with text.disabled.' },
     { slot: 'check', when: { state: 'selected' }, expect: { fg: 'text.secondary', width: 'icon-sm', height: 'icon-sm' }, note: 'text.secondary on the fill.selected layer.' },

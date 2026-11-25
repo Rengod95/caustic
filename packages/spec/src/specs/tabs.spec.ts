@@ -16,9 +16,10 @@ export default defineSpec({
     { name: 'panel', el: 'div', parent: 'root', required: false, role: 'tabpanel', description: 'Content of the selected tab.' },
   ],
   variants: {
+    gap: { values: ['auto', 'none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'auto', description: 'Space between triggers (D8). auto: 20 on underline, 4 between pills; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.' },
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Status colour of the selected tab. Neutral is ink: the text and the bar (surface.inverse), and a soft pill fills surface.muted. A status tone takes its solid bar and status text, and a soft pill takes the status wash.' },
     variant: { values: ['underline', 'soft', 'ghost'], default: 'underline', description: 'underline is component-specific: text tabs on a hairline with a 2px tone bar under the selected one (the specimen). soft = the selected pill on its tone fill (surface.muted when neutral). ghost = the selected pill in the tone text, no fill. Pills hover fill.hover.' },
-    radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'full'], default: 'sm', description: 'Pill corner: sm (8) is the own corner of a pill. Underline tabs draw none.' },
+    radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'sm', description: 'Pill corner: sm (8) is the own corner of a pill. Underline tabs draw none.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
   states: {
@@ -29,12 +30,13 @@ export default defineSpec({
     'selected-disabled': { props: { defaultValue: 'tokens', disabled: true } },
   },
   props: {
+    gap: { type: "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'auto', description: 'Space between triggers: auto or a gap token.' },
     value: { type: 'string', description: 'Controlled value.' },
     defaultValue: { type: 'string', description: 'Uncontrolled initial value.' },
     disabled: { type: 'boolean', default: false, description: 'Disables every trigger.' },
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Status colour of the selected tab. Neutral is ink.' },
     variant: { type: "'underline' | 'soft' | 'ghost'", default: 'underline', description: 'Tab look (see variants).' },
-    radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'", default: 'sm', description: 'Pill corner by radius token. Underline tabs draw none.' },
+    radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'sm', description: 'Pill corner by radius token. Underline tabs draw none.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Trigger height and type: xs 24 small, sm 28 small, md 34 (tab-h) body, lg 40 body.' },
     children: { type: 'ReactNode', description: 'A list of triggers and optional panels.' },
   },
@@ -57,7 +59,6 @@ export default defineSpec({
     { slot: 'trigger', when: { state: 'selected', variant: 'soft', tone: 'success' }, expect: { bg: 'success-wash', fg: 'success-text' } },
     { slot: 'trigger', when: { state: 'selected', variant: 'ghost' }, expect: { fg: 'text' }, note: 'Ghost: the selected pill has no fill; a status tone colours its text with the status text token.' },
     { slot: 'trigger', when: { size: 'lg' }, expect: { height: 'control-xl', text: 'body' } },
-    { slot: 'trigger', when: { variant: 'soft', radius: 'full' }, expect: { radius: 'full' } },
   ],
   behavior: {
     keyboard: { ArrowRight: 'focus and activate next tab', ArrowLeft: 'focus and activate previous tab', Home: 'first tab', End: 'last tab' },

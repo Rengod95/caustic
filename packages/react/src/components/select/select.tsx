@@ -159,7 +159,8 @@ export function SelectOption({ value, selected, disabled = false, className, chi
   const ctx = useContext(SelectContext);
   const [highlighted, setHighlighted] = useState(false);
   const chosen = selected ?? (ctx.value !== '' && ctx.value === value);
-  const classes = cn(menuItemVariants({ size: ctx.size }), selectOptionVariants(), className);
+  // Option rows share the trigger's size name: field and option row heights match (32 / 36 / 40 / 44).
+  const classes = cn(menuItemVariants({ size: ctx.size ?? 'md' }), selectOptionVariants(), className);
   if (!ctx.inline) {
     return (
       <RS.Item data-slot="select-option" value={value} disabled={disabled} onClick={onClick} onKeyDown={onKeyDown} onFocus={onFocus} onBlur={onBlur} onPointerMove={onPointerMove} data-selected={chosen ? '' : undefined} title={typeof children === 'string' ? children : undefined} className={cn(classes, 'group')} {...props}>
@@ -204,7 +205,8 @@ export function SelectGroup({ children, ...props }: ComponentProps<'div'>) {
 
 export function SelectHeading({ className, id, ...props }: ComponentProps<'div'>) {
   const group = useContext(GroupContext);
-  return <div data-slot="select-heading" id={id ?? group} className={cn(menuHeadingVariants(), className)} {...props} />;
+  const ctx = useContext(SelectContext);
+  return <div data-slot="select-heading" id={id ?? group} className={cn(menuHeadingVariants({ size: ctx.size ?? 'md' }), className)} {...props} />;
 }
 
 export function SelectSeparator({ className, ...props }: ComponentProps<'div'>) {

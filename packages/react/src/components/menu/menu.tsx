@@ -2,7 +2,7 @@
 import * as DM from '@radix-ui/react-dropdown-menu';
 import { createContext, useCallback, useContext, useId, useState, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius2, Shadow2, Tone2, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius2, Radius2, Shadow2, Tone2, Variant } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { ToneScopeContext } from '../../lib/tone-scope.ts';
 import { useRovingItems } from '../../hooks/use-roving-items.ts';
@@ -14,7 +14,7 @@ import { menuEndVariants, menuHeadingVariants, menuIconVariants, menuItemVariant
 export type MenuSize = 'xs' | 'sm' | 'md' | 'lg';
 
 interface MenuContextValue { inline: boolean; close: () => void; size: MenuSize }
-const MenuContext = createContext<MenuContextValue>({ inline: false, close: () => {}, size: 'md' });
+const MenuContext = createContext<MenuContextValue>({ inline: false, close: () => {}, size: 'xs' });
 const GroupContext = createContext<string | undefined>(undefined);
 
 export interface MenuItemProps extends Omit<ComponentProps<'button'>, 'onSelect' | 'color'> {
@@ -38,7 +38,7 @@ export interface MenuProps extends Omit<ComponentProps<'div'>, 'onSelect' | 'dir
   /** Surface emphasis: solid (default), soft, outline or ghost. */
   variant?: Variant;
   /** Corner radius of the surface. Default md. */
-  radius?: Radius2 | LegacyRadius;
+  radius?: BlockRadius2 | LegacyRadius;
   /** Elevation of the surface. Default md; a ghost menu defaults to none. */
   shadow?: Shadow2 | LegacyShadow;
   /** Height and type of every MenuItem. Default md. */
@@ -57,7 +57,7 @@ export interface MenuProps extends Omit<ComponentProps<'div'>, 'onSelect' | 'dir
 const ITEMS = '[role^="menuitem"]:not([aria-disabled="true"])';
 
 /** Floating menu. tone, variant, radius and shadow style the surface; size sets the item height of every MenuItem. */
-export function Menu({ open, defaultOpen, onOpenChange, trigger, side = 'bottom', align = 'start', inline = false, tone, variant, radius, shadow, size = 'md', className, children, ...props }: MenuProps) {
+export function Menu({ open, defaultOpen, onOpenChange, trigger, side = 'bottom', align = 'start', inline = false, tone, variant, radius, shadow, size = 'xs', className, children, ...props }: MenuProps) {
   const [isOpen, setOpen] = useControllableState<boolean>({ value: inline ? open : undefined, defaultValue: defaultOpen ?? true, onChange: onOpenChange });
   const close = useCallback(() => setOpen(false), [setOpen]);
   const onKeyDown = useRovingItems({ selector: ITEMS, onEscape: close, onTab: close, onKeyDown: props.onKeyDown });
@@ -150,7 +150,7 @@ export function MenuItem({ selected = false, tone: toneProp, disabled = false, i
 /** Group heading label (non-interactive). Use inside MenuGroup so the group is labelled by it. */
 export function MenuHeading({ className, id, ...props }: ComponentProps<'div'>) {
   const group = useContext(GroupContext);
-  return <div data-slot="menu-heading" id={id ?? group} className={cn(menuHeadingVariants({ caps: true }), className)} {...props} />;
+  return <div data-slot="menu-heading" id={id ?? group} className={cn(menuHeadingVariants({ caps: true, size: useContext(MenuContext).size }), className)} {...props} />;
 }
 
 export function MenuGroup({ children, ...props }: ComponentProps<'div'>) {

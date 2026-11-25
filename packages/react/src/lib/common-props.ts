@@ -69,3 +69,16 @@ export const radius2Class: Record<Radius2, string> = {
 export const shadow2Class: Record<Shadow2, string> = {
   none: 'shadow-none', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg',
 };
+
+/** Containers and composites (dialog, menu, list, table, tabs …) take no full corner: full is for single-piece
+ *  components only (button, icon button, badge, chip, input, skeleton). FOUNDATION D8. */
+export type BlockRadius2 = Exclude<Radius2, 'full'>;
+
+/** Space between the items of a list-like component (radio group, tabs, list, choice group …), by semantic gap token:
+ *  none 0, xs 4, sm 8, md 12, lg 16, xl 24. auto (unset) keeps the component's own gap for its size and orientation. D8. */
+export const GAPS_2 = ['auto', 'none', 'xs', 'sm', 'md', 'lg', 'xl'] as const;
+export type Gap2 = (typeof GAPS_2)[number];
+
+export const gap2Class: Record<Gap2, string> = {
+  auto: '', none: 'gap-0', xs: 'gap-gap-xs', sm: 'gap-gap-sm', md: 'gap-gap-md', lg: 'gap-gap-lg', xl: 'gap-gap-xl',
+};

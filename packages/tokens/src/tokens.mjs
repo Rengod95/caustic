@@ -278,10 +278,12 @@ export const size = {
   // Fixed component geometry. Every dimension a component uses is a token.
   component: {
     check: 18, 'radio-dot': 7, 'kbd-h': 18, 'progress-h': 6, presence: 8,
-    'switch-md-w': 64, 'switch-md-h': 28, 'switch-md-thumb': 24, 'switch-md-thumb-w': 40, 'switch-md-travel': 20, 'switch-md-press': 48,
-    'switch-sm-w': 48, 'switch-sm-h': 23, 'switch-sm-thumb': 19, 'switch-sm-thumb-w': 28, 'switch-sm-travel': 16, 'switch-sm-press': 32,
-    // Pressed travel of an on thumb: track − 2 × 2px inset − pressed width (md 64 − 4 − 48, sm 48 − 4 − 32).
-    'switch-md-press-travel': 12, 'switch-sm-press-travel': 12,
+    // Switch 2.0 (owner 2026-11-25): four distinct tracks, each a capsule thumb inset 2px. Travel = track − 4 − thumb width;
+    // pressed, the thumb widens and the on thumb moves back by the same amount (press-travel = track − 4 − press).
+    'switch-xs-w': 28, 'switch-xs-h': 16, 'switch-xs-thumb': 12, 'switch-xs-thumb-w': 16, 'switch-xs-travel': 8, 'switch-xs-press': 20, 'switch-xs-press-travel': 4,
+    'switch-sm-w': 34, 'switch-sm-h': 20, 'switch-sm-thumb': 16, 'switch-sm-thumb-w': 20, 'switch-sm-travel': 10, 'switch-sm-press': 24, 'switch-sm-press-travel': 6,
+    'switch-md-w': 40, 'switch-md-h': 24, 'switch-md-thumb': 20, 'switch-md-thumb-w': 24, 'switch-md-travel': 12, 'switch-md-press': 30, 'switch-md-press-travel': 6,
+    'switch-lg-w': 48, 'switch-lg-h': 28, 'switch-lg-thumb': 24, 'switch-lg-thumb-w': 28, 'switch-lg-travel': 16, 'switch-lg-press': 36, 'switch-lg-press-travel': 8,
     // Segmented control: track padding and the segment height per size (outer = segment + 2 × pad).
     'segment-pad': 4, 'segment-xs': 22, 'segment-sm': 24, 'segment-md': 26, 'segment-lg': 32,
     // Tag input: the inner row (tag chips and the text control) and the block padding at sm and md.
@@ -317,7 +319,8 @@ export const size = {
   },
   'hit-min': 24,
   // List rows (2.0): table rows are row-md.
-  row: { sm: 28, md: 32, lg: 36, xl: 40 },
+  // 2xl 44: the lg option row (menu, select, combobox; owner 2026-11-25).
+  row: { sm: 28, md: 32, lg: 36, xl: 40, '2xl': 44 },
 };
 
 // Desktop density (data-density="desktop", 2026-11-11): one height scale for every control in a row. Fields
@@ -327,8 +330,6 @@ export const size = {
 export const densityDesktop = {
   field: { xs: 24, sm: 28, md: 32, lg: 40 },
   component: {
-    'switch-sm-w': 32, 'switch-sm-h': 18, 'switch-sm-thumb': 14, 'switch-sm-thumb-w': 18, 'switch-sm-travel': 10,
-    'switch-sm-press': 22, 'switch-sm-press-travel': 6,
     'segment-pad': 3, 'segment-xs': 18, 'segment-sm': 22, 'segment-md': 26, 'segment-lg': 34,
     'tag-input-row': 24, 'tag-input-pad-sm': 2, 'tag-input-pad-md': 4,
   },
