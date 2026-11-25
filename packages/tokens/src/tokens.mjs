@@ -4,7 +4,7 @@
 
 export const meta = {
   name: 'Caustic',
-  version: '1.0.0',
+  version: '2.0.0-draft',
   prefix: 'cs',
 };
 
@@ -81,474 +81,175 @@ export const slotSteps = {
   graphic: 8, solid: 9, 'solid-hover': 10, text: 11, on: 'on',
 };
 export const tones = { accent: 'accent', neutral: 'neutral', success: 'success', warning: 'warning', danger: 'danger', info: 'info', agent: 'agent-1' };
-const toneSlots = () => Object.fromEntries(Object.entries(tones).flatMap(([tone, ramp]) =>
-  Object.entries(slotSteps).map(([slot, step]) => [`${tone}.${slot}`, `${ramp}.${step}`])));
 
-/* ── Old name → new slot. The old names stay as aliases (CSS var(--cs-color-<new>)) until the component
-   migration ends and gate rule 1 blocks. Names not listed keep their name and take the slot's value:
-   {status}.solid/.text/.on/.soft (soft is now opaque step 3), accent.soft/.tint, chart.1–4, canvas.guide.
-   accent.border keeps its name but is now the uniform border slot (6); the old alpha border is border-strong (7). */
-export const aliases = {
-  'accent.hover': 'accent.solid-hover',
-  'ink.hover': 'ink.solid-hover',
-  'accent.fill': 'accent.solid',
-  'accent.fill-hover': 'accent.solid-hover',
-  'accent.glow': 'agent.glow',
-  'text.link': 'accent.text',
-  'text.disabled': 'disabled.text',
-  'fill.hover': 'neutral.hover',
-  'fill.pressed': 'neutral.pressed',
-  'fill.selected': 'neutral.selected',
-  'diff.add': 'diff.add-bg',
-  'diff.remove': 'diff.remove-bg',
+// The 1.0 alias table: replaced by `legacy` below; kept empty for consumers that read it.
+export const aliases = {};
+
+/* ── 2.0 colour (FOUNDATION.md, Fresnel docs/review/design-system/base.md) ─────────────────────────────
+   Primitives are theme-free OKLCH values named in 50/100 steps, lighter first. Semantic tokens point at one primitive
+   per theme. Alpha primitives are written in place: black-aN is gray-900/0.0N, white-aN is white/0.0N, black-a50 is black/0.5.
+   The 1.0 ramps above stay emitted until phase 5 (docs and fixtures still read them); no semantic token reads them. */
+export const gray = { 50: .995, 100: .975, 200: .945, 300: .72, 400: .64, 500: .52, 600: .46, 700: .29, 750: .225, 800: .18, 900: .13, 950: .09 };
+export const alphaSteps = [5, 8, 12, 24, 50];
+// Hue steps: 50 light wash, 100 face and light edge, 200 text on dark, 300 mark, 400 white-text fill and light status mark,
+// 500 text on light, 600 dark edge, 700 ink on a face, 800 dark wash. A category-only hue has only the steps it needs.
+export const hues = {
+  green: [150, { 50: [.95, .04], 100: [.86, .16], 200: [.82, .2], 300: [.76, .2], 400: [.62, .18], 500: [.5, .137], 600: [.42, .116], 700: [.36, .096], 800: [.27, .06] }],
+  yellow: [88, { 50: [.95, .045], 100: [.86, .16], 200: [.84, .17], 300: [.76, .151], 400: [.64, .13], 500: [.52, .105], 600: [.42, .087], 700: [.36, .072], 800: [.27, .05] }],
+  coral: [33, { 50: [.95, .025], 100: [.8, .116], 200: [.7, .19], 300: [.64, .2], 400: [.58, .2], 500: [.54, .19], 600: [.42, .148], 700: [.36, .129], 800: [.27, .07] }],
+  blue: [235, { 50: [.95, .025], 100: [.86, .079], 200: [.77, .135], 300: [.74, .152], 400: [.63, .15], 500: [.51, .108], 600: [.42, .08], 700: [.36, .074], 800: [.27, .045] }],
+  purple: [288, { 100: [.78, .115], 300: [.64, .199], 500: [.53, .142], 700: [.36, .13] }],
+  cobalt: [260, { 100: [.78, .109], 300: [.64, .1875], 500: [.52, .2], 700: [.36, .13] }],
+  teal: [210, { 100: [.86, .124], 300: [.76, .128], 500: [.51, .086], 700: [.36, .06] }],
+  orange: [58, { 100: [.86, .089], 300: [.75, .174], 500: [.52, .12], 700: [.36, .084] }],
+  pink: [345, { 100: [.82, .128], 300: [.66, .2], 500: [.54, .2], 700: [.36, .13] }],
 };
-const aliasEntries = () => Object.fromEntries(Object.entries(aliases).map(([from, to]) => [from, `=${to}`]));
-
-/* ── Semantic color, per theme ────────────────────────────────────
-   Value grammar:
-     "<ramp>.<step>[/<alpha>]"        step of the theme's own ramp (neutral.3 is neutral-dark-3 in dark)
-     "<ramp>-light.<step>", "-dark"   a fixed mode (labels on fills read the light ramp's ink and paper)
-     "<ramp>.on"                      ink or paper, whichever reads better on that ramp's step 9
-     "white/<a>", "black/<a>"
-     "=<group.role>"                  reference to another semantic token (aliases, required.mark …)
-   ramps: neutral + every key of `solids`. */
-export const themes = {
-  light: {
-    'bg.app': 'neutral.2',
-    'bg.canvas': 'neutral.3',
-    'bg.inset': 'neutral.11/0.04',
-    'bg.scrim': 'neutral.11/0.24',
-
-    'surface.base': 'neutral.1',
-    'surface.raised': 'neutral.1',
-    'surface.raised-translucent': 'neutral.1',
-    'surface.translucent': 'neutral.1',
-
-    // Solid floating surfaces. rim/edge/specular/sheen are kept as zero-alpha tokens so specs keep resolving.
-    'material.ultrathin': 'neutral.1',
-    'material.thin': 'neutral.1',
-    'material.regular': 'neutral.1',
-    'material.thick': 'neutral.1',
-    'material.rim': 'white/0',
-    'material.edge': 'neutral.11/0',
-    'material.specular': 'white/0',
-    'material.sheen': 'white/0',
-
-    'text.primary': 'neutral.11',
-    'text.secondary': 'neutral.10',
-    'text.tertiary': 'neutral.9',
-    'text.placeholder': 'neutral.8',
-    'text.inverse': 'neutral.1',
-
-    'border.subtle': 'neutral.11/0.05',
-    'border.default': 'neutral.11/0.08',
-    // A separator drawn as a 1px fill (align-bar): its own role, not a border token used as a fill (E15). Same look.
-    'divider.line': 'neutral.11/0.08',
-    'border.strong': 'neutral.11/0.13',
-    'border.control': 'neutral.6',
-
-    'control.off': 'neutral.6',
-    'control.thumb': 'neutral-light.1',
-    'control.raised': 'neutral.1',
-    'control.raised-hover': 'neutral.2',
-    'control.edge': 'neutral.11/0.07',
-
-    // Ink stays its own family (decision 1): in dark it is a grey button, accent is white.
-    'ink.solid': 'neutral.11',
-    'ink.solid-hover': 'neutral.10',
-    'ink.on': 'neutral-light.1',
-    'ink.on-muted': 'neutral-light.1/0.75',
-    'ink.kbd': 'white/0.09',
-    'swatch.edge': 'black/0.1',
-    'media.on': 'white/1',
-    'media.on-muted': 'white/0.82',
-    'media.scrim': 'black/0.55',
-    'media.chip': 'white/0.2',
-    'media.scrim-strong': 'black/0.78',
-    'media.shade': 'black/1',
-    // Shadow colours for the elevation scale (H1): ambient is the long diffuse layer, contact the short one.
-    'shadow.ambient': 'neutral-light.11',
-    'shadow.contact': 'black/1',
-
-    // Tone slots: accent, neutral, success, warning, danger, info, agent × tint … text, on.
-    ...toneSlots(),
-
-    // Neutral interaction slots are authored as alpha (the same difference over app, surface, raised and glass) but are
-    // emitted opaque per surface (decision 9, 2026-10-26; build.mjs FILLS / UNDER): nothing paints them translucent.
-    'neutral.hover': 'neutral.11/0.045',
-    'neutral.pressed': 'neutral.11/0.075',
-    'neutral.selected': 'neutral.11/0.11',
-    'neutral.selected-hover': 'neutral.11/0.145',
-    'neutral.track': 'neutral.11/0.075',
-    'neutral.well': 'neutral.11/0.035',
-
-    // Axis tokens.
-    'focus.ring': 'accent.9',
-    'focus.offset': '=surface.base',
-    'selection.edge': 'neutral.7',
-    // Selected items invert like the solid chip (owner 2026-10-26, proposal B): ink fill, paper text, no edge.
-    // Secondary and tertiary text on the fill are opaque steps, not alpha.
-    'selection.fill': '=ink.solid',
-    'selection.fill-hover': '=ink.solid-hover',
-    'selection.on': '=ink.on',
-    'selection.on-secondary': 'neutral-light.4',
-    'selection.on-tertiary': 'neutral-light.5',
-    'disabled.fill': 'neutral.3',
-    'disabled.text': 'neutral.6',
-    'disabled.border': 'neutral.4',
-    'required.mark': '=text.tertiary',
-
-    // Families.
-    'chart.1': 'accent.8',
-    'chart.2': 'info.8',
-    'chart.3': 'success.8',
-    'chart.4': 'warning.8',
-    'chart.5': 'extra-1.8',
-    'chart.6': 'extra-2.8',
-    'agent.stop-1': 'agent-1.9',
-    'agent.stop-2': 'agent-2.9',
-    'agent.stop-3': 'agent-3.9',
-    'agent.glow': 'agent-1.9/0.45',
-    'diff.add-bg': 'success.2',
-    'diff.remove-bg': 'danger.3',
-    'diff.add-text': 'success.11',
-    'diff.remove-text': 'danger.11',
-    // Syntax theme (DP-82): one hue per token family, named after the shiki css-variables theme roles. Every token reads a
-    // text step 11 (fitted to 4.5:1) or a neutral ink, so it reads on the code surface and on the diff tints.
-    'syntax.foreground': '=text.primary',
-    'syntax.keyword': 'extra-5.11',
-    'syntax.string': 'success.11',
-    'syntax.property': 'info.11',
-    'syntax.comment': '=text.secondary',
-    'syntax.number': 'extra-1.11',
-    'syntax.constant': 'extra-1.11',
-    'syntax.function': 'extra-4.11',
-    'syntax.type': 'extra-3.11',
-    'syntax.parameter': '=text.primary',
-    'syntax.variable': '=text.primary',
-    'syntax.operator': 'extra-3.11',
-    'syntax.punctuation': '=text.secondary',
-    'syntax.tag': 'danger.11',
-    'syntax.attr': 'extra-1.11',
-    'syntax.regexp': 'warning.11',
-    'syntax.link': 'info.11',
-    'syntax.heading': 'extra-4.11',
-    'syntax.inserted': '=diff.add-text',
-    'syntax.deleted': '=diff.remove-text',
-    // ANSI 16 for shell output (DP-82). Dark: normal reads the solid 9, bright the text 11 (lighter). Light: normal reads
-    // the text 11 (4.5:1 on paper), bright the solid 9; black and white are neutral inks.
-    'ansi.black': 'neutral.11',
-    'ansi.red': 'danger.11',
-    'ansi.green': 'success.11',
-    'ansi.yellow': 'warning.11',
-    'ansi.blue': 'extra-4.11',
-    'ansi.magenta': 'extra-5.11',
-    'ansi.cyan': 'extra-3.11',
-    'ansi.white': 'neutral.8',
-    'ansi.bright-black': 'neutral.9',
-    'ansi.bright-red': 'danger.9',
-    'ansi.bright-green': 'success.9',
-    'ansi.bright-yellow': 'warning.9',
-    'ansi.bright-blue': 'extra-4.9',
-    'ansi.bright-magenta': 'extra-5.9',
-    'ansi.bright-cyan': 'extra-3.9',
-    'ansi.bright-white': 'neutral.7',
-
-    'canvas.dot': 'neutral.11/0.13',
-    'canvas.selection': 'accent.9',
-    'canvas.handle': 'neutral-light.1',
-    'canvas.selection-on': 'accent.on',
-    'canvas.guide': 'canvas-guide.9',
-    'canvas.guide-on': 'canvas-guide.on',
-    'canvas.guide-user': 'info.9',
-    'canvas.hover': 'accent.9/0.6',
-    'canvas.marquee': 'accent.9/0.14',
-    'canvas.label': 'neutral.9',
-    'canvas.checker-a': 'neutral.1',
-    'canvas.checker-b': 'neutral.3',
-    'canvas.artboard': 'neutral-light.1',
-
-    // Identity (avatars, people): each category hue's solid 9 in the current mode, with that hue's own on (PROPOSAL §2, F10).
-    // Category (one categorical hue, not a status): the layer tree's main components (PROPOSAL E5).
-    'category.component': 'info.11',
-    'category.component-soft': 'info.3',
-    'identity.coral': 'danger.9',
-    'identity.iris': 'info.9',
-    'identity.mint': 'success.9',
-    'identity.amber': 'warning.9',
-    'identity.slate': 'neutral.9',
-    'identity.on-coral': 'danger.on',
-    'identity.on-iris': 'info.on',
-    'identity.on-mint': 'success.on',
-    'identity.on-amber': 'warning.on',
-    'identity.on-slate': 'neutral.on',
-    'identity.on': '=identity.on-slate',
-
-    ...aliasEntries(),
-  },
-  dark: {
-    'bg.app': 'neutral.2',
-    'bg.canvas': 'neutral.1',
-    'bg.inset': 'black/0.3',
-    'bg.scrim': 'black/0.5',
-
-    'surface.base': 'neutral.3',
-    'surface.raised': 'neutral.4',
-    'surface.raised-translucent': 'neutral.4',
-    'surface.translucent': 'neutral.3',
-
-    // Solid floating surfaces: one step lighter than surface.base, which is the only depth cue in dark.
-    'material.ultrathin': 'neutral.4',
-    'material.thin': 'neutral.4',
-    'material.regular': 'neutral.4',
-    'material.thick': 'neutral.4',
-    'material.rim': 'white/0',
-    'material.edge': 'black/0',
-    'material.specular': 'white/0',
-    'material.sheen': 'white/0',
-
-    'text.primary': 'neutral.11',
-    'text.secondary': 'neutral.10',
-    'text.tertiary': 'neutral.9',
-    'text.placeholder': 'neutral.8',
-    'text.inverse': 'neutral.2',
-
-    'border.subtle': 'white/0.05',
-    'border.default': 'white/0.07',
-    'divider.line': 'white/0.07',
-    'border.strong': 'white/0.12',
-    'border.control': 'neutral.6',
-
-    'control.off': 'neutral.6',
-    'control.thumb': 'neutral-light.1',
-    'control.raised': 'neutral.4',
-    'control.raised-hover': 'neutral.5',
-    'control.edge': 'white/0.06',
-
-    'ink.solid': 'neutral.5',
-    'ink.solid-hover': 'neutral.6',
-    'ink.on': 'neutral-light.1',
-    'ink.on-muted': 'neutral-light.1/0.75',
-    'ink.kbd': 'white/0.09',
-    'swatch.edge': 'black/0.1',
-    'media.on': 'white/1',
-    'media.on-muted': 'white/0.82',
-    'media.scrim': 'black/0.55',
-    'media.chip': 'white/0.2',
-    'media.scrim-strong': 'black/0.78',
-    'media.shade': 'black/1',
-    'shadow.ambient': 'black/1',
-    'shadow.contact': 'black/1',
-
-    ...toneSlots(),
-
-    'neutral.hover': 'white/0.05',
-    'neutral.pressed': 'white/0.08',
-    'neutral.selected': 'white/0.12',
-    'neutral.selected-hover': 'white/0.16',
-    'neutral.track': 'white/0.08',
-    'neutral.well': 'white/0.04',
-
-    'focus.ring': 'accent.9',
-    'focus.offset': '=surface.base',
-    'selection.edge': 'neutral.7',
-    'selection.fill': '=ink.solid',
-    'selection.fill-hover': '=ink.solid-hover',
-    'selection.on': '=ink.on',
-    'selection.on-secondary': 'neutral-dark.11',
-    'selection.on-tertiary': 'neutral-dark.10',
-    'disabled.fill': 'neutral.4',
-    'disabled.text': 'neutral.6',
-    'disabled.border': 'neutral.5',
-    'required.mark': '=text.tertiary',
-
-    'chart.1': 'accent.8',
-    'chart.2': 'info.8',
-    'chart.3': 'success.8',
-    'chart.4': 'warning.8',
-    'chart.5': 'extra-1.8',
-    'chart.6': 'extra-2.8',
-    'agent.stop-1': 'agent-1.9',
-    'agent.stop-2': 'agent-2.9',
-    'agent.stop-3': 'agent-3.9',
-    'agent.glow': 'agent-1.9/0.35',
-    'diff.add-bg': 'success.3',
-    'diff.remove-bg': 'danger.3',
-    'diff.add-text': 'success.11',
-    'diff.remove-text': 'danger.11',
-    // Syntax theme (DP-82): one hue per token family, named after the shiki css-variables theme roles. Every token reads a
-    // text step 11 (fitted to 4.5:1) or a neutral ink, so it reads on the code surface and on the diff tints.
-    'syntax.foreground': '=text.primary',
-    'syntax.keyword': 'extra-5.11',
-    'syntax.string': 'success.11',
-    'syntax.property': 'info.11',
-    'syntax.comment': '=text.secondary',
-    'syntax.number': 'extra-1.11',
-    'syntax.constant': 'extra-1.11',
-    'syntax.function': 'extra-4.11',
-    'syntax.type': 'extra-3.11',
-    'syntax.parameter': '=text.primary',
-    'syntax.variable': '=text.primary',
-    'syntax.operator': 'extra-3.11',
-    'syntax.punctuation': '=text.secondary',
-    'syntax.tag': 'danger.11',
-    'syntax.attr': 'extra-1.11',
-    'syntax.regexp': 'warning.11',
-    'syntax.link': 'info.11',
-    'syntax.heading': 'extra-4.11',
-    'syntax.inserted': '=diff.add-text',
-    'syntax.deleted': '=diff.remove-text',
-    // ANSI 16 (DP-82): see the light theme.
-    'ansi.black': 'neutral.5',
-    'ansi.red': 'danger.9',
-    'ansi.green': 'success.9',
-    'ansi.yellow': 'warning.9',
-    'ansi.blue': 'extra-4.9',
-    'ansi.magenta': 'extra-5.9',
-    'ansi.cyan': 'extra-3.9',
-    'ansi.white': 'neutral.10',
-    'ansi.bright-black': 'neutral.8',
-    'ansi.bright-red': 'danger.11',
-    'ansi.bright-green': 'success.11',
-    'ansi.bright-yellow': 'warning.11',
-    'ansi.bright-blue': 'extra-4.11',
-    'ansi.bright-magenta': 'extra-5.11',
-    'ansi.bright-cyan': 'extra-3.11',
-    'ansi.bright-white': 'neutral.11',
-
-    'canvas.dot': 'white/0.08',
-    // White artboards stay white in dark. Selection and guides keep the designed solids (accent 9, guide 9) even where
-    // they fall under 3:1 on a white artboard: design over contrast for canvas marks (owner, 2026-10-25).
-    'canvas.selection': 'accent.9',
-    'canvas.handle': 'neutral-dark.1',
-    'canvas.selection-on': 'accent.on',
-    'canvas.guide': 'canvas-guide.9',
-    'canvas.guide-on': 'canvas-guide.on',
-    'canvas.guide-user': 'info.9',
-    'canvas.hover': 'accent.9/0.6',
-    'canvas.marquee': 'accent.9/0.14',
-    'canvas.label': 'neutral.9',
-    'canvas.checker-a': 'neutral.4',
-    'canvas.checker-b': 'neutral.5',
-    'canvas.artboard': 'neutral-light.1',
-
-    // Category (one categorical hue, not a status): the layer tree's main components (PROPOSAL E5).
-    'category.component': 'info.11',
-    'category.component-soft': 'info.3',
-    'identity.coral': 'danger.9',
-    'identity.iris': 'info.9',
-    'identity.mint': 'success.9',
-    'identity.amber': 'warning.9',
-    'identity.slate': 'neutral.9',
-    'identity.on-coral': 'danger.on',
-    'identity.on-iris': 'info.on',
-    'identity.on-mint': 'success.on',
-    'identity.on-amber': 'warning.on',
-    'identity.on-slate': 'neutral.on',
-    'identity.on': '=identity.on-slate',
-
-    ...aliasEntries(),
-  },
+/** name → [L, C, h] for every 2.0 primitive (gray-*, <hue>-*) */
+export const primitives = {
+  ...Object.fromEntries(Object.entries(gray).map(([s, L]) => [`gray-${s}`, [L, 0, 0]])),
+  ...Object.fromEntries(Object.entries(hues).flatMap(([name, [h, steps]]) => Object.entries(steps).map(([s, [L, C]]) => [`${name}-${s}`, [L, C, h]]))),
 };
 
-/* ── Contrast policy ──────────────────────────────────────────────
-   [foreground, background, minimum, note, level?]. Names are semantic tokens or primitive specs. level 'warn' reports a
-   design-over-contrast pair without failing in both themes; 'warn:<mode>' only in that mode.
-   Alpha tokens are composited over the background. A background may be "<token>@<token>"
-   (alpha layer over a base). The build fails if any rule fails in either theme. */
-const neutralBgs = ['surface.base', 'surface.raised', 'bg.app', 'bg.canvas'];
-const hued = ['accent', 'success', 'warning', 'danger', 'info', 'agent'];
-// §7 rule 7: slot pairs for every tone.
-// An authored text step (solids[ramp].text[mode]) is the owner's colour: on the hover and pressed tints it is a
-// design-over-contrast warning in the modes it is authored for (it still has to pass on surface and on soft); a mode
-// whose text step is derived keeps failing there. Level 'warn:<mode>[,<mode>]' waives only those modes.
-const authoredText = tone => { const modes = Object.keys(solids[tones[tone]]?.text ?? {}); return modes.length ? [`warn:${modes.join(',')}`] : []; };
-const slotRules = tone => [
-  [`${tone}.text`, 'surface.base', 4.5, 'slot: text 11 on surface'],
-  [`${tone}.text`, `${tone}.soft`, 4.5, 'slot: text 11 on soft 3'],
-  [`${tone}.text`, `${tone}.soft-hover`, 4.5, 'slot: text 11 on soft-hover 4', ...authoredText(tone)],
-  [`${tone}.text`, `${tone}.soft-pressed`, 4.5, 'slot: text 11 on soft-pressed 5', ...authoredText(tone)],
-  [`${tone}.on`, `${tone}.solid`, tone === 'accent' || tone === 'danger' ? 4.5 : 3, 'slot: on vs solid 9'],
-  [`${tone}.on`, `${tone}.solid-hover`, tone === 'accent' || tone === 'danger' ? 4.5 : 3, 'slot: on vs solid-hover 10'],
-  // Step 8 follows the authored solid (owner 2026-10-26: design over contrast), so a light solid gives a light graphic.
-  [`${tone}.graphic`, 'surface.base', 3, 'slot: graphic 8 on surface', 'warn'],
-];
+const both = spec => [spec, spec];
+const statusTones = { success: 'green', warning: 'yellow', danger: 'coral', info: 'blue' };
+export const categoryHues = ['green', 'yellow', 'coral', 'blue', 'purple', 'cobalt', 'teal', 'orange', 'pink'];
+/** The 77 semantic tokens: name → [light spec, dark spec] */
+export const semantic = {
+  bg: ['gray-100', 'gray-900'],
+  'bg-sunken': ['gray-200', 'gray-950'],
+  surface: ['gray-50', 'gray-800'],
+  'surface-raised': ['gray-50', 'gray-750'],
+  'surface-muted': ['gray-200', 'gray-700'],
+  'surface-inverse': ['gray-900', 'gray-100'],
+  scrim: ['gray-900/0.24', 'black/0.5'],
+  text: ['gray-900', 'gray-100'],
+  'text-secondary': ['gray-600', 'gray-300'],
+  'text-tertiary': ['gray-500', 'gray-400'],
+  'text-disabled': ['gray-400', 'gray-500'],
+  'text-inverse': ['gray-50', 'gray-900'],
+  'border-subtle': ['gray-900/0.05', 'white/0.05'],
+  border: ['gray-900/0.08', 'white/0.08'],
+  'border-strong': ['gray-900/0.12', 'white/0.12'],
+  'fill-hover': ['gray-900/0.05', 'white/0.05'],
+  'fill-pressed': ['gray-900/0.08', 'white/0.08'],
+  'fill-selected': ['gray-900/0.12', 'white/0.12'],
+  'focus-ring': ['gray-900', 'gray-100'],
+  ...Object.fromEntries(Object.entries(statusTones).flatMap(([tone, h]) => [
+    [tone, [`${h}-400`, `${h}-300`]],
+    [`${tone}-text`, [`${h}-500`, `${h}-200`]],
+    [`${tone}-wash`, [`${h}-50`, `${h}-800`]],
+    [`${tone}-edge`, [`${h}-100`, `${h}-600`]],
+    [`${tone}-solid`, both(tone === 'danger' ? `${h}-400` : `${h}-300`)],
+    [`${tone}-on`, both(tone === 'danger' ? 'gray-50' : `${h}-700`)],
+  ])),
+  ...Object.fromEntries(categoryHues.flatMap(h => [
+    [`category-${h}`, both(`${h}-300`)],
+    [`category-${h}-face`, both(`${h}-100`)],
+    [`category-${h}-ink`, both(`${h}-700`)],
+  ])),
+  'syntax-keyword': ['pink-500', 'pink-300'],
+  'syntax-string': ['green-500', 'green-200'],
+  'syntax-property': ['blue-500', 'blue-200'],
+  'syntax-number': ['orange-500', 'orange-300'],
+  'syntax-function': ['cobalt-500', 'cobalt-300'],
+  'syntax-type': ['teal-500', 'teal-300'],
+  'syntax-comment': ['gray-500', 'gray-400'],
+};
+
+/* ── 1.0 names, kept until Fresnel and the components move (phase 5 removes them) ──
+   old name → '=<2.0 token>' or [light spec, dark spec]. A 1.0 name whose CSS variable is the same as a 2.0 token
+   (text.secondary and text-secondary are both --cs-color-text-secondary) is not listed: the 2.0 token is that variable. */
+const tone10 = (tone, to) => ({
+  [`${tone}.tint`]: to.wash, [`${tone}.soft`]: to.wash, [`${tone}.soft-hover`]: to.wash, [`${tone}.soft-pressed`]: to.wash,
+  [`${tone}.border`]: to.edge, [`${tone}.border-strong`]: to.edgeStrong ?? to.edge, [`${tone}.graphic`]: to.mark,
+  [`${tone}.solid`]: to.solid, [`${tone}.solid-hover`]: to.solid, [`${tone}.text`]: to.text, [`${tone}.on`]: to.on,
+});
+const statusLegacy = tone => ({
+  [`${tone}.tint`]: `=${tone}-wash`, [`${tone}.soft`]: `=${tone}-wash`, [`${tone}.soft-hover`]: `=${tone}-wash`, [`${tone}.soft-pressed`]: `=${tone}-wash`,
+  [`${tone}.border`]: `=${tone}-edge`, [`${tone}.border-strong`]: `=${tone}-edge`, [`${tone}.graphic`]: `=${tone}`, [`${tone}.solid-hover`]: `=${tone}-solid`,
+});
+const ink = { wash: '=surface-muted', edge: '=border', edgeStrong: '=border-strong', mark: '=text', solid: '=surface-inverse', text: '=text', on: '=text-inverse' };
+export const legacy = {
+  'bg.app': '=bg', 'bg.canvas': '=bg-sunken', 'bg.inset': '=bg-sunken', 'bg.scrim': '=scrim',
+  'surface.base': '=surface', 'surface.raised-translucent': '=surface-raised', 'surface.translucent': '=surface',
+  'material.ultrathin': '=surface-raised', 'material.thin': '=surface-raised', 'material.regular': '=surface-raised', 'material.thick': '=surface-raised',
+  'material.rim': both('white/0'), 'material.edge': both('white/0'), 'material.specular': both('white/0'), 'material.sheen': both('white/0'),
+  'text.primary': '=text', 'text.placeholder': '=text-tertiary', 'text.link': '=text',
+  'border.default': '=border', 'border.control': '=border-strong', 'divider.line': '=border',
+  'control.off': '=text-disabled', 'control.thumb': both('gray-50'), 'control.raised': '=surface-raised', 'control.raised-hover': '=surface-raised', 'control.edge': '=border',
+  'ink.solid': '=surface-inverse', 'ink.solid-hover': '=surface-inverse', 'ink.on': '=text-inverse', 'ink.on-muted': ['gray-50/0.75', 'gray-900/0.75'],
+  'ink.kbd': ['white/0.12', 'gray-900/0.08'], 'ink.hover': '=surface-inverse',
+  'swatch.edge': both('black/0.1'),
+  'media.on': both('white/1'), 'media.on-muted': both('white/0.82'), 'media.scrim': both('black/0.55'), 'media.chip': both('white/0.2'),
+  'media.scrim-strong': both('black/0.78'), 'media.shade': both('black/1'),
+  'shadow.ambient': both('black/1'), 'shadow.contact': both('black/1'),
+  ...tone10('accent', ink), 'accent.hover': '=surface-inverse', 'accent.fill': '=surface-inverse', 'accent.fill-hover': '=surface-inverse', 'accent.glow': both('white/0'),
+  ...tone10('neutral', { wash: '=surface-muted', edge: '=border', edgeStrong: '=border-strong', mark: '=text-tertiary', solid: '=text-secondary', text: '=text', on: '=text-inverse' }),
+  'neutral.hover': '=fill-hover', 'neutral.pressed': '=fill-pressed', 'neutral.selected': '=fill-selected', 'neutral.selected-hover': '=fill-selected',
+  'neutral.track': '=fill-pressed', 'neutral.well': '=bg-sunken',
+  ...Object.assign({}, ...Object.keys(statusTones).map(statusLegacy)),
+  // D7: the agent is shown only by the composer glow beam. The 1.0 agent tone reads as ink; the spectrum stops take the
+  // crystal category hues (purple, cobalt, teal: the 1.0 stop hues) until phase 3 rebuilds the orb and rim.
+  ...tone10('agent', { wash: '=surface-muted', edge: '=border', edgeStrong: '=border-strong', mark: '=text-tertiary', solid: '=surface-inverse', text: '=text-secondary', on: '=text-inverse' }),
+  'agent.stop-1': '=category-purple', 'agent.stop-2': '=category-cobalt', 'agent.stop-3': '=category-teal', 'agent.glow': both('white/0'),
+  'focus.offset': '=surface',
+  'selection.edge': '=border-strong', 'selection.fill': '=surface-inverse', 'selection.fill-hover': '=surface-inverse', 'selection.on': '=text-inverse',
+  'selection.on-secondary': ['gray-300', 'gray-600'], 'selection.on-tertiary': ['gray-400', 'gray-500'],
+  'disabled.fill': '=surface-muted', 'disabled.text': '=text-disabled', 'disabled.border': '=border-subtle',
+  'required.mark': '=text-tertiary',
+  'chart.1': '=category-blue', 'chart.2': '=category-teal', 'chart.3': '=category-green', 'chart.4': '=category-yellow', 'chart.5': '=category-orange', 'chart.6': '=category-purple',
+  'diff.add-bg': '=success-wash', 'diff.remove-bg': '=danger-wash', 'diff.add-text': '=success-text', 'diff.remove-text': '=danger-text',
+  'diff.add': '=success-wash', 'diff.remove': '=danger-wash',
+  'syntax.foreground': '=text', 'syntax.constant': '=syntax-number', 'syntax.parameter': '=text', 'syntax.variable': '=text', 'syntax.operator': '=syntax-type',
+  'syntax.punctuation': '=text-secondary', 'syntax.tag': '=danger-text', 'syntax.attr': '=syntax-number', 'syntax.regexp': '=warning-text',
+  'syntax.link': '=syntax-property', 'syntax.heading': '=syntax-function', 'syntax.inserted': '=success-text', 'syntax.deleted': '=danger-text',
+  // Terminal colours are out of scope for 2.0; the ANSI names read the nearest text colour.
+  'ansi.black': '=text', 'ansi.red': '=danger-text', 'ansi.green': '=success-text', 'ansi.yellow': '=warning-text', 'ansi.blue': '=syntax-function',
+  'ansi.magenta': '=syntax-keyword', 'ansi.cyan': '=syntax-type', 'ansi.white': '=text-tertiary',
+  'ansi.bright-black': '=text-tertiary', 'ansi.bright-red': '=danger-text', 'ansi.bright-green': '=success-text', 'ansi.bright-yellow': '=warning-text',
+  'ansi.bright-blue': '=syntax-function', 'ansi.bright-magenta': '=syntax-keyword', 'ansi.bright-cyan': '=syntax-type', 'ansi.bright-white': '=text',
+  // Fresnel has no design canvas; the canvas names keep working for the reserve components.
+  'canvas.dot': '=border-strong', 'canvas.selection': '=info', 'canvas.handle': both('gray-50'), 'canvas.selection-on': '=info-on',
+  'canvas.guide': '=category-pink', 'canvas.guide-on': both('gray-50'), 'canvas.guide-user': '=info', 'canvas.hover': both('blue-400/0.6'),
+  'canvas.marquee': both('blue-400/0.14'), 'canvas.label': '=text-tertiary', 'canvas.checker-a': '=surface', 'canvas.checker-b': '=surface-muted', 'canvas.artboard': both('gray-50'),
+  'category.component': '=info-text', 'category.component-soft': '=info-wash',
+  'identity.coral': '=category-coral', 'identity.iris': '=category-blue', 'identity.mint': '=category-green', 'identity.amber': '=category-yellow', 'identity.slate': '=text-tertiary',
+  'identity.on-coral': '=category-coral-ink', 'identity.on-iris': '=category-blue-ink', 'identity.on-mint': '=category-green-ink', 'identity.on-amber': '=category-yellow-ink',
+  'identity.on-slate': '=text-inverse', 'identity.on': '=text-inverse',
+};
+const themeOf = i => ({
+  ...Object.fromEntries(Object.entries(semantic).map(([k, pair]) => [k, pair[i]])),
+  ...Object.fromEntries(Object.entries(legacy).map(([k, to]) => [k, typeof to === 'string' ? to : to[i]])),
+});
+
+export const themes = { light: themeOf(0), dark: themeOf(1) };
+
+/* ── Contrast (FOUNDATION.md, decision D7: loose) ─────────────────
+   [foreground, background, minimum, note, level?]. Only the core text and the labels on fills fail the build; every
+   other pair is reported ('warn'). text-disabled is not measured. A background may be "<token>@<token>". */
+const tone4 = ['success', 'warning', 'danger', 'info'];
 export const contrastRules = [
-  // §6 dark neutral table (and the same table in light).
-  ...neutralBgs.map(bg => ['text.primary', bg, 7, 'neutral: text primary']),
-  ...neutralBgs.map(bg => ['text.secondary', bg, 4.5, 'neutral: text secondary']),
-  ...neutralBgs.map(bg => ['text.tertiary', bg, 4.5, 'neutral: text tertiary']),
-  ...neutralBgs.map(bg => ['text.placeholder', bg, 4.5, 'neutral: placeholder']),
-  ...neutralBgs.map(bg => ['border.control', bg, 3, 'neutral: border control (1.4.11)']),
-  ['text.tertiary', 'neutral.hover@bg.app', 4.5, 'meta text on a hover fill'],
-  ['text.tertiary', 'neutral.pressed@bg.app', 4.5, 'meta text on a pressed fill'],
-  ['text.placeholder', 'neutral.well@bg.app', 4.5, 'placeholder in a sunken field'],
-  ['text.primary', 'neutral.selected@surface.base', 7, 'selected row'],
-  ['text.primary', 'neutral.selected-hover@surface.base', 7, 'selected row hover'],
-  ['text.disabled', 'surface.base', 3, 'disabled, non-essential'],
-  ['text.secondary', 'material.regular@bg.canvas', 4.5, 'panel text over canvas'],
-  ['text.tertiary', 'material.thick@bg.canvas', 4.5, 'menu meta over canvas'],
-  ['text.primary', 'material.regular@extra-1.9', 4.5, 'panel over saturated content'],
-  ['text.primary', 'control.raised', 7, 'secondary button, segmented thumb'],
-  ['text.primary', 'control.raised-hover', 7, 'secondary button hover'],
-  ['text.primary', 'surface.translucent', 7, 'translucent list, field, card'],
-  ['text.tertiary', 'surface.translucent', 4.5, 'meta text on translucent surface'],
-  ['control.off', 'surface.base', 3, 'switch off track (1.4.11)'],
-  ['selection.edge', 'surface.base', 1.5, 'selected edge is visible on surface (paired with a check mark)'],
-  ['selection.on', 'selection.fill', 4.5, 'selected item: label on the inverted fill'],
-  ['selection.on', 'selection.fill-hover', 4.5, 'selected item hovered'],
-  ['selection.on-secondary', 'selection.fill', 4.5, 'selected item: secondary text'],
-  ['selection.on-secondary', 'selection.fill-hover', 4.5, 'selected item hovered: secondary text'],
-  ['selection.on-tertiary', 'selection.fill', 3, 'selected item: meta, shortcut, icon'],
-  ['ink.on', 'ink.solid', 7, 'primary button'],
-  ['ink.on', 'ink.solid-hover', 4.5, 'primary button hover'],
-  ['ink.on-muted', 'ink.kbd@ink.solid', 4.5, 'tooltip shortcut'],
-  ['media.on', 'media.scrim@surface.base', 4.5, 'badge over media'],
+  ...['bg', 'surface', 'surface-raised'].map(bg => ['text', bg, 4.5, 'text on bg and surfaces']),
+  ...['bg', 'surface', 'surface-raised'].map(bg => ['text-secondary', bg, 4.5, 'secondary text on bg and surfaces']),
+  ['text-inverse', 'surface-inverse', 4.5, 'label on the ink fill (primary button)'],
+  ...tone4.map(t => [`${t}-on`, `${t}-solid`, 4.5, 'label on a status fill']),
 
-  ...hued.flatMap(slotRules),
-  ['neutral.text', 'surface.base', 4.5, 'slot: text 11 on surface'],
-  ['neutral.on', 'neutral.solid', 3, 'slot: on vs solid 9'],
-  // choice-group selectedFill="solid" keeps the selected utility's paper text on neutral.solid (owner 2026-10-28,
-  // light-oriented): it passes in light; in dark neutral.solid is a light grey, a design-over-contrast warning there.
-  ['selection.on', 'neutral.solid', 4.5, 'selected choice card, solid fill', 'warn:dark'],
-  ['selection.on', 'neutral.solid-hover', 4.5, 'selected choice card, solid fill, hover', 'warn:dark'],
-  ['selection.on-secondary', 'neutral.solid', 4.5, 'selected choice card, solid fill, secondary text', 'warn:dark'],
-  ['selection.on-secondary', 'neutral.solid-hover', 4.5, 'selected choice card, solid fill, secondary text, hover', 'warn:dark'],
-  ['neutral.graphic', 'surface.base', 3, 'slot: graphic 8 on surface'],
-  ['text.link', 'surface.base', 4.5, 'AA link'],
-  ['text.secondary', 'accent.soft', 4.5, 'selected choice card text'],
-  ['text.secondary', 'accent.tint', 4.5, 'selected action card'],
-
-  ['focus.ring', 'surface.base', 3, 'focus indicator (2.4.11)'],
-  ['focus.ring', 'surface.raised', 3, 'focus indicator on raised'],
-  ['focus.ring', 'bg.canvas', 3, 'focus indicator on canvas'],
-  ['required.mark', 'surface.base', 4.5, 'required mark'],
-
-  ['text.primary', 'diff.add-bg', 7, 'diff line'],
-  ['text.primary', 'diff.remove-bg', 7, 'diff line'],
-  ['diff.add-text', 'diff.add-bg', 4.5, 'diff sign'],
-  ['diff.remove-text', 'diff.remove-bg', 4.5, 'diff sign'],
-  ...['syntax.foreground', 'syntax.keyword', 'syntax.string', 'syntax.property', 'syntax.comment', 'syntax.number', 'syntax.function', 'syntax.type',
-    'syntax.operator', 'syntax.punctuation', 'syntax.tag', 'syntax.attr', 'syntax.regexp', 'syntax.link', 'syntax.heading'].flatMap(s => [
-    [s, 'surface.base', 4.5, 'syntax on code surface'],
-    [s, 'diff.add-bg', 4.5, 'syntax on an added line'],
-    [s, 'diff.remove-bg', 4.5, 'syntax on a removed line'],
+  ...['bg', 'surface', 'bg-sunken'].map(bg => ['text-tertiary', bg, 4.5, 'meta text', 'warn']),
+  ['text', 'bg-sunken', 4.5, 'text on a sunken area', 'warn'],
+  ['text-secondary', 'bg-sunken', 4.5, 'secondary text on a sunken area', 'warn'],
+  ['text', 'fill-selected@surface', 4.5, 'selected row', 'warn'],
+  ...tone4.flatMap(t => [
+    [`${t}-text`, 'bg', 4.5, 'status text on bg', 'warn'],
+    [`${t}-text`, 'surface', 4.5, 'status text on surface', 'warn'],
+    [`${t}-text`, `${t}-wash`, 4.5, 'status text on its wash', 'warn'],
+    [t, 'surface', 3, 'status mark on surface', 'warn'],
   ]),
-  // ANSI 16 (DP-82): the seven normal colours read as text on the code surface; black and the bright set are reported only
-  // (light bright yellow and dark black are terminal conventions, not body text).
-  ...['red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'].map(c => [`ansi.${c}`, 'surface.base', 4.5, 'ANSI normal colour on the code surface']),
-  ...['black', 'bright-black', 'bright-red', 'bright-green', 'bright-yellow', 'bright-blue', 'bright-magenta', 'bright-cyan', 'bright-white'].map(c => [`ansi.${c}`, 'surface.base', 3, 'ANSI colour on the code surface', 'warn']),
-  // Series read graphic 8, which follows the authored solid (owner 2026-10-26), so light solids give light series: reported only.
-  ...[1, 2, 3, 4, 5, 6].map(i => [`chart.${i}`, 'surface.base', 3, 'chart series', 'warn']),
-
-  // Canvas selection, smart guides and user guides keep the designed colours (owner, 2026-10-25): no contrast floor.
-  ['canvas.handle', 'canvas.selection', 3, 'handle fill vs outline'],
-  ['canvas.guide-on', 'canvas.guide', 4.5, 'measurement label'],
-  ['canvas.selection-on', 'canvas.selection', 4.5, 'selection size label'],
-  ['canvas.label', 'bg.canvas', 4.5, 'frame label'],
-  ...['coral', 'iris', 'mint', 'amber', 'slate'].map(k => [`identity.on-${k}`, `identity.${k}`, 4.5, 'avatar initials']),
-  ['category.component', 'surface.base', 4.5, 'main component label'],
-  ['category.component', 'category.component-soft', 4.5, 'main component tag'],
+  ...categoryHues.flatMap(h => [
+    [`category-${h}`, 'surface', 3, 'category mark on surface', 'warn'],
+    [`category-${h}-ink`, `category-${h}-face`, 4.5, 'ink on a category face', 'warn'],
+  ]),
+  ...['keyword', 'string', 'property', 'number', 'function', 'type', 'comment'].map(s => [`syntax-${s}`, 'surface', 4.5, 'syntax on the code surface', 'warn']),
+  ['focus-ring', 'surface', 3, 'focus indicator', 'warn'],
 ];
 
 /* ── Dimension & effect scales ───────────────────────────────────── */
@@ -716,47 +417,38 @@ export const hangul = {
   heavier: { from: 18, weights: { 600: 700 } },
 };
 
-// Elevation: a short contact shadow + a long diffuse one. Values per theme.
-export const elevation = {
+// Depth (FOUNDATION.md): one cue per element. shadow-edge … shadow-lg are the 2.0 names; the 1.0 names (1–5, card, lift,
+// well, agent, artboard) read the nearest 2.0 value until the components move. thumb* are component geometry and stay.
+const shadow2 = {
   light: {
-    1: '0 1px 2px oklch(from var(--cs-color-shadow-ambient) l c h / 0.06)',
-    2: '0 1px 2px oklch(from var(--cs-color-shadow-ambient) l c h / 0.05), 0 4px 12px -2px oklch(from var(--cs-color-shadow-ambient) l c h / 0.08)',
-    3: '0 2px 4px oklch(from var(--cs-color-shadow-ambient) l c h / 0.04), 0 12px 28px -6px oklch(from var(--cs-color-shadow-ambient) l c h / 0.12)',
-    4: '0 4px 8px oklch(from var(--cs-color-shadow-ambient) l c h / 0.05), 0 24px 48px -12px oklch(from var(--cs-color-shadow-ambient) l c h / 0.18)',
-    5: '0 8px 16px oklch(from var(--cs-color-shadow-ambient) l c h / 0.06), 0 40px 80px -16px oklch(from var(--cs-color-shadow-ambient) l c h / 0.28)',
-    // Control thumbs (sliders, steppers): a hairline, a contact shadow and a short lift. Same in both themes.
-    thumb: '0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.16), 0 3px 8px oklch(from var(--cs-color-shadow-contact) l c h / 0.12)',
-    'thumb-sm': '0 2px 6px oklch(from var(--cs-color-shadow-contact) l c h / 0.2)',
-    // Swatch thumb (gradient / alpha slider; channel-slider proposal 2, owner 2026-10-28): no white ring, a 1px swatch.edge
-    // hairline and the thumb shadow doubled with thumb-sm.
-    'thumb-swatch': 'inset 0 0 0 1px var(--cs-color-swatch-edge), var(--cs-elevation-thumb), var(--cs-elevation-thumb-sm)',
-    // Surfaces with their own depth: resting card, hover lift, inset well panel, agent glow.
-    card: '0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.05), 0 12px 32px -16px oklch(from var(--cs-color-shadow-ambient) l c h / 0.18)',
-    lift: '0 14px 30px -14px oklch(from var(--cs-color-shadow-ambient) l c h / 0.3)',
-    well: '0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.05), 0 6px 18px -10px oklch(from var(--cs-color-shadow-ambient) l c h / 0.25)',
-    agent: '0 8px 30px -12px var(--cs-color-agent-glow)',
-    artboard: '0 6px 20px -8px oklch(from var(--cs-color-shadow-contact) l c h / 0.2)',
+    sm: '0 1px 2px oklch(0 0 0 / 0.05), 0 4px 12px -6px oklch(0 0 0 / 0.12)',
+    md: '0 2px 4px oklch(0 0 0 / 0.04), 0 12px 28px -6px oklch(0 0 0 / 0.12)',
+    lg: '0 4px 12px oklch(0 0 0 / 0.08), 0 28px 64px -16px oklch(0 0 0 / 0.24)',
   },
   dark: {
-    1: '0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.3)',
-    2: '0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.3), 0 4px 12px -2px oklch(from var(--cs-color-shadow-contact) l c h / 0.35)',
-    3: '0 2px 4px oklch(from var(--cs-color-shadow-contact) l c h / 0.25), 0 12px 28px -6px oklch(from var(--cs-color-shadow-contact) l c h / 0.45)',
-    4: '0 4px 8px oklch(from var(--cs-color-shadow-contact) l c h / 0.25), 0 24px 48px -12px oklch(from var(--cs-color-shadow-contact) l c h / 0.55)',
-    5: '0 8px 16px oklch(from var(--cs-color-shadow-contact) l c h / 0.3), 0 40px 80px -16px oklch(from var(--cs-color-shadow-contact) l c h / 0.65)',
-    // Control thumbs (sliders, steppers): a hairline, a contact shadow and a short lift. Same in both themes.
-    thumb: '0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.16), 0 3px 8px oklch(from var(--cs-color-shadow-contact) l c h / 0.12)',
-    'thumb-sm': '0 2px 6px oklch(from var(--cs-color-shadow-contact) l c h / 0.2)',
-    // Swatch thumb (gradient / alpha slider; channel-slider proposal 2, owner 2026-10-28): no white ring, a 1px swatch.edge
-    // hairline and the thumb shadow doubled with thumb-sm.
-    'thumb-swatch': 'inset 0 0 0 1px var(--cs-color-swatch-edge), var(--cs-elevation-thumb), var(--cs-elevation-thumb-sm)',
-    // Surfaces with their own depth: resting card, hover lift, inset well panel, agent glow.
-    card: '0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.4), 0 12px 32px -16px oklch(from var(--cs-color-shadow-contact) l c h / 0.6)',
-    lift: '0 14px 30px -14px oklch(from var(--cs-color-shadow-contact) l c h / 0.7)',
-    well: '0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.4), 0 6px 18px -10px oklch(from var(--cs-color-shadow-contact) l c h / 0.55)',
-    agent: '0 8px 30px -12px var(--cs-color-agent-glow)',
-    artboard: '0 6px 20px -8px oklch(from var(--cs-color-shadow-contact) l c h / 0.5)',
+    sm: '0 1px 2px oklch(0 0 0 / 0.4), 0 6px 14px -8px oklch(0 0 0 / 0.55)',
+    md: '0 2px 4px oklch(0 0 0 / 0.25), 0 12px 28px -6px oklch(0 0 0 / 0.45)',
+    lg: '0 6px 16px oklch(0 0 0 / 0.38), 0 30px 70px -16px oklch(0 0 0 / 0.7)',
   },
 };
+const thumbs = {
+  thumb: '0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.16), 0 3px 8px oklch(from var(--cs-color-shadow-contact) l c h / 0.12)',
+  'thumb-sm': '0 2px 6px oklch(from var(--cs-color-shadow-contact) l c h / 0.2)',
+  'thumb-swatch': 'inset 0 0 0 1px var(--cs-color-swatch-edge), var(--cs-elevation-thumb), var(--cs-elevation-thumb-sm)',
+};
+const depth = m => ({
+  edge: 'inset 0 0 0 1px var(--cs-color-border-subtle)',
+  'edge-strong': 'inset 0 0 0 1px var(--cs-color-border-strong)',
+  outline: '0 0 0 1px var(--cs-color-border-strong)',
+  divider: '0 1px 0 var(--cs-color-border-subtle)',
+  ...shadow2[m],
+  1: shadow2[m].sm, 2: shadow2[m].md, 3: shadow2[m].md, 4: shadow2[m].lg, 5: shadow2[m].lg,
+  card: shadow2[m].sm, lift: shadow2[m].md, well: shadow2[m].sm, artboard: shadow2[m].sm,
+  // D7: no agent glow. The name stays so the reserve components resolve.
+  agent: '0 0 0 0 transparent',
+  ...thumbs,
+});
+export const elevation = { light: depth('light'), dark: depth('dark') };
 
 // control: the light frost under buttons, tooltips, list rows and fields.
 export const blur = { control: 12, ultrathin: 14, thin: 20, regular: 24, thick: 36, overlay: 40 };

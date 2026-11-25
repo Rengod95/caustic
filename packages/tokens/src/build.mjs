@@ -118,11 +118,8 @@ const parse = spec => {
   return { ramp, step, alpha: a === undefined ? 1 : +a };
 };
 // surface.base of each mode anchors the ramp rule (graphic 3:1 and text 4.5:1 are measured on it)
-const SURFACE = Object.fromEntries(MODES.map(m => {
-  const { ramp, step } = parse(T.themes[m]['surface.base']);
-  if (ramp !== 'neutral') throw new Error('surface.base must read the neutral ramp');
-  return [m, RAMP.neutral[m][step - 1]];
-}));
+// 2.0: semantic tokens read the 2.0 primitives, so the 1.0 ramps keep their 1.0 anchor (neutral 1 in light, 3 in dark).
+const SURFACE = { light: RAMP.neutral.light[0], dark: RAMP.neutral.dark[2] };
 for (const [name, s] of Object.entries(T.solids)) RAMP[name] = Object.fromEntries(MODES.map(m => [m, hueRamp(s[m], m, SURFACE[m], s.text?.[m]).map(emitLch)]));
 // Labels on fills read the light ramp's two ends in both modes, so a label never picks up hue.
 const INK = RAMP.neutral.light[10], PAPER = RAMP.neutral.light[0];
@@ -143,6 +140,7 @@ function primitive(spec, mode) {
   const { ramp, step } = parse(spec);
   if (ramp === 'white') return [1, 0, 0];
   if (ramp === 'black') return [0, 0, 0];
+  if (T.primitives[ramp]) return T.primitives[ramp];
   const [name, m] = rampOf(ramp, mode);
   if (step === 'on') return ON[name][m];
   const c = RAMP[name][m][+step - 1]; if (!c) throw new Error(`${spec} missing`);
@@ -186,10 +184,11 @@ function layer(theme, expr) {
    surface. Per theme, --<fill>--on-<surface> holds that composite; the fill token itself defaults to the composite over
    bg.app, and an element carrying a surface background class re-points the fill tokens at its own surface (SURFACE_RULE
    below), so a hover inside a raised card is the hover-over-raised colour, opaque. */
-const FILLS = ['neutral.hover', 'neutral.pressed', 'neutral.selected', 'neutral.selected-hover', 'neutral.track', 'neutral.well', 'bg.inset'];
+const FILLS = ['fill-hover', 'fill-pressed', 'fill-selected'];
 const UNDER = {
+  bg: ['bg-bg'], 'bg-sunken': ['bg-bg-sunken'], surface: ['bg-surface'], 'surface-muted': ['bg-surface-muted'],
   'bg.app': ['bg-bg-app'], 'bg.canvas': ['bg-bg-canvas'],
-  'surface.base': ['bg-surface-base', 'cs-solid'], 'surface.raised': ['bg-surface-raised'],
+  'surface.base': ['bg-surface-base', 'cs-solid'], 'surface-raised': ['bg-surface-raised'],
   'surface.translucent': ['bg-surface-translucent'], 'surface.raised-translucent': ['bg-surface-raised-translucent'],
   'material.regular': ['bg-material-regular', 'glass', 'cs-glass'], 'material.thin': ['bg-material-thin', 'glass-thin', 'cs-thin'],
   'material.thick': ['bg-material-thick', 'glass-thick', 'cs-thick'], 'material.ultrathin': ['bg-material-ultrathin', 'glass-ultrathin', 'cs-ultrathin'],
@@ -197,7 +196,8 @@ const UNDER = {
   // the inverted selected item (the selected utility re-points the fills itself; no static class)
   'selection.fill': [],
 };
-const fillAliases = f => Object.entries(T.aliases).filter(([, to]) => to === f).map(([from]) => from);
+// 1.0 names that point at a fill (neutral.hover → =fill-hover) are re-pointed with it.
+const fillAliases = f => Object.entries(T.themes.light).filter(([, to]) => to === `=${f}`).map(([from]) => from);
 const onVar = (f, u) => `${P}-color-${kebab(f)}--on-${kebab(u)}`;
 // Over the inverted selection the fill direction flips too: it reads the dark theme's fill (paper alpha) on the ink.
 const opaqueOver = (theme, f, u) => {
@@ -278,6 +278,9 @@ for (const name of RAMP_NAMES) {
     RAMP[name][m].forEach((c, i) => root.push(v(`${name}-${m}-${i + 1}`, oklch(c))));
   }
 }
+root.push('', '  /* primitives 2.0: gray, hues and alpha (theme-free) */');
+for (const [name, c] of Object.entries(T.primitives)) root.push(v(name, oklch(c)));
+for (const a of T.alphaSteps) { root.push(v(`black-a${a}`, oklch(a === 50 ? [0, 0, 0] : T.primitives['gray-900'], a / 100))); root.push(v(`white-a${a}`, oklch([1, 0, 0], a / 100))); }
 const stop = i => `var(--${P}-color-agent-stop-${i})`;
 root.push(v('spectrum-conic', `conic-gradient(from var(--${P}-spin, 0deg), ${stop(1)}, ${stop(2)}, ${stop(3)}, ${stop(1)})`));
 root.push(v('spectrum-linear', `linear-gradient(90deg, ${stop(1)}, ${stop(2)}, ${stop(3)}, ${stop(1)})`));
@@ -448,6 +451,7 @@ for (const name of RAMP_NAMES) for (const m of MODES) {
   core.color[key] = { $description: name === 'neutral' ? `${T.neutral.name} neutral, ${m}` : `${T.solids[name].name} — ${T.solids[name].role}, ${m} (step 9 is the authored solid)` };
   RAMP[name][m].forEach((c, i) => { core.color[key][i + 1] = { $type: 'color', $value: dtcgColor(c) }; });
 }
+for (const [name, c] of Object.entries(T.primitives)) { const [hue, step] = [name.slice(0, name.lastIndexOf('-')), name.slice(name.lastIndexOf('-') + 1)]; (core.color[hue] ??= { $description: `2.0 primitive ${hue}` })[step] = { $type: 'color', $value: dtcgColor(c) }; }
 core.space = Object.fromEntries(Object.entries(T.space).map(([k, px]) => [k, { $type: 'dimension', $value: { value: px, unit: 'px' } }]));
 core.inset = Object.fromEntries(Object.entries(T.inset).map(([k, [y, x]]) => [k, { $type: 'dimension', $description: `block ${y}px, inline ${x}px`, $value: { value: y, unit: 'px' }, $extensions: { 'cs.inline': { value: x, unit: 'px' } } }]));
 core.radius = Object.fromEntries(Object.entries(T.radius).map(([k, px]) => [k, { $type: 'dimension', $value: { value: px, unit: 'px' } }]));
@@ -462,6 +466,7 @@ function dtcgRef(theme, spec) {
   const p = parse(spec);
   if (p.ref) return `{${p.ref}}`;
   if (p.ramp === 'white' || p.ramp === 'black') return { colorSpace: 'oklch', components: [p.ramp === 'white' ? 1 : 0, 0, 0], alpha: p.alpha };
+  if (T.primitives[p.ramp]) { const i = p.ramp.lastIndexOf('-'); const [hue, step] = [p.ramp.slice(0, i), p.ramp.slice(i + 1)]; return p.alpha < 1 ? { ...core.color[hue][step].$value, alpha: p.alpha } : `{color.${hue}.${step}}`; }
   const [name, m] = rampOf(p.ramp, theme);
   const ref = p.step === 'on' ? parse(ON_NAME(name, m)) : { ramp: `${name}-${m}`, step: p.step };
   const [rn, rm] = rampOf(ref.ramp, theme);
@@ -471,7 +476,9 @@ function dtcgRef(theme, spec) {
 const semantic = theme => {
   const out = { $description: `${T.meta.name} ${T.meta.version} semantic tokens — ${theme}` };
   for (const [name, spec] of Object.entries(T.themes[theme])) {
-    const [group, key] = name.split('.');
+    // 1.0 names are group.key; 2.0 names split at the first hyphen (text-secondary → text.secondary, bg → bg.$root).
+    const flat = name.replace('.', '-'); const i = flat.indexOf('-');
+    const [group, key] = i < 0 ? [flat, '$root'] : [flat.slice(0, i), flat.slice(i + 1)];
     out[group] ??= {};
     out[group][key] = { $type: 'color', $value: dtcgRef(theme, spec) };
   }
@@ -489,7 +496,7 @@ if (!checkOnly) {
   const report = { version: T.meta.version, hueSweep: [], results };
   writeFileSync(join(dist, 'contrast.json'), JSON.stringify(report, null, 2));
   writeFileSync(join(dist, 'contrast.js'), `window.CS_CONTRAST = ${JSON.stringify(report)};\n`);
-  const { meta, rampSteps, rampRule, solids, neutral, slotSteps, tones, aliases, themes, space, inset, radius, size, font, fontHref, fontFaces, hangul, type, elevation, blur, motion, opacity, z, breakpoint, studio } = T;
+  const { meta, rampSteps, rampRule, solids, neutral, slotSteps, tones, aliases, gray, hues: hues2, primitives, semantic: semantic2, legacy, themes, space, inset, radius, size, font, fontHref, fontFaces, hangul, type, elevation, blur, motion, opacity, z, breakpoint, studio } = T;
   const resolved = {};
   for (const theme of MODES) {
     resolved[theme] = {};
@@ -508,7 +515,7 @@ if (!checkOnly) {
   }]));
   const hues = Object.fromEntries(Object.entries(solids).map(([k, s]) => [k, { name: s.name, hue: s.light[2], live: false, role: s.role }]));
   const primitiveHex = Object.fromEntries(RAMP_NAMES.map(name => [name, Object.fromEntries(ramps[name].hex.light.map((h, i) => [i + 1, h]))]));
-  const source = { meta, hueSteps: rampSteps, rampSteps, rampRule, solids, hues, neutral, ramps, slotSteps, tones, aliases, themes, resolved, primitiveHex, space, inset, radius, size, font, fontHref, fontFaces, hangul, type, elevation, blur, motion, opacity, z, breakpoint, studio };
+  const source = { meta, hueSteps: rampSteps, rampSteps, rampRule, solids, hues, neutral, ramps, slotSteps, tones, aliases, gray, hues2, primitives, semantic2, legacy, themes, resolved, primitiveHex, space, inset, radius, size, font, fontHref, fontFaces, hangul, type, elevation, blur, motion, opacity, z, breakpoint, studio };
   writeFileSync(join(dist, 'tokens.js'), `window.CS_TOKENS = ${JSON.stringify(source)};\n`);
   writeFileSync(join(dist, 'tokens.mjs'), `export default ${JSON.stringify({ ...source, contrastRules: T.contrastRules }, null, 2)};\n`);
   writeFileSync(join(dist, 'theme.css'), tailwindTheme());
@@ -631,7 +638,7 @@ function tailwindTheme() {
 @utility selected {
   background-color: var(--${P}-color-selection-fill); background-image: none; color: var(--${P}-color-selection-on);
   --${P}-focus-offset: var(--${P}-color-selection-fill);
-${[['text-primary', 'selection-on'], ['text-secondary', 'selection-on-secondary'], ['text-tertiary', 'selection-on-tertiary']]
+${[['text', 'selection-on'], ['text-primary', 'selection-on'], ['text-secondary', 'selection-on-secondary'], ['text-tertiary', 'selection-on-tertiary']]
   .flatMap(([k, to]) => [`  --${P}-color-${k}: var(--${P}-color-${to});`, `  --color-${k}: var(--${P}-color-${to});`]).join('\n')}
   /* controls inside (checks, ticks, boxes) read the Tailwind twins; the raw --${P}-color-* stay, so a swatch that shows a
      token's colour as content keeps the real colour */

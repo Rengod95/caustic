@@ -1,7 +1,7 @@
 export default {
   "meta": {
     "name": "Caustic",
-    "version": "1.0.0",
+    "version": "2.0.0-draft",
     "prefix": "cs"
   },
   "hueSteps": [
@@ -2709,288 +2709,1330 @@ export default {
     "info": "info",
     "agent": "agent-1"
   },
-  "aliases": {
-    "accent.hover": "accent.solid-hover",
-    "ink.hover": "ink.solid-hover",
-    "accent.fill": "accent.solid",
-    "accent.fill-hover": "accent.solid-hover",
-    "accent.glow": "agent.glow",
-    "text.link": "accent.text",
-    "text.disabled": "disabled.text",
-    "fill.hover": "neutral.hover",
-    "fill.pressed": "neutral.pressed",
-    "fill.selected": "neutral.selected",
-    "diff.add": "diff.add-bg",
-    "diff.remove": "diff.remove-bg"
+  "aliases": {},
+  "gray": {
+    "50": 0.995,
+    "100": 0.975,
+    "200": 0.945,
+    "300": 0.72,
+    "400": 0.64,
+    "500": 0.52,
+    "600": 0.46,
+    "700": 0.29,
+    "750": 0.225,
+    "800": 0.18,
+    "900": 0.13,
+    "950": 0.09
+  },
+  "hues2": {
+    "green": [
+      150,
+      {
+        "50": [
+          0.95,
+          0.04
+        ],
+        "100": [
+          0.86,
+          0.16
+        ],
+        "200": [
+          0.82,
+          0.2
+        ],
+        "300": [
+          0.76,
+          0.2
+        ],
+        "400": [
+          0.62,
+          0.18
+        ],
+        "500": [
+          0.5,
+          0.137
+        ],
+        "600": [
+          0.42,
+          0.116
+        ],
+        "700": [
+          0.36,
+          0.096
+        ],
+        "800": [
+          0.27,
+          0.06
+        ]
+      }
+    ],
+    "yellow": [
+      88,
+      {
+        "50": [
+          0.95,
+          0.045
+        ],
+        "100": [
+          0.86,
+          0.16
+        ],
+        "200": [
+          0.84,
+          0.17
+        ],
+        "300": [
+          0.76,
+          0.151
+        ],
+        "400": [
+          0.64,
+          0.13
+        ],
+        "500": [
+          0.52,
+          0.105
+        ],
+        "600": [
+          0.42,
+          0.087
+        ],
+        "700": [
+          0.36,
+          0.072
+        ],
+        "800": [
+          0.27,
+          0.05
+        ]
+      }
+    ],
+    "coral": [
+      33,
+      {
+        "50": [
+          0.95,
+          0.025
+        ],
+        "100": [
+          0.8,
+          0.116
+        ],
+        "200": [
+          0.7,
+          0.19
+        ],
+        "300": [
+          0.64,
+          0.2
+        ],
+        "400": [
+          0.58,
+          0.2
+        ],
+        "500": [
+          0.54,
+          0.19
+        ],
+        "600": [
+          0.42,
+          0.148
+        ],
+        "700": [
+          0.36,
+          0.129
+        ],
+        "800": [
+          0.27,
+          0.07
+        ]
+      }
+    ],
+    "blue": [
+      235,
+      {
+        "50": [
+          0.95,
+          0.025
+        ],
+        "100": [
+          0.86,
+          0.079
+        ],
+        "200": [
+          0.77,
+          0.135
+        ],
+        "300": [
+          0.74,
+          0.152
+        ],
+        "400": [
+          0.63,
+          0.15
+        ],
+        "500": [
+          0.51,
+          0.108
+        ],
+        "600": [
+          0.42,
+          0.08
+        ],
+        "700": [
+          0.36,
+          0.074
+        ],
+        "800": [
+          0.27,
+          0.045
+        ]
+      }
+    ],
+    "purple": [
+      288,
+      {
+        "100": [
+          0.78,
+          0.115
+        ],
+        "300": [
+          0.64,
+          0.199
+        ],
+        "500": [
+          0.53,
+          0.142
+        ],
+        "700": [
+          0.36,
+          0.13
+        ]
+      }
+    ],
+    "cobalt": [
+      260,
+      {
+        "100": [
+          0.78,
+          0.109
+        ],
+        "300": [
+          0.64,
+          0.1875
+        ],
+        "500": [
+          0.52,
+          0.2
+        ],
+        "700": [
+          0.36,
+          0.13
+        ]
+      }
+    ],
+    "teal": [
+      210,
+      {
+        "100": [
+          0.86,
+          0.124
+        ],
+        "300": [
+          0.76,
+          0.128
+        ],
+        "500": [
+          0.51,
+          0.086
+        ],
+        "700": [
+          0.36,
+          0.06
+        ]
+      }
+    ],
+    "orange": [
+      58,
+      {
+        "100": [
+          0.86,
+          0.089
+        ],
+        "300": [
+          0.75,
+          0.174
+        ],
+        "500": [
+          0.52,
+          0.12
+        ],
+        "700": [
+          0.36,
+          0.084
+        ]
+      }
+    ],
+    "pink": [
+      345,
+      {
+        "100": [
+          0.82,
+          0.128
+        ],
+        "300": [
+          0.66,
+          0.2
+        ],
+        "500": [
+          0.54,
+          0.2
+        ],
+        "700": [
+          0.36,
+          0.13
+        ]
+      }
+    ]
+  },
+  "primitives": {
+    "gray-50": [
+      0.995,
+      0,
+      0
+    ],
+    "gray-100": [
+      0.975,
+      0,
+      0
+    ],
+    "gray-200": [
+      0.945,
+      0,
+      0
+    ],
+    "gray-300": [
+      0.72,
+      0,
+      0
+    ],
+    "gray-400": [
+      0.64,
+      0,
+      0
+    ],
+    "gray-500": [
+      0.52,
+      0,
+      0
+    ],
+    "gray-600": [
+      0.46,
+      0,
+      0
+    ],
+    "gray-700": [
+      0.29,
+      0,
+      0
+    ],
+    "gray-750": [
+      0.225,
+      0,
+      0
+    ],
+    "gray-800": [
+      0.18,
+      0,
+      0
+    ],
+    "gray-900": [
+      0.13,
+      0,
+      0
+    ],
+    "gray-950": [
+      0.09,
+      0,
+      0
+    ],
+    "green-50": [
+      0.95,
+      0.04,
+      150
+    ],
+    "green-100": [
+      0.86,
+      0.16,
+      150
+    ],
+    "green-200": [
+      0.82,
+      0.2,
+      150
+    ],
+    "green-300": [
+      0.76,
+      0.2,
+      150
+    ],
+    "green-400": [
+      0.62,
+      0.18,
+      150
+    ],
+    "green-500": [
+      0.5,
+      0.137,
+      150
+    ],
+    "green-600": [
+      0.42,
+      0.116,
+      150
+    ],
+    "green-700": [
+      0.36,
+      0.096,
+      150
+    ],
+    "green-800": [
+      0.27,
+      0.06,
+      150
+    ],
+    "yellow-50": [
+      0.95,
+      0.045,
+      88
+    ],
+    "yellow-100": [
+      0.86,
+      0.16,
+      88
+    ],
+    "yellow-200": [
+      0.84,
+      0.17,
+      88
+    ],
+    "yellow-300": [
+      0.76,
+      0.151,
+      88
+    ],
+    "yellow-400": [
+      0.64,
+      0.13,
+      88
+    ],
+    "yellow-500": [
+      0.52,
+      0.105,
+      88
+    ],
+    "yellow-600": [
+      0.42,
+      0.087,
+      88
+    ],
+    "yellow-700": [
+      0.36,
+      0.072,
+      88
+    ],
+    "yellow-800": [
+      0.27,
+      0.05,
+      88
+    ],
+    "coral-50": [
+      0.95,
+      0.025,
+      33
+    ],
+    "coral-100": [
+      0.8,
+      0.116,
+      33
+    ],
+    "coral-200": [
+      0.7,
+      0.19,
+      33
+    ],
+    "coral-300": [
+      0.64,
+      0.2,
+      33
+    ],
+    "coral-400": [
+      0.58,
+      0.2,
+      33
+    ],
+    "coral-500": [
+      0.54,
+      0.19,
+      33
+    ],
+    "coral-600": [
+      0.42,
+      0.148,
+      33
+    ],
+    "coral-700": [
+      0.36,
+      0.129,
+      33
+    ],
+    "coral-800": [
+      0.27,
+      0.07,
+      33
+    ],
+    "blue-50": [
+      0.95,
+      0.025,
+      235
+    ],
+    "blue-100": [
+      0.86,
+      0.079,
+      235
+    ],
+    "blue-200": [
+      0.77,
+      0.135,
+      235
+    ],
+    "blue-300": [
+      0.74,
+      0.152,
+      235
+    ],
+    "blue-400": [
+      0.63,
+      0.15,
+      235
+    ],
+    "blue-500": [
+      0.51,
+      0.108,
+      235
+    ],
+    "blue-600": [
+      0.42,
+      0.08,
+      235
+    ],
+    "blue-700": [
+      0.36,
+      0.074,
+      235
+    ],
+    "blue-800": [
+      0.27,
+      0.045,
+      235
+    ],
+    "purple-100": [
+      0.78,
+      0.115,
+      288
+    ],
+    "purple-300": [
+      0.64,
+      0.199,
+      288
+    ],
+    "purple-500": [
+      0.53,
+      0.142,
+      288
+    ],
+    "purple-700": [
+      0.36,
+      0.13,
+      288
+    ],
+    "cobalt-100": [
+      0.78,
+      0.109,
+      260
+    ],
+    "cobalt-300": [
+      0.64,
+      0.1875,
+      260
+    ],
+    "cobalt-500": [
+      0.52,
+      0.2,
+      260
+    ],
+    "cobalt-700": [
+      0.36,
+      0.13,
+      260
+    ],
+    "teal-100": [
+      0.86,
+      0.124,
+      210
+    ],
+    "teal-300": [
+      0.76,
+      0.128,
+      210
+    ],
+    "teal-500": [
+      0.51,
+      0.086,
+      210
+    ],
+    "teal-700": [
+      0.36,
+      0.06,
+      210
+    ],
+    "orange-100": [
+      0.86,
+      0.089,
+      58
+    ],
+    "orange-300": [
+      0.75,
+      0.174,
+      58
+    ],
+    "orange-500": [
+      0.52,
+      0.12,
+      58
+    ],
+    "orange-700": [
+      0.36,
+      0.084,
+      58
+    ],
+    "pink-100": [
+      0.82,
+      0.128,
+      345
+    ],
+    "pink-300": [
+      0.66,
+      0.2,
+      345
+    ],
+    "pink-500": [
+      0.54,
+      0.2,
+      345
+    ],
+    "pink-700": [
+      0.36,
+      0.13,
+      345
+    ]
+  },
+  "semantic2": {
+    "bg": [
+      "gray-100",
+      "gray-900"
+    ],
+    "bg-sunken": [
+      "gray-200",
+      "gray-950"
+    ],
+    "surface": [
+      "gray-50",
+      "gray-800"
+    ],
+    "surface-raised": [
+      "gray-50",
+      "gray-750"
+    ],
+    "surface-muted": [
+      "gray-200",
+      "gray-700"
+    ],
+    "surface-inverse": [
+      "gray-900",
+      "gray-100"
+    ],
+    "scrim": [
+      "gray-900/0.24",
+      "black/0.5"
+    ],
+    "text": [
+      "gray-900",
+      "gray-100"
+    ],
+    "text-secondary": [
+      "gray-600",
+      "gray-300"
+    ],
+    "text-tertiary": [
+      "gray-500",
+      "gray-400"
+    ],
+    "text-disabled": [
+      "gray-400",
+      "gray-500"
+    ],
+    "text-inverse": [
+      "gray-50",
+      "gray-900"
+    ],
+    "border-subtle": [
+      "gray-900/0.05",
+      "white/0.05"
+    ],
+    "border": [
+      "gray-900/0.08",
+      "white/0.08"
+    ],
+    "border-strong": [
+      "gray-900/0.12",
+      "white/0.12"
+    ],
+    "fill-hover": [
+      "gray-900/0.05",
+      "white/0.05"
+    ],
+    "fill-pressed": [
+      "gray-900/0.08",
+      "white/0.08"
+    ],
+    "fill-selected": [
+      "gray-900/0.12",
+      "white/0.12"
+    ],
+    "focus-ring": [
+      "gray-900",
+      "gray-100"
+    ],
+    "success": [
+      "green-400",
+      "green-300"
+    ],
+    "success-text": [
+      "green-500",
+      "green-200"
+    ],
+    "success-wash": [
+      "green-50",
+      "green-800"
+    ],
+    "success-edge": [
+      "green-100",
+      "green-600"
+    ],
+    "success-solid": [
+      "green-300",
+      "green-300"
+    ],
+    "success-on": [
+      "green-700",
+      "green-700"
+    ],
+    "warning": [
+      "yellow-400",
+      "yellow-300"
+    ],
+    "warning-text": [
+      "yellow-500",
+      "yellow-200"
+    ],
+    "warning-wash": [
+      "yellow-50",
+      "yellow-800"
+    ],
+    "warning-edge": [
+      "yellow-100",
+      "yellow-600"
+    ],
+    "warning-solid": [
+      "yellow-300",
+      "yellow-300"
+    ],
+    "warning-on": [
+      "yellow-700",
+      "yellow-700"
+    ],
+    "danger": [
+      "coral-400",
+      "coral-300"
+    ],
+    "danger-text": [
+      "coral-500",
+      "coral-200"
+    ],
+    "danger-wash": [
+      "coral-50",
+      "coral-800"
+    ],
+    "danger-edge": [
+      "coral-100",
+      "coral-600"
+    ],
+    "danger-solid": [
+      "coral-400",
+      "coral-400"
+    ],
+    "danger-on": [
+      "gray-50",
+      "gray-50"
+    ],
+    "info": [
+      "blue-400",
+      "blue-300"
+    ],
+    "info-text": [
+      "blue-500",
+      "blue-200"
+    ],
+    "info-wash": [
+      "blue-50",
+      "blue-800"
+    ],
+    "info-edge": [
+      "blue-100",
+      "blue-600"
+    ],
+    "info-solid": [
+      "blue-300",
+      "blue-300"
+    ],
+    "info-on": [
+      "blue-700",
+      "blue-700"
+    ],
+    "category-green": [
+      "green-300",
+      "green-300"
+    ],
+    "category-green-face": [
+      "green-100",
+      "green-100"
+    ],
+    "category-green-ink": [
+      "green-700",
+      "green-700"
+    ],
+    "category-yellow": [
+      "yellow-300",
+      "yellow-300"
+    ],
+    "category-yellow-face": [
+      "yellow-100",
+      "yellow-100"
+    ],
+    "category-yellow-ink": [
+      "yellow-700",
+      "yellow-700"
+    ],
+    "category-coral": [
+      "coral-300",
+      "coral-300"
+    ],
+    "category-coral-face": [
+      "coral-100",
+      "coral-100"
+    ],
+    "category-coral-ink": [
+      "coral-700",
+      "coral-700"
+    ],
+    "category-blue": [
+      "blue-300",
+      "blue-300"
+    ],
+    "category-blue-face": [
+      "blue-100",
+      "blue-100"
+    ],
+    "category-blue-ink": [
+      "blue-700",
+      "blue-700"
+    ],
+    "category-purple": [
+      "purple-300",
+      "purple-300"
+    ],
+    "category-purple-face": [
+      "purple-100",
+      "purple-100"
+    ],
+    "category-purple-ink": [
+      "purple-700",
+      "purple-700"
+    ],
+    "category-cobalt": [
+      "cobalt-300",
+      "cobalt-300"
+    ],
+    "category-cobalt-face": [
+      "cobalt-100",
+      "cobalt-100"
+    ],
+    "category-cobalt-ink": [
+      "cobalt-700",
+      "cobalt-700"
+    ],
+    "category-teal": [
+      "teal-300",
+      "teal-300"
+    ],
+    "category-teal-face": [
+      "teal-100",
+      "teal-100"
+    ],
+    "category-teal-ink": [
+      "teal-700",
+      "teal-700"
+    ],
+    "category-orange": [
+      "orange-300",
+      "orange-300"
+    ],
+    "category-orange-face": [
+      "orange-100",
+      "orange-100"
+    ],
+    "category-orange-ink": [
+      "orange-700",
+      "orange-700"
+    ],
+    "category-pink": [
+      "pink-300",
+      "pink-300"
+    ],
+    "category-pink-face": [
+      "pink-100",
+      "pink-100"
+    ],
+    "category-pink-ink": [
+      "pink-700",
+      "pink-700"
+    ],
+    "syntax-keyword": [
+      "pink-500",
+      "pink-300"
+    ],
+    "syntax-string": [
+      "green-500",
+      "green-200"
+    ],
+    "syntax-property": [
+      "blue-500",
+      "blue-200"
+    ],
+    "syntax-number": [
+      "orange-500",
+      "orange-300"
+    ],
+    "syntax-function": [
+      "cobalt-500",
+      "cobalt-300"
+    ],
+    "syntax-type": [
+      "teal-500",
+      "teal-300"
+    ],
+    "syntax-comment": [
+      "gray-500",
+      "gray-400"
+    ]
+  },
+  "legacy": {
+    "bg.app": "=bg",
+    "bg.canvas": "=bg-sunken",
+    "bg.inset": "=bg-sunken",
+    "bg.scrim": "=scrim",
+    "surface.base": "=surface",
+    "surface.raised-translucent": "=surface-raised",
+    "surface.translucent": "=surface",
+    "material.ultrathin": "=surface-raised",
+    "material.thin": "=surface-raised",
+    "material.regular": "=surface-raised",
+    "material.thick": "=surface-raised",
+    "material.rim": [
+      "white/0",
+      "white/0"
+    ],
+    "material.edge": [
+      "white/0",
+      "white/0"
+    ],
+    "material.specular": [
+      "white/0",
+      "white/0"
+    ],
+    "material.sheen": [
+      "white/0",
+      "white/0"
+    ],
+    "text.primary": "=text",
+    "text.placeholder": "=text-tertiary",
+    "text.link": "=text",
+    "border.default": "=border",
+    "border.control": "=border-strong",
+    "divider.line": "=border",
+    "control.off": "=text-disabled",
+    "control.thumb": [
+      "gray-50",
+      "gray-50"
+    ],
+    "control.raised": "=surface-raised",
+    "control.raised-hover": "=surface-raised",
+    "control.edge": "=border",
+    "ink.solid": "=surface-inverse",
+    "ink.solid-hover": "=surface-inverse",
+    "ink.on": "=text-inverse",
+    "ink.on-muted": [
+      "gray-50/0.75",
+      "gray-900/0.75"
+    ],
+    "ink.kbd": [
+      "white/0.12",
+      "gray-900/0.08"
+    ],
+    "ink.hover": "=surface-inverse",
+    "swatch.edge": [
+      "black/0.1",
+      "black/0.1"
+    ],
+    "media.on": [
+      "white/1",
+      "white/1"
+    ],
+    "media.on-muted": [
+      "white/0.82",
+      "white/0.82"
+    ],
+    "media.scrim": [
+      "black/0.55",
+      "black/0.55"
+    ],
+    "media.chip": [
+      "white/0.2",
+      "white/0.2"
+    ],
+    "media.scrim-strong": [
+      "black/0.78",
+      "black/0.78"
+    ],
+    "media.shade": [
+      "black/1",
+      "black/1"
+    ],
+    "shadow.ambient": [
+      "black/1",
+      "black/1"
+    ],
+    "shadow.contact": [
+      "black/1",
+      "black/1"
+    ],
+    "accent.tint": "=surface-muted",
+    "accent.soft": "=surface-muted",
+    "accent.soft-hover": "=surface-muted",
+    "accent.soft-pressed": "=surface-muted",
+    "accent.border": "=border",
+    "accent.border-strong": "=border-strong",
+    "accent.graphic": "=text",
+    "accent.solid": "=surface-inverse",
+    "accent.solid-hover": "=surface-inverse",
+    "accent.text": "=text",
+    "accent.on": "=text-inverse",
+    "accent.hover": "=surface-inverse",
+    "accent.fill": "=surface-inverse",
+    "accent.fill-hover": "=surface-inverse",
+    "accent.glow": [
+      "white/0",
+      "white/0"
+    ],
+    "neutral.tint": "=surface-muted",
+    "neutral.soft": "=surface-muted",
+    "neutral.soft-hover": "=surface-muted",
+    "neutral.soft-pressed": "=surface-muted",
+    "neutral.border": "=border",
+    "neutral.border-strong": "=border-strong",
+    "neutral.graphic": "=text-tertiary",
+    "neutral.solid": "=text-secondary",
+    "neutral.solid-hover": "=text-secondary",
+    "neutral.text": "=text",
+    "neutral.on": "=text-inverse",
+    "neutral.hover": "=fill-hover",
+    "neutral.pressed": "=fill-pressed",
+    "neutral.selected": "=fill-selected",
+    "neutral.selected-hover": "=fill-selected",
+    "neutral.track": "=fill-pressed",
+    "neutral.well": "=bg-sunken",
+    "success.tint": "=success-wash",
+    "success.soft": "=success-wash",
+    "success.soft-hover": "=success-wash",
+    "success.soft-pressed": "=success-wash",
+    "success.border": "=success-edge",
+    "success.border-strong": "=success-edge",
+    "success.graphic": "=success",
+    "success.solid-hover": "=success-solid",
+    "warning.tint": "=warning-wash",
+    "warning.soft": "=warning-wash",
+    "warning.soft-hover": "=warning-wash",
+    "warning.soft-pressed": "=warning-wash",
+    "warning.border": "=warning-edge",
+    "warning.border-strong": "=warning-edge",
+    "warning.graphic": "=warning",
+    "warning.solid-hover": "=warning-solid",
+    "danger.tint": "=danger-wash",
+    "danger.soft": "=danger-wash",
+    "danger.soft-hover": "=danger-wash",
+    "danger.soft-pressed": "=danger-wash",
+    "danger.border": "=danger-edge",
+    "danger.border-strong": "=danger-edge",
+    "danger.graphic": "=danger",
+    "danger.solid-hover": "=danger-solid",
+    "info.tint": "=info-wash",
+    "info.soft": "=info-wash",
+    "info.soft-hover": "=info-wash",
+    "info.soft-pressed": "=info-wash",
+    "info.border": "=info-edge",
+    "info.border-strong": "=info-edge",
+    "info.graphic": "=info",
+    "info.solid-hover": "=info-solid",
+    "agent.tint": "=surface-muted",
+    "agent.soft": "=surface-muted",
+    "agent.soft-hover": "=surface-muted",
+    "agent.soft-pressed": "=surface-muted",
+    "agent.border": "=border",
+    "agent.border-strong": "=border-strong",
+    "agent.graphic": "=text-tertiary",
+    "agent.solid": "=surface-inverse",
+    "agent.solid-hover": "=surface-inverse",
+    "agent.text": "=text-secondary",
+    "agent.on": "=text-inverse",
+    "agent.stop-1": "=category-purple",
+    "agent.stop-2": "=category-cobalt",
+    "agent.stop-3": "=category-teal",
+    "agent.glow": [
+      "white/0",
+      "white/0"
+    ],
+    "focus.offset": "=surface",
+    "selection.edge": "=border-strong",
+    "selection.fill": "=surface-inverse",
+    "selection.fill-hover": "=surface-inverse",
+    "selection.on": "=text-inverse",
+    "selection.on-secondary": [
+      "gray-300",
+      "gray-600"
+    ],
+    "selection.on-tertiary": [
+      "gray-400",
+      "gray-500"
+    ],
+    "disabled.fill": "=surface-muted",
+    "disabled.text": "=text-disabled",
+    "disabled.border": "=border-subtle",
+    "required.mark": "=text-tertiary",
+    "chart.1": "=category-blue",
+    "chart.2": "=category-teal",
+    "chart.3": "=category-green",
+    "chart.4": "=category-yellow",
+    "chart.5": "=category-orange",
+    "chart.6": "=category-purple",
+    "diff.add-bg": "=success-wash",
+    "diff.remove-bg": "=danger-wash",
+    "diff.add-text": "=success-text",
+    "diff.remove-text": "=danger-text",
+    "diff.add": "=success-wash",
+    "diff.remove": "=danger-wash",
+    "syntax.foreground": "=text",
+    "syntax.constant": "=syntax-number",
+    "syntax.parameter": "=text",
+    "syntax.variable": "=text",
+    "syntax.operator": "=syntax-type",
+    "syntax.punctuation": "=text-secondary",
+    "syntax.tag": "=danger-text",
+    "syntax.attr": "=syntax-number",
+    "syntax.regexp": "=warning-text",
+    "syntax.link": "=syntax-property",
+    "syntax.heading": "=syntax-function",
+    "syntax.inserted": "=success-text",
+    "syntax.deleted": "=danger-text",
+    "ansi.black": "=text",
+    "ansi.red": "=danger-text",
+    "ansi.green": "=success-text",
+    "ansi.yellow": "=warning-text",
+    "ansi.blue": "=syntax-function",
+    "ansi.magenta": "=syntax-keyword",
+    "ansi.cyan": "=syntax-type",
+    "ansi.white": "=text-tertiary",
+    "ansi.bright-black": "=text-tertiary",
+    "ansi.bright-red": "=danger-text",
+    "ansi.bright-green": "=success-text",
+    "ansi.bright-yellow": "=warning-text",
+    "ansi.bright-blue": "=syntax-function",
+    "ansi.bright-magenta": "=syntax-keyword",
+    "ansi.bright-cyan": "=syntax-type",
+    "ansi.bright-white": "=text",
+    "canvas.dot": "=border-strong",
+    "canvas.selection": "=info",
+    "canvas.handle": [
+      "gray-50",
+      "gray-50"
+    ],
+    "canvas.selection-on": "=info-on",
+    "canvas.guide": "=category-pink",
+    "canvas.guide-on": [
+      "gray-50",
+      "gray-50"
+    ],
+    "canvas.guide-user": "=info",
+    "canvas.hover": [
+      "blue-400/0.6",
+      "blue-400/0.6"
+    ],
+    "canvas.marquee": [
+      "blue-400/0.14",
+      "blue-400/0.14"
+    ],
+    "canvas.label": "=text-tertiary",
+    "canvas.checker-a": "=surface",
+    "canvas.checker-b": "=surface-muted",
+    "canvas.artboard": [
+      "gray-50",
+      "gray-50"
+    ],
+    "category.component": "=info-text",
+    "category.component-soft": "=info-wash",
+    "identity.coral": "=category-coral",
+    "identity.iris": "=category-blue",
+    "identity.mint": "=category-green",
+    "identity.amber": "=category-yellow",
+    "identity.slate": "=text-tertiary",
+    "identity.on-coral": "=category-coral-ink",
+    "identity.on-iris": "=category-blue-ink",
+    "identity.on-mint": "=category-green-ink",
+    "identity.on-amber": "=category-yellow-ink",
+    "identity.on-slate": "=text-inverse",
+    "identity.on": "=text-inverse"
   },
   "themes": {
     "light": {
-      "bg.app": "neutral.2",
-      "bg.canvas": "neutral.3",
-      "bg.inset": "neutral.11/0.04",
-      "bg.scrim": "neutral.11/0.24",
-      "surface.base": "neutral.1",
-      "surface.raised": "neutral.1",
-      "surface.raised-translucent": "neutral.1",
-      "surface.translucent": "neutral.1",
-      "material.ultrathin": "neutral.1",
-      "material.thin": "neutral.1",
-      "material.regular": "neutral.1",
-      "material.thick": "neutral.1",
+      "bg": "gray-100",
+      "bg-sunken": "gray-200",
+      "surface": "gray-50",
+      "surface-raised": "gray-50",
+      "surface-muted": "gray-200",
+      "surface-inverse": "gray-900",
+      "scrim": "gray-900/0.24",
+      "text": "gray-900",
+      "text-secondary": "gray-600",
+      "text-tertiary": "gray-500",
+      "text-disabled": "gray-400",
+      "text-inverse": "gray-50",
+      "border-subtle": "gray-900/0.05",
+      "border": "gray-900/0.08",
+      "border-strong": "gray-900/0.12",
+      "fill-hover": "gray-900/0.05",
+      "fill-pressed": "gray-900/0.08",
+      "fill-selected": "gray-900/0.12",
+      "focus-ring": "gray-900",
+      "success": "green-400",
+      "success-text": "green-500",
+      "success-wash": "green-50",
+      "success-edge": "green-100",
+      "success-solid": "green-300",
+      "success-on": "green-700",
+      "warning": "yellow-400",
+      "warning-text": "yellow-500",
+      "warning-wash": "yellow-50",
+      "warning-edge": "yellow-100",
+      "warning-solid": "yellow-300",
+      "warning-on": "yellow-700",
+      "danger": "coral-400",
+      "danger-text": "coral-500",
+      "danger-wash": "coral-50",
+      "danger-edge": "coral-100",
+      "danger-solid": "coral-400",
+      "danger-on": "gray-50",
+      "info": "blue-400",
+      "info-text": "blue-500",
+      "info-wash": "blue-50",
+      "info-edge": "blue-100",
+      "info-solid": "blue-300",
+      "info-on": "blue-700",
+      "category-green": "green-300",
+      "category-green-face": "green-100",
+      "category-green-ink": "green-700",
+      "category-yellow": "yellow-300",
+      "category-yellow-face": "yellow-100",
+      "category-yellow-ink": "yellow-700",
+      "category-coral": "coral-300",
+      "category-coral-face": "coral-100",
+      "category-coral-ink": "coral-700",
+      "category-blue": "blue-300",
+      "category-blue-face": "blue-100",
+      "category-blue-ink": "blue-700",
+      "category-purple": "purple-300",
+      "category-purple-face": "purple-100",
+      "category-purple-ink": "purple-700",
+      "category-cobalt": "cobalt-300",
+      "category-cobalt-face": "cobalt-100",
+      "category-cobalt-ink": "cobalt-700",
+      "category-teal": "teal-300",
+      "category-teal-face": "teal-100",
+      "category-teal-ink": "teal-700",
+      "category-orange": "orange-300",
+      "category-orange-face": "orange-100",
+      "category-orange-ink": "orange-700",
+      "category-pink": "pink-300",
+      "category-pink-face": "pink-100",
+      "category-pink-ink": "pink-700",
+      "syntax-keyword": "pink-500",
+      "syntax-string": "green-500",
+      "syntax-property": "blue-500",
+      "syntax-number": "orange-500",
+      "syntax-function": "cobalt-500",
+      "syntax-type": "teal-500",
+      "syntax-comment": "gray-500",
+      "bg.app": "=bg",
+      "bg.canvas": "=bg-sunken",
+      "bg.inset": "=bg-sunken",
+      "bg.scrim": "=scrim",
+      "surface.base": "=surface",
+      "surface.raised-translucent": "=surface-raised",
+      "surface.translucent": "=surface",
+      "material.ultrathin": "=surface-raised",
+      "material.thin": "=surface-raised",
+      "material.regular": "=surface-raised",
+      "material.thick": "=surface-raised",
       "material.rim": "white/0",
-      "material.edge": "neutral.11/0",
+      "material.edge": "white/0",
       "material.specular": "white/0",
       "material.sheen": "white/0",
-      "text.primary": "neutral.11",
-      "text.secondary": "neutral.10",
-      "text.tertiary": "neutral.9",
-      "text.placeholder": "neutral.8",
-      "text.inverse": "neutral.1",
-      "border.subtle": "neutral.11/0.05",
-      "border.default": "neutral.11/0.08",
-      "divider.line": "neutral.11/0.08",
-      "border.strong": "neutral.11/0.13",
-      "border.control": "neutral.6",
-      "control.off": "neutral.6",
-      "control.thumb": "neutral-light.1",
-      "control.raised": "neutral.1",
-      "control.raised-hover": "neutral.2",
-      "control.edge": "neutral.11/0.07",
-      "ink.solid": "neutral.11",
-      "ink.solid-hover": "neutral.10",
-      "ink.on": "neutral-light.1",
-      "ink.on-muted": "neutral-light.1/0.75",
-      "ink.kbd": "white/0.09",
-      "swatch.edge": "black/0.1",
-      "media.on": "white/1",
-      "media.on-muted": "white/0.82",
-      "media.scrim": "black/0.55",
-      "media.chip": "white/0.2",
-      "media.scrim-strong": "black/0.78",
-      "media.shade": "black/1",
-      "shadow.ambient": "neutral-light.11",
-      "shadow.contact": "black/1",
-      "accent.tint": "accent.2",
-      "accent.soft": "accent.3",
-      "accent.soft-hover": "accent.4",
-      "accent.soft-pressed": "accent.5",
-      "accent.border": "accent.6",
-      "accent.border-strong": "accent.7",
-      "accent.graphic": "accent.8",
-      "accent.solid": "accent.9",
-      "accent.solid-hover": "accent.10",
-      "accent.text": "accent.11",
-      "accent.on": "accent.on",
-      "neutral.tint": "neutral.2",
-      "neutral.soft": "neutral.3",
-      "neutral.soft-hover": "neutral.4",
-      "neutral.soft-pressed": "neutral.5",
-      "neutral.border": "neutral.6",
-      "neutral.border-strong": "neutral.7",
-      "neutral.graphic": "neutral.8",
-      "neutral.solid": "neutral.9",
-      "neutral.solid-hover": "neutral.10",
-      "neutral.text": "neutral.11",
-      "neutral.on": "neutral.on",
-      "success.tint": "success.2",
-      "success.soft": "success.3",
-      "success.soft-hover": "success.4",
-      "success.soft-pressed": "success.5",
-      "success.border": "success.6",
-      "success.border-strong": "success.7",
-      "success.graphic": "success.8",
-      "success.solid": "success.9",
-      "success.solid-hover": "success.10",
-      "success.text": "success.11",
-      "success.on": "success.on",
-      "warning.tint": "warning.2",
-      "warning.soft": "warning.3",
-      "warning.soft-hover": "warning.4",
-      "warning.soft-pressed": "warning.5",
-      "warning.border": "warning.6",
-      "warning.border-strong": "warning.7",
-      "warning.graphic": "warning.8",
-      "warning.solid": "warning.9",
-      "warning.solid-hover": "warning.10",
-      "warning.text": "warning.11",
-      "warning.on": "warning.on",
-      "danger.tint": "danger.2",
-      "danger.soft": "danger.3",
-      "danger.soft-hover": "danger.4",
-      "danger.soft-pressed": "danger.5",
-      "danger.border": "danger.6",
-      "danger.border-strong": "danger.7",
-      "danger.graphic": "danger.8",
-      "danger.solid": "danger.9",
-      "danger.solid-hover": "danger.10",
-      "danger.text": "danger.11",
-      "danger.on": "danger.on",
-      "info.tint": "info.2",
-      "info.soft": "info.3",
-      "info.soft-hover": "info.4",
-      "info.soft-pressed": "info.5",
-      "info.border": "info.6",
-      "info.border-strong": "info.7",
-      "info.graphic": "info.8",
-      "info.solid": "info.9",
-      "info.solid-hover": "info.10",
-      "info.text": "info.11",
-      "info.on": "info.on",
-      "agent.tint": "agent-1.2",
-      "agent.soft": "agent-1.3",
-      "agent.soft-hover": "agent-1.4",
-      "agent.soft-pressed": "agent-1.5",
-      "agent.border": "agent-1.6",
-      "agent.border-strong": "agent-1.7",
-      "agent.graphic": "agent-1.8",
-      "agent.solid": "agent-1.9",
-      "agent.solid-hover": "agent-1.10",
-      "agent.text": "agent-1.11",
-      "agent.on": "agent-1.on",
-      "neutral.hover": "neutral.11/0.045",
-      "neutral.pressed": "neutral.11/0.075",
-      "neutral.selected": "neutral.11/0.11",
-      "neutral.selected-hover": "neutral.11/0.145",
-      "neutral.track": "neutral.11/0.075",
-      "neutral.well": "neutral.11/0.035",
-      "focus.ring": "accent.9",
-      "focus.offset": "=surface.base",
-      "selection.edge": "neutral.7",
-      "selection.fill": "=ink.solid",
-      "selection.fill-hover": "=ink.solid-hover",
-      "selection.on": "=ink.on",
-      "selection.on-secondary": "neutral-light.4",
-      "selection.on-tertiary": "neutral-light.5",
-      "disabled.fill": "neutral.3",
-      "disabled.text": "neutral.6",
-      "disabled.border": "neutral.4",
-      "required.mark": "=text.tertiary",
-      "chart.1": "accent.8",
-      "chart.2": "info.8",
-      "chart.3": "success.8",
-      "chart.4": "warning.8",
-      "chart.5": "extra-1.8",
-      "chart.6": "extra-2.8",
-      "agent.stop-1": "agent-1.9",
-      "agent.stop-2": "agent-2.9",
-      "agent.stop-3": "agent-3.9",
-      "agent.glow": "agent-1.9/0.45",
-      "diff.add-bg": "success.2",
-      "diff.remove-bg": "danger.3",
-      "diff.add-text": "success.11",
-      "diff.remove-text": "danger.11",
-      "syntax.foreground": "=text.primary",
-      "syntax.keyword": "extra-5.11",
-      "syntax.string": "success.11",
-      "syntax.property": "info.11",
-      "syntax.comment": "=text.secondary",
-      "syntax.number": "extra-1.11",
-      "syntax.constant": "extra-1.11",
-      "syntax.function": "extra-4.11",
-      "syntax.type": "extra-3.11",
-      "syntax.parameter": "=text.primary",
-      "syntax.variable": "=text.primary",
-      "syntax.operator": "extra-3.11",
-      "syntax.punctuation": "=text.secondary",
-      "syntax.tag": "danger.11",
-      "syntax.attr": "extra-1.11",
-      "syntax.regexp": "warning.11",
-      "syntax.link": "info.11",
-      "syntax.heading": "extra-4.11",
-      "syntax.inserted": "=diff.add-text",
-      "syntax.deleted": "=diff.remove-text",
-      "ansi.black": "neutral.11",
-      "ansi.red": "danger.11",
-      "ansi.green": "success.11",
-      "ansi.yellow": "warning.11",
-      "ansi.blue": "extra-4.11",
-      "ansi.magenta": "extra-5.11",
-      "ansi.cyan": "extra-3.11",
-      "ansi.white": "neutral.8",
-      "ansi.bright-black": "neutral.9",
-      "ansi.bright-red": "danger.9",
-      "ansi.bright-green": "success.9",
-      "ansi.bright-yellow": "warning.9",
-      "ansi.bright-blue": "extra-4.9",
-      "ansi.bright-magenta": "extra-5.9",
-      "ansi.bright-cyan": "extra-3.9",
-      "ansi.bright-white": "neutral.7",
-      "canvas.dot": "neutral.11/0.13",
-      "canvas.selection": "accent.9",
-      "canvas.handle": "neutral-light.1",
-      "canvas.selection-on": "accent.on",
-      "canvas.guide": "canvas-guide.9",
-      "canvas.guide-on": "canvas-guide.on",
-      "canvas.guide-user": "info.9",
-      "canvas.hover": "accent.9/0.6",
-      "canvas.marquee": "accent.9/0.14",
-      "canvas.label": "neutral.9",
-      "canvas.checker-a": "neutral.1",
-      "canvas.checker-b": "neutral.3",
-      "canvas.artboard": "neutral-light.1",
-      "category.component": "info.11",
-      "category.component-soft": "info.3",
-      "identity.coral": "danger.9",
-      "identity.iris": "info.9",
-      "identity.mint": "success.9",
-      "identity.amber": "warning.9",
-      "identity.slate": "neutral.9",
-      "identity.on-coral": "danger.on",
-      "identity.on-iris": "info.on",
-      "identity.on-mint": "success.on",
-      "identity.on-amber": "warning.on",
-      "identity.on-slate": "neutral.on",
-      "identity.on": "=identity.on-slate",
-      "accent.hover": "=accent.solid-hover",
-      "ink.hover": "=ink.solid-hover",
-      "accent.fill": "=accent.solid",
-      "accent.fill-hover": "=accent.solid-hover",
-      "accent.glow": "=agent.glow",
-      "text.link": "=accent.text",
-      "text.disabled": "=disabled.text",
-      "fill.hover": "=neutral.hover",
-      "fill.pressed": "=neutral.pressed",
-      "fill.selected": "=neutral.selected",
-      "diff.add": "=diff.add-bg",
-      "diff.remove": "=diff.remove-bg"
-    },
-    "dark": {
-      "bg.app": "neutral.2",
-      "bg.canvas": "neutral.1",
-      "bg.inset": "black/0.3",
-      "bg.scrim": "black/0.5",
-      "surface.base": "neutral.3",
-      "surface.raised": "neutral.4",
-      "surface.raised-translucent": "neutral.4",
-      "surface.translucent": "neutral.3",
-      "material.ultrathin": "neutral.4",
-      "material.thin": "neutral.4",
-      "material.regular": "neutral.4",
-      "material.thick": "neutral.4",
-      "material.rim": "white/0",
-      "material.edge": "black/0",
-      "material.specular": "white/0",
-      "material.sheen": "white/0",
-      "text.primary": "neutral.11",
-      "text.secondary": "neutral.10",
-      "text.tertiary": "neutral.9",
-      "text.placeholder": "neutral.8",
-      "text.inverse": "neutral.2",
-      "border.subtle": "white/0.05",
-      "border.default": "white/0.07",
-      "divider.line": "white/0.07",
-      "border.strong": "white/0.12",
-      "border.control": "neutral.6",
-      "control.off": "neutral.6",
-      "control.thumb": "neutral-light.1",
-      "control.raised": "neutral.4",
-      "control.raised-hover": "neutral.5",
-      "control.edge": "white/0.06",
-      "ink.solid": "neutral.5",
-      "ink.solid-hover": "neutral.6",
-      "ink.on": "neutral-light.1",
-      "ink.on-muted": "neutral-light.1/0.75",
-      "ink.kbd": "white/0.09",
+      "text.primary": "=text",
+      "text.placeholder": "=text-tertiary",
+      "text.link": "=text",
+      "border.default": "=border",
+      "border.control": "=border-strong",
+      "divider.line": "=border",
+      "control.off": "=text-disabled",
+      "control.thumb": "gray-50",
+      "control.raised": "=surface-raised",
+      "control.raised-hover": "=surface-raised",
+      "control.edge": "=border",
+      "ink.solid": "=surface-inverse",
+      "ink.solid-hover": "=surface-inverse",
+      "ink.on": "=text-inverse",
+      "ink.on-muted": "gray-50/0.75",
+      "ink.kbd": "white/0.12",
+      "ink.hover": "=surface-inverse",
       "swatch.edge": "black/0.1",
       "media.on": "white/1",
       "media.on-muted": "white/0.82",
@@ -3000,214 +4042,769 @@ export default {
       "media.shade": "black/1",
       "shadow.ambient": "black/1",
       "shadow.contact": "black/1",
-      "accent.tint": "accent.2",
-      "accent.soft": "accent.3",
-      "accent.soft-hover": "accent.4",
-      "accent.soft-pressed": "accent.5",
-      "accent.border": "accent.6",
-      "accent.border-strong": "accent.7",
-      "accent.graphic": "accent.8",
-      "accent.solid": "accent.9",
-      "accent.solid-hover": "accent.10",
-      "accent.text": "accent.11",
-      "accent.on": "accent.on",
-      "neutral.tint": "neutral.2",
-      "neutral.soft": "neutral.3",
-      "neutral.soft-hover": "neutral.4",
-      "neutral.soft-pressed": "neutral.5",
-      "neutral.border": "neutral.6",
-      "neutral.border-strong": "neutral.7",
-      "neutral.graphic": "neutral.8",
-      "neutral.solid": "neutral.9",
-      "neutral.solid-hover": "neutral.10",
-      "neutral.text": "neutral.11",
-      "neutral.on": "neutral.on",
-      "success.tint": "success.2",
-      "success.soft": "success.3",
-      "success.soft-hover": "success.4",
-      "success.soft-pressed": "success.5",
-      "success.border": "success.6",
-      "success.border-strong": "success.7",
-      "success.graphic": "success.8",
-      "success.solid": "success.9",
-      "success.solid-hover": "success.10",
-      "success.text": "success.11",
-      "success.on": "success.on",
-      "warning.tint": "warning.2",
-      "warning.soft": "warning.3",
-      "warning.soft-hover": "warning.4",
-      "warning.soft-pressed": "warning.5",
-      "warning.border": "warning.6",
-      "warning.border-strong": "warning.7",
-      "warning.graphic": "warning.8",
-      "warning.solid": "warning.9",
-      "warning.solid-hover": "warning.10",
-      "warning.text": "warning.11",
-      "warning.on": "warning.on",
-      "danger.tint": "danger.2",
-      "danger.soft": "danger.3",
-      "danger.soft-hover": "danger.4",
-      "danger.soft-pressed": "danger.5",
-      "danger.border": "danger.6",
-      "danger.border-strong": "danger.7",
-      "danger.graphic": "danger.8",
-      "danger.solid": "danger.9",
-      "danger.solid-hover": "danger.10",
-      "danger.text": "danger.11",
-      "danger.on": "danger.on",
-      "info.tint": "info.2",
-      "info.soft": "info.3",
-      "info.soft-hover": "info.4",
-      "info.soft-pressed": "info.5",
-      "info.border": "info.6",
-      "info.border-strong": "info.7",
-      "info.graphic": "info.8",
-      "info.solid": "info.9",
-      "info.solid-hover": "info.10",
-      "info.text": "info.11",
-      "info.on": "info.on",
-      "agent.tint": "agent-1.2",
-      "agent.soft": "agent-1.3",
-      "agent.soft-hover": "agent-1.4",
-      "agent.soft-pressed": "agent-1.5",
-      "agent.border": "agent-1.6",
-      "agent.border-strong": "agent-1.7",
-      "agent.graphic": "agent-1.8",
-      "agent.solid": "agent-1.9",
-      "agent.solid-hover": "agent-1.10",
-      "agent.text": "agent-1.11",
-      "agent.on": "agent-1.on",
-      "neutral.hover": "white/0.05",
-      "neutral.pressed": "white/0.08",
-      "neutral.selected": "white/0.12",
-      "neutral.selected-hover": "white/0.16",
-      "neutral.track": "white/0.08",
-      "neutral.well": "white/0.04",
-      "focus.ring": "accent.9",
-      "focus.offset": "=surface.base",
-      "selection.edge": "neutral.7",
-      "selection.fill": "=ink.solid",
-      "selection.fill-hover": "=ink.solid-hover",
-      "selection.on": "=ink.on",
-      "selection.on-secondary": "neutral-dark.11",
-      "selection.on-tertiary": "neutral-dark.10",
-      "disabled.fill": "neutral.4",
-      "disabled.text": "neutral.6",
-      "disabled.border": "neutral.5",
-      "required.mark": "=text.tertiary",
-      "chart.1": "accent.8",
-      "chart.2": "info.8",
-      "chart.3": "success.8",
-      "chart.4": "warning.8",
-      "chart.5": "extra-1.8",
-      "chart.6": "extra-2.8",
-      "agent.stop-1": "agent-1.9",
-      "agent.stop-2": "agent-2.9",
-      "agent.stop-3": "agent-3.9",
-      "agent.glow": "agent-1.9/0.35",
-      "diff.add-bg": "success.3",
-      "diff.remove-bg": "danger.3",
-      "diff.add-text": "success.11",
-      "diff.remove-text": "danger.11",
-      "syntax.foreground": "=text.primary",
-      "syntax.keyword": "extra-5.11",
-      "syntax.string": "success.11",
-      "syntax.property": "info.11",
-      "syntax.comment": "=text.secondary",
-      "syntax.number": "extra-1.11",
-      "syntax.constant": "extra-1.11",
-      "syntax.function": "extra-4.11",
-      "syntax.type": "extra-3.11",
-      "syntax.parameter": "=text.primary",
-      "syntax.variable": "=text.primary",
-      "syntax.operator": "extra-3.11",
-      "syntax.punctuation": "=text.secondary",
-      "syntax.tag": "danger.11",
-      "syntax.attr": "extra-1.11",
-      "syntax.regexp": "warning.11",
-      "syntax.link": "info.11",
-      "syntax.heading": "extra-4.11",
-      "syntax.inserted": "=diff.add-text",
-      "syntax.deleted": "=diff.remove-text",
-      "ansi.black": "neutral.5",
-      "ansi.red": "danger.9",
-      "ansi.green": "success.9",
-      "ansi.yellow": "warning.9",
-      "ansi.blue": "extra-4.9",
-      "ansi.magenta": "extra-5.9",
-      "ansi.cyan": "extra-3.9",
-      "ansi.white": "neutral.10",
-      "ansi.bright-black": "neutral.8",
-      "ansi.bright-red": "danger.11",
-      "ansi.bright-green": "success.11",
-      "ansi.bright-yellow": "warning.11",
-      "ansi.bright-blue": "extra-4.11",
-      "ansi.bright-magenta": "extra-5.11",
-      "ansi.bright-cyan": "extra-3.11",
-      "ansi.bright-white": "neutral.11",
-      "canvas.dot": "white/0.08",
-      "canvas.selection": "accent.9",
-      "canvas.handle": "neutral-dark.1",
-      "canvas.selection-on": "accent.on",
-      "canvas.guide": "canvas-guide.9",
-      "canvas.guide-on": "canvas-guide.on",
-      "canvas.guide-user": "info.9",
-      "canvas.hover": "accent.9/0.6",
-      "canvas.marquee": "accent.9/0.14",
-      "canvas.label": "neutral.9",
-      "canvas.checker-a": "neutral.4",
-      "canvas.checker-b": "neutral.5",
-      "canvas.artboard": "neutral-light.1",
-      "category.component": "info.11",
-      "category.component-soft": "info.3",
-      "identity.coral": "danger.9",
-      "identity.iris": "info.9",
-      "identity.mint": "success.9",
-      "identity.amber": "warning.9",
-      "identity.slate": "neutral.9",
-      "identity.on-coral": "danger.on",
-      "identity.on-iris": "info.on",
-      "identity.on-mint": "success.on",
-      "identity.on-amber": "warning.on",
-      "identity.on-slate": "neutral.on",
-      "identity.on": "=identity.on-slate",
-      "accent.hover": "=accent.solid-hover",
-      "ink.hover": "=ink.solid-hover",
-      "accent.fill": "=accent.solid",
-      "accent.fill-hover": "=accent.solid-hover",
-      "accent.glow": "=agent.glow",
-      "text.link": "=accent.text",
-      "text.disabled": "=disabled.text",
-      "fill.hover": "=neutral.hover",
-      "fill.pressed": "=neutral.pressed",
-      "fill.selected": "=neutral.selected",
-      "diff.add": "=diff.add-bg",
-      "diff.remove": "=diff.remove-bg"
+      "accent.tint": "=surface-muted",
+      "accent.soft": "=surface-muted",
+      "accent.soft-hover": "=surface-muted",
+      "accent.soft-pressed": "=surface-muted",
+      "accent.border": "=border",
+      "accent.border-strong": "=border-strong",
+      "accent.graphic": "=text",
+      "accent.solid": "=surface-inverse",
+      "accent.solid-hover": "=surface-inverse",
+      "accent.text": "=text",
+      "accent.on": "=text-inverse",
+      "accent.hover": "=surface-inverse",
+      "accent.fill": "=surface-inverse",
+      "accent.fill-hover": "=surface-inverse",
+      "accent.glow": "white/0",
+      "neutral.tint": "=surface-muted",
+      "neutral.soft": "=surface-muted",
+      "neutral.soft-hover": "=surface-muted",
+      "neutral.soft-pressed": "=surface-muted",
+      "neutral.border": "=border",
+      "neutral.border-strong": "=border-strong",
+      "neutral.graphic": "=text-tertiary",
+      "neutral.solid": "=text-secondary",
+      "neutral.solid-hover": "=text-secondary",
+      "neutral.text": "=text",
+      "neutral.on": "=text-inverse",
+      "neutral.hover": "=fill-hover",
+      "neutral.pressed": "=fill-pressed",
+      "neutral.selected": "=fill-selected",
+      "neutral.selected-hover": "=fill-selected",
+      "neutral.track": "=fill-pressed",
+      "neutral.well": "=bg-sunken",
+      "success.tint": "=success-wash",
+      "success.soft": "=success-wash",
+      "success.soft-hover": "=success-wash",
+      "success.soft-pressed": "=success-wash",
+      "success.border": "=success-edge",
+      "success.border-strong": "=success-edge",
+      "success.graphic": "=success",
+      "success.solid-hover": "=success-solid",
+      "warning.tint": "=warning-wash",
+      "warning.soft": "=warning-wash",
+      "warning.soft-hover": "=warning-wash",
+      "warning.soft-pressed": "=warning-wash",
+      "warning.border": "=warning-edge",
+      "warning.border-strong": "=warning-edge",
+      "warning.graphic": "=warning",
+      "warning.solid-hover": "=warning-solid",
+      "danger.tint": "=danger-wash",
+      "danger.soft": "=danger-wash",
+      "danger.soft-hover": "=danger-wash",
+      "danger.soft-pressed": "=danger-wash",
+      "danger.border": "=danger-edge",
+      "danger.border-strong": "=danger-edge",
+      "danger.graphic": "=danger",
+      "danger.solid-hover": "=danger-solid",
+      "info.tint": "=info-wash",
+      "info.soft": "=info-wash",
+      "info.soft-hover": "=info-wash",
+      "info.soft-pressed": "=info-wash",
+      "info.border": "=info-edge",
+      "info.border-strong": "=info-edge",
+      "info.graphic": "=info",
+      "info.solid-hover": "=info-solid",
+      "agent.tint": "=surface-muted",
+      "agent.soft": "=surface-muted",
+      "agent.soft-hover": "=surface-muted",
+      "agent.soft-pressed": "=surface-muted",
+      "agent.border": "=border",
+      "agent.border-strong": "=border-strong",
+      "agent.graphic": "=text-tertiary",
+      "agent.solid": "=surface-inverse",
+      "agent.solid-hover": "=surface-inverse",
+      "agent.text": "=text-secondary",
+      "agent.on": "=text-inverse",
+      "agent.stop-1": "=category-purple",
+      "agent.stop-2": "=category-cobalt",
+      "agent.stop-3": "=category-teal",
+      "agent.glow": "white/0",
+      "focus.offset": "=surface",
+      "selection.edge": "=border-strong",
+      "selection.fill": "=surface-inverse",
+      "selection.fill-hover": "=surface-inverse",
+      "selection.on": "=text-inverse",
+      "selection.on-secondary": "gray-300",
+      "selection.on-tertiary": "gray-400",
+      "disabled.fill": "=surface-muted",
+      "disabled.text": "=text-disabled",
+      "disabled.border": "=border-subtle",
+      "required.mark": "=text-tertiary",
+      "chart.1": "=category-blue",
+      "chart.2": "=category-teal",
+      "chart.3": "=category-green",
+      "chart.4": "=category-yellow",
+      "chart.5": "=category-orange",
+      "chart.6": "=category-purple",
+      "diff.add-bg": "=success-wash",
+      "diff.remove-bg": "=danger-wash",
+      "diff.add-text": "=success-text",
+      "diff.remove-text": "=danger-text",
+      "diff.add": "=success-wash",
+      "diff.remove": "=danger-wash",
+      "syntax.foreground": "=text",
+      "syntax.constant": "=syntax-number",
+      "syntax.parameter": "=text",
+      "syntax.variable": "=text",
+      "syntax.operator": "=syntax-type",
+      "syntax.punctuation": "=text-secondary",
+      "syntax.tag": "=danger-text",
+      "syntax.attr": "=syntax-number",
+      "syntax.regexp": "=warning-text",
+      "syntax.link": "=syntax-property",
+      "syntax.heading": "=syntax-function",
+      "syntax.inserted": "=success-text",
+      "syntax.deleted": "=danger-text",
+      "ansi.black": "=text",
+      "ansi.red": "=danger-text",
+      "ansi.green": "=success-text",
+      "ansi.yellow": "=warning-text",
+      "ansi.blue": "=syntax-function",
+      "ansi.magenta": "=syntax-keyword",
+      "ansi.cyan": "=syntax-type",
+      "ansi.white": "=text-tertiary",
+      "ansi.bright-black": "=text-tertiary",
+      "ansi.bright-red": "=danger-text",
+      "ansi.bright-green": "=success-text",
+      "ansi.bright-yellow": "=warning-text",
+      "ansi.bright-blue": "=syntax-function",
+      "ansi.bright-magenta": "=syntax-keyword",
+      "ansi.bright-cyan": "=syntax-type",
+      "ansi.bright-white": "=text",
+      "canvas.dot": "=border-strong",
+      "canvas.selection": "=info",
+      "canvas.handle": "gray-50",
+      "canvas.selection-on": "=info-on",
+      "canvas.guide": "=category-pink",
+      "canvas.guide-on": "gray-50",
+      "canvas.guide-user": "=info",
+      "canvas.hover": "blue-400/0.6",
+      "canvas.marquee": "blue-400/0.14",
+      "canvas.label": "=text-tertiary",
+      "canvas.checker-a": "=surface",
+      "canvas.checker-b": "=surface-muted",
+      "canvas.artboard": "gray-50",
+      "category.component": "=info-text",
+      "category.component-soft": "=info-wash",
+      "identity.coral": "=category-coral",
+      "identity.iris": "=category-blue",
+      "identity.mint": "=category-green",
+      "identity.amber": "=category-yellow",
+      "identity.slate": "=text-tertiary",
+      "identity.on-coral": "=category-coral-ink",
+      "identity.on-iris": "=category-blue-ink",
+      "identity.on-mint": "=category-green-ink",
+      "identity.on-amber": "=category-yellow-ink",
+      "identity.on-slate": "=text-inverse",
+      "identity.on": "=text-inverse"
+    },
+    "dark": {
+      "bg": "gray-900",
+      "bg-sunken": "gray-950",
+      "surface": "gray-800",
+      "surface-raised": "gray-750",
+      "surface-muted": "gray-700",
+      "surface-inverse": "gray-100",
+      "scrim": "black/0.5",
+      "text": "gray-100",
+      "text-secondary": "gray-300",
+      "text-tertiary": "gray-400",
+      "text-disabled": "gray-500",
+      "text-inverse": "gray-900",
+      "border-subtle": "white/0.05",
+      "border": "white/0.08",
+      "border-strong": "white/0.12",
+      "fill-hover": "white/0.05",
+      "fill-pressed": "white/0.08",
+      "fill-selected": "white/0.12",
+      "focus-ring": "gray-100",
+      "success": "green-300",
+      "success-text": "green-200",
+      "success-wash": "green-800",
+      "success-edge": "green-600",
+      "success-solid": "green-300",
+      "success-on": "green-700",
+      "warning": "yellow-300",
+      "warning-text": "yellow-200",
+      "warning-wash": "yellow-800",
+      "warning-edge": "yellow-600",
+      "warning-solid": "yellow-300",
+      "warning-on": "yellow-700",
+      "danger": "coral-300",
+      "danger-text": "coral-200",
+      "danger-wash": "coral-800",
+      "danger-edge": "coral-600",
+      "danger-solid": "coral-400",
+      "danger-on": "gray-50",
+      "info": "blue-300",
+      "info-text": "blue-200",
+      "info-wash": "blue-800",
+      "info-edge": "blue-600",
+      "info-solid": "blue-300",
+      "info-on": "blue-700",
+      "category-green": "green-300",
+      "category-green-face": "green-100",
+      "category-green-ink": "green-700",
+      "category-yellow": "yellow-300",
+      "category-yellow-face": "yellow-100",
+      "category-yellow-ink": "yellow-700",
+      "category-coral": "coral-300",
+      "category-coral-face": "coral-100",
+      "category-coral-ink": "coral-700",
+      "category-blue": "blue-300",
+      "category-blue-face": "blue-100",
+      "category-blue-ink": "blue-700",
+      "category-purple": "purple-300",
+      "category-purple-face": "purple-100",
+      "category-purple-ink": "purple-700",
+      "category-cobalt": "cobalt-300",
+      "category-cobalt-face": "cobalt-100",
+      "category-cobalt-ink": "cobalt-700",
+      "category-teal": "teal-300",
+      "category-teal-face": "teal-100",
+      "category-teal-ink": "teal-700",
+      "category-orange": "orange-300",
+      "category-orange-face": "orange-100",
+      "category-orange-ink": "orange-700",
+      "category-pink": "pink-300",
+      "category-pink-face": "pink-100",
+      "category-pink-ink": "pink-700",
+      "syntax-keyword": "pink-300",
+      "syntax-string": "green-200",
+      "syntax-property": "blue-200",
+      "syntax-number": "orange-300",
+      "syntax-function": "cobalt-300",
+      "syntax-type": "teal-300",
+      "syntax-comment": "gray-400",
+      "bg.app": "=bg",
+      "bg.canvas": "=bg-sunken",
+      "bg.inset": "=bg-sunken",
+      "bg.scrim": "=scrim",
+      "surface.base": "=surface",
+      "surface.raised-translucent": "=surface-raised",
+      "surface.translucent": "=surface",
+      "material.ultrathin": "=surface-raised",
+      "material.thin": "=surface-raised",
+      "material.regular": "=surface-raised",
+      "material.thick": "=surface-raised",
+      "material.rim": "white/0",
+      "material.edge": "white/0",
+      "material.specular": "white/0",
+      "material.sheen": "white/0",
+      "text.primary": "=text",
+      "text.placeholder": "=text-tertiary",
+      "text.link": "=text",
+      "border.default": "=border",
+      "border.control": "=border-strong",
+      "divider.line": "=border",
+      "control.off": "=text-disabled",
+      "control.thumb": "gray-50",
+      "control.raised": "=surface-raised",
+      "control.raised-hover": "=surface-raised",
+      "control.edge": "=border",
+      "ink.solid": "=surface-inverse",
+      "ink.solid-hover": "=surface-inverse",
+      "ink.on": "=text-inverse",
+      "ink.on-muted": "gray-900/0.75",
+      "ink.kbd": "gray-900/0.08",
+      "ink.hover": "=surface-inverse",
+      "swatch.edge": "black/0.1",
+      "media.on": "white/1",
+      "media.on-muted": "white/0.82",
+      "media.scrim": "black/0.55",
+      "media.chip": "white/0.2",
+      "media.scrim-strong": "black/0.78",
+      "media.shade": "black/1",
+      "shadow.ambient": "black/1",
+      "shadow.contact": "black/1",
+      "accent.tint": "=surface-muted",
+      "accent.soft": "=surface-muted",
+      "accent.soft-hover": "=surface-muted",
+      "accent.soft-pressed": "=surface-muted",
+      "accent.border": "=border",
+      "accent.border-strong": "=border-strong",
+      "accent.graphic": "=text",
+      "accent.solid": "=surface-inverse",
+      "accent.solid-hover": "=surface-inverse",
+      "accent.text": "=text",
+      "accent.on": "=text-inverse",
+      "accent.hover": "=surface-inverse",
+      "accent.fill": "=surface-inverse",
+      "accent.fill-hover": "=surface-inverse",
+      "accent.glow": "white/0",
+      "neutral.tint": "=surface-muted",
+      "neutral.soft": "=surface-muted",
+      "neutral.soft-hover": "=surface-muted",
+      "neutral.soft-pressed": "=surface-muted",
+      "neutral.border": "=border",
+      "neutral.border-strong": "=border-strong",
+      "neutral.graphic": "=text-tertiary",
+      "neutral.solid": "=text-secondary",
+      "neutral.solid-hover": "=text-secondary",
+      "neutral.text": "=text",
+      "neutral.on": "=text-inverse",
+      "neutral.hover": "=fill-hover",
+      "neutral.pressed": "=fill-pressed",
+      "neutral.selected": "=fill-selected",
+      "neutral.selected-hover": "=fill-selected",
+      "neutral.track": "=fill-pressed",
+      "neutral.well": "=bg-sunken",
+      "success.tint": "=success-wash",
+      "success.soft": "=success-wash",
+      "success.soft-hover": "=success-wash",
+      "success.soft-pressed": "=success-wash",
+      "success.border": "=success-edge",
+      "success.border-strong": "=success-edge",
+      "success.graphic": "=success",
+      "success.solid-hover": "=success-solid",
+      "warning.tint": "=warning-wash",
+      "warning.soft": "=warning-wash",
+      "warning.soft-hover": "=warning-wash",
+      "warning.soft-pressed": "=warning-wash",
+      "warning.border": "=warning-edge",
+      "warning.border-strong": "=warning-edge",
+      "warning.graphic": "=warning",
+      "warning.solid-hover": "=warning-solid",
+      "danger.tint": "=danger-wash",
+      "danger.soft": "=danger-wash",
+      "danger.soft-hover": "=danger-wash",
+      "danger.soft-pressed": "=danger-wash",
+      "danger.border": "=danger-edge",
+      "danger.border-strong": "=danger-edge",
+      "danger.graphic": "=danger",
+      "danger.solid-hover": "=danger-solid",
+      "info.tint": "=info-wash",
+      "info.soft": "=info-wash",
+      "info.soft-hover": "=info-wash",
+      "info.soft-pressed": "=info-wash",
+      "info.border": "=info-edge",
+      "info.border-strong": "=info-edge",
+      "info.graphic": "=info",
+      "info.solid-hover": "=info-solid",
+      "agent.tint": "=surface-muted",
+      "agent.soft": "=surface-muted",
+      "agent.soft-hover": "=surface-muted",
+      "agent.soft-pressed": "=surface-muted",
+      "agent.border": "=border",
+      "agent.border-strong": "=border-strong",
+      "agent.graphic": "=text-tertiary",
+      "agent.solid": "=surface-inverse",
+      "agent.solid-hover": "=surface-inverse",
+      "agent.text": "=text-secondary",
+      "agent.on": "=text-inverse",
+      "agent.stop-1": "=category-purple",
+      "agent.stop-2": "=category-cobalt",
+      "agent.stop-3": "=category-teal",
+      "agent.glow": "white/0",
+      "focus.offset": "=surface",
+      "selection.edge": "=border-strong",
+      "selection.fill": "=surface-inverse",
+      "selection.fill-hover": "=surface-inverse",
+      "selection.on": "=text-inverse",
+      "selection.on-secondary": "gray-600",
+      "selection.on-tertiary": "gray-500",
+      "disabled.fill": "=surface-muted",
+      "disabled.text": "=text-disabled",
+      "disabled.border": "=border-subtle",
+      "required.mark": "=text-tertiary",
+      "chart.1": "=category-blue",
+      "chart.2": "=category-teal",
+      "chart.3": "=category-green",
+      "chart.4": "=category-yellow",
+      "chart.5": "=category-orange",
+      "chart.6": "=category-purple",
+      "diff.add-bg": "=success-wash",
+      "diff.remove-bg": "=danger-wash",
+      "diff.add-text": "=success-text",
+      "diff.remove-text": "=danger-text",
+      "diff.add": "=success-wash",
+      "diff.remove": "=danger-wash",
+      "syntax.foreground": "=text",
+      "syntax.constant": "=syntax-number",
+      "syntax.parameter": "=text",
+      "syntax.variable": "=text",
+      "syntax.operator": "=syntax-type",
+      "syntax.punctuation": "=text-secondary",
+      "syntax.tag": "=danger-text",
+      "syntax.attr": "=syntax-number",
+      "syntax.regexp": "=warning-text",
+      "syntax.link": "=syntax-property",
+      "syntax.heading": "=syntax-function",
+      "syntax.inserted": "=success-text",
+      "syntax.deleted": "=danger-text",
+      "ansi.black": "=text",
+      "ansi.red": "=danger-text",
+      "ansi.green": "=success-text",
+      "ansi.yellow": "=warning-text",
+      "ansi.blue": "=syntax-function",
+      "ansi.magenta": "=syntax-keyword",
+      "ansi.cyan": "=syntax-type",
+      "ansi.white": "=text-tertiary",
+      "ansi.bright-black": "=text-tertiary",
+      "ansi.bright-red": "=danger-text",
+      "ansi.bright-green": "=success-text",
+      "ansi.bright-yellow": "=warning-text",
+      "ansi.bright-blue": "=syntax-function",
+      "ansi.bright-magenta": "=syntax-keyword",
+      "ansi.bright-cyan": "=syntax-type",
+      "ansi.bright-white": "=text",
+      "canvas.dot": "=border-strong",
+      "canvas.selection": "=info",
+      "canvas.handle": "gray-50",
+      "canvas.selection-on": "=info-on",
+      "canvas.guide": "=category-pink",
+      "canvas.guide-on": "gray-50",
+      "canvas.guide-user": "=info",
+      "canvas.hover": "blue-400/0.6",
+      "canvas.marquee": "blue-400/0.14",
+      "canvas.label": "=text-tertiary",
+      "canvas.checker-a": "=surface",
+      "canvas.checker-b": "=surface-muted",
+      "canvas.artboard": "gray-50",
+      "category.component": "=info-text",
+      "category.component-soft": "=info-wash",
+      "identity.coral": "=category-coral",
+      "identity.iris": "=category-blue",
+      "identity.mint": "=category-green",
+      "identity.amber": "=category-yellow",
+      "identity.slate": "=text-tertiary",
+      "identity.on-coral": "=category-coral-ink",
+      "identity.on-iris": "=category-blue-ink",
+      "identity.on-mint": "=category-green-ink",
+      "identity.on-amber": "=category-yellow-ink",
+      "identity.on-slate": "=text-inverse",
+      "identity.on": "=text-inverse"
     }
   },
   "resolved": {
     "light": {
+      "bg": {
+        "hex": "#f7f7f7",
+        "alpha": 1
+      },
+      "bg-sunken": {
+        "hex": "#ededed",
+        "alpha": 1
+      },
+      "surface": {
+        "hex": "#fdfdfd",
+        "alpha": 1
+      },
+      "surface-raised": {
+        "hex": "#fdfdfd",
+        "alpha": 1
+      },
+      "surface-muted": {
+        "hex": "#ededed",
+        "alpha": 1
+      },
+      "surface-inverse": {
+        "hex": "#070707",
+        "alpha": 1
+      },
+      "scrim": {
+        "hex": "#070707",
+        "alpha": 0.24
+      },
+      "text": {
+        "hex": "#070707",
+        "alpha": 1
+      },
+      "text-secondary": {
+        "hex": "#585858",
+        "alpha": 1
+      },
+      "text-tertiary": {
+        "hex": "#696969",
+        "alpha": 1
+      },
+      "text-disabled": {
+        "hex": "#8c8c8c",
+        "alpha": 1
+      },
+      "text-inverse": {
+        "hex": "#fdfdfd",
+        "alpha": 1
+      },
+      "border-subtle": {
+        "hex": "#070707",
+        "alpha": 0.05
+      },
+      "border": {
+        "hex": "#070707",
+        "alpha": 0.08
+      },
+      "border-strong": {
+        "hex": "#070707",
+        "alpha": 0.12
+      },
+      "fill-hover": {
+        "hex": "#070707",
+        "alpha": 0.05
+      },
+      "fill-pressed": {
+        "hex": "#070707",
+        "alpha": 0.08
+      },
+      "fill-selected": {
+        "hex": "#070707",
+        "alpha": 0.12
+      },
+      "focus-ring": {
+        "hex": "#070707",
+        "alpha": 1
+      },
+      "success": {
+        "hex": "#00a149",
+        "alpha": 1
+      },
+      "success-text": {
+        "hex": "#027835",
+        "alpha": 1
+      },
+      "success-wash": {
+        "hex": "#dcf7e1",
+        "alpha": 1
+      },
+      "success-edge": {
+        "hex": "#7bee98",
+        "alpha": 1
+      },
+      "success-solid": {
+        "hex": "#25d367",
+        "alpha": 1
+      },
+      "success-on": {
+        "hex": "#054a20",
+        "alpha": 1
+      },
+      "warning": {
+        "hex": "#ad8604",
+        "alpha": 1
+      },
+      "warning-text": {
+        "hex": "#826404",
+        "alpha": 1
+      },
+      "warning-wash": {
+        "hex": "#fbedcd",
+        "alpha": 1
+      },
+      "warning-edge": {
+        "hex": "#fdca3a",
+        "alpha": 1
+      },
+      "warning-solid": {
+        "hex": "#d9aa17",
+        "alpha": 1
+      },
+      "warning-on": {
+        "hex": "#4d3a02",
+        "alpha": 1
+      },
+      "danger": {
+        "hex": "#d73817",
+        "alpha": 1
+      },
+      "danger-text": {
+        "hex": "#c52f0f",
+        "alpha": 1
+      },
+      "danger-wash": {
+        "hex": "#ffe9e4",
+        "alpha": 1
+      },
+      "danger-edge": {
+        "hex": "#ffa28d",
+        "alpha": 1
+      },
+      "danger-solid": {
+        "hex": "#d73817",
+        "alpha": 1
+      },
+      "danger-on": {
+        "hex": "#fdfdfd",
+        "alpha": 1
+      },
+      "info": {
+        "hex": "#0094ce",
+        "alpha": 1
+      },
+      "info-text": {
+        "hex": "#016f9b",
+        "alpha": 1
+      },
+      "info-wash": {
+        "hex": "#dff2fd",
+        "alpha": 1
+      },
+      "info-edge": {
+        "hex": "#9edafe",
+        "alpha": 1
+      },
+      "info-solid": {
+        "hex": "#1cb8fc",
+        "alpha": 1
+      },
+      "info-on": {
+        "hex": "#04435e",
+        "alpha": 1
+      },
+      "category-green": {
+        "hex": "#25d367",
+        "alpha": 1
+      },
+      "category-green-face": {
+        "hex": "#7bee98",
+        "alpha": 1
+      },
+      "category-green-ink": {
+        "hex": "#054a20",
+        "alpha": 1
+      },
+      "category-yellow": {
+        "hex": "#d9aa17",
+        "alpha": 1
+      },
+      "category-yellow-face": {
+        "hex": "#fdca3a",
+        "alpha": 1
+      },
+      "category-yellow-ink": {
+        "hex": "#4d3a02",
+        "alpha": 1
+      },
+      "category-coral": {
+        "hex": "#ec4e2f",
+        "alpha": 1
+      },
+      "category-coral-face": {
+        "hex": "#ffa28d",
+        "alpha": 1
+      },
+      "category-coral-ink": {
+        "hex": "#721503",
+        "alpha": 1
+      },
+      "category-blue": {
+        "hex": "#1cb8fc",
+        "alpha": 1
+      },
+      "category-blue-face": {
+        "hex": "#9edafe",
+        "alpha": 1
+      },
+      "category-blue-ink": {
+        "hex": "#04435e",
+        "alpha": 1
+      },
+      "category-purple": {
+        "hex": "#8a70fc",
+        "alpha": 1
+      },
+      "category-purple-face": {
+        "hex": "#b4abfd",
+        "alpha": 1
+      },
+      "category-purple-ink": {
+        "hex": "#3d2b7c",
+        "alpha": 1
+      },
+      "category-cobalt": {
+        "hex": "#4187fc",
+        "alpha": 1
+      },
+      "category-cobalt-face": {
+        "hex": "#8eb8fd",
+        "alpha": 1
+      },
+      "category-cobalt-ink": {
+        "hex": "#0b3880",
+        "alpha": 1
+      },
+      "category-teal": {
+        "hex": "#1ac6de",
+        "alpha": 1
+      },
+      "category-teal-face": {
+        "hex": "#59e7fe",
+        "alpha": 1
+      },
+      "category-teal-ink": {
+        "hex": "#05454e",
+        "alpha": 1
+      },
+      "category-orange": {
+        "hex": "#fd8d18",
+        "alpha": 1
+      },
+      "category-orange-face": {
+        "hex": "#fec397",
+        "alpha": 1
+      },
+      "category-orange-ink": {
+        "hex": "#5d3003",
+        "alpha": 1
+      },
+      "category-pink": {
+        "hex": "#e253ae",
+        "alpha": 1
+      },
+      "category-pink-face": {
+        "hex": "#ffa2d7",
+        "alpha": 1
+      },
+      "category-pink-ink": {
+        "hex": "#68154c",
+        "alpha": 1
+      },
+      "syntax-keyword": {
+        "hex": "#b82989",
+        "alpha": 1
+      },
+      "syntax-string": {
+        "hex": "#027835",
+        "alpha": 1
+      },
+      "syntax-property": {
+        "hex": "#016f9b",
+        "alpha": 1
+      },
+      "syntax-number": {
+        "hex": "#9b540c",
+        "alpha": 1
+      },
+      "syntax-function": {
+        "hex": "#105fd9",
+        "alpha": 1
+      },
+      "syntax-type": {
+        "hex": "#0a7381",
+        "alpha": 1
+      },
+      "syntax-comment": {
+        "hex": "#696969",
+        "alpha": 1
+      },
       "bg.app": {
         "hex": "#f7f7f7",
         "alpha": 1
       },
       "bg.canvas": {
-        "hex": "#e8e8e8",
+        "hex": "#ededed",
         "alpha": 1
       },
       "bg.inset": {
-        "hex": "#060606",
-        "alpha": 0.04
+        "hex": "#ededed",
+        "alpha": 1
       },
       "bg.scrim": {
-        "hex": "#060606",
+        "hex": "#070707",
         "alpha": 0.24
       },
       "surface.base": {
-        "hex": "#fdfdfd",
-        "alpha": 1
-      },
-      "surface.raised": {
         "hex": "#fdfdfd",
         "alpha": 1
       },
@@ -3240,7 +4837,7 @@ export default {
         "alpha": 0
       },
       "material.edge": {
-        "hex": "#060606",
+        "hex": "#ffffff",
         "alpha": 0
       },
       "material.specular": {
@@ -3252,47 +4849,31 @@ export default {
         "alpha": 0
       },
       "text.primary": {
-        "hex": "#060606",
-        "alpha": 1
-      },
-      "text.secondary": {
-        "hex": "#383838",
-        "alpha": 1
-      },
-      "text.tertiary": {
-        "hex": "#525252",
+        "hex": "#070707",
         "alpha": 1
       },
       "text.placeholder": {
-        "hex": "#636363",
+        "hex": "#696969",
         "alpha": 1
       },
-      "text.inverse": {
-        "hex": "#fdfdfd",
+      "text.link": {
+        "hex": "#070707",
         "alpha": 1
-      },
-      "border.subtle": {
-        "hex": "#060606",
-        "alpha": 0.05
       },
       "border.default": {
-        "hex": "#060606",
+        "hex": "#070707",
         "alpha": 0.08
-      },
-      "divider.line": {
-        "hex": "#060606",
-        "alpha": 0.08
-      },
-      "border.strong": {
-        "hex": "#060606",
-        "alpha": 0.13
       },
       "border.control": {
-        "hex": "#808080",
-        "alpha": 1
+        "hex": "#070707",
+        "alpha": 0.12
+      },
+      "divider.line": {
+        "hex": "#070707",
+        "alpha": 0.08
       },
       "control.off": {
-        "hex": "#808080",
+        "hex": "#8c8c8c",
         "alpha": 1
       },
       "control.thumb": {
@@ -3304,19 +4885,19 @@ export default {
         "alpha": 1
       },
       "control.raised-hover": {
-        "hex": "#f7f7f7",
+        "hex": "#fdfdfd",
         "alpha": 1
       },
       "control.edge": {
-        "hex": "#060606",
-        "alpha": 0.07
+        "hex": "#070707",
+        "alpha": 0.08
       },
       "ink.solid": {
-        "hex": "#060606",
+        "hex": "#070707",
         "alpha": 1
       },
       "ink.solid-hover": {
-        "hex": "#383838",
+        "hex": "#070707",
         "alpha": 1
       },
       "ink.on": {
@@ -3329,7 +4910,11 @@ export default {
       },
       "ink.kbd": {
         "hex": "#ffffff",
-        "alpha": 0.09
+        "alpha": 0.12
+      },
+      "ink.hover": {
+        "hex": "#070707",
+        "alpha": 1
       },
       "swatch.edge": {
         "hex": "#000000",
@@ -3360,7 +4945,7 @@ export default {
         "alpha": 1
       },
       "shadow.ambient": {
-        "hex": "#060606",
+        "hex": "#000000",
         "alpha": 1
       },
       "shadow.contact": {
@@ -3368,195 +4953,211 @@ export default {
         "alpha": 1
       },
       "accent.tint": {
-        "hex": "#f3f3f3",
+        "hex": "#ededed",
         "alpha": 1
       },
       "accent.soft": {
-        "hex": "#e9e9e9",
+        "hex": "#ededed",
         "alpha": 1
       },
       "accent.soft-hover": {
-        "hex": "#dfdfdf",
+        "hex": "#ededed",
         "alpha": 1
       },
       "accent.soft-pressed": {
-        "hex": "#d4d4d4",
+        "hex": "#ededed",
         "alpha": 1
       },
       "accent.border": {
-        "hex": "#bebebe",
-        "alpha": 1
+        "hex": "#070707",
+        "alpha": 0.08
       },
       "accent.border-strong": {
-        "hex": "#6a6a6a",
-        "alpha": 1
+        "hex": "#070707",
+        "alpha": 0.12
       },
       "accent.graphic": {
-        "hex": "#323232",
+        "hex": "#070707",
         "alpha": 1
       },
       "accent.solid": {
-        "hex": "#040404",
+        "hex": "#070707",
         "alpha": 1
       },
       "accent.solid-hover": {
-        "hex": "#1d1d1d",
+        "hex": "#070707",
         "alpha": 1
       },
       "accent.text": {
-        "hex": "#010101",
+        "hex": "#070707",
         "alpha": 1
       },
       "accent.on": {
         "hex": "#fdfdfd",
         "alpha": 1
       },
+      "accent.hover": {
+        "hex": "#070707",
+        "alpha": 1
+      },
+      "accent.fill": {
+        "hex": "#070707",
+        "alpha": 1
+      },
+      "accent.fill-hover": {
+        "hex": "#070707",
+        "alpha": 1
+      },
+      "accent.glow": {
+        "hex": "#ffffff",
+        "alpha": 0
+      },
       "neutral.tint": {
-        "hex": "#f7f7f7",
+        "hex": "#ededed",
         "alpha": 1
       },
       "neutral.soft": {
-        "hex": "#e8e8e8",
+        "hex": "#ededed",
         "alpha": 1
       },
       "neutral.soft-hover": {
-        "hex": "#d6d6d6",
+        "hex": "#ededed",
         "alpha": 1
       },
       "neutral.soft-pressed": {
-        "hex": "#bababa",
+        "hex": "#ededed",
         "alpha": 1
       },
       "neutral.border": {
-        "hex": "#808080",
-        "alpha": 1
+        "hex": "#070707",
+        "alpha": 0.08
       },
       "neutral.border-strong": {
-        "hex": "#717171",
-        "alpha": 1
+        "hex": "#070707",
+        "alpha": 0.12
       },
       "neutral.graphic": {
-        "hex": "#636363",
+        "hex": "#696969",
         "alpha": 1
       },
       "neutral.solid": {
-        "hex": "#525252",
+        "hex": "#585858",
         "alpha": 1
       },
       "neutral.solid-hover": {
-        "hex": "#383838",
+        "hex": "#585858",
         "alpha": 1
       },
       "neutral.text": {
-        "hex": "#060606",
+        "hex": "#070707",
         "alpha": 1
       },
       "neutral.on": {
         "hex": "#fdfdfd",
         "alpha": 1
       },
+      "neutral.hover": {
+        "hex": "#070707",
+        "alpha": 0.05
+      },
+      "neutral.pressed": {
+        "hex": "#070707",
+        "alpha": 0.08
+      },
+      "neutral.selected": {
+        "hex": "#070707",
+        "alpha": 0.12
+      },
+      "neutral.selected-hover": {
+        "hex": "#070707",
+        "alpha": 0.12
+      },
+      "neutral.track": {
+        "hex": "#070707",
+        "alpha": 0.08
+      },
+      "neutral.well": {
+        "hex": "#ededed",
+        "alpha": 1
+      },
       "success.tint": {
-        "hex": "#e2fce6",
+        "hex": "#dcf7e1",
         "alpha": 1
       },
       "success.soft": {
-        "hex": "#cdf6d4",
+        "hex": "#dcf7e1",
         "alpha": 1
       },
       "success.soft-hover": {
-        "hex": "#b9f0c3",
+        "hex": "#dcf7e1",
         "alpha": 1
       },
       "success.soft-pressed": {
-        "hex": "#a3e8b1",
+        "hex": "#dcf7e1",
         "alpha": 1
       },
       "success.border": {
-        "hex": "#7fd492",
+        "hex": "#7bee98",
         "alpha": 1
       },
       "success.border-strong": {
-        "hex": "#54be71",
+        "hex": "#7bee98",
         "alpha": 1
       },
       "success.graphic": {
-        "hex": "#2cad58",
-        "alpha": 1
-      },
-      "success.solid": {
-        "hex": "#019a46",
+        "hex": "#00a149",
         "alpha": 1
       },
       "success.solid-hover": {
-        "hex": "#00893d",
-        "alpha": 1
-      },
-      "success.text": {
-        "hex": "#007433",
-        "alpha": 1
-      },
-      "success.on": {
-        "hex": "#060606",
+        "hex": "#25d367",
         "alpha": 1
       },
       "warning.tint": {
-        "hex": "#fff2d8",
+        "hex": "#fbedcd",
         "alpha": 1
       },
       "warning.soft": {
-        "hex": "#fde7bb",
+        "hex": "#fbedcd",
         "alpha": 1
       },
       "warning.soft-hover": {
-        "hex": "#f9dca1",
+        "hex": "#fbedcd",
         "alpha": 1
       },
       "warning.soft-pressed": {
-        "hex": "#f3cf85",
+        "hex": "#fbedcd",
         "alpha": 1
       },
       "warning.border": {
-        "hex": "#f4c868",
+        "hex": "#fdca3a",
         "alpha": 1
       },
       "warning.border-strong": {
-        "hex": "#f3bf43",
+        "hex": "#fdca3a",
         "alpha": 1
       },
       "warning.graphic": {
-        "hex": "#f3b914",
-        "alpha": 1
-      },
-      "warning.solid": {
-        "hex": "#eeb400",
+        "hex": "#ad8604",
         "alpha": 1
       },
       "warning.solid-hover": {
-        "hex": "#daa500",
-        "alpha": 1
-      },
-      "warning.text": {
-        "hex": "#8f5d04",
-        "alpha": 1
-      },
-      "warning.on": {
-        "hex": "#060606",
+        "hex": "#d9aa17",
         "alpha": 1
       },
       "danger.tint": {
-        "hex": "#fff0ec",
+        "hex": "#ffe9e4",
         "alpha": 1
       },
       "danger.soft": {
-        "hex": "#ffe2db",
+        "hex": "#ffe9e4",
         "alpha": 1
       },
       "danger.soft-hover": {
-        "hex": "#ffd4cb",
+        "hex": "#ffe9e4",
         "alpha": 1
       },
       "danger.soft-pressed": {
-        "hex": "#ffc4b7",
+        "hex": "#ffe9e4",
         "alpha": 1
       },
       "danger.border": {
@@ -3564,159 +5165,123 @@ export default {
         "alpha": 1
       },
       "danger.border-strong": {
-        "hex": "#ff7053",
+        "hex": "#ffa28d",
         "alpha": 1
       },
       "danger.graphic": {
-        "hex": "#f64826",
-        "alpha": 1
-      },
-      "danger.solid": {
-        "hex": "#de2e02",
+        "hex": "#d73817",
         "alpha": 1
       },
       "danger.solid-hover": {
-        "hex": "#c62700",
-        "alpha": 1
-      },
-      "danger.text": {
-        "hex": "#c32701",
-        "alpha": 1
-      },
-      "danger.on": {
-        "hex": "#fdfdfd",
+        "hex": "#d73817",
         "alpha": 1
       },
       "info.tint": {
-        "hex": "#e9f6ff",
+        "hex": "#dff2fd",
         "alpha": 1
       },
       "info.soft": {
-        "hex": "#d5edff",
+        "hex": "#dff2fd",
         "alpha": 1
       },
       "info.soft-hover": {
-        "hex": "#c2e5ff",
+        "hex": "#dff2fd",
         "alpha": 1
       },
       "info.soft-pressed": {
-        "hex": "#aadbff",
+        "hex": "#dff2fd",
         "alpha": 1
       },
       "info.border": {
-        "hex": "#7fc7f8",
+        "hex": "#9edafe",
         "alpha": 1
       },
       "info.border-strong": {
-        "hex": "#53abe5",
+        "hex": "#9edafe",
         "alpha": 1
       },
       "info.graphic": {
-        "hex": "#2b97d6",
-        "alpha": 1
-      },
-      "info.solid": {
-        "hex": "#0082c0",
+        "hex": "#0094ce",
         "alpha": 1
       },
       "info.solid-hover": {
-        "hex": "#0073aa",
-        "alpha": 1
-      },
-      "info.text": {
-        "hex": "#0068a5",
-        "alpha": 1
-      },
-      "info.on": {
-        "hex": "#060606",
+        "hex": "#1cb8fc",
         "alpha": 1
       },
       "agent.tint": {
-        "hex": "#f2f2ff",
+        "hex": "#ededed",
         "alpha": 1
       },
       "agent.soft": {
-        "hex": "#e8e7ff",
+        "hex": "#ededed",
         "alpha": 1
       },
       "agent.soft-hover": {
-        "hex": "#dddbff",
+        "hex": "#ededed",
         "alpha": 1
       },
       "agent.soft-pressed": {
-        "hex": "#d1ceff",
+        "hex": "#ededed",
         "alpha": 1
       },
       "agent.border": {
-        "hex": "#bab3ff",
-        "alpha": 1
+        "hex": "#070707",
+        "alpha": 0.08
       },
       "agent.border-strong": {
-        "hex": "#9a88ff",
-        "alpha": 1
+        "hex": "#070707",
+        "alpha": 0.12
       },
       "agent.graphic": {
-        "hex": "#8564ff",
+        "hex": "#696969",
         "alpha": 1
       },
       "agent.solid": {
-        "hex": "#713df3",
+        "hex": "#070707",
         "alpha": 1
       },
       "agent.solid-hover": {
-        "hex": "#6528e1",
+        "hex": "#070707",
         "alpha": 1
       },
       "agent.text": {
-        "hex": "#6632e0",
+        "hex": "#585858",
         "alpha": 1
       },
       "agent.on": {
         "hex": "#fdfdfd",
         "alpha": 1
       },
-      "neutral.hover": {
-        "hex": "#060606",
-        "alpha": 0.045
-      },
-      "neutral.pressed": {
-        "hex": "#060606",
-        "alpha": 0.075
-      },
-      "neutral.selected": {
-        "hex": "#060606",
-        "alpha": 0.11
-      },
-      "neutral.selected-hover": {
-        "hex": "#060606",
-        "alpha": 0.145
-      },
-      "neutral.track": {
-        "hex": "#060606",
-        "alpha": 0.075
-      },
-      "neutral.well": {
-        "hex": "#060606",
-        "alpha": 0.035
-      },
-      "focus.ring": {
-        "hex": "#040404",
+      "agent.stop-1": {
+        "hex": "#8a70fc",
         "alpha": 1
+      },
+      "agent.stop-2": {
+        "hex": "#4187fc",
+        "alpha": 1
+      },
+      "agent.stop-3": {
+        "hex": "#1ac6de",
+        "alpha": 1
+      },
+      "agent.glow": {
+        "hex": "#ffffff",
+        "alpha": 0
       },
       "focus.offset": {
         "hex": "#fdfdfd",
         "alpha": 1
       },
       "selection.edge": {
-        "hex": "#717171",
-        "alpha": 1
+        "hex": "#070707",
+        "alpha": 0.12
       },
       "selection.fill": {
-        "hex": "#060606",
+        "hex": "#070707",
         "alpha": 1
       },
       "selection.fill-hover": {
-        "hex": "#383838",
+        "hex": "#070707",
         "alpha": 1
       },
       "selection.on": {
@@ -3724,235 +5289,199 @@ export default {
         "alpha": 1
       },
       "selection.on-secondary": {
-        "hex": "#d6d6d6",
+        "hex": "#a4a4a4",
         "alpha": 1
       },
       "selection.on-tertiary": {
-        "hex": "#bababa",
+        "hex": "#8c8c8c",
         "alpha": 1
       },
       "disabled.fill": {
-        "hex": "#e8e8e8",
+        "hex": "#ededed",
         "alpha": 1
       },
       "disabled.text": {
-        "hex": "#808080",
+        "hex": "#8c8c8c",
         "alpha": 1
       },
       "disabled.border": {
-        "hex": "#d6d6d6",
-        "alpha": 1
+        "hex": "#070707",
+        "alpha": 0.05
       },
       "required.mark": {
-        "hex": "#525252",
+        "hex": "#696969",
         "alpha": 1
       },
       "chart.1": {
-        "hex": "#323232",
+        "hex": "#1cb8fc",
         "alpha": 1
       },
       "chart.2": {
-        "hex": "#2b97d6",
+        "hex": "#1ac6de",
         "alpha": 1
       },
       "chart.3": {
-        "hex": "#2cad58",
+        "hex": "#25d367",
         "alpha": 1
       },
       "chart.4": {
-        "hex": "#f3b914",
+        "hex": "#d9aa17",
         "alpha": 1
       },
       "chart.5": {
-        "hex": "#db7929",
+        "hex": "#fd8d18",
         "alpha": 1
       },
       "chart.6": {
-        "hex": "#6a98b9",
+        "hex": "#8a70fc",
         "alpha": 1
-      },
-      "agent.stop-1": {
-        "hex": "#713df3",
-        "alpha": 1
-      },
-      "agent.stop-2": {
-        "hex": "#3376fb",
-        "alpha": 1
-      },
-      "agent.stop-3": {
-        "hex": "#00c0d7",
-        "alpha": 1
-      },
-      "agent.glow": {
-        "hex": "#713df3",
-        "alpha": 0.45
       },
       "diff.add-bg": {
-        "hex": "#e2fce6",
+        "hex": "#dcf7e1",
         "alpha": 1
       },
       "diff.remove-bg": {
-        "hex": "#ffe2db",
+        "hex": "#ffe9e4",
         "alpha": 1
       },
       "diff.add-text": {
-        "hex": "#007433",
+        "hex": "#027835",
         "alpha": 1
       },
       "diff.remove-text": {
-        "hex": "#c32701",
+        "hex": "#c52f0f",
+        "alpha": 1
+      },
+      "diff.add": {
+        "hex": "#dcf7e1",
+        "alpha": 1
+      },
+      "diff.remove": {
+        "hex": "#ffe9e4",
         "alpha": 1
       },
       "syntax.foreground": {
-        "hex": "#060606",
-        "alpha": 1
-      },
-      "syntax.keyword": {
-        "hex": "#9a0088",
-        "alpha": 1
-      },
-      "syntax.string": {
-        "hex": "#007433",
-        "alpha": 1
-      },
-      "syntax.property": {
-        "hex": "#0068a5",
-        "alpha": 1
-      },
-      "syntax.comment": {
-        "hex": "#383838",
-        "alpha": 1
-      },
-      "syntax.number": {
-        "hex": "#8d4600",
+        "hex": "#070707",
         "alpha": 1
       },
       "syntax.constant": {
-        "hex": "#8d4600",
-        "alpha": 1
-      },
-      "syntax.function": {
-        "hex": "#0a4ac5",
-        "alpha": 1
-      },
-      "syntax.type": {
-        "hex": "#00666b",
+        "hex": "#9b540c",
         "alpha": 1
       },
       "syntax.parameter": {
-        "hex": "#060606",
+        "hex": "#070707",
         "alpha": 1
       },
       "syntax.variable": {
-        "hex": "#060606",
+        "hex": "#070707",
         "alpha": 1
       },
       "syntax.operator": {
-        "hex": "#00666b",
+        "hex": "#0a7381",
         "alpha": 1
       },
       "syntax.punctuation": {
-        "hex": "#383838",
+        "hex": "#585858",
         "alpha": 1
       },
       "syntax.tag": {
-        "hex": "#c32701",
+        "hex": "#c52f0f",
         "alpha": 1
       },
       "syntax.attr": {
-        "hex": "#8d4600",
+        "hex": "#9b540c",
         "alpha": 1
       },
       "syntax.regexp": {
-        "hex": "#8f5d04",
+        "hex": "#826404",
         "alpha": 1
       },
       "syntax.link": {
-        "hex": "#0068a5",
+        "hex": "#016f9b",
         "alpha": 1
       },
       "syntax.heading": {
-        "hex": "#0a4ac5",
+        "hex": "#105fd9",
         "alpha": 1
       },
       "syntax.inserted": {
-        "hex": "#007433",
+        "hex": "#027835",
         "alpha": 1
       },
       "syntax.deleted": {
-        "hex": "#c32701",
+        "hex": "#c52f0f",
         "alpha": 1
       },
       "ansi.black": {
-        "hex": "#060606",
+        "hex": "#070707",
         "alpha": 1
       },
       "ansi.red": {
-        "hex": "#c32701",
+        "hex": "#c52f0f",
         "alpha": 1
       },
       "ansi.green": {
-        "hex": "#007433",
+        "hex": "#027835",
         "alpha": 1
       },
       "ansi.yellow": {
-        "hex": "#8f5d04",
+        "hex": "#826404",
         "alpha": 1
       },
       "ansi.blue": {
-        "hex": "#0a4ac5",
+        "hex": "#105fd9",
         "alpha": 1
       },
       "ansi.magenta": {
-        "hex": "#9a0088",
+        "hex": "#b82989",
         "alpha": 1
       },
       "ansi.cyan": {
-        "hex": "#00666b",
+        "hex": "#0a7381",
         "alpha": 1
       },
       "ansi.white": {
-        "hex": "#636363",
+        "hex": "#696969",
         "alpha": 1
       },
       "ansi.bright-black": {
-        "hex": "#525252",
+        "hex": "#696969",
         "alpha": 1
       },
       "ansi.bright-red": {
-        "hex": "#de2e02",
+        "hex": "#c52f0f",
         "alpha": 1
       },
       "ansi.bright-green": {
-        "hex": "#019a46",
+        "hex": "#027835",
         "alpha": 1
       },
       "ansi.bright-yellow": {
-        "hex": "#eeb400",
+        "hex": "#826404",
         "alpha": 1
       },
       "ansi.bright-blue": {
-        "hex": "#2867e4",
+        "hex": "#105fd9",
         "alpha": 1
       },
       "ansi.bright-magenta": {
-        "hex": "#bb29a6",
+        "hex": "#b82989",
         "alpha": 1
       },
       "ansi.bright-cyan": {
-        "hex": "#019298",
+        "hex": "#0a7381",
         "alpha": 1
       },
       "ansi.bright-white": {
-        "hex": "#717171",
+        "hex": "#070707",
         "alpha": 1
       },
       "canvas.dot": {
-        "hex": "#060606",
-        "alpha": 0.13
+        "hex": "#070707",
+        "alpha": 0.12
       },
       "canvas.selection": {
-        "hex": "#040404",
+        "hex": "#0094ce",
         "alpha": 1
       },
       "canvas.handle": {
@@ -3960,31 +5489,31 @@ export default {
         "alpha": 1
       },
       "canvas.selection-on": {
-        "hex": "#fdfdfd",
+        "hex": "#04435e",
         "alpha": 1
       },
       "canvas.guide": {
-        "hex": "#cd3f9b",
+        "hex": "#e253ae",
         "alpha": 1
       },
       "canvas.guide-on": {
-        "hex": "#060606",
+        "hex": "#fdfdfd",
         "alpha": 1
       },
       "canvas.guide-user": {
-        "hex": "#0082c0",
+        "hex": "#0094ce",
         "alpha": 1
       },
       "canvas.hover": {
-        "hex": "#040404",
+        "hex": "#0094ce",
         "alpha": 0.6
       },
       "canvas.marquee": {
-        "hex": "#040404",
+        "hex": "#0094ce",
         "alpha": 0.14
       },
       "canvas.label": {
-        "hex": "#525252",
+        "hex": "#696969",
         "alpha": 1
       },
       "canvas.checker-a": {
@@ -3992,7 +5521,7 @@ export default {
         "alpha": 1
       },
       "canvas.checker-b": {
-        "hex": "#e8e8e8",
+        "hex": "#ededed",
         "alpha": 1
       },
       "canvas.artboard": {
@@ -4000,47 +5529,47 @@ export default {
         "alpha": 1
       },
       "category.component": {
-        "hex": "#0068a5",
+        "hex": "#016f9b",
         "alpha": 1
       },
       "category.component-soft": {
-        "hex": "#d5edff",
+        "hex": "#dff2fd",
         "alpha": 1
       },
       "identity.coral": {
-        "hex": "#de2e02",
+        "hex": "#ec4e2f",
         "alpha": 1
       },
       "identity.iris": {
-        "hex": "#0082c0",
+        "hex": "#1cb8fc",
         "alpha": 1
       },
       "identity.mint": {
-        "hex": "#019a46",
+        "hex": "#25d367",
         "alpha": 1
       },
       "identity.amber": {
-        "hex": "#eeb400",
+        "hex": "#d9aa17",
         "alpha": 1
       },
       "identity.slate": {
-        "hex": "#525252",
+        "hex": "#696969",
         "alpha": 1
       },
       "identity.on-coral": {
-        "hex": "#fdfdfd",
+        "hex": "#721503",
         "alpha": 1
       },
       "identity.on-iris": {
-        "hex": "#060606",
+        "hex": "#04435e",
         "alpha": 1
       },
       "identity.on-mint": {
-        "hex": "#060606",
+        "hex": "#054a20",
         "alpha": 1
       },
       "identity.on-amber": {
-        "hex": "#060606",
+        "hex": "#4d3a02",
         "alpha": 1
       },
       "identity.on-slate": {
@@ -4050,59 +5579,319 @@ export default {
       "identity.on": {
         "hex": "#fdfdfd",
         "alpha": 1
-      },
-      "accent.hover": {
-        "hex": "#1d1d1d",
-        "alpha": 1
-      },
-      "ink.hover": {
-        "hex": "#383838",
-        "alpha": 1
-      },
-      "accent.fill": {
-        "hex": "#040404",
-        "alpha": 1
-      },
-      "accent.fill-hover": {
-        "hex": "#1d1d1d",
-        "alpha": 1
-      },
-      "accent.glow": {
-        "hex": "#713df3",
-        "alpha": 0.45
-      },
-      "text.link": {
-        "hex": "#010101",
-        "alpha": 1
-      },
-      "text.disabled": {
-        "hex": "#808080",
-        "alpha": 1
-      },
-      "fill.hover": {
-        "hex": "#060606",
-        "alpha": 0.045
-      },
-      "fill.pressed": {
-        "hex": "#060606",
-        "alpha": 0.075
-      },
-      "fill.selected": {
-        "hex": "#060606",
-        "alpha": 0.11
-      },
-      "diff.add": {
-        "hex": "#e2fce6",
-        "alpha": 1
-      },
-      "diff.remove": {
-        "hex": "#ffe2db",
-        "alpha": 1
       }
     },
     "dark": {
+      "bg": {
+        "hex": "#070707",
+        "alpha": 1
+      },
+      "bg-sunken": {
+        "hex": "#020202",
+        "alpha": 1
+      },
+      "surface": {
+        "hex": "#121212",
+        "alpha": 1
+      },
+      "surface-raised": {
+        "hex": "#1c1c1c",
+        "alpha": 1
+      },
+      "surface-muted": {
+        "hex": "#2b2b2b",
+        "alpha": 1
+      },
+      "surface-inverse": {
+        "hex": "#f7f7f7",
+        "alpha": 1
+      },
+      "scrim": {
+        "hex": "#000000",
+        "alpha": 0.5
+      },
+      "text": {
+        "hex": "#f7f7f7",
+        "alpha": 1
+      },
+      "text-secondary": {
+        "hex": "#a4a4a4",
+        "alpha": 1
+      },
+      "text-tertiary": {
+        "hex": "#8c8c8c",
+        "alpha": 1
+      },
+      "text-disabled": {
+        "hex": "#696969",
+        "alpha": 1
+      },
+      "text-inverse": {
+        "hex": "#070707",
+        "alpha": 1
+      },
+      "border-subtle": {
+        "hex": "#ffffff",
+        "alpha": 0.05
+      },
+      "border": {
+        "hex": "#ffffff",
+        "alpha": 0.08
+      },
+      "border-strong": {
+        "hex": "#ffffff",
+        "alpha": 0.12
+      },
+      "fill-hover": {
+        "hex": "#ffffff",
+        "alpha": 0.05
+      },
+      "fill-pressed": {
+        "hex": "#ffffff",
+        "alpha": 0.08
+      },
+      "fill-selected": {
+        "hex": "#ffffff",
+        "alpha": 0.12
+      },
+      "focus-ring": {
+        "hex": "#f7f7f7",
+        "alpha": 1
+      },
+      "success": {
+        "hex": "#25d367",
+        "alpha": 1
+      },
+      "success-text": {
+        "hex": "#45e77a",
+        "alpha": 1
+      },
+      "success-wash": {
+        "hex": "#0c2e16",
+        "alpha": 1
+      },
+      "success-edge": {
+        "hex": "#005e28",
+        "alpha": 1
+      },
+      "success-solid": {
+        "hex": "#25d367",
+        "alpha": 1
+      },
+      "success-on": {
+        "hex": "#054a20",
+        "alpha": 1
+      },
+      "warning": {
+        "hex": "#d9aa17",
+        "alpha": 1
+      },
+      "warning-text": {
+        "hex": "#f8c20d",
+        "alpha": 1
+      },
+      "warning-wash": {
+        "hex": "#312504",
+        "alpha": 1
+      },
+      "warning-edge": {
+        "hex": "#614900",
+        "alpha": 1
+      },
+      "warning-solid": {
+        "hex": "#d9aa17",
+        "alpha": 1
+      },
+      "warning-on": {
+        "hex": "#4d3a02",
+        "alpha": 1
+      },
+      "danger": {
+        "hex": "#ec4e2f",
+        "alpha": 1
+      },
+      "danger-text": {
+        "hex": "#fe6749",
+        "alpha": 1
+      },
+      "danger-wash": {
+        "hex": "#42170e",
+        "alpha": 1
+      },
+      "danger-edge": {
+        "hex": "#8c1f07",
+        "alpha": 1
+      },
+      "danger-solid": {
+        "hex": "#d73817",
+        "alpha": 1
+      },
+      "danger-on": {
+        "hex": "#fdfdfd",
+        "alpha": 1
+      },
+      "info": {
+        "hex": "#1cb8fc",
+        "alpha": 1
+      },
+      "info-text": {
+        "hex": "#4bc1fd",
+        "alpha": 1
+      },
+      "info-wash": {
+        "hex": "#0c2a39",
+        "alpha": 1
+      },
+      "info-edge": {
+        "hex": "#135372",
+        "alpha": 1
+      },
+      "info-solid": {
+        "hex": "#1cb8fc",
+        "alpha": 1
+      },
+      "info-on": {
+        "hex": "#04435e",
+        "alpha": 1
+      },
+      "category-green": {
+        "hex": "#25d367",
+        "alpha": 1
+      },
+      "category-green-face": {
+        "hex": "#7bee98",
+        "alpha": 1
+      },
+      "category-green-ink": {
+        "hex": "#054a20",
+        "alpha": 1
+      },
+      "category-yellow": {
+        "hex": "#d9aa17",
+        "alpha": 1
+      },
+      "category-yellow-face": {
+        "hex": "#fdca3a",
+        "alpha": 1
+      },
+      "category-yellow-ink": {
+        "hex": "#4d3a02",
+        "alpha": 1
+      },
+      "category-coral": {
+        "hex": "#ec4e2f",
+        "alpha": 1
+      },
+      "category-coral-face": {
+        "hex": "#ffa28d",
+        "alpha": 1
+      },
+      "category-coral-ink": {
+        "hex": "#721503",
+        "alpha": 1
+      },
+      "category-blue": {
+        "hex": "#1cb8fc",
+        "alpha": 1
+      },
+      "category-blue-face": {
+        "hex": "#9edafe",
+        "alpha": 1
+      },
+      "category-blue-ink": {
+        "hex": "#04435e",
+        "alpha": 1
+      },
+      "category-purple": {
+        "hex": "#8a70fc",
+        "alpha": 1
+      },
+      "category-purple-face": {
+        "hex": "#b4abfd",
+        "alpha": 1
+      },
+      "category-purple-ink": {
+        "hex": "#3d2b7c",
+        "alpha": 1
+      },
+      "category-cobalt": {
+        "hex": "#4187fc",
+        "alpha": 1
+      },
+      "category-cobalt-face": {
+        "hex": "#8eb8fd",
+        "alpha": 1
+      },
+      "category-cobalt-ink": {
+        "hex": "#0b3880",
+        "alpha": 1
+      },
+      "category-teal": {
+        "hex": "#1ac6de",
+        "alpha": 1
+      },
+      "category-teal-face": {
+        "hex": "#59e7fe",
+        "alpha": 1
+      },
+      "category-teal-ink": {
+        "hex": "#05454e",
+        "alpha": 1
+      },
+      "category-orange": {
+        "hex": "#fd8d18",
+        "alpha": 1
+      },
+      "category-orange-face": {
+        "hex": "#fec397",
+        "alpha": 1
+      },
+      "category-orange-ink": {
+        "hex": "#5d3003",
+        "alpha": 1
+      },
+      "category-pink": {
+        "hex": "#e253ae",
+        "alpha": 1
+      },
+      "category-pink-face": {
+        "hex": "#ffa2d7",
+        "alpha": 1
+      },
+      "category-pink-ink": {
+        "hex": "#68154c",
+        "alpha": 1
+      },
+      "syntax-keyword": {
+        "hex": "#e253ae",
+        "alpha": 1
+      },
+      "syntax-string": {
+        "hex": "#45e77a",
+        "alpha": 1
+      },
+      "syntax-property": {
+        "hex": "#4bc1fd",
+        "alpha": 1
+      },
+      "syntax-number": {
+        "hex": "#fd8d18",
+        "alpha": 1
+      },
+      "syntax-function": {
+        "hex": "#4187fc",
+        "alpha": 1
+      },
+      "syntax-type": {
+        "hex": "#1ac6de",
+        "alpha": 1
+      },
+      "syntax-comment": {
+        "hex": "#8c8c8c",
+        "alpha": 1
+      },
       "bg.app": {
-        "hex": "#080808",
+        "hex": "#070707",
         "alpha": 1
       },
       "bg.canvas": {
@@ -4110,8 +5899,8 @@ export default {
         "alpha": 1
       },
       "bg.inset": {
-        "hex": "#000000",
-        "alpha": 0.3
+        "hex": "#020202",
+        "alpha": 1
       },
       "bg.scrim": {
         "hex": "#000000",
@@ -4121,10 +5910,6 @@ export default {
         "hex": "#121212",
         "alpha": 1
       },
-      "surface.raised": {
-        "hex": "#1c1c1c",
-        "alpha": 1
-      },
       "surface.raised-translucent": {
         "hex": "#1c1c1c",
         "alpha": 1
@@ -4154,7 +5939,7 @@ export default {
         "alpha": 0
       },
       "material.edge": {
-        "hex": "#000000",
+        "hex": "#ffffff",
         "alpha": 0
       },
       "material.specular": {
@@ -4166,47 +5951,31 @@ export default {
         "alpha": 0
       },
       "text.primary": {
-        "hex": "#f2f2f2",
-        "alpha": 1
-      },
-      "text.secondary": {
-        "hex": "#b1b1b1",
-        "alpha": 1
-      },
-      "text.tertiary": {
-        "hex": "#989898",
+        "hex": "#f7f7f7",
         "alpha": 1
       },
       "text.placeholder": {
-        "hex": "#868686",
+        "hex": "#8c8c8c",
         "alpha": 1
       },
-      "text.inverse": {
-        "hex": "#080808",
+      "text.link": {
+        "hex": "#f7f7f7",
         "alpha": 1
-      },
-      "border.subtle": {
-        "hex": "#ffffff",
-        "alpha": 0.05
       },
       "border.default": {
         "hex": "#ffffff",
-        "alpha": 0.07
+        "alpha": 0.08
       },
-      "divider.line": {
-        "hex": "#ffffff",
-        "alpha": 0.07
-      },
-      "border.strong": {
+      "border.control": {
         "hex": "#ffffff",
         "alpha": 0.12
       },
-      "border.control": {
-        "hex": "#6d6d6d",
-        "alpha": 1
+      "divider.line": {
+        "hex": "#ffffff",
+        "alpha": 0.08
       },
       "control.off": {
-        "hex": "#6d6d6d",
+        "hex": "#696969",
         "alpha": 1
       },
       "control.thumb": {
@@ -4218,32 +5987,36 @@ export default {
         "alpha": 1
       },
       "control.raised-hover": {
-        "hex": "#393939",
+        "hex": "#1c1c1c",
         "alpha": 1
       },
       "control.edge": {
         "hex": "#ffffff",
-        "alpha": 0.06
+        "alpha": 0.08
       },
       "ink.solid": {
-        "hex": "#393939",
+        "hex": "#f7f7f7",
         "alpha": 1
       },
       "ink.solid-hover": {
-        "hex": "#6d6d6d",
+        "hex": "#f7f7f7",
         "alpha": 1
       },
       "ink.on": {
-        "hex": "#fdfdfd",
+        "hex": "#070707",
         "alpha": 1
       },
       "ink.on-muted": {
-        "hex": "#fdfdfd",
+        "hex": "#070707",
         "alpha": 0.75
       },
       "ink.kbd": {
-        "hex": "#ffffff",
-        "alpha": 0.09
+        "hex": "#070707",
+        "alpha": 0.08
+      },
+      "ink.hover": {
+        "hex": "#f7f7f7",
+        "alpha": 1
       },
       "swatch.edge": {
         "hex": "#000000",
@@ -4282,7 +6055,7 @@ export default {
         "alpha": 1
       },
       "accent.tint": {
-        "hex": "#232323",
+        "hex": "#2b2b2b",
         "alpha": 1
       },
       "accent.soft": {
@@ -4290,303 +6063,99 @@ export default {
         "alpha": 1
       },
       "accent.soft-hover": {
-        "hex": "#333333",
+        "hex": "#2b2b2b",
         "alpha": 1
       },
       "accent.soft-pressed": {
-        "hex": "#3c3c3c",
+        "hex": "#2b2b2b",
         "alpha": 1
       },
       "accent.border": {
-        "hex": "#4d4d4d",
-        "alpha": 1
+        "hex": "#ffffff",
+        "alpha": 0.08
       },
       "accent.border-strong": {
-        "hex": "#8c8c8c",
-        "alpha": 1
+        "hex": "#ffffff",
+        "alpha": 0.12
       },
       "accent.graphic": {
-        "hex": "#bfbfbf",
+        "hex": "#f7f7f7",
         "alpha": 1
       },
       "accent.solid": {
-        "hex": "#f5f5f5",
+        "hex": "#f7f7f7",
         "alpha": 1
       },
       "accent.solid-hover": {
-        "hex": "#dbdbdb",
+        "hex": "#f7f7f7",
         "alpha": 1
       },
       "accent.text": {
-        "hex": "#f5f5f5",
+        "hex": "#f7f7f7",
         "alpha": 1
       },
       "accent.on": {
-        "hex": "#060606",
+        "hex": "#070707",
         "alpha": 1
       },
+      "accent.hover": {
+        "hex": "#f7f7f7",
+        "alpha": 1
+      },
+      "accent.fill": {
+        "hex": "#f7f7f7",
+        "alpha": 1
+      },
+      "accent.fill-hover": {
+        "hex": "#f7f7f7",
+        "alpha": 1
+      },
+      "accent.glow": {
+        "hex": "#ffffff",
+        "alpha": 0
+      },
       "neutral.tint": {
-        "hex": "#080808",
+        "hex": "#2b2b2b",
         "alpha": 1
       },
       "neutral.soft": {
-        "hex": "#121212",
+        "hex": "#2b2b2b",
         "alpha": 1
       },
       "neutral.soft-hover": {
-        "hex": "#1c1c1c",
+        "hex": "#2b2b2b",
         "alpha": 1
       },
       "neutral.soft-pressed": {
-        "hex": "#393939",
+        "hex": "#2b2b2b",
         "alpha": 1
       },
       "neutral.border": {
-        "hex": "#6d6d6d",
-        "alpha": 1
+        "hex": "#ffffff",
+        "alpha": 0.08
       },
       "neutral.border-strong": {
-        "hex": "#7f7f7f",
-        "alpha": 1
+        "hex": "#ffffff",
+        "alpha": 0.12
       },
       "neutral.graphic": {
-        "hex": "#868686",
+        "hex": "#8c8c8c",
         "alpha": 1
       },
       "neutral.solid": {
-        "hex": "#989898",
+        "hex": "#a4a4a4",
         "alpha": 1
       },
       "neutral.solid-hover": {
-        "hex": "#b1b1b1",
+        "hex": "#a4a4a4",
         "alpha": 1
       },
       "neutral.text": {
-        "hex": "#f2f2f2",
+        "hex": "#f7f7f7",
         "alpha": 1
       },
       "neutral.on": {
-        "hex": "#060606",
-        "alpha": 1
-      },
-      "success.tint": {
-        "hex": "#0e2a15",
-        "alpha": 1
-      },
-      "success.soft": {
-        "hex": "#063516",
-        "alpha": 1
-      },
-      "success.soft-hover": {
-        "hex": "#003f18",
-        "alpha": 1
-      },
-      "success.soft-pressed": {
-        "hex": "#00491d",
-        "alpha": 1
-      },
-      "success.border": {
-        "hex": "#005e28",
-        "alpha": 1
-      },
-      "success.border-strong": {
-        "hex": "#009041",
-        "alpha": 1
-      },
-      "success.graphic": {
-        "hex": "#00b955",
-        "alpha": 1
-      },
-      "success.solid": {
-        "hex": "#33e171",
-        "alpha": 1
-      },
-      "success.solid-hover": {
-        "hex": "#4cf281",
-        "alpha": 1
-      },
-      "success.text": {
-        "hex": "#45e77a",
-        "alpha": 1
-      },
-      "success.on": {
-        "hex": "#060606",
-        "alpha": 1
-      },
-      "warning.tint": {
-        "hex": "#2a2207",
-        "alpha": 1
-      },
-      "warning.soft": {
-        "hex": "#362a00",
-        "alpha": 1
-      },
-      "warning.soft-hover": {
-        "hex": "#3f3100",
-        "alpha": 1
-      },
-      "warning.soft-pressed": {
-        "hex": "#493a00",
-        "alpha": 1
-      },
-      "warning.border": {
-        "hex": "#5e4b00",
-        "alpha": 1
-      },
-      "warning.border-strong": {
-        "hex": "#997c00",
-        "alpha": 1
-      },
-      "warning.graphic": {
-        "hex": "#c9a300",
-        "alpha": 1
-      },
-      "warning.solid": {
-        "hex": "#f9cc1a",
-        "alpha": 1
-      },
-      "warning.solid-hover": {
-        "hex": "#ffdf7b",
-        "alpha": 1
-      },
-      "warning.text": {
-        "hex": "#fdcf22",
-        "alpha": 1
-      },
-      "warning.on": {
-        "hex": "#060606",
-        "alpha": 1
-      },
-      "danger.tint": {
-        "hex": "#3a1710",
-        "alpha": 1
-      },
-      "danger.soft": {
-        "hex": "#4d170d",
-        "alpha": 1
-      },
-      "danger.soft-hover": {
-        "hex": "#5c180a",
-        "alpha": 1
-      },
-      "danger.soft-pressed": {
-        "hex": "#6d1908",
-        "alpha": 1
-      },
-      "danger.border": {
-        "hex": "#8c1e07",
-        "alpha": 1
-      },
-      "danger.border-strong": {
-        "hex": "#ba2400",
-        "alpha": 1
-      },
-      "danger.graphic": {
-        "hex": "#dd2d00",
-        "alpha": 1
-      },
-      "danger.solid": {
-        "hex": "#fd3d12",
-        "alpha": 1
-      },
-      "danger.solid-hover": {
-        "hex": "#ff6648",
-        "alpha": 1
-      },
-      "danger.text": {
-        "hex": "#fe6749",
-        "alpha": 1
-      },
-      "danger.on": {
-        "hex": "#060606",
-        "alpha": 1
-      },
-      "info.tint": {
-        "hex": "#0f2632",
-        "alpha": 1
-      },
-      "info.soft": {
-        "hex": "#092f42",
-        "alpha": 1
-      },
-      "info.soft-hover": {
-        "hex": "#03374f",
-        "alpha": 1
-      },
-      "info.soft-pressed": {
-        "hex": "#00415d",
-        "alpha": 1
-      },
-      "info.border": {
-        "hex": "#005476",
-        "alpha": 1
-      },
-      "info.border-strong": {
-        "hex": "#0079a9",
-        "alpha": 1
-      },
-      "info.graphic": {
-        "hex": "#0097d1",
-        "alpha": 1
-      },
-      "info.solid": {
-        "hex": "#1bb5f8",
-        "alpha": 1
-      },
-      "info.solid-hover": {
-        "hex": "#54c4ff",
-        "alpha": 1
-      },
-      "info.text": {
-        "hex": "#4bc1fd",
-        "alpha": 1
-      },
-      "info.on": {
-        "hex": "#060606",
-        "alpha": 1
-      },
-      "agent.tint": {
-        "hex": "#221f39",
-        "alpha": 1
-      },
-      "agent.soft": {
-        "hex": "#2a254b",
-        "alpha": 1
-      },
-      "agent.soft-hover": {
-        "hex": "#322a5b",
-        "alpha": 1
-      },
-      "agent.soft-pressed": {
-        "hex": "#3b306c",
-        "alpha": 1
-      },
-      "agent.border": {
-        "hex": "#4c3e8b",
-        "alpha": 1
-      },
-      "agent.border-strong": {
-        "hex": "#6652bd",
-        "alpha": 1
-      },
-      "agent.graphic": {
-        "hex": "#7b61e6",
-        "alpha": 1
-      },
-      "agent.solid": {
-        "hex": "#9078ff",
-        "alpha": 1
-      },
-      "agent.solid-hover": {
-        "hex": "#9e8eff",
-        "alpha": 1
-      },
-      "agent.text": {
-        "hex": "#a79bff",
-        "alpha": 1
-      },
-      "agent.on": {
-        "hex": "#060606",
+        "hex": "#070707",
         "alpha": 1
       },
       "neutral.hover": {
@@ -4603,110 +6172,278 @@ export default {
       },
       "neutral.selected-hover": {
         "hex": "#ffffff",
-        "alpha": 0.16
+        "alpha": 0.12
       },
       "neutral.track": {
         "hex": "#ffffff",
         "alpha": 0.08
       },
       "neutral.well": {
-        "hex": "#ffffff",
-        "alpha": 0.04
-      },
-      "focus.ring": {
-        "hex": "#f5f5f5",
+        "hex": "#020202",
         "alpha": 1
+      },
+      "success.tint": {
+        "hex": "#0c2e16",
+        "alpha": 1
+      },
+      "success.soft": {
+        "hex": "#0c2e16",
+        "alpha": 1
+      },
+      "success.soft-hover": {
+        "hex": "#0c2e16",
+        "alpha": 1
+      },
+      "success.soft-pressed": {
+        "hex": "#0c2e16",
+        "alpha": 1
+      },
+      "success.border": {
+        "hex": "#005e28",
+        "alpha": 1
+      },
+      "success.border-strong": {
+        "hex": "#005e28",
+        "alpha": 1
+      },
+      "success.graphic": {
+        "hex": "#25d367",
+        "alpha": 1
+      },
+      "success.solid-hover": {
+        "hex": "#25d367",
+        "alpha": 1
+      },
+      "warning.tint": {
+        "hex": "#312504",
+        "alpha": 1
+      },
+      "warning.soft": {
+        "hex": "#312504",
+        "alpha": 1
+      },
+      "warning.soft-hover": {
+        "hex": "#312504",
+        "alpha": 1
+      },
+      "warning.soft-pressed": {
+        "hex": "#312504",
+        "alpha": 1
+      },
+      "warning.border": {
+        "hex": "#614900",
+        "alpha": 1
+      },
+      "warning.border-strong": {
+        "hex": "#614900",
+        "alpha": 1
+      },
+      "warning.graphic": {
+        "hex": "#d9aa17",
+        "alpha": 1
+      },
+      "warning.solid-hover": {
+        "hex": "#d9aa17",
+        "alpha": 1
+      },
+      "danger.tint": {
+        "hex": "#42170e",
+        "alpha": 1
+      },
+      "danger.soft": {
+        "hex": "#42170e",
+        "alpha": 1
+      },
+      "danger.soft-hover": {
+        "hex": "#42170e",
+        "alpha": 1
+      },
+      "danger.soft-pressed": {
+        "hex": "#42170e",
+        "alpha": 1
+      },
+      "danger.border": {
+        "hex": "#8c1f07",
+        "alpha": 1
+      },
+      "danger.border-strong": {
+        "hex": "#8c1f07",
+        "alpha": 1
+      },
+      "danger.graphic": {
+        "hex": "#ec4e2f",
+        "alpha": 1
+      },
+      "danger.solid-hover": {
+        "hex": "#d73817",
+        "alpha": 1
+      },
+      "info.tint": {
+        "hex": "#0c2a39",
+        "alpha": 1
+      },
+      "info.soft": {
+        "hex": "#0c2a39",
+        "alpha": 1
+      },
+      "info.soft-hover": {
+        "hex": "#0c2a39",
+        "alpha": 1
+      },
+      "info.soft-pressed": {
+        "hex": "#0c2a39",
+        "alpha": 1
+      },
+      "info.border": {
+        "hex": "#135372",
+        "alpha": 1
+      },
+      "info.border-strong": {
+        "hex": "#135372",
+        "alpha": 1
+      },
+      "info.graphic": {
+        "hex": "#1cb8fc",
+        "alpha": 1
+      },
+      "info.solid-hover": {
+        "hex": "#1cb8fc",
+        "alpha": 1
+      },
+      "agent.tint": {
+        "hex": "#2b2b2b",
+        "alpha": 1
+      },
+      "agent.soft": {
+        "hex": "#2b2b2b",
+        "alpha": 1
+      },
+      "agent.soft-hover": {
+        "hex": "#2b2b2b",
+        "alpha": 1
+      },
+      "agent.soft-pressed": {
+        "hex": "#2b2b2b",
+        "alpha": 1
+      },
+      "agent.border": {
+        "hex": "#ffffff",
+        "alpha": 0.08
+      },
+      "agent.border-strong": {
+        "hex": "#ffffff",
+        "alpha": 0.12
+      },
+      "agent.graphic": {
+        "hex": "#8c8c8c",
+        "alpha": 1
+      },
+      "agent.solid": {
+        "hex": "#f7f7f7",
+        "alpha": 1
+      },
+      "agent.solid-hover": {
+        "hex": "#f7f7f7",
+        "alpha": 1
+      },
+      "agent.text": {
+        "hex": "#a4a4a4",
+        "alpha": 1
+      },
+      "agent.on": {
+        "hex": "#070707",
+        "alpha": 1
+      },
+      "agent.stop-1": {
+        "hex": "#8a70fc",
+        "alpha": 1
+      },
+      "agent.stop-2": {
+        "hex": "#4187fc",
+        "alpha": 1
+      },
+      "agent.stop-3": {
+        "hex": "#1ac6de",
+        "alpha": 1
+      },
+      "agent.glow": {
+        "hex": "#ffffff",
+        "alpha": 0
       },
       "focus.offset": {
         "hex": "#121212",
         "alpha": 1
       },
       "selection.edge": {
-        "hex": "#7f7f7f",
-        "alpha": 1
+        "hex": "#ffffff",
+        "alpha": 0.12
       },
       "selection.fill": {
-        "hex": "#393939",
+        "hex": "#f7f7f7",
         "alpha": 1
       },
       "selection.fill-hover": {
-        "hex": "#6d6d6d",
+        "hex": "#f7f7f7",
         "alpha": 1
       },
       "selection.on": {
-        "hex": "#fdfdfd",
+        "hex": "#070707",
         "alpha": 1
       },
       "selection.on-secondary": {
-        "hex": "#f2f2f2",
+        "hex": "#585858",
         "alpha": 1
       },
       "selection.on-tertiary": {
-        "hex": "#b1b1b1",
+        "hex": "#696969",
         "alpha": 1
       },
       "disabled.fill": {
-        "hex": "#1c1c1c",
+        "hex": "#2b2b2b",
         "alpha": 1
       },
       "disabled.text": {
-        "hex": "#6d6d6d",
+        "hex": "#696969",
         "alpha": 1
       },
       "disabled.border": {
-        "hex": "#393939",
-        "alpha": 1
+        "hex": "#ffffff",
+        "alpha": 0.05
       },
       "required.mark": {
-        "hex": "#989898",
+        "hex": "#8c8c8c",
         "alpha": 1
       },
       "chart.1": {
-        "hex": "#bfbfbf",
+        "hex": "#1cb8fc",
         "alpha": 1
       },
       "chart.2": {
-        "hex": "#0097d1",
+        "hex": "#1ac6de",
         "alpha": 1
       },
       "chart.3": {
-        "hex": "#00b955",
+        "hex": "#25d367",
         "alpha": 1
       },
       "chart.4": {
-        "hex": "#c9a300",
+        "hex": "#d9aa17",
         "alpha": 1
       },
       "chart.5": {
-        "hex": "#d87b20",
+        "hex": "#fd8d18",
         "alpha": 1
       },
       "chart.6": {
-        "hex": "#648fad",
+        "hex": "#8a70fc",
         "alpha": 1
-      },
-      "agent.stop-1": {
-        "hex": "#9078ff",
-        "alpha": 1
-      },
-      "agent.stop-2": {
-        "hex": "#528dff",
-        "alpha": 1
-      },
-      "agent.stop-3": {
-        "hex": "#3adaf2",
-        "alpha": 1
-      },
-      "agent.glow": {
-        "hex": "#9078ff",
-        "alpha": 0.35
       },
       "diff.add-bg": {
-        "hex": "#063516",
+        "hex": "#0c2e16",
         "alpha": 1
       },
       "diff.remove-bg": {
-        "hex": "#4d170d",
+        "hex": "#42170e",
         "alpha": 1
       },
       "diff.add-text": {
@@ -4717,56 +6454,36 @@ export default {
         "hex": "#fe6749",
         "alpha": 1
       },
+      "diff.add": {
+        "hex": "#0c2e16",
+        "alpha": 1
+      },
+      "diff.remove": {
+        "hex": "#42170e",
+        "alpha": 1
+      },
       "syntax.foreground": {
-        "hex": "#f2f2f2",
-        "alpha": 1
-      },
-      "syntax.keyword": {
-        "hex": "#ff97e9",
-        "alpha": 1
-      },
-      "syntax.string": {
-        "hex": "#45e77a",
-        "alpha": 1
-      },
-      "syntax.property": {
-        "hex": "#4bc1fd",
-        "alpha": 1
-      },
-      "syntax.comment": {
-        "hex": "#b1b1b1",
-        "alpha": 1
-      },
-      "syntax.number": {
-        "hex": "#ffc79e",
+        "hex": "#f7f7f7",
         "alpha": 1
       },
       "syntax.constant": {
-        "hex": "#ffc79e",
-        "alpha": 1
-      },
-      "syntax.function": {
-        "hex": "#95bbff",
-        "alpha": 1
-      },
-      "syntax.type": {
-        "hex": "#56f4fd",
+        "hex": "#fd8d18",
         "alpha": 1
       },
       "syntax.parameter": {
-        "hex": "#f2f2f2",
+        "hex": "#f7f7f7",
         "alpha": 1
       },
       "syntax.variable": {
-        "hex": "#f2f2f2",
+        "hex": "#f7f7f7",
         "alpha": 1
       },
       "syntax.operator": {
-        "hex": "#56f4fd",
+        "hex": "#1ac6de",
         "alpha": 1
       },
       "syntax.punctuation": {
-        "hex": "#b1b1b1",
+        "hex": "#a4a4a4",
         "alpha": 1
       },
       "syntax.tag": {
@@ -4774,11 +6491,11 @@ export default {
         "alpha": 1
       },
       "syntax.attr": {
-        "hex": "#ffc79e",
+        "hex": "#fd8d18",
         "alpha": 1
       },
       "syntax.regexp": {
-        "hex": "#fdcf22",
+        "hex": "#f8c20d",
         "alpha": 1
       },
       "syntax.link": {
@@ -4786,7 +6503,7 @@ export default {
         "alpha": 1
       },
       "syntax.heading": {
-        "hex": "#95bbff",
+        "hex": "#4187fc",
         "alpha": 1
       },
       "syntax.inserted": {
@@ -4798,39 +6515,39 @@ export default {
         "alpha": 1
       },
       "ansi.black": {
-        "hex": "#393939",
+        "hex": "#f7f7f7",
         "alpha": 1
       },
       "ansi.red": {
-        "hex": "#fd3d12",
+        "hex": "#fe6749",
         "alpha": 1
       },
       "ansi.green": {
-        "hex": "#33e171",
+        "hex": "#45e77a",
         "alpha": 1
       },
       "ansi.yellow": {
-        "hex": "#f9cc1a",
+        "hex": "#f8c20d",
         "alpha": 1
       },
       "ansi.blue": {
-        "hex": "#679cff",
+        "hex": "#4187fc",
         "alpha": 1
       },
       "ansi.magenta": {
-        "hex": "#ea70d3",
+        "hex": "#e253ae",
         "alpha": 1
       },
       "ansi.cyan": {
-        "hex": "#28d6df",
+        "hex": "#1ac6de",
         "alpha": 1
       },
       "ansi.white": {
-        "hex": "#b1b1b1",
+        "hex": "#8c8c8c",
         "alpha": 1
       },
       "ansi.bright-black": {
-        "hex": "#868686",
+        "hex": "#8c8c8c",
         "alpha": 1
       },
       "ansi.bright-red": {
@@ -4842,71 +6559,71 @@ export default {
         "alpha": 1
       },
       "ansi.bright-yellow": {
-        "hex": "#fdcf22",
+        "hex": "#f8c20d",
         "alpha": 1
       },
       "ansi.bright-blue": {
-        "hex": "#95bbff",
+        "hex": "#4187fc",
         "alpha": 1
       },
       "ansi.bright-magenta": {
-        "hex": "#ff97e9",
+        "hex": "#e253ae",
         "alpha": 1
       },
       "ansi.bright-cyan": {
-        "hex": "#56f4fd",
+        "hex": "#1ac6de",
         "alpha": 1
       },
       "ansi.bright-white": {
-        "hex": "#f2f2f2",
+        "hex": "#f7f7f7",
         "alpha": 1
       },
       "canvas.dot": {
         "hex": "#ffffff",
-        "alpha": 0.08
+        "alpha": 0.12
       },
       "canvas.selection": {
-        "hex": "#f5f5f5",
+        "hex": "#1cb8fc",
         "alpha": 1
       },
       "canvas.handle": {
-        "hex": "#020202",
+        "hex": "#fdfdfd",
         "alpha": 1
       },
       "canvas.selection-on": {
-        "hex": "#060606",
+        "hex": "#04435e",
         "alpha": 1
       },
       "canvas.guide": {
-        "hex": "#ed74bd",
+        "hex": "#e253ae",
         "alpha": 1
       },
       "canvas.guide-on": {
-        "hex": "#060606",
+        "hex": "#fdfdfd",
         "alpha": 1
       },
       "canvas.guide-user": {
-        "hex": "#1bb5f8",
+        "hex": "#1cb8fc",
         "alpha": 1
       },
       "canvas.hover": {
-        "hex": "#f5f5f5",
+        "hex": "#0094ce",
         "alpha": 0.6
       },
       "canvas.marquee": {
-        "hex": "#f5f5f5",
+        "hex": "#0094ce",
         "alpha": 0.14
       },
       "canvas.label": {
-        "hex": "#989898",
+        "hex": "#8c8c8c",
         "alpha": 1
       },
       "canvas.checker-a": {
-        "hex": "#1c1c1c",
+        "hex": "#121212",
         "alpha": 1
       },
       "canvas.checker-b": {
-        "hex": "#393939",
+        "hex": "#2b2b2b",
         "alpha": 1
       },
       "canvas.artboard": {
@@ -4918,99 +6635,51 @@ export default {
         "alpha": 1
       },
       "category.component-soft": {
-        "hex": "#092f42",
+        "hex": "#0c2a39",
         "alpha": 1
       },
       "identity.coral": {
-        "hex": "#fd3d12",
+        "hex": "#ec4e2f",
         "alpha": 1
       },
       "identity.iris": {
-        "hex": "#1bb5f8",
+        "hex": "#1cb8fc",
         "alpha": 1
       },
       "identity.mint": {
-        "hex": "#33e171",
+        "hex": "#25d367",
         "alpha": 1
       },
       "identity.amber": {
-        "hex": "#f9cc1a",
+        "hex": "#d9aa17",
         "alpha": 1
       },
       "identity.slate": {
-        "hex": "#989898",
+        "hex": "#8c8c8c",
         "alpha": 1
       },
       "identity.on-coral": {
-        "hex": "#060606",
+        "hex": "#721503",
         "alpha": 1
       },
       "identity.on-iris": {
-        "hex": "#060606",
+        "hex": "#04435e",
         "alpha": 1
       },
       "identity.on-mint": {
-        "hex": "#060606",
+        "hex": "#054a20",
         "alpha": 1
       },
       "identity.on-amber": {
-        "hex": "#060606",
+        "hex": "#4d3a02",
         "alpha": 1
       },
       "identity.on-slate": {
-        "hex": "#060606",
+        "hex": "#070707",
         "alpha": 1
       },
       "identity.on": {
-        "hex": "#060606",
-        "alpha": 1
-      },
-      "accent.hover": {
-        "hex": "#dbdbdb",
-        "alpha": 1
-      },
-      "ink.hover": {
-        "hex": "#6d6d6d",
-        "alpha": 1
-      },
-      "accent.fill": {
-        "hex": "#f5f5f5",
-        "alpha": 1
-      },
-      "accent.fill-hover": {
-        "hex": "#dbdbdb",
-        "alpha": 1
-      },
-      "accent.glow": {
-        "hex": "#9078ff",
-        "alpha": 0.35
-      },
-      "text.link": {
-        "hex": "#f5f5f5",
-        "alpha": 1
-      },
-      "text.disabled": {
-        "hex": "#6d6d6d",
-        "alpha": 1
-      },
-      "fill.hover": {
-        "hex": "#ffffff",
-        "alpha": 0.05
-      },
-      "fill.pressed": {
-        "hex": "#ffffff",
-        "alpha": 0.08
-      },
-      "fill.selected": {
-        "hex": "#ffffff",
-        "alpha": 0.12
-      },
-      "diff.add": {
-        "hex": "#063516",
-        "alpha": 1
-      },
-      "diff.remove": {
-        "hex": "#4d170d",
+        "hex": "#070707",
         "alpha": 1
       }
     }
@@ -5774,34 +7443,48 @@ export default {
   },
   "elevation": {
     "light": {
-      "1": "0 1px 2px oklch(from var(--cs-color-shadow-ambient) l c h / 0.06)",
-      "2": "0 1px 2px oklch(from var(--cs-color-shadow-ambient) l c h / 0.05), 0 4px 12px -2px oklch(from var(--cs-color-shadow-ambient) l c h / 0.08)",
-      "3": "0 2px 4px oklch(from var(--cs-color-shadow-ambient) l c h / 0.04), 0 12px 28px -6px oklch(from var(--cs-color-shadow-ambient) l c h / 0.12)",
-      "4": "0 4px 8px oklch(from var(--cs-color-shadow-ambient) l c h / 0.05), 0 24px 48px -12px oklch(from var(--cs-color-shadow-ambient) l c h / 0.18)",
-      "5": "0 8px 16px oklch(from var(--cs-color-shadow-ambient) l c h / 0.06), 0 40px 80px -16px oklch(from var(--cs-color-shadow-ambient) l c h / 0.28)",
+      "1": "0 1px 2px oklch(0 0 0 / 0.05), 0 4px 12px -6px oklch(0 0 0 / 0.12)",
+      "2": "0 2px 4px oklch(0 0 0 / 0.04), 0 12px 28px -6px oklch(0 0 0 / 0.12)",
+      "3": "0 2px 4px oklch(0 0 0 / 0.04), 0 12px 28px -6px oklch(0 0 0 / 0.12)",
+      "4": "0 4px 12px oklch(0 0 0 / 0.08), 0 28px 64px -16px oklch(0 0 0 / 0.24)",
+      "5": "0 4px 12px oklch(0 0 0 / 0.08), 0 28px 64px -16px oklch(0 0 0 / 0.24)",
+      "edge": "inset 0 0 0 1px var(--cs-color-border-subtle)",
+      "edge-strong": "inset 0 0 0 1px var(--cs-color-border-strong)",
+      "outline": "0 0 0 1px var(--cs-color-border-strong)",
+      "divider": "0 1px 0 var(--cs-color-border-subtle)",
+      "sm": "0 1px 2px oklch(0 0 0 / 0.05), 0 4px 12px -6px oklch(0 0 0 / 0.12)",
+      "md": "0 2px 4px oklch(0 0 0 / 0.04), 0 12px 28px -6px oklch(0 0 0 / 0.12)",
+      "lg": "0 4px 12px oklch(0 0 0 / 0.08), 0 28px 64px -16px oklch(0 0 0 / 0.24)",
+      "card": "0 1px 2px oklch(0 0 0 / 0.05), 0 4px 12px -6px oklch(0 0 0 / 0.12)",
+      "lift": "0 2px 4px oklch(0 0 0 / 0.04), 0 12px 28px -6px oklch(0 0 0 / 0.12)",
+      "well": "0 1px 2px oklch(0 0 0 / 0.05), 0 4px 12px -6px oklch(0 0 0 / 0.12)",
+      "artboard": "0 1px 2px oklch(0 0 0 / 0.05), 0 4px 12px -6px oklch(0 0 0 / 0.12)",
+      "agent": "0 0 0 0 transparent",
       "thumb": "0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.16), 0 3px 8px oklch(from var(--cs-color-shadow-contact) l c h / 0.12)",
       "thumb-sm": "0 2px 6px oklch(from var(--cs-color-shadow-contact) l c h / 0.2)",
-      "thumb-swatch": "inset 0 0 0 1px var(--cs-color-swatch-edge), var(--cs-elevation-thumb), var(--cs-elevation-thumb-sm)",
-      "card": "0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.05), 0 12px 32px -16px oklch(from var(--cs-color-shadow-ambient) l c h / 0.18)",
-      "lift": "0 14px 30px -14px oklch(from var(--cs-color-shadow-ambient) l c h / 0.3)",
-      "well": "0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.05), 0 6px 18px -10px oklch(from var(--cs-color-shadow-ambient) l c h / 0.25)",
-      "agent": "0 8px 30px -12px var(--cs-color-agent-glow)",
-      "artboard": "0 6px 20px -8px oklch(from var(--cs-color-shadow-contact) l c h / 0.2)"
+      "thumb-swatch": "inset 0 0 0 1px var(--cs-color-swatch-edge), var(--cs-elevation-thumb), var(--cs-elevation-thumb-sm)"
     },
     "dark": {
-      "1": "0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.3)",
-      "2": "0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.3), 0 4px 12px -2px oklch(from var(--cs-color-shadow-contact) l c h / 0.35)",
-      "3": "0 2px 4px oklch(from var(--cs-color-shadow-contact) l c h / 0.25), 0 12px 28px -6px oklch(from var(--cs-color-shadow-contact) l c h / 0.45)",
-      "4": "0 4px 8px oklch(from var(--cs-color-shadow-contact) l c h / 0.25), 0 24px 48px -12px oklch(from var(--cs-color-shadow-contact) l c h / 0.55)",
-      "5": "0 8px 16px oklch(from var(--cs-color-shadow-contact) l c h / 0.3), 0 40px 80px -16px oklch(from var(--cs-color-shadow-contact) l c h / 0.65)",
+      "1": "0 1px 2px oklch(0 0 0 / 0.4), 0 6px 14px -8px oklch(0 0 0 / 0.55)",
+      "2": "0 2px 4px oklch(0 0 0 / 0.25), 0 12px 28px -6px oklch(0 0 0 / 0.45)",
+      "3": "0 2px 4px oklch(0 0 0 / 0.25), 0 12px 28px -6px oklch(0 0 0 / 0.45)",
+      "4": "0 6px 16px oklch(0 0 0 / 0.38), 0 30px 70px -16px oklch(0 0 0 / 0.7)",
+      "5": "0 6px 16px oklch(0 0 0 / 0.38), 0 30px 70px -16px oklch(0 0 0 / 0.7)",
+      "edge": "inset 0 0 0 1px var(--cs-color-border-subtle)",
+      "edge-strong": "inset 0 0 0 1px var(--cs-color-border-strong)",
+      "outline": "0 0 0 1px var(--cs-color-border-strong)",
+      "divider": "0 1px 0 var(--cs-color-border-subtle)",
+      "sm": "0 1px 2px oklch(0 0 0 / 0.4), 0 6px 14px -8px oklch(0 0 0 / 0.55)",
+      "md": "0 2px 4px oklch(0 0 0 / 0.25), 0 12px 28px -6px oklch(0 0 0 / 0.45)",
+      "lg": "0 6px 16px oklch(0 0 0 / 0.38), 0 30px 70px -16px oklch(0 0 0 / 0.7)",
+      "card": "0 1px 2px oklch(0 0 0 / 0.4), 0 6px 14px -8px oklch(0 0 0 / 0.55)",
+      "lift": "0 2px 4px oklch(0 0 0 / 0.25), 0 12px 28px -6px oklch(0 0 0 / 0.45)",
+      "well": "0 1px 2px oklch(0 0 0 / 0.4), 0 6px 14px -8px oklch(0 0 0 / 0.55)",
+      "artboard": "0 1px 2px oklch(0 0 0 / 0.4), 0 6px 14px -8px oklch(0 0 0 / 0.55)",
+      "agent": "0 0 0 0 transparent",
       "thumb": "0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.16), 0 3px 8px oklch(from var(--cs-color-shadow-contact) l c h / 0.12)",
       "thumb-sm": "0 2px 6px oklch(from var(--cs-color-shadow-contact) l c h / 0.2)",
-      "thumb-swatch": "inset 0 0 0 1px var(--cs-color-swatch-edge), var(--cs-elevation-thumb), var(--cs-elevation-thumb-sm)",
-      "card": "0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.4), 0 12px 32px -16px oklch(from var(--cs-color-shadow-contact) l c h / 0.6)",
-      "lift": "0 14px 30px -14px oklch(from var(--cs-color-shadow-contact) l c h / 0.7)",
-      "well": "0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.4), 0 6px 18px -10px oklch(from var(--cs-color-shadow-contact) l c h / 0.55)",
-      "agent": "0 8px 30px -12px var(--cs-color-agent-glow)",
-      "artboard": "0 6px 20px -8px oklch(from var(--cs-color-shadow-contact) l c h / 0.5)"
+      "thumb-swatch": "inset 0 0 0 1px var(--cs-color-swatch-edge), var(--cs-elevation-thumb), var(--cs-elevation-thumb-sm)"
     }
   },
   "blur": {
@@ -5902,1131 +7585,406 @@ export default {
   },
   "contrastRules": [
     [
-      "text.primary",
-      "surface.base",
-      7,
-      "neutral: text primary"
-    ],
-    [
-      "text.primary",
-      "surface.raised",
-      7,
-      "neutral: text primary"
-    ],
-    [
-      "text.primary",
-      "bg.app",
-      7,
-      "neutral: text primary"
-    ],
-    [
-      "text.primary",
-      "bg.canvas",
-      7,
-      "neutral: text primary"
-    ],
-    [
-      "text.secondary",
-      "surface.base",
+      "text",
+      "bg",
       4.5,
-      "neutral: text secondary"
+      "text on bg and surfaces"
     ],
     [
-      "text.secondary",
-      "surface.raised",
+      "text",
+      "surface",
       4.5,
-      "neutral: text secondary"
+      "text on bg and surfaces"
     ],
     [
-      "text.secondary",
-      "bg.app",
+      "text",
+      "surface-raised",
       4.5,
-      "neutral: text secondary"
+      "text on bg and surfaces"
     ],
     [
-      "text.secondary",
-      "bg.canvas",
+      "text-secondary",
+      "bg",
       4.5,
-      "neutral: text secondary"
+      "secondary text on bg and surfaces"
     ],
     [
-      "text.tertiary",
-      "surface.base",
+      "text-secondary",
+      "surface",
       4.5,
-      "neutral: text tertiary"
+      "secondary text on bg and surfaces"
     ],
     [
-      "text.tertiary",
-      "surface.raised",
+      "text-secondary",
+      "surface-raised",
       4.5,
-      "neutral: text tertiary"
+      "secondary text on bg and surfaces"
     ],
     [
-      "text.tertiary",
-      "bg.app",
+      "text-inverse",
+      "surface-inverse",
       4.5,
-      "neutral: text tertiary"
+      "label on the ink fill (primary button)"
     ],
     [
-      "text.tertiary",
-      "bg.canvas",
+      "success-on",
+      "success-solid",
       4.5,
-      "neutral: text tertiary"
+      "label on a status fill"
     ],
     [
-      "text.placeholder",
-      "surface.base",
+      "warning-on",
+      "warning-solid",
       4.5,
-      "neutral: placeholder"
+      "label on a status fill"
     ],
     [
-      "text.placeholder",
-      "surface.raised",
+      "danger-on",
+      "danger-solid",
       4.5,
-      "neutral: placeholder"
+      "label on a status fill"
     ],
     [
-      "text.placeholder",
-      "bg.app",
+      "info-on",
+      "info-solid",
       4.5,
-      "neutral: placeholder"
+      "label on a status fill"
     ],
     [
-      "text.placeholder",
-      "bg.canvas",
+      "text-tertiary",
+      "bg",
       4.5,
-      "neutral: placeholder"
-    ],
-    [
-      "border.control",
-      "surface.base",
-      3,
-      "neutral: border control (1.4.11)"
-    ],
-    [
-      "border.control",
-      "surface.raised",
-      3,
-      "neutral: border control (1.4.11)"
-    ],
-    [
-      "border.control",
-      "bg.app",
-      3,
-      "neutral: border control (1.4.11)"
-    ],
-    [
-      "border.control",
-      "bg.canvas",
-      3,
-      "neutral: border control (1.4.11)"
-    ],
-    [
-      "text.tertiary",
-      "neutral.hover@bg.app",
-      4.5,
-      "meta text on a hover fill"
-    ],
-    [
-      "text.tertiary",
-      "neutral.pressed@bg.app",
-      4.5,
-      "meta text on a pressed fill"
-    ],
-    [
-      "text.placeholder",
-      "neutral.well@bg.app",
-      4.5,
-      "placeholder in a sunken field"
-    ],
-    [
-      "text.primary",
-      "neutral.selected@surface.base",
-      7,
-      "selected row"
-    ],
-    [
-      "text.primary",
-      "neutral.selected-hover@surface.base",
-      7,
-      "selected row hover"
-    ],
-    [
-      "text.disabled",
-      "surface.base",
-      3,
-      "disabled, non-essential"
-    ],
-    [
-      "text.secondary",
-      "material.regular@bg.canvas",
-      4.5,
-      "panel text over canvas"
-    ],
-    [
-      "text.tertiary",
-      "material.thick@bg.canvas",
-      4.5,
-      "menu meta over canvas"
-    ],
-    [
-      "text.primary",
-      "material.regular@extra-1.9",
-      4.5,
-      "panel over saturated content"
-    ],
-    [
-      "text.primary",
-      "control.raised",
-      7,
-      "secondary button, segmented thumb"
-    ],
-    [
-      "text.primary",
-      "control.raised-hover",
-      7,
-      "secondary button hover"
-    ],
-    [
-      "text.primary",
-      "surface.translucent",
-      7,
-      "translucent list, field, card"
-    ],
-    [
-      "text.tertiary",
-      "surface.translucent",
-      4.5,
-      "meta text on translucent surface"
-    ],
-    [
-      "control.off",
-      "surface.base",
-      3,
-      "switch off track (1.4.11)"
-    ],
-    [
-      "selection.edge",
-      "surface.base",
-      1.5,
-      "selected edge is visible on surface (paired with a check mark)"
-    ],
-    [
-      "selection.on",
-      "selection.fill",
-      4.5,
-      "selected item: label on the inverted fill"
-    ],
-    [
-      "selection.on",
-      "selection.fill-hover",
-      4.5,
-      "selected item hovered"
-    ],
-    [
-      "selection.on-secondary",
-      "selection.fill",
-      4.5,
-      "selected item: secondary text"
-    ],
-    [
-      "selection.on-secondary",
-      "selection.fill-hover",
-      4.5,
-      "selected item hovered: secondary text"
-    ],
-    [
-      "selection.on-tertiary",
-      "selection.fill",
-      3,
-      "selected item: meta, shortcut, icon"
-    ],
-    [
-      "ink.on",
-      "ink.solid",
-      7,
-      "primary button"
-    ],
-    [
-      "ink.on",
-      "ink.solid-hover",
-      4.5,
-      "primary button hover"
-    ],
-    [
-      "ink.on-muted",
-      "ink.kbd@ink.solid",
-      4.5,
-      "tooltip shortcut"
-    ],
-    [
-      "media.on",
-      "media.scrim@surface.base",
-      4.5,
-      "badge over media"
-    ],
-    [
-      "accent.text",
-      "surface.base",
-      4.5,
-      "slot: text 11 on surface"
-    ],
-    [
-      "accent.text",
-      "accent.soft",
-      4.5,
-      "slot: text 11 on soft 3"
-    ],
-    [
-      "accent.text",
-      "accent.soft-hover",
-      4.5,
-      "slot: text 11 on soft-hover 4"
-    ],
-    [
-      "accent.text",
-      "accent.soft-pressed",
-      4.5,
-      "slot: text 11 on soft-pressed 5"
-    ],
-    [
-      "accent.on",
-      "accent.solid",
-      4.5,
-      "slot: on vs solid 9"
-    ],
-    [
-      "accent.on",
-      "accent.solid-hover",
-      4.5,
-      "slot: on vs solid-hover 10"
-    ],
-    [
-      "accent.graphic",
-      "surface.base",
-      3,
-      "slot: graphic 8 on surface",
+      "meta text",
       "warn"
     ],
     [
-      "success.text",
-      "surface.base",
+      "text-tertiary",
+      "surface",
       4.5,
-      "slot: text 11 on surface"
-    ],
-    [
-      "success.text",
-      "success.soft",
-      4.5,
-      "slot: text 11 on soft 3"
-    ],
-    [
-      "success.text",
-      "success.soft-hover",
-      4.5,
-      "slot: text 11 on soft-hover 4",
-      "warn:light,dark"
-    ],
-    [
-      "success.text",
-      "success.soft-pressed",
-      4.5,
-      "slot: text 11 on soft-pressed 5",
-      "warn:light,dark"
-    ],
-    [
-      "success.on",
-      "success.solid",
-      3,
-      "slot: on vs solid 9"
-    ],
-    [
-      "success.on",
-      "success.solid-hover",
-      3,
-      "slot: on vs solid-hover 10"
-    ],
-    [
-      "success.graphic",
-      "surface.base",
-      3,
-      "slot: graphic 8 on surface",
+      "meta text",
       "warn"
     ],
     [
-      "warning.text",
-      "surface.base",
+      "text-tertiary",
+      "bg-sunken",
       4.5,
-      "slot: text 11 on surface"
-    ],
-    [
-      "warning.text",
-      "warning.soft",
-      4.5,
-      "slot: text 11 on soft 3"
-    ],
-    [
-      "warning.text",
-      "warning.soft-hover",
-      4.5,
-      "slot: text 11 on soft-hover 4",
-      "warn:light,dark"
-    ],
-    [
-      "warning.text",
-      "warning.soft-pressed",
-      4.5,
-      "slot: text 11 on soft-pressed 5",
-      "warn:light,dark"
-    ],
-    [
-      "warning.on",
-      "warning.solid",
-      3,
-      "slot: on vs solid 9"
-    ],
-    [
-      "warning.on",
-      "warning.solid-hover",
-      3,
-      "slot: on vs solid-hover 10"
-    ],
-    [
-      "warning.graphic",
-      "surface.base",
-      3,
-      "slot: graphic 8 on surface",
+      "meta text",
       "warn"
     ],
     [
-      "danger.text",
-      "surface.base",
+      "text",
+      "bg-sunken",
       4.5,
-      "slot: text 11 on surface"
-    ],
-    [
-      "danger.text",
-      "danger.soft",
-      4.5,
-      "slot: text 11 on soft 3"
-    ],
-    [
-      "danger.text",
-      "danger.soft-hover",
-      4.5,
-      "slot: text 11 on soft-hover 4",
-      "warn:light,dark"
-    ],
-    [
-      "danger.text",
-      "danger.soft-pressed",
-      4.5,
-      "slot: text 11 on soft-pressed 5",
-      "warn:light,dark"
-    ],
-    [
-      "danger.on",
-      "danger.solid",
-      4.5,
-      "slot: on vs solid 9"
-    ],
-    [
-      "danger.on",
-      "danger.solid-hover",
-      4.5,
-      "slot: on vs solid-hover 10"
-    ],
-    [
-      "danger.graphic",
-      "surface.base",
-      3,
-      "slot: graphic 8 on surface",
+      "text on a sunken area",
       "warn"
     ],
     [
-      "info.text",
-      "surface.base",
+      "text-secondary",
+      "bg-sunken",
       4.5,
-      "slot: text 11 on surface"
-    ],
-    [
-      "info.text",
-      "info.soft",
-      4.5,
-      "slot: text 11 on soft 3"
-    ],
-    [
-      "info.text",
-      "info.soft-hover",
-      4.5,
-      "slot: text 11 on soft-hover 4",
-      "warn:light,dark"
-    ],
-    [
-      "info.text",
-      "info.soft-pressed",
-      4.5,
-      "slot: text 11 on soft-pressed 5",
-      "warn:light,dark"
-    ],
-    [
-      "info.on",
-      "info.solid",
-      3,
-      "slot: on vs solid 9"
-    ],
-    [
-      "info.on",
-      "info.solid-hover",
-      3,
-      "slot: on vs solid-hover 10"
-    ],
-    [
-      "info.graphic",
-      "surface.base",
-      3,
-      "slot: graphic 8 on surface",
+      "secondary text on a sunken area",
       "warn"
     ],
     [
-      "agent.text",
-      "surface.base",
+      "text",
+      "fill-selected@surface",
       4.5,
-      "slot: text 11 on surface"
-    ],
-    [
-      "agent.text",
-      "agent.soft",
-      4.5,
-      "slot: text 11 on soft 3"
-    ],
-    [
-      "agent.text",
-      "agent.soft-hover",
-      4.5,
-      "slot: text 11 on soft-hover 4",
-      "warn:light,dark"
-    ],
-    [
-      "agent.text",
-      "agent.soft-pressed",
-      4.5,
-      "slot: text 11 on soft-pressed 5",
-      "warn:light,dark"
-    ],
-    [
-      "agent.on",
-      "agent.solid",
-      3,
-      "slot: on vs solid 9"
-    ],
-    [
-      "agent.on",
-      "agent.solid-hover",
-      3,
-      "slot: on vs solid-hover 10"
-    ],
-    [
-      "agent.graphic",
-      "surface.base",
-      3,
-      "slot: graphic 8 on surface",
+      "selected row",
       "warn"
     ],
     [
-      "neutral.text",
-      "surface.base",
+      "success-text",
+      "bg",
       4.5,
-      "slot: text 11 on surface"
-    ],
-    [
-      "neutral.on",
-      "neutral.solid",
-      3,
-      "slot: on vs solid 9"
-    ],
-    [
-      "selection.on",
-      "neutral.solid",
-      4.5,
-      "selected choice card, solid fill",
-      "warn:dark"
-    ],
-    [
-      "selection.on",
-      "neutral.solid-hover",
-      4.5,
-      "selected choice card, solid fill, hover",
-      "warn:dark"
-    ],
-    [
-      "selection.on-secondary",
-      "neutral.solid",
-      4.5,
-      "selected choice card, solid fill, secondary text",
-      "warn:dark"
-    ],
-    [
-      "selection.on-secondary",
-      "neutral.solid-hover",
-      4.5,
-      "selected choice card, solid fill, secondary text, hover",
-      "warn:dark"
-    ],
-    [
-      "neutral.graphic",
-      "surface.base",
-      3,
-      "slot: graphic 8 on surface"
-    ],
-    [
-      "text.link",
-      "surface.base",
-      4.5,
-      "AA link"
-    ],
-    [
-      "text.secondary",
-      "accent.soft",
-      4.5,
-      "selected choice card text"
-    ],
-    [
-      "text.secondary",
-      "accent.tint",
-      4.5,
-      "selected action card"
-    ],
-    [
-      "focus.ring",
-      "surface.base",
-      3,
-      "focus indicator (2.4.11)"
-    ],
-    [
-      "focus.ring",
-      "surface.raised",
-      3,
-      "focus indicator on raised"
-    ],
-    [
-      "focus.ring",
-      "bg.canvas",
-      3,
-      "focus indicator on canvas"
-    ],
-    [
-      "required.mark",
-      "surface.base",
-      4.5,
-      "required mark"
-    ],
-    [
-      "text.primary",
-      "diff.add-bg",
-      7,
-      "diff line"
-    ],
-    [
-      "text.primary",
-      "diff.remove-bg",
-      7,
-      "diff line"
-    ],
-    [
-      "diff.add-text",
-      "diff.add-bg",
-      4.5,
-      "diff sign"
-    ],
-    [
-      "diff.remove-text",
-      "diff.remove-bg",
-      4.5,
-      "diff sign"
-    ],
-    [
-      "syntax.foreground",
-      "surface.base",
-      4.5,
-      "syntax on code surface"
-    ],
-    [
-      "syntax.foreground",
-      "diff.add-bg",
-      4.5,
-      "syntax on an added line"
-    ],
-    [
-      "syntax.foreground",
-      "diff.remove-bg",
-      4.5,
-      "syntax on a removed line"
-    ],
-    [
-      "syntax.keyword",
-      "surface.base",
-      4.5,
-      "syntax on code surface"
-    ],
-    [
-      "syntax.keyword",
-      "diff.add-bg",
-      4.5,
-      "syntax on an added line"
-    ],
-    [
-      "syntax.keyword",
-      "diff.remove-bg",
-      4.5,
-      "syntax on a removed line"
-    ],
-    [
-      "syntax.string",
-      "surface.base",
-      4.5,
-      "syntax on code surface"
-    ],
-    [
-      "syntax.string",
-      "diff.add-bg",
-      4.5,
-      "syntax on an added line"
-    ],
-    [
-      "syntax.string",
-      "diff.remove-bg",
-      4.5,
-      "syntax on a removed line"
-    ],
-    [
-      "syntax.property",
-      "surface.base",
-      4.5,
-      "syntax on code surface"
-    ],
-    [
-      "syntax.property",
-      "diff.add-bg",
-      4.5,
-      "syntax on an added line"
-    ],
-    [
-      "syntax.property",
-      "diff.remove-bg",
-      4.5,
-      "syntax on a removed line"
-    ],
-    [
-      "syntax.comment",
-      "surface.base",
-      4.5,
-      "syntax on code surface"
-    ],
-    [
-      "syntax.comment",
-      "diff.add-bg",
-      4.5,
-      "syntax on an added line"
-    ],
-    [
-      "syntax.comment",
-      "diff.remove-bg",
-      4.5,
-      "syntax on a removed line"
-    ],
-    [
-      "syntax.number",
-      "surface.base",
-      4.5,
-      "syntax on code surface"
-    ],
-    [
-      "syntax.number",
-      "diff.add-bg",
-      4.5,
-      "syntax on an added line"
-    ],
-    [
-      "syntax.number",
-      "diff.remove-bg",
-      4.5,
-      "syntax on a removed line"
-    ],
-    [
-      "syntax.function",
-      "surface.base",
-      4.5,
-      "syntax on code surface"
-    ],
-    [
-      "syntax.function",
-      "diff.add-bg",
-      4.5,
-      "syntax on an added line"
-    ],
-    [
-      "syntax.function",
-      "diff.remove-bg",
-      4.5,
-      "syntax on a removed line"
-    ],
-    [
-      "syntax.type",
-      "surface.base",
-      4.5,
-      "syntax on code surface"
-    ],
-    [
-      "syntax.type",
-      "diff.add-bg",
-      4.5,
-      "syntax on an added line"
-    ],
-    [
-      "syntax.type",
-      "diff.remove-bg",
-      4.5,
-      "syntax on a removed line"
-    ],
-    [
-      "syntax.operator",
-      "surface.base",
-      4.5,
-      "syntax on code surface"
-    ],
-    [
-      "syntax.operator",
-      "diff.add-bg",
-      4.5,
-      "syntax on an added line"
-    ],
-    [
-      "syntax.operator",
-      "diff.remove-bg",
-      4.5,
-      "syntax on a removed line"
-    ],
-    [
-      "syntax.punctuation",
-      "surface.base",
-      4.5,
-      "syntax on code surface"
-    ],
-    [
-      "syntax.punctuation",
-      "diff.add-bg",
-      4.5,
-      "syntax on an added line"
-    ],
-    [
-      "syntax.punctuation",
-      "diff.remove-bg",
-      4.5,
-      "syntax on a removed line"
-    ],
-    [
-      "syntax.tag",
-      "surface.base",
-      4.5,
-      "syntax on code surface"
-    ],
-    [
-      "syntax.tag",
-      "diff.add-bg",
-      4.5,
-      "syntax on an added line"
-    ],
-    [
-      "syntax.tag",
-      "diff.remove-bg",
-      4.5,
-      "syntax on a removed line"
-    ],
-    [
-      "syntax.attr",
-      "surface.base",
-      4.5,
-      "syntax on code surface"
-    ],
-    [
-      "syntax.attr",
-      "diff.add-bg",
-      4.5,
-      "syntax on an added line"
-    ],
-    [
-      "syntax.attr",
-      "diff.remove-bg",
-      4.5,
-      "syntax on a removed line"
-    ],
-    [
-      "syntax.regexp",
-      "surface.base",
-      4.5,
-      "syntax on code surface"
-    ],
-    [
-      "syntax.regexp",
-      "diff.add-bg",
-      4.5,
-      "syntax on an added line"
-    ],
-    [
-      "syntax.regexp",
-      "diff.remove-bg",
-      4.5,
-      "syntax on a removed line"
-    ],
-    [
-      "syntax.link",
-      "surface.base",
-      4.5,
-      "syntax on code surface"
-    ],
-    [
-      "syntax.link",
-      "diff.add-bg",
-      4.5,
-      "syntax on an added line"
-    ],
-    [
-      "syntax.link",
-      "diff.remove-bg",
-      4.5,
-      "syntax on a removed line"
-    ],
-    [
-      "syntax.heading",
-      "surface.base",
-      4.5,
-      "syntax on code surface"
-    ],
-    [
-      "syntax.heading",
-      "diff.add-bg",
-      4.5,
-      "syntax on an added line"
-    ],
-    [
-      "syntax.heading",
-      "diff.remove-bg",
-      4.5,
-      "syntax on a removed line"
-    ],
-    [
-      "ansi.red",
-      "surface.base",
-      4.5,
-      "ANSI normal colour on the code surface"
-    ],
-    [
-      "ansi.green",
-      "surface.base",
-      4.5,
-      "ANSI normal colour on the code surface"
-    ],
-    [
-      "ansi.yellow",
-      "surface.base",
-      4.5,
-      "ANSI normal colour on the code surface"
-    ],
-    [
-      "ansi.blue",
-      "surface.base",
-      4.5,
-      "ANSI normal colour on the code surface"
-    ],
-    [
-      "ansi.magenta",
-      "surface.base",
-      4.5,
-      "ANSI normal colour on the code surface"
-    ],
-    [
-      "ansi.cyan",
-      "surface.base",
-      4.5,
-      "ANSI normal colour on the code surface"
-    ],
-    [
-      "ansi.white",
-      "surface.base",
-      4.5,
-      "ANSI normal colour on the code surface"
-    ],
-    [
-      "ansi.black",
-      "surface.base",
-      3,
-      "ANSI colour on the code surface",
+      "status text on bg",
       "warn"
     ],
     [
-      "ansi.bright-black",
-      "surface.base",
-      3,
-      "ANSI colour on the code surface",
-      "warn"
-    ],
-    [
-      "ansi.bright-red",
-      "surface.base",
-      3,
-      "ANSI colour on the code surface",
-      "warn"
-    ],
-    [
-      "ansi.bright-green",
-      "surface.base",
-      3,
-      "ANSI colour on the code surface",
-      "warn"
-    ],
-    [
-      "ansi.bright-yellow",
-      "surface.base",
-      3,
-      "ANSI colour on the code surface",
-      "warn"
-    ],
-    [
-      "ansi.bright-blue",
-      "surface.base",
-      3,
-      "ANSI colour on the code surface",
-      "warn"
-    ],
-    [
-      "ansi.bright-magenta",
-      "surface.base",
-      3,
-      "ANSI colour on the code surface",
-      "warn"
-    ],
-    [
-      "ansi.bright-cyan",
-      "surface.base",
-      3,
-      "ANSI colour on the code surface",
-      "warn"
-    ],
-    [
-      "ansi.bright-white",
-      "surface.base",
-      3,
-      "ANSI colour on the code surface",
-      "warn"
-    ],
-    [
-      "chart.1",
-      "surface.base",
-      3,
-      "chart series",
-      "warn"
-    ],
-    [
-      "chart.2",
-      "surface.base",
-      3,
-      "chart series",
-      "warn"
-    ],
-    [
-      "chart.3",
-      "surface.base",
-      3,
-      "chart series",
-      "warn"
-    ],
-    [
-      "chart.4",
-      "surface.base",
-      3,
-      "chart series",
-      "warn"
-    ],
-    [
-      "chart.5",
-      "surface.base",
-      3,
-      "chart series",
-      "warn"
-    ],
-    [
-      "chart.6",
-      "surface.base",
-      3,
-      "chart series",
-      "warn"
-    ],
-    [
-      "canvas.handle",
-      "canvas.selection",
-      3,
-      "handle fill vs outline"
-    ],
-    [
-      "canvas.guide-on",
-      "canvas.guide",
+      "success-text",
+      "surface",
       4.5,
-      "measurement label"
+      "status text on surface",
+      "warn"
     ],
     [
-      "canvas.selection-on",
-      "canvas.selection",
+      "success-text",
+      "success-wash",
       4.5,
-      "selection size label"
+      "status text on its wash",
+      "warn"
     ],
     [
-      "canvas.label",
-      "bg.canvas",
-      4.5,
-      "frame label"
+      "success",
+      "surface",
+      3,
+      "status mark on surface",
+      "warn"
     ],
     [
-      "identity.on-coral",
-      "identity.coral",
+      "warning-text",
+      "bg",
       4.5,
-      "avatar initials"
+      "status text on bg",
+      "warn"
     ],
     [
-      "identity.on-iris",
-      "identity.iris",
+      "warning-text",
+      "surface",
       4.5,
-      "avatar initials"
+      "status text on surface",
+      "warn"
     ],
     [
-      "identity.on-mint",
-      "identity.mint",
+      "warning-text",
+      "warning-wash",
       4.5,
-      "avatar initials"
+      "status text on its wash",
+      "warn"
     ],
     [
-      "identity.on-amber",
-      "identity.amber",
-      4.5,
-      "avatar initials"
+      "warning",
+      "surface",
+      3,
+      "status mark on surface",
+      "warn"
     ],
     [
-      "identity.on-slate",
-      "identity.slate",
+      "danger-text",
+      "bg",
       4.5,
-      "avatar initials"
+      "status text on bg",
+      "warn"
     ],
     [
-      "category.component",
-      "surface.base",
+      "danger-text",
+      "surface",
       4.5,
-      "main component label"
+      "status text on surface",
+      "warn"
     ],
     [
-      "category.component",
-      "category.component-soft",
+      "danger-text",
+      "danger-wash",
       4.5,
-      "main component tag"
+      "status text on its wash",
+      "warn"
+    ],
+    [
+      "danger",
+      "surface",
+      3,
+      "status mark on surface",
+      "warn"
+    ],
+    [
+      "info-text",
+      "bg",
+      4.5,
+      "status text on bg",
+      "warn"
+    ],
+    [
+      "info-text",
+      "surface",
+      4.5,
+      "status text on surface",
+      "warn"
+    ],
+    [
+      "info-text",
+      "info-wash",
+      4.5,
+      "status text on its wash",
+      "warn"
+    ],
+    [
+      "info",
+      "surface",
+      3,
+      "status mark on surface",
+      "warn"
+    ],
+    [
+      "category-green",
+      "surface",
+      3,
+      "category mark on surface",
+      "warn"
+    ],
+    [
+      "category-green-ink",
+      "category-green-face",
+      4.5,
+      "ink on a category face",
+      "warn"
+    ],
+    [
+      "category-yellow",
+      "surface",
+      3,
+      "category mark on surface",
+      "warn"
+    ],
+    [
+      "category-yellow-ink",
+      "category-yellow-face",
+      4.5,
+      "ink on a category face",
+      "warn"
+    ],
+    [
+      "category-coral",
+      "surface",
+      3,
+      "category mark on surface",
+      "warn"
+    ],
+    [
+      "category-coral-ink",
+      "category-coral-face",
+      4.5,
+      "ink on a category face",
+      "warn"
+    ],
+    [
+      "category-blue",
+      "surface",
+      3,
+      "category mark on surface",
+      "warn"
+    ],
+    [
+      "category-blue-ink",
+      "category-blue-face",
+      4.5,
+      "ink on a category face",
+      "warn"
+    ],
+    [
+      "category-purple",
+      "surface",
+      3,
+      "category mark on surface",
+      "warn"
+    ],
+    [
+      "category-purple-ink",
+      "category-purple-face",
+      4.5,
+      "ink on a category face",
+      "warn"
+    ],
+    [
+      "category-cobalt",
+      "surface",
+      3,
+      "category mark on surface",
+      "warn"
+    ],
+    [
+      "category-cobalt-ink",
+      "category-cobalt-face",
+      4.5,
+      "ink on a category face",
+      "warn"
+    ],
+    [
+      "category-teal",
+      "surface",
+      3,
+      "category mark on surface",
+      "warn"
+    ],
+    [
+      "category-teal-ink",
+      "category-teal-face",
+      4.5,
+      "ink on a category face",
+      "warn"
+    ],
+    [
+      "category-orange",
+      "surface",
+      3,
+      "category mark on surface",
+      "warn"
+    ],
+    [
+      "category-orange-ink",
+      "category-orange-face",
+      4.5,
+      "ink on a category face",
+      "warn"
+    ],
+    [
+      "category-pink",
+      "surface",
+      3,
+      "category mark on surface",
+      "warn"
+    ],
+    [
+      "category-pink-ink",
+      "category-pink-face",
+      4.5,
+      "ink on a category face",
+      "warn"
+    ],
+    [
+      "syntax-keyword",
+      "surface",
+      4.5,
+      "syntax on the code surface",
+      "warn"
+    ],
+    [
+      "syntax-string",
+      "surface",
+      4.5,
+      "syntax on the code surface",
+      "warn"
+    ],
+    [
+      "syntax-property",
+      "surface",
+      4.5,
+      "syntax on the code surface",
+      "warn"
+    ],
+    [
+      "syntax-number",
+      "surface",
+      4.5,
+      "syntax on the code surface",
+      "warn"
+    ],
+    [
+      "syntax-function",
+      "surface",
+      4.5,
+      "syntax on the code surface",
+      "warn"
+    ],
+    [
+      "syntax-type",
+      "surface",
+      4.5,
+      "syntax on the code surface",
+      "warn"
+    ],
+    [
+      "syntax-comment",
+      "surface",
+      4.5,
+      "syntax on the code surface",
+      "warn"
+    ],
+    [
+      "focus-ring",
+      "surface",
+      3,
+      "focus indicator",
+      "warn"
     ]
   ]
 };

@@ -2,7 +2,7 @@
 
 Caustic은 데스크톱 에이전트 런타임 Fresnel의 디자인 시스템이다. 2.0은 1.0 기반을 대신한다. 1.0은 유리 재질과 살아 있는 강조 색상을 쓰는 디자인 스튜디오를 전제로 했다. 2.0은 Fresnel이 실제로 그리는 화면에서 출발해 더 작은 체계를 만든다.
 
-**상태.** 이 문서는 브랜치 `fresnel-ds`의 정책이다. 1단계 전까지 `packages/tokens/src/tokens.mjs`는 1.0 토큰을 그대로 낸다. 1단계에서 토큰을 바꾸고, Fresnel이 옮겨 올 때까지 1.0 이름을 별칭으로 남긴다. 계획과 결정, 옛 이름과 새 이름의 대응은 Fresnel 저장소의 `docs/review/design-system/`에 있다(`base.md`, `caustic-plan.md`, `base-mapping.md`, `shared-components.md`).
+**상태.** 이 문서는 브랜치 `fresnel-ds`의 정책이다. 1단계에서 색과 그림자를 2.0 값으로 바꿨다(`tokens.mjs`의 `primitives`, `semantic`, `legacy`, `elevation`). 1.0 색 이름 198개는 2.0 토큰을 가리키는 별칭으로 남고, 5단계에서 지운다. 간격, 모서리, 글 스타일은 1.0 클래스 이름과 값이 겹치므로(`p-4`가 1.0에서는 16px, 2.0에서는 4px) 2단계에서 클래스 이름 변환과 함께 바꾼다. 그때까지 이 세 척도는 1.0 값이다. 계획과 결정, 옛 이름과 새 이름의 대응은 Fresnel 저장소의 `docs/review/design-system/`에 있다(`base.md`, `caustic-plan.md`, `base-mapping.md`, `shared-components.md`).
 
 **1.0 색은 남기지 않는다.** 1.0의 색은 모두 Fresnel 기준 색으로 바뀐다. Lagoon 강조색과 에이전트 색 스펙트럼도 없앤다.
 
