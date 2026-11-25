@@ -40,14 +40,14 @@ export default defineFixture({
           <FloatingBarSeparator />
           <FloatingBarGroup>
             <FloatingBarItem aria-label="Comment C, 3 open" icon={<MessageCircle />} badge="3" />
-            <FloatingBarItem aria-label="Ask agent" icon={<WandSparkles />} agent />
+            <FloatingBarItem aria-label="Ask agent" icon={<WandSparkles />} />
           </FloatingBarGroup>
         </FloatingBar>
         <FloatingBar label="Canvas options" size="md">
           <FloatingBarItem aria-label="Show grid" icon={<Grid3x3 />} pressed />
           <FloatingBarItem aria-label="Snap to grid" icon={<Magnet />} pressed={false} />
           <FloatingBarSeparator />
-          <ZoomControl value="64%" appearance="bare" label="Zoom" zoomOutLabel="Zoom out" zoomInLabel="Zoom in" />
+          <ZoomControl value="64%" variant="ghost" label="Zoom" zoomOutLabel="Zoom out" zoomInLabel="Zoom in" />
         </FloatingBar>
       </div>
     ),
@@ -68,7 +68,7 @@ export default defineFixture({
           <FloatingBarSeparator />
           <FloatingBarGroup>
             <FloatingBarItem aria-label="Comment C, 3 open" icon={<MessageCircle />} badge="3" />
-            <FloatingBarItem aria-label="Ask agent" icon={<WandSparkles />} agent />
+            <FloatingBarItem aria-label="Ask agent" icon={<WandSparkles />} />
           </FloatingBarGroup>
         </FloatingBar>
       </div>
@@ -81,7 +81,7 @@ export default defineFixture({
           <FloatingBarItem aria-label="Frame" icon={<Frame />} />
           <FloatingBarItem aria-label="Text" icon={<Type />} />
           <FloatingBarSeparator />
-          <FloatingBarItem aria-label="Ask agent" icon={<WandSparkles />} agent />
+          <FloatingBarItem aria-label="Ask agent" icon={<WandSparkles />} />
         </FloatingBar>
       </div>
     ),

@@ -1,3 +1,4 @@
+import { DotOrb } from '../../effects/dot-orb.tsx';
 import { defineFixture } from '../../lib/fixture.ts';
 import { Button } from '../button/index.ts';
 import { CardFooter, CardMeta, CardSpacer } from '../card/index.ts';
@@ -7,7 +8,7 @@ const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(-
 
 export default defineFixture({
   id: 'card-stat',
-  frame: children => <div className="w-320 bg-bg-canvas p-16">{children}</div>,
+  frame: children => <div className="w-320 bg-bg p-16">{children}</div>,
   render: props => {
     const p = props as Partial<CardStatProps>;
     return (
@@ -26,7 +27,8 @@ export default defineFixture({
         />
         <CardStat label="Contrast issues" value="0" unit="of 96" delta="3 fixed" deltaDirection="down" deltaNote="today" />
         <CardStat
-          label={<><span aria-hidden className="orb orb-dot" />Agent rounds</>} value="3,912" deltaTone="bad" delta="18%" deltaNote="over budget pace"
+          label={<><span className="inline-flex h-18 items-center"><DotOrb state="working" tone="ink" kind="progress" size={12} /></span>Agent rounds</>}
+          value="3,912" tone="danger" delta="18%" deltaNote="over budget pace"
         >
           <CardFooter footer="divided">
             <CardMeta>Limit 5,000</CardMeta>

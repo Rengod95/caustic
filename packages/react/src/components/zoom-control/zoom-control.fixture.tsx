@@ -19,7 +19,7 @@ export default defineFixture({
           </SegmentedControl>
         </div>
         <div className="flex flex-wrap items-center gap-8">
-          <ZoomControl value="64%" variant="glass" readout="static" size="sm" label="Zoom" zoomOutLabel="Zoom out" zoomInLabel="Zoom in" />
+          <ZoomControl value="64%" variant="solid" readout="static" size="sm" label="Zoom" zoomOutLabel="Zoom out" zoomInLabel="Zoom in" />
           <Button variant="outline" radius="full" size="sm" iconStart={<Play />}>Preview</Button>
         </div>
       </>

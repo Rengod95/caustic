@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import type { Size } from '../../lib/common-props.ts';
+import type { BlockRadius2, Shadow2, Size, Tone2 } from '../../lib/common-props.ts';
 
 /** Card size: the common scale, plus the deprecated names regular (= md) and compact (= sm). */
 export type CardSize = Size | 'regular' | 'compact';
@@ -7,31 +7,101 @@ export type CardSize = Size | 'regular' | 'compact';
 /** Maps the deprecated regular / compact names onto the common size scale. */
 export const cardSize = (size?: CardSize | null): Size | undefined => (size === 'regular' ? 'md' : size === 'compact' ? 'sm' : (size ?? undefined));
 
-/** The skins of the one card root (Card, CardLink and CardChoice take the same set). */
-export type CardVariant = 'surface' | 'plain' | 'glass' | 'outline' | 'dashed' | 'well' | 'agent' | 'spotlight' | 'feature' | 'solid' | 'soft' | 'ghost';
+/** The emphasis of the one card root (Card, CardLink and CardChoice take the same set), strongest first after the resting card. */
+export type CardVariant = 'surface' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'dashed' | 'well';
+
+/** @deprecated 1.0 values, removed in phase 5. Mapped by toCardVariant. */
+export type LegacyCardVariant = 'plain' | 'glass' | 'agent' | 'spotlight' | 'feature';
+/** @deprecated 1.0 values, removed in phase 5. Mapped by toCardTone to neutral. */
+export type LegacyCardTone = 'accent' | 'agent';
+/** @deprecated 1.0 values, removed in phase 5. Mapped by toCardRadius: 2xs → xs, 2xl → md, 3xl → lg, 4xl → xl, full → xl. */
+export type LegacyCardRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'full';
+/** @deprecated 1.0 values, removed in phase 5. Mapped by toCardShadow: 1 → sm, 2 and 3 → md, 4 and 5 → lg. */
+export type LegacyCardShadow = '1' | '2' | '3' | '4' | '5';
+/** The root's layout: hug stacks the sections from the top (default), fill spreads them over the height. */
+export type CardLayout = 'hug' | 'fill';
+
+/** Deprecated 1.0 values map to the nearest 2.0 value before the cva calls, so the cva only sees 2.0 keys. */
+export function toCardTone(tone: Tone2 | LegacyCardTone | undefined): Tone2 | undefined {
+  return tone === 'accent' || tone === 'agent' ? 'neutral' : tone;
+}
+
+export function toCardVariant(variant: CardVariant | LegacyCardVariant | undefined): CardVariant | undefined {
+  switch (variant) {
+    case 'plain':
+      return 'ghost';
+    case 'glass':
+    case 'agent':
+    case 'spotlight':
+    case 'feature':
+      return 'surface';
+    default:
+      return variant;
+  }
+}
+
+export function toCardRadius(radius: BlockRadius2 | LegacyCardRadius | undefined): BlockRadius2 | undefined {
+  switch (radius) {
+    case '2xs':
+      return 'xs';
+    case '2xl':
+      return 'md';
+    case '3xl':
+      return 'lg';
+    case '4xl':
+    case 'full':
+      return 'xl';
+    default:
+      return radius;
+  }
+}
+
+/** glass kept its elevation 2 (md) when no shadow is set. */
+export function toCardShadow(shadow: Shadow2 | LegacyCardShadow | undefined, variant: CardVariant | LegacyCardVariant | undefined): Shadow2 | undefined {
+  switch (shadow) {
+    case '1':
+      return 'sm';
+    case '2':
+    case '3':
+      return 'md';
+    case '4':
+    case '5':
+      return 'lg';
+    case undefined:
+      return variant === 'glass' ? 'md' : undefined;
+    default:
+      return shadow;
+  }
+}
+
+const OVERLAY_HOVER = 'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]';
+const OVERLAY_PRESSED = 'active:bg-[image:linear-gradient(var(--cs-color-fill-pressed),var(--cs-color-fill-pressed))]';
+
+/** Solid cards: the text parts take the on-colour set on the root (--card-on). Nested controls keep their own colours. */
+const SOLID_PARTS = [
+  '[&_[data-slot=card-eyebrow]]:text-(--card-on)', '[&_[data-slot=card-title]]:text-(--card-on)', '[&_[data-slot=card-description]]:text-(--card-on)',
+  '[&_[data-slot=card-body]]:text-(--card-on)', '[&_[data-slot=card-meta]]:text-(--card-on)', '[&_[data-slot=card-headline]]:text-(--card-on)',
+  '[&_[data-slot=card-arrow]]:text-(--card-on)',
+].join(' ');
 
 /**
- * Card root: the one inset and the one gap, stepped by size (xs 8 / 6, sm 12 / 8, md 15 x 14 / 10, lg 20 / 12), and the
- * skin (variant). Each skin keeps the look its former component had (round 1–3 owner decisions):
- * - surface (default): opaque surface.base with the 1px inset border.subtle hairline; a non-neutral tone tints the hairline.
- *   With a CardCover the hairline is an outer ring (the picture would cover an inset one) and the card clips its media.
- * - plain / ghost: the transparent base, no fill or edge.
- * - glass: the regular material (solid fill, no blur) at elevation 2, not the overlay step 3; glass is not toned.
- * - outline: border.default edge that strengthens to border.strong on hover; the text steps down to the hairline
- *   (title ui-lg, description tertiary; owner 2026-10-27). A tone colours the edge.
- * - dashed: the add card: 1px dashed border.strong outline inside the edge, content centred, secondary text.
- * - well: double bezel: a neutral.well shell with a 4px bezel (size steps it 2 / 3 / 4 / 6) and no gap; holds a CardPanel.
- * - agent: unapplied agent output: spectrum rim, agent glow and an agent.tint header wash (owner 2026-10-27); not toned.
- *   It also lights the CardOrb (the orb is part of the agent skin, P2).
- * - spotlight: surface lit by a pointer-following glow (tone soft) and rim (tone border-strong); accent when tone is unset.
- * - feature: surface with a quiet corner glow (tone soft); accent when tone is unset.
- * - solid / soft: the tone solid / soft fill (solid turns the card text parts to the tone on colour).
+ * The card root: the one inset and the one gap, stepped by size (xs 8 / 6, sm 12 / 8, md 15 x 14 / 10, lg 20 / 12), its
+ * radius, its elevation and its emphasis (variant) with the tone. See the spec for the meaning of each value.
+ * - surface (default): surface fill with the 1px inside line (shadow-edge). A non-neutral tone replaces the line with its inset ring.
+ * - solid: the tone solid fill, the text parts take the on-colour. neutral is ink (surface-inverse with text-inverse).
+ * - subtle: the soft face with the 1px tone edge (inset ring).
+ * - soft: the tone wash, no edge.
+ * - outline: no fill, a 1px edge (border; border-strong on hover); a tone takes the tone edge. Quieter text.
+ * - ghost: transparent, no edge.
+ * - dashed: the add card, a dashed outline, centred, secondary text. Component-specific.
+ * - well: the double bezel: a surface-muted shell with a surface panel inside (CardPanel). Component-specific.
+ * A cover (CardCover) pulls the edge out: the card draws its line as an outer ring, because the picture covers an inside one.
  */
 export const cardVariants = cva(
   [
-    'group/card relative flex min-w-0 flex-col rounded-lg font-ui text-text-primary [--card-cover-panel:var(--cs-color-surface-base)]',
+    'group/card relative flex min-w-0 flex-col font-ui text-text [--card-cover-panel:var(--cs-color-surface)]',
     'has-[[data-slot=card-cover]]:overflow-hidden',
-    'has-[[data-slot=card-cover][data-layout=overlay]]:gap-0 has-[[data-slot=card-cover][data-layout=overlay]]:p-0 has-[[data-slot=card-cover][data-layout=overlay]]:text-media-on',
+    'has-[[data-slot=card-cover][data-layout=overlay]]:gap-0 has-[[data-slot=card-cover][data-layout=overlay]]:p-0 has-[[data-slot=card-cover][data-layout=overlay]]:text-text-inverse',
   ],
   {
     variants: {
@@ -41,190 +111,118 @@ export const cardVariants = cva(
         md: 'gap-10 px-inset-regular-x py-inset-regular-y',
         lg: 'gap-12 p-20',
       },
-      tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
+      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       variant: {
-        surface: 'bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] has-[[data-slot=card-cover]]:shadow-[0_0_0_1px_var(--cs-color-border-subtle)]',
-        plain: '',
-        ghost: '',
-        glass: 'glass [--cs-shadow:var(--cs-elevation-2)] [--card-cover-panel:var(--cs-color-material-regular)]',
-        outline: [
-          // transition-shadow, not transition-control: a CardLink adds its own list, and tailwind-merge drops this one there.
-          'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border-default)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]',
-          '[&_[data-slot=card-title]]:text-body font-medium [&_[data-slot=card-description]]:text-text-tertiary',
-        ],
-        dashed: 'min-h-card-add flex-row items-center justify-center gap-6 bg-transparent text-body text-text-secondary outline-1 -outline-offset-1 outline-dashed outline-border-strong',
-        well: 'gap-0 bg-neutral-well p-4 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] [--card-cover-panel:var(--cs-color-neutral-well)]',
-        agent: 'bg-surface-base agent-rim shadow-agent bg-linear-to-b from-agent-tint to-surface-base to-45% [&_[data-slot=card-orb]]:orb',
-        spotlight: [
-          'isolate overflow-hidden bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
-          'before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:opacity-0 before:transition-opacity before:duration-base before:content-[""]',
-          'before:bg-[radial-gradient(var(--cs-size-spotlight-glow)_circle_at_var(--mx,50%)_var(--my,0%),var(--cs-color-accent-soft),transparent_60%)]',
-          'after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:p-[1px] after:opacity-0 after:transition-opacity after:duration-base after:content-[""]',
-          'after:bg-[radial-gradient(var(--cs-size-spotlight-rim)_circle_at_var(--mx,50%)_var(--my,0%),var(--cs-color-accent-border-strong),transparent_70%)]',
-          'after:[-webkit-mask:linear-gradient(var(--cs-color-text-primary)_0_0)_content-box,linear-gradient(var(--cs-color-text-primary)_0_0)] after:[-webkit-mask-composite:xor]',
-          'after:[mask:linear-gradient(var(--cs-color-text-primary)_0_0)_content-box_exclude,linear-gradient(var(--cs-color-text-primary)_0_0)]',
-          'hover:before:opacity-100 hover:after:opacity-100',
-        ],
-        feature: [
-          'isolate overflow-hidden bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
-          'before:pointer-events-none before:absolute before:-top-[40%] before:-right-[30%] before:-z-10 before:aspect-square before:w-4/5 before:rounded-full before:content-[""]',
-          'before:bg-[radial-gradient(closest-side,var(--cs-color-accent-soft),transparent)]',
-        ],
+        surface: 'bg-surface',
         solid: '',
+        subtle: '',
         soft: '',
+        outline: 'bg-transparent font-medium transition-[box-shadow] duration-quick ease-out [&_[data-slot=card-title]]:text-body [&_[data-slot=card-description]]:text-text-tertiary',
+        ghost: 'bg-transparent',
+        dashed: 'min-h-card-add flex-row items-center justify-center gap-6 bg-transparent text-body text-text-secondary outline-1 -outline-offset-1 outline-dashed outline-border-strong',
+        well: 'gap-0 bg-surface-muted p-4 [--card-cover-panel:var(--cs-color-surface-muted)]',
       },
-      fill: { hug: '', fill: 'justify-between' },
+      radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' },
+      shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
+      layout: { hug: '', fill: 'justify-between' },
     },
     compoundVariants: [
-      // surface: a non-neutral tone tints the hairline
-      { variant: 'surface', tone: 'accent', class: 'shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)] has-[[data-slot=card-cover]]:shadow-[0_0_0_1px_var(--cs-color-accent-border)]' },
-      { variant: 'surface', tone: 'success', class: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-border)] has-[[data-slot=card-cover]]:shadow-[0_0_0_1px_var(--cs-color-success-border)]' },
-      { variant: 'surface', tone: 'warning', class: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)] has-[[data-slot=card-cover]]:shadow-[0_0_0_1px_var(--cs-color-warning-border)]' },
-      { variant: 'surface', tone: 'danger', class: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)] has-[[data-slot=card-cover]]:shadow-[0_0_0_1px_var(--cs-color-danger-border)]' },
-      { variant: 'surface', tone: 'info', class: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-border)] has-[[data-slot=card-cover]]:shadow-[0_0_0_1px_var(--cs-color-info-border)]' },
-      { variant: 'surface', tone: 'agent', class: 'shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)] has-[[data-slot=card-cover]]:shadow-[0_0_0_1px_var(--cs-color-agent-border)]' },
-      // outline: tone edge, border-strong on hover
-      { variant: 'outline', tone: 'accent', class: 'shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-accent-border-strong)]' },
-      { variant: 'outline', tone: 'success', class: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-border)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-success-border-strong)]' },
-      { variant: 'outline', tone: 'warning', class: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-warning-border-strong)]' },
-      { variant: 'outline', tone: 'danger', class: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-danger-border-strong)]' },
-      { variant: 'outline', tone: 'info', class: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-border)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-info-border-strong)]' },
-      { variant: 'outline', tone: 'agent', class: 'shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-agent-border-strong)]' },
-      // dashed: tone dashed edge and tone text
-      { variant: 'dashed', tone: 'accent', class: 'text-accent-text outline-accent-border-strong' },
-      { variant: 'dashed', tone: 'success', class: 'text-success-text outline-success-border-strong' },
-      { variant: 'dashed', tone: 'warning', class: 'text-warning-text outline-warning-border-strong' },
-      { variant: 'dashed', tone: 'danger', class: 'text-danger-text outline-danger-border-strong' },
-      { variant: 'dashed', tone: 'info', class: 'text-info-text outline-info-border-strong' },
-      { variant: 'dashed', tone: 'agent', class: 'text-agent-text outline-agent-border-strong' },
-      // well: the bezel steps with the size; a non-neutral tone gives the shell the tone tint and border
+      // surface: the 1px inside line is the resting edge; a tone replaces it with its ring; an explicit shadow replaces the line
+      { variant: 'surface', tone: 'neutral', shadow: 'none', class: 'shadow-edge has-[[data-slot=card-cover]]:shadow-[0_0_0_1px_var(--cs-color-border-subtle)]' },
+      { variant: 'surface', tone: 'success', class: 'inset-ring inset-ring-success-edge has-[[data-slot=card-cover]]:inset-ring-0 has-[[data-slot=card-cover]]:shadow-[0_0_0_1px_var(--cs-color-success-edge)]' },
+      { variant: 'surface', tone: 'warning', class: 'inset-ring inset-ring-warning-edge has-[[data-slot=card-cover]]:inset-ring-0 has-[[data-slot=card-cover]]:shadow-[0_0_0_1px_var(--cs-color-warning-edge)]' },
+      { variant: 'surface', tone: 'danger', class: 'inset-ring inset-ring-danger-edge has-[[data-slot=card-cover]]:inset-ring-0 has-[[data-slot=card-cover]]:shadow-[0_0_0_1px_var(--cs-color-danger-edge)]' },
+      { variant: 'surface', tone: 'info', class: 'inset-ring inset-ring-info-edge has-[[data-slot=card-cover]]:inset-ring-0 has-[[data-slot=card-cover]]:shadow-[0_0_0_1px_var(--cs-color-info-edge)]' },
+      // solid: ink for neutral, the tone solid otherwise; the on-colour is --card-on for the text parts
+      { variant: 'solid', tone: 'neutral', class: `bg-surface-inverse text-text-inverse [--card-on:var(--cs-color-text-inverse)] [--card-cover-panel:var(--cs-color-surface-inverse)] ${SOLID_PARTS}` },
+      { variant: 'solid', tone: 'success', class: `bg-success-solid text-success-on [--card-on:var(--cs-color-success-on)] [--card-cover-panel:var(--cs-color-success-solid)] ${SOLID_PARTS}` },
+      { variant: 'solid', tone: 'warning', class: `bg-warning-solid text-warning-on [--card-on:var(--cs-color-warning-on)] [--card-cover-panel:var(--cs-color-warning-solid)] ${SOLID_PARTS}` },
+      { variant: 'solid', tone: 'danger', class: `bg-danger-solid text-danger-on [--card-on:var(--cs-color-danger-on)] [--card-cover-panel:var(--cs-color-danger-solid)] ${SOLID_PARTS}` },
+      { variant: 'solid', tone: 'info', class: `bg-info-solid text-info-on [--card-on:var(--cs-color-info-on)] [--card-cover-panel:var(--cs-color-info-solid)] ${SOLID_PARTS}` },
+      // subtle: the soft face with the 1px tone edge (inset ring, composes with a shadow)
+      { variant: 'subtle', tone: 'neutral', class: 'bg-surface-muted inset-ring inset-ring-border [--card-cover-panel:var(--cs-color-surface-muted)]' },
+      { variant: 'subtle', tone: 'success', class: 'bg-success-wash text-success-text inset-ring inset-ring-success-edge [--card-cover-panel:var(--cs-color-success-wash)]' },
+      { variant: 'subtle', tone: 'warning', class: 'bg-warning-wash text-warning-text inset-ring inset-ring-warning-edge [--card-cover-panel:var(--cs-color-warning-wash)]' },
+      { variant: 'subtle', tone: 'danger', class: 'bg-danger-wash text-danger-text inset-ring inset-ring-danger-edge [--card-cover-panel:var(--cs-color-danger-wash)]' },
+      { variant: 'subtle', tone: 'info', class: 'bg-info-wash text-info-text inset-ring inset-ring-info-edge [--card-cover-panel:var(--cs-color-info-wash)]' },
+      // soft: the tone wash (neutral: surface-muted), no edge
+      { variant: 'soft', tone: 'neutral', class: 'bg-surface-muted [--card-cover-panel:var(--cs-color-surface-muted)]' },
+      { variant: 'soft', tone: 'success', class: 'bg-success-wash text-success-text [--card-cover-panel:var(--cs-color-success-wash)]' },
+      { variant: 'soft', tone: 'warning', class: 'bg-warning-wash text-warning-text [--card-cover-panel:var(--cs-color-warning-wash)]' },
+      { variant: 'soft', tone: 'danger', class: 'bg-danger-wash text-danger-text [--card-cover-panel:var(--cs-color-danger-wash)]' },
+      { variant: 'soft', tone: 'info', class: 'bg-info-wash text-info-text [--card-cover-panel:var(--cs-color-info-wash)]' },
+      // outline: the neutral edge is border, border-strong on hover; a tone takes its edge
+      { variant: 'outline', tone: 'neutral', class: 'inset-ring inset-ring-border hover:inset-ring-border-strong' },
+      { variant: 'outline', tone: 'success', class: 'inset-ring inset-ring-success-edge' },
+      { variant: 'outline', tone: 'warning', class: 'inset-ring inset-ring-warning-edge' },
+      { variant: 'outline', tone: 'danger', class: 'inset-ring inset-ring-danger-edge' },
+      { variant: 'outline', tone: 'info', class: 'inset-ring inset-ring-info-edge' },
+      // dashed: a tone takes its text and its dashed edge
+      { variant: 'dashed', tone: 'success', class: 'text-success-text outline-success-edge' },
+      { variant: 'dashed', tone: 'warning', class: 'text-warning-text outline-warning-edge' },
+      { variant: 'dashed', tone: 'danger', class: 'text-danger-text outline-danger-edge' },
+      { variant: 'dashed', tone: 'info', class: 'text-info-text outline-info-edge' },
+      // well: the bezel steps with the size; the neutral shell has the line, a tone shell takes the tone wash and ring
       { variant: 'well', size: 'xs', class: 'p-2' },
       { variant: 'well', size: 'sm', class: 'p-4' },
       { variant: 'well', size: 'lg', class: 'p-6' },
-      { variant: 'well', tone: 'accent', class: 'bg-accent-tint shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-      { variant: 'well', tone: 'success', class: 'bg-success-tint shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-      { variant: 'well', tone: 'warning', class: 'bg-warning-tint shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-      { variant: 'well', tone: 'danger', class: 'bg-danger-tint shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-      { variant: 'well', tone: 'info', class: 'bg-info-tint shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-      { variant: 'well', tone: 'agent', class: 'bg-agent-tint shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
-      // spotlight: the pointer light takes the tone (accent is in the base)
-      { variant: 'spotlight', tone: 'neutral', class: 'before:bg-[radial-gradient(var(--cs-size-spotlight-glow)_circle_at_var(--mx,50%)_var(--my,0%),var(--cs-color-neutral-soft),transparent_60%)] after:bg-[radial-gradient(var(--cs-size-spotlight-rim)_circle_at_var(--mx,50%)_var(--my,0%),var(--cs-color-neutral-border-strong),transparent_70%)]' },
-      { variant: 'spotlight', tone: 'success', class: 'before:bg-[radial-gradient(var(--cs-size-spotlight-glow)_circle_at_var(--mx,50%)_var(--my,0%),var(--cs-color-success-soft),transparent_60%)] after:bg-[radial-gradient(var(--cs-size-spotlight-rim)_circle_at_var(--mx,50%)_var(--my,0%),var(--cs-color-success-border-strong),transparent_70%)]' },
-      { variant: 'spotlight', tone: 'warning', class: 'before:bg-[radial-gradient(var(--cs-size-spotlight-glow)_circle_at_var(--mx,50%)_var(--my,0%),var(--cs-color-warning-soft),transparent_60%)] after:bg-[radial-gradient(var(--cs-size-spotlight-rim)_circle_at_var(--mx,50%)_var(--my,0%),var(--cs-color-warning-border-strong),transparent_70%)]' },
-      { variant: 'spotlight', tone: 'danger', class: 'before:bg-[radial-gradient(var(--cs-size-spotlight-glow)_circle_at_var(--mx,50%)_var(--my,0%),var(--cs-color-danger-soft),transparent_60%)] after:bg-[radial-gradient(var(--cs-size-spotlight-rim)_circle_at_var(--mx,50%)_var(--my,0%),var(--cs-color-danger-border-strong),transparent_70%)]' },
-      { variant: 'spotlight', tone: 'info', class: 'before:bg-[radial-gradient(var(--cs-size-spotlight-glow)_circle_at_var(--mx,50%)_var(--my,0%),var(--cs-color-info-soft),transparent_60%)] after:bg-[radial-gradient(var(--cs-size-spotlight-rim)_circle_at_var(--mx,50%)_var(--my,0%),var(--cs-color-info-border-strong),transparent_70%)]' },
-      { variant: 'spotlight', tone: 'agent', class: 'before:bg-[radial-gradient(var(--cs-size-spotlight-glow)_circle_at_var(--mx,50%)_var(--my,0%),var(--cs-color-agent-soft),transparent_60%)] after:bg-[radial-gradient(var(--cs-size-spotlight-rim)_circle_at_var(--mx,50%)_var(--my,0%),var(--cs-color-agent-border-strong),transparent_70%)]' },
-      // feature: the corner glow takes the tone (accent is in the base)
-      { variant: 'feature', tone: 'neutral', class: 'before:bg-[radial-gradient(closest-side,var(--cs-color-neutral-soft),transparent)]' },
-      { variant: 'feature', tone: 'success', class: 'before:bg-[radial-gradient(closest-side,var(--cs-color-success-soft),transparent)]' },
-      { variant: 'feature', tone: 'warning', class: 'before:bg-[radial-gradient(closest-side,var(--cs-color-warning-soft),transparent)]' },
-      { variant: 'feature', tone: 'danger', class: 'before:bg-[radial-gradient(closest-side,var(--cs-color-danger-soft),transparent)]' },
-      { variant: 'feature', tone: 'info', class: 'before:bg-[radial-gradient(closest-side,var(--cs-color-info-soft),transparent)]' },
-      { variant: 'feature', tone: 'agent', class: 'before:bg-[radial-gradient(closest-side,var(--cs-color-agent-soft),transparent)]' },
-      // solid: tone fill, the card text parts turn to the tone on colour (nested controls keep theirs)
-      { variant: 'solid', tone: 'neutral', class: 'bg-neutral-solid text-neutral-on [--card-cover-panel:var(--cs-color-neutral-solid)] [&_[data-slot=card-eyebrow]]:text-neutral-on [&_[data-slot=card-title]]:text-neutral-on [&_[data-slot=card-description]]:text-neutral-on [&_[data-slot=card-body]]:text-neutral-on [&_[data-slot=card-meta]]:text-neutral-on [&_[data-slot=card-headline]]:text-neutral-on [&_[data-slot=card-arrow]]:text-neutral-on' },
-      { variant: 'solid', tone: 'accent', class: 'bg-accent-solid text-accent-on [--card-cover-panel:var(--cs-color-accent-solid)] [&_[data-slot=card-eyebrow]]:text-accent-on [&_[data-slot=card-title]]:text-accent-on [&_[data-slot=card-description]]:text-accent-on [&_[data-slot=card-body]]:text-accent-on [&_[data-slot=card-meta]]:text-accent-on [&_[data-slot=card-headline]]:text-accent-on [&_[data-slot=card-arrow]]:text-accent-on' },
-      { variant: 'solid', tone: 'success', class: 'bg-success-solid text-success-on [--card-cover-panel:var(--cs-color-success-solid)] [&_[data-slot=card-eyebrow]]:text-success-on [&_[data-slot=card-title]]:text-success-on [&_[data-slot=card-description]]:text-success-on [&_[data-slot=card-body]]:text-success-on [&_[data-slot=card-meta]]:text-success-on [&_[data-slot=card-headline]]:text-success-on [&_[data-slot=card-arrow]]:text-success-on' },
-      { variant: 'solid', tone: 'warning', class: 'bg-warning-solid text-warning-on [--card-cover-panel:var(--cs-color-warning-solid)] [&_[data-slot=card-eyebrow]]:text-warning-on [&_[data-slot=card-title]]:text-warning-on [&_[data-slot=card-description]]:text-warning-on [&_[data-slot=card-body]]:text-warning-on [&_[data-slot=card-meta]]:text-warning-on [&_[data-slot=card-headline]]:text-warning-on [&_[data-slot=card-arrow]]:text-warning-on' },
-      { variant: 'solid', tone: 'danger', class: 'bg-danger-solid text-danger-on [--card-cover-panel:var(--cs-color-danger-solid)] [&_[data-slot=card-eyebrow]]:text-danger-on [&_[data-slot=card-title]]:text-danger-on [&_[data-slot=card-description]]:text-danger-on [&_[data-slot=card-body]]:text-danger-on [&_[data-slot=card-meta]]:text-danger-on [&_[data-slot=card-headline]]:text-danger-on [&_[data-slot=card-arrow]]:text-danger-on' },
-      { variant: 'solid', tone: 'info', class: 'bg-info-solid text-info-on [--card-cover-panel:var(--cs-color-info-solid)] [&_[data-slot=card-eyebrow]]:text-info-on [&_[data-slot=card-title]]:text-info-on [&_[data-slot=card-description]]:text-info-on [&_[data-slot=card-body]]:text-info-on [&_[data-slot=card-meta]]:text-info-on [&_[data-slot=card-headline]]:text-info-on [&_[data-slot=card-arrow]]:text-info-on' },
-      { variant: 'solid', tone: 'agent', class: 'bg-agent-solid text-agent-on [--card-cover-panel:var(--cs-color-agent-solid)] [&_[data-slot=card-eyebrow]]:text-agent-on [&_[data-slot=card-title]]:text-agent-on [&_[data-slot=card-description]]:text-agent-on [&_[data-slot=card-body]]:text-agent-on [&_[data-slot=card-meta]]:text-agent-on [&_[data-slot=card-headline]]:text-agent-on [&_[data-slot=card-arrow]]:text-agent-on' },
-      // soft: tone soft fill
-      { variant: 'soft', tone: 'neutral', class: 'bg-neutral-soft [--card-cover-panel:var(--cs-color-neutral-soft)]' },
-      { variant: 'soft', tone: 'accent', class: 'bg-accent-soft [--card-cover-panel:var(--cs-color-accent-soft)]' },
-      { variant: 'soft', tone: 'success', class: 'bg-success-soft [--card-cover-panel:var(--cs-color-success-soft)]' },
-      { variant: 'soft', tone: 'warning', class: 'bg-warning-soft [--card-cover-panel:var(--cs-color-warning-soft)]' },
-      { variant: 'soft', tone: 'danger', class: 'bg-danger-soft [--card-cover-panel:var(--cs-color-danger-soft)]' },
-      { variant: 'soft', tone: 'info', class: 'bg-info-soft [--card-cover-panel:var(--cs-color-info-soft)]' },
-      { variant: 'soft', tone: 'agent', class: 'bg-agent-soft [--card-cover-panel:var(--cs-color-agent-soft)]' },
+      { variant: 'well', tone: 'neutral', shadow: 'none', class: 'shadow-edge' },
+      { variant: 'well', tone: 'success', class: 'bg-success-wash inset-ring inset-ring-success-edge [--card-cover-panel:var(--cs-color-success-wash)]' },
+      { variant: 'well', tone: 'warning', class: 'bg-warning-wash inset-ring inset-ring-warning-edge [--card-cover-panel:var(--cs-color-warning-wash)]' },
+      { variant: 'well', tone: 'danger', class: 'bg-danger-wash inset-ring inset-ring-danger-edge [--card-cover-panel:var(--cs-color-danger-wash)]' },
+      { variant: 'well', tone: 'info', class: 'bg-info-wash inset-ring inset-ring-info-edge [--card-cover-panel:var(--cs-color-info-wash)]' },
     ],
-    defaultVariants: { size: 'md', tone: 'neutral', variant: 'surface', fill: 'hug' },
+    defaultVariants: { size: 'md', tone: 'neutral', variant: 'surface', radius: 'md', shadow: 'none', layout: 'hug' },
   },
 );
 
-/** Explicit radius and elevation of the root, applied after the skin so an explicit value wins (an elevation replaces a hairline: one depth cue). */
-export const cardShapeVariants = cva('', {
-  variants: {
-    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': '', '4xl': 'rounded-xl', full: 'rounded-full' },
-    shadow: { 'none': '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-  },
-  defaultVariants: { radius: '3xl', shadow: 'none' },
-});
-
-/** The glass skin takes its elevation through the material shadow variable; unset (none) and 2 keep its own elevation 2. */
-export const cardGlassShadowVariants = cva('', {
-  variants: {
-    shadow: {
-      'none': '',
-      '1': '[--cs-shadow:var(--cs-elevation-1)]',
-      '2': '',
-      '3': '[--cs-shadow:var(--cs-elevation-3)]',
-      '4': '[--cs-shadow:var(--cs-elevation-4)]',
-      '5': '[--cs-shadow:var(--cs-elevation-5)]',
-    },
-  },
-  defaultVariants: { shadow: 'none' },
-});
-
-/** The static surface card is for reading: its body reads in text.primary. Link and choice cards and the other skins keep text.secondary. */
-export const cardReadingVariants = cva('[&_[data-slot=card-body]]:text-text-primary');
+/** The static surface card is for reading: its body reads in text. Link and choice cards and the other skins keep text-secondary. */
+export const cardReadingVariants = cva('[&_[data-slot=card-body]]:text-text');
 
 /**
- * CardLink and CardChoice: the whole card is one target. On hover the lift elevation replaces the hairline (the card does
- * not move, owner 2026-11-11) and it presses to 0.98; the press respects reduced motion. It draws the focus ring; a card with a cover
- * adds elevation 2 to the ring.
+ * CardLink and CardChoice: the whole card is one target. Hover lays the fill-hover overlay over the face and pressing lays
+ * fill-pressed; no lift, no scale. Focus draws the focus ring (shadow-focus).
  */
 export const cardTargetVariants = cva([
-  'cursor-pointer text-left no-underline outline-none',
-  // Position and size move on the spring; colour, shadow and the selected text colour run on quick / out (springs only move).
-  'transition-[scale,box-shadow,background-color,color] duration-[var(--cs-duration-spring),var(--cs-duration-quick),var(--cs-duration-quick),var(--cs-duration-quick)] ease-[var(--cs-ease-spring),var(--cs-ease-out),var(--cs-ease-out),var(--cs-ease-out)]',
-  'press',
-  'hover:shadow-[var(--cs-elevation-lift)]',
+  'cursor-pointer text-left no-underline outline-none transition-[box-shadow,background-color,color] duration-quick ease-out',
+  OVERLAY_HOVER,
+  OVERLAY_PRESSED,
   'focus-visible:shadow-focus',
-  'has-[[data-slot=card-cover]]:hover:shadow-[var(--cs-elevation-lift)] has-[[data-slot=card-cover]]:focus-visible:shadow-[var(--cs-focus),var(--cs-elevation-2)]',
 ]);
 
-/** The dashed add card answers with the neutral hover fill instead of the lift; a neutral one also lifts its label to primary text. */
-export const cardAddTargetVariants = cva('cursor-pointer transition-control press hover:bg-neutral-hover focus-visible:shadow-focus', {
-  variants: { neutral: { true: 'hover:text-text-primary', false: '' } },
-});
+/** The dashed add card: the same overlays as a target; a neutral one also lifts its label to text. */
+export const cardAddTargetVariants = cva(
+  ['cursor-pointer outline-none transition-[background-color,color] duration-quick ease-out focus-visible:shadow-focus', OVERLAY_HOVER, OVERLAY_PRESSED],
+  { variants: { neutral: { true: 'hover:text-text', false: '' } } },
+);
 
 /**
- * CardChoice selected: the card inverts (selected utility, owner 2026-10-26): ink fill, paper text, no edge; the
- * indicator, tile text and description invert with it. Hover while selected: selection.fill-hover plus the lift.
- * Focus keeps the ring only. A disabled selected card drops the inversion.
+ * CardChoice selected: the card inverts to ink (selected utility, owner 2026-10-26) in every skin and tone: surface-inverse
+ * fill, text-inverse text, no edge. Its parts invert with it. A disabled selected card drops the inversion. Focus draws the
+ * ring only, and keeps it over the inverted card.
  */
 export const cardChoiceVariants = cva([
-  'data-[state=checked]:not-disabled:selected data-[state=checked]:not-disabled:shadow-none',
-  'data-[state=checked]:not-disabled:hover:bg-selection-fill-hover data-[state=checked]:not-disabled:hover:shadow-[var(--cs-elevation-lift)]',
+  'data-[state=checked]:not-disabled:bg-surface-inverse data-[state=checked]:not-disabled:text-text-inverse',
+  'data-[state=checked]:not-disabled:shadow-none data-[state=checked]:not-disabled:inset-ring-0',
+  'data-[state=checked]:not-disabled:[&_[data-slot=card-eyebrow]]:text-text-inverse data-[state=checked]:not-disabled:[&_[data-slot=card-title]]:text-text-inverse',
+  'data-[state=checked]:not-disabled:[&_[data-slot=card-description]]:text-text-inverse data-[state=checked]:not-disabled:[&_[data-slot=card-body]]:text-text-inverse',
+  'data-[state=checked]:not-disabled:[&_[data-slot=card-meta]]:text-text-inverse',
   'data-[state=checked]:not-disabled:focus-visible:shadow-focus',
 ]);
 
 export const cardHeaderVariants = cva('flex gap-12', {
   variants: {
     headerAlign: { start: 'items-start', center: 'items-center' },
-    // shell: the header of a well card sits on the shell with its own padding; its title is one step lighter (text.secondary, owner 2026-10-27).
+    // shell: the header of a well card sits on the shell with its own padding; its title is one step lighter (text-secondary).
     density: { default: '', shell: 'px-12 pb-12 pt-10 [&_[data-slot=card-title]]:min-w-0 [&_[data-slot=card-title]]:flex-1 [&_[data-slot=card-title]]:text-text-secondary' },
   },
   defaultVariants: { headerAlign: 'start', density: 'default' },
 });
 
-export const cardIconVariants = cva('grid size-card-tile flex-none place-items-center rounded-md [&_svg]:size-card-glyph', {
-  variants: {
-    iconTone: {
-      neutral: 'bg-neutral-well text-text-primary',
-      accent: 'bg-accent-soft text-accent-text',
-    },
-  },
-  defaultVariants: { iconTone: 'neutral' },
-});
+/** The leading tile: a square box with the 18px glyph centred in it. */
+export const cardIconVariants = cva('inline-flex size-card-tile flex-none items-center justify-center rounded-md bg-surface-muted text-text [&_svg]:size-card-glyph');
 
-export const cardTitleVariants = cva('block font-ui text-text-primary', {
-  variants: {
-    titleSize: { md: 'text-title-sm', sm: 'text-title-sm' },
-  },
-  defaultVariants: { titleSize: 'md' },
-});
+export const cardTitleVariants = cva('block font-ui text-title-sm text-text');
 
 /** Divided footers bleed to the card edge with a negative margin equal to the inset of the card size. */
 export const cardFooterVariants = cva('flex flex-wrap items-center gap-8', {
@@ -246,41 +244,43 @@ export const cardFooterVariants = cva('flex flex-wrap items-center gap-8', {
   defaultVariants: { footer: 'start', density: 'default' },
 });
 
-/** Parts after a cover paint above its frosted panel. */
+/** Parts after a cover paint above its content panel. */
 export const cardAboveCoverVariants = cva('group-has-[[data-slot=card-cover][data-layout=cover]]/card:relative');
 
-/** Inset surface panel of the well card: concentric with the shell (well-inner = 3xl − the 4px bezel). */
+/** Inset surface panel of the well card: concentric with the shell (radius md − the 4px bezel, so sm). */
 export const cardPanelVariants = cva([
-  'grid min-w-0 gap-10 rounded-md bg-surface-base px-inset-regular-x py-inset-regular-y font-ui text-body text-text-secondary',
-  'shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] [&_p]:m-0',
+  'grid min-w-0 gap-10 rounded-sm bg-surface px-inset-regular-x py-inset-regular-y font-ui text-body text-text-secondary',
+  'shadow-edge [&_p]:m-0',
 ]);
 
-/** Large title of a hero tile (feature); small tiles use CardTitle titleSize="sm". */
-export const cardHeadlineVariants = cva('block font-ui text-title text-balance text-text-primary');
+/** Large title of a hero tile. Small tiles use CardTitle. */
+export const cardHeadlineVariants = cva('block font-ui text-title text-balance text-text');
 
 /** Inset visual well pushed to the bottom; fills the remaining height. */
-export const cardVisualVariants = cva('mt-auto grid min-h-feature-visual-min flex-1 place-items-center rounded-md bg-bg-inset');
+export const cardVisualVariants = cva('mt-auto grid min-h-feature-visual-min flex-1 place-items-center rounded-sm bg-bg-sunken');
 
 /** Link card: arrow-up-right at the trailing end of the header; nudges on card hover. */
 export const cardArrowVariants = cva([
-  'inline-flex size-icon-sm flex-none text-text-tertiary hover:text-text-primary [&_svg]:size-full',
+  'inline-flex size-icon-sm flex-none text-text-tertiary hover:text-text [&_svg]:size-full',
   'transition-[translate,color] duration-[var(--cs-duration-spring),var(--cs-duration-quick)] ease-[var(--cs-ease-spring),var(--cs-ease-out)]',
-  'group-hover/card:translate-x-2 group-hover/card:-translate-y-2 group-hover/card:text-text-primary',
+  'group-hover/card:translate-x-2 group-hover/card:-translate-y-2 group-hover/card:text-text',
 ]);
 
-/** Choice card: the decorative radio (or checkbox) mark; it fills with the accent solid slot when the card is checked. */
+/**
+ * Choice card: the decorative radio (or checkbox) mark. Unchecked, a surface disc with a 1px inside border-strong line.
+ * Checked, the card is ink, so the disc is paper (text-inverse) with an ink dot (surface-inverse) or an ink check.
+ */
 export const cardIndicatorVariants = cva([
-  'pointer-events-none inline-grid size-check flex-none place-items-center rounded-full bg-surface-base text-accent-on transition-control [&_svg]:size-12',
-  'shadow-[inset_0_0_0_1px_var(--cs-color-border-control)]',
+  'pointer-events-none inline-grid size-check flex-none place-items-center rounded-full bg-surface text-surface-inverse shadow-edge-strong transition-control [&_svg]:size-12',
   'group-data-[type=checkbox]/card:rounded-sm',
-  'group-data-[state=checked]/card:bg-accent-solid group-data-[state=checked]/card:shadow-none',
+  'group-data-[state=checked]/card:bg-text-inverse group-data-[state=checked]/card:shadow-none',
 ]);
 
 /**
  * Full-bleed media box: pulls out to the card edge by the inset of the card size; 4px under it makes the inset before
- * the header. cover: a 16:9 window, not a positioned box: the picture is positioned against the card and fills it, and
- * the ::after (at the window's bottom edge) is the frosted content panel (the card fill at 80% with the regular backdrop
- * blur; owner 2026-10-27, flags.frost) behind the parts that follow; the card clips its overflow. overlay: 4/5, no bleed.
+ * the header. cover: a 16:9 window, not a positioned box: the picture is positioned against the card and fills it, and the
+ * ::after (at the window's bottom edge) is the content panel, filled with the card surface (--card-cover-panel) and opaque
+ * behind the parts that follow; the card clips its overflow. overlay: 4/5, no bleed.
  */
 export const cardCoverVariants = cva(
   [
@@ -292,7 +292,7 @@ export const cardCoverVariants = cva(
     'data-[layout=cover]:static data-[layout=cover]:aspect-auto data-[layout=cover]:overflow-visible',
     'data-[layout=cover]:before:block data-[layout=cover]:before:pt-[calc(100%*9/16)] data-[layout=cover]:before:content-[""]',
     'data-[layout=cover]:after:pointer-events-none data-[layout=cover]:after:absolute data-[layout=cover]:after:inset-x-0 data-[layout=cover]:after:h-screen data-[layout=cover]:after:content-[""]',
-    'data-[layout=cover]:after:bg-(--card-cover-panel)/80 data-[layout=cover]:after:backdrop-blur-regular',
+    'data-[layout=cover]:after:bg-(--card-cover-panel)',
   ],
   {
     variants: { layout: { cover: '', overlay: '' } },
@@ -302,6 +302,4 @@ export const cardCoverVariants = cva(
 
 export type CardVariantProps = VariantProps<typeof cardVariants>;
 export type CardHeaderVariantProps = VariantProps<typeof cardHeaderVariants>;
-export type CardIconVariantProps = VariantProps<typeof cardIconVariants>;
-export type CardTitleVariantProps = VariantProps<typeof cardTitleVariants>;
 export type CardFooterVariantProps = VariantProps<typeof cardFooterVariants>;

@@ -1,56 +1,115 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
+import type { BlockRadius2, Shadow2, Tone2 } from '../../lib/common-props.ts';
 
-/**
- * CardStat renders on Card (variant surface by default), which owns the root: fill, hairline, tone, radius, elevation
- * and inset. This adds only what the KPI needs on top: overflow hidden so the sparkline clips to the corners, and on a
- * solid card the label, value, unit, delta and note turn to the tone on colour (the delta has no pill of its own, so
- * its graphic colour would sink into the solid fill). radius and shadow are passed through to Card.
- */
-export const cardStatVariants = cva('overflow-hidden', {
-  variants: {
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-    variant: { surface: '', solid: '', soft: '', outline: '', ghost: '' },
-    size: { xs: '', sm: '', md: '', lg: '' },
-  },
-  compoundVariants: [
-    { tone: 'neutral', variant: 'solid', class: '[&_[data-slot=card-stat-label]]:text-neutral-on [&_[data-slot=card-stat-value]]:text-neutral-on [&_[data-slot=card-stat-unit]]:text-neutral-on [&_[data-slot=card-stat-delta-note]]:text-neutral-on [&_[data-slot=card-stat-delta]]:text-neutral-on' },
-    { tone: 'accent', variant: 'solid', class: '[&_[data-slot=card-stat-label]]:text-accent-on [&_[data-slot=card-stat-value]]:text-accent-on [&_[data-slot=card-stat-unit]]:text-accent-on [&_[data-slot=card-stat-delta-note]]:text-accent-on [&_[data-slot=card-stat-delta]]:text-accent-on' },
-    { tone: 'success', variant: 'solid', class: '[&_[data-slot=card-stat-label]]:text-success-on [&_[data-slot=card-stat-value]]:text-success-on [&_[data-slot=card-stat-unit]]:text-success-on [&_[data-slot=card-stat-delta-note]]:text-success-on [&_[data-slot=card-stat-delta]]:text-success-on' },
-    { tone: 'warning', variant: 'solid', class: '[&_[data-slot=card-stat-label]]:text-warning-on [&_[data-slot=card-stat-value]]:text-warning-on [&_[data-slot=card-stat-unit]]:text-warning-on [&_[data-slot=card-stat-delta-note]]:text-warning-on [&_[data-slot=card-stat-delta]]:text-warning-on' },
-    { tone: 'danger', variant: 'solid', class: '[&_[data-slot=card-stat-label]]:text-danger-on [&_[data-slot=card-stat-value]]:text-danger-on [&_[data-slot=card-stat-unit]]:text-danger-on [&_[data-slot=card-stat-delta-note]]:text-danger-on [&_[data-slot=card-stat-delta]]:text-danger-on' },
-    { tone: 'info', variant: 'solid', class: '[&_[data-slot=card-stat-label]]:text-info-on [&_[data-slot=card-stat-value]]:text-info-on [&_[data-slot=card-stat-unit]]:text-info-on [&_[data-slot=card-stat-delta-note]]:text-info-on [&_[data-slot=card-stat-delta]]:text-info-on' },
-    { tone: 'agent', variant: 'solid', class: '[&_[data-slot=card-stat-label]]:text-agent-on [&_[data-slot=card-stat-value]]:text-agent-on [&_[data-slot=card-stat-unit]]:text-agent-on [&_[data-slot=card-stat-delta-note]]:text-agent-on [&_[data-slot=card-stat-delta]]:text-agent-on' },
-  ],
-  defaultVariants: { tone: 'neutral', variant: 'surface', size: 'md' },
-});
+// Foundation 2.0 (FOUNDATION 컴포넌트, D8). CardStat renders on Card, which owns the face: fill, hairline, tone, radius,
+// elevation and inset. This file adds only what a KPI needs on top:
+//   - overflow hidden, so the sparkline clips to the card corners;
+//   - 8px between the sections (value block, delta row, sparkline);
+//   - the colour of each part: the delta takes the tone text step (neutral text-secondary), the sparkline the tone mark
+//     (neutral text-tertiary), and on a solid card every text part and the sparkline take the tone on colour.
+// The 1.0 values are mapped in card-stat.tsx before these classes apply. The spec lists only 2.0 values.
+
+/** accent and agent have no 2.0 name: they read as neutral. */
+export type LegacyCardStatTone = 'accent' | 'agent';
+/** 1.0 radius names with no 2.0 name, mapped to the nearest 2.0 radius (2xs→xs, 2xl→md, 3xl→lg, 4xl→xl, full→xl). */
+export type LegacyCardStatRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'full';
+/** 1.0 elevations, mapped to the 2.0 height shadows (1→sm, 2–3→md, 4–5→lg). */
+export type LegacyCardStatShadow = '1' | '2' | '3' | '4' | '5';
+
+export function toCardStatTone(tone: Tone2 | LegacyCardStatTone): Tone2 {
+  return tone === 'accent' || tone === 'agent' ? 'neutral' : tone;
+}
+
+export function toCardStatRadius(radius: BlockRadius2 | LegacyCardStatRadius): BlockRadius2 {
+  switch (radius) {
+    case '2xs':
+      return 'xs';
+    case '2xl':
+      return 'md';
+    case '3xl':
+      return 'lg';
+    case '4xl':
+    case 'full':
+      return 'xl';
+    default:
+      return radius;
+  }
+}
+
+export function toCardStatShadow(shadow: Shadow2 | LegacyCardStatShadow): Shadow2 {
+  switch (shadow) {
+    case '1':
+      return 'sm';
+    case '2':
+    case '3':
+      return 'md';
+    case '4':
+    case '5':
+      return 'lg';
+    default:
+      return shadow;
+  }
+}
+
+/** The root: 8px between the sections, and overflow hidden so the sparkline clips to the corners. */
+export const cardStatVariants = cva('gap-8 overflow-hidden');
 
 /** radius and shadow are Card's (passed through); the axes are declared here for the spec. */
 export const cardStatShapeVariants = cva('', {
   variants: {
-    radius: { none: '', '2xs': '', xs: '', sm: '', md: '', lg: '', xl: '', '2xl': '', '3xl': '', '4xl': '', full: '' },
-    shadow: { 'none': '', '1': '', '2': '', '3': '', '4': '', '5': '' },
+    radius: { none: '', xs: '', sm: '', md: '', lg: '', xl: '' },
+    shadow: { none: '', sm: '', md: '', lg: '' },
   },
-  defaultVariants: { radius: '3xl', shadow: 'none' },
+  defaultVariants: { radius: 'md', shadow: 'none' },
 });
 
-/**
- * The change as coloured text and an arrow, no pill (owner 2026-10-27: three filled pills per row were louder than the
- * value). The colour is the tone graphic step, the brighter one, not the text step.
- */
-export const cardStatDeltaVariants = cva(
-  'inline-flex h-control-xs items-center gap-4 font-ui text-caption font-semibold [&_svg]:size-12',
-  {
-    variants: {
-      deltaTone: {
-        good: 'text-success-graphic',
-        bad: 'text-danger-graphic',
-      },
-    },
-    defaultVariants: { deltaTone: 'good' },
-  },
-);
+/** The change: caption type, semibold. Its colour is cardStatDeltaInkVariants, or the on colour on a solid card. */
+export const cardStatDeltaVariants = cva('inline-flex items-center gap-4 font-ui text-caption font-semibold');
 
-export type CardStatDeltaVariantProps = VariantProps<typeof cardStatDeltaVariants>;
+/** The arrow box: 12px square, centred on the caption line, so the arrow sits level with the delta text (D8 §6). */
+export const cardStatArrowVariants = cva('inline-flex size-12 shrink-0 items-center justify-center');
+
+/** The delta outside a solid card: the tone text step (neutral is text-secondary, the text is not a graphic). */
+export const cardStatDeltaInkVariants = cva('', {
+  variants: {
+    tone: {
+      neutral: 'text-text-secondary',
+      success: 'text-success-text',
+      warning: 'text-warning-text',
+      danger: 'text-danger-text',
+      info: 'text-info-text',
+    },
+  },
+  defaultVariants: { tone: 'success' },
+});
+
+/** The sparkline outside a solid card: the tone mark (a data graphic); neutral is text-tertiary. */
+export const cardStatMarkVariants = cva('', {
+  variants: {
+    tone: {
+      neutral: 'text-text-tertiary',
+      success: 'text-success',
+      warning: 'text-warning',
+      danger: 'text-danger',
+      info: 'text-info',
+    },
+  },
+  defaultVariants: { tone: 'success' },
+});
+
+/** A solid card: label, value, unit, delta, note and sparkline take the on colour of the face (neutral is text-inverse). */
+export const cardStatOnVariants = cva('', {
+  variants: {
+    tone: {
+      neutral: 'text-text-inverse',
+      success: 'text-success-on',
+      warning: 'text-warning-on',
+      danger: 'text-danger-on',
+      info: 'text-info-on',
+    },
+  },
+  defaultVariants: { tone: 'neutral' },
+});
 
 /** Sparkline bleeds to the sides and the bottom edge of the card by the inset of the card size. */
 export const cardStatSparkVariants = cva(

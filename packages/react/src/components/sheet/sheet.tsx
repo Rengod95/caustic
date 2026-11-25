@@ -3,7 +3,9 @@ import type { ComponentProps } from 'react';
 import { Dialog, DialogClose, type DialogProps } from '../dialog/dialog.tsx';
 
 export interface SheetProps extends Omit<DialogProps, 'placement' | 'kind' | 'title' | 'icon' | 'modal'> {
-  /** Which edge the sheet is attached to: right = Dialog placement="right", bottom = placement="bottom" with the grabber. */
+  /** Edge the sheet is attached to: right (a side sheet) or bottom (a bottom sheet with the grabber). Default right. */
+  placement?: 'right' | 'bottom';
+  /** @deprecated 1.0 value, removed in phase 5. Use placement; placement wins when both are set. */
   side?: 'right' | 'bottom';
   /** Header title. */
   title: DialogProps['title'];
@@ -13,9 +15,10 @@ export interface SheetProps extends Omit<DialogProps, 'placement' | 'kind' | 'ti
 export function SheetClose(props: ComponentProps<typeof DialogClose>) { return <DialogClose {...props} />; }
 
 /**
- * Preset over Dialog: an edge-attached sheet. side picks the placement; the close button is on and named "Close" unless
- * told otherwise. Surface, overlay, bands, grabber and dividers all come from Dialog.
+ * Preset over Dialog: an edge-attached sheet. placement picks the edge (side is the 1.0 name and still works); the close
+ * button is on and named "Close" unless told otherwise. Surface, overlay, bands, grabber, dividers, size, radius and
+ * shadow all come from Dialog.
  */
-export function Sheet({ side = 'right', showClose = true, closeLabel = 'Close', ...props }: SheetProps) {
-  return <Dialog data-slot="sheet" placement={side} showClose={showClose} closeLabel={closeLabel} {...props} />;
+export function Sheet({ placement, side, showClose = true, closeLabel = 'Close', ...props }: SheetProps) {
+  return <Dialog data-slot="sheet" placement={placement ?? side ?? 'right'} showClose={showClose} closeLabel={closeLabel} {...props} />;
 }

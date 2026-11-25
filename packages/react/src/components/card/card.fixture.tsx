@@ -18,21 +18,22 @@ import {
   Card, CardArrow, CardBody, CardChoice, CardCover, CardCoverTag, CardDescription, CardEyebrow, CardFooter, CardHeader, CardHeading, CardHeadline, CardIcon,
   CardImage, CardIndicator, CardLink, CardMeta, CardOrb, CardOverlay, CardOverlayDescription, CardOverlayTag, CardOverlayTitle, CardPanel, CardSpacer,
   CardTitle, CardTrailing, CardVisual,
-  type CardChoiceProps, type CardCoverProps, type CardFooterProps, type CardHeaderProps, type CardIconProps, type CardLinkProps, type CardProps,
-  type CardTitleProps,
+  type CardChoiceProps, type CardCoverProps, type CardHeaderProps, type CardFooterProps, type CardLinkProps, type CardProps,
 } from './card.tsx';
+import type { CardLayout } from './card.variants.ts';
 
 const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 260)),1fr))] items-start gap-14';
 const gridTwo = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 320)),1fr))] items-start gap-14';
 
-type Axes = Pick<CardHeaderProps, 'headerAlign'> & Pick<CardIconProps, 'iconTone'> & Pick<CardTitleProps, 'titleSize'> & Pick<CardFooterProps, 'footer'>;
-type CaseProps = Axes & CardProps & Pick<CardLinkProps, 'href' | 'as'> & Pick<CardChoiceProps, 'checked' | 'defaultChecked' | 'type' | 'onCheckedChange'> & {
-  density?: unknown; layout?: CardCoverProps['layout'];
+/** The root layout (hug | fill) and the cover layout (cover | overlay) share the name layout; the case picks the one it means. */
+type Axes = Pick<CardHeaderProps, 'headerAlign'> & Pick<CardFooterProps, 'footer'>;
+type CaseProps = Axes & Omit<CardProps, 'layout'> & Pick<CardLinkProps, 'href' | 'as'> & Pick<CardChoiceProps, 'checked' | 'defaultChecked' | 'type' | 'onCheckedChange'> & {
+  density?: unknown; layout?: CardLayout | CardCoverProps['layout'];
 };
 
 // Avatars are ringless (owner 2026-10-27); an overlapping stack cuts each one out of the card surface itself.
 function Stack({ children }: { children: ReactNode }) {
-  return <div className="flex [&>*]:shadow-[0_0_0_2px_var(--cs-color-surface-base)] [&>*+*]:-ml-6">{children}</div>;
+  return <div className="flex [&>*]:shadow-[0_0_0_2px_var(--cs-color-surface)] [&>*+*]:-ml-6">{children}</div>;
 }
 
 const rows = [
@@ -44,20 +45,20 @@ const rows = [
 function Meter({ label, value, pct }: { label: string; value: string; pct: number }) {
   return (
     <div className="grid gap-6">
-      <div className="flex justify-between text-small font-normal leading-4.75"><span className="text-text-secondary">{label}</span><b className="font-semibold tabular-nums text-text-primary">{value}</b></div>
+      <div className="flex justify-between text-small font-normal leading-4.75"><span className="text-text-secondary">{label}</span><b className="font-semibold tabular-nums text-text">{value}</b></div>
       <Progress value={pct} aria-label={label} />
     </div>
   );
 }
 
 // ---- ported from card-glass: the stage art is a runtime value; it enters through a custom property.
-const stage = 'radial-gradient(circle at 18% 22%, oklch(.78 .13 205 / .9), transparent 42%), radial-gradient(circle at 82% 30%, oklch(.82 .12 80 / .85), transparent 40%), radial-gradient(circle at 55% 95%, oklch(.7 .14 158 / .7), transparent 45%), var(--cs-color-bg-canvas)';
+const stage = 'radial-gradient(circle at 18% 22%, oklch(.78 .13 205 / .9), transparent 42%), radial-gradient(circle at 82% 30%, oklch(.82 .12 80 / .85), transparent 40%), radial-gradient(circle at 55% 95%, oklch(.7 .14 158 / .7), transparent 45%), var(--cs-color-bg)';
 const stageStyle = { ['--stage' as string]: stage };
 
 // ---- ported from card-outline
 const axes = [
   { id: 'size', title: 'Variant axis · Size', values: 'sm, md, lg' },
-  { id: 'tone', title: 'Variant axis · Tone', values: 'ink, accent, secondary' },
+  { id: 'tone', title: 'Variant axis · Tone', values: 'neutral, success, warning' },
 ];
 
 // ---- ported from card-well
@@ -70,25 +71,25 @@ const providers = [
 function Usage() {
   return (
     <Card variant="well">
-      <CardHeader density="shell"><CardTitle titleSize="sm">Usage this month</CardTitle><CardMeta>Oct 2026</CardMeta></CardHeader>
+      <CardHeader density="shell"><CardTitle>Usage this month</CardTitle><CardMeta>Oct 2026</CardMeta></CardHeader>
       <CardPanel>
-        <div className="grid gap-4"><span className="font-ui text-stat tabular-nums text-text-primary">3,912 <small className="text-body font-medium leading-[inherit] tracking-normal text-text-tertiary">rounds</small></span></div>
+        <div className="grid gap-4"><span className="font-ui text-stat tabular-nums text-text">3,912 <small className="text-body font-medium leading-[inherit] tracking-normal text-text-tertiary">rounds</small></span></div>
         <div className="flex h-44 items-end gap-4" aria-hidden>
           {bars.map((h, i) => (
-            <i key={h + '-' + i} style={{ ['--h' as string]: `${h}%` }} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-chart-1' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-neutral-track'} />
+            <i key={h + '-' + i} style={{ ['--h' as string]: `${h}%` }} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'} />
           ))}
         </div>
       </CardPanel>
       <CardFooter density="shell">
         <CardMeta><Info />Resets Nov 1</CardMeta>
         <CardSpacer />
-        <CardMeta href="#" className="text-text-link underline">Details</CardMeta>
+        <CardMeta href="#" className="text-text underline">Details</CardMeta>
       </CardFooter>
     </Card>
   );
 }
 
-// ---- ported from card-agent
+// ---- ported from card-agent (the working mark is the DotOrb)
 const thumbs = [
   'linear-gradient(150deg, oklch(.72 .08 220), oklch(.42 .09 260))',
   'radial-gradient(circle at 70% 30%, oklch(.82 .12 80), transparent 55%), linear-gradient(200deg, oklch(.62 .14 30), oklch(.4 .08 300))',
@@ -96,7 +97,7 @@ const thumbs = [
 ];
 
 const AgentResult = (props: Partial<CardProps>) => (
-  <Card variant="agent" {...props}>
+  <Card {...props}>
     <CardHeader headerAlign="center">
       <CardOrb />
       <CardHeading>
@@ -109,7 +110,7 @@ const AgentResult = (props: Partial<CardProps>) => (
         {thumbs.map(t => (
           <span
             key={t} aria-hidden
-            className="h-thumb-md flex-1 rounded-sm shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] [background:var(--thumb)]"
+            className="h-thumb-md flex-1 rounded-sm shadow-edge [background:var(--thumb)]"
             style={{ ['--thumb' as string]: t }}
           />
         ))}
@@ -127,13 +128,13 @@ const AgentResult = (props: Partial<CardProps>) => (
 // ---- ported from card-feature
 const bento = 'grid w-full grid-cols-4 auto-rows-[minmax(calc(var(--spacing) * 150),auto)] gap-14 max-[760px]:grid-cols-2 max-[460px]:grid-cols-1';
 
-/** Mock composer: demo content, glass is not part of the feature card. */
+/** Mock composer: demo content. */
 const MockComposer = () => (
-  <div className="glass glass-shadow-2 grid w-[86%] gap-6 rounded-md p-8 font-ui">
+  <div className="grid w-[86%] gap-6 rounded-sm bg-surface p-8 font-ui shadow-edge">
     <span className="p-6 text-small font-medium text-text-secondary">Make the pricing cards feel premium</span>
     <div className="flex items-center gap-4">
       <span className="flex-1" />
-      <button type="button" aria-label="Send" className="grid size-control-md place-items-center rounded-full bg-ink-solid text-ink-on [&_svg]:size-icon-md">
+      <button type="button" aria-label="Send" className="grid size-control-md place-items-center rounded-full bg-surface-inverse text-text-inverse [&_svg]:size-icon-md">
         <ArrowUp />
       </button>
     </div>
@@ -164,9 +165,11 @@ function MediaOverlay() {
   );
 }
 
-/** One instance per gateway case: the shape of the skin, the link, the choice or the media card the case asks for. */
+/** One instance per gateway case: the shape of the emphasis, the link, the choice or the media card the case asks for. */
 function CaseCard(props: CaseProps) {
-  const { headerAlign, iconTone, titleSize, footer, density: _density, layout, href, as, checked, defaultChecked, type, onCheckedChange, ...rest } = props;
+  const { headerAlign, footer, density: _density, layout, href, as, checked, defaultChecked, type, onCheckedChange, ...rest } = props;
+  // The root layout is hug or fill; the cover layout is cover or overlay (a part prop, read below).
+  const root = { ...rest, layout: layout === 'fill' || layout === 'hug' ? layout : undefined };
   if (checked !== undefined || defaultChecked !== undefined || type !== undefined) {
     return (
       <CardChoice {...(rest as Partial<CardChoiceProps>)} checked={checked} defaultChecked={defaultChecked} type={type} onCheckedChange={onCheckedChange}>
@@ -184,7 +187,7 @@ function CaseCard(props: CaseProps) {
       <CardLink href="#" {...(rest as Partial<CardLinkProps>)}>
         <CardCover>
           <CardImage className="[background:var(--art)]" style={vars({ '--art': artA })} />
-          <CardCoverTag tone="solid">Draft</CardCoverTag>
+          <CardCoverTag variant="solid">Draft</CardCoverTag>
         </CardCover>
         <CardHeader><CardHeading><CardTitle>Orbit Pay · Pricing</CardTitle><CardDescription>4 frames · edited 2m ago</CardDescription></CardHeading></CardHeader>
       </CardLink>
@@ -196,40 +199,27 @@ function CaseCard(props: CaseProps) {
   if (href !== undefined) {
     return (
       <CardLink href={href} {...(rest as Partial<CardLinkProps>)}>
-        <CardHeader><CardIcon iconTone="accent"><Plus /></CardIcon><CardSpacer /><CardArrow /></CardHeader>
-        <CardBody><CardTitle titleSize="sm" className="leading-[inherit]">New project</CardTitle><p>Start blank or from a theme.</p></CardBody>
+        <CardHeader><CardIcon><Plus /></CardIcon><CardSpacer /><CardArrow /></CardHeader>
+        <CardBody><CardTitle className="leading-[inherit]">New project</CardTitle><p>Start blank or from a theme.</p></CardBody>
       </CardLink>
     );
   }
   if (rest.variant === 'well') {
     return (
-      <Card {...rest}>
-        <CardHeader density="shell"><CardTitle titleSize="sm">Usage this month</CardTitle><CardMeta>Oct 2026</CardMeta></CardHeader>
+      <Card {...root}>
+        <CardHeader density="shell"><CardTitle>Usage this month</CardTitle><CardMeta>Oct 2026</CardMeta></CardHeader>
         <CardPanel><p>3,912 rounds</p></CardPanel>
-        <CardFooter density="shell"><CardMeta><Info />Resets Nov 1</CardMeta><CardSpacer /><CardMeta href="#" className="text-text-link">Details</CardMeta></CardFooter>
-      </Card>
-    );
-  }
-  if (rest.variant === 'agent') return <AgentResult {...rest} />;
-  if (rest.variant === 'feature') {
-    return (
-      <Card {...rest}>
-        <CardHeader><CardIcon iconTone="accent"><WandSparkles /></CardIcon></CardHeader>
-        <CardBody>
-          <CardHeadline>Describe a screen. Review every change.</CardHeadline>
-          <p>The agent drafts frames from your theme and asks before it touches anything shared.</p>
-        </CardBody>
-        <CardVisual><MockComposer /></CardVisual>
+        <CardFooter density="shell"><CardMeta><Info />Resets Nov 1</CardMeta><CardSpacer /><CardMeta href="#" className="text-text underline">Details</CardMeta></CardFooter>
       </Card>
     );
   }
   return (
-    <Card {...rest}>
+    <Card {...root}>
       <CardHeader headerAlign={headerAlign}>
-        <CardIcon iconTone={iconTone}><SwatchBook /></CardIcon>
+        <CardIcon><SwatchBook /></CardIcon>
         <CardHeading>
           <CardEyebrow>Eyebrow</CardEyebrow>
-          <CardTitle titleSize={titleSize}>Card title</CardTitle>
+          <CardTitle>Card title</CardTitle>
           <CardDescription>One sentence about the card.</CardDescription>
         </CardHeading>
         <CardTrailing><IconButton size="sm" label="More"><Ellipsis /></IconButton></CardTrailing>
@@ -246,7 +236,7 @@ function CaseCard(props: CaseProps) {
 
 export default defineFixture({
   id: 'card',
-  frame: children => <div className="w-320 bg-surface-base">{children}</div>,
+  frame: children => <div className="w-320 bg-surface">{children}</div>,
   render: props => <CaseCard {...(props as CaseProps)} />,
   examples: {
     'header-variations': () => (
@@ -268,7 +258,7 @@ export default defineFixture({
         </Card>
         <Card>
           <CardHeader headerAlign="center">
-            <CardIcon iconTone="accent"><SwatchBook /></CardIcon>
+            <CardIcon><SwatchBook /></CardIcon>
             <CardHeading><CardTitle>Leading tile</CardTitle><CardDescription>3 themes · 128 tokens</CardDescription></CardHeading>
             <CardTrailing><Badge tone="success" icon={<Check />}>AA</Badge></CardTrailing>
           </CardHeader>
@@ -309,7 +299,7 @@ export default defineFixture({
                 <Avatar name="Mina Kim" color="coral" />
                 <Avatar name="Jin Soo" color="iris" />
                 <Avatar name="Dae Ho" color="mint" />
-                <span className="relative inline-grid size-avatar-sm shrink-0 place-items-center rounded-full bg-neutral-soft font-ui text-caption font-semibold text-text-secondary shadow-[0_0_0_2px_var(--cs-color-surface-base)]">+5</span>
+                <span className="relative inline-grid size-avatar-sm shrink-0 place-items-center rounded-full bg-surface-muted font-ui text-caption font-semibold text-text-secondary shadow-[0_0_0_2px_var(--cs-color-surface)]">+5</span>
               </Stack>
               <CardMeta>2 seats left</CardMeta>
             </div>
@@ -337,9 +327,9 @@ export default defineFixture({
           <CardBody className="-mx-inset-regular-x gap-0">
             {rows.map(r => (
               <div key={r.id} className="relative flex min-h-64 items-center gap-12 px-14 py-8 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-74 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle">
-                <span className="h-36 w-48 flex-none rounded-sm shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] [background:var(--thumb)]" style={{ ['--thumb' as string]: r.thumb }} />
-                <span className="grid min-w-0 flex-1 gap-px"><b className="truncate font-ui text-body font-medium text-text-primary">{r.title}</b><span className="truncate text-small font-normal text-text-tertiary">{r.meta}</span></span>
-                <ChevronRight className="size-icon-lg flex-none text-neutral-graphic" aria-hidden />
+                <span className="h-36 w-48 flex-none rounded-sm shadow-edge [background:var(--thumb)]" style={{ ['--thumb' as string]: r.thumb }} />
+                <span className="grid min-w-0 flex-1 gap-px"><b className="truncate font-ui text-body font-medium text-text">{r.title}</b><span className="truncate text-small font-normal text-text-tertiary">{r.meta}</span></span>
+                <ChevronRight className="size-icon-lg flex-none text-text-tertiary" aria-hidden />
               </div>
             ))}
           </CardBody>
@@ -363,7 +353,7 @@ export default defineFixture({
             <Stack><Avatar name="Mina Kim" color="coral" /><Avatar name="Caustic" kind="agent" /></Stack>
             <CardMeta>Mina and Caustic</CardMeta>
             <CardSpacer />
-            <CardMeta href="#" className="text-text-link underline">Open<ArrowUpRight /></CardMeta>
+            <CardMeta href="#" className="text-text underline">Open<ArrowUpRight /></CardMeta>
           </CardFooter>
         </Card>
         <Card>
@@ -391,7 +381,7 @@ export default defineFixture({
         </Card>
       </div>
     ),
-    // ---- ported examples: the former card-* components, now Card skins, CardLink and CardChoice.
+    // ---- ported examples: the former card-* components, now Card emphases, CardLink and CardChoice.
     'card-surface-surface-card': () => (
       <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 320)),1fr))] items-start gap-14">
         <Card>
@@ -412,26 +402,27 @@ export default defineFixture({
         </Card>
         <Card>
           <CardHeader headerAlign="center">
-            <CardIcon iconTone="accent"><GitBranch /></CardIcon>
+            <CardIcon><GitBranch /></CardIcon>
             <CardHeading><CardTitle>Lagoon Dark</CardTitle><CardDescription>Inherits Lagoon · 14 overrides</CardDescription></CardHeading>
             <CardTrailing><Badge tone="success" icon={<Check />}>AA</Badge></CardTrailing>
           </CardHeader>
           <CardBody>
             <div className="flex gap-6">
-              <Badge mono size="md" swatch="var(--cs-accent-5)">accent/solid</Badge>
-              <Badge mono size="md" swatch="var(--cs-neutral-10)">surface/base</Badge>
+              <Badge mono size="md" swatch="var(--cs-color-surface-inverse)">surface-inverse</Badge>
+              <Badge mono size="md" swatch="var(--cs-color-surface)">surface</Badge>
               <Badge mono size="md">+12</Badge>
             </div>
           </CardBody>
         </Card>
       </div>
     ),
+    // Glass is the surface with the md elevation now (shadow md; the 1.0 glass value still maps there).
     'card-glass-glass-card': () => (
       <div className="relative grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,calc(var(--spacing) * 260)),1fr))] items-start gap-14 overflow-hidden rounded-lg p-28 [background:var(--stage)]" style={stageStyle}>
-        <Card variant="glass">
+        <Card shadow="md">
           <CardHeader>
             <CardHeading><CardTitle>Now playing</CardTitle><CardDescription>Agent session · Pricing refresh</CardDescription></CardHeading>
-            <span aria-hidden className="orb" />
+            <CardOrb />
           </CardHeader>
           <CardBody>
             <Progress value={62} aria-label="Step 3 of 4" />
@@ -439,7 +430,7 @@ export default defineFixture({
           </CardBody>
           <CardFooter footer="end"><Button variant="outline" size="sm">Pause</Button><Button size="sm">Open</Button></CardFooter>
         </Card>
-        <Card variant="glass">
+        <Card shadow="md">
           <CardHeader headerAlign="center">
             <CardIcon><Sun /></CardIcon>
             <CardHeading><CardTitle>Light theme</CardTitle><CardDescription>Preview over the canvas</CardDescription></CardHeading>
@@ -465,13 +456,13 @@ export default defineFixture({
       <div className={gridTwo}>
         <Usage />
         <Card variant="well">
-          <CardHeader density="shell"><CardTitle titleSize="sm">Connected providers</CardTitle><CardTrailing><IconButton size="xs" label="Add provider"><Plus /></IconButton></CardTrailing></CardHeader>
+          <CardHeader density="shell"><CardTitle>Connected providers</CardTitle><CardTrailing><IconButton size="xs" label="Add provider"><Plus /></IconButton></CardTrailing></CardHeader>
           <CardPanel>
             <div className="-mx-inset-regular-x">
               {providers.map(p => (
                 <div key={p.id} className="relative flex min-h-52 items-center gap-12 px-14 py-8 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-58 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle">
-                  <span aria-hidden className="grid size-32 flex-none place-items-center rounded-md bg-neutral-well font-ui text-body font-medium text-text-primary">{p.initial}</span>
-                  <span className="grid min-w-0 flex-1 gap-px"><b className="truncate font-ui text-body font-medium leading-4.75 text-text-primary">{p.name}</b><span className="truncate text-small font-normal leading-4.75 text-text-tertiary">{p.meta}</span></span>
+                  <span aria-hidden className="grid size-32 flex-none place-items-center rounded-md bg-surface-muted font-ui text-body font-medium text-text">{p.initial}</span>
+                  <span className="grid min-w-0 flex-1 gap-px"><b className="truncate font-ui text-body font-medium leading-4.75 text-text">{p.name}</b><span className="truncate text-small font-normal leading-4.75 text-text-tertiary">{p.meta}</span></span>
                   {p.live ? <Badge tone="success" dot>Live</Badge> : <Button variant="outline" size="xs">Connect</Button>}
                 </div>
               ))}
@@ -485,26 +476,28 @@ export default defineFixture({
         <AgentResult />
       </div>
     ),
+    // Spotlight is the resting surface now: the pointer light is gone.
     'card-spotlight-spotlight-card': () => (
       <div className={grid}>
-        <Card variant="spotlight">
+        <Card>
           <CardHeader><CardIcon><Layers /></CardIcon></CardHeader>
           <CardBody><CardTitle className="leading-[inherit]">Layers</CardTitle><p>Tree with drop hints, instances and agent marks.</p></CardBody>
         </Card>
-        <Card variant="spotlight">
+        <Card>
           <CardHeader><CardIcon><SwatchBook /></CardIcon></CardHeader>
           <CardBody><CardTitle className="leading-[inherit]">Tokens</CardTitle><p>Bindings, graph and theme gallery.</p></CardBody>
         </Card>
-        <Card variant="spotlight">
+        <Card>
           <CardHeader><CardIcon><History /></CardIcon></CardHeader>
           <CardBody><CardTitle className="leading-[inherit]">History</CardTitle><p>Revisions, diffs and visual compare.</p></CardBody>
         </Card>
       </div>
     ),
+    // Feature: the tall hero tile is layout fill; the corner glow is gone.
     'card-feature-feature-card': () => (
       <div className={bento}>
-        <Card variant="feature" fill="fill" className="col-span-2 row-span-2 max-[460px]:col-auto max-[460px]:row-auto">
-          <CardHeader><CardIcon iconTone="accent"><WandSparkles /></CardIcon></CardHeader>
+        <Card layout="fill" className="col-span-2 row-span-2 max-[460px]:col-auto max-[460px]:row-auto">
+          <CardHeader><CardIcon><WandSparkles /></CardIcon></CardHeader>
           <CardBody>
             <CardHeadline>Describe a screen. Review every change.</CardHeadline>
             <p>The agent drafts frames from your theme and asks before it touches anything shared.</p>
@@ -513,7 +506,7 @@ export default defineFixture({
             <CardVisual><MockComposer /></CardVisual>
           </CardBody>
         </Card>
-        <Card variant="feature" className="col-span-2 max-[460px]:col-auto">
+        <Card className="col-span-2 max-[460px]:col-auto">
           <CardHeader headerAlign="center">
             <CardIcon><Contrast /></CardIcon>
             <CardHeading>
@@ -522,13 +515,13 @@ export default defineFixture({
             </CardHeading>
           </CardHeader>
         </Card>
-        <Card variant="feature">
+        <Card>
           <CardHeader><CardIcon><GitBranch /></CardIcon></CardHeader>
-          <CardBody><CardTitle titleSize="sm">Theme inheritance</CardTitle><p>Override only what differs.</p></CardBody>
+          <CardBody><CardTitle>Theme inheritance</CardTitle><p>Override only what differs.</p></CardBody>
         </Card>
-        <Card variant="feature">
+        <Card>
           <CardHeader><CardIcon><FileCode /></CardIcon></CardHeader>
-          <CardBody><CardTitle titleSize="sm">Code you review</CardTitle><p>React, SwiftUI, tokens.</p></CardBody>
+          <CardBody><CardTitle>Code you review</CardTitle><p>React, SwiftUI, tokens.</p></CardBody>
         </Card>
       </div>
     ),
@@ -536,12 +529,12 @@ export default defineFixture({
       <div className="grid gap-14">
         <div className={grid}>
           <CardLink href="#">
-            <CardHeader><CardIcon iconTone="accent"><Plus /></CardIcon><CardSpacer /><CardArrow /></CardHeader>
-            <CardBody><CardTitle titleSize="sm" className="leading-[inherit]">New project</CardTitle><p>Start blank or from a theme.</p></CardBody>
+            <CardHeader><CardIcon><Plus /></CardIcon><CardSpacer /><CardArrow /></CardHeader>
+            <CardBody><CardTitle className="leading-[inherit]">New project</CardTitle><p>Start blank or from a theme.</p></CardBody>
           </CardLink>
           <CardLink href="#">
             <CardHeader><CardIcon><FileUp /></CardIcon><CardSpacer /><CardArrow /></CardHeader>
-            <CardBody><CardTitle titleSize="sm" className="leading-[inherit]">Import</CardTitle><p>URL, HTML, JSX or Figma.</p></CardBody>
+            <CardBody><CardTitle className="leading-[inherit]">Import</CardTitle><p>URL, HTML, JSX or Figma.</p></CardBody>
           </CardLink>
         </div>
         <div className={grid} role="radiogroup" aria-label="Starting point">
@@ -567,11 +560,11 @@ export default defineFixture({
         <CardLink href="#">
           <CardCover>
             <CardImage className="[background:var(--art)]" style={vars({ '--art': artA })} />
-            <CardCoverTag tone="solid">Draft</CardCoverTag>
+            <CardCoverTag variant="solid">Draft</CardCoverTag>
           </CardCover>
           <CardHeader><CardHeading><CardTitle>Orbit Pay · Pricing</CardTitle><CardDescription>4 frames · edited 2m ago</CardDescription></CardHeading></CardHeader>
           <CardFooter>
-            <div className="flex [&>*]:shadow-[0_0_0_2px_var(--cs-color-surface-base)] [&>*+*]:-ml-6"><Avatar name="Mina Kim" color="coral" /><Avatar name="Caustic" kind="agent" /></div>
+            <div className="flex [&>*]:shadow-[0_0_0_2px_var(--cs-color-surface)] [&>*+*]:-ml-6"><Avatar name="Mina Kim" color="coral" /><Avatar name="Caustic" kind="agent" /></div>
             <CardSpacer />
             <CardMeta><MessageCircle />3</CardMeta>
           </CardFooter>

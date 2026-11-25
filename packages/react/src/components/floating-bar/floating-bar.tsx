@@ -1,12 +1,15 @@
 'use client';
 import { createContext, useContext, useEffect, useRef, type ComponentProps, type FocusEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Shadow, Size, Tone, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { IconEmphasisProvider } from '../../icons/index.ts';
-import { floatingBarGroupVariants, floatingBarIconVariants, floatingBarItemVariants, floatingBarSeparatorVariants, floatingBarShortcutVariants, floatingBarBadgeVariants, floatingBarVariants } from './floating-bar.variants.ts';
+import {
+  floatingBarBadgeVariants, floatingBarGroupVariants, floatingBarIconVariants, floatingBarItemVariants, floatingBarSeparatorVariants, floatingBarShortcutVariants, floatingBarVariants,
+  toRadius2, toShadow2, toTone2, type FloatingBarSize, type LegacyRadius, type LegacyShadow, type LegacyTone,
+} from './floating-bar.variants.ts';
 
-const SizeContext = createContext<Size>('lg');
+const SizeContext = createContext<FloatingBarSize>('lg');
 const OrientationContext = createContext<'horizontal' | 'vertical'>('horizontal');
 
 const FOCUSABLE = 'button:not(:disabled)';
@@ -14,22 +17,22 @@ const FOCUSABLE = 'button:not(:disabled)';
 export interface FloatingBarProps extends Omit<ComponentProps<'div'>, 'aria-label'> {
   /** Accessible name of the toolbar. */
   label: string;
-  /** Item size 34, 30, 28, 24 (lg, md, sm, xs); capsule padding 4, 4, 3, 2. */
-  size?: Size | undefined;
-  /** Colour family of the capsule material (solid: the tone tint; soft: the soft fill; outline: the edge). */
-  tone?: Tone | undefined;
-  /** solid (default) = regular glass; soft = soft fill; outline = glass with a 1px edge; ghost = no fill. */
-  variant?: Variant | undefined;
-  /** Corner radius of the capsule; unset = the toolbar radius. */
-  radius?: Radius | 'toolbar' | undefined;
-  /** Elevation of the capsule; unset (4) follows the size: 3 at md, 4 otherwise. */
-  shadow?: Shadow | undefined;
+  /** Item size 34, 30, 28, 24 (lg, md, sm, xs); capsule padding 4 (2 at xs); icon 16, 14, 14, 12. */
+  size?: FloatingBarSize | undefined;
+  /** Status colour: a 1px edge (solid, outline), a wash (soft) or a wash with an edge (subtle). ghost has no surface, so tone does not apply. */
+  tone?: Tone2 | LegacyTone | undefined;
+  /** solid (default) = raised fill with the height shadow; subtle = soft face with a 1px inside edge; soft = soft face; outline = raised fill with a 1px edge; ghost = transparent, no shadow. */
+  variant?: Variant2 | undefined;
+  /** Corner radius of the capsule; the items keep their own corner. Default md, the 14px toolbar corner. */
+  radius?: BlockRadius2 | LegacyRadius | undefined;
+  /** Elevation of the capsule. Default md; a ghost capsule defaults to none. */
+  shadow?: Shadow2 | LegacyShadow | undefined;
   /** Layout axis, arrow-key axis and aria-orientation. */
   orientation?: 'horizontal' | 'vertical' | undefined;
   children: ReactNode;
 }
 
-/** A capsule toolbar floating on glass over the canvas. Compose with FloatingBarGroup, FloatingBarItem and FloatingBarSeparator. */
+/** A capsule toolbar floating over the canvas. Compose with FloatingBarGroup, FloatingBarItem and FloatingBarSeparator. */
 export function FloatingBar({ label, size = 'lg', orientation = 'horizontal', tone, variant, radius, shadow, className, children, onKeyDown, onFocus, ...props }: FloatingBarProps) {
   const ref = useRef<HTMLDivElement>(null);
   const stop = useRef<HTMLElement | null>(null);
@@ -61,6 +64,9 @@ export function FloatingBar({ label, size = 'lg', orientation = 'horizontal', to
     items[to]?.focus();
   };
 
+  // A ghost capsule sits flat: unless a shadow is given, the elevation drops with the variant.
+  const elevation = toShadow2(shadow) ?? (variant === 'ghost' ? 'none' : undefined);
+
   return (
     <SizeContext.Provider value={size}>
       <OrientationContext.Provider value={orientation}>
@@ -71,7 +77,7 @@ export function FloatingBar({ label, size = 'lg', orientation = 'horizontal', to
         role="toolbar"
         aria-label={label}
         aria-orientation={orientation}
-        className={cn(floatingBarVariants({ size, orientation, tone, variant, radius, shadow }), className)}
+        className={cn(floatingBarVariants({ size, orientation, tone: toTone2(tone), variant, radius: toRadius2(radius), shadow: elevation }), className)}
         onKeyDown={handleKeyDown}
         onFocus={handleFocus}
         {...props}
@@ -92,17 +98,17 @@ export function FloatingBarGroup({ className, ...props }: FloatingBarGroupProps)
 }
 
 export interface FloatingBarItemProps extends Omit<ComponentProps<'button'>, 'children'> {
-  /** Icon (@caustic/react/icons). Drawn with emphasis "selected" while the item is active or pressed. */
+  /** Icon (@caustic/react/icons). Drawn with emphasis "selected" (a bolder stroke) while the item is active or pressed. */
   icon?: ReactNode | undefined;
   /** One-letter shortcut hint. */
   shortcut?: string | undefined;
-  /** The current tool: inverted, ink fill and paper icon (same look as a pressed toggle). */
+  /** The current tool: a location (fill-selected, primary text), not a selection. */
   active?: boolean | undefined;
-  /** A toggle that is on (controlled). */
+  /** A toggle that is on (controlled). Inverts to ink. */
   pressed?: boolean | undefined;
   defaultPressed?: boolean | undefined;
   onPressedChange?: ((pressed: boolean) => void) | undefined;
-  /** The agent tool: spectrum rim. */
+  /** @deprecated 1.0 value, removed in phase 5. No visual effect: the agent tool has no rim or colour in 2.0. */
   agent?: boolean | undefined;
   /** Small count on the item's top end corner (pending requests). Decorative: put the number in aria-label as well. */
   badge?: ReactNode | undefined;
@@ -111,7 +117,7 @@ export interface FloatingBarItemProps extends Omit<ComponentProps<'button'>, 'ch
 
 /** One tool or toggle. aria-label is required by the toolbar contract. */
 export function FloatingBarItem({
-  icon, shortcut, active, pressed, defaultPressed, onPressedChange, agent = false, badge, disabled = false, className, onClick, ...props
+  icon, shortcut, active, pressed, defaultPressed, onPressedChange, agent: _agent, badge, disabled = false, className, onClick, ...props
 }: FloatingBarItemProps) {
   const size = useContext(SizeContext);
   const toggle = pressed !== undefined || defaultPressed !== undefined;
@@ -123,7 +129,6 @@ export function FloatingBarItem({
       data-slot="floating-bar-item"
       data-active={active ? true : undefined}
       data-pressed={toggle && on ? true : undefined}
-      data-agent={agent ? true : undefined}
       aria-pressed={marked}
       disabled={disabled}
       className={cn(floatingBarItemVariants({ size }), className)}

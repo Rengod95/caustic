@@ -1,12 +1,29 @@
 'use client';
 import { useCallback, useEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type Ref, type UIEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { BlockRadius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { scrollAreaContentVariants, scrollAreaVariants, scrollAreaViewportVariants } from './scroll-area.variants.ts';
 
-export interface ScrollAreaProps extends Omit<ComponentProps<'div'>, 'onScroll' | 'children'>, CommonProps {
+/** @deprecated 1.0 value, removed in phase 5. accent and agent have no 2.0 colour and read as neutral. */
+export type LegacyScrollAreaTone = 'accent' | 'agent';
+/** @deprecated 1.0 value, removed in phase 5. Mapped to the nearest container radius (2xs→xs, 2xl→md, 3xl→lg, 4xl→xl); a container takes no full, so full→xl. */
+export type LegacyScrollAreaRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'full';
+/** @deprecated 1.0 value, removed in phase 5. The area is flat, so the value is ignored. */
+export type LegacyScrollAreaShadow = '1' | '2' | '3' | '4' | '5';
+
+export interface ScrollAreaProps extends Omit<ComponentProps<'div'>, 'onScroll' | 'children'> {
   /** Which axes scroll. The others are overflow hidden. */
   orientation?: 'vertical' | 'horizontal' | 'both';
+  /** Colour of the scrollbar thumb, and of the wash or edge of the surface. neutral is grey; a status tone takes its mark colour. */
+  tone?: Tone2 | LegacyScrollAreaTone;
+  /** Surface of the area: ghost (default) shows the parent; solid, soft, subtle and outline add a fill or a 1px edge. */
+  variant?: Variant2;
+  /** Root corner. Unset inherits the parent radius. */
+  radius?: BlockRadius2 | LegacyScrollAreaRadius;
+  /** @deprecated 1.0 value, removed in phase 5. The area has no elevation; the value is ignored. Not in the spec. */
+  shadow?: Shadow2 | LegacyScrollAreaShadow;
+  /** @deprecated 1.0 value, removed in phase 5. Steps only the edge-fade band of fade: xs 12, sm 16, md 24 (default), lg 32. Not in the spec. */
+  size?: 'xs' | 'sm' | 'md' | 'lg';
   /** Scrollbar visibility: on hover, focus and scroll, or always. */
   scrollbar?: 'hover' | 'always';
   /** Fade the content out at the edges where more content continues. With orientation "both" the fade follows the vertical axis. */
@@ -18,6 +35,34 @@ export interface ScrollAreaProps extends Omit<ComponentProps<'div'>, 'onScroll' 
   /** The viewport scrolled (native event, unthrottled). */
   onScroll?: (event: UIEvent<HTMLDivElement>) => void;
   children?: ReactNode;
+}
+
+/** accent and agent read as neutral. */
+function toTone2(tone: Tone2 | LegacyScrollAreaTone | undefined): Tone2 | undefined {
+  switch (tone) {
+    case 'accent':
+    case 'agent':
+      return 'neutral';
+    default:
+      return tone;
+  }
+}
+
+/** Containers take no full corner: 2xs→xs, 2xl→md, 3xl→lg, 4xl→xl, full→xl. */
+function toBlockRadius2(radius: BlockRadius2 | LegacyScrollAreaRadius | undefined): BlockRadius2 | undefined {
+  switch (radius) {
+    case '2xs':
+      return 'xs';
+    case '2xl':
+      return 'md';
+    case '3xl':
+      return 'lg';
+    case '4xl':
+    case 'full':
+      return 'xl';
+    default:
+      return radius;
+  }
 }
 
 interface Overflow { yStart: boolean; yEnd: boolean; xStart: boolean; xEnd: boolean; scrollable: boolean }
@@ -48,7 +93,7 @@ function setRef<T>(ref: Ref<T> | undefined, node: T | null) {
 }
 
 /** A native scroller with a token-styled thin scrollbar, optional edge fade and overflow state attributes. */
-export function ScrollArea({ orientation = 'vertical', scrollbar, fade = false, tone, variant, radius, shadow, size, label, viewportRef, onScroll, className, children, ...props }: ScrollAreaProps) {
+export function ScrollArea({ orientation = 'vertical', scrollbar, fade = false, tone, variant, radius, shadow: _shadow, size, label, viewportRef, onScroll, className, children, ...props }: ScrollAreaProps) {
   const [overflow, setOverflow] = useState<Overflow>(NONE);
   const [scrolling, setScrolling] = useState(false);
   const viewport = useRef<HTMLDivElement | null>(null);
@@ -101,7 +146,7 @@ export function ScrollArea({ orientation = 'vertical', scrollbar, fade = false, 
   const showY = orientation !== 'horizontal', showX = orientation !== 'vertical';
 
   return (
-    <div data-slot="scroll-area" data-scrollbar={scrollbar ?? 'hover'} className={cn('group/scroll-area', scrollAreaVariants({ scrollbar, tone, variant, size, radius: radius ?? null, shadow: shadow ?? null }), className)} {...props}>
+    <div data-slot="scroll-area" data-scrollbar={scrollbar ?? 'hover'} className={cn('group/scroll-area', scrollAreaVariants({ scrollbar, tone: toTone2(tone), variant, size, radius: toBlockRadius2(radius) ?? null }), className)} {...props}>
       <div
         ref={attach}
         data-slot="scroll-area-viewport"

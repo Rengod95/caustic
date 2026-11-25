@@ -2,36 +2,60 @@
 import { ChevronRight } from '../../icons/index.ts';
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
-import { sectionHeaderDescription, sectionHeaderEyebrow, sectionHeaderTitle, sectionHeaderVariants } from './section-header.variants.ts';
+import type { BlockRadius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import {
+  sectionHeaderDescription, sectionHeaderEyebrow, sectionHeaderTitle, sectionHeaderVariants,
+  toSectionHeaderRadius, toSectionHeaderTone, type LegacySectionHeaderRadius, type LegacySectionHeaderShadow, type LegacySectionHeaderTone,
+} from './section-header.variants.ts';
 
-export interface SectionHeaderProps extends Omit<ComponentProps<'div'>, 'title'>, CommonProps {
+/** The 2.0 sizes: the title and description steps. */
+export type SectionHeaderSize = 'xs' | 'sm' | 'md' | 'lg';
+
+export interface SectionHeaderProps extends Omit<ComponentProps<'div'>, 'title'> {
   title: ReactNode;
   /** Heading element level, independent of size. */
   headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
-  /** Kicker above the title. */
+  /** Kicker above the title. Always muted. */
   eyebrow?: ReactNode;
-  /** Eyebrow colour: muted follows the tone (text.tertiary when neutral, default); accent takes accent.text. */
+  /** @deprecated 1.0 value, removed in phase 5. Ignored: the eyebrow is always muted. Not in the spec. */
   eyebrowStyle?: 'muted' | 'accent';
-  /** One sentence. */
+  /** One sentence, under the title and the action. */
   description?: ReactNode;
-  /** One action on the right: a Button, a SegmentedControl, a Badge or a SectionHeaderLink. */
+  /** One action on the right of the title, on its baseline: a Button, a SegmentedControl, a Badge or a SectionHeaderLink. */
   action?: ReactNode;
-  /** Bottom hairline with 12px padding below. */
+  /** Bottom hairline (shadow-divider) with 12px padding below. */
   divided?: boolean;
+  /** Title and description steps: lg for a page, md for a section, sm for a list group, xs for a dense panel. */
+  size?: SectionHeaderSize;
+  /** Colour of a soft, subtle or outline band. The title and eyebrow stay ink. */
+  tone?: Tone2 | LegacySectionHeaderTone;
+  /** Band behind the header. ghost (default) = none; solid, subtle, soft and outline give it a band. */
+  variant?: Variant2;
+  /** Band corner radius. Only visible with a band. */
+  radius?: BlockRadius2 | LegacySectionHeaderRadius;
+  /** @deprecated 1.0 value, removed in phase 5. Ignored: the header has no elevation. Not in the spec. */
+  shadow?: Shadow2 | LegacySectionHeaderShadow;
 }
 
 /** Title, one-sentence description and one action that open a page, section or grouped list. */
-export function SectionHeader({ size, tone, variant, radius, shadow, title, headingLevel = 2, eyebrow, eyebrowStyle = 'muted', description, action, divided = false, className, ...props }: SectionHeaderProps) {
+export function SectionHeader({
+  size, tone, variant, radius, shadow: _shadow, eyebrowStyle: _eyebrowStyle, title, headingLevel = 2, eyebrow, description, action, divided = false, className, ...props
+}: SectionHeaderProps) {
   const Heading = `h${headingLevel}` as 'h2';
   return (
-    <div data-slot="section-header" data-size={size ?? 'md'} data-divided={divided || undefined} className={cn(sectionHeaderVariants({ divided, tone, variant, radius: radius ?? null, shadow: shadow ?? null }), className)} {...props}>
-      <div data-slot="section-header-text" className="grid min-w-section-text-min flex-1 gap-4">
-        {eyebrow != null && <span data-slot="section-header-eyebrow" className={sectionHeaderEyebrow({ tone: eyebrowStyle === 'accent' ? 'accent' : tone, eyebrowStyle })}>{eyebrow}</span>}
-        <Heading data-slot="section-header-title" className={sectionHeaderTitle({ size })}>{title}</Heading>
+    <div
+      data-slot="section-header" data-size={size ?? 'md'} data-divided={divided || undefined}
+      className={cn(sectionHeaderVariants({ divided, tone: toSectionHeaderTone(tone), variant, radius: toSectionHeaderRadius(radius) }), className)}
+      {...props}
+    >
+      <div data-slot="section-header-text" className="flex min-w-0 flex-1 flex-col gap-4">
+        {eyebrow != null && <span data-slot="section-header-eyebrow" className={sectionHeaderEyebrow()}>{eyebrow}</span>}
+        <div data-slot="section-header-row" className="flex flex-wrap items-baseline gap-x-12 gap-y-4">
+          <Heading data-slot="section-header-title" className={cn(sectionHeaderTitle({ size }), 'min-w-section-text-min flex-1')}>{title}</Heading>
+          {action != null && <div data-slot="section-header-action" className="flex flex-none items-center">{action}</div>}
+        </div>
         {description != null && <span data-slot="section-header-description" className={sectionHeaderDescription({ size })}>{description}</span>}
       </div>
-      {action != null && <div data-slot="section-header-action" className="flex flex-none items-center">{action}</div>}
     </div>
   );
 }
@@ -41,16 +65,20 @@ export interface SectionHeaderLinkProps extends ComponentProps<'a'> {
   chevron?: boolean;
 }
 
-/** Text link (text.link) for the SectionHeader action. */
+/** Text link for the SectionHeader action. Ink, medium weight, with the chevron in a centred icon box. */
 export function SectionHeaderLink({ chevron = true, className, children, ...props }: SectionHeaderLinkProps) {
   return (
     <a
       data-slot="section-header-link"
-      className={cn('inline-flex items-center gap-2 whitespace-nowrap font-ui text-body font-medium text-text-link no-underline underline-offset-2 outline-none hover:underline focus-visible:shadow-focus', className)}
+      className={cn('inline-flex items-center gap-2 whitespace-nowrap font-ui text-body font-medium text-text no-underline underline-offset-2 outline-none hover:underline focus-visible:shadow-focus', className)}
       {...props}
     >
       {children}
-      {chevron && <ChevronRight data-slot="section-header-link-chevron" className="size-icon-sm" aria-hidden />}
+      {chevron && (
+        <span data-slot="section-header-link-chevron" aria-hidden className="inline-flex size-icon-sm shrink-0 items-center justify-center">
+          <ChevronRight className="size-full" />
+        </span>
+      )}
     </a>
   );
 }
