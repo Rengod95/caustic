@@ -34,14 +34,18 @@ export interface CardSkinProps {
   layout?: CardLayout;
   /** @deprecated 1.0 name of layout, removed in phase 5. */
   fill?: CardLayout;
+  /** No inset and no gap: rows or media run to the card edge and the card clips them (a list card). */
+  flush?: boolean;
+  /** A 1px border-subtle hairline between the direct children (rows of a list card). */
+  divided?: boolean;
 }
 
-function skin({ variant, tone, size, layout, fill, radius, shadow }: CardSkinProps) {
+function skin({ variant, tone, size, layout, fill, radius, shadow, flush, divided }: CardSkinProps) {
   const v = toCardVariant(variant) ?? 'surface';
   const t = toCardTone(tone) ?? 'neutral';
   const s = cardSize(size) ?? 'md';
   const l = layout ?? fill ?? 'hug';
-  const cls = cardVariants({ variant: v, tone: t, size: s, layout: l, radius: toCardRadius(radius) ?? 'md', shadow: toCardShadow(shadow, variant) ?? 'none' });
+  const cls = cardVariants({ variant: v, tone: t, size: s, layout: l, radius: toCardRadius(radius) ?? 'md', shadow: toCardShadow(shadow, variant) ?? 'none', flush: flush ?? false, divided: divided ?? false });
   return { v, t, s, l, cls };
 }
 
@@ -51,8 +55,8 @@ export interface CardProps extends ComponentProps<'div'>, CardSkinProps {}
  * A static card: header, body and footer parts on one of the skins. It stays a div; a card that is one target is a
  * CardLink (navigates, or `as="button"` for the dashed add card), a card that is one choice is a CardChoice.
  */
-export function Card({ variant, tone, size, layout, fill, radius, shadow, className, ...props }: CardProps) {
-  const k = skin({ variant, tone, size, layout, fill, radius, shadow });
+export function Card({ variant, tone, size, layout, fill, radius, shadow, flush, divided, className, ...props }: CardProps) {
+  const k = skin({ variant, tone, size, layout, fill, radius, shadow, flush, divided });
   return (
     <div
       data-slot="card" data-variant={k.v} data-size={k.s} data-layout={k.l}
@@ -75,8 +79,8 @@ export interface CardLinkProps extends Omit<ComponentProps<'a'>, 'onClick' | 'ty
  * pressing lays fill-pressed; the card does not move. Use CardArrow in the header. as="button" makes it an action
  * (variant="dashed" is the add card). Nothing interactive goes inside.
  */
-export function CardLink({ asChild, as, variant, tone, size, layout, fill, radius, shadow, className, ...props }: CardLinkProps) {
-  const k = skin({ variant, tone, size, layout, fill, radius, shadow });
+export function CardLink({ asChild, as, variant, tone, size, layout, fill, radius, shadow, flush, divided, className, ...props }: CardLinkProps) {
+  const k = skin({ variant, tone, size, layout, fill, radius, shadow, flush, divided });
   const target = k.v === 'dashed' ? cardAddTargetVariants({ neutral: k.t === 'neutral' }) : cardTargetVariants();
   const cls = cn(k.cls, target, className);
   if (asChild) return <Slot data-slot="card" data-kind="link" data-variant={k.v} data-size={k.s} data-layout={k.l} className={cls} {...(props as ComponentProps<typeof Slot>)} />;
@@ -102,10 +106,10 @@ export interface CardChoiceProps extends Omit<ComponentProps<'button'>, 'value' 
  * interactive goes inside. Arrow-key movement belongs to the group that holds the cards.
  */
 export function CardChoice({
-  type = 'radio', value, checked, defaultChecked = false, onCheckedChange, variant, tone, size, layout, fill, radius, shadow, className, onClick, ...props
+  type = 'radio', value, checked, defaultChecked = false, onCheckedChange, variant, tone, size, layout, fill, radius, shadow, flush, divided, className, onClick, ...props
 }: CardChoiceProps) {
   const [on, setOn] = useControllableState({ value: checked, defaultValue: defaultChecked, onChange: onCheckedChange });
-  const k = skin({ variant, tone, size, layout, fill, radius, shadow });
+  const k = skin({ variant, tone, size, layout, fill, radius, shadow, flush, divided });
   return (
     <button
       type="button" role={type} aria-checked={on}

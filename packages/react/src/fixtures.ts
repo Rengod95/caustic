@@ -23,6 +23,7 @@ import canvasGuide from './components/canvas-guide/canvas-guide.fixture.tsx';
 import canvasHint from './components/canvas-hint/canvas-hint.fixture.tsx';
 import canvasRuler from './components/canvas-ruler/canvas-ruler.fixture.tsx';
 import canvasSelection from './components/canvas-selection/canvas-selection.fixture.tsx';
+import caption from './components/caption/caption.fixture.tsx';
 import card from './components/card/card.fixture.tsx';
 import cardStat from './components/card-stat/card-stat.fixture.tsx';
 import changeDetail from './components/change-detail/change-detail.fixture.tsx';
@@ -39,12 +40,16 @@ import combobox from './components/combobox/combobox.fixture.tsx';
 import commandPalette from './components/command-palette/command-palette.fixture.tsx';
 import compareView from './components/compare-view/compare-view.fixture.tsx';
 import composer from './components/composer/composer.fixture.tsx';
+import confirmDialog from './components/confirm-dialog/confirm-dialog.fixture.tsx';
 import constraintsControl from './components/constraints-control/constraints-control.fixture.tsx';
 import contextAnalytics from './components/context-analytics/context-analytics.fixture.tsx';
 import contrastInsight from './components/contrast-insight/contrast-insight.fixture.tsx';
+import copyLine from './components/copy-line/copy-line.fixture.tsx';
 import cornerRadius from './components/corner-radius/corner-radius.fixture.tsx';
 import datePicker from './components/date-picker/date-picker.fixture.tsx';
 import dialog from './components/dialog/dialog.fixture.tsx';
+import dotOrb from './components/dot-orb/dot-orb.fixture.tsx';
+import drawnCheck from './components/drawn-check/drawn-check.fixture.tsx';
 import easingCurve from './components/easing-curve/easing-curve.fixture.tsx';
 import effectEditor from './components/effect-editor/effect-editor.fixture.tsx';
 import emptyState from './components/empty-state/empty-state.fixture.tsx';
@@ -63,14 +68,18 @@ import hexInput from './components/hex-input/hex-input.fixture.tsx';
 import iconButton from './components/icon-button/icon-button.fixture.tsx';
 import imageFill from './components/image-fill/image-fill.fixture.tsx';
 import importPanel from './components/import-panel/import-panel.fixture.tsx';
+import infoTip from './components/info-tip/info-tip.fixture.tsx';
 import input from './components/input/input.fixture.tsx';
 import inspectorBindings from './components/inspector-bindings/inspector-bindings.fixture.tsx';
 import inspectorPanel from './components/inspector-panel/inspector-panel.fixture.tsx';
 import kbd from './components/kbd/kbd.fixture.tsx';
+import kindGlyph from './components/kind-glyph/kind-glyph.fixture.tsx';
+import kindTile from './components/kind-tile/kind-tile.fixture.tsx';
 import layerTree from './components/layer-tree/layer-tree.fixture.tsx';
 import list from './components/list/list.fixture.tsx';
 import listDescription from './components/list-description/list-description.fixture.tsx';
 import listNavigation from './components/list-navigation/list-navigation.fixture.tsx';
+import listRowButton from './components/list-row-button/list-row-button.fixture.tsx';
 import menu from './components/menu/menu.fixture.tsx';
 import message from './components/message/message.fixture.tsx';
 import meter from './components/meter/meter.fixture.tsx';
@@ -90,12 +99,15 @@ import propertyStack from './components/property-stack/property-stack.fixture.ts
 import radioGroup from './components/radio-group/radio-group.fixture.tsx';
 import readingOrder from './components/reading-order/reading-order.fixture.tsx';
 import resizeHandle from './components/resize-handle/resize-handle.fixture.tsx';
+import screenHeader from './components/screen-header/screen-header.fixture.tsx';
 import scrollArea from './components/scroll-area/scroll-area.fixture.tsx';
 import sectionHeader from './components/section-header/section-header.fixture.tsx';
 import segmentedControl from './components/segmented-control/segmented-control.fixture.tsx';
 import select from './components/select/select.fixture.tsx';
 import separator from './components/separator/separator.fixture.tsx';
+import settingsList from './components/settings-list/settings-list.fixture.tsx';
 import sheet from './components/sheet/sheet.fixture.tsx';
+import shimmerText from './components/shimmer-text/shimmer-text.fixture.tsx';
 import sidePanel from './components/side-panel/side-panel.fixture.tsx';
 import skeleton from './components/skeleton/skeleton.fixture.tsx';
 import slider from './components/slider/slider.fixture.tsx';
@@ -146,6 +158,7 @@ export const fixtures: Record<string, Fixture> = {
   'canvas-hint': canvasHint,
   'canvas-ruler': canvasRuler,
   'canvas-selection': canvasSelection,
+  'caption': caption,
   'card': card,
   'card-stat': cardStat,
   'change-detail': changeDetail,
@@ -162,12 +175,16 @@ export const fixtures: Record<string, Fixture> = {
   'command-palette': commandPalette,
   'compare-view': compareView,
   'composer': composer,
+  'confirm-dialog': confirmDialog,
   'constraints-control': constraintsControl,
   'context-analytics': contextAnalytics,
   'contrast-insight': contrastInsight,
+  'copy-line': copyLine,
   'corner-radius': cornerRadius,
   'date-picker': datePicker,
   'dialog': dialog,
+  'dot-orb': dotOrb,
+  'drawn-check': drawnCheck,
   'easing-curve': easingCurve,
   'effect-editor': effectEditor,
   'empty-state': emptyState,
@@ -186,14 +203,18 @@ export const fixtures: Record<string, Fixture> = {
   'icon-button': iconButton,
   'image-fill': imageFill,
   'import-panel': importPanel,
+  'info-tip': infoTip,
   'input': input,
   'inspector-bindings': inspectorBindings,
   'inspector-panel': inspectorPanel,
   'kbd': kbd,
+  'kind-glyph': kindGlyph,
+  'kind-tile': kindTile,
   'layer-tree': layerTree,
   'list': list,
   'list-description': listDescription,
   'list-navigation': listNavigation,
+  'list-row-button': listRowButton,
   'menu': menu,
   'message': message,
   'meter': meter,
@@ -213,12 +234,15 @@ export const fixtures: Record<string, Fixture> = {
   'radio-group': radioGroup,
   'reading-order': readingOrder,
   'resize-handle': resizeHandle,
+  'screen-header': screenHeader,
   'scroll-area': scrollArea,
   'section-header': sectionHeader,
   'segmented-control': segmentedControl,
   'select': select,
   'separator': separator,
+  'settings-list': settingsList,
   'sheet': sheet,
+  'shimmer-text': shimmerText,
   'side-panel': sidePanel,
   'skeleton': skeleton,
   'slider': slider,

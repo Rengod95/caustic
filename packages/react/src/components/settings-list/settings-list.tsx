@@ -1,0 +1,213 @@
+'use client';
+import { createContext, useContext, useId, type ComponentProps, type ReactNode } from 'react';
+import { CircleCheck, Info, TriangleAlert } from '../../icons/index.ts';
+import { cn } from '../../lib/cn.ts';
+import type { BlockRadius2, Gap2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import {
+  settingsListDescriptionVariants, settingsListEndVariants, settingsListHeaderVariants, settingsListSectionVariants, settingsListSurfaceVariants,
+  settingsListTitleRowVariants, settingsListTitleVariants, settingsNoteActionVariants, settingsNoteIconVariants, settingsNoteTextVariants,
+  settingsNoteVariants, settingsRowBadgesVariants, settingsRowControlVariants, settingsRowDescriptionVariants, settingsRowEndVariants,
+  settingsRowInfoVariants, settingsRowLabelGroupVariants, settingsRowLabelTextVariants, settingsRowLabelVariants, settingsRowLeadVariants,
+  settingsRowLineVariants, settingsRowMainVariants, settingsRowNotesVariants, settingsRowVariants, type SettingsNoteTone, type SettingsSize,
+} from './settings-list.variants.ts';
+
+export type { SettingsNoteTone, SettingsSize } from './settings-list.variants.ts';
+
+/** A node that renders something: not null, undefined or false. */
+const present = (node: ReactNode): boolean => node !== undefined && node !== null && node !== false;
+
+/** The list size, read by its rows. A row with its own size prop overrides it. */
+const SettingsSizeContext = createContext<SettingsSize | undefined>(undefined);
+
+export interface SettingsListProps extends Omit<ComponentProps<'section'>, 'title'> {
+  /** Section title (title-sm, text). It names the section. */
+  title?: ReactNode;
+  /** Heading level of the title. */
+  headingLevel?: 2 | 3 | 4;
+  /** One line under the title (body, tertiary). */
+  description?: ReactNode;
+  /** Right end of the title row: a ghost Button sm or a link. */
+  end?: ReactNode;
+  /** aria-label of the section when there is no title. */
+  label?: string;
+  /** Status colour of the face or the edge; neutral (default) is ink. */
+  tone?: Tone2;
+  /** Surface emphasis: outline (default), solid, subtle, soft or ghost. */
+  variant?: Variant2;
+  /** Corner radius of the surface; md by default. */
+  radius?: BlockRadius2;
+  /** Space between the rows; auto keeps them flush, divided by hairlines. */
+  gap?: Gap2;
+  /** Size of the rows; a row with its own size prop overrides it. */
+  size?: SettingsSize;
+  /** SettingsRow, SettingsNote or any node (a list, an empty state). */
+  children?: ReactNode;
+}
+
+/**
+ * A settings section: a header (title, description, end action) over a surface that holds the rows and notes.
+ * The surface draws the face and edge of its variant and tone.
+ */
+export function SettingsList({
+  title, headingLevel = 2, description, end, label, tone, variant, radius, gap, size, className, children, ...props
+}: SettingsListProps): ReactNode {
+  const titleId = useId();
+  const hasTitle = present(title);
+  const hasEnd = present(end);
+  const hasDescription = present(description);
+  const hasHeader = hasTitle || hasEnd || hasDescription;
+  const Heading = headingLevel === 4 ? 'h4' : headingLevel === 3 ? 'h3' : 'h2';
+  const rowSize = size ?? 'md';
+  return (
+    <section
+      {...props}
+      data-slot="settings-list"
+      aria-labelledby={hasTitle ? titleId : undefined}
+      aria-label={hasTitle ? undefined : label}
+      className={cn(settingsListSectionVariants(), className)}
+    >
+      {hasHeader ? (
+        <div data-slot="settings-list-header" className={settingsListHeaderVariants()}>
+          {hasTitle || hasEnd ? (
+            <div data-slot="settings-list-title-row" className={settingsListTitleRowVariants()}>
+              {hasTitle ? (
+                <Heading id={titleId} data-slot="settings-list-title" className={settingsListTitleVariants()}>
+                  {title}
+                </Heading>
+              ) : null}
+              {hasEnd ? <div data-slot="settings-list-end" className={settingsListEndVariants()}>{end}</div> : null}
+            </div>
+          ) : null}
+          {hasDescription ? (
+            <div data-slot="settings-list-description" className={settingsListDescriptionVariants()}>{description}</div>
+          ) : null}
+        </div>
+      ) : null}
+      <div
+        data-slot="settings-list-surface"
+        className={settingsListSurfaceVariants({ tone, variant, radius, gap, size: rowSize })}
+      >
+        <SettingsSizeContext.Provider value={rowSize}>{children}</SettingsSizeContext.Provider>
+      </div>
+    </section>
+  );
+}
+
+export interface SettingsRowProps extends Omit<ComponentProps<'div'>, 'children'> {
+  /** The label (body, medium, text). The control is named by it through labelId. */
+  label: ReactNode;
+  /** Id of the label element. Give it to the control (aria-labelledby), or to the group when group is set. */
+  labelId?: string;
+  /** Info mark after the label: an InfoTip or any node. Rendered in an inline-flex box. */
+  info?: ReactNode;
+  /** Badges after the label, 6px apart. */
+  badges?: ReactNode;
+  /** One line under the label (body, tertiary; small at xs). Keep it to what must always show. */
+  description?: ReactNode;
+  /** The control. inline: on the right of the label; stacked: full width under the label. */
+  children: ReactNode;
+  /** Before the control at its end: an undo or a secondary button. */
+  lead?: ReactNode;
+  /** Below the row: SettingsNote items, 4px apart. */
+  notes?: ReactNode;
+  /** inline (default): the label block on the left, the control on the right. stacked: the control under the label. */
+  layout?: 'inline' | 'stacked';
+  /** Row size; unset takes the size of the list (md without one). */
+  size?: SettingsSize;
+  /** Greys the label and description, and removes the hover band. Also set aria-disabled. */
+  disabled?: boolean;
+  /** Makes the row a group (role="group") named by labelId. */
+  group?: boolean;
+}
+
+/**
+ * One setting: a label with its description, and the control. The hover and focus-within band covers the whole row.
+ */
+export function SettingsRow({
+  label, labelId, info, badges, description, children, lead, notes, layout = 'inline', size, disabled = false, group = false, className, ...props
+}: SettingsRowProps): ReactNode {
+  const listSize = useContext(SettingsSizeContext);
+  const rowSize: SettingsSize = size ?? listSize ?? 'md';
+  const stacked = layout === 'stacked';
+  const hasControl = present(children);
+  const hasLead = present(lead);
+  const control = hasControl ? (
+    <div data-slot="settings-row-control" className={settingsRowControlVariants({ layout })}>{children}</div>
+  ) : null;
+  const leadNode = hasLead ? <div data-slot="settings-row-lead" className={settingsRowLeadVariants()}>{lead}</div> : null;
+  return (
+    <div
+      {...props}
+      data-slot="settings-row"
+      data-layout={layout}
+      role={group ? 'group' : undefined}
+      aria-labelledby={group ? labelId : undefined}
+      aria-disabled={disabled ? true : undefined}
+      className={cn(settingsRowVariants({ size: rowSize, layout, interactive: !disabled }), className)}
+    >
+      <div data-slot="settings-row-main" className={settingsRowMainVariants({ size: rowSize })}>
+        <div data-slot="settings-row-label" className={settingsRowLabelVariants()}>
+          <div className={settingsRowLineVariants()}>
+            <span className={settingsRowLabelGroupVariants()}>
+              <span id={labelId} data-slot="settings-row-label-text" className={settingsRowLabelTextVariants({ disabled })}>
+                {label}
+              </span>
+              {present(info) ? <span data-slot="settings-row-info" className={settingsRowInfoVariants()}>{info}</span> : null}
+            </span>
+            {present(badges) ? <span data-slot="settings-row-badges" className={settingsRowBadgesVariants()}>{badges}</span> : null}
+          </div>
+          {present(description) ? (
+            <div data-slot="settings-row-description" className={settingsRowDescriptionVariants({ size: rowSize, disabled })}>
+              {description}
+            </div>
+          ) : null}
+        </div>
+        {stacked ? (
+          leadNode
+        ) : hasLead || hasControl ? (
+          <div className={settingsRowEndVariants()}>
+            {leadNode}
+            {control}
+          </div>
+        ) : null}
+      </div>
+      {stacked ? control : null}
+      {present(notes) ? <div data-slot="settings-row-notes" className={settingsRowNotesVariants()}>{notes}</div> : null}
+    </div>
+  );
+}
+
+export interface SettingsNoteProps extends Omit<ComponentProps<'div'>, 'children' | 'role'> {
+  /** Status of the note: the icon takes its colour; the text stays secondary. warning (default) and danger use the triangle. */
+  tone?: SettingsNoteTone;
+  /** The note text. */
+  children: ReactNode;
+  /** Actions under the text, indented to its start (Button xs). */
+  actions?: ReactNode;
+}
+
+const noteIcon: Record<SettingsNoteTone, ReactNode> = {
+  neutral: <Info />,
+  info: <Info />,
+  success: <CircleCheck />,
+  warning: <TriangleAlert />,
+  danger: <TriangleAlert />,
+};
+
+/**
+ * A status note under a row, for a warning or an error about that row. Its size follows the row's type; it has no size or
+ * variant axis, so it does not shift off the row text.
+ */
+export function SettingsNote({ tone = 'warning', children, actions, className, ...props }: SettingsNoteProps): ReactNode {
+  return (
+    <div {...props} role="note" data-slot="settings-note" className={cn(settingsNoteVariants(), className)}>
+      <div className={settingsNoteTextVariants()}>
+        <span data-slot="settings-note-icon" aria-hidden="true" className={settingsNoteIconVariants({ tone })}>
+          {noteIcon[tone]}
+        </span>
+        <span className="min-w-0 text-text-secondary">{children}</span>
+      </div>
+      {present(actions) ? <div data-slot="settings-note-actions" className={settingsNoteActionVariants()}>{actions}</div> : null}
+    </div>
+  );
+}

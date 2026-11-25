@@ -7,6 +7,8 @@ import { subtleEdgeClass } from '../../lib/common-props.ts';
 //            subtle = soft with a 1px inside edge in the tone (neutral: border); buttons inside are soft buttons.
 //   layout   inline (default) = the card / form notice: rounded box, three-column grid, ui-dense, md 44;
 //            page = a strip across the region (the former Banner): full-width flex row, no radius and only the bottom edge, md 48.
+//   line     (gap #9, P2 InlineStatus) = one result or problem line with no box: flex row, no fill, edge or radius, the status icon
+//            in its graphic colour and the message in the status -text ink (neutral: text-secondary). variant does not apply.
 //   size     steps height, padding, type and icon per layout.
 // The classes are literal names so Tailwind sees them.
 const TONES = ['neutral', 'success', 'warning', 'danger', 'info'] as const;
@@ -32,14 +34,23 @@ const SOFT = {
   info: 'bg-info-wash text-info-text',
 } as const;
 
+const LINE = {
+  neutral: 'text-text-secondary',
+  success: 'text-success-text',
+  warning: 'text-warning-text',
+  danger: 'text-danger-text',
+  info: 'text-info-text',
+} as const;
+const BOXED: ('inline' | 'page')[] = ['inline', 'page'];
+
 export const alertVariants = cva(
   // Icon, message and actions align on the first text baseline (D8 §6): a wrapped message keeps the icon on its first
   // line. content-center centres that first line in the min-height, so a one-line alert stays centred.
   'animate-enter items-baseline content-center font-ui',
   {
     variants: {
-      variant: { outline: 'bg-surface text-text', subtle: '', soft: '' },
-      layout: { inline: 'grid grid-cols-[auto_minmax(0,1fr)_auto] rounded-md', page: 'flex w-full flex-wrap rounded-none' },
+      variant: { outline: '', subtle: '', soft: '' },
+      layout: { inline: 'grid grid-cols-[auto_minmax(0,1fr)_auto] rounded-md', page: 'flex w-full flex-wrap rounded-none', line: 'flex flex-wrap rounded-none bg-transparent' },
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       // A trailing xs control (action or dismiss) sits concentric with the corner, so the end padding tightens
       // (inline 10, page 8) only when one is present. Classes per layout in compoundVariants.
@@ -58,13 +69,19 @@ export const alertVariants = cva(
       { layout: 'page', size: 'sm', className: 'min-h-control-xl gap-10 py-6 pl-12 text-small font-medium' },
       { layout: 'page', size: 'md', className: 'min-h-control-2xl gap-12 py-8 pl-14 text-body' },
       { layout: 'page', size: 'lg', className: 'min-h-control-2xl gap-12 py-12 pl-16 text-body font-medium' },
+      { layout: 'line', size: 'xs', className: 'gap-6 text-small' },
+      { layout: 'line', size: 'sm', className: 'gap-6 text-small' },
+      { layout: 'line', size: 'md', className: 'gap-8 text-body' },
+      { layout: 'line', size: 'lg', className: 'gap-8 text-body' },
+      ...TONES.map(tone => ({ layout: 'line' as const, tone, className: LINE[tone] })),
+      { variant: 'outline', layout: BOXED, className: 'bg-surface text-text' },
       { layout: 'inline', trailing: true, className: 'pr-10' },
       { layout: 'inline', trailing: false, className: 'pr-12' },
       { layout: 'page', trailing: true, className: 'pr-8' },
       { layout: 'page', trailing: false, className: 'pr-14' },
       { layout: 'inline', dismissible: true, className: 'grid-cols-[auto_minmax(0,1fr)_auto_auto]' },
-      ...TONES.map(tone => ({ variant: 'soft' as const, tone, className: SOFT[tone] })),
-      ...TONES.map(tone => ({ variant: 'subtle' as const, tone, className: `${SOFT[tone]} ${subtleEdgeClass[tone]}` })),
+      ...TONES.map(tone => ({ variant: 'soft' as const, layout: BOXED, tone, className: SOFT[tone] })),
+      ...TONES.map(tone => ({ variant: 'subtle' as const, layout: BOXED, tone, className: `${SOFT[tone]} ${subtleEdgeClass[tone]}` })),
       ...TONES.map(tone => ({ variant: 'outline' as const, layout: 'inline' as const, tone, className: EDGE_ALL[tone] })),
       ...TONES.map(tone => ({ layout: 'page' as const, tone, className: EDGE_BOTTOM[tone] })),
     ],
@@ -94,7 +111,7 @@ export const alertIcon = cva('inline-flex flex-none items-center justify-center'
 
 /** The message: a <b> lead-in is semibold; in the page layout it takes the free width. */
 export const alertBody = cva('[&_b]:font-semibold', {
-  variants: { layout: { inline: '', page: 'min-w-0 flex-1' } },
+  variants: { layout: { inline: '', page: 'min-w-0 flex-1', line: 'min-w-0' } },
   defaultVariants: { layout: 'inline' },
 });
 

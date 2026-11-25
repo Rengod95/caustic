@@ -23,6 +23,7 @@ import canvasGuide from './canvas-guide.spec.ts';
 import canvasHint from './canvas-hint.spec.ts';
 import canvasRuler from './canvas-ruler.spec.ts';
 import canvasSelection from './canvas-selection.spec.ts';
+import caption from './caption.spec.ts';
 import card from './card.spec.ts';
 import cardStat from './card-stat.spec.ts';
 import changeDetail from './change-detail.spec.ts';
@@ -39,12 +40,16 @@ import combobox from './combobox.spec.ts';
 import commandPalette from './command-palette.spec.ts';
 import compareView from './compare-view.spec.ts';
 import composer from './composer.spec.ts';
+import confirmDialog from './confirm-dialog.spec.ts';
 import constraintsControl from './constraints-control.spec.ts';
 import contextAnalytics from './context-analytics.spec.ts';
 import contrastInsight from './contrast-insight.spec.ts';
+import copyLine from './copy-line.spec.ts';
 import cornerRadius from './corner-radius.spec.ts';
 import datePicker from './date-picker.spec.ts';
 import dialog from './dialog.spec.ts';
+import dotOrb from './dot-orb.spec.ts';
+import drawnCheck from './drawn-check.spec.ts';
 import easingCurve from './easing-curve.spec.ts';
 import effectEditor from './effect-editor.spec.ts';
 import emptyState from './empty-state.spec.ts';
@@ -63,14 +68,18 @@ import hexInput from './hex-input.spec.ts';
 import iconButton from './icon-button.spec.ts';
 import imageFill from './image-fill.spec.ts';
 import importPanel from './import-panel.spec.ts';
+import infoTip from './info-tip.spec.ts';
 import input from './input.spec.ts';
 import inspectorBindings from './inspector-bindings.spec.ts';
 import inspectorPanel from './inspector-panel.spec.ts';
 import kbd from './kbd.spec.ts';
+import kindGlyph from './kind-glyph.spec.ts';
+import kindTile from './kind-tile.spec.ts';
 import layerTree from './layer-tree.spec.ts';
 import list from './list.spec.ts';
 import listDescription from './list-description.spec.ts';
 import listNavigation from './list-navigation.spec.ts';
+import listRowButton from './list-row-button.spec.ts';
 import menu from './menu.spec.ts';
 import message from './message.spec.ts';
 import meter from './meter.spec.ts';
@@ -90,12 +99,15 @@ import propertyStack from './property-stack.spec.ts';
 import radioGroup from './radio-group.spec.ts';
 import readingOrder from './reading-order.spec.ts';
 import resizeHandle from './resize-handle.spec.ts';
+import screenHeader from './screen-header.spec.ts';
 import scrollArea from './scroll-area.spec.ts';
 import sectionHeader from './section-header.spec.ts';
 import segmentedControl from './segmented-control.spec.ts';
 import select from './select.spec.ts';
 import separator from './separator.spec.ts';
+import settingsList from './settings-list.spec.ts';
 import sheet from './sheet.spec.ts';
+import shimmerText from './shimmer-text.spec.ts';
 import sidePanel from './side-panel.spec.ts';
 import skeleton from './skeleton.spec.ts';
 import slider from './slider.spec.ts';
@@ -146,6 +158,7 @@ export const registry: Record<string, SpecInput> = {
   'canvas-hint': canvasHint,
   'canvas-ruler': canvasRuler,
   'canvas-selection': canvasSelection,
+  'caption': caption,
   'card': card,
   'card-stat': cardStat,
   'change-detail': changeDetail,
@@ -162,12 +175,16 @@ export const registry: Record<string, SpecInput> = {
   'command-palette': commandPalette,
   'compare-view': compareView,
   'composer': composer,
+  'confirm-dialog': confirmDialog,
   'constraints-control': constraintsControl,
   'context-analytics': contextAnalytics,
   'contrast-insight': contrastInsight,
+  'copy-line': copyLine,
   'corner-radius': cornerRadius,
   'date-picker': datePicker,
   'dialog': dialog,
+  'dot-orb': dotOrb,
+  'drawn-check': drawnCheck,
   'easing-curve': easingCurve,
   'effect-editor': effectEditor,
   'empty-state': emptyState,
@@ -186,14 +203,18 @@ export const registry: Record<string, SpecInput> = {
   'icon-button': iconButton,
   'image-fill': imageFill,
   'import-panel': importPanel,
+  'info-tip': infoTip,
   'input': input,
   'inspector-bindings': inspectorBindings,
   'inspector-panel': inspectorPanel,
   'kbd': kbd,
+  'kind-glyph': kindGlyph,
+  'kind-tile': kindTile,
   'layer-tree': layerTree,
   'list': list,
   'list-description': listDescription,
   'list-navigation': listNavigation,
+  'list-row-button': listRowButton,
   'menu': menu,
   'message': message,
   'meter': meter,
@@ -213,12 +234,15 @@ export const registry: Record<string, SpecInput> = {
   'radio-group': radioGroup,
   'reading-order': readingOrder,
   'resize-handle': resizeHandle,
+  'screen-header': screenHeader,
   'scroll-area': scrollArea,
   'section-header': sectionHeader,
   'segmented-control': segmentedControl,
   'select': select,
   'separator': separator,
+  'settings-list': settingsList,
   'sheet': sheet,
+  'shimmer-text': shimmerText,
   'side-panel': sidePanel,
   'skeleton': skeleton,
   'slider': slider,

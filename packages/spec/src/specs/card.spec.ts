@@ -55,6 +55,8 @@ export default defineSpec({
     selected: { props: { checked: true } },
   },
   props: {
+    flush: { type: 'boolean', default: false, description: 'Card, CardLink, CardChoice: no inset and no gap; children run to the edge and the card clips them (a list card: rows with their own padding).' },
+    divided: { type: 'boolean', default: false, description: 'Card, CardLink, CardChoice: a 1px border-subtle hairline between the direct children. Use with flush for a card of rows.' },
     badge: { type: 'ReactNode', description: 'CardHeader: one short Badge at the end of the header row (slot badge). Absent renders nothing; the header is unchanged.' },
     variant: { type: "'surface' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'dashed' | 'well'", default: 'surface', description: 'The emphasis (Card, CardLink and CardChoice). See the variant axis.' },
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Status colour of the card. See the tone axis.' },
@@ -199,6 +201,7 @@ export default defineSpec({
     { id: 'card-media-media-card', title: 'Cover cards', doc: 'card-media#media-card' },
   ],
   usage: [
+    'Use flush with divided for a card of rows (a settings list, a table-like list): the rows carry their own padding and a hairline separates them. For settings rows use SettingsList.',
     'Use Card for read-only content in a header, a body and a footer. Use CardLink when the whole card navigates or runs one action, and CardChoice when the whole card is one option in a radio or checkbox group.',
     'Default to variant surface, tone neutral, radius md and shadow none. Set a status tone only to show a status; use variant solid (ink) for the one card that needs emphasis.',
     'Use variant outline for a secondary card that must not look like a surface, ghost for a bare group with no edge, and soft for a tinted note.',

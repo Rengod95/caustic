@@ -33,8 +33,8 @@ export interface AlertProps extends ComponentProps<'div'> {
   variant?: 'outline' | 'subtle' | 'soft' | LegacyVariant | undefined;
   /** Height, padding, type and icon. inline: xs 32 · sm 40 · md 44 (default) · lg 48. page: xs 32 · sm 40 · md 48 · lg 48 with larger type. */
   size?: 'xs' | 'sm' | 'md' | 'lg' | undefined;
-  /** inline (default) = the card / form notice (rounded box with the edge all round); page = a strip across the region (no radius, bottom edge only, the former Banner). */
-  layout?: 'inline' | 'page' | undefined;
+  /** inline (default) = the card / form notice (rounded box with the edge all round); page = a strip across the region (no radius, bottom edge only, the former Banner); line = one result or problem line with no box (icon and status text only; variant does not apply). */
+  layout?: 'inline' | 'page' | 'line' | undefined;
   /** @deprecated 1.0 value, removed in phase 5: the corner is fixed (md inline, none page). Still applied when set. */
   radius?: Radius | undefined;
   /** @deprecated 1.0 value, removed in phase 5: an alert is not floating. Still applied when set. */
@@ -74,8 +74,8 @@ export function Alert({
 }: AlertProps) {
   // Deprecated aliases: accent / agent → neutral; solid → soft, ghost → outline; placement page → layout page.
   const t: Tone2 = tone === undefined ? 'info' : tone === 'accent' || tone === 'agent' ? 'neutral' : tone;
-  const v = variant === 'subtle' ? 'subtle' : variant === 'soft' || variant === 'solid' ? 'soft' : 'outline';
   const l = layout ?? (placement === 'page' ? 'page' : 'inline');
+  const v = l === 'line' ? 'outline' : variant === 'subtle' ? 'subtle' : variant === 'soft' || variant === 'solid' ? 'soft' : 'outline';
   const hasActions = (actions?.length ?? 0) > 0;
   const hasAction = action != null || hasActions;
   return (

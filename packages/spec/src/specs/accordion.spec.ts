@@ -31,6 +31,10 @@ export default defineSpec({
     disabled: { props: { disabled: true } },
   },
   props: {
+    chevron: { type: "'start' | 'end'", default: 'end', description: 'AccordionTrigger prop. end = trailing chevron-down that turns 180 degrees; start = a chevron-right before the label that turns 90 degrees (the Disclosure look).' },
+    title: { type: 'ReactNode', description: 'Disclosure prop. The header text. Disclosure is one bare folding section: a ghost Accordion with a single item, the chevron before the title and a count after it (an export of the accordion folder).' },
+    count: { type: 'ReactNode', description: 'Disclosure prop. A count or short value after the title, tertiary plain text (not a badge).' },
+    open: { type: 'boolean', description: 'Disclosure prop. Controlled open state; defaultOpen is the uncontrolled start and onOpenChange(open) the change. Disclosure also takes icon, size (xs sm md lg, default sm), tone, radius (default sm), disabled and children (the folded content, with the Collapse motion).' },
     type: { type: "'single' | 'multiple'", default: 'single', description: 'single keeps at most one item open; multiple allows any number.' },
     variant: { type: "'flush' | 'separated' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'", default: 'flush', description: 'Visual form: flush rows, separated cards, or cards in the solid, subtle, soft, outline or ghost emphasis.' },
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Status colour family of the card face and text in a card emphasis; on flush and separated it colours the icon and chevron (graphic step).' },
@@ -91,6 +95,7 @@ export default defineSpec({
   examples: [
     { id: 'flush', title: 'Accordion · flush', doc: 'accordion#accordion-flush' },
     { id: 'separated', title: 'Accordion · separated', doc: 'accordion#accordion-separated' },
+    { id: 'disclosure', title: 'Disclosure', doc: 'accordion#accordion-disclosure' },
   ],
   usage: [
     'Use for optional detail the reader opens one part at a time: FAQs, a settings group, or a long page of short sections.',
@@ -99,6 +104,7 @@ export default defineSpec({
     'Keep solid neutral (ink) for the one section that must stand out. Give a status tone only when the section carries that status.',
     'Put a Badge or a plain count in accessory; it follows the label with 6px of extra space.',
     'Header rows are 48px at md, and the chevron sits at the trailing edge. Use size sm or xs only in a dense panel.',
+    'Use Disclosure for one bare folding section (advanced fields, a group of rows, a thinking block): it is a ghost Accordion with one item, the chevron before the title and a plain count after it. Use Accordion for several sections.',
     'Use Tabs when the sections are views the reader switches between, and SegmentedControl for a mode; Accordion keeps every section on one scrolling page.',
   ],
 });

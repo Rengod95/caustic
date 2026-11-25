@@ -5,8 +5,9 @@ import { Children, createContext, isValidElement, useContext, useId, useRef, use
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
 import type { Radius, Shadow, Size2, Tone2 } from '../../lib/common-props.ts';
+import { AnimatePresence, motion, useIsPresent } from '../../lib/motion.ts';
+import { surfaceItemVariantsOf, surfaceVariantsOf, useMotionReduced } from '../../lib/motion-presets.tsx';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import { usePresence } from '../../hooks/use-presence.ts';
 import { useRovingItems } from '../../hooks/use-roving-items.ts';
 import { menuHeadingVariants, menuItemVariants, menuSeparatorVariants, menuSurfaceVariants } from '../menu/menu.variants.ts';
 import { PickerTrigger } from '../picker-trigger/picker-trigger.tsx';
@@ -29,8 +30,8 @@ function selectVariant(variant: SelectVariant | LegacyVariant | undefined): Sele
   return variant === 'soft' || variant === 'subtle' ? variant : 'outline';
 }
 
-interface SelectContextValue { inline: boolean; value: string; choose: (value: string) => void; size: SelectSize | undefined }
-const SelectContext = createContext<SelectContextValue>({ inline: false, value: '', choose: () => {}, size: undefined });
+interface SelectContextValue { inline: boolean; value: string; choose: (value: string) => void; size: SelectSize | undefined; reduced: boolean }
+const SelectContext = createContext<SelectContextValue>({ inline: false, value: '', choose: () => {}, size: undefined, reduced: false });
 const GroupContext = createContext<string | undefined>(undefined);
 
 export interface SelectOptionProps extends Omit<ComponentProps<'div'>, 'children' | 'onSelect'> {
@@ -90,23 +91,36 @@ function labelOf(children: ReactNode, value: string): ReactNode {
   return found;
 }
 
+/**
+ * The inline listbox. It reads its exit state from the AnimatePresence above it: while it fades out it is inert and
+ * hidden from assistive tech. Motion's own drag handlers are left out, since they would replace the DOM ones.
+ */
+function InlineListbox({ children, ...props }: Omit<ComponentProps<'div'>, 'onDrag' | 'onDragStart' | 'onDragEnd' | 'onAnimationStart'>) {
+  const present = useIsPresent();
+  const reduced = useMotionReduced();
+  return (
+    <motion.div variants={surfaceVariantsOf(reduced)} initial="hidden" animate="shown" exit="gone" {...props} data-state={present ? 'open' : 'closed'} inert={!present || undefined} aria-hidden={!present || undefined}>
+      {children}
+    </motion.div>
+  );
+}
+
 /** Chooses one value from a short list. The listbox is the Menu surface with role="option" items. */
 export function Select({ value, defaultValue, onValueChange, open, defaultOpen, onOpenChange, placeholder, disabled, invalid, name, inline = false, selected: _selected, listboxClassName, tone, variant, radius, shadow, size, className, children, ...props }: SelectProps) {
   const [val, setVal] = useControllableState<string>({ value, defaultValue: defaultValue ?? '', onChange: onValueChange });
   const [isOpen, setOpen] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen ?? false, onChange: onOpenChange });
+  const reduced = useMotionReduced();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const listId = useId();
-  const surface = menuSurfaceVariants({ radius, shadow });
+  // motion/react animates the listbox, so its CSS enter and exit are off.
+  const surface = menuSurfaceVariants({ radius, shadow, enter: 'none' });
   const trigger = selectTriggerVariants({ tone: selectTone(tone), variant: selectVariant(variant), size });
   const onKeyDown = useRovingItems({ selector: OPTIONS, onEscape: () => { setOpen(false); triggerRef.current?.focus(); }, onTab: () => setOpen(false) });
-  // Inline: the list stays mounted while it exits (data-state closed, inert), then leaves the DOM.
-  const presence = usePresence(inline && isOpen ? [listId] : [], id => id);
-  const list = presence.entries[0];
 
   if (!inline) {
     return (
-      <SelectContext.Provider value={{ inline: false, value: val, choose: () => {}, size }}>
-        <RS.Root {...defined({ value, defaultValue, onValueChange, open, defaultOpen, onOpenChange, disabled, name })}>
+      <SelectContext.Provider value={{ inline: false, value: val, choose: () => {}, size, reduced }}>
+        <RS.Root {...defined({ value, defaultValue, onValueChange, disabled, name })} open={isOpen} onOpenChange={setOpen}>
           <RS.Trigger asChild>
             <PickerTrigger
               data-slot="select-trigger" indicator="select" invalid={invalid} disabled={disabled}
@@ -117,9 +131,16 @@ export function Select({ value, defaultValue, onValueChange, open, defaultOpen, 
             </PickerTrigger>
           </RS.Trigger>
           <RS.Portal>
-            <RS.Content data-slot="select" position="popper" sideOffset={6} className={cn(surface, 'z-60 min-w-[var(--radix-select-trigger-width)] max-w-modal-sm max-h-(--radix-select-content-available-height) origin-(--radix-select-content-transform-origin) overflow-y-auto', listboxClassName)}>
-              <RS.Viewport className="flex flex-col gap-4">{children}</RS.Viewport>
-            </RS.Content>
+            {/* forceMount keeps the content mounted while the exit plays. AnimatePresence removes it when the exit ends. */}
+            <AnimatePresence>
+              {isOpen && (
+                <RS.Content key="select" forceMount asChild position="popper" sideOffset={6}>
+                  <motion.div data-slot="select" variants={surfaceVariantsOf(reduced)} initial="hidden" animate="shown" exit="gone" className={cn(surface, 'z-60 min-w-[var(--radix-select-trigger-width)] max-w-modal-sm max-h-(--radix-select-content-available-height) origin-(--radix-select-content-transform-origin) overflow-y-auto', listboxClassName)}>
+                    <RS.Viewport className="flex flex-col gap-4">{children}</RS.Viewport>
+                  </motion.div>
+                </RS.Content>
+              )}
+            </AnimatePresence>
           </RS.Portal>
         </RS.Root>
       </SelectContext.Provider>
@@ -129,7 +150,7 @@ export function Select({ value, defaultValue, onValueChange, open, defaultOpen, 
   const label = val ? labelOf(children, val) : null;
   const choose = (next: string) => { setVal(next); setOpen(false); triggerRef.current?.focus(); };
   return (
-    <SelectContext.Provider value={{ inline: true, value: val, choose, size }}>
+    <SelectContext.Provider value={{ inline: true, value: val, choose, size, reduced }}>
       <PickerTrigger
         ref={triggerRef} data-slot="select-trigger" role="combobox" indicator="select" open={isOpen} invalid={invalid} disabled={disabled}
         aria-haspopup="listbox" aria-controls={isOpen ? listId : undefined} placeholder={placeholder}
@@ -139,45 +160,50 @@ export function Select({ value, defaultValue, onValueChange, open, defaultOpen, 
       >
         {label}
       </PickerTrigger>
-      {list && (
-        <div
-          id={listId} role="listbox" tabIndex={-1} data-slot="select" data-state={list.present ? 'open' : 'closed'} data-inline=""
-          inert={!list.present || undefined} aria-hidden={!list.present || undefined}
-          onAnimationEnd={e => { if (!list.present && e.target === e.currentTarget) presence.exited(list.key); }}
-          aria-label={typeof props['aria-label'] === 'string' ? props['aria-label'] : undefined}
-          className={cn(surface, 'flex flex-col gap-4 data-[state=closed]:pointer-events-none', listboxClassName)}
-          onKeyDown={onKeyDown}
-        >
-          {children}
-        </div>
-      )}
+      <AnimatePresence>
+        {isOpen && (
+          <InlineListbox
+            key="select" id={listId} role="listbox" tabIndex={-1} data-slot="select" data-inline=""
+            aria-label={typeof props['aria-label'] === 'string' ? props['aria-label'] : undefined}
+            className={cn(surface, 'flex flex-col gap-4 data-[state=closed]:pointer-events-none', listboxClassName)}
+            onKeyDown={onKeyDown}
+          >
+            {children}
+          </InlineListbox>
+        )}
+      </AnimatePresence>
     </SelectContext.Provider>
   );
 }
 
 /** One choice (menu item anatomy, role option). */
-export function SelectOption({ value, selected, disabled = false, className, children, onFocus, onBlur, onPointerMove, onClick, onKeyDown, ...props }: SelectOptionProps) {
+export function SelectOption({ value, selected, disabled = false, className, children, onFocus, onBlur, onPointerMove, onClick, onKeyDown, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, ...props }: SelectOptionProps) {
   const ctx = useContext(SelectContext);
   const [highlighted, setHighlighted] = useState(false);
   const chosen = selected ?? (ctx.value !== '' && ctx.value === value);
   // Option rows share the trigger's size name: field and option row heights match (32 / 36 / 40 / 44).
   const classes = cn(menuItemVariants({ size: ctx.size ?? 'md' }), selectOptionVariants(), className);
+  // An option has no initial or animate of its own: it follows the listbox above it and rises in the listbox's stagger.
+  const itemMotion = surfaceItemVariantsOf(ctx.reduced);
   if (!ctx.inline) {
     return (
-      <RS.Item data-slot="select-option" value={value} disabled={disabled} onClick={onClick} onKeyDown={onKeyDown} onFocus={onFocus} onBlur={onBlur} onPointerMove={onPointerMove} data-selected={chosen ? '' : undefined} title={typeof children === 'string' ? children : undefined} className={cn(classes, 'group')} {...props}>
-        <RS.ItemText><span data-slot="select-option-label" className="block min-w-0 truncate">{children}</span></RS.ItemText>
-        {selected
-          ? <span data-slot="select-check" aria-hidden="true" className={selectCheckVariants()}><Check /></span>
-          : <RS.ItemIndicator data-slot="select-check" aria-hidden="true" className={selectCheckVariants()}><Check /></RS.ItemIndicator>}
+      <RS.Item asChild data-slot="select-option" value={value} disabled={disabled} onClick={onClick} onKeyDown={onKeyDown} onFocus={onFocus} onBlur={onBlur} onPointerMove={onPointerMove} data-selected={chosen ? '' : undefined} title={typeof children === 'string' ? children : undefined} {...props}>
+        <motion.div variants={itemMotion} className={cn(classes, 'group')}>
+          <RS.ItemText><span data-slot="select-option-label" className="block min-w-0 truncate">{children}</span></RS.ItemText>
+          {selected
+            ? <span data-slot="select-check" aria-hidden="true" className={selectCheckVariants()}><Check /></span>
+            : <RS.ItemIndicator data-slot="select-check" aria-hidden="true" className={selectCheckVariants()}><Check /></RS.ItemIndicator>}
+        </motion.div>
       </RS.Item>
     );
   }
   const choose = () => { if (!disabled) ctx.choose(value); };
   return (
-    <div
+    <motion.div
       role="option" tabIndex={-1} aria-selected={chosen} aria-disabled={disabled || undefined}
       data-slot="select-option" data-selected={chosen ? '' : undefined} data-disabled={disabled ? '' : undefined}
       data-highlighted={highlighted ? '' : undefined}
+      variants={itemMotion}
       className={cn(classes, 'group')}
       onFocus={e => { setHighlighted(true); onFocus?.(e); }}
       onBlur={e => { setHighlighted(false); onBlur?.(e); }}
@@ -188,7 +214,7 @@ export function SelectOption({ value, selected, disabled = false, className, chi
     >
       <span data-slot="select-option-label" className="min-w-0 truncate" title={typeof children === 'string' ? children : undefined}>{children}</span>
       {chosen && <span data-slot="select-check" aria-hidden="true" className={selectCheckVariants()}><Check /></span>}
-    </div>
+    </motion.div>
   );
 }
 

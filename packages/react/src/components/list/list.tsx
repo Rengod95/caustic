@@ -1,14 +1,15 @@
 'use client';
 import { Check, ChevronRight, GripVertical, Plus } from '../../icons/index.ts';
 import {
-  Children, cloneElement, createContext, isValidElement, useContext, useId, useRef, useState,
-  type AnimationEvent, type ComponentProps, type CSSProperties, type KeyboardEvent, type MouseEvent, type MouseEventHandler, type PointerEvent,
+  Children, cloneElement, createContext, isValidElement, useContext, useEffect, useId, useLayoutEffect, useRef, useState,
+  type ComponentProps, type CSSProperties, type KeyboardEvent, type MouseEvent, type MouseEventHandler, type PointerEvent,
   type ReactElement, type ReactNode, type Ref,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { DotOrb } from '../../effects/dot-orb.tsx';
 import { gap2Class, type Radius, type BlockRadius2, type Gap2, type Radius2, type Size, type Tone, type Tone2, type Variant } from '../../lib/common-props.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
+import { playRowPresence } from '../../lib/motion-presets.tsx';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
@@ -63,6 +64,8 @@ const SelectionContext = createContext<ListSelection | null>(null);
 const ReorderContext = createContext<ListReorder | null>(null);
 /** True for a row added after its list mounted: it rises in. The rows of the first paint do not. */
 const EnterContext = createContext(false);
+/** For a row that is leaving: List's callback that drops it once its exit has played. null while the row stays. */
+const LeaveContext = createContext<(() => void) | null>(null);
 
 const nodeKey = (n: ReactNode) => (isValidElement(n) ? String(n.key) : String(n));
 const isRow = (n: ReactNode): n is ReactElement<ListRowProps> => isValidElement(n) && n.type === ListRow;
@@ -215,9 +218,13 @@ export function List(props: ListProps) {
   const actionsMode: ListRowActionsMode = reorder && rowActions === 'swipe' ? 'hover' : rowActions;
   // Layout motion (useFlip): rows glide when rows are inserted, removed or reordered. A pointer drag, a keyboard pick-up and its
   // drop or cancel keep it off, so they stay instant. The pointer release is not off: its glide is the one useFlip plays.
+  const seen = useRef(new Set(nodes.map(nodeKey)));
+  const animating = entries.some(e => !e.present) || nodes.some(n => !seen.current.has(nodeKey(n)));
+  useEffect(() => { seen.current = new Set(nodes.map(nodeKey)); });
   useFlip(
     rootRef, ':scope > [data-slot="list-items"] > [data-flip-id]', 'flipId',
-    reorder == null || (!reorder.drag && reorder.picked == null && !reorder.keyboardCommit),
+    // Rows opening or closing glide through their own height (playRowPresence), so the rows after them must not also be moved.
+    !animating && (reorder == null || (!reorder.drag && reorder.picked == null && !reorder.keyboardCommit)),
   );
 
   const setRoot = (el: HTMLDivElement | null) => {
@@ -241,11 +248,12 @@ export function List(props: ListProps) {
     if (!isValidElement(item) || item.type !== ListRow) return item;
     const leaving = present ? {} : {
       'data-state': 'closed', 'aria-hidden': true, inert: true,
-      onAnimationEnd: (ev: AnimationEvent<HTMLElement>) => { if (ev.target === ev.currentTarget) exited(key); },
     };
     return (
       <EnterContext.Provider key={key} value={!mounted.has(key)}>
-        {cloneElement(item as ReactElement<Record<string, unknown>>, { 'data-flip-id': key, ...leaving })}
+        <LeaveContext.Provider value={present ? null : () => exited(key)}>
+          {cloneElement(item as ReactElement<Record<string, unknown>>, { 'data-flip-id': key, ...leaving })}
+        </LeaveContext.Provider>
       </EnterContext.Provider>
     );
   };
@@ -355,6 +363,18 @@ export function ListRow({
   const selection = useContext(SelectionContext);
   const reorder = useContext(ReorderContext);
   const enter = useContext(EnterContext);
+  // Insert and remove (playRowPresence): a row added after the list mounted opens its height; a leaving row closes it, then List drops it.
+  const leave = useContext(LeaveContext);
+  const leaveRef = useRef(leave);
+  leaveRef.current = leave;
+  const rowEl = useRef<HTMLLIElement | null>(null);
+  useLayoutEffect(() => {
+    if (enter && rowEl.current) return playRowPresence(rowEl.current, 'enter');
+  }, []);
+  const leaving = leave !== null;
+  useLayoutEffect(() => {
+    if (leaving && rowEl.current) return playRowPresence(rowEl.current, 'exit', () => leaveRef.current?.());
+  }, [leaving]);
   const rowSize = size ?? list.size;
   const tone = toTone(toneProp);
   const uid = useId();
@@ -405,7 +425,7 @@ export function ListRow({
   }
   const rowDisabled = off || (choice?.disabled ?? false) || (moving?.isDisabled(itemValue!) ?? false);
   const rowCtx: RowCtx = { itemValue, disabled: rowDisabled, lifted, actions: actionsMode === 'none' ? null : ra };
-  const setRow = (el: HTMLLIElement | null) => { ra.rowProps.ref.current = el; setRef(ref, el); };
+  const setRow = (el: HTMLLIElement | null) => { rowEl.current = el; ra.rowProps.ref.current = el; setRef(ref, el); };
   const keyDown = (e: KeyboardEvent<HTMLLIElement>) => { onKeyDown?.(e); ra.rowProps.onKeyDown(e); };
   const common = {
     'data-size': rowSize, 'data-tone': tone ?? 'neutral', 'data-status': status ?? 'idle',

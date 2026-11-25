@@ -75,6 +75,13 @@ export default defineFixture({
         ]}
       />
     ),
+    // One dashed row (was EmptyLine): empty section, and a failed load with a retry action.
+    'empty-state-line': () => (
+      <>
+        <EmptyState layout="line" icon={<FolderOpen />} title="No metrics yet" description="They appear after the first run." />
+        <EmptyState layout="line" icon={<SearchX />} title="Could not load metrics" actions={[{ label: 'Retry', variant: 'outline' }]} />
+      </>
+    ),
     // Subtle tile on a region with no dashed outline: the independent surface prop, set apart from the variant.
     'empty-state-mixed': () => (
       <EmptyState

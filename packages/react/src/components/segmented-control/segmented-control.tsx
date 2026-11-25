@@ -41,6 +41,8 @@ export interface SegmentedControlProps extends Omit<ComponentProps<typeof R.Root
   variant?: Variant2;
   /** Track radius. md is the default. */
   radius?: BlockRadius2 | LegacyRadius;
+  /** Track fill: sunken (default, the bg-sunken track) or overlay (a translucent track for a control on the app background or a grey panel, where sunken disappears). Solid, subtle and soft only. */
+  track?: 'sunken' | 'overlay';
   size?: SegmentSize;
   /** @deprecated 1.0 value, removed in phase 5: use variant (raised = solid, outline = outline, subtle = ghost). */
   appearance?: Appearance;
@@ -57,7 +59,7 @@ export interface SegmentedControlProps extends Omit<ComponentProps<typeof R.Root
 /** A radio group drawn as a segmented track. Compose with SegmentedControlItem. */
 export function SegmentedControl({
   value, defaultValue = '', onValueChange, onKeyDown, size = 'md', variant: variantProp, tone = 'neutral', radius: radiusProp, shadow: shadowProp,
-  appearance, shape, content = 'label', orientation = 'horizontal', disabled = false, className, children, ...props
+  track = 'sunken', appearance, shape, content = 'label', orientation = 'horizontal', disabled = false, className, children, ...props
 }: SegmentedControlProps) {
   const variant = variantProp ?? (appearance ? APPEARANCE_VARIANT[appearance] : 'solid');
   const toneValue = toTone2(tone);
@@ -104,7 +106,7 @@ export function SegmentedControl({
         data-slot="segmented-control" data-size={size} data-variant={variant} data-tone={toneValue} data-content={content}
         data-moving={moves ? '' : undefined}
         value={current} onValueChange={setCurrent} orientation={orientation} disabled={disabled}
-        className={cn(segmentedControlVariants({ variant, tone: toneValue, size, orientation, radius: radius ?? null, shadow: shadow ?? null }), 'relative group/seg', className)}
+        className={cn(segmentedControlVariants({ variant, tone: toneValue, size, orientation, radius: radius ?? null, shadow: shadow ?? null, track }), 'relative group/seg', className)}
         {...props}
       >
         {box && (

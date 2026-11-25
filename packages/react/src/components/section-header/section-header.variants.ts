@@ -100,3 +100,9 @@ export const sectionHeaderDescription = cva('max-w-[60ch] font-ui text-text-seco
   variants: { size: { xs: 'text-small', sm: 'text-body', md: 'text-body', lg: 'text-prose' } },
   defaultVariants: { size: 'md' },
 });
+
+/** The count after the title: regular weight, text-tertiary, one step below the title on the same baseline. */
+export const sectionHeaderCount = cva('flex-none font-ui font-normal text-text-tertiary', {
+  variants: { size: { xs: 'text-small', sm: 'text-body', md: 'text-body', lg: 'text-prose' } },
+  defaultVariants: { size: 'md' },
+});

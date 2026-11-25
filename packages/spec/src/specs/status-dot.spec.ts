@@ -18,6 +18,7 @@ export default defineSpec({
   states: {},
   props: {
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Colour of the mark. neutral is the ink orb; the status tones colour it.' },
+    status: { type: 'StatusWord', description: 'A status word (ready, connected, confirmed, valid, expiring, needs-key, rejected, expired, unavailable, running, off ...). The tone comes from the exported toneMap; an explicit tone wins. toneMap, statusToneOf, StatusTone and StatusWord are exported from the same module so apps keep no copy of their own.' },
     label: { type: 'ReactNode', required: true, description: 'The state in words, e.g. "On" or "On · 2 failures".' },
     live: { type: 'boolean', default: false, description: 'The state is in progress or happening now, so the orb moves (slowly; a still frame under reduced motion). Leave it unset for a status that is only information.' },
   },
@@ -44,6 +45,7 @@ export default defineSpec({
   usage: [
     'Use StatusDot for a state beside other cells: a table status column, a status bar cell or a runtime row.',
     'Use Badge instead when the state is the focus of its row and needs a whole pill.',
+    'Use the status prop with a state word, or the exported toneMap / statusToneOf, instead of keeping a private word-to-tone map in the app.',
     'Put the whole state in the label ("On · 2 failures"); the tone only repeats it.',
     'Pick the tone by meaning: success, warning, danger or info. Use neutral for a quiet or idle state.',
     'The mark is a still orb: a status is information, not activity. Set live only while the state is in progress, so the orb moves.',

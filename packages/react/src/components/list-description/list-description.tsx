@@ -39,6 +39,13 @@ export interface ListDescriptionProps extends ComponentProps<'dl'> {
   size?: ListDescriptionSize;
   /** Space between the rows; auto keeps them flush. */
   gap?: Gap2;
+  /** Width of the term column: auto (140, default), sm 96, md 128, lg 160. */
+  termWidth?: 'auto' | 'sm' | 'md' | 'lg';
+  /**
+   * Settings-page look: no surface (variant ghost unless set), no corner and no inline padding on the rows, so the terms
+   * line up with the page content. The row dividers stay.
+   */
+  flush?: boolean;
   /** Accessible name of the list when it needs one. */
   'aria-label'?: string;
 }
@@ -46,10 +53,10 @@ export interface ListDescriptionProps extends ComponentProps<'dl'> {
 /**
  * Label and value pairs on the grouped surface. Compose with ListDescriptionRow.
  */
-export function ListDescription({ tone, variant, radius, size, gap, className, children, ...props }: ListDescriptionProps) {
+export function ListDescription({ tone, variant, radius, size, gap, termWidth, flush = false, className, children, ...props }: ListDescriptionProps) {
   return (
     <SizeContext.Provider value={size}>
-      <dl data-slot="list-description" className={cn(listDescriptionVariants({ tone: toListDescriptionTone(tone), variant, gap }), listDescriptionFrameVariants({ radius: toListDescriptionRadius(radius) }), className)} {...props}>
+      <dl data-slot="list-description" className={cn(listDescriptionVariants({ tone: toListDescriptionTone(tone), variant: variant ?? (flush ? 'ghost' : undefined), gap, termWidth, flush }), listDescriptionFrameVariants({ radius: toListDescriptionRadius(radius ?? (flush ? 'none' : undefined)) }), className)} {...props}>
         {children}
       </dl>
     </SizeContext.Provider>

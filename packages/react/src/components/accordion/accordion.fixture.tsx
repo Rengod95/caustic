@@ -1,6 +1,7 @@
 import { Ruler, SwatchBook, Type } from '../../icons/index.ts';
 import { defineFixture } from '../../lib/fixture.ts';
 import { Badge } from '../badge/badge.tsx';
+import { Disclosure } from './disclosure.tsx';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './accordion.tsx';
 
 export default defineFixture({
@@ -24,6 +25,13 @@ export default defineFixture({
     </div>
   ),
   examples: {
+    // One bare folding section: chevron first, title, a plain count.
+    disclosure: () => (
+      <div className="w-384">
+        <Disclosure title="Advanced fields" count={3} defaultOpen>Timeout, retries and the proxy address.</Disclosure>
+        <Disclosure title="Hidden checks" count={12}>Twelve checks run after every save.</Disclosure>
+      </div>
+    ),
     flush: () => (
       <Accordion type="single" defaultValue="agent">
         <AccordionItem value="agent">

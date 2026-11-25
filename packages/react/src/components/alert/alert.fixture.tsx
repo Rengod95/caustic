@@ -23,6 +23,15 @@ export default defineFixture({
         <Alert tone="danger"><b>Export failed.</b> The token file could not be written.</Alert>
       </>
     ),
+    // One result or problem line: no box. Danger and warning problems, a success result, a neutral note, a retry action.
+    'alert-line': () => (
+      <>
+        <Alert layout="line" tone="success">Saved to 3 devices.</Alert>
+        <Alert layout="line" tone="danger" actions={[{ label: 'Retry' }]}>Could not reach the computer.</Alert>
+        <Alert layout="line" tone="warning" size="sm">Key expires in 3 days.</Alert>
+        <Alert layout="line" tone="neutral" size="xs">Nothing to review yet.</Alert>
+      </>
+    ),
     feedback: () => (
       <>
         <Alert tone="warning" action={<Button variant="ghost" size="xs">Fix</Button>}>

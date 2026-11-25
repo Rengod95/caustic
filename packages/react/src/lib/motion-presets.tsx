@@ -155,6 +155,30 @@ export function variantsOf(name: PresetName, reduced: boolean): Variants {
   return reduced ? REDUCED : PRESETS[name];
 }
 
+/** Floating surface (menu, listbox): PRESETS.pop for the surface itself, and its items follow in a short stagger (see `surfaceItemVariantsOf`). Reduced: opacity only, no stagger */
+export function surfaceVariantsOf(reduced: boolean): Variants {
+  if (reduced) return REDUCED;
+  return {
+    hidden: { opacity: 0, scale: 0.98, y: -4 },
+    shown: {
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      transition: { ...tween(DUR.enter, EASE.enter), delayChildren: 0.03, staggerChildren: 0.016 },
+    },
+    gone: { opacity: 0, scale: 0.98, transition: tween(DUR.exit, EASE.exit) },
+  };
+}
+
+/** One item of a floating surface: fades in and rises 3px, staggered by the parent's `surfaceVariantsOf`. Give the item no `initial`, `animate` or `exit`; it follows the parent. Reduced: undefined (the item does not animate) */
+export function surfaceItemVariantsOf(reduced: boolean): Variants | undefined {
+  if (reduced) return undefined;
+  return {
+    hidden: { opacity: 0, y: 3 },
+    shown: { opacity: 1, y: 0, transition: tween(DUR.enter, EASE.enter) },
+  };
+}
+
 /** One child enters and exits. Keeps the last content in the DOM until the exit finishes */
 export function Presence(props: {
   readonly show: boolean;
@@ -307,6 +331,41 @@ export function PresenceItem(props: {
       {props.children}
     </Item>
   );
+}
+
+/**
+ * Row insert and remove for a list that keeps its own layout motion (List: its rows are `li`s it measures and reorders, so
+ * it cannot wrap them in `PresenceItem`). Same motion as `PresenceItem`: on enter the height opens from 0 while the row fades
+ * in; on exit the height closes while it fades out. Returns a stop function. Reduced: enter does nothing and exit calls `onDone` at once
+ */
+export function playRowPresence(el: HTMLElement, kind: 'enter' | 'exit', onDone?: () => void): () => void {
+  if (isMotionReduced() || typeof el.animate !== 'function') {
+    onDone?.();
+    return () => {};
+  }
+  const height = `${String(el.offsetHeight)}px`;
+  const enter = kind === 'enter';
+  const anim = el.animate(
+    enter
+      ? [
+          { height: '0px', opacity: 0, overflow: 'hidden' },
+          { height, opacity: 1, overflow: 'hidden' },
+        ]
+      : [
+          { height, opacity: 1, overflow: 'hidden' },
+          { height: '0px', opacity: 0, overflow: 'hidden' },
+        ],
+    {
+      duration: (enter ? DUR.enter : DUR.exitLayout) * 1000,
+      easing: cssBezier(enter ? EASE.panel : EASE.standard),
+      fill: enter ? 'none' : 'forwards',
+    },
+  );
+  if (onDone) anim.onfinish = onDone;
+  return () => {
+    anim.onfinish = null;
+    anim.cancel();
+  };
 }
 
 /** After a layout change, animates the element from its old position (dx, dy in CSS px) back to its new one using only transform (FLIP). Does nothing when reduced */

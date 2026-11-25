@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import {
-  sectionHeaderDescription, sectionHeaderEyebrow, sectionHeaderTitle, sectionHeaderVariants,
+  sectionHeaderCount, sectionHeaderDescription, sectionHeaderEyebrow, sectionHeaderTitle, sectionHeaderVariants,
   toSectionHeaderRadius, toSectionHeaderTone, type LegacySectionHeaderRadius, type LegacySectionHeaderShadow, type LegacySectionHeaderTone,
 } from './section-header.variants.ts';
 
@@ -21,6 +21,10 @@ export interface SectionHeaderProps extends Omit<ComponentProps<'div'>, 'title'>
   eyebrowStyle?: 'muted' | 'accent';
   /** One sentence, under the title and the action. */
   description?: ReactNode;
+  /** Count after the title as muted text (a number or short text), on the title baseline. Not a badge. */
+  count?: ReactNode;
+  /** Slot right after the title (and count) for an InfoTip or any small help control. */
+  info?: ReactNode;
   /** One action on the right of the title, on its baseline: a Button, a SegmentedControl, a Badge or a SectionHeaderLink. */
   action?: ReactNode;
   /** Bottom hairline (shadow-divider) with 12px padding below. */
@@ -39,7 +43,7 @@ export interface SectionHeaderProps extends Omit<ComponentProps<'div'>, 'title'>
 
 /** Title, one-sentence description and one action that open a page, section or grouped list. */
 export function SectionHeader({
-  size, tone, variant, radius, shadow: _shadow, eyebrowStyle: _eyebrowStyle, title, headingLevel = 2, eyebrow, description, action, divided = false, className, ...props
+  size, tone, variant, radius, shadow: _shadow, eyebrowStyle: _eyebrowStyle, title, headingLevel = 2, eyebrow, count, info, description, action, divided = false, className, ...props
 }: SectionHeaderProps) {
   const Heading = `h${headingLevel}` as 'h2';
   return (
@@ -51,7 +55,11 @@ export function SectionHeader({
       <div data-slot="section-header-text" className="flex min-w-0 flex-1 flex-col gap-4">
         {eyebrow != null && <span data-slot="section-header-eyebrow" className={sectionHeaderEyebrow()}>{eyebrow}</span>}
         <div data-slot="section-header-row" className="flex flex-wrap items-baseline gap-x-12 gap-y-4">
-          <Heading data-slot="section-header-title" className={cn(sectionHeaderTitle({ size }), 'min-w-section-text-min flex-1')}>{title}</Heading>
+          <div data-slot="section-header-heading" className="flex min-w-section-text-min flex-1 items-baseline gap-x-6">
+            <Heading data-slot="section-header-title" className={cn(sectionHeaderTitle({ size }), 'min-w-0')}>{title}</Heading>
+            {count != null && <span data-slot="section-header-count" className={sectionHeaderCount({ size })}>{count}</span>}
+            {info != null && <span data-slot="section-header-info" className="inline-flex flex-none items-center self-center">{info}</span>}
+          </div>
           {action != null && <div data-slot="section-header-action" className="flex flex-none items-center">{action}</div>}
         </div>
         {description != null && <span data-slot="section-header-description" className={sectionHeaderDescription({ size })}>{description}</span>}

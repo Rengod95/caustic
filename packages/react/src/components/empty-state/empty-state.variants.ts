@@ -7,8 +7,13 @@ import { cva, type VariantProps } from 'class-variance-authority';
 // It sits last because it is a surface, not an emphasis. soft and dashed draw the same tile; surface="none" drops the outline.
 // The surface axis (dashed | none) and the mark, icon and media slots are one-off props; the agent preset (orb, serif voice,
 // canvas dot grid) is gone with the agent tone.
-export const emptyStateVariants = cva('animate-enter grid w-full justify-items-center px-16 text-center', {
+export const emptyStateVariants = cva('animate-enter w-full', {
   variants: {
+    // block = the centred stack (default); line = one dashed row: icon, text and actions on a single line (C12 EmptyLine, gap #8).
+    layout: {
+      block: 'grid justify-items-center px-16 text-center',
+      line: 'flex flex-wrap items-center text-start',
+    },
     // dashed = 1px dashed border-strong outline inside the edge; none = no outline or fill.
     surface: {
       dashed: 'outline-1 -outline-offset-1 outline-dashed outline-border-strong',
@@ -20,9 +25,20 @@ export const emptyStateVariants = cva('animate-enter grid w-full justify-items-c
     },
     // Padding and the gap between the groups (mark, text, actions) step with the size; md is the empty page, sm an empty
     // list result, xs an inline empty region, lg a hero.
-    size: { xs: 'gap-8 px-12 py-12', sm: 'gap-12 py-20', md: 'gap-16 py-28', lg: 'gap-20 py-40' },
+    size: { xs: '', sm: '', md: '', lg: '' },
   },
-  defaultVariants: { surface: 'dashed', radius: 'md', size: 'md' },
+  compoundVariants: [
+    { layout: 'block', size: 'xs', className: 'gap-8 px-12 py-12' },
+    { layout: 'block', size: 'sm', className: 'gap-12 py-20' },
+    { layout: 'block', size: 'md', className: 'gap-16 py-28' },
+    { layout: 'block', size: 'lg', className: 'gap-20 py-40' },
+    // Line: min height 40 / 44 / 48 / 48; md is the one-row dashed line of the Fresnel craft sections.
+    { layout: 'line', size: 'xs', className: 'min-h-control-xl gap-8 px-12 py-6' },
+    { layout: 'line', size: 'sm', className: 'min-h-field-lg gap-10 px-14 py-8' },
+    { layout: 'line', size: 'md', className: 'min-h-control-2xl gap-12 px-16 py-8' },
+    { layout: 'line', size: 'lg', className: 'min-h-control-2xl gap-12 px-16 py-14' },
+  ],
+  defaultVariants: { layout: 'block', surface: 'dashed', radius: 'md', size: 'md' },
 });
 
 // The icon tile: a square box centred on its glyph (D8 6). Glyph is half the tile: icon-md in 32, icon-lg in 40, icon-xl in 48.
@@ -101,3 +117,9 @@ export const emptyStateMedia = cva('flex items-center justify-center text-text-s
 export const emptyStateActions = cva('flex flex-wrap items-center justify-center gap-8');
 
 export type EmptyStateVariantProps = VariantProps<typeof emptyStateVariants>;
+
+/** Line layout: the glyph in a 16px centred box, tertiary. */
+export const emptyStateLineIcon = cva('inline-flex size-icon-md flex-none items-center justify-center text-text-tertiary [&_svg]:size-icon-md');
+
+/** Line layout: the statement in text-secondary body, the description after it in tertiary small text; the group takes the free width. */
+export const emptyStateLineText = cva('flex min-w-0 flex-1 flex-wrap items-baseline gap-x-8 text-body text-text-secondary');

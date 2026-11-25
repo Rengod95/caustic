@@ -25,7 +25,7 @@ import { useAttentionLive, type AttentionLiveKind } from './attention-budget.ts'
 
 /**
  * Ink tone. `ink` is grey and `warm` is an amber-to-coral gradient. The other tones take one hue from the
- * element's text colour, so set that colour with className (for example `text-success-graphic`). `current` inherits it.
+ * element's text colour, so set that colour with className (for example `text-success`). `current` inherits it.
  */
 export type DotOrbTone = 'ink' | 'warm' | 'success' | 'warning' | 'danger' | 'info' | 'current';
 
@@ -40,7 +40,7 @@ export interface DotOrbProps {
   readonly kind: AttentionLiveKind;
   /** false draws one still frame from the start */
   readonly live?: boolean | undefined;
-  /** Extra classes. For the status tones, include the colour class (for example `text-danger-graphic`). */
+  /** Extra classes. For the status tones, include the colour class (for example `text-danger`). */
   readonly className?: string | undefined;
 }
 

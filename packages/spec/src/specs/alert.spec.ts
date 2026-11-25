@@ -18,14 +18,14 @@ export default defineSpec({
   variants: {
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'info', description: 'Status. Sets the edge (-edge), the icon colour, and on soft the wash fill and -text ink. neutral uses border-strong, text-tertiary and surface-muted.' },
     variant: { values: ['outline', 'subtle', 'soft'], default: 'outline', description: 'outline (default, the D6 default look) = the surface fill with a 1px status -edge border, text ink and the status icon; subtle = the status -wash fill with -text ink and a 1px status -edge (neutral: border), with soft buttons inside; soft = the status -wash fill with -text ink and no edge, and the buttons inside are soft buttons. Named outline because the default is a bordered surface; the common solid and ghost values are not offered.' },
-    layout: { values: ['inline', 'page'], default: 'inline', description: 'inline = the card / form notice: rounded box (md) with the edge all round, grid, body type, md 44; page = the page-level notice (was Banner, with placement page): a strip across the region, full-width flex row, no radius, bottom edge only, md 48 (control-2xl). The size steps differ per layout.' },
+    layout: { values: ['inline', 'page', 'line'], default: 'inline', description: 'line = one result or problem line with no box (was InlineStatus / NoticeLine in Fresnel): flex row, no fill, edge or radius, the status icon in its graphic colour and the message in the status -text ink (neutral: text-secondary); variant does not apply and the size sets the type only (xs, sm small; md, lg body). inline = the card / form notice: rounded box (md) with the edge all round, grid, body type, md 44; page = the page-level notice (was Banner, with placement page): a strip across the region, full-width flex row, no radius, bottom edge only, md 48 (control-2xl). The size steps differ per layout.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
   props: {
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'info', description: 'Status; also selects the default icon (info for neutral) and the live-region role.' },
     variant: { type: "'outline' | 'subtle' | 'soft'", default: 'outline', description: 'outline = surface with the status edge; subtle = the status wash fill with a 1px status edge; soft = the status wash fill.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Min height, padding, type and icon. inline: xs 32 / small / 14 icon, sm 40 / small, md 44 / body, lg 48 / body / 20 icon. page: xs 32 / small / 14 icon, sm 40 / small, md 48 / body, lg 48 / body medium / 20 icon with 12px block padding.' },
-    layout: { type: "'inline' | 'page'", default: 'inline', description: 'inline = notice inside a card, panel or form; page = full-width page-level strip (was Banner).' },
+    layout: { type: "'inline' | 'page' | 'line'", default: 'inline', description: 'inline = notice inside a card, panel or form; page = full-width page-level strip (was Banner); line = one result or problem line with no box (icon and status text; actions allowed).' },
     icon: { type: 'ReactNode', description: 'Replaces the default tone icon.' },
     children: { type: 'ReactNode', description: 'The message.' },
     actions: { type: 'AlertAction[]', description: 'AlertAction = { label: ReactNode; onClick?: () => void; href?: string; primary?: boolean }. One or two actions the alert draws in its tone (Button xs): primary = tone solid (e.g. Upgrade), the others tone soft (e.g. Learn more). href renders a link.' },
@@ -63,6 +63,10 @@ export default defineSpec({
     { slot: 'root', when: { layout: 'page', variant: 'soft', tone: 'warning' }, expect: { bg: 'warning-wash', fg: 'warning-text', radius: 'none' } },
     { slot: 'root', when: { layout: 'page', size: 'xs' }, expect: { minHeight: 'control-lg', padY: 4, gap: 8, text: 'small' } },
     { slot: 'root', when: { layout: 'page', size: 'lg' }, expect: { minHeight: 'control-2xl', padY: 12, text: 'body' } },
+    { slot: 'root', when: { layout: 'line' }, expect: { bg: 'transparent', fg: 'info-text', radius: 'none', gap: 8, text: 'body' }, note: 'No fill, edge or padding; the height is the text. Icon is the status graphic colour, the message the status -text ink (neutral: text-secondary). variant is ignored.' },
+    { slot: 'root', when: { layout: 'line', tone: 'danger' }, expect: { fg: 'danger-text' } },
+    { slot: 'root', when: { layout: 'line', size: 'xs' }, expect: { gap: 6, text: 'small' } },
+    { slot: 'icon', when: { layout: 'line', tone: 'danger' }, expect: { fg: 'danger' } },
     { slot: 'icon', when: { layout: 'page', size: 'xs' }, expect: { height: 'icon-sm', width: 'icon-sm' } },
   ],
   behavior: {
@@ -85,6 +89,7 @@ export default defineSpec({
   examples: [
     { id: 'feedback', title: 'Alerts, progress, skeleton', doc: 'feedback#feedback' },
     { id: 'banner-banner', title: 'Page layout (was Banner)', doc: 'banner#banner' },
+    { id: 'alert-line', title: 'Line layout', doc: 'react#alert-line' },
     { id: 'alert-tones', title: 'Inline · tones', doc: 'react#alert-tones' },
   ],
   usage: [
@@ -93,6 +98,7 @@ export default defineSpec({
     'The default variant (outline) is a bordered surface with a status icon: use it for almost everything. variant="soft" fills the wash for a notice that must stand out from a plain surface.',
     'Use variant="subtle" over soft when the wash needs a boundary: on a grey or tinted surface, or next to other soft notices.',
     'Put the next step in actions (one primary, one other) or in action for any Button xs; buttons inside take the alert tone. Pass dismissible with dismissLabel when the user can close it; the alert does not hide itself.',
+    'Use layout "line" for a one-line result next to a control or under a field: "Saved", "Could not connect", with an optional retry action. It has no box; use inline when the message needs a boundary.',
     'Lead the message with a <b> sentence when it has a headline, then the detail in the same line.',
     'Was Banner: <Alert layout="page" …>. Page layout takes no radius and only a bottom edge.',
     'For a loading placeholder use Skeleton; for task progress use Progress; both are shown with Alert only in the feedback example.',

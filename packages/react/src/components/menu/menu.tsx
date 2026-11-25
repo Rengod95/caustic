@@ -4,17 +4,18 @@ import { createContext, useCallback, useContext, useId, useState, type Component
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius2, Radius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
+import { AnimatePresence, motion, useIsPresent } from '../../lib/motion.ts';
+import { surfaceItemVariantsOf, surfaceVariantsOf, useMotionReduced } from '../../lib/motion-presets.tsx';
 import { ToneScopeContext } from '../../lib/tone-scope.ts';
 import { useRovingItems } from '../../hooks/use-roving-items.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import { usePresence } from '../../hooks/use-presence.ts';
 import { menuEndVariants, menuHeadingVariants, menuIconVariants, menuItemVariants, menuSeparatorVariants, menuSurfaceVariants, menuTone, type LegacyRadius, type LegacyShadow, type LegacyTone } from './menu.variants.ts';
 
 /** Item height and type of every MenuItem: xs, sm, md, lg. */
 export type MenuSize = 'xs' | 'sm' | 'md' | 'lg';
 
-interface MenuContextValue { inline: boolean; close: () => void; size: MenuSize }
-const MenuContext = createContext<MenuContextValue>({ inline: false, close: () => {}, size: 'xs' });
+interface MenuContextValue { inline: boolean; close: () => void; size: MenuSize; reduced: boolean }
+const MenuContext = createContext<MenuContextValue>({ inline: false, close: () => {}, size: 'xs', reduced: false });
 const GroupContext = createContext<string | undefined>(undefined);
 
 export interface MenuItemProps extends Omit<ComponentProps<'button'>, 'onSelect' | 'color'> {
@@ -56,53 +57,78 @@ export interface MenuProps extends Omit<ComponentProps<'div'>, 'onSelect' | 'dir
 
 const ITEMS = '[role^="menuitem"]:not([aria-disabled="true"])';
 
+/**
+ * The inline surface. It reads its exit state from the AnimatePresence above it: while it fades out it is inert and
+ * hidden from assistive tech. Motion's own drag handlers are left out, since they would replace the DOM ones.
+ */
+function InlineSurface({ children, ...props }: Omit<ComponentProps<'div'>, 'onDrag' | 'onDragStart' | 'onDragEnd' | 'onAnimationStart'>) {
+  const present = useIsPresent();
+  const reduced = useMotionReduced();
+  return (
+    <motion.div variants={surfaceVariantsOf(reduced)} initial="hidden" animate="shown" exit="gone" {...props} data-state={present ? 'open' : 'closed'} inert={!present || undefined} aria-hidden={!present || undefined}>
+      {children}
+    </motion.div>
+  );
+}
+
 /** Floating menu. tone, variant, radius and shadow style the surface; size sets the item height of every MenuItem. */
-export function Menu({ open, defaultOpen, onOpenChange, trigger, side = 'bottom', align = 'start', inline = false, tone, variant, radius, shadow, size = 'xs', className, children, ...props }: MenuProps) {
-  const [isOpen, setOpen] = useControllableState<boolean>({ value: inline ? open : undefined, defaultValue: defaultOpen ?? true, onChange: onOpenChange });
+export function Menu({ open, defaultOpen, onOpenChange, trigger, side = 'bottom', align = 'start', inline = false, tone, variant, radius, shadow, size = 'xs', className, children, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, ...props }: MenuProps) {
+  // A floating menu starts closed, as Radix does. An inline one (a specimen) starts open.
+  const [isOpen, setOpen] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen ?? inline, onChange: onOpenChange });
+  const reduced = useMotionReduced();
   const close = useCallback(() => setOpen(false), [setOpen]);
   const onKeyDown = useRovingItems({ selector: ITEMS, onEscape: close, onTab: close, onKeyDown: props.onKeyDown });
-  // A ghost menu sits flat: unless a shadow is given, the elevation drops with the variant.
-  const surface = menuSurfaceVariants({ tone, variant, radius, shadow: shadow ?? (variant === 'ghost' ? 'none' : undefined) });
-  // Inline: the surface stays mounted while it exits (data-state closed, inert), then leaves the DOM.
-  const presence = usePresence(inline && isOpen ? ['menu'] : [], key => key);
-  const entry = presence.entries[0];
+  // A ghost menu sits flat: unless a shadow is given, the elevation drops with the variant. motion/react animates the surface, so its CSS enter is off.
+  const surface = menuSurfaceVariants({ tone, variant, radius, shadow: shadow ?? (variant === 'ghost' ? 'none' : undefined), enter: 'none' });
 
   if (!inline) {
     return (
-      <MenuContext.Provider value={{ inline: false, close: () => {}, size }}>
-        <DM.Root {...defined({ open, defaultOpen, onOpenChange })}>
+      <MenuContext.Provider value={{ inline: false, close: () => {}, size, reduced }}>
+        <DM.Root open={isOpen} onOpenChange={setOpen}>
           {trigger != null && <DM.Trigger asChild>{trigger}</DM.Trigger>}
-          <DM.Portal>
-            <DM.Content data-slot="menu" side={side} align={align} sideOffset={6} className={cn(surface, 'z-60 flex flex-col gap-4 origin-(--radix-dropdown-menu-content-transform-origin)', className)} {...props}><ToneScopeContext value={null}>{children}</ToneScopeContext></DM.Content>
+          {/* The portal and the content stay mounted while the exit plays. AnimatePresence removes the content when the exit ends. */}
+          <DM.Portal forceMount>
+            <AnimatePresence>
+              {isOpen && (
+                <DM.Content key="menu" forceMount asChild side={side} align={align} sideOffset={6} {...props}>
+                  <motion.div data-slot="menu" variants={surfaceVariantsOf(reduced)} initial="hidden" animate="shown" exit="gone" className={cn(surface, 'z-60 flex flex-col gap-4 origin-(--radix-dropdown-menu-content-transform-origin)', className)}>
+                    <ToneScopeContext value={null}>{children}</ToneScopeContext>
+                  </motion.div>
+                </DM.Content>
+              )}
+            </AnimatePresence>
           </DM.Portal>
         </DM.Root>
       </MenuContext.Provider>
     );
   }
 
-  if (!entry) return null;
   return (
-    <MenuContext.Provider value={{ inline: true, close, size }}>
-      <div
-        role="menu" aria-orientation="vertical" tabIndex={-1} data-slot="menu" data-state={entry.present ? 'open' : 'closed'} data-inline=""
-        className={cn(surface, 'flex flex-col gap-4 data-[state=closed]:pointer-events-none', className)}
-        {...props}
-        inert={!entry.present || undefined} aria-hidden={!entry.present || undefined}
-        onAnimationEnd={e => { props.onAnimationEnd?.(e); if (!entry.present && e.target === e.currentTarget) presence.exited(entry.key); }}
-        onKeyDown={onKeyDown}
-      >
-        {children}
-      </div>
+    <MenuContext.Provider value={{ inline: true, close, size, reduced }}>
+      <AnimatePresence>
+        {isOpen && (
+          <InlineSurface
+            key="menu" role="menu" aria-orientation="vertical" tabIndex={-1} data-slot="menu" data-inline=""
+            className={cn(surface, 'flex flex-col gap-4 data-[state=closed]:pointer-events-none', className)}
+            {...props}
+            onKeyDown={onKeyDown}
+          >
+            {children}
+          </InlineSurface>
+        )}
+      </AnimatePresence>
     </MenuContext.Provider>
   );
 }
 
 /** One action or choice. Compose inside Menu. */
-export function MenuItem({ selected = false, tone: toneProp, disabled = false, icon, end, onSelect, onClick, role = 'menuitem', className, children, ...props }: MenuItemProps) {
+export function MenuItem({ selected = false, tone: toneProp, disabled = false, icon, end, onSelect, onClick, role = 'menuitem', className, children, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, ...props }: MenuItemProps) {
   const ctx = useContext(MenuContext);
   const tone = menuTone(toneProp);
   const [highlighted, setHighlighted] = useState(false);
   const checkable = role === 'menuitemradio' || role === 'menuitemcheckbox';
+  // The item has no initial or animate of its own: it follows the surface above it and rises in the surface's stagger.
+  const itemMotion = surfaceItemVariantsOf(ctx.reduced);
   const shared = {
     'data-tone': tone,
     'data-selected': selected ? '' : undefined,
@@ -120,13 +146,13 @@ export function MenuItem({ selected = false, tone: toneProp, disabled = false, i
   if (!ctx.inline) {
     return (
       <DM.Item asChild {...defined({ disabled, onSelect })}>
-        <button type="button" role={role} data-slot="menu-item" onClick={onClick} {...shared} {...props}>{body}</button>
+        <motion.button type="button" role={role} data-slot="menu-item" variants={itemMotion} onClick={onClick} {...shared} {...props}>{body}</motion.button>
       </DM.Item>
     );
   }
   return (
-    <button
-      type="button" role={role} data-slot="menu-item" tabIndex={-1} aria-disabled={disabled || undefined}
+    <motion.button
+      type="button" role={role} data-slot="menu-item" variants={itemMotion} tabIndex={-1} aria-disabled={disabled || undefined}
       data-disabled={disabled ? '' : undefined}
       data-highlighted={highlighted ? '' : undefined}
       onFocus={e => { setHighlighted(true); props.onFocus?.(e); }}
@@ -143,7 +169,7 @@ export function MenuItem({ selected = false, tone: toneProp, disabled = false, i
       {...props}
     >
       {body}
-    </button>
+    </motion.button>
   );
 }
 

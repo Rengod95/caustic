@@ -1,9 +1,12 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
+import type { CategoryHue } from '../kind-glyph/category.ts';
 
 // Badge (2.0). tone is the colour family, variant the emphasis. Neutral is ink: its solid is surface-inverse with
 // text-inverse, its soft is fill-pressed with text-secondary. A status tone takes its own wash (soft), solid, edge
 // (outline) and text. Colour is set per tone and variant in compounds, so no two colour classes meet on one element.
+// tone category has no compounds of its own: Badge adds the category classes (categoryTagClass, or the mono slots of
+// badgeCategoryMonoClass) after these, so the neutral and status compounds never apply to a category badge.
 // radius: full (pill) by default; xs is the square tag. size is the tag scale shared with Chip (D8): height 20 / 24 / 28 / 32,
 // text caption / small / body / body, padding 6 / 8 / 10 / 12, icon 12 / 12 / 14 / 16. Default xs (a badge sits beside text).
 // lead (the folded ContrastChip) adds its padding in compounds, so ps/pe never stack with px.
@@ -11,7 +14,7 @@ export const badgeVariants = cva(
   'inline-flex shrink-0 items-center gap-4 whitespace-nowrap font-ui font-medium',
   {
     variants: {
-      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
+      tone: { neutral: '', success: '', warning: '', danger: '', info: '', category: '' },
       variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
       radius: {
         none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full',
@@ -91,6 +94,7 @@ export const badgeMonoVariants = cva(
         warning: '[--tone-fill:var(--cs-color-warning-wash)] [--tone-edge:var(--cs-color-warning-edge)] [--tone-solid:var(--cs-color-warning-solid)] [--tone-on:var(--cs-color-warning-on)]',
         danger: '[--tone-fill:var(--cs-color-danger-wash)] [--tone-edge:var(--cs-color-danger-edge)] [--tone-solid:var(--cs-color-danger-solid)] [--tone-on:var(--cs-color-danger-on)]',
         info: '[--tone-fill:var(--cs-color-info-wash)] [--tone-edge:var(--cs-color-info-edge)] [--tone-solid:var(--cs-color-info-solid)] [--tone-on:var(--cs-color-info-on)]',
+        category: '',
       },
       variant: {
         subtle: MONO_SOFT,
@@ -112,6 +116,22 @@ export const badgeMonoVariants = cva(
     defaultVariants: { tone: 'neutral', variant: 'soft', radius: 'sm', size: 'xs' },
   },
 );
+
+/**
+ * The --tone-* slots of a category hue for the mono form: the hue's face, its mark at 40% as the edge, the mark as the solid,
+ * and the ink on the solid. Badge adds the class beside the mono variant, which reads the slots (no colour class of its own).
+ */
+export const badgeCategoryMonoClass: Record<CategoryHue, string> = {
+  green: '[--tone-fill:var(--cs-color-category-green-face)] [--tone-edge:color-mix(in_oklab,var(--cs-color-category-green)_40%,transparent)] [--tone-solid:var(--cs-color-category-green)] [--tone-on:var(--cs-color-category-green-ink)]',
+  yellow: '[--tone-fill:var(--cs-color-category-yellow-face)] [--tone-edge:color-mix(in_oklab,var(--cs-color-category-yellow)_40%,transparent)] [--tone-solid:var(--cs-color-category-yellow)] [--tone-on:var(--cs-color-category-yellow-ink)]',
+  coral: '[--tone-fill:var(--cs-color-category-coral-face)] [--tone-edge:color-mix(in_oklab,var(--cs-color-category-coral)_40%,transparent)] [--tone-solid:var(--cs-color-category-coral)] [--tone-on:var(--cs-color-category-coral-ink)]',
+  blue: '[--tone-fill:var(--cs-color-category-blue-face)] [--tone-edge:color-mix(in_oklab,var(--cs-color-category-blue)_40%,transparent)] [--tone-solid:var(--cs-color-category-blue)] [--tone-on:var(--cs-color-category-blue-ink)]',
+  purple: '[--tone-fill:var(--cs-color-category-purple-face)] [--tone-edge:color-mix(in_oklab,var(--cs-color-category-purple)_40%,transparent)] [--tone-solid:var(--cs-color-category-purple)] [--tone-on:var(--cs-color-category-purple-ink)]',
+  cobalt: '[--tone-fill:var(--cs-color-category-cobalt-face)] [--tone-edge:color-mix(in_oklab,var(--cs-color-category-cobalt)_40%,transparent)] [--tone-solid:var(--cs-color-category-cobalt)] [--tone-on:var(--cs-color-category-cobalt-ink)]',
+  teal: '[--tone-fill:var(--cs-color-category-teal-face)] [--tone-edge:color-mix(in_oklab,var(--cs-color-category-teal)_40%,transparent)] [--tone-solid:var(--cs-color-category-teal)] [--tone-on:var(--cs-color-category-teal-ink)]',
+  orange: '[--tone-fill:var(--cs-color-category-orange-face)] [--tone-edge:color-mix(in_oklab,var(--cs-color-category-orange)_40%,transparent)] [--tone-solid:var(--cs-color-category-orange)] [--tone-on:var(--cs-color-category-orange-ink)]',
+  pink: '[--tone-fill:var(--cs-color-category-pink-face)] [--tone-edge:color-mix(in_oklab,var(--cs-color-category-pink)_40%,transparent)] [--tone-solid:var(--cs-color-category-pink)] [--tone-on:var(--cs-color-category-pink-ink)]',
+};
 
 /** The colour swatch (from TokenChip): 12 / 14 / 16 / 20px, xs radius. The ring is border (not a swatch edge): white and paper swatches vanished on the sunken well. The fill is --swatch, set by Badge. */
 export const badgeSwatchVariants = cva(

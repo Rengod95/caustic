@@ -173,8 +173,8 @@ export const listRowVariants = cva(
     'data-[dragging]:z-10 data-[dragging]:scale-[1.015] data-[dragging]:rounded-md data-[dragging]:bg-surface-raised data-[dragging]:shadow-md data-[dragging]:before:hidden',
     'data-[follow]:cursor-grabbing data-[follow]:transition-[background-color,box-shadow,scale]',
     'group-data-[settling]/list:transition-none',
-    // A row that is leaving (data-state closed, set by List while usePresence keeps it drawn) plays the exit and takes no input.
-    'data-[state=closed]:pointer-events-none data-[state=closed]:animate-exit',
+    // A row that is leaving (data-state closed, set by List while usePresence keeps it drawn) takes no input; ListRow plays its exit (playRowPresence).
+    'data-[state=closed]:pointer-events-none',
   ],
   {
     variants: {
@@ -182,8 +182,8 @@ export const listRowVariants = cva(
       // The row tone colours the title (listTitleVariants); 'default' is the deprecated alias of neutral (ListRow maps it).
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       status: { idle: '', working: '' },
-      // enter: the row was added after the list mounted; the rows of the first paint do not rise.
-      enter: { true: 'animate-rise', false: '' },
+      // enter: the row was added after the list mounted (it opens through playRowPresence); the rows of the first paint do not.
+      enter: { true: '', false: '' },
       reorder: {
         true: 'cursor-grab select-none translate-y-[var(--li-y,0px)] transition-[background-color,box-shadow,scale,translate] duration-base ease-in-out hover:bg-fill-hover',
         false: 'transition-[background-color] duration-quick ease-standard',
@@ -211,11 +211,11 @@ export const listBodyVariants = cva(
 /** The opaque row (variant opaque, the former AppendList row): auto / 1fr / auto with a full-width 1px subtle top edge.
  *  Hover fills it with neutral.hover: rows are usually summaries the consumer opens, so they answer the pointer. */
 export const listOpaqueRowVariants = cva(
-  'relative grid grid-cols-[auto_1fr_auto] items-center gap-8 border-t border-border-subtle px-12 text-text transition-[background-color] duration-quick ease-standard hover:bg-fill-hover data-[state=closed]:pointer-events-none data-[state=closed]:animate-exit',
+  'relative grid grid-cols-[auto_1fr_auto] items-center gap-8 border-t border-border-subtle px-12 text-text transition-[background-color] duration-quick ease-standard hover:bg-fill-hover data-[state=closed]:pointer-events-none',
   {
     variants: {
       size: { xs: 'py-4 text-caption', sm: 'py-4 text-small font-medium', md: 'py-6 text-body', lg: 'py-8 text-body' },
-      enter: { true: 'animate-rise', false: '' },
+      enter: { true: '', false: '' },
     },
     defaultVariants: { size: 'md', enter: false },
   },

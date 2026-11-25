@@ -37,6 +37,8 @@ export { cn } from './lib/cn.ts';
 export { ToneScopeContext, useToneScope, type ToneScope } from './lib/tone-scope.ts';
 export { useControllableState } from './hooks/use-controllable-state.ts';
 export { useScrub, scrubValue } from './hooks/use-scrub.ts';
+export * from './lib/motion-presets.tsx';
+export { EASE, DUR, SHIFT, ENTER_BLUR, SPRING } from './lib/motion.ts';
 
 ${withIndex.map(id => `export * from './components/${id}/index.ts';`).join('\n')}
 `);

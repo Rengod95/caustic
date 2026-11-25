@@ -49,9 +49,14 @@ const raised = 'bg-surface-raised [--cs-focus-offset:var(--color-surface-raised)
  * picks the elevation. Each axis value is one class, so no two classes set the same property.
  */
 const menuSurfaceCva = cva(
-  'relative min-w-menu-min p-4 text-body text-text outline-none data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side',
+  'relative min-w-menu-min p-4 text-body text-text outline-none',
   {
     variants: {
+      // css plays the CSS enter and exit keyframes. none leaves the motion to the component (Menu and Select use motion/react).
+      enter: {
+        css: 'data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side',
+        none: '',
+      },
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       variant: { solid: raised, subtle: '', soft: '', outline: raised, ghost: raised },
       radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
@@ -82,7 +87,7 @@ const menuSurfaceCva = cva(
       { variant: 'ghost', tone: 'danger', className: 'outline outline-1 -outline-offset-1 outline-danger-edge' },
       { variant: 'ghost', tone: 'info', className: 'outline outline-1 -outline-offset-1 outline-info-edge' },
     ],
-    defaultVariants: { tone: 'neutral', variant: 'solid', radius: 'md', shadow: 'md' },
+    defaultVariants: { enter: 'css', tone: 'neutral', variant: 'solid', radius: 'md', shadow: 'md' },
   },
 );
 
@@ -91,11 +96,13 @@ export interface MenuSurfaceProps {
   variant?: Variant2;
   radius?: Radius2 | LegacyRadius;
   shadow?: Shadow2 | LegacyShadow;
+  /** css (default) plays the CSS enter and exit. none when the component animates the surface itself. */
+  enter?: 'css' | 'none';
 }
 
 /** Classes for the floating surface. Accepts the 1.0 values of its importers (Select) and maps them at runtime. */
 export function menuSurfaceVariants(props: MenuSurfaceProps = {}): string {
-  return menuSurfaceCva({ tone: menuTone(props.tone), variant: props.variant, radius: menuRadius(props.radius), shadow: menuShadow(props.shadow) });
+  return menuSurfaceCva({ enter: props.enter, tone: menuTone(props.tone), variant: props.variant, radius: menuRadius(props.radius), shadow: menuShadow(props.shadow) });
 }
 
 /**

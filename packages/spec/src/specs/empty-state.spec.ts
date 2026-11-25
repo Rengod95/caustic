@@ -18,12 +18,14 @@ export default defineSpec({
     { name: 'actions', el: 'div', parent: 'root', required: false, description: 'One to three buttons, centred, wrapping, 8px gap. data-count is set for action objects.' },
   ],
   variants: {
+    layout: { values: ['block', 'line'], default: 'block', description: 'block = the centred stack (mark, text, actions). line = one dashed row (was EmptyLine in Fresnel): a bare 16px glyph, the statement in text-secondary, the description after it in tertiary small text and the actions at the end, for an empty list or section that needs no page. In line the tile, media and variant do not apply; size steps the height 40 / 44 / 48 / 48 and the actions are Button xs.' },
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Colour family of the icon tile (the one emphasis of the region). neutral is ink or grey; a status tone takes its colours per variant.' },
     variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost', 'dashed'], default: 'dashed', description: 'Emphasis of the icon tile, strongest first (D8 2-1): solid = ink (neutral) or the tone solid fill; subtle = the soft tile plus a 1px inside edge (neutral: border); soft = a grey tile (fill-pressed) or the tone wash with its text; outline = no face, a 1px edge; ghost = no face, glyph in the tone text. dashed is component-specific and last: it is the default, the soft tile inside the dashed outline that names the empty region\'s own look. No emphasis value draws the dashed outline by itself; surface="none" removes it. The 1.0 agent preset is gone.' },
     radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'md', description: 'Corner radius of the region (the dashed outline follows it). A container takes a block radius; full is not offered. Unset = md.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
   props: {
+    layout: { type: "'block' | 'line'", default: 'block', description: 'block = centred stack; line = one dashed row with the glyph, statement, description and actions on a line.' },
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Colour family of the icon tile.' },
     variant: { type: "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'dashed'", default: 'dashed', description: 'Emphasis of the icon tile. dashed (default) is the soft tile in the dashed region; see the variant axis.' },
     radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'md', description: 'Corner radius of the region (the dashed outline follows it).' },
@@ -58,6 +60,10 @@ export default defineSpec({
     { slot: 'description', expect: { text: 'body', fg: 'text-secondary' }, note: 'max-width 40ch; margin 0.' },
     { slot: 'text', expect: { gap: 4 }, note: 'Title and description are one group (owner 2026-10-27): 4px apart, against 16px to the tile above.' },
     { slot: 'actions', expect: { gap: 8 } },
+    { slot: 'root', when: { layout: 'line' }, expect: { radius: 'md', minHeight: 'control-2xl', padX: 16, padY: 8, gap: 12, edge: 'border-strong' }, note: 'One row, items centred, text start-aligned. Outline 1px dashed border-strong, as block. xs 40 (control-xl), sm 44 (field-lg), lg adds block padding 14.' },
+    { slot: 'icon', when: { layout: 'line' }, expect: { fg: 'text-tertiary', height: 'icon-md', width: 'icon-md' }, note: 'A bare glyph, no tile.' },
+    { slot: 'title', when: { layout: 'line' }, expect: { text: 'body', fg: 'text-secondary', weight: 400 } },
+    { slot: 'description', when: { layout: 'line' }, expect: { text: 'small', fg: 'text-tertiary' } },
   ],
   a11y: {
     notes: [
@@ -73,6 +79,7 @@ export default defineSpec({
     { id: 'empty-state-media', title: 'Media and three actions', doc: 'empty-state#empty-state' },
     { id: 'canvas-empty-empty-canvas', title: 'Empty canvas (former agent preset)', doc: 'empty-canvas#empty-canvas' },
     { id: 'canvas-empty-empty-canvas-media', title: 'Empty canvas with media and three actions', doc: 'empty-canvas#empty-canvas' },
+    { id: 'empty-state-line', title: 'Line layout', doc: 'empty-state#empty-state' },
     { id: 'empty-state-mixed', title: 'Subtle tile without the outline', doc: 'empty-state#empty-state' },
   ],
   usage: [
@@ -82,6 +89,7 @@ export default defineSpec({
     'Use variant subtle, not soft, when the tile sits on a tinted surface and needs its boundary; soft is enough on the plain page.',
     'Give at most one primary action: the first action object is ink, the next outline, the last ghost. Use media in place of the tile when the region shows several kinds of thing, such as frames or files.',
     'Use surface none when the empty state sits inside a card that already has its own boundary.',
+    'Use layout "line" for an empty section inside a page (a list with nothing in it yet, a failed load with a retry): one dashed row, at most one action. Keep block for a whole empty page or panel.',
     'Use Skeleton while content loads and Alert for a notice about data that is present, not for missing data.',
   ],
 });

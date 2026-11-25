@@ -1,6 +1,6 @@
 'use client';
 import * as A from '@radix-ui/react-accordion';
-import { ChevronDown } from '../../icons/index.ts';
+import { ChevronDown, ChevronRight } from '../../icons/index.ts';
 import { createContext, useContext, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius2, Gap2, Shadow2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
@@ -109,9 +109,11 @@ export interface AccordionTriggerProps extends ComponentProps<typeof A.Trigger> 
   icon?: ReactNode;
   /** Inline count or Badge after the label. */
   accessory?: ReactNode;
+  /** Where the chevron sits: end (default, turns 180 degrees) or start, before the label (a right chevron that turns 90 degrees; the Disclosure look). */
+  chevron?: 'start' | 'end';
 }
 
-export function AccordionTrigger({ icon, accessory, className, children, ...props }: AccordionTriggerProps) {
+export function AccordionTrigger({ icon, accessory, chevron = 'end', className, children, ...props }: AccordionTriggerProps) {
   const { tone, size, variant } = useContext(LookCtx);
   return (
     <A.Header className={accordionHeaderVariants({ variant })}>
@@ -120,6 +122,7 @@ export function AccordionTrigger({ icon, accessory, className, children, ...prop
         className={cn(accordionTriggerVariants({ size, variant }), (tone ?? 'neutral') === 'neutral' && variant !== 'solid' && 'hover:[&_[data-slot=accordion-chevron]]:text-text-secondary', className)}
         {...props}
       >
+        {chevron === 'start' ? <ChevronRight data-slot="accordion-chevron" aria-hidden className={cn('size-icon-md transition-[rotate] duration-base ease-out group-data-[state=open]:rotate-90', accordionGlyphVariants({ tone }))} /> : null}
         {icon ? <span data-slot="accordion-icon" aria-hidden className={cn('inline-flex size-icon-sm [&_svg]:size-full', accordionGlyphVariants({ tone }))}>{icon}</span> : null}
         {children}
         {/* A Badge accessory drops its fill and tone with the disabled trigger: every badge takes the disabled fill and text,
@@ -134,7 +137,7 @@ export function AccordionTrigger({ icon, accessory, className, children, ...prop
             )}
           >{accessory}</span>
         ) : null}
-        <ChevronDown data-slot="accordion-chevron" aria-hidden className={cn('ms-auto size-icon-md transition-[rotate] duration-base ease-out group-data-[state=open]:rotate-180', accordionGlyphVariants({ tone }))} />
+        {chevron === 'end' ? <ChevronDown data-slot="accordion-chevron" aria-hidden className={cn('ms-auto size-icon-md transition-[rotate] duration-base ease-out group-data-[state=open]:rotate-180', accordionGlyphVariants({ tone }))} /> : null}
       </A.Trigger>
     </A.Header>
   );

@@ -125,6 +125,9 @@ export const cardVariants = cva(
       radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' },
       shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
       layout: { hug: '', fill: 'justify-between' },
+      // flush: no inset and no gap, the rows run to the edge and the card clips them (a list card). divided: a hairline between direct children.
+      flush: { true: 'gap-0! overflow-hidden p-0!', false: '' },
+      divided: { true: '[&>*+*]:border-t [&>*+*]:border-border-subtle', false: '' },
     },
     compoundVariants: [
       // surface: the 1px inside line is the resting edge; a tone replaces it with its ring; an explicit shadow replaces the line
@@ -172,7 +175,7 @@ export const cardVariants = cva(
       { variant: 'well', tone: 'danger', class: 'bg-danger-wash inset-ring inset-ring-danger-edge [--card-cover-panel:var(--cs-color-danger-wash)]' },
       { variant: 'well', tone: 'info', class: 'bg-info-wash inset-ring inset-ring-info-edge [--card-cover-panel:var(--cs-color-info-wash)]' },
     ],
-    defaultVariants: { size: 'md', tone: 'neutral', variant: 'surface', radius: 'md', shadow: 'none', layout: 'hug' },
+    defaultVariants: { size: 'md', tone: 'neutral', variant: 'surface', radius: 'md', shadow: 'none', layout: 'hug', flush: false, divided: false },
   },
 );
 

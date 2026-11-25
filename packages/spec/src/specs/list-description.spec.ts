@@ -21,6 +21,7 @@ export default defineSpec({
     variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost'], default: 'outline', description: 'Surface emphasis, strongest first (D8 2-1). outline (default) = the List surface: surface fill with a border-subtle hairline (hued: tone edge); subtle = soft face with a 1px inside edge (neutral: border); soft = soft face (neutral: surface-muted), no edge; solid = surface, no edge (hued: tone edge); ghost = no fill or edge (the row dividers stay).' },
     radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'md', description: 'Corner radius of the surface (BlockRadius2: a container takes no full corner, D8). Unset keeps md, as List.' },
     gap: { values: ['auto', 'none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'auto', description: 'Space between the rows (D8). auto keeps them flush, divided by the hairlines; a token adds that space: none 0, xs 4, sm 8, md 12, lg 16, xl 24.' },
+    termWidth: { values: ['auto', 'sm', 'md', 'lg'], default: 'auto', description: 'Width of the term column (one-off axis, not in the D8 table yet; owner to confirm the name). auto = 140 (size-list-term); sm 96, md 128, lg 160, built from space tokens. Below 480px the term still sits on its own line.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
   states: {
@@ -36,6 +37,8 @@ export default defineSpec({
     copyValue: { type: 'string', description: 'ListDescriptionRow prop. Text to copy; adds the action column with a copy IconButton xs (aria-label "Copy <term>").' },
     term: { type: 'ReactNode', required: true, description: 'ListDescriptionRow prop. The label.' },
     children: { type: 'ReactNode', required: true, description: 'ListDescriptionRow prop. The value content.' },
+    termWidth: { type: "'auto' | 'sm' | 'md' | 'lg'", default: 'auto', description: 'Width of the term column: auto 140, sm 96, md 128, lg 160.' },
+    flush: { type: 'boolean', default: false, description: 'Settings-page look: variant ghost unless set, radius none and no inline padding on the rows, so terms line up with the page content. Dividers stay.' },
     'aria-label': { type: 'string', description: 'Accessible name of the list when it needs one.' },
   },
   events: {
@@ -57,6 +60,8 @@ export default defineSpec({
     { slot: 'root', when: { variant: 'ghost' }, expect: { bg: 'transparent' }, note: 'No fill and no edge; the row dividers stay.' },
     { slot: 'root', when: { radius: 'lg' }, expect: { radius: 'lg' } },
     { slot: 'root', when: { gap: 'md' }, expect: { gap: 12 } },
+    { slot: 'root', when: { flush: true }, expect: { bg: 'transparent', radius: 'none' }, note: 'The rows lose their inline padding (padX 0); the term column starts at the surface edge.' },
+    { slot: 'root', when: { termWidth: 'sm' }, expect: { gap: 12 }, note: 'The term column is 96 wide (auto 140, md 128, lg 160).' },
     { slot: 'row', when: { size: 'lg' }, expect: { minHeight: 'control-2xl', padX: 16, text: 'body' } },
   ],
   behavior: {
@@ -89,6 +94,7 @@ export default defineSpec({
     'Keep the default outline variant and the neutral tone. Use a status tone only when the object carries that status.',
     'Use subtle when a soft surface needs a boundary, for example on a tinted panel; soft has no edge.',
     'Use ghost to set the rows on a page with no surface; the dividers stay.',
+    'Use flush for a settings page: the rows sit on the page with no surface, corner or inline padding; add termWidth sm or md when the terms are short.',
     'Keep size md inside a card or panel; use lg only when the rows are the main content of the page.',
   ],
 });

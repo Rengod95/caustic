@@ -6,6 +6,7 @@ export default defineSpec({
   category: 'overlay',
   status: 'ready',
   purpose: 'A floating list of actions and choices on a raised surface: items with a leading icon, trailing meta or shortcut, group headings, separators, a selected item and a destructive item. Owns the item anatomy that Select and Combobox reuse.',
+  description: 'The surface opens with the pop preset (it scales in from 98% and settles 4px into place) and its items rise in a short stagger. Reduced motion switches to a short fade with no stagger.',
   role: 'menu',
   slots: [
     { name: 'root', el: 'div', role: 'menu', description: 'The floating surface (Radix Content): raised fill, md radius (14), 4px padding, rows 4px apart, shadow md.' },

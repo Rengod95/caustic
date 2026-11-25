@@ -17,13 +17,14 @@ export default defineSpec({
     { name: 'label', el: 'span', parent: 'root', required: false, description: 'Rendered with mono or lead only (a plain badge keeps its bare text). Mono: the token path, at most size-graph-node-w (150px) wide; a longer path truncates from the front (rtl box, ltr bdi inside, ellipsis at the start) so its useful end (".solid") stays visible, and a string path is repeated in title. Lead: the ratio and verdict text.' },
   ],
   variants: {
-    tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Colour family. neutral is ink (its solid is surface-inverse); the status tones carry their own wash, solid, edge and text.' },
+    tone: { values: ['neutral', 'success', 'warning', 'danger', 'info', 'category'], default: 'neutral', description: 'Colour family. neutral is ink (its solid is surface-inverse); the status tones carry their own wash, solid, edge and text. category is one of the nine category hues, chosen with category, for a plugin kind or group, never for a status.' },
     variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost'], default: 'soft', description: 'soft = the tone wash and text (neutral = fill-pressed with text-secondary); subtle = the soft face plus a 1px inside tone edge (neutral = border); solid = tone solid with on text (neutral = ink: surface-inverse with text-inverse); outline = no fill, a 1px tone edge (neutral = border); ghost = the tone text alone.' },
     radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'full'], default: 'full', description: 'Corner radius; default full (pill). xs is the square tag (the deprecated shape="square"). Mono and lead default to sm.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'xs' },
   props: {
-    tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Colour family. Deprecated values: "accent" (neutral solid), "agent" (neutral soft), "solid" and "outline" (use variant).' },
+    tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'category'", default: 'neutral', description: 'Colour family. Deprecated values: "accent" (neutral solid), "agent" (neutral soft), "solid" and "outline" (use variant). category takes one of the nine category hues, chosen with category, for a plugin kind or group; never for a status.' },
+    category: { type: "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 'inject' | 'hook' | 'drive' | 'tool' | 'block'", description: 'Hue of tone category: 1 green, 2 yellow, 3 coral, 4 blue, 5 purple, 6 cobalt, 7 teal, 8 orange, 9 pink, or a kind: inject cobalt, hook yellow, drive purple, tool green, block neutral. Unset is blue. Ignored unless tone is category.' },
     variant: { type: "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'", default: 'soft', description: 'Emphasis.' },
     radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'", description: 'Corner radius. Unset keeps full (pill), or sm with mono or lead.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'xs', description: 'Tag scale shared with Chip: height 20 / 24 / 28 / 32, text caption / small / body / body, padding 6 / 8 / 10 / 12, icon 12 / 12 / 14 / 16. Default xs (beside text).' },
@@ -41,6 +42,11 @@ export default defineSpec({
     { slot: 'root', when: { tone: 'warning' }, expect: { bg: 'warning-wash', fg: 'warning-text' } },
     { slot: 'root', when: { tone: 'danger' }, expect: { bg: 'danger-wash', fg: 'danger-text' } },
     { slot: 'root', when: { tone: 'info' }, expect: { bg: 'info-wash', fg: 'info-text' } },
+    { slot: 'root', when: { tone: 'category' }, expect: { bg: 'category-blue-face', fg: 'category-blue-ink' }, note: 'Category is one of the nine hues chosen with category; unset is blue. Soft: the hue face with its ink.' },
+    { slot: 'root', when: { tone: 'category', category: 'tool' }, expect: { bg: 'category-green-face', fg: 'category-green-ink' }, note: 'A kind sets its hue: tool green, inject cobalt, hook yellow, drive purple, block neutral.' },
+    { slot: 'root', when: { variant: 'solid', tone: 'category', category: 'tool' }, expect: { bg: 'category-green', fg: 'category-green-ink' }, note: 'Solid is the hue fill with its ink.' },
+    { slot: 'root', when: { variant: 'subtle', tone: 'category', category: 'tool' }, expect: { bg: 'category-green-face', fg: 'category-green-ink', edge: 'category-green' }, note: 'The hue face with a 1px inside edge in the mark at 40%.' },
+    { slot: 'root', when: { variant: 'outline', tone: 'category', category: 'tool' }, expect: { bg: 'transparent', fg: 'category-green-ink', edge: 'category-green' } },
     { slot: 'root', when: { variant: 'solid' }, expect: { bg: 'surface-inverse', fg: 'text-inverse' }, note: 'Neutral solid is ink. The deprecated tone="accent" maps here.' },
     { slot: 'root', when: { variant: 'outline' }, expect: { bg: 'transparent', fg: 'text-secondary', edge: 'border' }, note: 'The deprecated tone="outline" maps here.' },
     { slot: 'root', when: { variant: 'solid', tone: 'danger' }, expect: { bg: 'danger-solid', fg: 'danger-on' } },
@@ -58,6 +64,7 @@ export default defineSpec({
     { slot: 'root', when: { mono: true, size: 'md', radius: 'sm' }, expect: { bg: 'bg-sunken', fg: 'text', edge: 'border', radius: 'sm', height: 'control-md', gap: 6, padStart: 4, padEnd: 8, font: 'mono', text: 'code-sm' }, note: 'The token name (was TokenChip md). sm is the mono corner; Badge applies it when radius is unset.' },
     { slot: 'root', when: { mono: true }, expect: { height: 'control-xs', padStart: 3, padEnd: 6, font: 'mono', text: 'code-sm' }, note: 'Compact token name (was TokenChip sm), used in menus and select triggers.' },
     { slot: 'root', when: { mono: true, size: 'md', tone: 'success' }, expect: { bg: 'success-wash', edge: 'success-edge' }, note: 'A status tone on a token name: its wash and edge.' },
+    { slot: 'root', when: { mono: true, tone: 'category', category: 'tool' }, expect: { bg: 'category-green-face', edge: 'category-green' }, note: 'The token name form takes the hue through its --tone slots: the face, and the mark at 40% as the edge. The text stays text.' },
     { slot: 'root', when: { mono: true, size: 'md', variant: 'outline' }, expect: { bg: 'transparent', edge: 'border' } },
     { slot: 'root', when: { mono: true, size: 'md', variant: 'solid' }, expect: { bg: 'surface-inverse', fg: 'text-inverse' }, note: 'Neutral solid on a token name is ink.' },
     { slot: 'root', when: { mono: true, size: 'lg' }, expect: { height: 'control-lg' } },
@@ -74,6 +81,7 @@ export default defineSpec({
     { slot: 'root', when: { lead: 'AA', tone: 'danger', variant: 'solid', size: 'md' }, expect: { bg: 'danger-solid', fg: 'danger-on' } },
     { slot: 'root', when: { lead: 'AA', tone: 'success', size: 'lg' }, expect: { height: 'control-lg', text: 'small' } },
     { slot: 'root', when: { lead: 'AA', tone: 'success', size: 'xs' }, expect: { height: 'control-xs', text: 'caption', weight: 500 } },
+    { slot: 'lead', when: { lead: 'AA', tone: 'category', size: 'md' }, expect: { bg: 'surface-inverse', fg: 'text-inverse' }, note: 'A category badge leads with the neutral ink pill; the hue stays on the root.' },
   ],
   a11y: {
     notes: [
@@ -100,5 +108,6 @@ export default defineSpec({
     'Token names: `<Badge mono size="md" swatch={colour}>color.semantic.surface</Badge>`; a kind icon instead of a swatch for dimension tokens; size sm in menus and select triggers.',
     'Contrast results: `<Badge size="md" tone="success" lead="AA">5.1 : 1</Badge>`; warning with "· large text", danger with "· fails". For the large readout with every level use ContrastInsight.',
     'Use Chip for a removable or clickable token and Kbd for a key. A Badge is never interactive; wrap it in a button if it must be clickable.',
+    'Use tone category for a plugin kind or group, with category set to the kind or a hue index; a kind pairs with its KindGlyph. Never use category for a status: status is success, warning, danger or info.',
   ],
 });

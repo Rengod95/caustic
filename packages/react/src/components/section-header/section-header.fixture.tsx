@@ -10,6 +10,7 @@ export default defineFixture({
     <SectionHeader
       eyebrow="Recommended"
       title="Start from a theme"
+      count="12"
       description="Prebuilt themes pass AA in light and dark."
       action={<SectionHeaderLink href="#">See all</SectionHeaderLink>}
       {...(props as Partial<SectionHeaderProps>)}

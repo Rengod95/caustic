@@ -13,8 +13,12 @@ import { radius2Class, subtleEdgeClass, type Radius2, type Shadow2, type Tone2 }
 // solid thumb only the label takes the tone text colour, the thumb stays surface-raised).
 // radius sets the track: md (the default) at every size, segments sm inside its 4px inset. none / full also carry to the
 // segments. The track has no elevation; shadow is deprecated and applies only when set (null keeps flat).
+// track: sunken (default) is the bg-sunken track. overlay is a translucent fill-pressed track for a control that sits on the app
+// background or a grey panel, where bg-sunken nearly disappears (dark app background). It replaces the fill of solid, subtle
+// and soft (compound variants below, so it wins over the variant fill); outline and ghost have no fill to replace.
+// Forced colours (Windows high contrast): the browser drops the box-shadow edge, so the track gets a system border there.
 export const segmentedControlVariants = cva(
-  'inline-flex gap-2 p-segment-pad bg-bg-sunken shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] rounded-md',
+  'inline-flex gap-2 p-segment-pad bg-bg-sunken shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] rounded-md forced-colors:border forced-colors:border-[ButtonBorder]',
   {
     variants: {
       variant: {
@@ -30,6 +34,7 @@ export const segmentedControlVariants = cva(
       // After size, so an explicit radius wins over the size's own track radius.
       radius: radius2Class,
       shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
+      track: { sunken: '', overlay: '' },
     },
     // subtle's 1px tone edge on the track. The track is always painted, so it takes no state gate.
     compoundVariants: [
@@ -38,8 +43,10 @@ export const segmentedControlVariants = cva(
       { variant: 'subtle', tone: 'warning', className: subtleEdgeClass.warning },
       { variant: 'subtle', tone: 'danger', className: subtleEdgeClass.danger },
       { variant: 'subtle', tone: 'info', className: subtleEdgeClass.info },
+      // overlay replaces the sunken fill of the filled variants (after the variant fill, so the class merge keeps it).
+      { track: 'overlay', variant: ['solid', 'subtle', 'soft'], className: 'bg-fill-pressed' },
     ],
-    defaultVariants: { variant: 'solid', tone: 'neutral', radius: 'md', shadow: 'none', size: 'md', orientation: 'horizontal' },
+    defaultVariants: { variant: 'solid', tone: 'neutral', radius: 'md', shadow: 'none', size: 'md', orientation: 'horizontal', track: 'sunken' },
   },
 );
 
@@ -50,6 +57,9 @@ export const segmentedItemVariants = cva(
     'transition-control press outline-none',
     'hover:text-text focus-visible:shadow-focus',
     'data-[state=checked]:text-text data-[state=checked]:focus-visible:shadow-focus',
+    // Forced colours (Windows high contrast): the checked segment is the system highlight with an outline, and its label and
+    // descendants take the highlight text. forced-color-adjust none keeps the highlight the browser would otherwise drop.
+    'forced-colors:data-[state=checked]:bg-[Highlight] forced-colors:data-[state=checked]:text-[HighlightText] forced-colors:data-[state=checked]:[forced-color-adjust:none] forced-colors:data-[state=checked]:outline-2 forced-colors:data-[state=checked]:-outline-offset-2 forced-colors:data-[state=checked]:outline-[CanvasText] forced-colors:data-[state=checked]:[&_*]:text-[HighlightText]',
     // Disabled is a colour, not opacity: the label takes text-disabled and a checked segment flattens to surface-muted.
     'disabled:pointer-events-none disabled:text-text-disabled disabled:data-[state=checked]:bg-surface-muted disabled:data-[state=checked]:text-text-disabled disabled:data-[state=checked]:shadow-none disabled:data-[state=checked]:inset-ring-0',
     // While the thumb slides (data-moving on the track) the checked segment has no fill of its own and nothing transitions.

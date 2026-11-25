@@ -17,6 +17,9 @@ export const textareaVariants = cva(
     'data-[invalid]:inset-ring-0 data-[disabled]:inset-ring-0',
     'data-[invalid]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]',
     'data-[disabled]:pointer-events-none data-[disabled]:bg-surface-muted data-[disabled]:text-text-disabled data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+    // Forced colours (Windows high contrast): the browser drops the box-shadow edges, so the field draws a system border and
+    // a system focus outline.
+    'forced-colors:border forced-colors:border-[CanvasText] forced-colors:focus-within:outline-2 forced-colors:focus-within:outline-offset-1 forced-colors:focus-within:outline-[Highlight] forced-colors:focus-within:outline-solid',
   ],
   {
     variants: {
@@ -38,6 +41,9 @@ export const textareaVariants = cva(
         ],
         subtle: '',
         soft: softFace,
+        // sunken: the focused look at rest (owner 2026-11-08, the dark chat composer): the bg-sunken fill and the focus-field
+        // edge, with no change on focus or hover. Readonly keeps its own inset edge, and on focus its surface fill, as outline does.
+        sunken: 'bg-bg-sunken shadow-[var(--cs-focus-field)] data-[readonly]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[readonly]:not-data-[disabled]:focus-within:bg-surface',
       },
       // sm and xs: the specimen's inspector field is a textarea with the browser's 2px default padding; the 2px frame reproduces it.
       size: { xs: 'p-2', sm: 'p-2', md: '', lg: '' },

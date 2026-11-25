@@ -1,0 +1,27 @@
+import { FileText, Folder, Package, Settings, Trash2 } from '../../icons/index.ts';
+import { defineFixture } from '../../lib/fixture.ts';
+import { ListRowButton } from './list-row-button.tsx';
+
+export default defineFixture({
+  id: 'list-row-button',
+  // Every spec axis and boolean prop passes through, so the Playground drives the row (tone, variant, size, radius, selected, disabled).
+  render: props => (
+    <ListRowButton icon={<Package />} meta="12 packages" chevron {...props}>Dependencies</ListRowButton>
+  ),
+  examples: {
+    'list-row-button': () => (
+      <div className="grid w-full max-w-[calc(var(--spacing) * 320)] gap-4">
+        <ListRowButton icon={<Folder />}>Files</ListRowButton>
+        <ListRowButton icon={<Package />} meta="12 packages" chevron>Dependencies</ListRowButton>
+        <ListRowButton icon={<FileText />} value="v2.1">Changelog</ListRowButton>
+        <ListRowButton icon={<Settings />} selected chevron>Plugins</ListRowButton>
+      </div>
+    ),
+    'list-row-button-danger': () => (
+      <div className="grid w-full max-w-[calc(var(--spacing) * 320)] gap-4">
+        <ListRowButton tone="danger" icon={<Trash2 />}>Delete workspace</ListRowButton>
+        <ListRowButton tone="danger" variant="soft" icon={<Trash2 />}>Remove members</ListRowButton>
+      </div>
+    ),
+  },
+});

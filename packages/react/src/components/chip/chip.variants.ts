@@ -1,14 +1,18 @@
 import { cva } from 'class-variance-authority';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
+import { categoryInkClass, categoryTagClass, type CategoryHue } from '../kind-glyph/category.ts';
 
 // Chip (2.0). Emphasis (variant) and status hue (tone) share one matrix; the state layers come last.
 // Rest: solid = ink (surface-inverse, text-inverse); subtle = soft (surface-muted) plus a 1px inside edge in the tone
 // (border when neutral); soft = surface-muted; outline = inner 1px edge (shadow-edge, or the
 // tone's -edge); ghost = no fill or edge; dashed = dashed outline (border-strong, or the tone's -edge); surface = surface
 // with a hairline edge (the token form's face).
-// On (aria-pressed): a neutral chip inverts to ink and drops its edge, like a selected item; surface inverts in every tone.
-// A hued chip keeps its hue: soft and ghost take the wash, outline takes the wash and a 1.5px mark edge, dashed takes the
-// wash and mark dashes. Every on chip also draws a leading check (chip.tsx).
+// On (aria-pressed): a neutral chip inverts to ink and drops its edge, like a selected item; surface inverts in every status
+// tone. A hued chip keeps its hue: soft and ghost take the wash, outline takes the wash and a 1.5px mark edge, dashed takes
+// the wash and mark dashes. Every on chip also draws a leading check (chip.tsx).
+// Category (tone category, a plugin kind or group, never a status): the five common emphases take categoryTagClass, and
+// chipCategoryClass adds the rest. A category chip never inverts to ink, on or off. block is neutral: chip.tsx gives it the
+// neutral tone.
 // Hover and press are the translucent fill-hover and fill-pressed layers, drawn as a background image over the face so the
 // face colour stays under them. Only interactive chips (buttons) react to the pointer.
 // Disabled is a colour, not opacity: the tone drops out. Disabled rules come after the rest of each variant.
@@ -24,15 +28,16 @@ export const chipVariants = cva(
   {
     variants: {
       variant: {
-        subtle: 'bg-surface-muted text-text disabled:bg-surface-muted disabled:shadow-none disabled:inset-ring-transparent',
-        soft: 'bg-surface-muted text-text disabled:bg-surface-muted disabled:shadow-none',
+        subtle: 'bg-surface-muted text-text disabled:bg-surface-muted disabled:text-text-disabled disabled:shadow-none disabled:inset-ring-transparent',
+        soft: 'bg-surface-muted text-text disabled:bg-surface-muted disabled:text-text-disabled disabled:shadow-none disabled:inset-ring-transparent',
         outline: 'bg-transparent text-text shadow-edge focus-visible:shadow-[inset_0_0_0_1px_var(--color-border),var(--cs-focus)] disabled:bg-transparent disabled:shadow-[inset_0_0_0_1px_var(--color-border-subtle)]',
-        solid: 'bg-surface-inverse text-text-inverse aria-pressed:not-disabled:bg-[linear-gradient(var(--color-fill-hover),var(--color-fill-hover))] disabled:bg-surface-muted disabled:shadow-none [&_[data-slot=chip-count]]:text-inherit',
+        solid: 'bg-surface-inverse text-text-inverse aria-pressed:not-disabled:bg-[linear-gradient(var(--color-fill-hover),var(--color-fill-hover))] disabled:bg-surface-muted disabled:text-text-disabled disabled:shadow-none disabled:inset-ring-transparent [&_[data-slot=chip-count]]:text-inherit',
         ghost: 'bg-transparent text-text disabled:bg-transparent disabled:shadow-none',
         dashed: 'bg-transparent text-text-tertiary outline outline-1 outline-dashed outline-border-strong -outline-offset-1 disabled:bg-transparent disabled:outline-border-subtle',
         surface: 'bg-surface text-text shadow-edge focus-visible:shadow-[inset_0_0_0_1px_var(--color-border),var(--cs-focus)] disabled:bg-surface-muted disabled:shadow-none',
       },
-      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
+      // category: its classes come from chipCategoryClass (chip.tsx adds them after this), so the variant itself has none.
+      tone: { neutral: '', success: '', warning: '', danger: '', info: '', category: '' },
       // The tag scale (D8, shared with Badge): height control-xs…lg 20 / 24 / 28 / 32, text caption / small / body / body,
       // inline padding 6 / 8 / 10 / 12, gap 4 / 4 / 6 / 6. Icon boxes: chipIconVariants.
       size: {
@@ -114,12 +119,22 @@ export const chipVariants = cva(
 );
 
 // Icon boxes per size: 12 / 12 / 14 / 16, centred in the control height (the chip is items-center with a fixed height,
-// so the icon centre and the text centre meet). The token icon dims with the label.
+// so the icon centre and the text centre meet). The token icon dims with the label; so does the icon of a mono chip.
 const iconSize = { xs: 'size-icon-xs', sm: 'size-icon-xs', md: 'size-icon-sm', lg: 'size-icon-md' } as const;
+const dimmedIcon = 'text-text-tertiary in-disabled:text-text-disabled';
 
 export const chipIconVariants = cva('inline-flex shrink-0 items-center justify-center [&_svg]:size-full', {
-  variants: { size: iconSize, token: { true: 'text-text-tertiary in-disabled:text-text-disabled', false: '' } },
-  defaultVariants: { size: 'sm', token: false },
+  variants: { size: iconSize, token: { true: dimmedIcon, false: '' }, mono: { true: dimmedIcon, false: '' } },
+  defaultVariants: { size: 'sm', token: false, mono: false },
+});
+
+/**
+ * The label span. mono sets a token or file name in the mono face (the tag-scale size stays). live shimmers the label while
+ * the item runs: the shimmer utility sweeps a gradient through the text, and the global reduced-motion rule keeps it still.
+ */
+export const chipLabelVariants = cva('', {
+  variants: { mono: { true: 'font-mono', false: '' }, live: { true: 'shimmer', false: '' } },
+  defaultVariants: { mono: false, live: false },
 });
 
 /** Leading check of an on toggle chip: sized like the icon, in the chip's own text colour (currentColor). */
@@ -152,3 +167,55 @@ export const chipRemoveVariants = cva(
 
 /** Trailing count: the tertiary text colour, 2px more room after the label. On an ink chip it inherits the on colour. */
 export const chipCountVariants = cva('ms-2 tabular-nums text-text-tertiary in-disabled:text-text-disabled');
+
+/** The emphasis values of a chip (the same set as the variant axis). */
+export type ChipCategoryVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'dashed' | 'surface';
+
+/**
+ * Per hue, the classes a category chip adds beyond categoryTagClass. Each on class carries the aria-pressed prefix written
+ * out, so Tailwind generates it. dashEdge = the dashed edge (the mark at 40%), dashOn = the dashes when on, onFace = the wash
+ * when on, onInk = the hue ink when on (surface), onRing = the mark ring when on (outline), onEdge = the 40% edge when on (soft).
+ */
+const HUE_CLASSES: Record<CategoryHue, { dashEdge: string; dashOn: string; onFace: string; onInk: string; onRing: string; onEdge: string }> = {
+  green: { dashEdge: 'outline-category-green/40', dashOn: 'aria-pressed:not-disabled:outline-category-green', onFace: 'aria-pressed:not-disabled:bg-category-green-face', onInk: 'aria-pressed:not-disabled:text-category-green-ink', onRing: 'aria-pressed:not-disabled:inset-ring-category-green', onEdge: 'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-green/40' },
+  yellow: { dashEdge: 'outline-category-yellow/40', dashOn: 'aria-pressed:not-disabled:outline-category-yellow', onFace: 'aria-pressed:not-disabled:bg-category-yellow-face', onInk: 'aria-pressed:not-disabled:text-category-yellow-ink', onRing: 'aria-pressed:not-disabled:inset-ring-category-yellow', onEdge: 'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-yellow/40' },
+  coral: { dashEdge: 'outline-category-coral/40', dashOn: 'aria-pressed:not-disabled:outline-category-coral', onFace: 'aria-pressed:not-disabled:bg-category-coral-face', onInk: 'aria-pressed:not-disabled:text-category-coral-ink', onRing: 'aria-pressed:not-disabled:inset-ring-category-coral', onEdge: 'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-coral/40' },
+  blue: { dashEdge: 'outline-category-blue/40', dashOn: 'aria-pressed:not-disabled:outline-category-blue', onFace: 'aria-pressed:not-disabled:bg-category-blue-face', onInk: 'aria-pressed:not-disabled:text-category-blue-ink', onRing: 'aria-pressed:not-disabled:inset-ring-category-blue', onEdge: 'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-blue/40' },
+  purple: { dashEdge: 'outline-category-purple/40', dashOn: 'aria-pressed:not-disabled:outline-category-purple', onFace: 'aria-pressed:not-disabled:bg-category-purple-face', onInk: 'aria-pressed:not-disabled:text-category-purple-ink', onRing: 'aria-pressed:not-disabled:inset-ring-category-purple', onEdge: 'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-purple/40' },
+  cobalt: { dashEdge: 'outline-category-cobalt/40', dashOn: 'aria-pressed:not-disabled:outline-category-cobalt', onFace: 'aria-pressed:not-disabled:bg-category-cobalt-face', onInk: 'aria-pressed:not-disabled:text-category-cobalt-ink', onRing: 'aria-pressed:not-disabled:inset-ring-category-cobalt', onEdge: 'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-cobalt/40' },
+  teal: { dashEdge: 'outline-category-teal/40', dashOn: 'aria-pressed:not-disabled:outline-category-teal', onFace: 'aria-pressed:not-disabled:bg-category-teal-face', onInk: 'aria-pressed:not-disabled:text-category-teal-ink', onRing: 'aria-pressed:not-disabled:inset-ring-category-teal', onEdge: 'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-teal/40' },
+  orange: { dashEdge: 'outline-category-orange/40', dashOn: 'aria-pressed:not-disabled:outline-category-orange', onFace: 'aria-pressed:not-disabled:bg-category-orange-face', onInk: 'aria-pressed:not-disabled:text-category-orange-ink', onRing: 'aria-pressed:not-disabled:inset-ring-category-orange', onEdge: 'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-orange/40' },
+  pink: { dashEdge: 'outline-category-pink/40', dashOn: 'aria-pressed:not-disabled:outline-category-pink', onFace: 'aria-pressed:not-disabled:bg-category-pink-face', onInk: 'aria-pressed:not-disabled:text-category-pink-ink', onRing: 'aria-pressed:not-disabled:inset-ring-category-pink', onEdge: 'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-pink/40' },
+};
+
+/** The on ring of an outline category chip is 1.5px, like the hued outline on (the same width, in the mark). */
+const OUTLINE_ON_WIDTH = 'aria-pressed:not-disabled:inset-ring-[1.5px]';
+
+/**
+ * The classes of a category chip (tone category, a hued kind or group; block is neutral and takes the neutral classes). The
+ * five common emphases take categoryTagClass. The rest keeps the hue in every state: the on state takes the wash, the mark
+ * ring or the mark dashes, and never the ink inversion (surface takes the wash and hue ink in place of the inverted ink).
+ * Disabled drops the hue to the chip's own disabled colours (the base variant rules and the rules below).
+ */
+export function chipCategoryClass(variant: ChipCategoryVariant, key: CategoryHue): string {
+  const h = HUE_CLASSES[key];
+  switch (variant) {
+    case 'solid':
+      return categoryTagClass('solid', key);
+    case 'subtle':
+      return categoryTagClass('subtle', key);
+    case 'soft':
+      return `${categoryTagClass('soft', key)} ${h.onEdge}`;
+    case 'ghost':
+      return `${categoryTagClass('ghost', key)} ${h.onFace}`;
+    case 'outline':
+      // The category edge is an inset ring, so the neutral shadow-edge is cleared, and the focus and disabled edges are
+      // restated: the focus ring keeps the ring, and the disabled edge is the neutral border-subtle.
+      return `${categoryTagClass('outline', key)} shadow-none focus-visible:shadow-focus disabled:shadow-none disabled:inset-ring-border-subtle ${h.onFace} ${OUTLINE_ON_WIDTH} ${h.onRing}`;
+    case 'dashed':
+      return `${categoryInkClass[key]} ${h.dashEdge} ${h.onFace} ${h.dashOn}`;
+    case 'surface':
+      // Only the text takes the hue at rest; on, the wash and hue ink override the inverted ink of the surface compound.
+      return `${categoryInkClass[key]} ${h.onFace} ${h.onInk}`;
+  }
+}

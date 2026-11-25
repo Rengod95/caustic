@@ -9,6 +9,7 @@ export {
   MotionConfig,
   motion,
   useInView,
+  useIsPresent,
   useReducedMotion,
 } from 'motion/react';
 

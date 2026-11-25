@@ -54,6 +54,15 @@ export const listDescriptionVariants = cva('m-0 grid w-full overflow-hidden font
     },
     // Space between the rows (D8 gap). auto keeps them flush; the hairlines divide them.
     gap: gap2Class,
+    // The term column width (--cs-size-list-term, 140 by default). sm 96 · md 128 · lg 160, built from the space tokens.
+    termWidth: {
+      auto: '',
+      sm: '[--cs-size-list-term:var(--cs-space-96)]',
+      md: '[--cs-size-list-term:calc(var(--cs-space-96)+var(--cs-space-32))]',
+      lg: '[--cs-size-list-term:calc(var(--cs-space-96)+var(--cs-space-64))]',
+    },
+    // flush: the rows lose their inline padding so the term lines up with the surrounding page content (settings screens).
+    flush: { true: '[&_[data-slot=list-description-row]]:px-0', false: '' },
   },
   compoundVariants: [
     // solid × tone: the surface with a tone edge
@@ -80,7 +89,7 @@ export const listDescriptionVariants = cva('m-0 grid w-full overflow-hidden font
     { variant: 'outline', tone: 'danger', className: subtleEdgeClass.danger },
     { variant: 'outline', tone: 'info', className: subtleEdgeClass.info },
   ],
-  defaultVariants: { tone: 'neutral', variant: 'outline', gap: 'auto' },
+  defaultVariants: { tone: 'neutral', variant: 'outline', gap: 'auto', termWidth: 'auto', flush: false },
 });
 
 /** Radius of the surface (BlockRadius2), applied after its classes. Unset keeps md, the List surface corner. */

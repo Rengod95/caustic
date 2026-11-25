@@ -4,7 +4,7 @@ import { cn } from '../../lib/cn.ts';
 import type { BlockRadius2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { Button, type ButtonProps } from '../button/index.ts';
 import {
-  emptyStateActions, emptyStateDescription, emptyStateIcon, emptyStateMedia, emptyStateText, emptyStateTitle, emptyStateVariants,
+  emptyStateActions, emptyStateDescription, emptyStateIcon, emptyStateLineIcon, emptyStateLineText, emptyStateMedia, emptyStateText, emptyStateTitle, emptyStateVariants,
 } from './empty-state.variants.ts';
 
 /** One structured action: a Button with a label and an optional leading icon. Unset tone / variant follow its position. */
@@ -36,6 +36,11 @@ export type LegacySurface = 'grid';
 export interface EmptyStateProps extends Omit<ComponentProps<'div'>, 'title'> {
   /** Padding, tile, gaps and title step: xs inline, sm an empty list result, md (default) an empty page or panel, lg a hero. */
   size?: EmptyStateSize | undefined;
+  /**
+   * block (default) = the centred stack. line = one dashed row (glyph, statement, description, actions) for an empty list or
+   * section that needs no page. In line the tile, media and variant do not apply: the icon is a bare glyph.
+   */
+  layout?: 'block' | 'line' | undefined;
   /** Colour family of the icon tile. neutral is ink (solid) or grey. */
   tone?: Tone2 | LegacyTone | undefined;
   /**
@@ -103,7 +108,7 @@ function toRadius2(radius: BlockRadius2 | LegacyRadius | undefined): BlockRadius
 
 /** Fills a region that has no content yet, or no results: a mark (icon tile or media), title, reason and one to three next actions. */
 export function EmptyState({
-  size, tone, variant, radius, mark, surface, icon, media, title, description, actions, className, ...props
+  layout, size, tone, variant, radius, mark, surface, icon, media, title, description, actions, className, ...props
 }: EmptyStateProps) {
   const tileTone = toTone2(tone);
   const tileVariant = toVariant2(variant);
@@ -117,10 +122,32 @@ export function EmptyState({
       : shown(m)
         ? <div data-slot="empty-state-media" className={emptyStateMedia({ size })}>{m}</div>
         : null;
+  if (layout === 'line') {
+    const bare = shown(icon) && m === 'icon' ? <span data-slot="empty-state-icon" aria-hidden="true" className={emptyStateLineIcon()}>{icon}</span> : null;
+    return (
+      <div
+        data-slot="empty-state" data-layout="line" data-size={size ?? 'md'} data-surface={s ?? 'dashed'}
+        className={cn(emptyStateVariants({ layout: 'line', size, surface: s, radius: toRadius2(radius) }), className)} {...props}
+      >
+        {bare}
+        <div data-slot="empty-state-text" className={emptyStateLineText()}>
+          <b data-slot="empty-state-title" className="font-normal">{title}</b>
+          {description != null && <p data-slot="empty-state-description" className="m-0 text-small text-text-tertiary">{description}</p>}
+        </div>
+        {actions != null && (
+          <div data-slot="empty-state-actions" data-count={list?.length} className="flex flex-none items-center gap-8">
+            {list
+              ? list.map(({ label, icon: glyph, ...a }, i) => <Button key={i} size="xs" {...LADDER[i]} {...a} iconStart={glyph}>{label}</Button>)
+              : (actions as ReactNode)}
+          </div>
+        )}
+      </div>
+    );
+  }
   return (
     <div
       data-slot="empty-state" data-size={size ?? 'md'} data-variant={tileVariant ?? 'dashed'} data-surface={s ?? 'dashed'}
-      className={cn(emptyStateVariants({ size, surface: s, radius: toRadius2(radius) }), className)} {...props}
+      className={cn(emptyStateVariants({ layout: 'block', size, surface: s, radius: toRadius2(radius) }), className)} {...props}
     >
       {markNode}
       <div data-slot="empty-state-text" className={emptyStateText({ size })}>
