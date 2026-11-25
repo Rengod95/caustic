@@ -42,5 +42,4 @@ export default defineRecipe({
     'The human selection is accent with square handles; agent work is the spectrum rim plus the agent cursor.',
     'One accent action in the titlebar (Share); the rest of the chrome stays neutral.',
   ],
-  reference: 'apps/docs/src/showcase/samples/editor.tsx',
 });

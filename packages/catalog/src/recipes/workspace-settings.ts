@@ -54,5 +54,4 @@ export default defineRecipe({
     'Keep one accent action on the page (the upgrade); other actions are secondary or ghost.',
     'Destructive actions use the danger tone and confirm in a Dialog; nothing else needs a modal.',
   ],
-  reference: 'apps/docs/src/showcase/samples/settings.tsx',
 });

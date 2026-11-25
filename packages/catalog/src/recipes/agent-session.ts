@@ -42,5 +42,4 @@ export default defineRecipe({
     'Questions the agent asks inline use ChoiceGroup appearance="answer"; approvals use AgentRequest, not a dialog.',
     'Hide the side panels at narrow widths before shrinking the transcript.',
   ],
-  reference: 'apps/docs/src/showcase/samples/agent.tsx',
 });

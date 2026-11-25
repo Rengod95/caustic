@@ -54,5 +54,4 @@ export default defineRecipe({
     'Filters reset the table to page one and offer a way to clear them all.',
     'Show loading with Skeleton in the final layout, not a spinner over the page.',
   ],
-  reference: 'apps/docs/src/showcase/samples/dashboard.tsx',
 });
