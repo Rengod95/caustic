@@ -30,7 +30,7 @@ const Toolbar = (props: Partial<FoundationToolbarProps>) => (
     actions={<IconButton size="xs" label="Foundation administration"><Settings /></IconButton>}
     {...props}
   >
-    <Button tone="ghost" size="sm">Themes</Button>
+    <Button variant="ghost" size="sm">Themes</Button>
   </FoundationToolbar>
 );
 

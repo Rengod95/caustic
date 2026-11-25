@@ -229,7 +229,7 @@ export function EasingCurve({
         <div data-slot="easing-curve-presets" role="group" aria-label={labels.presetsGroup} className={easingCurvePresetsVariants()}>
           {presets.map(pr => (
             <Chip
-              key={pr.id} data-slot="easing-curve-preset" appearance="outline" size="md" disabled={flagged(disabled, 'preset')}
+              key={pr.id} data-slot="easing-curve-preset" variant="outline" size="md" disabled={flagged(disabled, 'preset')}
               pressed={active?.id === pr.id}
               onClick={() => { if (presetReserved) return; contract.commit('preset', { field: 'preset', value: pr.id }, () => { setCurrent({ ...current, bezier: [...pr.bezier] as Bezier }); onPresetChange?.(pr.id); }); }}
               data-field="preset"

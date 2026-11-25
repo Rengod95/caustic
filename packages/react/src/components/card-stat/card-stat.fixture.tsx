@@ -31,7 +31,7 @@ export default defineFixture({
           <CardFooter footer="divided">
             <CardMeta>Limit 5,000</CardMeta>
             <CardSpacer />
-            <Button tone="ghost" size="xs">Set limit</Button>
+            <Button variant="ghost" size="xs">Set limit</Button>
           </CardFooter>
         </CardStat>
       </div>

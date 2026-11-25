@@ -130,7 +130,7 @@ export function FileUpload({
               ) : f.status === 'done' || f.status === 'warning' ? (
                 <IconButton data-slot="file-upload-item-action" label="Remove" size="xs" onClick={() => onRemove?.(f.id)}><Trash2 /></IconButton>
               ) : (
-                <Button data-slot="file-upload-item-action" tone="ghost" size="xs" onClick={() => onRemove?.(f.id)}>Remove</Button>
+                <Button data-slot="file-upload-item-action" variant="ghost" size="xs" onClick={() => onRemove?.(f.id)}>Remove</Button>
               )}
             </li>
           ))}

@@ -199,7 +199,7 @@ export function AutoLayout({
     <div data-slot="auto-layout" aria-disabled={disabled === true || undefined} className={cn(autoLayoutVariants({ tone, variant, radius, shadow, size }), className)} {...props}>
       <div data-slot="auto-layout-controls" className={autoLayoutColumn({ size })}>
         <SegmentedControl
-          data-slot="auto-layout-flow" aria-label={labels.flowGroup} content="icon" className="w-full" value={isMixed('flow') ? '' : v.flow} disabled={isDisabled('flow')}
+          data-slot="auto-layout-flow" aria-label={labels.flowGroup} className="w-full" value={isMixed('flow') ? '' : v.flow} disabled={isDisabled('flow')}
           onValueChange={guard('flow', (flow: string) => patch({ flow: flow as LayoutFlow }))}
           {...disc('flow')}
           {...(isReserved('flow') ? busy : {})}

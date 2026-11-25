@@ -163,7 +163,7 @@ export function ImageFill({
         >
           {MODES.map(m => <SegmentedControlItem key={m} value={m}>{labels[m]}</SegmentedControlItem>)}
         </SegmentedControl>
-        <Button data-slot="image-fill-replace" tone="secondary" size={size === 'lg' ? 'sm' : 'xs'} disabled={disabled} iconStart={<Upload aria-hidden />} onClick={() => onReplace?.()}>{labels.replace}</Button>
+        <Button data-slot="image-fill-replace" variant="outline" size={size === 'lg' ? 'sm' : 'xs'} disabled={disabled} iconStart={<Upload aria-hidden />} onClick={() => onReplace?.()}>{labels.replace}</Button>
       </div>
       <div data-slot="image-fill-file" className={imageFillFileVariants()}>
         <span data-slot="image-fill-file-name" className="min-w-0 truncate font-mono text-code text-text-tertiary">{fileName}</span>

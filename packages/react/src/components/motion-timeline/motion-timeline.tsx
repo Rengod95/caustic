@@ -283,25 +283,25 @@ export function MotionTimeline({
         {buttons ? (
           <>
             <Button
-              data-slot="motion-timeline-play" tone="secondary" size="sm" disabled={flagged(disabled, 'play')}
+              data-slot="motion-timeline-play" variant="outline" size="sm" disabled={flagged(disabled, 'play')}
               onClick={() => { if (!playReserved) { onPlay?.(); setT(0); setPlaying(true); } }} {...(playReserved ? busy : {})}
             >
               {labels.play}
             </Button>
             <Button
-              data-slot="motion-timeline-pause" tone="secondary" size="sm" disabled={flagged(disabled, 'pause') || !isPlaying}
+              data-slot="motion-timeline-pause" variant="outline" size="sm" disabled={flagged(disabled, 'pause') || !isPlaying}
               onClick={() => { if (!pauseReserved) { onPause?.(); setPlaying(false); } }} {...(pauseReserved ? busy : {})}
             >
               {labels.pause}
             </Button>
             <Button
-              data-slot="motion-timeline-resume" tone="secondary" size="sm" disabled={flagged(disabled, 'resume') || isPlaying || t <= 0}
+              data-slot="motion-timeline-resume" variant="outline" size="sm" disabled={flagged(disabled, 'resume') || isPlaying || t <= 0}
               onClick={() => { if (!resumeReserved) { onResume?.(); setPlaying(true); } }} {...(resumeReserved ? busy : {})}
             >
               {labels.resume}
             </Button>
             <Button
-              data-slot="motion-timeline-reset" tone="secondary" size="sm" disabled={flagged(disabled, 'reset') || (!isPlaying && t <= 0)}
+              data-slot="motion-timeline-reset" variant="outline" size="sm" disabled={flagged(disabled, 'reset') || (!isPlaying && t <= 0)}
               onClick={() => { if (!resetReserved) { onReset?.(); setPlaying(false); setT(0); } }} {...(resetReserved ? busy : {})}
             >
               {labels.reset}
@@ -333,7 +333,7 @@ export function MotionTimeline({
         )}
         {showApply && (
           <Button
-            data-slot="motion-timeline-apply" tone="ink" size="xs" disabled={flagged(disabled, 'apply')}
+            data-slot="motion-timeline-apply" size="xs" disabled={flagged(disabled, 'apply')}
             onClick={() => { if (!applyReserved) onApply?.(); }} {...(applyReserved ? busy : {})}
           >
             {labels.apply}

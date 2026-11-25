@@ -42,9 +42,9 @@ export default defineFixture({
           <Badge>3 frames</Badge>
         </div>
         <div className="flex flex-wrap items-center gap-8">
-          <Button tone="secondary" size="xs" iconStart={<AlignHorizontalDistributeCenter />}>Distribute H</Button>
-          <Button tone="secondary" size="xs" iconStart={<AlignVerticalDistributeCenter />}>Distribute V</Button>
-          <Button tone="ghost" size="xs" iconStart={<Scan />}>Fit to selection</Button>
+          <Button variant="outline" size="xs" iconStart={<AlignHorizontalDistributeCenter />}>Distribute H</Button>
+          <Button variant="outline" size="xs" iconStart={<AlignVerticalDistributeCenter />}>Distribute V</Button>
+          <Button variant="ghost" size="xs" iconStart={<Scan />}>Fit to selection</Button>
         </div>
         {/* The constraints are their own section: a divider and room above it (owner 2026-10-27). */}
         <div className="mt-6 border-t border-divider-line pt-20">

@@ -26,7 +26,7 @@ function ColorPage() {
   const steps = T.hueSteps;
   const ramp = (key: string, name: string, role: string, live: boolean, stepList: (string | number)[]) => (
     <div key={key} className="grid gap-8">
-      <div className="flex flex-wrap items-baseline gap-8"><h3 className="m-0 font-ui text-title-sm">{name}</h3><span className="font-ui text-body text-text-tertiary">{role}</span>{live ? <Badge tone="accent">follows the hue slider</Badge> : null}</div>
+      <div className="flex flex-wrap items-baseline gap-8"><h3 className="m-0 font-ui text-title-sm">{name}</h3><span className="font-ui text-body text-text-tertiary">{role}</span>{live ? <Badge variant="solid">follows the hue slider</Badge> : null}</div>
       <div className="grid grid-cols-6 gap-6 min-[900px]:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
         {stepList.map(s => (
           <div key={s} className="grid min-w-0 gap-4">
@@ -373,7 +373,7 @@ function MotionPage() {
             <SegmentedControl aria-label="Easing" size="xs" value={ease} onValueChange={v => setEase(v as typeof ease)}>
               {demoEasings.map(d => <SegmentedControlItem key={d} value={d}>{d}</SegmentedControlItem>)}
             </SegmentedControl>
-            <Button tone="secondary" size="sm" onClick={() => setOn(o => !o)}>Play</Button>
+            <Button variant="outline" size="sm" onClick={() => setOn(o => !o)}>Play</Button>
           </div>
           <div className="relative h-40 rounded-md bg-bg-inset">
             <span aria-hidden data-testid="motion-dot" className="absolute top-4 size-32 rounded-full bg-accent-solid shadow-1" style={dotStyle} />

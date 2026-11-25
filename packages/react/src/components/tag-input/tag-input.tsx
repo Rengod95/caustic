@@ -86,7 +86,7 @@ export function TagInput({ value, defaultValue, delimiters = DEFAULT_DELIMITERS,
       {/* Tags take radius sm, one step under the token chip, so they sit concentric in the radius xl field (P5). */}
       {entries.map(({ key, item, present }) => (
         <Chip
-          key={key} data-flip-id={key} data-state={present ? undefined : 'closed'} shape="rounded" appearance="surface"
+          key={key} data-flip-id={key} data-state={present ? undefined : 'closed'} variant="surface" radius="sm"
           className={cn('rounded-sm', present ? (!mounted.has(key) && 'animate-rise') : 'pointer-events-none animate-exit')}
           inert={!present || isDisabled || undefined} aria-hidden={!present || undefined}
           onAnimationEnd={e => { if (e.target === e.currentTarget) exited(key); }}

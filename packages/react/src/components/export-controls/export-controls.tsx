@@ -74,7 +74,7 @@ export function ExportControls({
         </div>
       )}
       <div data-slot="export-controls-actions" className={exportControlsActionsVariants()}>
-        <Button data-slot="export-controls-copy" tone="ghost" size="xs" disabled={disabled} onClick={onCopy} iconStart={<Clipboard />}>{copyLabel}</Button>
+        <Button data-slot="export-controls-copy" variant="ghost" size="xs" disabled={disabled} onClick={onCopy} iconStart={<Clipboard />}>{copyLabel}</Button>
         <Button data-slot="export-controls-export" size="sm" disabled={disabled} onClick={onExport} iconStart={<Download />}>{exportLabel}</Button>
       </div>
       {status != null && (

@@ -273,7 +273,7 @@ export function PropertyStack({
           <ColorWell size="sm" mixed />
           {labels.mixedPaints}
         </span>
-        <Button data-slot="property-stack-replace" tone="ghost" size="xs" disabled={disabled === true} {...busy} onClick={() => { if (!all) onReplaceAll?.(); }}>{labels.replaceAll}</Button>
+        <Button data-slot="property-stack-replace" variant="ghost" size="xs" disabled={disabled === true} {...busy} onClick={() => { if (!all) onReplaceAll?.(); }}>{labels.replaceAll}</Button>
       </div>
       {summaryNote != null && <p data-slot="property-stack-note" className="m-0 text-caption text-text-tertiary">{summaryNote}</p>}
     </>

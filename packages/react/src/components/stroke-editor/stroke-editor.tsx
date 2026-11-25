@@ -301,27 +301,27 @@ export function StrokeEditor({
           </div>
           <div data-slot="stroke-editor-ends-row" className={strokeEditorEndsRowVariants()}>
             <SegmentedControl
-              data-slot="stroke-editor-caps" size="xs" content="icon" aria-label={labels.capsGroup} disabled={isOff('cap')}
+              data-slot="stroke-editor-caps" size="xs" aria-label={labels.capsGroup} disabled={isOff('cap')}
               data-mixed={isMixed('cap') || undefined} {...busy(isHeld('cap'))} aria-readonly={isHeld('cap') || undefined}
               value={isMixed('cap') ? '' : stroke.cap} onValueChange={choose<string>('cap', v => patch({ cap: v as StrokeCap }))}
               {...disc('cap')}
             >
-              <SegmentedControlItem value="butt" aria-label={labels.caps.butt}><Minus /></SegmentedControlItem>
-              <SegmentedControlItem value="round" aria-label={labels.caps.round}><CircleDot /></SegmentedControlItem>
-              {labels.capExtra?.square !== undefined && <SegmentedControlItem value="square" aria-label={labels.capExtra.square}><Square /></SegmentedControlItem>}
-              <SegmentedControlItem value="arrow" aria-label={labels.caps.arrow}><ArrowRight /></SegmentedControlItem>
-              {labels.capExtra?.['arrow-filled'] !== undefined && <SegmentedControlItem value="arrow-filled" aria-label={labels.capExtra['arrow-filled']}><ArrowRightToLine /></SegmentedControlItem>}
+              <SegmentedControlItem value="butt" aria-label={labels.caps.butt} icon={<Minus />} />
+              <SegmentedControlItem value="round" aria-label={labels.caps.round} icon={<CircleDot />} />
+              {labels.capExtra?.square !== undefined && <SegmentedControlItem value="square" aria-label={labels.capExtra.square} icon={<Square />} />}
+              <SegmentedControlItem value="arrow" aria-label={labels.caps.arrow} icon={<ArrowRight />} />
+              {labels.capExtra?.['arrow-filled'] !== undefined && <SegmentedControlItem value="arrow-filled" aria-label={labels.capExtra['arrow-filled']} icon={<ArrowRightToLine />} />}
             </SegmentedControl>
             {stroke.join !== undefined && labels.join !== undefined && (
               <SegmentedControl
-                data-slot="stroke-editor-join" size="xs" content="icon" aria-label={labels.joinGroup} disabled={isOff('join')}
+                data-slot="stroke-editor-join" size="xs" aria-label={labels.joinGroup} disabled={isOff('join')}
                 data-mixed={isMixed('join') || undefined} {...busy(isHeld('join'))} aria-readonly={isHeld('join') || undefined}
                 value={isMixed('join') ? '' : stroke.join} onValueChange={choose<string>('join', v => patch({ join: v as StrokeJoin }))}
                 {...disc('join')}
               >
-                <SegmentedControlItem value="miter" aria-label={labels.join.miter}><CornerUpRight /></SegmentedControlItem>
-                <SegmentedControlItem value="round" aria-label={labels.join.round}><Circle /></SegmentedControlItem>
-                <SegmentedControlItem value="bevel" aria-label={labels.join.bevel}><Octagon /></SegmentedControlItem>
+                <SegmentedControlItem value="miter" aria-label={labels.join.miter} icon={<CornerUpRight />} />
+                <SegmentedControlItem value="round" aria-label={labels.join.round} icon={<Circle />} />
+                <SegmentedControlItem value="bevel" aria-label={labels.join.bevel} icon={<Octagon />} />
               </SegmentedControl>
             )}
           </div>

@@ -161,7 +161,7 @@ export function Composer({
         )}
         {/* One button for send and stop: the arrow and the stop square cross-fade in place (no layout shift, focus stays). */}
         <IconButton
-          data-slot="composer-send" type={running ? 'button' : 'submit'} tone="ink" shape="circle" size="sm"
+          data-slot="composer-send" type={running ? 'button' : 'submit'} radius="full" size="sm"
           label={running ? (stopLabel ?? '') : sendLabel} disabled={disabled || locked || (!running && sendDisabled)}
           className={running ? composerStopVariants() : undefined} onClick={running ? () => onStop?.() : undefined}
         >

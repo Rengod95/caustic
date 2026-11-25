@@ -112,8 +112,8 @@ export function CodeDiff({
         {del > 0 && <span data-slot="code-diff-stat-del" className={codeDiffStatDel()}>−{del}</span>}
         {actions && (
           <span data-slot="code-diff-actions" className={codeDiffActions()}>
-            <Button tone="ghost" size="xs" onClick={onReject}>Reject</Button>
-            <Button tone="ink" size="xs" onClick={onAccept}>Accept</Button>
+            <Button variant="ghost" size="xs" onClick={onReject}>Reject</Button>
+            <Button size="xs" onClick={onAccept}>Accept</Button>
           </span>
         )}
       </div>

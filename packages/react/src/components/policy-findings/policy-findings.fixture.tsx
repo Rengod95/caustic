@@ -8,7 +8,7 @@ const findings = (severity?: PolicyFindingsItemProps['severity']) => (
   <>
     <PolicyFindingsItem
       severity={severity} title="Literal color in a component" location="Button / Ghost › hover › fill"
-      action={<Button tone="agent" variant="soft" size="xs" aria-label="Fix: Literal color in a component">Fix</Button>}
+      action={<Button variant="soft" size="xs" aria-label="Fix: Literal color in a component">Fix</Button>}
     />
     <PolicyFindingsItem
       severity="warning" title="Radius not concentric" location="Card › Media · 16 inside 12"

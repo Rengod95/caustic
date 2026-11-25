@@ -87,7 +87,7 @@ export function ImportPanel({
             <SegmentedControlItem value="selector">Selector</SegmentedControlItem>
           </SegmentedControl>
           <SegmentedControl
-            data-slot="import-panel-device" aria-label="Device size" size={sizes.option} content="icon" className={importPanelDeviceVariants()}
+            data-slot="import-panel-device" aria-label="Device size" size={sizes.option} className={importPanelDeviceVariants()}
             value={currentDevice} onValueChange={v => setDevice(v as Device)}
           >
             <SegmentedControlItem value="desktop" aria-label="Desktop" icon={<Monitor />} />

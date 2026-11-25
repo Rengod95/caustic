@@ -46,9 +46,9 @@ const tools: ListRowAction[] = [
 // Opaque collection rows (the former AppendList fixture).
 const axes = (
   <>
-    <ListRow icon={<Diamond />} title="Size" description="· sm, md, lg" end={<Badge shape="square">3</Badge>} />
-    <ListRow icon={<Diamond />} title="Tone" description="· neutral, success, danger" end={<Badge shape="square">3</Badge>} />
-    <ListRow icon={<Diamond />} title="State" description="· rest, hover, press, off" end={<Badge tone="warning" shape="square">1 missing</Badge>} />
+    <ListRow icon={<Diamond />} title="Size" description="· sm, md, lg" end={<Badge radius="xs">3</Badge>} />
+    <ListRow icon={<Diamond />} title="Tone" description="· neutral, success, danger" end={<Badge radius="xs">3</Badge>} />
+    <ListRow icon={<Diamond />} title="State" description="· rest, hover, press, off" end={<Badge tone="warning" radius="xs">1 missing</Badge>} />
   </>
 );
 const options = <IconButton size="xs" label="Options"><Ellipsis /></IconButton>;
@@ -161,7 +161,7 @@ export default defineFixture({
       <List heading="Members" headingEnd="4" className="mx-auto max-w-480">
         <ListRow
           leading={<Avatar name="Mina Kang" color="coral" size="lg" presence />} title="Mina Kang" description="mina@orbit.co · editing Pricing"
-          end={<Badge tone="outline" shape="square">Admin</Badge>}
+          end={<Badge variant="outline" radius="xs">Admin</Badge>}
         />
         <ListRow
           leading={<Avatar name="Jun Seo" color="iris" size="lg" />} title="Jun Seo" description="Invited 2 days ago"

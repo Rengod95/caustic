@@ -173,7 +173,7 @@ export function Calendar({
       {list.length > 0 && (
         <div data-slot="calendar-footer" className={calendarFooterVariants()}>
           {list.map(s => (
-            <Chip key={s.label} data-slot="calendar-shortcut" size="sm" appearance="soft" onClick={() => apply(s.value)}>{s.label}</Chip>
+            <Chip key={s.label} data-slot="calendar-shortcut" size="sm" onClick={() => apply(s.value)}>{s.label}</Chip>
           ))}
         </div>
       )}

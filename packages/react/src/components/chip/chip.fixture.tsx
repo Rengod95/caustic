@@ -36,11 +36,11 @@ export default defineFixture({
         </div>
         <div className="flex flex-wrap items-start gap-12">
           <div className="grid gap-8">
-            <SegmentedControl aria-label="Outline" appearance="outline" defaultValue="a">
+            <SegmentedControl aria-label="Outline" variant="outline" defaultValue="a">
               <SegmentedControlItem value="a">Outline</SegmentedControlItem>
               <SegmentedControlItem value="b">B</SegmentedControlItem>
             </SegmentedControl>
-            <SegmentedControl aria-label="Subtle" appearance="subtle" defaultValue="a">
+            <SegmentedControl aria-label="Subtle" variant="ghost" defaultValue="a">
               <SegmentedControlItem value="a">Subtle</SegmentedControlItem>
               <SegmentedControlItem value="b">B</SegmentedControlItem>
             </SegmentedControl>

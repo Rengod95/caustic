@@ -91,7 +91,7 @@ export function FontOptions({
             <span data-slot="font-options-feature-code" className={fontOptionsFeatureCodeVariants()}>{f.tag}</span>
           </button>
         ))}
-        <Chip data-slot="font-options-add" shape="rounded" appearance="dashed" icon={<Plus />} disabled={disabled} onClick={() => onAddFeature?.()}>Tag</Chip>
+        <Chip data-slot="font-options-add" variant="dashed" radius="sm" icon={<Plus />} disabled={disabled} onClick={() => onAddFeature?.()}>Tag</Chip>
       </div>
     </div>
   );

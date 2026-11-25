@@ -13,8 +13,8 @@ const suggestion = (
 
 const actions = (
   <>
-    <Button tone="ink" size="xs">Apply</Button>
-    <Button tone="ghost" size="xs">Compare</Button>
+    <Button size="xs">Apply</Button>
+    <Button variant="ghost" size="xs">Compare</Button>
   </>
 );
 

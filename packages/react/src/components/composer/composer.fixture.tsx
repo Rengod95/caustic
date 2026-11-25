@@ -12,9 +12,9 @@ const labels = {
 const text = 'Add a saved-cards list above the form, max 3, with an "Add card" row';
 const chips = (
   <>
-    <Chip shape="rounded" appearance="surface" icon={<Frame />} onRemove={noop}>Checkout / iOS</Chip>
-    <Chip shape="rounded" appearance="surface" icon={<SwatchBook />} onRemove={noop}>Theme · Lagoon</Chip>
-    <Chip shape="rounded" appearance="surface" icon={<Image />} onRemove={noop}>ref-stripe.png</Chip>
+    <Chip variant="surface" radius="sm" icon={<Frame />} onRemove={noop}>Checkout / iOS</Chip>
+    <Chip variant="surface" radius="sm" icon={<SwatchBook />} onRemove={noop}>Theme · Lagoon</Chip>
+    <Chip variant="surface" radius="sm" icon={<Image />} onRemove={noop}>ref-stripe.png</Chip>
   </>
 );
 

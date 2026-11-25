@@ -60,7 +60,7 @@ export function Mono({ children }: { children: ReactNode }) {
 }
 
 export function Chip({ children }: { children: ReactNode }) {
-  return <Badge shape="square" className="font-mono">{children}</Badge>;
+  return <Badge radius="xs" className="font-mono">{children}</Badge>;
 }
 
 export function Bullets({ items }: { items: ReactNode[] }) {

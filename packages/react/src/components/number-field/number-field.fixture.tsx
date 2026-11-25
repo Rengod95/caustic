@@ -28,7 +28,7 @@ export default defineFixture({
         </div>
         <div className="flex items-center gap-6 text-caption text-text-secondary">
           <Avatar name="Mina Kang" size="xs" />Radius is being edited by Mina in another window.
-          <Button tone="ghost" size="xs" className="ml-auto">Retry</Button>
+          <Button variant="ghost" size="xs" className="ml-auto">Retry</Button>
         </div>
         <span className="text-caption text-danger-text">Height can’t be negative.</span>
       </>

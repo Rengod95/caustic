@@ -206,20 +206,20 @@ export function TextProperties({
       </div>
       <div data-slot="text-properties-align-row" className={textPropertiesRowVariants()}>
         <SegmentedControl
-          data-slot="text-properties-align" size="xs" content="icon" aria-label={labels.alignGroup} disabled={isDisabled('align')}
+          data-slot="text-properties-align" size="xs" aria-label={labels.alignGroup} disabled={isDisabled('align')}
           value={isMixed('align') ? '' : v.align} onValueChange={guard('align', align => patch({ align: align as TextAlign }))}
           {...disc('align')}
           {...(isReserved('align') ? busy : {})}
         >
-          {ALIGNS.map(a => <SegmentedControlItem key={a} value={a} aria-label={labels.align[a]}>{alignIcons[a]}</SegmentedControlItem>)}
+          {ALIGNS.map(a => <SegmentedControlItem key={a} value={a} aria-label={labels.align[a]} icon={alignIcons[a]} />)}
         </SegmentedControl>
         <SegmentedControl
-          data-slot="text-properties-valign" size="xs" content="icon" aria-label={labels.valignGroup} disabled={isDisabled('valign')}
+          data-slot="text-properties-valign" size="xs" aria-label={labels.valignGroup} disabled={isDisabled('valign')}
           value={isMixed('valign') ? '' : v.valign} onValueChange={guard('valign', valign => patch({ valign: valign as TextVAlign }))}
           {...disc('valign')}
           {...(isReserved('valign') ? busy : {})}
         >
-          {VALIGNS.map(a => <SegmentedControlItem key={a} value={a} aria-label={labels.valign[a]}>{valignIcons[a]}</SegmentedControlItem>)}
+          {VALIGNS.map(a => <SegmentedControlItem key={a} value={a} aria-label={labels.valign[a]} icon={valignIcons[a]} />)}
         </SegmentedControl>
       </div>
       <div data-slot="text-properties-resize-row" className={textPropertiesRowVariants()}>
@@ -241,12 +241,12 @@ export function TextProperties({
         >
           {CASES.map(c => <SegmentedControlItem key={c} value={c} aria-label={labels.case[c]}>{labels.caseSamples[c]}</SegmentedControlItem>)}
         </SegmentedControl>
-        {showDetails && <Button data-slot="text-properties-details" tone="ghost" size="xs" aria-haspopup="dialog" disabled={disabled === true} iconStart={<SlidersHorizontal aria-hidden />} onClick={() => onDetailsClick?.()}>{labels.details}</Button>}
+        {showDetails && <Button data-slot="text-properties-details" variant="ghost" size="xs" aria-haspopup="dialog" disabled={disabled === true} iconStart={<SlidersHorizontal aria-hidden />} onClick={() => onDetailsClick?.()}>{labels.details}</Button>}
       </div>
       {v.italic !== undefined && labels.italic !== undefined && (
         <div data-slot="text-properties-italic-row" className={textPropertiesRowVariants()}>
           <Button
-            data-slot="text-properties-italic" tone="secondary" size="xs" aria-pressed={isMixed('italic') ? 'mixed' : v.italic} disabled={isDisabled('italic')}
+            data-slot="text-properties-italic" variant="outline" size="xs" aria-pressed={isMixed('italic') ? 'mixed' : v.italic} disabled={isDisabled('italic')}
             onClick={() => { if (!isReserved('italic')) contract.commit('italic', { field: 'italic', value: !v.italic }, () => patch({ italic: !v.italic })); }}
             {...disc('italic')} {...(isReserved('italic') ? busy : {})}
           >

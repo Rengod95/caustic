@@ -61,7 +61,7 @@ const toolbar = (
   <>
     <div className="w-[var(--cs-size-menu-min)]"><Input size="sm" aria-label="Search members" prefix={<Search />} placeholder="Search members" /></div>
     <span className="flex-1" />
-    <Button tone="secondary" size="sm" iconStart={<Filter />}>Role</Button>
+    <Button variant="outline" size="sm" iconStart={<Filter />}>Role</Button>
     <Button size="sm" iconStart={<UserPlus />}>Invite</Button>
   </>
 );

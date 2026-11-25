@@ -41,9 +41,9 @@ export function PolicyFindings({ summary, 'aria-label': ariaLabel, tone, variant
   return (
     <div data-slot="policy-findings" className={cn(policyFindingsVariants({ tone, variant, radius, shadow }), className)} {...props}>
       <div data-slot="policy-findings-summary" role="group" aria-label="Summary" className={policyFindingsSummaryVariants()}>
-        <Chip appearance="soft" tone="danger" size="sm">{errors} {errors === 1 ? 'error' : 'errors'}</Chip>
-        <Chip appearance="soft" tone="warning" size="sm">{warnings} {warnings === 1 ? 'warning' : 'warnings'}</Chip>
-        <Chip appearance="soft" tone="success" size="sm">{passes} pass</Chip>
+        <Chip tone="danger" size="sm">{errors} {errors === 1 ? 'error' : 'errors'}</Chip>
+        <Chip tone="warning" size="sm">{warnings} {warnings === 1 ? 'warning' : 'warnings'}</Chip>
+        <Chip tone="success" size="sm">{passes} pass</Chip>
       </div>
       <SizeContext.Provider value={size}>
         <ul data-slot="policy-findings-list" role="list" aria-label={ariaLabel} className={policyFindingsListVariants()}>

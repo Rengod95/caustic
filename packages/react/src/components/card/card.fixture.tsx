@@ -118,8 +118,8 @@ const AgentResult = (props: Partial<CardProps>) => (
     <CardFooter footer="divided">
       <CardMeta>Not applied yet</CardMeta>
       <CardSpacer />
-      <Button tone="ghost" size="sm">Discard</Button>
-      <Button tone="ink" size="sm">Review</Button>
+      <Button variant="ghost" size="sm">Discard</Button>
+      <Button size="sm">Review</Button>
     </CardFooter>
   </Card>
 );
@@ -156,7 +156,7 @@ function MediaOverlay() {
           <CardOverlayTitle>Checkout flow for subscription apps</CardOverlayTitle>
           <CardOverlayDescription>6 screens · light and dark</CardOverlayDescription>
           <div className="mt-8 flex">
-            <Button asChild tone="secondary" size="xs"><a href="#template">Use template</a></Button>
+            <Button asChild variant="outline" size="xs"><a href="#template">Use template</a></Button>
           </div>
         </CardOverlay>
       </CardCover>
@@ -238,7 +238,7 @@ function CaseCard(props: CaseProps) {
       <CardFooter footer={footer}>
         <CardMeta><Clock />Saved 2m ago</CardMeta>
         <CardSpacer />
-        <Button tone="secondary" size="sm">Open</Button>
+        <Button variant="outline" size="sm">Open</Button>
       </CardFooter>
     </Card>
   );
@@ -350,12 +350,12 @@ export default defineFixture({
       <div className={grid}>
         <Card>
           <CardHeader><CardHeading><CardTitle>Actions, right</CardTitle><CardDescription>Plain footer, one gap above.</CardDescription></CardHeading></CardHeader>
-          <CardFooter footer="end"><Button tone="ghost" size="sm">Dismiss</Button><Button size="sm">Apply</Button></CardFooter>
+          <CardFooter footer="end"><Button variant="ghost" size="sm">Dismiss</Button><Button size="sm">Apply</Button></CardFooter>
         </Card>
         <Card>
           <CardHeader><CardHeading><CardTitle>Divided footer</CardTitle><CardDescription>Body keeps its own bottom inset.</CardDescription></CardHeading></CardHeader>
           <CardBody><p>Use a divider when the footer holds controls that act on the whole card.</p></CardBody>
-          <CardFooter footer="divided"><CardMeta><Clock />Saved 2m ago</CardMeta><CardSpacer /><Button tone="secondary" size="sm">Open</Button></CardFooter>
+          <CardFooter footer="divided"><CardMeta><Clock />Saved 2m ago</CardMeta><CardSpacer /><Button variant="outline" size="sm">Open</Button></CardFooter>
         </Card>
         <Card>
           <CardHeader><CardHeading><CardTitle>People + link</CardTitle><CardDescription>Pricing refresh</CardDescription></CardHeading></CardHeader>
@@ -376,7 +376,7 @@ export default defineFixture({
           <CardFooter footer="divided">
             <span className="inline-flex items-center gap-8"><Checkbox aria-label="Don't ask again" /><span className="text-small text-text-secondary">Don’t ask again</span></span>
             <CardSpacer />
-            <Button tone="ghost" size="sm">Cancel</Button>
+            <Button variant="ghost" size="sm">Cancel</Button>
             <Button size="sm">Publish</Button>
           </CardFooter>
         </Card>
@@ -406,7 +406,7 @@ export default defineFixture({
           <CardFooter footer="divided">
             <CardMeta>Resets Nov 1</CardMeta>
             <CardSpacer />
-            <Button tone="ghost" size="sm">Manage</Button>
+            <Button variant="ghost" size="sm">Manage</Button>
             <Button size="sm">Upgrade</Button>
           </CardFooter>
         </Card>
@@ -434,10 +434,10 @@ export default defineFixture({
             <span aria-hidden className="orb" />
           </CardHeader>
           <CardBody>
-            <Progress tone="agent" value={62} aria-label="Step 3 of 4" />
+            <Progress value={62} aria-label="Step 3 of 4" />
             <CardMeta className="leading-4.75">Step 3 of 4 · Apply spacing and radius</CardMeta>
           </CardBody>
-          <CardFooter footer="end"><Button tone="secondary" size="sm">Pause</Button><Button size="sm">Open</Button></CardFooter>
+          <CardFooter footer="end"><Button variant="outline" size="sm">Pause</Button><Button size="sm">Open</Button></CardFooter>
         </Card>
         <Card variant="glass">
           <CardHeader headerAlign="center">
@@ -472,7 +472,7 @@ export default defineFixture({
                 <div key={p.id} className="relative flex min-h-52 items-center gap-12 px-14 py-8 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-58 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle">
                   <span aria-hidden className="grid size-32 flex-none place-items-center rounded-md bg-neutral-well font-ui text-body font-medium text-text-primary">{p.initial}</span>
                   <span className="grid min-w-0 flex-1 gap-px"><b className="truncate font-ui text-body font-medium leading-4.75 text-text-primary">{p.name}</b><span className="truncate text-small font-normal leading-4.75 text-text-tertiary">{p.meta}</span></span>
-                  {p.live ? <Badge tone="success" dot>Live</Badge> : <Button tone="secondary" size="xs">Connect</Button>}
+                  {p.live ? <Badge tone="success" dot>Live</Badge> : <Button variant="outline" size="xs">Connect</Button>}
                 </div>
               ))}
             </div>

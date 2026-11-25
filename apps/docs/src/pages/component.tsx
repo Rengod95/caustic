@@ -97,7 +97,7 @@ function Playground({ spec, fx }: { spec: Spec; fx: Fixture }) {
         ) : null}
         {Object.keys(spec.events).length > 0 ? (
           <div className="grid gap-6">
-            <div className="flex items-center justify-between"><span className="font-ui text-caption font-medium uppercase text-text-tertiary">Events</span><Button size="xs" tone="ghost" onClick={() => setLog([])}>Clear</Button></div>
+            <div className="flex items-center justify-between"><span className="font-ui text-caption font-medium uppercase text-text-tertiary">Events</span><Button size="xs" variant="ghost" onClick={() => setLog([])}>Clear</Button></div>
             <ol aria-live="polite" className="m-0 grid min-h-56 list-none gap-2 rounded-md bg-bg-inset p-8 font-mono text-code-sm text-text-secondary">
               {log.length === 0 ? <li className="text-text-tertiary">Interact with the component.</li> : log.map((l, i) => <li key={i} className="break-all">{l}</li>)}
             </ol>
@@ -121,7 +121,7 @@ function SlotTree({ spec, parent }: { spec: Spec; parent?: string }) {
             <Mono>data-slot="{slotAttr(spec, s.name)}"</Mono>
             <Chip>{`<${s.el}>`}</Chip>
             {s.role ? <Badge tone="info">role={s.role}</Badge> : null}
-            {s.required === false ? <Badge tone="outline">optional</Badge> : null}
+            {s.required === false ? <Badge variant="outline">optional</Badge> : null}
           </div>
           <SlotTree spec={spec} parent={s.name} />
         </li>
@@ -192,7 +192,7 @@ export function ComponentPage({ id }: { id: string }) {
       />
 
       <nav aria-label="On this page" className="-mt-16 flex gap-4 overflow-x-auto">
-        {sections.map(s => <Button key={s.id} tone="ghost" size="sm" onClick={() => document.querySelector(`[data-section="${s.id}"]`)?.scrollIntoView()}>{s.title}</Button>)}
+        {sections.map(s => <Button key={s.id} variant="ghost" size="sm" onClick={() => document.querySelector(`[data-section="${s.id}"]`)?.scrollIntoView()}>{s.title}</Button>)}
       </nav>
 
       <Section id="playground" title="Playground">

@@ -37,9 +37,9 @@ export default defineFixture({
         <Field label="Medium · 40 (default)"><Input prefix={<Search className="size-icon-sm" />} placeholder="Search" aria-label="Medium field" /></Field>
         <Field label="Large · 44"><Input size="lg" prefix={<Search />} placeholder="Search" aria-label="Large field" /></Field>
         <div className="flex flex-wrap items-center gap-8">
-          <Button tone="secondary" size="sm" className="h-field-sm">36</Button>
-          <Button tone="secondary" className="h-field-md px-14">40</Button>
-          <Button tone="ink" className="h-field-lg rounded-md px-16">44</Button>
+          <Button variant="outline" size="sm" className="h-field-sm">36</Button>
+          <Button variant="outline" className="h-field-md px-14">40</Button>
+          <Button className="h-field-lg rounded-md px-16">44</Button>
         </div>
       </div>
     ),

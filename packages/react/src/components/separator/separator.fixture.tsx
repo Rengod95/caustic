@@ -17,8 +17,8 @@ export default defineFixture({
           <span className="text-small">Edited 2m ago</span>
         </div>
         <div className="flex flex-wrap items-center gap-16">
-          <Progress shape="ring" size="sm" /><Progress shape="ring" /><Progress shape="ring" size="lg" /><Progress shape="ring" tone="accent" />
-          <Button tone="secondary" size="sm" loading>Saving</Button>
+          <Progress layout="ring" size="sm" /><Progress layout="ring" /><Progress layout="ring" size="lg" /><Progress layout="ring" />
+          <Button variant="outline" size="sm" loading>Saving</Button>
         </div>
       </div>
     ),

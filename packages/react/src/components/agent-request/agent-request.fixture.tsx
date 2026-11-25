@@ -9,8 +9,8 @@ const proposalBody = (
   <>
     <AgentRequestProse>I’ll add a list of up to three saved cards above the form, with an “Add card” row.</AgentRequestProse>
     <AgentRequestSummary>
-      <Chip size="sm" appearance="soft">+ 1 component</Chip>
-      <Chip size="sm" appearance="soft">4 layers</Chip>
+      <Chip size="sm">+ 1 component</Chip>
+      <Chip size="sm">4 layers</Chip>
     </AgentRequestSummary>
   </>
 );
@@ -26,7 +26,7 @@ const reviewBody = (
   <>
     <AgentRequestSummary>
       <Chip size="sm" tone="info">6 tokens</Chip>
-      <Chip size="sm" appearance="soft">3 layers</Chip>
+      <Chip size="sm">3 layers</Chip>
       <Chip size="sm" tone="success">AA kept</Chip>
     </AgentRequestSummary>
     <TokenDiff rows={changes} />

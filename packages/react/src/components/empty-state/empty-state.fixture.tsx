@@ -23,15 +23,15 @@ export default defineFixture({
           description="Projects hold your frames, themes and agent sessions. Start from a theme or describe a screen."
           actions={(
             <>
-              <Button tone="ink" size="sm" iconStart={<Plus />}>New project</Button>
-              <Button tone="agent" size="sm" iconStart={<WandSparkles />}>Describe a screen</Button>
+              <Button size="sm" iconStart={<Plus />}>New project</Button>
+              <Button variant="outline" size="sm" iconStart={<WandSparkles />}>Describe a screen</Button>
             </>
           )}
         />
         <EmptyState
           size="sm" icon={<SearchX />} title="No tokens match “brnd”"
           description="Check the spelling or clear the filter."
-          actions={<Button tone="secondary" size="xs">Clear filter</Button>}
+          actions={<Button variant="outline" size="xs">Clear filter</Button>}
         />
       </>
     ),
@@ -56,8 +56,8 @@ export default defineFixture({
         description="Describe a screen, paste a reference, or pick a theme to start from."
         actions={(
           <>
-            <Button tone="agent" size="sm" iconStart={<WandSparkles />}>Describe a screen</Button>
-            <Button tone="secondary" size="sm" iconStart={<SwatchBook />}>Browse themes</Button>
+            <Button variant="outline" size="sm" iconStart={<WandSparkles />}>Describe a screen</Button>
+            <Button variant="outline" size="sm" iconStart={<SwatchBook />}>Browse themes</Button>
           </>
         )}
       />

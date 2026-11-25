@@ -60,7 +60,7 @@ export function ToolCall({ name, detail, icon, status, tone, variant, radius, sh
     <div data-slot="tool-call" data-status={s} data-size={size ?? 'md'} className={cn(toolCallVariants({ variant, status, radius, shadow }), bare && toolCallBareClass, 'animate-rise', className)} {...props}>
       {header}
       {s === 'running' && progress !== undefined && (
-        <div data-slot="tool-call-progress" className="px-10 pb-10"><Progress tone="agent" value={progress} aria-label={progressLabel?.(name)} /></div>
+        <div data-slot="tool-call-progress" className="px-10 pb-10"><Progress value={progress} aria-label={progressLabel?.(name)} /></div>
       )}
       {children != null && !folded && <div data-slot="tool-call-body" className={toolBody({ status })}>{children}</div>}
     </div>

@@ -23,7 +23,7 @@ export default defineFixture({
       {scrim}
       <Sheet
         inline defaultOpen title="Filters"
-        footer={<><Button tone="ghost" size="sm">Reset</Button><Button size="sm">Apply</Button></>}
+        footer={<><Button variant="ghost" size="sm">Reset</Button><Button size="sm">Apply</Button></>}
         {...props}
       >
         <p className="text-body text-text-secondary">Components</p>
@@ -37,7 +37,7 @@ export default defineFixture({
           {scrim}
           <Sheet
             inline defaultOpen title="Filters"
-            footer={<><Button tone="ghost" size="sm">Reset</Button><Button size="sm">Show 51</Button></>}
+            footer={<><Button variant="ghost" size="sm">Reset</Button><Button size="sm">Show 51</Button></>}
           >
             <Row><Checkbox defaultChecked aria-label="Components" /><span className="min-w-0 flex-1">Components</span><Count>42</Count></Row>
             <Row><Checkbox aria-label="Frames" /><span className="min-w-0 flex-1">Frames</span><Count>18</Count></Row>
@@ -45,8 +45,8 @@ export default defineFixture({
           </Sheet>
         </div>
         <div className="flex flex-wrap items-center gap-8">
-          <Button tone="secondary" size="sm" iconStart={<PanelRight />}>Open side sheet</Button>
-          <Button tone="secondary" size="sm" iconStart={<PanelBottom />}>Open bottom sheet</Button>
+          <Button variant="outline" size="sm" iconStart={<PanelRight />}>Open side sheet</Button>
+          <Button variant="outline" size="sm" iconStart={<PanelBottom />}>Open bottom sheet</Button>
         </div>
       </>
     ),

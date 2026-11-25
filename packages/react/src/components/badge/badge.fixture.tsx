@@ -24,8 +24,8 @@ export default defineFixture({
           <Badge variant="ghost">Agent edit</Badge>
         </div>
         <div className="flex flex-wrap items-center gap-8">
-          <Chip shape="rounded" icon={<Frame />} onRemove={noop}>Pricing / Desktop</Chip>
-          <Chip shape="rounded" icon={<FileCode />} onRemove={noop}>Button.tsx</Chip>
+          <Chip radius="sm" variant="surface" icon={<Frame />} onRemove={noop}>Pricing / Desktop</Chip>
+          <Chip radius="sm" variant="surface" icon={<FileCode />} onRemove={noop}>Button.tsx</Chip>
         </div>
         <div className="flex flex-wrap items-center gap-8">
           <Kbd>⌘</Kbd><Kbd>⇧</Kbd><Kbd>P</Kbd>

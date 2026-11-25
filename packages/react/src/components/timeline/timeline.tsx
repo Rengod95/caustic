@@ -203,7 +203,7 @@ function NodeItem({
       </div>
       {showAction ? (
         <Button
-          ref={trigger} data-slot="timeline-action" tone="ghost" size="xs" onClick={onTrigger}
+          ref={trigger} data-slot="timeline-action" variant="ghost" size="xs" onClick={onTrigger}
           aria-label={label} aria-expanded={confirmMessage == null ? undefined : confirming} aria-controls={confirming ? confirmId : undefined}
         >{ctx.restoreLabel}</Button>
       ) : time != null && (
@@ -217,8 +217,8 @@ function NodeItem({
         >
           <p data-slot="timeline-confirm-message" className="m-0 text-small font-normal text-text-secondary">{item.message}</p>
           <div data-slot="timeline-confirm-actions" className="flex flex-wrap justify-end gap-6">
-            <Button ref={cancel} data-slot="timeline-cancel" tone="ghost" size="xs" onClick={close}>{ctx.cancelLabel}</Button>
-            <Button data-slot="timeline-confirm-action" tone="destructive" size="xs" onClick={e => { setConfirming(false); ctx.onRestore?.(e); }}>{ctx.restoreLabel}</Button>
+            <Button ref={cancel} data-slot="timeline-cancel" variant="ghost" size="xs" onClick={close}>{ctx.cancelLabel}</Button>
+            <Button data-slot="timeline-confirm-action" tone="danger" size="xs" onClick={e => { setConfirming(false); ctx.onRestore?.(e); }}>{ctx.restoreLabel}</Button>
           </div>
         </div>
       ))}

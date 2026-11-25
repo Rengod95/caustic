@@ -10,7 +10,7 @@ const toolbar = (
     <IconButton label="Mention" size="xs"><AtSign /></IconButton>
   </>
 );
-const send = <IconButton label="Send" tone="ink" shape="circle" size="sm"><ArrowUp /></IconButton>;
+const send = <IconButton label="Send" radius="full" size="sm"><ArrowUp /></IconButton>;
 
 export default defineFixture({
   id: 'textarea',

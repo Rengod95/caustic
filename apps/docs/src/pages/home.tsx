@@ -9,7 +9,7 @@ export function Home() {
   return (
     <Page>
       <PageHeader
-        eyebrow={<Badge tone="agent">Agent-first</Badge>}
+        eyebrow={<Badge>Agent-first</Badge>}
         title="Caustic"
         lead="A design system for builders where the agent works next to you. Floating layers are solid, light means agent, ink comes first and the accent appears once. Every component here is spec-first: a contract, a gate and a live specimen."
       />
@@ -42,7 +42,7 @@ export function Home() {
         <div className={grid}>
           {Object.entries(policies).map(([id, p]) => (
             <Card key={id} size="compact">
-              <CardHeader headerAlign="center"><Badge shape="square">{id}</Badge><CardTitle titleSize="sm">{p.title}</CardTitle></CardHeader>
+              <CardHeader headerAlign="center"><Badge radius="xs">{id}</Badge><CardTitle titleSize="sm">{p.title}</CardTitle></CardHeader>
               <CardBody><CardDescription>{p.rule}</CardDescription></CardBody>
             </Card>
           ))}

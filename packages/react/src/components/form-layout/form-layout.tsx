@@ -81,7 +81,7 @@ export function FormLayoutFooter({ discardLabel = 'Discard', saveLabel = 'Save c
     <div data-slot="form-layout-footer" className={cn('flex justify-end gap-8 pt-4', className)} {...props}>
       {children ?? (
         <>
-          <Button type="button" tone="secondary" onClick={onDiscard}>{discardLabel}</Button>
+          <Button type="button" variant="outline" onClick={onDiscard}>{discardLabel}</Button>
           <Button type="submit">{saveLabel}</Button>
         </>
       )}
