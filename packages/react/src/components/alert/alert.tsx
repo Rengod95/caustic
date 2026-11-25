@@ -27,10 +27,10 @@ export interface AlertProps extends ComponentProps<'div'> {
   /** Status; also selects the default icon and the live-region role (danger = alert). */
   tone?: Tone2 | LegacyTone | undefined;
   /**
-   * outline (default) = the surface with the status edge, text ink and the status icon; soft = the status wash fill with
-   * the status text, and soft buttons inside.
+   * outline (default) = the surface with the status edge, text ink and the status icon; subtle = the status wash fill with
+   * the status text and a 1px status edge; soft = the same wash without the edge. Subtle and soft put soft buttons inside.
    */
-  variant?: 'outline' | 'soft' | LegacyVariant | undefined;
+  variant?: 'outline' | 'subtle' | 'soft' | LegacyVariant | undefined;
   /** Height, padding, type and icon. inline: xs 32 · sm 40 · md 44 (default) · lg 48. page: xs 32 · sm 40 · md 48 · lg 48 with larger type. */
   size?: 'xs' | 'sm' | 'md' | 'lg' | undefined;
   /** inline (default) = the card / form notice (rounded box with the edge all round); page = a strip across the region (no radius, bottom edge only, the former Banner). */
@@ -74,7 +74,7 @@ export function Alert({
 }: AlertProps) {
   // Deprecated aliases: accent / agent → neutral; solid → soft, ghost → outline; placement page → layout page.
   const t: Tone2 = tone === undefined ? 'info' : tone === 'accent' || tone === 'agent' ? 'neutral' : tone;
-  const v = variant === 'soft' || variant === 'solid' ? 'soft' : 'outline';
+  const v = variant === 'subtle' ? 'subtle' : variant === 'soft' || variant === 'solid' ? 'soft' : 'outline';
   const l = layout ?? (placement === 'page' ? 'page' : 'inline');
   const hasActions = (actions?.length ?? 0) > 0;
   const hasAction = action != null || hasActions;

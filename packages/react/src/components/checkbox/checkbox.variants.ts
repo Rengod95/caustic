@@ -21,10 +21,15 @@ export function toShadow2(shadow: Shadow | undefined): Shadow2 | undefined {
   return shadow === undefined ? undefined : SHADOW_2[shadow];
 }
 
+// subtle's 1px tone edge (subtleEdgeClass) is drawn on the checked and mixed box only, where soft paints its face; the unchecked
+// box keeps its border-strong ring. Written out per tone so Tailwind sees each class under the state variant. Invalid keeps the
+// danger edge (drawn as the box shadow), and disabled drops the tone edge.
+const SUBTLE_EDGE_OFF = 'enabled:aria-invalid:inset-ring-0 disabled:data-[state=checked]:inset-ring-0 disabled:data-[state=indeterminate]:inset-ring-0';
+
 /**
  * The box: 20px by default (size lg; owner 2026-10-27 asked for 1–2px over the 18px md, which stays size-check): surface with a border-strong ring; checked and mixed fill it with
  * surface-inverse (ink) and the mark in text-inverse (tone neutral, variant solid). Other tones and variants change only the checked / mixed look:
- * solid = tone solid fill, soft = tone wash fill with tone text mark, outline = a 1.5px tone edge with the mark in tone text,
+ * solid = tone solid fill, subtle = soft plus a 1px tone edge (neutral: border), soft = tone wash fill with tone text mark, outline = a 1.5px tone edge with the mark in tone text,
  * ghost = the mark alone. Invalid draws the danger edge together with the focus ring in every checked state; disabled is a
  * colour (surface-muted / text-disabled / border-subtle), never opacity, and wins over both.
  */
@@ -43,7 +48,7 @@ export const checkboxVariants = cva(
   {
     variants: {
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-      variant: { solid: '', soft: '', outline: '', ghost: '' },
+      variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
       size: { xs: 'size-14', sm: 'size-16', md: '', lg: 'size-20' },
     },
     compoundVariants: [
@@ -67,6 +72,11 @@ export const checkboxVariants = cva(
       { tone: 'warning', variant: 'ghost', class: 'text-warning-text data-[state=checked]:bg-transparent data-[state=indeterminate]:bg-transparent' },
       { tone: 'danger', variant: 'ghost', class: 'text-danger-text data-[state=checked]:bg-transparent data-[state=indeterminate]:bg-transparent' },
       { tone: 'info', variant: 'ghost', class: 'text-info-text data-[state=checked]:bg-transparent data-[state=indeterminate]:bg-transparent' },
+      { tone: 'neutral', variant: 'subtle', class: `text-text data-[state=checked]:bg-surface-muted data-[state=indeterminate]:bg-surface-muted data-[state=checked]:inset-ring data-[state=checked]:inset-ring-border data-[state=indeterminate]:inset-ring data-[state=indeterminate]:inset-ring-border ${SUBTLE_EDGE_OFF}` },
+      { tone: 'success', variant: 'subtle', class: `text-success-text data-[state=checked]:bg-success-wash data-[state=indeterminate]:bg-success-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-success-edge data-[state=indeterminate]:inset-ring data-[state=indeterminate]:inset-ring-success-edge ${SUBTLE_EDGE_OFF}` },
+      { tone: 'warning', variant: 'subtle', class: `text-warning-text data-[state=checked]:bg-warning-wash data-[state=indeterminate]:bg-warning-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-warning-edge data-[state=indeterminate]:inset-ring data-[state=indeterminate]:inset-ring-warning-edge ${SUBTLE_EDGE_OFF}` },
+      { tone: 'danger', variant: 'subtle', class: `text-danger-text data-[state=checked]:bg-danger-wash data-[state=indeterminate]:bg-danger-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-danger-edge data-[state=indeterminate]:inset-ring data-[state=indeterminate]:inset-ring-danger-edge ${SUBTLE_EDGE_OFF}` },
+      { tone: 'info', variant: 'subtle', class: `text-info-text data-[state=checked]:bg-info-wash data-[state=indeterminate]:bg-info-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-info-edge data-[state=indeterminate]:inset-ring data-[state=indeterminate]:inset-ring-info-edge ${SUBTLE_EDGE_OFF}` },
     ],
     defaultVariants: { tone: 'neutral', variant: 'solid', size: 'lg' },
   },

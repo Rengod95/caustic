@@ -48,7 +48,7 @@ export default defineSpec({
   ],
   variants: {
     gap: { values: ['auto', 'none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'auto', description: 'Space between rows (D8). auto: rows touch with hairlines between; a token lays the rows out as a separated stack: none 0, xs 4, sm 8, md 12, lg 16, xl 24.' },
-    variant: { values: ['grouped', 'opaque', 'soft', 'outline', 'ghost'], default: 'grouped', description: 'List surface. grouped (default, component-specific) = the inset-grouped surface: surface fill with the shadow-edge hairline (a status tone draws the edge in its -edge colour). opaque (component-specific, from AppendList) = the same fill with compact rows with a full-width top edge, the semibold heading and the add row (a status tone fills it with its -wash). soft = the tone wash fill (surface-muted for neutral), no edge; outline = no fill, the tone edge (border for neutral); ghost = no fill, no edge.' },
+    variant: { values: ['grouped', 'opaque', 'subtle', 'soft', 'outline', 'ghost'], default: 'grouped', description: 'List surface. grouped (default, component-specific) = the inset-grouped surface: surface fill with the shadow-edge hairline (a status tone draws the edge in its -edge colour). opaque (component-specific, from AppendList) = the same fill with compact rows with a full-width top edge, the semibold heading and the add row (a status tone fills it with its -wash). subtle = the soft fill plus a 1px inside edge in the tone (neutral edge = border). soft = the tone wash fill (surface-muted for neutral), no edge; outline = no fill, the tone edge (border for neutral); ghost = no fill, no edge.' },
     radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'md', description: 'Corner radius of the surface by radius token. Default md (14).' },
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'List: the colour of the surface edge (grouped, outline) or fill (soft, opaque), the selection marks and the held grip (neutral = ink). ListRow: the title colour; danger = a destructive row (put it alone in its own list). "default" is the deprecated alias of neutral on ListRow.' },
     status: { values: ['idle', 'working'], default: 'idle', description: 'working = the agent is working on this row: shows a breathing status ring in the trailing cluster.' },
@@ -75,7 +75,7 @@ export default defineSpec({
   },
   props: {
     gap: { type: "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'auto', description: 'Space between rows: auto or a gap token.' },
-    variant: { type: "'grouped' | 'opaque' | 'soft' | 'outline' | 'ghost'", default: 'grouped', description: 'List surface; see the variant axis.' },
+    variant: { type: "'grouped' | 'opaque' | 'subtle' | 'soft' | 'outline' | 'ghost'", default: 'grouped', description: 'List surface; see the variant axis.' },
     radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'md', description: 'Corner radius of the surface by radius token. Default md.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Row minimum height 40 · 48 · 52 · 64. xs for dense pickers, sm for settings rows with an icon tile, md for people, files and choices, lg for media rows. Opaque: row type and padding (xs ui-xs · sm ui-sm · md ui-dense · lg ui). Set on List; a row may override it.' },
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'List and ListRow prop; see the tone axis.' },
@@ -129,6 +129,8 @@ export default defineSpec({
   styles: [
     // ── Surface and rows
     { slot: 'root', when: { variant: 'soft', tone: 'info' }, expect: { bg: 'info-wash' }, note: 'The fixture passes tone to the List and to the first row.' },
+    { slot: 'root', when: { variant: 'subtle' }, expect: { bg: 'surface-muted', edge: 'border' } },
+    { slot: 'root', when: { variant: 'subtle', tone: 'danger' }, expect: { bg: 'danger-wash', edge: 'danger-edge' } },
     { slot: 'root', when: { variant: 'outline' }, expect: { bg: 'transparent', edge: 'border' } },
     { slot: 'root', when: { tone: 'danger' }, expect: { edge: 'danger-edge' } },
     { slot: 'root', when: { radius: 'md' }, expect: { radius: 'sm' } },
@@ -293,7 +295,8 @@ export default defineSpec({
   ],
   usage: [
     'Use List for rows of related items: people, files, settings, choices, reorderable items and rows with actions. Use Table for several columns, Menu or Select for a floating choice, Combobox for a searchable choice.',
-    'Default variant="grouped" is the inset-grouped surface for settings and content lists; variant="opaque" is the compact inspector collection that ends with ListAddRow. soft, outline and ghost change only the surface (ghost + dividers={false} sits straight on a panel).',
+    'Default variant="grouped" is the inset-grouped surface for settings and content lists; variant="opaque" is the compact inspector collection that ends with ListAddRow. subtle, soft, outline and ghost change only the surface (ghost + dividers={false} sits straight on a panel).',
+    'Use subtle instead of soft when the soft fill needs a boundary, such as on a grey or tinted surface or beside other soft lists.',
     'tone colours the surface edge or fill and the selection marks (neutral = ink). On ListRow, tone="danger" marks a destructive row; put it alone in its own list.',
     'size sets the row minimum height (xs 40, sm 48, md 52, lg 64): xs for dense pickers, sm for settings rows with an icon tile, md for people and files, lg for media rows.',
     'Behaviours are props: selectionMode (single is a radio group, multiple a checkbox group; a selected row takes the fill-selected overlay), reorderable (with handleLabel, instructions and announce), rowActions hover or swipe. Rows in those modes need itemValue.',

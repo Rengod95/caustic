@@ -14,7 +14,7 @@ export default defineSpec({
   ],
   variants: {
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Status colour of the emphasis. neutral is ink / text. There is no accent or agent tone.' },
-    variant: { values: ['solid', 'soft', 'outline', 'ghost'], default: 'ghost', description: 'Emphasis. ghost = quiet, fill-hover on hover; soft = the tone wash (neutral surface-muted); outline = a 1px tone edge (neutral border-strong); solid = the tone solid face (neutral = ink, the send button). Hover and pressed are the fill-hover and fill-pressed overlays. A toggle that is on inverts in every variant.' },
+    variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost'], default: 'ghost', description: 'Emphasis. ghost = quiet, fill-hover on hover; subtle = the tone wash with a 1px tone edge (neutral border); soft = the tone wash (neutral surface-muted); outline = a 1px tone edge (neutral border-strong); solid = the tone solid face (neutral = ink, the send button). Hover and pressed are the fill-hover and fill-pressed overlays. A toggle that is on inverts in every variant.' },
     radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'full'], default: 'md', description: 'Corner radius token. Unset keeps the size radius (xs sm, the others md); full is the circle.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
@@ -27,7 +27,7 @@ export default defineSpec({
   props: {
     label: { type: 'string', required: true, description: 'Accessible name; rendered as aria-label.' },
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Status colour of the emphasis. Unset inside a coloured container (Alert, or any ToneScopeContext): the container tone (variant ghost unless set). An explicit tone always wins.' },
-    variant: { type: "'solid' | 'soft' | 'outline' | 'ghost'", default: 'ghost', description: 'Emphasis: solid (neutral = ink action), soft, outline edge, or quiet ghost (default).' },
+    variant: { type: "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'", default: 'ghost', description: 'Emphasis: solid (neutral = ink action), subtle, soft, outline edge, or quiet ghost (default).' },
     radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'", default: 'md', description: 'Corner radius token; unset keeps the size radius.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Hit target 24 · 28 · 32 · 40; icon 14 · 16 · 16 · 20. Unset is md, or sm for a toggle (pressed or defaultPressed set; owner 2026-10-28).' },
     pressed: { type: 'boolean', description: 'Controlled on state. Setting it (or defaultPressed) makes the button a toggle: aria-pressed and data-state="on" | "off".' },
@@ -60,6 +60,8 @@ export default defineSpec({
     { slot: 'icon', when: { variant: 'solid', size: 'sm' }, expect: { height: 'size-icon-send', width: 'size-icon-send' }, note: 'Send arrow: 15px, stroke 2.25.' },
     { slot: 'root', when: { variant: 'soft' }, expect: { bg: 'surface-muted', fg: 'text' } },
     { slot: 'root', when: { variant: 'soft', tone: 'danger' }, expect: { bg: 'danger-wash', fg: 'danger-text' } },
+    { slot: 'root', when: { variant: 'subtle' }, expect: { bg: 'surface-muted', fg: 'text', edge: 'border' }, note: 'Soft face plus a 1px inside edge in the tone (neutral = border). Disabled drops the edge.' },
+    { slot: 'root', when: { variant: 'subtle', tone: 'danger' }, expect: { bg: 'danger-wash', fg: 'danger-text', edge: 'danger-edge' } },
     { slot: 'root', when: { variant: 'outline' }, expect: { bg: 'transparent', fg: 'text-secondary', edge: 'border-strong' } },
     { slot: 'root', when: { variant: 'outline', tone: 'info' }, expect: { bg: 'transparent', fg: 'info-text', edge: 'info-edge' } },
     { slot: 'root', when: { variant: 'solid', tone: 'success' }, expect: { bg: 'success-solid', fg: 'success-on' } },
@@ -90,6 +92,7 @@ export default defineSpec({
   usage: [
     'Icon-only action in toolbars, panel headers and row actions. Always provide label (aria-label); wrap in Tooltip when the icon needs a name or shows a shortcut. For a labelled action use Button.',
     'variant="ghost" (default) for toolbars and rows; "soft" or "outline" when the action needs a visible face; "solid" is the ink action.',
+    'variant="subtle" instead of soft when the wash needs a boundary: on a grey or tinted surface, or beside other soft buttons.',
     'variant="solid" radius="full" size="sm" (28px) is the send button: use it once per text area or composer.',
     'Toggle: pass pressed or defaultPressed. A toggle defaults to size sm and shows the on state with the inverted ink face, not a colour. Dense inspector rows pass size="xs".',
     'tone is status only (neutral, success, warning, danger, info); tone="danger" for a destructive row action. Inside an Alert an IconButton without a tone takes the alert tone.',

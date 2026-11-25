@@ -5,6 +5,7 @@ import { gap2Class, radius2Class, type Radius2, type Shadow2, type Tone2 } from 
 // neutral tone is surface-inverse with text-inverse as the dot. Status tones take only their own colours. Common props,
 // set on the group and read by every item:
 //   solid   (default) checked = ink (neutral) or the tone solid fill, the dot in the matching on colour; no edge
+//   subtle  checked = tone wash (neutral: surface-muted), a 1px tone edge (neutral: border), the dot in the tone text colour
 //   soft    checked = tone wash (neutral: surface-muted), a tone edge (neutral: border-strong), the dot in the tone text colour
 //   outline checked = surface fill, a 1.5px edge in the tone solid colour (neutral: text ink), the dot in that colour
 //   ghost   checked = no fill change, the control edge stays, the dot in the tone solid colour (neutral: text ink)
@@ -44,7 +45,8 @@ export const radioItemVariants = cva(
   {
     variants: {
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-      variant: { solid: 'data-[state=checked]:shadow-none', soft: '', outline: '', ghost: '' },
+      // subtle drops the control edge on the checked circle like solid; its tone edge comes from the compound rows below.
+      variant: { solid: 'data-[state=checked]:shadow-none', subtle: 'data-[state=checked]:shadow-none', soft: '', outline: '', ghost: '' },
       radius: radius2Class,
       // none adds no elevation and keeps the control edge (an edge, not an elevation).
       shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
@@ -61,6 +63,12 @@ export const radioItemVariants = cva(
       { variant: 'soft', tone: 'warning', className: 'text-warning-text data-[state=checked]:bg-warning-wash data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
       { variant: 'soft', tone: 'danger', className: 'text-danger-text data-[state=checked]:bg-danger-wash data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
       { variant: 'soft', tone: 'info', className: 'text-info-text data-[state=checked]:bg-info-wash data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+      // subtle: the soft face with a 1px tone edge on the checked circle only (inset-ring, gated like the face). Disabled drops the edge.
+      { variant: 'subtle', tone: 'neutral', className: 'text-text data-[state=checked]:bg-surface-muted data-[state=checked]:inset-ring data-[state=checked]:inset-ring-border disabled:data-[state=checked]:inset-ring-0' },
+      { variant: 'subtle', tone: 'success', className: 'text-success-text data-[state=checked]:bg-success-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-success-edge disabled:data-[state=checked]:inset-ring-0' },
+      { variant: 'subtle', tone: 'warning', className: 'text-warning-text data-[state=checked]:bg-warning-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-warning-edge disabled:data-[state=checked]:inset-ring-0' },
+      { variant: 'subtle', tone: 'danger', className: 'text-danger-text data-[state=checked]:bg-danger-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-danger-edge disabled:data-[state=checked]:inset-ring-0' },
+      { variant: 'subtle', tone: 'info', className: 'text-info-text data-[state=checked]:bg-info-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-info-edge disabled:data-[state=checked]:inset-ring-0' },
       { variant: 'outline', tone: 'neutral', className: 'text-text data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-text)]' },
       { variant: 'outline', tone: 'success', className: 'text-success-solid data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-success-solid)]' },
       { variant: 'outline', tone: 'warning', className: 'text-warning-solid data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-warning-solid)]' },

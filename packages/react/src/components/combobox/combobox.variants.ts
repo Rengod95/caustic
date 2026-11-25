@@ -2,26 +2,23 @@ import { optionRowSize } from '../menu/menu.variants.ts';
 import { cva } from 'class-variance-authority';
 
 /**
- * The stack. Common props (lib/common-props.ts) style the field the user sees: the search Input in inline mode (tone,
- * variant and size are its own axes; radius and shadow its frame), the PickerTrigger in popup mode. These axes only
- * mirror the spec; the defaults are the field's own (outline, neutral, md, xl, none).
+ * The stack. The field the user sees takes tone, variant and size: the search Input in inline mode, the PickerTrigger in
+ * popup mode. The floating surface (the listbox in inline mode, the panel in popup mode) takes radius and shadow, and
+ * nothing else changes its look. The field family sizes (32 · 36 · 40 · 44) and the option row sizes (32 · 36 · 40 · 44)
+ * are the same names, so a row lines up with its field.
  * inline mode: the Input, 6px, then the listbox. popup mode rendered in place: the trigger, then the panel 14px below
  * (font picker; the gap steps with the size: xs 8, sm 12). Floating, the root holds only the trigger.
  */
 export const comboboxVariants = cva('grid min-w-0 gap-6 outline-none', {
   variants: {
     mode: { inline: '', popup: 'gap-14' },
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-    variant: { solid: '', soft: '', outline: '', ghost: '' },
     size: { xs: '', sm: '', md: '', lg: '' },
-    radius: { none: '', '2xs': '', xs: '', sm: '', md: '', lg: '', xl: '', '2xl': '', '3xl': '', '4xl': '', full: '' },
-    shadow: { none: '', '1': '', '2': '', '3': '', '4': '', '5': '' },
   },
   compoundVariants: [
     { mode: 'popup', size: 'xs', className: 'gap-8' },
     { mode: 'popup', size: 'sm', className: 'gap-12' },
   ],
-  defaultVariants: { mode: 'inline', tone: 'neutral', variant: 'outline', size: 'md', radius: 'xl', shadow: 'none' },
+  defaultVariants: { mode: 'inline', size: 'md' },
 });
 
 /**
@@ -44,11 +41,11 @@ export const comboboxListboxVariants = cva('grid min-w-0', {
 export const comboboxGroupVariants = cva('grid gap-4');
 
 /**
- * Option state on top of the menu item anatomy: the chosen option takes the light neutral.selected fill and keeps its
- * text colours, with a trailing check (owner 2026-11-12, as the menu item), never accent soft and never the focus ring.
- * Hover or highlight is the grey fill only (owner 2026-10-27: no outline); on the chosen option it is
- * neutral.selected-hover. A disabled chosen option is disabled.fill. The row is at least the menu item height and grows
- * with two-line content (renderOption). Applied after the menu item classes.
+ * Option state on top of the menu item anatomy: the chosen option takes the light fill-selected and keeps its text
+ * colours, with a trailing check (owner 2026-11-12, as the menu item), never a tone wash and never the focus ring.
+ * Hover or highlight is the grey fill only (owner 2026-10-27: no outline); on the chosen option it is an overlay of
+ * fill-hover over fill-selected. A disabled chosen option is surface-muted. The row is at least the menu item height and
+ * grows with two-line content (renderOption). Applied after the menu item classes.
  */
 export const comboboxOptionVariants = cva([
   // Height, padding and gap come from the option row scale (menuItemVariants size = optionRowSize); the row grows from its
@@ -67,10 +64,10 @@ export const comboboxTextVariants = cva('flex min-w-0 flex-1 items-baseline gap-
 export const comboboxLabelVariants = cva('max-w-full shrink-0 truncate');
 
 /** One-line summary after the label. Tertiary; disabled colour. */
-export const comboboxDescriptionVariants = cva('min-w-0 truncate text-caption text-text-tertiary group-data-[disabled]:text-disabled-text');
+export const comboboxDescriptionVariants = cva('min-w-0 truncate text-caption text-text-tertiary group-data-[disabled]:text-text-disabled');
 
 /** Trailing check of the chosen option (secondary); it takes the end position when there is no meta. */
-export const comboboxCheckVariants = cva('inline-flex shrink-0 items-center text-text-secondary group-data-[disabled]:text-disabled-text [&_svg]:size-icon-sm', {
+export const comboboxCheckVariants = cva('inline-flex shrink-0 items-center text-text-secondary group-data-[disabled]:text-text-disabled [&_svg]:size-icon-sm', {
   variants: { end: { true: 'ml-auto', false: '' } },
   defaultVariants: { end: true },
 });
@@ -87,7 +84,7 @@ export const comboboxEmptyVariants = cva('flex items-center text-body text-text-
 });
 
 /**
- * popup mode: the panel is the Menu surface (thick glass, 2xl, 6px padding, elevation 4) holding the search, the listbox
+ * popup mode: the panel is the Menu surface (raised face, md corner, shadow md by default) holding the search, the listbox
  * and the footer. A column flex, so the search and listbox margins add up. width md = 280 (font picker), lg = 300 (model
  * menu), trigger = the trigger width. In place it centres in its column and shrinks with it; floating it scrolls within
  * the available height.
@@ -129,8 +126,8 @@ export const comboboxRowVariants = cva([
 });
 
 /**
- * The row label. shimmer (owner 2026-10-28, model menu): the agent shimmer sweeps the tertiary label, so the row reads as
- * an action waiting to happen rather than a disabled option (flags.agent shimmer=true, P2). Reduced motion stops the sweep.
+ * The row label. shimmer (owner 2026-10-28, model menu): the shimmer sweeps the tertiary label, so the row reads as an
+ * action waiting to happen rather than a disabled option (flags.agent shimmer=true, P2). Reduced motion stops the sweep.
  */
 export const comboboxRowLabelVariants = cva('min-w-0 truncate', {
   variants: { shimmer: { true: 'shimmer', false: '' } },
@@ -138,16 +135,16 @@ export const comboboxRowLabelVariants = cva('min-w-0 truncate', {
 });
 
 /**
- * 18px tile with one centred capital or a 12px glyph. An identity tint (owner 2026-10-28, model menu): the identity fill
- * with its own on colour, kept on the chosen (inverted) option. neutral: the muted track with a secondary glyph (the + of
- * a connect row). Disabled fill and text on a disabled option.
+ * 18px tile with one centred capital or a 12px glyph. A provider tint is the category colour of its family (the mark
+ * for the fill, the ink on the face for the glyph; FOUNDATION 분류 색), kept on the chosen (inverted) option. neutral: the
+ * track fill with a secondary glyph (the + of a connect row). Disabled fill and text on a disabled option.
  */
-export const comboboxTileVariants = cva('inline-grid size-check shrink-0 place-items-center rounded-sm text-caption font-semibold group-data-[disabled]:bg-disabled-fill group-data-[disabled]:text-disabled-text [&_svg]:size-icon-xs', {
+export const comboboxTileVariants = cva('inline-grid size-check shrink-0 place-items-center rounded-sm text-caption font-semibold group-data-[disabled]:bg-surface-muted group-data-[disabled]:text-text-disabled [&_svg]:size-icon-xs', {
   variants: {
     tint: {
-      neutral: 'bg-neutral-track text-text-secondary',
-      coral: 'bg-identity-coral text-identity-on-coral', iris: 'bg-identity-iris text-identity-on-iris', mint: 'bg-identity-mint text-identity-on-mint',
-      amber: 'bg-identity-amber text-identity-on-amber', slate: 'bg-identity-slate text-identity-on-slate',
+      neutral: 'bg-fill-pressed text-text-secondary',
+      coral: 'bg-category-coral text-category-coral-ink', iris: 'bg-category-blue text-category-blue-ink', mint: 'bg-category-green text-category-green-ink',
+      amber: 'bg-category-yellow text-category-yellow-ink', slate: 'bg-text-tertiary text-text-inverse',
     },
   },
   defaultVariants: { tint: 'iris' },

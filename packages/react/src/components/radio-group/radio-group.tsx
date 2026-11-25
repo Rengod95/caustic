@@ -2,7 +2,7 @@
 import { createContext, useContext, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { Gap2, Radius2, Shadow2, Size2, Tone2, Variant } from '../../lib/common-props.ts';
+import type { Gap2, Radius2, Shadow2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import {
   radioGroupVariants, radioIndicatorVariants, radioItemVariants, radioLabelVariants, radioNameVariants,
   toRadius2, toShadow2, toTone2, type LegacyRadius, type LegacyShadow, type LegacyTone,
@@ -18,7 +18,7 @@ interface Ctx {
   disabled: boolean;
   stop: string | null | undefined;
   tone: Tone2 | undefined;
-  variant: Variant | undefined;
+  variant: Variant2 | undefined;
   radius: Radius2 | undefined;
   shadow: Shadow2 | undefined;
   size: RadioSize | undefined;
@@ -36,7 +36,7 @@ export interface RadioGroupProps extends Omit<ComponentProps<'div'>, 'onChange' 
   orientation?: 'horizontal' | 'vertical';
   /** Colour of the checked circle. neutral is ink; a status tone takes the status colour. */
   tone?: Tone2 | LegacyTone;
-  variant?: Variant;
+  variant?: Variant2;
   size?: RadioSize;
   /** @deprecated 1.0 value, removed in phase 5. A radius only reshapes the circle when set. Not in the spec. */
   radius?: Radius2 | LegacyRadius;

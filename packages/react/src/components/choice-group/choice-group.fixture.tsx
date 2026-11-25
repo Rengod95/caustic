@@ -1,10 +1,10 @@
-import { Braces, CodeXml, FileCode, FileImage, FileUp, Link } from '../../icons/index.ts';
+import { Braces, CodeXml, FileCode, FileUp, Link } from '../../icons/index.ts';
 import { defineFixture } from '../../lib/fixture.ts';
 import { ChoiceGroup, ChoiceGroupItem, type ChoiceGroupProps } from './choice-group.tsx';
 
 type P = Partial<ChoiceGroupProps>;
 
-// ---- appearance card (was ChoiceCards)
+// ---- layout card (was ChoiceCards)
 const Plans = (props: P) => (
   <ChoiceGroup aria-label="Plan" defaultValue="pro" {...props}>
     <ChoiceGroupItem value="starter" title="Starter" description="1 editor · 3 projects" price="$0" priceUnit=" / month" />
@@ -21,7 +21,7 @@ const Targets = (props: P) => (
   </ChoiceGroup>
 );
 
-// ---- appearance tile (was OptionTiles)
+// ---- layout tile (was OptionTiles). A tile with an icon is laid out glyph over name, one without caption over name.
 const formats: [string, string, string][] = [
   ['svg', 'SVG', 'vector'], ['png', 'PNG', '2×'], ['jpg', 'JPG', 'quality'], ['webp', 'WebP', 'quality'],
   ['pdf', 'PDF', 'print'], ['fig', 'FIG', 'selection'], ['jsx', 'JSX', 'React'], ['tokens', 'Tokens', 'DTCG'],
@@ -35,20 +35,21 @@ const sources = [
   { id: 'workspace', label: 'Workspace', icon: <Braces /> },
 ];
 
-const Tiles = (props: P) =>
-  props.layout === 'icon' ? (
-    <ChoiceGroup appearance="tile" aria-label="Import source" defaultValue="file" columns="5" {...props}>
-      {sources.map(s => <ChoiceGroupItem key={s.id} value={s.id} title={s.label} icon={s.icon} />)}
-    </ChoiceGroup>
-  ) : (
-    <ChoiceGroup appearance="tile" aria-label="Export format" defaultValue="png" {...props}>
-      {formats.map(([id, label, caption], i) => <ChoiceGroupItem key={id} value={id} title={label} description={caption} icon={i === 0 ? <FileImage /> : undefined} />)}
-    </ChoiceGroup>
-  );
+const FormatTiles = (props: P) => (
+  <ChoiceGroup layout="tile" aria-label="Export format" defaultValue="png" {...props}>
+    {formats.map(([id, label, caption]) => <ChoiceGroupItem key={id} value={id} title={label} description={caption} />)}
+  </ChoiceGroup>
+);
 
-// ---- appearance answer (was Clarification)
+const SourceTiles = (props: P) => (
+  <ChoiceGroup layout="tile" aria-label="Import source" defaultValue="file" columns="5" {...props}>
+    {sources.map(s => <ChoiceGroupItem key={s.id} value={s.id} title={s.label} icon={s.icon} />)}
+  </ChoiceGroup>
+);
+
+// ---- layout answer (was Clarification)
 const Answers = (props: P) => (
-  <ChoiceGroup appearance="answer" question="Should saved cards show the expiry date?" {...props}>
+  <ChoiceGroup layout="answer" question="Should saved cards show the expiry date?" {...props}>
     <ChoiceGroupItem value="show" title="Show expiry" description="“Visa •••• 4242 · 08/27”" />
     <ChoiceGroupItem value="hide" title="Hide expiry" description="Shorter rows, details on tap" />
   </ChoiceGroup>
@@ -56,12 +57,12 @@ const Answers = (props: P) => (
 
 export default defineFixture({
   id: 'choice-group',
-  // Cases: appearance picks the content (card: the plans, or the export targets for type="multiple"; tile: the export
-  // formats, or the import sources for layout="icon", in a 400px column; answer: the expiry question in a 400px column, nothing chosen unless defaultValue says so).
+  // Cases: layout picks the content (card: the plans, or the export targets for type="multiple"; tile: the export
+  // formats, in a 400px column; answer: the expiry question in a 400px column, nothing chosen unless defaultValue says so).
   render: props => {
     const p = props as P;
-    if (p.appearance === 'tile') return <div className="w-400"><Tiles {...p} /></div>;
-    if (p.appearance === 'answer') return <div className="w-400"><Answers {...p} /></div>;
+    if (p.layout === 'tile') return <div className="w-400"><FormatTiles {...p} /></div>;
+    if (p.layout === 'answer') return <div className="w-400"><Answers {...p} /></div>;
     return p.type === 'multiple' ? <Targets {...p} /> : <Plans {...p} />;
   },
   examples: {
@@ -71,21 +72,15 @@ export default defineFixture({
         <Targets />
       </>
     ),
-    // Border or fill (owner 2026-10-28): outline (default) draws an edge on every tile; soft fills them with neutral.track
-    // and no edge. The chosen tile inverts in both; the last grid turns the corner check on (check).
+    // Border or fill (owner 2026-10-28): outline (default) draws an edge on every tile; soft fills them with surface-muted
+    // and no edge. The chosen tile inverts in both; the last grid turns the corner check on (check). The icon tiles are a
+    // separate grid: every tile of one grid takes the same glyph layout.
     'option-tiles-option-tiles-fill': () => (
       <div className="grid w-400 gap-16">
-        <Tiles />
-        <Tiles variant="soft" />
-        <Tiles layout="icon" variant="soft" />
-        <Tiles check />
-      </div>
-    ),
-    // The selected card's fill (owner 2026-10-28): ink (default, the ink hover step) above the opt-in neutral.solid.
-    'choice-cards-selected-fill': () => (
-      <div className="grid gap-16">
-        <Plans />
-        <Plans selectedFill="solid" />
+        <FormatTiles />
+        <FormatTiles variant="soft" />
+        <SourceTiles variant="soft" />
+        <FormatTiles check />
       </div>
     ),
     // The agent's question with two answers, the first chosen (was Clarification; it had no example of its own).

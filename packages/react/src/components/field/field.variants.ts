@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { cn } from '../../lib/cn.ts';
-import { radius2Class, shadow2Class, type Radius, type Radius2, type Shadow, type Shadow2, type Size2, type Tone2 } from '../../lib/common-props.ts';
+import { radius2Class, shadow2Class, subtleEdgeClass, type Radius, type Radius2, type Shadow, type Shadow2, type Size2, type Tone2 } from '../../lib/common-props.ts';
 
 /** The field sizes: the gap and the label type step. The control inside keeps its own height. */
 export type FieldSize = Exclude<Size2, 'xl'>;
@@ -43,12 +43,13 @@ export const fieldMessageVariants = cva('inline-flex items-start gap-6 text-capt
 /** The 12px glyph that leads a message, centred in a box one caption line high (16 × 12). */
 export const fieldIconVariants = cva('inline-flex h-16 w-icon-xs shrink-0 items-center justify-center [&_svg]:size-icon-xs');
 
-// ghost (default) is the plain hint: tertiary text. A tone colours it; soft, outline and solid box it (sm radius, 4 / 8).
+// ghost (default) is the plain hint: tertiary text. A tone colours it; soft, subtle, outline and solid box it (sm radius, 4 / 8).
+// subtle is soft with a 1px tone edge (border when neutral).
 // Neutral soft is the neutral wash (surface-muted); neutral solid is the ink (surface-inverse with text-inverse).
 export const fieldHintVariants = cva('inline-flex items-start gap-6 text-caption text-text-tertiary animate-rise', {
   variants: {
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-    variant: { solid: '', soft: '', outline: '', ghost: '' },
+    variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
   },
   compoundVariants: [
     { variant: 'solid', tone: 'neutral', className: 'rounded-sm px-8 py-4 bg-surface-inverse text-text-inverse' },
@@ -61,6 +62,11 @@ export const fieldHintVariants = cva('inline-flex items-start gap-6 text-caption
     { variant: 'soft', tone: 'warning', className: 'rounded-sm px-8 py-4 bg-warning-wash text-warning-text' },
     { variant: 'soft', tone: 'danger', className: 'rounded-sm px-8 py-4 bg-danger-wash text-danger-text' },
     { variant: 'soft', tone: 'info', className: 'rounded-sm px-8 py-4 bg-info-wash text-info-text' },
+    { variant: 'subtle', tone: 'neutral', className: `rounded-sm px-8 py-4 bg-surface-muted text-text-secondary ${subtleEdgeClass.neutral}` },
+    { variant: 'subtle', tone: 'success', className: `rounded-sm px-8 py-4 bg-success-wash text-success-text ${subtleEdgeClass.success}` },
+    { variant: 'subtle', tone: 'warning', className: `rounded-sm px-8 py-4 bg-warning-wash text-warning-text ${subtleEdgeClass.warning}` },
+    { variant: 'subtle', tone: 'danger', className: `rounded-sm px-8 py-4 bg-danger-wash text-danger-text ${subtleEdgeClass.danger}` },
+    { variant: 'subtle', tone: 'info', className: `rounded-sm px-8 py-4 bg-info-wash text-info-text ${subtleEdgeClass.info}` },
     { variant: 'outline', tone: 'neutral', className: 'rounded-sm px-8 py-4 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
     { variant: 'outline', tone: 'success', className: 'rounded-sm px-8 py-4 text-success-text shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
     { variant: 'outline', tone: 'warning', className: 'rounded-sm px-8 py-4 text-warning-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },

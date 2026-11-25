@@ -5,7 +5,7 @@ export default defineSpec({
   name: 'Button',
   category: 'primitive',
   status: 'ready',
-  purpose: 'Runs one action. Flat face in four emphases (solid, soft, outline, ghost); the primary button is ink.',
+  purpose: 'Runs one action. Flat face in five emphases (solid, subtle, soft, outline, ghost); the primary button is ink.',
   role: 'button',
   slots: [
     { name: 'root', el: 'button', description: 'The interactive element. Renders the child element instead when asChild is set.' },
@@ -14,7 +14,7 @@ export default defineSpec({
   ],
   variants: {
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Status colour only. neutral solid = ink (surface-inverse, text-inverse), the primary action; danger solid = the confirming action of a destructive decision; danger soft or outline = a quiet destructive option. There is no accent or agent tone: emphasis is the ink button.' },
-    variant: { values: ['solid', 'soft', 'outline', 'ghost'], default: 'solid', description: 'solid = the tone solid face with its on text (neutral = ink); soft = the tone wash (neutral = surface-muted); outline = a 1px tone edge and no fill (neutral = border-strong); ghost = no fill until hover. Hover and pressed are the fill-hover and fill-pressed overlays on every variant.' },
+    variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost'], default: 'solid', description: 'solid = the tone solid face with its on text (neutral = ink); subtle = the soft face plus a 1px inside tone edge (neutral = border); soft = the tone wash (neutral = surface-muted); outline = a 1px tone edge and no fill (neutral = border-strong); ghost = no fill until hover. Hover and pressed are the fill-hover and fill-pressed overlays on every variant.' },
     radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'full'], default: 'md', description: 'Corner radius token. Unset keeps the size radius (xs sm, the other sizes md). full is the pill.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
@@ -27,7 +27,7 @@ export default defineSpec({
   },
   props: {
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Status colour. Unset inside a coloured container (Alert, or any ToneScopeContext): the container tone, variant soft unless set. An explicit tone always wins.' },
-    variant: { type: "'solid' | 'soft' | 'outline' | 'ghost'", default: 'solid', description: 'Emphasis.' },
+    variant: { type: "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'", default: 'solid', description: 'Emphasis.' },
     radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'", default: 'md', description: 'Corner radius. Unset keeps the size radius (xs sm, the others md).' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Control height 24 · 28 · 32 · 40.' },
     fieldHeight: { type: 'boolean', default: 'false', description: 'Opt-in: the button takes the height of the Input of the same size name (xs 32, sm 36, md 40, lg 44 = field-xs, field-sm, field-md, field-lg; under data-density="desktop" the fields are the control heights, so it changes nothing) so a button beside a field lines up without stepping size. Off keeps the control heights above.' },
@@ -49,6 +49,8 @@ export default defineSpec({
     { slot: 'root', when: { variant: 'soft' }, expect: { bg: 'surface-muted', fg: 'text' } },
     { slot: 'root', when: { tone: 'danger', variant: 'soft' }, expect: { bg: 'danger-wash', fg: 'danger-text' } },
     { slot: 'root', when: { tone: 'info', variant: 'soft' }, expect: { bg: 'info-wash', fg: 'info-text' } },
+    { slot: 'root', when: { variant: 'subtle' }, expect: { bg: 'surface-muted', fg: 'text', edge: 'border' }, note: 'Soft face plus a 1px inside edge in the tone (neutral = border). Hover and pressed are the soft overlays; disabled drops the edge.' },
+    { slot: 'root', when: { tone: 'danger', variant: 'subtle' }, expect: { bg: 'danger-wash', fg: 'danger-text', edge: 'danger-edge' } },
     { slot: 'root', when: { variant: 'outline' }, expect: { bg: 'transparent', fg: 'text', edge: 'border-strong' }, note: 'A 1px inside edge, no fill.' },
     { slot: 'root', when: { variant: 'outline', state: 'hover' }, expect: { bg: 'fill-hover', edge: 'border-strong' } },
     { slot: 'root', when: { tone: 'success', variant: 'outline' }, expect: { bg: 'transparent', fg: 'success-text', edge: 'success-edge' } },
@@ -88,6 +90,7 @@ export default defineSpec({
   usage: [
     'Primary action: the default (neutral solid = ink). Use one per view or dialog; do not add a second coloured primary.',
     'Secondary actions: variant="outline" for a bordered button, variant="soft" for a quiet filled one, variant="ghost" for toolbars, cancel and tertiary actions.',
+    'Use variant="subtle" instead of soft when the filled face needs a boundary: on a grey or tinted surface, or next to other soft buttons.',
     'Destructive: tone="danger" variant="solid" for the confirming action of a destructive decision (Dialog kind="alert"); tone="danger" variant="soft" or "outline" for a quiet destructive option in a list or form.',
     'tone is status only (neutral, success, warning, danger, info). There is no accent or agent tone: emphasis is variant solid with neutral.',
     'size xs 24, sm 28, md 32 (default), lg 40 tall. Pass fieldHeight to match the Input of the same size name beside it.',

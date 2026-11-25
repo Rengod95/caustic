@@ -2,14 +2,18 @@
 import { Copy } from '../../icons/index.ts';
 import { createContext, useContext, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps, Size } from '../../lib/common-props.ts';
+import type { BlockRadius2, Gap2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
   listDescriptionAction, listDescriptionFrameVariants, listDescriptionRow, listDescriptionTerm, listDescriptionValue, listDescriptionValueText, listDescriptionVariants,
+  toListDescriptionRadius, toListDescriptionTone, type ListDescriptionLegacyRadius, type ListDescriptionLegacyTone,
 } from './list-description.variants.ts';
 
+/** Row scale: minimum height 32 · 36 · 44 · 48 (xs · sm · md · lg). */
+export type ListDescriptionSize = 'xs' | 'sm' | 'md' | 'lg';
+
 /** The list size, read by its rows. */
-const SizeContext = createContext<Size | undefined>(undefined);
+const SizeContext = createContext<ListDescriptionSize | undefined>(undefined);
 
 export interface ListDescriptionRowProps extends Omit<ComponentProps<'div'>, 'children' | 'onCopy'> {
   /** The label. */
@@ -24,7 +28,17 @@ export interface ListDescriptionRowProps extends Omit<ComponentProps<'div'>, 'ch
   onCopy?: (value: string) => void;
 }
 
-export interface ListDescriptionProps extends ComponentProps<'dl'>, CommonProps {
+export interface ListDescriptionProps extends ComponentProps<'dl'> {
+  /** Status colour of the surface edge or fill; neutral (default) is ink. */
+  tone?: Tone2 | ListDescriptionLegacyTone;
+  /** Surface emphasis: outline (default), subtle, soft, solid or ghost. */
+  variant?: Variant2;
+  /** Corner radius of the surface; unset keeps md. */
+  radius?: BlockRadius2 | ListDescriptionLegacyRadius;
+  /** Row minimum height and type. */
+  size?: ListDescriptionSize;
+  /** Space between the rows; auto keeps them flush. */
+  gap?: Gap2;
   /** Accessible name of the list when it needs one. */
   'aria-label'?: string;
 }
@@ -32,10 +46,10 @@ export interface ListDescriptionProps extends ComponentProps<'dl'>, CommonProps 
 /**
  * Label and value pairs on the grouped surface. Compose with ListDescriptionRow.
  */
-export function ListDescription({ tone, variant, radius, shadow, size, className, children, ...props }: ListDescriptionProps) {
+export function ListDescription({ tone, variant, radius, size, gap, className, children, ...props }: ListDescriptionProps) {
   return (
     <SizeContext.Provider value={size}>
-      <dl data-slot="list-description" className={cn(listDescriptionVariants({ tone, variant }), listDescriptionFrameVariants({ radius, shadow }), className)} {...props}>
+      <dl data-slot="list-description" className={cn(listDescriptionVariants({ tone: toListDescriptionTone(tone), variant, gap }), listDescriptionFrameVariants({ radius: toListDescriptionRadius(radius) }), className)} {...props}>
         {children}
       </dl>
     </SizeContext.Provider>

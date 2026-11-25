@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius2, Size2, Tone2, Variant } from '../../lib/common-props.ts';
+import type { Radius2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { DotOrb } from '../../effects/dot-orb.tsx';
 import {
   badgeIconVariants, badgeLeadVariants, badgeMonoLabelClass, badgeMonoVariants, badgeSwatchVariants, badgeVariants,
@@ -16,8 +16,8 @@ export type BadgeLegacyRadius = '2xs' | '2xl' | '3xl' | '4xl';
 export interface BadgeProps extends ComponentProps<'span'> {
   /** Colour family. neutral is ink; the status tones carry their own wash, solid, edge and text. */
   tone?: Tone2 | BadgeLegacyTone;
-  /** Emphasis: soft (default) tinted fill, solid fill, outline edge or ghost text. */
-  variant?: Variant;
+  /** Emphasis: soft (default) tinted fill, subtle (the same fill with a 1px tone edge), solid fill, outline edge or ghost text. */
+  variant?: Variant2;
   /** Corner radius: full (pill) by default, xs is the square tag. Mono and lead default to sm. */
   radius?: Radius2 | BadgeLegacyRadius;
   /** Height and type: xs 18 · sm 20 (default) · md 24 · lg 28. */
@@ -52,8 +52,8 @@ export function Badge({
   // Deprecated 1.0 tones: accent becomes the ink emphasis (neutral solid), agent a plain neutral soft (no spectrum or rim),
   // solid and outline are variants in the neutral tone.
   const tone: Tone2 = toneProp === undefined || isLegacyTone(toneProp) ? 'neutral' : toneProp;
-  const legacyVariant: Variant | undefined = toneProp === 'solid' || toneProp === 'outline' ? toneProp : toneProp === 'accent' ? 'solid' : undefined;
-  const variant: Variant = variantProp ?? legacyVariant ?? 'soft';
+  const legacyVariant: Variant2 | undefined = toneProp === 'solid' || toneProp === 'outline' ? toneProp : toneProp === 'accent' ? 'solid' : undefined;
+  const variant: Variant2 = variantProp ?? legacyVariant ?? 'soft';
   const sz = size ?? 'xs';
   const hasLead = present(lead);
   const r: Radius2 | undefined = radiusProp === undefined ? undefined : isLegacyRadius(radiusProp) ? legacyRadius[radiusProp] : radiusProp;

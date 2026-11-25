@@ -20,7 +20,7 @@ export default defineSpec({
   ],
   variants: {
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Status colour of the trigger: the edge on outline, the wash on soft. neutral keeps the plain border. A select has no accent; emphasis is not a tone.' },
-    variant: { values: ['outline', 'soft'], default: 'outline', description: 'Field emphasis, as Input: outline (default) is a white field with a 1px edge; soft is a grey well with no edge, for a select on a grey panel. The listbox is the same Menu surface in both.' },
+    variant: { values: ['outline', 'subtle', 'soft'], default: 'outline', description: 'Field emphasis, as Input: outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge, for a select on a grey panel. The listbox is the same Menu surface in all three.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
   states: {
@@ -31,7 +31,7 @@ export default defineSpec({
   },
   props: {
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Status colour of the trigger: the edge on outline, the wash on soft. neutral keeps the plain border. A select has no accent; emphasis is not a tone.' },
-    variant: { type: "'outline' | 'soft'", default: 'outline', description: 'Field emphasis, as Input: outline (default) is a white field with a 1px edge; soft is a grey well with no edge, for a select on a grey panel. The listbox is the same Menu surface in both.' },
+    variant: { type: "'outline' | 'subtle' | 'soft'", default: 'outline', description: 'Field emphasis, as Input: outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge, for a select on a grey panel. The listbox is the same Menu surface in all three.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Steps the trigger (xs field-xs 32, sm field-sm 36, md field-md 40, lg field-lg 44) and the option rows on the same name (option row scale xs 32, sm 36, md 40, lg 44, the same as Menu and Combobox), so trigger and rows are the same height. Under data-density="desktop" the fields take the control scale (xs 24 · sm 28 · md 32 · lg 40), the same heights as Button.' },
     value: { type: 'string', description: 'Controlled value.' },
     defaultValue: { type: 'string', description: 'Uncontrolled initial value.' },
@@ -58,6 +58,8 @@ export default defineSpec({
     { slot: 'trigger', when: { state: 'hover', variant: 'outline' }, expect: { edge: 'border.strong' } },
     { slot: 'trigger', when: { tone: 'danger' }, expect: { edge: 'danger.edge' }, note: 'Each tone takes its own edge on outline and its own wash on soft (success, warning, info likewise).' },
     { slot: 'trigger', when: { variant: 'soft', tone: 'danger' }, expect: { bg: 'danger.wash' } },
+    { slot: 'trigger', when: { variant: 'subtle' }, expect: { bg: 'surface.muted', fg: 'text', edge: 'border' }, note: 'Subtle is the soft well with a 1px tone edge (border when neutral); hover and focus follow soft.' },
+    { slot: 'trigger', when: { variant: 'subtle', tone: 'danger' }, expect: { bg: 'danger.wash', edge: 'danger.edge' } },
     { slot: 'trigger', when: { invalid: true }, expect: { edge: 'danger.edge' } },
     { slot: 'trigger', when: { state: 'disabled' }, expect: { bg: 'surface.muted', fg: 'text.disabled', edge: 'border.subtle' }, note: 'Disabled is a colour, not opacity.' },
     { slot: 'option', expect: { minHeight: 'row-xl', padX: 12, gap: 10, radius: 'sm', text: 'body', fg: 'text' }, note: 'Default size md: the option row md.' },
@@ -102,6 +104,7 @@ export default defineSpec({
   usage: [
     'Use Select to choose one value from up to 7 options. For more options, or when the user types to filter, use Combobox. For a list of actions rather than a value, use Menu.',
     'The trigger is a field: outline (default) in a form, soft on a grey panel or inspector. Give it the same size as the Input beside it.',
+    'Use subtle over soft when the trigger sits on a grey or tinted surface, or beside other soft fields, and needs a boundary.',
     'Tone is a status, not an emphasis: danger marks a choice that blocks the form. Set invalid when the value fails validation.',
     'Pass value and onValueChange for a controlled select. Use placeholder for a field with no value chosen yet.',
     'The listbox is the Menu surface, so it has no look of its own. Do not restyle the options; use Menu item anatomy.',

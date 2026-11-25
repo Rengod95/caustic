@@ -3,25 +3,51 @@ import * as A from '@radix-ui/react-accordion';
 import { ChevronDown } from '../../icons/index.ts';
 import { createContext, useContext, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { defined } from '../../lib/defined.ts';
-import type { Radius, Shadow, Size, Tone, Variant } from '../../lib/common-props.ts';
-import { accordionContentVariants, accordionGlyphVariants, accordionHeaderVariants, accordionItemVariants, accordionTriggerVariants, accordionVariants } from './accordion.variants.ts';
+import type { BlockRadius2, Gap2, Shadow2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import { useControllableState } from '../../hooks/use-controllable-state.ts';
+import { Collapse } from '../../lib/motion-presets.tsx';
+import {
+  accordionContentVariants, accordionGlyphVariants, accordionHeaderVariants, accordionItemVariants, accordionTriggerVariants, accordionVariants,
+  toRadius2, toShadow2, toTone2, type LegacyRadius, type LegacyShadow, type LegacyTone,
+} from './accordion.variants.ts';
 
-type AccordionVariant = 'flush' | 'separated' | Variant;
-interface AccordionLook { variant: AccordionVariant; tone?: Tone | undefined; size?: Size | undefined; radius?: Radius | undefined; shadow?: Shadow | undefined }
-const LookCtx = createContext<AccordionLook>({ variant: 'flush' });
+/** flush = hairline rows; separated = one card per item; solid, subtle, soft, outline, ghost = cards in that emphasis. */
+export type AccordionVariant = 'flush' | 'separated' | Variant2;
+/** Header row sizes: xs 28, sm 32, md 48, lg 48 with larger type. */
+export type AccordionSize = Exclude<Size2, 'xl'>;
+
+interface AccordionLook {
+  variant: AccordionVariant;
+  tone?: Tone2 | undefined;
+  size?: AccordionSize | undefined;
+  radius?: BlockRadius2 | undefined;
+  shadow?: Shadow2 | undefined;
+  /** Open item values. The accordion keeps them (controlled or not) so each item and body knows its own state. */
+  open: string[];
+}
+const LookCtx = createContext<AccordionLook>({ variant: 'flush', open: [] });
+const ItemCtx = createContext<{ open: boolean }>({ open: false });
+
+/** A single value, a list, or undefined, as one list of open items (an empty string means none open). */
+function toOpenList(value: string | string[] | undefined): string[] {
+  if (value === undefined) return [];
+  if (typeof value === 'string') return value === '' ? [] : [value];
+  return value;
+}
 
 export interface AccordionProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'dir' | 'onChange'> {
-  /** flush = hairline rows (default); separated = one card per item; solid / soft / outline / ghost = cards in that emphasis. */
+  /** flush = hairline rows (default); separated = one card per item; solid, subtle, soft, outline, ghost = cards in that emphasis. */
   variant?: AccordionVariant;
-  /** Colour family: the card fill and text in solid / soft / outline / ghost, the icon and chevron graphic otherwise. */
-  tone?: Tone;
-  /** Item corner radius (the items are the visible boxes). Unset keeps xl on cards and none on flush rows. */
-  radius?: Radius;
+  /** Status colour family: the card face and text in a card emphasis; the icon and chevron on flush and separated. */
+  tone?: Tone2 | LegacyTone;
+  /** Item corner radius. Unset: none on flush rows, md on cards. */
+  radius?: BlockRadius2 | LegacyRadius;
   /** Item elevation. Unset keeps none. */
-  shadow?: Shadow;
+  shadow?: Shadow2 | LegacyShadow;
   /** Header row height and type: xs 28 · sm 32 · md 48 (default) · lg 48 with larger type. */
-  size?: Size;
+  size?: AccordionSize;
+  /** Space between the items: auto (8 on cards, none on flush rows) or a gap token. */
+  gap?: Gap2;
   /** single keeps at most one item open; multiple allows any number. */
   type?: 'single' | 'multiple';
   /** Controlled open item value(s): string for single, string[] for multiple. */
@@ -35,31 +61,27 @@ export interface AccordionProps extends Omit<ComponentProps<'div'>, 'defaultValu
   children?: ReactNode;
 }
 
-/** Collapsible sections: flush hairline rows or separated cards. Compose with AccordionItem/Trigger/Content. */
-export function Accordion({ type = 'single', variant, tone, radius, shadow, size, value, defaultValue, onValueChange, collapsible = true, disabled = false, className, children, ...props }: AccordionProps) {
+/** Collapsible sections: flush hairline rows or cards. Compose with AccordionItem, AccordionTrigger and AccordionContent. */
+export function Accordion({ type = 'single', variant, tone, radius, shadow, size, gap, value, defaultValue, onValueChange, collapsible = true, disabled = false, className, children, ...props }: AccordionProps) {
   const v = variant ?? 'flush';
-  const root = cn(accordionVariants({ variant: v }), className);
+  const [open, setOpen] = useControllableState<string[]>({
+    value: value === undefined ? undefined : toOpenList(value),
+    defaultValue: toOpenList(defaultValue),
+    onChange: next => onValueChange?.(type === 'multiple' ? next : (next[0] ?? '')),
+  });
+  const look: AccordionLook = { variant: v, tone: toTone2(tone), size, radius: toRadius2(radius), shadow: toShadow2(shadow), open };
+  const root = cn(accordionVariants({ variant: v, gap }), className);
   return (
-    <LookCtx.Provider value={{ variant: v, tone, size, radius, shadow }}>
+    <LookCtx.Provider value={look}>
       {type === 'multiple' ? (
         <A.Root
           type="multiple" data-slot="accordion" data-variant={v} className={root} disabled={disabled}
-          {...defined({
-            value: value === undefined ? undefined : ([] as string[]).concat(value),
-            defaultValue: defaultValue === undefined ? undefined : ([] as string[]).concat(defaultValue),
-            onValueChange,
-          })}
-          {...props}
+          value={open} onValueChange={next => setOpen(next)} {...props}
         >{children}</A.Root>
       ) : (
         <A.Root
           type="single" data-slot="accordion" data-variant={v} className={root} disabled={disabled} collapsible={collapsible}
-          {...defined({
-            value: Array.isArray(value) ? value[0] : value,
-            defaultValue: Array.isArray(defaultValue) ? defaultValue[0] : defaultValue,
-            onValueChange,
-          })}
-          {...props}
+          value={open[0] ?? ''} onValueChange={next => setOpen(next === '' ? [] : [next])} {...props}
         >{children}</A.Root>
       )}
     </LookCtx.Provider>
@@ -68,9 +90,18 @@ export function Accordion({ type = 'single', variant, tone, radius, shadow, size
 
 export interface AccordionItemProps extends ComponentProps<typeof A.Item> {}
 
-export function AccordionItem({ className, ...props }: AccordionItemProps) {
-  const { variant, tone, radius, shadow } = useContext(LookCtx);
-  return <A.Item data-slot="accordion-item" className={cn(accordionItemVariants({ variant, tone, radius, shadow }), className)} {...props} />;
+export function AccordionItem({ value, className, ...props }: AccordionItemProps) {
+  const { variant, tone, radius, shadow, open } = useContext(LookCtx);
+  const isOpen = open.includes(value);
+  return (
+    <ItemCtx.Provider value={{ open: isOpen }}>
+      <A.Item
+        value={value} data-slot="accordion-item"
+        className={cn(accordionItemVariants({ variant, tone, radius: radius ?? (variant === 'flush' ? 'none' : 'md'), shadow }), className)}
+        {...props}
+      />
+    </ItemCtx.Provider>
+  );
 }
 
 export interface AccordionTriggerProps extends ComponentProps<typeof A.Trigger> {
@@ -91,17 +122,15 @@ export function AccordionTrigger({ icon, accessory, className, children, ...prop
       >
         {icon ? <span data-slot="accordion-icon" aria-hidden className={cn('inline-flex size-icon-sm [&_svg]:size-full', accordionGlyphVariants({ tone }))}>{icon}</span> : null}
         {children}
-        {/* A Badge accessory drops its fill and tone with the disabled trigger: filled tones take disabled fill and text, the outline
-            tone keeps no fill and takes the disabled border, the agent badge loses its rim and its orb stops in the disabled colour. */}
+        {/* A Badge accessory drops its fill and tone with the disabled trigger: every badge takes the disabled fill and text,
+            and an outline badge keeps no fill and takes the disabled border. */}
         {accessory ? (
           <span
             data-slot="accordion-accessory"
             className={cn(
               'ms-6 inline-flex',
-              'group-disabled:[&_[data-slot=badge]]:bg-disabled-fill group-disabled:[&_[data-slot=badge]]:text-disabled-text',
-              'group-disabled:[&_[data-slot=badge][data-variant=outline]]:bg-transparent group-disabled:[&_[data-slot=badge][data-variant=outline]]:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
-              'group-disabled:[&_[data-slot=badge][data-tone=agent]]:after:hidden',
-              'group-disabled:[&_[data-slot=badge-orb]]:[animation:none] group-disabled:[&_[data-slot=badge-orb]]:[background:var(--cs-color-disabled-text)]',
+              'group-disabled:[&_[data-slot=badge]]:bg-surface-muted group-disabled:[&_[data-slot=badge]]:text-text-disabled',
+              'group-disabled:[&_[data-slot=badge][data-variant=outline]]:bg-transparent group-disabled:[&_[data-slot=badge][data-variant=outline]]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
             )}
           >{accessory}</span>
         ) : null}
@@ -113,12 +142,17 @@ export function AccordionTrigger({ icon, accessory, className, children, ...prop
 
 export interface AccordionContentProps extends ComponentProps<typeof A.Content> {}
 
-/** Mounted while open; on close Radix keeps it until the collapse animation ends. */
+/** The body. Radix keeps the region mounted (forceMount) so the close can run; the Collapse preset animates its height from
+ *  the motion presets (open: layout duration, panel ease; close: exit-layout duration, standard ease) and unmounts the body
+ *  once closed. Reduced motion switches at once. */
 export function AccordionContent({ className, children, ...props }: AccordionContentProps) {
   const { variant } = useContext(LookCtx);
+  const { open } = useContext(ItemCtx);
   return (
-    <A.Content data-slot="accordion-content" className={cn(accordionContentVariants({ variant }), className)} {...props}>
-      {children}
+    <A.Content forceMount {...props}>
+      <Collapse open={open}>
+        <div data-slot="accordion-content" className={cn(accordionContentVariants({ variant }), className)}>{children}</div>
+      </Collapse>
     </A.Content>
   );
 }

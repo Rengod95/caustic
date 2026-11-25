@@ -2,18 +2,22 @@
 import { Check, MessageCircleQuestion, ShieldCheck, X } from '../../icons/index.ts';
 import { Fragment, useId, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { BlockRadius2, Shadow2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import { DotOrb } from '../../effects/dot-orb.tsx';
 import { Badge } from '../badge/badge.tsx';
 import { Button } from '../button/button.tsx';
 import { Card } from '../card/card.tsx';
 import {
   agentRequestBodyVariants, agentRequestButtonSize, agentRequestCardVariants, agentRequestCountVariants, agentRequestFooterVariants, agentRequestHeaderVariants,
-  agentRequestHeadingVariants, agentRequestIconVariants, agentRequestOrbVariants, agentRequestPendingGlow, agentRequestProposalVariants, agentRequestProseVariants,
-  agentRequestReviewVariants, agentRequestSubtitleVariants, agentRequestSummaryVariants, agentRequestTitleVariants,
-  type AgentRequestKind, type AgentRequestStatus,
+  agentRequestHeadingVariants, agentRequestIconVariants, agentRequestOrbClass, agentRequestProposalVariants, agentRequestProseVariants, agentRequestReviewVariants,
+  agentRequestSubtitleVariants, agentRequestSummaryVariants, agentRequestTitleVariants, toRadius2, toShadow2, toTone2,
+  type AgentRequestKind, type AgentRequestLegacyRadius, type AgentRequestLegacyShadow, type AgentRequestLegacyTone, type AgentRequestStatus,
 } from './agent-request.variants.ts';
 
 export type { AgentRequestKind, AgentRequestStatus };
+
+/** The sizes of the request: its padding, type and action buttons. */
+export type AgentRequestSize = Exclude<Size2, 'xl'>;
 
 /** One outcome button. primary = the confirming action (ink); secondary = the quiet alternative; danger = the refusal. */
 export interface AgentRequestAction {
@@ -30,13 +34,26 @@ export const agentRequestDefaultActions: Record<AgentRequestKind, AgentRequestAc
   permission: [{ id: 'deny', label: 'Deny', tone: 'danger' }, { id: 'always', label: 'Always for this project', tone: 'secondary' }, { id: 'once', label: 'Allow once', tone: 'primary' }],
 };
 
-export interface AgentRequestProps extends Omit<ComponentProps<'div'>, 'title'>, CommonProps {
+/** The corner each kind takes when `radius` is unset (2.0 names; a composite takes BlockRadius2, never full). */
+const kindRadius: Record<AgentRequestKind, BlockRadius2> = { proposal: 'md', review: 'lg', permission: 'md', question: 'md' };
+
+export interface AgentRequestProps extends Omit<ComponentProps<'div'>, 'title'> {
   /** proposal (plan mode: orb, "Proposal · " lead-in, footer band), review (floating panel: orb, count title), permission (shield tile) or question (the agent asks; info tile, free body for the choices). */
   kind?: AgentRequestKind;
   /** The quiet lead-in before the title, joined with " · ". Unset: "Proposal" for a proposal, none for the other kinds. Pass "" for none. */
   lead?: string;
   /** pending = the question; answered, allowed or denied collapse it into the one-line record (no actions). */
   status?: AgentRequestStatus;
+  /** Status colour: the edge (proposal, review), the tile (permission, question, record) and the soft faces. Unset follows the kind: neutral (proposal, review), warning (permission), info (question), success (record), neutral (denied record). */
+  tone?: Tone2 | AgentRequestLegacyTone;
+  /** Emphasis. Unset = solid. */
+  variant?: Variant2;
+  /** Corner of the root. Unset keeps the kind's own: proposal md, review lg, permission and question md. */
+  radius?: BlockRadius2 | AgentRequestLegacyRadius;
+  /** Elevation of the root. A floating review panel takes lg unless set; the resting kinds keep their hairline unless a level is set, which takes its place. */
+  shadow?: Shadow2 | AgentRequestLegacyShadow;
+  /** Padding, type and action buttons. */
+  size?: AgentRequestSize;
   /** The request (proposal: the plan name after "Proposal · "), or the outcome on the record. */
   title: ReactNode;
   /** The line under the title (source, consequence and undo), or the record detail on the title line. */
@@ -59,44 +76,40 @@ const buttonLook = (kind: AgentRequestKind, tone: AgentRequestAction['tone']) =>
 };
 
 /**
- * An agent request in the transcript, on Card: a plan-mode proposal, a batch review, or a permission prompt. Header
- * (orb or tile, title, subtitle, badge), free body and a row of outcome buttons; once answered it collapses into a quiet
- * one-line record.
+ * An agent request in the transcript: a plan-mode proposal, a batch review, or a permission prompt. Header (orb or tile,
+ * title, subtitle, badge), free body and a row of outcome buttons; once answered it collapses into a quiet one-line record.
  */
 export function AgentRequest({
   kind = 'proposal', lead, status = 'pending', tone: toneProp, variant, radius, shadow, size, title, subtitle, badge, actions, onAction, className, children, ...props
 }: AgentRequestProps) {
   const titleId = useId();
-  const s = size ?? 'md';
+  const s: AgentRequestSize = size ?? 'md';
   const record = status !== 'pending';
   const prefix = record ? '' : (lead ?? (kind === 'proposal' ? 'Proposal' : ''));
-  // question wears the permission card (tile, 2xl, compact inset) with an info tile.
+  // question wears the permission card (tile, md radius, compact inset) with an info tile; a record is the permission card too.
   const k: AgentRequestKind = record ? 'permission' : kind;
-  const tone = toneProp ?? (record ? (status === 'denied' ? 'neutral' : 'success') : kind === 'question' ? 'info' : kind === 'permission' ? 'warning' : 'agent');
-  // The spectrum rim (Card variant agent) marks a pending agent proposal or review; ghost drops it with the elevation.
-  const rim = !record && kind !== 'permission' && kind !== 'question' && tone === 'agent' && variant !== 'ghost';
+  const v: Variant2 = variant ?? 'solid';
+  const tone: Tone2 = toTone2(toneProp) ?? (record ? (status === 'denied' ? 'neutral' : 'success') : kind === 'question' ? 'info' : kind === 'permission' ? 'warning' : 'neutral');
+  const r: BlockRadius2 = toRadius2(radius) ?? kindRadius[k];
+  // A floating review panel takes its height shadow; ghost drops it. The resting kinds keep their hairline.
+  const sh: Shadow2 = toShadow2(shadow) ?? (k === 'review' && v !== 'ghost' ? 'lg' : 'none');
   const list = record ? [] : (actions ?? agentRequestDefaultActions[kind]);
 
   let skin: string;
-  if (k === 'proposal') skin = agentRequestProposalVariants({ tone, variant, size: s, radius: radius ?? null, shadow: shadow ?? null });
-  else if (k === 'review') {
-    // The glow is the pending cue of the rim; another elevation, or a ghost panel, keeps its own depth.
-    skin = cn(agentRequestReviewVariants({ tone, variant, size: s, radius: radius ?? null, shadow: shadow ?? null }), rim && (shadow == null || shadow === '4') && agentRequestPendingGlow);
-  } else {
-    // Unset shadow follows the status: a pending prompt is on elevation 2, a record is flat (its hairline is the depth cue).
-    const sh = shadow ?? (!record && variant !== 'ghost' ? '2' : 'none');
-    skin = agentRequestCardVariants({ status, tone, variant, radius, shadow: sh, size: s });
-  }
+  if (k === 'proposal') skin = agentRequestProposalVariants({ tone, variant: v, radius: r, shadow: sh, size: s });
+  else if (k === 'review') skin = agentRequestReviewVariants({ tone, variant: v, radius: r, shadow: sh, size: s });
+  else skin = agentRequestCardVariants({ status, tone, variant: v, radius: r, shadow: sh, size: s });
 
   const leadEl = record
     ? <span data-slot="agent-request-icon" aria-hidden className={agentRequestIconVariants({ tone, record: true })}>{status === 'denied' ? <X /> : <Check />}</span>
-    : kind === 'permission' || kind === 'question'
-      ? <span data-slot="agent-request-icon" aria-hidden className={agentRequestIconVariants({ tone, record: false })}>{kind === 'question' ? <MessageCircleQuestion /> : <ShieldCheck />}</span>
-      : <span data-slot="agent-request-orb" aria-hidden className={agentRequestOrbVariants({ kind })} />;
+    : k === 'permission' || k === 'question'
+      ? <span data-slot="agent-request-icon" aria-hidden className={agentRequestIconVariants({ tone, record: false })}>{k === 'question' ? <MessageCircleQuestion /> : <ShieldCheck />}</span>
+      // A waiting request: the orb stands still (FOUNDATION: the beam stops while the agent waits for the person).
+      : <span data-slot="agent-request-orb" aria-hidden className={agentRequestOrbClass}><DotOrb state="listening" tone="ink" kind="mark" size={k === 'review' ? 20 : 14} live={false} /></span>;
 
   const lastDanger = k === 'proposal' ? -1 : list.reduce((at, a, i) => (a.tone === 'danger' && i === at + 1 ? i : at), -1);
   const footer = list.length > 0 && (
-    <div data-slot="agent-request-footer" className={agentRequestFooterVariants({ kind: k, rim: rim && k === 'proposal', size: s })}>
+    <div data-slot="agent-request-footer" className={agentRequestFooterVariants({ kind: k, size: s })}>
       {list.map((a, i) => (
         <Fragment key={a.id}>
           <Button
@@ -114,10 +127,10 @@ export function AgentRequest({
 
   return (
     <Card
-      variant={rim ? 'agent' : 'plain'} size={s}
-      role={kind === 'review' && !record ? 'dialog' : 'group'} aria-modal={kind === 'review' && !record ? false : undefined} aria-labelledby={titleId}
+      variant="plain" size={s}
+      role={k === 'review' ? 'dialog' : 'group'} aria-modal={k === 'review' ? false : undefined} aria-labelledby={titleId}
       data-slot="agent-request" data-kind={kind} data-status={status} data-tone={tone}
-      className={cn(skin, 'transition-control', kind === 'review' ? 'animate-enter enter-scale' : 'animate-rise', className)}
+      className={cn(skin, 'transition-control', k === 'review' ? 'animate-enter enter-scale' : 'animate-rise', className)}
       {...props}
     >
       <div data-slot="agent-request-header" className={cn(agentRequestHeaderVariants({ kind: k, record, size: s }))}>

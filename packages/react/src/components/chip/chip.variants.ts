@@ -1,7 +1,9 @@
 import { cva } from 'class-variance-authority';
+import { subtleEdgeClass } from '../../lib/common-props.ts';
 
 // Chip (2.0). Emphasis (variant) and status hue (tone) share one matrix; the state layers come last.
-// Rest: solid = ink (surface-inverse, text-inverse); soft = surface-muted; outline = inner 1px edge (shadow-edge, or the
+// Rest: solid = ink (surface-inverse, text-inverse); subtle = soft (surface-muted) plus a 1px inside edge in the tone
+// (border when neutral); soft = surface-muted; outline = inner 1px edge (shadow-edge, or the
 // tone's -edge); ghost = no fill or edge; dashed = dashed outline (border-strong, or the tone's -edge); surface = surface
 // with a hairline edge (the token form's face).
 // On (aria-pressed): a neutral chip inverts to ink and drops its edge, like a selected item; surface inverts in every tone.
@@ -22,6 +24,7 @@ export const chipVariants = cva(
   {
     variants: {
       variant: {
+        subtle: 'bg-surface-muted text-text disabled:bg-surface-muted disabled:shadow-none disabled:inset-ring-transparent',
         soft: 'bg-surface-muted text-text disabled:bg-surface-muted disabled:shadow-none',
         outline: 'bg-transparent text-text shadow-edge focus-visible:shadow-[inset_0_0_0_1px_var(--color-border),var(--cs-focus)] disabled:bg-transparent disabled:shadow-[inset_0_0_0_1px_var(--color-border-subtle)]',
         solid: 'bg-surface-inverse text-text-inverse aria-pressed:not-disabled:bg-[linear-gradient(var(--color-fill-hover),var(--color-fill-hover))] disabled:bg-surface-muted disabled:shadow-none [&_[data-slot=chip-count]]:text-inherit',
@@ -46,9 +49,18 @@ export const chipVariants = cva(
       interactive: { true: 'cursor-pointer press', false: '' },
     },
     compoundVariants: [
-      // Neutral: soft, outline, dashed and ghost invert on; surface inverts in every tone (below).
-      { variant: ['soft', 'outline', 'dashed', 'ghost'], tone: 'neutral', className: inverted },
+      // Neutral: subtle, soft, outline, dashed and ghost invert on; surface inverts in every tone (below).
+      { variant: ['subtle', 'soft', 'outline', 'dashed', 'ghost'], tone: 'neutral', className: inverted },
       { variant: 'surface', className: inverted },
+
+      // subtle × tone: the soft wash (surface-muted when neutral) with the tone's 1px inside edge at rest. The edge is inset
+      // ring, which shadow-none does not clear, so a neutral subtle chip drops it on (inverted) and pressed states itself.
+      // A hued subtle chip keeps its edge when on: the check marks the on state.
+      { variant: 'subtle', tone: 'neutral', className: `${subtleEdgeClass.neutral} aria-pressed:not-disabled:inset-ring-transparent` },
+      { variant: 'subtle', tone: 'success', className: `bg-success-wash text-success-text ${subtleEdgeClass.success}` },
+      { variant: 'subtle', tone: 'warning', className: `bg-warning-wash text-warning-text ${subtleEdgeClass.warning}` },
+      { variant: 'subtle', tone: 'danger', className: `bg-danger-wash text-danger-text ${subtleEdgeClass.danger}` },
+      { variant: 'subtle', tone: 'info', className: `bg-info-wash text-info-text ${subtleEdgeClass.info}` },
 
       // soft × tone: the wash; on adds the tone's 1px edge.
       { variant: 'soft', tone: 'success', className: 'bg-success-wash text-success-text aria-pressed:not-disabled:shadow-[inset_0_0_0_1px_var(--color-success-edge)] aria-pressed:not-disabled:focus-visible:shadow-[inset_0_0_0_1px_var(--color-success-edge),var(--cs-focus)]' },

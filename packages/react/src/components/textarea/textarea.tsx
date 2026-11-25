@@ -6,15 +6,15 @@ import { useFieldContext } from '../field/field-context.ts';
 import { fieldTone, fieldVariant, legacyFrameClass, type FieldSize, type LegacyFieldVariant, type LegacyTone } from '../input/input.variants.ts';
 import { textareaControlVariants, textareaVariants } from './textarea.variants.ts';
 
-/** Field emphasis (2.0): outline (default) or soft. */
-export type TextareaVariant = 'outline' | 'soft';
+/** Field emphasis (2.0): outline (default), subtle (soft with a tone edge), or soft. */
+export type TextareaVariant = 'outline' | 'subtle' | 'soft';
 
 export interface TextareaProps extends Omit<ComponentProps<'textarea'>, 'size' | 'value' | 'defaultValue'> {
   /** Field size: md and lg are form fields, sm and xs the inspector size. */
   size?: FieldSize;
   /** Status colour: the edge of outline, the wash of soft. Neutral is the default. */
   tone?: Tone2 | LegacyTone;
-  /** Field emphasis: outline (default) or soft. */
+  /** Field emphasis: outline (default), subtle or soft. */
   variant?: TextareaVariant | LegacyFieldVariant;
   /** @deprecated 1.0 radius, removed in phase 5. Keeps its look through the nearest 2.0 radius. */
   radius?: Radius;

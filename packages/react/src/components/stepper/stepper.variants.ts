@@ -148,12 +148,14 @@ export const stepperParticleClass = 'absolute start-(--x) top-(--y) block size-2
 export const stepperParticleBusyClass = 'animate-breathe';
 
 // Light of reached steps (variant): soft (default) text-secondary grooves under a text separator, solid the tone solid
-// throughout, ghost no light (the marks alone tell progress).
+// throughout, ghost no light (the marks alone tell progress). subtle lights as soft does: a groove is 1px wide and has no room
+// for the inside edge that subtle adds to a face, so an edge would replace the light.
 export const stepperLightVariants = cva('', {
   variants: {
     variant: {
-      soft: '[--stepper-lit:var(--cs-color-text-secondary)]',
       solid: '[--stepper-lit:var(--tone-solid)]',
+      subtle: '[--stepper-lit:var(--cs-color-text-secondary)]',
+      soft: '[--stepper-lit:var(--cs-color-text-secondary)]',
       ghost: '[--stepper-lit:var(--cs-color-border-strong)]',
       checklist: '',
     },

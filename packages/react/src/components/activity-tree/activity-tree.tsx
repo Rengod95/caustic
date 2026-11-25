@@ -1,10 +1,18 @@
 'use client';
 import { CallArrow, ChevronDown, Circle, CircleAlert, CircleCheck, CircleHelp, Minus } from '../../icons/index.ts';
 import { useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { DotOrb } from '../../effects/dot-orb.tsx';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
-import { activityCallGlyphVariants, activityCallVariants, activityLabelVariants, activityOrbVariants, activityChevronVariants, activityStepGlyphVariants, activityStepVariants, activityToggleVariants, activityTreeVariants, activityWorkerOrbVariants } from './activity-tree.variants.ts';
+import { shadow2Class, type BlockRadius2, type Gap2, type Shadow2, type Size2, type Tone2 } from '../../lib/common-props.ts';
+import {
+  activityCallGlyphVariants, activityCallVariants, activityChevronVariants, activityLabelVariants, activityListVariants, activityOrbVariants,
+  activityStepGlyphVariants, activityStepVariants, activityToggleVariants, activityTreeVariants,
+  toBlockRadius2, toShadow2, toTone2, toVariant2, type ActivityVariant, type LegacyRadius, type LegacyShadow, type LegacyTone, type LegacyVariant,
+} from './activity-tree.variants.ts';
+
+/** The row sizes: the tree has no xl step. */
+type RowSize = Exclude<Size2, 'xl'>;
 
 export interface ActivityNode {
   id: string;
@@ -29,7 +37,7 @@ export interface ActivityNode {
   unassigned?: boolean;
 }
 
-export interface ActivityTreeProps extends Omit<ComponentProps<'div'>, 'children'>, CommonProps {
+export interface ActivityTreeProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** In run order; calls follow the step they belong to, an unassigned call sits where it ran. */
   nodes: ActivityNode[];
   /** Shows the worker line. */
@@ -43,15 +51,29 @@ export interface ActivityTreeProps extends Omit<ComponentProps<'div'>, 'children
   /** Drops the box whatever variant says (same as ghost), for use inside a well or panel that already draws one. */
   bare?: boolean;
   'aria-label'?: string;
-  // Common props (lib/common-props.ts): variant boxes the tree (ghost = bare, default), tone colours the box and the
-  // call glyphs, radius and shadow shape the box, size steps the rows (md = 28px ui-dense).
+  /** Space between the rows: auto (the default) keeps them flush; a token sets none 0, xs 4, sm 8, md 12, lg 16, xl 24. */
+  gap?: Gap2;
+  /** Colour of the box and of the call glyphs. neutral is grey; a status tone takes its wash (soft, subtle) or edge (outline). */
+  tone?: Tone2 | LegacyTone;
+  /** Box emphasis: ghost (default) is the bare tree; soft, subtle and outline draw the box. */
+  variant?: ActivityVariant | LegacyVariant;
+  /** Corner radius of the box (md by default). */
+  radius?: BlockRadius2 | LegacyRadius;
+  /** Row height and type: xs, sm, md (default) or lg. */
+  size?: RowSize;
+  /** @deprecated 1.0 value, removed in phase 5. Not in the spec: the box is not floating. */
+  shadow?: Shadow2 | LegacyShadow;
 }
 
 const metaClass = 'text-caption tabular-nums text-text-tertiary';
 
 /** The plan as a tree with tool calls attached to the step that made them. Read-only. */
-export function ActivityTree({ nodes, worker, failedLabel = 'Failed', pendingLabel = 'Pending', skippedLabel = 'Skipped', tone, variant, radius, shadow, size, bare = false, className, 'aria-label': ariaLabel = 'Agent activity', ...props }: ActivityTreeProps) {
+export function ActivityTree({
+  nodes, worker, failedLabel = 'Failed', pendingLabel = 'Pending', skippedLabel = 'Skipped', gap, tone, variant, radius, shadow, size, bare = false, className, 'aria-label': ariaLabel = 'Agent activity', ...props
+}: ActivityTreeProps) {
   const busy = nodes.some(n => n.kind === 'step' && n.status === 'active');
+  const boxShadow = toShadow2(shadow);
+  const boxTone = toTone2(tone) ?? 'neutral';
   const listRef = useRef<HTMLUListElement>(null);
   // Rows of the first paint stay still; a row or the worker line that appears later rises in.
   const [firstPaint] = useState(() => new Set(nodes.map(n => n.id)));
@@ -68,8 +90,12 @@ export function ActivityTree({ nodes, worker, failedLabel = 'Failed', pendingLab
   // Calls follow the step they belong to; an unassigned call matches no step and stays visible.
   let owner: ActivityNode | undefined;
   return (
-    <div data-slot="activity-tree" aria-label={ariaLabel} aria-busy={busy || undefined} className={cn(activityTreeVariants({ variant: bare ? 'ghost' : variant, tone, radius, shadow }), className)} {...props}>
-      <ul ref={listRef} data-slot="activity-tree-list" role="list" className="m-0 grid list-none gap-0 p-0">
+    <div
+      data-slot="activity-tree" aria-label={ariaLabel} aria-busy={busy || undefined}
+      className={cn(activityTreeVariants({ variant: bare ? 'ghost' : toVariant2(variant), tone: boxTone, radius: toBlockRadius2(radius) }), boxShadow && boxShadow !== 'none' && shadow2Class[boxShadow], className)}
+      {...props}
+    >
+      <ul ref={listRef} data-slot="activity-tree-list" role="list" className={activityListVariants({ gap })}>
         {nodes.map(n => {
           if (n.kind === 'step') owner = n;
           else if (!n.unassigned && owner?.collapsible && folded.has(owner.id)) return null;
@@ -85,7 +111,7 @@ export function ActivityTree({ nodes, worker, failedLabel = 'Failed', pendingLab
             return (
               <li key={n.id} data-node-id={n.id} data-slot="activity-tree-step" data-status={status} className={activityStepVariants({ size, rise })}>
                 {active
-                  ? <span data-slot="activity-tree-orb" aria-hidden className={activityOrbVariants()} />
+                  ? <span data-slot="activity-tree-orb" aria-hidden className={activityOrbVariants()}><DotOrb state="working" tone="ink" kind="progress" size={12} /></span>
                   : <span data-slot="activity-tree-step-glyph" aria-hidden className={activityStepGlyphVariants({ state: failed ? 'failed' : quiet ? 'quiet' : 'done' })}>{failed ? <CircleAlert /> : status === 'pending' ? <Circle /> : status === 'skipped' ? <Minus /> : <CircleCheck />}</span>}
                 {n.collapsible
                   ? <button type="button" data-slot="activity-tree-toggle" aria-expanded={open} className={activityToggleVariants()} onClick={() => toggle(n)}>{label}<ChevronDown aria-hidden className={activityChevronVariants({ open })} /></button>
@@ -94,7 +120,7 @@ export function ActivityTree({ nodes, worker, failedLabel = 'Failed', pendingLab
               </li>
             );
           }
-          const glyph = <span data-slot="activity-tree-call-glyph" aria-hidden className={cn(activityCallGlyphVariants({ tone, failed: n.failed }))}>{n.failed ? <CircleAlert /> : n.unassigned ? <CircleHelp /> : <CallArrow />}</span>;
+          const glyph = <span data-slot="activity-tree-call-glyph" aria-hidden className={cn(activityCallGlyphVariants({ tone: boxTone, failed: n.failed }))}>{n.failed ? <CircleAlert /> : n.unassigned ? <CircleHelp /> : <CallArrow />}</span>;
           const name = <span data-slot="activity-tree-name" className="font-mono text-code-sm text-text-secondary"><span className="sr-only">{n.failed ? `Tool call ${failedLabel.toLowerCase()}` : 'Tool call'}: </span>{n.label}</span>;
           const meta = n.meta != null && <span data-slot="activity-tree-meta" className={cn(metaClass, n.failed && 'text-danger-text')}>{n.meta}</span>;
           // An unassigned call is the same row as any call, in run order (owner 2026-10-27); only its slot and glyph differ.
@@ -104,8 +130,8 @@ export function ActivityTree({ nodes, worker, failedLabel = 'Failed', pendingLab
         })}
       </ul>
       {worker && (
-        <div data-slot="activity-tree-worker" className={cn('flex items-center gap-8 rounded-md bg-bg-inset px-10 py-8 text-small font-normal text-text-primary', !workerAtMount && 'animate-rise')}>
-          <span data-slot="activity-tree-worker-orb" aria-hidden className={activityWorkerOrbVariants()} />
+        <div data-slot="activity-tree-worker" className={cn('flex items-center gap-8 rounded-md bg-bg-sunken px-10 py-8 text-small font-normal text-text', !workerAtMount && 'animate-rise')}>
+          <span data-slot="activity-tree-worker-orb" aria-hidden className="inline-flex flex-none"><DotOrb state="working" tone="ink" kind="progress" size={12} live={busy} /></span>
           <b data-slot="activity-tree-worker-name" className="font-medium">{worker.name}</b>
           {worker.meta != null && <span data-slot="activity-tree-worker-meta" className={cn('ml-auto', metaClass)}>{worker.meta}</span>}
         </div>

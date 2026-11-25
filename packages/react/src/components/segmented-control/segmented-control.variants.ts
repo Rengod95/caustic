@@ -1,10 +1,11 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radius2Class, type Radius2, type Shadow2, type Tone2 } from '../../lib/common-props.ts';
+import { radius2Class, subtleEdgeClass, type Radius2, type Shadow2, type Tone2 } from '../../lib/common-props.ts';
 
 // Foundation 2.0. variant is the track and selection treatment (the deprecated appearance maps onto it: raised = solid,
 // outline = outline, subtle = ghost):
 //   solid   sunken bg-sunken track with a border-subtle edge; the checked segment is the raised thumb: surface-raised with
 //           one height shadow (shadow-sm, elevation 1 in 1.0; the 1.0 hairline is dropped, FOUNDATION 깊이 keeps one depth)
+//   subtle  soft plus a 1px tone edge (neutral: border) on the track and on the checked segment or thumb
 //   soft    sunken bg-sunken track, no edge; the checked segment is the tone wash (neutral: fill-selected)
 //   outline transparent track with a border edge; the checked segment is flat fill-selected (tone wash)
 //   ghost   no track; the checked segment is flat fill-selected (tone wash)
@@ -18,6 +19,7 @@ export const segmentedControlVariants = cva(
     variants: {
       variant: {
         solid: '',
+        subtle: 'shadow-none',
         soft: 'shadow-none',
         outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
         ghost: 'bg-transparent shadow-none',
@@ -29,6 +31,14 @@ export const segmentedControlVariants = cva(
       radius: radius2Class,
       shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
     },
+    // subtle's 1px tone edge on the track. The track is always painted, so it takes no state gate.
+    compoundVariants: [
+      { variant: 'subtle', tone: 'neutral', className: subtleEdgeClass.neutral },
+      { variant: 'subtle', tone: 'success', className: subtleEdgeClass.success },
+      { variant: 'subtle', tone: 'warning', className: subtleEdgeClass.warning },
+      { variant: 'subtle', tone: 'danger', className: subtleEdgeClass.danger },
+      { variant: 'subtle', tone: 'info', className: subtleEdgeClass.info },
+    ],
     defaultVariants: { variant: 'solid', tone: 'neutral', radius: 'md', shadow: 'none', size: 'md', orientation: 'horizontal' },
   },
 );
@@ -41,9 +51,9 @@ export const segmentedItemVariants = cva(
     'hover:text-text focus-visible:shadow-focus',
     'data-[state=checked]:text-text data-[state=checked]:focus-visible:shadow-focus',
     // Disabled is a colour, not opacity: the label takes text-disabled and a checked segment flattens to surface-muted.
-    'disabled:pointer-events-none disabled:text-text-disabled disabled:data-[state=checked]:bg-surface-muted disabled:data-[state=checked]:text-text-disabled disabled:data-[state=checked]:shadow-none',
+    'disabled:pointer-events-none disabled:text-text-disabled disabled:data-[state=checked]:bg-surface-muted disabled:data-[state=checked]:text-text-disabled disabled:data-[state=checked]:shadow-none disabled:data-[state=checked]:inset-ring-0',
     // While the thumb slides (data-moving on the track) the checked segment has no fill of its own and nothing transitions.
-    'group-data-[moving]/seg:transition-none group-data-[moving]/seg:data-[state=checked]:bg-transparent group-data-[moving]/seg:data-[state=checked]:shadow-none',
+    'group-data-[moving]/seg:transition-none group-data-[moving]/seg:data-[state=checked]:bg-transparent group-data-[moving]/seg:data-[state=checked]:shadow-none group-data-[moving]/seg:data-[state=checked]:inset-ring-0',
     '[&_svg]:shrink-0',
   ],
   {
@@ -51,6 +61,7 @@ export const segmentedItemVariants = cva(
       variant: {
         // Solid: the segment thumb (surface-raised, one height shadow). The others: a flat selection fill (compound variants).
         solid: 'data-[state=checked]:bg-surface-raised data-[state=checked]:shadow-sm',
+        subtle: '',
         soft: '',
         outline: '',
         ghost: '',
@@ -78,6 +89,13 @@ export const segmentedItemVariants = cva(
       { variant: ['soft', 'outline', 'ghost'], tone: 'warning', className: 'data-[state=checked]:bg-warning-wash data-[state=checked]:text-warning-text' },
       { variant: ['soft', 'outline', 'ghost'], tone: 'danger', className: 'data-[state=checked]:bg-danger-wash data-[state=checked]:text-danger-text' },
       { variant: ['soft', 'outline', 'ghost'], tone: 'info', className: 'data-[state=checked]:bg-info-wash data-[state=checked]:text-info-text' },
+      // subtle: the soft selection with a 1px tone edge on the checked segment. Its edge is gated like the fill, drops while the
+      // thumb slides (the thumb draws the edge then) and drops when disabled (base classes above).
+      { variant: 'subtle', tone: 'neutral', className: 'data-[state=checked]:bg-fill-selected data-[state=checked]:inset-ring data-[state=checked]:inset-ring-border' },
+      { variant: 'subtle', tone: 'success', className: 'data-[state=checked]:bg-success-wash data-[state=checked]:text-success-text data-[state=checked]:inset-ring data-[state=checked]:inset-ring-success-edge' },
+      { variant: 'subtle', tone: 'warning', className: 'data-[state=checked]:bg-warning-wash data-[state=checked]:text-warning-text data-[state=checked]:inset-ring data-[state=checked]:inset-ring-warning-edge' },
+      { variant: 'subtle', tone: 'danger', className: 'data-[state=checked]:bg-danger-wash data-[state=checked]:text-danger-text data-[state=checked]:inset-ring data-[state=checked]:inset-ring-danger-edge' },
+      { variant: 'subtle', tone: 'info', className: 'data-[state=checked]:bg-info-wash data-[state=checked]:text-info-text data-[state=checked]:inset-ring data-[state=checked]:inset-ring-info-edge' },
     ],
     defaultVariants: { variant: 'solid', tone: 'neutral', size: 'md', orientation: 'horizontal' },
   },
@@ -95,12 +113,13 @@ export const segmentedThumbVariants = cva(
     '[transition-duration:var(--cs-duration-snappy),var(--cs-duration-snappy),var(--cs-duration-snappy),var(--cs-duration-instant)]',
     '[transition-delay:var(--cs-duration-instant),var(--cs-duration-instant),var(--cs-duration-instant),var(--cs-duration-quick)]',
     'group-data-[moving]/seg:opacity-100 group-data-[moving]/seg:[transition-delay:var(--cs-duration-instant)]',
-    'group-has-[[role=radio][data-state=checked]:disabled]/seg:bg-surface-muted group-has-[[role=radio][data-state=checked]:disabled]/seg:shadow-none',
+    'group-has-[[role=radio][data-state=checked]:disabled]/seg:bg-surface-muted group-has-[[role=radio][data-state=checked]:disabled]/seg:shadow-none group-has-[[role=radio][data-state=checked]:disabled]/seg:inset-ring-0',
   ],
   {
     variants: {
       variant: {
         solid: 'bg-surface-raised shadow-sm',
+        subtle: '',
         soft: '',
         outline: '',
         ghost: '',
@@ -113,6 +132,12 @@ export const segmentedThumbVariants = cva(
       { variant: ['soft', 'outline', 'ghost'], tone: 'warning', className: 'bg-warning-wash' },
       { variant: ['soft', 'outline', 'ghost'], tone: 'danger', className: 'bg-danger-wash' },
       { variant: ['soft', 'outline', 'ghost'], tone: 'info', className: 'bg-info-wash' },
+      // subtle's thumb is invisible at rest (opacity 0), so its edge takes no state gate.
+      { variant: 'subtle', tone: 'neutral', className: `bg-fill-selected ${subtleEdgeClass.neutral}` },
+      { variant: 'subtle', tone: 'success', className: `bg-success-wash ${subtleEdgeClass.success}` },
+      { variant: 'subtle', tone: 'warning', className: `bg-warning-wash ${subtleEdgeClass.warning}` },
+      { variant: 'subtle', tone: 'danger', className: `bg-danger-wash ${subtleEdgeClass.danger}` },
+      { variant: 'subtle', tone: 'info', className: `bg-info-wash ${subtleEdgeClass.info}` },
     ],
     defaultVariants: { tone: 'neutral' },
   },

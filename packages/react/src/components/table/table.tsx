@@ -57,9 +57,9 @@ export interface TableProps extends Omit<ComponentProps<'div'>, 'children'> {
   pagerLabel?: string;
   /** Caps the scroll area height in px; the body then scrolls under the sticky header. Unset, the table grows with its rows. */
   maxHeight?: number;
-  /** Status colour of the container edge (outline) or fill (soft). Neutral is the hairline colour. */
+  /** Status colour of the container edge (outline, subtle) or fill (subtle, soft). Neutral is the hairline colour. */
   tone?: Tone2 | TableLegacyTone;
-  /** outline: surface with a 1px edge (default); soft: tone fill; ghost: no fill, no edge. */
+  /** outline: surface with a 1px edge (default); subtle: tone fill with a 1px tone edge; soft: tone fill; ghost: no fill, no edge. */
   variant?: TableVariant | TableLegacyVariant;
   /** Container corner by radius token. Default md, the corner of a card. */
   radius?: BlockRadius2 | TableLegacyRadius;

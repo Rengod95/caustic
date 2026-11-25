@@ -1,21 +1,10 @@
 import { cva } from 'class-variance-authority';
+import { subtleEdgeClass, type BlockRadius2, type Shadow2, type Tone2 } from '../../lib/common-props.ts';
 
-/**
- * Common props (lib/common-props.ts): variant = the round columns (round variants below; soft, the default, is the
- * neutral track), tone = the share figure on the summary row, size = rounds height and composition bar thickness, radius
- * = the column corners; shadow is applied to the figure by ContextAnalytics with shadowClass. The series colours are data
- * (the `series` axis), never the tone.
- */
-export const contextAnalyticsVariants = cva('m-0 grid gap-14 font-ui', {
-  variants: {
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-    variant: { solid: '', soft: '', outline: '', ghost: '' },
-    size: { xs: '', sm: '', md: '', lg: '' },
-    radius: { none: '', '2xs': '', xs: '', sm: '', md: '', lg: '', xl: '', '2xl': '', '3xl': '', '4xl': '', full: '' },
-    shadow: { none: '', '1': '', '2': '', '3': '', '4': '', '5': '' },
-  },
-  defaultVariants: { tone: 'neutral', variant: 'soft', size: 'md', radius: 'sm', shadow: 'none' },
-});
+// Foundation 2.0 (D8). The round columns take variant (solid = ink, subtle = the track with a 1px edge, soft = the track
+// (default), outline = a hairline, ghost = no column) and radius (BlockRadius2, sm by default). tone colours the share figure
+// only. The series colours are category tokens: data, never the tone. The selected round is ringed in ink (surface-inverse).
+export const contextAnalyticsVariants = cva('m-0 grid gap-14 font-ui');
 
 /** 12 columns, 4px gap, aligned to the bottom; 80px high at md (48 · 64 · 80 · 80). */
 export const contextAnalyticsRounds = cva('grid grid-cols-12 items-end gap-4', {
@@ -26,27 +15,26 @@ export const contextAnalyticsRounds = cva('grid grid-cols-12 items-end gap-4', {
 /** The selectable cell of one round: the hit target, bottom-aligned. */
 export const contextAnalyticsRoundButton = cva('flex h-full w-full cursor-pointer flex-col justify-end border-0 bg-transparent p-0 outline-none focus-visible:shadow-focus');
 
-/** One round column. Its height (a percentage of the window) arrives as --ca-h. sm corners (squircle where corner-shape is
- * supported; xs was too small for the shape to read). Selected: a 2px ring in the selection ink (selection.fill) outside a
- * 1px gap in the surface colour, so the ring reads as one crisp dark edge, not a grey halo; the column's fill is data, so it
- * cannot invert and the ring carries the one selection colour. */
-export const contextAnalyticsRound = cva('relative block h-[var(--ca-h)] w-full rounded-sm transition-[height,box-shadow] duration-base ease-standard', {
+/** One round column. Its height (a percentage of the window) arrives as --ca-h. Selected: a 2px ring in ink (surface-inverse)
+ * outside a 1px gap in the surface colour, so the ring reads as one crisp dark edge. The column's fill is data, so it cannot
+ * invert and the ring carries the one selection colour. */
+export const contextAnalyticsRound = cva('relative block h-[var(--ca-h)] w-full transition-[height,box-shadow] duration-base ease-standard', {
   variants: {
-    // soft = neutral.track column; solid = neutral.graphic; outline = a neutral.border hairline, no fill; ghost = only the
-    // output share. The selection ring replaces the outline hairline.
     column: {
-      soft: 'bg-neutral-track',
-      solid: 'bg-neutral-graphic',
-      outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]',
+      solid: 'bg-surface-inverse',
+      subtle: `bg-fill-pressed ${subtleEdgeClass.neutral}`,
+      soft: 'bg-fill-pressed',
+      outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
       ghost: 'bg-transparent',
     },
-    selected: { true: 'shadow-[0_0_0_1px_var(--cs-color-surface-base),0_0_0_3px_var(--cs-color-selection-fill)]', false: '' },
+    radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' },
+    selected: { true: 'shadow-[0_0_0_1px_var(--cs-color-surface),0_0_0_3px_var(--cs-color-surface-inverse)]', false: '' },
   },
-  defaultVariants: { column: 'soft', selected: false },
+  defaultVariants: { column: 'soft', radius: 'sm', selected: false },
 });
 
 /** Output share, filled from the bottom of the column. Its height (a percentage of the column) arrives as --ca-out. */
-export const contextAnalyticsRoundOut = cva('absolute inset-x-0 bottom-0 block h-[var(--ca-out)] rounded-[inherit] bg-chart-1 transition-[height] duration-base ease-standard');
+export const contextAnalyticsRoundOut = cva('absolute inset-x-0 bottom-0 block h-[var(--ca-out)] rounded-[inherit] bg-category-blue transition-[height] duration-base ease-standard');
 
 export const contextAnalyticsSummary = cva('flex items-center justify-between text-small');
 
@@ -55,8 +43,7 @@ export const contextAnalyticsSummaryRound = cva('text-text-tertiary');
 export const contextAnalyticsSummaryShare = cva('tabular-nums', {
   variants: {
     shareTone: {
-      neutral: 'text-text-primary', accent: 'text-accent-text', success: 'text-success-text', warning: 'text-warning-text',
-      danger: 'text-danger-text', info: 'text-info-text', agent: 'text-agent-text',
+      neutral: 'text-text', success: 'text-success-text', warning: 'text-warning-text', danger: 'text-danger-text', info: 'text-info-text',
     },
   },
   defaultVariants: { shareTone: 'neutral' },
@@ -72,11 +59,11 @@ export const contextAnalyticsComposition = cva('flex gap-2 overflow-hidden round
 export const contextAnalyticsSegment = cva('block h-full transition-[width] duration-base ease-standard', {
   variants: {
     series: {
-      scene: 'w-[var(--ca-w)] bg-chart-1',
-      tokens: 'w-[var(--ca-w)] bg-chart-2',
-      transcript: 'w-[var(--ca-w)] bg-chart-3',
-      tools: 'w-[var(--ca-w)] bg-chart-4',
-      free: 'flex-1 bg-neutral-track',
+      scene: 'w-[var(--ca-w)] bg-category-blue',
+      tokens: 'w-[var(--ca-w)] bg-category-teal',
+      transcript: 'w-[var(--ca-w)] bg-category-green',
+      tools: 'w-[var(--ca-w)] bg-category-yellow',
+      free: 'flex-1 bg-fill-pressed',
     },
   },
   defaultVariants: { series: 'scene' },
@@ -89,12 +76,62 @@ export const contextAnalyticsLegendItem = cva('inline-flex items-center gap-6');
 export const contextAnalyticsLegendSwatch = cva('block size-8 rounded-xs', {
   variants: {
     series: {
-      scene: 'bg-chart-1',
-      tokens: 'bg-chart-2',
-      transcript: 'bg-chart-3',
-      tools: 'bg-chart-4',
-      free: 'bg-neutral-track',
+      scene: 'bg-category-blue',
+      tokens: 'bg-category-teal',
+      transcript: 'bg-category-green',
+      tools: 'bg-category-yellow',
+      free: 'bg-fill-pressed',
     },
   },
   defaultVariants: { series: 'scene' },
 });
+
+// ───────────────────────── 1.0 values still accepted (deprecated, removed in phase 5)
+
+/** accent and agent have no 2.0 name: they read as ink (neutral). */
+export type LegacyTone = 'accent' | 'agent';
+/** 1.0 radius names with no 2.0 name, mapped to the nearest 2.0 radius (2xs→xs, 2xl→md, 3xl→lg, 4xl→xl, full→xl). */
+export type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'full';
+/** 1.0 elevations, mapped to the 2.0 height shadows (1→sm, 2–3→md, 4–5→lg). */
+export type LegacyShadow = '1' | '2' | '3' | '4' | '5';
+
+export function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
+  switch (tone) {
+    case 'accent':
+    case 'agent':
+      return 'neutral';
+    default:
+      return tone;
+  }
+}
+
+export function toBlockRadius2(radius: BlockRadius2 | LegacyRadius | undefined): BlockRadius2 | undefined {
+  switch (radius) {
+    case '2xs':
+      return 'xs';
+    case '2xl':
+      return 'md';
+    case '3xl':
+      return 'lg';
+    case '4xl':
+    case 'full':
+      return 'xl';
+    default:
+      return radius;
+  }
+}
+
+export function toShadow2(shadow: Shadow2 | LegacyShadow | undefined): Shadow2 | undefined {
+  switch (shadow) {
+    case '1':
+      return 'sm';
+    case '2':
+    case '3':
+      return 'md';
+    case '4':
+    case '5':
+      return 'lg';
+    default:
+      return shadow;
+  }
+}

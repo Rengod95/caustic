@@ -1,4 +1,8 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { subtleEdgeClass } from '../../lib/common-props.ts';
+
+// The soft fill and focus, shared by soft and subtle. subtle adds the edge of its tone (subtleEdgeClass).
+const softFace = 'bg-(--tone-fill) focus-within:bg-surface-raised hover:focus-within:bg-surface-raised';
 
 // The field family rules of the Input (input.variants.ts): outline is the default field, soft the filled one. The tone
 // colours the edge of outline and the fill of soft through two slots, so one class per variant serves every tone.
@@ -9,6 +13,8 @@ export const textareaVariants = cva(
   [
     'grid min-w-0 cursor-text rounded-md transition-control',
     'focus-within:shadow-[var(--cs-focus-field)] hover:focus-within:shadow-[var(--cs-focus-field)]',
+    // The subtle edge (inset-ring) paints above these shadows, so invalid and disabled clear it.
+    'data-[invalid]:inset-ring-0 data-[disabled]:inset-ring-0',
     'data-[invalid]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]',
     'data-[disabled]:pointer-events-none data-[disabled]:bg-surface-muted data-[disabled]:text-text-disabled data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
   ],
@@ -30,11 +36,20 @@ export const textareaVariants = cva(
           // A read-only field still shows focus: its grey inset fill turns surface (the soft rule), the text stays secondary.
           'data-[readonly]:not-data-[disabled]:focus-within:bg-surface',
         ],
-        soft: 'bg-(--tone-fill) focus-within:bg-surface-raised hover:focus-within:bg-surface-raised',
+        subtle: '',
+        soft: softFace,
       },
       // sm and xs: the specimen's inspector field is a textarea with the browser's 2px default padding; the 2px frame reproduces it.
       size: { xs: 'p-2', sm: 'p-2', md: '', lg: '' },
     },
+    compoundVariants: [
+      // subtle × tone: the soft fill (the tone's --tone-fill) plus the tone's 1px edge. Hover and focus are soft's.
+      { variant: 'subtle', tone: 'neutral', className: `${softFace} ${subtleEdgeClass.neutral}` },
+      { variant: 'subtle', tone: 'success', className: `${softFace} ${subtleEdgeClass.success}` },
+      { variant: 'subtle', tone: 'warning', className: `${softFace} ${subtleEdgeClass.warning}` },
+      { variant: 'subtle', tone: 'danger', className: `${softFace} ${subtleEdgeClass.danger}` },
+      { variant: 'subtle', tone: 'info', className: `${softFace} ${subtleEdgeClass.info}` },
+    ],
     defaultVariants: { tone: 'neutral', variant: 'outline', size: 'md' },
   },
 );

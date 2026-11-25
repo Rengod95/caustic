@@ -1,15 +1,20 @@
 'use client';
 import { useRef, useState, type ClipboardEvent, type ComponentProps, type KeyboardEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { Gap2, Radius2, Tone2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { Chip } from '../chip/chip.tsx';
 import { useFieldContext } from '../field/field-context.ts';
-import { tagInputVariants } from './tag-input.variants.ts';
+import {
+  tagInputVariants, toRadius2, toTagInputVariant, toTone2, type LegacyRadius, type LegacyTagInputVariant, type LegacyTone, type TagInputVariant,
+} from './tag-input.variants.ts';
 
-export interface TagInputProps extends Omit<ComponentProps<'input'>, 'value' | 'defaultValue' | 'onChange' | 'size' | 'type'>, CommonProps {
+/** The field sizes of the field family: height 32 · 36 · 40 · 44. */
+export type TagInputSize = 'xs' | 'sm' | 'md' | 'lg';
+
+export interface TagInputProps extends Omit<ComponentProps<'input'>, 'value' | 'defaultValue' | 'onChange' | 'size' | 'type'> {
   /** Controlled tags. */
   value?: string[];
   /** Uncontrolled initial tags. */
@@ -23,6 +28,16 @@ export interface TagInputProps extends Omit<ComponentProps<'input'>, 'value' | '
   onValueChange?: (value: string[]) => void;
   /** Class names for the outer container. */
   containerClassName?: string;
+  /** Colour family of the field: the edge (outline, subtle) or the fill (subtle, soft). neutral is the border and the grey. */
+  tone?: Tone2 | LegacyTone;
+  /** Field face: outline (default), subtle or soft. */
+  variant?: TagInputVariant | LegacyTagInputVariant;
+  /** Field corner by radius token. */
+  radius?: Radius2 | LegacyRadius;
+  /** Space between the tags: auto (4) or a gap token. */
+  gap?: Gap2;
+  /** Field height: xs 32 · sm 36 · md 40 (default) · lg 44. */
+  size?: TagInputSize;
 }
 
 type Delimiter = 'Enter' | ',';
@@ -33,7 +48,10 @@ const DEFAULT_DELIMITERS: readonly Delimiter[] = ['Enter', ','];
 const keyOf = (list: string[], i: number) => JSON.stringify([list[i], list.slice(0, i).filter(t => t === list[i]).length]);
 
 /** Enters a list of short strings as removable tags (Chips). */
-export function TagInput({ value, defaultValue, delimiters = DEFAULT_DELIMITERS, allowDuplicates = false, invalid, disabled, tone, variant, radius, shadow, size, id, onValueChange, onKeyDown, className, containerClassName, ...props }: TagInputProps) {
+export function TagInput({
+  value, defaultValue, delimiters = DEFAULT_DELIMITERS, allowDuplicates = false, invalid, disabled, tone, variant, radius, gap, size, id, onValueChange,
+  onKeyDown, className, containerClassName, ...props
+}: TagInputProps) {
   const field = useFieldContext();
   const control = useRef<HTMLInputElement>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -80,10 +98,10 @@ export function TagInput({ value, defaultValue, delimiters = DEFAULT_DELIMITERS,
       data-invalid={isInvalid || undefined}
       data-disabled={isDisabled || undefined}
       data-size={size ?? 'md'}
-      className={cn(tagInputVariants({ tone, variant, size, radius, shadow }), containerClassName)}
+      className={cn(tagInputVariants({ tone: toTone2(tone), variant: toTagInputVariant(variant), size, radius: toRadius2(radius), gap }), containerClassName)}
       onMouseDown={e => { if (e.target !== control.current && !(e.target as HTMLElement).closest('button')) { e.preventDefault(); control.current?.focus(); } }}
     >
-      {/* Tags take radius sm, one step under the token chip, so they sit concentric in the radius xl field (P5). */}
+      {/* Tags are Chips on the tag scale (sm) with the remove button. Radius sm, one step under the token chip, so they sit concentric in the field. */}
       {entries.map(({ key, item, present }) => (
         <Chip
           key={key} data-flip-id={key} data-state={present ? undefined : 'closed'} variant="surface" radius="sm"
@@ -105,7 +123,7 @@ export function TagInput({ value, defaultValue, delimiters = DEFAULT_DELIMITERS,
         aria-required={field?.required || undefined}
         disabled={isDisabled}
         value={draft}
-        className={cn('h-tag-input-row min-w-tag-input-min flex-1 border-0 bg-transparent px-4 text-text-primary outline-none placeholder:text-text-placeholder disabled:text-disabled-text disabled:placeholder:text-disabled-text', className)}
+        className={cn('h-tag-input-row min-w-tag-input-min flex-1 border-0 bg-transparent px-4 text-text outline-none placeholder:text-text-placeholder disabled:text-text-disabled disabled:placeholder:text-text-disabled', className)}
         onChange={e => setDraft(e.target.value)}
         onKeyDown={keyDown}
         onPaste={paste}

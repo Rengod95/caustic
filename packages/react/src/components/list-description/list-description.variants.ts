@@ -1,64 +1,101 @@
 import { cva } from 'class-variance-authority';
+import { gap2Class, radius2Class, subtleEdgeClass, type BlockRadius2, type Tone2 } from '../../lib/common-props.ts';
 
-/**
- * The inline surface, same as List: opaque surface fill with a 1px inset border.subtle hairline and no elevation, never
- * glass (P1). The variant is the surface emphasis and the tone its colour (lib/common-props): outline (default) is that
- * surface (hued: border 6 edge); soft = soft 3 fill, no edge (neutral: neutral.soft); solid = surface.base, no edge
- * (hued: border-strong 7 edge); ghost = no fill or edge (the row dividers stay).
- */
-export const listDescriptionVariants = cva('m-0 grid w-full overflow-hidden rounded-md font-ui text-text-primary', {
+// Foundation 2.0 (D8). The inline surface is the List surface: a surface fill with a 1px inset border-subtle hairline, no
+// elevation, never glass (P1). The variant is the surface emphasis and the tone its colour (D8 2-1):
+//   solid    surface, no edge (hued: the tone edge)
+//   subtle   soft face with a 1px inside edge (neutral: border)
+//   soft     soft face (neutral: surface-muted), no edge
+//   outline  surface with the hairline (hued: the tone edge); the default
+//   ghost    no fill or edge; the row dividers stay
+// gap is the space between the rows; auto keeps them flush, divided by the hairlines.
+
+/** @deprecated 1.0 tones with no 2.0 name, read as ink (neutral). Removed in phase 5. */
+export type ListDescriptionLegacyTone = 'accent' | 'agent';
+/** @deprecated 1.0 radius names, mapped to the nearest 2.0 container radius (2xs→xs, 2xl→md, 3xl→lg, 4xl→xl; a full pill reads as xl). Removed in phase 5. */
+export type ListDescriptionLegacyRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'full';
+
+export function toListDescriptionTone(tone: Tone2 | ListDescriptionLegacyTone | undefined): Tone2 | undefined {
+  switch (tone) {
+    case 'accent':
+    case 'agent':
+      return 'neutral';
+    default:
+      return tone;
+  }
+}
+
+export function toListDescriptionRadius(radius: BlockRadius2 | ListDescriptionLegacyRadius | undefined): BlockRadius2 | undefined {
+  switch (radius) {
+    case '2xs':
+      return 'xs';
+    case '2xl':
+      return 'md';
+    case '3xl':
+      return 'lg';
+    case '4xl':
+    case 'full':
+      return 'xl';
+    default:
+      return radius;
+  }
+}
+
+/** The surface. Its face and edge come from variant × tone; each combination sets one face and at most one edge. */
+export const listDescriptionVariants = cva('m-0 grid w-full overflow-hidden font-ui text-text', {
   variants: {
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
+    tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     variant: {
-      solid: 'bg-surface-base',
-      soft: 'bg-neutral-soft',
-      outline: 'bg-surface-translucent shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+      solid: 'bg-surface',
+      subtle: '',
+      soft: '',
+      outline: 'bg-surface',
       ghost: 'bg-transparent',
     },
+    // Space between the rows (D8 gap). auto keeps them flush; the hairlines divide them.
+    gap: gap2Class,
   },
   compoundVariants: [
-    // solid × tone
-    { variant: 'solid', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-accent-border-strong)]' },
-    { variant: 'solid', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-border-strong)]' },
-    { variant: 'solid', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-border-strong)]' },
-    { variant: 'solid', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-border-strong)]' },
-    { variant: 'solid', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-border-strong)]' },
-    { variant: 'solid', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-agent-border-strong)]' },
-    // soft × tone
-    { variant: 'soft', tone: 'accent', className: 'bg-accent-soft' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-soft' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-soft' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-soft' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-soft' },
-    { variant: 'soft', tone: 'agent', className: 'bg-agent-soft' },
-    // outline × tone
-    { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-    { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-    { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-    { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
+    // solid × tone: the surface with a tone edge
+    { variant: 'solid', tone: 'success', className: subtleEdgeClass.success },
+    { variant: 'solid', tone: 'warning', className: subtleEdgeClass.warning },
+    { variant: 'solid', tone: 'danger', className: subtleEdgeClass.danger },
+    { variant: 'solid', tone: 'info', className: subtleEdgeClass.info },
+    // subtle × tone: the soft face with a 1px inside edge
+    { variant: 'subtle', tone: 'neutral', className: ['bg-surface-muted', subtleEdgeClass.neutral] },
+    { variant: 'subtle', tone: 'success', className: ['bg-success-wash', subtleEdgeClass.success] },
+    { variant: 'subtle', tone: 'warning', className: ['bg-warning-wash', subtleEdgeClass.warning] },
+    { variant: 'subtle', tone: 'danger', className: ['bg-danger-wash', subtleEdgeClass.danger] },
+    { variant: 'subtle', tone: 'info', className: ['bg-info-wash', subtleEdgeClass.info] },
+    // soft × tone: the soft face, no edge
+    { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted' },
+    { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
+    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
+    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
+    { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
+    // outline × tone: the List hairline (neutral) or the tone edge
+    { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]' },
+    { variant: 'outline', tone: 'success', className: subtleEdgeClass.success },
+    { variant: 'outline', tone: 'warning', className: subtleEdgeClass.warning },
+    { variant: 'outline', tone: 'danger', className: subtleEdgeClass.danger },
+    { variant: 'outline', tone: 'info', className: subtleEdgeClass.info },
   ],
-  defaultVariants: { tone: 'neutral', variant: 'outline' },
+  defaultVariants: { tone: 'neutral', variant: 'outline', gap: 'auto' },
 });
 
-/** Common radius / shadow (lib/common-props) of the surface, applied after its classes so an explicit value wins. */
+/** Radius of the surface (BlockRadius2), applied after its classes. Unset keeps md, the List surface corner. */
 export const listDescriptionFrameVariants = cva('', {
-  variants: {
-    // Common radius / shadow (lib/common-props): the default key is the component's own look (no class).
-    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': '', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-    shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-  },
-  defaultVariants: { radius: '2xl', shadow: 'none' },
+  variants: { radius: radius2Class },
+  defaultVariants: { radius: 'md' },
 });
 
-/** One term/value group; size steps the minimum height, the padding and the type (md = 44px / ui, today). A hovered row
- *  takes a full-width neutral.hover band (owner 2026-10-28, A) so the eye keeps the term and its value together on a wide
+/** One term/value group; size steps the minimum height, the padding and the type (md = 44px / body, today). A hovered row
+ *  takes a full-width fill-hover band (owner 2026-10-28, A) so the eye keeps the term and its value together on a wide
  *  list; the surface clips the band at its corners. */
 export const listDescriptionRow = cva(
   [
-    'group grid grid-cols-[var(--cs-size-list-term)_minmax(0,1fr)_auto] items-center gap-12 font-ui text-text-primary',
-    'transition-colors duration-quick ease-standard hover:bg-neutral-hover',
+    'group grid grid-cols-[var(--cs-size-list-term)_minmax(0,1fr)_auto] items-center gap-12 font-ui text-text',
+    'transition-colors duration-quick ease-standard hover:bg-fill-hover',
     'not-first:border-t not-first:border-border-subtle',
     'max-[480px]:grid-cols-[1fr_auto]',
   ],
@@ -77,7 +114,7 @@ export const listDescriptionRow = cva(
 
 export const listDescriptionTerm = cva('m-0 font-ui text-text-tertiary max-[480px]:col-span-full');
 
-export const listDescriptionValue = cva('m-0 flex min-w-0 items-center gap-12 text-text-primary col-span-2', {
+export const listDescriptionValue = cva('m-0 flex min-w-0 items-center gap-12 text-text col-span-2', {
   variants: { mono: { true: 'font-mono text-code', false: 'font-ui' } },
   defaultVariants: { mono: false },
 });

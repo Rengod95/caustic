@@ -1,251 +1,301 @@
 import { cva } from 'class-variance-authority';
+import { gap2Class, radius2Class, type BlockRadius2, type Shadow2, type Tone2 } from '../../lib/common-props.ts';
 
-/**
- * Root: a bare grid; the items are the visible boxes. appearance sets the gap and the default columns
- * (card: auto-fit at a 180px minimum, 10px gap · tile: 6px gap, 4 columns by default · answer: one column, 6px gap).
- * columns forces equal columns in any appearance.
- */
+// Choice group (Foundation 2.0, FOUNDATION D8). A bare grid: the items are the visible boxes. layout (card, tile, answer)
+// sets the item skin, the gap and the default columns. Every item reads the common props:
+//   solid   the tone solid face (neutral: surface-raised, see the tile note), the on text
+//   subtle  the soft face plus a 1px inside tone edge (neutral: border)
+//   soft    the soft face (neutral: surface-muted, the tone wash when toned), no edge
+//   outline no face, a 1px tone edge (neutral: border)
+//   ghost   no face and no edge; the hover overlay only
+// Chosen (selected utility): an item inverts to ink (surface-inverse with text-inverse) in every variant, and its indicator
+// inverts with it (a neutral mark is paper with an ink dot). Hover is the fill-hover overlay, a background image over the
+// face, so the face colour stays under it. Disabled is a colour, not opacity, and drops the inversion.
+
+/** Root: the grid and its gap. auto keeps the gap of the layout (card 10, tile and answer 6). */
 export const choiceGroupVariants = cva('grid w-full', {
   variants: {
-    appearance: {
-      card: 'grid-cols-[repeat(auto-fit,minmax(min(100%,calc(var(--spacing) * 180)),1fr))] gap-10',
-      tile: 'gap-6',
-      answer: 'gap-6',
+    layout: {
+      card: 'grid-cols-[repeat(auto-fit,minmax(min(100%,calc(var(--spacing) * 180)),1fr))]',
+      tile: '',
+      answer: '',
     },
     columns: { auto: '', '1': 'grid-cols-1', '2': 'grid-cols-2', '3': 'grid-cols-3', '4': 'grid-cols-4', '5': 'grid-cols-5' },
+    // Space between items (D8 gap axis). auto is the layout's own gap below.
+    gap: gap2Class,
   },
-  defaultVariants: { appearance: 'card', columns: 'auto' },
+  compoundVariants: [
+    { gap: 'auto', layout: 'card', className: 'gap-10' },
+    { gap: 'auto', layout: 'tile', className: 'gap-6' },
+    { gap: 'auto', layout: 'answer', className: 'gap-6' },
+  ],
+  defaultVariants: { layout: 'card', columns: 'auto', gap: 'auto' },
 });
 
-// The question (was the clarification question): the voice serif, 4px more under it than between the items, so the
-// items group under it (10px question to the first answer against 6px between answers). Spans every column.
-export const choiceGroupQuestionVariants = cva('col-span-full mb-4 font-voice text-prose text-text-primary');
+// The question: the voice serif, 4px more under it than between the items, so the items group under it (10px question
+// to the first answer against 6px between answers). It spans every column.
+export const choiceGroupQuestionVariants = cva('col-span-full mb-4 font-voice text-prose text-text');
 
-// ---- appearance card (was ChoiceCards), painted on CardChoice ------------------------------------------------------
-// CardChoice brings the button, role and aria-checked, data-state, the hover lift, the focus ring and the inversion of
-// the selected card (selected utility: ink fill, paper text, no edge; hover selection.fill-hover). It is rendered with the
-// plain skin; these classes put the ChoiceCards look on it (round 1–2): a two-column grid (content | indicator), the
-// card emphasis below and the padding steps. Disabled is a colour, not opacity, and drops the inversion: a checked
-// disabled card is disabled.fill with a 1.5px disabled edge. radius / shadow reach the card through CardChoice and
-// shadowClass (an elevation replaces the hairline).
+// ---- layout card (was ChoiceCards), painted on CardChoice ----------------------------------------------------------
+// CardChoice brings the button, role, aria-checked, data-state, the lift on hover, the focus ring and the chosen
+// inversion. It is rendered with the plain skin; these classes put the card look on it: a two-column grid (content |
+// indicator), the face of the variant and the padding of the size. radius and shadow are set here, so they win over the
+// card's own (the class merge of CardChoice keeps the last value).
 export const choiceGroupCardVariants = cva(
   [
     'grid grid-cols-[1fr_auto] content-start items-start',
-    'disabled:pointer-events-none disabled:bg-disabled-fill disabled:text-disabled-text disabled:shadow-[0_0_0_1px_var(--cs-color-disabled-border)]',
-    'data-[state=checked]:disabled:shadow-[inset_0_0_0_1.5px_var(--cs-color-disabled-border)]',
-    'disabled:[&_[data-slot^=choice-group-]]:text-disabled-text',
+    'data-[state=unchecked]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
+    // Chosen: ink face, paper text, no edge. The lift on hover comes from CardChoice.
+    'data-[state=checked]:not-disabled:bg-surface-inverse data-[state=checked]:not-disabled:text-text-inverse data-[state=checked]:not-disabled:shadow-none',
+    // Disabled is a colour, not opacity, and drops the inversion. A checked disabled card keeps a 1.5px edge.
+    'disabled:pointer-events-none disabled:bg-surface-muted disabled:text-text-disabled disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+    'data-[state=checked]:disabled:shadow-[inset_0_0_0_1.5px_var(--cs-color-border-subtle)]',
+    'disabled:[&_[data-slot^=choice-group-]]:text-text-disabled',
   ],
   {
     variants: {
-      // outline (default) = surface.base with a border.default hairline · soft = neutral.track, no edge · solid =
-      // surface.raised, no edge · ghost = no fill or edge until hover. Every variant inverts when selected.
       variant: {
-        outline: 'bg-surface-base shadow-[0_0_0_1px_var(--cs-color-border-default)]',
-        soft: 'bg-neutral-track hover:bg-neutral-hover',
-        solid: 'bg-surface-raised hover:bg-neutral-hover',
-        ghost: 'bg-transparent hover:bg-neutral-hover',
+        solid: 'bg-surface-raised',
+        subtle: 'bg-surface-muted inset-ring inset-ring-border data-[state=checked]:not-disabled:inset-ring-transparent',
+        soft: 'bg-surface-muted',
+        outline: 'bg-transparent shadow-edge',
+        ghost: 'bg-transparent',
       },
       size: { xs: 'gap-2 p-8', sm: 'gap-4 p-10', md: 'gap-4 p-14', lg: 'gap-6 p-20' },
-      // The selected card's fill (owner 2026-10-28, one step less dark than the ink). ink (default) = selection.fill-hover
-      // at rest, stepping back to selection.fill (the full ink) on hover so the hover still answers. solid = neutral.solid,
-      // hover neutral.solid-hover: lighter still, a light-theme choice (in dark neutral.solid is a light grey under the
-      // paper text). The paper text and the inverted descendants stay the selected utility's.
-      selectedFill: {
-        ink: 'data-[state=checked]:not-disabled:bg-selection-fill-hover data-[state=checked]:not-disabled:hover:bg-selection-fill',
-        solid: 'data-[state=checked]:not-disabled:bg-neutral-solid data-[state=checked]:not-disabled:hover:bg-neutral-solid-hover',
-      },
+      radius: radius2Class,
+      shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
     },
-    defaultVariants: { variant: 'outline', size: 'md', selectedFill: 'ink' },
+    defaultVariants: { variant: 'outline', size: 'md', radius: 'md', shadow: 'none' },
   },
 );
 
-export const choiceGroupCardTitleVariants = cva('col-start-1 row-start-1 font-semibold text-text-primary', {
+export const choiceGroupCardTitleVariants = cva('col-start-1 row-start-1 font-semibold text-text group-data-[state=checked]/card:group-enabled/card:text-text-inverse', {
   variants: { size: { xs: 'text-small font-medium', sm: 'text-body', md: 'text-body font-medium', lg: 'text-title-sm' } },
   defaultVariants: { size: 'md' },
 });
 
 /**
- * The CardIndicator of a card item, top-right. The checked mark takes the tone's solid with its on colour (the dot and
- * the check read currentColor). accent is the default; the selected utility re-points accent to selection.on /
- * selection.fill on the inverted card. neutral is the card text colour (it inverts with the card too). Checked or not, a
- * disabled indicator drops the tone: disabled fill and edge, the dot or check in disabled.text.
+ * The indicator of a card, top-right: a disc with a dot (single) or a check (multiple). Unchosen it is the surface with a
+ * strong edge. Chosen, the neutral mark is paper with an ink dot, and a status tone takes its solid with its on colour.
+ * A disabled indicator drops the tone: disabled face and edge, the dot or check in disabled text.
  */
 export const choiceGroupCardIndicatorVariants = cva(
   [
-    'col-start-2 row-start-1 [&_[data-slot=card-indicator-dot]]:bg-current [&_svg]:size-icon-sm',
-    'group-disabled/card:bg-disabled-fill group-disabled/card:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
-    'group-data-[state=checked]/card:group-disabled/card:bg-disabled-fill group-data-[state=checked]/card:group-disabled/card:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
+    'col-start-2 row-start-1 bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] [&_[data-slot=card-indicator-dot]]:bg-current [&_svg]:size-icon-sm',
+    'group-disabled/card:bg-surface-muted group-disabled/card:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+    'group-data-[state=checked]/card:group-disabled/card:bg-surface-muted group-data-[state=checked]/card:group-disabled/card:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
   ],
   {
     variants: {
       tone: {
-        neutral: 'text-surface-base group-data-[state=checked]/card:bg-text-primary',
-        accent: 'text-accent-on group-data-[state=checked]/card:bg-accent-solid',
+        neutral: 'text-surface group-data-[state=checked]/card:bg-text-inverse group-data-[state=checked]/card:text-surface-inverse',
         success: 'text-success-on group-data-[state=checked]/card:bg-success-solid',
         warning: 'text-warning-on group-data-[state=checked]/card:bg-warning-solid',
         danger: 'text-danger-on group-data-[state=checked]/card:bg-danger-solid',
         info: 'text-info-on group-data-[state=checked]/card:bg-info-solid',
-        agent: 'text-agent-on group-data-[state=checked]/card:bg-agent-solid',
       },
-      // accent and neutral punch the dot / check out of the paper mark in the card fill, so it follows selectedFill.
-      selectedFill: { ink: '', solid: '' },
     },
-    compoundVariants: [
-      ...(['accent', 'neutral'] as const).map(tone => ({ tone, selectedFill: 'ink' as const, className: 'group-data-[state=checked]/card:group-enabled/card:text-selection-fill-hover group-data-[state=checked]/card:group-enabled/card:group-hover/card:text-selection-fill' })),
-      ...(['accent', 'neutral'] as const).map(tone => ({ tone, selectedFill: 'solid' as const, className: 'group-data-[state=checked]/card:group-enabled/card:text-neutral-solid group-data-[state=checked]/card:group-enabled/card:group-hover/card:text-neutral-solid-hover' })),
-    ],
-    defaultVariants: { tone: 'accent', selectedFill: 'ink' },
+    defaultVariants: { tone: 'neutral' },
   },
 );
 
-// Description one short line under the title, tertiary; price a large figure on its own row in tabular figures with its
-// unit 4px after it (round 2: the digits line up from card to card and the unit stays attached to the number).
-export const choiceGroupCardDescriptionVariants = cva('col-start-1 text-small font-normal text-text-tertiary group-data-[state=checked]/card:text-text-secondary');
-export const choiceGroupPriceVariants = cva('col-span-full mt-6 text-title-lg tabular-nums text-text-primary');
-export const choiceGroupPriceUnitVariants = cva('ms-4 text-caption text-text-tertiary group-data-[state=checked]/card:text-text-secondary');
+// Description one short line under the title, tertiary; price a large figure on its own row in tabular figures, its unit
+// 4px after it, so the digits line up from card to card and the unit stays attached to the number. Chosen, the text is the
+// inverted paper, the secondary lines at 75%.
+export const choiceGroupCardDescriptionVariants = cva(
+  'col-start-1 text-small font-normal text-text-tertiary group-data-[state=checked]/card:group-enabled/card:text-text-inverse/75',
+);
+export const choiceGroupPriceVariants = cva('col-span-full mt-6 text-title-lg tabular-nums text-text group-data-[state=checked]/card:group-enabled/card:text-text-inverse');
+export const choiceGroupPriceUnitVariants = cva('ms-4 text-caption text-text-tertiary group-data-[state=checked]/card:group-enabled/card:text-text-inverse/75');
 
-// ---- appearance tile (was OptionTiles) ------------------------------------------------------------------------------
+// ---- layout tile (was OptionTiles) ----------------------------------------------------------------------------------
+// Status tones: the face and text of each variant. Literal class names, so Tailwind generates them.
+const statusTile = {
+  success: {
+    solid: 'bg-success-solid text-success-on', subtle: 'bg-success-wash text-success-text inset-ring inset-ring-success-edge',
+    soft: 'bg-success-wash text-success-text', outline: 'text-success-text shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]', ghost: 'text-success-text',
+  },
+  warning: {
+    solid: 'bg-warning-solid text-warning-on', subtle: 'bg-warning-wash text-warning-text inset-ring inset-ring-warning-edge',
+    soft: 'bg-warning-wash text-warning-text', outline: 'text-warning-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]', ghost: 'text-warning-text',
+  },
+  danger: {
+    solid: 'bg-danger-solid text-danger-on', subtle: 'bg-danger-wash text-danger-text inset-ring inset-ring-danger-edge',
+    soft: 'bg-danger-wash text-danger-text', outline: 'text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]', ghost: 'text-danger-text',
+  },
+  info: {
+    solid: 'bg-info-solid text-info-on', subtle: 'bg-info-wash text-info-text inset-ring inset-ring-info-edge',
+    soft: 'bg-info-wash text-info-text', outline: 'text-info-text shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]', ghost: 'text-info-text',
+  },
+} as const;
+
 /**
- * One tile: flat, bordered inside. The chosen tile inverts (selected utility, owner 2026-10-26): ink fill, paper text,
- * no edge; its description inverts with it. The inversion alone marks the choice (owner 2026-10-28, proposal A): no
- * corner check by default (check brings it back), except on a chosen disabled tile, which drops the inversion and keeps
- * the check as its only mark. Hover while chosen: selection.fill-hover. Focus keeps the ring only. Disabled is a colour.
- *   variant outline (default) no fill and a border.default edge (a hue: its border 6 and text) · soft neutral.track and
- *   no edge, the borderless fill style (owner 2026-10-28, "border or fill as a variant"; a hue: its soft 3 and text) ·
- *   solid surface.raised (a hue: its solid 9 and on text) · ghost no fill or edge until hover.
- *   The chosen tile inverts in every variant and tone (the aria-checked rules are (0,3,0) and win).
- *   size steps the tile height and type with the layout (caption: 40 · 48 · 54 · 64; icon: 48 · 54 · 62 · 72).
+ * One tile: flat, a face or an inside edge by variant. A tile with an icon (glyph) is laid out glyph over name, a tile
+ * without one caption over name; the height follows the glyph, so the 1.0 layout axis is gone (D8 §4).
+ * The chosen tile inverts (ink face, paper text, no edge) and the inversion alone marks it. A chosen disabled tile drops
+ * the inversion and keeps the check as its mark. Disabled is a colour. Focus draws the ring only.
  */
 export const choiceGroupTileVariants = cva(
   [
     'group relative grid content-center place-items-center bg-transparent font-ui outline-none transition-control press',
-    'shadow-[inset_0_0_0_1px_var(--cs-color-border-default)]',
-    'aria-checked:not-disabled:selected aria-checked:not-disabled:shadow-none aria-checked:not-disabled:hover:bg-selection-fill-hover',
-    'focus-visible:shadow-focus aria-checked:not-disabled:focus-visible:shadow-focus',
-    'disabled:pointer-events-none disabled:bg-disabled-fill disabled:text-disabled-text disabled:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
-    'disabled:[&_[data-slot^=choice-group-]]:text-disabled-text',
+    'focus-visible:shadow-focus',
+    'aria-checked:not-disabled:bg-surface-inverse aria-checked:not-disabled:shadow-none aria-checked:not-disabled:focus-visible:shadow-focus',
+    'aria-checked:not-disabled:text-text-inverse aria-checked:not-disabled:[&_[data-slot^=choice-group-]]:text-text-inverse',
+    'aria-[checked=false]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
+    'disabled:pointer-events-none disabled:bg-surface-muted disabled:text-text-disabled disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+    'disabled:[&_[data-slot^=choice-group-]]:text-text-disabled',
   ],
   {
     variants: {
-      layout: {
-        // Name and description sit as one pair (owner 2026-10-28): no gap, 16px / 14px line boxes.
-        caption: 'gap-0 font-semibold text-text-primary [&_[data-slot=choice-group-title]]:leading-4',
-        icon: 'gap-4 font-normal text-text-secondary aria-checked:text-text-primary',
+      glyph: {
+        // Name and description read as one pair (owner 2026-10-28): no gap, 16px / 14px line boxes.
+        false: 'gap-0 font-semibold [&_[data-slot=choice-group-title]]:leading-4',
+        // A glyph above the name, 4px apart; the name is regular, in secondary text.
+        true: 'gap-4 font-normal text-text-secondary',
       },
-      tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-      // Hover stays inside each emphasis: neutral.hover on outline, ghost and the neutral fills; a hue steps its own slot.
-      variant: { solid: '', soft: '', outline: 'hover:bg-neutral-hover', ghost: 'hover:bg-neutral-hover' },
-      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-      shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
+      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
+      variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
+      radius: radius2Class,
       size: { xs: '', sm: '', md: '', lg: '' },
+      shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
     },
     compoundVariants: [
-      { layout: 'caption', size: 'xs', className: 'h-40 text-caption' },
-      { layout: 'caption', size: 'sm', className: 'h-48 text-small font-medium' },
-      { layout: 'caption', size: 'md', className: 'h-option-tile-h text-small font-medium' },
-      { layout: 'caption', size: 'lg', className: 'h-64 text-body' },
-      { layout: 'icon', size: 'xs', className: 'h-48 text-caption font-semibold' },
-      { layout: 'icon', size: 'sm', className: 'h-option-tile-h text-caption' },
-      { layout: 'icon', size: 'md', className: 'h-option-tile-icon-h text-caption' },
-      { layout: 'icon', size: 'lg', className: 'h-72 text-small font-medium' },
-      { variant: 'solid', tone: 'neutral', className: 'bg-surface-raised shadow-none hover:bg-neutral-hover' },
-      { variant: 'solid', tone: 'accent', className: 'bg-accent-solid text-accent-on shadow-none hover:bg-accent-solid-hover [&:not([aria-checked=true])_[data-slot^=choice-group-]]:text-accent-on' },
-      { variant: 'solid', tone: 'success', className: 'bg-success-solid text-success-on shadow-none hover:bg-success-solid-hover [&:not([aria-checked=true])_[data-slot^=choice-group-]]:text-success-on' },
-      { variant: 'solid', tone: 'warning', className: 'bg-warning-solid text-warning-on shadow-none hover:bg-warning-solid-hover [&:not([aria-checked=true])_[data-slot^=choice-group-]]:text-warning-on' },
-      { variant: 'solid', tone: 'danger', className: 'bg-danger-solid text-danger-on shadow-none hover:bg-danger-solid-hover [&:not([aria-checked=true])_[data-slot^=choice-group-]]:text-danger-on' },
-      { variant: 'solid', tone: 'info', className: 'bg-info-solid text-info-on shadow-none hover:bg-info-solid-hover [&:not([aria-checked=true])_[data-slot^=choice-group-]]:text-info-on' },
-      { variant: 'solid', tone: 'agent', className: 'bg-agent-solid text-agent-on shadow-none hover:bg-agent-solid-hover [&:not([aria-checked=true])_[data-slot^=choice-group-]]:text-agent-on' },
-      { variant: 'soft', tone: 'neutral', className: 'bg-neutral-track shadow-none hover:bg-neutral-hover' },
-      { variant: 'soft', tone: 'accent', className: 'bg-accent-soft text-accent-text shadow-none hover:bg-accent-soft-hover' },
-      { variant: 'soft', tone: 'success', className: 'bg-success-soft text-success-text shadow-none hover:bg-success-soft-hover' },
-      { variant: 'soft', tone: 'warning', className: 'bg-warning-soft text-warning-text shadow-none hover:bg-warning-soft-hover' },
-      { variant: 'soft', tone: 'danger', className: 'bg-danger-soft text-danger-text shadow-none hover:bg-danger-soft-hover' },
-      { variant: 'soft', tone: 'info', className: 'bg-info-soft text-info-text shadow-none hover:bg-info-soft-hover' },
-      { variant: 'soft', tone: 'agent', className: 'bg-agent-soft text-agent-text shadow-none hover:bg-agent-soft-hover' },
-      { variant: 'outline', tone: 'accent', className: 'text-accent-text shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)] hover:bg-accent-tint' },
-      { variant: 'outline', tone: 'success', className: 'text-success-text shadow-[inset_0_0_0_1px_var(--cs-color-success-border)] hover:bg-success-tint' },
-      { variant: 'outline', tone: 'warning', className: 'text-warning-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)] hover:bg-warning-tint' },
-      { variant: 'outline', tone: 'danger', className: 'text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)] hover:bg-danger-tint' },
-      { variant: 'outline', tone: 'info', className: 'text-info-text shadow-[inset_0_0_0_1px_var(--cs-color-info-border)] hover:bg-info-tint' },
-      { variant: 'outline', tone: 'agent', className: 'text-agent-text shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)] hover:bg-agent-tint' },
-      { variant: 'ghost', className: 'shadow-none' },
-      { variant: 'ghost', tone: 'accent', className: 'text-accent-text hover:bg-accent-tint' },
-      { variant: 'ghost', tone: 'success', className: 'text-success-text hover:bg-success-tint' },
-      { variant: 'ghost', tone: 'warning', className: 'text-warning-text hover:bg-warning-tint' },
-      { variant: 'ghost', tone: 'danger', className: 'text-danger-text hover:bg-danger-tint' },
-      { variant: 'ghost', tone: 'info', className: 'text-info-text hover:bg-info-tint' },
-      { variant: 'ghost', tone: 'agent', className: 'text-agent-text hover:bg-agent-tint' },
+      { glyph: false, size: 'xs', className: 'h-40 text-caption' },
+      { glyph: false, size: 'sm', className: 'h-48 text-small font-medium' },
+      { glyph: false, size: 'md', className: 'h-option-tile-h text-small font-medium' },
+      { glyph: false, size: 'lg', className: 'h-64 text-body' },
+      { glyph: true, size: 'xs', className: 'h-48 text-caption font-semibold' },
+      { glyph: true, size: 'sm', className: 'h-option-tile-h text-caption' },
+      { glyph: true, size: 'md', className: 'h-option-tile-icon-h text-caption' },
+      { glyph: true, size: 'lg', className: 'h-72 text-small font-medium' },
+      // Neutral: the outline and subtle edges are the border token; solid is the raised face. An ink solid would look chosen.
+      { variant: 'solid', tone: 'neutral', className: 'bg-surface-raised' },
+      { variant: 'subtle', tone: 'neutral', className: 'bg-surface-muted inset-ring inset-ring-border' },
+      { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted' },
+      { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+      ...(['success', 'warning', 'danger', 'info'] as const).flatMap(tone =>
+        (['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(variant => ({ variant, tone, className: statusTile[tone][variant] })),
+      ),
     ],
-    defaultVariants: { layout: 'caption', tone: 'accent', variant: 'outline', radius: 'lg', shadow: 'none', size: 'md' },
+    defaultVariants: { glyph: false, tone: 'neutral', variant: 'outline', radius: 'md', shadow: 'none', size: 'md' },
   },
 );
 
-export const choiceGroupTileIconVariants = cva('inline-grid size-check place-items-center text-text-primary [&_svg]:size-full');
-export const choiceGroupTileDescriptionVariants = cva('text-caption leading-3.5 font-normal text-text-tertiary group-aria-checked:text-text-secondary');
-/** Check of the chosen tile, top-right, 14px: selection.on on the inverted tile when `check` is on; a chosen disabled tile always shows it, greyed. */
-export const choiceGroupCheckVariants = cva('pointer-events-none absolute top-4 right-4 inline-grid size-icon-sm place-items-center text-text-primary animate-pop [&_svg]:size-full');
+export const choiceGroupTileIconVariants = cva('inline-grid size-check place-items-center text-text [&_svg]:size-full');
+export const choiceGroupTileDescriptionVariants = cva('text-caption leading-3.5 font-normal text-text-tertiary group-aria-checked:text-text-inverse/75');
+/** The check of a chosen tile, top-right, 14px. Drawn only when check is on, or for a chosen disabled tile. */
+export const choiceGroupCheckVariants = cva('pointer-events-none absolute top-4 right-4 inline-grid size-icon-sm place-items-center text-text animate-pop [&_svg]:size-full');
 
-// ---- appearance answer (was Clarification) --------------------------------------------------------------------------
-// Rows of an indicator column and the text. variant = the row emphasis (outline, the default, is the inset hairline),
-// size = padding and type; radius / shadow by token.
+// ---- layout answer (was Clarification) -----------------------------------------------------------------------------
+// Rows of an indicator column and the text. variant is the row face, size the padding and type, radius and shadow by token.
 export const choiceGroupAnswerVariants = cva(
   [
-    'group grid grid-cols-[var(--cs-icon-lg)_1fr] gap-8 text-left font-ui text-text-primary',
-    'outline-none transition-control',
-    'hover:bg-neutral-hover focus-visible:shadow-focus',
-    // Selected inverts (selected utility, owner 2026-10-26): ink fill, paper text, no edge; the indicator and description
-    // invert with it. Hover while selected: selection.fill-hover. Focus keeps the ring only.
-    'data-[state=checked]:not-disabled:selected data-[state=checked]:not-disabled:shadow-none',
-    'data-[state=checked]:not-disabled:hover:bg-selection-fill-hover data-[state=checked]:not-disabled:focus-visible:shadow-focus',
-    // Disabled is a colour: the tone drops out to the disabled text and border; a selected disabled row drops the inversion.
-    'disabled:pointer-events-none disabled:text-disabled-text disabled:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
-    'data-[state=checked]:disabled:shadow-[inset_0_0_0_1.5px_var(--cs-color-disabled-border)]',
+    'group grid grid-cols-[var(--cs-icon-lg)_1fr] gap-8 text-left font-ui text-text',
+    'outline-none transition-control focus-visible:shadow-focus',
+    'data-[state=unchecked]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
+    // Chosen: ink face, paper text, no edge; the indicator and the description invert with it.
+    'data-[state=checked]:not-disabled:bg-surface-inverse data-[state=checked]:not-disabled:text-text-inverse data-[state=checked]:not-disabled:shadow-none data-[state=checked]:not-disabled:focus-visible:shadow-focus',
+    // Disabled is a colour: the tone drops to the disabled text and edge; a chosen disabled row keeps a 1.5px edge.
+    'disabled:pointer-events-none disabled:text-text-disabled disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+    'data-[state=checked]:disabled:shadow-[inset_0_0_0_1.5px_var(--cs-color-border-subtle)]',
   ],
   {
     variants: {
       variant: {
-        // Hover keeps the hairline and steps it to border.strong, so the filled row reads raised, not faded (round 2).
-        outline: 'shadow-[inset_0_0_0_1px_var(--cs-color-border-default)] hover:not-data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]',
-        soft: 'bg-neutral-track',
         solid: 'bg-surface-raised',
-        ghost: '',
+        subtle: 'bg-surface-muted inset-ring inset-ring-border data-[state=checked]:not-disabled:inset-ring-transparent',
+        soft: 'bg-surface-muted',
+        // The hairline steps to border-strong on hover, so the hovered row reads raised, not faded.
+        outline: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)] data-[state=unchecked]:not-disabled:hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]',
+        ghost: 'bg-transparent',
       },
       size: { xs: 'p-6 text-caption', sm: 'p-8 text-small font-medium', md: 'p-10 text-body', lg: 'p-12 text-body font-medium' },
-      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-      shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
+      radius: radius2Class,
+      shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
     },
-    defaultVariants: { variant: 'outline', size: 'md', radius: 'lg', shadow: 'none' },
+    defaultVariants: { variant: 'outline', size: 'md', radius: 'md', shadow: 'none' },
   },
 );
 
-// The checked mark takes the tone's solid; its dot or check reads currentColor (the tone's on colour). accent is the
-// default and the selected utility re-points it to selection.on with a selection.fill dot; neutral is the row text
-// colour, which inverts with the row too. type multiple draws a rounded square with a check.
+// The mark of a row: a disc (single) or a rounded square (multiple) with its dot or check in currentColor. Neutral is paper
+// with an ink dot when chosen; a status tone takes its solid with its on colour.
 export const choiceGroupAnswerIndicatorVariants = cva(
   [
-    'pointer-events-none inline-grid size-check shrink-0 place-items-center bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-control)] group-data-[state=checked]:shadow-none transition-control',
-    'group-disabled:bg-disabled-fill group-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
-    'group-data-[state=checked]:group-disabled:bg-disabled-fill group-data-[state=checked]:group-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
-    'group-disabled:text-disabled-text',
+    'pointer-events-none inline-grid size-check shrink-0 place-items-center bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] group-data-[state=checked]:shadow-none transition-control',
+    'group-disabled:bg-surface-muted group-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] group-disabled:text-text-disabled',
+    'group-data-[state=checked]:group-disabled:bg-surface-muted group-data-[state=checked]:group-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
   ],
   {
     variants: {
       type: { single: 'rounded-full', multiple: 'rounded-sm' },
       tone: {
-        neutral: 'text-surface-base group-data-[state=checked]:bg-text-primary',
-        accent: 'text-accent-on group-data-[state=checked]:bg-accent-solid',
+        neutral: 'text-surface group-data-[state=checked]:bg-text-inverse group-data-[state=checked]:text-surface-inverse',
         success: 'text-success-on group-data-[state=checked]:bg-success-solid',
         warning: 'text-warning-on group-data-[state=checked]:bg-warning-solid',
         danger: 'text-danger-on group-data-[state=checked]:bg-danger-solid',
         info: 'text-info-on group-data-[state=checked]:bg-info-solid',
-        agent: 'text-agent-on group-data-[state=checked]:bg-agent-solid',
       },
     },
-    defaultVariants: { type: 'single', tone: 'accent' },
+    defaultVariants: { type: 'single', tone: 'neutral' },
   },
 );
 
-// The description sits inside the title block, 4px under the label text, so it aligns with the label (round 2).
+// The description sits inside the title block, 4px under the label, so it aligns with the label.
 export const choiceGroupAnswerDescriptionVariants = cva(
-  'block pt-4 text-caption font-normal text-text-tertiary group-data-[state=checked]:text-text-secondary group-disabled:text-disabled-text group-data-[state=checked]:group-disabled:text-disabled-text',
+  'block pt-4 text-caption font-normal text-text-tertiary group-data-[state=checked]:text-text-inverse/75 group-disabled:text-text-disabled group-data-[state=checked]:group-disabled:text-text-disabled',
 );
+
+// ───────────────────────── 1.0 values still accepted (deprecated, removed in phase 5)
+// The spec lists only 2.0 values. These mappers run before the cva calls, so the cva only sees 2.0 keys.
+
+/** accent and agent have no 2.0 colour: they read as neutral (ink). */
+export type LegacyTone = 'accent' | 'agent';
+/** 1.0 radius names without a 2.0 name, and full (a choice item is a card, not a pill), mapped to the nearest 2.0 radius. */
+export type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'full';
+/** 1.0 elevations, mapped to the 2.0 height shadows (1 → sm, 2–3 → md, 4–5 → lg). */
+export type LegacyShadow = '1' | '2' | '3' | '4' | '5';
+/** 1.0 tile layouts (caption, icon). The glyph layout now follows the item, so they only mean the tile layout. */
+export type LegacyLayout = 'caption' | 'icon';
+/** The layout values of the group. */
+export type ChoiceLayout = 'card' | 'tile' | 'answer';
+
+export function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
+  return tone === 'accent' || tone === 'agent' ? 'neutral' : tone;
+}
+
+export function toRadius2(radius: BlockRadius2 | LegacyRadius | undefined): BlockRadius2 | undefined {
+  switch (radius) {
+    case '2xs':
+      return 'xs';
+    case '2xl':
+      return 'md';
+    case '3xl':
+      return 'lg';
+    case '4xl':
+    case 'full':
+      return 'xl';
+    default:
+      return radius;
+  }
+}
+
+export function toShadow2(shadow: Shadow2 | LegacyShadow | undefined): Shadow2 | undefined {
+  switch (shadow) {
+    case '1':
+      return 'sm';
+    case '2':
+    case '3':
+      return 'md';
+    case '4':
+    case '5':
+      return 'lg';
+    default:
+      return shadow;
+  }
+}
+
+/** The layout of the group. A 1.0 tile layout (caption, icon) means the tile layout; appearance is the 1.0 name of layout. */
+export function toLayout(layout: ChoiceLayout | LegacyLayout | undefined, appearance: ChoiceLayout | undefined): ChoiceLayout {
+  if (layout === 'caption' || layout === 'icon') return 'tile';
+  return layout ?? appearance ?? 'card';
+}

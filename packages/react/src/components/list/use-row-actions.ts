@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from 'react';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { Tone, Tone2, Variant } from '../../lib/common-props.ts';
+import type { Tone, Tone2, Variant2 } from '../../lib/common-props.ts';
 
 /** One row action: a tray button (swipe) or an icon button in the hover tools. */
 export interface ListRowAction {
@@ -14,7 +14,7 @@ export interface ListRowAction {
   /** Intent colour of the tray action (default neutral). */
   tone?: Tone2 | Exclude<Tone, Tone2>; // accent and agent are deprecated 1.0 values, removed in phase 5
   /** Emphasis of the tray action (default solid). */
-  variant?: Variant;
+  variant?: Variant2;
 }
 
 export type ListRowActionsMode = 'none' | 'hover' | 'swipe';

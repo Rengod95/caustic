@@ -11,9 +11,9 @@ import { Combobox, ComboboxRow, ComboboxTile, type ComboboxGroupData, type Combo
 const swatch = (color: string) => <span data-slot="combobox-swatch" className="inline-flex size-icon-md shrink-0 rounded-full bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]" style={{ '--swatch': `var(--cs-color-${color})` } as CSSProperties} />;
 const resultsLabel = (n: number) => `${n} results`;
 const tokens = [
-  { value: 'color/accent/solid', label: 'color/accent/solid', meta: 'color', leading: swatch('accent-solid') },
-  { value: 'color/accent/soft', label: 'color/accent/soft', meta: 'color', leading: swatch('accent-soft') },
-  { value: 'color/accent/text', label: 'color/accent/text', meta: 'color', leading: swatch('accent-text') },
+  { value: 'color/accent/solid', label: 'color/accent/solid', meta: 'color', leading: swatch('surface-inverse') },
+  { value: 'color/accent/soft', label: 'color/accent/soft', meta: 'color', leading: swatch('fill-selected') },
+  { value: 'color/accent/text', label: 'color/accent/text', meta: 'color', leading: swatch('text') },
   { value: 'space/accent-gap', label: 'space/accent-gap', meta: 'dimension', leading: <Ruler /> },
 ];
 
@@ -35,7 +35,7 @@ const fontRow = (o: ComboboxOptionData) => {
   const f = FONTS[o.value];
   return (
     <span className="block min-w-0 py-6">
-      <span data-italic={f?.italic || undefined} className="block truncate text-title font-normal text-text-primary [font-family:var(--face)] data-[italic]:italic" style={face(f?.css ?? '')}>{o.label}</span>
+      <span data-italic={f?.italic || undefined} className="block truncate text-title font-normal text-text [font-family:var(--face)] data-[italic]:italic" style={face(f?.css ?? '')}>{o.label}</span>
       <span className="block text-caption text-text-tertiary">{f?.meta}</span>
     </span>
   );

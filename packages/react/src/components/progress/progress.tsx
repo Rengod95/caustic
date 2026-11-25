@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Tone2, Variant } from '../../lib/common-props.ts';
+import type { Tone2, Variant2 } from '../../lib/common-props.ts';
 import { DotOrb, type DotOrbTone } from '../../effects/dot-orb.tsx';
 import { progressIndicator, progressRingIndicator, progressRingTrack, progressVariants } from './progress.variants.ts';
 
@@ -26,8 +26,8 @@ export interface ProgressProps extends Omit<ComponentProps<'div'>, 'children'> {
   shape?: 'bar' | 'ring' | undefined;
   /** Status colour of the fill. neutral (default) is the ink; the status tones fill with the status solid. */
   tone?: Tone2 | LegacyTone | undefined;
-  /** Track emphasis: solid (default), soft, outline or ghost. The fill keeps the tone's solid. */
-  variant?: Variant | undefined;
+  /** Track emphasis: solid (default), subtle, soft, outline or ghost. The fill keeps the tone's solid. */
+  variant?: Variant2 | undefined;
   /** Bar height 2 · 4 · 6 · 8 px; ring 12 · 14 · 20 · 28 px. */
   size?: 'xs' | 'sm' | 'md' | 'lg' | undefined;
   /** Accessible name (aria-label). Unset is 'Loading' on a ring; a bar takes aria-label or aria-labelledby. */

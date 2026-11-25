@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { cn } from '../../lib/cn.ts';
-import { radius2Class, shadow2Class, type Radius, type Radius2, type Shadow, type Shadow2, type Size2, type Tone2 } from '../../lib/common-props.ts';
+import { radius2Class, shadow2Class, subtleEdgeClass, type Radius, type Radius2, type Shadow, type Shadow2, type Size2, type Tone2 } from '../../lib/common-props.ts';
 
 /** Field sizes (height 32 · 36 · 40 · 44). The field family has no xl. */
 export type FieldSize = Exclude<Size2, 'xl'>;
@@ -37,6 +37,10 @@ export function legacyFrameClass(radius: Radius | undefined, shadow: Shadow | un
   return cn(radius !== undefined && radius2Class[legacyRadius[radius]], elevation !== undefined && shadow2Class[elevation]);
 }
 
+// The soft face: focus lifts its fill to surface-raised and draws the focus-field ring. soft and subtle both use it;
+// subtle adds the edge of its tone (subtleEdgeClass).
+const softFocus = 'focus-within:bg-surface-raised hover:focus-within:bg-surface-raised focus-within:shadow-focus-field';
+
 // One focus edge (P9): the container shows the focus-field hairline; the inner input draws nothing.
 // Focus is a fill change (policy 5): an outline field turns bg-sunken, a soft field turns surface-raised, a sunken field
 // turns surface, so the change reads either way. Focus wins over hover. No black edge.
@@ -44,10 +48,12 @@ export function legacyFrameClass(radius: Radius | undefined, shadow: Shadow | un
 // Disabled is a colour (disabled fill, text and edge), not opacity. The invalid and readonly looks apply only while the
 // field is enabled, so a disabled field drops its tone.
 // The variant is the field emphasis and the tone its colour family: outline is the default field; sunken is the inspector
-// well (32px whatever the size); the tone colours the edge (outline) or the fill (soft, sunken).
+// well (32px whatever the size); the tone colours the edge (outline) or the fill (soft, sunken). subtle is soft with a tone edge.
 export const inputVariants = cva(
   [
     'flex min-w-0 cursor-text items-center gap-8 text-text-tertiary transition-control',
+    // The subtle edge (inset-ring) paints above these shadows, so invalid and disabled clear it.
+    'data-[invalid]:inset-ring-0 data-[disabled]:inset-ring-0',
     'data-[invalid]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]',
     'data-[disabled]:pointer-events-none data-[disabled]:bg-surface-muted data-[disabled]:text-text-disabled data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
   ],
@@ -62,7 +68,8 @@ export const inputVariants = cva(
           // A read-only field still shows focus: its grey inset fill turns surface (the soft rule), the text stays secondary.
           'data-[readonly]:not-data-[disabled]:focus-within:bg-surface',
         ],
-        soft: 'bg-surface-muted focus-within:bg-surface-raised hover:focus-within:bg-surface-raised focus-within:shadow-focus-field',
+        subtle: '',
+        soft: `bg-surface-muted ${softFocus}`,
         sunken: 'bg-bg-sunken hover:bg-fill-hover focus-within:bg-surface hover:focus-within:bg-surface focus-within:shadow-focus-field',
       },
       size: {
@@ -89,6 +96,12 @@ export const inputVariants = cva(
       { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
       { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
       { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
+      // subtle × tone: the soft face of the tone plus its 1px edge (neutral: border). Hover and focus are soft's.
+      { variant: 'subtle', tone: 'neutral', className: `bg-surface-muted ${softFocus} ${subtleEdgeClass.neutral}` },
+      { variant: 'subtle', tone: 'success', className: `bg-success-wash ${softFocus} ${subtleEdgeClass.success}` },
+      { variant: 'subtle', tone: 'warning', className: `bg-warning-wash ${softFocus} ${subtleEdgeClass.warning}` },
+      { variant: 'subtle', tone: 'danger', className: `bg-danger-wash ${softFocus} ${subtleEdgeClass.danger}` },
+      { variant: 'subtle', tone: 'info', className: `bg-info-wash ${softFocus} ${subtleEdgeClass.info}` },
       // sunken × tone: the wash, which is also its hover (no hover step)
       { variant: 'sunken', tone: 'success', className: 'bg-success-wash hover:bg-success-wash' },
       { variant: 'sunken', tone: 'warning', className: 'bg-warning-wash hover:bg-warning-wash' },
@@ -103,7 +116,7 @@ export const inputVariants = cva(
 
 // Icons size to 16 unless the icon sets its own size (:where keeps this default weaker than any class on the svg).
 export const inputPrefixVariants = cva('inline-flex shrink-0 items-center text-text-tertiary in-data-[disabled]:text-text-disabled [:where(&)_svg]:size-icon-md', {
-  variants: { variant: { outline: '', soft: '', sunken: 'w-12 text-caption font-medium' } },
+  variants: { variant: { outline: '', subtle: '', soft: '', sunken: 'w-12 text-caption font-medium' } },
   defaultVariants: { variant: 'outline' },
 });
 // An IconButton in the suffix sits 6px closer to the edge so its hit area balances the padding.

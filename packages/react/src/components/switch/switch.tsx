@@ -1,15 +1,15 @@
 'use client';
 import type { ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Shadow, Tone2, Variant } from '../../lib/common-props.ts';
+import type { Radius, Shadow, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { switchThumb, switchVariants, toRadius2, toShadow2, toTone2, type LegacyTone } from './switch.variants.ts';
 
 export interface SwitchProps extends Omit<ComponentProps<'button'>, 'onChange' | 'value' | 'defaultValue'> {
   /** Colour of the on state. neutral is ink, the default; the status tones colour the on state only. */
   tone?: Tone2 | LegacyTone;
-  /** Emphasis of the on track: solid, soft, outline or ghost. */
-  variant?: Variant;
+  /** Emphasis of the on track: solid, subtle, soft, outline or ghost. */
+  variant?: Variant2;
   /** Track size: xs and sm take the small track, md (default) and lg the medium one. */
   size?: 'xs' | 'sm' | 'md' | 'lg';
   /** @deprecated 1.0 corner, removed in phase 5. Not in the spec; maps to the nearest 2.0 radius. */

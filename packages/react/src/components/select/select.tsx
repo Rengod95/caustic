@@ -14,7 +14,7 @@ import { selectCheckVariants, selectOptionVariants, selectTriggerVariants } from
 
 /** The field-family sizes: trigger heights xs 32 · sm 36 · md 40 · lg 44 (the control xl is not a field size). */
 type SelectSize = Exclude<Size2, 'xl'>;
-type SelectVariant = 'outline' | 'soft';
+type SelectVariant = 'outline' | 'subtle' | 'soft';
 /** @deprecated 1.0 value, removed in phase 5. accent and agent have no 2.0 colour and read as neutral. */
 type LegacyTone = 'accent' | 'agent';
 /** @deprecated 1.0 value, removed in phase 5. solid reads as outline, ghost as soft. */
@@ -25,7 +25,8 @@ function selectTone(tone: Tone2 | LegacyTone | undefined): Tone2 {
 }
 
 function selectVariant(variant: SelectVariant | LegacyVariant | undefined): SelectVariant {
-  return variant === 'soft' || variant === 'ghost' ? 'soft' : 'outline';
+  if (variant === 'ghost') return 'soft';
+  return variant === 'soft' || variant === 'subtle' ? variant : 'outline';
 }
 
 interface SelectContextValue { inline: boolean; value: string; choose: (value: string) => void; size: SelectSize | undefined }
@@ -44,7 +45,7 @@ export interface SelectOptionProps extends Omit<ComponentProps<'div'>, 'children
 export interface SelectProps extends Omit<ComponentProps<'button'>, 'value' | 'defaultValue' | 'onChange' | 'placeholder' | 'name' | 'children'> {
   /** Status colour: the edge on outline, the wash on soft. */
   tone?: Tone2 | LegacyTone | undefined;
-  /** Field emphasis: outline (default) or soft. */
+  /** Field emphasis: outline (default), subtle or soft. */
   variant?: SelectVariant | LegacyVariant | undefined;
   /** Trigger height: xs 32 · sm 36 · md 40 (default) · lg 44. */
   size?: SelectSize | undefined;

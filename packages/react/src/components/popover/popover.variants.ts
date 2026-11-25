@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority';
-import type { Radius2, Shadow2, Tone2, Variant } from '../../lib/common-props.ts';
+import type { Radius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import { subtleEdgeClass } from '../../lib/common-props.ts';
 import { menuRadius, menuShadow, menuTone, type LegacyRadius, type LegacyShadow, type LegacyTone } from '../menu/menu.variants.ts';
 
 /** Panel width and inset: xs 240 with 10px padding and small type · sm 240 · md 280 · lg 320 (dialog-sm). */
@@ -10,7 +11,7 @@ const raised = 'bg-surface-raised [--cs-focus-offset:var(--color-surface-raised)
 
 /**
  * The anchored panel: a raised solid fill with one shadow (FOUNDATION 깊이). Each axis value is one class, so no two
- * classes set the same property. variant solid (default) is the raised fill; soft fills with the tone's wash (neutral:
+ * classes set the same property. variant solid (default) is the raised fill; subtle is the soft wash plus a 1px inside edge in the tone (neutral: border); soft fills with the tone's wash (neutral:
  * surface-muted); outline draws a 1px rim in the tone's edge colour (neutral: border); ghost is the raised fill without
  * shadow (Popover passes shadow none). A hued solid or ghost panel draws the same rim. The arrow takes the panel background.
  */
@@ -25,7 +26,7 @@ const popoverCva = cva(
         lg: 'w-dialog-sm px-20 py-20 text-body',
       },
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-      variant: { solid: raised, soft: '', outline: raised, ghost: raised },
+      variant: { solid: raised, subtle: '', soft: '', outline: raised, ghost: raised },
       radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
       shadow: { none: 'shadow-none', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
     },
@@ -39,6 +40,11 @@ const popoverCva = cva(
       { variant: 'soft', tone: 'warning', className: 'bg-warning-wash [--cs-focus-offset:var(--color-warning-wash)]' },
       { variant: 'soft', tone: 'danger', className: 'bg-danger-wash [--cs-focus-offset:var(--color-danger-wash)]' },
       { variant: 'soft', tone: 'info', className: 'bg-info-wash [--cs-focus-offset:var(--color-info-wash)]' },
+      { variant: 'subtle', tone: 'neutral', className: `bg-surface-muted [--cs-focus-offset:var(--color-surface-muted)] ${subtleEdgeClass.neutral}` },
+      { variant: 'subtle', tone: 'success', className: `bg-success-wash [--cs-focus-offset:var(--color-success-wash)] ${subtleEdgeClass.success}` },
+      { variant: 'subtle', tone: 'warning', className: `bg-warning-wash [--cs-focus-offset:var(--color-warning-wash)] ${subtleEdgeClass.warning}` },
+      { variant: 'subtle', tone: 'danger', className: `bg-danger-wash [--cs-focus-offset:var(--color-danger-wash)] ${subtleEdgeClass.danger}` },
+      { variant: 'subtle', tone: 'info', className: `bg-info-wash [--cs-focus-offset:var(--color-info-wash)] ${subtleEdgeClass.info}` },
       { variant: 'outline', tone: 'neutral', className: 'outline outline-1 -outline-offset-1 outline-border' },
       { variant: 'outline', tone: 'success', className: 'outline outline-1 -outline-offset-1 outline-success-edge' },
       { variant: 'outline', tone: 'warning', className: 'outline outline-1 -outline-offset-1 outline-warning-edge' },
@@ -56,7 +62,7 @@ const popoverCva = cva(
 export interface PopoverSurfaceProps {
   size?: PopoverSize;
   tone?: Tone2 | LegacyTone;
-  variant?: Variant;
+  variant?: Variant2;
   radius?: Radius2 | LegacyRadius;
   shadow?: Shadow2 | LegacyShadow;
 }

@@ -24,6 +24,7 @@ export function toShadow2(shadow: Shadow | undefined): Shadow2 | undefined {
 // tone sets the --tone-* slots the on state reads. neutral is ink (the default); the status tones colour the on state only.
 // variant picks how the on track carries it:
 //   solid   on track tone solid, thumb tone on (default)
+//   subtle  on track tone wash with a 1px tone edge (neutral: border), thumb tone solid
 //   soft    on track tone wash, thumb tone solid
 //   outline track transparent with a border-strong edge; on: tone edge, thumb tone solid
 //   ghost   track transparent, no edge; on: thumb tone solid
@@ -45,6 +46,7 @@ export const switchVariants = cva(
       },
       variant: {
         solid: 'data-[state=checked]:bg-(--tone-solid)',
+        subtle: 'data-[state=checked]:bg-(--tone-soft)',
         soft: 'data-[state=checked]:bg-(--tone-soft)',
         outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] data-[state=checked]:bg-transparent data-[state=checked]:shadow-[inset_0_0_0_1px_var(--tone-edge)]',
         ghost: 'bg-transparent data-[state=checked]:bg-transparent',
@@ -59,6 +61,15 @@ export const switchVariants = cva(
       radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
       shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
     },
+    // subtle's 1px tone edge sits on the on track, where soft paints its wash. inset-ring, so the elevation shadow still
+    // composes. Disabled is a colour: the tone edge drops with the tone.
+    compoundVariants: [
+      { tone: 'neutral', variant: 'subtle', className: 'data-[state=checked]:inset-ring data-[state=checked]:inset-ring-border disabled:data-[state=checked]:inset-ring-0' },
+      { tone: 'success', variant: 'subtle', className: 'data-[state=checked]:inset-ring data-[state=checked]:inset-ring-success-edge disabled:data-[state=checked]:inset-ring-0' },
+      { tone: 'warning', variant: 'subtle', className: 'data-[state=checked]:inset-ring data-[state=checked]:inset-ring-warning-edge disabled:data-[state=checked]:inset-ring-0' },
+      { tone: 'danger', variant: 'subtle', className: 'data-[state=checked]:inset-ring data-[state=checked]:inset-ring-danger-edge disabled:data-[state=checked]:inset-ring-0' },
+      { tone: 'info', variant: 'subtle', className: 'data-[state=checked]:inset-ring data-[state=checked]:inset-ring-info-edge disabled:data-[state=checked]:inset-ring-0' },
+    ],
     defaultVariants: { tone: 'neutral', variant: 'solid', size: 'md' },
   },
 );
@@ -74,9 +85,10 @@ export const switchThumb = cva(
   {
     variants: {
       // On, the thumb takes the colour that sits on the on track: tone on on tone solid (text-inverse on the ink track, so it
-      // reads in both themes); tone solid on the soft, outline and ghost tracks.
+      // reads in both themes); tone solid on the subtle, soft, outline and ghost tracks.
       variant: {
         solid: 'group-enabled:data-[state=checked]:bg-(--tone-on)',
+        subtle: 'group-enabled:data-[state=checked]:bg-(--tone-solid)',
         soft: 'group-enabled:data-[state=checked]:bg-(--tone-solid)',
         outline: 'group-enabled:data-[state=checked]:bg-(--tone-solid)',
         ghost: 'group-enabled:data-[state=checked]:bg-(--tone-solid)',

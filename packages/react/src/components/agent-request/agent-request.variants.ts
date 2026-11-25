@@ -1,182 +1,179 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { subtleEdgeClass, type BlockRadius2, type Shadow2, type Tone2 } from '../../lib/common-props.ts';
 
-/*
- * AgentRequest (round 3 merge, owner 2026-10-28, proposal A) folds Proposal, ReviewRequest and PermissionRequest. The
- * root renders on Card: variant agent (spectrum rim) for a pending proposal or review in the agent tone, variant plain
- * otherwise. The classes below are merged after Card's skin (cn, last wins), so each kind keeps the look its former
- * component had (rounds 1–3). Common props (owner 2026-10-26): unset = the kind's own default.
- */
+// AgentRequest (Foundation 2.0, D8). One component, four kinds: proposal (a plan not applied yet), review (a floating
+// panel), permission and question (resting cards in the transcript), and the one-line record every kind collapses to once
+// answered. Depth follows FOUNDATION 깊이: a resting card carries its 1px hairline (shadow-edge) and no elevation; the
+// floating review panel carries a height shadow and no hairline. A status tone colours only the edge, the tile and the
+// soft faces. The 1.0 spectrum, rim, glow and orb are gone: the working mark is a still DotOrb (in the component).
+
+const RADIUS: Record<BlockRadius2, string> = {
+  none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl',
+};
+const SHADOW: Record<Shadow2, string> = { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' };
+/** The soft face per tone (neutral is the grey face, surface-muted). */
+const SOFT: Record<Tone2, string> = {
+  neutral: 'bg-surface-muted', success: 'bg-success-wash', warning: 'bg-warning-wash', danger: 'bg-danger-wash', info: 'bg-info-wash',
+};
+/** The outline edge per tone: 1px, neutral is border-strong (as the Button outline), a status tone its edge. */
+const OUTLINE: Record<Tone2, string> = {
+  neutral: 'inset-ring inset-ring-border-strong', success: subtleEdgeClass.success, warning: subtleEdgeClass.warning,
+  danger: subtleEdgeClass.danger, info: subtleEdgeClass.info,
+};
 
 /**
- * kind proposal (was Proposal): an unapplied agent result on Card agent (the spectrum rim) at elevation 2, xl radius.
- * The sections carry their own padding, so Card's inset, gap and header wash are cleared. tone is the edge family (agent
- * = the rim; any other tone = a 1px tone border drawn as an inset outline); variant is the emphasis (solid surface.base,
- * soft the tone soft fill, outline no fill and the edge, ghost no fill, edge or elevation).
+ * kind proposal (was Proposal): an unapplied plan on a resting card. The sections carry their own padding. solid = the
+ * surface with the 1px hairline (a status tone draws its edge instead); subtle = the soft face with the tone edge; soft =
+ * the tone soft face; outline = no face, the edge; ghost = no face, no edge. The hairline is the depth cue, so shadow is
+ * none unless set, and a set shadow takes the hairline's place.
  */
-export const agentRequestProposalVariants = cva('relative block gap-0 overflow-hidden rounded-md bg-none p-0 text-text-primary shadow-2', {
+export const agentRequestProposalVariants = cva('relative block gap-0 overflow-hidden p-0 text-text', {
   variants: {
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-    variant: { solid: 'bg-surface-base', soft: '', outline: 'bg-transparent', ghost: 'bg-transparent shadow-none' },
-    radius: {
-      none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
-      xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
-    },
-    shadow: { none: 'shadow-none', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
+    tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
+    variant: { solid: 'bg-surface', subtle: '', soft: '', outline: 'bg-transparent', ghost: 'bg-transparent' },
+    radius: RADIUS,
+    shadow: SHADOW,
     size: { xs: '', sm: '', md: '', lg: '' },
   },
   compoundVariants: [
-    { variant: ['solid', 'outline'], tone: 'neutral', className: 'outline outline-1 -outline-offset-1 outline-neutral-border' },
-    { variant: ['solid', 'outline'], tone: 'accent', className: 'outline outline-1 -outline-offset-1 outline-accent-border' },
-    { variant: ['solid', 'outline'], tone: 'success', className: 'outline outline-1 -outline-offset-1 outline-success-border' },
-    { variant: ['solid', 'outline'], tone: 'warning', className: 'outline outline-1 -outline-offset-1 outline-warning-border' },
-    { variant: ['solid', 'outline'], tone: 'danger', className: 'outline outline-1 -outline-offset-1 outline-danger-border' },
-    { variant: ['solid', 'outline'], tone: 'info', className: 'outline outline-1 -outline-offset-1 outline-info-border' },
-    { variant: 'soft', tone: 'neutral', className: 'bg-neutral-soft' },
-    { variant: 'soft', tone: 'accent', className: 'bg-accent-soft' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-soft' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-soft' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-soft' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-soft' },
-    { variant: 'soft', tone: 'agent', className: 'bg-agent-soft' },
+    { variant: 'solid', tone: 'neutral', shadow: 'none', className: 'shadow-edge' },
+    { variant: 'solid', tone: 'success', className: subtleEdgeClass.success },
+    { variant: 'solid', tone: 'warning', className: subtleEdgeClass.warning },
+    { variant: 'solid', tone: 'danger', className: subtleEdgeClass.danger },
+    { variant: 'solid', tone: 'info', className: subtleEdgeClass.info },
+    { variant: 'subtle', tone: 'neutral', className: `${SOFT.neutral} ${subtleEdgeClass.neutral}` },
+    { variant: 'subtle', tone: 'success', className: `${SOFT.success} ${subtleEdgeClass.success}` },
+    { variant: 'subtle', tone: 'warning', className: `${SOFT.warning} ${subtleEdgeClass.warning}` },
+    { variant: 'subtle', tone: 'danger', className: `${SOFT.danger} ${subtleEdgeClass.danger}` },
+    { variant: 'subtle', tone: 'info', className: `${SOFT.info} ${subtleEdgeClass.info}` },
+    { variant: 'soft', tone: 'neutral', className: SOFT.neutral },
+    { variant: 'soft', tone: 'success', className: SOFT.success },
+    { variant: 'soft', tone: 'warning', className: SOFT.warning },
+    { variant: 'soft', tone: 'danger', className: SOFT.danger },
+    { variant: 'soft', tone: 'info', className: SOFT.info },
+    { variant: 'outline', tone: 'neutral', className: OUTLINE.neutral },
+    { variant: 'outline', tone: 'success', className: OUTLINE.success },
+    { variant: 'outline', tone: 'warning', className: OUTLINE.warning },
+    { variant: 'outline', tone: 'danger', className: OUTLINE.danger },
+    { variant: 'outline', tone: 'info', className: OUTLINE.info },
   ],
-  defaultVariants: { tone: 'agent', variant: 'solid', radius: 'xl', shadow: '2', size: 'md' },
+  defaultVariants: { tone: 'neutral', variant: 'solid', radius: 'md', shadow: 'none', size: 'md' },
 });
 
 /**
- * kind review (was ReviewRequest): a non-modal floating panel of thick material (solid fill, no blur), 3xl radius,
- * elevation 4, on Card agent while pending. The material is re-stated as the background colour so it wins over the
- * agent skin's surface.base. variant: solid = thick material; soft = the tone soft fill as the material; outline = thick
- * material plus a 1px tone border edge; ghost = thick material without elevation. size steps padding and gap.
+ * kind review (was ReviewRequest): a non-modal floating panel on an opaque raised face, with a height shadow (lg) and no
+ * hairline: the elevation is its depth cue. solid = the raised face; subtle = the soft face with the tone edge (a subtle
+ * edge may sit with elevation, FOUNDATION 2-1); soft = the tone soft face; outline = the raised face with the 1px edge;
+ * ghost = the raised face without elevation. size steps padding and gap.
  */
-export const agentRequestReviewVariants = cva('glass grid rounded-lg bg-none bg-[var(--cs-material)] text-text-primary shadow-4', {
+export const agentRequestReviewVariants = cva('grid rounded-lg text-text', {
   variants: {
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-    variant: { solid: 'glass-thick', soft: '', outline: 'glass-thick', ghost: 'glass-thick shadow-none' },
-    radius: {
-      none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
-      xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
+    tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
+    variant: { solid: 'bg-surface-raised', subtle: '', soft: '', outline: 'bg-surface-raised', ghost: 'bg-surface-raised' },
+    radius: RADIUS,
+    shadow: SHADOW,
+    size: {
+      xs: 'gap-8 p-10', sm: 'gap-10 px-inset-compact-x py-inset-compact-y', md: 'gap-12 px-inset-regular-x py-inset-regular-y', lg: 'gap-16 p-20',
     },
-    shadow: { none: 'shadow-none', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-    size: { xs: 'gap-8 p-10', sm: 'gap-10 px-inset-compact-x py-inset-compact-y', md: 'gap-12 px-inset-regular-x py-inset-regular-y', lg: 'gap-16 p-20' },
   },
   compoundVariants: [
-    { variant: 'solid', tone: 'accent', className: 'outline outline-1 -outline-offset-1 outline-accent-border' },
-    { variant: 'solid', tone: 'success', className: 'outline outline-1 -outline-offset-1 outline-success-border' },
-    { variant: 'solid', tone: 'warning', className: 'outline outline-1 -outline-offset-1 outline-warning-border' },
-    { variant: 'solid', tone: 'danger', className: 'outline outline-1 -outline-offset-1 outline-danger-border' },
-    { variant: 'solid', tone: 'info', className: 'outline outline-1 -outline-offset-1 outline-info-border' },
-    { variant: 'outline', tone: 'neutral', className: 'outline outline-1 -outline-offset-1 outline-neutral-border' },
-    { variant: 'outline', tone: 'accent', className: 'outline outline-1 -outline-offset-1 outline-accent-border' },
-    { variant: 'outline', tone: 'success', className: 'outline outline-1 -outline-offset-1 outline-success-border' },
-    { variant: 'outline', tone: 'warning', className: 'outline outline-1 -outline-offset-1 outline-warning-border' },
-    { variant: 'outline', tone: 'danger', className: 'outline outline-1 -outline-offset-1 outline-danger-border' },
-    { variant: 'outline', tone: 'info', className: 'outline outline-1 -outline-offset-1 outline-info-border' },
-    { variant: 'soft', tone: 'neutral', className: '[--cs-material:var(--cs-color-neutral-soft)]' },
-    { variant: 'soft', tone: 'accent', className: '[--cs-material:var(--cs-color-accent-soft)]' },
-    { variant: 'soft', tone: 'success', className: '[--cs-material:var(--cs-color-success-soft)]' },
-    { variant: 'soft', tone: 'warning', className: '[--cs-material:var(--cs-color-warning-soft)]' },
-    { variant: 'soft', tone: 'danger', className: '[--cs-material:var(--cs-color-danger-soft)]' },
-    { variant: 'soft', tone: 'info', className: '[--cs-material:var(--cs-color-info-soft)]' },
-    { variant: 'soft', tone: 'agent', className: '[--cs-material:var(--cs-color-agent-soft)]' },
+    { variant: 'solid', tone: 'success', className: subtleEdgeClass.success },
+    { variant: 'solid', tone: 'warning', className: subtleEdgeClass.warning },
+    { variant: 'solid', tone: 'danger', className: subtleEdgeClass.danger },
+    { variant: 'solid', tone: 'info', className: subtleEdgeClass.info },
+    { variant: 'subtle', tone: 'neutral', className: `${SOFT.neutral} ${subtleEdgeClass.neutral}` },
+    { variant: 'subtle', tone: 'success', className: `${SOFT.success} ${subtleEdgeClass.success}` },
+    { variant: 'subtle', tone: 'warning', className: `${SOFT.warning} ${subtleEdgeClass.warning}` },
+    { variant: 'subtle', tone: 'danger', className: `${SOFT.danger} ${subtleEdgeClass.danger}` },
+    { variant: 'subtle', tone: 'info', className: `${SOFT.info} ${subtleEdgeClass.info}` },
+    { variant: 'soft', tone: 'neutral', className: SOFT.neutral },
+    { variant: 'soft', tone: 'success', className: SOFT.success },
+    { variant: 'soft', tone: 'warning', className: SOFT.warning },
+    { variant: 'soft', tone: 'danger', className: SOFT.danger },
+    { variant: 'soft', tone: 'info', className: SOFT.info },
+    { variant: 'outline', tone: 'neutral', className: OUTLINE.neutral },
+    { variant: 'outline', tone: 'success', className: OUTLINE.success },
+    { variant: 'outline', tone: 'warning', className: OUTLINE.warning },
+    { variant: 'outline', tone: 'danger', className: OUTLINE.danger },
+    { variant: 'outline', tone: 'info', className: OUTLINE.info },
   ],
-  defaultVariants: { tone: 'agent', variant: 'solid', radius: '3xl', shadow: '4', size: 'md' },
+  defaultVariants: { tone: 'neutral', variant: 'solid', radius: 'lg', shadow: 'lg', size: 'md' },
 });
 
 /**
- * Pending glow (owner 2026-10-28): while a review waits for an answer the panel wears the agent spectrum rim and a soft
- * agent glow all around its edge, on top of elevation 4.
+ * kind permission and question (was PermissionRequest; question is the agent's question), and the one-line record every
+ * kind collapses to once answered. Resting: pending = the surface, the record = the raised surface, both with the 1px
+ * hairline. variant as on proposal: solid = the face and hairline, subtle = the soft face with the tone edge, soft = the
+ * tone soft face, outline = no face and the tone edge, ghost = no face, edge or elevation. size steps the inset and gap.
  */
-export const agentRequestPendingGlow = 'shadow-[var(--cs-elevation-4),0_0_var(--cs-space-20)_var(--cs-color-agent-glow)]';
-
-/**
- * kind permission (was PermissionRequest), and the one-line record every kind collapses to once answered.
- * Pending: surface.base, elevation 2, 2xl radius. The record (answered, allowed, denied): surface.raised with a 1px
- * inset border.subtle hairline and no elevation. variant soft = the tone soft 3, outline = no fill and the tone border 6
- * edge, ghost = no fill, edge or elevation. size steps the inset and gap: xs 8 / 6 · sm 10 / 8 · md compact / 10 · lg 16 / 12.
- */
-export const agentRequestCardVariants = cva('grid min-w-0 max-w-full gap-0 rounded-md bg-none text-text-primary', {
+export const agentRequestCardVariants = cva('grid min-w-0 max-w-full gap-0 text-text', {
   variants: {
-    status: {
-      pending: 'bg-surface-base',
-      answered: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
-      allowed: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
-      denied: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
-    },
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-    variant: { solid: '', soft: '', outline: '', ghost: 'bg-transparent shadow-none' },
-    radius: {
-      none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
-      xl: 'rounded-md', '2xl': '', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
-    },
-    shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
+    status: { pending: 'bg-surface', answered: 'bg-surface-raised', allowed: 'bg-surface-raised', denied: 'bg-surface-raised' },
+    tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
+    variant: { solid: '', subtle: '', soft: '', outline: 'bg-transparent', ghost: 'bg-transparent' },
+    radius: RADIUS,
+    shadow: SHADOW,
     size: { xs: 'gap-6 p-8', sm: 'gap-8 p-10', md: 'gap-10 px-inset-compact-x py-inset-compact-y', lg: 'gap-12 p-16' },
   },
   compoundVariants: [
-    { variant: 'soft', tone: 'neutral', className: 'bg-neutral-soft' },
-    { variant: 'soft', tone: 'accent', className: 'bg-accent-soft' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-soft' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-soft' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-soft' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-soft' },
-    { variant: 'soft', tone: 'agent', className: 'bg-agent-soft' },
-    { variant: 'outline', tone: 'neutral', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]' },
-    { variant: 'outline', tone: 'accent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-    { variant: 'outline', tone: 'success', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { variant: 'outline', tone: 'warning', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-    { variant: 'outline', tone: 'danger', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { variant: 'outline', tone: 'info', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-    { variant: 'outline', tone: 'agent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
+    { variant: 'solid', shadow: 'none', className: 'shadow-edge' },
+    { variant: 'subtle', tone: 'neutral', className: `${SOFT.neutral} ${subtleEdgeClass.neutral}` },
+    { variant: 'subtle', tone: 'success', className: `${SOFT.success} ${subtleEdgeClass.success}` },
+    { variant: 'subtle', tone: 'warning', className: `${SOFT.warning} ${subtleEdgeClass.warning}` },
+    { variant: 'subtle', tone: 'danger', className: `${SOFT.danger} ${subtleEdgeClass.danger}` },
+    { variant: 'subtle', tone: 'info', className: `${SOFT.info} ${subtleEdgeClass.info}` },
+    { variant: 'soft', tone: 'neutral', className: SOFT.neutral },
+    { variant: 'soft', tone: 'success', className: SOFT.success },
+    { variant: 'soft', tone: 'warning', className: SOFT.warning },
+    { variant: 'soft', tone: 'danger', className: SOFT.danger },
+    { variant: 'soft', tone: 'info', className: SOFT.info },
+    { variant: 'outline', tone: 'neutral', className: OUTLINE.neutral },
+    { variant: 'outline', tone: 'success', className: OUTLINE.success },
+    { variant: 'outline', tone: 'warning', className: OUTLINE.warning },
+    { variant: 'outline', tone: 'danger', className: OUTLINE.danger },
+    { variant: 'outline', tone: 'info', className: OUTLINE.info },
   ],
-  defaultVariants: { status: 'pending', tone: 'warning', variant: 'solid', radius: '2xl', shadow: '2', size: 'md' },
+  defaultVariants: { status: 'pending', tone: 'warning', variant: 'solid', radius: 'md', shadow: 'none', size: 'md' },
 });
 
 /**
- * Header row. proposal: the padded band (size steps the padding and the header type), orb, quiet lead-in, badge.
- * review: orb and the title block, 10px gap. permission: the 36px tile and the text stack, 12px gap. The record is one
- * quiet line: a small tile, 8px gap.
+ * Header row. The row is top-aligned so a wrapped title keeps the orb or tile on its first line (D8 §6). proposal: the
+ * padded band (size steps the padding and the header type), orb, quiet lead-in, badge. review: orb and the title block,
+ * 10px gap, title type. permission: the 36px tile and the text stack, 12px gap. The record is one quiet line, centred.
  */
-export const agentRequestHeaderVariants = cva('flex min-w-0 items-center', {
+export const agentRequestHeaderVariants = cva('flex min-w-0', {
   variants: {
-    kind: { proposal: 'gap-8 font-semibold text-text-primary', review: 'gap-10', permission: 'gap-12', question: 'gap-12' },
-    record: { true: 'gap-8', false: '' },
+    kind: { proposal: 'font-semibold text-text', review: 'gap-10 text-title-sm', permission: 'gap-12', question: 'gap-12' },
+    record: { true: 'items-center gap-8', false: 'items-start' },
     size: { xs: '', sm: '', md: '', lg: '' },
   },
   compoundVariants: [
-    { kind: 'proposal', record: false, size: 'xs', className: 'px-8 py-6 text-caption' },
-    { kind: 'proposal', record: false, size: 'sm', className: 'px-10 py-8 text-small' },
-    { kind: 'proposal', record: false, size: 'md', className: 'px-12 py-10 text-body' },
-    { kind: 'proposal', record: false, size: 'lg', className: 'px-16 py-12 text-body' },
+    { kind: 'proposal', record: false, size: 'xs', className: 'gap-8 px-8 py-6 text-caption' },
+    { kind: 'proposal', record: false, size: 'sm', className: 'gap-8 px-10 py-8 text-small' },
+    { kind: 'proposal', record: false, size: 'md', className: 'gap-8 px-12 py-10 text-body' },
+    { kind: 'proposal', record: false, size: 'lg', className: 'gap-8 px-16 py-12 text-body' },
   ],
   defaultVariants: { kind: 'proposal', record: false, size: 'md' },
 });
 
-/** The spectrum orb, the agent cue of a pending proposal (icon-md 16, the hole at the orb's 14 / 3.4 ratio) or review (orb-md 22 / 7). */
-export const agentRequestOrbVariants = cva('orb flex-none', {
-  variants: {
-    kind: {
-      proposal: '[--orb:var(--cs-icon-md)] [--orb-hole:calc(var(--cs-icon-md)*0.24)]',
-      review: '[--orb:var(--cs-size-orb-md)] [--orb-hole:var(--cs-size-orb-md-hole)]',
-      permission: '',
-      question: '',
-    },
-  },
-  defaultVariants: { kind: 'proposal' },
-});
+/**
+ * The lead of a proposal or review: a DotOrb (still, listening: the agent waits for the person) in a box one text line
+ * high, so the orb sits on the first line of the title.
+ */
+export const agentRequestOrbClass = 'inline-flex h-lh flex-none items-center justify-center';
 
 /**
- * The status tile: the tone's soft 3 with its text; neutral is the track. Pending permission: the 36px card tile; the
- * record: an icon-lg (20px) tile with an icon-xs glyph, so it stays one line.
+ * The status tile: the tone's wash with its text; neutral is the fill-pressed track. Pending permission or question: the
+ * 36px card tile; the record: an icon-lg (20px) tile with an icon-xs glyph, so it stays one line.
  */
 export const agentRequestIconVariants = cva('grid shrink-0 place-items-center', {
   variants: {
     tone: {
-      neutral: 'bg-neutral-track text-text-secondary',
-      accent: 'bg-accent-soft text-accent-text',
-      success: 'bg-success-soft text-success-text',
-      warning: 'bg-warning-soft text-warning-text',
-      danger: 'bg-danger-soft text-danger-text',
-      info: 'bg-info-soft text-info-text',
-      agent: 'bg-agent-soft text-agent-text',
+      neutral: 'bg-fill-pressed text-text-secondary',
+      success: 'bg-success-wash text-success-text',
+      warning: 'bg-warning-wash text-warning-text',
+      danger: 'bg-danger-wash text-danger-text',
+      info: 'bg-info-wash text-info-text',
     },
     record: {
       false: 'size-card-tile rounded-md [&_svg]:size-card-glyph',
@@ -193,13 +190,18 @@ export const agentRequestHeadingVariants = cva('min-w-0', {
 });
 
 /**
- * Title. proposal: the quiet lead-in ("Proposal · …" in text.secondary, the header's weight and type) so the serif
- * prose leads. review: the count title, tabular, stepped by size. permission: ui-strong semibold. record: ui-strong medium.
+ * Title. proposal: the quiet lead-in ("Proposal · …" in text-secondary, the header's weight and type) so the serif prose
+ * leads. review: the count title, tabular, stepped by size. permission: ui-strong semibold. record: ui-strong medium.
  */
 export const agentRequestTitleVariants = cva('min-w-0', {
   variants: {
-    kind: { proposal: 'text-text-secondary', review: 'text-text-primary tabular-nums', permission: 'text-body font-semibold text-text-primary', question: 'text-body font-semibold text-text-primary' },
-    record: { false: '', true: 'shrink-0 text-body font-medium text-text-primary' },
+    kind: {
+      proposal: 'text-text-secondary',
+      review: 'text-text tabular-nums',
+      permission: 'text-body font-semibold text-text',
+      question: 'text-body font-semibold text-text',
+    },
+    record: { false: '', true: 'shrink-0 text-body font-medium text-text' },
     size: { xs: '', sm: '', md: '', lg: '' },
   },
   compoundVariants: [
@@ -214,15 +216,20 @@ export const agentRequestTitleVariants = cva('min-w-0', {
 /** Subtitle: the line under the title (review source line, permission consequence), or the record detail on the title line. */
 export const agentRequestSubtitleVariants = cva('font-normal', {
   variants: {
-    kind: { proposal: 'text-small text-text-tertiary', review: 'text-small text-text-tertiary', permission: 'mt-2 text-small font-medium text-text-secondary', question: 'mt-2 text-small font-medium text-text-secondary' },
-    record: { false: '', true: 'mt-0 min-w-0 truncate text-small font-medium text-text-tertiary' },
+    kind: {
+      proposal: 'text-small text-text-tertiary',
+      review: 'text-small text-text-tertiary',
+      permission: 'mt-2 text-small text-text-secondary',
+      question: 'mt-2 text-small text-text-secondary',
+    },
+    record: { false: '', true: 'mt-0 min-w-0 truncate text-small text-text-tertiary' },
   },
   defaultVariants: { kind: 'proposal', record: false },
 });
 
 /**
  * Body (free children). proposal: the padded section, 12px gap prose to chips, 4px more under the header. review: the
- * panel's own gap. permission: a stack of secondary ui-sm text.
+ * panel's own gap. permission and question: a stack of secondary ui-sm text.
  */
 export const agentRequestBodyVariants = cva('grid min-w-0', {
   variants: {
@@ -251,16 +258,15 @@ export const agentRequestBodyVariants = cva('grid min-w-0', {
 });
 
 /** AgentRequestProse: what the agent will do, in the voice serif. */
-export const agentRequestProseVariants = cva('m-0 font-voice text-prose text-text-primary');
+export const agentRequestProseVariants = cva('m-0 font-voice text-prose text-text');
 /** AgentRequestSummary: the chip row (footprint or toned summary), wrapping, 8px gap. */
 export const agentRequestSummaryVariants = cva('flex flex-wrap gap-8');
 /** AgentRequestCount: tabular figures, a 2-digit minimum width, left-aligned, so 9 → 10 does not move the words. */
 export const agentRequestCountVariants = cva('inline-block min-w-[2ch] text-left tabular-nums');
 
 /**
- * Footer (the actions). proposal: the band, buttons centred between the 1px top border and the bottom edge; under the
- * spectrum rim (which covers the bottom 1.5px) the bottom padding takes 2px more so the visible space matches the top.
- * review: end-aligned, 8px gap. permission: 6px gap and a 6px top margin (16px from the header at md: the footer is
+ * Footer (the actions). proposal: the band, buttons centred between the 1px top border and the bottom edge. review:
+ * end-aligned, 8px gap. permission and question: 6px gap and a 6px top margin (16px from the header at md: the footer is
  * optional, so it stands apart).
  */
 export const agentRequestFooterVariants = cva('flex flex-wrap items-center', {
@@ -271,7 +277,6 @@ export const agentRequestFooterVariants = cva('flex flex-wrap items-center', {
       permission: 'mt-6 gap-6',
       question: 'mt-6 gap-6',
     },
-    rim: { true: '', false: '' },
     size: { xs: '', sm: '', md: '', lg: '' },
   },
   compoundVariants: [
@@ -279,15 +284,11 @@ export const agentRequestFooterVariants = cva('flex flex-wrap items-center', {
     { kind: 'proposal', size: 'sm', className: 'px-10 py-8' },
     { kind: 'proposal', size: 'md', className: 'px-12 py-10' },
     { kind: 'proposal', size: 'lg', className: 'px-16 py-12' },
-    { kind: 'proposal', rim: true, size: 'xs', className: 'pb-8' },
-    { kind: 'proposal', rim: true, size: 'sm', className: 'pb-10' },
-    { kind: 'proposal', rim: true, size: 'md', className: 'pb-12' },
-    { kind: 'proposal', rim: true, size: 'lg', className: 'pb-14' },
   ],
-  defaultVariants: { kind: 'proposal', rim: false, size: 'md' },
+  defaultVariants: { kind: 'proposal', size: 'md' },
 });
 
-/** Footer button size per kind and card size: permission always xs; otherwise xs and sm cards xs, md sm (28px), lg md. */
+/** Footer button size per kind and card size: permission and question always xs; otherwise xs and sm cards xs, md sm (28px), lg md. */
 export const agentRequestButtonSize = {
   proposal: { xs: 'xs', sm: 'xs', md: 'sm', lg: 'md' },
   review: { xs: 'xs', sm: 'xs', md: 'sm', lg: 'md' },
@@ -297,3 +298,53 @@ export const agentRequestButtonSize = {
 
 export type AgentRequestKind = NonNullable<VariantProps<typeof agentRequestHeaderVariants>['kind']>;
 export type AgentRequestStatus = NonNullable<VariantProps<typeof agentRequestCardVariants>['status']>;
+
+// ───────────────────────── 1.0 values still accepted (deprecated, removed in phase 5)
+// The spec lists only 2.0 values. These mappers run before the cva calls, so the cva only sees 2.0 keys.
+
+/** accent and agent have no 2.0 name: they read as neutral (ink). */
+export type AgentRequestLegacyTone = 'accent' | 'agent';
+/** 1.0 radius names with no 2.0 name, mapped to the nearest 2.0 radius (2xs→xs, 2xl→md, 3xl→lg, 4xl→xl). */
+export type AgentRequestLegacyRadius = '2xs' | '2xl' | '3xl' | '4xl';
+/** 1.0 elevations, mapped to the 2.0 height shadows (1→sm, 2–3→md, 4–5→lg). */
+export type AgentRequestLegacyShadow = '1' | '2' | '3' | '4' | '5';
+
+export function toTone2(tone: Tone2 | AgentRequestLegacyTone | undefined): Tone2 | undefined {
+  switch (tone) {
+    case 'accent':
+    case 'agent':
+      return 'neutral';
+    default:
+      return tone;
+  }
+}
+
+export function toRadius2(radius: BlockRadius2 | AgentRequestLegacyRadius | undefined): BlockRadius2 | undefined {
+  switch (radius) {
+    case '2xs':
+      return 'xs';
+    case '2xl':
+      return 'md';
+    case '3xl':
+      return 'lg';
+    case '4xl':
+      return 'xl';
+    default:
+      return radius;
+  }
+}
+
+export function toShadow2(shadow: Shadow2 | AgentRequestLegacyShadow | undefined): Shadow2 | undefined {
+  switch (shadow) {
+    case '1':
+      return 'sm';
+    case '2':
+    case '3':
+      return 'md';
+    case '4':
+    case '5':
+      return 'lg';
+    default:
+      return shadow;
+  }
+}

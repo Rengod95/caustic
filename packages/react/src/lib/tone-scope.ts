@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { Tone, Variant } from './common-props.ts';
+import type { Tone, Variant2 } from './common-props.ts';
 
 /**
  * The tone a coloured container (Alert) hands to the controls inside it. A Button or IconButton without its own tone
@@ -9,7 +9,7 @@ import type { Tone, Variant } from './common-props.ts';
 export interface ToneScope {
   tone: Tone;
   /** The container's emphasis. On a solid container the controls take the raised neutral button instead. */
-  variant: Variant;
+  variant: Variant2;
 }
 
 export const ToneScopeContext = createContext<ToneScope | null>(null);
@@ -24,7 +24,7 @@ export function useToneScope(): ToneScope | null {
  * In a solid container every control is the neutral outline button; otherwise the scope tone with the given variant,
  * or `fallback` when the control has none.
  */
-export function scopedTone(scope: ToneScope | null, tone: Tone | undefined, variant: Variant | undefined, fallback: Variant): { tone: Tone | undefined; variant: Variant | undefined } {
+export function scopedTone(scope: ToneScope | null, tone: Tone | undefined, variant: Variant2 | undefined, fallback: Variant2): { tone: Tone | undefined; variant: Variant2 | undefined } {
   if (scope === null || tone !== undefined) return { tone, variant };
   if (scope.variant === 'solid') return { tone: 'neutral', variant: 'outline' };
   return { tone: scope.tone, variant: variant ?? fallback };

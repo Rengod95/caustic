@@ -3,12 +3,14 @@ import { Check, ChevronRight, IconEmphasisProvider, Plus } from '../../icons/ind
 import { cloneElement, createContext, isValidElement, useContext, useEffect, useId, type ComponentProps, type MouseEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { CommonProps, Size, Tone, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius2, Gap2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { OptionRowSize } from '../menu/menu.variants.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
   listNavigationCheck, listNavigationChevron, listNavigationCount, listNavigationDot, listNavigationGroup, listNavigationHeading,
   listNavigationHeadingAction, listNavigationIcon, listNavigationFrameVariants, listNavigationLabel, listNavigationLeading, listNavigationLink,
   listNavigationMeta, listNavigationOrb, listNavigationStatus, listNavigationSub, listNavigationSubLink, listNavigationVariants,
+  toListNavigationRadius, toListNavigationTone, type ListNavigationLegacyRadius, type ListNavigationLegacyTone,
 } from './list-navigation.variants.ts';
 
 /** What a column holds: sidebar navigation (default), a project's canvas pages, or agent sessions. */
@@ -17,9 +19,9 @@ export type ListNavigationKind = 'navigation' | 'pages' | 'sessions';
 /** Agent session status shown in the leading column (was session-list). */
 export type ListNavigationStatus = 'running' | 'review' | 'failed' | 'done';
 
-/** The landmark's kind, tone, variant and size, read by its parts. */
+/** The landmark's kind, tone, variant, size and gap, read by its parts. */
 const NavContext = createContext<{
-  kind?: ListNavigationKind | undefined; tone?: Tone | undefined; variant?: Variant | undefined; size?: Size | undefined;
+  kind?: ListNavigationKind | undefined; tone?: Tone2 | undefined; variant?: Variant2 | undefined; size?: OptionRowSize | undefined; gap?: Gap2 | undefined;
 }>({});
 
 /** Nesting depth of the list an entry sits in: 1 = a top-level item, 2 = a sub-item, 3 = a sub-item of a sub-item (the last level). */
@@ -68,7 +70,7 @@ export interface ListNavigationItemProps extends Omit<ComponentProps<'a'>, 'chil
   meta?: ReactNode;
   /** Count at the end. */
   count?: ReactNode;
-  /** Renders the count as an accent pill. */
+  /** Renders the count as a pill in the landmark's tone and variant. */
   hot?: boolean;
   /** Marks the current page: aria-current="page" and the raised surface. */
   current?: boolean;
@@ -112,13 +114,23 @@ function mergeChild(own: Record<string, unknown>, child: Record<string, unknown>
   return merged;
 }
 
-export interface ListNavigationProps extends ComponentProps<'nav'>, CommonProps {
+export interface ListNavigationProps extends ComponentProps<'nav'> {
   /** Accessible name of the landmark. */
   'aria-label': string;
-  /** What the column holds; sets the row metrics: navigation 34px rows (default), pages 30px page rows, sessions 32px session rows. */
+  /** What the column holds; sets the row metrics: navigation rows (default), pages rows, sessions rows. */
   kind?: ListNavigationKind;
   /** Root element: a nav landmark (default), or a div with role group for a column that is not site navigation (a session list). */
   as?: 'nav' | 'div';
+  /** Status colour of the hot counts; neutral (default) is ink. */
+  tone?: Tone2 | ListNavigationLegacyTone;
+  /** Emphasis of the hot counts: solid (default), subtle, soft, outline or ghost. */
+  variant?: Variant2;
+  /** Corner radius of the landmark; unset = none. */
+  radius?: BlockRadius2 | ListNavigationLegacyRadius;
+  /** Row scale (optionRowSize): xs 32 · sm 36 · md 40 · lg 44. */
+  size?: OptionRowSize;
+  /** Space between the items of a run; auto keeps today's spacing per kind. */
+  gap?: Gap2;
 }
 
 const STATUS_WORD: Record<ListNavigationStatus, string> = { running: 'Running', review: 'Needs review', failed: 'Failed', done: 'Done' };
@@ -126,10 +138,10 @@ const STATUS_WORD: Record<ListNavigationStatus, string> = { running: 'Running', 
 /**
  * Sidebar navigation landmark. Compose with ListNavigationGroup and ListNavigationItem.
  */
-export function ListNavigation({ kind = 'navigation', as = 'nav', tone, variant, radius, shadow, size, className, ...props }: ListNavigationProps) {
-  const classes = cn(listNavigationVariants({ kind, size }), listNavigationFrameVariants({ radius, shadow }), className);
+export function ListNavigation({ kind = 'navigation', as = 'nav', tone, variant, radius, size, gap, className, ...props }: ListNavigationProps) {
+  const classes = cn(listNavigationVariants({ kind, size }), listNavigationFrameVariants({ radius: toListNavigationRadius(radius) }), className);
   return (
-    <NavContext.Provider value={{ kind, tone, variant, size }}>
+    <NavContext.Provider value={{ kind, tone: toListNavigationTone(tone), variant, size, gap }}>
       {as === 'div'
         ? <div data-slot="list-navigation" data-kind={kind} role="group" className={classes} {...(props as ComponentProps<'div'>)} />
         : <nav data-slot="list-navigation" data-kind={kind} className={classes} {...props} />}
@@ -140,7 +152,7 @@ export function ListNavigation({ kind = 'navigation', as = 'nav', tone, variant,
 /** A run of items, with an optional heading that labels it. */
 export function ListNavigationGroup({ heading, headingAction, addLabel, onAdd, className, children, ...props }: ListNavigationGroupProps) {
   const headingId = useId();
-  const { kind } = useContext(NavContext);
+  const { kind, gap } = useContext(NavContext);
   const action = headingAction ?? (addLabel != null
     ? <IconButton data-slot="list-navigation-add" size="xs" label={addLabel} onClick={onAdd}><Plus /></IconButton>
     : null);
@@ -152,7 +164,7 @@ export function ListNavigationGroup({ heading, headingAction, addLabel, onAdd, c
           {action != null && <div data-slot="list-navigation-heading-action" className={listNavigationHeadingAction({ kind })}>{action}</div>}
         </div>
       )}
-      <ul data-slot="list-navigation-group" role="list" aria-labelledby={heading != null ? headingId : undefined} className={cn(listNavigationGroup({ kind }), className)} {...props}>
+      <ul data-slot="list-navigation-group" role="list" aria-labelledby={heading != null ? headingId : undefined} className={cn(listNavigationGroup({ kind, gap }), className)} {...props}>
         {children}
       </ul>
     </>

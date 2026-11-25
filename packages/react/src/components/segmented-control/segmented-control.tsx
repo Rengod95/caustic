@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useIndicator } from '../../hooks/use-indicator.ts';
-import type { BlockRadius2, Radius2, Shadow2, Size2, Tone2, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius2, Radius2, Shadow2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import {
   segmentedControlVariants, segmentedItemVariants, segmentedThumbVariants,
   toRadius2, toShadow2, toTone2, type LegacyRadius, type LegacyShadow, type LegacyTone,
@@ -17,10 +17,11 @@ type Orientation = 'horizontal' | 'vertical';
 /** The segment has no xl step. */
 type SegmentSize = Exclude<Size2, 'xl'>;
 
-/** The deprecated appearance names, mapped onto variant. */
-const APPEARANCE_VARIANT: Record<Appearance, Variant> = { raised: 'solid', outline: 'outline', subtle: 'ghost' };
+/** The deprecated appearance names, mapped onto variant. appearance="subtle" is the 1.0 name and still maps to ghost; it is not
+ *  the 2.0 variant subtle (a soft track with a tone edge). */
+const APPEARANCE_VARIANT: Record<Appearance, Variant2> = { raised: 'solid', outline: 'outline', subtle: 'ghost' };
 
-interface Ctx { variant: Variant; tone: Tone2 | undefined; radius: Radius2 | undefined; size: SegmentSize; content: Content; orientation: Orientation }
+interface Ctx { variant: Variant2;tone: Tone2 | undefined; radius: Radius2 | undefined; size: SegmentSize; content: Content; orientation: Orientation }
 const SegCtx = createContext<Ctx>({ variant: 'solid', tone: 'neutral', radius: undefined, size: 'md', content: 'label', orientation: 'horizontal' });
 
 /** The snappy duration in ms (--cs-duration-snappy, read from the stylesheet; 210 when none defines it). */
@@ -37,7 +38,7 @@ export interface SegmentedControlProps extends Omit<ComponentProps<typeof R.Root
   /** Colour of the checked segment. neutral is ink; a status tone takes its wash and text colour. */
   tone?: Tone2 | LegacyTone;
   /** Track and selection treatment. */
-  variant?: Variant;
+  variant?: Variant2;
   /** Track radius. md is the default. */
   radius?: BlockRadius2 | LegacyRadius;
   size?: SegmentSize;

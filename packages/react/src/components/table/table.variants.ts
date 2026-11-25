@@ -1,10 +1,10 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radius2Class, type Radius, type Radius2, type Size, type Tone, type Tone2, type Variant } from '../../lib/common-props.ts';
+import { radius2Class, subtleEdgeClass, type Radius, type Radius2, type Size, type Tone, type Tone2, type Variant } from '../../lib/common-props.ts';
 
 // Axes (FOUNDATION D8). Shadow is not an axis: a table rests on its edge, and only floating things take a height shadow.
 // Row heights follow the row scale: md is row-md (32), the default.
 
-const TABLE_VARIANTS = ['outline', 'soft', 'ghost'] as const;
+const TABLE_VARIANTS = ['outline', 'subtle', 'soft', 'ghost'] as const;
 export type TableVariant = (typeof TABLE_VARIANTS)[number];
 const TABLE_SIZES = ['sm', 'md', 'lg', 'xl'] as const;
 export type TableSize = (typeof TABLE_SIZES)[number];
@@ -45,6 +45,7 @@ export function resolveTableSize(size: TableSize | TableLegacySize | undefined):
 
 // The container. tone sets --tone-edge (the outline hairline) and --tone-fill (soft); variant picks:
 //   outline  surface fill + 1px inset edge (border-subtle when neutral, the status edge otherwise)
+//   subtle   the soft fill + a 1px inset edge in the tone (border when neutral, the status edge otherwise)
 //   soft     tone fill (bg-sunken when neutral, the status wash otherwise), no edge
 //   ghost    no fill, no edge: the grid sits on the page
 // Selected rows take fill-selected and the hover overlay is fill-hover, both translucent, so they stack.
@@ -59,11 +60,19 @@ export const tableVariants = cva('w-full overflow-hidden font-ui text-text', {
     },
     variant: {
       outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--tone-edge)]',
+      subtle: '',
       soft: 'bg-(--tone-fill)',
       ghost: 'bg-transparent',
     },
     radius: radius2Class,
   },
+  compoundVariants: [
+    { variant: 'subtle', tone: 'neutral', className: `bg-(--tone-fill) ${subtleEdgeClass.neutral}` },
+    { variant: 'subtle', tone: 'success', className: `bg-(--tone-fill) ${subtleEdgeClass.success}` },
+    { variant: 'subtle', tone: 'warning', className: `bg-(--tone-fill) ${subtleEdgeClass.warning}` },
+    { variant: 'subtle', tone: 'danger', className: `bg-(--tone-fill) ${subtleEdgeClass.danger}` },
+    { variant: 'subtle', tone: 'info', className: `bg-(--tone-fill) ${subtleEdgeClass.info}` },
+  ],
   defaultVariants: { tone: 'neutral', variant: 'outline', radius: 'md' },
 });
 

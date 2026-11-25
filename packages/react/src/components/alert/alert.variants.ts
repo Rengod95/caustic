@@ -1,8 +1,10 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { subtleEdgeClass } from '../../lib/common-props.ts';
 
 // Foundation 2.0 (D6): Alert is the only inline notice. Axes: tone (status), variant, layout, size.
 //   variant  outline (default) = the surface with the status -edge border, text ink and the status icon;
 //            soft = the -wash fill with -text ink (neutral: surface-muted and text), no edge; buttons inside are soft buttons.
+//            subtle = soft with a 1px inside edge in the tone (neutral: border); buttons inside are soft buttons.
 //   layout   inline (default) = the card / form notice: rounded box, three-column grid, ui-dense, md 44;
 //            page = a strip across the region (the former Banner): full-width flex row, no radius and only the bottom edge, md 48.
 //   size     steps height, padding, type and icon per layout.
@@ -36,7 +38,7 @@ export const alertVariants = cva(
   'animate-enter items-baseline content-center font-ui',
   {
     variants: {
-      variant: { outline: 'bg-surface text-text', soft: '' },
+      variant: { outline: 'bg-surface text-text', subtle: '', soft: '' },
       layout: { inline: 'grid grid-cols-[auto_minmax(0,1fr)_auto] rounded-md', page: 'flex w-full flex-wrap rounded-none' },
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       // A trailing xs control (action or dismiss) sits concentric with the corner, so the end padding tightens
@@ -62,6 +64,7 @@ export const alertVariants = cva(
       { layout: 'page', trailing: false, className: 'pr-14' },
       { layout: 'inline', dismissible: true, className: 'grid-cols-[auto_minmax(0,1fr)_auto_auto]' },
       ...TONES.map(tone => ({ variant: 'soft' as const, tone, className: SOFT[tone] })),
+      ...TONES.map(tone => ({ variant: 'subtle' as const, tone, className: `${SOFT[tone]} ${subtleEdgeClass[tone]}` })),
       ...TONES.map(tone => ({ variant: 'outline' as const, layout: 'inline' as const, tone, className: EDGE_ALL[tone] })),
       ...TONES.map(tone => ({ layout: 'page' as const, tone, className: EDGE_BOTTOM[tone] })),
     ],
@@ -74,7 +77,7 @@ export const alertVariants = cva(
 // sits centred on the first line of the message.
 export const alertIcon = cva('inline-flex flex-none items-center justify-center', {
   variants: {
-    variant: { outline: '', soft: 'text-current' },
+    variant: { outline: '', subtle: 'text-current', soft: 'text-current' },
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     // The box is one text line high (h-lh) so its zero-width text and the glyph share the first line's centre.
     size: { xs: 'h-lh w-icon-sm [&_svg]:size-icon-sm', sm: 'h-lh w-icon-md [&_svg]:size-icon-md', md: 'h-lh w-icon-md [&_svg]:size-icon-md', lg: 'h-lh w-icon-lg [&_svg]:size-icon-lg' },

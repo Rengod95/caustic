@@ -13,7 +13,7 @@ export default defineSpec({
   ],
   variants: {
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Colour family of the on state (track and thumb). neutral is ink, the default; the status tones colour the on state only.' },
-    variant: { values: ['solid', 'soft', 'outline', 'ghost'], default: 'solid', description: 'solid = tone solid track, tone on thumb when on (neutral: surface-inverse track, text-inverse thumb); soft = tone wash track, tone solid thumb when on; outline = transparent track with a border-strong edge, tone edge when on, tone solid thumb; ghost = transparent track, tone solid thumb when on.' },
+    variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost'], default: 'solid', description: 'solid = tone solid track, tone on thumb when on (neutral: surface-inverse track, text-inverse thumb); subtle = soft plus a 1px tone edge (neutral: border) on the on track, tone solid thumb when on; soft = tone wash track, tone solid thumb when on; outline = transparent track with a border-strong edge, tone edge when on, tone solid thumb; ghost = transparent track, tone solid thumb when on.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
   states: {
@@ -23,7 +23,7 @@ export default defineSpec({
   },
   props: {
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Colour of the on state.' },
-    variant: { type: "'solid' | 'soft' | 'outline' | 'ghost'", default: 'solid', description: 'Emphasis of the on track (see variants).' },
+    variant: { type: "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'", default: 'solid', description: 'Emphasis of the on track (see variants).' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Track and capsule thumb: xs 28×16 (thumb 16×12), sm 34×20 (20×16), md 40×24 (24×20, default), lg 48×28 (28×24).' },
     checked: { type: 'boolean', description: 'Controlled state.' },
     defaultChecked: { type: 'boolean', default: false, description: 'Uncontrolled initial state.' },
@@ -39,6 +39,8 @@ export default defineSpec({
     { slot: 'root', when: { state: 'checked', tone: 'success' }, expect: { bg: 'success-solid' } },
     { slot: 'thumb', when: { state: 'checked', tone: 'success' }, expect: { bg: 'success-on' } },
     { slot: 'root', when: { state: 'checked', variant: 'soft' }, expect: { bg: 'surface-muted' } },
+    { slot: 'root', when: { state: 'checked', variant: 'subtle' }, expect: { bg: 'surface-muted', edge: 'border' }, note: 'Subtle is soft plus a 1px tone edge; the neutral edge is border.' },
+    { slot: 'root', when: { state: 'checked', variant: 'subtle', tone: 'danger' }, expect: { bg: 'danger-wash', edge: 'danger-edge' } },
     { slot: 'thumb', when: { state: 'checked', variant: 'soft' }, expect: { bg: 'surface-inverse' } },
     { slot: 'root', when: { variant: 'outline' }, expect: { bg: 'transparent', edge: 'border-strong' } },
     { slot: 'root', when: { state: 'focus-visible' }, expect: { ring: 'focus' } },
@@ -64,6 +66,7 @@ export default defineSpec({
     'Use a checkbox instead when the choice is confirmed with a form\'s save or submit action.',
     'Keep the default neutral tone: the on track is ink. Use a status tone only when the on state itself means success, warning, danger or info.',
     'Use variant soft, outline or ghost for a quieter on state in dense panels. Do not use them to show importance.',
+    'Use variant subtle instead of soft when the on track sits on a grey or tinted surface, or beside other soft tracks, so the wash keeps a boundary.',
     'Use size sm in dense rows and sheets; md is the default.',
     'Give every switch a label: aria-label, or a visible label element beside it.',
     'Disabled changes only the colour. The thumb keeps its position, so the value stays readable.',

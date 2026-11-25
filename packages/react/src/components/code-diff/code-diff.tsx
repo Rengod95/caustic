@@ -2,18 +2,22 @@
 import { FileCode, Plus } from '../../icons/index.ts';
 import { Children, createContext, Fragment, isValidElement, useContext, useEffect, useRef, useState, type ComponentProps, type MouseEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { radiusClass, shadowClass, type CommonProps, type Size } from '../../lib/common-props.ts';
+import { shadow2Class, type BlockRadius2, type Shadow2, type Size2, type Tone2, type Variant2 } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
 import {
   codeDiffActions, codeDiffBody, codeDiffContent, codeDiffFilename, codeDiffHeader, codeDiffIcon, codeDiffLine,
   codeDiffCommentAdd, codeDiffComment, codeDiffCommentAuthor, codeDiffHunk, codeDiffHunkActions, codeDiffHunkHeader, codeDiffNumber, codeDiffSign, codeDiffStatAdd, codeDiffStatDel, codeDiffToken, codeDiffVariants,
+  toBlockRadius2, toShadow2, toTone2, type LegacyRadius, type LegacyShadow, type LegacyTone,
 } from './code-diff.variants.ts';
 
 export type CodeDiffKind = 'context' | 'add' | 'remove';
 export type CodeDiffSyntax = 'keyword' | 'string' | 'property' | 'comment';
 
+/** The code sizes: the card has no xl step. */
+type CodeSize = Exclude<Size2, 'xl'>;
+
 export interface CodeDiffLineProps extends Omit<ComponentProps<'span'>, 'children'> {
-  /** add = diff.add tint with a + sign; remove = diff.remove tint with a − sign. */
+  /** add = success wash with a + sign; remove = danger wash with a − sign. */
   kind?: CodeDiffKind;
   /** Line number (old for removed, new for added and context). */
   number: number;
@@ -50,11 +54,11 @@ export interface CodeDiffTokenProps extends ComponentProps<'span'> {
 }
 
 /**
- * Common props (lib/common-props.ts): variant = card emphasis (outline, the default: surface with the subtle edge),
- * tone = the edge (outline) or fill (soft) colour (default neutral), size = line height and code type (default md: 20px,
- * mono-relaxed), radius = card corners (default xl), shadow = card elevation (default none).
+ * variant is the card emphasis (outline, the default: the surface with the inset edge). tone colours the edge (outline,
+ * subtle) or the face (soft). size steps the line height and the code type (default md: 20px). radius is the card corner
+ * (BlockRadius2, default md).
  */
-export interface CodeDiffProps extends Omit<ComponentProps<'figure'>, 'children'>, CommonProps {
+export interface CodeDiffProps extends Omit<ComponentProps<'figure'>, 'children'> {
   /** Accessible name of the figure. */
   'aria-label': string;
   /** File name. */
@@ -67,12 +71,22 @@ export interface CodeDiffProps extends Omit<ComponentProps<'figure'>, 'children'
   actions?: boolean;
   onReject?: (event: MouseEvent<HTMLButtonElement>) => void;
   onAccept?: (event: MouseEvent<HTMLButtonElement>) => void;
+  /** Colour of the card edge (outline, subtle) or face (soft). neutral is border. */
+  tone?: Tone2 | LegacyTone;
+  /** Card emphasis: outline (default), subtle, soft, solid or ghost. */
+  variant?: Variant2;
+  /** Card corner radius (default md). */
+  radius?: BlockRadius2 | LegacyRadius;
+  /** Line height and code type. */
+  size?: CodeSize;
+  /** @deprecated 1.0 value, removed in phase 5. Not in the spec: the card is not floating. */
+  shadow?: Shadow2 | LegacyShadow;
   /** CodeDiffLine elements. */
   children?: ReactNode;
 }
 
 const SIGN: Record<CodeDiffKind, string> = { context: ' ', add: '+', remove: '−' };
-const SizeCtx = createContext<Size | undefined>(undefined);
+const SizeCtx = createContext<CodeSize | undefined>(undefined);
 
 function countKind(children: ReactNode, kind: CodeDiffKind): number {
   return Children.toArray(children).reduce<number>((n, c) => {
@@ -99,10 +113,11 @@ export function CodeDiff({
   }, [children]);
   const add = added ?? countKind(children, 'add');
   const del = removed ?? countKind(children, 'remove');
+  const boxShadow = toShadow2(shadow);
   return (
     <figure
       data-slot="code-diff" aria-label={ariaLabel}
-      className={cn(codeDiffVariants({ variant, tone, size }), radius && radius !== 'xl' && radiusClass[radius], shadow && shadow !== 'none' && [shadowClass[shadow], '[--code-diff-edge:transparent]'], className)}
+      className={cn(codeDiffVariants({ variant, tone: toTone2(tone), size, radius: toBlockRadius2(radius) }), boxShadow && boxShadow !== 'none' && [shadow2Class[boxShadow], '[--code-diff-edge:transparent]'], className)}
       {...props}
     >
       <div data-slot="code-diff-header" className={codeDiffHeader()}>
@@ -152,8 +167,8 @@ export function CodeDiffHunk({ header, decision = 'pending', onDecide, actions =
         <span data-slot="code-diff-hunk-title" className="min-w-0 break-all">{header}</span>
         {actions && (
           <span data-slot="code-diff-hunk-actions" className={codeDiffHunkActions()}>
-            <Button data-slot="code-diff-hunk-reject" tone={decision === 'rejected' ? 'danger' : 'ghost'} variant={decision === 'rejected' ? 'soft' : undefined} size="xs" aria-pressed={decision === 'rejected'} onClick={() => onDecide?.('rejected')}>Reject</Button>
-            <Button data-slot="code-diff-hunk-accept" tone={decision === 'accepted' ? 'success' : 'ink'} variant={decision === 'accepted' ? 'soft' : undefined} size="xs" aria-pressed={decision === 'accepted'} onClick={() => onDecide?.('accepted')}>Accept</Button>
+            <Button data-slot="code-diff-hunk-reject" tone={decision === 'rejected' ? 'danger' : 'neutral'} variant={decision === 'rejected' ? 'soft' : 'ghost'} size="xs" aria-pressed={decision === 'rejected'} onClick={() => onDecide?.('rejected')}>Reject</Button>
+            <Button data-slot="code-diff-hunk-accept" tone={decision === 'accepted' ? 'success' : 'neutral'} variant={decision === 'accepted' ? 'soft' : 'solid'} size="xs" aria-pressed={decision === 'accepted'} onClick={() => onDecide?.('accepted')}>Accept</Button>
           </span>
         )}
       </span>
@@ -172,7 +187,7 @@ export function CodeDiffComment({ author, className, children, ...props }: CodeD
   );
 }
 
-/** A syntax span inside a line. Never the agent spectrum. */
+/** A syntax span inside a line. Syntax colours only; the diff tints never change. */
 export function CodeDiffToken({ syntax = 'keyword', className, ...props }: CodeDiffTokenProps) {
   return <span data-slot="code-diff-token" data-syntax={syntax} className={cn(codeDiffToken({ syntax }), className)} {...props} />;
 }

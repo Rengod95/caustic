@@ -28,7 +28,7 @@ export interface TabsProps extends Omit<ComponentProps<typeof T.Root>, 'value' |
   disabled?: boolean;
   /** Status colour of the selected tab. Neutral (the default) is ink: the text and the bar. */
   tone?: Tone2 | TabsLegacyTone;
-  /** underline (default): text tabs on a hairline with a 2px bar under the selected one; soft: the selected pill on a tint; ghost: the selected pill in the tone's text, no fill. */
+  /** underline (default): text tabs on a hairline with a 2px bar under the selected one; subtle: the selected pill on a tint with a 1px tone edge; soft: the selected pill on a tint; ghost: the selected pill in the tone's text, no fill. */
   variant?: TabsVariant | TabsLegacyVariant;
   /** Pill corner by radius token. Underline tabs draw none. */
   radius?: BlockRadius2 | TabsLegacyRadius;

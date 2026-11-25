@@ -1,7 +1,7 @@
 'use client';
 import { useState, type ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Shadow, Tone2, Variant } from '../../lib/common-props.ts';
+import type { Radius, Shadow, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { DrawnCheck } from '../../effects/drawn-check.tsx';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { checkboxMarkVariants, checkboxShapeVariants, checkboxVariants, toRadius2, toShadow2, toTone2, type LegacyTone } from './checkbox.variants.ts';
@@ -14,8 +14,8 @@ export interface CheckboxProps extends Omit<ComponentProps<'button'>, 'onChange'
   onCheckedChange?: (checked: CheckedState) => void;
   /** Colour of the checked and mixed box. neutral is ink, the default; the status tones colour the box only. */
   tone?: Tone2 | LegacyTone;
-  /** Emphasis of the checked and mixed box: solid, soft, outline or ghost. */
-  variant?: Variant;
+  /** Emphasis of the checked and mixed box: solid, subtle, soft, outline or ghost. */
+  variant?: Variant2;
   /** Box size: xs 14, sm 16, md 18, lg 20 (default). */
   size?: 'xs' | 'sm' | 'md' | 'lg';
   /** @deprecated 1.0 corner, removed in phase 5. Not in the spec; maps to the nearest 2.0 radius. */

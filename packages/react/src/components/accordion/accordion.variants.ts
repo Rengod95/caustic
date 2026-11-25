@@ -1,101 +1,185 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { gap2Class, subtleEdgeClass, TONES_2, type BlockRadius2, type Shadow2, type Tone2, type Variant2 } from '../../lib/common-props.ts';
 
-// Five common props (lib/common-props.ts). Each axis' default is the accordion's own look and adds no class, so an
-// unset prop renders exactly as before. flush and separated are the accordion's own variants; solid, soft, outline and
-// ghost turn every item into a card (separated geometry) in that emphasis and the tone.
+// Foundation 2.0 (D8). Axes: variant (flush, separated, or a card emphasis solid / subtle / soft / outline / ghost),
+// tone (status only), radius (BlockRadius2: items are containers, no full), shadow (floating only, a card may lift), size
+// (header row height) and gap (space between items; auto = 8 on cards, none on flush rows).
+// flush and separated are the accordion's own looks. Every card emphasis turns each item into a card with the card corners.
+// Classes are literal names so Tailwind sees them.
 
+/** @deprecated 1.0 tones, removed in phase 5. accent and agent read as neutral (ink). */
+export type LegacyTone = 'accent' | 'agent';
+/** @deprecated 1.0 radii, removed in phase 5. 2xs → xs, 2xl → md, 3xl → lg, 4xl → xl. */
+export type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl';
+/** @deprecated 1.0 elevations, removed in phase 5. 1 → sm, 2 and 3 → md, 4 and 5 → lg. */
+export type LegacyShadow = '1' | '2' | '3' | '4' | '5';
+
+export function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
+  switch (tone) {
+    case 'accent':
+    case 'agent':
+      return 'neutral';
+    default:
+      return tone;
+  }
+}
+
+export function toRadius2(radius: BlockRadius2 | LegacyRadius | undefined): BlockRadius2 | undefined {
+  switch (radius) {
+    case '2xs':
+      return 'xs';
+    case '2xl':
+      return 'md';
+    case '3xl':
+      return 'lg';
+    case '4xl':
+      return 'xl';
+    default:
+      return radius;
+  }
+}
+
+export function toShadow2(shadow: Shadow2 | LegacyShadow | undefined): Shadow2 | undefined {
+  switch (shadow) {
+    case '1':
+      return 'sm';
+    case '2':
+    case '3':
+      return 'md';
+    case '4':
+    case '5':
+      return 'lg';
+    default:
+      return shadow;
+  }
+}
+
+/** Card faces by emphasis and tone. The text colour goes with the face; neutral solid is ink. */
+const SOLID: Record<Tone2, string> = {
+  neutral: 'bg-surface-inverse text-text-inverse',
+  success: 'bg-success-solid text-success-on',
+  warning: 'bg-warning-solid text-warning-on',
+  danger: 'bg-danger-solid text-danger-on',
+  info: 'bg-info-solid text-info-on',
+};
+const SUBTLE: Record<Tone2, string> = {
+  neutral: `bg-surface-muted text-text ${subtleEdgeClass.neutral}`,
+  success: `bg-success-wash text-success-text ${subtleEdgeClass.success}`,
+  warning: `bg-warning-wash text-warning-text ${subtleEdgeClass.warning}`,
+  danger: `bg-danger-wash text-danger-text ${subtleEdgeClass.danger}`,
+  info: `bg-info-wash text-info-text ${subtleEdgeClass.info}`,
+};
+const SOFT: Record<Tone2, string> = {
+  neutral: 'bg-surface-muted text-text',
+  success: 'bg-success-wash text-success-text',
+  warning: 'bg-warning-wash text-warning-text',
+  danger: 'bg-danger-wash text-danger-text',
+  info: 'bg-info-wash text-info-text',
+};
+const OUTLINE: Record<Tone2, string> = {
+  neutral: `bg-transparent text-text ${subtleEdgeClass.neutral}`,
+  success: `bg-transparent text-success-text ${subtleEdgeClass.success}`,
+  warning: `bg-transparent text-warning-text ${subtleEdgeClass.warning}`,
+  danger: `bg-transparent text-danger-text ${subtleEdgeClass.danger}`,
+  info: `bg-transparent text-info-text ${subtleEdgeClass.info}`,
+};
+const GHOST: Record<Tone2, string> = {
+  neutral: 'bg-transparent text-text',
+  success: 'bg-transparent text-success-text',
+  warning: 'bg-transparent text-warning-text',
+  danger: 'bg-transparent text-danger-text',
+  info: 'bg-transparent text-info-text',
+};
+
+function faces<V extends Variant2>(variant: V, face: Record<Tone2, string>) {
+  return TONES_2.map(tone => ({ variant, tone, className: face[tone] }));
+}
+
+const CARD_VARIANTS = ['separated', 'solid', 'subtle', 'soft', 'outline', 'ghost'] as const;
+
+/** The list. Gap: auto gives the cards 8 between items; flush rows share their hairlines and take no gap. */
 export const accordionVariants = cva('grid w-full', {
   variants: {
-    variant: { flush: '', separated: 'gap-8', solid: 'gap-8', soft: 'gap-8', outline: 'gap-8', ghost: 'gap-8' },
+    variant: { flush: '', separated: '', solid: '', subtle: '', soft: '', outline: '', ghost: '' },
+    gap: gap2Class,
   },
-  defaultVariants: { variant: 'flush' },
+  compoundVariants: CARD_VARIANTS.map(variant => ({ variant, gap: 'auto' as const, className: 'gap-gap-sm' })),
+  defaultVariants: { variant: 'flush', gap: 'auto' },
 });
 
-/** One item. Tone, radius and shadow land here (the root is a bare grid). */
+/**
+ * One item. flush: a bottom hairline. separated: the surface card with a shadow-edge hairline; open, a 1px border ring
+ * (only without an elevation). Cards in a face take their tone's text and face (see faces above). The card carries no
+ * rounding of its own here: the radius comes from the item prop (md on cards, none on flush rows, unless set).
+ */
 export const accordionItemVariants = cva('transition-control', {
   variants: {
     variant: {
-      flush: 'border-b border-border-subtle',
-      separated: 'rounded-md bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[state=open]:shadow-[0_0_0_1px_var(--cs-color-border-default)]',
-      solid: 'rounded-md [&_[data-slot=accordion-trigger]]:text-current [&_[data-slot=accordion-content]]:text-current [&_[data-slot=accordion-icon]]:text-current [&_[data-slot=accordion-chevron]]:text-current',
-      soft: 'rounded-md',
-      outline: 'rounded-md',
-      ghost: 'rounded-md',
+      flush: 'border-b border-border-subtle text-text',
+      separated: 'bg-surface text-text',
+      solid: '[&_[data-slot=accordion-trigger]]:text-current [&_[data-slot=accordion-content]]:text-current [&_[data-slot=accordion-icon]]:text-current [&_[data-slot=accordion-chevron]]:text-current',
+      subtle: '',
+      soft: '',
+      outline: '',
+      ghost: '',
     },
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-    radius: {
-      none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
-      xl: '', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
-    },
-    shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
+    tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
+    radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' },
+    // An elevation replaces the separated hairline (both are box-shadow), so the edge only applies with shadow none.
+    shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
   },
   compoundVariants: [
-    { variant: 'solid', tone: 'neutral', className: 'bg-ink-solid text-ink-on' },
-    { variant: 'solid', tone: 'accent', className: 'bg-accent-solid text-accent-on' },
-    { variant: 'solid', tone: 'success', className: 'bg-success-solid text-success-on' },
-    { variant: 'solid', tone: 'warning', className: 'bg-warning-solid text-warning-on' },
-    { variant: 'solid', tone: 'danger', className: 'bg-danger-solid text-danger-on' },
-    { variant: 'solid', tone: 'info', className: 'bg-info-solid text-info-on' },
-    { variant: 'solid', tone: 'agent', className: 'bg-agent-solid text-agent-on' },
-    { variant: 'soft', tone: 'neutral', className: 'bg-neutral-soft text-text-primary' },
-    { variant: 'soft', tone: 'accent', className: 'bg-accent-soft text-accent-text' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-soft text-success-text' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-soft text-warning-text' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-soft text-danger-text' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-soft text-info-text' },
-    { variant: 'soft', tone: 'agent', className: 'bg-agent-soft text-agent-text' },
-    { variant: 'outline', tone: 'neutral', className: 'bg-transparent text-text-primary shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]' },
-    { variant: 'outline', tone: 'accent', className: 'bg-transparent text-accent-text shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-    { variant: 'outline', tone: 'success', className: 'bg-transparent text-success-text shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { variant: 'outline', tone: 'warning', className: 'bg-transparent text-warning-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-    { variant: 'outline', tone: 'danger', className: 'bg-transparent text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { variant: 'outline', tone: 'info', className: 'bg-transparent text-info-text shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-    { variant: 'outline', tone: 'agent', className: 'bg-transparent text-agent-text shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
-    { variant: 'ghost', tone: 'neutral', className: 'bg-transparent text-text-primary shadow-none' },
-    { variant: 'ghost', tone: 'accent', className: 'bg-transparent text-accent-text shadow-none' },
-    { variant: 'ghost', tone: 'success', className: 'bg-transparent text-success-text shadow-none' },
-    { variant: 'ghost', tone: 'warning', className: 'bg-transparent text-warning-text shadow-none' },
-    { variant: 'ghost', tone: 'danger', className: 'bg-transparent text-danger-text shadow-none' },
-    { variant: 'ghost', tone: 'info', className: 'bg-transparent text-info-text shadow-none' },
-    { variant: 'ghost', tone: 'agent', className: 'bg-transparent text-agent-text shadow-none' },
+    { variant: 'separated', shadow: 'none', className: 'shadow-edge data-[state=open]:shadow-[0_0_0_1px_var(--cs-color-border)]' },
+    ...faces('solid', SOLID),
+    ...faces('subtle', SUBTLE),
+    ...faces('soft', SOFT),
+    ...faces('outline', OUTLINE),
+    ...faces('ghost', GHOST),
   ],
-  defaultVariants: { variant: 'flush', tone: 'neutral', radius: 'xl', shadow: 'none' },
+  defaultVariants: { variant: 'flush', tone: 'neutral', shadow: 'none' },
 });
 
-/** Header row; size steps its height and type. Hover fills the row (md radius) with neutral.hover and lifts the chevron to
- *  secondary (neutral tone only; a tone keeps its graphic chevron), so the 48px row reads as clickable; the solid card keeps
- *  its ink fill. On a card (separated, solid, soft, outline, ghost) the card's inline inset lives on the trigger and the
- *  content instead of the item, so the hover fill runs edge to edge across the card (round 4): a 1px transparent border plus
- *  14px padding (= the 15px card inset) whose padding-box clip keeps the fill inside the card's 1px edge (hairline or tone
- *  outline) with the concentric inner corner; the corners are inherited from the item through the header, which squares
- *  its bottom corners while the item is open (the trigger also drops its bottom border then, so the fill meets the content). */
+/** Header row; size steps its height and type. Hover fills the row with fill-hover (an overlay, neutral only on the solid card
+ *  it is left off) and lifts the chevron to text-secondary (neutral tone only; a tone keeps its graphic chevron). On a card the
+ *  row carries the card inset: a 1px transparent border plus 14px padding (= inset-regular-x), with the padding-box clip, so the
+ *  fill runs edge to edge inside the card's 1px edge. The corners come from the item through the header; the trigger drops its
+ *  bottom border while the item is open so the fill meets the content. */
 export const accordionTriggerVariants = cva(
   [
-    'group flex w-full cursor-pointer items-center gap-10 rounded-sm px-2 py-4 text-start font-ui text-text-primary',
-    'outline-none focus-visible:rounded-sm focus-visible:shadow-focus disabled:pointer-events-none disabled:text-disabled-text transition-control',
+    'group flex w-full cursor-pointer items-center gap-10 rounded-sm text-start font-ui',
+    'outline-none focus-visible:rounded-sm focus-visible:shadow-focus disabled:pointer-events-none disabled:text-text-disabled transition-control',
   ],
   {
     variants: {
-      size: { xs: 'min-h-control-md text-small font-medium', sm: 'min-h-control-lg text-body', md: 'min-h-control-2xl text-body font-medium', lg: 'min-h-control-2xl py-10 text-body font-medium' },
+      size: {
+        xs: 'min-h-control-md py-4 text-small font-medium',
+        sm: 'min-h-control-lg py-4 text-body',
+        md: 'min-h-control-2xl py-4 text-body font-medium',
+        lg: 'min-h-control-2xl py-10 text-body font-medium',
+      },
       variant: {
-        flush: 'hover:bg-neutral-hover',
-        separated: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-neutral-hover',
+        flush: 'px-2 hover:bg-fill-hover',
+        separated: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-fill-hover',
         solid: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0',
-        soft: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-neutral-hover',
-        outline: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-neutral-hover',
-        ghost: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-neutral-hover',
+        subtle: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-fill-hover',
+        soft: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-fill-hover',
+        outline: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-fill-hover',
+        ghost: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-fill-hover',
       },
     },
     defaultVariants: { size: 'md', variant: 'flush' },
   },
 );
 
-/** Leading icon and trailing chevron: tertiary by default; a tone colours them with its graphic step. */
-export const accordionGlyphVariants = cva('shrink-0 group-disabled:text-disabled-text', {
+/** Leading icon and trailing chevron: tertiary by default; a status tone colours them with its graphic colour. */
+export const accordionGlyphVariants = cva('shrink-0 group-disabled:text-text-disabled', {
   variants: {
     tone: {
-      neutral: 'text-text-tertiary', accent: 'text-accent-graphic', success: 'text-success-graphic', warning: 'text-warning-graphic',
-      danger: 'text-danger-graphic', info: 'text-info-graphic', agent: 'text-agent-graphic',
+      neutral: 'text-text-tertiary',
+      success: 'text-success',
+      warning: 'text-warning',
+      danger: 'text-danger',
+      info: 'text-info',
     },
   },
   defaultVariants: { tone: 'neutral' },
@@ -106,22 +190,29 @@ export const accordionGlyphVariants = cva('shrink-0 group-disabled:text-disabled
 export const accordionHeaderVariants = cva('m-0', {
   variants: {
     variant: {
-      flush: '', separated: 'rounded-[inherit] data-[state=open]:rounded-b-none', solid: 'rounded-[inherit] data-[state=open]:rounded-b-none',
-      soft: 'rounded-[inherit] data-[state=open]:rounded-b-none', outline: 'rounded-[inherit] data-[state=open]:rounded-b-none',
+      flush: '',
+      separated: 'rounded-[inherit] data-[state=open]:rounded-b-none',
+      solid: 'rounded-[inherit] data-[state=open]:rounded-b-none',
+      subtle: 'rounded-[inherit] data-[state=open]:rounded-b-none',
+      soft: 'rounded-[inherit] data-[state=open]:rounded-b-none',
+      outline: 'rounded-[inherit] data-[state=open]:rounded-b-none',
       ghost: 'rounded-[inherit] data-[state=open]:rounded-b-none',
     },
   },
   defaultVariants: { variant: 'flush' },
 });
 
-/** Content (the Radix panel): it opens and closes with animate-collapse-open/close (height from the Radix measured
- *  variable, padding and opacity with it); Radix unmounts it when the close ends. On a card it carries the card's inline
- *  inset (moved off the item with the trigger's). */
-export const accordionContentVariants = cva(['max-w-[64ch] px-2 pb-14 text-body text-text-secondary',
-  'overflow-hidden data-[state=open]:animate-collapse-open data-[state=closed]:animate-collapse-close'], {
+/** The body. Its height animates in the motion Collapse (accordion.tsx), so the padding sits here, inside the animated
+ *  box, and the card inset lives here too (moved off the item with the trigger's). */
+export const accordionContentVariants = cva('max-w-[64ch] pb-14 text-body text-text-secondary', {
   variants: {
     variant: {
-      flush: '', separated: 'px-inset-regular-x', solid: 'px-inset-regular-x', soft: 'px-inset-regular-x', outline: 'px-inset-regular-x',
+      flush: 'px-2',
+      separated: 'px-inset-regular-x',
+      solid: 'px-inset-regular-x',
+      subtle: 'px-inset-regular-x',
+      soft: 'px-inset-regular-x',
+      outline: 'px-inset-regular-x',
       ghost: 'px-inset-regular-x',
     },
   },

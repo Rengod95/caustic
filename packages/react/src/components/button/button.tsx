@@ -3,7 +3,7 @@ import { Slot, Slottable } from '@radix-ui/react-slot';
 import { LoaderCircle } from '../../icons/index.ts';
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius2, Tone, Tone2, Variant } from '../../lib/common-props.ts';
+import type { Radius2, Tone, Tone2, Variant, Variant2 } from '../../lib/common-props.ts';
 import { TONES_2 } from '../../lib/common-props.ts';
 import { scopedTone, useToneScope } from '../../lib/tone-scope.ts';
 import { buttonFrameVariants, buttonVariants } from './button.variants.ts';
@@ -32,8 +32,8 @@ const tone2 = (t: Tone | undefined): Tone2 | undefined => TONES_2.find(x => x ==
 export interface ButtonProps extends Omit<ComponentProps<'button'>, 'children'> {
   /** Status colour. Emphasis is the variant: solid neutral is the ink (primary) button. */
   tone?: Tone2 | LegacyTone;
-  /** Emphasis: solid (default), soft, outline or ghost. */
-  variant?: Variant;
+  /** Emphasis: solid (default), subtle, soft, outline or ghost. */
+  variant?: Variant2;
   /** Corner radius; unset keeps the size radius (xs sm, the others md). */
   radius?: Radius2 | LegacyRadius;
   /** Control height 24 · 28 · 32 · 40. */
@@ -58,7 +58,7 @@ export function Button({ tone: toneProp, variant: variantProp, radius, shape, si
   // Inside a coloured container (Alert) a button without its own tone takes the container's tone (lib/tone-scope.ts).
   const scoped = scopedTone(useToneScope(), explicitTone, variantProp ?? legacy?.variant, 'soft');
   const tone: Tone2 = tone2(scoped.tone) ?? 'neutral';
-  const variant: Variant = scoped.variant ?? 'solid';
+  const variant: Variant2 = scoped.variant ?? 'solid';
   // The deprecated pill shape wins over the size radius but not over another explicit radius.
   const radiusKey = radius2(radius) ?? (shape === 'pill' ? 'full' : undefined);
   const Comp = asChild ? Slot : 'button';

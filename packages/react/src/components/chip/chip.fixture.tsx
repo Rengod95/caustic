@@ -17,6 +17,7 @@ export default defineFixture({
       <>
         <div className="flex flex-wrap items-center gap-8">
           <Chip>Soft</Chip>
+          <Chip variant="subtle">Subtle</Chip>
           <Chip variant="outline">Outline</Chip>
           <Chip variant="solid">Solid</Chip>
           <Chip variant="dashed" icon={<Plus />}>Dashed</Chip>

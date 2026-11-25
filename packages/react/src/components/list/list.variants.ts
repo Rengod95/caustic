@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { subtleEdgeClass } from '../../lib/common-props.ts';
 
 /** Outer wrapper: stacks an outside heading, lists and a footer note. */
 export const listGroupVariants = cva('grid w-full gap-6');
@@ -13,7 +14,8 @@ export const listGroupFooterVariants = cva('px-14 pb-2 font-ui text-small text-t
  * The inline surface: one depth cue, the 1px inner line (shadow-edge, no elevation). Opaque pixels, never glass.
  * variant: grouped (default) is the inset-grouped surface (surface fill, hairline edge); opaque is the inspector collection
  * (the former AppendList): the same fill with compact rows, a semibold heading, rows with a full-width top edge and an add row;
- * a status tone fills it with the tone wash. soft = the tone wash fill (surface-muted for neutral), no edge; outline = no
+ * a status tone fills it with the tone wash. subtle = the soft fill plus a 1px inside edge in the tone (border for neutral);
+ * soft = the tone wash fill (surface-muted for neutral), no edge; outline = no
  * fill, the tone edge (border for neutral); ghost = no fill or edge. On grouped a status tone draws the edge in its -edge colour.
  * radius replaces the md corner. Unset keeps all of this.
  */
@@ -33,7 +35,7 @@ export const listVariants = cva(
   {
     variants: {
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-      variant: { grouped: '', opaque: 'overflow-hidden', soft: '', outline: '', ghost: '' },
+      variant: { grouped: '', opaque: 'overflow-hidden', subtle: '', soft: '', outline: '', ghost: '' },
       radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
     },
     compoundVariants: [
@@ -45,6 +47,11 @@ export const listVariants = cva(
       { variant: 'opaque', tone: 'warning', className: 'bg-warning-wash' },
       { variant: 'opaque', tone: 'danger', className: 'bg-danger-wash' },
       { variant: 'opaque', tone: 'info', className: 'bg-info-wash' },
+      { variant: 'subtle', tone: 'neutral', className: `bg-surface-muted shadow-none [--list-edge:transparent] ${subtleEdgeClass.neutral}` },
+      { variant: 'subtle', tone: 'success', className: `bg-success-wash shadow-none [--list-edge:transparent] ${subtleEdgeClass.success}` },
+      { variant: 'subtle', tone: 'warning', className: `bg-warning-wash shadow-none [--list-edge:transparent] ${subtleEdgeClass.warning}` },
+      { variant: 'subtle', tone: 'danger', className: `bg-danger-wash shadow-none [--list-edge:transparent] ${subtleEdgeClass.danger}` },
+      { variant: 'subtle', tone: 'info', className: `bg-info-wash shadow-none [--list-edge:transparent] ${subtleEdgeClass.info}` },
       { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted shadow-none [--list-edge:transparent]' },
       { variant: 'soft', tone: 'success', className: 'bg-success-wash shadow-none [--list-edge:transparent]' },
       { variant: 'soft', tone: 'warning', className: 'bg-warning-wash shadow-none [--list-edge:transparent]' },
@@ -360,7 +367,8 @@ export const listTrayVariants = cva('absolute inset-y-0 end-0 flex');
 /**
  * One tray action: icon over a short label, 72px wide, full row height. intent is the action's tone and emphasis its
  * variant. solid (default) is the filled action (surface-inverse ink for neutral, the status solid for a tone); hover and
- * press overlay fill-hover / fill-pressed. soft = the tone wash with the tone text; outline = the tone edge with the tone text;
+ * press overlay fill-hover / fill-pressed. subtle = the soft fill with the tone text plus a 1px inside edge in the tone;
+ * soft = the tone wash with the tone text; outline = the tone edge with the tone text;
  * ghost = the tone text on no fill.
  */
 export const listActionVariants = cva(
@@ -368,7 +376,7 @@ export const listActionVariants = cva(
   {
     variants: {
       intent: { neutral: '', success: '', warning: '', danger: '', info: '' },
-      emphasis: { solid: '', soft: '', outline: '', ghost: '' },
+      emphasis: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
     },
     compoundVariants: [
       { emphasis: 'solid', intent: 'neutral', className: 'bg-surface-inverse text-text-inverse' },
@@ -376,6 +384,11 @@ export const listActionVariants = cva(
       { emphasis: 'solid', intent: 'warning', className: 'bg-warning-solid text-warning-on' },
       { emphasis: 'solid', intent: 'danger', className: 'bg-danger-solid text-danger-on' },
       { emphasis: 'solid', intent: 'info', className: 'bg-info-solid text-info-on' },
+      { emphasis: 'subtle', intent: 'neutral', className: `bg-surface-muted text-text ${subtleEdgeClass.neutral}` },
+      { emphasis: 'subtle', intent: 'success', className: `bg-success-wash text-success-text ${subtleEdgeClass.success}` },
+      { emphasis: 'subtle', intent: 'warning', className: `bg-warning-wash text-warning-text ${subtleEdgeClass.warning}` },
+      { emphasis: 'subtle', intent: 'danger', className: `bg-danger-wash text-danger-text ${subtleEdgeClass.danger}` },
+      { emphasis: 'subtle', intent: 'info', className: `bg-info-wash text-info-text ${subtleEdgeClass.info}` },
       { emphasis: 'soft', intent: 'neutral', className: 'bg-surface-muted text-text' },
       { emphasis: 'soft', intent: 'success', className: 'bg-success-wash text-success-text' },
       { emphasis: 'soft', intent: 'warning', className: 'bg-warning-wash text-warning-text' },

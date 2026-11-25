@@ -1,8 +1,9 @@
 'use client';
 import { Check } from '../../icons/index.ts';
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState, type ComponentProps, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { DotOrb, type DotOrbSize, type DotOrbTone } from '../../effects/dot-orb.tsx';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps, Size, Tone, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius2, Shadow2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
@@ -11,16 +12,20 @@ import {
   timelineBodyVariants, timelineCheckVariants, timelineConfirmVariants, timelineDetailVariants, timelineDotVariants, timelineFooterVariants,
   timelineIconVariants, timelineItemVariants, timelineListVariants, timelineMarkerBodyVariants, timelineMarkerItemVariants, timelineMarkerSpineVariants,
   timelineMarkerTimeVariants, timelineMarkerVariants, timelineNodeVariants, timelineNoteVariants, timelineQuoteVariants, timelineRowDetailVariants,
-  timelineRowDotVariants, timelineRowListVariants, timelineRowNodeVariants, timelineRowSpineVariants, timelineRowTimeVariants, timelineRowTitleVariants,
+  timelineRowListVariants, timelineRowNodeVariants, timelineRowSpineVariants, timelineRowTimeVariants, timelineRowTitleVariants,
   timelineRowVariants, timelineSpineVariants, timelineStrongVariants, timelineTimeVariants, timelineTitleVariants, timelineVariants,
+  toRadius2, toShadow2, toTone2, type LegacyRadius, type LegacyShadow, type LegacyTone,
 } from './timeline.variants.ts';
 
 type Restore = 'none' | 'item' | 'footer';
 
+/** The timeline sizes: the four steps of the timeline scale (xl is not drawn). */
+type TimelineSize = Exclude<Size2, 'xl'>;
+
 interface Ctx {
-  tone?: Tone | undefined;
-  variant?: Variant | undefined;
-  size?: Size | undefined;
+  tone?: Tone2 | undefined;
+  variant?: Variant2 | undefined;
+  size?: TimelineSize | undefined;
   single: boolean;
   restore: Restore;
   value: string;
@@ -36,7 +41,7 @@ interface Ctx {
 }
 const TimelineContext = createContext<Ctx>({ single: false, restore: 'none', value: '', select: () => {}, restoreLabel: 'Restore', cancelLabel: 'Cancel', restoreDisabled: false, settled: { current: true }, relayout: () => {} });
 
-export interface TimelineProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, CommonProps {
+export interface TimelineProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
   /** Accessible name of the list. */
   'aria-label': string;
   /** none = a read-only list (default); single = the entries are a single-choice listbox (selection follows focus). */
@@ -58,6 +63,16 @@ export interface TimelineProps extends Omit<ComponentProps<'div'>, 'defaultValue
   note?: ReactNode;
   /** Restore is activated (footer), or confirmed (item; activated when the item has no confirmMessage). */
   onRestore?: (event: MouseEvent<HTMLButtonElement>) => void;
+  /** Colour of the emphasis of each mark (the selected node, the chosen row, the icon disc). neutral is ink. An entry can override it. */
+  tone?: Tone2 | LegacyTone;
+  /** Emphasis of each mark: solid, subtle, soft, outline or ghost. An entry can override it. */
+  variant?: Variant2;
+  /** Corner radius of the frame. Unset there is no frame: the spine is the structure. */
+  radius?: BlockRadius2 | LegacyRadius;
+  /** Elevation of the frame, for a timeline that floats (in a side panel or popover). Unset is flat. */
+  shadow?: Shadow2 | LegacyShadow;
+  /** Size of every entry. */
+  size?: TimelineSize;
 }
 
 /** A history timeline, newest first: checkpoints, revisions or an activity feed on one spine. Compose with TimelineItem; item props belong to the item. */
@@ -91,8 +106,8 @@ export function Timeline({
     if (next.dataset.itemId !== undefined) setCurrent(next.dataset.itemId);
   };
   return (
-    <TimelineContext.Provider value={{ tone, variant, size, single, restore, value: current, select: setCurrent, restoreLabel: label, cancelLabel, restoreDisabled, onRestore, settled, relayout }}>
-      <div data-slot="timeline" data-selection-mode={selectionMode} className={cn(timelineVariants({ radius, shadow }), className)} {...props}>
+    <TimelineContext.Provider value={{ tone: toTone2(tone), variant, size, single, restore, value: current, select: setCurrent, restoreLabel: label, cancelLabel, restoreDisabled, onRestore, settled, relayout }}>
+      <div data-slot="timeline" data-selection-mode={selectionMode} className={cn(timelineVariants({ radius: toRadius2(radius), shadow: toShadow2(shadow) }), className)} {...props}>
         <ol
           ref={listRef} role={single ? 'listbox' : undefined} aria-label={ariaLabel} data-slot="timeline-list"
           className={cn(timelineListVariants(), single && timelineRowListVariants())} onKeyDown={single ? onKeyDown : undefined}
@@ -118,16 +133,16 @@ export function Timeline({
 export interface TimelineItemProps extends Omit<ComponentProps<'li'>, 'title'> {
   /** Identity of the entry: the value in selectionMode="single"; rendered as data-item-id. */
   itemId?: string;
-  /** Who made the entry: agent = the spectrum node; system = a published or imported event (neutral node, like human). */
+  /** Who made the entry. It does not change the mark: an agent entry is told apart by its name and its Avatar marker. */
   author?: 'human' | 'agent' | 'system';
   /** An Avatar (person or agent) in the marker column; the entry then reads as a feed sentence. */
   marker?: ReactNode;
   /** Glyph for an icon disc in the marker column (system events); use instead of marker. */
   icon?: ReactNode;
   /** Colour family of this entry's mark (icon disc, selected node, row); defaults to the timeline tone. */
-  tone?: Tone;
+  tone?: Tone2 | LegacyTone;
   /** Emphasis of this entry's mark; defaults to the timeline variant. */
-  variant?: Variant;
+  variant?: Variant2;
   /** Title ("Caustic · spacing and radius"). */
   title?: ReactNode;
   /** One-line summary. */
@@ -138,7 +153,7 @@ export interface TimelineItemProps extends Omit<ComponentProps<'li'>, 'title'> {
   time?: ReactNode;
   /** ISO value for the time element. */
   dateTime?: string;
-  /** The agent is working on this entry right now: the only state where the spectrum node rotates. */
+  /** The entry is in progress now: its status dot moves (DotOrb working, live). Static otherwise. */
   running?: boolean;
   /** The entry being previewed (aria-current; in selectionMode="single" normally derived from value). */
   selected?: boolean;
@@ -148,6 +163,12 @@ export interface TimelineItemProps extends Omit<ComponentProps<'li'>, 'title'> {
   defaultConfirming?: boolean;
   /** The sentence of a feed entry; wrap the actor and the object in TimelineStrong. */
   children?: ReactNode;
+}
+
+/** The DotOrb tone of a mark: neutral is ink, a status tone is its own orb tone. On a filled mark the orb takes the text colour (current). */
+function orbToneOf(tone: Tone2, onFill: boolean): DotOrbTone {
+  if (onFill) return 'current';
+  return tone === 'neutral' ? 'ink' : tone;
 }
 
 export function TimelineItem(props: TimelineItemProps) {
@@ -163,9 +184,15 @@ function NodeItem({
   selected: selectedProp, confirmMessage, defaultConfirming = false, children, className, ...props
 }: TimelineItemProps) {
   const ctx = useContext(TimelineContext);
-  const tone = itemTone ?? ctx.tone, variant = itemVariant ?? ctx.variant, size = ctx.size;
+  const tone: Tone2 = toTone2(itemTone) ?? ctx.tone ?? 'neutral';
+  const variant = itemVariant ?? ctx.variant ?? 'outline';
+  const size = ctx.size ?? 'md';
   const selected = selectedProp ?? (itemId != null && ctx.value === itemId);
-  const dotAuthor = selected ? 'human' : author;
+  const onFill = selected && variant === 'solid';
+  // Tone reaches only the selected node: an unselected dot stays ink, as before.
+  const markTone: Tone2 = selected ? tone : 'neutral';
+  // The selected dot is 14 on the medium node and the large node; the rest stay 12 (DotOrb sizes 12, 14, 20).
+  const dotSize: DotOrbSize = size === 'lg' || (selected && size === 'md') ? 14 : 12;
   const [confirming, setConfirming] = useState(defaultConfirming);
   const [rise] = useState(() => ctx.settled.current);
   const confirmId = useId();
@@ -193,7 +220,9 @@ function NodeItem({
     <li data-slot="timeline-item" data-layout="node" data-author={author} data-item-id={itemId} aria-current={selected ? 'true' : undefined} className={cn(timelineItemVariants({ size, rise }), className)} {...props}>
       <span data-slot="timeline-spine" aria-hidden="true" className={cn(timelineSpineVariants({ size }))} />
       <span data-slot="timeline-node" aria-hidden="true" className={cn(timelineNodeVariants({ selected, tone, variant, size }))}>
-        <span data-slot="timeline-dot" className={cn(timelineDotVariants({ author: dotAuthor, selected, running, tone, variant, size }))} />
+        <span data-slot="timeline-dot" className={cn(timelineDotVariants({ tone: markTone, onFill }))}>
+          <DotOrb state={running ? 'working' : 'listening'} tone={orbToneOf(markTone, onFill)} kind="progress" size={dotSize} live={running} />
+        </span>
       </span>
       <div data-slot="timeline-body" className={cn(timelineBodyVariants())}>
         {title != null && <b data-slot="timeline-title" className={cn(timelineTitleVariants({ size }))}>{title}</b>}
@@ -232,9 +261,12 @@ function RowItem({
   selected: selectedProp, confirmMessage: _confirm, defaultConfirming: _open, children, className, onClick, onKeyDown, ...props
 }: TimelineItemProps) {
   const ctx = useContext(TimelineContext);
-  const tone = itemTone ?? ctx.tone, variant = itemVariant ?? ctx.variant, size = ctx.size;
+  const tone: Tone2 = toTone2(itemTone) ?? ctx.tone ?? 'neutral';
+  const variant = itemVariant ?? ctx.variant ?? 'ghost';
+  const size = ctx.size ?? 'md';
   const chosen = selectedProp ?? ctx.value === itemId;
-  const dotAuthor = chosen ? 'human' : author;
+  // The chosen row inverts to ink whatever its tone, so its orb takes the paper colour (neutral on fill).
+  const markTone: Tone2 = chosen ? 'neutral' : tone;
   const [rise] = useState(() => ctx.settled.current);
   return (
     <li
@@ -246,7 +278,9 @@ function RowItem({
     >
       <span data-slot="timeline-spine" aria-hidden="true" className={cn(timelineRowSpineVariants())} />
       <span data-slot="timeline-node" aria-hidden="true" className={cn(timelineRowNodeVariants())}>
-        <span data-slot="timeline-dot" className={cn(timelineRowDotVariants({ author: dotAuthor, selected: chosen, running, tone }))} />
+        <span data-slot="timeline-dot" className={cn(timelineDotVariants({ tone: markTone, onFill: chosen }))}>
+          <DotOrb state={running ? 'working' : 'listening'} tone={orbToneOf(markTone, chosen)} kind="progress" size={12} live={running} />
+        </span>
       </span>
       <div data-slot="timeline-body" className="grid min-w-0">
         {title != null && <b data-slot="timeline-title" className={cn(timelineRowTitleVariants({ size }))}>{title}</b>}
@@ -266,7 +300,9 @@ function MarkerItem({
   selected: selectedProp, confirmMessage: _confirm, defaultConfirming: _open, children, className, ...props
 }: TimelineItemProps) {
   const ctx = useContext(TimelineContext);
-  const tone = itemTone ?? ctx.tone, variant = itemVariant ?? ctx.variant, size = ctx.size;
+  const tone: Tone2 = toTone2(itemTone) ?? ctx.tone ?? 'neutral';
+  const variant = itemVariant ?? ctx.variant ?? 'soft';
+  const size = ctx.size ?? 'md';
   const selected = selectedProp ?? (itemId != null && ctx.value === itemId);
   const [rise] = useState(() => ctx.settled.current);
   return (

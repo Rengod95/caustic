@@ -3,14 +3,18 @@ import { Link2, Minus, Plus } from '../../icons/index.ts';
 import { useRef, useState, type ComponentProps, type FocusEvent, type HTMLAttributes, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useScrub } from '../../hooks/use-scrub.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { Radius, Shadow, Tone2 } from '../../lib/common-props.ts';
 import { useFieldContext } from '../field/field-context.ts';
+import { fieldTone, legacyFrameClass, type FieldSize, type LegacyTone } from '../input/input.variants.ts';
 import { useCommittedValue, type CommittedValueDraft } from './use-committed-value.ts';
 import {
-  numberFieldControlVariants, numberFieldHexControlVariants, numberFieldHexFrameVariants, numberFieldHexIconVariants, numberFieldHexTokenVariants,
+  numberFieldControlVariants, numberFieldHexControlVariants, numberFieldHexIconVariants, numberFieldHexTokenVariants,
   numberFieldHexVariants, numberFieldStepButtonVariants, numberFieldStepperControlVariants, numberFieldStepperVariants, numberFieldUnitVariants,
   numberFieldVariants,
 } from './number-field.variants.ts';
+
+/** Field emphasis: solid (surface with a border edge), subtle (soft face with a tone edge), soft (the sunken well, the default), outline, ghost. */
+export type NumberFieldVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
 
 /** What the owner is told about the text of the field (K2d inspector value model). error range is release mode only. */
 export type NumberFieldDraft = CommittedValueDraft<number>;
@@ -25,7 +29,17 @@ export type NumberFieldFormat = 'number' | 'hex';
 /** Attributes for the root element (data-*, focus and blur, a ref); a preset passes the rest of its own props here. */
 export type NumberFieldContainerProps = HTMLAttributes<HTMLElement> & { [key: `data-${string}`]: string | number | boolean | undefined };
 
-export interface NumberFieldProps extends Omit<ComponentProps<'input'>, 'value' | 'defaultValue' | 'onChange' | 'prefix' | 'size' | 'disabled'>, CommonProps {
+export interface NumberFieldProps extends Omit<ComponentProps<'input'>, 'value' | 'defaultValue' | 'onChange' | 'prefix' | 'size' | 'disabled'> {
+  /** Status colour: the wash of soft and subtle, the edge of solid, subtle and outline. Neutral is the default. */
+  tone?: Tone2 | LegacyTone | undefined;
+  /** Field emphasis: soft (default, the sunken well), subtle, solid, outline or ghost. */
+  variant?: NumberFieldVariant | undefined;
+  /** Field height 32 · 36 · 40 · 44 (xs · sm · md · lg), the field family. Default md. */
+  size?: FieldSize | undefined;
+  /** @deprecated 1.0 radius, removed in phase 5. Maps to the nearest 2.0 corner. Not in the spec. */
+  radius?: Radius | undefined;
+  /** @deprecated 1.0 elevation, removed in phase 5. Maps to the nearest 2.0 shadow. Not in the spec. */
+  shadow?: Shadow | undefined;
   /** scrub (default): the inspector field. stepper: − and + buttons around a centred value (the form quantity field). */
   appearance?: NumberFieldAppearance | undefined;
   /** number (default) or hex (a string value; HexInput is the preset). */
@@ -156,11 +170,13 @@ export function NumberField({
   };
   const bound = hex && token != null;
   const Root = hex ? 'label' : 'div';
+  // The 1.0 radius and shadow props map to the nearest 2.0 class after the field's own classes, so they win when set.
+  const frame = legacyFrameClass(radius, shadow);
   const rootClass = hex
-    ? cn(numberFieldHexVariants({ tone, variant, size }), numberFieldHexFrameVariants({ radius, shadow }), containerClassName)
+    ? cn(numberFieldHexVariants({ tone: fieldTone(tone), variant, size }), frame, containerClassName)
     : stepper
-      ? cn(numberFieldStepperVariants({ tone, variant: variant ?? 'outline', size, radius, shadow }), containerClassName)
-      : cn(numberFieldVariants({ tone, variant, radius, shadow, size }), containerClassName);
+      ? cn(numberFieldStepperVariants({ tone: fieldTone(tone), variant: variant ?? 'outline', size }), frame, containerClassName)
+      : cn(numberFieldVariants({ tone: fieldTone(tone), variant, size }), frame, containerClassName);
   const button = numberFieldStepButtonVariants({ size });
 
   return (
@@ -201,9 +217,9 @@ export function NumberField({
           {label != null && (
             <span data-slot="number-field-label" aria-hidden {...(locked || cv.inert ? {} : { ...handlers, onPointerDown: (e: PointerEvent<HTMLElement>) => { onScrubStart?.(); handlers.onPointerDown(e); } })}
               className={cn(
-                'grid h-full min-w-24 shrink-0 cursor-ew-resize select-none place-items-center pl-6 pr-2 text-caption font-medium text-text-tertiary transition-control hover:text-text-primary [&_svg]:size-icon-sm in-data-[scrubbing]:text-text-primary in-data-[disabled]:text-disabled-text',
-                // The drag cue: a 2px dotted border.control underline under a live label on hover (not while locked, reserved or disabled).
-                !(locked || cv.inert) && 'decoration-border-control decoration-dotted decoration-2 underline-offset-3 hover:underline in-data-[scrubbing]:underline',
+                'grid h-full min-w-24 shrink-0 cursor-ew-resize select-none place-items-center pl-6 pr-2 text-caption font-medium text-text-tertiary transition-control hover:text-text [&_svg]:size-icon-sm in-data-[scrubbing]:text-text in-data-[disabled]:text-text-disabled',
+                // The drag cue: a 2px dotted border-strong underline under a live label on hover (not while locked, reserved or disabled).
+                !(locked || cv.inert) && 'decoration-border-strong decoration-dotted decoration-2 underline-offset-3 hover:underline in-data-[scrubbing]:underline',
               )}>
               {label}
             </span>
@@ -215,8 +231,8 @@ export function NumberField({
             {...props}
           />
           {unit != null && <span data-slot="number-field-unit" className={numberFieldUnitVariants({ size })}>{unit}</span>}
-          {trailing != null && <span data-slot="number-field-trailing" className="mr-2 inline-grid size-control-sm shrink-0 place-items-center rounded-sm text-text-tertiary in-data-[disabled]:text-disabled-text [&_svg]:size-icon-sm">{trailing}</span>}
-          {locked && <span data-slot="number-field-lock" aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] outline-1 -outline-offset-1 outline-dashed outline-border-control" />}
+          {trailing != null && <span data-slot="number-field-trailing" className="mr-2 inline-grid size-control-sm shrink-0 place-items-center rounded-sm text-text-tertiary in-data-[disabled]:text-text-disabled [&_svg]:size-icon-sm">{trailing}</span>}
+          {locked && <span data-slot="number-field-lock" aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] outline-1 -outline-offset-1 outline-dashed outline-border-strong" />}
         </>
       )}
     </Root>

@@ -2,7 +2,7 @@
 import { Check, CircleAlert, TriangleAlert } from '../../icons/index.ts';
 import { useId, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Shadow, Tone2, Variant } from '../../lib/common-props.ts';
+import type { Radius, Shadow, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { FieldContext } from './field-context.ts';
 import { fieldFrameClass, fieldHintVariants, fieldIconVariants, fieldLabelVariants, fieldMessageVariants, fieldTone, fieldVariants, type FieldSize, type LegacyFieldTone } from './field.variants.ts';
 
@@ -37,7 +37,7 @@ export interface FieldProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** Colour family of the hint (error, warning and success keep their own). */
   tone?: Tone2 | LegacyFieldTone | undefined;
   /** Emphasis of the hint; ghost (default) is the plain tertiary line, the others box it. */
-  variant?: Variant | undefined;
+  variant?: Variant2 | undefined;
   /** @deprecated 1.0 prop, removed in phase 5. Corner radius of the root; not in the spec. */
   radius?: Radius | undefined;
   /** @deprecated 1.0 prop, removed in phase 5. Elevation of the root; not in the spec. */

@@ -48,10 +48,10 @@ export default defineFixture({
         ]}
       />
     ),
-    // The agent preset (was CanvasEmpty): orb, serif prompt, tertiary help, the canvas dot grid.
+    // The former agent preset (was CanvasEmpty): the same region with the dashed outline and the soft tile, no orb or serif.
     'canvas-empty-empty-canvas': () => (
       <EmptyState
-        variant="agent"
+        icon={<PenTool />}
         title="What are we designing today?"
         description="Describe a screen, paste a reference, or pick a theme to start from."
         actions={(
@@ -62,10 +62,9 @@ export default defineFixture({
         )}
       />
     ),
-    // The agent preset with media in place of the orb and three action objects on the agent ladder: agent, secondary, quiet.
+    // The former agent preset with media in place of the tile and three action objects on the ladder.
     'canvas-empty-empty-canvas-media': () => (
       <EmptyState
-        variant="agent"
         media={<><Frame /><PenTool /><LayoutTemplate /></>}
         title="Start from a frame"
         description="Draw a frame, drop an image, or let Caustic lay out a first screen."
@@ -76,10 +75,11 @@ export default defineFixture({
         ]}
       />
     ),
-    // Independent props: the dashed region with the orb and the serif voice (an agent empty panel, e.g. layers).
+    // Subtle tile on a region with no dashed outline: the independent surface prop, set apart from the variant.
     'empty-state-mixed': () => (
       <EmptyState
-        mark="orb" voice surface="dashed"
+        variant="subtle" surface="none"
+        icon={<Shapes />}
         title="Nothing on this layer yet"
         description="Ask the agent to fill it, or draw a frame."
         actions={[

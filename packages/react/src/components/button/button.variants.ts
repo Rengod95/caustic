@@ -1,9 +1,10 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { subtleEdgeClass } from '../../lib/common-props.ts';
 
 // Foundation 2.0 (FOUNDATION "상태", "정책"): emphasis is ink, so neutral solid (surface-inverse, text-inverse) is the primary
 // button. Hover and pressed are a translucent overlay (fill-hover, fill-pressed) over the face, never a separate colour:
 // a filled face takes it as a background image on top of its colour, a transparent face takes it as its colour. Status
-// tones are tone-solid / tone-on (solid), tone-wash + tone-text (soft), tone-edge + tone-text (outline), tone-text (ghost).
+// tones are tone-solid / tone-on (solid), tone-wash + tone-text (soft), tone-wash + tone-text + tone edge (subtle), tone-edge + tone-text (outline), tone-text (ghost).
 const OVERLAY_HOVER = 'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]';
 const OVERLAY_PRESSED = 'active:bg-[image:linear-gradient(var(--cs-color-fill-pressed),var(--cs-color-fill-pressed))]';
 const OVERLAY = `${OVERLAY_HOVER} ${OVERLAY_PRESSED}`;
@@ -14,15 +15,15 @@ export const buttonVariants = cva(
     'relative inline-flex items-center justify-center whitespace-nowrap select-none',
     'font-ui transition-control press',
     'outline-none focus-visible:shadow-focus',
-    // Disabled is a colour, not opacity: the tone drops out.
-    'disabled:pointer-events-none disabled:bg-surface-muted disabled:bg-none disabled:text-text-disabled disabled:shadow-none',
-    'aria-disabled:pointer-events-none aria-disabled:bg-surface-muted aria-disabled:bg-none aria-disabled:text-text-disabled aria-disabled:shadow-none',
+    // Disabled is a colour, not opacity: the tone drops out, and so does the subtle edge (an inset ring, which shadow-none leaves).
+    'disabled:pointer-events-none disabled:bg-surface-muted disabled:bg-none disabled:text-text-disabled disabled:shadow-none disabled:inset-ring-0',
+    'aria-disabled:pointer-events-none aria-disabled:bg-surface-muted aria-disabled:bg-none aria-disabled:text-text-disabled aria-disabled:shadow-none aria-disabled:inset-ring-0',
     '[&_svg]:shrink-0',
   ],
   {
     variants: {
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-      variant: { solid: '', soft: '', outline: '', ghost: '' },
+      variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
       // Opt-in: the height of the Input of the same size name (field-xs 32, sm 36, md 40, lg 44; under data-density="desktop"
       // the fields take the control scale, so this changes nothing there) for a button beside a field.
       fieldHeight: { true: '', false: '' },
@@ -50,6 +51,12 @@ export const buttonVariants = cva(
       { variant: 'soft', tone: 'warning', className: `bg-warning-wash text-warning-text ${OVERLAY}` },
       { variant: 'soft', tone: 'danger', className: `bg-danger-wash text-danger-text ${OVERLAY}` },
       { variant: 'soft', tone: 'info', className: `bg-info-wash text-info-text ${OVERLAY}` },
+      // subtle: the soft face (above) plus a 1px inside edge in the tone (neutral = border)
+      { variant: 'subtle', tone: 'neutral', className: `bg-surface-muted text-text ${OVERLAY} ${subtleEdgeClass.neutral}` },
+      { variant: 'subtle', tone: 'success', className: `bg-success-wash text-success-text ${OVERLAY} ${subtleEdgeClass.success}` },
+      { variant: 'subtle', tone: 'warning', className: `bg-warning-wash text-warning-text ${OVERLAY} ${subtleEdgeClass.warning}` },
+      { variant: 'subtle', tone: 'danger', className: `bg-danger-wash text-danger-text ${OVERLAY} ${subtleEdgeClass.danger}` },
+      { variant: 'subtle', tone: 'info', className: `bg-info-wash text-info-text ${OVERLAY} ${subtleEdgeClass.info}` },
       // outline: a 1px inside edge on the page face, the overlay on hover
       { variant: 'outline', tone: 'neutral', className: `bg-transparent text-text shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] hover:bg-fill-hover active:bg-fill-pressed ${CLEAR}` },
       { variant: 'outline', tone: 'success', className: `bg-transparent text-success-text shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)] hover:bg-fill-hover active:bg-fill-pressed ${CLEAR}` },

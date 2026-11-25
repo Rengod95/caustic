@@ -14,8 +14,8 @@ export default defineSpec({
     { name: 'suffix', el: 'span', parent: 'root', required: false, description: 'Trailing unit, clear/reveal IconButton (xs) or Kbd. An IconButton here sits 6px closer to the edge (margin-end −6) so its hit area balances the padding. With addons: the trailing add-on, as prefix with the divider on its start side; it may hold a text button (Copy).' },
   ],
   variants: {
-    tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Status colour (common prop): the edge of outline, the wash of soft and sunken. Neutral is the ink-free default. Focus, invalid and disabled are the same in every tone; a status message still belongs to Field.' },
-    variant: { values: ['outline', 'soft', 'sunken'], default: 'outline', description: 'Emphasis (common prop; `appearance` is its deprecated alias: default = outline). outline = surface fill and a 1px border hairline (the form field); soft = muted grey fill, no edge; sunken = the inspector field (32px, sunken well, no hairline), the one value that reads on a grey panel, which outline cannot do.' },
+    tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Status colour (common prop): the edge of outline and subtle, the wash of soft, subtle and sunken. Neutral is the ink-free default. Focus, invalid and disabled are the same in every tone; a status message still belongs to Field.' },
+    variant: { values: ['outline', 'subtle', 'soft', 'sunken'], default: 'outline', description: 'Emphasis (common prop; `appearance` is its deprecated alias: default = outline). outline = surface fill and a 1px border hairline (the form field); subtle = the soft fill plus a 1px tone edge (border when neutral), for a soft field that needs a boundary; soft = muted grey fill, no edge; sunken = the inspector field (32px, sunken well, no hairline), the one value that reads on a grey panel, which outline cannot do.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
   states: {
@@ -30,8 +30,8 @@ export default defineSpec({
   },
   props: {
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Field height 32 · 36 · 40 · 44 (field-xs · sm · md · lg; xs uses small text). Under data-density="desktop" the fields take the control scale (xs 24 · sm 28 · md 32 · lg 40), the same heights as Button.' },
-    tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Status colour of the edge (outline) or the fill (soft, sunken).' },
-    variant: { type: "'outline' | 'soft' | 'sunken'", default: 'outline', description: 'Field emphasis; sunken is the inspector field.' },
+    tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Status colour of the edge (outline, subtle) or the fill (soft, subtle, sunken).' },
+    variant: { type: "'outline' | 'subtle' | 'soft' | 'sunken'", default: 'outline', description: 'Field emphasis; subtle is soft with a 1px tone edge; sunken is the inspector field.' },
     appearance: { type: "'default' | 'sunken'", default: 'default', description: 'Deprecated: use variant (default = outline, sunken = sunken).' },
     prefix: { type: 'ReactNode', description: 'Leading content.' },
     suffix: { type: 'ReactNode', description: 'Trailing content.' },
@@ -71,6 +71,8 @@ export default defineSpec({
     { slot: 'root', when: { tone: 'success' }, expect: { edge: 'success-edge' } },
     { slot: 'root', when: { variant: 'soft' }, expect: { bg: 'surface-muted' } },
     { slot: 'root', when: { variant: 'soft', tone: 'success' }, expect: { bg: 'success-wash' } },
+    { slot: 'root', when: { variant: 'subtle' }, expect: { bg: 'surface-muted', edge: 'border' }, note: 'Subtle is the soft fill with a 1px border edge; focus and hover follow soft.' },
+    { slot: 'root', when: { variant: 'subtle', tone: 'danger' }, expect: { bg: 'danger-wash', edge: 'danger-edge' } },
     { slot: 'root', when: { variant: 'soft', state: 'focus-within' }, expect: { bg: 'surface-raised', ring: 'focus-field' } },
     { slot: 'root', when: { size: 'xs' }, expect: { height: 'field-xs', radius: 'md', padX: 10, text: 'small' } },
     // addons (was input-group)
@@ -109,6 +111,7 @@ export default defineSpec({
     'Use for one line of text: a name, a search, an email, a value with a unit. Use Textarea for text longer than a line.',
     'Default is outline at size md (40px). Use sm (36px) in dense toolbars and tables, and lg (44px) for onboarding and primary mobile input.',
     'Use soft for a filled field with no edge. Use sunken for the 32px inspector fields of a property panel, with a short axis label as the prefix (X, Y, W, H).',
+    'Use subtle over soft when a filled field needs a 1px edge, such as on a grey or tinted surface or beside other soft fields.',
     'Errors say what to fix: set invalid and put the message in Field, not in the input. Set tone only for a status the user must see.',
     'Use addons for a fixed scheme, host or unit the user must not retype ("https://" … ".co"). Plain prefix and suffix stay light adornments.',
     'For a value picked from a list, use Combobox. For a number with a stepper, use NumberField.',

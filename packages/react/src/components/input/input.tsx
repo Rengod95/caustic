@@ -6,15 +6,15 @@ import { useFieldContext } from '../field/field-context.ts';
 import { fieldTone, fieldVariant, inputAddonVariants, inputPrefixVariants, inputSuffixClass, inputVariants, legacyFrameClass, type FieldSize, type LegacyFieldVariant, type LegacyTone } from './input.variants.ts';
 import { IconEmphasisProvider } from '../../icons/index.ts';
 
-/** Field emphasis (2.0): outline (default), soft, or sunken (the 32px inspector well that sits on grey). */
-export type InputVariant = 'outline' | 'soft' | 'sunken';
+/** Field emphasis (2.0): outline (default), subtle (soft with a tone edge), soft, or sunken (the 32px inspector well that sits on grey). */
+export type InputVariant = 'outline' | 'subtle' | 'soft' | 'sunken';
 
 export interface InputProps extends Omit<ComponentProps<'input'>, 'size' | 'prefix'> {
   /** Field height 32 · 36 · 40 · 44 (xs · sm · md · lg). */
   size?: FieldSize;
   /** Status colour: the edge of outline, the wash of soft. Neutral is the default. */
   tone?: Tone2 | LegacyTone;
-  /** Field emphasis: outline (default), soft, or sunken (the 32px inspector well). */
+  /** Field emphasis: outline (default), subtle, soft, or sunken (the 32px inspector well). */
   variant?: InputVariant | LegacyFieldVariant;
   /** @deprecated 1.0 radius, removed in phase 5. Keeps its look through the nearest 2.0 radius. */
   radius?: Radius;

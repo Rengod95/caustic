@@ -17,7 +17,7 @@ export default defineSpec({
   ],
   variants: {
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Status colour of the panel rim (solid, outline, ghost) or wash (soft). Neutral draws no rim on solid and ghost; outline neutral draws the border colour.' },
-    variant: { values: ['solid', 'soft', 'outline', 'ghost'], default: 'solid', description: 'Panel emphasis. solid (default) = raised fill with the shadow (a hued tone adds a 1px rim in its edge colour); soft = the tone wash (the arrow follows); outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating panel is never see-through).' },
+    variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost'], default: 'solid', description: 'Panel emphasis. solid (default) = raised fill with the shadow (a hued tone adds a 1px rim in its edge colour); subtle = the tone wash with a 1px inside edge in the tone (neutral: border); soft = the tone wash (the arrow follows); outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating panel is never see-through).' },
     radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'md', description: 'Corner radius of the panel. Default md (14).' },
     shadow: { values: ['none', 'sm', 'md', 'lg'], default: 'md', description: 'Elevation of the panel. Default md; none = flat. A ghost panel defaults to none.' },
   },
@@ -27,7 +27,7 @@ export default defineSpec({
   },
   props: {
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Status colour of the panel rim (solid, outline, ghost) or wash (soft).' },
-    variant: { type: "'solid' | 'soft' | 'outline' | 'ghost'", default: 'solid', description: 'Panel emphasis. solid (default) = raised fill with the shadow; soft = the tone wash (the arrow follows); outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating panel is never see-through).' },
+    variant: { type: "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'", default: 'solid', description: 'Panel emphasis. solid (default) = raised fill with the shadow; subtle = the tone wash with a 1px inside edge in the tone; soft = the tone wash (the arrow follows); outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating panel is never see-through).' },
     radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'md', description: 'Corner radius of the panel.' },
     shadow: { type: "'none' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Elevation of the panel. Default md; a ghost panel defaults to none.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Width and inset: xs 240 with 10px padding and small type · sm 240 with 14px padding · md 280 with 14px padding · lg 320 with 20px padding. Max 100% of the container.' },
@@ -49,6 +49,8 @@ export default defineSpec({
     { slot: 'root', when: { size: 'xs' }, expect: { width: 'size-popover-sm', padX: 10, text: 'small' } },
     { slot: 'root', when: { size: 'sm' }, expect: { width: 'size-popover-sm' } },
     { slot: 'root', when: { variant: 'soft', tone: 'info' }, expect: { bg: 'info-wash' } },
+    { slot: 'root', when: { variant: 'subtle' }, expect: { bg: 'surface-muted', edge: 'border' }, note: 'Subtle is the soft panel with a 1px inside edge in the tone; the arrow has no rim and follows the fill.' },
+    { slot: 'root', when: { variant: 'subtle', tone: 'danger' }, expect: { bg: 'danger-wash', edge: 'danger-edge' } },
     { slot: 'arrow', when: { variant: 'soft', tone: 'info' }, expect: { bg: 'info-wash' }, note: 'The arrow takes the panel background, so it follows the variant and the tone.' },
     { slot: 'root', when: { variant: 'ghost' }, expect: { shadow: 'none' } },
     { slot: 'root', when: { radius: 'lg' }, expect: { radius: 'lg' } },
@@ -91,6 +93,7 @@ export default defineSpec({
     'Pick the size by content: xs (240, small type) for a short tip or list; sm (240) and md (280) for forms and fields; lg (320) for a larger tool such as a crop or colour picker.',
     'Name the panel with PopoverTitle; the description is optional secondary text.',
     'Use the default surface (solid, md radius, md shadow). The arrow takes the panel background, so soft and outline need no extra setup.',
+    'Use subtle instead of soft when the panel sits on a grey or tinted surface, or beside other soft panels, and needs a boundary.',
     'Content layout (grids, rows) belongs to the consumer. Tall content scrolls inside the panel and never runs past the viewport.',
   ],
 });

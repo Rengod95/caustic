@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority';
-import type { Radius2, Shadow2, Tone2, Variant } from '../../lib/common-props.ts';
+import type { Radius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import { subtleEdgeClass } from '../../lib/common-props.ts';
 
 /** @deprecated 1.0 values, removed in phase 5. Mapped at runtime to neutral: accent and agent (1.0 tones), default (the 1.0 MenuItem alias). */
 export type LegacyTone = 'accent' | 'agent';
@@ -52,7 +53,7 @@ const menuSurfaceCva = cva(
   {
     variants: {
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-      variant: { solid: raised, soft: '', outline: raised, ghost: raised },
+      variant: { solid: raised, subtle: '', soft: '', outline: raised, ghost: raised },
       radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
       shadow: { none: 'shadow-none', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
     },
@@ -66,6 +67,11 @@ const menuSurfaceCva = cva(
       { variant: 'soft', tone: 'warning', className: 'bg-warning-wash [--cs-focus-offset:var(--color-warning-wash)]' },
       { variant: 'soft', tone: 'danger', className: 'bg-danger-wash [--cs-focus-offset:var(--color-danger-wash)]' },
       { variant: 'soft', tone: 'info', className: 'bg-info-wash [--cs-focus-offset:var(--color-info-wash)]' },
+      { variant: 'subtle', tone: 'neutral', className: `bg-surface-muted [--cs-focus-offset:var(--color-surface-muted)] ${subtleEdgeClass.neutral}` },
+      { variant: 'subtle', tone: 'success', className: `bg-success-wash [--cs-focus-offset:var(--color-success-wash)] ${subtleEdgeClass.success}` },
+      { variant: 'subtle', tone: 'warning', className: `bg-warning-wash [--cs-focus-offset:var(--color-warning-wash)] ${subtleEdgeClass.warning}` },
+      { variant: 'subtle', tone: 'danger', className: `bg-danger-wash [--cs-focus-offset:var(--color-danger-wash)] ${subtleEdgeClass.danger}` },
+      { variant: 'subtle', tone: 'info', className: `bg-info-wash [--cs-focus-offset:var(--color-info-wash)] ${subtleEdgeClass.info}` },
       { variant: 'outline', tone: 'neutral', className: 'outline outline-1 -outline-offset-1 outline-border' },
       { variant: 'outline', tone: 'success', className: 'outline outline-1 -outline-offset-1 outline-success-edge' },
       { variant: 'outline', tone: 'warning', className: 'outline outline-1 -outline-offset-1 outline-warning-edge' },
@@ -82,7 +88,7 @@ const menuSurfaceCva = cva(
 
 export interface MenuSurfaceProps {
   tone?: Tone2 | LegacyTone;
-  variant?: Variant;
+  variant?: Variant2;
   radius?: Radius2 | LegacyRadius;
   shadow?: Shadow2 | LegacyShadow;
 }

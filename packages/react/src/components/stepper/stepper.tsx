@@ -29,8 +29,8 @@ export interface StepperStep {
   busy?: boolean;
 }
 
-/** solid / soft / ghost: the light of reached steps on the progress look. checklist: the agent plan card, a different look. */
-export type StepperVariant = 'solid' | 'soft' | 'ghost' | 'checklist';
+/** solid / subtle / soft / ghost: the light of reached steps on the progress look (subtle lights as soft does). checklist: the agent plan card, a different look. */
+export type StepperVariant = 'solid' | 'subtle' | 'soft' | 'ghost' | 'checklist';
 /** Checklist card corner by radius token. full is not offered: a pill is not a card corner. */
 export type StepperRadius = Exclude<Radius2, 'full'>;
 /** Height and type of the steps (xs, sm, md, lg). */
@@ -51,7 +51,7 @@ export interface StepperProps extends Omit<ComponentProps<'div'>, 'title' | 'chi
   steps: StepperStep[];
   /** Progress look only: row of centred steps or a column with the indicator at the start. Checklist is always a column. */
   orientation?: 'horizontal' | 'vertical';
-  /** solid / soft / ghost: the light of reached steps (soft by default). checklist: the agent plan card. */
+  /** solid / subtle / soft / ghost: the light of reached steps (soft by default). checklist: the agent plan card. */
   variant?: StepperVariant | StepperLegacyVariant;
   /** Colour family of the live light: the busy glint, the default particles and the lit grooves of variant solid. neutral is ink. */
   tone?: Tone2 | StepperLegacyTone;
@@ -88,7 +88,7 @@ const fallbackWord: Partial<Record<Internal, string>> = { done: 'completed', fai
 // 1.0 values map to the nearest 2.0 value. accent and agent are ink now: emphasis is ink, and the agent shows only in the beam,
 // so a checklist mark no longer moves for them (only while its step is busy). full was the 1.0 default corner, so it keeps the card corner.
 const toneOf: Record<Tone2 | StepperLegacyTone, Tone2> = { neutral: 'neutral', success: 'success', warning: 'warning', danger: 'danger', info: 'info', accent: 'neutral', agent: 'neutral' };
-const variantOf: Record<StepperVariant | StepperLegacyVariant, StepperVariant> = { solid: 'solid', soft: 'soft', ghost: 'ghost', checklist: 'checklist', outline: 'solid' };
+const variantOf: Record<StepperVariant | StepperLegacyVariant, StepperVariant> = { solid: 'solid', subtle: 'subtle', soft: 'soft', ghost: 'ghost', checklist: 'checklist', outline: 'solid' };
 const radiusOf: Record<StepperRadius | StepperLegacyRadius, StepperRadius> = { none: 'none', xs: 'xs', sm: 'sm', md: 'md', lg: 'lg', xl: 'xl', '2xs': 'xs', '2xl': 'md', '3xl': 'lg', '4xl': 'xl', full: 'md' };
 const shadowOf: Record<Shadow2 | StepperLegacyShadow, Shadow2> = { none: 'none', sm: 'sm', md: 'md', lg: 'lg', '1': 'sm', '2': 'md', '3': 'md', '4': 'lg', '5': 'lg' };
 

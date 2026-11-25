@@ -18,7 +18,7 @@ export default defineSpec({
   ],
   variants: {
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Status colour. On the surface: solid and ghost draw a 1px rim in the status edge colour (neutral draws none); outline draws the rim in every tone (neutral: border); soft fills with the status wash (neutral: surface-muted). On an item: the label and icon colour; danger = destructive item. The tone drops on a disabled item; a selected item keeps the fill-selected fill.' },
-    variant: { values: ['solid', 'soft', 'outline', 'ghost'], default: 'solid', description: 'Surface emphasis. solid (default) = raised fill with the shadow; soft = the tone wash; outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating surface is never see-through).' },
+    variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost'], default: 'solid', description: 'Surface emphasis. solid (default) = raised fill with the shadow; subtle = the soft wash with a 1px inside edge in the tone (neutral: border); soft = the tone wash; outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating surface is never see-through).' },
     radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'md', description: 'Corner radius of the surface. Default md (14). Items keep md.' },
     shadow: { values: ['none', 'sm', 'md', 'lg'], default: 'md', description: 'Elevation of the surface. Default md; none = flat. A ghost menu defaults to none.' },
   },
@@ -31,7 +31,7 @@ export default defineSpec({
   },
   props: {
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Status colour of the surface rim or wash, and of the item label and icon. danger = destructive item.' },
-    variant: { type: "'solid' | 'soft' | 'outline' | 'ghost'", default: 'solid', description: 'Surface emphasis.' },
+    variant: { type: "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'", default: 'solid', description: 'Surface emphasis. Subtle is the soft surface with a 1px edge in the tone.' },
     radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'md', description: 'Corner radius of the surface.' },
     shadow: { type: "'none' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Elevation of the surface. Default md; a ghost menu defaults to none.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'xs', description: 'The option row scale on every MenuItem (shared with Select and Combobox): xs 32 (default), sm 36, md 40, lg 44; padding 8 / 10 / 12 / 12, gap 8 / 8 / 10 / 10, body text.' },
@@ -53,6 +53,8 @@ export default defineSpec({
   styles: [
     { slot: 'root', expect: { bg: 'surface-raised', radius: 'md', padX: 4, padY: 4, gap: 4, shadow: 'md' } },
     { slot: 'root', when: { variant: 'soft', tone: 'neutral' }, expect: { bg: 'surface-muted' }, note: 'The soft surface takes the tone wash; the fixture passes tone to the Menu and to the first item.' },
+    { slot: 'root', when: { variant: 'subtle', tone: 'neutral' }, expect: { bg: 'surface-muted', edge: 'border' }, note: 'Subtle is the soft wash with a 1px inside edge in the tone; neutral edge = border.' },
+    { slot: 'root', when: { variant: 'subtle', tone: 'danger' }, expect: { bg: 'danger-wash', edge: 'danger-edge' } },
     { slot: 'root', when: { variant: 'soft', tone: 'info' }, expect: { bg: 'info-wash' } },
     { slot: 'root', when: { variant: 'ghost' }, expect: { shadow: 'none' }, note: 'Ghost has no elevation; the surface stays raised and opaque.' },
     { slot: 'root', when: { radius: 'xl' }, expect: { radius: 'xl' } },
@@ -124,6 +126,7 @@ export default defineSpec({
     'Mark the current value of a choice list with selected; the trailing check marks it. Use role menuitemradio for a set of choices that persists.',
     'Put a shortcut in end as a Kbd chord, and other meta text (a count, a size) as plain text in end. Keep labels to one line; long labels truncate.',
     'Use the default surface (solid, md radius, md shadow). Use outline or soft only to show a status for the whole list; use ghost only when the menu sits inside another floating surface.',
+    'Use subtle instead of soft when the menu sits on a grey or tinted surface, or beside other soft surfaces, and needs a boundary.',
     'Use size xs or sm for dense toolbars, md for the default, and lg for a roomier list.',
     'Use Popover for a panel of controls rather than a list of actions, and Dialog for a decision that blocks the page.',
     'Select, Combobox and DatePicker reuse this surface and item anatomy. Change the anatomy here only.',

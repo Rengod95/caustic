@@ -25,8 +25,8 @@ import { useListSelection, type ListSelection, type ListSelectionIndicator, type
 import { useRowActions, type ListRowAction, type ListRowActionsMode, type RowActions } from './use-row-actions.ts';
 
 type Surface = 'grouped' | 'opaque';
-/** The List surfaces: grouped (default, inset-grouped), opaque (the inspector collection), and the common soft, outline, ghost. */
-export type ListVariant = 'grouped' | 'opaque' | 'soft' | 'outline' | 'ghost';
+/** The List surfaces: grouped (default, inset-grouped), opaque (the inspector collection), and the common subtle, soft, outline, ghost. */
+export type ListVariant = 'grouped' | 'opaque' | 'subtle' | 'soft' | 'outline' | 'ghost';
 /** @deprecated 1.0 value, removed in phase 5 */
 export type LegacyListVariant = Extract<Variant, 'solid'>;
 /** @deprecated 1.0 value, removed in phase 5 */
@@ -97,7 +97,7 @@ export function ListGroupFooter({ className, ...props }: ComponentProps<'div'>) 
 interface ListBaseProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
   /** Row minimum height 40 · 48 · 52 · 64 (xs · sm · md · lg). A row may override it. Opaque: the row type and padding. */
   size?: Size;
-  /** grouped (default) = the inset-grouped surface; opaque = the inspector collection; soft, outline, ghost change the surface. */
+  /** grouped (default) = the inset-grouped surface; opaque = the inspector collection; subtle, soft, outline, ghost change the surface. */
   variant?: ListVariant | LegacyListVariant;
   /** Status colour of the surface edge or fill, the selection marks and the held grip. neutral (default) is ink. */
   tone?: Tone2 | LegacyTone;

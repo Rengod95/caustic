@@ -2,7 +2,7 @@
 import * as DM from '@radix-ui/react-dropdown-menu';
 import { createContext, useCallback, useContext, useId, useState, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Radius2, Shadow2, Tone2, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius2, Radius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { ToneScopeContext } from '../../lib/tone-scope.ts';
 import { useRovingItems } from '../../hooks/use-roving-items.ts';
@@ -35,8 +35,8 @@ export interface MenuItemProps extends Omit<ComponentProps<'button'>, 'onSelect'
 export interface MenuProps extends Omit<ComponentProps<'div'>, 'onSelect' | 'dir'> {
   /** Status colour: the rim (solid, outline, ghost) or the wash (soft). Default neutral. */
   tone?: Tone2 | LegacyTone;
-  /** Surface emphasis: solid (default), soft, outline or ghost. */
-  variant?: Variant;
+  /** Surface emphasis: solid (default), subtle, soft, outline or ghost. Subtle is the soft surface with a 1px edge in the tone. */
+  variant?: Variant2;
   /** Corner radius of the surface. Default md. */
   radius?: BlockRadius2 | LegacyRadius;
   /** Elevation of the surface. Default md; a ghost menu defaults to none. */

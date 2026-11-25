@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentProps, MouseEvent, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius2, Tone, Tone2, Variant } from '../../lib/common-props.ts';
+import type { Radius2, Tone, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { TONES_2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { scopedTone, useToneScope } from '../../lib/tone-scope.ts';
@@ -25,8 +25,8 @@ export interface IconButtonProps extends Omit<ComponentProps<'button'>, 'childre
   label: string;
   /** Status colour of the emphasis. */
   tone?: Tone2 | LegacyTone;
-  /** Emphasis: ghost (default, quiet), soft, outline or solid (neutral solid is the ink action). */
-  variant?: Variant;
+  /** Emphasis: ghost (default, quiet), subtle, soft, outline or solid (neutral solid is the ink action). */
+  variant?: Variant2;
   /** Corner radius; unset keeps the size radius (xs sm, the others md). full is the circle. */
   radius?: Radius2 | LegacyRadius;
   /** Hit target 24 · 28 · 32 · 40. */

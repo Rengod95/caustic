@@ -18,7 +18,7 @@ export default defineSpec({
   variants: {
     gap: { values: ['auto', 'none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'auto', description: 'Space between items (D8). auto keeps the gap of the size and orientation (vertical 4 / 6 / 8 / 10, horizontal 8 / 10 / 12 / 16); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.' },
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Colour of the checked circle. neutral (default) is ink; a status tone takes its solid fill (solid), wash and edge (soft), or edge and dot (outline). Set on the group; every item reads it.' },
-    variant: { values: ['solid', 'soft', 'outline', 'ghost'], default: 'solid', description: 'Emphasis of the checked circle: solid = ink (neutral) or the tone solid fill, with the dot in text-inverse or the tone on colour (default); soft = tone wash, tone edge, tone text dot; outline = surface fill, 1.5px tone solid edge, tone solid dot; ghost = the control edge stays, tone solid dot only.' },
+    variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost'], default: 'solid', description: 'Emphasis of the checked circle: solid = ink (neutral) or the tone solid fill, with the dot in text-inverse or the tone on colour (default); subtle = soft plus a 1px tone edge (neutral: border), tone text dot; soft = tone wash, tone edge, tone text dot; outline = surface fill, 1.5px tone solid edge, tone solid dot; ghost = the control edge stays, tone solid dot only.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
   states: {
@@ -29,7 +29,7 @@ export default defineSpec({
     gap: { type: "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'auto', description: 'Space between items: auto or a gap token.' },
     description: { type: 'ReactNode', description: 'RadioGroupItem: quiet second line under the label. The label then wraps over several lines with the circle aligned to the first line, and the chosen item adds weight to its name. Absent keeps the single-line label.' },
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Colour of the checked circle. neutral (default) is ink; a status tone takes its solid fill (solid), wash and edge (soft), or edge and dot (outline). Set on the group; every item reads it.' },
-    variant: { type: "'solid' | 'soft' | 'outline' | 'ghost'", default: 'solid', description: 'Emphasis of the checked circle: solid = ink (neutral) or the tone solid fill, with the dot in text-inverse or the tone on colour (default); soft = tone wash, tone edge, tone text dot; outline = surface fill, 1.5px tone solid edge, tone solid dot; ghost = the control edge stays, tone solid dot only.' },
+    variant: { type: "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'", default: 'solid', description: 'Emphasis of the checked circle: solid = ink (neutral) or the tone solid fill, with the dot in text-inverse or the tone on colour (default); subtle = soft plus a 1px tone edge (neutral: border), tone text dot; soft = tone wash, tone edge, tone text dot; outline = surface fill, 1.5px tone solid edge, tone solid dot; ghost = the control edge stays, tone solid dot only.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Steps the circle (14, 16, size-check 18, 20), the dot (6, 6, 8, 10; md is space-2 8, owner 2026-10-28), the label type (xs caption, sm and md body, lg body medium) and the gaps.' },
     value: { type: 'string', description: 'Controlled value.' },
     defaultValue: { type: 'string', description: 'Uncontrolled initial value.' },
@@ -45,6 +45,7 @@ export default defineSpec({
     { slot: 'indicator', when: { state: 'disabled' }, expect: { bg: 'text-disabled' }, note: 'The dot is currentColor, so the ink or tone drops out with the item.' },
     { slot: 'label', when: { state: 'disabled' }, expect: { fg: 'text-disabled' }, note: 'Disabled is a colour, not opacity: the label text takes text-disabled with the item.' },
     { slot: 'item', when: { variant: 'soft', tone: 'success', defaultValue: 'hug' }, expect: { bg: 'success-wash', edge: 'success-edge' }, note: 'defaultValue hug checks the first item, the one the rule reads.' },
+    { slot: 'item', when: { variant: 'subtle', defaultValue: 'hug' }, expect: { bg: 'surface-muted', edge: 'border' }, note: 'Neutral subtle takes the border edge; soft draws border-strong. Status tones match soft, which already draws the tone edge.' },
     { slot: 'indicator', when: { tone: 'danger' }, expect: { bg: 'danger-on' } },
     { slot: 'item', when: { size: 'lg' }, expect: { height: 20, width: 20 } },
     { slot: 'indicator', when: { size: 'lg' }, expect: { height: 10, width: 10 } },
@@ -64,6 +65,7 @@ export default defineSpec({
     'Use SegmentedControl instead when the options switch a view or mode rather than feed a form value.',
     'Use Checkbox when several options can be picked, and Switch for a single on or off setting.',
     'Keep the default solid variant and the neutral tone: the checked circle is ink. Use a status tone only when the choice carries that status.',
+    'Use variant subtle instead of soft on a grey or tinted surface, where the neutral checked circle should take the lighter border edge.',
     'Use ghost in a dense list where the dot alone is enough to show the choice.',
     'Give every group a visible label or an aria-label.',
   ],

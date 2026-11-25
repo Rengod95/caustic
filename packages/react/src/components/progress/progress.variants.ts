@@ -1,9 +1,10 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { subtleEdgeClass } from '../../lib/common-props.ts';
 
 // Progress on foundation 2.0 (FOUNDATION 색·깊이, D8). layout is the inner shape: bar (horizontal track) or ring (the former
 // Spinner). tone is the status colour of the fill; neutral is the ink (surface-inverse), so ordinary progress is ink and
 // only finished, at-risk and failed work takes a status colour. variant is the track: solid = fill-pressed with a 1px
-// border-subtle edge on a bar (shadow-edge, the resting depth cue); soft = the tone wash (surface-muted for neutral);
+// border-subtle edge on a bar (shadow-edge, the resting depth cue); subtle = the soft track plus a 1px inside edge in the tone (border for neutral); soft = the tone wash (surface-muted for neutral);
 // outline = the tone edge on a bar, or the tone edge as the ring track, no fill; ghost = no track. The fill keeps the
 // tone's solid. No radius or shadow axis: D8 gives those only to cards, chips, buttons and floating panels. A bar is
 // radius sm and a ring is full. Ring sizes step the ring and its stroke (xs 12, sm 14, md 20, lg 28).
@@ -11,7 +12,7 @@ export const progressVariants = cva('relative overflow-hidden', {
   variants: {
     layout: { bar: 'block w-full rounded-sm', ring: 'inline-block shrink-0 rounded-full' },
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-    variant: { solid: '', soft: '', outline: '', ghost: '' },
+    variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
     size: { xs: '', sm: '', md: '', lg: '' },
   },
   compoundVariants: [
@@ -30,6 +31,11 @@ export const progressVariants = cva('relative overflow-hidden', {
     { layout: 'bar', variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
     { layout: 'bar', variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
     { layout: 'bar', variant: 'soft', tone: 'info', className: 'bg-info-wash' },
+    { layout: 'bar', variant: 'subtle', tone: 'neutral', className: `bg-surface-muted ${subtleEdgeClass.neutral}` },
+    { layout: 'bar', variant: 'subtle', tone: 'success', className: `bg-success-wash ${subtleEdgeClass.success}` },
+    { layout: 'bar', variant: 'subtle', tone: 'warning', className: `bg-warning-wash ${subtleEdgeClass.warning}` },
+    { layout: 'bar', variant: 'subtle', tone: 'danger', className: `bg-danger-wash ${subtleEdgeClass.danger}` },
+    { layout: 'bar', variant: 'subtle', tone: 'info', className: `bg-info-wash ${subtleEdgeClass.info}` },
     { layout: 'bar', variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
     { layout: 'bar', variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
     { layout: 'bar', variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
@@ -53,7 +59,7 @@ export const progressRingTrack = cva('absolute inset-0 rounded-[inherit] border-
   variants: {
     size: { xs: 'border-[1.5px]', sm: 'border-[1.5px]', md: 'border-2', lg: 'border-2' },
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-    variant: { solid: 'border-fill-pressed', soft: '', outline: '', ghost: 'border-transparent' },
+    variant: { solid: 'border-fill-pressed', subtle: '', soft: '', outline: '', ghost: 'border-transparent' },
   },
   compoundVariants: [
     { variant: 'soft', tone: 'neutral', className: 'border-surface-muted' },
@@ -61,6 +67,11 @@ export const progressRingTrack = cva('absolute inset-0 rounded-[inherit] border-
     { variant: 'soft', tone: 'warning', className: 'border-warning-wash' },
     { variant: 'soft', tone: 'danger', className: 'border-danger-wash' },
     { variant: 'soft', tone: 'info', className: 'border-info-wash' },
+    { variant: 'subtle', tone: 'neutral', className: `border-surface-muted ${subtleEdgeClass.neutral}` },
+    { variant: 'subtle', tone: 'success', className: `border-success-wash ${subtleEdgeClass.success}` },
+    { variant: 'subtle', tone: 'warning', className: `border-warning-wash ${subtleEdgeClass.warning}` },
+    { variant: 'subtle', tone: 'danger', className: `border-danger-wash ${subtleEdgeClass.danger}` },
+    { variant: 'subtle', tone: 'info', className: `border-info-wash ${subtleEdgeClass.info}` },
     { variant: 'outline', tone: 'neutral', className: 'border-border' },
     { variant: 'outline', tone: 'success', className: 'border-success-edge' },
     { variant: 'outline', tone: 'warning', className: 'border-warning-edge' },
