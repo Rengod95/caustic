@@ -32,20 +32,20 @@ export const sliderVariants = cva(
 export const sliderTrack = cva('relative grow', {
   variants: {
     variant: {
-      solid: 'h-4 overflow-hidden rounded-xs bg-neutral-track data-[disabled]:bg-disabled-fill',
-      soft: 'h-4 overflow-hidden rounded-xs data-[disabled]:bg-disabled-fill',
-      outline: 'h-4 overflow-hidden rounded-xs bg-transparent data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
+      solid: 'h-4 overflow-hidden rounded-xs bg-fill-pressed data-[disabled]:bg-surface-muted',
+      soft: 'h-4 overflow-hidden rounded-xs data-[disabled]:bg-surface-muted',
+      outline: 'h-4 overflow-hidden rounded-xs bg-transparent data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
       ghost: 'h-4 overflow-hidden rounded-xs bg-transparent',
-      gradient: 'h-12 rounded-sm bg-(image:--track) shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
+      gradient: 'h-12 rounded-sm bg-(image:--track) shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
       alpha: [
-        'h-12 rounded-sm shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
-        'bg-[image:var(--track),conic-gradient(var(--cs-color-canvas-checker-b)_25%,var(--cs-color-canvas-checker-a)_0_50%,var(--cs-color-canvas-checker-b)_0_75%,var(--cs-color-canvas-checker-a)_0)]',
+        'h-12 rounded-sm shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+        'bg-[image:var(--track),conic-gradient(var(--cs-color-surface-muted)_25%,var(--cs-color-surface)_0_50%,var(--cs-color-surface-muted)_0_75%,var(--cs-color-surface)_0)]',
         'bg-size-[100%_100%,calc(var(--spacing) * 8)_calc(var(--spacing) * 8)]',
       ],
       ruler: [
         'h-slider-ruler-h rounded-none bg-no-repeat',
         'bg-[repeating-linear-gradient(90deg,var(--cs-color-border-strong)_0_1px,transparent_1px_10%),repeating-linear-gradient(90deg,var(--cs-color-text-tertiary)_0_1px,transparent_1px_50%)]',
-        'data-[disabled]:bg-[repeating-linear-gradient(90deg,var(--cs-color-disabled-border)_0_1px,transparent_1px_10%),repeating-linear-gradient(90deg,var(--cs-color-disabled-text)_0_1px,transparent_1px_50%)]',
+        'data-[disabled]:bg-[repeating-linear-gradient(90deg,var(--cs-color-border-subtle)_0_1px,transparent_1px_10%),repeating-linear-gradient(90deg,var(--cs-color-text-disabled)_0_1px,transparent_1px_50%)]',
         'bg-position-[0_60%,0_100%] bg-size-[100%_30%,calc(100%_+_1px)_55%]',
       ],
       dots: '',
@@ -65,41 +65,41 @@ export const sliderTrack = cva('relative grow', {
     { variant: ['solid', 'soft', 'outline', 'ghost'], size: 'xs', className: 'h-2' },
     // lg: a 6px bar so the 26px control does not look empty around a 4px line (owner 2026-10-28, B).
     { variant: ['solid', 'soft', 'outline', 'ghost'], size: 'lg', className: 'h-6' },
-    { variant: 'soft', tone: 'neutral', className: 'bg-neutral-soft' },
-    { variant: 'soft', tone: 'accent', className: 'bg-accent-soft' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-soft' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-soft' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-soft' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-soft' },
-    { variant: 'soft', tone: 'agent', className: 'bg-agent-soft' },
-    { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]' },
-    { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-    { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-    { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-    { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
+    { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted' },
+    { variant: 'soft', tone: 'accent', className: 'bg-surface-muted' },
+    { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
+    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
+    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
+    { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
+    { variant: 'soft', tone: 'agent', className: 'bg-surface-muted' },
+    { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+    { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+    { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+    { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+    { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
   ],
   defaultVariants: { variant: 'solid', tone: 'accent', size: 'md', radius: 'xs', shadow: 'none' },
 });
 
 /** The amount from the start to the thumb (solid, soft, outline, ghost): the tone solid; disabled.text when disabled. */
-export const sliderRange = cva('absolute inset-y-0 data-[disabled]:bg-disabled-text', {
+export const sliderRange = cva('absolute inset-y-0 data-[disabled]:bg-text-disabled', {
   variants: {
     tone: {
-      neutral: 'bg-neutral-solid', accent: 'bg-accent-solid', success: 'bg-success-solid', warning: 'bg-warning-solid',
-      danger: 'bg-danger-solid', info: 'bg-info-solid', agent: 'bg-agent-solid',
+      neutral: 'bg-text-secondary', accent: 'bg-surface-inverse', success: 'bg-success-solid', warning: 'bg-warning-solid',
+      danger: 'bg-danger-solid', info: 'bg-info-solid', agent: 'bg-surface-inverse',
     },
   },
   defaultVariants: { tone: 'accent' },
 });
 
 /** Ruler only: the 12px dot above the line thumb, in the tone solid with the thumb shadow, no ring (owner 2026-10-27). */
-export const sliderKnob = cva('absolute -top-5 left-1/2 size-12 -translate-x-1/2 rounded-full shadow-thumb group-data-[disabled]:bg-disabled-text', {
+export const sliderKnob = cva('absolute -top-5 left-1/2 size-12 -translate-x-1/2 rounded-full shadow-thumb group-data-[disabled]:bg-text-disabled', {
   variants: {
     tone: {
-      neutral: 'bg-neutral-solid', accent: 'bg-accent-solid', success: 'bg-success-solid', warning: 'bg-warning-solid',
-      danger: 'bg-danger-solid', info: 'bg-info-solid', agent: 'bg-agent-solid',
+      neutral: 'bg-text-secondary', accent: 'bg-surface-inverse', success: 'bg-success-solid', warning: 'bg-warning-solid',
+      danger: 'bg-danger-solid', info: 'bg-info-solid', agent: 'bg-surface-inverse',
     },
   },
   defaultVariants: { tone: 'accent' },
@@ -115,9 +115,9 @@ export const sliderThumb = cva(
     variants: {
       variant: {
         solid: '', soft: '', outline: '', ghost: '',
-        gradient: 'size-20 bg-(color:--swatch) shadow-thumb-swatch focus-visible:shadow-focus data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border),var(--cs-elevation-thumb-sm)]',
-        alpha: 'size-20 bg-(color:--swatch) shadow-thumb-swatch focus-visible:shadow-focus data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border),var(--cs-elevation-thumb-sm)]',
-        ruler: 'h-slider-ruler-h w-2 rounded-xs shadow-none hover:scale-100 group-active:scale-100 data-[disabled]:bg-disabled-text',
+        gradient: 'size-20 bg-(color:--swatch) shadow-thumb-swatch focus-visible:shadow-focus data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--cs-elevation-thumb-sm)]',
+        alpha: 'size-20 bg-(color:--swatch) shadow-thumb-swatch focus-visible:shadow-focus data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--cs-elevation-thumb-sm)]',
+        ruler: 'h-slider-ruler-h w-2 rounded-xs shadow-none hover:scale-100 group-active:scale-100 data-[disabled]:bg-text-disabled',
         dots: '',
         bars: '',
       },
@@ -127,13 +127,13 @@ export const sliderThumb = cva(
     compoundVariants: [
       { variant: ['gradient', 'alpha'], size: ['xs', 'sm', 'md', 'lg'], className: 'size-20' },
       { variant: 'ruler', size: ['xs', 'sm', 'md', 'lg'], className: 'h-slider-ruler-h w-2' },
-      { variant: 'ruler', tone: 'neutral', className: 'bg-neutral-solid' },
-      { variant: 'ruler', tone: 'accent', className: 'bg-accent-solid' },
+      { variant: 'ruler', tone: 'neutral', className: 'bg-text-secondary' },
+      { variant: 'ruler', tone: 'accent', className: 'bg-surface-inverse' },
       { variant: 'ruler', tone: 'success', className: 'bg-success-solid' },
       { variant: 'ruler', tone: 'warning', className: 'bg-warning-solid' },
       { variant: 'ruler', tone: 'danger', className: 'bg-danger-solid' },
       { variant: 'ruler', tone: 'info', className: 'bg-info-solid' },
-      { variant: 'ruler', tone: 'agent', className: 'bg-agent-solid' },
+      { variant: 'ruler', tone: 'agent', className: 'bg-surface-inverse' },
     ],
     defaultVariants: { variant: 'solid', tone: 'accent', size: 'md' },
   },
@@ -163,10 +163,10 @@ export const sliderFieldVariants = cva('w-slider-field-w shrink-0');
 export const sliderToneVars = cva('', {
   variants: {
     tone: {
-      neutral: '[--tone-solid:var(--cs-color-neutral-solid)]', accent: '[--tone-solid:var(--cs-color-accent-solid)]',
+      neutral: '[--tone-solid:var(--cs-color-text-secondary)]', accent: '[--tone-solid:var(--cs-color-surface-inverse)]',
       success: '[--tone-solid:var(--cs-color-success-solid)]', warning: '[--tone-solid:var(--cs-color-warning-solid)]',
       danger: '[--tone-solid:var(--cs-color-danger-solid)]', info: '[--tone-solid:var(--cs-color-info-solid)]',
-      agent: '[--tone-solid:var(--cs-color-agent-solid)]',
+      agent: '[--tone-solid:var(--cs-color-surface-inverse)]',
     },
   },
   defaultVariants: { tone: 'accent' },
@@ -177,7 +177,7 @@ export const sliderLevelsVariants = cva('grid min-w-0 flex-1 gap-8');
 
 /** Levels header: label (tertiary) left, the current level name (primary, semibold) right. */
 export const sliderHeaderLabelVariants = cva('text-small font-normal text-text-tertiary');
-export const sliderValueVariants = cva('ml-auto text-small font-semibold text-text-primary');
+export const sliderValueVariants = cva('ml-auto text-small font-semibold text-text');
 
 /** Levels strip: the interactive area (role slider), as high as the continuous root at each size. */
 export const sliderControlVariants = cva(
@@ -194,9 +194,9 @@ export const sliderLevelsRange = cva('left-0 w-(--fill) transition-[width] durat
 /** One level mark: 8px hollow dot; filled in the tone up to the current level; the current level is a 16px white thumb
  *  with a 2px tone ring and the small thumb shadow, so it closes the fill (owner 2026-10-28, A). */
 export const sliderMarkVariants = cva([
-  'size-8 rounded-full bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-control)] transition-[width,height,background-color,box-shadow] duration-swift ease-standard',
-  'data-[state=on]:bg-(--tone-solid) data-[state=on]:shadow-none group-aria-disabled:data-[state=on]:bg-disabled-text data-[state=current]:size-16 data-[state=current]:bg-control-thumb',
-  'data-[state=current]:shadow-[0_0_0_2px_var(--tone-solid),var(--cs-elevation-thumb-sm)] group-aria-disabled:data-[state=current]:shadow-[0_0_0_2px_var(--cs-color-disabled-text),var(--cs-elevation-thumb-sm)]',
+  'size-8 rounded-full bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] transition-[width,height,background-color,box-shadow] duration-swift ease-standard',
+  'data-[state=on]:bg-(--tone-solid) data-[state=on]:shadow-none group-aria-disabled:data-[state=on]:bg-text-disabled data-[state=current]:size-16 data-[state=current]:bg-control-thumb',
+  'data-[state=current]:shadow-[0_0_0_2px_var(--tone-solid),var(--cs-elevation-thumb-sm)] group-aria-disabled:data-[state=current]:shadow-[0_0_0_2px_var(--cs-color-text-disabled),var(--cs-elevation-thumb-sm)]',
 ]);
 
 /** Levels end captions. */
@@ -208,9 +208,9 @@ export const sliderDotsVariants = cva('flex items-center gap-10');
 /** One dot (radio): neutral.track at rest, the current dot in the tone and scaled 1.25; hit area extended past it. */
 export const sliderStepVariants = cva(
   [
-    'relative rounded-full bg-neutral-track outline-none transition-control before:absolute before:-inset-7',
+    'relative rounded-full bg-fill-pressed outline-none transition-control before:absolute before:-inset-7',
     'focus-visible:shadow-focus data-[state=checked]:scale-125 data-[state=checked]:bg-(--tone-solid)',
-    'disabled:cursor-not-allowed disabled:bg-disabled-fill disabled:data-[state=checked]:bg-disabled-text',
+    'disabled:cursor-not-allowed disabled:bg-surface-muted disabled:data-[state=checked]:bg-text-disabled',
   ],
   {
     variants: { size: { xs: 'size-6', sm: 'size-8', md: 'size-10', lg: 'size-12' } },
@@ -222,7 +222,7 @@ export const sliderStepVariants = cva(
 export const sliderBarsVariants = cva(
   [
     'group inline-flex h-control-inline items-center gap-6 rounded-sm px-8 text-small font-medium text-text-secondary outline-none',
-    'transition-control hover:bg-neutral-hover hover:text-text-primary focus-visible:shadow-focus disabled:text-disabled-text',
+    'transition-control hover:bg-fill-hover hover:text-text focus-visible:shadow-focus disabled:text-text-disabled',
   ],
   {
     variants: {
@@ -239,7 +239,7 @@ export const sliderBarsVariants = cva(
 /** Bars glyph: three ascending bars (5, 8, 12px), lit in the tone up to the level. */
 export const sliderGlyphVariants = cva('inline-flex h-12 items-end gap-2');
 export const sliderBarVariants = cva(
-  'block w-3 rounded-xs bg-neutral-track transition-control data-[state=on]:bg-(--tone-solid) group-disabled:bg-disabled-fill group-disabled:data-[state=on]:bg-disabled-text',
+  'block w-3 rounded-xs bg-fill-pressed transition-control data-[state=on]:bg-(--tone-solid) group-disabled:bg-surface-muted group-disabled:data-[state=on]:bg-text-disabled',
   {
     variants: { level: { 0: 'h-5', 1: 'h-8', 2: 'h-12' } },
     defaultVariants: { level: 0 },
@@ -247,9 +247,9 @@ export const sliderBarVariants = cva(
 );
 
 /** Bars only: the level name in text.primary, so the lit glyph and the word read as one value (owner 2026-10-28, C). */
-export const sliderTextVariants = cva('text-text-primary group-disabled:text-disabled-text');
+export const sliderTextVariants = cva('text-text group-disabled:text-text-disabled');
 
 /** Bars only: the trailing chevron stays quiet (text.tertiary). */
-export const sliderChevronVariants = cva('size-icon-sm text-text-tertiary group-disabled:text-disabled-text');
+export const sliderChevronVariants = cva('size-icon-sm text-text-tertiary group-disabled:text-text-disabled');
 
 export type SliderVariantProps = VariantProps<typeof sliderVariants>;

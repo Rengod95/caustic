@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority';
 
 /** The tree: a grid with a 3px row gap (owner 2026-10-27: 1px was too tight; filled rows now read apart). Relative, because
  *  the drag ghost is positioned inside it. */
-export const layerTreeVariants = cva('relative grid gap-4 font-ui text-body text-text-primary');
+export const layerTreeVariants = cva('relative grid gap-4 font-ui text-body text-text');
 
 /** Common shadow (lib/common-props) of the tree; unset keeps it flat (the tree sits on the panel). */
 export const layerTreeFrameVariants = cva('', {
@@ -34,9 +34,9 @@ export const layerTreeRowRadiusVariants = cva('', {
 export const layerTreeRowVariants = cva(
   [
     'group relative flex cursor-default select-none items-center gap-6 rounded-sm px-6 text-text-secondary outline-none',
-    'transition-control hover:bg-neutral-hover focus-visible:shadow-focus',
-    'data-[component]:text-category-component',
-    'data-[selected]:bg-neutral-pressed data-[selected]:hover:bg-neutral-selected data-[selected]:data-[primary]:text-text-primary data-[selected]:data-[secondary]:text-text-secondary',
+    'transition-control hover:bg-fill-hover focus-visible:shadow-focus',
+    'data-[component]:text-info-text',
+    'data-[selected]:bg-fill-pressed data-[selected]:hover:bg-fill-selected data-[selected]:data-[primary]:text-text data-[selected]:data-[secondary]:text-text-secondary',
   ],
   {
     variants: {
@@ -53,44 +53,44 @@ export const layerTreeRowVariants = cva(
     },
     compoundVariants: [
       // solid × tone
-      { variant: 'solid', tone: 'neutral', className: 'data-[drop=inside]:bg-neutral-solid data-[drop=inside]:text-neutral-on' },
-      { variant: 'solid', tone: 'accent', className: 'data-[drop=inside]:bg-accent-solid data-[drop=inside]:text-accent-on' },
+      { variant: 'solid', tone: 'neutral', className: 'data-[drop=inside]:bg-text-secondary data-[drop=inside]:text-text-inverse' },
+      { variant: 'solid', tone: 'accent', className: 'data-[drop=inside]:bg-surface-inverse data-[drop=inside]:text-text-inverse' },
       { variant: 'solid', tone: 'success', className: 'data-[drop=inside]:bg-success-solid data-[drop=inside]:text-success-on' },
       { variant: 'solid', tone: 'warning', className: 'data-[drop=inside]:bg-warning-solid data-[drop=inside]:text-warning-on' },
       { variant: 'solid', tone: 'danger', className: 'data-[drop=inside]:bg-danger-solid data-[drop=inside]:text-danger-on' },
       { variant: 'solid', tone: 'info', className: 'data-[drop=inside]:bg-info-solid data-[drop=inside]:text-info-on' },
-      { variant: 'solid', tone: 'agent', className: 'data-[drop=inside]:bg-agent-solid data-[drop=inside]:text-agent-on' },
+      { variant: 'solid', tone: 'agent', className: 'data-[drop=inside]:bg-surface-inverse data-[drop=inside]:text-text-inverse' },
       // soft × tone
-      { variant: 'soft', tone: 'neutral', className: 'data-[drop=inside]:bg-neutral-soft data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-neutral-border-strong' },
-      { variant: 'soft', tone: 'accent', className: 'data-[drop=inside]:bg-accent-soft data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-accent-border-strong' },
-      { variant: 'soft', tone: 'success', className: 'data-[drop=inside]:bg-success-soft data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-success-border-strong' },
-      { variant: 'soft', tone: 'warning', className: 'data-[drop=inside]:bg-warning-soft data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-warning-border-strong' },
-      { variant: 'soft', tone: 'danger', className: 'data-[drop=inside]:bg-danger-soft data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-danger-border-strong' },
-      { variant: 'soft', tone: 'info', className: 'data-[drop=inside]:bg-info-soft data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-info-border-strong' },
-      { variant: 'soft', tone: 'agent', className: 'data-[drop=inside]:bg-agent-soft data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-agent-border-strong' },
+      { variant: 'soft', tone: 'neutral', className: 'data-[drop=inside]:bg-surface-muted data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-border-strong' },
+      { variant: 'soft', tone: 'accent', className: 'data-[drop=inside]:bg-surface-muted data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-border-strong' },
+      { variant: 'soft', tone: 'success', className: 'data-[drop=inside]:bg-success-wash data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-success-edge' },
+      { variant: 'soft', tone: 'warning', className: 'data-[drop=inside]:bg-warning-wash data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-warning-edge' },
+      { variant: 'soft', tone: 'danger', className: 'data-[drop=inside]:bg-danger-wash data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-danger-edge' },
+      { variant: 'soft', tone: 'info', className: 'data-[drop=inside]:bg-info-wash data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-info-edge' },
+      { variant: 'soft', tone: 'agent', className: 'data-[drop=inside]:bg-surface-muted data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-border-strong' },
       // outline × tone
-      { variant: 'outline', tone: 'neutral', className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-neutral-solid)]' },
-      { variant: 'outline', tone: 'accent', className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-accent-solid)]' },
+      { variant: 'outline', tone: 'neutral', className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-text-secondary)]' },
+      { variant: 'outline', tone: 'accent', className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-surface-inverse)]' },
       { variant: 'outline', tone: 'success', className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-success-solid)]' },
       { variant: 'outline', tone: 'warning', className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-warning-solid)]' },
       { variant: 'outline', tone: 'danger', className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-danger-solid)]' },
       { variant: 'outline', tone: 'info', className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-info-solid)]' },
-      { variant: 'outline', tone: 'agent', className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-agent-solid)]' },
+      { variant: 'outline', tone: 'agent', className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-surface-inverse)]' },
       // ghost × tone
-      { variant: 'ghost', tone: 'neutral', className: 'data-[drop=inside]:bg-neutral-tint' },
-      { variant: 'ghost', tone: 'accent', className: 'data-[drop=inside]:bg-accent-tint' },
-      { variant: 'ghost', tone: 'success', className: 'data-[drop=inside]:bg-success-tint' },
-      { variant: 'ghost', tone: 'warning', className: 'data-[drop=inside]:bg-warning-tint' },
-      { variant: 'ghost', tone: 'danger', className: 'data-[drop=inside]:bg-danger-tint' },
-      { variant: 'ghost', tone: 'info', className: 'data-[drop=inside]:bg-info-tint' },
-      { variant: 'ghost', tone: 'agent', className: 'data-[drop=inside]:bg-agent-tint' },
+      { variant: 'ghost', tone: 'neutral', className: 'data-[drop=inside]:bg-surface-muted' },
+      { variant: 'ghost', tone: 'accent', className: 'data-[drop=inside]:bg-surface-muted' },
+      { variant: 'ghost', tone: 'success', className: 'data-[drop=inside]:bg-success-wash' },
+      { variant: 'ghost', tone: 'warning', className: 'data-[drop=inside]:bg-warning-wash' },
+      { variant: 'ghost', tone: 'danger', className: 'data-[drop=inside]:bg-danger-wash' },
+      { variant: 'ghost', tone: 'info', className: 'data-[drop=inside]:bg-info-wash' },
+      { variant: 'ghost', tone: 'agent', className: 'data-[drop=inside]:bg-surface-muted' },
     ],
     defaultVariants: { tone: 'accent', variant: 'soft', size: 'md' },
   },
 );
 
 /** Chevron box: 12px; a leaf renders it empty so labels align. */
-export const layerTreeTwistyVariants = cva('ms-[calc(var(--depth)*var(--cs-size-tree-indent))] inline-flex size-icon-xs flex-none items-center justify-center text-neutral-graphic [&_svg]:size-full');
+export const layerTreeTwistyVariants = cva('ms-[calc(var(--depth)*var(--cs-size-tree-indent))] inline-flex size-icon-xs flex-none items-center justify-center text-text-tertiary [&_svg]:size-full');
 
 /** Branch chevron: one right-pointing glyph that turns 90 degrees when the branch opens (the same shape as the down chevron it replaces).
  *  A keyboard expand or collapse (instant) turns it at once. */
@@ -105,24 +105,24 @@ export const layerTreeChevronVariants = cva('size-full', {
 /** Kind glyph: 14px, tertiary; primary text on the primary row, the component hue, disabled colour when hidden. */
 export const layerTreeIconVariants = cva([
   'inline-flex size-icon-sm flex-none items-center justify-center text-text-tertiary [&_svg]:size-full',
-  'group-data-[component]:text-category-component group-data-[primary]:text-text-primary group-data-[hidden]:text-disabled-text',
+  'group-data-[component]:text-info-text group-data-[primary]:text-text group-data-[hidden]:text-text-disabled',
 ]);
 
-export const layerTreeLabelVariants = cva('min-w-0 flex-1 truncate group-data-[component]:text-category-component group-data-[hidden]:text-disabled-text');
+export const layerTreeLabelVariants = cva('min-w-0 flex-1 truncate group-data-[component]:text-info-text group-data-[hidden]:text-text-disabled');
 
 /** Type tag after the name: 18px, info tint. An extra 8px leading margin (14px from the name in all) keeps a long, truncated
  *  name from running into it. */
-export const layerTreeTagVariants = cva('ms-8 inline-flex h-control-compact-xs flex-none items-center rounded-xs bg-category-component-soft px-6 text-caption font-semibold text-category-component');
+export const layerTreeTagVariants = cva('ms-8 inline-flex h-control-compact-xs flex-none items-center rounded-xs bg-info-wash px-6 text-caption font-semibold text-info-text');
 
 /** Trailing cluster. Any svg a consumer puts here is 14px and tertiary (primary on the primary row, disabled colour on a hidden row). */
 export const layerTreeEndVariants = cva([
   'ms-auto flex flex-none items-center gap-4',
   '[&_svg]:size-icon-sm [&_svg]:flex-none [:where(&)_svg]:text-text-tertiary',
-  'group-data-[primary]:[&_svg]:text-text-primary group-data-[hidden]:[&_svg]:text-disabled-text',
+  'group-data-[primary]:[&_svg]:text-text group-data-[hidden]:[&_svg]:text-text-disabled',
 ]);
 
 /** Selection check on every selected row: 14px, primary text (disabled colour on a hidden row). Its svg follows the span colour, not the end cluster's tertiary. */
-export const layerTreeCheckVariants = cva('inline-flex size-icon-sm flex-none items-center justify-center animate-pop text-text-primary group-data-[hidden]:text-disabled-text [&_svg]:size-full [&_svg]:text-current');
+export const layerTreeCheckVariants = cva('inline-flex size-icon-sm flex-none items-center justify-center animate-pop text-text group-data-[hidden]:text-text-disabled [&_svg]:size-full [&_svg]:text-current');
 
 export const layerTreeCaptionVariants = cva('text-caption font-medium text-text-tertiary');
 
@@ -138,13 +138,13 @@ export const layerTreeToggleVariants = cva(
     'relative inline-flex size-icon-sm flex-none cursor-default items-center justify-center rounded-xs text-text-tertiary opacity-0 outline-none',
     'transition-control before:absolute before:-inset-5 [&_svg]:size-full',
     'group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 focus-visible:shadow-focus',
-    'group-data-[primary]:text-text-primary',
+    'group-data-[primary]:text-text',
   ],
   {
     variants: {
       kind: {
-        visibility: 'group-data-[hidden]:text-disabled-text group-data-[hidden]:opacity-100',
-        lock: 'group-data-[locked]:text-disabled-text group-data-[locked]:opacity-100',
+        visibility: 'group-data-[hidden]:text-text-disabled group-data-[hidden]:opacity-100',
+        lock: 'group-data-[locked]:text-text-disabled group-data-[locked]:opacity-100',
       },
     },
     defaultVariants: { kind: 'visibility' },
@@ -164,20 +164,20 @@ export const layerTreeDropVariants = cva(
     // The enter offsets reset to rest: they inherit from a popover's enter modifiers, and the fade is opacity only.
     'animate-enter [--cs-enter-x:0] [--cs-enter-y:0] [--cs-enter-scale:1] pointer-events-none absolute right-6 -top-[calc(var(--spacing) * 2.5)] h-2 rounded-xs',
     'left-[calc(var(--spacing) * 6+var(--depth)*var(--cs-size-tree-indent))]',
-    'before:absolute before:-left-4 before:-top-3 before:size-8 before:rounded-full before:bg-surface-base before:content-[""]',
+    'before:absolute before:-left-4 before:-top-3 before:size-8 before:rounded-full before:bg-surface before:content-[""]',
     'data-[drop=after]:-bottom-[calc(var(--spacing) * 2.5)] data-[drop=after]:top-auto',
   ],
   {
     // The line and its ring dot take the tree tone's solid (accent by default).
     variants: {
       tone: {
-        neutral: 'bg-neutral-solid before:shadow-[inset_0_0_0_2px_var(--cs-color-neutral-solid)]',
-        accent: 'bg-accent-solid before:shadow-[inset_0_0_0_2px_var(--cs-color-accent-solid)]',
+        neutral: 'bg-text-secondary before:shadow-[inset_0_0_0_2px_var(--cs-color-text-secondary)]',
+        accent: 'bg-surface-inverse before:shadow-[inset_0_0_0_2px_var(--cs-color-surface-inverse)]',
         success: 'bg-success-solid before:shadow-[inset_0_0_0_2px_var(--cs-color-success-solid)]',
         warning: 'bg-warning-solid before:shadow-[inset_0_0_0_2px_var(--cs-color-warning-solid)]',
         danger: 'bg-danger-solid before:shadow-[inset_0_0_0_2px_var(--cs-color-danger-solid)]',
         info: 'bg-info-solid before:shadow-[inset_0_0_0_2px_var(--cs-color-info-solid)]',
-        agent: 'bg-agent-solid before:shadow-[inset_0_0_0_2px_var(--cs-color-agent-solid)]',
+        agent: 'bg-surface-inverse before:shadow-[inset_0_0_0_2px_var(--cs-color-surface-inverse)]',
       },
     },
     defaultVariants: { tone: 'accent' },
@@ -186,7 +186,7 @@ export const layerTreeDropVariants = cva(
 
 /** The dragged layer under the pointer: a thick glass chip, tilted, ignoring the pointer. */
 export const layerTreeGhostVariants = cva(
-  'glass glass-thick glass-shadow-4 pointer-events-none absolute left-(--ghost-x) top-(--ghost-y) z-10 flex items-center gap-6 rounded-sm px-10 text-text-primary',
+  'glass glass-thick glass-shadow-4 pointer-events-none absolute left-(--ghost-x) top-(--ghost-y) z-10 flex items-center gap-6 rounded-sm px-10 text-text',
   {
     variants: { size: { xs: 'h-control-sm text-caption', sm: 'h-26 text-small font-medium', md: 'h-control-md text-body', lg: 'h-control-lg text-body' } },
     defaultVariants: { size: 'md' },

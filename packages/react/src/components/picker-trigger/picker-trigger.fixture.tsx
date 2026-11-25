@@ -10,7 +10,7 @@ export default defineFixture({
         <>
           Oct 8 – Oct 14, 2026
           {/* Probe node: lets the rest case measure the placeholder slot color next to a value. */}
-          <span data-slot="picker-trigger-placeholder" hidden className="text-text-placeholder">Choose a theme</span>
+          <span data-slot="picker-trigger-placeholder" hidden className="text-text-tertiary">Choose a theme</span>
         </>
       )}
     </PickerTrigger>

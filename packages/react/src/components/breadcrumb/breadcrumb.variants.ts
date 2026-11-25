@@ -22,7 +22,7 @@ const corner = {
 // The ancestor just before the current page takes text.secondary (owner 2026-10-27, A): the likeliest step back stands out
 // from the tertiary trail. Hover still lifts every item to primary.
 export const breadcrumbItem = cva(
-  'inline-flex items-center gap-6 rounded-sm text-text-tertiary no-underline outline-none transition-control group-data-[parent=true]/crumb:not-hover:text-text-secondary hover:bg-neutral-hover hover:text-text-primary focus-visible:shadow-focus',
+  'inline-flex items-center gap-6 rounded-sm text-text-tertiary no-underline outline-none transition-control group-data-[parent=true]/crumb:not-hover:text-text-secondary hover:bg-fill-hover hover:text-text focus-visible:shadow-focus',
   { variants: { size: pad, radius: corner }, defaultVariants: { size: 'md', radius: 'sm' } },
 );
 
@@ -31,14 +31,14 @@ export const breadcrumbIcon = cva('inline-flex size-icon-sm flex-none items-cent
 export const breadcrumbSeparator = cva('inline-flex size-icon-sm flex-none items-center justify-center [&_svg]:size-full', {
   variants: {
     tone: {
-      neutral: 'text-neutral-graphic', accent: 'text-accent-graphic', success: 'text-success-graphic', warning: 'text-warning-graphic',
-      danger: 'text-danger-graphic', info: 'text-info-graphic', agent: 'text-agent-graphic',
+      neutral: 'text-text-tertiary', accent: 'text-text', success: 'text-success', warning: 'text-warning',
+      danger: 'text-danger', info: 'text-info', agent: 'text-text-tertiary',
     },
   },
   defaultVariants: { tone: 'neutral' },
 });
 
-export const breadcrumbCurrent = cva('rounded-sm font-medium text-text-primary', {
+export const breadcrumbCurrent = cva('rounded-sm font-medium text-text', {
   variants: {
     variant: { solid: '', soft: '', outline: '', ghost: '' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
@@ -50,33 +50,33 @@ export const breadcrumbCurrent = cva('rounded-sm font-medium text-text-primary',
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
   compoundVariants: [
-    { variant: 'solid', tone: 'neutral', className: 'bg-ink-solid text-ink-on' },
-    { variant: 'solid', tone: 'accent', className: 'bg-accent-solid text-accent-on' },
+    { variant: 'solid', tone: 'neutral', className: 'bg-surface-inverse text-text-inverse' },
+    { variant: 'solid', tone: 'accent', className: 'bg-surface-inverse text-text-inverse' },
     { variant: 'solid', tone: 'success', className: 'bg-success-solid text-success-on' },
     { variant: 'solid', tone: 'warning', className: 'bg-warning-solid text-warning-on' },
     { variant: 'solid', tone: 'danger', className: 'bg-danger-solid text-danger-on' },
     { variant: 'solid', tone: 'info', className: 'bg-info-solid text-info-on' },
-    { variant: 'solid', tone: 'agent', className: 'bg-agent-solid text-agent-on' },
-    { variant: 'soft', tone: 'neutral', className: 'bg-neutral-soft text-text-primary' },
-    { variant: 'soft', tone: 'accent', className: 'bg-accent-soft text-accent-text' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-soft text-success-text' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-soft text-warning-text' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-soft text-danger-text' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-soft text-info-text' },
-    { variant: 'soft', tone: 'agent', className: 'bg-agent-soft text-agent-text' },
-    { variant: 'outline', tone: 'neutral', className: 'bg-transparent text-text-primary shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]' },
-    { variant: 'outline', tone: 'accent', className: 'bg-transparent text-accent-text shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-    { variant: 'outline', tone: 'success', className: 'bg-transparent text-success-text shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { variant: 'outline', tone: 'warning', className: 'bg-transparent text-warning-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-    { variant: 'outline', tone: 'danger', className: 'bg-transparent text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { variant: 'outline', tone: 'info', className: 'bg-transparent text-info-text shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-    { variant: 'outline', tone: 'agent', className: 'bg-transparent text-agent-text shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
-    { variant: 'ghost', tone: 'accent', className: 'bg-transparent text-accent-text shadow-none' },
+    { variant: 'solid', tone: 'agent', className: 'bg-surface-inverse text-text-inverse' },
+    { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted text-text' },
+    { variant: 'soft', tone: 'accent', className: 'bg-surface-muted text-text' },
+    { variant: 'soft', tone: 'success', className: 'bg-success-wash text-success-text' },
+    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash text-warning-text' },
+    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash text-danger-text' },
+    { variant: 'soft', tone: 'info', className: 'bg-info-wash text-info-text' },
+    { variant: 'soft', tone: 'agent', className: 'bg-surface-muted text-text-secondary' },
+    { variant: 'outline', tone: 'neutral', className: 'bg-transparent text-text shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'outline', tone: 'accent', className: 'bg-transparent text-text shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'outline', tone: 'success', className: 'bg-transparent text-success-text shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+    { variant: 'outline', tone: 'warning', className: 'bg-transparent text-warning-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+    { variant: 'outline', tone: 'danger', className: 'bg-transparent text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+    { variant: 'outline', tone: 'info', className: 'bg-transparent text-info-text shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+    { variant: 'outline', tone: 'agent', className: 'bg-transparent text-text-secondary shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'ghost', tone: 'accent', className: 'bg-transparent text-text shadow-none' },
     { variant: 'ghost', tone: 'success', className: 'bg-transparent text-success-text shadow-none' },
     { variant: 'ghost', tone: 'warning', className: 'bg-transparent text-warning-text shadow-none' },
     { variant: 'ghost', tone: 'danger', className: 'bg-transparent text-danger-text shadow-none' },
     { variant: 'ghost', tone: 'info', className: 'bg-transparent text-info-text shadow-none' },
-    { variant: 'ghost', tone: 'agent', className: 'bg-transparent text-agent-text shadow-none' },
+    { variant: 'ghost', tone: 'agent', className: 'bg-transparent text-text-secondary shadow-none' },
   ],
   defaultVariants: { variant: 'ghost', tone: 'neutral', size: 'md', radius: 'sm', shadow: 'none' },
 });

@@ -17,32 +17,32 @@ export const propertyStackVariants = cva('', {
   },
   compoundVariants: [
     { variant: 'solid', tone: 'neutral', className: 'bg-surface-raised' },
-    { variant: 'solid', tone: 'accent', className: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-    { variant: 'solid', tone: 'success', className: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { variant: 'solid', tone: 'warning', className: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-    { variant: 'solid', tone: 'danger', className: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { variant: 'solid', tone: 'info', className: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-    { variant: 'solid', tone: 'agent', className: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
-    { variant: 'soft', tone: 'neutral', className: 'bg-neutral-soft' },
-    { variant: 'soft', tone: 'accent', className: 'bg-accent-soft' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-soft' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-soft' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-soft' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-soft' },
-    { variant: 'soft', tone: 'agent', className: 'bg-agent-soft' },
-    { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]' },
-    { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-    { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-    { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-    { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
-    { variant: 'ghost', tone: 'accent', className: '[&_[data-slot=property-stack-title]]:text-accent-text' },
+    { variant: 'solid', tone: 'accent', className: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'solid', tone: 'success', className: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+    { variant: 'solid', tone: 'warning', className: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+    { variant: 'solid', tone: 'danger', className: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+    { variant: 'solid', tone: 'info', className: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+    { variant: 'solid', tone: 'agent', className: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted' },
+    { variant: 'soft', tone: 'accent', className: 'bg-surface-muted' },
+    { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
+    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
+    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
+    { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
+    { variant: 'soft', tone: 'agent', className: 'bg-surface-muted' },
+    { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+    { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+    { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+    { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+    { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'ghost', tone: 'accent', className: '[&_[data-slot=property-stack-title]]:text-text' },
     { variant: 'ghost', tone: 'success', className: '[&_[data-slot=property-stack-title]]:text-success-text' },
     { variant: 'ghost', tone: 'warning', className: '[&_[data-slot=property-stack-title]]:text-warning-text' },
     { variant: 'ghost', tone: 'danger', className: '[&_[data-slot=property-stack-title]]:text-danger-text' },
     { variant: 'ghost', tone: 'info', className: '[&_[data-slot=property-stack-title]]:text-info-text' },
-    { variant: 'ghost', tone: 'agent', className: '[&_[data-slot=property-stack-title]]:text-agent-text' },
+    { variant: 'ghost', tone: 'agent', className: '[&_[data-slot=property-stack-title]]:text-text-secondary' },
   ],
   defaultVariants: { tone: 'neutral', variant: 'ghost', radius: 'none', shadow: 'none', size: 'md' },
 });
@@ -85,7 +85,7 @@ export const propertyStackTitleVariants = cva('text-caption font-medium uppercas
 /** The item being edited (aria-current): the selected inversion (ink fill, paper text; the utility re-points the text
  *  tokens so the name, meta and actions invert with it), and the icon tile drops its track fill so it does not sit as a
  *  pale square on the ink. Owner 2026-10-27: the preview filled the row in the text colour; the text must invert. */
-export const propertyStackRowSelectedVariants = cva('selected hover:bg-selection-fill-hover [&_[data-slot=stack-row-icon]]:bg-transparent');
+export const propertyStackRowSelectedVariants = cva('selected hover:bg-surface-inverse [&_[data-slot=stack-row-icon]]:bg-transparent');
 
 /** A row added after the first render rises once (enter); the rows present at mount stay still. A removed row plays its exit and
  *  takes no pointer while it leaves (leaving). */

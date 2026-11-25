@@ -84,7 +84,7 @@ export function knownColors(): Set<string> {
 const isColorName = (n: string, known: Set<string>) => n === 'transparent' || known.has(n) || SLOT_RE.test(n) || NEUTRAL_RE.test(n) || RAMP_RE.test(n) || n in LEGACY;
 
 interface Ref { name: string; raw: string }
-/** Colour references in one utility: theme colour classes (bg-danger-soft) and token variables (var(--cs-color-x), (--cs-x)). */
+/** Colour references in one utility: theme colour classes (bg-danger-wash) and token variables (var(--cs-color-x), (--cs-x)). */
 export function colorRefs(util: string, known: Set<string>): Ref[] {
   const out: Ref[] = [];
   for (const m of util.matchAll(/--(?:cs-color-|cs-|color-)([a-z0-9-]+)/g)) out.push({ name: m[1]!, raw: m[0] });
@@ -269,7 +269,7 @@ export function checkComponent(id: string, sources: Source[], cfg: ColorConfig, 
     // CL2 · disabled is colour, not opacity
     const op = o.util.match(/^opacity-(\d+)$/);
     if (op && Number(op[1]) < 100 && o.kinds.has('disabled'))
-      hit({ rule: 'CL2', where: o.where, actual: o.cls, message: 'Disabled state uses opacity; the tone only fades instead of dropping out.', fix: 'Use the disabled axis: bg-disabled-fill, text-disabled-text, border/shadow with --cs-disabled-border.' });
+      hit({ rule: 'CL2', where: o.where, actual: o.cls, message: 'Disabled state uses opacity; the tone only fades instead of dropping out.', fix: 'Use the disabled axis: bg-surface-muted, text-text-disabled, border/shadow with --cs-disabled-border.' });
     // CL4 · selection never borrows the focus ring
     if (o.kinds.has('selected') && !o.kinds.has('focus') && hasFocusToken(o.util))
       hit({ rule: 'CL4', where: o.where, actual: o.cls, message: 'Selected state is drawn with a focus token, so focus and selection look the same.', fix: 'Draw selection with --cs-selection-edge (border 7/8) plus a check mark; keep focus-ring for focus only.' });

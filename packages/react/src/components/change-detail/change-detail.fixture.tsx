@@ -3,7 +3,7 @@ import { ChangeDetail, ChangeDetailItem, type ChangeDetailItemProps, type Change
 
 const Changes = ({ kind, ...props }: Partial<ChangeDetailProps> & Pick<Partial<ChangeDetailItemProps>, 'kind'>) => (
   <ChangeDetail aria-label="Changes in this revision" {...props}>
-    <ChangeDetailItem kind={kind} path="Pro › fill" from="2B1D14" fromSwatch="#2b1d14" to="accent/solid" toSwatch="var(--cs-color-accent-solid)" />
+    <ChangeDetailItem kind={kind} path="Pro › fill" from="2B1D14" fromSwatch="#2b1d14" to="accent/solid" toSwatch="var(--cs-color-surface-inverse)" />
     <ChangeDetailItem path="Cards › radius" from="12" to="20" />
     <ChangeDetailItem kind="add" path="Pro › Badge" to="Popular" />
     <ChangeDetailItem kind="del" path="Team › Divider" from="Rectangle 14" />

@@ -29,7 +29,7 @@ export interface CanvasHintItemProps extends ComponentProps<'span'> {
 export function CanvasHintItem({ keys, children, className, ...props }: CanvasHintItemProps) {
   return (
     <span data-slot="canvas-hint-item" className={cn('inline-flex items-center gap-4', className)} {...props}>
-      <Kbd data-slot="canvas-hint-key" className="h-icon-md rounded-xs bg-control-raised text-caption font-medium shadow-[inset_0_0_0_1px_var(--cs-color-control-edge)]">{keys}</Kbd>
+      <Kbd data-slot="canvas-hint-key" className="h-icon-md rounded-xs bg-surface-raised text-caption font-medium shadow-[inset_0_0_0_1px_var(--cs-color-border)]">{keys}</Kbd>
       <span data-slot="canvas-hint-label">{children}</span>
     </span>
   );

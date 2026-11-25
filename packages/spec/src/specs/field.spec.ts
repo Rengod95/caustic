@@ -10,7 +10,7 @@ export default defineSpec({
   slots: [
     { name: 'root', el: 'div', description: 'Vertical stack, 6px gap. In group mode: role="group" with aria-labelledby the label.' },
     { name: 'label', el: 'label', parent: 'root', required: false, description: 'Points at the control (htmlFor). In group mode it is a span with an id and no htmlFor. Inline row, 4px gap, so marks sit beside the text.' },
-    { name: 'required-mark', el: 'span', parent: 'label', required: false, description: 'The * after the label; aria-hidden (aria-required is on the control).' },
+    { name: 'text-tertiary', el: 'span', parent: 'label', required: false, description: 'The * after the label; aria-hidden (aria-required is on the control).' },
     { name: 'optional-mark', el: 'span', parent: 'label', required: false, description: 'The optionalLabel text (“Optional”) after the label.' },
     { name: 'count', el: 'span', parent: 'root', required: false, description: 'Right side of the label row; tabular numbers.' },
     { name: 'hint', el: 'span', parent: 'root', required: false, description: 'Help text, referenced by aria-describedby. Inline row, 5px gap, with an optional leading icon.' },
@@ -57,7 +57,7 @@ export default defineSpec({
     { slot: 'label', when: { size: 'lg' }, expect: { text: 'body' } },
     { slot: 'root', expect: { gap: 6 } },
     { slot: 'label', expect: { fg: 'text.secondary', text: 'body', gap: 4 }, note: 'One step up from caption (12px) to body (13px, same 500 weight): owner 2026-10-27, “라벨 사이즈가 조금만 더 커도”.' },
-    { slot: 'required-mark', when: { required: true }, expect: { fg: 'text.tertiary', text: 'small', weight: 600 }, note: 'Neutral (required.mark = text.tertiary); danger is kept for real errors.' },
+    { slot: 'text-tertiary', when: { required: true }, expect: { fg: 'text.tertiary', text: 'small', weight: 600 }, note: 'Neutral (required.mark = text.tertiary); danger is kept for real errors.' },
     { slot: 'optional-mark', when: { optional: true }, expect: { fg: 'text.tertiary', text: 'caption' } },
     { slot: 'count', when: { count: '9 / 40' }, expect: { fg: 'text.tertiary', text: 'caption' } },
     { slot: 'count', when: { count: '41 / 40', overLimit: true }, expect: { fg: 'danger.text' } },

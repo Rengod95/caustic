@@ -21,9 +21,9 @@ export default defineFixture({
             {diff.map(([k, a, b]) => (
               <Fragment key={k}>
                 <span className="truncate text-text-secondary">{k}</span>
-                <del className="rounded-xs bg-diff-remove-bg px-4 text-diff-remove-text">{a}</del>
+                <del className="rounded-xs bg-danger-wash px-4 text-danger-text">{a}</del>
                 <span className="text-text-tertiary">→</span>
-                <ins className="rounded-xs bg-diff-add-bg px-4 text-diff-add-text no-underline">{b}</ins>
+                <ins className="rounded-xs bg-success-wash px-4 text-success-text no-underline">{b}</ins>
               </Fragment>
             ))}
           </div>

@@ -86,7 +86,7 @@ export function StackRow({
         {onMoveUp ? (
           <IconButton
             data-slot="stack-row-move-up" size="xs" disabled={disabled} label={`${moveUpLabel ?? ''}${suffix}`}
-            aria-disabled={moveUpDisabled || undefined} className="aria-disabled:pointer-events-none aria-disabled:text-disabled-text" {...busy}
+            aria-disabled={moveUpDisabled || undefined} className="aria-disabled:pointer-events-none aria-disabled:text-text-disabled" {...busy}
             onClick={() => { if (!moveUpDisabled && !reserved) onMoveUp(); }}
           >
             <ChevronUp />
@@ -95,7 +95,7 @@ export function StackRow({
         {onMoveDown ? (
           <IconButton
             data-slot="stack-row-move-down" size="xs" disabled={disabled} label={`${moveDownLabel ?? ''}${suffix}`}
-            aria-disabled={moveDownDisabled || undefined} className="aria-disabled:pointer-events-none aria-disabled:text-disabled-text" {...busy}
+            aria-disabled={moveDownDisabled || undefined} className="aria-disabled:pointer-events-none aria-disabled:text-text-disabled" {...busy}
             onClick={() => { if (!moveDownDisabled && !reserved) onMoveDown(); }}
           >
             <ChevronDown />

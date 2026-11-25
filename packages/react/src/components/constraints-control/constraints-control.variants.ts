@@ -9,11 +9,11 @@ export const constraintsControlVariants = cva('group/constraints grid grid-cols-
 // Common props (lib/common-props.ts): variant = the box emphasis (soft, the default, is the sunken well with the subtle
 // hairline), tone = the on pins (pin variants below), size = the pin stroke; radius / shadow are applied to the box by
 // ConstraintsControl with radiusClass / shadowClass after these classes.
-export const constraintsBoxVariants = cva('relative size-pad-box rounded-md group-aria-disabled/constraints:bg-disabled-fill', {
+export const constraintsBoxVariants = cva('relative size-pad-box rounded-md group-aria-disabled/constraints:bg-surface-muted', {
   variants: {
     variant: {
-      soft: 'bg-neutral-well shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
-      outline: 'bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-default)]',
+      soft: 'bg-bg-sunken shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+      outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
       solid: 'bg-surface-raised',
       ghost: 'bg-transparent',
     },
@@ -26,7 +26,7 @@ export const constraintsBoxVariants = cva('relative size-pad-box rounded-md grou
 });
 
 export const constraintsFrameVariants = cva(
-  'absolute top-1/2 left-1/2 size-card-tile -translate-x-1/2 -translate-y-1/2 rounded-xs bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-control)] group-aria-disabled/constraints:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
+  'absolute top-1/2 left-1/2 size-card-tile -translate-x-1/2 -translate-y-1/2 rounded-xs bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] group-aria-disabled/constraints:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
 );
 
 // Pins are 2 to 4px wide (the edge pins step with the size: 2 · 3 · 4 · 5): the ::before extends the pointer target to
@@ -35,7 +35,7 @@ export const constraintsFrameVariants = cva(
 export const constraintsPinVariants = cva(
   [
     'absolute cursor-pointer rounded-xs bg-border-strong outline-none transition-control before:absolute hover:bg-text-secondary focus-visible:shadow-focus',
-    'disabled:pointer-events-none disabled:bg-disabled-border disabled:aria-pressed:bg-disabled-text',
+    'disabled:pointer-events-none disabled:bg-border-subtle disabled:aria-pressed:bg-text-disabled',
   ],
   {
     variants: {
@@ -49,13 +49,13 @@ export const constraintsPinVariants = cva(
       },
       stroke: { xs: '', sm: '', md: '', lg: '' },
       pinTone: {
-        neutral: 'aria-pressed:bg-neutral-solid aria-pressed:hover:bg-neutral-solid-hover',
-        accent: 'aria-pressed:bg-accent-solid aria-pressed:hover:bg-accent-solid-hover',
-        success: 'aria-pressed:bg-success-solid aria-pressed:hover:bg-success-solid-hover',
-        warning: 'aria-pressed:bg-warning-solid aria-pressed:hover:bg-warning-solid-hover',
-        danger: 'aria-pressed:bg-danger-solid aria-pressed:hover:bg-danger-solid-hover',
-        info: 'aria-pressed:bg-info-solid aria-pressed:hover:bg-info-solid-hover',
-        agent: 'aria-pressed:bg-agent-solid aria-pressed:hover:bg-agent-solid-hover',
+        neutral: 'aria-pressed:bg-text-secondary aria-pressed:hover:bg-text-secondary',
+        accent: 'aria-pressed:bg-surface-inverse aria-pressed:hover:bg-surface-inverse',
+        success: 'aria-pressed:bg-success-solid aria-pressed:hover:bg-success-solid',
+        warning: 'aria-pressed:bg-warning-solid aria-pressed:hover:bg-warning-solid',
+        danger: 'aria-pressed:bg-danger-solid aria-pressed:hover:bg-danger-solid',
+        info: 'aria-pressed:bg-info-solid aria-pressed:hover:bg-info-solid',
+        agent: 'aria-pressed:bg-surface-inverse aria-pressed:hover:bg-surface-inverse',
       },
     },
     compoundVariants: [
@@ -73,16 +73,16 @@ export const constraintsPinVariants = cva(
 );
 
 /** The open select list, under its select: one elevation, no edge. It exits with its data-state (the component keeps it mounted while it closes). */
-export const constraintsListboxVariants = cva('absolute inset-x-0 top-full z-10 mt-4 grid gap-px rounded-md bg-surface-base p-4 text-small font-medium text-text-primary shadow-2 data-[state=open]:animate-enter data-[state=closed]:animate-exit data-[state=closed]:pointer-events-none enter-scale origin-top');
+export const constraintsListboxVariants = cva('absolute inset-x-0 top-full z-10 mt-4 grid gap-px rounded-md bg-surface p-4 text-small font-medium text-text shadow-2 data-[state=open]:animate-enter data-[state=closed]:animate-exit data-[state=closed]:pointer-events-none enter-scale origin-top');
 
 /** One option; the selected one inverts (selected utility). */
 export const constraintsOptionVariants = cva(
-  'flex h-control-md cursor-pointer items-center justify-between gap-8 rounded-sm bg-transparent px-8 text-left outline-none hover:bg-neutral-hover focus-visible:shadow-focus aria-selected:not-disabled:selected aria-selected:not-disabled:hover:bg-selection-fill-hover transition-control press',
+  'flex h-control-md cursor-pointer items-center justify-between gap-8 rounded-sm bg-transparent px-8 text-left outline-none hover:bg-fill-hover focus-visible:shadow-focus aria-selected:not-disabled:selected aria-selected:not-disabled:hover:bg-surface-inverse transition-control press',
 );
 
 export const constraintsColumnVariants = cva('grid gap-8');
 
 /** The select's leading glyph: tertiary, so the icon does not outweigh the constraint name (owner 2026-10-27). */
-export const constraintsGlyphVariants = cva('text-text-tertiary in-disabled:text-disabled-text');
+export const constraintsGlyphVariants = cva('text-text-tertiary in-disabled:text-text-disabled');
 
-export const constraintsNoteVariants = cva('-mb-px m-0 text-caption text-text-tertiary group-aria-disabled/constraints:text-disabled-text');
+export const constraintsNoteVariants = cva('-mb-px m-0 text-caption text-text-tertiary group-aria-disabled/constraints:text-text-disabled');

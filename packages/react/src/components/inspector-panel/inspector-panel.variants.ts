@@ -7,38 +7,38 @@ import { cva } from 'class-variance-authority';
  */
 // overflow-clip (not hidden): it clips to the radius without becoming a scroll container, so the sticky section headers
 // stick to the inspector's real scroller.
-export const inspectorPanelVariants = cva('w-full overflow-clip rounded-panel bg-surface-base font-ui text-text-primary shadow-3', {
+export const inspectorPanelVariants = cva('w-full overflow-clip rounded-panel bg-surface font-ui text-text shadow-3', {
   variants: {
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     variant: {
       solid: '',
-      soft: 'bg-neutral-soft shadow-none',
+      soft: 'bg-surface-muted shadow-none',
       outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
       ghost: 'bg-transparent shadow-none',
     },
   },
   compoundVariants: [
     // solid × tone
-    { variant: 'solid', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-accent-border-strong),var(--cs-elevation-3)]' },
-    { variant: 'solid', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-border-strong),var(--cs-elevation-3)]' },
-    { variant: 'solid', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-border-strong),var(--cs-elevation-3)]' },
-    { variant: 'solid', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-border-strong),var(--cs-elevation-3)]' },
-    { variant: 'solid', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-border-strong),var(--cs-elevation-3)]' },
-    { variant: 'solid', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-agent-border-strong),var(--cs-elevation-3)]' },
+    { variant: 'solid', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border-strong),var(--cs-elevation-3)]' },
+    { variant: 'solid', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge),var(--cs-elevation-3)]' },
+    { variant: 'solid', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge),var(--cs-elevation-3)]' },
+    { variant: 'solid', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-elevation-3)]' },
+    { variant: 'solid', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge),var(--cs-elevation-3)]' },
+    { variant: 'solid', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border-strong),var(--cs-elevation-3)]' },
     // soft × tone
-    { variant: 'soft', tone: 'accent', className: 'bg-accent-soft' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-soft' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-soft' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-soft' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-soft' },
-    { variant: 'soft', tone: 'agent', className: 'bg-agent-soft' },
+    { variant: 'soft', tone: 'accent', className: 'bg-surface-muted' },
+    { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
+    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
+    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
+    { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
+    { variant: 'soft', tone: 'agent', className: 'bg-surface-muted' },
     // outline × tone
-    { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-    { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-    { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-    { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
+    { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+    { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+    { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+    { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+    { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
   ],
   defaultVariants: { tone: 'neutral', variant: 'solid' },
 });
@@ -69,8 +69,8 @@ export const inspectorSectionHeaderVariants = cva('sticky top-0 z-30 flex items-
 export const inspectorSectionHeaderToneVariants = cva('', {
   variants: {
     tone: {
-      neutral: 'text-text-secondary', accent: 'text-accent-text', success: 'text-success-text', warning: 'text-warning-text',
-      danger: 'text-danger-text', info: 'text-info-text', agent: 'text-agent-text',
+      neutral: 'text-text-secondary', accent: 'text-text', success: 'text-success-text', warning: 'text-warning-text',
+      danger: 'text-danger-text', info: 'text-info-text', agent: 'text-text-secondary',
     },
   },
   defaultVariants: { tone: 'neutral' },
@@ -84,8 +84,8 @@ export const inspectorSectionHeaderToneVariants = cva('', {
 export const inspectorSectionTitleVariants = cva('text-caption font-medium uppercase', {
   variants: {
     tone: {
-      neutral: 'text-text-tertiary', accent: 'text-accent-text', success: 'text-success-text', warning: 'text-warning-text',
-      danger: 'text-danger-text', info: 'text-info-text', agent: 'text-agent-text',
+      neutral: 'text-text-tertiary', accent: 'text-text', success: 'text-success-text', warning: 'text-warning-text',
+      danger: 'text-danger-text', info: 'text-info-text', agent: 'text-text-secondary',
     },
   },
   defaultVariants: { tone: 'neutral' },

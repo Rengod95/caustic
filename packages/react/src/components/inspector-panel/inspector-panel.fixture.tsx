@@ -41,7 +41,7 @@ const positionLabels: PositionSizeLabels = {
   widthSizing: mode => `Width sizing: ${mode}`, heightSizing: mode => `Height sizing: ${mode}`, mixed: 'Mixed',
 };
 const paints: PropertyItem[] = [
-  { id: 'token', color: 'var(--cs-color-accent-solid)', label: 'accent/solid', mono: true, meta: 'token', opacity: 100 },
+  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', mono: true, meta: 'token', opacity: 100 },
   { id: 'base', color: 'var(--cs-color-surface-raised)', label: 'surface/raised', mono: true, meta: 'token', opacity: 100 },
 ];
 const paintLabels: PropertyStackLabels = {

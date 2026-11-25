@@ -11,11 +11,11 @@ const Graph = ({ traced, missing, ...props }: Partial<TokenGraphProps> & { trace
     <TokenGraphNode itemId="p1" x={3} y={18} title="color.accent.7" description="primitive" swatch="var(--cs-accent-7)" traced={traced} missing={missing} />
     <TokenGraphNode itemId="p2" x={3} y={42} title="color.accent.5" description="primitive" swatch="var(--cs-accent-5)" />
     <TokenGraphNode itemId="p3" x={3} y={66} title="radius.3xl" description="22px" />
-    <TokenGraphNode itemId="s1" x={37} y={14} title="color.accent.solid" description="light → 600 · dark → 400" swatch="var(--cs-color-accent-solid)" />
+    <TokenGraphNode itemId="s1" x={37} y={14} title="color.accent.solid" description="light → 600 · dark → 400" swatch="var(--cs-color-surface-inverse)" />
     <TokenGraphNode itemId="s2" x={37} y={40} title="color.focus.ring" description="light → 600 · dark → 400" swatch="var(--cs-color-focus-ring)" />
     <TokenGraphNode itemId="s3" x={37} y={66} title="radius.panel" description="→ radius.3xl" />
     <TokenGraphNode itemId="s4" x={37} y={84} title="color.brand.legacy" description="missing reference" missing />
-    <TokenGraphNode itemId="c1" x={71} y={18} title="button.accent.bg" description="Button / Accent" swatch="var(--cs-color-accent-solid)" />
+    <TokenGraphNode itemId="c1" x={71} y={18} title="button.accent.bg" description="Button / Accent" swatch="var(--cs-color-surface-inverse)" />
     <TokenGraphNode itemId="c2" x={71} y={42} title="input.focus" description="Input / Focus" />
     <TokenGraphNode itemId="c3" x={71} y={66} title="inspector.radius" description="Inspector" />
   </TokenGraph>

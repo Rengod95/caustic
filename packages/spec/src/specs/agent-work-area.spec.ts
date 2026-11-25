@@ -38,7 +38,7 @@ export default defineSpec({
   },
   policies: ['P2', 'P7', 'P8'],
   flags: { agent: true, motionLoop: true },
-  composition: { uses: ['canvas-selection', 'agent-cursor'] },
+  composition: { uses: ['info', 'agent-cursor'] },
   examples: [{ id: 'selection-human-vs-agent', title: 'Selection: human vs agent', doc: 'selection#selection-human-vs-agent' }],
   usage: [
     'P7: the person selection is canvas.selection with square handles; the agent work area is the spectrum rim with the scan band. Do not put handles or the accent outline on an object the agent is editing.',

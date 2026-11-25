@@ -6,7 +6,7 @@ import { cva } from 'class-variance-authority';
 //   radius / shadow the window box (none, flat). size: the window inset and region gaps (and the titlebar height),
 //                   xs 6 · sm 8 · md 10 (own) · lg 12.
 export const appShellVariants = cva(
-  'group/app-shell relative isolate flex size-full min-h-0 min-w-0 flex-col overflow-hidden bg-bg-app font-ui text-text-primary',
+  'group/app-shell relative isolate flex size-full min-h-0 min-w-0 flex-col overflow-hidden bg-bg font-ui text-text',
   {
     variants: {
       variant: { solid: '', soft: '', outline: '', ghost: '' },
@@ -19,26 +19,26 @@ export const appShellVariants = cva(
       size: { xs: 'gap-6 p-6', sm: 'gap-8 p-8', md: 'gap-10 p-studio-window-inset', lg: 'gap-12 p-12' },
     },
     compoundVariants: [
-      { variant: 'solid', tone: 'accent', className: 'bg-accent-soft' },
-      { variant: 'solid', tone: 'success', className: 'bg-success-soft' },
-      { variant: 'solid', tone: 'warning', className: 'bg-warning-soft' },
-      { variant: 'solid', tone: 'danger', className: 'bg-danger-soft' },
-      { variant: 'solid', tone: 'info', className: 'bg-info-soft' },
-      { variant: 'solid', tone: 'agent', className: 'bg-agent-soft' },
-      { variant: 'soft', tone: 'neutral', className: 'bg-neutral-tint' },
-      { variant: 'soft', tone: 'accent', className: 'bg-accent-tint' },
-      { variant: 'soft', tone: 'success', className: 'bg-success-tint' },
-      { variant: 'soft', tone: 'warning', className: 'bg-warning-tint' },
-      { variant: 'soft', tone: 'danger', className: 'bg-danger-tint' },
-      { variant: 'soft', tone: 'info', className: 'bg-info-tint' },
-      { variant: 'soft', tone: 'agent', className: 'bg-agent-tint' },
-      { variant: 'outline', tone: 'neutral', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]' },
-      { variant: 'outline', tone: 'accent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-      { variant: 'outline', tone: 'success', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-      { variant: 'outline', tone: 'warning', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-      { variant: 'outline', tone: 'danger', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-      { variant: 'outline', tone: 'info', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-      { variant: 'outline', tone: 'agent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
+      { variant: 'solid', tone: 'accent', className: 'bg-surface-muted' },
+      { variant: 'solid', tone: 'success', className: 'bg-success-wash' },
+      { variant: 'solid', tone: 'warning', className: 'bg-warning-wash' },
+      { variant: 'solid', tone: 'danger', className: 'bg-danger-wash' },
+      { variant: 'solid', tone: 'info', className: 'bg-info-wash' },
+      { variant: 'solid', tone: 'agent', className: 'bg-surface-muted' },
+      { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted' },
+      { variant: 'soft', tone: 'accent', className: 'bg-surface-muted' },
+      { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
+      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
+      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
+      { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
+      { variant: 'soft', tone: 'agent', className: 'bg-surface-muted' },
+      { variant: 'outline', tone: 'neutral', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+      { variant: 'outline', tone: 'accent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+      { variant: 'outline', tone: 'success', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+      { variant: 'outline', tone: 'warning', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+      { variant: 'outline', tone: 'danger', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+      { variant: 'outline', tone: 'info', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+      { variant: 'outline', tone: 'agent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
       { variant: 'ghost', tone: 'neutral', className: 'bg-transparent shadow-none' },
       { variant: 'ghost', tone: 'accent', className: 'bg-transparent shadow-none' },
       { variant: 'ghost', tone: 'success', className: 'bg-transparent shadow-none' },
@@ -53,8 +53,8 @@ export const appShellVariants = cva(
 
 export const appShellSkipVariants = cva(
   [
-    'absolute left-8 top-8 z-20 -translate-y-[200%] rounded-md bg-control-raised px-12 py-8 font-ui text-body font-medium text-text-primary opacity-0 outline-none',
-    '[--cs-focus-offset:var(--cs-color-bg-app)] focus:translate-y-0 focus:opacity-100 focus-visible:focus-ring',
+    'absolute left-8 top-8 z-20 -translate-y-[200%] rounded-md bg-surface-raised px-12 py-8 font-ui text-body font-medium text-text opacity-0 outline-none',
+    '[--cs-focus-offset:var(--cs-color-bg)] focus:translate-y-0 focus:opacity-100 focus-visible:focus-ring',
   ],
 );
 

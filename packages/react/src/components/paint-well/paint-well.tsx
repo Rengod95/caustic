@@ -154,7 +154,7 @@ export function PaintWell({
           >
             <Badge
               mono variant="ghost" size={size === 'xs' ? 'xs' : size === 'sm' ? 'sm' : 'md'} icon={<Link2 />}
-              className="min-w-0 shrink text-accent-text [&_[data-slot=badge-icon]]:text-accent-text [&_[data-slot=badge-label]]:truncate"
+              className="min-w-0 shrink text-text [&_[data-slot=badge-icon]]:text-text [&_[data-slot=badge-label]]:truncate"
             >
               {tokenLabel ?? token}
             </Badge>

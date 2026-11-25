@@ -14,26 +14,26 @@ export const paintWellVariants = cva('flex min-w-0 flex-col gap-8', {
   },
   compoundVariants: [
     { variant: 'solid', tone: 'neutral', className: 'bg-surface-raised p-6 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]' },
-    { variant: 'solid', tone: 'accent', className: 'bg-surface-raised p-6 shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-    { variant: 'solid', tone: 'success', className: 'bg-surface-raised p-6 shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { variant: 'solid', tone: 'warning', className: 'bg-surface-raised p-6 shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-    { variant: 'solid', tone: 'danger', className: 'bg-surface-raised p-6 shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { variant: 'solid', tone: 'info', className: 'bg-surface-raised p-6 shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-    { variant: 'solid', tone: 'agent', className: 'bg-surface-raised p-6 shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
-    { variant: 'soft', tone: 'neutral', className: 'bg-neutral-soft p-6' },
-    { variant: 'soft', tone: 'accent', className: 'bg-accent-soft p-6' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-soft p-6' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-soft p-6' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-soft p-6' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-soft p-6' },
-    { variant: 'soft', tone: 'agent', className: 'bg-agent-soft p-6' },
-    { variant: 'outline', tone: 'neutral', className: 'p-6 shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]' },
-    { variant: 'outline', tone: 'accent', className: 'p-6 shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-    { variant: 'outline', tone: 'success', className: 'p-6 shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { variant: 'outline', tone: 'warning', className: 'p-6 shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-    { variant: 'outline', tone: 'danger', className: 'p-6 shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { variant: 'outline', tone: 'info', className: 'p-6 shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-    { variant: 'outline', tone: 'agent', className: 'p-6 shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
+    { variant: 'solid', tone: 'accent', className: 'bg-surface-raised p-6 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'solid', tone: 'success', className: 'bg-surface-raised p-6 shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+    { variant: 'solid', tone: 'warning', className: 'bg-surface-raised p-6 shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+    { variant: 'solid', tone: 'danger', className: 'bg-surface-raised p-6 shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+    { variant: 'solid', tone: 'info', className: 'bg-surface-raised p-6 shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+    { variant: 'solid', tone: 'agent', className: 'bg-surface-raised p-6 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted p-6' },
+    { variant: 'soft', tone: 'accent', className: 'bg-surface-muted p-6' },
+    { variant: 'soft', tone: 'success', className: 'bg-success-wash p-6' },
+    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash p-6' },
+    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash p-6' },
+    { variant: 'soft', tone: 'info', className: 'bg-info-wash p-6' },
+    { variant: 'soft', tone: 'agent', className: 'bg-surface-muted p-6' },
+    { variant: 'outline', tone: 'neutral', className: 'p-6 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'outline', tone: 'accent', className: 'p-6 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'outline', tone: 'success', className: 'p-6 shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+    { variant: 'outline', tone: 'warning', className: 'p-6 shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+    { variant: 'outline', tone: 'danger', className: 'p-6 shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+    { variant: 'outline', tone: 'info', className: 'p-6 shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+    { variant: 'outline', tone: 'agent', className: 'p-6 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
   ],
   defaultVariants: { tone: 'neutral', variant: 'ghost', radius: 'none', shadow: 'none' },
 });
@@ -51,13 +51,13 @@ export const paintWellRowVariants = cva('grid grid-cols-[auto_1fr_var(--cs-size-
  * Disabled is colour; reserved keeps the look and sets aria-busy.
  */
 export const paintWellTokenVariants = cva([
-  'col-span-2 flex h-full min-w-0 items-center gap-4 rounded-md bg-accent-soft pl-4 pr-2 shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]',
-  'data-[disabled]:bg-disabled-fill data-[disabled]:text-disabled-text data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
-  'data-[disabled]:[&_[data-slot^=badge]]:text-disabled-text',
+  'col-span-2 flex h-full min-w-0 items-center gap-4 rounded-md bg-surface-muted pl-4 pr-2 shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
+  'data-[disabled]:bg-surface-muted data-[disabled]:text-text-disabled data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+  'data-[disabled]:[&_[data-slot^=badge]]:text-text-disabled',
 ]);
 
 /**
  * The error message (owner 2026-10-28): one thin row in a box, no glyph. danger.soft fill with a 1px danger.border edge,
  * the fields' lg radius, 8px inline and 2px block padding around hint text in danger.text (22px, a control-sm row).
  */
-export const paintWellMessageVariants = cva('animate-rise flex min-h-control-sm items-center rounded-md bg-danger-soft px-8 py-2 text-caption text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]');
+export const paintWellMessageVariants = cva('animate-rise flex min-h-control-sm items-center rounded-md bg-danger-wash px-8 py-2 text-caption text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]');

@@ -60,7 +60,7 @@ export default defineFixture({
         <Field label="Custom domain"><Input addons prefix="https://" suffix=".co" defaultValue="design.orbit" /></Field>
         <Field label="URL"><Input addons prefix="caustic.app/" defaultValue="orbit" /></Field>
         <Field label="Link">
-          <Input addons aria-label="Link" prefix="caustic.app/" defaultValue="orbit/pricing" suffix={<button type="button" className="inline-flex items-center gap-6 text-body font-medium text-text-primary [&_svg]:size-icon-sm"><Copy />Copy</button>} />
+          <Input addons aria-label="Link" prefix="caustic.app/" defaultValue="orbit/pricing" suffix={<button type="button" className="inline-flex items-center gap-6 text-body font-medium text-text [&_svg]:size-icon-sm"><Copy />Copy</button>} />
         </Field>
         <Field label="Version" required error="0.4.0 is already published."><Input addons prefix="v" defaultValue="0.4.0" /></Field>
         <div className="grid grid-cols-2 gap-16">

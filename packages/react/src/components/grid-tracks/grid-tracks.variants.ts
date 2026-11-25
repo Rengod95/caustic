@@ -13,7 +13,7 @@ export const gridTracksFrameVariants = cva('', {
   defaultVariants: { radius: 'none', shadow: 'none' },
 });
 
-export const gridTracksHeading = cva('text-caption font-semibold text-text-tertiary group-aria-disabled/grid-tracks:text-disabled-text');
+export const gridTracksHeading = cva('text-caption font-semibold text-text-tertiary group-aria-disabled/grid-tracks:text-text-disabled');
 
 /** One track row: as tall as the NumberField beside the switch (32px); lg rows are 40px. */
 export const gridTracksRow = cva('animate-rise flex items-center gap-6', {
@@ -22,12 +22,12 @@ export const gridTracksRow = cva('animate-rise flex items-center gap-6', {
 });
 
 // Left-aligned in its 16px column (owner 2026-10-27: keep the numbers flush left, not centred), tabular so 1 and 10 share a start.
-export const gridTracksIndex = cva('w-16 shrink-0 text-left font-mono text-code-sm tabular-nums text-text-tertiary group-aria-disabled/grid-tracks:text-disabled-text');
+export const gridTracksIndex = cva('w-16 shrink-0 text-left font-mono text-code-sm tabular-nums text-text-tertiary group-aria-disabled/grid-tracks:text-text-disabled');
 
 // A 32px track (md) so the switch lines up with the NumberField beside it; item radius = track radius - 2px inset (P5).
 // The three units share one column width (owner 2026-10-27): equal grid columns, at least the item minimum below, so
 // fr, px and Auto are the same size and every row's switch lines up.
-export const gridTracksUnit = cva('inline-grid shrink-0 grid-flow-col auto-cols-fr gap-px bg-neutral-track p-2', {
+export const gridTracksUnit = cva('inline-grid shrink-0 grid-flow-col auto-cols-fr gap-px bg-fill-pressed p-2', {
   variants: {
     size: {
       xs: 'h-control-sm rounded-sm',
@@ -43,10 +43,10 @@ export const gridTracksUnit = cva('inline-grid shrink-0 grid-flow-col auto-cols-
 export const gridTracksUnitItem = cva(
   [
     'cursor-pointer whitespace-nowrap bg-transparent px-8 font-ui font-medium text-text-tertiary outline-none',
-    'transition-control hover:text-text-primary focus-visible:shadow-focus',
-    'aria-checked:bg-control-raised aria-checked:text-text-primary aria-checked:shadow-[inset_0_0_0_1px_var(--cs-color-control-edge)]',
-    'aria-checked:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-control-edge),var(--cs-focus)]',
-    'disabled:pointer-events-none disabled:text-disabled-text disabled:aria-checked:text-disabled-text',
+    'transition-control hover:text-text focus-visible:shadow-focus',
+    'aria-checked:bg-surface-raised aria-checked:text-text aria-checked:shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
+    'aria-checked:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]',
+    'disabled:pointer-events-none disabled:text-text-disabled disabled:aria-checked:text-text-disabled',
   ],
   {
     variants: {
@@ -71,16 +71,16 @@ export const gridTracksAdd = cva(
     // mt-8: 12px from the last track (the list gap is 4), so the add row reads as its own part (owner 2026-10-27).
     'mt-8 flex w-full cursor-pointer items-center justify-center gap-6 rounded-sm border border-dashed px-12 font-ui outline-none',
     'transition-control focus-visible:shadow-focus',
-    'disabled:pointer-events-none disabled:border-disabled-border disabled:bg-transparent disabled:text-disabled-text',
+    'disabled:pointer-events-none disabled:border-border-subtle disabled:bg-transparent disabled:text-text-disabled',
   ],
   {
     variants: {
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       variant: {
-        solid: 'border-transparent bg-ink-solid text-ink-on hover:bg-ink-solid-hover',
-        soft: 'border-transparent bg-neutral-soft text-text-primary hover:bg-neutral-soft-hover active:bg-neutral-soft-pressed',
-        outline: 'border-border-strong bg-transparent text-text-secondary hover:bg-neutral-hover hover:text-text-primary',
-        ghost: 'border-transparent bg-transparent text-text-secondary hover:bg-neutral-hover hover:text-text-primary',
+        solid: 'border-transparent bg-surface-inverse text-text-inverse hover:bg-surface-inverse',
+        soft: 'border-transparent bg-surface-muted text-text hover:bg-surface-muted active:bg-surface-muted',
+        outline: 'border-border-strong bg-transparent text-text-secondary hover:bg-fill-hover hover:text-text',
+        ghost: 'border-transparent bg-transparent text-text-secondary hover:bg-fill-hover hover:text-text',
       },
       size: {
         xs: 'h-control-md text-caption [&_svg]:size-icon-xs',
@@ -91,33 +91,33 @@ export const gridTracksAdd = cva(
     },
     compoundVariants: [
       // solid × tone
-      { variant: 'solid', tone: 'accent', className: 'bg-accent-solid text-accent-on hover:bg-accent-solid-hover' },
-      { variant: 'solid', tone: 'success', className: 'bg-success-solid text-success-on hover:bg-success-solid-hover' },
-      { variant: 'solid', tone: 'warning', className: 'bg-warning-solid text-warning-on hover:bg-warning-solid-hover' },
-      { variant: 'solid', tone: 'danger', className: 'bg-danger-solid text-danger-on hover:bg-danger-solid-hover' },
-      { variant: 'solid', tone: 'info', className: 'bg-info-solid text-info-on hover:bg-info-solid-hover' },
-      { variant: 'solid', tone: 'agent', className: 'bg-agent-solid text-agent-on hover:bg-agent-solid-hover' },
+      { variant: 'solid', tone: 'accent', className: 'bg-surface-inverse text-text-inverse hover:bg-surface-inverse' },
+      { variant: 'solid', tone: 'success', className: 'bg-success-solid text-success-on hover:bg-success-solid' },
+      { variant: 'solid', tone: 'warning', className: 'bg-warning-solid text-warning-on hover:bg-warning-solid' },
+      { variant: 'solid', tone: 'danger', className: 'bg-danger-solid text-danger-on hover:bg-danger-solid' },
+      { variant: 'solid', tone: 'info', className: 'bg-info-solid text-info-on hover:bg-info-solid' },
+      { variant: 'solid', tone: 'agent', className: 'bg-surface-inverse text-text-inverse hover:bg-surface-inverse' },
       // soft × tone
-      { variant: 'soft', tone: 'accent', className: 'bg-accent-soft text-accent-text hover:bg-accent-soft-hover active:bg-accent-soft-pressed' },
-      { variant: 'soft', tone: 'success', className: 'bg-success-soft text-success-text hover:bg-success-soft-hover active:bg-success-soft-pressed' },
-      { variant: 'soft', tone: 'warning', className: 'bg-warning-soft text-warning-text hover:bg-warning-soft-hover active:bg-warning-soft-pressed' },
-      { variant: 'soft', tone: 'danger', className: 'bg-danger-soft text-danger-text hover:bg-danger-soft-hover active:bg-danger-soft-pressed' },
-      { variant: 'soft', tone: 'info', className: 'bg-info-soft text-info-text hover:bg-info-soft-hover active:bg-info-soft-pressed' },
-      { variant: 'soft', tone: 'agent', className: 'bg-agent-soft text-agent-text hover:bg-agent-soft-hover active:bg-agent-soft-pressed' },
+      { variant: 'soft', tone: 'accent', className: 'bg-surface-muted text-text hover:bg-surface-muted active:bg-surface-muted' },
+      { variant: 'soft', tone: 'success', className: 'bg-success-wash text-success-text hover:bg-success-wash active:bg-success-wash' },
+      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash text-warning-text hover:bg-warning-wash active:bg-warning-wash' },
+      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash text-danger-text hover:bg-danger-wash active:bg-danger-wash' },
+      { variant: 'soft', tone: 'info', className: 'bg-info-wash text-info-text hover:bg-info-wash active:bg-info-wash' },
+      { variant: 'soft', tone: 'agent', className: 'bg-surface-muted text-text-secondary hover:bg-surface-muted active:bg-surface-muted' },
       // outline × tone
-      { variant: 'outline', tone: 'accent', className: 'border-accent-border text-accent-text hover:bg-accent-tint hover:text-accent-text' },
-      { variant: 'outline', tone: 'success', className: 'border-success-border text-success-text hover:bg-success-tint hover:text-success-text' },
-      { variant: 'outline', tone: 'warning', className: 'border-warning-border text-warning-text hover:bg-warning-tint hover:text-warning-text' },
-      { variant: 'outline', tone: 'danger', className: 'border-danger-border text-danger-text hover:bg-danger-tint hover:text-danger-text' },
-      { variant: 'outline', tone: 'info', className: 'border-info-border text-info-text hover:bg-info-tint hover:text-info-text' },
-      { variant: 'outline', tone: 'agent', className: 'border-agent-border text-agent-text hover:bg-agent-tint hover:text-agent-text' },
+      { variant: 'outline', tone: 'accent', className: 'border-border text-text hover:bg-surface-muted hover:text-text' },
+      { variant: 'outline', tone: 'success', className: 'border-success-edge text-success-text hover:bg-success-wash hover:text-success-text' },
+      { variant: 'outline', tone: 'warning', className: 'border-warning-edge text-warning-text hover:bg-warning-wash hover:text-warning-text' },
+      { variant: 'outline', tone: 'danger', className: 'border-danger-edge text-danger-text hover:bg-danger-wash hover:text-danger-text' },
+      { variant: 'outline', tone: 'info', className: 'border-info-edge text-info-text hover:bg-info-wash hover:text-info-text' },
+      { variant: 'outline', tone: 'agent', className: 'border-border text-text-secondary hover:bg-surface-muted hover:text-text-secondary' },
       // ghost × tone
-      { variant: 'ghost', tone: 'accent', className: 'text-accent-text hover:bg-accent-tint hover:text-accent-text' },
-      { variant: 'ghost', tone: 'success', className: 'text-success-text hover:bg-success-tint hover:text-success-text' },
-      { variant: 'ghost', tone: 'warning', className: 'text-warning-text hover:bg-warning-tint hover:text-warning-text' },
-      { variant: 'ghost', tone: 'danger', className: 'text-danger-text hover:bg-danger-tint hover:text-danger-text' },
-      { variant: 'ghost', tone: 'info', className: 'text-info-text hover:bg-info-tint hover:text-info-text' },
-      { variant: 'ghost', tone: 'agent', className: 'text-agent-text hover:bg-agent-tint hover:text-agent-text' },
+      { variant: 'ghost', tone: 'accent', className: 'text-text hover:bg-surface-muted hover:text-text' },
+      { variant: 'ghost', tone: 'success', className: 'text-success-text hover:bg-success-wash hover:text-success-text' },
+      { variant: 'ghost', tone: 'warning', className: 'text-warning-text hover:bg-warning-wash hover:text-warning-text' },
+      { variant: 'ghost', tone: 'danger', className: 'text-danger-text hover:bg-danger-wash hover:text-danger-text' },
+      { variant: 'ghost', tone: 'info', className: 'text-info-text hover:bg-info-wash hover:text-info-text' },
+      { variant: 'ghost', tone: 'agent', className: 'text-text-secondary hover:bg-surface-muted hover:text-text-secondary' },
     ],
     defaultVariants: { tone: 'neutral', variant: 'outline', size: 'md' },
   },

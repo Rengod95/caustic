@@ -1,7 +1,7 @@
 import { defineSpec } from '../schema.ts';
 
 export default defineSpec({
-  id: 'canvas-selection',
+  id: 'info',
   name: 'CanvasSelection',
   category: 'canvas',
   status: 'ready',
@@ -45,16 +45,16 @@ export default defineSpec({
   },
   styles: [
     { slot: 'root', when: { mode: 'hover' }, expect: { edge: 'canvas.hover', radius: 'xs' }, note: 'Ring: box-shadow 0 0 0 1.5px canvas.hover; radius follows the hovered object (radius prop). Selected mode: outline 1.5px solid canvas.selection, offset 0 (an outline, not a border or shadow; the gateway has no probe for outline color); pointer-events none on the box, only handles take the pointer.' },
-    { slot: 'handle', when: { mode: 'select' }, expect: { bg: 'canvas.handle', border: 'canvas.selection', radius: 'xs', height: 7, width: 7 } },
-    { slot: 'rotate', when: { rotate: true }, expect: { bg: 'canvas.handle', edge: 'canvas.selection', radius: 'full', height: 'icon-sm', width: 'icon-sm' }, note: 'Ring is 1.5px (box-shadow 0 0 0 1.5px canvas.selection). Stem: 1.5px by 12px canvas.selection, ::after.' },
-    { slot: 'label', when: { mode: 'select' }, expect: { bg: 'canvas.selection', fg: 'canvas.selection-on', font: 'mono', text: 'code-sm', height: 18, padX: 6, radius: 'full' }, note: 'Specimen: 500 10.5px / 18px mono, no wrap; mono-sm is the closest role, the 18px height is explicit. Radius full (owner 2026-10-27; the specimen had 5).' },
-    { slot: 'root', when: { mode: 'marquee', variant: 'soft' }, expect: { bg: 'canvas.marquee', fg: 'canvas.selection', radius: 'none' }, note: 'Edge (owner 2026-10-27): outline 1px dashed currentColor (canvas.selection), offset -1px, so it sits inside the rectangle; no box-shadow. soft is what an unset variant gives marquee and draw (the gate passes the spec default outline explicitly, so the row names it). The gateway has no probe for outline colour, so the probe reads the currentColor.' },
-    { slot: 'root', when: { mode: 'draw', variant: 'soft' }, expect: { bg: 'canvas.marquee', border: 'canvas.selection', radius: 'xs' }, note: 'Border is 1.5px dashed canvas.selection.' },
-    { slot: 'label', when: { mode: 'draw' }, expect: { bg: 'canvas.selection', fg: 'canvas.selection-on', height: 18 } },
-    { slot: 'root', when: { mode: 'marquee', variant: 'soft', tone: 'danger' }, expect: { bg: 'canvas.marquee', fg: 'danger.graphic' }, note: 'The tint stays canvas.marquee; the tone sets the edge colour.' },
-    { slot: 'root', when: { mode: 'draw', variant: 'outline' }, expect: { bg: 'transparent', fg: 'canvas.selection' } },
+    { slot: 'handle', when: { mode: 'select' }, expect: { bg: 'canvas.handle', border: 'info', radius: 'xs', height: 7, width: 7 } },
+    { slot: 'rotate', when: { rotate: true }, expect: { bg: 'canvas.handle', edge: 'info', radius: 'full', height: 'icon-sm', width: 'icon-sm' }, note: 'Ring is 1.5px (box-shadow 0 0 0 1.5px canvas.selection). Stem: 1.5px by 12px canvas.selection, ::after.' },
+    { slot: 'label', when: { mode: 'select' }, expect: { bg: 'info', fg: 'info-on', font: 'mono', text: 'code-sm', height: 18, padX: 6, radius: 'full' }, note: 'Specimen: 500 10.5px / 18px mono, no wrap; mono-sm is the closest role, the 18px height is explicit. Radius full (owner 2026-10-27; the specimen had 5).' },
+    { slot: 'root', when: { mode: 'marquee', variant: 'soft' }, expect: { bg: 'canvas.marquee', fg: 'info', radius: 'none' }, note: 'Edge (owner 2026-10-27): outline 1px dashed currentColor (canvas.selection), offset -1px, so it sits inside the rectangle; no box-shadow. soft is what an unset variant gives marquee and draw (the gate passes the spec default outline explicitly, so the row names it). The gateway has no probe for outline colour, so the probe reads the currentColor.' },
+    { slot: 'root', when: { mode: 'draw', variant: 'soft' }, expect: { bg: 'canvas.marquee', border: 'info', radius: 'xs' }, note: 'Border is 1.5px dashed canvas.selection.' },
+    { slot: 'label', when: { mode: 'draw' }, expect: { bg: 'info', fg: 'info-on', height: 18 } },
+    { slot: 'root', when: { mode: 'marquee', variant: 'soft', tone: 'danger' }, expect: { bg: 'canvas.marquee', fg: 'danger' }, note: 'The tint stays canvas.marquee; the tone sets the edge colour.' },
+    { slot: 'root', when: { mode: 'draw', variant: 'outline' }, expect: { bg: 'transparent', fg: 'info' } },
     { slot: 'label', when: { tone: 'danger' }, expect: { bg: 'danger.solid', fg: 'danger.on' } },
-    { slot: 'handle', when: { tone: 'danger' }, expect: { bg: 'canvas.handle', border: 'danger.graphic' }, note: 'The outline, handles and rotate ring are drawn in currentColor; the tone sets it.' },
+    { slot: 'handle', when: { tone: 'danger' }, expect: { bg: 'canvas.handle', border: 'danger' }, note: 'The outline, handles and rotate ring are drawn in currentColor; the tone sets it.' },
     { slot: 'root', when: { mode: 'hover', variant: 'soft' }, expect: { bg: 'canvas.marquee', edge: 'canvas.hover' } },
     { slot: 'root', when: { mode: 'hover', radius: 'lg' }, expect: { radius: 'md' } },
     { slot: 'root', when: { mode: 'hover', shadow: '2' }, expect: { shadow: '2' }, note: 'An explicit elevation replaces the hover ring (both are box-shadow).' },
@@ -83,7 +83,7 @@ export default defineSpec({
     ],
   },
   policies: ['P5', 'P6', 'P7'],
-  composition: { uses: ['canvas-ruler', 'canvas-guide', 'canvas-artboard', 'frame-label', 'floating-bar', 'zoom-control', 'canvas-hint', 'button'] },
+  composition: { uses: ['canvas-ruler', 'category-pink', 'canvas-artboard', 'frame-label', 'floating-bar', 'zoom-control', 'canvas-hint', 'button'] },
   examples: [{ id: 'overlay-set', title: 'Overlay set', doc: 'canvas-overlays#overlay-set' }],
   usage: [
     'Human selection is accent outline plus handles; agent work is spectrum rim plus scan band (AgentWorkArea). Never mix them on one object.',

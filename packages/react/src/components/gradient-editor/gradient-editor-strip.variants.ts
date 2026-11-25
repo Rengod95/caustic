@@ -29,42 +29,42 @@ export const gradientStripFrameVariants = cva('', {
  */
 export const gradientStripBarVariants = cva(
   [
-    'absolute inset-0 rounded-[inherit] in-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
-    'bg-[image:var(--gradient),conic-gradient(var(--cs-color-canvas-checker-b)_25%,var(--cs-color-canvas-checker-a)_0_50%,var(--cs-color-canvas-checker-b)_0_75%,var(--cs-color-canvas-checker-a)_0)]',
+    'absolute inset-0 rounded-[inherit] in-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+    'bg-[image:var(--gradient),conic-gradient(var(--cs-color-surface-muted)_25%,var(--cs-color-surface)_0_50%,var(--cs-color-surface-muted)_0_75%,var(--cs-color-surface)_0)]',
     'bg-size-[100%_100%,calc(var(--spacing) * 8)_calc(var(--spacing) * 8)]',
   ],
   {
     variants: {
       barTone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       barVariant: {
-        solid: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-ink-solid)]',
-        soft: 'shadow-[0_0_0_2px_var(--cs-color-neutral-soft)]',
+        solid: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-surface-inverse)]',
+        soft: 'shadow-[0_0_0_2px_var(--cs-color-surface-muted)]',
         outline: 'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]',
         ghost: 'shadow-none',
       },
     },
     compoundVariants: [
     // solid × tone
-    { barVariant: 'solid', barTone: 'accent', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-accent-solid)]' },
+    { barVariant: 'solid', barTone: 'accent', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-surface-inverse)]' },
     { barVariant: 'solid', barTone: 'success', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-success-solid)]' },
     { barVariant: 'solid', barTone: 'warning', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-warning-solid)]' },
     { barVariant: 'solid', barTone: 'danger', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-danger-solid)]' },
     { barVariant: 'solid', barTone: 'info', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-info-solid)]' },
-    { barVariant: 'solid', barTone: 'agent', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-agent-solid)]' },
+    { barVariant: 'solid', barTone: 'agent', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-surface-inverse)]' },
     // soft × tone
-    { barVariant: 'soft', barTone: 'accent', className: 'shadow-[0_0_0_2px_var(--cs-color-accent-soft)]' },
-    { barVariant: 'soft', barTone: 'success', className: 'shadow-[0_0_0_2px_var(--cs-color-success-soft)]' },
-    { barVariant: 'soft', barTone: 'warning', className: 'shadow-[0_0_0_2px_var(--cs-color-warning-soft)]' },
-    { barVariant: 'soft', barTone: 'danger', className: 'shadow-[0_0_0_2px_var(--cs-color-danger-soft)]' },
-    { barVariant: 'soft', barTone: 'info', className: 'shadow-[0_0_0_2px_var(--cs-color-info-soft)]' },
-    { barVariant: 'soft', barTone: 'agent', className: 'shadow-[0_0_0_2px_var(--cs-color-agent-soft)]' },
+    { barVariant: 'soft', barTone: 'accent', className: 'shadow-[0_0_0_2px_var(--cs-color-surface-muted)]' },
+    { barVariant: 'soft', barTone: 'success', className: 'shadow-[0_0_0_2px_var(--cs-color-success-wash)]' },
+    { barVariant: 'soft', barTone: 'warning', className: 'shadow-[0_0_0_2px_var(--cs-color-warning-wash)]' },
+    { barVariant: 'soft', barTone: 'danger', className: 'shadow-[0_0_0_2px_var(--cs-color-danger-wash)]' },
+    { barVariant: 'soft', barTone: 'info', className: 'shadow-[0_0_0_2px_var(--cs-color-info-wash)]' },
+    { barVariant: 'soft', barTone: 'agent', className: 'shadow-[0_0_0_2px_var(--cs-color-surface-muted)]' },
     // outline × tone
-    { barVariant: 'outline', barTone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-    { barVariant: 'outline', barTone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { barVariant: 'outline', barTone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-    { barVariant: 'outline', barTone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { barVariant: 'outline', barTone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-    { barVariant: 'outline', barTone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
+    { barVariant: 'outline', barTone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { barVariant: 'outline', barTone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+    { barVariant: 'outline', barTone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+    { barVariant: 'outline', barTone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+    { barVariant: 'outline', barTone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+    { barVariant: 'outline', barTone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
     ],
     defaultVariants: { barTone: 'neutral', barVariant: 'outline' },
   },
@@ -79,7 +79,7 @@ export const gradientStripStopVariants = cva(
 );
 
 export const gradientStripStemVariants = cva(
-  'pointer-events-none absolute top-0 left-1/2 h-8 w-2 -translate-x-1/2 bg-control-thumb shadow-[0_0_0_0.5px_var(--cs-color-swatch-edge)] in-data-[disabled]:bg-disabled-border',
+  'pointer-events-none absolute top-0 left-1/2 h-8 w-2 -translate-x-1/2 bg-control-thumb shadow-[0_0_0_0.5px_var(--cs-color-swatch-edge)] in-data-[disabled]:bg-border-subtle',
 );
 
 // The swatch is the batch thumb (owner 2026-10-27): no white ring, a swatch.edge hairline and the stronger thumb shadow

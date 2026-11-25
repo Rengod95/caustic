@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority';
 // Common props (lib/common-props.ts): radius, shadow and size on the root (size steps the gap between the canvas and the
 // stop list; the controls keep their own size); tone and variant on the preview frame (the gradient itself is data).
 export const gradientEditorVariants = cva(
-  'grid grid-cols-[repeat(auto-fit,minmax(min(100%,calc(var(--spacing) * 300)),1fr))] gap-16 text-body text-text-primary',
+  'grid grid-cols-[repeat(auto-fit,minmax(min(100%,calc(var(--spacing) * 300)),1fr))] gap-16 text-body text-text',
   {
     variants: {
       radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
@@ -24,7 +24,7 @@ export const gradientStripSlotVariants = cva('mt-10');
 export const gradientPreviewVariants = cva([
   'relative h-gradient-preview-h touch-none rounded-md select-none',
   'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]',
-  'bg-[image:var(--gradient),conic-gradient(var(--cs-color-canvas-checker-b)_25%,var(--cs-color-canvas-checker-a)_0_50%,var(--cs-color-canvas-checker-b)_0_75%,var(--cs-color-canvas-checker-a)_0)]',
+  'bg-[image:var(--gradient),conic-gradient(var(--cs-color-surface-muted)_25%,var(--cs-color-surface)_0_50%,var(--cs-color-surface-muted)_0_75%,var(--cs-color-surface)_0)]',
   'bg-size-[100%_100%,calc(var(--spacing) * 10)_calc(var(--spacing) * 10)]',
 ], {
   // outline (default) is today's 1px swatch.edge frame (a tone takes its border). solid is a 2px graphic frame, soft keeps
@@ -34,26 +34,26 @@ export const gradientPreviewVariants = cva([
     variant: { solid: '', soft: '', outline: '', ghost: '' },
   },
   compoundVariants: [
-    { variant: 'solid', tone: 'neutral', className: 'shadow-[inset_0_0_0_2px_var(--cs-color-neutral-graphic)]' },
-    { variant: 'solid', tone: 'accent', className: 'shadow-[inset_0_0_0_2px_var(--cs-color-accent-graphic)]' },
-    { variant: 'solid', tone: 'success', className: 'shadow-[inset_0_0_0_2px_var(--cs-color-success-graphic)]' },
-    { variant: 'solid', tone: 'warning', className: 'shadow-[inset_0_0_0_2px_var(--cs-color-warning-graphic)]' },
-    { variant: 'solid', tone: 'danger', className: 'shadow-[inset_0_0_0_2px_var(--cs-color-danger-graphic)]' },
-    { variant: 'solid', tone: 'info', className: 'shadow-[inset_0_0_0_2px_var(--cs-color-info-graphic)]' },
-    { variant: 'solid', tone: 'agent', className: 'shadow-[inset_0_0_0_2px_var(--cs-color-agent-graphic)]' },
-    { variant: 'soft', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),0_0_0_2px_var(--cs-color-neutral-track)]' },
-    { variant: 'soft', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),0_0_0_2px_var(--cs-color-accent-soft)]' },
-    { variant: 'soft', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),0_0_0_2px_var(--cs-color-success-soft)]' },
-    { variant: 'soft', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),0_0_0_2px_var(--cs-color-warning-soft)]' },
-    { variant: 'soft', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),0_0_0_2px_var(--cs-color-danger-soft)]' },
-    { variant: 'soft', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),0_0_0_2px_var(--cs-color-info-soft)]' },
-    { variant: 'soft', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),0_0_0_2px_var(--cs-color-agent-soft)]' },
-    { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-    { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-    { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-    { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
+    { variant: 'solid', tone: 'neutral', className: 'shadow-[inset_0_0_0_2px_var(--cs-color-text-tertiary)]' },
+    { variant: 'solid', tone: 'accent', className: 'shadow-[inset_0_0_0_2px_var(--cs-color-text)]' },
+    { variant: 'solid', tone: 'success', className: 'shadow-[inset_0_0_0_2px_var(--cs-color-success)]' },
+    { variant: 'solid', tone: 'warning', className: 'shadow-[inset_0_0_0_2px_var(--cs-color-warning)]' },
+    { variant: 'solid', tone: 'danger', className: 'shadow-[inset_0_0_0_2px_var(--cs-color-danger)]' },
+    { variant: 'solid', tone: 'info', className: 'shadow-[inset_0_0_0_2px_var(--cs-color-info)]' },
+    { variant: 'solid', tone: 'agent', className: 'shadow-[inset_0_0_0_2px_var(--cs-color-text-tertiary)]' },
+    { variant: 'soft', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),0_0_0_2px_var(--cs-color-fill-pressed)]' },
+    { variant: 'soft', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),0_0_0_2px_var(--cs-color-surface-muted)]' },
+    { variant: 'soft', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),0_0_0_2px_var(--cs-color-success-wash)]' },
+    { variant: 'soft', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),0_0_0_2px_var(--cs-color-warning-wash)]' },
+    { variant: 'soft', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),0_0_0_2px_var(--cs-color-danger-wash)]' },
+    { variant: 'soft', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),0_0_0_2px_var(--cs-color-info-wash)]' },
+    { variant: 'soft', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),0_0_0_2px_var(--cs-color-surface-muted)]' },
+    { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+    { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+    { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+    { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+    { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
     { variant: 'ghost', tone: 'neutral', className: 'shadow-none' },
     { variant: 'ghost', tone: 'accent', className: 'shadow-none' },
     { variant: 'ghost', tone: 'success', className: 'shadow-none' },
@@ -82,9 +82,9 @@ export const gradientHandleVariants = cva(
   {
     variants: {
       end: {
-        false: 'bg-canvas-handle shadow-thumb-sm focus-visible:shadow-focus data-[on-stop]:not-focus-visible:shadow-none data-[disabled]:bg-disabled-fill data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
+        false: 'bg-canvas-handle shadow-thumb-sm focus-visible:shadow-focus data-[on-stop]:not-focus-visible:shadow-none data-[disabled]:bg-surface-muted data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
         // The ring is --ring wide: 3px, 2px inside a stop diamond.
-        true: '[--ring:calc(var(--spacing) * 3)] data-[on-stop]:[--ring:calc(var(--spacing) * 2)] bg-transparent shadow-[inset_0_0_0_var(--ring)_var(--cs-color-canvas-handle),var(--cs-elevation-thumb-sm)] focus-visible:shadow-[inset_0_0_0_var(--ring)_var(--cs-color-canvas-handle),var(--cs-focus)] data-[on-stop]:not-focus-visible:shadow-[inset_0_0_0_var(--ring)_var(--cs-color-canvas-handle)] data-[disabled]:shadow-[inset_0_0_0_3px_var(--cs-color-disabled-fill),inset_0_0_0_4px_var(--cs-color-disabled-border)]',
+        true: '[--ring:calc(var(--spacing) * 3)] data-[on-stop]:[--ring:calc(var(--spacing) * 2)] bg-transparent shadow-[inset_0_0_0_var(--ring)_var(--cs-color-canvas-handle),var(--cs-elevation-thumb-sm)] focus-visible:shadow-[inset_0_0_0_var(--ring)_var(--cs-color-canvas-handle),var(--cs-focus)] data-[on-stop]:not-focus-visible:shadow-[inset_0_0_0_var(--ring)_var(--cs-color-canvas-handle)] data-[disabled]:shadow-[inset_0_0_0_3px_var(--cs-color-surface-muted),inset_0_0_0_4px_var(--cs-color-border-subtle)]',
       },
       // A mixed handle has no position to show; it stays reachable and appears while focused.
       mixed: { true: 'opacity-0 focus-visible:opacity-100', false: '' },
@@ -98,12 +98,12 @@ export const gradientHandleVariants = cva(
 export const gradientDotVariants = cva([
   'absolute top-(--dy) left-(--dx) size-14 -translate-1/2 rotate-45 cursor-grab touch-none rounded-xs bg-(--stop-color) transition-control active:cursor-grabbing',
   'shadow-[0_0_0_1.5px_var(--cs-color-canvas-handle),var(--cs-elevation-thumb),var(--cs-elevation-thumb-sm)]',
-  'data-[selected]:shadow-[0_0_0_1.5px_var(--cs-color-canvas-handle),0_0_0_3px_var(--cs-color-selection-fill),var(--cs-elevation-thumb),var(--cs-elevation-thumb-sm)]',
+  'data-[selected]:shadow-[0_0_0_1.5px_var(--cs-color-canvas-handle),0_0_0_3px_var(--cs-color-surface-inverse),var(--cs-elevation-thumb),var(--cs-elevation-thumb-sm)]',
   'data-[disabled]:pointer-events-none',
 ]);
 
 export const gradientReadoutVariants = cva(
-  'glass glass-thick pointer-events-none absolute top-(--ry) left-(--rx) -translate-x-1/2 -translate-y-[calc(100%+var(--spacing) * 12)] rounded-sm px-8 py-4 text-center font-mono text-code-sm whitespace-nowrap text-text-primary',
+  'glass glass-thick pointer-events-none absolute top-(--ry) left-(--rx) -translate-x-1/2 -translate-y-[calc(100%+var(--spacing) * 12)] rounded-sm px-8 py-4 text-center font-mono text-code-sm whitespace-nowrap text-text',
 );
 
 export const gradientControlsVariants = cva('mt-14 flex items-center justify-between gap-8');
@@ -117,7 +117,7 @@ export const gradientSectionTitleVariants = cva('text-caption font-semibold text
 /** One stop row. The selected row inverts (selected utility: ink fill, paper text, no edge); in a disabled editor it drops the inversion to disabled.fill.
  *  A row added after the first render rises once (enter); a removed row plays its exit and takes no pointer (leaving). */
 export const gradientRowVariants = cva(
-  'transition-control grid grid-cols-[calc(var(--spacing) * 64)_auto_1fr_auto] items-center gap-6 rounded-sm p-2 data-[selected]:not-in-data-[disabled]:selected in-data-[disabled]:data-[selected]:bg-disabled-fill',
+  'transition-control grid grid-cols-[calc(var(--spacing) * 64)_auto_1fr_auto] items-center gap-6 rounded-sm p-2 data-[selected]:not-in-data-[disabled]:selected in-data-[disabled]:data-[selected]:bg-surface-muted',
   {
     variants: {
       enter: { true: 'animate-rise', false: '' },

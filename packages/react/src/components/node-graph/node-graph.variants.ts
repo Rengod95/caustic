@@ -43,12 +43,12 @@ export const nodeGraphWireEndVariants = cva('', {
 
 // Edge label: sits on the wire's midpoint over a canvas-coloured plate so the wire does not run through the text.
 export const nodeGraphLabelVariants = cva(
-  'pointer-events-none absolute z-[1] -translate-x-1/2 -translate-y-1/2 top-(--label-y) left-(--label-x) whitespace-nowrap rounded-xs bg-[var(--graph-plate,var(--cs-color-bg-canvas))] px-4 font-ui text-caption font-normal',
+  'pointer-events-none absolute z-[1] -translate-x-1/2 -translate-y-1/2 top-(--label-y) left-(--label-x) whitespace-nowrap rounded-xs bg-[var(--graph-plate,var(--cs-color-bg-sunken))] px-4 font-ui text-caption font-normal',
   {
     variants: {
       state: {
-        idle: 'text-text-tertiary', done: 'text-text-tertiary', active: 'text-text-primary', draft: 'text-text-secondary',
-        invalid: 'text-danger-text', muted: 'text-disabled-text',
+        idle: 'text-text-tertiary', done: 'text-text-tertiary', active: 'text-text', draft: 'text-text-secondary',
+        invalid: 'text-danger-text', muted: 'text-text-disabled',
       },
     },
     defaultVariants: { state: 'idle' },
@@ -66,9 +66,9 @@ export const graphNodeVariants = cva(
       // outline = surface.base + border.default hairline + elevation 1 (lifted off the dot grid); solid = surface.raised, no
       // hairline; soft = neutral.well; ghost = a drop place: dashed border.strong edge, no fill.
       variant: {
-        outline: 'bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-default),var(--cs-elevation-1)]',
+        outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-elevation-1)]',
         solid: 'bg-surface-raised shadow-1',
-        soft: 'bg-neutral-well',
+        soft: 'bg-bg-sunken',
         ghost: 'bg-transparent outline-dashed outline-1 -outline-offset-1 outline-border-strong',
       },
       // idle; active = the run is here (tone ring 1.5px); done = ran (name steps to secondary); failed and invalid = the danger
@@ -77,8 +77,8 @@ export const graphNodeVariants = cva(
         idle: '',
         active: 'shadow-[inset_0_0_0_1.5px_var(--tone-solid),var(--cs-elevation-2)]',
         done: '',
-        failed: 'bg-danger-tint shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-danger-border),var(--cs-focus)]',
-        invalid: 'bg-danger-tint shadow-[inset_0_0_0_1px_var(--cs-color-danger-border-strong)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-danger-border-strong),var(--cs-focus)]',
+        failed: 'bg-danger-wash shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]',
+        invalid: 'bg-danger-wash shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]',
         dimmed: 'opacity-64',
       },
       selected: { true: 'shadow-[inset_0_0_0_1.5px_var(--tone-solid),var(--cs-elevation-1)]', false: '' },
@@ -89,7 +89,7 @@ export const graphNodeVariants = cva(
 
 export const graphNodeHeadVariants = cva('flex min-w-0 items-center gap-6');
 export const graphNodeTitleVariants = cva(
-  'min-w-0 flex-1 truncate text-small font-medium text-text-primary group-data-[state=done]/node:text-text-secondary group-data-[state=invalid]/node:text-danger-text group-data-[state=failed]/node:text-danger-text',
+  'min-w-0 flex-1 truncate text-small font-medium text-text group-data-[state=done]/node:text-text-secondary group-data-[state=invalid]/node:text-danger-text group-data-[state=failed]/node:text-danger-text',
 );
 export const graphNodeMetaVariants = cva('flex-none truncate text-caption font-normal text-text-tertiary');
 
@@ -97,13 +97,13 @@ export const graphNodeMetaVariants = cva('flex-none truncate text-caption font-n
 export const graphNodeIconVariants = cva('inline-grid size-20 flex-none place-items-center rounded-sm [&_svg]:size-icon-xs', {
   variants: {
     tone: {
-      neutral: 'bg-neutral-track text-text-tertiary',
-      accent: 'bg-accent-soft text-accent-text',
-      success: 'bg-success-soft text-success-text',
-      warning: 'bg-warning-soft text-warning-text',
-      danger: 'bg-danger-soft text-danger-text',
-      info: 'bg-info-soft text-info-text',
-      agent: 'bg-agent-soft text-agent-text',
+      neutral: 'bg-fill-pressed text-text-tertiary',
+      accent: 'bg-surface-muted text-text',
+      success: 'bg-success-wash text-success-text',
+      warning: 'bg-warning-wash text-warning-text',
+      danger: 'bg-danger-wash text-danger-text',
+      info: 'bg-info-wash text-info-text',
+      agent: 'bg-surface-muted text-text-secondary',
     },
   },
   defaultVariants: { tone: 'neutral' },
@@ -114,7 +114,7 @@ export const graphPortVariants = cva('relative flex min-h-18 min-w-0 items-cente
     // top and bottom ports sit on the node's top or bottom edge (centred) and carry no visible label: give children an
     // sr-only name. The row takes no space in the node.
     side: { start: '', end: 'flex-row-reverse text-end', top: 'absolute inset-x-0 top-0 h-0 min-h-0 overflow-visible', bottom: 'absolute inset-x-0 bottom-0 h-0 min-h-0 overflow-visible' },
-    state: { idle: '', connected: '', target: 'text-text-primary', invalid: 'text-danger-text', active: 'text-text-primary', off: 'text-text-tertiary' },
+    state: { idle: '', connected: '', target: 'text-text', invalid: 'text-danger-text', active: 'text-text', off: 'text-text-tertiary' },
   },
   defaultVariants: { side: 'start', state: 'idle' },
 });
@@ -126,9 +126,9 @@ export const graphPortDotVariants = cva('absolute size-8 rounded-full transition
   variants: {
     side: { start: 'top-1/2 -left-14 -translate-y-1/2', end: 'top-1/2 -right-14 -translate-y-1/2', top: '-top-4 left-1/2 -translate-x-1/2', bottom: '-bottom-4 left-1/2 -translate-x-1/2' },
     state: {
-      idle: 'bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-control)]',
+      idle: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]',
       connected: 'bg-border-strong',
-      target: 'scale-150 bg-surface-base shadow-[inset_0_0_0_1.5px_var(--tone-solid),0_0_0_3px_color-mix(in_oklab,var(--tone-solid)_22%,transparent)]',
+      target: 'scale-150 bg-surface shadow-[inset_0_0_0_1.5px_var(--tone-solid),0_0_0_3px_color-mix(in_oklab,var(--tone-solid)_22%,transparent)]',
       invalid: 'bg-danger-solid',
       active: 'bg-(--tone-solid)',
       off: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
@@ -140,13 +140,13 @@ export const graphPortDotVariants = cva('absolute size-8 rounded-full transition
 export const nodeGraphToneVariants = cva('', {
   variants: {
     tone: {
-      neutral: '[--tone-solid:var(--cs-color-neutral-solid)]',
-      accent: '[--tone-solid:var(--cs-color-accent-solid)]',
+      neutral: '[--tone-solid:var(--cs-color-text-secondary)]',
+      accent: '[--tone-solid:var(--cs-color-surface-inverse)]',
       success: '[--tone-solid:var(--cs-color-success-solid)]',
       warning: '[--tone-solid:var(--cs-color-warning-solid)]',
       danger: '[--tone-solid:var(--cs-color-danger-solid)]',
       info: '[--tone-solid:var(--cs-color-info-solid)]',
-      agent: '[--tone-solid:var(--cs-color-agent-solid)]',
+      agent: '[--tone-solid:var(--cs-color-surface-inverse)]',
     },
   },
   defaultVariants: { tone: 'accent' },

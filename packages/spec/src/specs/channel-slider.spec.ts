@@ -51,7 +51,7 @@ export default defineSpec({
   styles: [
     { slot: 'root', expect: { gap: 12 } },
     { slot: 'well', expect: { height: 'control-xl', width: 'control-xl', radius: 'md', edge: 'border.subtle' }, note: 'Fill is the current oklch color (owner 2026-10-27: the swatch is the one place that shows the whole colour, so it is larger than the 32px specimen). Specimen hairline is oklch(0 0 0 / .1).' },
-    { slot: 'readout', expect: { text: 'body', fg: 'text.primary', gap: 10 }, note: 'Owner 2026-10-27: the mono oklch() string read as dated; the readout is channel pairs with tertiary letters.' },
+    { slot: 'readout', expect: { text: 'body', fg: 'text', gap: 10 }, note: 'Owner 2026-10-27: the mono oklch() string read as dated; the readout is channel pairs with tertiary letters.' },
     { slot: 'rows', expect: { gap: 12 } },
     { slot: 'note', expect: { text: 'caption', fg: 'text.tertiary' }, note: 'Specimen line-height is 17px (hint is 18px).' },
     { slot: 'root', when: { radius: 'xl' }, expect: { radius: 'md' } },

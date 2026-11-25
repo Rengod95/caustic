@@ -139,7 +139,7 @@ const gestureKeys = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 
 const types: GradientType[] = ['linear', 'radial', 'angular'];
 const radialLike = (t: GradientEditorType) => t === 'radial' || t === 'diamond';
 const paintable = (v: GradientEditorValue): GradientValue => ({ ...v, type: v.type === 'diamond' ? 'radial' : v.type });
-const hatch = 'repeating-linear-gradient(135deg, var(--cs-color-neutral-selected) 0 6px, transparent 6px 12px)';
+const hatch = 'repeating-linear-gradient(135deg, var(--cs-color-fill-selected) 0 6px, transparent 6px 12px)';
 
 const flagged = (flags: boolean | GradientEditorFieldFlags | undefined, field: GradientEditorField) => flags === true || (typeof flags === 'object' && flags[field] === true);
 /** Attributes of a control whose field is being written elsewhere. */

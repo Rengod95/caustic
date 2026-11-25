@@ -18,19 +18,19 @@ const known = new Set(['danger-soft', 'danger-solid', 'danger-text', 'danger-on'
 const v = (body: string): Source[] => [{ rel: 'x/x.variants.ts', text: `import { cva } from 'class-variance-authority';\n${body}\n`, fixture: false }];
 const fx = (body: string): Source[] => [{ rel: 'x/x.fixture.tsx', text: body, fixture: true }];
 interface RuleCase { rule: RuleId; name: string; id?: string; src?: Source[]; css?: string; hit: boolean }
-const css = (text: string, on: string, soft: string, graphic: string) => `:root {\n  --cs-color-surface-base: oklch(1 0 0);\n  --cs-danger-text: ${text};\n  --cs-danger-soft: oklch(0.935 0.034 25);\n  --cs-danger-soft-hover: ${soft};\n  --cs-danger-solid: oklch(0.54 0.13 25);\n  --cs-danger-on: ${on};\n  --cs-danger-graphic: ${graphic};\n}\n`;
+const css = (text: string, on: string, soft: string, graphic: string) => `:root {\n  --cs-color-surface: oklch(1 0 0);\n  --cs-danger-text: ${text};\n  --cs-danger-soft: oklch(0.935 0.034 25);\n  --cs-danger-soft-hover: ${soft};\n  --cs-danger-solid: oklch(0.54 0.13 25);\n  --cs-danger-on: ${on};\n  --cs-danger-graphic: ${graphic};\n}\n`;
 const ruleCases: RuleCase[] = [
-  { rule: 'CL1', hit: false, name: 'slot tokens only', src: v("export const x = cva('bg-danger-soft text-danger-text hover:bg-danger-soft-hover shadow-[inset_0_0_0_1px_var(--cs-danger-border)]');") },
+  { rule: 'CL1', hit: false, name: 'slot tokens only', src: v("export const x = cva('bg-danger-wash text-danger-text hover:bg-danger-wash shadow-[inset_0_0_0_1px_var(--cs-danger-border)]');") },
   { rule: 'CL1', hit: true, name: 'legacy alias fill-pressed', src: v("export const x = cva('bg-transparent hover:bg-fill-pressed');") },
   { rule: 'CL1', hit: true, name: 'ramp step read directly', src: v("export const x = cva('shadow-[inset_0_0_0_1px_var(--cs-danger-light-7)]');") },
-  { rule: 'CL2', hit: false, name: 'disabled as colour', src: v("export const x = cva('disabled:bg-disabled-fill disabled:text-disabled-text data-[disabled]:pointer-events-none');") },
+  { rule: 'CL2', hit: false, name: 'disabled as colour', src: v("export const x = cva('disabled:bg-surface-muted disabled:text-text-disabled data-[disabled]:pointer-events-none');") },
   { rule: 'CL2', hit: true, name: 'disabled:opacity-42', src: v("export const x = cva('disabled:pointer-events-none disabled:opacity-42');") },
   { rule: 'CL2', hit: true, name: 'cn(disabled && opacity)', src: [{ rel: 'x/x.tsx', text: "import { cn } from '../../lib/cn.ts';\nexport const X = ({ disabled }: { disabled?: boolean }) => <div className={cn('flex', disabled && 'opacity-42')} />;\n", fixture: false }] },
-  { rule: 'CL3', hit: false, name: 'soft hover stays soft', src: v("export const x = cva('', { variants: { tone: { danger: 'bg-danger-soft hover:bg-danger-soft-hover active:bg-danger-soft-pressed', ghost: 'bg-transparent hover:bg-neutral-hover' } } });") },
-  { rule: 'CL3', hit: true, name: 'danger soft -> solid on hover', src: v("export const x = cva('', { variants: { tone: { danger: 'bg-danger-soft text-danger-text hover:bg-danger-solid hover:text-danger-on' } } });") },
-  { rule: 'CL3', hit: true, name: 'pressed chip turns ink', src: v("export const x = cva('aria-pressed:bg-ink-solid', { variants: { tone: { danger: 'bg-danger-soft text-danger-text' } } });") },
+  { rule: 'CL3', hit: false, name: 'soft hover stays soft', src: v("export const x = cva('', { variants: { tone: { danger: 'bg-danger-wash hover:bg-danger-wash active:bg-danger-wash', ghost: 'bg-transparent hover:bg-fill-hover' } } });") },
+  { rule: 'CL3', hit: true, name: 'danger soft -> solid on hover', src: v("export const x = cva('', { variants: { tone: { danger: 'bg-danger-wash text-danger-text hover:bg-danger-solid hover:text-danger-on' } } });") },
+  { rule: 'CL3', hit: true, name: 'pressed chip turns ink', src: v("export const x = cva('aria-pressed:bg-surface-inverse', { variants: { tone: { danger: 'bg-danger-wash text-danger-text' } } });") },
   { rule: 'CL4', hit: false, name: 'selection edge + focus on focus only', src: v("export const x = cva('aria-checked:shadow-[inset_0_0_0_1px_var(--cs-selection-edge)] focus-visible:shadow-focus aria-checked:focus-visible:shadow-focus');") },
-  { rule: 'CL4', hit: true, name: 'selected drawn with focus-field', src: v("export const x = cva('data-[state=checked]:bg-accent-soft data-[state=checked]:shadow-[var(--cs-focus-field)]');") },
+  { rule: 'CL4', hit: true, name: 'selected drawn with focus-field', src: v("export const x = cva('data-[state=checked]:bg-surface-muted data-[state=checked]:shadow-[var(--cs-focus-field)]');") },
   { rule: 'CL5', hit: false, name: 'invalid edge + focus ring together', src: v("export const x = cva('focus-within:shadow-[var(--cs-focus-field)] data-[invalid]:shadow-[inset_0_0_0_1px_var(--cs-danger-border-strong)] data-[invalid]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-danger-border-strong),var(--cs-focus)]');") },
   { rule: 'CL5', hit: true, name: 'invalid erases focus', src: v("export const x = cva('focus-within:shadow-[var(--cs-focus-field)] data-[invalid]:shadow-[inset_0_0_0_1px_var(--cs-danger-border-strong)] data-[invalid]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-danger-border-strong)]');") },
   { rule: 'CL5', hit: true, name: 'invalid and focus fight over box-shadow', src: v("export const x = cva('focus-visible:shadow-[var(--cs-focus-field)] data-[invalid]:shadow-[inset_0_0_0_1px_var(--cs-danger-border-strong)]');") },
@@ -58,17 +58,17 @@ const V = join(comp, 'button.variants.ts'), C = join(comp, 'button.tsx'), I = jo
 
 interface Mutation { name: string; file: string; from: string; to: string; expect: string[]; skip?: string }
 const mutations: Mutation[] = [
-  { name: 'literal color', file: V, from: 'bg-ink-solid text-ink-on', to: 'bg-[#111318] text-ink-on', expect: ['G2:arbitrary-value', 'G3:tokens'], skip: 'G4' },
-  { name: 'non-token color', file: V, from: 'bg-danger-soft text-danger-text', to: 'bg-red-500 text-danger-text', expect: ['G2:non-token-class'], skip: 'G4' },
-  { name: 'wrong hover token', file: V, from: 'hover:bg-ink-solid-hover', to: 'hover:bg-ink-solid', expect: ['G3:tokens'], skip: 'G4' },
+  { name: 'literal color', file: V, from: 'bg-surface-inverse text-text-inverse', to: 'bg-[#111318] text-text-inverse', expect: ['G2:arbitrary-value', 'G3:tokens'], skip: 'G4' },
+  { name: 'non-token color', file: V, from: 'bg-danger-wash text-danger-text', to: 'bg-red-500 text-danger-text', expect: ['G2:non-token-class'], skip: 'G4' },
+  { name: 'wrong hover token', file: V, from: 'hover:bg-surface-inverse', to: 'hover:bg-surface-inverse', expect: ['G3:tokens'], skip: 'G4' },
   { name: 'off-scale padding', file: V, from: 'h-control-lg gap-1.5 px-3', to: 'h-control-lg gap-1.5 px-9', expect: ['G2:space-scale', 'G3:tokens'] }, // 36px: between scale steps 8 and 10
   { name: 'wrong radius', file: V, from: 'h-control-lg gap-1.5 px-3 text-ui-strong rounded-md', to: 'h-control-lg gap-1.5 px-3 text-ui-strong rounded-xl', expect: ['G3:tokens'], skip: 'G4' },
   { name: 'missing variant value', file: V, from: "        ghost: 'bg-transparent", to: "        quiet: 'bg-transparent", expect: ['G2:variants'], skip: 'G4' },
-  { name: 'spectrum outside agent', file: V, from: "ink: 'bg-ink-solid", to: "ink: 'agent-rim bg-ink-solid", expect: ['G5:P2 spectrum'], skip: 'G4' },
-  { name: 'gradient on a button', file: V, from: "secondary: 'bg-control-raised", to: "secondary: 'bg-linear-to-b bg-control-raised", expect: ['G5:P3 flat'], skip: 'G4' },
-  { name: 'dark: variant', file: V, from: 'hover:bg-control-raised-hover', to: 'hover:bg-control-raised-hover dark:bg-ink-solid', expect: ['G2:no-dark-variant'], skip: 'G4' },
+  { name: 'spectrum outside agent', file: V, from: "ink: 'bg-surface-inverse", to: "ink: 'agent-rim bg-surface-inverse", expect: ['G5:P2 spectrum'], skip: 'G4' },
+  { name: 'gradient on a button', file: V, from: "secondary: 'bg-surface-raised", to: "secondary: 'bg-linear-to-b bg-surface-raised", expect: ['G5:P3 flat'], skip: 'G4' },
+  { name: 'dark: variant', file: V, from: 'hover:bg-surface-raised', to: 'hover:bg-surface-raised dark:bg-surface-inverse', expect: ['G2:no-dark-variant'], skip: 'G4' },
   { name: 'spacing calc loophole', file: V, from: 'h-control-lg gap-1.5 px-3', to: 'h-control-lg gap-1.5 px-[calc(var(--spacing)*7)]', expect: ['G2:space-scale'], skip: 'G3,G4,G5' },
-  { name: 'misspelt token variable', file: V, from: 'bg-danger-soft text-danger-text', to: 'bg-[var(--cs-color-danger-sofft)] text-danger-text', expect: ['G2:unknown-var'], skip: 'G3,G4,G5' },
+  { name: 'misspelt token variable', file: V, from: 'bg-danger-wash text-danger-text', to: 'bg-[var(--cs-color-danger-sofft)] text-danger-text', expect: ['G2:unknown-var'], skip: 'G3,G4,G5' },
   { name: 'missing data-slot', file: C, from: 'data-slot="button"\n', to: '\n', expect: ['G2:data-slot', 'G3:anatomy'], skip: 'G4' },
   { name: 'loading does not block click', file: C, from: 'onClick={inert ? undefined : onClick}', to: 'onClick={disabled ? undefined : onClick}', expect: ['G3:behavior'], skip: 'G4' },
   { name: 'component not exported', file: I, from: 'export { Button, type ButtonProps }', to: 'export { type ButtonProps }', expect: ['G6:export'], skip: 'G3,G4,G5' },

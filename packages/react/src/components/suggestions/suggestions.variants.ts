@@ -10,7 +10,7 @@ export const suggestionsVariants = cva('grid grid-cols-[repeat(auto-fit,minmax(v
 // settles scale on the spring, so the colour changes snap.
 export const suggestionVariants = cva(
   [
-    'animate-rise stagger grid min-w-0 cursor-pointer gap-4 rounded-toolbar px-12 py-10 text-left text-body text-text-primary',
+    'animate-rise stagger grid min-w-0 cursor-pointer gap-4 rounded-toolbar px-12 py-10 text-left text-body text-text',
     'outline-none transition-[scale] ease-spring duration-spring press focus-visible:shadow-focus',
   ],
   {
@@ -20,16 +20,16 @@ export const suggestionVariants = cva(
         solid: 'bg-(--tone-solid) text-(--tone-on) hover:bg-(--tone-solid-hover) [&_[data-slot=suggestions-icon]]:text-(--tone-on) [&_[data-slot=suggestions-hint]]:text-(--tone-on)',
         soft: 'bg-(--tone-soft) [&_[data-slot=suggestions-icon]]:text-(--tone-text)',
         outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--tone-border)] [&_[data-slot=suggestions-icon]]:text-(--tone-text)',
-        ghost: 'bg-transparent hover:bg-neutral-hover',
+        ghost: 'bg-transparent hover:bg-fill-hover',
       },
       tone: {
-      neutral: '[--tone-solid:var(--cs-color-neutral-solid)] [--tone-solid-hover:var(--cs-color-neutral-solid-hover)] [--tone-on:var(--cs-color-neutral-on)] [--tone-soft:var(--cs-color-neutral-soft)] [--tone-border:var(--cs-color-neutral-border)] [--tone-text:var(--cs-color-neutral-text)]',
-      accent: '[--tone-solid:var(--cs-color-accent-solid)] [--tone-solid-hover:var(--cs-color-accent-solid-hover)] [--tone-on:var(--cs-color-accent-on)] [--tone-soft:var(--cs-color-accent-soft)] [--tone-border:var(--cs-color-accent-border)] [--tone-text:var(--cs-color-accent-text)]',
-      success: '[--tone-solid:var(--cs-color-success-solid)] [--tone-solid-hover:var(--cs-color-success-solid-hover)] [--tone-on:var(--cs-color-success-on)] [--tone-soft:var(--cs-color-success-soft)] [--tone-border:var(--cs-color-success-border)] [--tone-text:var(--cs-color-success-text)]',
-      warning: '[--tone-solid:var(--cs-color-warning-solid)] [--tone-solid-hover:var(--cs-color-warning-solid-hover)] [--tone-on:var(--cs-color-warning-on)] [--tone-soft:var(--cs-color-warning-soft)] [--tone-border:var(--cs-color-warning-border)] [--tone-text:var(--cs-color-warning-text)]',
-      danger: '[--tone-solid:var(--cs-color-danger-solid)] [--tone-solid-hover:var(--cs-color-danger-solid-hover)] [--tone-on:var(--cs-color-danger-on)] [--tone-soft:var(--cs-color-danger-soft)] [--tone-border:var(--cs-color-danger-border)] [--tone-text:var(--cs-color-danger-text)]',
-      info: '[--tone-solid:var(--cs-color-info-solid)] [--tone-solid-hover:var(--cs-color-info-solid-hover)] [--tone-on:var(--cs-color-info-on)] [--tone-soft:var(--cs-color-info-soft)] [--tone-border:var(--cs-color-info-border)] [--tone-text:var(--cs-color-info-text)]',
-      agent: '[--tone-solid:var(--cs-color-agent-solid)] [--tone-solid-hover:var(--cs-color-agent-solid-hover)] [--tone-on:var(--cs-color-agent-on)] [--tone-soft:var(--cs-color-agent-soft)] [--tone-border:var(--cs-color-agent-border)] [--tone-text:var(--cs-color-agent-text)]',
+      neutral: '[--tone-solid:var(--cs-color-text-secondary)] [--tone-solid-hover:var(--cs-color-text-secondary)] [--tone-on:var(--cs-color-text-inverse)] [--tone-soft:var(--cs-color-surface-muted)] [--tone-border:var(--cs-color-border)] [--tone-text:var(--cs-color-text)]',
+      accent: '[--tone-solid:var(--cs-color-surface-inverse)] [--tone-solid-hover:var(--cs-color-surface-inverse)] [--tone-on:var(--cs-color-text-inverse)] [--tone-soft:var(--cs-color-surface-muted)] [--tone-border:var(--cs-color-border)] [--tone-text:var(--cs-color-text)]',
+      success: '[--tone-solid:var(--cs-color-success-solid)] [--tone-solid-hover:var(--cs-color-success-solid)] [--tone-on:var(--cs-color-success-on)] [--tone-soft:var(--cs-color-success-wash)] [--tone-border:var(--cs-color-success-edge)] [--tone-text:var(--cs-color-success-text)]',
+      warning: '[--tone-solid:var(--cs-color-warning-solid)] [--tone-solid-hover:var(--cs-color-warning-solid)] [--tone-on:var(--cs-color-warning-on)] [--tone-soft:var(--cs-color-warning-wash)] [--tone-border:var(--cs-color-warning-edge)] [--tone-text:var(--cs-color-warning-text)]',
+      danger: '[--tone-solid:var(--cs-color-danger-solid)] [--tone-solid-hover:var(--cs-color-danger-solid)] [--tone-on:var(--cs-color-danger-on)] [--tone-soft:var(--cs-color-danger-wash)] [--tone-border:var(--cs-color-danger-edge)] [--tone-text:var(--cs-color-danger-text)]',
+      info: '[--tone-solid:var(--cs-color-info-solid)] [--tone-solid-hover:var(--cs-color-info-solid)] [--tone-on:var(--cs-color-info-on)] [--tone-soft:var(--cs-color-info-wash)] [--tone-border:var(--cs-color-info-edge)] [--tone-text:var(--cs-color-info-text)]',
+      agent: '[--tone-solid:var(--cs-color-surface-inverse)] [--tone-solid-hover:var(--cs-color-surface-inverse)] [--tone-on:var(--cs-color-text-inverse)] [--tone-soft:var(--cs-color-surface-muted)] [--tone-border:var(--cs-color-border)] [--tone-text:var(--cs-color-text-secondary)]',
       },
       size: {
         xs: 'gap-2 px-8 py-6 text-small font-medium',

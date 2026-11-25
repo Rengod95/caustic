@@ -6,7 +6,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
  * 3, or the tone's border 6 edge; a hue on solid draws its border 6); a hue colours nothing else; radius and shadow
  * shape the panel. size steps the finding rows (policyFindingsFindingVariants).
  */
-export const policyFindingsVariants = cva('grid gap-14 font-ui text-body text-text-primary', {
+export const policyFindingsVariants = cva('grid gap-14 font-ui text-body text-text', {
   variants: {
     tone: {
       neutral: '',
@@ -23,26 +23,26 @@ export const policyFindingsVariants = cva('grid gap-14 font-ui text-body text-te
   },
   compoundVariants: [
     { variant: 'solid', tone: 'neutral', className: 'bg-surface-raised p-12 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]' },
-    { variant: 'solid', tone: 'accent', className: 'bg-surface-raised p-12 shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-    { variant: 'solid', tone: 'success', className: 'bg-surface-raised p-12 shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { variant: 'solid', tone: 'warning', className: 'bg-surface-raised p-12 shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-    { variant: 'solid', tone: 'danger', className: 'bg-surface-raised p-12 shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { variant: 'solid', tone: 'info', className: 'bg-surface-raised p-12 shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-    { variant: 'solid', tone: 'agent', className: 'bg-surface-raised p-12 shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
-    { variant: 'soft', tone: 'neutral', className: 'bg-neutral-soft p-12' },
-    { variant: 'soft', tone: 'accent', className: 'bg-accent-soft p-12' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-soft p-12' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-soft p-12' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-soft p-12' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-soft p-12' },
-    { variant: 'soft', tone: 'agent', className: 'bg-agent-soft p-12' },
-    { variant: 'outline', tone: 'neutral', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]' },
-    { variant: 'outline', tone: 'accent', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-    { variant: 'outline', tone: 'success', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { variant: 'outline', tone: 'warning', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-    { variant: 'outline', tone: 'danger', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { variant: 'outline', tone: 'info', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-    { variant: 'outline', tone: 'agent', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
+    { variant: 'solid', tone: 'accent', className: 'bg-surface-raised p-12 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'solid', tone: 'success', className: 'bg-surface-raised p-12 shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+    { variant: 'solid', tone: 'warning', className: 'bg-surface-raised p-12 shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+    { variant: 'solid', tone: 'danger', className: 'bg-surface-raised p-12 shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+    { variant: 'solid', tone: 'info', className: 'bg-surface-raised p-12 shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+    { variant: 'solid', tone: 'agent', className: 'bg-surface-raised p-12 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted p-12' },
+    { variant: 'soft', tone: 'accent', className: 'bg-surface-muted p-12' },
+    { variant: 'soft', tone: 'success', className: 'bg-success-wash p-12' },
+    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash p-12' },
+    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash p-12' },
+    { variant: 'soft', tone: 'info', className: 'bg-info-wash p-12' },
+    { variant: 'soft', tone: 'agent', className: 'bg-surface-muted p-12' },
+    { variant: 'outline', tone: 'neutral', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'outline', tone: 'accent', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'outline', tone: 'success', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+    { variant: 'outline', tone: 'warning', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+    { variant: 'outline', tone: 'danger', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+    { variant: 'outline', tone: 'info', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+    { variant: 'outline', tone: 'agent', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
   ],
   defaultVariants: { tone: 'neutral', variant: 'ghost', radius: 'none', shadow: 'none' },
 });
@@ -59,7 +59,7 @@ export const policyFindingsListVariants = cva('m-0 list-none p-0');
  * xs 6 / ui-xs · sm 8 / ui-sm · md 10 / ui-dense · lg 12 / ui (the title follows).
  * The rows of one check enter as a group: rise and stagger by their index (set by PolicyFindings).
  */
-export const policyFindingsFindingVariants = cva('grid grid-cols-[auto_1fr_auto] items-stretch gap-12 text-text-primary animate-rise stagger', {
+export const policyFindingsFindingVariants = cva('grid grid-cols-[auto_1fr_auto] items-stretch gap-12 text-text animate-rise stagger', {
   variants: { size: { xs: 'py-6 text-caption', sm: 'py-8 text-small font-medium', md: 'py-10 text-body', lg: 'py-12 text-body' } },
   defaultVariants: { size: 'md' },
 });
@@ -83,7 +83,7 @@ export type PolicyFindingsVariantProps = VariantProps<typeof policyFindingsSever
 export const policyFindingsBodyVariants = cva('grid min-w-0 content-center gap-2');
 
 /** Title: the list title role (ui-md at md), stepped with size. */
-export const policyFindingsTitleVariants = cva('font-medium text-text-primary', {
+export const policyFindingsTitleVariants = cva('font-medium text-text', {
   variants: { size: { xs: 'text-caption', sm: 'text-body font-medium', md: 'text-body font-medium', lg: 'text-body font-medium' } },
   defaultVariants: { size: 'md' },
 });

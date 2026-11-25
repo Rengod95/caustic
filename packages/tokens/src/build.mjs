@@ -175,7 +175,7 @@ function resolveRgb(theme, name) {
 function layer(theme, expr) {
   const parts = expr.split('@');
   const base = resolveRgb(theme, parts[parts.length - 1]);
-  let rgb = base.alpha < 1 ? over(base.rgb, base.alpha, resolveRgb(theme, 'bg.app').rgb) : base.rgb;
+  let rgb = base.alpha < 1 ? over(base.rgb, base.alpha, resolveRgb(theme, 'bg').rgb) : base.rgb;
   for (let i = parts.length - 2; i >= 0; i--) { const top = resolveRgb(theme, parts[i]); rgb = over(top.rgb, top.alpha, rgb); }
   return rgb;
 }
@@ -187,21 +187,15 @@ function layer(theme, expr) {
 const FILLS = ['fill-hover', 'fill-pressed', 'fill-selected'];
 const UNDER = {
   bg: ['bg-bg'], 'bg-sunken': ['bg-bg-sunken'], surface: ['bg-surface'], 'surface-muted': ['bg-surface-muted'],
-  'bg.app': ['bg-bg-app'], 'bg.canvas': ['bg-bg-canvas'],
-  'surface.base': ['bg-surface-base', 'cs-solid'], 'surface-raised': ['bg-surface-raised'],
-  'surface.translucent': ['bg-surface-translucent'], 'surface.raised-translucent': ['bg-surface-raised-translucent'],
-  'material.regular': ['bg-material-regular', 'glass', 'cs-glass'], 'material.thin': ['bg-material-thin', 'glass-thin', 'cs-thin'],
-  'material.thick': ['bg-material-thick', 'glass-thick', 'cs-thick'], 'material.ultrathin': ['bg-material-ultrathin', 'glass-ultrathin', 'cs-ultrathin'],
-  'control.raised': ['bg-control-raised'],
-  // the inverted selected item (the selected utility re-points the fills itself; no static class)
-  'selection.fill': [],
+  'surface-raised': ['bg-surface-raised', 'glass', 'glass-thick'], 'surface-inverse': [],
+  // surface-inverse: the selected item (the selected utility re-points the fills itself; no static class)
 };
 // 1.0 names that point at a fill (neutral.hover → =fill-hover) are re-pointed with it.
 const fillAliases = f => Object.entries(T.themes.light).filter(([, to]) => to === `=${f}`).map(([from]) => from);
 const onVar = (f, u) => `${P}-color-${kebab(f)}--on-${kebab(u)}`;
 // Over the inverted selection the fill direction flips too: it reads the dark theme's fill (paper alpha) on the ink.
 const opaqueOver = (theme, f, u) => {
-  const rgb = u === 'selection.fill' ? (fd => over(fd.rgb, fd.alpha, layer(theme, u)))(resolveRgb('dark', f)) : layer(theme, `${f}@${u}`);
+  const rgb = u === 'surface-inverse' ? (fd => over(fd.rgb, fd.alpha, layer(theme, u)))(resolveRgb('dark', f)) : layer(theme, `${f}@${u}`);
   const [r, g, b] = rgb.map(x => Math.round(Math.min(1, Math.max(0, x)) * 255)); return `rgb(${r} ${g} ${b})`;
 };
 
@@ -281,7 +275,9 @@ for (const name of RAMP_NAMES) {
 root.push('', '  /* primitives 2.0: gray, hues and alpha (theme-free) */');
 for (const [name, c] of Object.entries(T.primitives)) root.push(v(name, oklch(c)));
 for (const a of T.alphaSteps) { root.push(v(`black-a${a}`, oklch(a === 50 ? [0, 0, 0] : T.primitives['gray-900'], a / 100))); root.push(v(`white-a${a}`, oklch([1, 0, 0], a / 100))); }
-const stop = i => `var(--${P}-color-agent-stop-${i})`;
+const SPECTRUM = ['purple', 'cobalt', 'teal'];
+const inkMix = pct => (pct === 100 ? `var(--${P}-color-text-inverse)` : `color-mix(in oklab, var(--${P}-color-text-inverse) ${pct}%, var(--${P}-color-surface-inverse))`);
+const stop = i => `var(--${P}-color-category-${SPECTRUM[i - 1]})`;
 root.push(v('spectrum-conic', `conic-gradient(from var(--${P}-spin, 0deg), ${stop(1)}, ${stop(2)}, ${stop(3)}, ${stop(1)})`));
 root.push(v('spectrum-linear', `linear-gradient(90deg, ${stop(1)}, ${stop(2)}, ${stop(3)}, ${stop(1)})`));
 
@@ -327,19 +323,17 @@ const themeBlock = theme => {
   const out = [];
   out.push(`  /* primitives: the ${theme} ramps under mode-following names (--${P}-<ramp>-<step>) */`);
   for (const name of RAMP_NAMES) for (const s of T.rampSteps) out.push(v(`${name}-${s}`, `var(--${P}-${name}-${theme}-${s})`));
-  out.push('  /* legacy primitive names, for data swatches in fixtures only */');
-  for (const [legacy, name] of Object.entries(T.legacyRamps)) for (const s of T.rampSteps) out.push(v(`${legacy}-${s}`, `var(--${P}-${name}-${theme}-${s})`));
-  out.push('  /* agent spectrum (the agent.stop-* tokens) */');
-  for (const i of [1, 2, 3]) out.push(v(`spectrum-${i}`, `var(--${P}-color-agent-stop-${i})`));
+  out.push('  /* agent spectrum: three category hues (2.0) */');
+  for (const i of [1, 2, 3]) out.push(v(`spectrum-${i}`, `var(--${P}-color-category-${SPECTRUM[i - 1]})`));
   out.push(`  /* semantic: ${theme} */`);
-  for (const [name, spec] of Object.entries(T.themes[theme])) out.push(v(`color-${kebab(name)}`, FILLS.includes(name) ? `var(--${onVar(name, 'bg.app')})` : cssColor(theme, spec)));
+  for (const [name, spec] of Object.entries(T.themes[theme])) out.push(v(`color-${kebab(name)}`, FILLS.includes(name) ? `var(--${onVar(name, 'bg')})` : cssColor(theme, spec)));
   out.push('  /* opaque interaction fills over each surface (see FILLS) */');
   for (const f of FILLS) for (const u of Object.keys(UNDER)) out.push(`  --${onVar(f, u)}: ${opaqueOver(theme, f, u)};`);
   for (const [k, s] of Object.entries(T.elevation[theme])) out.push(v(`elevation-${k}`, s));
   // A focused text field keeps its resting border.default hairline; the fill change (neutral.well on a white field,
   // surface.base on a grey one) is the focus cue (owner 2026-10-28, field/input proposal 2: no black 1.5px edge).
-  out.push(v('focus-field', `inset 0 0 0 1px var(--${P}-color-border-default)`));
-  out.push(v('focus', `0 0 0 1px var(--${P}-color-focus-offset), 0 0 0 3px var(--${P}-color-focus-ring)`));
+  out.push(v('focus-field', `inset 0 0 0 1px var(--${P}-color-border)`));
+  out.push(v('focus', `0 0 0 1px var(--${P}-color-surface), 0 0 0 3px var(--${P}-color-focus-ring)`));
   return out.join('\n');
 };
 
@@ -619,14 +613,14 @@ function tailwindTheme() {
 @utility glass {
   /* Solid floating surface (name kept for spec compatibility): flat fill + one elevation shadow. No blur, no hairline, no specular. */
   position: relative;
-  background: var(--${P}-material, var(--${P}-color-material-regular));
+  background: var(--${P}-material, var(--${P}-color-surface-raised));
   box-shadow: var(--${P}-shadow, var(--${P}-elevation-3));
   /* Focus gaps and avatar rings inside take the material, not surface.base (F9). */
-  --${P}-focus-offset: var(--${P}-material, var(--${P}-color-material-regular));
+  --${P}-focus-offset: var(--${P}-material, var(--${P}-color-surface-raised));
 }
-@utility glass-ultrathin { --${P}-material: var(--${P}-color-material-ultrathin); }
-@utility glass-thin { --${P}-material: var(--${P}-color-material-thin); }
-@utility glass-thick { --${P}-material: var(--${P}-color-material-thick); }
+@utility glass-ultrathin { --${P}-material: var(--${P}-color-surface); }
+@utility glass-thin { --${P}-material: var(--${P}-color-surface); }
+@utility glass-thick { --${P}-material: var(--${P}-color-surface-raised); }
 @utility glass-shadow-* { --${P}-shadow: --value(--shadow-*); }
 /* The rim is the host's own outer 1.5px (inset 0, same radius and corner shape), so it stays concentric with the fill. */
 @utility agent-rim {
@@ -638,22 +632,20 @@ function tailwindTheme() {
     animation: cs-spin var(--${P}-duration-agent) linear infinite; }
 }
 /* A selected item (owner 2026-10-26, proposal B): the ink fill with paper text, no edge. Descendants invert with it:
-   text roles, the accent pair (a check box or tick inside reads paper on ink) and the control border are re-pointed,
-   in both the --${P}-color-* and the Tailwind --color-* names. */
+   text roles, the ink pair (a check box or tick inside reads paper on ink) and the strong border are re-pointed,
+   in both the --${P}-color-* and the Tailwind --color-* names. Muted text is an opaque mix of paper into ink. */
 @utility selected {
-  background-color: var(--${P}-color-selection-fill); background-image: none; color: var(--${P}-color-selection-on);
-  --${P}-focus-offset: var(--${P}-color-selection-fill);
-${[['text', 'selection-on'], ['text-primary', 'selection-on'], ['text-secondary', 'selection-on-secondary'], ['text-tertiary', 'selection-on-tertiary']]
-  .flatMap(([k, to]) => [`  --${P}-color-${k}: var(--${P}-color-${to});`, `  --color-${k}: var(--${P}-color-${to});`]).join('\n')}
+  background-color: var(--${P}-color-surface-inverse); background-image: none; color: var(--${P}-color-text-inverse);
+  --${P}-focus-offset: var(--${P}-color-surface-inverse);
+${[['text', inkMix(100)], ['text-secondary', inkMix(72)], ['text-tertiary', inkMix(56)]]
+  .flatMap(([k, to]) => [`  --${P}-color-${k}: ${to};`, `  --color-${k}: ${to};`]).join('\n')}
   /* controls inside (checks, ticks, boxes) read the Tailwind twins; the raw --${P}-color-* stay, so a swatch that shows a
      token's colour as content keeps the real colour */
-${[['accent-text', 'selection-on'], ['accent-solid', 'selection-on'], ['accent-on', 'selection-fill'], ['border-control', 'selection-on-secondary'],
-  ['surface-base', 'selection-fill']]
-  .map(([k, to]) => `  --color-${k}: var(--${P}-color-${to});`).join('\n')}
+${[['surface-inverse', inkMix(100)], ['text-inverse', `var(--${P}-color-surface-inverse)`], ['border-strong', inkMix(40)], ['surface', `var(--${P}-color-surface-inverse)`]]
+  .map(([k, to]) => `  --color-${k}: ${to};`).join('\n')}
   /* fields and wells inside a selected item read the fills composited over the ink */
-${fillDecls('selection.fill').join('\n')}
+${fillDecls('surface-inverse').join('\n')}
 }
-@utility agent-glow { box-shadow: 0 8px 30px -6px var(--${P}-color-agent-glow); }
 @utility orb {
   --orb: 14px; --orb-hole: 3.4px;
   width: var(--orb); height: var(--orb); border-radius: var(--${P}-radius-full); flex: none; background: var(--${P}-spectrum-conic); animation: cs-spin var(--${P}-duration-orb) linear infinite;
@@ -665,7 +657,7 @@ ${fillDecls('selection.fill').join('\n')}
 @utility orb-dot { --orb: 8px; -webkit-mask: none; mask: none; animation-duration: var(--${P}-duration-agent); }
 @utility shimmer {
   color: var(--${P}-color-text-tertiary);
-  background: linear-gradient(90deg, var(--${P}-color-text-tertiary) 0 35%, var(--${P}-color-text-primary) 50%, var(--${P}-color-text-tertiary) 65% 100%);
+  background: linear-gradient(90deg, var(--${P}-color-text-tertiary) 0 35%, var(--${P}-color-text) 50%, var(--${P}-color-text-tertiary) 65% 100%);
   background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   animation: cs-shimmer var(--${P}-duration-shimmer) linear infinite;
 }
@@ -717,16 +709,16 @@ ${fillDecls('selection.fill').join('\n')}
 }
 @utility spectrum-fill { background: var(--${P}-spectrum-conic); animation: cs-spin var(--${P}-duration-agent) linear infinite; }
 @utility spectrum-line { background: var(--${P}-spectrum-linear); background-size: 200% 100%; }
-@utility focus-ring { outline: none; box-shadow: 0 0 0 1px var(--${P}-focus-offset, var(--${P}-color-focus-offset)), 0 0 0 3px var(--${P}-color-focus-ring); }
+@utility focus-ring { outline: none; box-shadow: 0 0 0 1px var(--${P}-focus-offset, var(--${P}-color-surface)), 0 0 0 3px var(--${P}-color-focus-ring); }
 @utility focus-field { box-shadow: var(--${P}-focus-field); }
 @utility checker {
-  background-color: var(--${P}-color-canvas-checker-a);
-  background-image: conic-gradient(var(--${P}-color-canvas-checker-b) 25%, transparent 0 50%, var(--${P}-color-canvas-checker-b) 0 75%, transparent 0);
+  background-color: var(--${P}-color-surface);
+  background-image: conic-gradient(var(--${P}-color-surface-muted) 25%, transparent 0 50%, var(--${P}-color-surface-muted) 0 75%, transparent 0);
   background-size: 8px 8px;
 }
 @utility canvas-grid {
-  background-color: var(--${P}-color-bg-canvas);
-  background-image: radial-gradient(var(--${P}-color-canvas-dot) 1px, transparent 1.2px); background-size: 20px 20px;
+  background-color: var(--${P}-color-bg-sunken);
+  background-image: radial-gradient(var(--${P}-color-border-strong) 1px, transparent 1.2px); background-size: 20px 20px;
 }
 @utility scrollbar-none { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
 `);

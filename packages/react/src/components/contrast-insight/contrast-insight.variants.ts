@@ -22,30 +22,30 @@ export const contrastInsightSummaryVariants = cva(
   'grid grid-cols-[1fr_auto] items-center gap-12 rounded-md px-inset-regular-x py-inset-regular-y',
   {
     variants: {
-      card: { outline: 'bg-surface-base', soft: 'bg-neutral-track', solid: 'bg-surface-raised', ghost: 'bg-transparent' },
+      card: { outline: 'bg-surface', soft: 'bg-fill-pressed', solid: 'bg-surface-raised', ghost: 'bg-transparent' },
       cardTone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     },
     compoundVariants: [
       { card: 'outline', cardTone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]' },
-      { card: 'outline', cardTone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-      { card: 'outline', cardTone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-      { card: 'outline', cardTone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-      { card: 'outline', cardTone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-      { card: 'outline', cardTone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-      { card: 'outline', cardTone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
-      { card: 'soft', cardTone: 'accent', className: 'bg-accent-tint' },
-      { card: 'soft', cardTone: 'success', className: 'bg-success-tint' },
-      { card: 'soft', cardTone: 'warning', className: 'bg-warning-tint' },
-      { card: 'soft', cardTone: 'danger', className: 'bg-danger-tint' },
-      { card: 'soft', cardTone: 'info', className: 'bg-info-tint' },
-      { card: 'soft', cardTone: 'agent', className: 'bg-agent-tint' },
+      { card: 'outline', cardTone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+      { card: 'outline', cardTone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+      { card: 'outline', cardTone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+      { card: 'outline', cardTone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+      { card: 'outline', cardTone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+      { card: 'outline', cardTone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+      { card: 'soft', cardTone: 'accent', className: 'bg-surface-muted' },
+      { card: 'soft', cardTone: 'success', className: 'bg-success-wash' },
+      { card: 'soft', cardTone: 'warning', className: 'bg-warning-wash' },
+      { card: 'soft', cardTone: 'danger', className: 'bg-danger-wash' },
+      { card: 'soft', cardTone: 'info', className: 'bg-info-wash' },
+      { card: 'soft', cardTone: 'agent', className: 'bg-surface-muted' },
     ],
     defaultVariants: { card: 'outline', cardTone: 'neutral' },
   },
 );
 
 /** The measured ratio, large, with tabular numerals: title-2 · stat · stat-lg · display by size. */
-export const contrastInsightRatioVariants = cva('tabular-nums text-text-primary', {
+export const contrastInsightRatioVariants = cva('tabular-nums text-text', {
   variants: { ratioSize: { xs: 'text-title-sm', sm: 'text-stat', md: 'text-display', lg: 'text-display' } },
   defaultVariants: { ratioSize: 'md' },
 });
@@ -65,10 +65,10 @@ export const contrastInsightLevelVariants = cva(
   {
     variants: {
       result: {
-        pass: 'bg-success-soft text-success-text',
+        pass: 'bg-success-wash text-success-text',
         // Reached only for large text (AA large: 3 : 1 and up, below 4.5 : 1).
-        warning: 'bg-warning-soft text-warning-text',
-        fail: 'bg-danger-soft text-danger-text',
+        warning: 'bg-warning-wash text-warning-text',
+        fail: 'bg-danger-wash text-danger-text',
       },
     },
     defaultVariants: { result: 'pass' },
@@ -83,7 +83,7 @@ export const contrastInsightSampleVariants = cva(
 
 /** The agent suggestion card: opaque, with the agent rim; the regular inset like the readout card (owner 2026-10-27, proposal C). */
 export const contrastInsightSuggestionVariants = cva(
-  'agent-rim relative grid gap-8 overflow-hidden rounded-md bg-surface-base px-inset-regular-x py-inset-regular-y shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] animate-rise',
+  'agent-rim relative grid gap-8 overflow-hidden rounded-md bg-surface px-inset-regular-x py-inset-regular-y shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] animate-rise',
 );
 
 export const contrastInsightSuggestionTextVariants = cva('text-small text-text-secondary');

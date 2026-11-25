@@ -43,7 +43,7 @@ export function FrameLabel({ kind = 'artboard', name, dimensions, size, selected
       data-slot="frame-label"
       data-kind={kind}
       data-state={selected ? 'selected' : undefined}
-      className={cn(frameLabelVariants({ kind, tone, variant, radius, shadow, size: scale }), kind === 'artboard' && selected && 'text-canvas-selection', className)}
+      className={cn(frameLabelVariants({ kind, tone, variant, radius, shadow, size: scale }), kind === 'artboard' && selected && 'text-info', className)}
       style={overlayRectStyle(rect, style)}
       {...props}
     >

@@ -4,7 +4,7 @@ import { CanvasHint, CanvasHintItem } from './canvas-hint.tsx';
 export default defineFixture({
   id: 'canvas-hint',
   // The canvas host centers the strip near the bottom edge; the frame stands in for it.
-  frame: children => <div className="flex h-96 w-480 items-end justify-center rounded-md bg-bg-canvas pb-14">{children}</div>,
+  frame: children => <div className="flex h-96 w-480 items-end justify-center rounded-md bg-bg-sunken pb-14">{children}</div>,
   render: props => (
     <CanvasHint {...props}>
       <CanvasHintItem keys="⇧">constrain</CanvasHintItem>

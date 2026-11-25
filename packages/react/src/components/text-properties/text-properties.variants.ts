@@ -6,17 +6,17 @@ import { cva, type VariantProps } from 'class-variance-authority';
 export const textPropertiesVariants = cva('flex min-w-0 flex-col gap-8 font-ui', {
   variants: {
     tone: {
-      neutral: '[--tone-soft:var(--cs-color-neutral-soft)] [--tone-text:var(--cs-color-neutral-text)]',
-      accent: '[--tone-soft:var(--cs-color-accent-soft)] [--tone-text:var(--cs-color-accent-text)]',
-      success: '[--tone-soft:var(--cs-color-success-soft)] [--tone-text:var(--cs-color-success-text)]',
-      warning: '[--tone-soft:var(--cs-color-warning-soft)] [--tone-text:var(--cs-color-warning-text)]',
-      danger: '[--tone-soft:var(--cs-color-danger-soft)] [--tone-text:var(--cs-color-danger-text)]',
-      info: '[--tone-soft:var(--cs-color-info-soft)] [--tone-text:var(--cs-color-info-text)]',
-      agent: '[--tone-soft:var(--cs-color-agent-soft)] [--tone-text:var(--cs-color-agent-text)]',
+      neutral: '[--tone-soft:var(--cs-color-surface-muted)] [--tone-text:var(--cs-color-text)]',
+      accent: '[--tone-soft:var(--cs-color-surface-muted)] [--tone-text:var(--cs-color-text)]',
+      success: '[--tone-soft:var(--cs-color-success-wash)] [--tone-text:var(--cs-color-success-text)]',
+      warning: '[--tone-soft:var(--cs-color-warning-wash)] [--tone-text:var(--cs-color-warning-text)]',
+      danger: '[--tone-soft:var(--cs-color-danger-wash)] [--tone-text:var(--cs-color-danger-text)]',
+      info: '[--tone-soft:var(--cs-color-info-wash)] [--tone-text:var(--cs-color-info-text)]',
+      agent: '[--tone-soft:var(--cs-color-surface-muted)] [--tone-text:var(--cs-color-text-secondary)]',
     },
     variant: {
       ghost: '',
-      soft: 'bg-neutral-well p-12',
+      soft: 'bg-bg-sunken p-12',
       outline: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
       solid: 'bg-surface-raised p-12',
     },
@@ -32,7 +32,7 @@ export const textPropertiesTwoColumnVariants = cva('grid grid-cols-2 gap-6');
 
 export const textPropertiesRowVariants = cva('flex items-center justify-between gap-8');
 
-export const textPropertiesNoticeVariants = cva('grid grid-cols-[auto_1fr] gap-8 rounded-md bg-(--tone-soft) px-10 py-8 text-caption text-text-primary');
+export const textPropertiesNoticeVariants = cva('grid grid-cols-[auto_1fr] gap-8 rounded-md bg-(--tone-soft) px-10 py-8 text-caption text-text');
 
 export const textPropertiesNoticeIconVariants = cva('mt-2 inline-flex size-icon-sm text-(--tone-text) [&_svg]:size-full');
 

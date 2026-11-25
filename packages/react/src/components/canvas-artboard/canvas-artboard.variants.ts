@@ -14,8 +14,8 @@ export const canvasArtboardVariants = cva('absolute top-(--rect-t) left-(--rect-
   variants: {
     variant: { solid: '', soft: '', outline: 'bg-transparent shadow-none outline -outline-offset-1', ghost: 'bg-transparent shadow-none' },
     tone: {
-      neutral: 'outline-neutral-border', accent: 'outline-accent-border', success: 'outline-success-border', warning: 'outline-warning-border',
-      danger: 'outline-danger-border', info: 'outline-info-border', agent: 'outline-agent-border',
+      neutral: 'outline-border', accent: 'outline-border', success: 'outline-success-edge', warning: 'outline-warning-edge',
+      danger: 'outline-danger-edge', info: 'outline-info-edge', agent: 'outline-border',
     },
     radius: {
       none: 'rounded-none', '2xs': '', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
@@ -26,23 +26,23 @@ export const canvasArtboardVariants = cva('absolute top-(--rect-t) left-(--rect-
     size: { xs: '', sm: '', md: '', lg: '' },
   },
   compoundVariants: [
-    { variant: 'solid', tone: 'accent', className: 'bg-accent-soft' },
-    { variant: 'solid', tone: 'success', className: 'bg-success-soft' },
-    { variant: 'solid', tone: 'warning', className: 'bg-warning-soft' },
-    { variant: 'solid', tone: 'danger', className: 'bg-danger-soft' },
-    { variant: 'solid', tone: 'info', className: 'bg-info-soft' },
-    { variant: 'solid', tone: 'agent', className: 'bg-agent-soft' },
-    { variant: 'soft', tone: 'accent', className: 'bg-accent-tint' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-tint' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-tint' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-tint' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-tint' },
-    { variant: 'soft', tone: 'agent', className: 'bg-agent-tint' },
-    { variant: 'soft', tone: 'neutral', className: 'bg-neutral-tint' },
+    { variant: 'solid', tone: 'accent', className: 'bg-surface-muted' },
+    { variant: 'solid', tone: 'success', className: 'bg-success-wash' },
+    { variant: 'solid', tone: 'warning', className: 'bg-warning-wash' },
+    { variant: 'solid', tone: 'danger', className: 'bg-danger-wash' },
+    { variant: 'solid', tone: 'info', className: 'bg-info-wash' },
+    { variant: 'solid', tone: 'agent', className: 'bg-surface-muted' },
+    { variant: 'soft', tone: 'accent', className: 'bg-surface-muted' },
+    { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
+    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
+    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
+    { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
+    { variant: 'soft', tone: 'agent', className: 'bg-surface-muted' },
+    { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted' },
     { variant: 'outline', size: 'lg', className: 'outline-2 -outline-offset-2' },
   ],
   defaultVariants: { variant: 'solid', tone: 'neutral', radius: '2xs', shadow: 'none', size: 'md' },
 });
 
 /** Optional frame title: 6px above the top-start corner, canvas.label footnote, one line, never a pointer target. */
-export const canvasArtboardLabelClass = 'pointer-events-none absolute bottom-full left-0 mb-6 max-w-full truncate text-small text-canvas-label';
+export const canvasArtboardLabelClass = 'pointer-events-none absolute bottom-full left-0 mb-6 max-w-full truncate text-small text-text-tertiary';

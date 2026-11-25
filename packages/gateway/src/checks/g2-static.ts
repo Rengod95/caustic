@@ -79,7 +79,7 @@ export async function g2(c: Collector, spec: ComponentSpec) {
     const visit = (n: ts.Node) => {
       // literal colors anywhere in string content
       if ((ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) && LITERAL_COLOR.test(n.text)) {
-        c.fail({ gate: 'G2', check: 'literal-color', where: `${rel}:${lineOf(n)}`, message: 'Literal color in component source.', actual: n.text.slice(0, 120), fix: 'Use a semantic color utility (bg-surface-base, text-text-primary…) or var(--cs-color-*).' });
+        c.fail({ gate: 'G2', check: 'literal-color', where: `${rel}:${lineOf(n)}`, message: 'Literal color in component source.', actual: n.text.slice(0, 120), fix: 'Use a semantic color utility (bg-surface, text-text…) or var(--cs-color-*).' });
       }
       if (ts.isCallExpression(n) && ts.isIdentifier(n.expression)) {
         const fn = n.expression.text;

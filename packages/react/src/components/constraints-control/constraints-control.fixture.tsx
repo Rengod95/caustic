@@ -47,7 +47,7 @@ export default defineFixture({
           <Button variant="ghost" size="xs" iconStart={<Scan />}>Fit to selection</Button>
         </div>
         {/* The constraints are their own section: a divider and room above it (owner 2026-10-27). */}
-        <div className="mt-6 border-t border-divider-line pt-20">
+        <div className="mt-6 border-t border-border pt-20">
           <ConstraintsControl
             labels={labels}
             defaultValue={{ horizontal: 'left-right', vertical: 'center' }}

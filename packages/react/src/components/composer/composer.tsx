@@ -155,7 +155,7 @@ export function Composer({
         )}
         {usage !== undefined && (
           <svg data-slot="composer-usage" data-level={usageTone === 'danger' || usageTone === 'warning' ? usageTone : undefined} role="img" aria-label={usageLabel?.(Math.round(pct))} viewBox="0 0 22 22" className={composerUsageVariants({ usageTone })}>
-            <circle cx="11" cy="11" r="8" className="stroke-neutral-track" />
+            <circle cx="11" cy="11" r="8" className="stroke-fill-pressed" />
             <circle cx="11" cy="11" r="8" transform="rotate(-90 11 11)" strokeLinecap="round" strokeDasharray={RING_C} strokeDashoffset={RING_C * (1 - pct / 100)} className="stroke-current transition-[stroke-dashoffset] duration-gentle ease-standard" />
           </svg>
         )}

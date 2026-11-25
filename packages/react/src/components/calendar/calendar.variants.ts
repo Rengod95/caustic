@@ -9,7 +9,7 @@ import { cva } from 'class-variance-authority';
  *            colour family outside the own solid.
  *   radius / shadow the panel (2xl, elevation 4). size: the day cells, xs 28 · sm 32 · md 36 (own) · lg 40.
  */
-export const calendarVariants = cva('relative grid w-calendar max-w-full gap-8 rounded-md p-12 text-text-primary', {
+export const calendarVariants = cva('relative grid w-calendar max-w-full gap-8 rounded-md p-12 text-text', {
   variants: {
     variant: { solid: '', soft: '', outline: '', ghost: '' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
@@ -24,25 +24,25 @@ export const calendarVariants = cva('relative grid w-calendar max-w-full gap-8 r
     // fight between the glass utility and the fill or edge utilities).
     { variant: 'solid', tone: 'neutral', className: 'glass glass-thick' },
     { variant: 'solid', tone: 'accent', className: 'glass glass-thick' },
-    { variant: 'solid', tone: 'success', className: 'bg-success-soft' },
-    { variant: 'solid', tone: 'warning', className: 'bg-warning-soft' },
-    { variant: 'solid', tone: 'danger', className: 'bg-danger-soft' },
-    { variant: 'solid', tone: 'info', className: 'bg-info-soft' },
-    { variant: 'solid', tone: 'agent', className: 'bg-agent-soft' },
-    { variant: 'soft', tone: 'neutral', className: 'bg-neutral-tint' },
-    { variant: 'soft', tone: 'accent', className: 'bg-accent-tint' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-tint' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-tint' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-tint' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-tint' },
-    { variant: 'soft', tone: 'agent', className: 'bg-agent-tint' },
-    { variant: 'outline', tone: 'neutral', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]' },
-    { variant: 'outline', tone: 'accent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-    { variant: 'outline', tone: 'success', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { variant: 'outline', tone: 'warning', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-    { variant: 'outline', tone: 'danger', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { variant: 'outline', tone: 'info', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-    { variant: 'outline', tone: 'agent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
+    { variant: 'solid', tone: 'success', className: 'bg-success-wash' },
+    { variant: 'solid', tone: 'warning', className: 'bg-warning-wash' },
+    { variant: 'solid', tone: 'danger', className: 'bg-danger-wash' },
+    { variant: 'solid', tone: 'info', className: 'bg-info-wash' },
+    { variant: 'solid', tone: 'agent', className: 'bg-surface-muted' },
+    { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted' },
+    { variant: 'soft', tone: 'accent', className: 'bg-surface-muted' },
+    { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
+    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
+    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
+    { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
+    { variant: 'soft', tone: 'agent', className: 'bg-surface-muted' },
+    { variant: 'outline', tone: 'neutral', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'outline', tone: 'accent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'outline', tone: 'success', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+    { variant: 'outline', tone: 'warning', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+    { variant: 'outline', tone: 'danger', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+    { variant: 'outline', tone: 'info', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+    { variant: 'outline', tone: 'agent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
     { variant: 'ghost', tone: 'neutral', className: 'bg-transparent shadow-none' },
     { variant: 'ghost', tone: 'accent', className: 'bg-transparent shadow-none' },
     { variant: 'ghost', tone: 'success', className: 'bg-transparent shadow-none' },
@@ -58,7 +58,7 @@ export const calendarHeaderVariants = cva('flex items-center justify-between px-
 
 /** The title is a button that opens the month/year picker: the month title plus a small chevron, neutral.hover on hover. */
 export const calendarTitleVariants = cva(
-  'group inline-flex h-control-sm items-center gap-4 rounded-sm px-6 text-body font-medium text-text-primary outline-none transition-control hover:bg-neutral-hover focus-visible:focus-ring data-[state=open]:bg-neutral-hover',
+  'group inline-flex h-control-sm items-center gap-4 rounded-sm px-6 text-body font-medium text-text outline-none transition-control hover:bg-fill-hover focus-visible:focus-ring data-[state=open]:bg-fill-hover',
 );
 
 /** No column gap: the range span is one continuous box per week. The rows keep a 2px gap. */
@@ -77,25 +77,25 @@ export const calendarWeekdayVariants = cva('grid h-control-sm place-items-center
  */
 export const calendarDayVariants = cva(
   [
-    'group relative rounded-sm tabular-nums text-text-primary outline-none transition-control',
-    'not-data-[today]:hover:bg-neutral-hover focus-visible:z-10 focus-visible:focus-ring',
-    'data-[today]:not-data-[selected]:not-data-[in-range]:bg-neutral-track data-[today]:not-data-[selected]:not-data-[in-range]:hover:bg-neutral-selected',
-    'data-[in-range]:not-disabled:selected data-[in-range]:hover:bg-selection-fill-hover',
+    'group relative rounded-sm tabular-nums text-text outline-none transition-control',
+    'not-data-[today]:hover:bg-fill-hover focus-visible:z-10 focus-visible:focus-ring',
+    'data-[today]:not-data-[selected]:not-data-[in-range]:bg-fill-pressed data-[today]:not-data-[selected]:not-data-[in-range]:hover:bg-fill-selected',
+    'data-[in-range]:not-disabled:selected data-[in-range]:hover:bg-surface-inverse',
     'data-[span]:not-data-[segment-start]:rounded-l-none data-[span]:not-data-[segment-end]:rounded-r-none',
     'data-[selected]:font-semibold',
-    'disabled:pointer-events-none disabled:text-disabled-text',
+    'disabled:pointer-events-none disabled:text-text-disabled',
   ],
   {
     variants: {
       // The selected endpoints: the tone solid (accent = own; neutral = ink), hover solid-hover.
       tone: {
-        neutral: 'data-[selected]:bg-ink-solid data-[selected]:text-ink-on data-[selected]:hover:bg-ink-solid-hover',
-        accent: 'data-[selected]:bg-accent-solid data-[selected]:text-accent-on data-[selected]:hover:bg-accent-solid-hover',
-        success: 'data-[selected]:bg-success-solid data-[selected]:text-success-on data-[selected]:hover:bg-success-solid-hover',
-        warning: 'data-[selected]:bg-warning-solid data-[selected]:text-warning-on data-[selected]:hover:bg-warning-solid-hover',
-        danger: 'data-[selected]:bg-danger-solid data-[selected]:text-danger-on data-[selected]:hover:bg-danger-solid-hover',
-        info: 'data-[selected]:bg-info-solid data-[selected]:text-info-on data-[selected]:hover:bg-info-solid-hover',
-        agent: 'data-[selected]:bg-agent-solid data-[selected]:text-agent-on data-[selected]:hover:bg-agent-solid-hover',
+        neutral: 'data-[selected]:bg-surface-inverse data-[selected]:text-text-inverse data-[selected]:hover:bg-surface-inverse',
+        accent: 'data-[selected]:bg-surface-inverse data-[selected]:text-text-inverse data-[selected]:hover:bg-surface-inverse',
+        success: 'data-[selected]:bg-success-solid data-[selected]:text-success-on data-[selected]:hover:bg-success-solid',
+        warning: 'data-[selected]:bg-warning-solid data-[selected]:text-warning-on data-[selected]:hover:bg-warning-solid',
+        danger: 'data-[selected]:bg-danger-solid data-[selected]:text-danger-on data-[selected]:hover:bg-danger-solid',
+        info: 'data-[selected]:bg-info-solid data-[selected]:text-info-on data-[selected]:hover:bg-info-solid',
+        agent: 'data-[selected]:bg-surface-inverse data-[selected]:text-text-inverse data-[selected]:hover:bg-surface-inverse',
       },
       size: { xs: 'h-control-md text-small font-medium', sm: 'h-control-lg text-small font-medium', md: 'h-calendar-day text-body', lg: 'h-control-xl text-body font-medium' },
     },
@@ -114,5 +114,5 @@ export const calendarPickerColumnVariants = cva('relative grid max-h-listbox-max
 
 /** A month or year row: 32px, md radius, neutral.hover on hover; the shown month and year use the selected utility. */
 export const calendarPickerOptionVariants = cva(
-  'flex h-control-lg shrink-0 cursor-default select-none items-center rounded-sm px-10 text-body tabular-nums text-text-primary outline-none transition-control hover:bg-neutral-hover focus-visible:focus-ring data-[selected]:selected data-[selected]:hover:bg-selection-fill-hover',
+  'flex h-control-lg shrink-0 cursor-default select-none items-center rounded-sm px-10 text-body tabular-nums text-text outline-none transition-control hover:bg-fill-hover focus-visible:focus-ring data-[selected]:selected data-[selected]:hover:bg-surface-inverse',
 );

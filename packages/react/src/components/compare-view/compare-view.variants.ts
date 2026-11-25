@@ -5,7 +5,7 @@ import { cva } from 'class-variance-authority';
  * the stage height stays size-compare-h), radius / shadow = the stage, applied by CompareView with radiusClass / shadowClass after these
  * classes. The divider and knob are a position thumb and never take the tone.
  */
-export const compareViewVariants = cva('relative h-compare-h w-full overflow-hidden rounded-md bg-bg-canvas', {
+export const compareViewVariants = cva('relative h-compare-h w-full overflow-hidden rounded-md bg-bg-sunken', {
   variants: {
     size: { xs: '', sm: '', md: '', lg: '' },
     variant: { solid: '', soft: '', outline: '', ghost: '' },
@@ -19,7 +19,7 @@ export const compareViewVariants = cva('relative h-compare-h w-full overflow-hid
 export const compareViewSideVariants = cva('absolute inset-0 grid place-items-center');
 
 /** The after side: clipped from the divider in split mode, faded by --ov in overlay mode. */
-export const compareViewAfterVariants = cva('bg-bg-canvas', {
+export const compareViewAfterVariants = cva('bg-bg-sunken', {
   variants: {
     mode: {
       split: '[clip-path:inset(0_0_0_var(--split))]',
@@ -41,13 +41,13 @@ export const compareViewLabelVariants = cva('absolute top-10 z-10 grid place-ite
     side: { before: 'left-10', after: 'right-10' },
     labelVariant: {
       solid: 'glass glass-thick',
-      soft: 'bg-neutral-track',
-      outline: 'bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-default)]',
+      soft: 'bg-fill-pressed',
+      outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
       ghost: 'bg-transparent',
     },
     labelTone: {
-      neutral: 'text-text-primary', accent: 'text-accent-text', success: 'text-success-text', warning: 'text-warning-text',
-      danger: 'text-danger-text', info: 'text-info-text', agent: 'text-agent-text',
+      neutral: 'text-text', accent: 'text-text', success: 'text-success-text', warning: 'text-warning-text',
+      danger: 'text-danger-text', info: 'text-info-text', agent: 'text-text-secondary',
     },
   },
   defaultVariants: { side: 'before', labelSize: 'md', labelVariant: 'solid', labelTone: 'neutral' },

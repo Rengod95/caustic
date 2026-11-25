@@ -8,9 +8,9 @@ export const toggleGroupVariants = cva(
   {
     variants: {
       variant: {
-        soft: 'bg-bg-inset shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
-        outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border-default)]',
-        solid: 'bg-neutral-track',
+        soft: 'bg-bg-sunken shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+        outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
+        solid: 'bg-fill-pressed',
         ghost: 'bg-transparent',
       },
       orientation: { horizontal: 'flex-row', vertical: 'flex-col' },
@@ -28,12 +28,12 @@ export const toggleGroupItem = cva(
     'relative inline-grid shrink-0 place-items-center rounded-sm bg-transparent text-text-secondary',
     'transition-control outline-none',
     // An off item hovers as a neutral.hover well inside the track (owner 2026-10-28): text colour alone was too weak a cue on a 32px icon target.
-    'hover:text-text-primary data-[state=off]:hover:bg-neutral-hover focus-visible:shadow-focus',
+    'hover:text-text data-[state=off]:hover:bg-fill-hover focus-visible:shadow-focus',
     // On = the segment thumb (control family): raised fill + control edge.
-    'data-[state=on]:bg-control-raised data-[state=on]:text-text-primary',
-    'data-[state=on]:shadow-[inset_0_0_0_1px_var(--cs-color-control-edge)] data-[state=on]:focus-visible:shadow-focus',
+    'data-[state=on]:bg-surface-raised data-[state=on]:text-text',
+    'data-[state=on]:shadow-[inset_0_0_0_1px_var(--cs-color-border)] data-[state=on]:focus-visible:shadow-focus',
     // Disabled is a colour, not opacity: the label takes disabled.text and an on thumb flattens to disabled.fill.
-    'disabled:pointer-events-none disabled:text-disabled-text disabled:data-[state=on]:bg-disabled-fill disabled:data-[state=on]:text-disabled-text disabled:data-[state=on]:shadow-none',
+    'disabled:pointer-events-none disabled:text-text-disabled disabled:data-[state=on]:bg-surface-muted disabled:data-[state=on]:text-text-disabled disabled:data-[state=on]:shadow-none',
     // While the thumb slides (data-moving on the group) the on item has no fill of its own and nothing transitions.
     'group-data-[moving]/toggle-group:transition-none group-data-[moving]/toggle-group:data-[state=on]:bg-transparent group-data-[moving]/toggle-group:data-[state=on]:shadow-none',
   ],
@@ -42,12 +42,12 @@ export const toggleGroupItem = cva(
       // tone colours the icon of an on item; the thumb stays the control-raised chip (neutral = text.primary, the specimen).
       tone: {
         neutral: '',
-        accent: 'data-[state=on]:text-accent-text',
+        accent: 'data-[state=on]:text-text',
         success: 'data-[state=on]:text-success-text',
         warning: 'data-[state=on]:text-warning-text',
         danger: 'data-[state=on]:text-danger-text',
         info: 'data-[state=on]:text-info-text',
-        agent: 'data-[state=on]:text-agent-text',
+        agent: 'data-[state=on]:text-text-secondary',
       },
       // Icon targets at 28px and under press with press-sm, larger ones with press (both 0.98).
       size: { xs: 'size-control-sm press-sm', sm: 'size-control-md press-sm', md: 'size-control-lg press', lg: 'size-control-xl press' },
@@ -63,12 +63,12 @@ export const toggleGroupItem = cva(
  * disabled look.
  */
 export const toggleGroupThumb = cva([
-  'pointer-events-none absolute top-0 left-0 h-(--thumb-h) w-(--thumb-w) translate-x-(--thumb-x) translate-y-(--thumb-y) rounded-(--thumb-r) bg-control-raised shadow-[inset_0_0_0_1px_var(--cs-color-control-edge)] opacity-0',
+  'pointer-events-none absolute top-0 left-0 h-(--thumb-h) w-(--thumb-w) translate-x-(--thumb-x) translate-y-(--thumb-y) rounded-(--thumb-r) bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)] opacity-0',
   '[transition-property:translate,width,height,opacity] ease-snappy',
   '[transition-duration:var(--cs-duration-snappy),var(--cs-duration-snappy),var(--cs-duration-snappy),var(--cs-duration-instant)]',
   '[transition-delay:var(--cs-duration-instant),var(--cs-duration-instant),var(--cs-duration-instant),var(--cs-duration-quick)]',
   'group-data-[moving]/toggle-group:opacity-100 group-data-[moving]/toggle-group:[transition-delay:var(--cs-duration-instant)]',
-  'group-has-[[data-slot=toggle-group-item][data-state=on]:disabled]/toggle-group:bg-disabled-fill group-has-[[data-slot=toggle-group-item][data-state=on]:disabled]/toggle-group:shadow-none',
+  'group-has-[[data-slot=toggle-group-item][data-state=on]:disabled]/toggle-group:bg-surface-muted group-has-[[data-slot=toggle-group-item][data-state=on]:disabled]/toggle-group:shadow-none',
 ]);
 
 export type ToggleGroupVariantProps = VariantProps<typeof toggleGroupVariants>;

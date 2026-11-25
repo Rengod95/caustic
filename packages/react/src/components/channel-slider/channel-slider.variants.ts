@@ -33,7 +33,7 @@ export const channelSliderWellVariants = cva('shrink-0 bg-(color:--c) shadow-[in
 });
 
 /** The readout: one pair per channel (letter, value), ui type with tabular figures, 10px apart. */
-export const channelSliderReadoutVariants = cva('flex min-w-0 flex-wrap items-baseline gap-x-10 font-medium tabular-nums text-text-primary', {
+export const channelSliderReadoutVariants = cva('flex min-w-0 flex-wrap items-baseline gap-x-10 font-medium tabular-nums text-text', {
   variants: { size: { xs: 'text-caption', sm: 'text-small font-medium', md: 'text-body font-medium', lg: 'text-body font-medium' } },
   defaultVariants: { size: 'md' },
 });

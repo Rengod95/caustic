@@ -12,7 +12,7 @@ export const cornerRadiusVariants = cva('group/corner-radius grid gap-14 font-ui
   defaultVariants: { radius: 'none', shadow: 'none', size: 'md' },
 });
 
-export const cornerRadiusStage = cva('flex items-center justify-center gap-14 rounded-md bg-bg-inset px-14 py-20');
+export const cornerRadiusStage = cva('flex items-center justify-center gap-14 rounded-md bg-bg-sunken px-14 py-20');
 
 // The radius is data: --r holds the border-radius shorthand derived from the value, --shape the corner-shape derived from
 // the smoothing (round at 0 %, a superellipse above; owner 2026-10-27, proposal C). It overrides the system squircle.
@@ -21,8 +21,8 @@ export const cornerRadiusStage = cva('flex items-center justify-center gap-14 ro
 // quarter of the shape (proposal A), so the stage answers which corner is being edited.
 export const cornerRadiusShape = cva(
   [
-    'relative h-radius-preview-h w-radius-preview-w shrink-0 rounded-(--r) [corner-shape:var(--shape)] bg-surface-base shadow-[inset_0_0_0_1.5px_var(--cs-color-text-primary)]',
-    'after:pointer-events-none after:absolute after:inset-0 after:hidden after:rounded-[inherit] after:shadow-[inset_0_0_0_1.5px_var(--cs-color-accent-graphic)] after:content-[""] data-editing:after:block data-editing:after:animate-enter',
+    'relative h-radius-preview-h w-radius-preview-w shrink-0 rounded-(--r) [corner-shape:var(--shape)] bg-surface shadow-[inset_0_0_0_1.5px_var(--cs-color-text)]',
+    'after:pointer-events-none after:absolute after:inset-0 after:hidden after:rounded-[inherit] after:shadow-[inset_0_0_0_1.5px_var(--cs-color-text)] after:content-[""] data-editing:after:block data-editing:after:animate-enter',
     'data-[editing=tl]:after:[clip-path:inset(0_50%_50%_0)] data-[editing=tr]:after:[clip-path:inset(0_0_50%_50%)]',
     'data-[editing=bl]:after:[clip-path:inset(50%_50%_0_0)] data-[editing=br]:after:[clip-path:inset(50%_0_0_50%)]',
   ],
@@ -32,33 +32,33 @@ export const cornerRadiusShape = cva(
       variant: { solid: '', soft: '', outline: '', ghost: '' },
     },
     compoundVariants: [
-      { variant: 'solid', tone: 'neutral', className: 'bg-ink-solid shadow-none' },
-      { variant: 'solid', tone: 'accent', className: 'bg-accent-solid shadow-none' },
+      { variant: 'solid', tone: 'neutral', className: 'bg-surface-inverse shadow-none' },
+      { variant: 'solid', tone: 'accent', className: 'bg-surface-inverse shadow-none' },
       { variant: 'solid', tone: 'success', className: 'bg-success-solid shadow-none' },
       { variant: 'solid', tone: 'warning', className: 'bg-warning-solid shadow-none' },
       { variant: 'solid', tone: 'danger', className: 'bg-danger-solid shadow-none' },
       { variant: 'solid', tone: 'info', className: 'bg-info-solid shadow-none' },
-      { variant: 'solid', tone: 'agent', className: 'bg-agent-solid shadow-none' },
-      { variant: 'soft', tone: 'neutral', className: 'bg-neutral-track shadow-none' },
-      { variant: 'soft', tone: 'accent', className: 'bg-accent-soft shadow-none' },
-      { variant: 'soft', tone: 'success', className: 'bg-success-soft shadow-none' },
-      { variant: 'soft', tone: 'warning', className: 'bg-warning-soft shadow-none' },
-      { variant: 'soft', tone: 'danger', className: 'bg-danger-soft shadow-none' },
-      { variant: 'soft', tone: 'info', className: 'bg-info-soft shadow-none' },
-      { variant: 'soft', tone: 'agent', className: 'bg-agent-soft shadow-none' },
-      { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-accent-graphic)]' },
-      { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-success-graphic)]' },
-      { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-warning-graphic)]' },
-      { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-danger-graphic)]' },
-      { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-info-graphic)]' },
-      { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-agent-graphic)]' },
-      { variant: 'ghost', tone: 'neutral', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]' },
-      { variant: 'ghost', tone: 'accent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-      { variant: 'ghost', tone: 'success', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-      { variant: 'ghost', tone: 'warning', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-      { variant: 'ghost', tone: 'danger', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-      { variant: 'ghost', tone: 'info', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-      { variant: 'ghost', tone: 'agent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
+      { variant: 'solid', tone: 'agent', className: 'bg-surface-inverse shadow-none' },
+      { variant: 'soft', tone: 'neutral', className: 'bg-fill-pressed shadow-none' },
+      { variant: 'soft', tone: 'accent', className: 'bg-surface-muted shadow-none' },
+      { variant: 'soft', tone: 'success', className: 'bg-success-wash shadow-none' },
+      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash shadow-none' },
+      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash shadow-none' },
+      { variant: 'soft', tone: 'info', className: 'bg-info-wash shadow-none' },
+      { variant: 'soft', tone: 'agent', className: 'bg-surface-muted shadow-none' },
+      { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-text)]' },
+      { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-success)]' },
+      { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-warning)]' },
+      { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-danger)]' },
+      { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-info)]' },
+      { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-text-tertiary)]' },
+      { variant: 'ghost', tone: 'neutral', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+      { variant: 'ghost', tone: 'accent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+      { variant: 'ghost', tone: 'success', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+      { variant: 'ghost', tone: 'warning', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+      { variant: 'ghost', tone: 'danger', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+      { variant: 'ghost', tone: 'info', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+      { variant: 'ghost', tone: 'agent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
     ],
     defaultVariants: { tone: 'neutral', variant: 'outline' },
   },
@@ -70,7 +70,7 @@ export const cornerRadiusCorners = cva('grid grid-cols-2 gap-6 animate-enter');
 
 // Top and left edges only, with a 6px top-left radius. The other corners mirror it.
 export const cornerRadiusGlyph = cva(
-  'block size-icon-xs rounded-tl-sm border-t-[1.5px] border-l-[1.5px] border-current text-text-tertiary group-data-disabled/corner-radius:text-disabled-text',
+  'block size-icon-xs rounded-tl-sm border-t-[1.5px] border-l-[1.5px] border-current text-text-tertiary group-data-disabled/corner-radius:text-text-disabled',
   {
     variants: { corner: { tl: '', tr: '-scale-x-100', bl: '-scale-y-100', br: '-scale-100' } },
     defaultVariants: { corner: 'tl' },

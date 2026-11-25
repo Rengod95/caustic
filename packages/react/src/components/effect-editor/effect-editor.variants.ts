@@ -12,33 +12,33 @@ export const effectEditorVariants = cva('flex min-w-0 flex-col gap-14 font-ui', 
 });
 
 // soft (default) is today's bg.inset stage; a tone tints it (tint), solid takes the soft step, outline is an edge only.
-export const effectEditorStageVariants = cva('relative grid h-effect-stage-h place-items-center rounded-md bg-bg-inset', {
+export const effectEditorStageVariants = cva('relative grid h-effect-stage-h place-items-center rounded-md bg-bg-sunken', {
   variants: {
     clip: { true: 'overflow-hidden', false: '' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     variant: { solid: '', soft: '', outline: '', ghost: '' },
   },
   compoundVariants: [
-    { variant: 'solid', tone: 'neutral', className: 'bg-neutral-track' },
-    { variant: 'solid', tone: 'accent', className: 'bg-accent-soft' },
-    { variant: 'solid', tone: 'success', className: 'bg-success-soft' },
-    { variant: 'solid', tone: 'warning', className: 'bg-warning-soft' },
-    { variant: 'solid', tone: 'danger', className: 'bg-danger-soft' },
-    { variant: 'solid', tone: 'info', className: 'bg-info-soft' },
-    { variant: 'solid', tone: 'agent', className: 'bg-agent-soft' },
-    { variant: 'soft', tone: 'accent', className: 'bg-accent-tint' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-tint' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-tint' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-tint' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-tint' },
-    { variant: 'soft', tone: 'agent', className: 'bg-agent-tint' },
-    { variant: 'outline', tone: 'neutral', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]' },
-    { variant: 'outline', tone: 'accent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-    { variant: 'outline', tone: 'success', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { variant: 'outline', tone: 'warning', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-    { variant: 'outline', tone: 'danger', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { variant: 'outline', tone: 'info', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-    { variant: 'outline', tone: 'agent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
+    { variant: 'solid', tone: 'neutral', className: 'bg-fill-pressed' },
+    { variant: 'solid', tone: 'accent', className: 'bg-surface-muted' },
+    { variant: 'solid', tone: 'success', className: 'bg-success-wash' },
+    { variant: 'solid', tone: 'warning', className: 'bg-warning-wash' },
+    { variant: 'solid', tone: 'danger', className: 'bg-danger-wash' },
+    { variant: 'solid', tone: 'info', className: 'bg-info-wash' },
+    { variant: 'solid', tone: 'agent', className: 'bg-surface-muted' },
+    { variant: 'soft', tone: 'accent', className: 'bg-surface-muted' },
+    { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
+    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
+    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
+    { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
+    { variant: 'soft', tone: 'agent', className: 'bg-surface-muted' },
+    { variant: 'outline', tone: 'neutral', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'outline', tone: 'accent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'outline', tone: 'success', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+    { variant: 'outline', tone: 'warning', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+    { variant: 'outline', tone: 'danger', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+    { variant: 'outline', tone: 'info', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+    { variant: 'outline', tone: 'agent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
     { variant: 'ghost', tone: 'neutral', className: 'bg-transparent' },
     { variant: 'ghost', tone: 'accent', className: 'bg-transparent' },
     { variant: 'ghost', tone: 'success', className: 'bg-transparent' },
@@ -56,9 +56,9 @@ export const effectEditorCardVariants = cva(
   {
     variants: {
       kind: {
-        shadow: 'bg-surface-base',
-        layer: 'bg-surface-base blur-(--blur)',
-        backdrop: 'bg-surface-translucent backdrop-blur-(--blur)',
+        shadow: 'bg-surface',
+        layer: 'bg-surface blur-(--blur)',
+        backdrop: 'bg-surface backdrop-blur-(--blur)',
       },
     },
     defaultVariants: { kind: 'shadow' },
@@ -66,12 +66,12 @@ export const effectEditorCardVariants = cva(
 );
 
 /** The two-tone backdrop that a background blur is seen against: the checker pattern pair, not status hues. */
-export const effectEditorBackdropVariants = cva('absolute inset-0 bg-canvas-checker-a');
+export const effectEditorBackdropVariants = cva('absolute inset-0 bg-surface');
 
-export const effectEditorBackdropHalfVariants = cva('absolute inset-y-0 right-0 w-1/2 bg-canvas-checker-b');
+export const effectEditorBackdropHalfVariants = cva('absolute inset-y-0 right-0 w-1/2 bg-surface-muted');
 
 export const effectEditorFieldsVariants = cva('grid grid-cols-2 gap-6');
 
-export const effectEditorBehindVariants = cva('flex items-center justify-between gap-8 text-small text-text-primary');
+export const effectEditorBehindVariants = cva('flex items-center justify-between gap-8 text-small text-text');
 
 export type EffectEditorVariantProps = VariantProps<typeof effectEditorVariants>;

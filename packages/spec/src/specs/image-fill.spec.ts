@@ -77,7 +77,7 @@ export default defineSpec({
     { slot: 'stage', when: { radius: 'md' }, expect: { radius: 'sm' } },
     { slot: 'stage', when: { shadow: '2' }, expect: { shadow: '2' } },
     { slot: 'stage', when: { size: 'lg' }, expect: { height: 'size-color-plane-h' } },
-    { slot: 'stage', when: { variant: 'soft', tone: 'accent' }, expect: { edge: 'accent.soft' }, note: 'A 3px ring outside the stage.' },
+    { slot: 'stage', when: { variant: 'soft', tone: 'accent' }, expect: { edge: 'surface-muted' }, note: 'A 3px ring outside the stage.' },
   ],
   behavior: {
     keyboard: { Tab: 'Edit crop (crop mode), mode, Replace; in the crop popover: crop frame, zoom slider and field, Reset, Done', 'Arrow keys': 'on the mode control: previous / next mode; on the crop frame: move 1 % (Shift 10 %), with Alt resize', Escape: 'closes the crop popover' },

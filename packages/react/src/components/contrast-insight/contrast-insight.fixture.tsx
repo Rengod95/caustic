@@ -7,7 +7,7 @@ const sample = { background: '#b4532a', foreground: '#fff' };
 
 const suggestion = (
   <>
-    Darken the fill to <span className="font-mono text-code">brand/700</span> to reach <b className="font-semibold text-text-primary">7.1 : 1</b> (AAA) without changing the hue.
+    Darken the fill to <span className="font-mono text-code">brand/700</span> to reach <b className="font-semibold text-text">7.1 : 1</b> (AAA) without changing the hue.
   </>
 );
 

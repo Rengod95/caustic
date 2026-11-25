@@ -9,17 +9,17 @@ import { cva, type VariantProps } from 'class-variance-authority';
 export const strokeEditorVariants = cva('flex min-w-0 flex-col gap-12 font-ui', {
   variants: {
     tone: {
-      neutral: '[--tone-graphic:var(--cs-color-neutral-graphic)]',
-      accent: '[--tone-graphic:var(--cs-color-accent-graphic)]',
-      success: '[--tone-graphic:var(--cs-color-success-graphic)]',
-      warning: '[--tone-graphic:var(--cs-color-warning-graphic)]',
-      danger: '[--tone-graphic:var(--cs-color-danger-graphic)]',
-      info: '[--tone-graphic:var(--cs-color-info-graphic)]',
-      agent: '[--tone-graphic:var(--cs-color-agent-graphic)]',
+      neutral: '[--tone-graphic:var(--cs-color-text-tertiary)]',
+      accent: '[--tone-graphic:var(--cs-color-text)]',
+      success: '[--tone-graphic:var(--cs-color-success)]',
+      warning: '[--tone-graphic:var(--cs-color-warning)]',
+      danger: '[--tone-graphic:var(--cs-color-danger)]',
+      info: '[--tone-graphic:var(--cs-color-info)]',
+      agent: '[--tone-graphic:var(--cs-color-text-tertiary)]',
     },
     variant: {
       ghost: '',
-      soft: 'bg-neutral-well p-12',
+      soft: 'bg-bg-sunken p-12',
       outline: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
       solid: 'bg-surface-raised p-12',
     },
@@ -51,17 +51,17 @@ export const strokeEditorEndsRowVariants = cva('col-span-3 grid grid-cols-subgri
 export const strokeEditorExtraRowVariants = cva('col-span-3 grid grid-cols-subgrid items-center');
 
 /** Section 2: the preview line in its own neutral.well, 32px high, inset 12px. */
-export const strokeEditorPreviewVariants = cva('grid h-control-lg items-center rounded-sm bg-neutral-well px-12');
+export const strokeEditorPreviewVariants = cva('grid h-control-lg items-center rounded-sm bg-bg-sunken px-12');
 
 /** Section 3: the side widths, under a divider.line rule. */
-export const strokeEditorWidthsVariants = cva('flex min-w-0 flex-col gap-8 border-t border-divider-line pt-12');
+export const strokeEditorWidthsVariants = cva('flex min-w-0 flex-col gap-8 border-t border-border pt-12');
 
 /** The dash and gap (px) arrive as runtime variables: --dash and --period (dash + gap). */
 export const strokeEditorPreviewLineVariants = cva(
   'block h-2 rounded-xs [background:repeating-linear-gradient(90deg,var(--tone-graphic)_0_var(--dash),transparent_var(--dash)_var(--period))]',
 );
 
-export const strokeEditorIndependentVariants = cva('flex items-center justify-between gap-8 text-small text-text-primary');
+export const strokeEditorIndependentVariants = cva('flex items-center justify-between gap-8 text-small text-text');
 
 // 3 x 3: 36px middle column and row (the box); the side fields hug the box, centred as one group.
 // It rises when the switch turns it on (enter); a group present at the first paint stays still.

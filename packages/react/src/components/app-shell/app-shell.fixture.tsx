@@ -25,7 +25,7 @@ function Shell({ stageLabel = 'Design canvas', skipLabel = 'Skip to canvas', end
     <div className="h-[480px] w-[1200px]">
       <AppShell skipLabel={skipLabel} {...p}>
         <AppShellTitlebar>
-          <span className="font-ui text-title-sm text-text-primary">Axiom</span>
+          <span className="font-ui text-title-sm text-text">Axiom</span>
           <IconButton size="sm" label="Undo"><Undo2 /></IconButton>
           <IconButton size="sm" label="Redo"><Redo2 /></IconButton>
         </AppShellTitlebar>

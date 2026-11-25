@@ -75,9 +75,9 @@ export const zoomControlVariants = cva(
   {
     variants: {
       variant: {
-        solid: 'bg-surface-raised p-4 [--cs-color-focus-offset:var(--color-surface-raised)]',
-        subtle: 'bg-surface-muted p-4 [--cs-color-focus-offset:var(--color-surface-muted)]',
-        soft: 'bg-surface-muted p-4 [--cs-color-focus-offset:var(--color-surface-muted)]',
+        solid: 'bg-surface-raised p-4 [--cs-color-surface:var(--color-surface-raised)]',
+        subtle: 'bg-surface-muted p-4 [--cs-color-surface:var(--color-surface-muted)]',
+        soft: 'bg-surface-muted p-4 [--cs-color-surface:var(--color-surface-muted)]',
         outline: 'bg-transparent p-4 inset-ring inset-ring-border',
         ghost: 'bg-transparent p-0',
       },

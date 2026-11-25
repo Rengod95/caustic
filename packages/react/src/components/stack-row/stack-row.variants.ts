@@ -10,10 +10,10 @@ export const stackRowVariants = cva(
     variants: {
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       variant: {
-        solid: 'bg-control-raised shadow-[inset_0_0_0_1px_var(--cs-color-control-edge)] hover:bg-control-raised-hover',
+        solid: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:bg-surface-raised',
         soft: '',
-        outline: 'hover:bg-neutral-hover',
-        ghost: 'hover:bg-neutral-hover',
+        outline: 'hover:bg-fill-hover',
+        ghost: 'hover:bg-fill-hover',
       },
       radius: {
         none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
@@ -25,20 +25,20 @@ export const stackRowVariants = cva(
       pressable: { true: 'press', false: '' },
     },
     compoundVariants: [
-      { variant: 'soft', tone: 'neutral', className: 'bg-neutral-soft hover:bg-neutral-soft-hover' },
-      { variant: 'soft', tone: 'accent', className: 'bg-accent-soft hover:bg-accent-soft-hover' },
-      { variant: 'soft', tone: 'success', className: 'bg-success-soft hover:bg-success-soft-hover' },
-      { variant: 'soft', tone: 'warning', className: 'bg-warning-soft hover:bg-warning-soft-hover' },
-      { variant: 'soft', tone: 'danger', className: 'bg-danger-soft hover:bg-danger-soft-hover' },
-      { variant: 'soft', tone: 'info', className: 'bg-info-soft hover:bg-info-soft-hover' },
-      { variant: 'soft', tone: 'agent', className: 'bg-agent-soft hover:bg-agent-soft-hover' },
-      { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]' },
-      { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-      { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-      { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-      { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-      { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-      { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
+      { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted hover:bg-surface-muted' },
+      { variant: 'soft', tone: 'accent', className: 'bg-surface-muted hover:bg-surface-muted' },
+      { variant: 'soft', tone: 'success', className: 'bg-success-wash hover:bg-success-wash' },
+      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash hover:bg-warning-wash' },
+      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash hover:bg-danger-wash' },
+      { variant: 'soft', tone: 'info', className: 'bg-info-wash hover:bg-info-wash' },
+      { variant: 'soft', tone: 'agent', className: 'bg-surface-muted hover:bg-surface-muted' },
+      { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+      { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+      { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+      { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+      { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+      { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+      { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
     ],
     defaultVariants: { tone: 'neutral', variant: 'ghost', radius: 'md', shadow: 'none', size: 'md' },
   },
@@ -50,18 +50,18 @@ export const stackRowLeadVariants = cva('inline-flex shrink-0 transition-control
   variants: {
     lead: {
       swatch: 'group-data-[state=hidden]/stack-row:opacity-64',
-      icon: 'size-control-xs place-items-center rounded-xs bg-neutral-track text-text-secondary [&_svg]:size-icon-sm group-data-[state=hidden]/stack-row:text-disabled-text',
+      icon: 'size-control-xs place-items-center rounded-xs bg-fill-pressed text-text-secondary [&_svg]:size-icon-sm group-data-[state=hidden]/stack-row:text-text-disabled',
     },
   },
   defaultVariants: { lead: 'swatch' },
 });
 
-export const stackRowLabelVariants = cva('transition-control flex min-w-0 items-baseline gap-6 overflow-hidden whitespace-nowrap font-normal text-text-primary group-data-[state=hidden]/stack-row:text-disabled-text', {
+export const stackRowLabelVariants = cva('transition-control flex min-w-0 items-baseline gap-6 overflow-hidden whitespace-nowrap font-normal text-text group-data-[state=hidden]/stack-row:text-text-disabled', {
   variants: { size: { xs: 'text-caption', sm: 'text-small font-medium', md: 'text-small font-medium', lg: 'text-body font-medium' } },
   defaultVariants: { size: 'md' },
 });
 
-export const stackRowTitleVariants = cva('truncate font-normal text-text-primary group-data-[state=hidden]/stack-row:text-disabled-text', {
+export const stackRowTitleVariants = cva('truncate font-normal text-text group-data-[state=hidden]/stack-row:text-text-disabled', {
   variants: {
     mono: { true: 'font-mono text-code-sm', false: '' },
     size: { xs: '', sm: '', md: '', lg: '' },
@@ -75,7 +75,7 @@ export const stackRowTitleVariants = cva('truncate font-normal text-text-primary
 });
 
 // Tabular figures so values like "24 px" do not shift from row to row (owner 2026-10-28, C).
-export const stackRowMetaVariants = cva('shrink-0 text-caption tabular-nums text-text-tertiary group-data-[state=hidden]/stack-row:text-disabled-text');
+export const stackRowMetaVariants = cva('shrink-0 text-caption tabular-nums text-text-tertiary group-data-[state=hidden]/stack-row:text-text-disabled');
 
 // A hidden layer pins the actions (pinned: always visible), so it can be shown again. A touch screen has no hover, so on a
 // coarse pointer the actions are always shown (owner 2026-10-28, B).

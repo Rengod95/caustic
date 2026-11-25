@@ -50,8 +50,8 @@ export default defineSpec({
   },
   styles: [
     { slot: 'length', expect: { fg: 'text.tertiary' } },
-    { slot: 'trigger', when: { tone: 'danger' }, expect: { edge: 'danger.border' }, note: 'PickerTrigger outline with a tone: the tone border hairline.' },
-    { slot: 'trigger', when: { variant: 'soft' }, expect: { bg: 'neutral.well' } },
+    { slot: 'trigger', when: { tone: 'danger' }, expect: { edge: 'danger-edge' }, note: 'PickerTrigger outline with a tone: the tone border hairline.' },
+    { slot: 'trigger', when: { variant: 'soft' }, expect: { bg: 'bg-sunken' } },
     { slot: 'trigger', when: { radius: 'md' }, expect: { radius: 'sm' } },
     { slot: 'trigger', when: { shadow: '2' }, expect: { shadow: '2' } },
     { slot: 'root', when: { inline: true, size: 'xs' }, expect: { gap: 8 } },

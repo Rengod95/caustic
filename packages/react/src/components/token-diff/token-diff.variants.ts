@@ -14,15 +14,15 @@ export const tokenDiffVariants = cva('grid grid-cols-[1fr_auto_auto_auto] items-
  * neutral.tint: tint equals bg.app, so the band vanished on the app background; well is opaque per surface (round 4). */
 export const tokenDiffKeyVariants = cva('flex min-w-0 items-center gap-8 rounded-xs px-4', {
   variants: {
-    stripe: { false: '', true: 'bg-neutral-well' },
+    stripe: { false: '', true: 'bg-bg-sunken' },
     tone: {
       neutral: 'text-text-secondary',
-      accent: 'text-accent-text',
+      accent: 'text-text',
       success: 'text-success-text',
       warning: 'text-warning-text',
       danger: 'text-danger-text',
       info: 'text-info-text',
-      agent: 'text-agent-text',
+      agent: 'text-text-secondary',
     },
   },
   defaultVariants: { tone: 'neutral', stripe: false },
@@ -30,7 +30,7 @@ export const tokenDiffKeyVariants = cva('flex min-w-0 items-center gap-8 rounded
 
 /** A dotted divider.line leader from the end of the name to the values (2px dots every 6px), so a value reads back to its name. */
 export const tokenDiffLeaderVariants = cva(
-  'h-6 min-w-8 flex-1 bg-[radial-gradient(circle,var(--cs-color-divider-line)_1px,transparent_1px)] bg-size-[calc(var(--spacing) * 6)_calc(var(--spacing) * 6)] bg-position-[right_center] bg-repeat-x',
+  'h-6 min-w-8 flex-1 bg-[radial-gradient(circle,var(--cs-color-border)_1px,transparent_1px)] bg-size-[calc(var(--spacing) * 6)_calc(var(--spacing) * 6)] bg-position-[right_center] bg-repeat-x',
 );
 
 // The old and new values. variant: soft = the diff fills and texts (the specimen); solid = danger.solid / success.solid with
@@ -43,10 +43,10 @@ export const tokenDiffFromVariants = cva('ml-8 rounded-xs px-4 line-through', {
     radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: '', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
   },
   compoundVariants: [
-    { variant: 'soft', className: 'bg-diff-remove-bg text-diff-remove-text' },
+    { variant: 'soft', className: 'bg-danger-wash text-danger-text' },
     { variant: 'solid', className: 'bg-danger-solid text-danger-on' },
-    { variant: 'outline', className: 'text-diff-remove-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { variant: 'ghost', className: 'text-diff-remove-text' },
+    { variant: 'outline', className: 'text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+    { variant: 'ghost', className: 'text-danger-text' },
   ],
   defaultVariants: { variant: 'soft', radius: 'xs' },
 });
@@ -57,10 +57,10 @@ export const tokenDiffToVariants = cva('ml-8 rounded-xs px-4 no-underline', {
     radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: '', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
   },
   compoundVariants: [
-    { variant: 'soft', className: 'bg-diff-add-bg text-diff-add-text' },
+    { variant: 'soft', className: 'bg-success-wash text-success-text' },
     { variant: 'solid', className: 'bg-success-solid text-success-on' },
-    { variant: 'outline', className: 'text-diff-add-text shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { variant: 'ghost', className: 'text-diff-add-text' },
+    { variant: 'outline', className: 'text-success-text shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+    { variant: 'ghost', className: 'text-success-text' },
   ],
   defaultVariants: { variant: 'soft', radius: 'xs' },
 });

@@ -17,26 +17,26 @@ export const readingOrderItemVariants = cva('');
  */
 export const readingOrderRowVariants = cva(
   [
-    'group grid w-full cursor-grab touch-none select-none grid-cols-[var(--cs-icon-lg)_1fr_auto] items-center gap-8 rounded-sm border-0 px-8 text-left font-ui text-text-primary outline-none',
+    'group grid w-full cursor-grab touch-none select-none grid-cols-[var(--cs-icon-lg)_1fr_auto] items-center gap-8 rounded-sm border-0 px-8 text-left font-ui text-text outline-none',
     'transition-[background-color,opacity] duration-quick ease-out focus-visible:shadow-focus',
-    'data-[dragging]:bg-neutral-pressed data-[dragging]:opacity-64',
+    'data-[dragging]:bg-fill-pressed data-[dragging]:opacity-64',
   ],
   {
     variants: {
       tone: {
-        neutral: 'data-[drop=above]:shadow-[inset_0_2px_0_var(--cs-color-neutral-solid)] data-[drop=below]:shadow-[inset_0_-2px_0_var(--cs-color-neutral-solid)]',
-        accent: 'data-[drop=above]:shadow-[inset_0_2px_0_var(--cs-color-accent-solid)] data-[drop=below]:shadow-[inset_0_-2px_0_var(--cs-color-accent-solid)]',
+        neutral: 'data-[drop=above]:shadow-[inset_0_2px_0_var(--cs-color-text-secondary)] data-[drop=below]:shadow-[inset_0_-2px_0_var(--cs-color-text-secondary)]',
+        accent: 'data-[drop=above]:shadow-[inset_0_2px_0_var(--cs-color-surface-inverse)] data-[drop=below]:shadow-[inset_0_-2px_0_var(--cs-color-surface-inverse)]',
         success: 'data-[drop=above]:shadow-[inset_0_2px_0_var(--cs-color-success-solid)] data-[drop=below]:shadow-[inset_0_-2px_0_var(--cs-color-success-solid)]',
         warning: 'data-[drop=above]:shadow-[inset_0_2px_0_var(--cs-color-warning-solid)] data-[drop=below]:shadow-[inset_0_-2px_0_var(--cs-color-warning-solid)]',
         danger: 'data-[drop=above]:shadow-[inset_0_2px_0_var(--cs-color-danger-solid)] data-[drop=below]:shadow-[inset_0_-2px_0_var(--cs-color-danger-solid)]',
         info: 'data-[drop=above]:shadow-[inset_0_2px_0_var(--cs-color-info-solid)] data-[drop=below]:shadow-[inset_0_-2px_0_var(--cs-color-info-solid)]',
-        agent: 'data-[drop=above]:shadow-[inset_0_2px_0_var(--cs-color-agent-solid)] data-[drop=below]:shadow-[inset_0_-2px_0_var(--cs-color-agent-solid)]',
+        agent: 'data-[drop=above]:shadow-[inset_0_2px_0_var(--cs-color-surface-inverse)] data-[drop=below]:shadow-[inset_0_-2px_0_var(--cs-color-surface-inverse)]',
       },
       variant: {
-        solid: 'bg-control-raised shadow-[inset_0_0_0_1px_var(--cs-color-control-edge)] hover:bg-control-raised-hover',
+        solid: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:bg-surface-raised',
         soft: '',
-        outline: 'bg-transparent hover:bg-neutral-hover',
-        ghost: 'bg-transparent hover:bg-neutral-hover',
+        outline: 'bg-transparent hover:bg-fill-hover',
+        ghost: 'bg-transparent hover:bg-fill-hover',
       },
       radius: {
         none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
@@ -46,20 +46,20 @@ export const readingOrderRowVariants = cva(
       size: { xs: 'h-control-sm text-caption', sm: 'h-control-md text-body', md: 'h-menu-item text-body', lg: 'h-control-xl text-body' },
     },
     compoundVariants: [
-      { variant: 'soft', tone: 'neutral', className: 'bg-neutral-soft hover:bg-neutral-soft-hover' },
-      { variant: 'soft', tone: 'accent', className: 'bg-accent-soft hover:bg-accent-soft-hover' },
-      { variant: 'soft', tone: 'success', className: 'bg-success-soft hover:bg-success-soft-hover' },
-      { variant: 'soft', tone: 'warning', className: 'bg-warning-soft hover:bg-warning-soft-hover' },
-      { variant: 'soft', tone: 'danger', className: 'bg-danger-soft hover:bg-danger-soft-hover' },
-      { variant: 'soft', tone: 'info', className: 'bg-info-soft hover:bg-info-soft-hover' },
-      { variant: 'soft', tone: 'agent', className: 'bg-agent-soft hover:bg-agent-soft-hover' },
-      { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]' },
-      { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-      { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-      { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-      { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-      { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-      { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
+      { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted hover:bg-surface-muted' },
+      { variant: 'soft', tone: 'accent', className: 'bg-surface-muted hover:bg-surface-muted' },
+      { variant: 'soft', tone: 'success', className: 'bg-success-wash hover:bg-success-wash' },
+      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash hover:bg-warning-wash' },
+      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash hover:bg-danger-wash' },
+      { variant: 'soft', tone: 'info', className: 'bg-info-wash hover:bg-info-wash' },
+      { variant: 'soft', tone: 'agent', className: 'bg-surface-muted hover:bg-surface-muted' },
+      { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+      { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+      { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+      { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+      { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+      { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+      { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
     ],
     defaultVariants: { tone: 'accent', variant: 'ghost', radius: 'md', shadow: 'none', size: 'md' },
   },
@@ -67,10 +67,10 @@ export const readingOrderRowVariants = cva(
 
 /** Position badge: an 18px circle in mono; the warning tint flags a row that reads out of visual order. */
 export const readingOrderIndexVariants = cva(
-  'grid size-18 place-items-center rounded-full bg-neutral-track font-mono text-code-sm font-semibold text-text-primary group-data-[warning]:bg-warning-soft group-data-[warning]:text-warning-text',
+  'grid size-18 place-items-center rounded-full bg-fill-pressed font-mono text-code-sm font-semibold text-text group-data-[warning]:bg-warning-wash group-data-[warning]:text-warning-text',
 );
 
-export const readingOrderLabelVariants = cva('min-w-0 truncate text-text-primary');
+export const readingOrderLabelVariants = cva('min-w-0 truncate text-text');
 
 /** Grip glyph: 14px, tertiary, decorative. */
 export const readingOrderHandleVariants = cva('size-icon-sm flex-none justify-self-end stroke-[1.75] text-text-tertiary');

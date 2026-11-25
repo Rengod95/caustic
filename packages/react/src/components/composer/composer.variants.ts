@@ -13,28 +13,28 @@ export const composerVariants = cva([
   // Disabled is a colour, not opacity: the box takes the disabled fill and edge (the elevation is kept) and the context
   // chips drop to the disabled text and edge (they are inert, not disabled); the tone drops out.
   'data-[disabled]:pointer-events-none',
-  'data-[disabled]:[&_[data-slot=chip]]:text-disabled-text data-[disabled]:[&_[data-slot=chip]]:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
-  'data-[disabled]:[&_[data-slot=chip-icon]]:text-disabled-text data-[disabled]:[&_[data-slot=chip-remove]]:text-disabled-text',
+  'data-[disabled]:[&_[data-slot=chip]]:text-text-disabled data-[disabled]:[&_[data-slot=chip]]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+  'data-[disabled]:[&_[data-slot=chip-icon]]:text-text-disabled data-[disabled]:[&_[data-slot=chip-remove]]:text-text-disabled',
 ], {
   variants: {
     variant: {
       solid: [
         'glass [--cs-shadow:var(--composer-elev)]',
-        'focus-within:bg-neutral-well focus-within:[--cs-shadow:var(--cs-focus-field),var(--composer-elev)]',
-        'data-[disabled]:[--cs-material:var(--cs-color-disabled-fill)] data-[disabled]:[--cs-shadow:inset_0_0_0_1px_var(--cs-color-disabled-border),var(--composer-elev)]',
+        'focus-within:bg-bg-sunken focus-within:[--cs-shadow:var(--cs-focus-field),var(--composer-elev)]',
+        'data-[disabled]:[--cs-material:var(--cs-color-surface-muted)] data-[disabled]:[--cs-shadow:inset_0_0_0_1px_var(--cs-color-border-subtle),var(--composer-elev)]',
       ],
       outline: [
-        'bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-default),var(--composer-elev)]',
-        'focus-within:bg-neutral-well focus-within:shadow-[var(--cs-focus-field),var(--composer-elev)]',
-        'data-[disabled]:bg-disabled-fill data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border),var(--composer-elev)]',
+        'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--composer-elev)]',
+        'focus-within:bg-bg-sunken focus-within:shadow-[var(--cs-focus-field),var(--composer-elev)]',
+        'data-[disabled]:bg-surface-muted data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--composer-elev)]',
       ],
       soft: [
-        'bg-neutral-track shadow-[var(--composer-elev)] focus-within:bg-surface-base focus-within:shadow-[var(--cs-focus-field),var(--composer-elev)]',
-        'data-[disabled]:bg-disabled-fill data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border),var(--composer-elev)]',
+        'bg-fill-pressed shadow-[var(--composer-elev)] focus-within:bg-surface focus-within:shadow-[var(--cs-focus-field),var(--composer-elev)]',
+        'data-[disabled]:bg-surface-muted data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--composer-elev)]',
       ],
       ghost: [
-        'bg-transparent shadow-[var(--composer-elev)] focus-within:bg-neutral-well focus-within:shadow-[var(--cs-focus-field),var(--composer-elev)]',
-        'data-[disabled]:bg-disabled-fill data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border),var(--composer-elev)]',
+        'bg-transparent shadow-[var(--composer-elev)] focus-within:bg-bg-sunken focus-within:shadow-[var(--cs-focus-field),var(--composer-elev)]',
+        'data-[disabled]:bg-surface-muted data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--composer-elev)]',
       ],
     },
     shadow: {
@@ -53,7 +53,7 @@ export const composerVariants = cva([
 });
 
 export const composerInputVariants = cva(
-  'block w-full resize-none border-0 bg-transparent px-6 py-4 text-text-primary outline-none placeholder:text-text-placeholder disabled:text-disabled-text disabled:placeholder:text-disabled-text',
+  'block w-full resize-none border-0 bg-transparent px-6 py-4 text-text outline-none placeholder:text-text-tertiary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
   {
     variants: { inputSize: { xs: 'text-small font-medium', sm: 'text-body', md: 'text-body', lg: 'text-prose' } },
     defaultVariants: { inputSize: 'md' },
@@ -66,21 +66,21 @@ export const composerInputVariants = cva(
 export const composerContextVariants = cva('flex flex-wrap gap-6 [&_[data-slot=chip]]:text-text-secondary');
 
 /** The observing band above the bar: an inset well with the eye glyph and one line of secondary text. */
-export const composerLockedVariants = cva('flex items-center gap-6 rounded-md bg-bg-inset px-8 py-6 text-small font-medium text-text-secondary [&_svg]:size-icon-sm [&_svg]:shrink-0');
+export const composerLockedVariants = cva('flex items-center gap-6 rounded-md bg-bg-sunken px-8 py-6 text-small font-medium text-text-secondary [&_svg]:size-icon-sm [&_svg]:shrink-0');
 
 export const composerBarVariants = cva('flex items-center gap-4');
 
 export const composerModelVariants = cva(
-  'inline-flex h-control-inline cursor-pointer items-center gap-4 rounded-sm pl-8 pr-6 text-small font-medium text-text-tertiary outline-none transition-control press hover:bg-neutral-hover hover:text-text-primary disabled:text-disabled-text focus-visible:shadow-focus [&_svg]:size-icon-sm',
+  'inline-flex h-control-inline cursor-pointer items-center gap-4 rounded-sm pl-8 pr-6 text-small font-medium text-text-tertiary outline-none transition-control press hover:bg-fill-hover hover:text-text disabled:text-text-disabled focus-visible:shadow-focus [&_svg]:size-icon-sm',
 );
 
 /** The usage ring: track in neutral.track, the arc in the tone's solid (the svg colour); disabled.text when disabled.
  *  Composer picks the tone from the usage: above 80% warning, above 95% danger, otherwise the tone prop. */
-export const composerUsageVariants = cva('size-usage-ring shrink-0 fill-none stroke-3 in-data-[disabled]:text-disabled-text', {
+export const composerUsageVariants = cva('size-usage-ring shrink-0 fill-none stroke-3 in-data-[disabled]:text-text-disabled', {
   variants: {
     usageTone: {
-      neutral: 'text-ink-solid', accent: 'text-accent-solid', success: 'text-success-solid', warning: 'text-warning-solid',
-      danger: 'text-danger-solid', info: 'text-info-solid', agent: 'text-agent-solid',
+      neutral: 'text-surface-inverse', accent: 'text-surface-inverse', success: 'text-success-solid', warning: 'text-warning-solid',
+      danger: 'text-danger-solid', info: 'text-info-solid', agent: 'text-surface-inverse',
     },
   },
   defaultVariants: { usageTone: 'accent' },

@@ -44,10 +44,10 @@ export function ToolCall({ name, detail, icon, status, tone, variant, radius, sh
   const content = (
     <>
       {icon != null && <span data-slot="tool-call-icon" aria-hidden className={toolIcon({ tone })}>{icon}</span>}
-      <span data-slot="tool-call-name" className="whitespace-nowrap font-mono text-code font-medium text-text-primary">{name}</span>
+      <span data-slot="tool-call-name" className="whitespace-nowrap font-mono text-code font-medium text-text">{name}</span>
       {detail != null && <span data-slot="tool-call-detail" className="min-w-0 flex-1 truncate text-text-tertiary">{detail}</span>}
       <span data-slot="tool-call-status" className={toolStatus({ status })}>
-        {s === 'running' ? <span className={toolActivity({ status: s })}>{activity}</span> : s === 'failed' ? <><CircleAlert aria-hidden className="animate-pop" />{failedLabel}</> : <><CircleCheck aria-hidden className="animate-pop text-success-graphic" />{duration}</>}
+        {s === 'running' ? <span className={toolActivity({ status: s })}>{activity}</span> : s === 'failed' ? <><CircleAlert aria-hidden className="animate-pop" />{failedLabel}</> : <><CircleCheck aria-hidden className="animate-pop text-success" />{duration}</>}
       </span>
       {collapsible && <ChevronDown aria-hidden data-slot="tool-call-chevron" className={toolChevron({ open })} />}
     </>

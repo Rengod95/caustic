@@ -6,13 +6,13 @@ import { cva, type VariantProps } from 'class-variance-authority';
 export const thinkingVariants = cva('', {
   variants: {
     tone: {
-      neutral: '[--tone-rule:var(--cs-color-border-default)] [--tone-fill:var(--cs-color-neutral-soft)]',
-      accent: '[--tone-rule:var(--cs-color-accent-border)] [--tone-fill:var(--cs-color-accent-soft)]',
-      success: '[--tone-rule:var(--cs-color-success-border)] [--tone-fill:var(--cs-color-success-soft)]',
-      warning: '[--tone-rule:var(--cs-color-warning-border)] [--tone-fill:var(--cs-color-warning-soft)]',
-      danger: '[--tone-rule:var(--cs-color-danger-border)] [--tone-fill:var(--cs-color-danger-soft)]',
-      info: '[--tone-rule:var(--cs-color-info-border)] [--tone-fill:var(--cs-color-info-soft)]',
-      agent: '[--tone-rule:var(--cs-color-agent-border)] [--tone-fill:var(--cs-color-agent-soft)]',
+      neutral: '[--tone-rule:var(--cs-color-border)] [--tone-fill:var(--cs-color-surface-muted)]',
+      accent: '[--tone-rule:var(--cs-color-border)] [--tone-fill:var(--cs-color-surface-muted)]',
+      success: '[--tone-rule:var(--cs-color-success-edge)] [--tone-fill:var(--cs-color-success-wash)]',
+      warning: '[--tone-rule:var(--cs-color-warning-edge)] [--tone-fill:var(--cs-color-warning-wash)]',
+      danger: '[--tone-rule:var(--cs-color-danger-edge)] [--tone-fill:var(--cs-color-danger-wash)]',
+      info: '[--tone-rule:var(--cs-color-info-edge)] [--tone-fill:var(--cs-color-info-wash)]',
+      agent: '[--tone-rule:var(--cs-color-border)] [--tone-fill:var(--cs-color-surface-muted)]',
     },
     variant: {
       ghost: '',

@@ -268,7 +268,7 @@ export function PropertyStack({
 
   const summary = mixed ? (
     <>
-      <div data-slot="property-stack-summary" className="flex items-center justify-between gap-8 rounded-sm bg-bg-inset px-8 py-6 text-small font-normal text-text-primary">
+      <div data-slot="property-stack-summary" className="flex items-center justify-between gap-8 rounded-sm bg-bg-sunken px-8 py-6 text-small font-normal text-text">
         <span data-slot="property-stack-summary-label" className="flex items-center gap-8">
           <ColorWell size="sm" mixed />
           {labels.mixedPaints}

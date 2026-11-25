@@ -123,7 +123,7 @@ export function TagInput({
         aria-required={field?.required || undefined}
         disabled={isDisabled}
         value={draft}
-        className={cn('h-tag-input-row min-w-tag-input-min flex-1 border-0 bg-transparent px-4 text-text outline-none placeholder:text-text-placeholder disabled:text-text-disabled disabled:placeholder:text-text-disabled', className)}
+        className={cn('h-tag-input-row min-w-tag-input-min flex-1 border-0 bg-transparent px-4 text-text outline-none placeholder:text-text-tertiary disabled:text-text-disabled disabled:placeholder:text-text-disabled', className)}
         onChange={e => setDraft(e.target.value)}
         onKeyDown={keyDown}
         onPaste={paste}

@@ -26,12 +26,12 @@ export function AgentCursor({ name = 'Caustic', rect, tone, variant, radius, sha
       style={overlayRectStyle(rect, style)}
       {...props}
     >
-      <svg data-slot="agent-cursor-pointer" viewBox="0 0 24 24" className="size-cursor shrink-0 [filter:drop-shadow(0_1px_2px_var(--cs-color-agent-glow))]">
+      <svg data-slot="agent-cursor-pointer" viewBox="0 0 24 24" className="size-cursor shrink-0">
         <defs>
           <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" className="[stop-color:var(--cs-color-agent-stop-1)]" />
-            <stop offset="0.5" className="[stop-color:var(--cs-color-agent-stop-2)]" />
-            <stop offset="1" className="[stop-color:var(--cs-color-agent-stop-3)]" />
+            <stop offset="0" className="[stop-color:var(--cs-color-category-purple)]" />
+            <stop offset="0.5" className="[stop-color:var(--cs-color-category-cobalt)]" />
+            <stop offset="1" className="[stop-color:var(--cs-color-category-teal)]" />
           </linearGradient>
         </defs>
         {/* No outline stroke (owner 2026-10-27): the gradient fill and the soft agent drop shadow carry the arrow. */}

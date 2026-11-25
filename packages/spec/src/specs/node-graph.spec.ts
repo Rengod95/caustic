@@ -52,7 +52,7 @@ export default defineSpec({
     side: { type: "'start' | 'end' | 'top' | 'bottom'", default: 'start', description: 'GraphPort prop. Node edge the dot sits on.' },
   },
   styles: [
-    { slot: 'root', when: { surface: 'grid' }, expect: { bg: 'bg.canvas' }, note: 'The dot grid is the canvas-grid utility.' },
+    { slot: 'root', when: { surface: 'grid' }, expect: { bg: 'bg-sunken' }, note: 'The dot grid is the canvas-grid utility.' },
     { slot: 'root', when: { radius: 'xl' }, expect: { radius: 'md' } },
     { slot: 'root', when: { shadow: '2' }, expect: { shadow: '2' } },
     { slot: 'label', expect: { text: 'caption', font: 'ui' } },

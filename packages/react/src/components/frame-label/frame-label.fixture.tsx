@@ -4,7 +4,7 @@ import { FrameLabel, type FrameLabelProps } from './frame-label.tsx';
 export default defineFixture({
   id: 'frame-label',
   // The canvas host places the label above its frame; the frame stands in for it.
-  frame: children => <div className="relative h-48 w-320 overflow-hidden rounded-md bg-bg-canvas">{children}</div>,
+  frame: children => <div className="relative h-48 w-320 overflow-hidden rounded-md bg-bg-sunken">{children}</div>,
   render: props => {
     const { name, dimensions, ...p } = props as unknown as Partial<FrameLabelProps>;
     return p.kind === 'frame'

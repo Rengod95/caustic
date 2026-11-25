@@ -96,204 +96,17 @@
   --color-syntax-function: var(--cs-color-syntax-function);
   --color-syntax-type: var(--cs-color-syntax-type);
   --color-syntax-comment: var(--cs-color-syntax-comment);
-  --color-bg-app: var(--cs-color-bg-app);
-  --color-bg-canvas: var(--cs-color-bg-canvas);
-  --color-bg-inset: var(--cs-color-bg-inset);
-  --color-bg-scrim: var(--cs-color-bg-scrim);
-  --color-surface-base: var(--cs-color-surface-base);
-  --color-surface-raised-translucent: var(--cs-color-surface-raised-translucent);
-  --color-surface-translucent: var(--cs-color-surface-translucent);
-  --color-material-ultrathin: var(--cs-color-material-ultrathin);
-  --color-material-thin: var(--cs-color-material-thin);
-  --color-material-regular: var(--cs-color-material-regular);
-  --color-material-thick: var(--cs-color-material-thick);
-  --color-material-rim: var(--cs-color-material-rim);
-  --color-material-edge: var(--cs-color-material-edge);
-  --color-material-specular: var(--cs-color-material-specular);
-  --color-material-sheen: var(--cs-color-material-sheen);
-  --color-text-primary: var(--cs-color-text-primary);
-  --color-text-placeholder: var(--cs-color-text-placeholder);
-  --color-text-link: var(--cs-color-text-link);
-  --color-border-default: var(--cs-color-border-default);
-  --color-border-control: var(--cs-color-border-control);
-  --color-divider-line: var(--cs-color-divider-line);
-  --color-control-off: var(--cs-color-control-off);
-  --color-control-thumb: var(--cs-color-control-thumb);
-  --color-control-raised: var(--cs-color-control-raised);
-  --color-control-raised-hover: var(--cs-color-control-raised-hover);
-  --color-control-edge: var(--cs-color-control-edge);
-  --color-ink-solid: var(--cs-color-ink-solid);
-  --color-ink-solid-hover: var(--cs-color-ink-solid-hover);
-  --color-ink-on: var(--cs-color-ink-on);
-  --color-ink-on-muted: var(--cs-color-ink-on-muted);
-  --color-ink-kbd: var(--cs-color-ink-kbd);
-  --color-ink-hover: var(--cs-color-ink-hover);
-  --color-swatch-edge: var(--cs-color-swatch-edge);
   --color-media-on: var(--cs-color-media-on);
   --color-media-on-muted: var(--cs-color-media-on-muted);
   --color-media-scrim: var(--cs-color-media-scrim);
-  --color-media-chip: var(--cs-color-media-chip);
-  --color-media-scrim-strong: var(--cs-color-media-scrim-strong);
   --color-media-shade: var(--cs-color-media-shade);
-  --color-shadow-ambient: var(--cs-color-shadow-ambient);
-  --color-shadow-contact: var(--cs-color-shadow-contact);
-  --color-accent-tint: var(--cs-color-accent-tint);
-  --color-accent-soft: var(--cs-color-accent-soft);
-  --color-accent-soft-hover: var(--cs-color-accent-soft-hover);
-  --color-accent-soft-pressed: var(--cs-color-accent-soft-pressed);
-  --color-accent-border: var(--cs-color-accent-border);
-  --color-accent-border-strong: var(--cs-color-accent-border-strong);
-  --color-accent-graphic: var(--cs-color-accent-graphic);
-  --color-accent-solid: var(--cs-color-accent-solid);
-  --color-accent-solid-hover: var(--cs-color-accent-solid-hover);
-  --color-accent-text: var(--cs-color-accent-text);
-  --color-accent-on: var(--cs-color-accent-on);
-  --color-accent-hover: var(--cs-color-accent-hover);
-  --color-accent-fill: var(--cs-color-accent-fill);
-  --color-accent-fill-hover: var(--cs-color-accent-fill-hover);
-  --color-accent-glow: var(--cs-color-accent-glow);
-  --color-neutral-tint: var(--cs-color-neutral-tint);
-  --color-neutral-soft: var(--cs-color-neutral-soft);
-  --color-neutral-soft-hover: var(--cs-color-neutral-soft-hover);
-  --color-neutral-soft-pressed: var(--cs-color-neutral-soft-pressed);
-  --color-neutral-border: var(--cs-color-neutral-border);
-  --color-neutral-border-strong: var(--cs-color-neutral-border-strong);
-  --color-neutral-graphic: var(--cs-color-neutral-graphic);
-  --color-neutral-solid: var(--cs-color-neutral-solid);
-  --color-neutral-solid-hover: var(--cs-color-neutral-solid-hover);
-  --color-neutral-text: var(--cs-color-neutral-text);
-  --color-neutral-on: var(--cs-color-neutral-on);
-  --color-neutral-hover: var(--cs-color-neutral-hover);
-  --color-neutral-pressed: var(--cs-color-neutral-pressed);
-  --color-neutral-selected: var(--cs-color-neutral-selected);
-  --color-neutral-selected-hover: var(--cs-color-neutral-selected-hover);
-  --color-neutral-track: var(--cs-color-neutral-track);
-  --color-neutral-well: var(--cs-color-neutral-well);
-  --color-success-tint: var(--cs-color-success-tint);
-  --color-success-soft: var(--cs-color-success-soft);
-  --color-success-soft-hover: var(--cs-color-success-soft-hover);
-  --color-success-soft-pressed: var(--cs-color-success-soft-pressed);
-  --color-success-border: var(--cs-color-success-border);
-  --color-success-border-strong: var(--cs-color-success-border-strong);
-  --color-success-graphic: var(--cs-color-success-graphic);
-  --color-success-solid-hover: var(--cs-color-success-solid-hover);
-  --color-warning-tint: var(--cs-color-warning-tint);
-  --color-warning-soft: var(--cs-color-warning-soft);
-  --color-warning-soft-hover: var(--cs-color-warning-soft-hover);
-  --color-warning-soft-pressed: var(--cs-color-warning-soft-pressed);
-  --color-warning-border: var(--cs-color-warning-border);
-  --color-warning-border-strong: var(--cs-color-warning-border-strong);
-  --color-warning-graphic: var(--cs-color-warning-graphic);
-  --color-warning-solid-hover: var(--cs-color-warning-solid-hover);
-  --color-danger-tint: var(--cs-color-danger-tint);
-  --color-danger-soft: var(--cs-color-danger-soft);
-  --color-danger-soft-hover: var(--cs-color-danger-soft-hover);
-  --color-danger-soft-pressed: var(--cs-color-danger-soft-pressed);
-  --color-danger-border: var(--cs-color-danger-border);
-  --color-danger-border-strong: var(--cs-color-danger-border-strong);
-  --color-danger-graphic: var(--cs-color-danger-graphic);
-  --color-danger-solid-hover: var(--cs-color-danger-solid-hover);
-  --color-info-tint: var(--cs-color-info-tint);
-  --color-info-soft: var(--cs-color-info-soft);
-  --color-info-soft-hover: var(--cs-color-info-soft-hover);
-  --color-info-soft-pressed: var(--cs-color-info-soft-pressed);
-  --color-info-border: var(--cs-color-info-border);
-  --color-info-border-strong: var(--cs-color-info-border-strong);
-  --color-info-graphic: var(--cs-color-info-graphic);
-  --color-info-solid-hover: var(--cs-color-info-solid-hover);
-  --color-agent-tint: var(--cs-color-agent-tint);
-  --color-agent-soft: var(--cs-color-agent-soft);
-  --color-agent-soft-hover: var(--cs-color-agent-soft-hover);
-  --color-agent-soft-pressed: var(--cs-color-agent-soft-pressed);
-  --color-agent-border: var(--cs-color-agent-border);
-  --color-agent-border-strong: var(--cs-color-agent-border-strong);
-  --color-agent-graphic: var(--cs-color-agent-graphic);
-  --color-agent-solid: var(--cs-color-agent-solid);
-  --color-agent-solid-hover: var(--cs-color-agent-solid-hover);
-  --color-agent-text: var(--cs-color-agent-text);
-  --color-agent-on: var(--cs-color-agent-on);
-  --color-agent-stop-1: var(--cs-color-agent-stop-1);
-  --color-agent-stop-2: var(--cs-color-agent-stop-2);
-  --color-agent-stop-3: var(--cs-color-agent-stop-3);
-  --color-agent-glow: var(--cs-color-agent-glow);
-  --color-focus-offset: var(--cs-color-focus-offset);
-  --color-selection-edge: var(--cs-color-selection-edge);
-  --color-selection-fill: var(--cs-color-selection-fill);
-  --color-selection-fill-hover: var(--cs-color-selection-fill-hover);
-  --color-selection-on: var(--cs-color-selection-on);
-  --color-selection-on-secondary: var(--cs-color-selection-on-secondary);
-  --color-selection-on-tertiary: var(--cs-color-selection-on-tertiary);
-  --color-disabled-fill: var(--cs-color-disabled-fill);
-  --color-disabled-text: var(--cs-color-disabled-text);
-  --color-disabled-border: var(--cs-color-disabled-border);
-  --color-required-mark: var(--cs-color-required-mark);
-  --color-chart-1: var(--cs-color-chart-1);
-  --color-chart-2: var(--cs-color-chart-2);
-  --color-chart-3: var(--cs-color-chart-3);
-  --color-chart-4: var(--cs-color-chart-4);
-  --color-chart-5: var(--cs-color-chart-5);
-  --color-chart-6: var(--cs-color-chart-6);
-  --color-diff-add-bg: var(--cs-color-diff-add-bg);
-  --color-diff-remove-bg: var(--cs-color-diff-remove-bg);
-  --color-diff-add-text: var(--cs-color-diff-add-text);
-  --color-diff-remove-text: var(--cs-color-diff-remove-text);
-  --color-diff-add: var(--cs-color-diff-add);
-  --color-diff-remove: var(--cs-color-diff-remove);
-  --color-syntax-foreground: var(--cs-color-syntax-foreground);
-  --color-syntax-constant: var(--cs-color-syntax-constant);
-  --color-syntax-parameter: var(--cs-color-syntax-parameter);
-  --color-syntax-variable: var(--cs-color-syntax-variable);
-  --color-syntax-operator: var(--cs-color-syntax-operator);
-  --color-syntax-punctuation: var(--cs-color-syntax-punctuation);
-  --color-syntax-tag: var(--cs-color-syntax-tag);
-  --color-syntax-attr: var(--cs-color-syntax-attr);
-  --color-syntax-regexp: var(--cs-color-syntax-regexp);
-  --color-syntax-link: var(--cs-color-syntax-link);
-  --color-syntax-heading: var(--cs-color-syntax-heading);
-  --color-syntax-inserted: var(--cs-color-syntax-inserted);
-  --color-syntax-deleted: var(--cs-color-syntax-deleted);
-  --color-ansi-black: var(--cs-color-ansi-black);
-  --color-ansi-red: var(--cs-color-ansi-red);
-  --color-ansi-green: var(--cs-color-ansi-green);
-  --color-ansi-yellow: var(--cs-color-ansi-yellow);
-  --color-ansi-blue: var(--cs-color-ansi-blue);
-  --color-ansi-magenta: var(--cs-color-ansi-magenta);
-  --color-ansi-cyan: var(--cs-color-ansi-cyan);
-  --color-ansi-white: var(--cs-color-ansi-white);
-  --color-ansi-bright-black: var(--cs-color-ansi-bright-black);
-  --color-ansi-bright-red: var(--cs-color-ansi-bright-red);
-  --color-ansi-bright-green: var(--cs-color-ansi-bright-green);
-  --color-ansi-bright-yellow: var(--cs-color-ansi-bright-yellow);
-  --color-ansi-bright-blue: var(--cs-color-ansi-bright-blue);
-  --color-ansi-bright-magenta: var(--cs-color-ansi-bright-magenta);
-  --color-ansi-bright-cyan: var(--cs-color-ansi-bright-cyan);
-  --color-ansi-bright-white: var(--cs-color-ansi-bright-white);
-  --color-canvas-dot: var(--cs-color-canvas-dot);
-  --color-canvas-selection: var(--cs-color-canvas-selection);
+  --color-swatch-edge: var(--cs-color-swatch-edge);
+  --color-control-thumb: var(--cs-color-control-thumb);
   --color-canvas-handle: var(--cs-color-canvas-handle);
-  --color-canvas-selection-on: var(--cs-color-canvas-selection-on);
-  --color-canvas-guide: var(--cs-color-canvas-guide);
   --color-canvas-guide-on: var(--cs-color-canvas-guide-on);
-  --color-canvas-guide-user: var(--cs-color-canvas-guide-user);
   --color-canvas-hover: var(--cs-color-canvas-hover);
   --color-canvas-marquee: var(--cs-color-canvas-marquee);
-  --color-canvas-label: var(--cs-color-canvas-label);
-  --color-canvas-checker-a: var(--cs-color-canvas-checker-a);
-  --color-canvas-checker-b: var(--cs-color-canvas-checker-b);
   --color-canvas-artboard: var(--cs-color-canvas-artboard);
-  --color-category-component: var(--cs-color-category-component);
-  --color-category-component-soft: var(--cs-color-category-component-soft);
-  --color-identity-coral: var(--cs-color-identity-coral);
-  --color-identity-iris: var(--cs-color-identity-iris);
-  --color-identity-mint: var(--cs-color-identity-mint);
-  --color-identity-amber: var(--cs-color-identity-amber);
-  --color-identity-slate: var(--cs-color-identity-slate);
-  --color-identity-on-coral: var(--cs-color-identity-on-coral);
-  --color-identity-on-iris: var(--cs-color-identity-on-iris);
-  --color-identity-on-mint: var(--cs-color-identity-on-mint);
-  --color-identity-on-amber: var(--cs-color-identity-on-amber);
-  --color-identity-on-slate: var(--cs-color-identity-on-slate);
-  --color-identity-on: var(--cs-color-identity-on);
 
   /* radius */
   --radius-none: var(--cs-radius-none);
@@ -647,14 +460,14 @@
 @utility glass {
   /* Solid floating surface (name kept for spec compatibility): flat fill + one elevation shadow. No blur, no hairline, no specular. */
   position: relative;
-  background: var(--cs-material, var(--cs-color-material-regular));
+  background: var(--cs-material, var(--cs-color-surface-raised));
   box-shadow: var(--cs-shadow, var(--cs-elevation-3));
   /* Focus gaps and avatar rings inside take the material, not surface.base (F9). */
-  --cs-focus-offset: var(--cs-material, var(--cs-color-material-regular));
+  --cs-focus-offset: var(--cs-material, var(--cs-color-surface-raised));
 }
-@utility glass-ultrathin { --cs-material: var(--cs-color-material-ultrathin); }
-@utility glass-thin { --cs-material: var(--cs-color-material-thin); }
-@utility glass-thick { --cs-material: var(--cs-color-material-thick); }
+@utility glass-ultrathin { --cs-material: var(--cs-color-surface); }
+@utility glass-thin { --cs-material: var(--cs-color-surface); }
+@utility glass-thick { --cs-material: var(--cs-color-surface-raised); }
 @utility glass-shadow-* { --cs-shadow: --value(--shadow-*); }
 /* The rim is the host's own outer 1.5px (inset 0, same radius and corner shape), so it stays concentric with the fill. */
 @utility agent-rim {
@@ -666,45 +479,31 @@
     animation: cs-spin var(--cs-duration-agent) linear infinite; }
 }
 /* A selected item (owner 2026-10-26, proposal B): the ink fill with paper text, no edge. Descendants invert with it:
-   text roles, the accent pair (a check box or tick inside reads paper on ink) and the control border are re-pointed,
-   in both the --cs-color-* and the Tailwind --color-* names. */
+   text roles, the ink pair (a check box or tick inside reads paper on ink) and the strong border are re-pointed,
+   in both the --cs-color-* and the Tailwind --color-* names. Muted text is an opaque mix of paper into ink. */
 @utility selected {
-  background-color: var(--cs-color-selection-fill); background-image: none; color: var(--cs-color-selection-on);
-  --cs-focus-offset: var(--cs-color-selection-fill);
-  --cs-color-text: var(--cs-color-selection-on);
-  --color-text: var(--cs-color-selection-on);
-  --cs-color-text-primary: var(--cs-color-selection-on);
-  --color-text-primary: var(--cs-color-selection-on);
-  --cs-color-text-secondary: var(--cs-color-selection-on-secondary);
-  --color-text-secondary: var(--cs-color-selection-on-secondary);
-  --cs-color-text-tertiary: var(--cs-color-selection-on-tertiary);
-  --color-text-tertiary: var(--cs-color-selection-on-tertiary);
+  background-color: var(--cs-color-surface-inverse); background-image: none; color: var(--cs-color-text-inverse);
+  --cs-focus-offset: var(--cs-color-surface-inverse);
+  --cs-color-text: var(--cs-color-text-inverse);
+  --color-text: var(--cs-color-text-inverse);
+  --cs-color-text-secondary: color-mix(in oklab, var(--cs-color-text-inverse) 72%, var(--cs-color-surface-inverse));
+  --color-text-secondary: color-mix(in oklab, var(--cs-color-text-inverse) 72%, var(--cs-color-surface-inverse));
+  --cs-color-text-tertiary: color-mix(in oklab, var(--cs-color-text-inverse) 56%, var(--cs-color-surface-inverse));
+  --color-text-tertiary: color-mix(in oklab, var(--cs-color-text-inverse) 56%, var(--cs-color-surface-inverse));
   /* controls inside (checks, ticks, boxes) read the Tailwind twins; the raw --cs-color-* stay, so a swatch that shows a
      token's colour as content keeps the real colour */
-  --color-accent-text: var(--cs-color-selection-on);
-  --color-accent-solid: var(--cs-color-selection-on);
-  --color-accent-on: var(--cs-color-selection-fill);
-  --color-border-control: var(--cs-color-selection-on-secondary);
-  --color-surface-base: var(--cs-color-selection-fill);
+  --color-surface-inverse: var(--cs-color-text-inverse);
+  --color-text-inverse: var(--cs-color-surface-inverse);
+  --color-border-strong: color-mix(in oklab, var(--cs-color-text-inverse) 40%, var(--cs-color-surface-inverse));
+  --color-surface: var(--cs-color-surface-inverse);
   /* fields and wells inside a selected item read the fills composited over the ink */
-  --cs-color-fill-hover: var(--cs-color-fill-hover--on-selection-fill);
-  --color-fill-hover: var(--cs-color-fill-hover--on-selection-fill);
-  --cs-color-neutral-hover: var(--cs-color-fill-hover--on-selection-fill);
-  --color-neutral-hover: var(--cs-color-fill-hover--on-selection-fill);
-  --cs-color-fill-pressed: var(--cs-color-fill-pressed--on-selection-fill);
-  --color-fill-pressed: var(--cs-color-fill-pressed--on-selection-fill);
-  --cs-color-neutral-pressed: var(--cs-color-fill-pressed--on-selection-fill);
-  --color-neutral-pressed: var(--cs-color-fill-pressed--on-selection-fill);
-  --cs-color-neutral-track: var(--cs-color-fill-pressed--on-selection-fill);
-  --color-neutral-track: var(--cs-color-fill-pressed--on-selection-fill);
-  --cs-color-fill-selected: var(--cs-color-fill-selected--on-selection-fill);
-  --color-fill-selected: var(--cs-color-fill-selected--on-selection-fill);
-  --cs-color-neutral-selected: var(--cs-color-fill-selected--on-selection-fill);
-  --color-neutral-selected: var(--cs-color-fill-selected--on-selection-fill);
-  --cs-color-neutral-selected-hover: var(--cs-color-fill-selected--on-selection-fill);
-  --color-neutral-selected-hover: var(--cs-color-fill-selected--on-selection-fill);
+  --cs-color-fill-hover: var(--cs-color-fill-hover--on-surface-inverse);
+  --color-fill-hover: var(--cs-color-fill-hover--on-surface-inverse);
+  --cs-color-fill-pressed: var(--cs-color-fill-pressed--on-surface-inverse);
+  --color-fill-pressed: var(--cs-color-fill-pressed--on-surface-inverse);
+  --cs-color-fill-selected: var(--cs-color-fill-selected--on-surface-inverse);
+  --color-fill-selected: var(--cs-color-fill-selected--on-surface-inverse);
 }
-@utility agent-glow { box-shadow: 0 8px 30px -6px var(--cs-color-agent-glow); }
 @utility orb {
   --orb: 14px; --orb-hole: 3.4px;
   width: var(--orb); height: var(--orb); border-radius: var(--cs-radius-full); flex: none; background: var(--cs-spectrum-conic); animation: cs-spin var(--cs-duration-orb) linear infinite;
@@ -716,7 +515,7 @@
 @utility orb-dot { --orb: 8px; -webkit-mask: none; mask: none; animation-duration: var(--cs-duration-agent); }
 @utility shimmer {
   color: var(--cs-color-text-tertiary);
-  background: linear-gradient(90deg, var(--cs-color-text-tertiary) 0 35%, var(--cs-color-text-primary) 50%, var(--cs-color-text-tertiary) 65% 100%);
+  background: linear-gradient(90deg, var(--cs-color-text-tertiary) 0 35%, var(--cs-color-text) 50%, var(--cs-color-text-tertiary) 65% 100%);
   background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   animation: cs-shimmer var(--cs-duration-shimmer) linear infinite;
 }
@@ -768,15 +567,15 @@
 }
 @utility spectrum-fill { background: var(--cs-spectrum-conic); animation: cs-spin var(--cs-duration-agent) linear infinite; }
 @utility spectrum-line { background: var(--cs-spectrum-linear); background-size: 200% 100%; }
-@utility focus-ring { outline: none; box-shadow: 0 0 0 1px var(--cs-focus-offset, var(--cs-color-focus-offset)), 0 0 0 3px var(--cs-color-focus-ring); }
+@utility focus-ring { outline: none; box-shadow: 0 0 0 1px var(--cs-focus-offset, var(--cs-color-surface)), 0 0 0 3px var(--cs-color-focus-ring); }
 @utility focus-field { box-shadow: var(--cs-focus-field); }
 @utility checker {
-  background-color: var(--cs-color-canvas-checker-a);
-  background-image: conic-gradient(var(--cs-color-canvas-checker-b) 25%, transparent 0 50%, var(--cs-color-canvas-checker-b) 0 75%, transparent 0);
+  background-color: var(--cs-color-surface);
+  background-image: conic-gradient(var(--cs-color-surface-muted) 25%, transparent 0 50%, var(--cs-color-surface-muted) 0 75%, transparent 0);
   background-size: 8px 8px;
 }
 @utility canvas-grid {
-  background-color: var(--cs-color-bg-canvas);
-  background-image: radial-gradient(var(--cs-color-canvas-dot) 1px, transparent 1.2px); background-size: 20px 20px;
+  background-color: var(--cs-color-bg-sunken);
+  background-image: radial-gradient(var(--cs-color-border-strong) 1px, transparent 1.2px); background-size: 20px 20px;
 }
 @utility scrollbar-none { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }

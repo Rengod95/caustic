@@ -78,7 +78,7 @@ function Playground({ spec, fx }: { spec: Spec; fx: Fixture }) {
     return <Specimen title="Default"><Boundary label={`${spec.id} playground`}>{frameOf(fx)(fx.render({}))}</Boundary></Specimen>;
   }
   return (
-    <div className="grid min-w-0 gap-12 rounded-lg bg-surface-base p-12 shadow-[0_0_0_1px_var(--cs-color-border-subtle)] min-[1100px]:grid-cols-[minmax(0,1fr)_16rem]">
+    <div className="grid min-w-0 gap-12 rounded-lg bg-surface p-12 shadow-[0_0_0_1px_var(--cs-color-border-subtle)] min-[1100px]:grid-cols-[minmax(0,1fr)_16rem]">
       <div className="canvas-grid relative grid min-h-160 min-w-0 grid-cols-[minmax(0,1fr)] content-center justify-items-start overflow-auto rounded-md p-20" data-testid="playground-stage">
         <Boundary key={JSON.stringify([values, flags])} label={`${spec.id} playground`}>{frameOf(fx)(fx.render(props))}</Boundary>
       </div>
@@ -88,7 +88,7 @@ function Playground({ spec, fx }: { spec: Spec; fx: Fixture }) {
           <div className="grid gap-8">
             <span className="font-ui text-caption font-medium uppercase text-text-tertiary">Props</span>
             {booleans.map(([k, p]) => (
-              <label key={k} className="flex items-center justify-between gap-12 font-ui text-body text-text-primary">
+              <label key={k} className="flex items-center justify-between gap-12 font-ui text-body text-text">
                 <Mono>{k}</Mono>
                 <Switch size="sm" aria-label={k} checked={flags[k] ?? p.default === true} onCheckedChange={v => setFlags(s => ({ ...s, [k]: v }))} />
               </label>
@@ -98,7 +98,7 @@ function Playground({ spec, fx }: { spec: Spec; fx: Fixture }) {
         {Object.keys(spec.events).length > 0 ? (
           <div className="grid gap-6">
             <div className="flex items-center justify-between"><span className="font-ui text-caption font-medium uppercase text-text-tertiary">Events</span><Button size="xs" variant="ghost" onClick={() => setLog([])}>Clear</Button></div>
-            <ol aria-live="polite" className="m-0 grid min-h-56 list-none gap-2 rounded-md bg-bg-inset p-8 font-mono text-code-sm text-text-secondary">
+            <ol aria-live="polite" className="m-0 grid min-h-56 list-none gap-2 rounded-md bg-bg-sunken p-8 font-mono text-code-sm text-text-secondary">
               {log.length === 0 ? <li className="text-text-tertiary">Interact with the component.</li> : log.map((l, i) => <li key={i} className="break-all">{l}</li>)}
             </ol>
           </div>
@@ -114,7 +114,7 @@ function SlotTree({ spec, parent }: { spec: Spec; parent?: string }) {
   const kids = spec.slots.filter(s => (parent === undefined ? s.name === 'root' : (s.parent ?? 'root') === parent && s.name !== 'root'));
   if (kids.length === 0) return null;
   return (
-    <ul className={`m-0 grid list-none gap-8 p-0 ${parent === undefined ? '' : 'ml-12 border-l border-border-default pl-16'}`}>
+    <ul className={`m-0 grid list-none gap-8 p-0 ${parent === undefined ? '' : 'ml-12 border-l border-border pl-16'}`}>
       {kids.map(s => (
         <li key={s.name} className="grid gap-4">
           <div className="flex flex-wrap items-center gap-6">
@@ -185,7 +185,7 @@ export function ComponentPage({ id }: { id: string }) {
   return (
     <Page>
       <PageHeader
-        eyebrow={<><a href={hrefFor.home} className="text-text-tertiary hover:text-text-primary">Docs</a><span aria-hidden>/</span><span>{groupOf(spec)}</span></>}
+        eyebrow={<><a href={hrefFor.home} className="text-text-tertiary hover:text-text">Docs</a><span aria-hidden>/</span><span>{groupOf(spec)}</span></>}
         title={spec.name}
         lead={spec.purpose}
         badges={isGated(id) ? <Badge tone="success" dot>Gated</Badge> : <Badge tone="warning" dot>Not gated</Badge>}
@@ -204,7 +204,7 @@ export function ComponentPage({ id }: { id: string }) {
       </Section>
 
       <Section id="anatomy" title="Anatomy">
-        <div className="rounded-md bg-surface-base p-16 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]"><SlotTree spec={spec} /></div>
+        <div className="rounded-md bg-surface p-16 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]"><SlotTree spec={spec} /></div>
       </Section>
 
       {keyboard.length > 0 ? (

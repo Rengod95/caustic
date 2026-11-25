@@ -9,15 +9,15 @@ import { cva } from 'class-variance-authority';
 export const colorPickerSwatchesVariants = cva('grid grid-cols-(--swatch-cols) gap-6', {
   variants: {
     swatchTone: {
-      neutral: '[--tone-solid:var(--cs-color-neutral-solid)]',
-      accent: '[--tone-solid:var(--cs-color-accent-solid)]',
+      neutral: '[--tone-solid:var(--cs-color-text-secondary)]',
+      accent: '[--tone-solid:var(--cs-color-surface-inverse)]',
       success: '[--tone-solid:var(--cs-color-success-solid)]',
       warning: '[--tone-solid:var(--cs-color-warning-solid)]',
       danger: '[--tone-solid:var(--cs-color-danger-solid)]',
       info: '[--tone-solid:var(--cs-color-info-solid)]',
-      agent: '[--tone-solid:var(--cs-color-agent-solid)]',
+      agent: '[--tone-solid:var(--cs-color-surface-inverse)]',
     },
-    swatchVariant: { outline: '', solid: '', soft: 'rounded-sm bg-neutral-well p-6', ghost: '' },
+    swatchVariant: { outline: '', solid: '', soft: 'rounded-sm bg-bg-sunken p-6', ghost: '' },
     swatchGap: { xs: 'gap-4', sm: 'gap-4', md: '', lg: 'gap-8' },
     swatchShadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
@@ -54,5 +54,5 @@ export const colorPickerSwatchCheckVariants = cva(
 );
 
 export const colorPickerSwatchDotVariants = cva(
-  'pointer-events-none absolute -right-2 -bottom-2 size-7 rounded-full bg-(--tone-solid) shadow-[0_0_0_1.5px_var(--cs-color-surface-base)]',
+  'pointer-events-none absolute -right-2 -bottom-2 size-7 rounded-full bg-(--tone-solid) shadow-[0_0_0_1.5px_var(--cs-color-surface)]',
 );

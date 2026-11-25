@@ -21,7 +21,7 @@ export const inspectorBindingsFrameVariants = cva('', {
  * above the selector, most visibly next to the mixed count badge), solid base surface with a subtle hairline edge.
  */
 export const inspectorBindingsRowVariants = cva(
-  'group/row grid grid-cols-[1fr_auto] items-center gap-6 rounded-md bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+  'group/row grid grid-cols-[1fr_auto] items-center gap-6 rounded-md bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
   {
     variants: { size: { xs: 'p-6', sm: 'p-6', md: 'p-8', lg: 'p-10' } },
     defaultVariants: { size: 'md' },
@@ -55,16 +55,16 @@ export const inspectorBindingsActionVariants = cva('flex items-center justify-se
  */
 export const inspectorBindingsSelectorVariants = cva(
   [
-    'col-span-full flex w-full min-w-0 cursor-pointer items-center gap-6 rounded-sm border-0 ps-4 pe-6 text-start font-mono font-normal text-text-primary outline-none',
+    'col-span-full flex w-full min-w-0 cursor-pointer items-center gap-6 rounded-sm border-0 ps-4 pe-6 text-start font-mono font-normal text-text outline-none',
     'transition-control focus-visible:shadow-focus',
   ],
   {
     variants: {
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       variant: {
-        solid: 'bg-ink-solid text-ink-on',
-        soft: 'bg-neutral-soft',
-        outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]',
+        solid: 'bg-surface-inverse text-text-inverse',
+        soft: 'bg-surface-muted',
+        outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
         ghost: 'bg-transparent',
       },
       binding: { bound: '', mixed: '' },
@@ -77,28 +77,28 @@ export const inspectorBindingsSelectorVariants = cva(
     },
     compoundVariants: [
       // solid × tone
-      { variant: 'solid', tone: 'accent', className: 'bg-accent-solid text-accent-on' },
+      { variant: 'solid', tone: 'accent', className: 'bg-surface-inverse text-text-inverse' },
       { variant: 'solid', tone: 'success', className: 'bg-success-solid text-success-on' },
       { variant: 'solid', tone: 'warning', className: 'bg-warning-solid text-warning-on' },
       { variant: 'solid', tone: 'danger', className: 'bg-danger-solid text-danger-on' },
       { variant: 'solid', tone: 'info', className: 'bg-info-solid text-info-on' },
-      { variant: 'solid', tone: 'agent', className: 'bg-agent-solid text-agent-on' },
+      { variant: 'solid', tone: 'agent', className: 'bg-surface-inverse text-text-inverse' },
       // soft × tone
-      { variant: 'soft', tone: 'accent', className: 'bg-accent-soft' },
-      { variant: 'soft', tone: 'success', className: 'bg-success-soft' },
-      { variant: 'soft', tone: 'warning', className: 'bg-warning-soft' },
-      { variant: 'soft', tone: 'danger', className: 'bg-danger-soft' },
-      { variant: 'soft', tone: 'info', className: 'bg-info-soft' },
-      { variant: 'soft', tone: 'agent', className: 'bg-agent-soft' },
+      { variant: 'soft', tone: 'accent', className: 'bg-surface-muted' },
+      { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
+      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
+      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
+      { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
+      { variant: 'soft', tone: 'agent', className: 'bg-surface-muted' },
       // outline × tone
-      { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-      { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-      { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-      { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-      { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-      { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
+      { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+      { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+      { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+      { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+      { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+      { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
       // mixed (last, so it wins over the tone and variant cells)
-      { binding: 'mixed', className: 'bg-warning-soft text-text-primary shadow-[inset_0_0_0_1px_var(--cs-color-warning-border-strong)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-warning-border-strong),var(--cs-focus)]' },
+      { binding: 'mixed', className: 'bg-warning-wash text-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge),var(--cs-focus)]' },
     ],
     defaultVariants: { tone: 'accent', variant: 'soft', binding: 'bound', size: 'md' },
   },
@@ -109,20 +109,20 @@ export type InspectorBindingsVariantProps = Pick<VariantProps<typeof inspectorBi
 export const inspectorBindingsGlyphVariants = cva('size-icon-xs flex-none stroke-[1.75]', {
   variants: {
     tone: {
-      neutral: 'text-text-secondary', accent: 'text-accent-text', success: 'text-success-text', warning: 'text-warning-text',
-      danger: 'text-danger-text', info: 'text-info-text', agent: 'text-agent-text',
+      neutral: 'text-text-secondary', accent: 'text-text', success: 'text-success-text', warning: 'text-warning-text',
+      danger: 'text-danger-text', info: 'text-info-text', agent: 'text-text-secondary',
     },
     variant: { solid: '', soft: '', outline: '', ghost: '' },
     binding: { bound: '', mixed: '' },
   },
   compoundVariants: [
-    { variant: 'solid', tone: 'neutral', className: 'text-ink-on' },
-    { variant: 'solid', tone: 'accent', className: 'text-accent-on' },
+    { variant: 'solid', tone: 'neutral', className: 'text-text-inverse' },
+    { variant: 'solid', tone: 'accent', className: 'text-text-inverse' },
     { variant: 'solid', tone: 'success', className: 'text-success-on' },
     { variant: 'solid', tone: 'warning', className: 'text-warning-on' },
     { variant: 'solid', tone: 'danger', className: 'text-danger-on' },
     { variant: 'solid', tone: 'info', className: 'text-info-on' },
-    { variant: 'solid', tone: 'agent', className: 'text-agent-on' },
+    { variant: 'solid', tone: 'agent', className: 'text-text-inverse' },
     { binding: 'mixed', className: 'text-warning-text' },
   ],
   defaultVariants: { tone: 'accent', variant: 'soft', binding: 'bound' },
@@ -154,8 +154,8 @@ export const inspectorBindingsContextVariants = cva('col-span-full flex flex-wra
 export const inspectorBindingsAddVariants = cva(
   [
     'flex w-full cursor-pointer items-center gap-6 rounded-md border border-dashed border-border-strong bg-transparent px-12 text-start font-ui text-body text-text-secondary outline-none',
-    'transition-control hover:bg-neutral-hover hover:text-text-primary focus-visible:shadow-focus',
-    'disabled:pointer-events-none disabled:border-disabled-border disabled:text-disabled-text',
+    'transition-control hover:bg-fill-hover hover:text-text focus-visible:shadow-focus',
+    'disabled:pointer-events-none disabled:border-border-subtle disabled:text-text-disabled',
     '[&_svg]:size-icon-sm [&_svg]:flex-none',
   ],
   {

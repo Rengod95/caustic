@@ -154,6 +154,12 @@ export const semantic = {
   'syntax-function': ['cobalt-500', 'cobalt-300'],
   'syntax-type': ['teal-500', 'teal-300'],
   'syntax-comment': ['gray-500', 'gray-400'],
+  // Fixed colours for media, swatches and the design canvas (reserve tools). They do not follow the theme on purpose:
+  // text on a photo stays white, a swatch keeps a black hairline, an artboard is paper. Promoted from the 1.0 names in phase 5.
+  'media-on': both('white/1'), 'media-on-muted': both('white/0.82'), 'media-scrim': both('black/0.55'), 'media-shade': both('black/1'),
+  'swatch-edge': both('black/0.1'), 'control-thumb': both('gray-50'),
+  'canvas-handle': both('gray-50'), 'canvas-guide-on': both('gray-50'), 'canvas-hover': both('blue-400/0.6'),
+  'canvas-marquee': both('blue-400/0.14'), 'canvas-artboard': both('gray-50'),
 };
 
 /* ── 1.0 names, kept until Fresnel and the components move (phase 5 removes them) ──
@@ -169,54 +175,8 @@ const statusLegacy = tone => ({
   [`${tone}.border`]: `=${tone}-edge`, [`${tone}.border-strong`]: `=${tone}-edge`, [`${tone}.graphic`]: `=${tone}`, [`${tone}.solid-hover`]: `=${tone}-solid`,
 });
 const ink = { wash: '=surface-muted', edge: '=border', edgeStrong: '=border-strong', mark: '=text', solid: '=surface-inverse', text: '=text', on: '=text-inverse' };
-export const legacy = {
-  'bg.app': '=bg', 'bg.canvas': '=bg-sunken', 'bg.inset': '=bg-sunken', 'bg.scrim': '=scrim',
-  'surface.base': '=surface', 'surface.raised-translucent': '=surface-raised', 'surface.translucent': '=surface',
-  'material.ultrathin': '=surface-raised', 'material.thin': '=surface-raised', 'material.regular': '=surface-raised', 'material.thick': '=surface-raised',
-  'material.rim': both('white/0'), 'material.edge': both('white/0'), 'material.specular': both('white/0'), 'material.sheen': both('white/0'),
-  'text.primary': '=text', 'text.placeholder': '=text-tertiary', 'text.link': '=text',
-  'border.default': '=border', 'border.control': '=border-strong', 'divider.line': '=border',
-  'control.off': '=text-disabled', 'control.thumb': both('gray-50'), 'control.raised': '=surface-raised', 'control.raised-hover': '=surface-raised', 'control.edge': '=border',
-  'ink.solid': '=surface-inverse', 'ink.solid-hover': '=surface-inverse', 'ink.on': '=text-inverse', 'ink.on-muted': ['gray-50/0.75', 'gray-900/0.75'],
-  'ink.kbd': ['white/0.12', 'gray-900/0.08'], 'ink.hover': '=surface-inverse',
-  'swatch.edge': both('black/0.1'),
-  'media.on': both('white/1'), 'media.on-muted': both('white/0.82'), 'media.scrim': both('black/0.55'), 'media.chip': both('white/0.2'),
-  'media.scrim-strong': both('black/0.78'), 'media.shade': both('black/1'),
-  'shadow.ambient': both('black/1'), 'shadow.contact': both('black/1'),
-  ...tone10('accent', ink), 'accent.hover': '=surface-inverse', 'accent.fill': '=surface-inverse', 'accent.fill-hover': '=surface-inverse', 'accent.glow': both('white/0'),
-  ...tone10('neutral', { wash: '=surface-muted', edge: '=border', edgeStrong: '=border-strong', mark: '=text-tertiary', solid: '=text-secondary', text: '=text', on: '=text-inverse' }),
-  'neutral.hover': '=fill-hover', 'neutral.pressed': '=fill-pressed', 'neutral.selected': '=fill-selected', 'neutral.selected-hover': '=fill-selected',
-  'neutral.track': '=fill-pressed', 'neutral.well': '=bg-sunken',
-  ...Object.assign({}, ...Object.keys(statusTones).map(statusLegacy)),
-  // D7: the agent is shown only by the composer glow beam. The 1.0 agent tone reads as ink; the spectrum stops take the
-  // crystal category hues (purple, cobalt, teal: the 1.0 stop hues) until phase 3 rebuilds the orb and rim.
-  ...tone10('agent', { wash: '=surface-muted', edge: '=border', edgeStrong: '=border-strong', mark: '=text-tertiary', solid: '=surface-inverse', text: '=text-secondary', on: '=text-inverse' }),
-  'agent.stop-1': '=category-purple', 'agent.stop-2': '=category-cobalt', 'agent.stop-3': '=category-teal', 'agent.glow': both('white/0'),
-  'focus.offset': '=surface',
-  'selection.edge': '=border-strong', 'selection.fill': '=surface-inverse', 'selection.fill-hover': '=surface-inverse', 'selection.on': '=text-inverse',
-  'selection.on-secondary': ['gray-300', 'gray-600'], 'selection.on-tertiary': ['gray-400', 'gray-500'],
-  'disabled.fill': '=surface-muted', 'disabled.text': '=text-disabled', 'disabled.border': '=border-subtle',
-  'required.mark': '=text-tertiary',
-  'chart.1': '=category-blue', 'chart.2': '=category-teal', 'chart.3': '=category-green', 'chart.4': '=category-yellow', 'chart.5': '=category-orange', 'chart.6': '=category-purple',
-  'diff.add-bg': '=success-wash', 'diff.remove-bg': '=danger-wash', 'diff.add-text': '=success-text', 'diff.remove-text': '=danger-text',
-  'diff.add': '=success-wash', 'diff.remove': '=danger-wash',
-  'syntax.foreground': '=text', 'syntax.constant': '=syntax-number', 'syntax.parameter': '=text', 'syntax.variable': '=text', 'syntax.operator': '=syntax-type',
-  'syntax.punctuation': '=text-secondary', 'syntax.tag': '=danger-text', 'syntax.attr': '=syntax-number', 'syntax.regexp': '=warning-text',
-  'syntax.link': '=syntax-property', 'syntax.heading': '=syntax-function', 'syntax.inserted': '=success-text', 'syntax.deleted': '=danger-text',
-  // Terminal colours are out of scope for 2.0; the ANSI names read the nearest text colour.
-  'ansi.black': '=text', 'ansi.red': '=danger-text', 'ansi.green': '=success-text', 'ansi.yellow': '=warning-text', 'ansi.blue': '=syntax-function',
-  'ansi.magenta': '=syntax-keyword', 'ansi.cyan': '=syntax-type', 'ansi.white': '=text-tertiary',
-  'ansi.bright-black': '=text-tertiary', 'ansi.bright-red': '=danger-text', 'ansi.bright-green': '=success-text', 'ansi.bright-yellow': '=warning-text',
-  'ansi.bright-blue': '=syntax-function', 'ansi.bright-magenta': '=syntax-keyword', 'ansi.bright-cyan': '=syntax-type', 'ansi.bright-white': '=text',
-  // Fresnel has no design canvas; the canvas names keep working for the reserve components.
-  'canvas.dot': '=border-strong', 'canvas.selection': '=info', 'canvas.handle': both('gray-50'), 'canvas.selection-on': '=info-on',
-  'canvas.guide': '=category-pink', 'canvas.guide-on': both('gray-50'), 'canvas.guide-user': '=info', 'canvas.hover': both('blue-400/0.6'),
-  'canvas.marquee': both('blue-400/0.14'), 'canvas.label': '=text-tertiary', 'canvas.checker-a': '=surface', 'canvas.checker-b': '=surface-muted', 'canvas.artboard': both('gray-50'),
-  'category.component': '=info-text', 'category.component-soft': '=info-wash',
-  'identity.coral': '=category-coral', 'identity.iris': '=category-blue', 'identity.mint': '=category-green', 'identity.amber': '=category-yellow', 'identity.slate': '=text-tertiary',
-  'identity.on-coral': '=category-coral-ink', 'identity.on-iris': '=category-blue-ink', 'identity.on-mint': '=category-green-ink', 'identity.on-amber': '=category-yellow-ink',
-  'identity.on-slate': '=text-inverse', 'identity.on': '=text-inverse',
-};
+// Phase 5 (2026-11-26): the 1.0 aliases are gone. Every caller uses the 2.0 names above.
+export const legacy = {};
 const themeOf = i => ({
   ...Object.fromEntries(Object.entries(semantic).map(([k, pair]) => [k, pair[i]])),
   ...Object.fromEntries(Object.entries(legacy).map(([k, to]) => [k, typeof to === 'string' ? to : to[i]])),

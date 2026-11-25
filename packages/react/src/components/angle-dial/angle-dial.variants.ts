@@ -7,10 +7,10 @@ import { cva } from 'class-variance-authority';
 //   radius / shadow the face (full, flat). size: the dial and needle, xs 24 · sm 28 · md 32 (own) · lg 40.
 export const angleDialVariants = cva(
   [
-    'group/dial relative inline-block shrink-0 cursor-grab touch-none select-none rounded-full bg-neutral-well align-middle outline-none',
-    'shadow-[inset_0_0_0_1px_var(--cs-color-border-default)]',
+    'group/dial relative inline-block shrink-0 cursor-grab touch-none select-none rounded-full bg-bg-sunken align-middle outline-none',
+    'shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
     'active:cursor-grabbing focus-visible:shadow-focus transition-control',
-    'data-[disabled]:pointer-events-none data-[disabled]:bg-disabled-fill data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
+    'data-[disabled]:pointer-events-none data-[disabled]:bg-surface-muted data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
   ],
   {
     variants: {
@@ -24,26 +24,26 @@ export const angleDialVariants = cva(
       size: { xs: 'size-control-sm', sm: 'size-control-md', md: 'size-control-lg', lg: 'size-control-xl' },
     },
     compoundVariants: [
-      { variant: 'solid', tone: 'neutral', className: 'bg-surface-base' },
-      { variant: 'solid', tone: 'accent', className: 'bg-accent-soft' },
-      { variant: 'solid', tone: 'success', className: 'bg-success-soft' },
-      { variant: 'solid', tone: 'warning', className: 'bg-warning-soft' },
-      { variant: 'solid', tone: 'danger', className: 'bg-danger-soft' },
-      { variant: 'solid', tone: 'info', className: 'bg-info-soft' },
-      { variant: 'solid', tone: 'agent', className: 'bg-agent-soft' },
-      { variant: 'soft', tone: 'accent', className: 'bg-accent-tint' },
-      { variant: 'soft', tone: 'success', className: 'bg-success-tint' },
-      { variant: 'soft', tone: 'warning', className: 'bg-warning-tint' },
-      { variant: 'soft', tone: 'danger', className: 'bg-danger-tint' },
-      { variant: 'soft', tone: 'info', className: 'bg-info-tint' },
-      { variant: 'soft', tone: 'agent', className: 'bg-agent-tint' },
-      { variant: 'outline', tone: 'neutral', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]' },
-      { variant: 'outline', tone: 'accent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-      { variant: 'outline', tone: 'success', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-      { variant: 'outline', tone: 'warning', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-      { variant: 'outline', tone: 'danger', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-      { variant: 'outline', tone: 'info', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-      { variant: 'outline', tone: 'agent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
+      { variant: 'solid', tone: 'neutral', className: 'bg-surface' },
+      { variant: 'solid', tone: 'accent', className: 'bg-surface-muted' },
+      { variant: 'solid', tone: 'success', className: 'bg-success-wash' },
+      { variant: 'solid', tone: 'warning', className: 'bg-warning-wash' },
+      { variant: 'solid', tone: 'danger', className: 'bg-danger-wash' },
+      { variant: 'solid', tone: 'info', className: 'bg-info-wash' },
+      { variant: 'solid', tone: 'agent', className: 'bg-surface-muted' },
+      { variant: 'soft', tone: 'accent', className: 'bg-surface-muted' },
+      { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
+      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
+      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
+      { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
+      { variant: 'soft', tone: 'agent', className: 'bg-surface-muted' },
+      { variant: 'outline', tone: 'neutral', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+      { variant: 'outline', tone: 'accent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+      { variant: 'outline', tone: 'success', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+      { variant: 'outline', tone: 'warning', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+      { variant: 'outline', tone: 'danger', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+      { variant: 'outline', tone: 'info', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+      { variant: 'outline', tone: 'agent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
       { variant: 'ghost', tone: 'neutral', className: 'bg-transparent shadow-none' },
       { variant: 'ghost', tone: 'accent', className: 'bg-transparent shadow-none' },
       { variant: 'ghost', tone: 'success', className: 'bg-transparent shadow-none' },
@@ -58,14 +58,14 @@ export const angleDialVariants = cva(
 
 /** Needle and hub colour: the tone graphic (neutral = neutral.graphic); disabled.text when disabled. */
 const markTone = {
-  neutral: 'bg-neutral-graphic', accent: 'bg-accent-graphic', success: 'bg-success-graphic', warning: 'bg-warning-graphic',
-  danger: 'bg-danger-graphic', info: 'bg-info-graphic', agent: 'bg-agent-graphic',
+  neutral: 'bg-text-tertiary', accent: 'bg-text', success: 'bg-success', warning: 'bg-warning',
+  danger: 'bg-danger', info: 'bg-info', agent: 'bg-text-tertiary',
 } as const;
 
 // While the dial has keyboard focus the needle and hub take accent.graphic (owner 2026-10-27, proposal B): the part that
 // answers the arrow keys is marked, not only ringed.
 export const angleDialNeedleVariants = cva(
-  'pointer-events-none absolute top-1/2 left-1/2 h-2 origin-left rounded-xs transition-colors duration-quick ease-standard group-focus-visible/dial:bg-accent-graphic in-data-[disabled]:bg-disabled-text [transform:rotate(calc(var(--dial-angle)_-_90deg))]',
+  'pointer-events-none absolute top-1/2 left-1/2 h-2 origin-left rounded-xs transition-colors duration-quick ease-standard group-focus-visible/dial:bg-text in-data-[disabled]:bg-text-disabled [transform:rotate(calc(var(--dial-angle)_-_90deg))]',
   {
     variants: {
       tone: markTone,
@@ -76,13 +76,13 @@ export const angleDialNeedleVariants = cva(
 );
 
 export const angleDialHubVariants = cva(
-  'pointer-events-none absolute top-1/2 left-1/2 size-4 -translate-1/2 rounded-full transition-colors duration-quick ease-standard group-focus-visible/dial:bg-accent-graphic in-data-[disabled]:bg-disabled-text',
+  'pointer-events-none absolute top-1/2 left-1/2 size-4 -translate-1/2 rounded-full transition-colors duration-quick ease-standard group-focus-visible/dial:bg-text in-data-[disabled]:bg-text-disabled',
   { variants: { tone: markTone }, defaultVariants: { tone: 'neutral' } },
 );
 
 /** Quarter ticks (owner 2026-10-27, proposal A): 1 × 3px border.strong marks just inside the face at 0, 90, 180 and 270°,
  *  so the quarter angles read without the field. disabled.border when disabled. */
-export const angleDialTickVariants = cva('pointer-events-none absolute bg-border-strong in-data-[disabled]:bg-disabled-border', {
+export const angleDialTickVariants = cva('pointer-events-none absolute bg-border-strong in-data-[disabled]:bg-border-subtle', {
   variants: {
     at: {
       0: 'top-2 left-1/2 h-3 w-px -translate-x-1/2',

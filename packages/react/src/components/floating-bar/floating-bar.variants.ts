@@ -66,8 +66,8 @@ export function toShadow2(shadow: Shadow2 | LegacyShadow | undefined): Shadow2 |
 }
 
 // The capsule face and the focus gap that matches it (the item focus ring is drawn on the face).
-const raised = 'bg-surface-raised [--cs-color-focus-offset:var(--color-surface-raised)]';
-const face = 'bg-surface-muted [--cs-color-focus-offset:var(--color-surface-muted)]';
+const raised = 'bg-surface-raised [--cs-color-surface:var(--color-surface-raised)]';
+const face = 'bg-surface-muted [--cs-color-surface:var(--color-surface-muted)]';
 
 // Common props: size, tone, variant, radius, shadow, orientation. The elevation is one class from the shadow axis.
 export const floatingBarVariants = cva(
@@ -92,15 +92,15 @@ export const floatingBarVariants = cva(
       { variant: 'solid', tone: 'danger', className: 'outline outline-1 -outline-offset-1 outline-danger-edge' },
       { variant: 'solid', tone: 'info', className: 'outline outline-1 -outline-offset-1 outline-info-edge' },
       { variant: 'soft', tone: 'neutral', className: face },
-      { variant: 'soft', tone: 'success', className: 'bg-success-wash [--cs-color-focus-offset:var(--color-success-wash)]' },
-      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash [--cs-color-focus-offset:var(--color-warning-wash)]' },
-      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash [--cs-color-focus-offset:var(--color-danger-wash)]' },
-      { variant: 'soft', tone: 'info', className: 'bg-info-wash [--cs-color-focus-offset:var(--color-info-wash)]' },
+      { variant: 'soft', tone: 'success', className: 'bg-success-wash [--cs-color-surface:var(--color-success-wash)]' },
+      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash [--cs-color-surface:var(--color-warning-wash)]' },
+      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash [--cs-color-surface:var(--color-danger-wash)]' },
+      { variant: 'soft', tone: 'info', className: 'bg-info-wash [--cs-color-surface:var(--color-info-wash)]' },
       { variant: 'subtle', tone: 'neutral', className: `${face} ${subtleEdgeClass.neutral}` },
-      { variant: 'subtle', tone: 'success', className: `bg-success-wash [--cs-color-focus-offset:var(--color-success-wash)] ${subtleEdgeClass.success}` },
-      { variant: 'subtle', tone: 'warning', className: `bg-warning-wash [--cs-color-focus-offset:var(--color-warning-wash)] ${subtleEdgeClass.warning}` },
-      { variant: 'subtle', tone: 'danger', className: `bg-danger-wash [--cs-color-focus-offset:var(--color-danger-wash)] ${subtleEdgeClass.danger}` },
-      { variant: 'subtle', tone: 'info', className: `bg-info-wash [--cs-color-focus-offset:var(--color-info-wash)] ${subtleEdgeClass.info}` },
+      { variant: 'subtle', tone: 'success', className: `bg-success-wash [--cs-color-surface:var(--color-success-wash)] ${subtleEdgeClass.success}` },
+      { variant: 'subtle', tone: 'warning', className: `bg-warning-wash [--cs-color-surface:var(--color-warning-wash)] ${subtleEdgeClass.warning}` },
+      { variant: 'subtle', tone: 'danger', className: `bg-danger-wash [--cs-color-surface:var(--color-danger-wash)] ${subtleEdgeClass.danger}` },
+      { variant: 'subtle', tone: 'info', className: `bg-info-wash [--cs-color-surface:var(--color-info-wash)] ${subtleEdgeClass.info}` },
       { variant: 'outline', tone: 'neutral', className: 'outline outline-1 -outline-offset-1 outline-border' },
       { variant: 'outline', tone: 'success', className: 'outline outline-1 -outline-offset-1 outline-success-edge' },
       { variant: 'outline', tone: 'warning', className: 'outline outline-1 -outline-offset-1 outline-warning-edge' },

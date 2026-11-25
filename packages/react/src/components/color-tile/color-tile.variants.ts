@@ -8,8 +8,8 @@ import { cva } from 'class-variance-authority';
 export const colorTileVariants = cva('grid', {
   variants: {
     variant: {
-      outline: 'overflow-hidden rounded-md bg-surface-base',
-      soft: 'overflow-hidden rounded-md bg-neutral-track',
+      outline: 'overflow-hidden rounded-md bg-surface',
+      soft: 'overflow-hidden rounded-md bg-fill-pressed',
       solid: 'overflow-hidden rounded-md bg-surface-raised',
       ghost: 'gap-6 bg-transparent',
     },
@@ -20,18 +20,18 @@ export const colorTileVariants = cva('grid', {
   },
   compoundVariants: [
     { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]' },
-    { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-    { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-    { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-    { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
-    { variant: 'soft', tone: 'accent', className: 'bg-accent-tint' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-tint' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-tint' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-tint' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-tint' },
-    { variant: 'soft', tone: 'agent', className: 'bg-agent-tint' },
+    { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+    { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+    { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+    { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+    { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'soft', tone: 'accent', className: 'bg-surface-muted' },
+    { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
+    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
+    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
+    { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
+    { variant: 'soft', tone: 'agent', className: 'bg-surface-muted' },
   ],
   defaultVariants: { variant: 'ghost', tone: 'neutral', size: 'md', radius: 'xl', shadow: 'none' },
 });
@@ -63,7 +63,7 @@ export const colorTileBodyVariants = cva('grid gap-2', {
   ],
   defaultVariants: { bodySize: 'md', bare: false },
 });
-export const colorTileNameVariants = cva('py-px font-mono text-code-sm text-text-primary');
+export const colorTileNameVariants = cva('py-px font-mono text-code-sm text-text');
 export const colorTileAuditVariants = cva('flex gap-8 text-caption font-normal text-text-tertiary');
 export const colorTileMarkVariants = cva('', {
   variants: { result: { pass: 'text-success-text', fail: 'text-danger-text' } },

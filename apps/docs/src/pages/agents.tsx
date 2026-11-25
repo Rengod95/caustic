@@ -7,7 +7,7 @@ import { Bullets, Mono, Page, PageHeader, Section } from '../ui.tsx';
 
 function Code({ label, children }: { label: string; children: string }) {
   return (
-    <pre aria-label={label} className="m-0 overflow-x-auto rounded-md bg-bg-inset px-16 py-14 font-mono text-code text-text-primary shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]">
+    <pre aria-label={label} className="m-0 overflow-x-auto rounded-md bg-bg-sunken px-16 py-14 font-mono text-code text-text shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]">
       <code>{children}</code>
     </pre>
   );
@@ -66,7 +66,7 @@ $ caustic show segmented-control layer-tree inspector-panel --depth api
 $ caustic check src/editor.tsx
 src/editor.tsx
   line 42: [token-literal] className="bg-[#0a84ff]"
-    → use a semantic colour utility, for example bg-accent-solid
+    → use a semantic colour utility, for example bg-surface-inverse
 1 error, 0 warnings`;
 
 export function AgentsPage() {
@@ -95,12 +95,12 @@ npx caustic        # status and the next commands`}</Code>
 
       <Section id="workflow" title="The workflow" description="Six steps. The agent expands context one step at a time, only for what it will use.">
         <ol className="m-0 grid list-decimal gap-8 pl-20 font-ui text-body text-text-secondary">
-          <li><b className="font-medium text-text-primary">Shape.</b> Split the screen into regions, or start from a recipe.</li>
-          <li><b className="font-medium text-text-primary">Route.</b> For each region, <Mono>caustic find</Mono> the need, or scan <Mono>caustic list --tree</Mono>.</li>
-          <li><b className="font-medium text-text-primary">Expand.</b> <Mono>caustic show &lt;ids&gt; --depth api</Mono>; <Mono>full</Mono> only for what it builds with.</li>
-          <li><b className="font-medium text-text-primary">Build.</b> Compose parts inside their parents and style with token utilities.</li>
-          <li><b className="font-medium text-text-primary">Check.</b> <Mono>caustic check</Mono> and fix every error.</li>
-          <li><b className="font-medium text-text-primary">Critique.</b> One pass against the principles: hierarchy, density, one accent, depth, agent light, focus.</li>
+          <li><b className="font-medium text-text">Shape.</b> Split the screen into regions, or start from a recipe.</li>
+          <li><b className="font-medium text-text">Route.</b> For each region, <Mono>caustic find</Mono> the need, or scan <Mono>caustic list --tree</Mono>.</li>
+          <li><b className="font-medium text-text">Expand.</b> <Mono>caustic show &lt;ids&gt; --depth api</Mono>; <Mono>full</Mono> only for what it builds with.</li>
+          <li><b className="font-medium text-text">Build.</b> Compose parts inside their parents and style with token utilities.</li>
+          <li><b className="font-medium text-text">Check.</b> <Mono>caustic check</Mono> and fix every error.</li>
+          <li><b className="font-medium text-text">Critique.</b> One pass against the principles: hierarchy, density, one accent, depth, agent light, focus.</li>
         </ol>
       </Section>
 

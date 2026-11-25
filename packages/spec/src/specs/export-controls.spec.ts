@@ -52,9 +52,9 @@ export default defineSpec({
   },
   styles: [
     { slot: 'status', when: { variant: 'ghost', tone: 'danger' }, expect: { fg: 'danger.text' } },
-    { slot: 'status', when: { variant: 'soft', tone: 'info' }, expect: { bg: 'info.tint', fg: 'text.secondary', radius: 'md', padX: 12, padY: 8 } },
-    { slot: 'status', when: { variant: 'solid', tone: 'neutral' }, expect: { bg: 'ink.solid', fg: 'ink.on' } },
-    { slot: 'status', when: { variant: 'outline', tone: 'warning' }, expect: { edge: 'warning.border', fg: 'warning.text' } },
+    { slot: 'status', when: { variant: 'soft', tone: 'info' }, expect: { bg: 'info-wash', fg: 'text.secondary', radius: 'md', padX: 12, padY: 8 } },
+    { slot: 'status', when: { variant: 'solid', tone: 'neutral' }, expect: { bg: 'surface-inverse', fg: 'text-inverse' } },
+    { slot: 'status', when: { variant: 'outline', tone: 'warning' }, expect: { edge: 'warning-edge', fg: 'warning.text' } },
     { slot: 'root', when: { radius: 'xl' }, expect: { radius: 'md' } },
     { slot: 'root', when: { shadow: '2' }, expect: { shadow: '2' } },
     { slot: 'root', when: { size: 'xs' }, expect: { gap: 8 } },
@@ -62,7 +62,7 @@ export default defineSpec({
     { slot: 'scale', expect: { gap: 8 } },
     { slot: 'scale-label', expect: { fg: 'text.tertiary', text: 'caption' }, note: 'Specimen adds 0.02em tracking.' },
     { slot: 'actions', expect: { gap: 8 } },
-    { slot: 'status', expect: { bg: 'success.tint', fg: 'text.secondary', radius: 'md', padX: 12, padY: 8, text: 'small', weight: 400 }, note: 'Proposal A (owner 2026-10-27): the result well; no check glyph.' },
+    { slot: 'status', expect: { bg: 'success-wash', fg: 'text.secondary', radius: 'md', padX: 12, padY: 8, text: 'small', weight: 400 }, note: 'Proposal A (owner 2026-10-27): the result well; no check glyph.' },
   ],
   behavior: {
     keyboard: { Tab: 'moves through the format group, the scale control, Copy and Export', 'Enter / Space': 'activates the focused button' },

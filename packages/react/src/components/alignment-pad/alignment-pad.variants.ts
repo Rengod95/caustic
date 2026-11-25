@@ -7,7 +7,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 //                   the selected bars (accent by default: the own look).
 //   radius / shadow the well (lg, flat). size: the pad box, lg = the own 96px; md 72, sm 64, xs 48 (dense: cells under 24px).
 export const alignmentPadVariants = cva(
-  'group/pad grid shrink-0 grid-cols-3 grid-rows-3 rounded-md bg-neutral-well font-ui shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] aria-disabled:pointer-events-none aria-disabled:bg-disabled-fill aria-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
+  'group/pad grid shrink-0 grid-cols-3 grid-rows-3 rounded-md bg-bg-sunken font-ui shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] aria-disabled:pointer-events-none aria-disabled:bg-surface-muted aria-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
   {
     variants: {
       variant: { solid: '', soft: '', outline: '', ghost: '' },
@@ -20,25 +20,25 @@ export const alignmentPadVariants = cva(
       size: { xs: 'size-48 gap-px p-4', sm: 'size-64 gap-2 p-4', md: 'size-72 gap-2 p-6', lg: 'size-pad-box gap-2 p-6' },
     },
     compoundVariants: [
-      { variant: 'solid', tone: 'neutral', className: 'bg-surface-base' },
-      { variant: 'solid', tone: 'accent', className: 'bg-accent-soft' },
-      { variant: 'solid', tone: 'success', className: 'bg-success-soft' },
-      { variant: 'solid', tone: 'warning', className: 'bg-warning-soft' },
-      { variant: 'solid', tone: 'danger', className: 'bg-danger-soft' },
-      { variant: 'solid', tone: 'info', className: 'bg-info-soft' },
-      { variant: 'solid', tone: 'agent', className: 'bg-agent-soft' },
-      { variant: 'soft', tone: 'success', className: 'bg-success-tint' },
-      { variant: 'soft', tone: 'warning', className: 'bg-warning-tint' },
-      { variant: 'soft', tone: 'danger', className: 'bg-danger-tint' },
-      { variant: 'soft', tone: 'info', className: 'bg-info-tint' },
-      { variant: 'soft', tone: 'agent', className: 'bg-agent-tint' },
-      { variant: 'outline', tone: 'neutral', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]' },
-      { variant: 'outline', tone: 'accent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-      { variant: 'outline', tone: 'success', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-      { variant: 'outline', tone: 'warning', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-      { variant: 'outline', tone: 'danger', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-      { variant: 'outline', tone: 'info', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-      { variant: 'outline', tone: 'agent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
+      { variant: 'solid', tone: 'neutral', className: 'bg-surface' },
+      { variant: 'solid', tone: 'accent', className: 'bg-surface-muted' },
+      { variant: 'solid', tone: 'success', className: 'bg-success-wash' },
+      { variant: 'solid', tone: 'warning', className: 'bg-warning-wash' },
+      { variant: 'solid', tone: 'danger', className: 'bg-danger-wash' },
+      { variant: 'solid', tone: 'info', className: 'bg-info-wash' },
+      { variant: 'solid', tone: 'agent', className: 'bg-surface-muted' },
+      { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
+      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
+      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
+      { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
+      { variant: 'soft', tone: 'agent', className: 'bg-surface-muted' },
+      { variant: 'outline', tone: 'neutral', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+      { variant: 'outline', tone: 'accent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+      { variant: 'outline', tone: 'success', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+      { variant: 'outline', tone: 'warning', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+      { variant: 'outline', tone: 'danger', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+      { variant: 'outline', tone: 'info', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+      { variant: 'outline', tone: 'agent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
       { variant: 'ghost', tone: 'neutral', className: 'bg-transparent shadow-none' },
       { variant: 'ghost', tone: 'accent', className: 'bg-transparent shadow-none' },
       { variant: 'ghost', tone: 'success', className: 'bg-transparent shadow-none' },
@@ -56,8 +56,8 @@ export const alignmentPadVariants = cva(
 // pad drops the thumb.
 export const alignmentPadCell = cva([
   'group grid cursor-pointer place-items-center rounded-xs bg-transparent outline-none focus-visible:shadow-focus transition-control',
-  'aria-checked:bg-control-raised aria-checked:shadow-[inset_0_0_0_1px_var(--cs-color-control-edge)]',
-  'aria-checked:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-control-edge),var(--cs-focus)]',
+  'aria-checked:bg-surface-raised aria-checked:shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
+  'aria-checked:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]',
   'group-aria-disabled/pad:aria-checked:bg-transparent group-aria-disabled/pad:aria-checked:shadow-none',
 ]);
 
@@ -66,8 +66,8 @@ export const alignmentPadCell = cva([
 export const alignmentPadMark = cva('relative block transition-colors duration-quick ease-standard', {
   variants: {
     checked: {
-      false: 'size-4 rounded-full bg-neutral-graphic group-aria-disabled/pad:bg-disabled-border',
-      true: 'rounded-xs bg-accent-solid before:absolute before:rounded-xs before:bg-accent-solid after:absolute after:rounded-xs after:bg-accent-solid group-aria-disabled/pad:bg-disabled-text group-aria-disabled/pad:before:bg-disabled-text group-aria-disabled/pad:after:bg-disabled-text',
+      false: 'size-4 rounded-full bg-text-tertiary group-aria-disabled/pad:bg-border-subtle',
+      true: 'rounded-xs bg-surface-inverse before:absolute before:rounded-xs before:bg-surface-inverse after:absolute after:rounded-xs after:bg-surface-inverse group-aria-disabled/pad:bg-text-disabled group-aria-disabled/pad:before:bg-text-disabled group-aria-disabled/pad:after:bg-text-disabled',
     },
     orientation: { row: '', column: '' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
@@ -75,19 +75,19 @@ export const alignmentPadMark = cva('relative block transition-colors duration-q
   compoundVariants: [
     // Hover preview on an off dot: the tone graphic.
     { checked: false, tone: 'neutral', className: 'group-hover:bg-text-secondary' },
-    { checked: false, tone: 'accent', className: 'group-hover:bg-accent-graphic' },
-    { checked: false, tone: 'success', className: 'group-hover:bg-success-graphic' },
-    { checked: false, tone: 'warning', className: 'group-hover:bg-warning-graphic' },
-    { checked: false, tone: 'danger', className: 'group-hover:bg-danger-graphic' },
-    { checked: false, tone: 'info', className: 'group-hover:bg-info-graphic' },
-    { checked: false, tone: 'agent', className: 'group-hover:bg-agent-graphic' },
+    { checked: false, tone: 'accent', className: 'group-hover:bg-text' },
+    { checked: false, tone: 'success', className: 'group-hover:bg-success' },
+    { checked: false, tone: 'warning', className: 'group-hover:bg-warning' },
+    { checked: false, tone: 'danger', className: 'group-hover:bg-danger' },
+    { checked: false, tone: 'info', className: 'group-hover:bg-info' },
+    { checked: false, tone: 'agent', className: 'group-hover:bg-text-tertiary' },
     // The selected bars take the tone solid (accent is the own look, in the checked base).
-    { checked: true, tone: 'neutral', className: 'bg-ink-solid before:bg-ink-solid after:bg-ink-solid' },
+    { checked: true, tone: 'neutral', className: 'bg-surface-inverse before:bg-surface-inverse after:bg-surface-inverse' },
     { checked: true, tone: 'success', className: 'bg-success-solid before:bg-success-solid after:bg-success-solid' },
     { checked: true, tone: 'warning', className: 'bg-warning-solid before:bg-warning-solid after:bg-warning-solid' },
     { checked: true, tone: 'danger', className: 'bg-danger-solid before:bg-danger-solid after:bg-danger-solid' },
     { checked: true, tone: 'info', className: 'bg-info-solid before:bg-info-solid after:bg-info-solid' },
-    { checked: true, tone: 'agent', className: 'bg-agent-solid before:bg-agent-solid after:bg-agent-solid' },
+    { checked: true, tone: 'agent', className: 'bg-surface-inverse before:bg-surface-inverse after:bg-surface-inverse' },
     { checked: true, orientation: 'row', className: 'h-12 w-2 before:-left-4 before:h-12 before:w-2 after:-right-4 after:h-12 after:w-2' },
     { checked: true, orientation: 'column', className: 'h-2 w-12 before:-top-4 before:h-2 before:w-12 after:-bottom-4 after:h-2 after:w-12' },
   ],

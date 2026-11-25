@@ -9,7 +9,7 @@ export class Boundary extends Component<{ label: string; children: ReactNode }, 
   override render() {
     if (this.state.error) {
       return (
-        <div role="alert" className="rounded-md bg-danger-soft p-12 font-mono text-code text-danger-text">
+        <div role="alert" className="rounded-md bg-danger-wash p-12 font-mono text-code text-danger-text">
           {this.props.label} failed to render: {this.state.error.message}
         </div>
       );
@@ -26,7 +26,7 @@ export function PageHeader({ eyebrow, title, lead, badges }: { eyebrow?: ReactNo
   return (
     <header className="grid gap-12">
       {eyebrow ? <div className="flex flex-wrap items-center gap-6 text-small font-medium text-text-tertiary">{eyebrow}</div> : null}
-      <h1 className="m-0 font-ui text-display text-text-primary text-balance max-[899px]:text-title-lg">{title}</h1>
+      <h1 className="m-0 font-ui text-display text-text text-balance max-[899px]:text-title-lg">{title}</h1>
       {lead ? <p className="m-0 max-w-[66ch] font-ui text-prose text-text-secondary">{lead}</p> : null}
       {badges ? <div className="flex flex-wrap items-center gap-6">{badges}</div> : null}
     </header>
@@ -45,9 +45,9 @@ export function Section({ id, title, description, children }: { id?: string; tit
 /** A framed live specimen: title bar over a dot-grid canvas. */
 export function Specimen({ title, meta, children, flush = false }: { title: string; meta?: ReactNode; children: ReactNode; flush?: boolean }) {
   return (
-    <figure className="m-0 min-w-0 overflow-hidden rounded-lg bg-surface-base shadow-[0_0_0_1px_var(--cs-color-border-subtle)]">
-      <figcaption className="flex items-center justify-between gap-12 border-b border-border-subtle bg-material-thin px-14 py-8">
-        <span className="font-ui text-body font-medium text-text-primary">{title}</span>
+    <figure className="m-0 min-w-0 overflow-hidden rounded-lg bg-surface shadow-[0_0_0_1px_var(--cs-color-border-subtle)]">
+      <figcaption className="flex items-center justify-between gap-12 border-b border-border-subtle bg-surface-raised px-14 py-8">
+        <span className="font-ui text-body font-medium text-text">{title}</span>
         {meta ? <span className="font-mono text-code-sm text-text-tertiary">{meta}</span> : null}
       </figcaption>
       <div className={flush ? 'relative min-w-0 overflow-x-auto' : 'canvas-grid relative grid min-w-0 content-start gap-14 overflow-x-auto px-16 py-24 min-[900px]:px-24'}>{children}</div>
@@ -56,7 +56,7 @@ export function Specimen({ title, meta, children, flush = false }: { title: stri
 }
 
 export function Mono({ children }: { children: ReactNode }) {
-  return <code className="font-mono text-code text-text-primary">{children}</code>;
+  return <code className="font-mono text-code text-text">{children}</code>;
 }
 
 export function Chip({ children }: { children: ReactNode }) {

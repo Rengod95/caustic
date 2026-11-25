@@ -7,7 +7,7 @@ import { FormLayout, FormLayoutFooter, FormLayoutSection, type FormLayoutProps }
 
 const Option = ({ label, defaultChecked }: { label: string; defaultChecked?: boolean }) => (
   <div className="flex min-h-28 items-center gap-10">
-    <span className="min-w-0 flex-1 text-body text-text-primary">{label}</span>
+    <span className="min-w-0 flex-1 text-body text-text">{label}</span>
     <Switch aria-label={label} defaultChecked={defaultChecked} />
   </div>
 );

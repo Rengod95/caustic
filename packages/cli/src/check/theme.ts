@@ -92,7 +92,7 @@ async function build(stylesPath: string): Promise<Theme> {
       // A Tailwind palette colour maps to the semantic family it usually means (red-500 → danger).
       const hue = value.match(PALETTE)?.[1];
       if (hue) value = TONE_OF_HUE[hue] ?? value;
-      // Prefer utilities that keep the value's words (text-primary → text-text-primary), then the nearest by name.
+      // Prefer utilities that keep the value's words (text-primary → text-text), then the nearest by name.
       const words = value.split('-').filter(w => w && !/^\d/.test(w));
       const keep = words.length ? pool.filter(n => { const segs = n.slice(root.length + 1).split('-'); return words.every(w => segs.includes(w)); }) : [];
       const ranked = [...keep.sort((a, b) => a.length - b.length || a.localeCompare(b)).slice(0, 3), ...(hue ? [] : closest(bare, pool, 3))];

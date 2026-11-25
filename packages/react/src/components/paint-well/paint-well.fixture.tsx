@@ -12,7 +12,7 @@ export default defineFixture({
       <div className="flex flex-col gap-8">
         <PaintWell labels={labels} defaultValue={{ hex: 'E2763F', alpha: 100 }} />
         <PaintWell labels={labels} defaultValue={{ hex: '5F4994', alpha: 40 }} />
-        <PaintWell labels={labels} token="accent/solid" tokenColor="var(--cs-color-accent-solid)" />
+        <PaintWell labels={labels} token="accent/solid" tokenColor="var(--cs-color-surface-inverse)" />
         <PaintWell labels={labels} mixed />
         <PaintWell labels={labels} invalid defaultValue={{ hex: 'E2763', alpha: 100 }} message={hint} />
       </div>

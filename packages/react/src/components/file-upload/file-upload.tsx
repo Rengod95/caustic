@@ -107,7 +107,7 @@ export function FileUpload({
         onDrop={drop}
       >
         <span data-slot="file-upload-dropzone-icon" aria-hidden className={dropzoneIconVariants()}><Upload /></span>
-        <b data-slot="file-upload-dropzone-label" className="text-body font-medium text-text-primary">{label}{' '}<u data-slot="file-upload-dropzone-browse" className="text-accent-text no-underline">{browseLabel}</u></b>
+        <b data-slot="file-upload-dropzone-label" className="text-body font-medium text-text">{label}{' '}<u data-slot="file-upload-dropzone-browse" className="text-text no-underline">{browseLabel}</u></b>
         {hint != null && <span data-slot="file-upload-dropzone-hint" className="mt-4 text-small font-normal text-text-tertiary group-hover:text-text-secondary group-data-[dragging]:text-text-secondary">{hint}</span>}
         <input ref={picker} type="file" hidden accept={accept} multiple={multiple} disabled={disabled} onChange={change} onClick={e => e.stopPropagation()} />
       </div>

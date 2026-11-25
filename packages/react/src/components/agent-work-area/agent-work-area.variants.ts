@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 
 /** The scan band (::before). Always mounted; scanning only sets its opacity, so it fades on and off. */
-export const agentWorkAreaScanClass = 'before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(180deg,transparent,var(--cs-color-agent-glow)_50%,transparent)] before:bg-size-[100%_200%] before:animate-scan before:transition-opacity before:duration-base before:ease-out';
+export const agentWorkAreaScanClass = 'before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(180deg,transparent,transparent_50%,transparent)] before:bg-size-[100%_200%] before:animate-scan before:transition-opacity before:duration-base before:ease-out';
 
 /**
  * The agent counterpart of CanvasSelection: a spectrum rim 3px outside the object (agent-rim, widened to 2px and moved out)
@@ -26,12 +26,12 @@ export const agentWorkAreaVariants = cva(
       },
       variant: { solid: 'after:p-4', soft: 'after:p-px', outline: '', ghost: 'after:hidden' },
       tone: {
-        neutral: 'before:bg-[linear-gradient(180deg,transparent,var(--cs-color-neutral-tint)_50%,transparent)]',
-        accent: 'before:bg-[linear-gradient(180deg,transparent,var(--cs-color-accent-tint)_50%,transparent)]',
-        success: 'before:bg-[linear-gradient(180deg,transparent,var(--cs-color-success-tint)_50%,transparent)]',
-        warning: 'before:bg-[linear-gradient(180deg,transparent,var(--cs-color-warning-tint)_50%,transparent)]',
-        danger: 'before:bg-[linear-gradient(180deg,transparent,var(--cs-color-danger-tint)_50%,transparent)]',
-        info: 'before:bg-[linear-gradient(180deg,transparent,var(--cs-color-info-tint)_50%,transparent)]',
+        neutral: 'before:bg-[linear-gradient(180deg,transparent,var(--cs-color-surface-muted)_50%,transparent)]',
+        accent: 'before:bg-[linear-gradient(180deg,transparent,var(--cs-color-surface-muted)_50%,transparent)]',
+        success: 'before:bg-[linear-gradient(180deg,transparent,var(--cs-color-success-wash)_50%,transparent)]',
+        warning: 'before:bg-[linear-gradient(180deg,transparent,var(--cs-color-warning-wash)_50%,transparent)]',
+        danger: 'before:bg-[linear-gradient(180deg,transparent,var(--cs-color-danger-wash)_50%,transparent)]',
+        info: 'before:bg-[linear-gradient(180deg,transparent,var(--cs-color-info-wash)_50%,transparent)]',
         agent: '',
       },
       radius: {

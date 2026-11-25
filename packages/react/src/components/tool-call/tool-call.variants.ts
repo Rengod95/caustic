@@ -4,18 +4,18 @@ import { cva, type VariantProps } from 'class-variance-authority';
 // no hairline; soft = neutral.well, no hairline; ghost = no fill, no hairline. status draws over it: running = the agent
 // rim with elevation 1, failed = the danger.border edge. Header and body share the card's one background (owner 2026-10-28:
 // no separator, no second fill).
-export const toolCallVariants = cva('relative overflow-hidden rounded-md text-text-primary transition-control', {
+export const toolCallVariants = cva('relative overflow-hidden rounded-md text-text transition-control', {
   variants: {
     variant: {
-      outline: 'bg-surface-base [--card-edge:var(--cs-color-border-subtle)]',
+      outline: 'bg-surface [--card-edge:var(--cs-color-border-subtle)]',
       solid: 'bg-surface-raised [--card-edge:transparent]',
-      soft: 'bg-neutral-well [--card-edge:transparent]',
+      soft: 'bg-bg-sunken [--card-edge:transparent]',
       ghost: 'bg-transparent [--card-edge:transparent]',
     },
     status: {
       running: 'agent-rim overflow-visible shadow-1',
       done: 'shadow-[inset_0_0_0_1px_var(--card-edge)]',
-      failed: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]',
+      failed: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]',
     },
     // The default key keeps the component's own corner and shadow (''); every other key sets that token (the radiusClass / shadowClass names of common-props.ts, written out so Tailwind, which scans ./components only, generates them).
     radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: '', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
@@ -46,12 +46,12 @@ export const toolIcon = cva('inline-grid size-icon-sm shrink-0 place-items-cente
   variants: {
     tone: {
       neutral: 'text-text-secondary',
-      accent: 'text-accent-text',
+      accent: 'text-text',
       success: 'text-success-text',
       warning: 'text-warning-text',
       danger: 'text-danger-text',
       info: 'text-info-text',
-      agent: 'text-agent-text',
+      agent: 'text-text-secondary',
     },
   },
   defaultVariants: { tone: 'neutral' },
@@ -62,7 +62,7 @@ export const toolIcon = cva('inline-grid size-icon-sm shrink-0 place-items-cente
  *  (the 14px glyph, and the text at leading-none), so it is as roomy at the sides as above and below. Without the fixed box the pill took
  *  its height from the 18px text line, leaving 2px above a 14px glyph against 6px at the sides. Glyph to text 5px. */
 export const toolStatus = cva('ml-auto flex h-control-sm shrink-0 items-center gap-6 whitespace-nowrap rounded-full px-6 text-caption leading-none [&_svg]:size-icon-sm', {
-  variants: { status: { running: 'bg-neutral-track', done: 'bg-neutral-track text-text-tertiary', failed: 'bg-danger-tint text-danger-text' } },
+  variants: { status: { running: 'bg-fill-pressed', done: 'bg-fill-pressed text-text-tertiary', failed: 'bg-danger-wash text-danger-text' } },
   defaultVariants: { status: 'done' },
 });
 
@@ -74,7 +74,7 @@ export const toolActivity = cva('', {
 
 /** The result under the header: no separator and no fill of its own, so it reads on the card's background. */
 export const toolBody = cva('grid gap-2 px-10 pt-0 pb-10', {
-  variants: { status: { running: '', done: '', failed: 'text-small font-medium text-text-primary' } },
+  variants: { status: { running: '', done: '', failed: 'text-small font-medium text-text' } },
   defaultVariants: { status: 'done' },
 });
 export type ToolCallVariantProps = VariantProps<typeof toolCallVariants>;

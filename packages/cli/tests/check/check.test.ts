@@ -31,11 +31,11 @@ describe('caustic check', () => {
   it('token-unknown-class: utilities the theme does not produce, not plain class names', async () => {
     const fs = await findings('token-unknown-class.tsx');
     assert.deepEqual(pick(fs, 'token-unknown-class'), [
-      '5:bg-red-500', '5:text-primary', '6:text-sm', '6:leading-tight', '7:md:p-16', '8:bg-surfase-base',
+      '5:bg-red-500', '5:text-inverse', '6:text-sm', '6:leading-tight', '7:md:p-16', '8:bg-surfase-muted',
     ]);
-    const tp = fs.find(f => f.snippet === 'text-primary')!;
-    assert.match(tp.fix, /text-text-primary/);
-    assert.match(fs.find(f => f.snippet === 'bg-surfase-base')!.fix, /bg-surface-base/);
+    const tp = fs.find(f => f.snippet === 'text-inverse')!;
+    assert.match(tp.fix, /text-text-inverse/);
+    assert.match(fs.find(f => f.snippet === 'bg-surfase-muted')!.fix, /bg-surface-muted/);
     assert.match(fs.find(f => f.snippet === 'md:p-16')!.message, /"md:" variant/);
     assert.equal(tp.docs, 'skills/caustic/reference/check.md#token-unknown-class');
   });
@@ -45,7 +45,7 @@ describe('caustic check', () => {
     assert.deepEqual(fs.filter(f => f.rule === 'token-literal').map(f => `${f.line}:${f.severity}:${f.snippet}`), [
       '5:error:bg-[#ff0000]', '5:warning:w-[37px]', '5:error:shadow-[0_1px_2px_rgba(0,0,0,0.2)]',
       "6:error:color: 'red'", '6:warning:width: 12', "6:warning:padding: '1rem 0'",
-      '8:error:bg-[linear-gradient(to_right,white,var(--cs-color-accent-solid))]',
+      '8:error:bg-[linear-gradient(to_right,white,var(--cs-color-surface-inverse))]',
       '9:error:text-[16px]', '9:error:rounded-[28px]', '9:warning:max-w-[42rem]', '9:error:fontSize: 13',
     ]);
   });
@@ -59,7 +59,7 @@ describe('caustic check', () => {
 
   it('token-dark-variant', async () => {
     const fs = await findings('token-dark-variant.tsx');
-    assert.deepEqual(pick(fs, 'token-dark-variant'), ['4:dark:bg-surface-raised', '4:hover:dark:text-text-primary']);
+    assert.deepEqual(pick(fs, 'token-dark-variant'), ['4:dark:bg-surface-raised', '4:hover:dark:text-text']);
     assert.equal(fs.length, 2);
   });
 
@@ -128,7 +128,7 @@ describe('caustic check', () => {
     try {
       mkdirSync(join(dir, '.caustic'));
       mkdirSync(join(dir, 'src/legacy'), { recursive: true });
-      writeFileSync(join(dir, 'src/a.tsx'), `export const A = () => <div className="dark:bg-surface-base w-[37px]" />;\n`);
+      writeFileSync(join(dir, 'src/a.tsx'), `export const A = () => <div className="dark:bg-surface-muted w-[37px]" />;\n`);
       writeFileSync(join(dir, 'src/legacy/b.tsx'), `export const B = () => <div className="w-[37px]" />;\n`);
       writeFileSync(join(dir, '.caustic/config.json'), JSON.stringify({ ignoreRules: ['token-dark-variant'], ignoreFiles: ['src/legacy/**'] }));
       const r = await run(['src'], { cwd: dir }, catalog);

@@ -8,7 +8,7 @@ import { Bullets, Chip, Mono, Page, PageHeader, Section } from '../ui.tsx';
 
 const T = tokens;
 const grid = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 200)),1fr))] gap-12';
-const card = 'rounded-md bg-surface-base p-14 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]';
+const card = 'rounded-md bg-surface p-14 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]';
 
 /** A color from resolved token data, drawn over a checker so alpha stays visible. */
 const rgba = (c: { hex: string; alpha: number }) => `color-mix(in srgb, ${c.hex} ${Math.round(c.alpha * 100)}%, transparent)`;
@@ -31,7 +31,7 @@ function ColorPage() {
         {stepList.map(s => (
           <div key={s} className="grid min-w-0 gap-4">
             <span aria-hidden className="block h-48 rounded-md shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]" style={{ background: `var(--cs-${key}-${s})` }} />
-            <span className="font-mono text-code-sm text-text-primary">{s}</span>
+            <span className="font-mono text-code-sm text-text">{s}</span>
             <span className="truncate font-mono text-code-sm text-text-tertiary">{T.primitiveHex[key]?.[String(s)]}</span>
           </div>
         ))}
@@ -56,7 +56,7 @@ function ColorPage() {
       </Section>
       <Section title="Usage">
         <Bullets items={[
-          <>Components read semantic tokens (<Mono>bg-surface-base</Mono>), never ramp steps.</>,
+          <>Components read semantic tokens (<Mono>bg-surface</Mono>), never ramp steps.</>,
           'Mint, Amber, Coral and Iris mean status. Do not use them as decoration.',
         ]} />
       </Section>
@@ -160,7 +160,7 @@ function ContrastPage() {
 
 // ───────────────────────── Typography
 
-const samples = { ui: 'Design with the agent beside you', voice: 'I tried a calmer layout first, then tightened the spacing.', mono: '--cs-color-accent-solid' } as const;
+const samples = { ui: 'Design with the agent beside you', voice: 'I tried a calmer layout first, then tightened the spacing.', mono: '--cs-color-surface-inverse' } as const;
 
 function TypographyPage() {
   return (
@@ -184,7 +184,7 @@ function TypographyPage() {
                 <Mono>text-{role}</Mono>
                 <span className="font-mono text-code-sm text-text-tertiary">{family} · {size}/{lh} · {weight} · {tracking}em{transform ? ` · ${transform}` : ''}</span>
               </div>
-              <div className="min-w-0 break-words text-text-primary" style={{ font: `var(--cs-text-${role})`, letterSpacing: `var(--cs-text-${role}-tracking)`, textTransform: transform === 'uppercase' ? 'uppercase' : undefined, fontStyle: transform === 'italic' ? 'italic' : undefined }}>
+              <div className="min-w-0 break-words text-text" style={{ font: `var(--cs-text-${role})`, letterSpacing: `var(--cs-text-${role}-tracking)`, textTransform: transform === 'uppercase' ? 'uppercase' : undefined, fontStyle: transform === 'italic' ? 'italic' : undefined }}>
                 {samples[family]}
               </div>
             </div>
@@ -209,7 +209,7 @@ function SpacePage() {
           <div key={k} className="grid grid-cols-[6rem_3.5rem_1fr] items-center gap-12 max-[520px]:grid-cols-[4.5rem_3rem_1fr]">
             <Mono>space-{k}</Mono>
             <span className="font-mono text-code-sm text-text-tertiary">{px}px</span>
-            <span aria-hidden className="h-12 max-w-full rounded-xs bg-border-control" style={{ width: Math.max(px, 1) }} />
+            <span aria-hidden className="h-12 max-w-full rounded-xs bg-border-strong" style={{ width: Math.max(px, 1) }} />
           </div>
         ))}
       </div>
@@ -259,7 +259,7 @@ function SizesPage() {
               {keys.map(k => (
                 <div key={k} className="grid grid-cols-[4.5rem_1fr] items-center gap-12">
                   <span className="font-mono text-code-sm text-text-secondary">{g}-{k}<br /><span className="text-text-tertiary">{T.size[g]![k]} / {T.size[`${g}-compact`]![k]}</span></span>
-                  <span aria-hidden className="block rounded-sm bg-fill-pressed shadow-[inset_0_0_0_1px_var(--cs-color-control-edge)]" style={{ height: `var(--cs-${g}-${k})` }} />
+                  <span aria-hidden className="block rounded-sm bg-fill-pressed shadow-[inset_0_0_0_1px_var(--cs-color-border)]" style={{ height: `var(--cs-${g}-${k})` }} />
                 </div>
               ))}
             </div>
@@ -270,7 +270,7 @@ function SizesPage() {
       <Section id="icon" title="Icons">
         <div className="flex flex-wrap items-end gap-20">
           {Object.entries(T.size.icon ?? {}).map(([k, px]) => (
-            <div key={k} className="grid justify-items-center gap-6"><span aria-hidden className="rounded-xs bg-text-primary" style={{ width: px, height: px }} /><Mono>icon-{k}</Mono><span className="font-mono text-code-sm text-text-tertiary">{px}px</span></div>
+            <div key={k} className="grid justify-items-center gap-6"><span aria-hidden className="rounded-xs bg-text" style={{ width: px, height: px }} /><Mono>icon-{k}</Mono><span className="font-mono text-code-sm text-text-tertiary">{px}px</span></div>
           ))}
         </div>
       </Section>
@@ -292,10 +292,10 @@ function ElevationPage() {
   return (
     <>
       <Section id="levels" title="Levels" description={`A short contact shadow plus a wide diffuse one. Strings below are the ${theme} values; switch the theme in the top bar to compare.`}>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-20 rounded-lg bg-bg-canvas p-20">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-20 rounded-lg bg-bg-sunken p-20">
           {levels.map(k => (
             <div key={k} className="grid gap-8">
-              <div className="grid h-80 place-items-center rounded-md bg-surface-base font-mono text-code text-text-secondary" style={{ boxShadow: `var(--cs-elevation-${k})` }}>shadow-{k}</div>
+              <div className="grid h-80 place-items-center rounded-md bg-surface font-mono text-code text-text-secondary" style={{ boxShadow: `var(--cs-elevation-${k})` }}>shadow-{k}</div>
               <span className="break-words font-mono text-code-sm text-text-tertiary">{T.elevation[theme][k]}</span>
             </div>
           ))}
@@ -316,14 +316,14 @@ function MaterialsPage() {
     <>
       <Section id="glass" title="Floating surfaces" description="Anything that floats (menus, popovers, toolbars, dialogs) is a solid fill with one elevation shadow. No blur, no translucency, no rim. The glass* class names are kept as aliases.">
         <div className="canvas-grid relative isolate overflow-hidden rounded-lg p-20">
-          <span aria-hidden className="absolute left-[8%] top-48 size-112 rounded-full bg-accent-solid" />
+          <span aria-hidden className="absolute left-[8%] top-48 size-112 rounded-full bg-surface-inverse" />
           <span aria-hidden className="absolute left-[34%] top-80 size-96 rounded-full bg-success-solid" />
           <span aria-hidden className="absolute left-[58%] top-48 size-112 rounded-full bg-warning-solid" />
           <span aria-hidden className="absolute left-[80%] top-80 size-96 rounded-full bg-danger-solid" />
           <div className="relative grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-12 pt-40">
             {tiles.map(t => (
               <div key={t.name} className={`${t.cls} grid h-128 content-end gap-2 rounded-md p-12`}>
-                <span className="font-ui text-body font-medium text-text-primary">{t.name}</span>
+                <span className="font-ui text-body font-medium text-text">{t.name}</span>
                 <span className="font-mono text-code-sm text-text-secondary">solid</span>
               </div>
             ))}
@@ -375,8 +375,8 @@ function MotionPage() {
             </SegmentedControl>
             <Button variant="outline" size="sm" onClick={() => setOn(o => !o)}>Play</Button>
           </div>
-          <div className="relative h-40 rounded-md bg-bg-inset">
-            <span aria-hidden data-testid="motion-dot" className="absolute top-4 size-32 rounded-full bg-accent-solid shadow-1" style={dotStyle} />
+          <div className="relative h-40 rounded-md bg-bg-sunken">
+            <span aria-hidden data-testid="motion-dot" className="absolute top-4 size-32 rounded-full bg-surface-inverse shadow-1" style={dotStyle} />
           </div>
           <p className="m-0 font-mono text-code-sm text-text-tertiary">{T.motion.duration[dur]}ms · {easeLabel(ease)}{reduced ? ' · reduced motion: no transition' : ''}</p>
         </div>
@@ -386,7 +386,7 @@ function MotionPage() {
           {Object.entries(T.motion.duration).map(([k, ms]) => (
             <div key={k} className="grid grid-cols-[6rem_4rem_1fr] items-center gap-12">
               <Mono>duration-{k}</Mono><span className="font-mono text-code-sm text-text-tertiary">{ms}ms</span>
-              <span aria-hidden className="block h-8 rounded-full bg-accent-fill" style={{ width: `${Math.min(100, (ms / maxFinite) * 100)}%`, minWidth: 2 }} />
+              <span aria-hidden className="block h-8 rounded-full bg-surface-inverse" style={{ width: `${Math.min(100, (ms / maxFinite) * 100)}%`, minWidth: 2 }} />
             </div>
           ))}
         </div>

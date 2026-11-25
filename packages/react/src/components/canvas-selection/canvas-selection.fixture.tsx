@@ -20,7 +20,7 @@ const at = (x: number, y: number) => ({ '--x': `${x}px`, '--y': `${y}px` }) as C
 export default defineFixture({
   id: 'canvas-selection',
   // The canvas host positions the overlay; the frame stands in for it.
-  frame: children => <div className="relative h-128 w-256 overflow-hidden rounded-md bg-bg-canvas">{children}</div>,
+  frame: children => <div className="relative h-128 w-256 overflow-hidden rounded-md bg-bg-sunken">{children}</div>,
   render: props => <CanvasSelection rect={{ left: 40, top: 30, width: 180, height: 44 }} label="180 × 44" {...(props as CanvasSelectionProps)} />,
   examples: {
     // The canvas host is scaffolding (like a frame): a positioned box over the canvas grid. Every child is absolutely

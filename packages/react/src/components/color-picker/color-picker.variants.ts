@@ -7,7 +7,7 @@ import { cva } from 'class-variance-authority';
 // with radiusClass after these classes.
 // The motion is the popover's (ColorPickerPopover is a Radix content that passes its state and origin to this root); a
 // picker that is not a Radix content has no data-state and does not animate.
-export const colorPickerVariants = cva('relative grid max-w-full text-body text-text-primary outline-none origin-(--radix-popover-content-transform-origin) data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side', {
+export const colorPickerVariants = cva('relative grid max-w-full text-body text-text outline-none origin-(--radix-popover-content-transform-origin) data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side', {
   variants: {
     embedded: {
       false: 'z-40 w-color-picker-w overflow-hidden rounded-md',
@@ -15,8 +15,8 @@ export const colorPickerVariants = cva('relative grid max-w-full text-body text-
     },
     variant: {
       solid: 'glass glass-thick',
-      soft: 'bg-neutral-track',
-      outline: 'bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-default)]',
+      soft: 'bg-fill-pressed',
+      outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
       ghost: '',
     },
     shadow: { none: '[--cs-shadow:none]', '1': 'glass-shadow-1', '2': 'glass-shadow-2', '3': 'glass-shadow-3', '4': 'glass-shadow-4', '5': 'glass-shadow-5' },
@@ -37,18 +37,18 @@ export const colorPickerTypeVariants = cva(
   [
     'grid size-control-md shrink-0 cursor-pointer place-items-center rounded-sm outline-none',
     'transition-control press-sm',
-    'hover:bg-neutral-hover hover:text-text-primary focus-visible:shadow-focus',
+    'hover:bg-fill-hover hover:text-text focus-visible:shadow-focus',
     // Checked inverts (selected utility: ink fill, paper glyph, no edge); disabled drops the inversion to disabled colour.
-    'aria-checked:not-disabled:selected aria-checked:not-disabled:hover:bg-selection-fill-hover',
-    'disabled:cursor-default disabled:text-disabled-text disabled:hover:bg-transparent disabled:aria-checked:bg-disabled-fill',
+    'aria-checked:not-disabled:selected aria-checked:not-disabled:hover:bg-surface-inverse',
+    'disabled:cursor-default disabled:text-text-disabled disabled:hover:bg-transparent disabled:aria-checked:bg-surface-muted',
     '[&_svg]:size-icon-sm',
   ],
   {
     // The rest glyph colour by the picker tone (neutral = tertiary); hover and checked are the same in every tone.
     variants: {
       typeTone: {
-        neutral: 'text-text-tertiary', accent: 'text-accent-text', success: 'text-success-text', warning: 'text-warning-text',
-        danger: 'text-danger-text', info: 'text-info-text', agent: 'text-agent-text',
+        neutral: 'text-text-tertiary', accent: 'text-text', success: 'text-success-text', warning: 'text-warning-text',
+        danger: 'text-danger-text', info: 'text-info-text', agent: 'text-text-secondary',
       },
     },
     defaultVariants: { typeTone: 'neutral' },
@@ -101,8 +101,8 @@ export const colorPickerFieldsVariants = cva(
 // An inline select (owner 2026-10-27, proposal C): label and chevron only, no well until hover, so it does not read as a text field.
 export const colorPickerFormatVariants = cva(
   [
-    'flex h-control-lg w-picker-format-w cursor-pointer items-center justify-between rounded-sm bg-transparent pr-6 pl-8 text-small font-normal text-text-primary outline-none',
-    'transition-control hover:bg-neutral-hover focus-visible:shadow-focus',
+    'flex h-control-lg w-picker-format-w cursor-pointer items-center justify-between rounded-sm bg-transparent pr-6 pl-8 text-small font-normal text-text outline-none',
+    'transition-control hover:bg-fill-hover focus-visible:shadow-focus',
     '[&_svg]:size-icon-xs [&_svg]:text-text-tertiary',
   ],
 );
@@ -113,7 +113,7 @@ export const colorPickerFootVariants = cva(['grid gap-6 border-t border-border-s
 export const colorPickerPreviewFillVariants = cva('absolute inset-0', {
   variants: {
     mixed: {
-      true: 'bg-[repeating-linear-gradient(135deg,var(--cs-color-neutral-selected)_0_calc(var(--spacing) * 3),transparent_calc(var(--spacing) * 3)_calc(var(--spacing) * 6))]',
+      true: 'bg-[repeating-linear-gradient(135deg,var(--cs-color-fill-selected)_0_calc(var(--spacing) * 3),transparent_calc(var(--spacing) * 3)_calc(var(--spacing) * 6))]',
       false: 'bg-(--picked)',
     },
   },
