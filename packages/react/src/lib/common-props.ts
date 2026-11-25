@@ -41,3 +41,31 @@ export const radiusClass: Record<Radius, string> = {
 export const shadowClass: Record<Shadow, string> = {
   none: 'shadow-none', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5',
 };
+
+// ───────────────────────── 2.0 (FOUNDATION "Style props 규격", D8)
+// Active components move to these sets as they are rebuilt on foundation 2.0 (phase 3). A component keeps only the axes
+// that change how it looks, and only the values it supports. The 1.0 sets above stay for reserve components until phase 5.
+
+/** Status colour only. No accent (emphasis is ink: variant solid + neutral) and no agent tone (D7). */
+export const TONES_2 = ['neutral', 'success', 'warning', 'danger', 'info'] as const;
+export type Tone2 = (typeof TONES_2)[number];
+
+/** Radius token names (FOUNDATION 모서리). */
+export const RADII_2 = ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'full'] as const;
+export type Radius2 = (typeof RADII_2)[number];
+
+/** Height shadows (FOUNDATION 깊이). Floating components only. */
+export const SHADOWS_2 = ['none', 'sm', 'md', 'lg'] as const;
+export type Shadow2 = (typeof SHADOWS_2)[number];
+
+/** Control heights 20 / 24 / 28 / 32 / 40 (control-xs … control-xl). */
+export const SIZES_2 = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+export type Size2 = (typeof SIZES_2)[number];
+
+export const radius2Class: Record<Radius2, string> = {
+  none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full',
+};
+
+export const shadow2Class: Record<Shadow2, string> = {
+  none: 'shadow-none', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg',
+};
