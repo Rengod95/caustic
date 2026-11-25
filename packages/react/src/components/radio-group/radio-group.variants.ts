@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { gap2Class, radius2Class, type Radius2, type Shadow2, type Tone2 } from '../../lib/common-props.ts';
+import { gap2Class } from '../../lib/common-props.ts';
 
 // Foundation 2.0 (FOUNDATION 색, 상태, 정책 1). The checked circle carries the emphasis, and its "on" colour is ink: the
 // neutral tone is surface-inverse with text-inverse as the dot. Status tones take only their own colours. Common props,
@@ -9,7 +9,7 @@ import { gap2Class, radius2Class, type Radius2, type Shadow2, type Tone2 } from 
 //   soft    checked = tone wash (neutral: surface-muted), a tone edge (neutral: border-strong), the dot in the tone text colour
 //   outline checked = surface fill, a 1.5px edge in the tone solid colour (neutral: text ink), the dot in that colour
 //   ghost   checked = no fill change, the control edge stays, the dot in the tone solid colour (neutral: text ink)
-// The circle stays round. radius and shadow are deprecated and reshape the circle only when set (null keeps round, flat).
+// The circle stays round.
 // size steps the circle, the dot, the label type and the gaps (md = size-check 18 / dot 8 / text body).
 // Hover: an enabled unchecked circle takes a fill-hover overlay on its face under the pointer, on the circle or its label.
 // The overlay is a background image on top of the surface, as on Button, so the surface colour stays. focus-visible keeps its ring.
@@ -47,9 +47,6 @@ export const radioItemVariants = cva(
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       // subtle drops the control edge on the checked circle like solid; its tone edge comes from the compound rows below.
       variant: { solid: 'data-[state=checked]:shadow-none', subtle: 'data-[state=checked]:shadow-none', soft: '', outline: '', ghost: '' },
-      radius: radius2Class,
-      // none adds no elevation and keeps the control edge (an edge, not an elevation).
-      shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
       size: { xs: 'size-14', sm: 'size-16', md: 'size-check', lg: 'size-20' },
     },
     compoundVariants: [
@@ -80,7 +77,7 @@ export const radioItemVariants = cva(
       { variant: 'ghost', tone: 'danger', className: 'text-danger-solid' },
       { variant: 'ghost', tone: 'info', className: 'text-info-solid' },
     ],
-    defaultVariants: { tone: 'neutral', variant: 'solid', radius: 'full', shadow: 'none', size: 'md' },
+    defaultVariants: { tone: 'neutral', variant: 'solid', size: 'md' },
   },
 );
 
@@ -106,54 +103,3 @@ export const radioNameVariants = cva('', {
 });
 
 export type RadioItemVariantProps = VariantProps<typeof radioItemVariants>;
-
-// ───────────────────────── 1.0 values still accepted (deprecated, removed in phase 5)
-// The spec lists only 2.0 values. These mappers run before the cva calls, so the cva only sees 2.0 keys. A 1.0 name that
-// is also a 2.0 name (sm, md, lg, xl for radius) is read as the 2.0 value.
-
-/** accent and agent have no 2.0 name: they read as ink (neutral). */
-export type LegacyTone = 'accent' | 'agent';
-/** 1.0 radius names that have no 2.0 name, mapped to the nearest 2.0 radius (2xs→xs, 2xl→md, 3xl→lg, 4xl→xl). */
-export type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl';
-/** 1.0 elevations, mapped to the 2.0 height shadows (1→sm, 2–3→md, 4–5→lg). */
-export type LegacyShadow = '1' | '2' | '3' | '4' | '5';
-
-export function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
-  switch (tone) {
-    case 'accent':
-    case 'agent':
-      return 'neutral';
-    default:
-      return tone;
-  }
-}
-
-export function toRadius2(radius: Radius2 | LegacyRadius | undefined): Radius2 | undefined {
-  switch (radius) {
-    case '2xs':
-      return 'xs';
-    case '2xl':
-      return 'md';
-    case '3xl':
-      return 'lg';
-    case '4xl':
-      return 'xl';
-    default:
-      return radius;
-  }
-}
-
-export function toShadow2(shadow: Shadow2 | LegacyShadow | undefined): Shadow2 | undefined {
-  switch (shadow) {
-    case '1':
-      return 'sm';
-    case '2':
-    case '3':
-      return 'md';
-    case '4':
-    case '5':
-      return 'lg';
-    default:
-      return shadow;
-  }
-}

@@ -16,24 +16,15 @@ export type ChipVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'd
 /** Height: xs 20px, sm 24px. */
 export type ChipSize = 'xs' | 'sm' | 'md' | 'lg';
 
-/** @deprecated 1.0 value, removed in phase 5 */
-export type ChipLegacyTone = 'accent' | 'agent';
-/** @deprecated 1.0 value, removed in phase 5 */
-export type ChipLegacyRadius = '2xs' | '2xl' | '3xl' | '4xl';
-
 export interface ChipProps extends Omit<ComponentProps<'button'>, 'children' | 'onToggle'> {
   /** Emphasis: soft (default), solid (ink), subtle (soft with a 1px tone edge), outline, ghost, dashed (add-new) or surface (token form). */
   variant?: ChipVariant;
-  /** @deprecated use variant */
-  appearance?: ChipVariant;
   /** Status hue. Emphasis is ink, so neutral (default) carries no status. category takes one of the nine category hues, chosen with category, for a plugin kind or group; never for a status. */
-  tone?: Tone2 | 'category' | ChipLegacyTone;
+  tone?: Tone2 | 'category';
   /** The hue of tone category: 1 to 9 (1 green … 9 pink), or a kind: inject cobalt, hook yellow, drive purple, tool green, block neutral. Unset is blue. Ignored unless tone is category. */
   category?: CategoryIndex | CategoryKind;
   /** Corner radius. full (default) is the pill; any smaller radius is the token form (sm: removable references). */
-  radius?: Radius2 | ChipLegacyRadius;
-  /** @deprecated use radius: pill = full, rounded = sm */
-  shape?: 'pill' | 'rounded';
+  radius?: Radius2;
   /** Height: xs 20px, sm 24px (default). */
   size?: ChipSize;
   /** Leading icon. */
@@ -58,43 +49,13 @@ export interface ChipProps extends Omit<ComponentProps<'button'>, 'children' | '
   children: ReactNode;
 }
 
-// Legacy values map to the nearest 2.0 value. Names that exist in both scales (tone none, radius xs/sm/md/lg/xl, size xs/sm)
-// keep their 2.0 meaning, because the same string cannot carry both.
-function toTone(tone: Tone2 | 'category' | ChipLegacyTone | undefined): Tone2 | 'category' {
-  switch (tone) {
-    case undefined:
-    case 'accent':
-    case 'agent':
-      return 'neutral';
-    default:
-      return tone;
-  }
-}
-
-function toRadius(radius: Radius2 | ChipLegacyRadius | undefined, shape: 'pill' | 'rounded' | undefined): Radius2 {
-  switch (radius) {
-    case undefined:
-      return shape === 'rounded' ? 'sm' : 'full';
-    case '2xs':
-      return 'xs';
-    case '2xl':
-      return 'md';
-    case '3xl':
-      return 'lg';
-    case '4xl':
-      return 'xl';
-    default:
-      return radius;
-  }
-}
-
 function toSize(size: ChipSize | undefined): ChipSize {
   return size ?? 'sm';
 }
 
 /** The one chip: filter, quick option, toggle or removable reference. A button only when interactive. */
 export function Chip({
-  variant, appearance, tone, category, radius, shape, size, icon, dot = false, mono = false, live = false, count, pressed, defaultPressed,
+  variant, tone, category, radius, size, icon, dot = false, mono = false, live = false, count, pressed, defaultPressed,
   onPressedChange, onRemove, removeLabel = 'Remove', className, children, onClick, ...props
 }: ChipProps) {
   const toggle = pressed !== undefined || defaultPressed !== undefined;
@@ -102,12 +63,12 @@ export function Chip({
   // A chip is a toggle OR removable, never both: a toggle chip ignores onRemove (a button cannot contain the × button).
   const removable = onRemove !== undefined && !toggle;
   const interactive = toggle || onClick !== undefined;
-  const hue = toTone(tone);
-  const corner = toRadius(radius, shape);
+  const hue: Tone2 | 'category' = tone ?? 'neutral';
+  const corner: Radius2 = radius ?? 'full';
   // The token form is any corner below full (the removable reference). The pill is full.
   const token = corner !== 'full';
   const sz = toSize(size);
-  const emphasis: ChipVariant = variant ?? appearance ?? (shape === 'rounded' ? 'surface' : 'soft');
+  const emphasis: ChipVariant = variant ?? 'soft';
   // Category: the hue of the index or kind (blue when unset). block is the neutral kind, so it takes the neutral classes.
   const key = hue === 'category' ? categoryKey(category) : undefined;
   const hueClass = key !== undefined && key !== 'block' ? chipCategoryClass(emphasis, key) : '';

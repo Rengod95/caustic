@@ -19,14 +19,14 @@ export default defineSpec({
     { name: 'note', el: 'p', parent: 'root', required: false, description: 'Explanatory line under the rows.' },
   ],
   variants: {
-    tone: { values: ['neutral', 'accent', 'success', 'warning', 'danger', 'info', 'agent'], default: 'neutral', description: 'Tone of the space switch (SegmentedControl tone). The tracks always paint the real colour.' },
+    tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Tone of the space switch (SegmentedControl tone). The tracks always paint the real colour.' },
     variant: { values: ['solid', 'soft', 'outline', 'ghost'], default: 'solid', description: 'Variant of the space switch (SegmentedControl variant): solid (default, the raised segment), soft, outline or ghost.' },
     radius: { values: ['none', '2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', 'full'], default: 'none', description: 'Corner radius of the editor; none is its own (no fill, so it shows only with an elevation).' },
     shadow: { values: ['none', '1', '2', '3', '4', '5'], default: 'none', description: 'Root elevation by elevation token; none is its own.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
   props: {
-    tone: { type: "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'", default: 'neutral', description: 'Space switch tone.' },
+    tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Space switch tone.' },
     variant: { type: "'solid' | 'soft' | 'outline' | 'ghost'", default: 'solid', description: 'Space switch variant.' },
     radius: { type: "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'", default: 'none', description: 'Root corner radius (radius token). Unset keeps its own radius.' },
     shadow: { type: "'none' | '1' | '2' | '3' | '4' | '5'", default: 'none', description: 'Root elevation (elevation token). Unset keeps its own shadow.' },
@@ -83,7 +83,7 @@ export default defineSpec({
   usage: [
     'Row scales: L 0–100 (%), C 0–37 shown as 0.00–0.37 (fieldScale 100, no unit), H 0–360 (°).',
     'Each track is a linear-gradient built from about a dozen oklch() stops across the channel range; the thumb shows the current color.',
-    'Rows use Slider with label, field and appearance="gradient". The space switch is SegmentedControl xs (owner 2026-10-27, proposal B: the OKLCH badge looked like a control but could not be changed). HSL rows paint hsl() ramps; the hex row is HexInput. The value stays OKLCH: HSL and hex edits go through sRGB (clamped to the sRGB cube), so a colour outside sRGB moves into it when edited there.',
+    'Rows use Slider with label, field and variant="gradient". The space switch is SegmentedControl xs (owner 2026-10-27, proposal B: the OKLCH badge looked like a control but could not be changed). HSL rows paint hsl() ramps; the hex row is HexInput. The value stays OKLCH: HSL and hex edits go through sRGB (clamped to the sRGB cube), so a colour outside sRGB moves into it when edited there.',
     'Examples hsl-space and hex-space show the other two spaces (React baselines, no specimen).',
     'Example default: oklch(0.66 0.17 42).',
   ],

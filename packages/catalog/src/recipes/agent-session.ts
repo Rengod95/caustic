@@ -38,8 +38,8 @@ export default defineRecipe({
   ],
   notes: [
     'Keep the transcript in one centred column (about 42rem) so prose, tool calls and diffs share one reading line.',
-    'Agent tone and spectrum light appear only on agent things: its messages, requests, cursor and its own actions.',
-    'Questions the agent asks inline use ChoiceGroup appearance="answer"; approvals use AgentRequest, not a dialog.',
+    'The agent light appears only on agent things: its messages, requests, cursor and its own actions.',
+    'Questions the agent asks inline use ChoiceGroup layout="answer"; approvals use AgentRequest, not a dialog.',
     'Hide the side panels at narrow widths before shrinking the transcript.',
   ],
 });

@@ -13,7 +13,7 @@ export default defineEntry({
     { id: 'alert', when: 'there is a single message rather than a list of findings' },
   ],
   guidance: [
-    'Give the agent-tone Fix only to findings an agent can repair; the rest get a quiet Show or Migrate.',
+    'Give the Fix action only to findings an agent can repair; the rest get a quiet Show or Migrate.',
     'List violations first and passes last.',
   ],
 });

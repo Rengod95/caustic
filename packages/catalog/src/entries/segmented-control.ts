@@ -14,7 +14,7 @@ export default defineEntry({
     { id: 'toggle-group', when: 'several options can be on at once' },
   ],
   guidance: [
-    'radius="full" reads as a mode switch (Ask · Plan · Build); the default radius reads as a view switch.',
-    'Icon-only segments (content="icon") each need an aria-label.',
+    'The default radius fits both a mode switch (Ask · Plan · Build) and a view switch.',
+    'Icon-only segments (an icon with no label) each need an aria-label.',
   ],
 });

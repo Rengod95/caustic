@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { gap2Class, radius2Class, type BlockRadius2, type Shadow2, type Tone2 } from '../../lib/common-props.ts';
+import { gap2Class, radius2Class } from '../../lib/common-props.ts';
 
 // Choice group (Foundation 2.0, FOUNDATION D8). A bare grid: the items are the visible boxes. layout (card, tile, answer)
 // sets the item skin, the gap and the default columns. Every item reads the common props:
@@ -344,57 +344,5 @@ export const choiceGroupAnswerDescriptionVariants = cva(
   },
 );
 
-// ───────────────────────── 1.0 values still accepted (deprecated, removed in phase 5)
-// The spec lists only 2.0 values. These mappers run before the cva calls, so the cva only sees 2.0 keys.
-
-/** accent and agent have no 2.0 colour: they read as neutral (ink). */
-export type LegacyTone = 'accent' | 'agent';
-/** 1.0 radius names without a 2.0 name, and full (a choice item is a card, not a pill), mapped to the nearest 2.0 radius. */
-export type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'full';
-/** 1.0 elevations, mapped to the 2.0 height shadows (1 → sm, 2–3 → md, 4–5 → lg). */
-export type LegacyShadow = '1' | '2' | '3' | '4' | '5';
-/** 1.0 tile layouts (caption, icon). The glyph layout now follows the item, so they only mean the tile layout. */
-export type LegacyLayout = 'caption' | 'icon';
 /** The layout values of the group. */
 export type ChoiceLayout = 'card' | 'tile' | 'answer';
-
-export function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
-  return tone === 'accent' || tone === 'agent' ? 'neutral' : tone;
-}
-
-export function toRadius2(radius: BlockRadius2 | LegacyRadius | undefined): BlockRadius2 | undefined {
-  switch (radius) {
-    case '2xs':
-      return 'xs';
-    case '2xl':
-      return 'md';
-    case '3xl':
-      return 'lg';
-    case '4xl':
-    case 'full':
-      return 'xl';
-    default:
-      return radius;
-  }
-}
-
-export function toShadow2(shadow: Shadow2 | LegacyShadow | undefined): Shadow2 | undefined {
-  switch (shadow) {
-    case '1':
-      return 'sm';
-    case '2':
-    case '3':
-      return 'md';
-    case '4':
-    case '5':
-      return 'lg';
-    default:
-      return shadow;
-  }
-}
-
-/** The layout of the group. A 1.0 tile layout (caption, icon) means the tile layout; appearance is the 1.0 name of layout. */
-export function toLayout(layout: ChoiceLayout | LegacyLayout | undefined, appearance: ChoiceLayout | undefined): ChoiceLayout {
-  if (layout === 'caption' || layout === 'icon') return 'tile';
-  return layout ?? appearance ?? 'card';
-}

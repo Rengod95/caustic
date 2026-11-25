@@ -24,8 +24,8 @@ export interface PlanProps extends Omit<StepperProps, 'variant' | 'orientation' 
   onRowPress?: (step: PlanStep, index: number) => void;
 }
 
-/** The live checklist of what the agent will do: `<Stepper variant="checklist" tone="agent">` with the plan header. Rows are read-only unless onRowPress is set; bare drops the card for use inside a well. */
-export function Plan({ title, steps, countLabel, statusLabels, tone = 'agent', variant: _variant, onRowPress, className, ...props }: PlanProps) {
+/** The live checklist of what the agent will do: `<Stepper variant="checklist" tone="neutral">` with the plan header. Rows are read-only unless onRowPress is set; bare drops the card for use inside a well. */
+export function Plan({ title, steps, countLabel, statusLabels, tone = 'neutral', variant: _variant, onRowPress, className, ...props }: PlanProps) {
   const titleId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   // A step that is added or removed slides the steps around it. Needs Stepper to mark each step with data-step-id.

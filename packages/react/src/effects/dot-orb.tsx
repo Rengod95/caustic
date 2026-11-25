@@ -6,7 +6,7 @@
 //   1) the library's sizes are 20, 32 and 64 px, but icon slots are 12 and 14 px (the same geometry is drawn smaller here),
 //   2) the library caps the device scale at 2 and ignores the app's CSS zoom on <html>, so the orb blurs at 200%.
 //      Here the scale is device pixel ratio × CSS zoom, capped at 4,
-//   3) the library paints one ink. Here `warm` is an amber-to-coral gradient, and the other tones take one hue from CSS,
+//   3) the library paints one ink. Here the status tones take one hue from CSS,
 //   4) each orb would run its own animation frame loop. Here one clock draws only the orbs on screen.
 // Orbs past the attention cap, or with reduced motion, show one still frame. Orbs off screen or in a hidden tab are not drawn.
 
@@ -24,10 +24,10 @@ import { cn } from '../lib/cn.ts';
 import { useAttentionLive, type AttentionLiveKind } from './attention-budget.ts';
 
 /**
- * Ink tone. `ink` is grey and `warm` is an amber-to-coral gradient. The other tones take one hue from the
- * element's text colour, so set that colour with className (for example `text-success`). `current` inherits it.
+ * Ink tone. `ink` is grey. The other tones take one hue from the element's text colour, so set that colour with
+ * className (for example `text-success`). `current` inherits it.
  */
-export type DotOrbTone = 'ink' | 'warm' | 'success' | 'warning' | 'danger' | 'info' | 'current';
+export type DotOrbTone = 'ink' | 'success' | 'warning' | 'danger' | 'info' | 'current';
 
 /** Canvas size in CSS px. 12 and 14 are icon slots. 20 is the inline text size. */
 export type DotOrbSize = 12 | 14 | 20;
@@ -45,21 +45,6 @@ export interface DotOrbProps {
 }
 
 type Rgb = readonly [number, number, number];
-
-/**
- * Top and bottom colours of the warm ink, in sRGB. Dark uses bright amber to coral.
- * Light uses deeper amber to coral so it reads on white.
- */
-const WARM: Readonly<Record<'dark' | 'light', readonly [Rgb, Rgb]>> = {
-  dark: [
-    [246, 189, 82],
-    [241, 128, 72],
-  ],
-  light: [
-    [207, 132, 18],
-    [196, 80, 34],
-  ],
-};
 
 /** Largest drawing scale: device pixel ratio × CSS zoom, up to 4. Sharp at 2× device and 200% app zoom. */
 const MAX_SCALE = 4;
@@ -81,7 +66,7 @@ interface Entry {
   size: number;
   live: boolean;
   visible: boolean;
-  /** The single hue for the tones other than ink and warm, read from CSS. Null means grey. */
+  /** The single hue for the tones other than ink, read from CSS. Null means grey. */
   hue: Rgb | null;
   plan: Plan;
 }
@@ -109,10 +94,6 @@ function clamp01(v: number): number {
   return Math.min(1, Math.max(0, v));
 }
 
-function mixRgb(a: Rgb, b: Rgb, f: number): Rgb {
-  return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
-}
-
 /**
  * The ink for one dot. `white` is the library's ink value (0 is the darkest on paper).
  * The depth shading matches the library's: on dark, far dots fade toward black. On light, they fade toward white.
@@ -128,17 +109,14 @@ function inkOf(base: Rgb | null, white: number, alpha: number, dark: boolean): s
   return `rgba(${String(ramp(base[0]))},${String(ramp(base[1]))},${String(ramp(base[2]))},${String(alpha)})`;
 }
 
-/** The base colour at height `y` of an orb. Null is grey. Warm shades from its top colour to its bottom colour. */
-function baseAt(entry: Entry, dark: boolean, y: number): Rgb | null {
-  if (entry.tone === 'ink') return null;
-  if (entry.tone !== 'warm') return entry.hue;
-  const [top, bottom] = WARM[dark ? 'dark' : 'light'];
-  return mixRgb(top, bottom, clamp01(y / entry.size));
+/** The base colour of an orb. Null is grey (ink). */
+function baseAt(entry: Entry): Rgb | null {
+  return entry.tone === 'ink' ? null : entry.hue;
 }
 
 function paintFrame(ctx: CanvasRenderingContext2D, frame: OrbFrame, entry: Entry, dark: boolean): void {
   for (const line of frame.lines) {
-    ctx.strokeStyle = inkOf(baseAt(entry, dark, (line.y1 + line.y2) / 2), line.white, line.a ?? 1, dark);
+    ctx.strokeStyle = inkOf(baseAt(entry), line.white, line.a ?? 1, dark);
     ctx.lineWidth = line.w;
     ctx.beginPath();
     ctx.moveTo(line.x1, line.y1);
@@ -146,7 +124,7 @@ function paintFrame(ctx: CanvasRenderingContext2D, frame: OrbFrame, entry: Entry
     ctx.stroke();
   }
   for (const dot of frame.dots) {
-    ctx.fillStyle = inkOf(baseAt(entry, dark, dot.y), dot.white, dot.a ?? 1, dark);
+    ctx.fillStyle = inkOf(baseAt(entry), dot.white, dot.a ?? 1, dark);
     ctx.beginPath();
     ctx.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2);
     ctx.fill();
@@ -194,9 +172,9 @@ function rgbOfCss(color: string): Rgb | null {
   return a === 0 ? null : [r, g, b];
 }
 
-/** The hue to draw an orb in. Only the tones other than ink and warm read CSS. */
+/** The hue to draw an orb in. Only the tones other than ink read CSS. */
 function hueOf(canvas: HTMLCanvasElement, tone: DotOrbTone): Rgb | null {
-  if (tone === 'ink' || tone === 'warm') return null;
+  if (tone === 'ink') return null;
   return rgbOfCss(getComputedStyle(canvas).color);
 }
 

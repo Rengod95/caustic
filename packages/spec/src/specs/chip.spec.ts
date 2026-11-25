@@ -18,9 +18,9 @@ export default defineSpec({
     { name: 'remove', el: 'button', parent: 'root', required: false, role: 'button', description: '× button, rendered only when onRemove is provided: 16 / 20 / 20 / 24px box by size. It takes the chip text colour (variant and tone) at 64%, full on hover over a 12% tint of the same colour. Fully round on the pill, xs radius on the token form.' },
   ],
   variants: {
-    variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost', 'dashed', 'surface'], default: 'soft', description: 'The emphasis (common axis; `appearance` is its deprecated alias). solid = ink fill (surface-inverse, text-inverse); subtle = muted fill plus a 1px inside edge in the tone (border when neutral); soft = muted fill; outline = 1px inner edge; ghost = no fill or edge until hover. dashed and surface are the chip\'s own: dashed is the add-new affordance, a dashed edge in text-tertiary that reads quieter than the outline; surface is the token form\'s face, an opaque surface with a hairline edge. A neutral on chip inverts to ink; surface inverts in every status tone. A category chip never inverts: on, it keeps its hue.' },
+    variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost', 'dashed', 'surface'], default: 'soft', description: 'The emphasis (common axis). solid = ink fill (surface-inverse, text-inverse); subtle = muted fill plus a 1px inside edge in the tone (border when neutral); soft = muted fill; outline = 1px inner edge; ghost = no fill or edge until hover. dashed and surface are the chip\'s own: dashed is the add-new affordance, a dashed edge in text-tertiary that reads quieter than the outline; surface is the token form\'s face, an opaque surface with a hairline edge. A neutral on chip inverts to ink; surface inverts in every status tone. A category chip never inverts: on, it keeps its hue.' },
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info', 'category'], default: 'neutral', description: 'Status hue (common axis). neutral is ink and carries no status. category is one of the nine category hues, chosen with category, for a plugin kind or group, never for a status. A hued chip keeps its hue in every state: soft and ghost on take the wash, outline on takes the wash and a 1.5px mark edge, dashed on takes the wash and mark dashes.' },
-    radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'full'], default: 'full', description: 'Corner radius (common axis; replaces the old shape). full is the pill. Any smaller radius is the token form, sm (8px) for removable references: it also sets the × radius.' },
+    radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'full'], default: 'full', description: 'Corner radius (common axis). full is the pill. Any smaller radius is the token form, sm (8px) for removable references: it also sets the × radius.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'sm' },
   states: {
@@ -35,11 +35,9 @@ export default defineSpec({
   },
   props: {
     variant: { type: "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'dashed' | 'surface'", default: 'soft', description: 'Emphasis: fill and edge style (common axis).' },
-    appearance: { type: "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'dashed' | 'surface'", description: 'Deprecated alias of variant; variant wins when both are given.' },
-    tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'category'", default: 'neutral', description: 'Status hue of the chosen variant (common axis). Legacy accent and agent map to neutral. category takes one of the nine category hues, chosen with category, for a plugin kind or group; never for a status.' },
+    tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'category'", default: 'neutral', description: 'Status hue of the chosen variant (common axis). category takes one of the nine category hues, chosen with category, for a plugin kind or group; never for a status.' },
     category: { type: "1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 'inject' | 'hook' | 'drive' | 'tool' | 'block'", description: 'Hue of tone category: 1 green, 2 yellow, 3 coral, 4 blue, 5 purple, 6 cobalt, 7 teal, 8 orange, 9 pink, or a kind: inject cobalt, hook yellow, drive purple, tool green, block neutral. Unset is blue. Ignored unless tone is category.' },
     radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'", default: 'full', description: 'Corner radius (common axis); full is the pill, any smaller value is the token form.' },
-    shape: { type: "'pill' | 'rounded'", description: 'Deprecated: pill maps to radius full, rounded to radius sm (with variant surface when no variant is given).' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'sm', description: 'Tag scale: height 20 / 24 / 28 / 32, text caption / small / body / body, padding 6 / 8 / 10 / 12, icon 12 / 12 / 14 / 16.' },
     icon: { type: 'ReactNode', description: 'Leading icon.' },
     dot: { type: 'boolean', default: false, description: 'Leading status dot. With live it is the live orb of a running item.' },
@@ -149,7 +147,6 @@ export default defineSpec({
     'Use radius sm with variant surface for a removable token (a referenced file, a tag-input value). Keep the pill (radius full) for filters and quick options.',
     'Size follows the row it sits in: xs (20) in dense rows and table cells, sm (24, default) in toolbars and filter bars, md (28) next to md buttons, lg (32) next to lg buttons and fields.',
     'A count beside a title or label is text in text-tertiary, not a Chip. Use the count prop only inside a filter chip that shows a number.',
-    'appearance and shape are deprecated names of variant and radius; they still work.',
     'Use tone category for a plugin kind or group, with category set to the kind or a hue index. A kind shows its KindGlyph or KindTile mark, and the chip takes the same hue. Never use category for a status: status is success, warning, danger or info.',
     'Use live for a running item, such as a tool call or a sync in progress: the label shimmers, the root is aria-busy and a dot becomes the live orb. Use mono for a token or file name.',
   ],

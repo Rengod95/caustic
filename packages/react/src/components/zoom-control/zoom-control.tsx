@@ -3,24 +3,19 @@ import { ChevronDown, Minus, Plus } from '../../icons/index.ts';
 import type { ComponentProps, MouseEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
-import {
-  toRadius2, toShadow2, toTone2, toVariant2, zoomButtonVariants, zoomControlVariants, zoomReadoutVariants,
-  type LegacyAppearance, type LegacyRadius, type LegacyShadow, type LegacyTone, type LegacyVariant, type ZoomSize,
-} from './zoom-control.variants.ts';
+import { zoomButtonVariants, zoomControlVariants, zoomReadoutVariants, type ZoomSize } from './zoom-control.variants.ts';
 
 export interface ZoomControlProps extends Omit<ComponentProps<'div'>, 'aria-label'> {
   /** The formatted zoom level, e.g. "100%". */
   value: string;
   /** solid (default) = raised capsule with the height shadow; subtle = soft face with a 1px edge; soft = soft face; outline = 1px border edge; ghost = no surface, for use inside a FloatingBar. */
-  variant?: Variant2 | LegacyVariant | undefined;
-  /** @deprecated 1.0 value, removed in phase 5: use variant (glass = solid, bare = ghost). */
-  appearance?: LegacyAppearance | undefined;
+  variant?: Variant2 | undefined;
   /** Status colour of the value text; subtle also draws the tone edge. Default neutral. */
-  tone?: Tone2 | LegacyTone | undefined;
+  tone?: Tone2 | undefined;
   /** Capsule corner. Default md, the 14px toolbar corner. */
-  radius?: BlockRadius2 | LegacyRadius | undefined;
+  radius?: BlockRadius2 | undefined;
   /** Capsule elevation. Default md on solid, none on the other variants unless set. */
-  shadow?: Shadow2 | LegacyShadow | undefined;
+  shadow?: Shadow2 | undefined;
   /** menu = the value is a button the consumer wires to the zoom menu; static = plain text. */
   readout?: 'menu' | 'static' | undefined;
   /** The zoom menu is open (the consumer's state): aria-expanded and data-state on the menu readout; its chevron turns. */
@@ -40,14 +35,14 @@ export interface ZoomControlProps extends Omit<ComponentProps<'div'>, 'aria-labe
 
 /** Zoom out, the current zoom and zoom in in one capsule. */
 export function ZoomControl({
-  value = '100%', variant, appearance, readout = 'menu', open, tone, radius, shadow, size = 'md', label, zoomOutLabel, zoomInLabel, className, onZoomOut, onZoomIn, onReadoutClick, ...props
+  value = '100%', variant, readout = 'menu', open, tone, radius, shadow, size = 'md', label, zoomOutLabel, zoomInLabel, className, onZoomOut, onZoomIn, onReadoutClick, ...props
 }: ZoomControlProps) {
-  const look = toVariant2(variant, appearance);
-  const colour = toTone2(tone);
+  const look = variant ?? 'solid';
+  const colour = tone;
   // Only the solid capsule carries a shadow by default; the others sit flat unless a shadow is given.
-  const elevation = toShadow2(shadow) ?? (look === 'solid' ? undefined : 'none');
+  const elevation = shadow ?? (look === 'solid' ? undefined : 'none');
   return (
-    <div data-slot="zoom-control" data-variant={look} data-size={size} role="group" aria-label={label} className={cn(zoomControlVariants({ variant: look, tone: colour, radius: toRadius2(radius), shadow: elevation }), className)} {...props}>
+    <div data-slot="zoom-control" data-variant={look} data-size={size} role="group" aria-label={label} className={cn(zoomControlVariants({ variant: look, tone: colour, radius, shadow: elevation }), className)} {...props}>
       <button type="button" data-slot="zoom-control-zoom-out" aria-label={zoomOutLabel} className={zoomButtonVariants({ size })} onClick={onZoomOut}>
         <Minus aria-hidden />
       </button>

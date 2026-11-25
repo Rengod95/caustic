@@ -1,5 +1,4 @@
 import { cva } from 'class-variance-authority';
-import type { BlockRadius2, Shadow2, Tone2 } from '../../lib/common-props.ts';
 
 // Foundation 2.0 (FOUNDATION 컴포넌트, D8). CardStat renders on Card, which owns the face: fill, hairline, tone, radius,
 // elevation and inset. This file adds only what a KPI needs on top:
@@ -7,51 +6,7 @@ import type { BlockRadius2, Shadow2, Tone2 } from '../../lib/common-props.ts';
 //   - 8px between the sections (value block, delta row, sparkline);
 //   - the colour of each part: the delta takes the tone text step (neutral text-secondary), the sparkline the tone mark
 //     (neutral text-tertiary), and on a solid card every text part and the sparkline take the tone on colour.
-// The 1.0 values are mapped in card-stat.tsx before these classes apply. The spec lists only 2.0 values.
 
-/** accent and agent have no 2.0 name: they read as neutral. */
-export type LegacyCardStatTone = 'accent' | 'agent';
-/** 1.0 radius names with no 2.0 name, mapped to the nearest 2.0 radius (2xs→xs, 2xl→md, 3xl→lg, 4xl→xl, full→xl). */
-export type LegacyCardStatRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'full';
-/** 1.0 elevations, mapped to the 2.0 height shadows (1→sm, 2–3→md, 4–5→lg). */
-export type LegacyCardStatShadow = '1' | '2' | '3' | '4' | '5';
-
-export function toCardStatTone(tone: Tone2 | LegacyCardStatTone): Tone2 {
-  return tone === 'accent' || tone === 'agent' ? 'neutral' : tone;
-}
-
-export function toCardStatRadius(radius: BlockRadius2 | LegacyCardStatRadius): BlockRadius2 {
-  switch (radius) {
-    case '2xs':
-      return 'xs';
-    case '2xl':
-      return 'md';
-    case '3xl':
-      return 'lg';
-    case '4xl':
-    case 'full':
-      return 'xl';
-    default:
-      return radius;
-  }
-}
-
-export function toCardStatShadow(shadow: Shadow2 | LegacyCardStatShadow): Shadow2 {
-  switch (shadow) {
-    case '1':
-      return 'sm';
-    case '2':
-    case '3':
-      return 'md';
-    case '4':
-    case '5':
-      return 'lg';
-    default:
-      return shadow;
-  }
-}
-
-/** The root: 8px between the sections, and overflow hidden so the sparkline clips to the corners. */
 export const cardStatVariants = cva('gap-8 overflow-hidden');
 
 /** radius and shadow are Card's (passed through); the axes are declared here for the spec. */

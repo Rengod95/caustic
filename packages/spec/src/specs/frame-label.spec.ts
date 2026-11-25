@@ -30,7 +30,7 @@ export default defineSpec({
     variant: { type: "'solid' | 'soft' | 'outline' | 'ghost'", default: 'ghost', description: 'Common prop. ghost = today: text only. solid = tone solid fill with on text; soft = tone soft fill with tone text; outline = 1px tone border edge. The three tag variants add 4px inline padding and the marker and size take the label colour.' },
     radius: { type: "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'", description: 'Common prop. Corner radius of the label box (visible on the tag variants). Unset = none.' },
     shadow: { type: "'none' | '1' | '2' | '3' | '4' | '5'", description: 'Common prop. Elevation of the label box. Unset = none.' },
-    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Common prop. Type step of the label: xs micro, sm hint, md ui-xs (the canvas label), lg ui-sm. Deprecated alias: any other string is the dimensions text (use dimensions).' },
+    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Common prop. Type step of the label: xs micro, sm hint, md ui-xs (the canvas label), lg ui-sm.' },
     kind: { type: "'artboard' | 'frame'", default: 'artboard', description: 'Which label.' },
     name: { type: 'string', required: true, description: 'Frame name.' },
     selected: { type: 'boolean', default: false, description: 'The frame is selected: the label takes canvas.selection, the token of the selection outline (artboard only).' },
@@ -60,7 +60,7 @@ export default defineSpec({
   composition: { uses: [] },
   examples: [],
   usage: [
-    'Common props (owner 2026-10-26): tone, variant, radius, shadow and size; the defaults (neutral, ghost, none, none, md) render today’s label. size used to be the dimensions text: that prop is now dimensions, and a size that is not a scale step is still read as the dimensions text (deprecated alias), so existing call sites keep working.',
+    'Common props (owner 2026-10-26): tone, variant, radius, shadow and size; the defaults (neutral, ghost, none, none, md) render today’s label. size is the type step only; the dimensions text goes in the dimensions prop.',
     'Fixture convention: render(props) renders the artboard label "Checkout / Desktop" with the size "960 × 600"; kind="frame" renders the icon "frame" with "Checkout / iOS" and "390 × 844".',
     'Near-duplicates mapped: ab-label (artboard) and frame-label (frame) differ in gap (5 / 6), color (canvas.label / text.tertiary) and marker, so they are two kinds of one component.',
     'Used by the canvas-overlays example (artboard) and the comments example (frame); see CanvasSelection and CanvasComment.',

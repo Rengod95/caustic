@@ -251,13 +251,13 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 ## canvas.annotation: Marks drawn over the canvas: selection, guides, rulers, comments, labels, hints.
 
 - CanvasComment (canvas-comment): A comment pinned to a spot on the canvas, by a person or the agent, that opens into a speech bubble.
-- CanvasGuide (canvas-guide): Alignment aids over the canvas: smart and user guides, distance measurements and snap marks.
+- CanvasGuide (category-pink): Alignment aids over the canvas: smart and user guides, distance measurements and snap marks.
 - CanvasHint (canvas-hint): Show which modifier keys change a canvas gesture while it is running, at the bottom of the canvas.
 - CanvasRuler (canvas-ruler): The measuring strips along the top and left of the canvas, with the range of the current selection.
-- CanvasSelection (canvas-selection): The rects a person puts on the canvas: selection with handles, hover ring, marquee and shape being drawn.
+- CanvasSelection (info): The rects a person puts on the canvas: selection with handles, hover ring, marquee and shape being drawn.
 - FrameLabel (frame-label): Write a frame name and its dimensions just above the frame on the canvas.
 
 ## canvas.control: Controls floating over the canvas: zoom, floating bars.
 
-- FloatingBar (floating-bar): A glass capsule toolbar floating over the canvas: tools, toggles and an optional agent action.
+- FloatingBar (floating-bar): A capsule toolbar floating over the canvas: tools and toggles, grouped with separators.
 - ZoomControl (zoom-control): Zoom out, the current zoom level and zoom in, as one capsule for the canvas, a floating bar or the titlebar.

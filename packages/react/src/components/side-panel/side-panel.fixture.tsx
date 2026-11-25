@@ -46,7 +46,7 @@ export default defineFixture({
   render: props => {
     const p = props as Props;
     return (
-      <Frame placement={p.placement ?? p.side} docked={p.variant === 'outline' || p.variant === 'ghost' || p.appearance === 'docked'}>
+      <Frame placement={p.placement} docked={p.variant === 'outline' || p.variant === 'ghost'}>
         <SidePanel
           title="Layers"
           collapseLabel="Hide layers panel"

@@ -1,41 +1,10 @@
 import { cva } from 'class-variance-authority';
-import { gap2Class, radius2Class, subtleEdgeClass, type BlockRadius2, type Tone2 } from '../../lib/common-props.ts';
+import { gap2Class, radius2Class, subtleEdgeClass } from '../../lib/common-props.ts';
 import { optionRowSize } from '../menu/menu.variants.ts';
 
 // Foundation 2.0 (D8). Rows take the option row scale (optionRowSize, shared with Menu and Select): xs 32 · sm 36 · md 40 ·
 // lg 44. The landmark publishes the row's inline padding, gap and icon width per size (--nav-pad, --nav-gap, --nav-icon), so
 // a nested list indents to the parent label and its guide sits under the parent icon at every size.
-
-/** @deprecated 1.0 tones with no 2.0 name, read as ink (neutral). Removed in phase 5. */
-export type ListNavigationLegacyTone = 'accent' | 'agent';
-/** @deprecated 1.0 radius names, mapped to the nearest 2.0 radius (2xs→xs, 2xl→md, 3xl→lg, 4xl→xl; a full pill reads as xl). Removed in phase 5. */
-export type ListNavigationLegacyRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'full';
-
-export function toListNavigationTone(tone: Tone2 | ListNavigationLegacyTone | undefined): Tone2 | undefined {
-  switch (tone) {
-    case 'accent':
-    case 'agent':
-      return 'neutral';
-    default:
-      return tone;
-  }
-}
-
-export function toListNavigationRadius(radius: BlockRadius2 | ListNavigationLegacyRadius | undefined): BlockRadius2 | undefined {
-  switch (radius) {
-    case '2xs':
-      return 'xs';
-    case '2xl':
-      return 'md';
-    case '3xl':
-      return 'lg';
-    case '4xl':
-    case 'full':
-      return 'xl';
-    default:
-      return radius;
-  }
-}
 
 /**
  * The landmark. kind names what the column holds and sets the row metrics of its parts (read from context): navigation

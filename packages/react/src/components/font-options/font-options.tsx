@@ -71,7 +71,7 @@ export function FontOptions({
           <div key={a.tag} data-slot="font-options-axis" className={fontOptionsAxisVariants()}>
             <span data-slot="font-options-axis-tag" className={fontOptionsAxisTagVariants()}>{a.tag}</span>
             <Slider
-              data-slot="font-options-axis-slider" appearance="ruler" aria-label={`${a.label} axis`}
+              data-slot="font-options-axis-slider" variant="ruler" aria-label={`${a.label} axis`}
               min={a.min} max={a.max} step={1} value={axisValue(a)} disabled={disabled} onValueChange={v => setAxis(a.tag, v)}
             />
             <span data-slot="font-options-axis-field" className="flex w-axis-field-w">

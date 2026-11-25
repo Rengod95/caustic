@@ -10,7 +10,7 @@ export default defineSpec({
   role: null,
   slots: [
     { name: 'root', el: 'div', description: 'The stack. Grid, 12px gap; the actions add a 12px top margin (24px between the two sections).' },
-    { name: 'formats', el: 'div', parent: 'root', description: 'The format grid: a ChoiceGroup appearance tile, size lg (64px caption tiles, ui text; one step larger, owner 2026-10-27), 4 columns, aria-label "Export format".' },
+    { name: 'formats', el: 'div', parent: 'root', description: 'The format grid: a ChoiceGroup layout tile, size lg (64px caption tiles, ui text; one step larger, owner 2026-10-27), 4 columns, aria-label "Export format".' },
     { name: 'scale', el: 'div', parent: 'root', required: false, description: 'Scale row: flex, space between, centered, 8px gap.' },
     { name: 'scale-label', el: 'span', parent: 'scale', description: '"Scale": micro text, tertiary, slightly tracked.' },
     { name: 'scale-control', el: 'div', parent: 'scale', description: 'A SegmentedControl sm (one step larger, owner 2026-10-27) with "1×", "2×", "3×".' },
@@ -86,7 +86,7 @@ export default defineSpec({
   composition: { uses: ['choice-group', 'segmented-control', 'button'] },
   examples: [{ id: 'export', title: 'Export', doc: 'import-export#export' }],
   usage: [
-    'Not done here (owner 2026-10-27, central): the check on the chosen format tile and the label / caption spacing inside a tile belong to ChoiceGroup (appearance tile).',
+    'Not done here (owner 2026-10-27, central): the check on the chosen format tile and the label / caption spacing inside a tile belong to ChoiceGroup (layout tile).',
     'Common props (owner 2026-10-26): tone, variant, radius, shadow and size. Defaults (success, soft, none, none, md) render the controls: the status default is the success.tint well since 2026-10-27. tone and variant style the status line only; size steps the gap inside a section only.',
     'Fixture render(props): the eight formats of the ChoiceGroup tiles (svg "SVG" "vector", png "PNG" "2×", jpg "JPG" "quality", webp "WebP" "quality", pdf "PDF" "print", fig "FIG" "selection", jsx "JSX" "React", tokens "Tokens" "DTCG"), defaultFormat "png", scales 1× / 2× / 3× with 2× chosen, copyLabel "Copy PNG" (clipboard glyph), exportLabel "Export 3 frames" (download glyph), status "Exported pricing@2x.png · 1.2 MB" (no glyph).',
     'Example reproduces the whole section at its natural width; the "NativeExportControls" caption is hidden in the frame.',

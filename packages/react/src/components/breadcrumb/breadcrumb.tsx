@@ -54,7 +54,7 @@ export function BreadcrumbItem({ icon, className, children, ...props }: Breadcru
   );
 }
 
-export interface BreadcrumbEllipsisProps extends Omit<IconButtonProps, 'children' | 'size' | 'tone' | 'shape'> {
+export interface BreadcrumbEllipsisProps extends Omit<IconButtonProps, 'children' | 'size' | 'tone'> {
   /** Accessible name that says how many entries are hidden, for example "Show 3 more". */
   label: string;
 }

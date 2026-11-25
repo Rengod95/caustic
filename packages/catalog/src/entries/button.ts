@@ -14,7 +14,7 @@ export default defineEntry({
     { id: 'chip', when: 'it is a quick option or filter rather than a command' },
   ],
   guidance: [
-    'The main action is neutral solid (ink); keep to one accent button per view.',
-    'tone="agent" is for buttons that invoke the agent.',
+    'The main action is a neutral solid button (ink); keep to one per view.',
+    'An agent action is an ordinary button; the agent shows its presence with its own light.',
   ],
 });

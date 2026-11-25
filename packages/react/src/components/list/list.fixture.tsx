@@ -1,6 +1,6 @@
 import { Archive, Bell, Component, Copy, Diamond, Download, Ellipsis, Flag, Frame, KeyRound, Trash2, User, WandSparkles } from '../../icons/index.ts';
 import { defineFixture } from '../../lib/fixture.ts';
-import type { Tone2, Variant } from '../../lib/common-props.ts';
+import type { Tone2, Variant2 } from '../../lib/common-props.ts';
 import { Avatar } from '../avatar/avatar.tsx';
 import { Badge } from '../badge/badge.tsx';
 import { Button } from '../button/button.tsx';
@@ -32,7 +32,7 @@ const labels = {
 };
 
 // Row actions (the former ListActions fixture). The first tray action takes actionTone / actionVariant so the tone probes land on Archive.
-const tray = (tone?: Tone2, variant?: Variant): ListRowAction[] => [
+const tray = (tone?: Tone2, variant?: Variant2): ListRowAction[] => [
   { id: 'archive', label: 'Archive', icon: <Archive />, ...(tone && { tone }), ...(variant && { variant }) },
   { id: 'flag', label: 'Flag', tone: 'warning', icon: <Flag /> },
   { id: 'delete', label: 'Delete', tone: 'danger', icon: <Trash2 /> },
@@ -56,7 +56,7 @@ const options = <IconButton size="xs" label="Options"><Ellipsis /></IconButton>;
 type Props = Record<string, unknown> & {
   selectionMode?: 'none' | 'single' | 'multiple'; reorderable?: boolean; rowActions?: 'none' | 'hover' | 'swipe';
   tone?: Tone2; status?: ListRowProps['status']; tint?: ListRowProps['tint']; dragging?: boolean; defaultValue?: string | string[] | null;
-  defaultOpen?: boolean; actionTone?: Tone2; actionVariant?: Variant;
+  defaultOpen?: boolean; actionTone?: Tone2; actionVariant?: Variant2;
   onClick?: ListRowProps['onClick']; onAction?: ListRowProps['onAction']; onOpenChange?: ListRowProps['onOpenChange']; onAdd?: () => void;
 };
 

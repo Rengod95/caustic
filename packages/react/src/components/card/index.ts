@@ -6,6 +6,6 @@ export {
   type CardFooterProps, type CardMetaProps, type CardCoverProps, type CardImageProps,
 } from './card.tsx';
 export {
-  cardVariants, cardSize, cardHeaderVariants, cardIconVariants, cardTitleVariants, cardFooterVariants, cardCoverVariants,
+  cardVariants, cardHeaderVariants, cardIconVariants, cardTitleVariants, cardFooterVariants, cardCoverVariants,
   type CardSize, type CardVariant,
 } from './card.variants.ts';

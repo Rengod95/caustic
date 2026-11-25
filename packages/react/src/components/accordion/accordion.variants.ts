@@ -1,58 +1,11 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { gap2Class, subtleEdgeClass, TONES_2, type BlockRadius2, type Shadow2, type Tone2, type Variant2 } from '../../lib/common-props.ts';
+import { gap2Class, subtleEdgeClass, TONES_2, type Tone2, type Variant2 } from '../../lib/common-props.ts';
 
 // Foundation 2.0 (D8). Axes: variant (flush, separated, or a card emphasis solid / subtle / soft / outline / ghost),
 // tone (status only), radius (BlockRadius2: items are containers, no full), shadow (floating only, a card may lift), size
 // (header row height) and gap (space between items; auto = 8 on cards, none on flush rows).
 // flush and separated are the accordion's own looks. Every card emphasis turns each item into a card with the card corners.
 // Classes are literal names so Tailwind sees them.
-
-/** @deprecated 1.0 tones, removed in phase 5. accent and agent read as neutral (ink). */
-export type LegacyTone = 'accent' | 'agent';
-/** @deprecated 1.0 radii, removed in phase 5. 2xs → xs, 2xl → md, 3xl → lg, 4xl → xl. */
-export type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl';
-/** @deprecated 1.0 elevations, removed in phase 5. 1 → sm, 2 and 3 → md, 4 and 5 → lg. */
-export type LegacyShadow = '1' | '2' | '3' | '4' | '5';
-
-export function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
-  switch (tone) {
-    case 'accent':
-    case 'agent':
-      return 'neutral';
-    default:
-      return tone;
-  }
-}
-
-export function toRadius2(radius: BlockRadius2 | LegacyRadius | undefined): BlockRadius2 | undefined {
-  switch (radius) {
-    case '2xs':
-      return 'xs';
-    case '2xl':
-      return 'md';
-    case '3xl':
-      return 'lg';
-    case '4xl':
-      return 'xl';
-    default:
-      return radius;
-  }
-}
-
-export function toShadow2(shadow: Shadow2 | LegacyShadow | undefined): Shadow2 | undefined {
-  switch (shadow) {
-    case '1':
-      return 'sm';
-    case '2':
-    case '3':
-      return 'md';
-    case '4':
-    case '5':
-      return 'lg';
-    default:
-      return shadow;
-  }
-}
 
 /** Card faces by emphasis and tone. The text colour goes with the face; neutral solid is ink. */
 const SOLID: Record<Tone2, string> = {

@@ -13,6 +13,6 @@ export default defineEntry({
   ],
   guidance: [
     'Dates and months are ISO strings (YYYY-MM-DD, YYYY-MM); convert Date objects before passing them in.',
-    'The panel is floating glass: it reads best over the stage or inside a popover, not flat on a page.',
+    'The panel floats: it reads best over the stage or inside a popover, not flat on a page.',
   ],
 });

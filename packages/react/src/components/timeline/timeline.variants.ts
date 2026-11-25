@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { subtleEdgeClass, type BlockRadius2, type Shadow2, type Tone2 } from '../../lib/common-props.ts';
+import { subtleEdgeClass, type Tone2 } from '../../lib/common-props.ts';
 
 // Timeline (foundation 2.0; round 3 merge of checkpoint-timeline, revision-history and list-activity). One vertical spine with
 // one entry per row, newest first. Each entry takes one of three layouts, picked by what it shows:
@@ -10,54 +10,6 @@ import { subtleEdgeClass, type BlockRadius2, type Shadow2, type Tone2 } from '..
 // disc take the ink face with text-inverse. A status tone takes its own wash, solid, edge and on colours. There is no agent colour:
 // an agent entry is told apart by its name and its Avatar marker (policy 3). Status marks are DotOrb (D6), see timelineDotVariants.
 // tone and variant land on the slot that carries each layout's emphasis; unset keeps that layout's own default.
-
-/** @deprecated 1.0 value, removed in phase 5. accent and agent read as neutral (ink). */
-export type LegacyTone = 'accent' | 'agent';
-/** @deprecated 1.0 value, removed in phase 5. Nearest 2.0 radius: 2xs→xs, 2xl→md, 3xl→lg, 4xl→xl; full→xl (a timeline is no single piece). */
-export type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'full';
-/** @deprecated 1.0 value, removed in phase 5. Height shadows: 1→sm, 2–3→md, 4–5→lg. */
-export type LegacyShadow = '1' | '2' | '3' | '4' | '5';
-
-export function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
-  switch (tone) {
-    case 'accent':
-    case 'agent':
-      return 'neutral';
-    default:
-      return tone;
-  }
-}
-
-export function toRadius2(radius: BlockRadius2 | LegacyRadius | undefined): BlockRadius2 | undefined {
-  switch (radius) {
-    case '2xs':
-      return 'xs';
-    case '2xl':
-      return 'md';
-    case '3xl':
-      return 'lg';
-    case '4xl':
-    case 'full':
-      return 'xl';
-    default:
-      return radius;
-  }
-}
-
-export function toShadow2(shadow: Shadow2 | LegacyShadow | undefined): Shadow2 | undefined {
-  switch (shadow) {
-    case '1':
-      return 'sm';
-    case '2':
-    case '3':
-      return 'md';
-    case '4':
-    case '5':
-      return 'lg';
-    default:
-      return shadow;
-  }
-}
 
 /* ── colour by tone (literal class names, so Tailwind sees them) ───────────────────────────────────────────────────────── */
 

@@ -6,8 +6,7 @@ import type { BlockRadius2, Radius2, Tone2, Gap2 } from '../../lib/common-props.
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useIndicator } from '../../hooks/use-indicator.ts';
 import {
-  resolveTabsRadius, resolveTabsTone, resolveTabsVariant, tabsCountVariants, tabsIndicatorVariants, tabsListVariants, tabsThumbVariants, tabsTriggerVariants, tabsVariants,
-  type TabsLegacyRadius, type TabsLegacyTone, type TabsLegacyVariant, type TabsSize, type TabsVariant,
+  tabsCountVariants, tabsIndicatorVariants, tabsListVariants, tabsThumbVariants, tabsTriggerVariants, tabsVariants, type TabsSize, type TabsVariant,
 } from './tabs.variants.ts';
 
 interface Ctx { disabled: boolean; gap?: Gap2 | undefined; variant?: TabsVariant | undefined; radius?: Radius2 | undefined; size?: TabsSize | undefined; value?: string | undefined }
@@ -27,11 +26,11 @@ export interface TabsProps extends Omit<ComponentProps<typeof T.Root>, 'value' |
   /** Disables every trigger. */
   disabled?: boolean;
   /** Status colour of the selected tab. Neutral (the default) is ink: the text and the bar. */
-  tone?: Tone2 | TabsLegacyTone;
+  tone?: Tone2;
   /** underline (default): text tabs on a hairline with a 2px bar under the selected one; subtle: the selected pill on a tint with a 1px tone edge; soft: the selected pill on a tint; ghost: the selected pill in the tone's text, no fill. */
-  variant?: TabsVariant | TabsLegacyVariant;
+  variant?: TabsVariant;
   /** Pill corner by radius token. Underline tabs draw none. */
-  radius?: BlockRadius2 | TabsLegacyRadius;
+  radius?: BlockRadius2;
   /** Trigger height and type: xs 24, sm 28, md 34 (default), lg 40. */
   size?: TabsSize;
   /** Space between triggers: auto (underline 20, pills 4) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24. */
@@ -41,10 +40,10 @@ export interface TabsProps extends Omit<ComponentProps<typeof T.Root>, 'value' |
 /** Underlined text tabs (or pill tabs, see variant). Compose with TabsList, TabsTrigger and TabsContent. */
 export function Tabs({ value, defaultValue = '', onValueChange, disabled = false, tone, variant, radius, size, gap, className, ...props }: TabsProps) {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
-  const look = resolveTabsVariant(variant) ?? 'underline';
+  const look = variant ?? 'underline';
   return (
-    <TabsCtx.Provider value={{ disabled, gap, variant: look, radius: resolveTabsRadius(radius), size, value: current }}>
-      <T.Root data-slot="tabs" data-variant={look} value={current} onValueChange={setCurrent} className={cn(tabsVariants({ tone: resolveTabsTone(tone) }), className)} {...props} />
+    <TabsCtx.Provider value={{ disabled, gap, variant: look, radius, size, value: current }}>
+      <T.Root data-slot="tabs" data-variant={look} value={current} onValueChange={setCurrent} className={cn(tabsVariants({ tone }), className)} {...props} />
     </TabsCtx.Provider>
   );
 }

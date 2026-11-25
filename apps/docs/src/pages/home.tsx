@@ -41,8 +41,8 @@ export function Home() {
       <Section id="principles" title="Principles" description="Nine policies the gateway enforces. Components cite the ones that apply to them.">
         <div className={grid}>
           {Object.entries(policies).map(([id, p]) => (
-            <Card key={id} size="compact">
-              <CardHeader headerAlign="center"><Badge radius="xs">{id}</Badge><CardTitle titleSize="sm">{p.title}</CardTitle></CardHeader>
+            <Card key={id} size="sm">
+              <CardHeader headerAlign="center"><Badge radius="xs">{id}</Badge><CardTitle>{p.title}</CardTitle></CardHeader>
               <CardBody><CardDescription>{p.rule}</CardDescription></CardBody>
             </Card>
           ))}
@@ -51,7 +51,7 @@ export function Home() {
 
       <Section id="browse" title="Browse" description="Components grouped like the specimen site.">
         <div className={grid}>
-          <Card size="compact">
+          <Card size="sm">
             <SectionHeader size="sm" title="Foundation" description={`${foundationPages.length} pages`} />
             <CardBody>
               <ul className="m-0 grid list-none gap-2 p-0">
@@ -60,7 +60,7 @@ export function Home() {
             </CardBody>
           </Card>
           {componentGroups.map(g => (
-            <Card key={g.title} size="compact">
+            <Card key={g.title} size="sm">
               <SectionHeader size="sm" title={g.title} description={`${g.items.length} components`} />
               <CardBody>
                 <ul className="m-0 flex list-none flex-wrap gap-x-12 gap-y-2 p-0">

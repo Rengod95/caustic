@@ -1,23 +1,23 @@
 import { cva } from 'class-variance-authority';
+import { radius2Class, shadow2Class, subtleEdgeClass } from '../../lib/common-props.ts';
 
 /**
- * The key-hint strip at the bottom of the canvas.
- * Common props (lib/common-props.ts); each axis' default is the own look and adds no class:
- *   variant  solid = thick glass with elevation 3 (own); soft = the tint (neutral.tint or the tone tint); outline = no fill
- *            and a 1px tone border; ghost = no strip (the hints float on the canvas).
- *   tone     the strip colour family outside the own solid glass.
- *   radius / shadow the strip (xl, elevation 3). size: height, padding, gap and type, md = 32 / 16 gap / footnote (own);
- *            the gap between hints is wide (owner 2026-10-27) so each key reads with its own word.
+ * The key-hint strip at the bottom of the canvas (FOUNDATION 2.0, D8). The strip is one opaque floating capsule: no glass,
+ * no translucent fill, one height shadow. Common props (lib/common-props.ts); each axis' default is the own look:
+ *   variant  solid = raised fill with the height shadow (default); in a status tone, the tone wash.
+ *            subtle = the soft face with a 1px inside edge (the tone's edge, border for neutral); soft = the soft face;
+ *            outline = no fill and a 1px edge; ghost = no strip (the hints float on the canvas).
+ *   tone     the status colour of the face, the edge or the wash.
+ *   radius / shadow the strip: md corner (14px) and the md height shadow by default.
+ *   size     height, padding, gap and type: xs 24 / 10 / caption, sm 28 / 12 / small, md 32 / 16 / small (default), lg 40 / 20 / body.
+ *            The gap between hints is wide (owner 2026-10-27) so each key reads with its own word.
  */
-export const canvasHintVariants = cva('animate-enter enter-scale relative flex items-center rounded-md whitespace-nowrap text-text-secondary', {
+export const canvasHintVariants = cva('animate-enter enter-scale relative flex items-center whitespace-nowrap text-text-secondary', {
   variants: {
-    variant: { solid: '', soft: '', outline: '', ghost: '' },
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-    radius: {
-      none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
-      xl: '', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
-    },
-    shadow: { none: 'shadow-none [--cs-shadow:none]', '1': 'glass-shadow-1 shadow-1', '2': 'glass-shadow-2 shadow-2', '3': 'glass-shadow-3 shadow-3', '4': 'glass-shadow-4 shadow-4', '5': 'glass-shadow-5 shadow-5' },
+    variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
+    tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
+    radius: radius2Class,
+    shadow: shadow2Class,
     size: {
       xs: 'h-control-sm gap-10 px-8 text-caption',
       sm: 'h-control-md gap-12 px-10 text-small',
@@ -26,36 +26,28 @@ export const canvasHintVariants = cva('animate-enter enter-scale relative flex i
     },
   },
   compoundVariants: [
-    // The own look is the thick glass; every other variant and tone is a plain opaque fill (no glass, so no ordering
-    // fight between the glass utility and the fill or edge utilities).
-    { variant: 'solid', tone: 'neutral', className: 'glass glass-thick' },
-    { variant: 'solid', tone: 'accent', className: 'bg-surface-muted' },
+    // The strip is opaque: neutral solid is the raised surface, a status tone solid is its wash.
+    { variant: 'solid', tone: 'neutral', className: 'bg-surface-raised' },
     { variant: 'solid', tone: 'success', className: 'bg-success-wash' },
     { variant: 'solid', tone: 'warning', className: 'bg-warning-wash' },
     { variant: 'solid', tone: 'danger', className: 'bg-danger-wash' },
     { variant: 'solid', tone: 'info', className: 'bg-info-wash' },
-    { variant: 'solid', tone: 'agent', className: 'bg-surface-muted' },
     { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted' },
-    { variant: 'soft', tone: 'accent', className: 'bg-surface-muted' },
     { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
     { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
     { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
     { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
-    { variant: 'soft', tone: 'agent', className: 'bg-surface-muted' },
-    { variant: 'outline', tone: 'neutral', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'outline', tone: 'accent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'outline', tone: 'success', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
-    { variant: 'outline', tone: 'warning', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
-    { variant: 'outline', tone: 'danger', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
-    { variant: 'outline', tone: 'info', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
-    { variant: 'outline', tone: 'agent', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'ghost', tone: 'neutral', className: 'bg-transparent shadow-none' },
-    { variant: 'ghost', tone: 'accent', className: 'bg-transparent shadow-none' },
-    { variant: 'ghost', tone: 'success', className: 'bg-transparent shadow-none' },
-    { variant: 'ghost', tone: 'warning', className: 'bg-transparent shadow-none' },
-    { variant: 'ghost', tone: 'danger', className: 'bg-transparent shadow-none' },
-    { variant: 'ghost', tone: 'info', className: 'bg-transparent shadow-none' },
-    { variant: 'ghost', tone: 'agent', className: 'bg-transparent shadow-none' },
+    { variant: 'subtle', tone: 'neutral', className: `bg-surface-muted ${subtleEdgeClass.neutral}` },
+    { variant: 'subtle', tone: 'success', className: `bg-success-wash ${subtleEdgeClass.success}` },
+    { variant: 'subtle', tone: 'warning', className: `bg-warning-wash ${subtleEdgeClass.warning}` },
+    { variant: 'subtle', tone: 'danger', className: `bg-danger-wash ${subtleEdgeClass.danger}` },
+    { variant: 'subtle', tone: 'info', className: `bg-info-wash ${subtleEdgeClass.info}` },
+    { variant: 'outline', tone: 'neutral', className: `bg-transparent ${subtleEdgeClass.neutral}` },
+    { variant: 'outline', tone: 'success', className: `bg-transparent ${subtleEdgeClass.success}` },
+    { variant: 'outline', tone: 'warning', className: `bg-transparent ${subtleEdgeClass.warning}` },
+    { variant: 'outline', tone: 'danger', className: `bg-transparent ${subtleEdgeClass.danger}` },
+    { variant: 'outline', tone: 'info', className: `bg-transparent ${subtleEdgeClass.info}` },
+    { variant: 'ghost', className: 'bg-transparent shadow-none' },
   ],
-  defaultVariants: { variant: 'solid', tone: 'neutral', radius: 'xl', shadow: '3', size: 'md' },
+  defaultVariants: { variant: 'solid', tone: 'neutral', radius: 'md', shadow: 'md', size: 'md' },
 });

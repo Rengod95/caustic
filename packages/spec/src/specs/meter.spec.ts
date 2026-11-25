@@ -12,7 +12,7 @@ export default defineSpec({
     { name: 'indicator', el: 'span', parent: 'root', description: 'The filled part, width from the value over max (clamped 0 to max). Its colour is the tone: neutral ink, warning or danger.' },
   ],
   variants: {
-    tone: { values: ['neutral', 'warning', 'danger'], default: 'neutral', description: 'Status tone of the bar (common axis; replaces level). Resolved from value and thresholds unless the tone prop forces it: value at or over max is danger; at or over high, or at or under low, is warning; otherwise neutral (ink). Colours the bar only.' },
+    tone: { values: ['neutral', 'warning', 'danger'], default: 'neutral', description: 'Status tone of the bar. Resolved from value and thresholds unless the tone prop forces it: value at or over max is danger; at or over high, or at or under low, is warning; otherwise neutral (ink). Colours the bar only.' },
   },
   sizes: { values: ['sm', 'md'], default: 'md' },
   states: {},
@@ -22,7 +22,6 @@ export default defineSpec({
     low: { type: 'number', description: 'A value at or under this reads warning (a quota that is running out).' },
     high: { type: 'number', description: 'A value at or over this reads warning (a budget that is half spent: pass 50% of max).' },
     tone: { type: "'neutral' | 'warning' | 'danger'", description: 'Force the bar tone; unset resolves it from value, low, high and max (common axis).' },
-    level: { type: "'neutral' | 'warning' | 'danger'", description: 'Deprecated alias of tone; removed in phase 5. The legacy value normal maps to neutral.' },
     size: { type: "'sm' | 'md'", default: 'md', description: 'Bar height: sm 4px, md size-progress-h (6px).' },
     label: { type: 'string', description: 'Accessible name (aria-label).' },
     valueText: { type: 'string', description: 'Human text for the value (aria-valuetext), e.g. "6.2 of 10 hours".' },

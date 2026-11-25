@@ -1,14 +1,14 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
-// Common props (owner 2026-10-26). variant is the track (the deprecated appearance maps onto it: default = solid):
-//   solid   neutral.track bar with the tone solid range (today's default)
+// Common props (owner 2026-10-26). variant is the track:
+//   solid   neutral.track bar with the tone solid range (the default)
 //   soft    the tone soft 3 bar with the tone solid range
 //   outline a 1px tone border edge, no bar fill, the tone solid range
 //   ghost   no bar, the range alone
 //   gradient / alpha / ruler  the slider's own tracks (user paint, checkerboard, ticks), unchanged
-// tone colours the range, and the ruler line and knob (accent by default). The thumb stays the control thumb.
+// tone colours the range, and the ruler line and knob (neutral, the ink, by default). The thumb stays the control thumb.
 // radius: xs (the default) keeps the track's own corner (xs bar, sm gradient / alpha, lg at lg, none ruler); another
-// value sets it. shadow is the track's elevation (flat by default). size steps the root, bar (2 · 4 · 4 · 6 px) and thumb (xs is new).
+// value sets it. The track is not floating, so it has no shadow axis. size steps the root, bar (2 · 4 · 4 · 6 px) and thumb (xs is new).
 // Round 3 (owner 2026-10-28, A): slider-field and step-slider folded in. label + field make the inspector row (label
 // column, the slider as `control`, a synced NumberField); levels make the discrete track (header, marks, end captions);
 // dots and bars are the two compact discrete forms. Those forms reuse the track and range below; the classes for their
@@ -51,14 +51,12 @@ export const sliderTrack = cva('relative grow', {
       dots: '',
       bars: '',
     },
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
+    tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     size: { xs: '', sm: '', md: '', lg: '' },
     // After variant and size, so an explicit radius wins over the track's own corner.
     radius: {
-      none: 'rounded-none', '2xs': 'rounded-xs', xs: '', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
-      xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
+      none: 'rounded-none', xs: '', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md',
     },
-    shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
   compoundVariants: [
     { variant: ['gradient', 'alpha'], size: 'lg', className: 'h-18 rounded-md' },
@@ -66,43 +64,39 @@ export const sliderTrack = cva('relative grow', {
     // lg: a 6px bar so the 26px control does not look empty around a 4px line (owner 2026-10-28, B).
     { variant: ['solid', 'soft', 'outline', 'ghost'], size: 'lg', className: 'h-6' },
     { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted' },
-    { variant: 'soft', tone: 'accent', className: 'bg-surface-muted' },
     { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
     { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
     { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
     { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
-    { variant: 'soft', tone: 'agent', className: 'bg-surface-muted' },
     { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
     { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
     { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
     { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
     { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
-    { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
   ],
-  defaultVariants: { variant: 'solid', tone: 'accent', size: 'md', radius: 'xs', shadow: 'none' },
+  defaultVariants: { variant: 'solid', tone: 'neutral', size: 'md', radius: 'xs' },
 });
 
 /** The amount from the start to the thumb (solid, soft, outline, ghost): the tone solid; disabled.text when disabled. */
 export const sliderRange = cva('absolute inset-y-0 data-[disabled]:bg-text-disabled', {
   variants: {
     tone: {
-      neutral: 'bg-text-secondary', accent: 'bg-surface-inverse', success: 'bg-success-solid', warning: 'bg-warning-solid',
-      danger: 'bg-danger-solid', info: 'bg-info-solid', agent: 'bg-surface-inverse',
+      neutral: 'bg-surface-inverse', success: 'bg-success-solid', warning: 'bg-warning-solid',
+      danger: 'bg-danger-solid', info: 'bg-info-solid',
     },
   },
-  defaultVariants: { tone: 'accent' },
+  defaultVariants: { tone: 'neutral' },
 });
 
 /** Ruler only: the 12px dot above the line thumb, in the tone solid with the thumb shadow, no ring (owner 2026-10-27). */
 export const sliderKnob = cva('absolute -top-5 left-1/2 size-12 -translate-x-1/2 rounded-full shadow-thumb group-data-[disabled]:bg-text-disabled', {
   variants: {
     tone: {
-      neutral: 'bg-text-secondary', accent: 'bg-surface-inverse', success: 'bg-success-solid', warning: 'bg-warning-solid',
-      danger: 'bg-danger-solid', info: 'bg-info-solid', agent: 'bg-surface-inverse',
+      neutral: 'bg-surface-inverse', success: 'bg-success-solid', warning: 'bg-warning-solid',
+      danger: 'bg-danger-solid', info: 'bg-info-solid',
     },
   },
-  defaultVariants: { tone: 'accent' },
+  defaultVariants: { tone: 'neutral' },
 });
 
 export const sliderThumb = cva(
@@ -121,21 +115,19 @@ export const sliderThumb = cva(
         dots: '',
         bars: '',
       },
-      tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
+      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       size: { xs: 'size-10', sm: 'size-12', md: 'size-16', lg: 'size-20' },
     },
     compoundVariants: [
       { variant: ['gradient', 'alpha'], size: ['xs', 'sm', 'md', 'lg'], className: 'size-20' },
       { variant: 'ruler', size: ['xs', 'sm', 'md', 'lg'], className: 'h-slider-ruler-h w-2' },
-      { variant: 'ruler', tone: 'neutral', className: 'bg-text-secondary' },
-      { variant: 'ruler', tone: 'accent', className: 'bg-surface-inverse' },
+      { variant: 'ruler', tone: 'neutral', className: 'bg-surface-inverse' },
       { variant: 'ruler', tone: 'success', className: 'bg-success-solid' },
       { variant: 'ruler', tone: 'warning', className: 'bg-warning-solid' },
       { variant: 'ruler', tone: 'danger', className: 'bg-danger-solid' },
       { variant: 'ruler', tone: 'info', className: 'bg-info-solid' },
-      { variant: 'ruler', tone: 'agent', className: 'bg-surface-inverse' },
     ],
-    defaultVariants: { variant: 'solid', tone: 'accent', size: 'md' },
+    defaultVariants: { variant: 'solid', tone: 'neutral', size: 'md' },
   },
 );
 
@@ -163,13 +155,12 @@ export const sliderFieldVariants = cva('w-slider-field-w shrink-0');
 export const sliderToneVars = cva('', {
   variants: {
     tone: {
-      neutral: '[--tone-solid:var(--cs-color-text-secondary)]', accent: '[--tone-solid:var(--cs-color-surface-inverse)]',
+      neutral: '[--tone-solid:var(--cs-color-surface-inverse)]',
       success: '[--tone-solid:var(--cs-color-success-solid)]', warning: '[--tone-solid:var(--cs-color-warning-solid)]',
       danger: '[--tone-solid:var(--cs-color-danger-solid)]', info: '[--tone-solid:var(--cs-color-info-solid)]',
-      agent: '[--tone-solid:var(--cs-color-surface-inverse)]',
     },
   },
-  defaultVariants: { tone: 'accent' },
+  defaultVariants: { tone: 'neutral' },
 });
 
 /** Levels track: header, the strip and the end captions in an 8px stack. */
@@ -227,12 +218,10 @@ export const sliderBarsVariants = cva(
   {
     variants: {
       radius: {
-        none: 'rounded-none', '2xs': 'rounded-xs', xs: '', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
-        xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
+        none: 'rounded-none', xs: '', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md',
       },
-      shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     },
-    defaultVariants: { radius: 'xs', shadow: 'none' },
+    defaultVariants: { radius: 'xs' },
   },
 );
 

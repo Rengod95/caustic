@@ -1,56 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { subtleEdgeClass, type BlockRadius2, type Shadow2, type Tone2 } from '../../lib/common-props.ts';
-
-// ───────────────────────── 1.0 values still accepted (deprecated, removed in phase 5)
-// The spec lists only 2.0 values. These mappers run before the cva call, so the cva only sees 2.0 keys.
-
-/** @deprecated 1.0 values, removed in phase 5. accent and agent have no 2.0 name: they read as ink (neutral). */
-export type LegacyTone = 'accent' | 'agent';
-/** @deprecated 1.0 values, removed in phase 5. Mapped to the nearest 2.0 radius: 2xs to xs, 2xl to md, 3xl to lg, 4xl to xl, full to xl. */
-export type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'full';
-/** @deprecated 1.0 values, removed in phase 5. Mapped to the nearest 2.0 height shadow: 1 to sm, 2 and 3 to md, 4 and 5 to lg. */
-export type LegacyShadow = '1' | '2' | '3' | '4' | '5';
-
-export function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
-  switch (tone) {
-    case 'accent':
-    case 'agent':
-      return 'neutral';
-    default:
-      return tone;
-  }
-}
-
-export function toRadius2(radius: BlockRadius2 | LegacyRadius | undefined): BlockRadius2 | undefined {
-  switch (radius) {
-    case '2xs':
-      return 'xs';
-    case '2xl':
-      return 'md';
-    case '3xl':
-      return 'lg';
-    case '4xl':
-    case 'full':
-      return 'xl';
-    default:
-      return radius;
-  }
-}
-
-export function toShadow2(shadow: Shadow2 | LegacyShadow | undefined): Shadow2 | undefined {
-  switch (shadow) {
-    case '1':
-      return 'sm';
-    case '2':
-    case '3':
-      return 'md';
-    case '4':
-    case '5':
-      return 'lg';
-    default:
-      return shadow;
-  }
-}
+import { subtleEdgeClass } from '../../lib/common-props.ts';
 
 /** Width presets: inspector 272 (240–360), pane 352 (320–480), wide 480 (fixed). The preset prop picks one. */
 export type SidePanelPreset = 'inspector' | 'pane' | 'wide';

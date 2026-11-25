@@ -3,10 +3,18 @@ import { Slot } from '@radix-ui/react-slot';
 import { ChevronDown, ChevronsUpDown } from '../../icons/index.ts';
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
-import { pickerTriggerFrameVariants, pickerTriggerVariants } from './picker-trigger.variants.ts';
+import type { Radius2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import { pickerTriggerVariants, type PickerTriggerSize } from './picker-trigger.variants.ts';
 
-export interface PickerTriggerProps extends Omit<ComponentProps<'button'>, 'placeholder'>, CommonProps {
+export interface PickerTriggerProps extends Omit<ComponentProps<'button'>, 'placeholder'> {
+  /** Status colour of the edge (outline, solid) or the wash (soft). neutral (default) is the field border. */
+  tone?: Tone2;
+  /** outline (default) and solid: the field face with an edge; soft: the sunken well of an inspector row; ghost: no face until hover. */
+  variant?: Exclude<Variant2, 'subtle'>;
+  /** Corner radius. Unset keeps the field corner (md). */
+  radius?: Radius2;
+  /** Field height: xs 32 · sm 36 · md 40 (default) · lg 44. */
+  size?: PickerTriggerSize;
   /** select = chevrons-up-down, dropdown = chevron-down. */
   indicator?: 'select' | 'dropdown';
   /** Content before the value. */
@@ -24,7 +32,7 @@ export interface PickerTriggerProps extends Omit<ComponentProps<'button'>, 'plac
  * The field-looking button that opens a picker. It carries no popup logic. variant="soft" is the inspector appearance
  * (the sunken 32px well of an inspector row; was InspectorSelect).
  */
-export function PickerTrigger({ tone, variant, radius, shadow, size, indicator = 'select', leading, placeholder, open = false, invalid, disabled, asChild = false, id, className, children, type, ...props }: PickerTriggerProps) {
+export function PickerTrigger({ tone, variant, radius, size, indicator = 'select', leading, placeholder, open = false, invalid, disabled, asChild = false, id, className, children, type, ...props }: PickerTriggerProps) {
   const Comp = asChild ? Slot : 'button';
   const Indicator = indicator === 'dropdown' ? ChevronDown : ChevronsUpDown;
   const hasValue = children != null && children !== false && children !== '';
@@ -39,7 +47,7 @@ export function PickerTrigger({ tone, variant, radius, shadow, size, indicator =
       aria-haspopup={props['aria-haspopup'] ?? 'listbox'}
       aria-invalid={invalid || undefined}
       disabled={disabled}
-      className={cn(pickerTriggerVariants({ tone, variant, size }), pickerTriggerFrameVariants({ radius, shadow }), className)}
+      className={cn(pickerTriggerVariants({ tone, variant, size, radius }), className)}
       {...props}
     >
       {leading != null && <span data-slot="picker-trigger-leading" aria-hidden="true" className="inline-flex shrink-0 items-center text-text-tertiary [&_svg]:size-icon-md">{leading}</span>}

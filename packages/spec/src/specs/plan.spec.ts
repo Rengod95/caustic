@@ -5,7 +5,7 @@ export default defineSpec({
   name: 'Plan',
   category: 'agent',
   status: 'ready',
-  purpose: 'The live checklist of what the agent will do: a named preset of `<Stepper variant="checklist" tone="agent">` with the plan header (title and "N of M" count).',
+  purpose: 'The live checklist of what the agent will do: a named preset of `<Stepper variant="checklist" tone="neutral">` with the plan header (title and "N of M" count).',
   description: 'Plan has no look of its own: the card, the progress edge, the step rows and their marks are Stepper\'s checklist variant (see the stepper spec). Plan adds the header from the Stepper parts and fixes the variant. Steps are data with a required id and status (done, now, todo, failed). Not interactive: the agent advances the plan; people read it.',
   role: 'group',
   slots: [
@@ -21,11 +21,11 @@ export default defineSpec({
     steps: { type: "{ id: string; label: ReactNode; status: 'done' | 'now' | 'todo' | 'failed'; detail?: ReactNode; clickable?: boolean }[]", required: true, description: 'Steps in order.' },
     countLabel: { type: '(done: number, total: number) => string', required: true, description: 'Text of the count (e.g. (d, t) => `${d} of ${t}`). No built-in default.' },
     statusLabels: { type: '{ done: string; now: string; todo: string; failed?: string }', required: true, description: 'Visually hidden status word read before each step. failed falls back to "Failed".' },
-    tone: { type: "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'", default: 'agent', description: 'Passed to Stepper: agent makes the now mark move (the agent is working).' },
+    tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Passed to Stepper: the colour family of the live mark (neutral is ink).' },
     live: { type: '(moving: boolean) => ReactNode', description: 'Passed to Stepper: the now mark in a 14px box, e.g. the app\'s own thinking orbs; called with whether it moves. Without it the Stepper particles.' },
     variant: { type: "'checklist'", default: 'checklist', description: 'Fixed: Plan is always the checklist.' },
-    radius: { type: "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'", default: 'xl', description: 'Passed to Stepper: card corner.' },
-    shadow: { type: "'none' | '1' | '2' | '3' | '4' | '5'", default: 'none', description: 'Passed to Stepper: card elevation (replaces the hairline).' },
+    radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'md', description: 'Passed to Stepper: card corner.' },
+    shadow: { type: "'none' | 'sm' | 'md' | 'lg'", default: 'none', description: 'Passed to Stepper: card elevation (replaces the hairline).' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Passed to Stepper: step row height and type.' },
   },
   styles: [
@@ -47,7 +47,7 @@ export default defineSpec({
     { id: 'plan-failed', title: 'Plan · failed step', doc: 'react#plan-failed' },
   ],
   usage: [
-    'Plan = `<Stepper variant="checklist" tone="agent">` with StepperHeader / StepperTitle / StepperCount. Use Plan in the agent transcript; use Stepper directly for other checklists.',
+    'Plan = `<Stepper variant="checklist" tone="neutral">` with StepperHeader / StepperTitle / StepperCount. Use Plan in the agent transcript; use Stepper directly for other checklists.',
     'Example "plan": title "Build checkout flow"; steps: done "Map screens from brief", done "Pick components from library", done "Lay out Review order", now "Lay out Payment" with detail "Card form", todo "Add error and loading states", todo "Check contrast and tap targets". Count reads "3 of 6". The fixture also has "plan-failed" (Payment failed).',
   ],
 });

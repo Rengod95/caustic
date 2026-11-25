@@ -16,7 +16,7 @@ export type GraphPortSide = 'start' | 'end' | 'top' | 'bottom';
 export type GraphPortState = 'idle' | 'connected' | 'target' | 'invalid' | 'active' | 'off';
 export type GraphNodeState = 'idle' | 'active' | 'done' | 'failed' | 'invalid' | 'dimmed';
 
-/** One wire from an output port to an input port (port ids, see GraphPort portId). */
+/** One wire from an output port to an input port (port ids, see NodeGraphPort portId). */
 export interface GraphEdge {
   id?: string;
   from: string;
@@ -209,9 +209,3 @@ export function NodeGraphPort({ portId, side = 'start', state = 'idle', classNam
     </div>
   );
 }
-
-/** @deprecated Renamed NodeGraphNode and NodeGraphPort so the parts follow the NodeGraph* naming of the gate. */
-export const GraphNode = NodeGraphNode;
-export const GraphPort = NodeGraphPort;
-export type GraphNodeProps = NodeGraphNodeProps;
-export type GraphPortProps = NodeGraphPortProps;

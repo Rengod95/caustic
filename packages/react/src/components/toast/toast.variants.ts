@@ -3,8 +3,7 @@ import type { Tone2 } from '../../lib/common-props.ts';
 
 // Toast on foundation 2.0 (FOUNDATION 깊이, D8). A toast floats, so it takes one height shadow and no edge: an opaque
 // surface-raised panel (shadow-md by default, shadow-lg for a larger one). tone colours only the status glyph, in the
-// status -text token; neutral is plain text with no glyph. The one surface has no tone fill, so every 1.0 variant
-// (glass, solid, soft, outline, ghost) reads as this surface.
+// status -text token; neutral is plain text with no glyph. The one surface has no tone fill.
 // Enter (gentle, ease-out) rises 8px in from the starting style; exit (swift, shorter) drops 4px when Toaster sets
 // data-state=closed. The store removes the toast after the same swift duration (toast.store.ts reads it). Reduced
 // motion is global, so no variant is needed.
@@ -67,9 +66,5 @@ export const toastViewport = cva(
   'fixed end-16 bottom-16 z-(--cs-z-toast) grid w-toast-w max-w-full gap-8',
 );
 
-/** @deprecated 1.0 tones, removed in phase 5. accent becomes info (plain news with the info glyph); agent has no 2.0 mark and becomes neutral. */
-export type ToastLegacyTone = 'accent' | 'agent';
-/** Toast tone: the 2.0 status tones (neutral is plain text, no glyph) and the deprecated 1.0 tones. success is the default. */
-export type ToastTone = Tone2 | ToastLegacyTone;
-/** @deprecated 1.0 surfaces, removed in phase 5. Every surface is the one 2.0 surface (surface-raised), so the value has no effect. */
-export type ToastVariant = 'glass' | 'solid' | 'soft' | 'outline' | 'ghost';
+/** Toast tone: the 2.0 status tones (neutral is plain text, no glyph). success is the default. */
+export type ToastTone = Tone2;

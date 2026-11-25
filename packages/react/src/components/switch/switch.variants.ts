@@ -1,25 +1,4 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import type { Radius, Radius2, Shadow, Shadow2, Tone2 } from '../../lib/common-props.ts';
-
-/** 1.0 tones, removed in phase 5. Props still accept them and map them to 2.0 before cva (toTone2). */
-export type LegacyTone = 'accent' | 'agent';
-
-/** accent and agent read as ink in 2.0, the neutral tone (D7: the agent shows only as the composer beam). */
-export function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
-  return tone === 'accent' || tone === 'agent' ? 'neutral' : tone;
-}
-
-/** 1.0 corner to the nearest 2.0 corner (the mapping of common-props radiusClass). */
-const RADIUS_2: Record<Radius, Radius2> = { none: 'none', '2xs': 'xs', xs: 'xs', sm: 'sm', md: 'sm', lg: 'md', xl: 'md', '2xl': 'md', '3xl': 'lg', '4xl': 'xl', full: 'full' };
-export function toRadius2(radius: Radius | undefined): Radius2 | undefined {
-  return radius === undefined ? undefined : RADIUS_2[radius];
-}
-
-/** 1.0 elevation to the nearest 2.0 shadow: 1 → sm, 2 and 3 → md, 4 and 5 → lg. */
-const SHADOW_2: Record<Shadow, Shadow2> = { none: 'none', '1': 'sm', '2': 'md', '3': 'md', '4': 'lg', '5': 'lg' };
-export function toShadow2(shadow: Shadow | undefined): Shadow2 | undefined {
-  return shadow === undefined ? undefined : SHADOW_2[shadow];
-}
 
 // tone sets the --tone-* slots the on state reads. neutral is ink (the default); the status tones colour the on state only.
 // variant picks how the on track carries it:
@@ -56,10 +35,6 @@ export const switchVariants = cva(
         xs: 'h-switch-xs-h w-switch-xs-w', sm: 'h-switch-sm-h w-switch-sm-w',
         md: 'h-switch-md-h w-switch-md-w', lg: 'h-switch-lg-h w-switch-lg-w',
       },
-      // Not in the spec. Deprecated 1.0 radius and shadow, already mapped to 2.0 (toRadius2, toShadow2). Written out so Tailwind, which scans ./components only, generates the classes.
-      // Unset keeps the track's own full corner and flat surface.
-      radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
-      shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
     },
     // subtle's 1px tone edge sits on the on track, where soft paints its wash. inset-ring, so the elevation shadow still
     // composes. Disabled is a colour: the tone edge drops with the tone.

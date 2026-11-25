@@ -32,7 +32,7 @@ export default defineFixture({
         <CanvasRuler orientation="horizontal" marks={marksH} band={{ start: 338, size: 180, startLabel: '258', endLabel: '438' }} />
         <CanvasRuler orientation="vertical" marks={marksV} band={{ start: 168, size: 44, startLabel: '108', endLabel: '152' }} />
         <CanvasGuide kind="user" orientation="vertical" rect={{ left: 600, top: 20, bottom: 0 }} />
-        <FrameLabel kind="artboard" name="Checkout / Desktop" size="960 × 600" rect={{ left: 100, top: 46 }} />
+        <FrameLabel kind="artboard" name="Checkout / Desktop" dimensions="960 × 600" rect={{ left: 100, top: 46 }} />
         <CanvasArtboard rect={{ left: 100, top: 64, width: 560, height: 300 }}>
           <CanvasArtboardSample swatches={artboardSwatches} />
         </CanvasArtboard>
@@ -55,7 +55,7 @@ export default defineFixture({
         <CanvasSelection mode="marquee" rect={{ left: 700, top: 250, width: 120, height: 90 }} />
         <CanvasSelection mode="draw" label="150 × 96" rect={{ left: 720, top: 84, width: 150, height: 96 }} />
         <div className="absolute top-34 right-14 z-20">
-          <ZoomControl value="100%" appearance="glass" label="Zoom" zoomOutLabel="Zoom out" zoomInLabel="Zoom in" />
+          <ZoomControl value="100%" label="Zoom" zoomOutLabel="Zoom out" zoomInLabel="Zoom in" />
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-14 z-20 flex justify-center">
           <CanvasHint>

@@ -3,9 +3,9 @@ import { Link2, Minus, Plus } from '../../icons/index.ts';
 import { useRef, useState, type ComponentProps, type FocusEvent, type HTMLAttributes, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useScrub } from '../../hooks/use-scrub.ts';
-import type { Radius, Shadow, Tone2 } from '../../lib/common-props.ts';
+import type { Tone2 } from '../../lib/common-props.ts';
 import { useFieldContext } from '../field/field-context.ts';
-import { fieldTone, legacyFrameClass, type FieldSize, type LegacyTone } from '../input/input.variants.ts';
+import type { FieldSize } from '../input/input.variants.ts';
 import { useCommittedValue, type CommittedValueDraft } from './use-committed-value.ts';
 import {
   numberFieldControlVariants, numberFieldHexControlVariants, numberFieldHexIconVariants, numberFieldHexTokenVariants,
@@ -31,15 +31,11 @@ export type NumberFieldContainerProps = HTMLAttributes<HTMLElement> & { [key: `d
 
 export interface NumberFieldProps extends Omit<ComponentProps<'input'>, 'value' | 'defaultValue' | 'onChange' | 'prefix' | 'size' | 'disabled'> {
   /** Status colour: the wash of soft and subtle, the edge of solid, subtle and outline. Neutral is the default. */
-  tone?: Tone2 | LegacyTone | undefined;
+  tone?: Tone2 | undefined;
   /** Field emphasis: soft (default, the sunken well), subtle, solid, outline or ghost. */
   variant?: NumberFieldVariant | undefined;
   /** Field height 32 · 36 · 40 · 44 (xs · sm · md · lg), the field family. Default md. */
   size?: FieldSize | undefined;
-  /** @deprecated 1.0 radius, removed in phase 5. Maps to the nearest 2.0 corner. Not in the spec. */
-  radius?: Radius | undefined;
-  /** @deprecated 1.0 elevation, removed in phase 5. Maps to the nearest 2.0 shadow. Not in the spec. */
-  shadow?: Shadow | undefined;
   /** scrub (default): the inspector field. stepper: − and + buttons around a centred value (the form quantity field). */
   appearance?: NumberFieldAppearance | undefined;
   /** number (default) or hex (a string value; HexInput is the preset). */
@@ -112,7 +108,7 @@ export function NumberField(props: NumberFieldProps): ReactNode;
 export function NumberField(props: NumberFieldHexProps): ReactNode;
 export function NumberField({
   appearance = 'scrub', format = 'number', value, defaultValue = null, onValueChange, parse, formatValue, label, unit, trailing, token, step = 1, min, max, commitMode = 'live',
-  mixed = false, mixedLabel, locked = false, reserved = false, disabled, invalid, onDraftChange, onPreviewChange, onScrubStart, tone, variant, radius, shadow, size, id,
+  mixed = false, mixedLabel, locked = false, reserved = false, disabled, invalid, onDraftChange, onPreviewChange, onScrubStart, tone, variant, size, id,
   className, containerClassName, containerProps, 'data-slot': rootSlot, onKeyDown, onBlur, ...props
 }: NumberFieldProps | NumberFieldHexProps): ReactNode {
   const hex = format === 'hex';
@@ -170,13 +166,11 @@ export function NumberField({
   };
   const bound = hex && token != null;
   const Root = hex ? 'label' : 'div';
-  // The 1.0 radius and shadow props map to the nearest 2.0 class after the field's own classes, so they win when set.
-  const frame = legacyFrameClass(radius, shadow);
   const rootClass = hex
-    ? cn(numberFieldHexVariants({ tone: fieldTone(tone), variant, size }), frame, containerClassName)
+    ? cn(numberFieldHexVariants({ tone, variant, size }), containerClassName)
     : stepper
-      ? cn(numberFieldStepperVariants({ tone: fieldTone(tone), variant: variant ?? 'outline', size }), frame, containerClassName)
-      : cn(numberFieldVariants({ tone: fieldTone(tone), variant, size }), frame, containerClassName);
+      ? cn(numberFieldStepperVariants({ tone, variant: variant ?? 'outline', size }), containerClassName)
+      : cn(numberFieldVariants({ tone, variant, size }), containerClassName);
   const button = numberFieldStepButtonVariants({ size });
 
   return (

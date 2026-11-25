@@ -1,8 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radius2Class, subtleEdgeClass, type Radius2, type Shadow2, type Tone2 } from '../../lib/common-props.ts';
+import { radius2Class, subtleEdgeClass } from '../../lib/common-props.ts';
 
-// Foundation 2.0. variant is the track and selection treatment (the deprecated appearance maps onto it: raised = solid,
-// outline = outline, subtle = ghost):
+// Foundation 2.0. variant is the track and selection treatment:
 //   solid   sunken bg-sunken track with a border-subtle edge; the checked segment is the raised thumb: surface-raised with
 //           one height shadow (shadow-sm, elevation 1 in 1.0; the 1.0 hairline is dropped, FOUNDATION 깊이 keeps one depth)
 //   subtle  soft plus a 1px tone edge (neutral: border) on the track and on the checked segment or thumb
@@ -12,7 +11,7 @@ import { radius2Class, subtleEdgeClass, type Radius2, type Shadow2, type Tone2 }
 // tone colours the checked segment: neutral = ink (text) on the fill; a status tone takes its wash and text colour (on the
 // solid thumb only the label takes the tone text colour, the thumb stays surface-raised).
 // radius sets the track: md (the default) at every size, segments sm inside its 4px inset. none / full also carry to the
-// segments. The track has no elevation; shadow is deprecated and applies only when set (null keeps flat).
+// segments. The track has no elevation.
 // track: sunken (default) is the bg-sunken track. overlay is a translucent fill-pressed track for a control that sits on the app
 // background or a grey panel, where bg-sunken nearly disappears (dark app background). It replaces the fill of solid, subtle
 // and soft (compound variants below, so it wins over the variant fill); outline and ghost have no fill to replace.
@@ -33,7 +32,6 @@ export const segmentedControlVariants = cva(
       orientation: { horizontal: 'flex-row', vertical: 'flex-col items-stretch' },
       // After size, so an explicit radius wins over the size's own track radius.
       radius: radius2Class,
-      shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
       track: { sunken: '', overlay: '' },
     },
     // subtle's 1px tone edge on the track. The track is always painted, so it takes no state gate.
@@ -46,7 +44,7 @@ export const segmentedControlVariants = cva(
       // overlay replaces the sunken fill of the filled variants (after the variant fill, so the class merge keeps it).
       { track: 'overlay', variant: ['solid', 'subtle', 'soft'], className: 'bg-fill-pressed' },
     ],
-    defaultVariants: { variant: 'solid', tone: 'neutral', radius: 'md', shadow: 'none', size: 'md', orientation: 'horizontal', track: 'sunken' },
+    defaultVariants: { variant: 'solid', tone: 'neutral', radius: 'md', size: 'md', orientation: 'horizontal', track: 'sunken' },
   },
 );
 
@@ -154,54 +152,3 @@ export const segmentedThumbVariants = cva(
 );
 
 export type SegmentedControlVariantProps = VariantProps<typeof segmentedControlVariants>;
-
-// ───────────────────────── 1.0 values still accepted (deprecated, removed in phase 5)
-// The spec lists only 2.0 values. These mappers run before the cva calls, so the cva only sees 2.0 keys. A 1.0 name that
-// is also a 2.0 name (sm, md, lg, xl for radius) is read as the 2.0 value.
-
-/** accent and agent have no 2.0 name: they read as ink (neutral). */
-export type LegacyTone = 'accent' | 'agent';
-/** 1.0 radius names that have no 2.0 name, mapped to the nearest 2.0 radius (2xs→xs, 2xl→md, 3xl→lg, 4xl→xl). */
-export type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl';
-/** 1.0 elevations, mapped to the 2.0 height shadows (1→sm, 2–3→md, 4–5→lg). */
-export type LegacyShadow = '1' | '2' | '3' | '4' | '5';
-
-export function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
-  switch (tone) {
-    case 'accent':
-    case 'agent':
-      return 'neutral';
-    default:
-      return tone;
-  }
-}
-
-export function toRadius2(radius: Radius2 | LegacyRadius | undefined): Radius2 | undefined {
-  switch (radius) {
-    case '2xs':
-      return 'xs';
-    case '2xl':
-      return 'md';
-    case '3xl':
-      return 'lg';
-    case '4xl':
-      return 'xl';
-    default:
-      return radius;
-  }
-}
-
-export function toShadow2(shadow: Shadow2 | LegacyShadow | undefined): Shadow2 | undefined {
-  switch (shadow) {
-    case '1':
-      return 'sm';
-    case '2':
-    case '3':
-      return 'md';
-    case '4':
-    case '5':
-      return 'lg';
-    default:
-      return shadow;
-  }
-}

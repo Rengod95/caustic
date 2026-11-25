@@ -22,17 +22,6 @@ export type EmptyStateSize = Exclude<Size2, 'xl'>;
 export type EmptyStateMark = 'icon';
 export type EmptyStateSurface = 'dashed' | 'none';
 
-/** @deprecated 1.0 value, removed in phase 5. accent and agent have no 2.0 name: they read as neutral. */
-export type LegacyTone = 'accent' | 'agent';
-/** @deprecated 1.0 value, removed in phase 5. The agent preset is gone: it reads as the soft tile. */
-export type LegacyVariant = 'agent';
-/** @deprecated 1.0 value, removed in phase 5. 1.0 radius names mapped to the nearest 2.0 block radius (full → xl). */
-export type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'full';
-/** @deprecated 1.0 value, removed in phase 5. The agent orb is gone: it reads as no mark. */
-export type LegacyMark = 'orb';
-/** @deprecated 1.0 value, removed in phase 5. The canvas dot grid is gone: it reads as no surface. */
-export type LegacySurface = 'grid';
-
 export interface EmptyStateProps extends Omit<ComponentProps<'div'>, 'title'> {
   /** Padding, tile, gaps and title step: xs inline, sm an empty list result, md (default) an empty page or panel, lg a hero. */
   size?: EmptyStateSize | undefined;
@@ -42,18 +31,18 @@ export interface EmptyStateProps extends Omit<ComponentProps<'div'>, 'title'> {
    */
   layout?: 'block' | 'line' | undefined;
   /** Colour family of the icon tile. neutral is ink (solid) or grey. */
-  tone?: Tone2 | LegacyTone | undefined;
+  tone?: Tone2 | undefined;
   /**
    * Emphasis of the icon tile: solid, subtle, soft, outline, ghost. dashed (default) is the soft tile in the dashed
    * region, the empty state's own look (component-specific, see the spec).
    */
-  variant?: Variant2 | 'dashed' | LegacyVariant | undefined;
+  variant?: Variant2 | 'dashed' | undefined;
   /** Corner radius of the region; unset = md. */
-  radius?: BlockRadius2 | LegacyRadius | undefined;
+  radius?: BlockRadius2 | undefined;
   /** What sits above the title: 'icon' (the tile with `icon`), any element (drawn in the media row) or null (nothing). Unset is 'icon'. */
-  mark?: EmptyStateMark | LegacyMark | Exclude<ReactNode, string>;
+  mark?: EmptyStateMark | Exclude<ReactNode, string>;
   /** Outline of the region: dashed (default) or none. */
-  surface?: EmptyStateSurface | LegacySurface | undefined;
+  surface?: EmptyStateSurface | undefined;
   /** Glyph inside the tile. */
   icon?: ReactNode;
   /** Replaces the tile: icons or images (one or several, a fragment) drawn bare in a centred row. Decorative images take alt="". */
@@ -79,46 +68,16 @@ const isActionList = (a: EmptyStateProps['actions']): a is EmptyStateActions =>
 
 const shown = (n: ReactNode) => n != null && n !== false;
 
-/** 1.0 tone names: accent and agent read as neutral. */
-function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
-  return tone === 'accent' || tone === 'agent' ? 'neutral' : tone;
-}
-
-/** 1.0 variant agent reads as the soft tile. */
-function toVariant2(variant: Variant2 | 'dashed' | LegacyVariant | undefined): Variant2 | 'dashed' | undefined {
-  return variant === 'agent' ? 'soft' : variant;
-}
-
-/** 1.0 radius names to the nearest 2.0 block radius. */
-function toRadius2(radius: BlockRadius2 | LegacyRadius | undefined): BlockRadius2 | undefined {
-  switch (radius) {
-    case '2xs':
-      return 'xs';
-    case '2xl':
-      return 'md';
-    case '3xl':
-      return 'lg';
-    case '4xl':
-    case 'full':
-      return 'xl';
-    default:
-      return radius;
-  }
-}
-
 /** Fills a region that has no content yet, or no results: a mark (icon tile or media), title, reason and one to three next actions. */
 export function EmptyState({
   layout, size, tone, variant, radius, mark, surface, icon, media, title, description, actions, className, ...props
 }: EmptyStateProps) {
-  const tileTone = toTone2(tone);
-  const tileVariant = toVariant2(variant);
-  const s: EmptyStateSurface | undefined = surface === 'grid' ? 'none' : surface;
-  const m = mark === undefined ? 'icon' : mark === 'orb' ? null : mark;
+  const m = mark === undefined ? 'icon' : mark;
   const list = isActionList(actions) ? actions.slice(0, 3) : undefined;
   const markNode = shown(media)
     ? <div data-slot="empty-state-media" className={emptyStateMedia({ size })}>{media}</div>
     : m === 'icon'
-      ? (icon != null ? <span data-slot="empty-state-icon" aria-hidden="true" className={cn(emptyStateIcon({ size, tone: tileTone, variant: tileVariant }))}>{icon}</span> : null)
+      ? (icon != null ? <span data-slot="empty-state-icon" aria-hidden="true" className={cn(emptyStateIcon({ size, tone, variant }))}>{icon}</span> : null)
       : shown(m)
         ? <div data-slot="empty-state-media" className={emptyStateMedia({ size })}>{m}</div>
         : null;
@@ -126,8 +85,8 @@ export function EmptyState({
     const bare = shown(icon) && m === 'icon' ? <span data-slot="empty-state-icon" aria-hidden="true" className={emptyStateLineIcon()}>{icon}</span> : null;
     return (
       <div
-        data-slot="empty-state" data-layout="line" data-size={size ?? 'md'} data-surface={s ?? 'dashed'}
-        className={cn(emptyStateVariants({ layout: 'line', size, surface: s, radius: toRadius2(radius) }), className)} {...props}
+        data-slot="empty-state" data-layout="line" data-size={size ?? 'md'} data-surface={surface ?? 'dashed'}
+        className={cn(emptyStateVariants({ layout: 'line', size, surface, radius }), className)} {...props}
       >
         {bare}
         <div data-slot="empty-state-text" className={emptyStateLineText()}>
@@ -146,8 +105,8 @@ export function EmptyState({
   }
   return (
     <div
-      data-slot="empty-state" data-size={size ?? 'md'} data-variant={tileVariant ?? 'dashed'} data-surface={s ?? 'dashed'}
-      className={cn(emptyStateVariants({ layout: 'block', size, surface: s, radius: toRadius2(radius) }), className)} {...props}
+      data-slot="empty-state" data-size={size ?? 'md'} data-variant={variant ?? 'dashed'} data-surface={surface ?? 'dashed'}
+      className={cn(emptyStateVariants({ layout: 'block', size, surface, radius }), className)} {...props}
     >
       {markNode}
       <div data-slot="empty-state-text" className={emptyStateText({ size })}>

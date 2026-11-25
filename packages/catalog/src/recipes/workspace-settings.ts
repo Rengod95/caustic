@@ -51,7 +51,7 @@ export default defineRecipe({
   notes: [
     'Each section has a SectionHeader; sections are resting surfaces with a hairline, never a shadow.',
     'A switch applies at once; fields inside FormLayout save with its footer.',
-    'Keep one accent action on the page (the upgrade); other actions are secondary or ghost.',
+    'Keep one primary action on the page (the upgrade); other actions are outline or ghost.',
     'Destructive actions use the danger tone and confirm in a Dialog; nothing else needs a modal.',
   ],
 });

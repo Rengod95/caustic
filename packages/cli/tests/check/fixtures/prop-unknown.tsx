@@ -5,7 +5,7 @@ export function Bad() {
     <Box colour="red" data-x="1" aria-busy id="c" onPointerEnter={() => {}}>
       <Card.Header bogus="1" />
       <CardHeader headerAlign="center" />
-      <Button tone="accent" tonne="accent" type="button" disabled title="Save">Save</Button>
+      <Button tone="neutral" tonne="accent" type="button" disabled title="Save">Save</Button>
     </Box>
   );
 }

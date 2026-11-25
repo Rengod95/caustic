@@ -25,36 +25,6 @@ const blockRadiusClass: Record<BlockRadius2, string> = {
   none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl',
 };
 
-// ───────────────────────── 1.0 values still accepted (deprecated, removed in phase 5)
-// The spec lists only 2.0 values. These mappers run before the cva calls, so the cva only sees 2.0 keys.
-
-/** accent and agent have no 2.0 name: they read as neutral. */
-export type LegacySectionHeaderTone = 'accent' | 'agent';
-/** 1.0 radius names with no 2.0 name, mapped to the nearest 2.0 radius (2xs→xs, 2xl→md, 3xl→lg, 4xl→xl, full→xl). */
-export type LegacySectionHeaderRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'full';
-/** 1.0 elevations. The header has no elevation any more, so these are accepted and ignored. */
-export type LegacySectionHeaderShadow = '1' | '2' | '3' | '4' | '5';
-
-export function toSectionHeaderTone(tone: Tone2 | LegacySectionHeaderTone | undefined): Tone2 | undefined {
-  return tone === 'accent' || tone === 'agent' ? 'neutral' : tone;
-}
-
-export function toSectionHeaderRadius(radius: BlockRadius2 | LegacySectionHeaderRadius | undefined): BlockRadius2 | undefined {
-  switch (radius) {
-    case '2xs':
-      return 'xs';
-    case '2xl':
-      return 'md';
-    case '3xl':
-      return 'lg';
-    case '4xl':
-    case 'full':
-      return 'xl';
-    default:
-      return radius;
-  }
-}
-
 export const sectionHeaderVariants = cva('flex w-full', {
   variants: {
     divided: { true: 'pb-12 shadow-divider', false: '' },

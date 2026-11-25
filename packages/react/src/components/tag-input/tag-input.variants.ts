@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { gap2Class, radius2Class, type Radius2, type Tone2 } from '../../lib/common-props.ts';
+import { gap2Class, radius2Class } from '../../lib/common-props.ts';
 
 // The field family (FOUNDATION D8 §5, 입력란 32 · 36 · 40 · 44): the look of Input, with the tags in a wrapping row.
 // variant is the field face and tone its colour family. The tone sets two slots: --tone-edge (the outline edge and the
@@ -54,38 +54,3 @@ export type TagInputVariantProps = VariantProps<typeof tagInputVariants>;
 
 /** The field faces of the field family. */
 export type TagInputVariant = 'outline' | 'subtle' | 'soft';
-
-// ───────────────────────── 1.0 values still accepted (deprecated, removed in phase 5)
-// The spec lists only 2.0 values. These mappers run before the cva calls, so the cva only sees 2.0 keys.
-
-/** @deprecated 1.0 value, removed in phase 5. accent and agent have no 2.0 colour and read as neutral. */
-export type LegacyTone = 'accent' | 'agent';
-/** @deprecated 1.0 value, removed in phase 5. solid reads as outline and ghost as soft, as in Input. */
-export type LegacyTagInputVariant = 'solid' | 'ghost';
-/** @deprecated 1.0 radius names without a 2.0 name, mapped to the nearest 2.0 radius (2xs→xs, 2xl→md, 3xl→lg, 4xl→xl). */
-export type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl';
-
-export function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
-  return tone === 'accent' || tone === 'agent' ? 'neutral' : tone;
-}
-
-export function toTagInputVariant(variant: TagInputVariant | LegacyTagInputVariant | undefined): TagInputVariant | undefined {
-  if (variant === 'solid') return 'outline';
-  if (variant === 'ghost') return 'soft';
-  return variant;
-}
-
-export function toRadius2(radius: Radius2 | LegacyRadius | undefined): Radius2 | undefined {
-  switch (radius) {
-    case '2xs':
-      return 'xs';
-    case '2xl':
-      return 'md';
-    case '3xl':
-      return 'lg';
-    case '4xl':
-      return 'xl';
-    default:
-      return radius;
-  }
-}

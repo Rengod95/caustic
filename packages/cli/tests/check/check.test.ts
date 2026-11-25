@@ -81,11 +81,11 @@ describe('caustic check', () => {
     assert.match(fs.find(f => f.message.startsWith('variant="solidd"'))!.fix, /variant="solid"/);
   });
 
-  it('prop-deprecated: advisory, with the current name from the catalog', async () => {
+  // Phase 5 (2026-11-26) removed every deprecated prop, so the catalog has none and prop-deprecated cannot fire.
+  // A removed 1.0 prop (Input appearance) is now an unknown prop. Restore the advisory test when a prop is deprecated again.
+  it('prop-deprecated: a removed 1.0 prop is reported as unknown', async () => {
     const fs = await findings('prop-deprecated.tsx');
-    assert.deepEqual(fs.map(f => `${f.rule}:${f.severity}:${f.line}`), ['prop-deprecated:advisory:4']);
-    assert.match(fs[0]!.fix, /^Use variant/);
-    assert.deepEqual(await findings('prop-deprecated.tsx', { advisory: false }), []);
+    assert.deepEqual(fs.map(f => `${f.rule}:${f.severity}:${f.line}`), ['prop-unknown:error:4']);
   });
 
   it('prop-missing-label: warning, labelled through props, text, <Field> and <label>', async () => {

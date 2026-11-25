@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { gap2Class, radius2Class, type Radius, type Radius2, type Size2, type Tone, type Tone2, type Variant } from '../../lib/common-props.ts';
+import { gap2Class, radius2Class, type Size2 } from '../../lib/common-props.ts';
 
 // Axes (FOUNDATION D8). Tabs are not floating, so there is no shadow axis.
 // variant underline is component-specific: text tabs on a hairline, one 2px bar under the selected tab. subtle, soft and ghost are
@@ -10,34 +10,6 @@ const TABS_VARIANTS = ['underline', 'subtle', 'soft', 'ghost'] as const;
 export type TabsVariant = (typeof TABS_VARIANTS)[number];
 /** Trigger heights: xs 24, sm 28, md 34 (tab-h, default), lg 40. There is no xl. */
 export type TabsSize = Exclude<Size2, 'xl'>;
-
-/** @deprecated 1.0 value, removed in phase 5. Mapped to the nearest 2.0 value at runtime. */
-export type TabsLegacyTone = Exclude<Tone, Tone2>;
-/** @deprecated 1.0 value, removed in phase 5. solid maps to soft, outline to ghost. */
-export type TabsLegacyVariant = Exclude<Variant, TabsVariant>;
-/** @deprecated 1.0 value, removed in phase 5. Mapped to the nearest 2.0 value at runtime. */
-export type TabsLegacyRadius = Exclude<Radius, Radius2>;
-
-/** accent (the 1.0 default) and agent are gone; both read as neutral, which is ink. */
-export function resolveTabsTone(tone: Tone2 | TabsLegacyTone | undefined): Tone2 | undefined {
-  return tone === 'accent' || tone === 'agent' ? 'neutral' : tone;
-}
-
-export function resolveTabsVariant(variant: TabsVariant | TabsLegacyVariant | undefined): TabsVariant | undefined {
-  if (variant === 'solid') return 'soft';
-  if (variant === 'outline') return 'ghost';
-  return variant;
-}
-
-export function resolveTabsRadius(radius: Radius2 | TabsLegacyRadius | undefined): Radius2 | undefined {
-  switch (radius) {
-    case '2xs': return 'xs';
-    case '2xl': return 'md';
-    case '3xl': return 'lg';
-    case '4xl': return 'xl';
-    default: return radius;
-  }
-}
 
 // The tone sets the --tone-* slots of the selected tab: bar (the underline and the sliding thumb), soft (pill fill), text and
 // edge (the subtle pill's 1px inside edge: border when neutral). Neutral is ink: the bar is surface.inverse, the pill fill

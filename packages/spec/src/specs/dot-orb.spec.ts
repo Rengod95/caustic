@@ -15,7 +15,7 @@ export default defineSpec({
     tone: {
       values: ['ink', 'success', 'warning', 'danger', 'info', 'current'],
       default: 'ink',
-      description: 'ink is neutral grey, for working and thinking. success, warning, danger and info take one hue from the text colour around the orb: set text-success, text-warning, text-danger or text-info on that element. current inherits the text colour, for an orb on a solid fill. The amber-to-coral warm tone is deprecated and not in this spec.',
+      description: 'ink is neutral grey, for working and thinking. success, warning, danger and info take one hue from the text colour around the orb: set text-success, text-warning, text-danger or text-info on that element. current inherits the text colour, for an orb on a solid fill.',
     },
     state: {
       values: ['working', 'searching', 'solving', 'listening', 'connecting', 'weaving', 'composing', 'breathing', 'shaping'],

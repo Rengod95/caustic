@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { CommonProps, Tone2 } from '../../lib/common-props.ts';
 import { clamp, parseHex, rgbToHex, type Rgb } from '../../lib/color-math.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { HexInput } from '../hex-input/hex-input.tsx';
@@ -15,7 +15,9 @@ export interface OklchValue { l: number; c: number; h: number }
 /** The rows the editor shows: OKLCH channels, HSL channels, or one hex field. The value is OKLCH in every space. */
 export type ChannelSpace = 'oklch' | 'hsl' | 'hex';
 
-export interface ChannelSliderProps extends Omit<ComponentProps<'div'>, 'onChange' | 'defaultValue'>, CommonProps {
+export interface ChannelSliderProps extends Omit<ComponentProps<'div'>, 'onChange' | 'defaultValue'>, Omit<CommonProps, 'tone'> {
+  /** Status colour of the space switch. neutral (default) is ink. */
+  tone?: Tone2;
   /** Controlled color: l 0–1, c 0–0.37, h 0–360. */
   value?: OklchValue;
   defaultValue?: OklchValue;
@@ -128,17 +130,17 @@ export function ChannelSlider({
         {mode === 'oklch' && (
           <>
             <Slider
-              field label="L" aria-label="Lightness" unit="%" appearance="gradient" disabled={disabled} thumbColor={swatch}
+              field label="L" aria-label="Lightness" unit="%" variant="gradient" disabled={disabled} thumbColor={swatch}
               gradient={ramp(t => color(t, v.c, v.h))}
               value={round(v.l * 100, 2)} min={0} max={100} onValueChange={n => setV({ ...v, l: n / 100 })}
             />
             <Slider
-              field label="C" aria-label="Chroma" appearance="gradient" disabled={disabled} thumbColor={swatch}
+              field label="C" aria-label="Chroma" variant="gradient" disabled={disabled} thumbColor={swatch}
               gradient={ramp(t => color(v.l, round(t * MAX_C, 4), v.h))}
               value={round(v.c * 100, 2)} min={0} max={MAX_C * 100} fieldScale={100} onValueChange={n => setV({ ...v, c: n / 100 })}
             />
             <Slider
-              field label="H" aria-label="Hue" unit="°" appearance="gradient" disabled={disabled} thumbColor={swatch}
+              field label="H" aria-label="Hue" unit="°" variant="gradient" disabled={disabled} thumbColor={swatch}
               gradient={ramp(t => color(v.l, v.c, t * 360), 12)}
               value={round(v.h, 2)} min={0} max={360} onValueChange={n => setV({ ...v, h: n })}
             />
@@ -147,17 +149,17 @@ export function ChannelSlider({
         {mode === 'hsl' && (
           <>
             <Slider
-              field label="H" aria-label="Hue" unit="°" appearance="gradient" disabled={disabled} thumbColor={swatch}
+              field label="H" aria-label="Hue" unit="°" variant="gradient" disabled={disabled} thumbColor={swatch}
               gradient={ramp(t => hsl(Math.round(t * 360), x.s, x.l), 12)}
               value={x.h} min={0} max={360} onValueChange={n => fromHsl(n, x.s, x.l)}
             />
             <Slider
-              field label="S" aria-label="Saturation" unit="%" appearance="gradient" disabled={disabled} thumbColor={swatch}
+              field label="S" aria-label="Saturation" unit="%" variant="gradient" disabled={disabled} thumbColor={swatch}
               gradient={ramp(t => hsl(x.h, Math.round(t * 100), x.l))}
               value={x.s} min={0} max={100} onValueChange={n => fromHsl(x.h, n, x.l)}
             />
             <Slider
-              field label="L" aria-label="Lightness" unit="%" appearance="gradient" disabled={disabled} thumbColor={swatch}
+              field label="L" aria-label="Lightness" unit="%" variant="gradient" disabled={disabled} thumbColor={swatch}
               gradient={ramp(t => hsl(x.h, x.s, Math.round(t * 100)))}
               value={x.l} min={0} max={100} onValueChange={n => fromHsl(x.h, x.s, n)}
             />

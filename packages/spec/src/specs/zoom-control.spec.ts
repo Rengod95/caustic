@@ -6,7 +6,7 @@ export default defineSpec({
   category: 'canvas',
   status: 'ready',
   purpose: 'Zoom out, the current zoom and zoom in in one capsule: a floating raised control for the canvas, a ghost group inside a FloatingBar, or the compact static readout of the titlebar.',
-  description: 'The zoom level is a button that opens the zoom menu (Fit all, Fit selection, 100%) when readout="menu", or plain text when readout="static". variant="ghost" drops the surface, shadow and padding so the control sits inside another capsule; the 1.0 names read as well (glass = solid, appearance bare = ghost).',
+  description: 'The zoom level is a button that opens the zoom menu (Fit all, Fit selection, 100%) when readout="menu", or plain text when readout="static". variant="ghost" drops the surface, shadow and padding so the control sits inside another capsule.',
   role: 'group',
   slots: [
     { name: 'root', el: 'div', role: 'group', description: 'Inline-flex capsule with 2px gap. solid: raised fill (surface-raised), padding 4, radius md, elevation md. ghost: no surface, no shadow, no padding.' },
@@ -47,7 +47,7 @@ export default defineSpec({
   },
   styles: [
     { slot: 'root', expect: { bg: 'surface-raised', radius: 'md', padX: 4, padY: 4, gap: 2, shadow: 'md' }, note: 'The default capsule: an opaque raised fill, the 14px toolbar corner and the height shadow md.' },
-    { slot: 'root', when: { variant: 'ghost' }, expect: { bg: 'transparent', padX: 0, padY: 0, shadow: 'none' }, note: 'No surface, no shadow, no padding (was appearance bare).' },
+    { slot: 'root', when: { variant: 'ghost' }, expect: { bg: 'transparent', padX: 0, padY: 0, shadow: 'none' }, note: 'No surface, no shadow, no padding.' },
     { slot: 'root', when: { variant: 'soft' }, expect: { bg: 'surface-muted', padX: 4, shadow: 'none' } },
     { slot: 'root', when: { variant: 'subtle' }, expect: { bg: 'surface-muted', edge: 'border', padX: 4, shadow: 'none' }, note: 'The soft face with a 1px inside edge; with a status tone the edge takes that tone.' },
     { slot: 'root', when: { variant: 'outline' }, expect: { bg: 'transparent', edge: 'border', shadow: 'none' }, note: 'Transparent with a 1px border edge drawn inside.' },

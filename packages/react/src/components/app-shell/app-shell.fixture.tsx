@@ -30,7 +30,7 @@ function Shell({ stageLabel = 'Design canvas', skipLabel = 'Skip to canvas', end
           <IconButton size="sm" label="Redo"><Redo2 /></IconButton>
         </AppShellTitlebar>
         <AppShellStart>
-          <SidePanel label="Layers" title="Layers" size="pane" collapseLabel="Hide layers panel"><Rows label="Layers" /></SidePanel>
+          <SidePanel label="Layers" title="Layers" preset="pane" collapseLabel="Hide layers panel"><Rows label="Layers" /></SidePanel>
         </AppShellStart>
         <AppShellStage stageLabel={stageLabel}>
           <div className="canvas-grid absolute inset-0 [background-size:var(--cs-space-16)_var(--cs-space-16)]" />
@@ -47,7 +47,7 @@ function Shell({ stageLabel = 'Design canvas', skipLabel = 'Skip to canvas', end
           </AppShellOverlay>
         </AppShellStage>
         <AppShellEnd>
-          <SidePanel label="Inspector" title="Inspector" side="end" size="inspector" collapseLabel="Hide inspector panel" defaultCollapsed={endCollapsed}>
+          <SidePanel label="Inspector" title="Inspector" placement="end" preset="inspector" collapseLabel="Hide inspector panel" defaultCollapsed={endCollapsed}>
             <Rows label="Inspector" />
           </SidePanel>
         </AppShellEnd>

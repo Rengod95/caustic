@@ -329,7 +329,7 @@ export function ColorPicker({
               <div data-slot="color-picker-tracks" className={colorPickerTracksVariants()}>
                 {has('hue') && <div ref={hueRef} data-slot="color-picker-hue" data-mixed={isMixed('hue') || undefined} className="flex" {...wrap('hue')} {...block('hue')}>
                   <Slider
-                    aria-label={labels.hue} appearance="gradient" size="sm" min={0} max={360} value={isMixed('hue') ? 0 : shown.h} disabled={isDisabled('hue')}
+                    aria-label={labels.hue} variant="gradient" size="sm" min={0} max={360} value={isMixed('hue') ? 0 : shown.h} disabled={isDisabled('hue')}
                     gradient={hueRamp} thumbColor={`hsl(${Math.round(shown.h)} 100% 50%)`}
                     onValueChange={h => step('hue', { ...color, h })}
                     onValueCommit={h => finish('hue', { ...color, h })}
@@ -337,7 +337,7 @@ export function ColorPicker({
                 </div>}
                 {has('alpha') && <div ref={alphaRef} data-slot="color-picker-alpha" data-mixed={isMixed('alpha') || undefined} className="flex" {...wrap('alpha')} {...block('alpha')}>
                   <Slider
-                    aria-label={labels.alpha} appearance="alpha" size="sm" min={0} max={100} value={isMixed('alpha') ? 0 : alphaPct} disabled={isDisabled('alpha')}
+                    aria-label={labels.alpha} variant="alpha" size="sm" min={0} max={100} value={isMixed('alpha') ? 0 : alphaPct} disabled={isDisabled('alpha')}
                     gradient={`linear-gradient(90deg, transparent, ${opaque})`} thumbColor={cssColor(hex, alphaPct)}
                     onValueChange={a => step('alpha', { ...color, a: a / 100 })}
                     onValueCommit={a => finish('alpha', { ...color, a: a / 100 })}

@@ -9,7 +9,7 @@ import { surfaceItemVariantsOf, surfaceVariantsOf, useMotionReduced } from '../.
 import { ToneScopeContext } from '../../lib/tone-scope.ts';
 import { useRovingItems } from '../../hooks/use-roving-items.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import { menuEndVariants, menuHeadingVariants, menuIconVariants, menuItemVariants, menuSeparatorVariants, menuSurfaceVariants, menuTone, type LegacyRadius, type LegacyShadow, type LegacyTone } from './menu.variants.ts';
+import { menuEndVariants, menuHeadingVariants, menuIconVariants, menuItemVariants, menuSeparatorVariants, menuSurfaceVariants } from './menu.variants.ts';
 
 /** Item height and type of every MenuItem: xs, sm, md, lg. */
 export type MenuSize = 'xs' | 'sm' | 'md' | 'lg';
@@ -22,7 +22,7 @@ export interface MenuItemProps extends Omit<ComponentProps<'button'>, 'onSelect'
   /** Marks the chosen item (fill-selected; the check goes in the icon slot); sets aria-checked on radio / checkbox roles. */
   selected?: boolean;
   /** Colour family of the label and icon; danger = destructive item. */
-  tone?: Tone2 | LegacyTone | 'default';
+  tone?: Tone2;
   /** Not activatable; label, icon and end take the disabled-text colour and the tone drops. */
   disabled?: boolean;
   /** Leading icon or swatch. */
@@ -35,13 +35,13 @@ export interface MenuItemProps extends Omit<ComponentProps<'button'>, 'onSelect'
 
 export interface MenuProps extends Omit<ComponentProps<'div'>, 'onSelect' | 'dir'> {
   /** Status colour: the rim (solid, outline, ghost) or the wash (soft). Default neutral. */
-  tone?: Tone2 | LegacyTone;
+  tone?: Tone2;
   /** Surface emphasis: solid (default), subtle, soft, outline or ghost. Subtle is the soft surface with a 1px edge in the tone. */
   variant?: Variant2;
   /** Corner radius of the surface. Default md. */
-  radius?: BlockRadius2 | LegacyRadius;
+  radius?: BlockRadius2;
   /** Elevation of the surface. Default md; a ghost menu defaults to none. */
-  shadow?: Shadow2 | LegacyShadow;
+  shadow?: Shadow2;
   /** Height and type of every MenuItem. Default md. */
   size?: MenuSize;
   open?: boolean;
@@ -122,9 +122,8 @@ export function Menu({ open, defaultOpen, onOpenChange, trigger, side = 'bottom'
 }
 
 /** One action or choice. Compose inside Menu. */
-export function MenuItem({ selected = false, tone: toneProp, disabled = false, icon, end, onSelect, onClick, role = 'menuitem', className, children, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, ...props }: MenuItemProps) {
+export function MenuItem({ selected = false, tone = 'neutral', disabled = false, icon, end, onSelect, onClick, role = 'menuitem', className, children, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, ...props }: MenuItemProps) {
   const ctx = useContext(MenuContext);
-  const tone = menuTone(toneProp);
   const [highlighted, setHighlighted] = useState(false);
   const checkable = role === 'menuitemradio' || role === 'menuitemcheckbox';
   // The item has no initial or animate of its own: it follows the surface above it and rises in the surface's stagger.

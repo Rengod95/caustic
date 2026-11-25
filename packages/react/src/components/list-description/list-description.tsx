@@ -6,7 +6,6 @@ import type { BlockRadius2, Gap2, Tone2, Variant2 } from '../../lib/common-props
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
   listDescriptionAction, listDescriptionFrameVariants, listDescriptionRow, listDescriptionTerm, listDescriptionValue, listDescriptionValueText, listDescriptionVariants,
-  toListDescriptionRadius, toListDescriptionTone, type ListDescriptionLegacyRadius, type ListDescriptionLegacyTone,
 } from './list-description.variants.ts';
 
 /** Row scale: minimum height 32 · 36 · 44 · 48 (xs · sm · md · lg). */
@@ -30,11 +29,11 @@ export interface ListDescriptionRowProps extends Omit<ComponentProps<'div'>, 'ch
 
 export interface ListDescriptionProps extends ComponentProps<'dl'> {
   /** Status colour of the surface edge or fill; neutral (default) is ink. */
-  tone?: Tone2 | ListDescriptionLegacyTone;
+  tone?: Tone2;
   /** Surface emphasis: outline (default), subtle, soft, solid or ghost. */
   variant?: Variant2;
   /** Corner radius of the surface; unset keeps md. */
-  radius?: BlockRadius2 | ListDescriptionLegacyRadius;
+  radius?: BlockRadius2;
   /** Row minimum height and type. */
   size?: ListDescriptionSize;
   /** Space between the rows; auto keeps them flush. */
@@ -56,7 +55,7 @@ export interface ListDescriptionProps extends ComponentProps<'dl'> {
 export function ListDescription({ tone, variant, radius, size, gap, termWidth, flush = false, className, children, ...props }: ListDescriptionProps) {
   return (
     <SizeContext.Provider value={size}>
-      <dl data-slot="list-description" className={cn(listDescriptionVariants({ tone: toListDescriptionTone(tone), variant: variant ?? (flush ? 'ghost' : undefined), gap, termWidth, flush }), listDescriptionFrameVariants({ radius: toListDescriptionRadius(radius ?? (flush ? 'none' : undefined)) }), className)} {...props}>
+      <dl data-slot="list-description" className={cn(listDescriptionVariants({ tone, variant: variant ?? (flush ? 'ghost' : undefined), gap, termWidth, flush }), listDescriptionFrameVariants({ radius: radius ?? (flush ? 'none' : undefined) }), className)} {...props}>
         {children}
       </dl>
     </SizeContext.Provider>

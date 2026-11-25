@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radius2Class, subtleEdgeClass, type Radius, type Radius2, type Size, type Tone, type Tone2, type Variant } from '../../lib/common-props.ts';
+import { radius2Class, subtleEdgeClass } from '../../lib/common-props.ts';
 
 // Axes (FOUNDATION D8). Shadow is not an axis: a table rests on its edge, and only floating things take a height shadow.
 // Row heights follow the row scale: md is row-md (32), the default.
@@ -8,40 +8,6 @@ const TABLE_VARIANTS = ['outline', 'subtle', 'soft', 'ghost'] as const;
 export type TableVariant = (typeof TABLE_VARIANTS)[number];
 const TABLE_SIZES = ['sm', 'md', 'lg', 'xl'] as const;
 export type TableSize = (typeof TABLE_SIZES)[number];
-
-/** @deprecated 1.0 value, removed in phase 5. Mapped to the nearest 2.0 value at runtime. */
-export type TableLegacyTone = Exclude<Tone, Tone2>;
-/** @deprecated 1.0 value, removed in phase 5. Mapped to the nearest 2.0 value at runtime. */
-export type TableLegacyVariant = Exclude<Variant, TableVariant>;
-/** @deprecated 1.0 value, removed in phase 5. Mapped to the nearest 2.0 value at runtime. */
-export type TableLegacyRadius = Exclude<Radius, Radius2>;
-/** @deprecated 1.0 value, removed in phase 5. Mapped to the nearest 2.0 value at runtime. */
-export type TableLegacySize = Exclude<Size, TableSize>;
-
-/** accent and agent are gone (emphasis is ink, D7); both read as neutral. */
-export function resolveTableTone(tone: Tone2 | TableLegacyTone | undefined): Tone2 | undefined {
-  return tone === 'accent' || tone === 'agent' ? 'neutral' : tone;
-}
-
-/** solid (a raised fill with no edge) looks like outline, which has the surface and the hairline. */
-export function resolveTableVariant(variant: TableVariant | TableLegacyVariant | undefined): TableVariant | undefined {
-  return variant === 'solid' ? 'outline' : variant;
-}
-
-export function resolveTableRadius(radius: Radius2 | TableLegacyRadius | undefined): Radius2 | undefined {
-  switch (radius) {
-    case '2xs': return 'xs';
-    case '2xl': return 'md';
-    case '3xl': return 'lg';
-    case '4xl': return 'xl';
-    default: return radius;
-  }
-}
-
-/** The 1.0 xs row (32px) is the smallest row on the 2.0 scale. */
-export function resolveTableSize(size: TableSize | TableLegacySize | undefined): TableSize | undefined {
-  return size === 'xs' ? 'sm' : size;
-}
 
 // The container. tone sets --tone-edge (the outline hairline) and --tone-fill (soft); variant picks:
 //   outline  surface fill + 1px inset edge (border-subtle when neutral, the status edge otherwise)

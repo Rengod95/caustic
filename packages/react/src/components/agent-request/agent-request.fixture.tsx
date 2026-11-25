@@ -41,7 +41,7 @@ const Review = (props: Record<string, unknown>) => (
 );
 const Question = (props: Record<string, unknown>) => (
   <AgentRequest kind="question" lead="Question" title="Expiry date" subtitle="Cards chat · 2:41 PM" {...props}>
-    <ChoiceGroup appearance="answer" question="Should saved cards show the expiry date?" defaultValue="show">
+    <ChoiceGroup layout="answer" question="Should saved cards show the expiry date?" defaultValue="show">
       <ChoiceGroupItem value="show" title="Show expiry" description="“Visa •••• 4242 · 08/27”" />
       <ChoiceGroupItem value="hide" title="Hide expiry" description="Shorter rows, details on tap" />
     </ChoiceGroup>
@@ -69,7 +69,7 @@ export default defineFixture({
     'proposal-proposal-and-clarification': () => (
       <div className="grid gap-14">
         <Proposal />
-        <ChoiceGroup appearance="answer" question="Should saved cards show the expiry date?" defaultValue="show">
+        <ChoiceGroup layout="answer" question="Should saved cards show the expiry date?" defaultValue="show">
           <ChoiceGroupItem value="show" title="Show expiry" description="“Visa •••• 4242 · 08/27”" />
           <ChoiceGroupItem value="hide" title="Hide expiry" description="Shorter rows, details on tap" />
         </ChoiceGroup>

@@ -4,25 +4,15 @@ import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useIndicator } from '../../hooks/use-indicator.ts';
-import type { BlockRadius2, Radius2, Shadow2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
-import {
-  segmentedControlVariants, segmentedItemVariants, segmentedThumbVariants,
-  toRadius2, toShadow2, toTone2, type LegacyRadius, type LegacyShadow, type LegacyTone,
-} from './segmented-control.variants.ts';
+import type { Radius2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import { segmentedControlVariants, segmentedItemVariants, segmentedThumbVariants } from './segmented-control.variants.ts';
 
-type Appearance = 'raised' | 'outline' | 'subtle';
-type Shape = 'rounded' | 'pill';
-type Content = 'label' | 'icon';
 type Orientation = 'horizontal' | 'vertical';
 /** The segment has no xl step. */
 type SegmentSize = Exclude<Size2, 'xl'>;
 
-/** The deprecated appearance names, mapped onto variant. appearance="subtle" is the 1.0 name and still maps to ghost; it is not
- *  the 2.0 variant subtle (a soft track with a tone edge). */
-const APPEARANCE_VARIANT: Record<Appearance, Variant2> = { raised: 'solid', outline: 'outline', subtle: 'ghost' };
-
-interface Ctx { variant: Variant2;tone: Tone2 | undefined; radius: Radius2 | undefined; size: SegmentSize; content: Content; orientation: Orientation }
-const SegCtx = createContext<Ctx>({ variant: 'solid', tone: 'neutral', radius: undefined, size: 'md', content: 'label', orientation: 'horizontal' });
+interface Ctx { variant: Variant2;tone: Tone2 | undefined; radius: Radius2 | undefined; size: SegmentSize; orientation: Orientation }
+const SegCtx = createContext<Ctx>({ variant: 'solid', tone: 'neutral', radius: undefined, size: 'md', orientation: 'horizontal' });
 
 /** The snappy duration in ms (--cs-duration-snappy, read from the stylesheet; 210 when none defines it). */
 function snappyMs(): number {
@@ -36,35 +26,23 @@ export interface SegmentedControlProps extends Omit<ComponentProps<typeof R.Root
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   /** Colour of the checked segment. neutral is ink; a status tone takes its wash and text colour. */
-  tone?: Tone2 | LegacyTone;
+  tone?: Tone2;
   /** Track and selection treatment. */
   variant?: Variant2;
-  /** Track radius. md is the default. */
-  radius?: BlockRadius2 | LegacyRadius;
+  /** Track radius. md is the default; full is the pill track. */
+  radius?: Radius2;
   /** Track fill: sunken (default, the bg-sunken track) or overlay (a translucent track for a control on the app background or a grey panel, where sunken disappears). Solid, subtle and soft only. */
   track?: 'sunken' | 'overlay';
   size?: SegmentSize;
-  /** @deprecated 1.0 value, removed in phase 5: use variant (raised = solid, outline = outline, subtle = ghost). */
-  appearance?: Appearance;
-  /** @deprecated 1.0 value, removed in phase 5: use radius (pill = full). */
-  shape?: Shape;
-  /** @deprecated 1.0 value, removed in phase 5: icon-only segments are inferred from an icon with no children. */
-  content?: Content;
-  /** @deprecated 1.0 value, removed in phase 5. Not in the spec. */
-  shadow?: Shadow2 | LegacyShadow;
   orientation?: Orientation;
   disabled?: boolean;
 }
 
 /** A radio group drawn as a segmented track. Compose with SegmentedControlItem. */
 export function SegmentedControl({
-  value, defaultValue = '', onValueChange, onKeyDown, size = 'md', variant: variantProp, tone = 'neutral', radius: radiusProp, shadow: shadowProp,
-  track = 'sunken', appearance, shape, content = 'label', orientation = 'horizontal', disabled = false, className, children, ...props
+  value, defaultValue = '', onValueChange, onKeyDown, size = 'md', variant = 'solid', tone = 'neutral', radius,
+  track = 'sunken', orientation = 'horizontal', disabled = false, className, children, ...props
 }: SegmentedControlProps) {
-  const variant = variantProp ?? (appearance ? APPEARANCE_VARIANT[appearance] : 'solid');
-  const toneValue = toTone2(tone);
-  const radius = toRadius2(radiusProp ?? (shape === 'pill' ? 'full' : undefined));
-  const shadow = toShadow2(shadowProp);
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
   // The checked segment's box. The thumb is drawn there once measured; null until then, so nothing slides in on mount.
@@ -99,21 +77,21 @@ export function SegmentedControl({
     if (next?.dataset.value !== undefined) setCurrent(next.dataset.value);
   };
   return (
-    <SegCtx.Provider value={{ variant, tone: toneValue, radius, size, content, orientation }}>
+    <SegCtx.Provider value={{ variant, tone, radius, size, orientation }}>
       <R.Root
         ref={ref} onKeyDown={handleKeyDown}
         onPointerDownCapture={() => { pointer.current = true; }} onKeyDownCapture={() => { pointer.current = false; }}
-        data-slot="segmented-control" data-size={size} data-variant={variant} data-tone={toneValue} data-content={content}
+        data-slot="segmented-control" data-size={size} data-variant={variant} data-tone={tone}
         data-moving={moves ? '' : undefined}
         value={current} onValueChange={setCurrent} orientation={orientation} disabled={disabled}
-        className={cn(segmentedControlVariants({ variant, tone: toneValue, size, orientation, radius: radius ?? null, shadow: shadow ?? null, track }), 'relative group/seg', className)}
+        className={cn(segmentedControlVariants({ variant, tone, size, orientation, radius: radius ?? null, track }), 'relative group/seg', className)}
         {...props}
       >
         {box && (
           <span
             aria-hidden
             onTransitionEnd={e => { if (e.target === e.currentTarget && e.propertyName === 'translate') setMoves(0); }}
-            className={segmentedThumbVariants({ variant, tone: toneValue })}
+            className={segmentedThumbVariants({ variant, tone })}
             style={{ '--thumb-x': `${box.x}px`, '--thumb-y': `${box.y}px`, '--thumb-w': `${box.w}px`, '--thumb-h': `${box.h}px`, '--thumb-r': box.r } as CSSProperties}
           />
         )}
@@ -133,8 +111,8 @@ export interface SegmentedControlItemProps extends Omit<ComponentProps<typeof R.
 
 export function SegmentedControlItem({ icon, count, className, children, ...props }: SegmentedControlItemProps) {
   const ctx = useContext(SegCtx);
-  // An icon-only segment (an icon and no children, or the deprecated content="icon") takes the compact inline padding.
-  const compact = ctx.content === 'icon' || (icon != null && children == null);
+  // An icon-only segment (an icon and no children) takes the compact inline padding.
+  const compact = icon != null && children == null;
   return (
     <R.Item
       data-slot="segmented-control-item" data-value={props.value}

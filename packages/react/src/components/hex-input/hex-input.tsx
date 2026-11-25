@@ -1,9 +1,11 @@
 'use client';
 import type { ComponentProps } from 'react';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { CommonProps, Tone2 } from '../../lib/common-props.ts';
 import { NumberField } from '../number-field/number-field.tsx';
 
-export interface HexInputProps extends Omit<ComponentProps<'label'>, 'defaultValue' | 'onChange'>, CommonProps {
+export interface HexInputProps extends Omit<ComponentProps<'label'>, 'defaultValue' | 'onChange'>, Omit<CommonProps, 'tone' | 'radius' | 'shadow'> {
+  /** Status colour of the field edge or wash. neutral (default) is the field border. */
+  tone?: Tone2 | undefined;
   /** Hex digits without #, uppercase ("E2763F"). */
   value?: string | undefined;
   defaultValue?: string;
@@ -43,11 +45,11 @@ export interface HexInputDraft {
  * and invalid states; the draft and commit model is NumberField's useCommittedValue). The root keeps the hex-input slot and
  * takes the remaining label props (data-*, focus and blur); className goes to the root.
  */
-export function HexInput({ tone, variant, radius, shadow, size, value, defaultValue = '', onValueChange, token, mixed, mixedLabel, invalid, disabled, commitMode, reserved, onDraftChange, className, 'aria-label': ariaLabel, 'aria-describedby': describedBy, ...props }: HexInputProps) {
+export function HexInput({ tone, variant, size, value, defaultValue = '', onValueChange, token, mixed, mixedLabel, invalid, disabled, commitMode, reserved, onDraftChange, className, 'aria-label': ariaLabel, 'aria-describedby': describedBy, ...props }: HexInputProps) {
   return (
     <NumberField
       data-slot="hex-input" format="hex"
-      tone={tone} variant={variant} radius={radius} shadow={shadow} size={size}
+      tone={tone} variant={variant} size={size}
       value={value} defaultValue={defaultValue} onValueChange={onValueChange} onDraftChange={onDraftChange}
       token={token} mixed={mixed} mixedLabel={mixedLabel} invalid={invalid} disabled={disabled} commitMode={commitMode} reserved={reserved}
       aria-label={ariaLabel} aria-describedby={describedBy}

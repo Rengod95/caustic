@@ -1,8 +1,8 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
 
-// Foundation 2.0 (FOUNDATION 깊이, 색, D8). The area is a flat container: it has no elevation (shadow is accepted and
-// ignored), so its surface is a fill or an edge. Common props on the root:
+// Foundation 2.0 (FOUNDATION 깊이, 색, D8). The area is a flat container: it has no elevation, so its surface is a fill or an edge.
+// Common props on the root:
 //   tone     the scrollbar thumb: neutral = border-strong; a status tone = its mark colour. Also the wash and edge colour.
 //   variant  solid   bg-surface (a flat panel fill)
 //            subtle  soft plus a 1px inside edge (subtleEdgeClass: tone edge, neutral border)
@@ -10,8 +10,8 @@ import { subtleEdgeClass } from '../../lib/common-props.ts';
 //            outline the 1px inside edge alone
 //            ghost   no surface (default): the parent shows through
 //   radius   the root corner. Unset (null) inherits the parent radius (rounded-[inherit]); a value sets that radius token.
-//   size     deprecated: steps only the edge-fade band (xs 12, sm 16, md 24 = default, lg 32). Not a control size.
-export const scrollAreaVariants = cva('relative grid size-full min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden rounded-[inherit]', {
+//   The edge-fade band is 24px (--scroll-area-fade, set on the root).
+export const scrollAreaVariants = cva('relative grid size-full min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden rounded-[inherit] [--scroll-area-fade:var(--cs-space-24)]', {
   variants: {
     scrollbar: { hover: '', always: '' },
     tone: {
@@ -23,10 +23,6 @@ export const scrollAreaVariants = cva('relative grid size-full min-h-0 min-w-0 g
     },
     variant: { solid: 'bg-surface', subtle: '', soft: '', outline: '', ghost: '' },
     radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' },
-    size: {
-      xs: '[--scroll-area-fade:var(--cs-space-12)]', sm: '[--scroll-area-fade:var(--cs-space-16)]',
-      md: '[--scroll-area-fade:var(--cs-space-24)]', lg: '[--scroll-area-fade:var(--cs-space-32)]',
-    },
   },
   compoundVariants: [
     { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted' },
@@ -45,7 +41,7 @@ export const scrollAreaVariants = cva('relative grid size-full min-h-0 min-w-0 g
     { variant: 'outline', tone: 'danger', className: subtleEdgeClass.danger },
     { variant: 'outline', tone: 'info', className: subtleEdgeClass.info },
   ],
-  defaultVariants: { scrollbar: 'hover', tone: 'neutral', variant: 'ghost', size: 'md' },
+  defaultVariants: { scrollbar: 'hover', tone: 'neutral', variant: 'ghost' },
 });
 
 /** Scrollbar thumb: the tone colour set on the root (see scrollAreaVariants). */

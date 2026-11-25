@@ -8,7 +8,7 @@ import { usePresence } from '../../hooks/use-presence.ts';
 import { Chip } from '../chip/chip.tsx';
 import { useFieldContext } from '../field/field-context.ts';
 import {
-  tagInputVariants, toRadius2, toTagInputVariant, toTone2, type LegacyRadius, type LegacyTagInputVariant, type LegacyTone, type TagInputVariant,
+  tagInputVariants, type TagInputVariant,
 } from './tag-input.variants.ts';
 
 /** The field sizes of the field family: height 32 · 36 · 40 · 44. */
@@ -29,11 +29,11 @@ export interface TagInputProps extends Omit<ComponentProps<'input'>, 'value' | '
   /** Class names for the outer container. */
   containerClassName?: string;
   /** Colour family of the field: the edge (outline, subtle) or the fill (subtle, soft). neutral is the border and the grey. */
-  tone?: Tone2 | LegacyTone;
+  tone?: Tone2;
   /** Field face: outline (default), subtle or soft. */
-  variant?: TagInputVariant | LegacyTagInputVariant;
+  variant?: TagInputVariant;
   /** Field corner by radius token. */
-  radius?: Radius2 | LegacyRadius;
+  radius?: Radius2;
   /** Space between the tags: auto (4) or a gap token. */
   gap?: Gap2;
   /** Field height: xs 32 · sm 36 · md 40 (default) · lg 44. */
@@ -98,7 +98,7 @@ export function TagInput({
       data-invalid={isInvalid || undefined}
       data-disabled={isDisabled || undefined}
       data-size={size ?? 'md'}
-      className={cn(tagInputVariants({ tone: toTone2(tone), variant: toTagInputVariant(variant), size, radius: toRadius2(radius), gap }), containerClassName)}
+      className={cn(tagInputVariants({ tone, variant, size, radius, gap }), containerClassName)}
       onMouseDown={e => { if (e.target !== control.current && !(e.target as HTMLElement).closest('button')) { e.preventDefault(); control.current?.focus(); } }}
     >
       {/* Tags are Chips on the tag scale (sm) with the remove button. Radius sm, one step under the token chip, so they sit concentric in the field. */}

@@ -49,8 +49,8 @@ export default defineRecipe({
     },
   ],
   notes: [
-    'There is no chart component: draw charts with the chart-1 to chart-6 colour tokens inside a Card.',
-    'One primary action in the page header; the other header and toolbar actions stay secondary or ghost.',
+    'There is no chart component: draw charts with the category-* colour tokens, one hue per series, inside a Card.',
+    'One primary action in the page header; the other header and toolbar actions stay outline or ghost.',
     'Filters reset the table to page one and offer a way to clear them all.',
     'Show loading with Skeleton in the final layout, not a spinner over the page.',
   ],

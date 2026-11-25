@@ -1,78 +1,14 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import type { BlockRadius2, Shadow2, Size, Tone2 } from '../../lib/common-props.ts';
+import type { Size } from '../../lib/common-props.ts';
 
-/** Card size: the common scale, plus the deprecated names regular (= md) and compact (= sm). */
-export type CardSize = Size | 'regular' | 'compact';
-
-/** Maps the deprecated regular / compact names onto the common size scale. */
-export const cardSize = (size?: CardSize | null): Size | undefined => (size === 'regular' ? 'md' : size === 'compact' ? 'sm' : (size ?? undefined));
+/** Card size: the common scale (xs, sm, md, lg). */
+export type CardSize = Size;
 
 /** The emphasis of the one card root (Card, CardLink and CardChoice take the same set), strongest first after the resting card. */
 export type CardVariant = 'surface' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'dashed' | 'well';
 
-/** @deprecated 1.0 values, removed in phase 5. Mapped by toCardVariant. */
-export type LegacyCardVariant = 'plain' | 'glass' | 'agent' | 'spotlight' | 'feature';
-/** @deprecated 1.0 values, removed in phase 5. Mapped by toCardTone to neutral. */
-export type LegacyCardTone = 'accent' | 'agent';
-/** @deprecated 1.0 values, removed in phase 5. Mapped by toCardRadius: 2xs → xs, 2xl → md, 3xl → lg, 4xl → xl, full → xl. */
-export type LegacyCardRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'full';
-/** @deprecated 1.0 values, removed in phase 5. Mapped by toCardShadow: 1 → sm, 2 and 3 → md, 4 and 5 → lg. */
-export type LegacyCardShadow = '1' | '2' | '3' | '4' | '5';
 /** The root's layout: hug stacks the sections from the top (default), fill spreads them over the height. */
 export type CardLayout = 'hug' | 'fill';
-
-/** Deprecated 1.0 values map to the nearest 2.0 value before the cva calls, so the cva only sees 2.0 keys. */
-export function toCardTone(tone: Tone2 | LegacyCardTone | undefined): Tone2 | undefined {
-  return tone === 'accent' || tone === 'agent' ? 'neutral' : tone;
-}
-
-export function toCardVariant(variant: CardVariant | LegacyCardVariant | undefined): CardVariant | undefined {
-  switch (variant) {
-    case 'plain':
-      return 'ghost';
-    case 'glass':
-    case 'agent':
-    case 'spotlight':
-    case 'feature':
-      return 'surface';
-    default:
-      return variant;
-  }
-}
-
-export function toCardRadius(radius: BlockRadius2 | LegacyCardRadius | undefined): BlockRadius2 | undefined {
-  switch (radius) {
-    case '2xs':
-      return 'xs';
-    case '2xl':
-      return 'md';
-    case '3xl':
-      return 'lg';
-    case '4xl':
-    case 'full':
-      return 'xl';
-    default:
-      return radius;
-  }
-}
-
-/** glass kept its elevation 2 (md) when no shadow is set. */
-export function toCardShadow(shadow: Shadow2 | LegacyCardShadow | undefined, variant: CardVariant | LegacyCardVariant | undefined): Shadow2 | undefined {
-  switch (shadow) {
-    case '1':
-      return 'sm';
-    case '2':
-    case '3':
-      return 'md';
-    case '4':
-    case '5':
-      return 'lg';
-    case undefined:
-      return variant === 'glass' ? 'md' : undefined;
-    default:
-      return shadow;
-  }
-}
 
 const OVERLAY_HOVER = 'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]';
 const OVERLAY_PRESSED = 'active:bg-[image:linear-gradient(var(--cs-color-fill-pressed),var(--cs-color-fill-pressed))]';

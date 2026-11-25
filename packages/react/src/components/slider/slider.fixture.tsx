@@ -15,7 +15,7 @@ export default defineFixture({
       <div className="flex w-240">
         <Slider
           aria-label="Value" defaultValue={discrete ? 1 : 50} levels={discrete ? levels : undefined}
-          gradient={props.variant === 'alpha' || props.appearance === 'alpha' ? 'linear-gradient(90deg,transparent,var(--cs-color-surface-inverse))' : hue} thumbColor="var(--cs-color-surface-inverse)"
+          gradient={props.variant === 'alpha' ? 'linear-gradient(90deg,transparent,var(--cs-color-surface-inverse))' : hue} thumbColor="var(--cs-color-surface-inverse)"
           {...props}
         />
       </div>

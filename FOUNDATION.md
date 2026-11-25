@@ -207,7 +207,7 @@ hover, pressed, selected는 아래 면 위에 겹치는 반투명 층(`fill-hove
 
 ## 컴포넌트
 
-**묶음(결정 D4).** Fresnel이 쓰는 컴포넌트는 `active` 묶음이다. 나머지는 지우지 않고 `reserve` 묶음으로 둔다. reserve 컴포넌트는 스펙을 그대로 두고, 문서 사이트와 카탈로그에서 따로 묶이며, 에이전트 기본 맥락에서 빠지고, G4를 건너뛴다. Fresnel이 쓰기 시작하면 `active`로 옮기고 그때 2.0 토큰으로 다시 만든다. 목록은 `COMPONENT-GROUPS.md`에 있다(active 50개, reserve 71개).
+**묶음(결정 D4).** Fresnel이 쓰는 컴포넌트는 `active` 묶음이다. 나머지는 지우지 않고 `reserve` 묶음으로 둔다. reserve 컴포넌트는 스펙을 그대로 두고, 문서 사이트와 카탈로그에서 따로 묶이며, 에이전트 기본 맥락에서 빠지고, G4를 건너뛴다. Fresnel이 쓰기 시작하면 `active`로 옮기고 그때 2.0 토큰으로 다시 만든다. 목록은 `COMPONENT-GROUPS.md`에 있다(active 62개, reserve 71개).
 
 **2.0 컴포넌트 결정**(Fresnel `shared-components.md` 10절):
 - `Alert`가 유일한 인라인 알림이다. 기본 변형은 보통 면에 상태 `-edge` 테두리, `text` 잉크, 상태 아이콘이다. 하위 변형 `soft`는 `-wash`로 채우고 `-text` 잉크를 쓰며, 안의 단추도 soft 단추다. `Toast`는 떠올랐다 사라지는 알림에만 쓴다.

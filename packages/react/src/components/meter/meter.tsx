@@ -6,9 +6,6 @@ import { meterIndicator, meterVariants } from './meter.variants.ts';
 /** Status tone of the bar: neutral (ink, the normal reading), warning or danger. */
 export type MeterTone = 'neutral' | 'warning' | 'danger';
 
-/** @deprecated 1.0 value (level normal), removed in phase 5. Maps to neutral. */
-export type MeterLegacyLevel = 'normal';
-
 export interface MeterProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** Current measurement, 0 to max. */
   value: number;
@@ -20,8 +17,6 @@ export interface MeterProps extends Omit<ComponentProps<'div'>, 'children'> {
   high?: number;
   /** Forces the bar tone; unset resolves it from value, low, high and max. */
   tone?: MeterTone;
-  /** @deprecated use tone; removed in phase 5 */
-  level?: MeterTone | MeterLegacyLevel;
   /** Bar height: sm 4px, md 6px. */
   size?: 'sm' | 'md';
   /** Accessible name (aria-label). */
@@ -38,20 +33,9 @@ export function meterTone(value: number, max: number, low?: number, high?: numbe
   return 'neutral';
 }
 
-function legacyTone(level: MeterTone | MeterLegacyLevel | undefined): MeterTone | undefined {
-  switch (level) {
-    case undefined:
-      return undefined;
-    case 'normal':
-      return 'neutral';
-    default:
-      return level;
-  }
-}
-
-export function Meter({ value, max = 100, low, high, tone: toneProp, level, size, label, valueText, className, ...props }: MeterProps) {
+export function Meter({ value, max = 100, low, high, tone: toneProp, size, label, valueText, className, ...props }: MeterProps) {
   const clamped = Math.max(0, Math.min(max, value));
-  const tone = toneProp ?? legacyTone(level) ?? meterTone(value, max, low, high);
+  const tone = toneProp ?? meterTone(value, max, low, high);
   const pct = max > 0 ? (clamped / max) * 100 : 0;
   const fill = { ['--cs-meter' as string]: `${pct}%` };
   return (

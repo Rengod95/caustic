@@ -416,7 +416,7 @@ export default defineFixture({
         </Card>
       </div>
     ),
-    // Glass is the surface with the md elevation now (shadow md; the 1.0 glass value still maps there).
+    // The glass look is the surface with the md elevation now (shadow md).
     'card-glass-glass-card': () => (
       <div className="relative grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,calc(var(--spacing) * 260)),1fr))] items-start gap-14 overflow-hidden rounded-lg p-28 [background:var(--stage)]" style={stageStyle}>
         <Card shadow="md">

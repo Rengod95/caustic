@@ -1,9 +1,9 @@
 'use client';
 import { type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Shadow, Tone2 } from '../../lib/common-props.ts';
+import type { Tone2 } from '../../lib/common-props.ts';
 import { useFieldContext } from '../field/field-context.ts';
-import { fieldTone, fieldVariant, legacyFrameClass, type FieldSize, type LegacyFieldVariant, type LegacyTone } from '../input/input.variants.ts';
+import type { FieldSize } from '../input/input.variants.ts';
 import { textareaControlVariants, textareaVariants } from './textarea.variants.ts';
 
 /** Field emphasis (2.0): outline (default), subtle (soft with a tone edge), soft, or sunken (the focused look at rest, for a chat composer on a dark app). */
@@ -13,13 +13,9 @@ export interface TextareaProps extends Omit<ComponentProps<'textarea'>, 'size' |
   /** Field size: md and lg are form fields, sm and xs the inspector size. */
   size?: FieldSize;
   /** Status colour: the edge of outline, the wash of soft. Neutral is the default. */
-  tone?: Tone2 | LegacyTone;
+  tone?: Tone2;
   /** Field emphasis: outline (default), subtle, soft or sunken. */
-  variant?: TextareaVariant | LegacyFieldVariant;
-  /** @deprecated 1.0 radius, removed in phase 5. Keeps its look through the nearest 2.0 radius. */
-  radius?: Radius;
-  /** @deprecated 1.0 elevation, removed in phase 5. Maps to the nearest 2.0 shadow (1 → sm, 2–3 → md, 4–5 → lg). */
-  shadow?: Shadow;
+  variant?: TextareaVariant;
   value?: string;
   defaultValue?: string;
   invalid?: boolean;
@@ -34,7 +30,7 @@ export interface TextareaProps extends Omit<ComponentProps<'textarea'>, 'size' |
 }
 
 /** Multi-line text entry. The container owns the fill, edge and focus edge. Enter inserts a line break. */
-export function Textarea({ tone, variant, radius, shadow, size, rows = 3, invalid, disabled, readOnly, actions, submit, id, onChange, onValueChange, className, containerClassName, ...props }: TextareaProps) {
+export function Textarea({ tone, variant, size, rows = 3, invalid, disabled, readOnly, actions, submit, id, onChange, onValueChange, className, containerClassName, ...props }: TextareaProps) {
   const field = useFieldContext();
   const isInvalid = invalid ?? field?.invalid ?? false;
   const isDisabled = disabled ?? field?.disabled ?? false;
@@ -45,7 +41,7 @@ export function Textarea({ tone, variant, radius, shadow, size, rows = 3, invali
       data-invalid={isInvalid || undefined}
       data-disabled={isDisabled || undefined}
       data-readonly={readOnly || undefined}
-      className={cn(textareaVariants({ tone: fieldTone(tone), variant: fieldVariant(variant), size }), legacyFrameClass(radius, shadow), containerClassName)}
+      className={cn(textareaVariants({ tone, variant, size }), containerClassName)}
     >
       <textarea
         data-slot="textarea-control"

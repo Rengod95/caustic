@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
-// variant is the track: soft = inset fill + border.subtle hairline (the specimen; the old appearance "filled"); outline =
-// transparent + border.default hairline (the old "outline"); solid = neutral.track fill, no edge; ghost = no fill, no edge.
+// variant is the track: soft = inset fill + border.subtle hairline (the specimen); outline = transparent + border.default
+// hairline; solid = neutral.track fill, no edge; ghost = no fill, no edge. The track is inset, not floating: no shadow axis.
 // relative and group: a single group draws its sliding thumb in the track (toggleGroupThumb), under the items.
 export const toggleGroupVariants = cva(
   'relative group/toggle-group inline-flex gap-2 rounded-md p-4',
@@ -14,11 +14,10 @@ export const toggleGroupVariants = cva(
         ghost: 'bg-transparent',
       },
       orientation: { horizontal: 'flex-row', vertical: 'flex-col' },
-      // The default key keeps the component's own corner and shadow (''); every other key sets that token (the radiusClass / shadowClass names of common-props.ts, written out so Tailwind, which scans ./components only, generates them).
-      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: '', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-      shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
+      // The default key keeps the component's own corner (''); every other key sets that token (written out so Tailwind, which scans ./components only, generates them).
+      radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: '' },
     },
-    defaultVariants: { variant: 'soft', orientation: 'horizontal', radius: 'xl', shadow: 'none' },
+    defaultVariants: { variant: 'soft', orientation: 'horizontal', radius: 'xl' },
   },
 );
 
@@ -42,12 +41,10 @@ export const toggleGroupItem = cva(
       // tone colours the icon of an on item; the thumb stays the control-raised chip (neutral = text.primary, the specimen).
       tone: {
         neutral: '',
-        accent: 'data-[state=on]:text-text',
         success: 'data-[state=on]:text-success-text',
         warning: 'data-[state=on]:text-warning-text',
         danger: 'data-[state=on]:text-danger-text',
         info: 'data-[state=on]:text-info-text',
-        agent: 'data-[state=on]:text-text-secondary',
       },
       // Icon targets at 28px and under press with press-sm, larger ones with press (both 0.98).
       size: { xs: 'size-control-sm press-sm', sm: 'size-control-md press-sm', md: 'size-control-lg press', lg: 'size-control-xl press' },

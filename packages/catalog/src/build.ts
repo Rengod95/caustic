@@ -282,7 +282,7 @@ function mergeProps(spec: ComponentSpec, impl: Record<string, ImplProp>): Record
       ...(p.values ? { values: p.values } : {}),
       ...(doc && /^deprecated/i.test(doc.description) ? { deprecated: true } : {}),
     };
-    // Values the code still accepts but the spec no longer lists are legacy aliases (Button tone="secondary").
+    // Values the code still accepts but the spec no longer lists are legacy aliases (a 1.0 tone kept as an alias).
     const legacy = doc && docValues && p.values?.filter(v => !docValues.includes(v));
     if (legacy?.length) out[name]!.deprecatedValues = legacy;
   }

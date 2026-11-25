@@ -1,41 +1,8 @@
 import { cva } from 'class-variance-authority';
-import { cn } from '../../lib/cn.ts';
-import { radius2Class, shadow2Class, subtleEdgeClass, type Radius, type Radius2, type Shadow, type Shadow2, type Size2, type Tone2 } from '../../lib/common-props.ts';
+import { subtleEdgeClass, type Size2 } from '../../lib/common-props.ts';
 
 /** Field sizes (height 32 · 36 · 40 · 44). The field family has no xl. */
 export type FieldSize = Exclude<Size2, 'xl'>;
-
-/** @deprecated 1.0 value, removed in phase 5: accent and agent read as neutral. */
-export type LegacyTone = 'accent' | 'agent';
-
-/** @deprecated 1.0 value, removed in phase 5: solid reads as outline, ghost as soft. */
-export type LegacyFieldVariant = 'solid' | 'ghost';
-
-/** Maps a tone to a 2.0 tone. The 1.0 accent and agent tones read as neutral. */
-export function fieldTone(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
-  return tone === 'accent' || tone === 'agent' ? 'neutral' : tone;
-}
-
-/** Maps a variant to a 2.0 variant. The 1.0 solid reads as outline and ghost as soft. */
-export function fieldVariant<V extends string>(variant: V | LegacyFieldVariant | undefined): V | 'outline' | 'soft' | undefined {
-  if (variant === 'solid') return 'outline';
-  if (variant === 'ghost') return 'soft';
-  return variant;
-}
-
-// The 1.0 radius and shadow props (removed in phase 5) map to the nearest 2.0 class. The radius map keeps the look of
-// the 1.0 class (xl was the own radius, rounded-md, so it maps to md). The shadow map follows the lead's table
-// (1 → sm, 2 and 3 → md, 4 and 5 → lg), so a legacy elevation shifts a step. Unset keeps the component's own radius and no elevation.
-const legacyRadius: Record<Radius, Radius2> = {
-  none: 'none', '2xs': 'xs', xs: 'xs', sm: 'sm', md: 'sm', lg: 'md', xl: 'md', '2xl': 'md', '3xl': 'lg', '4xl': 'xl', full: 'full',
-};
-const legacyShadow: Record<Shadow, Shadow2 | undefined> = { none: undefined, '1': 'sm', '2': 'md', '3': 'md', '4': 'lg', '5': 'lg' };
-
-/** Classes for the deprecated radius and shadow props of a field container; undefined keeps the component's own. */
-export function legacyFrameClass(radius: Radius | undefined, shadow: Shadow | undefined): string {
-  const elevation = shadow === undefined ? undefined : legacyShadow[shadow];
-  return cn(radius !== undefined && radius2Class[legacyRadius[radius]], elevation !== undefined && shadow2Class[elevation]);
-}
 
 // The soft face: focus lifts its fill to surface-raised and draws the focus-field ring. soft and subtle both use it;
 // subtle adds the edge of its tone (subtleEdgeClass).

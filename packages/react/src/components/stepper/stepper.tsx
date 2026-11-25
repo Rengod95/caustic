@@ -36,15 +36,6 @@ export type StepperRadius = Exclude<Radius2, 'full'>;
 /** Height and type of the steps (xs, sm, md, lg). */
 export type StepperSize = Exclude<Size2, 'xl'>;
 
-/** @deprecated 1.0 value, removed in phase 5 */
-export type StepperLegacyTone = 'accent' | 'agent';
-/** @deprecated 1.0 value, removed in phase 5 */
-export type StepperLegacyVariant = 'outline';
-/** @deprecated 1.0 value, removed in phase 5 */
-export type StepperLegacyRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'full';
-/** @deprecated 1.0 value, removed in phase 5 */
-export type StepperLegacyShadow = '1' | '2' | '3' | '4' | '5';
-
 export interface StepperProps extends Omit<ComponentProps<'div'>, 'title' | 'children'> {
   /** Current step, 1-based, for steps without a status. Earlier steps are done, later ones upcoming. 0 = none started. */
   value?: number;
@@ -52,13 +43,13 @@ export interface StepperProps extends Omit<ComponentProps<'div'>, 'title' | 'chi
   /** Progress look only: row of centred steps or a column with the indicator at the start. Checklist is always a column. */
   orientation?: 'horizontal' | 'vertical';
   /** solid / subtle / soft / ghost: the light of reached steps (soft by default). checklist: the agent plan card. */
-  variant?: StepperVariant | StepperLegacyVariant;
+  variant?: StepperVariant;
   /** Colour family of the live light: the busy glint, the default particles and the lit grooves of variant solid. neutral is ink. */
-  tone?: Tone2 | StepperLegacyTone;
+  tone?: Tone2;
   /** Checklist card: corner by radius token (md by default). */
-  radius?: StepperRadius | StepperLegacyRadius;
+  radius?: StepperRadius;
   /** Checklist card: depth. none keeps the 1px inset edge; an elevation replaces it. */
-  shadow?: Shadow2 | StepperLegacyShadow;
+  shadow?: Shadow2;
   /** Height and type of the steps. */
   size?: StepperSize;
   /** Heading of the steps; renders StepperHeader with StepperTitle (and StepperCount when countLabel is set). */
@@ -85,12 +76,6 @@ const fromStatus: Record<StepperStatus, Internal> = { done: 'done', now: 'curren
 const toStatus: Record<Internal, StepperStatus> = { done: 'done', current: 'now', upcoming: 'todo', failed: 'failed', skipped: 'skipped' };
 const fallbackWord: Partial<Record<Internal, string>> = { done: 'completed', failed: 'failed', skipped: 'skipped' };
 
-// 1.0 values map to the nearest 2.0 value. accent and agent are ink now: emphasis is ink, and the agent shows only in the beam,
-// so a checklist mark no longer moves for them (only while its step is busy). full was the 1.0 default corner, so it keeps the card corner.
-const toneOf: Record<Tone2 | StepperLegacyTone, Tone2> = { neutral: 'neutral', success: 'success', warning: 'warning', danger: 'danger', info: 'info', accent: 'neutral', agent: 'neutral' };
-const variantOf: Record<StepperVariant | StepperLegacyVariant, StepperVariant> = { solid: 'solid', subtle: 'subtle', soft: 'soft', ghost: 'ghost', checklist: 'checklist', outline: 'solid' };
-const radiusOf: Record<StepperRadius | StepperLegacyRadius, StepperRadius> = { none: 'none', xs: 'xs', sm: 'sm', md: 'md', lg: 'lg', xl: 'xl', '2xs': 'xs', '2xl': 'md', '3xl': 'lg', '4xl': 'xl', full: 'md' };
-const shadowOf: Record<Shadow2 | StepperLegacyShadow, Shadow2> = { none: 'none', sm: 'sm', md: 'md', lg: 'lg', '1': 'sm', '2': 'md', '3': 'md', '4': 'lg', '5': 'lg' };
 
 /**
  * Narrow row (horizontal progress), two levels: 1 = only the current step keeps its name (its column takes its own width),
@@ -163,10 +148,10 @@ export function StepperCount({ className, ...props }: ComponentProps<'span'>) {
 /** Progress through a sequence of steps: the numbered progress look, or the checklist of the agent plan. Read-only unless onStepClick is set. */
 export function Stepper({ value = 0, steps, orientation, variant: variantProp, title, countLabel, statusLabels, children, onStepClick, bare = false, live, tone: toneProp, radius: radiusProp, shadow: shadowProp, size = 'md', className, ...props }: StepperProps) {
   const titleId = useId();
-  const variant = variantOf[variantProp ?? 'soft'];
-  const tone = toneOf[toneProp ?? 'neutral'];
-  const radius = radiusOf[radiusProp ?? 'md'];
-  const shadow = shadowOf[shadowProp ?? 'none'];
+  const variant = variantProp ?? 'soft';
+  const tone = toneProp ?? 'neutral';
+  const radius = radiusProp ?? 'md';
+  const shadow = shadowProp ?? 'none';
   const checklist = variant === 'checklist';
   const o = checklist || orientation === 'vertical' ? 'vertical' : 'horizontal';
   const rows = steps.map((step, i): { step: StepperStep; i: number; s: Internal } => ({

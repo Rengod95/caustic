@@ -2,14 +2,19 @@
 import * as G from '@radix-ui/react-toggle-group';
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps, Size, Tone } from '../../lib/common-props.ts';
+import type { BlockRadius2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useIndicator } from '../../hooks/use-indicator.ts';
 import { Tooltip } from '../tooltip/tooltip.tsx';
 import { toggleGroupItem, toggleGroupThumb, toggleGroupVariants } from './toggle-group.variants.ts';
 
-const ItemCtx = createContext<{ tone?: Tone | undefined; size?: Size | undefined; current?: string | string[] | undefined }>({});
+/** The track variants: the 2.0 emphasis values the track draws (subtle is not a track). */
+type ToggleVariant = Exclude<Variant2, 'subtle'>;
+/** Control heights of the items: 2.0 sizes without xl. */
+export type ToggleGroupSize = Exclude<Size2, 'xl'>;
+
+const ItemCtx = createContext<{ tone?: Tone2 | undefined; size?: ToggleGroupSize | undefined; current?: string | string[] | undefined }>({});
 
 /** The snappy duration in ms (--cs-duration-snappy, read from the stylesheet; 210 when none defines it). */
 function snappyMs(): number {
@@ -18,9 +23,15 @@ function snappyMs(): number {
   return Number.isFinite(value) ? (raw.endsWith('ms') ? value : raw.endsWith('s') ? value * 1000 : value) : 210;
 }
 
-type Common = Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'dir'> & CommonProps & {
-  /** @deprecated use variant: filled = soft, outline = outline. */
-  appearance?: 'filled' | 'outline' | undefined;
+type Common = Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'dir'> & {
+  /** Track: soft (default, inset fill with a hairline), outline, solid or ghost. */
+  variant?: ToggleVariant | undefined;
+  /** Status colour of the on item's icon. Default neutral. */
+  tone?: Tone2 | undefined;
+  /** Track corner. Default: the component's own corner. */
+  radius?: BlockRadius2 | undefined;
+  /** Control height of the items: xs, sm, md (default) or lg. */
+  size?: ToggleGroupSize | undefined;
 };
 
 export type ToggleGroupProps = Common & {
@@ -36,7 +47,7 @@ export type ToggleGroupProps = Common & {
 
 /** A row of icon toggles in an inset track. Compose with ToggleGroupItem. It holds state only; a row of plain actions is a ButtonGroup. */
 export function ToggleGroup({
-  type = 'multiple', value, defaultValue, onValueChange, tone, variant, radius, shadow, size, appearance, orientation = 'horizontal', disabled, className, children, ...props
+  type = 'multiple', value, defaultValue, onValueChange, tone, variant, radius, size, orientation = 'horizontal', disabled, className, children, ...props
 }: ToggleGroupProps) {
   const [current, setCurrent] = useControllableState<string | string[]>({
     value, defaultValue: defaultValue ?? (type === 'single' ? '' : []), onChange: onValueChange,
@@ -60,8 +71,8 @@ export function ToggleGroup({
     const timer = window.setTimeout(() => setMoves(0), snappyMs() + 50);
     return () => window.clearTimeout(timer);
   }, [moves]);
-  const look = variant ?? (appearance === 'outline' ? 'outline' : 'soft');
-  const root = cn(toggleGroupVariants({ variant: look, orientation, radius, shadow }), className);
+  const look = variant ?? 'soft';
+  const root = cn(toggleGroupVariants({ variant: look, orientation, radius }), className);
   const common = {
     'data-variant': look, orientation, ...defined({ disabled }), className: root, ref,
     onPointerDownCapture: () => { pointer.current = true; }, onKeyDownCapture: () => { pointer.current = false; },

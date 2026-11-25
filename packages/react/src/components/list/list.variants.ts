@@ -179,7 +179,7 @@ export const listRowVariants = cva(
   {
     variants: {
       size: { xs: '', sm: '', md: '', lg: '' },
-      // The row tone colours the title (listTitleVariants); 'default' is the deprecated alias of neutral (ListRow maps it).
+      // The row tone colours the title (listTitleVariants).
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       status: { idle: '', working: '' },
       // enter: the row was added after the list mounted (it opens through playRowPresence); the rows of the first paint do not.

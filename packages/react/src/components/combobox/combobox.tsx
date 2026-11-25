@@ -9,8 +9,8 @@ import { cn } from '../../lib/cn.ts';
 import type { BlockRadius2, Shadow2, Tone2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { Input, type InputProps } from '../input/input.tsx';
-import { fieldTone, fieldVariant, type FieldSize, type LegacyFieldVariant, type LegacyTone } from '../input/input.variants.ts';
-import { menuHeadingVariants, menuItemVariants, menuSeparatorVariants, menuSurfaceVariants, type LegacyRadius, type LegacyShadow } from '../menu/menu.variants.ts';
+import type { FieldSize } from '../input/input.variants.ts';
+import { menuHeadingVariants, menuItemVariants, menuSeparatorVariants, menuSurfaceVariants } from '../menu/menu.variants.ts';
 import { PickerTrigger } from '../picker-trigger/picker-trigger.tsx';
 import {
   comboboxBadgeVariants, comboboxCheckVariants, comboboxDescriptionVariants, comboboxEmptyVariants, comboboxFooterVariants, comboboxGroupVariants,
@@ -51,17 +51,17 @@ export type ComboboxVariant = 'outline' | 'soft' | 'sunken';
  * PickerTrigger (popup mode). The floating listbox or panel takes radius and shadow; the field is flat.
  */
 export interface ComboboxProps
-  extends Omit<InputProps, 'value' | 'defaultValue' | 'onChange' | 'onValueChange' | 'children' | 'size' | 'appearance' | 'prefix' | 'suffix' | 'tone' | 'variant' | 'radius' | 'shadow' | 'width'> {
+  extends Omit<InputProps, 'value' | 'defaultValue' | 'onChange' | 'onValueChange' | 'children' | 'size' | 'prefix' | 'suffix' | 'tone' | 'variant' | 'radius' | 'shadow' | 'width'> {
   /** Status colour of the field. Neutral is the default. */
-  tone?: Tone2 | LegacyTone | undefined;
+  tone?: Tone2 | undefined;
   /** Field emphasis: outline (default), soft (the grey field, the inspector well in popup mode) or sunken (the inspector well). */
-  variant?: ComboboxVariant | LegacyFieldVariant | undefined;
+  variant?: ComboboxVariant | undefined;
   /** Field height 32 · 36 · 40 · 44 (xs · sm · md · lg). Default md. */
   size?: FieldSize | undefined;
   /** Corner of the floating listbox or panel: md (default) through xl, or none, xs, sm. Not the field. */
-  radius?: BlockRadius2 | LegacyRadius | undefined;
+  radius?: BlockRadius2 | undefined;
   /** Elevation of the floating listbox or panel: md (default), sm, lg or none. Not the field. */
-  shadow?: Shadow2 | LegacyShadow | undefined;
+  shadow?: Shadow2 | undefined;
   /** inline: the search Input is the field. popup: a PickerTrigger opens a panel with the search inside. */
   mode?: 'inline' | 'popup';
   /** Controlled chosen option value. */
@@ -161,11 +161,9 @@ function highlight(label: string, query: string) {
   );
 }
 
-/** The PickerTrigger still takes the 1.0 names (outline, soft, solid, ghost). Its soft is the inspector well, so sunken maps there too. */
-function pickerVariant(variant: ComboboxVariant | LegacyFieldVariant | undefined): 'outline' | 'soft' | undefined {
-  const v = fieldVariant(variant);
-  if (v === 'sunken') return 'soft';
-  return v === 'outline' || v === 'soft' ? v : undefined;
+/** The PickerTrigger takes outline or soft. Its soft is the inspector well, so sunken maps there too. */
+function pickerVariant(variant: ComboboxVariant | undefined): 'outline' | 'soft' | undefined {
+  return variant === 'sunken' ? 'soft' : variant;
 }
 
 /** Chooses from a long list by typing. A search Input filters a thick-glass listbox, in place of the field (inline) or in a panel a trigger opens (popup). */
@@ -325,7 +323,7 @@ export function Combobox({
             <div>
               <Input
                 prefix={<Search aria-hidden className="size-icon-sm" />} autoComplete="off" aria-label={ariaLabel}
-                tone={fieldTone(tone)} variant={variant} size={size} disabled={disabled} placeholder={placeholder}
+                tone={tone} variant={variant} size={size} disabled={disabled} placeholder={placeholder}
                 role="combobox" aria-expanded={showList} aria-controls={showList ? listId : undefined} aria-autocomplete="list"
                 aria-activedescendant={showList && active >= 0 ? optionId(active) : undefined}
                 value={text}
@@ -364,7 +362,7 @@ export function Combobox({
     <PickerTrigger
       ref={triggerRef} data-slot="combobox-trigger" indicator="dropdown" aria-haspopup="dialog"
       aria-label={triggerLabel ? triggerLabel(shownLabel) : ariaLabel} aria-controls={wanted ? `${listId}-panel` : undefined}
-      tone={fieldTone(tone)} variant={pickerVariant(variant)} size={size}
+      tone={tone} variant={pickerVariant(variant)} size={size}
       open={wanted} disabled={disabled} data-mixed={mixed || undefined} data-reserved={reserved || undefined} aria-busy={reserved || undefined}
       className={comboboxTriggerVariants()}
       onClick={inline ? () => setOpen(!wanted) : undefined}

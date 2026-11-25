@@ -13,7 +13,7 @@ export default defineEntry({
     { id: 'slider', when: 'the scale is set by dragging across a range' },
   ],
   guidance: [
-    'Use variant="ghost" inside a FloatingBar so it drops its own glass and shadow.',
+    'Use variant="ghost" inside a FloatingBar so it drops its own surface and shadow.',
     'With readout="menu", open your own Menu from the level (Fit all, Fit selection, 100%).',
   ],
 });

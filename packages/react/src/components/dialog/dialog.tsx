@@ -4,7 +4,7 @@ import * as D from '@radix-ui/react-dialog';
 import { X } from '../../icons/index.ts';
 import { createContext, use, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Radius2, Shadow2, Tone, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius2, Shadow2 } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { ToneScopeContext } from '../../lib/tone-scope.ts';
 import { Button } from '../button/button.tsx';
@@ -15,18 +15,6 @@ import {
 
 export type DialogPlacement = 'center' | 'right' | 'bottom';
 type DialogSize = 'xs' | 'sm' | 'md' | 'lg';
-
-/** @deprecated 1.0 value, removed in phase 5. Mapped to the nearest 2.0 radius; panel is the placement radius (unset). */
-type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'panel';
-const LEGACY_RADIUS: Record<LegacyRadius, Radius2 | undefined> = { '2xs': 'xs', '2xl': 'md', '3xl': 'lg', '4xl': 'xl', panel: undefined };
-const isLegacyRadius = (r: string | undefined): r is LegacyRadius => r !== undefined && Object.hasOwn(LEGACY_RADIUS, r);
-const radius2 = (r: Radius2 | LegacyRadius | undefined): Radius2 | undefined => (isLegacyRadius(r) ? LEGACY_RADIUS[r] : r);
-
-/** @deprecated 1.0 value, removed in phase 5. Mapped to the nearest 2.0 shadow: 1 → sm, 2 and 3 → md, 4 and 5 → lg. */
-type LegacyShadow = '1' | '2' | '3' | '4' | '5';
-const LEGACY_SHADOW: Record<LegacyShadow, Shadow2> = { '1': 'sm', '2': 'md', '3': 'md', '4': 'lg', '5': 'lg' };
-const isLegacyShadow = (v: string | undefined): v is LegacyShadow => v !== undefined && Object.hasOwn(LEGACY_SHADOW, v);
-const shadow2 = (v: Shadow2 | LegacyShadow | undefined): Shadow2 | undefined => (isLegacyShadow(v) ? LEGACY_SHADOW[v] : v);
 
 type Frame = 'compact' | 'sectioned';
 
@@ -57,13 +45,9 @@ export interface DialogProps extends Omit<ComponentProps<typeof D.Content>, 'chi
    */
   size?: DialogSize | undefined;
   /** Corner radius of every corner; unset keeps the placement radius (centre and right lg, bottom xl on top and lg below). */
-  radius?: BlockRadius2 | LegacyRadius | undefined;
+  radius?: BlockRadius2 | undefined;
   /** Height shadow of the surface; unset = lg. */
-  shadow?: Shadow2 | LegacyShadow | undefined;
-  /** @deprecated 1.0 value, removed in phase 5: the surface has no hue. No effect. */
-  tone?: Tone | undefined;
-  /** @deprecated 1.0 value, removed in phase 5: the surface is always the opaque raised surface. No effect. */
-  variant?: Variant | undefined;
+  shadow?: Shadow2 | undefined;
   /** Hairlines under the header and above the footer of the sectioned frame (off by default). */
   dividers?: boolean;
   open?: boolean;
@@ -99,7 +83,7 @@ const overlayClass = 'fixed inset-0 z-60 bg-scrim data-[state=open]:animate-ente
  * With title (and always at an edge) it is sectioned: header band, scrolling DialogBody, footer band.
  */
 export function Dialog({
-  open, defaultOpen, onOpenChange, modal = true, placement = 'center', kind = 'dialog', trigger, size, tone: _tone, variant: _variant, radius, shadow,
+  open, defaultOpen, onOpenChange, modal = true, placement = 'center', kind = 'dialog', trigger, size, radius, shadow,
   dividers = false, title, description, icon, footer, inline = false, showClose = false, closeLabel, className, children,
   onOpenAutoFocus, onFocusOutside, onInteractOutside, onPointerDownOutside, ...props
 }: DialogProps) {
@@ -118,7 +102,7 @@ export function Dialog({
     ...(alert && inline ? { role: 'alertdialog' } : {}),
     ...(title != null && description == null ? { 'aria-describedby': undefined } : {}),
     className: cn(
-      dialogVariants({ placement, frame, kind, size, radius: radius2(radius), shadow: shadow2(shadow) }),
+      dialogVariants({ placement, frame, kind, size, radius, shadow }),
       placement === 'center' && (inline ? 'relative' : 'fixed left-1/2 top-1/2 z-60 w-[calc(100%-var(--cs-space-32))] max-h-[calc(100%-var(--cs-space-32))] -translate-x-1/2 -translate-y-1/2'),
       edge && (inline ? 'absolute' : 'fixed'),
       placement === 'right' && (inline ? 'w-[56%]' : 'w-sheet-md max-w-[calc(100%-var(--cs-space-20))]'),

@@ -8,7 +8,6 @@ import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { Collapse } from '../../lib/motion-presets.tsx';
 import {
   accordionContentVariants, accordionGlyphVariants, accordionHeaderVariants, accordionItemVariants, accordionTriggerVariants, accordionVariants,
-  toRadius2, toShadow2, toTone2, type LegacyRadius, type LegacyShadow, type LegacyTone,
 } from './accordion.variants.ts';
 
 /** flush = hairline rows; separated = one card per item; solid, subtle, soft, outline, ghost = cards in that emphasis. */
@@ -39,11 +38,11 @@ export interface AccordionProps extends Omit<ComponentProps<'div'>, 'defaultValu
   /** flush = hairline rows (default); separated = one card per item; solid, subtle, soft, outline, ghost = cards in that emphasis. */
   variant?: AccordionVariant;
   /** Status colour family: the card face and text in a card emphasis; the icon and chevron on flush and separated. */
-  tone?: Tone2 | LegacyTone;
+  tone?: Tone2;
   /** Item corner radius. Unset: none on flush rows, md on cards. */
-  radius?: BlockRadius2 | LegacyRadius;
+  radius?: BlockRadius2;
   /** Item elevation. Unset keeps none. */
-  shadow?: Shadow2 | LegacyShadow;
+  shadow?: Shadow2;
   /** Header row height and type: xs 28 · sm 32 · md 48 (default) · lg 48 with larger type. */
   size?: AccordionSize;
   /** Space between the items: auto (8 on cards, none on flush rows) or a gap token. */
@@ -69,7 +68,7 @@ export function Accordion({ type = 'single', variant, tone, radius, shadow, size
     defaultValue: toOpenList(defaultValue),
     onChange: next => onValueChange?.(type === 'multiple' ? next : (next[0] ?? '')),
   });
-  const look: AccordionLook = { variant: v, tone: toTone2(tone), size, radius: toRadius2(radius), shadow: toShadow2(shadow), open };
+  const look: AccordionLook = { variant: v, tone, size, radius, shadow, open };
   const root = cn(accordionVariants({ variant: v, gap }), className);
   return (
     <LookCtx.Provider value={look}>

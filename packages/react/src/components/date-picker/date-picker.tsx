@@ -3,7 +3,7 @@ import * as Popover from '@radix-ui/react-popover';
 import { Calendar as CalendarIcon } from '../../icons/index.ts';
 import { useRef, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Shadow, Size, Tone, Variant } from '../../lib/common-props.ts';
+import type { Radius2, Size, Tone2, Variant } from '../../lib/common-props.ts';
 import { formatValue, parseIso, type DateValue } from '../../lib/calendar-date.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
@@ -43,13 +43,11 @@ export interface DatePickerProps extends Omit<ComponentProps<'div'>, 'defaultVal
   onValueChange?: (value: DateValue) => void;
   onOpenChange?: (open: boolean) => void;
   /** Colour family of the trigger (PickerTrigger tone). */
-  tone?: Tone | undefined;
+  tone?: Tone2 | undefined;
   /** Emphasis of the trigger (PickerTrigger variant); outline is the field look. */
   variant?: Variant | undefined;
-  /** Corner radius of the trigger; unset = xl. */
-  radius?: Radius | undefined;
-  /** Elevation of the trigger; unset = none. */
-  shadow?: Shadow | undefined;
+  /** Corner radius of the trigger; unset keeps the field corner (md). */
+  radius?: Radius2 | undefined;
   /** Trigger height step (PickerTrigger size); also the gap to the inline panel (xs 8, sm 12, md and lg 16). */
   size?: Size | undefined;
 }
@@ -57,7 +55,7 @@ export interface DatePickerProps extends Omit<ComponentProps<'div'>, 'defaultVal
 /** Field-looking trigger that opens a Calendar panel. Wrap in Field for the label. */
 export function DatePicker({
   mode = 'range', value, defaultValue, open, defaultOpen, placeholder = 'Select a date', shortcuts, today, disabled, invalid, name, inline = false, formatRangeLength = defaultRangeLength,
-  onValueChange, onOpenChange, tone, variant, radius, shadow, size, className, onKeyDown, ...props
+  onValueChange, onOpenChange, tone, variant, radius, size, className, onKeyDown, ...props
 }: DatePickerProps) {
   const field = useFieldContext();
   const [val, setVal] = useControllableState<DateValue | null>({ value, defaultValue: defaultValue ?? null, onChange: v => { if (v != null) onValueChange?.(v); } });
@@ -81,7 +79,7 @@ export function DatePicker({
 
   const trigger = (
     <PickerTrigger
-      ref={triggerRef} data-slot="date-picker-trigger" tone={tone} variant={variant} radius={radius} shadow={shadow} size={size} indicator="dropdown" leading={<CalendarIcon />} placeholder={placeholder}
+      ref={triggerRef} data-slot="date-picker-trigger" tone={tone} variant={variant} radius={radius} size={size} indicator="dropdown" leading={<CalendarIcon />} placeholder={placeholder}
       open={isOpen} invalid={invalid ?? field?.invalid} disabled={disabled ?? field?.disabled} id={field?.id}
       aria-haspopup="dialog" aria-describedby={field?.describedBy}
       aria-labelledby={field ? `${field.id}-label ${field.id}` : undefined}

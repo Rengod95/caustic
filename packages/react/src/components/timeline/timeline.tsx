@@ -14,7 +14,6 @@ import {
   timelineMarkerTimeVariants, timelineMarkerVariants, timelineNodeVariants, timelineNoteVariants, timelineQuoteVariants, timelineRowDetailVariants,
   timelineRowListVariants, timelineRowNodeVariants, timelineRowSpineVariants, timelineRowTimeVariants, timelineRowTitleVariants,
   timelineRowVariants, timelineSpineVariants, timelineStrongVariants, timelineTimeVariants, timelineTitleVariants, timelineVariants,
-  toRadius2, toShadow2, toTone2, type LegacyRadius, type LegacyShadow, type LegacyTone,
 } from './timeline.variants.ts';
 
 type Restore = 'none' | 'item' | 'footer';
@@ -64,13 +63,13 @@ export interface TimelineProps extends Omit<ComponentProps<'div'>, 'defaultValue
   /** Restore is activated (footer), or confirmed (item; activated when the item has no confirmMessage). */
   onRestore?: (event: MouseEvent<HTMLButtonElement>) => void;
   /** Colour of the emphasis of each mark (the selected node, the chosen row, the icon disc). neutral is ink. An entry can override it. */
-  tone?: Tone2 | LegacyTone;
+  tone?: Tone2;
   /** Emphasis of each mark: solid, subtle, soft, outline or ghost. An entry can override it. */
   variant?: Variant2;
   /** Corner radius of the frame. Unset there is no frame: the spine is the structure. */
-  radius?: BlockRadius2 | LegacyRadius;
+  radius?: BlockRadius2;
   /** Elevation of the frame, for a timeline that floats (in a side panel or popover). Unset is flat. */
-  shadow?: Shadow2 | LegacyShadow;
+  shadow?: Shadow2;
   /** Size of every entry. */
   size?: TimelineSize;
 }
@@ -106,8 +105,8 @@ export function Timeline({
     if (next.dataset.itemId !== undefined) setCurrent(next.dataset.itemId);
   };
   return (
-    <TimelineContext.Provider value={{ tone: toTone2(tone), variant, size, single, restore, value: current, select: setCurrent, restoreLabel: label, cancelLabel, restoreDisabled, onRestore, settled, relayout }}>
-      <div data-slot="timeline" data-selection-mode={selectionMode} className={cn(timelineVariants({ radius: toRadius2(radius), shadow: toShadow2(shadow) }), className)} {...props}>
+    <TimelineContext.Provider value={{ tone, variant, size, single, restore, value: current, select: setCurrent, restoreLabel: label, cancelLabel, restoreDisabled, onRestore, settled, relayout }}>
+      <div data-slot="timeline" data-selection-mode={selectionMode} className={cn(timelineVariants({ radius, shadow }), className)} {...props}>
         <ol
           ref={listRef} role={single ? 'listbox' : undefined} aria-label={ariaLabel} data-slot="timeline-list"
           className={cn(timelineListVariants(), single && timelineRowListVariants())} onKeyDown={single ? onKeyDown : undefined}
@@ -140,7 +139,7 @@ export interface TimelineItemProps extends Omit<ComponentProps<'li'>, 'title'> {
   /** Glyph for an icon disc in the marker column (system events); use instead of marker. */
   icon?: ReactNode;
   /** Colour family of this entry's mark (icon disc, selected node, row); defaults to the timeline tone. */
-  tone?: Tone2 | LegacyTone;
+  tone?: Tone2;
   /** Emphasis of this entry's mark; defaults to the timeline variant. */
   variant?: Variant2;
   /** Title ("Caustic · spacing and radius"). */
@@ -184,7 +183,7 @@ function NodeItem({
   selected: selectedProp, confirmMessage, defaultConfirming = false, children, className, ...props
 }: TimelineItemProps) {
   const ctx = useContext(TimelineContext);
-  const tone: Tone2 = toTone2(itemTone) ?? ctx.tone ?? 'neutral';
+  const tone: Tone2 = itemTone ?? ctx.tone ?? 'neutral';
   const variant = itemVariant ?? ctx.variant ?? 'outline';
   const size = ctx.size ?? 'md';
   const selected = selectedProp ?? (itemId != null && ctx.value === itemId);
@@ -261,7 +260,7 @@ function RowItem({
   selected: selectedProp, confirmMessage: _confirm, defaultConfirming: _open, children, className, onClick, onKeyDown, ...props
 }: TimelineItemProps) {
   const ctx = useContext(TimelineContext);
-  const tone: Tone2 = toTone2(itemTone) ?? ctx.tone ?? 'neutral';
+  const tone: Tone2 = itemTone ?? ctx.tone ?? 'neutral';
   const variant = itemVariant ?? ctx.variant ?? 'ghost';
   const size = ctx.size ?? 'md';
   const chosen = selectedProp ?? ctx.value === itemId;
@@ -300,7 +299,7 @@ function MarkerItem({
   selected: selectedProp, confirmMessage: _confirm, defaultConfirming: _open, children, className, ...props
 }: TimelineItemProps) {
   const ctx = useContext(TimelineContext);
-  const tone: Tone2 = toTone2(itemTone) ?? ctx.tone ?? 'neutral';
+  const tone: Tone2 = itemTone ?? ctx.tone ?? 'neutral';
   const variant = itemVariant ?? ctx.variant ?? 'soft';
   const size = ctx.size ?? 'md';
   const selected = selectedProp ?? (itemId != null && ctx.value === itemId);

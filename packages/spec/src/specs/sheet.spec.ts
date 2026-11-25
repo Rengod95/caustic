@@ -6,7 +6,7 @@ export default defineSpec({
   category: 'overlay',
   status: 'ready',
   purpose: 'A panel attached to the right or bottom edge for a secondary task that keeps the page visible behind a scrim: filters, settings and a short sharing flow. placement="right" is the side sheet; placement="bottom" is the bottom sheet with a grabber.',
-  description: 'Sheet renders <Dialog placement={placement} showClose closeLabel="Close" … /> and carries data-slot="sheet" on the surface. It has no surface, overlay or band implementation of its own: the edge placement, the header, body and footer bands, the grabber, dividers, size, radius and shadow are specified by Dialog (placement right and bottom). placement is the 2.0 name; side is the 1.0 name, still accepted, and placement wins when both are set.',
+  description: 'Sheet renders <Dialog placement={placement} showClose closeLabel="Close" … /> and carries data-slot="sheet" on the surface. It has no surface, overlay or band implementation of its own: the edge placement, the header, body and footer bands, the grabber, dividers, size, radius and shadow are specified by Dialog (placement right and bottom).',
   role: 'dialog',
   slots: [
     { name: 'root', el: 'div', role: 'dialog', description: 'The Dialog surface at placement, re-tagged data-slot="sheet": surface-raised with shadow lg by default. Right: lg radius on every corner. Bottom: xl top corners and lg bottom corners. Its parts keep the dialog-* slot names (dialog-header, dialog-title, dialog-body, dialog-footer, dialog-close, dialog-grabber, dialog-overlay).' },
@@ -21,8 +21,7 @@ export default defineSpec({
     open: { props: { open: true, inline: true } },
   },
   props: {
-    placement: { type: "'right' | 'bottom'", default: 'right', description: 'Edge the sheet attaches to: right (side sheet) or bottom (bottom sheet with the grabber). Wins over side.' },
-    side: { type: "'right' | 'bottom'", description: 'Deprecated 1.0 name of placement, removed in phase 5. Still accepted; placement wins when both are set.' },
+    placement: { type: "'right' | 'bottom'", default: 'right', description: 'Edge the sheet attaches to: right (side sheet) or bottom (bottom sheet with the grabber).' },
     radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'lg', description: 'Corner radius. Unset = the placement radius (right lg; bottom xl on the top corners, lg below).' },
     shadow: { type: "'none' | 'sm' | 'md' | 'lg'", default: 'lg', description: 'Height shadow of the surface.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Steps the band padding, the body gap and the title: xs for a short list, md (default) for forms, lg for a roomier sheet.' },

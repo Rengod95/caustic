@@ -1,12 +1,22 @@
 'use client';
 import type { ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { BlockRadius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { Kbd } from '../kbd/index.ts';
 import { canvasHintVariants } from './canvas-hint.variants.ts';
 
-/** Common props: variant / tone the strip (solid = thick glass, own), radius / shadow its box, size height and type. */
-export interface CanvasHintProps extends ComponentProps<'div'>, CommonProps {}
+export interface CanvasHintProps extends ComponentProps<'div'> {
+  /** Status colour of the strip: the wash, the edge or the text of the tone. neutral is ink. */
+  tone?: Tone2 | undefined;
+  /** solid (default) = raised fill with the height shadow; subtle = soft face with a 1px inside edge; soft = soft face; outline = a 1px edge; ghost = no strip. */
+  variant?: Variant2 | undefined;
+  /** Corner radius of the strip; unset is md. */
+  radius?: BlockRadius2 | undefined;
+  /** Height shadow of the strip; unset is md. */
+  shadow?: Shadow2 | undefined;
+  /** Height, padding, gap and type: xs, sm, md (default), lg. */
+  size?: 'xs' | 'sm' | 'md' | 'lg' | undefined;
+}
 
 /** The key hints shown at the bottom of the canvas while a gesture runs. The canvas host centers it, 14px above the bottom edge. */
 export function CanvasHint({ tone, variant, radius, shadow, size, className, ...props }: CanvasHintProps) {

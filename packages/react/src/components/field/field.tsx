@@ -2,9 +2,9 @@
 import { Check, CircleAlert, TriangleAlert } from '../../icons/index.ts';
 import { useId, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Shadow, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { Tone2, Variant2 } from '../../lib/common-props.ts';
 import { FieldContext } from './field-context.ts';
-import { fieldFrameClass, fieldHintVariants, fieldIconVariants, fieldLabelVariants, fieldMessageVariants, fieldTone, fieldVariants, type FieldSize, type LegacyFieldTone } from './field.variants.ts';
+import { fieldHintVariants, fieldIconVariants, fieldLabelVariants, fieldMessageVariants, fieldVariants, type FieldSize } from './field.variants.ts';
 
 export interface FieldProps extends Omit<ComponentProps<'div'>, 'children'> {
   label?: ReactNode;
@@ -35,13 +35,9 @@ export interface FieldProps extends Omit<ComponentProps<'div'>, 'children'> {
   controlId?: string;
   children?: ReactNode;
   /** Colour family of the hint (error, warning and success keep their own). */
-  tone?: Tone2 | LegacyFieldTone | undefined;
+  tone?: Tone2 | undefined;
   /** Emphasis of the hint; ghost (default) is the plain tertiary line, the others box it. */
   variant?: Variant2 | undefined;
-  /** @deprecated 1.0 prop, removed in phase 5. Corner radius of the root; not in the spec. */
-  radius?: Radius | undefined;
-  /** @deprecated 1.0 prop, removed in phase 5. Elevation of the root; not in the spec. */
-  shadow?: Shadow | undefined;
   /** Gap and label type: xs and sm use the caption label, md (default) and lg the body label; the control keeps its own size. */
   size?: FieldSize | undefined;
 }
@@ -49,7 +45,7 @@ export interface FieldProps extends Omit<ComponentProps<'div'>, 'children'> {
 const message = fieldMessageVariants();
 const icon = fieldIconVariants();
 
-export function Field({ label, hint, hintIcon, error, warning, success, required = false, optional = false, optionalLabel, optionalPlacement = 'label', count, overLimit = false, group = false, disabled = false, controlId, tone, variant, radius, shadow, size, className, children, ...props }: FieldProps) {
+export function Field({ label, hint, hintIcon, error, warning, success, required = false, optional = false, optionalLabel, optionalPlacement = 'label', count, overLimit = false, group = false, disabled = false, controlId, tone, variant, size, className, children, ...props }: FieldProps) {
   const auto = useId();
   const id = controlId ?? `field-${auto}`;
   const labelId = `${id}-label`;
@@ -64,7 +60,7 @@ export function Field({ label, hint, hintIcon, error, warning, success, required
         role={group ? 'group' : undefined}
         aria-labelledby={group && label ? labelId : undefined}
         aria-describedby={group ? messageId : undefined}
-        className={cn(fieldVariants({ size }), fieldFrameClass(radius, shadow), className)}
+        className={cn(fieldVariants({ size }), className)}
         {...props}
       >
         {(label || count) && (
@@ -86,7 +82,7 @@ export function Field({ label, hint, hintIcon, error, warning, success, required
         ) : showSuccess ? (
           <span data-slot="field-success" id={`${id}-success`} className={cn(message, 'text-success-text')}><span data-slot="field-icon" aria-hidden className={icon}><Check /></span>{success}</span>
         ) : hint ? (
-          <span data-slot="field-hint" id={`${id}-hint`} className={cn(fieldHintVariants({ tone: fieldTone(tone), variant }))}>{hintIcon != null && <span data-slot="field-icon" aria-hidden className={icon}>{hintIcon}</span>}{hint}</span>
+          <span data-slot="field-hint" id={`${id}-hint`} className={cn(fieldHintVariants({ tone: tone ?? 'neutral', variant }))}>{hintIcon != null && <span data-slot="field-icon" aria-hidden className={icon}>{hintIcon}</span>}{hint}</span>
         ) : null}
       </div>
     </FieldContext.Provider>

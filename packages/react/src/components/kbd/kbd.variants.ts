@@ -57,36 +57,3 @@ export const kbdVariants = cva('inline-flex items-center justify-center gap-2 fo
 
 export type KbdVariantProps = VariantProps<typeof kbdVariants>;
 export type KbdSize = NonNullable<KbdVariantProps['size']>;
-
-// ───────────────────────── 1.0 values still accepted (deprecated, removed in phase 5)
-// The spec lists only 2.0 values. These mappers run before the cva call, so the cva only sees 2.0 keys.
-
-/** @deprecated 1.0 value, removed in phase 5. accent and agent have no 2.0 name: they read as neutral. */
-export type LegacyTone = 'accent' | 'agent';
-/** @deprecated 1.0 value, removed in phase 5. 1.0 radius names without a 2.0 name, mapped to the nearest one. */
-export type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl';
-
-export function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
-  switch (tone) {
-    case 'accent':
-    case 'agent':
-      return 'neutral';
-    default:
-      return tone;
-  }
-}
-
-export function toRadius2(radius: Radius2 | LegacyRadius | undefined): Radius2 | undefined {
-  switch (radius) {
-    case '2xs':
-      return 'xs';
-    case '2xl':
-      return 'md';
-    case '3xl':
-      return 'lg';
-    case '4xl':
-      return 'xl';
-    default:
-      return radius;
-  }
-}

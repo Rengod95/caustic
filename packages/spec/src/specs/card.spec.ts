@@ -191,7 +191,7 @@ export default defineSpec({
     { id: 'body-content', title: 'Body content', doc: 'card#body-content' },
     { id: 'footer-variations', title: 'Footer variations', doc: 'card#footer-variations' },
     { id: 'card-surface-surface-card', title: 'Surface card', doc: 'card-surface#surface-card' },
-    { id: 'card-glass-glass-card', title: 'Glass card', doc: 'card-glass#glass-card' },
+    { id: 'card-glass-glass-card', title: 'Elevated card', doc: 'card-glass#glass-card' },
     { id: 'card-outline-outline-card', title: 'Outline card', doc: 'card-outline#outline-card' },
     { id: 'card-well-well-card', title: 'Well card', doc: 'card-well#well-card' },
     { id: 'card-agent-agent-card', title: 'Agent card', doc: 'card-agent#agent-card' },

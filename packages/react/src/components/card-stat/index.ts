@@ -1,4 +1,4 @@
-export { CardStat, type CardStatProps, type CardStatSize, type LegacyCardStatSize, type LegacyCardStatVariant } from './card-stat.tsx';
+export { CardStat, type CardStatProps, type CardStatSize } from './card-stat.tsx';
 export {
   cardStatVariants, cardStatShapeVariants, cardStatDeltaVariants, cardStatSparkVariants, cardStatMarkVariants, cardStatOnVariants,
   cardStatDeltaInkVariants, cardStatArrowVariants,

@@ -1,26 +1,8 @@
 import { cva } from 'class-variance-authority';
-import { cn } from '../../lib/cn.ts';
-import { radius2Class, shadow2Class, subtleEdgeClass, type Radius, type Radius2, type Shadow, type Shadow2, type Size2, type Tone2 } from '../../lib/common-props.ts';
+import { subtleEdgeClass, type Size2 } from '../../lib/common-props.ts';
 
 /** The field sizes: the gap and the label type step. The control inside keeps its own height. */
 export type FieldSize = Exclude<Size2, 'xl'>;
-
-/** @deprecated 1.0 value, removed in phase 5. accent and agent have no 2.0 colour and read as neutral. */
-export type LegacyFieldTone = 'accent' | 'agent';
-
-export function fieldTone(tone: Tone2 | LegacyFieldTone | undefined): Tone2 {
-  return tone === 'accent' || tone === 'agent' ? 'neutral' : (tone ?? 'neutral');
-}
-
-// 1.0 radius and shadow map to the 2.0 names: radius 2xs and xs to xs, sm and md to sm, lg, xl and 2xl to md, 3xl to lg,
-// 4xl to xl; shadow 1 to sm, 2 and 3 to md, 4 and 5 to lg.
-const radiusTo2: Record<Radius, Radius2> = { none: 'none', '2xs': 'xs', xs: 'xs', sm: 'sm', md: 'sm', lg: 'md', xl: 'md', '2xl': 'md', '3xl': 'lg', '4xl': 'xl', full: 'full' };
-const shadowTo2: Record<Shadow, Shadow2> = { none: 'none', '1': 'sm', '2': 'md', '3': 'md', '4': 'lg', '5': 'lg' };
-
-/** Root classes for the 1.0 radius and shadow props, which stay accepted but are not in the spec. Unset adds nothing. */
-export function fieldFrameClass(radius: Radius | undefined, shadow: Shadow | undefined): string {
-  return cn(radius && radius2Class[radiusTo2[radius]], shadow && shadow2Class[shadowTo2[shadow]]);
-}
 
 // Gap per size: xs 4, sm 6, md 6 (the root gap), lg 8. The control inside keeps its own size.
 export const fieldVariants = cva('grid min-w-0 gap-6', {

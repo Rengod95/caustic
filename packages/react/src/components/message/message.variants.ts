@@ -1,5 +1,4 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import type { BlockRadius2, Tone2 } from '../../lib/common-props.ts';
 
 // One turn (FOUNDATION 2.0, D8). Common props style the bubble (user) or the prose panel (agent).
 // Unset keeps today's look: the user bubble is variant soft, the agent prose is variant ghost (no panel).
@@ -117,37 +116,3 @@ export const messageOrbVariants = cva('inline-flex h-lh w-12 flex-none items-cen
 export const messageActionsVariants = cva(
   'ml-auto flex h-lh items-center gap-8 opacity-0 transition-control group-hover/message:opacity-100 group-focus-within/message:opacity-100 [@media(hover:none)]:opacity-100',
 );
-
-// ───────────────────────── 1.0 values still accepted (deprecated, removed in phase 5)
-// The spec lists only 2.0 values. These mappers run before the cva call, so the cva only sees 2.0 keys.
-
-/** @deprecated 1.0 value, removed in phase 5. accent and agent have no 2.0 name: they read as neutral. */
-export type LegacyTone = 'accent' | 'agent';
-/** @deprecated 1.0 value, removed in phase 5. 1.0 radius names without a 2.0 block radius, mapped to the nearest one (full → xl). */
-export type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'full';
-
-export function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
-  switch (tone) {
-    case 'accent':
-    case 'agent':
-      return 'neutral';
-    default:
-      return tone;
-  }
-}
-
-export function toRadius2(radius: BlockRadius2 | LegacyRadius | undefined): BlockRadius2 | undefined {
-  switch (radius) {
-    case '2xs':
-      return 'xs';
-    case '2xl':
-      return 'md';
-    case '3xl':
-      return 'lg';
-    case '4xl':
-    case 'full':
-      return 'xl';
-    default:
-      return radius;
-  }
-}

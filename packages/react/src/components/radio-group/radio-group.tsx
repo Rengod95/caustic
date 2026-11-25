@@ -2,11 +2,8 @@
 import { createContext, useContext, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { Gap2, Radius2, Shadow2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
-import {
-  radioGroupVariants, radioIndicatorVariants, radioItemVariants, radioLabelVariants, radioNameVariants,
-  toRadius2, toShadow2, toTone2, type LegacyRadius, type LegacyShadow, type LegacyTone,
-} from './radio-group.variants.ts';
+import type { Gap2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import { radioGroupVariants, radioIndicatorVariants, radioItemVariants, radioLabelVariants, radioNameVariants } from './radio-group.variants.ts';
 
 /** The circle has no xl step. */
 type RadioSize = Exclude<Size2, 'xl'>;
@@ -19,8 +16,6 @@ interface Ctx {
   stop: string | null | undefined;
   tone: Tone2 | undefined;
   variant: Variant2 | undefined;
-  radius: Radius2 | undefined;
-  shadow: Shadow2 | undefined;
   size: RadioSize | undefined;
 }
 const RadioCtx = createContext<Ctx | null>(null);
@@ -35,16 +30,12 @@ export interface RadioGroupProps extends Omit<ComponentProps<'div'>, 'onChange' 
   disabled?: boolean;
   orientation?: 'horizontal' | 'vertical';
   /** Colour of the checked circle. neutral is ink; a status tone takes the status colour. */
-  tone?: Tone2 | LegacyTone;
+  tone?: Tone2;
   variant?: Variant2;
   size?: RadioSize;
-  /** @deprecated 1.0 value, removed in phase 5. A radius only reshapes the circle when set. Not in the spec. */
-  radius?: Radius2 | LegacyRadius;
-  /** @deprecated 1.0 value, removed in phase 5. Not in the spec. */
-  shadow?: Shadow2 | LegacyShadow;
 }
 
-export function RadioGroup({ value, defaultValue = '', onValueChange, disabled = false, orientation = 'vertical', tone, variant, radius, shadow, size, gap, className, children, ...props }: RadioGroupProps) {
+export function RadioGroup({ value, defaultValue = '', onValueChange, disabled = false, orientation = 'vertical', tone, variant, size, gap, className, children, ...props }: RadioGroupProps) {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
   // One Tab stop (WAI-ARIA radio group, owner 2026-10-28 proposal C): the checked enabled item, or the first enabled item
@@ -68,7 +59,7 @@ export function RadioGroup({ value, defaultValue = '', onValueChange, disabled =
     next?.focus(); if (next?.dataset.value) setCurrent(next.dataset.value);
   };
   return (
-    <RadioCtx.Provider value={{ value: current, select: setCurrent, disabled, stop, tone: toTone2(tone), variant, radius: toRadius2(radius), shadow: toShadow2(shadow), size }}>
+    <RadioCtx.Provider value={{ value: current, select: setCurrent, disabled, stop, tone, variant, size }}>
       <div ref={ref} role="radiogroup" data-slot="radio-group" aria-orientation={orientation} aria-disabled={disabled || undefined} onKeyDown={onKeyDown}
         className={cn(radioGroupVariants({ orientation, size, gap }), className)} {...props}>
         {children}
@@ -95,7 +86,7 @@ export function RadioGroupItem({ value, disabled, className, children, descripti
       type="button" role="radio" data-slot="radio-group-item" data-value={value} data-state={checked ? 'checked' : 'unchecked'}
       aria-checked={checked} tabIndex={tabStop ? 0 : -1} disabled={off}
       onClick={() => ctx?.select(value)}
-      className={cn(radioItemVariants({ tone: ctx?.tone, variant: ctx?.variant, size: ctx?.size, radius: ctx?.radius ?? null, shadow: ctx?.shadow ?? null }), className)}
+      className={cn(radioItemVariants({ tone: ctx?.tone, variant: ctx?.variant, size: ctx?.size }), className)}
       {...props}
     >
       {checked && <span data-slot="radio-group-indicator" aria-hidden className={radioIndicatorVariants({ size: ctx?.size })} />}

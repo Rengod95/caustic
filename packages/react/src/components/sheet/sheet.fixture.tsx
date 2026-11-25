@@ -20,7 +20,7 @@ export default defineFixture({
   id: 'sheet',
   // The stage follows the edge: a bottom sheet gets the short wide stage, a right sheet the side stage.
   render: props => {
-    const edge = props.placement ?? props.side;
+    const edge = props.placement;
     return (
       <div className={edge === 'bottom' ? bottomStage : caseStage}>
         {scrim}

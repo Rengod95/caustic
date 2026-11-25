@@ -9,8 +9,7 @@ import {
   choiceGroupAnswerDescriptionVariants, choiceGroupAnswerIndicatorVariants, choiceGroupAnswerVariants, choiceGroupCardDescriptionVariants,
   choiceGroupCardIndicatorVariants, choiceGroupCardTitleVariants, choiceGroupCardVariants, choiceGroupCheckVariants, choiceGroupPriceUnitVariants,
   choiceGroupPriceVariants, choiceGroupQuestionVariants, choiceGroupTileDescriptionVariants, choiceGroupTileIconVariants, choiceGroupTileVariants,
-  choiceGroupVariants, toLayout, toRadius2, toShadow2, toTone2, type ChoiceLayout, type ChoiceSelection, type LegacyLayout, type LegacyRadius,
-  type LegacyShadow, type LegacyTone,
+  choiceGroupVariants, type ChoiceLayout, type ChoiceSelection,
 } from './choice-group.variants.ts';
 
 type ChoiceType = 'single' | 'multiple';
@@ -44,9 +43,7 @@ const GroupCtx = createContext<Ctx>({
  */
 export interface ChoiceGroupProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'dir'> {
   /** card = whole-card options with a title, description and price · tile = a grid of equal tiles that invert when chosen · answer = rows of an indicator, a label and a hint under a question. */
-  layout?: ChoiceLayout | LegacyLayout;
-  /** @deprecated 1.0 name of layout, removed in phase 5. Read when layout is unset. */
-  appearance?: ChoiceLayout;
+  layout?: ChoiceLayout;
   /** single = a radiogroup (one value) · multiple = a group of checkboxes (a list of values). */
   type?: ChoiceType;
   value?: string | string[];
@@ -57,7 +54,7 @@ export interface ChoiceGroupProps extends Omit<ComponentProps<'div'>, 'defaultVa
   /** Space between items: auto (the layout's own gap) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24. */
   gap?: Gap2;
   /** Colour of the checked mark and of a tile's status face; under selection tint, of the chosen face too. neutral is ink. */
-  tone?: Tone2 | LegacyTone;
+  tone?: Tone2;
   variant?: Variant2;
   /** How the chosen item is marked. invert (default): an ink face with paper text. tint: a soft tone face with a stronger
    *  edge and no inversion, for a short list of choices where an ink block would be too loud. */
@@ -66,8 +63,8 @@ export interface ChoiceGroupProps extends Omit<ComponentProps<'div'>, 'defaultVa
   columns?: Columns;
   /** Tile: corner check on the chosen tile. false (default): the inversion alone marks it; a chosen disabled tile always shows it. */
   check?: boolean;
-  radius?: BlockRadius2 | LegacyRadius;
-  shadow?: Shadow2 | LegacyShadow;
+  radius?: BlockRadius2;
+  shadow?: Shadow2;
   size?: ChoiceSize;
   /** Labels the group and renders above the items in the voice serif (the agent's question). */
   question?: ReactNode;
@@ -77,10 +74,10 @@ const ARROWS: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft:
 
 /** One or several choices from a set, as cards, tiles or answer rows. One radiogroup (or checkbox group) with roving focus. */
 export function ChoiceGroup({
-  layout, appearance, type = 'single', value, defaultValue, onValueChange, disabled = false, columns, check = false, gap, question,
+  layout, type = 'single', value, defaultValue, onValueChange, disabled = false, columns, check = false, gap, question,
   tone, variant, radius, shadow, size, selection = 'invert', className, onKeyDown, children, ...props
 }: ChoiceGroupProps) {
-  const resolved = toLayout(layout, appearance);
+  const resolved: ChoiceLayout = layout ?? 'card';
   const [current, setCurrent] = useControllableState<string | string[]>({ value, defaultValue: defaultValue ?? (type === 'single' ? '' : []), onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
   const questionId = useId();
@@ -106,7 +103,7 @@ export function ChoiceGroup({
   const cols = columns ?? (resolved === 'tile' ? '4' : 'auto');
   const named = question != null && props['aria-label'] == null && props['aria-labelledby'] == null;
   return (
-    <GroupCtx.Provider value={{ layout: resolved, type, value: current, select, disabled, check, tone: toTone2(tone), variant, radius: toRadius2(radius), shadow: toShadow2(shadow), size, selection }}>
+    <GroupCtx.Provider value={{ layout: resolved, type, value: current, select, disabled, check, tone, variant, radius, shadow, size, selection }}>
       <div
         ref={ref} role={type === 'single' ? 'radiogroup' : 'group'} aria-disabled={disabled || undefined} aria-labelledby={named ? questionId : undefined}
         data-slot="choice-group" data-layout={resolved} data-type={type} data-columns={cols}
@@ -149,7 +146,7 @@ export function ChoiceGroupItem({ value, title, description, icon, price, priceU
   if (ctx.layout === 'card') {
     return (
       <CardChoice
-        data-slot="choice-group-item" {...common} type={role} checked={checked} variant="plain" data-variant={ctx.variant ?? 'outline'}
+        data-slot="choice-group-item" {...common} type={role} checked={checked} variant="ghost" data-variant={ctx.variant ?? 'outline'}
         className={cn(choiceGroupCardVariants({ variant: ctx.variant, size: ctx.size, radius: ctx.radius, shadow: ctx.shadow, selection: ctx.selection, tone }), className)}
         onClick={choose} {...props}
       >

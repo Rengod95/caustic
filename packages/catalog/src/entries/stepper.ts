@@ -15,6 +15,6 @@ export default defineEntry({
   ],
   guidance: [
     'It only shows progress; pair it with buttons or tabs for moving between steps.',
-    'Pass live to show the app\'s own working mark on the current step; tone="agent" makes the checklist now mark move.',
+    'Pass live to show the app\'s own working mark on the current step; that mark moves only while the step is busy.',
   ],
 });

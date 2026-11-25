@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { gap2Class, radius2Class, subtleEdgeClass, type BlockRadius2, type Tone2 } from '../../lib/common-props.ts';
+import { gap2Class, radius2Class, subtleEdgeClass } from '../../lib/common-props.ts';
 
 // Foundation 2.0 (D8). The inline surface is the List surface: a surface fill with a 1px inset border-subtle hairline, no
 // elevation, never glass (P1). The variant is the surface emphasis and the tone its colour (D8 2-1):
@@ -9,37 +9,6 @@ import { gap2Class, radius2Class, subtleEdgeClass, type BlockRadius2, type Tone2
 //   outline  surface with the hairline (hued: the tone edge); the default
 //   ghost    no fill or edge; the row dividers stay
 // gap is the space between the rows; auto keeps them flush, divided by the hairlines.
-
-/** @deprecated 1.0 tones with no 2.0 name, read as ink (neutral). Removed in phase 5. */
-export type ListDescriptionLegacyTone = 'accent' | 'agent';
-/** @deprecated 1.0 radius names, mapped to the nearest 2.0 container radius (2xs→xs, 2xl→md, 3xl→lg, 4xl→xl; a full pill reads as xl). Removed in phase 5. */
-export type ListDescriptionLegacyRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'full';
-
-export function toListDescriptionTone(tone: Tone2 | ListDescriptionLegacyTone | undefined): Tone2 | undefined {
-  switch (tone) {
-    case 'accent':
-    case 'agent':
-      return 'neutral';
-    default:
-      return tone;
-  }
-}
-
-export function toListDescriptionRadius(radius: BlockRadius2 | ListDescriptionLegacyRadius | undefined): BlockRadius2 | undefined {
-  switch (radius) {
-    case '2xs':
-      return 'xs';
-    case '2xl':
-      return 'md';
-    case '3xl':
-      return 'lg';
-    case '4xl':
-    case 'full':
-      return 'xl';
-    default:
-      return radius;
-  }
-}
 
 /** The surface. Its face and edge come from variant × tone; each combination sets one face and at most one edge. */
 export const listDescriptionVariants = cva('m-0 grid w-full overflow-hidden font-ui text-text', {

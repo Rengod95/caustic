@@ -3,10 +3,9 @@ import * as HC from '@radix-ui/react-hover-card';
 import * as P from '@radix-ui/react-popover';
 import { createContext, useContext, useEffect, useId, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Radius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { ToneScopeContext } from '../../lib/tone-scope.ts';
-import type { LegacyRadius, LegacyShadow, LegacyTone } from '../menu/menu.variants.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { popoverArrow, popoverTriggerClass, popoverVariants, type PopoverSize } from './popover.variants.ts';
@@ -16,13 +15,13 @@ type Align = 'start' | 'center' | 'end';
 
 export interface PopoverProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** Status colour: the rim (solid, outline, ghost) or the wash (soft). Default neutral. */
-  tone?: Tone2 | LegacyTone;
+  tone?: Tone2;
   /** Panel emphasis: solid (default), subtle, soft, outline or ghost. */
   variant?: Variant2;
   /** Corner radius of the panel. Default md. */
-  radius?: BlockRadius2 | LegacyRadius;
+  radius?: BlockRadius2;
   /** Elevation of the panel. Default md; a ghost panel defaults to none. */
-  shadow?: Shadow2 | LegacyShadow;
+  shadow?: Shadow2;
   /** Panel width and inset. Default md. */
   size?: PopoverSize;
   /** How it opens: press (Popover) or hover/focus (HoverCard). */

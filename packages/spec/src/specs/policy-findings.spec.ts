@@ -78,7 +78,7 @@ export default defineSpec({
   examples: [{ id: 'policy-findings', title: 'Policy findings', doc: 'policy-findings#policy-findings' }],
   usage: [
     'Fixture render(props): summary { errors: 1, warnings: 2, passes: 38 } and four findings. (1) error "Literal color in a component", location "Button / Ghost › hover › fill", action Button agent soft xs "Fix". (2) warning "Radius not concentric", location "Card › Media · 16 inside 12", action Button neutral soft xs "Show". (3) warning "Deprecated token in use", location "color/brand/legacy × 4", action Button neutral soft xs "Migrate". (4) pass "All text meets AA", location "42 pairs · 3 themes", no action. Item-level props (severity) apply to the FIRST finding in probes.',
-    'The summary chips are Chip appearance soft, tone danger / warning / success, size sm, with the exact text "1 error", "2 warnings", "38 pass" (singular and plural from the counts).',
+    'The summary chips are Chip variant soft, tone danger / warning / success, size sm, with the exact text "1 error", "2 warnings", "38 pass" (singular and plural from the counts).',
     'Example reproduces the whole section at its natural width; the "FoundationPolicyPanel" caption is hidden in the frame.',
     'The agent tone of Fix (agent soft) comes from Button; it is the only agent light here and is why flags.agent is true.',
     'The specimen\'s title weight is an inline 500; the middle dots and the angle-quote separators in locations are plain characters: "›" (U+203A) and "·" (U+00B7).',

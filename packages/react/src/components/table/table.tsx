@@ -4,11 +4,8 @@ import type { ComponentProps, CSSProperties, KeyboardEvent, MouseEvent, ReactNod
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { Checkbox } from '../checkbox/checkbox.tsx';
-import type { BlockRadius2, Radius2, Tone2 } from '../../lib/common-props.ts';
-import {
-  resolveTableRadius, resolveTableSize, resolveTableTone, resolveTableVariant, tableCellVariants, tableHeadingVariants, tableRowVariants, tableVariants,
-  type TableLegacyRadius, type TableLegacySize, type TableLegacyTone, type TableLegacyVariant, type TableSize, type TableVariant,
-} from './table.variants.ts';
+import type { BlockRadius2, Tone2 } from '../../lib/common-props.ts';
+import { tableCellVariants, tableHeadingVariants, tableRowVariants, tableVariants, type TableSize, type TableVariant } from './table.variants.ts';
 
 export interface TableColumn {
   key: string;
@@ -58,13 +55,13 @@ export interface TableProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** Caps the scroll area height in px; the body then scrolls under the sticky header. Unset, the table grows with its rows. */
   maxHeight?: number;
   /** Status colour of the container edge (outline, subtle) or fill (subtle, soft). Neutral is the hairline colour. */
-  tone?: Tone2 | TableLegacyTone;
+  tone?: Tone2;
   /** outline: surface with a 1px edge (default); subtle: tone fill with a 1px tone edge; soft: tone fill; ghost: no fill, no edge. */
-  variant?: TableVariant | TableLegacyVariant;
+  variant?: TableVariant;
   /** Container corner by radius token. Default md, the corner of a card. */
-  radius?: BlockRadius2 | TableLegacyRadius;
+  radius?: BlockRadius2;
   /** Row height and type: sm 28, md 32 (default, row-md), lg 36, xl 40. */
-  size?: TableSize | TableLegacySize;
+  size?: TableSize;
 }
 
 const pageButton = 'inline-flex h-control-lg min-w-control-lg items-center justify-center gap-4 rounded-sm px-8 text-body tabular-nums text-text-secondary outline-none transition-control press hover:bg-fill-hover hover:text-text focus-visible:shadow-focus [&_svg]:size-icon-sm';
@@ -103,7 +100,7 @@ export function Table({
   const pager = page != null && pageCount != null;
   const footerSummary = summary ?? (selectable ? `${rows.filter(r => selected.includes(r.id)).length} of ${rows.length} selected` : null);
   const hasFooter = footerSummary != null || pager;
-  const sizeOf = resolveTableSize(size) ?? 'md';
+  const sizeOf = size ?? 'md';
   const heading = tableHeadingVariants({ size: sizeOf, dividers });
   const cell = tableCellVariants({ size: sizeOf });
   const colWidth = (w?: number): CSSProperties | undefined => (w == null ? undefined : { '--col-w': `${w}px` } as CSSProperties);
@@ -112,7 +109,7 @@ export function Table({
     <div
       data-slot="table"
       data-size={sizeOf}
-      className={cn(tableVariants({ tone: resolveTableTone(tone), variant: resolveTableVariant(variant), radius: resolveTableRadius(radius) }), className)}
+      className={cn(tableVariants({ tone, variant, radius }), className)}
       {...props}
     >
       {toolbar != null && <div data-slot="table-toolbar" className="flex flex-wrap items-center gap-8 border-b border-border-subtle px-12 py-10">{toolbar}</div>}

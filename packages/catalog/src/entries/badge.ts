@@ -15,7 +15,7 @@ export default defineEntry({
   ],
   guidance: [
     'Keep the label to a word or a count.',
-    'tone="agent" is for things the agent made or did.',
+    'Say in the label when an agent made or did something; a badge takes no agent colour.',
     'It is not interactive; wrap it in a button when it must be clickable.',
   ],
 });

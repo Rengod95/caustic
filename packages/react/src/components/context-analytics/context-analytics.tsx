@@ -1,19 +1,16 @@
 'use client';
 import { createContext, useContext, type ComponentProps, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { shadow2Class, type BlockRadius2, type Shadow2, type Size2, type Tone2, type Variant2 } from '../../lib/common-props.ts';
+import { type BlockRadius2, type Size2, type Tone2, type Variant2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import {
   contextAnalyticsComposition, contextAnalyticsLegend, contextAnalyticsLegendItem, contextAnalyticsLegendSwatch,
   contextAnalyticsRound, contextAnalyticsRoundButton, contextAnalyticsRoundOut, contextAnalyticsRounds, contextAnalyticsSegment,
   contextAnalyticsSummary, contextAnalyticsSummaryRound, contextAnalyticsSummaryShare, contextAnalyticsVariants,
-  toBlockRadius2, toShadow2, toTone2, type LegacyRadius, type LegacyShadow, type LegacyTone,
 } from './context-analytics.variants.ts';
 
 /** The series of a composition part (its chart colour). */
 export type ContextAnalyticsSeries = 'scene' | 'tokens' | 'transcript' | 'tools' | 'free';
-/** @deprecated use ContextAnalyticsSeries (tone is now the common colour-family prop). */
-export type ContextAnalyticsTone = ContextAnalyticsSeries;
 
 /** The chart sizes: the figure has no xl step. */
 type ChartSize = Exclude<Size2, 'xl'>;
@@ -29,10 +26,8 @@ export interface ContextAnalyticsSegmentData {
   label: string;
   /** Percent of the window. */
   value: number;
-  /** Series colour; scene when neither series nor tone is given. */
+  /** Series colour; scene when series is not given. */
   series?: ContextAnalyticsSeries;
-  /** @deprecated use series */
-  tone?: ContextAnalyticsSeries;
 }
 
 /** Column look and corners from the figure's common props. */
@@ -67,14 +62,11 @@ export function ContextAnalyticsRound({ total, out, selected = false, className,
 export interface ContextAnalyticsSegmentProps extends Omit<ComponentProps<'i'>, 'children' | 'style'> {
   /** Series color. */
   series?: ContextAnalyticsSeries;
-  /** @deprecated use series */
-  tone?: ContextAnalyticsSeries;
   /** Percent of the window; Free takes the rest. */
   value?: number;
 }
 
-export function ContextAnalyticsSegment({ series: seriesProp, tone, value = 0, className, ...props }: ContextAnalyticsSegmentProps) {
-  const series = seriesProp ?? tone ?? 'scene';
+export function ContextAnalyticsSegment({ series = 'scene', value = 0, className, ...props }: ContextAnalyticsSegmentProps) {
   return <i data-slot="context-analytics-segment" data-series={series} className={cn(contextAnalyticsSegment({ series }), className)} {...props} style={{ '--ca-w': `${value}%` } as CSSProperties} />;
 }
 
@@ -108,30 +100,27 @@ export interface ContextAnalyticsProps extends Omit<ComponentProps<'figure'>, 'c
   /** Right summary text. */
   share?: ReactNode;
   /** Colour of the share figure: neutral is text; a status tone takes its text colour (warning when the window is nearly full). */
-  tone?: Tone2 | LegacyTone;
+  tone?: Tone2;
   /** The round columns: solid (ink), subtle (track with an edge), soft (track, default), outline (hairline), ghost (no column). */
   variant?: Variant2;
   /** Corner radius of the round columns (default sm). */
-  radius?: BlockRadius2 | LegacyRadius;
+  radius?: BlockRadius2;
   /** Row size: rounds height and bar thickness. */
   size?: ChartSize;
-  /** @deprecated 1.0 value, removed in phase 5. Not in the spec: the figure is not floating. */
-  shadow?: Shadow2 | LegacyShadow;
 }
 
 /** How much of the model context window a session uses: rounds, a summary row, the composition bar and its legend. */
 export function ContextAnalytics({
   rounds, selectedRound, defaultSelectedRound, onSelectedRoundChange, segments, series, summary, share,
   roundsLabel = 'Rounds', roundLabel = (n, p) => `Round ${n}, ${p}% of window`, freeLabel = 'Free',
-  tone, variant, radius, shadow, size, className, 'aria-label': ariaLabel, ...props
+  tone, variant, radius, size, className, 'aria-label': ariaLabel, ...props
 }: ContextAnalyticsProps) {
   const [selected, setSelected] = useControllableState<number | undefined>({ value: selectedRound, defaultValue: defaultSelectedRound, onChange: v => { if (v !== undefined) onSelectedRoundChange?.(v); } });
   const columns = Array.from({ length: COLUMNS }, (_, i) => rounds[i] ?? { total: 0, out: 0 });
   const withData = columns.map((r, i) => (r.total > 0 ? i : -1)).filter(i => i >= 0);
   const tabbable = selected !== undefined && withData.includes(selected) ? selected : withData[0];
-  const boxShadow = toShadow2(shadow);
 
-  const parts = segments.map((s, i) => ({ label: s.label, value: s.value, series: (i === 0 && series) || s.series || s.tone || 'scene' }));
+  const parts = segments.map((s, i) => ({ label: s.label, value: s.value, series: (i === 0 && series) || s.series || 'scene' }));
   const used = parts.reduce((n, s) => n + s.value, 0);
   const all = [...parts, { label: freeLabel, value: Math.max(0, 100 - used), series: 'free' as const }];
 
@@ -149,10 +138,10 @@ export function ContextAnalytics({
   };
 
   return (
-    <RoundCtx.Provider value={{ variant, radius: toBlockRadius2(radius) }}>
+    <RoundCtx.Provider value={{ variant, radius }}>
     <figure
       data-slot="context-analytics" aria-label={ariaLabel}
-      className={cn(contextAnalyticsVariants(), boxShadow && boxShadow !== 'none' && shadow2Class[boxShadow], className)} {...props}
+      className={cn(contextAnalyticsVariants(), className)} {...props}
     >
       <div data-slot="context-analytics-rounds" role="group" aria-label={roundsLabel} onKeyDown={move} className={contextAnalyticsRounds({ roundsSize: size })}>
         {columns.map((r, i) => r.total > 0 ? (
@@ -171,7 +160,7 @@ export function ContextAnalytics({
       </div>
       <div data-slot="context-analytics-summary" className={contextAnalyticsSummary()}>
         <span data-slot="context-analytics-summary-round" className={contextAnalyticsSummaryRound()}>{summary}</span>
-        <span data-slot="context-analytics-summary-share" className={contextAnalyticsSummaryShare({ shareTone: toTone2(tone) })}>{share}</span>
+        <span data-slot="context-analytics-summary-share" className={contextAnalyticsSummaryShare({ shareTone: tone })}>{share}</span>
       </div>
       <div
         data-slot="context-analytics-composition" role="img"

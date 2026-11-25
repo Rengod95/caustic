@@ -4,11 +4,10 @@ import { useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { DotOrb } from '../../effects/dot-orb.tsx';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { cn } from '../../lib/cn.ts';
-import { shadow2Class, type BlockRadius2, type Gap2, type Shadow2, type Size2, type Tone2 } from '../../lib/common-props.ts';
+import { type BlockRadius2, type Gap2, type Size2, type Tone2 } from '../../lib/common-props.ts';
 import {
   activityCallGlyphVariants, activityCallVariants, activityChevronVariants, activityLabelVariants, activityListVariants, activityOrbVariants,
-  activityStepGlyphVariants, activityStepVariants, activityToggleVariants, activityTreeVariants,
-  toBlockRadius2, toShadow2, toTone2, toVariant2, type ActivityVariant, type LegacyRadius, type LegacyShadow, type LegacyTone, type LegacyVariant,
+  activityStepGlyphVariants, activityStepVariants, activityToggleVariants, activityTreeVariants, type ActivityVariant,
 } from './activity-tree.variants.ts';
 
 /** The row sizes: the tree has no xl step. */
@@ -54,26 +53,23 @@ export interface ActivityTreeProps extends Omit<ComponentProps<'div'>, 'children
   /** Space between the rows: auto (the default) keeps them flush; a token sets none 0, xs 4, sm 8, md 12, lg 16, xl 24. */
   gap?: Gap2;
   /** Colour of the box and of the call glyphs. neutral is grey; a status tone takes its wash (soft, subtle) or edge (outline). */
-  tone?: Tone2 | LegacyTone;
+  tone?: Tone2;
   /** Box emphasis: ghost (default) is the bare tree; soft, subtle and outline draw the box. */
-  variant?: ActivityVariant | LegacyVariant;
+  variant?: ActivityVariant;
   /** Corner radius of the box (md by default). */
-  radius?: BlockRadius2 | LegacyRadius;
+  radius?: BlockRadius2;
   /** Row height and type: xs, sm, md (default) or lg. */
   size?: RowSize;
-  /** @deprecated 1.0 value, removed in phase 5. Not in the spec: the box is not floating. */
-  shadow?: Shadow2 | LegacyShadow;
 }
 
 const metaClass = 'text-caption tabular-nums text-text-tertiary';
 
 /** The plan as a tree with tool calls attached to the step that made them. Read-only. */
 export function ActivityTree({
-  nodes, worker, failedLabel = 'Failed', pendingLabel = 'Pending', skippedLabel = 'Skipped', gap, tone, variant, radius, shadow, size, bare = false, className, 'aria-label': ariaLabel = 'Agent activity', ...props
+  nodes, worker, failedLabel = 'Failed', pendingLabel = 'Pending', skippedLabel = 'Skipped', gap, tone, variant, radius, size, bare = false, className, 'aria-label': ariaLabel = 'Agent activity', ...props
 }: ActivityTreeProps) {
   const busy = nodes.some(n => n.kind === 'step' && n.status === 'active');
-  const boxShadow = toShadow2(shadow);
-  const boxTone = toTone2(tone) ?? 'neutral';
+  const boxTone = tone ?? 'neutral';
   const listRef = useRef<HTMLUListElement>(null);
   // Rows of the first paint stay still; a row or the worker line that appears later rises in.
   const [firstPaint] = useState(() => new Set(nodes.map(n => n.id)));
@@ -92,7 +88,7 @@ export function ActivityTree({
   return (
     <div
       data-slot="activity-tree" aria-label={ariaLabel} aria-busy={busy || undefined}
-      className={cn(activityTreeVariants({ variant: bare ? 'ghost' : toVariant2(variant), tone: boxTone, radius: toBlockRadius2(radius) }), boxShadow && boxShadow !== 'none' && shadow2Class[boxShadow], className)}
+      className={cn(activityTreeVariants({ variant: bare ? 'ghost' : variant, tone: boxTone, radius }), className)}
       {...props}
     >
       <ul ref={listRef} data-slot="activity-tree-list" role="list" className={activityListVariants({ gap })}>

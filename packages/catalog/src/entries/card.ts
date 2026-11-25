@@ -15,7 +15,7 @@ export default defineEntry({
   ],
   guidance: [
     'CardLink makes the whole card one target; CardChoice makes the whole card one choice.',
-    'variant="glass" floats over a stage; variant="agent" marks content an agent produced.',
+    'shadow="md" lifts a card over a stage; content an agent produced stays a neutral card and names its author in the text.',
     'The root sets the inset and the gap between sections; parts carry no outer padding.',
   ],
 });

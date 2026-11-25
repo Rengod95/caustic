@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radius2Class, shadow2Class, subtleEdgeClass, type BlockRadius2, type Shadow2, type Size2, type Tone2 } from '../../lib/common-props.ts';
+import { radius2Class, shadow2Class, subtleEdgeClass, type Size2 } from '../../lib/common-props.ts';
 
 // The toolbar is one opaque capsule (FOUNDATION 깊이: no glass, no translucent fill). Each variant value is one class set,
 // so no two classes set the same property. A status tone takes the edge or wash of the value; neutral is the plain capsule.
@@ -10,60 +10,8 @@ import { radius2Class, shadow2Class, subtleEdgeClass, type BlockRadius2, type Sh
 //   ghost   transparent, no shadow (the items float on the canvas). A ghost has no surface, so tone has no effect.
 // Popover and menu draw a ghost panel raised; a toolbar ghost stays open on purpose, so its items float on the canvas.
 
-/** @deprecated 1.0 values, removed in phase 5. accent and agent have no 2.0 colour and read as neutral. */
-export type LegacyTone = 'accent' | 'agent';
-/** @deprecated 1.0 values, removed in phase 5. toolbar was the 14px capsule corner (md); 2xs, 2xl, 3xl, 4xl and full map to the nearest 2.0 radius. */
-export type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'full' | 'toolbar';
-/** @deprecated 1.0 values, removed in phase 5. 1 to sm, 2 and 3 to md, 4 and 5 to lg. An unset shadow is md (4 read as md at size md). */
-export type LegacyShadow = '1' | '2' | '3' | '4' | '5';
-
 /** The bar sizes: 2.0 sizes without xl. */
 export type FloatingBarSize = Exclude<Size2, 'xl'>;
-
-/** Maps a 1.0 tone to the nearest 2.0 tone. */
-export function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
-  switch (tone) {
-    case 'accent':
-    case 'agent':
-      return 'neutral';
-    default:
-      return tone;
-  }
-}
-
-/** Maps a 1.0 radius to the nearest 2.0 block radius (toolbar is md; full has no block form, so it reads as xl). */
-export function toRadius2(radius: BlockRadius2 | LegacyRadius | undefined): BlockRadius2 | undefined {
-  switch (radius) {
-    case '2xs':
-      return 'xs';
-    case 'toolbar':
-    case '2xl':
-      return 'md';
-    case '3xl':
-      return 'lg';
-    case '4xl':
-    case 'full':
-      return 'xl';
-    default:
-      return radius;
-  }
-}
-
-/** Maps a 1.0 elevation to the nearest 2.0 height shadow. */
-export function toShadow2(shadow: Shadow2 | LegacyShadow | undefined): Shadow2 | undefined {
-  switch (shadow) {
-    case '1':
-      return 'sm';
-    case '2':
-    case '3':
-      return 'md';
-    case '4':
-    case '5':
-      return 'lg';
-    default:
-      return shadow;
-  }
-}
 
 // The capsule face and the focus gap that matches it (the item focus ring is drawn on the face).
 const raised = 'bg-surface-raised [--cs-color-surface:var(--color-surface-raised)]';

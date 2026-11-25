@@ -1,56 +1,9 @@
 import { cva } from 'class-variance-authority';
-import { gap2Class, radius2Class, shadow2Class, subtleEdgeClass, TONES_2, type BlockRadius2, type Shadow2, type Tone2, type Variant2 } from '../../lib/common-props.ts';
+import { gap2Class, radius2Class, shadow2Class, subtleEdgeClass, TONES_2, type Tone2, type Variant2 } from '../../lib/common-props.ts';
 
 // Foundation 2.0 (D8). Common props: radius, shadow, size and gap on the form. size steps the gap between the header, the
 // sections and the footer (xs 12, sm 16, md 20, lg 24) while gap is auto; a gap token replaces it. The fields keep their own
 // size. tone and variant reach every section through context.
-
-/** @deprecated 1.0 tones, removed in phase 5. accent and agent read as neutral (ink). */
-export type LegacyTone = 'accent' | 'agent';
-/** @deprecated 1.0 radii, removed in phase 5. 2xs → xs, 2xl → md, 3xl → lg, 4xl → xl. */
-export type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl';
-/** @deprecated 1.0 elevations, removed in phase 5. 1 → sm, 2 and 3 → md, 4 and 5 → lg. */
-export type LegacyShadow = '1' | '2' | '3' | '4' | '5';
-
-export function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
-  switch (tone) {
-    case 'accent':
-    case 'agent':
-      return 'neutral';
-    default:
-      return tone;
-  }
-}
-
-export function toRadius2(radius: BlockRadius2 | LegacyRadius | undefined): BlockRadius2 | undefined {
-  switch (radius) {
-    case '2xs':
-      return 'xs';
-    case '2xl':
-      return 'md';
-    case '3xl':
-      return 'lg';
-    case '4xl':
-      return 'xl';
-    default:
-      return radius;
-  }
-}
-
-export function toShadow2(shadow: Shadow2 | LegacyShadow | undefined): Shadow2 | undefined {
-  switch (shadow) {
-    case '1':
-      return 'sm';
-    case '2':
-    case '3':
-      return 'md';
-    case '4':
-    case '5':
-      return 'lg';
-    default:
-      return shadow;
-  }
-}
 
 export const formLayoutVariants = cva('grid w-full', {
   variants: {

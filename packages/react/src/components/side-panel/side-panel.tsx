@@ -9,10 +9,8 @@ import { ResizeHandle } from '../resize-handle/resize-handle.tsx';
 import { ScrollArea } from '../scroll-area/scroll-area.tsx';
 import {
   sidePanelCollapseClass, sidePanelFooterVariants, sidePanelHeaderVariants, sidePanelPresetClass, sidePanelTitleVariants, sidePanelVariants,
-  toRadius2, toShadow2, toTone2, type LegacyRadius, type LegacyShadow, type LegacyTone, type SidePanelPreset, type SidePanelSize,
+  type SidePanelPreset, type SidePanelSize,
 } from './side-panel.variants.ts';
-
-const isPreset = (v: string | undefined): v is SidePanelPreset => v === 'inspector' || v === 'pane' || v === 'wide';
 
 /** Width presets in px: the Foundation shell metrics (studio.inspector-*, studio.pane-*). "wide" is fixed. */
 const PRESETS: Record<SidePanelPreset, { width: number; bounds: { min: number; max: number } | null }> = {
@@ -26,25 +24,18 @@ export interface SidePanelProps extends Omit<ComponentProps<'aside'>, 'title' | 
   label: string;
   /** Region the panel sits in: start (the left column of the stage) or end (the right column). Default start. */
   placement?: 'start' | 'end';
-  /** @deprecated 1.0 value, removed in phase 5. Use placement; placement wins when both are set. */
-  side?: 'start' | 'end';
   /** Surface: solid (default), subtle and soft (floating), outline and ghost (docked). */
   variant?: Variant2;
   /** Status colour: a ring on solid, the edge and wash on subtle, the wash on soft, the hairline on outline. Default neutral. */
-  tone?: Tone2 | LegacyTone;
+  tone?: Tone2;
   /** Corner radius. Default md when floating, none when docked. */
-  radius?: BlockRadius2 | LegacyRadius;
+  radius?: BlockRadius2;
   /** Height shadow of a floating panel: none, sm, md (default) or lg. Ignored when docked. */
-  shadow?: Shadow2 | LegacyShadow;
-  /** @deprecated 1.0 value, removed in phase 5. floating = solid, docked = outline. variant wins when both are set. */
-  appearance?: 'floating' | 'docked';
+  shadow?: Shadow2;
   /** Width preset: inspector 272 (240-360), pane 352 (320-480), wide 480 (fixed). */
   preset?: SidePanelPreset;
-  /**
-   * Density of the header and footer (xs, sm, md = default, lg).
-   * The width preset names ('inspector' | 'pane' | 'wide') are @deprecated here: use preset.
-   */
-  size?: SidePanelSize | SidePanelPreset;
+  /** Density of the header and footer (xs, sm, md = default, lg). */
+  size?: SidePanelSize;
   /** Controlled width in px, clamped to the preset's bounds. Ignored by the fixed "wide" preset. */
   width?: number;
   /** Uncontrolled initial width in px; the preset width when omitted. */
@@ -95,17 +86,16 @@ function matchesShortcut(e: KeyboardEvent, shortcut: string) {
 
 /** Frame of a studio side region: labelled landmark, header, scrolling body, optional footer, resize and collapse. Holds no content logic. */
 export function SidePanel({
-  label, placement, side, appearance, variant: variantProp, tone, radius, shadow, preset: presetProp, size: sizeProp, width, defaultWidth, resizable = false, resizeLabel, formatWidthText,
+  label, placement, variant: variantProp, tone, radius, shadow, preset: presetProp, size, width, defaultWidth, resizable = false, resizeLabel, formatWidthText,
   collapsed, defaultCollapsed = false, collapsible = true, collapseLabel, shortcut, title, header, actions, footer, dividers = true, scrollLabel,
   onCollapsedChange, onWidthChange, id, className, children, onKeyDown, ...props
 }: SidePanelProps) {
   const generated = useId();
   const panelId = id ?? generated;
-  const edge = placement ?? side ?? 'start';
-  const size = isPreset(sizeProp) ? undefined : sizeProp;
-  const presetName: SidePanelPreset = presetProp ?? (isPreset(sizeProp) ? sizeProp : 'pane');
+  const edge = placement ?? 'start';
+  const presetName: SidePanelPreset = presetProp ?? 'pane';
   const preset = PRESETS[presetName];
-  const variant: Variant2 = variantProp ?? (appearance === 'docked' ? 'outline' : 'solid');
+  const variant: Variant2 = variantProp ?? 'solid';
   const docked = variant === 'outline' || variant === 'ghost';
   const ref = useRef<HTMLElement | null>(null);
 
@@ -152,7 +142,7 @@ export function SidePanel({
       style={{ '--side-panel-w': customWidth } as CSSProperties}
       className={cn(
         sidePanelVariants({
-          placement: edge, variant, tone: toTone2(tone), radius: toRadius2(radius) ?? null, shadow: docked ? null : (toShadow2(shadow) ?? null),
+          placement: edge, variant, tone, radius: radius ?? null, shadow: docked ? null : (shadow ?? null),
         }),
         sidePanelPresetClass[presetName],
         isCollapsed ? 'invisible w-0 overflow-hidden opacity-0' : 'w-(--side-panel-w) group-data-[layout=compact]/app-shell:w-full',

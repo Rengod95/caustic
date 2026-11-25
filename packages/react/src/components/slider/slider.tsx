@@ -4,7 +4,7 @@ import { ChevronDown } from '../../icons/index.ts';
 import { useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { CommonProps, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { NumberField, type NumberFieldDraft, type NumberFieldProps } from '../number-field/number-field.tsx';
 import {
   sliderBarsVariants, sliderBarVariants, sliderChevronVariants, sliderControlVariants, sliderDotsVariants, sliderEndsVariants, sliderFieldVariants,
@@ -15,17 +15,21 @@ import {
 type Track = 'gradient' | 'alpha' | 'ruler';
 type Form = 'dots' | 'bars';
 /** The emphasis variants, the slider's own tracks and the two compact discrete forms. */
-export type SliderVariant = Variant | Track | Form;
+export type SliderVariant = Exclude<Variant2, 'subtle'> | Track | Form;
 
 /** NumberField props the row passes through to its field; the value, bounds and value model come from the Slider. */
 export type SliderFieldOptions = Omit<NumberFieldProps,
   'value' | 'defaultValue' | 'onValueChange' | 'min' | 'max' | 'step' | 'unit' | 'mixed' | 'mixedLabel' | 'reserved' | 'locked' | 'commitMode' | 'onDraftChange' | 'onPreviewChange' | 'disabled'>;
 
-export interface SliderProps extends Omit<ComponentProps<typeof S.Root>, 'value' | 'defaultValue' | 'onValueChange' | 'onValueCommit' | 'asChild' | 'orientation' | 'inverted' | 'minStepsBetweenThumbs' | 'onClick'>, Omit<CommonProps, 'variant'> {
+export interface SliderProps extends Omit<ComponentProps<typeof S.Root>, 'value' | 'defaultValue' | 'onValueChange' | 'onValueCommit' | 'asChild' | 'orientation' | 'inverted' | 'minStepsBetweenThumbs' | 'onClick'> {
   /** Track: solid (default), soft, outline, ghost, the own tracks gradient, alpha and ruler, or the discrete forms dots and bars. */
   variant?: SliderVariant;
-  /** @deprecated use variant (default = solid; the other names are the same). */
-  appearance?: 'default' | Track | Form;
+  /** Status colour of the range, the ruler line and knob. neutral (default) is ink. */
+  tone?: Tone2;
+  /** Corner of the track. Unset keeps the track's own corner. */
+  radius?: BlockRadius2;
+  /** Row height and bar: xs, sm, md (default) or lg. */
+  size?: Exclude<Size2, 'xl'>;
   value?: number;
   defaultValue?: number;
   onValueChange?: (value: number) => void;
@@ -76,14 +80,13 @@ const FILL: readonly SliderVariant[] = ['solid', 'soft', 'outline', 'ghost'];
  * marked track; dots and bars are the compact discrete forms.
  */
 export function Slider({
-  value, defaultValue, onValueChange, onValueCommit, min = 0, max = 100, step = 1, variant: variantProp, appearance, tone, radius, shadow, size,
+  value, defaultValue, onValueChange, onValueCommit, min = 0, max = 100, step = 1, variant = 'solid', tone, radius, size,
   gradient, thumbColor, disabled = false, label, field, unit, fieldScale = 1, reserved = false, mixed = false, mixedLabel, commitMode = 'live',
   onDraftChange, onPreviewChange, levels, endLabels, onClick, className, style, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, ...props
 }: SliderProps) {
   const [current, setCurrent] = useControllableState<number>({ value, defaultValue: defaultValue ?? (levels ? 0 : min), onChange: onValueChange });
   const [preview, setPreview] = useState<number | null>(null);
   const stripRef = useRef<HTMLDivElement>(null);
-  const variant: SliderVariant = variantProp ?? (appearance === undefined || appearance === 'default' ? 'solid' : appearance);
   const fill = FILL.includes(variant);
   const vars = { ...style, ...(gradient ? { '--track': gradient } : {}), ...(thumbColor ? { '--swatch': thumbColor } : {}) } as CSSProperties;
   const name = ariaLabel ?? (typeof label === 'string' ? label : undefined);
@@ -103,7 +106,7 @@ export function Slider({
       return (
         <button
           type="button" data-slot="slider" data-variant="bars" aria-haspopup="menu" aria-label={ariaLabel} aria-labelledby={ariaLabelledBy} disabled={disabled}
-          className={cn(toneVars, sliderBarsVariants({ radius, shadow }), className)} onClick={onClick} style={style}
+          className={cn(toneVars, sliderBarsVariants({ radius }), className)} onClick={onClick} style={style}
           {...(props as ComponentProps<'button'>)}
         >
           <span data-slot="slider-glyph" aria-hidden className={sliderGlyphVariants()}>
@@ -170,7 +173,7 @@ export function Slider({
           onPointerDown={e => { if (inert) return; e.currentTarget.setPointerCapture(e.pointerId); fromPointer(e); }}
           onPointerMove={e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) fromPointer(e); }}
         >
-          <div data-slot="slider-track" data-disabled={off} className={sliderTrack({ variant: bar, tone, size, radius: radius ?? null, shadow: shadow ?? null })}>
+          <div data-slot="slider-track" data-disabled={off} className={sliderTrack({ variant: bar, tone, size, radius: radius ?? null })}>
             <i data-slot="slider-range" data-disabled={off} className={cn(sliderRange({ tone }), sliderLevelsRange())} style={{ '--fill': `${amount}%` } as CSSProperties} />
           </div>
           <div data-slot="slider-marks" className="pointer-events-none absolute inset-0 flex items-center justify-between">
@@ -205,7 +208,7 @@ export function Slider({
       className={cn(sliderVariants({ variant, size }), !row && className)} style={row ? undefined : vars}
       {...(row ? {} : { ...props, onClick })}
     >
-      <S.Track data-slot="slider-track" className={cn(sliderTrack({ variant, tone, size, radius: radius ?? null, shadow: shadow ?? null }))}>
+      <S.Track data-slot="slider-track" className={cn(sliderTrack({ variant, tone, size, radius: radius ?? null }))}>
         {fill && <S.Range data-slot="slider-range" className={sliderRange({ tone })} />}
       </S.Track>
       <S.Thumb

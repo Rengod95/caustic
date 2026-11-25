@@ -59,7 +59,7 @@ export default defineSpec({
   composition: { uses: ['kbd'], radix: ['@radix-ui/react-tooltip'] },
   usage: [
     'One short line of text. Add a shortcut with the shortcut prop, not with a hand-built Kbd.',
-    'Only size is a choice: the bubble is always the inverse surface. Legacy tone, variant, radius and shadow props are accepted and ignored.',
+    'Only size is a choice: the bubble is always the inverse surface, so there is no tone, variant, radius or shadow prop.',
     'Size md (28) is the default. Use xs or sm (24) in a dense toolbar and lg (32) to match a large control.',
     'No arrow by default; pass arrow when the bubble must point at one of several close targets (it then sits 10px away).',
     'Do not use a tooltip for essential instructions or for touch-only controls; use Popover for content that must stay on screen.',

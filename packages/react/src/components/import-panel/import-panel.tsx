@@ -72,7 +72,7 @@ export function ImportPanel({
   const isUrl = currentSource === 'url';
   return (
     <div data-slot="import-panel" className={cn(importPanelVariants({ tone, variant }), importPanelFrameVariants({ radius, shadow, size }), className)} {...props}>
-      <ChoiceGroup data-slot="import-panel-sources" appearance="tile" aria-label="Import source" layout="icon" columns="5" size={sizes.tiles} value={currentSource} onValueChange={v => setSource(v as string)}>
+      <ChoiceGroup data-slot="import-panel-sources" layout="tile" aria-label="Import source" columns="5" size={sizes.tiles} value={currentSource} onValueChange={v => setSource(v as string)}>
         {SOURCES.map(s => <ChoiceGroupItem key={s.id} value={s.id} title={s.label} icon={s.icon} />)}
       </ChoiceGroup>
       <div data-slot="import-panel-field" className={importPanelFieldVariants()}>

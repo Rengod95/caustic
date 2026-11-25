@@ -49,7 +49,7 @@ export default defineSpec({
     onOpenChange: { payload: 'boolean', when: 'the trigger opens it, or Escape, a choice or an outside press closes it' },
   },
   styles: [
-    { slot: 'root', expect: { material: 'thick', radius: 'md', padX: 4, padY: 4, shadow: '4' }, note: 'The listbox is the Menu surface and is not restyled here; min-width is the trigger width; max-width is size.modal-sm (380px), so a long option label truncates instead of widening the list.' },
+    { slot: 'root', expect: { bg: 'surface-raised', radius: 'md', padX: 4, padY: 4, shadow: 'md' }, note: 'The listbox is the Menu surface and is not restyled here; min-width is the trigger width; max-width is size.modal-sm (380px), so a long option label truncates instead of widening the list.' },
     { slot: 'trigger', expect: { bg: 'surface', edge: 'border', fg: 'text', radius: 'md', height: 'field-md' }, note: 'Outline, neutral, medium: the field look of Input.' },
     { slot: 'trigger', when: { size: 'xs' }, expect: { height: 'field-xs' } },
     { slot: 'trigger', when: { size: 'sm' }, expect: { height: 'field-sm' } },

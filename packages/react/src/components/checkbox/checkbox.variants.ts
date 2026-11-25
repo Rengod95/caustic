@@ -1,25 +1,4 @@
 import { cva } from 'class-variance-authority';
-import type { Radius, Radius2, Shadow, Shadow2, Tone2 } from '../../lib/common-props.ts';
-
-/** 1.0 tones, removed in phase 5. Props still accept them and map them to 2.0 before cva (toTone2). */
-export type LegacyTone = 'accent' | 'agent';
-
-/** accent and agent read as ink in 2.0, the neutral tone (D7: the agent shows only as the composer beam). */
-export function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
-  return tone === 'accent' || tone === 'agent' ? 'neutral' : tone;
-}
-
-/** 1.0 corner to the nearest 2.0 corner (the mapping of common-props radiusClass). */
-const RADIUS_2: Record<Radius, Radius2> = { none: 'none', '2xs': 'xs', xs: 'xs', sm: 'sm', md: 'sm', lg: 'md', xl: 'md', '2xl': 'md', '3xl': 'lg', '4xl': 'xl', full: 'full' };
-export function toRadius2(radius: Radius | undefined): Radius2 | undefined {
-  return radius === undefined ? undefined : RADIUS_2[radius];
-}
-
-/** 1.0 elevation to the nearest 2.0 shadow: 1 → sm, 2 and 3 → md, 4 and 5 → lg. */
-const SHADOW_2: Record<Shadow, Shadow2> = { none: 'none', '1': 'sm', '2': 'md', '3': 'md', '4': 'lg', '5': 'lg' };
-export function toShadow2(shadow: Shadow | undefined): Shadow2 | undefined {
-  return shadow === undefined ? undefined : SHADOW_2[shadow];
-}
 
 // subtle's 1px tone edge (subtleEdgeClass) is drawn on the checked and mixed box only, where soft paints its face; the unchecked
 // box keeps its border-strong ring. Written out per tone so Tailwind sees each class under the state variant. Invalid keeps the
@@ -81,14 +60,6 @@ export const checkboxVariants = cva(
     defaultVariants: { tone: 'neutral', variant: 'solid', size: 'lg' },
   },
 );
-
-/** Deprecated 1.0 corner and elevation (not in the spec), applied after the box so an explicit value wins. Written out for Tailwind. */
-export const checkboxShapeVariants = cva('', {
-  variants: {
-    radius: { none: 'rounded-none', xs: 'rounded-xs', sm: '', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
-    shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
-  },
-});
 
 /**
  * The check mark centered in the box; it steps with the box size. The check is a DrawnCheck (stroke 3, drawn in over 220ms when the

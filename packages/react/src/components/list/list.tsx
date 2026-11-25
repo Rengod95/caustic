@@ -7,7 +7,7 @@ import {
 } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { DotOrb } from '../../effects/dot-orb.tsx';
-import { gap2Class, type Radius, type BlockRadius2, type Gap2, type Radius2, type Size, type Tone, type Tone2, type Variant } from '../../lib/common-props.ts';
+import { gap2Class, type BlockRadius2, type Gap2, type Size2, type Tone2 } from '../../lib/common-props.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { playRowPresence } from '../../lib/motion-presets.tsx';
 import { usePresence } from '../../hooks/use-presence.ts';
@@ -26,32 +26,13 @@ import { useListSelection, type ListSelection, type ListSelectionIndicator, type
 import { useRowActions, type ListRowAction, type ListRowActionsMode, type RowActions } from './use-row-actions.ts';
 
 type Surface = 'grouped' | 'opaque';
+/** Row sizes: xs · sm · md · lg (the list has no xl). */
+type ListSize = Exclude<Size2, 'xl'>;
 /** The List surfaces: grouped (default, inset-grouped), opaque (the inspector collection), and the common subtle, soft, outline, ghost. */
 export type ListVariant = 'grouped' | 'opaque' | 'subtle' | 'soft' | 'outline' | 'ghost';
-/** @deprecated 1.0 value, removed in phase 5 */
-export type LegacyListVariant = Extract<Variant, 'solid'>;
-/** @deprecated 1.0 value, removed in phase 5 */
-export type LegacyTone = Exclude<Tone, Tone2>;
-/** @deprecated 1.0 value, removed in phase 5 */
-export type LegacyRadius = Exclude<Radius, Radius2>;
-/** @deprecated 1.0 value, removed in phase 5 (the list is not floating; shadow is ignored) */
-export type LegacyShadow = '1' | '2' | '3' | '4' | '5';
-
-const legacyRadius: Record<LegacyRadius, Radius2> = { '2xs': 'xs', '2xl': 'md', '3xl': 'lg', '4xl': 'xl' };
-function toRadius(r: Radius2 | LegacyRadius | undefined): Radius2 | undefined {
-  if (r === undefined) return undefined;
-  switch (r) {
-    case '2xs': case '2xl': case '3xl': case '4xl': return legacyRadius[r];
-    default: return r;
-  }
-}
-function toTone(t: Tone2 | LegacyTone | 'default' | null | undefined): Tone2 | undefined {
-  if (t == null) return undefined;
-  return t === 'default' || t === 'accent' || t === 'agent' ? 'neutral' : t;
-}
 
 interface ListCtx {
-  size: Size;
+  size: ListSize;
   surface: Surface;
   tone: Tone2 | undefined;
   rowActions: ListRowActionsMode;
@@ -99,17 +80,15 @@ export function ListGroupFooter({ className, ...props }: ComponentProps<'div'>) 
 
 interface ListBaseProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
   /** Row minimum height 40 · 48 · 52 · 64 (xs · sm · md · lg). A row may override it. Opaque: the row type and padding. */
-  size?: Size;
+  size?: ListSize;
   /** grouped (default) = the inset-grouped surface; opaque = the inspector collection; subtle, soft, outline, ghost change the surface. */
-  variant?: ListVariant | LegacyListVariant;
+  variant?: ListVariant;
   /** Status colour of the surface edge or fill, the selection marks and the held grip. neutral (default) is ink. */
-  tone?: Tone2 | LegacyTone;
+  tone?: Tone2;
   /** Corner radius of the surface. Default md. */
-  radius?: BlockRadius2 | LegacyRadius;
+  radius?: BlockRadius2;
   /** Space between rows (D8): auto (rows touch, hairlines between) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24, which lays the rows out as a separated stack. */
   gap?: Gap2;
-  /** @deprecated 1.0 value, removed in phase 5. The list is not floating: ignored. */
-  shadow?: 'none' | LegacyShadow;
   /** Caption inside the surface above the rows; also the accessible name. */
   heading?: ReactNode;
   /** Count, meta or one IconButton xs at the end of the heading. */
@@ -179,7 +158,7 @@ const rowText = (title: ReactNode) => (typeof title === 'string' ? title : undef
  */
 export function List(props: ListProps) {
   const {
-    size = 'md', tone, variant, radius, gap = 'auto', shadow: _shadow, heading, headingEnd, headingBand = false, dividers = true, 'aria-label': ariaLabel, disabled = false,
+    size = 'md', tone, variant, radius, gap = 'auto', heading, headingEnd, headingBand = false, dividers = true, 'aria-label': ariaLabel, disabled = false,
     selectionMode = 'none', indicator = 'check', value, defaultValue, onValueChange, selection: selectionProp,
     reorderable = false, order, defaultOrder, onReorder, numbered = false, reorder: reorderProp, rowActions = 'none',
     handleLabel, instructions, announce, className, children, onKeyDown, ref, ...rest
@@ -257,12 +236,11 @@ export function List(props: ListProps) {
       </EnterContext.Provider>
     );
   };
-  const listTone = toTone(tone);
-  const marks = listTone ?? 'neutral';
-  const surfaceVariant: ListVariant = variant === undefined || variant === 'solid' ? 'grouped' : variant;
+  const marks = tone ?? 'neutral';
+  const surfaceVariant: ListVariant = variant ?? 'grouped';
 
   return (
-    <ListContext.Provider value={{ size, surface, tone: listTone, rowActions: actionsMode, disabled, firstValue }}>
+    <ListContext.Provider value={{ size, surface, tone, rowActions: actionsMode, disabled, firstValue }}>
       <SelectionContext.Provider value={selection}>
         <ReorderContext.Provider value={reorder}>
           <div
@@ -272,7 +250,7 @@ export function List(props: ListProps) {
             role={selection ? (selection.mode === 'single' ? 'radiogroup' : 'group') : undefined}
             aria-labelledby={selection && heading != null ? headingId : undefined} aria-label={selection && heading == null ? ariaLabel : undefined}
             className={cn(
-              listVariants({ tone: listTone, variant: surfaceVariant, radius: toRadius(radius) }), surface === 'opaque' && listOpaqueVariants({ size }),
+              listVariants({ tone, variant: surfaceVariant, radius }), surface === 'opaque' && listOpaqueVariants({ size }),
               listBehaviourVariants({ marks, grip: marks }), listDividersVariants({ dividers }), gap !== 'auto' && cn('grid', gap2Class[gap]), className,
             )}
             onKeyDown={(e: KeyboardEvent<HTMLDivElement>) => { onKeyDown?.(e); selection?.onKeyDown(e); }}
@@ -303,9 +281,9 @@ export function List(props: ListProps) {
 
 export interface ListRowProps extends Omit<ComponentProps<'li'>, 'title' | 'onClick' | 'value'> {
   /** Row minimum height 40 · 48 · 52 · 64; defaults to the list size. */
-  size?: Size;
-  /** Colour family of the title (danger = a destructive row). 'default' is the deprecated alias of neutral. */
-  tone?: Tone2 | LegacyTone | 'default' | null | undefined;
+  size?: ListSize;
+  /** Colour family of the title (danger = a destructive row). */
+  tone?: Tone2;
   /** working = the agent is working on this row (the orb). */
   status?: 'idle' | 'working';
   title: ReactNode;
@@ -355,7 +333,7 @@ export interface ListRowProps extends Omit<ComponentProps<'li'>, 'title' | 'onCl
  * asChild; a choice in a selection list; draggable in a reorderable list; with actions in a rowActions list.
  */
 export function ListRow({
-  size, tone: toneProp, status, title, description, icon, tint, leading, thumb, duration, value, end, navigates = false, href, asChild = false,
+  size, tone, status, title, description, icon, tint, leading, thumb, duration, value, end, navigates = false, href, asChild = false,
   onClick, itemValue, disabled: disabledProp = false, dragging = false, actions, onAction, open, defaultOpen, onOpenChange,
   className, children, style, onKeyDown, ref, ...props
 }: ListRowProps) {
@@ -376,7 +354,6 @@ export function ListRow({
     if (leaving && rowEl.current) return playRowPresence(rowEl.current, 'exit', () => leaveRef.current?.());
   }, [leaving]);
   const rowSize = size ?? list.size;
-  const tone = toTone(toneProp);
   const uid = useId();
   const titleId = `${uid}-title`;
   const descId = `${uid}-desc`;
@@ -597,8 +574,8 @@ export function ListRowTray({ actions: actionsProp, controller, className, ...pr
     <div ref={ra?.trayRef} data-slot="list-tray" className={cn(listTrayVariants(), className)} onFocus={ra?.onTrayFocus} {...props}>
       {actions.map(a => (
         <button
-          key={a.id} type="button" data-slot="list-action" data-tone={toTone(a.tone) ?? 'neutral'}
-          className={listActionVariants({ intent: toTone(a.tone), emphasis: a.variant })} onClick={() => ra?.run(a.id)}
+          key={a.id} type="button" data-slot="list-action" data-tone={a.tone ?? 'neutral'}
+          className={listActionVariants({ intent: a.tone, emphasis: a.variant })} onClick={() => ra?.run(a.id)}
         >
           {a.icon != null && <span data-slot="list-action-icon" aria-hidden className={listActionIconVariants()}>{a.icon}</span>}
           <span data-slot="list-action-label" className={listActionLabelVariants()}>{a.label}</span>

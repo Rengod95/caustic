@@ -3,38 +3,31 @@ import { ArrowDownRight, ArrowUpRight } from '../../icons/index.ts';
 import { useId, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
-import { Card, cardSize, type CardSize, type CardSkinProps } from '../card/index.ts';
+import { Card, type CardSize } from '../card/index.ts';
 import {
   cardStatArrowVariants, cardStatDeltaInkVariants, cardStatDeltaVariants, cardStatMarkVariants, cardStatOnVariants, cardStatSparkVariants,
-  cardStatVariants, toCardStatRadius, toCardStatShadow, toCardStatTone, type LegacyCardStatRadius, type LegacyCardStatShadow, type LegacyCardStatTone,
+  cardStatVariants,
 } from './card-stat.variants.ts';
 
-/** The 2.0 sizes: the Card inset and gap steps. */
-export type CardStatSize = Exclude<CardSize, 'regular' | 'compact'>;
-/** @deprecated 1.0 names for md and sm, removed in phase 5. Not in the spec. */
-export type LegacyCardStatSize = 'regular' | 'compact';
-/** @deprecated 1.0 skins that Card still paints; they reach Card unchanged. Not in the spec. */
-export type LegacyCardStatVariant = Extract<NonNullable<CardSkinProps['variant']>, 'plain' | 'glass' | 'agent' | 'spotlight' | 'feature'>;
+/** The Card inset and gap steps. */
+export type CardStatSize = CardSize;
 
 export interface CardStatProps extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
   /**
    * surface (default) is the resting card frame: an opaque surface with the shadow-edge hairline. solid, subtle, soft and
    * outline paint the card in the tone; ghost has no face and no edge.
    */
-  variant?: 'surface' | Variant2 | LegacyCardStatVariant;
+  variant?: 'surface' | Variant2;
   /**
-   * Colour of the change, the sparkline and, on a painted card, the face. Unset: deltaTone decides (good success, bad
-   * danger), else success, and the card stays neutral.
+   * Colour of the change, the sparkline and, on a painted card, the face. Unset: success, and the card stays neutral.
    */
-  tone?: Tone2 | LegacyCardStatTone;
-  /** @deprecated 1.0 value, removed in phase 5. Replaced by tone; read only when tone is unset. Not in the spec. */
-  deltaTone?: 'good' | 'bad';
+  tone?: Tone2;
   /** Corner radius of the card. */
-  radius?: BlockRadius2 | LegacyCardStatRadius;
+  radius?: BlockRadius2;
   /** Height shadow for a KPI that floats above the page. none is flat. */
-  shadow?: Shadow2 | LegacyCardStatShadow;
-  /** Card inset and gap steps. regular and compact are deprecated names for md and sm. */
-  size?: CardStatSize | LegacyCardStatSize;
+  shadow?: Shadow2;
+  /** Card inset and gap steps. */
+  size?: CardStatSize;
   /** Metric name. May start with a DotOrb in an 18px box. */
   label: ReactNode;
   /** The figure. */
@@ -64,14 +57,14 @@ const sparkPaths = (trend: number[]) => {
 
 /** One KPI: label, large tabular value, a coloured delta with a note and an optional edge-to-edge sparkline. Renders on Card. */
 export function CardStat({
-  label, value, unit, delta, deltaTone, deltaDirection = 'up', deltaNote, trend, trendLabel, tone, variant, radius, shadow, size, className, children, ...props
+  label, value, unit, delta, deltaDirection = 'up', deltaNote, trend, trendLabel, tone, variant, radius, shadow, size, className, children, ...props
 }: CardStatProps) {
-  const s = cardSize(size) ?? 'md';
+  const s = size ?? 'md';
   const gradId = useId();
   const Arrow = deltaDirection === 'down' ? ArrowDownRight : ArrowUpRight;
   const paths = trend && trend.length > 1 ? sparkPaths(trend) : null;
-  // One colour family: tone, else deltaTone (good = success, bad = danger), else success.
-  const t: Tone2 = tone !== undefined ? toCardStatTone(tone) : deltaTone === 'bad' ? 'danger' : 'success';
+  // One colour family: tone, else success.
+  const t: Tone2 = tone ?? 'success';
   const v = variant ?? 'surface';
   // Only a painted face takes the tone. The resting card and ghost keep the neutral hairline, and an unset tone keeps the card neutral.
   const painted = v === 'solid' || v === 'subtle' || v === 'soft' || v === 'outline';
@@ -80,7 +73,7 @@ export function CardStat({
   const on = v === 'solid' ? cardStatOnVariants({ tone: face }) : undefined;
   return (
     <Card
-      data-slot="card-stat" variant={v} tone={face} radius={toCardStatRadius(radius ?? 'md')} shadow={shadow === undefined ? undefined : toCardStatShadow(shadow)} size={s}
+      data-slot="card-stat" variant={v} tone={face} radius={radius ?? 'md'} shadow={shadow} size={s}
       className={cn(cardStatVariants(), className)} {...props}
     >
       <div className="grid gap-4">

@@ -10,7 +10,6 @@ import {
   listNavigationCheck, listNavigationChevron, listNavigationCount, listNavigationDot, listNavigationGroup, listNavigationHeading,
   listNavigationHeadingAction, listNavigationIcon, listNavigationFrameVariants, listNavigationLabel, listNavigationLeading, listNavigationLink,
   listNavigationMeta, listNavigationOrb, listNavigationStatus, listNavigationSub, listNavigationSubLink, listNavigationVariants,
-  toListNavigationRadius, toListNavigationTone, type ListNavigationLegacyRadius, type ListNavigationLegacyTone,
 } from './list-navigation.variants.ts';
 
 /** What a column holds: sidebar navigation (default), a project's canvas pages, or agent sessions. */
@@ -122,11 +121,11 @@ export interface ListNavigationProps extends ComponentProps<'nav'> {
   /** Root element: a nav landmark (default), or a div with role group for a column that is not site navigation (a session list). */
   as?: 'nav' | 'div';
   /** Status colour of the hot counts; neutral (default) is ink. */
-  tone?: Tone2 | ListNavigationLegacyTone;
+  tone?: Tone2;
   /** Emphasis of the hot counts: solid (default), subtle, soft, outline or ghost. */
   variant?: Variant2;
   /** Corner radius of the landmark; unset = none. */
-  radius?: BlockRadius2 | ListNavigationLegacyRadius;
+  radius?: BlockRadius2;
   /** Row scale (optionRowSize): xs 32 · sm 36 · md 40 · lg 44. */
   size?: OptionRowSize;
   /** Space between the items of a run; auto keeps today's spacing per kind. */
@@ -139,9 +138,9 @@ const STATUS_WORD: Record<ListNavigationStatus, string> = { running: 'Running', 
  * Sidebar navigation landmark. Compose with ListNavigationGroup and ListNavigationItem.
  */
 export function ListNavigation({ kind = 'navigation', as = 'nav', tone, variant, radius, size, gap, className, ...props }: ListNavigationProps) {
-  const classes = cn(listNavigationVariants({ kind, size }), listNavigationFrameVariants({ radius: toListNavigationRadius(radius) }), className);
+  const classes = cn(listNavigationVariants({ kind, size }), listNavigationFrameVariants({ radius }), className);
   return (
-    <NavContext.Provider value={{ kind, tone: toListNavigationTone(tone), variant, size, gap }}>
+    <NavContext.Provider value={{ kind, tone, variant, size, gap }}>
       {as === 'div'
         ? <div data-slot="list-navigation" data-kind={kind} role="group" className={classes} {...(props as ComponentProps<'div'>)} />
         : <nav data-slot="list-navigation" data-kind={kind} className={classes} {...props} />}

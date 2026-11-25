@@ -5,9 +5,7 @@ import { DotOrb } from '../../effects/dot-orb.tsx';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
-import {
-  messageActionsVariants, messageBodyVariants, messageOrbVariants, messageVariants, toRadius2, toTone2, type LegacyRadius, type LegacyTone,
-} from './message.variants.ts';
+import { messageActionsVariants, messageBodyVariants, messageOrbVariants, messageVariants } from './message.variants.ts';
 
 /** Message has no xl step: the bubble and the prose take the four text sizes. */
 type MessageSize = Exclude<Size2, 'xl'>;
@@ -16,11 +14,11 @@ export interface MessageProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** Who speaks: user = grey bubble in the interface voice; agent = prose with a meta row. Default agent. */
   author?: 'user' | 'agent';
   /** Colour of the bubble or panel. neutral is ink or grey; a status tone colours it. */
-  tone?: Tone2 | LegacyTone;
+  tone?: Tone2;
   /** Emphasis: solid, subtle, soft, outline, ghost. Unset: user soft, agent ghost (no panel). */
   variant?: Variant2;
   /** Corner radius of the bubble or panel. Unset md; on the user bubble md keeps the small sender corner. */
-  radius?: BlockRadius2 | LegacyRadius;
+  radius?: BlockRadius2;
   /** Type and inset: the user bubble steps both, the agent prose steps its type. */
   size?: MessageSize;
   /** The agent is still writing this message: aria-busy while true, and the mark moves. */
@@ -53,7 +51,7 @@ export function Message({ author, tone, variant, radius, size, streaming = false
   const a = author ?? 'agent';
   const busy = streaming ? true : undefined;
   // Unset variant keeps each voice's own look: the user bubble is soft, the agent prose has no panel (ghost).
-  const look = { tone: toTone2(tone), variant: variant ?? (a === 'user' ? 'soft' : 'ghost'), radius: toRadius2(radius), size };
+  const look = { tone, variant: variant ?? (a === 'user' ? 'soft' : 'ghost'), radius, size };
   if (a === 'user') {
     return <div data-slot="message" data-author={a} aria-busy={busy} className={cn(messageVariants({ author: a, ...look }), className)} {...props}>{children}</div>;
   }

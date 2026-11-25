@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { subtleEdgeClass, type BlockRadius2, type Shadow2, type Tone2 } from '../../lib/common-props.ts';
+import { subtleEdgeClass } from '../../lib/common-props.ts';
 
 // The card: clipped, mono voice (P4). Foundation 2.0 (D8). variant is the card emphasis: outline (the default) is the surface
 // with a 1px inset edge in the tone (neutral: border-subtle); subtle is the soft face with the same edge drawn in the tone
@@ -104,53 +104,3 @@ export const codeDiffToken = cva('', {
   },
   defaultVariants: { syntax: 'keyword' },
 });
-
-// ───────────────────────── 1.0 values still accepted (deprecated, removed in phase 5)
-
-/** accent and agent have no 2.0 name: they read as ink (neutral). */
-export type LegacyTone = 'accent' | 'agent';
-/** 1.0 radius names with no 2.0 container name: 2xs→xs, 2xl→md, 3xl→lg; 4xl and full read as the largest card corner, xl. */
-export type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'full';
-/** 1.0 elevations, mapped to the 2.0 height shadows (1→sm, 2–3→md, 4–5→lg). */
-export type LegacyShadow = '1' | '2' | '3' | '4' | '5';
-
-export function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
-  switch (tone) {
-    case 'accent':
-    case 'agent':
-      return 'neutral';
-    default:
-      return tone;
-  }
-}
-
-export function toBlockRadius2(radius: BlockRadius2 | LegacyRadius | undefined): BlockRadius2 | undefined {
-  switch (radius) {
-    case '2xs':
-      return 'xs';
-    case '2xl':
-      return 'md';
-    case '3xl':
-      return 'lg';
-    case '4xl':
-    case 'full':
-      return 'xl';
-    default:
-      return radius;
-  }
-}
-
-export function toShadow2(shadow: Shadow2 | LegacyShadow | undefined): Shadow2 | undefined {
-  switch (shadow) {
-    case '1':
-      return 'sm';
-    case '2':
-    case '3':
-      return 'md';
-    case '4':
-    case '5':
-      return 'lg';
-    default:
-      return shadow;
-  }
-}

@@ -4,10 +4,7 @@ import { cn } from '../../lib/cn.ts';
 import type { BlockRadius2, Gap2, Shadow2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
 import { SectionHeader } from '../section-header/section-header.tsx';
-import {
-  formLayoutSectionVariants, formLayoutVariants,
-  toRadius2, toShadow2, toTone2, type LegacyRadius, type LegacyShadow, type LegacyTone,
-} from './form-layout.variants.ts';
+import { formLayoutSectionVariants, formLayoutVariants } from './form-layout.variants.ts';
 
 /** Form size: the gap between the header, the sections and the footer (xs 12, sm 16, md 20, lg 24). */
 export type FormLayoutSize = Exclude<Size2, 'xl'>;
@@ -22,13 +19,13 @@ export interface FormLayoutProps extends Omit<ComponentProps<'form'>, 'title'> {
   description?: ReactNode;
   children?: ReactNode;
   /** Colour family of the section separation: the section titles (ghost), the hairline (outline) or the section panels. */
-  tone?: Tone2 | LegacyTone | undefined;
+  tone?: Tone2 | undefined;
   /** How sections are separated: ghost (default) space only, outline hairlines, and the panel emphases. */
   variant?: Variant2 | undefined;
   /** Corner radius of the form; unset = none. */
-  radius?: BlockRadius2 | LegacyRadius | undefined;
+  radius?: BlockRadius2 | undefined;
   /** Elevation of the form; unset = none. */
-  shadow?: Shadow2 | LegacyShadow | undefined;
+  shadow?: Shadow2 | undefined;
   /** Gap between the header, the sections and the footer while gap is auto: xs 12, sm 16, md 20, lg 24. */
   size?: FormLayoutSize | undefined;
   /** Space between the header, the sections and the footer: auto (the size's gap) or a gap token. */
@@ -38,8 +35,8 @@ export interface FormLayoutProps extends Omit<ComponentProps<'form'>, 'title'> {
 /** Settings-form layout: optional page header, titled sections and a save footer. Pure layout. */
 export function FormLayout({ title, description, tone, variant, radius, shadow, size, gap, className, children, ...props }: FormLayoutProps) {
   return (
-    <SectionLook.Provider value={{ tone: toTone2(tone), variant }}>
-      <form data-slot="form-layout" className={cn(formLayoutVariants({ radius: toRadius2(radius), shadow: toShadow2(shadow), size, gap }), className)} {...props}>
+    <SectionLook.Provider value={{ tone, variant }}>
+      <form data-slot="form-layout" className={cn(formLayoutVariants({ radius, shadow, size, gap }), className)} {...props}>
         {title != null && (
           <div data-slot="form-layout-header">
             <SectionHeader divided size="lg" title={title} description={description} />

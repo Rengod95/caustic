@@ -2,42 +2,6 @@ import { cva } from 'class-variance-authority';
 import type { Radius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
 
-/** @deprecated 1.0 values, removed in phase 5. Mapped at runtime to neutral: accent and agent (1.0 tones), default (the 1.0 MenuItem alias). */
-export type LegacyTone = 'accent' | 'agent';
-/** @deprecated 1.0 values, removed in phase 5. Mapped at runtime to the nearest 2.0 radius: 2xs to xs, 2xl to md, 3xl to lg, 4xl to xl. */
-export type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl';
-/** @deprecated 1.0 values, removed in phase 5. Mapped at runtime to the nearest 2.0 shadow: 1 to sm, 2 and 3 to md, 4 and 5 to lg. */
-export type LegacyShadow = '1' | '2' | '3' | '4' | '5';
-
-/** Maps a 1.0 tone (and the 1.0 MenuItem alias `default`) to the nearest 2.0 tone. */
-export function menuTone(tone: Tone2 | LegacyTone | 'default' | undefined): Tone2 {
-  switch (tone) {
-    case 'accent': case 'agent': case 'default': return 'neutral';
-    default: return tone ?? 'neutral';
-  }
-}
-
-/** Maps a 1.0 radius to the nearest 2.0 radius. */
-export function menuRadius(radius: Radius2 | LegacyRadius | undefined): Radius2 | undefined {
-  switch (radius) {
-    case '2xs': return 'xs';
-    case '2xl': return 'md';
-    case '3xl': return 'lg';
-    case '4xl': return 'xl';
-    default: return radius;
-  }
-}
-
-/** Maps a 1.0 elevation to the nearest 2.0 shadow. */
-export function menuShadow(shadow: Shadow2 | LegacyShadow | undefined): Shadow2 | undefined {
-  switch (shadow) {
-    case '1': return 'sm';
-    case '2': case '3': return 'md';
-    case '4': case '5': return 'lg';
-    default: return shadow;
-  }
-}
-
 // The raised fill and its focus gap: a focus ring inside the panel gets the panel colour, not the page colour.
 const raised = 'bg-surface-raised [--cs-focus-offset:var(--color-surface-raised)]';
 
@@ -92,17 +56,17 @@ const menuSurfaceCva = cva(
 );
 
 export interface MenuSurfaceProps {
-  tone?: Tone2 | LegacyTone;
+  tone?: Tone2;
   variant?: Variant2;
-  radius?: Radius2 | LegacyRadius;
-  shadow?: Shadow2 | LegacyShadow;
+  radius?: Radius2;
+  shadow?: Shadow2;
   /** css (default) plays the CSS enter and exit. none when the component animates the surface itself. */
   enter?: 'css' | 'none';
 }
 
-/** Classes for the floating surface. Accepts the 1.0 values of its importers (Select) and maps them at runtime. */
+/** Classes for the floating surface. */
 export function menuSurfaceVariants(props: MenuSurfaceProps = {}): string {
-  return menuSurfaceCva({ enter: props.enter, tone: menuTone(props.tone), variant: props.variant, radius: menuRadius(props.radius), shadow: menuShadow(props.shadow) });
+  return menuSurfaceCva({ enter: props.enter, tone: props.tone, variant: props.variant, radius: props.radius, shadow: props.shadow });
 }
 
 /**

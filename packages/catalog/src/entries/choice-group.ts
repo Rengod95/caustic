@@ -15,7 +15,7 @@ export default defineEntry({
   ],
   guidance: [
     'card fits 2 to 4 options with a sentence or a price; tile fits a few short options; answer fits an agent question.',
-    'The answer appearance applies on selection; there is no submit step.',
+    'The answer layout applies on selection; there is no submit step.',
     'In narrow columns give tile grids three columns or fewer.',
   ],
 });

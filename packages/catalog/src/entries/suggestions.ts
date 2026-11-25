@@ -14,6 +14,6 @@ export default defineEntry({
   ],
   guidance: [
     'Pressing a card only reports it; you decide whether it fills the composer or submits.',
-    'The glass cards are made to float over the canvas or the transcript.',
+    'The cards are made to float over the canvas or the transcript.',
   ],
 });

@@ -4,7 +4,7 @@ import { Check } from '../../icons/index.ts';
 import { Children, createContext, isValidElement, useContext, useId, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
-import type { Radius, Shadow, Size2, Tone2 } from '../../lib/common-props.ts';
+import type { Size2, Tone2 } from '../../lib/common-props.ts';
 import { AnimatePresence, motion, useIsPresent } from '../../lib/motion.ts';
 import { surfaceItemVariantsOf, surfaceVariantsOf, useMotionReduced } from '../../lib/motion-presets.tsx';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -16,20 +16,6 @@ import { selectCheckVariants, selectOptionVariants, selectTriggerVariants } from
 /** The field-family sizes: trigger heights xs 32 · sm 36 · md 40 · lg 44 (the control xl is not a field size). */
 type SelectSize = Exclude<Size2, 'xl'>;
 type SelectVariant = 'outline' | 'subtle' | 'soft';
-/** @deprecated 1.0 value, removed in phase 5. accent and agent have no 2.0 colour and read as neutral. */
-type LegacyTone = 'accent' | 'agent';
-/** @deprecated 1.0 value, removed in phase 5. solid reads as outline, ghost as soft. */
-type LegacyVariant = 'solid' | 'ghost';
-
-function selectTone(tone: Tone2 | LegacyTone | undefined): Tone2 {
-  return tone === 'accent' || tone === 'agent' ? 'neutral' : (tone ?? 'neutral');
-}
-
-function selectVariant(variant: SelectVariant | LegacyVariant | undefined): SelectVariant {
-  if (variant === 'ghost') return 'soft';
-  return variant === 'soft' || variant === 'subtle' ? variant : 'outline';
-}
-
 interface SelectContextValue { inline: boolean; value: string; choose: (value: string) => void; size: SelectSize | undefined; reduced: boolean }
 const SelectContext = createContext<SelectContextValue>({ inline: false, value: '', choose: () => {}, size: undefined, reduced: false });
 const GroupContext = createContext<string | undefined>(undefined);
@@ -45,15 +31,11 @@ export interface SelectOptionProps extends Omit<ComponentProps<'div'>, 'children
 /** tone and variant style the trigger as a field; size steps its height. The listbox is the Menu surface in every case. */
 export interface SelectProps extends Omit<ComponentProps<'button'>, 'value' | 'defaultValue' | 'onChange' | 'placeholder' | 'name' | 'children'> {
   /** Status colour: the edge on outline, the wash on soft. */
-  tone?: Tone2 | LegacyTone | undefined;
+  tone?: Tone2 | undefined;
   /** Field emphasis: outline (default), subtle or soft. */
-  variant?: SelectVariant | LegacyVariant | undefined;
+  variant?: SelectVariant | undefined;
   /** Trigger height: xs 32 · sm 36 · md 40 (default) · lg 44. */
   size?: SelectSize | undefined;
-  /** @deprecated 1.0 prop, removed in phase 5. Corner of the listbox, as before; not in the spec. */
-  radius?: Radius | undefined;
-  /** @deprecated 1.0 prop, removed in phase 5. Elevation of the listbox, as before; not in the spec. */
-  shadow?: Shadow | undefined;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
@@ -106,15 +88,15 @@ function InlineListbox({ children, ...props }: Omit<ComponentProps<'div'>, 'onDr
 }
 
 /** Chooses one value from a short list. The listbox is the Menu surface with role="option" items. */
-export function Select({ value, defaultValue, onValueChange, open, defaultOpen, onOpenChange, placeholder, disabled, invalid, name, inline = false, selected: _selected, listboxClassName, tone, variant, radius, shadow, size, className, children, ...props }: SelectProps) {
+export function Select({ value, defaultValue, onValueChange, open, defaultOpen, onOpenChange, placeholder, disabled, invalid, name, inline = false, selected: _selected, listboxClassName, tone, variant, size, className, children, ...props }: SelectProps) {
   const [val, setVal] = useControllableState<string>({ value, defaultValue: defaultValue ?? '', onChange: onValueChange });
   const [isOpen, setOpen] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen ?? false, onChange: onOpenChange });
   const reduced = useMotionReduced();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const listId = useId();
   // motion/react animates the listbox, so its CSS enter and exit are off.
-  const surface = menuSurfaceVariants({ radius, shadow, enter: 'none' });
-  const trigger = selectTriggerVariants({ tone: selectTone(tone), variant: selectVariant(variant), size });
+  const surface = menuSurfaceVariants({ enter: 'none' });
+  const trigger = selectTriggerVariants({ tone: tone ?? 'neutral', variant: variant ?? 'outline', size });
   const onKeyDown = useRovingItems({ selector: OPTIONS, onEscape: () => { setOpen(false); triggerRef.current?.focus(); }, onTab: () => setOpen(false) });
 
   if (!inline) {

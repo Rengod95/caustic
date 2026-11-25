@@ -39,7 +39,7 @@ export default defineRecipe({
   notes: [
     'AppShell owns the frame: put content in its Titlebar, Start, Stage, End and Overlay parts, not in your own grid.',
     'Canvas marks take canvas coordinates through rect; floating bars and hints go in AppShellOverlay.',
-    'The human selection is accent with square handles; agent work is the spectrum rim plus the agent cursor.',
-    'One accent action in the titlebar (Share); the rest of the chrome stays neutral.',
+    'The human selection is ink with square handles; agent work is the spectrum rim plus the agent cursor.',
+    'One primary action in the titlebar (Share); the rest of the chrome stays neutral.',
   ],
 });

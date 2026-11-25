@@ -3,7 +3,7 @@ import { Check, ChevronDown, FileCode, FileWarning, FileX, Package } from '../..
 import { createContext, Fragment, useContext, type ComponentProps, type MouseEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { radiusClass, shadowClass, type CommonProps, type Tone } from '../../lib/common-props.ts';
-import { Badge } from '../badge/badge.tsx';
+import { Badge, type BadgeProps } from '../badge/badge.tsx';
 import { Button } from '../button/button.tsx';
 import {
   codeRealizationAddedVariants, codeRealizationFileIconVariants, codeRealizationFileNameVariants, codeRealizationFilesVariants,
@@ -162,8 +162,9 @@ export function CodeRealizationFile({ tone: toneProp = 'neutral', name, added, r
   const { size } = useContext(Ctx);
   const tone: Tone = toneProp === 'default' ? 'neutral' : toneProp;
   const Icon = tone === 'warning' ? FileWarning : tone === 'danger' ? FileX : FileCode;
-  // A note on a neutral row is a warning (the row reports a limit); a hued row keeps its tone.
+  // A note on a neutral row is a warning (the row reports a limit); a hued row keeps its tone. Accent is ink (neutral solid), agent is neutral.
   const badgeTone = tone === 'neutral' ? 'warning' : tone;
+  const badge: Pick<BadgeProps, 'tone' | 'variant'> = badgeTone === 'accent' ? { tone: 'neutral', variant: 'solid' } : { tone: badgeTone === 'agent' ? 'neutral' : badgeTone };
   return (
     <li data-slot="code-realization-file" data-tone={tone} className={cn(codeRealizationFileVariants({ fileSize: size, fileTone: tone }), className)} {...props}>
       <Icon aria-hidden="true" data-slot="code-realization-file-icon" className={codeRealizationFileIconVariants({ fileTone: tone })} />
@@ -174,7 +175,7 @@ export function CodeRealizationFile({ tone: toneProp = 'neutral', name, added, r
           {removed != null && <span data-slot="code-realization-removed" className={codeRealizationRemovedVariants()}>−{removed}<span className="sr-only">{removedLabel}</span></span>}
         </span>
       )}
-      {note != null && <Badge data-slot="code-realization-badge" tone={badgeTone}>{note}</Badge>}
+      {note != null && <Badge data-slot="code-realization-badge" {...badge}>{note}</Badge>}
     </li>
   );
 }

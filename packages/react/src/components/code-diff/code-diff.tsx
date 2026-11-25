@@ -2,12 +2,11 @@
 import { FileCode, Plus } from '../../icons/index.ts';
 import { Children, createContext, Fragment, isValidElement, useContext, useEffect, useRef, useState, type ComponentProps, type MouseEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { shadow2Class, type BlockRadius2, type Shadow2, type Size2, type Tone2, type Variant2 } from '../../lib/common-props.ts';
+import { type BlockRadius2, type Size2, type Tone2, type Variant2 } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
 import {
   codeDiffActions, codeDiffBody, codeDiffContent, codeDiffFilename, codeDiffHeader, codeDiffIcon, codeDiffLine,
   codeDiffCommentAdd, codeDiffComment, codeDiffCommentAuthor, codeDiffHunk, codeDiffHunkActions, codeDiffHunkHeader, codeDiffNumber, codeDiffSign, codeDiffStatAdd, codeDiffStatDel, codeDiffToken, codeDiffVariants,
-  toBlockRadius2, toShadow2, toTone2, type LegacyRadius, type LegacyShadow, type LegacyTone,
 } from './code-diff.variants.ts';
 
 export type CodeDiffKind = 'context' | 'add' | 'remove';
@@ -72,15 +71,13 @@ export interface CodeDiffProps extends Omit<ComponentProps<'figure'>, 'children'
   onReject?: (event: MouseEvent<HTMLButtonElement>) => void;
   onAccept?: (event: MouseEvent<HTMLButtonElement>) => void;
   /** Colour of the card edge (outline, subtle) or face (soft). neutral is border. */
-  tone?: Tone2 | LegacyTone;
+  tone?: Tone2;
   /** Card emphasis: outline (default), subtle, soft, solid or ghost. */
   variant?: Variant2;
   /** Card corner radius (default md). */
-  radius?: BlockRadius2 | LegacyRadius;
+  radius?: BlockRadius2;
   /** Line height and code type. */
   size?: CodeSize;
-  /** @deprecated 1.0 value, removed in phase 5. Not in the spec: the card is not floating. */
-  shadow?: Shadow2 | LegacyShadow;
   /** CodeDiffLine elements. */
   children?: ReactNode;
 }
@@ -98,7 +95,7 @@ function countKind(children: ReactNode, kind: CodeDiffKind): number {
 
 /** Review of agent-written code: file header with counts and Reject / Accept over unified diff lines. */
 export function CodeDiff({
-  filename, added, removed, actions = true, onReject, onAccept, tone, variant, radius, shadow, size, className, children, 'aria-label': ariaLabel, ...props
+  filename, added, removed, actions = true, onReject, onAccept, tone, variant, radius, size, className, children, 'aria-label': ariaLabel, ...props
 }: CodeDiffProps) {
   const body = useRef<HTMLPreElement>(null);
   const [overflows, setOverflows] = useState(false);
@@ -113,11 +110,10 @@ export function CodeDiff({
   }, [children]);
   const add = added ?? countKind(children, 'add');
   const del = removed ?? countKind(children, 'remove');
-  const boxShadow = toShadow2(shadow);
   return (
     <figure
       data-slot="code-diff" aria-label={ariaLabel}
-      className={cn(codeDiffVariants({ variant, tone: toTone2(tone), size, radius: toBlockRadius2(radius) }), boxShadow && boxShadow !== 'none' && [shadow2Class[boxShadow], '[--code-diff-edge:transparent]'], className)}
+      className={cn(codeDiffVariants({ variant, tone, size, radius }), className)}
       {...props}
     >
       <div data-slot="code-diff-header" className={codeDiffHeader()}>

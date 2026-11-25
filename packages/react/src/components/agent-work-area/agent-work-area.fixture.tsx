@@ -19,7 +19,7 @@ export default defineFixture({
         <div className="absolute top-30 left-22 h-36 w-120 rounded-(--r) bg-(--c)" style={swatch} />
         <CanvasSelection handles="corners" label="120 × 36" rect={{ left: 22, top: 30, width: 120, height: 36 }} />
         <div className="absolute top-24 right-22 h-130 w-110 rounded-(--r) bg-surface shadow-2" style={{ '--r': '14px' } as CSSProperties} />
-        <AgentWorkArea radius={14} rect={{ right: 22, top: 24, width: 110, height: 130 }} />
+        <AgentWorkArea radius="lg" rect={{ right: 22, top: 24, width: 110, height: 130 }} />
         <AgentCursor name="Caustic" rect={{ right: 4, top: 140 }} />
       </div>
     ),

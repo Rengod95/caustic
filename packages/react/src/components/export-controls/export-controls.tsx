@@ -62,7 +62,7 @@ export function ExportControls({
   const [currentScale, setScale] = useControllableState({ value: scale, defaultValue: defaultScale, onChange: onScaleChange });
   return (
     <div data-slot="export-controls" className={cn(exportControlsVariants({ radius, shadow, size }), className)} {...props}>
-      <ChoiceGroup data-slot="export-controls-formats" appearance="tile" aria-label="Export format" size="lg" value={currentFormat} onValueChange={v => setFormat(v as string)}>
+      <ChoiceGroup data-slot="export-controls-formats" layout="tile" aria-label="Export format" size="lg" value={currentFormat} onValueChange={v => setFormat(v as string)}>
         {formats.map(f => <ChoiceGroupItem key={f.id} value={f.id} title={f.label} description={f.caption} />)}
       </ChoiceGroup>
       {scales.length > 0 && (

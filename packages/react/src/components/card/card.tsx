@@ -9,43 +9,37 @@ import { DotOrb } from '../../effects/dot-orb.tsx';
 import { Badge, type BadgeProps } from '../badge/badge.tsx';
 import {
   cardAboveCoverVariants, cardAddTargetVariants, cardArrowVariants, cardChoiceVariants, cardCoverVariants, cardFooterVariants, cardHeaderVariants,
-  cardHeadlineVariants, cardIconVariants, cardIndicatorVariants, cardPanelVariants, cardReadingVariants, cardSize, cardTargetVariants, cardTitleVariants,
-  cardVariants, cardVisualVariants, toCardRadius, toCardShadow, toCardTone, toCardVariant,
-  type CardFooterVariantProps, type CardHeaderVariantProps, type CardLayout, type CardSize, type CardVariant, type LegacyCardRadius, type LegacyCardShadow,
-  type LegacyCardTone, type LegacyCardVariant,
+  cardHeadlineVariants, cardIconVariants, cardIndicatorVariants, cardPanelVariants, cardReadingVariants, cardTargetVariants, cardTitleVariants,
+  cardVariants, cardVisualVariants,
+  type CardFooterVariantProps, type CardHeaderVariantProps, type CardLayout, type CardSize, type CardVariant,
 } from './card.variants.ts';
 
 /** The skin and shape props Card, CardLink and CardChoice share. */
 export interface CardSkinProps {
-  /**
-   * Emphasis: surface (default, the resting card), solid, subtle, soft, outline, ghost, dashed (the add card) or well
-   * (double bezel). The 1.0 values plain (reads as ghost) and glass, agent, spotlight, feature (read as surface) still work.
-   */
-  variant?: CardVariant | LegacyCardVariant;
-  /** Colour family: neutral (default) or a status tone. The 1.0 values accent and agent read as neutral. */
-  tone?: Tone2 | LegacyCardTone;
-  /** Corner radius: none, xs, sm, md (default), lg or xl. The 1.0 values 2xs, 2xl, 3xl, 4xl and full still work. */
-  radius?: BlockRadius2 | LegacyCardRadius;
-  /** Elevation: none (default), sm, md or lg. The 1.0 values 1 to 5 still work. glass without a shadow was md. */
-  shadow?: Shadow2 | LegacyCardShadow;
-  /** Inset and gap: xs, sm, md (default) or lg. Parts (divided footer, cover, sparkline) read it from data-size. regular and compact are deprecated names for md and sm. */
+  /** Emphasis: surface (default, the resting card), solid, subtle, soft, outline, ghost, dashed (the add card) or well (double bezel). */
+  variant?: CardVariant;
+  /** Colour family: neutral (default) or a status tone. */
+  tone?: Tone2;
+  /** Corner radius: none, xs, sm, md (default), lg or xl. */
+  radius?: BlockRadius2;
+  /** Elevation: none (default), sm, md or lg. */
+  shadow?: Shadow2;
+  /** Inset and gap: xs, sm, md (default) or lg. Parts (divided footer, cover, sparkline) read it from data-size. */
   size?: CardSize;
   /** The root's layout: hug = sections stacked from the top (default); fill = spread top to bottom (a tall tile with its visual at the bottom). Not CardCover's layout. */
   layout?: CardLayout;
-  /** @deprecated 1.0 name of layout, removed in phase 5. */
-  fill?: CardLayout;
   /** No inset and no gap: rows or media run to the card edge and the card clips them (a list card). */
   flush?: boolean;
   /** A 1px border-subtle hairline between the direct children (rows of a list card). */
   divided?: boolean;
 }
 
-function skin({ variant, tone, size, layout, fill, radius, shadow, flush, divided }: CardSkinProps) {
-  const v = toCardVariant(variant) ?? 'surface';
-  const t = toCardTone(tone) ?? 'neutral';
-  const s = cardSize(size) ?? 'md';
-  const l = layout ?? fill ?? 'hug';
-  const cls = cardVariants({ variant: v, tone: t, size: s, layout: l, radius: toCardRadius(radius) ?? 'md', shadow: toCardShadow(shadow, variant) ?? 'none', flush: flush ?? false, divided: divided ?? false });
+function skin({ variant, tone, size, layout, radius, shadow, flush, divided }: CardSkinProps) {
+  const v = variant ?? 'surface';
+  const t = tone ?? 'neutral';
+  const s = size ?? 'md';
+  const l = layout ?? 'hug';
+  const cls = cardVariants({ variant: v, tone: t, size: s, layout: l, radius: radius ?? 'md', shadow: shadow ?? 'none', flush: flush ?? false, divided: divided ?? false });
   return { v, t, s, l, cls };
 }
 
@@ -55,8 +49,8 @@ export interface CardProps extends ComponentProps<'div'>, CardSkinProps {}
  * A static card: header, body and footer parts on one of the skins. It stays a div; a card that is one target is a
  * CardLink (navigates, or `as="button"` for the dashed add card), a card that is one choice is a CardChoice.
  */
-export function Card({ variant, tone, size, layout, fill, radius, shadow, flush, divided, className, ...props }: CardProps) {
-  const k = skin({ variant, tone, size, layout, fill, radius, shadow, flush, divided });
+export function Card({ variant, tone, size, layout, radius, shadow, flush, divided, className, ...props }: CardProps) {
+  const k = skin({ variant, tone, size, layout, radius, shadow, flush, divided });
   return (
     <div
       data-slot="card" data-variant={k.v} data-size={k.s} data-layout={k.l}
@@ -79,8 +73,8 @@ export interface CardLinkProps extends Omit<ComponentProps<'a'>, 'onClick' | 'ty
  * pressing lays fill-pressed; the card does not move. Use CardArrow in the header. as="button" makes it an action
  * (variant="dashed" is the add card). Nothing interactive goes inside.
  */
-export function CardLink({ asChild, as, variant, tone, size, layout, fill, radius, shadow, flush, divided, className, ...props }: CardLinkProps) {
-  const k = skin({ variant, tone, size, layout, fill, radius, shadow, flush, divided });
+export function CardLink({ asChild, as, variant, tone, size, layout, radius, shadow, flush, divided, className, ...props }: CardLinkProps) {
+  const k = skin({ variant, tone, size, layout, radius, shadow, flush, divided });
   const target = k.v === 'dashed' ? cardAddTargetVariants({ neutral: k.t === 'neutral' }) : cardTargetVariants();
   const cls = cn(k.cls, target, className);
   if (asChild) return <Slot data-slot="card" data-kind="link" data-variant={k.v} data-size={k.s} data-layout={k.l} className={cls} {...(props as ComponentProps<typeof Slot>)} />;
@@ -106,10 +100,10 @@ export interface CardChoiceProps extends Omit<ComponentProps<'button'>, 'value' 
  * interactive goes inside. Arrow-key movement belongs to the group that holds the cards.
  */
 export function CardChoice({
-  type = 'radio', value, checked, defaultChecked = false, onCheckedChange, variant, tone, size, layout, fill, radius, shadow, flush, divided, className, onClick, ...props
+  type = 'radio', value, checked, defaultChecked = false, onCheckedChange, variant, tone, size, layout, radius, shadow, flush, divided, className, onClick, ...props
 }: CardChoiceProps) {
   const [on, setOn] = useControllableState({ value: checked, defaultValue: defaultChecked, onChange: onCheckedChange });
-  const k = skin({ variant, tone, size, layout, fill, radius, shadow, flush, divided });
+  const k = skin({ variant, tone, size, layout, radius, shadow, flush, divided });
   return (
     <button
       type="button" role={type} aria-checked={on}
@@ -145,13 +139,10 @@ export function CardHeader({ headerAlign, density, badge, className, children, .
   );
 }
 
-export interface CardIconProps extends ComponentProps<'span'> {
-  /** @deprecated 1.0 value, removed in phase 5. Ignored: the tile is one colour now (surface-muted with text). */
-  iconTone?: 'neutral' | 'accent';
-}
+export type CardIconProps = ComponentProps<'span'>;
 
 /** Leading tile for an 18px icon glyph. Decorative, so it is hidden from assistive technology. */
-export function CardIcon({ iconTone: _iconTone, className, ...props }: CardIconProps) {
+export function CardIcon({ className, ...props }: CardIconProps) {
   return <span aria-hidden data-slot="card-icon" className={cn(cardIconVariants(), className)} {...props} />;
 }
 
@@ -182,12 +173,10 @@ export function CardEyebrow({ className, ...props }: ComponentProps<'span'>) {
 export interface CardTitleProps extends ComponentProps<'span'> {
   /** Element to render. Pass a heading level only when the card should appear in the outline. */
   as?: 'span' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
-  /** @deprecated 1.0 value, removed in phase 5. Ignored: md and sm read the same (title-sm). */
-  titleSize?: 'md' | 'sm';
 }
 
 /** Card title: title-sm, in the header, the body or a shell header. */
-export function CardTitle({ as, titleSize: _titleSize, className, ...props }: CardTitleProps) {
+export function CardTitle({ as, className, ...props }: CardTitleProps) {
   const Tag = (as ?? 'span') as 'span';
   return <Tag data-slot="card-title" className={cn(cardTitleVariants(), className)} {...props} />;
 }

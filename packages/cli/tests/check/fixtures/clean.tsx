@@ -44,7 +44,7 @@ export function Clean({ dense }: { dense?: boolean }) {
         <CardFooter footer="end">
           <Badge tone="success" variant="soft">Active</Badge>
           <IconButton label="Add member" size="xs"><Plus /></IconButton>
-          <Button tone="accent" variant="solid" data-testid="save" onClick={() => {}}>Save</Button>
+          <Button tone="neutral" variant="solid" data-testid="save" onClick={() => {}}>Save</Button>
         </CardFooter>
       </Card>
       <Tabs defaultValue="members" aria-label="Workspace sections">

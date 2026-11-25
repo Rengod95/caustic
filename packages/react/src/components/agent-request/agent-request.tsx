@@ -10,8 +10,8 @@ import { Card } from '../card/card.tsx';
 import {
   agentRequestBodyVariants, agentRequestButtonSize, agentRequestCardVariants, agentRequestCountVariants, agentRequestFooterVariants, agentRequestHeaderVariants,
   agentRequestHeadingVariants, agentRequestIconVariants, agentRequestOrbClass, agentRequestProposalVariants, agentRequestProseVariants, agentRequestReviewVariants,
-  agentRequestSubtitleVariants, agentRequestSummaryVariants, agentRequestTitleVariants, toRadius2, toShadow2, toTone2,
-  type AgentRequestKind, type AgentRequestLegacyRadius, type AgentRequestLegacyShadow, type AgentRequestLegacyTone, type AgentRequestStatus,
+  agentRequestSubtitleVariants, agentRequestSummaryVariants, agentRequestTitleVariants,
+  type AgentRequestKind, type AgentRequestStatus,
 } from './agent-request.variants.ts';
 
 export type { AgentRequestKind, AgentRequestStatus };
@@ -45,13 +45,13 @@ export interface AgentRequestProps extends Omit<ComponentProps<'div'>, 'title'> 
   /** pending = the question; answered, allowed or denied collapse it into the one-line record (no actions). */
   status?: AgentRequestStatus;
   /** Status colour: the edge (proposal, review), the tile (permission, question, record) and the soft faces. Unset follows the kind: neutral (proposal, review), warning (permission), info (question), success (record), neutral (denied record). */
-  tone?: Tone2 | AgentRequestLegacyTone;
+  tone?: Tone2;
   /** Emphasis. Unset = solid. */
   variant?: Variant2;
   /** Corner of the root. Unset keeps the kind's own: proposal md, review lg, permission and question md. */
-  radius?: BlockRadius2 | AgentRequestLegacyRadius;
+  radius?: BlockRadius2;
   /** Elevation of the root. A floating review panel takes lg unless set; the resting kinds keep their hairline unless a level is set, which takes its place. */
-  shadow?: Shadow2 | AgentRequestLegacyShadow;
+  shadow?: Shadow2;
   /** Padding, type and action buttons. */
   size?: AgentRequestSize;
   /** The request (proposal: the plan name after "Proposal · "), or the outcome on the record. */
@@ -89,10 +89,10 @@ export function AgentRequest({
   // question wears the permission card (tile, md radius, compact inset) with an info tile; a record is the permission card too.
   const k: AgentRequestKind = record ? 'permission' : kind;
   const v: Variant2 = variant ?? 'solid';
-  const tone: Tone2 = toTone2(toneProp) ?? (record ? (status === 'denied' ? 'neutral' : 'success') : kind === 'question' ? 'info' : kind === 'permission' ? 'warning' : 'neutral');
-  const r: BlockRadius2 = toRadius2(radius) ?? kindRadius[k];
+  const tone: Tone2 = toneProp ?? (record ? (status === 'denied' ? 'neutral' : 'success') : kind === 'question' ? 'info' : kind === 'permission' ? 'warning' : 'neutral');
+  const r: BlockRadius2 = radius ?? kindRadius[k];
   // A floating review panel takes its height shadow; ghost drops it. The resting kinds keep their hairline.
-  const sh: Shadow2 = toShadow2(shadow) ?? (k === 'review' && v !== 'ghost' ? 'lg' : 'none');
+  const sh: Shadow2 = shadow ?? (k === 'review' && v !== 'ghost' ? 'lg' : 'none');
   const list = record ? [] : (actions ?? agentRequestDefaultActions[kind]);
 
   let skin: string;
@@ -127,7 +127,7 @@ export function AgentRequest({
 
   return (
     <Card
-      variant="plain" size={s}
+      variant="ghost" size={s}
       role={k === 'review' ? 'dialog' : 'group'} aria-modal={k === 'review' ? false : undefined} aria-labelledby={titleId}
       data-slot="agent-request" data-kind={kind} data-status={status} data-tone={tone}
       className={cn(skin, 'transition-control', k === 'review' ? 'animate-enter enter-scale' : 'animate-rise', className)}

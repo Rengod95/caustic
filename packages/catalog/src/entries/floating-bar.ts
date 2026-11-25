@@ -2,7 +2,7 @@ import { defineEntry } from '../schema.ts';
 
 export default defineEntry({
   id: 'floating-bar',
-  intent: 'A glass capsule toolbar floating over the canvas: tools, toggles and an optional agent action.',
+  intent: 'A capsule toolbar floating over the canvas: tools and toggles, grouped with separators.',
   roles: ['canvas.control', 'action.group'],
   alsoFits: ['choice.single', 'action.icon'],
   placement: ['canvas', 'overlay', 'stage'],

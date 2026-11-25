@@ -12,6 +12,6 @@ export default defineEntry({
     { id: 'progress', when: 'the number is completion toward a known total' },
   ],
   guidance: [
-    'deltaTone is the meaning, not the direction: fewer errors is a good drop.',
+    'tone is the meaning, not the direction: fewer errors is a good drop.',
   ],
 });

@@ -14,6 +14,6 @@ export default defineEntry({
   ],
   guidance: [
     'Say why it is empty, then give the next step; keep to one primary action.',
-    'variant="agent" is the blank-canvas opener: an orb and a serif prompt asking what to design.',
+    'On a blank canvas, pair the icon mark with a short prompt that asks what to make.',
   ],
 });

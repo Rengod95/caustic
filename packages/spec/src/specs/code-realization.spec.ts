@@ -104,7 +104,7 @@ export default defineSpec({
     { slot: 'added', expect: { fg: 'success-text' } },
     { slot: 'removed', expect: { fg: 'danger-text' } },
     { slot: 'footer', expect: { gap: 8 } },
-    { slot: 'target', expect: { bg: 'bg-sunken', fg: 'text', radius: 'sm', height: 'control-lg', width: 'size-target-w', padX: 10, gap: 8, text: 'small', weight: 400, cursor: 'pointer' }, note: 'Same sunken look as Input appearance sunken (rest neutral.well, hover neutral.hover, focus on surface base with the field focus ring).' },
+    { slot: 'target', expect: { bg: 'bg-sunken', fg: 'text', radius: 'sm', height: 'control-lg', width: 'size-target-w', padX: 10, gap: 8, text: 'small', weight: 400, cursor: 'pointer' }, note: 'Same sunken look as Input variant sunken (rest neutral.well, hover neutral.hover, focus on surface base with the field focus ring).' },
     { slot: 'target', when: { state: 'focus-visible' }, expect: { bg: 'surface', ring: 'focus-field' } },
     { slot: 'target', when: { state: 'readonly' }, expect: { bg: 'bg-sunken', fg: 'text', radius: 'sm', height: 'control-lg', width: 'size-target-w', padX: 10, text: 'small', weight: 400 }, note: 'Same box and text as the chooser; the chevron and the pointer cursor are gone (cursor is not asserted).' },
     { slot: 'download', when: { state: 'disabled' }, expect: { bg: 'surface-muted', fg: 'text-disabled' }, note: 'Disabled is a colour (Button disabled axis), not opacity.' },
