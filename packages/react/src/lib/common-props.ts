@@ -82,3 +82,17 @@ export type Gap2 = (typeof GAPS_2)[number];
 export const gap2Class: Record<Gap2, string> = {
   auto: '', none: 'gap-0', xs: 'gap-gap-xs', sm: 'gap-gap-sm', md: 'gap-gap-md', lg: 'gap-gap-lg', xl: 'gap-gap-xl',
 };
+
+/** The common emphasis values, strongest first (D8). A component that has soft also has subtle. */
+export const VARIANTS_2 = ['solid', 'subtle', 'soft', 'outline', 'ghost'] as const;
+export type Variant2 = (typeof VARIANTS_2)[number];
+
+/** subtle = the soft face plus a 1px inside edge in the tone (neutral = border). Drawn with inset-ring so it composes with
+ *  a component's elevation shadow and never changes its size. Put it next to the component's own soft classes. D8. */
+export const subtleEdgeClass: Record<Tone2, string> = {
+  neutral: 'inset-ring inset-ring-border',
+  success: 'inset-ring inset-ring-success-edge',
+  warning: 'inset-ring inset-ring-warning-edge',
+  danger: 'inset-ring inset-ring-danger-edge',
+  info: 'inset-ring inset-ring-info-edge',
+};

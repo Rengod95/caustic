@@ -229,10 +229,24 @@ hover, pressed, selected는 아래 면 위에 겹치는 반투명 층(`fill-hove
 |---|---|---|
 | `size` | `xs` `sm` `md` `lg` `xl` | 컨트롤은 `control-*` 높이(20, 24, 28, 32, 40), 행은 `row-*` 높이를 따른다. 기본값은 `md`다 |
 | `tone` | `neutral` `success` `warning` `danger` `info` | 상태 색만 나타낸다. `agent`, `accent`는 없다. 강조는 `variant="solid"`와 `neutral`(잉크)로 나타낸다 |
-| `variant` | `solid` `soft` `outline` `ghost` | 공통 네 값이다. 컴포넌트 고유 값은 스펙의 `description`에 이유를 적고 따로 둔다(예: tabs `underline`, input `sunken`, card `dashed`) |
+| `variant` | `solid` `subtle` `soft` `outline` `ghost` | 공통 다섯 값이다. `soft`를 두는 컴포넌트는 `subtle`도 둔다(아래 2-1). 컴포넌트 고유 값은 스펙의 `description`에 이유를 적고 따로 둔다(예: tabs `underline`, input `sunken`, card `dashed`) |
 | `radius` | `none` `xs` `sm` `md` `lg` `xl` `full` | 모서리 토큰 이름과 같다. 모서리를 바꿀 이유가 있는 컴포넌트에만 둔다. `full`은 한 덩어리로 된 단일형 컴포넌트(단추, 아이콘 단추, 배지, 칩, 입력란, 뼈대)만 받는다. 여러 항목을 담는 컨테이너와 복합 컴포넌트(대화상자, 메뉴, 팝오버, 목록, 표, 탭, 토스트, 세그먼트 컨트롤, 스테퍼, 알림)는 `full`을 받지 않는다 |
 | `gap` | `auto` `none` `xs` `sm` `md` `lg` `xl` | 항목을 여러 개 나열하는 컴포넌트(라디오 묶음, 탭, 목록, 선택 묶음, 태그 입력, 아코디언처럼 목록 성격인 것)는 반드시 둔다. `auto`는 크기와 방향에 맞춘 컴포넌트 기본 간격이고, 나머지는 의미 간격 토큰(0, 4, 8, 12, 16, 24)이다. 항목이 선으로 이어지는 스테퍼 레일처럼 간격이 모양을 깨는 곳에는 두지 않는다 |
 | `shadow` | `none` `sm` `md` `lg` | "깊이" 표의 높이 그림자와 같다. 떠 있는 컴포넌트(카드, popover, menu, dialog, toast, floating-bar)에만 둔다 |
+
+**2-1. `subtle`과 `soft`(2026-11-25 결정).** 다섯 값은 강조가 센 순서로 `solid`, `subtle`, `soft`, `outline`, `ghost`다.
+
+| 값 | 면 | 테두리 | 글 |
+|---|---|---|---|
+| `solid` | 톤의 진한 면(`<tone>-solid`, neutral은 `surface-inverse`) | 없음 | `<tone>-on` |
+| `subtle` | `soft`와 같은 면 | 1px 안쪽 톤 테두리(`<tone>-edge`, neutral은 `border`) | `soft`와 같음 |
+| `soft` | 톤의 옅은 면(`<tone>-wash`, neutral은 컴포넌트가 정한 회색 면) | 없음 | `<tone>-text` |
+| `outline` | 없음 | 1px 톤 테두리 | `<tone>-text` |
+| `ghost` | 없음(올리면 `fill-hover`) | 없음 | `<tone>-text` |
+
+- `subtle`은 컴포넌트의 `soft` 면을 그대로 쓰고 테두리만 더한다. 트랙(진행 막대, 스위치, 세그먼트 컨트롤)처럼 `soft`가 칠하는 곳이 면이 아니면, `soft`가 칠하는 그 자리에 테두리를 더한다.
+- 테두리는 `inset-ring`(`subtleEdgeClass`)으로 그린다. 크기를 바꾸지 않고, 떠 있는 컴포넌트의 높이 그림자와 함께 쓸 수 있다.
+- 올리기와 누르기는 `soft`와 같은 겹침(`fill-hover`, `fill-pressed`)이다.
 
 **3. 고유 축은 정해진 이름만 쓴다.**
 
