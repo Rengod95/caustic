@@ -1,0 +1,45 @@
+# 컴포넌트 묶음: active와 reserve
+
+결정 D4(Fresnel `docs/review/design-system/caustic-plan.md`)에 따라 Caustic 컴포넌트 121개를 두 묶음으로 나눈다. 이 목록은 2026-11-25에 Fresnel 소스를 읽어 뽑았다.
+
+## 뽑은 방법
+
+- Fresnel의 `apps`, `packages`, `plugins` 아래 `.ts`, `.tsx`에서 `@caustic/react` import 이름을 모았다.
+- 각 이름을 `packages/react/src/components/<id>/index.ts`의 export와 맞춰 컴포넌트로 바꿨다.
+- 목업(`apps/desktop/mockups`)에서만 쓰는 컴포넌트는 reserve로 본다. 목업은 제품 화면이 아니다.
+- `cn`, `ToneScope` 같은 공용 도구는 컴포넌트가 아니어서 세지 않는다.
+
+## active (50개)
+
+Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계에서 2.0 토큰으로 옮기고 기준 그림을 다시 승인한다.
+
+`accordion`, `activity-tree`, `agent-request`, `alert`, `badge`, `button`, `card`, `card-stat`, `checkbox`, `chip`, `choice-group`, `code-diff`, `combobox`, `context-analytics`, `dialog`, `empty-state`, `field`, `floating-bar`, `form-layout`, `icon-button`, `input`, `kbd`, `list`, `list-description`, `list-navigation`, `menu`, `message`, `meter`, `number-field`, `popover`, `progress`, `radio-group`, `scroll-area`, `section-header`, `segmented-control`, `select`, `sheet`, `side-panel`, `skeleton`, `status-dot`, `stepper`, `switch`, `table`, `tabs`, `tag-input`, `textarea`, `timeline`, `toast`, `tooltip`, `zoom-control`
+
+## reserve (71개)
+
+지금 Fresnel 제품 화면이 쓰지 않는 컴포넌트다. 지우지 않고 남긴다.
+
+- 스펙에 묶음 표시를 달고, 문서 사이트와 카탈로그(`catalog.json`, `llms.txt`)에서 따로 묶는다. 에이전트 맥락의 기본 목록에서 뺀다.
+- 2단계 클래스 이름 변환은 기계적으로 함께 받는다. G4(기준 그림)는 건너뛴다.
+- Fresnel이 쓰기 시작하면 active로 옮기고, 그때 2.0 토큰으로 다시 만들고 기준 그림을 승인한다.
+
+`agent-cursor`, `agent-work-area`, `alias-chain`, `alignment-pad`, `angle-dial`, `app-shell`, `auto-layout`, `avatar`, `breadcrumb`, `button-group`, `calendar`, `canvas-artboard`, `canvas-comment`, `canvas-guide`, `canvas-hint`, `canvas-ruler`, `canvas-selection`, `change-detail`, `channel-slider`, `code-realization`, `color-picker`, `color-tile`, `color-well`, `command-palette`, `compare-view`, `composer`, `constraints-control`, `contrast-insight`, `corner-radius`, `date-picker`, `easing-curve`, `effect-editor`, `export-controls`, `expression-editor`, `file-upload`, `font-options`, `foundation-toolbar`, `frame-label`, `gradient-editor`, `grid-tracks`, `hex-input`, `image-fill`, `import-panel`, `inspector-bindings`, `inspector-panel`, `layer-tree`, `motion-timeline`, `node-graph`, `otp-input`, `pagination`, `paint-well`, `picker-trigger`, `plan`, `policy-findings`, `position-size`, `property-stack`, `reading-order`, `resize-handle`, `separator`, `slider`, `stack-row`, `stroke-editor`, `suggestions`, `system-row`, `text-properties`, `theme-gallery`, `thinking`, `toggle-group`, `token-diff`, `token-graph`, `tool-call`
+
+이 가운데 다음 12개는 Fresnel 목업에서만 쓴다. 목업을 제품 화면으로 옮길 때 active 후보가 된다.
+
+`app-shell`, `composer`, `date-picker`, `file-upload`, `inspector-panel`, `layer-tree`, `node-graph`, `plan`, `resize-handle`, `theme-gallery`, `thinking`, `tool-call`
+
+## 에이전트 색을 쓰는 Fresnel 자리
+
+FOUNDATION 2.0은 `agent` 상태 색과 `shadow-glow-agent`를 없앤다. Fresnel 소스를 교체할 때 아래 자리를 다른 표현으로 바꿔야 한다(2026-11-25 기준, 시험 파일 제외).
+
+| 파일 | 쓰는 토큰 |
+|---|---|
+| `apps/desktop/src/chroma.css` | `--cs-color-agent-*` 정의와 별칭(text, graphic, on, solid, solid-hover, glow, stop-1~3) |
+| `apps/desktop/src/views/approval-card/approval-card.tsx` | `bg-agent-tint`, `text-agent-text` |
+| `apps/desktop/src/views/call-chip.css` | `--cs-color-agent-tint` |
+| `apps/desktop/src/views/convo/cards.tsx` | `text-agent-text` |
+| `apps/desktop/src/views/pages/settings/settings-text.ts` | `bg-agent-soft`, `text-agent-text` |
+| `apps/desktop/src/views/pages/shared/stacked-bar.tsx` | `bg-agent-solid` |
+
+Caustic 컴포넌트 안의 `agent` 톤은 3단계에서 컴포넌트를 다시 만들 때 함께 걷어 낸다.
