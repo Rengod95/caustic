@@ -2,7 +2,7 @@
 import { Check, CircleAlert, Minus, X } from '../../icons/index.ts';
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps, Variant } from '../../lib/common-props.ts';
+import type { Radius2, Shadow2, Size2, Tone2 } from '../../lib/common-props.ts';
 import {
   stepperBareClass, stepperChecklistIndicator, stepperChecklistItem, stepperChecklistLabel, stepperChecklistLiveClass, stepperChecklistShape,
   stepperCompactHideClass, stepperCountClass, stepperDescription, stepperDetailClass, stepperGroove, stepperHeadClass, stepperHeaderClass, stepperItem,
@@ -25,18 +25,42 @@ export interface StepperStep {
   detail?: ReactNode;
   /** With onStepClick: false leaves this step unpressable (e.g. a step not reached yet). Default true. */
   clickable?: boolean;
-  /** The current step is working (a check running): its lens core breathes, a ring spreads out of it and light runs along the line into it. */
+  /** The current step is working: its live mark moves and a glint runs through its grooves toward the next step. */
   busy?: boolean;
 }
 
-export interface StepperProps extends Omit<ComponentProps<'div'>, 'title' | 'children'>, Omit<CommonProps, 'variant'> {
+/** solid / soft / ghost: the light of reached steps on the progress look. checklist: the agent plan card, a different look. */
+export type StepperVariant = 'solid' | 'soft' | 'ghost' | 'checklist';
+/** Checklist card corner by radius token. full is not offered: a pill is not a card corner. */
+export type StepperRadius = Exclude<Radius2, 'full'>;
+/** Height and type of the steps (xs, sm, md, lg). */
+export type StepperSize = Exclude<Size2, 'xl'>;
+
+/** @deprecated 1.0 value, removed in phase 5 */
+export type StepperLegacyTone = 'accent' | 'agent';
+/** @deprecated 1.0 value, removed in phase 5 */
+export type StepperLegacyVariant = 'outline';
+/** @deprecated 1.0 value, removed in phase 5 */
+export type StepperLegacyRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'full';
+/** @deprecated 1.0 value, removed in phase 5 */
+export type StepperLegacyShadow = '1' | '2' | '3' | '4' | '5';
+
+export interface StepperProps extends Omit<ComponentProps<'div'>, 'title' | 'children'> {
   /** Current step, 1-based, for steps without a status. Earlier steps are done, later ones upcoming. 0 = none started. */
   value?: number;
   steps: StepperStep[];
   /** Progress look only: row of centred steps or a column with the indicator at the start. Checklist is always a column. */
   orientation?: 'horizontal' | 'vertical';
-  /** solid / soft / outline / ghost: the progress look and the emphasis of a done step. checklist: the agent plan card. */
-  variant?: Variant | 'checklist';
+  /** solid / soft / ghost: the light of reached steps (soft by default). checklist: the agent plan card. */
+  variant?: StepperVariant | StepperLegacyVariant;
+  /** Colour family of the live light: the busy glint, the default particles and the lit grooves of variant solid. neutral is ink. */
+  tone?: Tone2 | StepperLegacyTone;
+  /** Checklist card: corner by radius token (md by default). */
+  radius?: StepperRadius | StepperLegacyRadius;
+  /** Checklist card: depth. none keeps the 1px inset edge; an elevation replaces it. */
+  shadow?: Shadow2 | StepperLegacyShadow;
+  /** Height and type of the steps. */
+  size?: StepperSize;
   /** Heading of the steps; renders StepperHeader with StepperTitle (and StepperCount when countLabel is set). */
   title?: ReactNode;
   /** Text of the count, e.g. (d, t) => `${d} of ${t}`. */
@@ -45,13 +69,13 @@ export interface StepperProps extends Omit<ComponentProps<'div'>, 'title' | 'chi
   statusLabels?: Partial<Record<StepperStatus, string>>;
   /** Makes steps pressable (reopen a finished step): called with the 0-based index and the step. Steps become buttons; set a step's clickable to false to leave it out. */
   onStepClick?: (index: number, step: StepperStep) => void;
-  /** Checklist only: no card of its own (no fill, hairline, corner, inset or progress band), for use inside a well or panel that already draws one. */
+  /** Checklist only: no card of its own (no fill, edge, corner, inset or progress band), for use inside a well or panel that already draws one. */
   bare?: boolean;
   /** A custom header built from StepperHeader, StepperTitle and StepperCount (replaces the one title renders). */
   children?: ReactNode;
   /**
-   * The live mark of the current step (14px box), e.g. the app's own thinking orb. Called with whether the step is
-   * moving (busy, or the checklist with tone agent). Unset: the default particles.
+   * The live mark of the current step (14px box), e.g. the app's own thinking orb. Called with whether the step is busy.
+   * Unset: the default particles.
    */
   live?: (moving: boolean) => ReactNode;
 }
@@ -60,6 +84,13 @@ type Internal = 'done' | 'current' | 'upcoming' | 'failed' | 'skipped';
 const fromStatus: Record<StepperStatus, Internal> = { done: 'done', now: 'current', todo: 'upcoming', failed: 'failed', skipped: 'skipped' };
 const toStatus: Record<Internal, StepperStatus> = { done: 'done', current: 'now', upcoming: 'todo', failed: 'failed', skipped: 'skipped' };
 const fallbackWord: Partial<Record<Internal, string>> = { done: 'completed', failed: 'failed', skipped: 'skipped' };
+
+// 1.0 values map to the nearest 2.0 value. accent and agent are ink now: emphasis is ink, and the agent shows only in the beam,
+// so a checklist mark no longer moves for them (only while its step is busy). full was the 1.0 default corner, so it keeps the card corner.
+const toneOf: Record<Tone2 | StepperLegacyTone, Tone2> = { neutral: 'neutral', success: 'success', warning: 'warning', danger: 'danger', info: 'info', accent: 'neutral', agent: 'neutral' };
+const variantOf: Record<StepperVariant | StepperLegacyVariant, StepperVariant> = { solid: 'solid', soft: 'soft', ghost: 'ghost', checklist: 'checklist', outline: 'solid' };
+const radiusOf: Record<StepperRadius | StepperLegacyRadius, StepperRadius> = { none: 'none', xs: 'xs', sm: 'sm', md: 'md', lg: 'lg', xl: 'xl', '2xs': 'xs', '2xl': 'md', '3xl': 'lg', '4xl': 'xl', full: 'md' };
+const shadowOf: Record<Shadow2 | StepperLegacyShadow, Shadow2> = { none: 'none', sm: 'sm', md: 'md', lg: 'lg', '1': 'sm', '2': 'md', '3': 'md', '4': 'lg', '5': 'lg' };
 
 /**
  * Narrow row (horizontal progress), two levels: 1 = only the current step keeps its name (its column takes its own width),
@@ -130,11 +161,18 @@ export function StepperCount({ className, ...props }: ComponentProps<'span'>) {
 }
 
 /** Progress through a sequence of steps: the numbered progress look, or the checklist of the agent plan. Read-only unless onStepClick is set. */
-export function Stepper({ value = 0, steps, orientation, variant, title, countLabel, statusLabels, children, onStepClick, bare = false, live, tone, radius, shadow, size, className, ...props }: StepperProps) {
+export function Stepper({ value = 0, steps, orientation, variant: variantProp, title, countLabel, statusLabels, children, onStepClick, bare = false, live, tone: toneProp, radius: radiusProp, shadow: shadowProp, size = 'md', className, ...props }: StepperProps) {
   const titleId = useId();
+  const variant = variantOf[variantProp ?? 'soft'];
+  const tone = toneOf[toneProp ?? 'neutral'];
+  const radius = radiusOf[radiusProp ?? 'md'];
+  const shadow = shadowOf[shadowProp ?? 'none'];
   const checklist = variant === 'checklist';
   const o = checklist || orientation === 'vertical' ? 'vertical' : 'horizontal';
-  const status = steps.map((s, i): Internal => (s.status ? fromStatus[s.status] : i + 1 < value ? 'done' : i + 1 === value ? 'current' : 'upcoming'));
+  const rows = steps.map((step, i): { step: StepperStep; i: number; s: Internal } => ({
+    step, i, s: step.status ? fromStatus[step.status] : i + 1 < value ? 'done' : i + 1 === value ? 'current' : 'upcoming',
+  }));
+  const status = rows.map(r => r.s);
   const done = status.filter(s => s === 'done').length;
   const header = children ?? (title != null && (
     <StepperHeader>
@@ -143,7 +181,6 @@ export function Stepper({ value = 0, steps, orientation, variant, title, countLa
     </StepperHeader>
   ));
   const word = (s: Internal) => statusLabels?.[toStatus[s]];
-  const look = checklist ? variant : 'soft';
   const [rowRef, compact] = useCompact(!checklist && o === 'horizontal');
   const compactLevel = compact === 2 ? 'marks' : compact === 1 ? 'current' : undefined;
   const [columnWidth, setColumnWidth] = useState(0);
@@ -181,6 +218,7 @@ export function Stepper({ value = 0, steps, orientation, variant, title, countLa
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signature]);
   const announced = changed !== null && changed < steps.length ? changed : null;
+  const announcedRow = announced !== null ? rows[announced] : undefined;
 
   return (
     <div
@@ -189,7 +227,7 @@ export function Stepper({ value = 0, steps, orientation, variant, title, countLa
       data-variant={checklist ? 'checklist' : undefined}
       role={header ? 'group' : undefined}
       aria-labelledby={title != null && children == null ? titleId : undefined}
-      className={cn(stepperVariants({ tone, variant: look, size }), checklist && stepperChecklistShape({ radius, shadow }), checklist && bare && stepperBareClass, className)}
+      className={cn(stepperVariants({ tone, variant: checklist ? 'checklist' : undefined, size }), checklist && stepperChecklistShape({ radius, shadow }), checklist && bare && stepperBareClass, className)}
       {...props}
     >
       {checklist && !bare && (
@@ -202,14 +240,13 @@ export function Stepper({ value = 0, steps, orientation, variant, title, countLa
       {header || null}
       {checklist ? (
         <ol data-slot="stepper-steps" className={list}>
-          {steps.map((step, i) => {
-            const s = status[i]!;
+          {rows.map(({ step, i, s }) => {
             const press = onStepClick != null && step.clickable !== false;
             const body = (
               <>
                 <span data-slot="stepper-indicator" data-status={s} aria-hidden className={stepperChecklistIndicator({ status: s })}>
                   {s === 'done' && <Check className="animate-pop" />}
-                  {s === 'current' && <span data-slot="stepper-live" className={stepperChecklistLiveClass}>{liveMark(tone === 'agent' || step.busy === true)}</span>}
+                  {s === 'current' && <span data-slot="stepper-live" className={stepperChecklistLiveClass}>{liveMark(step.busy === true)}</span>}
                   {s === 'failed' && <CircleAlert />}
                   {s === 'skipped' && <Minus />}
                   {s === 'upcoming' && <span data-slot="stepper-todo-ring" className={stepperTodoRingClass} />}
@@ -228,8 +265,7 @@ export function Stepper({ value = 0, steps, orientation, variant, title, countLa
         </ol>
       ) : (
         <ol ref={rowRef} data-slot="stepper-steps" data-compact={compactLevel} className={cn(list, stepperLightVariants({ variant }))}>
-          {steps.map((step, i) => {
-            const s = status[i]!;
+          {rows.map(({ step, i, s }) => {
             const vertical = o === 'vertical';
             const busy = s === 'current' && step.busy === true;
             const press = onStepClick != null && step.clickable !== false;
@@ -289,7 +325,7 @@ export function Stepper({ value = 0, steps, orientation, variant, title, countLa
       )}
       {checklist && (
         <span data-slot="stepper-status" role="status" className="sr-only">
-          {announced !== null && <>{word(status[announced]!) != null && `${word(status[announced]!)}: `}{steps[announced]!.label}</>}
+          {announcedRow && <>{word(announcedRow.s) != null && `${word(announcedRow.s)}: `}{announcedRow.step.label}</>}
         </span>
       )}
     </div>

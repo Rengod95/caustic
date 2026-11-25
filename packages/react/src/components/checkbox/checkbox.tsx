@@ -2,17 +2,27 @@
 import { Check } from '../../icons/index.ts';
 import type { ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { Radius, Shadow, Tone2, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import { checkboxMarkVariants, checkboxShapeVariants, checkboxVariants } from './checkbox.variants.ts';
+import { checkboxMarkVariants, checkboxShapeVariants, checkboxVariants, toRadius2, toShadow2, toTone2, type LegacyTone } from './checkbox.variants.ts';
 
 export type CheckedState = boolean | 'indeterminate';
 
-export interface CheckboxProps extends Omit<ComponentProps<'button'>, 'onChange' | 'value' | 'defaultValue' | 'checked' | 'defaultChecked'>, CommonProps {
+export interface CheckboxProps extends Omit<ComponentProps<'button'>, 'onChange' | 'value' | 'defaultValue' | 'checked' | 'defaultChecked'> {
   checked?: CheckedState;
   defaultChecked?: CheckedState;
   onCheckedChange?: (checked: CheckedState) => void;
-  /** Danger border-strong edge (shown together with the focus ring); sets aria-invalid. */
+  /** Colour of the checked and mixed box. neutral is ink, the default; the status tones colour the box only. */
+  tone?: Tone2 | LegacyTone;
+  /** Emphasis of the checked and mixed box: solid, soft, outline or ghost. */
+  variant?: Variant;
+  /** Box size: xs 14, sm 16, md 18, lg 20 (default). */
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  /** @deprecated 1.0 corner, removed in phase 5. Not in the spec; maps to the nearest 2.0 radius. */
+  radius?: Radius;
+  /** @deprecated 1.0 elevation, removed in phase 5. Not in the spec; maps to the nearest 2.0 shadow. */
+  shadow?: Shadow;
+  /** Danger edge (shown together with the focus ring); sets aria-invalid. */
   invalid?: boolean;
 }
 
@@ -30,7 +40,7 @@ export function Checkbox({
       aria-checked={mixed ? 'mixed' : on}
       aria-invalid={invalid || undefined}
       disabled={disabled}
-      className={cn(checkboxVariants({ tone, variant, size }), checkboxShapeVariants({ radius, shadow }), className)}
+      className={cn(checkboxVariants({ tone: toTone2(tone), variant, size }), checkboxShapeVariants({ radius: toRadius2(radius), shadow: toShadow2(shadow) }), className)}
       onClick={e => { onClick?.(e); if (!e.defaultPrevented) setState(mixed ? true : !on); }}
       {...props}
     >

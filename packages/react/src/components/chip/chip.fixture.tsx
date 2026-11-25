@@ -29,9 +29,8 @@ export default defineFixture({
           <Chip variant="outline" count="14">Frames</Chip>
         </div>
         <div className="flex flex-wrap items-center gap-8">
-          <Chip size="sm">sm</Chip>
-          <Chip>md</Chip>
-          <Chip size="lg">lg</Chip>
+          <Chip size="xs">xs</Chip>
+          <Chip>sm</Chip>
           <Chip variant="outline" defaultPressed>Toggle on</Chip>
           <Chip variant="outline" defaultPressed={false}>Toggle off</Chip>
         </div>

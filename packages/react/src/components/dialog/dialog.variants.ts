@@ -1,43 +1,32 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
 // One surface, three placements and two frames (round 3: Modal folded in, Sheet became a preset over placement).
-// - frame "compact": the parts-only centred dialog (padded stack, 12px gap); width steps 280 · 320 · 480 · 640.
+// - frame "compact": the parts-only centred dialog (padded stack, 10px gap); width steps 280 · 320 · 480 · 640.
 // - frame "sectioned": header, scrolling body and footer bands. Used when the title prop is given (the former Modal,
 //   width steps 320 · 380 · 480 · 640) and always for the edge placements (the former Sheet).
 // The frame is not a prop; Dialog derives it (placement !== 'center' || title given).
-// Common props (owner 2026-10-26), the floating surface model shared with the former Modal and Sheet: variant solid
-// (default) is the thick material and a hue draws a 1px rim in its border 6; soft re-points the material to the tone
-// soft 3 (opaque); outline is the material with a 1px rim in the tone border 6; ghost is the material without elevation
-// (Dialog passes shadow none). A floating surface never loses its opaque fill. radius: panel (the default) keeps the
-// placement radius (centre and right: panel; bottom: 28px top, panel bottom); another key rounds every corner.
-// The material and the elevation are set by exactly one class each (variant axis, shadow axis), never on top of a base
-// glass-thick / glass-shadow-5: tailwind-merge cannot tell two glass utilities apart and the CSS order would decide.
+// Foundation 2.0: the surface is opaque (surface-raised) and lifted by one height shadow (axis shadow: none, sm, md, lg;
+// lg default). Axes: placement, kind, size, radius, shadow. radius unset keeps the placement radius (centre and right: lg
+// on every corner; bottom: xl top corners, lg bottom corners); another key rounds every corner with that token.
+// The radius variant comes after placement so an explicit key wins (tailwind-merge in cn).
 export const dialogVariants = cva(
-  'glass text-text-primary outline-none',
+  'bg-surface-raised text-text outline-none',
   {
     variants: {
       // Motion by placement: a centred dialog fades in at gentle from the centre (scale 0.96); a side sheet slides in from
       // its edge on the drawer curve (enter gentle, exit base).
       placement: {
-        center: 'w-full data-[state=open]:animate-enter-dialog data-[state=closed]:animate-exit enter-scale',
-        right: 'z-60 inset-y-10 right-10 data-[state=open]:animate-enter-panel data-[state=closed]:animate-exit-panel enter-from-end',
-        bottom: 'z-60 inset-x-8 bottom-8 max-h-[70dvh] data-[state=open]:animate-enter-panel data-[state=closed]:animate-exit-panel enter-from-bottom',
+        center: 'w-full rounded-lg data-[state=open]:animate-enter-dialog data-[state=closed]:animate-exit enter-scale',
+        right: 'z-60 inset-y-10 right-10 rounded-lg data-[state=open]:animate-enter-panel data-[state=closed]:animate-exit-panel enter-from-end',
+        bottom: 'z-60 inset-x-8 bottom-8 max-h-[70dvh] rounded-t-xl rounded-b-lg data-[state=open]:animate-enter-panel data-[state=closed]:animate-exit-panel enter-from-bottom',
       },
       frame: { compact: 'grid gap-10 px-inset-compact-x py-inset-compact-y', sectioned: 'flex flex-col overflow-hidden' },
       kind: { dialog: '', alert: '' },
       size: { xs: '', sm: '', md: '', lg: '' },
-      tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-      variant: { solid: 'glass-thick', soft: '', outline: 'glass-thick', ghost: 'glass-thick' },
-      radius: {
-        none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
-        xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full', panel: '',
-      },
-      shadow: { none: '[--cs-shadow:none]', '1': 'glass-shadow-1', '2': 'glass-shadow-2', '3': 'glass-shadow-3', '4': 'glass-shadow-4', '5': 'glass-shadow-5' },
+      radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
+      shadow: { none: 'shadow-none', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
     },
     compoundVariants: [
-      // Placement radius (radius unset).
-      { radius: 'panel', placement: ['center', 'right'], className: 'rounded-panel' },
-      { radius: 'panel', placement: 'bottom', className: 'rounded-t-xl rounded-b-panel' },
       // Centred widths: the compact frame keeps the Dialog steps (xs adds the compact inset), the sectioned frame the Modal steps.
       { placement: 'center', frame: 'compact', size: 'xs', className: 'max-w-popover-md gap-8 px-10 py-10' },
       { placement: 'center', frame: 'compact', size: 'sm', className: 'max-w-dialog-sm' },
@@ -45,29 +34,8 @@ export const dialogVariants = cva(
       { placement: 'center', frame: 'sectioned', size: 'sm', className: 'max-w-modal-sm' },
       { placement: 'center', size: 'md', className: 'max-w-dialog-md' },
       { placement: 'center', size: 'lg', className: 'max-w-dialog-lg' },
-      // Surface emphasis.
-      { variant: ['solid', 'ghost'], tone: 'accent', className: 'outline outline-1 -outline-offset-1 outline-accent-border' },
-      { variant: ['solid', 'ghost'], tone: 'success', className: 'outline outline-1 -outline-offset-1 outline-success-border' },
-      { variant: ['solid', 'ghost'], tone: 'warning', className: 'outline outline-1 -outline-offset-1 outline-warning-border' },
-      { variant: ['solid', 'ghost'], tone: 'danger', className: 'outline outline-1 -outline-offset-1 outline-danger-border' },
-      { variant: ['solid', 'ghost'], tone: 'info', className: 'outline outline-1 -outline-offset-1 outline-info-border' },
-      { variant: ['solid', 'ghost'], tone: 'agent', className: 'outline outline-1 -outline-offset-1 outline-agent-border' },
-      { variant: 'soft', tone: 'neutral', className: '[--cs-material:var(--cs-color-neutral-soft)]' },
-      { variant: 'soft', tone: 'accent', className: '[--cs-material:var(--cs-color-accent-soft)]' },
-      { variant: 'soft', tone: 'success', className: '[--cs-material:var(--cs-color-success-soft)]' },
-      { variant: 'soft', tone: 'warning', className: '[--cs-material:var(--cs-color-warning-soft)]' },
-      { variant: 'soft', tone: 'danger', className: '[--cs-material:var(--cs-color-danger-soft)]' },
-      { variant: 'soft', tone: 'info', className: '[--cs-material:var(--cs-color-info-soft)]' },
-      { variant: 'soft', tone: 'agent', className: '[--cs-material:var(--cs-color-agent-soft)]' },
-      { variant: 'outline', tone: 'neutral', className: 'outline outline-1 -outline-offset-1 outline-neutral-border' },
-      { variant: 'outline', tone: 'accent', className: 'outline outline-1 -outline-offset-1 outline-accent-border' },
-      { variant: 'outline', tone: 'success', className: 'outline outline-1 -outline-offset-1 outline-success-border' },
-      { variant: 'outline', tone: 'warning', className: 'outline outline-1 -outline-offset-1 outline-warning-border' },
-      { variant: 'outline', tone: 'danger', className: 'outline outline-1 -outline-offset-1 outline-danger-border' },
-      { variant: 'outline', tone: 'info', className: 'outline outline-1 -outline-offset-1 outline-info-border' },
-      { variant: 'outline', tone: 'agent', className: 'outline outline-1 -outline-offset-1 outline-agent-border' },
     ],
-    defaultVariants: { placement: 'center', frame: 'compact', kind: 'dialog', size: 'md', tone: 'neutral', variant: 'solid', radius: 'panel', shadow: '5' },
+    defaultVariants: { placement: 'center', frame: 'compact', kind: 'dialog', size: 'md', shadow: 'lg' },
   },
 );
 export type DialogVariantProps = VariantProps<typeof dialogVariants>;
@@ -97,7 +65,7 @@ export const dialogHeaderVariants = cva('flex shrink-0', {
  * Title. Compact frame: title-3. Sectioned centre: title-2. Edge: steps with size; a bottom sheet takes one step up
  * (title-2 at md) next to its 28px top corners.
  */
-export const dialogTitleVariants = cva('text-text-primary', {
+export const dialogTitleVariants = cva('text-text', {
   variants: {
     placement: { center: '', right: '', bottom: '' },
     frame: { compact: 'text-title-sm', sectioned: '' },

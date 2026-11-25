@@ -4,7 +4,7 @@ import * as D from '@radix-ui/react-dialog';
 import { X } from '../../icons/index.ts';
 import { createContext, use, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Shadow, Size, Tone, Variant } from '../../lib/common-props.ts';
+import type { Radius2, Shadow2, Tone, Variant } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { ToneScopeContext } from '../../lib/tone-scope.ts';
 import { Button } from '../button/button.tsx';
@@ -14,12 +14,26 @@ import {
 } from './dialog.variants.ts';
 
 export type DialogPlacement = 'center' | 'right' | 'bottom';
+type DialogSize = 'xs' | 'sm' | 'md' | 'lg';
+
+/** @deprecated 1.0 value, removed in phase 5. Mapped to the nearest 2.0 radius; panel is the placement radius (unset). */
+type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl' | 'panel';
+const LEGACY_RADIUS: Record<LegacyRadius, Radius2 | undefined> = { '2xs': 'xs', '2xl': 'md', '3xl': 'lg', '4xl': 'xl', panel: undefined };
+const isLegacyRadius = (r: string | undefined): r is LegacyRadius => r !== undefined && Object.hasOwn(LEGACY_RADIUS, r);
+const radius2 = (r: Radius2 | LegacyRadius | undefined): Radius2 | undefined => (isLegacyRadius(r) ? LEGACY_RADIUS[r] : r);
+
+/** @deprecated 1.0 value, removed in phase 5. Mapped to the nearest 2.0 shadow: 1 → sm, 2 and 3 → md, 4 and 5 → lg. */
+type LegacyShadow = '1' | '2' | '3' | '4' | '5';
+const LEGACY_SHADOW: Record<LegacyShadow, Shadow2> = { '1': 'sm', '2': 'md', '3': 'md', '4': 'lg', '5': 'lg' };
+const isLegacyShadow = (v: string | undefined): v is LegacyShadow => v !== undefined && Object.hasOwn(LEGACY_SHADOW, v);
+const shadow2 = (v: Shadow2 | LegacyShadow | undefined): Shadow2 | undefined => (isLegacyShadow(v) ? LEGACY_SHADOW[v] : v);
+
 type Frame = 'compact' | 'sectioned';
 
 interface DialogContextValue {
   placement: DialogPlacement;
   frame: Frame;
-  size: Size;
+  size: DialogSize;
   kind: 'dialog' | 'alert';
   dividers: boolean;
   /** A portal-mode alert is a Radix AlertDialog: its parts must be the AlertDialog parts. */
@@ -41,15 +55,15 @@ export interface DialogProps extends Omit<ComponentProps<typeof D.Content>, 'chi
    * Centre: the width step (compact xs 280 with the compact inset, sm 320; sectioned xs 320, sm 380; md 480, lg 640).
    * Edge: steps the band padding, the body gap and the title.
    */
-  size?: Size | undefined;
-  /** Hue of the surface: a hue draws a 1px rim (solid, outline, ghost) or tints the material (soft). */
+  size?: DialogSize | undefined;
+  /** Corner radius of every corner; unset keeps the placement radius (centre and right lg, bottom xl on top and lg below). */
+  radius?: Radius2 | LegacyRadius | undefined;
+  /** Height shadow of the surface; unset = lg. */
+  shadow?: Shadow2 | LegacyShadow | undefined;
+  /** @deprecated 1.0 value, removed in phase 5: the surface has no hue. No effect. */
   tone?: Tone | undefined;
-  /** solid (default) = thick material; soft = the tone soft fill; outline = thick material with a 1px rim; ghost = no elevation. */
+  /** @deprecated 1.0 value, removed in phase 5: the surface is always the opaque raised surface. No effect. */
   variant?: Variant | undefined;
-  /** Corner radius; unset (panel) keeps the placement radius. */
-  radius?: Radius | 'panel' | undefined;
-  /** Elevation; unset = 5 (ghost: none). */
-  shadow?: Shadow | undefined;
   /** Hairlines under the header and above the footer of the sectioned frame (off by default). */
   dividers?: boolean;
   open?: boolean;
@@ -63,7 +77,7 @@ export interface DialogProps extends Omit<ComponentProps<typeof D.Content>, 'chi
   title?: ReactNode;
   /** Header supporting text (with title). */
   description?: ReactNode;
-  /** Icon in the tile before the title: neutral for kind="dialog", danger soft for kind="alert". */
+  /** Icon in the tile before the title: muted for kind="dialog", danger wash for kind="alert". */
   icon?: ReactNode;
   /** Footer content (buttons, an optional flex-1 spacer). */
   footer?: ReactNode;
@@ -78,14 +92,14 @@ export interface DialogProps extends Omit<ComponentProps<typeof D.Content>, 'chi
 }
 
 /** The scrim: a fade with the content (enter gentle, exit quick). Radix keeps it mounted until the exit has run. */
-const overlayClass = 'fixed inset-0 z-60 bg-bg-scrim data-[state=open]:animate-enter-dialog data-[state=closed]:animate-exit';
+const overlayClass = 'fixed inset-0 z-60 bg-scrim data-[state=open]:animate-enter-dialog data-[state=closed]:animate-exit';
 
 /**
- * Thick-glass dialog. Without title it is the compact stack you compose with DialogHeader/Title/Description/Footer.
+ * Opaque raised dialog. Without title it is the compact stack you compose with DialogHeader/Title/Description/Footer.
  * With title (and always at an edge) it is sectioned: header band, scrolling DialogBody, footer band.
  */
 export function Dialog({
-  open, defaultOpen, onOpenChange, modal = true, placement = 'center', kind = 'dialog', trigger, size, tone, variant, radius, shadow,
+  open, defaultOpen, onOpenChange, modal = true, placement = 'center', kind = 'dialog', trigger, size, tone: _tone, variant: _variant, radius, shadow,
   dividers = false, title, description, icon, footer, inline = false, showClose = false, closeLabel, className, children,
   onOpenAutoFocus, onFocusOutside, onInteractOutside, onPointerDownOutside, ...props
 }: DialogProps) {
@@ -104,8 +118,7 @@ export function Dialog({
     ...(alert && inline ? { role: 'alertdialog' } : {}),
     ...(title != null && description == null ? { 'aria-describedby': undefined } : {}),
     className: cn(
-      // A ghost dialog sits flat: unless a shadow is given, the elevation drops with the variant.
-      dialogVariants({ placement, frame, kind, size, tone, variant, radius, shadow: shadow ?? (variant === 'ghost' ? 'none' : undefined) }),
+      dialogVariants({ placement, frame, kind, size, radius: radius2(radius), shadow: shadow2(shadow) }),
       placement === 'center' && (inline ? 'relative' : 'fixed left-1/2 top-1/2 z-60 w-[calc(100%-var(--cs-space-32))] max-h-[calc(100%-var(--cs-space-32))] -translate-x-1/2 -translate-y-1/2'),
       edge && (inline ? 'absolute' : 'fixed'),
       placement === 'right' && (inline ? 'w-[56%]' : 'w-sheet-md max-w-[calc(100%-var(--cs-space-20))]'),
@@ -115,7 +128,7 @@ export function Dialog({
   };
   const content = (
     <DialogContext value={ctx}>
-      {placement === 'bottom' && <span data-slot="dialog-grabber" aria-hidden className="mx-auto mt-8 h-5 w-grabber-w shrink-0 rounded-xs bg-neutral-track" />}
+      {placement === 'bottom' && <span data-slot="dialog-grabber" aria-hidden className="mx-auto mt-8 h-5 w-grabber-w shrink-0 rounded-xs bg-fill-pressed" />}
       {title != null && (
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
@@ -125,7 +138,7 @@ export function Dialog({
       {title != null && children != null ? <DialogBody>{children}</DialogBody> : children}
       {footer != null && <DialogFooter>{footer}</DialogFooter>}
       {frame === 'compact' && showClose && (
-        <Close data-slot="dialog-close" {...(closeLabel !== undefined ? { 'aria-label': closeLabel } : {})} className="absolute right-10 top-10 inline-grid size-control-md place-items-center rounded-sm text-text-secondary outline-none transition-control press-sm hover:bg-neutral-hover hover:text-text-primary focus-visible:shadow-focus [&_svg]:size-icon-md">
+        <Close data-slot="dialog-close" {...(closeLabel !== undefined ? { 'aria-label': closeLabel } : {})} className="absolute right-10 top-10 inline-grid size-control-md place-items-center rounded-sm text-text-secondary outline-none transition-control press-sm hover:bg-fill-hover hover:text-text focus-visible:shadow-focus [&_svg]:size-icon-md">
           <X />
         </Close>
       )}
@@ -175,12 +188,12 @@ export function DialogClose(props: ComponentProps<typeof D.Close>) {
   return use(DialogContext).alertPortal ? <AD.Cancel {...props} /> : <D.Close {...props} />;
 }
 
-/** The destructive confirm of kind="alert": Button tone="destructive" size="sm". Closes the dialog. */
-export function DialogAction({ children, ...props }: Omit<ComponentProps<typeof Button>, 'asChild' | 'tone' | 'size'>) {
+/** The destructive confirm of kind="alert": Button tone="danger" variant="solid" size="sm". Closes the dialog. */
+export function DialogAction({ children, ...props }: Omit<ComponentProps<typeof Button>, 'asChild' | 'tone' | 'variant' | 'size'>) {
   const Close = use(DialogContext).alertPortal ? AD.Action : D.Close;
   return (
     <Close asChild>
-      <Button data-slot="dialog-action" tone="destructive" size="sm" {...props}>{children}</Button>
+      <Button data-slot="dialog-action" tone="danger" variant="solid" size="sm" {...props}>{children}</Button>
     </Close>
   );
 }
@@ -195,7 +208,7 @@ export function DialogHeader({ className, children, ...props }: ComponentProps<'
   const alert = ctx.kind === 'alert';
   return (
     <div data-slot="dialog-header" className={cn(dialogHeaderVariants({ placement: ctx.placement, dividers: ctx.dividers, size: ctx.size }), className)} {...props}>
-      {ctx.icon != null && <span data-slot="dialog-icon" aria-hidden className={cn('inline-grid size-control-xl shrink-0 place-items-center rounded-md [&_svg]:size-icon-lg', alert ? 'bg-danger-soft text-danger-text' : 'bg-neutral-track text-text-secondary')}>{ctx.icon}</span>}
+      {ctx.icon != null && <span data-slot="dialog-icon" aria-hidden className={cn('inline-grid size-control-xl shrink-0 place-items-center rounded-md [&_svg]:size-icon-lg', alert ? 'bg-danger-wash text-danger-text' : 'bg-surface-muted text-text-secondary')}>{ctx.icon}</span>}
       <div data-slot="dialog-heading" className="grid min-w-0 flex-1 gap-4">{children}</div>
       {ctx.showClose && (
         <DialogClose asChild>

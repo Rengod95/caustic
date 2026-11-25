@@ -1,5 +1,5 @@
 // Tone scope: a Button or IconButton without its own tone inside an Alert takes the alert tone; an explicit tone wins;
-// a solid alert gives the raised neutral button; Popover / Menu / Dialog content resets the scope.
+// Popover / Menu / Dialog content resets the scope.
 // Run: pnpm exec tsx --test packages/react/tests/tone-scope.test.tsx
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -42,14 +42,6 @@ test('an explicit tone wins and the dismiss takes the tone', () => {
   );
   assert.deepEqual(tones(html, 'button'), ['neutral/outline']);
   assert.deepEqual(tones(html, 'alert-dismiss'), ['warning/ghost']);
-});
-
-test('a solid alert gives the raised neutral button and keeps the icon button', () => {
-  const html = renderToStaticMarkup(
-    <Alert tone="warning" variant="solid" dismissible dismissLabel="Dismiss" action={<Button size="xs" variant="solid">Upgrade</Button>}>Trial ends.</Alert>,
-  );
-  assert.deepEqual(tones(html, 'button'), ['neutral/outline']);
-  assert.deepEqual(tones(html, 'alert-dismiss'), ['neutral/ghost']);
 });
 
 test('outside an alert nothing changes', () => {

@@ -1,6 +1,6 @@
 import { Archive, Bell, Component, Copy, Diamond, Download, Ellipsis, Flag, Frame, KeyRound, Trash2, User, WandSparkles } from '../../icons/index.ts';
 import { defineFixture } from '../../lib/fixture.ts';
-import type { Tone, Variant } from '../../lib/common-props.ts';
+import type { Tone2, Variant } from '../../lib/common-props.ts';
 import { Avatar } from '../avatar/avatar.tsx';
 import { Badge } from '../badge/badge.tsx';
 import { Button } from '../button/button.tsx';
@@ -11,9 +11,9 @@ import { List, ListAddRow, ListGroup, ListGroupFooter, ListGroupHeading, ListRow
 import type { ListReorderAnnouncement } from './use-list-reorder.ts';
 import type { ListRowAction } from './use-row-actions.ts';
 
-const ThumbA = () => <span className="block size-full bg-linear-to-br from-identity-mint to-identity-slate" />;
-const ThumbB = () => <span className="block size-full bg-linear-to-br from-identity-amber to-identity-iris" />;
-const ThumbC = () => <span className="block size-full bg-linear-to-r from-identity-mint to-identity-slate" />;
+const ThumbA = () => <span className="block size-full bg-linear-to-br from-category-green to-text-tertiary" />;
+const ThumbB = () => <span className="block size-full bg-linear-to-br from-category-yellow to-category-blue" />;
+const ThumbC = () => <span className="block size-full bg-linear-to-r from-category-green to-text-tertiary" />;
 
 // Reorder labels (the former ListReorder fixture): no built-in English, the consumer supplies them.
 const announce = (e: ListReorderAnnouncement) => {
@@ -32,7 +32,7 @@ const labels = {
 };
 
 // Row actions (the former ListActions fixture). The first tray action takes actionTone / actionVariant so the tone probes land on Archive.
-const tray = (tone?: Tone, variant?: Variant): ListRowAction[] => [
+const tray = (tone?: Tone2, variant?: Variant): ListRowAction[] => [
   { id: 'archive', label: 'Archive', icon: <Archive />, ...(tone && { tone }), ...(variant && { variant }) },
   { id: 'flag', label: 'Flag', tone: 'warning', icon: <Flag /> },
   { id: 'delete', label: 'Delete', tone: 'danger', icon: <Trash2 /> },
@@ -47,7 +47,7 @@ const tools: ListRowAction[] = [
 const axes = (
   <>
     <ListRow icon={<Diamond />} title="Size" description="· sm, md, lg" end={<Badge shape="square">3</Badge>} />
-    <ListRow icon={<Diamond />} title="Tone" description="· ink, accent, glass" end={<Badge shape="square">3</Badge>} />
+    <ListRow icon={<Diamond />} title="Tone" description="· neutral, success, danger" end={<Badge shape="square">3</Badge>} />
     <ListRow icon={<Diamond />} title="State" description="· rest, hover, press, off" end={<Badge tone="warning" shape="square">1 missing</Badge>} />
   </>
 );
@@ -55,8 +55,8 @@ const options = <IconButton size="xs" label="Options"><Ellipsis /></IconButton>;
 
 type Props = Record<string, unknown> & {
   selectionMode?: 'none' | 'single' | 'multiple'; reorderable?: boolean; rowActions?: 'none' | 'hover' | 'swipe';
-  tone?: Tone; status?: ListRowProps['status']; tint?: ListRowProps['tint']; dragging?: boolean; defaultValue?: string | string[] | null;
-  defaultOpen?: boolean; actionTone?: Tone; actionVariant?: Variant;
+  tone?: Tone2; status?: ListRowProps['status']; tint?: ListRowProps['tint']; dragging?: boolean; defaultValue?: string | string[] | null;
+  defaultOpen?: boolean; actionTone?: Tone2; actionVariant?: Variant;
   onClick?: ListRowProps['onClick']; onAction?: ListRowProps['onAction']; onOpenChange?: ListRowProps['onOpenChange']; onAdd?: () => void;
 };
 
@@ -67,8 +67,6 @@ export default defineFixture({
       selectionMode = 'none', reorderable = false, rowActions = 'none', tone, status, tint, dragging, defaultValue, defaultOpen, actionTone, actionVariant,
       onClick, onAction, onOpenChange, onAdd, onValueChange, onReorder, ...rest
     } = props as Props;
-    // A behaviour colours its marks / grip from the list tone; unset is accent, so the default neutral case leaves it unset.
-    const markTone = tone === 'neutral' ? undefined : tone;
     if (selectionMode !== 'none') {
       const multiple = selectionMode === 'multiple';
       // The checked state passes defaultValue "first"; multiple mode promotes it to a one-item array.
@@ -76,13 +74,13 @@ export default defineFixture({
         ? (typeof defaultValue === 'string' ? [defaultValue] : (defaultValue ?? []))
         : (defaultValue === undefined ? 'second' : defaultValue);
       return multiple ? (
-        <List heading="Notify me about" {...rest} tone={markTone} selectionMode="multiple" defaultValue={value} onValueChange={onValueChange as never}>
+        <List heading="Notify me about" {...rest} tone={tone} selectionMode="multiple" defaultValue={value} onValueChange={onValueChange as never}>
           <ListRow itemValue="first" title="Mentions" />
           <ListRow itemValue="second" title="Agent asks for approval" />
           <ListRow itemValue="third" title="Every publish" description="Can be noisy on large teams" />
         </List>
       ) : (
-        <List heading="Appearance" {...rest} tone={markTone} selectionMode="single" defaultValue={value} onValueChange={onValueChange as never}>
+        <List heading="Appearance" {...rest} tone={tone} selectionMode="single" defaultValue={value} onValueChange={onValueChange as never}>
           <ListRow itemValue="first" title="Light" />
           <ListRow itemValue="second" title="Dark" />
           <ListRow itemValue="third" title="Match system" description="Follows your OS setting" />
@@ -91,7 +89,7 @@ export default defineFixture({
     }
     if (reorderable) {
       return (
-        <List {...labels} heading="Theme priority" numbered {...rest} tone={markTone} reorderable onReorder={onReorder as never}>
+        <List {...labels} heading="Theme priority" numbered {...rest} tone={tone} reorderable onReorder={onReorder as never}>
           <ListRow itemValue="lagoon" title="Lagoon" description="Default" dragging={dragging} />
           <ListRow itemValue="lagoon-dark" title="Lagoon Dark" description="Inherits Lagoon" />
           <ListRow itemValue="orbit-brand" title="Orbit Brand" description="Imported" />
@@ -167,7 +165,7 @@ export default defineFixture({
         />
         <ListRow
           leading={<Avatar name="Jun Seo" color="iris" size="lg" />} title="Jun Seo" description="Invited 2 days ago"
-          end={<Button tone="ghost" size="xs">Resend</Button>}
+          end={<Button variant="ghost" size="xs">Resend</Button>}
         />
         <ListRow leading={<Avatar name="Caustic" kind="agent" size="lg" />} title="Caustic" description="Agent · working on Team card" status="working" />
         <ListRow
@@ -228,7 +226,7 @@ export default defineFixture({
       <List {...labels} reorderable heading="Theme priority" numbered className="mx-auto max-w-480">
         <ListRow
           itemValue="lagoon" title="Lagoon" description="Default"
-          end={<span aria-hidden className="size-12 rounded-full bg-accent-solid" />}
+          end={<span aria-hidden className="size-12 rounded-full bg-surface-inverse" />}
         />
         <ListRow itemValue="lagoon-dark" title="Lagoon Dark" description="Inherits Lagoon" />
         <ListRow itemValue="orbit-brand" title="Orbit Brand" description="Imported" />

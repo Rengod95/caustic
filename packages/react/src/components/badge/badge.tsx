@@ -1,37 +1,38 @@
 'use client';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Shadow, Size, Tone, Variant } from '../../lib/common-props.ts';
+import type { Radius2, Size2, Tone2, Variant } from '../../lib/common-props.ts';
+import { statusDotMarkVariants } from '../status-dot/status-dot.variants.ts';
 import {
-  badgeDotVariants, badgeIconVariants, badgeLeadVariants, badgeMonoLabelClass, badgeMonoVariants, badgeOrbVariants, badgeSwatchVariants,
-  badgeVariants,
+  badgeIconVariants, badgeLeadVariants, badgeMonoLabelClass, badgeMonoVariants, badgeSwatchVariants, badgeVariants,
 } from './badge.variants.ts';
 
+/** @deprecated 1.0 values, removed in phase 5. accent = neutral solid (ink), agent = neutral soft, solid and outline = variant. */
+export type BadgeLegacyTone = 'accent' | 'agent' | 'solid' | 'outline';
+
+/** @deprecated 1.0 radius names, removed in phase 5. Mapped to the nearest 2.0 radius. */
+export type BadgeLegacyRadius = '2xs' | '2xl' | '3xl' | '4xl';
+
 export interface BadgeProps extends ComponentProps<'span'> {
-  /**
-   * Colour family. The legacy values still work: "solid" = variant solid and "outline" = variant outline (tone neutral).
-   * @deprecated tone="solid" and tone="outline": use variant.
-   */
-  tone?: Tone | 'solid' | 'outline';
+  /** Colour family. neutral is ink; the status tones carry their own wash, solid, edge and text. */
+  tone?: Tone2 | BadgeLegacyTone;
   /** Emphasis: soft (default) tinted fill, solid fill, outline edge or ghost text. */
   variant?: Variant;
-  /** Corner radius; unset keeps the pill (full), or md with mono or lead. */
-  radius?: Radius;
-  /** Elevation; unset keeps flat. */
-  shadow?: Shadow;
+  /** Corner radius: full (pill) by default, xs is the square tag. Mono and lead default to sm. */
+  radius?: Radius2 | BadgeLegacyRadius;
   /** Height and type: xs 18 · sm 20 (default) · md 24 · lg 28. */
-  size?: Size;
+  size?: Exclude<Size2, 'xl'>;
   /** @deprecated use radius: pill = full (default), square = xs. */
   shape?: 'pill' | 'square';
   /** Leading icon (with mono: the token kind icon, 12px tertiary). */
   icon?: ReactNode;
-  /** Leading status dot in the tone graphic colour (the on colour on a solid badge). */
+  /** Leading status mark: a 1.5px ring in the tone colour (the on colour on a solid badge). Never a solid disc. */
   dot?: boolean;
-  /** Leading colour square: a CSS colour string, or an element rendered inside it. Ringed in border.default. */
+  /** Leading colour square: a CSS colour string, or an element rendered inside it. Ringed in border. */
   swatch?: ReactNode;
-  /** Token form: mono type on the well (or the tone soft fill) with an edge, md radius; the label truncates from the start. */
+  /** Token name form: mono type on the sunken well (or the tone wash) with an edge; the label truncates from the start. */
   mono?: boolean;
-  /** Leading grade badge ("AA"): the tone solid with its on colour, inverted on a solid badge. Gives the contrast shape. */
+  /** Leading grade ("AA"): the tone solid with its on colour, inverted on a solid badge. Gives the contrast shape. */
   lead?: ReactNode;
   /** Label or count. */
   children?: ReactNode;
@@ -39,34 +40,40 @@ export interface BadgeProps extends ComponentProps<'span'> {
 
 const present = (n: ReactNode) => n != null && n !== false;
 
+const isLegacyTone = (t: Tone2 | BadgeLegacyTone): t is BadgeLegacyTone => t === 'accent' || t === 'agent' || t === 'solid' || t === 'outline';
+
+const legacyRadius: Record<BadgeLegacyRadius, Radius2> = { '2xs': 'xs', '2xl': 'md', '3xl': 'lg', '4xl': 'xl' };
+const isLegacyRadius = (r: Radius2 | BadgeLegacyRadius): r is BadgeLegacyRadius => r === '2xs' || r === '2xl' || r === '3xl' || r === '4xl';
+
 /** Small read-only status or count label, token name (mono, swatch) or graded result (lead). Use Chip for removable tokens and Kbd for keys. */
 export function Badge({
-  tone: toneProp, variant: variantProp, radius: radiusProp, shadow, size, shape, icon, dot = false, swatch, mono = false, lead, className, children, ...props
+  tone: toneProp, variant: variantProp, radius: radiusProp, size, shape, icon, dot = false, swatch, mono = false, lead, className, children, ...props
 }: BadgeProps) {
-  // Deprecated aliases: tone solid / outline → variant solid / outline in the neutral tone; shape square → radius xs.
-  const legacy = toneProp === 'solid' || toneProp === 'outline' ? toneProp : undefined;
-  const tone: Tone = legacy ? 'neutral' : (toneProp as Tone | undefined) ?? 'neutral';
-  const variant: Variant = variantProp ?? legacy ?? 'soft';
-  const sz: Size = size ?? 'sm';
+  // Deprecated 1.0 tones: accent becomes the ink emphasis (neutral solid), agent a plain neutral soft (no spectrum or rim),
+  // solid and outline are variants in the neutral tone.
+  const tone: Tone2 = toneProp === undefined || isLegacyTone(toneProp) ? 'neutral' : toneProp;
+  const legacyVariant: Variant | undefined = toneProp === 'solid' || toneProp === 'outline' ? toneProp : toneProp === 'accent' ? 'solid' : undefined;
+  const variant: Variant = variantProp ?? legacyVariant ?? 'soft';
+  const sz = size ?? 'sm';
   const hasLead = present(lead);
-  // The deprecated square shape wins over the default radius (full) but not over another explicit radius. The mono and
-  // lead forms keep their own md corner unless a radius is given.
-  const shaped = shape === 'square' && (radiusProp === undefined || radiusProp === 'full') ? 'xs' : radiusProp;
-  const radius: Radius | undefined = shaped ?? (mono || hasLead ? 'md' : undefined);
+  const r: Radius2 | undefined = radiusProp === undefined ? undefined : isLegacyRadius(radiusProp) ? legacyRadius[radiusProp] : radiusProp;
+  // The deprecated square shape wins over the default pill but not over another explicit radius. The mono and lead forms
+  // keep their own sm corner unless a radius is given.
+  const shaped = shape === 'square' && (r === undefined || r === 'full') ? 'xs' : r;
+  const radius: Radius2 | undefined = shaped ?? (mono || hasLead ? 'sm' : undefined);
   const root = mono
-    ? badgeMonoVariants({ tone, variant, radius: radius ?? 'md', shadow: shadow ?? 'none', size: sz })
-    : badgeVariants({ tone, variant, radius, shadow, size: sz, lead: hasLead });
+    ? badgeMonoVariants({ tone, variant, radius: radius ?? 'sm', size: sz })
+    : badgeVariants({ tone, variant, radius, size: sz, lead: hasLead });
   const color = typeof swatch === 'string' ? swatch : undefined;
   return (
     <span data-slot="badge" data-tone={tone} data-variant={variant} data-mono={mono || undefined} className={cn(root, className)} {...props}>
-      {tone === 'agent' ? <span data-slot="badge-orb" aria-hidden className={badgeOrbVariants({ tone })} /> : null}
       {present(swatch) ? (
         <span data-slot="badge-swatch" aria-hidden className={badgeSwatchVariants({ size: sz })} style={color ? ({ '--swatch': color } as CSSProperties) : undefined}>
           {color ? null : swatch}
         </span>
       ) : null}
       {icon ? <span data-slot="badge-icon" aria-hidden className={badgeIconVariants({ size: sz, mono })}>{icon}</span> : null}
-      {dot ? <span data-slot="badge-dot" aria-hidden className={cn(badgeDotVariants({ tone, variant }))} /> : null}
+      {dot ? <span data-slot="badge-dot" aria-hidden className={statusDotMarkVariants({ tone: variant === 'solid' ? 'on' : tone })} /> : null}
       {hasLead ? <span data-slot="badge-lead" className={badgeLeadVariants({ tone, on: variant, size: sz })}>{lead}</span> : null}
       {mono && present(children) ? (
         // A long path truncates from the front so the useful end (".solid") stays visible: the label runs rtl (ellipsis at

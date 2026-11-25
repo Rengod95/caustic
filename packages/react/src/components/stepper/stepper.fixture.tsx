@@ -18,7 +18,7 @@ const checklist: StepperStep[] = [
   { id: 'map', label: 'Map screens from brief', status: 'done' },
   { id: 'pick', label: 'Pick components from library', status: 'done' },
   { id: 'review', label: 'Lay out Review order', status: 'done' },
-  { id: 'payment', label: 'Lay out Payment', status: 'now', detail: 'Card form' },
+  { id: 'payment', label: 'Lay out Payment', status: 'now', detail: 'Card form', busy: true },
   { id: 'states', label: 'Add error and loading states', status: 'todo' },
   { id: 'contrast', label: 'Check contrast and tap targets', status: 'todo' },
 ];
@@ -47,7 +47,7 @@ export default defineFixture({
         <Stepper orientation="vertical" value={2} steps={vertical} />
       </>
     ),
-    'stepper-checklist': () => <Stepper variant="checklist" tone="agent" title="Build checkout flow" countLabel={countLabel} statusLabels={statusLabels} steps={checklist} />,
-    'stepper-checklist-failed': () => <Stepper variant="checklist" tone="agent" title="Build checkout flow" countLabel={countLabel} statusLabels={statusLabels} steps={checklistFailed} />,
+    'stepper-checklist': () => <Stepper variant="checklist" title="Build checkout flow" countLabel={countLabel} statusLabels={statusLabels} steps={checklist} />,
+    'stepper-checklist-failed': () => <Stepper variant="checklist" title="Build checkout flow" countLabel={countLabel} statusLabels={statusLabels} steps={checklistFailed} />,
   },
 });

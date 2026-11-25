@@ -1,26 +1,29 @@
 import { cva } from 'class-variance-authority';
 
-// The variant is the emphasis and the tone its colour family (lib/common-props). ghost neutral is the quiet default;
-// solid neutral is the ink action (the deprecated tone="ink"): one depth cue, the control edge, and the ink hover fill
-// (no hover scale, owner 2026-11-11).
-// Pressed inverts in every tone and variant (selected utility: ink fill, paper icon, no edge); disabled drops the
+// Foundation 2.0. The variant is the emphasis and the tone its status colour (lib/common-props). ghost neutral is the quiet
+// default; solid neutral is the ink action (surface-inverse, text-inverse). Hover and pressed are the fill-hover and
+// fill-pressed overlays (FOUNDATION 상태): a filled face takes them as a background image over its colour, a transparent
+// face as its colour. A toggle that is on inverts (selected utility: ink fill, paper icon, no edge); disabled drops the
 // inversion and the tone (disabled is a colour, not opacity).
+const OVERLAY = 'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))] active:bg-[image:linear-gradient(var(--cs-color-fill-pressed),var(--cs-color-fill-pressed))]';
+const QUIET = 'hover:bg-fill-hover active:bg-fill-pressed';
+
 export const iconButtonVariants = cva(
   [
     'relative inline-grid shrink-0 place-items-center select-none font-ui',
     'transition-control',
     'outline-none focus-visible:shadow-focus',
-    'aria-pressed:not-disabled:selected aria-pressed:not-disabled:shadow-none aria-pressed:not-disabled:hover:bg-selection-fill-hover aria-pressed:not-disabled:focus-visible:shadow-focus',
-    'disabled:pointer-events-none disabled:text-disabled-text disabled:aria-pressed:bg-disabled-fill disabled:aria-pressed:text-disabled-text disabled:aria-pressed:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
+    'aria-pressed:not-disabled:selected aria-pressed:not-disabled:shadow-none aria-pressed:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))] aria-pressed:not-disabled:focus-visible:shadow-focus',
+    'disabled:pointer-events-none disabled:text-text-disabled disabled:aria-pressed:bg-surface-muted disabled:aria-pressed:text-text-disabled disabled:aria-pressed:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
   ],
   {
     variants: {
-      tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
+      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       variant: {
-        solid: 'bg-ink-solid text-ink-on shadow-[inset_0_0_0_1px_var(--cs-color-control-edge)] hover:bg-ink-solid-hover disabled:bg-disabled-fill disabled:shadow-none',
-        soft: 'bg-neutral-soft text-text-primary hover:bg-neutral-soft-hover active:bg-neutral-soft-pressed disabled:bg-disabled-fill',
-        outline: 'bg-transparent text-text-secondary shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)] hover:bg-neutral-hover hover:text-text-primary disabled:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
-        ghost: 'bg-transparent text-text-secondary hover:bg-neutral-hover hover:text-text-primary',
+        solid: `bg-surface-inverse text-text-inverse ${OVERLAY} disabled:bg-surface-muted disabled:bg-none`,
+        soft: `bg-surface-muted text-text ${OVERLAY} disabled:bg-surface-muted disabled:bg-none`,
+        outline: `bg-transparent text-text-secondary shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] ${QUIET} hover:text-text disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]`,
+        ghost: `bg-transparent text-text-secondary ${QUIET} hover:text-text`,
       },
       size: {
         // xs is the minimum target (24px): an invisible ::after widens the hit area 2px on every side without moving the
@@ -33,35 +36,26 @@ export const iconButtonVariants = cva(
       },
     },
     compoundVariants: [
-      // Hued solid keeps the ink action's single depth cue as its own solid: solid 9 → hover solid-hover 10, no edge.
-      // solid × tone
-      { variant: 'solid', tone: 'accent', className: 'bg-accent-solid text-accent-on shadow-none hover:bg-accent-solid-hover' },
-      { variant: 'solid', tone: 'success', className: 'bg-success-solid text-success-on shadow-none hover:bg-success-solid-hover' },
-      { variant: 'solid', tone: 'warning', className: 'bg-warning-solid text-warning-on shadow-none hover:bg-warning-solid-hover' },
-      { variant: 'solid', tone: 'danger', className: 'bg-danger-solid text-danger-on shadow-none hover:bg-danger-solid-hover' },
-      { variant: 'solid', tone: 'info', className: 'bg-info-solid text-info-on shadow-none hover:bg-info-solid-hover' },
-      { variant: 'solid', tone: 'agent', className: 'bg-agent-solid text-agent-on shadow-none hover:bg-agent-solid-hover' },
+      // solid × tone (neutral solid is the ink face above)
+      { variant: 'solid', tone: 'success', className: 'bg-success-solid text-success-on' },
+      { variant: 'solid', tone: 'warning', className: 'bg-warning-solid text-warning-on' },
+      { variant: 'solid', tone: 'danger', className: 'bg-danger-solid text-danger-on' },
+      { variant: 'solid', tone: 'info', className: 'bg-info-solid text-info-on' },
       // soft × tone
-      { variant: 'soft', tone: 'accent', className: 'bg-accent-soft text-accent-text hover:bg-accent-soft-hover active:bg-accent-soft-pressed' },
-      { variant: 'soft', tone: 'success', className: 'bg-success-soft text-success-text hover:bg-success-soft-hover active:bg-success-soft-pressed' },
-      { variant: 'soft', tone: 'warning', className: 'bg-warning-soft text-warning-text hover:bg-warning-soft-hover active:bg-warning-soft-pressed' },
-      { variant: 'soft', tone: 'danger', className: 'bg-danger-soft text-danger-text hover:bg-danger-soft-hover active:bg-danger-soft-pressed' },
-      { variant: 'soft', tone: 'info', className: 'bg-info-soft text-info-text hover:bg-info-soft-hover active:bg-info-soft-pressed' },
-      { variant: 'soft', tone: 'agent', className: 'bg-agent-soft text-agent-text hover:bg-agent-soft-hover active:bg-agent-soft-pressed' },
+      { variant: 'soft', tone: 'success', className: 'bg-success-wash text-success-text' },
+      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash text-warning-text' },
+      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash text-danger-text' },
+      { variant: 'soft', tone: 'info', className: 'bg-info-wash text-info-text' },
       // outline × tone
-      { variant: 'outline', tone: 'accent', className: 'text-accent-text shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)] hover:bg-accent-tint hover:text-accent-text active:bg-accent-soft' },
-      { variant: 'outline', tone: 'success', className: 'text-success-text shadow-[inset_0_0_0_1px_var(--cs-color-success-border)] hover:bg-success-tint hover:text-success-text active:bg-success-soft' },
-      { variant: 'outline', tone: 'warning', className: 'text-warning-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)] hover:bg-warning-tint hover:text-warning-text active:bg-warning-soft' },
-      { variant: 'outline', tone: 'danger', className: 'text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)] hover:bg-danger-tint hover:text-danger-text active:bg-danger-soft' },
-      { variant: 'outline', tone: 'info', className: 'text-info-text shadow-[inset_0_0_0_1px_var(--cs-color-info-border)] hover:bg-info-tint hover:text-info-text active:bg-info-soft' },
-      { variant: 'outline', tone: 'agent', className: 'text-agent-text shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)] hover:bg-agent-tint hover:text-agent-text active:bg-agent-soft' },
+      { variant: 'outline', tone: 'success', className: 'text-success-text hover:text-success-text shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+      { variant: 'outline', tone: 'warning', className: 'text-warning-text hover:text-warning-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+      { variant: 'outline', tone: 'danger', className: 'text-danger-text hover:text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+      { variant: 'outline', tone: 'info', className: 'text-info-text hover:text-info-text shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
       // ghost × tone
-      { variant: 'ghost', tone: 'accent', className: 'text-accent-text hover:bg-accent-tint hover:text-accent-text active:bg-accent-soft' },
-      { variant: 'ghost', tone: 'success', className: 'text-success-text hover:bg-success-tint hover:text-success-text active:bg-success-soft' },
-      { variant: 'ghost', tone: 'warning', className: 'text-warning-text hover:bg-warning-tint hover:text-warning-text active:bg-warning-soft' },
-      { variant: 'ghost', tone: 'danger', className: 'text-danger-text hover:bg-danger-tint hover:text-danger-text active:bg-danger-soft' },
-      { variant: 'ghost', tone: 'info', className: 'text-info-text hover:bg-info-tint hover:text-info-text active:bg-info-soft' },
-      { variant: 'ghost', tone: 'agent', className: 'text-agent-text hover:bg-agent-tint hover:text-agent-text active:bg-agent-soft' },
+      { variant: 'ghost', tone: 'success', className: 'text-success-text hover:text-success-text' },
+      { variant: 'ghost', tone: 'warning', className: 'text-warning-text hover:text-warning-text' },
+      { variant: 'ghost', tone: 'danger', className: 'text-danger-text hover:text-danger-text' },
+      { variant: 'ghost', tone: 'info', className: 'text-info-text hover:text-info-text' },
     ],
     defaultVariants: { tone: 'neutral', variant: 'ghost', size: 'md' },
   },
@@ -77,20 +71,17 @@ export const iconButtonIconVariants = cva('inline-grid place-items-center [&_svg
   defaultVariants: { size: 'md', variant: 'ghost' },
 });
 
-/** A toggle (pressed or defaultPressed set) in the ghost variant rests on a faint neutral.well, so the off state reads as
+/** A toggle (pressed or defaultPressed set) in the ghost variant rests on a faint sunken well, so the off state reads as
  *  a two-state control and not as a plain action (owner 2026-10-27, A; from icon-toggle). Hover still takes
- *  neutral.hover (or the tone tint), on still inverts (selected), disabled drops the well. */
+ *  fill-hover (or the tone text), on still inverts (selected), disabled drops the well. */
 export const iconButtonToggleVariants = cva('', {
-  variants: { variant: { solid: '', soft: '', outline: '', ghost: 'bg-neutral-well disabled:bg-transparent' } },
+  variants: { variant: { solid: '', soft: '', outline: '', ghost: 'bg-bg-sunken disabled:bg-transparent' } },
   defaultVariants: { variant: 'ghost' },
 });
 
-/** Common radius / shadow (lib/common-props), applied after the button classes so an explicit value wins. */
+/** Radius (2.0 names), applied after the button classes so an explicit value wins. No default: unset keeps the size radius. */
 export const iconButtonFrameVariants = cva('', {
   variants: {
-    // Common radius / shadow (lib/common-props): the default key is the component's own look (no class).
-    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: '', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-    shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
+    radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
   },
-  defaultVariants: { radius: 'md', shadow: 'none' },
 });

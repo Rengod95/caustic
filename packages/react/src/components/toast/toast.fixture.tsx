@@ -18,9 +18,9 @@ export default defineFixture({
   id: 'toast',
   render: props => <CaseRegion {...(props as Partial<ToastProps>)} />,
   examples: {
-    // A failure: danger glyph, border and text, no auto-dismiss.
+    // A failure: danger glyph and text on the raised panel, no auto-dismiss.
     'toast-failed': () => <Toast inline tone="danger" statusLabel="Failed" title="Publish failed" description="orbit-pay.caustic.app is unreachable" actionLabel="Retry" />,
-    // Every status tone: a bare glyph in the tone text colour on the outline surface; the action stays a ghost (text emphasis) in all of them.
+    // Every status tone: a glyph in the status text colour on the raised panel; the action is a ghost Button in all of them.
     'toast-tones': () => (
       <>
         <Toast inline title="Published v2.4" description="orbit-pay.caustic.app" actionLabel="Open" />
@@ -39,8 +39,8 @@ export default defineFixture({
     toasts: () => (
       <>
         <Toast inline title="Published v2.4" description="orbit-pay.caustic.app" actionLabel="Open" />
-        <Toast inline tone="agent" title="Dark variant ready" description="14 tokens derived · 0 contrast issues" actionLabel="Review" />
-        <Button tone="secondary" size="sm" iconStart={<Bell />} className="w-full">Show a toast</Button>
+        <Toast inline tone="neutral" title="Dark variant ready" description="14 tokens derived · 0 contrast issues" actionLabel="Review" />
+        <Button variant="outline" size="sm" iconStart={<Bell />} className="w-full">Show a toast</Button>
       </>
     ),
   },

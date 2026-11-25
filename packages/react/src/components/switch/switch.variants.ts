@@ -1,32 +1,52 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import type { Radius, Radius2, Shadow, Shadow2, Tone2 } from '../../lib/common-props.ts';
 
-// tone sets the --tone-* slots the on state reads (accent by default); variant picks how the on track carries it:
-//   solid   on track tone.solid, thumb tone.on (default)
-//   soft    on track tone.soft, thumb tone.solid
-//   outline track transparent with a border.control edge; on: tone.border-strong edge, thumb tone.solid
-//   ghost   track transparent, no edge; on: thumb tone.solid
+/** 1.0 tones, removed in phase 5. Props still accept them and map them to 2.0 before cva (toTone2). */
+export type LegacyTone = 'accent' | 'agent';
+
+/** accent and agent read as ink in 2.0, the neutral tone (D7: the agent shows only as the composer beam). */
+export function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
+  return tone === 'accent' || tone === 'agent' ? 'neutral' : tone;
+}
+
+/** 1.0 corner to the nearest 2.0 corner (the mapping of common-props radiusClass). */
+const RADIUS_2: Record<Radius, Radius2> = { none: 'none', '2xs': 'xs', xs: 'xs', sm: 'sm', md: 'sm', lg: 'md', xl: 'md', '2xl': 'md', '3xl': 'lg', '4xl': 'xl', full: 'full' };
+export function toRadius2(radius: Radius | undefined): Radius2 | undefined {
+  return radius === undefined ? undefined : RADIUS_2[radius];
+}
+
+/** 1.0 elevation to the nearest 2.0 shadow: 1 → sm, 2 and 3 → md, 4 and 5 → lg. */
+const SHADOW_2: Record<Shadow, Shadow2> = { none: 'none', '1': 'sm', '2': 'md', '3': 'md', '4': 'lg', '5': 'lg' };
+export function toShadow2(shadow: Shadow | undefined): Shadow2 | undefined {
+  return shadow === undefined ? undefined : SHADOW_2[shadow];
+}
+
+// tone sets the --tone-* slots the on state reads. neutral is ink (the default); the status tones colour the on state only.
+// variant picks how the on track carries it:
+//   solid   on track tone solid, thumb tone on (default)
+//   soft    on track tone wash, thumb tone solid
+//   outline track transparent with a border-strong edge; on: tone edge, thumb tone solid
+//   ghost   track transparent, no edge; on: thumb tone solid
 export const switchVariants = cva(
   [
-    'group relative inline-flex shrink-0 items-center rounded-full bg-control-off p-2 transition-control',
+    'group relative inline-flex shrink-0 items-center rounded-full bg-text-disabled p-2 transition-control',
     'outline-none focus-visible:shadow-focus',
-    // Disabled is a colour, not opacity: the track drops to disabled.fill on and off; the thumb position still says which.
-    'disabled:pointer-events-none disabled:bg-disabled-fill disabled:data-[state=checked]:bg-disabled-fill',
+    // Disabled is a colour, not opacity: the track drops to surface-muted on and off; the thumb position still says which.
+    'disabled:pointer-events-none disabled:bg-surface-muted disabled:data-[state=checked]:bg-surface-muted',
   ],
   {
     variants: {
       tone: {
-        neutral: '[--tone-solid:var(--cs-color-neutral-solid)] [--tone-on:var(--cs-color-neutral-on)] [--tone-soft:var(--cs-color-neutral-soft)] [--tone-border-strong:var(--cs-color-neutral-border-strong)]',
-        accent: '[--tone-solid:var(--cs-color-accent-solid)] [--tone-on:var(--cs-color-accent-on)] [--tone-soft:var(--cs-color-accent-soft)] [--tone-border-strong:var(--cs-color-accent-border-strong)]',
-        success: '[--tone-solid:var(--cs-color-success-solid)] [--tone-on:var(--cs-color-success-on)] [--tone-soft:var(--cs-color-success-soft)] [--tone-border-strong:var(--cs-color-success-border-strong)]',
-        warning: '[--tone-solid:var(--cs-color-warning-solid)] [--tone-on:var(--cs-color-warning-on)] [--tone-soft:var(--cs-color-warning-soft)] [--tone-border-strong:var(--cs-color-warning-border-strong)]',
-        danger: '[--tone-solid:var(--cs-color-danger-solid)] [--tone-on:var(--cs-color-danger-on)] [--tone-soft:var(--cs-color-danger-soft)] [--tone-border-strong:var(--cs-color-danger-border-strong)]',
-        info: '[--tone-solid:var(--cs-color-info-solid)] [--tone-on:var(--cs-color-info-on)] [--tone-soft:var(--cs-color-info-soft)] [--tone-border-strong:var(--cs-color-info-border-strong)]',
-        agent: '[--tone-solid:var(--cs-color-agent-solid)] [--tone-on:var(--cs-color-agent-on)] [--tone-soft:var(--cs-color-agent-soft)] [--tone-border-strong:var(--cs-color-agent-border-strong)]',
+        neutral: '[--tone-solid:var(--cs-color-surface-inverse)] [--tone-on:var(--cs-color-text-inverse)] [--tone-soft:var(--cs-color-surface-muted)] [--tone-edge:var(--cs-color-border-strong)]',
+        success: '[--tone-solid:var(--cs-color-success-solid)] [--tone-on:var(--cs-color-success-on)] [--tone-soft:var(--cs-color-success-wash)] [--tone-edge:var(--cs-color-success-edge)]',
+        warning: '[--tone-solid:var(--cs-color-warning-solid)] [--tone-on:var(--cs-color-warning-on)] [--tone-soft:var(--cs-color-warning-wash)] [--tone-edge:var(--cs-color-warning-edge)]',
+        danger: '[--tone-solid:var(--cs-color-danger-solid)] [--tone-on:var(--cs-color-danger-on)] [--tone-soft:var(--cs-color-danger-wash)] [--tone-edge:var(--cs-color-danger-edge)]',
+        info: '[--tone-solid:var(--cs-color-info-solid)] [--tone-on:var(--cs-color-info-on)] [--tone-soft:var(--cs-color-info-wash)] [--tone-edge:var(--cs-color-info-edge)]',
       },
       variant: {
         solid: 'data-[state=checked]:bg-(--tone-solid)',
         soft: 'data-[state=checked]:bg-(--tone-soft)',
-        outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border-control)] data-[state=checked]:bg-transparent data-[state=checked]:shadow-[inset_0_0_0_1px_var(--tone-border-strong)]',
+        outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] data-[state=checked]:bg-transparent data-[state=checked]:shadow-[inset_0_0_0_1px_var(--tone-edge)]',
         ghost: 'bg-transparent data-[state=checked]:bg-transparent',
       },
       // iOS 26 proportions (owner 2026-10-28): a wider track, 64 × 28 at md and 48 × 23 at sm (32 × 18 under data-density="desktop"). The widths are space steps
@@ -35,11 +55,12 @@ export const switchVariants = cva(
         xs: 'h-switch-sm-h w-switch-sm-w', sm: 'h-switch-sm-h w-switch-sm-w',
         md: 'h-switch-md-h w-switch-md-w', lg: 'h-switch-md-h w-switch-md-w',
       },
-      // The default key keeps the component's own corner and shadow (''); every other key sets that token (the radiusClass / shadowClass names of common-props.ts, written out so Tailwind, which scans ./components only, generates them).
-      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: '' },
-      shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
+      // Not in the spec. Deprecated 1.0 radius and shadow, already mapped to 2.0 (toRadius2, toShadow2). Written out so Tailwind, which scans ./components only, generates the classes.
+      // Unset keeps the track's own full corner and flat surface.
+      radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
+      shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
     },
-    defaultVariants: { tone: 'accent', variant: 'solid', size: 'md', radius: 'full', shadow: 'none' },
+    defaultVariants: { tone: 'neutral', variant: 'solid', size: 'md' },
   },
 );
 
@@ -49,12 +70,12 @@ export const switchThumb = cva(
   [
     // Movement and width on the snappy spring; the thumb colour changes on quick / out (springs only move).
     'block rounded-full bg-control-thumb transition-[translate,width,background-color] duration-[var(--cs-duration-snappy),var(--cs-duration-snappy),var(--cs-duration-quick)] ease-[var(--cs-ease-snappy),var(--cs-ease-snappy),var(--cs-ease-out)]',
-    'shadow-2',
+    'shadow-md',
   ],
   {
     variants: {
-      // On, the thumb takes the colour that sits on the on track: tone.on on tone.solid (white on the dark light-mode accent,
-      // black on the light dark-mode one); tone.solid on the soft, outline and ghost tracks.
+      // On, the thumb takes the colour that sits on the on track: tone on on tone solid (text-inverse on the ink track, so it
+      // reads in both themes); tone solid on the soft, outline and ghost tracks.
       variant: {
         solid: 'group-enabled:data-[state=checked]:bg-(--tone-on)',
         soft: 'group-enabled:data-[state=checked]:bg-(--tone-solid)',

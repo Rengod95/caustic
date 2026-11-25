@@ -1,20 +1,21 @@
 // Gateway fixture: how the harness renders cases and the documented examples.
-import { ChevronDown, Plus, Share, Trash2, WandSparkles } from '../../icons/index.ts';
+import { ChevronDown, Plus, Share, Trash2 } from '../../icons/index.ts';
 import { defineFixture } from '../../lib/fixture.ts';
 import { Button } from './button.tsx';
 
 export default defineFixture({
   id: 'button',
+  // Every spec axis (tone, variant, radius, size) and the boolean props pass through, so the Playground drives the component.
   render: props => <Button iconStart={<Plus />} {...props}>Publish</Button>,
   examples: {
     variants: () => (
       <div className="flex flex-wrap items-center gap-8">
         <Button>Publish</Button>
-        <Button tone="accent">Apply theme</Button>
-        <Button tone="secondary">Duplicate</Button>
-        <Button tone="ghost">Cancel</Button>
+        <Button variant="soft">Duplicate</Button>
+        <Button variant="outline">Duplicate</Button>
+        <Button variant="ghost">Cancel</Button>
         <Button tone="danger" iconStart={<Trash2 />}>Delete</Button>
-        <Button tone="agent" iconStart={<WandSparkles />}>Generate variants</Button>
+        <Button tone="danger" variant="soft" iconStart={<Trash2 />}>Delete</Button>
       </div>
     ),
     sizes: () => (
@@ -27,9 +28,9 @@ export default defineFixture({
         </div>
         <div className="flex flex-wrap items-center gap-8">
           <Button loading>Exporting</Button>
-          <Button tone="secondary" disabled>Disabled</Button>
-          <Button shape="pill" iconStart={<Share />}>Share</Button>
-          <Button tone="secondary" shape="pill" iconEnd={<ChevronDown />}>Pill secondary</Button>
+          <Button variant="outline" disabled>Disabled</Button>
+          <Button radius="full" iconStart={<Share />}>Share</Button>
+          <Button variant="outline" radius="full" iconEnd={<ChevronDown />}>Pill outline</Button>
         </div>
       </>
     ),

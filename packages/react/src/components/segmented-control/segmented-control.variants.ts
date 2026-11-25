@@ -1,37 +1,35 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { radius2Class, type Radius2, type Shadow2, type Tone2 } from '../../lib/common-props.ts';
 
-// Common props (owner 2026-10-26). variant is the track and selection treatment (the deprecated appearance maps onto
-// it: raised = solid, outline = outline, subtle = ghost):
-//   solid   sunken bg.inset track with a border.subtle edge; the checked segment is the raised thumb (control family):
-//           control.raised, the control edge and elevation 1 under it (owner 2026-10-28, like the Switch and Tabs thumbs)
-//   soft    sunken bg.inset track, no edge; the checked segment is the tone soft fill
-//   outline transparent track with a border.default edge; the checked segment is flat neutral.selected (tone soft)
-//   ghost   no track; the checked segment is flat neutral.selected (tone soft)
-// tone colours the checked segment: neutral = today; another tone takes its soft fill and text colour (on the solid
-// thumb only the label takes the tone text colour, the thumb stays control.raised).
-// radius: xl (the default) keeps the size's own concentric radii (track xl / segment md; lg / sm at xs and sm, P5);
-// another value sets the track, and none / full carry to the segments (the deprecated shape="pill" = radius full).
+// Foundation 2.0. variant is the track and selection treatment (the deprecated appearance maps onto it: raised = solid,
+// outline = outline, subtle = ghost):
+//   solid   sunken bg-sunken track with a border-subtle edge; the checked segment is the raised thumb: surface-raised with
+//           one height shadow (shadow-sm, elevation 1 in 1.0; the 1.0 hairline is dropped, FOUNDATION 깊이 keeps one depth)
+//   soft    sunken bg-sunken track, no edge; the checked segment is the tone wash (neutral: fill-selected)
+//   outline transparent track with a border edge; the checked segment is flat fill-selected (tone wash)
+//   ghost   no track; the checked segment is flat fill-selected (tone wash)
+// tone colours the checked segment: neutral = ink (text) on the fill; a status tone takes its wash and text colour (on the
+// solid thumb only the label takes the tone text colour, the thumb stays surface-raised).
+// radius sets the track: md (the default) at every size, segments sm inside its 4px inset. none / full also carry to the
+// segments. The track has no elevation; shadow is deprecated and applies only when set (null keeps flat).
 export const segmentedControlVariants = cva(
-  'inline-flex gap-2 p-segment-pad bg-bg-inset shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] rounded-md',
+  'inline-flex gap-2 p-segment-pad bg-bg-sunken shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] rounded-md',
   {
     variants: {
       variant: {
         solid: '',
         soft: 'shadow-none',
-        outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border-default)]',
+        outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
         ghost: 'bg-transparent shadow-none',
       },
-      tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
+      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       size: { xs: 'rounded-md', sm: 'rounded-md', md: '', lg: '' },
       orientation: { horizontal: 'flex-row', vertical: 'flex-col items-stretch' },
       // After size, so an explicit radius wins over the size's own track radius.
-      radius: {
-        none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
-        xl: '', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
-      },
-      shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
+      radius: radius2Class,
+      shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
     },
-    defaultVariants: { variant: 'solid', tone: 'neutral', radius: 'xl', shadow: 'none', size: 'md', orientation: 'horizontal' },
+    defaultVariants: { variant: 'solid', tone: 'neutral', radius: 'md', shadow: 'none', size: 'md', orientation: 'horizontal' },
   },
 );
 
@@ -40,10 +38,10 @@ export const segmentedItemVariants = cva(
     // relative: the sliding thumb sits under the segments (it comes first in the track).
     'relative inline-flex shrink-0 items-center gap-6 whitespace-nowrap font-ui font-medium text-text-secondary',
     'transition-control press outline-none',
-    'hover:text-text-primary focus-visible:shadow-focus',
-    'data-[state=checked]:text-text-primary data-[state=checked]:focus-visible:shadow-focus',
-    // Disabled is a colour, not opacity: the label takes disabled.text and a checked segment flattens to disabled.fill.
-    'disabled:pointer-events-none disabled:text-disabled-text disabled:data-[state=checked]:bg-disabled-fill disabled:data-[state=checked]:text-disabled-text disabled:data-[state=checked]:shadow-none',
+    'hover:text-text focus-visible:shadow-focus',
+    'data-[state=checked]:text-text data-[state=checked]:focus-visible:shadow-focus',
+    // Disabled is a colour, not opacity: the label takes text-disabled and a checked segment flattens to surface-muted.
+    'disabled:pointer-events-none disabled:text-text-disabled disabled:data-[state=checked]:bg-surface-muted disabled:data-[state=checked]:text-text-disabled disabled:data-[state=checked]:shadow-none',
     // While the thumb slides (data-moving on the track) the checked segment has no fill of its own and nothing transitions.
     'group-data-[moving]/seg:transition-none group-data-[moving]/seg:data-[state=checked]:bg-transparent group-data-[moving]/seg:data-[state=checked]:shadow-none',
     '[&_svg]:shrink-0',
@@ -51,43 +49,37 @@ export const segmentedItemVariants = cva(
   {
     variants: {
       variant: {
-        // Solid: the segment thumb (control family). The others: a flat selection fill (compound variants).
-        solid: 'data-[state=checked]:bg-control-raised data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-control-edge),var(--cs-elevation-1)]',
+        // Solid: the segment thumb (surface-raised, one height shadow). The others: a flat selection fill (compound variants).
+        solid: 'data-[state=checked]:bg-surface-raised data-[state=checked]:shadow-sm',
         soft: '',
         outline: '',
         ghost: '',
       },
-      tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
+      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       size: {
         xs: 'h-segment-xs px-8 text-small font-medium rounded-sm',
         sm: 'h-segment-sm px-8 text-body rounded-sm',
         md: 'h-segment-md px-10 text-body rounded-sm',
         lg: 'h-segment-lg px-12 text-body rounded-sm',
       },
-      content: { label: '', icon: 'px-8' },
       orientation: { horizontal: 'justify-center [&_svg]:size-icon-md', vertical: 'justify-start [&_svg]:size-icon-sm' },
       // Segments follow only the extremes (none, full); other values keep the concentric segment radius.
       radius: {
-        none: 'rounded-none', '2xs': '', xs: '', sm: '', md: '', lg: '',
-        xl: '', '2xl': '', '3xl': '', '4xl': '', full: 'rounded-full',
+        none: 'rounded-none', xs: '', sm: '', md: '', lg: '', xl: '', full: 'rounded-full',
       },
     },
     compoundVariants: [
-      { variant: ['soft', 'outline', 'ghost'], tone: 'neutral', className: 'data-[state=checked]:bg-neutral-selected' },
-      { variant: 'solid', tone: 'accent', className: 'data-[state=checked]:text-accent-text' },
+      { variant: ['soft', 'outline', 'ghost'], tone: 'neutral', className: 'data-[state=checked]:bg-fill-selected' },
       { variant: 'solid', tone: 'success', className: 'data-[state=checked]:text-success-text' },
       { variant: 'solid', tone: 'warning', className: 'data-[state=checked]:text-warning-text' },
       { variant: 'solid', tone: 'danger', className: 'data-[state=checked]:text-danger-text' },
       { variant: 'solid', tone: 'info', className: 'data-[state=checked]:text-info-text' },
-      { variant: 'solid', tone: 'agent', className: 'data-[state=checked]:text-agent-text' },
-      { variant: ['soft', 'outline', 'ghost'], tone: 'accent', className: 'data-[state=checked]:bg-accent-soft data-[state=checked]:text-accent-text' },
-      { variant: ['soft', 'outline', 'ghost'], tone: 'success', className: 'data-[state=checked]:bg-success-soft data-[state=checked]:text-success-text' },
-      { variant: ['soft', 'outline', 'ghost'], tone: 'warning', className: 'data-[state=checked]:bg-warning-soft data-[state=checked]:text-warning-text' },
-      { variant: ['soft', 'outline', 'ghost'], tone: 'danger', className: 'data-[state=checked]:bg-danger-soft data-[state=checked]:text-danger-text' },
-      { variant: ['soft', 'outline', 'ghost'], tone: 'info', className: 'data-[state=checked]:bg-info-soft data-[state=checked]:text-info-text' },
-      { variant: ['soft', 'outline', 'ghost'], tone: 'agent', className: 'data-[state=checked]:bg-agent-soft data-[state=checked]:text-agent-text' },
+      { variant: ['soft', 'outline', 'ghost'], tone: 'success', className: 'data-[state=checked]:bg-success-wash data-[state=checked]:text-success-text' },
+      { variant: ['soft', 'outline', 'ghost'], tone: 'warning', className: 'data-[state=checked]:bg-warning-wash data-[state=checked]:text-warning-text' },
+      { variant: ['soft', 'outline', 'ghost'], tone: 'danger', className: 'data-[state=checked]:bg-danger-wash data-[state=checked]:text-danger-text' },
+      { variant: ['soft', 'outline', 'ghost'], tone: 'info', className: 'data-[state=checked]:bg-info-wash data-[state=checked]:text-info-text' },
     ],
-    defaultVariants: { variant: 'solid', tone: 'neutral', radius: 'xl', size: 'md', content: 'label', orientation: 'horizontal' },
+    defaultVariants: { variant: 'solid', tone: 'neutral', size: 'md', orientation: 'horizontal' },
   },
 );
 
@@ -103,29 +95,78 @@ export const segmentedThumbVariants = cva(
     '[transition-duration:var(--cs-duration-snappy),var(--cs-duration-snappy),var(--cs-duration-snappy),var(--cs-duration-instant)]',
     '[transition-delay:var(--cs-duration-instant),var(--cs-duration-instant),var(--cs-duration-instant),var(--cs-duration-quick)]',
     'group-data-[moving]/seg:opacity-100 group-data-[moving]/seg:[transition-delay:var(--cs-duration-instant)]',
-    'group-has-[[role=radio][data-state=checked]:disabled]/seg:bg-disabled-fill group-has-[[role=radio][data-state=checked]:disabled]/seg:shadow-none',
+    'group-has-[[role=radio][data-state=checked]:disabled]/seg:bg-surface-muted group-has-[[role=radio][data-state=checked]:disabled]/seg:shadow-none',
   ],
   {
     variants: {
       variant: {
-        solid: 'bg-control-raised shadow-[inset_0_0_0_1px_var(--cs-color-control-edge),var(--cs-elevation-1)]',
+        solid: 'bg-surface-raised shadow-sm',
         soft: '',
         outline: '',
         ghost: '',
       },
-      tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
+      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     },
     compoundVariants: [
-      { variant: ['soft', 'outline', 'ghost'], tone: 'neutral', className: 'bg-neutral-selected' },
-      { variant: ['soft', 'outline', 'ghost'], tone: 'accent', className: 'bg-accent-soft' },
-      { variant: ['soft', 'outline', 'ghost'], tone: 'success', className: 'bg-success-soft' },
-      { variant: ['soft', 'outline', 'ghost'], tone: 'warning', className: 'bg-warning-soft' },
-      { variant: ['soft', 'outline', 'ghost'], tone: 'danger', className: 'bg-danger-soft' },
-      { variant: ['soft', 'outline', 'ghost'], tone: 'info', className: 'bg-info-soft' },
-      { variant: ['soft', 'outline', 'ghost'], tone: 'agent', className: 'bg-agent-soft' },
+      { variant: ['soft', 'outline', 'ghost'], tone: 'neutral', className: 'bg-fill-selected' },
+      { variant: ['soft', 'outline', 'ghost'], tone: 'success', className: 'bg-success-wash' },
+      { variant: ['soft', 'outline', 'ghost'], tone: 'warning', className: 'bg-warning-wash' },
+      { variant: ['soft', 'outline', 'ghost'], tone: 'danger', className: 'bg-danger-wash' },
+      { variant: ['soft', 'outline', 'ghost'], tone: 'info', className: 'bg-info-wash' },
     ],
     defaultVariants: { tone: 'neutral' },
   },
 );
 
 export type SegmentedControlVariantProps = VariantProps<typeof segmentedControlVariants>;
+
+// ───────────────────────── 1.0 values still accepted (deprecated, removed in phase 5)
+// The spec lists only 2.0 values. These mappers run before the cva calls, so the cva only sees 2.0 keys. A 1.0 name that
+// is also a 2.0 name (sm, md, lg, xl for radius) is read as the 2.0 value.
+
+/** accent and agent have no 2.0 name: they read as ink (neutral). */
+export type LegacyTone = 'accent' | 'agent';
+/** 1.0 radius names that have no 2.0 name, mapped to the nearest 2.0 radius (2xs→xs, 2xl→md, 3xl→lg, 4xl→xl). */
+export type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl';
+/** 1.0 elevations, mapped to the 2.0 height shadows (1→sm, 2–3→md, 4–5→lg). */
+export type LegacyShadow = '1' | '2' | '3' | '4' | '5';
+
+export function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
+  switch (tone) {
+    case 'accent':
+    case 'agent':
+      return 'neutral';
+    default:
+      return tone;
+  }
+}
+
+export function toRadius2(radius: Radius2 | LegacyRadius | undefined): Radius2 | undefined {
+  switch (radius) {
+    case '2xs':
+      return 'xs';
+    case '2xl':
+      return 'md';
+    case '3xl':
+      return 'lg';
+    case '4xl':
+      return 'xl';
+    default:
+      return radius;
+  }
+}
+
+export function toShadow2(shadow: Shadow2 | LegacyShadow | undefined): Shadow2 | undefined {
+  switch (shadow) {
+    case '1':
+      return 'sm';
+    case '2':
+    case '3':
+      return 'md';
+    case '4':
+    case '5':
+      return 'lg';
+    default:
+      return shadow;
+  }
+}

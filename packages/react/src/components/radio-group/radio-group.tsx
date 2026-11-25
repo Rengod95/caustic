@@ -2,20 +2,44 @@
 import { createContext, useContext, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
-import { radioGroupVariants, radioIndicatorVariants, radioItemVariants, radioLabelVariants, radioNameVariants } from './radio-group.variants.ts';
+import type { Radius2, Shadow2, Size2, Tone2, Variant } from '../../lib/common-props.ts';
+import {
+  radioGroupVariants, radioIndicatorVariants, radioItemVariants, radioLabelVariants, radioNameVariants,
+  toRadius2, toShadow2, toTone2, type LegacyRadius, type LegacyShadow, type LegacyTone,
+} from './radio-group.variants.ts';
+
+/** The circle has no xl step. */
+type RadioSize = Exclude<Size2, 'xl'>;
 
 /** stop: value of the one item in the Tab order (the checked enabled item, else the first enabled one); undefined before layout. */
-interface Ctx extends CommonProps { value: string; select: (v: string) => void; disabled: boolean; stop: string | null | undefined }
+interface Ctx {
+  value: string;
+  select: (v: string) => void;
+  disabled: boolean;
+  stop: string | null | undefined;
+  tone: Tone2 | undefined;
+  variant: Variant | undefined;
+  radius: Radius2 | undefined;
+  shadow: Shadow2 | undefined;
+  size: RadioSize | undefined;
+}
 const RadioCtx = createContext<Ctx | null>(null);
 
-/** The five common props apply to every item: tone / variant colour the checked circle, radius / shadow / size shape it. */
-export interface RadioGroupProps extends Omit<ComponentProps<'div'>, 'onChange' | 'defaultValue'>, CommonProps {
+/** tone, variant and size apply to every item: tone and variant colour the checked circle, size steps it. */
+export interface RadioGroupProps extends Omit<ComponentProps<'div'>, 'onChange' | 'defaultValue'> {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   disabled?: boolean;
   orientation?: 'horizontal' | 'vertical';
+  /** Colour of the checked circle. neutral is ink; a status tone takes the status colour. */
+  tone?: Tone2 | LegacyTone;
+  variant?: Variant;
+  size?: RadioSize;
+  /** @deprecated 1.0 value, removed in phase 5. A radius only reshapes the circle when set. Not in the spec. */
+  radius?: Radius2 | LegacyRadius;
+  /** @deprecated 1.0 value, removed in phase 5. Not in the spec. */
+  shadow?: Shadow2 | LegacyShadow;
 }
 
 export function RadioGroup({ value, defaultValue = '', onValueChange, disabled = false, orientation = 'vertical', tone, variant, radius, shadow, size, className, children, ...props }: RadioGroupProps) {
@@ -42,7 +66,7 @@ export function RadioGroup({ value, defaultValue = '', onValueChange, disabled =
     next?.focus(); if (next?.dataset.value) setCurrent(next.dataset.value);
   };
   return (
-    <RadioCtx.Provider value={{ value: current, select: setCurrent, disabled, stop, tone, variant, radius, shadow, size }}>
+    <RadioCtx.Provider value={{ value: current, select: setCurrent, disabled, stop, tone: toTone2(tone), variant, radius: toRadius2(radius), shadow: toShadow2(shadow), size }}>
       <div ref={ref} role="radiogroup" data-slot="radio-group" aria-orientation={orientation} aria-disabled={disabled || undefined} onKeyDown={onKeyDown}
         className={cn(radioGroupVariants({ orientation, size }), className)} {...props}>
         {children}
@@ -82,7 +106,7 @@ export function RadioGroupItem({ value, disabled, className, children, descripti
       {radio}
       <span data-slot="radio-group-text" className="grid min-w-0 gap-2">
         <span data-slot="radio-group-name" className={radioNameVariants({ checked })}>{children}</span>
-        <span data-slot="radio-group-description" className="text-caption text-text-tertiary has-disabled:text-disabled-text">{description}</span>
+        <span data-slot="radio-group-description" className="text-caption text-text-tertiary has-disabled:text-text-disabled">{description}</span>
       </span>
     </label>
   );

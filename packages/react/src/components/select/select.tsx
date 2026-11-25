@@ -4,7 +4,7 @@ import { Check } from '../../icons/index.ts';
 import { Children, createContext, isValidElement, useContext, useId, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
-import type { CommonProps, Size } from '../../lib/common-props.ts';
+import type { Radius, Shadow, Size2, Tone2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { useRovingItems } from '../../hooks/use-roving-items.ts';
@@ -12,7 +12,23 @@ import { menuHeadingVariants, menuItemVariants, menuSeparatorVariants, menuSurfa
 import { PickerTrigger } from '../picker-trigger/picker-trigger.tsx';
 import { selectCheckVariants, selectOptionVariants, selectTriggerVariants } from './select.variants.ts';
 
-interface SelectContextValue { inline: boolean; value: string; choose: (value: string) => void; size: Size | undefined }
+/** The field-family sizes: trigger heights xs 32 · sm 36 · md 40 · lg 44 (the control xl is not a field size). */
+type SelectSize = Exclude<Size2, 'xl'>;
+type SelectVariant = 'outline' | 'soft';
+/** @deprecated 1.0 value, removed in phase 5. accent and agent have no 2.0 colour and read as neutral. */
+type LegacyTone = 'accent' | 'agent';
+/** @deprecated 1.0 value, removed in phase 5. solid reads as outline, ghost as soft. */
+type LegacyVariant = 'solid' | 'ghost';
+
+function selectTone(tone: Tone2 | LegacyTone | undefined): Tone2 {
+  return tone === 'accent' || tone === 'agent' ? 'neutral' : (tone ?? 'neutral');
+}
+
+function selectVariant(variant: SelectVariant | LegacyVariant | undefined): SelectVariant {
+  return variant === 'soft' || variant === 'ghost' ? 'soft' : 'outline';
+}
+
+interface SelectContextValue { inline: boolean; value: string; choose: (value: string) => void; size: SelectSize | undefined }
 const SelectContext = createContext<SelectContextValue>({ inline: false, value: '', choose: () => {}, size: undefined });
 const GroupContext = createContext<string | undefined>(undefined);
 
@@ -24,8 +40,18 @@ export interface SelectOptionProps extends Omit<ComponentProps<'div'>, 'children
   children?: ReactNode;
 }
 
-/** tone / variant / radius / shadow style the listbox (the Menu surface); size steps the trigger and the options. */
-export interface SelectProps extends Omit<ComponentProps<'button'>, 'value' | 'defaultValue' | 'onChange' | 'placeholder' | 'name' | 'children'>, CommonProps {
+/** tone and variant style the trigger as a field; size steps its height. The listbox is the Menu surface in every case. */
+export interface SelectProps extends Omit<ComponentProps<'button'>, 'value' | 'defaultValue' | 'onChange' | 'placeholder' | 'name' | 'children'> {
+  /** Status colour: the edge on outline, the wash on soft. */
+  tone?: Tone2 | LegacyTone | undefined;
+  /** Field emphasis: outline (default) or soft. */
+  variant?: SelectVariant | LegacyVariant | undefined;
+  /** Trigger height: xs 32 · sm 36 · md 40 (default) · lg 44. */
+  size?: SelectSize | undefined;
+  /** @deprecated 1.0 prop, removed in phase 5. Corner of the listbox, as before; not in the spec. */
+  radius?: Radius | undefined;
+  /** @deprecated 1.0 prop, removed in phase 5. Elevation of the listbox, as before; not in the spec. */
+  shadow?: Shadow | undefined;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
@@ -69,7 +95,8 @@ export function Select({ value, defaultValue, onValueChange, open, defaultOpen, 
   const [isOpen, setOpen] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen ?? false, onChange: onOpenChange });
   const triggerRef = useRef<HTMLButtonElement>(null);
   const listId = useId();
-  const surface = menuSurfaceVariants({ tone, variant, radius, shadow });
+  const surface = menuSurfaceVariants({ radius, shadow });
+  const trigger = selectTriggerVariants({ tone: selectTone(tone), variant: selectVariant(variant), size });
   const onKeyDown = useRovingItems({ selector: OPTIONS, onEscape: () => { setOpen(false); triggerRef.current?.focus(); }, onTab: () => setOpen(false) });
   // Inline: the list stays mounted while it exits (data-state closed, inert), then leaves the DOM.
   const presence = usePresence(inline && isOpen ? [listId] : [], id => id);
@@ -82,7 +109,7 @@ export function Select({ value, defaultValue, onValueChange, open, defaultOpen, 
           <RS.Trigger asChild>
             <PickerTrigger
               data-slot="select-trigger" indicator="select" invalid={invalid} disabled={disabled}
-              className={cn(selectTriggerVariants({ size }), '[&[data-placeholder]_[data-slot=picker-trigger-value]]:text-text-placeholder', className)}
+              className={cn(trigger, '[&[data-placeholder]_[data-slot=picker-trigger-value]]:text-text-tertiary', className)}
               {...props}
             >
               <RS.Value placeholder={placeholder} />
@@ -106,7 +133,7 @@ export function Select({ value, defaultValue, onValueChange, open, defaultOpen, 
         ref={triggerRef} data-slot="select-trigger" role="combobox" indicator="select" open={isOpen} invalid={invalid} disabled={disabled}
         aria-haspopup="listbox" aria-controls={isOpen ? listId : undefined} placeholder={placeholder}
         onClick={() => setOpen(!isOpen)}
-        className={cn(selectTriggerVariants({ size }), className)}
+        className={cn(trigger, className)}
         {...props}
       >
         {label}

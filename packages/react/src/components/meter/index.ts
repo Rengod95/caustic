@@ -1,1 +1,1 @@
-export { Meter, meterLevel, type MeterProps, type MeterLevel } from './meter.tsx';
+export { Meter, meterTone, type MeterProps, type MeterTone, type MeterLegacyLevel } from './meter.tsx';

@@ -35,7 +35,7 @@ const avatarOf = (id: string): ReactNode => {
 const status = (value: string): ReactNode => {
   if (value === 'Active') return <Badge tone="success" dot>Active</Badge>;
   if (value === 'Invited') return <Badge tone="info" dot>Invited</Badge>;
-  if (value === 'Working') return <Badge tone="agent" dot>Working</Badge>;
+  if (value === 'Working') return <Badge tone="neutral" dot>Working</Badge>;
   return <Badge tone="neutral" dot>Suspended</Badge>;
 };
 
@@ -82,7 +82,7 @@ export default defineFixture({
       <Table
         columns={columns} rows={rows} renderCell={renderCell} rowActions={rowActions} toolbar={toolbar}
         selectable defaultSelectedKeys={['mina']} sort={{ key: 'member', direction: 'descending' }} page={1} pageCount={2}
-        rowLabel={row => String(row.member).split(' ')[0]!}
+        rowLabel={row => String(row.member).split(' ')[0] ?? ''}
       />
     ),
     // maxHeight caps the scroll area: the body scrolls and the heading stays at the top with its raised fill.

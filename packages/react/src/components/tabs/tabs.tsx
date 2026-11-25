@@ -2,12 +2,15 @@
 import * as T from '@radix-ui/react-tabs';
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps, Radius, Shadow, Size, Tone } from '../../lib/common-props.ts';
+import type { Radius2, Tone2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useIndicator } from '../../hooks/use-indicator.ts';
-import { tabsCountVariants, tabsIndicatorVariants, tabsListVariants, tabsThumbVariants, tabsTriggerVariants, tabsVariants, type TabsVariant } from './tabs.variants.ts';
+import {
+  resolveTabsRadius, resolveTabsTone, resolveTabsVariant, tabsCountVariants, tabsIndicatorVariants, tabsListVariants, tabsThumbVariants, tabsTriggerVariants, tabsVariants,
+  type TabsLegacyRadius, type TabsLegacyTone, type TabsLegacyVariant, type TabsSize, type TabsVariant,
+} from './tabs.variants.ts';
 
-interface Ctx { disabled: boolean; tone?: Tone | undefined; variant?: TabsVariant | undefined; radius?: Radius | undefined; shadow?: Shadow | undefined; size?: Size | undefined; value?: string | undefined }
+interface Ctx { disabled: boolean; variant?: TabsVariant | undefined; radius?: Radius2 | undefined; size?: TabsSize | undefined; value?: string | undefined }
 const TabsCtx = createContext<Ctx>({ disabled: false });
 
 /** The snappy duration in ms (--cs-duration-snappy, read from the stylesheet; 210 when none defines it). */
@@ -17,22 +20,29 @@ function snappyMs(): number {
   return Number.isFinite(value) ? (raw.endsWith('ms') ? value : raw.endsWith('s') ? value * 1000 : value) : 210;
 }
 
-export interface TabsProps extends Omit<ComponentProps<typeof T.Root>, 'value' | 'defaultValue' | 'onValueChange' | 'dir'>, Omit<CommonProps, 'variant'> {
+export interface TabsProps extends Omit<ComponentProps<typeof T.Root>, 'value' | 'defaultValue' | 'onValueChange' | 'dir'> {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   /** Disables every trigger. */
   disabled?: boolean;
-  /** underline (default): text tabs on a hairline; solid, soft, outline, ghost: pill tabs. */
-  variant?: TabsVariant;
+  /** Status colour of the selected tab. Neutral (the default) is ink: the text and the bar. */
+  tone?: Tone2 | TabsLegacyTone;
+  /** underline (default): text tabs on a hairline with a 2px bar under the selected one; soft: the selected pill on a tint; ghost: the selected pill in the tone's text, no fill. */
+  variant?: TabsVariant | TabsLegacyVariant;
+  /** Pill corner by radius token. Underline tabs draw none. */
+  radius?: Radius2 | TabsLegacyRadius;
+  /** Trigger height and type: xs 24, sm 28, md 34 (default), lg 40. */
+  size?: TabsSize;
 }
 
 /** Underlined text tabs (or pill tabs, see variant). Compose with TabsList, TabsTrigger and TabsContent. */
-export function Tabs({ value, defaultValue = '', onValueChange, disabled = false, tone, variant, radius, shadow, size, className, ...props }: TabsProps) {
+export function Tabs({ value, defaultValue = '', onValueChange, disabled = false, tone, variant, radius, size, className, ...props }: TabsProps) {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
+  const look = resolveTabsVariant(variant) ?? 'underline';
   return (
-    <TabsCtx.Provider value={{ disabled, tone, variant, radius, shadow, size, value: current }}>
-      <T.Root data-slot="tabs" data-variant={variant ?? 'underline'} value={current} onValueChange={setCurrent} className={cn(tabsVariants({ tone }), className)} {...props} />
+    <TabsCtx.Provider value={{ disabled, variant: look, radius: resolveTabsRadius(radius), size, value: current }}>
+      <T.Root data-slot="tabs" data-variant={look} value={current} onValueChange={setCurrent} className={cn(tabsVariants({ tone: resolveTabsTone(tone) }), className)} {...props} />
     </TabsCtx.Provider>
   );
 }
@@ -63,13 +73,13 @@ export function TabsList({ className, children, ...props }: ComponentProps<typeo
       ref={ref}
       onPointerDownCapture={() => { pointer.current = true; }} onKeyDownCapture={() => { pointer.current = false; }}
       data-slot="tabs-list" data-moving={moves ? '' : undefined}
-      className={cn(tabsListVariants({ variant: ctx.variant, shadow: ctx.shadow }), className)} {...props}
+      className={cn(tabsListVariants({ variant }), className)} {...props}
     >
       {box && variant !== 'ghost' && (
         <span
           aria-hidden
           onTransitionEnd={e => { if (e.target === e.currentTarget && e.propertyName === 'translate') setMoves(0); }}
-          className={tabsThumbVariants({ look: variant, tone: ctx.tone })}
+          className={tabsThumbVariants({ look: variant })}
           style={{ '--thumb-x': `${box.x}px`, '--thumb-y': `${box.y}px`, '--thumb-w': `${box.w}px`, '--thumb-h': `${box.h}px`, '--thumb-r': box.r } as CSSProperties}
         />
       )}
@@ -79,21 +89,22 @@ export function TabsList({ className, children, ...props }: ComponentProps<typeo
 }
 
 export interface TabsTriggerProps extends ComponentProps<typeof T.Trigger> {
-  /** Small tabular count after the label, in a neutral.track pill. */
+  /** Small tabular count after the label, in a fill-pressed pill. */
   count?: ReactNode;
 }
 
 export function TabsTrigger({ count, disabled, className, children, ...props }: TabsTriggerProps) {
   const ctx = useContext(TabsCtx);
+  const variant = ctx.variant ?? 'underline';
   return (
     <T.Trigger
       data-slot="tabs-trigger" disabled={disabled || ctx.disabled}
-      className={cn(tabsTriggerVariants({ variant: ctx.variant, tone: ctx.tone, size: ctx.size, radius: ctx.radius }), className)}
+      className={cn(tabsTriggerVariants({ variant, size: ctx.size, radius: variant === 'underline' ? 'none' : ctx.radius }), className)}
       {...props}
     >
       {children}
       {count != null && <span data-slot="tabs-count" className={tabsCountVariants()}>{count}</span>}
-      <span data-slot="tabs-indicator" aria-hidden="true" className={tabsIndicatorVariants({ variant: ctx.variant })} />
+      <span data-slot="tabs-indicator" aria-hidden="true" className={tabsIndicatorVariants({ variant })} />
     </T.Trigger>
   );
 }

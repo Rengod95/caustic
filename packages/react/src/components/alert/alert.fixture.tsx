@@ -14,7 +14,7 @@ export default defineFixture({
     </div>
   ),
   examples: {
-    // All four tones in the subtle emphasis: tint fill, tone border, tone text, graphic icon.
+    // All four status tones in the default variant: surface, status edge, text ink, status icon.
     'alert-tones': () => (
       <>
         <Alert tone="info">Theme changes apply to all 3 themes.</Alert>
@@ -25,17 +25,17 @@ export default defineFixture({
     ),
     feedback: () => (
       <>
-        <Alert tone="warning" action={<Button tone="ghost" size="xs">Fix</Button>}>
+        <Alert tone="warning" action={<Button variant="ghost" size="xs">Fix</Button>}>
           <b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 : 1.
         </Alert>
         <Alert tone="info">Theme changes apply to all 3 themes.</Alert>
         <div className="flex flex-col gap-8">
           <Progress aria-label="Upload" value={64} />
           <Progress aria-label="Processing" indeterminate />
-          <Progress aria-label="Agent" tone="agent" value={100} />
+          <Progress aria-label="Done" value={100} />
         </div>
         <div className="flex flex-nowrap items-center gap-10">
-          <Skeleton width={32} height={32} radius="lg" />
+          <Skeleton width={32} height={32} radius="md" />
           <div className="flex flex-1 flex-col gap-6">
             <Skeleton height={10} width="70%" />
             <Skeleton height={10} width="45%" />
@@ -56,10 +56,10 @@ export default defineFixture({
           Anthropic is not responding. Agent runs are paused.
         </Alert>
         <Alert layout="page" tone="success" dismissible dismissLabel="Dismiss">Published v2.4 to orbit-pay.caustic.app.</Alert>
-        <Alert layout="page" tone="info" placement="page" emphasis="lead" dismissible dismissLabel="Dismiss" actions={[{ label: 'Learn more' }]}>
+        <Alert layout="page" tone="info" variant="soft" dismissible dismissLabel="Dismiss" actions={[{ label: 'Learn more' }]}>
           <b>New:</b> themes can now inherit from another theme.
         </Alert>
-        <Alert layout="page" tone="warning" variant="solid" actions={[{ label: 'Upgrade', primary: true }]}>
+        <Alert layout="page" tone="warning" variant="soft" actions={[{ label: 'Upgrade', primary: true }]}>
           Your trial ends in 3 days. Projects stay read-only after that.
         </Alert>
       </>

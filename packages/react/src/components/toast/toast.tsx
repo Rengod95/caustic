@@ -3,21 +3,41 @@ import { Check, CircleAlert, Info, TriangleAlert, X } from '../../icons/index.ts
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Shadow, Size } from '../../lib/common-props.ts';
+import type { Radius2, Shadow2, Tone2 } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
-import { toastMain, toastMark, toastOrb, toastVariants, toastViewport, type ToastTone, type ToastVariant } from './toast.variants.ts';
+import { toastMain, toastMark, toastVariants, toastViewport, type ToastLegacyTone, type ToastTone, type ToastVariant } from './toast.variants.ts';
 import { getServerSnapshot, getSnapshot, subscribe, toast } from './toast.store.ts';
 import { DismissTimer } from './toast.timer.ts';
 
+/** @deprecated 1.0 values, removed in phase 5. Mapped to the nearest 2.0 radius (the same pairs as Button). */
+type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl';
+const LEGACY_RADIUS: Record<LegacyRadius, Radius2> = { '2xs': 'xs', '2xl': 'md', '3xl': 'lg', '4xl': 'xl' };
+const isLegacyRadius = (r: string): r is LegacyRadius => Object.hasOwn(LEGACY_RADIUS, r);
+const radius2 = (r: Radius2 | LegacyRadius | undefined): Radius2 | undefined => (r !== undefined && isLegacyRadius(r) ? LEGACY_RADIUS[r] : r);
+
+/** @deprecated 1.0 values, removed in phase 5. Mapped to the nearest 2.0 height shadow (1 → sm, 2 and 3 → md, 4 and 5 → lg). */
+type LegacyShadow = '1' | '2' | '3' | '4' | '5';
+const LEGACY_SHADOW: Record<LegacyShadow, Shadow2> = { '1': 'sm', '2': 'md', '3': 'md', '4': 'lg', '5': 'lg' };
+const isLegacyShadow = (s: string): s is LegacyShadow => Object.hasOwn(LEGACY_SHADOW, s);
+const shadow2 = (s: Shadow2 | LegacyShadow | undefined): Shadow2 | undefined => (s !== undefined && isLegacyShadow(s) ? LEGACY_SHADOW[s] : s);
+
+/** Legacy tones read as the nearest 2.0 status; an unset tone is success. */
+const LEGACY_TONE: Record<ToastLegacyTone, Tone2> = { accent: 'info', agent: 'neutral' };
+const isLegacyTone = (t: string): t is ToastLegacyTone => Object.hasOwn(LEGACY_TONE, t);
+const toneOf = (t: ToastTone | undefined): Tone2 => (t === undefined ? 'success' : isLegacyTone(t) ? LEGACY_TONE[t] : t);
+
 export interface ToastProps extends Omit<ComponentProps<'div'>, 'title'> {
-  /** Status: success (default), info, warning, danger (role alert, never auto-dismisses), agent (rim and orb), neutral or accent (plain news). */
+  /** Status: success (default), info, warning or danger (role alert, never auto-dismisses). neutral is plain text with no glyph. */
   tone?: ToastTone | undefined;
-  /** Surface: outline (default) or one of the other common variants. */
+  /** @deprecated 1.0 surface, removed in phase 5. The one 2.0 surface is surface-raised; every value maps to it. */
   variant?: ToastVariant | undefined;
-  radius?: Radius | undefined;
-  shadow?: Shadow | undefined;
-  size?: Size | undefined;
+  /** Corner radius of the panel; unset is md (14). */
+  radius?: Radius2 | LegacyRadius | undefined;
+  /** Height shadow of the floating panel: md (default), sm, lg for a larger one, or none. */
+  shadow?: Shadow2 | LegacyShadow | undefined;
+  /** xs / sm / md / lg: type, padding and glyph step together. */
+  size?: 'xs' | 'sm' | 'md' | 'lg' | undefined;
   title: ReactNode;
   /** One line of detail. */
   description?: ReactNode;
@@ -37,7 +57,6 @@ export interface ToastProps extends Omit<ComponentProps<'div'>, 'title'> {
 
 // neutral is plain news and reads as text only: no glyph.
 const glyph = {
-  accent: <Info />,
   success: <Check />,
   info: <Info />,
   warning: <TriangleAlert />,
@@ -50,11 +69,11 @@ export function toastDuration(tone: ToastTone, hasAction: boolean): number {
   return tone === 'warning' || hasAction ? 8000 : 4000;
 }
 
-/** Transient confirmation on an outlined surface. Rises in (gentle), auto-dismisses, pauses while the pointer moves over it or focus is inside. A failure (tone danger) stays until dismissed. */
+/** Transient confirmation on a raised panel. Rises in (gentle), auto-dismisses, pauses while the pointer moves over it or focus is inside. A failure (tone danger) stays until dismissed. */
 export function Toast({
-  tone, variant, radius, shadow, size, title, description, actionLabel, dismissLabel, statusLabel, duration: durationProp, inline = false, onAction, onDismiss, className, onKeyDown, onPointerMove, onPointerLeave, ...props
+  tone, variant: _variant, radius, shadow, size, title, description, actionLabel, dismissLabel, statusLabel, duration: durationProp, inline = false, onAction, onDismiss, className, onKeyDown, onPointerMove, onPointerLeave, ...props
 }: ToastProps) {
-  const t = tone ?? 'success';
+  const t = toneOf(tone);
   const z = size ?? 'md';
   const duration = durationProp ?? toastDuration(t, actionLabel != null);
   const [paused, setPaused] = useState(false);
@@ -85,23 +104,21 @@ export function Toast({
   return (
     <div
       role={t === 'danger' ? 'alert' : 'status'} tabIndex={-1} data-slot="toast" data-tone={t}
-      className={cn(toastVariants({ tone: t, variant, action: actionLabel != null || dismissLabel != null, size: z, radius, shadow }), className)}
+      className={cn(toastVariants({ action: actionLabel != null || dismissLabel != null, size: z, radius: radius2(radius), shadow: shadow2(shadow) }), className)}
       onPointerMove={(e: PointerEvent<HTMLDivElement>) => { onPointerMove?.(e); if (e.movementX !== 0 || e.movementY !== 0) setPaused(true); }}
       onPointerLeave={(e: PointerEvent<HTMLDivElement>) => { onPointerLeave?.(e); setPaused(false); }}
       onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
       onKeyDown={handleKeyDown} {...props}
     >
       <div data-slot="toast-main" className={toastMain({ size: z })}>
-        {t === 'agent'
-          ? <span aria-hidden="true" className={toastMark({ kind: 'agent', size: z })}><span data-slot="toast-orb" className={toastOrb({ tone: 'agent' })} /></span>
-          : t === 'neutral'
-            ? null
-            : <span data-slot="toast-icon" aria-hidden="true" className={toastMark({ size: z })}>{glyph[t]}</span>}
-        <div data-slot="toast-title" className={cn(t === 'neutral' ? 'col-span-full' : 'col-start-2', z === 'lg' ? 'text-body font-medium' : z === 'xs' ? 'text-small font-medium' : 'text-body font-medium', 'text-text-primary')}>{statusLabel != null && <span className="sr-only">{statusLabel}: </span>}{title}</div>
+        {t === 'neutral'
+          ? null
+          : <span data-slot="toast-icon" aria-hidden="true" className={toastMark({ tone: t, size: z })}>{glyph[t]}</span>}
+        <div data-slot="toast-title" className={cn(t === 'neutral' ? 'col-span-full' : 'col-start-2', z === 'lg' ? 'text-body font-medium' : z === 'xs' ? 'text-small font-medium' : 'text-body font-medium', 'text-text')}>{statusLabel != null && <span className="sr-only">{statusLabel}: </span>}{title}</div>
         {description != null && <div data-slot="toast-description" className={cn(t === 'neutral' ? 'col-span-full' : 'col-start-2', 'text-small font-normal', t === 'danger' ? 'text-danger-text' : 'text-text-secondary')}>{description}</div>}
       </div>
       {actionLabel != null && (
-        <Button data-slot="toast-action" size="xs" tone="ghost" onClick={() => onAction?.()}>{actionLabel}</Button>
+        <Button data-slot="toast-action" size="xs" variant="ghost" onClick={() => onAction?.()}>{actionLabel}</Button>
       )}
       {dismissLabel != null && (
         <IconButton data-slot="toast-close" size="xs" variant="ghost" label={dismissLabel} className={actionLabel != null ? '-ms-4' : undefined} onClick={() => onDismiss?.()}><X /></IconButton>

@@ -8,7 +8,7 @@ export default defineFixture({
   render: props => <IconButton label="Undo" {...props}><Undo2 /></IconButton>,
   examples: {
     toolbar: () => (
-      <div className="grid place-items-center gap-12 rounded-md bg-bg-inset p-16 pt-40">
+      <div className="grid place-items-center gap-12 rounded-md bg-bg-sunken p-16 pt-40">
         <Tooltip content="Undo" shortcut="⌘Z" inline defaultOpen>
           <div className="relative mt-4 flex gap-2">
             <IconButton label="Undo"><Undo2 /></IconButton>

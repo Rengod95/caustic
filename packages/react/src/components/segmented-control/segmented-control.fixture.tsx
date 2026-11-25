@@ -20,12 +20,12 @@ export default defineFixture({
           <SegmentedControlItem value="prototype">Prototype</SegmentedControlItem>
           <SegmentedControlItem value="code">Code</SegmentedControlItem>
         </SegmentedControl>
-        <SegmentedControl aria-label="Mode" shape="pill" defaultValue="build">
+        <SegmentedControl aria-label="Mode" radius="full" defaultValue="build">
           <SegmentedControlItem value="ask">Ask</SegmentedControlItem>
           <SegmentedControlItem value="plan">Plan</SegmentedControlItem>
           <SegmentedControlItem value="build">Build</SegmentedControlItem>
         </SegmentedControl>
-        <SegmentedControl aria-label="Device" content="icon" defaultValue="desktop">
+        <SegmentedControl aria-label="Device" defaultValue="desktop">
           <SegmentedControlItem value="desktop" aria-label="Desktop" icon={<Monitor />} />
           <SegmentedControlItem value="tablet" aria-label="Tablet" icon={<Tablet />} />
           <SegmentedControlItem value="phone" aria-label="Phone" icon={<Smartphone />} />

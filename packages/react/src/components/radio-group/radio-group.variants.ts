@@ -1,15 +1,17 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { radius2Class, type Radius2, type Shadow2, type Tone2 } from '../../lib/common-props.ts';
 
-// Common props (owner 2026-10-26), set on the group and read by every item. The circle carries the emphasis:
-//   solid   (default) checked = tone solid fill, the dot in the tone on colour, no edge (accent = today)
-//   soft    checked = tone soft fill, tone border-strong edge, the dot in the tone text colour
-//   outline checked = surface fill, a 1.5px tone solid edge, the dot in the tone solid colour
-//   ghost   checked = no fill change, the control edge stays, the dot in the tone solid colour
-// radius / shadow apply to the circles (the group container has no surface); null when unset keeps full / flat.
-// An explicit shadow replaces the control edge (both are box-shadow).
-// size steps the circle, the dot, the label type and the gaps (md = size-check 18 / dot 8 (space-2, owner 2026-10-28) / ui).
-// Hover (owner 2026-10-28): an enabled unchecked circle steps its edge to border.strong under the pointer, on the circle or
-// its label; focus-visible keeps its ring.
+// Foundation 2.0 (FOUNDATION 색, 상태, 정책 1). The checked circle carries the emphasis, and its "on" colour is ink: the
+// neutral tone is surface-inverse with text-inverse as the dot. Status tones take only their own colours. Common props,
+// set on the group and read by every item:
+//   solid   (default) checked = ink (neutral) or the tone solid fill, the dot in the matching on colour; no edge
+//   soft    checked = tone wash (neutral: surface-muted), a tone edge (neutral: border-strong), the dot in the tone text colour
+//   outline checked = surface fill, a 1.5px edge in the tone solid colour (neutral: text ink), the dot in that colour
+//   ghost   checked = no fill change, the control edge stays, the dot in the tone solid colour (neutral: text ink)
+// The circle stays round. radius and shadow are deprecated and reshape the circle only when set (null keeps round, flat).
+// size steps the circle, the dot, the label type and the gaps (md = size-check 18 / dot 8 / text body).
+// Hover: an enabled unchecked circle takes a fill-hover overlay on its face under the pointer, on the circle or its label.
+// The overlay is a background image on top of the surface, as on Button, so the surface colour stays. focus-visible keeps its ring.
 export const radioGroupVariants = cva('flex', {
   variants: {
     orientation: { horizontal: 'flex-row flex-wrap items-center', vertical: 'flex-col' },
@@ -30,56 +32,45 @@ export const radioGroupVariants = cva('flex', {
 
 export const radioItemVariants = cva(
   [
-    'inline-grid shrink-0 place-items-center rounded-full bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-control)] transition-control press',
+    'inline-grid shrink-0 place-items-center rounded-full bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] transition-control press',
     'outline-none focus-visible:shadow-focus data-[state=checked]:focus-visible:shadow-focus',
-    'data-[state=unchecked]:not-disabled:not-focus-visible:hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]',
-    'in-[label:hover]:data-[state=unchecked]:not-disabled:not-focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]',
-    // Disabled is a colour, not opacity: the tone drops out and the dot takes disabled.text.
-    'disabled:bg-disabled-fill disabled:text-disabled-text disabled:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)] disabled:data-[state=checked]:bg-disabled-fill',
+    'data-[state=unchecked]:not-disabled:not-focus-visible:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
+    'in-[label:hover]:data-[state=unchecked]:not-disabled:not-focus-visible:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
+    // Disabled is a colour, not opacity: the tone drops out and the dot takes text-disabled.
+    'disabled:bg-surface-muted disabled:text-text-disabled disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] disabled:data-[state=checked]:bg-surface-muted',
   ],
   {
     variants: {
-      tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
+      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       variant: { solid: 'data-[state=checked]:shadow-none', soft: '', outline: '', ghost: '' },
-      radius: {
-        none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
-        xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
-      },
+      radius: radius2Class,
       // none adds no elevation and keeps the control edge (an edge, not an elevation).
-      shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
+      shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
       size: { xs: 'size-14', sm: 'size-16', md: 'size-check', lg: 'size-20' },
     },
     compoundVariants: [
-      { variant: 'solid', tone: 'neutral', className: 'text-neutral-on data-[state=checked]:bg-neutral-solid' },
-      { variant: 'solid', tone: 'accent', className: 'text-accent-on data-[state=checked]:bg-accent-solid' },
+      { variant: 'solid', tone: 'neutral', className: 'text-text-inverse data-[state=checked]:bg-surface-inverse' },
       { variant: 'solid', tone: 'success', className: 'text-success-on data-[state=checked]:bg-success-solid' },
       { variant: 'solid', tone: 'warning', className: 'text-warning-on data-[state=checked]:bg-warning-solid' },
       { variant: 'solid', tone: 'danger', className: 'text-danger-on data-[state=checked]:bg-danger-solid' },
       { variant: 'solid', tone: 'info', className: 'text-info-on data-[state=checked]:bg-info-solid' },
-      { variant: 'solid', tone: 'agent', className: 'text-agent-on data-[state=checked]:bg-agent-solid' },
-      { variant: 'soft', tone: 'neutral', className: 'text-neutral-text data-[state=checked]:bg-neutral-soft data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border-strong)]' },
-      { variant: 'soft', tone: 'accent', className: 'text-accent-text data-[state=checked]:bg-accent-soft data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-accent-border-strong)]' },
-      { variant: 'soft', tone: 'success', className: 'text-success-text data-[state=checked]:bg-success-soft data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-success-border-strong)]' },
-      { variant: 'soft', tone: 'warning', className: 'text-warning-text data-[state=checked]:bg-warning-soft data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-warning-border-strong)]' },
-      { variant: 'soft', tone: 'danger', className: 'text-danger-text data-[state=checked]:bg-danger-soft data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-border-strong)]' },
-      { variant: 'soft', tone: 'info', className: 'text-info-text data-[state=checked]:bg-info-soft data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-info-border-strong)]' },
-      { variant: 'soft', tone: 'agent', className: 'text-agent-text data-[state=checked]:bg-agent-soft data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-agent-border-strong)]' },
-      { variant: 'outline', tone: 'neutral', className: 'text-neutral-solid data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-neutral-solid)]' },
-      { variant: 'outline', tone: 'accent', className: 'text-accent-solid data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-accent-solid)]' },
+      { variant: 'soft', tone: 'neutral', className: 'text-text data-[state=checked]:bg-surface-muted data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]' },
+      { variant: 'soft', tone: 'success', className: 'text-success-text data-[state=checked]:bg-success-wash data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+      { variant: 'soft', tone: 'warning', className: 'text-warning-text data-[state=checked]:bg-warning-wash data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+      { variant: 'soft', tone: 'danger', className: 'text-danger-text data-[state=checked]:bg-danger-wash data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+      { variant: 'soft', tone: 'info', className: 'text-info-text data-[state=checked]:bg-info-wash data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+      { variant: 'outline', tone: 'neutral', className: 'text-text data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-text)]' },
       { variant: 'outline', tone: 'success', className: 'text-success-solid data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-success-solid)]' },
       { variant: 'outline', tone: 'warning', className: 'text-warning-solid data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-warning-solid)]' },
       { variant: 'outline', tone: 'danger', className: 'text-danger-solid data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-danger-solid)]' },
       { variant: 'outline', tone: 'info', className: 'text-info-solid data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-info-solid)]' },
-      { variant: 'outline', tone: 'agent', className: 'text-agent-solid data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-agent-solid)]' },
-      { variant: 'ghost', tone: 'neutral', className: 'text-neutral-solid' },
-      { variant: 'ghost', tone: 'accent', className: 'text-accent-solid' },
+      { variant: 'ghost', tone: 'neutral', className: 'text-text' },
       { variant: 'ghost', tone: 'success', className: 'text-success-solid' },
       { variant: 'ghost', tone: 'warning', className: 'text-warning-solid' },
       { variant: 'ghost', tone: 'danger', className: 'text-danger-solid' },
       { variant: 'ghost', tone: 'info', className: 'text-info-solid' },
-      { variant: 'ghost', tone: 'agent', className: 'text-agent-solid' },
     ],
-    defaultVariants: { tone: 'accent', variant: 'solid', radius: 'full', shadow: 'none', size: 'md' },
+    defaultVariants: { tone: 'neutral', variant: 'solid', radius: 'full', shadow: 'none', size: 'md' },
   },
 );
 
@@ -88,8 +79,8 @@ export const radioIndicatorVariants = cva('animate-pop rounded-full bg-current',
   defaultVariants: { size: 'md' },
 });
 
-// The label text dims with a disabled item (disabled.text), like the dot.
-export const radioLabelVariants = cva('inline-flex text-text-primary has-disabled:text-disabled-text', {
+// The label text dims with a disabled item (text-disabled), like the dot.
+export const radioLabelVariants = cva('inline-flex text-text has-disabled:text-text-disabled', {
   variants: {
     size: { xs: 'gap-6 text-caption', sm: 'gap-8 text-body', md: 'gap-10 text-body', lg: 'gap-12 text-body font-medium' },
     // With a description the label may wrap: the circle sits level with the first line instead of the block centre.
@@ -105,3 +96,54 @@ export const radioNameVariants = cva('', {
 });
 
 export type RadioItemVariantProps = VariantProps<typeof radioItemVariants>;
+
+// ───────────────────────── 1.0 values still accepted (deprecated, removed in phase 5)
+// The spec lists only 2.0 values. These mappers run before the cva calls, so the cva only sees 2.0 keys. A 1.0 name that
+// is also a 2.0 name (sm, md, lg, xl for radius) is read as the 2.0 value.
+
+/** accent and agent have no 2.0 name: they read as ink (neutral). */
+export type LegacyTone = 'accent' | 'agent';
+/** 1.0 radius names that have no 2.0 name, mapped to the nearest 2.0 radius (2xs→xs, 2xl→md, 3xl→lg, 4xl→xl). */
+export type LegacyRadius = '2xs' | '2xl' | '3xl' | '4xl';
+/** 1.0 elevations, mapped to the 2.0 height shadows (1→sm, 2–3→md, 4–5→lg). */
+export type LegacyShadow = '1' | '2' | '3' | '4' | '5';
+
+export function toTone2(tone: Tone2 | LegacyTone | undefined): Tone2 | undefined {
+  switch (tone) {
+    case 'accent':
+    case 'agent':
+      return 'neutral';
+    default:
+      return tone;
+  }
+}
+
+export function toRadius2(radius: Radius2 | LegacyRadius | undefined): Radius2 | undefined {
+  switch (radius) {
+    case '2xs':
+      return 'xs';
+    case '2xl':
+      return 'md';
+    case '3xl':
+      return 'lg';
+    case '4xl':
+      return 'xl';
+    default:
+      return radius;
+  }
+}
+
+export function toShadow2(shadow: Shadow2 | LegacyShadow | undefined): Shadow2 | undefined {
+  switch (shadow) {
+    case '1':
+      return 'sm';
+    case '2':
+    case '3':
+      return 'md';
+    case '4':
+    case '5':
+      return 'lg';
+    default:
+      return shadow;
+  }
+}

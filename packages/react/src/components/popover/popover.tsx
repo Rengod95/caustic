@@ -3,17 +3,28 @@ import * as HC from '@radix-ui/react-hover-card';
 import * as P from '@radix-ui/react-popover';
 import { createContext, useContext, useEffect, useId, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { Radius2, Shadow2, Tone2, Variant } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { ToneScopeContext } from '../../lib/tone-scope.ts';
+import type { LegacyRadius, LegacyShadow, LegacyTone } from '../menu/menu.variants.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
-import { popoverArrow, popoverVariants, type PopoverVariantProps } from './popover.variants.ts';
+import { popoverArrow, popoverTriggerClass, popoverVariants, type PopoverSize } from './popover.variants.ts';
 
 type Side = 'top' | 'bottom' | 'left' | 'right';
 type Align = 'start' | 'center' | 'end';
 
-export interface PopoverProps extends Omit<ComponentProps<'div'>, 'children'>, Omit<PopoverVariantProps, keyof CommonProps>, CommonProps {
+export interface PopoverProps extends Omit<ComponentProps<'div'>, 'children'> {
+  /** Status colour: the rim (solid, outline, ghost) or the wash (soft). Default neutral. */
+  tone?: Tone2 | LegacyTone;
+  /** Panel emphasis: solid (default), soft, outline or ghost. */
+  variant?: Variant;
+  /** Corner radius of the panel. Default md. */
+  radius?: Radius2 | LegacyRadius;
+  /** Elevation of the panel. Default md; a ghost panel defaults to none. */
+  shadow?: Shadow2 | LegacyShadow;
+  /** Panel width and inset. Default md. */
+  size?: PopoverSize;
   /** How it opens: press (Popover) or hover/focus (HoverCard). */
   trigger?: 'click' | 'hover';
   open?: boolean;
@@ -39,7 +50,7 @@ const TitleContext = createContext<TitleCtx | null>(null);
 
 const GAP = 10;
 
-/** Thick-glass panel anchored to an element; opens on press (popover) or hover/focus (hover card). */
+/** Floating panel anchored to an element; opens on press (popover) or hover/focus (hover card). */
 export function Popover({ trigger = 'click', size, tone, variant, radius, shadow, open, defaultOpen, onOpenChange, anchor, side = 'bottom', align = 'start', arrow = true, openDelay = 320, closeDelay = 120, inline = false, className, children, onKeyDown, ...props }: PopoverProps) {
   const id = useId();
   const [titled, setTitled] = useState(false);
@@ -49,7 +60,7 @@ export function Popover({ trigger = 'click', size, tone, variant, radius, shadow
   const presence = usePresence(inline && shown ? ['popover'] : [], key => key);
   const entry = presence.entries[0];
   // A ghost panel sits flat: unless a shadow is given, the elevation drops with the variant.
-  const classes = cn(popoverVariants({ trigger, size, tone, variant, radius, shadow: shadow ?? (variant === 'ghost' ? 'none' : undefined) }), className);
+  const classes = cn(popoverVariants({ size, tone, variant, radius, shadow: shadow ?? (variant === 'ghost' ? 'none' : undefined) }), popoverTriggerClass[trigger], className);
   const content = (
     <TitleContext.Provider value={ctx}>
       <div data-slot="popover-body" className="-m-4 grid min-h-0 gap-10 overflow-y-auto p-4">{children}</div>
@@ -101,7 +112,7 @@ export function Popover({ trigger = 'click', size, tone, variant, radius, shadow
 export function PopoverTitle({ className, ...props }: ComponentProps<'b'>) {
   const t = useContext(TitleContext);
   useEffect(() => { t?.register(true); return () => t?.register(false); }, [t?.register]);
-  return <b id={t?.id} data-slot="popover-title" className={cn('text-body font-semibold text-text-primary', className)} {...props} />;
+  return <b id={t?.id} data-slot="popover-title" className={cn('text-body font-semibold text-text', className)} {...props} />;
 }
 
 /** Secondary supporting text. */

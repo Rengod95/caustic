@@ -2,23 +2,26 @@
 import * as DM from '@radix-ui/react-dropdown-menu';
 import { createContext, useCallback, useContext, useId, useState, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps, Size, Tone } from '../../lib/common-props.ts';
+import type { Radius2, Shadow2, Tone2, Variant } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { ToneScopeContext } from '../../lib/tone-scope.ts';
 import { useRovingItems } from '../../hooks/use-roving-items.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
-import { menuEndVariants, menuHeadingVariants, menuIconVariants, menuItemVariants, menuSeparatorVariants, menuSurfaceVariants } from './menu.variants.ts';
+import { menuEndVariants, menuHeadingVariants, menuIconVariants, menuItemVariants, menuSeparatorVariants, menuSurfaceVariants, menuTone, type LegacyRadius, type LegacyShadow, type LegacyTone } from './menu.variants.ts';
 
-interface MenuContextValue { inline: boolean; close: () => void; size: Size }
+/** Item height and type of every MenuItem: xs, sm, md, lg. */
+export type MenuSize = 'xs' | 'sm' | 'md' | 'lg';
+
+interface MenuContextValue { inline: boolean; close: () => void; size: MenuSize }
 const MenuContext = createContext<MenuContextValue>({ inline: false, close: () => {}, size: 'md' });
 const GroupContext = createContext<string | undefined>(undefined);
 
 export interface MenuItemProps extends Omit<ComponentProps<'button'>, 'onSelect' | 'color'> {
-  /** Marks the chosen item (neutral-selected fill + selection edge; the check goes in the icon slot); sets aria-checked on radio / checkbox roles. */
+  /** Marks the chosen item (fill-selected; the check goes in the icon slot); sets aria-checked on radio / checkbox roles. */
   selected?: boolean;
-  /** Colour family of the label and icon; danger = destructive item. 'default' is the deprecated alias of neutral. */
-  tone?: Tone | 'default';
+  /** Colour family of the label and icon; danger = destructive item. */
+  tone?: Tone2 | LegacyTone | 'default';
   /** Not activatable; label, icon and end take the disabled-text colour and the tone drops. */
   disabled?: boolean;
   /** Leading icon or swatch. */
@@ -29,7 +32,17 @@ export interface MenuItemProps extends Omit<ComponentProps<'button'>, 'onSelect'
   onSelect?: (event: Event) => void;
 }
 
-export interface MenuProps extends Omit<ComponentProps<'div'>, 'onSelect' | 'dir'>, CommonProps {
+export interface MenuProps extends Omit<ComponentProps<'div'>, 'onSelect' | 'dir'> {
+  /** Status colour: the rim (solid, outline, ghost) or the wash (soft). Default neutral. */
+  tone?: Tone2 | LegacyTone;
+  /** Surface emphasis: solid (default), soft, outline or ghost. */
+  variant?: Variant;
+  /** Corner radius of the surface. Default md. */
+  radius?: Radius2 | LegacyRadius;
+  /** Elevation of the surface. Default md; a ghost menu defaults to none. */
+  shadow?: Shadow2 | LegacyShadow;
+  /** Height and type of every MenuItem. Default md. */
+  size?: MenuSize;
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -43,7 +56,7 @@ export interface MenuProps extends Omit<ComponentProps<'div'>, 'onSelect' | 'dir
 
 const ITEMS = '[role^="menuitem"]:not([aria-disabled="true"])';
 
-/** Thick-glass menu. tone, variant, radius and shadow style the surface; size sets the item height of every MenuItem. */
+/** Floating menu. tone, variant, radius and shadow style the surface; size sets the item height of every MenuItem. */
 export function Menu({ open, defaultOpen, onOpenChange, trigger, side = 'bottom', align = 'start', inline = false, tone, variant, radius, shadow, size = 'md', className, children, ...props }: MenuProps) {
   const [isOpen, setOpen] = useControllableState<boolean>({ value: inline ? open : undefined, defaultValue: defaultOpen ?? true, onChange: onOpenChange });
   const close = useCallback(() => setOpen(false), [setOpen]);
@@ -85,9 +98,9 @@ export function Menu({ open, defaultOpen, onOpenChange, trigger, side = 'bottom'
 }
 
 /** One action or choice. Compose inside Menu. */
-export function MenuItem({ selected = false, tone: toneProp = 'neutral', disabled = false, icon, end, onSelect, onClick, role = 'menuitem', className, children, ...props }: MenuItemProps) {
+export function MenuItem({ selected = false, tone: toneProp, disabled = false, icon, end, onSelect, onClick, role = 'menuitem', className, children, ...props }: MenuItemProps) {
   const ctx = useContext(MenuContext);
-  const tone = toneProp === 'default' ? 'neutral' : toneProp;
+  const tone = menuTone(toneProp);
   const [highlighted, setHighlighted] = useState(false);
   const checkable = role === 'menuitemradio' || role === 'menuitemcheckbox';
   const shared = {

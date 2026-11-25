@@ -2,31 +2,41 @@
 import { Check, X } from '../../icons/index.ts';
 import type { ComponentProps, MouseEvent, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { radiusClass, shadowClass, type Radius, type Shadow, type Size, type Tone, type Variant } from '../../lib/common-props.ts';
+import { radius2Class, type Radius2, type Tone2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import { chipCheckVariants, chipCountVariants, chipIconVariants, chipRemoveVariants, chipVariants, type ChipVariantProps } from './chip.variants.ts';
+import { chipCheckVariants, chipCountVariants, chipIconVariants, chipRemoveVariants, chipVariants } from './chip.variants.ts';
 
-/** The emphasis: the common variants plus the chip's own dashed (add-new) and surface (token form). */
-export type ChipVariant = Variant | 'dashed' | 'surface';
+/** The emphasis: solid, soft, outline and ghost are the common values; dashed (add-new) and surface (token form) are the chip's own. */
+export type ChipVariant = 'solid' | 'soft' | 'outline' | 'ghost' | 'dashed' | 'surface';
 
-export interface ChipProps extends Omit<ComponentProps<'button'>, 'children' | 'onToggle'>, ChipVariantProps {
-  /** Hue of the emphasis. */
-  tone?: Tone;
-  /** Emphasis: soft (default), outline, solid, ghost, dashed or surface. */
+/** Height: xs 20px, sm 24px. */
+export type ChipSize = 'xs' | 'sm';
+
+/** @deprecated 1.0 value, removed in phase 5 */
+export type ChipLegacyTone = 'accent' | 'agent';
+/** @deprecated 1.0 value, removed in phase 5 */
+export type ChipLegacyRadius = '2xs' | '2xl' | '3xl' | '4xl';
+/** @deprecated 1.0 value, removed in phase 5 */
+export type ChipLegacySize = 'md' | 'lg';
+
+export interface ChipProps extends Omit<ComponentProps<'button'>, 'children' | 'onToggle'> {
+  /** Emphasis: soft (default), solid (ink), outline, ghost, dashed (add-new) or surface (token form). */
   variant?: ChipVariant;
   /** @deprecated use variant */
   appearance?: ChipVariant;
-  /** Corner radius token; unset keeps the pill (rounded form: md). */
-  radius?: Radius;
-  /** Elevation; unset = none. */
-  shadow?: Shadow;
-  /** Height 18 · 20 · 24 · 28 (pill form). */
-  size?: Size;
+  /** Status hue. Emphasis is ink, so neutral (default) carries no status. */
+  tone?: Tone2 | ChipLegacyTone;
+  /** Corner radius. full (default) is the pill; any smaller radius is the token form (sm: removable references). */
+  radius?: Radius2 | ChipLegacyRadius;
+  /** @deprecated use radius: pill = full, rounded = sm */
+  shape?: 'pill' | 'rounded';
+  /** Height: xs 20px, sm 24px (default). */
+  size?: ChipSize | ChipLegacySize;
   /** Leading icon. */
   icon?: ReactNode;
   /** Leading status dot (in the text color). */
   dot?: boolean;
-  /** Trailing count. */
+  /** Trailing count, inside the chip (a filter with a number). */
   count?: ReactNode;
   /** Controlled on state. Makes the chip a toggle button (aria-pressed). */
   pressed?: boolean;
@@ -40,9 +50,50 @@ export interface ChipProps extends Omit<ComponentProps<'button'>, 'children' | '
   children: ReactNode;
 }
 
+// Legacy values map to the nearest 2.0 value. Names that exist in both scales (tone none, radius xs/sm/md/lg/xl, size xs/sm)
+// keep their 2.0 meaning, because the same string cannot carry both.
+function toTone(tone: Tone2 | ChipLegacyTone | undefined): Tone2 {
+  switch (tone) {
+    case undefined:
+    case 'accent':
+    case 'agent':
+      return 'neutral';
+    default:
+      return tone;
+  }
+}
+
+function toRadius(radius: Radius2 | ChipLegacyRadius | undefined, shape: 'pill' | 'rounded' | undefined): Radius2 {
+  switch (radius) {
+    case undefined:
+      return shape === 'rounded' ? 'sm' : 'full';
+    case '2xs':
+      return 'xs';
+    case '2xl':
+      return 'md';
+    case '3xl':
+      return 'lg';
+    case '4xl':
+      return 'xl';
+    default:
+      return radius;
+  }
+}
+
+function toSize(size: ChipSize | ChipLegacySize | undefined): ChipSize {
+  switch (size) {
+    case undefined:
+    case 'md':
+    case 'lg':
+      return 'sm';
+    default:
+      return size;
+  }
+}
+
 /** The one chip: filter, quick option, toggle or removable reference. A button only when interactive. */
 export function Chip({
-  variant, appearance, tone, shape, size, radius, shadow, icon, dot = false, count, pressed, defaultPressed, onPressedChange, onRemove,
+  variant, appearance, tone, radius, shape, size, icon, dot = false, count, pressed, defaultPressed, onPressedChange, onRemove,
   removeLabel = 'Remove', className, children, onClick, ...props
 }: ChipProps) {
   const toggle = pressed !== undefined || defaultPressed !== undefined;
@@ -50,14 +101,18 @@ export function Chip({
   // A chip is a toggle OR removable, never both: a toggle chip ignores onRemove (a button cannot contain the × button).
   const removable = onRemove !== undefined && !toggle;
   const interactive = toggle || onClick !== undefined;
-  const v = variant ?? appearance;
-  const eff = shape === 'rounded' ? (v ?? 'surface') : v;
+  const hue = toTone(tone);
+  const corner = toRadius(radius, shape);
+  // The token form is any corner below full (the removable reference). The pill is full.
+  const token = corner !== 'full';
+  const sz = toSize(size);
+  const emphasis: ChipVariant = variant ?? appearance ?? (shape === 'rounded' ? 'surface' : 'soft');
 
   const content = (
     <>
       {/* The on state is carried by aria-pressed and this check, never by the fill alone. */}
-      {toggle && on ? <span data-slot="chip-check" aria-hidden className={chipCheckVariants({ shape })}><Check aria-hidden /></span> : null}
-      {icon ? <span data-slot="chip-icon" aria-hidden className={chipIconVariants({ shape })}>{icon}</span> : null}
+      {toggle && on ? <span data-slot="chip-check" aria-hidden className={chipCheckVariants({ token })}><Check aria-hidden /></span> : null}
+      {icon ? <span data-slot="chip-icon" aria-hidden className={chipIconVariants({ token })}>{icon}</span> : null}
       {dot ? <span data-slot="chip-dot" aria-hidden className="size-6 shrink-0 rounded-full bg-current" /> : null}
       <span data-slot="chip-label">{children}</span>
       {count !== undefined && count !== null ? <span data-slot="chip-count" className={chipCountVariants()}>{count}</span> : null}
@@ -66,7 +121,7 @@ export function Chip({
           type="button"
           data-slot="chip-remove"
           aria-label={typeof children === 'string' ? `${removeLabel} ${children}` : removeLabel}
-          className={chipRemoveVariants({ shape })}
+          className={chipRemoveVariants({ token })}
           onClick={onRemove}
         >
           <X aria-hidden />
@@ -76,11 +131,11 @@ export function Chip({
   );
 
   const common = {
-    'data-variant': eff ?? 'soft',
-    'data-tone': tone ?? 'neutral',
-    'data-shape': shape ?? 'pill',
-    'data-size': size ?? 'md',
-    className: cn(chipVariants({ variant: eff, tone, shape, size, interactive }), radius && radius !== 'full' && radiusClass[radius], shadow && shadow !== 'none' && shadowClass[shadow], className),
+    'data-variant': emphasis,
+    'data-tone': hue,
+    'data-radius': corner,
+    'data-size': sz,
+    className: cn(chipVariants({ variant: emphasis, tone: hue, size: sz, token, interactive }), radius2Class[corner], className),
   };
 
   if (interactive) {

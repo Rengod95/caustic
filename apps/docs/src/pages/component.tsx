@@ -32,7 +32,8 @@ const unionValues = (type: string): string[] | null => {
 const unionProps = (spec: Spec): { name: string; values: string[]; default: string }[] => {
   const taken = new Set(axes(spec).map(a => a.name));
   return Object.entries(spec.props).flatMap(([name, p]) => {
-    const values = taken.has(name) ? null : unionValues(p.type);
+    // Deprecated props (description starts with "Deprecated") stay in the spec for the CLI check, not in the playground.
+    const values = taken.has(name) || /^deprecated/i.test(p.description) ? null : unionValues(p.type);
     if (!values) return [];
     const d = typeof p.default === 'string' ? p.default.replace(/^'|'$/g, '') : '';
     return [{ name, values: d && values.includes(d) ? values : ['(unset)', ...values], default: d && values.includes(d) ? d : '(unset)' }];

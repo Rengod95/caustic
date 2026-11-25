@@ -2,10 +2,13 @@
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown } from '../../icons/index.ts';
 import type { ComponentProps, CSSProperties, KeyboardEvent, MouseEvent, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { Checkbox } from '../checkbox/checkbox.tsx';
-import { tableCellVariants, tableHeadingVariants, tableRowVariants, tableVariants } from './table.variants.ts';
+import type { Radius2, Tone2 } from '../../lib/common-props.ts';
+import {
+  resolveTableRadius, resolveTableSize, resolveTableTone, resolveTableVariant, tableCellVariants, tableHeadingVariants, tableRowVariants, tableVariants,
+  type TableLegacyRadius, type TableLegacySize, type TableLegacyTone, type TableLegacyVariant, type TableSize, type TableVariant,
+} from './table.variants.ts';
 
 export interface TableColumn {
   key: string;
@@ -19,7 +22,7 @@ export interface TableColumn {
 export type TableRow = { id: string } & Record<string, unknown>;
 export interface TableSort { key: string; direction: 'ascending' | 'descending' }
 
-export interface TableProps extends Omit<ComponentProps<'div'>, 'children'>, CommonProps {
+export interface TableProps extends Omit<ComponentProps<'div'>, 'children'> {
   columns: TableColumn[];
   rows: TableRow[];
   /** Custom cell content. Defaults to String(row[column.key]). */
@@ -54,16 +57,24 @@ export interface TableProps extends Omit<ComponentProps<'div'>, 'children'>, Com
   pagerLabel?: string;
   /** Caps the scroll area height in px; the body then scrolls under the sticky header. Unset, the table grows with its rows. */
   maxHeight?: number;
+  /** Status colour of the container edge (outline) or fill (soft). Neutral is the hairline colour. */
+  tone?: Tone2 | TableLegacyTone;
+  /** outline: surface with a 1px edge (default); soft: tone fill; ghost: no fill, no edge. */
+  variant?: TableVariant | TableLegacyVariant;
+  /** Container corner by radius token. Default md, the corner of a card. */
+  radius?: Radius2 | TableLegacyRadius;
+  /** Row height and type: sm 28, md 32 (default, row-md), lg 36, xl 40. */
+  size?: TableSize | TableLegacySize;
 }
 
-const pageButton = 'inline-flex h-control-lg min-w-control-lg items-center justify-center gap-4 rounded-sm px-8 text-body tabular-nums text-text-secondary outline-none transition-control press hover:bg-neutral-hover hover:text-text-primary focus-visible:shadow-focus [&_svg]:size-icon-sm';
-/** The current page is the segment thumb (control family, §4 B2): control-raised fill and the control edge, control-raised-hover under the pointer; focus keeps the edge. */
-const pageCurrent = 'bg-control-raised font-semibold text-text-primary shadow-[inset_0_0_0_1px_var(--cs-color-control-edge)] hover:bg-control-raised-hover focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-control-edge),var(--cs-focus)]';
+const pageButton = 'inline-flex h-control-lg min-w-control-lg items-center justify-center gap-4 rounded-sm px-8 text-body tabular-nums text-text-secondary outline-none transition-control press hover:bg-fill-hover hover:text-text focus-visible:shadow-focus [&_svg]:size-icon-sm';
+/** The current page is a raised thumb: surface-raised fill and a 1px border edge; focus keeps the edge. */
+const pageCurrent = 'bg-surface-raised font-semibold text-text shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]';
 
 /** Data table: toolbar, row selection, sortable columns, row actions and a footer with summary and pager. */
 export function Table({
   columns, rows, renderCell, rowLabel, rowActions, toolbar, selectable = false, selectionMode = 'none', onRowActivate, dividers = true, selectedKeys, defaultSelectedKeys = [], onSelectedKeysChange,
-  sort, onSortChange, summary, page, pageCount, onPageChange, pagerLabel = 'Pagination', maxHeight, tone, variant, radius, shadow, size, className, ...props
+  sort, onSortChange, summary, page, pageCount, onPageChange, pagerLabel = 'Pagination', maxHeight, tone, variant, radius, size, className, ...props
 }: TableProps) {
   const [selected, setSelected] = useControllableState<string[]>({ value: selectedKeys, defaultValue: defaultSelectedKeys, onChange: onSelectedKeysChange });
   const allOn = rows.length > 0 && rows.every(r => selected.includes(r.id));
@@ -92,15 +103,16 @@ export function Table({
   const pager = page != null && pageCount != null;
   const footerSummary = summary ?? (selectable ? `${rows.filter(r => selected.includes(r.id)).length} of ${rows.length} selected` : null);
   const hasFooter = footerSummary != null || pager;
-  const heading = tableHeadingVariants({ size, dividers });
-  const cell = tableCellVariants({ size });
+  const sizeOf = resolveTableSize(size) ?? 'md';
+  const heading = tableHeadingVariants({ size: sizeOf, dividers });
+  const cell = tableCellVariants({ size: sizeOf });
   const colWidth = (w?: number): CSSProperties | undefined => (w == null ? undefined : { '--col-w': `${w}px` } as CSSProperties);
 
   return (
     <div
       data-slot="table"
-      data-size={size ?? 'md'}
-      className={cn(tableVariants({ tone, variant, radius, shadow }), className)}
+      data-size={sizeOf}
+      className={cn(tableVariants({ tone: resolveTableTone(tone), variant: resolveTableVariant(variant), radius: resolveTableRadius(radius) }), className)}
       {...props}
     >
       {toolbar != null && <div data-slot="table-toolbar" className="flex flex-wrap items-center gap-8 border-b border-border-subtle px-12 py-10">{toolbar}</div>}
@@ -133,7 +145,7 @@ export function Table({
                     {col.sortable ? (
                       <button
                         type="button" data-slot="table-sort"
-                        className="inline-flex items-center gap-4 rounded-xs text-inherit outline-none transition-control press hover:text-text-primary focus-visible:shadow-focus [&_svg]:size-icon-sm [&_svg]:shrink-0"
+                        className="inline-flex items-center gap-4 rounded-xs text-inherit outline-none transition-control press hover:text-text focus-visible:shadow-focus [&_svg]:size-icon-sm [&_svg]:shrink-0"
                         onClick={() => onSortChange?.({ key: col.key, direction: active === 'ascending' ? 'descending' : 'ascending' })}
                       >
                         {col.header}<Glyph aria-hidden />
@@ -153,7 +165,7 @@ export function Table({
                   key={row.id} data-slot="table-row" aria-selected={selectable || single ? on : undefined}
                   tabIndex={pickable ? (row.id === stopId ? 0 : -1) : undefined}
                   onClick={pickable ? rowClick(row) : undefined} onKeyDown={pickable ? rowKey(row) : undefined}
-                  className={tableRowVariants({ size, selection: single ? 'single' : 'multiple', dividers, pickable })}
+                  className={tableRowVariants({ size: sizeOf, selection: single ? 'single' : 'multiple', dividers, pickable })}
                 >
                   {selectable && (
                     <td data-slot="table-cell" className={cell}>

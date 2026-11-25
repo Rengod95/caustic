@@ -1,11 +1,21 @@
 'use client';
 import type { ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { Radius, Shadow, Tone2, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import { switchThumb, switchVariants } from './switch.variants.ts';
+import { switchThumb, switchVariants, toRadius2, toShadow2, toTone2, type LegacyTone } from './switch.variants.ts';
 
-export interface SwitchProps extends Omit<ComponentProps<'button'>, 'onChange' | 'value' | 'defaultValue'>, CommonProps {
+export interface SwitchProps extends Omit<ComponentProps<'button'>, 'onChange' | 'value' | 'defaultValue'> {
+  /** Colour of the on state. neutral is ink, the default; the status tones colour the on state only. */
+  tone?: Tone2 | LegacyTone;
+  /** Emphasis of the on track: solid, soft, outline or ghost. */
+  variant?: Variant;
+  /** Track size: xs and sm take the small track, md (default) and lg the medium one. */
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  /** @deprecated 1.0 corner, removed in phase 5. Not in the spec; maps to the nearest 2.0 radius. */
+  radius?: Radius;
+  /** @deprecated 1.0 elevation, removed in phase 5. Not in the spec; maps to the nearest 2.0 shadow. */
+  shadow?: Shadow;
   checked?: boolean;
   defaultChecked?: boolean;
   onCheckedChange?: (checked: boolean) => void;
@@ -18,7 +28,7 @@ export function Switch({ checked, defaultChecked = false, onCheckedChange, tone,
   return (
     <button
       type="button" role="switch" data-slot="switch" data-state={state} data-size={size ?? 'md'} aria-checked={on} disabled={disabled}
-      className={cn(switchVariants({ tone, variant, size, radius, shadow }), className)}
+      className={cn(switchVariants({ tone: toTone2(tone), variant, size, radius: toRadius2(radius), shadow: toShadow2(shadow) }), className)}
       onClick={e => { onClick?.(e); if (!e.defaultPrevented) setOn(!on); }}
       {...props}
     >

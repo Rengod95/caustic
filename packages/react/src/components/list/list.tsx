@@ -6,7 +6,7 @@ import {
   type ReactElement, type ReactNode, type Ref,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps, Size, Tone, Variant } from '../../lib/common-props.ts';
+import type { Radius, Radius2, Size, Tone, Tone2, Variant } from '../../lib/common-props.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
@@ -24,13 +24,34 @@ import { useListSelection, type ListSelection, type ListSelectionIndicator, type
 import { useRowActions, type ListRowAction, type ListRowActionsMode, type RowActions } from './use-row-actions.ts';
 
 type Surface = 'grouped' | 'opaque';
-/** The common variants plus the List surfaces: grouped (default, translucent) and opaque (the inspector collection). */
-export type ListVariant = Variant | 'grouped' | 'opaque';
+/** The List surfaces: grouped (default, inset-grouped), opaque (the inspector collection), and the common soft, outline, ghost. */
+export type ListVariant = 'grouped' | 'opaque' | 'soft' | 'outline' | 'ghost';
+/** @deprecated 1.0 value, removed in phase 5 */
+export type LegacyListVariant = Extract<Variant, 'solid'>;
+/** @deprecated 1.0 value, removed in phase 5 */
+export type LegacyTone = Exclude<Tone, Tone2>;
+/** @deprecated 1.0 value, removed in phase 5 */
+export type LegacyRadius = Exclude<Radius, Radius2>;
+/** @deprecated 1.0 value, removed in phase 5 (the list is not floating; shadow is ignored) */
+export type LegacyShadow = '1' | '2' | '3' | '4' | '5';
+
+const legacyRadius: Record<LegacyRadius, Radius2> = { '2xs': 'xs', '2xl': 'md', '3xl': 'lg', '4xl': 'xl' };
+function toRadius(r: Radius2 | LegacyRadius | undefined): Radius2 | undefined {
+  if (r === undefined) return undefined;
+  switch (r) {
+    case '2xs': case '2xl': case '3xl': case '4xl': return legacyRadius[r];
+    default: return r;
+  }
+}
+function toTone(t: Tone2 | LegacyTone | 'default' | null | undefined): Tone2 | undefined {
+  if (t == null) return undefined;
+  return t === 'default' || t === 'accent' || t === 'agent' ? 'neutral' : t;
+}
 
 interface ListCtx {
   size: Size;
   surface: Surface;
-  tone: Tone | undefined;
+  tone: Tone2 | undefined;
   rowActions: ListRowActionsMode;
   disabled: boolean;
   /** The first enabled choice: the tab stop of a single selection with nothing chosen. */
@@ -72,11 +93,17 @@ export function ListGroupFooter({ className, ...props }: ComponentProps<'div'>) 
 
 // ── List
 
-interface ListBaseProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, Omit<CommonProps, 'size' | 'variant'> {
+interface ListBaseProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
   /** Row minimum height 40 · 48 · 52 · 64 (xs · sm · md · lg). A row may override it. Opaque: the row type and padding. */
   size?: Size;
-  /** grouped (default) = the translucent inset-grouped surface (solid is the same); opaque = the inspector collection. */
-  variant?: ListVariant;
+  /** grouped (default) = the inset-grouped surface; opaque = the inspector collection; soft, outline, ghost change the surface. */
+  variant?: ListVariant | LegacyListVariant;
+  /** Status colour of the surface edge or fill, the selection marks and the held grip. neutral (default) is ink. */
+  tone?: Tone2 | LegacyTone;
+  /** Corner radius of the surface. Default md. */
+  radius?: Radius2 | LegacyRadius;
+  /** @deprecated 1.0 value, removed in phase 5. The list is not floating: ignored. */
+  shadow?: 'none' | LegacyShadow;
   /** Caption inside the surface above the rows; also the accessible name. */
   heading?: ReactNode;
   /** Count, meta or one IconButton xs at the end of the heading. */
@@ -146,7 +173,7 @@ const rowText = (title: ReactNode) => (typeof title === 'string' ? title : undef
  */
 export function List(props: ListProps) {
   const {
-    size = 'md', tone, variant, radius, shadow, heading, headingEnd, headingBand = false, dividers = true, 'aria-label': ariaLabel, disabled = false,
+    size = 'md', tone, variant, radius, shadow: _shadow, heading, headingEnd, headingBand = false, dividers = true, 'aria-label': ariaLabel, disabled = false,
     selectionMode = 'none', indicator = 'check', value, defaultValue, onValueChange, selection: selectionProp,
     reorderable = false, order, defaultOrder, onReorder, numbered = false, reorder: reorderProp, rowActions = 'none',
     handleLabel, instructions, announce, className, children, onKeyDown, ref, ...rest
@@ -219,11 +246,12 @@ export function List(props: ListProps) {
       </EnterContext.Provider>
     );
   };
-  const marks = tone ?? 'accent';
-  const surfaceVariant = variant ?? 'grouped';
+  const listTone = toTone(tone);
+  const marks = listTone ?? 'neutral';
+  const surfaceVariant: ListVariant = variant === undefined || variant === 'solid' ? 'grouped' : variant;
 
   return (
-    <ListContext.Provider value={{ size, surface, tone, rowActions: actionsMode, disabled, firstValue }}>
+    <ListContext.Provider value={{ size, surface, tone: listTone, rowActions: actionsMode, disabled, firstValue }}>
       <SelectionContext.Provider value={selection}>
         <ReorderContext.Provider value={reorder}>
           <div
@@ -233,7 +261,7 @@ export function List(props: ListProps) {
             role={selection ? (selection.mode === 'single' ? 'radiogroup' : 'group') : undefined}
             aria-labelledby={selection && heading != null ? headingId : undefined} aria-label={selection && heading == null ? ariaLabel : undefined}
             className={cn(
-              listVariants({ tone, variant: surfaceVariant, radius, shadow }), surface === 'opaque' && listOpaqueVariants({ size }),
+              listVariants({ tone: listTone, variant: surfaceVariant, radius: toRadius(radius) }), surface === 'opaque' && listOpaqueVariants({ size }),
               listBehaviourVariants({ marks, grip: marks }), listDividersVariants({ dividers }), className,
             )}
             onKeyDown={(e: KeyboardEvent<HTMLDivElement>) => { onKeyDown?.(e); selection?.onKeyDown(e); }}
@@ -266,7 +294,7 @@ export interface ListRowProps extends Omit<ComponentProps<'li'>, 'title' | 'onCl
   /** Row minimum height 40 · 48 · 52 · 64; defaults to the list size. */
   size?: Size;
   /** Colour family of the title (danger = a destructive row). 'default' is the deprecated alias of neutral. */
-  tone?: Tone | 'default' | null | undefined;
+  tone?: Tone2 | LegacyTone | 'default' | null | undefined;
   /** working = the agent is working on this row (the orb). */
   status?: 'idle' | 'working';
   title: ReactNode;
@@ -325,7 +353,7 @@ export function ListRow({
   const reorder = useContext(ReorderContext);
   const enter = useContext(EnterContext);
   const rowSize = size ?? list.size;
-  const tone = toneProp === 'default' ? 'neutral' : toneProp;
+  const tone = toTone(toneProp);
   const uid = useId();
   const titleId = `${uid}-title`;
   const descId = `${uid}-desc`;
@@ -546,8 +574,8 @@ export function ListRowTray({ actions: actionsProp, controller, className, ...pr
     <div ref={ra?.trayRef} data-slot="list-tray" className={cn(listTrayVariants(), className)} onFocus={ra?.onTrayFocus} {...props}>
       {actions.map(a => (
         <button
-          key={a.id} type="button" data-slot="list-action" data-tone={a.tone ?? 'neutral'}
-          className={listActionVariants({ intent: a.tone, emphasis: a.variant })} onClick={() => ra?.run(a.id)}
+          key={a.id} type="button" data-slot="list-action" data-tone={toTone(a.tone) ?? 'neutral'}
+          className={listActionVariants({ intent: toTone(a.tone), emphasis: a.variant })} onClick={() => ra?.run(a.id)}
         >
           {a.icon != null && <span data-slot="list-action-icon" aria-hidden className={listActionIconVariants()}>{a.icon}</span>}
           <span data-slot="list-action-label" className={listActionLabelVariants()}>{a.label}</span>

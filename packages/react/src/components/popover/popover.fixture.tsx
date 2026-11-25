@@ -9,7 +9,7 @@ export default defineFixture({
   id: 'popover',
   render: props => (
     <div className="grid justify-items-start gap-10">
-      <Popover inline defaultOpen anchor={<Button tone="secondary" size="sm">Spacing</Button>} {...props}>
+      <Popover inline defaultOpen anchor={<Button variant="outline" size="sm">Spacing</Button>} {...props}>
         <PopoverTitle>Spacing</PopoverTitle>
         <PopoverDescription>Gap and padding are bound to tokens.</PopoverDescription>
       </Popover>
@@ -21,7 +21,7 @@ export default defineFixture({
         <div className="grid justify-items-start gap-10">
           <Popover
             inline
-            anchor={<Button tone="secondary" size="sm"><SlidersHorizontal />Spacing</Button>}
+            anchor={<Button variant="outline" size="sm"><SlidersHorizontal />Spacing</Button>}
           >
             <PopoverTitle>Spacing</PopoverTitle>
             <div className="grid grid-cols-2 gap-6">
@@ -30,7 +30,7 @@ export default defineFixture({
             </div>
             <div className="flex items-center justify-between gap-8">
               <span className="text-body text-text-tertiary">Bound to space/3</span>
-              <Button tone="ghost" size="xs">Detach</Button>
+              <Button variant="ghost" size="xs">Detach</Button>
             </div>
           </Popover>
         </div>
@@ -45,8 +45,8 @@ export default defineFixture({
             </div>
             <span className="text-body text-text-tertiary">Editing Pricing / Desktop now</span>
             <div className="flex items-center gap-8">
-              <Button tone="secondary" size="xs">Follow</Button>
-              <Button tone="ghost" size="xs">Message</Button>
+              <Button variant="outline" size="xs">Follow</Button>
+              <Button variant="ghost" size="xs">Message</Button>
             </div>
           </Popover>
         </div>

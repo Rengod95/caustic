@@ -1,18 +1,36 @@
 import { cva } from 'class-variance-authority';
+import { cn } from '../../lib/cn.ts';
+import { radius2Class, shadow2Class, type Radius, type Radius2, type Shadow, type Shadow2, type Size2, type Tone2 } from '../../lib/common-props.ts';
 
-// Common props (lib/common-props.ts): radius, shadow and size on the root (size steps the gap and the label type; the
-// control inside keeps its own size); tone and variant on the hint. Error, warning and success keep their meaning colour.
+/** The field sizes: the gap and the label type step. The control inside keeps its own height. */
+export type FieldSize = Exclude<Size2, 'xl'>;
+
+/** @deprecated 1.0 value, removed in phase 5. accent and agent have no 2.0 colour and read as neutral. */
+export type LegacyFieldTone = 'accent' | 'agent';
+
+export function fieldTone(tone: Tone2 | LegacyFieldTone | undefined): Tone2 {
+  return tone === 'accent' || tone === 'agent' ? 'neutral' : (tone ?? 'neutral');
+}
+
+// 1.0 radius and shadow map to the 2.0 names: radius 2xs and xs to xs, sm and md to sm, lg, xl and 2xl to md, 3xl to lg,
+// 4xl to xl; shadow 1 to sm, 2 and 3 to md, 4 and 5 to lg.
+const radiusTo2: Record<Radius, Radius2> = { none: 'none', '2xs': 'xs', xs: 'xs', sm: 'sm', md: 'sm', lg: 'md', xl: 'md', '2xl': 'md', '3xl': 'lg', '4xl': 'xl', full: 'full' };
+const shadowTo2: Record<Shadow, Shadow2> = { none: 'none', '1': 'sm', '2': 'md', '3': 'md', '4': 'lg', '5': 'lg' };
+
+/** Root classes for the 1.0 radius and shadow props, which stay accepted but are not in the spec. Unset adds nothing. */
+export function fieldFrameClass(radius: Radius | undefined, shadow: Shadow | undefined): string {
+  return cn(radius && radius2Class[radiusTo2[radius]], shadow && shadow2Class[shadowTo2[shadow]]);
+}
+
+// Gap per size: xs 4, sm 6, md 6 (the root gap), lg 8. The control inside keeps its own size.
 export const fieldVariants = cva('grid min-w-0 gap-6', {
   variants: {
-    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-    shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     size: { xs: 'gap-4', sm: 'gap-6', md: '', lg: 'gap-8' },
   },
-  defaultVariants: { radius: 'none', shadow: 'none', size: 'md' },
+  defaultVariants: { size: 'md' },
 });
 
-// The label is one step larger than before (owner 2026-10-27): md ui-strong 13 / 500 (was ui-sm 12 / 500), lg ui-lg
-// 14 / 500 (was ui 13); xs and sm stay ui-xs for dense rows.
+// The label is body 13 / 500 for md and lg, caption for xs and sm (dense rows).
 export const fieldLabelVariants = cva('inline-flex items-center gap-4 text-body font-medium text-text-secondary', {
   variants: { size: { xs: 'text-caption', sm: 'text-caption', md: '', lg: 'text-body font-medium' } },
   defaultVariants: { size: 'md' },
@@ -24,40 +42,33 @@ export const fieldMessageVariants = cva('inline-flex items-center gap-6 text-cap
 /** The 13px glyph that leads a message. */
 export const fieldIconVariants = cva('inline-flex size-chip-icon shrink-0 [&_svg]:size-full');
 
-// ghost (default) is today's hint: tertiary text. A tone colours it; soft, outline and solid box it (md radius, 4 / 8).
+// ghost (default) is the plain hint: tertiary text. A tone colours it; soft, outline and solid box it (sm radius, 4 / 8).
+// Neutral soft is the neutral wash (surface-muted); neutral solid is the ink (surface-inverse with text-inverse).
 export const fieldHintVariants = cva('inline-flex items-center gap-6 text-caption text-text-tertiary animate-rise', {
   variants: {
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
+    tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     variant: { solid: '', soft: '', outline: '', ghost: '' },
   },
   compoundVariants: [
-    { variant: 'solid', tone: 'neutral', className: 'rounded-sm px-8 py-4 bg-ink-solid text-ink-on' },
-    { variant: 'solid', tone: 'accent', className: 'rounded-sm px-8 py-4 bg-accent-solid text-accent-on' },
+    { variant: 'solid', tone: 'neutral', className: 'rounded-sm px-8 py-4 bg-surface-inverse text-text-inverse' },
     { variant: 'solid', tone: 'success', className: 'rounded-sm px-8 py-4 bg-success-solid text-success-on' },
     { variant: 'solid', tone: 'warning', className: 'rounded-sm px-8 py-4 bg-warning-solid text-warning-on' },
     { variant: 'solid', tone: 'danger', className: 'rounded-sm px-8 py-4 bg-danger-solid text-danger-on' },
     { variant: 'solid', tone: 'info', className: 'rounded-sm px-8 py-4 bg-info-solid text-info-on' },
-    { variant: 'solid', tone: 'agent', className: 'rounded-sm px-8 py-4 bg-agent-solid text-agent-on' },
-    { variant: 'soft', tone: 'neutral', className: 'rounded-sm px-8 py-4 bg-neutral-track text-text-secondary' },
-    { variant: 'soft', tone: 'accent', className: 'rounded-sm px-8 py-4 bg-accent-soft text-accent-text' },
-    { variant: 'soft', tone: 'success', className: 'rounded-sm px-8 py-4 bg-success-soft text-success-text' },
-    { variant: 'soft', tone: 'warning', className: 'rounded-sm px-8 py-4 bg-warning-soft text-warning-text' },
-    { variant: 'soft', tone: 'danger', className: 'rounded-sm px-8 py-4 bg-danger-soft text-danger-text' },
-    { variant: 'soft', tone: 'info', className: 'rounded-sm px-8 py-4 bg-info-soft text-info-text' },
-    { variant: 'soft', tone: 'agent', className: 'rounded-sm px-8 py-4 bg-agent-soft text-agent-text' },
-    { variant: 'outline', tone: 'neutral', className: 'rounded-sm px-8 py-4 shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]' },
-    { variant: 'outline', tone: 'accent', className: 'rounded-sm px-8 py-4 text-accent-text shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-    { variant: 'outline', tone: 'success', className: 'rounded-sm px-8 py-4 text-success-text shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { variant: 'outline', tone: 'warning', className: 'rounded-sm px-8 py-4 text-warning-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-    { variant: 'outline', tone: 'danger', className: 'rounded-sm px-8 py-4 text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { variant: 'outline', tone: 'info', className: 'rounded-sm px-8 py-4 text-info-text shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-    { variant: 'outline', tone: 'agent', className: 'rounded-sm px-8 py-4 text-agent-text shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
-    { variant: 'ghost', tone: 'accent', className: 'text-accent-text' },
+    { variant: 'soft', tone: 'neutral', className: 'rounded-sm px-8 py-4 bg-surface-muted text-text-secondary' },
+    { variant: 'soft', tone: 'success', className: 'rounded-sm px-8 py-4 bg-success-wash text-success-text' },
+    { variant: 'soft', tone: 'warning', className: 'rounded-sm px-8 py-4 bg-warning-wash text-warning-text' },
+    { variant: 'soft', tone: 'danger', className: 'rounded-sm px-8 py-4 bg-danger-wash text-danger-text' },
+    { variant: 'soft', tone: 'info', className: 'rounded-sm px-8 py-4 bg-info-wash text-info-text' },
+    { variant: 'outline', tone: 'neutral', className: 'rounded-sm px-8 py-4 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
+    { variant: 'outline', tone: 'success', className: 'rounded-sm px-8 py-4 text-success-text shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+    { variant: 'outline', tone: 'warning', className: 'rounded-sm px-8 py-4 text-warning-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+    { variant: 'outline', tone: 'danger', className: 'rounded-sm px-8 py-4 text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+    { variant: 'outline', tone: 'info', className: 'rounded-sm px-8 py-4 text-info-text shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
     { variant: 'ghost', tone: 'success', className: 'text-success-text' },
     { variant: 'ghost', tone: 'warning', className: 'text-warning-text' },
     { variant: 'ghost', tone: 'danger', className: 'text-danger-text' },
     { variant: 'ghost', tone: 'info', className: 'text-info-text' },
-    { variant: 'ghost', tone: 'agent', className: 'text-agent-text' },
   ],
   defaultVariants: { tone: 'neutral', variant: 'ghost' },
 });

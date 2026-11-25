@@ -9,16 +9,16 @@ export default defineFixture({
     'progress-ring': () => (
       <div className="grid gap-16">
         <div className="flex flex-wrap items-center gap-16">
-          <Progress shape="ring" size="xs" /><Progress shape="ring" size="sm" /><Progress shape="ring" />
-          <Progress shape="ring" size="lg" /><Progress shape="ring" tone="accent" /><Progress shape="ring" tone="agent" />
+          <Progress layout="ring" size="xs" /><Progress layout="ring" size="sm" /><Progress layout="ring" />
+          <Progress layout="ring" size="lg" /><Progress layout="ring" tone="info" /><Progress layout="ring" tone="neutral" />
         </div>
         <div className="flex flex-wrap items-center gap-16">
-          <Progress shape="ring" variant="soft" tone="accent" /><Progress shape="ring" variant="outline" tone="success" />
-          <Progress shape="ring" variant="ghost" tone="danger" />
+          <Progress layout="ring" variant="soft" tone="info" /><Progress layout="ring" variant="outline" tone="success" />
+          <Progress layout="ring" variant="ghost" tone="danger" />
         </div>
         <div className="flex flex-wrap items-center gap-16">
-          <Progress shape="ring" label="Upload" value={25} /><Progress shape="ring" label="Upload" value={64} tone="accent" />
-          <Progress shape="ring" label="Upload" value={90} size="lg" tone="success" />
+          <Progress layout="ring" label="Upload" value={25} /><Progress layout="ring" label="Upload" value={64} tone="info" />
+          <Progress layout="ring" label="Upload" value={90} size="lg" tone="success" />
         </div>
       </div>
     ),

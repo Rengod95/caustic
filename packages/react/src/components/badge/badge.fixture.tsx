@@ -14,14 +14,14 @@ export default defineFixture({
       <>
         <div className="flex flex-wrap items-center gap-8">
           <Badge>Draft</Badge>
-          <Badge tone="accent" dot>Live</Badge>
+          <Badge variant="solid" dot>Live</Badge>
           <Badge tone="success" icon={<Check />}>Passed</Badge>
           <Badge tone="warning">3 warnings</Badge>
           <Badge tone="danger">Failed</Badge>
           <Badge tone="info">In review</Badge>
-          <Badge tone="solid">v2.4</Badge>
-          <Badge tone="outline" shape="square">Instance</Badge>
-          <Badge tone="agent">Agent edit</Badge>
+          <Badge variant="solid">v2.4</Badge>
+          <Badge variant="outline" radius="xs">Instance</Badge>
+          <Badge variant="ghost">Agent edit</Badge>
         </div>
         <div className="flex flex-wrap items-center gap-8">
           <Chip shape="rounded" icon={<Frame />} onRemove={noop}>Pricing / Desktop</Chip>

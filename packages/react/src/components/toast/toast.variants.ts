@@ -1,42 +1,21 @@
 import { cva } from 'class-variance-authority';
+import type { Tone2 } from '../../lib/common-props.ts';
 
-// tone is the status (success by default; neutral and accent read as plain news) and sets the --tone-* slots; agent adds
-// the spectrum rim. variant is the surface (owner 2026-11-12: outline by default, a bare glyph, tighter padding):
-//   outline  surface.base with a 1px tone.border border (a border, so it stays under the elevation); the default
-//   glass    regular glass with the thick blur
-//   solid    tone.solid fill, tone.on text and glyph
-//   soft     tone.soft fill; ghost surface.base, no edge
-// The glyph never sits on a fill: it is the tone text colour (AA on surface.base in both themes, where the graphic step
-// leaves a light warning glyph near 1.8 : 1); tone.on on solid. neutral (plain news, no glyph) takes the quiet
-// border.strong hairline: neutral.border is the 3.6 : 1 control border and read heavier than every status tone.
-// shadow drives the glass elevation (glass-shadow-N) and the plain shadow alike.
+// Toast on foundation 2.0 (FOUNDATION 깊이, D8). A toast floats, so it takes one height shadow and no edge: an opaque
+// surface-raised panel (shadow-md by default, shadow-lg for a larger one). tone colours only the status glyph, in the
+// status -text token; neutral is plain text with no glyph. The one surface has no tone fill, so every 1.0 variant
+// (glass, solid, soft, outline, ghost) reads as this surface.
+// Enter (gentle, ease-out) rises 8px in from the starting style; exit (swift, shorter) drops 4px when Toaster sets
+// data-state=closed. The store removes the toast after the same swift duration (toast.store.ts reads it). Reduced
+// motion is global, so no variant is needed.
 export const toastVariants = cva(
   [
-    'flex min-w-0 items-center rounded-md font-ui text-text-primary',
-    // Enter (gentle, ease-out) rises 8px in from the starting style; exit (swift, shorter) drops 4px when Toaster sets
-    // data-state=closed. The store removes the toast after the same swift duration (toast.store.ts reads it). Reduced
-    // motion is global, so no variant is needed.
+    'flex min-w-0 items-center bg-surface-raised font-ui text-text',
     'transition-[opacity,translate] duration-gentle ease-out starting:translate-y-8 starting:opacity-0',
     'data-[state=closed]:translate-y-4 data-[state=closed]:opacity-0 data-[state=closed]:duration-swift data-[state=closed]:ease-out',
   ],
   {
     variants: {
-      tone: {
-        neutral: '[--tone-solid:var(--cs-color-neutral-solid)] [--tone-on:var(--cs-color-neutral-on)] [--tone-soft:var(--cs-color-neutral-soft)] [--tone-border:var(--cs-color-border-strong)] [--tone-glyph:var(--cs-color-neutral-text)]',
-        accent: '[--tone-solid:var(--cs-color-accent-solid)] [--tone-on:var(--cs-color-accent-on)] [--tone-soft:var(--cs-color-accent-soft)] [--tone-border:var(--cs-color-accent-border)] [--tone-glyph:var(--cs-color-accent-text)]',
-        success: '[--tone-solid:var(--cs-color-success-solid)] [--tone-on:var(--cs-color-success-on)] [--tone-soft:var(--cs-color-success-soft)] [--tone-border:var(--cs-color-success-border)] [--tone-glyph:var(--cs-color-success-text)]',
-        warning: '[--tone-solid:var(--cs-color-warning-solid)] [--tone-on:var(--cs-color-warning-on)] [--tone-soft:var(--cs-color-warning-soft)] [--tone-border:var(--cs-color-warning-border)] [--tone-glyph:var(--cs-color-warning-text)]',
-        danger: '[--tone-solid:var(--cs-color-danger-solid)] [--tone-on:var(--cs-color-danger-on)] [--tone-soft:var(--cs-color-danger-soft)] [--tone-border:var(--cs-color-danger-border)] [--tone-glyph:var(--cs-color-danger-text)]',
-        info: '[--tone-solid:var(--cs-color-info-solid)] [--tone-on:var(--cs-color-info-on)] [--tone-soft:var(--cs-color-info-soft)] [--tone-border:var(--cs-color-info-border)] [--tone-glyph:var(--cs-color-info-text)]',
-        agent: 'agent-rim [--tone-solid:var(--cs-color-agent-solid)] [--tone-on:var(--cs-color-agent-on)] [--tone-soft:var(--cs-color-agent-soft)] [--tone-border:var(--cs-color-agent-border)] [--tone-glyph:var(--cs-color-agent-text)]',
-      },
-      variant: {
-        glass: 'glass [--cs-material:var(--cs-color-material-regular)] [--cs-material-blur:var(--cs-blur-thick)]',
-        solid: 'bg-(--tone-solid) text-(--tone-on) [--tone-glyph:var(--tone-on)] [&_[data-slot=toast-title]]:text-(--tone-on) [&_[data-slot=toast-description]]:text-(--tone-on) [&_[data-slot=toast-close]]:text-(--tone-on)',
-        soft: 'bg-(--tone-soft)',
-        outline: 'border border-(color:--tone-border) bg-surface-base',
-        ghost: 'bg-surface-base',
-      },
       // A trailing xs button (action or close) ends the row: the end padding drops 4px so the button sits concentric with the corner.
       action: { true: '', false: '' },
       size: {
@@ -45,10 +24,8 @@ export const toastVariants = cva(
         md: 'min-h-48 gap-8 py-8 ps-12 text-body',
         lg: 'min-h-64 gap-10 py-10 ps-14 text-body font-medium',
       },
-      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': '', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-      shadow: {
-        none: 'shadow-none [--cs-shadow:none]', '1': 'glass-shadow-1 shadow-1', '2': 'glass-shadow-2 shadow-2', '3': 'glass-shadow-3 shadow-3', '4': 'glass-shadow-4 shadow-4', '5': 'glass-shadow-5 shadow-5',
-      },
+      radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
+      shadow: { none: 'shadow-none', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
     },
     compoundVariants: [
       { size: 'xs', action: false, className: 'pe-8' },
@@ -60,7 +37,7 @@ export const toastVariants = cva(
       { size: 'lg', action: false, className: 'pe-14' },
       { size: 'lg', action: true, className: 'pe-10' },
     ],
-    defaultVariants: { tone: 'success', variant: 'outline', action: false, size: 'md', radius: '2xl', shadow: '3' },
+    defaultVariants: { action: false, size: 'md', radius: 'md', shadow: 'md' },
   },
 );
 
@@ -72,10 +49,10 @@ export const toastMain = cva('grid min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)]
   defaultVariants: { size: 'md' },
 });
 
-/** The status mark: a bare glyph in the tone text colour (no fill), in a box as tall as the title line; or the agent orb. */
+/** The status mark: a bare glyph in the status text colour (no fill), in a box as tall as the title line. neutral has no mark. */
 export const toastMark = cva('grid flex-none place-items-center', {
   variants: {
-    kind: { glyph: 'text-(--tone-glyph)', agent: '' },
+    tone: { neutral: '', success: 'text-success-text', warning: 'text-warning-text', danger: 'text-danger-text', info: 'text-info-text' },
     size: {
       xs: 'h-18 [&_svg]:size-icon-sm',
       sm: 'h-18 [&_svg]:size-icon-md',
@@ -83,20 +60,16 @@ export const toastMark = cva('grid flex-none place-items-center', {
       lg: 'h-20 [&_svg]:size-icon-lg',
     },
   },
-  defaultVariants: { kind: 'glyph', size: 'md' },
-});
-
-/** The agent orb inside the mark box (agent tone only). */
-export const toastOrb = cva('', {
-  variants: { tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: 'orb' } },
-  defaultVariants: { tone: 'success' },
+  defaultVariants: { tone: 'success', size: 'md' },
 });
 
 export const toastViewport = cva(
   'fixed end-16 bottom-16 z-(--cs-z-toast) grid w-toast-w max-w-full gap-8',
 );
 
-/** Toast tone: the common tones (common-props.ts); success is the default. */
-export type ToastTone = 'neutral' | 'accent' | 'success' | 'info' | 'warning' | 'danger' | 'agent';
-/** Toast surface: outline (default) or one of the other common variants. */
+/** @deprecated 1.0 tones, removed in phase 5. accent becomes info (plain news with the info glyph); agent has no 2.0 mark and becomes neutral. */
+export type ToastLegacyTone = 'accent' | 'agent';
+/** Toast tone: the 2.0 status tones (neutral is plain text, no glyph) and the deprecated 1.0 tones. success is the default. */
+export type ToastTone = Tone2 | ToastLegacyTone;
+/** @deprecated 1.0 surfaces, removed in phase 5. Every surface is the one 2.0 surface (surface-raised), so the value has no effect. */
 export type ToastVariant = 'glass' | 'solid' | 'soft' | 'outline' | 'ghost';
