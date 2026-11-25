@@ -14,13 +14,13 @@ export const scrollAreaVariants = cva('relative grid size-full min-h-0 min-w-0 g
     },
     variant: { solid: 'bg-surface-base', soft: '', outline: '', ghost: '' },
     radius: {
-      none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg',
-      xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full',
+      none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
+      xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
     },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     size: {
-      xs: '[--scroll-area-fade:var(--cs-space-3)]', sm: '[--scroll-area-fade:var(--cs-space-4)]',
-      md: '[--scroll-area-fade:var(--cs-space-6)]', lg: '[--scroll-area-fade:var(--cs-space-8)]',
+      xs: '[--scroll-area-fade:var(--cs-space-12)]', sm: '[--scroll-area-fade:var(--cs-space-16)]',
+      md: '[--scroll-area-fade:var(--cs-space-24)]', lg: '[--scroll-area-fade:var(--cs-space-32)]',
     },
   },
   compoundVariants: [

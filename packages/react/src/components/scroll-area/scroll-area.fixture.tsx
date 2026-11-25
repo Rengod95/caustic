@@ -7,15 +7,15 @@ const tokens = Array.from({ length: 30 }, (_, i) => `color.accent.${(i + 1) * 10
 function Frame(props: ScrollAreaProps) {
   const horizontal = props.orientation === 'horizontal';
   return (
-    <div className="h-40 w-60 rounded-lg bg-surface-base">
+    <div className="h-160 w-240 rounded-md bg-surface-base">
       <ScrollArea {...props}>
         {horizontal ? (
-          <div className="flex items-center gap-2 whitespace-nowrap px-3 py-3 font-ui text-ui-md text-text-primary">
-            {tokens.map(t => <span key={t} className="flex-none rounded-md bg-neutral-track px-2 py-1">{t}</span>)}
+          <div className="flex items-center gap-8 whitespace-nowrap px-12 py-12 font-ui text-body font-medium text-text-primary">
+            {tokens.map(t => <span key={t} className="flex-none rounded-sm bg-neutral-track px-8 py-4">{t}</span>)}
           </div>
         ) : (
           <div className="grid">
-            {rows.map(r => <div key={r} className="px-3 py-1.5 font-ui text-ui-md text-text-primary">{r}</div>)}
+            {rows.map(r => <div key={r} className="px-12 py-6 font-ui text-body font-medium text-text-primary">{r}</div>)}
           </div>
         )}
       </ScrollArea>

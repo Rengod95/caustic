@@ -32,7 +32,7 @@ export default defineSpec({
     'aria-label': { type: 'string', required: true, description: 'Accessible name of the chain.' },
   },
   styles: [
-    { slot: 'root', expect: { fg: 'text.secondary', gap: 2, font: 'mono', text: 'mono-md', weight: 400 }, note: 'Specimen text is the mono role at 11.5px regular with line-height normal; mono-md (11.5 / 18) is used with the weight overridden. The 2px gap keeps the connectors touching the nodes: the link is the point.' },
+    { slot: 'root', expect: { fg: 'text.secondary', gap: 2, font: 'mono', text: 'code-sm', weight: 400 }, note: 'Specimen text is the mono role at 11.5px regular with line-height normal; mono-md (11.5 / 18) is used with the weight overridden. The 2px gap keeps the connectors touching the nodes: the link is the point.' },
     { slot: 'name', expect: { fg: 'text.secondary', edge: 'border.default', radius: 'xs', padX: 4 } },
     { slot: 'arrow', expect: { fg: 'text.secondary', height: 'icon-xs', width: 'icon-md' }, note: 'Long arrow: the shaft spans the full 16px box, so it links node to node.' },
     { slot: 'resolved', expect: { fg: 'text.primary', weight: 500, edge: 'border.strong', radius: 'xs', padX: 4 } },
@@ -43,7 +43,7 @@ export default defineSpec({
     { slot: 'resolved', when: { variant: 'soft', radius: 'full' }, expect: { radius: 'full' } },
     { slot: 'resolved', when: { shadow: '1' }, expect: { shadow: '1' } },
     { slot: 'arrow', when: { tone: 'danger' }, expect: { fg: 'danger.graphic' } },
-    { slot: 'root', when: { size: 'lg' }, expect: { gap: 4, text: 'mono', weight: 400 } },
+    { slot: 'root', when: { size: 'lg' }, expect: { gap: 4, text: 'code', weight: 400 } },
     { slot: 'arrow', when: { size: 'lg' }, expect: { height: 'icon-sm', width: 'icon-lg' } },
   ],
   behavior: { pointer: ['read-only'] },

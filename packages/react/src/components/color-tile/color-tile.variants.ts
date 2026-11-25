@@ -8,10 +8,10 @@ import { cva } from 'class-variance-authority';
 export const colorTileVariants = cva('grid', {
   variants: {
     variant: {
-      outline: 'overflow-hidden rounded-xl bg-surface-base',
-      soft: 'overflow-hidden rounded-xl bg-neutral-track',
-      solid: 'overflow-hidden rounded-xl bg-surface-raised',
-      ghost: 'gap-1.5 bg-transparent',
+      outline: 'overflow-hidden rounded-md bg-surface-base',
+      soft: 'overflow-hidden rounded-md bg-neutral-track',
+      solid: 'overflow-hidden rounded-md bg-surface-raised',
+      ghost: 'gap-6 bg-transparent',
     },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     size: { xs: '', sm: '', md: '', lg: '' },
@@ -38,33 +38,33 @@ export const colorTileVariants = cva('grid', {
 // A bare swatch (ghost tile) is the card: xl radius and the swatch.edge hairline, so a pale colour keeps its edge on the page.
 export const colorTileSwatchVariants = cva('flex items-start justify-between bg-(--tile-bg) text-(--tile-fg)', {
   variants: {
-    swatchSize: { xs: 'h-12 p-1.5', sm: 'h-16 p-2', md: 'h-tile-swatch-h p-2', lg: 'h-tile-swatch-h p-2.5' },
-    bare: { true: 'rounded-xl shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]', false: '' },
+    swatchSize: { xs: 'h-48 p-6', sm: 'h-64 p-8', md: 'h-tile-swatch-h p-8', lg: 'h-tile-swatch-h p-10' },
+    bare: { true: 'rounded-md shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]', false: '' },
   },
   defaultVariants: { swatchSize: 'md', bare: false },
 });
 export const colorTileSampleVariants = cva('', {
-  variants: { sampleSize: { xs: 'text-title-4', sm: 'text-title-3', md: 'text-title-overlay', lg: 'text-title-2' } },
+  variants: { sampleSize: { xs: 'text-title-sm', sm: 'text-title-sm', md: 'text-title', lg: 'text-title-sm' } },
   defaultVariants: { sampleSize: 'md' },
 });
-export const colorTileValueVariants = cva('font-mono text-mono-sm');
+export const colorTileValueVariants = cva('font-mono text-code-sm');
 // A bare body (ghost tile) is text only: no fill, 2px inline inset so the text lines up with the swatch curve.
-export const colorTileBodyVariants = cva('grid gap-0.5', {
+export const colorTileBodyVariants = cva('grid gap-2', {
   variants: {
     bodySize: { xs: '', sm: '', md: '', lg: '' },
-    bare: { true: 'px-0.5 py-0', false: '' },
+    bare: { true: 'px-2 py-0', false: '' },
   },
   // The boxed body padding steps with the size.
   compoundVariants: [
-    { bare: false, bodySize: 'xs', className: 'px-1.5 py-1' },
-    { bare: false, bodySize: 'sm', className: 'px-2 py-1.5' },
-    { bare: false, bodySize: 'md', className: 'px-2.5 py-2' },
-    { bare: false, bodySize: 'lg', className: 'px-3 py-2.5' },
+    { bare: false, bodySize: 'xs', className: 'px-6 py-4' },
+    { bare: false, bodySize: 'sm', className: 'px-8 py-6' },
+    { bare: false, bodySize: 'md', className: 'px-10 py-8' },
+    { bare: false, bodySize: 'lg', className: 'px-12 py-10' },
   ],
   defaultVariants: { bodySize: 'md', bare: false },
 });
-export const colorTileNameVariants = cva('py-px font-mono text-mono-sm text-text-primary');
-export const colorTileAuditVariants = cva('flex gap-2 text-ui-xs font-normal text-text-tertiary');
+export const colorTileNameVariants = cva('py-px font-mono text-code-sm text-text-primary');
+export const colorTileAuditVariants = cva('flex gap-8 text-caption font-normal text-text-tertiary');
 export const colorTileMarkVariants = cva('', {
   variants: { result: { pass: 'text-success-text', fail: 'text-danger-text' } },
   defaultVariants: { result: 'pass' },

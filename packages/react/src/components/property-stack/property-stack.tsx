@@ -268,14 +268,14 @@ export function PropertyStack({
 
   const summary = mixed ? (
     <>
-      <div data-slot="property-stack-summary" className="flex items-center justify-between gap-2 rounded-md bg-bg-inset px-2 py-1.5 text-ui-sm font-normal text-text-primary">
-        <span data-slot="property-stack-summary-label" className="flex items-center gap-2">
+      <div data-slot="property-stack-summary" className="flex items-center justify-between gap-8 rounded-sm bg-bg-inset px-8 py-6 text-small font-normal text-text-primary">
+        <span data-slot="property-stack-summary-label" className="flex items-center gap-8">
           <ColorWell size="sm" mixed />
           {labels.mixedPaints}
         </span>
         <Button data-slot="property-stack-replace" tone="ghost" size="xs" disabled={disabled === true} {...busy} onClick={() => { if (!all) onReplaceAll?.(); }}>{labels.replaceAll}</Button>
       </div>
-      {summaryNote != null && <p data-slot="property-stack-note" className="m-0 text-hint text-text-tertiary">{summaryNote}</p>}
+      {summaryNote != null && <p data-slot="property-stack-note" className="m-0 text-caption text-text-tertiary">{summaryNote}</p>}
     </>
   ) : null;
 
@@ -291,10 +291,10 @@ export function PropertyStack({
       data-slot="property-stack" data-kind={kind} role="group" aria-labelledby={titleId}
       className={cn(propertyStackVariants({ tone, variant, radius, shadow, size }), className)} {...busy} {...props}
     >
-      <div data-slot="property-stack-header" className="flex items-center justify-between text-hint font-semibold text-text-secondary">
+      <div data-slot="property-stack-header" className="flex items-center justify-between text-caption font-semibold text-text-secondary">
         <span data-slot="property-stack-title" id={titleId} className={propertyStackTitleVariants()}>{title}</span>
         {mixed || (onStylesClick == null && labels.add == null) ? null : (
-          <span data-slot="property-stack-actions" className="flex items-center gap-0.5">
+          <span data-slot="property-stack-actions" className="flex items-center gap-2">
             {onStylesClick && <IconButton data-slot="property-stack-styles" size="xs" label={labels.styles ?? ''} disabled={disabled === true} {...busy} onClick={() => { if (!all) onStylesClick(); }}><Grid2x2 /></IconButton>}
             {labels.add != null && <IconButton data-slot="property-stack-add" size="xs" label={labels.add} disabled={disabled === true || addDisabled} {...busy} onClick={() => { if (!all) onAdd?.(); }}><Plus /></IconButton>}
           </span>

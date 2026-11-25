@@ -21,7 +21,7 @@ const worker = { name: 'Worker · canvas-editor', meta: 'round 4' };
 
 export default defineFixture({
   id: 'activity-tree',
-  render: props => <div className="w-100"><ActivityTree nodes={nodes} worker={worker} {...props} /></div>,
+  render: props => <div className="w-400"><ActivityTree nodes={nodes} worker={worker} {...props} /></div>,
   examples: {
     'activity-tree': () => <ActivityTree nodes={nodes} worker={worker} />,
     'activity-tree-failed': () => <ActivityTree nodes={failedNodes} worker={worker} />,

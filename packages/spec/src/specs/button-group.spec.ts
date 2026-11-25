@@ -36,9 +36,9 @@ export default defineSpec({
   },
   events: { onClick: { payload: 'React.MouseEvent<HTMLDivElement>', when: 'an item is pressed (the click bubbles from the item to the group; the item handler is the consumer action)' } },
   styles: [
-    { slot: 'root', expect: { bg: 'neutral.track', radius: 'lg', padX: 2, padY: 2, gap: 1 } },
-    { slot: 'root', when: { density: 'tight' }, expect: { padX: 1, padY: 1 } },
-    { slot: 'item', expect: { height: 'control-md', width: 'control-md', radius: 'md', fg: 'text.secondary' } },
+    { slot: 'root', expect: { bg: 'neutral.track', radius: 'md', padX: 2, padY: 2, gap: 2 } },
+    { slot: 'root', when: { density: 'tight' }, expect: { padX: 2, padY: 2 } },
+    { slot: 'item', expect: { height: 'control-md', width: 'control-md', radius: 'sm', fg: 'text.secondary' } },
     { slot: 'item', when: { state: 'hover' }, expect: { bg: 'control.raised', edge: 'control.edge', fg: 'text.primary' }, note: 'Owner 2026-10-27 (B, from align-bar): the ghost neutral.hover sat too close to the track fill; hover reads as the segmented thumb (raised fill, control edge).' },
     { slot: 'root', when: { variant: 'soft', tone: 'accent' }, expect: { bg: 'accent.tint' } },
     { slot: 'root', when: { variant: 'solid' }, expect: { bg: 'surface.base' } },

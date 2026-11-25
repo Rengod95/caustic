@@ -12,7 +12,7 @@ export default defineFixture({
     // The discrete forms draw one dot or bar per level, so they get the four named levels.
     const discrete = props.variant === 'dots' || props.variant === 'bars';
     return (
-      <div className="flex w-60">
+      <div className="flex w-240">
         <Slider
           aria-label="Value" defaultValue={discrete ? 1 : 50} levels={discrete ? levels : undefined}
           gradient={props.variant === 'alpha' || props.appearance === 'alpha' ? 'linear-gradient(90deg,transparent,var(--cs-color-accent-solid))' : hue} thumbColor="var(--cs-color-accent-solid)"
@@ -24,12 +24,12 @@ export default defineFixture({
   examples: {
     // Was SliderField's variants example: four labelled rows with a field, then the bare sizes.
     'slider-field-variants': () => (
-      <div className="grid gap-3">
+      <div className="grid gap-12">
         <Slider label="Opacity" field defaultValue={72} unit="%" />
         <Slider label="Hue" field defaultValue={28} max={360} unit="°" variant="gradient" gradient={rgbHue} thumbColor="hsl(28 100% 50%)" />
         <Slider label="Alpha" field defaultValue={85} unit="%" variant="alpha" gradient="linear-gradient(90deg,transparent,#e2763f)" />
         <Slider label="Blur" field defaultValue={24} unit="px" variant="ruler" />
-        <div className="text-micro leading-4.5 text-text-tertiary">Sizes</div>
+        <div className="text-caption font-semibold leading-4.5 text-text-tertiary">Sizes</div>
         <div className="flex"><Slider aria-label="Small" size="sm" defaultValue={30} /></div>
         <div className="flex"><Slider aria-label="Medium" defaultValue={50} /></div>
         <div className="flex"><Slider aria-label="Large hue" size="lg" variant="gradient" max={360} defaultValue={205} gradient={rgbHue} thumbColor="hsl(205 100% 50%)" /></div>

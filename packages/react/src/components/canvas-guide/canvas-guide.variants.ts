@@ -14,7 +14,7 @@ export const canvasGuideVariants = cva('pointer-events-none absolute top-(--rect
       smart: 'bg-canvas-guide',
       user: 'bg-canvas-guide-user',
       measure: 'flex items-center justify-center bg-canvas-guide before:absolute before:bg-canvas-guide after:absolute after:bg-canvas-guide',
-      snap: 'size-1.75 -translate-x-1/2 -translate-y-1/2 before:absolute before:top-1/2 before:left-1/2 before:h-[1.5px] before:w-2.25 before:-translate-x-1/2 before:-translate-y-1/2 before:rotate-45 before:bg-canvas-guide after:absolute after:top-1/2 after:left-1/2 after:h-[1.5px] after:w-2.25 after:-translate-x-1/2 after:-translate-y-1/2 after:-rotate-45 after:bg-canvas-guide',
+      snap: 'size-7 -translate-x-1/2 -translate-y-1/2 before:absolute before:top-1/2 before:left-1/2 before:h-[1.5px] before:w-9 before:-translate-x-1/2 before:-translate-y-1/2 before:rotate-45 before:bg-canvas-guide after:absolute after:top-1/2 after:left-1/2 after:h-[1.5px] after:w-9 after:-translate-x-1/2 after:-translate-y-1/2 after:-rotate-45 after:bg-canvas-guide',
     },
     orientation: {
       horizontal: 'h-px w-(--rect-w)',
@@ -23,16 +23,16 @@ export const canvasGuideVariants = cva('pointer-events-none absolute top-(--rect
     variant: { solid: '', soft: '', outline: '', ghost: '' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     radius: {
-      none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg',
-      xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: '',
+      none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
+      xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: '',
     },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     size: { xs: '', sm: '', md: '', lg: '' },
   },
   compoundVariants: [
-    { kind: 'measure', orientation: 'horizontal', class: 'before:-top-1 before:left-0 before:h-2.25 before:w-px after:-top-1 after:right-0 after:h-2.25 after:w-px' },
-    { kind: 'measure', orientation: 'vertical', class: 'before:top-0 before:-left-1 before:h-px before:w-2.25 after:-left-1 after:bottom-0 after:h-px after:w-2.25' },
-    { kind: 'snap', class: 'h-1.75 w-1.75' },
+    { kind: 'measure', orientation: 'horizontal', class: 'before:-top-4 before:left-0 before:h-9 before:w-px after:-top-4 after:right-0 after:h-9 after:w-px' },
+    { kind: 'measure', orientation: 'vertical', class: 'before:top-0 before:-left-4 before:h-px before:w-9 after:-left-4 after:bottom-0 after:h-px after:w-9' },
+    { kind: 'snap', class: 'h-7 w-7' },
     { variant: 'solid', tone: 'accent', class: 'bg-accent-solid before:bg-accent-solid after:bg-accent-solid' },
     { variant: 'solid', tone: 'success', class: 'bg-success-solid before:bg-success-solid after:bg-success-solid' },
     { variant: 'solid', tone: 'warning', class: 'bg-warning-solid before:bg-warning-solid after:bg-warning-solid' },
@@ -54,11 +54,11 @@ export const canvasGuideVariants = cva('pointer-events-none absolute top-(--rect
     { variant: 'outline', tone: 'info', class: 'bg-info-border before:bg-info-border after:bg-info-border' },
     { variant: 'outline', tone: 'agent', class: 'bg-agent-border before:bg-agent-border after:bg-agent-border' },
     { variant: 'ghost', class: 'bg-transparent' },
-    { orientation: 'horizontal', size: 'lg', class: 'h-0.5' },
-    { orientation: 'vertical', size: 'lg', class: 'w-0.5' },
+    { orientation: 'horizontal', size: 'lg', class: 'h-2' },
+    { orientation: 'vertical', size: 'lg', class: 'w-2' },
   ],
   defaultVariants: { kind: 'smart', orientation: 'horizontal', variant: 'solid', tone: 'neutral', radius: 'full', shadow: 'none', size: 'md' },
 });
 
 /** Measurement value, centered on the line, with a 1px canvas.artboard halo so its edge holds over busy work (owner A). */
-export const canvasGuideLabelVariants = cva('relative z-10 inline-flex h-4 items-center rounded-xs bg-canvas-guide px-1 font-mono text-mono-sm font-semibold whitespace-nowrap text-canvas-guide-on shadow-[0_0_0_1px_var(--cs-color-canvas-artboard)]');
+export const canvasGuideLabelVariants = cva('relative z-10 inline-flex h-16 items-center rounded-xs bg-canvas-guide px-4 font-mono text-code-sm font-semibold whitespace-nowrap text-canvas-guide-on shadow-[0_0_0_1px_var(--cs-color-canvas-artboard)]');

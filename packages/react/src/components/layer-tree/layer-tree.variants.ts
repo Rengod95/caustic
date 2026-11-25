@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority';
 
 /** The tree: a grid with a 3px row gap (owner 2026-10-27: 1px was too tight; filled rows now read apart). Relative, because
  *  the drag ghost is positioned inside it. */
-export const layerTreeVariants = cva('relative grid gap-0.75 font-ui text-ui-dense text-text-primary');
+export const layerTreeVariants = cva('relative grid gap-4 font-ui text-body text-text-primary');
 
 /** Common shadow (lib/common-props) of the tree; unset keeps it flat (the tree sits on the panel). */
 export const layerTreeFrameVariants = cva('', {
@@ -15,7 +15,7 @@ export const layerTreeFrameVariants = cva('', {
 /** Common radius (lib/common-props): the tree is frameless, so the rows (hover, selection, drop shapes) take it. Unset keeps md. */
 export const layerTreeRowRadiusVariants = cva('', {
   variants: {
-    radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: '', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: '', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
   },
   defaultVariants: { radius: 'md' },
 });
@@ -33,7 +33,7 @@ export const layerTreeRowRadiusVariants = cva('', {
  */
 export const layerTreeRowVariants = cva(
   [
-    'group relative flex cursor-default select-none items-center gap-1.5 rounded-md px-1.5 text-text-secondary outline-none',
+    'group relative flex cursor-default select-none items-center gap-6 rounded-sm px-6 text-text-secondary outline-none',
     'transition-control hover:bg-neutral-hover focus-visible:shadow-focus',
     'data-[component]:text-category-component',
     'data-[selected]:bg-neutral-pressed data-[selected]:hover:bg-neutral-selected data-[selected]:data-[primary]:text-text-primary data-[selected]:data-[secondary]:text-text-secondary',
@@ -43,10 +43,10 @@ export const layerTreeRowVariants = cva(
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       variant: { solid: '', soft: '', outline: '', ghost: '' },
       size: {
-        xs: 'h-control-xs text-ui-xs',
-        sm: 'h-6.5 text-ui-sm',
-        md: 'h-control-sm text-ui-dense',
-        lg: 'h-control-md text-ui',
+        xs: 'h-control-xs text-caption',
+        sm: 'h-26 text-small font-medium',
+        md: 'h-control-sm text-body',
+        lg: 'h-control-md text-body',
       },
       /** A row added after the tree mounted (an expanded branch's child) rises once; rows present at mount stay still. */
       enter: { true: 'animate-rise', false: '' },
@@ -112,11 +112,11 @@ export const layerTreeLabelVariants = cva('min-w-0 flex-1 truncate group-data-[c
 
 /** Type tag after the name: 18px, info tint. An extra 8px leading margin (14px from the name in all) keeps a long, truncated
  *  name from running into it. */
-export const layerTreeTagVariants = cva('ms-2 inline-flex h-control-compact-2xs flex-none items-center rounded-xs bg-category-component-soft px-1.25 text-micro text-category-component');
+export const layerTreeTagVariants = cva('ms-8 inline-flex h-control-compact-2xs flex-none items-center rounded-xs bg-category-component-soft px-6 text-caption font-semibold text-category-component');
 
 /** Trailing cluster. Any svg a consumer puts here is 14px and tertiary (primary on the primary row, disabled colour on a hidden row). */
 export const layerTreeEndVariants = cva([
-  'ms-auto flex flex-none items-center gap-1',
+  'ms-auto flex flex-none items-center gap-4',
   '[&_svg]:size-icon-sm [&_svg]:flex-none [:where(&)_svg]:text-text-tertiary',
   'group-data-[primary]:[&_svg]:text-text-primary group-data-[hidden]:[&_svg]:text-disabled-text',
 ]);
@@ -124,10 +124,10 @@ export const layerTreeEndVariants = cva([
 /** Selection check on every selected row: 14px, primary text (disabled colour on a hidden row). Its svg follows the span colour, not the end cluster's tertiary. */
 export const layerTreeCheckVariants = cva('inline-flex size-icon-sm flex-none items-center justify-center animate-pop text-text-primary group-data-[hidden]:text-disabled-text [&_svg]:size-full [&_svg]:text-current');
 
-export const layerTreeCaptionVariants = cva('text-ui-xs font-medium text-text-tertiary');
+export const layerTreeCaptionVariants = cva('text-caption font-medium text-text-tertiary');
 
 /** Agent mark: a 6px spinning spectrum dot. */
-export const layerTreeMarkVariants = cva('size-1.5 flex-none rounded-full spectrum-fill');
+export const layerTreeMarkVariants = cva('size-6 flex-none rounded-full spectrum-fill');
 
 /**
  * Visibility and lock toggles: a 14px glyph in a 24px hit area (pseudo-element), fading in on row hover and focus-within.
@@ -136,7 +136,7 @@ export const layerTreeMarkVariants = cva('size-1.5 flex-none rounded-full spectr
 export const layerTreeToggleVariants = cva(
   [
     'relative inline-flex size-icon-sm flex-none cursor-default items-center justify-center rounded-xs text-text-tertiary opacity-0 outline-none',
-    'transition-control before:absolute before:-inset-1.25 [&_svg]:size-full',
+    'transition-control before:absolute before:-inset-5 [&_svg]:size-full',
     'group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 focus-visible:shadow-focus',
     'group-data-[primary]:text-text-primary',
   ],
@@ -162,10 +162,10 @@ export const layerTreeDropVariants = cva(
   [
     // Centred in the 3px row gap: half the gap plus half the 2px line above the row edge.
     // The enter offsets reset to rest: they inherit from a popover's enter modifiers, and the fade is opacity only.
-    'animate-enter [--cs-enter-x:0] [--cs-enter-y:0] [--cs-enter-scale:1] pointer-events-none absolute right-1.5 -top-[calc(var(--spacing)*0.625)] h-0.5 rounded-2xs',
-    'left-[calc(var(--spacing)*1.5+var(--depth)*var(--cs-size-tree-indent))]',
-    'before:absolute before:-left-1 before:-top-0.75 before:size-2 before:rounded-full before:bg-surface-base before:content-[""]',
-    'data-[drop=after]:-bottom-[calc(var(--spacing)*0.625)] data-[drop=after]:top-auto',
+    'animate-enter [--cs-enter-x:0] [--cs-enter-y:0] [--cs-enter-scale:1] pointer-events-none absolute right-6 -top-[calc(var(--spacing) * 2.5)] h-2 rounded-xs',
+    'left-[calc(var(--spacing) * 6+var(--depth)*var(--cs-size-tree-indent))]',
+    'before:absolute before:-left-4 before:-top-3 before:size-8 before:rounded-full before:bg-surface-base before:content-[""]',
+    'data-[drop=after]:-bottom-[calc(var(--spacing) * 2.5)] data-[drop=after]:top-auto',
   ],
   {
     // The line and its ring dot take the tree tone's solid (accent by default).
@@ -186,9 +186,9 @@ export const layerTreeDropVariants = cva(
 
 /** The dragged layer under the pointer: a thick glass chip, tilted, ignoring the pointer. */
 export const layerTreeGhostVariants = cva(
-  'glass glass-thick glass-shadow-4 pointer-events-none absolute left-(--ghost-x) top-(--ghost-y) z-10 flex items-center gap-1.5 rounded-md px-2.5 text-text-primary',
+  'glass glass-thick glass-shadow-4 pointer-events-none absolute left-(--ghost-x) top-(--ghost-y) z-10 flex items-center gap-6 rounded-sm px-10 text-text-primary',
   {
-    variants: { size: { xs: 'h-control-xs text-ui-xs', sm: 'h-6.5 text-ui-sm', md: 'h-control-sm text-ui-dense', lg: 'h-control-md text-ui' } },
+    variants: { size: { xs: 'h-control-xs text-caption', sm: 'h-26 text-small font-medium', md: 'h-control-sm text-body', lg: 'h-control-md text-body' } },
     defaultVariants: { size: 'md' },
   },
 );

@@ -8,9 +8,9 @@ import { cva } from 'class-variance-authority';
 export const choiceGroupVariants = cva('grid w-full', {
   variants: {
     appearance: {
-      card: 'grid-cols-[repeat(auto-fit,minmax(min(100%,calc(var(--spacing)*45)),1fr))] gap-2.5',
-      tile: 'gap-1.5',
-      answer: 'gap-1.5',
+      card: 'grid-cols-[repeat(auto-fit,minmax(min(100%,calc(var(--spacing) * 180)),1fr))] gap-10',
+      tile: 'gap-6',
+      answer: 'gap-6',
     },
     columns: { auto: '', '1': 'grid-cols-1', '2': 'grid-cols-2', '3': 'grid-cols-3', '4': 'grid-cols-4', '5': 'grid-cols-5' },
   },
@@ -19,7 +19,7 @@ export const choiceGroupVariants = cva('grid w-full', {
 
 // The question (was the clarification question): the voice serif, 4px more under it than between the items, so the
 // items group under it (10px question to the first answer against 6px between answers). Spans every column.
-export const choiceGroupQuestionVariants = cva('col-span-full mb-1 font-voice text-voice-sm text-text-primary');
+export const choiceGroupQuestionVariants = cva('col-span-full mb-4 font-voice text-prose text-text-primary');
 
 // ---- appearance card (was ChoiceCards), painted on CardChoice ------------------------------------------------------
 // CardChoice brings the button, role and aria-checked, data-state, the hover lift, the focus ring and the inversion of
@@ -45,7 +45,7 @@ export const choiceGroupCardVariants = cva(
         solid: 'bg-surface-raised hover:bg-neutral-hover',
         ghost: 'bg-transparent hover:bg-neutral-hover',
       },
-      size: { xs: 'gap-0.5 p-2', sm: 'gap-1 p-2.5', md: 'gap-1 p-3.5', lg: 'gap-1.5 p-4.5' },
+      size: { xs: 'gap-2 p-8', sm: 'gap-4 p-10', md: 'gap-4 p-14', lg: 'gap-6 p-20' },
       // The selected card's fill (owner 2026-10-28, one step less dark than the ink). ink (default) = selection.fill-hover
       // at rest, stepping back to selection.fill (the full ink) on hover so the hover still answers. solid = neutral.solid,
       // hover neutral.solid-hover: lighter still, a light-theme choice (in dark neutral.solid is a light grey under the
@@ -60,7 +60,7 @@ export const choiceGroupCardVariants = cva(
 );
 
 export const choiceGroupCardTitleVariants = cva('col-start-1 row-start-1 font-semibold text-text-primary', {
-  variants: { size: { xs: 'text-ui-sm', sm: 'text-ui-dense', md: 'text-ui-md', lg: 'text-title-3' } },
+  variants: { size: { xs: 'text-small font-medium', sm: 'text-body', md: 'text-body font-medium', lg: 'text-title-sm' } },
   defaultVariants: { size: 'md' },
 });
 
@@ -100,9 +100,9 @@ export const choiceGroupCardIndicatorVariants = cva(
 
 // Description one short line under the title, tertiary; price a large figure on its own row in tabular figures with its
 // unit 4px after it (round 2: the digits line up from card to card and the unit stays attached to the number).
-export const choiceGroupCardDescriptionVariants = cva('col-start-1 text-ui-sm font-normal text-text-tertiary group-data-[state=checked]/card:text-text-secondary');
-export const choiceGroupPriceVariants = cva('col-span-full mt-1.5 text-figure tabular-nums text-text-primary');
-export const choiceGroupPriceUnitVariants = cva('ms-1 text-hint text-text-tertiary group-data-[state=checked]/card:text-text-secondary');
+export const choiceGroupCardDescriptionVariants = cva('col-start-1 text-small font-normal text-text-tertiary group-data-[state=checked]/card:text-text-secondary');
+export const choiceGroupPriceVariants = cva('col-span-full mt-6 text-title-lg tabular-nums text-text-primary');
+export const choiceGroupPriceUnitVariants = cva('ms-4 text-caption text-text-tertiary group-data-[state=checked]/card:text-text-secondary');
 
 // ---- appearance tile (was OptionTiles) ------------------------------------------------------------------------------
 /**
@@ -130,24 +130,24 @@ export const choiceGroupTileVariants = cva(
       layout: {
         // Name and description sit as one pair (owner 2026-10-28): no gap, 16px / 14px line boxes.
         caption: 'gap-0 font-semibold text-text-primary [&_[data-slot=choice-group-title]]:leading-4',
-        icon: 'gap-1 font-normal text-text-secondary aria-checked:text-text-primary',
+        icon: 'gap-4 font-normal text-text-secondary aria-checked:text-text-primary',
       },
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       // Hover stays inside each emphasis: neutral.hover on outline, ghost and the neutral fills; a hue steps its own slot.
       variant: { solid: '', soft: '', outline: 'hover:bg-neutral-hover', ghost: 'hover:bg-neutral-hover' },
-      radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
       size: { xs: '', sm: '', md: '', lg: '' },
     },
     compoundVariants: [
-      { layout: 'caption', size: 'xs', className: 'h-10 text-ui-xs' },
-      { layout: 'caption', size: 'sm', className: 'h-12 text-ui-sm' },
-      { layout: 'caption', size: 'md', className: 'h-option-tile-h text-ui-sm' },
-      { layout: 'caption', size: 'lg', className: 'h-16 text-ui' },
-      { layout: 'icon', size: 'xs', className: 'h-12 text-micro' },
-      { layout: 'icon', size: 'sm', className: 'h-option-tile-h text-hint' },
-      { layout: 'icon', size: 'md', className: 'h-option-tile-icon-h text-hint' },
-      { layout: 'icon', size: 'lg', className: 'h-18 text-ui-sm' },
+      { layout: 'caption', size: 'xs', className: 'h-40 text-caption' },
+      { layout: 'caption', size: 'sm', className: 'h-48 text-small font-medium' },
+      { layout: 'caption', size: 'md', className: 'h-option-tile-h text-small font-medium' },
+      { layout: 'caption', size: 'lg', className: 'h-64 text-body' },
+      { layout: 'icon', size: 'xs', className: 'h-48 text-caption font-semibold' },
+      { layout: 'icon', size: 'sm', className: 'h-option-tile-h text-caption' },
+      { layout: 'icon', size: 'md', className: 'h-option-tile-icon-h text-caption' },
+      { layout: 'icon', size: 'lg', className: 'h-72 text-small font-medium' },
       { variant: 'solid', tone: 'neutral', className: 'bg-surface-raised shadow-none hover:bg-neutral-hover' },
       { variant: 'solid', tone: 'accent', className: 'bg-accent-solid text-accent-on shadow-none hover:bg-accent-solid-hover [&:not([aria-checked=true])_[data-slot^=choice-group-]]:text-accent-on' },
       { variant: 'solid', tone: 'success', className: 'bg-success-solid text-success-on shadow-none hover:bg-success-solid-hover [&:not([aria-checked=true])_[data-slot^=choice-group-]]:text-success-on' },
@@ -181,16 +181,16 @@ export const choiceGroupTileVariants = cva(
 );
 
 export const choiceGroupTileIconVariants = cva('inline-grid size-check place-items-center text-text-primary [&_svg]:size-full');
-export const choiceGroupTileDescriptionVariants = cva('text-ui-xs leading-3.5 font-normal text-text-tertiary group-aria-checked:text-text-secondary');
+export const choiceGroupTileDescriptionVariants = cva('text-caption leading-3.5 font-normal text-text-tertiary group-aria-checked:text-text-secondary');
 /** Check of the chosen tile, top-right, 14px: selection.on on the inverted tile when `check` is on; a chosen disabled tile always shows it, greyed. */
-export const choiceGroupCheckVariants = cva('pointer-events-none absolute top-1 right-1 inline-grid size-icon-sm place-items-center text-text-primary animate-pop [&_svg]:size-full');
+export const choiceGroupCheckVariants = cva('pointer-events-none absolute top-4 right-4 inline-grid size-icon-sm place-items-center text-text-primary animate-pop [&_svg]:size-full');
 
 // ---- appearance answer (was Clarification) --------------------------------------------------------------------------
 // Rows of an indicator column and the text. variant = the row emphasis (outline, the default, is the inset hairline),
 // size = padding and type; radius / shadow by token.
 export const choiceGroupAnswerVariants = cva(
   [
-    'group grid grid-cols-[var(--cs-icon-lg)_1fr] gap-2 text-left font-ui text-text-primary',
+    'group grid grid-cols-[var(--cs-icon-lg)_1fr] gap-8 text-left font-ui text-text-primary',
     'outline-none transition-control',
     'hover:bg-neutral-hover focus-visible:shadow-focus',
     // Selected inverts (selected utility, owner 2026-10-26): ink fill, paper text, no edge; the indicator and description
@@ -210,8 +210,8 @@ export const choiceGroupAnswerVariants = cva(
         solid: 'bg-surface-raised',
         ghost: '',
       },
-      size: { xs: 'p-1.5 text-ui-xs', sm: 'p-2 text-ui-sm', md: 'p-2.5 text-ui-dense', lg: 'p-3 text-ui-md' },
-      radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+      size: { xs: 'p-6 text-caption', sm: 'p-8 text-small font-medium', md: 'p-10 text-body', lg: 'p-12 text-body font-medium' },
+      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     },
     defaultVariants: { variant: 'outline', size: 'md', radius: 'lg', shadow: 'none' },
@@ -247,5 +247,5 @@ export const choiceGroupAnswerIndicatorVariants = cva(
 
 // The description sits inside the title block, 4px under the label text, so it aligns with the label (round 2).
 export const choiceGroupAnswerDescriptionVariants = cva(
-  'block pt-1 text-hint font-normal text-text-tertiary group-data-[state=checked]:text-text-secondary group-disabled:text-disabled-text group-data-[state=checked]:group-disabled:text-disabled-text',
+  'block pt-4 text-caption font-normal text-text-tertiary group-data-[state=checked]:text-text-secondary group-disabled:text-disabled-text group-data-[state=checked]:group-disabled:text-disabled-text',
 );

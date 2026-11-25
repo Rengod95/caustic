@@ -4,16 +4,16 @@ import { cva, type VariantProps } from 'class-variance-authority';
 // and field keep their own size); tone and variant on the preview ball, the one filled mark of the part.
 // The root is the curve width (size-curve-w, at most its column), so the graph, the chips, the stage and the footer share
 // one width and a longer cubic-bezier() text can no longer widen the part and shift the centred graph (owner 2026-10-27).
-export const easingCurveVariants = cva('grid w-curve-w max-w-full min-w-0 gap-3.5 font-ui', {
+export const easingCurveVariants = cva('grid w-curve-w max-w-full min-w-0 gap-14 font-ui', {
   variants: {
-    radius: { none: '', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-    size: { xs: 'gap-2', sm: 'gap-3', md: '', lg: 'gap-4' },
+    size: { xs: 'gap-8', sm: 'gap-12', md: '', lg: 'gap-16' },
   },
   defaultVariants: { radius: 'none', shadow: 'none', size: 'md' },
 });
 
-export const easingCurveGraphVariants = cva('relative aspect-square w-full touch-none rounded-xl bg-bg-inset');
+export const easingCurveGraphVariants = cva('relative aspect-square w-full touch-none rounded-md bg-bg-inset');
 
 export const easingCurveSvgVariants = cva('absolute inset-0 size-full overflow-visible');
 
@@ -30,20 +30,20 @@ export const easingCurveHandleVariants = cva(
 );
 
 // The row wraps and never clips: chips keep their natural width and a long label takes another row (K2e).
-export const easingCurvePresetsVariants = cva('flex min-w-0 flex-wrap gap-1.5 [&>*]:shrink-0');
+export const easingCurvePresetsVariants = cva('flex min-w-0 flex-wrap gap-6 [&>*]:shrink-0');
 
-export const easingCurveStageVariants = cva('relative h-motion-stage-h overflow-hidden rounded-lg bg-bg-inset');
+export const easingCurveStageVariants = cva('relative h-motion-stage-h overflow-hidden rounded-md bg-bg-inset');
 
 /** The ball's path (owner 2026-10-27, proposal B): a 1px border.subtle line through the middle of the stage, from the
  *  ball's start to its end, so the start and end of the motion read. */
-export const easingCurveTrackVariants = cva('pointer-events-none absolute inset-x-3 top-1/2 h-px -translate-y-1/2 bg-border-subtle');
+export const easingCurveTrackVariants = cva('pointer-events-none absolute inset-x-12 top-1/2 h-px -translate-y-1/2 bg-border-subtle');
 
 /** The ball travels with the edited curve and duration (runtime variables --p, --s, --o, --ease, --dur). */
 // solid (default) is today's ink ball with elevation 2; a tone takes its solid fill.
 export const easingCurveBallVariants = cva(
   [
-    'absolute top-3.5 size-7 rounded-md bg-ink-solid shadow-2',
-    'left-[calc(var(--spacing)*3+(100%-var(--spacing)*13)*var(--p))] scale-(--s) opacity-(--o)',
+    'absolute top-14 size-28 rounded-sm bg-ink-solid shadow-2',
+    'left-[calc(var(--spacing) * 12+(100%-var(--spacing) * 52)*var(--p))] scale-(--s) opacity-(--o)',
     'transition-[left,scale,opacity] [transition-duration:var(--dur)] [transition-timing-function:var(--ease)]',
   ],
   {
@@ -84,6 +84,6 @@ export const easingCurveBallVariants = cva(
   },
 );
 
-export const easingCurveFooterVariants = cva('flex min-w-0 items-center justify-between gap-2');
+export const easingCurveFooterVariants = cva('flex min-w-0 items-center justify-between gap-8');
 
 export type EasingCurveVariantProps = VariantProps<typeof easingCurveVariants>;

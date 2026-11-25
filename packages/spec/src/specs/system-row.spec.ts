@@ -25,7 +25,7 @@ export default defineSpec({
     onAction: { payload: 'void', when: 'The action is pressed.' },
   },
   styles: [
-    { slot: 'root', expect: { gap: 10, text: 'ui-sm' } },
+    { slot: 'root', expect: { gap: 10, text: 'small' } },
     { slot: 'icon', expect: { fg: 'text.tertiary', height: 'icon-sm', width: 'icon-sm' } },
     { slot: 'text', expect: { fg: 'text.secondary' } },
   ],

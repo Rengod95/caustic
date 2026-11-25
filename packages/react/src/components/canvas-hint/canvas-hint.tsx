@@ -28,8 +28,8 @@ export interface CanvasHintItemProps extends ComponentProps<'span'> {
 /** One hint: a raised key cap (control.raised, control edge) and what the key does (children). */
 export function CanvasHintItem({ keys, children, className, ...props }: CanvasHintItemProps) {
   return (
-    <span data-slot="canvas-hint-item" className={cn('inline-flex items-center gap-0.75', className)} {...props}>
-      <Kbd data-slot="canvas-hint-key" className="h-icon-md rounded-xs bg-control-raised text-ui-xs font-medium shadow-[inset_0_0_0_1px_var(--cs-color-control-edge)]">{keys}</Kbd>
+    <span data-slot="canvas-hint-item" className={cn('inline-flex items-center gap-4', className)} {...props}>
+      <Kbd data-slot="canvas-hint-key" className="h-icon-md rounded-xs bg-control-raised text-caption font-medium shadow-[inset_0_0_0_1px_var(--cs-color-control-edge)]">{keys}</Kbd>
       <span data-slot="canvas-hint-label">{children}</span>
     </span>
   );

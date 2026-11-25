@@ -26,11 +26,11 @@ export const tabsVariants = cva('flex flex-col', {
 export const tabsListVariants = cva('relative group/tabs-list flex', {
   variants: {
     variant: {
-      underline: 'gap-4.5 border-b border-border-subtle',
-      solid: 'gap-1',
-      soft: 'gap-1',
-      outline: 'gap-1',
-      ghost: 'gap-1',
+      underline: 'gap-20 border-b border-border-subtle',
+      solid: 'gap-4',
+      soft: 'gap-4',
+      outline: 'gap-4',
+      ghost: 'gap-4',
     },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
@@ -39,7 +39,7 @@ export const tabsListVariants = cva('relative group/tabs-list flex', {
 
 export const tabsTriggerVariants = cva(
   [
-    'group relative inline-flex items-center gap-1 whitespace-nowrap font-ui text-text-tertiary',
+    'group relative inline-flex items-center gap-4 whitespace-nowrap font-ui text-text-tertiary',
     'transition-control outline-none hover:text-text-primary focus-visible:shadow-focus',
     // Disabled is colour and the tone drops: the stacked disabled + active rule (0,3,0) beats the active text, and the bar greys out.
     'data-[state=active]:text-text-primary disabled:pointer-events-none disabled:text-disabled-text disabled:data-[state=active]:text-disabled-text',
@@ -50,20 +50,20 @@ export const tabsTriggerVariants = cva(
       // paints them; the (0,4,0) selectors beat the selected rules) and the pills do not transition.
       variant: {
         underline: '',
-        solid: 'rounded-md px-3 hover:bg-neutral-hover group-data-[moving]/tabs-list:transition-none group-data-[moving]/tabs-list:data-[state=active]:not-disabled:bg-transparent',
-        soft: 'rounded-md px-3 hover:bg-neutral-hover data-[state=active]:bg-(--tone-soft) data-[state=active]:text-(--tone-text) group-data-[moving]/tabs-list:transition-none group-data-[moving]/tabs-list:data-[state=active]:not-disabled:bg-transparent',
-        outline: 'rounded-md px-3 hover:bg-neutral-hover data-[state=active]:shadow-[inset_0_0_0_1px_var(--tone-border-strong)] data-[state=active]:focus-visible:shadow-[inset_0_0_0_1px_var(--tone-border-strong),var(--cs-focus)] group-data-[moving]/tabs-list:transition-none group-data-[moving]/tabs-list:data-[state=active]:not-disabled:shadow-none',
-        ghost: 'rounded-md px-3 hover:bg-neutral-hover data-[state=active]:text-(--tone-text)',
+        solid: 'rounded-sm px-12 hover:bg-neutral-hover group-data-[moving]/tabs-list:transition-none group-data-[moving]/tabs-list:data-[state=active]:not-disabled:bg-transparent',
+        soft: 'rounded-sm px-12 hover:bg-neutral-hover data-[state=active]:bg-(--tone-soft) data-[state=active]:text-(--tone-text) group-data-[moving]/tabs-list:transition-none group-data-[moving]/tabs-list:data-[state=active]:not-disabled:bg-transparent',
+        outline: 'rounded-sm px-12 hover:bg-neutral-hover data-[state=active]:shadow-[inset_0_0_0_1px_var(--tone-border-strong)] data-[state=active]:focus-visible:shadow-[inset_0_0_0_1px_var(--tone-border-strong),var(--cs-focus)] group-data-[moving]/tabs-list:transition-none group-data-[moving]/tabs-list:data-[state=active]:not-disabled:shadow-none',
+        ghost: 'rounded-sm px-12 hover:bg-neutral-hover data-[state=active]:text-(--tone-text)',
       },
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       size: {
-        xs: 'h-control-xs text-ui-sm',
-        sm: 'h-control-sm text-ui-sm',
-        md: 'h-tab-h text-ui-strong',
-        lg: 'h-control-lg text-ui-lg',
+        xs: 'h-control-xs text-small font-medium',
+        sm: 'h-control-sm text-small font-medium',
+        md: 'h-tab-h text-body font-medium',
+        lg: 'h-control-lg text-body font-medium',
       },
       // The default key keeps the own corner (md on pills, none on underline tabs); every other key sets that radius token.
-      radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: '', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: '', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     },
     compoundVariants: [
       // The neutral solid tab is a selected item: it inverts (owner 2026-10-26, proposal B).
@@ -78,13 +78,13 @@ export const tabsTriggerVariants = cva(
 
 /** The count after the label: a small neutral.track pill (full radius, 6px inline padding, owner 2026-10-28) so it reads
  *  as a count, not part of the name. Tertiary numerals; disabled.text when the tab is disabled. */
-export const tabsCountVariants = cva('inline-flex items-center rounded-full bg-neutral-track px-1.5 text-ui-xs tabular-nums text-text-secondary group-disabled:text-disabled-text');
+export const tabsCountVariants = cva('inline-flex items-center rounded-full bg-neutral-track px-6 text-caption tabular-nums text-text-secondary group-disabled:text-disabled-text');
 
 /** The 2px bar under each underline tab, on the list hairline. The selected tab shows it; hovering an unselected tab shows
  *  it in border.strong as a hint that it is clickable (owner 2026-10-28). While the list slides its thumb, no bar of its own
  *  is shown, so the thumb is the only bar. */
 export const tabsIndicatorVariants = cva(
-  'absolute inset-x-0 -bottom-px h-0.5 rounded-xs bg-(--tone-solid) opacity-0 transition-[opacity,background-color] duration-base ease-out group-data-[state=active]:opacity-100 group-data-[state=inactive]:group-hover:bg-border-strong group-data-[state=inactive]:group-hover:opacity-100 group-disabled:bg-disabled-text group-data-[moving]/tabs-list:transition-none group-data-[moving]/tabs-list:group-data-[state=active]:opacity-0',
+  'absolute inset-x-0 -bottom-px h-2 rounded-xs bg-(--tone-solid) opacity-0 transition-[opacity,background-color] duration-base ease-out group-data-[state=active]:opacity-100 group-data-[state=inactive]:group-hover:bg-border-strong group-data-[state=inactive]:group-hover:opacity-100 group-disabled:bg-disabled-text group-data-[moving]/tabs-list:transition-none group-data-[moving]/tabs-list:group-data-[state=active]:opacity-0',
   {
     variants: { variant: { underline: '', solid: 'hidden', soft: 'hidden', outline: 'hidden', ghost: 'hidden' } },
     defaultVariants: { variant: 'underline' },
@@ -108,7 +108,7 @@ export const tabsThumbVariants = cva(
   {
     variants: {
       look: {
-        underline: '-bottom-px left-0 h-0.5 w-(--thumb-w) translate-x-(--thumb-x) rounded-xs bg-(--tone-solid) group-has-[[role=tab][data-state=active]:disabled]/tabs-list:bg-disabled-text',
+        underline: '-bottom-px left-0 h-2 w-(--thumb-w) translate-x-(--thumb-x) rounded-xs bg-(--tone-solid) group-has-[[role=tab][data-state=active]:disabled]/tabs-list:bg-disabled-text',
         solid: '',
         soft: '',
         outline: '',

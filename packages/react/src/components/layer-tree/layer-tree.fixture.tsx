@@ -47,7 +47,7 @@ export default defineFixture({
       </LayerTree>
     );
   },
-  frame: children => <div className="w-72">{children}</div>,
+  frame: children => <div className="w-288">{children}</div>,
   examples: {
     'layer-tree': () => (
       <>

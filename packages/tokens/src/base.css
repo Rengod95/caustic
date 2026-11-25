@@ -9,8 +9,8 @@ body {
   margin: 0;
   background: var(--cs-color-bg-app);
   color: var(--cs-color-text-primary);
-  font: var(--cs-text-ui);
-  letter-spacing: var(--cs-text-ui-tracking);
+  font: var(--cs-text-body);
+  letter-spacing: var(--cs-text-body-tracking);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -57,20 +57,20 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 
 /* ── Type roles ── */
 .cs-display   { font: var(--cs-text-display);  letter-spacing: var(--cs-text-display-tracking); text-wrap: balance; }
-.cs-title-1   { font: var(--cs-text-title-1);  letter-spacing: var(--cs-text-title-1-tracking); text-wrap: balance; }
-.cs-title-2   { font: var(--cs-text-title-2);  letter-spacing: var(--cs-text-title-2-tracking); text-wrap: balance; }
-.cs-title-3   { font: var(--cs-text-title-3);  letter-spacing: var(--cs-text-title-3-tracking); }
-.cs-body      { font: var(--cs-text-body);     letter-spacing: var(--cs-text-body-tracking); text-wrap: pretty; }
-.cs-ui        { font: var(--cs-text-ui);       letter-spacing: var(--cs-text-ui-tracking); }
-.cs-ui-strong { font: var(--cs-text-ui-strong); letter-spacing: var(--cs-text-ui-strong-tracking); }
-.cs-footnote  { font: var(--cs-text-footnote); letter-spacing: var(--cs-text-footnote-tracking); }
-.cs-label     { font: var(--cs-text-label);    letter-spacing: var(--cs-text-label-tracking); }
+.cs-title-1   { font: var(--cs-text-title-lg);  letter-spacing: var(--cs-text-title-lg-tracking); text-wrap: balance; }
+.cs-title-2   { font: var(--cs-text-title-sm);  letter-spacing: var(--cs-text-title-sm-tracking); text-wrap: balance; }
+.cs-title-3   { font: var(--cs-text-title-sm);  letter-spacing: var(--cs-text-title-sm-tracking); }
+.cs-body      { font: var(--cs-text-prose);     letter-spacing: var(--cs-text-prose-tracking); text-wrap: pretty; }
+.cs-ui        { font: var(--cs-text-body);       letter-spacing: var(--cs-text-body-tracking); }
+.cs-ui-strong { font: var(--cs-text-body); letter-spacing: var(--cs-text-body-tracking); }
+.cs-footnote  { font: var(--cs-text-small); letter-spacing: var(--cs-text-small-tracking); }
+.cs-label     { font: var(--cs-text-caption);    letter-spacing: var(--cs-text-caption-tracking); }
 .cs-caption   { font: var(--cs-text-caption);  letter-spacing: var(--cs-text-caption-tracking); text-transform: uppercase; }
-.cs-voice     { font: var(--cs-text-voice);    letter-spacing: var(--cs-text-voice-tracking); font-optical-sizing: auto; text-wrap: pretty; }
-.cs-voice-sm  { font: var(--cs-text-voice-sm); letter-spacing: var(--cs-text-voice-sm-tracking); font-optical-sizing: auto; }
-.cs-thought   { font: var(--cs-text-thought);  font-style: italic; color: var(--cs-color-text-secondary); }
-.cs-mono      { font: var(--cs-text-mono); font-variant-numeric: tabular-nums; }
-.cs-mono-sm   { font: var(--cs-text-mono-sm); font-variant-numeric: tabular-nums; }
+.cs-voice     { font: var(--cs-text-prose);    letter-spacing: var(--cs-text-prose-tracking); font-optical-sizing: auto; text-wrap: pretty; }
+.cs-voice-sm  { font: var(--cs-text-prose); letter-spacing: var(--cs-text-prose-tracking); font-optical-sizing: auto; }
+.cs-thought   { font: var(--cs-text-prose);  font-style: italic; color: var(--cs-color-text-secondary); }
+.cs-mono      { font: var(--cs-text-code); font-variant-numeric: tabular-nums; }
+.cs-mono-sm   { font: var(--cs-text-code-sm); font-variant-numeric: tabular-nums; }
 .cs-num       { font-variant-numeric: tabular-nums; }
 /* Korean tracking is token-driven: a [lang|="ko"] block in the token layer re-points every --cs-text-<role>-tracking
    (tokens.mjs `hangul`, DP-11), so the classes above need no per-language rule. */

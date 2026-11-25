@@ -4,12 +4,12 @@ import { cva } from 'class-variance-authority';
 // and the drawn child frame's edge takes disabled-border.
 // The box and the column share a top edge (owner 2026-10-27: the centred box sat off the selects): the first select lines
 // up with the top of the box, the note runs under the selects.
-export const constraintsControlVariants = cva('group/constraints grid grid-cols-[var(--cs-size-pad-box)_1fr] items-start gap-3 font-ui');
+export const constraintsControlVariants = cva('group/constraints grid grid-cols-[var(--cs-size-pad-box)_1fr] items-start gap-12 font-ui');
 
 // Common props (lib/common-props.ts): variant = the box emphasis (soft, the default, is the sunken well with the subtle
 // hairline), tone = the on pins (pin variants below), size = the pin stroke; radius / shadow are applied to the box by
 // ConstraintsControl with radiusClass / shadowClass after these classes.
-export const constraintsBoxVariants = cva('relative size-pad-box rounded-lg group-aria-disabled/constraints:bg-disabled-fill', {
+export const constraintsBoxVariants = cva('relative size-pad-box rounded-md group-aria-disabled/constraints:bg-disabled-fill', {
   variants: {
     variant: {
       soft: 'bg-neutral-well shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
@@ -34,18 +34,18 @@ export const constraintsFrameVariants = cva(
 // 4px bar did not read as on. Hover steps to solid-hover; focus adds the ring. Disabled drops the tone.
 export const constraintsPinVariants = cva(
   [
-    'absolute cursor-pointer rounded-2xs bg-border-strong outline-none transition-control before:absolute hover:bg-text-secondary focus-visible:shadow-focus',
+    'absolute cursor-pointer rounded-xs bg-border-strong outline-none transition-control before:absolute hover:bg-text-secondary focus-visible:shadow-focus',
     'disabled:pointer-events-none disabled:bg-disabled-border disabled:aria-pressed:bg-disabled-text',
   ],
   {
     variants: {
       pin: {
-        top: 'top-2 left-1/2 h-4 -translate-x-1/2 before:-inset-x-2.5 before:-inset-y-1',
-        bottom: 'bottom-2 left-1/2 h-4 -translate-x-1/2 before:-inset-x-2.5 before:-inset-y-1',
-        left: 'top-1/2 left-2 w-4 -translate-y-1/2 before:-inset-x-1 before:-inset-y-2.5',
-        right: 'top-1/2 right-2 w-4 -translate-y-1/2 before:-inset-x-1 before:-inset-y-2.5',
-        'center-x': 'top-1/2 left-1/2 h-0.5 w-5 -translate-x-1/2 -translate-y-1/2 before:-inset-x-0.5 before:-inset-y-2.5',
-        'center-y': 'top-1/2 left-1/2 h-5 w-0.5 -translate-x-1/2 -translate-y-1/2 before:-inset-x-2.5 before:-inset-y-0.5',
+        top: 'top-8 left-1/2 h-16 -translate-x-1/2 before:-inset-x-10 before:-inset-y-4',
+        bottom: 'bottom-8 left-1/2 h-16 -translate-x-1/2 before:-inset-x-10 before:-inset-y-4',
+        left: 'top-1/2 left-8 w-16 -translate-y-1/2 before:-inset-x-4 before:-inset-y-10',
+        right: 'top-1/2 right-8 w-16 -translate-y-1/2 before:-inset-x-4 before:-inset-y-10',
+        'center-x': 'top-1/2 left-1/2 h-2 w-20 -translate-x-1/2 -translate-y-1/2 before:-inset-x-2 before:-inset-y-10',
+        'center-y': 'top-1/2 left-1/2 h-20 w-2 -translate-x-1/2 -translate-y-1/2 before:-inset-x-10 before:-inset-y-2',
       },
       stroke: { xs: '', sm: '', md: '', lg: '' },
       pinTone: {
@@ -59,30 +59,30 @@ export const constraintsPinVariants = cva(
       },
     },
     compoundVariants: [
-      { pin: ['top', 'bottom'], stroke: 'xs', className: 'w-0.5' },
-      { pin: ['top', 'bottom'], stroke: 'sm', className: 'w-0.75' },
-      { pin: ['top', 'bottom'], stroke: 'md', className: 'w-1' },
-      { pin: ['top', 'bottom'], stroke: 'lg', className: 'w-1.25' },
-      { pin: ['left', 'right'], stroke: 'xs', className: 'h-0.5' },
-      { pin: ['left', 'right'], stroke: 'sm', className: 'h-0.75' },
-      { pin: ['left', 'right'], stroke: 'md', className: 'h-1' },
-      { pin: ['left', 'right'], stroke: 'lg', className: 'h-1.25' },
+      { pin: ['top', 'bottom'], stroke: 'xs', className: 'w-2' },
+      { pin: ['top', 'bottom'], stroke: 'sm', className: 'w-3' },
+      { pin: ['top', 'bottom'], stroke: 'md', className: 'w-4' },
+      { pin: ['top', 'bottom'], stroke: 'lg', className: 'w-5' },
+      { pin: ['left', 'right'], stroke: 'xs', className: 'h-2' },
+      { pin: ['left', 'right'], stroke: 'sm', className: 'h-3' },
+      { pin: ['left', 'right'], stroke: 'md', className: 'h-4' },
+      { pin: ['left', 'right'], stroke: 'lg', className: 'h-5' },
     ],
     defaultVariants: { stroke: 'md', pinTone: 'accent' },
   },
 );
 
 /** The open select list, under its select: one elevation, no edge. It exits with its data-state (the component keeps it mounted while it closes). */
-export const constraintsListboxVariants = cva('absolute inset-x-0 top-full z-10 mt-1 grid gap-px rounded-lg bg-surface-base p-1 text-ui-sm text-text-primary shadow-2 data-[state=open]:animate-enter data-[state=closed]:animate-exit data-[state=closed]:pointer-events-none enter-scale origin-top');
+export const constraintsListboxVariants = cva('absolute inset-x-0 top-full z-10 mt-4 grid gap-px rounded-md bg-surface-base p-4 text-small font-medium text-text-primary shadow-2 data-[state=open]:animate-enter data-[state=closed]:animate-exit data-[state=closed]:pointer-events-none enter-scale origin-top');
 
 /** One option; the selected one inverts (selected utility). */
 export const constraintsOptionVariants = cva(
-  'flex h-control-sm cursor-pointer items-center justify-between gap-2 rounded-md bg-transparent px-2 text-left outline-none hover:bg-neutral-hover focus-visible:shadow-focus aria-selected:not-disabled:selected aria-selected:not-disabled:hover:bg-selection-fill-hover transition-control press',
+  'flex h-control-sm cursor-pointer items-center justify-between gap-8 rounded-sm bg-transparent px-8 text-left outline-none hover:bg-neutral-hover focus-visible:shadow-focus aria-selected:not-disabled:selected aria-selected:not-disabled:hover:bg-selection-fill-hover transition-control press',
 );
 
-export const constraintsColumnVariants = cva('grid gap-2');
+export const constraintsColumnVariants = cva('grid gap-8');
 
 /** The select's leading glyph: tertiary, so the icon does not outweigh the constraint name (owner 2026-10-27). */
 export const constraintsGlyphVariants = cva('text-text-tertiary in-disabled:text-disabled-text');
 
-export const constraintsNoteVariants = cva('-mb-px m-0 text-hint text-text-tertiary group-aria-disabled/constraints:text-disabled-text');
+export const constraintsNoteVariants = cva('-mb-px m-0 text-caption text-text-tertiary group-aria-disabled/constraints:text-disabled-text');

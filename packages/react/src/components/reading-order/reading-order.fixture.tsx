@@ -16,7 +16,7 @@ export default defineFixture({
       </ReadingOrder>
     );
   },
-  frame: children => <div className="w-110">{children}</div>,
+  frame: children => <div className="w-440">{children}</div>,
   examples: {
     'reading-order': () => (
       <ReadingOrder aria-label="Screen reader order">

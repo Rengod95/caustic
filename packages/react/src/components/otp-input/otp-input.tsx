@@ -104,10 +104,10 @@ export function OtpInput({
         onFocus={e => e.currentTarget.select()}
       />,
     );
-    if (separatorAfter !== undefined && i + 1 === separatorAfter && i + 1 < length) items.push(<span key="separator" data-slot="otp-input-separator" aria-hidden className="h-0.5 w-2.5 shrink-0 rounded-2xs bg-border-strong" />);
+    if (separatorAfter !== undefined && i + 1 === separatorAfter && i + 1 < length) items.push(<span key="separator" data-slot="otp-input-separator" aria-hidden className="h-2 w-10 shrink-0 rounded-xs bg-border-strong" />);
   }
   return (
-    <div role="group" aria-label="Verification code" aria-describedby={field?.describedBy} data-slot="otp-input" className={cn('flex items-center gap-2', className)} {...props}>
+    <div role="group" aria-label="Verification code" aria-describedby={field?.describedBy} data-slot="otp-input" className={cn('flex items-center gap-8', className)} {...props}>
       {items}
     </div>
   );

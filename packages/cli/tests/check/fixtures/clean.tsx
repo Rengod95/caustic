@@ -8,10 +8,10 @@ import {
 
 function SettingRow({ title, detail }: { title: string; detail: string }) {
   return (
-    <div className="flex items-center justify-between gap-4 py-3">
-      <div className="grid gap-0.5">
-        <span className="text-ui-strong text-text-primary">{title}</span>
-        <span className="text-ui text-text-secondary">{detail}</span>
+    <div className="flex items-center justify-between gap-16 py-12">
+      <div className="grid gap-2">
+        <span className="text-body font-medium text-text-primary">{title}</span>
+        <span className="text-body text-text-secondary">{detail}</span>
       </div>
       <Switch aria-label={title} defaultChecked />
     </div>
@@ -21,7 +21,7 @@ function SettingRow({ title, detail }: { title: string; detail: string }) {
 export function Clean({ dense }: { dense?: boolean }) {
   const [role, setRole] = useState('editor');
   return (
-    <div className={cn('grid gap-4 p-4', dense && 'gap-2')} style={{ '--swatch': 'var(--cs-color-accent-solid)' } as React.CSSProperties}>
+    <div className={cn('grid gap-16 p-16', dense && 'gap-8')} style={{ '--swatch': 'var(--cs-color-accent-solid)' } as React.CSSProperties}>
       <Card variant="surface" size="md">
         <CardHeader>
           <CardTitle>Workspace</CardTitle>
@@ -53,7 +53,7 @@ export function Clean({ dense }: { dense?: boolean }) {
           <TabsTrigger value="billing">Billing</TabsTrigger>
         </TabsList>
         <TabsContent value="members">
-          <span className="border-[1px] border-border-subtle bg-(--swatch) p-[var(--cs-space-4)]">Members</span>
+          <span className="border-[1px] border-border-subtle bg-(--swatch) p-[var(--cs-space-16)]">Members</span>
         </TabsContent>
       </Tabs>
     </div>

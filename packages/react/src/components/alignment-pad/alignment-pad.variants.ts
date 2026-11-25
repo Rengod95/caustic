@@ -7,17 +7,17 @@ import { cva, type VariantProps } from 'class-variance-authority';
 //                   the selected bars (accent by default: the own look).
 //   radius / shadow the well (lg, flat). size: the pad box, lg = the own 96px; md 72, sm 64, xs 48 (dense: cells under 24px).
 export const alignmentPadVariants = cva(
-  'group/pad grid shrink-0 grid-cols-3 grid-rows-3 rounded-lg bg-neutral-well font-ui shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] aria-disabled:pointer-events-none aria-disabled:bg-disabled-fill aria-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
+  'group/pad grid shrink-0 grid-cols-3 grid-rows-3 rounded-md bg-neutral-well font-ui shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] aria-disabled:pointer-events-none aria-disabled:bg-disabled-fill aria-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
   {
     variants: {
       variant: { solid: '', soft: '', outline: '', ghost: '' },
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       radius: {
-        none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: '',
-        xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full',
+        none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: '',
+        xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
       },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-      size: { xs: 'size-12 gap-px p-1', sm: 'size-16 gap-0.5 p-1', md: 'size-18 gap-0.5 p-1.25', lg: 'size-pad-box gap-0.5 p-1.5' },
+      size: { xs: 'size-48 gap-px p-4', sm: 'size-64 gap-2 p-4', md: 'size-72 gap-2 p-6', lg: 'size-pad-box gap-2 p-6' },
     },
     compoundVariants: [
       { variant: 'solid', tone: 'neutral', className: 'bg-surface-base' },
@@ -66,8 +66,8 @@ export const alignmentPadCell = cva([
 export const alignmentPadMark = cva('relative block transition-colors duration-quick ease-standard', {
   variants: {
     checked: {
-      false: 'size-1 rounded-full bg-neutral-graphic group-aria-disabled/pad:bg-disabled-border',
-      true: 'rounded-2xs bg-accent-solid before:absolute before:rounded-2xs before:bg-accent-solid after:absolute after:rounded-2xs after:bg-accent-solid group-aria-disabled/pad:bg-disabled-text group-aria-disabled/pad:before:bg-disabled-text group-aria-disabled/pad:after:bg-disabled-text',
+      false: 'size-4 rounded-full bg-neutral-graphic group-aria-disabled/pad:bg-disabled-border',
+      true: 'rounded-xs bg-accent-solid before:absolute before:rounded-xs before:bg-accent-solid after:absolute after:rounded-xs after:bg-accent-solid group-aria-disabled/pad:bg-disabled-text group-aria-disabled/pad:before:bg-disabled-text group-aria-disabled/pad:after:bg-disabled-text',
     },
     orientation: { row: '', column: '' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
@@ -88,8 +88,8 @@ export const alignmentPadMark = cva('relative block transition-colors duration-q
     { checked: true, tone: 'danger', className: 'bg-danger-solid before:bg-danger-solid after:bg-danger-solid' },
     { checked: true, tone: 'info', className: 'bg-info-solid before:bg-info-solid after:bg-info-solid' },
     { checked: true, tone: 'agent', className: 'bg-agent-solid before:bg-agent-solid after:bg-agent-solid' },
-    { checked: true, orientation: 'row', className: 'h-3 w-0.5 before:-left-1 before:h-3 before:w-0.5 after:-right-1 after:h-3 after:w-0.5' },
-    { checked: true, orientation: 'column', className: 'h-0.5 w-3 before:-top-1 before:h-0.5 before:w-3 after:-bottom-1 after:h-0.5 after:w-3' },
+    { checked: true, orientation: 'row', className: 'h-12 w-2 before:-left-4 before:h-12 before:w-2 after:-right-4 after:h-12 after:w-2' },
+    { checked: true, orientation: 'column', className: 'h-2 w-12 before:-top-4 before:h-2 before:w-12 after:-bottom-4 after:h-2 after:w-12' },
   ],
   defaultVariants: { checked: false, orientation: 'row', tone: 'accent' },
 });

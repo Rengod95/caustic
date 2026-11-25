@@ -23,7 +23,7 @@ export default defineFixture({
     const { binding, onUnbind, onPick, disabled, reserved, options, value, placeholder, onValueChange, unbindDisabled, ...rest } = props as Partial<InspectorBindingsProps> & Pick<InspectorBindingsRowProps, 'binding' | 'onUnbind' | 'onPick' | 'disabled' | 'reserved' | 'options' | 'value' | 'placeholder' | 'onValueChange' | 'unbindDisabled'>;
     return <InspectorBindings addLabel="Bind a property" {...rest}>{rows({ binding, onUnbind, onPick, disabled, reserved, options, value, placeholder, onValueChange, unbindDisabled })}</InspectorBindings>;
   },
-  frame: children => <div className="w-90">{children}</div>,
+  frame: children => <div className="w-360">{children}</div>,
   examples: {
     'foundation-bindings': () => <InspectorBindings addLabel="Bind a property">{rows()}</InspectorBindings>,
   },

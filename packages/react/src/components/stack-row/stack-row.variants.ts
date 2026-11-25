@@ -5,7 +5,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 // outline row. radius / shadow shape the row (null when unset keeps md and flat). size steps the row height (field-
 // compact sm / md / lg; control-md at xs) and the label type (md = 36px / ui-sm, today).
 export const stackRowVariants = cva(
-  'animate-rise transition-control group/stack-row grid grid-cols-[auto_1fr_auto_auto] items-center gap-1.5 rounded-md pl-1 pr-0.5 font-ui',
+  'animate-rise transition-control group/stack-row grid grid-cols-[auto_1fr_auto_auto] items-center gap-6 rounded-sm pl-4 pr-2 font-ui',
   {
     variants: {
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
@@ -16,8 +16,8 @@ export const stackRowVariants = cva(
         ghost: 'hover:bg-neutral-hover',
       },
       radius: {
-        none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg',
-        xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full',
+        none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
+        xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
       },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
       size: { xs: 'h-control-md', sm: 'h-field-compact-sm', md: 'h-field-compact-md', lg: 'h-field-compact-lg' },
@@ -56,26 +56,26 @@ export const stackRowLeadVariants = cva('inline-flex shrink-0 transition-control
   defaultVariants: { lead: 'swatch' },
 });
 
-export const stackRowLabelVariants = cva('transition-control flex min-w-0 items-baseline gap-1.5 overflow-hidden whitespace-nowrap font-normal text-text-primary group-data-[state=hidden]/stack-row:text-disabled-text', {
-  variants: { size: { xs: 'text-ui-xs', sm: 'text-ui-sm', md: 'text-ui-sm', lg: 'text-ui-md' } },
+export const stackRowLabelVariants = cva('transition-control flex min-w-0 items-baseline gap-6 overflow-hidden whitespace-nowrap font-normal text-text-primary group-data-[state=hidden]/stack-row:text-disabled-text', {
+  variants: { size: { xs: 'text-caption', sm: 'text-small font-medium', md: 'text-small font-medium', lg: 'text-body font-medium' } },
   defaultVariants: { size: 'md' },
 });
 
 export const stackRowTitleVariants = cva('truncate font-normal text-text-primary group-data-[state=hidden]/stack-row:text-disabled-text', {
   variants: {
-    mono: { true: 'font-mono text-mono-md', false: '' },
+    mono: { true: 'font-mono text-code-sm', false: '' },
     size: { xs: '', sm: '', md: '', lg: '' },
   },
   compoundVariants: [
-    { mono: false, size: 'xs', className: 'text-ui-xs' },
-    { mono: false, size: ['sm', 'md'], className: 'text-ui-sm' },
-    { mono: false, size: 'lg', className: 'text-ui-md' },
+    { mono: false, size: 'xs', className: 'text-caption' },
+    { mono: false, size: ['sm', 'md'], className: 'text-small font-medium' },
+    { mono: false, size: 'lg', className: 'text-body font-medium' },
   ],
   defaultVariants: { mono: false, size: 'md' },
 });
 
 // Tabular figures so values like "24 px" do not shift from row to row (owner 2026-10-28, C).
-export const stackRowMetaVariants = cva('shrink-0 text-hint tabular-nums text-text-tertiary group-data-[state=hidden]/stack-row:text-disabled-text');
+export const stackRowMetaVariants = cva('shrink-0 text-caption tabular-nums text-text-tertiary group-data-[state=hidden]/stack-row:text-disabled-text');
 
 // A hidden layer pins the actions (pinned: always visible), so it can be shown again. A touch screen has no hover, so on a
 // coarse pointer the actions are always shown (owner 2026-10-28, B).

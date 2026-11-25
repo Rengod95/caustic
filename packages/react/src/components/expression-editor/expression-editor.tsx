@@ -130,7 +130,7 @@ export function ExpressionEditor({
               <div id={panelId} className={expressionEditorPanelVariants()}>
                 <div data-slot="expression-editor-raw-input">
                   <Textarea
-                    rows={8} maxLength={maxLength} spellCheck={false} aria-label={rawLabel} className="font-mono text-mono"
+                    rows={8} maxLength={maxLength} spellCheck={false} aria-label={rawLabel} className="font-mono text-code"
                     value={text} invalid={hasError} disabled={disabled} aria-describedby={hasError ? errorId : undefined}
                     onValueChange={setText}
                   />

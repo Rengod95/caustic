@@ -36,8 +36,8 @@ export const sidePanelVariants = cva(
         wide: '[--side-panel-w:var(--cs-studio-pane-max)]',
       },
       radius: {
-        none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg',
-        xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': '', '4xl': 'rounded-4xl', full: 'rounded-full',
+        none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
+        xl: 'rounded-md', '2xl': 'rounded-md', '3xl': '', '4xl': 'rounded-xl', full: 'rounded-full',
       },
       shadow: {
         none: '[--cs-shadow:none] shadow-none', '1': 'glass-shadow-1 shadow-1', '2': '', '3': 'glass-shadow-3 shadow-3',
@@ -77,10 +77,10 @@ export const sidePanelVariants = cva(
  * Header row. size steps its height and the title (md = control-xl 48 / title-4, today). The component passes
  * dividers only once the body has scrolled, so the hairline never doubles a first row's own line at rest.
  */
-export const sidePanelHeaderVariants = cva('group/side-panel-header flex flex-none items-center gap-2 border-b px-inset-regular-x transition-colors duration-quick ease-standard', {
+export const sidePanelHeaderVariants = cva('group/side-panel-header flex flex-none items-center gap-8 border-b px-inset-regular-x transition-colors duration-quick ease-standard', {
   variants: {
     dividers: { true: 'border-border-subtle', false: 'border-transparent' },
-    size: { xs: 'min-h-control-md py-1', sm: 'min-h-control-lg py-1.5', md: 'min-h-control-xl py-2', lg: 'min-h-control-xl py-2.5' },
+    size: { xs: 'min-h-control-md py-4', sm: 'min-h-control-lg py-6', md: 'min-h-control-xl py-8', lg: 'min-h-control-xl py-10' },
   },
   defaultVariants: { dividers: true, size: 'md' },
 });
@@ -92,14 +92,14 @@ export const sidePanelHeaderVariants = cva('group/side-panel-header flex flex-no
 export const sidePanelCollapseClass = 'transition-control opacity-0 group-hover/side-panel-header:opacity-100 group-focus-within/side-panel-header:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100';
 
 export const sidePanelTitleVariants = cva('min-w-0 flex-1 truncate font-ui text-text-primary', {
-  variants: { size: { xs: 'text-ui-strong', sm: 'text-ui-md', md: 'text-title-4', lg: 'text-title-3' } },
+  variants: { size: { xs: 'text-body font-medium', sm: 'text-body font-medium', md: 'text-title-sm', lg: 'text-title-sm' } },
   defaultVariants: { size: 'md' },
 });
 
-export const sidePanelFooterVariants = cva('flex flex-none items-center gap-2 border-t px-inset-regular-x', {
+export const sidePanelFooterVariants = cva('flex flex-none items-center gap-8 border-t px-inset-regular-x', {
   variants: {
     dividers: { true: 'border-border-subtle', false: 'border-transparent' },
-    size: { xs: 'py-1.5', sm: 'py-2', md: 'py-3', lg: 'py-3.5' },
+    size: { xs: 'py-6', sm: 'py-8', md: 'py-12', lg: 'py-14' },
   },
   defaultVariants: { dividers: true, size: 'md' },
 });

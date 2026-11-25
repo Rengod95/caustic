@@ -166,7 +166,7 @@ export function Composer({
           className={running ? composerStopVariants() : undefined} onClick={running ? () => onStop?.() : undefined}
         >
           <ArrowUp className={composerSwapGlyphVariants({ active: !running })} />
-          <span aria-hidden className={cn('block size-stop-glyph rounded-2xs bg-current', composerSwapGlyphVariants({ active: running }))} />
+          <span aria-hidden className={cn('block size-stop-glyph rounded-xs bg-current', composerSwapGlyphVariants({ active: running }))} />
         </IconButton>
       </div>
     </form>

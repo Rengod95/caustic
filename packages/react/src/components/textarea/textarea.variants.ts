@@ -6,7 +6,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 // The invalid and readonly looks apply only while enabled, so a disabled field drops its tone and shows the disabled axis.
 export const textareaVariants = cva(
   [
-    'grid min-w-0 cursor-text rounded-xl transition-control',
+    'grid min-w-0 cursor-text rounded-md transition-control',
     'focus-within:bg-neutral-well focus-within:shadow-[var(--cs-focus-field)] hover:focus-within:shadow-[var(--cs-focus-field)]',
     'data-[invalid]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-border-strong)] data-[invalid]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-border-strong),var(--cs-focus)]',
     'data-[readonly]:not-data-[disabled]:bg-bg-inset data-[readonly]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[readonly]:focus-within:shadow-[var(--cs-focus-field)]',
@@ -35,9 +35,9 @@ export const textareaVariants = cva(
         ghost: 'bg-transparent',
       },
       // sm and xs: the specimen's inspector field is a textarea with the browser's 2px default padding; the 2px frame reproduces it.
-      size: { xs: 'p-0.5', sm: 'p-0.5', md: '', lg: '' },
+      size: { xs: 'p-2', sm: 'p-2', md: '', lg: '' },
         // The default key keeps the component's own corner and shadow (''); every other key sets that token (the radiusClass / shadowClass names of common-props.ts, written out so Tailwind, which scans ./components only, generates them).
-        radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: '', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+        radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: '', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
         shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     },
     defaultVariants: { tone: 'neutral', variant: 'outline', size: 'md', radius: 'xl', shadow: 'none' },
@@ -49,10 +49,10 @@ export const textareaControlVariants = cva(
   {
     variants: {
       size: {
-        xs: 'resize-none px-2 py-1.5 text-ui-sm',
-        sm: 'resize-none px-2.5 py-2 text-ui',
-        md: 'min-h-textarea-min resize-y px-3 py-2.5 text-ui-relaxed',
-        lg: 'min-h-textarea-min resize-y px-4 py-3 text-ui-lg',
+        xs: 'resize-none px-8 py-6 text-small font-medium',
+        sm: 'resize-none px-10 py-8 text-body',
+        md: 'min-h-textarea-min resize-y px-12 py-10 text-body',
+        lg: 'min-h-textarea-min resize-y px-16 py-12 text-body font-medium',
       },
     },
     defaultVariants: { size: 'md' },

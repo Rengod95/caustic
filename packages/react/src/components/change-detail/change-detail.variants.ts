@@ -13,17 +13,17 @@ export const changeDetailVariants = cva('m-0 grid list-none p-0', {
 /** Explicit radius and elevation of the list, applied after it so an explicit value wins. */
 export const changeDetailShapeVariants = cva('', {
   variants: {
-    radius: { none: '', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { 'none': '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
   defaultVariants: { radius: 'none', shadow: 'none' },
 });
 
 /** One change: 1px divider above every row but the first (border.subtle, or the tone border slot). */
-export const changeDetailItemVariants = cva('grid grid-cols-[auto_1fr] gap-1 border-t border-border-subtle first:border-t-0', {
+export const changeDetailItemVariants = cva('grid grid-cols-[auto_1fr] gap-4 border-t border-border-subtle first:border-t-0', {
   variants: {
     tone: { neutral: '', accent: 'border-accent-border', success: 'border-success-border', warning: 'border-warning-border', danger: 'border-danger-border', info: 'border-info-border', agent: 'border-agent-border' },
-    size: { xs: 'py-1', sm: 'py-1.5', md: 'py-2', lg: 'py-2.5' },
+    size: { xs: 'py-4', sm: 'py-6', md: 'py-8', lg: 'py-10' },
   },
   defaultVariants: { tone: 'neutral', size: 'md' },
 });
@@ -31,7 +31,7 @@ export const changeDetailItemVariants = cva('grid grid-cols-[auto_1fr] gap-1 bor
 /** Change tag: soft status tint by kind (mod info, add success, del danger); variant changes its emphasis, never its tone.
  *  A 32px (space-8) minimum width, not a fixed one: MOD, ADD and DEL centre in the same column so every path starts on one
  *  line, and a longer label can still grow. */
-export const changeDetailKindVariants = cva('mr-1 inline-grid min-w-8 place-items-center self-start rounded-xs px-1.5 text-micro', {
+export const changeDetailKindVariants = cva('mr-4 inline-grid min-w-32 place-items-center self-start rounded-xs px-6 text-caption font-semibold', {
   variants: {
     kind: {
       mod: 'bg-info-soft text-info-text',
@@ -39,7 +39,7 @@ export const changeDetailKindVariants = cva('mr-1 inline-grid min-w-8 place-item
       del: 'bg-danger-soft text-danger-text',
     },
     variant: { soft: '', solid: '', outline: '', ghost: '' },
-    size: { xs: 'h-4', sm: 'h-4', md: 'h-control-compact-2xs', lg: 'h-control-compact-xs' },
+    size: { xs: 'h-16', sm: 'h-16', md: 'h-control-compact-2xs', lg: 'h-control-compact-xs' },
   },
   compoundVariants: [
     { kind: 'mod', variant: 'solid', class: 'bg-info-solid text-info-on' },
@@ -58,17 +58,17 @@ export type ChangeDetailKindProps = VariantProps<typeof changeDetailKindVariants
 
 /** Machine values are mono; size steps the mono role (xs mono-micro, sm mono-sm, md mono-md, lg mono-lg). */
 export const changeDetailPathVariants = cva('font-normal text-text-primary', {
-  variants: { size: { xs: 'font-mono text-mono-micro', sm: 'font-mono text-mono-sm', md: 'font-mono text-mono-md', lg: 'font-mono text-mono-lg' } },
+  variants: { size: { xs: 'font-mono text-code-sm', sm: 'font-mono text-code-sm', md: 'font-mono text-code-sm', lg: 'font-mono text-title-lg' } },
   defaultVariants: { size: 'md' },
 });
-export const changeDetailValuesVariants = cva('col-start-2 flex flex-wrap items-center gap-1.5 font-normal', {
-  variants: { size: { xs: 'font-mono text-mono-micro', sm: 'font-mono text-mono-sm', md: 'font-mono text-mono-md', lg: 'font-mono text-mono-lg' } },
+export const changeDetailValuesVariants = cva('col-start-2 flex flex-wrap items-center gap-6 font-normal', {
+  variants: { size: { xs: 'font-mono text-code-sm', sm: 'font-mono text-code-sm', md: 'font-mono text-code-sm', lg: 'font-mono text-title-lg' } },
   defaultVariants: { size: 'md' },
 });
-export const changeDetailFromVariants = cva('inline-flex items-center gap-1 rounded-xs bg-diff-remove-bg px-1.25 py-px text-diff-remove-text');
-export const changeDetailToVariants = cva('inline-flex items-center gap-1 rounded-xs bg-diff-add-bg px-1.25 py-px text-diff-add-text no-underline');
+export const changeDetailFromVariants = cva('inline-flex items-center gap-4 rounded-xs bg-diff-remove-bg px-6 py-px text-diff-remove-text');
+export const changeDetailToVariants = cva('inline-flex items-center gap-4 rounded-xs bg-diff-add-bg px-6 py-px text-diff-add-text no-underline');
 export const changeDetailArrowVariants = cva('inline-flex size-icon-sm shrink-0 text-text-tertiary [&_svg]:size-full', {
   variants: { tone: { neutral: '', accent: 'text-accent-graphic', success: 'text-success-graphic', warning: 'text-warning-graphic', danger: 'text-danger-graphic', info: 'text-info-graphic', agent: 'text-agent-graphic' } },
   defaultVariants: { tone: 'neutral' },
 });
-export const changeDetailSwatchVariants = cva('size-2.5 shrink-0 rounded-xs bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]');
+export const changeDetailSwatchVariants = cva('size-10 shrink-0 rounded-xs bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]');

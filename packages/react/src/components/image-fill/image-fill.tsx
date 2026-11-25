@@ -166,8 +166,8 @@ export function ImageFill({
         <Button data-slot="image-fill-replace" tone="secondary" size={size === 'lg' ? 'sm' : 'xs'} disabled={disabled} iconStart={<Upload aria-hidden />} onClick={() => onReplace?.()}>{labels.replace}</Button>
       </div>
       <div data-slot="image-fill-file" className={imageFillFileVariants()}>
-        <span data-slot="image-fill-file-name" className="min-w-0 truncate font-mono text-mono text-text-tertiary">{fileName}</span>
-        <span data-slot="image-fill-file-meta" className="flex-none whitespace-nowrap text-ui-sm font-normal text-text-tertiary">{fileMeta}</span>
+        <span data-slot="image-fill-file-name" className="min-w-0 truncate font-mono text-code text-text-tertiary">{fileName}</span>
+        <span data-slot="image-fill-file-meta" className="flex-none whitespace-nowrap text-small font-normal text-text-tertiary">{fileMeta}</span>
       </div>
     </div>
   );

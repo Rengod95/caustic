@@ -42,11 +42,11 @@ const status = (value: string): ReactNode => {
 const renderCell = (row: TableRow, column: TableColumn): ReactNode => {
   if (column.key === 'member') {
     return (
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center gap-10">
         {avatarOf(row.id)}
         <div>
           <b className="block font-medium">{String(row.member)}</b>
-          <span className="text-ui-sm font-normal text-text-tertiary [[aria-selected=true]_&]:text-text-secondary">{String(row.email)}</span>
+          <span className="text-small font-normal text-text-tertiary [[aria-selected=true]_&]:text-text-secondary">{String(row.email)}</span>
         </div>
       </div>
     );

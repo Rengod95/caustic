@@ -10,9 +10,9 @@ export default defineFixture({
         <TabsTrigger value="components" count="42">Components</TabsTrigger>
         <TabsTrigger value="assets">Assets</TabsTrigger>
       </TabsList>
-      <TabsContent value="tokens" className="pt-3 text-ui text-text-secondary">Color, type and space tokens.</TabsContent>
-      <TabsContent value="components" className="pt-3 text-ui text-text-secondary">Buttons, fields and menus.</TabsContent>
-      <TabsContent value="assets" className="pt-3 text-ui text-text-secondary">Icons and images.</TabsContent>
+      <TabsContent value="tokens" className="pt-12 text-body text-text-secondary">Color, type and space tokens.</TabsContent>
+      <TabsContent value="components" className="pt-12 text-body text-text-secondary">Buttons, fields and menus.</TabsContent>
+      <TabsContent value="assets" className="pt-12 text-body text-text-secondary">Icons and images.</TabsContent>
     </Tabs>
   ),
   examples: {},

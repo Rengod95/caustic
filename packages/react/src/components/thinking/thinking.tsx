@@ -23,7 +23,7 @@ export function Thinking({ open, defaultOpen = false, onOpenChange, status, labe
   const [isOpen, setOpen] = useControllableState({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });
   const bodyId = useId();
   return (
-    <div data-slot="thinking" data-state={isOpen ? 'open' : 'closed'} data-status={status ?? 'thinking'} className={cn('rounded-xl', thinkingVariants({ tone, variant, radius, shadow }), className)} {...props}>
+    <div data-slot="thinking" data-state={isOpen ? 'open' : 'closed'} data-status={status ?? 'thinking'} className={cn('rounded-md', thinkingVariants({ tone, variant, radius, shadow }), className)} {...props}>
       <button
         type="button"
         data-slot="thinking-summary"
@@ -39,7 +39,7 @@ export function Thinking({ open, defaultOpen = false, onOpenChange, status, labe
         // Kept mounted and opened by reveal; the clip has no margin or padding, so a closed body takes no height.
         <div data-state={isOpen ? 'open' : 'closed'} inert={!isOpen || undefined} aria-hidden={!isOpen || undefined} className="reveal">
           <div>
-            <div id={bodyId} data-slot="thinking-body" className="ml-1.5 mt-1 border-l border-(color:--tone-rule) py-0.5 pl-3.5 pr-0 font-voice text-thought italic tracking-[var(--cs-text-voice-tracking)] text-text-secondary">{children}</div>
+            <div id={bodyId} data-slot="thinking-body" className="ml-6 mt-4 border-l border-(color:--tone-rule) py-2 pl-14 pr-0 font-voice text-prose italic tracking-[var(--cs-text-prose-tracking)] text-text-secondary">{children}</div>
           </div>
         </div>
       )}

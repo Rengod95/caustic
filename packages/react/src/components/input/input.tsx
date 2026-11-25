@@ -56,7 +56,7 @@ export function Input({ size, tone, variant: variantProp, appearance, radius, sh
         aria-required={field?.required || undefined}
         disabled={isDisabled}
         readOnly={readOnly}
-        className={cn('h-full w-full min-w-0 flex-1 border-0 bg-transparent px-0.5 text-text-primary outline-none placeholder:text-text-placeholder in-data-[readonly]:not-disabled:text-text-secondary disabled:text-disabled-text disabled:placeholder:text-disabled-text', addons && 'px-3', className)}
+        className={cn('h-full w-full min-w-0 flex-1 border-0 bg-transparent px-2 text-text-primary outline-none placeholder:text-text-placeholder in-data-[readonly]:not-disabled:text-text-secondary disabled:text-disabled-text disabled:placeholder:text-disabled-text', addons && 'px-12', className)}
         onChange={e => { onChange?.(e); onValueChange?.(e.target.value); }}
         {...props}
       />

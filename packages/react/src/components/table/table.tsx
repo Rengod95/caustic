@@ -56,7 +56,7 @@ export interface TableProps extends Omit<ComponentProps<'div'>, 'children'>, Com
   maxHeight?: number;
 }
 
-const pageButton = 'inline-flex h-control-md min-w-control-md items-center justify-center gap-1 rounded-md px-2 text-ui tabular-nums text-text-secondary outline-none transition-control press hover:bg-neutral-hover hover:text-text-primary focus-visible:shadow-focus [&_svg]:size-icon-sm';
+const pageButton = 'inline-flex h-control-md min-w-control-md items-center justify-center gap-4 rounded-sm px-8 text-body tabular-nums text-text-secondary outline-none transition-control press hover:bg-neutral-hover hover:text-text-primary focus-visible:shadow-focus [&_svg]:size-icon-sm';
 /** The current page is the segment thumb (control family, §4 B2): control-raised fill and the control edge, control-raised-hover under the pointer; focus keeps the edge. */
 const pageCurrent = 'bg-control-raised font-semibold text-text-primary shadow-[inset_0_0_0_1px_var(--cs-color-control-edge)] hover:bg-control-raised-hover focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-control-edge),var(--cs-focus)]';
 
@@ -103,13 +103,13 @@ export function Table({
       className={cn(tableVariants({ tone, variant, radius, shadow }), className)}
       {...props}
     >
-      {toolbar != null && <div data-slot="table-toolbar" className="flex flex-wrap items-center gap-2 border-b border-border-subtle px-3 py-2.5">{toolbar}</div>}
+      {toolbar != null && <div data-slot="table-toolbar" className="flex flex-wrap items-center gap-8 border-b border-border-subtle px-12 py-10">{toolbar}</div>}
       <div
         data-slot="table-scroll"
         style={maxHeight == null ? undefined : { '--table-max-h': `${maxHeight}px` } as CSSProperties}
         className={cn('overflow-x-auto', maxHeight != null && 'max-h-(--table-max-h) overflow-y-auto')}
       >
-        <table data-slot="table-grid" className="w-full min-w-table-min-w border-collapse text-ui">
+        <table data-slot="table-grid" className="w-full min-w-table-min-w border-collapse text-body">
           <thead data-slot="table-head">
             <tr>
               {selectable && (
@@ -133,7 +133,7 @@ export function Table({
                     {col.sortable ? (
                       <button
                         type="button" data-slot="table-sort"
-                        className="inline-flex items-center gap-1 rounded-xs text-inherit outline-none transition-control press hover:text-text-primary focus-visible:shadow-focus [&_svg]:size-icon-sm [&_svg]:shrink-0"
+                        className="inline-flex items-center gap-4 rounded-xs text-inherit outline-none transition-control press hover:text-text-primary focus-visible:shadow-focus [&_svg]:size-icon-sm [&_svg]:shrink-0"
                         onClick={() => onSortChange?.({ key: col.key, direction: active === 'ascending' ? 'descending' : 'ascending' })}
                       >
                         {col.header}<Glyph aria-hidden />
@@ -142,7 +142,7 @@ export function Table({
                   </th>
                 );
               })}
-              {rowActions && <th data-slot="table-heading" scope="col" className={cn(heading, 'w-10')}><span className="sr-only">Actions</span></th>}
+              {rowActions && <th data-slot="table-heading" scope="col" className={cn(heading, 'w-40')}><span className="sr-only">Actions</span></th>}
             </tr>
           </thead>
           <tbody data-slot="table-body">
@@ -173,10 +173,10 @@ export function Table({
         </table>
       </div>
       {hasFooter && (
-        <div data-slot="table-footer" className="flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle px-3 py-2 text-ui-sm font-normal text-text-tertiary">
+        <div data-slot="table-footer" className="flex flex-wrap items-center justify-between gap-8 border-t border-border-subtle px-12 py-8 text-small font-normal text-text-tertiary">
           {footerSummary != null ? <span data-slot="table-summary">{footerSummary}</span> : <span />}
           {pager && (
-            <nav data-slot="table-pager" aria-label={pagerLabel} className="flex flex-wrap items-center gap-1">
+            <nav data-slot="table-pager" aria-label={pagerLabel} className="flex flex-wrap items-center gap-4">
               <button type="button" data-slot="table-page-prev" aria-label="Previous page" className={pageButton} onClick={() => onPageChange?.(Math.max(1, page - 1))}><ChevronLeft aria-hidden /></button>
               {Array.from({ length: pageCount }, (_, i) => i + 1).map(n => (
                 <button

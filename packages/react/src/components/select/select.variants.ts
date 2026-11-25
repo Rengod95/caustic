@@ -38,7 +38,7 @@ export const selectListboxVariants = cva('', {
  */
 export const selectTriggerVariants = cva('', {
   variants: {
-    size: { xs: 'h-field-xs rounded-lg px-2.5 text-ui-dense', sm: 'h-field-sm', md: '', lg: 'h-field-lg text-ui-lg' },
+    size: { xs: 'h-field-xs rounded-md px-10 text-body', sm: 'h-field-sm', md: '', lg: 'h-field-lg text-body font-medium' },
   },
   defaultVariants: { size: 'md' },
 });

@@ -20,14 +20,14 @@ const at = (x: number, y: number) => ({ '--x': `${x}px`, '--y': `${y}px` }) as C
 export default defineFixture({
   id: 'canvas-selection',
   // The canvas host positions the overlay; the frame stands in for it.
-  frame: children => <div className="relative h-32 w-64 overflow-hidden rounded-xl bg-bg-canvas">{children}</div>,
+  frame: children => <div className="relative h-128 w-256 overflow-hidden rounded-md bg-bg-canvas">{children}</div>,
   render: props => <CanvasSelection rect={{ left: 40, top: 30, width: 180, height: 44 }} label="180 × 44" {...(props as CanvasSelectionProps)} />,
   examples: {
     // The canvas host is scaffolding (like a frame): a positioned box over the canvas grid. Every child is absolutely
     // placed, so the host needs its own width: 848 (the recorded example width). Without it the host collapsed to 0px
     // wide in any shrink-to-fit parent (the review page's grid with justify-items-start) and the example disappeared.
     'overlay-set': () => (
-      <div className="canvas-grid relative h-105 w-212 overflow-hidden rounded-2xl">
+      <div className="canvas-grid relative h-420 w-848 overflow-hidden rounded-md">
         <CanvasRuler orientation="corner" />
         <CanvasRuler orientation="horizontal" marks={marksH} band={{ start: 338, size: 180, startLabel: '258', endLabel: '438' }} />
         <CanvasRuler orientation="vertical" marks={marksV} band={{ start: 168, size: 44, startLabel: '108', endLabel: '152' }} />
@@ -45,7 +45,7 @@ export default defineFixture({
         <CanvasGuide kind="measure" orientation="vertical" rect={{ left: 428, top: 64, height: 104 }}>104</CanvasGuide>
         <div className="absolute top-(--y) left-(--x) z-10" style={at(452, 112)}>
           <FloatingBar label="Selection actions" size="sm">
-            <Button tone="agent" size="xs" shape="pill" iconStart={<WandSparkles />} className="mr-0.5">Ask Caustic</Button>
+            <Button tone="agent" size="xs" shape="pill" iconStart={<WandSparkles />} className="mr-2">Ask Caustic</Button>
             <FloatingBarSeparator />
             <FloatingBarItem aria-label="Create component" icon={<Component />} />
             <FloatingBarItem aria-label="Auto layout" icon={<LayoutPanelLeft />} />
@@ -54,10 +54,10 @@ export default defineFixture({
         </div>
         <CanvasSelection mode="marquee" rect={{ left: 700, top: 250, width: 120, height: 90 }} />
         <CanvasSelection mode="draw" label="150 × 96" rect={{ left: 720, top: 84, width: 150, height: 96 }} />
-        <div className="absolute top-8.5 right-3.5 z-20">
+        <div className="absolute top-34 right-14 z-20">
           <ZoomControl value="100%" appearance="glass" label="Zoom" zoomOutLabel="Zoom out" zoomInLabel="Zoom in" />
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-3.5 z-20 flex justify-center">
+        <div className="pointer-events-none absolute inset-x-0 bottom-14 z-20 flex justify-center">
           <CanvasHint>
             <CanvasHintItem keys="⇧">constrain</CanvasHintItem>
             <CanvasHintItem keys="⌥">from center</CanvasHintItem>

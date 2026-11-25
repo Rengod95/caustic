@@ -167,12 +167,12 @@ export function CardOrb({ className, ...props }: ComponentProps<'span'>) {
 
 /** Grid that stacks eyebrow, title and description with a 2px gap. */
 export function CardHeading({ className, ...props }: ComponentProps<'div'>) {
-  return <div data-slot="card-heading" className={cn('grid min-w-0 flex-1 gap-0.5', className)} {...props} />;
+  return <div data-slot="card-heading" className={cn('grid min-w-0 flex-1 gap-2', className)} {...props} />;
 }
 
 /** Uppercase caption above the title, one step quieter than the description (text.tertiary) so it does not compete with the title. */
 export function CardEyebrow({ className, ...props }: ComponentProps<'span'>) {
-  return <span data-slot="card-eyebrow" className={cn('block font-ui text-caption uppercase text-text-tertiary', className)} {...props} />;
+  return <span data-slot="card-eyebrow" className={cn('block font-ui text-caption font-medium uppercase text-text-tertiary', className)} {...props} />;
 }
 
 export interface CardTitleProps extends ComponentProps<'span'>, CardTitleVariantProps {
@@ -188,7 +188,7 @@ export function CardTitle({ as, titleSize, className, ...props }: CardTitleProps
 
 /** One sentence under the title. */
 export function CardDescription({ className, ...props }: ComponentProps<'span'>) {
-  return <span data-slot="card-description" className={cn('block font-ui text-ui-dense text-text-secondary', className)} {...props} />;
+  return <span data-slot="card-description" className={cn('block font-ui text-body text-text-secondary', className)} {...props} />;
 }
 
 /**
@@ -199,7 +199,7 @@ export function CardTrailing({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div
       data-slot="card-trailing"
-      className={cn('flex flex-none items-center -mt-0.5 has-[[data-slot=icon-button]]:-mt-1 has-[[data-slot=icon-button]]:-mr-1.5', className)}
+      className={cn('flex flex-none items-center -mt-2 has-[[data-slot=icon-button]]:-mt-4 has-[[data-slot=icon-button]]:-mr-6', className)}
       {...props}
     />
   );
@@ -207,7 +207,7 @@ export function CardTrailing({ className, ...props }: ComponentProps<'div'>) {
 
 /** Secondary-colored content grid (primary on the reading surface card). Bleed rows with a negative inline margin equal to the inset. */
 export function CardBody({ className, ...props }: ComponentProps<'div'>) {
-  return <div data-slot="card-body" className={cn('grid min-w-0 gap-2.5 font-ui text-ui-relaxed text-text-secondary [&_p]:m-0', cardAboveCoverVariants(), className)} {...props} />;
+  return <div data-slot="card-body" className={cn('grid min-w-0 gap-10 font-ui text-body text-text-secondary [&_p]:m-0', cardAboveCoverVariants(), className)} {...props} />;
 }
 
 /** Inset surface panel of a well card, holding the content (a body: 10px gap). Bleed list rows with a negative inline margin equal to the inset. */
@@ -248,7 +248,7 @@ export interface CardMetaProps extends ComponentProps<'span'> {
 
 /** Tertiary 12px line with an optional 14px icon. Valid in a footer or a header. */
 export function CardMeta({ href, className, ...props }: CardMetaProps) {
-  const cls = cn('inline-flex items-center gap-1.5 font-ui text-ui-sm font-normal text-text-tertiary [&_svg]:size-icon-sm', className);
+  const cls = cn('inline-flex items-center gap-6 font-ui text-small font-normal text-text-tertiary [&_svg]:size-icon-sm', className);
   if (href != null) return <a data-slot="card-meta" href={href} className={cn(cls, 'outline-none focus-visible:shadow-focus')} {...(props as ComponentProps<'a'>)} />;
   return <span data-slot="card-meta" className={cls} {...props} />;
 }
@@ -302,12 +302,12 @@ export function CardImage({ className, alt = '', ...props }: CardImageProps) {
 
 /** Cover layout: a Badge pinned 12px from the top-left corner. */
 export function CardCoverTag({ className, ...props }: BadgeProps) {
-  return <Badge data-slot="card-cover-tag" className={cn('absolute left-3 top-3 z-10', className)} {...props} />;
+  return <Badge data-slot="card-cover-tag" className={cn('absolute left-12 top-12 z-10', className)} {...props} />;
 }
 
 /** Overlay layout: bottom-anchored stack above the scrim. */
 export function CardOverlay({ className, ...props }: ComponentProps<'div'>) {
-  return <div data-slot="card-overlay" className={cn('absolute inset-x-0 bottom-0 z-10 grid gap-1 p-4 text-media-on', className)} {...props} />;
+  return <div data-slot="card-overlay" className={cn('absolute inset-x-0 bottom-0 z-10 grid gap-4 p-16 text-media-on', className)} {...props} />;
 }
 
 /** Overlay layout: the chip above the title, a 20% white tag (media.chip) with white text (media.on). It owns its colour. */
@@ -317,10 +317,10 @@ export function CardOverlayTag({ className, ...props }: BadgeProps) {
 
 /** Large headline over the image. */
 export function CardOverlayTitle({ className, ...props }: ComponentProps<'b'>) {
-  return <b data-slot="card-overlay-title" className={cn('block font-ui text-title-overlay text-media-on', className)} {...props} />;
+  return <b data-slot="card-overlay-title" className={cn('block font-ui text-title text-media-on', className)} {...props} />;
 }
 
 /** Supporting line over the image. */
 export function CardOverlayDescription({ className, ...props }: ComponentProps<'span'>) {
-  return <span data-slot="card-overlay-description" className={cn('block font-ui text-ui-dense text-media-on-muted', className)} {...props} />;
+  return <span data-slot="card-overlay-description" className={cn('block font-ui text-body text-media-on-muted', className)} {...props} />;
 }

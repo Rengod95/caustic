@@ -13,13 +13,13 @@ export default defineFixture({
     // Crop in a popover (owner 2026-10-28, option 2): crop mode with the editor open in place under the stage. The crop is
     // in image-box space: at zoom 1.25 it draws the frame at 18 % / 12 %, 60 % × 70 % of the canvas (the round-4 picture).
     'crop-popover': () => (
-      <div className="w-68">
+      <div className="w-272">
         <ImageFill
           src={placeholder} fileName="hero-photo.avif" fileMeta="· 2400 × 1600 · 412 KB" defaultMode="crop"
           defaultCrop={{ x: 0.244, y: 0.196, w: 0.48, h: 0.56, zoom: 1.25 }} cropPopover={{ inline: true, defaultOpen: true }}
         />
       </div>
     ),
-    'long-file-name': () => <div className="w-68"><ImageFill src={placeholder} fileName="2026-10-27-hero-photo-final-export@2x.avif" fileMeta="· 2400 × 1600 · 412 KB" /></div>,
+    'long-file-name': () => <div className="w-272"><ImageFill src={placeholder} fileName="2026-10-27-hero-photo-final-export@2x.avif" fileMeta="· 2400 × 1600 · 412 KB" /></div>,
   },
 });

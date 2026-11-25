@@ -62,7 +62,7 @@ export function FormLayoutSection({ title, description, className, children, ...
       <div data-slot="form-layout-section-heading" className="flex w-form-heading-w max-w-full items-start">
         <SectionHeader headingLevel={3} title={<span id={titleId}>{title}</span>} description={description} />
       </div>
-      <div data-slot="form-layout-section-body" role="group" aria-labelledby={titleId} className="grid min-w-form-body-min max-w-full flex-1 gap-3">
+      <div data-slot="form-layout-section-body" role="group" aria-labelledby={titleId} className="grid min-w-form-body-min max-w-full flex-1 gap-12">
         {children}
       </div>
     </div>
@@ -78,7 +78,7 @@ export interface FormLayoutFooterProps extends ComponentProps<'div'> {
 /** Right-aligned action row. Without children it renders Discard (button) and Save changes (submit). */
 export function FormLayoutFooter({ discardLabel = 'Discard', saveLabel = 'Save changes', onDiscard, className, children, ...props }: FormLayoutFooterProps) {
   return (
-    <div data-slot="form-layout-footer" className={cn('flex justify-end gap-2 pt-1', className)} {...props}>
+    <div data-slot="form-layout-footer" className={cn('flex justify-end gap-8 pt-4', className)} {...props}>
       {children ?? (
         <>
           <Button type="button" tone="secondary" onClick={onDiscard}>{discardLabel}</Button>

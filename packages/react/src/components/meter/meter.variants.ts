@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 // Meter (C-05): a bounded gauge. The track is neutral; only the bar takes a threshold tone (normal neutral, warning, danger).
 export const meterVariants = cva('relative block w-full overflow-hidden rounded-full bg-neutral-track', {
-  variants: { size: { sm: 'h-1', md: 'h-progress-h' } },
+  variants: { size: { sm: 'h-4', md: 'h-progress-h' } },
   defaultVariants: { size: 'md' },
 });
 

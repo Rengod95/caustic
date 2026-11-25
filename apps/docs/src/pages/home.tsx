@@ -3,7 +3,7 @@ import { componentGroups, componentIds, foundationPages, gatedCount, policies } 
 import { hrefFor } from '../router.ts';
 import { Page, PageHeader, Section } from '../ui.tsx';
 
-const grid = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*65)),1fr))] gap-3.5';
+const grid = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 260)),1fr))] gap-14';
 
 export function Home() {
   return (
@@ -54,8 +54,8 @@ export function Home() {
           <Card size="compact">
             <SectionHeader size="sm" title="Foundation" description={`${foundationPages.length} pages`} />
             <CardBody>
-              <ul className="m-0 grid list-none gap-0.5 p-0">
-                {foundationPages.map(p => <li key={p.slug}><a href={hrefFor.foundation(p.slug)} className="font-ui text-ui text-text-secondary hover:text-text-primary">{p.title}</a></li>)}
+              <ul className="m-0 grid list-none gap-2 p-0">
+                {foundationPages.map(p => <li key={p.slug}><a href={hrefFor.foundation(p.slug)} className="font-ui text-body text-text-secondary hover:text-text-primary">{p.title}</a></li>)}
               </ul>
             </CardBody>
           </Card>
@@ -63,9 +63,9 @@ export function Home() {
             <Card key={g.title} size="compact">
               <SectionHeader size="sm" title={g.title} description={`${g.items.length} components`} />
               <CardBody>
-                <ul className="m-0 flex list-none flex-wrap gap-x-3 gap-y-0.5 p-0">
-                  {g.items.slice(0, 12).map(s => <li key={s.id}><a href={hrefFor.component(s.id)} className="font-ui text-ui text-text-secondary hover:text-text-primary">{s.name}</a></li>)}
-                  {g.items.length > 12 ? <li className="font-ui text-ui text-text-tertiary">+{g.items.length - 12} more</li> : null}
+                <ul className="m-0 flex list-none flex-wrap gap-x-12 gap-y-2 p-0">
+                  {g.items.slice(0, 12).map(s => <li key={s.id}><a href={hrefFor.component(s.id)} className="font-ui text-body text-text-secondary hover:text-text-primary">{s.name}</a></li>)}
+                  {g.items.length > 12 ? <li className="font-ui text-body text-text-tertiary">+{g.items.length - 12} more</li> : null}
                 </ul>
               </CardBody>
             </Card>

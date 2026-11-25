@@ -215,8 +215,8 @@ function NodeItem({
           aria-hidden={present ? undefined : true} inert={!present} className={cn(timelineConfirmVariants())} onKeyDown={onConfirmKeyDown}
           onAnimationEnd={e => { if (e.target === e.currentTarget) confirmSteps.exited('confirm'); }}
         >
-          <p data-slot="timeline-confirm-message" className="m-0 text-ui-sm font-normal text-text-secondary">{item.message}</p>
-          <div data-slot="timeline-confirm-actions" className="flex flex-wrap justify-end gap-1.5">
+          <p data-slot="timeline-confirm-message" className="m-0 text-small font-normal text-text-secondary">{item.message}</p>
+          <div data-slot="timeline-confirm-actions" className="flex flex-wrap justify-end gap-6">
             <Button ref={cancel} data-slot="timeline-cancel" tone="ghost" size="xs" onClick={close}>{ctx.cancelLabel}</Button>
             <Button data-slot="timeline-confirm-action" tone="destructive" size="xs" onClick={e => { setConfirming(false); ctx.onRestore?.(e); }}>{ctx.restoreLabel}</Button>
           </div>

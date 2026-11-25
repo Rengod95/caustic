@@ -27,7 +27,7 @@ export default defineSpec({
     { slot: 'dot', when: { tone: 'warning' }, expect: { bg: 'warning.graphic' } },
     { slot: 'dot', when: { tone: 'danger' }, expect: { bg: 'danger.graphic' } },
     { slot: 'dot', when: { tone: 'info' }, expect: { bg: 'info.graphic' } },
-    { slot: 'label', expect: { fg: 'text.secondary', text: 'ui-dense' } },
+    { slot: 'label', expect: { fg: 'text.secondary', text: 'body' } },
     { slot: 'label', when: { tone: 'danger' }, expect: { fg: 'text.secondary' }, note: 'The tone never reaches the text.' },
   ],
   behavior: {

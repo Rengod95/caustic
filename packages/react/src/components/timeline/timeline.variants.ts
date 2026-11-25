@@ -11,13 +11,13 @@ import { cva } from 'class-variance-authority';
 /* ── row layout (selectionMode="single") ───────────────────────────────────────────────────────────────────────────── */
 
 // Rows keep a 2px gap (owner 2026-10-28) so a chosen or hovered row never touches its neighbour; the spine bridges it.
-export const timelineRowListVariants = cva('gap-0.5');
+export const timelineRowListVariants = cva('gap-2');
 
 // variant is the row emphasis: ghost = no fill until hover (default here); soft = tone soft rows; outline = a 1px tone border
 // edge; solid = raised control rows with the control edge. The chosen entry always inverts (selected utility).
 export const timelineRowVariants = cva(
   [
-    'transition-control press group relative grid w-full cursor-pointer grid-cols-[calc(var(--spacing)*5.5)_1fr_auto_var(--cs-icon-sm)] items-center gap-2 rounded-md px-2 text-left font-ui text-text-primary outline-none',
+    'transition-control press group relative grid w-full cursor-pointer grid-cols-[calc(var(--spacing) * 22)_1fr_auto_var(--cs-icon-sm)] items-center gap-8 rounded-sm px-8 text-left font-ui text-text-primary outline-none',
     'focus-visible:shadow-focus aria-selected:focus-visible:shadow-focus',
     // The chosen entry inverts (selected utility: ink fill, paper text, no edge; detail, time, check and the node invert with
     // it); hover on it is selection.fill-hover. Focus keeps only its ring, whose gap reads the fill.
@@ -35,7 +35,7 @@ export const timelineRowVariants = cva(
         ghost: 'hover:bg-neutral-hover',
       },
       // A little block padding (owner 2026-10-28) so the two text lines do not touch the row edge: md 40 → 44.
-      size: { xs: 'min-h-control-sm py-0.5', sm: 'min-h-control-md py-1', md: 'min-h-control-lg py-1', lg: 'min-h-control-xl py-1.5' },
+      size: { xs: 'min-h-control-sm py-2', sm: 'min-h-control-md py-4', md: 'min-h-control-lg py-4', lg: 'min-h-control-xl py-6' },
     },
     compoundVariants: [
       { variant: 'soft', tone: 'neutral', className: 'bg-neutral-soft hover:bg-neutral-soft-hover' },
@@ -59,12 +59,12 @@ export const timelineRowVariants = cva(
 
 /** The spine of a row: 1px border.strong through the node centre (8px inset + half the 22px cell), 1px past each row edge to
  *  bridge the row gap; the first row starts at its middle and the last ends at its middle (proposal C: a firmer line). */
-export const timelineRowSpineVariants = cva('absolute -top-px -bottom-px left-[calc(var(--spacing)*4.75)] w-px -translate-x-1/2 bg-border-strong group-first:top-1/2 group-last:bottom-1/2');
+export const timelineRowSpineVariants = cva('absolute -top-px -bottom-px left-[calc(var(--spacing) * 19)] w-px -translate-x-1/2 bg-border-strong group-first:top-1/2 group-last:bottom-1/2');
 
 export const timelineRowNodeVariants = cva('grid h-full place-items-center');
 
 /** The row dot: a ring dot; agent entries show the spectrum dot; the chosen entry is a paper (selection.on) dot on the inverted row (it wins). */
-export const timelineRowDotVariants = cva('relative size-2.5 rounded-full transition-[background-color,box-shadow] duration-quick ease-standard', {
+export const timelineRowDotVariants = cva('relative size-10 rounded-full transition-[background-color,box-shadow] duration-quick ease-standard', {
   variants: {
     author: { human: '', agent: 'spectrum-fill', system: '' },
     selected: { true: 'bg-selection-on shadow-[inset_0_0_0_2px_var(--cs-color-selection-on)]', false: '' },
@@ -84,11 +84,11 @@ export const timelineRowDotVariants = cva('relative size-2.5 rounded-full transi
 });
 
 export const timelineRowTitleVariants = cva('block truncate font-ui font-medium text-text-primary', {
-  variants: { size: { xs: 'text-ui-xs', sm: 'text-ui-dense', md: 'text-ui-dense', lg: 'text-ui' } },
+  variants: { size: { xs: 'text-caption', sm: 'text-body', md: 'text-body', lg: 'text-body' } },
   defaultVariants: { size: 'md' },
 });
-export const timelineRowDetailVariants = cva('block font-ui text-ui-xs font-normal text-text-tertiary transition-colors duration-quick ease-standard group-aria-selected:text-text-secondary');
-export const timelineRowTimeVariants = cva('font-ui text-ui-xs font-normal text-text-tertiary tabular-nums transition-colors duration-quick ease-standard group-aria-selected:text-text-secondary');
+export const timelineRowDetailVariants = cva('block font-ui text-caption font-normal text-text-tertiary transition-colors duration-quick ease-standard group-aria-selected:text-text-secondary');
+export const timelineRowTimeVariants = cva('font-ui text-caption font-normal text-text-tertiary tabular-nums transition-colors duration-quick ease-standard group-aria-selected:text-text-secondary');
 /** Trailing check cell: kept on every row so the times align; the check shows on the chosen entry in primary text (selection.on on the inverted row). */
 export const timelineCheckVariants = cva('inline-grid size-icon-sm shrink-0 place-items-center text-text-primary [&_svg]:size-full');
 
@@ -96,27 +96,27 @@ export const timelineCheckVariants = cva('inline-grid size-icon-sm shrink-0 plac
 
 /** A feed entry: the marker column and the content column, 16px bottom padding. size steps the marker column (md = 32px). */
 // rise: an entry that appears after the list has painted rises in; the entries of the first paint do not (no shimmer on load).
-export const timelineMarkerItemVariants = cva('group relative grid gap-3 pb-4', {
+export const timelineMarkerItemVariants = cva('group relative grid gap-12 pb-16', {
   variants: {
     rise: { true: 'animate-rise', false: '' },
     size: {
-      xs: 'grid-cols-[calc(var(--spacing)*6)_1fr]',
-      sm: 'grid-cols-[calc(var(--spacing)*7)_1fr]',
-      md: 'grid-cols-[calc(var(--spacing)*8)_1fr]',
-      lg: 'grid-cols-[calc(var(--spacing)*10)_1fr]',
+      xs: 'grid-cols-[calc(var(--spacing) * 24)_1fr]',
+      sm: 'grid-cols-[calc(var(--spacing) * 28)_1fr]',
+      md: 'grid-cols-[calc(var(--spacing) * 32)_1fr]',
+      lg: 'grid-cols-[calc(var(--spacing) * 40)_1fr]',
     },
   },
   defaultVariants: { rise: true, size: 'md' },
 });
 
 /** The spine of a feed entry: 1px border.default centred under the marker, from 2px below it to 2px above the entry end; hidden on the last entry. */
-export const timelineMarkerSpineVariants = cva('absolute bottom-0.5 w-[1px] bg-border-default group-last:hidden', {
+export const timelineMarkerSpineVariants = cva('absolute bottom-2 w-[1px] bg-border-default group-last:hidden', {
   variants: {
     size: {
-      xs: 'left-[calc(var(--spacing)*2.875)] top-[calc(var(--spacing)*6.5)]',
-      sm: 'left-[calc(var(--spacing)*3.375)] top-[calc(var(--spacing)*7.5)]',
-      md: 'left-[calc(var(--spacing)*3.875)] top-[calc(var(--spacing)*8.5)]',
-      lg: 'left-[calc(var(--spacing)*4.875)] top-[calc(var(--spacing)*10.5)]',
+      xs: 'left-[calc(var(--spacing) * 11.5)] top-[calc(var(--spacing) * 26)]',
+      sm: 'left-[calc(var(--spacing) * 13.5)] top-[calc(var(--spacing) * 30)]',
+      md: 'left-[calc(var(--spacing) * 15.5)] top-[calc(var(--spacing) * 34)]',
+      lg: 'left-[calc(var(--spacing) * 19.5)] top-[calc(var(--spacing) * 42)]',
     },
   },
   defaultVariants: { size: 'md' },
@@ -180,7 +180,7 @@ export const timelineIconVariants = cva('grid place-items-center rounded-full', 
 /** Content column of a feed entry; the top padding centres the first line on the marker. */
 export const timelineMarkerBodyVariants = cva('min-w-0 pb-[1px] font-ui text-text-secondary', {
   variants: {
-    size: { xs: 'pt-0.5 text-ui-dense-relaxed', sm: 'pt-1 text-ui-dense-relaxed', md: 'pt-1.5 text-ui-relaxed', lg: 'pt-2.5 text-ui-md-relaxed' },
+    size: { xs: 'pt-2 text-body', sm: 'pt-4 text-body', md: 'pt-6 text-body', lg: 'pt-10 text-body' },
   },
   defaultVariants: { size: 'md' },
 });
@@ -190,43 +190,43 @@ export const timelineStrongVariants = cva('font-medium text-text-primary');
 /** A quoted comment (owner 2026-10-28, B): the hairline card with a 2px border.strong rule inside its start edge, so it reads
  *  as quoted words, not a plain card. The rule is an inset shadow (no layout shift) and flips with the direction. */
 export const timelineQuoteVariants = cva([
-  'mt-2 rounded-xl bg-surface-translucent px-3 py-2.5 font-ui text-ui-dense-relaxed text-text-primary',
+  'mt-8 rounded-md bg-surface-translucent px-12 py-10 font-ui text-body text-text-primary',
   'shadow-[inset_2px_0_0_var(--cs-color-border-strong),0_0_0_1px_var(--cs-color-border-subtle)]',
   'rtl:shadow-[inset_-2px_0_0_var(--cs-color-border-strong),0_0_0_1px_var(--cs-color-border-subtle)]',
 ]);
 
 /** The time of a feed entry: on its own line under the sentence or the quote. */
-export const timelineMarkerTimeVariants = cva('mt-0.5 block font-ui text-hint text-text-tertiary');
+export const timelineMarkerTimeVariants = cva('mt-2 block font-ui text-caption text-text-tertiary');
 
 /* ── footer (restore="footer") ─────────────────────────────────────────────────────────────────────────────────────── */
 
-export const timelineFooterVariants = cva('flex items-center justify-between gap-2');
-export const timelineNoteVariants = cva('text-hint text-text-tertiary');
+export const timelineFooterVariants = cva('flex items-center justify-between gap-8');
+export const timelineNoteVariants = cva('text-caption text-text-tertiary');
 
 /* ── node layout (default) ─────────────────────────────────────────────────────────────────────────────────────────── */
 
 /** One entry: grid node / 1fr / auto (node 18px at md). The spine is its own span; the 14px row spacing sits on the body so the item has no padding. */
-export const timelineItemVariants = cva('group relative grid grid-cols-[var(--cs-size-check)_1fr_auto] items-start gap-2.5', {
+export const timelineItemVariants = cva('group relative grid grid-cols-[var(--cs-size-check)_1fr_auto] items-start gap-10', {
   variants: {
     rise: { true: 'animate-rise', false: '' },
     size: {
-      xs: 'grid-cols-[calc(var(--spacing)*3.5)_1fr_auto]',
-      sm: 'grid-cols-[calc(var(--spacing)*4)_1fr_auto]',
+      xs: 'grid-cols-[calc(var(--spacing) * 14)_1fr_auto]',
+      sm: 'grid-cols-[calc(var(--spacing) * 16)_1fr_auto]',
       md: '',
-      lg: 'grid-cols-[calc(var(--spacing)*5)_1fr_auto]',
+      lg: 'grid-cols-[calc(var(--spacing) * 20)_1fr_auto]',
     },
   },
   defaultVariants: { rise: true, size: 'md' },
 });
 
 /** The spine: 1px line from below the node to the row bottom, centred under the node; hidden on the last entry. */
-export const timelineSpineVariants = cva('absolute bottom-0 left-[calc(var(--spacing)*2.125)] top-check w-[1px] bg-divider-line group-last:hidden', {
+export const timelineSpineVariants = cva('absolute bottom-0 left-[calc(var(--spacing) * 8.5)] top-check w-[1px] bg-divider-line group-last:hidden', {
   variants: {
     size: {
-      xs: 'top-3.5 left-[calc(var(--spacing)*1.625)]',
-      sm: 'top-4 left-[calc(var(--spacing)*1.875)]',
+      xs: 'top-14 left-[calc(var(--spacing) * 6.5)]',
+      sm: 'top-16 left-[calc(var(--spacing) * 7.5)]',
       md: '',
-      lg: 'top-5 left-[calc(var(--spacing)*2.375)]',
+      lg: 'top-20 left-[calc(var(--spacing) * 9.5)]',
     },
   },
   defaultVariants: { size: 'md' },
@@ -239,7 +239,7 @@ export const timelineNodeVariants = cva('grid size-check place-items-center roun
     selected: { true: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-accent-graphic)]', false: '' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     variant: { outline: '', solid: '', soft: '', ghost: '' },
-    size: { xs: 'size-3.5', sm: 'size-4', md: '', lg: 'size-5' },
+    size: { xs: 'size-14', sm: 'size-16', md: '', lg: 'size-20' },
   },
   compoundVariants: [
     { tone: 'neutral', variant: 'outline', selected: true, class: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-neutral-graphic)]' },
@@ -270,10 +270,10 @@ export const timelineNodeVariants = cva('grid size-check place-items-center roun
 /** The node dot (redesigned in round 1): a solid disc. Resting: 8px neutral.graphic. Agent: a 10px spectrum disc, rotating
  *  only while it is running. Selected (wins over agent): a 10px tone solid disc; on the solid node it shrinks to a 6px
  *  on-colour dot. xs and sm step the discs down with the node. */
-export const timelineDotVariants = cva('size-2 rounded-full transition-[width,height,background-color] duration-quick ease-standard', {
+export const timelineDotVariants = cva('size-8 rounded-full transition-[width,height,background-color] duration-quick ease-standard', {
   variants: {
-    author: { human: '', agent: 'size-2.5 spectrum-fill', system: '' },
-    selected: { true: 'size-2.5 bg-accent-solid', false: '' },
+    author: { human: '', agent: 'size-10 spectrum-fill', system: '' },
+    selected: { true: 'size-10 bg-accent-solid', false: '' },
     size: { xs: '', sm: '', md: '', lg: '' },
     running: { true: '', false: 'animate-none' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
@@ -287,7 +287,7 @@ export const timelineDotVariants = cva('size-2 rounded-full transition-[width,he
     { tone: 'danger', variant: ['outline', 'soft', 'ghost'], selected: true, class: 'bg-danger-solid' },
     { tone: 'info', variant: ['outline', 'soft', 'ghost'], selected: true, class: 'bg-info-solid' },
     { tone: 'agent', variant: ['outline', 'soft', 'ghost'], selected: true, class: 'bg-agent-solid' },
-    { variant: 'solid', selected: true, class: 'size-1.5' },
+    { variant: 'solid', selected: true, class: 'size-6' },
     { tone: 'neutral', variant: 'solid', selected: true, class: 'bg-neutral-on' },
     { tone: 'accent', variant: 'solid', selected: true, class: 'bg-accent-on' },
     { tone: 'success', variant: 'solid', selected: true, class: 'bg-success-on' },
@@ -295,35 +295,35 @@ export const timelineDotVariants = cva('size-2 rounded-full transition-[width,he
     { tone: 'danger', variant: 'solid', selected: true, class: 'bg-danger-on' },
     { tone: 'info', variant: 'solid', selected: true, class: 'bg-info-on' },
     { tone: 'agent', variant: 'solid', selected: true, class: 'bg-agent-on' },
-    { size: ['xs', 'sm'], class: 'size-1.5' },
-    { size: ['xs', 'sm'], selected: true, class: 'size-2' },
-    { size: ['xs', 'sm'], author: 'agent', class: 'size-2' },
-    { size: ['xs', 'sm'], variant: 'solid', selected: true, class: 'size-1' },
-    { size: 'lg', selected: true, variant: ['outline', 'soft', 'ghost'], class: 'size-3' },
+    { size: ['xs', 'sm'], class: 'size-6' },
+    { size: ['xs', 'sm'], selected: true, class: 'size-8' },
+    { size: ['xs', 'sm'], author: 'agent', class: 'size-8' },
+    { size: ['xs', 'sm'], variant: 'solid', selected: true, class: 'size-4' },
+    { size: 'lg', selected: true, variant: ['outline', 'soft', 'ghost'], class: 'size-12' },
   ],
   defaultVariants: { author: 'human', selected: false, running: false, tone: 'accent', variant: 'outline', size: 'md' },
 });
 
-export const timelineBodyVariants = cva('min-w-0 pb-3.5');
+export const timelineBodyVariants = cva('min-w-0 pb-14');
 
 export const timelineTitleVariants = cva('block font-ui font-medium text-text-primary', {
-  variants: { size: { xs: 'text-ui-xs', sm: 'text-ui-sm', md: 'text-ui-dense', lg: 'text-ui' } },
+  variants: { size: { xs: 'text-caption', sm: 'text-small font-medium', md: 'text-body', lg: 'text-body' } },
   defaultVariants: { size: 'md' },
 });
 
 export const timelineDetailVariants = cva('block font-ui text-text-tertiary', {
-  variants: { size: { xs: 'text-micro', sm: 'text-hint', md: 'text-hint', lg: 'text-ui-sm' } },
+  variants: { size: { xs: 'text-caption font-semibold', sm: 'text-caption', md: 'text-caption', lg: 'text-small font-medium' } },
   defaultVariants: { size: 'md' },
 });
 
 export const timelineTimeVariants = cva('font-ui text-text-tertiary', {
-  variants: { size: { xs: 'text-micro', sm: 'text-hint', md: 'text-hint', lg: 'text-ui-sm' } },
+  variants: { size: { xs: 'text-caption font-semibold', sm: 'text-caption', md: 'text-caption', lg: 'text-small font-medium' } },
   defaultVariants: { size: 'md' },
 });
 
 /** The item restore confirm step: spans the body and action columns under the row, on the inset fill. */
 // The confirm step keeps its place for the exit (data-state closed) before the list removes it.
-export const timelineConfirmVariants = cva('animate-rise data-[state=closed]:animate-exit col-span-2 col-start-2 mb-3.5 grid gap-2 rounded-lg bg-bg-inset px-2.5 py-2');
+export const timelineConfirmVariants = cva('animate-rise data-[state=closed]:animate-exit col-span-2 col-start-2 mb-14 grid gap-8 rounded-md bg-bg-inset px-10 py-8');
 
 /* ── root (last, so its defaults are the spec defaults) ────────────────────────────────────────────────────────────── */
 
@@ -332,11 +332,11 @@ export const timelineListVariants = cva('m-0 grid list-none gap-0 p-0');
 
 /** The root: the list, then the footer (14px apart). radius / shadow shape the root (unset: no frame, the spine is the
  *  structure); tone, variant and size are read by every entry. */
-export const timelineVariants = cva('grid gap-3.5', {
+export const timelineVariants = cva('grid gap-14', {
   variants: {
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     variant: { outline: '', solid: '', soft: '', ghost: '' },
-    radius: { none: '', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     size: { xs: '', sm: '', md: '', lg: '' },
   },

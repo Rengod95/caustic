@@ -107,12 +107,12 @@ export function FileUpload({
         onDrop={drop}
       >
         <span data-slot="file-upload-dropzone-icon" aria-hidden className={dropzoneIconVariants()}><Upload /></span>
-        <b data-slot="file-upload-dropzone-label" className="text-ui-lg text-text-primary">{label}{' '}<u data-slot="file-upload-dropzone-browse" className="text-accent-text no-underline">{browseLabel}</u></b>
-        {hint != null && <span data-slot="file-upload-dropzone-hint" className="mt-1 text-ui-sm font-normal text-text-tertiary group-hover:text-text-secondary group-data-[dragging]:text-text-secondary">{hint}</span>}
+        <b data-slot="file-upload-dropzone-label" className="text-body font-medium text-text-primary">{label}{' '}<u data-slot="file-upload-dropzone-browse" className="text-accent-text no-underline">{browseLabel}</u></b>
+        {hint != null && <span data-slot="file-upload-dropzone-hint" className="mt-4 text-small font-normal text-text-tertiary group-hover:text-text-secondary group-data-[dragging]:text-text-secondary">{hint}</span>}
         <input ref={picker} type="file" hidden accept={accept} multiple={multiple} disabled={disabled} onChange={change} onClick={e => e.stopPropagation()} />
       </div>
       {entries.length > 0 && (
-        <ul data-slot="file-upload-list" className="grid gap-2">
+        <ul data-slot="file-upload-list" className="grid gap-8">
           {entries.map(({ key, item: f, present }) => (
             <li
               key={key} data-flip-id={key} data-state={present ? undefined : 'closed'} aria-hidden={!present || undefined} inert={!present || undefined}
@@ -120,10 +120,10 @@ export function FileUpload({
               data-slot="file-upload-item" data-status={f.status} className={fileItemVariants({ status: f.status, enter: !mounted.has(key) })}
             >
               <span data-slot="file-upload-item-icon" aria-hidden className={fileItemIconVariants({ status: f.status })}>{rowIcon(f)}</span>
-              <div data-slot="file-upload-item-text" className="grid min-w-0 gap-1">
-                <b data-slot="file-upload-item-name" className="truncate text-ui-strong">{f.name}</b>
+              <div data-slot="file-upload-item-text" className="grid min-w-0 gap-4">
+                <b data-slot="file-upload-item-name" className="truncate text-body font-medium">{f.name}</b>
                 {f.status === 'uploading' && <Progress data-slot="file-upload-item-progress" value={f.progress} aria-label={`Uploading ${f.name}`} />}
-                {f.description != null && <span data-slot="file-upload-item-meta" className={cn('text-hint', f.status === 'error' ? 'text-danger-text' : f.status === 'warning' ? 'text-warning-text' : 'text-text-tertiary')}>{f.description}</span>}
+                {f.description != null && <span data-slot="file-upload-item-meta" className={cn('text-caption', f.status === 'error' ? 'text-danger-text' : f.status === 'warning' ? 'text-warning-text' : 'text-text-tertiary')}>{f.description}</span>}
               </div>
               {f.status === 'uploading' ? (
                 <IconButton data-slot="file-upload-item-action" label="Cancel upload" size="xs" onClick={() => onRemove?.(f.id)}><X /></IconButton>

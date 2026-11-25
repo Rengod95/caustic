@@ -18,7 +18,7 @@ const statusLabels = { done: 'Done', now: 'In progress', todo: 'To do', failed: 
 
 export default defineFixture({
   id: 'plan',
-  render: props => <div className="w-100"><Plan title="Build checkout flow" steps={specimen} countLabel={countLabel} statusLabels={statusLabels} {...props} /></div>,
+  render: props => <div className="w-400"><Plan title="Build checkout flow" steps={specimen} countLabel={countLabel} statusLabels={statusLabels} {...props} /></div>,
   examples: {
     'plan-failed': () => <Plan title="Build checkout flow" steps={failedSpecimen} countLabel={countLabel} statusLabels={statusLabels} />,
     plan: () => <Plan title="Build checkout flow" steps={specimen} countLabel={countLabel} statusLabels={statusLabels} />,

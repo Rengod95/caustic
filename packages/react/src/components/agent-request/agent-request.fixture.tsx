@@ -58,16 +58,16 @@ export default defineFixture({
     const k = (kind ?? 'proposal') as AgentRequestKind;
     if (status != null && status !== 'pending') {
       return (
-        <div className="w-100 max-w-full">
+        <div className="w-400 max-w-full">
           <AgentRequest kind={k} status={status as 'answered'} title="Allowed once" subtitle="Edited 12 instances · 2:41 PM" {...props} />
         </div>
       );
     }
-    return <div className="w-100 max-w-full">{k === 'review' ? <Review {...props} /> : k === 'permission' ? <Permission {...props} /> : k === 'question' ? <Question {...props} /> : <Proposal {...props} />}</div>;
+    return <div className="w-400 max-w-full">{k === 'review' ? <Review {...props} /> : k === 'permission' ? <Permission {...props} /> : k === 'question' ? <Question {...props} /> : <Proposal {...props} />}</div>;
   },
   examples: {
     'proposal-proposal-and-clarification': () => (
-      <div className="grid gap-3.5">
+      <div className="grid gap-14">
         <Proposal />
         <ChoiceGroup appearance="answer" question="Should saved cards show the expiry date?" defaultValue="show">
           <ChoiceGroupItem value="show" title="Show expiry" description="“Visa •••• 4242 · 08/27”" />
@@ -77,7 +77,7 @@ export default defineFixture({
     ),
     'review-request-review-request': () => <Review />,
     'permission-request-permission-request': () => (
-      <div className="grid gap-3.5">
+      <div className="grid gap-14">
         <Permission />
         <AgentRequest kind="permission" status="allowed" title="Allowed once" subtitle="Edited 12 instances · 2:41 PM" />
       </div>

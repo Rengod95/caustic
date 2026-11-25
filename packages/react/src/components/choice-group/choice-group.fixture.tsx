@@ -60,8 +60,8 @@ export default defineFixture({
   // formats, or the import sources for layout="icon", in a 400px column; answer: the expiry question in a 400px column, nothing chosen unless defaultValue says so).
   render: props => {
     const p = props as P;
-    if (p.appearance === 'tile') return <div className="w-100"><Tiles {...p} /></div>;
-    if (p.appearance === 'answer') return <div className="w-100"><Answers {...p} /></div>;
+    if (p.appearance === 'tile') return <div className="w-400"><Tiles {...p} /></div>;
+    if (p.appearance === 'answer') return <div className="w-400"><Answers {...p} /></div>;
     return p.type === 'multiple' ? <Targets {...p} /> : <Plans {...p} />;
   },
   examples: {
@@ -74,7 +74,7 @@ export default defineFixture({
     // Border or fill (owner 2026-10-28): outline (default) draws an edge on every tile; soft fills them with neutral.track
     // and no edge. The chosen tile inverts in both; the last grid turns the corner check on (check).
     'option-tiles-option-tiles-fill': () => (
-      <div className="grid w-100 gap-4">
+      <div className="grid w-400 gap-16">
         <Tiles />
         <Tiles variant="soft" />
         <Tiles layout="icon" variant="soft" />
@@ -83,14 +83,14 @@ export default defineFixture({
     ),
     // The selected card's fill (owner 2026-10-28): ink (default, the ink hover step) above the opt-in neutral.solid.
     'choice-cards-selected-fill': () => (
-      <div className="grid gap-4">
+      <div className="grid gap-16">
         <Plans />
         <Plans selectedFill="solid" />
       </div>
     ),
     // The agent's question with two answers, the first chosen (was Clarification; it had no example of its own).
     'clarification-answer': () => (
-      <div className="w-100">
+      <div className="w-400">
         <Answers defaultValue="show" />
       </div>
     ),

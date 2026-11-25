@@ -4,7 +4,7 @@ import { Button } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { FoundationToolbar, type FoundationToolbarProps } from './foundation-toolbar.tsx';
 
-const stage = 'canvas-grid flex flex-col items-center gap-3.5 rounded-xl px-4 py-7 [background-size:var(--cs-space-4)_var(--cs-space-4)]';
+const stage = 'canvas-grid flex flex-col items-center gap-14 rounded-md px-16 py-28 [background-size:var(--cs-space-16)_var(--cs-space-16)]';
 
 const noop = () => {};
 const families = [
@@ -36,10 +36,10 @@ const Toolbar = (props: Partial<FoundationToolbarProps>) => (
 
 export default defineFixture({
   id: 'foundation-toolbar',
-  frame: children => <div className="w-140">{children}</div>,
+  frame: children => <div className="w-560">{children}</div>,
   render: props => <Toolbar {...(props as Partial<FoundationToolbarProps>)} />,
   examples: {
     row: () => <div className={stage}><Toolbar defaultDomain="color" /></div>,
-    compact: () => <div className="w-75"><Toolbar layout="compact" defaultDomain="color" /></div>,
+    compact: () => <div className="w-300"><Toolbar layout="compact" defaultDomain="color" /></div>,
   },
 });

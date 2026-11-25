@@ -229,7 +229,7 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
       const lits = literalsIn(arb.value, { namedColors: !textual });
       const tokenised = arb.property ? TOKENISED_PROPERTY.test(arb.property) : TOKENISED_ROOT.test(root);
       reportLiterals(lits, tokenised, at, cls, `"${cls}" hard-codes`,
-        'Use a token utility (bg-surface-base, text-ui-sm, rounded-xl, shadow-2 …) or var(--cs-*) inside the brackets. Only the hairlines 0.5px, 1px, 1.5px and 2px may be literal.');
+        'Use a token utility (bg-surface-base, text-small font-medium, rounded-md, shadow-2 …) or var(--cs-*) inside the brackets. Only the hairlines 0.5px, 1px, 1.5px and 2px may be literal.');
     }
     const timing = utility.match(/^(duration|delay)-(\d+)$/);
     if (timing) report('token-literal', at, cls, `"${cls}" hard-codes ${timing[2]}ms.`,

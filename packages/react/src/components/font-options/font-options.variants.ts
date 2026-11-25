@@ -2,17 +2,17 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 // Common props (lib/common-props.ts): radius, shadow and size on the root (size steps the stack gap; the rows and toggles
 // keep their own size); tone and variant on the sample stage.
-export const fontOptionsVariants = cva('flex min-w-0 flex-col gap-3.5 font-ui', {
+export const fontOptionsVariants = cva('flex min-w-0 flex-col gap-14 font-ui', {
   variants: {
-    radius: { none: '', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-    size: { xs: 'gap-2', sm: 'gap-3', md: '', lg: 'gap-4' },
+    size: { xs: 'gap-8', sm: 'gap-12', md: '', lg: 'gap-16' },
   },
   defaultVariants: { radius: 'none', shadow: 'none', size: 'md' },
 });
 
 // soft (default) is today's bg.inset stage; a tone tints it (tint), solid takes the soft step, outline is an edge only.
-export const fontOptionsStageVariants = cva('grid place-items-center rounded-xl bg-bg-inset p-3.5', {
+export const fontOptionsStageVariants = cva('grid place-items-center rounded-md bg-bg-inset p-14', {
   variants: {
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     variant: { solid: '', soft: '', outline: '', ghost: '' },
@@ -54,17 +54,17 @@ export const fontOptionsSampleVariants = cva(
   'text-center text-stat pb-[0.5px] text-text-primary text-balance [font-family:var(--face)] [font-variation-settings:var(--fvs)] [font-feature-settings:var(--ffs)]',
 );
 
-export const fontOptionsAxesVariants = cva('flex flex-col gap-2');
+export const fontOptionsAxesVariants = cva('flex flex-col gap-8');
 
 // 44px tag column (otp-w), the ruler, the 56px field.
-export const fontOptionsAxisVariants = cva('grid h-control-md grid-cols-[var(--cs-control-compact-xl)_1fr_var(--cs-size-axis-field-w)] items-center gap-2');
+export const fontOptionsAxisVariants = cva('grid h-control-md grid-cols-[var(--cs-control-compact-xl)_1fr_var(--cs-size-axis-field-w)] items-center gap-8');
 
-export const fontOptionsAxisTagVariants = cva('font-mono text-mono-sm text-text-secondary');
+export const fontOptionsAxisTagVariants = cva('font-mono text-code-sm text-text-secondary');
 
-export const fontOptionsFeaturesVariants = cva('flex flex-wrap items-center gap-1.5');
+export const fontOptionsFeaturesVariants = cva('flex flex-wrap items-center gap-6');
 
 export const fontOptionsFeatureVariants = cva([
-  'group inline-flex h-chip-h items-center gap-1.5 rounded-md px-2 text-ui-sm font-normal whitespace-nowrap text-text-primary outline-none',
+  'group inline-flex h-chip-h items-center gap-6 rounded-sm px-8 text-small font-normal whitespace-nowrap text-text-primary outline-none',
   'shadow-[inset_0_0_0_1px_var(--cs-color-border-default)] transition-control',
   'hover:bg-neutral-hover focus-visible:shadow-focus',
   // On = selected (owner 2026-10-27, proposal A): the selected inversion, selection.fill with selection.on text, no edge,
@@ -78,6 +78,6 @@ export const fontOptionsFeatureVariants = cva([
 /** Leading check of an enabled feature: takes the label colour (selection.on, disabled text) through currentColor. */
 export const fontOptionsFeatureCheckVariants = cva('size-icon-sm shrink-0 stroke-[1.75] animate-enter');
 
-export const fontOptionsFeatureCodeVariants = cva('font-mono text-mono-sm text-text-tertiary group-aria-pressed:group-enabled:text-selection-on-secondary group-disabled:text-disabled-text');
+export const fontOptionsFeatureCodeVariants = cva('font-mono text-code-sm text-text-tertiary group-aria-pressed:group-enabled:text-selection-on-secondary group-disabled:text-disabled-text');
 
 export type FontOptionsVariantProps = VariantProps<typeof fontOptionsVariants>;

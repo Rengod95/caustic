@@ -14,8 +14,8 @@ const rowNames = ['Frame', 'Header', 'Navigation', 'Content'];
 
 function Rows({ label }: { label: string }) {
   return (
-    <div className="grid py-1">
-      {rowNames.map(r => <div key={r} className="px-inset-regular-x py-2 font-ui text-ui-md text-text-secondary">{label} · {r}</div>)}
+    <div className="grid py-4">
+      {rowNames.map(r => <div key={r} className="px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary">{label} · {r}</div>)}
     </div>
   );
 }
@@ -25,7 +25,7 @@ function Shell({ stageLabel = 'Design canvas', skipLabel = 'Skip to canvas', end
     <div className="h-[480px] w-[1200px]">
       <AppShell skipLabel={skipLabel} {...p}>
         <AppShellTitlebar>
-          <span className="font-ui text-title-4 text-text-primary">Axiom</span>
+          <span className="font-ui text-title-sm text-text-primary">Axiom</span>
           <IconButton size="sm" label="Undo"><Undo2 /></IconButton>
           <IconButton size="sm" label="Redo"><Redo2 /></IconButton>
         </AppShellTitlebar>
@@ -33,9 +33,9 @@ function Shell({ stageLabel = 'Design canvas', skipLabel = 'Skip to canvas', end
           <SidePanel label="Layers" title="Layers" size="pane" collapseLabel="Hide layers panel"><Rows label="Layers" /></SidePanel>
         </AppShellStart>
         <AppShellStage stageLabel={stageLabel}>
-          <div className="canvas-grid absolute inset-0 [background-size:var(--cs-space-4)_var(--cs-space-4)]" />
+          <div className="canvas-grid absolute inset-0 [background-size:var(--cs-space-16)_var(--cs-space-16)]" />
           <AppShellOverlay>
-            <div className="absolute inset-x-0 bottom-3.5 flex justify-center">
+            <div className="absolute inset-x-0 bottom-14 flex justify-center">
               <FloatingBar label="Canvas tools" size="md">
                 <FloatingBarItem aria-label="Move" icon={<MousePointer2 />} active />
                 <FloatingBarItem aria-label="Hand" icon={<Hand />} />

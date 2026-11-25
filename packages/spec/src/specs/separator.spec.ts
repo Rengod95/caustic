@@ -33,7 +33,7 @@ export default defineSpec({
   styles: [
     { slot: 'root', when: { orientation: 'horizontal' }, expect: { bg: 'border.default', height: 1 } },
     { slot: 'root', when: { orientation: 'vertical' }, expect: { bg: 'border.default', width: 1 } },
-    { slot: 'root', when: { label: 'or continue with' }, expect: { bg: 'transparent', fg: 'text.tertiary', gap: 12, text: 'ui-sm', weight: 400 } },
+    { slot: 'root', when: { label: 'or continue with' }, expect: { bg: 'transparent', fg: 'text.tertiary', gap: 12, text: 'small', weight: 400 } },
     { slot: 'line', when: { label: 'or continue with' }, expect: { bg: 'border.default', height: 1 } },
     { slot: 'label', when: { label: 'or continue with' }, expect: { fg: 'text.tertiary' }, note: 'A heading, not body copy floating on the line (owner 2026-10-28, proposal A): text-transform uppercase and letter-spacing var(--cs-text-caption-tracking); the size keeps its type step.' },
     { slot: 'root', when: { tone: 'accent' }, expect: { bg: 'accent.solid', height: 1 } },

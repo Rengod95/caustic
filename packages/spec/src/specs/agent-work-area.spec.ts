@@ -26,12 +26,12 @@ export default defineSpec({
     rect: { type: 'OverlayRect', description: 'Object bounds in px from the canvas host origin. Applied as CSS custom properties.' },
   },
   styles: [
-    { slot: 'root', expect: { radius: '2xl', agentRim: true }, note: 'Rim (::after): spectrum conic, 2px thick, inset -3px, radius 18 in the specimen. Scan (::before): linear-gradient 180deg transparent, agent.glow at 50%, transparent; 200% tall, sliding 2.6s ease-out infinite, opacity 0.6 (the nearest opacity token is muted, 0.64).' },
-    { slot: 'root', when: { radius: 'md' }, expect: { radius: 'md' }, note: 'The rim radius is calc(radius.md + 3px).' },
+    { slot: 'root', expect: { radius: 'md', agentRim: true }, note: 'Rim (::after): spectrum conic, 2px thick, inset -3px, radius 18 in the specimen. Scan (::before): linear-gradient 180deg transparent, agent.glow at 50%, transparent; 200% tall, sliding 2.6s ease-out infinite, opacity 0.6 (the nearest opacity token is muted, 0.64).' },
+    { slot: 'root', when: { radius: 'md' }, expect: { radius: 'sm' }, note: 'The rim radius is calc(radius.md + 3px).' },
     { slot: 'root', when: { shadow: '2' }, expect: { shadow: '2' } },
-    { slot: 'root', when: { variant: 'ghost' }, expect: { radius: '2xl' }, note: 'No rim (::after hidden); the scan band remains.' },
+    { slot: 'root', when: { variant: 'ghost' }, expect: { radius: 'md' }, note: 'No rim (::after hidden); the scan band remains.' },
     { slot: 'root', when: { tone: 'accent' }, expect: { agentRim: true }, note: 'The scan band takes accent.tint; the rim stays the spectrum.' },
-    { slot: 'root', when: { size: 'lg' }, expect: { radius: '2xl' }, note: 'Scan band 150% tall (wider sweep).' },
+    { slot: 'root', when: { size: 'lg' }, expect: { radius: 'md' }, note: 'Scan band 150% tall (wider sweep).' },
   ],
   a11y: {
     notes: ['Decorative and aria-hidden. What the agent is doing is stated in the agent activity and the transcript, not by the light.', 'The scan and the rim rotation stop under prefers-reduced-motion; the static rim remains.'],

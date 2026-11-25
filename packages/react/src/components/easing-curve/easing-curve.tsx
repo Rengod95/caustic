@@ -248,7 +248,7 @@ export function EasingCurve({
         </div>
       )}
       <div data-slot="easing-curve-footer" className={easingCurveFooterVariants()}>
-        <span data-slot="easing-curve-css" className="min-w-0 font-mono text-mono text-text-tertiary">{bezierMixed ? labels.mixed : css}</span>
+        <span data-slot="easing-curve-css" className="min-w-0 font-mono text-code text-text-tertiary">{bezierMixed ? labels.mixed : css}</span>
         <span data-slot="easing-curve-duration" className="flex w-duration-field-w" {...contract.wrapAttrs('duration')} {...(durationReserved ? { 'aria-busy': true as const, 'data-reserved': true as const } : {})}>
           <NumberField
             aria-label={labels.duration} unit="ms" min={0} containerClassName="w-full" value={current.duration}

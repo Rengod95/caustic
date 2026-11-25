@@ -7,7 +7,7 @@ const sample = { background: '#b4532a', foreground: '#fff' };
 
 const suggestion = (
   <>
-    Darken the fill to <span className="font-mono text-mono">brand/700</span> to reach <b className="font-semibold text-text-primary">7.1 : 1</b> (AAA) without changing the hue.
+    Darken the fill to <span className="font-mono text-code">brand/700</span> to reach <b className="font-semibold text-text-primary">7.1 : 1</b> (AAA) without changing the hue.
   </>
 );
 
@@ -33,7 +33,7 @@ export default defineFixture({
       />
     );
   },
-  frame: children => <div className="w-110">{children}</div>,
+  frame: children => <div className="w-440">{children}</div>,
   examples: {
     // 3.42 : 1 reaches AA only for large text: that level is the warning badge.
     'text-contrast-large': () => (

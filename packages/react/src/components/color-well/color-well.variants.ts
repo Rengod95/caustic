@@ -12,7 +12,7 @@ export const colorWellVariants = cva(
   {
     variants: {
       appearance: { flat: '', checker: 'checker' },
-      size: { xs: 'size-4 rounded-xs', sm: 'size-control-2xs rounded-sm', md: 'size-control-md rounded-md', lg: 'size-control-lg rounded-lg' },
+      size: { xs: 'size-16 rounded-xs', sm: 'size-control-2xs rounded-sm', md: 'size-control-md rounded-sm', lg: 'size-control-lg rounded-md' },
       // Common props (lib/common-props.ts): variant and tone draw the edge on the paint layer (colorWellPaintVariants);
       // radius / shadow are applied by ColorWell with radiusClass / shadowClass after these classes.
       variant: { solid: '', soft: '', outline: '', ghost: '' },
@@ -34,7 +34,7 @@ export const colorWellPaintVariants = cva(
   {
     variants: {
       split: { true: '[clip-path:polygon(100%_0,100%_100%,0_100%)]', false: '' },
-      mixed: { true: 'bg-[repeating-linear-gradient(135deg,var(--cs-color-neutral-selected)_0_calc(var(--spacing)*0.75),transparent_calc(var(--spacing)*0.75)_calc(var(--spacing)*1.5))]', false: '[background:var(--well-color)]' },
+      mixed: { true: 'bg-[repeating-linear-gradient(135deg,var(--cs-color-neutral-selected)_0_calc(var(--spacing) * 3),transparent_calc(var(--spacing) * 3)_calc(var(--spacing) * 6))]', false: '[background:var(--well-color)]' },
       edge: { solid: '', soft: '', outline: '', ghost: '' },
       edgeTone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     },
@@ -53,13 +53,13 @@ export const colorWellPaintVariants = cva(
       { edge: 'solid', edgeTone: 'danger', className: 'shadow-[inset_0_0_0_2px_var(--cs-color-danger-graphic)]' },
       { edge: 'solid', edgeTone: 'info', className: 'shadow-[inset_0_0_0_2px_var(--cs-color-info-graphic)]' },
       { edge: 'solid', edgeTone: 'agent', className: 'shadow-[inset_0_0_0_2px_var(--cs-color-agent-graphic)]' },
-      { edge: 'soft', edgeTone: 'neutral', className: 'shadow-[inset_0_0_0_calc(var(--spacing)*0.75)_var(--cs-color-neutral-track)]' },
-      { edge: 'soft', edgeTone: 'accent', className: 'shadow-[inset_0_0_0_calc(var(--spacing)*0.75)_var(--cs-color-accent-soft)]' },
-      { edge: 'soft', edgeTone: 'success', className: 'shadow-[inset_0_0_0_calc(var(--spacing)*0.75)_var(--cs-color-success-soft)]' },
-      { edge: 'soft', edgeTone: 'warning', className: 'shadow-[inset_0_0_0_calc(var(--spacing)*0.75)_var(--cs-color-warning-soft)]' },
-      { edge: 'soft', edgeTone: 'danger', className: 'shadow-[inset_0_0_0_calc(var(--spacing)*0.75)_var(--cs-color-danger-soft)]' },
-      { edge: 'soft', edgeTone: 'info', className: 'shadow-[inset_0_0_0_calc(var(--spacing)*0.75)_var(--cs-color-info-soft)]' },
-      { edge: 'soft', edgeTone: 'agent', className: 'shadow-[inset_0_0_0_calc(var(--spacing)*0.75)_var(--cs-color-agent-soft)]' },
+      { edge: 'soft', edgeTone: 'neutral', className: 'shadow-[inset_0_0_0_calc(var(--spacing) * 3)_var(--cs-color-neutral-track)]' },
+      { edge: 'soft', edgeTone: 'accent', className: 'shadow-[inset_0_0_0_calc(var(--spacing) * 3)_var(--cs-color-accent-soft)]' },
+      { edge: 'soft', edgeTone: 'success', className: 'shadow-[inset_0_0_0_calc(var(--spacing) * 3)_var(--cs-color-success-soft)]' },
+      { edge: 'soft', edgeTone: 'warning', className: 'shadow-[inset_0_0_0_calc(var(--spacing) * 3)_var(--cs-color-warning-soft)]' },
+      { edge: 'soft', edgeTone: 'danger', className: 'shadow-[inset_0_0_0_calc(var(--spacing) * 3)_var(--cs-color-danger-soft)]' },
+      { edge: 'soft', edgeTone: 'info', className: 'shadow-[inset_0_0_0_calc(var(--spacing) * 3)_var(--cs-color-info-soft)]' },
+      { edge: 'soft', edgeTone: 'agent', className: 'shadow-[inset_0_0_0_calc(var(--spacing) * 3)_var(--cs-color-agent-soft)]' },
     ],
     defaultVariants: { split: false, mixed: false, edge: 'outline', edgeTone: 'neutral' },
   },
@@ -72,9 +72,9 @@ export const colorWellSolidVariants = cva(
 
 /** Selected only: a check on a round surface badge with an ink (selection.fill) hairline, bottom-right above the paint, so it reads on any user colour. */
 export const colorWellCheckVariants = cva(
-  'animate-enter pointer-events-none absolute right-0.5 bottom-0.5 z-20 inline-grid place-items-center rounded-full bg-surface-base text-text-primary shadow-[inset_0_0_0_1px_var(--cs-color-selection-fill)] [&_svg]:size-full',
+  'animate-enter pointer-events-none absolute right-2 bottom-2 z-20 inline-grid place-items-center rounded-full bg-surface-base text-text-primary shadow-[inset_0_0_0_1px_var(--cs-color-selection-fill)] [&_svg]:size-full',
   {
-    variants: { size: { xs: 'size-2.5 p-px', sm: 'size-2.5 p-px', md: 'size-3.5 p-0.5', lg: 'size-4 p-0.5' } },
+    variants: { size: { xs: 'size-10 p-px', sm: 'size-10 p-px', md: 'size-14 p-2', lg: 'size-16 p-2' } },
     defaultVariants: { size: 'md' },
   },
 );

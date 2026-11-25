@@ -44,7 +44,7 @@ export function ToolCall({ name, detail, icon, status, tone, variant, radius, sh
   const content = (
     <>
       {icon != null && <span data-slot="tool-call-icon" aria-hidden className={toolIcon({ tone })}>{icon}</span>}
-      <span data-slot="tool-call-name" className="whitespace-nowrap font-mono text-mono-strong text-text-primary">{name}</span>
+      <span data-slot="tool-call-name" className="whitespace-nowrap font-mono text-code font-medium text-text-primary">{name}</span>
       {detail != null && <span data-slot="tool-call-detail" className="min-w-0 flex-1 truncate text-text-tertiary">{detail}</span>}
       <span data-slot="tool-call-status" className={toolStatus({ status })}>
         {s === 'running' ? <span className={toolActivity({ status: s })}>{activity}</span> : s === 'failed' ? <><CircleAlert aria-hidden className="animate-pop" />{failedLabel}</> : <><CircleCheck aria-hidden className="animate-pop text-success-graphic" />{duration}</>}
@@ -60,7 +60,7 @@ export function ToolCall({ name, detail, icon, status, tone, variant, radius, sh
     <div data-slot="tool-call" data-status={s} data-size={size ?? 'md'} className={cn(toolCallVariants({ variant, status, radius, shadow }), bare && toolCallBareClass, 'animate-rise', className)} {...props}>
       {header}
       {s === 'running' && progress !== undefined && (
-        <div data-slot="tool-call-progress" className="px-2.5 pb-2.5"><Progress tone="agent" value={progress} aria-label={progressLabel?.(name)} /></div>
+        <div data-slot="tool-call-progress" className="px-10 pb-10"><Progress tone="agent" value={progress} aria-label={progressLabel?.(name)} /></div>
       )}
       {children != null && !folded && <div data-slot="tool-call-body" className={toolBody({ status })}>{children}</div>}
     </div>

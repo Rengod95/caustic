@@ -7,7 +7,7 @@ import { Alert, type AlertProps } from './alert.tsx';
 export default defineFixture({
   id: 'alert',
   render: props => (
-    <div className="w-96">
+    <div className="w-384">
       <Alert dismissLabel="Dismiss" {...(props as Partial<AlertProps>)}>
         <b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 : 1.
       </Alert>
@@ -29,14 +29,14 @@ export default defineFixture({
           <b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 : 1.
         </Alert>
         <Alert tone="info">Theme changes apply to all 3 themes.</Alert>
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-8">
           <Progress aria-label="Upload" value={64} />
           <Progress aria-label="Processing" indeterminate />
           <Progress aria-label="Agent" tone="agent" value={100} />
         </div>
-        <div className="flex flex-nowrap items-center gap-2.5">
+        <div className="flex flex-nowrap items-center gap-10">
           <Skeleton width={32} height={32} radius="lg" />
-          <div className="flex flex-1 flex-col gap-1.5">
+          <div className="flex flex-1 flex-col gap-6">
             <Skeleton height={10} width="70%" />
             <Skeleton height={10} width="45%" />
           </div>

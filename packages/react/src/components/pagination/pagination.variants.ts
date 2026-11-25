@@ -3,8 +3,8 @@ import { cva, type VariantProps } from 'class-variance-authority';
 export const paginationVariants = cva('items-center font-ui', {
   variants: {
     layout: {
-      numbered: 'flex flex-wrap gap-1',
-      compact: 'flex w-full justify-between gap-2',
+      numbered: 'flex flex-wrap gap-4',
+      compact: 'flex w-full justify-between gap-8',
     },
   },
   defaultVariants: { layout: 'numbered' },
@@ -19,7 +19,7 @@ export const paginationVariants = cva('items-center font-ui', {
  *   thumb in every variant: its aria-current rules are (0,2,0) and win. size: xs 22 · sm 24 · md 28 · lg 36 (compact steps).
  */
 export const paginationButton = cva([
-  'inline-flex items-center justify-center gap-1 px-2',
+  'inline-flex items-center justify-center gap-4 px-8',
   'font-ui tabular-nums text-text-secondary outline-none select-none',
   'transition-control press',
   'hover:text-text-primary focus-visible:shadow-focus',
@@ -32,11 +32,11 @@ export const paginationButton = cva([
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       // Hover stays inside each emphasis: neutral.hover on ghost, outline and the neutral track; a filled hue steps its own slot.
     variant: { solid: '', soft: '', outline: 'hover:bg-neutral-hover', ghost: 'hover:bg-neutral-hover' },
-    radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     size: {
-      xs: 'h-control-xs min-h-control-xs min-w-control-xs text-ui-xs', sm: 'h-control-sm min-h-control-sm min-w-control-sm text-ui-sm',
-      md: 'h-control-md min-h-control-md min-w-control-md text-ui', lg: 'h-control-lg min-h-control-lg min-w-control-lg text-ui-md',
+      xs: 'h-control-xs min-h-control-xs min-w-control-xs text-caption', sm: 'h-control-sm min-h-control-sm min-w-control-sm text-small font-medium',
+      md: 'h-control-md min-h-control-md min-w-control-md text-body', lg: 'h-control-lg min-h-control-lg min-w-control-lg text-body font-medium',
     },
   },
   compoundVariants: [
@@ -78,6 +78,6 @@ export const paginationStepVariants = cva('', {
   defaultVariants: { stepLabel: 'text' },
 });
 
-export const paginationGap = cva('px-1 font-ui text-ui text-text-tertiary');
+export const paginationGap = cva('px-4 font-ui text-body text-text-tertiary');
 
 export type PaginationVariantProps = VariantProps<typeof paginationVariants>;

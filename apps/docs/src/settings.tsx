@@ -47,10 +47,10 @@ export function useSettings(): Ctx {
 /** Theme and density in one row (or stacked in the mobile drawer). */
 export function Controls({ stacked = false }: { stacked?: boolean }) {
   const { theme, compact, set } = useSettings();
-  const row = stacked ? 'grid gap-1.5' : 'flex items-center gap-2';
-  const label = 'text-caption uppercase text-text-tertiary';
+  const row = stacked ? 'grid gap-6' : 'flex items-center gap-8';
+  const label = 'text-caption font-medium uppercase text-text-tertiary';
   return (
-    <div className={stacked ? 'grid gap-3' : 'flex items-center gap-4'}>
+    <div className={stacked ? 'grid gap-12' : 'flex items-center gap-16'}>
       <div className={row}>
         <span className={label}>Theme</span>
         <SegmentedControl size="xs" aria-label="Theme" value={theme} onValueChange={v => set({ theme: v as Theme })}>

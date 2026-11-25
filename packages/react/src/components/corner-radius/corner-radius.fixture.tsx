@@ -15,7 +15,7 @@ const labels: CornerRadiusLabels = {
 export default defineFixture({
   id: 'corner-radius',
   render: props => (
-    <div className="w-68">
+    <div className="w-272">
       <CornerRadius defaultIndependent labels={labels} {...(props as Partial<CornerRadiusProps>)} />
     </div>
   ),

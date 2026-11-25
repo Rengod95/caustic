@@ -16,12 +16,12 @@ export const avatarVariants = cva('relative inline-grid shrink-0 select-none pla
       amber: 'bg-identity-amber text-identity-on-amber',
       slate: 'bg-identity-slate text-identity-on-slate',
     },
-    size: { xs: 'size-avatar-xs text-micro', sm: 'size-avatar-sm text-micro', md: 'size-avatar-md text-ui-sm', lg: 'size-avatar-lg text-ui-strong' },
+    size: { xs: 'size-avatar-xs text-caption font-semibold', sm: 'size-avatar-sm text-caption font-semibold', md: 'size-avatar-md text-small font-medium', lg: 'size-avatar-lg text-body font-medium' },
     variant: { solid: '', soft: '', outline: '', ghost: '' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     radius: {
-      none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg',
-      xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: '',
+      none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
+      xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: '',
     },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
@@ -60,7 +60,7 @@ export const avatarVariants = cva('relative inline-grid shrink-0 select-none pla
 });
 
 /** The agent's spectrum core; only the agent kind renders it (P2). It follows the root radius. */
-export const avatarCore = cva('absolute inset-1 rounded-[inherit]', {
+export const avatarCore = cva('absolute inset-4 rounded-[inherit]', {
   variants: { kind: { person: 'hidden', agent: 'spectrum-fill' } },
   defaultVariants: { kind: 'person' },
 });

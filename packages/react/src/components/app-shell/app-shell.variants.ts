@@ -12,11 +12,11 @@ export const appShellVariants = cva(
       variant: { solid: '', soft: '', outline: '', ghost: '' },
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       radius: {
-        none: '', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg',
-        xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full',
+        none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
+        xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
       },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-      size: { xs: 'gap-1.5 p-1.5', sm: 'gap-2 p-2', md: 'gap-2.5 p-studio-window-inset', lg: 'gap-3 p-3' },
+      size: { xs: 'gap-6 p-6', sm: 'gap-8 p-8', md: 'gap-10 p-studio-window-inset', lg: 'gap-12 p-12' },
     },
     compoundVariants: [
       { variant: 'solid', tone: 'accent', className: 'bg-accent-soft' },
@@ -53,18 +53,18 @@ export const appShellVariants = cva(
 
 export const appShellSkipVariants = cva(
   [
-    'absolute left-2 top-2 z-20 -translate-y-[200%] rounded-lg bg-control-raised px-3 py-2 font-ui text-ui-strong text-text-primary opacity-0 outline-none',
+    'absolute left-8 top-8 z-20 -translate-y-[200%] rounded-md bg-control-raised px-12 py-8 font-ui text-body font-medium text-text-primary opacity-0 outline-none',
     '[--cs-focus-offset:var(--cs-color-bg-app)] focus:translate-y-0 focus:opacity-100 focus-visible:focus-ring',
   ],
 );
 
 export const appShellTitlebarVariants = cva('flex flex-none items-center', {
-  variants: { size: { xs: 'h-control-md gap-1.5', sm: 'h-control-lg gap-2', md: 'h-studio-titlebar-h gap-2.5', lg: 'h-control-xl gap-3' } },
+  variants: { size: { xs: 'h-control-md gap-6', sm: 'h-control-lg gap-8', md: 'h-studio-titlebar-h gap-10', lg: 'h-control-xl gap-12' } },
   defaultVariants: { size: 'md' },
 });
 
 export const appShellBodyVariants = cva('relative flex min-h-0 min-w-0 flex-1', {
-  variants: { size: { xs: 'gap-1.5', sm: 'gap-2', md: 'gap-2.5', lg: 'gap-3' } },
+  variants: { size: { xs: 'gap-6', sm: 'gap-8', md: 'gap-10', lg: 'gap-12' } },
   defaultVariants: { size: 'md' },
 });
 
@@ -95,7 +95,7 @@ export const appShellEndVariants = cva('flex min-h-0 flex-none', {
  *  as a made surface instead of a square cut into bg.app. The hairline is drawn twice: on the stage (an empty stage) and on
  *  an ::after ring above its content (a canvas that fills the stage would cover an inset shadow). */
 export const appShellStageVariants = cva([
-  'relative isolate min-h-0 min-w-0 flex-1 cursor-default overflow-hidden rounded-2xl outline-none',
+  'relative isolate min-h-0 min-w-0 flex-1 cursor-default overflow-hidden rounded-md outline-none',
   'shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
   'after:pointer-events-none after:absolute after:inset-0 after:z-30 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] after:content-[""]',
 ]);
@@ -103,9 +103,9 @@ export const appShellStageVariants = cva([
 export const appShellOverlayVariants = cva('pointer-events-none absolute inset-0 z-20 *:pointer-events-auto');
 
 /** The statusbar (C-03): a 28px strip under the body, inside the window inset. */
-export const appShellStatusbarVariants = cva('flex h-control-sm flex-none items-center gap-1 font-ui text-ui-dense text-text-secondary');
+export const appShellStatusbarVariants = cva('flex h-control-sm flex-none items-center gap-4 font-ui text-body text-text-secondary');
 
-export const appShellStatusbarCellVariants = cva('inline-flex min-w-0 items-center gap-1.5', {
+export const appShellStatusbarCellVariants = cva('inline-flex min-w-0 items-center gap-6', {
   variants: { align: { start: '', end: 'ms-auto' } },
   defaultVariants: { align: 'start' },
 });

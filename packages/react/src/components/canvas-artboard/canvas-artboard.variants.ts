@@ -10,7 +10,7 @@ import { cva } from 'class-variance-authority';
  *            1–5 replace it. size: the outline weight, 1px (xs–md) or 2px (lg).
  * Hover draws a 1px canvas.hover outline inside the edge (owner B), in every variant.
  */
-export const canvasArtboardVariants = cva('absolute top-(--rect-t) left-(--rect-l) h-(--rect-h) w-(--rect-w) rounded-2xs bg-canvas-artboard shadow-artboard hover:outline-1 hover:-outline-offset-1 hover:outline-canvas-hover hover:outline-solid', {
+export const canvasArtboardVariants = cva('absolute top-(--rect-t) left-(--rect-l) h-(--rect-h) w-(--rect-w) rounded-xs bg-canvas-artboard shadow-artboard hover:outline-1 hover:-outline-offset-1 hover:outline-canvas-hover hover:outline-solid', {
   variants: {
     variant: { solid: '', soft: '', outline: 'bg-transparent shadow-none outline -outline-offset-1', ghost: 'bg-transparent shadow-none' },
     tone: {
@@ -18,8 +18,8 @@ export const canvasArtboardVariants = cva('absolute top-(--rect-t) left-(--rect-
       danger: 'outline-danger-border', info: 'outline-info-border', agent: 'outline-agent-border',
     },
     radius: {
-      none: 'rounded-none', '2xs': '', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg',
-      xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full',
+      none: 'rounded-none', '2xs': '', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
+      xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
     },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     // The outline weight: 1px up to md, 2px at lg (outline variant only; the compound below).
@@ -45,4 +45,4 @@ export const canvasArtboardVariants = cva('absolute top-(--rect-t) left-(--rect-
 });
 
 /** Optional frame title: 6px above the top-start corner, canvas.label footnote, one line, never a pointer target. */
-export const canvasArtboardLabelClass = 'pointer-events-none absolute bottom-full left-0 mb-1.5 max-w-full truncate text-footnote text-canvas-label';
+export const canvasArtboardLabelClass = 'pointer-events-none absolute bottom-full left-0 mb-6 max-w-full truncate text-small text-canvas-label';

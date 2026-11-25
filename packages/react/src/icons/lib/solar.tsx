@@ -24,7 +24,7 @@ export function solarIcon(Linear: SolarGlyph, Bold: SolarGlyph, name: string, op
     const selected = useIconEmphasis(emphasis) === 'selected';
     const Glyph = selected ? Bold : Linear;
     const labelled = props['aria-label'] != null || props['aria-labelledby'] != null;
-    // Solar draws at width = height = 1em. font-size carries `size`, so a sizing class (size-4) still wins over it, as with lucide.
+    // Solar draws at width = height = 1em. font-size carries `size`, so a sizing class (size-16) still wins over it, as with lucide.
     return (
       <Glyph
         ref={ref}

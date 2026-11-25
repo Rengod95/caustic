@@ -7,7 +7,7 @@ export type IconEmphasis = 'muted' | 'default' | 'selected';
 
 /** The props every caustic icon takes. A superset of lucide-react's, so call sites written for lucide keep working. */
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
-  /** Width and height when no class sizes the glyph (a class such as `size-4` wins). Default 24. */
+  /** Width and height when no class sizes the glyph (a class such as `size-16` wins). Default 24. */
   size?: number | string;
   /** Accepted for lucide compatibility and ignored: each set draws at its own stroke (1.5 on a 24 grid). */
   strokeWidth?: number | string;

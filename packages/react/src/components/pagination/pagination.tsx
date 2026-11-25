@@ -62,10 +62,10 @@ export function Pagination({
     const to = Math.min(page * pageSize, total);
     return (
       <nav data-slot="pagination" data-layout="compact" aria-label={ariaLabel} className={cn(paginationVariants({ layout: 'compact' }), className)} {...props}>
-        <span data-slot="pagination-summary" className="text-footnote text-text-tertiary">
+        <span data-slot="pagination-summary" className="text-small text-text-tertiary">
           {`${from}–${to} of ${total}${itemLabel ? ` ${itemLabel}` : ''}`}
         </span>
-        <div data-slot="pagination-controls" className="flex gap-1">
+        <div data-slot="pagination-controls" className="flex gap-4">
           <IconButton data-slot="pagination-prev-icon" size={arrow} label="Previous" disabled={page <= 1} onClick={() => go(page - 1)}><ChevronLeft /></IconButton>
           <IconButton data-slot="pagination-next-icon" size={arrow} label="Next" disabled={page >= count} onClick={() => go(page + 1)}><ChevronRight /></IconButton>
         </div>

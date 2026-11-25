@@ -137,7 +137,7 @@ export function ChoiceGroupItem({ value, title, description, icon, price, priceU
         className={cn(choiceGroupCardVariants({ variant: ctx.variant, size: ctx.size, selectedFill: ctx.selectedFill }), ctx.shadow && ctx.shadow !== 'none' && shadowClass[ctx.shadow], className)}
         onClick={choose} {...props}
       >
-        <b data-slot="choice-group-title" className={cn(choiceGroupCardTitleVariants({ size: ctx.size }), icon != null && 'flex items-center gap-2')}>
+        <b data-slot="choice-group-title" className={cn(choiceGroupCardTitleVariants({ size: ctx.size }), icon != null && 'flex items-center gap-8')}>
           {icon != null && <span data-slot="choice-group-icon" aria-hidden="true" className={choiceGroupTileIconVariants()}>{icon}</span>}
           {title}
         </b>

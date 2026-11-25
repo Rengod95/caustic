@@ -25,7 +25,7 @@ const Realization = ({ phase, tone, ...props }: Omit<Partial<CodeRealizationProp
 
 export default defineFixture({
   id: 'code-realization',
-  frame: children => <div className="w-200">{children}</div>,
+  frame: children => <div className="w-800">{children}</div>,
   render: props => <Realization {...(props as Omit<Partial<CodeRealizationProps>, 'tone'> & Probe)} />,
   examples: {
     'code-realization': () => <Realization />,

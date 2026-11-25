@@ -51,11 +51,11 @@ export default defineSpec({
   },
   styles: [
     { slot: 'root', expect: { gap: 2 } },
-    { slot: 'row', expect: { height: 30, padX: 8, gap: 8, radius: 'md', fg: 'text.primary', text: 'ui-dense', cursor: 'grab' }, note: '30px equals size-menu-item / size-list-tile.' },
+    { slot: 'row', expect: { height: 30, padX: 8, gap: 8, radius: 'sm', fg: 'text.primary', text: 'body', cursor: 'grab' }, note: '30px equals size-menu-item / size-list-tile.' },
     { slot: 'row', when: { state: 'hover' }, expect: { bg: 'neutral.hover' } },
     { slot: 'row', when: { state: 'focus-visible' }, expect: { ring: 'focus' } },
     { slot: 'row', when: { state: 'dragging' }, expect: { opacity: 0.64, bg: 'neutral.pressed' }, note: 'Not in the specimen (it has no drag state); needed so a picked-up row is visible. The drop position is a 2px accent.solid line on the row edge, as in List reorder.' },
-    { slot: 'index', expect: { bg: 'neutral.track', fg: 'text.primary', radius: 'full', height: 18, width: 18, font: 'mono', text: 'mono-sm', weight: 600 }, note: 'Specimen is 10px mono; mono-sm is 11px (nearest role).' },
+    { slot: 'index', expect: { bg: 'neutral.track', fg: 'text.primary', radius: 'full', height: 18, width: 18, font: 'mono', text: 'code-sm', weight: 600 }, note: 'Specimen is 10px mono; mono-sm is 11px (nearest role).' },
     { slot: 'index', when: { state: 'warning' }, expect: { bg: 'warning.soft', fg: 'warning.text' } },
     { slot: 'label', expect: { fg: 'text.primary' } },
     { slot: 'handle', expect: { fg: 'text.tertiary', height: 'icon-sm', width: 'icon-sm' } },
@@ -63,7 +63,7 @@ export default defineSpec({
     { slot: 'row', when: { variant: 'outline', tone: 'accent' }, expect: { edge: 'accent.border' } },
     { slot: 'row', when: { radius: 'none' }, expect: { radius: 'none' } },
     { slot: 'row', when: { shadow: '1' }, expect: { shadow: '1' } },
-    { slot: 'row', when: { size: 'lg' }, expect: { height: 'control-lg', text: 'ui' } },
+    { slot: 'row', when: { size: 'lg' }, expect: { height: 'control-lg', text: 'body' } },
   ],
   behavior: {
     keyboard: {

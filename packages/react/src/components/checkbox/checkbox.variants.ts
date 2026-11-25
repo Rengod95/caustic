@@ -23,7 +23,7 @@ export const checkboxVariants = cva(
     variants: {
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       variant: { solid: '', soft: '', outline: '', ghost: '' },
-      size: { xs: 'size-3.5', sm: 'size-4', md: '', lg: 'size-5' },
+      size: { xs: 'size-14', sm: 'size-16', md: '', lg: 'size-20' },
     },
     compoundVariants: [
       { tone: 'neutral', variant: 'solid', class: 'text-neutral-on data-[state=checked]:bg-neutral-solid data-[state=indeterminate]:bg-neutral-solid' },
@@ -61,7 +61,7 @@ export const checkboxVariants = cva(
 /** Explicit radius and elevation of the box, applied after it so an explicit value wins. */
 export const checkboxShapeVariants = cva('', {
   variants: {
-    radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: '', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: '', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { 'none': '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
   defaultVariants: { radius: 'sm', shadow: 'none' },
@@ -69,6 +69,6 @@ export const checkboxShapeVariants = cva('', {
 
 /** The check mark (or the mixed dash) centered in the box; it steps with the box size. */
 export const checkboxMarkVariants = cva('stroke-3 animate-pop', {
-  variants: { size: { xs: 'size-2.5', sm: 'size-icon-xs', md: 'size-icon-sm', lg: 'size-icon-md' } },
+  variants: { size: { xs: 'size-10', sm: 'size-icon-xs', md: 'size-icon-sm', lg: 'size-icon-md' } },
   defaultVariants: { size: 'lg' },
 });

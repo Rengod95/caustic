@@ -17,7 +17,7 @@ export default defineFixture({
   ),
   examples: {
     sizes: () => (
-      <div className="grid w-full gap-7">
+      <div className="grid w-full gap-28">
         <SectionHeader
           size="lg" title="Projects" headingLevel={1} description="Everything your team is designing, newest first."
           action={<Button size="sm" iconStart={<Plus />}>New project</Button>}
@@ -38,7 +38,7 @@ export default defineFixture({
       </div>
     ),
     'section-header-eyebrow': () => (
-      <div className="grid w-full gap-7">
+      <div className="grid w-full gap-28">
         <SectionHeader
           eyebrow="Recommended" title="Start from a theme" description="Prebuilt themes pass AA in light and dark."
           action={<SectionHeaderLink href="#">See all</SectionHeaderLink>}

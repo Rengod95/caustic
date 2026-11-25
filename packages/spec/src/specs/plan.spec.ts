@@ -29,7 +29,7 @@ export default defineSpec({
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Passed to Stepper: step row height and type.' },
   },
   styles: [
-    { slot: 'header', expect: { padX: 6, text: 'ui-sm', weight: 600, fg: 'text.primary' }, note: 'Padding is 4px 6px 6px (padY cannot express the asymmetry).' },
+    { slot: 'header', expect: { padX: 6, text: 'small', weight: 600, fg: 'text.primary' }, note: 'Padding is 4px 6px 6px (padY cannot express the asymmetry).' },
     { slot: 'count', expect: { fg: 'text.placeholder', weight: 400 } },
   ],
   behavior: { pointer: ['not interactive'] },

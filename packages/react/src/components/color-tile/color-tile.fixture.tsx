@@ -33,7 +33,7 @@ export default defineFixture({
   ),
   examples: {
     'color-tiles': () => (
-      <div className="grid grid-cols-2 gap-1.5">
+      <div className="grid grid-cols-2 gap-6">
         {tile('brand/600', '#B4532A')}
         {tile('brand/200', '#F7D0A1')}
         {tile('ink/900', '#191C20')}

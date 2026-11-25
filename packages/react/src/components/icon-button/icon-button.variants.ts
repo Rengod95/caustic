@@ -26,10 +26,10 @@ export const iconButtonVariants = cva(
         // xs is the minimum target (24px): an invisible ::after widens the hit area 2px on every side without moving the
         // layout (owner 2026-10-27, B), so a pointer that lands just outside a dense row's button still hits it.
         // Press: the small icon targets (24 and 28px) press to 0.94, the larger ones to 0.97.
-        xs: 'size-control-xs rounded-md press-sm after:absolute after:-inset-0.5 after:content-[""]',
-        sm: 'size-control-sm rounded-lg press-sm',
-        md: 'size-control-md rounded-lg press',
-        lg: 'size-control-lg rounded-xl press',
+        xs: 'size-control-xs rounded-sm press-sm after:absolute after:-inset-2 after:content-[""]',
+        sm: 'size-control-sm rounded-md press-sm',
+        md: 'size-control-md rounded-md press',
+        lg: 'size-control-lg rounded-md press',
       },
     },
     compoundVariants: [
@@ -89,7 +89,7 @@ export const iconButtonToggleVariants = cva('', {
 export const iconButtonFrameVariants = cva('', {
   variants: {
     // Common radius / shadow (lib/common-props): the default key is the component's own look (no class).
-    radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: '', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: '', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
   defaultVariants: { radius: 'md', shadow: 'none' },

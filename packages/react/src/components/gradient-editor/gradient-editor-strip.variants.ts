@@ -5,9 +5,9 @@ import { cva } from 'class-variance-authority';
 
 /** The strip; size steps the bar height (md = 26px, today). */
 export const gradientStripVariants = cva(
-  'relative mx-2.25 mt-1.5 mb-4.5 touch-none select-none rounded-sm data-[disabled]:pointer-events-none',
+  'relative mx-10 mt-6 mb-20 touch-none select-none rounded-sm data-[disabled]:pointer-events-none',
   {
-    variants: { barSize: { xs: 'h-5', sm: 'h-6', md: 'h-6.5', lg: 'h-8' } },
+    variants: { barSize: { xs: 'h-20', sm: 'h-24', md: 'h-26', lg: 'h-32' } },
     defaultVariants: { barSize: 'md' },
   },
 );
@@ -16,7 +16,7 @@ export const gradientStripVariants = cva(
 export const gradientStripFrameVariants = cva('', {
   variants: {
     // Common radius / shadow (lib/common-props): the default key is the component's own look (no class).
-    stripRadius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: '', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    stripRadius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: '', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     stripShadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
   defaultVariants: { stripRadius: 'sm', stripShadow: 'none' },
@@ -31,7 +31,7 @@ export const gradientStripBarVariants = cva(
   [
     'absolute inset-0 rounded-[inherit] in-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
     'bg-[image:var(--gradient),conic-gradient(var(--cs-color-canvas-checker-b)_25%,var(--cs-color-canvas-checker-a)_0_50%,var(--cs-color-canvas-checker-b)_0_75%,var(--cs-color-canvas-checker-a)_0)]',
-    'bg-size-[100%_100%,calc(var(--spacing)*2)_calc(var(--spacing)*2)]',
+    'bg-size-[100%_100%,calc(var(--spacing) * 8)_calc(var(--spacing) * 8)]',
   ],
   {
     variants: {
@@ -72,14 +72,14 @@ export const gradientStripBarVariants = cva(
 
 export const gradientStripStopVariants = cva(
   [
-    'group absolute top-full left-(--stop-pos) h-auto w-4.5 pt-4.5 pb-1 -translate-x-1/2 -translate-y-1.5 cursor-grab touch-none rounded-sm outline-none',
+    'group absolute top-full left-(--stop-pos) h-auto w-18 pt-20 pb-4 -translate-x-1/2 -translate-y-6 cursor-grab touch-none rounded-sm outline-none',
     // The swatch covers three sides of the stop box, so the focus ring is drawn on the swatch (below).
     'active:cursor-grabbing focus-visible:shadow-none',
   ],
 );
 
 export const gradientStripStemVariants = cva(
-  'pointer-events-none absolute top-0 left-1/2 h-2 w-0.5 -translate-x-1/2 bg-control-thumb shadow-[0_0_0_0.5px_var(--cs-color-swatch-edge)] in-data-[disabled]:bg-disabled-border',
+  'pointer-events-none absolute top-0 left-1/2 h-8 w-2 -translate-x-1/2 bg-control-thumb shadow-[0_0_0_0.5px_var(--cs-color-swatch-edge)] in-data-[disabled]:bg-disabled-border',
 );
 
 // The swatch is the batch thumb (owner 2026-10-27): no white ring, a swatch.edge hairline and the stronger thumb shadow
@@ -87,7 +87,7 @@ export const gradientStripStemVariants = cva(
 // Focus draws the focus ring.
 export const gradientStripSwatchVariants = cva(
   [
-    'pointer-events-none absolute top-1.5 left-0 size-4.5 rounded-sm bg-(--stop-color)',
+    'pointer-events-none absolute top-6 left-0 size-18 rounded-sm bg-(--stop-color)',
     'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),var(--cs-elevation-thumb),var(--cs-elevation-thumb-sm)]',
     'group-focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),var(--cs-focus)]',
   ],

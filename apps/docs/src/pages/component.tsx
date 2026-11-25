@@ -28,8 +28,8 @@ const axes = (spec: Spec): { name: string; values: string[]; default: string; de
 function AxisControl({ axis, value, onChange }: { axis: ReturnType<typeof axes>[number]; value: string; onChange: (v: string) => void }) {
   const long = axis.values.length > 5 || axis.values.join('').length > 40;
   return (
-    <div className="grid min-w-0 gap-1.5">
-      <span className="font-ui text-caption uppercase text-text-tertiary">{axis.name}</span>
+    <div className="grid min-w-0 gap-6">
+      <span className="font-ui text-caption font-medium uppercase text-text-tertiary">{axis.name}</span>
       {long ? (
         <Select aria-label={axis.name} value={value} onValueChange={onChange}>
           {axis.values.map(v => <SelectOption key={v} value={v}>{v}</SelectOption>)}
@@ -61,17 +61,17 @@ function Playground({ spec, fx }: { spec: Spec; fx: Fixture }) {
     return <Specimen title="Default"><Boundary label={`${spec.id} playground`}>{frameOf(fx)(fx.render({}))}</Boundary></Specimen>;
   }
   return (
-    <div className="grid min-w-0 gap-3 rounded-3xl bg-surface-base p-3 shadow-[0_0_0_1px_var(--cs-color-border-subtle)] min-[1100px]:grid-cols-[minmax(0,1fr)_16rem]">
-      <div className="canvas-grid relative grid min-h-40 min-w-0 grid-cols-[minmax(0,1fr)] content-center justify-items-start overflow-auto rounded-2xl p-5" data-testid="playground-stage">
+    <div className="grid min-w-0 gap-12 rounded-lg bg-surface-base p-12 shadow-[0_0_0_1px_var(--cs-color-border-subtle)] min-[1100px]:grid-cols-[minmax(0,1fr)_16rem]">
+      <div className="canvas-grid relative grid min-h-160 min-w-0 grid-cols-[minmax(0,1fr)] content-center justify-items-start overflow-auto rounded-md p-20" data-testid="playground-stage">
         <Boundary key={JSON.stringify([values, flags])} label={`${spec.id} playground`}>{frameOf(fx)(fx.render(props))}</Boundary>
       </div>
-      <div className="grid min-w-0 content-start gap-3.5 p-1">
+      <div className="grid min-w-0 content-start gap-14 p-4">
         {axisList.map(a => <AxisControl key={a.name} axis={a} value={String(values[a.name] ?? a.default)} onChange={v => setValues(s => ({ ...s, [a.name]: v }))} />)}
         {booleans.length > 0 ? (
-          <div className="grid gap-2">
-            <span className="font-ui text-caption uppercase text-text-tertiary">Props</span>
+          <div className="grid gap-8">
+            <span className="font-ui text-caption font-medium uppercase text-text-tertiary">Props</span>
             {booleans.map(([k, p]) => (
-              <label key={k} className="flex items-center justify-between gap-3 font-ui text-ui text-text-primary">
+              <label key={k} className="flex items-center justify-between gap-12 font-ui text-body text-text-primary">
                 <Mono>{k}</Mono>
                 <Switch size="sm" aria-label={k} checked={flags[k] ?? p.default === true} onCheckedChange={v => setFlags(s => ({ ...s, [k]: v }))} />
               </label>
@@ -79,9 +79,9 @@ function Playground({ spec, fx }: { spec: Spec; fx: Fixture }) {
           </div>
         ) : null}
         {Object.keys(spec.events).length > 0 ? (
-          <div className="grid gap-1.5">
-            <div className="flex items-center justify-between"><span className="font-ui text-caption uppercase text-text-tertiary">Events</span><Button size="xs" tone="ghost" onClick={() => setLog([])}>Clear</Button></div>
-            <ol aria-live="polite" className="m-0 grid min-h-14 list-none gap-0.5 rounded-lg bg-bg-inset p-2 font-mono text-mono-sm text-text-secondary">
+          <div className="grid gap-6">
+            <div className="flex items-center justify-between"><span className="font-ui text-caption font-medium uppercase text-text-tertiary">Events</span><Button size="xs" tone="ghost" onClick={() => setLog([])}>Clear</Button></div>
+            <ol aria-live="polite" className="m-0 grid min-h-56 list-none gap-2 rounded-md bg-bg-inset p-8 font-mono text-code-sm text-text-secondary">
               {log.length === 0 ? <li className="text-text-tertiary">Interact with the component.</li> : log.map((l, i) => <li key={i} className="break-all">{l}</li>)}
             </ol>
           </div>
@@ -97,10 +97,10 @@ function SlotTree({ spec, parent }: { spec: Spec; parent?: string }) {
   const kids = spec.slots.filter(s => (parent === undefined ? s.name === 'root' : (s.parent ?? 'root') === parent && s.name !== 'root'));
   if (kids.length === 0) return null;
   return (
-    <ul className={`m-0 grid list-none gap-2 p-0 ${parent === undefined ? '' : 'ml-3 border-l border-border-default pl-4'}`}>
+    <ul className={`m-0 grid list-none gap-8 p-0 ${parent === undefined ? '' : 'ml-12 border-l border-border-default pl-16'}`}>
       {kids.map(s => (
-        <li key={s.name} className="grid gap-1">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <li key={s.name} className="grid gap-4">
+          <div className="flex flex-wrap items-center gap-6">
             <Mono>data-slot="{slotAttr(spec, s.name)}"</Mono>
             <Chip>{`<${s.el}>`}</Chip>
             {s.role ? <Badge tone="info">role={s.role}</Badge> : null}
@@ -120,16 +120,16 @@ function Variants({ spec, fx }: { spec: Spec; fx: Fixture | undefined }) {
   const states = Object.keys(spec.states);
   const base = defaultsFor(spec);
   return (
-    <div className="grid min-w-0 gap-5">
-      {list.length === 0 ? <p className="m-0 font-ui text-ui text-text-tertiary">No variant axes or sizes.</p> : null}
-      {states.length > 0 ? <div className="flex flex-wrap items-center gap-1.5"><span className="font-ui text-ui text-text-secondary">States</span>{states.map(s => <Chip key={s}>{s}</Chip>)}</div> : null}
+    <div className="grid min-w-0 gap-20">
+      {list.length === 0 ? <p className="m-0 font-ui text-body text-text-tertiary">No variant axes or sizes.</p> : null}
+      {states.length > 0 ? <div className="flex flex-wrap items-center gap-6"><span className="font-ui text-body text-text-secondary">States</span>{states.map(s => <Chip key={s}>{s}</Chip>)}</div> : null}
       {fx ? list.map(a => (
         <Specimen key={a.name} title={a.name} meta="live">
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] items-start gap-x-4 gap-y-5">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] items-start gap-x-16 gap-y-20">
             {a.values.map(v => (
-              <div key={v} className="grid min-w-0 content-start gap-1.5">
+              <div key={v} className="grid min-w-0 content-start gap-6">
                 <div className="relative min-w-0 overflow-x-auto"><Boundary label={`${spec.id} ${a.name}=${v}`}>{frameOf(fx)(fx.render({ ...base, [a.name]: v }))}</Boundary></div>
-                <span className="font-mono text-mono-sm text-text-tertiary">{a.name}="{v}"</span>
+                <span className="font-mono text-code-sm text-text-tertiary">{a.name}="{v}"</span>
               </div>
             ))}
           </div>
@@ -174,12 +174,12 @@ export function ComponentPage({ id }: { id: string }) {
         badges={isGated(id) ? <Badge tone="success" dot>Gated</Badge> : <Badge tone="warning" dot>Not gated</Badge>}
       />
 
-      <nav aria-label="On this page" className="-mt-4 flex gap-1 overflow-x-auto">
+      <nav aria-label="On this page" className="-mt-16 flex gap-4 overflow-x-auto">
         {sections.map(s => <Button key={s.id} tone="ghost" size="sm" onClick={() => document.querySelector(`[data-section="${s.id}"]`)?.scrollIntoView()}>{s.title}</Button>)}
       </nav>
 
       <Section id="playground" title="Playground">
-        {loading ? <p className="m-0 font-ui text-ui text-text-tertiary">Loading…</p> : fx ? <Playground spec={spec} fx={fx} /> : <p role="alert" className="m-0 font-ui text-ui text-danger-text">No fixture found for {id}{loadError ? `: ${loadError}` : ''}.</p>}
+        {loading ? <p className="m-0 font-ui text-body text-text-tertiary">Loading…</p> : fx ? <Playground spec={spec} fx={fx} /> : <p role="alert" className="m-0 font-ui text-body text-danger-text">No fixture found for {id}{loadError ? `: ${loadError}` : ''}.</p>}
       </Section>
 
       <Section id="variants" title="Variants & sizes">
@@ -187,16 +187,16 @@ export function ComponentPage({ id }: { id: string }) {
       </Section>
 
       <Section id="anatomy" title="Anatomy">
-        <div className="rounded-2xl bg-surface-base p-4 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]"><SlotTree spec={spec} /></div>
+        <div className="rounded-md bg-surface-base p-16 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]"><SlotTree spec={spec} /></div>
       </Section>
 
       {keyboard.length > 0 ? (
         <Section id="keyboard" title="Keyboard">
-          <dl className="m-0 grid gap-1.5">
+          <dl className="m-0 grid gap-6">
             {keyboard.map(([k, action]) => (
-              <div key={k} className="grid items-center gap-x-4 gap-y-1 border-b border-border-subtle py-1.5 min-[700px]:grid-cols-[14rem_1fr]">
-                <dt className="flex flex-wrap items-center gap-1">{k.split('+').map((part, i) => <span key={i} className="inline-flex items-center gap-1">{i > 0 ? <span className="text-text-tertiary">+</span> : null}<Kbd>{part.trim()}</Kbd></span>)}</dt>
-                <dd className="m-0 font-ui text-ui text-text-secondary">{action}</dd>
+              <div key={k} className="grid items-center gap-x-16 gap-y-4 border-b border-border-subtle py-6 min-[700px]:grid-cols-[14rem_1fr]">
+                <dt className="flex flex-wrap items-center gap-4">{k.split('+').map((part, i) => <span key={i} className="inline-flex items-center gap-4">{i > 0 ? <span className="text-text-tertiary">+</span> : null}<Kbd>{part.trim()}</Kbd></span>)}</dt>
+                <dd className="m-0 font-ui text-body text-text-secondary">{action}</dd>
               </div>
             ))}
           </dl>
@@ -204,7 +204,7 @@ export function ComponentPage({ id }: { id: string }) {
       ) : null}
 
       <Section id="agents" title="For agents" description="When to use it, which variant fits which situation, and what to use instead. Injected into agent context.">
-        {spec.usage.length > 0 ? <Bullets items={spec.usage} /> : <p className="m-0 font-ui text-ui text-text-tertiary">Not written yet. Added when this component is rebuilt on foundation 2.0.</p>}
+        {spec.usage.length > 0 ? <Bullets items={spec.usage} /> : <p className="m-0 font-ui text-body text-text-tertiary">Not written yet. Added when this component is rebuilt on foundation 2.0.</p>}
       </Section>
     </Page>
   );

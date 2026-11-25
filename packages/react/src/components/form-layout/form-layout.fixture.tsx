@@ -6,8 +6,8 @@ import { Switch } from '../switch/switch.tsx';
 import { FormLayout, FormLayoutFooter, FormLayoutSection, type FormLayoutProps } from './form-layout.tsx';
 
 const Option = ({ label, defaultChecked }: { label: string; defaultChecked?: boolean }) => (
-  <div className="flex min-h-7 items-center gap-2.5">
-    <span className="min-w-0 flex-1 text-ui text-text-primary">{label}</span>
+  <div className="flex min-h-28 items-center gap-10">
+    <span className="min-w-0 flex-1 text-body text-text-primary">{label}</span>
     <Switch aria-label={label} defaultChecked={defaultChecked} />
   </div>
 );

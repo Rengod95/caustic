@@ -7,7 +7,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 //   ghost   track transparent, no edge; on: thumb tone.solid
 export const switchVariants = cva(
   [
-    'group relative inline-flex shrink-0 items-center rounded-full bg-control-off p-0.5 transition-control',
+    'group relative inline-flex shrink-0 items-center rounded-full bg-control-off p-2 transition-control',
     'outline-none focus-visible:shadow-focus',
     // Disabled is a colour, not opacity: the track drops to disabled.fill on and off; the thumb position still says which.
     'disabled:pointer-events-none disabled:bg-disabled-fill disabled:data-[state=checked]:bg-disabled-fill',
@@ -36,7 +36,7 @@ export const switchVariants = cva(
         md: 'h-switch-md-h w-switch-md-w', lg: 'h-switch-md-h w-switch-md-w',
       },
       // The default key keeps the component's own corner and shadow (''); every other key sets that token (the radiusClass / shadowClass names of common-props.ts, written out so Tailwind, which scans ./components only, generates them).
-      radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: '' },
+      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: '' },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     },
     defaultVariants: { tone: 'accent', variant: 'solid', size: 'md', radius: 'full', shadow: 'none' },

@@ -9,7 +9,7 @@ const diff: [string, string, string][] = [['accent/solid', 'lagoon/600', 'lagoon
 export default defineFixture({
   id: 'tool-call',
   render: props => (
-    <div className="w-100"><ToolCall name="update_tokens" detail="4 changes" icon={<SwatchBook />} duration="0.4s" activity="Running" failedLabel="Failed" progressLabel={progressLabel} {...props}>Changed 4 tokens in theme/lagoon.</ToolCall></div>
+    <div className="w-400"><ToolCall name="update_tokens" detail="4 changes" icon={<SwatchBook />} duration="0.4s" activity="Running" failedLabel="Failed" progressLabel={progressLabel} {...props}>Changed 4 tokens in theme/lagoon.</ToolCall></div>
   ),
   examples: {
     states: () => (
@@ -17,13 +17,13 @@ export default defineFixture({
         <ToolCall status="running" name="derive_theme" detail="lagoon → lagoon-dark" icon={<Blend />} activity="Deriving" progress={58} progressLabel={progressLabel} />
         <ToolCall name="audit_contrast" detail="42 pairs · 3 themes" icon={<Contrast />} duration="1.2s" />
         <ToolCall name="update_tokens" detail="4 changes" icon={<SwatchBook />} duration="0.4s">
-          <div className="grid grid-cols-[1fr_auto_auto_auto] items-center gap-x-2 gap-y-1 font-mono text-mono leading-5">
+          <div className="grid grid-cols-[1fr_auto_auto_auto] items-center gap-x-8 gap-y-4 font-mono text-code leading-5">
             {diff.map(([k, a, b]) => (
               <Fragment key={k}>
                 <span className="truncate text-text-secondary">{k}</span>
-                <del className="rounded-xs bg-diff-remove-bg px-1 text-diff-remove-text">{a}</del>
+                <del className="rounded-xs bg-diff-remove-bg px-4 text-diff-remove-text">{a}</del>
                 <span className="text-text-tertiary">→</span>
-                <ins className="rounded-xs bg-diff-add-bg px-1 text-diff-add-text no-underline">{b}</ins>
+                <ins className="rounded-xs bg-diff-add-bg px-4 text-diff-add-text no-underline">{b}</ins>
               </Fragment>
             ))}
           </div>

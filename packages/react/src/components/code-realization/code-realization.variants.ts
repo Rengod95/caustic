@@ -1,9 +1,9 @@
 import { cva } from 'class-variance-authority';
 
-export const codeRealizationVariants = cva('grid gap-3.5');
+export const codeRealizationVariants = cva('grid gap-14');
 
 /** The phase strip as a stepper: steps joined by connectors that stretch to fill the row (no wrap). */
-export const codeRealizationPhasesVariants = cva('m-0 flex list-none items-center gap-2 p-0');
+export const codeRealizationPhasesVariants = cva('m-0 flex list-none items-center gap-8 p-0');
 
 /**
  * One step: a marker and its label, no pill. done = success check marker, secondary label; now = the agent orb and the
@@ -12,16 +12,16 @@ export const codeRealizationPhasesVariants = cva('m-0 flex list-none items-cente
  * current step (neutral = text.primary); size = step height, plate padding and type; radius / shadow shape the current
  * plate with radiusClass (default md) / shadowClass (default 1) after these classes.
  */
-export const codeRealizationPhaseVariants = cva('inline-flex flex-none items-center gap-1.5 rounded-md font-medium transition-control', {
+export const codeRealizationPhaseVariants = cva('inline-flex flex-none items-center gap-6 rounded-sm font-medium transition-control', {
   variants: {
     phase: { done: 'text-text-secondary', now: 'bg-surface-base text-text-primary shadow-1', todo: 'text-text-tertiary' },
     variant: { solid: '', soft: '', outline: '', ghost: '' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     size: {
-      xs: 'h-control-compact-2xs px-1.5 text-micro',
-      sm: 'h-control-2xs px-1.75 text-label',
-      md: 'h-control-xs px-2 text-label',
-      lg: 'h-control-sm px-2.5 text-ui-sm',
+      xs: 'h-control-compact-2xs px-6 text-caption font-semibold',
+      sm: 'h-control-2xs px-8 text-caption font-medium',
+      md: 'h-control-xs px-8 text-caption font-medium',
+      lg: 'h-control-sm px-10 text-small font-medium',
     },
     radius: { none: '', '2xs': '', xs: '', sm: '', md: '', lg: '', xl: '', '2xl': '', '3xl': '', '4xl': '', full: '' },
     shadow: { none: '', '1': '', '2': '', '3': '', '4': '', '5': '' },
@@ -39,7 +39,7 @@ export const codeRealizationPhaseVariants = cva('inline-flex flex-none items-cen
 });
 
 /** The step marker of a done or todo step (the current step shows the orb instead). 14px circle; variant sets its emphasis. */
-export const codeRealizationMarkerVariants = cva('grid size-3.5 shrink-0 place-items-center rounded-full transition-control', {
+export const codeRealizationMarkerVariants = cva('grid size-14 shrink-0 place-items-center rounded-full transition-control', {
   variants: {
     phase: { done: '', todo: '' },
     variant: { solid: '', soft: '', outline: '', ghost: '' },
@@ -52,7 +52,7 @@ export const codeRealizationMarkerVariants = cva('grid size-3.5 shrink-0 place-i
     { phase: 'todo', variant: 'soft', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-border-strong)]' },
     { phase: 'todo', variant: 'solid', className: 'bg-neutral-track' },
     { phase: 'todo', variant: 'outline', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]' },
-    { phase: 'todo', variant: 'ghost', className: 'after:size-1.5 after:rounded-full after:bg-neutral-graphic after:content-[""]' },
+    { phase: 'todo', variant: 'ghost', className: 'after:size-6 after:rounded-full after:bg-neutral-graphic after:content-[""]' },
   ],
   defaultVariants: { phase: 'todo', variant: 'soft' },
 });
@@ -70,15 +70,15 @@ export const codeRealizationOrbVariants = cva('', {
 });
 
 /** The check inside a done marker. */
-export const codeRealizationPhaseIconVariants = cva('size-2.5 shrink-0 stroke-3 animate-pop');
+export const codeRealizationPhaseIconVariants = cva('size-10 shrink-0 stroke-3 animate-pop');
 
 /** Connector between two steps; it stretches (16px at least). reached (the step after it is done or current) = a solid
  *  2px success graphic line, the progress drawn; ahead = a 2px dash of border.strong (4px dash, 4px gap) still to go. */
-export const codeRealizationSeparatorVariants = cva('h-0.5 min-w-4 flex-1 rounded-full transition-colors duration-quick ease-standard', {
+export const codeRealizationSeparatorVariants = cva('h-2 min-w-16 flex-1 rounded-full transition-colors duration-quick ease-standard', {
   variants: {
     reached: {
       true: 'bg-success-graphic',
-      false: 'bg-[repeating-linear-gradient(90deg,var(--cs-color-border-strong)_0_var(--spacing),transparent_var(--spacing)_calc(var(--spacing)*2))]',
+      false: 'bg-[repeating-linear-gradient(90deg,var(--cs-color-border-strong)_0_var(--spacing),transparent_var(--spacing)_calc(var(--spacing) * 8))]',
     },
   },
   defaultVariants: { reached: false },
@@ -87,9 +87,9 @@ export const codeRealizationSeparatorVariants = cva('h-0.5 min-w-4 flex-1 rounde
 export const codeRealizationFilesVariants = cva('m-0 grid list-none gap-px p-0');
 /** One file row. A warning or danger row sits on its tone tint, so the one row that needs attention is not skimmed past;
  *  hover steps the tint to the soft fill (other rows hover with neutral.hover). */
-export const codeRealizationFileVariants = cva('grid grid-cols-[auto_1fr_auto] items-center gap-2 rounded-md px-2 text-ui-sm font-normal text-text-primary transition-colors duration-quick ease-standard animate-rise', {
+export const codeRealizationFileVariants = cva('grid grid-cols-[auto_1fr_auto] items-center gap-8 rounded-sm px-8 text-small font-normal text-text-primary transition-colors duration-quick ease-standard animate-rise', {
   variants: {
-    fileSize: { xs: 'h-6', sm: 'h-7', md: 'h-menu-item', lg: 'h-control-md' },
+    fileSize: { xs: 'h-24', sm: 'h-28', md: 'h-menu-item', lg: 'h-control-md' },
     fileTone: {
       neutral: 'hover:bg-neutral-hover', accent: 'hover:bg-neutral-hover', success: 'hover:bg-neutral-hover', info: 'hover:bg-neutral-hover', agent: 'hover:bg-neutral-hover',
       warning: 'bg-warning-tint hover:bg-warning-soft', danger: 'bg-danger-tint hover:bg-danger-soft',
@@ -107,15 +107,15 @@ export const codeRealizationFileIconVariants = cva('size-icon-sm shrink-0', {
   },
   defaultVariants: { fileTone: 'neutral' },
 });
-export const codeRealizationFileNameVariants = cva('truncate font-mono text-mono-md font-normal');
-export const codeRealizationStatsVariants = cva('flex gap-1.5 font-mono text-mono-sm font-normal');
+export const codeRealizationFileNameVariants = cva('truncate font-mono text-code-sm font-normal');
+export const codeRealizationStatsVariants = cva('flex gap-6 font-mono text-code-sm font-normal');
 export const codeRealizationAddedVariants = cva('text-diff-add-text');
 export const codeRealizationRemovedVariants = cva('text-diff-remove-text');
 
-export const codeRealizationFooterVariants = cva('flex items-center justify-between gap-2');
+export const codeRealizationFooterVariants = cva('flex items-center justify-between gap-8');
 export const codeRealizationTargetVariants = cva(
   [
-    'flex h-control-md w-target-w items-center justify-between gap-2 rounded-md bg-neutral-well px-2.5 text-left font-ui text-ui-sm font-normal text-text-primary outline-none',
+    'flex h-control-md w-target-w items-center justify-between gap-8 rounded-sm bg-neutral-well px-10 text-left font-ui text-small font-normal text-text-primary outline-none',
   ],
   {
     variants: {

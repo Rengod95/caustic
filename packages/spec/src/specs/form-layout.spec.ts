@@ -35,10 +35,10 @@ export default defineSpec({
     onSubmit: { type: 'React.FormEventHandler<HTMLFormElement>', description: 'Native submit; the footer Save button is type submit.' },
   },
   styles: [
-    { slot: 'section', when: { variant: 'soft' }, expect: { bg: 'neutral.well', radius: 'xl', padX: 16, padY: 16 } },
-    { slot: 'section', when: { variant: 'solid' }, expect: { bg: 'surface.base', edge: 'border.subtle', radius: 'xl' } },
+    { slot: 'section', when: { variant: 'soft' }, expect: { bg: 'neutral.well', radius: 'md', padX: 16, padY: 16 } },
+    { slot: 'section', when: { variant: 'solid' }, expect: { bg: 'surface.base', edge: 'border.subtle', radius: 'md' } },
     { slot: 'section', when: { variant: 'soft', tone: 'info' }, expect: { bg: 'info.tint' } },
-    { slot: 'root', when: { radius: 'lg' }, expect: { radius: 'lg' } },
+    { slot: 'root', when: { radius: 'lg' }, expect: { radius: 'md' } },
     { slot: 'root', when: { shadow: '1' }, expect: { shadow: '1' } },
     { slot: 'root', when: { size: 'lg' }, expect: { gap: 24 } },
     { slot: 'root', expect: { gap: 20 } },

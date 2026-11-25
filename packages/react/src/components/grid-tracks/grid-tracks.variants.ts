@@ -1,39 +1,39 @@
 import { cva } from 'class-variance-authority';
 
 // Disabled is a colour, not opacity: the fields and buttons draw their own disabled colours; the quiet labels take disabled text.
-export const gridTracksVariants = cva('group/grid-tracks grid gap-3 font-ui');
+export const gridTracksVariants = cva('group/grid-tracks grid gap-12 font-ui');
 
 /** Common radius / shadow (lib/common-props) of the root; unset keeps the frameless stack. */
 export const gridTracksFrameVariants = cva('', {
   variants: {
     // Common radius / shadow (lib/common-props): the default key is the component's own look (no class).
-    radius: { none: '', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
   defaultVariants: { radius: 'none', shadow: 'none' },
 });
 
-export const gridTracksHeading = cva('text-ui-xs font-semibold text-text-tertiary group-aria-disabled/grid-tracks:text-disabled-text');
+export const gridTracksHeading = cva('text-caption font-semibold text-text-tertiary group-aria-disabled/grid-tracks:text-disabled-text');
 
 /** One track row: as tall as the NumberField beside the switch (32px); lg rows are 40px. */
-export const gridTracksRow = cva('animate-rise flex items-center gap-1.5', {
+export const gridTracksRow = cva('animate-rise flex items-center gap-6', {
   variants: { size: { xs: 'h-control-md', sm: 'h-control-md', md: 'h-control-md', lg: 'h-control-lg' } },
   defaultVariants: { size: 'md' },
 });
 
 // Left-aligned in its 16px column (owner 2026-10-27: keep the numbers flush left, not centred), tabular so 1 and 10 share a start.
-export const gridTracksIndex = cva('w-4 shrink-0 text-left font-mono text-mono-sm tabular-nums text-text-tertiary group-aria-disabled/grid-tracks:text-disabled-text');
+export const gridTracksIndex = cva('w-16 shrink-0 text-left font-mono text-code-sm tabular-nums text-text-tertiary group-aria-disabled/grid-tracks:text-disabled-text');
 
 // A 32px track (md) so the switch lines up with the NumberField beside it; item radius = track radius - 2px inset (P5).
 // The three units share one column width (owner 2026-10-27): equal grid columns, at least the item minimum below, so
 // fr, px and Auto are the same size and every row's switch lines up.
-export const gridTracksUnit = cva('inline-grid shrink-0 grid-flow-col auto-cols-fr gap-px bg-neutral-track p-0.5', {
+export const gridTracksUnit = cva('inline-grid shrink-0 grid-flow-col auto-cols-fr gap-px bg-neutral-track p-2', {
   variants: {
     size: {
       xs: 'h-control-xs rounded-sm',
-      sm: 'h-control-sm rounded-md',
-      md: 'h-control-md rounded-md',
-      lg: 'h-control-lg rounded-lg',
+      sm: 'h-control-sm rounded-sm',
+      md: 'h-control-md rounded-sm',
+      lg: 'h-control-lg rounded-md',
     },
   },
   defaultVariants: { size: 'md' },
@@ -42,7 +42,7 @@ export const gridTracksUnit = cva('inline-grid shrink-0 grid-flow-col auto-cols-
 // The chosen unit is the raised segment thumb (control.raised + control.edge), never the selected inversion.
 export const gridTracksUnitItem = cva(
   [
-    'cursor-pointer whitespace-nowrap bg-transparent px-1.75 font-ui font-medium text-text-tertiary outline-none',
+    'cursor-pointer whitespace-nowrap bg-transparent px-8 font-ui font-medium text-text-tertiary outline-none',
     'transition-control hover:text-text-primary focus-visible:shadow-focus',
     'aria-checked:bg-control-raised aria-checked:text-text-primary aria-checked:shadow-[inset_0_0_0_1px_var(--cs-color-control-edge)]',
     'aria-checked:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-control-edge),var(--cs-focus)]',
@@ -51,10 +51,10 @@ export const gridTracksUnitItem = cva(
   {
     variants: {
       size: {
-        xs: 'h-control-2xs min-w-7 rounded-2xs text-micro',
-        sm: 'h-control-xs min-w-8 rounded-sm text-ui-xs',
-        md: 'h-control-sm min-w-10 rounded-sm text-ui-xs',
-        lg: 'h-control-md min-w-12 rounded-md px-2.5 text-ui-sm',
+        xs: 'h-control-2xs min-w-28 rounded-xs text-caption font-semibold',
+        sm: 'h-control-xs min-w-32 rounded-sm text-caption',
+        md: 'h-control-sm min-w-40 rounded-sm text-caption',
+        lg: 'h-control-md min-w-48 rounded-sm px-10 text-small font-medium',
       },
     },
     defaultVariants: { size: 'md' },
@@ -68,8 +68,8 @@ export const gridTracksUnitItem = cva(
  */
 export const gridTracksAdd = cva(
   [
-    // mt-2: 12px from the last track (the list gap is 4), so the add row reads as its own part (owner 2026-10-27).
-    'mt-2 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-md border border-dashed px-3 font-ui outline-none',
+    // mt-8: 12px from the last track (the list gap is 4), so the add row reads as its own part (owner 2026-10-27).
+    'mt-8 flex w-full cursor-pointer items-center justify-center gap-6 rounded-sm border border-dashed px-12 font-ui outline-none',
     'transition-control focus-visible:shadow-focus',
     'disabled:pointer-events-none disabled:border-disabled-border disabled:bg-transparent disabled:text-disabled-text',
   ],
@@ -83,10 +83,10 @@ export const gridTracksAdd = cva(
         ghost: 'border-transparent bg-transparent text-text-secondary hover:bg-neutral-hover hover:text-text-primary',
       },
       size: {
-        xs: 'h-control-sm text-ui-xs [&_svg]:size-icon-xs',
-        sm: 'h-control-md text-ui-sm [&_svg]:size-icon-sm',
-        md: 'h-add-row text-ui-dense [&_svg]:size-icon-sm',
-        lg: 'h-control-xl text-ui-md [&_svg]:size-icon-md',
+        xs: 'h-control-sm text-caption [&_svg]:size-icon-xs',
+        sm: 'h-control-md text-small font-medium [&_svg]:size-icon-sm',
+        md: 'h-add-row text-body [&_svg]:size-icon-sm',
+        lg: 'h-control-xl text-body font-medium [&_svg]:size-icon-md',
       },
     },
     compoundVariants: [

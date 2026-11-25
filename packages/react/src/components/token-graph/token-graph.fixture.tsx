@@ -23,7 +23,7 @@ const Graph = ({ traced, missing, ...props }: Partial<TokenGraphProps> & { trace
 
 export default defineFixture({
   id: 'token-graph',
-  frame: children => <div className="w-200">{children}</div>,
+  frame: children => <div className="w-800">{children}</div>,
   render: props => <Graph {...(props as Partial<TokenGraphProps>)} />,
   examples: {
     'dependency-graph': () => <Graph defaultValue="s1" />,

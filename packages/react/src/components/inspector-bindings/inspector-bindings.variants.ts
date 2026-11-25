@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
 /** The stack of binding rows and the add row. */
-export const inspectorBindingsVariants = cva('grid gap-2 font-ui');
+export const inspectorBindingsVariants = cva('grid gap-8 font-ui');
 
 /**
  * Common radius / shadow (lib/common-props). The stack is frameless, so they apply to its cards: every row and the add
@@ -10,7 +10,7 @@ export const inspectorBindingsVariants = cva('grid gap-2 font-ui');
 export const inspectorBindingsFrameVariants = cva('', {
   variants: {
     // Common radius / shadow (lib/common-props): the default key is the component's own look (no class).
-    radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: '', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: '', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
   defaultVariants: { radius: 'lg', shadow: 'none' },
@@ -21,14 +21,14 @@ export const inspectorBindingsFrameVariants = cva('', {
  * above the selector, most visibly next to the mixed count badge), solid base surface with a subtle hairline edge.
  */
 export const inspectorBindingsRowVariants = cva(
-  'group/row grid grid-cols-[1fr_auto] items-center gap-1.5 rounded-lg bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+  'group/row grid grid-cols-[1fr_auto] items-center gap-6 rounded-md bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
   {
-    variants: { size: { xs: 'p-1.5', sm: 'p-1.5', md: 'p-2', lg: 'p-2.5' } },
+    variants: { size: { xs: 'p-6', sm: 'p-6', md: 'p-8', lg: 'p-10' } },
     defaultVariants: { size: 'md' },
   },
 );
 
-export const inspectorBindingsPropertyVariants = cva('flex min-w-0 items-center gap-1.5 text-hint font-medium text-text-secondary');
+export const inspectorBindingsPropertyVariants = cva('flex min-w-0 items-center gap-6 text-caption font-medium text-text-secondary');
 
 export const inspectorBindingsPropertyIconVariants = cva('inline-flex size-icon-sm flex-none items-center justify-center [&_svg]:size-full');
 
@@ -55,7 +55,7 @@ export const inspectorBindingsActionVariants = cva('flex items-center justify-se
  */
 export const inspectorBindingsSelectorVariants = cva(
   [
-    'col-span-full flex w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-md border-0 ps-1 pe-1.5 text-start font-mono font-normal text-text-primary outline-none',
+    'col-span-full flex w-full min-w-0 cursor-pointer items-center gap-6 rounded-sm border-0 ps-4 pe-6 text-start font-mono font-normal text-text-primary outline-none',
     'transition-control focus-visible:shadow-focus',
   ],
   {
@@ -69,10 +69,10 @@ export const inspectorBindingsSelectorVariants = cva(
       },
       binding: { bound: '', mixed: '' },
       size: {
-        xs: 'h-control-xs font-mono text-mono-sm',
-        sm: 'h-control-sm font-mono text-mono-md',
-        md: 'h-control-md font-mono text-mono-md',
-        lg: 'h-control-lg font-mono text-mono',
+        xs: 'h-control-xs font-mono text-code-sm',
+        sm: 'h-control-sm font-mono text-code-sm',
+        md: 'h-control-md font-mono text-code-sm',
+        lg: 'h-control-lg font-mono text-code',
       },
     },
     compoundVariants: [
@@ -140,7 +140,7 @@ export const inspectorBindingsNameVariants = cva('min-w-0 truncate');
  * (round 5), so screen readers still read it; the card grows by one line under the pointer. A mixed row's line explains
  * the state and is always shown.
  */
-export const inspectorBindingsContextVariants = cva('col-span-full flex flex-wrap gap-2 text-ui-xs text-text-tertiary', {
+export const inspectorBindingsContextVariants = cva('col-span-full flex flex-wrap gap-8 text-caption text-text-tertiary', {
   variants: {
     binding: {
       bound: 'sr-only group-hover/row:not-sr-only group-focus-within/row:not-sr-only pointer-coarse:not-sr-only',
@@ -153,13 +153,13 @@ export const inspectorBindingsContextVariants = cva('col-span-full flex flex-wra
 /** The bind-a-property row: a dashed strong border all round. */
 export const inspectorBindingsAddVariants = cva(
   [
-    'flex w-full cursor-pointer items-center gap-1.5 rounded-lg border border-dashed border-border-strong bg-transparent px-3 text-start font-ui text-ui-dense text-text-secondary outline-none',
+    'flex w-full cursor-pointer items-center gap-6 rounded-md border border-dashed border-border-strong bg-transparent px-12 text-start font-ui text-body text-text-secondary outline-none',
     'transition-control hover:bg-neutral-hover hover:text-text-primary focus-visible:shadow-focus',
     'disabled:pointer-events-none disabled:border-disabled-border disabled:text-disabled-text',
     '[&_svg]:size-icon-sm [&_svg]:flex-none',
   ],
   {
-    variants: { size: { xs: 'py-1.25 text-ui-xs', sm: 'py-1.75 text-ui-sm', md: 'py-2.25', lg: 'py-3 text-ui' } },
+    variants: { size: { xs: 'py-6 text-caption', sm: 'py-8 text-small font-medium', md: 'py-10', lg: 'py-12 text-body' } },
     defaultVariants: { size: 'md' },
   },
 );

@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
-export const suggestionsVariants = cva('grid grid-cols-[repeat(auto-fit,minmax(var(--cs-size-suggestion-min),1fr))] gap-2');
+export const suggestionsVariants = cva('grid grid-cols-[repeat(auto-fit,minmax(var(--cs-size-suggestion-min),1fr))] gap-8');
 
 // The five common props are set on Suggestions and reach every card (a card may override them).
 // variant: glass = thin floating glass (the specimen); solid = tone.solid card with tone.on text; soft = tone.soft card;
@@ -10,7 +10,7 @@ export const suggestionsVariants = cva('grid grid-cols-[repeat(auto-fit,minmax(v
 // settles scale on the spring, so the colour changes snap.
 export const suggestionVariants = cva(
   [
-    'animate-rise stagger grid min-w-0 cursor-pointer gap-1 rounded-toolbar px-3 py-2.5 text-left text-ui-dense text-text-primary',
+    'animate-rise stagger grid min-w-0 cursor-pointer gap-4 rounded-toolbar px-12 py-10 text-left text-body text-text-primary',
     'outline-none transition-[scale] ease-spring duration-spring press focus-visible:shadow-focus',
   ],
   {
@@ -32,13 +32,13 @@ export const suggestionVariants = cva(
       agent: '[--tone-solid:var(--cs-color-agent-solid)] [--tone-solid-hover:var(--cs-color-agent-solid-hover)] [--tone-on:var(--cs-color-agent-on)] [--tone-soft:var(--cs-color-agent-soft)] [--tone-border:var(--cs-color-agent-border)] [--tone-text:var(--cs-color-agent-text)]',
       },
       size: {
-        xs: 'gap-0.5 px-2 py-1.5 text-ui-sm',
-        sm: 'px-2.5 py-2 text-ui-sm',
+        xs: 'gap-2 px-8 py-6 text-small font-medium',
+        sm: 'px-10 py-8 text-small font-medium',
         md: '',
-        lg: 'gap-1.5 px-4 py-3 text-ui',
+        lg: 'gap-6 px-16 py-12 text-body',
       },
       // The card keeps its own toolbar corner (14px) at the default key; every other key sets that radius token.
-      radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: '', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: '', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
       // Glass reads its elevation from --cs-shadow (glass-shadow-N); the plain variants from shadow-N.
       shadow: {
         none: 'shadow-none [--cs-shadow:none]', '1': 'glass-shadow-1', '2': 'glass-shadow-2 shadow-2', '3': 'glass-shadow-3 shadow-3', '4': 'glass-shadow-4 shadow-4', '5': 'glass-shadow-5 shadow-5',

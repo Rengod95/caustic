@@ -29,17 +29,17 @@ export type CardVariant = 'surface' | 'plain' | 'glass' | 'outline' | 'dashed' |
  */
 export const cardVariants = cva(
   [
-    'group/card relative flex min-w-0 flex-col rounded-3xl font-ui text-text-primary [--card-cover-panel:var(--cs-color-surface-base)]',
+    'group/card relative flex min-w-0 flex-col rounded-lg font-ui text-text-primary [--card-cover-panel:var(--cs-color-surface-base)]',
     'has-[[data-slot=card-cover]]:overflow-hidden',
     'has-[[data-slot=card-cover][data-layout=overlay]]:gap-0 has-[[data-slot=card-cover][data-layout=overlay]]:p-0 has-[[data-slot=card-cover][data-layout=overlay]]:text-media-on',
   ],
   {
     variants: {
       size: {
-        xs: 'gap-1.5 p-2',
-        sm: 'gap-2 px-inset-compact-x py-inset-compact-y',
-        md: 'gap-2.5 px-inset-regular-x py-inset-regular-y',
-        lg: 'gap-3 p-5',
+        xs: 'gap-6 p-8',
+        sm: 'gap-8 px-inset-compact-x py-inset-compact-y',
+        md: 'gap-10 px-inset-regular-x py-inset-regular-y',
+        lg: 'gap-12 p-20',
       },
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       variant: {
@@ -50,10 +50,10 @@ export const cardVariants = cva(
         outline: [
           // transition-shadow, not transition-control: a CardLink adds its own list, and tailwind-merge drops this one there.
           'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border-default)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]',
-          '[&_[data-slot=card-title]]:text-ui-lg [&_[data-slot=card-description]]:text-text-tertiary',
+          '[&_[data-slot=card-title]]:text-body font-medium [&_[data-slot=card-description]]:text-text-tertiary',
         ],
-        dashed: 'min-h-card-add flex-row items-center justify-center gap-1.5 bg-transparent text-ui text-text-secondary outline-1 -outline-offset-1 outline-dashed outline-border-strong',
-        well: 'gap-0 bg-neutral-well p-1 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] [--card-cover-panel:var(--cs-color-neutral-well)]',
+        dashed: 'min-h-card-add flex-row items-center justify-center gap-6 bg-transparent text-body text-text-secondary outline-1 -outline-offset-1 outline-dashed outline-border-strong',
+        well: 'gap-0 bg-neutral-well p-4 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] [--card-cover-panel:var(--cs-color-neutral-well)]',
         agent: 'bg-surface-base agent-rim shadow-agent bg-linear-to-b from-agent-tint to-surface-base to-45% [&_[data-slot=card-orb]]:orb',
         spotlight: [
           'isolate overflow-hidden bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
@@ -98,9 +98,9 @@ export const cardVariants = cva(
       { variant: 'dashed', tone: 'info', class: 'text-info-text outline-info-border-strong' },
       { variant: 'dashed', tone: 'agent', class: 'text-agent-text outline-agent-border-strong' },
       // well: the bezel steps with the size; a non-neutral tone gives the shell the tone tint and border
-      { variant: 'well', size: 'xs', class: 'p-0.5' },
-      { variant: 'well', size: 'sm', class: 'p-0.75' },
-      { variant: 'well', size: 'lg', class: 'p-1.5' },
+      { variant: 'well', size: 'xs', class: 'p-2' },
+      { variant: 'well', size: 'sm', class: 'p-4' },
+      { variant: 'well', size: 'lg', class: 'p-6' },
       { variant: 'well', tone: 'accent', class: 'bg-accent-tint shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
       { variant: 'well', tone: 'success', class: 'bg-success-tint shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
       { variant: 'well', tone: 'warning', class: 'bg-warning-tint shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
@@ -145,7 +145,7 @@ export const cardVariants = cva(
 /** Explicit radius and elevation of the root, applied after the skin so an explicit value wins (an elevation replaces a hairline: one depth cue). */
 export const cardShapeVariants = cva('', {
   variants: {
-    radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': '', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': '', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { 'none': '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
   defaultVariants: { radius: '3xl', shadow: 'none' },
@@ -200,16 +200,16 @@ export const cardChoiceVariants = cva([
   'data-[state=checked]:not-disabled:focus-visible:shadow-focus',
 ]);
 
-export const cardHeaderVariants = cva('flex gap-3', {
+export const cardHeaderVariants = cva('flex gap-12', {
   variants: {
     headerAlign: { start: 'items-start', center: 'items-center' },
     // shell: the header of a well card sits on the shell with its own padding; its title is one step lighter (text.secondary, owner 2026-10-27).
-    density: { default: '', shell: 'px-3 pb-3 pt-2.5 [&_[data-slot=card-title]]:min-w-0 [&_[data-slot=card-title]]:flex-1 [&_[data-slot=card-title]]:text-text-secondary' },
+    density: { default: '', shell: 'px-12 pb-12 pt-10 [&_[data-slot=card-title]]:min-w-0 [&_[data-slot=card-title]]:flex-1 [&_[data-slot=card-title]]:text-text-secondary' },
   },
   defaultVariants: { headerAlign: 'start', density: 'default' },
 });
 
-export const cardIconVariants = cva('grid size-card-tile flex-none place-items-center rounded-lg [&_svg]:size-card-glyph', {
+export const cardIconVariants = cva('grid size-card-tile flex-none place-items-center rounded-md [&_svg]:size-card-glyph', {
   variants: {
     iconTone: {
       neutral: 'bg-neutral-well text-text-primary',
@@ -221,27 +221,27 @@ export const cardIconVariants = cva('grid size-card-tile flex-none place-items-c
 
 export const cardTitleVariants = cva('block font-ui text-text-primary', {
   variants: {
-    titleSize: { md: 'text-title-3', sm: 'text-title-4' },
+    titleSize: { md: 'text-title-sm', sm: 'text-title-sm' },
   },
   defaultVariants: { titleSize: 'md' },
 });
 
 /** Divided footers bleed to the card edge with a negative margin equal to the inset of the card size. */
-export const cardFooterVariants = cva('flex flex-wrap items-center gap-2', {
+export const cardFooterVariants = cva('flex flex-wrap items-center gap-8', {
   variants: {
     footer: {
       start: '',
       end: 'justify-end',
       divided: [
-        '-mx-inset-regular-x -mb-inset-regular-y mt-1 border-t border-border-subtle px-inset-regular-x py-3',
-        'group-data-[size=xs]/card:-mx-2 group-data-[size=xs]/card:-mb-2 group-data-[size=xs]/card:px-2',
+        '-mx-inset-regular-x -mb-inset-regular-y mt-4 border-t border-border-subtle px-inset-regular-x py-12',
+        'group-data-[size=xs]/card:-mx-8 group-data-[size=xs]/card:-mb-8 group-data-[size=xs]/card:px-8',
         'group-data-[size=sm]/card:-mx-inset-compact-x group-data-[size=sm]/card:-mb-inset-compact-y group-data-[size=sm]/card:px-inset-compact-x',
-        'group-data-[size=lg]/card:-mx-5 group-data-[size=lg]/card:-mb-5 group-data-[size=lg]/card:px-5',
+        'group-data-[size=lg]/card:-mx-20 group-data-[size=lg]/card:-mb-20 group-data-[size=lg]/card:px-20',
       ],
       block: '[&>*]:flex-1',
     },
     // shell: the footer of a well card sits on the shell with its own padding.
-    density: { default: '', shell: 'px-3 pb-2 pt-2.5' },
+    density: { default: '', shell: 'px-12 pb-8 pt-10' },
   },
   defaultVariants: { footer: 'start', density: 'default' },
 });
@@ -251,26 +251,26 @@ export const cardAboveCoverVariants = cva('group-has-[[data-slot=card-cover][dat
 
 /** Inset surface panel of the well card: concentric with the shell (well-inner = 3xl − the 4px bezel). */
 export const cardPanelVariants = cva([
-  'grid min-w-0 gap-2.5 rounded-well-inner bg-surface-base px-inset-regular-x py-inset-regular-y font-ui text-ui-relaxed text-text-secondary',
+  'grid min-w-0 gap-10 rounded-md bg-surface-base px-inset-regular-x py-inset-regular-y font-ui text-body text-text-secondary',
   'shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] [&_p]:m-0',
 ]);
 
 /** Large title of a hero tile (feature); small tiles use CardTitle titleSize="sm". */
-export const cardHeadlineVariants = cva('block font-ui text-title-feature text-balance text-text-primary');
+export const cardHeadlineVariants = cva('block font-ui text-title text-balance text-text-primary');
 
 /** Inset visual well pushed to the bottom; fills the remaining height. */
-export const cardVisualVariants = cva('mt-auto grid min-h-feature-visual-min flex-1 place-items-center rounded-xl bg-bg-inset');
+export const cardVisualVariants = cva('mt-auto grid min-h-feature-visual-min flex-1 place-items-center rounded-md bg-bg-inset');
 
 /** Link card: arrow-up-right at the trailing end of the header; nudges on card hover. */
 export const cardArrowVariants = cva([
   'inline-flex size-icon-sm flex-none text-text-tertiary hover:text-text-primary [&_svg]:size-full',
   'transition-[translate,color] duration-[var(--cs-duration-spring),var(--cs-duration-quick)] ease-[var(--cs-ease-spring),var(--cs-ease-out)]',
-  'group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5 group-hover/card:text-text-primary',
+  'group-hover/card:translate-x-2 group-hover/card:-translate-y-2 group-hover/card:text-text-primary',
 ]);
 
 /** Choice card: the decorative radio (or checkbox) mark; it fills with the accent solid slot when the card is checked. */
 export const cardIndicatorVariants = cva([
-  'pointer-events-none inline-grid size-check flex-none place-items-center rounded-full bg-surface-base text-accent-on transition-control [&_svg]:size-3',
+  'pointer-events-none inline-grid size-check flex-none place-items-center rounded-full bg-surface-base text-accent-on transition-control [&_svg]:size-12',
   'shadow-[inset_0_0_0_1px_var(--cs-color-border-control)]',
   'group-data-[type=checkbox]/card:rounded-sm',
   'group-data-[state=checked]/card:bg-accent-solid group-data-[state=checked]/card:shadow-none',
@@ -284,10 +284,10 @@ export const cardIndicatorVariants = cva([
  */
 export const cardCoverVariants = cva(
   [
-    'group/cover relative -mx-inset-regular-x -mt-inset-regular-y mb-1 aspect-16/9 overflow-hidden',
-    'group-data-[size=xs]/card:-mx-2 group-data-[size=xs]/card:-mt-2',
+    'group/cover relative -mx-inset-regular-x -mt-inset-regular-y mb-4 aspect-16/9 overflow-hidden',
+    'group-data-[size=xs]/card:-mx-8 group-data-[size=xs]/card:-mt-8',
     'group-data-[size=sm]/card:-mx-inset-compact-x group-data-[size=sm]/card:-mt-inset-compact-y',
-    'group-data-[size=lg]/card:-mx-5 group-data-[size=lg]/card:-mt-5',
+    'group-data-[size=lg]/card:-mx-20 group-data-[size=lg]/card:-mt-20',
     'data-[layout=overlay]:m-0 data-[layout=overlay]:aspect-4/5',
     'data-[layout=cover]:static data-[layout=cover]:aspect-auto data-[layout=cover]:overflow-visible',
     'data-[layout=cover]:before:block data-[layout=cover]:before:pt-[calc(100%*9/16)] data-[layout=cover]:before:content-[""]',

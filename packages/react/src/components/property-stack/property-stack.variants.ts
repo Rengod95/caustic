@@ -11,9 +11,9 @@ export const propertyStackVariants = cva('', {
   variants: {
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     variant: { solid: '', soft: '', outline: '', ghost: '' },
-    radius: { none: '', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-    size: { xs: 'gap-1.5 p-2', sm: 'gap-2 p-2.5', md: '', lg: 'gap-3 p-4' },
+    size: { xs: 'gap-6 p-8', sm: 'gap-8 p-10', md: '', lg: 'gap-12 p-16' },
   },
   compoundVariants: [
     { variant: 'solid', tone: 'neutral', className: 'bg-surface-raised' },
@@ -53,7 +53,7 @@ export const propertyStackVariants = cva('', {
  */
 export const propertyStackBareVariants = cva('', {
   variants: {
-    radius: { none: '', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
   defaultVariants: { radius: 'none', shadow: 'none' },
@@ -66,21 +66,21 @@ export const propertyStackBareVariants = cva('', {
  */
 export const propertyStackListVariants = cva('', {
   variants: {
-    kind: { paint: 'grid gap-2', effect: 'flex flex-col gap-1' },
+    kind: { paint: 'grid gap-8', effect: 'flex flex-col gap-4' },
     bare: { true: '', false: '' },
     size: { xs: '', sm: '', md: '', lg: '' },
   },
   compoundVariants: [
     { kind: 'effect', bare: true, size: 'xs', className: 'gap-0' },
-    { kind: 'effect', bare: true, size: 'sm', className: 'gap-0.5' },
-    { kind: 'effect', bare: true, size: 'lg', className: 'gap-2' },
+    { kind: 'effect', bare: true, size: 'sm', className: 'gap-2' },
+    { kind: 'effect', bare: true, size: 'lg', className: 'gap-8' },
   ],
   defaultVariants: { kind: 'paint', bare: false, size: 'md' },
 });
 
 /** The section title in the inspector caption style (owner 2026-10-28, as InspectorSectionHeader): uppercase caption type
  *  with the caption tracking, text.tertiary, at every size; a ghost hued stack colours it with the tone text. */
-export const propertyStackTitleVariants = cva('text-caption uppercase text-text-tertiary');
+export const propertyStackTitleVariants = cva('text-caption font-medium uppercase text-text-tertiary');
 
 /** The item being edited (aria-current): the selected inversion (ink fill, paper text; the utility re-points the text
  *  tokens so the name, meta and actions invert with it), and the icon tile drops its track fill so it does not sit as a
@@ -98,4 +98,4 @@ export const propertyStackRowMotionVariants = cva('', {
 });
 
 /** The open inline editor under its row: a grid, 8px gap. It mounts when it opens and rises once (a keyboard open is instant). */
-export const propertyStackDetailVariants = cva('grid gap-2', { variants: { enter: { true: 'animate-rise', false: '' } }, defaultVariants: { enter: false } });
+export const propertyStackDetailVariants = cva('grid gap-8', { variants: { enter: { true: 'animate-rise', false: '' } }, defaultVariants: { enter: false } });

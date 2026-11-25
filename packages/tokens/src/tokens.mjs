@@ -253,15 +253,20 @@ export const contrastRules = [
 ];
 
 /* ── Dimension & effect scales ───────────────────────────────────── */
-// Quarter steps (0.25–1.75) exist for dense controls: chips, badges and segmented items sit on 5 / 7px.
-export const space = { 0: 0, 0.25: 1, 0.5: 2, 0.75: 3, 1: 4, 1.25: 5, 1.5: 6, 1.75: 7, 2: 8, 2.25: 9, 2.5: 10, 3: 12, 3.5: 14, 4: 16, 4.5: 18, 5: 20, 6: 24, 6.5: 26, 7: 28, 8: 32, 10: 40, 12: 48, 16: 64, 18: 72 };
+// Space 2.0 (FOUNDATION.md): names are pixels (p-12 is 12px). 2px steps to 16, 4px to 48, then 8px or more. Tailwind's
+// --spacing is 1px, so a numeric utility (w-260, top-6) is that many pixels; the gateway allows only these steps for
+// padding, margin and gap.
+export const space = Object.fromEntries([0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64, 80, 96].map(n => [n, n]));
+// Semantic space: gap-xs … gap-2xl between things, pad-* inside them (Tailwind: gap-gap-sm, p-pad-card, px-pad-control-x).
+export const spaceSemantic = { 'gap-xs': 4, 'gap-sm': 8, 'gap-md': 12, 'gap-lg': 16, 'gap-xl': 24, 'gap-2xl': 32, 'pad-control-x': 8, 'pad-control-y': 4, 'pad-card': 12, 'pad-panel': 16, 'pad-page': 24 };
+// Line widths only, never spacing.
+export const stroke = { hair: 0.5, 1: 1, '1_5': 1.5, 2: 2 };
 
-// Container insets. Compact for nested lists and inline cards; regular for cards,
-// dialogs and panels. 14 / 15 is off the 4pt grid on purpose: the block inset
-// sits optically even with the inline inset around 13/18 text.
-export const inset = { compact: [12, 12], regular: [14, 15] };
+// Container insets: compact for nested lists and inline cards, regular for cards, dialogs and panels.
+export const inset = { compact: [12, 12], regular: [16, 16] };
 
-export const radius = { none: 0, xs: 4, sm: 6, md: 8, lg: 10, xl: 12, '2xl': 16, '3xl': 22, '4xl': 28, '5xl': 32, 'well-inner': 18, '2xs': 2, full: 999 };
+// Radius 2.0: integers, scaled by --cs-corner-scale at render time (squircle, decision D3).
+export const radius = { none: 0, xs: 4, sm: 8, md: 14, lg: 20, xl: 24, full: 999 };
 
 export const size = {
   control: { '2xs': 20, xs: 24, sm: 28, md: 32, lg: 40, xl: 48 },
@@ -311,6 +316,8 @@ export const size = {
     'calendar': 284, 'calendar-day': 36, 'icon-send': 15,
   },
   'hit-min': 24,
+  // List rows (2.0): table rows are row-md.
+  row: { sm: 28, md: 32, lg: 36, xl: 40 },
 };
 
 // Desktop density (data-density="desktop", 2026-11-11): one height scale for every control in a row. Fields
@@ -335,14 +342,15 @@ export const densityDesktop = {
 // fallbacks for a page that does not load fonts.css.
 export const font = {
   ui: '"Geist", "SUIT Variable", "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
-  voice: '"Newsreader", "Noto Serif KR", ui-serif, Georgia, serif',
+  // 2.0 has one sans for everything people read; voice stays as a name for the reserve components and reads the sans.
+  voice: '"Geist", "SUIT Variable", "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
   mono: '"Geist Mono", ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace',
 };
 
 // The web fonts: import @caustic/tokens/fonts.css before any other stylesheet. It declares only the self-hosted faces (fontFaces) and
 // makes no remote request. fontHref is the Google Fonts URL for Geist, Geist Mono, Newsreader and Noto Serif KR; an app that wants
 // those faces puts it in a <link>, fonts.css never imports it.
-export const fontHref = 'https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Noto+Serif+KR:wght@400..600&display=swap';
+export const fontHref = 'https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap';
 // Self-hosted faces. `src` is relative to dist/fonts.css; Vite and other bundlers resolve and copy the file. The
 // unicode-range is Hangul (jamo, compatibility jamo, extended A/B, syllables), CJK symbols and punctuation and the
 // full-width forms, so the browser fetches SUIT only for a page with Korean text and never uses it for Latin.
@@ -351,53 +359,20 @@ export const fontFaces = [
     unicodeRange: 'U+1100-11FF, U+3000-303F, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF, U+FF00-FFEF' },
 ];
 
-// [family, size, lineHeight, weight, tracking(em), extra]
+// Type 2.0: two groups, eleven styles. [family, size, lineHeight, weight, tracking(em)]. Sizes are odd and 2px apart
+// (12 is the one even size); line heights are even. Weight variants use font-medium / font-semibold.
 export const type = {
-  display: ['ui', 40, 44, 600, -0.035],
-  'title-1': ['ui', 26, 32, 600, -0.022],
-  'title-2': ['ui', 20, 26, 600, -0.016],
-  'title-3': ['ui', 15, 20, 600, -0.01],
-  'title-4': ['ui', 13.5, 20, 600, -0.01],
-  'title-feature': ['ui', 19, 24, 600, -0.02],
-  'title-overlay': ['ui', 18, 22, 600, -0.015],
-  stat: ['ui', 30, 34, 600, -0.035],
-  'stat-lg': ['ui', 34, 34, 600, -0.03],
-  sample: ['ui', 22, 26, 600, -0.02],
-  body: ['ui', 14, 21, 400, -0.003],
-  ui: ['ui', 13, 18, 400, -0.003],
-  'ui-strong': ['ui', 13, 18, 500, -0.003],
-  'ui-sm': ['ui', 12, 18, 500, 0],
-  'ui-lg': ['ui', 14, 20, 500, -0.003],
-  footnote: ['ui', 12, 16, 400, 0],
-  caption: ['ui', 11, 14, 500, 0.06, 'uppercase'],
-  label: ['ui', 11.5, 14, 500, 0],
-  voice: ['voice', 16, 25, 400, -0.003],
-  'voice-sm': ['voice', 15, 23, 400, -0.003],
-  thought: ['voice', 14, 22, 400, 0, 'italic'],
-  mono: ['mono', 12, 18, 400, 0],
-  'mono-sm': ['mono', 11, 16, 500, 0],
-  'mono-strong': ['mono', 12, 18, 500, 0],
-  'ui-dense': ['ui', 12.5, 18, 400, -0.003],
-  hint: ['ui', 11.5, 18, 400, 0],
-  micro: ['ui', 11, 14, 600, 0],
-  // Weight variants of a role use the weight override (font-normal / font-medium / font-semibold),
-  // so roles below only add new size / line-height pairs.
-  'ui-xs': ['ui', 11, 18, 400, 0],
-  'ui-md': ['ui', 13.5, 18, 500, -0.003],
-  'ui-relaxed': ['ui', 13, 19, 400, -0.003],
-  'ui-dense-relaxed': ['ui', 12.5, 19, 400, -0.003],
-  figure: ['ui', 20, 18, 600, -0.02],
-  'mono-md': ['mono', 11.5, 18, 500, 0],
-  'mono-relaxed': ['mono', 12, 20, 400, 0],
-  'ui-md-relaxed': ['ui', 13.5, 20, 400, -0.003],
-  'mono-lg': ['mono', 20, 20, 600, 0],
-  // Canvas chrome: ruler numerals and toolbar shortcut hints.
-  'mono-ruler': ['mono', 9.5, 12, 500, 0],
-  'mono-micro': ['mono', 8, 10, 600, 0],
-  'voice-lg': ['voice', 19, 26, 400, 0],
-  // Owner 2026-10-27: the canvas-empty title one step up; dense mono for nested, low-priority call names.
-  'voice-xl': ['voice', 22, 30, 400, -0.01],
-  'mono-dense': ['mono', 11, 16, 400, -0.02],
+  caption: ['ui', 11, 16, 400, 0.01],
+  small: ['ui', 12, 18, 400, 0.01],
+  body: ['ui', 13, 18, 400, 0.007],
+  prose: ['ui', 15, 24, 400, 0],
+  'title-sm': ['ui', 15, 22, 600, -0.01],
+  title: ['ui', 17, 24, 600, -0.015],
+  'title-lg': ['ui', 21, 28, 600, -0.02],
+  stat: ['ui', 27, 32, 600, -0.02],
+  display: ['ui', 35, 40, 600, -0.02],
+  'code-sm': ['mono', 11, 16, 400, 0],
+  code: ['mono', 13, 20, 400, 0],
 };
 
 // Korean tracking (DP-11). The `type` tracking is tuned for Geist; Hangul at those values reads loose (CJK faces carry wide
@@ -409,9 +384,10 @@ export const hangul = {
   lang: 'ko',
   // [from size px, tracking em]: the first row whose size the role reaches
   // SUIT is spaced tighter than Noto/Source Han, so these sit one step milder than the first (Noto) pass (owner 2026-10-29).
-  tracking: [[30, -0.02], [18, -0.015], [13.5, -0.01], [12.5, -0.005], [0, 0]],
+  // 2.0: one value for the normal group (FOUNDATION.md); code keeps its grid.
+  tracking: [[0, -0.01]],
   // roles that do not follow the size rule
-  except: { caption: 0 },
+  except: {},
   // SUIT 400 and 500 match Geist; SUIT 600 reads lighter than Geist 600 at heading sizes, so ui roles from this size
   // up take the next weight under ko (600 → 700). Smaller 600 (title-3, title-4, micro) stays.
   heavier: { from: 18, weights: { 600: 700 } },

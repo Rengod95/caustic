@@ -44,7 +44,7 @@ export default defineSpec({
     { slot: 'root', when: { state: 'checked', variant: 'soft' }, expect: { bg: 'accent.soft' } },
     { slot: 'thumb', when: { state: 'checked', variant: 'soft' }, expect: { bg: 'accent.solid' } },
     { slot: 'root', when: { variant: 'outline' }, expect: { bg: 'transparent', edge: 'border.control' } },
-    { slot: 'root', when: { radius: 'md' }, expect: { radius: 'md' } },
+    { slot: 'root', when: { radius: 'md' }, expect: { radius: 'sm' } },
     { slot: 'root', when: { shadow: '2' }, expect: { shadow: '2' } },
     { slot: 'root', when: { state: 'focus-visible' }, expect: { ring: 'focus' } },
     { slot: 'root', when: { state: 'disabled' }, expect: { bg: 'disabled.fill', opacity: 1 }, note: 'Disabled is a colour, not opacity: the track is disabled.fill whether on or off; the thumb position carries the value.' },

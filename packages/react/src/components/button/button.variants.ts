@@ -26,10 +26,10 @@ export const buttonVariants = cva(
       // the fields take the control scale, so this changes nothing there) for a button beside a field.
       fieldHeight: { true: '', false: '' },
       size: {
-        xs: 'h-control-xs gap-1 px-2 text-ui-sm rounded-md [&_svg]:size-icon-sm',
-        sm: 'h-control-sm gap-1.5 px-2.5 text-ui-strong rounded-lg [&_svg]:size-icon-md',
-        md: 'h-control-md gap-1.5 px-3 text-ui-strong rounded-lg [&_svg]:size-icon-md',
-        lg: 'h-control-lg gap-1.5 px-4 text-ui-lg rounded-xl [&_svg]:size-icon-md',
+        xs: 'h-control-xs gap-4 px-8 text-small font-medium rounded-sm [&_svg]:size-icon-sm',
+        sm: 'h-control-sm gap-6 px-10 text-body font-medium rounded-md [&_svg]:size-icon-md',
+        md: 'h-control-md gap-6 px-12 text-body font-medium rounded-md [&_svg]:size-icon-md',
+        lg: 'h-control-lg gap-6 px-16 text-body font-medium rounded-md [&_svg]:size-icon-md',
       },
     },
     compoundVariants: [
@@ -80,8 +80,8 @@ export const buttonVariants = cva(
 export const buttonFrameVariants = cva('', {
   variants: {
     radius: {
-      none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: '', lg: 'rounded-lg',
-      xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full',
+      none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: '', lg: 'rounded-md',
+      xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
     },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },

@@ -7,7 +7,7 @@ import { cva } from 'class-variance-authority';
 // The axes have their own names so they do not shadow the ColorPicker root axes. The paint itself never changes.
 export const colorPickerPlaneVariants = cva(
   [
-    'group/plane relative h-color-plane-h w-full cursor-crosshair touch-none select-none overflow-hidden rounded-xl',
+    'group/plane relative h-color-plane-h w-full cursor-crosshair touch-none select-none overflow-hidden rounded-md',
     'bg-[linear-gradient(0deg,var(--cs-color-media-shade),transparent),linear-gradient(90deg,var(--cs-color-media-on),var(--plane-color))]',
     'data-[disabled]:pointer-events-none data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
   ],
@@ -31,13 +31,13 @@ export const colorPickerPlaneVariants = cva(
       { frame: 'solid', frameTone: 'danger', className: 'shadow-[inset_0_0_0_2px_var(--cs-color-danger-graphic)]' },
       { frame: 'solid', frameTone: 'info', className: 'shadow-[inset_0_0_0_2px_var(--cs-color-info-graphic)]' },
       { frame: 'solid', frameTone: 'agent', className: 'shadow-[inset_0_0_0_2px_var(--cs-color-agent-graphic)]' },
-      { frame: 'soft', frameTone: 'neutral', className: 'shadow-[inset_0_0_0_calc(var(--spacing)*0.75)_var(--cs-color-neutral-track)]' },
-      { frame: 'soft', frameTone: 'accent', className: 'shadow-[inset_0_0_0_calc(var(--spacing)*0.75)_var(--cs-color-accent-soft)]' },
-      { frame: 'soft', frameTone: 'success', className: 'shadow-[inset_0_0_0_calc(var(--spacing)*0.75)_var(--cs-color-success-soft)]' },
-      { frame: 'soft', frameTone: 'warning', className: 'shadow-[inset_0_0_0_calc(var(--spacing)*0.75)_var(--cs-color-warning-soft)]' },
-      { frame: 'soft', frameTone: 'danger', className: 'shadow-[inset_0_0_0_calc(var(--spacing)*0.75)_var(--cs-color-danger-soft)]' },
-      { frame: 'soft', frameTone: 'info', className: 'shadow-[inset_0_0_0_calc(var(--spacing)*0.75)_var(--cs-color-info-soft)]' },
-      { frame: 'soft', frameTone: 'agent', className: 'shadow-[inset_0_0_0_calc(var(--spacing)*0.75)_var(--cs-color-agent-soft)]' },
+      { frame: 'soft', frameTone: 'neutral', className: 'shadow-[inset_0_0_0_calc(var(--spacing) * 3)_var(--cs-color-neutral-track)]' },
+      { frame: 'soft', frameTone: 'accent', className: 'shadow-[inset_0_0_0_calc(var(--spacing) * 3)_var(--cs-color-accent-soft)]' },
+      { frame: 'soft', frameTone: 'success', className: 'shadow-[inset_0_0_0_calc(var(--spacing) * 3)_var(--cs-color-success-soft)]' },
+      { frame: 'soft', frameTone: 'warning', className: 'shadow-[inset_0_0_0_calc(var(--spacing) * 3)_var(--cs-color-warning-soft)]' },
+      { frame: 'soft', frameTone: 'danger', className: 'shadow-[inset_0_0_0_calc(var(--spacing) * 3)_var(--cs-color-danger-soft)]' },
+      { frame: 'soft', frameTone: 'info', className: 'shadow-[inset_0_0_0_calc(var(--spacing) * 3)_var(--cs-color-info-soft)]' },
+      { frame: 'soft', frameTone: 'agent', className: 'shadow-[inset_0_0_0_calc(var(--spacing) * 3)_var(--cs-color-agent-soft)]' },
     ],
     defaultVariants: { frame: 'outline', frameTone: 'neutral' },
   },
@@ -48,7 +48,7 @@ export const colorPickerPlaneThumbVariants = cva(
     'pointer-events-none absolute top-(--plane-y) left-(--plane-x) -translate-1/2 rounded-full',
     // A 1.5px media.on ring (owner 2026-10-27: thinner than the 2.5px specimen ring) and the stronger thumb shadow
     // (thumb + thumb-sm), so the thumb still separates from any picked colour.
-    'border-[calc(var(--spacing)*0.375)] border-media-on bg-(--plane-picked) shadow-[var(--cs-elevation-thumb),var(--cs-elevation-thumb-sm)] outline-none',
+    'border-[calc(var(--spacing) * 1.5)] border-media-on bg-(--plane-picked) shadow-[var(--cs-elevation-thumb),var(--cs-elevation-thumb-sm)] outline-none',
     'focus-visible:shadow-focus in-data-[disabled]:border-disabled-border',
   ],
   {
@@ -57,7 +57,7 @@ export const colorPickerPlaneThumbVariants = cva(
     variants: {
       thumbSize: {
         xs: 'size-icon-xs group-active/plane:size-icon-md',
-        sm: 'size-icon-sm group-active/plane:size-4.5',
+        sm: 'size-icon-sm group-active/plane:size-18',
         md: 'size-icon-md group-active/plane:size-icon-lg',
         lg: 'size-icon-lg group-active/plane:size-icon-xl',
       },

@@ -26,7 +26,7 @@ export default defineFixture({
   },
   examples: {
     'toggle-group': () => (
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-12">
         <ToggleGroup aria-label="Text style" defaultValue={['bold', 'underline']}>
           <ToggleGroupItem value="bold" aria-label="Bold" icon={<Bold />} />
           <ToggleGroupItem value="italic" aria-label="Italic" icon={<Italic />} />

@@ -67,15 +67,15 @@ export default defineSpec({
   styles: [
     { slot: 'root', when: { variant: 'soft', tone: 'accent' }, expect: { bg: 'accent.soft', padX: 6, padY: 6 } },
     { slot: 'root', when: { variant: 'outline', tone: 'warning' }, expect: { edge: 'warning.border' } },
-    { slot: 'root', when: { variant: 'solid', radius: 'lg' }, expect: { radius: 'lg' } },
+    { slot: 'root', when: { variant: 'solid', radius: 'lg' }, expect: { radius: 'md' } },
     { slot: 'root', when: { shadow: '1' }, expect: { shadow: '1' } },
     { slot: 'row', when: { size: 'lg' }, expect: { height: 'control-lg' } },
     { slot: 'root', expect: { gap: 8 } },
     { slot: 'row', expect: { gap: 6, height: 'control-md' } },
     { slot: 'alpha', expect: { width: 'size-field-alpha-w' } },
     { slot: 'well', when: { state: 'disabled' }, expect: { opacity: 1 }, note: 'Disabled is colour, not opacity: the user paint keeps its colours; the disabled.border edge is drawn by the ColorWell paint and solid layers inside this wrapper (color-well spec, state disabled).' },
-    { slot: 'message', when: { invalid: true }, expect: { fg: 'danger.text', text: 'hint', bg: 'danger.soft', edge: 'danger.border', radius: 'lg', padX: 8, padY: 2, minHeight: 'control-xs' }, note: 'One thin boxed row, no glyph (owner 2026-10-28).' },
-    { slot: 'token', when: { token: 'accent/solid' }, expect: { bg: 'accent.soft', edge: 'accent.border', radius: 'lg', height: 'control-md' }, note: 'The bound token row replaces the hex field and the alpha column (proposal A).' },
+    { slot: 'message', when: { invalid: true }, expect: { fg: 'danger.text', text: 'caption', bg: 'danger.soft', edge: 'danger.border', radius: 'md', padX: 8, padY: 2, minHeight: 'control-xs' }, note: 'One thin boxed row, no glyph (owner 2026-10-28).' },
+    { slot: 'token', when: { token: 'accent/solid' }, expect: { bg: 'accent.soft', edge: 'accent.border', radius: 'md', height: 'control-md' }, note: 'The bound token row replaces the hex field and the alpha column (proposal A).' },
   ],
   behavior: {
     keyboard: { Tab: 'well, hex, alpha (or well, Detach when bound: the token row is not a field)', Enter: 'commit the focused field / open the picker from the well' },

@@ -21,13 +21,13 @@ const chips = (
 export default defineFixture({
   id: 'composer',
   render: props => (
-    <div className="w-150">
+    <div className="w-600">
       <Composer {...labels} context={chips} defaultValue={text} modelLabel="Claude · Deep" usage={42} onAttach={noop} {...props} />
     </div>
   ),
   examples: {
     composer: () => (
-      <div className="grid gap-3.5">
+      <div className="grid gap-14">
         <Composer {...labels} context={chips} defaultValue={text} modelLabel="Claude · Deep" usage={42} onAttach={noop} />
         <Suggestions>
           <SuggestionsItem icon={<WandSparkles />} hint="from current theme">Generate 3 hero variants</SuggestionsItem>

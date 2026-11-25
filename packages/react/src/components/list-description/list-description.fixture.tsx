@@ -19,7 +19,7 @@ export default defineFixture({
   },
   examples: {
     'description-list': () => (
-      <div className="mx-auto w-full max-w-[calc(var(--spacing)*120)] py-[1em] text-ui">
+      <div className="mx-auto w-full max-w-[calc(var(--spacing) * 480)] py-[1em] text-body">
         <ListDescription>
           <ListDescriptionRow term="Workspace ID" mono copyValue="ws_8f2a91c4">ws_8f2a91c4</ListDescriptionRow>
           <ListDescriptionRow term="Plan">Team · billed yearly</ListDescriptionRow>

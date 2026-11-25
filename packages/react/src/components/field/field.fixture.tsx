@@ -6,7 +6,7 @@ import { Input } from '../input/input.tsx';
 import { Field } from './field.tsx';
 
 // The specimen's form column: 440px wide (dialog-md minus control-lg).
-const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-lg))] gap-4';
+const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-lg))] gap-16';
 
 export default defineFixture({
   id: 'field',
@@ -36,10 +36,10 @@ export default defineFixture({
         <Field label="Small · 36"><Input size="sm" prefix={<Search className="size-icon-sm" />} placeholder="Search" aria-label="Small field" /></Field>
         <Field label="Medium · 40 (default)"><Input prefix={<Search className="size-icon-sm" />} placeholder="Search" aria-label="Medium field" /></Field>
         <Field label="Large · 44"><Input size="lg" prefix={<Search />} placeholder="Search" aria-label="Large field" /></Field>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-8">
           <Button tone="secondary" size="sm" className="h-field-sm">36</Button>
-          <Button tone="secondary" className="h-field-md px-3.5">40</Button>
-          <Button tone="ink" className="h-field-lg rounded-xl px-4">44</Button>
+          <Button tone="secondary" className="h-field-md px-14">40</Button>
+          <Button tone="ink" className="h-field-lg rounded-md px-16">44</Button>
         </div>
       </div>
     ),

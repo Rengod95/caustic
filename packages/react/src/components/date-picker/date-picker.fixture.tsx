@@ -8,11 +8,11 @@ const range = { from: '2026-10-08', to: '2026-10-14' };
 export default defineFixture({
   id: 'date-picker',
   render: ({ inline, ...props }) => (
-    <div className="w-75"><Field label="Publish window"><DatePicker today="2026-10-01" defaultValue={range} {...props} inline={Boolean(inline)} /></Field></div>
+    <div className="w-300"><Field label="Publish window"><DatePicker today="2026-10-01" defaultValue={range} {...props} inline={Boolean(inline)} /></Field></div>
   ),
   examples: {
     'range-calendar': () => (
-      <div className="grid w-full max-w-75 gap-4">
+      <div className="grid w-full max-w-300 gap-16">
         <Field label="Publish window"><DatePicker inline defaultOpen today="2026-10-01" defaultValue={range} /></Field>
       </div>
     ),

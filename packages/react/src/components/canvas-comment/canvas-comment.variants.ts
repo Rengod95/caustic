@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 
 /** The comment on the canvas: the pin with, when open, the bubble 6px to its right. The root carries the position. */
-export const canvasCommentVariants = cva('relative inline-flex items-start gap-1.5', {
+export const canvasCommentVariants = cva('relative inline-flex items-start gap-6', {
   variants: { placed: { true: 'absolute top-(--rect-t) left-(--rect-l)', false: '' } },
   defaultVariants: { placed: false },
 });
@@ -44,10 +44,10 @@ export const canvasCommentPinVariants = cva(
         '5': '[--pin-elev:var(--cs-elevation-5)]',
       },
       size: {
-        xs: 'size-control-2xs text-micro press-sm',
-        sm: 'size-control-xs text-micro press-sm',
-        md: 'size-control-sm text-micro press-sm',
-        lg: 'size-control-md text-ui-sm press',
+        xs: 'size-control-2xs text-caption font-semibold press-sm',
+        sm: 'size-control-xs text-caption font-semibold press-sm',
+        md: 'size-control-sm text-caption font-semibold press-sm',
+        lg: 'size-control-md text-small font-medium press',
       },
       radius: { none: '', '2xs': '', xs: '', sm: '', md: '', lg: '', xl: '', '2xl': '', '3xl': '', '4xl': '', full: '' },
     },
@@ -75,7 +75,7 @@ export const canvasCommentOrbVariants = cva('', {
  * colour (author variants below). radius is applied by the part with radiusClass (the tail corner stays square).
  * placed = a rect relative to the comment root replaces the place beside the pin.
  */
-export const canvasCommentBubbleVariants = cva('animate-enter data-[state=closed]:animate-exit enter-scale origin-bottom-left -mt-0.5 max-w-comment-max rounded-toolbar rounded-bl-none font-ui text-text-primary', {
+export const canvasCommentBubbleVariants = cva('animate-enter data-[state=closed]:animate-exit enter-scale origin-bottom-left -mt-2 max-w-comment-max rounded-toolbar rounded-bl-none font-ui text-text-primary', {
   variants: {
     placed: { true: 'absolute top-(--rect-t) left-(--rect-l) mt-0', false: '' },
     surface: {
@@ -86,10 +86,10 @@ export const canvasCommentBubbleVariants = cva('animate-enter data-[state=closed
     },
     elevation: { none: '[--cs-shadow:none]', '1': 'glass-shadow-1', '2': 'glass-shadow-2', '3': 'glass-shadow-3', '4': 'glass-shadow-4', '5': 'glass-shadow-5' },
     bubbleSize: {
-      xs: 'px-1.5 py-1 text-micro',
-      sm: 'px-2 py-1.5 text-caption',
-      md: 'px-2.5 py-2 text-footnote',
-      lg: 'px-3 py-2.5 text-ui',
+      xs: 'px-6 py-4 text-caption font-semibold',
+      sm: 'px-8 py-6 text-caption font-medium',
+      md: 'px-10 py-8 text-small',
+      lg: 'px-12 py-10 text-body',
     },
   },
   defaultVariants: { placed: false, surface: 'solid', elevation: '3', bubbleSize: 'md' },
@@ -101,7 +101,7 @@ export const canvasCommentBubbleVariants = cva('animate-enter data-[state=closed
  */
 export const canvasCommentAuthorVariants = cva('block font-semibold', {
   variants: {
-    bubbleSize: { xs: 'mb-0.5 text-micro', sm: 'mb-0.5 text-micro', md: 'mb-1 text-micro', lg: 'mb-1 text-ui-sm' },
+    bubbleSize: { xs: 'mb-2 text-caption font-semibold', sm: 'mb-2 text-caption font-semibold', md: 'mb-4 text-caption font-semibold', lg: 'mb-4 text-small font-medium' },
     authorTone: {
       neutral: '', accent: 'text-accent-text', success: 'text-success-text', warning: 'text-warning-text',
       danger: 'text-danger-text', info: 'text-info-text', agent: 'text-agent-text',

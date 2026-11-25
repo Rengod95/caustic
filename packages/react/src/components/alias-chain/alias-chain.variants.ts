@@ -9,19 +9,19 @@ import { cva } from 'class-variance-authority';
  *  sides, so the names read as one linked path, not as words with arrows between them. */
 export const aliasChainVariants = cva('m-0 flex list-none flex-wrap items-center p-0 font-mono font-normal text-text-secondary', {
   variants: {
-    size: { xs: 'gap-0.5 font-mono text-mono-ruler', sm: 'gap-0.5 font-mono text-mono-sm', md: 'gap-0.5 font-mono text-mono-md', lg: 'gap-1 font-mono text-mono' },
+    size: { xs: 'gap-2 font-mono text-code-sm', sm: 'gap-2 font-mono text-code-sm', md: 'gap-2 font-mono text-code-sm', lg: 'gap-4 font-mono text-code' },
   },
   defaultVariants: { size: 'md' },
 });
 
 /** A name on the way plus the connector after it (the connector lives inside the li: an ol holds only list items). */
 export const aliasChainItemVariants = cva('inline-flex items-center', {
-  variants: { size: { xs: 'gap-0.5', sm: 'gap-0.5', md: 'gap-0.5', lg: 'gap-1' } },
+  variants: { size: { xs: 'gap-2', sm: 'gap-2', md: 'gap-2', lg: 'gap-4' } },
   defaultVariants: { size: 'md' },
 });
 
 /** A node on the way: the name in a small hairline box (border.default, xs radius), secondary text. */
-export const aliasChainNameVariants = cva('rounded-xs px-1 text-text-secondary shadow-[inset_0_0_0_1px_var(--cs-color-border-default)]');
+export const aliasChainNameVariants = cva('rounded-xs px-4 text-text-secondary shadow-[inset_0_0_0_1px_var(--cs-color-border-default)]');
 
 /** Connector: a long arrow (shaft + head, 1.5px stroke at every size) whose shaft runs edge to edge, from node to node;
  *  secondary by default, a tone colours it with the graphic step. */
@@ -38,13 +38,13 @@ export const aliasChainArrowVariants = cva('inline-flex flex-none items-center j
 
 /** The name the chain resolves to: the end node, primary text, medium weight. ghost (default) = a border.strong hairline
  *  box, one step stronger than the nodes on the way; solid / soft / outline = a tag in the tone. */
-export const aliasChainResolvedVariants = cva('rounded-xs px-1 font-medium text-text-primary', {
+export const aliasChainResolvedVariants = cva('rounded-xs px-4 font-medium text-text-primary', {
   variants: {
     variant: { solid: '', soft: '', outline: '', ghost: '' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     radius: {
-      none: 'rounded-none', '2xs': 'rounded-2xs', xs: '', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg',
-      xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full',
+      none: 'rounded-none', '2xs': 'rounded-xs', xs: '', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
+      xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
     },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },

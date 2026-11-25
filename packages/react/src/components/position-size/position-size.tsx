@@ -236,12 +236,12 @@ export function PositionSize({
         <div data-slot="position-size-rotation" className="min-w-0" {...wrap('rotation')}><NumberField aria-label={labels.rotation} label={<RotateCw />} unit="°" {...field('rotation')} /></div>
       </div>
       <div data-slot="position-size-size" className={positionSizeRow({ row: 'size' })}>
-        <div data-slot="position-size-width" className={modeControl === 'select' ? 'grid min-w-0 gap-1' : 'min-w-0'} {...wrap('width')}><NumberField aria-label={labels.width} label={labels.widthShort} unit={mode('width', widthMode)} {...field('width', derivedReadOnly && (widthMode === 'hug' || widthMode === 'fill'))} />{modeSelect('width', widthMode)}</div>
-        <div data-slot="position-size-height" className={modeControl === 'select' ? 'grid min-w-0 gap-1' : 'min-w-0'} {...wrap('height')}><NumberField aria-label={labels.height} label={labels.heightShort} unit={mode('height', heightMode)} {...field('height', derivedReadOnly && (heightMode === 'hug' || heightMode === 'fill'))} />{modeSelect('height', heightMode)}</div>
+        <div data-slot="position-size-width" className={modeControl === 'select' ? 'grid min-w-0 gap-4' : 'min-w-0'} {...wrap('width')}><NumberField aria-label={labels.width} label={labels.widthShort} unit={mode('width', widthMode)} {...field('width', derivedReadOnly && (widthMode === 'hug' || widthMode === 'fill'))} />{modeSelect('width', widthMode)}</div>
+        <div data-slot="position-size-height" className={modeControl === 'select' ? 'grid min-w-0 gap-4' : 'min-w-0'} {...wrap('height')}><NumberField aria-label={labels.height} label={labels.heightShort} unit={mode('height', heightMode)} {...field('height', derivedReadOnly && (heightMode === 'hug' || heightMode === 'fill'))} />{modeSelect('height', heightMode)}</div>
         <IconButton data-slot="position-size-lock" label={labels.lockRatio} size="xs" onPressedChange={guard('lockRatio', setLock)} {...toggle('lockRatio', lock)}><Link /></IconButton>
       </div>
       <div data-slot="position-size-turn" className={positionSizeTurnRow()}>
-        <div data-slot="position-size-flip" className="flex items-center gap-1">
+        <div data-slot="position-size-flip" className="flex items-center gap-4">
           <Chip data-slot="position-size-flip-x" variant="ghost" size="sm" aria-label={labels.flipX} icon={<FlipHorizontal2 />} className={positionSizeFlip()} onPressedChange={guard('flipX', setFx)} {...toggle('flipX', fx)}>{labels.flipXShort}</Chip>
           <Chip data-slot="position-size-flip-y" variant="ghost" size="sm" aria-label={labels.flipY} icon={<FlipVertical2 />} className={positionSizeFlip()} onPressedChange={guard('flipY', setFy)} {...toggle('flipY', fy)}>{labels.flipYShort}</Chip>
         </div>

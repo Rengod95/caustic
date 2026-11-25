@@ -26,7 +26,7 @@ export default defineFixture({
   examples: {
     // align-bar had no example of its own; this one shows its two densities and a row of labelled actions.
     'align-bar-densities': () => (
-      <div className="grid justify-items-start gap-3">
+      <div className="grid justify-items-start gap-12">
         <AlignSample />
         <ButtonGroup density="tight" aria-label="Align">
           <IconButton label="Align left"><AlignStartVertical /></IconButton>

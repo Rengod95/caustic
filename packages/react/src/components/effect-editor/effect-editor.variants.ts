@@ -2,17 +2,17 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 // Common props (lib/common-props.ts): radius, shadow and size on the root (size steps the stack gap; the fields keep
 // their own control size); tone and variant on the preview stage.
-export const effectEditorVariants = cva('flex min-w-0 flex-col gap-3.5 font-ui', {
+export const effectEditorVariants = cva('flex min-w-0 flex-col gap-14 font-ui', {
   variants: {
-    radius: { none: '', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-    size: { xs: 'gap-2', sm: 'gap-3', md: '', lg: 'gap-4' },
+    size: { xs: 'gap-8', sm: 'gap-12', md: '', lg: 'gap-16' },
   },
   defaultVariants: { radius: 'none', shadow: 'none', size: 'md' },
 });
 
 // soft (default) is today's bg.inset stage; a tone tints it (tint), solid takes the soft step, outline is an edge only.
-export const effectEditorStageVariants = cva('relative grid h-effect-stage-h place-items-center rounded-xl bg-bg-inset', {
+export const effectEditorStageVariants = cva('relative grid h-effect-stage-h place-items-center rounded-md bg-bg-inset', {
   variants: {
     clip: { true: 'overflow-hidden', false: '' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
@@ -52,7 +52,7 @@ export const effectEditorStageVariants = cva('relative grid h-effect-stage-h pla
 
 /** The sample object. The edited effect is runtime data (--fx, --blur); the hairline ring is a token. */
 export const effectEditorCardVariants = cva(
-  'relative h-16 w-pad-box rounded-toolbar shadow-[0_0_0_1px_var(--cs-color-border-subtle),var(--fx)]',
+  'relative h-64 w-pad-box rounded-toolbar shadow-[0_0_0_1px_var(--cs-color-border-subtle),var(--fx)]',
   {
     variants: {
       kind: {
@@ -70,8 +70,8 @@ export const effectEditorBackdropVariants = cva('absolute inset-0 bg-canvas-chec
 
 export const effectEditorBackdropHalfVariants = cva('absolute inset-y-0 right-0 w-1/2 bg-canvas-checker-b');
 
-export const effectEditorFieldsVariants = cva('grid grid-cols-2 gap-1.5');
+export const effectEditorFieldsVariants = cva('grid grid-cols-2 gap-6');
 
-export const effectEditorBehindVariants = cva('flex items-center justify-between gap-2 text-footnote text-text-primary');
+export const effectEditorBehindVariants = cva('flex items-center justify-between gap-8 text-small text-text-primary');
 
 export type EffectEditorVariantProps = VariantProps<typeof effectEditorVariants>;

@@ -29,7 +29,7 @@ export default defineFixture({
     const { severity, ...rest } = props as Partial<PolicyFindingsProps> & Pick<PolicyFindingsItemProps, 'severity'>;
     return <PolicyFindings summary={summary} aria-label="Policy findings" {...rest}>{findings(severity)}</PolicyFindings>;
   },
-  frame: children => <div className="w-110">{children}</div>,
+  frame: children => <div className="w-440">{children}</div>,
   examples: {
     'policy-findings': () => <PolicyFindings summary={summary} aria-label="Policy findings">{findings()}</PolicyFindings>,
   },

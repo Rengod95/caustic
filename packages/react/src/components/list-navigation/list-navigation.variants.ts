@@ -5,7 +5,7 @@ import { cva } from 'class-variance-authority';
  * (sidebar pages, the default), pages (a project's canvas pages, was page-list) or sessions (agent sessions, was
  * session-list). size publishes the item icon width (--nav-icon), which places the nesting guide under the parent icon.
  */
-export const listNavigationVariants = cva('grid w-full gap-0.5', {
+export const listNavigationVariants = cva('grid w-full gap-2', {
   variants: {
     kind: { navigation: '', pages: '', sessions: '' },
     size: {
@@ -20,7 +20,7 @@ export const listNavigationVariants = cva('grid w-full gap-0.5', {
 export const listNavigationFrameVariants = cva('', {
   variants: {
     // Common radius / shadow (lib/common-props): the default key is the component's own look (no class).
-    radius: { none: '', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
   defaultVariants: { radius: 'none', shadow: 'none' },
@@ -34,9 +34,9 @@ export const listNavigationFrameVariants = cva('', {
 export const listNavigationHeading = cva('flex items-center justify-between', {
   variants: {
     kind: {
-      navigation: 'pb-1 pe-2.5 ps-2 pt-3 font-ui text-caption uppercase text-text-tertiary',
-      pages: 'gap-2 text-micro font-semibold text-text-tertiary',
-      sessions: 'pb-1 pe-2.5 ps-2 pt-3 font-ui text-caption uppercase text-text-tertiary',
+      navigation: 'pb-4 pe-10 ps-8 pt-12 font-ui text-caption font-medium uppercase text-text-tertiary',
+      pages: 'gap-8 text-caption font-semibold text-text-tertiary',
+      sessions: 'pb-4 pe-10 ps-8 pt-12 font-ui text-caption font-medium uppercase text-text-tertiary',
     },
   },
   defaultVariants: { kind: 'navigation' },
@@ -61,7 +61,7 @@ export const listNavigationHeadingAction = cva('flex items-center', {
 
 /** A run of items: 2px apart (page rows keep that minimum gap too, owner 2026-10-28); session rows sit 1px apart. */
 export const listNavigationGroup = cva('m-0 grid list-none p-0', {
-  variants: { kind: { navigation: 'gap-0.5', pages: 'gap-0.5', sessions: 'gap-px' } },
+  variants: { kind: { navigation: 'gap-2', pages: 'gap-2', sessions: 'gap-px' } },
   defaultVariants: { kind: 'navigation' },
 });
 
@@ -84,27 +84,27 @@ export const listNavigationLink = cva(
     variants: {
       kind: {
         navigation: [
-          'gap-2.5 rounded-lg px-2.5 text-text-secondary hover:text-text-primary',
+          'gap-10 rounded-md px-10 text-text-secondary hover:text-text-primary',
           'transition-control [&_svg]:shrink-0',
         ],
-        pages: 'gap-2 rounded-md px-2 text-text-primary transition-control',
-        sessions: 'gap-2 rounded-lg px-2 text-text-primary transition-control',
+        pages: 'gap-8 rounded-sm px-8 text-text-primary transition-control',
+        sessions: 'gap-8 rounded-md px-8 text-text-primary transition-control',
       },
       size: { xs: '', sm: '', md: '', lg: '' },
     },
     compoundVariants: [
-      { kind: 'navigation', size: 'xs', className: 'h-control-sm text-ui-sm' },
-      { kind: 'navigation', size: 'sm', className: 'h-menu-item text-ui-dense' },
-      { kind: 'navigation', size: 'md', className: 'h-tab-h text-ui' },
-      { kind: 'navigation', size: 'lg', className: 'h-control-lg text-ui-md' },
-      { kind: 'pages', size: 'xs', className: 'h-control-sm text-ui-xs' },
-      { kind: 'pages', size: 'sm', className: 'h-control-md text-ui-sm' },
-      { kind: 'pages', size: 'md', className: 'h-menu-item text-ui-dense' },
-      { kind: 'pages', size: 'lg', className: 'h-control-lg text-ui' },
-      { kind: 'sessions', size: 'xs', className: 'h-control-xs text-ui-xs' },
-      { kind: 'sessions', size: 'sm', className: 'h-control-sm text-ui-dense' },
-      { kind: 'sessions', size: 'md', className: 'h-control-md text-ui-dense' },
-      { kind: 'sessions', size: 'lg', className: 'h-control-lg text-ui' },
+      { kind: 'navigation', size: 'xs', className: 'h-control-sm text-small font-medium' },
+      { kind: 'navigation', size: 'sm', className: 'h-menu-item text-body' },
+      { kind: 'navigation', size: 'md', className: 'h-tab-h text-body' },
+      { kind: 'navigation', size: 'lg', className: 'h-control-lg text-body font-medium' },
+      { kind: 'pages', size: 'xs', className: 'h-control-sm text-caption' },
+      { kind: 'pages', size: 'sm', className: 'h-control-md text-small font-medium' },
+      { kind: 'pages', size: 'md', className: 'h-menu-item text-body' },
+      { kind: 'pages', size: 'lg', className: 'h-control-lg text-body' },
+      { kind: 'sessions', size: 'xs', className: 'h-control-xs text-caption' },
+      { kind: 'sessions', size: 'sm', className: 'h-control-sm text-body' },
+      { kind: 'sessions', size: 'md', className: 'h-control-md text-body' },
+      { kind: 'sessions', size: 'lg', className: 'h-control-lg text-body' },
     ],
     defaultVariants: { kind: 'navigation', size: 'md' },
   },
@@ -133,7 +133,7 @@ export const listNavigationLabel = cva('min-w-0 flex-1 truncate', {
 });
 
 /** Meta: trailing time or status word (session "now", "2h"), ui-xs tertiary. */
-export const listNavigationMeta = cva('shrink-0 text-ui-xs text-text-tertiary');
+export const listNavigationMeta = cva('shrink-0 text-caption text-text-tertiary');
 
 /** Status column (was session-list): a 16px box; colour carries the status (the small dot is a graphic mark, step 8). */
 export const listNavigationStatus = cva('grid size-icon-md shrink-0 place-items-center', {
@@ -160,11 +160,11 @@ export const listNavigationCheck = cva('size-icon-sm animate-pop stroke-[2.5]');
  */
 export const listNavigationCount = cva('ms-auto shrink-0 font-ui', {
   variants: {
-    hot: { true: 'grid h-control-compact-2xs min-w-control-compact-2xs place-items-center rounded-full px-1.25 font-semibold', false: '' },
+    hot: { true: 'grid h-control-compact-2xs min-w-control-compact-2xs place-items-center rounded-full px-6 font-semibold', false: '' },
     kind: {
-      navigation: 'text-hint tabular-nums',
-      pages: 'text-ui-xs',
-      sessions: 'text-hint tabular-nums',
+      navigation: 'text-caption tabular-nums',
+      pages: 'text-caption',
+      sessions: 'text-caption tabular-nums',
     },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     variant: { solid: '', soft: '', outline: '', ghost: '' },
@@ -226,11 +226,11 @@ export const listNavigationChevron = cva('ms-auto size-icon-sm shrink-0 text-neu
  * of the parent icon (10 + --nav-icon / 2); depth 3 4px before its rows' fill (32), right of the depth-2 fill edge.
  */
 export const listNavigationSub = cva(
-  'relative mx-0 mb-0 mt-0.5 grid list-none gap-0.5 py-0 pe-0 before:pointer-events-none before:absolute before:inset-y-0 before:w-px before:bg-text-secondary',
+  'relative mx-0 mb-0 mt-2 grid list-none gap-2 py-0 pe-0 before:pointer-events-none before:absolute before:inset-y-0 before:w-px before:bg-text-secondary',
   {
     variants: {
       depth: {
-        2: 'ps-[calc(var(--cs-size-nav-indent)-var(--cs-size-tree-indent))] before:start-[calc(var(--spacing)*2.5+var(--nav-icon,var(--cs-icon-md))/2-0.5px)]',
+        2: 'ps-[calc(var(--cs-size-nav-indent)-var(--cs-size-tree-indent))] before:start-[calc(var(--spacing) * 10+var(--nav-icon,var(--cs-icon-md))/2-0.5px)]',
         3: 'ps-tree-indent before:start-[calc(var(--cs-size-tree-indent)-var(--spacing)-0.5px)]',
       },
     },
@@ -240,7 +240,7 @@ export const listNavigationSub = cva(
 
 export const listNavigationSubLink = cva(
   [
-    'flex w-full cursor-pointer items-center gap-2.5 rounded-lg pe-2.5 text-start font-ui text-text-secondary no-underline outline-none',
+    'flex w-full cursor-pointer items-center gap-10 rounded-md pe-10 text-start font-ui text-text-secondary no-underline outline-none',
     'transition-control',
     'hover:bg-neutral-hover hover:text-text-primary',
     'aria-[current=page]:bg-control-raised aria-[current=page]:font-medium aria-[current=page]:text-text-primary',
@@ -250,7 +250,7 @@ export const listNavigationSubLink = cva(
   ],
   {
     variants: {
-      size: { xs: 'h-control-xs text-ui-xs', sm: 'h-control-sm text-ui-sm', md: 'h-menu-item text-ui-dense', lg: 'h-control-md text-ui' },
+      size: { xs: 'h-control-xs text-caption', sm: 'h-control-sm text-small font-medium', md: 'h-menu-item text-body', lg: 'h-control-md text-body' },
       // The row begins at its list's start padding (right of the guides); one tree indent inside it the text lands under the
       // parent label on level 2 (22 + 14 = 36) and one tree indent further on level 3 (36 + 14 = 50), as before.
       depth: { 2: 'ps-tree-indent', 3: 'ps-tree-indent' },

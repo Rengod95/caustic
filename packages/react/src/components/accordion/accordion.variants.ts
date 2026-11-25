@@ -6,7 +6,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 export const accordionVariants = cva('grid w-full', {
   variants: {
-    variant: { flush: '', separated: 'gap-2', solid: 'gap-2', soft: 'gap-2', outline: 'gap-2', ghost: 'gap-2' },
+    variant: { flush: '', separated: 'gap-8', solid: 'gap-8', soft: 'gap-8', outline: 'gap-8', ghost: 'gap-8' },
   },
   defaultVariants: { variant: 'flush' },
 });
@@ -16,16 +16,16 @@ export const accordionItemVariants = cva('transition-control', {
   variants: {
     variant: {
       flush: 'border-b border-border-subtle',
-      separated: 'rounded-xl bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[state=open]:shadow-[0_0_0_1px_var(--cs-color-border-default)]',
-      solid: 'rounded-xl [&_[data-slot=accordion-trigger]]:text-current [&_[data-slot=accordion-content]]:text-current [&_[data-slot=accordion-icon]]:text-current [&_[data-slot=accordion-chevron]]:text-current',
-      soft: 'rounded-xl',
-      outline: 'rounded-xl',
-      ghost: 'rounded-xl',
+      separated: 'rounded-md bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[state=open]:shadow-[0_0_0_1px_var(--cs-color-border-default)]',
+      solid: 'rounded-md [&_[data-slot=accordion-trigger]]:text-current [&_[data-slot=accordion-content]]:text-current [&_[data-slot=accordion-icon]]:text-current [&_[data-slot=accordion-chevron]]:text-current',
+      soft: 'rounded-md',
+      outline: 'rounded-md',
+      ghost: 'rounded-md',
     },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     radius: {
-      none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg',
-      xl: '', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full',
+      none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
+      xl: '', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
     },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
@@ -71,19 +71,19 @@ export const accordionItemVariants = cva('transition-control', {
  *  its bottom corners while the item is open (the trigger also drops its bottom border then, so the fill meets the content). */
 export const accordionTriggerVariants = cva(
   [
-    'group flex w-full cursor-pointer items-center gap-2.5 rounded-md px-0.5 py-1 text-start font-ui text-text-primary',
-    'outline-none focus-visible:rounded-md focus-visible:shadow-focus disabled:pointer-events-none disabled:text-disabled-text transition-control',
+    'group flex w-full cursor-pointer items-center gap-10 rounded-sm px-2 py-4 text-start font-ui text-text-primary',
+    'outline-none focus-visible:rounded-sm focus-visible:shadow-focus disabled:pointer-events-none disabled:text-disabled-text transition-control',
   ],
   {
     variants: {
-      size: { xs: 'min-h-control-sm text-ui-sm', sm: 'min-h-control-md text-ui', md: 'min-h-control-xl text-ui-md', lg: 'min-h-control-xl py-2.5 text-ui-lg' },
+      size: { xs: 'min-h-control-sm text-small font-medium', sm: 'min-h-control-md text-body', md: 'min-h-control-xl text-body font-medium', lg: 'min-h-control-xl py-10 text-body font-medium' },
       variant: {
         flush: 'hover:bg-neutral-hover',
-        separated: 'rounded-[inherit] border border-transparent bg-clip-padding px-3.5 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-neutral-hover',
-        solid: 'rounded-[inherit] border border-transparent bg-clip-padding px-3.5 focus-visible:rounded-[inherit] data-[state=open]:border-b-0',
-        soft: 'rounded-[inherit] border border-transparent bg-clip-padding px-3.5 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-neutral-hover',
-        outline: 'rounded-[inherit] border border-transparent bg-clip-padding px-3.5 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-neutral-hover',
-        ghost: 'rounded-[inherit] border border-transparent bg-clip-padding px-3.5 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-neutral-hover',
+        separated: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-neutral-hover',
+        solid: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0',
+        soft: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-neutral-hover',
+        outline: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-neutral-hover',
+        ghost: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-neutral-hover',
       },
     },
     defaultVariants: { size: 'md', variant: 'flush' },
@@ -117,7 +117,7 @@ export const accordionHeaderVariants = cva('m-0', {
 /** Content (the Radix panel): it opens and closes with animate-collapse-open/close (height from the Radix measured
  *  variable, padding and opacity with it); Radix unmounts it when the close ends. On a card it carries the card's inline
  *  inset (moved off the item with the trigger's). */
-export const accordionContentVariants = cva(['max-w-[64ch] px-0.5 pb-3.5 text-ui-relaxed text-text-secondary',
+export const accordionContentVariants = cva(['max-w-[64ch] px-2 pb-14 text-body text-text-secondary',
   'overflow-hidden data-[state=open]:animate-collapse-open data-[state=closed]:animate-collapse-close'], {
   variants: {
     variant: {

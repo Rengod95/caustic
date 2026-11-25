@@ -9,20 +9,20 @@ import { cva } from 'class-variance-authority';
  *   radius / shadow the strip (xl, elevation 3). size: height, padding, gap and type, md = 32 / 16 gap / footnote (own);
  *            the gap between hints is wide (owner 2026-10-27) so each key reads with its own word.
  */
-export const canvasHintVariants = cva('animate-enter enter-scale relative flex items-center rounded-xl whitespace-nowrap text-text-secondary', {
+export const canvasHintVariants = cva('animate-enter enter-scale relative flex items-center rounded-md whitespace-nowrap text-text-secondary', {
   variants: {
     variant: { solid: '', soft: '', outline: '', ghost: '' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     radius: {
-      none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg',
-      xl: '', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full',
+      none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
+      xl: '', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
     },
     shadow: { none: 'shadow-none [--cs-shadow:none]', '1': 'glass-shadow-1 shadow-1', '2': 'glass-shadow-2 shadow-2', '3': 'glass-shadow-3 shadow-3', '4': 'glass-shadow-4 shadow-4', '5': 'glass-shadow-5 shadow-5' },
     size: {
-      xs: 'h-control-xs gap-2.5 px-2 text-ui-xs',
-      sm: 'h-control-sm gap-3 px-2.5 text-footnote',
-      md: 'h-control-md gap-4 px-3 text-footnote',
-      lg: 'h-control-lg gap-5 px-3.5 text-ui',
+      xs: 'h-control-xs gap-10 px-8 text-caption',
+      sm: 'h-control-sm gap-12 px-10 text-small',
+      md: 'h-control-md gap-16 px-12 text-small',
+      lg: 'h-control-lg gap-20 px-14 text-body',
     },
   },
   compoundVariants: [

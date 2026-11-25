@@ -47,7 +47,7 @@ export interface ActivityTreeProps extends Omit<ComponentProps<'div'>, 'children
   // call glyphs, radius and shadow shape the box, size steps the rows (md = 28px ui-dense).
 }
 
-const metaClass = 'text-ui-xs tabular-nums text-text-tertiary';
+const metaClass = 'text-caption tabular-nums text-text-tertiary';
 
 /** The plan as a tree with tool calls attached to the step that made them. Read-only. */
 export function ActivityTree({ nodes, worker, failedLabel = 'Failed', pendingLabel = 'Pending', skippedLabel = 'Skipped', tone, variant, radius, shadow, size, bare = false, className, 'aria-label': ariaLabel = 'Agent activity', ...props }: ActivityTreeProps) {
@@ -95,7 +95,7 @@ export function ActivityTree({ nodes, worker, failedLabel = 'Failed', pendingLab
             );
           }
           const glyph = <span data-slot="activity-tree-call-glyph" aria-hidden className={cn(activityCallGlyphVariants({ tone, failed: n.failed }))}>{n.failed ? <CircleAlert /> : n.unassigned ? <CircleHelp /> : <CallArrow />}</span>;
-          const name = <span data-slot="activity-tree-name" className="font-mono text-mono-dense text-text-secondary"><span className="sr-only">{n.failed ? `Tool call ${failedLabel.toLowerCase()}` : 'Tool call'}: </span>{n.label}</span>;
+          const name = <span data-slot="activity-tree-name" className="font-mono text-code-sm text-text-secondary"><span className="sr-only">{n.failed ? `Tool call ${failedLabel.toLowerCase()}` : 'Tool call'}: </span>{n.label}</span>;
           const meta = n.meta != null && <span data-slot="activity-tree-meta" className={cn(metaClass, n.failed && 'text-danger-text')}>{n.meta}</span>;
           // An unassigned call is the same row as any call, in run order (owner 2026-10-27); only its slot and glyph differ.
           return n.unassigned
@@ -104,7 +104,7 @@ export function ActivityTree({ nodes, worker, failedLabel = 'Failed', pendingLab
         })}
       </ul>
       {worker && (
-        <div data-slot="activity-tree-worker" className={cn('flex items-center gap-2 rounded-lg bg-bg-inset px-2.5 py-2 text-ui-sm font-normal text-text-primary', !workerAtMount && 'animate-rise')}>
+        <div data-slot="activity-tree-worker" className={cn('flex items-center gap-8 rounded-md bg-bg-inset px-10 py-8 text-small font-normal text-text-primary', !workerAtMount && 'animate-rise')}>
           <span data-slot="activity-tree-worker-orb" aria-hidden className={activityWorkerOrbVariants()} />
           <b data-slot="activity-tree-worker-name" className="font-medium">{worker.name}</b>
           {worker.meta != null && <span data-slot="activity-tree-worker-meta" className={cn('ml-auto', metaClass)}>{worker.meta}</span>}

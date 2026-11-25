@@ -5,7 +5,7 @@ import { CanvasGuide, type CanvasGuideProps } from './canvas-guide.tsx';
 export default defineFixture({
   id: 'canvas-guide',
   // The canvas host positions the guides; the frame stands in for it.
-  frame: children => <div className="relative h-40 w-64 overflow-hidden rounded-xl bg-bg-canvas">{children}</div>,
+  frame: children => <div className="relative h-160 w-256 overflow-hidden rounded-md bg-bg-canvas">{children}</div>,
   render: props => {
     const p = props as CanvasGuideProps;
     const vertical = p.orientation === 'vertical';

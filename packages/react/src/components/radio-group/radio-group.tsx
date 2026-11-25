@@ -80,9 +80,9 @@ export function RadioGroupItem({ value, disabled, className, children, descripti
   return (
     <label data-slot="radio-group-label" data-checked={checked || undefined} className={radioLabelVariants({ size: ctx?.size, multiline: true })}>
       {radio}
-      <span data-slot="radio-group-text" className="grid min-w-0 gap-0.5">
+      <span data-slot="radio-group-text" className="grid min-w-0 gap-2">
         <span data-slot="radio-group-name" className={radioNameVariants({ checked })}>{children}</span>
-        <span data-slot="radio-group-description" className="text-hint text-text-tertiary has-disabled:text-disabled-text">{description}</span>
+        <span data-slot="radio-group-description" className="text-caption text-text-tertiary has-disabled:text-disabled-text">{description}</span>
       </span>
     </label>
   );

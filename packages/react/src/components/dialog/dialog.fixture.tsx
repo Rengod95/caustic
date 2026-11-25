@@ -8,11 +8,11 @@ import { Dialog, DialogAction, DialogClose, DialogDescription, DialogFooter, Dia
 
 // Sectioned centre case: a fixed-width scrim band (the widest surface plus the 16px overlay padding), so case widths do
 // not depend on the harness wrapper. The band carries the overlay slot so the scrim can be measured.
-const caseOverlay = 'relative grid w-[calc(var(--cs-size-dialog-lg)+var(--cs-space-8))] place-items-center bg-bg-scrim p-4';
+const caseOverlay = 'relative grid w-[calc(var(--cs-size-dialog-lg)+var(--cs-space-32))] place-items-center bg-bg-scrim p-16';
 // Edge case: a canvas stage with a scrim over it; the inline sheet sits absolutely inside it.
-const edgeStage = 'relative h-[calc(var(--cs-size-dialog-sm)-var(--cs-space-5))] w-[calc(var(--cs-size-sheet-md)*2)] overflow-hidden rounded-xl bg-bg-canvas canvas-grid [background-size:var(--cs-space-4)_var(--cs-space-4)]';
+const edgeStage = 'relative h-[calc(var(--cs-size-dialog-sm)-var(--cs-space-20))] w-[calc(var(--cs-size-sheet-md)*2)] overflow-hidden rounded-md bg-bg-canvas canvas-grid [background-size:var(--cs-space-16)_var(--cs-space-16)]';
 // Former Modal examples: a scrim stage.
-const stage = 'relative grid w-full place-items-center overflow-hidden rounded-xl bg-bg-scrim px-4 py-7';
+const stage = 'relative grid w-full place-items-center overflow-hidden rounded-md bg-bg-scrim px-16 py-28';
 
 export default defineFixture({
   id: 'dialog',
@@ -28,7 +28,7 @@ export default defineFixture({
           footer={<><Button tone="ghost" size="sm">Reset</Button><Button size="sm">Apply</Button></>}
           {...props}
         >
-          <p className="text-ui text-text-secondary">Components</p>
+          <p className="text-body text-text-secondary">Components</p>
         </Dialog>
       </div>
     );
@@ -39,7 +39,7 @@ export default defineFixture({
           footer={<><DialogClose asChild><Button tone="secondary" size="sm">Cancel</Button></DialogClose><DialogAction>Delete</DialogAction></>}
           {...props}
         >
-          <p className="text-ui-dense text-text-secondary">Orbit Pay</p>
+          <p className="text-body text-text-secondary">Orbit Pay</p>
         </Dialog>
       </div>
     );
@@ -52,7 +52,7 @@ export default defineFixture({
   },
   examples: {
     compact: () => (
-      <div className="grid place-items-center gap-3 rounded-xl bg-bg-canvas p-4">
+      <div className="grid place-items-center gap-12 rounded-md bg-bg-canvas p-16">
         <Dialog inline defaultOpen size="sm">
           <DialogTitle>Detach from component?</DialogTitle>
           <DialogDescription>This layer stops receiving updates from Button / Primary. You can reattach it from the history panel.</DialogDescription>
@@ -78,8 +78,8 @@ export default defineFixture({
             <Field label="Email addresses">
               <TagInput defaultValue={['jun@orbit.co']} placeholder="Add email" />
             </Field>
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-footnote text-text-tertiary">Role</span>
+            <div className="flex items-center justify-between gap-8">
+              <span className="text-small text-text-tertiary">Role</span>
               <SegmentedControl aria-label="Role" size="xs" defaultValue="editor">
                 <SegmentedControlItem value="viewer">Viewer</SegmentedControlItem>
                 <SegmentedControlItem value="editor">Editor</SegmentedControlItem>
@@ -88,7 +88,7 @@ export default defineFixture({
             </div>
           </Dialog>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-8">
           <Button tone="secondary" size="sm" iconStart={<Maximize2 />}>Open modal</Button>
           <Button tone="secondary" size="sm">Open alert dialog</Button>
         </div>

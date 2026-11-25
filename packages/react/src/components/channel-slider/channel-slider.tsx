@@ -104,12 +104,12 @@ export function ChannelSlider({
   const fromHsl = (h: number, s: number, l: number) => setV(rgbToOklch(hslToRgb(h, s, l)));
   return (
     <div data-slot="channel-slider" data-space={mode} className={cn(channelSliderVariants({ tone, variant, size }), channelSliderShapeVariants({ radius, shadow }), className)} {...props}>
-      <div data-slot="channel-slider-header" className="flex items-center justify-between gap-2">
-        <span className="flex min-w-0 items-center gap-2.5">
+      <div data-slot="channel-slider-header" className="flex items-center justify-between gap-8">
+        <span className="flex min-w-0 items-center gap-10">
           <span data-slot="channel-slider-well" aria-hidden style={vars} className={cn(channelSliderWellVariants({ size }))} />
           <span data-slot="channel-slider-readout" aria-live="polite" className={cn(channelSliderReadoutVariants({ size }))}>
             {readout.map(([k, val]) => (
-              <span key={k} data-slot="channel-slider-channel" className="inline-flex items-baseline gap-1">
+              <span key={k} data-slot="channel-slider-channel" className="inline-flex items-baseline gap-4">
                 <span className={channelSliderChannelVariants()}>{k}</span>{val}
               </span>
             ))}
@@ -124,7 +124,7 @@ export function ChannelSlider({
           </SegmentedControl>
         )}
       </div>
-      <div key={mode} data-slot="channel-slider-rows" className="grid gap-3 animate-enter">
+      <div key={mode} data-slot="channel-slider-rows" className="grid gap-12 animate-enter">
         {mode === 'oklch' && (
           <>
             <Slider
@@ -164,8 +164,8 @@ export function ChannelSlider({
           </>
         )}
         {mode === 'hex' && (
-          <div data-slot="channel-slider-hex" className="flex items-center gap-2.5">
-            <span aria-hidden className="w-slider-label-w shrink-0 text-hint text-text-secondary">#</span>
+          <div data-slot="channel-slider-hex" className="flex items-center gap-10">
+            <span aria-hidden className="w-slider-label-w shrink-0 text-caption text-text-secondary">#</span>
             <HexInput
               aria-label="Hex" disabled={disabled} className="min-w-0 flex-1" value={hex}
               onValueChange={h => { const p = parseHex(h); if (p) setV(rgbToOklch(p)); }}
@@ -173,7 +173,7 @@ export function ChannelSlider({
           </div>
         )}
       </div>
-      {note != null && <p data-slot="channel-slider-note" className="m-0 text-hint text-text-tertiary">{note}</p>}
+      {note != null && <p data-slot="channel-slider-note" className="m-0 text-caption text-text-tertiary">{note}</p>}
     </div>
   );
 }

@@ -4,14 +4,14 @@ import { cva } from 'class-variance-authority';
 // outline = a 1px tone border edge; solid = the raised surface. A band adds 12px / 10px padding. tone colours the
 // soft / outline band and the eyebrow (neutral = text.tertiary, today). radius / shadow shape the root (null when
 // unset: no radius, no shadow). size steps the title and the description (md = title-2 / ui-relaxed, today).
-export const sectionHeaderVariants = cva('flex w-full flex-wrap items-end gap-3', {
+export const sectionHeaderVariants = cva('flex w-full flex-wrap items-end gap-12', {
   variants: {
-    divided: { true: 'border-b border-border-subtle pb-3', false: '' },
+    divided: { true: 'border-b border-border-subtle pb-12', false: '' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-    variant: { solid: 'bg-surface-raised px-3 py-2.5', soft: 'px-3 py-2.5', outline: 'px-3 py-2.5', ghost: '' },
+    variant: { solid: 'bg-surface-raised px-12 py-10', soft: 'px-12 py-10', outline: 'px-12 py-10', ghost: '' },
     radius: {
-      none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg',
-      xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full',
+      none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
+      xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
     },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
@@ -36,7 +36,7 @@ export const sectionHeaderVariants = cva('flex w-full flex-wrap items-end gap-3'
 
 // eyebrowStyle (owner 2026-10-28, "accent eyebrow as a variant"): muted (default, today) follows the tone (neutral =
 // text.tertiary); accent takes accent.text whatever the tone, so the kicker reads as a category without banding the header.
-export const sectionHeaderEyebrow = cva('font-ui text-caption uppercase', {
+export const sectionHeaderEyebrow = cva('font-ui text-caption font-medium uppercase', {
   variants: {
     tone: {
       neutral: 'text-text-tertiary', accent: 'text-accent-text', success: 'text-success-text', warning: 'text-warning-text',
@@ -49,11 +49,11 @@ export const sectionHeaderEyebrow = cva('font-ui text-caption uppercase', {
 });
 
 export const sectionHeaderTitle = cva('font-ui text-text-primary text-balance', {
-  variants: { size: { xs: 'text-title-4', sm: 'text-title-3', md: 'text-title-2', lg: 'text-title-1' } },
+  variants: { size: { xs: 'text-title-sm', sm: 'text-title-sm', md: 'text-title-sm', lg: 'text-title-lg' } },
   defaultVariants: { size: 'md' },
 });
 
 export const sectionHeaderDescription = cva('max-w-[60ch] font-ui text-text-secondary', {
-  variants: { size: { xs: 'text-footnote', sm: 'text-ui-dense-relaxed', md: 'text-ui-relaxed', lg: 'text-body' } },
+  variants: { size: { xs: 'text-small', sm: 'text-body', md: 'text-body', lg: 'text-prose' } },
   defaultVariants: { size: 'md' },
 });

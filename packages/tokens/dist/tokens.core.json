@@ -5304,164 +5304,143 @@
         "unit": "px"
       }
     },
-    "1": {
-      "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      }
-    },
     "2": {
-      "$type": "dimension",
-      "$value": {
-        "value": 8,
-        "unit": "px"
-      }
-    },
-    "3": {
-      "$type": "dimension",
-      "$value": {
-        "value": 12,
-        "unit": "px"
-      }
-    },
-    "4": {
-      "$type": "dimension",
-      "$value": {
-        "value": 16,
-        "unit": "px"
-      }
-    },
-    "5": {
-      "$type": "dimension",
-      "$value": {
-        "value": 20,
-        "unit": "px"
-      }
-    },
-    "6": {
-      "$type": "dimension",
-      "$value": {
-        "value": 24,
-        "unit": "px"
-      }
-    },
-    "7": {
-      "$type": "dimension",
-      "$value": {
-        "value": 28,
-        "unit": "px"
-      }
-    },
-    "8": {
-      "$type": "dimension",
-      "$value": {
-        "value": 32,
-        "unit": "px"
-      }
-    },
-    "10": {
-      "$type": "dimension",
-      "$value": {
-        "value": 40,
-        "unit": "px"
-      }
-    },
-    "12": {
-      "$type": "dimension",
-      "$value": {
-        "value": 48,
-        "unit": "px"
-      }
-    },
-    "16": {
-      "$type": "dimension",
-      "$value": {
-        "value": 64,
-        "unit": "px"
-      }
-    },
-    "18": {
-      "$type": "dimension",
-      "$value": {
-        "value": 72,
-        "unit": "px"
-      }
-    },
-    "0.25": {
-      "$type": "dimension",
-      "$value": {
-        "value": 1,
-        "unit": "px"
-      }
-    },
-    "0.5": {
       "$type": "dimension",
       "$value": {
         "value": 2,
         "unit": "px"
       }
     },
-    "0.75": {
+    "4": {
       "$type": "dimension",
       "$value": {
-        "value": 3,
+        "value": 4,
         "unit": "px"
       }
     },
-    "1.25": {
-      "$type": "dimension",
-      "$value": {
-        "value": 5,
-        "unit": "px"
-      }
-    },
-    "1.5": {
+    "6": {
       "$type": "dimension",
       "$value": {
         "value": 6,
         "unit": "px"
       }
     },
-    "1.75": {
+    "8": {
       "$type": "dimension",
       "$value": {
-        "value": 7,
+        "value": 8,
         "unit": "px"
       }
     },
-    "2.25": {
-      "$type": "dimension",
-      "$value": {
-        "value": 9,
-        "unit": "px"
-      }
-    },
-    "2.5": {
+    "10": {
       "$type": "dimension",
       "$value": {
         "value": 10,
         "unit": "px"
       }
     },
-    "3.5": {
+    "12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "14": {
       "$type": "dimension",
       "$value": {
         "value": 14,
         "unit": "px"
       }
     },
-    "4.5": {
+    "16": {
       "$type": "dimension",
       "$value": {
-        "value": 18,
+        "value": 16,
         "unit": "px"
       }
     },
-    "6.5": {
+    "20": {
       "$type": "dimension",
       "$value": {
-        "value": 26,
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "28": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "36": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
+    },
+    "40": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "44": {
+      "$type": "dimension",
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      }
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    },
+    "56": {
+      "$type": "dimension",
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      }
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      }
+    },
+    "80": {
+      "$type": "dimension",
+      "$value": {
+        "value": 80,
+        "unit": "px"
+      }
+    },
+    "96": {
+      "$type": "dimension",
+      "$value": {
+        "value": 96,
         "unit": "px"
       }
     }
@@ -5483,14 +5462,14 @@
     },
     "regular": {
       "$type": "dimension",
-      "$description": "block 14px, inline 15px",
+      "$description": "block 16px, inline 16px",
       "$value": {
-        "value": 14,
+        "value": 16,
         "unit": "px"
       },
       "$extensions": {
         "cs.inline": {
-          "value": 15,
+          "value": 16,
           "unit": "px"
         }
       }
@@ -5514,70 +5493,28 @@
     "sm": {
       "$type": "dimension",
       "$value": {
-        "value": 6,
+        "value": 8,
         "unit": "px"
       }
     },
     "md": {
       "$type": "dimension",
       "$value": {
-        "value": 8,
+        "value": 14,
         "unit": "px"
       }
     },
     "lg": {
       "$type": "dimension",
       "$value": {
-        "value": 10,
+        "value": 20,
         "unit": "px"
       }
     },
     "xl": {
       "$type": "dimension",
       "$value": {
-        "value": 12,
-        "unit": "px"
-      }
-    },
-    "2xl": {
-      "$type": "dimension",
-      "$value": {
-        "value": 16,
-        "unit": "px"
-      }
-    },
-    "3xl": {
-      "$type": "dimension",
-      "$value": {
-        "value": 22,
-        "unit": "px"
-      }
-    },
-    "4xl": {
-      "$type": "dimension",
-      "$value": {
-        "value": 28,
-        "unit": "px"
-      }
-    },
-    "5xl": {
-      "$type": "dimension",
-      "$value": {
-        "value": 32,
-        "unit": "px"
-      }
-    },
-    "well-inner": {
-      "$type": "dimension",
-      "$value": {
-        "value": 18,
-        "unit": "px"
-      }
-    },
-    "2xs": {
-      "$type": "dimension",
-      "$value": {
-        "value": 2,
+        "value": 24,
         "unit": "px"
       }
     },
@@ -5692,11 +5629,16 @@
       "voice": {
         "$type": "fontFamily",
         "$value": [
-          "Newsreader",
-          "Noto Serif KR",
-          "ui-serif",
-          "Georgia",
-          "serif"
+          "Geist",
+          "SUIT Variable",
+          "SUIT",
+          "Apple SD Gothic Neo",
+          "Malgun Gothic",
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "sans-serif"
         ]
       },
       "mono": {
@@ -5713,162 +5655,34 @@
     }
   },
   "typography": {
-    "display": {
+    "caption": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.family.ui}",
         "fontSize": {
-          "value": 40,
+          "value": 11,
           "unit": "px"
         },
-        "lineHeight": 1.1,
-        "fontWeight": 600,
+        "lineHeight": 1.4545454545454546,
+        "fontWeight": 400,
         "letterSpacing": {
-          "value": -0.035,
+          "value": 0.01,
           "unit": "em"
         }
       }
     },
-    "title-1": {
+    "small": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.family.ui}",
         "fontSize": {
-          "value": 26,
+          "value": 12,
           "unit": "px"
         },
-        "lineHeight": 1.2307692307692308,
-        "fontWeight": 600,
+        "lineHeight": 1.5,
+        "fontWeight": 400,
         "letterSpacing": {
-          "value": -0.022,
-          "unit": "em"
-        }
-      }
-    },
-    "title-2": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 20,
-          "unit": "px"
-        },
-        "lineHeight": 1.3,
-        "fontWeight": 600,
-        "letterSpacing": {
-          "value": -0.016,
-          "unit": "em"
-        }
-      }
-    },
-    "title-3": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 15,
-          "unit": "px"
-        },
-        "lineHeight": 1.3333333333333333,
-        "fontWeight": 600,
-        "letterSpacing": {
-          "value": -0.01,
-          "unit": "em"
-        }
-      }
-    },
-    "title-4": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 13.5,
-          "unit": "px"
-        },
-        "lineHeight": 1.4814814814814814,
-        "fontWeight": 600,
-        "letterSpacing": {
-          "value": -0.01,
-          "unit": "em"
-        }
-      }
-    },
-    "title-feature": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 19,
-          "unit": "px"
-        },
-        "lineHeight": 1.263157894736842,
-        "fontWeight": 600,
-        "letterSpacing": {
-          "value": -0.02,
-          "unit": "em"
-        }
-      }
-    },
-    "title-overlay": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 18,
-          "unit": "px"
-        },
-        "lineHeight": 1.2222222222222223,
-        "fontWeight": 600,
-        "letterSpacing": {
-          "value": -0.015,
-          "unit": "em"
-        }
-      }
-    },
-    "stat": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 30,
-          "unit": "px"
-        },
-        "lineHeight": 1.1333333333333333,
-        "fontWeight": 600,
-        "letterSpacing": {
-          "value": -0.035,
-          "unit": "em"
-        }
-      }
-    },
-    "stat-lg": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 34,
-          "unit": "px"
-        },
-        "lineHeight": 1,
-        "fontWeight": 600,
-        "letterSpacing": {
-          "value": -0.03,
-          "unit": "em"
-        }
-      }
-    },
-    "sample": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 22,
-          "unit": "px"
-        },
-        "lineHeight": 1.1818181818181819,
-        "fontWeight": 600,
-        "letterSpacing": {
-          "value": -0.02,
+          "value": 0.01,
           "unit": "em"
         }
       }
@@ -5878,170 +5692,26 @@
       "$value": {
         "fontFamily": "{font.family.ui}",
         "fontSize": {
-          "value": 14,
-          "unit": "px"
-        },
-        "lineHeight": 1.5,
-        "fontWeight": 400,
-        "letterSpacing": {
-          "value": -0.003,
-          "unit": "em"
-        }
-      }
-    },
-    "ui": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
           "value": 13,
           "unit": "px"
         },
         "lineHeight": 1.3846153846153846,
         "fontWeight": 400,
         "letterSpacing": {
-          "value": -0.003,
+          "value": 0.007,
           "unit": "em"
         }
       }
     },
-    "ui-strong": {
+    "prose": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 13,
-          "unit": "px"
-        },
-        "lineHeight": 1.3846153846153846,
-        "fontWeight": 500,
-        "letterSpacing": {
-          "value": -0.003,
-          "unit": "em"
-        }
-      }
-    },
-    "ui-sm": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 12,
-          "unit": "px"
-        },
-        "lineHeight": 1.5,
-        "fontWeight": 500,
-        "letterSpacing": {
-          "value": 0,
-          "unit": "em"
-        }
-      }
-    },
-    "ui-lg": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 14,
-          "unit": "px"
-        },
-        "lineHeight": 1.4285714285714286,
-        "fontWeight": 500,
-        "letterSpacing": {
-          "value": -0.003,
-          "unit": "em"
-        }
-      }
-    },
-    "footnote": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 12,
-          "unit": "px"
-        },
-        "lineHeight": 1.3333333333333333,
-        "fontWeight": 400,
-        "letterSpacing": {
-          "value": 0,
-          "unit": "em"
-        }
-      }
-    },
-    "caption": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 11,
-          "unit": "px"
-        },
-        "lineHeight": 1.2727272727272727,
-        "fontWeight": 500,
-        "letterSpacing": {
-          "value": 0.06,
-          "unit": "em"
-        }
-      }
-    },
-    "label": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 11.5,
-          "unit": "px"
-        },
-        "lineHeight": 1.2173913043478262,
-        "fontWeight": 500,
-        "letterSpacing": {
-          "value": 0,
-          "unit": "em"
-        }
-      }
-    },
-    "voice": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.voice}",
-        "fontSize": {
-          "value": 16,
-          "unit": "px"
-        },
-        "lineHeight": 1.5625,
-        "fontWeight": 400,
-        "letterSpacing": {
-          "value": -0.003,
-          "unit": "em"
-        }
-      }
-    },
-    "voice-sm": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.voice}",
         "fontSize": {
           "value": 15,
           "unit": "px"
         },
-        "lineHeight": 1.5333333333333334,
-        "fontWeight": 400,
-        "letterSpacing": {
-          "value": -0.003,
-          "unit": "em"
-        }
-      }
-    },
-    "thought": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.voice}",
-        "fontSize": {
-          "value": 14,
-          "unit": "px"
-        },
-        "lineHeight": 1.5714285714285714,
+        "lineHeight": 1.6,
         "fontWeight": 400,
         "letterSpacing": {
           "value": 0,
@@ -6049,311 +5719,87 @@
         }
       }
     },
-    "mono": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.mono}",
-        "fontSize": {
-          "value": 12,
-          "unit": "px"
-        },
-        "lineHeight": 1.5,
-        "fontWeight": 400,
-        "letterSpacing": {
-          "value": 0,
-          "unit": "em"
-        }
-      }
-    },
-    "mono-sm": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.mono}",
-        "fontSize": {
-          "value": 11,
-          "unit": "px"
-        },
-        "lineHeight": 1.4545454545454546,
-        "fontWeight": 500,
-        "letterSpacing": {
-          "value": 0,
-          "unit": "em"
-        }
-      }
-    },
-    "mono-strong": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.mono}",
-        "fontSize": {
-          "value": 12,
-          "unit": "px"
-        },
-        "lineHeight": 1.5,
-        "fontWeight": 500,
-        "letterSpacing": {
-          "value": 0,
-          "unit": "em"
-        }
-      }
-    },
-    "ui-dense": {
+    "title-sm": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.family.ui}",
         "fontSize": {
-          "value": 12.5,
+          "value": 15,
           "unit": "px"
         },
-        "lineHeight": 1.44,
-        "fontWeight": 400,
-        "letterSpacing": {
-          "value": -0.003,
-          "unit": "em"
-        }
-      }
-    },
-    "hint": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 11.5,
-          "unit": "px"
-        },
-        "lineHeight": 1.565217391304348,
-        "fontWeight": 400,
-        "letterSpacing": {
-          "value": 0,
-          "unit": "em"
-        }
-      }
-    },
-    "micro": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 11,
-          "unit": "px"
-        },
-        "lineHeight": 1.2727272727272727,
+        "lineHeight": 1.4666666666666666,
         "fontWeight": 600,
-        "letterSpacing": {
-          "value": 0,
-          "unit": "em"
-        }
-      }
-    },
-    "ui-xs": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 11,
-          "unit": "px"
-        },
-        "lineHeight": 1.6363636363636365,
-        "fontWeight": 400,
-        "letterSpacing": {
-          "value": 0,
-          "unit": "em"
-        }
-      }
-    },
-    "ui-md": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 13.5,
-          "unit": "px"
-        },
-        "lineHeight": 1.3333333333333333,
-        "fontWeight": 500,
-        "letterSpacing": {
-          "value": -0.003,
-          "unit": "em"
-        }
-      }
-    },
-    "ui-relaxed": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 13,
-          "unit": "px"
-        },
-        "lineHeight": 1.4615384615384615,
-        "fontWeight": 400,
-        "letterSpacing": {
-          "value": -0.003,
-          "unit": "em"
-        }
-      }
-    },
-    "ui-dense-relaxed": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 12.5,
-          "unit": "px"
-        },
-        "lineHeight": 1.52,
-        "fontWeight": 400,
-        "letterSpacing": {
-          "value": -0.003,
-          "unit": "em"
-        }
-      }
-    },
-    "figure": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 20,
-          "unit": "px"
-        },
-        "lineHeight": 0.9,
-        "fontWeight": 600,
-        "letterSpacing": {
-          "value": -0.02,
-          "unit": "em"
-        }
-      }
-    },
-    "mono-md": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.mono}",
-        "fontSize": {
-          "value": 11.5,
-          "unit": "px"
-        },
-        "lineHeight": 1.565217391304348,
-        "fontWeight": 500,
-        "letterSpacing": {
-          "value": 0,
-          "unit": "em"
-        }
-      }
-    },
-    "mono-relaxed": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.mono}",
-        "fontSize": {
-          "value": 12,
-          "unit": "px"
-        },
-        "lineHeight": 1.6666666666666667,
-        "fontWeight": 400,
-        "letterSpacing": {
-          "value": 0,
-          "unit": "em"
-        }
-      }
-    },
-    "ui-md-relaxed": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.ui}",
-        "fontSize": {
-          "value": 13.5,
-          "unit": "px"
-        },
-        "lineHeight": 1.4814814814814814,
-        "fontWeight": 400,
-        "letterSpacing": {
-          "value": -0.003,
-          "unit": "em"
-        }
-      }
-    },
-    "mono-lg": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.mono}",
-        "fontSize": {
-          "value": 20,
-          "unit": "px"
-        },
-        "lineHeight": 1,
-        "fontWeight": 600,
-        "letterSpacing": {
-          "value": 0,
-          "unit": "em"
-        }
-      }
-    },
-    "mono-ruler": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.mono}",
-        "fontSize": {
-          "value": 9.5,
-          "unit": "px"
-        },
-        "lineHeight": 1.263157894736842,
-        "fontWeight": 500,
-        "letterSpacing": {
-          "value": 0,
-          "unit": "em"
-        }
-      }
-    },
-    "mono-micro": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.mono}",
-        "fontSize": {
-          "value": 8,
-          "unit": "px"
-        },
-        "lineHeight": 1.25,
-        "fontWeight": 600,
-        "letterSpacing": {
-          "value": 0,
-          "unit": "em"
-        }
-      }
-    },
-    "voice-lg": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.voice}",
-        "fontSize": {
-          "value": 19,
-          "unit": "px"
-        },
-        "lineHeight": 1.368421052631579,
-        "fontWeight": 400,
-        "letterSpacing": {
-          "value": 0,
-          "unit": "em"
-        }
-      }
-    },
-    "voice-xl": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.family.voice}",
-        "fontSize": {
-          "value": 22,
-          "unit": "px"
-        },
-        "lineHeight": 1.3636363636363635,
-        "fontWeight": 400,
         "letterSpacing": {
           "value": -0.01,
           "unit": "em"
         }
       }
     },
-    "mono-dense": {
+    "title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.ui}",
+        "fontSize": {
+          "value": 17,
+          "unit": "px"
+        },
+        "lineHeight": 1.411764705882353,
+        "fontWeight": 600,
+        "letterSpacing": {
+          "value": -0.015,
+          "unit": "em"
+        }
+      }
+    },
+    "title-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.ui}",
+        "fontSize": {
+          "value": 21,
+          "unit": "px"
+        },
+        "lineHeight": 1.3333333333333333,
+        "fontWeight": 600,
+        "letterSpacing": {
+          "value": -0.02,
+          "unit": "em"
+        }
+      }
+    },
+    "stat": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.ui}",
+        "fontSize": {
+          "value": 27,
+          "unit": "px"
+        },
+        "lineHeight": 1.1851851851851851,
+        "fontWeight": 600,
+        "letterSpacing": {
+          "value": -0.02,
+          "unit": "em"
+        }
+      }
+    },
+    "display": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.ui}",
+        "fontSize": {
+          "value": 35,
+          "unit": "px"
+        },
+        "lineHeight": 1.1428571428571428,
+        "fontWeight": 600,
+        "letterSpacing": {
+          "value": -0.02,
+          "unit": "em"
+        }
+      }
+    },
+    "code-sm": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{font.family.mono}",
@@ -6364,7 +5810,23 @@
         "lineHeight": 1.4545454545454546,
         "fontWeight": 400,
         "letterSpacing": {
-          "value": -0.02,
+          "value": 0,
+          "unit": "em"
+        }
+      }
+    },
+    "code": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.mono}",
+        "fontSize": {
+          "value": 13,
+          "unit": "px"
+        },
+        "lineHeight": 1.5384615384615385,
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0,
           "unit": "em"
         }
       }

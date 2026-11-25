@@ -22,14 +22,14 @@ const labels: ConstraintsControlLabels = {
 export default defineFixture({
   id: 'constraints-control',
   render: props => (
-    <div className="w-68">
+    <div className="w-272">
       <ConstraintsControl labels={labels} note="Resizing the parent keeps the frame in proportion." {...(props as Partial<ConstraintsControlProps>)} />
     </div>
   ),
   examples: {
     'alignment-and-constraints': () => (
       <>
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center justify-between gap-8">
           <ButtonGroup aria-label="Align">
             <IconButton label="Align left"><AlignStartVertical /></IconButton>
             <IconButton label="Align horizontal centers"><AlignCenterVertical /></IconButton>
@@ -41,13 +41,13 @@ export default defineFixture({
           </ButtonGroup>
           <Badge>3 frames</Badge>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-8">
           <Button tone="secondary" size="xs" iconStart={<AlignHorizontalDistributeCenter />}>Distribute H</Button>
           <Button tone="secondary" size="xs" iconStart={<AlignVerticalDistributeCenter />}>Distribute V</Button>
           <Button tone="ghost" size="xs" iconStart={<Scan />}>Fit to selection</Button>
         </div>
         {/* The constraints are their own section: a divider and room above it (owner 2026-10-27). */}
-        <div className="mt-1.5 border-t border-divider-line pt-5">
+        <div className="mt-6 border-t border-divider-line pt-20">
           <ConstraintsControl
             labels={labels}
             defaultValue={{ horizontal: 'left-right', vertical: 'center' }}

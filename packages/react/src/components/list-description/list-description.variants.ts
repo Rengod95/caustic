@@ -6,7 +6,7 @@ import { cva } from 'class-variance-authority';
  * surface (hued: border 6 edge); soft = soft 3 fill, no edge (neutral: neutral.soft); solid = surface.base, no edge
  * (hued: border-strong 7 edge); ghost = no fill or edge (the row dividers stay).
  */
-export const listDescriptionVariants = cva('m-0 grid w-full overflow-hidden rounded-2xl font-ui text-text-primary', {
+export const listDescriptionVariants = cva('m-0 grid w-full overflow-hidden rounded-md font-ui text-text-primary', {
   variants: {
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     variant: {
@@ -46,7 +46,7 @@ export const listDescriptionVariants = cva('m-0 grid w-full overflow-hidden roun
 export const listDescriptionFrameVariants = cva('', {
   variants: {
     // Common radius / shadow (lib/common-props): the default key is the component's own look (no class).
-    radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': '', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': '', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
   defaultVariants: { radius: '2xl', shadow: 'none' },
@@ -57,7 +57,7 @@ export const listDescriptionFrameVariants = cva('', {
  *  list; the surface clips the band at its corners. */
 export const listDescriptionRow = cva(
   [
-    'group grid grid-cols-[var(--cs-size-list-term)_minmax(0,1fr)_auto] items-center gap-3 font-ui text-text-primary',
+    'group grid grid-cols-[var(--cs-size-list-term)_minmax(0,1fr)_auto] items-center gap-12 font-ui text-text-primary',
     'transition-colors duration-quick ease-standard hover:bg-neutral-hover',
     'not-first:border-t not-first:border-border-subtle',
     'max-[480px]:grid-cols-[1fr_auto]',
@@ -65,10 +65,10 @@ export const listDescriptionRow = cva(
   {
     variants: {
       size: {
-        xs: 'min-h-control-md px-3 py-1 text-ui-sm',
-        sm: 'min-h-field-sm px-3 py-1 text-ui',
-        md: 'min-h-field-lg px-3.5 py-1.5 text-ui',
-        lg: 'min-h-control-xl px-4 py-2 text-ui-md',
+        xs: 'min-h-control-md px-12 py-4 text-small font-medium',
+        sm: 'min-h-field-sm px-12 py-4 text-body',
+        md: 'min-h-field-lg px-14 py-6 text-body',
+        lg: 'min-h-control-xl px-16 py-8 text-body font-medium',
       },
     },
     defaultVariants: { size: 'md' },
@@ -77,8 +77,8 @@ export const listDescriptionRow = cva(
 
 export const listDescriptionTerm = cva('m-0 font-ui text-text-tertiary max-[480px]:col-span-full');
 
-export const listDescriptionValue = cva('m-0 flex min-w-0 items-center gap-3 text-text-primary col-span-2', {
-  variants: { mono: { true: 'font-mono text-mono', false: 'font-ui' } },
+export const listDescriptionValue = cva('m-0 flex min-w-0 items-center gap-12 text-text-primary col-span-2', {
+  variants: { mono: { true: 'font-mono text-code', false: 'font-ui' } },
   defaultVariants: { mono: false },
 });
 

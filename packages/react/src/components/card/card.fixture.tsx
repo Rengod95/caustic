@@ -22,8 +22,8 @@ import {
   type CardTitleProps,
 } from './card.tsx';
 
-const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*65)),1fr))] items-start gap-3.5';
-const gridTwo = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*80)),1fr))] items-start gap-3.5';
+const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 260)),1fr))] items-start gap-14';
+const gridTwo = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 320)),1fr))] items-start gap-14';
 
 type Axes = Pick<CardHeaderProps, 'headerAlign'> & Pick<CardIconProps, 'iconTone'> & Pick<CardTitleProps, 'titleSize'> & Pick<CardFooterProps, 'footer'>;
 type CaseProps = Axes & CardProps & Pick<CardLinkProps, 'href' | 'as'> & Pick<CardChoiceProps, 'checked' | 'defaultChecked' | 'type' | 'onCheckedChange'> & {
@@ -32,7 +32,7 @@ type CaseProps = Axes & CardProps & Pick<CardLinkProps, 'href' | 'as'> & Pick<Ca
 
 // Avatars are ringless (owner 2026-10-27); an overlapping stack cuts each one out of the card surface itself.
 function Stack({ children }: { children: ReactNode }) {
-  return <div className="flex [&>*]:shadow-[0_0_0_2px_var(--cs-color-surface-base)] [&>*+*]:-ml-1.5">{children}</div>;
+  return <div className="flex [&>*]:shadow-[0_0_0_2px_var(--cs-color-surface-base)] [&>*+*]:-ml-6">{children}</div>;
 }
 
 const rows = [
@@ -43,8 +43,8 @@ const rows = [
 // ---- ported from card-surface
 function Meter({ label, value, pct }: { label: string; value: string; pct: number }) {
   return (
-    <div className="grid gap-1.5">
-      <div className="flex justify-between text-ui-sm font-normal leading-4.75"><span className="text-text-secondary">{label}</span><b className="font-semibold tabular-nums text-text-primary">{value}</b></div>
+    <div className="grid gap-6">
+      <div className="flex justify-between text-small font-normal leading-4.75"><span className="text-text-secondary">{label}</span><b className="font-semibold tabular-nums text-text-primary">{value}</b></div>
       <Progress value={pct} aria-label={label} />
     </div>
   );
@@ -72,8 +72,8 @@ function Usage() {
     <Card variant="well">
       <CardHeader density="shell"><CardTitle titleSize="sm">Usage this month</CardTitle><CardMeta>Oct 2026</CardMeta></CardHeader>
       <CardPanel>
-        <div className="grid gap-1"><span className="font-ui text-stat tabular-nums text-text-primary">3,912 <small className="text-ui-lg leading-[inherit] tracking-normal text-text-tertiary">rounds</small></span></div>
-        <div className="flex h-11 items-end gap-1" aria-hidden>
+        <div className="grid gap-4"><span className="font-ui text-stat tabular-nums text-text-primary">3,912 <small className="text-body font-medium leading-[inherit] tracking-normal text-text-tertiary">rounds</small></span></div>
+        <div className="flex h-44 items-end gap-4" aria-hidden>
           {bars.map((h, i) => (
             <i key={h + '-' + i} style={{ ['--h' as string]: `${h}%` }} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-chart-1' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-neutral-track'} />
           ))}
@@ -105,11 +105,11 @@ const AgentResult = (props: Partial<CardProps>) => (
       </CardHeading>
     </CardHeader>
     <CardBody>
-      <div className="flex flex-nowrap gap-2">
+      <div className="flex flex-nowrap gap-8">
         {thumbs.map(t => (
           <span
             key={t} aria-hidden
-            className="h-thumb-md flex-1 rounded-md shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] [background:var(--thumb)]"
+            className="h-thumb-md flex-1 rounded-sm shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] [background:var(--thumb)]"
             style={{ ['--thumb' as string]: t }}
           />
         ))}
@@ -125,13 +125,13 @@ const AgentResult = (props: Partial<CardProps>) => (
 );
 
 // ---- ported from card-feature
-const bento = 'grid w-full grid-cols-4 auto-rows-[minmax(calc(var(--spacing)*37.5),auto)] gap-3.5 max-[760px]:grid-cols-2 max-[460px]:grid-cols-1';
+const bento = 'grid w-full grid-cols-4 auto-rows-[minmax(calc(var(--spacing) * 150),auto)] gap-14 max-[760px]:grid-cols-2 max-[460px]:grid-cols-1';
 
 /** Mock composer: demo content, glass is not part of the feature card. */
 const MockComposer = () => (
-  <div className="glass glass-shadow-2 grid w-[86%] gap-1.5 rounded-2xl p-2 font-ui">
-    <span className="p-1.5 text-ui-sm text-text-secondary">Make the pricing cards feel premium</span>
-    <div className="flex items-center gap-1">
+  <div className="glass glass-shadow-2 grid w-[86%] gap-6 rounded-md p-8 font-ui">
+    <span className="p-6 text-small font-medium text-text-secondary">Make the pricing cards feel premium</span>
+    <div className="flex items-center gap-4">
       <span className="flex-1" />
       <button type="button" aria-label="Send" className="grid size-control-sm place-items-center rounded-full bg-ink-solid text-ink-on [&_svg]:size-icon-md">
         <ArrowUp />
@@ -155,7 +155,7 @@ function MediaOverlay() {
           <CardOverlayTag>Template</CardOverlayTag>
           <CardOverlayTitle>Checkout flow for subscription apps</CardOverlayTitle>
           <CardOverlayDescription>6 screens · light and dark</CardOverlayDescription>
-          <div className="mt-2 flex">
+          <div className="mt-8 flex">
             <Button asChild tone="secondary" size="xs"><a href="#template">Use template</a></Button>
           </div>
         </CardOverlay>
@@ -246,7 +246,7 @@ function CaseCard(props: CaseProps) {
 
 export default defineFixture({
   id: 'card',
-  frame: children => <div className="w-80 bg-surface-base">{children}</div>,
+  frame: children => <div className="w-320 bg-surface-base">{children}</div>,
   render: props => <CaseCard {...(props as CaseProps)} />,
   examples: {
     'header-variations': () => (
@@ -304,12 +304,12 @@ export default defineFixture({
           </CardHeader>
           <CardBody>
             <Progress value={80} aria-label="Seats used" />
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center justify-between gap-8">
               <Stack>
                 <Avatar name="Mina Kim" color="coral" />
                 <Avatar name="Jin Soo" color="iris" />
                 <Avatar name="Dae Ho" color="mint" />
-                <span className="relative inline-grid size-avatar-sm shrink-0 place-items-center rounded-full bg-neutral-soft font-ui text-micro text-text-secondary shadow-[0_0_0_2px_var(--cs-color-surface-base)]">+5</span>
+                <span className="relative inline-grid size-avatar-sm shrink-0 place-items-center rounded-full bg-neutral-soft font-ui text-caption font-semibold text-text-secondary shadow-[0_0_0_2px_var(--cs-color-surface-base)]">+5</span>
               </Stack>
               <CardMeta>2 seats left</CardMeta>
             </div>
@@ -319,8 +319,8 @@ export default defineFixture({
           <CardHeader><CardHeading><CardTitle>Invite a teammate</CardTitle><CardDescription>They join as an editor.</CardDescription></CardHeading></CardHeader>
           <CardBody>
             <Field label="Email" className="[&_[data-slot=field-label]]:leading-4.75"><Input prefix={<Mail />} placeholder="name@company.com" /></Field>
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-footnote text-text-secondary">Role</span>
+            <div className="flex items-center justify-between gap-8">
+              <span className="text-small text-text-secondary">Role</span>
               <SegmentedControl size="xs" aria-label="Role" defaultValue="editor">
                 <SegmentedControlItem value="viewer">Viewer</SegmentedControlItem>
                 <SegmentedControlItem value="editor">Editor</SegmentedControlItem>
@@ -336,9 +336,9 @@ export default defineFixture({
           </CardHeader>
           <CardBody className="-mx-inset-regular-x gap-0">
             {rows.map(r => (
-              <div key={r.id} className="relative flex min-h-16 items-center gap-3 px-3.5 py-2 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-18.5 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle">
-                <span className="h-9 w-12 flex-none rounded-md shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] [background:var(--thumb)]" style={{ ['--thumb' as string]: r.thumb }} />
-                <span className="grid min-w-0 flex-1 gap-px"><b className="truncate font-ui text-ui-md text-text-primary">{r.title}</b><span className="truncate text-ui-sm font-normal text-text-tertiary">{r.meta}</span></span>
+              <div key={r.id} className="relative flex min-h-64 items-center gap-12 px-14 py-8 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-74 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle">
+                <span className="h-36 w-48 flex-none rounded-sm shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] [background:var(--thumb)]" style={{ ['--thumb' as string]: r.thumb }} />
+                <span className="grid min-w-0 flex-1 gap-px"><b className="truncate font-ui text-body font-medium text-text-primary">{r.title}</b><span className="truncate text-small font-normal text-text-tertiary">{r.meta}</span></span>
                 <ChevronRight className="size-icon-lg flex-none text-neutral-graphic" aria-hidden />
               </div>
             ))}
@@ -374,7 +374,7 @@ export default defineFixture({
           <CardHeader><CardHeading><CardTitle>Checkbox + buttons</CardTitle></CardHeading></CardHeader>
           <CardBody><p>Publishing replaces v2.3 for everyone with the link.</p></CardBody>
           <CardFooter footer="divided">
-            <span className="inline-flex items-center gap-2"><Checkbox aria-label="Don't ask again" /><span className="text-footnote text-text-secondary">Don’t ask again</span></span>
+            <span className="inline-flex items-center gap-8"><Checkbox aria-label="Don't ask again" /><span className="text-small text-text-secondary">Don’t ask again</span></span>
             <CardSpacer />
             <Button tone="ghost" size="sm">Cancel</Button>
             <Button size="sm">Publish</Button>
@@ -393,7 +393,7 @@ export default defineFixture({
     ),
     // ---- ported examples: the former card-* components, now Card skins, CardLink and CardChoice.
     'card-surface-surface-card': () => (
-      <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*80)),1fr))] items-start gap-3.5">
+      <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 320)),1fr))] items-start gap-14">
         <Card>
           <CardHeader>
             <CardHeading><CardTitle>Team plan</CardTitle><CardDescription>Billed yearly · renews Mar 2027</CardDescription></CardHeading>
@@ -417,7 +417,7 @@ export default defineFixture({
             <CardTrailing><Badge tone="success" icon={<Check />}>AA</Badge></CardTrailing>
           </CardHeader>
           <CardBody>
-            <div className="flex gap-1.5">
+            <div className="flex gap-6">
               <Badge mono size="md" swatch="var(--cs-accent-5)">accent/solid</Badge>
               <Badge mono size="md" swatch="var(--cs-neutral-10)">surface/base</Badge>
               <Badge mono size="md">+12</Badge>
@@ -427,7 +427,7 @@ export default defineFixture({
       </div>
     ),
     'card-glass-glass-card': () => (
-      <div className="relative grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,calc(var(--spacing)*65)),1fr))] items-start gap-3.5 overflow-hidden rounded-3xl p-7 [background:var(--stage)]" style={stageStyle}>
+      <div className="relative grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,calc(var(--spacing) * 260)),1fr))] items-start gap-14 overflow-hidden rounded-lg p-28 [background:var(--stage)]" style={stageStyle}>
         <Card variant="glass">
           <CardHeader>
             <CardHeading><CardTitle>Now playing</CardTitle><CardDescription>Agent session · Pricing refresh</CardDescription></CardHeading>
@@ -469,9 +469,9 @@ export default defineFixture({
           <CardPanel>
             <div className="-mx-inset-regular-x">
               {providers.map(p => (
-                <div key={p.id} className="relative flex min-h-13 items-center gap-3 px-3.5 py-2 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-14.5 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle">
-                  <span aria-hidden className="grid size-8 flex-none place-items-center rounded-lg bg-neutral-well font-ui text-ui-strong text-text-primary">{p.initial}</span>
-                  <span className="grid min-w-0 flex-1 gap-px"><b className="truncate font-ui text-ui-md leading-4.75 text-text-primary">{p.name}</b><span className="truncate text-ui-sm font-normal leading-4.75 text-text-tertiary">{p.meta}</span></span>
+                <div key={p.id} className="relative flex min-h-52 items-center gap-12 px-14 py-8 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-58 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle">
+                  <span aria-hidden className="grid size-32 flex-none place-items-center rounded-md bg-neutral-well font-ui text-body font-medium text-text-primary">{p.initial}</span>
+                  <span className="grid min-w-0 flex-1 gap-px"><b className="truncate font-ui text-body font-medium leading-4.75 text-text-primary">{p.name}</b><span className="truncate text-small font-normal leading-4.75 text-text-tertiary">{p.meta}</span></span>
                   {p.live ? <Badge tone="success" dot>Live</Badge> : <Button tone="secondary" size="xs">Connect</Button>}
                 </div>
               ))}
@@ -533,7 +533,7 @@ export default defineFixture({
       </div>
     ),
     'card-action-action-card': () => (
-      <div className="grid gap-3.5">
+      <div className="grid gap-14">
         <div className={grid}>
           <CardLink href="#">
             <CardHeader><CardIcon iconTone="accent"><Plus /></CardIcon><CardSpacer /><CardArrow /></CardHeader>
@@ -571,7 +571,7 @@ export default defineFixture({
           </CardCover>
           <CardHeader><CardHeading><CardTitle>Orbit Pay · Pricing</CardTitle><CardDescription>4 frames · edited 2m ago</CardDescription></CardHeading></CardHeader>
           <CardFooter>
-            <div className="flex [&>*]:shadow-[0_0_0_2px_var(--cs-color-surface-base)] [&>*+*]:-ml-1.5"><Avatar name="Mina Kim" color="coral" /><Avatar name="Caustic" kind="agent" /></div>
+            <div className="flex [&>*]:shadow-[0_0_0_2px_var(--cs-color-surface-base)] [&>*+*]:-ml-6"><Avatar name="Mina Kim" color="coral" /><Avatar name="Caustic" kind="agent" /></div>
             <CardSpacer />
             <CardMeta><MessageCircle />3</CardMeta>
           </CardFooter>

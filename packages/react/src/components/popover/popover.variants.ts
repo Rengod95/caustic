@@ -9,7 +9,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
  * size: xs 240 with 10px padding and ui-sm · sm 240 · md 280 · lg 320 with 18px padding.
  */
 export const popoverVariants = cva(
-  'group glass z-40 grid grid-rows-[minmax(0,1fr)] max-w-full gap-2.5 rounded-2xl text-ui text-text-primary outline-none data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side',
+  'group glass z-40 grid grid-rows-[minmax(0,1fr)] max-w-full gap-10 rounded-md text-body text-text-primary outline-none data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side',
   {
     variants: {
       // The panel grows from its trigger: the Radix transform origin of the primitive that opened it.
@@ -18,12 +18,12 @@ export const popoverVariants = cva(
         hover: 'max-h-(--radix-hover-card-content-available-height) origin-(--radix-hover-card-content-transform-origin)',
       },
       size: {
-        xs: 'w-popover-sm px-2.5 py-2.5 text-ui-sm', sm: 'w-popover-sm px-3.5 py-3.5', md: 'w-popover-md px-3.5 py-3.5',
-        lg: 'w-dialog-sm px-4.5 py-4.5',
+        xs: 'w-popover-sm px-10 py-10 text-small font-medium', sm: 'w-popover-sm px-14 py-14', md: 'w-popover-md px-14 py-14',
+        lg: 'w-dialog-sm px-20 py-20',
       },
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       variant: { solid: 'glass-thick', soft: '', outline: 'glass-thick', ghost: 'glass-thick' },
-      radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': '', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': '', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
       shadow: { none: '[--cs-shadow:none]', '1': 'glass-shadow-1', '2': 'glass-shadow-2', '3': 'glass-shadow-3', '4': 'glass-shadow-4', '5': 'glass-shadow-5' },
     },
     compoundVariants: [
@@ -64,14 +64,14 @@ export const popoverVariants = cva(
  * takes its arrow along.
  */
 export const popoverArrow = cva([
-  'pointer-events-none absolute size-2 rounded-xs bg-(--cs-material) [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]',
-  'group-data-[side=bottom]:-top-1 group-data-[side=top]:-bottom-1 group-data-[side=right]:-left-1 group-data-[side=left]:-right-1',
-  'group-data-[side=bottom]:group-data-[align=start]:left-6 group-data-[side=top]:group-data-[align=start]:left-6',
-  'group-data-[side=bottom]:group-data-[align=end]:right-6 group-data-[side=top]:group-data-[align=end]:right-6',
-  'group-data-[side=bottom]:group-data-[align=center]:left-[calc(50%-var(--spacing)*1)] group-data-[side=top]:group-data-[align=center]:left-[calc(50%-var(--spacing)*1)]',
-  'group-data-[side=left]:group-data-[align=start]:top-6 group-data-[side=right]:group-data-[align=start]:top-6',
-  'group-data-[side=left]:group-data-[align=end]:bottom-6 group-data-[side=right]:group-data-[align=end]:bottom-6',
-  'group-data-[side=left]:group-data-[align=center]:top-[calc(50%-var(--spacing)*1)] group-data-[side=right]:group-data-[align=center]:top-[calc(50%-var(--spacing)*1)]',
+  'pointer-events-none absolute size-8 rounded-xs bg-(--cs-material) [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]',
+  'group-data-[side=bottom]:-top-4 group-data-[side=top]:-bottom-4 group-data-[side=right]:-left-4 group-data-[side=left]:-right-4',
+  'group-data-[side=bottom]:group-data-[align=start]:left-24 group-data-[side=top]:group-data-[align=start]:left-24',
+  'group-data-[side=bottom]:group-data-[align=end]:right-24 group-data-[side=top]:group-data-[align=end]:right-24',
+  'group-data-[side=bottom]:group-data-[align=center]:left-[calc(50%-var(--spacing) * 4)] group-data-[side=top]:group-data-[align=center]:left-[calc(50%-var(--spacing) * 4)]',
+  'group-data-[side=left]:group-data-[align=start]:top-24 group-data-[side=right]:group-data-[align=start]:top-24',
+  'group-data-[side=left]:group-data-[align=end]:bottom-24 group-data-[side=right]:group-data-[align=end]:bottom-24',
+  'group-data-[side=left]:group-data-[align=center]:top-[calc(50%-var(--spacing) * 4)] group-data-[side=right]:group-data-[align=center]:top-[calc(50%-var(--spacing) * 4)]',
 ]);
 
 export type PopoverVariantProps = VariantProps<typeof popoverVariants>;

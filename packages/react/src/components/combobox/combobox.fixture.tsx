@@ -34,18 +34,18 @@ const fonts: ComboboxOptionData[] = [
 const fontRow = (o: ComboboxOptionData) => {
   const f = FONTS[o.value];
   return (
-    <span className="block min-w-0 py-1.5">
-      <span data-italic={f?.italic || undefined} className="block truncate text-title-overlay font-normal text-text-primary [font-family:var(--face)] data-[italic]:italic" style={face(f?.css ?? '')}>{o.label}</span>
-      <span className="block text-ui-xs text-text-tertiary">{f?.meta}</span>
+    <span className="block min-w-0 py-6">
+      <span data-italic={f?.italic || undefined} className="block truncate text-title font-normal text-text-primary [font-family:var(--face)] data-[italic]:italic" style={face(f?.css ?? '')}>{o.label}</span>
+      <span className="block text-caption text-text-tertiary">{f?.meta}</span>
     </span>
   );
 };
 const fontTrigger = (o: ComboboxOptionData | undefined, { mixed }: { mixed: boolean }) => {
   const f = o ? FONTS[o.value] : undefined;
   return (
-    <span className="flex min-w-0 items-center gap-2">
-      <span aria-hidden="true" data-italic={f?.italic || undefined} className="w-control-compact-xs shrink-0 text-center text-title-3 font-normal [font-family:var(--face)] data-[italic]:italic" style={face(f?.css ?? '')}>Aa</span>
-      <span data-mixed={mixed || undefined} className="min-w-0 truncate text-ui-strong data-[mixed]:italic data-[mixed]:text-text-secondary">{mixed ? 'Mixed' : o?.label}</span>
+    <span className="flex min-w-0 items-center gap-8">
+      <span aria-hidden="true" data-italic={f?.italic || undefined} className="w-control-compact-xs shrink-0 text-center text-title-sm font-normal [font-family:var(--face)] data-[italic]:italic" style={face(f?.css ?? '')}>Aa</span>
+      <span data-mixed={mixed || undefined} className="min-w-0 truncate text-body font-medium data-[mixed]:italic data-[mixed]:text-text-secondary">{mixed ? 'Mixed' : o?.label}</span>
     </span>
   );
 };
@@ -80,7 +80,7 @@ export default defineFixture({
   // Sonnet chosen), a badge on the first model and the connect row. onSelect is injected on the connect row;
   // optionDisabled disables the first model.
   render: ({ inline, defaultInputValue, mode, onSelect, optionDisabled, ...props }) => (mode === 'popup' ? (
-    <div className="w-80">
+    <div className="w-320">
       <Combobox
         mode="popup" inline defaultOpen aria-label="Model" searchLabel="Search models" placeholder="Search models" listLabel="Models" popupLabel="Models"
         resultsLabel={resultsLabel} triggerLabel={l => (l ? `Model: ${l}` : 'Model')} defaultValue="claude-sonnet"
@@ -99,13 +99,13 @@ export default defineFixture({
       />
     </div>
   ) : (
-    <div className="w-80">
+    <div className="w-320">
       <Combobox aria-label="Search tokens" resultsLabel={resultsLabel} options={tokens} {...props} defaultInputValue={(defaultInputValue as string | undefined) ?? (inline ? '' : 'acc')} inline />
     </div>
   )),
   examples: {
     'select-and-combobox': () => (
-      <div className="grid w-full max-w-110 gap-4">
+      <div className="grid w-full max-w-440 gap-16">
         <Field label="Role">
           <Select aria-label="Role" defaultValue="editor">
             <SelectOption value="editor">Editor</SelectOption>
@@ -119,7 +119,7 @@ export default defineFixture({
             <SelectOption value="us">United States</SelectOption>
           </Select>
         </Field>
-        <Field label="Bind to token" className="max-w-80">
+        <Field label="Bind to token" className="max-w-320">
           <Combobox aria-label="Search tokens" resultsLabel={resultsLabel} inline defaultInputValue="acc" selected options={tokens} />
         </Field>
       </div>

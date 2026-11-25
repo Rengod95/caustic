@@ -60,7 +60,7 @@ export function SuggestionsItem({ icon, hint, tone, variant, radius, shadow, siz
     >
       {icon != null && <span data-slot="suggestions-icon" aria-hidden className="-mb-px inline-grid size-icon-md place-items-center text-text-secondary [&_svg]:size-full">{icon}</span>}
       <span data-slot="suggestions-title">{children}</span>
-      {hint != null && <span data-slot="suggestions-hint" className="min-w-0 truncate text-hint text-text-tertiary">{hint}</span>}
+      {hint != null && <span data-slot="suggestions-hint" className="min-w-0 truncate text-caption text-text-tertiary">{hint}</span>}
     </button>
   );
 }

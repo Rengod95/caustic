@@ -58,7 +58,7 @@ export function Chip({
       {/* The on state is carried by aria-pressed and this check, never by the fill alone. */}
       {toggle && on ? <span data-slot="chip-check" aria-hidden className={chipCheckVariants({ shape })}><Check aria-hidden /></span> : null}
       {icon ? <span data-slot="chip-icon" aria-hidden className={chipIconVariants({ shape })}>{icon}</span> : null}
-      {dot ? <span data-slot="chip-dot" aria-hidden className="size-1.5 shrink-0 rounded-full bg-current" /> : null}
+      {dot ? <span data-slot="chip-dot" aria-hidden className="size-6 shrink-0 rounded-full bg-current" /> : null}
       <span data-slot="chip-label">{children}</span>
       {count !== undefined && count !== null ? <span data-slot="chip-count" className={chipCountVariants()}>{count}</span> : null}
       {removable ? (

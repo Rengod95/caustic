@@ -20,7 +20,7 @@ export default defineFixture({
   render: ({ selected, inline, ...props }) => inline
     ? <Select aria-label="Role" placeholder="Select a role" {...props} inline>{options(Boolean(selected))}</Select>
     : (
-      <div className="grid w-60 gap-2">
+      <div className="grid w-240 gap-8">
         <Select aria-label="Role" placeholder="Select a role" {...props}>{options(Boolean(selected))}</Select>
         <Select aria-label="Role (open)" placeholder="Select a role" inline defaultOpen>{options(Boolean(selected))}</Select>
       </div>

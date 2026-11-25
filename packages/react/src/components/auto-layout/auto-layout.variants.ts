@@ -8,14 +8,14 @@ import { cva } from 'class-variance-authority';
 //   radius / shadow the box (xl, flat). size: the spacing between and inside the columns (md = the own 16 / 12).
 export const autoLayoutVariants = cva('group/auto-layout grid grid-cols-[repeat(auto-fit,minmax(min(100%,var(--cs-size-popover-md)),1fr))] font-ui', {
   variants: {
-    variant: { solid: 'rounded-xl p-3', soft: 'rounded-xl p-3', outline: 'rounded-xl p-3', ghost: '' },
+    variant: { solid: 'rounded-md p-12', soft: 'rounded-md p-12', outline: 'rounded-md p-12', ghost: '' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     radius: {
-      none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg',
-      xl: '', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full',
+      none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
+      xl: '', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
     },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-    size: { xs: 'gap-2', sm: 'gap-3', md: 'gap-4', lg: 'gap-5' },
+    size: { xs: 'gap-8', sm: 'gap-12', md: 'gap-16', lg: 'gap-20' },
   },
   compoundVariants: [
     { variant: 'solid', tone: 'neutral', className: 'bg-surface-base' },
@@ -45,20 +45,20 @@ export const autoLayoutVariants = cva('group/auto-layout grid grid-cols-[repeat(
 
 /** The two columns: their stack gap follows the size (md = 12). */
 export const autoLayoutColumn = cva('grid', {
-  variants: { size: { xs: 'gap-1.5', sm: 'gap-2', md: 'gap-3', lg: 'gap-4' } },
+  variants: { size: { xs: 'gap-6', sm: 'gap-8', md: 'gap-12', lg: 'gap-16' } },
   defaultVariants: { size: 'md' },
 });
 
-export const autoLayoutHeading = cva('text-ui-xs font-semibold text-text-tertiary group-aria-disabled/auto-layout:text-disabled-text');
+export const autoLayoutHeading = cva('text-caption font-semibold text-text-tertiary group-aria-disabled/auto-layout:text-disabled-text');
 
-export const autoLayoutRow = cva('flex items-center justify-between text-footnote text-text-primary group-aria-disabled/auto-layout:text-disabled-text');
+export const autoLayoutRow = cva('flex items-center justify-between text-small text-text-primary group-aria-disabled/auto-layout:text-disabled-text');
 
 // A live illustration: flow, alignment and gap come from the value (--gap is data). Disabled drops the accent tone:
 // the dashed outline takes disabled-border; the items are neutral and keep their fill and edge.
 // The gap moves on the spring; the outline colour is its own quick colour change (a spring must not fade a colour).
 // While a NumberField of this block is scrubbing (data-scrubbing), nothing transitions: the preview follows the pointer.
 export const autoLayoutPreview = cva(
-  '[transition:gap_var(--cs-duration-spring)_var(--cs-ease-spring),outline-color_var(--cs-duration-quick)_var(--cs-ease-standard)] group-has-[[data-scrubbing]]/auto-layout:transition-none relative flex h-layout-preview gap-(--gap) rounded-xl bg-bg-inset p-2.5 outline outline-1 outline-dashed -outline-offset-1 group-aria-disabled/auto-layout:outline-disabled-border',
+  '[transition:gap_var(--cs-duration-spring)_var(--cs-ease-spring),outline-color_var(--cs-duration-quick)_var(--cs-ease-standard)] group-has-[[data-scrubbing]]/auto-layout:transition-none relative flex h-layout-preview gap-(--gap) rounded-md bg-bg-inset p-10 outline outline-1 outline-dashed -outline-offset-1 group-aria-disabled/auto-layout:outline-disabled-border',
   {
     variants: {
       tone: {
@@ -78,7 +78,7 @@ export const autoLayoutPreviewItem = cva(
   {
     variants: {
       // The three sample heights (not the common size axis).
-      height: { a: 'h-control-inline', b: 'h-10', c: 'h-4.5' },
+      height: { a: 'h-control-inline', b: 'h-40', c: 'h-18' },
       free: { true: 'absolute top-(--y) left-(--x)', false: '' },
     },
     defaultVariants: { height: 'a', free: false },

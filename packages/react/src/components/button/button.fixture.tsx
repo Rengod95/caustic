@@ -8,7 +8,7 @@ export default defineFixture({
   render: props => <Button iconStart={<Plus />} {...props}>Publish</Button>,
   examples: {
     variants: () => (
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-8">
         <Button>Publish</Button>
         <Button tone="accent">Apply theme</Button>
         <Button tone="secondary">Duplicate</Button>
@@ -19,13 +19,13 @@ export default defineFixture({
     ),
     sizes: () => (
       <>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-8">
           <Button size="xs">Run</Button>
           <Button size="sm">Run</Button>
           <Button>Run</Button>
           <Button size="lg">Run agent</Button>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-8">
           <Button loading>Exporting</Button>
           <Button tone="secondary" disabled>Disabled</Button>
           <Button shape="pill" iconStart={<Share />}>Share</Button>

@@ -5,25 +5,25 @@ import { cva } from 'class-variance-authority';
 // Two sections (owner 2026-10-27: the parts did not read as separate sections): the settings (format tiles, scale row)
 // and the output (actions, status). Inside a section the gap is 12px; the actions add 12px above them (24px between the
 // sections), so space, not a line, separates them.
-export const exportControlsVariants = cva('grid gap-3', {
+export const exportControlsVariants = cva('grid gap-12', {
   variants: {
-    radius: { none: '', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-    size: { xs: 'gap-2', sm: 'gap-2.5', md: '', lg: 'gap-4' },
+    size: { xs: 'gap-8', sm: 'gap-10', md: '', lg: 'gap-16' },
   },
   defaultVariants: { radius: 'none', shadow: 'none', size: 'md' },
 });
-export const exportControlsScaleVariants = cva('flex items-center justify-between gap-2');
-export const exportControlsScaleLabelVariants = cva('text-micro text-text-tertiary');
+export const exportControlsScaleVariants = cva('flex items-center justify-between gap-8');
+export const exportControlsScaleLabelVariants = cva('text-caption font-semibold text-text-tertiary');
 /** The output section starts here: 12px more above it than the stack gap. */
-export const exportControlsActionsVariants = cva('mt-3 flex items-center justify-between gap-2');
+export const exportControlsActionsVariants = cva('mt-12 flex items-center justify-between gap-8');
 // The status has no glyph (owner 2026-10-27). soft (default, with tone success) is the result well of proposal A: the
 // tone tint, lg radius, 8 / 12 padding, secondary text. ghost is a plain line in the tone text (neutral: secondary);
 // outline boxes it with a 1px tone border and tone text; solid is the tone solid (ink for neutral) with on text.
-export const exportControlsStatusVariants = cva('flex items-center gap-2 text-ui-sm font-normal text-text-secondary animate-rise', {
+export const exportControlsStatusVariants = cva('flex items-center gap-8 text-small font-normal text-text-secondary animate-rise', {
   variants: {
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-    variant: { solid: 'rounded-lg px-3 py-2', soft: 'rounded-lg px-3 py-2', outline: 'rounded-lg px-3 py-2', ghost: '' },
+    variant: { solid: 'rounded-md px-12 py-8', soft: 'rounded-md px-12 py-8', outline: 'rounded-md px-12 py-8', ghost: '' },
   },
   compoundVariants: [
     { variant: 'solid', tone: 'neutral', className: 'bg-ink-solid text-ink-on' },

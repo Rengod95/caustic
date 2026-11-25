@@ -7,13 +7,13 @@ import { cva } from 'class-variance-authority';
  * Three sections separated by space, not lines (owner 2026-10-27, as export-controls): the source tiles; the field and
  * the capture options (12px apart); the footer. The field and the footer add 12px above them (24px between sections).
  */
-export const importPanelVariants = cva('grid gap-3', {
+export const importPanelVariants = cva('grid gap-12', {
   variants: {
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     variant: {
-      solid: 'rounded-xl bg-surface-base p-3.5',
-      soft: 'rounded-xl bg-neutral-soft p-3.5',
-      outline: 'rounded-xl p-3.5 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+      solid: 'rounded-md bg-surface-base p-14',
+      soft: 'rounded-md bg-neutral-soft p-14',
+      outline: 'rounded-md p-14 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
       ghost: '',
     },
   },
@@ -47,7 +47,7 @@ export const importPanelVariants = cva('grid gap-3', {
 export const importPanelFrameVariants = cva('', {
   variants: {
     // Common radius / shadow (lib/common-props): the default key is the component's own look (no class).
-    radius: { none: '', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     // size only steps the child controls (see import-panel.tsx); the stack itself keeps its gap.
     size: { xs: '', sm: '', md: '', lg: '' },
@@ -55,15 +55,15 @@ export const importPanelFrameVariants = cva('', {
   defaultVariants: { radius: 'none', shadow: 'none', size: 'md' },
 });
 
-export const importPanelOptionsVariants = cva('animate-rise grid grid-cols-2 items-center gap-1.5');
+export const importPanelOptionsVariants = cva('animate-rise grid grid-cols-2 items-center gap-6');
 export const importPanelDeviceVariants = cva('justify-self-end');
 /** Starts the input section: 12px more above it than the stack gap. */
-export const importPanelFieldVariants = cva('mt-3');
+export const importPanelFieldVariants = cva('mt-12');
 /** Starts the footer section: 12px more above it than the stack gap. */
-export const importPanelFooterVariants = cva('mt-3 flex items-center justify-between gap-2');
+export const importPanelFooterVariants = cva('mt-12 flex items-center justify-between gap-8');
 
 /** The footer note: hint, tertiary; a hued tone colours it with the tone text. */
-export const importPanelNoteVariants = cva('text-hint', {
+export const importPanelNoteVariants = cva('text-caption', {
   variants: {
     tone: {
       neutral: 'text-text-tertiary', accent: 'text-accent-text', success: 'text-success-text', warning: 'text-warning-text',

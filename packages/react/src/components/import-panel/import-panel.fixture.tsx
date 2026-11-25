@@ -5,7 +5,7 @@ const Import = (props: Partial<ImportPanelProps>) => <ImportPanel defaultUrl="ht
 
 export default defineFixture({
   id: 'import-panel',
-  frame: children => <div className="w-200">{children}</div>,
+  frame: children => <div className="w-800">{children}</div>,
   render: props => <Import {...(props as Partial<ImportPanelProps>)} />,
   examples: {
     import: () => <Import />,

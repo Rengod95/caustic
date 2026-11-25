@@ -442,7 +442,7 @@ export function GradientEditor({
               </SegmentedControl>
             </div>
           ) : <span />}
-          <div data-slot="gradient-editor-angle" className="flex items-center gap-1">
+          <div data-slot="gradient-editor-angle" className="flex items-center gap-4">
             <div data-slot="gradient-editor-dial" className="inline-flex" data-mixed={angleMixed || undefined} {...wrap('angle')} {...block('angle')}>
               <AngleDial
                 label={labels.dial} valueText={angleMixed ? () => labels.mixed : labels.dialValueText} value={angleInt} disabled={isDisabled('angle')}
@@ -478,16 +478,16 @@ export function GradientEditor({
         </div>
       </div>
       <div data-slot="gradient-editor-stops" className={gradientStopsVariants()}>
-        <div data-slot="gradient-editor-stops-head" className="flex items-center justify-between gap-2 pb-1">
+        <div data-slot="gradient-editor-stops-head" className="flex items-center justify-between gap-8 pb-4">
           <span data-slot="gradient-editor-stops-title" className={gradientSectionTitleVariants()}>{labels.stops}</span>
           <div data-slot="gradient-editor-add" className="inline-flex" {...wrap('stops')}>
             <IconButton label={labels.add} size="xs" disabled={isDisabled('stops')} onClick={addStop} {...(isReserved('stops') ? busy : {})}><Plus /></IconButton>
           </div>
         </div>
-        <div ref={rowsRef} data-slot="gradient-editor-rows" className="grid gap-1" {...wrap('stops')}>
+        <div ref={rowsRef} data-slot="gradient-editor-rows" className="grid gap-4" {...wrap('stops')}>
           {stopsMixed ? (
             <div data-slot="gradient-editor-row" data-mixed className={gradientRowVariants()}>
-              <span data-slot="gradient-editor-row-mixed" className="col-span-3 flex items-center gap-1.5 px-1.5 text-footnote italic text-text-secondary">
+              <span data-slot="gradient-editor-row-mixed" className="col-span-3 flex items-center gap-6 px-6 text-small italic text-text-secondary">
                 <ColorWell size="sm" mixed aria-hidden />
                 {labels.mixed}
               </span>
@@ -499,7 +499,7 @@ export function GradientEditor({
               onClick={() => select(i)} onAnimationEnd={e => { if (!present && e.target === e.currentTarget) exited(key); }}
               className={gradientRowVariants({ enter: initial.current?.has(id) !== true, leaving: !present })}
             >
-              <div data-slot="gradient-editor-row-position" className="w-16" {...fwrap('stopPosition', fkey('stopPosition', i))}>
+              <div data-slot="gradient-editor-row-position" className="w-64" {...fwrap('stopPosition', fkey('stopPosition', i))}>
                 <NumberField
                   aria-label={labels.position} containerClassName="rounded-sm" unit="%" min={0} max={100} value={s.position}
                   onValueChange={position => patchStop(i, { position })}
@@ -539,7 +539,7 @@ export function GradientEditor({
             <ChevronRight data-slot="gradient-editor-summary-chevron" aria-hidden className="size-icon-sm shrink-0 stroke-[1.75] transition-[rotate] duration-base ease-out group-open:rotate-90" />
             {labels.details}
           </summary>
-          <div data-slot="gradient-editor-details-body" className="mt-1.5 grid grid-cols-2 gap-1.5">
+          <div data-slot="gradient-editor-details-body" className="mt-6 grid grid-cols-2 gap-6">
             <div data-slot="gradient-editor-coord" {...fwrap('startX')}>
               <NumberField
                 label={labels.startXShort} unit="%" aria-label={labels.startX} min={0} max={100} value={Math.round(start.x)}

@@ -10,20 +10,20 @@ import { cva, type VariantProps } from 'class-variance-authority';
 // from align-bar): neutral.hover sits too close to the track fill to read.
 export const buttonGroupVariants = cva(
   [
-    'inline-flex items-stretch gap-px rounded-lg bg-neutral-track font-ui',
+    'inline-flex items-stretch gap-px rounded-md bg-neutral-track font-ui',
     // Items nest in the track: md = the track radius minus its padding (Buttons alone are one step rounder).
-    '*:data-[slot=button-group-item]:rounded-md',
+    '*:data-[slot=button-group-item]:rounded-sm',
     '*:data-[variant=ghost]:hover:bg-control-raised *:data-[variant=ghost]:hover:text-text-primary',
     '*:data-[variant=ghost]:hover:shadow-[inset_0_0_0_1px_var(--cs-color-control-edge)]',
   ],
   {
     variants: {
-      density: { regular: 'p-0.5', tight: 'p-px [&_[data-slot=icon-button-icon]]:size-icon-sm' },
+      density: { regular: 'p-2', tight: 'p-px [&_[data-slot=icon-button-icon]]:size-icon-sm' },
       variant: { solid: '', soft: '', outline: '', ghost: '' },
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       radius: {
-        none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: '',
-        xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full',
+        none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: '',
+        xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
       },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     },
@@ -62,8 +62,8 @@ export const buttonGroupVariants = cva(
 
 /** Vertical hairline between two runs of actions: the divider role (PROPOSAL E15). Its height follows the items.
  *  6px each side (owner 2026-10-27, A, from align-bar) so the two groups read apart. */
-export const buttonGroupSeparatorVariants = cva('mx-1.5 my-1 w-px self-center bg-divider-line', {
-  variants: { size: { xs: 'h-4', sm: 'h-5', md: 'h-6', lg: 'h-8' } },
+export const buttonGroupSeparatorVariants = cva('mx-6 my-4 w-px self-center bg-divider-line', {
+  variants: { size: { xs: 'h-16', sm: 'h-20', md: 'h-24', lg: 'h-32' } },
   defaultVariants: { size: 'md' },
 });
 

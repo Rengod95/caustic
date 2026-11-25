@@ -34,7 +34,7 @@ export default defineSpec({
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Mono type and row gap: mono-sm 2px, mono-md 4px, mono-relaxed 4px (the specimen), mono-lg 6px for xs / sm / md / lg.' },
   },
   styles: [
-    { slot: 'root', expect: { gap: 4, font: 'mono', text: 'mono-relaxed' }, note: 'Row gap 4, column gap 8.' },
+    { slot: 'root', expect: { gap: 4, font: 'mono', text: 'code' }, note: 'Row gap 4, column gap 8.' },
     { slot: 'key', expect: { fg: 'text.secondary', bg: 'transparent', padX: 4, radius: 'xs' }, note: 'Odd rows stay bare; every second row (nth 2, 4 …) takes the neutral.well band (opaque per surface; neutral.tint equals bg.app and vanished there, round 4).' },
     { slot: 'from', expect: { fg: 'diff.remove-text', bg: 'diff.remove-bg', padX: 4, radius: 'xs' } },
     { slot: 'arrow', expect: { fg: 'text.tertiary' } },
@@ -42,7 +42,7 @@ export default defineSpec({
     { slot: 'key', when: { tone: 'accent' }, expect: { fg: 'accent.text' } },
     { slot: 'from', when: { variant: 'solid' }, expect: { bg: 'danger.solid', fg: 'danger.on' } },
     { slot: 'to', when: { variant: 'outline' }, expect: { fg: 'diff.add-text', edge: 'success.border' } },
-    { slot: 'root', when: { size: 'lg' }, expect: { text: 'mono-lg', gap: 6 } },
+    { slot: 'root', when: { size: 'lg' }, expect: { text: 'title-lg', gap: 6 } },
     { slot: 'to', when: { radius: 'none' }, expect: { radius: 'none' } },
     { slot: 'root', when: { shadow: '1' }, expect: { shadow: '1' } },
   ],
@@ -60,7 +60,7 @@ export default defineSpec({
   ],
   usage: [
     'Fixture requirements for render(props): the default render has the three specimen rows: radius.card 12 to 20, space.card.pad 24 to 32, radius.control 8 to 10.',
-    'Example long (React baseline, no specimen): the specimen rows plus four more in a fixed column (w-120), so the banded rows and the dotted leaders show. In the specimens it appears inside the review dialog (modal#review-request).',
+    'Example long (React baseline, no specimen): the specimen rows plus four more in a fixed column (w-480), so the banded rows and the dotted leaders show. In the specimens it appears inside the review dialog (modal#review-request).',
     'Long diffs: the striped name bands and the dotted leaders carry each name to its values across the wide name column.',
   ],
 });

@@ -17,7 +17,7 @@ export const stepperVariants = cva('w-full', {
     },
     variant: {
       solid: '', soft: '', outline: '', ghost: '',
-      checklist: 'relative grid gap-px overflow-hidden rounded-xl bg-surface-base p-1.5 [--stepper-r:var(--cs-radius-xl)] text-text-primary shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+      checklist: 'relative grid gap-px overflow-hidden rounded-md bg-surface-base p-6 [--stepper-r:var(--cs-radius-md)] text-text-primary shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
     },
     size: {
       xs: '[--stepper-line:18px]',
@@ -33,10 +33,10 @@ export const stepperVariants = cva('w-full', {
 export const stepperChecklistShape = cva('', {
   variants: {
     radius: {
-      none: 'rounded-none [--stepper-r:0px]', '2xs': 'rounded-2xs [--stepper-r:var(--cs-radius-2xs)]', xs: 'rounded-xs [--stepper-r:var(--cs-radius-xs)]',
-      sm: 'rounded-sm [--stepper-r:var(--cs-radius-sm)]', md: 'rounded-md [--stepper-r:var(--cs-radius-md)]', lg: 'rounded-lg [--stepper-r:var(--cs-radius-lg)]',
-      xl: 'rounded-xl [--stepper-r:var(--cs-radius-xl)]', '2xl': 'rounded-2xl [--stepper-r:var(--cs-radius-2xl)]', '3xl': 'rounded-3xl [--stepper-r:var(--cs-radius-3xl)]',
-      '4xl': 'rounded-4xl [--stepper-r:var(--cs-radius-4xl)]', full: '',
+      none: 'rounded-none [--stepper-r:0px]', '2xs': 'rounded-xs [--stepper-r:var(--cs-radius-xs)]', xs: 'rounded-xs [--stepper-r:var(--cs-radius-xs)]',
+      sm: 'rounded-sm [--stepper-r:var(--cs-radius-sm)]', md: 'rounded-sm [--stepper-r:var(--cs-radius-sm)]', lg: 'rounded-md [--stepper-r:var(--cs-radius-md)]',
+      xl: 'rounded-md [--stepper-r:var(--cs-radius-md)]', '2xl': 'rounded-md [--stepper-r:var(--cs-radius-md)]', '3xl': 'rounded-lg [--stepper-r:var(--cs-radius-lg)]',
+      '4xl': 'rounded-xl [--stepper-r:var(--cs-radius-xl)]', full: '',
     },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
@@ -60,15 +60,15 @@ export const stepperSteps = cva('m-0 w-full list-none p-0', {
 export const stepperItem = cva('relative min-w-0', {
   variants: {
     orientation: {
-      horizontal: 'grid flex-1 basis-0 content-start gap-2 data-[status=current]:in-data-compact:flex-none',
-      vertical: 'ps-6 pb-5 last:pb-0',
+      horizontal: 'grid flex-1 basis-0 content-start gap-8 data-[status=current]:in-data-compact:flex-none',
+      vertical: 'ps-24 pb-20 last:pb-0',
     },
   },
   defaultVariants: { orientation: 'horizontal' },
 });
 
 /** The head of a step: mark and text, 6px apart, 8px clear of the next rail (horizontal). */
-export const stepperHeadClass = 'flex min-w-0 items-center gap-1.5 pe-2';
+export const stepperHeadClass = 'flex min-w-0 items-center gap-6 pe-8';
 
 // The Fresnel groove rail (owner 2026-11-13, dzV2 round 2): a lens profile unrolled. Each step is one run of fine grooves
 // (1 × 6px, full radius) whose spacing tightens toward the next step (about 2:1 from first to last, like the rings of a
@@ -78,8 +78,8 @@ export const stepperHeadClass = 'flex min-w-0 items-center gap-1.5 pe-2';
 export const stepperRail = cva('block', {
   variants: {
     orientation: {
-      horizontal: 'relative h-3 w-full',
-      vertical: 'absolute start-0 top-0 h-full w-3',
+      horizontal: 'relative h-12 w-full',
+      vertical: 'absolute start-0 top-0 h-full w-12',
     },
   },
   defaultVariants: { orientation: 'horizontal' },
@@ -88,8 +88,8 @@ export const stepperRail = cva('block', {
 export const stepperMajor = cva('absolute rounded-full transition-colors duration-slow ease-out', {
   variants: {
     orientation: {
-      horizontal: 'start-0 top-0 h-3 w-px',
-      vertical: 'start-0 top-[calc(var(--stepper-line)/2-0.5px)] h-px w-3',
+      horizontal: 'start-0 top-0 h-12 w-px',
+      vertical: 'start-0 top-[calc(var(--stepper-line)/2-0.5px)] h-px w-12',
     },
     lit: { true: 'bg-(--stepper-lit)', false: 'bg-border-strong' },
   },
@@ -99,8 +99,8 @@ export const stepperMajor = cva('absolute rounded-full transition-colors duratio
 export const stepperGroove = cva('absolute rounded-full transition-colors duration-slow ease-out', {
   variants: {
     orientation: {
-      horizontal: 'start-(--at) top-0.75 h-1.5 w-px',
-      vertical: 'start-0.75 top-(--at) h-px w-1.5',
+      horizontal: 'start-(--at) top-3 h-6 w-px',
+      vertical: 'start-3 top-(--at) h-px w-6',
     },
     light: {
       lit: 'bg-(--stepper-lit)',
@@ -112,8 +112,8 @@ export const stepperGroove = cva('absolute rounded-full transition-colors durati
     skipped: { true: '', false: '' },
   },
   compoundVariants: [
-    { orientation: 'horizontal', skipped: true, className: 'top-1.25 h-0.5' },
-    { orientation: 'vertical', skipped: true, className: 'start-1.25 w-0.5' },
+    { orientation: 'horizontal', skipped: true, className: 'top-5 h-2' },
+    { orientation: 'vertical', skipped: true, className: 'start-5 w-2' },
   ],
   defaultVariants: { orientation: 'horizontal', light: 'rest', skipped: false },
 });
@@ -124,12 +124,12 @@ export const stepperGroove = cva('absolute rounded-full transition-colors durati
 //   done      a 12px check stroke, text.secondary
 //   failed    a 12px cross stroke, danger.text
 //   skipped   a 12px dash, text.tertiary
-export const stepperMark = cva('relative grid h-4.5 min-w-3 shrink-0 place-items-center [&_svg]:size-3', {
+export const stepperMark = cva('relative grid h-18 min-w-12 shrink-0 place-items-center [&_svg]:size-12', {
   variants: {
     status: {
       done: 'text-text-secondary',
-      current: 'w-3.5',
-      upcoming: 'font-mono text-mono-sm text-text-tertiary tabular-nums',
+      current: 'w-14',
+      upcoming: 'font-mono text-code-sm text-text-tertiary tabular-nums',
       failed: 'text-danger-text',
       skipped: 'text-text-tertiary',
     },
@@ -138,11 +138,11 @@ export const stepperMark = cva('relative grid h-4.5 min-w-3 shrink-0 place-items
 });
 
 /** Default live mark (no live prop): six 1.5px particles on two orbits inside 14px, breathing out of phase; still unless busy. */
-export const stepperParticlesClass = 'relative block size-3.5';
+export const stepperParticlesClass = 'relative block size-14';
 export const stepperOrbitClass = 'absolute inset-0 block';
 export const stepperOrbitReverseClass = '[animation-direction:reverse]';
 export const stepperOrbitBusyClass = 'animate-orbit';
-export const stepperParticleClass = 'absolute start-(--x) top-(--y) block size-0.5 rounded-full bg-(--tone-solid) [animation-delay:var(--delay)]';
+export const stepperParticleClass = 'absolute start-(--x) top-(--y) block size-2 rounded-full bg-(--tone-solid) [animation-delay:var(--delay)]';
 export const stepperParticleBusyClass = 'animate-breathe';
 
 // Done emphasis (variant) sets the light of the rail: soft (default) text.secondary grooves under a text.primary separator,
@@ -172,7 +172,7 @@ export const stepperLabel = cva('block truncate font-ui', {
       failed: 'text-danger-text',
       skipped: 'text-text-placeholder line-through decoration-border-strong',
     },
-    size: { xs: 'text-ui-sm', sm: 'text-ui-strong', md: 'text-ui-strong', lg: 'text-ui-lg' },
+    size: { xs: 'text-small font-medium', sm: 'text-body font-medium', md: 'text-body font-medium', lg: 'text-body font-medium' },
   },
   defaultVariants: { orientation: 'horizontal', status: 'done', size: 'md' },
 });
@@ -182,11 +182,11 @@ export const stepperTextClass = 'grid min-w-0';
 export const stepperCompactHideClass = 'sr-only';
 
 /** Description under the name: hint (11.5 / 400) text.tertiary; one line horizontal, wraps vertical (2px above). */
-export const stepperDescription = cva('font-ui text-hint text-text-tertiary', {
+export const stepperDescription = cva('font-ui text-caption text-text-tertiary', {
   variants: {
     orientation: {
       horizontal: 'block truncate',
-      vertical: 'mt-0.5',
+      vertical: 'mt-2',
     },
   },
   defaultVariants: { orientation: 'horizontal' },
@@ -200,13 +200,13 @@ export const stepperDescription = cva('font-ui text-hint text-text-tertiary', {
  * 1px, P5) holds the track at its top, so the bar sits inside the 1px edge and bends with the inner curve instead of
  * covering the edge out to the card's outline. --stepper-r is the card radius (xl unless radius sets it).
  */
-export const stepperProgressClipClass = 'pointer-events-none absolute inset-px overflow-hidden rounded-[calc(var(--stepper-r,var(--cs-radius-xl))-1px)]';
-export const stepperProgressClass = 'block h-0.5 bg-neutral-track';
+export const stepperProgressClipClass = 'pointer-events-none absolute inset-px overflow-hidden rounded-[calc(var(--stepper-r,var(--cs-radius-md))-1px)]';
+export const stepperProgressClass = 'block h-2 bg-neutral-track';
 export const stepperProgressFillClass = 'block h-full w-(--stepper-progress) bg-success-solid transition-[width] duration-base ease-standard';
 
 /** Header parts: title row, space-between, padding 4px 6px 6px, semibold; the count is tertiary tabular numerals, one step
  *  quieter (text.placeholder) on the checklist (owner 2026-10-28, round 4: with the done rows and the end note). */
-export const stepperHeaderClass = 'flex items-center justify-between px-1.5 pb-1.5 pt-1 text-ui-sm font-semibold text-text-primary';
+export const stepperHeaderClass = 'flex items-center justify-between px-6 pb-6 pt-4 text-small font-semibold text-text-primary';
 export const stepperCountClass = 'font-normal tabular-nums text-text-tertiary in-data-[variant=checklist]:text-text-placeholder';
 
 /**
@@ -214,7 +214,7 @@ export const stepperCountClass = 'font-normal tabular-nums text-text-tertiary in
  * size steps its height and type: xs 24 / ui-xs · sm 26 / ui-sm · md 28 / ui-dense · lg 32 / ui. A failed row keeps the
  * upcoming look in danger text.
  */
-export const stepperChecklistItem = cva('flex animate-rise items-center gap-2 rounded-sm px-1.5 transition-control', {
+export const stepperChecklistItem = cva('flex animate-rise items-center gap-8 rounded-sm px-6 transition-control', {
   variants: {
     status: {
       done: 'text-text-placeholder',
@@ -223,13 +223,13 @@ export const stepperChecklistItem = cva('flex animate-rise items-center gap-2 ro
       failed: 'text-danger-text',
       skipped: 'text-text-placeholder',
     },
-    size: { xs: 'min-h-6 text-ui-xs', sm: 'min-h-6.5 text-ui-sm', md: 'min-h-7 text-ui-dense', lg: 'min-h-8 text-ui' },
+    size: { xs: 'min-h-24 text-caption', sm: 'min-h-26 text-small font-medium', md: 'min-h-28 text-body', lg: 'min-h-32 text-body' },
   },
   // A done step steps one type size down (and one text step dimmer, above): finished work recedes.
   compoundVariants: [
-    { status: 'done', size: 'sm', className: 'text-ui-xs' },
-    { status: 'done', size: 'md', className: 'text-ui-sm' },
-    { status: 'done', size: 'lg', className: 'text-ui-dense' },
+    { status: 'done', size: 'sm', className: 'text-caption' },
+    { status: 'done', size: 'md', className: 'text-small font-medium' },
+    { status: 'done', size: 'lg', className: 'text-body' },
   ],
   defaultVariants: { status: 'upcoming', size: 'md' },
 });
@@ -260,13 +260,13 @@ export const stepperChecklistLabel = cva('', {
   defaultVariants: { status: 'upcoming' },
 });
 /** End note ("Card form"): text.placeholder, one step under tertiary like the count (owner 2026-10-28, round 4). */
-export const stepperDetailClass = 'ms-auto text-ui-xs font-normal text-text-placeholder';
+export const stepperDetailClass = 'ms-auto text-caption font-normal text-text-placeholder';
 
 export type StepperVariantProps = VariantProps<typeof stepperVariants>;
 
 /** bare checklist: no card of its own (no fill, hairline, corner, inset or progress band), for use inside a well or panel that already draws one. */
 export const stepperBareClass = 'rounded-none bg-transparent p-0 shadow-none';
 /** A pressable step (onStepClick): the checklist row body as a button filling the row. */
-export const stepperPressRowClass = 'press flex min-w-0 flex-1 cursor-pointer items-center gap-2 self-stretch rounded-sm text-left';
+export const stepperPressRowClass = 'press flex min-w-0 flex-1 cursor-pointer items-center gap-8 self-stretch rounded-sm text-left';
 /** A pressable step of the progress look: the head (mark and name) as a button. */
 export const stepperPressIndicatorClass = 'press cursor-pointer';

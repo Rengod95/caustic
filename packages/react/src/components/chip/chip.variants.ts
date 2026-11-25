@@ -46,10 +46,10 @@ export const chipVariants = cva(
       tone: { neutral: '', accent: '', info: '', success: '', warning: '', danger: '', agent: '' },
       shape: { pill: 'rounded-full', rounded: '' },
       size: {
-        xs: 'h-control-compact-2xs gap-1 px-1.5 text-ui-xs font-medium',
-        sm: 'h-control-2xs gap-1.25 px-1.75 text-ui-xs font-medium',
-        md: 'h-control-xs gap-1.25 px-2 text-ui-sm',
-        lg: 'h-control-sm gap-1.25 px-2.5 text-ui-dense font-medium',
+        xs: 'h-control-compact-2xs gap-4 px-6 text-caption font-medium',
+        sm: 'h-control-2xs gap-6 px-8 text-caption font-medium',
+        md: 'h-control-xs gap-6 px-8 text-small font-medium',
+        lg: 'h-control-sm gap-6 px-10 text-body font-medium',
       },
       // Common props (lib/common-props.ts): the axes mirror the spec; Chip applies radiusClass / shadowClass after its own
       // classes, so unset keeps the pill (or rounded-form md) radius and no elevation.
@@ -59,7 +59,7 @@ export const chipVariants = cva(
       interactive: { true: 'cursor-pointer press', false: '' },
     },
     compoundVariants: [
-      { shape: 'rounded', className: 'h-chip-h gap-1.5 rounded-md pl-2 pr-1.5 text-ui-sm' },
+      { shape: 'rounded', className: 'h-chip-h gap-6 rounded-sm pl-8 pr-6 text-small font-medium' },
 
       // neutral on = the inverted selection (soft, outline, dashed); the edge and the dashes drop.
       { variant: 'soft', tone: 'neutral', className: 'aria-pressed:not-disabled:selected aria-pressed:not-disabled:focus-visible:shadow-focus' },
@@ -159,12 +159,12 @@ export const chipVariants = cva(
 
 export const chipIconVariants = cva('inline-flex shrink-0 [&_svg]:size-full', {
   // The pill icon (a ✓ status, a +) sits 2px further from its label (owner 2026-10-27), as the check below.
-  variants: { shape: { pill: 'me-0.5 size-icon-xs', rounded: 'size-chip-icon text-text-tertiary in-disabled:text-disabled-text' } },
+  variants: { shape: { pill: 'me-2 size-icon-xs', rounded: 'size-chip-icon text-text-tertiary in-disabled:text-disabled-text' } },
   defaultVariants: { shape: 'pill' },
 });
 
 /** Leading check of an on toggle chip: sized like the icon, in the chip's own text colour (currentColor), 2px more room before the label (owner 2026-10-27). */
-export const chipCheckVariants = cva('me-0.5 inline-flex shrink-0 animate-pop [&_svg]:size-full', {
+export const chipCheckVariants = cva('me-2 inline-flex shrink-0 animate-pop [&_svg]:size-full', {
   variants: { shape: { pill: 'size-icon-xs', rounded: 'size-chip-icon' } },
   defaultVariants: { shape: 'pill' },
 });
@@ -182,6 +182,6 @@ export const chipRemoveVariants = cva(
  * Trailing count: the text.tertiary slot at full opacity (owner 2026-10-27, A; the selected inversion re-points it to
  * selection.on-tertiary, a solid chip keeps its on colour), 2px more room after the label (owner memo).
  */
-export const chipCountVariants = cva('ms-0.5 tabular-nums text-text-tertiary in-disabled:text-disabled-text');
+export const chipCountVariants = cva('ms-2 tabular-nums text-text-tertiary in-disabled:text-disabled-text');
 
 export type ChipVariantProps = Omit<VariantProps<typeof chipVariants>, 'interactive' | 'tone' | 'variant' | 'radius' | 'shadow' | 'size'>;

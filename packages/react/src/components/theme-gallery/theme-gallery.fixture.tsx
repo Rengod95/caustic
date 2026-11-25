@@ -29,13 +29,13 @@ const Gallery = ({ checked, ...props }: Partial<ThemeGalleryProps> & { checked?:
 
 export default defineFixture({
   id: 'theme-gallery',
-  frame: children => <div className="w-200">{children}</div>,
+  frame: children => <div className="w-800">{children}</div>,
   render: props => <Gallery {...(props as Partial<ThemeGalleryProps>)} />,
   examples: {
     'theme-gallery': () => (
-      <div className="grid gap-3.5">
-        <div className="flex items-center justify-between gap-2">
-          <Input appearance="sunken" containerClassName="max-w-60" prefix={<Search />} placeholder="Search 128 themes" aria-label="Search themes" />
+      <div className="grid gap-14">
+        <div className="flex items-center justify-between gap-8">
+          <Input appearance="sunken" containerClassName="max-w-240" prefix={<Search />} placeholder="Search 128 themes" aria-label="Search themes" />
           <SegmentedControl size="xs" aria-label="Theme filter" defaultValue="all">
             <SegmentedControlItem value="all">All</SegmentedControlItem>
             <SegmentedControlItem value="isms">Isms</SegmentedControlItem>

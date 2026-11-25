@@ -53,9 +53,9 @@ export default defineSpec({
   },
   styles: [
     { slot: 'root', when: { surface: 'grid' }, expect: { bg: 'bg.canvas' }, note: 'The dot grid is the canvas-grid utility.' },
-    { slot: 'root', when: { radius: 'xl' }, expect: { radius: 'xl' } },
+    { slot: 'root', when: { radius: 'xl' }, expect: { radius: 'md' } },
     { slot: 'root', when: { shadow: '2' }, expect: { shadow: '2' } },
-    { slot: 'label', expect: { text: 'ui-xs', font: 'ui' } },
+    { slot: 'label', expect: { text: 'caption', font: 'ui' } },
   ],
   behavior: {
     keyboard: { Tab: 'moves focus through the nodes in document order' },

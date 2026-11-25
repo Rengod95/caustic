@@ -3,7 +3,7 @@ import { defineFixture } from '../../lib/fixture.ts';
 import { ZoomControl } from '../zoom-control/zoom-control.tsx';
 import { FloatingBar, FloatingBarGroup, FloatingBarItem, FloatingBarSeparator, type FloatingBarItemProps, type FloatingBarProps } from './floating-bar.tsx';
 
-const stage = 'canvas-grid flex flex-col items-center gap-3.5 rounded-xl py-7 [background-size:var(--cs-space-4)_var(--cs-space-4)]';
+const stage = 'canvas-grid flex flex-col items-center gap-14 rounded-md py-28 [background-size:var(--cs-space-16)_var(--cs-space-16)]';
 
 export default defineFixture({
   id: 'floating-bar',
@@ -74,7 +74,7 @@ export default defineFixture({
       </div>
     ),
     capsule: () => (
-      <div className="canvas-grid flex min-h-30 items-center justify-center rounded-xl p-4 [background-size:var(--cs-space-4)_var(--cs-space-4)]">
+      <div className="canvas-grid flex min-h-120 items-center justify-center rounded-md p-16 [background-size:var(--cs-space-16)_var(--cs-space-16)]">
         <FloatingBar label="Canvas tools">
           <FloatingBarItem aria-label="Move" icon={<MousePointer2 />} active />
           <FloatingBarItem aria-label="Hand" icon={<Hand />} />

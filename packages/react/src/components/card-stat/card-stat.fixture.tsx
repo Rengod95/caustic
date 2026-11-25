@@ -3,11 +3,11 @@ import { Button } from '../button/index.ts';
 import { CardFooter, CardMeta, CardSpacer } from '../card/index.ts';
 import { CardStat, type CardStatProps } from './card-stat.tsx';
 
-const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*65)),1fr))] items-start gap-3.5';
+const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 260)),1fr))] items-start gap-14';
 
 export default defineFixture({
   id: 'card-stat',
-  frame: children => <div className="w-80 bg-bg-canvas p-4">{children}</div>,
+  frame: children => <div className="w-320 bg-bg-canvas p-16">{children}</div>,
   render: props => {
     const p = props as Partial<CardStatProps>;
     return (

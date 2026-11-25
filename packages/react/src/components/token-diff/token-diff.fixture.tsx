@@ -9,11 +9,11 @@ export const specimenRows: TokenDiffRow[] = [
 
 export default defineFixture({
   id: 'token-diff',
-  render: props => <div className="w-100"><TokenDiff rows={specimenRows} {...props} /></div>,
+  render: props => <div className="w-400"><TokenDiff rows={specimenRows} {...props} /></div>,
   examples: {
     // A long diff: every second name on a neutral.well band, dotted leaders from each name to its values.
     long: () => (
-      <div className="w-120">
+      <div className="w-480">
         <TokenDiff rows={[
           ...specimenRows,
           { name: 'radius.field', from: '6', to: '8' },

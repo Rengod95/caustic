@@ -45,7 +45,7 @@ export function Tooltip({
     >
       {content}
       {/* The chord steps down to the micro role so the name leads (owner 2026-10-28). */}
-      {shortcut ? <Kbd data-slot="tooltip-shortcut" className="bg-ink-kbd text-micro text-ink-on-muted shadow-none">{shortcut}</Kbd> : null}
+      {shortcut ? <Kbd data-slot="tooltip-shortcut" className="bg-ink-kbd text-caption font-semibold text-ink-on-muted shadow-none">{shortcut}</Kbd> : null}
       {arrow ? <T.Arrow asChild width={8} height={8}><span data-slot="tooltip-arrow" className={tooltipArrow()} /></T.Arrow> : null}
     </T.Content>
   );

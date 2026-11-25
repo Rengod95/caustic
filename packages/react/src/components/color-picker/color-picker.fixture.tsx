@@ -31,18 +31,18 @@ export default defineFixture({
   render: props => <ColorPicker value={orange} swatches={specimenSwatches} labels={labels} {...(props as Partial<ColorPickerProps>)} />,
   examples: {
     'picker-popover': () => (
-      <div className="canvas-grid grid place-items-center rounded-xl px-3.5 py-5 [background-size:var(--cs-space-4)_var(--cs-space-4)]">
+      <div className="canvas-grid grid place-items-center rounded-md px-14 py-20 [background-size:var(--cs-space-16)_var(--cs-space-16)]">
         <ColorPicker defaultValue={orange} paintType="solid" swatches={specimenSwatches} labels={labels} />
       </div>
     ),
     // The removed ColorPlane and SwatchStrip, now parts used on their own (their old fixture renders).
     'color-plane-part': () => (
-      <div className="w-62">
+      <div className="w-248">
         <ColorPicker.Plane label={labels.plane} valueText={labels.planeValueText} hue={22} pickedColor="#E2763F" defaultValue={{ s: 0.72, v: 0.89 }} />
       </div>
     ),
     'swatch-strip-part': () => (
-      <div className="w-62">
+      <div className="w-248">
         <ColorPicker.Swatches items={specimenSwatches} defaultValue="orange" aria-label={labels.swatchesTitle} />
       </div>
     ),

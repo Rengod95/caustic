@@ -10,8 +10,8 @@ const rowNames = ['Header', 'Navigation', 'Footer'];
 
 function Rows({ label }: { label: string }) {
   return (
-    <div className="grid py-1">
-      {rowNames.map(r => <div key={r} className="px-inset-regular-x py-2 font-ui text-ui-md text-text-secondary">{label} · {r}</div>)}
+    <div className="grid py-4">
+      {rowNames.map(r => <div key={r} className="px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary">{label} · {r}</div>)}
     </div>
   );
 }
@@ -24,13 +24,13 @@ function caseLabel(p: Props) {
 
 function Frame({ side, docked, children }: { side?: 'start' | 'end'; docked: boolean; children: ReactNode }) {
   return (
-    <div className={`flex h-[480px] w-full bg-bg-canvas ${docked ? 'p-0' : 'p-2.5'} ${side === 'end' ? 'justify-end' : 'justify-start'}`}>{children}</div>
+    <div className={`flex h-[480px] w-full bg-bg-canvas ${docked ? 'p-0' : 'p-10'} ${side === 'end' ? 'justify-end' : 'justify-start'}`}>{children}</div>
   );
 }
 
 function Pair({ variant }: { variant: 'solid' | 'outline' }) {
   return (
-    <div className={`flex h-[480px] w-full justify-between bg-bg-canvas ${variant === 'outline' ? 'p-0' : 'p-2.5'}`}>
+    <div className={`flex h-[480px] w-full justify-between bg-bg-canvas ${variant === 'outline' ? 'p-0' : 'p-10'}`}>
       <SidePanel label="Layers" title="Layers" variant={variant} preset="pane" resizable resizeLabel="Panel width" collapseLabel="Hide layers panel">
         <Rows label="Layers" />
       </SidePanel>
@@ -51,7 +51,7 @@ export default defineFixture({
           title="Layers"
           collapseLabel="Hide layers panel"
           actions={<IconButton size="xs" label="Add layer"><Plus /></IconButton>}
-          footer={<span className="font-ui text-ui-md text-text-tertiary">3 layers</span>}
+          footer={<span className="font-ui text-body font-medium text-text-tertiary">3 layers</span>}
           {...p}
           label={p.label ?? caseLabel(p)}
         >

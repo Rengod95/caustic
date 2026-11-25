@@ -7,7 +7,7 @@ import { cva } from 'class-variance-authority';
 export const tooltipVariants = cva(
   // The tooltip state is delayed-open (a first open after the hover delay), instant-open (moving between tooltips, not animated)
   // or closed. Only the delayed open enters; the exit runs on closed.
-  'group z-60 inline-flex items-center gap-3 whitespace-nowrap rounded-md bg-(--tip-bg) font-ui shadow-3 select-none data-[state=delayed-open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side origin-(--radix-tooltip-content-transform-origin)',
+  'group z-60 inline-flex items-center gap-12 whitespace-nowrap rounded-sm bg-(--tip-bg) font-ui shadow-3 select-none data-[state=delayed-open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side origin-(--radix-tooltip-content-transform-origin)',
   {
     variants: {
       tone: {
@@ -26,13 +26,13 @@ export const tooltipVariants = cva(
         ghost: '[--tip-bg:var(--cs-color-surface-raised)] text-text-primary',
       },
       size: {
-        xs: 'min-h-control-xs gap-2 px-1.5 py-0.5 text-ui-xs',
-        sm: 'min-h-control-xs px-2 py-1 text-ui-sm',
-        md: 'min-h-control-sm px-2 py-1.25 text-ui-sm',
-        lg: 'min-h-control-md px-2.5 py-1.5 text-ui',
+        xs: 'min-h-control-xs gap-8 px-6 py-2 text-caption',
+        sm: 'min-h-control-xs px-8 py-4 text-small font-medium',
+        md: 'min-h-control-sm px-8 py-6 text-small font-medium',
+        lg: 'min-h-control-md px-10 py-6 text-body',
       },
       // The default key keeps the component's own corner and shadow (''); every other key sets that token (the radiusClass / shadowClass names of common-props.ts, written out so Tailwind, which scans ./components only, generates them).
-      radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: '', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: '', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
       shadow: { none: 'shadow-none', '1': 'shadow-1', '2': 'shadow-2', '3': '', '4': 'shadow-4', '5': 'shadow-5' },
     },
     // The shortcut chord keeps the ink.kbd plate only on the ink bubble; on every other bubble it reads in the bubble text.
@@ -45,5 +45,5 @@ export const tooltipVariants = cva(
 );
 
 export const tooltipArrow = cva(
-  'block size-2 rotate-45 rounded-br-xs bg-(--tip-bg) group-data-[side=top]:-translate-y-1/2 group-data-[side=bottom]:translate-y-1/2 group-data-[side=left]:-translate-x-1/2 group-data-[side=right]:translate-x-1/2',
+  'block size-8 rotate-45 rounded-br-xs bg-(--tip-bg) group-data-[side=top]:-translate-y-1/2 group-data-[side=bottom]:translate-y-1/2 group-data-[side=left]:-translate-x-1/2 group-data-[side=right]:translate-x-1/2',
 );

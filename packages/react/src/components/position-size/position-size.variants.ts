@@ -10,45 +10,45 @@ export const positionSizeVariants = cva('grid font-ui', {
   variants: {
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       variant: { solid: '', soft: '', outline: '', ghost: '' },
-    radius: { none: '', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-    size: { xs: 'gap-1', sm: 'gap-1.5', md: 'gap-2', lg: 'gap-3' },
+    size: { xs: 'gap-4', sm: 'gap-6', md: 'gap-8', lg: 'gap-12' },
   },
   compoundVariants: [
-    { variant: 'solid', tone: 'neutral', className: 'bg-surface-raised p-2 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]' },
-    { variant: 'solid', tone: 'accent', className: 'bg-surface-raised p-2 shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-    { variant: 'solid', tone: 'success', className: 'bg-surface-raised p-2 shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { variant: 'solid', tone: 'warning', className: 'bg-surface-raised p-2 shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-    { variant: 'solid', tone: 'danger', className: 'bg-surface-raised p-2 shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { variant: 'solid', tone: 'info', className: 'bg-surface-raised p-2 shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-    { variant: 'solid', tone: 'agent', className: 'bg-surface-raised p-2 shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
-    { variant: 'soft', tone: 'neutral', className: 'bg-neutral-soft p-2' },
-    { variant: 'soft', tone: 'accent', className: 'bg-accent-soft p-2' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-soft p-2' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-soft p-2' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-soft p-2' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-soft p-2' },
-    { variant: 'soft', tone: 'agent', className: 'bg-agent-soft p-2' },
-    { variant: 'outline', tone: 'neutral', className: 'p-2 shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]' },
-    { variant: 'outline', tone: 'accent', className: 'p-2 shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
-    { variant: 'outline', tone: 'success', className: 'p-2 shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
-    { variant: 'outline', tone: 'warning', className: 'p-2 shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
-    { variant: 'outline', tone: 'danger', className: 'p-2 shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
-    { variant: 'outline', tone: 'info', className: 'p-2 shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
-    { variant: 'outline', tone: 'agent', className: 'p-2 shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
+    { variant: 'solid', tone: 'neutral', className: 'bg-surface-raised p-8 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]' },
+    { variant: 'solid', tone: 'accent', className: 'bg-surface-raised p-8 shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
+    { variant: 'solid', tone: 'success', className: 'bg-surface-raised p-8 shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
+    { variant: 'solid', tone: 'warning', className: 'bg-surface-raised p-8 shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
+    { variant: 'solid', tone: 'danger', className: 'bg-surface-raised p-8 shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
+    { variant: 'solid', tone: 'info', className: 'bg-surface-raised p-8 shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
+    { variant: 'solid', tone: 'agent', className: 'bg-surface-raised p-8 shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
+    { variant: 'soft', tone: 'neutral', className: 'bg-neutral-soft p-8' },
+    { variant: 'soft', tone: 'accent', className: 'bg-accent-soft p-8' },
+    { variant: 'soft', tone: 'success', className: 'bg-success-soft p-8' },
+    { variant: 'soft', tone: 'warning', className: 'bg-warning-soft p-8' },
+    { variant: 'soft', tone: 'danger', className: 'bg-danger-soft p-8' },
+    { variant: 'soft', tone: 'info', className: 'bg-info-soft p-8' },
+    { variant: 'soft', tone: 'agent', className: 'bg-agent-soft p-8' },
+    { variant: 'outline', tone: 'neutral', className: 'p-8 shadow-[inset_0_0_0_1px_var(--cs-color-neutral-border)]' },
+    { variant: 'outline', tone: 'accent', className: 'p-8 shadow-[inset_0_0_0_1px_var(--cs-color-accent-border)]' },
+    { variant: 'outline', tone: 'success', className: 'p-8 shadow-[inset_0_0_0_1px_var(--cs-color-success-border)]' },
+    { variant: 'outline', tone: 'warning', className: 'p-8 shadow-[inset_0_0_0_1px_var(--cs-color-warning-border)]' },
+    { variant: 'outline', tone: 'danger', className: 'p-8 shadow-[inset_0_0_0_1px_var(--cs-color-danger-border)]' },
+    { variant: 'outline', tone: 'info', className: 'p-8 shadow-[inset_0_0_0_1px_var(--cs-color-info-border)]' },
+    { variant: 'outline', tone: 'agent', className: 'p-8 shadow-[inset_0_0_0_1px_var(--cs-color-agent-border)]' },
   ],
   defaultVariants: { tone: 'neutral', variant: 'ghost', radius: 'none', shadow: 'none', size: 'md' },
 });
 
 // Rows (owner 2026-10-28): X, Y and rotation share the first row in three equal columns (X and Y need no half width);
 // W and H keep two columns and the lock; the flips and the constraints button sit below, at the two ends.
-export const positionSizeRow = cva('grid items-center gap-1.5', {
+export const positionSizeRow = cva('grid items-center gap-6', {
   variants: { row: { position: 'grid-cols-3', size: 'grid-cols-[1fr_1fr_auto]' } },
   defaultVariants: { row: 'position' },
 });
 
 /** Row 3: the flips at the start, the constraints button at the end. */
-export const positionSizeTurnRow = cva('flex items-center justify-between gap-1.5');
+export const positionSizeTurnRow = cva('flex items-center justify-between gap-6');
 
 // The sizing-mode pill sits in the field's unit slot; the negative end margin lands it 4px from the field edge.
 // Soft and quiet (owner 2026-10-28): the neutral tint 2 fill with no edge, the opaque neutral hover / pressed fills under
@@ -56,7 +56,7 @@ export const positionSizeTurnRow = cva('flex items-center justify-between gap-1.
 // second value. A mode glyph and the label name the mode; no hue encodes it.
 export const positionSizeMode = cva(
   [
-    '-mr-1 inline-flex h-control-compact-2xs cursor-pointer items-center gap-0.5 rounded-xs px-1.25 text-ui-xs font-medium outline-none transition-control press',
+    '-mr-4 inline-flex h-control-compact-2xs cursor-pointer items-center gap-2 rounded-xs px-6 text-caption font-medium outline-none transition-control press',
     'bg-neutral-tint text-text-tertiary hover:bg-neutral-hover hover:text-text-primary active:bg-neutral-pressed',
     'focus-visible:shadow-focus',
     '[&_svg]:text-neutral-graphic disabled:[&_svg]:text-disabled-text',

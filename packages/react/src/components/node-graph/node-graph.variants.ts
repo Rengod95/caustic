@@ -5,7 +5,7 @@ import { cva } from 'class-variance-authority';
 export const nodeGraphVariants = cva('relative h-(--graph-h) w-(--graph-w)', {
   variants: {
     surface: { grid: 'canvas-grid', none: '' },
-    radius: { none: '', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
   defaultVariants: { surface: 'none', radius: 'none', shadow: 'none' },
@@ -43,7 +43,7 @@ export const nodeGraphWireEndVariants = cva('', {
 
 // Edge label: sits on the wire's midpoint over a canvas-coloured plate so the wire does not run through the text.
 export const nodeGraphLabelVariants = cva(
-  'pointer-events-none absolute z-[1] -translate-x-1/2 -translate-y-1/2 top-(--label-y) left-(--label-x) whitespace-nowrap rounded-xs bg-[var(--graph-plate,var(--cs-color-bg-canvas))] px-1 font-ui text-ui-xs font-normal',
+  'pointer-events-none absolute z-[1] -translate-x-1/2 -translate-y-1/2 top-(--label-y) left-(--label-x) whitespace-nowrap rounded-xs bg-[var(--graph-plate,var(--cs-color-bg-canvas))] px-4 font-ui text-caption font-normal',
   {
     variants: {
       state: {
@@ -57,7 +57,7 @@ export const nodeGraphLabelVariants = cva(
 
 export const graphNodeVariants = cva(
   [
-    'group/node absolute top-(--node-y) left-(--node-x) grid w-(--node-w) min-w-0 gap-1 rounded-lg px-2.5 py-2 font-ui text-ui-xs outline-none',
+    'group/node absolute top-(--node-y) left-(--node-x) grid w-(--node-w) min-w-0 gap-4 rounded-md px-10 py-8 font-ui text-caption outline-none',
     'transition-[box-shadow,background-color,opacity] duration-quick ease-standard',
     'focus-visible:shadow-focus',
   ],
@@ -87,14 +87,14 @@ export const graphNodeVariants = cva(
   },
 );
 
-export const graphNodeHeadVariants = cva('flex min-w-0 items-center gap-1.5');
+export const graphNodeHeadVariants = cva('flex min-w-0 items-center gap-6');
 export const graphNodeTitleVariants = cva(
-  'min-w-0 flex-1 truncate text-ui-sm text-text-primary group-data-[state=done]/node:text-text-secondary group-data-[state=invalid]/node:text-danger-text group-data-[state=failed]/node:text-danger-text',
+  'min-w-0 flex-1 truncate text-small font-medium text-text-primary group-data-[state=done]/node:text-text-secondary group-data-[state=invalid]/node:text-danger-text group-data-[state=failed]/node:text-danger-text',
 );
-export const graphNodeMetaVariants = cva('flex-none truncate text-ui-xs font-normal text-text-tertiary');
+export const graphNodeMetaVariants = cva('flex-none truncate text-caption font-normal text-text-tertiary');
 
 // Icon face (DP-29 in the Xeon app): the tone goes on the small surface around the icon, never on the whole node.
-export const graphNodeIconVariants = cva('inline-grid size-5 flex-none place-items-center rounded-sm [&_svg]:size-icon-xs', {
+export const graphNodeIconVariants = cva('inline-grid size-20 flex-none place-items-center rounded-sm [&_svg]:size-icon-xs', {
   variants: {
     tone: {
       neutral: 'bg-neutral-track text-text-tertiary',
@@ -109,7 +109,7 @@ export const graphNodeIconVariants = cva('inline-grid size-5 flex-none place-ite
   defaultVariants: { tone: 'neutral' },
 });
 
-export const graphPortVariants = cva('relative flex min-h-4.5 min-w-0 items-center gap-1 text-ui-xs font-normal text-text-secondary', {
+export const graphPortVariants = cva('relative flex min-h-18 min-w-0 items-center gap-4 text-caption font-normal text-text-secondary', {
   variants: {
     // top and bottom ports sit on the node's top or bottom edge (centred) and carry no visible label: give children an
     // sr-only name. The row takes no space in the node.
@@ -122,9 +122,9 @@ export const graphPortVariants = cva('relative flex min-h-4.5 min-w-0 items-cent
 // The port dot sits on the node edge: 10px node inset + 4px half dot. Connected = filled border.strong; target = the drop
 // target while a wire is drafted (tone ring, grown); invalid = danger; active = tone fill; off = hollow subtle (nothing
 // can connect: the provider is missing or the port is optional and unused).
-export const graphPortDotVariants = cva('absolute size-2 rounded-full transition-[scale,background-color,box-shadow] duration-quick ease-standard', {
+export const graphPortDotVariants = cva('absolute size-8 rounded-full transition-[scale,background-color,box-shadow] duration-quick ease-standard', {
   variants: {
-    side: { start: 'top-1/2 -left-3.5 -translate-y-1/2', end: 'top-1/2 -right-3.5 -translate-y-1/2', top: '-top-1 left-1/2 -translate-x-1/2', bottom: '-bottom-1 left-1/2 -translate-x-1/2' },
+    side: { start: 'top-1/2 -left-14 -translate-y-1/2', end: 'top-1/2 -right-14 -translate-y-1/2', top: '-top-4 left-1/2 -translate-x-1/2', bottom: '-bottom-4 left-1/2 -translate-x-1/2' },
     state: {
       idle: 'bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-control)]',
       connected: 'bg-border-strong',

@@ -28,7 +28,7 @@ export default defineSpec({
   },
   styles: [
     { slot: 'root', expect: { radius: 'full', height: 10, opacity: 1 }, note: 'Text lines are radius full so they read as text, not boxes. Background is a 90deg gradient neutral.track 25%, neutral.tint 50% (a quiet highlight that does not pull the eye on dark surfaces), neutral.track 75% at 300% size (rest fills, not interaction fills), shimmering with a linear infinite slide; computed background-color is therefore not asserted. Specimen speed 1.8s has no token: use duration-shimmer (2200ms), see token requests.' },
-    { slot: 'root', when: { radius: 'lg' }, expect: { radius: 'lg' } },
+    { slot: 'root', when: { radius: 'lg' }, expect: { radius: 'md' } },
     { slot: 'root', when: { variant: 'soft', tone: 'accent' }, expect: { bg: 'accent.soft' } },
     { slot: 'root', when: { variant: 'outline', tone: 'info' }, expect: { edge: 'info.border' } },
     { slot: 'root', when: { radius: 'full' }, expect: { radius: 'full' } },

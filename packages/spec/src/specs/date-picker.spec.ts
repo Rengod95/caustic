@@ -52,7 +52,7 @@ export default defineSpec({
     { slot: 'length', expect: { fg: 'text.tertiary' } },
     { slot: 'trigger', when: { tone: 'danger' }, expect: { edge: 'danger.border' }, note: 'PickerTrigger outline with a tone: the tone border hairline.' },
     { slot: 'trigger', when: { variant: 'soft' }, expect: { bg: 'neutral.well' } },
-    { slot: 'trigger', when: { radius: 'md' }, expect: { radius: 'md' } },
+    { slot: 'trigger', when: { radius: 'md' }, expect: { radius: 'sm' } },
     { slot: 'trigger', when: { shadow: '2' }, expect: { shadow: '2' } },
     { slot: 'root', when: { inline: true, size: 'xs' }, expect: { gap: 8 } },
     { slot: 'root', expect: { gap: 16 }, note: 'Inline only: the specimen form column stacks the trigger and the panel with 16px.' },

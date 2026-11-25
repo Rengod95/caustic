@@ -1,13 +1,13 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
 /** Outer wrapper: stacks an outside heading, lists and a footer note. */
-export const listGroupVariants = cva('grid w-full gap-1.5');
+export const listGroupVariants = cva('grid w-full gap-6');
 
 /** Caption above a list, outside the surface. */
-export const listGroupHeadingVariants = cva('px-3.5 font-ui text-caption uppercase text-text-tertiary');
+export const listGroupHeadingVariants = cva('px-14 font-ui text-caption font-medium uppercase text-text-tertiary');
 
 /** Note below a list, outside the surface. */
-export const listGroupFooterVariants = cva('px-3.5 pb-0.25 font-ui text-footnote text-text-tertiary');
+export const listGroupFooterVariants = cva('px-14 pb-2 font-ui text-small text-text-tertiary');
 
 /**
  * The inline surface: one depth cue, the 1px inset hairline (no elevation). Never glass (P1).
@@ -22,20 +22,20 @@ export const listVariants = cva(
   [
     // overflow clip (not hidden) clips the corners without making the list a scroll container, so the heading can stick
     // inside a scrolling parent. --list-edge is the hairline colour, redrawn by the heading band over its own fill.
-    'group/list w-full overflow-clip rounded-2xl bg-surface-translucent font-ui text-ui text-text-primary shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] [--list-edge:var(--cs-color-border-subtle)]',
+    'group/list w-full overflow-clip rounded-md bg-surface-translucent font-ui text-body text-text-primary shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] [--list-edge:var(--cs-color-border-subtle)]',
     // One separator column (owner 2026-10-27): every separator starts at 14 + the widest leading element + 12, so a mixed list
     // draws one clean column of hairlines. Each leading kind present publishes its width; the rows take the max.
     'has-[[data-lead=tile]]:[--li-max-tile:var(--cs-size-list-tile)] has-[[data-lead=avatar]]:[--li-max-avatar:var(--cs-size-avatar-lg)]',
-    'has-[[data-lead=thumb]]:[--li-max-thumb:calc(var(--spacing)*16)] has-[[data-lead=check]]:[--li-max-check:var(--cs-size-check)]',
+    'has-[[data-lead=thumb]]:[--li-max-thumb:calc(var(--spacing) * 64)] has-[[data-lead=check]]:[--li-max-check:var(--cs-size-check)]',
     // Reorder rows: the grip (16), or the grip, a 12 gap and the 22px position badge (50) when numbered.
-    'has-[[data-lead=grip]]:[--li-max-grip:var(--cs-icon-md)] has-[[data-lead=grip-index]]:[--li-max-grip:calc(var(--spacing)*12.5)]',
-    'has-[[data-lead=tile],[data-lead=avatar],[data-lead=thumb],[data-lead=check],[data-lead=grip],[data-lead=grip-index]]:[--li-sep-gap:calc(var(--spacing)*3)]',
+    'has-[[data-lead=grip]]:[--li-max-grip:var(--cs-icon-md)] has-[[data-lead=grip-index]]:[--li-max-grip:calc(var(--spacing) * 50)]',
+    'has-[[data-lead=tile],[data-lead=avatar],[data-lead=thumb],[data-lead=check],[data-lead=grip],[data-lead=grip-index]]:[--li-sep-gap:calc(var(--spacing) * 12)]',
   ],
   {
     variants: {
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       variant: { grouped: '', opaque: 'overflow-hidden bg-surface-base', solid: '', soft: '', outline: '', ghost: '' },
-      radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': '', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': '', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
       shadow: {
         none: '', '1': 'shadow-1 [--list-edge:transparent]', '2': 'shadow-2 [--list-edge:transparent]', '3': 'shadow-3 [--list-edge:transparent]',
         '4': 'shadow-4 [--list-edge:transparent]', '5': 'shadow-5 [--list-edge:transparent]',
@@ -83,13 +83,13 @@ export const listVariants = cva(
 
 /** dividers={false}: no separator between rows (the top-edge pseudo-element, or the opaque border-top) and each row takes lg corners so its hover fill reads as a pill. */
 export const listDividersVariants = cva('', {
-  variants: { dividers: { true: '', false: '[&_[data-slot=list-row]]:rounded-lg [&_[data-slot=list-row]]:border-t-0 [&_[data-slot=list-row]]:before:hidden' } },
+  variants: { dividers: { true: '', false: '[&_[data-slot=list-row]]:rounded-md [&_[data-slot=list-row]]:border-t-0 [&_[data-slot=list-row]]:before:hidden' } },
   defaultVariants: { dividers: true },
 });
 
 /** The opaque surface steps its type with the list size (md = ui-dense, the former AppendList). */
 export const listOpaqueVariants = cva('', {
-  variants: { size: { xs: 'text-ui-xs', sm: 'text-ui-sm', md: 'text-ui-dense', lg: 'text-ui' } },
+  variants: { size: { xs: 'text-caption', sm: 'text-small font-medium', md: 'text-body', lg: 'text-body' } },
   defaultVariants: { size: 'md' },
 });
 
@@ -132,19 +132,19 @@ export const listHeadingVariants = cva('flex items-center justify-between font-u
   variants: {
     surface: {
       grouped: [
-        'sticky top-0 z-10 rounded-t-[inherit] bg-inherit px-3.5 pb-2 pt-3 text-caption uppercase text-text-tertiary',
+        'sticky top-0 z-10 rounded-t-[inherit] bg-inherit px-14 pb-8 pt-12 text-caption font-medium uppercase text-text-tertiary',
         'shadow-[inset_0_-1px_0_var(--cs-color-border-subtle),inset_0_1px_0_var(--list-edge,transparent),inset_1px_0_0_var(--list-edge,transparent),inset_-1px_0_0_var(--list-edge,transparent)]',
       ],
-      opaque: 'px-3 font-semibold text-text-primary',
+      opaque: 'px-12 font-semibold text-text-primary',
     },
     size: { xs: '', sm: '', md: '', lg: '' },
     band: { true: 'rounded-t-[inherit] bg-bg-inset', false: '' },
   },
   compoundVariants: [
-    { surface: 'opaque', size: 'xs', className: 'py-1.5 text-ui-xs' },
-    { surface: 'opaque', size: 'sm', className: 'py-2 text-ui-sm' },
-    { surface: 'opaque', size: 'md', className: 'py-2.5 text-ui-dense' },
-    { surface: 'opaque', size: 'lg', className: 'py-3 text-ui' },
+    { surface: 'opaque', size: 'xs', className: 'py-6 text-caption' },
+    { surface: 'opaque', size: 'sm', className: 'py-8 text-small font-medium' },
+    { surface: 'opaque', size: 'md', className: 'py-10 text-body' },
+    { surface: 'opaque', size: 'lg', className: 'py-12 text-body' },
     // The opaque band's fill would cover the inset hairline: it redraws the edge on its top and sides.
     { surface: 'opaque', band: true, className: 'shadow-[inset_0_1px_0_var(--list-edge,transparent),inset_1px_0_0_var(--list-edge,transparent),inset_-1px_0_0_var(--list-edge,transparent)]' },
   ],
@@ -178,13 +178,13 @@ export const listItemsVariants = cva('m-0 list-none p-0');
  */
 export const listRowVariants = cva(
   [
-    'group/row relative text-ui text-text-primary',
+    'group/row relative text-body text-text-primary',
     'before:absolute before:end-0 before:top-0 before:h-px before:bg-border-subtle',
-    'before:start-[calc(var(--spacing)*3.5+max(var(--li-lead,0px),var(--li-max-tile,0px),var(--li-max-avatar,0px),var(--li-max-thumb,0px),var(--li-max-check,0px),var(--li-max-grip,0px))+var(--li-sep-gap,0px))] first:before:hidden',
+    'before:start-[calc(var(--spacing) * 14+max(var(--li-lead,0px),var(--li-max-tile,0px),var(--li-max-avatar,0px),var(--li-max-thumb,0px),var(--li-max-check,0px),var(--li-max-grip,0px))+var(--li-sep-gap,0px))] first:before:hidden',
     'has-[[data-slot=list-trigger]]:hover:bg-neutral-hover has-[[data-slot=list-trigger]:active]:bg-neutral-pressed',
     'data-[state=checked]:not-data-[disabled]:selected data-[state=checked]:not-data-[disabled]:hover:bg-selection-fill-hover',
     'data-[disabled]:pointer-events-none data-[disabled]:text-disabled-text data-[disabled]:data-[state=checked]:bg-disabled-fill',
-    'data-[dragging]:z-10 data-[dragging]:scale-[1.015] data-[dragging]:rounded-lg data-[dragging]:bg-surface-raised data-[dragging]:shadow-3 data-[dragging]:before:hidden',
+    'data-[dragging]:z-10 data-[dragging]:scale-[1.015] data-[dragging]:rounded-md data-[dragging]:bg-surface-raised data-[dragging]:shadow-3 data-[dragging]:before:hidden',
     'data-[follow]:cursor-grabbing data-[follow]:transition-[background-color,box-shadow,scale]',
     'group-data-[settling]/list:transition-none',
     // A row that is leaving (data-state closed, set by List while usePresence keeps it drawn) plays the exit and takes no input.
@@ -209,8 +209,8 @@ export const listRowVariants = cva(
 );
 
 /** The row box: flex, 12 gap, 14 / 8 padding, minimum height by size. On the li, or on the sliding body of a swipe row. */
-export const listRowBoxVariants = cva('flex items-center gap-3 px-3.5 py-2', {
-  variants: { size: { xs: 'min-h-control-lg', sm: 'min-h-control-xl', md: 'min-h-list-row', lg: 'min-h-16' } },
+export const listRowBoxVariants = cva('flex items-center gap-12 px-14 py-8', {
+  variants: { size: { xs: 'min-h-control-lg', sm: 'min-h-control-xl', md: 'min-h-list-row', lg: 'min-h-64' } },
   defaultVariants: { size: 'md' },
 });
 
@@ -219,16 +219,16 @@ export const listRowBoxVariants = cva('flex items-center gap-3 px-3.5 py-2', {
  * translated by --row-x (from the measured tray width and the drag), spring transition except while dragging.
  */
 export const listBodyVariants = cva(
-  'relative z-10 translate-x-[var(--row-x,0px)] cursor-grab touch-pan-y rounded-[inherit] bg-surface-base font-ui text-ui text-text-primary outline-none transition-[translate] ease-spring duration-spring data-[dragging]:cursor-grabbing data-[dragging]:transition-none',
+  'relative z-10 translate-x-[var(--row-x,0px)] cursor-grab touch-pan-y rounded-[inherit] bg-surface-base font-ui text-body text-text-primary outline-none transition-[translate] ease-spring duration-spring data-[dragging]:cursor-grabbing data-[dragging]:transition-none',
 );
 
 /** The opaque row (variant opaque, the former AppendList row): auto / 1fr / auto with a full-width 1px subtle top edge.
  *  Hover fills it with neutral.hover: rows are usually summaries the consumer opens, so they answer the pointer. */
 export const listOpaqueRowVariants = cva(
-  'relative grid grid-cols-[auto_1fr_auto] items-center gap-2 border-t border-border-subtle px-3 text-text-primary transition-[background-color] duration-quick ease-standard hover:bg-neutral-hover data-[state=closed]:pointer-events-none data-[state=closed]:animate-exit',
+  'relative grid grid-cols-[auto_1fr_auto] items-center gap-8 border-t border-border-subtle px-12 text-text-primary transition-[background-color] duration-quick ease-standard hover:bg-neutral-hover data-[state=closed]:pointer-events-none data-[state=closed]:animate-exit',
   {
     variants: {
-      size: { xs: 'py-1 text-ui-xs', sm: 'py-1 text-ui-sm', md: 'py-1.5 text-ui-dense', lg: 'py-2 text-ui' },
+      size: { xs: 'py-4 text-caption', sm: 'py-4 text-small font-medium', md: 'py-6 text-body', lg: 'py-8 text-body' },
       enter: { true: 'animate-rise', false: '' },
     },
     defaultVariants: { size: 'md', enter: false },
@@ -256,12 +256,12 @@ export const listLeadVariants = cva('', {
   variants: {
     lead: {
       none: '',
-      tile: '[--li-lead:var(--cs-size-list-tile)] [--li-sep-gap:calc(var(--spacing)*3)]',
-      avatar: '[--li-lead:var(--cs-size-avatar-lg)] [--li-sep-gap:calc(var(--spacing)*3)]',
-      thumb: '[--li-lead:calc(var(--spacing)*16)] [--li-sep-gap:calc(var(--spacing)*3)]',
-      check: '[--li-lead:var(--cs-size-check)] [--li-sep-gap:calc(var(--spacing)*3)]',
-      grip: '[--li-lead:var(--cs-icon-md)] [--li-sep-gap:calc(var(--spacing)*3)]',
-      'grip-index': '[--li-lead:calc(var(--spacing)*12.5)] [--li-sep-gap:calc(var(--spacing)*3)]',
+      tile: '[--li-lead:var(--cs-size-list-tile)] [--li-sep-gap:calc(var(--spacing) * 12)]',
+      avatar: '[--li-lead:var(--cs-size-avatar-lg)] [--li-sep-gap:calc(var(--spacing) * 12)]',
+      thumb: '[--li-lead:calc(var(--spacing) * 64)] [--li-sep-gap:calc(var(--spacing) * 12)]',
+      check: '[--li-lead:var(--cs-size-check)] [--li-sep-gap:calc(var(--spacing) * 12)]',
+      grip: '[--li-lead:var(--cs-icon-md)] [--li-sep-gap:calc(var(--spacing) * 12)]',
+      'grip-index': '[--li-lead:calc(var(--spacing) * 50)] [--li-sep-gap:calc(var(--spacing) * 12)]',
     },
   },
   defaultVariants: { lead: 'none' },
@@ -269,14 +269,14 @@ export const listLeadVariants = cva('', {
 
 /** The stretched row action: covers the whole row, controls inside the row sit above it. */
 export const listTriggerVariants = cva(
-  'absolute inset-1 m-0 block cursor-pointer appearance-none rounded-md border-0 bg-transparent p-0 outline-none after:absolute after:-inset-1 focus-visible:shadow-focus disabled:cursor-default',
+  'absolute inset-4 m-0 block cursor-pointer appearance-none rounded-sm border-0 bg-transparent p-0 outline-none after:absolute after:-inset-4 focus-visible:shadow-focus disabled:cursor-default',
 );
 
 export const listLeadWrapVariants = cva('flex flex-none items-center');
 
 /** Icon tile: an identity colour (solid 9 per mode) with its own on colour for the glyph. */
 export const listTileVariants = cva(
-  'grid size-list-tile flex-none place-items-center rounded-md [&_svg]:size-icon-md',
+  'grid size-list-tile flex-none place-items-center rounded-sm [&_svg]:size-icon-md',
   {
     variants: {
       tint: {
@@ -289,18 +289,18 @@ export const listTileVariants = cva(
 );
 
 export const listThumbVariants = cva(
-  'relative block h-thumb-h w-16 flex-none overflow-hidden rounded-md shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)] [&>img]:size-full [&>img]:object-cover',
+  'relative block h-thumb-h w-64 flex-none overflow-hidden rounded-sm shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)] [&>img]:size-full [&>img]:object-cover',
 );
 
 export const listDurationVariants = cva(
-  'absolute bottom-1 right-1 inline-flex h-4 items-center rounded-xs bg-media-scrim px-1 font-mono text-mono-sm font-semibold text-media-on',
+  'absolute bottom-4 right-4 inline-flex h-16 items-center rounded-xs bg-media-scrim px-4 font-mono text-code-sm font-semibold text-media-on',
 );
 
-export const listTextVariants = cva('grid min-w-0 flex-1 gap-0.25');
+export const listTextVariants = cva('grid min-w-0 flex-1 gap-2');
 
 /** Title > value > meta: the title is ui-md medium, the value and the end cluster drop to ui-sm (owner 2026-10-27). A disabled
  *  choice drops to disabled.text. */
-export const listTitleVariants = cva('truncate text-ui-md font-medium', {
+export const listTitleVariants = cva('truncate text-body font-medium', {
   variants: {
     tone: {
       neutral: 'text-text-primary', accent: 'text-accent-text', success: 'text-success-text', warning: 'text-warning-text',
@@ -311,15 +311,15 @@ export const listTitleVariants = cva('truncate text-ui-md font-medium', {
   defaultVariants: { tone: 'neutral', off: false },
 });
 
-export const listDescriptionVariants = cva('truncate text-ui-sm font-normal', {
+export const listDescriptionVariants = cva('truncate text-small font-normal', {
   variants: { off: { true: 'text-disabled-text', false: 'text-text-tertiary' } },
   defaultVariants: { off: false },
 });
 
-export const listValueVariants = cva('whitespace-nowrap text-ui-sm text-text-tertiary');
+export const listValueVariants = cva('whitespace-nowrap text-small font-medium text-text-tertiary');
 
 /** Trailing cluster; relative so it paints above the stretched trigger. */
-export const listEndVariants = cva('relative flex flex-none items-center gap-1.5 whitespace-nowrap text-ui-sm text-text-tertiary');
+export const listEndVariants = cva('relative flex flex-none items-center gap-6 whitespace-nowrap text-small font-medium text-text-tertiary');
 
 /** The spectrum orb exists only while the agent works on the row (status working, P2). */
 export const listOrbVariants = cva('', {
@@ -367,12 +367,12 @@ export const listTickVariants = cva(
  * hover darkens it to text.secondary; on the held row it takes the grip tone (--li-grip, accent.solid by default).
  */
 export const listHandleVariants = cva(
-  'relative flex size-icon-md flex-none cursor-grab touch-none items-center justify-center rounded-xs text-neutral-border-strong outline-none transition-colors duration-quick ease-standard before:absolute before:-inset-1 group-hover/row:text-text-secondary focus-visible:shadow-focus data-[dragging]:text-[var(--li-grip,var(--cs-color-accent-solid))] [&_svg]:size-icon-md',
+  'relative flex size-icon-md flex-none cursor-grab touch-none items-center justify-center rounded-xs text-neutral-border-strong outline-none transition-colors duration-quick ease-standard before:absolute before:-inset-4 group-hover/row:text-text-secondary focus-visible:shadow-focus data-[dragging]:text-[var(--li-grip,var(--cs-color-accent-solid))] [&_svg]:size-icon-md',
 );
 
 /** Position badge: 22px square, mono 11px. */
 export const listIndexVariants = cva(
-  'grid size-index-badge flex-none place-items-center rounded-sm bg-neutral-track font-mono text-mono-sm font-semibold text-text-secondary',
+  'grid size-index-badge flex-none place-items-center rounded-sm bg-neutral-track font-mono text-code-sm font-semibold text-text-secondary',
 );
 
 /** Swipe tray under the row, pinned to the end edge (ListRowTray). */
@@ -386,7 +386,7 @@ export const listTrayVariants = cva('absolute inset-y-0 end-0 flex');
  * ghost = tone text, tint 2 hover, soft 3 press.
  */
 export const listActionVariants = cva(
-  'grid w-18 flex-none cursor-pointer place-content-center place-items-center gap-0.5 border-0 font-ui text-micro font-semibold outline-none focus-visible:shadow-focus',
+  'grid w-72 flex-none cursor-pointer place-content-center place-items-center gap-2 border-0 font-ui text-caption font-semibold outline-none focus-visible:shadow-focus',
   {
     variants: {
       intent: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
@@ -432,7 +432,7 @@ export const listActionLabelVariants = cva('');
 /** Hover tools (rowActions hover): faded in on row hover or focus within; always visible without hover (touch). Above the
  *  stretched trigger. */
 export const listToolsVariants = cva(
-  'relative flex flex-none items-center gap-0.5 opacity-0 transition-control group-hover/row:opacity-100 group-focus-within/row:opacity-100 pointer-coarse:opacity-100',
+  'relative flex flex-none items-center gap-2 opacity-0 transition-control group-hover/row:opacity-100 group-focus-within/row:opacity-100 pointer-coarse:opacity-100',
 );
 
 /**
@@ -441,24 +441,24 @@ export const listToolsVariants = cva(
  */
 export const listAddVariants = cva(
   [
-    'flex w-full cursor-pointer items-center gap-1.5 border-0 border-t border-dashed border-border-strong bg-transparent text-start font-ui text-accent-text outline-none',
+    'flex w-full cursor-pointer items-center gap-6 border-0 border-t border-dashed border-border-strong bg-transparent text-start font-ui text-accent-text outline-none',
     'transition-control hover:bg-neutral-hover focus-visible:shadow-focus',
     '[&_svg]:size-icon-sm [&_svg]:flex-none',
   ],
   {
     variants: {
-      surface: { grouped: 'px-3.5 text-ui-md', opaque: 'px-3' },
+      surface: { grouped: 'px-14 text-body font-medium', opaque: 'px-12' },
       size: { xs: '', sm: '', md: '', lg: '' },
     },
     compoundVariants: [
-      { surface: 'opaque', size: 'xs', className: 'py-1.5 text-ui-xs' },
-      { surface: 'opaque', size: 'sm', className: 'py-1.75 text-ui-sm' },
-      { surface: 'opaque', size: 'md', className: 'py-2.25 text-ui-dense' },
-      { surface: 'opaque', size: 'lg', className: 'py-2.5 text-ui' },
+      { surface: 'opaque', size: 'xs', className: 'py-6 text-caption' },
+      { surface: 'opaque', size: 'sm', className: 'py-8 text-small font-medium' },
+      { surface: 'opaque', size: 'md', className: 'py-10 text-body' },
+      { surface: 'opaque', size: 'lg', className: 'py-10 text-body' },
       { surface: 'grouped', size: 'xs', className: 'min-h-control-lg' },
       { surface: 'grouped', size: 'sm', className: 'min-h-control-xl' },
       { surface: 'grouped', size: 'md', className: 'min-h-list-row' },
-      { surface: 'grouped', size: 'lg', className: 'min-h-16' },
+      { surface: 'grouped', size: 'lg', className: 'min-h-64' },
     ],
     defaultVariants: { surface: 'grouped', size: 'md' },
   },

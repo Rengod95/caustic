@@ -12,7 +12,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 // radius: xl (the default) keeps the size's own concentric radii (track xl / segment md; lg / sm at xs and sm, P5);
 // another value sets the track, and none / full carry to the segments (the deprecated shape="pill" = radius full).
 export const segmentedControlVariants = cva(
-  'inline-flex gap-0.5 p-segment-pad bg-bg-inset shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] rounded-xl',
+  'inline-flex gap-2 p-segment-pad bg-bg-inset shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] rounded-md',
   {
     variants: {
       variant: {
@@ -22,12 +22,12 @@ export const segmentedControlVariants = cva(
         ghost: 'bg-transparent shadow-none',
       },
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-      size: { xs: 'rounded-lg', sm: 'rounded-lg', md: '', lg: '' },
+      size: { xs: 'rounded-md', sm: 'rounded-md', md: '', lg: '' },
       orientation: { horizontal: 'flex-row', vertical: 'flex-col items-stretch' },
       // After size, so an explicit radius wins over the size's own track radius.
       radius: {
-        none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg',
-        xl: '', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full',
+        none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
+        xl: '', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
       },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     },
@@ -38,7 +38,7 @@ export const segmentedControlVariants = cva(
 export const segmentedItemVariants = cva(
   [
     // relative: the sliding thumb sits under the segments (it comes first in the track).
-    'relative inline-flex shrink-0 items-center gap-1.25 whitespace-nowrap font-ui font-medium text-text-secondary',
+    'relative inline-flex shrink-0 items-center gap-6 whitespace-nowrap font-ui font-medium text-text-secondary',
     'transition-control press outline-none',
     'hover:text-text-primary focus-visible:shadow-focus',
     'data-[state=checked]:text-text-primary data-[state=checked]:focus-visible:shadow-focus',
@@ -59,12 +59,12 @@ export const segmentedItemVariants = cva(
       },
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       size: {
-        xs: 'h-segment-xs px-2 text-ui-sm rounded-sm',
-        sm: 'h-segment-sm px-2 text-ui-dense rounded-sm',
-        md: 'h-segment-md px-2.5 text-ui-dense rounded-md',
-        lg: 'h-segment-lg px-3 text-ui rounded-md',
+        xs: 'h-segment-xs px-8 text-small font-medium rounded-sm',
+        sm: 'h-segment-sm px-8 text-body rounded-sm',
+        md: 'h-segment-md px-10 text-body rounded-sm',
+        lg: 'h-segment-lg px-12 text-body rounded-sm',
       },
-      content: { label: '', icon: 'px-1.75' },
+      content: { label: '', icon: 'px-8' },
       orientation: { horizontal: 'justify-center [&_svg]:size-icon-md', vertical: 'justify-start [&_svg]:size-icon-sm' },
       // Segments follow only the extremes (none, full); other values keep the concentric segment radius.
       radius: {

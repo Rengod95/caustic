@@ -33,7 +33,7 @@ export default defineSpec({
   events: { onOpenChange: { payload: 'boolean', when: 'Escape, the close control, the overlay or a footer action closes it' } },
   styles: [
     { slot: 'root', expect: { material: 'thick', radius: 'panel', shadow: '5' } },
-    { slot: 'root', when: { side: 'bottom' }, expect: { radius: '4xl' }, note: 'Dialog placement bottom: 28px top corners. The radius probe checks the top-left corner.' },
+    { slot: 'root', when: { side: 'bottom' }, expect: { radius: 'xl' }, note: 'Dialog placement bottom: 28px top corners. The radius probe checks the top-left corner.' },
   ],
   behavior: {
     keyboard: { Escape: 'close', Tab: 'cycles inside while open (focus is trapped)' },

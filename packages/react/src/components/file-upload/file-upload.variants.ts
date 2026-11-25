@@ -2,11 +2,11 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 // Common props (lib/common-props.ts): radius, shadow and size on the root (size steps the gap between the dropzone and
 // the list; the rows and actions keep their size); tone and variant on the dropzone, the part's call to action.
-export const fileUploadVariants = cva('grid min-w-0 gap-4', {
+export const fileUploadVariants = cva('grid min-w-0 gap-16', {
   variants: {
-    radius: { none: '', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-    size: { xs: 'gap-2', sm: 'gap-3', md: '', lg: 'gap-5' },
+    size: { xs: 'gap-8', sm: 'gap-12', md: '', lg: 'gap-20' },
   },
   defaultVariants: { radius: 'none', shadow: 'none', size: 'md' },
 });
@@ -17,7 +17,7 @@ export const fileUploadVariants = cva('grid min-w-0 gap-4', {
 // Drag-over on the neutral zone is the accent drop target (owner 2026-10-27, proposal B): accent.tint fill and
 // accent.border-strong dashes, a stronger signal than the neutral hover.
 export const dropzoneVariants = cva([
-  'group grid cursor-pointer justify-items-center gap-2 rounded-2xl px-4 py-6.5 text-center text-ui text-text-primary',
+  'group grid cursor-pointer justify-items-center gap-8 rounded-md px-16 py-28 text-center text-body text-text-primary',
   'outline-[1.5px] outline-dashed outline-border-control -outline-offset-[1.5px]',
   'transition-control',
   'focus-visible:shadow-focus',
@@ -76,7 +76,7 @@ export const dropzoneIconVariants = cva('inline-flex text-text-secondary group-d
 /** File rows are opaque surface.base (owner 2026-10-27, proposal A: no translucent fills) with the same hairline. */
 export const fileItemVariants = cva(
   // A row that is leaving (data-state closed) plays the exit and takes no input.
-  'grid grid-cols-[auto_1fr_auto] items-center gap-2.5 rounded-xl bg-surface-base py-2.5 pl-3 pr-2.5 data-[state=closed]:pointer-events-none data-[state=closed]:animate-exit',
+  'grid grid-cols-[auto_1fr_auto] items-center gap-10 rounded-md bg-surface-base py-10 pl-12 pr-10 data-[state=closed]:pointer-events-none data-[state=closed]:animate-exit',
   {
     variants: {
       status: {
@@ -94,7 +94,7 @@ export const fileItemVariants = cva(
 export type FileItemVariantProps = VariantProps<typeof fileItemVariants>;
 
 /** The 32px file-type tile: neutral.track / secondary; a failed file danger.soft / danger.text, a warning warning.soft / warning.text (owner 2026-10-27, proposal C). */
-export const fileItemIconVariants = cva('grid size-control-md place-items-center rounded-md [&_svg]:size-icon-sm', {
+export const fileItemIconVariants = cva('grid size-control-md place-items-center rounded-sm [&_svg]:size-icon-sm', {
   variants: {
     status: {
       done: 'bg-neutral-track text-text-secondary', uploading: 'bg-neutral-track text-text-secondary',

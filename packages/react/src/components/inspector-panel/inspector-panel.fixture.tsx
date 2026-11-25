@@ -64,7 +64,7 @@ const effectLabels: PropertyStackLabels = {
 };
 
 const FullInspector = () => (
-  <div className="h-120 w-68 overflow-y-auto">
+  <div className="h-480 w-272 overflow-y-auto">
     <InspectorPanel aria-label="Inspector">
       <InspectorSection>
         <InspectorSectionHeader
@@ -99,5 +99,5 @@ export default defineFixture({
   id: 'inspector-panel',
   render: props => <Panel {...(props as Partial<InspectorPanelProps>)} />,
   examples: { 'full-inspector': () => <FullInspector /> },
-  frame: children => <div className="w-68">{children}</div>,
+  frame: children => <div className="w-272">{children}</div>,
 });

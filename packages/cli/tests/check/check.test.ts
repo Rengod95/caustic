@@ -31,12 +31,12 @@ describe('caustic check', () => {
   it('token-unknown-class: utilities the theme does not produce, not plain class names', async () => {
     const fs = await findings('token-unknown-class.tsx');
     assert.deepEqual(pick(fs, 'token-unknown-class'), [
-      '5:bg-red-500', '5:text-primary', '6:text-sm', '6:leading-tight', '7:md:p-4', '8:bg-surfase-base',
+      '5:bg-red-500', '5:text-primary', '6:text-sm', '6:leading-tight', '7:md:p-16', '8:bg-surfase-base',
     ]);
     const tp = fs.find(f => f.snippet === 'text-primary')!;
     assert.match(tp.fix, /text-text-primary/);
     assert.match(fs.find(f => f.snippet === 'bg-surfase-base')!.fix, /bg-surface-base/);
-    assert.match(fs.find(f => f.snippet === 'md:p-4')!.message, /"md:" variant/);
+    assert.match(fs.find(f => f.snippet === 'md:p-16')!.message, /"md:" variant/);
     assert.equal(tp.docs, 'skills/caustic/reference/check.md#token-unknown-class');
   });
 

@@ -51,22 +51,22 @@ export function CardStat({
       data-slot="card-stat" variant={variant ?? 'surface'} tone={tone} radius={radius} shadow={shadow} size={size}
       className={cn(cardStatVariants({ tone, variant, size: s }), className)} {...props}
     >
-      <div className="grid gap-1">
-        <span data-slot="card-stat-label" className="flex items-center gap-1.5 font-ui text-ui-sm font-normal text-text-tertiary">{label}</span>
-        <span data-slot="card-stat-value" className={cn('font-ui text-stat tabular-nums text-text-primary', unit != null && 'pb-1.25')}>
+      <div className="grid gap-4">
+        <span data-slot="card-stat-label" className="flex items-center gap-6 font-ui text-small font-normal text-text-tertiary">{label}</span>
+        <span data-slot="card-stat-value" className={cn('font-ui text-stat tabular-nums text-text-primary', unit != null && 'pb-6')}>
           {value}
-          {unit != null && <>{' '}<small data-slot="card-stat-unit" className="font-ui text-ui-lg text-text-tertiary">{unit}</small></>}
+          {unit != null && <>{' '}<small data-slot="card-stat-unit" className="font-ui text-body font-medium text-text-tertiary">{unit}</small></>}
         </span>
       </div>
       {(delta != null || deltaNote != null) && (
-        <span data-slot="card-stat-trend" className="flex items-center gap-2 pt-0.75">
+        <span data-slot="card-stat-trend" className="flex items-center gap-8 pt-4">
           {delta != null && (
             <span data-slot="card-stat-delta" data-tone={deltaTone ?? 'good'} className={cardStatDeltaVariants({ deltaTone })}>
               <Arrow aria-hidden />
               {delta}
             </span>
           )}
-          {deltaNote != null && <span data-slot="card-stat-delta-note" className="font-ui text-ui-sm font-normal text-text-tertiary">{deltaNote}</span>}
+          {deltaNote != null && <span data-slot="card-stat-delta-note" className="font-ui text-small font-normal text-text-tertiary">{deltaNote}</span>}
         </span>
       )}
       {paths && (

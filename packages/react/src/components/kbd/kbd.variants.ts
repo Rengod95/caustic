@@ -4,7 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 // key: neutral.well with a border.default hairline and a 1px bottom lip in the same colour; no blur, no elevation.
 // The glyphs of a chord sit a little apart (owner 2026-10-27, B: ⌘⇧K read as one symbol): the caption tracking step
 // (0.06em), the nearest tracking token to the proposed 0.08em, over the size's type role.
-export const kbdVariants = cva('inline-flex items-center justify-center gap-0.5 font-ui tracking-[var(--cs-text-caption-tracking)]', {
+export const kbdVariants = cva('inline-flex items-center justify-center gap-2 font-ui tracking-[var(--cs-text-caption-tracking)]', {
   variants: {
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     variant: {
@@ -14,10 +14,10 @@ export const kbdVariants = cva('inline-flex items-center justify-center gap-0.5 
       ghost: 'bg-transparent text-text-tertiary',
     },
     size: {
-      xs: 'h-4 min-w-4 rounded-xs px-0.75 text-micro',
-      sm: 'h-kbd-h min-w-kbd-h rounded-xs px-1 text-label',
-      md: 'h-control-2xs min-w-control-2xs rounded-xs px-1.25 text-ui-sm',
-      lg: 'h-control-xs min-w-control-xs rounded-sm px-1.5 text-ui',
+      xs: 'h-16 min-w-16 rounded-xs px-4 text-caption font-semibold',
+      sm: 'h-kbd-h min-w-kbd-h rounded-xs px-4 text-caption font-medium',
+      md: 'h-control-2xs min-w-control-2xs rounded-xs px-6 text-small font-medium',
+      lg: 'h-control-xs min-w-control-xs rounded-sm px-6 text-body',
     },
   },
   compoundVariants: [
@@ -57,7 +57,7 @@ export const kbdVariants = cva('inline-flex items-center justify-center gap-0.5 
 export const kbdFrameVariants = cva('', {
   variants: {
     // Common radius / shadow (lib/common-props): the default key is the component's own look (no class).
-    radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: '', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: '', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
   defaultVariants: { radius: 'xs', shadow: 'none' },

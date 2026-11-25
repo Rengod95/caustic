@@ -12,7 +12,7 @@ const Changes = ({ kind, ...props }: Partial<ChangeDetailProps> & Pick<Partial<C
 
 export default defineFixture({
   id: 'change-detail',
-  frame: children => <div className="w-200">{children}</div>,
+  frame: children => <div className="w-800">{children}</div>,
   render: props => <Changes {...(props as Partial<ChangeDetailProps>)} />,
   examples: {
     'change-detail': () => <Changes />,

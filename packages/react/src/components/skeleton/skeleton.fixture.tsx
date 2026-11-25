@@ -3,6 +3,6 @@ import { Skeleton, type SkeletonProps } from './skeleton.tsx';
 
 export default defineFixture({
   id: 'skeleton',
-  render: props => <div className="w-60"><Skeleton {...(props as SkeletonProps)} /></div>,
+  render: props => <div className="w-240"><Skeleton {...(props as SkeletonProps)} /></div>,
   examples: {},
 });

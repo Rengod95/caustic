@@ -45,7 +45,7 @@ export default defineSpec({
     { slot: 'viewport', expect: { outline: 'none' } },
     { slot: 'root', when: { variant: 'soft', tone: 'accent' }, expect: { bg: 'accent.soft' } },
     { slot: 'root', when: { variant: 'solid' }, expect: { bg: 'surface.base' } },
-    { slot: 'root', when: { radius: 'lg' }, expect: { radius: 'lg' } },
+    { slot: 'root', when: { radius: 'lg' }, expect: { radius: 'md' } },
     { slot: 'root', when: { shadow: '2' }, expect: { shadow: '2' } },
     { slot: 'root', when: { variant: 'outline', tone: 'info' }, expect: { edge: 'info.border' }, note: 'Size changes only the fade band (a mask), which a computed-style rule cannot read; see the size prop.' },
   ],

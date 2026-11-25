@@ -21,7 +21,7 @@ export const otpCellVariants = cva([
   'min-w-0 border-0 bg-surface-translucent p-0 text-center font-mono text-text-primary outline-none',
   'caret-accent-solid transition-control',
   // The current-cell caret mark, drawn as a background image (an input has no pseudo-elements). --otp-cue is the tone colour.
-  '[--otp-cue:var(--cs-color-accent-solid)] bg-center bg-no-repeat bg-[length:calc(var(--spacing)*0.5)_1em]',
+  '[--otp-cue:var(--cs-color-accent-solid)] bg-center bg-no-repeat bg-[length:calc(var(--spacing) * 2)_1em]',
   'data-[current]:not-focus:bg-[image:linear-gradient(var(--otp-cue),var(--otp-cue))]',
   'shadow-[inset_0_0_0_1px_var(--cs-color-border-default)]',
   'focus:shadow-[var(--cs-focus-field)] not-data-[inverted]:focus:bg-neutral-well data-[inverted]:focus:bg-selection-fill-hover',
@@ -35,10 +35,10 @@ export const otpCellVariants = cva([
   variants: {
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       variant: { solid: '', soft: '', outline: '', ghost: '' },
-    radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     size: {
-      xs: 'h-10 w-8 font-mono text-mono', sm: 'h-12 w-10 font-mono text-mono-md', md: 'h-otp-h w-otp-w font-mono text-mono-lg', lg: 'h-16 w-12 font-mono text-mono-lg',
+      xs: 'h-40 w-32 font-mono text-code', sm: 'h-48 w-40 font-mono text-code-sm', md: 'h-otp-h w-otp-w font-mono text-title-lg', lg: 'h-64 w-48 font-mono text-title-lg',
     },
   },
   compoundVariants: [

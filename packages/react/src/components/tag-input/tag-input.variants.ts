@@ -8,7 +8,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 // Focus, invalid and disabled are drawn on top of every variant and never change with it.
 export const tagInputVariants = cva(
   [
-    'flex min-w-0 cursor-text flex-wrap items-center gap-1 rounded-xl px-2 text-ui transition-control',
+    'flex min-w-0 cursor-text flex-wrap items-center gap-4 rounded-md px-8 text-body transition-control',
     // Focus is a fill change (owner 2026-10-28, field/input proposal 2): neutral.well, surface.base on the grey soft fill;
     // focus-field is the resting border.default hairline.
     'focus-within:bg-neutral-well focus-within:shadow-[var(--cs-focus-field)]',
@@ -37,9 +37,9 @@ export const tagInputVariants = cva(
         ghost: 'bg-transparent',
       },
       // The block padding of sm and md is a token (tag-input-pad-*) so desktop density can fit the row in a 28 / 32 field.
-      size: { xs: 'min-h-field-xs px-1.5 py-1 text-ui-sm', sm: 'min-h-field-sm py-tag-input-pad-sm', md: 'min-h-field-md py-tag-input-pad-md', lg: 'min-h-field-lg px-2.5 py-2 text-ui-lg' },
+      size: { xs: 'min-h-field-xs px-6 py-4 text-small font-medium', sm: 'min-h-field-sm py-tag-input-pad-sm', md: 'min-h-field-md py-tag-input-pad-md', lg: 'min-h-field-lg px-10 py-8 text-body font-medium' },
       // The default key keeps the component's own corner and shadow (''); every other key sets that token (the radiusClass / shadowClass names of common-props.ts, written out so Tailwind, which scans ./components only, generates them).
-      radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: '', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: '', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     },
     defaultVariants: { tone: 'neutral', variant: 'outline', size: 'md', radius: 'xl', shadow: 'none' },

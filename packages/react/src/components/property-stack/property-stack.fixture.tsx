@@ -47,7 +47,7 @@ export default defineFixture({
     // The effect being edited below the list is the selected row.
     'effects-stack-editing-effect': () => <PropertyStack kind="effect" items={effects} labels={effectLabels} selected="shadow" onSelect={() => undefined} />,
     'effects-stack-effects-stack-and-shadow': () => (
-      <div className="flex flex-col gap-3.5">
+      <div className="flex flex-col gap-14">
         <PropertyStack kind="effect" items={effects} labels={effectLabels} />
         <EffectEditor preview labels={editorLabels} />
       </div>

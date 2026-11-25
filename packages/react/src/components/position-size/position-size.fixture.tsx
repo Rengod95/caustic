@@ -33,7 +33,7 @@ const labels: PositionSizeLabels = {
 export default defineFixture({
   id: 'position-size',
   render: props => (
-    <div className="w-68">
+    <div className="w-272">
       <PositionSize defaultValue={value} labels={labels} {...(props as Partial<PositionSizeProps>)} />
     </div>
   ),

@@ -4,7 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 // transparent + border.default hairline (the old "outline"); solid = neutral.track fill, no edge; ghost = no fill, no edge.
 // relative and group: a single group draws its sliding thumb in the track (toggleGroupThumb), under the items.
 export const toggleGroupVariants = cva(
-  'relative group/toggle-group inline-flex gap-0.5 rounded-xl p-1',
+  'relative group/toggle-group inline-flex gap-2 rounded-md p-4',
   {
     variants: {
       variant: {
@@ -15,7 +15,7 @@ export const toggleGroupVariants = cva(
       },
       orientation: { horizontal: 'flex-row', vertical: 'flex-col' },
       // The default key keeps the component's own corner and shadow (''); every other key sets that token (the radiusClass / shadowClass names of common-props.ts, written out so Tailwind, which scans ./components only, generates them).
-      radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: '', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: '', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     },
     defaultVariants: { variant: 'soft', orientation: 'horizontal', radius: 'xl', shadow: 'none' },
@@ -25,7 +25,7 @@ export const toggleGroupVariants = cva(
 export const toggleGroupItem = cva(
   [
     // relative: the sliding thumb sits under the items (single groups).
-    'relative inline-grid shrink-0 place-items-center rounded-md bg-transparent text-text-secondary',
+    'relative inline-grid shrink-0 place-items-center rounded-sm bg-transparent text-text-secondary',
     'transition-control outline-none',
     // An off item hovers as a neutral.hover well inside the track (owner 2026-10-28): text colour alone was too weak a cue on a 32px icon target.
     'hover:text-text-primary data-[state=off]:hover:bg-neutral-hover focus-visible:shadow-focus',

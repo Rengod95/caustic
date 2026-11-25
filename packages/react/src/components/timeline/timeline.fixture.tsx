@@ -46,7 +46,7 @@ const Feed = (props: Partial<TimelineProps>) => (
 
 export default defineFixture({
   id: 'timeline',
-  frame: children => <div className="w-200">{children}</div>,
+  frame: children => <div className="w-800">{children}</div>,
   // Cases: the checkpoints with restore="item" by default; selectionMode="single" renders the revisions (footer Restore);
   // any marker value renders the activity feed. Item-level props (author, selected, confirmMessage) reach the FIRST entry.
   render: ({ selectionMode, marker, author, selected, confirmMessage, ...props }) => {
@@ -68,6 +68,6 @@ export default defineFixture({
       </Timeline>
     ),
     'revision-history-revisions': () => <Revisions />,
-    'list-activity-activity-feed': () => <div className="mx-auto w-full max-w-[calc(var(--spacing)*120)]"><Feed /></div>,
+    'list-activity-activity-feed': () => <div className="mx-auto w-full max-w-[calc(var(--spacing) * 480)]"><Feed /></div>,
   },
 });

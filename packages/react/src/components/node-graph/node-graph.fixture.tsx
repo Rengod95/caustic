@@ -28,7 +28,7 @@ const Graph = (props: Partial<NodeGraphProps>) => (
 
 export default defineFixture({
   id: 'node-graph',
-  frame: children => <div className="w-190">{children}</div>,
+  frame: children => <div className="w-760">{children}</div>,
   render: props => <Graph {...(props as Partial<NodeGraphProps>)} />,
   examples: {
     'state-machine': () => <Graph />,

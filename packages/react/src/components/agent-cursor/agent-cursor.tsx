@@ -40,7 +40,7 @@ export function AgentCursor({ name = 'Caustic', rect, tone, variant, radius, sha
       <span
         data-slot="agent-cursor-tag"
         // The corner nearest the pointer stays 2xs on every radius but none, so the tag hangs off the arrow (owner A).
-        className={cn(agentCursorTagVariants({ tone, variant, radius, shadow, size }), radius !== 'none' && 'rounded-ss-2xs')}
+        className={cn(agentCursorTagVariants({ tone, variant, radius, shadow, size }), radius !== 'none' && 'rounded-ss-xs')}
       >
         {own && (
           <svg data-slot="agent-cursor-fill" aria-hidden preserveAspectRatio="none" viewBox="0 0 1 1" className="absolute inset-0 -z-10 size-full">

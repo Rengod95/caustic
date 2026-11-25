@@ -18,7 +18,7 @@ export default defineFixture({
   examples: {
     // Was InspectorSelect: the soft (inspector) appearance in a 192px inspector column, the chevron-down indicator.
     'inspector-select': () => (
-      <div className="grid w-48 gap-2">
+      <div className="grid w-192 gap-8">
         <PickerTrigger variant="soft" indicator="dropdown" aria-label="Horizontal constraint, Left and right" leading={<MoveHorizontal />}>Left & right</PickerTrigger>
         <PickerTrigger variant="soft" indicator="dropdown" aria-label="Vertical constraint, Top" leading={<MoveVertical />}>Top</PickerTrigger>
         <PickerTrigger variant="soft" indicator="dropdown" aria-label="Distribution, Packed">Packed</PickerTrigger>

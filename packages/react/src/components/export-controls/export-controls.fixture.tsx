@@ -21,7 +21,7 @@ const Export = (props: Partial<ExportControlsProps>) => (
 
 export default defineFixture({
   id: 'export-controls',
-  frame: children => <div className="w-200">{children}</div>,
+  frame: children => <div className="w-800">{children}</div>,
   render: props => <Export {...(props as Partial<ExportControlsProps>)} />,
   examples: {
     export: () => <Export />,

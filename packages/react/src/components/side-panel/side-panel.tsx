@@ -151,7 +151,7 @@ export function SidePanel({
         {header != null && <div data-slot="side-panel-header-content" className="min-w-0 flex-1">{header}</div>}
         {header == null && title != null && <h2 data-slot="side-panel-title" className={sidePanelTitleVariants({ size })}>{title}</h2>}
         {!hasHeader && <span aria-hidden className="flex-1" />}
-        {actions != null && <div data-slot="side-panel-actions" className="flex flex-none items-center gap-0.5">{actions}</div>}
+        {actions != null && <div data-slot="side-panel-actions" className="flex flex-none items-center gap-2">{actions}</div>}
         {collapsible && collapseLabel !== undefined && (
           <IconButton
             data-slot="side-panel-collapse"
@@ -185,7 +185,7 @@ export function SidePanel({
           onKeyDown={() => setResizing(true)}
           onKeyUp={() => setResizing(false)}
           onBlur={() => setResizing(false)}
-          className={cn('absolute inset-y-0 z-10 group-data-[layout=compact]/app-shell:hidden', edge === 'end' ? '-left-1' : '-right-1')}
+          className={cn('absolute inset-y-0 z-10 group-data-[layout=compact]/app-shell:hidden', edge === 'end' ? '-left-4' : '-right-4')}
         />
       )}
     </aside>

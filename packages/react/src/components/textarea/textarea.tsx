@@ -47,8 +47,8 @@ export function Textarea({ tone, variant, radius, shadow, size, rows = 3, invali
         {...props}
       />
       {(actions != null || submit != null) && (
-        <div data-slot="textarea-footer" className="flex items-center justify-between pb-2 pl-3 pr-2 pt-1.5">
-          <div data-slot="textarea-actions" className="flex items-center gap-0.5">{actions}</div>
+        <div data-slot="textarea-footer" className="flex items-center justify-between pb-8 pl-12 pr-8 pt-6">
+          <div data-slot="textarea-actions" className="flex items-center gap-2">{actions}</div>
           {submit != null && <span data-slot="textarea-submit" className="inline-flex">{submit}</span>}
         </div>
       )}

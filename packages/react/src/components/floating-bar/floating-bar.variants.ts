@@ -4,19 +4,19 @@ import { cva, type VariantProps } from 'class-variance-authority';
 // tailwind-merge cannot tell two glass utilities apart. The default 4 follows the size as before (3 at md, see below).
 // tone and variant re-point the material (solid = the regular glass, today).
 export const floatingBarVariants = cva(
-  'animate-enter enter-scale glass inline-flex items-center gap-0.5 rounded-toolbar',
+  'animate-enter enter-scale glass inline-flex items-center gap-2 rounded-toolbar',
   {
     variants: {
       size: {
-        xs: 'p-0.5',
-        sm: 'p-0.75',
-        md: 'p-1',
-        lg: 'p-1',
+        xs: 'p-2',
+        sm: 'p-4',
+        md: 'p-4',
+        lg: 'p-4',
       },
       orientation: { horizontal: '', vertical: 'flex-col' },
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       variant: { solid: '', soft: '', outline: '', ghost: '' },
-      radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full', toolbar: '' },
+      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full', toolbar: '' },
       shadow: { none: '[--cs-shadow:none]', '1': 'glass-shadow-1', '2': 'glass-shadow-2', '3': 'glass-shadow-3', '4': '', '5': 'glass-shadow-5' },
     },
     compoundVariants: [
@@ -55,7 +55,7 @@ export const floatingBarVariants = cva(
   },
 );
 
-export const floatingBarGroupVariants = cva('inline-flex items-center gap-0.5', {
+export const floatingBarGroupVariants = cva('inline-flex items-center gap-2', {
   variants: { orientation: { horizontal: '', vertical: 'flex-col' } },
   defaultVariants: { orientation: 'horizontal' },
 });
@@ -63,7 +63,7 @@ export const floatingBarGroupVariants = cva('inline-flex items-center gap-0.5', 
 // The divider role (PROPOSAL E15), not a border token used as a fill. Short (16px across the bar) with 8px either side along
 // the bar (owner 2026-10-27, C + memo): it groups the tools without cutting the capsule.
 export const floatingBarSeparatorVariants = cva('shrink-0 bg-divider-line', {
-  variants: { orientation: { horizontal: 'mx-2 h-4 w-px', vertical: 'my-2 h-px w-4' } },
+  variants: { orientation: { horizontal: 'mx-8 h-16 w-px', vertical: 'my-8 h-px w-16' } },
   defaultVariants: { orientation: 'horizontal' },
 });
 
@@ -104,7 +104,7 @@ export const floatingBarIconVariants = cva('inline-grid place-items-center [&_sv
 
 // The shortcut hint shows only on demand (owner 2026-10-27, A): hover or keyboard focus on its item. It stays in the aria-label.
 export const floatingBarShortcutVariants = cva(
-  'pointer-events-none absolute right-0.75 bottom-0.5 font-mono text-mono-micro transition-control opacity-0 group-hover/item:opacity-100 group-focus-visible/item:opacity-100',
+  'pointer-events-none absolute right-3 bottom-2 font-mono text-code-sm transition-control opacity-0 group-hover/item:opacity-100 group-focus-visible/item:opacity-100',
   {
     variants: { disabled: { true: 'text-disabled-text', false: 'text-text-tertiary' } },
     defaultVariants: { disabled: false },
@@ -115,5 +115,5 @@ export type FloatingBarVariantProps = VariantProps<typeof floatingBarVariants>;
 
 /** The count on an item: a small neutral pill on the top end corner, above the icon. One emphasis: the pill fill, no ring. */
 export const floatingBarBadgeVariants = cva(
-  'pointer-events-none absolute -top-0.5 -end-0.5 grid h-3.5 min-w-3.5 place-items-center rounded-full bg-neutral-solid px-0.5 font-ui text-micro font-semibold tabular-nums text-neutral-on',
+  'pointer-events-none absolute -top-2 -end-2 grid h-14 min-w-14 place-items-center rounded-full bg-neutral-solid px-2 font-ui text-caption font-semibold tabular-nums text-neutral-on',
 );

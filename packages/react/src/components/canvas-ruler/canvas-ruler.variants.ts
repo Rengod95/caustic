@@ -6,28 +6,28 @@ import { cva, type VariantProps } from 'class-variance-authority';
  * corner block with it.
  */
 export const canvasRulerVariants = cva(
-  'pointer-events-none absolute overflow-hidden bg-material-thick font-mono text-mono-ruler text-text-tertiary backdrop-blur-ultrathin',
+  'pointer-events-none absolute overflow-hidden bg-material-thick font-mono text-code-sm text-text-tertiary backdrop-blur-ultrathin',
   {
     variants: {
       orientation: {
         horizontal:
-          'top-0 right-0 left-control-2xs z-10 h-control-2xs border-b border-border-default bg-no-repeat [background-image:repeating-linear-gradient(90deg,var(--cs-color-border-strong)_0_1px,transparent_1px_calc(var(--spacing)*2.5)),repeating-linear-gradient(90deg,var(--cs-color-text-tertiary)_0_1px,transparent_1px_calc(var(--spacing)*25))] [background-position:0_100%,0_100%] [background-size:100%_5px,100%_9px]',
+          'top-0 right-0 left-control-2xs z-10 h-control-2xs border-b border-border-default bg-no-repeat [background-image:repeating-linear-gradient(90deg,var(--cs-color-border-strong)_0_1px,transparent_1px_calc(var(--spacing) * 10)),repeating-linear-gradient(90deg,var(--cs-color-text-tertiary)_0_1px,transparent_1px_calc(var(--spacing) * 100))] [background-position:0_100%,0_100%] [background-size:100%_5px,100%_9px]',
         vertical:
-          'top-control-2xs bottom-0 left-0 z-10 w-control-2xs border-r border-border-default bg-no-repeat [background-image:repeating-linear-gradient(180deg,var(--cs-color-border-strong)_0_1px,transparent_1px_calc(var(--spacing)*2.5)),repeating-linear-gradient(180deg,var(--cs-color-text-tertiary)_0_1px,transparent_1px_calc(var(--spacing)*25))] [background-position:100%_0,100%_0] [background-size:5px_100%,9px_100%]',
+          'top-control-2xs bottom-0 left-0 z-10 w-control-2xs border-r border-border-default bg-no-repeat [background-image:repeating-linear-gradient(180deg,var(--cs-color-border-strong)_0_1px,transparent_1px_calc(var(--spacing) * 10)),repeating-linear-gradient(180deg,var(--cs-color-text-tertiary)_0_1px,transparent_1px_calc(var(--spacing) * 100))] [background-position:100%_0,100%_0] [background-size:5px_100%,9px_100%]',
         corner: 'top-0 left-0 z-20 size-control-2xs border-r border-b border-border-default',
       },
-      radius: { none: '', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+      radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
       shadow: { 'none': '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
       size: { xs: '', sm: '', md: '', lg: '' },
     },
     compoundVariants: [
-      { orientation: 'horizontal', size: 'xs', class: 'left-4 h-4' },
+      { orientation: 'horizontal', size: 'xs', class: 'left-16 h-16' },
       { orientation: 'horizontal', size: 'sm', class: 'left-control-compact-2xs h-control-compact-2xs' },
       { orientation: 'horizontal', size: 'lg', class: 'left-control-xs h-control-xs' },
-      { orientation: 'vertical', size: 'xs', class: 'top-4 w-4' },
+      { orientation: 'vertical', size: 'xs', class: 'top-16 w-16' },
       { orientation: 'vertical', size: 'sm', class: 'top-control-compact-2xs w-control-compact-2xs' },
       { orientation: 'vertical', size: 'lg', class: 'top-control-xs w-control-xs' },
-      { orientation: 'corner', size: 'xs', class: 'size-4' },
+      { orientation: 'corner', size: 'xs', class: 'size-16' },
       { orientation: 'corner', size: 'sm', class: 'size-control-compact-2xs' },
       { orientation: 'corner', size: 'lg', class: 'size-control-xs' },
     ],
@@ -41,8 +41,8 @@ export type CanvasRulerVariantProps = VariantProps<typeof canvasRulerVariants>;
 export const canvasRulerMarkVariants = cva('absolute', {
   variants: {
     orientation: {
-      horizontal: 'top-0.5 left-(--at)',
-      vertical: 'top-(--at) left-0.5 rotate-180 [writing-mode:vertical-rl]',
+      horizontal: 'top-2 left-(--at)',
+      vertical: 'top-(--at) left-2 rotate-180 [writing-mode:vertical-rl]',
       corner: 'hidden',
     },
   },
@@ -75,11 +75,11 @@ export const canvasRulerBandVariants = cva('absolute bg-canvas-marquee text-canv
  * Range end values (owner B): the selection's start and end in the band colour (currentColor), set just outside each
  * end on the strip fill so the regular numbers under them drop out. Vertical labels read bottom-to-top like the marks.
  */
-export const canvasRulerBandLabelVariants = cva('absolute bg-material-thick font-mono text-mono-ruler whitespace-nowrap text-current', {
+export const canvasRulerBandLabelVariants = cva('absolute bg-material-thick font-mono text-code-sm whitespace-nowrap text-current', {
   variants: {
     orientation: {
-      horizontal: 'top-0.5 px-0.5',
-      vertical: 'left-0.5 rotate-180 py-0.5 [writing-mode:vertical-rl]',
+      horizontal: 'top-2 px-2',
+      vertical: 'left-2 rotate-180 py-2 [writing-mode:vertical-rl]',
       corner: 'hidden',
     },
     edge: { start: '', end: '' },

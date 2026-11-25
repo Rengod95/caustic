@@ -6,7 +6,7 @@ import { cva } from 'class-variance-authority';
  * = the column corners; shadow is applied to the figure by ContextAnalytics with shadowClass. The series colours are data
  * (the `series` axis), never the tone.
  */
-export const contextAnalyticsVariants = cva('m-0 grid gap-3.5 font-ui', {
+export const contextAnalyticsVariants = cva('m-0 grid gap-14 font-ui', {
   variants: {
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     variant: { solid: '', soft: '', outline: '', ghost: '' },
@@ -18,8 +18,8 @@ export const contextAnalyticsVariants = cva('m-0 grid gap-3.5 font-ui', {
 });
 
 /** 12 columns, 4px gap, aligned to the bottom; 80px high at md (48 · 64 · 80 · 80). */
-export const contextAnalyticsRounds = cva('grid grid-cols-12 items-end gap-1', {
-  variants: { roundsSize: { xs: 'h-12', sm: 'h-16', md: 'h-rounds-h', lg: 'h-rounds-h' } },
+export const contextAnalyticsRounds = cva('grid grid-cols-12 items-end gap-4', {
+  variants: { roundsSize: { xs: 'h-48', sm: 'h-64', md: 'h-rounds-h', lg: 'h-rounds-h' } },
   defaultVariants: { roundsSize: 'md' },
 });
 
@@ -48,7 +48,7 @@ export const contextAnalyticsRound = cva('relative block h-[var(--ca-h)] w-full 
 /** Output share, filled from the bottom of the column. Its height (a percentage of the column) arrives as --ca-out. */
 export const contextAnalyticsRoundOut = cva('absolute inset-x-0 bottom-0 block h-[var(--ca-out)] rounded-[inherit] bg-chart-1 transition-[height] duration-base ease-standard');
 
-export const contextAnalyticsSummary = cva('flex items-center justify-between text-footnote');
+export const contextAnalyticsSummary = cva('flex items-center justify-between text-small');
 
 export const contextAnalyticsSummaryRound = cva('text-text-tertiary');
 
@@ -63,8 +63,8 @@ export const contextAnalyticsSummaryShare = cva('tabular-nums', {
 });
 
 /** Stacked bar: 2px gap, fully rounded, clipped; 10px at md (6 · 8 · 10 · 12). */
-export const contextAnalyticsComposition = cva('flex gap-0.5 overflow-hidden rounded-full', {
-  variants: { barSize: { xs: 'h-1.5', sm: 'h-2', md: 'h-2.5', lg: 'h-3' } },
+export const contextAnalyticsComposition = cva('flex gap-2 overflow-hidden rounded-full', {
+  variants: { barSize: { xs: 'h-6', sm: 'h-8', md: 'h-10', lg: 'h-12' } },
   defaultVariants: { barSize: 'md' },
 });
 
@@ -82,11 +82,11 @@ export const contextAnalyticsSegment = cva('block h-full transition-[width] dura
   defaultVariants: { series: 'scene' },
 });
 
-export const contextAnalyticsLegend = cva('m-0 flex list-none flex-wrap gap-3 p-0 text-ui-xs text-text-secondary');
+export const contextAnalyticsLegend = cva('m-0 flex list-none flex-wrap gap-12 p-0 text-caption text-text-secondary');
 
-export const contextAnalyticsLegendItem = cva('inline-flex items-center gap-1.25');
+export const contextAnalyticsLegendItem = cva('inline-flex items-center gap-6');
 
-export const contextAnalyticsLegendSwatch = cva('block size-2 rounded-2xs', {
+export const contextAnalyticsLegendSwatch = cva('block size-8 rounded-xs', {
   variants: {
     series: {
       scene: 'bg-chart-1',

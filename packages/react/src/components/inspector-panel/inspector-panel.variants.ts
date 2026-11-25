@@ -46,7 +46,7 @@ export const inspectorPanelVariants = cva('w-full overflow-clip rounded-panel bg
 /** Common radius / shadow (lib/common-props) of the frame; unset keeps the panel radius and elevation 3. */
 export const inspectorPanelFrameVariants = cva('', {
   variants: {
-    radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full', panel: '' },
+    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full', panel: '' },
     shadow: { none: 'shadow-none', '1': 'shadow-1', '2': 'shadow-2', '3': '', '4': 'shadow-4', '5': 'shadow-5' },
   },
   defaultVariants: { radius: 'panel', shadow: '3' },
@@ -54,14 +54,14 @@ export const inspectorPanelFrameVariants = cva('', {
 
 /** A section: padding and row gap step with the panel size (md = 12 / 8, today). It inherits the panel fill for its sticky header. */
 export const inspectorSectionVariants = cva('grid content-start bg-inherit border-b border-border-subtle last:border-b-0', {
-  variants: { size: { xs: 'gap-1.5 p-2', sm: 'gap-2 p-2.5', md: 'gap-2 p-3', lg: 'gap-3 p-4' } },
+  variants: { size: { xs: 'gap-6 p-8', sm: 'gap-8 p-10', md: 'gap-8 p-12', lg: 'gap-12 p-16' } },
   defaultVariants: { size: 'md' },
 });
 
 // The header sticks to the top of the scrolling inspector while its section is on screen (owner 2026-10-27, A), on the
 // panel fill (inherited through the section: surface.base by default), above the section's controls.
 export const inspectorSectionHeaderVariants = cva('sticky top-0 z-30 flex items-center justify-between bg-inherit font-semibold', {
-  variants: { size: { xs: 'text-micro', sm: 'text-hint', md: 'text-hint', lg: 'text-ui-sm' } },
+  variants: { size: { xs: 'text-caption font-semibold', sm: 'text-caption', md: 'text-caption', lg: 'text-small font-medium' } },
   defaultVariants: { size: 'md' },
 });
 
@@ -81,7 +81,7 @@ export const inspectorSectionHeaderToneVariants = cva('', {
  * text.tertiary, so a section reads as a different layer from the field labels. Every size uses the caption role; a
  * hued panel tone colours it with the tone text. PropertyStack's title uses the same classes.
  */
-export const inspectorSectionTitleVariants = cva('text-caption uppercase', {
+export const inspectorSectionTitleVariants = cva('text-caption font-medium uppercase', {
   variants: {
     tone: {
       neutral: 'text-text-tertiary', accent: 'text-accent-text', success: 'text-success-text', warning: 'text-warning-text',
@@ -91,4 +91,4 @@ export const inspectorSectionTitleVariants = cva('text-caption uppercase', {
   defaultVariants: { tone: 'neutral' },
 });
 
-export const inspectorSectionActionsVariants = cva('flex items-center gap-0.5');
+export const inspectorSectionActionsVariants = cva('flex items-center gap-2');

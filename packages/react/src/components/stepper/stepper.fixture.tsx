@@ -34,7 +34,7 @@ export default defineFixture({
     if (p.variant === 'checklist') {
       // A state probe passes value: the statuses then follow it (value 1 = the first step now).
       const steps = p.value != null ? checklist.map(({ status: _s, ...s }) => s) : checklist;
-      return <div className="w-100"><Stepper title="Build checkout flow" countLabel={countLabel} statusLabels={statusLabels} steps={steps} {...p} /></div>;
+      return <div className="w-400"><Stepper title="Build checkout flow" countLabel={countLabel} statusLabels={statusLabels} steps={steps} {...p} /></div>;
     }
     return p.orientation === 'vertical'
       ? <Stepper value={2} steps={vertical} {...p} />

@@ -17,8 +17,8 @@ export const angleDialVariants = cva(
       variant: { solid: '', soft: '', outline: '', ghost: '' },
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       radius: {
-        none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg',
-        xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: '',
+        none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
+        xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: '',
       },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
       size: { xs: 'size-control-xs', sm: 'size-control-sm', md: 'size-control-md', lg: 'size-control-lg' },
@@ -65,18 +65,18 @@ const markTone = {
 // While the dial has keyboard focus the needle and hub take accent.graphic (owner 2026-10-27, proposal B): the part that
 // answers the arrow keys is marked, not only ringed.
 export const angleDialNeedleVariants = cva(
-  'pointer-events-none absolute top-1/2 left-1/2 h-0.5 origin-left rounded-2xs transition-colors duration-quick ease-standard group-focus-visible/dial:bg-accent-graphic in-data-[disabled]:bg-disabled-text [transform:rotate(calc(var(--dial-angle)_-_90deg))]',
+  'pointer-events-none absolute top-1/2 left-1/2 h-2 origin-left rounded-xs transition-colors duration-quick ease-standard group-focus-visible/dial:bg-accent-graphic in-data-[disabled]:bg-disabled-text [transform:rotate(calc(var(--dial-angle)_-_90deg))]',
   {
     variants: {
       tone: markTone,
-      size: { xs: 'w-2', sm: 'w-2', md: 'w-2.5', lg: 'w-3.5' },
+      size: { xs: 'w-8', sm: 'w-8', md: 'w-10', lg: 'w-14' },
     },
     defaultVariants: { tone: 'neutral', size: 'md' },
   },
 );
 
 export const angleDialHubVariants = cva(
-  'pointer-events-none absolute top-1/2 left-1/2 size-1 -translate-1/2 rounded-full transition-colors duration-quick ease-standard group-focus-visible/dial:bg-accent-graphic in-data-[disabled]:bg-disabled-text',
+  'pointer-events-none absolute top-1/2 left-1/2 size-4 -translate-1/2 rounded-full transition-colors duration-quick ease-standard group-focus-visible/dial:bg-accent-graphic in-data-[disabled]:bg-disabled-text',
   { variants: { tone: markTone }, defaultVariants: { tone: 'neutral' } },
 );
 
@@ -85,10 +85,10 @@ export const angleDialHubVariants = cva(
 export const angleDialTickVariants = cva('pointer-events-none absolute bg-border-strong in-data-[disabled]:bg-disabled-border', {
   variants: {
     at: {
-      0: 'top-0.5 left-1/2 h-0.75 w-px -translate-x-1/2',
-      90: 'top-1/2 right-0.5 h-px w-0.75 -translate-y-1/2',
-      180: 'bottom-0.5 left-1/2 h-0.75 w-px -translate-x-1/2',
-      270: 'top-1/2 left-0.5 h-px w-0.75 -translate-y-1/2',
+      0: 'top-2 left-1/2 h-3 w-px -translate-x-1/2',
+      90: 'top-1/2 right-2 h-px w-3 -translate-y-1/2',
+      180: 'bottom-2 left-1/2 h-3 w-px -translate-x-1/2',
+      270: 'top-1/2 left-2 h-px w-3 -translate-y-1/2',
     },
   },
   defaultVariants: { at: 0 },

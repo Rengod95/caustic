@@ -8,7 +8,7 @@ import { cva } from 'class-variance-authority';
 // text size (input variants below), tone = the usage ring arc (usage variants below); radius is applied by Composer with
 // radiusClass after these classes.
 export const composerVariants = cva([
-  'grid cursor-text rounded-2xl',
+  'grid cursor-text rounded-md',
   'transition-control',
   // Disabled is a colour, not opacity: the box takes the disabled fill and edge (the elevation is kept) and the context
   // chips drop to the disabled text and edge (they are inert, not disabled); the tone drops out.
@@ -45,7 +45,7 @@ export const composerVariants = cva([
       '4': '[--composer-elev:var(--cs-elevation-4)]',
       '5': '[--composer-elev:var(--cs-elevation-5)]',
     },
-    size: { xs: 'gap-1 p-1', sm: 'gap-1.5 p-1.5', md: 'gap-1.5 p-2', lg: 'gap-2 p-2.5' },
+    size: { xs: 'gap-4 p-4', sm: 'gap-6 p-6', md: 'gap-6 p-8', lg: 'gap-8 p-10' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     radius: { none: '', '2xs': '', xs: '', sm: '', md: '', lg: '', xl: '', '2xl': '', '3xl': '', '4xl': '', full: '' },
   },
@@ -53,9 +53,9 @@ export const composerVariants = cva([
 });
 
 export const composerInputVariants = cva(
-  'block w-full resize-none border-0 bg-transparent px-1.5 py-1 text-text-primary outline-none placeholder:text-text-placeholder disabled:text-disabled-text disabled:placeholder:text-disabled-text',
+  'block w-full resize-none border-0 bg-transparent px-6 py-4 text-text-primary outline-none placeholder:text-text-placeholder disabled:text-disabled-text disabled:placeholder:text-disabled-text',
   {
-    variants: { inputSize: { xs: 'text-ui-sm', sm: 'text-ui', md: 'text-ui-md-relaxed', lg: 'text-body' } },
+    variants: { inputSize: { xs: 'text-small font-medium', sm: 'text-body', md: 'text-body', lg: 'text-prose' } },
     defaultVariants: { inputSize: 'md' },
   },
 );
@@ -63,15 +63,15 @@ export const composerInputVariants = cva(
 /** Type hierarchy (owner, 2026-10-27): the prompt is the one primary text; the context chips are supporting information
  *  (secondary label, tertiary glyph from the chip itself); the model trigger is metadata (tertiary). The disabled rules on
  *  the box are more specific and still win. */
-export const composerContextVariants = cva('flex flex-wrap gap-1.5 [&_[data-slot=chip]]:text-text-secondary');
+export const composerContextVariants = cva('flex flex-wrap gap-6 [&_[data-slot=chip]]:text-text-secondary');
 
 /** The observing band above the bar: an inset well with the eye glyph and one line of secondary text. */
-export const composerLockedVariants = cva('flex items-center gap-1.5 rounded-lg bg-bg-inset px-2 py-1.5 text-ui-sm text-text-secondary [&_svg]:size-icon-sm [&_svg]:shrink-0');
+export const composerLockedVariants = cva('flex items-center gap-6 rounded-md bg-bg-inset px-8 py-6 text-small font-medium text-text-secondary [&_svg]:size-icon-sm [&_svg]:shrink-0');
 
-export const composerBarVariants = cva('flex items-center gap-1');
+export const composerBarVariants = cva('flex items-center gap-4');
 
 export const composerModelVariants = cva(
-  'inline-flex h-control-inline cursor-pointer items-center gap-1 rounded-md pl-2 pr-1.5 text-ui-sm text-text-tertiary outline-none transition-control press hover:bg-neutral-hover hover:text-text-primary disabled:text-disabled-text focus-visible:shadow-focus [&_svg]:size-icon-sm',
+  'inline-flex h-control-inline cursor-pointer items-center gap-4 rounded-sm pl-8 pr-6 text-small font-medium text-text-tertiary outline-none transition-control press hover:bg-neutral-hover hover:text-text-primary disabled:text-disabled-text focus-visible:shadow-focus [&_svg]:size-icon-sm',
 );
 
 /** The usage ring: track in neutral.track, the arc in the tone's solid (the svg colour); disabled.text when disabled.

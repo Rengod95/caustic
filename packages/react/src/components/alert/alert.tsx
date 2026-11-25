@@ -80,7 +80,7 @@ export function Alert({
       <span data-slot="alert-icon" aria-hidden="true" className={cn(alertIcon({ tone: t, variant, size }))}>{icon ?? defaultIcon[t]}</span>
       <div data-slot="alert-body" className={alertBody({ layout: l, emphasis, variant, tone: t })}>{children}</div>
       {hasAction && (
-        <div data-slot="alert-action" className="flex flex-none items-center gap-1.5">
+        <div data-slot="alert-action" className="flex flex-none items-center gap-6">
           {actions?.map((a, i) => {
             // Tone-matched: primary = tone solid, the rest tone soft; a solid alert takes the raised neutral button.
             const tv = v === 'solid' ? { tone: 'neutral' as const, variant: 'outline' as const } : { tone: t, variant: a.primary ? 'solid' as const : 'soft' as const };

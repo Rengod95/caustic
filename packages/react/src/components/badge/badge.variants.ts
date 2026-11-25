@@ -10,7 +10,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 // padding, 6px gap, hint type at md and ui-sm at lg (Badge passes radius md unless one is given). Padding sits in compounds
 // so the two forms never stack px with ps/pe.
 export const badgeVariants = cva(
-  'inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full font-ui font-medium',
+  'inline-flex shrink-0 items-center gap-4 whitespace-nowrap rounded-full font-ui font-medium',
   {
     variants: {
       tone: {
@@ -24,25 +24,25 @@ export const badgeVariants = cva(
       },
       variant: { solid: '', soft: '', outline: '', ghost: '' },
       radius: {
-        none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg',
-        xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: '',
+        none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
+        xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: '',
       },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
       size: {
-        xs: 'h-control-compact-2xs text-micro',
-        sm: 'h-control-2xs text-hint',
-        md: 'h-control-xs text-ui-sm',
-        lg: 'h-control-sm text-ui',
+        xs: 'h-control-compact-2xs text-caption font-semibold',
+        sm: 'h-control-2xs text-caption',
+        md: 'h-control-xs text-small font-medium',
+        lg: 'h-control-sm text-body',
       },
-      lead: { false: '', true: 'gap-1.5 ps-1 pe-2' },
+      lead: { false: '', true: 'gap-6 ps-4 pe-8' },
     },
     compoundVariants: [
-      { lead: false, size: 'xs', className: 'px-1.5' },
-      { lead: false, size: 'sm', className: 'px-1.75' },
-      { lead: false, size: 'md', className: 'px-2' },
-      { lead: false, size: 'lg', className: 'px-2.5' },
-      { lead: true, size: 'md', className: 'text-hint' },
-      { lead: true, size: 'lg', className: 'text-ui-sm' },
+      { lead: false, size: 'xs', className: 'px-6' },
+      { lead: false, size: 'sm', className: 'px-8' },
+      { lead: false, size: 'md', className: 'px-8' },
+      { lead: false, size: 'lg', className: 'px-10' },
+      { lead: true, size: 'md', className: 'text-caption' },
+      { lead: true, size: 'lg', className: 'text-small font-medium' },
       { variant: 'solid', tone: 'neutral', className: 'bg-ink-solid text-ink-on' },
       { variant: 'solid', tone: 'accent', className: 'bg-accent-solid text-accent-on' },
       { variant: 'solid', tone: 'success', className: 'bg-success-solid text-success-on' },
@@ -75,7 +75,7 @@ export type BadgeVariantProps = VariantProps<typeof badgeVariants>;
  * The leading status dot: the tone graphic step (the mark colour used everywhere else), not the text step. On a solid
  * badge it stays the on colour (currentColor), since the graphic would sink into the solid fill.
  */
-export const badgeDotVariants = cva('size-1.5 shrink-0 rounded-full', {
+export const badgeDotVariants = cva('size-6 shrink-0 rounded-full', {
   variants: {
     tone: {
       neutral: 'bg-neutral-graphic', accent: 'bg-accent-graphic', success: 'bg-success-graphic', warning: 'bg-warning-graphic',
@@ -112,7 +112,7 @@ export const badgeIconVariants = cva('inline-flex shrink-0 [&_svg]:size-full', {
  * (neutral.solid when neutral); ghost = text only.
  */
 export const badgeMonoVariants = cva(
-  'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md font-mono text-text-primary',
+  'inline-flex shrink-0 items-center gap-6 whitespace-nowrap rounded-sm font-mono text-text-primary',
   {
     variants: {
       tone: {
@@ -131,13 +131,13 @@ export const badgeMonoVariants = cva(
         ghost: 'bg-transparent',
       },
       size: {
-        xs: 'h-4.5 gap-1 pl-0.5 pr-1 font-mono text-mono-sm',
-        sm: 'h-control-2xs pl-0.75 pr-1.5 text-mono-md',
-        md: 'h-control-xs pl-1 pr-2 text-mono-md',
-        lg: 'h-control-sm pl-1.25 pr-2.5 text-mono-md',
+        xs: 'h-18 gap-4 pl-2 pr-4 font-mono text-code-sm',
+        sm: 'h-control-2xs pl-4 pr-6 text-code-sm',
+        md: 'h-control-xs pl-4 pr-8 text-code-sm',
+        lg: 'h-control-sm pl-6 pr-10 text-code-sm',
       },
       // md is the form's own corner (''); every other key sets that token.
-      radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: '', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: '', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     },
     defaultVariants: { tone: 'neutral', variant: 'soft', radius: 'full', shadow: 'none', size: 'sm' },
@@ -162,11 +162,11 @@ export const badgeMonoLabelClass = 'min-w-0 max-w-(--cs-size-graph-node-w) overf
  * grade reads as a badge and not as part of the label. On a solid badge it turns the other way (soft fill, tone text) so
  * it still stands out. Neutral uses ink, like the neutral solid badge. 16px tall (14 at xs).
  */
-export const badgeLeadVariants = cva('inline-flex items-center rounded-xs px-1 text-micro', {
+export const badgeLeadVariants = cva('inline-flex items-center rounded-xs px-4 text-caption font-semibold', {
   variants: {
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     on: { solid: '', soft: '', outline: '', ghost: '' },
-    size: { xs: 'h-3.5', sm: 'h-icon-md', md: 'h-icon-md', lg: 'h-icon-md' },
+    size: { xs: 'h-14', sm: 'h-icon-md', md: 'h-icon-md', lg: 'h-icon-md' },
   },
   compoundVariants: [
     { on: ['soft', 'outline', 'ghost'], tone: 'neutral', className: 'bg-ink-solid text-ink-on' },

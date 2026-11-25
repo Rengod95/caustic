@@ -30,7 +30,7 @@ export function AgentWorkArea({ scanning = true, radius, rect, tone, variant, sh
   // The rim sits 3px outside the object, so its radius is the object's plus 3 (the scaled 2xl token by default).
   // A token radius is a class (agentWorkAreaVariants); the deprecated px number keeps the custom properties.
   const px = typeof radius === 'number' ? radius : undefined;
-  const vars = { '--rim-r': px !== undefined ? `${px + 3}px` : 'calc(var(--cs-radius-2xl) + 3px)', ...(px !== undefined ? { '--obj-r': `${px}px` } : null) } as CSSProperties;
+  const vars = { '--rim-r': px !== undefined ? `${px + 3}px` : 'calc(var(--cs-radius-md) + 3px)', ...(px !== undefined ? { '--obj-r': `${px}px` } : null) } as CSSProperties;
   return (
     <div
       aria-hidden

@@ -13,7 +13,7 @@ export default defineSpec({
     { name: 'indicator', el: 'span', parent: 'item', required: false, description: '8px (space-2) dot when selected (owner 2026-10-28; was 7px).' },
     { name: 'label', el: 'label', parent: 'root', required: false, description: 'Wraps an item with its text. With a description it aligns to the top (items-start) so the circle sits level with the first line, and the text may wrap.' },
     { name: 'name', el: 'span', parent: 'label', required: false, description: 'Item with a description only: the name line; the chosen item takes medium weight (with the dot, DP-44).' },
-    { name: 'description', el: 'span', parent: 'label', required: false, description: 'Item with a description only: a quiet second line under the name, text.tertiary, text-hint, 2px under the name; dims with a disabled item.' },
+    { name: 'description', el: 'span', parent: 'label', required: false, description: 'Item with a description only: a quiet second line under the name, text.tertiary, text-caption, 2px under the name; dims with a disabled item.' },
   ],
   variants: {
     tone: { values: ['neutral', 'accent', 'success', 'warning', 'danger', 'info', 'agent'], default: 'accent', description: 'Colour family of the checked circle (default accent). Set on the group; every item reads it.' },

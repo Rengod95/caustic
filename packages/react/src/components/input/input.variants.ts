@@ -13,7 +13,7 @@ import { cva } from 'class-variance-authority';
 // and the hover (ghost). Focus, invalid and disabled are the same in every tone.
 export const inputVariants = cva(
   [
-    'flex min-w-0 cursor-text items-center gap-2 text-text-tertiary transition-control',
+    'flex min-w-0 cursor-text items-center gap-8 text-text-tertiary transition-control',
     'data-[invalid]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-border-strong)] data-[invalid]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-border-strong),var(--cs-focus)]',
     'data-[disabled]:pointer-events-none data-[disabled]:bg-disabled-fill data-[disabled]:text-disabled-text data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-disabled-border)]',
   ],
@@ -35,19 +35,19 @@ export const inputVariants = cva(
         sunken: 'bg-neutral-well hover:bg-neutral-hover focus-within:bg-surface-base hover:focus-within:bg-surface-base focus-within:shadow-focus-field',
       },
       size: {
-        xs: 'h-field-xs rounded-lg px-2.5 text-ui-sm',
-        sm: 'h-field-sm rounded-lg px-2.5 text-ui',
-        md: 'h-field-md rounded-xl px-3 text-ui',
-        lg: 'h-field-lg rounded-2xl px-3.5 text-body',
+        xs: 'h-field-xs rounded-md px-10 text-small font-medium',
+        sm: 'h-field-sm rounded-md px-10 text-body',
+        md: 'h-field-md rounded-md px-12 text-body',
+        lg: 'h-field-lg rounded-md px-14 text-prose',
       },
       // Add-on mode (was InputGroup): the prefix and suffix become full-height segments, so the box drops its own
       // padding and gap, stretches its items and clips the add-ons to its radius (the compound at the end wins).
       addons: { true: '', false: '' },
     },
     compoundVariants: [
-      { variant: 'sunken', size: 'sm', className: 'h-control-md rounded-lg px-2.5' },
-      { variant: 'sunken', size: 'md', className: 'h-control-md rounded-lg px-2.5' },
-      { variant: 'sunken', size: 'lg', className: 'h-control-md rounded-lg px-2.5' },
+      { variant: 'sunken', size: 'sm', className: 'h-control-md rounded-md px-10' },
+      { variant: 'sunken', size: 'md', className: 'h-control-md rounded-md px-10' },
+      { variant: 'sunken', size: 'lg', className: 'h-control-md rounded-md px-10' },
       // solid × tone
       { variant: 'solid', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-accent-border-strong)]' },
       { variant: 'solid', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-border-strong)]' },
@@ -94,7 +94,7 @@ export const inputVariants = cva(
 export const inputFrameVariants = cva('', {
   variants: {
     // Common radius / shadow (lib/common-props): the default key is the component's own look (no class).
-    radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: '', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: '', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
   defaultVariants: { radius: 'xl', shadow: 'none' },
@@ -102,21 +102,21 @@ export const inputFrameVariants = cva('', {
 
 // Icons size to 16 unless the icon sets its own size (:where keeps this default weaker than any class on the svg).
 export const inputPrefixVariants = cva('inline-flex shrink-0 items-center text-text-tertiary in-data-[disabled]:text-disabled-text [:where(&)_svg]:size-icon-md', {
-  variants: { variant: { solid: '', soft: '', outline: '', ghost: '', sunken: 'w-3 text-ui-xs font-medium' } },
+  variants: { variant: { solid: '', soft: '', outline: '', ghost: '', sunken: 'w-12 text-caption font-medium' } },
   defaultVariants: { variant: 'outline' },
 });
 // An IconButton in the suffix sits 6px closer to the edge so its hit area balances the padding.
-export const inputSuffixClass = 'inline-flex shrink-0 items-center gap-2 text-ui text-text-tertiary in-data-[disabled]:text-disabled-text [:where(&)_svg]:size-icon-md [&_[data-slot=icon-button]]:-me-1.5';
+export const inputSuffixClass = 'inline-flex shrink-0 items-center gap-8 text-body text-text-tertiary in-data-[disabled]:text-disabled-text [:where(&)_svg]:size-icon-md [&_[data-slot=icon-button]]:-me-6';
 
 // Add-ons (addons, was InputGroup's start / end) share the field fill (no fill of their own: the scheme is part of the value,
 // not a button; owner 2026-10-27, proposal A), tertiary text, set off by a subtle divider. In a disabled field the text and
 // divider take the disabled axis.
 export const inputAddonVariants = cva(
-  'flex shrink-0 items-center whitespace-nowrap border-border-subtle bg-transparent px-3 text-text-tertiary in-data-[disabled]:border-disabled-border in-data-[disabled]:text-disabled-text',
+  'flex shrink-0 items-center whitespace-nowrap border-border-subtle bg-transparent px-12 text-text-tertiary in-data-[disabled]:border-disabled-border in-data-[disabled]:text-disabled-text',
   {
     variants: {
       side: { start: 'border-e', end: 'border-s' },
-      size: { xs: 'px-2.5 text-ui-sm', sm: 'text-ui', md: 'text-ui', lg: 'text-ui' },
+      size: { xs: 'px-10 text-small font-medium', sm: 'text-body', md: 'text-body', lg: 'text-body' },
     },
     defaultVariants: { side: 'start', size: 'md' },
   },

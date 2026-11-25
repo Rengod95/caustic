@@ -139,10 +139,10 @@ export default defineFixture({
       </ListGroup>
     );
   },
-  frame: children => <div className="w-110">{children}</div>,
+  frame: children => <div className="w-440">{children}</div>,
   examples: {
     'grouped-list': () => (
-      <ListGroup className="mx-auto max-w-110">
+      <ListGroup className="mx-auto max-w-440">
         <ListGroupHeading>Workspace</ListGroupHeading>
         <List size="sm">
           <ListRow icon={<User />} tint="mint" title="Account" description="mina@orbit.co" navigates href="#" />
@@ -154,13 +154,13 @@ export default defineFixture({
           <ListRow icon={<KeyRound />} tint="slate" title="Providers" value="2 connected" navigates href="#" />
         </List>
         <ListGroupFooter>The agent never publishes without your approval.</ListGroupFooter>
-        <List size="sm" className="mt-3" aria-label="Danger zone">
+        <List size="sm" className="mt-12" aria-label="Danger zone">
           <ListRow tone="danger" title="Leave workspace" href="#" />
         </List>
       </ListGroup>
     ),
     'avatar-list': () => (
-      <List heading="Members" headingEnd="4" className="mx-auto max-w-120">
+      <List heading="Members" headingEnd="4" className="mx-auto max-w-480">
         <ListRow
           leading={<Avatar name="Mina Kang" color="coral" size="lg" presence />} title="Mina Kang" description="mina@orbit.co · editing Pricing"
           end={<Badge tone="outline" shape="square">Admin</Badge>}
@@ -177,7 +177,7 @@ export default defineFixture({
       </List>
     ),
     'media-list': () => (
-      <List size="lg" className="mx-auto max-w-120">
+      <List size="lg" className="mx-auto max-w-480">
         <ListRow href="#" thumb={<ThumbA />} title="Pricing / Desktop" description="4 frames · Mina · 2m ago" navigates />
         <ListRow href="#" thumb={<ThumbB />} duration="0:12" title="Checkout prototype" description="Recording · Jun · 1h ago" navigates />
         <ListRow
@@ -187,7 +187,7 @@ export default defineFixture({
       </List>
     ),
     'section-header-in-a-list': () => (
-      <div className="mx-auto grid w-full max-w-110 gap-5">
+      <div className="mx-auto grid w-full max-w-440 gap-20">
         <SectionHeader size="sm" title="Today" action={<Badge>3</Badge>} />
         <List size="sm" aria-label="Today">
           <ListRow href="#" icon={<Frame />} tint="mint" title="Pricing / Desktop" description="Caustic applied spacing" value="2:41" navigates />
@@ -201,7 +201,7 @@ export default defineFixture({
     ),
     // ── Former ListSelection (selectionMode)
     'list-selection-selection-list': () => (
-      <div className="grid w-full grid-cols-2 items-start gap-3.5">
+      <div className="grid w-full grid-cols-2 items-start gap-14">
         <List heading="Appearance" selectionMode="single" defaultValue="dark">
           <ListRow itemValue="light" title="Light" />
           <ListRow itemValue="dark" title="Dark" />
@@ -215,7 +215,7 @@ export default defineFixture({
       </div>
     ),
     'list-selection-radio-indicator': () => (
-      <div className="mx-auto w-full max-w-96">
+      <div className="mx-auto w-full max-w-384">
         <List heading="Appearance" selectionMode="single" indicator="radio" defaultValue="dark">
           <ListRow itemValue="light" title="Light" />
           <ListRow itemValue="dark" title="Dark" />
@@ -225,10 +225,10 @@ export default defineFixture({
     ),
     // ── Former ListReorder (reorderable)
     'list-reorder-reorderable-list': () => (
-      <List {...labels} reorderable heading="Theme priority" numbered className="mx-auto max-w-120">
+      <List {...labels} reorderable heading="Theme priority" numbered className="mx-auto max-w-480">
         <ListRow
           itemValue="lagoon" title="Lagoon" description="Default"
-          end={<span aria-hidden className="size-3 rounded-full bg-accent-solid" />}
+          end={<span aria-hidden className="size-12 rounded-full bg-accent-solid" />}
         />
         <ListRow itemValue="lagoon-dark" title="Lagoon Dark" description="Inherits Lagoon" />
         <ListRow itemValue="orbit-brand" title="Orbit Brand" description="Imported" />
@@ -237,7 +237,7 @@ export default defineFixture({
     ),
     // ── Former ListActions (rowActions)
     'list-actions-row-actions': () => (
-      <div className="grid w-full grid-cols-2 items-start gap-3.5">
+      <div className="grid w-full grid-cols-2 items-start gap-14">
         <List heading="Swipe left" rowActions="swipe">
           <ListRow
             leading={<Avatar name="Mina Kang" color="coral" size="lg" />} title="Mina commented"

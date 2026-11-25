@@ -52,7 +52,7 @@ export function Popover({ trigger = 'click', size, tone, variant, radius, shadow
   const classes = cn(popoverVariants({ trigger, size, tone, variant, radius, shadow: shadow ?? (variant === 'ghost' ? 'none' : undefined) }), className);
   const content = (
     <TitleContext.Provider value={ctx}>
-      <div data-slot="popover-body" className="-m-1 grid min-h-0 gap-2.5 overflow-y-auto p-1">{children}</div>
+      <div data-slot="popover-body" className="-m-4 grid min-h-0 gap-10 overflow-y-auto p-4">{children}</div>
       {arrow && <span data-slot="popover-arrow" aria-hidden className={popoverArrow()} />}
     </TitleContext.Provider>
   );
@@ -101,10 +101,10 @@ export function Popover({ trigger = 'click', size, tone, variant, radius, shadow
 export function PopoverTitle({ className, ...props }: ComponentProps<'b'>) {
   const t = useContext(TitleContext);
   useEffect(() => { t?.register(true); return () => t?.register(false); }, [t?.register]);
-  return <b id={t?.id} data-slot="popover-title" className={cn('text-ui font-semibold text-text-primary', className)} {...props} />;
+  return <b id={t?.id} data-slot="popover-title" className={cn('text-body font-semibold text-text-primary', className)} {...props} />;
 }
 
 /** Secondary supporting text. */
 export function PopoverDescription({ className, ...props }: ComponentProps<'p'>) {
-  return <p data-slot="popover-description" className={cn('m-0 text-ui-dense text-text-tertiary', className)} {...props} />;
+  return <p data-slot="popover-description" className={cn('m-0 text-body text-text-tertiary', className)} {...props} />;
 }

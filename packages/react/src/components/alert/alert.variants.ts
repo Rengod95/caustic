@@ -24,7 +24,7 @@ const PAGE_EDGE = {
 } as const;
 
 export const alertVariants = cva(
-  'animate-enter items-center rounded-xl font-ui',
+  'animate-enter items-center rounded-md font-ui',
   {
     variants: {
       variant: { solid: '', soft: '', outline: '', ghost: '' },
@@ -46,26 +46,26 @@ export const alertVariants = cva(
       // Inline with both an action and a dismiss button needs a fourth grid column.
       dismissible: { true: '', false: '' },
       radius: {
-        none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg',
-        xl: '', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full',
+        none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
+        xl: '', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
       },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
       // Size steps per layout in compoundVariants: inline xs 32 · sm 40 · md 44 · lg 48; page xs 32 · sm 40 · md 48 · lg 48 ui-lg.
       size: { xs: '', sm: '', md: '', lg: '' },
     },
     compoundVariants: [
-      { layout: 'inline', size: 'xs', className: 'min-h-control-md gap-2 py-1.5 pl-2.5 text-ui-sm' },
-      { layout: 'inline', size: 'sm', className: 'min-h-control-lg gap-2 py-2 pl-3 text-ui-sm' },
-      { layout: 'inline', size: 'md', className: 'min-h-field-lg gap-2.5 py-2.5 pl-3 text-ui-dense' },
-      { layout: 'inline', size: 'lg', className: 'min-h-control-xl gap-3 py-3 pl-3.5 text-ui' },
-      { layout: 'page', size: 'xs', className: 'min-h-control-md gap-2 py-1 pl-2.5 text-ui-sm' },
-      { layout: 'page', size: 'sm', className: 'min-h-control-lg gap-2.5 py-1.5 pl-3 text-ui-sm' },
-      { layout: 'page', size: 'md', className: 'min-h-control-xl gap-3 py-2 pl-3.5 text-ui' },
-      { layout: 'page', size: 'lg', className: 'min-h-control-xl gap-3 py-3 pl-4 text-ui-lg' },
-      { layout: 'inline', trailing: true, className: 'pr-2.5' },
-      { layout: 'inline', trailing: false, className: 'pr-3' },
-      { layout: 'page', trailing: true, className: 'pr-2' },
-      { layout: 'page', trailing: false, className: 'pr-3.5' },
+      { layout: 'inline', size: 'xs', className: 'min-h-control-md gap-8 py-6 pl-10 text-small font-medium' },
+      { layout: 'inline', size: 'sm', className: 'min-h-control-lg gap-8 py-8 pl-12 text-small font-medium' },
+      { layout: 'inline', size: 'md', className: 'min-h-field-lg gap-10 py-10 pl-12 text-body' },
+      { layout: 'inline', size: 'lg', className: 'min-h-control-xl gap-12 py-12 pl-14 text-body' },
+      { layout: 'page', size: 'xs', className: 'min-h-control-md gap-8 py-4 pl-10 text-small font-medium' },
+      { layout: 'page', size: 'sm', className: 'min-h-control-lg gap-10 py-6 pl-12 text-small font-medium' },
+      { layout: 'page', size: 'md', className: 'min-h-control-xl gap-12 py-8 pl-14 text-body' },
+      { layout: 'page', size: 'lg', className: 'min-h-control-xl gap-12 py-12 pl-16 text-body font-medium' },
+      { layout: 'inline', trailing: true, className: 'pr-10' },
+      { layout: 'inline', trailing: false, className: 'pr-12' },
+      { layout: 'page', trailing: true, className: 'pr-8' },
+      { layout: 'page', trailing: false, className: 'pr-14' },
       { layout: 'inline', dismissible: true, className: 'grid-cols-[auto_minmax(0,1fr)_auto_auto]' },
       { variant: 'solid', tone: 'neutral', className: 'bg-ink-solid text-ink-on shadow-none' },
       { variant: 'solid', tone: 'accent', className: 'bg-accent-solid text-accent-on shadow-none' },

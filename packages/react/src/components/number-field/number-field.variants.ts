@@ -23,7 +23,7 @@ export const numberFieldVariants = cva([
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       // Hover stays inside each emphasis: neutral.hover on the well, solid, outline and ghost; a hue's soft steps to soft-hover 4.
       variant: { solid: 'hover:bg-neutral-hover', soft: 'focus-within:bg-surface-base hover:focus-within:bg-surface-base', outline: 'hover:bg-neutral-hover', ghost: 'hover:bg-neutral-hover' },
-    radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     size: { xs: 'h-control-xs', sm: 'h-control-sm', md: 'h-control-md', lg: 'h-control-lg' },
   },
@@ -56,9 +56,9 @@ export const numberFieldVariants = cva([
 
 /** The input: footnote figures (xs hint, lg ui); the field box draws every state. */
 export const numberFieldControlVariants = cva(
-  'h-full w-full min-w-0 flex-1 border-0 bg-transparent px-1 tabular-nums text-text-primary outline-none placeholder:italic placeholder:text-text-secondary disabled:text-disabled-text disabled:placeholder:text-disabled-text',
+  'h-full w-full min-w-0 flex-1 border-0 bg-transparent px-4 tabular-nums text-text-primary outline-none placeholder:italic placeholder:text-text-secondary disabled:text-disabled-text disabled:placeholder:text-disabled-text',
   {
-    variants: { size: { xs: 'text-hint', sm: 'text-footnote', md: 'text-footnote', lg: 'text-ui' } },
+    variants: { size: { xs: 'text-caption', sm: 'text-small', md: 'text-small', lg: 'text-body' } },
     defaultVariants: { size: 'md' },
   },
 );
@@ -66,9 +66,9 @@ export const numberFieldControlVariants = cva(
 /** The unit suffix: text.tertiary in the value's own type step (same size and line height), so it sits on the value's
  *  baseline instead of reading as a smaller hint. */
 export const numberFieldUnitVariants = cva(
-  'shrink-0 pr-2 tabular-nums text-text-tertiary in-data-[disabled]:text-disabled-text',
+  'shrink-0 pr-8 tabular-nums text-text-tertiary in-data-[disabled]:text-disabled-text',
   {
-    variants: { size: { xs: 'text-hint', sm: 'text-footnote', md: 'text-footnote', lg: 'text-ui' } },
+    variants: { size: { xs: 'text-caption', sm: 'text-small', md: 'text-small', lg: 'text-body' } },
     defaultVariants: { size: 'md' },
   },
 );
@@ -79,7 +79,7 @@ export const numberFieldUnitVariants = cva(
 // solid 7) or the hover (ghost). Focus, invalid, bound and disabled are the same in every tone and variant.
 export const numberFieldHexVariants = cva(
   [
-    'relative flex min-w-0 items-center gap-1.5 font-mono font-normal',
+    'relative flex min-w-0 items-center gap-6 font-mono font-normal',
     'transition-control',
     // Focus: neutral.well on a white or bare field, surface.base on the grey soft well (owner 2026-10-28, proposal 2).
     'focus-within:bg-neutral-well focus-within:shadow-focus-field',
@@ -100,10 +100,10 @@ export const numberFieldHexVariants = cva(
         ghost: 'bg-transparent hover:bg-neutral-hover hover:focus-within:bg-neutral-well',
       },
       size: {
-        xs: 'h-control-xs rounded-md px-1.5 font-mono text-mono-sm',
-        sm: 'h-control-sm rounded-md px-2 font-mono text-mono-md',
-        md: 'h-control-md rounded-lg px-2 font-mono text-mono-md',
-        lg: 'h-control-lg rounded-xl px-2.5 font-mono text-mono',
+        xs: 'h-control-xs rounded-sm px-6 font-mono text-code-sm',
+        sm: 'h-control-sm rounded-sm px-8 font-mono text-code-sm',
+        md: 'h-control-md rounded-md px-8 font-mono text-code-sm',
+        lg: 'h-control-lg rounded-md px-10 font-mono text-code',
       },
     },
     compoundVariants: [
@@ -144,7 +144,7 @@ export const numberFieldHexVariants = cva(
 export const numberFieldHexFrameVariants = cva('', {
   variants: {
     // Common radius / shadow (lib/common-props): the default key is the component's own look (no class).
-    radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: '', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: '', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
   defaultVariants: { radius: 'lg', shadow: 'none' },
@@ -154,7 +154,7 @@ export const numberFieldHexFrameVariants = cva('', {
 export const numberFieldHexControlVariants = cva(
   'h-full w-full min-w-0 flex-1 border-0 bg-transparent font-mono font-normal text-text-primary uppercase outline-none placeholder:text-text-secondary disabled:text-disabled-text disabled:placeholder:text-disabled-text',
   {
-    variants: { size: { xs: 'font-mono text-mono-sm', sm: 'font-mono text-mono-md', md: 'font-mono text-mono-md', lg: 'font-mono text-mono' } },
+    variants: { size: { xs: 'font-mono text-code-sm', sm: 'font-mono text-code-sm', md: 'font-mono text-code-sm', lg: 'font-mono text-code' } },
     defaultVariants: { size: 'md' },
   },
 );
@@ -172,7 +172,7 @@ export const numberFieldHexTokenVariants = cva('min-w-0 truncate text-accent-tex
 // Focus, invalid and disabled are drawn on top of every variant and never change with it.
 export const numberFieldStepperVariants = cva(
   [
-    'inline-flex items-stretch overflow-hidden rounded-xl text-ui transition-control',
+    'inline-flex items-stretch overflow-hidden rounded-md text-body transition-control',
     // Focus: neutral.well, surface.base on the grey soft fill (owner 2026-10-28, field/input proposal 2).
     'focus-within:bg-neutral-well focus-within:shadow-[var(--cs-focus-field)]',
     // The invalid edge is for an enabled field: disabled drops the tone, so a disabled invalid field shows the disabled edge.
@@ -196,9 +196,9 @@ export const numberFieldStepperVariants = cva(
         solid: 'bg-(--tone-raised) shadow-[inset_0_0_0_1px_var(--tone-raised-edge)]',
         ghost: 'bg-transparent',
       },
-      size: { xs: 'h-field-xs text-ui-sm', sm: 'h-field-sm', md: 'h-field-md', lg: 'h-field-lg text-ui-lg' },
+      size: { xs: 'h-field-xs text-small font-medium', sm: 'h-field-sm', md: 'h-field-md', lg: 'h-field-lg text-body font-medium' },
       // The default key keeps the component's own corner and shadow (''); every other key sets that token (the radiusClass / shadowClass names of common-props.ts, written out so Tailwind, which scans ./components only, generates them).
-      radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: '', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: '', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     },
     // No variant / radius default here: unset is outline and the own xl corner, resolved in number-field.tsx (the cva defaults
@@ -212,7 +212,7 @@ export const numberFieldStepButtonVariants = cva(
   'grid h-full shrink-0 place-items-center text-text-secondary transition-control hover:bg-neutral-hover hover:text-text-primary disabled:pointer-events-none disabled:text-disabled-text [&_svg]:size-icon-sm',
   {
     // Press: the icon targets at xs to md (28px tall at md) press to 0.98 like every size (press-sm and press are both 0.98).
-    variants: { size: { xs: 'w-7 press-sm', sm: 'w-8 press-sm', md: 'w-10 press-sm', lg: 'w-12 press' } },
+    variants: { size: { xs: 'w-28 press-sm', sm: 'w-32 press-sm', md: 'w-40 press-sm', lg: 'w-48 press' } },
     defaultVariants: { size: 'md' },
   },
 );
@@ -222,7 +222,7 @@ export const numberFieldStepButtonVariants = cva(
 export const numberFieldStepperControlVariants = cva(
   'h-full min-w-0 border-0 border-x border-divider-line bg-transparent text-center tabular-nums text-text-primary outline-none disabled:text-disabled-text in-data-[disabled]:border-disabled-border',
   {
-    variants: { size: { xs: 'w-12', sm: 'w-16', md: 'w-16', lg: 'w-18' } },
+    variants: { size: { xs: 'w-48', sm: 'w-64', md: 'w-64', lg: 'w-72' } },
     defaultVariants: { size: 'md' },
   },
 );

@@ -68,14 +68,14 @@ export function Field({ label, hint, hintIcon, error, warning, success, required
         {...props}
       >
         {(label || count) && (
-          <div className="flex items-baseline justify-between gap-2">
+          <div className="flex items-baseline justify-between gap-8">
             {label && (
               group
                 ? <span data-slot="field-label" id={labelId} className={cn(fieldLabelVariants({ size }))}>{label}{marks(required, optional && optionalPlacement === 'label', optionalLabel)}</span>
                 : <label data-slot="field-label" id={labelId} htmlFor={id} className={cn(fieldLabelVariants({ size }))}>{label}{marks(required, optional && optionalPlacement === 'label', optionalLabel)}</label>
             )}
-            {label && optional && optionalPlacement === 'row' && <span data-slot="field-optional-mark" className="me-auto text-hint text-text-tertiary">{optionalLabel}</span>}
-            {count && <span data-slot="field-count" className={cn('text-hint tabular-nums text-text-tertiary transition-colors duration-quick ease-standard', overLimit && 'text-danger-text')}>{count}</span>}
+            {label && optional && optionalPlacement === 'row' && <span data-slot="field-optional-mark" className="me-auto text-caption text-text-tertiary">{optionalLabel}</span>}
+            {count && <span data-slot="field-count" className={cn('text-caption tabular-nums text-text-tertiary transition-colors duration-quick ease-standard', overLimit && 'text-danger-text')}>{count}</span>}
           </div>
         )}
         {children}
@@ -96,8 +96,8 @@ export function Field({ label, hint, hintIcon, error, warning, success, required
 function marks(required: boolean, optional: boolean, optionalLabel: string | undefined) {
   return (
     <>
-      {required && <span data-slot="field-required-mark" aria-hidden className="text-ui-sm font-semibold text-required-mark">*</span>}
-      {optional && <span data-slot="field-optional-mark" className="text-hint text-text-tertiary">{optionalLabel}</span>}
+      {required && <span data-slot="field-required-mark" aria-hidden className="text-small font-semibold text-required-mark">*</span>}
+      {optional && <span data-slot="field-optional-mark" className="text-caption text-text-tertiary">{optionalLabel}</span>}
     </>
   );
 }

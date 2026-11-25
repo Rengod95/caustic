@@ -6,23 +6,23 @@ import { cva } from 'class-variance-authority';
 //   radius          the item and current-page corners (sm); shadow the current-page chip (flat).
 //   size            type and padding: xs ui-xs · sm ui-sm · md ui (own) · lg ui-lg.
 export const breadcrumbVariants = cva('flex flex-wrap items-center font-ui', {
-  variants: { size: { xs: 'gap-0.5 text-ui-xs', sm: 'gap-1 text-ui-sm', md: 'gap-1 text-ui', lg: 'gap-1.5 text-ui-lg' } },
+  variants: { size: { xs: 'gap-2 text-caption', sm: 'gap-4 text-small font-medium', md: 'gap-4 text-body', lg: 'gap-6 text-body font-medium' } },
   defaultVariants: { size: 'md' },
 });
 
 /** Item and current-page padding by size (md = the own 3px 6px). */
-const pad = { xs: 'px-1 py-0.5', sm: 'px-1.25 py-0.5', md: 'px-1.5 py-0.75', lg: 'px-2 py-1' } as const;
+const pad = { xs: 'px-4 py-2', sm: 'px-6 py-2', md: 'px-6 py-4', lg: 'px-8 py-4' } as const;
 
 /** Item and current-page radius (sm is the own radius; it adds no class). */
 const corner = {
-  none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: '', md: 'rounded-md', lg: 'rounded-lg',
-  xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full',
+  none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: '', md: 'rounded-sm', lg: 'rounded-md',
+  xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
 } as const;
 
 // The ancestor just before the current page takes text.secondary (owner 2026-10-27, A): the likeliest step back stands out
 // from the tertiary trail. Hover still lifts every item to primary.
 export const breadcrumbItem = cva(
-  'inline-flex items-center gap-1.5 rounded-sm text-text-tertiary no-underline outline-none transition-control group-data-[parent=true]/crumb:not-hover:text-text-secondary hover:bg-neutral-hover hover:text-text-primary focus-visible:shadow-focus',
+  'inline-flex items-center gap-6 rounded-sm text-text-tertiary no-underline outline-none transition-control group-data-[parent=true]/crumb:not-hover:text-text-secondary hover:bg-neutral-hover hover:text-text-primary focus-visible:shadow-focus',
   { variants: { size: pad, radius: corner }, defaultVariants: { size: 'md', radius: 'sm' } },
 );
 
@@ -44,8 +44,8 @@ export const breadcrumbCurrent = cva('rounded-sm font-medium text-text-primary',
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     size: pad,
     radius: {
-      none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: '', md: 'rounded-md', lg: 'rounded-lg',
-      xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full',
+      none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: '', md: 'rounded-sm', lg: 'rounded-md',
+      xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
     },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },

@@ -12,12 +12,12 @@ import { cva } from 'class-variance-authority';
 export const menuSurfaceVariants = cva(
   // The motion is the overlay's: a Radix content (Menu, Select, Combobox, Date picker) enters and exits with its state.
   // The transform origin is set by each primitive's own className (the variable names differ).
-  'glass min-w-menu-min rounded-2xl p-1 text-ui text-text-primary outline-none data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side',
+  'glass min-w-menu-min rounded-md p-4 text-body text-text-primary outline-none data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side',
   {
     variants: {
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       variant: { solid: 'glass-thick', soft: '', outline: 'glass-thick', ghost: 'glass-thick' },
-      radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': '', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': '', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
       shadow: { none: '[--cs-shadow:none]', '1': 'glass-shadow-1', '2': 'glass-shadow-2', '3': 'glass-shadow-3', '4': 'glass-shadow-4', '5': 'glass-shadow-5' },
     },
     compoundVariants: [
@@ -58,8 +58,8 @@ export const menuSurfaceVariants = cva(
  * heading, so the groups read at a glance; caps false is the earlier sentence-case label role, kept as the default for the
  * importers that have not moved yet (Select).
  */
-export const menuHeadingVariants = cva('mb-0.25 mt-0.75 px-2 py-1.25 text-text-tertiary', {
-  variants: { caps: { false: 'text-label', true: 'text-caption uppercase' } },
+export const menuHeadingVariants = cva('mb-2 mt-4 px-8 py-6 text-text-tertiary', {
+  variants: { caps: { false: 'text-caption font-medium', true: 'text-caption font-medium uppercase' } },
   defaultVariants: { caps: false },
 });
 
@@ -72,7 +72,7 @@ export const menuHeadingVariants = cva('mb-0.25 mt-0.75 px-2 py-1.25 text-text-t
  * Disabled is colour: a disabled selected item is disabled.fill with disabled text.
  */
 export const menuItemVariants = cva([
-  'flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-xl px-2 text-left text-ui text-text-primary outline-none transition-control',
+  'flex w-full min-w-0 cursor-pointer items-center gap-8 rounded-md px-8 text-left text-body text-text-primary outline-none transition-control',
   'hover:bg-neutral-hover data-[highlighted]:bg-neutral-hover',
   // No focus ring on items (owner 2026-10-28): Radix and the roving focus move real focus to the item under the pointer, and
   // the global :focus-visible ring drew a dark outline on hover. The highlight fill already marks the active item for
@@ -91,7 +91,7 @@ export const menuItemVariants = cva([
       info: 'text-info-text', agent: 'text-agent-text',
     },
     /** Item height and type: xs 24 · sm 28 · md 30 (menu-item) · lg 36 (compact density steps). */
-    size: { xs: 'h-control-sm text-ui-sm', sm: 'h-control-md', md: 'h-menu-item', lg: 'h-control-lg text-ui-md' },
+    size: { xs: 'h-control-sm text-small font-medium', sm: 'h-control-md', md: 'h-menu-item', lg: 'h-control-lg text-body font-medium' },
   },
   defaultVariants: { tone: 'neutral', size: 'md' },
 });
@@ -115,7 +115,7 @@ export const menuIconVariants = cva(
 );
 
 /** Trailing meta text, shortcut chord or check, pushed to the end. Tertiary (the selected item keeps it); disabled colour. */
-export const menuEndVariants = cva('ml-auto flex shrink-0 items-center gap-1 text-text-tertiary group-data-[disabled]:text-disabled-text');
+export const menuEndVariants = cva('ml-auto flex shrink-0 items-center gap-4 text-text-tertiary group-data-[disabled]:text-disabled-text');
 
 /** A 1px rule. The list gap (4px) spaces it from the rows, so it has no vertical margin of its own. */
-export const menuSeparatorVariants = cva('mx-2 h-px shrink-0 bg-border-subtle');
+export const menuSeparatorVariants = cva('mx-8 h-px shrink-0 bg-border-subtle');

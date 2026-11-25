@@ -16,14 +16,14 @@ export const radioGroupVariants = cva('flex', {
     size: { xs: '', sm: '', md: '', lg: '' },
   },
   compoundVariants: [
-    { orientation: 'horizontal', size: 'xs', className: 'gap-2' },
-    { orientation: 'horizontal', size: 'sm', className: 'gap-2.5' },
-    { orientation: 'horizontal', size: 'md', className: 'gap-3' },
-    { orientation: 'horizontal', size: 'lg', className: 'gap-4' },
-    { orientation: 'vertical', size: 'xs', className: 'gap-1' },
-    { orientation: 'vertical', size: 'sm', className: 'gap-1.5' },
-    { orientation: 'vertical', size: 'md', className: 'gap-2' },
-    { orientation: 'vertical', size: 'lg', className: 'gap-2.5' },
+    { orientation: 'horizontal', size: 'xs', className: 'gap-8' },
+    { orientation: 'horizontal', size: 'sm', className: 'gap-10' },
+    { orientation: 'horizontal', size: 'md', className: 'gap-12' },
+    { orientation: 'horizontal', size: 'lg', className: 'gap-16' },
+    { orientation: 'vertical', size: 'xs', className: 'gap-4' },
+    { orientation: 'vertical', size: 'sm', className: 'gap-6' },
+    { orientation: 'vertical', size: 'md', className: 'gap-8' },
+    { orientation: 'vertical', size: 'lg', className: 'gap-10' },
   ],
   defaultVariants: { orientation: 'vertical', size: 'md' },
 });
@@ -42,12 +42,12 @@ export const radioItemVariants = cva(
       tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       variant: { solid: 'data-[state=checked]:shadow-none', soft: '', outline: '', ghost: '' },
       radius: {
-        none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg',
-        xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full',
+        none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
+        xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
       },
       // none adds no elevation and keeps the control edge (an edge, not an elevation).
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-      size: { xs: 'size-3.5', sm: 'size-4', md: 'size-check', lg: 'size-5' },
+      size: { xs: 'size-14', sm: 'size-16', md: 'size-check', lg: 'size-20' },
     },
     compoundVariants: [
       { variant: 'solid', tone: 'neutral', className: 'text-neutral-on data-[state=checked]:bg-neutral-solid' },
@@ -84,14 +84,14 @@ export const radioItemVariants = cva(
 );
 
 export const radioIndicatorVariants = cva('animate-pop rounded-full bg-current', {
-  variants: { size: { xs: 'size-1.5', sm: 'size-1.5', md: 'size-2', lg: 'size-2.5' } },
+  variants: { size: { xs: 'size-6', sm: 'size-6', md: 'size-8', lg: 'size-10' } },
   defaultVariants: { size: 'md' },
 });
 
 // The label text dims with a disabled item (disabled.text), like the dot.
 export const radioLabelVariants = cva('inline-flex text-text-primary has-disabled:text-disabled-text', {
   variants: {
-    size: { xs: 'gap-1.5 text-ui-xs', sm: 'gap-2 text-ui-dense', md: 'gap-2.5 text-ui', lg: 'gap-3 text-ui-lg' },
+    size: { xs: 'gap-6 text-caption', sm: 'gap-8 text-body', md: 'gap-10 text-body', lg: 'gap-12 text-body font-medium' },
     // With a description the label may wrap: the circle sits level with the first line instead of the block centre.
     multiline: { true: 'items-start [&>[data-slot=radio-group-item]]:mt-px', false: 'items-center' },
   },

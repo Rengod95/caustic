@@ -286,7 +286,9 @@ root.push(v('spectrum-conic', `conic-gradient(from var(--${P}-spin, 0deg), ${sto
 root.push(v('spectrum-linear', `linear-gradient(90deg, ${stop(1)}, ${stop(2)}, ${stop(3)}, ${stop(1)})`));
 
 root.push('', '  /* space */');
-for (const [k, px] of Object.entries(T.space)) root.push(v(`space-${String(k).replace('.', '_')}`, `${px}px`));
+for (const [k, px] of Object.entries(T.space)) root.push(v(`space-${k}`, `${px}px`));
+for (const [k, px] of Object.entries(T.spaceSemantic)) root.push(v(k, `${px}px`));
+for (const [k, px] of Object.entries(T.stroke)) root.push(v(`stroke-${k}`, `${px}px`));
 root.push('', '  /* inset (container padding) */');
 for (const [k, [y, x]] of Object.entries(T.inset)) { root.push(v(`inset-${k}`, `${y}px ${x}px`)); root.push(v(`inset-${k}-y`, `${y}px`)); root.push(v(`inset-${k}-x`, `${x}px`)); }
 root.push('', '  /* radius */');
@@ -299,6 +301,7 @@ for (const [k, px] of Object.entries(T.size['control-compact'])) root.push(v(`co
 for (const [k, px] of Object.entries(T.size['field-compact'])) root.push(v(`field-compact-${k}`, `${px}px`));
 for (const [k, px] of Object.entries(T.size.component)) root.push(v(`size-${k}`, `${px}px`));
 for (const [k, px] of Object.entries(T.size.icon)) root.push(v(`icon-${k}`, `${px}px`));
+for (const [k, px] of Object.entries(T.size.row)) root.push(v(`row-${k}`, `${px}px`));
 root.push(v('hit-min', `${T.size['hit-min']}px`));
 root.push('', '  /* typography */');
 for (const [k, f] of Object.entries(T.font)) root.push(v(`font-${k}`, f));
@@ -546,8 +549,10 @@ function tailwindTheme() {
   for (const k of Object.keys(T.radius)) add(`radius-${k}`, `var(--${P}-radius-${k})`);
   add('radius-window', `var(--${P}-studio-window-radius)`); add('radius-panel', `var(--${P}-studio-panel-radius)`);
   add('radius-toolbar', `var(--${P}-studio-toolbar-radius)`); add('radius-toolbar-item', `var(--${P}-studio-toolbar-item-radius)`); add('radius-toast', `var(--${P}-studio-toast-radius)`);
-  L.push('', '  /* spacing: 4pt multiplier + named tokens */');
-  add('spacing', '4px');
+  L.push('', '  /* spacing: 1px multiplier (names are pixels) + named tokens */');
+  add('spacing', '1px');
+  for (const k of Object.keys(T.spaceSemantic)) add(`spacing-${k}`, `var(--${P}-${k})`);
+  for (const k of Object.keys(T.size.row)) add(`spacing-row-${k}`, `var(--${P}-row-${k})`);
   for (const [k] of Object.entries(T.inset)) { add(`spacing-inset-${k}-x`, `var(--${P}-inset-${k}-x)`); add(`spacing-inset-${k}-y`, `var(--${P}-inset-${k}-y)`); }
   for (const k of Object.keys(T.size.control)) add(`spacing-control-${k}`, `var(--${P}-control-${k})`);
   for (const k of Object.keys(T.size.field)) add(`spacing-field-${k}`, `var(--${P}-field-${k})`);

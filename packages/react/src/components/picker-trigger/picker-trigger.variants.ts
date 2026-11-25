@@ -16,7 +16,7 @@ import { cva } from 'class-variance-authority';
  */
 export const pickerTriggerVariants = cva([
   // group: the indicator turns on data-state=open (dropdown indicator).
-  'group flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-xl bg-surface-translucent text-left text-text-primary outline-none',
+  'group flex w-full min-w-0 cursor-pointer items-center gap-8 rounded-md bg-surface-translucent text-left text-text-primary outline-none',
   'shadow-[inset_0_0_0_1px_var(--cs-color-border-default)] transition-control press',
   'focus-visible:bg-neutral-well focus-visible:shadow-[var(--cs-focus-field)] hover:focus-visible:shadow-[var(--cs-focus-field)]',
   'data-[state=open]:shadow-[var(--cs-focus-field)] data-[state=open]:hover:shadow-[var(--cs-focus-field)]',
@@ -34,7 +34,7 @@ export const pickerTriggerVariants = cva([
       solid: 'data-[state=open]:bg-neutral-well data-[state=open]:hover:bg-neutral-well', soft: '',
       outline: 'data-[state=open]:bg-neutral-well data-[state=open]:hover:bg-neutral-well', ghost: 'data-[state=open]:bg-neutral-well data-[state=open]:hover:bg-neutral-well',
     },
-    size: { xs: 'h-field-xs px-2 text-ui-sm', sm: 'h-field-sm px-2.5 text-ui', md: 'h-field-md px-3 text-ui', lg: 'h-field-lg px-3.5 text-ui-md' },
+    size: { xs: 'h-field-xs px-8 text-small font-medium', sm: 'h-field-sm px-10 text-body', md: 'h-field-md px-12 text-body', lg: 'h-field-lg px-14 text-body font-medium' },
   },
   compoundVariants: [
     { variant: 'solid', tone: 'neutral', className: 'bg-surface-base shadow-[inset_0_0_0_1px_var(--cs-color-border-default)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]' },
@@ -48,15 +48,15 @@ export const pickerTriggerVariants = cva([
     {
       variant: 'soft',
       className: [
-        'gap-1.5 font-normal shadow-none hover:bg-neutral-hover focus-visible:bg-surface-base disabled:shadow-none',
-        '[&_[data-slot=picker-trigger-leading]]:text-text-primary [&_[data-slot=picker-trigger-indicator]]:ml-0.5 [&_[data-slot=picker-trigger-indicator]]:text-text-primary',
+        'gap-6 font-normal shadow-none hover:bg-neutral-hover focus-visible:bg-surface-base disabled:shadow-none',
+        '[&_[data-slot=picker-trigger-leading]]:text-text-primary [&_[data-slot=picker-trigger-indicator]]:ml-2 [&_[data-slot=picker-trigger-indicator]]:text-text-primary',
         '[&_[data-slot=picker-trigger-leading]_svg]:size-icon-sm',
       ],
     },
-    { variant: 'soft', size: 'xs', className: 'h-control-xs rounded-md px-2 text-ui-xs [&_[data-slot=picker-trigger-leading]_svg]:size-icon-xs [&_[data-slot=picker-trigger-indicator]_svg]:size-icon-xs' },
-    { variant: 'soft', size: 'sm', className: 'h-control-sm rounded-md px-2.5 text-ui-sm' },
-    { variant: 'soft', size: 'md', className: 'h-control-md rounded-lg px-2.5 text-ui-sm' },
-    { variant: 'soft', size: 'lg', className: 'h-control-lg rounded-xl px-3 text-ui [&_[data-slot=picker-trigger-leading]_svg]:size-icon-md [&_[data-slot=picker-trigger-indicator]_svg]:size-icon-md' },
+    { variant: 'soft', size: 'xs', className: 'h-control-xs rounded-sm px-8 text-caption [&_[data-slot=picker-trigger-leading]_svg]:size-icon-xs [&_[data-slot=picker-trigger-indicator]_svg]:size-icon-xs' },
+    { variant: 'soft', size: 'sm', className: 'h-control-sm rounded-sm px-10 text-small font-medium' },
+    { variant: 'soft', size: 'md', className: 'h-control-md rounded-md px-10 text-small font-medium' },
+    { variant: 'soft', size: 'lg', className: 'h-control-lg rounded-md px-12 text-body [&_[data-slot=picker-trigger-leading]_svg]:size-icon-md [&_[data-slot=picker-trigger-indicator]_svg]:size-icon-md' },
     { variant: 'soft', tone: 'neutral', className: 'bg-neutral-well' },
     { variant: 'soft', tone: 'accent', className: 'bg-accent-soft hover:bg-accent-soft-hover' },
     { variant: 'soft', tone: 'success', className: 'bg-success-soft hover:bg-success-soft-hover' },
@@ -88,7 +88,7 @@ export const pickerTriggerVariants = cva([
  */
 export const pickerTriggerFrameVariants = cva('', {
   variants: {
-    radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: '', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: '', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
   defaultVariants: { radius: 'xl', shadow: 'none' },

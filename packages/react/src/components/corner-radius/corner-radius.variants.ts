@@ -3,16 +3,16 @@ import { cva } from 'class-variance-authority';
 // Disabled is a colour, not opacity: the fields draw their own disabled colours; the corner glyphs take disabled text.
 // Common props (lib/common-props.ts): radius, shadow and size on the root (size steps the stack gap: the fields keep
 // their own control size); tone and variant on the preview shape, the emphasis of the part.
-export const cornerRadiusVariants = cva('group/corner-radius grid gap-3.5 font-ui', {
+export const cornerRadiusVariants = cva('group/corner-radius grid gap-14 font-ui', {
   variants: {
-    radius: { none: '', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-    size: { xs: 'gap-2', sm: 'gap-3', md: '', lg: 'gap-4' },
+    size: { xs: 'gap-8', sm: 'gap-12', md: '', lg: 'gap-16' },
   },
   defaultVariants: { radius: 'none', shadow: 'none', size: 'md' },
 });
 
-export const cornerRadiusStage = cva('flex items-center justify-center gap-3.5 rounded-xl bg-bg-inset px-3.5 py-5');
+export const cornerRadiusStage = cva('flex items-center justify-center gap-14 rounded-md bg-bg-inset px-14 py-20');
 
 // The radius is data: --r holds the border-radius shorthand derived from the value, --shape the corner-shape derived from
 // the smoothing (round at 0 %, a superellipse above; owner 2026-10-27, proposal C). It overrides the system squircle.
@@ -64,9 +64,9 @@ export const cornerRadiusShape = cva(
   },
 );
 
-export const cornerRadiusFields = cva('grid grid-cols-[1fr_1fr_auto] items-center gap-1.5');
+export const cornerRadiusFields = cva('grid grid-cols-[1fr_1fr_auto] items-center gap-6');
 
-export const cornerRadiusCorners = cva('grid grid-cols-2 gap-1.5 animate-enter');
+export const cornerRadiusCorners = cva('grid grid-cols-2 gap-6 animate-enter');
 
 // Top and left edges only, with a 6px top-left radius. The other corners mirror it.
 export const cornerRadiusGlyph = cva(

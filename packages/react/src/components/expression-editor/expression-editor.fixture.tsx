@@ -27,7 +27,7 @@ const text = {
 };
 
 const Editor = (props: Partial<ExpressionEditorProps>) => (
-  <div className="w-72"><ExpressionEditor {...text} bindings={bindings} sources={sources} defaultRaw={raw} {...props} /></div>
+  <div className="w-288"><ExpressionEditor {...text} bindings={bindings} sources={sources} defaultRaw={raw} {...props} /></div>
 );
 
 export default defineFixture({

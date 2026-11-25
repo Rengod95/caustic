@@ -10,17 +10,17 @@ import { cva, type VariantProps } from 'class-variance-authority';
  * canvas.marquee tint (marquee and draw default), solid = a 2px line, ghost = no line (handles only, or the tint only).
  * CanvasSelection picks the variant default per mode. Only handles take the pointer.
  */
-export const canvasSelectionVariants = cva('pointer-events-none absolute top-(--rect-t) left-(--rect-l) z-10 h-(--rect-h) w-(--rect-w) rounded-2xs', {
+export const canvasSelectionVariants = cva('pointer-events-none absolute top-(--rect-t) left-(--rect-l) z-10 h-(--rect-h) w-(--rect-w) rounded-xs', {
   variants: {
     mode: {
       select: 'text-canvas-selection outline-[1.5px] outline-offset-0 outline-current outline-solid',
       hover: 'text-canvas-hover shadow-[0_0_0_1.5px_currentColor]',
       marquee: 'rounded-none bg-canvas-marquee text-canvas-selection outline-1 -outline-offset-1 outline-current outline-dashed',
-      draw: 'rounded-2xs border-[1.5px] border-dashed border-current bg-canvas-marquee text-canvas-selection',
+      draw: 'rounded-xs border-[1.5px] border-dashed border-current bg-canvas-marquee text-canvas-selection',
     },
     tone: { neutral: 'text-neutral-graphic', accent: '', success: 'text-success-graphic', warning: 'text-warning-graphic', danger: 'text-danger-graphic', info: 'text-info-graphic', agent: 'text-agent-graphic' },
     variant: { outline: 'bg-transparent', soft: 'bg-canvas-marquee', solid: '', ghost: 'border-transparent shadow-none outline-0' },
-    radius: { none: 'rounded-none', '2xs': '', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+    radius: { none: 'rounded-none', '2xs': '', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { 'none': '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     size: { xs: '', sm: '', md: '', lg: '' },
   },
@@ -36,7 +36,7 @@ export const canvasSelectionVariants = cva('pointer-events-none absolute top-(--
 export type CanvasSelectionVariantProps = VariantProps<typeof canvasSelectionVariants>;
 
 /** A 7px square resize handle, centered on its corner or edge midpoint. Other sizes scale it about its centre. */
-export const canvasSelectionHandleVariants = cva('pointer-events-auto absolute size-1.75 rounded-2xs border-[1.5px] border-current bg-canvas-handle', {
+export const canvasSelectionHandleVariants = cva('pointer-events-auto absolute size-7 rounded-xs border-[1.5px] border-current bg-canvas-handle', {
   variants: { size: { xs: 'scale-70', sm: 'scale-85', md: '', lg: 'scale-130' } },
   defaultVariants: { size: 'md' },
 });
@@ -45,19 +45,19 @@ export type CanvasSelectionHandle = 'tl' | 'tm' | 'tr' | 'ml' | 'mr' | 'bl' | 'b
 
 /** Position and resize cursor per handle (static literals so the scanner sees every class). */
 export const canvasSelectionHandlePosition: Record<CanvasSelectionHandle, string> = {
-  tl: '-top-1 -left-1 cursor-nwse-resize',
-  tm: '-top-1 left-1/2 -ml-1 cursor-ns-resize',
-  tr: '-top-1 -right-1 cursor-nesw-resize',
-  ml: 'top-1/2 -left-1 -mt-1 cursor-ew-resize',
-  mr: 'top-1/2 -right-1 -mt-1 cursor-ew-resize',
-  bl: '-bottom-1 -left-1 cursor-nesw-resize',
-  bm: '-bottom-1 left-1/2 -ml-1 cursor-ns-resize',
-  br: '-right-1 -bottom-1 cursor-nwse-resize',
+  tl: '-top-4 -left-4 cursor-nwse-resize',
+  tm: '-top-4 left-1/2 -ml-4 cursor-ns-resize',
+  tr: '-top-4 -right-4 cursor-nesw-resize',
+  ml: 'top-1/2 -left-4 -mt-4 cursor-ew-resize',
+  mr: 'top-1/2 -right-4 -mt-4 cursor-ew-resize',
+  bl: '-bottom-4 -left-4 cursor-nesw-resize',
+  bm: '-bottom-4 left-1/2 -ml-4 cursor-ns-resize',
+  br: '-right-4 -bottom-4 cursor-nwse-resize',
 };
 
 /** Rotate handle: a 14px circle 26px above the top edge, joined to the box by a 12px stem. Other sizes scale the circle. */
 export const canvasSelectionRotateVariants = cva(
-  'pointer-events-auto absolute -top-6.5 left-1/2 size-icon-sm -translate-x-1/2 cursor-grab rounded-full bg-canvas-handle shadow-[0_0_0_1.5px_currentColor] after:absolute after:top-3.5 after:left-1/2 after:h-3 after:w-[1.5px] after:-translate-x-1/2 after:bg-current',
+  'pointer-events-auto absolute -top-26 left-1/2 size-icon-sm -translate-x-1/2 cursor-grab rounded-full bg-canvas-handle shadow-[0_0_0_1.5px_currentColor] after:absolute after:top-14 after:left-1/2 after:h-12 after:w-[1.5px] after:-translate-x-1/2 after:bg-current',
   {
     variants: { size: { xs: 'scale-70', sm: 'scale-85', md: '', lg: 'scale-130' } },
     defaultVariants: { size: 'md' },
@@ -70,17 +70,17 @@ export const canvasSelectionRotateVariants = cva(
  * owner 2026-10-27). The chip axes are prefixed (chip*) so they stay apart from the root axes; CanvasSelectionLabel maps
  * its tone / variant / radius / shadow / size props onto them, and CanvasSelection passes its own tone and size.
  */
-export const canvasSelectionLabelVariants = cva('absolute -bottom-6 left-1/2 inline-flex -translate-x-1/2 items-center whitespace-nowrap rounded-full font-mono', {
+export const canvasSelectionLabelVariants = cva('absolute -bottom-24 left-1/2 inline-flex -translate-x-1/2 items-center whitespace-nowrap rounded-full font-mono', {
   variants: {
     chipTone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     chipVariant: { solid: '', soft: '', outline: '', ghost: '' },
-    chipRadius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: '' },
+    chipRadius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: '' },
     chipShadow: { 'none': '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     chipSize: {
-      xs: 'h-3.5 px-1 font-mono text-mono-micro',
-      sm: 'h-4 px-1.25 font-mono text-mono-micro',
-      md: 'h-control-compact-2xs px-1.5 font-mono text-mono-sm',
-      lg: 'h-control-compact-xs px-2 font-mono text-mono-md',
+      xs: 'h-14 px-4 font-mono text-code-sm',
+      sm: 'h-16 px-6 font-mono text-code-sm',
+      md: 'h-control-compact-2xs px-6 font-mono text-code-sm',
+      lg: 'h-control-compact-xs px-8 font-mono text-code-sm',
     },
   },
   compoundVariants: [

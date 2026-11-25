@@ -16,7 +16,7 @@ export const agentWorkAreaScanClass = 'before:pointer-events-none before:absolut
  */
 export const agentWorkAreaVariants = cva(
   // The rect glides like agent-cursor (the same spring); the size moves with it so the box never changes size ahead of its place.
-  ['agent-rim pointer-events-none absolute top-(--rect-t) right-(--rect-r) bottom-(--rect-b) left-(--rect-l) z-10 h-(--rect-h) w-(--rect-w) rounded-2xl transition-[top,right,bottom,left,width,height] duration-spring ease-spring after:-inset-0.75 after:rounded-(--rim-r) after:p-0.5', agentWorkAreaScanClass],
+  ['agent-rim pointer-events-none absolute top-(--rect-t) right-(--rect-r) bottom-(--rect-b) left-(--rect-l) z-10 h-(--rect-h) w-(--rect-w) rounded-md transition-[top,right,bottom,left,width,height] duration-spring ease-spring after:-inset-3 after:rounded-(--rim-r) after:p-2', agentWorkAreaScanClass],
   {
     variants: {
       // The scan band (::before) is always mounted and fades: muted while scanning, transparent when idle. It sits before tone so a tone replaces its colour.
@@ -24,7 +24,7 @@ export const agentWorkAreaVariants = cva(
         true: 'before:opacity-(--cs-opacity-muted)',
         false: 'before:opacity-0',
       },
-      variant: { solid: 'after:p-0.75', soft: 'after:p-px', outline: '', ghost: 'after:hidden' },
+      variant: { solid: 'after:p-4', soft: 'after:p-px', outline: '', ghost: 'after:hidden' },
       tone: {
         neutral: 'before:bg-[linear-gradient(180deg,transparent,var(--cs-color-neutral-tint)_50%,transparent)]',
         accent: 'before:bg-[linear-gradient(180deg,transparent,var(--cs-color-accent-tint)_50%,transparent)]',
@@ -35,16 +35,16 @@ export const agentWorkAreaVariants = cva(
         agent: '',
       },
       radius: {
-        none: 'rounded-none after:rounded-[calc(var(--cs-radius-none)+var(--cs-space-0_75))]',
-        '2xs': 'rounded-2xs after:rounded-[calc(var(--cs-radius-2xs)+var(--cs-space-0_75))]',
-        xs: 'rounded-xs after:rounded-[calc(var(--cs-radius-xs)+var(--cs-space-0_75))]',
-        sm: 'rounded-sm after:rounded-[calc(var(--cs-radius-sm)+var(--cs-space-0_75))]',
-        md: 'rounded-md after:rounded-[calc(var(--cs-radius-md)+var(--cs-space-0_75))]',
-        lg: 'rounded-lg after:rounded-[calc(var(--cs-radius-lg)+var(--cs-space-0_75))]',
-        xl: 'rounded-xl after:rounded-[calc(var(--cs-radius-xl)+var(--cs-space-0_75))]',
+        none: 'rounded-none after:rounded-[calc(var(--cs-radius-none)+var(--cs-space-4))]',
+        '2xs': 'rounded-xs after:rounded-[calc(var(--cs-radius-xs)+var(--cs-space-4))]',
+        xs: 'rounded-xs after:rounded-[calc(var(--cs-radius-xs)+var(--cs-space-4))]',
+        sm: 'rounded-sm after:rounded-[calc(var(--cs-radius-sm)+var(--cs-space-4))]',
+        md: 'rounded-sm after:rounded-[calc(var(--cs-radius-sm)+var(--cs-space-4))]',
+        lg: 'rounded-md after:rounded-[calc(var(--cs-radius-md)+var(--cs-space-4))]',
+        xl: 'rounded-md after:rounded-[calc(var(--cs-radius-md)+var(--cs-space-4))]',
         '2xl': '',
-        '3xl': 'rounded-3xl after:rounded-[calc(var(--cs-radius-3xl)+var(--cs-space-0_75))]',
-        '4xl': 'rounded-4xl after:rounded-[calc(var(--cs-radius-4xl)+var(--cs-space-0_75))]',
+        '3xl': 'rounded-lg after:rounded-[calc(var(--cs-radius-lg)+var(--cs-space-4))]',
+        '4xl': 'rounded-xl after:rounded-[calc(var(--cs-radius-xl)+var(--cs-space-4))]',
         full: 'rounded-full after:rounded-full',
       },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },

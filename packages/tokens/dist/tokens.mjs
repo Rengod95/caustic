@@ -6883,29 +6883,26 @@ export default {
   },
   "space": {
     "0": 0,
-    "1": 4,
-    "2": 8,
-    "3": 12,
-    "4": 16,
-    "5": 20,
-    "6": 24,
-    "7": 28,
-    "8": 32,
-    "10": 40,
-    "12": 48,
-    "16": 64,
-    "18": 72,
-    "0.25": 1,
-    "0.5": 2,
-    "0.75": 3,
-    "1.25": 5,
-    "1.5": 6,
-    "1.75": 7,
-    "2.25": 9,
-    "2.5": 10,
-    "3.5": 14,
-    "4.5": 18,
-    "6.5": 26
+    "2": 2,
+    "4": 4,
+    "6": 6,
+    "8": 8,
+    "10": 10,
+    "12": 12,
+    "14": 14,
+    "16": 16,
+    "20": 20,
+    "24": 24,
+    "28": 28,
+    "32": 32,
+    "36": 36,
+    "40": 40,
+    "44": 44,
+    "48": 48,
+    "56": 56,
+    "64": 64,
+    "80": 80,
+    "96": 96
   },
   "inset": {
     "compact": [
@@ -6913,23 +6910,17 @@ export default {
       12
     ],
     "regular": [
-      14,
-      15
+      16,
+      16
     ]
   },
   "radius": {
     "none": 0,
     "xs": 4,
-    "sm": 6,
-    "md": 8,
-    "lg": 10,
-    "xl": 12,
-    "2xl": 16,
-    "3xl": 22,
-    "4xl": 28,
-    "5xl": 32,
-    "well-inner": 18,
-    "2xs": 2,
+    "sm": 8,
+    "md": 14,
+    "lg": 20,
+    "xl": 24,
     "full": 999
   },
   "size": {
@@ -7097,14 +7088,20 @@ export default {
       "calendar-day": 36,
       "icon-send": 15
     },
-    "hit-min": 24
+    "hit-min": 24,
+    "row": {
+      "sm": 28,
+      "md": 32,
+      "lg": 36,
+      "xl": 40
+    }
   },
   "font": {
     "ui": "\"Geist\", \"SUIT Variable\", \"SUIT\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
-    "voice": "\"Newsreader\", \"Noto Serif KR\", ui-serif, Georgia, serif",
+    "voice": "\"Geist\", \"SUIT Variable\", \"SUIT\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
     "mono": "\"Geist Mono\", ui-monospace, \"SF Mono\", \"Cascadia Code\", Consolas, monospace"
   },
-  "fontHref": "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Noto+Serif+KR:wght@400..600&display=swap",
+  "fontHref": "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap",
   "fontFaces": [
     {
       "family": "SUIT Variable",
@@ -7120,29 +7117,11 @@ export default {
     "lang": "ko",
     "tracking": [
       [
-        30,
-        -0.02
-      ],
-      [
-        18,
-        -0.015
-      ],
-      [
-        13.5,
-        -0.01
-      ],
-      [
-        12.5,
-        -0.005
-      ],
-      [
         0,
-        0
+        -0.01
       ]
     ],
-    "except": {
-      "caption": 0
-    },
+    "except": {},
     "heavier": {
       "from": 18,
       "weights": {
@@ -7151,294 +7130,82 @@ export default {
     }
   },
   "type": {
-    "display": [
-      "ui",
-      40,
-      44,
-      600,
-      -0.035
-    ],
-    "title-1": [
-      "ui",
-      26,
-      32,
-      600,
-      -0.022
-    ],
-    "title-2": [
-      "ui",
-      20,
-      26,
-      600,
-      -0.016
-    ],
-    "title-3": [
-      "ui",
-      15,
-      20,
-      600,
-      -0.01
-    ],
-    "title-4": [
-      "ui",
-      13.5,
-      20,
-      600,
-      -0.01
-    ],
-    "title-feature": [
-      "ui",
-      19,
-      24,
-      600,
-      -0.02
-    ],
-    "title-overlay": [
-      "ui",
-      18,
-      22,
-      600,
-      -0.015
-    ],
-    "stat": [
-      "ui",
-      30,
-      34,
-      600,
-      -0.035
-    ],
-    "stat-lg": [
-      "ui",
-      34,
-      34,
-      600,
-      -0.03
-    ],
-    "sample": [
-      "ui",
-      22,
-      26,
-      600,
-      -0.02
-    ],
-    "body": [
-      "ui",
-      14,
-      21,
-      400,
-      -0.003
-    ],
-    "ui": [
-      "ui",
-      13,
-      18,
-      400,
-      -0.003
-    ],
-    "ui-strong": [
-      "ui",
-      13,
-      18,
-      500,
-      -0.003
-    ],
-    "ui-sm": [
-      "ui",
-      12,
-      18,
-      500,
-      0
-    ],
-    "ui-lg": [
-      "ui",
-      14,
-      20,
-      500,
-      -0.003
-    ],
-    "footnote": [
-      "ui",
-      12,
-      16,
-      400,
-      0
-    ],
     "caption": [
       "ui",
       11,
-      14,
-      500,
-      0.06,
-      "uppercase"
-    ],
-    "label": [
-      "ui",
-      11.5,
-      14,
-      500,
-      0
-    ],
-    "voice": [
-      "voice",
       16,
-      25,
       400,
-      -0.003
+      0.01
     ],
-    "voice-sm": [
-      "voice",
-      15,
-      23,
-      400,
-      -0.003
-    ],
-    "thought": [
-      "voice",
-      14,
-      22,
-      400,
-      0,
-      "italic"
-    ],
-    "mono": [
-      "mono",
+    "small": [
+      "ui",
       12,
       18,
       400,
-      0
+      0.01
     ],
-    "mono-sm": [
-      "mono",
-      11,
-      16,
-      500,
-      0
-    ],
-    "mono-strong": [
-      "mono",
-      12,
-      18,
-      500,
-      0
-    ],
-    "ui-dense": [
-      "ui",
-      12.5,
-      18,
-      400,
-      -0.003
-    ],
-    "hint": [
-      "ui",
-      11.5,
-      18,
-      400,
-      0
-    ],
-    "micro": [
-      "ui",
-      11,
-      14,
-      600,
-      0
-    ],
-    "ui-xs": [
-      "ui",
-      11,
-      18,
-      400,
-      0
-    ],
-    "ui-md": [
-      "ui",
-      13.5,
-      18,
-      500,
-      -0.003
-    ],
-    "ui-relaxed": [
+    "body": [
       "ui",
       13,
-      19,
-      400,
-      -0.003
-    ],
-    "ui-dense-relaxed": [
-      "ui",
-      12.5,
-      19,
-      400,
-      -0.003
-    ],
-    "figure": [
-      "ui",
-      20,
       18,
+      400,
+      0.007
+    ],
+    "prose": [
+      "ui",
+      15,
+      24,
+      400,
+      0
+    ],
+    "title-sm": [
+      "ui",
+      15,
+      22,
+      600,
+      -0.01
+    ],
+    "title": [
+      "ui",
+      17,
+      24,
+      600,
+      -0.015
+    ],
+    "title-lg": [
+      "ui",
+      21,
+      28,
       600,
       -0.02
     ],
-    "mono-md": [
-      "mono",
-      11.5,
-      18,
-      500,
-      0
-    ],
-    "mono-relaxed": [
-      "mono",
-      12,
-      20,
-      400,
-      0
-    ],
-    "ui-md-relaxed": [
+    "stat": [
       "ui",
-      13.5,
-      20,
-      400,
-      -0.003
-    ],
-    "mono-lg": [
-      "mono",
-      20,
-      20,
+      27,
+      32,
       600,
-      0
+      -0.02
     ],
-    "mono-ruler": [
-      "mono",
-      9.5,
-      12,
-      500,
-      0
-    ],
-    "mono-micro": [
-      "mono",
-      8,
-      10,
+    "display": [
+      "ui",
+      35,
+      40,
       600,
-      0
+      -0.02
     ],
-    "voice-lg": [
-      "voice",
-      19,
-      26,
-      400,
-      0
-    ],
-    "voice-xl": [
-      "voice",
-      22,
-      30,
-      400,
-      -0.01
-    ],
-    "mono-dense": [
+    "code-sm": [
       "mono",
       11,
       16,
       400,
-      -0.02
+      0
+    ],
+    "code": [
+      "mono",
+      13,
+      20,
+      400,
+      0
     ]
   },
   "elevation": {

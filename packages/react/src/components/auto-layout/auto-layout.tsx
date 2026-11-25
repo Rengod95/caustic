@@ -206,7 +206,7 @@ export function AutoLayout({
         >
           {FLOWS.map(f => <SegmentedControlItem key={f} value={f} aria-label={labels.flow[f]} icon={flowIcons[f]} className="flex-1" />)}
         </SegmentedControl>
-        <div data-slot="auto-layout-arrange" className="flex items-start gap-2.5">
+        <div data-slot="auto-layout-arrange" className="flex items-start gap-10">
           <AlignmentPad
             data-slot="auto-layout-pad"
             label={labels.pad}
@@ -220,9 +220,9 @@ export function AutoLayout({
             {...disc('align')}
             {...(isReserved('align') ? busy : {})}
           />
-          <div data-slot="auto-layout-options" className="grid min-w-0 flex-1 gap-2">
+          <div data-slot="auto-layout-options" className="grid min-w-0 flex-1 gap-8">
             {split ? (
-              <div data-slot="auto-layout-gap" className="grid min-w-0 grid-cols-2 gap-1.5">
+              <div data-slot="auto-layout-gap" className="grid min-w-0 grid-cols-2 gap-6">
                 <div className="min-w-0" {...wrap('columnGap')}>{gapField('columnGap', labels.columnGap ?? labels.gap, <MoveHorizontal />)}</div>
                 <div className="min-w-0" {...wrap('rowGap')}>{gapField('rowGap', labels.rowGap ?? labels.gap, <MoveVertical />)}</div>
               </div>
@@ -252,7 +252,7 @@ export function AutoLayout({
             </div>
           </div>
         </div>
-        <div data-slot="auto-layout-padding" className="grid gap-1.5">
+        <div data-slot="auto-layout-padding" className="grid gap-6">
           <div className="flex items-center justify-between">
             <span data-slot="auto-layout-padding-title" className={autoLayoutHeading()}>{labels.paddingTitle}</span>
             <SegmentedControl
@@ -264,7 +264,7 @@ export function AutoLayout({
               {PADDING_MODES.map(m => <SegmentedControlItem key={m} value={m}>{labels.paddingMode[m]}</SegmentedControlItem>)}
             </SegmentedControl>
           </div>
-          <div data-slot="auto-layout-padding-fields" className="grid grid-cols-2 gap-1.5">
+          <div data-slot="auto-layout-padding-fields" className="grid grid-cols-2 gap-6">
             {v.paddingMode === 'all' && (
               <NumberField aria-label={labels.paddingAll} label={<Space />} {...padField(['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft'], ['top', 'right', 'bottom', 'left'], 'paddingTop')} />
             )}
@@ -312,8 +312,8 @@ export function AutoLayout({
             ))}
           </div>
         )}
-        <div data-slot="auto-layout-tracks" data-mixed={isMixed('tracks') || undefined} className="grid gap-1.5" {...wrap('tracks', true)}>
-          {isMixed('tracks') && <span data-slot="auto-layout-tracks-mixed" className={cn('text-hint italic text-text-secondary group-aria-disabled/auto-layout:text-disabled-text', tracksInert && 'text-disabled-text')}>{labels.mixed}</span>}
+        <div data-slot="auto-layout-tracks" data-mixed={isMixed('tracks') || undefined} className="grid gap-6" {...wrap('tracks', true)}>
+          {isMixed('tracks') && <span data-slot="auto-layout-tracks-mixed" className={cn('text-caption italic text-text-secondary group-aria-disabled/auto-layout:text-disabled-text', tracksInert && 'text-disabled-text')}>{labels.mixed}</span>}
           <GridTracks
             heading={labels.tracksHeading}
             addLabel={labels.addTrack}
@@ -380,7 +380,7 @@ function LayoutChoice<T extends string>({ label, options, value, mixed, mixedLab
           id={listId} data-slot="auto-layout-listbox" role="listbox" aria-label={label}
           data-state={list.present ? 'open' : 'closed'} inert={!list.present || undefined} aria-hidden={!list.present || undefined}
           onAnimationEnd={e => { if (!list.present && e.target === e.currentTarget) presence.exited(list.key); }}
-          className="absolute inset-x-0 top-full z-10 mt-1 grid gap-px rounded-lg bg-surface-base p-1 text-ui-sm text-text-primary shadow-2 data-[state=open]:animate-enter data-[state=closed]:animate-exit data-[state=closed]:pointer-events-none enter-scale origin-top"
+          className="absolute inset-x-0 top-full z-10 mt-4 grid gap-px rounded-md bg-surface-base p-4 text-small font-medium text-text-primary shadow-2 data-[state=open]:animate-enter data-[state=closed]:animate-exit data-[state=closed]:pointer-events-none enter-scale origin-top"
         >
           {options.map(([v, name]) => (
             <button
@@ -389,7 +389,7 @@ function LayoutChoice<T extends string>({ label, options, value, mixed, mixedLab
               data-slot="auto-layout-option"
               role="option"
               aria-selected={!mixed && v === value}
-              className="flex h-control-sm cursor-pointer items-center justify-between gap-2 rounded-md bg-transparent px-2 text-left outline-none hover:bg-neutral-hover focus-visible:shadow-focus aria-selected:not-disabled:selected aria-selected:not-disabled:hover:bg-selection-fill-hover transition-control press"
+              className="flex h-control-sm cursor-pointer items-center justify-between gap-8 rounded-sm bg-transparent px-8 text-left outline-none hover:bg-neutral-hover focus-visible:shadow-focus aria-selected:not-disabled:selected aria-selected:not-disabled:hover:bg-selection-fill-hover transition-control press"
               onClick={() => { onValueChange(v); setOpen(false); }}
             >
               {name}

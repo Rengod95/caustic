@@ -45,17 +45,17 @@ export default defineSpec({
   },
   events: { onOpenChange: { payload: 'boolean', when: 'the anchor opens it; Escape, an outside press (click) or leaving (hover) closes it' } },
   styles: [
-    { slot: 'root', when: { size: 'lg' }, expect: { width: 'size-dialog-sm', padX: 18, padY: 18 } },
-    { slot: 'root', when: { size: 'xs' }, expect: { width: 'size-popover-sm', padX: 10, text: 'ui-sm' } },
+    { slot: 'root', when: { size: 'lg' }, expect: { width: 'size-dialog-sm', padX: 20, padY: 20 } },
+    { slot: 'root', when: { size: 'xs' }, expect: { width: 'size-popover-sm', padX: 10, text: 'small' } },
     { slot: 'root', when: { variant: 'soft', tone: 'info' }, expect: { bg: 'info.soft' } },
     { slot: 'arrow', when: { variant: 'soft', tone: 'info' }, expect: { bg: 'info.soft' }, note: 'The arrow reads the panel material.' },
-    { slot: 'root', when: { radius: 'lg' }, expect: { radius: 'lg' } },
+    { slot: 'root', when: { radius: 'lg' }, expect: { radius: 'md' } },
     { slot: 'root', when: { shadow: '2' }, expect: { shadow: '2' } },
-    { slot: 'root', expect: { material: 'thick', radius: '2xl', padX: 14, padY: 14, gap: 10, shadow: '4', width: 'size-popover-md' } },
+    { slot: 'root', expect: { material: 'thick', radius: 'md', padX: 14, padY: 14, gap: 10, shadow: '4', width: 'size-popover-md' } },
     { slot: 'root', when: { size: 'sm' }, expect: { width: 'size-popover-sm' } },
     { slot: 'arrow', expect: { bg: 'material.thick', radius: 'xs', height: 8, width: 8 }, note: 'Specimen arrow rounds only its top-left corner (3px) before the 45° rotation; no radius token matches 3px (xs = 4).' },
-    { slot: 'title', expect: { fg: 'text.primary', text: 'ui', weight: 600 } },
-    { slot: 'description', expect: { fg: 'text.tertiary', text: 'ui-dense' } },
+    { slot: 'title', expect: { fg: 'text.primary', text: 'body', weight: 600 } },
+    { slot: 'description', expect: { fg: 'text.tertiary', text: 'body' } },
   ],
   behavior: {
     keyboard: {

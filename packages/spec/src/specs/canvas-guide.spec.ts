@@ -39,7 +39,7 @@ export default defineSpec({
     { slot: 'root', when: { kind: 'user', orientation: 'vertical' }, expect: { bg: 'canvas.guide-user', width: 1 } },
     { slot: 'root', when: { kind: 'measure', orientation: 'horizontal' }, expect: { bg: 'canvas.guide', height: 1 }, note: 'End caps are 1px by 9px lines in canvas.guide, centered on each end (::before and ::after).' },
     { slot: 'root', when: { kind: 'measure', orientation: 'vertical' }, expect: { bg: 'canvas.guide', width: 1 } },
-    { slot: 'label', when: { kind: 'measure' }, expect: { bg: 'canvas.guide', fg: 'canvas.guide-on', edge: 'canvas.artboard', font: 'mono', text: 'mono-sm', weight: 600, padX: 4, radius: 'xs', height: 16 }, note: 'Specimen 600 10px / 16px mono; mono-sm is 11 / 16 / 500, so size is 1px larger. Halo: box-shadow 0 0 0 1px canvas.artboard (owner 2026-10-27), so the value keeps its edge over busy work.' },
+    { slot: 'label', when: { kind: 'measure' }, expect: { bg: 'canvas.guide', fg: 'canvas.guide-on', edge: 'canvas.artboard', font: 'mono', text: 'code-sm', weight: 600, padX: 4, radius: 'xs', height: 16 }, note: 'Specimen 600 10px / 16px mono; mono-sm is 11 / 16 / 500, so size is 1px larger. Halo: box-shadow 0 0 0 1px canvas.artboard (owner 2026-10-27), so the value keeps its edge over busy work.' },
     { slot: 'root', expect: { radius: 'full' }, note: 'Round line ends (owner 2026-10-27).' },
     { slot: 'root', when: { tone: 'accent' }, expect: { bg: 'accent.solid', height: 1 } },
     { slot: 'root', when: { tone: 'info', variant: 'soft' }, expect: { bg: 'info.border-strong' } },

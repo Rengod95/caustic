@@ -48,7 +48,7 @@ export function GridTracks({
   return (
     <div data-slot="grid-tracks" role="group" aria-label="Grid tracks" aria-disabled={disabled || undefined} className={cn(gridTracksVariants(), gridTracksFrameVariants({ radius, shadow }), className)} {...props}>
       {heading != null && <div data-slot="grid-tracks-heading" className={gridTracksHeading()}>{heading}</div>}
-      <div data-slot="grid-tracks-list" className="grid gap-1">
+      <div data-slot="grid-tracks-list" className="grid gap-4">
         {list.map((track, i) => (
           <div key={i} data-slot="grid-tracks-row" className={gridTracksRow({ size })}>
             <span data-slot="grid-tracks-index" aria-hidden className={gridTracksIndex()}>{i + 1}</span>

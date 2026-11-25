@@ -4,18 +4,18 @@ import { cva, type VariantProps } from 'class-variance-authority';
 // neutral.track; outline = border.default hairline; ghost = no surface, no padding (the old appearance "bare", for use
 // inside a FloatingBar). shadow drives the glass elevation (glass-shadow-N) and the plain shadow alike.
 export const zoomControlVariants = cva(
-  'inline-flex items-center gap-0.5 rounded-toolbar',
+  'inline-flex items-center gap-2 rounded-toolbar',
   {
     variants: {
       variant: {
-        glass: 'glass p-1',
-        solid: 'bg-surface-raised p-1',
-        soft: 'bg-neutral-track p-1',
-        outline: 'bg-transparent p-1 shadow-[inset_0_0_0_1px_var(--cs-color-border-default)]',
+        glass: 'glass p-4',
+        solid: 'bg-surface-raised p-4',
+        soft: 'bg-neutral-track p-4',
+        outline: 'bg-transparent p-4 shadow-[inset_0_0_0_1px_var(--cs-color-border-default)]',
         ghost: 'bg-transparent p-0',
       },
       // The own corner is the toolbar radius (14px), which has no common key: xl stands for it and keeps it.
-      radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: '', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: '', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
       shadow: {
         none: 'shadow-none [--cs-shadow:none]', '1': 'glass-shadow-1 shadow-1', '2': 'glass-shadow-2 shadow-2', '3': 'glass-shadow-3', '4': 'glass-shadow-4 shadow-4', '5': 'glass-shadow-5 shadow-5',
       },
@@ -46,10 +46,10 @@ export const zoomReadoutVariants = cva(
     variants: {
       readout: {
         menu: [
-          'group/zoom-readout gap-1 rounded-toolbar-item bg-transparent pl-2.5 pr-1.5 text-mono-strong select-none',
+          'group/zoom-readout gap-4 rounded-toolbar-item bg-transparent pl-10 pr-6 text-code font-medium select-none',
           'transition-control outline-none hover:bg-neutral-hover focus-visible:shadow-focus',
         ],
-        static: 'h-control-inline px-1 text-mono-md',
+        static: 'h-control-inline px-4 text-code-sm',
       },
       tone: {
         neutral: 'text-text-primary',

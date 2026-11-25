@@ -9,7 +9,7 @@ import {
   ListNavigation, ListNavigationGroup, ListNavigationItem, ListNavigationSubItem, type ListNavigationItemProps, type ListNavigationProps,
 } from './list-navigation.tsx';
 
-const frame = (children: ReactNode) => <div className="w-full max-w-[calc(var(--spacing)*65)]">{children}</div>;
+const frame = (children: ReactNode) => <div className="w-full max-w-[calc(var(--spacing) * 260)]">{children}</div>;
 
 const projectsSub = (
   <>
@@ -51,7 +51,7 @@ export default defineFixture({
   render: raw => <Cases {...(raw as Parameters<typeof Cases>[0])} />,
   examples: {
     'navigation-list': () => (
-      <div className="mx-auto w-full max-w-[calc(var(--spacing)*65)]">
+      <div className="mx-auto w-full max-w-[calc(var(--spacing) * 260)]">
         <ListNavigation aria-label="Workspace">
           <ListNavigationGroup>
             <ListNavigationItem icon={<House />} current>Home</ListNavigationItem>
@@ -68,7 +68,7 @@ export default defineFixture({
     ),
     // Three levels (owner 2026-10-28): Projects > Orbit Pay > its pages; each nested list draws its guide.
     nested: () => (
-      <div className="mx-auto w-full max-w-[calc(var(--spacing)*65)]">
+      <div className="mx-auto w-full max-w-[calc(var(--spacing) * 260)]">
         <ListNavigation aria-label="Workspace">
           <ListNavigationGroup>
             <ListNavigationItem icon={<House />}>Home</ListNavigationItem>
@@ -99,7 +99,7 @@ export default defineFixture({
     ),
     // Was page-list (zoom-menu-and-pages): kind pages, the zoom menu above it as in the specimen.
     'page-list-zoom-menu-and-pages': () => (
-      <div className="grid gap-3.5">
+      <div className="grid gap-14">
         <Menu aria-label="Zoom" inline defaultOpen className="min-w-0">
           <MenuItem icon={<ZoomIn />} end={<><Kbd>⌘</Kbd><Kbd>+</Kbd></>}>Zoom in</MenuItem>
           <MenuItem icon={<ZoomOut />} end={<><Kbd>⌘</Kbd><Kbd>−</Kbd></>}>Zoom out</MenuItem>

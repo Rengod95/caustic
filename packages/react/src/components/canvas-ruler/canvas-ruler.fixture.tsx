@@ -7,7 +7,7 @@ const v = Array.from({ length: 4 }, (_, i) => ({ at: 60 + i * 100, label: String
 export default defineFixture({
   id: 'canvas-ruler',
   // The strips are absolutely placed by the canvas host; the frame stands in for it.
-  frame: children => <div className="relative h-40 w-96 overflow-hidden rounded-xl bg-bg-canvas">{children}</div>,
+  frame: children => <div className="relative h-160 w-384 overflow-hidden rounded-md bg-bg-canvas">{children}</div>,
   render: props => {
     const p = props as CanvasRulerProps;
     if (p.orientation === 'corner') return <CanvasRuler {...p} />;

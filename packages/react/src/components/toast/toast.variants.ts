@@ -12,12 +12,12 @@ import { cva } from 'class-variance-authority';
 // shadow drives the glass elevation (glass-shadow-N) and the plain shadow alike.
 export const toastVariants = cva(
   [
-    'flex min-w-0 items-center rounded-2xl font-ui text-text-primary',
+    'flex min-w-0 items-center rounded-md font-ui text-text-primary',
     // Enter (gentle, ease-out) rises 8px in from the starting style; exit (swift, shorter) drops 4px when Toaster sets
     // data-state=closed. The store removes the toast after the same swift duration (toast.store.ts reads it). Reduced
     // motion is global, so no variant is needed.
-    'transition-[opacity,translate] duration-gentle ease-out starting:translate-y-2 starting:opacity-0',
-    'data-[state=closed]:translate-y-1 data-[state=closed]:opacity-0 data-[state=closed]:duration-swift data-[state=closed]:ease-out',
+    'transition-[opacity,translate] duration-gentle ease-out starting:translate-y-8 starting:opacity-0',
+    'data-[state=closed]:translate-y-4 data-[state=closed]:opacity-0 data-[state=closed]:duration-swift data-[state=closed]:ease-out',
   ],
   {
     variants: {
@@ -40,25 +40,25 @@ export const toastVariants = cva(
       // A trailing xs button (action or close) ends the row: the end padding drops 4px so the button sits concentric with the corner.
       action: { true: '', false: '' },
       size: {
-        xs: 'min-h-8 gap-1.5 py-1 ps-2 text-ui-sm',
-        sm: 'min-h-10 gap-2 py-1.5 ps-2.5 text-ui',
-        md: 'min-h-12 gap-2 py-2 ps-3 text-ui',
-        lg: 'min-h-16 gap-2.5 py-2.5 ps-3.5 text-ui-lg',
+        xs: 'min-h-32 gap-6 py-4 ps-8 text-small font-medium',
+        sm: 'min-h-40 gap-8 py-6 ps-10 text-body',
+        md: 'min-h-48 gap-8 py-8 ps-12 text-body',
+        lg: 'min-h-64 gap-10 py-10 ps-14 text-body font-medium',
       },
-      radius: { none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': '', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full' },
+      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': '', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
       shadow: {
         none: 'shadow-none [--cs-shadow:none]', '1': 'glass-shadow-1 shadow-1', '2': 'glass-shadow-2 shadow-2', '3': 'glass-shadow-3 shadow-3', '4': 'glass-shadow-4 shadow-4', '5': 'glass-shadow-5 shadow-5',
       },
     },
     compoundVariants: [
-      { size: 'xs', action: false, className: 'pe-2' },
-      { size: 'xs', action: true, className: 'pe-1' },
-      { size: 'sm', action: false, className: 'pe-2.5' },
-      { size: 'sm', action: true, className: 'pe-1.5' },
-      { size: 'md', action: false, className: 'pe-3' },
-      { size: 'md', action: true, className: 'pe-2' },
-      { size: 'lg', action: false, className: 'pe-3.5' },
-      { size: 'lg', action: true, className: 'pe-2.5' },
+      { size: 'xs', action: false, className: 'pe-8' },
+      { size: 'xs', action: true, className: 'pe-4' },
+      { size: 'sm', action: false, className: 'pe-10' },
+      { size: 'sm', action: true, className: 'pe-6' },
+      { size: 'md', action: false, className: 'pe-12' },
+      { size: 'md', action: true, className: 'pe-8' },
+      { size: 'lg', action: false, className: 'pe-14' },
+      { size: 'lg', action: true, className: 'pe-10' },
     ],
     defaultVariants: { tone: 'success', variant: 'outline', action: false, size: 'md', radius: '2xl', shadow: '3' },
   },
@@ -67,7 +67,7 @@ export const toastVariants = cva(
 /** The text block: a mark column and the title/detail column, 6px apart (8 at lg). */
 export const toastMain = cva('grid min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)] items-start break-keep wrap-anywhere', {
   variants: {
-    size: { xs: 'gap-x-1.5', sm: 'gap-x-1.5', md: 'gap-x-1.5', lg: 'gap-x-2' },
+    size: { xs: 'gap-x-6', sm: 'gap-x-6', md: 'gap-x-6', lg: 'gap-x-8' },
   },
   defaultVariants: { size: 'md' },
 });
@@ -77,10 +77,10 @@ export const toastMark = cva('grid flex-none place-items-center', {
   variants: {
     kind: { glyph: 'text-(--tone-glyph)', agent: '' },
     size: {
-      xs: 'h-4.5 [&_svg]:size-icon-sm',
-      sm: 'h-4.5 [&_svg]:size-icon-md',
-      md: 'h-4.5 [&_svg]:size-icon-md',
-      lg: 'h-5 [&_svg]:size-icon-lg',
+      xs: 'h-18 [&_svg]:size-icon-sm',
+      sm: 'h-18 [&_svg]:size-icon-md',
+      md: 'h-18 [&_svg]:size-icon-md',
+      lg: 'h-20 [&_svg]:size-icon-lg',
     },
   },
   defaultVariants: { kind: 'glyph', size: 'md' },
@@ -93,7 +93,7 @@ export const toastOrb = cva('', {
 });
 
 export const toastViewport = cva(
-  'fixed end-4 bottom-4 z-(--cs-z-toast) grid w-toast-w max-w-full gap-2',
+  'fixed end-16 bottom-16 z-(--cs-z-toast) grid w-toast-w max-w-full gap-8',
 );
 
 /** Toast tone: the common tones (common-props.ts); success is the default. */

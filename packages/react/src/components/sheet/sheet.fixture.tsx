@@ -8,13 +8,13 @@ import { Switch } from '../switch/switch.tsx';
 import { Sheet } from './sheet.tsx';
 
 // Canvas stage with a scrim over it; the sheet sits inside it. Sizes are token arithmetic.
-const sideStage = 'relative h-[calc(var(--cs-size-dialog-sm)-var(--cs-space-5))] w-full overflow-hidden rounded-xl bg-bg-canvas canvas-grid [background-size:var(--cs-space-4)_var(--cs-space-4)]';
-const caseStage = 'relative h-[calc(var(--cs-size-dialog-sm)-var(--cs-space-5))] w-[calc(var(--cs-size-sheet-md)*2)] overflow-hidden rounded-xl bg-bg-canvas canvas-grid [background-size:var(--cs-space-4)_var(--cs-space-4)]';
-const bottomStage = 'relative mx-auto h-[var(--cs-size-popover-md)] w-full max-w-[calc(var(--cs-size-sheet-md)-var(--cs-space-5))] overflow-hidden rounded-xl bg-bg-canvas canvas-grid [background-size:var(--cs-space-4)_var(--cs-space-4)]';
+const sideStage = 'relative h-[calc(var(--cs-size-dialog-sm)-var(--cs-space-20))] w-full overflow-hidden rounded-md bg-bg-canvas canvas-grid [background-size:var(--cs-space-16)_var(--cs-space-16)]';
+const caseStage = 'relative h-[calc(var(--cs-size-dialog-sm)-var(--cs-space-20))] w-[calc(var(--cs-size-sheet-md)*2)] overflow-hidden rounded-md bg-bg-canvas canvas-grid [background-size:var(--cs-space-16)_var(--cs-space-16)]';
+const bottomStage = 'relative mx-auto h-[var(--cs-size-popover-md)] w-full max-w-[calc(var(--cs-size-sheet-md)-var(--cs-space-20))] overflow-hidden rounded-md bg-bg-canvas canvas-grid [background-size:var(--cs-space-16)_var(--cs-space-16)]';
 const scrim = <div aria-hidden className="absolute inset-0 bg-bg-scrim" />;
 
-const Row = ({ children }: { children: ReactNode }) => <div className="flex min-h-7 items-center gap-2.5">{children}</div>;
-const Count = ({ children }: { children: ReactNode }) => <span className="text-hint tabular-nums text-text-tertiary">{children}</span>;
+const Row = ({ children }: { children: ReactNode }) => <div className="flex min-h-28 items-center gap-10">{children}</div>;
+const Count = ({ children }: { children: ReactNode }) => <span className="text-caption tabular-nums text-text-tertiary">{children}</span>;
 
 export default defineFixture({
   id: 'sheet',
@@ -26,7 +26,7 @@ export default defineFixture({
         footer={<><Button tone="ghost" size="sm">Reset</Button><Button size="sm">Apply</Button></>}
         {...props}
       >
-        <p className="text-ui text-text-secondary">Components</p>
+        <p className="text-body text-text-secondary">Components</p>
       </Sheet>
     </div>
   ),
@@ -44,7 +44,7 @@ export default defineFixture({
             <Row><Checkbox defaultChecked aria-label="Edited by agent" /><span className="min-w-0 flex-1">Edited by agent</span><Count>9</Count></Row>
           </Sheet>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-8">
           <Button tone="secondary" size="sm" iconStart={<PanelRight />}>Open side sheet</Button>
           <Button tone="secondary" size="sm" iconStart={<PanelBottom />}>Open bottom sheet</Button>
         </div>
@@ -54,7 +54,7 @@ export default defineFixture({
       <div className={bottomStage}>
         {scrim}
         <Sheet inline defaultOpen side="bottom" title="Share “Pricing refresh”">
-          <Input addons aria-label="Link" prefix="caustic.app/" defaultValue="orbit/pricing" suffix={<button type="button" className="inline-flex items-center gap-1.5 text-ui-strong text-text-primary [&_svg]:size-icon-sm"><Copy />Copy</button>} />
+          <Input addons aria-label="Link" prefix="caustic.app/" defaultValue="orbit/pricing" suffix={<button type="button" className="inline-flex items-center gap-6 text-body font-medium text-text-primary [&_svg]:size-icon-sm"><Copy />Copy</button>} />
           <Row><span className="min-w-0 flex-1">Anyone with the link can view</span><Switch size="sm" aria-label="Public link" /></Row>
         </Sheet>
       </div>

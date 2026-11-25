@@ -117,7 +117,7 @@ export function SegmentedControlItem({ icon, count, className, children, ...prop
     <R.Item data-slot="segmented-control-item" data-value={props.value} className={cn(segmentedItemVariants({ ...ctx, radius: ctx.radius ?? null }), className)} {...props}>
       {icon != null && <span data-slot="segmented-control-icon" aria-hidden className={cn('inline-grid place-items-center', ctx.orientation === 'vertical' ? 'size-icon-sm' : 'size-icon-md')}>{icon}</span>}
       {children}
-      {count != null && <span data-slot="segmented-control-count" className="ml-auto text-hint font-normal text-text-tertiary">{count}</span>}
+      {count != null && <span data-slot="segmented-control-count" className="ml-auto text-caption font-normal text-text-tertiary">{count}</span>}
     </R.Item>
   );
 }

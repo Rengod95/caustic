@@ -10,7 +10,7 @@ export default defineFixture({
   examples: {
     'breakpoints-and-zoom': () => (
       <>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-8">
           <SegmentedControl aria-label="Breakpoint" content="icon" defaultValue="1280">
             <SegmentedControlItem value="1440" icon={<Monitor />}>1440</SegmentedControlItem>
             <SegmentedControlItem value="1280" icon={<Laptop />}>1280</SegmentedControlItem>
@@ -18,7 +18,7 @@ export default defineFixture({
             <SegmentedControlItem value="390" icon={<Smartphone />}>390</SegmentedControlItem>
           </SegmentedControl>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-8">
           <ZoomControl value="64%" variant="glass" readout="static" size="sm" label="Zoom" zoomOutLabel="Zoom out" zoomInLabel="Zoom in" />
           <Button tone="secondary" size="sm" shape="pill" iconStart={<Play />}>Preview</Button>
         </div>

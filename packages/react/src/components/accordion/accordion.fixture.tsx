@@ -6,7 +6,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './
 export default defineFixture({
   id: 'accordion',
   render: props => (
-    <div className="w-96">
+    <div className="w-384">
       <Accordion {...props}>
         <AccordionItem value="agent">
           <AccordionTrigger icon={<SwatchBook />}>What can the agent change on its own?</AccordionTrigger>

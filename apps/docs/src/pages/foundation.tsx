@@ -7,14 +7,14 @@ import { useSettings } from '../settings.tsx';
 import { Bullets, Chip, Mono, Page, PageHeader, Section } from '../ui.tsx';
 
 const T = tokens;
-const grid = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*50)),1fr))] gap-3';
-const card = 'rounded-2xl bg-surface-base p-3.5 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]';
+const grid = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 200)),1fr))] gap-12';
+const card = 'rounded-md bg-surface-base p-14 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]';
 
 /** A color from resolved token data, drawn over a checker so alpha stays visible. */
 const rgba = (c: { hex: string; alpha: number }) => `color-mix(in srgb, ${c.hex} ${Math.round(c.alpha * 100)}%, transparent)`;
-function Swatch({ color, className = 'h-8 w-full' }: { color: string; className?: string }) {
+function Swatch({ color, className = 'h-32 w-full' }: { color: string; className?: string }) {
   return (
-    <span aria-hidden className={`checker block overflow-hidden rounded-md shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)] ${className}`}>
+    <span aria-hidden className={`checker block overflow-hidden rounded-sm shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)] ${className}`}>
       <span className="block size-full" style={{ background: color }} />
     </span>
   );
@@ -25,14 +25,14 @@ function Swatch({ color, className = 'h-8 w-full' }: { color: string; className?
 function ColorPage() {
   const steps = T.hueSteps;
   const ramp = (key: string, name: string, role: string, live: boolean, stepList: (string | number)[]) => (
-    <div key={key} className="grid gap-2">
-      <div className="flex flex-wrap items-baseline gap-2"><h3 className="m-0 font-ui text-title-3">{name}</h3><span className="font-ui text-ui text-text-tertiary">{role}</span>{live ? <Badge tone="accent">follows the hue slider</Badge> : null}</div>
-      <div className="grid grid-cols-6 gap-1.5 min-[900px]:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
+    <div key={key} className="grid gap-8">
+      <div className="flex flex-wrap items-baseline gap-8"><h3 className="m-0 font-ui text-title-sm">{name}</h3><span className="font-ui text-body text-text-tertiary">{role}</span>{live ? <Badge tone="accent">follows the hue slider</Badge> : null}</div>
+      <div className="grid grid-cols-6 gap-6 min-[900px]:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
         {stepList.map(s => (
-          <div key={s} className="grid min-w-0 gap-1">
-            <span aria-hidden className="block h-12 rounded-lg shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]" style={{ background: `var(--cs-${key}-${s})` }} />
-            <span className="font-mono text-mono-sm text-text-primary">{s}</span>
-            <span className="truncate font-mono text-mono-sm text-text-tertiary">{T.primitiveHex[key]?.[String(s)]}</span>
+          <div key={s} className="grid min-w-0 gap-4">
+            <span aria-hidden className="block h-48 rounded-md shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]" style={{ background: `var(--cs-${key}-${s})` }} />
+            <span className="font-mono text-code-sm text-text-primary">{s}</span>
+            <span className="truncate font-mono text-code-sm text-text-tertiary">{T.primitiveHex[key]?.[String(s)]}</span>
           </div>
         ))}
       </div>
@@ -41,16 +41,16 @@ function ColorPage() {
   return (
     <>
       <Section id="ramps" title="Ramps" description="Six ramps of 11 steps each, 1 (lightest) to 11 (darkest). The five chromatic ramps share one lightness and chroma curve, so changing the accent hue keeps contrast. Hex values are the defaults (accent at hue 205).">
-        <div className="grid gap-6">
+        <div className="grid gap-24">
           {Object.entries(T.hues).map(([key, h]) => ramp(key, h.name, `${h.role} · hue ${h.hue}`, Boolean(h.live), steps))}
           {ramp('neutral', T.neutral.name, 'Surfaces, text and borders · true neutral, chroma 0', false, Object.keys(T.primitiveHex.neutral ?? {}))}
         </div>
       </Section>
       <Section id="spectrum" title="Agent spectrum" description="Three stops that only mark agent presence, work or provenance (P2). Never decoration.">
-        <div className="grid gap-2">
-          <div aria-hidden className="h-10 rounded-xl" style={{ background: 'var(--cs-spectrum-linear)' }} />
-          <div className="grid grid-cols-3 gap-2">
-            {[1, 2, 3].map(i => <div key={i} className="grid gap-1"><Swatch color={`var(--cs-spectrum-${i})`} className="h-8 w-full" /><span className="font-mono text-mono-sm text-text-tertiary">--cs-spectrum-{i}</span></div>)}
+        <div className="grid gap-8">
+          <div aria-hidden className="h-40 rounded-md" style={{ background: 'var(--cs-spectrum-linear)' }} />
+          <div className="grid grid-cols-3 gap-8">
+            {[1, 2, 3].map(i => <div key={i} className="grid gap-4"><Swatch color={`var(--cs-spectrum-${i})`} className="h-32 w-full" /><span className="font-mono text-code-sm text-text-tertiary">--cs-spectrum-{i}</span></div>)}
           </div>
         </div>
       </Section>
@@ -78,23 +78,23 @@ function SemanticPage() {
     const c = T.resolved[theme][name];
     const ref = T.themes[theme][name];
     return (
-      <div className="grid min-w-0 gap-1">
+      <div className="grid min-w-0 gap-4">
         <Swatch color={c ? rgba(c) : 'transparent'} />
-        <span className="truncate font-mono text-mono-sm text-text-secondary">{ref}</span>
-        <span className="truncate font-mono text-mono-sm text-text-tertiary">{c ? `${c.hex}${c.alpha < 1 ? ` · ${c.alpha}` : ''}` : ''}</span>
+        <span className="truncate font-mono text-code-sm text-text-secondary">{ref}</span>
+        <span className="truncate font-mono text-code-sm text-text-tertiary">{c ? `${c.hex}${c.alpha < 1 ? ` · ${c.alpha}` : ''}` : ''}</span>
       </div>
     );
   };
   return (
     <>
-      <p className="m-0 max-w-[66ch] font-ui text-body text-text-secondary">{names.length} roles. Each one points at a ramp step per theme; light and dark are shown side by side regardless of the global theme.</p>
+      <p className="m-0 max-w-[66ch] font-ui text-prose text-text-secondary">{names.length} roles. Each one points at a ramp step per theme; light and dark are shown side by side regardless of the global theme.</p>
       {groups.map(([group, list]) => (
         <Section key={group} id={group} title={group}>
-          <div className="grid gap-2">
+          <div className="grid gap-8">
             {list.map(n => (
-              <div key={n} className={`${card} grid items-start gap-3 min-[700px]:grid-cols-[minmax(8rem,12rem)_1fr_1fr]`}>
+              <div key={n} className={`${card} grid items-start gap-12 min-[700px]:grid-cols-[minmax(8rem,12rem)_1fr_1fr]`}>
                 <Mono>{n}</Mono>
-                <div className="grid grid-cols-2 gap-3 min-[700px]:col-span-2">{cell('light', n)}{cell('dark', n)}</div>
+                <div className="grid grid-cols-2 gap-12 min-[700px]:col-span-2">{cell('light', n)}{cell('dark', n)}</div>
               </div>
             ))}
           </div>
@@ -128,10 +128,10 @@ function ContrastPage() {
   const renderCell = (row: TableRow, col: TableColumn): ReactNode => {
     const r = row as unknown as (typeof all)[number];
     switch (col.key) {
-      case 'pair': return <span className="font-mono text-mono">{r.fg} <span className="text-text-tertiary">on</span> {r.bg}</span>;
+      case 'pair': return <span className="font-mono text-code">{r.fg} <span className="text-text-tertiary">on</span> {r.bg}</span>;
       case 'sample': {
         const fg = res[r.fg]; const bg = res[r.bg];
-        return <span className="inline-flex h-6 min-w-10 items-center justify-center rounded-sm px-2 font-ui text-ui-strong shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]" style={{ background: bg ? rgba(bg) : undefined, color: fg ? rgba(fg) : undefined }}>Aa</span>;
+        return <span className="inline-flex h-24 min-w-40 items-center justify-center rounded-sm px-8 font-ui text-body font-medium shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]" style={{ background: bg ? rgba(bg) : undefined, color: fg ? rgba(fg) : undefined }}>Aa</span>;
       }
       case 'min': return `${r.min}:1`;
       case 'ratio': return `${r.ratio.toFixed(2)}:1`;
@@ -142,7 +142,7 @@ function ContrastPage() {
   return (
     <>
       <Section id="rules" title="Rules" description={`${all.length} checks across both themes; ${failing === 0 ? 'every one passes' : `${failing} fail`}. Pairs marked with a hue are checked across a ${contrast.hueSweep.length}-step sweep of the accent hue and report the worst case.`}>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-12">
           <SegmentedControl aria-label="Theme" value={theme} onValueChange={v => { setTheme(v as 'light' | 'dark'); setPage(1); }}>
             <SegmentedControlItem value="light">Light</SegmentedControlItem>
             <SegmentedControlItem value="dark">Dark</SegmentedControlItem>
@@ -168,21 +168,21 @@ function TypographyPage() {
       <Section id="families" title="Families" description="UI for people, voice for the agent’s prose, mono for machine values (P4).">
         <div className={grid}>
           {(Object.keys(T.font) as ('ui' | 'voice' | 'mono')[]).map(k => (
-            <div key={k} className={`${card} grid gap-1`}>
-              <span className="font-ui text-ui-strong">font-{k}</span>
-              <span className="text-title-2" style={{ fontFamily: `var(--cs-font-${k})` }}>Aa Gg 한글 123</span>
-              <span className="truncate font-mono text-mono-sm text-text-tertiary">{T.font[k].split(',')[0]}</span>
+            <div key={k} className={`${card} grid gap-4`}>
+              <span className="font-ui text-body font-medium">font-{k}</span>
+              <span className="text-title-sm" style={{ fontFamily: `var(--cs-font-${k})` }}>Aa Gg 한글 123</span>
+              <span className="truncate font-mono text-code-sm text-text-tertiary">{T.font[k].split(',')[0]}</span>
             </div>
           ))}
         </div>
       </Section>
       <Section id="roles" title="Roles" description={`${Object.keys(T.type).length} roles. Use text-<role> as a utility; it sets size, line height, weight and tracking together.`}>
-        <div className="grid gap-2">
+        <div className="grid gap-8">
           {Object.entries(T.type).map(([role, [family, size, lh, weight, tracking, transform]]) => (
-            <div key={role} className={`${card} grid items-center gap-2 min-[900px]:grid-cols-[13rem_minmax(0,1fr)]`}>
-              <div className="grid gap-0.5">
+            <div key={role} className={`${card} grid items-center gap-8 min-[900px]:grid-cols-[13rem_minmax(0,1fr)]`}>
+              <div className="grid gap-2">
                 <Mono>text-{role}</Mono>
-                <span className="font-mono text-mono-sm text-text-tertiary">{family} · {size}/{lh} · {weight} · {tracking}em{transform ? ` · ${transform}` : ''}</span>
+                <span className="font-mono text-code-sm text-text-tertiary">{family} · {size}/{lh} · {weight} · {tracking}em{transform ? ` · ${transform}` : ''}</span>
               </div>
               <div className="min-w-0 break-words text-text-primary" style={{ font: `var(--cs-text-${role})`, letterSpacing: `var(--cs-text-${role}-tracking)`, textTransform: transform === 'uppercase' ? 'uppercase' : undefined, fontStyle: transform === 'italic' ? 'italic' : undefined }}>
                 {samples[family]}
@@ -192,7 +192,7 @@ function TypographyPage() {
         </div>
       </Section>
       <Section title="Usage">
-        <Bullets items={['Functional text never goes below 11px.', 'font-voice only on agent prose slots; text-voice* and text-thought require it.', 'Korean headings tighten tracking to at most −0.01em.']} />
+        <Bullets items={['Functional text never goes below 11px.', 'font-voice only on agent prose slots; text-prose* and text-prose require it.', 'Korean headings tighten tracking to at most −0.01em.']} />
       </Section>
     </>
   );
@@ -204,18 +204,18 @@ function SpacePage() {
   const entries = Object.entries(T.space).sort((a, b) => a[1] - b[1]);
   return (
     <Section id="scale" title="Scale" description="A 4px base. Fractions exist for hairline and optical adjustments; prefer whole steps.">
-      <div className="grid gap-1.5">
+      <div className="grid gap-6">
         {entries.map(([k, px]) => (
-          <div key={k} className="grid grid-cols-[6rem_3.5rem_1fr] items-center gap-3 max-[520px]:grid-cols-[4.5rem_3rem_1fr]">
+          <div key={k} className="grid grid-cols-[6rem_3.5rem_1fr] items-center gap-12 max-[520px]:grid-cols-[4.5rem_3rem_1fr]">
             <Mono>space-{k}</Mono>
-            <span className="font-mono text-mono-sm text-text-tertiary">{px}px</span>
-            <span aria-hidden className="h-3 max-w-full rounded-xs bg-border-control" style={{ width: Math.max(px, 1) }} />
+            <span className="font-mono text-code-sm text-text-tertiary">{px}px</span>
+            <span aria-hidden className="h-12 max-w-full rounded-xs bg-border-control" style={{ width: Math.max(px, 1) }} />
           </div>
         ))}
       </div>
       <div className={grid}>
         {Object.entries(T.inset).map(([k, [x, y]]) => (
-          <div key={k} className={card}><Mono>inset-{k}</Mono><p className="m-0 font-ui text-ui text-text-secondary">{x}px horizontal · {y}px vertical</p></div>
+          <div key={k} className={card}><Mono>inset-{k}</Mono><p className="m-0 font-ui text-body text-text-secondary">{x}px horizontal · {y}px vertical</p></div>
         ))}
       </div>
     </Section>
@@ -226,18 +226,18 @@ function RadiusPage() {
   const scale = Object.entries(T.radius).sort((a, b) => a[1] - b[1]);
   const studio = Object.entries(T.studio).filter(([k]) => k.endsWith('radius'));
   const tile = (name: string, px: number, varName: string) => (
-    <div key={name} className="grid justify-items-start gap-1.5">
-      <span aria-hidden className="size-18 bg-fill-selected" style={{ borderRadius: `var(${varName})`, cornerShape: px === 999 ? undefined : 'squircle' } as CSSProperties} />
-      <Mono>{name}</Mono><span className="font-mono text-mono-sm text-text-tertiary">{px === 999 ? 'full' : `${px}px`}</span>
+    <div key={name} className="grid justify-items-start gap-6">
+      <span aria-hidden className="size-72 bg-fill-selected" style={{ borderRadius: `var(${varName})`, cornerShape: px === 999 ? undefined : 'squircle' } as CSSProperties} />
+      <Mono>{name}</Mono><span className="font-mono text-code-sm text-text-tertiary">{px === 999 ? 'full' : `${px}px`}</span>
     </div>
   );
   return (
     <>
       <Section id="scale" title="Scale" description="Concentric corners (P5): an inner radius never exceeds its parent radius minus the parent padding. Where the browser supports CSS corner-shape (Chromium 139+), corners are squircles and the radii are scaled 1.2x so they do not look smaller; the values shown are the nominal radii.">
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-4">{scale.map(([k, px]) => tile(`rounded-${k}`, px, `--cs-radius-${k}`))}</div>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-16">{scale.map(([k, px]) => tile(`rounded-${k}`, px, `--cs-radius-${k}`))}</div>
       </Section>
       <Section id="shell" title="Studio shell" description="Named radii for the app shell.">
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-4">{studio.map(([k, px]) => tile(k.replace('-radius', ''), px, `--cs-studio-${k}`))}</div>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-16">{studio.map(([k, px]) => tile(k.replace('-radius', ''), px, `--cs-studio-${k}`))}</div>
       </Section>
     </>
   );
@@ -254,30 +254,30 @@ function SizesPage() {
       <Section id="control" title="Control & field heights" description={`Bars use the live tokens, so the density toggle in the top bar changes them. Density is ${compact ? 'compact' : 'regular'}.`}>
         <div className={grid}>
           {groups.map(({ g, keys }) => (
-            <div key={g} className={`${card} grid gap-2`}>
-              <span className="font-ui text-ui-strong">{g}</span>
+            <div key={g} className={`${card} grid gap-8`}>
+              <span className="font-ui text-body font-medium">{g}</span>
               {keys.map(k => (
-                <div key={k} className="grid grid-cols-[4.5rem_1fr] items-center gap-3">
-                  <span className="font-mono text-mono-sm text-text-secondary">{g}-{k}<br /><span className="text-text-tertiary">{T.size[g]![k]} / {T.size[`${g}-compact`]![k]}</span></span>
-                  <span aria-hidden className="block rounded-md bg-fill-pressed shadow-[inset_0_0_0_1px_var(--cs-color-control-edge)]" style={{ height: `var(--cs-${g}-${k})` }} />
+                <div key={k} className="grid grid-cols-[4.5rem_1fr] items-center gap-12">
+                  <span className="font-mono text-code-sm text-text-secondary">{g}-{k}<br /><span className="text-text-tertiary">{T.size[g]![k]} / {T.size[`${g}-compact`]![k]}</span></span>
+                  <span aria-hidden className="block rounded-sm bg-fill-pressed shadow-[inset_0_0_0_1px_var(--cs-color-control-edge)]" style={{ height: `var(--cs-${g}-${k})` }} />
                 </div>
               ))}
             </div>
           ))}
         </div>
-        <p className="m-0 font-ui text-footnote text-text-tertiary">Values shown as regular / compact.</p>
+        <p className="m-0 font-ui text-small text-text-tertiary">Values shown as regular / compact.</p>
       </Section>
       <Section id="icon" title="Icons">
-        <div className="flex flex-wrap items-end gap-5">
+        <div className="flex flex-wrap items-end gap-20">
           {Object.entries(T.size.icon ?? {}).map(([k, px]) => (
-            <div key={k} className="grid justify-items-center gap-1.5"><span aria-hidden className="rounded-xs bg-text-primary" style={{ width: px, height: px }} /><Mono>icon-{k}</Mono><span className="font-mono text-mono-sm text-text-tertiary">{px}px</span></div>
+            <div key={k} className="grid justify-items-center gap-6"><span aria-hidden className="rounded-xs bg-text-primary" style={{ width: px, height: px }} /><Mono>icon-{k}</Mono><span className="font-mono text-code-sm text-text-tertiary">{px}px</span></div>
           ))}
         </div>
       </Section>
       <Section id="component" title="Component dimensions" description={`${comp.length} named sizes components read as utilities (h-switch-md-h, w-dialog-md…).`}>
-        <div className="max-w-72"><Input aria-label="Filter sizes" placeholder="Filter, e.g. switch" value={q} onValueChange={setQ} /></div>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-x-4 gap-y-1">
-          {shown.map(([k, px]) => <div key={k} className="flex items-baseline justify-between gap-2 border-b border-border-subtle py-1"><Mono>{k}</Mono><span className="font-mono text-mono-sm text-text-tertiary">{px}px</span></div>)}
+        <div className="max-w-288"><Input aria-label="Filter sizes" placeholder="Filter, e.g. switch" value={q} onValueChange={setQ} /></div>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-x-16 gap-y-4">
+          {shown.map(([k, px]) => <div key={k} className="flex items-baseline justify-between gap-8 border-b border-border-subtle py-4"><Mono>{k}</Mono><span className="font-mono text-code-sm text-text-tertiary">{px}px</span></div>)}
         </div>
       </Section>
     </>
@@ -292,11 +292,11 @@ function ElevationPage() {
   return (
     <>
       <Section id="levels" title="Levels" description={`A short contact shadow plus a wide diffuse one. Strings below are the ${theme} values; switch the theme in the top bar to compare.`}>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-5 rounded-3xl bg-bg-canvas p-5">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-20 rounded-lg bg-bg-canvas p-20">
           {levels.map(k => (
-            <div key={k} className="grid gap-2">
-              <div className="grid h-20 place-items-center rounded-2xl bg-surface-base font-mono text-mono text-text-secondary" style={{ boxShadow: `var(--cs-elevation-${k})` }}>shadow-{k}</div>
-              <span className="break-words font-mono text-mono-sm text-text-tertiary">{T.elevation[theme][k]}</span>
+            <div key={k} className="grid gap-8">
+              <div className="grid h-80 place-items-center rounded-md bg-surface-base font-mono text-code text-text-secondary" style={{ boxShadow: `var(--cs-elevation-${k})` }}>shadow-{k}</div>
+              <span className="break-words font-mono text-code-sm text-text-tertiary">{T.elevation[theme][k]}</span>
             </div>
           ))}
         </div>
@@ -315,23 +315,23 @@ function MaterialsPage() {
   return (
     <>
       <Section id="glass" title="Floating surfaces" description="Anything that floats (menus, popovers, toolbars, dialogs) is a solid fill with one elevation shadow. No blur, no translucency, no rim. The glass* class names are kept as aliases.">
-        <div className="canvas-grid relative isolate overflow-hidden rounded-3xl p-5">
-          <span aria-hidden className="absolute left-[8%] top-12 size-28 rounded-full bg-accent-solid" />
-          <span aria-hidden className="absolute left-[34%] top-20 size-24 rounded-full bg-success-solid" />
-          <span aria-hidden className="absolute left-[58%] top-12 size-28 rounded-full bg-warning-solid" />
-          <span aria-hidden className="absolute left-[80%] top-20 size-24 rounded-full bg-danger-solid" />
-          <div className="relative grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-3 pt-10">
+        <div className="canvas-grid relative isolate overflow-hidden rounded-lg p-20">
+          <span aria-hidden className="absolute left-[8%] top-48 size-112 rounded-full bg-accent-solid" />
+          <span aria-hidden className="absolute left-[34%] top-80 size-96 rounded-full bg-success-solid" />
+          <span aria-hidden className="absolute left-[58%] top-48 size-112 rounded-full bg-warning-solid" />
+          <span aria-hidden className="absolute left-[80%] top-80 size-96 rounded-full bg-danger-solid" />
+          <div className="relative grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-12 pt-40">
             {tiles.map(t => (
-              <div key={t.name} className={`${t.cls} grid h-32 content-end gap-0.5 rounded-2xl p-3`}>
-                <span className="font-ui text-ui-strong text-text-primary">{t.name}</span>
-                <span className="font-mono text-mono-sm text-text-secondary">solid</span>
+              <div key={t.name} className={`${t.cls} grid h-128 content-end gap-2 rounded-md p-12`}>
+                <span className="font-ui text-body font-medium text-text-primary">{t.name}</span>
+                <span className="font-mono text-code-sm text-text-secondary">solid</span>
               </div>
             ))}
           </div>
         </div>
       </Section>
       <Section id="blur" title="Blur (retired)">
-        <div className="flex flex-wrap gap-1.5">{Object.entries(T.blur).map(([k, px]) => <Chip key={k}>blur-{k} · {px}px</Chip>)}</div>
+        <div className="flex flex-wrap gap-6">{Object.entries(T.blur).map(([k, px]) => <Chip key={k}>blur-{k} · {px}px</Chip>)}</div>
         <Bullets items={[
           'The blur scale is kept only so existing specs resolve. No component uses it.',
           <>The <Mono>frost</Mono> utility was removed. Controls are solid.</>,
@@ -365,8 +365,8 @@ function MotionPage() {
   return (
     <>
       <Section id="demo" title="Try it" description="Pick a duration and an easing, then play. With reduced motion on, the dot jumps instead of travelling.">
-        <div className={`${card} grid gap-4`}>
-          <div className="flex flex-wrap items-center gap-4">
+        <div className={`${card} grid gap-16`}>
+          <div className="flex flex-wrap items-center gap-16">
             <SegmentedControl aria-label="Duration" size="xs" value={dur} onValueChange={v => setDur(v as typeof dur)}>
               {demoDurations.map(d => <SegmentedControlItem key={d} value={d}>{d}</SegmentedControlItem>)}
             </SegmentedControl>
@@ -375,46 +375,46 @@ function MotionPage() {
             </SegmentedControl>
             <Button tone="secondary" size="sm" onClick={() => setOn(o => !o)}>Play</Button>
           </div>
-          <div className="relative h-10 rounded-xl bg-bg-inset">
-            <span aria-hidden data-testid="motion-dot" className="absolute top-1 size-8 rounded-full bg-accent-solid shadow-1" style={dotStyle} />
+          <div className="relative h-40 rounded-md bg-bg-inset">
+            <span aria-hidden data-testid="motion-dot" className="absolute top-4 size-32 rounded-full bg-accent-solid shadow-1" style={dotStyle} />
           </div>
-          <p className="m-0 font-mono text-mono-sm text-text-tertiary">{T.motion.duration[dur]}ms · {easeLabel(ease)}{reduced ? ' · reduced motion: no transition' : ''}</p>
+          <p className="m-0 font-mono text-code-sm text-text-tertiary">{T.motion.duration[dur]}ms · {easeLabel(ease)}{reduced ? ' · reduced motion: no transition' : ''}</p>
         </div>
       </Section>
       <Section id="durations" title="Durations" description="Feedback is fast, position changes use the spring, loops belong to the agent (P8).">
-        <div className="grid gap-1.5">
+        <div className="grid gap-6">
           {Object.entries(T.motion.duration).map(([k, ms]) => (
-            <div key={k} className="grid grid-cols-[6rem_4rem_1fr] items-center gap-3">
-              <Mono>duration-{k}</Mono><span className="font-mono text-mono-sm text-text-tertiary">{ms}ms</span>
-              <span aria-hidden className="block h-2 rounded-full bg-accent-fill" style={{ width: `${Math.min(100, (ms / maxFinite) * 100)}%`, minWidth: 2 }} />
+            <div key={k} className="grid grid-cols-[6rem_4rem_1fr] items-center gap-12">
+              <Mono>duration-{k}</Mono><span className="font-mono text-code-sm text-text-tertiary">{ms}ms</span>
+              <span aria-hidden className="block h-8 rounded-full bg-accent-fill" style={{ width: `${Math.min(100, (ms / maxFinite) * 100)}%`, minWidth: 2 }} />
             </div>
           ))}
         </div>
       </Section>
       <Section id="easings" title="Easings">
-        <div className="grid gap-1.5">
-          {Object.entries(T.motion.easing).map(([k, v]) => <div key={k} className="grid items-baseline gap-x-3 min-[700px]:grid-cols-[6rem_1fr]"><Mono>ease-{k}</Mono><span className="break-all font-mono text-mono-sm text-text-tertiary">{v.length > 90 ? `${v.slice(0, 90)}…` : v}</span></div>)}
+        <div className="grid gap-6">
+          {Object.entries(T.motion.easing).map(([k, v]) => <div key={k} className="grid items-baseline gap-x-12 min-[700px]:grid-cols-[6rem_1fr]"><Mono>ease-{k}</Mono><span className="break-all font-mono text-code-sm text-text-tertiary">{v.length > 90 ? `${v.slice(0, 90)}…` : v}</span></div>)}
         </div>
         <Bullets items={['Reduced motion stops all animation and transition: the base layer zeroes durations.', 'Infinite animation is reserved for the agent signature and spinners (flags.agent, flags.motionLoop).']} />
       </Section>
       <Section id="springs" title="Springs" description="Move only: position, size and scale. Each spring is a curve plus a settle time, so ease-<name> and duration-<name> always pair.">
-        <div className="grid gap-1.5">
+        <div className="grid gap-6">
           {Object.entries(T.motion.spring).map(([k, s]) => (
-            <div key={k} className="grid items-baseline gap-x-3 min-[700px]:grid-cols-[6rem_1fr]">
-              <Mono>spring-{k}</Mono><span className="font-mono text-mono-sm text-text-tertiary">stiffness {s.stiffness} · ζ {s.damping}</span>
+            <div key={k} className="grid items-baseline gap-x-12 min-[700px]:grid-cols-[6rem_1fr]">
+              <Mono>spring-{k}</Mono><span className="font-mono text-code-sm text-text-tertiary">stiffness {s.stiffness} · ζ {s.damping}</span>
             </div>
           ))}
         </div>
       </Section>
       <Section id="scale" title="Scale, shift and stagger" description="Press and enter scales, offsets in px, and the delay between list items.">
-        <div className="grid gap-1.5">
+        <div className="grid gap-6">
           {Object.entries(T.motion.scale).map(([k, n]) => (
-            <div key={k} className="grid items-baseline gap-x-3 min-[700px]:grid-cols-[6rem_1fr]"><Mono>scale-{k}</Mono><span className="font-mono text-mono-sm text-text-tertiary">{n}</span></div>
+            <div key={k} className="grid items-baseline gap-x-12 min-[700px]:grid-cols-[6rem_1fr]"><Mono>scale-{k}</Mono><span className="font-mono text-code-sm text-text-tertiary">{n}</span></div>
           ))}
           {Object.entries(T.motion.shift).map(([k, px]) => (
-            <div key={k} className="grid items-baseline gap-x-3 min-[700px]:grid-cols-[6rem_1fr]"><Mono>shift-{k}</Mono><span className="font-mono text-mono-sm text-text-tertiary">{px}px</span></div>
+            <div key={k} className="grid items-baseline gap-x-12 min-[700px]:grid-cols-[6rem_1fr]"><Mono>shift-{k}</Mono><span className="font-mono text-code-sm text-text-tertiary">{px}px</span></div>
           ))}
-          <div className="grid items-baseline gap-x-3 min-[700px]:grid-cols-[6rem_1fr]"><Mono>stagger</Mono><span className="font-mono text-mono-sm text-text-tertiary">{T.motion.stagger.step}ms per item, at most {T.motion.stagger.max} items</span></div>
+          <div className="grid items-baseline gap-x-12 min-[700px]:grid-cols-[6rem_1fr]"><Mono>stagger</Mono><span className="font-mono text-code-sm text-text-tertiary">{T.motion.stagger.step}ms per item, at most {T.motion.stagger.max} items</span></div>
         </div>
       </Section>
     </>

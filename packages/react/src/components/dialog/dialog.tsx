@@ -106,16 +106,16 @@ export function Dialog({
     className: cn(
       // A ghost dialog sits flat: unless a shadow is given, the elevation drops with the variant.
       dialogVariants({ placement, frame, kind, size, tone, variant, radius, shadow: shadow ?? (variant === 'ghost' ? 'none' : undefined) }),
-      placement === 'center' && (inline ? 'relative' : 'fixed left-1/2 top-1/2 z-60 w-[calc(100%-var(--cs-space-8))] max-h-[calc(100%-var(--cs-space-8))] -translate-x-1/2 -translate-y-1/2'),
+      placement === 'center' && (inline ? 'relative' : 'fixed left-1/2 top-1/2 z-60 w-[calc(100%-var(--cs-space-32))] max-h-[calc(100%-var(--cs-space-32))] -translate-x-1/2 -translate-y-1/2'),
       edge && (inline ? 'absolute' : 'fixed'),
-      placement === 'right' && (inline ? 'w-[56%]' : 'w-sheet-md max-w-[calc(100%-var(--cs-space-5))]'),
+      placement === 'right' && (inline ? 'w-[56%]' : 'w-sheet-md max-w-[calc(100%-var(--cs-space-20))]'),
       className,
     ),
     ...props,
   };
   const content = (
     <DialogContext value={ctx}>
-      {placement === 'bottom' && <span data-slot="dialog-grabber" aria-hidden className="mx-auto mt-2 h-1.25 w-grabber-w shrink-0 rounded-xs bg-neutral-track" />}
+      {placement === 'bottom' && <span data-slot="dialog-grabber" aria-hidden className="mx-auto mt-8 h-5 w-grabber-w shrink-0 rounded-xs bg-neutral-track" />}
       {title != null && (
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
@@ -125,7 +125,7 @@ export function Dialog({
       {title != null && children != null ? <DialogBody>{children}</DialogBody> : children}
       {footer != null && <DialogFooter>{footer}</DialogFooter>}
       {frame === 'compact' && showClose && (
-        <Close data-slot="dialog-close" {...(closeLabel !== undefined ? { 'aria-label': closeLabel } : {})} className="absolute right-2.5 top-2.5 inline-grid size-control-sm place-items-center rounded-md text-text-secondary outline-none transition-control press-sm hover:bg-neutral-hover hover:text-text-primary focus-visible:shadow-focus [&_svg]:size-icon-md">
+        <Close data-slot="dialog-close" {...(closeLabel !== undefined ? { 'aria-label': closeLabel } : {})} className="absolute right-10 top-10 inline-grid size-control-sm place-items-center rounded-sm text-text-secondary outline-none transition-control press-sm hover:bg-neutral-hover hover:text-text-primary focus-visible:shadow-focus [&_svg]:size-icon-md">
           <X />
         </Close>
       )}
@@ -191,12 +191,12 @@ export function DialogAction({ children, ...props }: Omit<ComponentProps<typeof 
  */
 export function DialogHeader({ className, children, ...props }: ComponentProps<'div'>) {
   const ctx = use(DialogContext);
-  if (ctx.frame === 'compact') return <div data-slot="dialog-header" className={cn('grid gap-1', className)} {...props}>{children}</div>;
+  if (ctx.frame === 'compact') return <div data-slot="dialog-header" className={cn('grid gap-4', className)} {...props}>{children}</div>;
   const alert = ctx.kind === 'alert';
   return (
     <div data-slot="dialog-header" className={cn(dialogHeaderVariants({ placement: ctx.placement, dividers: ctx.dividers, size: ctx.size }), className)} {...props}>
-      {ctx.icon != null && <span data-slot="dialog-icon" aria-hidden className={cn('inline-grid size-control-lg shrink-0 place-items-center rounded-xl [&_svg]:size-icon-lg', alert ? 'bg-danger-soft text-danger-text' : 'bg-neutral-track text-text-secondary')}>{ctx.icon}</span>}
-      <div data-slot="dialog-heading" className="grid min-w-0 flex-1 gap-1">{children}</div>
+      {ctx.icon != null && <span data-slot="dialog-icon" aria-hidden className={cn('inline-grid size-control-lg shrink-0 place-items-center rounded-md [&_svg]:size-icon-lg', alert ? 'bg-danger-soft text-danger-text' : 'bg-neutral-track text-text-secondary')}>{ctx.icon}</span>}
+      <div data-slot="dialog-heading" className="grid min-w-0 flex-1 gap-4">{children}</div>
       {ctx.showClose && (
         <DialogClose asChild>
           <IconButton data-slot="dialog-close" label={ctx.closeLabel ?? ''} size={ctx.placement === 'center' || ctx.size === 'lg' ? 'sm' : 'xs'}><X /></IconButton>

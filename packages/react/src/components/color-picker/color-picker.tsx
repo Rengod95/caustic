@@ -372,7 +372,7 @@ export function ColorPicker({
               </div>
             </div>}
             {has('hsv') && labels.hsv !== undefined && (
-              <div data-slot="color-picker-hsv" className="grid grid-cols-3 gap-1">
+              <div data-slot="color-picker-hsv" className="grid grid-cols-3 gap-4">
                 {([
                   ['hsvH', labels.hsv.h, labels.hsv.hShort, shown.h, 360, '°', (n: number) => ({ ...color, h: n })],
                   ['hsvS', labels.hsv.s, labels.hsv.sShort, shown.s * 100, 100, '%', (n: number) => ({ ...color, s: n / 100 })],
@@ -393,8 +393,8 @@ export function ColorPicker({
             )}
           </div>
           {has('swatches') && <div data-slot="color-picker-foot" className={colorPickerFootVariants()}>
-            <div data-slot="color-picker-foot-head" className="flex items-center justify-between gap-2">
-              <span data-slot="color-picker-foot-title" className="text-ui-xs font-semibold text-text-tertiary">{labels.swatchesTitle}</span>
+            <div data-slot="color-picker-foot-head" className="flex items-center justify-between gap-8">
+              <span data-slot="color-picker-foot-title" className="text-caption font-semibold text-text-tertiary">{labels.swatchesTitle}</span>
               <div data-slot="color-picker-add" className="inline-flex">
                 <IconButton
                   label={labels.addSwatch} size="xs" disabled={isDisabled('swatches')}

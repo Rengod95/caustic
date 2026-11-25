@@ -24,11 +24,11 @@ export const skeletonVariants = cva(
         ghost: 'bg-transparent animate-slide [animation-duration:var(--cs-duration-shimmer)]',
       },
       radius: {
-      none: 'rounded-none', '2xs': 'rounded-2xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg',
-      xl: 'rounded-xl', '2xl': 'rounded-2xl', '3xl': 'rounded-3xl', '4xl': 'rounded-4xl', full: 'rounded-full',
+      none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
+      xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
     },
       shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-      size: { xs: 'h-1.5', sm: 'h-2', md: 'h-2.5', lg: 'h-3.5' },
+      size: { xs: 'h-6', sm: 'h-8', md: 'h-10', lg: 'h-14' },
     },
     compoundVariants: [
     { variant: 'solid', tone: 'neutral', className: 'bg-neutral-track bg-[linear-gradient(90deg,var(--cs-color-neutral-track)_25%,var(--cs-color-neutral-tint)_50%,var(--cs-color-neutral-track)_75%)]' },
