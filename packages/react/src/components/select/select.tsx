@@ -109,7 +109,9 @@ export function Select({ value, defaultValue, onValueChange, open, defaultOpen, 
               className={cn(trigger, '[&[data-placeholder]_[data-slot=picker-trigger-value]]:text-text-tertiary', className)}
               {...props}
             >
-              <RS.Value placeholder={placeholder} />
+              {/* The listbox mounts only while open (it animates in and out), so Radix cannot copy the chosen item's text
+                  while closed. The label is read from the static children instead. */}
+              <RS.Value placeholder={placeholder}>{val ? labelOf(children, val) : undefined}</RS.Value>
             </PickerTrigger>
           </RS.Trigger>
           <RS.Portal>
