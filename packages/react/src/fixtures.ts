@@ -87,7 +87,6 @@ import pagination from './components/pagination/pagination.fixture.tsx';
 import paintWell from './components/paint-well/paint-well.fixture.tsx';
 import percentField from './components/percent-field/percent-field.fixture.tsx';
 import pickerTrigger from './components/picker-trigger/picker-trigger.fixture.tsx';
-import plan from './components/plan/plan.fixture.tsx';
 import policyFindings from './components/policy-findings/policy-findings.fixture.tsx';
 import popover from './components/popover/popover.fixture.tsx';
 import positionSize from './components/position-size/position-size.fixture.tsx';
@@ -218,7 +217,6 @@ export const fixtures: Record<string, Fixture> = {
   'paint-well': paintWell,
   'percent-field': percentField,
   'picker-trigger': pickerTrigger,
-  'plan': plan,
   'policy-findings': policyFindings,
   'popover': popover,
   'position-size': positionSize,

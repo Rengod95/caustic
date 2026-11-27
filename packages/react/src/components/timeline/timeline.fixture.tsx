@@ -3,21 +3,21 @@ import { defineFixture } from '../../lib/fixture.ts';
 import { Avatar } from '../avatar/avatar.tsx';
 import { Timeline, TimelineItem, TimelineStrong as S, type TimelineItemProps, type TimelineProps } from './timeline.tsx';
 
-type First = Pick<Partial<TimelineItemProps>, 'selected' | 'confirmMessage' | 'running'>;
+type First = Pick<Partial<TimelineItemProps>, 'selected' | 'running'>;
 
-/** Checkpoints (was CheckpointTimeline): node layout with the item Restore on the selected entry. The first entry runs unless a case says otherwise. */
-const checkpoints = ({ selected, confirmMessage, running = true }: First = {}) => (
+/** Checkpoints (was CheckpointTimeline): node layout. The first entry runs unless a case says otherwise. */
+const checkpoints = ({ selected, running = true }: First = {}) => (
   <>
-    <TimelineItem selected={selected} confirmMessage={confirmMessage} running={running} title="Caustic · spacing and radius" detail="6 tokens · 3 layers" time="now" />
-    <TimelineItem selected title="Mina · Pro card copy" detail="2 layers" />
+    <TimelineItem selected={selected} running={running} title="Caustic · spacing and radius" detail="6 tokens · 3 layers" time="now" />
+    <TimelineItem selected title="Mina · Pro card copy" detail="2 layers" time="2m" />
     <TimelineItem title="Caustic · contrast fixes" detail="2 tokens" time="14m" />
     <TimelineItem title="Published v2.3" detail="orbit-pay.caustic.app" time="1h" />
   </>
 );
 
-/** Revisions (was RevisionHistory): single choice with the footer Restore. */
-const Revisions = ({ selected, confirmMessage: _confirm, running, ...props }: Partial<TimelineProps> & First) => (
-  <Timeline aria-label="Revisions" selectionMode="single" restore="footer" defaultValue="pro-card-copy" note="Restore is blocked while a field is being edited." {...props}>
+/** Revisions (was RevisionHistory): single choice. */
+const Revisions = ({ selected, running, ...props }: Partial<TimelineProps> & First) => (
+  <Timeline aria-label="Revisions" selectionMode="single" defaultValue="pro-card-copy" {...props}>
     <TimelineItem itemId="spacing-radius" selected={selected} running={running} title="Caustic · spacing and radius" detail="6 tokens · 3 layers" time="2:41" />
     <TimelineItem itemId="pro-card-copy" title="Mina · Pro card copy" detail="2 layers" time="2:36" />
     <TimelineItem itemId="contrast-fixes" title="Caustic · contrast fixes" detail="2 tokens" time="2:12" />
@@ -47,26 +47,16 @@ const Feed = (props: Partial<TimelineProps>) => (
 export default defineFixture({
   id: 'timeline',
   frame: children => <div className="w-800">{children}</div>,
-  // Cases: the checkpoints with restore="item" by default; selectionMode="single" renders the revisions (footer Restore);
-  // any marker value renders the activity feed. Item-level props (selected, confirmMessage, running) reach the FIRST entry.
-  render: ({ selectionMode, marker, selected, confirmMessage, running, ...props }) => {
-    const first = { selected, confirmMessage, running } as First;
+  // Cases: the checkpoints by default; selectionMode="single" renders the revisions; any marker value renders the activity
+  // feed. Item-level props (selected, running) reach the FIRST entry.
+  render: ({ selectionMode, marker, selected, running, ...props }) => {
+    const first = { selected, running } as First;
     if (selectionMode === 'single') return <Revisions {...(props as Partial<TimelineProps>)} {...first} />;
     if (marker != null) return <Feed {...(props as Partial<TimelineProps>)} />;
-    return <Timeline aria-label="Project history" restore="item" {...(props as Partial<TimelineProps>)}>{checkpoints(first)}</Timeline>;
+    return <Timeline aria-label="Project history" {...(props as Partial<TimelineProps>)}>{checkpoints(first)}</Timeline>;
   },
   examples: {
-    'checkpoint-timeline-timeline': () => <Timeline aria-label="Project history" restore="item">{checkpoints()}</Timeline>,
-    // The confirm step of the destructive action, open.
-    'checkpoint-timeline-restore-confirm': () => (
-      <Timeline aria-label="Project history" restore="item">
-        <TimelineItem
-          selected defaultConfirming title="Mina · Pro card copy" detail="2 layers"
-          confirmMessage="Everything changed after this checkpoint is undone. Restoring saves a new checkpoint, so you can undo it from history."
-        />
-        <TimelineItem title="Caustic · contrast fixes" detail="2 tokens" time="14m" />
-      </Timeline>
-    ),
+    'checkpoint-timeline-timeline': () => <Timeline aria-label="Project history">{checkpoints()}</Timeline>,
     'revision-history-revisions': () => <Revisions />,
     'list-activity-activity-feed': () => <div className="mx-auto w-full max-w-[calc(var(--spacing)*480)]"><Feed /></div>,
   },

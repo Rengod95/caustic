@@ -3,14 +3,19 @@ import { Check, Copy, RotateCcw } from '../../icons/index.ts';
 import { useEffect, useState, type ComponentProps, type ReactNode } from 'react';
 import { DotOrb } from '../../icons/dot-orb.tsx';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Size2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Size2, Variant2 } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { messageActionsVariants, messageBodyVariants, messageOrbVariants, messageVariants } from './message.variants.ts';
 
 /** Message steps sm, md (default) and lg. */
 type MessageSize = Extract<Size2, 'sm' | 'md' | 'lg'>;
 
+/** The four looks of a bubble (D8). */
+type MessageVariant = Extract<Variant2, 'solid' | 'soft' | 'outline' | 'subtle'>;
+
 export interface MessageProps extends Omit<ComponentProps<'div'>, 'children'> {
+  /** Look of the bubble: solid, soft (default), outline or subtle (soft plus a border edge). */
+  variant?: MessageVariant;
   /** Corner radius of the bubble. Default md. */
   radius?: BlockRadius2;
   /** Type and inset of the bubble. */
@@ -34,8 +39,8 @@ export interface MessageProps extends Omit<ComponentProps<'div'>, 'children'> {
 /** How long the copied check stays before the copy icon returns (feedback, not a motion token). */
 const COPIED_FOR_MS = 1500;
 
-/** One turn of the transcript: a soft bubble with prose, and an optional meta row with copy and retry. */
-export function Message({ radius, size, streaming = false, meta, onCopy, onRetry, copyLabel, retryLabel, className, children, ...props }: MessageProps) {
+/** One turn of the transcript: a bubble with prose, and an optional meta row with copy and retry. */
+export function Message({ variant, radius, size, streaming = false, meta, onCopy, onRetry, copyLabel, retryLabel, className, children, ...props }: MessageProps) {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -45,13 +50,13 @@ export function Message({ radius, size, streaming = false, meta, onCopy, onRetry
   const busy = streaming ? true : undefined;
   const hasMeta = meta != null || onCopy !== undefined || onRetry !== undefined;
   return (
-    <div data-slot="message" aria-busy={busy} className={cn('group/message', messageVariants({ radius, size }), className)} {...props}>
+    <div data-slot="message" data-variant={variant ?? 'soft'} aria-busy={busy} className={cn('group/message', messageVariants({ variant, radius, size }), className)} {...props}>
       <div data-slot="message-body" data-streaming={streaming || undefined} className={messageBodyVariants({ streaming })}>{children}</div>
       {hasMeta && (
-        <div data-slot="message-meta" className="flex items-start gap-6 text-caption tracking-[var(--cs-text-prose-tracking)] text-text-tertiary">
+        <div data-slot="message-meta" className="flex items-start gap-6 text-caption tracking-[var(--cs-text-prose-tracking)] text-text-tertiary group-data-[variant=solid]/message:text-text-inverse/70">
           {/* The identity mark is the ink DotOrb (D6): it moves while the turn streams and stays still when done. */}
           <span data-slot="message-orb" aria-hidden className={messageOrbVariants()}>
-            <DotOrb state="working" tone="ink" kind="progress" size={12} live={streaming} />
+            <DotOrb state="working" tone={variant === 'solid' ? 'current' : 'ink'} kind="progress" size={12} live={streaming} />
           </span>
           {meta != null && <span data-slot="message-summary">{meta}</span>}
           {(onCopy !== undefined || onRetry !== undefined) && (
@@ -74,5 +79,5 @@ export type MessageCodeProps = ComponentProps<'code'>;
 
 /** Inline code inside agent prose. */
 export function MessageCode({ className, ...props }: MessageCodeProps) {
-  return <code data-slot="message-code" className={cn('rounded-sm bg-fill-pressed px-6 py-2 font-mono text-code', className)} {...props} />;
+  return <code data-slot="message-code" className={cn('rounded-sm bg-fill-pressed px-6 py-2 font-mono text-code group-data-[variant=solid]/message:bg-text-inverse/15', className)} {...props} />;
 }

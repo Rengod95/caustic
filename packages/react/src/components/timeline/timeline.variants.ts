@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority';
 
 // Timeline (foundation 2.0; round 3 merge of checkpoint-timeline, revision-history and list-activity). One vertical spine with
 // one entry per row, newest first. Each entry takes one of three layouts, picked by what it shows:
-// - node: a node dot, title and detail, a trailing time or the item Restore (was CheckpointTimeline);
+// - node: a node dot, title and detail, a trailing time or a trailing time (was CheckpointTimeline);
 // - row: selectionMode="single" turns the entries into chosen rows of a listbox on a ring spine (was RevisionHistory);
 // - marker: an entry with a marker (Avatar) or an icon disc reads as a feed sentence with an optional quote (was ListActivity).
 // Colour: ink only. There is no tone and no author: the mark is the same for every entry, and an agent entry is told apart by
@@ -154,11 +154,6 @@ export const timelineQuoteVariants = cva([
 /** The time of a feed entry: on its own line under the sentence or the quote. */
 export const timelineMarkerTimeVariants = cva('mt-2 block font-ui text-caption text-text-tertiary');
 
-/* ── footer (restore="footer") ─────────────────────────────────────────────────────────────────────────────────────── */
-
-export const timelineFooterVariants = cva('flex items-center justify-between gap-8');
-export const timelineNoteVariants = cva('text-caption text-text-tertiary');
-
 /* ── node layout (default) ─────────────────────────────────────────────────────────────────────────────────────────── */
 
 /** One entry: grid node / 1fr / auto (node 18px at md). The spine is its own span; the item gap (--timeline-gap) sits on the body so the item has no padding. */
@@ -232,18 +227,14 @@ export const timelineTimeVariants = cva('font-ui text-text-tertiary', {
   defaultVariants: { size: 'md' },
 });
 
-/** The item restore confirm step: spans the body and action columns under the row, on the sunken inset fill. */
-// The confirm step keeps its place for the exit (data-state closed) before the list removes it.
-export const timelineConfirmVariants = cva('animate-rise data-[state=closed]:animate-exit col-span-2 col-start-2 mb-(--timeline-gap) grid gap-8 rounded-md bg-bg-sunken px-10 py-8');
-
 /* ── root (last, so its defaults are the spec defaults) ────────────────────────────────────────────────────────────── */
 
 /** The list: no gap in the node and marker layouts (entries carry their own bottom padding); the row layout adds its 2px gap. */
 export const timelineListVariants = cva('m-0 grid list-none gap-0 p-0');
 
-/** The root: the list, then the footer (14px apart). radius shapes the frame (unset: no frame, the spine is the structure);
+/** The root: the list. radius shapes the frame (unset: no frame, the spine is the structure);
  *  variant and size are read by every entry through context. */
-export const timelineVariants = cva('grid gap-14', {
+export const timelineVariants = cva('grid', {
   variants: {
     radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' },
   },

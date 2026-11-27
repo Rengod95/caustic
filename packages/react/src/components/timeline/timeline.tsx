@@ -1,22 +1,18 @@
 'use client';
 import { Check } from '../../icons/index.ts';
-import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { DotOrb, type DotOrbSize, type DotOrbTone } from '../../icons/dot-orb.tsx';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius2, Gap2, Size2, Variant2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
-import { usePresence } from '../../hooks/use-presence.ts';
-import { Button } from '../button/button.tsx';
 import {
-  timelineBodyVariants, timelineCheckVariants, timelineConfirmVariants, timelineDetailVariants, timelineDotVariants, timelineFooterVariants,
+  timelineBodyVariants, timelineCheckVariants, timelineDetailVariants, timelineDotVariants,
   timelineIconVariants, timelineItemVariants, timelineListVariants, timelineMarkerBodyVariants, timelineMarkerItemVariants, timelineMarkerSpineVariants,
-  timelineMarkerTimeVariants, timelineMarkerVariants, timelineNodeVariants, timelineNoteVariants, timelineQuoteVariants, timelineRowDetailVariants,
+  timelineMarkerTimeVariants, timelineMarkerVariants, timelineNodeVariants, timelineQuoteVariants, timelineRowDetailVariants,
   timelineRowListVariants, timelineRowNodeVariants, timelineRowSpineVariants, timelineRowTimeVariants, timelineRowTitleVariants,
   timelineRowVariants, timelineSpineVariants, timelineStrongVariants, timelineTimeVariants, timelineTitleVariants, timelineVariants,
 } from './timeline.variants.ts';
-
-type Restore = 'none' | 'item' | 'footer';
 
 /** The timeline sizes: the four steps of the timeline scale (xl is not drawn). */
 type TimelineSize = Exclude<Size2, 'xl'>;
@@ -34,19 +30,12 @@ interface Ctx {
   variant?: Variant2 | undefined;
   size?: TimelineSize | undefined;
   single: boolean;
-  restore: Restore;
   value: string;
   select: (id: string) => void;
-  restoreLabel: string;
-  cancelLabel: string;
-  restoreDisabled: boolean;
-  onRestore?: ((event: MouseEvent<HTMLButtonElement>) => void) | undefined;
   /** False until the list has painted once: entries mounted before that do not rise in. */
   settled: { readonly current: boolean };
-  /** Re-renders the list, so its useFlip measures again after an entry changed its own height. */
-  relayout: () => void;
 }
-const TimelineContext = createContext<Ctx>({ single: false, restore: 'none', value: '', select: () => {}, restoreLabel: 'Restore', cancelLabel: 'Cancel', restoreDisabled: false, settled: { current: true }, relayout: () => {} });
+const TimelineContext = createContext<Ctx>({ single: false, value: '', select: () => {}, settled: { current: true } });
 
 export interface TimelineProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
   /** Accessible name of the list. */
@@ -58,19 +47,7 @@ export interface TimelineProps extends Omit<ComponentProps<'div'>, 'defaultValue
   defaultValue?: string;
   /** A different entry is chosen (selectionMode="single"). */
   onValueChange?: (id: string) => void;
-  /** none (default); item = Restore on the selected entry, with an opt-in confirm step; footer = one Restore under the list for the chosen entry. */
-  restore?: Restore;
-  /** Label of Restore; default "Restore" (item) or "Restore this version" (footer). */
-  restoreLabel?: string;
-  /** Label of the cancel button of the item confirm step. */
-  cancelLabel?: string;
-  /** Disables the footer Restore (the note says why). */
-  restoreDisabled?: boolean;
-  /** Footer note: why Restore may be unavailable. Shows the footer even without restore="footer". */
-  note?: ReactNode;
-  /** Restore is activated (footer), or confirmed (item; activated when the item has no confirmMessage). */
-  onRestore?: (event: MouseEvent<HTMLButtonElement>) => void;
-  /** Emphasis of the selected mark, the same look in every layout: solid, subtle, soft, outline or ghost. In selectionMode="single" it is the look of the chosen row. An entry can override it. */
+  /** Emphasis of the selected mark, the same look in every layout: solid, subtle, soft, outline or ghost. In selectionMode="single" it is the look of the chosen row. */
   variant?: Variant2;
   /** Corner radius of the frame. Unset there is no frame: the spine is the structure. */
   radius?: BlockRadius2;
@@ -80,21 +57,17 @@ export interface TimelineProps extends Omit<ComponentProps<'div'>, 'defaultValue
   size?: TimelineSize;
 }
 
-/** A history timeline, newest first: checkpoints, revisions or an activity feed on one spine. Compose with TimelineItem; item props belong to the item. */
+/** A history timeline, newest first: checkpoints, revisions or an activity feed on one spine. Compose with TimelineItem. */
 export function Timeline({
-  'aria-label': ariaLabel, selectionMode = 'none', value, defaultValue = '', onValueChange, restore = 'none', restoreLabel, cancelLabel = 'Cancel',
-  restoreDisabled = false, note, onRestore, variant, radius, itemGap, size, className, children, ...props
+  'aria-label': ariaLabel, selectionMode = 'none', value, defaultValue = '', onValueChange, variant, radius, itemGap, size, className, children, ...props
 }: TimelineProps) {
   const single = selectionMode === 'single';
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const listRef = useRef<HTMLOListElement>(null);
-  const noteId = useId();
   const settled = useRef(false);
   useEffect(() => { settled.current = true; }, []);
-  const [, relayout] = useReducer((n: number) => n + 1, 0);
   // Entries that appear or disappear slide their neighbours. Entries without an itemId are not tracked.
   useFlip(listRef, '[data-slot="timeline-item"][data-item-id]:not([data-item-id=""])', 'itemId');
-  const label = restoreLabel ?? (restore === 'footer' ? 'Restore this version' : 'Restore');
   // Selection follows focus: arrows and Home/End choose the entry they move to.
   const onKeyDown = (e: KeyboardEvent<HTMLOListElement>) => {
     const items = [...(listRef.current?.querySelectorAll<HTMLElement>('[role="option"]') ?? [])];
@@ -111,7 +84,7 @@ export function Timeline({
     if (next.dataset.itemId !== undefined) setCurrent(next.dataset.itemId);
   };
   return (
-    <TimelineContext.Provider value={{ itemGap, variant, size, single, restore, value: current, select: setCurrent, restoreLabel: label, cancelLabel, restoreDisabled, onRestore, settled, relayout }}>
+    <TimelineContext.Provider value={{ itemGap, variant, size, single, value: current, select: setCurrent, settled }}>
       <div data-slot="timeline" data-selection-mode={selectionMode} className={cn(timelineVariants({ radius }), className)} {...props}>
         <ol
           ref={listRef} role={single ? 'listbox' : undefined} aria-label={ariaLabel} data-slot="timeline-list"
@@ -120,17 +93,6 @@ export function Timeline({
         >
           {children}
         </ol>
-        {(restore === 'footer' || note != null) && (
-          <div data-slot="timeline-footer" className={cn(timelineFooterVariants())}>
-            {note != null && <span id={noteId} data-slot="timeline-note" className={cn(timelineNoteVariants())}>{note}</span>}
-            {restore === 'footer' && (
-              <Button
-                data-slot="timeline-footer-action" size={size === 'lg' ? 'sm' : 'xs'} disabled={restoreDisabled} onClick={onRestore}
-                aria-describedby={note != null ? noteId : undefined} className="ml-auto"
-              >{label}</Button>
-            )}
-          </div>
-        )}
       </div>
     </TimelineContext.Provider>
   );
@@ -143,15 +105,13 @@ export interface TimelineItemProps extends Omit<ComponentProps<'li'>, 'title'> {
   marker?: ReactNode;
   /** Glyph for an icon disc in the marker column (system events); use instead of marker. */
   icon?: ReactNode;
-  /** Emphasis of this entry's mark; defaults to the timeline variant. */
-  variant?: Variant2;
   /** Title ("Caustic · spacing and radius"). */
   title?: ReactNode;
   /** One-line summary. */
   detail?: ReactNode;
   /** Quoted comment under the sentence. */
   quote?: ReactNode;
-  /** Time label; omit on the selected entry of restore="item". */
+  /** Time label. */
   time?: ReactNode;
   /** ISO value for the time element. */
   dateTime?: string;
@@ -159,10 +119,6 @@ export interface TimelineItemProps extends Omit<ComponentProps<'li'>, 'title'> {
   running?: boolean;
   /** The entry being previewed (aria-current; in selectionMode="single" normally derived from value). */
   selected?: boolean;
-  /** Opt-in confirm step of the item Restore: what will be undone, and that it can be undone again. */
-  confirmMessage?: ReactNode;
-  /** Open the confirm step on first render (docs and tests). */
-  defaultConfirming?: boolean;
   /** The sentence of a feed entry; wrap the actor and the object in TimelineStrong. */
   children?: ReactNode;
 }
@@ -179,41 +135,18 @@ export function TimelineItem(props: TimelineItemProps) {
   return <NodeItem {...props} />;
 }
 
-/** Node layout (was CheckpointTimeline): node dot, title and detail, trailing time or the item Restore. */
+/** Node layout: node dot, title and detail, trailing time. */
 function NodeItem({
-  itemId, marker: _marker, icon: _icon, variant: itemVariant, title, detail, quote, time, dateTime, running = false,
-  selected: selectedProp, confirmMessage, defaultConfirming = false, children, className, ...props
+  itemId, marker: _marker, icon: _icon, title, detail, quote, time, dateTime, running = false, selected: selectedProp, children, className, ...props
 }: TimelineItemProps) {
   const ctx = useContext(TimelineContext);
-  const variant = itemVariant ?? ctx.variant ?? 'outline';
+  const variant = ctx.variant ?? 'outline';
   const size = ctx.size ?? 'md';
   const selected = selectedProp ?? (itemId != null && ctx.value === itemId);
   const onFill = selected && variant === 'solid';
   // The selected dot is 14 on the medium node and the large node; the rest stay 12 (DotOrb sizes 12, 14, 20).
   const dotSize: DotOrbSize = size === 'lg' || (selected && size === 'md') ? 14 : 12;
-  const [confirming, setConfirming] = useState(defaultConfirming);
   const [rise] = useState(() => ctx.settled.current);
-  const confirmId = useId();
-  const trigger = useRef<HTMLButtonElement>(null);
-  const cancel = useRef<HTMLButtonElement>(null);
-  const showAction = selected && ctx.restore === 'item';
-  // The confirm step stays mounted while it closes, so its exit plays; then the list drops it.
-  const confirmSteps = usePresence(showAction && confirming && confirmMessage != null ? [{ message: confirmMessage }] : [], () => 'confirm');
-  // The panel mounting or unmounting changes this entry's height: the list re-measures before paint, so the entries below glide.
-  const panelCount = confirmSteps.entries.length;
-  const relayout = ctx.relayout;
-  useLayoutEffect(() => { relayout(); }, [panelCount, relayout]);
-  const close = () => { setConfirming(false); trigger.current?.focus(); };
-  const onTrigger = (e: MouseEvent<HTMLButtonElement>) => {
-    if (confirmMessage == null) { ctx.onRestore?.(e); return; }
-    setConfirming(true);
-    // The safe choice takes focus; Restore is one deliberate Tab away.
-    queueMicrotask(() => cancel.current?.focus());
-  };
-  const onConfirmKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === 'Escape') { e.stopPropagation(); close(); }
-  };
-  const label = typeof title === 'string' ? `${ctx.restoreLabel} ${title}` : undefined;
   return (
     <li data-slot="timeline-item" data-layout="node" data-item-id={itemId} aria-current={selected ? 'true' : undefined} style={gapVar(ctx.itemGap == null || ctx.itemGap === 'auto' ? NODE_GAP[size] : GAP_PX[ctx.itemGap])} className={cn(timelineItemVariants({ size, rise }), className)} {...props}>
       <span data-slot="timeline-spine" aria-hidden="true" className={cn(timelineSpineVariants({ size }))} />
@@ -228,42 +161,23 @@ function NodeItem({
         {children}
         {quote != null && <div data-slot="timeline-quote" className={cn(timelineQuoteVariants())}>{quote}</div>}
       </div>
-      {showAction ? (
-        <Button
-          ref={trigger} data-slot="timeline-action" variant="ghost" size="xs" onClick={onTrigger}
-          aria-label={label} aria-expanded={confirmMessage == null ? undefined : confirming} aria-controls={confirming ? confirmId : undefined}
-        >{ctx.restoreLabel}</Button>
-      ) : time != null && (
+      {time != null && (
         <time data-slot="timeline-time" dateTime={dateTime} className={cn(timelineTimeVariants({ size }))}>{time}</time>
       )}
-      {confirmSteps.entries.map(({ item, present }) => (
-        <div
-          key="confirm" id={confirmId} role="group" aria-label={label} data-slot="timeline-confirm" data-state={present ? 'open' : 'closed'}
-          aria-hidden={present ? undefined : true} inert={!present} className={cn(timelineConfirmVariants())} onKeyDown={onConfirmKeyDown}
-          onAnimationEnd={e => { if (e.target === e.currentTarget) confirmSteps.exited('confirm'); }}
-        >
-          <p data-slot="timeline-confirm-message" className="m-0 text-small font-normal text-text-secondary">{item.message}</p>
-          <div data-slot="timeline-confirm-actions" className="flex flex-wrap justify-end gap-6">
-            <Button ref={cancel} data-slot="timeline-cancel" variant="ghost" size="xs" onClick={close}>{ctx.cancelLabel}</Button>
-            <Button data-slot="timeline-confirm-action" tone="danger" size="xs" onClick={e => { setConfirming(false); ctx.onRestore?.(e); }}>{ctx.restoreLabel}</Button>
-          </div>
-        </div>
-      ))}
     </li>
   );
 }
 
 /** Row layout (was RevisionHistory): an option of the single-choice listbox; the chosen entry inverts and shows the check. */
 function RowItem({
-  itemId = '', marker: _marker, icon: _icon, variant: itemVariant, title, detail, quote, time, dateTime, running = false,
-  selected: selectedProp, confirmMessage: _confirm, defaultConfirming: _open, children, className, onClick, onKeyDown, ...props
+  itemId = '', marker: _marker, icon: _icon, title, detail, quote, time, dateTime, running = false,
+  selected: selectedProp, children, className, onClick, onKeyDown, ...props
 }: TimelineItemProps) {
   const ctx = useContext(TimelineContext);
-  const variant = itemVariant ?? ctx.variant ?? 'solid';
+  const variant = ctx.variant ?? 'solid';
   const size = ctx.size ?? 'md';
   const chosen = selectedProp ?? ctx.value === itemId;
-  // Only the solid chosen row inverts to ink, so only its orb takes the paper colour.
-  const onFill = chosen && variant === 'solid';
+  // The chosen row's orb is drawn in the row's text colour, so it follows the title in every variant (solid inverts both).
   const [rise] = useState(() => ctx.settled.current);
   return (
     <li
@@ -275,8 +189,8 @@ function RowItem({
     >
       <span data-slot="timeline-spine" aria-hidden="true" className={cn(timelineRowSpineVariants())} />
       <span data-slot="timeline-node" aria-hidden="true" className={cn(timelineRowNodeVariants())}>
-        <span data-slot="timeline-dot" className={cn(timelineDotVariants({ onFill }))}>
-          <DotOrb state={running ? 'working' : 'listening'} tone={orbToneOf(onFill)} kind="progress" size={12} live={running} />
+        <span data-slot="timeline-dot" className={cn(timelineDotVariants())}>
+          <DotOrb state={running ? 'working' : 'listening'} tone={chosen ? 'current' : 'ink'} kind="progress" size={12} live={running} />
         </span>
       </span>
       <div data-slot="timeline-body" className="grid min-w-0">
@@ -293,11 +207,11 @@ function RowItem({
 
 /** Marker layout (was ListActivity): an Avatar or an icon disc, the sentence, an optional quote and the time under it. */
 function MarkerItem({
-  itemId, marker, icon, variant: itemVariant, title, detail, quote, time, dateTime, running: _running,
-  selected: selectedProp, confirmMessage: _confirm, defaultConfirming: _open, children, className, ...props
+  itemId, marker, icon, title, detail, quote, time, dateTime, running: _running,
+  selected: selectedProp, children, className, ...props
 }: TimelineItemProps) {
   const ctx = useContext(TimelineContext);
-  const variant = itemVariant ?? ctx.variant ?? 'soft';
+  const variant = ctx.variant ?? 'soft';
   const size = ctx.size ?? 'md';
   const selected = selectedProp ?? (itemId != null && ctx.value === itemId);
   const [rise] = useState(() => ctx.settled.current);

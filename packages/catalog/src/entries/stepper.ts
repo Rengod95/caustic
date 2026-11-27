@@ -9,7 +9,7 @@ export default defineEntry({
   keywords: ['steps', 'wizard', 'step indicator', 'progress steps', 'onboarding'],
   pairs: ['dialog', 'button', 'card', 'progress'],
   consider: [
-    { id: 'plan', when: 'it is the live checklist of what the agent will do' },
+    { id: 'activity-tree', when: 'it is the live run of the agent, with its tool calls under each step' },
     { id: 'tabs', when: 'the user moves freely between sections in any order' },
     { id: 'timeline', when: 'it records what already happened, newest first' },
   ],

@@ -58,8 +58,8 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 
 - `meter`는 `progress`로 합쳤다. `Progress`의 `kind="meter"`가 role `meter`와 `low`, `high`, `max` 기준에 따른 tone을 맡는다.
 - `progress`는 값이 있는 막대와 링만 남겼다. 값을 모르는 진행(`indeterminate`)은 새 컴포넌트 `loading-indicator`로 나눴다(막대 `layout="bar"`, 링 `layout="ring"`). 서로 다른 동작은 다른 컴포넌트라는 원칙을 따른다.
-- `status-dot`은 컴포넌트가 아니라 아이콘이다. `dot-orb`처럼 `packages/react/src/icons/`로 옮겼고 `@caustic/react/icons`에서 import한다(`StatusDot`, `toneMap`, `statusToneOf`). 글자(label)는 빼서 점만 그리고, `size`(xs 12, sm 14, md 16, lg 20)를 더했다.
-- `stepper`는 `checklist`와 `variant`, `radius`, `shadow`, `bare`를 모두 지웠다. 디자인은 하나이고, 크기(xs, sm, md, lg)가 레일, 표시, 간격, 글자를 함께 바꾼다. 세로일 때 표시와 이름이 첫 줄에서 시작한다. 단계 사이 간격은 `stepGap`으로 정한다. 에이전트 계획 체크리스트는 `plan`이 자체 구현으로 가져갔다.
+- `status-dot`은 컴포넌트가 아니라 아이콘이다. `dot-orb`처럼 `packages/react/src/icons/`로 옮겼고 `@caustic/react/icons`에서 import한다(`StatusDot`, `toneMap`, `statusToneOf`). 이 줄의 `StatusDot`은 검토 3차(진행·목록)에서 지웠다(아래 참고). `toneMap`과 `statusToneOf`는 남는다.
+- `stepper`는 `checklist`와 `variant`, `radius`, `shadow`, `bare`를 모두 지웠다. 디자인은 하나이고, 크기(xs, sm, md, lg)가 레일, 표시, 간격, 글자를 함께 바꾼다. 세로일 때 표시와 이름이 첫 줄에서 시작한다. 단계 사이 간격은 `stepGap`으로 정한다. 에이전트 계획 체크리스트를 맡던 `plan`은 검토 3차(진행·목록)에서 지웠다.
 
 ## 검토 3차 (카드)
 
@@ -79,7 +79,16 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - `kbd`: 글 뭉치는 `text-box: trim-both cap alphabetic`으로 대문자 높이에 맞추고, 아이콘 상자 높이는 `1lh`(글 줄 높이)로 맞췄다. `⌘`는 대체 글꼴이 1px 어긋나서 Command 아이콘으로 그린다. 아이콘 중심과 글 중심은 모든 크기에서 0.11px 안에서 맞는다.
 - 문서 사이트 컴포넌트 쪽에 픽스처 `examples`를 그리는 "Examples" 구역을 더했다.
 
-## reserve (71개)
+## 검토 3차 (진행·목록)
+
+- `message`에 `variant`를 되살렸다. 값은 `solid`, `soft`, `outline`, `subtle` 넷이고 기본은 `soft`다. `subtle`은 soft 면에 `subtleEdgeClass`를 더한 공용 D8 모양이다. `tone`과 `author`는 그대로 없다.
+- `timeline`에서 되돌리기 기능을 모두 지웠다. 루트의 `restore`, `restoreLabel`, `cancelLabel`, `restoreDisabled`, `note`, `onRestore`와 항목의 `confirmMessage`, `defaultConfirming`, 그리고 바닥글, 항목 되돌리기 단추, 확인 단계(`timeline-footer`, `timeline-note`, `timeline-action`, `timeline-confirm*`)를 없앴다. 항목의 `variant`도 지웠다. 루트 `variant`와 같은 값을 항목마다 다시 정하는 일이라 화면에 더하는 것이 없다. 행 모드에서 고른 행의 구슬과 체크는 제목 글자색을 따른다(solid는 둘 다 반전).
+- `loading-indicator`의 링을 모든 크기에서 키웠다. 상자와 구슬이 xs 12에서 16, sm 14에서 20, md 20에서 24, lg 28(구슬은 20)에서 32가 됐다. 이를 위해 `DotOrb`에 24와 32를 더했다.
+- `stepper`는 세로일 때 `stepGap` 값을 모두 키웠다(xs 4에서 8, sm 8에서 12, md 12에서 16, lg 16에서 24, xl 24에서 32). 값이 `none`이면 0이다. `auto`는 크기별로 8, 12, 16, 24에서 12, 16, 24, 32가 됐다. 가로는 그대로다.
+- `plan`을 지웠다. 부르는 곳은 없었고, 카탈로그의 안내와 짝은 `stepper`와 `activity-tree`로 옮겼다.
+- `status-dot`(`StatusDot`)을 지우고 `DotOrb`로 바꿨다. 쓰는 곳은 문서 사이트 foundation 페이지의 아이콘 항목 하나뿐이었고, `DotOrb` 항목이 같은 톤을 이미 보여 준다.
+
+## reserve (70개)
 
 지금 Fresnel 제품 화면이 쓰지 않는 컴포넌트다. 지우지 않고 남긴다.
 
@@ -87,11 +96,11 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - 2단계 클래스 이름 변환은 기계적으로 함께 받는다. G4(기준 그림)는 건너뛴다.
 - Fresnel이 쓰기 시작하면 active로 옮기고, 그때 2.0 토큰으로 다시 만들고 기준 그림을 승인한다.
 
-`agent-cursor`, `agent-work-area`, `alias-chain`, `alignment-pad`, `angle-dial`, `app-shell`, `auto-layout`, `avatar`, `breadcrumb`, `button-group`, `calendar`, `canvas-artboard`, `canvas-comment`, `canvas-guide`, `canvas-hint`, `canvas-ruler`, `canvas-selection`, `change-detail`, `channel-slider`, `code-realization`, `color-picker`, `color-tile`, `color-well`, `command-palette`, `compare-view`, `composer`, `constraints-control`, `contrast-insight`, `corner-radius`, `date-picker`, `easing-curve`, `effect-editor`, `export-controls`, `expression-editor`, `file-upload`, `font-options`, `foundation-toolbar`, `frame-label`, `gradient-editor`, `grid-tracks`, `hex-input`, `image-fill`, `import-panel`, `inspector-bindings`, `inspector-panel`, `layer-tree`, `motion-timeline`, `node-graph`, `otp-input`, `pagination`, `paint-well`, `picker-trigger`, `plan`, `policy-findings`, `position-size`, `property-stack`, `reading-order`, `resize-handle`, `separator`, `slider`, `stack-row`, `stroke-editor`, `suggestions`, `system-row`, `text-properties`, `theme-gallery`, `thinking`, `toggle-group`, `token-diff`, `token-graph`, `tool-call`
+`agent-cursor`, `agent-work-area`, `alias-chain`, `alignment-pad`, `angle-dial`, `app-shell`, `auto-layout`, `avatar`, `breadcrumb`, `button-group`, `calendar`, `canvas-artboard`, `canvas-comment`, `canvas-guide`, `canvas-hint`, `canvas-ruler`, `canvas-selection`, `change-detail`, `channel-slider`, `code-realization`, `color-picker`, `color-tile`, `color-well`, `command-palette`, `compare-view`, `composer`, `constraints-control`, `contrast-insight`, `corner-radius`, `date-picker`, `easing-curve`, `effect-editor`, `export-controls`, `expression-editor`, `file-upload`, `font-options`, `foundation-toolbar`, `frame-label`, `gradient-editor`, `grid-tracks`, `hex-input`, `image-fill`, `import-panel`, `inspector-bindings`, `inspector-panel`, `layer-tree`, `motion-timeline`, `node-graph`, `otp-input`, `pagination`, `paint-well`, `picker-trigger`, `policy-findings`, `position-size`, `property-stack`, `reading-order`, `resize-handle`, `separator`, `slider`, `stack-row`, `stroke-editor`, `suggestions`, `system-row`, `text-properties`, `theme-gallery`, `thinking`, `toggle-group`, `token-diff`, `token-graph`, `tool-call`
 
-이 가운데 다음 12개는 Fresnel 목업에서만 쓴다. 목업을 제품 화면으로 옮길 때 active 후보가 된다.
+이 가운데 다음 11개는 Fresnel 목업에서만 쓴다. 목업을 제품 화면으로 옮길 때 active 후보가 된다.
 
-`app-shell`, `composer`, `date-picker`, `file-upload`, `inspector-panel`, `layer-tree`, `node-graph`, `plan`, `resize-handle`, `theme-gallery`, `thinking`, `tool-call`
+`app-shell`, `composer`, `date-picker`, `file-upload`, `inspector-panel`, `layer-tree`, `node-graph`, `resize-handle`, `theme-gallery`, `thinking`, `tool-call`
 
 ## 에이전트 색을 쓰는 Fresnel 자리
 

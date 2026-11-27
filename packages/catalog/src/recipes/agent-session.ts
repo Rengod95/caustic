@@ -7,7 +7,7 @@ export default defineRecipe({
   regions: [
     {
       placement: 'start',
-      purpose: 'Sessions grouped by day, with run status, plus checkpoints the user can restore.',
+      purpose: 'Sessions grouped by day, with run status, plus the checkpoints of the session.',
       roles: ['navigation.local', 'display.change', 'action.icon'],
       suggested: ['side-panel', 'list-navigation', 'timeline', 'icon-button'],
     },
@@ -21,7 +21,7 @@ export default defineRecipe({
       placement: 'transcript',
       purpose: 'The exchange itself: messages, reasoning, tool calls, the plan, diffs and requests for approval.',
       roles: ['agent.conversation', 'agent.plan', 'agent.request', 'display.code'],
-      suggested: ['scroll-area', 'message', 'thinking', 'tool-call', 'plan', 'activity-tree', 'agent-request', 'choice-group', 'code-diff'],
+      suggested: ['scroll-area', 'message', 'thinking', 'tool-call', 'activity-tree', 'agent-request', 'choice-group', 'code-diff'],
     },
     {
       placement: 'transcript',

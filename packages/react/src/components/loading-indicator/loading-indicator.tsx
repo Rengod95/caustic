@@ -5,8 +5,8 @@ import type { Tone2 } from '../../lib/common-props.ts';
 import { DotOrb, type DotOrbTone } from '../../icons/dot-orb.tsx';
 import { loadingIndicatorFill, loadingIndicatorVariants } from './loading-indicator.variants.ts';
 
-/** The orb of a ring, by size: xs 12, sm 14, md and lg 20 (the largest orb). */
-const ORB_SIZE = { xs: 12, sm: 14, md: 20, lg: 20 } as const;
+/** The orb of a ring, by size: xs 16, sm 20, md 24, lg 32 (it fills the ring box). */
+const ORB_SIZE = { xs: 16, sm: 20, md: 24, lg: 32 } as const;
 /** neutral is the ink orb; the status tones take their one hue from the root's text colour. */
 const ORB_TONE: Record<Tone2, DotOrbTone> = { neutral: 'ink', success: 'success', warning: 'warning', danger: 'danger', info: 'info' };
 
@@ -15,7 +15,7 @@ export interface LoadingIndicatorProps extends Omit<ComponentProps<'div'>, 'chil
   layout?: 'bar' | 'ring' | undefined;
   /** Colour of the fill or the orb. neutral (default) is the ink. */
   tone?: Tone2 | undefined;
-  /** Bar height 2 · 4 · 6 · 8 px; ring 12 · 14 · 20 · 28 px. */
+  /** Bar height 2 · 4 · 6 · 8 px; ring 16 · 20 · 24 · 32 px. */
   size?: 'xs' | 'sm' | 'md' | 'lg' | undefined;
   /** Accessible name (aria-label). Unset is 'Loading'. */
   label?: string;

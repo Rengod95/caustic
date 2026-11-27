@@ -2,8 +2,8 @@
 import type { CSSProperties } from 'react';
 import { cn } from '../../lib/cn.ts';
 
-// The default live mark of the steps and the plan: six 2px particles on two counter-turning orbits inside a 14px drawing,
-// breathing out of phase; still unless moving. The drawing scales to --stepper-live / 14 (the stepper sizes); a plan keeps 14.
+// The default live mark of the steps: six 2px particles on two counter-turning orbits inside a 14px drawing,
+// breathing out of phase; still unless moving. The drawing scales to --stepper-live / 14 (the stepper sizes).
 const PARTICLES: { x: number; y: number; ring: 0 | 1; delay: number }[] = [
   { x: 6, y: 0.5, ring: 0, delay: 0 }, { x: 11.2, y: 9, ring: 0, delay: -0.53 }, { x: 0.8, y: 9, ring: 0, delay: -1.06 },
   { x: 6, y: 3.5, ring: 1, delay: -0.27 }, { x: 8.6, y: 7.5, ring: 1, delay: -0.8 }, { x: 3.4, y: 7.5, ring: 1, delay: -1.33 },

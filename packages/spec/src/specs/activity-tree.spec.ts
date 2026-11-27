@@ -95,7 +95,7 @@ export default defineSpec({
   ],
   usage: [
     'Use to show an agent\'s plan as steps, with the tool calls each step made nested under it, during or after a run.',
-    'Read-only. For a plan a person edits, use Plan; for the arguments and result of one call, use ToolCall.',
+    'Read-only. For the arguments and result of one call, use ToolCall.',
     'Put each call under the step that made it. A call that matches no step stays in run order and is marked Unassigned; do not drop it.',
     'The active step carries the working DotOrb and a medium label; done steps show a success check, failed steps a danger glyph and text.',
     'Mark a step collapsible when a long run needs room; start it folded with defaultOpen false.',

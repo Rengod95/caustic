@@ -6,7 +6,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 //   --stepper-rail   the height of the major groove (the separator); a fine groove is half of it
 //   --stepper-glyph  the check, cross and dash
 //   --stepper-live   the live mark box (the default particles scale to it from their 14px drawing)
-//   --stepper-gap-auto  the space between steps when stepGap is unset (vertical; a horizontal row has none)
+//   --stepper-vgap-auto the space between steps of a column when stepGap is unset (12 · 16 · 24 · 32; a horizontal row has none)
 //   --stepper-head-gap  the space from the rail to the head (horizontal) and from the mark to the name
 // The name's type steps with it: xs caption 11/16, sm small 12/18, md body 13/20, lg prose 15/24.
 export const stepperVariants = cva('w-full text-start', {
@@ -19,21 +19,22 @@ export const stepperVariants = cva('w-full text-start', {
       info: '[--tone-solid:var(--cs-color-info-solid)]',
     },
     size: {
-      xs: '[--stepper-line:16px] [--stepper-rail:10px] [--stepper-groove:5px] [--stepper-glyph:10px] [--stepper-live:12px] [--stepper-live-scale:0.857] [--stepper-gap-auto:var(--cs-gap-sm)] [--stepper-head-gap:6px]',
-      sm: '[--stepper-line:18px] [--stepper-rail:12px] [--stepper-groove:6px] [--stepper-glyph:12px] [--stepper-live:14px] [--stepper-live-scale:1] [--stepper-gap-auto:var(--cs-gap-md)] [--stepper-head-gap:6px]',
-      md: '[--stepper-line:20px] [--stepper-rail:14px] [--stepper-groove:7px] [--stepper-glyph:14px] [--stepper-live:16px] [--stepper-live-scale:1.143] [--stepper-gap-auto:var(--cs-gap-lg)] [--stepper-head-gap:8px]',
-      lg: '[--stepper-line:24px] [--stepper-rail:16px] [--stepper-groove:8px] [--stepper-glyph:16px] [--stepper-live:20px] [--stepper-live-scale:1.429] [--stepper-gap-auto:var(--cs-gap-xl)] [--stepper-head-gap:10px]',
+      xs: '[--stepper-line:16px] [--stepper-rail:10px] [--stepper-groove:5px] [--stepper-glyph:10px] [--stepper-live:12px] [--stepper-live-scale:0.857] [--stepper-vgap-auto:12px] [--stepper-head-gap:6px]',
+      sm: '[--stepper-line:18px] [--stepper-rail:12px] [--stepper-groove:6px] [--stepper-glyph:12px] [--stepper-live:14px] [--stepper-live-scale:1] [--stepper-vgap-auto:16px] [--stepper-head-gap:6px]',
+      md: '[--stepper-line:20px] [--stepper-rail:14px] [--stepper-groove:7px] [--stepper-glyph:14px] [--stepper-live:16px] [--stepper-live-scale:1.143] [--stepper-vgap-auto:24px] [--stepper-head-gap:8px]',
+      lg: '[--stepper-line:24px] [--stepper-rail:16px] [--stepper-groove:8px] [--stepper-glyph:16px] [--stepper-live:20px] [--stepper-live-scale:1.429] [--stepper-vgap-auto:32px] [--stepper-head-gap:10px]',
     },
     // The space between steps. auto keeps the size's own (a vertical column; a horizontal row has none). A set value
-    // spaces the columns of a row and the steps of a column alike.
+    // spaces the columns of a row (--stepper-gap: 0 · 4 · 8 · 12 · 16 · 24) and the steps of a column (--stepper-vgap: 0 · 8 · 12 ·
+    // 16 · 24 · 32): a column carries a text block under each mark, so it needs more air than a row of columns.
     stepGap: {
       auto: '',
-      none: '[--stepper-gap:0px]',
-      xs: '[--stepper-gap:var(--cs-gap-xs)]',
-      sm: '[--stepper-gap:var(--cs-gap-sm)]',
-      md: '[--stepper-gap:var(--cs-gap-md)]',
-      lg: '[--stepper-gap:var(--cs-gap-lg)]',
-      xl: '[--stepper-gap:var(--cs-gap-xl)]',
+      none: '[--stepper-gap:0px] [--stepper-vgap:0px]',
+      xs: '[--stepper-gap:var(--cs-gap-xs)] [--stepper-vgap:8px]',
+      sm: '[--stepper-gap:var(--cs-gap-sm)] [--stepper-vgap:12px]',
+      md: '[--stepper-gap:var(--cs-gap-md)] [--stepper-vgap:16px]',
+      lg: '[--stepper-gap:var(--cs-gap-lg)] [--stepper-vgap:24px]',
+      xl: '[--stepper-gap:var(--cs-gap-xl)] [--stepper-vgap:32px]',
     },
   },
   defaultVariants: { tone: 'neutral', size: 'md', stepGap: 'auto' },
@@ -56,7 +57,7 @@ export const stepperItem = cva('relative min-w-0', {
   variants: {
     orientation: {
       horizontal: 'grid flex-1 basis-0 content-start gap-(--stepper-head-gap) data-[status=current]:in-data-compact:flex-none',
-      vertical: 'ps-[calc(var(--stepper-rail)+12px)] pb-[var(--stepper-gap,var(--stepper-gap-auto))] last:pb-0',
+      vertical: 'ps-[calc(var(--stepper-rail)+12px)] pb-[var(--stepper-vgap,var(--stepper-vgap-auto))] last:pb-0',
     },
   },
   defaultVariants: { orientation: 'horizontal' },

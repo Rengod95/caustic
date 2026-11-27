@@ -55,7 +55,6 @@ export const specimenGroup: Record<string, string> = {
   'message': 'Agent',
   'composer': 'Agent',
   'tool-call': 'Agent',
-  'plan': 'Agent',
   'permission': 'Agent',
   'activity-tree': 'Agent',
   'proposal': 'Agent',

@@ -5,8 +5,8 @@ export default defineSpec({
   name: 'Message',
   category: 'agent',
   status: 'ready',
-  purpose: 'One turn of the transcript: a soft bubble holding the message text, with an optional meta row (identity mark, summary, copy and retry).',
-  description: 'One design: a soft bubble (fill-pressed face, text ink, no edge). There is no author, tone or variant; who is speaking is the parent\'s business (alignment, a name row). The optional meta row keeps the 8px rhythm with the text. Thinking is a separate component placed between turns.',
+  purpose: 'One turn of the transcript: a bubble holding the message text, with an optional meta row (identity mark, summary, copy and retry).',
+  description: 'One bubble with four looks (variant: solid, soft, outline, subtle; soft is the default: fill-pressed face, text ink, no edge). There is no author or tone; who is speaking is the parent\'s business (alignment, a name row). The optional meta row keeps the 8px rhythm with the text. Thinking is a separate component placed between turns.',
   role: null,
   slots: [
     { name: 'root', el: 'div', description: 'The bubble: a grid with an 8px gap holding the body and the optional meta row; the parent sets its width and alignment.' },
@@ -20,6 +20,7 @@ export default defineSpec({
     { name: 'retry', el: 'button', parent: 'actions', required: false, role: 'button', description: 'IconButton xs, rotate-ccw icon; aria-label from the retryLabel prop. Rendered when onRetry is given.' },
   ],
   variants: {
+    variant: { values: ['solid', 'soft', 'outline', 'subtle'], default: 'soft', description: 'The shared look of the bubble. soft (default) = fill-pressed face, no edge; subtle = the soft face plus a 1px border edge; outline = no face and a 1px border-strong edge; solid = the ink face (surface-inverse) with text-inverse. ghost is not offered.' },
     radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'md', description: 'Corner radius of the bubble. A block radius: full is not offered.' },
   },
   sizes: { values: ['sm', 'md', 'lg'], default: 'md' },
@@ -28,6 +29,7 @@ export default defineSpec({
     hover: { pseudo: ['hover'], target: 'root' },
   },
   props: {
+    variant: { type: "'solid' | 'soft' | 'outline' | 'subtle'", default: 'soft', description: 'Look of the bubble: solid, soft, outline or subtle (soft plus a border edge).' },
     radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'md', description: 'Corner radius token of the bubble.' },
     size: { type: "'sm' | 'md' | 'lg'", default: 'md', description: 'Inset and type: sm 6 / 10 body; md 8 / 12 body; lg 10 / 14 prose.' },
     streaming: { type: 'boolean', default: false, description: 'The message is still being written: aria-busy while true so partial text is not announced; the body carries data-streaming and a writing cursor (a 2px bar after the last paragraph, in the text colour, never blinking) that goes when the turn is done. The mark moves only while streaming.' },
@@ -43,7 +45,10 @@ export default defineSpec({
     onRetry: { payload: 'void', when: 'the retry IconButton is activated' },
   },
   styles: [
-    { slot: 'root', expect: { bg: 'fill-pressed', fg: 'text', radius: 'md', padX: 12, padY: 8, text: 'body', gap: 8 }, note: 'The one look: a fill-pressed face with no edge and no elevation.' },
+    { slot: 'root', expect: { bg: 'fill-pressed', fg: 'text', radius: 'md', padX: 12, padY: 8, text: 'body', gap: 8 }, note: 'The default look (soft): a fill-pressed face with no edge and no elevation.' },
+    { slot: 'root', when: { variant: 'subtle' }, expect: { bg: 'fill-pressed', fg: 'text', edge: 'border' }, note: 'The soft face plus a 1px inside border edge.' },
+    { slot: 'root', when: { variant: 'outline' }, expect: { bg: 'transparent', fg: 'text', edge: 'border-strong' } },
+    { slot: 'root', when: { variant: 'solid' }, expect: { bg: 'surface-inverse', fg: 'text-inverse' }, note: 'The meta row and inline code take the inverse text colour on the solid bubble.' },
     { slot: 'root', when: { size: 'sm' }, expect: { padX: 10, padY: 6, text: 'body' } },
     { slot: 'root', when: { size: 'lg' }, expect: { padX: 14, padY: 10, text: 'prose' } },
     { slot: 'root', when: { radius: 'lg' }, expect: { radius: 'lg' } },

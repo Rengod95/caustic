@@ -1,6 +1,6 @@
 # Caustic components
 
-> 123 React components for agent-native design tools, imported from '@caustic/react'.
+> 122 React components for agent-native design tools, imported from '@caustic/react'.
 
 Use the `caustic` CLI (package @caustic/cli) for detail instead of guessing:
 - `caustic find "<need>"` routes a need to fitting components; `caustic list --tree` shows the whole set.
@@ -231,8 +231,7 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 - ActivityTree (activity-tree): Show an agent run as its plan steps with each tool call nested under the step that made it.
 - CodeRealization (code-realization): Follow the agent turning a design into code: phase progress, the files it will write, what it could not do, and the download.
-- Plan (plan): The live checklist of what the agent will do, with a title and an "N of M" count.
-- Timeline (timeline): A newest-first history on one spine: checkpoints to restore, a revision to pick, or a feed of who did what.
+- Timeline (timeline): A newest-first history on one spine: checkpoints, a revision to pick, or a feed of who did what.
 
 ## agent.request: An agent asking for approval or a decision before it continues.
 
