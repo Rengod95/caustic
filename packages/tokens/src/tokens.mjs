@@ -369,8 +369,8 @@ const shadow2 = {
   },
 };
 const thumbs = {
-  thumb: '0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.16), 0 3px 8px oklch(from var(--cs-color-shadow-contact) l c h / 0.12)',
-  'thumb-sm': '0 2px 6px oklch(from var(--cs-color-shadow-contact) l c h / 0.2)',
+  thumb: '0 1px 2px oklch(0 0 0 / 0.16), 0 3px 8px oklch(0 0 0 / 0.12)',
+  'thumb-sm': '0 2px 6px oklch(0 0 0 / 0.2)',
   'thumb-swatch': 'inset 0 0 0 1px var(--cs-color-swatch-edge), var(--cs-elevation-thumb), var(--cs-elevation-thumb-sm)',
 };
 const depth = m => ({

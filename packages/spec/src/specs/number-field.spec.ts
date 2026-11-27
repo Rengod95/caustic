@@ -9,7 +9,7 @@ export default defineSpec({
   description: 'One draft / commit model for every value field: the headless useCommittedValue hook (number-field/use-committed-value.ts, exported from the package) holds the draft, the release commit, mixed, reserved and invalid reporting; parse and formatValue replace the format\'s parser and formatter. NumberStepper, PercentField and HexInput share this model; the field takes the field family heights (32 · 36 · 40 · 44).',
   role: null,
   slots: [
-    { name: 'root', el: 'div', description: 'Field box at 32 · 36 · 40 · 44 (the field family), radius md; owns the focus edge. A preset may rename it (PercentField: data-slot percent-field).' },
+    { name: 'root', el: 'div', description: 'Field box at 32 · 36 · 40 · 44 (the field family), radius md; owns the focus ring. A preset may rename it (PercentField: data-slot percent-field).' },
     { name: 'label', el: 'span', parent: 'root', required: false, description: 'Optional scrub handle (ew-resize).' },
     { name: 'control', el: 'input', parent: 'root', role: 'textbox', description: 'Bare input, tabular numbers.' },
     { name: 'unit', el: 'span', parent: 'root', required: false, description: 'Unit suffix.' },
@@ -17,7 +17,7 @@ export default defineSpec({
     { name: 'trailing', el: 'span', parent: 'root', required: false, description: 'Trailing control or lock icon.' },
   ],
   variants: {
-    tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Status colour. soft and subtle take the tone wash; solid, subtle and outline take the tone edge. States win over it: focus, invalid, locked, reserved and disabled draw as before.' },
+    tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Status colour. soft and subtle take the tone wash; solid, subtle and outline take the tone edge. States win over it: invalid, locked, reserved and disabled draw as before; focus keeps the tone edge and adds the ring.' },
     variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost'], default: 'soft', description: 'Field emphasis (the field family). soft (default) = the sunken well (bg-sunken; a status tone takes its wash), no edge. subtle = the soft face plus a 1px inside edge in the tone (neutral: border), for a soft face that needs a boundary, e.g. on a grey or tinted surface or next to other soft faces. solid = surface face with a border edge (a tone: its edge). outline = no face, a 1px edge. ghost = no face or edge until hover (the tone has no effect).' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
@@ -78,8 +78,8 @@ export default defineSpec({
     { slot: 'root', when: { state: 'disabled' }, expect: { bg: 'surface-muted' }, note: 'Disabled is a colour, not opacity: disabled fill; label, value, unit and trailing take text-disabled, and the invalid edge drops.' },
     { slot: 'control', when: { state: 'disabled' }, expect: { fg: 'text-disabled' } },
     { slot: 'root', when: { state: 'invalid-disabled' }, expect: { bg: 'surface-muted' }, note: 'Disabled drops the tone: no danger-edge while disabled, even when invalid.' },
-    { slot: 'root', when: { state: 'hover' }, expect: { bg: 'fill-hover' }, note: 'Hover is an overlay of fill-hover on the face; the face colour stays. Not while the field is focused.' },
-    { slot: 'root', when: { state: 'focus-within' }, expect: { bg: 'surface', ring: 'focus-field' }, note: 'The default soft field rests on the sunken well, so focus turns it surface (the fill change reads); the edge is the border hairline (focus-field). solid, outline and ghost turn bg-sunken instead.' },
+    { slot: 'root', when: { state: 'hover' }, expect: { bg: 'fill-hover' }, note: 'Hover is an overlay of fill-hover on the face; the face colour stays. A focused field shows the overlay too, since focus does not change the face.' },
+    { slot: 'root', when: { state: 'focus-within' }, expect: { bg: 'bg-sunken', ring: 'focus' }, note: 'Focus never changes the fill (owner 2026-11-27, light mode): the field keeps its face and its edge and adds the focus ring (--cs-focus). The default soft field keeps its sunken well.' },
     { slot: 'root', when: { state: 'invalid' }, expect: { bg: 'bg-sunken', edge: 'danger-edge' }, note: 'The invalid edge only; no danger fill.' },
     { slot: 'root', when: { state: 'invalid-focus' }, expect: { edge: 'danger-edge', ring: 'focus' }, note: 'Invalid + focus shows both: the danger edge stays and the outer focus ring is added.' },
     { slot: 'root', when: { state: 'readonly' }, expect: { bg: 'bg-sunken' } },

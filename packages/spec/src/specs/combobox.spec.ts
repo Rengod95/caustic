@@ -106,7 +106,7 @@ export default defineSpec({
     { slot: 'meta', expect: { fg: 'text-tertiary', text: 'caption' } },
     { slot: 'meta', when: { state: 'selected' }, expect: { fg: 'text-tertiary' }, note: 'Meta keeps its tertiary colour on the selected fill.' },
     { slot: 'text', expect: { gap: 8 }, note: 'Label and description on one baseline (align-items baseline).' },
-    { slot: 'trigger', when: { mode: 'popup' }, expect: { ring: 'focus-field', height: 'field-md' }, note: 'The default trigger is a PickerTrigger (outline by default; soft = the inspector well used by the font picker). In place and open it keeps the focus-field edge (data-state=open, owner 2026-10-28).' },
+    { slot: 'trigger', when: { mode: 'popup' }, expect: { ring: 'focus', height: 'field-md' }, note: 'The default trigger is a PickerTrigger (outline by default; soft = the inspector well used by the font picker). In place and open it keeps its edge and adds the focus ring, and the fill does not change (data-state=open, owner 2026-11-27).' },
     { slot: 'trigger', when: { mode: 'popup', variant: 'soft' }, expect: { bg: 'bg-sunken', height: 'field-md' } },
     { slot: 'mixed', when: { state: 'popup-mixed' }, expect: { fg: 'text-secondary' }, note: 'Italic is applied by the class, not probed.' },
     { slot: 'trigger', when: { state: 'popup-disabled' }, expect: { bg: 'surface-muted', fg: 'text-disabled' } },

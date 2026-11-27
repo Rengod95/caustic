@@ -13,13 +13,14 @@ import { subtleEdgeClass } from '../../lib/common-props.ts';
  *   outline no face, a 1px border edge (a tone: its edge)
  *   ghost   no face or edge until hover
  * Hover and pressed are an overlay of fill-hover / fill-pressed on the face (FOUNDATION 상태), so the face colour stays.
- * Focus is a fill change: a field on the sunken well turns surface, a field on a surface turns bg-sunken, and focus
- * draws focus-field. Invalid is the danger edge (kept with focus); disabled is a colour (surface-muted, text-disabled).
+ * Focus never changes the face and never draws focus-field (owner 2026-11-27): the field keeps its face and edge and adds
+ * the focus ring (--cs-focus). Invalid is the danger edge (kept with focus); disabled is a colour (surface-muted, text-disabled).
  * The state rules (data-*) are (0,2,0) and win over the variant faces and edges (0,1,0).
  */
 
-// A face's hover or press is a translucent overlay on the face, not a colour; a focused field shows its focus fill instead.
-const hoverOverlay = 'hover:not-focus-within:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]';
+// A face's hover or press is a translucent overlay on the face, not a colour. Focus does not change the face, so the overlay
+// also shows on a focused field.
+const hoverOverlay = 'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]';
 
 /** The type steps of the field family (the same as Input): the value, the unit and the stepper input. */
 const fieldType = {
@@ -33,7 +34,6 @@ const fieldType = {
 export const numberFieldVariants = cva([
   'relative flex min-w-0 items-center rounded-md transition-control',
   hoverOverlay,
-  'focus-within:shadow-focus-field',
   'data-[invalid]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]',
   'data-[locked]:pointer-events-none data-[locked]:bg-bg-sunken data-[reserved]:bg-bg-sunken data-[scrubbing]:bg-[image:linear-gradient(var(--cs-color-fill-pressed),var(--cs-color-fill-pressed))]',
   'data-[disabled]:pointer-events-none data-[disabled]:bg-surface-muted data-[disabled]:text-text-disabled',
@@ -41,11 +41,12 @@ export const numberFieldVariants = cva([
   variants: {
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     variant: {
-      solid: 'bg-surface focus-within:bg-bg-sunken',
-      subtle: 'bg-bg-sunken focus-within:bg-surface',
-      soft: 'bg-bg-sunken focus-within:bg-surface',
-      outline: 'bg-transparent focus-within:bg-bg-sunken',
-      ghost: 'bg-transparent focus-within:bg-bg-sunken',
+      // solid and outline draw their focus ring in compoundVariants, with the tone's edge.
+      solid: 'bg-surface',
+      subtle: 'bg-bg-sunken focus-within:shadow-focus',
+      soft: 'bg-bg-sunken focus-within:shadow-focus',
+      outline: 'bg-transparent',
+      ghost: 'bg-transparent focus-within:shadow-focus',
     },
     size: { xs: 'h-field-xs', sm: 'h-field-sm', md: 'h-field-md', lg: 'h-field-lg' },
   },
@@ -59,16 +60,17 @@ export const numberFieldVariants = cva([
     { variant: 'subtle', tone: 'warning', className: `bg-warning-wash ${subtleEdgeClass.warning}` },
     { variant: 'subtle', tone: 'danger', className: `bg-danger-wash ${subtleEdgeClass.danger}` },
     { variant: 'subtle', tone: 'info', className: `bg-info-wash ${subtleEdgeClass.info}` },
-    { variant: 'solid', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'solid', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
-    { variant: 'solid', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
-    { variant: 'solid', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
-    { variant: 'solid', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
-    { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
-    { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
-    { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
-    { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+    // solid and outline: focus keeps the tone's edge and adds the ring.
+    { variant: 'solid', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]' },
+    { variant: 'solid', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-success-edge),var(--cs-focus)]' },
+    { variant: 'solid', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge),var(--cs-focus)]' },
+    { variant: 'solid', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]' },
+    { variant: 'solid', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-info-edge),var(--cs-focus)]' },
+    { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]' },
+    { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-success-edge),var(--cs-focus)]' },
+    { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge),var(--cs-focus)]' },
+    { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]' },
+    { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-info-edge),var(--cs-focus)]' },
   ],
   defaultVariants: { tone: 'neutral', variant: 'soft', size: 'md' },
 });

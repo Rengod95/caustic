@@ -53,7 +53,7 @@ export default defineSpec({
   },
   styles: [
     { slot: 'root', when: { variant: 'outline' }, expect: { bg: 'surface', edge: 'border', radius: 'md', height: 'field-md' }, note: 'One depth cue: the surface face and a 1px border hairline, no elevation.' },
-    { slot: 'root', when: { variant: 'outline', state: 'focus-within' }, expect: { bg: 'bg-sunken', ring: 'focus-field' }, note: 'Focus is a fill change: the white field turns bg-sunken and keeps its border hairline (focus-field); no black edge.' },
+    { slot: 'root', when: { variant: 'outline', state: 'focus-within' }, expect: { bg: 'surface', ring: 'focus' }, note: 'Focus keeps the face and its edge and adds the focus ring (owner 2026-11-27, the field family rule).' },
     { slot: 'root', when: { variant: 'outline', state: 'invalid' }, expect: { edge: 'danger-edge' } },
     { slot: 'root', when: { variant: 'outline', state: 'invalid-focus' }, expect: { edge: 'danger-edge', ring: 'focus' }, note: 'Invalid + focus shows both: the danger edge stays and the outer focus ring is added.' },
     { slot: 'root', when: { variant: 'outline', state: 'disabled' }, expect: { bg: 'surface-muted', edge: 'border-subtle' }, note: 'Disabled is a colour, not opacity: disabled fill, edge and text; the tone drops out.' },

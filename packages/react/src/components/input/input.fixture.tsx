@@ -8,7 +8,7 @@ import { Textarea } from '../textarea/textarea.tsx';
 import { Input } from './input.tsx';
 
 // The specimen's form column: 440px wide (dialog-md minus control-xl).
-const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';
+const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';
 
 export default defineFixture({
   id: 'input',

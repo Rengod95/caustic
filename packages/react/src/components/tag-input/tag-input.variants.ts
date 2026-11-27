@@ -7,13 +7,11 @@ import { gap2Class, radius2Class } from '../../lib/common-props.ts';
 //   outline (default)  surface face and a 1px edge (border; the tone's edge when toned)
 //   subtle             the soft face and a 1px inside edge (border; the tone's edge when toned)
 //   soft               the soft face (surface-muted; the tone's wash when toned), no edge
-// Focus is a fill change (policy 5): outline turns bg-sunken, subtle and soft turn surface-raised, and focus-field is the one
-// focus edge. Invalid is the danger edge, kept under focus with the focus ring added. Disabled is a colour, not opacity, and
+// Focus keeps the face and its edge and adds the focus ring (owner 2026-11-27, the field family rule). Invalid is the danger edge, kept under focus with the focus ring added. Disabled is a colour, not opacity, and
 // drops the tone. The tags are Chips (tag scale, sm) with their remove button.
 export const tagInputVariants = cva(
   [
     'flex min-w-0 cursor-text flex-wrap items-center px-8 text-body text-text transition-control',
-    'focus-within:shadow-focus-field',
     'data-[invalid]:not-data-[disabled]:[--tone-edge:var(--cs-color-danger-edge)]',
     'data-[invalid]:not-data-[disabled]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]',
     'data-[disabled]:pointer-events-none data-[disabled]:bg-surface-muted data-[disabled]:text-text-disabled data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[disabled]:inset-ring-(color:--cs-color-border-subtle)',
@@ -31,9 +29,9 @@ export const tagInputVariants = cva(
         info: '[--tone-edge:var(--cs-color-info-edge)] [--tone-fill:var(--cs-color-info-wash)]',
       },
       variant: {
-        outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--tone-edge)] focus-within:bg-bg-sunken',
-        subtle: 'bg-(--tone-fill) inset-ring inset-ring-(color:--tone-edge) focus-within:bg-surface-raised',
-        soft: 'bg-(--tone-fill) focus-within:bg-surface-raised',
+        outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--tone-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--tone-edge),var(--cs-focus)]',
+        subtle: 'bg-(--tone-fill) inset-ring inset-ring-(color:--tone-edge) focus-within:shadow-focus',
+        soft: 'bg-(--tone-fill) focus-within:shadow-focus',
       },
       // The block padding of sm and md is a token (tag-input-pad-*), so the row fits the 36 / 40 field height.
       size: {

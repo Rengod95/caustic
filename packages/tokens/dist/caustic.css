@@ -1096,8 +1096,8 @@
   --cs-elevation-well: 0 1px 2px oklch(0 0 0 / 0.05), 0 4px 12px -6px oklch(0 0 0 / 0.12);
   --cs-elevation-artboard: 0 1px 2px oklch(0 0 0 / 0.05), 0 4px 12px -6px oklch(0 0 0 / 0.12);
   --cs-elevation-agent: 0 0 0 0 transparent;
-  --cs-elevation-thumb: 0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.16), 0 3px 8px oklch(from var(--cs-color-shadow-contact) l c h / 0.12);
-  --cs-elevation-thumb-sm: 0 2px 6px oklch(from var(--cs-color-shadow-contact) l c h / 0.2);
+  --cs-elevation-thumb: 0 1px 2px oklch(0 0 0 / 0.16), 0 3px 8px oklch(0 0 0 / 0.12);
+  --cs-elevation-thumb-sm: 0 2px 6px oklch(0 0 0 / 0.2);
   --cs-elevation-thumb-swatch: inset 0 0 0 1px var(--cs-color-swatch-edge), var(--cs-elevation-thumb), var(--cs-elevation-thumb-sm);
   --cs-focus-field: inset 0 0 0 1px var(--cs-color-border);
   --cs-focus: 0 0 0 1px var(--cs-color-surface), 0 0 0 3px var(--cs-color-focus-ring);
@@ -1433,8 +1433,8 @@
     --cs-elevation-well: 0 1px 2px oklch(0 0 0 / 0.4), 0 6px 14px -8px oklch(0 0 0 / 0.55);
     --cs-elevation-artboard: 0 1px 2px oklch(0 0 0 / 0.4), 0 6px 14px -8px oklch(0 0 0 / 0.55);
     --cs-elevation-agent: 0 0 0 0 transparent;
-    --cs-elevation-thumb: 0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.16), 0 3px 8px oklch(from var(--cs-color-shadow-contact) l c h / 0.12);
-    --cs-elevation-thumb-sm: 0 2px 6px oklch(from var(--cs-color-shadow-contact) l c h / 0.2);
+    --cs-elevation-thumb: 0 1px 2px oklch(0 0 0 / 0.16), 0 3px 8px oklch(0 0 0 / 0.12);
+    --cs-elevation-thumb-sm: 0 2px 6px oklch(0 0 0 / 0.2);
     --cs-elevation-thumb-swatch: inset 0 0 0 1px var(--cs-color-swatch-edge), var(--cs-elevation-thumb), var(--cs-elevation-thumb-sm);
     --cs-focus-field: inset 0 0 0 1px var(--cs-color-border);
     --cs-focus: 0 0 0 1px var(--cs-color-surface), 0 0 0 3px var(--cs-color-focus-ring);
@@ -1738,8 +1738,8 @@
   --cs-elevation-well: 0 1px 2px oklch(0 0 0 / 0.4), 0 6px 14px -8px oklch(0 0 0 / 0.55);
   --cs-elevation-artboard: 0 1px 2px oklch(0 0 0 / 0.4), 0 6px 14px -8px oklch(0 0 0 / 0.55);
   --cs-elevation-agent: 0 0 0 0 transparent;
-  --cs-elevation-thumb: 0 1px 2px oklch(from var(--cs-color-shadow-contact) l c h / 0.16), 0 3px 8px oklch(from var(--cs-color-shadow-contact) l c h / 0.12);
-  --cs-elevation-thumb-sm: 0 2px 6px oklch(from var(--cs-color-shadow-contact) l c h / 0.2);
+  --cs-elevation-thumb: 0 1px 2px oklch(0 0 0 / 0.16), 0 3px 8px oklch(0 0 0 / 0.12);
+  --cs-elevation-thumb-sm: 0 2px 6px oklch(0 0 0 / 0.2);
   --cs-elevation-thumb-swatch: inset 0 0 0 1px var(--cs-color-swatch-edge), var(--cs-elevation-thumb), var(--cs-elevation-thumb-sm);
   --cs-focus-field: inset 0 0 0 1px var(--cs-color-border);
   --cs-focus: 0 0 0 1px var(--cs-color-surface), 0 0 0 3px var(--cs-color-focus-ring);
@@ -1890,8 +1890,8 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--cs-color-bg-app);
-  color: var(--cs-color-text-primary);
+  background: var(--cs-color-bg);
+  color: var(--cs-color-text);
   font: var(--cs-text-body);
   letter-spacing: var(--cs-text-body-tracking);
   -webkit-font-smoothing: antialiased;
@@ -1920,23 +1920,23 @@ body {
 }
 button, input, textarea, select { font: inherit; color: inherit; letter-spacing: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; }
-:where(button, [role="button"], a, input, textarea, select, [tabindex]):focus-visible { outline: none; box-shadow: 0 0 0 1px var(--cs-focus-offset, var(--cs-color-focus-offset)), 0 0 0 3px var(--cs-color-focus-ring); }
+:where(button, [role="button"], a, input, textarea, select, [tabindex]):focus-visible { outline: none; box-shadow: 0 0 0 1px var(--cs-focus-offset, var(--cs-color-surface)), 0 0 0 3px var(--cs-color-focus-ring); }
 /* The focus gap takes the colour of the surface the element sits on: set --cs-focus-offset on the element or a container
    (e.g. var(--cs-color-surface-raised)); it defaults to focus.offset (= surface.base). Resolved here, per element. */
 /* --cs-focus is composed into other shadows (selection edge + focus); re-declared on the focused element so its gap
    reads that element's --cs-focus-offset rather than the root's. */
-:where(:focus-visible, :focus-within) { --cs-focus: 0 0 0 1px var(--cs-focus-offset, var(--cs-color-focus-offset)), 0 0 0 3px var(--cs-color-focus-ring); }
+:where(:focus-visible, :focus-within) { --cs-focus: 0 0 0 1px var(--cs-focus-offset, var(--cs-color-surface)), 0 0 0 3px var(--cs-color-focus-ring); }
 /* Field focus policy: a text field owns its focus. The field container shows
    --cs-focus-field (its resting 1px border.default hairline) and changes its fill
    (neutral.well on a white field, surface.base on a grey one); the inner control
    draws nothing, and no outer ring or halo is added. One edge, never three. */
 :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"]), textarea, select):focus-visible { box-shadow: none; outline: none; }
-::selection { background: var(--cs-color-accent-soft); }
-::placeholder { color: var(--cs-color-text-placeholder); opacity: 1; }
+::selection { background: var(--cs-color-fill-selected); }
+::placeholder { color: var(--cs-color-text-tertiary); opacity: 1; }
 :where(:lang(ko)) { word-break: keep-all; overflow-wrap: anywhere; }
 
 /* Scrollbars: thin, quiet, theme-aware */
-* { scrollbar-width: thin; scrollbar-color: var(--cs-color-neutral-track) transparent; }
+* { scrollbar-width: thin; scrollbar-color: var(--cs-color-border-strong) transparent; }
 
 /* ── Type roles ── */
 .cs-display   { font: var(--cs-text-display);  letter-spacing: var(--cs-text-display-tracking); text-wrap: balance; }
@@ -1963,16 +1963,16 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
    no hairline, no specular rim. Class names keep the cs-glass prefix so
    existing markup resolves. */
 .cs-glass {
-  --cs-material: var(--cs-color-material-regular);
+  --cs-material: var(--cs-color-surface-raised);
   position: relative;
   background: var(--cs-material);
   box-shadow: var(--cs-shadow, var(--cs-elevation-3));
   --cs-focus-offset: var(--cs-material);
 }
-.cs-glass.cs-ultrathin { --cs-material: var(--cs-color-material-ultrathin); }
-.cs-glass.cs-thin      { --cs-material: var(--cs-color-material-thin); }
-.cs-glass.cs-thick     { --cs-material: var(--cs-color-material-thick); }
-.cs-solid { background: var(--cs-color-surface-base); box-shadow: inset 0 0 0 1px var(--cs-color-border-subtle); }
+.cs-glass.cs-ultrathin { --cs-material: var(--cs-color-surface-raised); }
+.cs-glass.cs-thin      { --cs-material: var(--cs-color-surface-raised); }
+.cs-glass.cs-thick     { --cs-material: var(--cs-color-surface-raised); }
+.cs-solid { background: var(--cs-color-surface); box-shadow: inset 0 0 0 1px var(--cs-color-border-subtle); }
 
 /* ── Agent signature ────────────────────────────────────────────────
    Spectrum light marks agent presence, work or provenance. Never decoration. */
@@ -1984,7 +1984,6 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   animation: cs-spin var(--cs-duration-agent) linear infinite;
 }
-.cs-agent.cs-glow { box-shadow: 0 8px 30px -6px var(--cs-color-agent-glow); }
 @keyframes cs-spin { to { --cs-spin: 360deg; } }
 
 .cs-orb {
@@ -2002,7 +2001,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .cs-shimmer { color: var(--cs-color-text-tertiary); }
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   .cs-shimmer {
-    background: linear-gradient(90deg, var(--cs-color-text-tertiary) 0 35%, var(--cs-color-text-primary) 50%, var(--cs-color-text-tertiary) 65% 100%);
+    background: linear-gradient(90deg, var(--cs-color-text-tertiary) 0 35%, var(--cs-color-text) 50%, var(--cs-color-text-tertiary) 65% 100%);
     background-size: 260% 100%;
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     animation: cs-shimmer var(--cs-duration-shimmer) linear infinite;
@@ -2016,13 +2015,13 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 
 /* ── Domain utilities ── */
 .cs-checker {
-  background-color: var(--cs-color-canvas-checker-a);
-  background-image: conic-gradient(var(--cs-color-canvas-checker-b) 25%, transparent 0 50%, var(--cs-color-canvas-checker-b) 0 75%, transparent 0);
+  background-color: var(--cs-color-surface);
+  background-image: conic-gradient(var(--cs-color-surface-muted) 25%, transparent 0 50%, var(--cs-color-surface-muted) 0 75%, transparent 0);
   background-size: 8px 8px;
 }
 .cs-canvas-grid {
-  background-color: var(--cs-color-bg-canvas);
-  background-image: radial-gradient(var(--cs-color-canvas-dot) 1px, transparent 1.2px);
+  background-color: var(--cs-color-bg-sunken);
+  background-image: radial-gradient(var(--cs-color-border-strong) 1px, transparent 1.2px);
   background-size: 20px 20px;
 }
 

@@ -45,7 +45,7 @@ export default defineSpec({
   },
   styles: [
     { slot: 'root', expect: { bg: 'surface', edge: 'border', radius: 'md', minHeight: 'field-md', padX: 8, padY: 6, gap: 4, text: 'body', cursor: 'text' }, note: 'One depth cue: the face and a 1px border hairline, no elevation. Tags sit 4px apart so a row of them fills evenly and wraps later.' },
-    { slot: 'root', when: { state: 'focus-within' }, expect: { bg: 'bg-sunken', ring: 'focus-field' }, note: 'Focus is a fill change (policy 5): the outline face turns bg-sunken and keeps the focus-field hairline; subtle and soft turn surface-raised. No black edge.' },
+    { slot: 'root', when: { state: 'focus-within' }, expect: { bg: 'surface', ring: 'focus' }, note: 'Focus keeps the face and its edge and adds the focus ring (owner 2026-11-27, the field family rule).' },
     { slot: 'root', when: { state: 'invalid' }, expect: { edge: 'danger-edge' } },
     { slot: 'root', when: { state: 'invalid-focus' }, expect: { edge: 'danger-edge', ring: 'focus' }, note: 'Invalid + focus shows both: the danger edge stays and the focus ring is added.' },
     { slot: 'root', when: { state: 'disabled' }, expect: { bg: 'surface-muted', edge: 'border-subtle' }, note: 'Disabled is a colour, not opacity: disabled face, edge and text; the tone drops out. Tags (Chip, not slots here) take text-disabled and a border-subtle edge, the remove glyph included.' },

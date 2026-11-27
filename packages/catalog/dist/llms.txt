@@ -1,6 +1,6 @@
 # Caustic components
 
-> 124 React components for agent-native design tools, imported from '@caustic/react'.
+> 125 React components for agent-native design tools, imported from '@caustic/react'.
 
 Use the `caustic` CLI (package @caustic/cli) for detail instead of guessing:
 - `caustic find "<need>"` routes a need to fitting components; `caustic list --tree` shows the whole set.
@@ -47,12 +47,14 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 - Input (input): Enter or edit one line of text, optionally with a prefix, a suffix or attached add-on segments.
 - OtpInput (otp-input): Enter a short verification code one character per cell; pasting fills every cell.
 - TagInput (tag-input): Enter a list of short free values as removable tags, such as keywords or email addresses.
-- Textarea (textarea): Enter free text longer than one line, optionally with a footer of actions and a submit button.
+- Textarea (textarea): Enter free text longer than one line in a form, such as a description or a note.
 
 ## input.number: Enter or scrub a number, a dimension or an angle.
 
 - AngleDial (angle-dial): Set a direction or rotation by dragging a needle around a small dial, next to an angle field.
 - NumberField (number-field): The value field for numbers: scrub the label, step with arrows, commit on Enter, with mixed, locked and invalid states.
+- NumberStepper (number-stepper): A numeric field with − and + buttons around a centred value: a form quantity, or with the percent format the canvas zoom.
+- PercentField (percent-field): A numeric field for a percent value: the text reads "64%" inside the input, typed with or without the sign, from 0 to 100 by default.
 - Slider (slider): Set a number on a range by dragging, or step through a few named levels.
 
 ## input.pick: Choose a value from a list or menu that is not all visible at once.
@@ -159,12 +161,12 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 - CommandPalette (command-palette): Let the person run any command or jump anywhere by typing, from a global shortcut, with commands in groups and their shortcuts shown.
 - Dialog (dialog): Ask for a decision, a short input or a form on top of the page, or hold a secondary task at an edge.
-- Sheet (sheet): A panel that slides in at the right or bottom edge for settings, filters or a short sharing flow.
+- Sheet (sheet): A panel that slides in at the right, left or bottom edge for settings, filters or a short sharing flow.
 
 ## overlay.anchored: Interactive surfaces that open next to a trigger: menus, popovers, pickers.
 
 - Menu (menu): A floating list of actions and choices opened from a button, with icons, shortcuts and groups.
-- Popover (popover): A small panel anchored to an element: compact controls on press, or a read-only preview on hover.
+- Popover (popover): A floating panel anchored to an element, with an optional title and close button: compact controls on press, or a read-only preview on hover.
 
 ## overlay.hint: Read-only help that appears next to a trigger: tooltips and hints.
 
@@ -266,4 +268,3 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 ## canvas.control: Controls floating over the canvas: zoom, floating bars.
 
 - FloatingBar (floating-bar): A capsule toolbar floating over the canvas: tools and toggles, grouped with separators.
-- ZoomControl (zoom-control): Zoom out, the current zoom level and zoom in, as one capsule for the canvas, a floating bar or the titlebar.

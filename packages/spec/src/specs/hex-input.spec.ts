@@ -9,7 +9,7 @@ export default defineSpec({
   description: 'The hex field, its own component (owner 2026-11-27, round 3 review 2): the value is a string of digits, so it is not a NumberField format. It shares the draft and commit model (useCommittedValue) with the numeric fields and the field family look: a sunken field with mono text. When a token is bound the field becomes a read-only chip that names the token (link icon + path); the paired Detach button belongs to PaintWell. It never shows a leading #.',
   role: null,
   slots: [
-    { name: 'root', el: 'label', description: 'The field box (data-slot hex-input): field family height, md radius, 8px inline padding, 6px gap. Owns the focus edge. Inside it are hex-input-control (bare mono uppercase input; not rendered while a token is bound), hex-input-icon and hex-input-token (bound only).' },
+    { name: 'root', el: 'label', description: 'The field box (data-slot hex-input): field family height, md radius, 8px inline padding, 6px gap. Owns the focus ring. Inside it are hex-input-control (bare mono uppercase input; not rendered while a token is bound), hex-input-icon and hex-input-token (bound only).' },
     { name: 'control', el: 'input', parent: 'root', role: 'textbox', required: false, description: 'Bare mono uppercase input; not rendered while a token is bound.' },
     { name: 'icon', el: 'span', parent: 'root', required: false, description: 'Bound only: link-2 icon, 14px, in the text colour.' },
     { name: 'token', el: 'span', parent: 'root', required: false, description: 'Bound only: the token path ("accent/solid"), mono, text colour.' },
@@ -43,7 +43,7 @@ export default defineSpec({
     onValueChange: { payload: 'string', when: 'a valid value (3, 4, 6 or 8 hex digits) is committed with Enter or blur; the payload is uppercase' } },
   styles: [
     { slot: 'root', expect: { bg: 'bg-sunken', radius: 'md', height: 'control-lg', padX: 8, gap: 6, font: 'mono', text: 'code-sm', weight: 400 }, note: 'Specimen text is the mono role at 11.5px; mono-md is 11.5px / 18px at weight 500, so weight 400 is applied.' },
-    { slot: 'root', when: { state: 'focus-within' }, expect: { bg: 'surface', ring: 'focus-field' } },
+    { slot: 'root', when: { state: 'focus-within' }, expect: { bg: 'bg-sunken', ring: 'focus' }, note: 'Focus never changes the fill (owner 2026-11-27, light mode): the field keeps its face and its edge and adds the focus ring (--cs-focus).' },
     { slot: 'root', when: { state: 'invalid' }, expect: { bg: 'bg-sunken', edge: 'danger-edge' }, note: 'The invalid edge only; no danger fill.' },
     { slot: 'root', when: { state: 'invalid-focus' }, expect: { edge: 'danger-edge', ring: 'focus' }, note: 'Invalid + focus shows both: the danger edge stays and the outer focus ring is added.' },
     { slot: 'root', when: { state: 'disabled' }, expect: { bg: 'surface-muted' }, note: 'Disabled is a colour, not opacity; bound and invalid tones drop.' },

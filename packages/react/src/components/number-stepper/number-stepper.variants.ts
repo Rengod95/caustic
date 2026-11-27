@@ -11,7 +11,6 @@ import { cva } from 'class-variance-authority';
 export const numberStepperVariants = cva(
   [
     'inline-flex items-stretch overflow-hidden rounded-md text-body transition-control',
-    'focus-within:shadow-focus-field',
     // The invalid edge is for an enabled field: disabled drops the tone, so a disabled invalid field shows the disabled edge.
     'data-[invalid]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]',
     'data-[disabled]:pointer-events-none data-[disabled]:bg-surface-muted data-[disabled]:text-text-disabled data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
@@ -26,11 +25,11 @@ export const numberStepperVariants = cva(
         info: '[--tone-edge:var(--cs-color-info-edge)] [--tone-fill:var(--cs-color-info-wash)] [--tone-raised:var(--cs-color-info-wash)] [--tone-raised-edge:var(--cs-color-info-edge)]',
       },
       variant: {
-        outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--tone-edge)] focus-within:bg-bg-sunken',
-        subtle: 'bg-(--tone-fill) shadow-[inset_0_0_0_1px_var(--tone-edge)] focus-within:bg-surface',
-        soft: 'bg-(--tone-fill) focus-within:bg-surface',
-        solid: 'bg-(--tone-raised) shadow-[inset_0_0_0_1px_var(--tone-raised-edge)] focus-within:bg-bg-sunken',
-        ghost: 'bg-transparent focus-within:bg-bg-sunken',
+        outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--tone-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--tone-edge),var(--cs-focus)]',
+        subtle: 'bg-(--tone-fill) shadow-[inset_0_0_0_1px_var(--tone-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--tone-edge),var(--cs-focus)]',
+        soft: 'bg-(--tone-fill) focus-within:shadow-focus',
+        solid: 'bg-(--tone-raised) shadow-[inset_0_0_0_1px_var(--tone-raised-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--tone-raised-edge),var(--cs-focus)]',
+        ghost: 'bg-transparent focus-within:shadow-focus',
       },
       size: { xs: 'h-field-xs', sm: 'h-field-sm', md: 'h-field-md', lg: 'h-field-lg' },
     },

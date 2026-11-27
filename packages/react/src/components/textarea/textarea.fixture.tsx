@@ -7,7 +7,7 @@ export default defineFixture({
   render: props => <Textarea aria-label="Message" placeholder="Describe the component" {...props} />,
   examples: {
     textarea: () => (
-      <div className="grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16">
+      <div className="grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16">
         <Field label="Description" count="58 / 200" hint="Shown to the agent as guidance when it edits this component.">
           <Textarea maxLength={200} rows={3} defaultValue="Primary call to action. Use once per view, never stacked." />
         </Field>
