@@ -1,6 +1,6 @@
 # Caustic components
 
-> 125 React components for agent-native design tools, imported from '@caustic/react'.
+> 122 React components for agent-native design tools, imported from '@caustic/react'.
 
 Use the `caustic` CLI (package @caustic/cli) for detail instead of guessing:
 - `caustic find "<need>"` routes a need to fitting components; `caustic list --tree` shows the whole set.
@@ -12,10 +12,6 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 ## action.primary: The main thing to do in a region: submit, run, create, apply.
 
 - Button (button): Run one action with a text label, from the main submit of a form to quiet commands in a row.
-
-## action.secondary: Other commands next to the main one, or quiet commands in rows and toolbars.
-
-- AddCard (add-card): The dashed create tile at the end of a grid of cards: a plus icon and a label that creates a new item.
 
 ## action.icon: A command shown as an icon only, in toolbars, rows and panel headers.
 
@@ -118,7 +114,6 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 ## feedback.inline: A message about the current context that stays on the page.
 
 - Alert (alert): A message about the current context that stays on the page, inline in a card, panel or form.
-- NoticeCard (notice-card): A notice on its own card surface: a strong title, one sentence, an optional dismiss and a row of actions.
 
 ## feedback.transient: A short confirmation or error that comes and goes.
 
@@ -145,10 +140,9 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 ## navigation.local: Move between views, pages or sections inside one area.
 
-- AppTile (app-tile): A grid tile for one app or plugin: glyph, name and a two-line description; the whole tile opens it, with an optional status orb, pin mark and a corner menu.
+- AppTile (app-tile): A tile card for one app, plugin or link: glyph, name, two-line description; the whole tile is the target. Free trailing and meta slots, optional corner menu.
 - Breadcrumb (breadcrumb): Show where the current page sits in a hierarchy, with links back up to its ancestors.
 - FoundationToolbar (foundation-toolbar): The dock of a token workspace: switch families of views, pick a domain and reach add and host actions.
-- LinkCard (link-card): A card that is one link or one in-place action: the whole card is the target, with an arrow at the end of the header.
 - ListNavigation (list-navigation): A sidebar column of nav items, canvas pages or agent sessions, with groups, counts and nesting.
 - Pagination (pagination): Move between pages of a long result, with page numbers or a compact range and arrows.
 - Tabs (tabs): Switch between sibling panels of content under the same heading.
@@ -178,7 +172,7 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 - Card (card): Group related content into one static surface with a header, a body and a footer.
 - ScrollArea (scroll-area): A scroll container with a thin themed scrollbar and an optional edge fade, keeping native scrolling.
 - SidePanel (side-panel): The frame of a side region: a header, a scrolling body and a footer, with resize and collapse.
-- WellCard (well-card): A double-bezel well: a shell with a lighter title, an inner panel for one figure, chart or short list, and a footer.
+- WellCard (well-card): The double-bezel card: a shell with a lighter title, an inner panel for one figure, chart or short list, and a footer, with the two faces in opposite colours.
 
 ## layout.structure: Arrange a page or a form: regions, headers, separators, resize handles.
 

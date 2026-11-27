@@ -81,9 +81,10 @@ export default defineSpec({
     { id: 'alert-ghost', title: 'Ghost variant', doc: 'react#alert-ghost' },
     { id: 'alert-dismissible', title: 'Dismissible', doc: 'react#alert-dismissible' },
     { id: 'alert-tones', title: 'Inline, tones', doc: 'react#alert-tones' },
+    { id: 'alert-notice', title: 'Notice with actions', doc: 'react#alert-notice' },
   ],
   usage: [
-    'The only inline notice in the app. Place it inside cards, panels and forms. Use Toast for notices that appear and disappear.',
+    'The only inline notice in the app. Place it inside cards, panels and forms, or on its own above a composer or a page: a bold lead-in, one sentence, actions and a dismiss are all there. Use Toast for notices that appear and disappear.',
     'Tone is the status: info (default), success, warning, danger; neutral for a plain note. danger announces as role alert, the others as status.',
     'The default variant (outline) is a bordered surface with a status icon: use it for almost everything. variant="soft" fills the wash for a notice that must stand out from a plain surface.',
     'Use variant="subtle" over soft when the wash needs a boundary: on a grey or tinted surface, or next to other soft notices.',

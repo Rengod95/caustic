@@ -1,6 +1,6 @@
 # 컴포넌트 묶음: active와 reserve
 
-결정 D4(Fresnel `docs/review/design-system/caustic-plan.md`)에 따라 Caustic 컴포넌트 131개를 두 묶음으로 나눈다. 이 목록은 2026-11-25에 Fresnel 소스를 읽어 뽑았고, 2026-11-26에 4단계 컴포넌트 131개를 더했다. 2026-11-27에 `dot-orb`, `drawn-check`, `kind-glyph`, `kind-tile`, `info-tip`, `confirm-dialog`, `form-layout` 7개를 뺐다(아래 "뺀 컴포넌트"). 같은 날 카드 분리로 `link-card`, `add-card`, `well-card` 3개를 active에 더했다(아래 "카드 분리"). 같은 날 검토 2차에서 `number-stepper`, `percent-field` 2개를 active에 더하고 `zoom-control` 1개를 뺐다(아래 "숫자 입력 분리").
+결정 D4(Fresnel `docs/review/design-system/caustic-plan.md`)에 따라 Caustic 컴포넌트 131개를 두 묶음으로 나눈다. 이 목록은 2026-11-25에 Fresnel 소스를 읽어 뽑았고, 2026-11-26에 4단계 컴포넌트 131개를 더했다. 2026-11-27에 `dot-orb`, `drawn-check`, `kind-glyph`, `kind-tile`, `info-tip`, `confirm-dialog`, `form-layout` 7개를 뺐다(아래 "뺀 컴포넌트"). 같은 날 카드 분리로 `link-card`, `add-card`, `well-card` 3개를 active에 더했다(아래 "카드 분리"). 같은 날 검토 3차(카드)에서 `link-card`, `add-card`, `notice-card` 3개를 뺐다(아래 "검토 3차 (카드)"). 같은 날 검토 2차에서 `number-stepper`, `percent-field` 2개를 active에 더하고 `zoom-control` 1개를 뺐다(아래 "숫자 입력 분리").
 
 ## 뽑은 방법
 
@@ -14,19 +14,19 @@
 
 Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단계(12개 추가)에서 2.0 토큰으로 옮기고 기준 그림을 다시 승인한다.
 
-`accordion`, `activity-tree`, `add-card`, `agent-request`, `alert`, `app-tile`, `badge`, `button`, `caption`, `card`, `card-stat`, `checkbox`, `chip`, `choice-group`, `code-diff`, `combobox`, `context-analytics`, `copy-line`, `dialog`, `empty-state`, `field`, `floating-bar`, `icon-button`, `input`, `kbd`, `link-card`, `list`, `list-description`, `list-navigation`, `list-row-button`, `loading-indicator`, `menu`, `message`, `notice-card`, `number-field`, `number-stepper`, `percent-field`, `popover`, `progress`, `radio-group`, `screen-header`, `scroll-area`, `section-header`, `segmented-control`, `select`, `settings-list`, `sheet`, `shimmer-text`, `side-panel`, `skeleton`, `stepper`, `switch`, `table`, `tabs`, `tag-input`, `textarea`, `timeline`, `toast`, `tooltip`, `well-card`
+`accordion`, `activity-tree`, `agent-request`, `alert`, `app-tile`, `badge`, `button`, `caption`, `card`, `card-stat`, `checkbox`, `chip`, `choice-group`, `code-diff`, `combobox`, `context-analytics`, `copy-line`, `dialog`, `empty-state`, `field`, `floating-bar`, `icon-button`, `input`, `kbd`, `list`, `list-description`, `list-navigation`, `list-row-button`, `loading-indicator`, `menu`, `message`, `number-field`, `number-stepper`, `percent-field`, `popover`, `progress`, `radio-group`, `screen-header`, `scroll-area`, `section-header`, `segmented-control`, `select`, `settings-list`, `sheet`, `shimmer-text`, `side-panel`, `skeleton`, `stepper`, `switch`, `table`, `tabs`, `tag-input`, `textarea`, `timeline`, `toast`, `tooltip`, `well-card`
 
 ## 카드 분리 (2026-11-27)
 
 `card` 하나가 맡던 일을 디자인 기준으로 나눴다. `card`는 정적 상자만 남기고, 나머지는 별도 컴포넌트로 옮기거나 지웠다.
 
 - `card`: 정적 상자와 공용 부품(`CardHeader`, `CardIcon`, `CardHeading`, `CardEyebrow`, `CardTitle`, `CardDescription`, `CardTrailing`, `CardBody`, `CardFooter`, `CardMeta`, `CardSpacer`). `variant`는 surface, solid, subtle, soft, outline, ghost. dashed, well, `layout="fill"`, `density="shell"`은 뺐다.
-- `link-card`: 예전 `CardLink`. 카드 전체가 링크이거나(`as="button"`이면 제자리 동작) 한 번의 동작이다. 헤더 끝에 `LinkCardArrow`가 온다.
-- `add-card`: 예전 `variant="dashed"` + `CardLink as="button"`. 격자 끝에 두는 점선 만들기 타일이다.
+- `link-card`(3차에서 지움): 예전 `CardLink`. 카드 전체가 링크이거나(`as="button"`이면 제자리 동작) 한 번의 동작이다. 헤더 끝에 `LinkCardArrow`가 온다.
+- `add-card`(3차에서 지움): 예전 `variant="dashed"` + `CardLink as="button"`. 격자 끝에 두는 점선 만들기 타일이다.
 - `well-card`: 예전 `variant="well"` + `CardPanel` + `density="shell"`. 바깥 껍데기와 안쪽 패널의 이중 베젤이다.
 - `choice-group`: 예전 `CardChoice`는 `ChoiceGroup`의 카드 항목으로 합쳤다. 라디오와 체크박스 표시, 제목과 설명, 선택 상태가 모두 그 항목에 있다.
 - `app-tile`: 새로 만들었다. Fresnel 플레이그라운드 홈의 플러그인 타일이다. 메뉴 단추는 타일 단추 밖의 형제라 따로 포커스를 받는다.
-- `notice-card`: 새로 만들었다. Fresnel의 안전 모드 제안과 프로젝트 알림 카드다. 제목, 한 문장, 닫기, 동작 줄로 이뤄진다.
+- `notice-card`(3차에서 `alert`로 대체): 새로 만들었다. Fresnel의 안전 모드 제안과 프로젝트 알림 카드다. 제목, 한 문장, 닫기, 동작 줄로 이뤄진다.
 - 지운 것: `CardCover`와 오버레이 부품, 히어로 타일(`CardHeadline`, `CardVisual`), `CardOrb`. Fresnel 제품 화면이 쓰지 않는다.
 
 ## 뺀 컴포넌트 (2026-11-27 검토)
@@ -60,6 +60,15 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - `progress`는 값이 있는 막대와 링만 남겼다. 값을 모르는 진행(`indeterminate`)은 새 컴포넌트 `loading-indicator`로 나눴다(막대 `layout="bar"`, 링 `layout="ring"`). 서로 다른 동작은 다른 컴포넌트라는 원칙을 따른다.
 - `status-dot`은 컴포넌트가 아니라 아이콘이다. `dot-orb`처럼 `packages/react/src/icons/`로 옮겼고 `@caustic/react/icons`에서 import한다(`StatusDot`, `toneMap`, `statusToneOf`). 글자(label)는 빼서 점만 그리고, `size`(xs 12, sm 14, md 16, lg 20)를 더했다.
 - `stepper`는 `checklist`와 `variant`, `radius`, `shadow`, `bare`를 모두 지웠다. 디자인은 하나이고, 크기(xs, sm, md, lg)가 레일, 표시, 간격, 글자를 함께 바꾼다. 세로일 때 표시와 이름이 첫 줄에서 시작한다. 단계 사이 간격은 `stepGap`으로 정한다. 에이전트 계획 체크리스트는 `plan`이 자체 구현으로 가져갔다.
+
+## 검토 3차 (카드)
+
+- `link-card`는 지웠다. 카드 전체가 한 번의 동작이거나 링크인 자리는 `app-tile`이 맡는다(`asChild`로 `a`, 기본은 버튼). 아이콘 줄과 글 묶음 사이는 16, 제목과 설명 사이는 2로 했다.
+- `app-tile`은 고정 표식(고정 핀, 상태 점)을 뺐다. 헤더 오른쪽 `trailing`과 설명 아래 `meta` 두 칸을 열어 두었고, 무엇을 넣을지는 호출하는 쪽이 정한다.
+- `add-card`는 지웠다. 쓸 자리가 없다. 점선 만들기 타일이 필요하면 `Button`이나 `app-tile`로 만든다.
+- `notice-card`는 `alert`로 대체했다. 굵은 첫 문장, 한 문장, 안내 단추, 동작과 닫기 단추를 `Alert`가 모두 가진다(`alert-notice` 예). 속성은 더하지 않았다. 아이콘 없는 모양과 동작 줄이 따로 한 줄을 차지하는 배치는 `Alert`에 없다.
+- `card`는 `tone`과 `eyebrow`(`CardEyebrow`)를 지웠다. outline의 글꼴 차이(제목 크기, 설명 색, 굵기)는 없앴고, 바닥글 위 간격을 한 단계 키웠다. 가장자리 선을 덮던 곳(flush의 행, divided 바닥글의 선)은 1px 안쪽에서 멈추게 했다.
+- `well-card`는 `tone`을 지우고 `variant`(surface, soft, outline)를 더했다. 안쪽 판과 바깥 껍데기 색은 서로 반대고, 크기마다 위아래와 좌우 여백이 같고 글 단계가 따로 있다.
 
 ## reserve (71개)
 

@@ -10,7 +10,7 @@ const gridTwo = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(va
 
 const bars = [30, 45, 38, 62, 54, 70, 88, 20];
 const providers = [
-  { id: 'a', initial: 'A', name: 'Anthropic', meta: 'Claude · default', live: true },
+  { id: 'a', initial: 'A', name: 'Anthropic', meta: 'Claude, default', live: true },
   { id: 'o', initial: 'O', name: 'OpenAI', meta: 'Not connected', live: false },
 ];
 
@@ -40,6 +40,23 @@ export default defineFixture({
   frame: children => <div className="w-320 bg-surface">{children}</div>,
   render: props => <Usage {...(props as WellCardProps)} />,
   examples: {
+    // The three variants: the shell and the panel take opposite faces.
+    'well-card-variants': () => (
+      <div className={gridTwo}>
+        <Usage variant="surface" />
+        <Usage variant="soft" />
+        <Usage variant="outline" />
+      </div>
+    ),
+    // Each size steps the bezel, the paddings (the same on every side) and the type.
+    'well-card-sizes': () => (
+      <div className={gridTwo}>
+        <Usage size="xs" />
+        <Usage size="sm" />
+        <Usage size="md" />
+        <Usage size="lg" />
+      </div>
+    ),
     'well-card': () => (
       <div className={gridTwo}>
         <Usage />
@@ -48,11 +65,11 @@ export default defineFixture({
             <CardTitle>Connected providers</CardTitle>
             <CardTrailing><IconButton size="xs" label="Add provider"><Plus /></IconButton></CardTrailing>
           </WellCardHeader>
-          <WellCardPanel>
-            <div className="-mx-inset-regular-x">
+          <WellCardPanel flush>
+            <div>
               {providers.map(p => (
-                <div key={p.id} className="relative flex min-h-52 items-center gap-12 px-14 py-8 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-58 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle">
-                  <span aria-hidden className="grid size-32 flex-none place-items-center rounded-md bg-surface-muted font-ui text-body font-medium text-text">{p.initial}</span>
+                <div key={p.id} className="relative flex min-h-52 items-center gap-12 px-12 py-8 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-56 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle">
+                  <span aria-hidden className="grid size-32 flex-none place-items-center rounded-md bg-fill-pressed font-ui text-body font-medium text-text">{p.initial}</span>
                   <span className="grid min-w-0 flex-1 gap-px"><b className="truncate font-ui text-body font-medium leading-19 text-text">{p.name}</b><span className="truncate text-small font-normal leading-19 text-text-tertiary">{p.meta}</span></span>
                   {p.live ? <Badge tone="success" dot>Live</Badge> : <Button variant="outline" size="xs">Connect</Button>}
                 </div>

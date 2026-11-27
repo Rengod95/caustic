@@ -12,7 +12,6 @@
     "action.secondary": {
       "description": "Other commands next to the main one, or quiet commands in rows and toolbars.",
       "components": [
-        "add-card",
         "button",
         "menu",
         "suggestions"
@@ -180,8 +179,7 @@
     "feedback.inline": {
       "description": "A message about the current context that stays on the page.",
       "components": [
-        "alert",
-        "notice-card"
+        "alert"
       ]
     },
     "feedback.transient": {
@@ -228,7 +226,6 @@
         "app-tile",
         "breadcrumb",
         "foundation-toolbar",
-        "link-card",
         "list-navigation",
         "pagination",
         "tabs"
@@ -434,7 +431,6 @@
         "card",
         "empty-state",
         "layer-tree",
-        "link-card",
         "list",
         "list-navigation",
         "resize-handle",
@@ -449,7 +445,6 @@
     "stage": {
       "description": "The main work surface (AppShellStage).",
       "components": [
-        "add-card",
         "agent-work-area",
         "app-shell",
         "app-tile",
@@ -462,10 +457,8 @@
         "empty-state",
         "floating-bar",
         "foundation-toolbar",
-        "link-card",
         "motion-timeline",
         "node-graph",
-        "notice-card",
         "resize-handle",
         "suggestions",
         "table",
@@ -499,11 +492,9 @@
         "inspector-bindings",
         "inspector-panel",
         "layer-tree",
-        "link-card",
         "list",
         "list-description",
         "message",
-        "notice-card",
         "pagination",
         "plan",
         "policy-findings",
@@ -707,7 +698,6 @@
         "contrast-insight",
         "loading-indicator",
         "message",
-        "notice-card",
         "plan",
         "policy-findings",
         "progress",
@@ -761,7 +751,6 @@
       "description": "Inside a card or a list row.",
       "components": [
         "activity-tree",
-        "add-card",
         "alert",
         "alias-chain",
         "avatar",
@@ -781,7 +770,6 @@
         "empty-state",
         "field",
         "icon-button",
-        "link-card",
         "list-description",
         "loading-indicator",
         "menu",
@@ -808,7 +796,6 @@
       "description": "Directly on a page or a dashboard grid.",
       "components": [
         "accordion",
-        "add-card",
         "alert",
         "app-tile",
         "breadcrumb",
@@ -823,12 +810,10 @@
         "context-analytics",
         "empty-state",
         "file-upload",
-        "link-card",
         "list",
         "list-description",
         "loading-indicator",
         "node-graph",
-        "notice-card",
         "otp-input",
         "pagination",
         "policy-findings",
@@ -1854,195 +1839,6 @@
           "id": "activity-tree-failed",
           "title": "Activity tree · failed step",
           "code": "const nodes: ActivityNode[] = [\n  { id: 's1', kind: 'step', status: 'done', label: 'Read theme tokens' },\n  { id: 'c1', kind: 'call', label: 'read_tokens · theme/lagoon', meta: '128' },\n  { id: 's2', kind: 'step', status: 'done', label: 'Audit contrast' },\n  { id: 'c2', kind: 'call', label: 'audit_contrast · 42 pairs', meta: '0 fail' },\n  { id: 's3', kind: 'step', status: 'active', label: 'Apply spacing and radius', meta: 'step 3' },\n  { id: 'c3', kind: 'call', running: true, label: 'edit_layers · Pricing / Team', meta: 'running' },\n  { id: 'c4', kind: 'call', unassigned: true, label: 'screenshot_frame · Checkout', meta: 'Unassigned' },\n];\n\nconst failedNodes: ActivityNode[] = [\n  nodes[0]!,\n  { id: 'f1', kind: 'step', status: 'failed', label: 'Apply spacing and radius' },\n  { id: 'fc1', kind: 'call', failed: true, label: 'edit_layers · Pricing / Team', meta: 'timed out' },\n];\n\nconst worker = { name: 'Worker · canvas-editor', meta: 'round 4' };\n\n<ActivityTree nodes={failedNodes} worker={worker} />"
-        }
-      ]
-    },
-    "add-card": {
-      "id": "add-card",
-      "name": "AddCard",
-      "category": "card",
-      "status": "ready",
-      "intent": "The dashed create tile at the end of a grid of cards: a plus icon and a label that creates a new item.",
-      "roles": [
-        "action.secondary"
-      ],
-      "alsoFits": [
-        "layout.container"
-      ],
-      "placement": [
-        "page",
-        "stage",
-        "card"
-      ],
-      "keywords": [
-        "add tile",
-        "create card",
-        "new item",
-        "dashed card",
-        "placeholder tile"
-      ],
-      "pairs": [
-        "card",
-        "link-card"
-      ],
-      "consider": [
-        {
-          "id": "button",
-          "when": "the action sits in a toolbar, a form or a row rather than at the end of a grid"
-        },
-        {
-          "id": "empty-state",
-          "when": "nothing exists yet and the area needs an explanation and next steps"
-        }
-      ],
-      "guidance": [
-        "Name what it creates in the label (\"Add axis\"), not just \"Add\".",
-        "It fills its grid cell and is at least 76px tall; put it last in the grid."
-      ],
-      "import": "import { AddCard } from '@caustic/react';",
-      "exports": [
-        "AddCard",
-        "addCardVariants"
-      ],
-      "el": "button",
-      "props": {
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Status colour (text and dashed edge).",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
-        "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-          "default": "md",
-          "required": false,
-          "description": "Corner radius (radius token).",
-          "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
-        },
-        "icon": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "The leading glyph. Default: a plus."
-        },
-        "disabled": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "Blocks activation; the label and edge take the disabled colours."
-        },
-        "children": {
-          "type": "ReactNode",
-          "required": true,
-          "description": "The label: what is created (\"Add axis\")."
-        }
-      },
-      "exportProps": {
-        "AddCard": {
-          "icon": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "The leading glyph. Default: a plus."
-          },
-          "radius": {
-            "type": "BlockRadius2",
-            "default": "md",
-            "required": false,
-            "description": "Corner radius (radius token).",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl"
-            ]
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Status colour (text and dashed edge).",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          }
-        }
-      },
-      "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Status colour. neutral is secondary text on a border-strong edge. A status tone takes its text and its dashed edge."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ],
-          "default": "md",
-          "description": "Corner radius by radius token. md matches the cards in the grid."
-        }
-      },
-      "parts": [],
-      "events": {
-        "onClick": {
-          "payload": "MouseEvent<HTMLButtonElement>",
-          "when": "the tile is pressed"
-        }
-      },
-      "keyboard": {
-        "Enter": "presses the tile",
-        "Space": "presses the tile"
-      },
-      "a11y": {
-        "labelRequired": false,
-        "notes": [
-          "AddCard is a native button named by its label; name what it creates (\"Add axis\"), not just \"Add\".",
-          "The icon is aria-hidden; the label carries the meaning."
-        ]
-      },
-      "flags": {
-        "agent": false,
-        "floating": false,
-        "field": false
-      },
-      "uses": [],
-      "usedBy": [
-        "card"
-      ],
-      "examples": [
-        {
-          "id": "add-card",
-          "title": "Add cards",
-          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*200)),1fr))] items-stretch gap-14';\n\nconst tiles = [\n  { id: 'size', title: 'Size', values: 'sm, md, lg' },\n  { id: 'tone', title: 'Tone', values: 'neutral, success, warning' },\n];\n\n<div className=\"grid w-full gap-14\">\n  <div className={grid}>\n    {tiles.map(t => (\n      <Card key={t.id} variant=\"outline\">\n        <CardHeader><CardHeading><CardTitle>{t.title}</CardTitle><CardDescription>{t.values}</CardDescription></CardHeading></CardHeader>\n      </Card>\n    ))}\n    <AddCard>Add axis</AddCard>\n  </div>\n  <div className={grid}>\n    <AddCard icon={<FileUp />}>Import file</AddCard>\n    <AddCard tone=\"info\">Add provider</AddCard>\n    <AddCard disabled>Add seat</AddCard>\n  </div>\n</div>"
         }
       ]
     },
@@ -3385,6 +3181,11 @@
           "id": "alert-tones",
           "title": "Inline, tones",
           "code": "<>\n  <Alert tone=\"info\">Theme changes apply to all 3 themes.</Alert>\n  <Alert tone=\"success\"><b>Published v2.4.</b> 42 pairs still meet AA.</Alert>\n  <Alert tone=\"warning\"><b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 to 1.</Alert>\n  <Alert tone=\"danger\"><b>Export failed.</b> The token file could not be written.</Alert>\n</>"
+        },
+        {
+          "id": "alert-notice",
+          "title": "Notice with actions",
+          "code": "<>\n  <Alert tone=\"info\" dismissible dismissLabel=\"Dismiss\" actions={[{ label: 'Open review' }]}>\n    <b>2 plugins are waiting for review.</b> They do not run until you approve them.\n    {' '}<IconButton size=\"xs\" variant=\"ghost\" label=\"Why do they wait?\"><Info aria-hidden /></IconButton>\n  </Alert>\n  <Alert tone=\"warning\" actions={[{ label: 'Try again' }, { label: 'Start in safe mode', primary: true }]}>\n    <b>The app failed to start 3 times.</b> Start in safe mode to turn plugins off and find the cause.\n  </Alert>\n</>"
         }
       ]
     },
@@ -4925,7 +4726,7 @@
       "name": "AppTile",
       "category": "card",
       "status": "ready",
-      "intent": "A grid tile for one app or plugin: glyph, name and a two-line description; the whole tile opens it, with an optional status orb, pin mark and a corner menu.",
+      "intent": "A tile card for one app, plugin or link: glyph, name, two-line description; the whole tile is the target. Free trailing and meta slots, optional corner menu.",
       "roles": [
         "navigation.local"
       ],
@@ -4940,28 +4741,30 @@
       "keywords": [
         "app tile",
         "plugin tile",
+        "link card",
+        "clickable card",
         "launcher",
         "app grid",
         "home grid"
       ],
       "pairs": [
-        "add-card",
+        "badge",
         "menu",
         "icon-button"
       ],
       "consider": [
         {
-          "id": "link-card",
-          "when": "the card carries more content than a glyph, a name and two lines"
+          "id": "card",
+          "when": "the card carries more content than a glyph, a name and two lines, or is not a target"
         },
         {
-          "id": "add-card",
-          "when": "the tile at the end of the grid only creates a new item"
+          "id": "choice-group",
+          "when": "pressing the tile selects it among options instead of leaving"
         }
       ],
       "guidance": [
         "Put actions in the corner menu; nothing else interactive goes inside the tile.",
-        "State attention or an off state in statusLabel as well as the orb."
+        "Put marks and status in the trailing and meta slots, and say the state in text as well as colour."
       ],
       "import": "import { AppTile } from '@caustic/react';",
       "exports": [
@@ -4993,33 +4796,15 @@
           "required": false,
           "description": "Dims the glyph and the name (an app that is off)."
         },
-        "pinned": {
-          "type": "boolean",
-          "default": false,
+        "trailing": {
+          "type": "ReactNode",
           "required": false,
-          "description": "Shows the pin mark before the status orb."
+          "description": "Free content at the end of the glyph row (slot trailing)."
         },
-        "pinnedLabel": {
-          "type": "string",
+        "meta": {
+          "type": "ReactNode",
           "required": false,
-          "description": "Accessible name of the pin mark; supply it whenever pinned."
-        },
-        "status": {
-          "type": "'info' | 'success' | 'warning' | 'danger' | 'ink'",
-          "required": false,
-          "description": "Shows one orb at the end of the glyph row in this tone (needs attention, problem, off).",
-          "values": [
-            "info",
-            "success",
-            "warning",
-            "danger",
-            "ink"
-          ]
-        },
-        "statusLabel": {
-          "type": "string",
-          "required": false,
-          "description": "Tooltip and screen-reader text of the orb; supply it whenever status is set."
+          "description": "Free content on its own line under the description (slot meta)."
         },
         "menu": {
           "type": "ReactNode",
@@ -5091,6 +4876,11 @@
             "required": false,
             "description": "Controlled open state of the menu."
           },
+          "meta": {
+            "type": "ReactNode",
+            "required": false,
+            "description": "Free content on its own line under the description (slot meta)."
+          },
           "muted": {
             "type": "boolean",
             "default": false,
@@ -5102,38 +4892,15 @@
             "required": false,
             "description": "Called when the menu opens or closes (corner button, right click, Escape, a choice)."
           },
-          "pinned": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Shows the pin mark before the status orb."
-          },
-          "pinnedLabel": {
-            "type": "string",
-            "required": false,
-            "description": "Accessible name of the pin mark; supply it whenever pinned."
-          },
-          "status": {
-            "type": "AppTileStatus",
-            "required": false,
-            "description": "Shows one orb at the end of the glyph row in this tone (needs attention, problem, off).",
-            "values": [
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "ink"
-            ]
-          },
-          "statusLabel": {
-            "type": "string",
-            "required": false,
-            "description": "Tooltip and screen-reader text of the orb; supply it whenever status is set."
-          },
           "title": {
             "type": "ReactNode",
             "required": true,
             "description": "The name, one line."
+          },
+          "trailing": {
+            "type": "ReactNode",
+            "required": false,
+            "description": "Free content at the end of the glyph row (slot trailing)."
           }
         }
       },
@@ -5159,8 +4926,7 @@
         "labelRequired": true,
         "notes": [
           "The tile is a button whose name is its title and description. The menu button is a separate sibling with its own aria-label (menuLabel), so no interactive element is nested.",
-          "The orb is decorative; statusLabel is the spoken text (sr-only) and the tooltip. The pin mark is named by pinnedLabel.",
-          "Focus draws the focus ring on the face and on the menu button; the ring is never the only state cue: the orb and pin mark carry state in text as well."
+          "Focus draws the focus ring on the face and on the menu button; the ring is never the only state cue. Whatever the caller puts in trailing or meta must carry its state in text as well as colour."
         ]
       },
       "flags": {
@@ -5170,15 +4936,14 @@
       },
       "uses": [
         "icon-button",
-        "menu",
-        "tooltip"
+        "menu"
       ],
       "usedBy": [],
       "examples": [
         {
-          "id": "app-tile-states",
-          "title": "States",
-          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*220)),1fr))] items-start gap-12';\n\nconst items = (\n  <>\n    <MenuItem icon={<Settings aria-hidden />}>Manage</MenuItem>\n    <MenuItem icon={<MessageSquare aria-hidden />}>Ask to change</MenuItem>\n  </>\n);\n\n<div className={grid}>\n  <AppTile icon={<FileText aria-hidden />} title=\"Notes\" description=\"Write and search notes next to the conversation, kept in your project folder.\" menu={items} menuLabel=\"More actions for Notes\" />\n  <AppTile icon={<Calendar aria-hidden />} title=\"Calendar\" description=\"See today's events and add one without leaving the chat.\" pinned pinnedLabel=\"Pinned\" menu={items} menuLabel=\"More actions for Calendar\" />\n  <AppTile icon={<Globe aria-hidden />} title=\"Warehouse\" description=\"Run read-only queries. The connection needs a new key.\" status=\"warning\" statusLabel=\"Needs attention\" menu={items} menuLabel=\"More actions for Warehouse\" />\n  <AppTile icon={<Settings aria-hidden />} title=\"Build watcher\" description=\"Switched off. Turn it on in Manage.\" muted status=\"ink\" statusLabel=\"Off\" pinned pinnedLabel=\"Pinned\" menu={items} menuLabel=\"More actions for Build watcher\" />\n</div>"
+          "id": "app-tile-slots",
+          "title": "Slots and muted",
+          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*220)),1fr))] items-start gap-12';\n\nconst items = (\n  <>\n    <MenuItem icon={<Settings aria-hidden />}>Manage</MenuItem>\n    <MenuItem icon={<MessageSquare aria-hidden />}>Ask to change</MenuItem>\n  </>\n);\n\n<div className={grid}>\n  <AppTile icon={<FileText aria-hidden />} title=\"Notes\" description=\"Write and search notes next to the conversation, kept in your project folder.\" menu={items} menuLabel=\"More actions for Notes\" />\n  <AppTile icon={<Calendar aria-hidden />} title=\"Calendar\" description=\"See today's events and add one without leaving the chat.\" trailing={<Badge tone=\"info\" dot>New</Badge>} menu={items} menuLabel=\"More actions for Calendar\" />\n  <AppTile icon={<Globe aria-hidden />} title=\"Warehouse\" description=\"Run read-only queries. The connection needs a new key.\" meta={<Badge tone=\"warning\" dot>Needs attention</Badge>} menu={items} menuLabel=\"More actions for Warehouse\" />\n  <AppTile icon={<Settings aria-hidden />} title=\"Build watcher\" description=\"Switched off. Turn it on in Manage.\" muted meta=\"Off\" menu={items} menuLabel=\"More actions for Build watcher\" />\n</div>"
         },
         {
           "id": "app-tile-menu",
@@ -5187,8 +4952,8 @@
         },
         {
           "id": "app-tile-link",
-          "title": "As a link",
-          "code": "<div className=\"w-240\">\n  <AppTile asChild icon={<Calendar aria-hidden />} title=\"Calendar\" description=\"A tile that is a link to the app's page.\"><a href=\"#calendar\" /></AppTile>\n</div>"
+          "title": "As a link or an action",
+          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*220)),1fr))] items-start gap-12';\n\n<div className={grid}>\n  <AppTile asChild icon={<Calendar aria-hidden />} title=\"Calendar\" description=\"A tile that is a link to the app's page.\"><a href=\"#calendar\" /></AppTile>\n  <AppTile icon={<Plus aria-hidden />} title=\"New project\" description=\"Start blank or from a theme.\" onClick={() => {}} />\n  <AppTile icon={<FileUp aria-hidden />} title=\"Import\" description=\"URL, HTML, JSX or Figma.\" onClick={() => {}} />\n</div>"
         },
         {
           "id": "app-tile-plain",
@@ -7192,7 +6957,6 @@
         "info",
         "list",
         "motion-timeline",
-        "notice-card",
         "policy-findings",
         "popover",
         "property-stack",
@@ -10327,7 +10091,7 @@
       ],
       "consider": [
         {
-          "id": "link-card",
+          "id": "app-tile",
           "when": "the whole card is one link or one action"
         },
         {
@@ -10344,17 +10108,16 @@
         }
       ],
       "guidance": [
-        "Card is static; its header, body and footer parts are shared by LinkCard and WellCard.",
+        "Card is static; its header, body and footer parts are shared by WellCard.",
         "shadow=\"md\" lifts a card over a stage; content an agent produced stays a neutral card and names its author in the text.",
         "The root sets the inset and the gap between sections; parts carry no outer padding."
       ],
-      "import": "import { Card, CardHeader, CardIcon, CardHeading, CardEyebrow, CardTitle, CardDescription, CardTrailing, CardBody, CardFooter, CardMeta, CardSpacer } from '@caustic/react';",
+      "import": "import { Card, CardHeader, CardIcon, CardHeading, CardTitle, CardDescription, CardTrailing, CardBody, CardFooter, CardMeta, CardSpacer } from '@caustic/react';",
       "exports": [
         "Card",
         "CardHeader",
         "CardIcon",
         "CardHeading",
-        "CardEyebrow",
         "CardTitle",
         "CardDescription",
         "CardTrailing",
@@ -10362,7 +10125,6 @@
         "CardFooter",
         "CardMeta",
         "CardSpacer",
-        "cardSkin",
         "cardVariants",
         "cardHeaderVariants",
         "cardIconVariants",
@@ -10375,7 +10137,7 @@
           "type": "boolean",
           "default": false,
           "required": false,
-          "description": "No inset and no gap; children run to the edge and the card clips them (a list card: rows with their own padding)."
+          "description": "No inset and no gap; children run to the inside line and the card clips them there (1px of padding keeps the rows off the edge line). A list card: rows with their own padding."
         },
         "divided": {
           "type": "boolean",
@@ -10400,19 +10162,6 @@
             "soft",
             "outline",
             "ghost"
-          ]
-        },
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Status colour of the card. See the tone axis.",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
           ]
         },
         "radius": {
@@ -10445,7 +10194,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Inset and gap: xs 8 / 6, sm 12 / 8, md 15 x 14 / 10, lg 20 / 12. Parts read it from the root (data-size).",
+          "description": "Inset and gap: xs 8 / 6, sm 12 / 8, md 16 / 10, lg 20 / 12. Parts read it from the root (data-size).",
           "values": [
             "xs",
             "sm",
@@ -10493,7 +10242,7 @@
             "type": "boolean",
             "default": false,
             "required": false,
-            "description": "No inset and no gap; children run to the edge and the card clips them (a list card: rows with their own padding)."
+            "description": "No inset and no gap; children run to the inside line and the card clips them there (1px of padding keeps the rows off the edge line). A list card: rows with their own padding."
           },
           "radius": {
             "type": "BlockRadius2",
@@ -10525,25 +10274,12 @@
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Inset and gap: xs 8 / 6, sm 12 / 8, md 15 x 14 / 10, lg 20 / 12. Parts read it from the root (data-size).",
+            "description": "Inset and gap: xs 8 / 6, sm 12 / 8, md 16 / 10, lg 20 / 12. Parts read it from the root (data-size).",
             "values": [
               "xs",
               "sm",
               "md",
               "lg"
-            ]
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Status colour of the card. See the tone axis.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
             ]
           },
           "variant": {
@@ -10580,7 +10316,6 @@
         },
         "CardIcon": {},
         "CardHeading": {},
-        "CardEyebrow": {},
         "CardTitle": {
           "as": {
             "type": "\"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"span\"",
@@ -10633,18 +10368,7 @@
             "ghost"
           ],
           "default": "surface",
-          "description": "Emphasis, strongest first. surface (default) is the resting card: surface fill with the 1px inside line (shadow-edge). solid = the tone solid fill (neutral is ink, surface-inverse with text-inverse). subtle = the soft face with a 1px tone edge (inset ring). soft = the tone wash, no edge. outline = no fill, a 1px edge (border, border-strong on hover; a tone takes its edge). ghost = transparent, no edge."
-        },
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Status colour of the card. neutral is ink. A status tone takes its inside ring on surface, its edge on outline, its wash on soft and subtle, its solid on solid, and its text on soft, subtle and outline."
+          "description": "Emphasis, strongest first. surface (default) is the resting card: surface fill with the 1px inside line (shadow-edge). solid = ink (surface-inverse with text-inverse). subtle = the soft face (surface-muted) with a 1px edge (inset ring). soft = surface-muted, no edge. outline = no fill, a 1px edge (border, border-strong on hover); its text is the same as every other variant. ghost = transparent, no edge."
         },
         "radius": {
           "values": [
@@ -10666,7 +10390,7 @@
             "lg"
           ],
           "default": "none",
-          "description": "Root elevation for a floating card. none keeps the resting line. An explicit elevation replaces the resting surface line (one depth cue); a tone ring and the subtle edge still show."
+          "description": "Root elevation for a floating card. none keeps the resting line. An explicit elevation replaces the resting surface line (one depth cue); the subtle and outline edges still show."
         }
       },
       "sizes": {
@@ -10701,15 +10425,7 @@
           "el": "div",
           "parent": "CardHeader",
           "required": true,
-          "description": "Grid with a 2px gap holding eyebrow, title and description. Takes the remaining width and may shrink (min-width 0)."
-        },
-        {
-          "name": "CardEyebrow",
-          "slot": "eyebrow",
-          "el": "span",
-          "parent": "CardHeading",
-          "required": false,
-          "description": "Uppercase caption above the title in tertiary text, one step quieter than the description so it introduces the title without competing with it. Caption tracking spaces the capitals."
+          "description": "Grid with a 2px gap holding title and description. Takes the remaining width and may shrink (min-width 0)."
         },
         {
           "name": "CardTitle",
@@ -10774,7 +10490,7 @@
         "labelRequired": false,
         "notes": [
           "Card is a static container, not a landmark. Give it a heading (title as=\"h3\") only when it should appear in the outline.",
-          "Do not put an onClick on Card. A card that is one target is a LinkCard; one option of a set is a ChoiceGroup card item.",
+          "Do not put an onClick on Card. A card that is one target is an AppTile; one option of a set is a ChoiceGroup card item.",
           "The tile glyph is aria-hidden; state is never carried by colour alone."
         ]
       },
@@ -10784,7 +10500,6 @@
         "field": false
       },
       "uses": [
-        "add-card",
         "avatar",
         "badge",
         "button",
@@ -10799,39 +10514,38 @@
       "usedBy": [
         "agent-request",
         "card-stat",
-        "link-card",
         "well-card"
       ],
       "examples": [
         {
           "id": "header-variations",
           "title": "Header variations",
-          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14';\n\n<div className={grid}>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Title only</CardTitle></CardHeading></CardHeader>\n    <CardBody><p>Short cards with one idea do not need a description.</p></CardBody>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Title + description</CardTitle><CardDescription>A sentence that says what this card is for.</CardDescription></CardHeading></CardHeader>\n    <CardBody><p>The description sits 2px under the title; the body starts one gap below.</p></CardBody>\n  </Card>\n  <Card>\n    <CardHeader>\n      <CardHeading><CardTitle>Trailing icon</CardTitle><CardDescription>Menu, close or expand.</CardDescription></CardHeading>\n      <CardTrailing><IconButton size=\"sm\" label=\"More\"><Ellipsis /></IconButton></CardTrailing>\n    </CardHeader>\n    <CardBody><p>The icon button is pulled into the corner so its hit area does not push the title down.</p></CardBody>\n  </Card>\n  <Card>\n    <CardHeader headerAlign=\"center\">\n      <CardIcon><SwatchBook /></CardIcon>\n      <CardHeading><CardTitle>Leading tile</CardTitle><CardDescription>3 themes · 128 tokens</CardDescription></CardHeading>\n      <CardTrailing><Badge tone=\"success\" icon={<Check />}>AA</Badge></CardTrailing>\n    </CardHeader>\n  </Card>\n  <Card>\n    <CardHeader headerAlign=\"center\">\n      <CardIcon><WandSparkles /></CardIcon>\n      <CardHeading><CardTitle>Trailing switch</CardTitle><CardDescription>Agent may edit tokens</CardDescription></CardHeading>\n      <CardTrailing><Switch defaultChecked aria-label=\"Agent may edit tokens\" /></CardTrailing>\n    </CardHeader>\n  </Card>\n  <Card>\n    <CardHeader>\n      <CardHeading><CardEyebrow>Eyebrow</CardEyebrow><CardTitle>Title with eyebrow</CardTitle></CardHeading>\n      <CardTrailing><IconButton size=\"sm\" label=\"Open\"><ArrowUpRight /></IconButton></CardTrailing>\n    </CardHeader>\n  </Card>\n</div>"
+          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14';\n\n<div className={grid}>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Title only</CardTitle></CardHeading></CardHeader>\n    <CardBody><p>Short cards with one idea do not need a description.</p></CardBody>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Title + description</CardTitle><CardDescription>A sentence that says what this card is for.</CardDescription></CardHeading></CardHeader>\n    <CardBody><p>The description sits 2px under the title; the body starts one gap below.</p></CardBody>\n  </Card>\n  <Card>\n    <CardHeader>\n      <CardHeading><CardTitle>Trailing icon</CardTitle><CardDescription>Menu, close or expand.</CardDescription></CardHeading>\n      <CardTrailing><IconButton size=\"sm\" label=\"More\"><Ellipsis /></IconButton></CardTrailing>\n    </CardHeader>\n    <CardBody><p>The icon button is pulled into the corner so its hit area does not push the title down.</p></CardBody>\n  </Card>\n  <Card>\n    <CardHeader headerAlign=\"center\">\n      <CardIcon><SwatchBook /></CardIcon>\n      <CardHeading><CardTitle>Leading tile</CardTitle><CardDescription>3 themes, 128 tokens</CardDescription></CardHeading>\n      <CardTrailing><Badge tone=\"success\" icon={<Check />}>AA</Badge></CardTrailing>\n    </CardHeader>\n  </Card>\n  <Card>\n    <CardHeader headerAlign=\"center\">\n      <CardIcon><WandSparkles /></CardIcon>\n      <CardHeading><CardTitle>Trailing switch</CardTitle><CardDescription>Agent may edit tokens</CardDescription></CardHeading>\n      <CardTrailing><Switch defaultChecked aria-label=\"Agent may edit tokens\" /></CardTrailing>\n    </CardHeader>\n  </Card>\n</div>"
         },
         {
           "id": "body-content",
           "title": "Body content",
-          "code": "<div className={gridTwo}>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Release notes</CardTitle><CardDescription>v2.4 · Oct 1</CardDescription></CardHeading></CardHeader>\n    <CardBody>\n      <p>Themes can now inherit from another theme. Overrides stay local, and every change is checked for contrast in both modes before it saves.</p>\n      <p>The agent proposes inherited values instead of copying them.</p>\n    </CardBody>\n  </Card>\n  <Card>\n    <CardHeader>\n      <CardHeading><CardTitle>Seats</CardTitle><CardDescription>Team plan</CardDescription></CardHeading>\n      <CardTrailing><Badge>8 / 10</Badge></CardTrailing>\n    </CardHeader>\n    <CardBody>\n      <Progress value={80} aria-label=\"Seats used\" />\n      <div className=\"flex items-center justify-between gap-8\">\n        <Stack>\n          <Avatar name=\"Mina Kim\" color=\"coral\" />\n          <Avatar name=\"Jin Soo\" color=\"iris\" />\n          <Avatar name=\"Dae Ho\" color=\"mint\" />\n          <span className=\"relative inline-grid size-avatar-sm shrink-0 place-items-center rounded-full bg-surface-muted font-ui text-caption font-semibold text-text-secondary shadow-[0_0_0_2px_var(--cs-color-surface)]\">+5</span>\n        </Stack>\n        <CardMeta>2 seats left</CardMeta>\n      </div>\n    </CardBody>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Invite a teammate</CardTitle><CardDescription>They join as an editor.</CardDescription></CardHeading></CardHeader>\n    <CardBody>\n      <Field label=\"Email\" className=\"[&_[data-slot=field-label]]:leading-19\"><Input prefix={<Mail />} placeholder=\"name@company.com\" /></Field>\n      <div className=\"flex items-center justify-between gap-8\">\n        <span className=\"text-small text-text-secondary\">Role</span>\n        <SegmentedControl size=\"xs\" aria-label=\"Role\" defaultValue=\"editor\">\n          <SegmentedControlItem value=\"viewer\">Viewer</SegmentedControlItem>\n          <SegmentedControlItem value=\"editor\">Editor</SegmentedControlItem>\n        </SegmentedControl>\n      </div>\n    </CardBody>\n    <CardFooter footer=\"end\"><Button size=\"sm\">Send invite</Button></CardFooter>\n  </Card>\n  <Card>\n    <CardHeader>\n      <CardHeading><CardTitle>Recent frames</CardTitle></CardHeading>\n      <CardMeta href=\"#\" className=\"underline\">See all<ChevronRight /></CardMeta>\n    </CardHeader>\n    <CardBody className=\"-mx-inset-regular-x gap-0\">\n      {rows.map(r => (\n        <div key={r.id} className=\"relative flex min-h-64 items-center gap-12 px-14 py-8 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-74 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle\">\n          <span className=\"h-36 w-48 flex-none rounded-sm shadow-edge [background:var(--thumb)]\" style={{ ['--thumb' as string]: r.thumb }} />\n          <span className=\"grid min-w-0 flex-1 gap-px\"><b className=\"truncate font-ui text-body font-medium text-text\">{r.title}</b><span className=\"truncate text-small font-normal text-text-tertiary\">{r.meta}</span></span>\n          <ChevronRight className=\"size-icon-lg flex-none text-text-tertiary\" aria-hidden />\n        </div>\n      ))}\n    </CardBody>\n  </Card>\n</div>"
+          "code": "<div className={gridTwo}>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Release notes</CardTitle><CardDescription>v2.4, Oct 1</CardDescription></CardHeading></CardHeader>\n    <CardBody>\n      <p>Themes can now inherit from another theme. Overrides stay local, and every change is checked for contrast in both modes before it saves.</p>\n      <p>The agent proposes inherited values instead of copying them.</p>\n    </CardBody>\n  </Card>\n  <Card>\n    <CardHeader>\n      <CardHeading><CardTitle>Seats</CardTitle><CardDescription>Team plan</CardDescription></CardHeading>\n      <CardTrailing><Badge>8 / 10</Badge></CardTrailing>\n    </CardHeader>\n    <CardBody>\n      <Progress value={80} aria-label=\"Seats used\" />\n      <div className=\"flex items-center justify-between gap-8\">\n        <Stack>\n          <Avatar name=\"Mina Kim\" color=\"coral\" />\n          <Avatar name=\"Jin Soo\" color=\"iris\" />\n          <Avatar name=\"Dae Ho\" color=\"mint\" />\n          <span className=\"relative inline-grid size-avatar-sm shrink-0 place-items-center rounded-full bg-surface-muted font-ui text-caption font-semibold text-text-secondary shadow-[0_0_0_2px_var(--cs-color-surface)]\">+5</span>\n        </Stack>\n        <CardMeta>2 seats left</CardMeta>\n      </div>\n    </CardBody>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Invite a teammate</CardTitle><CardDescription>They join as an editor.</CardDescription></CardHeading></CardHeader>\n    <CardBody>\n      <Field label=\"Email\" className=\"[&_[data-slot=field-label]]:leading-19\"><Input prefix={<Mail />} placeholder=\"name@company.com\" /></Field>\n      <div className=\"flex items-center justify-between gap-8\">\n        <span className=\"text-small text-text-secondary\">Role</span>\n        <SegmentedControl size=\"xs\" aria-label=\"Role\" defaultValue=\"editor\">\n          <SegmentedControlItem value=\"viewer\">Viewer</SegmentedControlItem>\n          <SegmentedControlItem value=\"editor\">Editor</SegmentedControlItem>\n        </SegmentedControl>\n      </div>\n    </CardBody>\n    <CardFooter footer=\"end\"><Button size=\"sm\">Send invite</Button></CardFooter>\n  </Card>\n  <Card>\n    <CardHeader>\n      <CardHeading><CardTitle>Recent frames</CardTitle></CardHeading>\n      <CardMeta href=\"#\" className=\"underline\">See all<ChevronRight /></CardMeta>\n    </CardHeader>\n    <CardBody className=\"-mx-[calc(var(--spacing-inset-regular-x)-1px)] gap-0\">\n      {rows.map(r => (\n        <div key={r.id} className=\"relative flex min-h-64 items-center gap-12 px-14 py-8 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-74 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle\">\n          <span className=\"h-36 w-48 flex-none rounded-sm shadow-edge [background:var(--thumb)]\" style={{ ['--thumb' as string]: r.thumb }} />\n          <span className=\"grid min-w-0 flex-1 gap-px\"><b className=\"truncate font-ui text-body font-medium text-text\">{r.title}</b><span className=\"truncate text-small font-normal text-text-tertiary\">{r.meta}</span></span>\n          <ChevronRight className=\"size-icon-lg flex-none text-text-tertiary\" aria-hidden />\n        </div>\n      ))}\n    </CardBody>\n  </Card>\n</div>"
         },
         {
           "id": "footer-variations",
           "title": "Footer variations",
-          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14';\n\nfunction Stack({ children }: { children: ReactNode }) {\n  return <div className=\"flex [&>*]:shadow-[0_0_0_2px_var(--cs-color-surface)] [&>*+*]:-ml-6\">{children}</div>;\n}\n\n<div className={grid}>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Actions, right</CardTitle><CardDescription>Plain footer, one gap above.</CardDescription></CardHeading></CardHeader>\n    <CardFooter footer=\"end\"><Button variant=\"ghost\" size=\"sm\">Dismiss</Button><Button size=\"sm\">Apply</Button></CardFooter>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Divided footer</CardTitle><CardDescription>Body keeps its own bottom inset.</CardDescription></CardHeading></CardHeader>\n    <CardBody><p>Use a divider when the footer holds controls that act on the whole card.</p></CardBody>\n    <CardFooter footer=\"divided\"><CardMeta><Clock />Saved 2m ago</CardMeta><CardSpacer /><Button variant=\"outline\" size=\"sm\">Open</Button></CardFooter>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>People + link</CardTitle><CardDescription>Pricing refresh</CardDescription></CardHeading></CardHeader>\n    <CardFooter>\n      <Stack><Avatar name=\"Mina Kim\" color=\"coral\" /><Avatar name=\"Caustic\" kind=\"agent\" /></Stack>\n      <CardMeta>Mina and Caustic</CardMeta>\n      <CardSpacer />\n      <CardMeta href=\"#\" className=\"text-text underline\">Open<ArrowUpRight /></CardMeta>\n    </CardFooter>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Full-width action</CardTitle><CardDescription>One primary step.</CardDescription></CardHeading></CardHeader>\n    <CardFooter footer=\"block\"><Button>Continue</Button></CardFooter>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Checkbox + buttons</CardTitle></CardHeading></CardHeader>\n    <CardBody><p>Publishing replaces v2.3 for everyone with the link.</p></CardBody>\n    <CardFooter footer=\"divided\">\n      <span className=\"inline-flex items-center gap-8\"><Checkbox aria-label=\"Don't ask again\" /><span className=\"text-small text-text-secondary\">Don’t ask again</span></span>\n      <CardSpacer />\n      <Button variant=\"ghost\" size=\"sm\">Cancel</Button>\n      <Button size=\"sm\">Publish</Button>\n    </CardFooter>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Status footer</CardTitle><CardDescription>Export · React</CardDescription></CardHeading></CardHeader>\n    <CardFooter footer=\"divided\">\n      <Badge tone=\"success\" dot>Ready</Badge>\n      <CardMeta>3 files · 48 KB</CardMeta>\n      <CardSpacer />\n      <IconButton size=\"sm\" label=\"Download\"><Download /></IconButton>\n    </CardFooter>\n  </Card>\n</div>"
+          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14';\n\nfunction Stack({ children }: { children: ReactNode }) {\n  return <div className=\"flex [&>*]:shadow-[0_0_0_2px_var(--cs-color-surface)] [&>*+*]:-ml-6\">{children}</div>;\n}\n\n<div className={grid}>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Actions, right</CardTitle><CardDescription>Plain footer, one gap above.</CardDescription></CardHeading></CardHeader>\n    <CardFooter footer=\"end\"><Button variant=\"ghost\" size=\"sm\">Dismiss</Button><Button size=\"sm\">Apply</Button></CardFooter>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Divided footer</CardTitle><CardDescription>Body keeps its own bottom inset.</CardDescription></CardHeading></CardHeader>\n    <CardBody><p>Use a divider when the footer holds controls that act on the whole card.</p></CardBody>\n    <CardFooter footer=\"divided\"><CardMeta><Clock />Saved 2m ago</CardMeta><CardSpacer /><Button variant=\"outline\" size=\"sm\">Open</Button></CardFooter>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>People + link</CardTitle><CardDescription>Pricing refresh</CardDescription></CardHeading></CardHeader>\n    <CardFooter>\n      <Stack><Avatar name=\"Mina Kim\" color=\"coral\" /><Avatar name=\"Caustic\" kind=\"agent\" /></Stack>\n      <CardMeta>Mina and Caustic</CardMeta>\n      <CardSpacer />\n      <CardMeta href=\"#\" className=\"text-text underline\">Open<ArrowUpRight /></CardMeta>\n    </CardFooter>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Full-width action</CardTitle><CardDescription>One primary step.</CardDescription></CardHeading></CardHeader>\n    <CardFooter footer=\"block\"><Button>Continue</Button></CardFooter>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Checkbox + buttons</CardTitle></CardHeading></CardHeader>\n    <CardBody><p>Publishing replaces v2.3 for everyone with the link.</p></CardBody>\n    <CardFooter footer=\"divided\">\n      <span className=\"inline-flex items-center gap-8\"><Checkbox aria-label=\"Don't ask again\" /><span className=\"text-small text-text-secondary\">Don’t ask again</span></span>\n      <CardSpacer />\n      <Button variant=\"ghost\" size=\"sm\">Cancel</Button>\n      <Button size=\"sm\">Publish</Button>\n    </CardFooter>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Status footer</CardTitle><CardDescription>Export, React</CardDescription></CardHeading></CardHeader>\n    <CardFooter footer=\"divided\">\n      <Badge tone=\"success\" dot>Ready</Badge>\n      <CardMeta>3 files, 48 KB</CardMeta>\n      <CardSpacer />\n      <IconButton size=\"sm\" label=\"Download\"><Download /></IconButton>\n    </CardFooter>\n  </Card>\n</div>"
         },
         {
           "id": "card-surface-surface-card",
           "title": "Surface card",
-          "code": "function Meter({ label, value, pct }: { label: string; value: string; pct: number }) {\n  return (\n    <div className=\"grid gap-6\">\n      <div className=\"flex justify-between text-small font-normal leading-19\"><span className=\"text-text-secondary\">{label}</span><b className=\"font-semibold tabular-nums text-text\">{value}</b></div>\n      <Progress value={pct} aria-label={label} />\n    </div>\n  );\n}\n\n<div className=\"grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14\">\n  <Card>\n    <CardHeader>\n      <CardHeading><CardTitle>Team plan</CardTitle><CardDescription>Billed yearly · renews Mar 2027</CardDescription></CardHeading>\n      <CardTrailing><IconButton size=\"sm\" label=\"More\"><Ellipsis /></IconButton></CardTrailing>\n    </CardHeader>\n    <CardBody>\n      <Meter label=\"Seats\" value=\"8 / 10\" pct={80} />\n      <Meter label=\"Agent rounds\" value=\"3,912 / 5,000\" pct={78} />\n    </CardBody>\n    <CardFooter footer=\"divided\">\n      <CardMeta>Resets Nov 1</CardMeta>\n      <CardSpacer />\n      <Button variant=\"ghost\" size=\"sm\">Manage</Button>\n      <Button size=\"sm\">Upgrade</Button>\n    </CardFooter>\n  </Card>\n  <Card>\n    <CardHeader headerAlign=\"center\">\n      <CardIcon><GitBranch /></CardIcon>\n      <CardHeading><CardTitle>Lagoon Dark</CardTitle><CardDescription>Inherits Lagoon · 14 overrides</CardDescription></CardHeading>\n      <CardTrailing><Badge tone=\"success\" icon={<Check />}>AA</Badge></CardTrailing>\n    </CardHeader>\n    <CardBody>\n      <div className=\"flex gap-6\">\n        <Badge mono size=\"md\" swatch=\"var(--cs-color-surface-inverse)\">surface-inverse</Badge>\n        <Badge mono size=\"md\" swatch=\"var(--cs-color-surface)\">surface</Badge>\n        <Badge mono size=\"md\">+12</Badge>\n      </div>\n    </CardBody>\n  </Card>\n</div>"
+          "code": "function Meter({ label, value, pct }: { label: string; value: string; pct: number }) {\n  return (\n    <div className=\"grid gap-6\">\n      <div className=\"flex justify-between text-small font-normal leading-19\"><span className=\"text-text-secondary\">{label}</span><b className=\"font-semibold tabular-nums text-text\">{value}</b></div>\n      <Progress value={pct} aria-label={label} />\n    </div>\n  );\n}\n\n<div className=\"grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14\">\n  <Card>\n    <CardHeader>\n      <CardHeading><CardTitle>Team plan</CardTitle><CardDescription>Billed yearly, renews Mar 2027</CardDescription></CardHeading>\n      <CardTrailing><IconButton size=\"sm\" label=\"More\"><Ellipsis /></IconButton></CardTrailing>\n    </CardHeader>\n    <CardBody>\n      <Meter label=\"Seats\" value=\"8 / 10\" pct={80} />\n      <Meter label=\"Agent rounds\" value=\"3,912 / 5,000\" pct={78} />\n    </CardBody>\n    <CardFooter footer=\"divided\">\n      <CardMeta>Resets Nov 1</CardMeta>\n      <CardSpacer />\n      <Button variant=\"ghost\" size=\"sm\">Manage</Button>\n      <Button size=\"sm\">Upgrade</Button>\n    </CardFooter>\n  </Card>\n  <Card>\n    <CardHeader headerAlign=\"center\">\n      <CardIcon><GitBranch /></CardIcon>\n      <CardHeading><CardTitle>Lagoon Dark</CardTitle><CardDescription>Inherits Lagoon, 14 overrides</CardDescription></CardHeading>\n      <CardTrailing><Badge tone=\"success\" icon={<Check />}>AA</Badge></CardTrailing>\n    </CardHeader>\n    <CardBody>\n      <div className=\"flex gap-6\">\n        <Badge mono size=\"md\" swatch=\"var(--cs-color-surface-inverse)\">surface-inverse</Badge>\n        <Badge mono size=\"md\" swatch=\"var(--cs-color-surface)\">surface</Badge>\n        <Badge mono size=\"md\">+12</Badge>\n      </div>\n    </CardBody>\n  </Card>\n</div>"
         },
         {
           "id": "card-glass-glass-card",
           "title": "Elevated card",
-          "code": "const stage = 'radial-gradient(circle at 18% 22%, oklch(.78 .13 205 / .9), transparent 42%), radial-gradient(circle at 82% 30%, oklch(.82 .12 80 / .85), transparent 40%), radial-gradient(circle at 55% 95%, oklch(.7 .14 158 / .7), transparent 45%), var(--cs-color-bg)';\n\nconst stageStyle = { ['--stage' as string]: stage };\n\n<div className=\"relative grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14 overflow-hidden rounded-lg p-28 [background:var(--stage)]\" style={stageStyle}>\n  <Card shadow=\"md\">\n    <CardHeader>\n      <CardHeading><CardTitle>Now playing</CardTitle><CardDescription>Agent session · Pricing refresh</CardDescription></CardHeading>\n      <CardTrailing><Badge tone=\"info\" dot>Live</Badge></CardTrailing>\n    </CardHeader>\n    <CardBody>\n      <Progress value={62} aria-label=\"Step 3 of 4\" />\n      <CardMeta className=\"leading-19\">Step 3 of 4 · Apply spacing and radius</CardMeta>\n    </CardBody>\n    <CardFooter footer=\"end\"><Button variant=\"outline\" size=\"sm\">Pause</Button><Button size=\"sm\">Open</Button></CardFooter>\n  </Card>\n  <Card shadow=\"md\">\n    <CardHeader headerAlign=\"center\">\n      <CardIcon><Sun /></CardIcon>\n      <CardHeading><CardTitle>Light theme</CardTitle><CardDescription>Preview over the canvas</CardDescription></CardHeading>\n      <CardTrailing><Switch defaultChecked aria-label=\"Light theme\" /></CardTrailing>\n    </CardHeader>\n  </Card>\n</div>"
+          "code": "const stage = 'radial-gradient(circle at 18% 22%, oklch(.78 .13 205 / .9), transparent 42%), radial-gradient(circle at 82% 30%, oklch(.82 .12 80 / .85), transparent 40%), radial-gradient(circle at 55% 95%, oklch(.7 .14 158 / .7), transparent 45%), var(--cs-color-bg)';\n\nconst stageStyle = { ['--stage' as string]: stage };\n\n<div className=\"relative grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14 overflow-hidden rounded-lg p-28 [background:var(--stage)]\" style={stageStyle}>\n  <Card shadow=\"md\">\n    <CardHeader>\n      <CardHeading><CardTitle>Now playing</CardTitle><CardDescription>Agent session, Pricing refresh</CardDescription></CardHeading>\n      <CardTrailing><Badge tone=\"info\" dot>Live</Badge></CardTrailing>\n    </CardHeader>\n    <CardBody>\n      <Progress value={62} aria-label=\"Step 3 of 4\" />\n      <CardMeta className=\"leading-19\">Step 3 of 4: Apply spacing and radius</CardMeta>\n    </CardBody>\n    <CardFooter footer=\"end\"><Button variant=\"outline\" size=\"sm\">Pause</Button><Button size=\"sm\">Open</Button></CardFooter>\n  </Card>\n  <Card shadow=\"md\">\n    <CardHeader headerAlign=\"center\">\n      <CardIcon><Sun /></CardIcon>\n      <CardHeading><CardTitle>Light theme</CardTitle><CardDescription>Preview over the canvas</CardDescription></CardHeading>\n      <CardTrailing><Switch defaultChecked aria-label=\"Light theme\" /></CardTrailing>\n    </CardHeader>\n  </Card>\n</div>"
         },
         {
           "id": "card-outline-outline-card",
           "title": "Outline card",
-          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14';\n\nconst axes = [\n  { id: 'size', title: 'Variant axis · Size', values: 'sm, md, lg' },\n  { id: 'tone', title: 'Variant axis · Tone', values: 'neutral, success, warning' },\n];\n\n<div className={grid}>\n  {axes.map(a => (\n    <Card key={a.id} variant=\"outline\">\n      <CardHeader>\n        <CardHeading><CardTitle>{a.title}</CardTitle><CardDescription>{a.values}</CardDescription></CardHeading>\n        <CardTrailing><IconButton size=\"sm\" label=\"Edit\"><Pencil /></IconButton></CardTrailing>\n      </CardHeader>\n    </Card>\n  ))}\n  <AddCard>Add axis</AddCard>\n</div>"
+          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14';\n\nconst axes = [\n  { id: 'size', title: 'Variant axis: Size', values: 'sm, md, lg' },\n  { id: 'variant', title: 'Variant axis: Variant', values: 'surface, soft, outline' },\n];\n\n<div className={grid}>\n  {axes.map(a => (\n    <Card key={a.id} variant=\"outline\">\n      <CardHeader>\n        <CardHeading><CardTitle>{a.title}</CardTitle><CardDescription>{a.values}</CardDescription></CardHeading>\n        <CardTrailing><IconButton size=\"sm\" label=\"Edit\"><Pencil /></IconButton></CardTrailing>\n      </CardHeader>\n    </Card>\n  ))}\n</div>"
         },
         {
           "id": "card-spotlight-spotlight-card",
@@ -10944,7 +10658,7 @@
           "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
           "default": "success",
           "required": false,
-          "description": "Colour of the change and the sparkline; on a painted card (solid, subtle, soft, outline) also the face. Unset: the card stays neutral.",
+          "description": "Colour of the change and the sparkline. The card face stays neutral.",
           "values": [
             "neutral",
             "success",
@@ -10957,7 +10671,7 @@
           "type": "'surface' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "surface",
           "required": false,
-          "description": "surface (default) = the resting frame with the shadow-edge hairline; solid = tone solid face, text and sparkline in the on colour; subtle = soft face with a 1px tone edge; soft = tone wash face; outline = 1px tone edge; ghost = no face, no edge.",
+          "description": "surface (default) = the resting frame with the shadow-edge hairline; solid = ink, text and sparkline in the on colour; subtle = soft face with a 1px edge; soft = soft face; outline = 1px edge; ghost = no face, no edge.",
           "values": [
             "surface",
             "solid",
@@ -11085,7 +10799,7 @@
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
             "default": "success",
             "required": false,
-            "description": "Colour of the change and the sparkline; on a painted card (solid, subtle, soft, outline) also the face. Unset: the card stays neutral.",
+            "description": "Colour of the change and the sparkline. The card face stays neutral.",
             "values": [
               "neutral",
               "success",
@@ -11118,7 +10832,7 @@
             "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\" | \"surface\"",
             "default": "surface",
             "required": false,
-            "description": "surface (default) = the resting frame with the shadow-edge hairline; solid = tone solid face, text and sparkline in the on colour; subtle = soft face with a 1px tone edge; soft = tone wash face; outline = 1px tone edge; ghost = no face, no edge.",
+            "description": "surface (default) = the resting frame with the shadow-edge hairline; solid = ink, text and sparkline in the on colour; subtle = soft face with a 1px edge; soft = soft face; outline = 1px edge; ghost = no face, no edge.",
             "values": [
               "solid",
               "subtle",
@@ -11140,7 +10854,7 @@
             "info"
           ],
           "default": "success",
-          "description": "Colour of the change and the sparkline: the delta takes the tone text step (neutral text-secondary), the sparkline the tone mark (neutral text-tertiary). On a painted card (solid, subtle, soft, outline) the tone also paints the face; on surface and ghost the card stays neutral, and an unset tone keeps it neutral. Replaces the 1.0 deltaTone axis."
+          "description": "Colour of the change and the sparkline: the delta takes the tone text step (neutral text-secondary), the sparkline the tone mark (neutral text-tertiary). The face is never tinted by the tone. Replaces the 1.0 deltaTone axis."
         },
         "variant": {
           "values": [
@@ -11152,7 +10866,7 @@
             "ghost"
           ],
           "default": "surface",
-          "description": "surface (default) is the resting card frame: opaque surface with the shadow-edge hairline and no elevation; it stays a component value only because it is the resting frame. solid = the tone solid face with every text part and the sparkline in the tone on colour (neutral is ink); subtle = the soft face with a 1px tone edge; soft = the tone wash face; outline = a 1px tone edge on the surface; ghost = no face, no edge."
+          "description": "surface (default) is the resting card frame: opaque surface with the shadow-edge hairline and no elevation; it stays a component value only because it is the resting frame. solid = ink with every text part and the sparkline in the on colour; subtle = the soft face with a 1px edge; soft = the soft face; outline = a 1px edge, no fill; ghost = no face, no edge."
         },
         "radius": {
           "values": [
@@ -23725,17 +23439,17 @@
         {
           "id": "anatomy",
           "title": "Field anatomy",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Project name\" required count=\"9 / 40\" hint=\"Shown in the share link and the browser tab.\">\n    <Input defaultValue=\"Orbit Pay\" maxLength={40} />\n  </Field>\n  <Field label=\"Website\" optional optionalLabel=\"Optional\">\n    <Input prefix={<Globe className=\"size-icon-sm\" />} placeholder=\"https://\" />\n  </Field>\n  <Field label=\"Workspace URL\" error=\"Use lowercase letters, numbers and dashes.\">\n    <Input defaultValue=\"orbit pay\" />\n  </Field>\n  <Field label=\"Workspace URL\" warning=\"Uppercase letters are lowered in the link.\">\n    <Input defaultValue=\"Orbit-Pay\" />\n  </Field>\n  <Field label=\"Workspace URL\" success=\"orbit-pay is available.\">\n    <Input defaultValue=\"orbit-pay\" suffix={<CircleCheck className=\"size-icon-sm text-success-text\" />} />\n  </Field>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Project name\" required count=\"9 / 40\" hint=\"Shown in the share link and the browser tab.\">\n    <Input defaultValue=\"Orbit Pay\" maxLength={40} />\n  </Field>\n  <Field label=\"Website\" optional optionalLabel=\"Optional\">\n    <Input prefix={<Globe className=\"size-icon-sm\" />} placeholder=\"https://\" />\n  </Field>\n  <Field label=\"Workspace URL\" error=\"Use lowercase letters, numbers and dashes.\">\n    <Input defaultValue=\"orbit pay\" />\n  </Field>\n  <Field label=\"Workspace URL\" warning=\"Uppercase letters are lowered in the link.\">\n    <Input defaultValue=\"Orbit-Pay\" />\n  </Field>\n  <Field label=\"Workspace URL\" success=\"orbit-pay is available.\">\n    <Input defaultValue=\"orbit-pay\" suffix={<CircleCheck className=\"size-icon-sm text-success-text\" />} />\n  </Field>\n</div>"
         },
         {
           "id": "variants",
           "title": "Field variants",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (\n    <Field key={v} variant={v} label={v} hint=\"The hint stays the same in every variant.\">\n      <Input defaultValue=\"Orbit Pay\" />\n    </Field>\n  ))}\n  <Field variant=\"soft\" label=\"Description\" hint=\"Textarea takes the Field variant too.\">\n    <Textarea defaultValue=\"A payments dashboard.\" rows={2} />\n  </Field>\n  <Field variant=\"soft\" label=\"Plan\" hint=\"So does Select.\">\n    <Select defaultValue=\"team\"><SelectOption value=\"team\">Team</SelectOption><SelectOption value=\"free\">Free</SelectOption></Select>\n  </Field>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (\n    <Field key={v} variant={v} label={v} hint=\"The hint stays the same in every variant.\">\n      <Input defaultValue=\"Orbit Pay\" />\n    </Field>\n  ))}\n  <Field variant=\"soft\" label=\"Description\" hint=\"Textarea takes the Field variant too.\">\n    <Textarea defaultValue=\"A payments dashboard.\" rows={2} />\n  </Field>\n  <Field variant=\"soft\" label=\"Plan\" hint=\"So does Select.\">\n    <Select defaultValue=\"team\"><SelectOption value=\"team\">Team</SelectOption><SelectOption value=\"free\">Free</SelectOption></Select>\n  </Field>\n</div>"
         },
         {
           "id": "sizes",
           "title": "Field sizes",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Small, 36\"><Input size=\"sm\" prefix={<Search className=\"size-icon-sm\" />} placeholder=\"Search\" aria-label=\"Small field\" /></Field>\n  <Field label=\"Medium, 40 (default)\"><Input prefix={<Search className=\"size-icon-sm\" />} placeholder=\"Search\" aria-label=\"Medium field\" /></Field>\n  <Field label=\"Large, 44\"><Input size=\"lg\" prefix={<Search />} placeholder=\"Search\" aria-label=\"Large field\" /></Field>\n  <div className=\"flex flex-wrap items-center gap-8\">\n    <Button variant=\"outline\" size=\"sm\" className=\"h-field-sm\">36</Button>\n    <Button variant=\"outline\" className=\"h-field-md px-14\">40</Button>\n    <Button className=\"h-field-lg rounded-md px-16\">44</Button>\n  </div>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Small, 36\"><Input size=\"sm\" prefix={<Search className=\"size-icon-sm\" />} placeholder=\"Search\" aria-label=\"Small field\" /></Field>\n  <Field label=\"Medium, 40 (default)\"><Input prefix={<Search className=\"size-icon-sm\" />} placeholder=\"Search\" aria-label=\"Medium field\" /></Field>\n  <Field label=\"Large, 44\"><Input size=\"lg\" prefix={<Search />} placeholder=\"Search\" aria-label=\"Large field\" /></Field>\n  <div className=\"flex flex-wrap items-center gap-8\">\n    <Button variant=\"outline\" size=\"sm\" className=\"h-field-sm\">36</Button>\n    <Button variant=\"outline\" className=\"h-field-md px-14\">40</Button>\n    <Button className=\"h-field-lg rounded-md px-16\">44</Button>\n  </div>\n</div>"
         }
       ]
     },
@@ -24155,7 +23869,7 @@
         {
           "id": "file-upload",
           "title": "File upload · dropzone, progress, error",
-          "code": "const rows: Record<FileUploadItem['status'], FileUploadItem> = {\n  uploading: { id: 'u1', name: 'hero-photo.avif', status: 'uploading', progress: 64, description: '2.6 of 4.1 MB · 4s left' },\n  done: { id: 'd1', name: 'brand-guidelines.pdf', status: 'done', description: '1.2 MB · Uploaded' },\n  warning: { id: 'w1', name: 'pitch-deck.pdf', status: 'warning', description: 'Uploaded · 2 fonts were replaced.' },\n  error: { id: 'e1', name: 'export-final-final.fig', status: 'error', description: '72 MB is over the 50 MB limit.' },\n};\n\nconst hint = 'PNG, SVG, PDF or Figma file · up to 50 MB';\n\n<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)+var(--cs-size-control-xl))] gap-16\">\n  <FileUpload hint={hint} files={[rows.uploading, rows.done, rows.warning, rows.error]} />\n</div>"
+          "code": "const rows: Record<FileUploadItem['status'], FileUploadItem> = {\n  uploading: { id: 'u1', name: 'hero-photo.avif', status: 'uploading', progress: 64, description: '2.6 of 4.1 MB · 4s left' },\n  done: { id: 'd1', name: 'brand-guidelines.pdf', status: 'done', description: '1.2 MB · Uploaded' },\n  warning: { id: 'w1', name: 'pitch-deck.pdf', status: 'warning', description: 'Uploaded · 2 fonts were replaced.' },\n  error: { id: 'e1', name: 'export-final-final.fig', status: 'error', description: '72 MB is over the 50 MB limit.' },\n};\n\nconst hint = 'PNG, SVG, PDF or Figma file · up to 50 MB';\n\n<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)+var(--spacing-control-xl))] gap-16\">\n  <FileUpload hint={hint} files={[rows.uploading, rows.done, rows.warning, rows.error]} />\n</div>"
         }
       ]
     },
@@ -27584,7 +27298,6 @@
         "list-navigation",
         "message",
         "motion-timeline",
-        "notice-card",
         "pagination",
         "paint-well",
         "position-size",
@@ -28843,7 +28556,7 @@
         {
           "id": "input-variants",
           "title": "Input variants",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Email\"><Input type=\"email\" defaultValue=\"mina@orbit.co\" prefix={<Mail className=\"size-icon-sm\" />} /></Field>\n  <Field label=\"Custom domain\"><Input addons prefix=\"https://\" suffix=\".co\" defaultValue=\"design.orbit\" /></Field>\n  <Field label=\"Password\" success=\"Strong · 10 characters\">\n    <Input type=\"password\" defaultValue=\"lagoon-205\" prefix={<Lock className=\"size-icon-sm\" />} suffix={<IconButton label=\"Show password\" size=\"xs\"><Eye /></IconButton>} />\n  </Field>\n  <Field label=\"Search\">\n    <Input defaultValue=\"button\" prefix={<Search className=\"size-icon-sm\" />} suffix={<><IconButton label=\"Clear\" size=\"xs\"><CircleX /></IconButton><Kbd>⌘K</Kbd></>} />\n  </Field>\n  <div className=\"grid grid-cols-[auto_1fr] items-end gap-16\">\n    <Field label=\"Seats\"><NumberStepper defaultValue={8} /></Field>\n    <Field label=\"Budget\"><Input defaultValue=\"2,400\" prefix=\"$\" suffix=\"/ month\" /></Field>\n  </div>\n  <div className=\"grid gap-16\">\n    <Field label=\"Read-only\"><Input readOnly defaultValue=\"ws_8f2a91\" aria-label=\"Workspace ID\" suffix={<IconButton label=\"Copy\" size=\"xs\"><Copy /></IconButton>} /></Field>\n    <Field label=\"Disabled\"><Input disabled defaultValue=\"Locked by admin\" aria-label=\"Disabled field\" /></Field>\n  </div>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Email\"><Input type=\"email\" defaultValue=\"mina@orbit.co\" prefix={<Mail className=\"size-icon-sm\" />} /></Field>\n  <Field label=\"Custom domain\"><Input addons prefix=\"https://\" suffix=\".co\" defaultValue=\"design.orbit\" /></Field>\n  <Field label=\"Password\" success=\"Strong · 10 characters\">\n    <Input type=\"password\" defaultValue=\"lagoon-205\" prefix={<Lock className=\"size-icon-sm\" />} suffix={<IconButton label=\"Show password\" size=\"xs\"><Eye /></IconButton>} />\n  </Field>\n  <Field label=\"Search\">\n    <Input defaultValue=\"button\" prefix={<Search className=\"size-icon-sm\" />} suffix={<><IconButton label=\"Clear\" size=\"xs\"><CircleX /></IconButton><Kbd>⌘K</Kbd></>} />\n  </Field>\n  <div className=\"grid grid-cols-[auto_1fr] items-end gap-16\">\n    <Field label=\"Seats\"><NumberStepper defaultValue={8} /></Field>\n    <Field label=\"Budget\"><Input defaultValue=\"2,400\" prefix=\"$\" suffix=\"/ month\" /></Field>\n  </div>\n  <div className=\"grid gap-16\">\n    <Field label=\"Read-only\"><Input readOnly defaultValue=\"ws_8f2a91\" aria-label=\"Workspace ID\" suffix={<IconButton label=\"Copy\" size=\"xs\"><Copy /></IconButton>} /></Field>\n    <Field label=\"Disabled\"><Input disabled defaultValue=\"Locked by admin\" aria-label=\"Disabled field\" /></Field>\n  </div>\n</div>"
         },
         {
           "id": "inspector-fields",
@@ -28853,7 +28566,7 @@
         {
           "id": "input-group-addons",
           "title": "Input · add-ons (was InputGroup)",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Custom domain\"><Input addons prefix=\"https://\" suffix=\".co\" defaultValue=\"design.orbit\" /></Field>\n  <Field label=\"URL\"><Input addons prefix=\"caustic.app/\" defaultValue=\"orbit\" /></Field>\n  <Field label=\"Link\">\n    <Input addons aria-label=\"Link\" prefix=\"caustic.app/\" defaultValue=\"orbit/pricing\" suffix={<button type=\"button\" className=\"inline-flex items-center gap-6 text-body font-medium text-text [&_svg]:size-icon-sm\"><Copy />Copy</button>} />\n  </Field>\n  <Field label=\"Version\" required error=\"0.4.0 is already published.\"><Input addons prefix=\"v\" defaultValue=\"0.4.0\" /></Field>\n  <div className=\"grid grid-cols-2 gap-16\">\n    <Field label=\"Small\"><Input addons size=\"sm\" prefix=\"https://\" defaultValue=\"orbit.co\" /></Field>\n    <Field label=\"Disabled\"><Input addons disabled prefix=\"https://\" suffix=\".co\" defaultValue=\"orbit\" /></Field>\n  </div>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Custom domain\"><Input addons prefix=\"https://\" suffix=\".co\" defaultValue=\"design.orbit\" /></Field>\n  <Field label=\"URL\"><Input addons prefix=\"caustic.app/\" defaultValue=\"orbit\" /></Field>\n  <Field label=\"Link\">\n    <Input addons aria-label=\"Link\" prefix=\"caustic.app/\" defaultValue=\"orbit/pricing\" suffix={<button type=\"button\" className=\"inline-flex items-center gap-6 text-body font-medium text-text [&_svg]:size-icon-sm\"><Copy />Copy</button>} />\n  </Field>\n  <Field label=\"Version\" required error=\"0.4.0 is already published.\"><Input addons prefix=\"v\" defaultValue=\"0.4.0\" /></Field>\n  <div className=\"grid grid-cols-2 gap-16\">\n    <Field label=\"Small\"><Input addons size=\"sm\" prefix=\"https://\" defaultValue=\"orbit.co\" /></Field>\n    <Field label=\"Disabled\"><Input addons disabled prefix=\"https://\" suffix=\".co\" defaultValue=\"orbit\" /></Field>\n  </div>\n</div>"
         }
       ]
     },
@@ -30676,374 +30389,6 @@
           "id": "layers",
           "title": "Layers",
           "code": "const noun = (names: string[]) => (names.length === 1 ? names[0]! : `${names.length} layers`);\n\nconst announce = (e: LayerTreeAnnouncement) => {\n  switch (e.type) {\n    case 'selected': return e.names.length === 1 ? `Selected ${e.names[0]}` : `${noun(e.names)} selected`;\n    case 'expanded': return `Expanded ${noun(e.names)}`;\n    case 'collapsed': return `Collapsed ${noun(e.names)}`;\n    case 'hid': return `Hid ${noun(e.names)}`;\n    case 'showed': return `Showed ${noun(e.names)}`;\n    case 'locked': return `Locked ${noun(e.names)}`;\n    case 'unlocked': return `Unlocked ${noun(e.names)}`;\n    case 'moved': return e.position === 'inside' ? `Moved ${noun(e.names)} into ${e.target}` : `Moved ${noun(e.names)} ${e.position} ${e.target}`;\n    case 'cancelled': return 'Move cancelled';\n  }\n};\n\nconst labels = {\n  announce,\n  visibilityLabel: (name: string, hidden: boolean) => `${hidden ? 'Show' : 'Hide'} ${name}`,\n  lockLabel: (name: string, locked: boolean) => `${locked ? 'Unlock' : 'Lock'} ${name}`,\n  stateLabels: { hidden: 'hidden', locked: 'locked', agent: 'edited by the agent' },\n};\n\n<LayerTree {...labels} aria-label=\"Layers\">\n  <LayerTreeItem itemId=\"frame\" depth={0} icon={<Frame />} label=\"Pricing / Desktop\" expandable open />\n  <LayerTreeItem itemId=\"cards\" depth={1} icon={<LayoutGrid />} label=\"Cards\" expandable open caption=\"auto · 12\" />\n  <LayerTreeItem itemId=\"starter\" depth={2} icon={<Square />} label=\"Starter\" expandable />\n  <LayerTreeItem itemId=\"pro\" depth={2} icon={<Square />} label=\"Pro\" expandable open />\n  <LayerTreeItem itemId=\"button-primary\" depth={3} icon={<Component />} label=\"Button / Primary\" selected end={<Eye />} />\n  <LayerTreeItem itemId=\"team\" depth={2} icon={<Square />} label=\"Team\" expandable agent />\n  <LayerTreeItem itemId=\"header\" depth={1} icon={<Component />} label=\"Header\" component end={<Lock className=\"text-text-disabled\" />} />\n</LayerTree>"
-        }
-      ]
-    },
-    "link-card": {
-      "id": "link-card",
-      "name": "LinkCard",
-      "category": "card",
-      "status": "ready",
-      "intent": "A card that is one link or one in-place action: the whole card is the target, with an arrow at the end of the header.",
-      "roles": [
-        "navigation.local"
-      ],
-      "alsoFits": [
-        "layout.container",
-        "action.secondary"
-      ],
-      "placement": [
-        "page",
-        "stage",
-        "end",
-        "start",
-        "card"
-      ],
-      "keywords": [
-        "clickable card",
-        "tile link",
-        "navigation card",
-        "project card",
-        "feature link"
-      ],
-      "pairs": [
-        "card",
-        "badge",
-        "avatar",
-        "add-card"
-      ],
-      "consider": [
-        {
-          "id": "card",
-          "when": "the content is read-only and the card does not navigate"
-        },
-        {
-          "id": "add-card",
-          "when": "the tile only creates a new item at the end of a grid"
-        },
-        {
-          "id": "choice-group",
-          "when": "pressing the card selects it among options instead of leaving"
-        }
-      ],
-      "guidance": [
-        "Use asChild with a router link; as=\"button\" runs an action in place.",
-        "Nothing interactive goes inside a link card; end the header with a LinkCardArrow."
-      ],
-      "import": "import { LinkCard, LinkCardArrow } from '@caustic/react';",
-      "exports": [
-        "LinkCard",
-        "LinkCardArrow",
-        "linkCardVariants",
-        "linkCardArrowVariants"
-      ],
-      "el": "a",
-      "props": {
-        "href": {
-          "type": "string",
-          "required": false,
-          "description": "Destination. The whole card is one link."
-        },
-        "asChild": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "Render the child element (a router link) as the card."
-        },
-        "as": {
-          "type": "'a' | 'button'",
-          "default": "a",
-          "required": false,
-          "description": "a navigates; button is an in-place action.",
-          "values": [
-            "a",
-            "button"
-          ]
-        },
-        "variant": {
-          "type": "'surface' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
-          "default": "surface",
-          "required": false,
-          "description": "The emphasis. See the variant axis.",
-          "values": [
-            "surface",
-            "solid",
-            "subtle",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Status colour of the card.",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
-        "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-          "default": "md",
-          "required": false,
-          "description": "Root corner radius (radius token).",
-          "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | 'sm' | 'md' | 'lg'",
-          "default": "none",
-          "required": false,
-          "description": "Root elevation (elevation token).",
-          "values": [
-            "none",
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
-        "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
-          "default": "md",
-          "required": false,
-          "description": "Inset and gap: xs 8 / 6, sm 12 / 8, md 15 x 14 / 10, lg 20 / 12.",
-          "values": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
-        "flush": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "No inset and no gap; children run to the edge and the card clips them."
-        },
-        "divided": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "A 1px border-subtle hairline between the direct children."
-        },
-        "children": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "Card parts: header (ending in a LinkCardArrow), body, footer."
-        }
-      },
-      "exportProps": {
-        "LinkCard": {
-          "as": {
-            "type": "\"a\" | \"button\"",
-            "default": "a",
-            "required": false,
-            "description": "a navigates; button is an in-place action.",
-            "values": [
-              "a",
-              "button"
-            ]
-          },
-          "asChild": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Render the child element (a router link) as the card."
-          },
-          "divided": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "A 1px border-subtle hairline between the direct children."
-          },
-          "flush": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "No inset and no gap; children run to the edge and the card clips them."
-          },
-          "onClick": {
-            "type": "MouseEventHandler<HTMLElement>",
-            "required": false,
-            "description": ""
-          },
-          "radius": {
-            "type": "BlockRadius2",
-            "default": "md",
-            "required": false,
-            "description": "Root corner radius (radius token).",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl"
-            ]
-          },
-          "shadow": {
-            "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "none",
-            "required": false,
-            "description": "Root elevation (elevation token).",
-            "values": [
-              "none",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "size": {
-            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "md",
-            "required": false,
-            "description": "Inset and gap: xs 8 / 6, sm 12 / 8, md 15 x 14 / 10, lg 20 / 12.",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Status colour of the card.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
-          "variant": {
-            "type": "CardVariant",
-            "default": "surface",
-            "required": false,
-            "description": "The emphasis. See the variant axis.",
-            "values": [
-              "solid",
-              "subtle",
-              "soft",
-              "outline",
-              "ghost",
-              "surface"
-            ]
-          }
-        },
-        "LinkCardArrow": {}
-      },
-      "variants": {
-        "variant": {
-          "values": [
-            "surface",
-            "solid",
-            "subtle",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "surface",
-          "description": "Emphasis, as on Card. surface (default): surface fill with the 1px inside line. solid = the tone solid fill (neutral is ink). subtle = the soft face with a 1px tone edge. soft = the tone wash. outline = no fill, a 1px edge. ghost = transparent, no edge."
-        },
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Status colour of the card, as on Card."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ],
-          "default": "md",
-          "description": "Root corner radius by radius token."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "sm",
-            "md",
-            "lg"
-          ],
-          "default": "none",
-          "description": "Root elevation for a floating card. An elevation replaces the resting line (one depth cue)."
-        }
-      },
-      "sizes": {
-        "values": [
-          "xs",
-          "sm",
-          "md",
-          "lg"
-        ],
-        "default": "md"
-      },
-      "parts": [
-        {
-          "name": "LinkCardArrow",
-          "slot": "arrow",
-          "el": "span",
-          "parent": "LinkCard",
-          "required": false,
-          "description": "LinkCardArrow: arrow-up-right (14px, aria-hidden) at the trailing end of the header; text-tertiary, text on hover; moves 2px up and right while the card is hovered."
-        }
-      ],
-      "events": {
-        "onClick": {
-          "payload": "MouseEvent<HTMLElement>",
-          "when": "the card is pressed (a button card runs its action; an anchor card also navigates)"
-        }
-      },
-      "keyboard": {
-        "Enter": "follows the link, or presses the button card",
-        "Space": "presses the button card (as=\"button\")"
-      },
-      "a11y": {
-        "labelRequired": false,
-        "notes": [
-          "LinkCard is a native anchor (or a button with as=\"button\") named by its content; give the title the text that says where the link goes.",
-          "Do not nest interactive controls (buttons, links, switches) inside a link card; a Badge or a CardMeta without href is fine.",
-          "The arrow is aria-hidden."
-        ]
-      },
-      "flags": {
-        "agent": false,
-        "floating": false,
-        "field": false
-      },
-      "uses": [
-        "card"
-      ],
-      "usedBy": [],
-      "examples": [
-        {
-          "id": "link-card",
-          "title": "Link cards",
-          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14';\n\nfunction NewProject(props: LinkCardProps) {\n  return (\n    <LinkCard {...(props.as === 'button' ? {} : { href: '#' })} {...props}>\n      <CardHeader><CardIcon><Plus /></CardIcon><CardSpacer /><LinkCardArrow /></CardHeader>\n      <CardBody><CardTitle className=\"leading-[inherit]\">New project</CardTitle><p>Start blank or from a theme.</p></CardBody>\n    </LinkCard>\n  );\n}\n\n<div className=\"grid gap-14\">\n  <div className={grid}>\n    <NewProject />\n    <LinkCard href=\"#\">\n      <CardHeader><CardIcon><FileUp /></CardIcon><CardSpacer /><LinkCardArrow /></CardHeader>\n      <CardBody><CardTitle className=\"leading-[inherit]\">Import</CardTitle><p>URL, HTML, JSX or Figma.</p></CardBody>\n    </LinkCard>\n    <LinkCard as=\"button\" variant=\"outline\" onClick={() => {}}>\n      <CardHeader>\n        <CardHeading><CardTitle>Run in place</CardTitle><CardDescription>A button card runs its action.</CardDescription></CardHeading>\n        <LinkCardArrow />\n      </CardHeader>\n    </LinkCard>\n  </div>\n  <div className={grid}>\n    <LinkCard href=\"#\">\n      <CardHeader>\n        <CardHeading><CardTitle>Orbit Pay · Pricing</CardTitle><CardDescription>4 frames · edited 2m ago</CardDescription></CardHeading>\n        <CardTrailing><Badge tone=\"success\">AA</Badge></CardTrailing>\n      </CardHeader>\n      <CardFooter>\n        <div className=\"flex [&>*]:shadow-[0_0_0_2px_var(--cs-color-surface)] [&>*+*]:-ml-6\"><Avatar name=\"Mina Kim\" color=\"coral\" /><Avatar name=\"Caustic\" kind=\"agent\" /></div>\n        <CardSpacer />\n        <CardMeta><MessageCircle />3</CardMeta>\n      </CardFooter>\n    </LinkCard>\n    <Card variant=\"soft\">\n      <CardHeader><CardHeading><CardTitle>Not a link</CardTitle><CardDescription>A plain Card does not react to the pointer.</CardDescription></CardHeading></CardHeader>\n    </Card>\n  </div>\n</div>"
         }
       ]
     },
@@ -35234,266 +34579,6 @@
         }
       ]
     },
-    "notice-card": {
-      "id": "notice-card",
-      "name": "NoticeCard",
-      "category": "card",
-      "status": "ready",
-      "intent": "A notice on its own card surface: a strong title, one sentence, an optional dismiss and a row of actions.",
-      "roles": [
-        "feedback.inline"
-      ],
-      "alsoFits": [
-        "layout.container"
-      ],
-      "placement": [
-        "page",
-        "stage",
-        "transcript",
-        "end"
-      ],
-      "keywords": [
-        "notice",
-        "suggestion card",
-        "banner card",
-        "safe mode",
-        "project notice"
-      ],
-      "pairs": [
-        "button",
-        "icon-button"
-      ],
-      "consider": [
-        {
-          "id": "alert",
-          "when": "the message sits inside a form, card or panel rather than on its own surface"
-        },
-        {
-          "id": "toast",
-          "when": "the message is transient and needs no decision"
-        }
-      ],
-      "guidance": [
-        "Keep the description to one sentence; put longer detail behind an info IconButton in descriptionEnd.",
-        "danger tone announces as an alert; the other tones are a status."
-      ],
-      "import": "import { NoticeCard } from '@caustic/react';",
-      "exports": [
-        "NoticeCard",
-        "noticeCardVariants"
-      ],
-      "el": "div",
-      "props": {
-        "tone": {
-          "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
-          "default": "neutral",
-          "required": false,
-          "description": "Status; danger announces as alert.",
-          "values": [
-            "neutral",
-            "info",
-            "success",
-            "warning",
-            "danger"
-          ]
-        },
-        "title": {
-          "type": "ReactNode",
-          "required": true,
-          "description": "The title."
-        },
-        "titleAs": {
-          "type": "'h2' | 'h3' | 'h4'",
-          "default": "h2",
-          "required": false,
-          "description": "The heading element of the title.",
-          "values": [
-            "h2",
-            "h3",
-            "h4"
-          ]
-        },
-        "description": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "The one sentence."
-        },
-        "descriptionEnd": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "Placed right after the sentence on the same line, for example an info button that holds the long explanation."
-        },
-        "actions": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "The action row: Buttons sm."
-        },
-        "actionsAlign": {
-          "type": "'start' | 'end'",
-          "default": "start",
-          "required": false,
-          "description": "start: the actions flow after the sentence, left aligned. end: the actions take their own row at the end of the card.",
-          "values": [
-            "start",
-            "end"
-          ]
-        },
-        "dismissible": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "Shows the dismiss button. The card does not hide itself; the owner removes it in onDismiss."
-        },
-        "dismissLabel": {
-          "type": "string",
-          "required": false,
-          "description": "aria-label of the dismiss button; supply it whenever dismissible."
-        },
-        "children": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "Extra content between the sentence and an end-aligned action row (for example a ListDescription)."
-        }
-      },
-      "exportProps": {
-        "NoticeCard": {
-          "actions": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "The action row: Buttons sm."
-          },
-          "actionsAlign": {
-            "type": "\"start\" | \"end\"",
-            "default": "start",
-            "required": false,
-            "description": "start: the actions flow after the sentence, left aligned. end: the actions take their own row at the end of the card.",
-            "values": [
-              "start",
-              "end"
-            ]
-          },
-          "description": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "The one sentence."
-          },
-          "descriptionEnd": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "Placed right after the sentence on the same line, for example an info button that holds the long explanation."
-          },
-          "dismissible": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Shows the dismiss button. The card does not hide itself; the owner removes it in onDismiss."
-          },
-          "dismissLabel": {
-            "type": "string",
-            "required": false,
-            "description": "aria-label of the dismiss button; supply it whenever dismissible."
-          },
-          "onDismiss": {
-            "type": "() => void",
-            "required": false,
-            "description": ""
-          },
-          "title": {
-            "type": "ReactNode",
-            "required": true,
-            "description": "The title."
-          },
-          "titleAs": {
-            "type": "\"h2\" | \"h3\" | \"h4\"",
-            "default": "h2",
-            "required": false,
-            "description": "The heading element of the title.",
-            "values": [
-              "h2",
-              "h3",
-              "h4"
-            ]
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Status; danger announces as alert.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          }
-        }
-      },
-      "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "info",
-            "success",
-            "warning",
-            "danger"
-          ],
-          "default": "neutral",
-          "description": "Status. Sets the edge ring and the role; neutral keeps the card line."
-        }
-      },
-      "parts": [],
-      "events": {
-        "onDismiss": {
-          "payload": "void",
-          "when": "the dismiss button is activated"
-        }
-      },
-      "keyboard": {
-        "Enter": "activates a focused action or the dismiss button",
-        "Space": "activates a focused action or the dismiss button"
-      },
-      "a11y": {
-        "labelRequired": false,
-        "notes": [
-          "The root is a live region named by its title: role=\"status\" (polite), role=\"alert\" for danger.",
-          "The tone is carried by the title and sentence, not by the edge colour alone.",
-          "Dismiss and actions are separate buttons in tab order after the title."
-        ]
-      },
-      "flags": {
-        "agent": false,
-        "floating": false,
-        "field": false
-      },
-      "uses": [
-        "button",
-        "icon-button"
-      ],
-      "usedBy": [],
-      "examples": [
-        {
-          "id": "notice-card-default",
-          "title": "Title, sentence, action",
-          "code": "const infoTip = <IconButton size=\"xs\" variant=\"ghost\" label=\"What does safe mode turn off?\"><Info aria-hidden /></IconButton>;\n\n<div className=\"w-520\">\n  <NoticeCard\n    title=\"2 plugins are waiting for review\" description=\"They do not run until you approve them.\" descriptionEnd={infoTip}\n    dismissible dismissLabel=\"Dismiss\" actions={<Button size=\"sm\" variant=\"outline\">Open review</Button>}\n  />\n</div>"
-        },
-        {
-          "id": "notice-card-narrow",
-          "title": "Narrow column",
-          "code": "const infoTip = <IconButton size=\"xs\" variant=\"ghost\" label=\"What does safe mode turn off?\"><Info aria-hidden /></IconButton>;\n\n<div className=\"w-280\">\n  <NoticeCard\n    title=\"2 plugins are waiting for review\" description=\"They do not run until you approve them.\" descriptionEnd={infoTip}\n    dismissible dismissLabel=\"Dismiss\" actions={<><Button size=\"sm\" variant=\"outline\">Open review</Button><Button size=\"sm\" variant=\"ghost\">Later</Button></>}\n  />\n</div>"
-        },
-        {
-          "id": "notice-card-warning",
-          "title": "Actions at the end",
-          "code": "const infoTip = <IconButton size=\"xs\" variant=\"ghost\" label=\"What does safe mode turn off?\"><Info aria-hidden /></IconButton>;\n\n<div className=\"w-520\">\n  <NoticeCard\n    tone=\"warning\" title=\"The app failed to start 3 times\" description=\"Start in safe mode to turn plugins off and find the cause.\" descriptionEnd={infoTip}\n    actionsAlign=\"end\" actions={<><Button size=\"sm\" variant=\"outline\">Try again</Button><Button size=\"sm\">Start in safe mode</Button></>}\n  />\n</div>"
-        },
-        {
-          "id": "notice-card-tones",
-          "title": "Tones",
-          "code": "<div className=\"grid w-520 gap-8\">\n  <NoticeCard tone=\"neutral\" title=\"Neutral\" description=\"A plain note.\" />\n  <NoticeCard tone=\"info\" title=\"Info\" description=\"A hint about the next step.\" />\n  <NoticeCard tone=\"success\" title=\"Success\" description=\"The change was applied.\" />\n  <NoticeCard tone=\"warning\" title=\"Warning\" description=\"Something needs a look.\" />\n  <NoticeCard tone=\"danger\" title=\"Danger\" description=\"The action did not finish.\" dismissible dismissLabel=\"Dismiss\" />\n</div>"
-        }
-      ]
-    },
     "number-field": {
       "id": "number-field",
       "name": "NumberField",
@@ -35877,7 +34962,7 @@
             "info"
           ],
           "default": "neutral",
-          "description": "Status colour. soft and subtle take the tone wash; solid, subtle and outline take the tone edge. States win over it: focus, invalid, locked, reserved and disabled draw as before."
+          "description": "Status colour. soft and subtle take the tone wash; solid, subtle and outline take the tone edge. States win over it: invalid, locked, reserved and disabled draw as before; focus keeps the tone edge and adds the ring."
         },
         "variant": {
           "values": [
@@ -36444,7 +35529,7 @@
           "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
           "default": "neutral",
           "required": false,
-          "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Focus, invalid and disabled win over it.",
+          "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Invalid and disabled win over it; focus keeps it and adds the ring.",
           "values": [
             "neutral",
             "accent",
@@ -36679,7 +35764,7 @@
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
             "default": "neutral",
             "required": false,
-            "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Focus, invalid and disabled win over it.",
+            "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Invalid and disabled win over it; focus keeps it and adds the ring.",
             "values": [
               "neutral",
               "success",
@@ -36721,7 +35806,7 @@
             "agent"
           ],
           "default": "neutral",
-          "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Focus, invalid and disabled win over it."
+          "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Invalid and disabled win over it; focus keeps it and adds the ring."
         },
         "variant": {
           "values": [
@@ -36813,7 +35898,7 @@
         {
           "id": "otp-input",
           "title": "OTP input · 6 digits",
-          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] justify-items-start gap-16\">\n  <Field group label=\"Verification code\" hint={<>Sent to mina@orbit.co · <a href=\"#\" className=\"text-text\">Resend in 0:42</a></>}>\n    <OtpInput defaultValue=\"42\" separatorAfter={3} />\n  </Field>\n</div>"
+          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] justify-items-start gap-16\">\n  <Field group label=\"Verification code\" hint={<>Sent to mina@orbit.co · <a href=\"#\" className=\"text-text\">Resend in 0:42</a></>}>\n    <OtpInput defaultValue=\"42\" separatorAfter={3} />\n  </Field>\n</div>"
         }
       ]
     },
@@ -38250,7 +37335,7 @@
           "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
           "default": "neutral",
           "required": false,
-          "description": "Colour of the field edge (solid, outline) or fill (soft). Focus, invalid and disabled win over it.",
+          "description": "Colour of the field edge (solid, outline) or fill (soft). Invalid and disabled win over it; focus keeps it and adds the ring.",
           "values": [
             "neutral",
             "success",
@@ -38263,7 +37348,7 @@
           "type": "'solid' | 'soft' | 'outline' | 'ghost'",
           "default": "outline",
           "required": false,
-          "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, surface.base while focused, on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
+          "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
           "values": [
             "solid",
             "soft",
@@ -38416,7 +37501,7 @@
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
             "default": "neutral",
             "required": false,
-            "description": "Colour of the field edge (solid, outline) or fill (soft). Focus, invalid and disabled win over it.",
+            "description": "Colour of the field edge (solid, outline) or fill (soft). Invalid and disabled win over it; focus keeps it and adds the ring.",
             "values": [
               "neutral",
               "success",
@@ -38429,7 +37514,7 @@
             "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
             "default": "outline",
             "required": false,
-            "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, surface.base while focused, on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
+            "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
             "values": [
               "solid",
               "soft",
@@ -38449,7 +37534,7 @@
             "info"
           ],
           "default": "neutral",
-          "description": "Colour of the field edge (solid, outline) or fill (soft). Focus, invalid and disabled win over it."
+          "description": "Colour of the field edge (solid, outline) or fill (soft). Invalid and disabled win over it; focus keeps it and adds the ring."
         },
         "variant": {
           "values": [
@@ -38459,7 +37544,7 @@
             "ghost"
           ],
           "default": "outline",
-          "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, surface.base while focused, on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4)."
+          "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4)."
         },
         "radius": {
           "values": [
@@ -38500,7 +37585,7 @@
         "notes": [
           "Wrap in Field so the label, hint and error are wired (aria-labelledby / aria-describedby).",
           "The trailing indicator and a leading icon are aria-hidden.",
-          "The focus edge is the field edge (focus-field on the box), not an outer ring."
+          "The focus ring is the standard one (--cs-focus) on the box, as Input and Textarea, with the edge the box rests on."
         ]
       },
       "flags": {
@@ -49233,7 +48318,7 @@
         {
           "id": "tag-input",
           "title": "Tag input",
-          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16\">\n  <Field label=\"Keywords\" hint=\"The agent uses keywords to find related frames.\">\n    <TagInput defaultValue={['pricing', 'checkout', 'dark mode']} placeholder=\"Add keyword\" />\n  </Field>\n</div>"
+          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16\">\n  <Field label=\"Keywords\" hint=\"The agent uses keywords to find related frames.\">\n    <TagInput defaultValue={['pricing', 'checkout', 'dark mode']} placeholder=\"Add keyword\" />\n  </Field>\n</div>"
         }
       ]
     },
@@ -50070,7 +49155,7 @@
         {
           "id": "textarea",
           "title": "Textarea with a counter",
-          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16\">\n  <Field label=\"Description\" count=\"58 / 200\" hint=\"Shown to the agent as guidance when it edits this component.\">\n    <Textarea maxLength={200} rows={3} defaultValue=\"Primary call to action. Use once per view, never stacked.\" />\n  </Field>\n</div>"
+          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16\">\n  <Field label=\"Description\" count=\"58 / 200\" hint=\"Shown to the agent as guidance when it edits this component.\">\n    <Textarea maxLength={200} rows={3} defaultValue=\"Primary call to action. Use once per view, never stacked.\" />\n  </Field>\n</div>"
         }
       ]
     },
@@ -53824,7 +52909,6 @@
         "kbd"
       ],
       "usedBy": [
-        "app-tile",
         "icon-button",
         "toggle-group"
       ],
@@ -53835,7 +52919,7 @@
       "name": "WellCard",
       "category": "card",
       "status": "ready",
-      "intent": "A double-bezel well: a shell with a lighter title, an inner panel for one figure, chart or short list, and a footer.",
+      "intent": "The double-bezel card: a shell with a lighter title, an inner panel for one figure, chart or short list, and a footer, with the two faces in opposite colours.",
       "roles": [
         "layout.container"
       ],
@@ -53875,7 +52959,7 @@
       ],
       "guidance": [
         "Title and meta go in WellCardHeader, the content in one WellCardPanel, notes in WellCardFooter.",
-        "The shell is surface-muted; the panel is the card surface with the inside line."
+        "The shell is the surface and the panel the sunken face by default; variant soft swaps them, outline draws an edge on the shell. Use flush on the panel for rows."
       ],
       "import": "import { WellCard, WellCardHeader, WellCardPanel, WellCardFooter } from '@caustic/react';",
       "exports": [
@@ -53890,17 +52974,15 @@
       ],
       "el": "div",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
+        "variant": {
+          "type": "'surface' | 'soft' | 'outline'",
+          "default": "surface",
           "required": false,
-          "description": "Status colour of the shell.",
+          "description": "The faces of the shell and the panel.",
           "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
+            "surface",
+            "soft",
+            "outline"
           ]
         },
         "radius": {
@@ -53933,13 +53015,19 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "The bezel around the panel: xs 2, sm 3, md 4, lg 6.",
+          "description": "Bezel, paddings and type together: bezel 2 / 3 / 4 / 6, panel padding 8 / 10 / 12 / 16.",
           "values": [
             "xs",
             "sm",
             "md",
             "lg"
           ]
+        },
+        "flush": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "WellCardPanel: no padding and no gap; list rows run to the panel line and the panel clips them."
         },
         "children": {
           "type": "ReactNode",
@@ -53979,7 +53067,7 @@
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "The bezel around the panel: xs 2, sm 3, md 4, lg 6.",
+            "description": "Bezel, paddings and type together: bezel 2 / 3 / 4 / 6, panel padding 8 / 10 / 12 / 16.",
             "values": [
               "xs",
               "sm",
@@ -53987,35 +53075,38 @@
               "lg"
             ]
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
+          "variant": {
+            "type": "WellCardVariant",
+            "default": "surface",
             "required": false,
-            "description": "Status colour of the shell.",
+            "description": "The faces of the shell and the panel.",
             "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
+              "soft",
+              "outline",
+              "surface"
             ]
           }
         },
         "WellCardHeader": {},
-        "WellCardPanel": {},
+        "WellCardPanel": {
+          "flush": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "WellCardPanel: no padding and no gap; list rows run to the panel line and the panel clips them."
+          }
+        },
         "WellCardFooter": {}
       },
       "variants": {
-        "tone": {
+        "variant": {
           "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
+            "surface",
+            "soft",
+            "outline"
           ],
-          "default": "neutral",
-          "description": "Status colour of the shell. neutral keeps surface-muted with the line; a status tone takes its wash and its inside ring."
+          "default": "surface",
+          "description": "The faces. surface: the shell is the surface with the 1px inside line, the panel is surface-muted. soft: the shell is surface-muted without an edge, the panel is the surface. outline: no shell fill, a 1px edge (border) on the shell, the panel is surface-muted."
         },
         "radius": {
           "values": [
@@ -54027,7 +53118,7 @@
             "xl"
           ],
           "default": "md",
-          "description": "Shell corner radius by radius token. The panel stays concentric only at md; set the panel radius yourself for another shell radius."
+          "description": "Shell corner radius by radius token. The panel radius follows (shell radius less the bezel, never below 0)."
         },
         "shadow": {
           "values": [
@@ -54037,7 +53128,7 @@
             "lg"
           ],
           "default": "none",
-          "description": "Shell elevation. An elevation replaces the resting line (one depth cue)."
+          "description": "Shell elevation. An elevation replaces the resting line of the surface variant (one depth cue)."
         }
       },
       "sizes": {
@@ -54056,7 +53147,7 @@
           "el": "div",
           "parent": "WellCard",
           "required": true,
-          "description": "Row on the shell, centred, 12px gap, padding 10 12 12. Holds a CardTitle (flexible, text-secondary) and optionally a CardMeta, CardTrailing or Badge."
+          "description": "Row on the shell, centred, padding the same on every side (4 / 6 / 8 / 12 by size). Holds a CardTitle (flexible, text-secondary; 12, 13, 15, 17 by size) and optionally a CardMeta, CardTrailing or Badge."
         },
         {
           "name": "WellCardPanel",
@@ -54064,7 +53155,7 @@
           "el": "div",
           "parent": "WellCard",
           "required": true,
-          "description": "The inner surface panel holding the content: a body grid with a 10px gap, text-secondary, the surface fill with a 1px inside line, radius sm (the shell radius md less the 4px bezel)."
+          "description": "The inner panel holding the content: a body grid, text-secondary, a 1px inside line, radius = shell radius less the bezel. Padding the same on every side (8 / 10 / 12 / 16 by size), gap 6 / 8 / 10 / 12, text 11 / 12 / 13 / 15. flush removes padding and gap and clips the rows inside the line."
         },
         {
           "name": "WellCardFooter",
@@ -54072,7 +53163,7 @@
           "el": "div",
           "parent": "WellCard",
           "required": false,
-          "description": "Row on the shell, wraps, items centred, 8px gap, padding 10 12 8. Holds CardMeta lines and a CardSpacer."
+          "description": "Row on the shell, wraps, items centred, 8px gap, the same padding as the header. Holds CardMeta lines and a CardSpacer."
         }
       ],
       "events": {},
@@ -54100,7 +53191,17 @@
         {
           "id": "well-card",
           "title": "Well cards",
-          "code": "const gridTwo = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14';\n\nconst bars = [30, 45, 38, 62, 54, 70, 88, 20];\n\nconst providers = [\n  { id: 'a', initial: 'A', name: 'Anthropic', meta: 'Claude · default', live: true },\n  { id: 'o', initial: 'O', name: 'OpenAI', meta: 'Not connected', live: false },\n];\n\nfunction Usage(props: WellCardProps) {\n  return (\n    <WellCard {...props}>\n      <WellCardHeader><CardTitle>Usage this month</CardTitle><CardMeta>Oct 2026</CardMeta></WellCardHeader>\n      <WellCardPanel>\n        <div className=\"grid gap-4\"><span className=\"font-ui text-stat tabular-nums text-text\">3,912 <small className=\"text-body font-medium leading-[inherit] tracking-normal text-text-tertiary\">rounds</small></span></div>\n        <div className=\"flex h-44 items-end gap-4\" aria-hidden>\n          {bars.map((h, i) => (\n            <i key={h + '-' + i} style={{ ['--h' as string]: `${h}%` }} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'} />\n          ))}\n        </div>\n      </WellCardPanel>\n      <WellCardFooter>\n        <CardMeta><Info />Resets Nov 1</CardMeta>\n        <CardSpacer />\n        <CardMeta href=\"#\" className=\"text-text underline\">Details</CardMeta>\n      </WellCardFooter>\n    </WellCard>\n  );\n}\n\n<div className={gridTwo}>\n  <Usage />\n  <WellCard>\n    <WellCardHeader>\n      <CardTitle>Connected providers</CardTitle>\n      <CardTrailing><IconButton size=\"xs\" label=\"Add provider\"><Plus /></IconButton></CardTrailing>\n    </WellCardHeader>\n    <WellCardPanel>\n      <div className=\"-mx-inset-regular-x\">\n        {providers.map(p => (\n          <div key={p.id} className=\"relative flex min-h-52 items-center gap-12 px-14 py-8 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-58 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle\">\n            <span aria-hidden className=\"grid size-32 flex-none place-items-center rounded-md bg-surface-muted font-ui text-body font-medium text-text\">{p.initial}</span>\n            <span className=\"grid min-w-0 flex-1 gap-px\"><b className=\"truncate font-ui text-body font-medium leading-19 text-text\">{p.name}</b><span className=\"truncate text-small font-normal leading-19 text-text-tertiary\">{p.meta}</span></span>\n            {p.live ? <Badge tone=\"success\" dot>Live</Badge> : <Button variant=\"outline\" size=\"xs\">Connect</Button>}\n          </div>\n        ))}\n      </div>\n    </WellCardPanel>\n  </WellCard>\n</div>"
+          "code": "const gridTwo = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14';\n\nconst bars = [30, 45, 38, 62, 54, 70, 88, 20];\n\nconst providers = [\n  { id: 'a', initial: 'A', name: 'Anthropic', meta: 'Claude, default', live: true },\n  { id: 'o', initial: 'O', name: 'OpenAI', meta: 'Not connected', live: false },\n];\n\nfunction Usage(props: WellCardProps) {\n  return (\n    <WellCard {...props}>\n      <WellCardHeader><CardTitle>Usage this month</CardTitle><CardMeta>Oct 2026</CardMeta></WellCardHeader>\n      <WellCardPanel>\n        <div className=\"grid gap-4\"><span className=\"font-ui text-stat tabular-nums text-text\">3,912 <small className=\"text-body font-medium leading-[inherit] tracking-normal text-text-tertiary\">rounds</small></span></div>\n        <div className=\"flex h-44 items-end gap-4\" aria-hidden>\n          {bars.map((h, i) => (\n            <i key={h + '-' + i} style={{ ['--h' as string]: `${h}%` }} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'} />\n          ))}\n        </div>\n      </WellCardPanel>\n      <WellCardFooter>\n        <CardMeta><Info />Resets Nov 1</CardMeta>\n        <CardSpacer />\n        <CardMeta href=\"#\" className=\"text-text underline\">Details</CardMeta>\n      </WellCardFooter>\n    </WellCard>\n  );\n}\n\n<div className={gridTwo}>\n  <Usage />\n  <WellCard>\n    <WellCardHeader>\n      <CardTitle>Connected providers</CardTitle>\n      <CardTrailing><IconButton size=\"xs\" label=\"Add provider\"><Plus /></IconButton></CardTrailing>\n    </WellCardHeader>\n    <WellCardPanel flush>\n      <div>\n        {providers.map(p => (\n          <div key={p.id} className=\"relative flex min-h-52 items-center gap-12 px-12 py-8 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-56 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle\">\n            <span aria-hidden className=\"grid size-32 flex-none place-items-center rounded-md bg-fill-pressed font-ui text-body font-medium text-text\">{p.initial}</span>\n            <span className=\"grid min-w-0 flex-1 gap-px\"><b className=\"truncate font-ui text-body font-medium leading-19 text-text\">{p.name}</b><span className=\"truncate text-small font-normal leading-19 text-text-tertiary\">{p.meta}</span></span>\n            {p.live ? <Badge tone=\"success\" dot>Live</Badge> : <Button variant=\"outline\" size=\"xs\">Connect</Button>}\n          </div>\n        ))}\n      </div>\n    </WellCardPanel>\n  </WellCard>\n</div>"
+        },
+        {
+          "id": "well-card-variants",
+          "title": "Variants",
+          "code": "const gridTwo = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14';\n\nconst bars = [30, 45, 38, 62, 54, 70, 88, 20];\n\nfunction Usage(props: WellCardProps) {\n  return (\n    <WellCard {...props}>\n      <WellCardHeader><CardTitle>Usage this month</CardTitle><CardMeta>Oct 2026</CardMeta></WellCardHeader>\n      <WellCardPanel>\n        <div className=\"grid gap-4\"><span className=\"font-ui text-stat tabular-nums text-text\">3,912 <small className=\"text-body font-medium leading-[inherit] tracking-normal text-text-tertiary\">rounds</small></span></div>\n        <div className=\"flex h-44 items-end gap-4\" aria-hidden>\n          {bars.map((h, i) => (\n            <i key={h + '-' + i} style={{ ['--h' as string]: `${h}%` }} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'} />\n          ))}\n        </div>\n      </WellCardPanel>\n      <WellCardFooter>\n        <CardMeta><Info />Resets Nov 1</CardMeta>\n        <CardSpacer />\n        <CardMeta href=\"#\" className=\"text-text underline\">Details</CardMeta>\n      </WellCardFooter>\n    </WellCard>\n  );\n}\n\n<div className={gridTwo}>\n  <Usage variant=\"surface\" />\n  <Usage variant=\"soft\" />\n  <Usage variant=\"outline\" />\n</div>"
+        },
+        {
+          "id": "well-card-sizes",
+          "title": "Sizes",
+          "code": "const gridTwo = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14';\n\nconst bars = [30, 45, 38, 62, 54, 70, 88, 20];\n\nfunction Usage(props: WellCardProps) {\n  return (\n    <WellCard {...props}>\n      <WellCardHeader><CardTitle>Usage this month</CardTitle><CardMeta>Oct 2026</CardMeta></WellCardHeader>\n      <WellCardPanel>\n        <div className=\"grid gap-4\"><span className=\"font-ui text-stat tabular-nums text-text\">3,912 <small className=\"text-body font-medium leading-[inherit] tracking-normal text-text-tertiary\">rounds</small></span></div>\n        <div className=\"flex h-44 items-end gap-4\" aria-hidden>\n          {bars.map((h, i) => (\n            <i key={h + '-' + i} style={{ ['--h' as string]: `${h}%` }} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'} />\n          ))}\n        </div>\n      </WellCardPanel>\n      <WellCardFooter>\n        <CardMeta><Info />Resets Nov 1</CardMeta>\n        <CardSpacer />\n        <CardMeta href=\"#\" className=\"text-text underline\">Details</CardMeta>\n      </WellCardFooter>\n    </WellCard>\n  );\n}\n\n<div className={gridTwo}>\n  <Usage size=\"xs\" />\n  <Usage size=\"sm\" />\n  <Usage size=\"md\" />\n  <Usage size=\"lg\" />\n</div>"
         }
       ]
     }

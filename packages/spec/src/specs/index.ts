@@ -2,7 +2,6 @@
 import type { SpecInput } from '../schema.ts';
 import accordion from './accordion.spec.ts';
 import activityTree from './activity-tree.spec.ts';
-import addCard from './add-card.spec.ts';
 import agentCursor from './agent-cursor.spec.ts';
 import agentRequest from './agent-request.spec.ts';
 import agentWorkArea from './agent-work-area.spec.ts';
@@ -71,7 +70,6 @@ import inspectorBindings from './inspector-bindings.spec.ts';
 import inspectorPanel from './inspector-panel.spec.ts';
 import kbd from './kbd.spec.ts';
 import layerTree from './layer-tree.spec.ts';
-import linkCard from './link-card.spec.ts';
 import list from './list.spec.ts';
 import listDescription from './list-description.spec.ts';
 import listNavigation from './list-navigation.spec.ts';
@@ -81,7 +79,6 @@ import menu from './menu.spec.ts';
 import message from './message.spec.ts';
 import motionTimeline from './motion-timeline.spec.ts';
 import nodeGraph from './node-graph.spec.ts';
-import noticeCard from './notice-card.spec.ts';
 import numberField from './number-field.spec.ts';
 import numberStepper from './number-stepper.spec.ts';
 import otpInput from './otp-input.spec.ts';
@@ -135,7 +132,6 @@ import wellCard from './well-card.spec.ts';
 export const registry: Record<string, SpecInput> = {
   'accordion': accordion,
   'activity-tree': activityTree,
-  'add-card': addCard,
   'agent-cursor': agentCursor,
   'agent-request': agentRequest,
   'agent-work-area': agentWorkArea,
@@ -204,7 +200,6 @@ export const registry: Record<string, SpecInput> = {
   'inspector-panel': inspectorPanel,
   'kbd': kbd,
   'layer-tree': layerTree,
-  'link-card': linkCard,
   'list': list,
   'list-description': listDescription,
   'list-navigation': listNavigation,
@@ -214,7 +209,6 @@ export const registry: Record<string, SpecInput> = {
   'message': message,
   'motion-timeline': motionTimeline,
   'node-graph': nodeGraph,
-  'notice-card': noticeCard,
   'number-field': numberField,
   'number-stepper': numberStepper,
   'otp-input': otpInput,

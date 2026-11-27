@@ -2,7 +2,6 @@
 import type { Fixture } from './lib/fixture.ts';
 import accordion from './components/accordion/accordion.fixture.tsx';
 import activityTree from './components/activity-tree/activity-tree.fixture.tsx';
-import addCard from './components/add-card/add-card.fixture.tsx';
 import agentCursor from './components/agent-cursor/agent-cursor.fixture.tsx';
 import agentRequest from './components/agent-request/agent-request.fixture.tsx';
 import agentWorkArea from './components/agent-work-area/agent-work-area.fixture.tsx';
@@ -71,7 +70,6 @@ import inspectorBindings from './components/inspector-bindings/inspector-binding
 import inspectorPanel from './components/inspector-panel/inspector-panel.fixture.tsx';
 import kbd from './components/kbd/kbd.fixture.tsx';
 import layerTree from './components/layer-tree/layer-tree.fixture.tsx';
-import linkCard from './components/link-card/link-card.fixture.tsx';
 import list from './components/list/list.fixture.tsx';
 import listDescription from './components/list-description/list-description.fixture.tsx';
 import listNavigation from './components/list-navigation/list-navigation.fixture.tsx';
@@ -81,7 +79,6 @@ import menu from './components/menu/menu.fixture.tsx';
 import message from './components/message/message.fixture.tsx';
 import motionTimeline from './components/motion-timeline/motion-timeline.fixture.tsx';
 import nodeGraph from './components/node-graph/node-graph.fixture.tsx';
-import noticeCard from './components/notice-card/notice-card.fixture.tsx';
 import numberField from './components/number-field/number-field.fixture.tsx';
 import numberStepper from './components/number-stepper/number-stepper.fixture.tsx';
 import otpInput from './components/otp-input/otp-input.fixture.tsx';
@@ -135,7 +132,6 @@ import wellCard from './components/well-card/well-card.fixture.tsx';
 export const fixtures: Record<string, Fixture> = {
   'accordion': accordion,
   'activity-tree': activityTree,
-  'add-card': addCard,
   'agent-cursor': agentCursor,
   'agent-request': agentRequest,
   'agent-work-area': agentWorkArea,
@@ -204,7 +200,6 @@ export const fixtures: Record<string, Fixture> = {
   'inspector-panel': inspectorPanel,
   'kbd': kbd,
   'layer-tree': layerTree,
-  'link-card': linkCard,
   'list': list,
   'list-description': listDescription,
   'list-navigation': listNavigation,
@@ -214,7 +209,6 @@ export const fixtures: Record<string, Fixture> = {
   'message': message,
   'motion-timeline': motionTimeline,
   'node-graph': nodeGraph,
-  'notice-card': noticeCard,
   'number-field': numberField,
   'number-stepper': numberStepper,
   'otp-input': otpInput,
