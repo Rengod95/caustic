@@ -114,7 +114,7 @@ export default defineSpec({
     { slot: 'separator', when: { mode: 'popup' }, expect: { bg: 'border-subtle', height: 1 } },
     { slot: 'description', when: { mode: 'popup' }, expect: { text: 'caption', fg: 'text-tertiary' }, note: 'The chosen option keeps it.' },
     { slot: 'description', when: { state: 'popup-option-disabled' }, expect: { fg: 'text-disabled' } },
-    { slot: 'tile', when: { mode: 'popup' }, expect: { bg: 'fill-pressed', fg: 'text-secondary', radius: 'sm', height: 18, width: 18, text: 'caption' }, note: 'The tile is neutral: the track fill with a secondary glyph. It has no tint.' },
+    { slot: 'tile', when: { mode: 'popup' }, expect: { bg: 'fill-pressed', fg: 'text-secondary', radius: 'sm', height: 18, width: 18, text: 'caption' }, note: 'The tile has one neutral look: the track fill with a secondary glyph.' },
     { slot: 'tile', when: { state: 'popup-option-disabled' }, expect: { bg: 'surface-muted', fg: 'text-disabled' } },
     { slot: 'option', when: { state: 'popup-option-disabled' }, expect: { fg: 'text-disabled' }, note: 'Disabled is colour, not opacity.' },
     { slot: 'footer', when: { mode: 'popup' }, expect: { gap: 4 } },
