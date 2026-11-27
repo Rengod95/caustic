@@ -62,7 +62,7 @@ export const checkboxVariants = cva(
 );
 
 /**
- * The check mark centered in the box; it steps with the box size. The check is a DrawnCheck (stroke 3, drawn in over 220ms when the
+ * The check mark centered in the box; it steps with the box size. The check is a DrawnCheck (stroke 3, drawn in over 280ms (the stroke dash offset runs 1 to 0) when the
  * box is checked by the user, instant under reduced motion). The mixed dash is not in this mark: it keeps its own pop.
  */
 export const checkboxMarkVariants = cva('', {

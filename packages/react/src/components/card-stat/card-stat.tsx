@@ -1,11 +1,11 @@
 'use client';
 import { ArrowDownRight, ArrowUpRight } from '../../icons/index.ts';
-import { useId, type ComponentProps, type ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { Card, type CardSize } from '../card/index.ts';
 import {
-  cardStatArrowVariants, cardStatDeltaInkVariants, cardStatDeltaVariants, cardStatMarkVariants, cardStatOnVariants, cardStatSparkVariants,
+  cardStatArrowVariants, cardStatBarVariants, cardStatBarsVariants, cardStatDeltaInkVariants, cardStatDeltaVariants, cardStatOnVariants,
   cardStatVariants,
 } from './card-stat.variants.ts';
 
@@ -19,7 +19,7 @@ export interface CardStatProps extends Omit<ComponentProps<'div'>, 'children' | 
    */
   variant?: 'surface' | Variant2;
   /**
-   * Colour of the change and the sparkline. Unset: success. The card face stays neutral.
+   * Colour of the change only. Unset: success. The card face and the bars stay neutral.
    */
   tone?: Tone2;
   /** Corner radius of the card. */
@@ -40,33 +40,25 @@ export interface CardStatProps extends Omit<ComponentProps<'div'>, 'children' | 
   deltaDirection?: 'up' | 'down';
   /** Comparison basis ("vs last week"). */
   deltaNote?: ReactNode;
-  /** Sparkline values in 0..32 (higher is higher), spread across a 100 x 32 viewBox. */
+  /** Bar values (higher is higher), one slim rounded bar each, scaled to the largest value. The last bar is the accent, the others are muted. */
   trend?: number[];
-  /** Accessible label of the sparkline. */
+  /** Accessible label of the bars. */
   trendLabel?: string;
   /** Extra sections, e.g. a divided CardFooter. */
   children?: ReactNode;
 }
 
-const sparkPaths = (trend: number[]) => {
-  const last = Math.max(trend.length - 1, 1);
-  const pts = trend.map((v, i) => `${i === 0 ? 'M' : 'L'}${+((i / last) * 100).toFixed(2)} ${+(32 - v).toFixed(2)}`);
-  const line = pts.join(' ');
-  return { line, area: `${line} L100 32 L0 32Z` };
-};
-
-/** One KPI: label, large tabular value, a coloured delta with a note and an optional edge-to-edge sparkline. Renders on Card. */
+/** One KPI: label, large tabular value, a coloured delta with a note and an optional row of slim bars with the last one highlighted. Renders on Card. */
 export function CardStat({
   label, value, unit, delta, deltaDirection = 'up', deltaNote, trend, trendLabel, tone, variant, radius, shadow, size, className, children, ...props
 }: CardStatProps) {
   const s = size ?? 'md';
-  const gradId = useId();
   const Arrow = deltaDirection === 'down' ? ArrowDownRight : ArrowUpRight;
-  const paths = trend && trend.length > 1 ? sparkPaths(trend) : null;
+  const peak = trend ? Math.max(...trend, 1) : 1;
   // One colour family: tone, else success.
   const t: Tone2 = tone ?? 'success';
   const v = variant ?? 'surface';
-  // The card face is never tinted: the tone colours the change and the sparkline only. A solid card is ink, so its text takes the neutral on colour.
+  // The card face is never tinted: the tone colours the change only. A solid card is ink, so its text and bars take the neutral on colour.
   const on = v === 'solid' ? cardStatOnVariants({ tone: 'neutral' }) : undefined;
   return (
     <Card
@@ -93,17 +85,16 @@ export function CardStat({
           {deltaNote != null && <span data-slot="card-stat-delta-note" className={cn('font-ui text-small', on ?? 'text-text-tertiary')}>{deltaNote}</span>}
         </span>
       )}
-      {paths && (
-        <svg data-slot="card-stat-spark" viewBox="0 0 100 32" preserveAspectRatio="none" role="img" aria-label={trendLabel} className={cn(cardStatSparkVariants({ size: s }), on ?? cardStatMarkVariants({ tone: t }))}>
-          <defs>
-            <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="currentColor" stopOpacity="0.28" />
-              <stop offset="1" stopColor="currentColor" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path d={paths.area} fill={`url(#${gradId})`} />
-          <path d={paths.line} className="fill-none stroke-current stroke-2 [vector-effect:non-scaling-stroke]" />
-        </svg>
+      {trend && trend.length > 1 && (
+        <div data-slot="card-stat-spark" role="img" aria-label={trendLabel} className={cn(cardStatBarsVariants({ size: s }), on)}>
+          {trend.map((v, i) => (
+            <i
+              // The index is the identity: the values are a series in time order.
+              key={i} data-last={i === trend.length - 1 || undefined} style={{ ['--h' as string]: `${Math.max(8, Math.round((v / peak) * 100))}%` }}
+              className={cardStatBarVariants({ on: on != null })}
+            />
+          ))}
+        </div>
       )}
       {children}
     </Card>

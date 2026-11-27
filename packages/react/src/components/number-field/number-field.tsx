@@ -105,21 +105,21 @@ export function NumberField({
       {label != null && (
         <span data-slot="number-field-label" aria-hidden {...(locked || cv.inert ? {} : { ...handlers, onPointerDown: (e: PointerEvent<HTMLElement>) => { onScrubStart?.(); handlers.onPointerDown(e); } })}
           className={cn(
-            'grid h-full min-w-24 shrink-0 cursor-ew-resize select-none place-items-center pl-6 pr-2 text-caption font-medium text-text-tertiary transition-control hover:text-text [&_svg]:size-icon-sm in-data-[scrubbing]:text-text in-data-[disabled]:text-text-disabled',
+            'grid h-full min-w-16 shrink-0 cursor-ew-resize select-none place-items-center text-caption font-medium text-text-tertiary transition-control hover:text-text [&_svg]:size-icon-sm in-data-[scrubbing]:text-text in-data-[disabled]:text-text-disabled',
             // The drag cue: a 2px dotted border-strong underline under a live label on hover (not while locked, read-only or disabled).
             !(locked || cv.inert) && 'decoration-border-strong decoration-dotted decoration-2 underline-offset-3 hover:underline in-data-[scrubbing]:underline',
           )}>
           {label}
         </span>
       )}
-      {prefix != null && <span data-slot="number-field-prefix" className={numberFieldAffixVariants({ size, side: 'start' })}>{prefix}</span>}
+      {prefix != null && <span data-slot="number-field-prefix" className={numberFieldAffixVariants({ size })}>{prefix}</span>}
       <input
         data-slot="number-field-control" inputMode="decimal" disabled={locked || isDisabled}
         {...control}
         className={cn(numberFieldControlVariants({ size }), className)}
         {...props}
       />
-      {suffix != null && <span data-slot="number-field-suffix" className={numberFieldAffixVariants({ size, side: 'end' })}>{suffix}</span>}
+      {suffix != null && <span data-slot="number-field-suffix" className={numberFieldAffixVariants({ size })}>{suffix}</span>}
       {locked && <span data-slot="number-field-lock" aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] outline-1 -outline-offset-1 outline-dashed outline-border-strong" />}
     </div>
   );

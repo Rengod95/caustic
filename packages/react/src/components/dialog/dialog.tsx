@@ -124,7 +124,7 @@ export function DialogSurface({
   };
   const content = (
     <DialogContext value={ctx}>
-      {placement === 'bottom' && <span data-slot="dialog-grabber" aria-hidden className="mx-auto mt-8 h-5 w-grabber-w shrink-0 rounded-xs bg-fill-pressed" />}
+      {placement === 'bottom' && <span data-slot="dialog-grabber" aria-hidden className="mx-auto mt-6 h-4 w-grabber-w shrink-0 rounded-xs bg-fill-pressed" />}
       {title != null && (
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>

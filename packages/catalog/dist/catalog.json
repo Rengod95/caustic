@@ -3428,7 +3428,7 @@
       "name": "AppTile",
       "category": "card",
       "status": "ready",
-      "intent": "A tile card for one app, plugin or link: glyph, name, two-line description; the whole tile is the target. Free trailing and meta slots, optional corner menu.",
+      "intent": "A tile card for one app, plugin or link: glyph, name, two-line description. Free trailing slot (put a Menu there) and meta slot.",
       "roles": [
         "navigation.local"
       ],
@@ -3465,7 +3465,7 @@
         }
       ],
       "guidance": [
-        "Put actions in the corner menu; nothing else interactive goes inside the tile.",
+        "Put actions in a Menu in the trailing slot; the Menu owns its open state. Nothing interactive goes inside the tile target.",
         "Put marks and status in the trailing and meta slots, and say the state in text as well as colour."
       ],
       "import": "import { AppTile } from '@caustic/react';",
@@ -3501,32 +3501,12 @@
         "trailing": {
           "type": "ReactNode",
           "required": false,
-          "description": "Free content at the end of the glyph row (slot trailing)."
+          "description": "Free content at the top right beside the tile (slot trailing): a Menu that owns its open state, a mark or a Badge."
         },
         "meta": {
           "type": "ReactNode",
           "required": false,
           "description": "Free content on its own line under the description (slot meta)."
-        },
-        "menu": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "MenuItem children. Without it there is no corner button and no context menu."
-        },
-        "menuLabel": {
-          "type": "string",
-          "required": false,
-          "description": "aria-label of the corner menu button and the menu; supply it whenever menu is set."
-        },
-        "menuOpen": {
-          "type": "boolean",
-          "required": false,
-          "description": "Controlled open state of the menu."
-        },
-        "onMenuOpenChange": {
-          "type": "(open: boolean) => void",
-          "required": false,
-          "description": "Called when the menu opens or closes (corner button, right click, Escape, a choice)."
         },
         "asChild": {
           "type": "boolean",
@@ -3563,21 +3543,6 @@
             "required": false,
             "description": "The glyph: an icon, a monogram or an image, centred in the 36px box."
           },
-          "menu": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "MenuItem children. Without it there is no corner button and no context menu."
-          },
-          "menuLabel": {
-            "type": "string",
-            "required": false,
-            "description": "aria-label of the corner menu button and the menu; supply it whenever menu is set."
-          },
-          "menuOpen": {
-            "type": "boolean",
-            "required": false,
-            "description": "Controlled open state of the menu."
-          },
           "meta": {
             "type": "ReactNode",
             "required": false,
@@ -3589,11 +3554,6 @@
             "required": false,
             "description": "Dims the glyph and the name (an app that is off)."
           },
-          "onMenuOpenChange": {
-            "type": "(open: boolean) => void",
-            "required": false,
-            "description": "Called when the menu opens or closes (corner button, right click, Escape, a choice)."
-          },
           "title": {
             "type": "ReactNode",
             "required": true,
@@ -3602,7 +3562,7 @@
           "trailing": {
             "type": "ReactNode",
             "required": false,
-            "description": "Free content at the end of the glyph row (slot trailing)."
+            "description": "Free content at the top right beside the tile (slot trailing): a Menu that owns its open state, a mark or a Badge."
           }
         }
       },
@@ -3612,23 +3572,19 @@
         "onClick": {
           "payload": "MouseEvent",
           "when": "the tile is activated by pointer, Enter or Space"
-        },
-        "onMenuOpenChange": {
-          "payload": "boolean",
-          "when": "the menu opens or closes"
         }
       },
       "keyboard": {
-        "Tab": "the tile and the menu button are two separate tab stops",
-        "Enter": "activates the focused tile or opens the focused menu button",
-        "Space": "activates the focused tile or opens the focused menu button",
-        "Escape": "closes the menu"
+        "Tab": "the tile and a Menu trigger in trailing are two separate tab stops",
+        "Enter": "activates the focused tile or opens the focused Menu trigger",
+        "Space": "activates the focused tile or opens the focused Menu trigger",
+        "Escape": "closes an open Menu"
       },
       "a11y": {
         "labelRequired": true,
         "notes": [
-          "The tile is a button whose name is its title and description. The menu button is a separate sibling with its own aria-label (menuLabel), so no interactive element is nested.",
-          "Focus draws the focus ring on the face and on the menu button; the ring is never the only state cue. Whatever the caller puts in trailing or meta must carry its state in text as well as colour."
+          "The tile is a button whose name is its title and description. A Menu in trailing is a separate sibling with its own labelled trigger, so no interactive element is nested.",
+          "Focus draws the focus ring on the face and on a trigger in trailing; the ring is never the only state cue. Whatever the caller puts in trailing or meta must carry its state in text as well as colour."
         ]
       },
       "flags": {
@@ -3645,12 +3601,12 @@
         {
           "id": "app-tile-slots",
           "title": "Slots and muted",
-          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*220)),1fr))] items-start gap-12';\n\nconst items = (\n  <>\n    <MenuItem icon={<Settings aria-hidden />}>Manage</MenuItem>\n    <MenuItem icon={<MessageSquare aria-hidden />}>Ask to change</MenuItem>\n  </>\n);\n\n<div className={grid}>\n  <AppTile icon={<FileText aria-hidden />} title=\"Notes\" description=\"Write and search notes next to the conversation, kept in your project folder.\" menu={items} menuLabel=\"More actions for Notes\" />\n  <AppTile icon={<Calendar aria-hidden />} title=\"Calendar\" description=\"See today's events and add one without leaving the chat.\" trailing={<Badge tone=\"info\" dot>New</Badge>} menu={items} menuLabel=\"More actions for Calendar\" />\n  <AppTile icon={<Globe aria-hidden />} title=\"Warehouse\" description=\"Run read-only queries. The connection needs a new key.\" meta={<Badge tone=\"warning\" dot>Needs attention</Badge>} menu={items} menuLabel=\"More actions for Warehouse\" />\n  <AppTile icon={<Settings aria-hidden />} title=\"Build watcher\" description=\"Switched off. Turn it on in Manage.\" muted meta=\"Off\" menu={items} menuLabel=\"More actions for Build watcher\" />\n</div>"
+          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*220)),1fr))] items-start gap-12';\n\nconst menuFor = (name: string) => (\n  <Menu size=\"sm\" align=\"end\" aria-label={`More actions for ${name}`} trigger={<IconButton size=\"xs\" variant=\"ghost\" label={`More actions for ${name}`}><Ellipsis aria-hidden /></IconButton>}>\n    <MenuItem icon={<Settings aria-hidden />}>Manage</MenuItem>\n    <MenuItem icon={<MessageSquare aria-hidden />}>Ask to change</MenuItem>\n  </Menu>\n);\n\n<div className={grid}>\n  <AppTile icon={<FileText aria-hidden />} title=\"Notes\" description=\"Write and search notes next to the conversation, kept in your project folder.\" trailing={menuFor('Notes')} />\n  <AppTile icon={<Calendar aria-hidden />} title=\"Calendar\" description=\"See today's events and add one without leaving the chat.\" trailing={menuFor('Calendar')} meta={<Badge tone=\"info\" dot>New</Badge>} />\n  <AppTile icon={<Globe aria-hidden />} title=\"Warehouse\" description=\"Run read-only queries. The connection needs a new key.\" meta={<Badge tone=\"warning\" dot>Needs attention</Badge>} trailing={menuFor('Warehouse')} />\n  <AppTile icon={<Settings aria-hidden />} title=\"Build watcher\" description=\"Switched off. Turn it on in Manage.\" muted meta=\"Off\" trailing={menuFor('Build watcher')} />\n  <AppTile icon={<Globe aria-hidden />} title=\"Status page\" description=\"A badge in the trailing slot instead of a menu.\" trailing={<Badge tone=\"success\" dot>Live</Badge>} />\n</div>"
         },
         {
           "id": "app-tile-menu",
-          "title": "Corner menu",
-          "code": "const items = (\n  <>\n    <MenuItem icon={<Settings aria-hidden />}>Manage</MenuItem>\n    <MenuItem icon={<MessageSquare aria-hidden />}>Ask to change</MenuItem>\n  </>\n);\n\n<div className=\"w-240\">\n  <AppTile icon={<FileText aria-hidden />} title=\"Notes\" description=\"Press the corner button, or right click the tile, for the menu.\" menu={items} menuLabel=\"More actions for Notes\" />\n</div>"
+          "title": "Menu in trailing",
+          "code": "const menuFor = (name: string) => (\n  <Menu size=\"sm\" align=\"end\" aria-label={`More actions for ${name}`} trigger={<IconButton size=\"xs\" variant=\"ghost\" label={`More actions for ${name}`}><Ellipsis aria-hidden /></IconButton>}>\n    <MenuItem icon={<Settings aria-hidden />}>Manage</MenuItem>\n    <MenuItem icon={<MessageSquare aria-hidden />}>Ask to change</MenuItem>\n  </Menu>\n);\n\n<div className=\"w-240\">\n  <AppTile icon={<FileText aria-hidden />} title=\"Notes\" description=\"The Menu in the trailing slot opens from its own button; the tile does not open it.\" trailing={menuFor('Notes')} />\n</div>"
         },
         {
           "id": "app-tile-link",
@@ -3659,7 +3615,7 @@
         },
         {
           "id": "app-tile-plain",
-          "title": "Without a menu, clamped text",
+          "title": "Without a trailing slot, clamped text",
           "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*220)),1fr))] items-start gap-12';\n\n<div className={grid}>\n  <AppTile icon={<Globe aria-hidden />} title=\"Warehouse explorer for every connected data source in the project\" description=\"One tile has one name line and two description lines, and a longer text is cut after the second line with an ellipsis so the grid keeps its rows.\" />\n  <AppTile title=\"No glyph\" description=\"The glyph is optional.\" />\n</div>"
         }
       ]
@@ -8924,7 +8880,7 @@
       "name": "CardStat",
       "category": "card",
       "status": "ready",
-      "intent": "Show one KPI: a label, a large value, a coloured change with a note and an optional sparkline.",
+      "intent": "Show one KPI: a label, a large value, a coloured change with a note and an optional row of slim bars with the last one highlighted.",
       "roles": [
         "display.metric"
       ],
@@ -8966,8 +8922,8 @@
         "cardStatVariants",
         "cardStatShapeVariants",
         "cardStatDeltaVariants",
-        "cardStatSparkVariants",
-        "cardStatMarkVariants",
+        "cardStatBarsVariants",
+        "cardStatBarVariants",
         "cardStatOnVariants",
         "cardStatDeltaInkVariants",
         "cardStatArrowVariants"
@@ -9012,18 +8968,18 @@
         "trend": {
           "type": "number[]",
           "required": false,
-          "description": "Sparkline values in the range 0 to 32, higher is higher, spaced evenly across a 100 x 32 viewBox (y = 32 - value, preserveAspectRatio none); the area closes to the baseline."
+          "description": "Bar values, higher is higher, one bar each in time order, scaled to the largest value. The last bar is the highlighted one."
         },
         "trendLabel": {
           "type": "string",
           "required": false,
-          "description": "Accessible label of the sparkline (\"Views trend, rising\")."
+          "description": "Accessible label of the bars (\"Views trend, rising\")."
         },
         "tone": {
           "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
           "default": "success",
           "required": false,
-          "description": "Colour of the change and the sparkline. The card face stays neutral.",
+          "description": "Colour of the change only. The card face and the bars stay neutral.",
           "values": [
             "neutral",
             "success",
@@ -9036,7 +8992,7 @@
           "type": "'surface' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "surface",
           "required": false,
-          "description": "surface (default) = the resting frame with the shadow-edge hairline; solid = ink, text and sparkline in the on colour; subtle = soft face with a 1px edge; soft = soft face; outline = 1px edge; ghost = no face, no edge.",
+          "description": "surface (default) = the resting frame with the shadow-edge hairline; solid = ink, text and bars in the on colour; subtle = soft face with a 1px edge; soft = soft face; outline = 1px edge; ghost = no face, no edge.",
           "values": [
             "surface",
             "solid",
@@ -9076,7 +9032,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Card inset and gap steps (via Card); the sparkline bleeds by the same inset.",
+          "description": "Card inset and gap steps (via Card); the bars step in height (40, 44, 48, 56).",
           "values": [
             "xs",
             "sm",
@@ -9152,7 +9108,7 @@
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Card inset and gap steps (via Card); the sparkline bleeds by the same inset.",
+            "description": "Card inset and gap steps (via Card); the bars step in height (40, 44, 48, 56).",
             "values": [
               "xs",
               "sm",
@@ -9164,7 +9120,7 @@
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
             "default": "success",
             "required": false,
-            "description": "Colour of the change and the sparkline. The card face stays neutral.",
+            "description": "Colour of the change only. The card face and the bars stay neutral.",
             "values": [
               "neutral",
               "success",
@@ -9176,12 +9132,12 @@
           "trend": {
             "type": "number[]",
             "required": false,
-            "description": "Sparkline values in the range 0 to 32, higher is higher, spaced evenly across a 100 x 32 viewBox (y = 32 - value, preserveAspectRatio none); the area closes to the baseline."
+            "description": "Bar values, higher is higher, one bar each in time order, scaled to the largest value. The last bar is the highlighted one."
           },
           "trendLabel": {
             "type": "string",
             "required": false,
-            "description": "Accessible label of the sparkline (\"Views trend, rising\")."
+            "description": "Accessible label of the bars (\"Views trend, rising\")."
           },
           "unit": {
             "type": "ReactNode",
@@ -9197,7 +9153,7 @@
             "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\" | \"surface\"",
             "default": "surface",
             "required": false,
-            "description": "surface (default) = the resting frame with the shadow-edge hairline; solid = ink, text and sparkline in the on colour; subtle = soft face with a 1px edge; soft = soft face; outline = 1px edge; ghost = no face, no edge.",
+            "description": "surface (default) = the resting frame with the shadow-edge hairline; solid = ink, text and bars in the on colour; subtle = soft face with a 1px edge; soft = soft face; outline = 1px edge; ghost = no face, no edge.",
             "values": [
               "solid",
               "subtle",
@@ -9219,7 +9175,7 @@
             "info"
           ],
           "default": "success",
-          "description": "Colour of the change and the sparkline: the delta takes the tone text step (neutral text-secondary), the sparkline the tone mark (neutral text-tertiary). The face is never tinted by the tone. Replaces the 1.0 deltaTone axis."
+          "description": "Colour of the change only: the delta takes the tone text step (neutral text-secondary). The bars stay neutral. The face is never tinted by the tone. Replaces the 1.0 deltaTone axis."
         },
         "variant": {
           "values": [
@@ -9271,7 +9227,7 @@
       "a11y": {
         "labelRequired": false,
         "notes": [
-          "The sparkline is role=img and needs trendLabel; the delta text carries the meaning, not the colour.",
+          "The bars are role=img and needs trendLabel; the delta text carries the meaning, not the colour.",
           "Colour means good or bad, the arrow means direction; the text states both (\"3 fixed\", \"18% over budget pace\")."
         ]
       },
@@ -11374,7 +11330,7 @@
           "type": "'invert' | 'tint'",
           "default": "invert",
           "required": false,
-          "description": "How the chosen tile is marked: invert (ink face, paper text) or tint (a tone wash and a stronger edge, text unchanged). See the selection variant.",
+          "description": "How the chosen tile is marked: invert (ink face, paper text) or tint (a wash and a stronger edge, text unchanged). See the selection variant.",
           "values": [
             "invert",
             "tint"
@@ -11469,7 +11425,7 @@
             "type": "ChoiceTilesSelection",
             "default": "invert",
             "required": false,
-            "description": "How the chosen tile is marked: invert (ink face, paper text) or tint (a tone wash and a stronger edge, text unchanged). See the selection variant.",
+            "description": "How the chosen tile is marked: invert (ink face, paper text) or tint (a wash and a stronger edge, text unchanged). See the selection variant.",
             "values": [
               "invert",
               "tint"
@@ -11495,18 +11451,6 @@
               "sm",
               "md",
               "lg"
-            ]
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "required": false,
-            "description": "",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
             ]
           },
           "type": {
@@ -11561,17 +11505,6 @@
         }
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Colour of the tile face in the variant (solid, subtle, soft, outline, ghost); the chosen tile inverts whatever the tone."
-        },
         "variant": {
           "values": [
             "solid",
@@ -11581,7 +11514,7 @@
             "ghost"
           ],
           "default": "outline",
-          "description": "The tile face (D8 2-1). outline (default): no face, a 1px border edge. subtle: the soft face plus a 1px inside edge (border). soft: the surface-muted face, no edge. solid: the raised face (neutral) or the tone solid face (on text). ghost: no face and no edge until hover. Every variant inverts when chosen. Hover is the fill-hover overlay."
+          "description": "The tile face (D8 2-1). outline (default): no face, a 1px border edge. subtle: the soft face plus a 1px inside edge (border). soft: the surface-muted face, no edge. solid: the raised face. ghost: no face and no edge until hover. Every variant inverts when chosen. Hover is the fill-hover overlay."
         },
         "radius": {
           "values": [
@@ -11613,7 +11546,7 @@
             "lg"
           ],
           "default": "md",
-          "description": "Height and type: caption xs 40 / caption, sm 48 / small, md 54 / small, lg 64 / body; glyph xs 48 / caption, sm 54 / caption, md 62 / caption, lg 72 / small."
+          "description": "Height and type, title / description: xs 48 (12 / 11), sm 54 (13 / 11), md 64 (15 / 12), lg 76 (17 / 13); with a glyph the title steps the same and the heights are xs 56, sm 60, md 68, lg 80. The gap between title and description is 3 (4 at lg)."
         },
         "gap": {
           "values": [
@@ -11634,7 +11567,7 @@
             "tint"
           ],
           "default": "invert",
-          "description": "How the chosen tile is marked. invert (default): an ink face with paper text. tint: no inversion; the chosen tile takes the tone wash (neutral: fill-selected) with its text unchanged and a 1px inside edge one step stronger than the resting edge (neutral: border-strong; a tone: its edge). Disabled tiles drop the marking under both values."
+          "description": "How the chosen tile is marked. invert (default): an ink face with paper text. tint: no inversion; the chosen tile takes the fill-selected wash with its text unchanged and a 1px inside edge one step stronger than the resting edge (border-strong). Disabled tiles drop the marking under both values."
         }
       },
       "sizes": {
@@ -11653,7 +11586,7 @@
           "el": "button",
           "parent": "ChoiceTiles",
           "required": true,
-          "description": "One tile: role radio (single, roving tabindex) or checkbox (multiple), aria-checked, data-state, data-value. Grid, content centred, md radius, 54px (caption) or 62px (glyph) tall."
+          "description": "One tile: role radio (single, roving tabindex) or checkbox (multiple), aria-checked, data-state, data-value. Grid, content centred, md radius, 64px tall (title over description) or 68px (glyph over title) at size md."
         }
       ],
       "events": {
@@ -11673,7 +11606,7 @@
         "notes": [
           "The group needs a name: aria-label (\"Export format\"). A tile is named by its title plus description (\"PNG 2×\").",
           "The tile is the radio or checkbox; the icon and check are decorative (aria-hidden). Selection is aria-checked plus the inverted face (ink and paper swap, a luminance change, not hue alone); a chosen disabled tile keeps a check because it loses the inversion. Focus is the ring, never the selection.",
-          "Under selection tint the chosen face is a tone wash with a 1px edge, not an inversion: aria-checked carries the state. A tint tile has no check unless check is on, so its wash and edge are the only mark."
+          "Under selection tint the chosen face is a wash with a 1px edge, not an inversion: aria-checked carries the state. A tint tile has no check unless check is on, so its wash and edge are the only mark."
         ]
       },
       "flags": {
@@ -11687,7 +11620,7 @@
         {
           "id": "choice-tiles-fill",
           "title": "Tiles: border or fill",
-          "code": "const formats: [string, string, string][] = [\n  ['svg', 'SVG', 'vector'], ['png', 'PNG', '2×'], ['jpg', 'JPG', 'quality'], ['webp', 'WebP', 'quality'],\n  ['pdf', 'PDF', 'print'], ['fig', 'FIG', 'selection'], ['jsx', 'JSX', 'React'], ['tokens', 'Tokens', 'DTCG'],\n];\n\nconst sources = [\n  { id: 'url', label: 'URL', icon: <Link /> },\n  { id: 'file', label: 'File', icon: <FileUp /> },\n  { id: 'html', label: 'HTML', icon: <CodeXml /> },\n  { id: 'jsx', label: 'JSX', icon: <FileCode /> },\n  { id: 'workspace', label: 'Workspace', icon: <Braces /> },\n];\n\nconst FormatTiles = (props: P) => (\n  <ChoiceTiles aria-label=\"Export format\" defaultValue=\"png\" {...props}>\n    {formats.map(([id, label, caption]) => <ChoiceTilesItem key={id} value={id} title={label} description={caption} />)}\n  </ChoiceTiles>\n);\n\nconst SourceTiles = (props: P) => (\n  <ChoiceTiles aria-label=\"Import source\" defaultValue=\"file\" columns=\"5\" {...props}>\n    {sources.map(s => <ChoiceTilesItem key={s.id} value={s.id} title={s.label} icon={s.icon} />)}\n  </ChoiceTiles>\n);\n\n<div className=\"grid w-400 gap-16\">\n  <FormatTiles />\n  <FormatTiles variant=\"soft\" />\n  <SourceTiles variant=\"soft\" />\n  <FormatTiles check />\n</div>"
+          "code": "const formats: [string, string, string][] = [\n  ['svg', 'SVG', 'vector'], ['png', 'PNG', '2×'], ['jpg', 'JPG', 'quality'], ['webp', 'WebP', 'quality'],\n  ['pdf', 'PDF', 'print'], ['fig', 'FIG', 'selection'], ['jsx', 'JSX', 'React'], ['tokens', 'Tokens', 'DTCG'],\n];\n\nconst sources = [\n  { id: 'url', label: 'URL', icon: <Link /> },\n  { id: 'file', label: 'File', icon: <FileUp /> },\n  { id: 'html', label: 'HTML', icon: <CodeXml /> },\n  { id: 'jsx', label: 'JSX', icon: <FileCode /> },\n  { id: 'workspace', label: 'Workspace', icon: <Braces /> },\n];\n\nconst FormatTiles = (props: P) => (\n  <ChoiceTiles aria-label=\"Export format\" defaultValue=\"png\" {...props}>\n    {formats.map(([id, label, caption]) => <ChoiceTilesItem key={id} value={id} title={label} description={caption} />)}\n  </ChoiceTiles>\n);\n\nconst SourceTiles = (props: P) => (\n  <ChoiceTiles aria-label=\"Import source\" defaultValue=\"file\" columns=\"5\" {...props}>\n    {sources.map(s => <ChoiceTilesItem key={s.id} value={s.id} title={s.label} icon={s.icon} />)}\n  </ChoiceTiles>\n);\n\n<div className=\"grid w-400 max-w-full gap-16\">\n  <FormatTiles />\n  <FormatTiles variant=\"soft\" />\n  <SourceTiles variant=\"soft\" />\n  <FormatTiles check />\n</div>"
         }
       ]
     },
@@ -22829,7 +22762,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "xs",
           "required": false,
-          "description": "Cap height on the tag scale: xs 20 / caption, sm 24 / small, md 28 / body, lg 32 / body. Every size adds the 0.06em chord tracking.",
+          "description": "Cap height on the tag scale: xs 20 / caption, sm 24 / small, md 28 / body, lg 32 / prose. An svg icon is the same px as the text of its size (11, 12, 13, 15). Every size adds the 0.06em chord tracking.",
           "values": [
             "xs",
             "sm",
@@ -22859,7 +22792,7 @@
             "type": "KbdSize",
             "default": "xs",
             "required": false,
-            "description": "Cap height on the tag scale: xs 20 / caption, sm 24 / small, md 28 / body, lg 32 / body. Every size adds the 0.06em chord tracking.",
+            "description": "Cap height on the tag scale: xs 20 / caption, sm 24 / small, md 28 / body, lg 32 / prose. An svg icon is the same px as the text of its size (11, 12, 13, 15). Every size adds the 0.06em chord tracking.",
             "values": [
               "xs",
               "sm",
@@ -42645,7 +42578,7 @@
             "outline"
           ],
           "default": "surface",
-          "description": "The faces. surface: the shell is the surface with the 1px inside line, the panel is surface-muted. soft: the shell is surface-muted without an edge, the panel is the surface. outline: no shell fill, a 1px edge (border) on the shell, the panel is surface-muted."
+          "description": "The faces. surface: the shell is the surface with the 1px inside line, the panel is surface-muted with no border. soft: the shell is surface-muted without an edge, the panel is the surface. outline: no shell fill, a 1px edge (border) on the shell, the panel is surface-muted."
         },
         "radius": {
           "values": [

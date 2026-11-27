@@ -8,10 +8,11 @@ import { radius2Class, type Radius2, type Tone2 } from '../../lib/common-props.t
 //   outline  (default) the resting key. Neutral keeps the surface-muted face with a border hairline and a 1px bottom lip
 //            in border. A status tone has no face: a 1px tone edge and lip, tone text.
 //   ghost    text only
-// size is the tag scale (20 / 24 / 28 / 32, xs default). radius is a token, sm by default; full is allowed because a key
+// size is the tag scale (20 / 24 / 28 / 32, xs default); the text steps 11 / 12 / 13 / 15 and an svg icon is the same
+// px as the text (11 / 12 / 13 / 15), so an icon is about the cap height of the letters beside it and never larger. radius is a token, sm by default; full is allowed because a key
 // is one piece. The glyphs of a chord sit a little apart (owner 2026-10-27, B): the caption tracking step (0.06em) on
 // every size. The status tones are literal class names so Tailwind sees them.
-export const kbdVariants = cva('inline-flex items-center justify-center gap-2 font-ui font-medium tracking-[var(--cs-text-caption-tracking)] text-text-tertiary [&_svg]:size-[1lh] [&_svg]:shrink-0', {
+export const kbdVariants = cva('inline-flex items-center justify-center gap-2 font-ui font-medium tracking-[var(--cs-text-caption-tracking)] text-text-tertiary [&_svg]:shrink-0', {
   variants: {
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     variant: {
@@ -22,10 +23,10 @@ export const kbdVariants = cva('inline-flex items-center justify-center gap-2 fo
       ghost: 'bg-transparent',
     },
     size: {
-      xs: 'h-control-xs min-w-control-xs px-6 text-caption',
-      sm: 'h-control-sm min-w-control-sm px-8 text-small',
-      md: 'h-control-md min-w-control-md px-10 text-body',
-      lg: 'h-control-lg min-w-control-lg px-12 text-body',
+      xs: 'h-control-xs min-w-control-xs px-6 text-caption [&_svg]:size-11',
+      sm: 'h-control-sm min-w-control-sm px-8 text-small [&_svg]:size-12',
+      md: 'h-control-md min-w-control-md px-10 text-body [&_svg]:size-13',
+      lg: 'h-control-lg min-w-control-lg px-12 text-prose [&_svg]:size-15',
     },
     radius: radius2Class,
   },

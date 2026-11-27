@@ -11,7 +11,7 @@ export type WellCardVariant = 'surface' | 'soft' | 'outline';
  * The shell of the double bezel: a bezel (xs 2, sm 3, md 4, lg 6) around the inner panel, no gap, so the header, the
  * panel and the footer sit on the shell. The shell sets --well-r (its radius) and --well-b (its bezel); the panel takes
  * their difference as its own radius, so the two curves stay concentric at every radius and size.
- * - surface (default): the shell is the surface with the 1px inside line, the panel is the sunken face (surface-muted).
+ * - surface (default): the shell is the surface with the 1px inside line, the panel is the sunken face (surface-muted) with no edge of its own.
  * - soft: the shell is the sunken face (surface-muted) without an edge, the panel is the surface.
  * - outline: no shell fill, a 1px edge (border) on the shell; the panel is the sunken face.
  */
@@ -67,8 +67,9 @@ export const wellCardHeaderVariants = cva([
  */
 export const wellCardPanelVariants = cva(
   [
-    'grid min-w-0 rounded-[max(0px,calc(var(--well-r)-var(--well-b)))] bg-surface-muted p-12 gap-10 font-ui text-body text-text-secondary shadow-edge [&_p]:m-0',
+    'grid min-w-0 rounded-[max(0px,calc(var(--well-r)-var(--well-b)))] bg-surface-muted p-12 gap-10 font-ui text-body text-text-secondary [&_p]:m-0',
     'group-data-[variant=soft]/well:bg-surface',
+    'group-data-[variant=soft]/well:shadow-edge group-data-[variant=outline]/well:shadow-edge',
     'group-data-[size=xs]/well:p-8 group-data-[size=xs]/well:gap-6 group-data-[size=xs]/well:text-caption',
     'group-data-[size=sm]/well:p-10 group-data-[size=sm]/well:gap-8 group-data-[size=sm]/well:text-small',
     'group-data-[size=lg]/well:p-16 group-data-[size=lg]/well:gap-12 group-data-[size=lg]/well:text-prose',

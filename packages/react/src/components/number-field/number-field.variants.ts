@@ -31,7 +31,7 @@ const fieldType = {
 
 /** The field box (the root) of the scrub field. */
 export const numberFieldVariants = cva([
-  'relative flex min-w-0 items-center rounded-md transition-control',
+  'relative flex min-w-0 items-center gap-6 rounded-md transition-control',
   hoverOverlay,
   'data-[invalid]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]',
   'data-[locked]:pointer-events-none data-[locked]:bg-bg-sunken data-[scrubbing]:bg-[image:linear-gradient(var(--cs-color-fill-pressed),var(--cs-color-fill-pressed))]',
@@ -47,7 +47,9 @@ export const numberFieldVariants = cva([
       outline: 'bg-transparent',
       ghost: 'bg-transparent focus-within:shadow-focus',
     },
-    size: { xs: 'h-field-xs', sm: 'h-field-sm', md: 'h-field-md', lg: 'h-field-lg' },
+    // The horizontal inset is the Input's at each size (10 / 10 / 12 / 14), on the box, so the label, prefix, value and suffix
+    // sit inside it; the control keeps the same 2px as Input; the label and the affixes carry none.
+    size: { xs: 'h-field-xs px-10', sm: 'h-field-sm px-10', md: 'h-field-md px-12', lg: 'h-field-lg px-14' },
   },
   compoundVariants: [
     { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
@@ -76,7 +78,7 @@ export const numberFieldVariants = cva([
 
 /** The input: the bare value text, tabular figures, the type step of the size. */
 export const numberFieldControlVariants = cva(
-  'h-full w-full min-w-0 flex-1 border-0 bg-transparent px-4 tabular-nums text-text outline-none placeholder:italic placeholder:text-text-secondary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
+  'h-full w-full min-w-0 flex-1 border-0 bg-transparent px-2 tabular-nums text-text outline-none placeholder:italic placeholder:text-text-secondary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
   {
     variants: { size: fieldType },
     defaultVariants: { size: 'md' },
@@ -90,7 +92,7 @@ export const numberFieldControlVariants = cva(
 export const numberFieldAffixVariants = cva(
   'inline-flex shrink-0 items-center tabular-nums text-text-tertiary in-data-[disabled]:text-text-disabled [&_svg]:size-icon-sm',
   {
-    variants: { size: fieldType, side: { start: 'pl-8', end: 'pr-8' } },
-    defaultVariants: { size: 'md', side: 'end' },
+    variants: { size: fieldType },
+    defaultVariants: { size: 'md' },
   },
 );

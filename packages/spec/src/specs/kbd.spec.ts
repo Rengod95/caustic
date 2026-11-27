@@ -19,7 +19,7 @@ export default defineSpec({
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Colour of the cap.' },
     variant: { type: "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'", default: 'outline', description: 'Emphasis: ink or tone solid fill, soft face with an edge (subtle), soft face, the resting key (outline), or text only.' },
     radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'", default: 'sm', description: 'Corner radius token; unset is sm.' },
-    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'xs', description: 'Cap height on the tag scale: xs 20 / caption, sm 24 / small, md 28 / body, lg 32 / body. Every size adds the 0.06em chord tracking.' },
+    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'xs', description: 'Cap height on the tag scale: xs 20 / caption, sm 24 / small, md 28 / body, lg 32 / prose. An svg icon is the same px as the text of its size (11, 12, 13, 15). Every size adds the 0.06em chord tracking.' },
   },
   styles: [
     { slot: 'root', expect: { bg: 'surface-muted', fg: 'text-tertiary', edge: 'border', radius: 'sm', height: 'control-xs' }, note: 'The resting key cap: surface-muted with a border hairline and a 1px bottom lip in the same colour. No blur, no elevation. The chord glyphs carry the caption tracking (0.06em) so ⌘⇧K reads apart (owner 2026-10-27, B).' },
@@ -30,7 +30,7 @@ export default defineSpec({
     { slot: 'root', when: { variant: 'outline', tone: 'success' }, expect: { bg: 'transparent', fg: 'success-text', edge: 'success-edge' } },
     { slot: 'root', when: { variant: 'ghost' }, expect: { bg: 'transparent', fg: 'text-tertiary' } },
     { slot: 'root', when: { radius: 'full' }, expect: { radius: 'full' } },
-    { slot: 'root', when: { size: 'lg' }, expect: { height: 'control-lg', text: 'body' }, note: 'Tag scale 32. Body type with the 0.06em chord tracking.' },
+    { slot: 'root', when: { size: 'lg' }, expect: { height: 'control-lg', text: 'prose' }, note: 'Tag scale 32. Prose type (15) with the 0.06em chord tracking; an icon is 15px.' },
     { slot: 'root', when: { size: 'md' }, expect: { height: 'control-md', text: 'body' } },
     { slot: 'root', when: { size: 'sm' }, expect: { height: 'control-sm', text: 'small' } },
   ],

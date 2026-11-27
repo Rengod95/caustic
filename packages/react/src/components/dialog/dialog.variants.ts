@@ -79,6 +79,9 @@ export const dialogHeaderVariants = cva('flex shrink-0', {
     { placement: edge, dividers: true, pad: '14', className: 'px-14 py-14' },
     { placement: edge, dividers: true, pad: '16', className: 'px-16 py-16' },
     { placement: edge, dividers: true, pad: '20', className: 'px-20 py-20' },
+    // Bottom: the grabber already takes the top, so the header starts 8px under it (not the padding step) and the title sits
+    // close under the grabber.
+    { placement: 'bottom', className: 'pt-8' },
   ],
   defaultVariants: { placement: 'center', dividers: false, size: 'md', pad: '14' },
 });

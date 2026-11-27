@@ -45,7 +45,7 @@ export default defineSpec({
     { slot: 'root', when: { radius: 'sm' }, expect: { radius: 'sm' } },
     { slot: 'root', when: { shadow: 'md' }, expect: { shadow: 'md' } },
     { slot: 'root', when: { shadow: 'none' }, expect: { shadow: 'none' } },
-    { slot: 'grabber', when: { placement: 'bottom' }, expect: { bg: 'fill-pressed', radius: 'xs', height: 5, width: 36 } },
+    { slot: 'grabber', when: { placement: 'bottom' }, expect: { bg: 'fill-pressed', radius: 'xs', height: 4, width: 36 }, note: 'The grabber sits 6px under the top edge and the header starts 8px under it, so the title is 19px from the top (grabber to title 9px).' },
     { slot: 'header', when: { placement: 'right' }, expect: { padX: 14, padTop: 14, padBottom: 0, gap: 10, border: 'transparent' }, note: 'No hairline under the header by default (dividers off); no bottom padding, so the body sits right under the title.' },
     { slot: 'header', when: { placement: 'right', dividers: true }, expect: { border: 'border-subtle' } },
     { slot: 'title', when: { placement: 'right' }, expect: { text: 'title-sm', fg: 'text' } },
