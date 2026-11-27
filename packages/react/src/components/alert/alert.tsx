@@ -86,7 +86,7 @@ export function Alert({
       )}
       {/* label is required by IconButton's type; when the consumer omits it the aria-label attribute is simply absent (no English fallback). */}
       {dismissible && (
-        <span data-slot="alert-dismiss-box" className={alertDismiss}>{/* zero-width space: gives the box a text baseline (alertDismiss) */}{'\u200B'}<IconButton data-slot="alert-dismiss" size="xs" label={dismissLabel as string} onClick={() => onDismiss?.()}><X /></IconButton></span>
+        <span data-slot="alert-dismiss-box" className={alertDismiss}><IconButton data-slot="alert-dismiss" size="xs" label={dismissLabel as string} onClick={() => onDismiss?.()}><X /></IconButton></span>
       )}
       </ToneScopeContext>
     </div>

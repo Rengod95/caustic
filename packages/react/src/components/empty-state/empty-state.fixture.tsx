@@ -35,7 +35,7 @@ export default defineFixture({
         />
       </>
     ),
-    // Media in place of the tile (three icons) and three action objects on the ladder: ink, secondary, quiet.
+    // Media in place of the icon (three icons) and three action objects on the ladder: ink, secondary, quiet.
     'empty-state-media': () => (
       <EmptyState
         variant="dashed" media={<><Frame /><Shapes /><FileImage /></>}
@@ -48,7 +48,7 @@ export default defineFixture({
         ]}
       />
     ),
-    // The former agent preset (was CanvasEmpty): the same region with the dashed outline and the soft tile, no orb or serif.
+    // The former agent preset (was CanvasEmpty): the same region with the dashed outline and the bare icon, no orb or serif.
     'canvas-empty-empty-canvas': () => (
       <EmptyState
         variant="dashed" icon={<PenTool />}
@@ -62,7 +62,7 @@ export default defineFixture({
         )}
       />
     ),
-    // The former agent preset with media in place of the tile and three action objects on the ladder.
+    // The former agent preset with media in place of the icon and three action objects on the ladder.
     'canvas-empty-empty-canvas-media': () => (
       <EmptyState
         variant="dashed" media={<><Frame /><PenTool /><LayoutTemplate /></>}
@@ -75,14 +75,7 @@ export default defineFixture({
         ]}
       />
     ),
-    // One dashed row (was EmptyLine): empty section, and a failed load with a retry action.
-    'empty-state-line': () => (
-      <>
-        <EmptyState layout="line" variant="dashed" icon={<FolderOpen />} title="No metrics yet" description="They appear after the first run." />
-        <EmptyState layout="line" variant="dashed" icon={<SearchX />} title="Could not load metrics" actions={[{ label: 'Retry', variant: 'outline' }]} />
-      </>
-    ),
-    // The plain default, as Fresnel draws it (size sm, no outline): a toned tile, title, description and two actions.
+    // The plain default, as Fresnel draws it (size sm, no outline): a toned icon, title, description and two actions.
     'empty-state-mixed': () => (
       <EmptyState
         size="sm" tone="info"

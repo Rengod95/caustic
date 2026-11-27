@@ -20404,7 +20404,7 @@
       "name": "Dialog",
       "category": "overlay",
       "status": "ready",
-      "intent": "Ask for a decision, a short input or a form on top of the page, or hold a secondary task at an edge.",
+      "intent": "Ask for a decision, a short input or a form on top of the page, centred.",
       "roles": [
         "overlay.modal"
       ],
@@ -20432,7 +20432,7 @@
       "consider": [
         {
           "id": "sheet",
-          "when": "the task belongs at the right or bottom edge with the page still in view"
+          "when": "the task belongs at the right, left or bottom edge with the page still in view"
         },
         {
           "id": "popover",
@@ -20444,13 +20444,12 @@
         }
       ],
       "guidance": [
-        "A destructive confirm (kind=\"alert\") says in its description how to undo.",
+        "A destructive confirm (title, description and footer buttons) says in its description how to undo.",
         "The compact form fits a two-line decision; pass title for a form with a header, body and several actions."
       ],
-      "import": "import { Dialog, DialogAction, DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@caustic/react';",
+      "import": "import { Dialog, DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@caustic/react';",
       "exports": [
         "Dialog",
-        "DialogAction",
         "DialogBody",
         "DialogClose",
         "DialogDescription",
@@ -20461,43 +20460,22 @@
       ],
       "el": "div",
       "props": {
-        "placement": {
-          "type": "'center' | 'right' | 'left' | 'bottom'",
-          "default": "center",
-          "required": false,
-          "description": "Where the surface sits. right, left and bottom are the sheets (Sheet is the named preset).",
-          "values": [
-            "center",
-            "right",
-            "left",
-            "bottom"
-          ]
-        },
         "padding": {
           "type": "'sm' | 'md' | 'lg'",
+          "default": "md",
           "required": false,
-          "description": "Edge placements: inset of the header, body and footer (sm 12, md 16, lg 20). Unset follows size.",
+          "description": "Inset of the surface (compact frame: sm 10, md 12, lg 16) or of its header, body and footer bands (sectioned frame: sm 12, md 16, lg 20).",
           "values": [
             "sm",
             "md",
             "lg"
           ]
         },
-        "kind": {
-          "type": "'dialog' | 'alert'",
-          "default": "dialog",
-          "required": false,
-          "description": "dialog = a regular dialog. alert = the confirm case: role alertdialog, no outside-press dismissal, focus on cancel, danger icon tile and DialogAction for the destructive confirm.",
-          "values": [
-            "dialog",
-            "alert"
-          ]
-        },
         "radius": {
           "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "lg",
           "required": false,
-          "description": "Corner radius. Unset = the placement radius.",
+          "description": "Corner radius. Unset = lg.",
           "values": [
             "none",
             "xs",
@@ -20523,7 +20501,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Centre: the width step. Compact xs 280 (popover-md) with the compact inset and an 8px gap, sm 320 (xs pads 10px); sectioned xs 320, sm 380 (modal-sm, the alert width); md 480, lg 640 for both. Edge: steps the band padding (xs 12, sm 14, md 16, lg 20 inline), the body gap and the title; lg also takes the sm close button.",
+          "description": "The width step. Compact xs 280 (popover-md) with the compact inset and an 8px gap, sm 320 (xs pads 10px); sectioned xs 320, sm 380 (modal-sm, the alert width); md 480, lg 640 for both.",
           "values": [
             "xs",
             "sm",
@@ -20535,7 +20513,7 @@
           "type": "boolean",
           "default": false,
           "required": false,
-          "description": "Hairlines (border.subtle) under the header and above the footer of the sectioned frame. Off by default (owner 2026-10-28): the bands are separated by space only. On, the body takes its full top padding (edge md 16px, centre 16px). No effect on the compact frame."
+          "description": "Hairlines (border.subtle) under the header and above the footer of the sectioned frame. Off by default (owner 2026-10-28): the bands are separated by space only. On, the body takes its full top padding (16px). No effect on the compact frame."
         },
         "open": {
           "type": "boolean",
@@ -20551,7 +20529,7 @@
           "type": "boolean",
           "default": true,
           "required": false,
-          "description": "Trap focus and hide the page from assistive tech (kind dialog)."
+          "description": "Trap focus and hide the page from assistive tech ."
         },
         "trigger": {
           "type": "ReactNode",
@@ -20571,7 +20549,7 @@
         "icon": {
           "type": "ReactNode",
           "required": false,
-          "description": "Icon shown in the tile before the title: muted (surface-muted) for kind=\"dialog\", danger-wash for kind=\"alert\"."
+          "description": "Icon shown in the muted (surface-muted) tile before the title."
         },
         "footer": {
           "type": "ReactNode",
@@ -20587,7 +20565,7 @@
           "type": "boolean",
           "default": false,
           "required": false,
-          "description": "Render in place, open, without portal or overlay (docs, specimens, embedded flows). Centre sits in the flow; edge placements sit absolutely inside the nearest positioned ancestor with the same edge insets."
+          "description": "Render in place, open, without portal or overlay (docs, specimens, embedded flows)."
         },
         "showClose": {
           "type": "boolean",
@@ -20637,7 +20615,7 @@
             "type": "boolean",
             "default": false,
             "required": false,
-            "description": "Hairlines (border.subtle) under the header and above the footer of the sectioned frame. Off by default (owner 2026-10-28): the bands are separated by space only. On, the body takes its full top padding (edge md 16px, centre 16px). No effect on the compact frame."
+            "description": "Hairlines (border.subtle) under the header and above the footer of the sectioned frame. Off by default (owner 2026-10-28): the bands are separated by space only. On, the body takes its full top padding (16px). No effect on the compact frame."
           },
           "footer": {
             "type": "ReactNode",
@@ -20652,29 +20630,19 @@
           "icon": {
             "type": "ReactNode",
             "required": false,
-            "description": "Icon shown in the tile before the title: muted (surface-muted) for kind=\"dialog\", danger-wash for kind=\"alert\"."
+            "description": "Icon shown in the muted (surface-muted) tile before the title."
           },
           "inline": {
             "type": "boolean",
             "default": false,
             "required": false,
-            "description": "Render in place, open, without portal or overlay (docs, specimens, embedded flows). Centre sits in the flow; edge placements sit absolutely inside the nearest positioned ancestor with the same edge insets."
-          },
-          "kind": {
-            "type": "\"dialog\" | \"alert\"",
-            "default": "dialog",
-            "required": false,
-            "description": "dialog = a regular dialog. alert = the confirm case: role alertdialog, no outside-press dismissal, focus on cancel, danger icon tile and DialogAction for the destructive confirm.",
-            "values": [
-              "dialog",
-              "alert"
-            ]
+            "description": "Render in place, open, without portal or overlay (docs, specimens, embedded flows)."
           },
           "modal": {
             "type": "boolean",
             "default": true,
             "required": false,
-            "description": "Trap focus and hide the page from assistive tech (kind dialog)."
+            "description": "Trap focus and hide the page from assistive tech ."
           },
           "onCloseAutoFocus": {
             "type": "(event: Event) => void",
@@ -20718,31 +20686,20 @@
           },
           "padding": {
             "type": "DialogPadding",
+            "default": "md",
             "required": false,
-            "description": "Edge placements: inset of the header, body and footer (sm 12, md 16, lg 20). Unset follows size.",
+            "description": "Inset of the surface (compact frame: sm 10, md 12, lg 16) or of its header, body and footer bands (sectioned frame: sm 12, md 16, lg 20).",
             "values": [
               "sm",
               "md",
               "lg"
             ]
           },
-          "placement": {
-            "type": "DialogPlacement",
-            "default": "center",
-            "required": false,
-            "description": "Where the surface sits. right, left and bottom are the sheets (Sheet is the named preset).",
-            "values": [
-              "center",
-              "bottom",
-              "left",
-              "right"
-            ]
-          },
           "radius": {
             "type": "BlockRadius2",
             "default": "lg",
             "required": false,
-            "description": "Corner radius. Unset = the placement radius.",
+            "description": "Corner radius. Unset = lg.",
             "values": [
               "none",
               "xs",
@@ -20774,7 +20731,7 @@
             "type": "DialogSize",
             "default": "md",
             "required": false,
-            "description": "Centre: the width step. Compact xs 280 (popover-md) with the compact inset and an 8px gap, sm 320 (xs pads 10px); sectioned xs 320, sm 380 (modal-sm, the alert width); md 480, lg 640 for both. Edge: steps the band padding (xs 12, sm 14, md 16, lg 20 inline), the body gap and the title; lg also takes the sm close button.",
+            "description": "The width step. Compact xs 280 (popover-md) with the compact inset and an 8px gap, sm 320 (xs pads 10px); sectioned xs 320, sm 380 (modal-sm, the alert width); md 480, lg 640 for both.",
             "values": [
               "xs",
               "sm",
@@ -20791,51 +20748,6 @@
             "type": "ReactNode",
             "required": false,
             "description": "Element that opens the dialog (rendered with asChild)."
-          }
-        },
-        "DialogAction": {
-          "children": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "Body content with title; the parts of a custom layout without it."
-          },
-          "fieldHeight": {
-            "type": "boolean",
-            "required": false,
-            "description": ""
-          },
-          "iconEnd": {
-            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
-            "required": false,
-            "description": ""
-          },
-          "iconStart": {
-            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
-            "required": false,
-            "description": ""
-          },
-          "loading": {
-            "type": "boolean",
-            "required": false,
-            "description": ""
-          },
-          "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\"",
-            "default": "lg",
-            "required": false,
-            "description": "Corner radius. Unset = the placement radius.",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "full"
-            ],
-            "deprecatedValues": [
-              "full"
-            ]
           }
         },
         "DialogBody": {},
@@ -20864,23 +20776,14 @@
         }
       },
       "variants": {
-        "placement": {
+        "padding": {
           "values": [
-            "center",
-            "right",
-            "left",
-            "bottom"
+            "sm",
+            "md",
+            "lg"
           ],
-          "default": "center",
-          "description": "center = the dialog (compact or sectioned); right and left = the side sheet; bottom = the bottom sheet with the grabber. Edge placements are always sectioned."
-        },
-        "kind": {
-          "values": [
-            "dialog",
-            "alert"
-          ],
-          "default": "dialog",
-          "description": "dialog = Radix Dialog (role dialog, outside press closes), for forms and information. alert = the confirm case (it replaces the removed ConfirmDialog): the user must answer before going on, usually to confirm a destructive action. role alertdialog, a Radix AlertDialog in portal mode (outside press does not close), first focus on the cancel action (DialogClose), danger icon tile, DialogAction as the danger confirm."
+          "default": "md",
+          "description": "Inset of the surface. Compact frame: sm 10, md 12, lg 16. Sectioned frame (header, body and footer bands): sm 12, md 16, lg 20."
         },
         "radius": {
           "values": [
@@ -20892,7 +20795,7 @@
             "xl"
           ],
           "default": "lg",
-          "description": "Corner radius of every corner. Unset = the placement radius: centre and right lg on every corner; bottom xl on the top corners and lg below. Another key rounds every corner with that token."
+          "description": "Corner radius of every corner. Unset = lg. Another key rounds every corner with that token."
         },
         "shadow": {
           "values": [
@@ -20916,20 +20819,12 @@
       },
       "parts": [
         {
-          "name": "DialogAction",
-          "slot": "action",
-          "el": "button",
-          "parent": "DialogFooter",
-          "required": false,
-          "description": "DialogAction, the destructive confirm of kind=\"alert\": Button tone=\"danger\" variant=\"solid\" size=\"sm\"; closes the dialog."
-        },
-        {
           "name": "DialogBody",
           "slot": "body",
           "el": "div",
           "parent": "Dialog",
           "required": false,
-          "description": "DialogBody, scrolls vertically. Sectioned centre: grid, 12px gap, padding 20px 16px 14px (20px from the heading; 14px top with dividers). Edge: flex-1 grid, content at the start, 12px gap, padding 6px 14px 8px at md (18px from the title band and 18px to the footer; 14px top and bottom with dividers). Owner 2026-11-08: all dialog padding one step down."
+          "description": "DialogBody, scrolls vertically. Sectioned centre: grid, 12px gap, padding 20px 16px 14px (20px from the heading; 14px top with dividers). The padding prop steps the side inset (sm 12, md 16, lg 20). Owner 2026-11-08: all dialog padding one step down."
         },
         {
           "name": "DialogClose",
@@ -20937,7 +20832,7 @@
           "el": "button",
           "parent": "Dialog",
           "required": false,
-          "description": "Close control; aria-label from the closeLabel prop. Compact: a top-right ghost square. Sectioned: an IconButton at the end of the header (centre sm; edge xs, lg sm)."
+          "description": "Close control; aria-label from the closeLabel prop. Compact: a top-right ghost square. Sectioned: an IconButton at the end of the header (sm)."
         },
         {
           "name": "DialogDescription",
@@ -20945,7 +20840,7 @@
           "el": "p",
           "parent": "Dialog",
           "required": false,
-          "description": "Accessible description, text.secondary. Compact and edge ui-dense; sectioned centre ui-relaxed (13px / 19)."
+          "description": "Accessible description, text.secondary. Compact ui-dense; sectioned centre ui-relaxed (13px / 19)."
         },
         {
           "name": "DialogFooter",
@@ -20953,7 +20848,7 @@
           "el": "div",
           "parent": "Dialog",
           "required": false,
-          "description": "Actions, end-aligned, 8px gap; a flex-1 empty element keeps one secondary action on the start edge. Compact: a 4px top margin puts them 14px below the body (10px stack gap + 4; xs 8 + 4; owner 2026-10-27, one step down 2026-11-08). Sectioned centre: padding 16px 16px 14px (30px from the body content; owner 2026-11-08, one step down from 20 18 16). Every Button directly in the footer is control-md high. Edge: padding 10px 14px at md, a hairline above only with dividers (owner 2026-10-28)."
+          "description": "Actions, end-aligned, 8px gap; a flex-1 empty element keeps one secondary action on the start edge. Compact: a 4px top margin puts them 14px below the body (10px stack gap + 4; xs 8 + 4; owner 2026-10-27, one step down 2026-11-08). Sectioned centre: padding 16px 16px 14px (30px from the body content; owner 2026-11-08, one step down from 20 18 16). Every Button directly in the footer is control-md high. The padding prop steps the side inset like the body."
         },
         {
           "name": "DialogHeader",
@@ -20961,7 +20856,7 @@
           "el": "div",
           "parent": "Dialog",
           "required": false,
-          "description": "Compact: grid, 4px gap (title and description). Sectioned centre: flex row, items start, 12px gap, padding 16px 16px 0 (14px bottom and a border.subtle hairline with dividers). Edge: flex row, items centred (items start with a description, the close button aligned to the title line), 10px gap, padding 12px 14px at md (steps with size; owner 2026-11-08: one step down), a hairline only with dividers (owner 2026-10-28)."
+          "description": "Compact: grid, 4px gap (title and description). Sectioned centre: flex row, items start, 12px gap, padding 16px 16px 0 (14px bottom and a border.subtle hairline with dividers). The padding prop steps the inset (sm 12, md 16, lg 20)."
         },
         {
           "name": "DialogTitle",
@@ -20975,7 +20870,7 @@
       "events": {
         "onOpenChange": {
           "payload": "boolean",
-          "when": "Escape, a close control, DialogAction or (kind dialog only) an outside press closes it"
+          "when": "Escape, a close control, a DialogClose button or an outside press closes it"
         }
       },
       "keyboard": {
@@ -20987,9 +20882,9 @@
         "notes": [
           "The close button has no built-in English name: the consumer supplies closeLabel whenever showClose is true (Sheet passes \"Close\").",
           "Always render a title (the title prop or DialogTitle); a description when there is supporting text. Without a description the sectioned frame drops aria-describedby.",
-          "kind=\"alert\" uses role=\"alertdialog\" and focuses the least destructive action (DialogClose) first.",
+          "A confirm that must be answered can pass role=\"alertdialog\"; it is a plain pass-through, the dialog still closes on an outside press unless onInteractOutside prevents it.",
           "Buttons name the outcome (Detach, Delete theme, Keep theme), not OK / Cancel pairs.",
-          "The icon tile and the grabber are aria-hidden."
+          "The icon tile is aria-hidden."
         ]
       },
       "flags": {
@@ -21020,19 +20915,14 @@
           "code": "const stage = 'relative grid w-full place-items-center overflow-hidden rounded-md bg-scrim px-16 py-28';\n\n<>\n  <div className={stage}>\n    <Dialog\n      inline defaultOpen title=\"Invite people\" description=\"They join Orbit Pay as editors.\" showClose closeLabel=\"Close\"\n      footer={\n        <>\n          <Button variant=\"ghost\" size=\"sm\" iconStart={<Link />}>Copy link</Button>\n          <span className=\"flex-1\" />\n          <Button variant=\"outline\" size=\"sm\">Cancel</Button>\n          <Button size=\"sm\">Send invites</Button>\n        </>\n      }\n    >\n      <Field label=\"Email addresses\">\n        <TagInput defaultValue={['jun@orbit.co']} placeholder=\"Add email\" />\n      </Field>\n      <div className=\"flex items-center justify-between gap-8\">\n        <span className=\"text-small text-text-tertiary\">Role</span>\n        <SegmentedControl aria-label=\"Role\" size=\"xs\" defaultValue=\"editor\">\n          <SegmentedControlItem value=\"viewer\">Viewer</SegmentedControlItem>\n          <SegmentedControlItem value=\"editor\">Editor</SegmentedControlItem>\n          <SegmentedControlItem value=\"admin\">Admin</SegmentedControlItem>\n        </SegmentedControl>\n      </div>\n    </Dialog>\n  </div>\n  <div className=\"flex flex-wrap items-center gap-8\">\n    <Button variant=\"outline\" size=\"sm\" iconStart={<Maximize2 />}>Open modal</Button>\n    <Button variant=\"outline\" size=\"sm\">Open alert dialog</Button>\n  </div>\n</>"
         },
         {
+          "id": "padding",
+          "title": "Padding",
+          "code": "<div className=\"grid gap-12 rounded-md bg-bg-sunken p-16\">\n  {(['sm', 'md', 'lg'] as const).map(padding => (\n    <Dialog key={padding} inline defaultOpen padding={padding} size=\"sm\" title={`Padding ${padding}`} description=\"The inset of the header, body and footer.\"\n      footer={<Button size=\"sm\">Apply</Button>}>\n      <p className=\"text-body text-text-secondary\">Orbit Pay</p>\n    </Dialog>\n  ))}\n</div>"
+        },
+        {
           "id": "modal-alert-dialog",
-          "title": "Alert dialog (confirm)",
-          "code": "const stage = 'relative grid w-full place-items-center overflow-hidden rounded-md bg-scrim px-16 py-28';\n\n<div className={stage}>\n  <Dialog\n    inline defaultOpen kind=\"alert\" size=\"sm\" icon={<Trash2 />}\n    title=\"Delete “Lagoon Dark”?\"\n    description=\"14 tokens and 3 bindings are removed. You can restore it from history for 30 days.\"\n    footer={<><DialogClose asChild><Button variant=\"outline\" size=\"sm\">Keep theme</Button></DialogClose><DialogAction>Delete theme</DialogAction></>}\n  />\n</div>"
-        },
-        {
-          "id": "edge-right",
-          "title": "Side sheet",
-          "code": "const edgeStage = 'relative h-[calc(var(--cs-size-dialog-sm)-var(--cs-space-20))] w-[calc(var(--cs-size-sheet-md)*2)] overflow-hidden rounded-md bg-bg-sunken canvas-grid [background-size:var(--cs-space-16)_var(--cs-space-16)]';\n\n<div className={edgeStage}>\n  <div data-slot=\"dialog-overlay\" aria-hidden className=\"absolute inset-0 bg-scrim\" />\n  <Dialog\n    inline defaultOpen placement=\"right\" title=\"Filters\" description=\"Narrow the list by component.\" showClose closeLabel=\"Close\"\n    footer={<><Button variant=\"ghost\" size=\"sm\">Reset</Button><Button size=\"sm\">Apply</Button></>}\n  >\n    {['Components', 'Tokens', 'Icons', 'Patterns', 'Motion', 'Layout', 'Forms', 'Overlays'].map(name => <p key={name} className=\"text-body text-text-secondary\">{name}</p>)}\n  </Dialog>\n</div>"
-        },
-        {
-          "id": "edge-bottom",
-          "title": "Bottom sheet",
-          "code": "const edgeStage = 'relative h-[calc(var(--cs-size-dialog-sm)-var(--cs-space-20))] w-[calc(var(--cs-size-sheet-md)*2)] overflow-hidden rounded-md bg-bg-sunken canvas-grid [background-size:var(--cs-space-16)_var(--cs-space-16)]';\n\n<div className={edgeStage}>\n  <div data-slot=\"dialog-overlay\" aria-hidden className=\"absolute inset-0 bg-scrim\" />\n  <Dialog\n    inline defaultOpen placement=\"bottom\" title=\"Filters\" description=\"Narrow the list by component.\" showClose closeLabel=\"Close\"\n    footer={<><Button variant=\"ghost\" size=\"sm\">Reset</Button><Button size=\"sm\">Apply</Button></>}\n  >\n    <p className=\"text-body text-text-secondary\">Components</p>\n  </Dialog>\n</div>"
+          "title": "Confirm dialog",
+          "code": "const stage = 'relative grid w-full place-items-center overflow-hidden rounded-md bg-scrim px-16 py-28';\n\n<div className={stage}>\n  <Dialog\n    inline defaultOpen role=\"alertdialog\" size=\"sm\" icon={<Trash2 />}\n    title=\"Delete “Lagoon Dark”?\"\n    description=\"14 tokens and 3 bindings are removed. You can restore it from history for 30 days.\"\n    footer={<><DialogClose asChild><Button variant=\"outline\" size=\"sm\">Keep theme</Button></DialogClose><DialogClose asChild><Button tone=\"danger\" size=\"sm\">Delete theme</Button></DialogClose></>}\n  />\n</div>"
         }
       ]
     },
@@ -22125,21 +22015,11 @@
       ],
       "el": "div",
       "props": {
-        "layout": {
-          "type": "'block' | 'line'",
-          "default": "block",
-          "required": false,
-          "description": "block = centred stack; line = one row with the glyph, statement, description and actions on a line.",
-          "values": [
-            "block",
-            "line"
-          ]
-        },
         "tone": {
           "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
           "default": "neutral",
           "required": false,
-          "description": "Colour family of the icon tile (grey when neutral, the tone wash otherwise).",
+          "description": "Colour of the icon glyph (text-secondary when neutral, the tone text otherwise).",
           "values": [
             "neutral",
             "success",
@@ -22176,7 +22056,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "xs: 12px padding, 8px group gap, 2px text gap, 32px tile with a 16px glyph, body medium title; sm: 20px block padding, 12 / 4 gaps, 40px tile with a 20px glyph, title-sm; md: 28px block padding, 16 / 4 gaps, 48px tile with a 24px glyph, title-sm; lg: 40px block padding, 20 / 6 gaps, 48px tile with a 24px glyph, title-lg. Action objects take Button xs, xs, sm, md.",
+          "description": "xs: 12px padding, 8px group gap, 2px text gap, 16px glyph, body medium title; sm: 20px block padding, 12 / 4 gaps, 20px glyph, title-sm; md: 28px block padding, 16 / 4 gaps, 24px glyph, title-sm; lg: 40px block padding, 20 / 6 gaps, 24px glyph, title-lg. Action objects take Button xs, xs, sm, md.",
           "values": [
             "xs",
             "sm",
@@ -22188,17 +22068,17 @@
           "type": "'icon' | ReactElement | null",
           "default": "icon",
           "required": false,
-          "description": "What sits above the title: 'icon' (the tile with icon), an element (drawn in the media row, like media) or null (nothing)."
+          "description": "What sits above the title: 'icon' (the bare glyph of icon), an element (drawn in the media row, like media) or null (nothing)."
         },
         "icon": {
           "type": "ReactNode",
           "required": false,
-          "description": "Glyph inside the tile."
+          "description": "The glyph above the title, drawn bare (no tile or fill)."
         },
         "media": {
           "type": "ReactNode",
           "required": false,
-          "description": "Replaces the tile: icons or images (one or several, a fragment) drawn bare. Wins over mark and icon. Decorative images take alt=\"\"."
+          "description": "Replaces the icon: icons or images (one or several, a fragment) drawn bare. Wins over mark and icon. Decorative images take alt=\"\"."
         },
         "title": {
           "type": "ReactNode",
@@ -22231,28 +22111,18 @@
           "icon": {
             "type": "ReactNode",
             "required": false,
-            "description": "Glyph inside the tile."
-          },
-          "layout": {
-            "type": "\"line\" | \"block\"",
-            "default": "block",
-            "required": false,
-            "description": "block = centred stack; line = one row with the glyph, statement, description and actions on a line.",
-            "values": [
-              "line",
-              "block"
-            ]
+            "description": "The glyph above the title, drawn bare (no tile or fill)."
           },
           "mark": {
             "type": "'icon' | ReactElement | null",
             "default": "icon",
             "required": false,
-            "description": "What sits above the title: 'icon' (the tile with icon), an element (drawn in the media row, like media) or null (nothing)."
+            "description": "What sits above the title: 'icon' (the bare glyph of icon), an element (drawn in the media row, like media) or null (nothing)."
           },
           "media": {
             "type": "ReactNode",
             "required": false,
-            "description": "Replaces the tile: icons or images (one or several, a fragment) drawn bare. Wins over mark and icon. Decorative images take alt=\"\"."
+            "description": "Replaces the icon: icons or images (one or several, a fragment) drawn bare. Wins over mark and icon. Decorative images take alt=\"\"."
           },
           "radius": {
             "type": "BlockRadius2",
@@ -22272,7 +22142,7 @@
             "type": "EmptyStateSize",
             "default": "md",
             "required": false,
-            "description": "xs: 12px padding, 8px group gap, 2px text gap, 32px tile with a 16px glyph, body medium title; sm: 20px block padding, 12 / 4 gaps, 40px tile with a 20px glyph, title-sm; md: 28px block padding, 16 / 4 gaps, 48px tile with a 24px glyph, title-sm; lg: 40px block padding, 20 / 6 gaps, 48px tile with a 24px glyph, title-lg. Action objects take Button xs, xs, sm, md.",
+            "description": "xs: 12px padding, 8px group gap, 2px text gap, 16px glyph, body medium title; sm: 20px block padding, 12 / 4 gaps, 20px glyph, title-sm; md: 28px block padding, 16 / 4 gaps, 24px glyph, title-sm; lg: 40px block padding, 20 / 6 gaps, 24px glyph, title-lg. Action objects take Button xs, xs, sm, md.",
             "values": [
               "xs",
               "sm",
@@ -22289,7 +22159,7 @@
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
             "default": "neutral",
             "required": false,
-            "description": "Colour family of the icon tile (grey when neutral, the tone wash otherwise).",
+            "description": "Colour of the icon glyph (text-secondary when neutral, the tone text otherwise).",
             "values": [
               "neutral",
               "success",
@@ -22311,14 +22181,6 @@
         }
       },
       "variants": {
-        "layout": {
-          "values": [
-            "block",
-            "line"
-          ],
-          "default": "block",
-          "description": "block = the centred stack (mark, text, actions). line = one row (was EmptyLine in Fresnel): a bare 16px glyph, the statement in text-secondary, the description after it in tertiary small text and the actions at the end, for an empty list or section that needs no page. In line the tile and media do not apply; the variant draws the outline of the row; size steps the height 40 / 44 / 48 / 48 and the actions are Button xs."
-        },
         "tone": {
           "values": [
             "neutral",
@@ -22328,7 +22190,7 @@
             "info"
           ],
           "default": "neutral",
-          "description": "Colour family of the icon tile: neutral is grey (fill-pressed); a status tone takes its wash and text."
+          "description": "Colour of the icon glyph: neutral is text-secondary; a status tone takes its -text colour."
         },
         "variant": {
           "values": [
@@ -22402,13 +22264,8 @@
           "code": "<EmptyState\n  variant=\"dashed\" media={<><Frame /><PenTool /><LayoutTemplate /></>}\n  title=\"Start from a frame\"\n  description=\"Draw a frame, drop an image, or let Caustic lay out a first screen.\"\n  actions={[\n    { label: 'Describe a screen', icon: <WandSparkles /> },\n    { label: 'Import image', icon: <ImagePlus /> },\n    { label: 'Upload file', icon: <Upload /> },\n  ]}\n/>"
         },
         {
-          "id": "empty-state-line",
-          "title": "Line layout",
-          "code": "<>\n  <EmptyState layout=\"line\" variant=\"dashed\" icon={<FolderOpen />} title=\"No metrics yet\" description=\"They appear after the first run.\" />\n  <EmptyState layout=\"line\" variant=\"dashed\" icon={<SearchX />} title=\"Could not load metrics\" actions={[{ label: 'Retry', variant: 'outline' }]} />\n</>"
-        },
-        {
           "id": "empty-state-mixed",
-          "title": "Plain, toned tile, two actions",
+          "title": "Plain, toned icon, two actions",
           "code": "<EmptyState\n  size=\"sm\" tone=\"info\"\n  icon={<Shapes />}\n  title=\"Nothing on this layer yet\"\n  description=\"Ask the agent to fill it, or draw a frame.\"\n  actions={[\n    { label: 'Ask the agent', icon: <WandSparkles /> },\n    { label: 'New frame', icon: <Frame /> },\n  ]}\n/>"
         }
       ]
@@ -23725,17 +23582,17 @@
         {
           "id": "anatomy",
           "title": "Field anatomy",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Project name\" required count=\"9 / 40\" hint=\"Shown in the share link and the browser tab.\">\n    <Input defaultValue=\"Orbit Pay\" maxLength={40} />\n  </Field>\n  <Field label=\"Website\" optional optionalLabel=\"Optional\">\n    <Input prefix={<Globe className=\"size-icon-sm\" />} placeholder=\"https://\" />\n  </Field>\n  <Field label=\"Workspace URL\" error=\"Use lowercase letters, numbers and dashes.\">\n    <Input defaultValue=\"orbit pay\" />\n  </Field>\n  <Field label=\"Workspace URL\" warning=\"Uppercase letters are lowered in the link.\">\n    <Input defaultValue=\"Orbit-Pay\" />\n  </Field>\n  <Field label=\"Workspace URL\" success=\"orbit-pay is available.\">\n    <Input defaultValue=\"orbit-pay\" suffix={<CircleCheck className=\"size-icon-sm text-success-text\" />} />\n  </Field>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Project name\" required count=\"9 / 40\" hint=\"Shown in the share link and the browser tab.\">\n    <Input defaultValue=\"Orbit Pay\" maxLength={40} />\n  </Field>\n  <Field label=\"Website\" optional optionalLabel=\"Optional\">\n    <Input prefix={<Globe className=\"size-icon-sm\" />} placeholder=\"https://\" />\n  </Field>\n  <Field label=\"Workspace URL\" error=\"Use lowercase letters, numbers and dashes.\">\n    <Input defaultValue=\"orbit pay\" />\n  </Field>\n  <Field label=\"Workspace URL\" warning=\"Uppercase letters are lowered in the link.\">\n    <Input defaultValue=\"Orbit-Pay\" />\n  </Field>\n  <Field label=\"Workspace URL\" success=\"orbit-pay is available.\">\n    <Input defaultValue=\"orbit-pay\" suffix={<CircleCheck className=\"size-icon-sm text-success-text\" />} />\n  </Field>\n</div>"
         },
         {
           "id": "variants",
           "title": "Field variants",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (\n    <Field key={v} variant={v} label={v} hint=\"The hint stays the same in every variant.\">\n      <Input defaultValue=\"Orbit Pay\" />\n    </Field>\n  ))}\n  <Field variant=\"soft\" label=\"Description\" hint=\"Textarea takes the Field variant too.\">\n    <Textarea defaultValue=\"A payments dashboard.\" rows={2} />\n  </Field>\n  <Field variant=\"soft\" label=\"Plan\" hint=\"So does Select.\">\n    <Select defaultValue=\"team\"><SelectOption value=\"team\">Team</SelectOption><SelectOption value=\"free\">Free</SelectOption></Select>\n  </Field>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (\n    <Field key={v} variant={v} label={v} hint=\"The hint stays the same in every variant.\">\n      <Input defaultValue=\"Orbit Pay\" />\n    </Field>\n  ))}\n  <Field variant=\"soft\" label=\"Description\" hint=\"Textarea takes the Field variant too.\">\n    <Textarea defaultValue=\"A payments dashboard.\" rows={2} />\n  </Field>\n  <Field variant=\"soft\" label=\"Plan\" hint=\"So does Select.\">\n    <Select defaultValue=\"team\"><SelectOption value=\"team\">Team</SelectOption><SelectOption value=\"free\">Free</SelectOption></Select>\n  </Field>\n</div>"
         },
         {
           "id": "sizes",
           "title": "Field sizes",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Small, 36\"><Input size=\"sm\" prefix={<Search className=\"size-icon-sm\" />} placeholder=\"Search\" aria-label=\"Small field\" /></Field>\n  <Field label=\"Medium, 40 (default)\"><Input prefix={<Search className=\"size-icon-sm\" />} placeholder=\"Search\" aria-label=\"Medium field\" /></Field>\n  <Field label=\"Large, 44\"><Input size=\"lg\" prefix={<Search />} placeholder=\"Search\" aria-label=\"Large field\" /></Field>\n  <div className=\"flex flex-wrap items-center gap-8\">\n    <Button variant=\"outline\" size=\"sm\" className=\"h-field-sm\">36</Button>\n    <Button variant=\"outline\" className=\"h-field-md px-14\">40</Button>\n    <Button className=\"h-field-lg rounded-md px-16\">44</Button>\n  </div>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Small, 36\"><Input size=\"sm\" prefix={<Search className=\"size-icon-sm\" />} placeholder=\"Search\" aria-label=\"Small field\" /></Field>\n  <Field label=\"Medium, 40 (default)\"><Input prefix={<Search className=\"size-icon-sm\" />} placeholder=\"Search\" aria-label=\"Medium field\" /></Field>\n  <Field label=\"Large, 44\"><Input size=\"lg\" prefix={<Search />} placeholder=\"Search\" aria-label=\"Large field\" /></Field>\n  <div className=\"flex flex-wrap items-center gap-8\">\n    <Button variant=\"outline\" size=\"sm\" className=\"h-field-sm\">36</Button>\n    <Button variant=\"outline\" className=\"h-field-md px-14\">40</Button>\n    <Button className=\"h-field-lg rounded-md px-16\">44</Button>\n  </div>\n</div>"
         }
       ]
     },
@@ -24155,7 +24012,7 @@
         {
           "id": "file-upload",
           "title": "File upload · dropzone, progress, error",
-          "code": "const rows: Record<FileUploadItem['status'], FileUploadItem> = {\n  uploading: { id: 'u1', name: 'hero-photo.avif', status: 'uploading', progress: 64, description: '2.6 of 4.1 MB · 4s left' },\n  done: { id: 'd1', name: 'brand-guidelines.pdf', status: 'done', description: '1.2 MB · Uploaded' },\n  warning: { id: 'w1', name: 'pitch-deck.pdf', status: 'warning', description: 'Uploaded · 2 fonts were replaced.' },\n  error: { id: 'e1', name: 'export-final-final.fig', status: 'error', description: '72 MB is over the 50 MB limit.' },\n};\n\nconst hint = 'PNG, SVG, PDF or Figma file · up to 50 MB';\n\n<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)+var(--cs-size-control-xl))] gap-16\">\n  <FileUpload hint={hint} files={[rows.uploading, rows.done, rows.warning, rows.error]} />\n</div>"
+          "code": "const rows: Record<FileUploadItem['status'], FileUploadItem> = {\n  uploading: { id: 'u1', name: 'hero-photo.avif', status: 'uploading', progress: 64, description: '2.6 of 4.1 MB · 4s left' },\n  done: { id: 'd1', name: 'brand-guidelines.pdf', status: 'done', description: '1.2 MB · Uploaded' },\n  warning: { id: 'w1', name: 'pitch-deck.pdf', status: 'warning', description: 'Uploaded · 2 fonts were replaced.' },\n  error: { id: 'e1', name: 'export-final-final.fig', status: 'error', description: '72 MB is over the 50 MB limit.' },\n};\n\nconst hint = 'PNG, SVG, PDF or Figma file · up to 50 MB';\n\n<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)+var(--spacing-control-xl))] gap-16\">\n  <FileUpload hint={hint} files={[rows.uploading, rows.done, rows.warning, rows.error]} />\n</div>"
         }
       ]
     },
@@ -28843,7 +28700,7 @@
         {
           "id": "input-variants",
           "title": "Input variants",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Email\"><Input type=\"email\" defaultValue=\"mina@orbit.co\" prefix={<Mail className=\"size-icon-sm\" />} /></Field>\n  <Field label=\"Custom domain\"><Input addons prefix=\"https://\" suffix=\".co\" defaultValue=\"design.orbit\" /></Field>\n  <Field label=\"Password\" success=\"Strong · 10 characters\">\n    <Input type=\"password\" defaultValue=\"lagoon-205\" prefix={<Lock className=\"size-icon-sm\" />} suffix={<IconButton label=\"Show password\" size=\"xs\"><Eye /></IconButton>} />\n  </Field>\n  <Field label=\"Search\">\n    <Input defaultValue=\"button\" prefix={<Search className=\"size-icon-sm\" />} suffix={<><IconButton label=\"Clear\" size=\"xs\"><CircleX /></IconButton><Kbd>⌘K</Kbd></>} />\n  </Field>\n  <div className=\"grid grid-cols-[auto_1fr] items-end gap-16\">\n    <Field label=\"Seats\"><NumberStepper defaultValue={8} /></Field>\n    <Field label=\"Budget\"><Input defaultValue=\"2,400\" prefix=\"$\" suffix=\"/ month\" /></Field>\n  </div>\n  <div className=\"grid gap-16\">\n    <Field label=\"Read-only\"><Input readOnly defaultValue=\"ws_8f2a91\" aria-label=\"Workspace ID\" suffix={<IconButton label=\"Copy\" size=\"xs\"><Copy /></IconButton>} /></Field>\n    <Field label=\"Disabled\"><Input disabled defaultValue=\"Locked by admin\" aria-label=\"Disabled field\" /></Field>\n  </div>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Email\"><Input type=\"email\" defaultValue=\"mina@orbit.co\" prefix={<Mail className=\"size-icon-sm\" />} /></Field>\n  <Field label=\"Custom domain\"><Input addons prefix=\"https://\" suffix=\".co\" defaultValue=\"design.orbit\" /></Field>\n  <Field label=\"Password\" success=\"Strong · 10 characters\">\n    <Input type=\"password\" defaultValue=\"lagoon-205\" prefix={<Lock className=\"size-icon-sm\" />} suffix={<IconButton label=\"Show password\" size=\"xs\"><Eye /></IconButton>} />\n  </Field>\n  <Field label=\"Search\">\n    <Input defaultValue=\"button\" prefix={<Search className=\"size-icon-sm\" />} suffix={<><IconButton label=\"Clear\" size=\"xs\"><CircleX /></IconButton><Kbd>⌘K</Kbd></>} />\n  </Field>\n  <div className=\"grid grid-cols-[auto_1fr] items-end gap-16\">\n    <Field label=\"Seats\"><NumberStepper defaultValue={8} /></Field>\n    <Field label=\"Budget\"><Input defaultValue=\"2,400\" prefix=\"$\" suffix=\"/ month\" /></Field>\n  </div>\n  <div className=\"grid gap-16\">\n    <Field label=\"Read-only\"><Input readOnly defaultValue=\"ws_8f2a91\" aria-label=\"Workspace ID\" suffix={<IconButton label=\"Copy\" size=\"xs\"><Copy /></IconButton>} /></Field>\n    <Field label=\"Disabled\"><Input disabled defaultValue=\"Locked by admin\" aria-label=\"Disabled field\" /></Field>\n  </div>\n</div>"
         },
         {
           "id": "inspector-fields",
@@ -28853,7 +28710,7 @@
         {
           "id": "input-group-addons",
           "title": "Input · add-ons (was InputGroup)",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Custom domain\"><Input addons prefix=\"https://\" suffix=\".co\" defaultValue=\"design.orbit\" /></Field>\n  <Field label=\"URL\"><Input addons prefix=\"caustic.app/\" defaultValue=\"orbit\" /></Field>\n  <Field label=\"Link\">\n    <Input addons aria-label=\"Link\" prefix=\"caustic.app/\" defaultValue=\"orbit/pricing\" suffix={<button type=\"button\" className=\"inline-flex items-center gap-6 text-body font-medium text-text [&_svg]:size-icon-sm\"><Copy />Copy</button>} />\n  </Field>\n  <Field label=\"Version\" required error=\"0.4.0 is already published.\"><Input addons prefix=\"v\" defaultValue=\"0.4.0\" /></Field>\n  <div className=\"grid grid-cols-2 gap-16\">\n    <Field label=\"Small\"><Input addons size=\"sm\" prefix=\"https://\" defaultValue=\"orbit.co\" /></Field>\n    <Field label=\"Disabled\"><Input addons disabled prefix=\"https://\" suffix=\".co\" defaultValue=\"orbit\" /></Field>\n  </div>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Custom domain\"><Input addons prefix=\"https://\" suffix=\".co\" defaultValue=\"design.orbit\" /></Field>\n  <Field label=\"URL\"><Input addons prefix=\"caustic.app/\" defaultValue=\"orbit\" /></Field>\n  <Field label=\"Link\">\n    <Input addons aria-label=\"Link\" prefix=\"caustic.app/\" defaultValue=\"orbit/pricing\" suffix={<button type=\"button\" className=\"inline-flex items-center gap-6 text-body font-medium text-text [&_svg]:size-icon-sm\"><Copy />Copy</button>} />\n  </Field>\n  <Field label=\"Version\" required error=\"0.4.0 is already published.\"><Input addons prefix=\"v\" defaultValue=\"0.4.0\" /></Field>\n  <div className=\"grid grid-cols-2 gap-16\">\n    <Field label=\"Small\"><Input addons size=\"sm\" prefix=\"https://\" defaultValue=\"orbit.co\" /></Field>\n    <Field label=\"Disabled\"><Input addons disabled prefix=\"https://\" suffix=\".co\" defaultValue=\"orbit\" /></Field>\n  </div>\n</div>"
         }
       ]
     },
@@ -35877,7 +35734,7 @@
             "info"
           ],
           "default": "neutral",
-          "description": "Status colour. soft and subtle take the tone wash; solid, subtle and outline take the tone edge. States win over it: focus, invalid, locked, reserved and disabled draw as before."
+          "description": "Status colour. soft and subtle take the tone wash; solid, subtle and outline take the tone edge. States win over it: invalid, locked, reserved and disabled draw as before; focus keeps the tone edge and adds the ring."
         },
         "variant": {
           "values": [
@@ -36444,7 +36301,7 @@
           "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
           "default": "neutral",
           "required": false,
-          "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Focus, invalid and disabled win over it.",
+          "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Invalid and disabled win over it; focus keeps it and adds the ring.",
           "values": [
             "neutral",
             "accent",
@@ -36679,7 +36536,7 @@
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
             "default": "neutral",
             "required": false,
-            "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Focus, invalid and disabled win over it.",
+            "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Invalid and disabled win over it; focus keeps it and adds the ring.",
             "values": [
               "neutral",
               "success",
@@ -36721,7 +36578,7 @@
             "agent"
           ],
           "default": "neutral",
-          "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Focus, invalid and disabled win over it."
+          "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Invalid and disabled win over it; focus keeps it and adds the ring."
         },
         "variant": {
           "values": [
@@ -36813,7 +36670,7 @@
         {
           "id": "otp-input",
           "title": "OTP input · 6 digits",
-          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] justify-items-start gap-16\">\n  <Field group label=\"Verification code\" hint={<>Sent to mina@orbit.co · <a href=\"#\" className=\"text-text\">Resend in 0:42</a></>}>\n    <OtpInput defaultValue=\"42\" separatorAfter={3} />\n  </Field>\n</div>"
+          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] justify-items-start gap-16\">\n  <Field group label=\"Verification code\" hint={<>Sent to mina@orbit.co · <a href=\"#\" className=\"text-text\">Resend in 0:42</a></>}>\n    <OtpInput defaultValue=\"42\" separatorAfter={3} />\n  </Field>\n</div>"
         }
       ]
     },
@@ -38250,7 +38107,7 @@
           "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
           "default": "neutral",
           "required": false,
-          "description": "Colour of the field edge (solid, outline) or fill (soft). Focus, invalid and disabled win over it.",
+          "description": "Colour of the field edge (solid, outline) or fill (soft). Invalid and disabled win over it; focus keeps it and adds the ring.",
           "values": [
             "neutral",
             "success",
@@ -38263,7 +38120,7 @@
           "type": "'solid' | 'soft' | 'outline' | 'ghost'",
           "default": "outline",
           "required": false,
-          "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, surface.base while focused, on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
+          "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
           "values": [
             "solid",
             "soft",
@@ -38416,7 +38273,7 @@
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
             "default": "neutral",
             "required": false,
-            "description": "Colour of the field edge (solid, outline) or fill (soft). Focus, invalid and disabled win over it.",
+            "description": "Colour of the field edge (solid, outline) or fill (soft). Invalid and disabled win over it; focus keeps it and adds the ring.",
             "values": [
               "neutral",
               "success",
@@ -38429,7 +38286,7 @@
             "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
             "default": "outline",
             "required": false,
-            "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, surface.base while focused, on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
+            "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
             "values": [
               "solid",
               "soft",
@@ -38449,7 +38306,7 @@
             "info"
           ],
           "default": "neutral",
-          "description": "Colour of the field edge (solid, outline) or fill (soft). Focus, invalid and disabled win over it."
+          "description": "Colour of the field edge (solid, outline) or fill (soft). Invalid and disabled win over it; focus keeps it and adds the ring."
         },
         "variant": {
           "values": [
@@ -38459,7 +38316,7 @@
             "ghost"
           ],
           "default": "outline",
-          "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, surface.base while focused, on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4)."
+          "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4)."
         },
         "radius": {
           "values": [
@@ -38500,7 +38357,7 @@
         "notes": [
           "Wrap in Field so the label, hint and error are wired (aria-labelledby / aria-describedby).",
           "The trailing indicator and a leading icon are aria-hidden.",
-          "The focus edge is the field edge (focus-field on the box), not an outer ring."
+          "The focus ring is the standard one (--cs-focus) on the box, as Input and Textarea, with the edge the box rests on."
         ]
       },
       "flags": {
@@ -44102,7 +43959,7 @@
         }
       ],
       "guidance": [
-        "Sheet is Dialog with placement right, left or bottom; use whichever name reads better.",
+        "Sheet is the edge-attached sibling of Dialog (right, left or bottom); Dialog itself is always centred.",
         "padding (sm, md, lg) sets the inset of the header, body and footer; the footer stays pinned to the bottom of a right or left sheet.",
         "The bottom-sheet grabber is decorative; it does not drag."
       ],
@@ -49233,7 +49090,7 @@
         {
           "id": "tag-input",
           "title": "Tag input",
-          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16\">\n  <Field label=\"Keywords\" hint=\"The agent uses keywords to find related frames.\">\n    <TagInput defaultValue={['pricing', 'checkout', 'dark mode']} placeholder=\"Add keyword\" />\n  </Field>\n</div>"
+          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16\">\n  <Field label=\"Keywords\" hint=\"The agent uses keywords to find related frames.\">\n    <TagInput defaultValue={['pricing', 'checkout', 'dark mode']} placeholder=\"Add keyword\" />\n  </Field>\n</div>"
         }
       ]
     },
@@ -50070,7 +49927,7 @@
         {
           "id": "textarea",
           "title": "Textarea with a counter",
-          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16\">\n  <Field label=\"Description\" count=\"58 / 200\" hint=\"Shown to the agent as guidance when it edits this component.\">\n    <Textarea maxLength={200} rows={3} defaultValue=\"Primary call to action. Use once per view, never stacked.\" />\n  </Field>\n</div>"
+          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16\">\n  <Field label=\"Description\" count=\"58 / 200\" hint=\"Shown to the agent as guidance when it edits this component.\">\n    <Textarea maxLength={200} rows={3} defaultValue=\"Primary call to action. Use once per view, never stacked.\" />\n  </Field>\n</div>"
         }
       ]
     },

@@ -34,7 +34,7 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - `dot-orb`, `drawn-check`, `kind-glyph`는 컴포넌트가 아니라 아이콘이다. `packages/react/src/icons/`로 옮겼고 `@caustic/react/icons`에서 import한다(`DotOrb`, `ProgressOrb`, `DrawnCheck`, `KindGlyph`). 체크박스의 체크 그리기(`draw`)는 그대로 지원한다.
 - `kind-tile`은 `IconButton`으로 대체했다. `IconButton`의 soft, subtle, solid 면이 kind-tile의 색(카테고리 면과 잉크)을 쓴다. 종류별 색(`inject` 등)은 아이콘 쪽 `KindGlyph`의 몫이다.
 - `info-tip`은 `IconButton`(`size="xs"`, `Info` 아이콘)에 `Tooltip`을 씌우는 방식으로 대체했다.
-- `confirm-dialog`는 `Dialog kind="alert"`로 대체했다.
+- `confirm-dialog`는 제목, 설명, 하단 버튼을 갖춘 `Dialog`로 대체했다(`kind`와 `placement`는 3차 검토에서 없앴고, 가장자리 배치는 `sheet`가 맡는다).
 - `form-layout`은 지웠다. 폼은 그때그때 `Field`를 `gap`으로 쌓아 만든다.
 - 카테고리 색 표(`category.ts`)는 `packages/react/src/lib/category.ts`로 옮겼다.
 

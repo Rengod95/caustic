@@ -1,5 +1,4 @@
 'use client';
-import * as AD from '@radix-ui/react-alert-dialog';
 import * as D from '@radix-ui/react-dialog';
 import { X } from '../../icons/index.ts';
 import { createContext, use, type ComponentProps, type ReactNode } from 'react';
@@ -7,16 +6,16 @@ import { cn } from '../../lib/cn.ts';
 import type { BlockRadius2, Shadow2 } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { ToneScopeContext } from '../../lib/tone-scope.ts';
-import { Button } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
   dialogBodyVariants, dialogDescriptionVariants, dialogFooterVariants, dialogHeaderVariants, dialogTitleVariants, dialogVariants, type EdgePad,
 } from './dialog.variants.ts';
 
 export type DialogPlacement = 'center' | 'right' | 'left' | 'bottom';
-/** Inset of the header, body and footer bands of an edge placement: sm 12, md 16, lg 20. Unset follows size (xs 10, sm 12, md 14, lg 16). */
+/** Inset step. Dialog compact frame: sm 10, md 12 (default), lg 16. Dialog sectioned frame: sm 12, md 16 (default), lg 20. Sheet: sm 12, md 16, lg 20 (unset follows size). */
 export type DialogPadding = 'sm' | 'md' | 'lg';
-const padStep: Record<DialogPadding, EdgePad> = { sm: '12', md: '16', lg: '20' };
+const edgePadStep: Record<DialogPadding, EdgePad> = { sm: '12', md: '16', lg: '20' };
+const compactPadStep: Record<DialogPadding, EdgePad> = { sm: '10', md: '12', lg: '16' };
 const sizePad: Record<DialogSize, EdgePad> = { xs: '10', sm: '12', md: '14', lg: '16' };
 type DialogSize = 'xs' | 'sm' | 'md' | 'lg';
 
@@ -26,32 +25,29 @@ interface DialogContextValue {
   placement: DialogPlacement;
   frame: Frame;
   size: DialogSize;
-  pad: EdgePad;
-  kind: 'dialog' | 'alert';
+  /** Undefined = the frame default (centre) or the size step (edge). */
+  pad: EdgePad | undefined;
   dividers: boolean;
-  /** A portal-mode alert is a Radix AlertDialog: its parts must be the AlertDialog parts. */
-  alertPortal: boolean;
   icon: ReactNode;
   showClose: boolean;
   closeLabel: string | undefined;
 }
 const DialogContext = createContext<DialogContextValue>({
-  placement: 'center', frame: 'compact', size: 'md', pad: '14', kind: 'dialog', dividers: false, alertPortal: false, icon: null, showClose: false, closeLabel: undefined,
+  placement: 'center', frame: 'compact', size: 'md', pad: undefined, dividers: false, icon: null, showClose: false, closeLabel: undefined,
 });
 
 export interface DialogProps extends Omit<ComponentProps<typeof D.Content>, 'children' | 'title'> {
-  /** Where the surface sits: center (a dialog), right or left (a side sheet) or bottom (a bottom sheet with the grabber). */
-  placement?: DialogPlacement;
-  /** dialog = Radix Dialog; alert = role alertdialog (Radix AlertDialog in portal mode: no outside-press dismissal), danger icon tile. */
-  kind?: 'dialog' | 'alert';
   /**
-   * Centre: the width step (compact xs 280 with the compact inset, sm 320; sectioned xs 320, sm 380; md 480, lg 640).
-   * Edge: steps the band padding, the body gap and the title.
+   * The width step (compact xs 280 with the compact inset, sm 320; sectioned xs 320, sm 380; md 480, lg 640).
+   * On a Sheet it steps the band padding, the body gap and the title.
    */
   size?: DialogSize | undefined;
-  /** Edge placements: inset of the header, body and footer (sm 12, md 16, lg 20). Unset follows size. */
+  /**
+   * Inset of the surface (compact frame: sm 10, md 12, lg 16) or of its header, body and footer bands (sectioned frame:
+   * sm 12, md 16, lg 20). Unset = md.
+   */
   padding?: DialogPadding | undefined;
-  /** Corner radius of every corner; unset keeps the placement radius (centre, right and left lg, bottom xl on top and lg below). */
+  /** Corner radius of every corner; unset keeps lg (a bottom Sheet xl on top and lg below). */
   radius?: BlockRadius2 | undefined;
   /** Height shadow of the surface; unset = lg. */
   shadow?: Shadow2 | undefined;
@@ -68,11 +64,11 @@ export interface DialogProps extends Omit<ComponentProps<typeof D.Content>, 'chi
   title?: ReactNode;
   /** Header supporting text (with title). */
   description?: ReactNode;
-  /** Icon in the tile before the title: muted for kind="dialog", danger wash for kind="alert". */
+  /** Icon in the muted tile before the title. */
   icon?: ReactNode;
   /** Footer content (buttons, an optional flex-1 spacer). */
   footer?: ReactNode;
-  /** Render in place, open, without portal and overlay (docs, previews, embedded flows). Edge placements sit absolutely in the nearest positioned ancestor. */
+  /** Render in place, open, without portal and overlay (docs, previews, embedded flows). */
   inline?: boolean;
   /** Show the close button (top-right in the compact frame, at the end of the header otherwise). */
   showClose?: boolean;
@@ -86,30 +82,39 @@ export interface DialogProps extends Omit<ComponentProps<typeof D.Content>, 'chi
 const overlayClass = 'fixed inset-0 z-60 bg-scrim data-[state=open]:animate-enter-dialog data-[state=closed]:animate-exit';
 
 /**
- * Opaque raised dialog. Without title it is the compact stack you compose with DialogHeader/Title/Description/Footer.
- * With title (and always at an edge) it is sectioned: header band, scrolling DialogBody, footer band.
+ * Opaque raised dialog, centred. Without title it is the compact stack you compose with DialogHeader/Title/Description/Footer.
+ * With title it is sectioned: header band, scrolling DialogBody, footer band.
  */
-export function Dialog({
-  open, defaultOpen, onOpenChange, modal = true, placement = 'center', kind = 'dialog', trigger, size, padding, radius, shadow,
+export function Dialog(props: DialogProps) {
+  return <DialogSurface {...props} placement="center" />;
+}
+
+export interface DialogSurfaceProps extends DialogProps {
+  placement?: DialogPlacement;
+}
+
+/** The shared surface behind Dialog (centre) and Sheet (right, left, bottom). Not part of the public API: use Dialog or Sheet. */
+export function DialogSurface({
+  open, defaultOpen, onOpenChange, modal = true, placement = 'center', trigger, size, padding, radius, shadow,
   dividers = false, title, description, icon, footer, inline = false, showClose = false, closeLabel, className, children,
   onOpenAutoFocus, onFocusOutside, onInteractOutside, onPointerDownOutside, ...props
-}: DialogProps) {
+}: DialogSurfaceProps) {
   const frame: Frame = placement !== 'center' || title != null ? 'sectioned' : 'compact';
-  const alert = kind === 'alert';
-  const alertPortal = alert && !inline;
   const edge = placement !== 'center';
-  const ctx: DialogContextValue = { placement, frame, size: size ?? 'md', pad: padding != null ? padStep[padding] : sizePad[size ?? 'md'], kind, dividers, alertPortal, icon, showClose, closeLabel };
+  const pad: EdgePad | undefined = edge
+    ? (padding != null ? edgePadStep[padding] : sizePad[size ?? 'md'])
+    : (padding != null ? (frame === 'compact' ? compactPadStep[padding] : edgePadStep[padding]) : undefined);
+  const ctx: DialogContextValue = { placement, frame, size: size ?? 'md', pad, dividers, icon, showClose, closeLabel };
   // An inline dialog is part of the page: it does not steal focus on mount and does not close when focus or pointer
   // moves elsewhere. Escape and close controls still close it.
   const keep = (e: Event) => e.preventDefault();
-  const Close = alertPortal ? AD.Cancel : D.Close;
+  const Close = D.Close;
 
   const surface = {
-    'data-placement': placement, 'data-kind': kind, 'data-size': size ?? 'md',
-    ...(alert && inline ? { role: 'alertdialog' } : {}),
+    'data-placement': placement, 'data-size': size ?? 'md',
     ...(title != null && description == null ? { 'aria-describedby': undefined } : {}),
     className: cn(
-      dialogVariants({ placement, frame, kind, size, radius, shadow }),
+      dialogVariants({ placement, frame, size, radius, shadow, pad: frame === 'compact' ? pad : undefined }),
       placement === 'center' && (inline ? 'relative' : 'fixed left-1/2 top-1/2 z-60 w-[calc(100%-var(--cs-space-32))] max-h-[calc(100%-var(--cs-space-32))] -translate-x-1/2 -translate-y-1/2'),
       edge && (inline ? 'absolute' : 'fixed'),
       (placement === 'right' || placement === 'left') && (inline ? 'w-[56%]' : 'w-sheet-md max-w-[calc(100%-var(--cs-space-20))]'),
@@ -136,17 +141,6 @@ export function Dialog({
     </DialogContext>
   );
 
-  if (alertPortal) {
-    return (
-      <AD.Root {...defined({ open, defaultOpen, onOpenChange })}>
-        {trigger != null && <AD.Trigger asChild>{trigger}</AD.Trigger>}
-        <AD.Portal>
-          <AD.Overlay data-slot="dialog-overlay" className={overlayClass} />
-          <AD.Content data-slot="dialog" {...defined({ onOpenAutoFocus })} {...surface}><ToneScopeContext value={null}>{content}</ToneScopeContext></AD.Content>
-        </AD.Portal>
-      </AD.Root>
-    );
-  }
   const body = (
     <D.Content
       data-slot="dialog"
@@ -174,19 +168,9 @@ export function Dialog({
   );
 }
 
-/** Closes the dialog. In kind="alert" it is the least destructive action and gets the first focus. */
+/** Closes the dialog. Wrap a footer Button with asChild. */
 export function DialogClose(props: ComponentProps<typeof D.Close>) {
-  return use(DialogContext).alertPortal ? <AD.Cancel {...props} /> : <D.Close {...props} />;
-}
-
-/** The destructive confirm of kind="alert": Button tone="danger" variant="solid" size="sm". Closes the dialog. */
-export function DialogAction({ children, ...props }: Omit<ComponentProps<typeof Button>, 'asChild' | 'tone' | 'variant' | 'size'>) {
-  const Close = use(DialogContext).alertPortal ? AD.Action : D.Close;
-  return (
-    <Close asChild>
-      <Button data-slot="dialog-action" tone="danger" variant="solid" size="sm" {...props}>{children}</Button>
-    </Close>
-  );
+  return <D.Close {...props} />;
 }
 
 /**
@@ -196,10 +180,9 @@ export function DialogAction({ children, ...props }: Omit<ComponentProps<typeof 
 export function DialogHeader({ className, children, ...props }: ComponentProps<'div'>) {
   const ctx = use(DialogContext);
   if (ctx.frame === 'compact') return <div data-slot="dialog-header" className={cn('grid gap-4', className)} {...props}>{children}</div>;
-  const alert = ctx.kind === 'alert';
   return (
     <div data-slot="dialog-header" className={cn(dialogHeaderVariants({ placement: ctx.placement, dividers: ctx.dividers, size: ctx.size, pad: ctx.pad }), className)} {...props}>
-      {ctx.icon != null && <span data-slot="dialog-icon" aria-hidden className={cn('inline-grid size-control-xl shrink-0 place-items-center rounded-md [&_svg]:size-icon-lg', alert ? 'bg-danger-wash text-danger-text' : 'bg-surface-muted text-text-secondary')}>{ctx.icon}</span>}
+      {ctx.icon != null && <span data-slot="dialog-icon" aria-hidden className={'inline-grid size-control-xl shrink-0 place-items-center rounded-md bg-surface-muted text-text-secondary [&_svg]:size-icon-lg'}>{ctx.icon}</span>}
       <div data-slot="dialog-heading" className="grid min-w-0 flex-1 gap-4">{children}</div>
       {ctx.showClose && (
         <DialogClose asChild>
@@ -212,14 +195,12 @@ export function DialogHeader({ className, children, ...props }: ComponentProps<'
 
 export function DialogTitle({ className, ...props }: ComponentProps<typeof D.Title>) {
   const ctx = use(DialogContext);
-  const Title = ctx.alertPortal ? AD.Title : D.Title;
-  return <Title data-slot="dialog-title" className={cn(dialogTitleVariants({ placement: ctx.placement, frame: ctx.frame, size: ctx.size }), className)} {...props} />;
+  return <D.Title data-slot="dialog-title" className={cn(dialogTitleVariants({ placement: ctx.placement, frame: ctx.frame, size: ctx.size }), className)} {...props} />;
 }
 
 export function DialogDescription({ className, ...props }: ComponentProps<typeof D.Description>) {
   const ctx = use(DialogContext);
-  const Description = ctx.alertPortal ? AD.Description : D.Description;
-  return <Description data-slot="dialog-description" className={cn(dialogDescriptionVariants({ placement: ctx.placement, frame: ctx.frame }), className)} {...props} />;
+  return <D.Description data-slot="dialog-description" className={cn(dialogDescriptionVariants({ placement: ctx.placement, frame: ctx.frame }), className)} {...props} />;
 }
 
 /** Scrolling body between the header and the footer. */

@@ -1,12 +1,13 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
-// One surface, three placements and two frames (round 3: Modal folded in, Sheet became a preset over placement).
+// One surface, shared by Dialog (centre only) and Sheet (right, left, bottom), and two frames. The placement axis is internal:
+// Dialog has no placement prop (round 3), Sheet passes it through DialogSurface.
 // - frame "compact": the parts-only centred dialog (padded stack, 10px gap); width steps 280 · 320 · 480 · 640.
 // - frame "sectioned": header, scrolling body and footer bands. Used when the title prop is given (the former Modal,
 //   width steps 320 · 380 · 480 · 640) and always for the edge placements (the former Sheet).
-// The frame is not a prop; Dialog derives it (placement !== 'center' || title given).
+// The frame is not a prop; DialogSurface derives it (placement !== 'center' || title given).
 // Foundation 2.0: the surface is opaque (surface-raised) and lifted by one height shadow (axis shadow: none, sm, md, lg;
-// lg default). Axes: placement, kind, size, radius, shadow. radius unset keeps the placement radius (centre and right: lg
+// lg default). Axes: placement, size, radius, shadow, pad. radius unset keeps the placement radius (centre and right: lg
 // on every corner; bottom: xl top corners, lg bottom corners); another key rounds every corner with that token.
 // The radius variant comes after placement so an explicit key wins (tailwind-merge in cn).
 export const dialogVariants = cva(
@@ -22,7 +23,8 @@ export const dialogVariants = cva(
         bottom: 'z-60 inset-x-8 bottom-8 max-h-[70dvh] rounded-t-xl rounded-b-lg data-[state=open]:animate-enter-panel data-[state=closed]:animate-exit-panel enter-from-bottom',
       },
       frame: { compact: 'grid gap-10 px-inset-compact-x py-inset-compact-y', sectioned: 'flex flex-col overflow-hidden' },
-      kind: { dialog: '', alert: '' },
+      // Compact frame inset set by the padding prop (unset keeps the compact inset). Declared after frame and the xs compound so it wins.
+      pad: { '10': '', '12': '', '14': '', '16': '', '20': '' },
       size: { xs: '', sm: '', md: '', lg: '' },
       radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
       shadow: { none: 'shadow-none', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
@@ -35,8 +37,11 @@ export const dialogVariants = cva(
       { placement: 'center', frame: 'sectioned', size: 'sm', className: 'max-w-modal-sm' },
       { placement: 'center', size: 'md', className: 'max-w-dialog-md' },
       { placement: 'center', size: 'lg', className: 'max-w-dialog-lg' },
+      { placement: 'center', frame: 'compact', pad: '10', className: 'px-10 py-10' },
+      { placement: 'center', frame: 'compact', pad: '12', className: 'px-12 py-12' },
+      { placement: 'center', frame: 'compact', pad: '16', className: 'px-16 py-16' },
     ],
-    defaultVariants: { placement: 'center', frame: 'compact', kind: 'dialog', size: 'md', shadow: 'lg' },
+    defaultVariants: { placement: 'center', frame: 'compact', size: 'md', shadow: 'lg' },
   },
 );
 export type DialogVariantProps = VariantProps<typeof dialogVariants>;
@@ -59,6 +64,10 @@ export const dialogHeaderVariants = cva('flex shrink-0', {
   },
   compoundVariants: [
     { placement: 'center', dividers: true, className: 'border-b pb-14' },
+    // Centre: the padding prop (unset keeps 16). Body and footer bottoms sit two steps under it.
+    { placement: 'center', pad: '12', className: 'px-12 pt-12' },
+    { placement: 'center', pad: '16', className: 'px-16 pt-16' },
+    { placement: 'center', pad: '20', className: 'px-20 pt-20' },
     // Edge: the title sits one gutter above the content (header bottom half + body top half), never more.
     { placement: edge, dividers: false, pad: '10', className: 'px-10 pt-10 pb-5' },
     { placement: edge, dividers: false, pad: '12', className: 'px-12 pt-12 pb-6' },
@@ -122,6 +131,9 @@ export const dialogBodyVariants = cva('grid min-h-0 overflow-y-auto', {
   },
   compoundVariants: [
     { placement: 'center', frame: 'sectioned', className: 'gap-12 px-16 pb-14' },
+    { placement: 'center', frame: 'sectioned', pad: '12', className: 'px-12 pb-10' },
+    { placement: 'center', frame: 'sectioned', pad: '16', className: 'px-16 pb-14' },
+    { placement: 'center', frame: 'sectioned', pad: '20', className: 'px-20 pb-18' },
     { placement: 'center', frame: 'sectioned', dividers: false, className: 'pt-20' },
     { placement: 'center', frame: 'sectioned', dividers: true, className: 'pt-14' },
     { placement: edge, size: 'xs', className: 'gap-8' },
@@ -157,6 +169,9 @@ export const dialogFooterVariants = cva('flex items-center justify-end gap-8 [&>
   },
   compoundVariants: [
     { placement: 'center', frame: 'sectioned', className: 'shrink-0 px-16 pb-14' },
+    { placement: 'center', frame: 'sectioned', pad: '12', className: 'px-12 pb-10' },
+    { placement: 'center', frame: 'sectioned', pad: '16', className: 'px-16 pb-14' },
+    { placement: 'center', frame: 'sectioned', pad: '20', className: 'px-20 pb-18' },
     { placement: 'center', frame: 'sectioned', dividers: false, className: 'pt-16' },
     { placement: 'center', frame: 'sectioned', dividers: true, className: 'border-t pt-14' },
     { placement: edge, dividers: false, pad: '10', className: 'px-10 pt-5 pb-10' },

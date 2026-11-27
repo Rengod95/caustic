@@ -1,15 +1,10 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
-// Empty state (FOUNDATION 2.0, D8). Three groups stacked one gap apart: the mark (icon tile or media), the text (title and
+// Empty state (FOUNDATION 2.0, D8). Three groups stacked one gap apart: the mark (icon or media), the text (title and
 // description) and the actions. The one variant axis is the region's outline: plain (default, as Fresnel draws it: no outline,
-// no fill) or dashed. The icon tile is a single soft tile; tone colours it.
-export const emptyStateVariants = cva('animate-enter w-full', {
+// no fill) or dashed. The icon is a bare glyph (no tile); tone colours it.
+export const emptyStateVariants = cva('animate-enter grid w-full justify-items-center px-16 text-center', {
   variants: {
-    // block = the centred stack (default); line = one dashed row: icon, text and actions on a single line (C12 EmptyLine, gap #8).
-    layout: {
-      block: 'grid justify-items-center px-16 text-center',
-      line: 'flex flex-wrap items-center text-start',
-    },
     // plain = no outline or fill (default); dashed = 1px dashed border-strong outline inside the edge.
     variant: {
       plain: '',
@@ -24,35 +19,29 @@ export const emptyStateVariants = cva('animate-enter w-full', {
     size: { xs: '', sm: '', md: '', lg: '' },
   },
   compoundVariants: [
-    { layout: 'block', size: 'xs', className: 'gap-8 px-12 py-12' },
-    { layout: 'block', size: 'sm', className: 'gap-12 py-20' },
-    { layout: 'block', size: 'md', className: 'gap-16 py-28' },
-    { layout: 'block', size: 'lg', className: 'gap-20 py-40' },
-    // Line: min height 40 / 44 / 48 / 48; md is the one-row dashed line of the Fresnel craft sections.
-    { layout: 'line', size: 'xs', className: 'min-h-control-xl gap-8 px-12 py-6' },
-    { layout: 'line', size: 'sm', className: 'min-h-field-lg gap-10 px-14 py-8' },
-    { layout: 'line', size: 'md', className: 'min-h-control-2xl gap-12 px-16 py-8' },
-    { layout: 'line', size: 'lg', className: 'min-h-control-2xl gap-12 px-16 py-14' },
+    { size: 'xs', className: 'gap-8 px-12 py-12' },
+    { size: 'sm', className: 'gap-12 py-20' },
+    { size: 'md', className: 'gap-16 py-28' },
+    { size: 'lg', className: 'gap-20 py-40' },
   ],
-  defaultVariants: { layout: 'block', variant: 'plain', radius: 'md', size: 'md' },
+  defaultVariants: { variant: 'plain', radius: 'md', size: 'md' },
 });
 
-// The icon tile: a square box centred on its glyph (D8 6). Glyph is half the tile: icon-md in 32, icon-lg in 40, icon-xl in 48.
-// One soft tile: grey (fill-pressed) when neutral, the tone wash with its text otherwise.
-export const emptyStateIcon = cva('inline-flex flex-none items-center justify-center rounded-md bg-fill-pressed text-text-secondary', {
+// The icon: a bare glyph, no tile or fill behind it (round 3). icon-md at xs, icon-lg at sm, icon-xl at md and lg. The tone colours it.
+export const emptyStateIcon = cva('inline-flex flex-none items-center justify-center', {
   variants: {
     size: {
-      xs: 'size-control-lg [&_svg]:size-icon-md',
-      sm: 'size-control-xl [&_svg]:size-icon-lg',
-      md: 'size-control-2xl [&_svg]:size-icon-xl',
-      lg: 'size-control-2xl [&_svg]:size-icon-xl',
+      xs: 'size-icon-md [&_svg]:size-icon-md',
+      sm: 'size-icon-lg [&_svg]:size-icon-lg',
+      md: 'size-icon-xl [&_svg]:size-icon-xl',
+      lg: 'size-icon-xl [&_svg]:size-icon-xl',
     },
     tone: {
-      neutral: '',
-      success: 'bg-success-wash text-success-text',
-      warning: 'bg-warning-wash text-warning-text',
-      danger: 'bg-danger-wash text-danger-text',
-      info: 'bg-info-wash text-info-text',
+      neutral: 'text-text-secondary',
+      success: 'text-success-text',
+      warning: 'text-warning-text',
+      danger: 'text-danger-text',
+      info: 'text-info-text',
     },
   },
   defaultVariants: { size: 'md', tone: 'neutral' },
@@ -75,7 +64,7 @@ export const emptyStateText = cva('grid justify-items-center', {
   defaultVariants: { size: 'md' },
 });
 
-/** Media in place of the tile: icons and images in a centred row. Icons take text-secondary at the size's icon step. */
+/** Media in place of the icon: icons and images in a centred row. Icons take text-secondary at the size's icon step. */
 export const emptyStateMedia = cva('flex items-center justify-center text-text-secondary', {
   variants: {
     size: {
@@ -92,9 +81,3 @@ export const emptyStateMedia = cva('flex items-center justify-center text-text-s
 export const emptyStateActions = cva('flex flex-wrap items-center justify-center gap-8');
 
 export type EmptyStateVariantProps = VariantProps<typeof emptyStateVariants>;
-
-/** Line layout: the glyph in a 16px centred box, tertiary. */
-export const emptyStateLineIcon = cva('inline-flex size-icon-md flex-none items-center justify-center text-text-tertiary [&_svg]:size-icon-md');
-
-/** Line layout: the statement in text-secondary body, the description after it in tertiary small text; the group takes the free width. */
-export const emptyStateLineText = cva('flex min-w-0 flex-1 flex-wrap items-baseline gap-x-8 text-body text-text-secondary');
