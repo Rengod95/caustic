@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['display.token'],
   placement: ['stage', 'canvas', 'page'],
   keywords: ['state machine', 'flow chart', 'graph editor', 'wires', 'ports', 'composition map', 'dependency'],
-  pairs: ['zoom-control', 'floating-bar', 'badge'],
+  pairs: ['number-stepper', 'floating-bar', 'badge'],
   consider: [
     { id: 'token-graph', when: 'the nodes are design tokens in three tiers with tracing' },
   ],

@@ -1,6 +1,7 @@
 import { Frame, Grid3x3, Hand, Magnet, MessageCircle, MousePointer2, PenTool, Square, Type, WandSparkles } from '../../icons/index.ts';
 import { defineFixture } from '../../lib/fixture.ts';
-import { ZoomControl } from '../zoom-control/zoom-control.tsx';
+import { NumberStepper } from '../number-stepper/index.ts';
+import { formatPercent, parsePercent } from '../percent-field/index.ts';
 import { FloatingBar, FloatingBarGroup, FloatingBarItem, FloatingBarSeparator, type FloatingBarItemProps, type FloatingBarProps } from './floating-bar.tsx';
 
 const stage = 'canvas-grid flex flex-col items-center gap-14 rounded-md py-28 [background-size:var(--cs-space-16)_var(--cs-space-16)]';
@@ -47,7 +48,7 @@ export default defineFixture({
           <FloatingBarItem aria-label="Show grid" icon={<Grid3x3 />} pressed />
           <FloatingBarItem aria-label="Snap to grid" icon={<Magnet />} pressed={false} />
           <FloatingBarSeparator />
-          <ZoomControl value="64%" variant="ghost" label="Zoom" zoomOutLabel="Zoom out" zoomInLabel="Zoom in" />
+          <NumberStepper variant="ghost" size="xs" defaultValue={64} min={10} max={800} step={10} parse={parsePercent} formatValue={formatPercent} aria-label="Zoom" decrementLabel="Zoom out" incrementLabel="Zoom in" />
         </FloatingBar>
       </div>
     ),

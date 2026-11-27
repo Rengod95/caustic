@@ -83,9 +83,11 @@ import motionTimeline from './motion-timeline.spec.ts';
 import nodeGraph from './node-graph.spec.ts';
 import noticeCard from './notice-card.spec.ts';
 import numberField from './number-field.spec.ts';
+import numberStepper from './number-stepper.spec.ts';
 import otpInput from './otp-input.spec.ts';
 import pagination from './pagination.spec.ts';
 import paintWell from './paint-well.spec.ts';
+import percentField from './percent-field.spec.ts';
 import pickerTrigger from './picker-trigger.spec.ts';
 import plan from './plan.spec.ts';
 import policyFindings from './policy-findings.spec.ts';
@@ -130,7 +132,6 @@ import tokenGraph from './token-graph.spec.ts';
 import toolCall from './tool-call.spec.ts';
 import tooltip from './tooltip.spec.ts';
 import wellCard from './well-card.spec.ts';
-import zoomControl from './zoom-control.spec.ts';
 
 export const registry: Record<string, SpecInput> = {
   'accordion': accordion,
@@ -216,9 +217,11 @@ export const registry: Record<string, SpecInput> = {
   'node-graph': nodeGraph,
   'notice-card': noticeCard,
   'number-field': numberField,
+  'number-stepper': numberStepper,
   'otp-input': otpInput,
   'pagination': pagination,
   'paint-well': paintWell,
+  'percent-field': percentField,
   'picker-trigger': pickerTrigger,
   'plan': plan,
   'policy-findings': policyFindings,
@@ -263,5 +266,4 @@ export const registry: Record<string, SpecInput> = {
   'tool-call': toolCall,
   'tooltip': tooltip,
   'well-card': wellCard,
-  'zoom-control': zoomControl,
 };

@@ -6,10 +6,13 @@ export default defineSpec({
   category: 'inspector',
   status: 'ready',
   purpose: 'Edits a color as hex digits (3, 4, 6 or 8) in an uppercase mono field. It also shows the three non-typing states of a paint value: bound to a token, mixed across a selection, and invalid.',
-  description: 'The named preset of NumberField format="hex" (owner 2026-10-28, round 3): it renders <NumberField format="hex">, so the look, the parts and the draft / commit model (useCommittedValue) are NumberField\'s; this spec pins the preset: its root slot, its props and its look, which is unchanged. A sunken 32px field like NumberField (same fill, radius and focus edge) with mono text. When a token is bound the field becomes a read-only accent chip that names the token (link icon + path); the paired Detach button belongs to PaintWell. It never shows a leading #.',
+  description: 'The hex field, its own component (owner 2026-11-27, round 3 review 2): the value is a string of digits, so it is not a NumberField format. It shares the draft and commit model (useCommittedValue) with the numeric fields and the field family look: a sunken field with mono text. When a token is bound the field becomes a read-only chip that names the token (link icon + path); the paired Detach button belongs to PaintWell. It never shows a leading #.',
   role: null,
   slots: [
-    { name: 'root', el: 'label', description: 'The NumberField root renamed by the preset (data-slot hex-input): 32px container, neutral.well, lg radius, 8px inline padding, 6px gap. Owns the focus edge. Inside it are the NumberField hex parts: number-field-control (bare mono uppercase input; not rendered while a token is bound), number-field-icon and number-field-token (bound only).' },
+    { name: 'root', el: 'label', description: 'The field box (data-slot hex-input): field family height, md radius, 8px inline padding, 6px gap. Owns the focus edge. Inside it are hex-input-control (bare mono uppercase input; not rendered while a token is bound), hex-input-icon and hex-input-token (bound only).' },
+    { name: 'control', el: 'input', parent: 'root', role: 'textbox', required: false, description: 'Bare mono uppercase input; not rendered while a token is bound.' },
+    { name: 'icon', el: 'span', parent: 'root', required: false, description: 'Bound only: link-2 icon, 14px, in the text colour.' },
+    { name: 'token', el: 'span', parent: 'root', required: false, description: 'Bound only: the token path ("accent/solid"), mono, text colour.' },
   ],
   states: {
     'focus-within': { pseudo: ['focus-within'] },
@@ -22,7 +25,7 @@ export default defineSpec({
     'invalid-disabled': { props: { invalid: true, disabled: true } },
   },
   props: {
-    tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Colour family of the field emphasis (common prop, forwarded to NumberField; the axes are its cva): the fill of soft (soft 3), the edge of outline (border 6) and solid (border-strong 7), the hover of ghost (tint 2). Focus, invalid, bound, mixed and disabled are the same in every tone.' },
+    tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Colour family of the field emphasis (common prop, the axes are the field family axes): the fill of soft (soft 3), the edge of outline (border 6) and solid (border-strong 7), the hover of ghost (tint 2). Focus, invalid, bound, mixed and disabled are the same in every tone.' },
     variant: { type: "'solid' | 'soft' | 'outline' | 'ghost'", default: 'soft', description: 'Emphasis (common prop). soft = the sunken inspector field (neutral.well, no edge; default); outline = surface.base with a border.default hairline; solid = raised control fill with the control edge; ghost = no fill until hover.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Height and mono type: xs 24 / mono-sm, sm 28 / mono-md, md 32 / mono-md (today), lg 40 / mono.' },
     commitMode: { type: "'live' | 'release'", default: 'live', description: 'live (default): as before, an invalid value is reverted silently on Enter or blur. release: an invalid draft (not 3, 4, 6 or 8 hex digits) stays in the field, marks it invalid (aria-invalid true, the invalid style) and is reported; only a valid value commits, on Enter or blur.' },
@@ -53,6 +56,10 @@ export default defineSpec({
     { slot: 'root', when: { variant: 'ghost' }, expect: { bg: 'transparent' } },
     { slot: 'root', when: { size: 'lg' }, expect: { height: 'control-xl', radius: 'md', padX: 10 } },
     { slot: 'root', when: { state: 'mixed' }, expect: { bg: 'bg-sunken' } },
+    { slot: 'control', expect: { fg: 'text', outline: 'none', font: 'mono' } },
+    { slot: 'control', when: { state: 'disabled' }, expect: { fg: 'text-disabled' } },
+    { slot: 'icon', when: { state: 'bound' }, expect: { fg: 'text', height: 'icon-sm', width: 'icon-sm' } },
+    { slot: 'token', when: { state: 'bound' }, expect: { fg: 'text', text: 'code-sm', weight: 400 } },
   ],
   behavior: {
     keyboard: { Enter: 'commit', Escape: 'revert to the last valid value', Tab: 'commit and move on' },
@@ -72,11 +79,14 @@ export default defineSpec({
   },
   policies: ['P4', 'P6', 'P9'],
   flags: { field: true },
-  composition: { uses: ['number-field'] },
+  composition: { uses: [] },
+  examples: [
+    { id: 'states', title: 'Hex input · states', doc: 'hex-input#hex-input-states' },
+  ],
   usage: [
     'K2d: data-dirty on the root while the text differs from the committed value (Axiom reads it to guard selection changes); aria-invalid is always written ("true" or "false"). The mixed placeholder is mixedLabel; the fixture passes "Mixed" so the specimen is unchanged. The invalid message text stays the owner (PaintWell message), the component only reports the draft.',
-    'A thin preset: <HexInput value={v} … /> renders <NumberField format="hex" data-slot="hex-input" value={v} … />. className goes to the root (containerClassName) and the remaining label props (data-*, onFocus, onBlur) to the root (containerProps); aria-label and aria-describedby go to the input. The parts, value model and the per-part rows are specified on NumberField (format hex rows and scenarios); aria-invalid on the input is always written ("true" or "false").',
-    'No example of its own: paint-well shows the default, bound, mixed and invalid fields, and NumberField example hex-input-hex shows the format.',
+    'Its own component, not a NumberField format. className and the remaining label props (data-*, onFocus, onBlur) go to the root; aria-label and aria-describedby go to the input. The parts and the per-part rows are specified here; aria-invalid on the input is always written ("true" or "false").',
+    'The states example shows the default, bound, mixed, invalid and disabled fields; paint-well shows them in a fill row.',
     'Fixture contract: render(props) renders value "E2763F" with aria-label "Hex"; the bound state passes token "accent/solid"; mixed passes mixed.',
     'Accepts 3, 4, 6 and 8 digits; commits uppercase. The specimen only commits 6-digit values and styles the rest as invalid; the spec allows all four lengths (the specimen message says so).',
     'The specimen has no hover state for this field (NumberField has one); none is specified.',

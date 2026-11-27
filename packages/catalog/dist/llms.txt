@@ -1,6 +1,6 @@
 # Caustic components
 
-> 125 React components for agent-native design tools, imported from '@caustic/react'.
+> 126 React components for agent-native design tools, imported from '@caustic/react'.
 
 Use the `caustic` CLI (package @caustic/cli) for detail instead of guessing:
 - `caustic find "<need>"` routes a need to fitting components; `caustic list --tree` shows the whole set.
@@ -53,6 +53,8 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 - AngleDial (angle-dial): Set a direction or rotation by dragging a needle around a small dial, next to an angle field.
 - NumberField (number-field): The value field for numbers: scrub the label, step with arrows, commit on Enter, with mixed, locked and invalid states.
+- NumberStepper (number-stepper): A numeric field with − and + buttons around a centred value: a form quantity, or with the percent format the canvas zoom.
+- PercentField (percent-field): A numeric field for a percent value: the text reads "64%" inside the input, typed with or without the sign, from 0 to 100 by default.
 - Slider (slider): Set a number on a range by dragging, or step through a few named levels.
 
 ## input.pick: Choose a value from a list or menu that is not all visible at once.
@@ -267,4 +269,3 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 ## canvas.control: Controls floating over the canvas: zoom, floating bars.
 
 - FloatingBar (floating-bar): A capsule toolbar floating over the canvas: tools and toggles, grouped with separators.
-- ZoomControl (zoom-control): Zoom out, the current zoom level and zoom in, as one capsule for the canvas, a floating bar or the titlebar.

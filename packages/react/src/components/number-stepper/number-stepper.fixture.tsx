@@ -1,0 +1,39 @@
+import { defineFixture } from '../../lib/fixture.ts';
+import { Field } from '../field/field.tsx';
+import { FloatingBar, FloatingBarItem, FloatingBarSeparator } from '../floating-bar/index.ts';
+import { formatPercent, parsePercent } from '../percent-field/index.ts';
+import { Grid3x3, Magnet } from '../../icons/index.ts';
+import { NumberStepper } from './number-stepper.tsx';
+
+export default defineFixture({
+  id: 'number-stepper',
+  render: props => <NumberStepper aria-label="Seats" defaultValue={8} {...props} />,
+  examples: {
+    // The form quantity field in each size, a bounded value at its limit, invalid and disabled.
+    'sizes-and-states': () => (
+      <div className="grid gap-16">
+        <div className="flex flex-wrap items-end gap-16">
+          <Field label="Seats"><NumberStepper defaultValue={8} /></Field>
+          <Field label="Guests"><NumberStepper size="sm" min={1} max={12} defaultValue={1} /></Field>
+          <Field label="Rows"><NumberStepper size="lg" defaultValue={24} /></Field>
+        </div>
+        <div className="flex flex-wrap items-end gap-16">
+          <Field label="Retries" error="Use 5 or fewer."><NumberStepper defaultValue={9} /></Field>
+          <Field label="Licenses"><NumberStepper disabled defaultValue={4} /></Field>
+        </div>
+      </div>
+    ),
+    // The zoom control: a percent stepper, alone and ghost inside a FloatingBar.
+    percent: () => (
+      <div className="flex flex-wrap items-center gap-16">
+        <NumberStepper size="xs" variant="solid" defaultValue={100} min={10} max={800} step={10} parse={parsePercent} formatValue={formatPercent} aria-label="Zoom" decrementLabel="Zoom out" incrementLabel="Zoom in" />
+        <FloatingBar label="Canvas options" size="md">
+          <FloatingBarItem aria-label="Show grid" icon={<Grid3x3 />} pressed />
+          <FloatingBarItem aria-label="Snap to grid" icon={<Magnet />} pressed={false} />
+          <FloatingBarSeparator />
+          <NumberStepper size="xs" variant="ghost" defaultValue={64} min={10} max={800} step={10} parse={parsePercent} formatValue={formatPercent} aria-label="Zoom" decrementLabel="Zoom out" incrementLabel="Zoom in" />
+        </FloatingBar>
+      </div>
+    ),
+  },
+});

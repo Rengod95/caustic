@@ -1,6 +1,6 @@
 # 컴포넌트 묶음: active와 reserve
 
-결정 D4(Fresnel `docs/review/design-system/caustic-plan.md`)에 따라 Caustic 컴포넌트 131개를 두 묶음으로 나눈다. 이 목록은 2026-11-25에 Fresnel 소스를 읽어 뽑았고, 2026-11-26에 4단계 컴포넌트 12개를 더했다. 2026-11-27에 `dot-orb`, `drawn-check`, `kind-glyph`, `kind-tile`, `info-tip`, `confirm-dialog`, `form-layout` 7개를 뺐다(아래 "뺀 컴포넌트"). 같은 날 카드 분리로 `link-card`, `add-card`, `well-card` 3개를 active에 더했다(아래 "카드 분리").
+결정 D4(Fresnel `docs/review/design-system/caustic-plan.md`)에 따라 Caustic 컴포넌트 132개를 두 묶음으로 나눈다. 이 목록은 2026-11-25에 Fresnel 소스를 읽어 뽑았고, 2026-11-26에 4단계 컴포넌트 12개를 더했다. 2026-11-27에 `dot-orb`, `drawn-check`, `kind-glyph`, `kind-tile`, `info-tip`, `confirm-dialog`, `form-layout` 7개를 뺐다(아래 "뺀 컴포넌트"). 같은 날 카드 분리로 `link-card`, `add-card`, `well-card` 3개를 active에 더했다(아래 "카드 분리"). 같은 날 검토 2차에서 `number-stepper`, `percent-field` 2개를 active에 더하고 `zoom-control` 1개를 뺐다(아래 "숫자 입력 분리").
 
 ## 뽑은 방법
 
@@ -10,11 +10,11 @@
 - `cn`, `ToneScope` 같은 공용 도구는 컴포넌트가 아니어서 세지 않는다.
 - 4단계 컴포넌트 12개(`caption`부터 `shimmer-text`까지)는 아직 `@caustic/react`로 import되지 않는다. Fresnel 제품 화면이 같은 기능을 사본으로 쓰므로, 4단계에서 Caustic으로 옮기는 대상으로 보고 active에 넣었다(근거: Fresnel `docs/review/design-system/shared-components.md`, `settings.md`, `convo.md`). `shimmer-text`의 에이전트 빛 정의는 아직 정해지지 않았다(Fresnel `README.md` 5절 Q1, Q2).
 
-## active (60개)
+## active (61개)
 
 Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단계(12개 추가)에서 2.0 토큰으로 옮기고 기준 그림을 다시 승인한다.
 
-`accordion`, `activity-tree`, `add-card`, `agent-request`, `alert`, `app-tile`, `badge`, `button`, `caption`, `card`, `card-stat`, `checkbox`, `chip`, `choice-group`, `code-diff`, `combobox`, `context-analytics`, `copy-line`, `dialog`, `empty-state`, `field`, `floating-bar`, `icon-button`, `input`, `kbd`, `link-card`, `list`, `list-description`, `list-navigation`, `list-row-button`, `menu`, `message`, `meter`, `notice-card`, `number-field`, `popover`, `progress`, `radio-group`, `screen-header`, `scroll-area`, `section-header`, `segmented-control`, `select`, `settings-list`, `sheet`, `shimmer-text`, `side-panel`, `skeleton`, `status-dot`, `stepper`, `switch`, `table`, `tabs`, `tag-input`, `textarea`, `timeline`, `toast`, `tooltip`, `well-card`, `zoom-control`
+`accordion`, `activity-tree`, `add-card`, `agent-request`, `alert`, `app-tile`, `badge`, `button`, `caption`, `card`, `card-stat`, `checkbox`, `chip`, `choice-group`, `code-diff`, `combobox`, `context-analytics`, `copy-line`, `dialog`, `empty-state`, `field`, `floating-bar`, `icon-button`, `input`, `kbd`, `link-card`, `list`, `list-description`, `list-navigation`, `list-row-button`, `menu`, `message`, `meter`, `notice-card`, `number-field`, `number-stepper`, `percent-field`, `popover`, `progress`, `radio-group`, `screen-header`, `scroll-area`, `section-header`, `segmented-control`, `select`, `settings-list`, `sheet`, `shimmer-text`, `side-panel`, `skeleton`, `status-dot`, `stepper`, `switch`, `table`, `tabs`, `tag-input`, `textarea`, `timeline`, `toast`, `tooltip`, `well-card`.
 
 ## 카드 분리 (2026-11-27)
 
@@ -42,6 +42,16 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 
 - 컴포넌트 id는 바뀌지 않는다. `textarea`는 폼용 일반 필드로 남기고, 보내기·첨부·도구 줄(`actions`, `submit`)과 `sunken` 면은 뺐다. 채팅 입력은 이미 있는 `composer`가 맡는다(합치지 않고 기존 `composer`를 그대로 쓴다).
 - `switch`의 variant는 solid, subtle, outline 셋이다. `segmented-control`의 `track` prop은 없앴다.
+## 숫자 입력 분리 (2026-11-27 검토 2차)
+
+`number-field` 하나가 세 가지 모양과 두 가지 값 형식을 맡던 일을 종류별 컴포넌트로 나눴다. 계산 규칙(초안과 확정, 최소와 최대 제한, 화살표 걸음)은 `number-field/use-numeric-field.ts`와 `use-committed-value.ts` 한 벌을 함께 쓴다.
+
+- `number-field`: 평범한 숫자 입력만 남겼다. 라벨을 끌어 값을 바꾸고(scrub), 단위(`unit`)와 뒤쪽 부품을 둘 수 있다. `appearance`와 `format` 축은 없앴다. 필드 족 면(variant, tone, size)을 따른다.
+- `number-stepper`(새로 만듦): 예전 `appearance="stepper"`. 가운데 값 양옆에 − 와 + 단추가 있다. 기본 variant는 outline이다.
+- `percent-field`(새로 만듦): 값 글자 안에 % 가 들어간다("64%"). 입력은 "64"와 "64%" 모두 받고, 범위는 기본 0에서 100이다. `parsePercent`, `formatPercent`는 `number-stepper`에도 쓴다.
+- `hex-input`: 예전에는 `NumberField format="hex"`를 감싼 틀이었다. 값이 숫자가 아니라 글자열이라 독립 컴포넌트로 만들었다(reserve 그대로).
+- `zoom-control`은 지웠다. 확대 조절은 `number-stepper`에 `parsePercent`, `formatPercent`, `min`, `max`, `step`을 주고 `decrementLabel="Zoom out"`, `incrementLabel="Zoom in"`을 달아 만든다. FloatingBar 안에서는 `variant="ghost"`를 쓴다. 맞춤(Fit)과 미리 정한 배율 메뉴는 소비자가 단추와 `Menu`로 곁에 둔다.
+- 단위 필드(`px`, `°`, `ms`)는 따로 만들지 않았다. `number-field`의 `unit`으로 충분하고 Fresnel도 그렇게 쓴다.
 
 ## reserve (71개)
 
