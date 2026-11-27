@@ -2,7 +2,7 @@
 import { useState, type ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Tone2, Variant2 } from '../../lib/common-props.ts';
-import { DrawnCheck } from '../../effects/drawn-check.tsx';
+import { DrawnCheck } from '../../icons/drawn-check.tsx';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { checkboxMarkVariants, checkboxVariants } from './checkbox.variants.ts';
 

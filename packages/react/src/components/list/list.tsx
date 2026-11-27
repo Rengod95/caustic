@@ -6,7 +6,7 @@ import {
   type ReactElement, type ReactNode, type Ref,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { DotOrb } from '../../effects/dot-orb.tsx';
+import { DotOrb } from '../../icons/dot-orb.tsx';
 import { gap2Class, type BlockRadius2, type Gap2, type Size2, type Tone2 } from '../../lib/common-props.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { playRowPresence } from '../../lib/motion-presets.tsx';

@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
-import { cn } from '../../lib/cn.ts';
-import { categoryKey, categoryMarkClass, type CategoryKind } from './category.ts';
+import { cn } from '../lib/cn.ts';
+import { categoryKey, categoryMarkClass, type CategoryKind } from '../lib/category.ts';
 import { kindGlyphVariants, type KindGlyphSize } from './kind-glyph.variants.ts';
 
 // The strokes of each kind on a 12-unit grid: inject an arrow into a bar, hook a diamond door, drive a double chevron,

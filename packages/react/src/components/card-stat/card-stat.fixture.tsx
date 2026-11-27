@@ -1,4 +1,4 @@
-import { DotOrb } from '../../effects/dot-orb.tsx';
+import { DotOrb } from '../../icons/dot-orb.tsx';
 import { defineFixture } from '../../lib/fixture.ts';
 import { Button } from '../button/index.ts';
 import { CardFooter, CardMeta, CardSpacer } from '../card/index.ts';

@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { DotOrb, type DotOrbTone } from '../../effects/dot-orb.tsx';
+import { DotOrb, type DotOrbTone } from '../../icons/dot-orb.tsx';
 import { statusToneOf, type StatusTone, type StatusWord } from './tone-map.ts';
 import { statusDotLabelVariants, statusDotMarkVariants, statusDotVariants } from './status-dot.variants.ts';
 

@@ -2,7 +2,7 @@
 import type { ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Tone2, Variant2 } from '../../lib/common-props.ts';
-import { DotOrb, type DotOrbTone } from '../../effects/dot-orb.tsx';
+import { DotOrb, type DotOrbTone } from '../../icons/dot-orb.tsx';
 import { progressIndicator, progressRingIndicator, progressRingTrack, progressVariants } from './progress.variants.ts';
 
 /** The orb of an indeterminate ring, by ring size: xs 12, sm 14, md and lg 20 (the largest orb). */

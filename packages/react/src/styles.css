@@ -3,7 +3,7 @@
 @import "tailwindcss";
 @import "@caustic/tokens/caustic.css" layer(base);
 @import "@caustic/tokens/theme.css";
-@import "./effects/drawn-check.css";
+@import "./icons/drawn-check.css";
 @source "./components";
 /* the common props (lib/common-props.ts) map radius and shadow to classes no component may spell out itself */
 @source "./lib";

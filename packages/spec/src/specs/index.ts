@@ -48,8 +48,6 @@ import copyLine from './copy-line.spec.ts';
 import cornerRadius from './corner-radius.spec.ts';
 import datePicker from './date-picker.spec.ts';
 import dialog from './dialog.spec.ts';
-import dotOrb from './dot-orb.spec.ts';
-import drawnCheck from './drawn-check.spec.ts';
 import easingCurve from './easing-curve.spec.ts';
 import effectEditor from './effect-editor.spec.ts';
 import emptyState from './empty-state.spec.ts';
@@ -68,13 +66,10 @@ import hexInput from './hex-input.spec.ts';
 import iconButton from './icon-button.spec.ts';
 import imageFill from './image-fill.spec.ts';
 import importPanel from './import-panel.spec.ts';
-import infoTip from './info-tip.spec.ts';
 import input from './input.spec.ts';
 import inspectorBindings from './inspector-bindings.spec.ts';
 import inspectorPanel from './inspector-panel.spec.ts';
 import kbd from './kbd.spec.ts';
-import kindGlyph from './kind-glyph.spec.ts';
-import kindTile from './kind-tile.spec.ts';
 import layerTree from './layer-tree.spec.ts';
 import list from './list.spec.ts';
 import listDescription from './list-description.spec.ts';
@@ -183,8 +178,6 @@ export const registry: Record<string, SpecInput> = {
   'corner-radius': cornerRadius,
   'date-picker': datePicker,
   'dialog': dialog,
-  'dot-orb': dotOrb,
-  'drawn-check': drawnCheck,
   'easing-curve': easingCurve,
   'effect-editor': effectEditor,
   'empty-state': emptyState,
@@ -203,13 +196,10 @@ export const registry: Record<string, SpecInput> = {
   'icon-button': iconButton,
   'image-fill': imageFill,
   'import-panel': importPanel,
-  'info-tip': infoTip,
   'input': input,
   'inspector-bindings': inspectorBindings,
   'inspector-panel': inspectorPanel,
   'kbd': kbd,
-  'kind-glyph': kindGlyph,
-  'kind-tile': kindTile,
   'layer-tree': layerTree,
   'list': list,
   'list-description': listDescription,

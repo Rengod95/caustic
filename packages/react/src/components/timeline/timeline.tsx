@@ -1,7 +1,7 @@
 'use client';
 import { Check } from '../../icons/index.ts';
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState, type ComponentProps, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
-import { DotOrb, type DotOrbSize, type DotOrbTone } from '../../effects/dot-orb.tsx';
+import { DotOrb, type DotOrbSize, type DotOrbTone } from '../../icons/dot-orb.tsx';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius2, Shadow2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';

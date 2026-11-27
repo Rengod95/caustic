@@ -1,4 +1,4 @@
-import { Eye, Grid3x3, Link, Lock, Ellipsis, Redo2, Scan, Undo2 } from '../../icons/index.ts';
+import { CATEGORY_KINDS, Eye, Grid3x3, Info, KindGlyph, Link, Lock, Ellipsis, Redo2, Scan, Undo2 } from '../../icons/index.ts';
 import { defineFixture } from '../../lib/fixture.ts';
 import { Tooltip } from '../tooltip/tooltip.tsx';
 import { IconButton } from './icon-button.tsx';
@@ -31,6 +31,28 @@ export default defineFixture({
         <IconButton label="Independent corners" pressed><Scan /></IconButton>
         <IconButton label="Lock aspect ratio" pressed={false} disabled><Link /></IconButton>
         <IconButton label="Lock aspect ratio" pressed disabled><Link /></IconButton>
+      </div>
+    ),
+    // The former InfoTip: an info IconButton beside a label. The Tooltip opens on hover and on keyboard focus and describes the button.
+    'info-help': () => (
+      <div className="grid justify-items-start gap-12 text-body text-text">
+        <span className="inline-flex items-center gap-4">
+          Auto-save
+          <Tooltip content="Saves the draft every few seconds." inline defaultOpen side="right">
+            <IconButton label="About auto-save" size="xs"><Info /></IconButton>
+          </Tooltip>
+        </span>
+      </div>
+    ),
+    // The former KindTile: the kind glyph on a soft or solid face; the tone picks the colour.
+    'kind-glyph-buttons': () => (
+      <div className="grid gap-12">
+        <div className="flex items-center gap-8">
+          {CATEGORY_KINDS.map(kind => <IconButton key={kind} label={kind} variant="soft" size="sm"><KindGlyph kind={kind} size="md" colored={false} /></IconButton>)}
+        </div>
+        <div className="flex items-center gap-8">
+          {CATEGORY_KINDS.map(kind => <IconButton key={kind} label={kind} variant="solid" tone="info" size="sm"><KindGlyph kind={kind} size="md" colored={false} /></IconButton>)}
+        </div>
       </div>
     ),
   },

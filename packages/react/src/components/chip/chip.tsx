@@ -1,11 +1,11 @@
 'use client';
 import { Check, X } from '../../icons/index.ts';
-import { DotOrb } from '../../effects/dot-orb.tsx';
+import { DotOrb } from '../../icons/dot-orb.tsx';
 import type { ComponentProps, MouseEvent, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { radius2Class, type Radius2, type Tone2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import { categoryKey, type CategoryIndex, type CategoryKind } from '../kind-glyph/category.ts';
+import { categoryKey, type CategoryIndex, type CategoryKind } from '../../lib/category.ts';
 import {
   chipCategoryClass, chipCheckVariants, chipCountVariants, chipIconVariants, chipLabelVariants, chipRemoveVariants, chipVariants,
 } from './chip.variants.ts';

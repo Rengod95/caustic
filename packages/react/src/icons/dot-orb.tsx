@@ -21,7 +21,7 @@ import {
   type OrbState,
 } from 'thinking-orbs';
 import { cn } from '../lib/cn.ts';
-import { useAttentionLive, type AttentionLiveKind } from './attention-budget.ts';
+import { useAttentionLive, type AttentionLiveKind } from '../effects/attention-budget.ts';
 
 /**
  * Ink tone. `ink` is grey. The other tones take one hue from the element's text colour, so set that colour with

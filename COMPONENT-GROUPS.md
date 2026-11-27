@@ -1,6 +1,6 @@
 # 컴포넌트 묶음: active와 reserve
 
-결정 D4(Fresnel `docs/review/design-system/caustic-plan.md`)에 따라 Caustic 컴포넌트 133개를 두 묶음으로 나눈다. 이 목록은 2026-11-25에 Fresnel 소스를 읽어 뽑았고, 2026-11-26에 4단계 컴포넌트 12개를 더했다.
+결정 D4(Fresnel `docs/review/design-system/caustic-plan.md`)에 따라 Caustic 컴포넌트 128개를 두 묶음으로 나눈다. 이 목록은 2026-11-25에 Fresnel 소스를 읽어 뽑았고, 2026-11-26에 4단계 컴포넌트 12개를 더했다. 2026-11-27에 `dot-orb`, `drawn-check`, `kind-glyph`, `kind-tile`, `info-tip` 5개를 뺐다(아래 "뺀 컴포넌트").
 
 ## 뽑은 방법
 
@@ -8,13 +8,20 @@
 - 각 이름을 `packages/react/src/components/<id>/index.ts`의 export와 맞춰 컴포넌트로 바꿨다.
 - 목업(`apps/desktop/mockups`)에서만 쓰는 컴포넌트는 reserve로 본다. 목업은 제품 화면이 아니다.
 - `cn`, `ToneScope` 같은 공용 도구는 컴포넌트가 아니어서 세지 않는다.
-- 4단계 컴포넌트 12개(`caption`부터 `shimmer-text`까지)는 아직 `@caustic/react`로 import되지 않는다. Fresnel 제품 화면이 같은 기능을 사본으로 쓰므로, 4단계에서 Caustic으로 옮기는 대상으로 보고 active에 넣었다(근거: Fresnel `docs/review/design-system/shared-components.md`, `settings.md`, `convo.md`). `drawn-check`와 `shimmer-text`의 에이전트 빛 정의는 아직 정해지지 않았다(Fresnel `README.md` 5절 Q1, Q2).
+- 4단계 컴포넌트 12개(`caption`부터 `shimmer-text`까지)는 아직 `@caustic/react`로 import되지 않는다. Fresnel 제품 화면이 같은 기능을 사본으로 쓰므로, 4단계에서 Caustic으로 옮기는 대상으로 보고 active에 넣었다(근거: Fresnel `docs/review/design-system/shared-components.md`, `settings.md`, `convo.md`). `shimmer-text`의 에이전트 빛 정의는 아직 정해지지 않았다(Fresnel `README.md` 5절 Q1, Q2).
 
-## active (62개)
+## active (57개)
 
 Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단계(12개 추가)에서 2.0 토큰으로 옮기고 기준 그림을 다시 승인한다.
 
-`accordion`, `activity-tree`, `agent-request`, `alert`, `badge`, `button`, `caption`, `card`, `card-stat`, `checkbox`, `chip`, `choice-group`, `code-diff`, `combobox`, `confirm-dialog`, `context-analytics`, `copy-line`, `dialog`, `dot-orb`, `drawn-check`, `empty-state`, `field`, `floating-bar`, `form-layout`, `icon-button`, `info-tip`, `input`, `kbd`, `kind-glyph`, `kind-tile`, `list`, `list-description`, `list-navigation`, `list-row-button`, `menu`, `message`, `meter`, `number-field`, `popover`, `progress`, `radio-group`, `screen-header`, `scroll-area`, `section-header`, `segmented-control`, `select`, `settings-list`, `sheet`, `shimmer-text`, `side-panel`, `skeleton`, `status-dot`, `stepper`, `switch`, `table`, `tabs`, `tag-input`, `textarea`, `timeline`, `toast`, `tooltip`, `zoom-control`
+`accordion`, `activity-tree`, `agent-request`, `alert`, `badge`, `button`, `caption`, `card`, `card-stat`, `checkbox`, `chip`, `choice-group`, `code-diff`, `combobox`, `confirm-dialog`, `context-analytics`, `copy-line`, `dialog`, `empty-state`, `field`, `floating-bar`, `form-layout`, `icon-button`, `input`, `kbd`, `list`, `list-description`, `list-navigation`, `list-row-button`, `menu`, `message`, `meter`, `number-field`, `popover`, `progress`, `radio-group`, `screen-header`, `scroll-area`, `section-header`, `segmented-control`, `select`, `settings-list`, `sheet`, `shimmer-text`, `side-panel`, `skeleton`, `status-dot`, `stepper`, `switch`, `table`, `tabs`, `tag-input`, `textarea`, `timeline`, `toast`, `tooltip`, `zoom-control`
+
+## 뺀 컴포넌트 (2026-11-27 검토)
+
+- `dot-orb`, `drawn-check`, `kind-glyph`는 컴포넌트가 아니라 아이콘이다. `packages/react/src/icons/`로 옮겼고 `@caustic/react/icons`에서 import한다(`DotOrb`, `ProgressOrb`, `DrawnCheck`, `KindGlyph`). 체크박스의 체크 그리기(`draw`)는 그대로 지원한다.
+- `kind-tile`은 `IconButton`으로 대체했다. `IconButton`의 soft, subtle, solid 면이 kind-tile의 색(카테고리 면과 잉크)을 쓴다. 종류별 색(`inject` 등)은 아이콘 쪽 `KindGlyph`의 몫이다.
+- `info-tip`은 `IconButton`(`size="xs"`, `Info` 아이콘)에 `Tooltip`을 씌우는 방식으로 대체했다.
+- 카테고리 색 표(`category.ts`)는 `packages/react/src/lib/category.ts`로 옮겼다.
 
 ## reserve (71개)
 

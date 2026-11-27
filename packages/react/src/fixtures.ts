@@ -48,8 +48,6 @@ import copyLine from './components/copy-line/copy-line.fixture.tsx';
 import cornerRadius from './components/corner-radius/corner-radius.fixture.tsx';
 import datePicker from './components/date-picker/date-picker.fixture.tsx';
 import dialog from './components/dialog/dialog.fixture.tsx';
-import dotOrb from './components/dot-orb/dot-orb.fixture.tsx';
-import drawnCheck from './components/drawn-check/drawn-check.fixture.tsx';
 import easingCurve from './components/easing-curve/easing-curve.fixture.tsx';
 import effectEditor from './components/effect-editor/effect-editor.fixture.tsx';
 import emptyState from './components/empty-state/empty-state.fixture.tsx';
@@ -68,13 +66,10 @@ import hexInput from './components/hex-input/hex-input.fixture.tsx';
 import iconButton from './components/icon-button/icon-button.fixture.tsx';
 import imageFill from './components/image-fill/image-fill.fixture.tsx';
 import importPanel from './components/import-panel/import-panel.fixture.tsx';
-import infoTip from './components/info-tip/info-tip.fixture.tsx';
 import input from './components/input/input.fixture.tsx';
 import inspectorBindings from './components/inspector-bindings/inspector-bindings.fixture.tsx';
 import inspectorPanel from './components/inspector-panel/inspector-panel.fixture.tsx';
 import kbd from './components/kbd/kbd.fixture.tsx';
-import kindGlyph from './components/kind-glyph/kind-glyph.fixture.tsx';
-import kindTile from './components/kind-tile/kind-tile.fixture.tsx';
 import layerTree from './components/layer-tree/layer-tree.fixture.tsx';
 import list from './components/list/list.fixture.tsx';
 import listDescription from './components/list-description/list-description.fixture.tsx';
@@ -183,8 +178,6 @@ export const fixtures: Record<string, Fixture> = {
   'corner-radius': cornerRadius,
   'date-picker': datePicker,
   'dialog': dialog,
-  'dot-orb': dotOrb,
-  'drawn-check': drawnCheck,
   'easing-curve': easingCurve,
   'effect-editor': effectEditor,
   'empty-state': emptyState,
@@ -203,13 +196,10 @@ export const fixtures: Record<string, Fixture> = {
   'icon-button': iconButton,
   'image-fill': imageFill,
   'import-panel': importPanel,
-  'info-tip': infoTip,
   'input': input,
   'inspector-bindings': inspectorBindings,
   'inspector-panel': inspectorPanel,
   'kbd': kbd,
-  'kind-glyph': kindGlyph,
-  'kind-tile': kindTile,
   'layer-tree': layerTree,
   'list': list,
   'list-description': listDescription,

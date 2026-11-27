@@ -34,6 +34,6 @@ export default defineSpec({
     'Use size sm (12 / 18) for dense rows and meta. Keep md (13 / 18) for section and form text.',
     'Set maxWidth on a long description so the line stays near 60 characters. Leave it off a one-line label.',
     'Pass role="alert" for error text that appears after an action fails. It follows the same colour rule as other captions.',
-    'Use Alert for a result or problem that needs a box and an icon, InfoTip for help behind an icon, SectionHeader for a section title, and the Field description slot for a field\'s own help.',
+    'Use Alert for a result or problem that needs a box and an icon, an IconButton with a Tooltip or Popover for help behind an icon, SectionHeader for a section title, and the Field description slot for a field\'s own help.',
   ],
 });

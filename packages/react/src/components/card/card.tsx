@@ -5,7 +5,7 @@ import type { ComponentProps, MouseEventHandler, ReactNode } from 'react';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius2, Shadow2, Tone2 } from '../../lib/common-props.ts';
-import { DotOrb } from '../../effects/dot-orb.tsx';
+import { DotOrb } from '../../icons/dot-orb.tsx';
 import { Badge, type BadgeProps } from '../badge/badge.tsx';
 import {
   cardAboveCoverVariants, cardAddTargetVariants, cardArrowVariants, cardChoiceVariants, cardCoverVariants, cardFooterVariants, cardHeaderVariants,
