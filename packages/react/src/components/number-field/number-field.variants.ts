@@ -6,10 +6,10 @@ import { subtleEdgeClass } from '../../lib/common-props.ts';
  * takes that height, and the corner is md (the field corner, as Input). The stepper (NumberStepper) is its own component on the same family.
  *
  * Emphasis (variant) and tone follow the Input:
- *   solid   surface face with a 1px border edge (a tone: its edge)
+ *   solid   surface-raised face with a 1px border edge (a tone: its edge)
  *   subtle  the soft face plus a 1px inside tone edge (neutral: border), drawn with inset-ring
- *   soft    the sunken well (bg-sunken); a status tone takes its wash. The default: an inspector value on grey
- *   outline no face, a 1px border edge (a tone: its edge)
+ *   soft    the muted face (surface-muted, as Input); a status tone takes its wash. The default: an inspector value on grey
+ *   outline the surface face and a 1px border edge (a tone: its edge)
  *   ghost   no face or edge until hover
  * Hover and pressed are an overlay of fill-hover / fill-pressed on the face (FOUNDATION 상태), so the face colour stays.
  * Focus never changes the face and never draws focus-field (owner 2026-11-27): the field keeps its face and edge and adds
@@ -41,10 +41,11 @@ export const numberFieldVariants = cva([
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     variant: {
       // solid and outline draw their focus ring in compoundVariants, with the tone's edge.
-      solid: 'bg-surface',
-      subtle: 'bg-bg-sunken focus-within:shadow-focus',
-      soft: 'bg-bg-sunken focus-within:shadow-focus',
-      outline: 'bg-transparent',
+      // The faces are the Input's (round 4): solid surface-raised, subtle and soft surface-muted, outline surface.
+      solid: 'bg-surface-raised',
+      subtle: 'bg-surface-muted focus-within:shadow-focus',
+      soft: 'bg-surface-muted focus-within:shadow-focus',
+      outline: 'bg-surface',
       ghost: 'bg-transparent focus-within:shadow-focus',
     },
     size: { xs: 'h-field-xs', sm: 'h-field-sm', md: 'h-field-md', lg: 'h-field-lg' },

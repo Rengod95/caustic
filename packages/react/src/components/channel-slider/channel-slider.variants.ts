@@ -1,22 +1,12 @@
 import { cva } from 'class-variance-authority';
 
-/** Vertical stack, 12px gap. size steps the swatch and the readout; tone and variant go to the space switch (SegmentedControl). */
+/** Vertical stack, 12px gap. size steps the swatch and the readout; variant goes to the space switch (SegmentedControl). */
 export const channelSliderVariants = cva('grid gap-12', {
   variants: {
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     variant: { solid: '', soft: '', outline: '', ghost: '' },
     size: { xs: '', sm: '', md: '', lg: '' },
   },
-  defaultVariants: { tone: 'neutral', variant: 'solid', size: 'md' },
-});
-
-/** Explicit radius and elevation of the editor, applied after it so an explicit value wins. */
-export const channelSliderShapeVariants = cva('', {
-  variants: {
-    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-    shadow: { 'none': '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-  },
-  defaultVariants: { radius: 'none', shadow: 'none' },
+  defaultVariants: { variant: 'solid', size: 'md' },
 });
 
 /** Swatch of the current colour (the colour itself is the --c custom property), with an inset hairline. 40px, lg radius at md. */

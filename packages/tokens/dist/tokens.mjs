@@ -5014,6 +5014,7 @@ export default {
   "font": {
     "ui": "\"Geist\", \"SUIT Variable\", \"SUIT\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
     "voice": "\"Geist\", \"SUIT Variable\", \"SUIT\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "serif": "\"Newsreader\", \"Noto Serif KR\", \"Iowan Old Style\", \"Palatino Linotype\", Palatino, \"AppleMyungjo\", \"Nanum Myeongjo\", Georgia, \"Times New Roman\", serif",
     "mono": "\"Geist Mono\", ui-monospace, \"SF Mono\", \"Cascadia Code\", Consolas, monospace"
   },
   "fontHref": "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap",

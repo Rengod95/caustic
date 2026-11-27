@@ -119,6 +119,23 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 
 `app-shell`, `composer`, `date-picker`, `file-upload`, `inspector-panel`, `layer-tree`, `node-graph`, `resize-handle`, `theme-gallery`, `thinking`, `tool-call`
 
+## 검토 4차 (색·값)
+
+컴포넌트 id는 바뀌지 않는다. 지금까지 지우거나 더한 컴포넌트가 없다. 기록은 2026-11-28이다.
+
+- `slider`: 얇은 막대에 흰 엄지를 두었다. 마우스를 올리면 엄지가 10% 커지고, 누르거나 끌면 25% 커지며 위에 값 말풍선이 떠오른다. 키보드로 초점이 가도 말풍선이 보인다. 움직임은 스프링 곡선이고 `prefers-reduced-motion`에서는 전환을 끈다.
+- `channel-slider`: 새 슬라이더 엄지와 움직임을 그대로 쓴다(그라디언트 트랙에 현재 색 엄지). 값 입력은 xs 필드로 줄였고 `tone`, `radius`, `shadow`를 지웠다.
+- `color-tile`: 색이 타일 전체 배경이고 이름, 값, 대비 검사가 그 위에 세리프 글꼴로 얹힌다. 글자색은 배경색에서 밝은색과 어두운색 중 대비가 큰 쪽을 자동으로 고른다. `tone`, `variant`, `shadow`, "Aa" 견본, 박스형 하단을 지웠다. 세리프 글꼴 토큰 `font.serif`를 더했다.
+- `color-well`: `appearance`, `split`, `solidColor`를 지웠다. 체커 판은 항상 색 밑에 깔려 투명한 색이 보인다. 선택 상태는 체크 배지를 없애고 스워치에서 2px 띄운 2px 잉크 외곽선으로 바꿨다. 단추일 때 `aria-pressed`를 낸다.
+- `paint-well`: 행 높이를 Input 높이(32 · 36 · 40 · 44)에 맞췄다. 왼쪽 스워치는 16 · 20 · 20 · 24px이다. hex와 알파 입력은 같은 글꼴, 같은 글자 단계(xs 12px, sm·md 13px, lg 15px)를 쓰고 `outline` 면으로 맞췄다. `hexFieldClass`는 모노 글꼴을 버리고 `uppercase tabular-nums`가 되었다.
+- `gradient-editor`: `variant`는 이제 안쪽 필드(각도, 정지점 위치와 색, 시작·끝)의 면이다. NumberField와 Input이 같은 면과 xs 크기를 쓴다. 선택된 정지점 행은 반전하지 않고 잉크 고리를 두른다. `tone`, `radius`, `shadow`를 지웠다.
+- `number-field`: 면을 Input 기준으로 맞췄다(soft와 subtle은 surface-muted, outline은 surface, solid는 surface-raised).
+- `change-detail`: 종류 태그와 바뀐 값에 상태 가장자리(edge)와 굵은 글씨를 더해 진하게 했다. 태그는 너비 40px로 고정해 경로가 한 줄에서 시작한다. `tone`, `shadow`를 지웠다.
+- `theme-gallery`: 선택된 카드는 2px 잉크 외곽선(2px 띄움)과 미리보기 모서리의 체크 배지로 보인다. 간격을 4의 배수로 맞췄고 `tone`을 지웠다.
+- `corner-radius`: `tone`, `variant`, `radius`, `shadow`를 지우고 `smoothing`(끄면 부드러움 필드를 숨김)과 `unit`(기본 px)을 더했다. 전체와 모서리별 전환은 연결·해제 아이콘 토글이다. 필드는 xs이다.
+- `easing-curve`: 곡선 그래프와 맨 아래 지속 시간 입력만 남겼다. 프리셋, 미리보기 무대, CSS 글, `progress`, `autoplay`, `tone`, `variant`, `radius`, `shadow`를 지웠다.
+- `property-stack`: 항목의 `split`, `checker`를 지웠다(`color-well`이 체커를 늘 깐다).
+
 ## 에이전트 색을 쓰는 Fresnel 자리
 
 FOUNDATION 2.0은 `agent` 상태 색과 `shadow-glow-agent`를 없앤다. Fresnel 소스를 교체할 때 아래 자리를 다른 표현으로 바꿔야 한다(2026-11-25 기준, 시험 파일 제외).

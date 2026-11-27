@@ -325,6 +325,7 @@
   /* typography */
   --font-ui: var(--cs-font-ui);
   --font-voice: var(--cs-font-voice);
+  --font-serif: var(--cs-font-serif);
   --font-mono: var(--cs-font-mono);
   --text-caption: 11px;
   --text-caption--line-height: 16px;

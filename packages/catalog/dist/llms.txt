@@ -198,7 +198,7 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 - AlignmentPad (alignment-pad): Pick where children sit inside an auto-layout frame on a 3×3 grid; the chosen cell also shows the flow direction.
 - ConstraintsControl (constraints-control): Pin a frame to its parent with a box of pins and two matching selects, plus a note on what resizing will do.
 - CornerRadius (corner-radius): Edit the corner radius of a shape: one value, corner smoothing, and four independent corners behind a toggle.
-- EasingCurve (easing-curve): Edit a cubic-bezier easing by dragging handles on a graph, with presets, a motion preview, the CSS value and duration.
+- EasingCurve (easing-curve): Edit a cubic-bezier easing by dragging handles on a graph, with the duration in one field below it.
 - EffectEditor (effect-editor): Edit one shadow or blur effect with a live preview card, X, Y, blur, spread and the shadow colour.
 - ExpressionEditor (expression-editor): Edit a token value built from references to other tokens, one binding row per reference, with a raw expression fallback.
 - FontOptions (font-options): Tune a font's variable axes and OpenType features, with a live sample set in the current face.

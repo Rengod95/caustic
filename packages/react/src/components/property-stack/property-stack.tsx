@@ -34,10 +34,6 @@ export interface PropertyItem {
   icon?: ReactNode;
   /** paint: any CSS color or gradient (data) drawn in the swatch. */
   color?: string;
-  /** paint: diagonal split for a translucent color. */
-  split?: boolean;
-  /** paint: checkerboard under translucent colors. */
-  checker?: boolean;
   /** paint: 0-100, the row opacity field; null is mixed (a section that lists merged layers). Omitted: no field. */
   opacity?: number | null;
   /** K2e: the editor of the item, shown in a popover or inline panel (see detailMode). */
@@ -194,7 +190,7 @@ export function PropertyStack({
           <IconButton size="xs" label={`${name || 'Paint'} color`} onClick={press}>{item.icon}</IconButton>
         ) : (
           <ColorWell
-            size="sm" color={item.color} split={item.split} appearance={item.checker ? 'checker' : 'flat'}
+            size="sm" color={item.color}
             aria-label={`${name || 'Paint'} color`} onClick={press}
           />
         );

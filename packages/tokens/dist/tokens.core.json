@@ -5641,6 +5641,21 @@
           "sans-serif"
         ]
       },
+      "serif": {
+        "$type": "fontFamily",
+        "$value": [
+          "Newsreader",
+          "Noto Serif KR",
+          "Iowan Old Style",
+          "Palatino Linotype",
+          "Palatino",
+          "AppleMyungjo",
+          "Nanum Myeongjo",
+          "Georgia",
+          "Times New Roman",
+          "serif"
+        ]
+      },
       "mono": {
         "$type": "fontFamily",
         "$value": [

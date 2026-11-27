@@ -10934,21 +10934,6 @@
           "required": false,
           "description": "Accessible name of the list."
         },
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
-          "required": false,
-          "description": "ChangeDetail prop (reaches every item). Divider and arrow colour.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
         "variant": {
           "type": "'soft' | 'solid' | 'outline' | 'ghost'",
           "default": "soft",
@@ -10978,20 +10963,6 @@
             "3xl",
             "4xl",
             "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "default": "none",
-          "required": false,
-          "description": "Root elevation (elevation token). Unset keeps its own shadow.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
           ]
         },
         "size": {
@@ -11069,20 +11040,6 @@
               "4xl"
             ]
           },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "default": "none",
-            "required": false,
-            "description": "Root elevation (elevation token). Unset keeps its own shadow.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
-          },
           "size": {
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
@@ -11093,21 +11050,6 @@
               "sm",
               "md",
               "lg"
-            ]
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
-            "required": false,
-            "description": "ChangeDetail prop (reaches every item). Divider and arrow colour.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
             ]
           },
           "variant": {
@@ -11172,19 +11114,6 @@
           "default": "mod",
           "description": "Kind of change: modified, added, deleted."
         },
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Colour of the row dividers and the value arrows (neutral = border.subtle and text.tertiary). The kind tags keep their kind colour."
-        },
         "variant": {
           "values": [
             "soft",
@@ -11211,18 +11140,6 @@
           ],
           "default": "none",
           "description": "Corner radius of the list; none is its own (the list has no fill, so it shows only with an elevation)."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Root elevation by elevation token; none is its own."
         }
       },
       "sizes": {
@@ -11320,19 +11237,6 @@
       ],
       "el": "div",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Space switch tone.",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
         "variant": {
           "type": "'solid' | 'soft' | 'outline' | 'ghost'",
           "default": "solid",
@@ -11343,39 +11247,6 @@
             "soft",
             "outline",
             "ghost"
-          ]
-        },
-        "radius": {
-          "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
-          "default": "none",
-          "required": false,
-          "description": "Root corner radius (radius token). Unset keeps its own radius.",
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "default": "none",
-          "required": false,
-          "description": "Root elevation (elevation token). Unset keeps its own shadow.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
           ]
         },
         "size": {
@@ -11488,39 +11359,6 @@
             "required": false,
             "description": ""
           },
-          "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
-            "default": "none",
-            "required": false,
-            "description": "Root corner radius (radius token). Unset keeps its own radius.",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
-            ]
-          },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "default": "none",
-            "required": false,
-            "description": "Root elevation (elevation token). Unset keeps its own shadow.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
-          },
           "size": {
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
@@ -11559,19 +11397,6 @@
             "required": false,
             "description": "The spaces the switch offers, in order; a single space hides the switch."
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Space switch tone.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
           "value": {
             "type": "OklchValue",
             "required": false,
@@ -11592,17 +11417,6 @@
         }
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Tone of the space switch (SegmentedControl tone). The tracks always paint the real colour."
-        },
         "variant": {
           "values": [
             "solid",
@@ -11612,35 +11426,6 @@
           ],
           "default": "solid",
           "description": "Variant of the space switch (SegmentedControl variant): solid (default, the raised segment), soft, outline or ghost."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ],
-          "default": "none",
-          "description": "Corner radius of the editor; none is its own (no fill, so it shows only with an elevation)."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Root elevation by elevation token; none is its own."
         }
       },
       "sizes": {
@@ -12362,7 +12147,6 @@
         "badge",
         "calendar",
         "composer",
-        "easing-curve",
         "font-options",
         "policy-findings",
         "position-size",
@@ -15534,71 +15318,25 @@
       ],
       "el": "div",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
-          "required": false,
-          "description": "Colour of the tile emphasis: the hairline on outline (neutral = border.subtle, a hue = its border 6) or the body tint on soft (a hue = its tint 2). The swatch paint, the audit marks and the on-colour never change.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
-        "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
-          "default": "ghost",
-          "required": false,
-          "description": "Tile emphasis. ghost (default) = no tile box, the swatch is the card and the text sits under it; outline = boxed, surface.base with the 1px inset hairline; soft = neutral.track body (or the tone tint), no edge; solid = surface.raised, no edge.",
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
         "radius": {
-          "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
-          "default": "xl",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "default": "lg",
           "required": false,
-          "description": "Corner radius token: of the swatch when ghost (default), of the tile when boxed (the swatch is clipped by it). Default xl.",
+          "description": "Corner of the tile.",
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "default": "none",
-          "required": false,
-          "description": "Elevation: of the swatch when ghost (default), of the tile when boxed. Default none (one depth cue, the hairline).",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
+            "xl"
           ]
         },
         "size": {
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Swatch height, paddings and sample: xs 48px / 6px, body 6 × 4, sample title-4; sm 64px / 8px, body 8 × 6, title-3; md 74px (size-tile-swatch-h) / 8px, body 10 × 8, title-overlay; lg 74px / 10px, body 12 × 10, title-2 (the scale has no taller swatch step).",
+          "description": "Height, padding and name type: xs 96px / 10px, title-sm; sm 128px / 12px, title; md 160px / 14px, title-lg; lg 208px / 16px, stat.",
           "values": [
             "xs",
             "sm",
@@ -15614,17 +15352,17 @@
         "color": {
           "type": "string",
           "required": true,
-          "description": "CSS color of the swatch (a hex or a token var); set as --tile-bg."
+          "description": "CSS color of the whole tile (a hex or a token var); set as --tile-bg."
         },
         "onColor": {
           "type": "string",
-          "required": true,
-          "description": "Text color on the swatch: white or black, whichever contrasts more with color; set as --tile-fg."
+          "required": false,
+          "description": "Text color on the tile; set as --tile-fg. Unset: white or black, whichever contrasts more with a hex color (white for any other CSS color)."
         },
         "value": {
           "type": "string",
           "required": true,
-          "description": "Value text shown on the swatch (\"#B4532A\")."
+          "description": "Value text (\"#B4532A\")."
         },
         "audit": {
           "type": "{ against: string; ratio: number; pass: boolean }[]",
@@ -15642,7 +15380,7 @@
           "color": {
             "type": "string",
             "required": true,
-            "description": "CSS color of the swatch (a hex or a token var); set as --tile-bg."
+            "description": "CSS color of the whole tile (a hex or a token var); set as --tile-bg."
           },
           "name": {
             "type": "string",
@@ -15651,47 +15389,28 @@
           },
           "onColor": {
             "type": "string",
-            "required": true,
-            "description": "Text color on the swatch: white or black, whichever contrasts more with color; set as --tile-fg."
+            "required": false,
+            "description": "Text color on the tile; set as --tile-fg. Unset: white or black, whichever contrasts more with a hex color (white for any other CSS color)."
           },
           "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
-            "default": "xl",
+            "type": "BlockRadius2",
+            "default": "lg",
             "required": false,
-            "description": "Corner radius token: of the swatch when ghost (default), of the tile when boxed (the swatch is clipped by it). Default xl.",
+            "description": "Corner of the tile.",
             "values": [
               "none",
               "xs",
               "sm",
               "md",
               "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
-            ]
-          },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "default": "none",
-            "required": false,
-            "description": "Elevation: of the swatch when ghost (default), of the tile when boxed. Default none (one depth cue, the hairline).",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
+              "xl"
             ]
           },
           "size": {
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Swatch height, paddings and sample: xs 48px / 6px, body 6 × 4, sample title-4; sm 64px / 8px, body 8 × 6, title-3; md 74px (size-tile-swatch-h) / 8px, body 10 × 8, title-overlay; lg 74px / 10px, body 12 × 10, title-2 (the scale has no taller swatch step).",
+            "description": "Height, padding and name type: xs 96px / 10px, title-sm; sm 128px / 12px, title; md 160px / 14px, title-lg; lg 208px / 16px, stat.",
             "values": [
               "xs",
               "sm",
@@ -15699,92 +15418,25 @@
               "lg"
             ]
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Colour of the tile emphasis: the hairline on outline (neutral = border.subtle, a hue = its border 6) or the body tint on soft (a hue = its tint 2). The swatch paint, the audit marks and the on-colour never change.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
-          },
           "value": {
             "type": "string",
             "required": true,
-            "description": "Value text shown on the swatch (\"#B4532A\")."
-          },
-          "variant": {
-            "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "ghost",
-            "required": false,
-            "description": "Tile emphasis. ghost (default) = no tile box, the swatch is the card and the text sits under it; outline = boxed, surface.base with the 1px inset hairline; soft = neutral.track body (or the tone tint), no edge; solid = surface.raised, no edge.",
-            "values": [
-              "solid",
-              "soft",
-              "outline",
-              "ghost"
-            ]
+            "description": "Value text (\"#B4532A\")."
           }
         }
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Colour of the tile emphasis: the hairline on outline (neutral = border.subtle, a hue = its border 6) or the body tint on soft (a hue = its tint 2). The swatch paint, the audit marks and the on-colour never change."
-        },
-        "variant": {
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "ghost",
-          "description": "Tile emphasis. ghost (default, owner 2026-10-27: no white footer, text only) = no tile box: the swatch is the card (xl radius, swatch.edge hairline), the name and audit are plain text under it; outline = a boxed tile, surface.base with the 1px inset hairline; soft = neutral.track body (or the tone tint), no edge; solid = surface.raised, no edge."
-        },
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
+            "xl"
           ],
-          "default": "xl",
-          "description": "Corner radius token: of the swatch when ghost (default), of the tile when boxed (the swatch is clipped by it). Default xl."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Elevation: of the swatch when ghost (default), of the tile when boxed. Default none (one depth cue, the hairline)."
+          "default": "lg",
+          "description": "Corner of the tile."
         },
         "result": {
           "values": [
@@ -15810,9 +15462,8 @@
       "a11y": {
         "labelRequired": true,
         "notes": [
-          "The audit is text: \"White ✓ 5.0 passes\", \"Black ✗ 4.2 fails\"; the pass / fail color is redundant and the hidden word makes the result explicit.",
-          "The consumer picks the on-color that contrasts more, so the sample and value on the swatch are always the readable pair; if neither reaches 4.5 the tile still shows both results.",
-          "The text under the swatch meets AA on the page and panel surfaces (tertiary 4.5:1, success and danger text on surface)."
+          "The audit is text: \"White ✓ 5.0 passes\", \"Black ✗ 4.2 fails\"; a fail is also struck through, so the result never depends on colour, and the hidden word makes it explicit.",
+          "The tile picks the text colour (light or dark) that contrasts more with the color, so the name and value are always the readable pair; if neither reaches 4.5 the tile still shows both results."
         ]
       },
       "flags": {
@@ -15826,7 +15477,7 @@
         {
           "id": "color-tiles",
           "title": "Color token tiles",
-          "code": "const lum = ([r, g, b]: number[]) => {\n  const f = (c: number) => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };\n  return 0.2126 * f(r!) + 0.7152 * f(g!) + 0.0722 * f(b!);\n};\n\nconst contrast = (a: number[], b: number[]) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi! + 0.05) / (lo! + 0.05); };\n\nconst rgb = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));\n\nconst tile = (name: string, hex: string) => {\n  const c = rgb(hex);\n  const w = contrast(c, [255, 255, 255]);\n  const k = contrast(c, [0, 0, 0]);\n  return (\n    <ColorTile\n      key={name} name={name} color={hex} onColor={w >= k ? '#fff' : '#000'} value={hex}\n      audit={[{ against: 'White', ratio: w, pass: w >= 4.5 }, { against: 'Black', ratio: k, pass: k >= 4.5 }]}\n    />\n  );\n};\n\n<div className=\"grid grid-cols-2 gap-6\">\n  {tile('brand/600', '#B4532A')}\n  {tile('brand/200', '#F7D0A1')}\n  {tile('ink/900', '#191C20')}\n  {tile('sky/400', '#56A6D9')}\n</div>"
+          "code": "const lum = ([r, g, b]: number[]) => {\n  const f = (c: number) => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };\n  return 0.2126 * f(r!) + 0.7152 * f(g!) + 0.0722 * f(b!);\n};\n\nconst contrast = (a: number[], b: number[]) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi! + 0.05) / (lo! + 0.05); };\n\nconst rgb = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));\n\nconst tile = (name: string, hex: string) => {\n  const c = rgb(hex);\n  const w = contrast(c, [255, 255, 255]);\n  const k = contrast(c, [0, 0, 0]);\n  return <ColorTile key={name} name={name} color={hex} value={hex} audit={[{ against: 'White', ratio: w, pass: w >= 4.5 }, { against: 'Black', ratio: k, pass: k >= 4.5 }]} />;\n};\n\n<div className=\"grid grid-cols-2 gap-8\">\n  {tile('brand/600', '#B4532A')}\n  {tile('brand/200', '#F7D0A1')}\n  {tile('ink/900', '#191C20')}\n  {tile('sky/400', '#56A6D9')}\n</div>"
         }
       ]
     },
@@ -15953,31 +15604,10 @@
             "lg"
           ]
         },
-        "appearance": {
-          "type": "'flat' | 'checker'",
-          "default": "flat",
-          "required": false,
-          "description": "Checkerboard behind translucent paints.",
-          "values": [
-            "flat",
-            "checker"
-          ]
-        },
         "color": {
           "type": "string",
           "required": false,
           "description": "CSS color or gradient to paint, e.g. \"#e2763f\", \"linear-gradient(90deg, #e2763f, #5f4994)\" or \"var(--cs-color-surface-inverse)\". Set as the --cs-well-color custom property."
-        },
-        "solidColor": {
-          "type": "string",
-          "required": false,
-          "description": "With split: the opaque color of the top-left triangle (--cs-well-solid)."
-        },
-        "split": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "Draw the diagonal split: opaque top-left, translucent bottom-right. Use for colors with alpha below 100%."
         },
         "mixed": {
           "type": "boolean",
@@ -15989,7 +15619,7 @@
           "type": "boolean",
           "default": false,
           "required": false,
-          "description": "This swatch is the active one: a 2px surface.base gap then a 1.5px selection.fill (ink) ring, and a check badge in the bottom-right corner (never the focus ring; a focused selected swatch shows the focus ring inside the ink ring). The paint is the content, so the swatch never inverts."
+          "description": "This swatch is the active one: a 2px selection.fill (ink) outline set 2px off the swatch (the gap is transparent, so it reads on any surface and follows the corner). As a button it reports aria-pressed. Never the focus ring; a focused selected swatch shows the focus ring on the swatch inside the outline. The paint is the content, so the swatch never inverts."
         },
         "asChild": {
           "type": "boolean",
@@ -16000,16 +15630,6 @@
       },
       "exportProps": {
         "ColorWell": {
-          "appearance": {
-            "type": "\"flat\" | \"checker\"",
-            "default": "flat",
-            "required": false,
-            "description": "Checkerboard behind translucent paints.",
-            "values": [
-              "flat",
-              "checker"
-            ]
-          },
           "asChild": {
             "type": "boolean",
             "default": false,
@@ -16050,7 +15670,7 @@
             "type": "boolean",
             "default": false,
             "required": false,
-            "description": "This swatch is the active one: a 2px surface.base gap then a 1.5px selection.fill (ink) ring, and a check badge in the bottom-right corner (never the focus ring; a focused selected swatch shows the focus ring inside the ink ring). The paint is the content, so the swatch never inverts."
+            "description": "This swatch is the active one: a 2px selection.fill (ink) outline set 2px off the swatch (the gap is transparent, so it reads on any surface and follows the corner). As a button it reports aria-pressed. Never the focus ring; a focused selected swatch shows the focus ring on the swatch inside the outline. The paint is the content, so the swatch never inverts."
           },
           "shadow": {
             "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
@@ -16077,17 +15697,6 @@
               "md",
               "lg"
             ]
-          },
-          "solidColor": {
-            "type": "string",
-            "required": false,
-            "description": "With split: the opaque color of the top-left triangle (--cs-well-solid)."
-          },
-          "split": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Draw the diagonal split: opaque top-left, translucent bottom-right. Use for colors with alpha below 100%."
           },
           "tone": {
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
@@ -16170,14 +15779,6 @@
           ],
           "default": "none",
           "description": "Elevation of the swatch. Default none; an elevation replaces the selection ring while set."
-        },
-        "appearance": {
-          "values": [
-            "flat",
-            "checker"
-          ],
-          "default": "flat",
-          "description": "flat = the paint on the swatch; checker = a canvas.checker-a / canvas.checker-b checkerboard (8px cells, the cs-checker utility) behind the paint so alpha reads. Use checker for any paint that can be translucent."
         }
       },
       "sizes": {
@@ -19517,63 +19118,17 @@
       ],
       "el": "div",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
+        "smoothing": {
+          "type": "boolean",
+          "default": true,
           "required": false,
-          "description": "Common prop. Colour family of the preview shape (the emphasis of the part): outline draws the 1.5px ring in the tone graphic, solid and soft fill the shape, ghost draws a 1px tone border.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
+          "description": "false drops the smoothing field and the smoothing of the preview, for shapes that only have a radius; the radius field then takes the row with the toggle."
         },
-        "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
-          "default": "outline",
+        "unit": {
+          "type": "string | null",
+          "default": "px",
           "required": false,
-          "description": "Common prop. Emphasis of the preview shape. outline = today: surface.base with a 1.5px ring (text.primary for neutral, the tone graphic otherwise). solid = tone solid fill (ink for neutral), no ring. soft = tone soft fill (neutral.track), no ring. ghost = no fill, a 1px tone border ring.",
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
-        "radius": {
-          "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
-          "required": false,
-          "description": "Common prop. Corner radius of the root. Unset = none (the root has no box of its own).",
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "required": false,
-          "description": "Common prop. Elevation of the root. Unset = none.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ]
+          "description": "Suffix of the radius and corner fields; null for none."
         },
         "size": {
           "type": "'xs' | 'sm' | 'md' | 'lg'",
@@ -19786,41 +19341,10 @@
             "required": false,
             "description": "Shows the preview stage above the fields."
           },
-          "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
-            "required": false,
-            "description": "Common prop. Corner radius of the root. Unset = none (the root has no box of its own).",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
-            ]
-          },
           "reserved": {
             "type": "Partial<Record<\"br\" | \"tr\" | \"radius\" | \"tl\" | \"bl\" | \"smoothing\" | \"independent\", boolean>>",
             "required": false,
             "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
-          },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "required": false,
-            "description": "Common prop. Elevation of the root. Unset = none.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
           },
           "size": {
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
@@ -19834,94 +19358,26 @@
               "lg"
             ]
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
+          "smoothing": {
+            "type": "boolean",
+            "default": true,
             "required": false,
-            "description": "Common prop. Colour family of the preview shape (the emphasis of the part): outline draws the 1.5px ring in the tone graphic, solid and soft fill the shape, ghost draws a 1px tone border.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
+            "description": "false drops the smoothing field and the smoothing of the preview, for shapes that only have a radius; the radius field then takes the row with the toggle."
+          },
+          "unit": {
+            "type": "string",
+            "default": "px",
+            "required": false,
+            "description": "Suffix of the radius and corner fields; null for none."
           },
           "value": {
             "type": "CornerRadiusValue",
             "required": false,
             "description": "Controlled value. radius is the all-corners value; corners holds the four individual values."
-          },
-          "variant": {
-            "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "outline",
-            "required": false,
-            "description": "Common prop. Emphasis of the preview shape. outline = today: surface.base with a 1.5px ring (text.primary for neutral, the tone graphic otherwise). solid = tone solid fill (ink for neutral), no ring. soft = tone soft fill (neutral.track), no ring. ghost = no fill, a 1px tone border ring.",
-            "values": [
-              "solid",
-              "soft",
-              "outline",
-              "ghost"
-            ]
           }
         }
       },
-      "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Colour family of the preview shape (the emphasis of the part): outline draws the 1.5px ring in the tone graphic, solid and soft fill the shape, ghost draws a 1px tone border."
-        },
-        "variant": {
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "outline",
-          "description": "Emphasis of the preview shape. outline = today: surface.base with a 1.5px ring (text.primary for neutral, the tone graphic otherwise). solid = tone solid fill (ink for neutral), no ring. soft = tone soft fill (neutral.track), no ring. ghost = no fill, a 1px tone border ring."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ],
-          "default": "none",
-          "description": "Corner radius of the root. Unset = none (the root has no box of its own)."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Elevation of the root. Unset = none."
-        }
-      },
+      "variants": {},
       "sizes": {
         "values": [
           "xs",
@@ -20922,7 +20378,7 @@
       "name": "EasingCurve",
       "category": "inspector",
       "status": "ready",
-      "intent": "Edit a cubic-bezier easing by dragging handles on a graph, with presets, a motion preview, the CSS value and duration.",
+      "intent": "Edit a cubic-bezier easing by dragging handles on a graph, with the duration in one field below it.",
       "roles": [
         "property.editor"
       ],
@@ -20956,7 +20412,7 @@
         }
       ],
       "guidance": [
-        "It is about 480px tall and never scrolls itself; put it in a scrolling container or turn the preview off."
+        "About 360px tall (a 280px graph and one field); it never scrolls itself."
       ],
       "import": "import { EasingCurve } from '@caustic/react';",
       "exports": [
@@ -20965,69 +20421,11 @@
       ],
       "el": "div",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
-          "required": false,
-          "description": "Common prop. Colour family of the preview ball (the one filled mark of the part). The handles keep accent.solid strokes.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
-        "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
-          "default": "solid",
-          "required": false,
-          "description": "Common prop. Emphasis of the preview ball. solid = today: ink.solid (the tone solid fill), elevation 2. soft = tone soft fill (neutral.track), elevation 2. outline = surface.base with a 1.5px tone graphic ring, no elevation. ghost = no fill, a 1px tone border ring, no elevation.",
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
-        "radius": {
-          "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
-          "required": false,
-          "description": "Common prop. Corner radius of the root. Unset = none (the root has no box of its own).",
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "required": false,
-          "description": "Common prop. Elevation of the root. Unset = none.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ]
-        },
         "size": {
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Common prop. Stack gap of the root: xs 8, sm 12, md 14 (today), lg 16. The graph, the chips and the field keep their own size (smallest sensible effect for a composition).",
+          "description": "Common prop. Stack gap of the root: xs 8, sm 12, md 14, lg 16. The graph and the field keep their own size.",
           "values": [
             "xs",
             "sm",
@@ -21036,12 +20434,12 @@
           ]
         },
         "invalid": {
-          "type": "Partial<Record<'bezier' | 'preset' | 'duration', boolean>>",
+          "type": "Partial<Record<'bezier' | 'duration', boolean>>",
           "required": false,
           "description": "K2e: fields the owner marks invalid (a rejected commit, a bound value that needs explicit local intent). Sets aria-invalid=\"true\", data-invalid and the danger edge on that field only; its draft and value stay. Independent of a rejection the part tracks itself through onFieldCommit returning false."
         },
         "describedBy": {
-          "type": "Partial<Record<'bezier' | 'preset' | 'duration', string>>",
+          "type": "Partial<Record<'bezier' | 'duration', string>>",
           "required": false,
           "description": "K2e: id of the owner error or hint text per field (aria-describedby on the field input)."
         },
@@ -21049,12 +20447,6 @@
           "type": "Partial<Record<'duration', { min?: number | undefined; max?: number | undefined; step?: number | undefined }>>",
           "required": false,
           "description": "K2e: per-field range and step from the owner (a size is 0 or more, letter spacing steps 0.1). Defaults are the specimen values. A typed value outside the range is a range draft error in release mode and is clamped in live mode."
-        },
-        "preview": {
-          "type": "boolean",
-          "default": true,
-          "required": false,
-          "description": "K2e: false removes the motion preview stage (56px plus its 14px gap) for an owner that previews the motion itself or has little height. The graph, presets, css text and duration stay."
         },
         "value": {
           "type": "{ bezier: [number, number, number, number]; duration: number }",
@@ -21073,74 +20465,52 @@
             "duration": 320
           },
           "required": false,
-          "description": "Uncontrolled initial value. The plain render starts on \"in\" so that the first preset (out) is not pressed."
+          "description": "Uncontrolled initial value."
         },
         "defaultBezier": {
           "type": "[number, number, number, number]",
           "required": false,
-          "description": "Shorthand for the initial control points; the example uses out (0.2, 0.8, 0.2, 1)."
-        },
-        "presets": {
-          "type": "{ id: string; label: string; bezier: [number, number, number, number] }[]",
-          "required": true,
-          "description": "The preset chips (the specimen passes out, standard, in, back with their curves). No built-in presets or names (K2d); an empty list hides the row."
-        },
-        "progress": {
-          "type": "number",
-          "required": false,
-          "description": "Pins the ball position (0–1); ignores autoplay. For docs, specimens and tests."
-        },
-        "autoplay": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "Run the preview loop (timer, 1100ms). Stops under prefers-reduced-motion."
+          "description": "Shorthand for the initial control points; the example uses (0.2, 0.8, 0.2, 1)."
         },
         "disabled": {
-          "type": "boolean | Partial<Record<'bezier' | 'preset' | 'duration', boolean>>",
+          "type": "boolean | Partial<Record<'bezier' | 'duration', boolean>>",
           "default": false,
           "required": false,
-          "description": "true disables handles, chips and the field; a record disables the named parts."
+          "description": "true disables the handles and the field; a record disables the named parts."
         },
         "commitMode": {
           "type": "'live' | 'release'",
           "default": "live",
           "required": false,
-          "description": "live (default): the behavior before K2d. release: the NumberField value model for every numeric field of this part, and one commit per continuous gesture. A handle drag previews while it moves and commits on release; keyboard nudges commit per key press; a preset commits at once.",
+          "description": "live (default): every move is a commit. release: the NumberField value model for the duration, and one commit per continuous gesture. A handle drag previews while it moves and commits on release; keyboard nudges commit per key press.",
           "values": [
             "live",
             "release"
           ]
         },
         "mixed": {
-          "type": "Partial<Record<'bezier' | 'preset' | 'duration', boolean>>",
+          "type": "Partial<Record<'bezier' | 'duration', boolean>>",
           "required": false,
-          "description": "Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed \"mixed\", selects as the select value) and never a substituted first value. A mixed bezier draws no handles and no curve, shows the css text as labels.mixed and presses no preset; dragging a handle creates one curve for the whole selection."
+          "description": "Fields whose selection values differ; each shows labels.mixed in place of a value and never a substituted first value. A mixed bezier draws no handles and no curve; dragging on the graph creates one curve for the whole selection."
         },
         "reserved": {
-          "type": "Partial<Record<'bezier' | 'preset' | 'duration', boolean>>",
+          "type": "Partial<Record<'bezier' | 'duration', boolean>>",
           "required": false,
           "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
         },
         "labels": {
-          "type": "{ graph: string; handle1: string; handle2: string; handleValueText: (x: number, y: number) => string; presetsGroup: string; duration: string; mixed: string }",
+          "type": "{ graph: string; handle1: string; handle2: string; handleValueText: (x: number, y: number) => string; duration: string; mixed: string }",
           "required": true,
-          "description": "Every accessible name and the mixed text; no English default. The specimen values: \"Easing curve\", \"Easing handle 1\", \"Easing handle 2\", \"x 0.2, y 0.8\" through handleValueText, Presets, Duration, Mixed. The css text stays the CSS function, which is not a word."
+          "description": "Every accessible name and the mixed text; no English default. The specimen values: \"Easing curve\", \"Easing handle 1\", \"Easing handle 2\", \"x 0.2, y 0.8\" through handleValueText, Duration, Mixed."
         }
       },
       "exportProps": {
         "EasingCurve": {
-          "autoplay": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Run the preview loop (timer, 1100ms). Stops under prefers-reduced-motion."
-          },
           "commitMode": {
             "type": "\"live\" | \"release\"",
             "default": "live",
             "required": false,
-            "description": "live (default): the behavior before K2d. release: the NumberField value model for every numeric field of this part, and one commit per continuous gesture. A handle drag previews while it moves and commits on release; keyboard nudges commit per key press; a preset commits at once.",
+            "description": "live (default): every move is a commit. release: the NumberField value model for the duration, and one commit per continuous gesture. A handle drag previews while it moves and commits on release; keyboard nudges commit per key press.",
             "values": [
               "live",
               "release"
@@ -21149,7 +20519,7 @@
           "defaultBezier": {
             "type": "Bezier",
             "required": false,
-            "description": "Shorthand for the initial control points; the example uses out (0.2, 0.8, 0.2, 1)."
+            "description": "Shorthand for the initial control points; the example uses (0.2, 0.8, 0.2, 1)."
           },
           "defaultValue": {
             "type": "EasingValue",
@@ -21163,7 +20533,7 @@
               "duration": 320
             },
             "required": false,
-            "description": "Uncontrolled initial value. The plain render starts on \"in\" so that the first preset (out) is not pressed."
+            "description": "Uncontrolled initial value."
           },
           "describedBy": {
             "type": "Partial<Record<EasingCurveField, string>>",
@@ -21174,7 +20544,7 @@
             "type": "boolean | Partial<Record<EasingCurveField, boolean>>",
             "default": false,
             "required": false,
-            "description": "true disables handles, chips and the field; a record disables the named parts."
+            "description": "true disables the handles and the field; a record disables the named parts."
           },
           "invalid": {
             "type": "Partial<Record<EasingCurveField, boolean>>",
@@ -21184,7 +20554,7 @@
           "labels": {
             "type": "EasingCurveLabels",
             "required": true,
-            "description": "Every accessible name and the mixed text; no English default. The specimen values: \"Easing curve\", \"Easing handle 1\", \"Easing handle 2\", \"x 0.2, y 0.8\" through handleValueText, Presets, Duration, Mixed. The css text stays the CSS function, which is not a word."
+            "description": "Every accessible name and the mixed text; no English default. The specimen values: \"Easing curve\", \"Easing handle 1\", \"Easing handle 2\", \"x 0.2, y 0.8\" through handleValueText, Duration, Mixed."
           },
           "limits": {
             "type": "Partial<Record<'duration', { min?: number | undefined; max?: number | undefined; step?: number | undefined }>>",
@@ -21194,7 +20564,7 @@
           "mixed": {
             "type": "Partial<Record<EasingCurveField, boolean>>",
             "required": false,
-            "description": "Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed \"mixed\", selects as the select value) and never a substituted first value. A mixed bezier draws no handles and no curve, shows the css text as labels.mixed and presses no preset; dragging a handle creates one curve for the whole selection."
+            "description": "Fields whose selection values differ; each shows labels.mixed in place of a value and never a substituted first value. A mixed bezier draws no handles and no curve; dragging on the graph creates one curve for the whole selection."
           },
           "onDraftChange": {
             "type": "(draft: EasingCurveDraft) => void",
@@ -21216,11 +20586,6 @@
             "required": false,
             "description": ""
           },
-          "onPresetChange": {
-            "type": "(id: string | null) => void",
-            "required": false,
-            "description": ""
-          },
           "onPreviewChange": {
             "type": "(value: EasingValue | null) => void",
             "required": false,
@@ -21231,63 +20596,16 @@
             "required": false,
             "description": ""
           },
-          "presets": {
-            "type": "EasingPreset[]",
-            "required": true,
-            "description": "The preset chips (the specimen passes out, standard, in, back with their curves). No built-in presets or names (K2d); an empty list hides the row."
-          },
-          "preview": {
-            "type": "boolean",
-            "default": true,
-            "required": false,
-            "description": "K2e: false removes the motion preview stage (56px plus its 14px gap) for an owner that previews the motion itself or has little height. The graph, presets, css text and duration stay."
-          },
-          "progress": {
-            "type": "number",
-            "required": false,
-            "description": "Pins the ball position (0–1); ignores autoplay. For docs, specimens and tests."
-          },
-          "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
-            "required": false,
-            "description": "Common prop. Corner radius of the root. Unset = none (the root has no box of its own).",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
-            ]
-          },
           "reserved": {
             "type": "Partial<Record<EasingCurveField, boolean>>",
             "required": false,
             "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
           },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "required": false,
-            "description": "Common prop. Elevation of the root. Unset = none.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
-          },
           "size": {
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Common prop. Stack gap of the root: xs 8, sm 12, md 14 (today), lg 16. The graph, the chips and the field keep their own size (smallest sensible effect for a composition).",
+            "description": "Common prop. Stack gap of the root: xs 8, sm 12, md 14, lg 16. The graph and the field keep their own size.",
             "values": [
               "xs",
               "sm",
@@ -21295,94 +20613,14 @@
               "lg"
             ]
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Common prop. Colour family of the preview ball (the one filled mark of the part). The handles keep accent.solid strokes.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
-          },
           "value": {
             "type": "EasingValue",
             "required": false,
             "description": "Controlled easing and duration in ms."
-          },
-          "variant": {
-            "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "solid",
-            "required": false,
-            "description": "Common prop. Emphasis of the preview ball. solid = today: ink.solid (the tone solid fill), elevation 2. soft = tone soft fill (neutral.track), elevation 2. outline = surface.base with a 1.5px tone graphic ring, no elevation. ghost = no fill, a 1px tone border ring, no elevation.",
-            "values": [
-              "solid",
-              "soft",
-              "outline",
-              "ghost"
-            ]
           }
         }
       },
-      "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Colour family of the preview ball (the one filled mark of the part). The handles keep accent.solid strokes."
-        },
-        "variant": {
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "solid",
-          "description": "Emphasis of the preview ball. solid = today: ink.solid (the tone solid fill), elevation 2. soft = tone soft fill (neutral.track), elevation 2. outline = surface.base with a 1.5px tone graphic ring, no elevation. ghost = no fill, a 1px tone border ring, no elevation."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ],
-          "default": "none",
-          "description": "Corner radius of the root. Unset = none (the root has no box of its own)."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Elevation of the root. Unset = none."
-        }
-      },
+      "variants": {},
       "sizes": {
         "values": [
           "xs",
@@ -21395,36 +20633,32 @@
       "parts": [],
       "events": {
         "onFieldFocus": {
-          "payload": "{ field: 'bezier' | 'preset' | 'duration' }",
-          "when": "K2e: focus enters a field, or a scrub or drag starts on its label (NumberField onScrubStart). The owner acquires that field reservation here. Not raised while the field is reserved or disabled."
+          "payload": "{ field: 'bezier' | 'duration' }",
+          "when": "Focus enters a field, or a scrub or drag starts on its label. The owner acquires that field reservation here. Not raised while the field is reserved or disabled."
         },
         "onFieldBlur": {
-          "payload": "{ field: 'bezier' | 'preset' | 'duration'; dirty: boolean }",
-          "when": "K2e: focus leaves a field after its commit decision. dirty is true while an invalid or uncommitted draft stays in it, so the owner keeps the reservation and the selection guard."
+          "payload": "{ field: 'bezier' | 'duration'; dirty: boolean }",
+          "when": "Focus leaves a field after its commit decision. dirty is true while an invalid or uncommitted draft stays in it."
         },
         "onFieldCommit": {
-          "payload": "{ field: 'bezier'; value: [number, number, number, number] } | { field: 'preset'; value: string } | { field: 'duration'; value: number }",
-          "when": "K2e: exactly one field commits (valid Enter or blur, release of a scrub, an arrow step, a discrete choice). Raised before onValueChange. The handler may return false to reject: the part keeps the draft, marks that field invalid until the next edit, Escape or a new value prop, shows the value prop again for a discrete control, and does not raise onValueChange."
+          "payload": "{ field: 'bezier'; value: [number, number, number, number] } | { field: 'duration'; value: number }",
+          "when": "Exactly one field commits (valid Enter or blur, release of a scrub, an arrow step). Raised before onValueChange. The handler may return false to reject: the part keeps the draft, marks that field invalid until the next edit, and does not raise onValueChange."
         },
         "onDraftChange": {
           "payload": "{ field: 'duration'; text: string; value: number | null; error: 'empty' | 'syntax' | 'range' | null; dirty: boolean }",
-          "when": "a numeric field text changes (NumberField contract: error empty, syntax or range, dirty while it differs from the committed value). field names the field."
+          "when": "the duration text changes (NumberField contract)."
         },
         "onPreviewChange": {
           "payload": "{ bezier: [number, number, number, number]; duration: number } | null",
-          "when": "commitMode release only: a scrub or drag gesture is in progress, with the value being previewed (not a commit); null when it ends or Escape cancels it. onValueChange follows once on release. The motion preview stage follows it."
+          "when": "commitMode release only: a scrub or drag gesture is in progress, with the value being previewed (not a commit); null when it ends or Escape cancels it. onValueChange follows once on release."
         },
         "onValueChange": {
           "payload": "{ bezier: [number, number, number, number]; duration: number }",
-          "when": "a handle is dragged or nudged, a preset is chosen or the duration commits"
-        },
-        "onPresetChange": {
-          "payload": "string | null",
-          "when": "a preset becomes active, or null when a handle moves it away"
+          "when": "a handle is dragged or nudged, or the duration commits"
         }
       },
       "keyboard": {
-        "Tab": "handle 1, handle 2, presets, duration",
+        "Tab": "handle 1, handle 2, duration",
         "Arrow keys": "on a handle: move 0.01 (Shift: 0.1); y may reach −0.4 and 1.4",
         "Home": "on a handle: x 0",
         "End": "on a handle: x 1"
@@ -21432,9 +20666,7 @@
       "a11y": {
         "labelRequired": true,
         "notes": [
-          "Handles are focusable with role=\"slider\" and aria-valuetext \"x 0.2, y 0.8\"; the graph is also editable as text through the CSS value (the owner may offer the four numbers as fields).",
-          "Presets are toggle buttons (aria-pressed).",
-          "The preview respects prefers-reduced-motion: the ball does not move on its own; it moves once when a preset or handle changes."
+          "Handles are focusable with role=\"slider\" and aria-valuetext \"x 0.2, y 0.8\"."
         ]
       },
       "flags": {
@@ -21443,7 +20675,6 @@
         "field": false
       },
       "uses": [
-        "chip",
         "number-field"
       ],
       "usedBy": [],
@@ -21451,7 +20682,7 @@
         {
           "id": "easing-curve",
           "title": "Easing curve",
-          "code": "const presets: EasingPreset[] = [\n  { id: 'out', label: 'out', bezier: [0.2, 0.8, 0.2, 1] },\n  { id: 'standard', label: 'standard', bezier: [0.2, 0, 0, 1] },\n  { id: 'in', label: 'in', bezier: [0.4, 0, 1, 1] },\n  { id: 'back', label: 'back', bezier: [0.34, 1.56, 0.64, 1] },\n];\n\nconst labels: EasingCurveLabels = {\n  graph: 'Easing curve',\n  handle1: 'Easing handle 1',\n  handle2: 'Easing handle 2',\n  handleValueText: (x, y) => `x ${x}, y ${y}`,\n  presetsGroup: 'Presets',\n  duration: 'Duration',\n  mixed: 'Mixed',\n};\n\n<EasingCurve defaultBezier={[0.2, 0.8, 0.2, 1]} progress={1} presets={presets} labels={labels} />"
+          "code": "const labels: EasingCurveLabels = {\n  graph: 'Easing curve',\n  handle1: 'Easing handle 1',\n  handle2: 'Easing handle 2',\n  handleValueText: (x, y) => `x ${x}, y ${y}`,\n  duration: 'Duration',\n  mixed: 'Mixed',\n};\n\n<EasingCurve defaultBezier={[0.2, 0.8, 0.2, 1]} labels={labels} />"
         }
       ]
     },
@@ -25739,62 +24970,16 @@
       ],
       "el": "div",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
-          "required": false,
-          "description": "Common prop. Colour family of the preview frame (the gradient itself is data and keeps its colours).",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
         "variant": {
           "type": "'solid' | 'soft' | 'outline' | 'ghost'",
           "default": "outline",
           "required": false,
-          "description": "Common prop. Emphasis of the preview frame. outline = today: a 1px swatch.edge inset frame (a tone takes its border). solid = a 2px graphic frame (neutral.graphic or the tone graphic). soft = the hairline plus a 2px soft halo outside (neutral.track or the tone soft). ghost = no frame (the tone has nothing to colour).",
+          "description": "Face of every inner field (see variants): the Input faces, the same for NumberField and Input.",
           "values": [
             "solid",
             "soft",
             "outline",
             "ghost"
-          ]
-        },
-        "radius": {
-          "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
-          "required": false,
-          "description": "Common prop. Corner radius of the root. Unset = none (the root has no box of its own).",
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "required": false,
-          "description": "Common prop. Elevation of the root. Unset = none.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
           ]
         },
         "size": {
@@ -26048,24 +25233,6 @@
             "required": false,
             "description": ""
           },
-          "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
-            "required": false,
-            "description": "Common prop. Corner radius of the root. Unset = none (the root has no box of its own).",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
-            ]
-          },
           "reorderStops": {
             "type": "boolean",
             "default": true,
@@ -26081,19 +25248,6 @@
             "type": "number",
             "required": false,
             "description": "Controlled index of the selected stop."
-          },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "required": false,
-            "description": "Common prop. Elevation of the root. Unset = none.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
           },
           "showTypeSwitch": {
             "type": "boolean",
@@ -26113,21 +25267,6 @@
               "lg"
             ]
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Common prop. Colour family of the preview frame (the gradient itself is data and keeps its colours).",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
-          },
           "value": {
             "type": "GradientEditorValue",
             "required": false,
@@ -26137,7 +25276,7 @@
             "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
             "default": "outline",
             "required": false,
-            "description": "Common prop. Emphasis of the preview frame. outline = today: a 1px swatch.edge inset frame (a tone takes its border). solid = a 2px graphic frame (neutral.graphic or the tone graphic). soft = the hairline plus a 2px soft halo outside (neutral.track or the tone soft). ghost = no frame (the tone has nothing to colour).",
+            "description": "Face of every inner field (see variants): the Input faces, the same for NumberField and Input.",
             "values": [
               "solid",
               "soft",
@@ -26166,7 +25305,7 @@
           "radius": {
             "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
             "required": false,
-            "description": "Common prop. Corner radius of the root. Unset = none (the root has no box of its own).",
+            "description": "",
             "values": [
               "none",
               "xs",
@@ -26189,7 +25328,7 @@
           "shadow": {
             "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
             "required": false,
-            "description": "Common prop. Elevation of the root. Unset = none.",
+            "description": "",
             "values": [
               "none",
               "1",
@@ -26223,9 +25362,8 @@
           },
           "tone": {
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
             "required": false,
-            "description": "Common prop. Colour family of the preview frame (the gradient itself is data and keeps its colours).",
+            "description": "",
             "values": [
               "neutral",
               "success",
@@ -26240,7 +25378,7 @@
             "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
             "default": "outline",
             "required": false,
-            "description": "Common prop. Emphasis of the preview frame. outline = today: a 1px swatch.edge inset frame (a tone takes its border). solid = a 2px graphic frame (neutral.graphic or the tone graphic). soft = the hairline plus a 2px soft halo outside (neutral.track or the tone soft). ghost = no frame (the tone has nothing to colour).",
+            "description": "Face of every inner field (see variants): the Input faces, the same for NumberField and Input.",
             "values": [
               "solid",
               "soft",
@@ -26251,19 +25389,6 @@
         }
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Colour family of the preview frame (the gradient itself is data and keeps its colours)."
-        },
         "variant": {
           "values": [
             "solid",
@@ -26272,36 +25397,7 @@
             "ghost"
           ],
           "default": "outline",
-          "description": "Emphasis of the preview frame. outline = today: a 1px swatch.edge inset frame (a tone takes its border). solid = a 2px graphic frame (neutral.graphic or the tone graphic). soft = the hairline plus a 2px soft halo outside (neutral.track or the tone soft). ghost = no frame (the tone has nothing to colour)."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ],
-          "default": "none",
-          "description": "Corner radius of the root. Unset = none (the root has no box of its own)."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Elevation of the root. Unset = none."
+          "description": "Face of every field inside the editor (the angle, the stop positions and colors, the start and end): the Input faces. outline (default) = surface face with a 1px border edge; solid = surface-raised with a border edge; soft = surface-muted, no edge; ghost = no face until hover. NumberField and Input use the same faces, so the two kinds sit together. The preview frame is always the 1px swatch.edge hairline."
         }
       },
       "sizes": {
@@ -34381,7 +33477,7 @@
           "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "soft",
           "required": false,
-          "description": "Field emphasis: soft (default) the sunken well, subtle the soft face with a tone edge, solid the surface face with a border edge, outline no face with an edge, ghost no face or edge until hover.",
+          "description": "Field emphasis: soft (default) the muted face, subtle the soft face with a tone edge, solid the surface-raised face with a border edge, outline the surface face with an edge, ghost no face or edge until hover.",
           "values": [
             "solid",
             "subtle",
@@ -34633,7 +33729,7 @@
             "type": "NumberFieldVariant",
             "default": "soft",
             "required": false,
-            "description": "Field emphasis: soft (default) the sunken well, subtle the soft face with a tone edge, solid the surface face with a border edge, outline no face with an edge, ghost no face or edge until hover.",
+            "description": "Field emphasis: soft (default) the muted face, subtle the soft face with a tone edge, solid the surface-raised face with a border edge, outline the surface face with an edge, ghost no face or edge until hover.",
             "values": [
               "solid",
               "subtle",
@@ -34665,7 +33761,7 @@
             "ghost"
           ],
           "default": "soft",
-          "description": "Field emphasis (the field family). soft (default) = the sunken well (bg-sunken; a status tone takes its wash), no edge. subtle = the soft face plus a 1px inside edge in the tone (neutral: border), for a soft face that needs a boundary, e.g. on a grey or tinted surface or next to other soft faces. solid = surface face with a border edge (a tone: its edge). outline = no face, a 1px edge. ghost = no face or edge until hover (the tone has no effect)."
+          "description": "Field emphasis (the field family). soft (default) = the muted face (surface-muted, as Input soft; a status tone takes its wash), no edge. subtle = the soft face plus a 1px inside edge in the tone (neutral: border), for a soft face that needs a boundary, e.g. on a grey or tinted surface or next to other soft faces. solid = surface-raised face with a border edge (a tone: its edge). outline = the surface face with a 1px edge. ghost = no face or edge until hover (the tone has no effect)."
         }
       },
       "sizes": {
@@ -36148,7 +35244,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Row height xs 22 · sm 24 · md 28 · lg 36; the ColorWell, the hex Input and the alpha NumberField take the same size (Detach stays xs, sm at lg).",
+          "description": "Row height xs 32 · sm 36 · md 40 · lg 44 (the Input heights); the hex Input and the alpha NumberField take the same size and the same type step (xs 12px medium, sm and md 13px, lg 15px, all the sans face, hex uppercase); the swatch is 16 · 20 · 20 · 24px (Detach stays xs, sm at lg).",
           "values": [
             "xs",
             "sm",
@@ -36417,7 +35513,7 @@
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Row height xs 22 · sm 24 · md 28 · lg 36; the ColorWell, the hex Input and the alpha NumberField take the same size (Detach stays xs, sm at lg).",
+            "description": "Row height xs 32 · sm 36 · md 40 · lg 44 (the Input heights); the hex Input and the alpha NumberField take the same size and the same type step (xs 12px medium, sm and md 13px, lg 15px, all the sans face, hex uppercase); the swatch is 16 · 20 · 20 · 24px (Detach stays xs, sm at lg).",
             "values": [
               "xs",
               "sm",
@@ -38886,9 +37982,9 @@
           "description": "Section title (\"Fill\", \"Fill · 3 selected\", \"Effects\"). No built-in default (K2d). Omitted: the bare list without section, header or add button."
         },
         "items": {
-          "type": "{ id: string; label: ReactNode; name?: string; meta?: ReactNode; mono?: boolean; hidden?: boolean; icon?: ReactNode; color?: string; split?: boolean; checker?: boolean; opacity?: number | null; detail?: ReactNode; detailLabel?: string }[]",
+          "type": "{ id: string; label: ReactNode; name?: string; meta?: ReactNode; mono?: boolean; hidden?: boolean; icon?: ReactNode; color?: string; opacity?: number | null; detail?: ReactNode; detailLabel?: string }[]",
           "required": false,
-          "description": "The items, top first. name is the plain text given to the action labels when label is not a string. effect: icon is the tile glyph. paint: color is any CSS color or gradient (data), mono draws the label as a token or hex name, checker puts the checkerboard under translucent colors, opacity (0-100, null mixed) draws the opacity field; K2e: icon replaces the swatch content (an upload glyph for an image fill). detail is the editor shown in the popover or inline panel, detailLabel its accessible name (required with detail)."
+          "description": "The items, top first. name is the plain text given to the action labels when label is not a string. effect: icon is the tile glyph. paint: color is any CSS color or gradient (data), mono draws the label as a token or hex name, a translucent color shows over the checkerboard the swatch always draws, opacity (0-100, null mixed) draws the opacity field; K2e: icon replaces the swatch content (an upload glyph for an image fill). detail is the editor shown in the popover or inline panel, detailLabel its accessible name (required with detail)."
         },
         "detail": {
           "type": "(item: PropertyItem) => ReactNode",
@@ -39038,7 +38134,7 @@
           "items": {
             "type": "PropertyItem[]",
             "required": false,
-            "description": "The items, top first. name is the plain text given to the action labels when label is not a string. effect: icon is the tile glyph. paint: color is any CSS color or gradient (data), mono draws the label as a token or hex name, checker puts the checkerboard under translucent colors, opacity (0-100, null mixed) draws the opacity field; K2e: icon replaces the swatch content (an upload glyph for an image fill). detail is the editor shown in the popover or inline panel, detailLabel its accessible name (required with detail)."
+            "description": "The items, top first. name is the plain text given to the action labels when label is not a string. effect: icon is the tile glyph. paint: color is any CSS color or gradient (data), mono draws the label as a token or hex name, a translucent color shows over the checkerboard the swatch always draws, opacity (0-100, null mixed) draws the opacity field; K2e: icon replaces the swatch content (an upload glyph for an image fill). detail is the editor shown in the popover or inline panel, detailLabel its accessible name (required with detail)."
           },
           "kind": {
             "type": "PropertyStackKind",
@@ -39389,22 +38485,22 @@
         {
           "id": "fill-stack",
           "title": "Fill stack",
-          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', mono: true, meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', checker: true, label: '2B1D14', mono: true, meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\n<InspectorPanel aria-label=\"Inspector\">\n  <PropertyStack title=\"Fill\" labels={labels} items={items} onStylesClick={() => {}} />\n  <PropertyStack title=\"Fill · 3 selected\" labels={labels} mixed />\n</InspectorPanel>"
+          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', mono: true, meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', label: '2B1D14', mono: true, meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\n<InspectorPanel aria-label=\"Inspector\">\n  <PropertyStack title=\"Fill\" labels={labels} items={items} onStylesClick={() => {}} />\n  <PropertyStack title=\"Fill · 3 selected\" labels={labels} mixed />\n</InspectorPanel>"
         },
         {
           "id": "effects-stack-effects-stack-and-shadow",
           "title": "Effects stack & shadow",
-          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', mono: true, meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', checker: true, label: '2B1D14', mono: true, meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\nconst effects: PropertyItem[] = [\n  { id: 'shadow', icon: <SquareStack />, label: 'Drop shadow', meta: '24 px' },\n  { id: 'blur', icon: <Droplet />, label: 'Background blur', meta: 'hidden', hidden: true },\n];\n\nconst effectLabels: PropertyStackLabels = {\n  list: 'Effects', hide: n => `Hide ${n}`, show: n => `Show ${n}`, remove: n => `Remove ${n}`, moveUp: n => `Move ${n} up`, moveDown: n => `Move ${n} down`,\n};\n\nconst editorLabels: EffectEditorLabels = {\n  x: 'Shadow X', y: 'Shadow Y', blur: 'Blur', spread: 'Spread', xShort: 'X', yShort: 'Y', blurShort: 'Blur', spreadShort: 'Spread',\n  color: { well: 'Shadow color', hex: 'Shadow hex', alpha: 'Shadow opacity', detach: 'Detach', mixed: 'Mixed' },\n  mixed: 'Mixed',\n};\n\n<div className=\"flex flex-col gap-14\">\n  <PropertyStack kind=\"effect\" items={effects} labels={effectLabels} />\n  <EffectEditor preview labels={editorLabels} />\n</div>"
+          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', mono: true, meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', label: '2B1D14', mono: true, meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\nconst effects: PropertyItem[] = [\n  { id: 'shadow', icon: <SquareStack />, label: 'Drop shadow', meta: '24 px' },\n  { id: 'blur', icon: <Droplet />, label: 'Background blur', meta: 'hidden', hidden: true },\n];\n\nconst effectLabels: PropertyStackLabels = {\n  list: 'Effects', hide: n => `Hide ${n}`, show: n => `Show ${n}`, remove: n => `Remove ${n}`, moveUp: n => `Move ${n} up`, moveDown: n => `Move ${n} down`,\n};\n\nconst editorLabels: EffectEditorLabels = {\n  x: 'Shadow X', y: 'Shadow Y', blur: 'Blur', spread: 'Spread', xShort: 'X', yShort: 'Y', blurShort: 'Blur', spreadShort: 'Spread',\n  color: { well: 'Shadow color', hex: 'Shadow hex', alpha: 'Shadow opacity', detach: 'Detach', mixed: 'Mixed' },\n  mixed: 'Mixed',\n};\n\n<div className=\"flex flex-col gap-14\">\n  <PropertyStack kind=\"effect\" items={effects} labels={effectLabels} />\n  <EffectEditor preview labels={editorLabels} />\n</div>"
         },
         {
           "id": "effect-section",
           "title": "Effect section",
-          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', mono: true, meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', checker: true, label: '2B1D14', mono: true, meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\nconst effects: PropertyItem[] = [\n  { id: 'shadow', icon: <SquareStack />, label: 'Drop shadow', meta: '24 px' },\n  { id: 'blur', icon: <Droplet />, label: 'Background blur', meta: 'hidden', hidden: true },\n];\n\nconst effectLabels: PropertyStackLabels = {\n  list: 'Effects', hide: n => `Hide ${n}`, show: n => `Show ${n}`, remove: n => `Remove ${n}`, moveUp: n => `Move ${n} up`, moveDown: n => `Move ${n} down`,\n};\n\nconst editorLabels: EffectEditorLabels = {\n  x: 'Shadow X', y: 'Shadow Y', blur: 'Blur', spread: 'Spread', xShort: 'X', yShort: 'Y', blurShort: 'Blur', spreadShort: 'Spread',\n  color: { well: 'Shadow color', hex: 'Shadow hex', alpha: 'Shadow opacity', detach: 'Detach', mixed: 'Mixed' },\n  mixed: 'Mixed',\n};\n\n<InspectorPanel aria-label=\"Inspector\">\n  <PropertyStack\n    kind=\"effect\" title=\"Effects\" items={effects} labels={{ ...effectLabels, add: 'Add effect' }} defaultOpenItem=\"shadow\"\n    detail={item => (item.id === 'shadow' ? <EffectEditor labels={editorLabels} /> : null)}\n  />\n</InspectorPanel>"
+          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', mono: true, meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', label: '2B1D14', mono: true, meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\nconst effects: PropertyItem[] = [\n  { id: 'shadow', icon: <SquareStack />, label: 'Drop shadow', meta: '24 px' },\n  { id: 'blur', icon: <Droplet />, label: 'Background blur', meta: 'hidden', hidden: true },\n];\n\nconst effectLabels: PropertyStackLabels = {\n  list: 'Effects', hide: n => `Hide ${n}`, show: n => `Show ${n}`, remove: n => `Remove ${n}`, moveUp: n => `Move ${n} up`, moveDown: n => `Move ${n} down`,\n};\n\nconst editorLabels: EffectEditorLabels = {\n  x: 'Shadow X', y: 'Shadow Y', blur: 'Blur', spread: 'Spread', xShort: 'X', yShort: 'Y', blurShort: 'Blur', spreadShort: 'Spread',\n  color: { well: 'Shadow color', hex: 'Shadow hex', alpha: 'Shadow opacity', detach: 'Detach', mixed: 'Mixed' },\n  mixed: 'Mixed',\n};\n\n<InspectorPanel aria-label=\"Inspector\">\n  <PropertyStack\n    kind=\"effect\" title=\"Effects\" items={effects} labels={{ ...effectLabels, add: 'Add effect' }} defaultOpenItem=\"shadow\"\n    detail={item => (item.id === 'shadow' ? <EffectEditor labels={editorLabels} /> : null)}\n  />\n</InspectorPanel>"
         },
         {
           "id": "effects-stack-editing-effect",
           "title": "Effect stack · editing an effect",
-          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', mono: true, meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', checker: true, label: '2B1D14', mono: true, meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\nconst effects: PropertyItem[] = [\n  { id: 'shadow', icon: <SquareStack />, label: 'Drop shadow', meta: '24 px' },\n  { id: 'blur', icon: <Droplet />, label: 'Background blur', meta: 'hidden', hidden: true },\n];\n\nconst effectLabels: PropertyStackLabels = {\n  list: 'Effects', hide: n => `Hide ${n}`, show: n => `Show ${n}`, remove: n => `Remove ${n}`, moveUp: n => `Move ${n} up`, moveDown: n => `Move ${n} down`,\n};\n\n<PropertyStack kind=\"effect\" items={effects} labels={effectLabels} selected=\"shadow\" onSelect={() => undefined} />"
+          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', mono: true, meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', label: '2B1D14', mono: true, meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\nconst effects: PropertyItem[] = [\n  { id: 'shadow', icon: <SquareStack />, label: 'Drop shadow', meta: '24 px' },\n  { id: 'blur', icon: <Droplet />, label: 'Background blur', meta: 'hidden', hidden: true },\n];\n\nconst effectLabels: PropertyStackLabels = {\n  list: 'Effects', hide: n => `Hide ${n}`, show: n => `Show ${n}`, remove: n => `Remove ${n}`, moveUp: n => `Move ${n} up`, moveDown: n => `Move ${n} down`,\n};\n\n<PropertyStack kind=\"effect\" items={effects} labels={effectLabels} selected=\"shadow\" onSelect={() => undefined} />"
         }
       ]
     },
@@ -48185,21 +47281,6 @@
           "required": false,
           "description": "ThemeGalleryItem prop. State hook for fixtures; normally derived from value."
         },
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "accent",
-          "required": false,
-          "description": "Colour of the check mark.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
         "variant": {
           "type": "'outline' | 'solid' | 'soft' | 'ghost'",
           "default": "outline",
@@ -48315,21 +47396,6 @@
               "lg"
             ]
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "accent",
-            "required": false,
-            "description": "Colour of the check mark.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
-          },
           "value": {
             "type": "string",
             "required": false,
@@ -48378,19 +47444,6 @@
         }
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "accent",
-          "description": "Colour of the check mark of the checked card (tone.solid disc, tone.on glyph). The selection ring stays the ink ring; the preview colours are theme data."
-        },
         "variant": {
           "values": [
             "outline",
@@ -48468,7 +47521,7 @@
         "notes": [
           "A radio group of buttons: role radiogroup > role radio with aria-checked and roving tabindex. The accessible name of a card is the theme name (aria-labelledby the name); the caption is its description (aria-describedby).",
           "The mini app and the color dots are decorative (aria-hidden): the colors are not described, so do not rely on them to tell themes apart; the name does.",
-          "Selection is the 1.5px selection-ink ring plus a check mark and aria-checked, never the focus ring and not only a shadow.",
+          "Selection is the 2px selection-ink outline plus a check badge and aria-checked, never the focus ring and not only a shadow.",
           "Hover changes only the shadow; the press scale is removed under reduced motion."
         ]
       },
@@ -53041,6 +52094,7 @@
     "font": [
       "ui",
       "voice",
+      "serif",
       "mono",
       "normal",
       "medium",

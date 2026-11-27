@@ -2,7 +2,7 @@
 import { ChevronRight, FlipHorizontal2, Link2, Minus, Plus, RotateCw } from '../../icons/index.ts';
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type PointerEvent, type SyntheticEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Shadow, Size, Tone, Variant } from '../../lib/common-props.ts';
+import type { Size, Variant } from '../../lib/common-props.ts';
 import { clamp } from '../../lib/color-math.ts';
 import {
   axisAngle, axisLength, defaultGradient, gradientCss, newStopColor, positionOnAxis, rotateAxis, snapAxis,
@@ -121,14 +121,8 @@ export interface GradientEditorProps extends Omit<ComponentProps<'div'>, 'defaul
   onFieldBlur?: ((event: { field: GradientEditorField; index?: number; dirty: boolean }) => void) | undefined;
   /** K2e: one field commits; return false to reject. */
   onFieldCommit?: ((change: GradientChange) => boolean | void) | undefined;
-  /** Colour family of the preview frame. */
-  tone?: Tone | undefined;
-  /** Emphasis of the preview frame; outline (default) is the 1px swatch edge. */
+  /** Face of every field inside the editor (the angle, the stop positions and colors, the start and end): solid, soft, outline (default) or ghost, the Input faces. */
   variant?: Variant | undefined;
-  /** Corner radius of the root; unset = none. */
-  radius?: Radius | undefined;
-  /** Elevation of the root; unset = none. */
-  shadow?: Shadow | undefined;
   /** Gap between the canvas and the stop list: xs 8, sm 12, md 16, lg 20; the controls keep their size. */
   size?: Size | undefined;
 }
@@ -147,6 +141,7 @@ const flagged = (flags: boolean | GradientEditorFieldFlags | undefined, field: G
 const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-reserved': true } as const;
 
 interface StopHexFieldProps {
+  variant: Variant;
   label: string;
   placeholder: string | undefined;
   color: string;
@@ -164,13 +159,13 @@ interface StopHexFieldProps {
 }
 
 /** The colour of a stop: its hex digits behind a "#", or the bound token's path (read-only) when the colour is a token. */
-function StopHexField({ label, placeholder, color, mixed, disabled, reserved, invalid, dirty, describedBy, commitMode, onFocus, onBlur, onValueChange, onDraftChange }: StopHexFieldProps) {
+function StopHexField({ variant, label, placeholder, color, mixed, disabled, reserved, invalid, dirty, describedBy, commitMode, onFocus, onBlur, onValueChange, onDraftChange }: StopHexFieldProps) {
   const bound = !isHexColor(color);
   const field = useHexField({ value: bound ? undefined : color.slice(1).toUpperCase(), mixed, invalid, disabled, reserved, commitMode, onValueChange, onDraftChange });
-  if (bound) return <Input aria-label={label} variant="soft" prefix={<Link2 />} readOnly disabled={disabled} className="font-mono" value={color} data-field="stopColor" aria-describedby={describedBy} onFocus={onFocus} onBlur={onBlur} />;
+  if (bound) return <Input aria-label={label} variant={variant} size="xs" prefix={<Link2 />} readOnly disabled={disabled} value={color} data-field="stopColor" aria-describedby={describedBy} onFocus={onFocus} onBlur={onBlur} />;
   return (
     <Input
-      aria-label={label} variant="soft" prefix="#" className={hexFieldClass} disabled={disabled} invalid={field.invalid} placeholder={placeholder}
+      aria-label={label} variant={variant} size="xs" prefix="#" className={hexFieldClass} disabled={disabled} invalid={field.invalid} placeholder={placeholder}
       aria-describedby={describedBy} data-field="stopColor" data-dirty={dirty || undefined}
       {...field.inputProps}
       onFocus={onFocus}
@@ -211,7 +206,7 @@ function stopIdsFor(prev: StopKeys, stops: GradientStopData[], mint: () => numbe
 export function GradientEditor({
   value, defaultValue = defaultGradient, selected, defaultSelected = 1, disabled = false, commitMode = 'live', mixed, reserved, labels,
   onValueChange, onSelectedChange, onDraftChange, onPreviewChange, invalid, describedBy, limits, showTypeSwitch = true, reorderStops = true, onFieldFocus, onFieldBlur, onFieldCommit,
-  tone, variant, radius, shadow, size, className, children, ...props
+  variant = 'outline', size, className, children, ...props
 }: GradientEditorProps) {
   const contract = useFieldContract<GradientChange, GradientEditorField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
   const [grad, setGrad] = useControllableState<GradientEditorValue>({ value, defaultValue, onChange: v => onValueChange?.(v) });
@@ -416,9 +411,9 @@ export function GradientEditor({
   const b = { x: (end.x / 100) * box.w, y: (end.y / 100) * box.h };
 
   return (
-    <div data-slot="gradient-editor" data-disabled={disabled === true || undefined} className={cn(gradientEditorVariants({ radius, shadow, size }), className)} {...props}>
+    <div data-slot="gradient-editor" data-disabled={disabled === true || undefined} className={cn(gradientEditorVariants({ size }), className)} {...props}>
       <div data-slot="gradient-editor-canvas" className={gradientCanvasVariants()}>
-        <div ref={previewRef} data-slot="gradient-editor-preview" data-type={type} data-mixed={stopsMixed || undefined} className={cn(gradientPreviewVariants({ tone, variant }))} style={{ '--gradient': css } as CSSProperties}>
+        <div ref={previewRef} data-slot="gradient-editor-preview" data-type={type} data-mixed={stopsMixed || undefined} className={cn(gradientPreviewVariants())} style={{ '--gradient': css } as CSSProperties}>
           <svg data-slot="gradient-editor-guide" aria-hidden className={gradientGuideVariants()}>
             <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
             {radial ? <circle cx={a.x} cy={a.y} r={length} /> : null}
@@ -486,7 +481,7 @@ export function GradientEditor({
             </div>
             <div data-slot="gradient-editor-angle-field" className="w-gradient-angle-w" {...fwrap('angle')}>
               <NumberField
-                aria-label={labels.angle} suffix="°" value={isMixed('angle') ? null : angleInt}
+                variant={variant} size="xs" aria-label={labels.angle} suffix="°" value={isMixed('angle') ? null : angleInt}
                 onValueChange={v => commit(rotated(wrapAngle(v)), 'angle', { field: 'angle', value: wrapAngle(v) })}
                 onPreviewChange={n => preview(n === null ? null : rotated(wrapAngle(n)))}
                 {...numeric('angle', 'angle')}
@@ -533,9 +528,9 @@ export function GradientEditor({
               onClick={() => select(i)} onAnimationEnd={e => { if (!present && e.target === e.currentTarget) exited(key); }}
               className={gradientRowVariants({ enter: initial.current?.has(id) !== true, leaving: !present })}
             >
-              <div data-slot="gradient-editor-row-position" className="w-64" {...fwrap('stopPosition', fkey('stopPosition', i))}>
+              <div data-slot="gradient-editor-row-position" className="min-w-0" {...fwrap('stopPosition', fkey('stopPosition', i))}>
                 <NumberField
-                  aria-label={labels.position} containerClassName="rounded-sm" suffix="%" min={0} max={100} value={isMixed('stopPosition') ? null : s.position}
+                  variant={variant} size="xs" aria-label={labels.position} suffix="%" min={0} max={100} value={isMixed('stopPosition') ? null : s.position}
                   onValueChange={position => patchStop(i, { position })}
                   onPreviewChange={n => preview(n === null ? null : { ...shown, stops: stops.map((t, k) => (k === i ? { ...t, position: n } : t)) })}
                   {...numeric('stopPosition', 'stopPosition', i)}
@@ -543,11 +538,11 @@ export function GradientEditor({
                 />
               </div>
               <div data-slot="gradient-editor-row-well" className="inline-flex" {...wrap('stopColor')}>
-                <ColorWell size="sm" appearance="checker" color={s.color} mixed={isMixed('stopColor')} aria-hidden />
+                <ColorWell size="sm" color={s.color} mixed={isMixed('stopColor')} aria-hidden />
               </div>
               <div data-slot="gradient-editor-row-hex" className="min-w-0" {...fwrap('stopColor', fkey('stopColor', i))}>
                 <StopHexField
-                  label={labels.color} placeholder={isMixed('stopColor') ? labels.mixed : undefined} disabled={isDisabled('stopColor')} reserved={isReserved('stopColor')} commitMode={commitMode}
+                  variant={variant} label={labels.color} placeholder={isMixed('stopColor') ? labels.mixed : undefined} disabled={isDisabled('stopColor')} reserved={isReserved('stopColor')} commitMode={commitMode}
                   mixed={isMixed('stopColor')} invalid={contract.isInvalid(fkey('stopColor', i))} describedBy={contract.describedBy(fkey('stopColor', i))}
                   dirty={contract.isDirty(fkey('stopColor', i))}
                   onFocus={() => { select(i); if (!inert('stopColor')) contract.focus(fkey('stopColor', i)); }}
@@ -576,28 +571,28 @@ export function GradientEditor({
           <div data-slot="gradient-editor-details-body" className="mt-6 grid grid-cols-2 gap-6">
             <div data-slot="gradient-editor-coord" {...fwrap('startX')}>
               <NumberField
-                label={labels.startXShort} suffix="%" aria-label={labels.startX} min={0} max={100} value={isMixed('startX') ? null : Math.round(start.x)}
+                variant={variant} size="xs" label={labels.startXShort} suffix="%" aria-label={labels.startX} min={0} max={100} value={isMixed('startX') ? null : Math.round(start.x)}
                 onValueChange={v => commit(pointWith('start', 'x', v), 'startX', { field: 'startX', value: v })} onPreviewChange={n => preview(n === null ? null : pointWith('start', 'x', n))}
                 {...numeric('startX', 'startX')}
               />
             </div>
             <div data-slot="gradient-editor-coord" {...fwrap('startY')}>
               <NumberField
-                label={labels.startYShort} suffix="%" aria-label={labels.startY} min={0} max={100} value={isMixed('startY') ? null : Math.round(start.y)}
+                variant={variant} size="xs" label={labels.startYShort} suffix="%" aria-label={labels.startY} min={0} max={100} value={isMixed('startY') ? null : Math.round(start.y)}
                 onValueChange={v => commit(pointWith('start', 'y', v), 'startY', { field: 'startY', value: v })} onPreviewChange={n => preview(n === null ? null : pointWith('start', 'y', n))}
                 {...numeric('startY', 'startY')}
               />
             </div>
             <div data-slot="gradient-editor-coord" {...fwrap('endX')}>
               <NumberField
-                label={labels.endXShort} suffix="%" aria-label={labels.endX} min={0} max={100} value={isMixed('endX') ? null : Math.round(end.x)}
+                variant={variant} size="xs" label={labels.endXShort} suffix="%" aria-label={labels.endX} min={0} max={100} value={isMixed('endX') ? null : Math.round(end.x)}
                 onValueChange={v => commit(pointWith('end', 'x', v), 'endX', { field: 'endX', value: v })} onPreviewChange={n => preview(n === null ? null : pointWith('end', 'x', n))}
                 {...numeric('endX', 'endX')}
               />
             </div>
             <div data-slot="gradient-editor-coord" {...fwrap('endY')}>
               <NumberField
-                label={labels.endYShort} suffix="%" aria-label={labels.endY} min={0} max={100} value={isMixed('endY') ? null : Math.round(end.y)}
+                variant={variant} size="xs" label={labels.endYShort} suffix="%" aria-label={labels.endY} min={0} max={100} value={isMixed('endY') ? null : Math.round(end.y)}
                 onValueChange={v => commit(pointWith('end', 'y', v), 'endY', { field: 'endY', value: v })} onPreviewChange={n => preview(n === null ? null : pointWith('end', 'y', n))}
                 {...numeric('endY', 'endY')}
               />

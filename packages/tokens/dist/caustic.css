@@ -710,6 +710,7 @@
   /* typography */
   --cs-font-ui: "Geist", "SUIT Variable", "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --cs-font-voice: "Geist", "SUIT Variable", "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cs-font-serif: "Newsreader", "Noto Serif KR", "Iowan Old Style", "Palatino Linotype", Palatino, "AppleMyungjo", "Nanum Myeongjo", Georgia, "Times New Roman", serif;
   --cs-font-mono: "Geist Mono", ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
   --cs-text-caption: 400 11px/16px var(--cs-font-ui);
   --cs-text-caption-tracking: 0.01em;

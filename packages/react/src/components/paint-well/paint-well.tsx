@@ -91,6 +91,8 @@ export interface PaintWellProps extends Omit<ComponentProps<'div'>, 'defaultValu
 }
 
 const fallback: PaintValue = { hex: 'E2763F', alpha: 100 };
+/** The swatch at each row size: 16 · 20 · 20 · 24, inside the field height (32 · 36 · 40 · 44) like the 16px icon of an Input prefix. lg adds size-icon-xl. */
+const wellSize = { xs: 'xs', sm: 'sm', md: 'sm', lg: 'sm' } as const;
 const validHex = (v: string) => /^[0-9a-fA-F]+$/.test(v) && [3, 4, 6, 8].includes(v.length);
 
 /** One solid paint in a row: color well, hex digits and alpha. Bound to a token, hex and alpha become one token chip row with Detach inside. */
@@ -145,12 +147,9 @@ export function PaintWell({
           className="flex data-[disabled]:pointer-events-none"
         >
           <ColorWell
-            aria-label={labels.well} size={size}
+            aria-label={labels.well} size={wellSize[size ?? 'md']} className={size === 'lg' ? 'size-icon-xl' : undefined}
             aria-disabled={isDisabled('well') || undefined} aria-busy={isReserved('well') || undefined}
-            appearance={bound || wellMixed ? 'flat' : 'checker'}
             color={wellMixed ? undefined : wellColor}
-            solidColor={translucent ? solid : undefined}
-            split={translucent}
             mixed={wellMixed}
             {...wellProps}
             onClick={(e: React.MouseEvent<HTMLButtonElement>) => { if (!wellInert) { anchorClick?.(e as unknown as React.MouseEvent<HTMLDivElement>); onWellClick?.(); } }}
@@ -163,7 +162,7 @@ export function PaintWell({
             className={paintWellTokenVariants()}
           >
             <Badge
-              mono variant="ghost" size={size === 'xs' ? 'xs' : size === 'sm' ? 'sm' : 'md'} icon={<Link2 />}
+              variant="ghost" size={size === 'xs' ? 'xs' : size === 'sm' ? 'sm' : 'md'} icon={<Link2 />}
               className="min-w-0 shrink text-text [&_[data-slot=badge-icon]]:text-text [&_[data-slot=badge-label]]:truncate"
             >
               {tokenLabel ?? token}
@@ -184,7 +183,7 @@ export function PaintWell({
           <>
           <div data-slot="paint-well-hex" aria-busy={isReserved('hex') || undefined} data-reserved={isReserved('hex') || undefined} {...contract.wrapAttrs('hex')} className="min-w-0">
             <Input
-              aria-label={labels.hex} size={size} variant="soft" prefix="#" className={hexFieldClass} invalid={hexField.invalid} disabled={isDisabled('hex')}
+              aria-label={labels.hex} size={size} variant="outline" prefix="#" className={hexFieldClass} invalid={hexField.invalid} disabled={isDisabled('hex')}
               placeholder={isMixed('hex') ? labels.mixed : undefined}
               aria-describedby={hasMessage ? messageId : contract.describedBy('hex')}
               data-field="hex" data-dirty={contract.isDirty('hex') || undefined}
@@ -193,9 +192,9 @@ export function PaintWell({
               onBlur={() => { hexField.inputProps.onBlur(); if (!isReserved('hex') && !isDisabled('hex')) contract.blur('hex'); }}
             />
           </div>
-          <div data-slot="paint-well-alpha" aria-busy={isReserved('alpha') || undefined} data-reserved={isReserved('alpha') || undefined} {...contract.wrapAttrs('alpha')} className="w-field-alpha-w">
+          <div data-slot="paint-well-alpha" aria-busy={isReserved('alpha') || undefined} data-reserved={isReserved('alpha') || undefined} {...contract.wrapAttrs('alpha')} className="w-72">
             <NumberField
-              aria-label={labels.alpha} size={size} suffix="%" min={0} max={100} placeholder={labels.mixed}
+              aria-label={labels.alpha} size={size} variant="outline" suffix="%" min={0} max={100} placeholder={labels.mixed}
               disabled={isDisabled('alpha')} readOnly={isReserved('alpha')} commitMode={commitMode}
               {...limits?.alpha}
               {...contract.inputProps('alpha', isReserved('alpha') || isDisabled('alpha'))}

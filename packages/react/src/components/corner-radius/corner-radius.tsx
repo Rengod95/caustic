@@ -1,8 +1,8 @@
 'use client';
-import { Scan, Spline } from '../../icons/index.ts';
+import { Link2, Spline, Unlink } from '../../icons/index.ts';
 import { useState, type ComponentProps, type CSSProperties } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Shadow, Size, Tone, Variant } from '../../lib/common-props.ts';
+import type { Size } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContract } from '../../hooks/use-field-contract.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
@@ -67,14 +67,10 @@ export interface CornerRadiusProps extends Omit<ComponentProps<'div'>, 'defaultV
   onFieldBlur?: ((event: { field: CornerRadiusField; dirty: boolean }) => void) | undefined;
   /** K2e: one field commits; return false to reject. */
   onFieldCommit?: ((change: CornerRadiusChange) => boolean | void) | undefined;
-  /** Colour family of the preview shape. */
-  tone?: Tone | undefined;
-  /** Emphasis of the preview shape; outline (default) is surface.base with a 1.5px ring. */
-  variant?: Variant | undefined;
-  /** Corner radius of the root; unset = none. */
-  radius?: Radius | undefined;
-  /** Elevation of the root; unset = none. */
-  shadow?: Shadow | undefined;
+  /** false drops the smoothing field and the smoothing of the preview, for shapes that only have a radius. Default true. */
+  smoothing?: boolean | undefined;
+  /** Unit suffix of the radius fields. Default px; a unit-less radius passes null. */
+  unit?: string | null | undefined;
   /** Stack gap step (xs 8, sm 12, md 14, lg 16); the fields keep their control size. */
   size?: Size | undefined;
 }
@@ -85,7 +81,7 @@ const flagged = (flags: boolean | CornerRadiusFieldFlags | undefined, field: Cor
 export function CornerRadius({
   value, defaultValue = DEFAULT_VALUE, onValueChange, independent, defaultIndependent = false, onIndependentChange, preview = false, disabled = false,
   commitMode = 'live', mixed, reserved, labels, onDraftChange, onPreviewChange, invalid, describedBy, limits, onFieldFocus, onFieldBlur, onFieldCommit,
-  tone, variant, radius: rootRadius, shadow, size, className, children, ...props
+  smoothing: withSmoothing = true, unit = 'px', size, className, children, ...props
 }: CornerRadiusProps) {
   const contract = useFieldContract<CornerRadiusChange, CornerRadiusField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
   const [v, setV] = useControllableState<CornerRadiusValue>({ value, defaultValue, onChange: onValueChange });
@@ -97,7 +93,7 @@ export function CornerRadius({
   // Smoothing is drawn: 0 % is a circular corner, more turns it into a superellipse (CSS corner-shape). 60 % (the iOS
   // and canvas default) is superellipse(2), the system squircle; 100 % is superellipse(2.67). Without corner-shape support
   // (Safari, Firefox) the corner stays circular.
-  const shape = shown.smoothing > 0 ? `superellipse(${Math.round((1 + shown.smoothing / 60) * 100) / 100})` : 'round';
+  const shape = withSmoothing && shown.smoothing > 0 ? `superellipse(${Math.round((1 + shown.smoothing / 60) * 100) / 100})` : 'round';
   // The corner field that has focus: the stage rings that corner in accent.
   const [editing, setEditing] = useState<keyof CornerValues | null>(null);
   /** The value of a field: null while the selection's values differ (the field is empty and shows the mixed label). */
@@ -122,25 +118,26 @@ export function CornerRadius({
   const indReserved = flagged(reserved, 'independent');
   const indMixed = flagged(mixed, 'independent');
   return (
-    <div data-slot="corner-radius" data-disabled={disabled === true || undefined} className={cn(cornerRadiusVariants({ radius: rootRadius, shadow, size }), className)} {...props}>
+    <div data-slot="corner-radius" data-disabled={disabled === true || undefined} className={cn(cornerRadiusVariants({ size }), className)} {...props}>
       {preview && (
         <div data-slot="corner-radius-stage" className={cornerRadiusStage()}>
-          <div data-slot="corner-radius-shape" aria-hidden data-editing={editing ?? undefined} className={cn(cornerRadiusShape({ tone, variant }))} style={{ '--r': radius, '--shape': shape } as CSSProperties} />
+          <div data-slot="corner-radius-shape" aria-hidden data-editing={editing ?? undefined} className={cn(cornerRadiusShape())} style={{ '--r': radius, '--shape': shape } as CSSProperties} />
         </div>
       )}
-      <div data-slot="corner-radius-fields" className={cornerRadiusFields()}>
+      <div data-slot="corner-radius-fields" className={cornerRadiusFields({ smoothing: withSmoothing })}>
         <div data-slot="corner-radius-radius" className="min-w-0" {...wrap('radius')}>
           <NumberField
-            aria-label={labels.radius}
+            size="xs" aria-label={labels.radius}
             label={<span data-slot="corner-radius-glyph" aria-hidden className={cornerRadiusGlyph()} />}
             min={0}
+            {...(unit === null ? {} : { suffix: unit })}
             value={val('radius', v.radius)}
             {...field('radius', n => ({ ...v, radius: n, corners: { tl: n, tr: n, bl: n, br: n } }))}
           />
         </div>
-        <div data-slot="corner-radius-smoothing" className="min-w-0" {...wrap('smoothing')}>
+        {withSmoothing && <div data-slot="corner-radius-smoothing" className="min-w-0" {...wrap('smoothing')}>
           <NumberField
-            aria-label={labels.smoothing}
+            size="xs" aria-label={labels.smoothing}
             label={<Spline />}
             suffix="%"
             min={0}
@@ -148,11 +145,11 @@ export function CornerRadius({
             value={val('smoothing', v.smoothing)}
             {...field('smoothing', n => ({ ...v, smoothing: n }))}
           />
-        </div>
+        </div>}
         <IconButton
           data-slot="corner-radius-independent"
           label={labels.independent}
-          size="xs"
+          size="md"
           pressed={ind}
           onPressedChange={p => { if (!indReserved) contract.commit('independent', { field: 'independent', value: p }, () => setInd(p)); }}
           disabled={flagged(disabled, 'independent')}
@@ -162,7 +159,7 @@ export function CornerRadius({
           {...(indMixed ? { 'aria-pressed': 'mixed' as const } : {})}
           {...(indReserved ? { 'aria-busy': true, 'aria-readonly': true, 'data-reserved': true } : {})}
         >
-          <Scan />
+          {ind ? <Unlink /> : <Link2 />}
         </IconButton>
       </div>
       {ind && (
@@ -173,9 +170,10 @@ export function CornerRadius({
               onFocus={() => setEditing(c.key)} onBlur={() => setEditing(e => (e === c.key ? null : e))}
             >
               <NumberField
-                aria-label={c.label}
+                size="xs" aria-label={c.label}
                 label={<span aria-hidden className={cornerRadiusGlyph({ corner: c.key })} />}
                 min={0}
+                {...(unit === null ? {} : { suffix: unit })}
                 value={val(c.key, v.corners[c.key])}
                 {...field(c.key, n => ({ ...v, corners: { ...v.corners, [c.key]: n } }))}
               />

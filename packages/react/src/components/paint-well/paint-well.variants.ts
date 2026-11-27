@@ -38,9 +38,9 @@ export const paintWellVariants = cva('flex min-w-0 flex-col gap-8', {
   defaultVariants: { tone: 'neutral', variant: 'ghost', radius: 'none', shadow: 'none' },
 });
 
-/** Well, hex and alpha (or Detach) in one row; size steps the row height (xs 22 · sm 24 · md 28 · lg 36), the parts follow. */
-export const paintWellRowVariants = cva('grid grid-cols-[auto_1fr_var(--cs-size-field-alpha-w)] items-center gap-6', {
-  variants: { size: { xs: 'h-control-sm', sm: 'h-control-md', md: 'h-control-lg', lg: 'h-control-xl' } },
+/** Well, hex and alpha (or Detach) in one row; the row is the height of the Input at that size (xs 32 · sm 36 · md 40 · lg 44) and the gap steps with it (8 · 8 · 10 · 12). */
+export const paintWellRowVariants = cva('grid grid-cols-[auto_1fr_calc(var(--spacing)*72)] items-center', {
+  variants: { size: { xs: 'h-field-xs gap-8', sm: 'h-field-sm gap-8', md: 'h-field-md gap-10', lg: 'h-field-lg gap-12' } },
   defaultVariants: { size: 'md' },
 });
 

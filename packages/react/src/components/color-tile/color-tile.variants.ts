@@ -1,71 +1,34 @@
 import { cva } from 'class-variance-authority';
 
-// Common props (lib/common-props.ts): variant = the tile emphasis. ghost (the default, owner 2026-10-27) has no tile box:
-// the swatch is the card (own radius and swatch.edge hairline) and the name and audit are plain text under it. outline,
-// soft and solid keep the boxed tile (surface + hairline, track, raised). tone = that hairline (outline) or the body fill
-// (soft), size = swatch height and paddings; radius / shadow are applied by ColorTile with radiusClass / shadowClass
-// after these classes (on the swatch when ghost). The swatch paint never changes.
-export const colorTileVariants = cva('grid', {
-  variants: {
-    variant: {
-      outline: 'overflow-hidden rounded-md bg-surface',
-      soft: 'overflow-hidden rounded-md bg-fill-pressed',
-      solid: 'overflow-hidden rounded-md bg-surface-raised',
-      ghost: 'gap-6 bg-transparent',
+// The colour is the whole tile; the text overlays it like an image card (owner 2026-11-28). The paint never changes:
+// --tile-bg is the colour, --tile-fg the text colour (light or dark, chosen from the colour). size steps the height and
+// the type; radius is the corner. No tone, variant or shadow: a tile has one design (the swatch hairline is its one depth cue).
+export const colorTileVariants = cva(
+  'relative flex min-w-0 flex-col justify-between overflow-hidden bg-(--tile-bg) text-(--tile-fg) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]',
+  {
+    variants: {
+      size: { xs: 'h-96 gap-8 p-10', sm: 'h-128 gap-10 p-12', md: 'h-160 gap-12 p-14', lg: 'h-208 gap-16 p-16' },
+      radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' },
     },
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-    size: { xs: '', sm: '', md: '', lg: '' },
-    radius: { none: '', '2xs': '', xs: '', sm: '', md: '', lg: '', xl: '', '2xl': '', '3xl': '', '4xl': '', full: '' },
-    shadow: { none: '', '1': '', '2': '', '3': '', '4': '', '5': '' },
+    defaultVariants: { size: 'md', radius: 'lg' },
   },
-  compoundVariants: [
-    { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]' },
-    { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
-    { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
-    { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
-    { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
-    { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'soft', tone: 'accent', className: 'bg-surface-muted' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
-    { variant: 'soft', tone: 'agent', className: 'bg-surface-muted' },
-  ],
-  defaultVariants: { variant: 'ghost', tone: 'neutral', size: 'md', radius: 'xl', shadow: 'none' },
+);
+
+/** The token name: the display line, in the serif face. */
+export const colorTileNameVariants = cva('m-0 font-serif font-medium tracking-tight [text-wrap:balance]', {
+  variants: { size: { xs: 'text-title-sm', sm: 'text-title', md: 'text-title-lg', lg: 'text-stat' } },
+  defaultVariants: { size: 'md' },
 });
-// A bare swatch (ghost tile) is the card: xl radius and the swatch.edge hairline, so a pale colour keeps its edge on the page.
-export const colorTileSwatchVariants = cva('flex items-start justify-between bg-(--tile-bg) text-(--tile-fg)', {
-  variants: {
-    swatchSize: { xs: 'h-48 p-6', sm: 'h-64 p-8', md: 'h-tile-swatch-h p-8', lg: 'h-tile-swatch-h p-10' },
-    bare: { true: 'rounded-md shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]', false: '' },
-  },
-  defaultVariants: { swatchSize: 'md', bare: false },
-});
-export const colorTileSampleVariants = cva('', {
-  variants: { sampleSize: { xs: 'text-title-sm', sm: 'text-title-sm', md: 'text-title', lg: 'text-title-sm' } },
-  defaultVariants: { sampleSize: 'md' },
-});
-export const colorTileValueVariants = cva('font-mono text-code-sm');
-// A bare body (ghost tile) is text only: no fill, 2px inline inset so the text lines up with the swatch curve.
-export const colorTileBodyVariants = cva('grid gap-2', {
-  variants: {
-    bodySize: { xs: '', sm: '', md: '', lg: '' },
-    bare: { true: 'px-2 py-0', false: '' },
-  },
-  // The boxed body padding steps with the size.
-  compoundVariants: [
-    { bare: false, bodySize: 'xs', className: 'px-6 py-4' },
-    { bare: false, bodySize: 'sm', className: 'px-8 py-6' },
-    { bare: false, bodySize: 'md', className: 'px-10 py-8' },
-    { bare: false, bodySize: 'lg', className: 'px-12 py-10' },
-  ],
-  defaultVariants: { bodySize: 'md', bare: false },
-});
-export const colorTileNameVariants = cva('py-px font-mono text-code-sm text-text');
-export const colorTileAuditVariants = cva('flex gap-8 text-caption font-normal text-text-tertiary');
-export const colorTileMarkVariants = cva('', {
-  variants: { result: { pass: 'text-success-text', fail: 'text-danger-text' } },
+
+/** Value on the left, audit on the right, on one baseline at the bottom. */
+export const colorTileFooterVariants = cva('flex flex-wrap items-baseline justify-between gap-x-12 gap-y-2');
+
+/** The colour value as written, serif italic with tabular figures. */
+export const colorTileValueVariants = cva('font-serif text-body italic tabular-nums');
+
+export const colorTileAuditVariants = cva('flex items-baseline gap-10 font-serif text-small tabular-nums');
+
+export const colorTileMarkVariants = cva('inline-flex items-baseline gap-4', {
+  variants: { result: { pass: 'font-semibold', fail: 'font-normal line-through decoration-1' } },
   defaultVariants: { result: 'pass' },
 });
