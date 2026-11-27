@@ -6,15 +6,15 @@ import { useFieldContext } from '../field/field-context.ts';
 import { inputAddonVariants, inputPrefixVariants, inputSuffixClass, inputVariants, type FieldSize } from './input.variants.ts';
 import { IconEmphasisProvider } from '../../icons/index.ts';
 
-/** Field emphasis (2.0): outline (default), subtle (soft with a tone edge), soft, or sunken (the 32px inspector well that sits on grey). */
-export type InputVariant = 'outline' | 'subtle' | 'soft' | 'sunken';
+/** Field emphasis (2.0): outline (default), solid (raised face with the edge), subtle (soft with a tone edge), soft, ghost (no face until hover), or sunken (the 32px inspector well that sits on grey). Inside a Field the Field's variant is the default. */
+export type InputVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'sunken';
 
 export interface InputProps extends Omit<ComponentProps<'input'>, 'size' | 'prefix'> {
   /** Field height 32 · 36 · 40 · 44 (xs · sm · md · lg). */
   size?: FieldSize;
   /** Status colour: the edge of outline, the wash of soft. Neutral is the default. */
   tone?: Tone2;
-  /** Field emphasis: outline (default), subtle, soft, or sunken (the 32px inspector well). */
+  /** Field emphasis: outline (default), solid, subtle, soft, ghost, or sunken (the 32px inspector well). Unset inside a Field = the Field's variant. */
   variant?: InputVariant;
   /** Leading content: an icon or a short text such as "$". */
   prefix?: ReactNode;
@@ -29,8 +29,9 @@ export interface InputProps extends Omit<ComponentProps<'input'>, 'size' | 'pref
   containerClassName?: string;
 }
 
-export function Input({ size, tone, variant, prefix, suffix, addons = false, invalid, disabled, readOnly, id, onChange, onValueChange, className, containerClassName, ...props }: InputProps) {
+export function Input({ size, tone, variant: variantProp, prefix, suffix, addons = false, invalid, disabled, readOnly, id, onChange, onValueChange, className, containerClassName, ...props }: InputProps) {
   const field = useFieldContext();
+  const variant = variantProp ?? field?.variant;
   const ref = useRef<HTMLInputElement>(null);
   const isInvalid = invalid ?? field?.invalid ?? false;
   const isDisabled = disabled ?? field?.disabled ?? false;

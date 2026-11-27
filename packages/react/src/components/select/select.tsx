@@ -4,18 +4,19 @@ import { Check } from '../../icons/index.ts';
 import { Children, createContext, isValidElement, useContext, useId, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
-import type { Size2, Tone2 } from '../../lib/common-props.ts';
+import type { Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { AnimatePresence, motion, useIsPresent } from '../../lib/motion.ts';
 import { surfaceItemVariantsOf, surfaceVariantsOf, useMotionReduced } from '../../lib/motion-presets.tsx';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useRovingItems } from '../../hooks/use-roving-items.ts';
 import { menuHeadingVariants, menuItemVariants, menuSeparatorVariants, menuSurfaceVariants } from '../menu/menu.variants.ts';
+import { useFieldContext } from '../field/field-context.ts';
 import { PickerTrigger } from '../picker-trigger/picker-trigger.tsx';
 import { selectCheckVariants, selectOptionVariants, selectTriggerVariants } from './select.variants.ts';
 
 /** The field-family sizes: trigger heights xs 32 · sm 36 · md 40 · lg 44 (the control xl is not a field size). */
 type SelectSize = Exclude<Size2, 'xl'>;
-type SelectVariant = 'outline' | 'subtle' | 'soft';
+type SelectVariant = Variant2;
 interface SelectContextValue { inline: boolean; value: string; choose: (value: string) => void; size: SelectSize | undefined; reduced: boolean }
 const SelectContext = createContext<SelectContextValue>({ inline: false, value: '', choose: () => {}, size: undefined, reduced: false });
 const GroupContext = createContext<string | undefined>(undefined);
@@ -32,7 +33,7 @@ export interface SelectOptionProps extends Omit<ComponentProps<'div'>, 'children
 export interface SelectProps extends Omit<ComponentProps<'button'>, 'value' | 'defaultValue' | 'onChange' | 'placeholder' | 'name' | 'children'> {
   /** Status colour: the edge on outline, the wash on soft. */
   tone?: Tone2 | undefined;
-  /** Field emphasis: outline (default), subtle or soft. */
+  /** Field emphasis: outline (default), solid, subtle, soft or ghost. Unset inside a Field = the Field's variant. */
   variant?: SelectVariant | undefined;
   /** Trigger height: xs 32 · sm 36 · md 40 (default) · lg 44. */
   size?: SelectSize | undefined;
@@ -96,7 +97,8 @@ export function Select({ value, defaultValue, onValueChange, open, defaultOpen, 
   const listId = useId();
   // motion/react animates the listbox, so its CSS enter and exit are off.
   const surface = menuSurfaceVariants({ enter: 'none' });
-  const trigger = selectTriggerVariants({ tone: tone ?? 'neutral', variant: variant ?? 'outline', size });
+  const field = useFieldContext();
+  const trigger = selectTriggerVariants({ tone: tone ?? 'neutral', variant: variant ?? field?.variant ?? 'outline', size });
   const onKeyDown = useRovingItems({ selector: OPTIONS, onEscape: () => { setOpen(false); triggerRef.current?.focus(); }, onTab: () => setOpen(false) });
 
   if (!inline) {

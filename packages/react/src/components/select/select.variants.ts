@@ -44,8 +44,10 @@ export const selectTriggerVariants = cva([
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     variant: {
       outline: 'bg-surface focus-visible:bg-bg-sunken data-[state=open]:bg-bg-sunken',
+      solid: 'bg-surface-raised focus-visible:bg-bg-sunken data-[state=open]:bg-bg-sunken',
       subtle: '',
       soft: SOFT_FACE,
+      ghost: 'bg-transparent hover:bg-fill-hover focus-visible:bg-bg-sunken data-[state=open]:bg-bg-sunken',
     },
     size: {
       xs: 'h-field-xs px-10 text-body',
@@ -55,11 +57,11 @@ export const selectTriggerVariants = cva([
     },
   },
   compoundVariants: [
-    { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]' },
-    { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
-    { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
-    { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
-    { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+    { variant: ['outline', 'solid'], tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]' },
+    { variant: ['outline', 'solid'], tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+    { variant: ['outline', 'solid'], tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+    { variant: ['outline', 'solid'], tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+    { variant: ['outline', 'solid'], tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
     { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted' },
     { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
     { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },

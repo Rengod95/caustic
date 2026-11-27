@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['property.editor', 'choice.single'],
   placement: ['form', 'inspector', 'toolbar', 'overlay'],
   keywords: ['dropdown', 'drop-down', 'picklist', 'listbox', 'select box', 'option list', 'choose one'],
-  pairs: ['field', 'form-layout', 'picker-trigger'],
+  pairs: ['field', 'picker-trigger'],
   consider: [
     { id: 'combobox', when: 'there are more than about seven options or the user knows part of the name' },
     { id: 'radio-group', when: 'the options should stay visible for comparison' },

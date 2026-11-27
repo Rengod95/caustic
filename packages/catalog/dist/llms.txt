@@ -1,6 +1,6 @@
 # Caustic components
 
-> 121 React components for agent-native design tools, imported from '@caustic/react'.
+> 120 React components for agent-native design tools, imported from '@caustic/react'.
 
 Use the `caustic` CLI (package @caustic/cli) for detail instead of guessing:
 - `caustic find "<need>"` routes a need to fitting components; `caustic list --tree` shows the whole set.
@@ -113,7 +113,7 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 ## feedback.inline: A message about the current context that stays on the page.
 
-- Alert (alert): A message about the current context that stays on the page, inline in a card or form or across a whole page.
+- Alert (alert): A message about the current context that stays on the page, inline in a card, panel or form.
 
 ## feedback.transient: A short confirmation or error that comes and goes.
 
@@ -180,7 +180,6 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 ## layout.form: Label, describe and arrange form controls: fields, form layouts.
 
 - Field (field): Wrap a form control with its label, hint, error or success message, required mark and character count.
-- FormLayout (form-layout): Lay out a settings page: a header, titled sections with fields beside them and a save footer.
 
 ## collection.list: A list of items that can be scanned, selected or reordered.
 

@@ -43,13 +43,9 @@ find "a settings form with on/off options" · roles: choice.toggle
       Mark options on or off in a form that is saved, with a mixed state for a partly checked set.
  2. switch       Switch · choice.toggle (+property.editor)
       Turn a setting on or off with an effect that applies at once, with no save step.
- 3. form-layout  FormLayout · layout.form, layout.structure (+property.panel)
-      Lay out a settings page: a header, titled sections with fields beside them and a save footer.
 also consider:
   - choice-group: each option needs a description, a price or a larger target (from checkbox)
   - icon-button: the toggle lives in a toolbar or row as an icon (from switch)
-  - dialog: the form is short and part of one focused decision (from form-layout)
-  - inspector-panel: the fields edit a selected object beside a canvas (from form-layout)
 next: caustic show checkbox switch --depth api
 
 $ npx caustic show switch --depth api
@@ -72,7 +68,7 @@ events:
   onCheckedChange(boolean): the user toggles it
 a11y: needs an accessible name (aria-label, aria-labelledby or label)
 
-$ npx caustic show form-layout --depth full     # example code, guidance and alternatives
+$ npx caustic show field --depth full     # example code, guidance and alternatives
 $ npx caustic check src/settings.tsx            # after writing the code
 ```
 

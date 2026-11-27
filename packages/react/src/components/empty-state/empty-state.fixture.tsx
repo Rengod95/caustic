@@ -19,7 +19,7 @@ export default defineFixture({
     'empty-state': () => (
       <>
         <EmptyState
-          icon={<FolderOpen />} title="No projects yet"
+          variant="dashed" icon={<FolderOpen />} title="No projects yet"
           description="Projects hold your frames, themes and agent sessions. Start from a theme or describe a screen."
           actions={(
             <>
@@ -29,7 +29,7 @@ export default defineFixture({
           )}
         />
         <EmptyState
-          size="sm" icon={<SearchX />} title="No tokens match “brnd”"
+          size="sm" variant="dashed" icon={<SearchX />} title="No tokens match “brnd”"
           description="Check the spelling or clear the filter."
           actions={<Button variant="outline" size="xs">Clear filter</Button>}
         />
@@ -38,7 +38,7 @@ export default defineFixture({
     // Media in place of the tile (three icons) and three action objects on the ladder: ink, secondary, quiet.
     'empty-state-media': () => (
       <EmptyState
-        media={<><Frame /><Shapes /><FileImage /></>}
+        variant="dashed" media={<><Frame /><Shapes /><FileImage /></>}
         title="No frames on this page"
         description="Add a frame, import a design, or start from a template."
         actions={[
@@ -51,7 +51,7 @@ export default defineFixture({
     // The former agent preset (was CanvasEmpty): the same region with the dashed outline and the soft tile, no orb or serif.
     'canvas-empty-empty-canvas': () => (
       <EmptyState
-        icon={<PenTool />}
+        variant="dashed" icon={<PenTool />}
         title="What are we designing today?"
         description="Describe a screen, paste a reference, or pick a theme to start from."
         actions={(
@@ -65,7 +65,7 @@ export default defineFixture({
     // The former agent preset with media in place of the tile and three action objects on the ladder.
     'canvas-empty-empty-canvas-media': () => (
       <EmptyState
-        media={<><Frame /><PenTool /><LayoutTemplate /></>}
+        variant="dashed" media={<><Frame /><PenTool /><LayoutTemplate /></>}
         title="Start from a frame"
         description="Draw a frame, drop an image, or let Caustic lay out a first screen."
         actions={[
@@ -78,14 +78,14 @@ export default defineFixture({
     // One dashed row (was EmptyLine): empty section, and a failed load with a retry action.
     'empty-state-line': () => (
       <>
-        <EmptyState layout="line" icon={<FolderOpen />} title="No metrics yet" description="They appear after the first run." />
-        <EmptyState layout="line" icon={<SearchX />} title="Could not load metrics" actions={[{ label: 'Retry', variant: 'outline' }]} />
+        <EmptyState layout="line" variant="dashed" icon={<FolderOpen />} title="No metrics yet" description="They appear after the first run." />
+        <EmptyState layout="line" variant="dashed" icon={<SearchX />} title="Could not load metrics" actions={[{ label: 'Retry', variant: 'outline' }]} />
       </>
     ),
-    // Subtle tile on a region with no dashed outline: the independent surface prop, set apart from the variant.
+    // The plain default, as Fresnel draws it (size sm, no outline): a toned tile, title, description and two actions.
     'empty-state-mixed': () => (
       <EmptyState
-        variant="subtle" surface="none"
+        size="sm" tone="info"
         icon={<Shapes />}
         title="Nothing on this layer yet"
         description="Ask the agent to fill it, or draw a frame."

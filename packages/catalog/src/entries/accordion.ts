@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['property.panel', 'navigation.local'],
   placement: ['page', 'form', 'inspector', 'end'],
   keywords: ['collapse', 'collapsible', 'expander', 'disclosure', 'faq', 'details'],
-  pairs: ['badge', 'section-header', 'form-layout'],
+  pairs: ['badge', 'section-header'],
   consider: [
     { id: 'tabs', when: 'the sections are peers and people look at one view at a time' },
     { id: 'inspector-panel', when: 'the sections hold property editors for a selected object' },

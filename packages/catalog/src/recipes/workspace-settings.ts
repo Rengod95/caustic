@@ -15,7 +15,7 @@ export default defineRecipe({
       placement: 'form',
       purpose: 'Profile forms in titled sections: upload, labelled fields with hints and errors, and one save footer.',
       roles: ['layout.form', 'input.text', 'input.file'],
-      suggested: ['form-layout', 'field', 'input', 'file-upload', 'alert'],
+      suggested: ['field', 'input', 'file-upload', 'alert'],
     },
     {
       placement: 'form',
@@ -50,7 +50,7 @@ export default defineRecipe({
   ],
   notes: [
     'Each section has a SectionHeader; sections are resting surfaces with a hairline, never a shadow.',
-    'A switch applies at once; fields inside FormLayout save with its footer.',
+    'A switch applies at once; fields in the form save with the form footer.',
     'Keep one primary action on the page (the upgrade); other actions are outline or ghost.',
     'Destructive actions use the danger tone and confirm in a Dialog; nothing else needs a modal.',
   ],

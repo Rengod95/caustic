@@ -39,8 +39,12 @@ export const textareaVariants = cva(
           // A read-only field still shows focus: its grey inset fill turns surface (the soft rule), the text stays secondary.
           'data-[readonly]:not-data-[disabled]:focus-within:bg-surface',
         ],
+        // solid: the raised face (surface-raised) with the outline's edge and focus.
+        solid: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--tone-edge)] hover:shadow-[inset_0_0_0_1px_var(--tone-edge-hover)] focus-within:bg-bg-sunken',
         subtle: '',
         soft: softFace,
+        // ghost: no face and no edge until hover; focus turns it bg-sunken with the focus-field ring.
+        ghost: 'bg-transparent hover:bg-fill-hover focus-within:bg-bg-sunken hover:focus-within:bg-bg-sunken',
         // sunken: the focused look at rest (owner 2026-11-08, the dark chat composer): the bg-sunken fill and the focus-field
         // edge, with no change on focus or hover. Readonly keeps its own inset edge, and on focus its surface fill, as outline does.
         sunken: 'bg-bg-sunken shadow-[var(--cs-focus-field)] data-[readonly]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[readonly]:not-data-[disabled]:focus-within:bg-surface',

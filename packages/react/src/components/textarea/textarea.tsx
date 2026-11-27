@@ -7,7 +7,7 @@ import type { FieldSize } from '../input/input.variants.ts';
 import { textareaControlVariants, textareaVariants } from './textarea.variants.ts';
 
 /** Field emphasis (2.0): outline (default), subtle (soft with a tone edge), soft, or sunken (the focused look at rest, for a chat composer on a dark app). */
-export type TextareaVariant = 'outline' | 'subtle' | 'soft' | 'sunken';
+export type TextareaVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'sunken';
 
 export interface TextareaProps extends Omit<ComponentProps<'textarea'>, 'size' | 'value' | 'defaultValue'> {
   /** Field size: md and lg are form fields, sm and xs the inspector size. */
@@ -30,8 +30,9 @@ export interface TextareaProps extends Omit<ComponentProps<'textarea'>, 'size' |
 }
 
 /** Multi-line text entry. The container owns the fill, edge and focus edge. Enter inserts a line break. */
-export function Textarea({ tone, variant, size, rows = 3, invalid, disabled, readOnly, actions, submit, id, onChange, onValueChange, className, containerClassName, ...props }: TextareaProps) {
+export function Textarea({ tone, variant: variantProp, size, rows = 3, invalid, disabled, readOnly, actions, submit, id, onChange, onValueChange, className, containerClassName, ...props }: TextareaProps) {
   const field = useFieldContext();
+  const variant = variantProp ?? field?.variant;
   const isInvalid = invalid ?? field?.invalid ?? false;
   const isDisabled = disabled ?? field?.disabled ?? false;
   return (

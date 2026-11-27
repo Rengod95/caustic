@@ -121,7 +121,7 @@ export default defineSpec({
     'Put a SettingsNote under the row it is about for a warning or an error. Use Alert for a notice that covers the page.',
     'Put one action (a ghost Button sm or a link) in the end slot of the title row, and Button xs buttons in SettingsNote actions.',
     'Use ghost when the page already is the surface; the rows keep their dividers. Use subtle when the surface needs a boundary on a tinted page, where soft would blend in.',
-    'Use List for navigation rows, and Field or FormLayout for stacked form fields inside a dialog.',
+    'Use List for navigation rows, and Field for stacked form fields inside a dialog.',
     'Set size once on the list. A row takes the list size and may set its own; keep one size for the rows of a section.',
     'Space sections with the page gap, not with a margin on the section.',
   ],

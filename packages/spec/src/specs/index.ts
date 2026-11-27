@@ -56,7 +56,6 @@ import field from './field.spec.ts';
 import fileUpload from './file-upload.spec.ts';
 import floatingBar from './floating-bar.spec.ts';
 import fontOptions from './font-options.spec.ts';
-import formLayout from './form-layout.spec.ts';
 import foundationToolbar from './foundation-toolbar.spec.ts';
 import frameLabel from './frame-label.spec.ts';
 import gradientEditor from './gradient-editor.spec.ts';
@@ -185,7 +184,6 @@ export const registry: Record<string, SpecInput> = {
   'file-upload': fileUpload,
   'floating-bar': floatingBar,
   'font-options': fontOptions,
-  'form-layout': formLayout,
   'foundation-toolbar': foundationToolbar,
   'frame-label': frameLabel,
   'gradient-editor': gradientEditor,

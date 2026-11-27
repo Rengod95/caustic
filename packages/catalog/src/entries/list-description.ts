@@ -10,7 +10,6 @@ export default defineEntry({
   pairs: ['badge', 'card', 'section-header'],
   consider: [
     { id: 'table', when: 'there are many facts or several objects to compare' },
-    { id: 'form-layout', when: 'people should edit the values' },
   ],
   guidance: [
     'Use mono for IDs and other machine values; copyValue adds the copy button on hover.',

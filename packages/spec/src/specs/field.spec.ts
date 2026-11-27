@@ -21,14 +21,14 @@ export default defineSpec({
   ],
   states: { invalid: { props: { error: 'Use lowercase letters, numbers and dashes.' } } },
   variants: {
-    tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Colour family of the hint. error, warning and success keep their own meaning colour.' },
-    variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost'], default: 'ghost', description: 'Emphasis of the hint. ghost (default) is a plain text.tertiary line (a tone takes its text colour). soft boxes it in the tone wash with tone text; subtle is soft with a 1px tone edge (border when neutral); outline boxes it with a 1px tone edge; solid fills it with the tone solid (ink for neutral) and on text. Boxes have an sm radius and 4 / 8 padding.' },
+    tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Colour family of the hint text. error, warning and success keep their own meaning colour.' },
+    variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost'], default: 'outline', description: 'Face of the control inside the field: solid, subtle, soft, outline or ghost (D8). An Input, Textarea, Select or NumberField that sets no variant of its own takes it; one that does keeps its own. The hint and the messages do not change with it. Unset = each control keeps its default face (outline).' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
   props: {
     optionalPlacement: { type: "'label' | 'row'", default: 'label', description: 'Where the optional mark sits. label (default): inside the label element, read as part of the label. row: a sibling after the label in the label row, outside the label element, so the control name stays the label alone.' },
-    tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Colour family of the hint. error, warning and success keep their own meaning colour.' },
-    variant: { type: "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'", default: 'ghost', description: 'Emphasis of the hint. ghost (default) is a plain text.tertiary line (a tone takes its text colour). soft boxes it in the tone wash with tone text; subtle is soft with a 1px tone edge (border when neutral); outline boxes it with a 1px tone edge; solid fills it with the tone solid (ink for neutral) and on text. Boxes have an sm radius and 4 / 8 padding.' },
+    tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Colour family of the hint text. error, warning and success keep their own meaning colour.' },
+    variant: { type: "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'", default: 'outline', description: 'Face of the control inside the field: solid, subtle, soft, outline or ghost (D8). An Input, Textarea, Select or NumberField that sets no variant of its own takes it; one that does keeps its own. The hint and the messages do not change with it. Unset = each control keeps its default face (outline).' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Gap and label type: xs 4px and sm 6px with the caption label; md (default) 6px with the body label (13px / 500); lg 8px with the body label. The control inside keeps its own size (pass the control its size).' },
     label: { type: 'ReactNode', description: 'Visible label.' },
     hint: { type: 'ReactNode', description: 'Help text.' },
@@ -47,10 +47,6 @@ export default defineSpec({
   },
   styles: [
     { slot: 'hint', when: { tone: 'info' }, expect: { fg: 'info.text' } },
-    { slot: 'hint', when: { variant: 'soft' }, expect: { bg: 'surface.muted', fg: 'text.secondary', radius: 'sm', padX: 8, padY: 4 }, note: 'Soft neutral is the neutral wash (surface.muted); a tone takes its own wash and text.' },
-    { slot: 'hint', when: { variant: 'subtle' }, expect: { bg: 'surface.muted', fg: 'text.secondary', edge: 'border', radius: 'sm', padX: 8, padY: 4 }, note: 'Subtle is the soft box with a 1px tone edge (border when neutral).' },
-    { slot: 'hint', when: { variant: 'solid' }, expect: { bg: 'surface.inverse', fg: 'text.inverse' }, note: 'Solid neutral is the ink; a tone takes its solid fill with the on text.' },
-    { slot: 'hint', when: { variant: 'outline', tone: 'warning' }, expect: { edge: 'warning.edge', fg: 'warning.text' } },
     { slot: 'hint', expect: { fg: 'text.tertiary', text: 'caption', gap: 6 } },
     { slot: 'root', when: { size: 'xs' }, expect: { gap: 4 } },
     { slot: 'label', when: { size: 'xs' }, expect: { text: 'caption' } },
@@ -77,6 +73,7 @@ export default defineSpec({
   policies: ['P6'],
   examples: [
     { id: 'anatomy', title: 'Field anatomy', doc: 'field#field-anatomy' },
+    { id: 'variants', title: 'Field variants', doc: 'field#field-variants' },
     { id: 'sizes', title: 'Field sizes', doc: 'field#field-sizes' },
   ],
   composition: { uses: ['input', 'button'] },
@@ -84,8 +81,8 @@ export default defineSpec({
     'Use Field to label one control (Input, Textarea, Select) and to show its hint, warning, success or error. For a set of controls, such as OTP cells or radios, use group mode.',
     'Mark the smaller set: * on required fields, or “Optional” on optional ones. Pass optionalLabel with optional.',
     'An error replaces the hint, says what to fix, and marks the control invalid. A success or warning message is one short line and does not block the form.',
-    'Keep the default ghost hint for help text. Use tone info for a hint that needs a colour, or variant soft or outline to box a note that must stand out.',
-    'Use subtle over soft when a boxed note needs a boundary, such as on a grey or tinted surface or beside other soft boxes.',
+    'The hint is always a plain tertiary line; use tone info for a hint that needs a colour. To restyle the control, set variant on the Field (one place for a whole form) or on the control itself.',
+    'Pick the face by surface: outline on a plain page, soft or subtle on a grey or tinted surface, ghost for a dense inline row, solid on a raised card.',
     'size steps the gap and the label type (xs to lg). Give the control inside the same size, but Field does not set the control height.',
   ],
 });
