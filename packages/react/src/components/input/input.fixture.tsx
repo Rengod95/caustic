@@ -62,7 +62,7 @@ export default defineFixture({
         <Field label="Link">
           <Input addons aria-label="Link" prefix="caustic.app/" defaultValue="orbit/pricing" suffix={<button type="button" className="inline-flex items-center gap-6 text-body font-medium text-text [&_svg]:size-icon-sm"><Copy />Copy</button>} />
         </Field>
-        <Field label="Version" required error="0.4.0 is already published."><Input addons prefix="v" defaultValue="0.4.0" /></Field>
+        <Field label="Version" necessity="required" error="0.4.0 is already published."><Input addons prefix="v" defaultValue="0.4.0" /></Field>
         <div className="grid grid-cols-2 gap-16">
           <Field label="Small"><Input addons size="sm" prefix="https://" defaultValue="orbit.co" /></Field>
           <Field label="Disabled"><Input addons disabled prefix="https://" suffix=".co" defaultValue="orbit" /></Field>

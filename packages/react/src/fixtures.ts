@@ -32,6 +32,7 @@ import channelSlider from './components/channel-slider/channel-slider.fixture.ts
 import checkbox from './components/checkbox/checkbox.fixture.tsx';
 import chip from './components/chip/chip.fixture.tsx';
 import choiceGroup from './components/choice-group/choice-group.fixture.tsx';
+import choiceTiles from './components/choice-tiles/choice-tiles.fixture.tsx';
 import codeDiff from './components/code-diff/code-diff.fixture.tsx';
 import codeRealization from './components/code-realization/code-realization.fixture.tsx';
 import colorPicker from './components/color-picker/color-picker.fixture.tsx';
@@ -162,6 +163,7 @@ export const fixtures: Record<string, Fixture> = {
   'checkbox': checkbox,
   'chip': chip,
   'choice-group': choiceGroup,
+  'choice-tiles': choiceTiles,
   'code-diff': codeDiff,
   'code-realization': codeRealization,
   'color-picker': colorPicker,

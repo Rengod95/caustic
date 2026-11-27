@@ -38,6 +38,7 @@ export * from './components/channel-slider/index.ts';
 export * from './components/checkbox/index.ts';
 export * from './components/chip/index.ts';
 export * from './components/choice-group/index.ts';
+export * from './components/choice-tiles/index.ts';
 export * from './components/code-diff/index.ts';
 export * from './components/code-realization/index.ts';
 export * from './components/color-picker/index.ts';

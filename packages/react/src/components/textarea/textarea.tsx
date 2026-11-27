@@ -26,9 +26,10 @@ export interface TextareaProps extends Omit<ComponentProps<'textarea'>, 'size' |
 }
 
 /** Multi-line text entry for forms. The container owns the fill, edge and focus ring. Enter inserts a line break. A chat prompt box with send, attach and mode controls is Composer. */
-export function Textarea({ tone, variant: variantProp, size, rows = 3, invalid, disabled, readOnly, id, onChange, onValueChange, className, containerClassName, ...props }: TextareaProps) {
+export function Textarea({ tone, variant: variantProp, size: sizeProp, rows = 3, invalid, disabled, readOnly, id, onChange, onValueChange, className, containerClassName, ...props }: TextareaProps) {
   const field = useFieldContext();
   const variant = variantProp ?? field?.variant;
+  const size = sizeProp ?? field?.size;
   const isInvalid = invalid ?? field?.invalid ?? false;
   const isDisabled = disabled ?? field?.disabled ?? false;
   return (

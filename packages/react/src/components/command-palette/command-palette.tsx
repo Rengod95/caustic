@@ -3,6 +3,7 @@ import { useEffect, type ComponentProps, type ReactNode } from 'react';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { cn } from '../../lib/cn.ts';
 import { Combobox, type ComboboxGroupData } from '../combobox/combobox.tsx';
+import { ComboboxInPlace } from '../combobox/combobox-in-place.ts';
 import { Dialog, DialogTitle } from '../dialog/dialog.tsx';
 import { Kbd } from '../kbd/kbd.tsx';
 
@@ -90,11 +91,13 @@ export function CommandPalette({
       className={cn('z-(--cs-z-palette)', className)} {...props}
     >
       <DialogTitle data-slot="command-palette-title" className="sr-only">{label}</DialogTitle>
-      <Combobox
-        mode="inline" inline open aria-label={label} placeholder={placeholder} groups={comboGroups} value="" emptyMessage={emptyMessage}
-        resultsLabel={resultsLabel} data-slot="command-palette-search"
-        onValueChange={v => { onSelect?.(v); setOpen(false); }} onOpenChange={() => {}}
-      />
+      <ComboboxInPlace.Provider value>
+        <Combobox
+          mode="inline" open aria-label={label} placeholder={placeholder} groups={comboGroups} value="" emptyMessage={emptyMessage}
+          resultsLabel={resultsLabel} data-slot="command-palette-search"
+          onValueChange={v => { onSelect?.(v); setOpen(false); }} onOpenChange={() => {}}
+        />
+      </ComboboxInPlace.Provider>
     </Dialog>
   );
 }

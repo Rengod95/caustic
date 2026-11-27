@@ -35,6 +35,7 @@ export default defineSpec({
     { slot: 'root', when: { size: 'sm' }, expect: { height: 'control-sm', text: 'small' } },
   ],
   policies: ['P6'],
+  examples: [{ id: 'icon-and-text', title: 'Kbd with an icon and text', doc: 'kbd#kbd-icon-and-text' }],
   usage: [
     'One Kbd per chord: <Kbd>⌘K</Kbd>. The glyphs carry 0.06em tracking so modifier glyphs and the key read as separate symbols.',
     'Keep the default outline variant and neutral tone for shortcut lists and menus: it is the resting key and needs no emphasis.',

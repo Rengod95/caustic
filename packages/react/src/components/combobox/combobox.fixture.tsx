@@ -4,6 +4,7 @@ import { defineFixture } from '../../lib/fixture.ts';
 import { Badge } from '../badge/badge.tsx';
 import { Field } from '../field/field.tsx';
 import { Select, SelectOption } from '../select/select.tsx';
+import { ComboboxInPlace } from './combobox-in-place.ts';
 import { Combobox, ComboboxRow, ComboboxTile, type ComboboxGroupData, type ComboboxOptionData } from './combobox.tsx';
 
 // A bare 16px colour dot with the swatch edge. (It was a label-less TokenChip, now Badge mono: the chip's own pill edge drew a second
@@ -57,7 +58,7 @@ const fontPicker = {
 
 // Model menu (was ModelMenu): models grouped by provider, a provider tile in its identity colour, the description on the
 // name's line, and a shimmering connect row with a + tile.
-const tile = (initial: string) => <ComboboxTile tint="iris">{initial}</ComboboxTile>;
+const tile = (initial: string) => <ComboboxTile>{initial}</ComboboxTile>;
 const models = (sonnet: string): ComboboxGroupData[] => [
   {
     label: 'Anthropic · connected',
@@ -69,20 +70,21 @@ const models = (sonnet: string): ComboboxGroupData[] => [
   { label: 'OpenAI · not connected', options: [] },
 ];
 const connect = (shimmer = true, onSelect?: never) => (
-  <ComboboxRow shimmer={shimmer} onSelect={onSelect} leading={<ComboboxTile tint="neutral"><Plus /></ComboboxTile>}>Connect provider…</ComboboxRow>
+  <ComboboxRow shimmer={shimmer} onSelect={onSelect} leading={<ComboboxTile><Plus /></ComboboxTile>}>Connect provider…</ComboboxRow>
 );
 
 export default defineFixture({
   id: 'combobox',
   // inline mode (default): the list is always in place. Cases (inline = false) show the specimen text “acc”; scenario
   // instances start empty unless they set defaultInputValue. Item-level props apply to the first option.
-  // popup mode: the panel is rendered in place and open, under a default PickerTrigger, with the model groups (Claude
+  // popup mode: the panel is rendered in place and open, under a default trigger, with the model groups (Claude
   // Sonnet chosen), a badge on the first model and the connect row. onSelect is injected on the connect row;
-  // optionDisabled disables the first model.
-  render: ({ inline, defaultInputValue, mode, onSelect, optionDisabled, ...props }) => (mode === 'popup' ? (
-    <div className="w-320">
+  // optionDisabled disables the first model; shimmer sweeps the connect row's label.
+  // The fixture draws in place (ComboboxInPlace), so the specimen shows the list without a floating layer.
+  render: ({ defaultInputValue, mode, onSelect, optionDisabled, shimmer, ...props }) => (mode === 'popup' ? (
+    <ComboboxInPlace.Provider value><div className="w-320">
       <Combobox
-        mode="popup" inline defaultOpen aria-label="Model" searchLabel="Search models" placeholder="Search models" listLabel="Models" popupLabel="Models"
+        mode="popup" defaultOpen aria-label="Model" searchLabel="Search models" placeholder="Search models" listLabel="Models" popupLabel="Models"
         resultsLabel={resultsLabel} triggerLabel={l => (l ? `Model: ${l}` : 'Model')} defaultValue="claude-sonnet"
         groups={[
           {
@@ -94,14 +96,14 @@ export default defineFixture({
           },
           { label: 'OpenAI · not connected', options: [] },
         ]}
-        footer={connect(true, onSelect as never)}
+        footer={connect(shimmer === true, onSelect as never)}
         {...props}
       />
-    </div>
+    </div></ComboboxInPlace.Provider>
   ) : (
-    <div className="w-320">
-      <Combobox aria-label="Search tokens" resultsLabel={resultsLabel} options={tokens} {...props} defaultInputValue={(defaultInputValue as string | undefined) ?? (inline ? '' : 'acc')} inline />
-    </div>
+    <ComboboxInPlace.Provider value><div className="w-320">
+      <Combobox aria-label="Search tokens" resultsLabel={resultsLabel} options={tokens} {...props} defaultInputValue={(defaultInputValue as string | undefined) ?? 'acc'} />
+    </div></ComboboxInPlace.Provider>
   )),
   examples: {
     'select-and-combobox': () => (
@@ -120,18 +122,22 @@ export default defineFixture({
           </Select>
         </Field>
         <Field label="Bind to token" className="max-w-320">
-          <Combobox aria-label="Search tokens" resultsLabel={resultsLabel} inline defaultInputValue="acc" selected options={tokens} />
+          <ComboboxInPlace.Provider value><Combobox aria-label="Search tokens" resultsLabel={resultsLabel} defaultInputValue="acc" selected options={tokens} /></ComboboxInPlace.Provider>
         </Field>
       </div>
     ),
     // Was the FontPicker example: the soft (inspector) trigger with "Aa" in the face, then the open 280px panel.
-    'font-picker-open': () => <Combobox {...fontPicker} inline defaultOpen defaultValue="Newsreader" />,
-    // Was the ModelMenu example: the panel alone (no trigger), 300px, centred.
+    'font-picker-open': () => <ComboboxInPlace.Provider value><div className="w-popover-md"><Combobox {...fontPicker} defaultOpen defaultValue="Newsreader" /></div></ComboboxInPlace.Provider>,
+    // Was the ModelMenu example: the panel alone (no trigger), as wide as its container (300px here).
     'model-menu': () => (
-      <Combobox
-        mode="popup" inline trigger={null} popupWidth="lg" aria-label="Models" searchLabel="Search models" placeholder="Search models" defaultValue="claude-opus"
-        groups={models('Balanced')} footer={connect()}
-      />
+      <ComboboxInPlace.Provider value>
+        <div className="w-model-menu-w">
+          <Combobox
+            mode="popup" trigger={null} aria-label="Models" searchLabel="Search models" placeholder="Search models" defaultValue="claude-opus"
+            groups={models('Balanced')} footer={connect()}
+          />
+        </div>
+      </ComboboxInPlace.Provider>
     ),
   },
 });

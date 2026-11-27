@@ -29,9 +29,10 @@ export interface InputProps extends Omit<ComponentProps<'input'>, 'size' | 'pref
   containerClassName?: string;
 }
 
-export function Input({ size, tone, variant: variantProp, prefix, suffix, addons = false, invalid, disabled, readOnly, id, onChange, onValueChange, className, containerClassName, ...props }: InputProps) {
+export function Input({ size: sizeProp, tone, variant: variantProp, prefix, suffix, addons = false, invalid, disabled, readOnly, id, onChange, onValueChange, className, containerClassName, ...props }: InputProps) {
   const field = useFieldContext();
   const variant = variantProp ?? field?.variant;
+  const size = sizeProp ?? field?.size;
   const ref = useRef<HTMLInputElement>(null);
   const isInvalid = invalid ?? field?.invalid ?? false;
   const isDisabled = disabled ?? field?.disabled ?? false;

@@ -6,9 +6,8 @@ import type { BlockRadius2, Gap2, Shadow2, Tone2, Variant2 } from '../../lib/com
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import {
   choiceGroupAnswerDescriptionVariants, choiceGroupAnswerIndicatorVariants, choiceGroupAnswerVariants, choiceGroupCardDescriptionVariants,
-  choiceGroupCardIndicatorVariants, choiceGroupCardTitleVariants, choiceGroupCardVariants, choiceGroupCheckVariants, choiceGroupPriceUnitVariants,
-  choiceGroupPriceVariants, choiceGroupQuestionVariants, choiceGroupTileDescriptionVariants, choiceGroupTileIconVariants, choiceGroupTileVariants,
-  choiceGroupVariants, type ChoiceLayout, type ChoiceSelection,
+  choiceGroupCardIndicatorVariants, choiceGroupCardTitleVariants, choiceGroupCardVariants, choiceGroupIconVariants, choiceGroupPriceUnitVariants,
+  choiceGroupPriceVariants, choiceGroupQuestionVariants, choiceGroupVariants, type ChoiceLayout, type ChoiceSelection,
 } from './choice-group.variants.ts';
 
 type ChoiceType = 'single' | 'multiple';
@@ -22,7 +21,6 @@ interface Ctx {
   value: string | string[];
   select: (v: string) => void;
   disabled: boolean;
-  check: boolean;
   tone: Tone2 | undefined;
   variant: Variant2 | undefined;
   radius: BlockRadius2 | undefined;
@@ -31,17 +29,17 @@ interface Ctx {
   selection: ChoiceSelection;
 }
 const GroupCtx = createContext<Ctx>({
-  layout: 'card', type: 'single', value: '', select: () => {}, disabled: false, check: false,
+  layout: 'answer', type: 'single', value: '', select: () => {}, disabled: false,
   tone: undefined, variant: undefined, radius: undefined, shadow: undefined, size: undefined, selection: 'invert',
 });
 
 /**
  * Common props (lib/common-props.ts) style every item, unset = the layout's own default: variant = the item face
- * (outline in every layout), tone = the colour of the checked mark (neutral, ink) and of a tile's status face, size =
- * padding and type (md), radius = item corners (md), shadow = item elevation (none).
+ * (outline in every layout), tone = the colour of the checked mark (neutral, ink), size = padding and type (md),
+ * radius = item corners (md), shadow = item elevation (none). A grid of equal tiles is ChoiceTiles.
  */
 export interface ChoiceGroupProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'dir'> {
-  /** card = whole-card options with a title, description and price · tile = a grid of equal tiles that invert when chosen · answer = rows of an indicator, a label and a hint under a question. */
+  /** answer (default) = rows of an indicator, a label and a hint under a question · card = whole-card options with a title, description and price. */
   layout?: ChoiceLayout;
   /** single = a radiogroup (one value) · multiple = a group of checkboxes (a list of values). */
   type?: ChoiceType;
@@ -52,16 +50,14 @@ export interface ChoiceGroupProps extends Omit<ComponentProps<'div'>, 'defaultVa
   disabled?: boolean;
   /** Space between items: auto (the layout's own gap) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24. */
   gap?: Gap2;
-  /** Colour of the checked mark and of a tile's status face; under selection tint, of the chosen face too. neutral is ink. */
+  /** Colour of the checked mark; under selection tint, of the chosen face too. neutral is ink. */
   tone?: Tone2;
   variant?: Variant2;
   /** How the chosen item is marked. invert (default): an ink face with paper text. tint: a soft tone face with a stronger
    *  edge and no inversion, for a short list of choices where an ink block would be too loud. */
   selection?: ChoiceSelection;
-  /** Equal columns. auto = the layout's own: card auto-fit at a 180px minimum, tile 4, answer 1. */
+  /** Equal columns. auto = the layout's own: card auto-fit at a 180px minimum, answer 1. */
   columns?: Columns;
-  /** Tile: corner check on the chosen tile. false (default): the inversion alone marks it; a chosen disabled tile always shows it. */
-  check?: boolean;
   radius?: BlockRadius2;
   shadow?: Shadow2;
   size?: ChoiceSize;
@@ -71,12 +67,12 @@ export interface ChoiceGroupProps extends Omit<ComponentProps<'div'>, 'defaultVa
 
 const ARROWS: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
 
-/** One or several choices from a set, as cards, tiles or answer rows. One radiogroup (or checkbox group) with roving focus. */
+/** One or several choices from a set, as answer rows or cards. One radiogroup (or checkbox group) with roving focus. */
 export function ChoiceGroup({
-  layout, type = 'single', value, defaultValue, onValueChange, disabled = false, columns, check = false, gap, question,
+  layout, type = 'single', value, defaultValue, onValueChange, disabled = false, columns, gap, question,
   tone, variant, radius, shadow, size, selection = 'invert', className, onKeyDown, children, ...props
 }: ChoiceGroupProps) {
-  const resolved: ChoiceLayout = layout ?? 'card';
+  const resolved: ChoiceLayout = layout ?? 'answer';
   const [current, setCurrent] = useControllableState<string | string[]>({ value, defaultValue: defaultValue ?? (type === 'single' ? '' : []), onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
   const questionId = useId();
@@ -99,10 +95,10 @@ export function ChoiceGroup({
     next?.focus();
     if (next?.dataset.value !== undefined) setCurrent(next.dataset.value);
   };
-  const cols = columns ?? (resolved === 'tile' ? '4' : 'auto');
+  const cols = columns ?? 'auto';
   const named = question != null && props['aria-label'] == null && props['aria-labelledby'] == null;
   return (
-    <GroupCtx.Provider value={{ layout: resolved, type, value: current, select, disabled, check, tone, variant, radius, shadow, size, selection }}>
+    <GroupCtx.Provider value={{ layout: resolved, type, value: current, select, disabled, tone, variant, radius, shadow, size, selection }}>
       <div
         ref={ref} role={type === 'single' ? 'radiogroup' : 'group'} aria-disabled={disabled || undefined} aria-labelledby={named ? questionId : undefined}
         data-slot="choice-group" data-layout={resolved} data-type={type} data-columns={cols}
@@ -118,11 +114,11 @@ export function ChoiceGroup({
 export interface ChoiceGroupItemProps extends Omit<ComponentProps<'button'>, 'value' | 'title' | 'children' | 'type'> {
   /** Identity of the option (the radio or checkbox value). */
   value: string;
-  /** Option name: card title, tile name, answer label. */
+  /** Option name: answer label, card title. */
   title: ReactNode;
-  /** Card: one line under the title · tile: the caption under the name · answer: the hint under the label. */
+  /** Answer: the hint under the label · card: one line under the title. */
   description?: ReactNode;
-  /** Glyph: above the name on a tile (the tile takes the glyph layout), before the title on a card. Decorative. */
+  /** Glyph before the title on a card. Decorative. */
   icon?: ReactNode;
   /** Card: large figure on its own row. */
   price?: ReactNode;
@@ -151,7 +147,7 @@ export function ChoiceGroupItem({ value, title, description, icon, price, priceU
         onClick={choose} {...props}
       >
         <b data-slot="choice-group-title" className={cn(choiceGroupCardTitleVariants({ size: ctx.size, selection: ctx.selection }), icon != null && 'flex items-center gap-8')}>
-          {icon != null && <span data-slot="choice-group-icon" aria-hidden="true" className={choiceGroupTileIconVariants()}>{icon}</span>}
+          {icon != null && <span data-slot="choice-group-icon" aria-hidden="true" className={choiceGroupIconVariants()}>{icon}</span>}
           {title}
         </b>
         <span aria-hidden data-slot="choice-group-indicator" className={choiceGroupCardIndicatorVariants({ tone, selection: ctx.selection })}>
@@ -165,22 +161,6 @@ export function ChoiceGroupItem({ value, title, description, icon, price, priceU
             {priceUnit != null && <small data-slot="choice-group-price-unit" className={choiceGroupPriceUnitVariants({ selection: ctx.selection })}>{priceUnit}</small>}
           </span>
         )}
-      </button>
-    );
-  }
-
-  if (ctx.layout === 'tile') {
-    return (
-      <button
-        type="button" data-slot="choice-group-item" {...common} {...state}
-        className={cn(choiceGroupTileVariants({ glyph: icon != null, tone: ctx.tone, variant: ctx.variant, radius: ctx.radius, shadow: ctx.shadow, size: ctx.size, selection: ctx.selection }), className)}
-        onClick={choose} {...props}
-      >
-        {icon != null && <span data-slot="choice-group-icon" aria-hidden="true" className={choiceGroupTileIconVariants()}>{icon}</span>}
-        <span data-slot="choice-group-title">{title}</span>
-        {description != null && <span data-slot="choice-group-description" className={choiceGroupTileDescriptionVariants({ selection: ctx.selection })}>{description}</span>}
-        {/* Under invert the inversion marks an enabled choice; a disabled tile drops it, so the check is its mark. */}
-        {checked && (off || ctx.check) && <span data-slot="choice-group-check" aria-hidden="true" className={choiceGroupCheckVariants()}><Check /></span>}
       </button>
     );
   }

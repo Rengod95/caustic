@@ -91,7 +91,7 @@ export default defineSpec({
       'The group is labelled (aria-label or aria-labelledby); each cell is "Digit n".',
       'The first cell has autocomplete="one-time-code" so the platform can fill the whole code.',
       'Filled cells are not colour alone: they hold the character, and the inversion is a luminance swap visible in both themes. The caret mark is decorative (the cells keep their "Digit n" names); keyboard focus lands on the same cell.',
-      'Group a visible Field label with the group via aria-labelledby; Field currently renders a label element, which targets a single control.',
+      'Group a visible Field label with the group via aria-labelledby; Field with multiControl renders a span label and role="group"; without it Field renders a label element, which targets a single control.',
     ],
   },
   policies: ['P6', 'P9'],

@@ -71,11 +71,12 @@ export interface NumberFieldProps extends Omit<ComponentProps<'input'>, 'value' 
 /** The plain numeric input: drag the optional label to scrub, arrows step, Enter commits. The − and + buttons are NumberStepper; a percent value is PercentField. */
 export function NumberField({
   value, defaultValue = null, onValueChange, parse, formatValue, label, unit, trailing, step = 1, min, max, commitMode = 'live',
-  mixed = false, mixedLabel, locked = false, reserved = false, disabled, invalid, onDraftChange, onPreviewChange, onScrubStart, tone, variant, size, id,
+  mixed = false, mixedLabel, locked = false, reserved = false, disabled, invalid, onDraftChange, onPreviewChange, onScrubStart, tone, variant, size: sizeProp, id,
   className, containerClassName, containerProps, 'data-slot': rootSlot, onKeyDown, onBlur, ...props
 }: NumberFieldProps): ReactNode {
   // The Field context (id, description ids, required, invalid, disabled and the face) wires the input inside a Field.
   const field = useFieldContext();
+  const size = sizeProp ?? field?.size;
   const isDisabled = disabled ?? field?.disabled ?? false;
   const { cv, current, format, inputProps } = useNumericField({
     value, defaultValue, onValueChange, onDraftChange, parse, formatValue, step, min, max, commitMode, mixed, reserved,

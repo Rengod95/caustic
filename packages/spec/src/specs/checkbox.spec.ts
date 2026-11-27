@@ -73,6 +73,12 @@ export default defineSpec({
   },
   a11y: { labelRequired: true, notes: ['Boundary is 3:1 against the surface (border-strong).'] },
   policies: ['P6'],
+  examples: [
+    { id: 'states', title: 'Checkbox states', doc: 'checkbox#checkbox-states' },
+    { id: 'variants', title: 'Checkbox variants and tones', doc: 'checkbox#checkbox-variants' },
+    { id: 'sizes', title: 'Checkbox sizes', doc: 'checkbox#checkbox-sizes' },
+    { id: 'labelled', title: 'Checkbox with a label', doc: 'checkbox#checkbox-labelled' },
+  ],
   usage: [
     'Use a checkbox for a choice that is confirmed with the form\'s save or submit action.',
     'Use a switch for a setting that takes effect at once.',

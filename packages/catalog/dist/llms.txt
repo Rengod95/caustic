@@ -1,6 +1,6 @@
 # Caustic components
 
-> 122 React components for agent-native design tools, imported from '@caustic/react'.
+> 123 React components for agent-native design tools, imported from '@caustic/react'.
 
 Use the `caustic` CLI (package @caustic/cli) for detail instead of guessing:
 - `caustic find "<need>"` routes a need to fitting components; `caustic list --tree` shows the whole set.
@@ -23,7 +23,8 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 ## choice.single: Pick exactly one of a few options.
 
-- ChoiceGroup (choice-group): Pick one or several options from a short set shown at once as cards, tiles or answer rows with room to explain.
+- ChoiceGroup (choice-group): Pick one or several options from a short set shown at once as answer rows (the default) or cards with room to explain.
+- ChoiceTiles (choice-tiles): Pick one or several options from a short set shown at once as a grid of equal tiles, such as an export format or an import source.
 - RadioGroup (radio-group): Pick exactly one option from a short list that stays visible, as plain form radios.
 - SegmentedControl (segmented-control): Switch between two to five short, mutually exclusive views or modes in place.
 - ThemeGallery (theme-gallery): A grid of theme cards, each a miniature app in the theme's own colours and radius, to pick a theme to preview.

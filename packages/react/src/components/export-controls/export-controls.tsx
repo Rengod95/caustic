@@ -5,7 +5,7 @@ import { cn } from '../../lib/cn.ts';
 import type { Radius, Shadow, Size, Tone, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { Button } from '../button/button.tsx';
-import { ChoiceGroup, ChoiceGroupItem } from '../choice-group/choice-group.tsx';
+import { ChoiceTiles, ChoiceTilesItem } from '../choice-tiles/choice-tiles.tsx';
 import { SegmentedControl, SegmentedControlItem } from '../segmented-control/segmented-control.tsx';
 import {
   exportControlsActionsVariants, exportControlsScaleLabelVariants, exportControlsScaleVariants, exportControlsStatusVariants,
@@ -62,9 +62,9 @@ export function ExportControls({
   const [currentScale, setScale] = useControllableState({ value: scale, defaultValue: defaultScale, onChange: onScaleChange });
   return (
     <div data-slot="export-controls" className={cn(exportControlsVariants({ radius, shadow, size }), className)} {...props}>
-      <ChoiceGroup data-slot="export-controls-formats" layout="tile" aria-label="Export format" size="lg" value={currentFormat} onValueChange={v => setFormat(v as string)}>
-        {formats.map(f => <ChoiceGroupItem key={f.id} value={f.id} title={f.label} description={f.caption} />)}
-      </ChoiceGroup>
+      <ChoiceTiles data-slot="export-controls-formats" aria-label="Export format" size="lg" value={currentFormat} onValueChange={v => setFormat(v as string)}>
+        {formats.map(f => <ChoiceTilesItem key={f.id} value={f.id} title={f.label} description={f.caption} />)}
+      </ChoiceTiles>
       {scales.length > 0 && (
         <div data-slot="export-controls-scale" className={exportControlsScaleVariants()}>
           <span data-slot="export-controls-scale-label" className={exportControlsScaleLabelVariants()}>Scale</span>

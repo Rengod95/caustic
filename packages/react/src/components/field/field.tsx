@@ -6,7 +6,7 @@ import type { Tone2, Variant2 } from '../../lib/common-props.ts';
 import { FieldContext } from './field-context.ts';
 import { fieldHintVariants, fieldIconVariants, fieldLabelVariants, fieldMessageVariants, fieldVariants, type FieldSize } from './field.variants.ts';
 
-export interface FieldProps extends Omit<ComponentProps<'div'>, 'children'> {
+interface FieldBaseProps extends Omit<ComponentProps<'div'>, 'children'> {
   label?: ReactNode;
   hint?: ReactNode;
   /** Icon before the hint text. Success and error add their own icon. */
@@ -17,19 +17,12 @@ export interface FieldProps extends Omit<ComponentProps<'div'>, 'children'> {
   warning?: ReactNode;
   /** Success message with a check icon. Replaces the hint; ignored when error or warning is set. */
   success?: ReactNode;
-  required?: boolean;
-  /** Shows “Optional” next to the label. */
-  optional?: boolean;
-  /** Text of the optional mark; required with optional. */
-  optionalLabel?: string | undefined;
-  /** Where the optional mark sits: inside the label element (default, read as part of the label) or beside it in the label row, outside the label, so the control's name stays the label alone. */
-  optionalPlacement?: 'label' | 'row' | undefined;
   /** Trailing label-row content, e.g. a character count. */
   count?: ReactNode;
   /** Colours the count as an error when the limit is exceeded. */
   overLimit?: boolean;
-  /** Group mode for multi-control fields (OTP cells, radios): role="group", labelled by the label; no control id wiring. */
-  group?: boolean;
+  /** The field labels a set of controls (OTP cells, radios, a pair of inputs) instead of one control: the root becomes role="group" named by the label, and no single control id is wired. */
+  multiControl?: boolean;
   disabled?: boolean;
   /** Control id; generated when omitted. */
   controlId?: string;
@@ -38,35 +31,51 @@ export interface FieldProps extends Omit<ComponentProps<'div'>, 'children'> {
   tone?: Tone2 | undefined;
   /** Face of the control inside the field: solid, subtle, soft, outline or ghost. An Input, Textarea, Select or NumberField without its own variant takes it; the hint and messages do not change. Unset = each control's own default. */
   variant?: Variant2 | undefined;
-  /** Gap and label type: xs and sm use the caption label, md (default) and lg the body label; the control keeps its own size. */
+  /** Size of the whole field: the gap and label type (xs and sm use the caption label, md and lg the body label) and the control inside (an Input, Textarea, Select, NumberField... without its own size takes it). Unset = each control keeps its default size. */
   size?: FieldSize | undefined;
 }
+
+/** Whether the field is required or optional: one choice, never both. required adds a danger-coloured * and aria-required; optional adds the optionalLabel text. */
+type FieldNecessity =
+  | { necessity?: undefined; optionalLabel?: undefined; optionalPlacement?: undefined }
+  | { necessity: 'required'; optionalLabel?: undefined; optionalPlacement?: undefined }
+  | {
+      necessity: 'optional';
+      /** Text of the optional mark, e.g. "Optional". */
+      optionalLabel: string;
+      /** Where the optional mark sits: inside the label element (default, read as part of the label) or beside it in the label row, outside the label, so the control's name stays the label alone. */
+      optionalPlacement?: 'label' | 'row' | undefined;
+    };
+
+export type FieldProps = FieldBaseProps & FieldNecessity;
 
 const message = fieldMessageVariants();
 const icon = fieldIconVariants();
 
-export function Field({ label, hint, hintIcon, error, warning, success, required = false, optional = false, optionalLabel, optionalPlacement = 'label', count, overLimit = false, group = false, disabled = false, controlId, tone, variant, size, className, children, ...props }: FieldProps) {
+export function Field({ label, hint, hintIcon, error, warning, success, necessity, optionalLabel, optionalPlacement = 'label', count, overLimit = false, multiControl = false, disabled = false, controlId, tone, variant, size, className, children, ...props }: FieldProps) {
   const auto = useId();
   const id = controlId ?? `field-${auto}`;
   const labelId = `${id}-label`;
   const showWarning = !error && !!warning;
   const showSuccess = !error && !showWarning && !!success;
   const messageId = error ? `${id}-error` : showWarning ? `${id}-warning` : showSuccess ? `${id}-success` : hint ? `${id}-hint` : undefined;
-  const wire = { describedBy: group ? undefined : messageId, invalid: !!error, disabled, required, variant };
+  const required = necessity === 'required';
+  const optional = necessity === 'optional';
+  const wire = { describedBy: multiControl ? undefined : messageId, invalid: !!error, disabled, required, variant, size };
   return (
-    <FieldContext.Provider value={group ? wire : { id, ...wire }}>
+    <FieldContext.Provider value={multiControl ? wire : { id, ...wire }}>
       <div
         data-slot="field"
-        role={group ? 'group' : undefined}
-        aria-labelledby={group && label ? labelId : undefined}
-        aria-describedby={group ? messageId : undefined}
+        role={multiControl ? 'group' : undefined}
+        aria-labelledby={multiControl && label ? labelId : undefined}
+        aria-describedby={multiControl ? messageId : undefined}
         className={cn(fieldVariants({ size }), className)}
         {...props}
       >
         {(label || count) && (
           <div className="flex items-baseline justify-between gap-8">
             {label && (
-              group
+              multiControl
                 ? <span data-slot="field-label" id={labelId} className={cn(fieldLabelVariants({ size }))}>{label}{marks(required, optional && optionalPlacement === 'label', optionalLabel)}</span>
                 : <label data-slot="field-label" id={labelId} htmlFor={id} className={cn(fieldLabelVariants({ size }))}>{label}{marks(required, optional && optionalPlacement === 'label', optionalLabel)}</label>
             )}
@@ -92,7 +101,7 @@ export function Field({ label, hint, hintIcon, error, warning, success, required
 function marks(required: boolean, optional: boolean, optionalLabel: string | undefined) {
   return (
     <>
-      {required && <span data-slot="field-required-mark" aria-hidden className="text-small font-semibold text-text-tertiary">*</span>}
+      {required && <span data-slot="field-required-mark" aria-hidden className="text-small font-semibold text-danger-text">*</span>}
       {optional && <span data-slot="field-optional-mark" className="text-caption text-text-tertiary">{optionalLabel}</span>}
     </>
   );

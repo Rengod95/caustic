@@ -55,9 +55,10 @@ export interface DatePickerProps extends Omit<ComponentProps<'div'>, 'defaultVal
 /** Field-looking trigger that opens a Calendar panel. Wrap in Field for the label. */
 export function DatePicker({
   mode = 'range', value, defaultValue, open, defaultOpen, placeholder = 'Select a date', shortcuts, today, disabled, invalid, name, inline = false, formatRangeLength = defaultRangeLength,
-  onValueChange, onOpenChange, tone, variant, radius, size, className, onKeyDown, ...props
+  onValueChange, onOpenChange, tone, variant, radius, size: sizeProp, className, onKeyDown, ...props
 }: DatePickerProps) {
   const field = useFieldContext();
+  const size = sizeProp ?? field?.size;
   const [val, setVal] = useControllableState<DateValue | null>({ value, defaultValue: defaultValue ?? null, onChange: v => { if (v != null) onValueChange?.(v); } });
   const [isOpen, setOpen] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen ?? false, onChange: onOpenChange });
   const triggerRef = useRef<HTMLButtonElement>(null);

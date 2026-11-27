@@ -105,7 +105,7 @@ function InlineListbox({ children, ...props }: Omit<ComponentProps<'div'>, 'onDr
 }
 
 /** Chooses one value from a short list. The listbox is the Menu surface with role="option" items. */
-export function Select({ value, defaultValue, onValueChange, open, defaultOpen, onOpenChange, placeholder, disabled, invalid, name, inline = false, selected: _selected, listboxClassName, tone, variant, size, className, children, ...props }: SelectProps) {
+export function Select({ value, defaultValue, onValueChange, open, defaultOpen, onOpenChange, placeholder, disabled, invalid, name, inline = false, selected: _selected, listboxClassName, tone, variant, size: sizeProp, className, children, ...props }: SelectProps) {
   const [val, setVal] = useControllableState<string>({ value, defaultValue: defaultValue ?? '', onChange: onValueChange });
   const [isOpen, setOpen] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen ?? false, onChange: onOpenChange });
   const reduced = useMotionReduced();
@@ -114,6 +114,7 @@ export function Select({ value, defaultValue, onValueChange, open, defaultOpen, 
   // motion/react animates the listbox, so its CSS enter and exit are off.
   const surface = menuSurfaceVariants({ enter: 'none' });
   const field = useFieldContext();
+  const size = sizeProp ?? field?.size;
   const trigger = selectTriggerVariants({ tone: tone ?? 'neutral', variant: variant ?? field?.variant ?? 'outline', size });
   const onKeyDown = useRovingItems({ selector: OPTIONS, onEscape: () => { setOpen(false); triggerRef.current?.focus(); }, onTab: () => setOpen(false) });
 

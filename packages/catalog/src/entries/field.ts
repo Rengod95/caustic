@@ -11,8 +11,8 @@ export default defineEntry({
   consider: [
   ],
   guidance: [
-    'Mark the smaller set: a required mark on required fields or "Optional" on optional ones, not both.',
+    'Mark the smaller set: necessity="required" (danger asterisk) or necessity="optional" ("Optional" text); the two cannot be combined.',
     'Errors say what to fix; a success message confirms in one short line.',
-    'Use group mode to label a set of controls such as OTP cells or radios.',
+    'Use multiControl to label a set of controls such as OTP cells or radios.',
   ],
 });
