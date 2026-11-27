@@ -219,11 +219,11 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 ## agent.conversation: The exchange with an agent: messages, the composer, thinking, tool calls.
 
-- Composer (composer): The box where a person writes to the agent, with context chips, attach, model, context usage and send or stop.
+- Composer (composer): The box where a person writes to the agent, with context chips above, attach, footer chips (permission, model, effort) and send or stop.
 - Message (message): One turn of the agent conversation: the person in a bubble, the agent in prose with a meta row to copy or retry.
 - SystemRow (system-row): Show something the system did in a chat transcript as one quiet line with a muted icon and at most one action.
-- Thinking (thinking): Show the agent reasoning as a collapsible aside that shimmers while the agent is still thinking.
-- ToolCall (tool-call): One tool the agent ran, shown in the transcript as running, done with its time, or failed with a reason.
+- Thinking (thinking): Show the agent reasoning as one quiet line that opens into the thought, with a moving orb and a shimmering word while the agent is still thinking.
+- ToolCall (tool-call): One tool the agent ran, shown in the transcript as a single quiet line: running, waiting, done, failed or blocked, opening to its result.
 
 ## agent.plan: What an agent intends or did: plans, timelines, activity, checkpoints.
 

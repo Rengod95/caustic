@@ -105,6 +105,15 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - `input`: `sunken` variant를 지웠다. 32px 인스펙터 칸은 `variant="soft" size="xs"`로 만든다(stroke-editor 점선 칸, layer-tree, theme-gallery 예시도 옮겼다).
 - `select`: 고른 값이 트리거에 안 보이던 원인은 Radix 루트에 사용자의 `onValueChange`만 넘겨 Select의 상태가 갱신되지 않은 것이었다. 루트에 `value`와 `onValueChange={setVal}`을 넘기도록 고쳤다. 또 `PickerTrigger`의 outline 기본 가장자리가 soft, ghost에 새던 것을 `PickerTrigger`의 `variant="bare"`(자기 면과 가장자리 없음)로 막았다. 이제 soft는 가장자리가 없고, subtle은 soft 면에 옅은 가장자리다. `combobox` 트리거도 같다. soft는 Input과 같은 variant 묶음에 있어서 남겼다.
 
+## 검토 4차 (대화)
+
+원칙 13: 채팅과 대화 컴포넌트는 Fresnel 제품 화면(`apps/desktop/src/views/composer.tsx`, `convo/thinking-block.tsx`, `convo/tool-line.tsx`, `call-chip.tsx`)을 그대로 따른다.
+
+- `composer`: Fresnel 입력창으로 다시 만들었다. 디자인은 하나다(`tone`, `variant`, `radius`, `shadow`, `size`, `rows`, `modes`, `usage`, `modelLabel`, `locked`를 지웠다). 위에 칩 줄(`context`)과 알림 띠(`notice`), 아래 상자는 raised 면, 모서리 20, 그림자 3이다. 글은 48에서 시작해 240까지 자라고, 꼬리 줄 하나에 `+`(첨부)와 `actions`가 앞에, `controls`와 멈춤과 보내기가 뒤에 선다. 멈춤은 보내기 왼쪽의 따로 선 단추다(`running`, `stopping`). 꼬리 줄 칩은 새로 내보낸 `ComposerChip`이다.
+- `thinking`: Fresnel 생각 블록으로 다시 만들었다. 카드와 면 없이 28px 줄(꺾쇠, 글, 접힌 때 첫 줄 미리보기), 펼치면 2px 레일 아래 tertiary 본문(최대 240). `status="thinking"`이면 꺾쇠 자리에 구슬이 돌고 글이 반짝인다. `tone`, `variant`, `radius`, `shadow`, `size`를 지웠다.
+- `tool-call`: Fresnel 도구 줄로 바꿨다. 카드, 진행 막대, 크기 축이 없고, 아이콘 14, 동사, 대상(경로 칩, 명령, 글), 메타, 상태(`running`, `waiting`, `done`, `failed`, `blocked`) 한 줄이다. 결과가 있으면 줄 전체가 펼침 단추다. 결과 상자는 `ToolCallOutput`이다. Fresnel 실행 중 칩 아래 변의 beam 빛은 Caustic에 효과가 없어(D7) 글 반짝임으로 대신한다.
+- 다른 점만 적고 고치지 않았다: `message`(Fresnel은 에이전트 답을 말풍선 없이 본문으로, 사용자 말만 오른쪽 말풍선으로 둔다), `agent-request`, `activity-tree`(Fresnel은 묶음 머리 아래 도구 줄), `shimmer-text`.
+
 ## reserve (69개)
 
 지금 Fresnel 제품 화면이 쓰지 않는 컴포넌트다. 지우지 않고 남긴다.

@@ -1,68 +1,114 @@
 'use client';
-import { ChevronDown, CircleAlert, CircleCheck } from '../../icons/index.ts';
-import type { ComponentProps, ReactNode } from 'react';
+import { ChevronRight } from '../../icons/index.ts';
+import { DrawnCheck } from '../../icons/drawn-check.tsx';
+import { useId, type ComponentProps, type ReactNode } from 'react';
+import { ShimmerText } from '../../effects/shimmer-text.tsx';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
-import { Progress } from '../progress/progress.tsx';
-import { toolActivity, toolBody, toolCallBareClass, toolChevron, toolHeaderToggle, toolCallVariants, toolHeader, toolIcon, toolStatus, type ToolCallVariantProps } from './tool-call.variants.ts';
+import { Collapse, useChangedSinceMount } from '../../lib/motion-presets.tsx';
+import {
+  toolCallChevronVariants, toolCallCommandVariants, toolCallDetailVariants, toolCallEndVariants, toolCallIconVariants, toolCallMetaVariants, toolCallOutputVariants,
+  toolCallPathVariants, toolCallRowVariants, toolCallStatusVariants, toolCallTargetVariants, toolCallTextVariants, toolCallVariants, toolCallVerbVariants,
+} from './tool-call.variants.ts';
 
-export interface ToolCallProps extends Omit<ComponentProps<'div'>, 'children'>, Pick<ToolCallVariantProps, 'status'>, CommonProps {
-  /** Tool identifier, shown in mono. */
-  name: string;
-  /** Short argument summary. */
-  detail?: ReactNode;
+export type ToolCallStatus = 'running' | 'waiting' | 'done' | 'failed' | 'blocked';
+
+export interface ToolCallProps extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
+  /** The tool's glyph, one 14px icon. */
   icon?: ReactNode;
-  /** Elapsed time for finished calls, e.g. "1.2s". */
-  duration?: string;
-  /** Running label, e.g. "Deriving"; required while running. */
-  activity?: string | undefined;
-  /** Status text of a failed call; required when failed. */
-  failedLabel?: string | undefined;
-  /** aria-label of the progress bar from the tool name; required with progress. */
-  progressLabel?: ((name: string) => string) | undefined;
-  /** 0–100 while running; omit when unknown. */
-  progress?: number;
-  /** No card of its own (no fill, hairline, rim, corner clip), for use inside a well or panel that already draws one; the status pill still carries the state. */
-  bare?: boolean;
-  /** The header becomes a toggle (aria-expanded) that folds the result; without a result there is nothing to fold. */
-  collapsible?: boolean;
-  /** Uncontrolled initial open state with collapsible (default true). */
-  defaultOpen?: boolean;
-  /** Controlled open state with collapsible. */
+  /** What the tool does, one word: "Read", "Edit", "Run". */
+  verb: string;
+  /** What it works on: a file path, a command or a short text. */
+  target?: string;
+  /** How the target is drawn: text (default), path (a chip) or command (code, after a $). */
+  targetKind?: 'text' | 'path' | 'command';
+  /** Text after the target: a diff count, an exit code, a duration. */
+  meta?: ReactNode;
+  /** running (moving pill), waiting (the agent waits for approval), done (default, a check), failed (danger) or blocked (a policy or the person refused: warning). */
+  status?: ToolCallStatus;
+  /** The pill text: the elapsed time while running or waiting, the reason ("Failed", "Denied") when failed or blocked. Required for those statuses. */
+  statusLabel?: string | undefined;
+  /** Controlled open state; the row opens only when it has a result. */
   open?: boolean;
+  /** Uncontrolled initial state. */
+  defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
-  /** Expandable result: a diff, a log line or the failure reason. */
+  /** The result. With it the whole row is a button that opens it. */
   children?: ReactNode;
 }
 
-/** One agent tool invocation: running (spectrum rim), done or failed. */
-export function ToolCall({ name, detail, icon, status, tone, variant, radius, shadow, size, duration, activity, failedLabel, progressLabel, progress, bare = false, collapsible = false, defaultOpen = true, open: openProp, onOpenChange, className, children, ...props }: ToolCallProps) {
-  const s = status ?? 'done';
-  const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange });
-  const folded = collapsible && !open;
-  const content = (
-    <>
-      {icon != null && <span data-slot="tool-call-icon" aria-hidden className={toolIcon({ tone })}>{icon}</span>}
-      <span data-slot="tool-call-name" className="whitespace-nowrap font-mono text-code font-medium text-text">{name}</span>
-      {detail != null && <span data-slot="tool-call-detail" className="min-w-0 flex-1 truncate text-text-tertiary">{detail}</span>}
-      <span data-slot="tool-call-status" className={toolStatus({ status })}>
-        {s === 'running' ? <span className={toolActivity({ status: s })}>{activity}</span> : s === 'failed' ? <><CircleAlert aria-hidden className="animate-pop" />{failedLabel}</> : <><CircleCheck aria-hidden className="animate-pop text-success" />{duration}</>}
+/** The stop mark of a failed or blocked call: a rounded octagon, a bar inside for failed and a slash for blocked. */
+function StopMark({ blocked }: { blocked: boolean }) {
+  return (
+    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth={1} strokeLinecap="round" strokeLinejoin="round" aria-hidden data-slot="tool-call-mark">
+      <path d="M4.2 1.5h3.6l2.7 2.7v3.6L7.8 10.5H4.2L1.5 7.8V4.2z" />
+      <path d={blocked ? 'M4.1 4.1 7.9 7.9' : 'M4 6h4'} />
+    </svg>
+  );
+}
+
+function Target({ kind, text }: { kind: 'text' | 'path' | 'command'; text: string }) {
+  if (kind === 'path') return <span data-slot="tool-call-target-chip" title={text} className={toolCallPathVariants()}>{text}</span>;
+  if (kind === 'command') {
+    return (
+      <span data-slot="tool-call-target-text" title={text} className={toolCallCommandVariants()}>
+        <span className="text-text-tertiary">$ </span><span className="text-text-secondary">{text.split('\n')[0]}</span>
       </span>
-      {collapsible && <ChevronDown aria-hidden data-slot="tool-call-chevron" className={toolChevron({ open })} />}
+    );
+  }
+  return <span data-slot="tool-call-target-text" title={text} className={toolCallTextVariants()}>{text}</span>;
+}
+
+/** One tool the agent ran, as a single quiet line in the transcript: glyph, verb, target and status; with a result it opens under the row. */
+export function ToolCall({ icon, verb, target, targetKind = 'text', meta, status = 'done', statusLabel, open, defaultOpen = false, onOpenChange, className, children, ...props }: ToolCallProps) {
+  const [isOpen, setOpen] = useControllableState({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });
+  const detailId = useId();
+  // The check draws and a failed pill pops only on the render where the status changes, not when a finished row is drawn again.
+  const changed = useChangedSinceMount(status);
+  const hasDetail = children != null;
+  const shown = hasDetail && isOpen;
+  const label = [verb, target, statusLabel].filter(part => part !== undefined && part !== '').join(', ');
+  const row = (
+    <>
+      {icon != null && <span data-slot="tool-call-icon" aria-hidden className={toolCallIconVariants()}>{icon}</span>}
+      <span data-slot="tool-call-verb" className={toolCallVerbVariants()}>{verb}</span>
+      <span data-slot="tool-call-target" className={toolCallTargetVariants()}>
+        {target !== undefined && target !== '' && <Target kind={targetKind} text={target} />}
+        {meta != null && <span data-slot="tool-call-meta" className={toolCallMetaVariants()}>{meta}</span>}
+      </span>
+      <span data-slot="tool-call-end" className={toolCallEndVariants()}>
+        {status === 'done'
+          ? <span data-slot="tool-call-status" data-status="done" aria-hidden className="inline-flex text-success-text"><DrawnCheck draw={changed} className="size-icon-sm" /></span>
+          : (
+            <span data-slot="tool-call-status" data-status={status} aria-hidden className={cn(toolCallStatusVariants({ status }), changed && (status === 'failed' || status === 'blocked') && 'animate-pop')}>
+              {(status === 'failed' || status === 'blocked') && <StopMark blocked={status === 'blocked'} />}
+              {statusLabel !== undefined && statusLabel !== '' && (status === 'running' ? <ShimmerText>{statusLabel}</ShimmerText> : <span>{statusLabel}</span>)}
+            </span>
+          )}
+        {hasDetail && <ChevronRight aria-hidden data-slot="tool-call-chevron" className={toolCallChevronVariants()} />}
+      </span>
     </>
   );
-  const headerClass = cn(toolHeader({ size }), collapsible && toolHeaderToggle());
-  const header = collapsible
-    ? <button type="button" data-slot="tool-call-header" aria-expanded={open} className={headerClass} onClick={() => setOpen(!open)}>{content}</button>
-    : <div data-slot="tool-call-header" className={headerClass}>{content}</div>;
   return (
-    <div data-slot="tool-call" data-status={s} data-size={size ?? 'md'} className={cn(toolCallVariants({ variant, status, radius, shadow }), bare && toolCallBareClass, 'animate-rise', className)} {...props}>
-      {header}
-      {s === 'running' && progress !== undefined && (
-        <div data-slot="tool-call-progress" className="px-10 pb-10"><Progress value={progress} aria-label={progressLabel?.(name)} /></div>
+    <div data-slot="tool-call" data-status={status} className={cn(toolCallVariants(), className)} {...props}>
+      {hasDetail
+        ? <button type="button" data-slot="tool-call-row" aria-expanded={shown} aria-controls={shown ? detailId : undefined} aria-label={label} className={toolCallRowVariants({ toggle: true })} onClick={() => setOpen(!isOpen)}>{row}</button>
+        : <div data-slot="tool-call-row" role="group" aria-label={label} className={toolCallRowVariants({ toggle: false })}>{row}</div>}
+      {hasDetail && (
+        <Collapse open={shown}>
+          <div id={detailId} data-slot="tool-call-detail" className={toolCallDetailVariants()}>{children}</div>
+        </Collapse>
       )}
-      {children != null && !folded && <div data-slot="tool-call-body" className={toolBody({ status })}>{children}</div>}
     </div>
   );
+}
+
+export interface ToolCallOutputProps extends ComponentProps<'pre'> {
+  /** The output is an error: danger text. */
+  failed?: boolean;
+}
+
+/** The raw output of a call, for the result of a ToolCall. */
+export function ToolCallOutput({ failed = false, className, ...props }: ToolCallOutputProps) {
+  return <pre data-slot="tool-call-output" tabIndex={0} className={cn(toolCallOutputVariants({ failed }), className)} {...props} />;
 }

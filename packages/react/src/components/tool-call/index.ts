@@ -1,1 +1,1 @@
-export { ToolCall, type ToolCallProps } from './tool-call.tsx';
+export { ToolCall, ToolCallOutput, type ToolCallOutputProps, type ToolCallProps, type ToolCallStatus } from './tool-call.tsx';

@@ -1,35 +1,30 @@
-import { Blend, Contrast, FileCode, SwatchBook } from '../../icons/index.ts';
-import { Fragment } from 'react';
+import { FileText, Globe, SquarePen, Terminal } from '../../icons/index.ts';
 import { defineFixture } from '../../lib/fixture.ts';
-import { ToolCall } from './tool-call.tsx';
-
-const progressLabel = (n: string) => `${n} progress`;
-const diff: [string, string, string][] = [['accent/solid', 'lagoon/600', 'lagoon/400'], ['surface/base', 'n/0', 'n/900'], ['text/primary', 'n/950', 'n/25']];
+import { ToolCall, ToolCallOutput } from './tool-call.tsx';
 
 export default defineFixture({
   id: 'tool-call',
   render: props => (
-    <div className="w-400"><ToolCall name="update_tokens" detail="4 changes" icon={<SwatchBook />} duration="0.4s" activity="Running" failedLabel="Failed" progressLabel={progressLabel} {...props}>Changed 4 tokens in theme/lagoon.</ToolCall></div>
+    <div className="w-480 max-w-full">
+      <ToolCall icon={<Terminal />} verb="Run" target="pnpm test:check" targetKind="command" meta="exit 0, 4.2s" defaultOpen {...props}>
+        <ToolCallOutput>{'ok  tokens:check\nok  catalog:check\n14 passed'}</ToolCallOutput>
+      </ToolCall>
+    </div>
   ),
   examples: {
     states: () => (
-      <>
-        <ToolCall status="running" name="derive_theme" detail="lagoon → lagoon-dark" icon={<Blend />} activity="Deriving" progress={58} progressLabel={progressLabel} />
-        <ToolCall name="audit_contrast" detail="42 pairs · 3 themes" icon={<Contrast />} duration="1.2s" />
-        <ToolCall name="update_tokens" detail="4 changes" icon={<SwatchBook />} duration="0.4s">
-          <div className="grid grid-cols-[1fr_auto_auto_auto] items-center gap-x-8 gap-y-4 font-mono text-code leading-5">
-            {diff.map(([k, a, b]) => (
-              <Fragment key={k}>
-                <span className="truncate text-text-secondary">{k}</span>
-                <del className="rounded-xs bg-danger-wash px-4 text-danger-text">{a}</del>
-                <span className="text-text-tertiary">→</span>
-                <ins className="rounded-xs bg-success-wash px-4 text-success-text no-underline">{b}</ins>
-              </Fragment>
-            ))}
-          </div>
+      <div className="grid w-480 max-w-full gap-2">
+        <ToolCall icon={<FileText />} verb="Read" target="packages/react/src/components/composer/composer.tsx" targetKind="path" />
+        <ToolCall icon={<SquarePen />} verb="Edit" target="tokens.mjs" targetKind="path" meta="+12 -3">
+          <ToolCallOutput>{'- radius: 12\n+ radius: 14'}</ToolCallOutput>
         </ToolCall>
-        <ToolCall status="failed" failedLabel="Failed" name="export_code" detail="react · tailwind" icon={<FileCode />}>Button.tsx has unsaved edits from Mina. Save or discard them, then retry.</ToolCall>
-      </>
+        <ToolCall icon={<Terminal />} verb="Run" target="pnpm build" targetKind="command" status="running" statusLabel="12s" />
+        <ToolCall icon={<Globe />} verb="Fetch" target="docs.example.com" status="waiting" statusLabel="Waiting" />
+        <ToolCall icon={<Terminal />} verb="Run" target="rm -rf dist" targetKind="command" status="blocked" statusLabel="Denied" />
+        <ToolCall icon={<Terminal />} verb="Run" target="pnpm test" targetKind="command" status="failed" statusLabel="Failed" defaultOpen>
+          <ToolCallOutput failed>{'FAIL  composer.test\nExpected 84, received 96'}</ToolCallOutput>
+        </ToolCall>
+      </div>
     ),
   },
 });

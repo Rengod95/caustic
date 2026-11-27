@@ -2,7 +2,7 @@ import { defineEntry } from '../schema.ts';
 
 export default defineEntry({
   id: 'composer',
-  intent: 'The box where a person writes to the agent, with context chips, attach, model, context usage and send or stop.',
+  intent: 'The box where a person writes to the agent, with context chips above, attach, footer chips (permission, model, effort) and send or stop.',
   roles: ['agent.conversation', 'input.text'],
   alsoFits: ['action.primary'],
   placement: ['end', 'transcript', 'overlay', 'stage'],
@@ -13,7 +13,7 @@ export default defineEntry({
     { id: 'input', when: 'a single-line question or search is enough' },
   ],
   guidance: [
-    'The model trigger and the usage ring only display; wrap them with your own Menu or Popover.',
+    'The footer chips are ComposerChip; wrap each with your own Menu or Popover for the model, effort or permission choice.',
     'A controlled composer is not cleared on submit; clear the value yourself in onSubmit.',
   ],
 });
