@@ -22,19 +22,19 @@ function caseLabel(p: Props) {
   return parts.length ? `Layers ${parts.join(' ')}` : 'Layers';
 }
 
-function Frame({ placement, docked, children }: { placement?: 'start' | 'end'; docked: boolean; children: ReactNode }) {
+function Frame({ placement, attached, children }: { placement?: 'start' | 'end'; attached: boolean; children: ReactNode }) {
   return (
-    <div className={`flex h-[480px] w-full bg-bg ${docked ? 'p-0' : 'p-10'} ${placement === 'end' ? 'justify-end' : 'justify-start'}`}>{children}</div>
+    <div className={`flex h-[480px] w-full bg-bg ${attached ? 'p-0' : 'p-10'} ${placement === 'end' ? 'justify-end' : 'justify-start'}`}>{children}</div>
   );
 }
 
-function Pair({ variant }: { variant: 'solid' | 'outline' }) {
+function Pair({ attached }: { attached: boolean }) {
   return (
-    <div className={`flex h-[480px] w-full justify-between bg-bg ${variant === 'outline' ? 'p-0' : 'p-10'}`}>
-      <SidePanel label="Layers" title="Layers" variant={variant} preset="pane" resizable resizeLabel="Panel width" collapseLabel="Hide layers panel">
+    <div className={`flex h-[480px] w-full justify-between bg-bg ${attached ? 'p-0' : 'p-10'}`}>
+      <SidePanel label="Layers" title="Layers" attached={attached} preset="pane" resizable resizeLabel="Panel width" collapseLabel="Hide layers panel">
         <Rows label="Layers" />
       </SidePanel>
-      <SidePanel label="Inspector" title="Inspector" variant={variant} placement="end" preset="inspector" collapseLabel="Hide inspector panel">
+      <SidePanel label="Inspector" title="Inspector" attached={attached} placement="end" preset="inspector" collapseLabel="Hide inspector panel">
         <Rows label="Inspector" />
       </SidePanel>
     </div>
@@ -46,12 +46,13 @@ export default defineFixture({
   render: props => {
     const p = props as Props;
     return (
-      <Frame placement={p.placement} docked={p.variant === 'outline' || p.variant === 'ghost'}>
+      <Frame placement={p.placement} attached={p.attached === true}>
         <SidePanel
           title="Layers"
           collapseLabel="Hide layers panel"
           actions={<IconButton size="xs" label="Add layer"><Plus /></IconButton>}
           footer={<span className="font-ui text-body font-medium text-text-tertiary">3 layers</span>}
+          resizeLabel="Panel width"
           {...p}
           label={p.label ?? caseLabel(p)}
         >
@@ -61,7 +62,7 @@ export default defineFixture({
     );
   },
   examples: {
-    floating: () => <Pair variant="solid" />,
-    docked: () => <Pair variant="outline" />,
+    floating: () => <Pair attached={false} />,
+    attached: () => <Pair attached />,
   },
 });

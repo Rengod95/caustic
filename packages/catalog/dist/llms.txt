@@ -160,12 +160,12 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 - CommandPalette (command-palette): Let the person run any command or jump anywhere by typing, from a global shortcut, with commands in groups and their shortcuts shown.
 - Dialog (dialog): Ask for a decision, a short input or a form on top of the page, or hold a secondary task at an edge.
-- Sheet (sheet): A panel that slides in at the right or bottom edge for settings, filters or a short sharing flow.
+- Sheet (sheet): A panel that slides in at the right, left or bottom edge for settings, filters or a short sharing flow.
 
 ## overlay.anchored: Interactive surfaces that open next to a trigger: menus, popovers, pickers.
 
 - Menu (menu): A floating list of actions and choices opened from a button, with icons, shortcuts and groups.
-- Popover (popover): A small panel anchored to an element: compact controls on press, or a read-only preview on hover.
+- Popover (popover): A floating panel anchored to an element, with an optional title and close button: compact controls on press, or a read-only preview on hover.
 
 ## overlay.hint: Read-only help that appears next to a trigger: tooltips and hints.
 

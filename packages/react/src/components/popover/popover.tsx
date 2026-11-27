@@ -2,6 +2,8 @@
 import * as HC from '@radix-ui/react-hover-card';
 import * as P from '@radix-ui/react-popover';
 import { createContext, useContext, useEffect, useId, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
+import { X } from '../../icons/index.ts';
+import { IconButton } from '../icon-button/icon-button.tsx';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
@@ -13,7 +15,7 @@ import { popoverArrow, popoverTriggerClass, popoverVariants, type PopoverSize } 
 type Side = 'top' | 'bottom' | 'left' | 'right';
 type Align = 'start' | 'center' | 'end';
 
-export interface PopoverProps extends Omit<ComponentProps<'div'>, 'children'> {
+export interface PopoverProps extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
   /** Status colour: the rim (solid, outline, ghost) or the wash (soft). Default neutral. */
   tone?: Tone2;
   /** Panel emphasis: solid (default), subtle, soft, outline or ghost. */
@@ -33,7 +35,13 @@ export interface PopoverProps extends Omit<ComponentProps<'div'>, 'children'> {
   anchor?: ReactNode;
   side?: Side;
   align?: Align;
-  /** Show the pointer arrow. */
+  /** Header title: a semibold heading that names the panel, with the close button at its end. A panel without one holds only its content. */
+  title?: ReactNode;
+  /** Close button at the end of the header (click and inline panels only). Needs closeLabel; without it no button is rendered. */
+  showClose?: boolean;
+  /** aria-label of the close button; supplied by the consumer. */
+  closeLabel?: string;
+  /** Show the pointer arrow. Off by default: a panel floats clear of its anchor (a tooltip is the one that points). */
   arrow?: boolean;
   /** Hover only: ms before opening. */
   openDelay?: number;
@@ -50,7 +58,7 @@ const TitleContext = createContext<TitleCtx | null>(null);
 const GAP = 10;
 
 /** Floating panel anchored to an element; opens on press (popover) or hover/focus (hover card). */
-export function Popover({ trigger = 'click', size, tone, variant, radius, shadow, open, defaultOpen, onOpenChange, anchor, side = 'bottom', align = 'start', arrow = true, openDelay = 320, closeDelay = 120, inline = false, className, children, onKeyDown, ...props }: PopoverProps) {
+export function Popover({ trigger = 'click', size, tone, variant, radius, shadow, open, defaultOpen, onOpenChange, anchor, side = 'bottom', align = 'start', title, showClose = false, closeLabel, arrow = false, openDelay = 320, closeDelay = 120, inline = false, className, children, onKeyDown, ...props }: PopoverProps) {
   const id = useId();
   const [titled, setTitled] = useState(false);
   const ctx: TitleCtx = { id, register: setTitled };
@@ -60,12 +68,22 @@ export function Popover({ trigger = 'click', size, tone, variant, radius, shadow
   const entry = presence.entries[0];
   // A ghost panel sits flat: unless a shadow is given, the elevation drops with the variant.
   const classes = cn(popoverVariants({ size, tone, variant, radius, shadow: shadow ?? (variant === 'ghost' ? 'none' : undefined) }), popoverTriggerClass[trigger], className);
-  const content = (
+  const withContent = (close: ReactNode) => (
     <TitleContext.Provider value={ctx}>
+      {(title != null || close != null) && (
+        <div data-slot="popover-header" className="flex items-center gap-8">
+          {title != null ? <PopoverTitle className="min-w-0 flex-1">{title}</PopoverTitle> : <span aria-hidden className="flex-1" />}
+          {close}
+        </div>
+      )}
       <div data-slot="popover-body" className="-m-4 grid min-h-0 gap-10 overflow-y-auto p-4">{children}</div>
       {arrow && <span data-slot="popover-arrow" aria-hidden className={popoverArrow()} />}
     </TitleContext.Provider>
   );
+  const closeButton = (onClick?: () => void) => (
+    <IconButton data-slot="popover-close" size="xs" label={closeLabel ?? ''} {...(onClick ? { onClick } : {})}><X /></IconButton>
+  );
+  const canClose = showClose && closeLabel !== undefined;
   const common = { 'data-size': size ?? 'md', 'data-trigger': trigger, 'aria-labelledby': titled ? id : undefined, className: classes, ...props };
 
   if (inline) {
@@ -81,7 +99,7 @@ export function Popover({ trigger = 'click', size, tone, variant, radius, shadow
             className={cn(classes, 'data-[state=closed]:pointer-events-none')}
             onAnimationEnd={e => { props.onAnimationEnd?.(e); if (!entry.present && e.target === e.currentTarget) presence.exited(entry.key); }}
             onKeyDown={keys}
-          >{content}</div>
+          >{withContent(canClose ? closeButton(() => setShown(false)) : null)}</div>
         )}
       </>
     );
@@ -92,7 +110,7 @@ export function Popover({ trigger = 'click', size, tone, variant, radius, shadow
       <HC.Root {...defined({ open, defaultOpen, onOpenChange })} openDelay={openDelay} closeDelay={closeDelay}>
         {anchor != null && <HC.Trigger asChild>{anchor}</HC.Trigger>}
         <HC.Portal>
-          <HC.Content data-slot="popover" side={side} align={align} sideOffset={GAP} onKeyDown={onKeyDown} {...common}><ToneScopeContext value={null}>{content}</ToneScopeContext></HC.Content>
+          <HC.Content data-slot="popover" side={side} align={align} sideOffset={GAP} onKeyDown={onKeyDown} {...common}><ToneScopeContext value={null}>{withContent(null)}</ToneScopeContext></HC.Content>
         </HC.Portal>
       </HC.Root>
     );
@@ -101,7 +119,7 @@ export function Popover({ trigger = 'click', size, tone, variant, radius, shadow
     <P.Root {...defined({ open, defaultOpen, onOpenChange })}>
       {anchor != null && <P.Trigger asChild>{anchor}</P.Trigger>}
       <P.Portal>
-        <P.Content data-slot="popover" side={side} align={align} sideOffset={GAP} onKeyDown={onKeyDown} {...common}><ToneScopeContext value={null}>{content}</ToneScopeContext></P.Content>
+        <P.Content data-slot="popover" side={side} align={align} sideOffset={GAP} onKeyDown={onKeyDown} {...common}><ToneScopeContext value={null}>{withContent(canClose ? <P.Close asChild>{closeButton()}</P.Close> : null)}</ToneScopeContext></P.Content>
       </P.Portal>
     </P.Root>
   );

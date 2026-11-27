@@ -12,8 +12,8 @@ export default defineEntry({
     { id: 'canvas-hint', when: 'the hint points at something on the design canvas' },
   ],
   guidance: [
+    'It opens after 250 ms, and a neighbouring tooltip opens at once while you move along a toolbar (skipDelayDuration).',
     'Pass the shortcut prop instead of building Kbds by hand.',
-    'The trigger keeps its own aria-label; the tooltip only adds to it.',
-    'Keep essential instructions out of it; touch users never see a tooltip.',
+    'The trigger keeps its own aria-label; the tooltip only adds to it. Keep essential instructions out of it; touch users never see a tooltip.',
   ],
 });

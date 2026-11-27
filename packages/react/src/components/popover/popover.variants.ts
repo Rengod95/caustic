@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority';
 import type { Radius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
 
-/** Panel width and inset: xs 240 with 10px padding and small type · sm 240 · md 280 · lg 320 (dialog-sm). */
+/** Panel width and inset: xs 240 with 10px padding and small type, sm 240, md 280 with 16px padding, lg 320 (dialog-sm). */
 export type PopoverSize = 'xs' | 'sm' | 'md' | 'lg';
 
 // The raised fill and its focus gap: a focus ring inside the panel gets the panel colour (see menu.variants.ts).
@@ -21,7 +21,7 @@ const popoverCva = cva(
       size: {
         xs: 'w-popover-sm px-10 py-10 text-small font-medium',
         sm: 'w-popover-sm px-14 py-14 text-body',
-        md: 'w-popover-md px-14 py-14 text-body',
+        md: 'w-popover-md px-16 py-16 text-body',
         lg: 'w-dialog-sm px-20 py-20 text-body',
       },
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },

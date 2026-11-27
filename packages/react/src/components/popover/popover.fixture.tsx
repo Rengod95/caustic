@@ -9,8 +9,7 @@ export default defineFixture({
   id: 'popover',
   render: props => (
     <div className="grid justify-items-start gap-10">
-      <Popover inline defaultOpen anchor={<Button variant="outline" size="sm">Spacing</Button>} {...props}>
-        <PopoverTitle>Spacing</PopoverTitle>
+      <Popover inline defaultOpen title="Spacing" showClose closeLabel="Close" anchor={<Button variant="outline" size="sm">Spacing</Button>} {...props}>
         <PopoverDescription>Gap and padding are bound to tokens.</PopoverDescription>
       </Popover>
     </div>
@@ -20,10 +19,9 @@ export default defineFixture({
       <div className="flex items-start gap-24">
         <div className="grid justify-items-start gap-10">
           <Popover
-            inline
+            inline title="Spacing" showClose closeLabel="Close"
             anchor={<Button variant="outline" size="sm"><SlidersHorizontal />Spacing</Button>}
           >
-            <PopoverTitle>Spacing</PopoverTitle>
             <div className="grid grid-cols-2 gap-6">
               <NumberField label="Gap" defaultValue={12} aria-label="Gap" />
               <NumberField label="Pad" defaultValue={16} aria-label="Padding" />

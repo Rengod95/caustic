@@ -27,7 +27,8 @@ export default defineSpec({
     align: { type: "'start' | 'center' | 'end'", default: 'center', description: 'Alignment against the trigger.' },
     arrow: { type: 'boolean', default: false, description: 'Show the 8px arrow. Off by default (owner 2026-10-28): the arrow was decoration that pushed the bubble 10px off a small icon button; without it the bubble sits 6px away.' },
     sideOffset: { type: 'number', default: 6, description: 'Distance between trigger and bubble in px: 6 without the arrow, 10 with it (includes the 4px arrow).' },
-    delayDuration: { type: 'number', default: 400, description: 'Hover delay in ms before opening.' },
+    delayDuration: { type: 'number', default: 250, description: 'Hover delay in ms before opening. 250 (was 400): a hint should appear as the pointer settles, not after a pause.' },
+    skipDelayDuration: { type: 'number', default: 300, description: 'After one tooltip closes, the window in ms in which the next tooltip opens with no delay (moving along a toolbar).' },
     open: { type: 'boolean', description: 'Controlled open state.' },
     defaultOpen: { type: 'boolean', default: false, description: 'Uncontrolled initial open state.' },
     children: { type: 'ReactElement', required: true, description: 'The trigger element.' },
@@ -44,7 +45,7 @@ export default defineSpec({
   ],
   behavior: {
     keyboard: { Escape: 'close', Tab: 'focus shows the tooltip; leaving focus hides it' },
-    pointer: ['hover opens after delayDuration; leaving the trigger or the bubble closes it', 'the bubble is not interactive but stays open while the pointer is over it'],
+    pointer: ['hover opens after delayDuration (250 ms); moving to another tooltip within skipDelayDuration (300 ms) opens it at once; leaving the trigger or the bubble closes it', 'the bubble is not interactive but stays open while the pointer is over it'],
     scenarios: [
       { name: 'hover opens', props: { delayDuration: 0 }, steps: [{ do: 'hover', slot: 'trigger' }], expect: [{ visible: 'root' }, { event: 'onOpenChange', args: [true] }] },
       { name: 'focus opens', props: { delayDuration: 0 }, steps: [{ do: 'focus', slot: 'trigger' }], expect: [{ visible: 'root' }] },
