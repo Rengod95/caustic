@@ -17,7 +17,7 @@ export default defineSpec({
   ],
   variants: {
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Status colour (common prop): the outline and subtle edge and the soft fill. Neutral is the ink-free default. Focus, invalid, readonly and disabled never change with it.' },
-    variant: { values: ['outline', 'subtle', 'soft', 'sunken'], default: 'outline', description: 'outline = surface fill + 1px tone edge (border when neutral; hover steps a neutral edge to border-strong); subtle = the soft fill plus a 1px tone edge (border when neutral), for a soft field that needs a boundary; soft = tone wash fill (surface-muted when neutral), no edge; sunken = the focused look at rest: the bg-sunken fill and the focus-field edge, with no change on focus or hover, for a chat composer on a dark app. Tone does not change sunken. Focus turns an outline field bg-sunken and a soft field surface-raised, as in Input.' },
+    variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost', 'sunken'], default: 'outline', description: 'outline = surface fill + 1px tone edge (border when neutral; hover steps a neutral edge to border-strong); subtle = the soft fill plus a 1px tone edge (border when neutral), for a soft field that needs a boundary; soft = tone wash fill (surface-muted when neutral), no edge; sunken = the focused look at rest: the bg-sunken fill and the focus-field edge, with no change on focus or hover, for a chat composer on a dark app. Tone does not change sunken. Focus turns an outline field bg-sunken and a soft field surface-raised, as in Input.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
   states: {
@@ -34,7 +34,7 @@ export default defineSpec({
     value: { type: 'string', description: 'Controlled value.' },
     defaultValue: { type: 'string', description: 'Uncontrolled initial value.' },
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Status colour of the field look.' },
-    variant: { type: "'outline' | 'subtle' | 'soft' | 'sunken'", default: 'outline', description: 'Rest look of the field (see variants). sunken is the focused look at rest, for a chat composer on a dark app.' },
+    variant: { type: "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'sunken'", default: 'outline', description: 'Rest look of the field (see variants); solid = raised face with the edge, ghost = no face until hover; unset inside a Field = the Field variant. sunken is the focused look at rest, for a chat composer on a dark app.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'md = form field (92px minimum, padding 10 12, body text, resizable). lg = the form field with padding 12 16 and body medium. sm = inspector field: height follows rows, padding 8 10, body, no resize. xs = the inspector field with padding 6 8 and small text.' },
     rows: { type: 'number', default: 3, description: 'Native rows; the 92px minimum height wins when rows is small.' },
     placeholder: { type: 'string', description: 'Placeholder text (text-tertiary).' },

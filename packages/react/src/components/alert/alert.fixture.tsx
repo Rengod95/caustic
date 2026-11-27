@@ -9,7 +9,7 @@ export default defineFixture({
   render: props => (
     <div className="w-384">
       <Alert dismissLabel="Dismiss" {...(props as Partial<AlertProps>)}>
-        <b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 : 1.
+        <b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 to 1.
       </Alert>
     </div>
   ),
@@ -19,23 +19,39 @@ export default defineFixture({
       <>
         <Alert tone="info">Theme changes apply to all 3 themes.</Alert>
         <Alert tone="success"><b>Published v2.4.</b> 42 pairs still meet AA.</Alert>
-        <Alert tone="warning"><b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 : 1.</Alert>
+        <Alert tone="warning"><b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 to 1.</Alert>
         <Alert tone="danger"><b>Export failed.</b> The token file could not be written.</Alert>
       </>
     ),
-    // One result or problem line: no box. Danger and warning problems, a success result, a neutral note, a retry action.
-    'alert-line': () => (
+    // ghost: no fill and no edge, the status on the icon and the text. A result or problem line, with an optional retry action.
+    'alert-ghost': () => (
       <>
-        <Alert layout="line" tone="success">Saved to 3 devices.</Alert>
-        <Alert layout="line" tone="danger" actions={[{ label: 'Retry' }]}>Could not reach the computer.</Alert>
-        <Alert layout="line" tone="warning" size="sm">Key expires in 3 days.</Alert>
-        <Alert layout="line" tone="neutral" size="xs">Nothing to review yet.</Alert>
+        <Alert variant="ghost" tone="success">Saved to 3 devices.</Alert>
+        <Alert variant="ghost" tone="danger" actions={[{ label: 'Retry' }]}>Could not reach the computer.</Alert>
+        <Alert variant="ghost" tone="warning" size="sm">Key expires in 3 days.</Alert>
+        <Alert variant="ghost" tone="neutral" size="xs">Nothing to review yet.</Alert>
+      </>
+    ),
+    // Dismiss sits top right, level with the first line of the message, in every variant and size, with or without actions.
+    'alert-dismissible': () => (
+      <>
+        <Alert tone="info" dismissible dismissLabel="Dismiss" actions={[{ label: 'Learn more' }]}>
+          <b>New:</b> themes can now inherit from another theme.
+        </Alert>
+        <Alert tone="warning" variant="soft" dismissible dismissLabel="Dismiss" actions={[{ label: 'Compare plans' }, { label: 'Upgrade', primary: true }]}>
+          Your trial ends in 3 days. Projects stay read-only after that.
+        </Alert>
+        <Alert tone="success" variant="subtle" size="sm" dismissible dismissLabel="Dismiss">Published v2.4 to orbit-pay.caustic.app.</Alert>
+        <Alert tone="danger" variant="ghost" size="xs" dismissible dismissLabel="Dismiss">Anthropic is not responding.</Alert>
+        <Alert tone="info" dismissible dismissLabel="Dismiss">
+          <b>Themes can inherit.</b> A child theme overrides only the tokens it sets; everything else follows its parent, so a change to the parent reaches every child at once.
+        </Alert>
       </>
     ),
     feedback: () => (
       <>
         <Alert tone="warning" action={<Button variant="ghost" size="xs">Fix</Button>}>
-          <b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 : 1.
+          <b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 to 1.
         </Alert>
         <Alert tone="info">Theme changes apply to all 3 themes.</Alert>
         <div className="flex flex-col gap-8">
@@ -50,27 +66,6 @@ export default defineFixture({
             <Skeleton height={10} width="45%" />
           </div>
         </div>
-      </>
-    ),
-    // The former Banner (round 3): layout page. Same content and order as the old banner example.
-    'banner-banner': () => (
-      <>
-        <Alert layout="page" tone="info" dismissible dismissLabel="Dismiss" actions={[{ label: 'Learn more' }]}>
-          <b>New:</b> themes can now inherit from another theme.
-        </Alert>
-        <Alert layout="page" tone="warning" actions={[{ label: 'Compare plans' }, { label: 'Upgrade', primary: true }]}>
-          Your trial ends in 3 days. Projects stay read-only after that.
-        </Alert>
-        <Alert layout="page" tone="danger" actions={[{ label: 'Retry' }]}>
-          Anthropic is not responding. Agent runs are paused.
-        </Alert>
-        <Alert layout="page" tone="success" dismissible dismissLabel="Dismiss">Published v2.4 to orbit-pay.caustic.app.</Alert>
-        <Alert layout="page" tone="info" variant="soft" dismissible dismissLabel="Dismiss" actions={[{ label: 'Learn more' }]}>
-          <b>New:</b> themes can now inherit from another theme.
-        </Alert>
-        <Alert layout="page" tone="warning" variant="soft" actions={[{ label: 'Upgrade', primary: true }]}>
-          Your trial ends in 3 days. Projects stay read-only after that.
-        </Alert>
       </>
     ),
   },

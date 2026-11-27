@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['property.editor'],
   placement: ['form', 'inspector', 'toolbar'],
   keywords: ['datepicker', 'date field', 'date range', 'date input', 'publish date', 'schedule'],
-  pairs: ['field', 'form-layout', 'button'],
+  pairs: ['field', 'button'],
   consider: [
     { id: 'calendar', when: 'the month grid should stay open on the page or in a panel' },
   ],

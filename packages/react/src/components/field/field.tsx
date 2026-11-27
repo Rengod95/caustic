@@ -34,9 +34,9 @@ export interface FieldProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** Control id; generated when omitted. */
   controlId?: string;
   children?: ReactNode;
-  /** Colour family of the hint (error, warning and success keep their own). */
+  /** Colour family of the hint text (error, warning and success keep their own). */
   tone?: Tone2 | undefined;
-  /** Emphasis of the hint; ghost (default) is the plain tertiary line, the others box it. */
+  /** Face of the control inside the field: solid, subtle, soft, outline or ghost. An Input, Textarea, Select or NumberField without its own variant takes it; the hint and messages do not change. Unset = each control's own default. */
   variant?: Variant2 | undefined;
   /** Gap and label type: xs and sm use the caption label, md (default) and lg the body label; the control keeps its own size. */
   size?: FieldSize | undefined;
@@ -52,7 +52,7 @@ export function Field({ label, hint, hintIcon, error, warning, success, required
   const showWarning = !error && !!warning;
   const showSuccess = !error && !showWarning && !!success;
   const messageId = error ? `${id}-error` : showWarning ? `${id}-warning` : showSuccess ? `${id}-success` : hint ? `${id}-hint` : undefined;
-  const wire = { describedBy: group ? undefined : messageId, invalid: !!error, disabled, required };
+  const wire = { describedBy: group ? undefined : messageId, invalid: !!error, disabled, required, variant };
   return (
     <FieldContext.Provider value={group ? wire : { id, ...wire }}>
       <div
@@ -82,7 +82,7 @@ export function Field({ label, hint, hintIcon, error, warning, success, required
         ) : showSuccess ? (
           <span data-slot="field-success" id={`${id}-success`} className={cn(message, 'text-success-text')}><span data-slot="field-icon" aria-hidden className={icon}><Check /></span>{success}</span>
         ) : hint ? (
-          <span data-slot="field-hint" id={`${id}-hint`} className={cn(fieldHintVariants({ tone: tone ?? 'neutral', variant }))}>{hintIcon != null && <span data-slot="field-icon" aria-hidden className={icon}>{hintIcon}</span>}{hint}</span>
+          <span data-slot="field-hint" id={`${id}-hint`} className={cn(fieldHintVariants({ tone: tone ?? 'neutral' }))}>{hintIcon != null && <span data-slot="field-icon" aria-hidden className={icon}>{hintIcon}</span>}{hint}</span>
         ) : null}
       </div>
     </FieldContext.Provider>

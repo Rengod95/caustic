@@ -8,7 +8,6 @@ export default defineEntry({
   keywords: ['window frame', 'workbench', 'scaffold', 'app layout', 'chrome', 'shell'],
   pairs: ['side-panel', 'resize-handle', 'scroll-area', 'list-navigation', 'zoom-control', 'floating-bar'],
   consider: [
-    { id: 'form-layout', when: 'the screen is a settings page rather than a workbench' },
   ],
   guidance: [
     'Regions carry no surface of their own; put a SidePanel in start and end to get the panel chrome.',

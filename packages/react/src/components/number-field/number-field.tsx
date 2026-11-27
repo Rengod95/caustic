@@ -116,6 +116,7 @@ export function NumberField({
   // The Field context (label, hint and error wiring) is read by the form stepper only; the inspector path is unchanged.
   const fieldContext = useFieldContext();
   const field = stepper ? fieldContext : null;
+  const face = variant ?? field?.variant;
   const isDisabled = disabled ?? field?.disabled ?? false;
   const cv = useCommittedValue<number | string>({
     value, defaultValue,
@@ -167,10 +168,10 @@ export function NumberField({
   const bound = hex && token != null;
   const Root = hex ? 'label' : 'div';
   const rootClass = hex
-    ? cn(numberFieldHexVariants({ tone, variant, size }), containerClassName)
+    ? cn(numberFieldHexVariants({ tone, variant: face, size }), containerClassName)
     : stepper
-      ? cn(numberFieldStepperVariants({ tone, variant: variant ?? 'outline', size }), containerClassName)
-      : cn(numberFieldVariants({ tone, variant, size }), containerClassName);
+      ? cn(numberFieldStepperVariants({ tone, variant: face ?? 'outline', size }), containerClassName)
+      : cn(numberFieldVariants({ tone, variant: face, size }), containerClassName);
   const button = numberFieldStepButtonVariants({ size });
 
   return (

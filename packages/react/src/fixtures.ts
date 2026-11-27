@@ -59,7 +59,6 @@ import field from './components/field/field.fixture.tsx';
 import fileUpload from './components/file-upload/file-upload.fixture.tsx';
 import floatingBar from './components/floating-bar/floating-bar.fixture.tsx';
 import fontOptions from './components/font-options/font-options.fixture.tsx';
-import formLayout from './components/form-layout/form-layout.fixture.tsx';
 import foundationToolbar from './components/foundation-toolbar/foundation-toolbar.fixture.tsx';
 import frameLabel from './components/frame-label/frame-label.fixture.tsx';
 import gradientEditor from './components/gradient-editor/gradient-editor.fixture.tsx';
@@ -194,7 +193,6 @@ export const fixtures: Record<string, Fixture> = {
   'file-upload': fileUpload,
   'floating-bar': floatingBar,
   'font-options': fontOptions,
-  'form-layout': formLayout,
   'foundation-toolbar': foundationToolbar,
   'frame-label': frameLabel,
   'gradient-editor': gradientEditor,

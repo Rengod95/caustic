@@ -6,7 +6,7 @@ import type { Tone2 } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { ToneScopeContext } from '../../lib/tone-scope.ts';
-import { alertBody, alertIcon, alertVariants } from './alert.variants.ts';
+import { alertBody, alertDismiss, alertIcon, alertVariants } from './alert.variants.ts';
 
 /** One tone-matched action button rendered by the alert. */
 export interface AlertAction {
@@ -23,13 +23,12 @@ export interface AlertProps extends ComponentProps<'div'> {
   tone?: Tone2 | undefined;
   /**
    * outline (default) = the surface with the status edge, text ink and the status icon; subtle = the status wash fill with
-   * the status text and a 1px status edge; soft = the same wash without the edge. Subtle and soft put soft buttons inside.
+   * the status text and a 1px status edge; soft = the same wash without the edge; ghost = no fill and no edge, the status
+   * on the icon and text only. Subtle and soft put soft buttons inside.
    */
-  variant?: 'outline' | 'subtle' | 'soft' | undefined;
-  /** Height, padding, type and icon. inline: xs 32 · sm 40 · md 44 (default) · lg 48. page: xs 32 · sm 40 · md 48 · lg 48 with larger type. */
+  variant?: 'outline' | 'subtle' | 'soft' | 'ghost' | undefined;
+  /** Height, padding, type and icon: xs 32 · sm 40 · md 44 (default) · lg 48. */
   size?: 'xs' | 'sm' | 'md' | 'lg' | undefined;
-  /** inline (default) = the card / form notice (rounded box with the edge all round); page = a strip across the region (no radius, bottom edge only, the former Banner); line = one result or problem line with no box (icon and status text only; variant does not apply). */
-  layout?: 'inline' | 'page' | 'line' | undefined;
   /** Replaces the default tone icon. */
   icon?: ReactNode | undefined;
   /**
@@ -52,28 +51,27 @@ export interface AlertProps extends ComponentProps<'div'> {
 const defaultIcon: Record<Tone2, ReactNode> = { neutral: <Info />, info: <Info />, success: <CircleCheck />, warning: <TriangleAlert />, danger: <CircleAlert /> };
 
 /**
- * Notice in two layouts: inline inside a card, panel or form, or page spanning the whole region.
+ * Notice inside a card, panel or form.
  * Danger announces as an alert, the other tones as status.
  */
 export function Alert({
-  tone, variant, size, layout, icon, actions, action, dismissible = false, dismissLabel, onDismiss,
+  tone, variant, size, icon, actions, action, dismissible = false, dismissLabel, onDismiss,
   className, children, ...props
 }: AlertProps) {
   const t: Tone2 = tone ?? 'info';
-  const l = layout ?? 'inline';
-  const v = l === 'line' ? 'outline' : variant ?? 'outline';
+  const v = variant ?? 'outline';
   const hasActions = (actions?.length ?? 0) > 0;
   const hasAction = action != null || hasActions;
   return (
     <div
-      role={t === 'danger' ? 'alert' : 'status'} data-slot="alert" data-tone={t} data-variant={v} data-layout={l}
-      className={cn(alertVariants({ tone: t, variant: v, layout: l, size, trailing: hasAction || dismissible, dismissible }), className)}
+      role={t === 'danger' ? 'alert' : 'status'} data-slot="alert" data-tone={t} data-variant={v}
+      className={cn(alertVariants({ tone: t, variant: v, size, trailing: hasAction || dismissible, both: hasAction && dismissible }), className)}
       {...props}
     >
       {/* Controls inside (free action, links in the message, dismiss) take the alert tone unless they set their own (lib/tone-scope.ts) */}
       <ToneScopeContext value={{ tone: t, variant: v }}>
       <span data-slot="alert-icon" aria-hidden="true" className={cn(alertIcon({ tone: t, variant: v, size }))}>{/* zero-width space: gives the box a text baseline (alertIcon) */}{'\u200B'}{icon ?? defaultIcon[t]}</span>
-      <div data-slot="alert-body" className={alertBody({ layout: l })}>{children}</div>
+      <div data-slot="alert-body" className={alertBody}>{children}</div>
       {hasAction && (
         <div data-slot="alert-action" className="flex flex-none items-center gap-6">
           {actions?.map((a, i) => {
@@ -87,7 +85,9 @@ export function Alert({
         </div>
       )}
       {/* label is required by IconButton's type; when the consumer omits it the aria-label attribute is simply absent (no English fallback). */}
-      {dismissible && <IconButton data-slot="alert-dismiss" size="xs" label={dismissLabel as string} onClick={() => onDismiss?.()}><X /></IconButton>}
+      {dismissible && (
+        <span data-slot="alert-dismiss-box" className={alertDismiss}>{/* zero-width space: gives the box a text baseline (alertDismiss) */}{'\u200B'}<IconButton data-slot="alert-dismiss" size="xs" label={dismissLabel as string} onClick={() => onDismiss?.()}><X /></IconButton></span>
+      )}
       </ToneScopeContext>
     </div>
   );

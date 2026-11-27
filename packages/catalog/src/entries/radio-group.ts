@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['property.editor', 'agent.request'],
   placement: ['form', 'overlay', 'inspector', 'card'],
   keywords: ['radio buttons', 'option buttons', 'single choice', 'radio list', 'exclusive options'],
-  pairs: ['field', 'form-layout', 'button'],
+  pairs: ['field', 'button'],
   consider: [
     { id: 'choice-group', when: 'each option needs a description, a price or a larger target' },
     { id: 'segmented-control', when: 'it switches between a few short modes in a compact space' },

@@ -1,7 +1,7 @@
 'use client';
 import { isValidElement, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Size2, Tone2 } from '../../lib/common-props.ts';
 import { Button, type ButtonProps } from '../button/index.ts';
 import {
   emptyStateActions, emptyStateDescription, emptyStateIcon, emptyStateLineIcon, emptyStateLineText, emptyStateMedia, emptyStateText, emptyStateTitle, emptyStateVariants,
@@ -20,29 +20,25 @@ export type EmptyStateActions = [EmptyStateAction] | [EmptyStateAction, EmptySta
 export type EmptyStateSize = Exclude<Size2, 'xl'>;
 /** What sits above the title: the icon tile (with `icon`), or any node drawn in the media row. */
 export type EmptyStateMark = 'icon';
-export type EmptyStateSurface = 'dashed' | 'none';
+/** Outline of the region: plain (default, none) or dashed. */
+export type EmptyStateVariant = 'plain' | 'dashed';
 
 export interface EmptyStateProps extends Omit<ComponentProps<'div'>, 'title'> {
   /** Padding, tile, gaps and title step: xs inline, sm an empty list result, md (default) an empty page or panel, lg a hero. */
   size?: EmptyStateSize | undefined;
   /**
-   * block (default) = the centred stack. line = one dashed row (glyph, statement, description, actions) for an empty list or
-   * section that needs no page. In line the tile, media and variant do not apply: the icon is a bare glyph.
+   * block (default) = the centred stack. line = one row (glyph, statement, description, actions) for an empty list or
+   * section that needs no page. In line the tile and media do not apply: the icon is a bare glyph.
    */
   layout?: 'block' | 'line' | undefined;
-  /** Colour family of the icon tile. neutral is ink (solid) or grey. */
+  /** Colour family of the icon tile. neutral is grey. */
   tone?: Tone2 | undefined;
-  /**
-   * Emphasis of the icon tile: solid, subtle, soft, outline, ghost. dashed (default) is the soft tile in the dashed
-   * region, the empty state's own look (component-specific, see the spec).
-   */
-  variant?: Variant2 | 'dashed' | undefined;
+  /** Outline of the region: plain (default, none) or dashed. Component-specific: it is the region's own look, not an emphasis ladder. */
+  variant?: EmptyStateVariant | undefined;
   /** Corner radius of the region; unset = md. */
   radius?: BlockRadius2 | undefined;
   /** What sits above the title: 'icon' (the tile with `icon`), any element (drawn in the media row) or null (nothing). Unset is 'icon'. */
   mark?: EmptyStateMark | Exclude<ReactNode, string>;
-  /** Outline of the region: dashed (default) or none. */
-  surface?: EmptyStateSurface | undefined;
   /** Glyph inside the tile. */
   icon?: ReactNode;
   /** Replaces the tile: icons or images (one or several, a fragment) drawn bare in a centred row. Decorative images take alt="". */
@@ -70,14 +66,14 @@ const shown = (n: ReactNode) => n != null && n !== false;
 
 /** Fills a region that has no content yet, or no results: a mark (icon tile or media), title, reason and one to three next actions. */
 export function EmptyState({
-  layout, size, tone, variant, radius, mark, surface, icon, media, title, description, actions, className, ...props
+  layout, size, tone, variant, radius, mark, icon, media, title, description, actions, className, ...props
 }: EmptyStateProps) {
   const m = mark === undefined ? 'icon' : mark;
   const list = isActionList(actions) ? actions.slice(0, 3) : undefined;
   const markNode = shown(media)
     ? <div data-slot="empty-state-media" className={emptyStateMedia({ size })}>{media}</div>
     : m === 'icon'
-      ? (icon != null ? <span data-slot="empty-state-icon" aria-hidden="true" className={cn(emptyStateIcon({ size, tone, variant }))}>{icon}</span> : null)
+      ? (icon != null ? <span data-slot="empty-state-icon" aria-hidden="true" className={cn(emptyStateIcon({ size, tone }))}>{icon}</span> : null)
       : shown(m)
         ? <div data-slot="empty-state-media" className={emptyStateMedia({ size })}>{m}</div>
         : null;
@@ -85,8 +81,8 @@ export function EmptyState({
     const bare = shown(icon) && m === 'icon' ? <span data-slot="empty-state-icon" aria-hidden="true" className={emptyStateLineIcon()}>{icon}</span> : null;
     return (
       <div
-        data-slot="empty-state" data-layout="line" data-size={size ?? 'md'} data-surface={surface ?? 'dashed'}
-        className={cn(emptyStateVariants({ layout: 'line', size, surface, radius }), className)} {...props}
+        data-slot="empty-state" data-layout="line" data-size={size ?? 'md'} data-variant={variant ?? 'plain'}
+        className={cn(emptyStateVariants({ layout: 'line', size, variant, radius }), className)} {...props}
       >
         {bare}
         <div data-slot="empty-state-text" className={emptyStateLineText()}>
@@ -105,8 +101,8 @@ export function EmptyState({
   }
   return (
     <div
-      data-slot="empty-state" data-size={size ?? 'md'} data-variant={variant ?? 'dashed'} data-surface={surface ?? 'dashed'}
-      className={cn(emptyStateVariants({ layout: 'block', size, surface, radius }), className)} {...props}
+      data-slot="empty-state" data-size={size ?? 'md'} data-variant={variant ?? 'plain'}
+      className={cn(emptyStateVariants({ layout: 'block', size, variant, radius }), className)} {...props}
     >
       {markNode}
       <div data-slot="empty-state-text" className={emptyStateText({ size })}>

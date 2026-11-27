@@ -270,7 +270,6 @@
       "description": "Arrange a page or a form: regions, headers, separators, resize handles.",
       "components": [
         "app-shell",
-        "form-layout",
         "resize-handle",
         "section-header",
         "separator"
@@ -279,8 +278,7 @@
     "layout.form": {
       "description": "Label, describe and arrange form controls: fields, form layouts.",
       "components": [
-        "field",
-        "form-layout"
+        "field"
       ]
     },
     "collection.list": {
@@ -720,7 +718,6 @@
         "expression-editor",
         "field",
         "file-upload",
-        "form-layout",
         "hex-input",
         "import-panel",
         "input",
@@ -801,7 +798,6 @@
         "context-analytics",
         "empty-state",
         "file-upload",
-        "form-layout",
         "list",
         "list-description",
         "meter",
@@ -874,8 +870,7 @@
       ],
       "pairs": [
         "badge",
-        "section-header",
-        "form-layout"
+        "section-header"
       ],
       "consider": [
         {
@@ -2900,7 +2895,7 @@
       "name": "Alert",
       "category": "structure",
       "status": "ready",
-      "intent": "A message about the current context that stays on the page, inline in a card or form or across a whole page.",
+      "intent": "A message about the current context that stays on the page, inline in a card, panel or form.",
       "roles": [
         "feedback.inline"
       ],
@@ -2925,7 +2920,7 @@
       "pairs": [
         "button",
         "card",
-        "form-layout"
+        "field"
       ],
       "consider": [
         {
@@ -2938,7 +2933,6 @@
         }
       ],
       "guidance": [
-        "layout=\"page\" spans the whole region; keep at most one per tone in a view.",
         "A dismissible alert needs dismissLabel; the dismiss button has no name otherwise."
       ],
       "import": "import { Alert } from '@caustic/react';",
@@ -2962,37 +2956,27 @@
           ]
         },
         "variant": {
-          "type": "'outline' | 'subtle' | 'soft'",
+          "type": "'outline' | 'subtle' | 'soft' | 'ghost'",
           "default": "outline",
           "required": false,
-          "description": "outline = surface with the status edge; subtle = the status wash fill with a 1px status edge; soft = the status wash fill.",
+          "description": "outline = surface with the status edge; subtle = the status wash fill with a 1px status edge; soft = the status wash fill; ghost = no fill and no edge, the status on the icon and text only.",
           "values": [
             "outline",
             "subtle",
-            "soft"
+            "soft",
+            "ghost"
           ]
         },
         "size": {
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Min height, padding, type and icon. inline: xs 32 / small / 14 icon, sm 40 / small, md 44 / body, lg 48 / body / 20 icon. page: xs 32 / small / 14 icon, sm 40 / small, md 48 / body, lg 48 / body medium / 20 icon with 12px block padding.",
+          "description": "Min height, padding, type and icon. xs 32 / small / 14 icon, sm 40 / small, md 44 / body, lg 48 / body / 20 icon.",
           "values": [
             "xs",
             "sm",
             "md",
             "lg"
-          ]
-        },
-        "layout": {
-          "type": "'inline' | 'page' | 'line'",
-          "default": "inline",
-          "required": false,
-          "description": "inline = notice inside a card, panel or form; page = full-width page-level strip (was Banner); line = one result or problem line with no box (icon and status text; actions allowed).",
-          "values": [
-            "inline",
-            "page",
-            "line"
           ]
         },
         "icon": {
@@ -3055,17 +3039,6 @@
             "required": false,
             "description": "Replaces the default tone icon."
           },
-          "layout": {
-            "type": "\"line\" | \"inline\" | \"page\"",
-            "default": "inline",
-            "required": false,
-            "description": "inline = notice inside a card, panel or form; page = full-width page-level strip (was Banner); line = one result or problem line with no box (icon and status text; actions allowed).",
-            "values": [
-              "line",
-              "inline",
-              "page"
-            ]
-          },
           "onDismiss": {
             "type": "() => void",
             "required": false,
@@ -3075,7 +3048,7 @@
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Min height, padding, type and icon. inline: xs 32 / small / 14 icon, sm 40 / small, md 44 / body, lg 48 / body / 20 icon. page: xs 32 / small / 14 icon, sm 40 / small, md 48 / body, lg 48 / body medium / 20 icon with 12px block padding.",
+            "description": "Min height, padding, type and icon. xs 32 / small / 14 icon, sm 40 / small, md 44 / body, lg 48 / body / 20 icon.",
             "values": [
               "xs",
               "sm",
@@ -3097,14 +3070,15 @@
             ]
           },
           "variant": {
-            "type": "\"subtle\" | \"soft\" | \"outline\"",
+            "type": "\"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
             "default": "outline",
             "required": false,
-            "description": "outline = surface with the status edge; subtle = the status wash fill with a 1px status edge; soft = the status wash fill.",
+            "description": "outline = surface with the status edge; subtle = the status wash fill with a 1px status edge; soft = the status wash fill; ghost = no fill and no edge, the status on the icon and text only.",
             "values": [
               "subtle",
               "soft",
-              "outline"
+              "outline",
+              "ghost"
             ]
           }
         }
@@ -3125,19 +3099,11 @@
           "values": [
             "outline",
             "subtle",
-            "soft"
+            "soft",
+            "ghost"
           ],
           "default": "outline",
           "description": "outline (default, the D6 default look) = the surface fill with a 1px status -edge border, text ink and the status icon; subtle = the status -wash fill with -text ink and a 1px status -edge (neutral: border), with soft buttons inside; soft = the status -wash fill with -text ink and no edge, and the buttons inside are soft buttons. Named outline because the default is a bordered surface; the common solid and ghost values are not offered."
-        },
-        "layout": {
-          "values": [
-            "inline",
-            "page",
-            "line"
-          ],
-          "default": "inline",
-          "description": "line = one result or problem line with no box (was InlineStatus / NoticeLine in Fresnel): flex row, no fill, edge or radius, the status icon in its graphic colour and the message in the status -text ink (neutral: text-secondary); variant does not apply and the size sets the type only (xs, sm small; md, lg body). inline = the card / form notice: rounded box (md) with the edge all round, grid, body type, md 44; page = the page-level notice (was Banner, with placement page): a strip across the region, full-width flex row, no radius, bottom edge only, md 48 (control-2xl). The size steps differ per layout."
         }
       },
       "sizes": {
@@ -3186,22 +3152,22 @@
         {
           "id": "feedback",
           "title": "Alerts, progress, skeleton",
-          "code": "<>\n  <Alert tone=\"warning\" action={<Button variant=\"ghost\" size=\"xs\">Fix</Button>}>\n    <b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 : 1.\n  </Alert>\n  <Alert tone=\"info\">Theme changes apply to all 3 themes.</Alert>\n  <div className=\"flex flex-col gap-8\">\n    <Progress aria-label=\"Upload\" value={64} />\n    <Progress aria-label=\"Processing\" indeterminate />\n    <Progress aria-label=\"Done\" value={100} />\n  </div>\n  <div className=\"flex flex-nowrap items-center gap-10\">\n    <Skeleton width={32} height={32} radius=\"md\" />\n    <div className=\"flex flex-1 flex-col gap-6\">\n      <Skeleton height={10} width=\"70%\" />\n      <Skeleton height={10} width=\"45%\" />\n    </div>\n  </div>\n</>"
+          "code": "<>\n  <Alert tone=\"warning\" action={<Button variant=\"ghost\" size=\"xs\">Fix</Button>}>\n    <b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 to 1.\n  </Alert>\n  <Alert tone=\"info\">Theme changes apply to all 3 themes.</Alert>\n  <div className=\"flex flex-col gap-8\">\n    <Progress aria-label=\"Upload\" value={64} />\n    <Progress aria-label=\"Processing\" indeterminate />\n    <Progress aria-label=\"Done\" value={100} />\n  </div>\n  <div className=\"flex flex-nowrap items-center gap-10\">\n    <Skeleton width={32} height={32} radius=\"md\" />\n    <div className=\"flex flex-1 flex-col gap-6\">\n      <Skeleton height={10} width=\"70%\" />\n      <Skeleton height={10} width=\"45%\" />\n    </div>\n  </div>\n</>"
         },
         {
-          "id": "banner-banner",
-          "title": "Page layout (was Banner)",
-          "code": "<>\n  <Alert layout=\"page\" tone=\"info\" dismissible dismissLabel=\"Dismiss\" actions={[{ label: 'Learn more' }]}>\n    <b>New:</b> themes can now inherit from another theme.\n  </Alert>\n  <Alert layout=\"page\" tone=\"warning\" actions={[{ label: 'Compare plans' }, { label: 'Upgrade', primary: true }]}>\n    Your trial ends in 3 days. Projects stay read-only after that.\n  </Alert>\n  <Alert layout=\"page\" tone=\"danger\" actions={[{ label: 'Retry' }]}>\n    Anthropic is not responding. Agent runs are paused.\n  </Alert>\n  <Alert layout=\"page\" tone=\"success\" dismissible dismissLabel=\"Dismiss\">Published v2.4 to orbit-pay.caustic.app.</Alert>\n  <Alert layout=\"page\" tone=\"info\" variant=\"soft\" dismissible dismissLabel=\"Dismiss\" actions={[{ label: 'Learn more' }]}>\n    <b>New:</b> themes can now inherit from another theme.\n  </Alert>\n  <Alert layout=\"page\" tone=\"warning\" variant=\"soft\" actions={[{ label: 'Upgrade', primary: true }]}>\n    Your trial ends in 3 days. Projects stay read-only after that.\n  </Alert>\n</>"
+          "id": "alert-ghost",
+          "title": "Ghost variant",
+          "code": "<>\n  <Alert variant=\"ghost\" tone=\"success\">Saved to 3 devices.</Alert>\n  <Alert variant=\"ghost\" tone=\"danger\" actions={[{ label: 'Retry' }]}>Could not reach the computer.</Alert>\n  <Alert variant=\"ghost\" tone=\"warning\" size=\"sm\">Key expires in 3 days.</Alert>\n  <Alert variant=\"ghost\" tone=\"neutral\" size=\"xs\">Nothing to review yet.</Alert>\n</>"
         },
         {
-          "id": "alert-line",
-          "title": "Line layout",
-          "code": "<>\n  <Alert layout=\"line\" tone=\"success\">Saved to 3 devices.</Alert>\n  <Alert layout=\"line\" tone=\"danger\" actions={[{ label: 'Retry' }]}>Could not reach the computer.</Alert>\n  <Alert layout=\"line\" tone=\"warning\" size=\"sm\">Key expires in 3 days.</Alert>\n  <Alert layout=\"line\" tone=\"neutral\" size=\"xs\">Nothing to review yet.</Alert>\n</>"
+          "id": "alert-dismissible",
+          "title": "Dismissible",
+          "code": "<>\n  <Alert tone=\"info\" dismissible dismissLabel=\"Dismiss\" actions={[{ label: 'Learn more' }]}>\n    <b>New:</b> themes can now inherit from another theme.\n  </Alert>\n  <Alert tone=\"warning\" variant=\"soft\" dismissible dismissLabel=\"Dismiss\" actions={[{ label: 'Compare plans' }, { label: 'Upgrade', primary: true }]}>\n    Your trial ends in 3 days. Projects stay read-only after that.\n  </Alert>\n  <Alert tone=\"success\" variant=\"subtle\" size=\"sm\" dismissible dismissLabel=\"Dismiss\">Published v2.4 to orbit-pay.caustic.app.</Alert>\n  <Alert tone=\"danger\" variant=\"ghost\" size=\"xs\" dismissible dismissLabel=\"Dismiss\">Anthropic is not responding.</Alert>\n  <Alert tone=\"info\" dismissible dismissLabel=\"Dismiss\">\n    <b>Themes can inherit.</b> A child theme overrides only the tokens it sets; everything else follows its parent, so a change to the parent reaches every child at once.\n  </Alert>\n</>"
         },
         {
           "id": "alert-tones",
-          "title": "Inline · tones",
-          "code": "<>\n  <Alert tone=\"info\">Theme changes apply to all 3 themes.</Alert>\n  <Alert tone=\"success\"><b>Published v2.4.</b> 42 pairs still meet AA.</Alert>\n  <Alert tone=\"warning\"><b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 : 1.</Alert>\n  <Alert tone=\"danger\"><b>Export failed.</b> The token file could not be written.</Alert>\n</>"
+          "title": "Inline, tones",
+          "code": "<>\n  <Alert tone=\"info\">Theme changes apply to all 3 themes.</Alert>\n  <Alert tone=\"success\"><b>Published v2.4.</b> 42 pairs still meet AA.</Alert>\n  <Alert tone=\"warning\"><b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 to 1.</Alert>\n  <Alert tone=\"danger\"><b>Export failed.</b> The token file could not be written.</Alert>\n</>"
         }
       ]
     },
@@ -4332,12 +4298,7 @@
         "zoom-control",
         "floating-bar"
       ],
-      "consider": [
-        {
-          "id": "form-layout",
-          "when": "the screen is a settings page rather than a workbench"
-        }
-      ],
+      "consider": [],
       "guidance": [
         "Regions carry no surface of their own; put a SidePanel in start and end to get the panel chrome.",
         "It adapts to compact and medium widths; mobile panel tabs are an app-level choice."
@@ -6730,7 +6691,6 @@
         "field",
         "file-upload",
         "floating-bar",
-        "form-layout",
         "foundation-toolbar",
         "image-fill",
         "import-panel",
@@ -12350,7 +12310,6 @@
       ],
       "pairs": [
         "field",
-        "form-layout",
         "button",
         "table",
         "list"
@@ -20319,7 +20278,6 @@
       ],
       "pairs": [
         "field",
-        "form-layout",
         "button"
       ],
       "consider": [
@@ -22389,7 +22347,7 @@
           "type": "'block' | 'line'",
           "default": "block",
           "required": false,
-          "description": "block = centred stack; line = one dashed row with the glyph, statement, description and actions on a line.",
+          "description": "block = centred stack; line = one row with the glyph, statement, description and actions on a line.",
           "values": [
             "block",
             "line"
@@ -22399,7 +22357,7 @@
           "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
           "default": "neutral",
           "required": false,
-          "description": "Colour family of the icon tile.",
+          "description": "Colour family of the icon tile (grey when neutral, the tone wash otherwise).",
           "values": [
             "neutral",
             "success",
@@ -22409,16 +22367,12 @@
           ]
         },
         "variant": {
-          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'dashed'",
-          "default": "dashed",
+          "type": "'plain' | 'dashed'",
+          "default": "plain",
           "required": false,
-          "description": "Emphasis of the icon tile. dashed (default) is the soft tile in the dashed region; see the variant axis.",
+          "description": "Outline of the region: plain (default, none) or dashed.",
           "values": [
-            "solid",
-            "subtle",
-            "soft",
-            "outline",
-            "ghost",
+            "plain",
             "dashed"
           ]
         },
@@ -22426,7 +22380,7 @@
           "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "md",
           "required": false,
-          "description": "Corner radius of the region (the dashed outline follows it).",
+          "description": "Corner radius of the region (the dashed outline, when set, follows it).",
           "values": [
             "none",
             "xs",
@@ -22446,16 +22400,6 @@
             "sm",
             "md",
             "lg"
-          ]
-        },
-        "surface": {
-          "type": "'dashed' | 'none'",
-          "default": "dashed",
-          "required": false,
-          "description": "Outline of the region: dashed (default) or none. A one-off prop: it is not an emphasis, so it stays out of variant.",
-          "values": [
-            "dashed",
-            "none"
           ]
         },
         "mark": {
@@ -22511,7 +22455,7 @@
             "type": "\"line\" | \"block\"",
             "default": "block",
             "required": false,
-            "description": "block = centred stack; line = one dashed row with the glyph, statement, description and actions on a line.",
+            "description": "block = centred stack; line = one row with the glyph, statement, description and actions on a line.",
             "values": [
               "line",
               "block"
@@ -22532,7 +22476,7 @@
             "type": "BlockRadius2",
             "default": "md",
             "required": false,
-            "description": "Corner radius of the region (the dashed outline follows it).",
+            "description": "Corner radius of the region (the dashed outline, when set, follows it).",
             "values": [
               "none",
               "xs",
@@ -22554,16 +22498,6 @@
               "lg"
             ]
           },
-          "surface": {
-            "type": "EmptyStateSurface",
-            "default": "dashed",
-            "required": false,
-            "description": "Outline of the region: dashed (default) or none. A one-off prop: it is not an emphasis, so it stays out of variant.",
-            "values": [
-              "none",
-              "dashed"
-            ]
-          },
           "title": {
             "type": "ReactNode",
             "required": true,
@@ -22573,7 +22507,7 @@
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
             "default": "neutral",
             "required": false,
-            "description": "Colour family of the icon tile.",
+            "description": "Colour family of the icon tile (grey when neutral, the tone wash otherwise).",
             "values": [
               "neutral",
               "success",
@@ -22583,17 +22517,13 @@
             ]
           },
           "variant": {
-            "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\" | \"dashed\"",
-            "default": "dashed",
+            "type": "EmptyStateVariant",
+            "default": "plain",
             "required": false,
-            "description": "Emphasis of the icon tile. dashed (default) is the soft tile in the dashed region; see the variant axis.",
+            "description": "Outline of the region: plain (default, none) or dashed.",
             "values": [
-              "solid",
-              "subtle",
-              "soft",
-              "outline",
-              "ghost",
-              "dashed"
+              "dashed",
+              "plain"
             ]
           }
         }
@@ -22605,7 +22535,7 @@
             "line"
           ],
           "default": "block",
-          "description": "block = the centred stack (mark, text, actions). line = one dashed row (was EmptyLine in Fresnel): a bare 16px glyph, the statement in text-secondary, the description after it in tertiary small text and the actions at the end, for an empty list or section that needs no page. In line the tile, media and variant do not apply; size steps the height 40 / 44 / 48 / 48 and the actions are Button xs."
+          "description": "block = the centred stack (mark, text, actions). line = one row (was EmptyLine in Fresnel): a bare 16px glyph, the statement in text-secondary, the description after it in tertiary small text and the actions at the end, for an empty list or section that needs no page. In line the tile and media do not apply; the variant draws the outline of the row; size steps the height 40 / 44 / 48 / 48 and the actions are Button xs."
         },
         "tone": {
           "values": [
@@ -22616,19 +22546,15 @@
             "info"
           ],
           "default": "neutral",
-          "description": "Colour family of the icon tile (the one emphasis of the region). neutral is ink or grey; a status tone takes its colours per variant."
+          "description": "Colour family of the icon tile: neutral is grey (fill-pressed); a status tone takes its wash and text."
         },
         "variant": {
           "values": [
-            "solid",
-            "subtle",
-            "soft",
-            "outline",
-            "ghost",
+            "plain",
             "dashed"
           ],
-          "default": "dashed",
-          "description": "Emphasis of the icon tile, strongest first (D8 2-1): solid = ink (neutral) or the tone solid fill; subtle = the soft tile plus a 1px inside edge (neutral: border); soft = a grey tile (fill-pressed) or the tone wash with its text; outline = no face, a 1px edge; ghost = no face, glyph in the tone text. dashed is component-specific and last: it is the default, the soft tile inside the dashed outline that names the empty region's own look. No emphasis value draws the dashed outline by itself; surface=\"none\" removes it. The 1.0 agent preset is gone."
+          "default": "plain",
+          "description": "Outline of the region. plain (default, as Fresnel draws it) = no outline and no fill; dashed = a 1px dashed border-strong outline drawn inside the edge. Component-specific: the empty region has no emphasis ladder, so the D8 values do not apply."
         },
         "radius": {
           "values": [
@@ -22640,7 +22566,7 @@
             "xl"
           ],
           "default": "md",
-          "description": "Corner radius of the region (the dashed outline follows it). A container takes a block radius; full is not offered. Unset = md."
+          "description": "Corner radius of the region (the dashed outline, when set, follows it). A container takes a block radius; full is not offered. Unset = md."
         }
       },
       "sizes": {
@@ -22676,32 +22602,32 @@
         {
           "id": "empty-state",
           "title": "Empty state",
-          "code": "<>\n  <EmptyState\n    icon={<FolderOpen />} title=\"No projects yet\"\n    description=\"Projects hold your frames, themes and agent sessions. Start from a theme or describe a screen.\"\n    actions={(\n      <>\n        <Button size=\"sm\" iconStart={<Plus />}>New project</Button>\n        <Button variant=\"outline\" size=\"sm\" iconStart={<WandSparkles />}>Describe a screen</Button>\n      </>\n    )}\n  />\n  <EmptyState\n    size=\"sm\" icon={<SearchX />} title=\"No tokens match “brnd”\"\n    description=\"Check the spelling or clear the filter.\"\n    actions={<Button variant=\"outline\" size=\"xs\">Clear filter</Button>}\n  />\n</>"
+          "code": "<>\n  <EmptyState\n    variant=\"dashed\" icon={<FolderOpen />} title=\"No projects yet\"\n    description=\"Projects hold your frames, themes and agent sessions. Start from a theme or describe a screen.\"\n    actions={(\n      <>\n        <Button size=\"sm\" iconStart={<Plus />}>New project</Button>\n        <Button variant=\"outline\" size=\"sm\" iconStart={<WandSparkles />}>Describe a screen</Button>\n      </>\n    )}\n  />\n  <EmptyState\n    size=\"sm\" variant=\"dashed\" icon={<SearchX />} title=\"No tokens match “brnd”\"\n    description=\"Check the spelling or clear the filter.\"\n    actions={<Button variant=\"outline\" size=\"xs\">Clear filter</Button>}\n  />\n</>"
         },
         {
           "id": "empty-state-media",
           "title": "Media and three actions",
-          "code": "<EmptyState\n  media={<><Frame /><Shapes /><FileImage /></>}\n  title=\"No frames on this page\"\n  description=\"Add a frame, import a design, or start from a template.\"\n  actions={[\n    { label: 'New frame', icon: <Plus /> },\n    { label: 'Import', icon: <Upload /> },\n    { label: 'Browse templates', icon: <LayoutTemplate /> },\n  ]}\n/>"
+          "code": "<EmptyState\n  variant=\"dashed\" media={<><Frame /><Shapes /><FileImage /></>}\n  title=\"No frames on this page\"\n  description=\"Add a frame, import a design, or start from a template.\"\n  actions={[\n    { label: 'New frame', icon: <Plus /> },\n    { label: 'Import', icon: <Upload /> },\n    { label: 'Browse templates', icon: <LayoutTemplate /> },\n  ]}\n/>"
         },
         {
           "id": "canvas-empty-empty-canvas",
           "title": "Empty canvas (former agent preset)",
-          "code": "<EmptyState\n  icon={<PenTool />}\n  title=\"What are we designing today?\"\n  description=\"Describe a screen, paste a reference, or pick a theme to start from.\"\n  actions={(\n    <>\n      <Button variant=\"outline\" size=\"sm\" iconStart={<WandSparkles />}>Describe a screen</Button>\n      <Button variant=\"outline\" size=\"sm\" iconStart={<SwatchBook />}>Browse themes</Button>\n    </>\n  )}\n/>"
+          "code": "<EmptyState\n  variant=\"dashed\" icon={<PenTool />}\n  title=\"What are we designing today?\"\n  description=\"Describe a screen, paste a reference, or pick a theme to start from.\"\n  actions={(\n    <>\n      <Button variant=\"outline\" size=\"sm\" iconStart={<WandSparkles />}>Describe a screen</Button>\n      <Button variant=\"outline\" size=\"sm\" iconStart={<SwatchBook />}>Browse themes</Button>\n    </>\n  )}\n/>"
         },
         {
           "id": "canvas-empty-empty-canvas-media",
           "title": "Empty canvas with media and three actions",
-          "code": "<EmptyState\n  media={<><Frame /><PenTool /><LayoutTemplate /></>}\n  title=\"Start from a frame\"\n  description=\"Draw a frame, drop an image, or let Caustic lay out a first screen.\"\n  actions={[\n    { label: 'Describe a screen', icon: <WandSparkles /> },\n    { label: 'Import image', icon: <ImagePlus /> },\n    { label: 'Upload file', icon: <Upload /> },\n  ]}\n/>"
+          "code": "<EmptyState\n  variant=\"dashed\" media={<><Frame /><PenTool /><LayoutTemplate /></>}\n  title=\"Start from a frame\"\n  description=\"Draw a frame, drop an image, or let Caustic lay out a first screen.\"\n  actions={[\n    { label: 'Describe a screen', icon: <WandSparkles /> },\n    { label: 'Import image', icon: <ImagePlus /> },\n    { label: 'Upload file', icon: <Upload /> },\n  ]}\n/>"
         },
         {
           "id": "empty-state-line",
           "title": "Line layout",
-          "code": "<>\n  <EmptyState layout=\"line\" icon={<FolderOpen />} title=\"No metrics yet\" description=\"They appear after the first run.\" />\n  <EmptyState layout=\"line\" icon={<SearchX />} title=\"Could not load metrics\" actions={[{ label: 'Retry', variant: 'outline' }]} />\n</>"
+          "code": "<>\n  <EmptyState layout=\"line\" variant=\"dashed\" icon={<FolderOpen />} title=\"No metrics yet\" description=\"They appear after the first run.\" />\n  <EmptyState layout=\"line\" variant=\"dashed\" icon={<SearchX />} title=\"Could not load metrics\" actions={[{ label: 'Retry', variant: 'outline' }]} />\n</>"
         },
         {
           "id": "empty-state-mixed",
-          "title": "Subtle tile without the outline",
-          "code": "<EmptyState\n  variant=\"subtle\" surface=\"none\"\n  icon={<Shapes />}\n  title=\"Nothing on this layer yet\"\n  description=\"Ask the agent to fill it, or draw a frame.\"\n  actions={[\n    { label: 'Ask the agent', icon: <WandSparkles /> },\n    { label: 'New frame', icon: <Frame /> },\n  ]}\n/>"
+          "title": "Plain, toned tile, two actions",
+          "code": "<EmptyState\n  size=\"sm\" tone=\"info\"\n  icon={<Shapes />}\n  title=\"Nothing on this layer yet\"\n  description=\"Ask the agent to fill it, or draw a frame.\"\n  actions={[\n    { label: 'Ask the agent', icon: <WandSparkles /> },\n    { label: 'New frame', icon: <Frame /> },\n  ]}\n/>"
         }
       ]
     },
@@ -23683,12 +23609,7 @@
         "date-picker",
         "otp-input"
       ],
-      "consider": [
-        {
-          "id": "form-layout",
-          "when": "many fields need sections, headings and a save footer"
-        }
-      ],
+      "consider": [],
       "guidance": [
         "Mark the smaller set: a required mark on required fields or \"Optional\" on optional ones, not both.",
         "Errors say what to fix; a success message confirms in one short line.",
@@ -23714,7 +23635,7 @@
           "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
           "default": "neutral",
           "required": false,
-          "description": "Colour family of the hint. error, warning and success keep their own meaning colour.",
+          "description": "Colour family of the hint text. error, warning and success keep their own meaning colour.",
           "values": [
             "neutral",
             "success",
@@ -23725,9 +23646,9 @@
         },
         "variant": {
           "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
-          "default": "ghost",
+          "default": "outline",
           "required": false,
-          "description": "Emphasis of the hint. ghost (default) is a plain text.tertiary line (a tone takes its text colour). soft boxes it in the tone wash with tone text; subtle is soft with a 1px tone edge (border when neutral); outline boxes it with a 1px tone edge; solid fills it with the tone solid (ink for neutral) and on text. Boxes have an sm radius and 4 / 8 padding.",
+          "description": "Face of the control inside the field: solid, subtle, soft, outline or ghost (D8). An Input, Textarea, Select or NumberField that sets no variant of its own takes it; one that does keeps its own. The hint and the messages do not change with it. Unset = each control keeps its default face (outline).",
           "values": [
             "solid",
             "subtle",
@@ -23921,7 +23842,7 @@
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
             "default": "neutral",
             "required": false,
-            "description": "Colour family of the hint. error, warning and success keep their own meaning colour.",
+            "description": "Colour family of the hint text. error, warning and success keep their own meaning colour.",
             "values": [
               "neutral",
               "success",
@@ -23932,9 +23853,9 @@
           },
           "variant": {
             "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "ghost",
+            "default": "outline",
             "required": false,
-            "description": "Emphasis of the hint. ghost (default) is a plain text.tertiary line (a tone takes its text colour). soft boxes it in the tone wash with tone text; subtle is soft with a 1px tone edge (border when neutral); outline boxes it with a 1px tone edge; solid fills it with the tone solid (ink for neutral) and on text. Boxes have an sm radius and 4 / 8 padding.",
+            "description": "Face of the control inside the field: solid, subtle, soft, outline or ghost (D8). An Input, Textarea, Select or NumberField that sets no variant of its own takes it; one that does keeps its own. The hint and the messages do not change with it. Unset = each control keeps its default face (outline).",
             "values": [
               "solid",
               "subtle",
@@ -23960,7 +23881,7 @@
             "info"
           ],
           "default": "neutral",
-          "description": "Colour family of the hint. error, warning and success keep their own meaning colour."
+          "description": "Colour family of the hint text. error, warning and success keep their own meaning colour."
         },
         "variant": {
           "values": [
@@ -23970,8 +23891,8 @@
             "outline",
             "ghost"
           ],
-          "default": "ghost",
-          "description": "Emphasis of the hint. ghost (default) is a plain text.tertiary line (a tone takes its text colour). soft boxes it in the tone wash with tone text; subtle is soft with a 1px tone edge (border when neutral); outline boxes it with a 1px tone edge; solid fills it with the tone solid (ink for neutral) and on text. Boxes have an sm radius and 4 / 8 padding."
+          "default": "outline",
+          "description": "Face of the control inside the field: solid, subtle, soft, outline or ghost (D8). An Input, Textarea, Select or NumberField that sets no variant of its own takes it; one that does keeps its own. The hint and the messages do not change with it. Unset = each control keeps its default face (outline)."
         }
       },
       "sizes": {
@@ -24011,7 +23932,6 @@
         "date-picker",
         "dialog",
         "expression-editor",
-        "form-layout",
         "input",
         "number-field",
         "otp-input",
@@ -24025,9 +23945,14 @@
           "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Project name\" required count=\"9 / 40\" hint=\"Shown in the share link and the browser tab.\">\n    <Input defaultValue=\"Orbit Pay\" maxLength={40} />\n  </Field>\n  <Field label=\"Website\" optional optionalLabel=\"Optional\">\n    <Input prefix={<Globe className=\"size-icon-sm\" />} placeholder=\"https://\" />\n  </Field>\n  <Field label=\"Workspace URL\" error=\"Use lowercase letters, numbers and dashes.\">\n    <Input defaultValue=\"orbit pay\" />\n  </Field>\n  <Field label=\"Workspace URL\" warning=\"Uppercase letters are lowered in the link.\">\n    <Input defaultValue=\"Orbit-Pay\" />\n  </Field>\n  <Field label=\"Workspace URL\" success=\"orbit-pay is available.\">\n    <Input defaultValue=\"orbit-pay\" suffix={<CircleCheck className=\"size-icon-sm text-success-text\" />} />\n  </Field>\n</div>"
         },
         {
+          "id": "variants",
+          "title": "Field variants",
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (\n    <Field key={v} variant={v} label={v} hint=\"The hint stays the same in every variant.\">\n      <Input defaultValue=\"Orbit Pay\" />\n    </Field>\n  ))}\n  <Field variant=\"soft\" label=\"Description\" hint=\"Textarea takes the Field variant too.\">\n    <Textarea defaultValue=\"A payments dashboard.\" rows={2} />\n  </Field>\n  <Field variant=\"soft\" label=\"Plan\" hint=\"So does Select.\">\n    <Select defaultValue=\"team\"><SelectOption value=\"team\">Team</SelectOption><SelectOption value=\"free\">Free</SelectOption></Select>\n  </Field>\n</div>"
+        },
+        {
           "id": "sizes",
           "title": "Field sizes",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Small · 36\"><Input size=\"sm\" prefix={<Search className=\"size-icon-sm\" />} placeholder=\"Search\" aria-label=\"Small field\" /></Field>\n  <Field label=\"Medium · 40 (default)\"><Input prefix={<Search className=\"size-icon-sm\" />} placeholder=\"Search\" aria-label=\"Medium field\" /></Field>\n  <Field label=\"Large · 44\"><Input size=\"lg\" prefix={<Search />} placeholder=\"Search\" aria-label=\"Large field\" /></Field>\n  <div className=\"flex flex-wrap items-center gap-8\">\n    <Button variant=\"outline\" size=\"sm\" className=\"h-field-sm\">36</Button>\n    <Button variant=\"outline\" className=\"h-field-md px-14\">40</Button>\n    <Button className=\"h-field-lg rounded-md px-16\">44</Button>\n  </div>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Small, 36\"><Input size=\"sm\" prefix={<Search className=\"size-icon-sm\" />} placeholder=\"Search\" aria-label=\"Small field\" /></Field>\n  <Field label=\"Medium, 40 (default)\"><Input prefix={<Search className=\"size-icon-sm\" />} placeholder=\"Search\" aria-label=\"Medium field\" /></Field>\n  <Field label=\"Large, 44\"><Input size=\"lg\" prefix={<Search />} placeholder=\"Search\" aria-label=\"Large field\" /></Field>\n  <div className=\"flex flex-wrap items-center gap-8\">\n    <Button variant=\"outline\" size=\"sm\" className=\"h-field-sm\">36</Button>\n    <Button variant=\"outline\" className=\"h-field-md px-14\">40</Button>\n    <Button className=\"h-field-lg rounded-md px-16\">44</Button>\n  </div>\n</div>"
         }
       ]
     },
@@ -25309,421 +25234,6 @@
           "id": "variable-axes-and-opentype",
           "title": "Variable axes & OpenType",
           "code": "const axes: FontAxis[] = [\n  { tag: 'wght', label: 'Weight', min: 200, max: 800 },\n  { tag: 'opsz', label: 'Optical size', min: 6, max: 72 },\n];\n\nconst features: FontFeature[] = [\n  { tag: 'liga', label: 'Ligatures' },\n  { tag: 'tnum', label: 'Tabular' },\n  { tag: 'frac', label: 'Fractions' },\n  { tag: 'smcp', label: 'Small caps' },\n];\n\n<FontOptions cssFamily=\"Newsreader, serif\" axes={axes} features={features} defaultFeatures={['liga']} />"
-        }
-      ]
-    },
-    "form-layout": {
-      "id": "form-layout",
-      "name": "FormLayout",
-      "category": "structure",
-      "status": "ready",
-      "intent": "Lay out a settings page: a header, titled sections with fields beside them and a save footer.",
-      "roles": [
-        "layout.form",
-        "layout.structure"
-      ],
-      "alsoFits": [
-        "property.panel"
-      ],
-      "placement": [
-        "page",
-        "form"
-      ],
-      "keywords": [
-        "settings page",
-        "preferences",
-        "form sections",
-        "two-column form",
-        "account settings"
-      ],
-      "pairs": [
-        "field",
-        "input",
-        "switch",
-        "section-header",
-        "segmented-control",
-        "button"
-      ],
-      "consider": [
-        {
-          "id": "dialog",
-          "when": "the form is short and part of one focused decision"
-        },
-        {
-          "id": "inspector-panel",
-          "when": "the fields edit a selected object beside a canvas"
-        }
-      ],
-      "guidance": [
-        "Put Discard and Save changes at the bottom right; Save is the single primary action.",
-        "Headings sit to the left of their fields and stack above them on narrow screens."
-      ],
-      "import": "import { FormLayout, FormLayoutSection, FormLayoutFooter } from '@caustic/react';",
-      "exports": [
-        "FormLayout",
-        "FormLayoutSection",
-        "FormLayoutFooter"
-      ],
-      "el": "form",
-      "props": {
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Common prop. Status colour family of the section separation: the section titles (ghost, default), the hairline (outline) or the section panels (soft, subtle, solid).",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
-        "variant": {
-          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
-          "default": "ghost",
-          "required": false,
-          "description": "Common prop. How the sections are separated (read by every FormLayout.Section from context). ghost = the default (owner 2026-10-27): no hairline, sections are separated by space alone. outline = a border.subtle hairline (its -edge for a status tone), 20px above each section after the first; never under the page header, which has its own divider. soft = each section on a bg-sunken panel (a status tone takes its wash), md radius, 16px padding. subtle = the soft panel plus a 1px inside edge. solid = each section on surface with a border-subtle edge (neutral); a status tone takes its wash.",
-          "values": [
-            "solid",
-            "subtle",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
-        "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-          "default": "none",
-          "required": false,
-          "description": "Common prop. Corner radius of the form. Unset = none (the form has no box of its own).",
-          "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | 'sm' | 'md' | 'lg'",
-          "default": "none",
-          "required": false,
-          "description": "Common prop. Elevation of the form. Unset = none.",
-          "values": [
-            "none",
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
-        "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
-          "default": "md",
-          "required": false,
-          "description": "Common prop. Gap between the header, the sections and the footer while gap is auto: xs 12, sm 16, md 20, lg 24; consecutive sections add 12. The fields keep their own size.",
-          "values": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
-        "gap": {
-          "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-          "default": "auto",
-          "required": false,
-          "description": "Space between the header, the sections and the footer: auto (the size’s gap) or a gap token.",
-          "values": [
-            "auto",
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
-        },
-        "title": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "Page header title. The header renders when title is set."
-        },
-        "description": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "Page header description."
-        },
-        "children": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "FormLayout.Section blocks (props: title, description, children) and an optional FormLayout.Footer."
-        },
-        "onSubmit": {
-          "type": "React.FormEventHandler<HTMLFormElement>",
-          "required": false,
-          "description": "Native submit; the footer Save button is type submit."
-        }
-      },
-      "exportProps": {
-        "FormLayout": {
-          "children": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "FormLayout.Section blocks (props: title, description, children) and an optional FormLayout.Footer."
-          },
-          "description": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "Page header description."
-          },
-          "gap": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"auto\"",
-            "default": "auto",
-            "required": false,
-            "description": "Space between the header, the sections and the footer: auto (the size’s gap) or a gap token.",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "auto"
-            ]
-          },
-          "radius": {
-            "type": "BlockRadius2",
-            "default": "none",
-            "required": false,
-            "description": "Common prop. Corner radius of the form. Unset = none (the form has no box of its own).",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl"
-            ]
-          },
-          "shadow": {
-            "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "none",
-            "required": false,
-            "description": "Common prop. Elevation of the form. Unset = none.",
-            "values": [
-              "none",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "size": {
-            "type": "FormLayoutSize",
-            "default": "md",
-            "required": false,
-            "description": "Common prop. Gap between the header, the sections and the footer while gap is auto: xs 12, sm 16, md 20, lg 24; consecutive sections add 12. The fields keep their own size.",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "title": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "Page header title. The header renders when title is set."
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Common prop. Status colour family of the section separation: the section titles (ghost, default), the hairline (outline) or the section panels (soft, subtle, solid).",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
-          "variant": {
-            "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "ghost",
-            "required": false,
-            "description": "Common prop. How the sections are separated (read by every FormLayout.Section from context). ghost = the default (owner 2026-10-27): no hairline, sections are separated by space alone. outline = a border.subtle hairline (its -edge for a status tone), 20px above each section after the first; never under the page header, which has its own divider. soft = each section on a bg-sunken panel (a status tone takes its wash), md radius, 16px padding. subtle = the soft panel plus a 1px inside edge. solid = each section on surface with a border-subtle edge (neutral); a status tone takes its wash.",
-            "values": [
-              "solid",
-              "subtle",
-              "soft",
-              "outline",
-              "ghost"
-            ]
-          }
-        },
-        "FormLayoutSection": {
-          "children": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "FormLayout.Section blocks (props: title, description, children) and an optional FormLayout.Footer."
-          },
-          "description": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "Page header description."
-          },
-          "title": {
-            "type": "ReactNode",
-            "required": true,
-            "description": "Page header title. The header renders when title is set."
-          }
-        },
-        "FormLayoutFooter": {
-          "discardLabel": {
-            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
-            "required": false,
-            "description": ""
-          },
-          "onDiscard": {
-            "type": "() => void",
-            "required": false,
-            "description": ""
-          },
-          "saveLabel": {
-            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
-            "required": false,
-            "description": ""
-          }
-        }
-      },
-      "variants": {
-        "gap": {
-          "values": [
-            "auto",
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ],
-          "default": "auto",
-          "description": "Space between the header, the sections and the footer (D8). auto keeps the size’s gap: xs 12, sm 16, md 20, lg 24. A token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24. The 12px between consecutive sections is kept either way."
-        },
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Status colour family of the section separation: the section titles (ghost, default), the hairline (outline) or the section panels (soft, subtle, solid)."
-        },
-        "variant": {
-          "values": [
-            "solid",
-            "subtle",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "ghost",
-          "description": "How the sections are separated (read by every FormLayout.Section from context). ghost = the default (owner 2026-10-27): no hairline, sections are separated by space alone. outline = a border.subtle hairline (its -edge for a status tone), 20px above each section after the first; never under the page header, which has its own divider. soft = each section on a bg-sunken panel (a status tone takes its wash), md radius, 16px padding. subtle = the soft panel plus a 1px inside edge (border for neutral, the -edge for a status tone). solid = each section on surface with a border-subtle edge (neutral); a status tone takes its wash."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ],
-          "default": "none",
-          "description": "Corner radius of the form (BlockRadius2; no full, a form is a container). Unset = none: the form has no box of its own."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "sm",
-            "md",
-            "lg"
-          ],
-          "default": "none",
-          "description": "Elevation of the form (2.0 height shadows). Unset = none."
-        },
-        "size": {
-          "values": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ],
-          "default": "md",
-          "description": "Gap between the header, the sections and the footer while gap is auto: xs 12, sm 16, md 20, lg 24; consecutive sections add 12. The fields keep their own size (a layout only steps the spacing)."
-        }
-      },
-      "sizes": {
-        "values": [
-          "xs",
-          "sm",
-          "md",
-          "lg"
-        ],
-        "default": "md"
-      },
-      "parts": [
-        {
-          "name": "FormLayoutSection",
-          "slot": "section",
-          "el": "div",
-          "parent": "FormLayout",
-          "required": true,
-          "description": "Two columns (heading max 220px, fields fill), 24px gap, no divider by default. 12px top margin after another section. One column and 12px gap at 640px or narrower. Repeats."
-        },
-        {
-          "name": "FormLayoutFooter",
-          "slot": "footer",
-          "el": "div",
-          "parent": "FormLayout",
-          "required": false,
-          "description": "Action row, right-aligned, 8px gap, 4px top padding: Discard and Save changes."
-        }
-      ],
-      "events": {},
-      "keyboard": {
-        "Enter": "in a text field submits the form (native)"
-      },
-      "a11y": {
-        "labelRequired": false,
-        "notes": [
-          "Each section groups its fields: give section-body role group and aria-labelledby pointing at the section heading title.",
-          "Source order is header, sections, footer; the two-column layout is visual only."
-        ]
-      },
-      "flags": {
-        "agent": false,
-        "floating": false,
-        "field": false
-      },
-      "uses": [
-        "button",
-        "field",
-        "input",
-        "section-header",
-        "segmented-control",
-        "switch"
-      ],
-      "usedBy": [],
-      "examples": [
-        {
-          "id": "form-layout",
-          "title": "Form layout · settings page",
-          "code": "const Option = ({ label, defaultChecked }: { label: string; defaultChecked?: boolean }) => (\n  <div className=\"flex min-h-28 items-center gap-10\">\n    <span className=\"min-w-0 flex-1 text-body text-text\">{label}</span>\n    <Switch aria-label={label} defaultChecked={defaultChecked} />\n  </div>\n);\n\nconst Settings = (props: Partial<FormLayoutProps>) => (\n  <FormLayout title=\"Workspace\" description=\"Visible to everyone in Orbit.\" onSubmit={e => e.preventDefault()} {...props}>\n    <FormLayoutSection title=\"Profile\" description=\"Name and URL people see when you share.\">\n      <Field label=\"Name\"><Input defaultValue=\"Orbit\" /></Field>\n      <Field label=\"URL\"><Input addons prefix=\"caustic.app/\" defaultValue=\"orbit\" /></Field>\n    </FormLayoutSection>\n    <FormLayoutSection title=\"Agent\" description=\"What Caustic may do without asking.\">\n      <Option label=\"Edit shared components\" />\n      <Option label=\"Create tokens\" defaultChecked />\n      <Field group label=\"Default reasoning\">\n        <SegmentedControl aria-label=\"Default reasoning\" defaultValue=\"balanced\">\n          <SegmentedControlItem value=\"fast\">Fast</SegmentedControlItem>\n          <SegmentedControlItem value=\"balanced\">Balanced</SegmentedControlItem>\n          <SegmentedControlItem value=\"deep\">Deep</SegmentedControlItem>\n        </SegmentedControl>\n      </Field>\n    </FormLayoutSection>\n    <FormLayoutFooter />\n  </FormLayout>\n);\n\n<Settings />"
         }
       ]
     },
@@ -29360,14 +28870,16 @@
           ]
         },
         "variant": {
-          "type": "'outline' | 'subtle' | 'soft' | 'sunken'",
+          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'sunken'",
           "default": "outline",
           "required": false,
-          "description": "Field emphasis; subtle is soft with a 1px tone edge; sunken is the inspector field.",
+          "description": "Field emphasis; solid is the raised face with the edge, ghost has no face until hover; unset inside a Field = the Field variant; subtle is soft with a 1px tone edge; sunken is the inspector field.",
           "values": [
-            "outline",
+            "solid",
             "subtle",
             "soft",
+            "outline",
+            "ghost",
             "sunken"
           ]
         },
@@ -29475,11 +28987,13 @@
             "type": "InputVariant",
             "default": "outline",
             "required": false,
-            "description": "Field emphasis; subtle is soft with a 1px tone edge; sunken is the inspector field.",
+            "description": "Field emphasis; solid is the raised face with the edge, ghost has no face until hover; unset inside a Field = the Field variant; subtle is soft with a 1px tone edge; sunken is the inspector field.",
             "values": [
+              "solid",
               "subtle",
               "soft",
               "outline",
+              "ghost",
               "sunken"
             ]
           }
@@ -29499,9 +29013,11 @@
         },
         "variant": {
           "values": [
-            "outline",
+            "solid",
             "subtle",
             "soft",
+            "outline",
+            "ghost",
             "sunken"
           ],
           "default": "outline",
@@ -29548,7 +29064,6 @@
         "card",
         "combobox",
         "field",
-        "form-layout",
         "import-panel",
         "layer-tree",
         "sheet",
@@ -32462,10 +31977,6 @@
         {
           "id": "table",
           "when": "there are many facts or several objects to compare"
-        },
-        {
-          "id": "form-layout",
-          "when": "people should edit the values"
         }
       ],
       "guidance": [
@@ -40744,7 +40255,6 @@
       ],
       "pairs": [
         "field",
-        "form-layout",
         "button"
       ],
       "consider": [
@@ -42258,15 +41768,9 @@
         "button",
         "list",
         "card",
-        "segmented-control",
-        "form-layout"
+        "segmented-control"
       ],
-      "consider": [
-        {
-          "id": "form-layout",
-          "when": "the header opens a settings form with titled sections"
-        }
-      ],
+      "consider": [],
       "guidance": [
         "lg opens a page, md a section, sm a list group; pick headingLevel from the page outline, not the size.",
         "Keep to one action on the right, such as See all, Add or a filter."
@@ -42555,7 +42059,6 @@
         "button"
       ],
       "usedBy": [
-        "form-layout",
         "list"
       ],
       "examples": [
@@ -42983,7 +42486,6 @@
         "composer",
         "dialog",
         "export-controls",
-        "form-layout",
         "foundation-toolbar",
         "gradient-editor",
         "image-fill",
@@ -43032,7 +42534,6 @@
       ],
       "pairs": [
         "field",
-        "form-layout",
         "picker-trigger"
       ],
       "consider": [
@@ -43079,14 +42580,16 @@
           ]
         },
         "variant": {
-          "type": "'outline' | 'subtle' | 'soft'",
+          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "outline",
           "required": false,
-          "description": "Field emphasis, as Input: outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge, for a select on a grey panel. The listbox is the same Menu surface in all three.",
+          "description": "Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge, for a select on a grey panel. The listbox is the same Menu surface in all three.",
           "values": [
-            "outline",
+            "solid",
             "subtle",
-            "soft"
+            "soft",
+            "outline",
+            "ghost"
           ]
         },
         "size": {
@@ -43254,14 +42757,16 @@
             "description": "Controlled value."
           },
           "variant": {
-            "type": "SelectVariant",
+            "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
             "default": "outline",
             "required": false,
-            "description": "Field emphasis, as Input: outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge, for a select on a grey panel. The listbox is the same Menu surface in all three.",
+            "description": "Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge, for a select on a grey panel. The listbox is the same Menu surface in all three.",
             "values": [
+              "solid",
               "subtle",
               "soft",
-              "outline"
+              "outline",
+              "ghost"
             ]
           }
         },
@@ -43306,12 +42811,14 @@
         },
         "variant": {
           "values": [
-            "outline",
+            "solid",
             "subtle",
-            "soft"
+            "soft",
+            "outline",
+            "ghost"
           ],
           "default": "outline",
-          "description": "Field emphasis, as Input: outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge, for a select on a grey panel. The listbox is the same Menu surface in all three."
+          "description": "Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge, for a select on a grey panel. The listbox is the same Menu surface in all three."
         }
       },
       "sizes": {
@@ -47861,7 +47368,6 @@
         "auto-layout",
         "card",
         "effect-editor",
-        "form-layout",
         "list",
         "sheet",
         "stroke-editor"
@@ -49885,14 +49391,16 @@
           ]
         },
         "variant": {
-          "type": "'outline' | 'subtle' | 'soft' | 'sunken'",
+          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'sunken'",
           "default": "outline",
           "required": false,
-          "description": "Rest look of the field (see variants). sunken is the focused look at rest, for a chat composer on a dark app.",
+          "description": "Rest look of the field (see variants); solid = raised face with the edge, ghost = no face until hover; unset inside a Field = the Field variant. sunken is the focused look at rest, for a chat composer on a dark app.",
           "values": [
-            "outline",
+            "solid",
             "subtle",
             "soft",
+            "outline",
+            "ghost",
             "sunken"
           ]
         },
@@ -50020,11 +49528,13 @@
             "type": "TextareaVariant",
             "default": "outline",
             "required": false,
-            "description": "Rest look of the field (see variants). sunken is the focused look at rest, for a chat composer on a dark app.",
+            "description": "Rest look of the field (see variants); solid = raised face with the edge, ghost = no face until hover; unset inside a Field = the Field variant. sunken is the focused look at rest, for a chat composer on a dark app.",
             "values": [
+              "solid",
               "subtle",
               "soft",
               "outline",
+              "ghost",
               "sunken"
             ]
           }
@@ -50044,9 +49554,11 @@
         },
         "variant": {
           "values": [
-            "outline",
+            "solid",
             "subtle",
             "soft",
+            "outline",
+            "ghost",
             "sunken"
           ],
           "default": "outline",
@@ -54777,7 +54289,6 @@
             "input.file"
           ],
           "suggested": [
-            "form-layout",
             "field",
             "input",
             "file-upload",
@@ -54870,7 +54381,7 @@
       ],
       "notes": [
         "Each section has a SectionHeader; sections are resting surfaces with a hairline, never a shadow.",
-        "A switch applies at once; fields inside FormLayout save with its footer.",
+        "A switch applies at once; fields in the form save with the form footer.",
         "Keep one primary action on the page (the upgrade); other actions are outline or ghost.",
         "Destructive actions use the danger tone and confirm in a Dialog; nothing else needs a modal."
       ]

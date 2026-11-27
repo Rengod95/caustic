@@ -15,7 +15,7 @@ export default defineSpec({
   ],
   variants: {
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Status colour (common prop): the edge of outline and subtle, the wash of soft, subtle and sunken. Neutral is the ink-free default. Focus, invalid and disabled are the same in every tone; a status message still belongs to Field.' },
-    variant: { values: ['outline', 'subtle', 'soft', 'sunken'], default: 'outline', description: 'Emphasis (common prop; default = outline). outline = surface fill and a 1px border hairline (the form field); subtle = the soft fill plus a 1px tone edge (border when neutral), for a soft field that needs a boundary; soft = muted grey fill, no edge; sunken = the inspector field (32px, sunken well, no hairline), the one value that reads on a grey panel, which outline cannot do.' },
+    variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost', 'sunken'], default: 'outline', description: 'Emphasis (common prop; default = outline). outline = surface fill and a 1px border hairline (the form field); subtle = the soft fill plus a 1px tone edge (border when neutral), for a soft field that needs a boundary; soft = muted grey fill, no edge; sunken = the inspector field (32px, sunken well, no hairline), the one value that reads on a grey panel, which outline cannot do.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
   states: {
@@ -31,7 +31,7 @@ export default defineSpec({
   props: {
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Field height 32 · 36 · 40 · 44 (field-xs · sm · md · lg; xs uses small text). Under data-density="desktop" the fields take the control scale (xs 24 · sm 28 · md 32 · lg 40), the same heights as Button.' },
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Status colour of the edge (outline, subtle) or the fill (soft, subtle, sunken).' },
-    variant: { type: "'outline' | 'subtle' | 'soft' | 'sunken'", default: 'outline', description: 'Field emphasis; subtle is soft with a 1px tone edge; sunken is the inspector field.' },
+    variant: { type: "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'sunken'", default: 'outline', description: 'Field emphasis; solid is the raised face with the edge, ghost has no face until hover; unset inside a Field = the Field variant; subtle is soft with a 1px tone edge; sunken is the inspector field.' },
     prefix: { type: 'ReactNode', description: 'Leading content.' },
     suffix: { type: 'ReactNode', description: 'Trailing content.' },
     addons: { type: 'boolean', default: false, description: 'Add-on mode (was InputGroup): prefix and suffix become full-height segments set off by a 1px border-subtle divider, sharing the field fill. For a fixed scheme, host or unit the user must not retype; plain prefix / suffix stay light inline adornments. xs add-ons take 10px padding and small text.' },

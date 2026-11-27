@@ -35,8 +35,12 @@ export const inputVariants = cva(
           // A read-only field still shows focus: its grey inset fill turns surface (the soft rule), the text stays secondary.
           'data-[readonly]:not-data-[disabled]:focus-within:bg-surface',
         ],
+        // solid: the raised face (surface-raised) with the outline's edge and focus.
+        solid: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-within:bg-bg-sunken focus-within:shadow-[var(--cs-focus-field)] hover:focus-within:shadow-[var(--cs-focus-field)]',
         subtle: '',
         soft: `bg-surface-muted ${softFocus}`,
+        // ghost: no face and no edge until hover; focus turns it bg-sunken with the focus-field ring.
+        ghost: 'bg-transparent hover:bg-fill-hover focus-within:bg-bg-sunken hover:focus-within:bg-bg-sunken focus-within:shadow-[var(--cs-focus-field)]',
         sunken: 'bg-bg-sunken hover:bg-fill-hover focus-within:bg-surface hover:focus-within:bg-surface focus-within:shadow-focus-field',
       },
       size: {
@@ -54,10 +58,10 @@ export const inputVariants = cva(
       { variant: 'sunken', size: 'md', className: 'h-control-lg rounded-md px-10' },
       { variant: 'sunken', size: 'lg', className: 'h-control-lg rounded-md px-10' },
       // outline × tone: the tone colours the edge. Border-strong and edge are one token in 2.0, so hover does not step.
-      { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
-      { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
-      { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
-      { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+      { variant: ['outline', 'solid'], tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
+      { variant: ['outline', 'solid'], tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
+      { variant: ['outline', 'solid'], tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
+      { variant: ['outline', 'solid'], tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
       // soft × tone: the tone colours the fill (its wash)
       { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
       { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
@@ -83,7 +87,7 @@ export const inputVariants = cva(
 
 // Icons size to 16 unless the icon sets its own size (:where keeps this default weaker than any class on the svg).
 export const inputPrefixVariants = cva('inline-flex shrink-0 items-center text-text-tertiary in-data-[disabled]:text-text-disabled [:where(&)_svg]:size-icon-md', {
-  variants: { variant: { outline: '', subtle: '', soft: '', sunken: 'w-12 text-caption font-medium' } },
+  variants: { variant: { outline: '', solid: '', subtle: '', soft: '', ghost: '', sunken: 'w-12 text-caption font-medium' } },
   defaultVariants: { variant: 'outline' },
 });
 // An IconButton in the suffix sits 6px closer to the edge so its hit area balances the padding.
