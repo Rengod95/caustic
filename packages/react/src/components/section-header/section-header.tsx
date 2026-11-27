@@ -2,13 +2,12 @@
 import { ChevronRight } from '../../icons/index.ts';
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import {
   sectionHeaderCount, sectionHeaderDescription, sectionHeaderEyebrow, sectionHeaderTitle, sectionHeaderVariants,
 } from './section-header.variants.ts';
 
 /** The 2.0 sizes: the title and description steps. */
-export type SectionHeaderSize = 'xs' | 'sm' | 'md' | 'lg';
+export type SectionHeaderSize = 'sm' | 'md' | 'lg';
 
 export interface SectionHeaderProps extends Omit<ComponentProps<'div'>, 'title'> {
   title: ReactNode;
@@ -26,25 +25,19 @@ export interface SectionHeaderProps extends Omit<ComponentProps<'div'>, 'title'>
   action?: ReactNode;
   /** Bottom hairline (shadow-divider) with 12px padding below. */
   divided?: boolean;
-  /** Title and description steps: lg for a page, md for a section, sm for a list group, xs for a dense panel. */
+  /** Title, count and description steps: lg for a page, md for a section, sm (default) for a list group or dense panel. */
   size?: SectionHeaderSize;
-  /** Colour of a soft, subtle or outline band. The title and eyebrow stay ink. */
-  tone?: Tone2;
-  /** Band behind the header. ghost (default) = none; solid, subtle, soft and outline give it a band. */
-  variant?: Variant2;
-  /** Band corner radius. Only visible with a band. */
-  radius?: BlockRadius2;
 }
 
 /** Title, one-sentence description and one action that open a page, section or grouped list. */
 export function SectionHeader({
-  size, tone, variant, radius, title, headingLevel = 2, eyebrow, count, info, description, action, divided = false, className, ...props
+  size, title, headingLevel = 2, eyebrow, count, info, description, action, divided = false, className, ...props
 }: SectionHeaderProps) {
   const Heading = `h${headingLevel}` as 'h2';
   return (
     <div
-      data-slot="section-header" data-size={size ?? 'md'} data-divided={divided || undefined}
-      className={cn(sectionHeaderVariants({ divided, tone, variant, radius }), className)}
+      data-slot="section-header" data-size={size ?? 'sm'} data-divided={divided || undefined}
+      className={cn(sectionHeaderVariants({ divided }), className)}
       {...props}
     >
       <div data-slot="section-header-text" className="flex min-w-0 flex-1 flex-col gap-4">

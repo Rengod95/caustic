@@ -1,50 +1,15 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { subtleEdgeClass } from '../../lib/common-props.ts';
 
-// Foundation 2.0 (FOUNDATION 깊이, 색, D8). The area is a flat container: it has no elevation, so its surface is a fill or an edge.
-// Common props on the root:
-//   tone     the scrollbar thumb: neutral = border-strong; a status tone = its mark colour. Also the wash and edge colour.
-//   variant  solid   bg-surface (a flat panel fill)
-//            subtle  soft plus a 1px inside edge (subtleEdgeClass: tone edge, neutral border)
-//            soft    tone wash (neutral: surface-muted)
-//            outline the 1px inside edge alone
-//            ghost   no surface (default): the parent shows through
-//   radius   the root corner. Unset (null) inherits the parent radius (rounded-[inherit]); a value sets that radius token.
-//   The edge-fade band is 24px (--scroll-area-fade, set on the root).
-export const scrollAreaVariants = cva('relative grid size-full min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden rounded-[inherit] [--scroll-area-fade:var(--cs-space-24)]', {
+// Layout primitive: structure only. The root fills the space the parent gives it and clips to the parent's corner;
+// it carries no surface, tone or radius of its own. The thumb is always border-strong. The edge-fade band is 24px.
+export const scrollAreaVariants = cva('relative grid size-full min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden rounded-[inherit] [--scroll-area-fade:var(--cs-space-24)] [--scroll-area-thumb:var(--cs-color-border-strong)]', {
   variants: {
     scrollbar: { hover: '', always: '' },
-    tone: {
-      neutral: '[--scroll-area-thumb:var(--cs-color-border-strong)]',
-      success: '[--scroll-area-thumb:var(--cs-color-success)]',
-      warning: '[--scroll-area-thumb:var(--cs-color-warning)]',
-      danger: '[--scroll-area-thumb:var(--cs-color-danger)]',
-      info: '[--scroll-area-thumb:var(--cs-color-info)]',
-    },
-    variant: { solid: 'bg-surface', subtle: '', soft: '', outline: '', ghost: '' },
-    radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' },
   },
-  compoundVariants: [
-    { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
-    { variant: 'subtle', tone: 'neutral', className: `bg-surface-muted ${subtleEdgeClass.neutral}` },
-    { variant: 'subtle', tone: 'success', className: `bg-success-wash ${subtleEdgeClass.success}` },
-    { variant: 'subtle', tone: 'warning', className: `bg-warning-wash ${subtleEdgeClass.warning}` },
-    { variant: 'subtle', tone: 'danger', className: `bg-danger-wash ${subtleEdgeClass.danger}` },
-    { variant: 'subtle', tone: 'info', className: `bg-info-wash ${subtleEdgeClass.info}` },
-    { variant: 'outline', tone: 'neutral', className: subtleEdgeClass.neutral },
-    { variant: 'outline', tone: 'success', className: subtleEdgeClass.success },
-    { variant: 'outline', tone: 'warning', className: subtleEdgeClass.warning },
-    { variant: 'outline', tone: 'danger', className: subtleEdgeClass.danger },
-    { variant: 'outline', tone: 'info', className: subtleEdgeClass.info },
-  ],
-  defaultVariants: { scrollbar: 'hover', tone: 'neutral', variant: 'ghost' },
+  defaultVariants: { scrollbar: 'hover' },
 });
 
-/** Scrollbar thumb: the tone colour set on the root (see scrollAreaVariants). */
+/** Scrollbar thumb: the colour set on the root (see scrollAreaVariants). */
 // Width: thin at rest (the base layer); while the pointer is over the area it widens to the platform width so the
 // thumb is easier to grab (owner 2026-10-28, A). Both scrollbar modes.
 const WIDEN = 'group-hover/scroll-area:[scrollbar-width:auto]';

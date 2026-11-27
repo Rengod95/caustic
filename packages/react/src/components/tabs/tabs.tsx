@@ -31,7 +31,7 @@ export interface TabsProps extends Omit<ComponentProps<typeof T.Root>, 'value' |
   variant?: TabsVariant;
   /** Pill corner by radius token. Underline tabs draw none. */
   radius?: BlockRadius2;
-  /** Trigger height and type: xs 24, sm 28, md 34 (default), lg 40. */
+  /** Trigger height and type: sm 28, md 34 (default), lg 40. */
   size?: TabsSize;
   /** Space between triggers: auto (underline 20, pills 4) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24. */
   gap?: Gap2;

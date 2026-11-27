@@ -8,8 +8,8 @@ import { gap2Class, radius2Class, type Size2 } from '../../lib/common-props.ts';
 
 const TABS_VARIANTS = ['underline', 'subtle', 'soft', 'ghost'] as const;
 export type TabsVariant = (typeof TABS_VARIANTS)[number];
-/** Trigger heights: xs 24, sm 28, md 34 (tab-h, default), lg 40. There is no xl. */
-export type TabsSize = Exclude<Size2, 'xl'>;
+/** Trigger heights: sm 28, md 34 (tab-h, default), lg 40. There is no xs or xl. */
+export type TabsSize = Extract<Size2, 'sm' | 'md' | 'lg'>;
 
 // The tone sets the --tone-* slots of the selected tab: bar (the underline and the sliding thumb), soft (pill fill), text and
 // edge (the subtle pill's 1px inside edge: border when neutral). Neutral is ink: the bar is surface.inverse, the pill fill
@@ -31,7 +31,8 @@ export const tabsVariants = cva('flex flex-col', {
 export const tabsListVariants = cva('relative group/tabs-list flex', {
   variants: {
     variant: {
-      underline: 'border-b border-border-subtle',
+      // The track line is a half-pixel hairline: one device pixel on a 2x screen, so it reads thinner than the 2px bar.
+      underline: 'border-b-[0.5px] border-border-subtle',
       subtle: '',
       soft: '',
       ghost: '',
@@ -65,7 +66,6 @@ export const tabsTriggerVariants = cva(
         ghost: 'px-12 hover:bg-fill-hover data-[state=active]:text-(--tone-text)',
       },
       size: {
-        xs: 'h-control-sm text-small font-medium',
         sm: 'h-control-md text-small font-medium',
         md: 'h-tab-h text-body font-medium',
         lg: 'h-control-xl text-body font-medium',
@@ -85,7 +85,7 @@ export const tabsCountVariants = cva('inline-flex items-center rounded-full bg-f
  *  it in border.strong as a hint that it is clickable. While the list slides its thumb, no bar of its own is shown, so the
  *  thumb is the only bar. */
 export const tabsIndicatorVariants = cva(
-  'absolute inset-x-0 -bottom-px h-2 rounded-xs bg-(--tone-bar) opacity-0 transition-[opacity,background-color] duration-base ease-out group-data-[state=active]:opacity-100 group-data-[state=inactive]:group-hover:bg-border-strong group-data-[state=inactive]:group-hover:opacity-100 group-disabled:bg-text-disabled group-data-[moving]/tabs-list:transition-none group-data-[moving]/tabs-list:group-data-[state=active]:opacity-0',
+  'absolute inset-x-0 -bottom-[0.5px] h-2 rounded-xs bg-(--tone-bar) opacity-0 transition-[opacity,background-color] duration-base ease-out group-data-[state=active]:opacity-100 group-data-[state=inactive]:group-hover:bg-border-strong group-data-[state=inactive]:group-hover:opacity-100 group-disabled:bg-text-disabled group-data-[moving]/tabs-list:transition-none group-data-[moving]/tabs-list:group-data-[state=active]:opacity-0',
   {
     variants: { variant: { underline: '', subtle: 'hidden', soft: 'hidden', ghost: 'hidden' } },
     defaultVariants: { variant: 'underline' },
@@ -109,7 +109,7 @@ export const tabsThumbVariants = cva(
   {
     variants: {
       look: {
-        underline: '-bottom-px left-0 h-2 w-(--thumb-w) translate-x-(--thumb-x) rounded-xs bg-(--tone-bar) group-has-[[role=tab][data-state=active]:disabled]/tabs-list:bg-text-disabled',
+        underline: '-bottom-[0.5px] left-0 h-2 w-(--thumb-w) translate-x-(--thumb-x) rounded-xs bg-(--tone-bar) group-has-[[role=tab][data-state=active]:disabled]/tabs-list:bg-text-disabled',
         subtle: '',
         soft: '',
       },

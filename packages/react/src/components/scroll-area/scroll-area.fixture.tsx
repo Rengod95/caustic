@@ -4,7 +4,7 @@ import { ScrollArea, type ScrollAreaProps } from './scroll-area.tsx';
 const rows = Array.from({ length: 20 }, (_, i) => `Layer ${i + 1}`);
 const tokens = Array.from({ length: 30 }, (_, i) => `color.text.${(i + 1) * 10}`);
 
-// Every prop passes through to the area, so the Playground changes orientation, tone, variant, radius, scrollbar and fade.
+// Every prop passes through to the area, so the Playground changes orientation, scrollbar and fade.
 function Frame(props: ScrollAreaProps) {
   const horizontal = props.orientation === 'horizontal';
   return (

@@ -9,48 +9,46 @@ export type TableVariant = (typeof TABLE_VARIANTS)[number];
 const TABLE_SIZES = ['sm', 'md', 'lg', 'xl'] as const;
 export type TableSize = (typeof TABLE_SIZES)[number];
 
-// The container. tone sets --tone-edge (the outline hairline) and --tone-fill (soft); variant picks:
-//   outline  surface fill + 1px inset edge (border-subtle when neutral, the status edge otherwise)
-//   subtle   the soft fill + a 1px inset edge in the tone (border when neutral, the status edge otherwise)
-//   soft     tone fill (bg-sunken when neutral, the status wash otherwise), no edge
+// The container. variant picks the face:
+//   outline  surface fill + 1px inset edge (border-subtle)
+//   subtle   the sunken fill + a 1px inset edge (border)
+//   soft     sunken fill, no edge
 //   ghost    no fill, no edge: the grid sits on the page
-// Selected rows take fill-selected and the hover overlay is fill-hover, both translucent, so they stack.
+// A table is a layout component: it has no tone. Selected rows take fill-selected and the hover overlay is fill-hover,
+// both translucent, so they stack.
 export const tableVariants = cva('w-full overflow-hidden font-ui text-text', {
   variants: {
-    tone: {
-      neutral: '[--tone-edge:var(--cs-color-border-subtle)] [--tone-fill:var(--cs-color-bg-sunken)]',
-      success: '[--tone-edge:var(--cs-color-success-edge)] [--tone-fill:var(--cs-color-success-wash)]',
-      warning: '[--tone-edge:var(--cs-color-warning-edge)] [--tone-fill:var(--cs-color-warning-wash)]',
-      danger: '[--tone-edge:var(--cs-color-danger-edge)] [--tone-fill:var(--cs-color-danger-wash)]',
-      info: '[--tone-edge:var(--cs-color-info-edge)] [--tone-fill:var(--cs-color-info-wash)]',
-    },
     variant: {
-      outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--tone-edge)]',
-      subtle: '',
-      soft: 'bg-(--tone-fill)',
+      outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+      subtle: `bg-bg-sunken ${subtleEdgeClass.neutral}`,
+      soft: 'bg-bg-sunken',
       ghost: 'bg-transparent',
     },
     radius: radius2Class,
   },
-  compoundVariants: [
-    { variant: 'subtle', tone: 'neutral', className: `bg-(--tone-fill) ${subtleEdgeClass.neutral}` },
-    { variant: 'subtle', tone: 'success', className: `bg-(--tone-fill) ${subtleEdgeClass.success}` },
-    { variant: 'subtle', tone: 'warning', className: `bg-(--tone-fill) ${subtleEdgeClass.warning}` },
-    { variant: 'subtle', tone: 'danger', className: `bg-(--tone-fill) ${subtleEdgeClass.danger}` },
-    { variant: 'subtle', tone: 'info', className: `bg-(--tone-fill) ${subtleEdgeClass.info}` },
-  ],
-  defaultVariants: { tone: 'neutral', variant: 'outline', radius: 'md' },
+  defaultVariants: { variant: 'outline', radius: 'md' },
 });
 
 /** Column header cell, the height of a row of the same size. Sticky at the top of the scroll area with its opaque
  *  raised fill, so rows pass under it. The divider is an inset shadow, not a border: a collapsed border stays in the
  *  grid and would not travel with the sticky cell. */
-export const tableHeadingVariants = cva('sticky top-0 z-10 whitespace-nowrap bg-surface-raised text-small font-medium text-text-tertiary', {
+export const tableHeadingVariants = cva('sticky top-0 z-10 whitespace-nowrap text-small font-medium text-text-tertiary', {
   variants: {
+    // The header reflects the face: outline = raised fill, set off by a line; subtle = muted fill and a line;
+    // soft = a darker tint of the sunken fill, no line; ghost = no fill (page colour so rows pass under it), a hairline only.
+    variant: {
+      outline: 'bg-surface-raised',
+      subtle: 'bg-surface-muted',
+      soft: 'bg-[color-mix(in_srgb,var(--cs-color-bg-sunken),var(--cs-color-text)_6%)]',
+      ghost: 'bg-bg',
+    },
     size: { sm: 'h-row-sm px-8 py-4', md: 'h-row-md px-12 py-6', lg: 'h-row-lg px-12 py-8', xl: 'h-row-xl px-16 py-10' },
-    dividers: { true: 'shadow-[inset_0_-1px_0_var(--cs-color-border-subtle)]', false: '' },
+    dividers: { true: '', false: '' },
   },
-  defaultVariants: { size: 'md', dividers: true },
+  compoundVariants: [
+    { variant: ['outline', 'subtle', 'ghost'], dividers: true, className: 'shadow-[inset_0_-1px_0_var(--cs-color-border)]' },
+  ],
+  defaultVariants: { variant: 'outline', size: 'md', dividers: true },
 });
 
 /** Body row: the row scale (row-sm 28, row-md 32, row-lg 36, row-xl 40). A hairline sits between rows (border, one step

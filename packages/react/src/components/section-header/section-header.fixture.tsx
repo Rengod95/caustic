@@ -24,11 +24,11 @@ export default defineFixture({
           action={<Button size="sm" iconStart={<Plus />}>New project</Button>}
         />
         <SectionHeader
-          eyebrow="Recommended" title="Start from a theme" description="Prebuilt themes pass AA in light and dark."
+          size="md" eyebrow="Recommended" title="Start from a theme" description="Prebuilt themes pass AA in light and dark."
           action={<SectionHeaderLink href="#">See all</SectionHeaderLink>}
         />
         <SectionHeader
-          size="sm" divided title="Recent sessions" headingLevel={3} description="Agent work from the last 7 days."
+          divided title="Recent sessions" headingLevel={3} description="Agent work from the last 7 days."
           action={
             <SegmentedControl size="xs" aria-label="Sessions" defaultValue="all">
               <SegmentedControlItem value="all">All</SegmentedControlItem>

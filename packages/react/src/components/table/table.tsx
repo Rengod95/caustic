@@ -4,7 +4,7 @@ import type { ComponentProps, CSSProperties, KeyboardEvent, MouseEvent, ReactNod
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { Checkbox } from '../checkbox/checkbox.tsx';
-import type { BlockRadius2, Tone2 } from '../../lib/common-props.ts';
+import type { BlockRadius2 } from '../../lib/common-props.ts';
 import { tableCellVariants, tableHeadingVariants, tableRowVariants, tableVariants, type TableSize, type TableVariant } from './table.variants.ts';
 
 export interface TableColumn {
@@ -54,9 +54,7 @@ export interface TableProps extends Omit<ComponentProps<'div'>, 'children'> {
   pagerLabel?: string;
   /** Caps the scroll area height in px; the body then scrolls under the sticky header. Unset, the table grows with its rows. */
   maxHeight?: number;
-  /** Status colour of the container edge (outline, subtle) or fill (subtle, soft). Neutral is the hairline colour. */
-  tone?: Tone2;
-  /** outline: surface with a 1px edge (default); subtle: tone fill with a 1px tone edge; soft: tone fill; ghost: no fill, no edge. */
+  /** outline: surface with a 1px edge, raised header set off by a line (default); subtle: sunken fill with an edge, muted header and a line; soft: sunken fill, tinted header without a line; ghost: no fill, no edge, header with a hairline only. */
   variant?: TableVariant;
   /** Container corner by radius token. Default md, the corner of a card. */
   radius?: BlockRadius2;
@@ -71,7 +69,7 @@ const pageCurrent = 'bg-surface-raised font-semibold text-text shadow-[inset_0_0
 /** Data table: toolbar, row selection, sortable columns, row actions and a footer with summary and pager. */
 export function Table({
   columns, rows, renderCell, rowLabel, rowActions, toolbar, selectable = false, selectionMode = 'none', onRowActivate, dividers = true, selectedKeys, defaultSelectedKeys = [], onSelectedKeysChange,
-  sort, onSortChange, summary, page, pageCount, onPageChange, pagerLabel = 'Pagination', maxHeight, tone, variant, radius, size, className, ...props
+  sort, onSortChange, summary, page, pageCount, onPageChange, pagerLabel = 'Pagination', maxHeight, variant, radius, size, className, ...props
 }: TableProps) {
   const [selected, setSelected] = useControllableState<string[]>({ value: selectedKeys, defaultValue: defaultSelectedKeys, onChange: onSelectedKeysChange });
   const allOn = rows.length > 0 && rows.every(r => selected.includes(r.id));
@@ -101,7 +99,7 @@ export function Table({
   const footerSummary = summary ?? (selectable ? `${rows.filter(r => selected.includes(r.id)).length} of ${rows.length} selected` : null);
   const hasFooter = footerSummary != null || pager;
   const sizeOf = size ?? 'md';
-  const heading = tableHeadingVariants({ size: sizeOf, dividers });
+  const heading = tableHeadingVariants({ variant, size: sizeOf, dividers });
   const cell = tableCellVariants({ size: sizeOf });
   const colWidth = (w?: number): CSSProperties | undefined => (w == null ? undefined : { '--col-w': `${w}px` } as CSSProperties);
 
@@ -109,7 +107,7 @@ export function Table({
     <div
       data-slot="table"
       data-size={sizeOf}
-      className={cn(tableVariants({ tone, variant, radius }), className)}
+      className={cn(tableVariants({ variant, radius }), className)}
       {...props}
     >
       {toolbar != null && <div data-slot="table-toolbar" className="flex flex-wrap items-center gap-8 border-b border-border-subtle px-12 py-10">{toolbar}</div>}
