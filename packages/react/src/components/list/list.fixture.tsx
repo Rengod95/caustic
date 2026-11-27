@@ -1,6 +1,5 @@
 import { Archive, Bell, Component, Copy, Diamond, Download, Ellipsis, Flag, Frame, KeyRound, Trash2, User, WandSparkles } from '../../icons/index.ts';
 import { defineFixture } from '../../lib/fixture.ts';
-import type { Tone2, Variant2 } from '../../lib/common-props.ts';
 import { Avatar } from '../avatar/avatar.tsx';
 import { Badge } from '../badge/badge.tsx';
 import { Button } from '../button/button.tsx';
@@ -31,11 +30,11 @@ const labels = {
   announce,
 };
 
-// Row actions (the former ListActions fixture). The first tray action takes actionTone / actionVariant so the tone probes land on Archive.
-const tray = (tone?: Tone2, variant?: Variant2): ListRowAction[] => [
-  { id: 'archive', label: 'Archive', icon: <Archive />, ...(tone && { tone }), ...(variant && { variant }) },
-  { id: 'flag', label: 'Flag', tone: 'warning', icon: <Flag /> },
-  { id: 'delete', label: 'Delete', tone: 'danger', icon: <Trash2 /> },
+// Row actions (the former ListActions fixture): the tray actions are neutral.
+const tray = (): ListRowAction[] => [
+  { id: 'archive', label: 'Archive', icon: <Archive /> },
+  { id: 'flag', label: 'Flag', icon: <Flag /> },
+  { id: 'delete', label: 'Delete', icon: <Trash2 /> },
 ];
 const tools: ListRowAction[] = [
   { id: 'copy', label: 'Copy', icon: <Copy /> },
@@ -47,16 +46,16 @@ const tools: ListRowAction[] = [
 const axes = (
   <>
     <ListRow icon={<Diamond />} title="Size" description="· sm, md, lg" end={<Badge radius="xs">3</Badge>} />
-    <ListRow icon={<Diamond />} title="Tone" description="· neutral, success, danger" end={<Badge radius="xs">3</Badge>} />
-    <ListRow icon={<Diamond />} title="State" description="· rest, hover, press, off" end={<Badge tone="warning" radius="xs">1 missing</Badge>} />
+    <ListRow icon={<Diamond />} title="Radius" description="· sm, md, lg" end={<Badge radius="xs">3</Badge>} />
+    <ListRow icon={<Diamond />} title="State" description="· rest, hover, press, off" end={<Badge radius="xs">1 missing</Badge>} />
   </>
 );
 const options = <IconButton size="xs" label="Options"><Ellipsis /></IconButton>;
 
 type Props = Record<string, unknown> & {
   selectionMode?: 'none' | 'single' | 'multiple'; reorderable?: boolean; rowActions?: 'none' | 'hover' | 'swipe';
-  tone?: Tone2; status?: ListRowProps['status']; tint?: ListRowProps['tint']; dragging?: boolean; defaultValue?: string | string[] | null;
-  defaultOpen?: boolean; actionTone?: Tone2; actionVariant?: Variant2;
+  tint?: ListRowProps['tint']; dragging?: boolean; defaultValue?: string | string[] | null;
+  defaultOpen?: boolean;
   onClick?: ListRowProps['onClick']; onAction?: ListRowProps['onAction']; onOpenChange?: ListRowProps['onOpenChange']; onAdd?: () => void;
 };
 
@@ -64,7 +63,7 @@ export default defineFixture({
   id: 'list',
   render: props => {
     const {
-      selectionMode = 'none', reorderable = false, rowActions = 'none', tone, status, tint, dragging, defaultValue, defaultOpen, actionTone, actionVariant,
+      selectionMode = 'none', reorderable = false, rowActions = 'none', tint, dragging, defaultValue, defaultOpen,
       onClick, onAction, onOpenChange, onAdd, onValueChange, onReorder, ...rest
     } = props as Props;
     if (selectionMode !== 'none') {
@@ -74,13 +73,13 @@ export default defineFixture({
         ? (typeof defaultValue === 'string' ? [defaultValue] : (defaultValue ?? []))
         : (defaultValue === undefined ? 'second' : defaultValue);
       return multiple ? (
-        <List heading="Notify me about" {...rest} tone={tone} selectionMode="multiple" defaultValue={value} onValueChange={onValueChange as never}>
+        <List heading="Notify me about" {...rest} selectionMode="multiple" defaultValue={value} onValueChange={onValueChange as never}>
           <ListRow itemValue="first" title="Mentions" />
           <ListRow itemValue="second" title="Agent asks for approval" />
           <ListRow itemValue="third" title="Every publish" description="Can be noisy on large teams" />
         </List>
       ) : (
-        <List heading="Appearance" {...rest} tone={tone} selectionMode="single" defaultValue={value} onValueChange={onValueChange as never}>
+        <List heading="Appearance" {...rest} selectionMode="single" defaultValue={value} onValueChange={onValueChange as never}>
           <ListRow itemValue="first" title="Light" />
           <ListRow itemValue="second" title="Dark" />
           <ListRow itemValue="third" title="Match system" description="Follows your OS setting" />
@@ -89,21 +88,21 @@ export default defineFixture({
     }
     if (reorderable) {
       return (
-        <List {...labels} heading="Theme priority" numbered {...rest} tone={tone} reorderable onReorder={onReorder as never}>
+        <List {...labels} heading="Theme priority" numbered {...rest} reorderable onReorder={onReorder as never}>
           <ListRow itemValue="lagoon" title="Lagoon" description="Default" dragging={dragging} />
           <ListRow itemValue="lagoon-dark" title="Lagoon Dark" description="Inherits Lagoon" />
           <ListRow itemValue="orbit-brand" title="Orbit Brand" description="Imported" />
-          <ListRow itemValue="high-contrast" title="High contrast" description="Draft" end={<Badge tone="warning">Draft</Badge>} />
+          <ListRow itemValue="high-contrast" title="High contrast" description="Draft" end={<Badge>Draft</Badge>} />
         </List>
       );
     }
     if (rowActions !== 'none') {
       return (
-        <List aria-label="Files" {...rest} tone={tone} rowActions={rowActions}>
+        <List aria-label="Files" {...rest} rowActions={rowActions}>
           {rowActions === 'swipe' ? (
             <ListRow
               leading={<Avatar name="Mina Kang" color="coral" size="lg" />} title="Mina commented" description="Total should be bold, not the label." end="2m"
-              actions={tray(actionTone, actionVariant)} defaultOpen={defaultOpen} onAction={onAction} onOpenChange={onOpenChange}
+              actions={tray()} defaultOpen={defaultOpen} onAction={onAction} onOpenChange={onOpenChange}
             />
           ) : (
             <ListRow title="tokens.css" description="112 lines" actions={tools} onAction={onAction} />
@@ -113,7 +112,7 @@ export default defineFixture({
     }
     if (rest.variant === 'opaque') {
       return (
-        <List heading="Variant axes" headingEnd={options} {...rest} tone={tone}>
+        <List heading="Variant axes" headingEnd={options} {...rest}>
           {axes}
           <ListAddRow onAdd={onAdd}>Add axis</ListAddRow>
         </List>
@@ -122,9 +121,9 @@ export default defineFixture({
     return (
       <ListGroup>
         <ListGroupHeading>Settings</ListGroupHeading>
-        <List heading="Workspace" headingEnd="3" tone={tone} {...rest}>
+        <List heading="Workspace" headingEnd="3" {...rest}>
           <ListRow
-            icon={<User />} tint={tint} tone={tone} status={status} title="Account" description="mina@orbit.co" value="Mentions only"
+            icon={<User />} tint={tint} title="Account" description="mina@orbit.co" value="Mentions only"
             end="2m" navigates onClick={onClick ?? (() => {})}
           />
           <ListRow thumb={<ThumbA />} duration="0:12" title="Checkout prototype" description="Recording · Jun · 1h ago" />
@@ -153,7 +152,7 @@ export default defineFixture({
         </List>
         <ListGroupFooter>The agent never publishes without your approval.</ListGroupFooter>
         <List rowSize="sm" className="mt-12" aria-label="Danger zone">
-          <ListRow tone="danger" title="Leave workspace" href="#" />
+          <ListRow title="Leave workspace" href="#" />
         </List>
       </ListGroup>
     ),
@@ -167,7 +166,7 @@ export default defineFixture({
           leading={<Avatar name="Jun Seo" color="iris" size="lg" />} title="Jun Seo" description="Invited 2 days ago"
           end={<Button variant="ghost" size="xs">Resend</Button>}
         />
-        <ListRow leading={<Avatar name="Caustic" kind="agent" size="lg" />} title="Caustic" description="Agent · working on Team card" status="working" />
+        <ListRow leading={<Avatar name="Caustic" kind="agent" size="lg" />} title="Caustic" description="Agent · working on Team card" />
         <ListRow
           leading={<Avatar name="Dahee Han" color="mint" size="lg" />} title="Dahee Han" description="Viewer"
           end={<IconButton size="xs" label="Member actions"><Ellipsis /></IconButton>}
@@ -180,7 +179,7 @@ export default defineFixture({
         <ListRow href="#" thumb={<ThumbB />} duration="0:12" title="Checkout prototype" description="Recording · Jun · 1h ago" navigates />
         <ListRow
           href="#" thumb={<ThumbC />} title="Onboarding / iOS" description="7 frames · Caustic · yesterday"
-          end={<Badge tone="info">Review</Badge>} navigates
+          end={<Badge>Review</Badge>} navigates
         />
       </List>
     ),
@@ -230,7 +229,7 @@ export default defineFixture({
         />
         <ListRow itemValue="lagoon-dark" title="Lagoon Dark" description="Inherits Lagoon" />
         <ListRow itemValue="orbit-brand" title="Orbit Brand" description="Imported" />
-        <ListRow itemValue="high-contrast" title="High contrast" description="Draft" end={<Badge tone="warning">Draft</Badge>} />
+        <ListRow itemValue="high-contrast" title="High contrast" description="Draft" end={<Badge>Draft</Badge>} />
       </List>
     ),
     // ── Former ListActions (rowActions)

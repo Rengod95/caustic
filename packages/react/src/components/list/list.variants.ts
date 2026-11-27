@@ -14,10 +14,10 @@ export const listGroupFooterVariants = cva('px-14 pb-2 font-ui text-small text-t
  * The inline surface: one depth cue, the 1px inner line (shadow-edge, no elevation). Opaque pixels, never glass.
  * variant: grouped (default) is the inset-grouped surface (surface fill, hairline edge); opaque is the inspector collection
  * (the former AppendList): the same fill with compact rows, a semibold heading, rows with a full-width top edge and an add row;
- * a status tone fills it with the tone wash. subtle = the soft fill plus a 1px inside edge in the tone (border for neutral);
- * soft = the tone wash fill (surface-muted for neutral), no edge; outline = no
- * fill, the tone edge (border for neutral); ghost = no fill or edge. grouped keeps its neutral hairline whatever the tone.
- * radius replaces the md corner. Unset keeps all of this.
+ * subtle = the soft fill plus a 1px inside edge; soft = the soft fill, no edge; outline = no fill, one 1px edge; ghost = no fill
+ * or edge. The list has no tone: it is a layout primitive. radius replaces the md corner. Unset keeps all of this.
+ * Where the surface has no fill of its own (outline, subtle, soft, ghost) the heading does not redraw the edge (--list-edge
+ * transparent), so the edge and the heading never stack into a double line.
  */
 export const listVariants = cva(
   [
@@ -34,37 +34,17 @@ export const listVariants = cva(
   ],
   {
     variants: {
-      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-      variant: { grouped: '', opaque: 'overflow-hidden', subtle: '', soft: '', outline: '', ghost: '' },
+      variant: {
+        grouped: '',
+        opaque: 'overflow-hidden',
+        subtle: `bg-surface-muted shadow-none [--list-edge:transparent] ${subtleEdgeClass.neutral}`,
+        soft: 'bg-surface-muted shadow-none [--list-edge:transparent]',
+        outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)] [--list-edge:transparent]',
+        ghost: 'bg-transparent shadow-none [--list-edge:transparent]',
+      },
       radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
     },
-    compoundVariants: [
-      { variant: 'opaque', tone: 'success', className: 'bg-success-wash' },
-      { variant: 'opaque', tone: 'warning', className: 'bg-warning-wash' },
-      { variant: 'opaque', tone: 'danger', className: 'bg-danger-wash' },
-      { variant: 'opaque', tone: 'info', className: 'bg-info-wash' },
-      { variant: 'subtle', tone: 'neutral', className: `bg-surface-muted shadow-none [--list-edge:transparent] ${subtleEdgeClass.neutral}` },
-      { variant: 'subtle', tone: 'success', className: `bg-success-wash shadow-none [--list-edge:transparent] ${subtleEdgeClass.success}` },
-      { variant: 'subtle', tone: 'warning', className: `bg-warning-wash shadow-none [--list-edge:transparent] ${subtleEdgeClass.warning}` },
-      { variant: 'subtle', tone: 'danger', className: `bg-danger-wash shadow-none [--list-edge:transparent] ${subtleEdgeClass.danger}` },
-      { variant: 'subtle', tone: 'info', className: `bg-info-wash shadow-none [--list-edge:transparent] ${subtleEdgeClass.info}` },
-      { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted shadow-none [--list-edge:transparent]' },
-      { variant: 'soft', tone: 'success', className: 'bg-success-wash shadow-none [--list-edge:transparent]' },
-      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash shadow-none [--list-edge:transparent]' },
-      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash shadow-none [--list-edge:transparent]' },
-      { variant: 'soft', tone: 'info', className: 'bg-info-wash shadow-none [--list-edge:transparent]' },
-      { variant: 'outline', tone: 'neutral', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)] [--list-edge:var(--cs-color-border)]' },
-      { variant: 'outline', tone: 'success', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)] [--list-edge:var(--cs-color-success-edge)]' },
-      { variant: 'outline', tone: 'warning', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)] [--list-edge:var(--cs-color-warning-edge)]' },
-      { variant: 'outline', tone: 'danger', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] [--list-edge:var(--cs-color-danger-edge)]' },
-      { variant: 'outline', tone: 'info', className: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)] [--list-edge:var(--cs-color-info-edge)]' },
-      { variant: 'ghost', tone: 'neutral', className: 'bg-transparent shadow-none [--list-edge:transparent]' },
-      { variant: 'ghost', tone: 'success', className: 'bg-transparent shadow-none [--list-edge:transparent]' },
-      { variant: 'ghost', tone: 'warning', className: 'bg-transparent shadow-none [--list-edge:transparent]' },
-      { variant: 'ghost', tone: 'danger', className: 'bg-transparent shadow-none [--list-edge:transparent]' },
-      { variant: 'ghost', tone: 'info', className: 'bg-transparent shadow-none [--list-edge:transparent]' },
-    ],
-    defaultVariants: { tone: 'neutral', variant: 'grouped', radius: 'md' },
+    defaultVariants: { variant: 'grouped', radius: 'md' },
   },
 );
 
@@ -78,31 +58,6 @@ export const listDividersVariants = cva('', {
 export const listOpaqueVariants = cva('', {
   variants: { rowSize: { xs: 'text-caption', sm: 'text-small font-medium', md: 'text-body', lg: 'text-body' } },
   defaultVariants: { rowSize: 'md' },
-});
-
-/**
- * Behaviour colours published on the root. marks: the selection marks (box, radio, tick). Neutral (default) is ink: the
- * indicator takes surface-inverse and the tick the text colour (set on the indicator and tick); a status tone swaps in its solid
- * box and text tick. Disabled rows keep the disabled marks. grip: the held row's grip during a drag or keyboard pick-up (ink by default).
- */
-export const listBehaviourVariants = cva('', {
-  variants: {
-    marks: {
-      neutral: '',
-      success: '[&_[data-slot=list-indicator][data-state=checked]:not([data-disabled])]:bg-success-solid [&_[data-slot=list-indicator][data-state=checked]:not([data-disabled])]:text-success-on [&_[data-slot=list-tick]:not([data-disabled])]:text-success-text',
-      warning: '[&_[data-slot=list-indicator][data-state=checked]:not([data-disabled])]:bg-warning-solid [&_[data-slot=list-indicator][data-state=checked]:not([data-disabled])]:text-warning-on [&_[data-slot=list-tick]:not([data-disabled])]:text-warning-text',
-      danger: '[&_[data-slot=list-indicator][data-state=checked]:not([data-disabled])]:bg-danger-solid [&_[data-slot=list-indicator][data-state=checked]:not([data-disabled])]:text-danger-on [&_[data-slot=list-tick]:not([data-disabled])]:text-danger-text',
-      info: '[&_[data-slot=list-indicator][data-state=checked]:not([data-disabled])]:bg-info-solid [&_[data-slot=list-indicator][data-state=checked]:not([data-disabled])]:text-info-on [&_[data-slot=list-tick]:not([data-disabled])]:text-info-text',
-    },
-    grip: {
-      neutral: '',
-      success: '[--li-grip:var(--cs-color-success-solid)]',
-      warning: '[--li-grip:var(--cs-color-warning-solid)]',
-      danger: '[--li-grip:var(--cs-color-danger-solid)]',
-      info: '[--li-grip:var(--cs-color-info-solid)]',
-    },
-  },
-  defaultVariants: { marks: 'neutral', grip: 'neutral' },
 });
 
 /** Caption inside the surface. grouped: a sticky band (owner 2026-10-27) that keeps the list's own fill, a hairline below,
@@ -141,8 +96,23 @@ export const listHeadingEndVariants = cva('', {
   defaultVariants: { surface: 'grouped' },
 });
 
-/** The ul: list style removed, explicit role on the element. */
-export const listItemsVariants = cva('m-0 list-none p-0');
+/**
+ * The ul: list style removed, explicit role on the element. With dividers the rows touch and hairlines separate them; without
+ * dividers the rows are pills and the gap between them steps with the row size (xs 2, sm 4, md 4, lg 8), like the row height.
+ */
+export const listItemsVariants = cva('m-0 list-none p-0', {
+  variants: {
+    dividers: { true: '', false: 'grid' },
+    rowSize: { xs: '', sm: '', md: '', lg: '' },
+  },
+  compoundVariants: [
+    { dividers: false, rowSize: 'xs', className: 'gap-2' },
+    { dividers: false, rowSize: 'sm', className: 'gap-4' },
+    { dividers: false, rowSize: 'md', className: 'gap-4' },
+    { dividers: false, rowSize: 'lg', className: 'gap-8' },
+  ],
+  defaultVariants: { dividers: true, rowSize: 'md' },
+});
 
 /**
  * One row (the li). The separator is the top edge pseudo-element. Every separator of a list starts at the same inset: 14 +
@@ -175,9 +145,6 @@ export const listRowVariants = cva(
   {
     variants: {
       rowSize: { xs: '', sm: '', md: '', lg: '' },
-      // The row tone colours the title (listTitleVariants).
-      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-      status: { idle: '', working: '' },
       // enter: the row was added after the list mounted (it opens through playRowPresence); the rows of the first paint do not.
       enter: { true: '', false: '' },
       reorder: {
@@ -186,7 +153,7 @@ export const listRowVariants = cva(
       },
       actions: { none: '', hover: 'hover:bg-fill-hover', swipe: 'overflow-hidden before:z-20' },
     },
-    defaultVariants: { rowSize: 'md', tone: 'neutral', status: 'idle', reorder: false, actions: 'none', enter: false },
+    defaultVariants: { rowSize: 'md', reorder: false, actions: 'none', enter: false },
   },
 );
 
@@ -217,16 +184,8 @@ export const listOpaqueRowVariants = cva(
   },
 );
 
-/** Opaque row glyph: 14px, decorative; the list tone graphic (neutral graphic by default: no status hue). */
-export const listGlyphVariants = cva('inline-flex size-icon-sm flex-none items-center justify-center [&_svg]:size-full', {
-  variants: {
-    tone: {
-      neutral: 'text-text-tertiary', success: 'text-success', warning: 'text-warning',
-      danger: 'text-danger', info: 'text-info',
-    },
-  },
-  defaultVariants: { tone: 'neutral' },
-});
+/** Opaque row glyph: 14px, decorative, tertiary text colour. */
+export const listGlyphVariants = cva('inline-flex size-icon-sm flex-none items-center justify-center text-text-tertiary [&_svg]:size-full');
 
 /** Opaque row text: the name followed by the muted detail on one line. */
 export const listInlineTextVariants = cva('min-w-0 truncate');
@@ -283,14 +242,8 @@ export const listTextVariants = cva('grid min-w-0 flex-1 gap-2');
 /** Title > value > meta: the title is ui-md medium, the value and the end cluster drop to ui-sm (owner 2026-10-27). A disabled
  *  choice drops to disabled.text. */
 export const listTitleVariants = cva('truncate text-body font-medium', {
-  variants: {
-    tone: {
-      neutral: 'text-text', success: 'text-success-text', warning: 'text-warning-text',
-      danger: 'text-danger-text', info: 'text-info-text',
-    },
-    off: { true: 'text-text-disabled', false: '' },
-  },
-  defaultVariants: { tone: 'neutral', off: false },
+  variants: { off: { true: 'text-text-disabled', false: 'text-text' } },
+  defaultVariants: { off: false },
 });
 
 export const listDescriptionVariants = cva('truncate text-small font-normal', {
@@ -303,19 +256,12 @@ export const listValueVariants = cva('whitespace-nowrap text-small font-medium t
 /** Trailing cluster; relative so it paints above the stretched trigger. */
 export const listEndVariants = cva('relative flex flex-none items-center gap-6 whitespace-nowrap text-small font-medium text-text-tertiary');
 
-/** Working marker: the moving ink DotOrb (12px, progress kind; still under reduced motion or over the live budget), shown
- *  only while the agent works on the row (status working). D6: status marks are DotOrb. */
-export const listOrbVariants = cva('', {
-  variants: { status: { idle: '', working: 'inline-flex size-icon-xs shrink-0 items-center justify-center' } },
-  defaultVariants: { status: 'idle' },
-});
-
 export const listChevronVariants = cva('size-icon-md flex-none text-text-tertiary');
 
 /**
  * Selection mark at the start of a row (ListRowIndicator; decorative, the trigger carries aria-checked): 18px. box
  * (multiple) is the Checkbox box; radio (single, indicator radio, owner 2026-10-28) is the RadioGroup circle with a 7px dot.
- * Checked: surface-inverse with a text-inverse glyph or dot (ink; a status tone swaps it through the list marks).
+ * Checked: surface-inverse with a text-inverse glyph or dot (ink).
  * Disabled: surface-muted fill and subtle border.
  */
 export const listIndicatorVariants = cva(
@@ -346,7 +292,7 @@ export const listTickVariants = cva(
 /**
  * The grip button (ListRowHandle): 16px glyph, 24px hit area through a pseudo-element so the layout stays as in the specimen.
  * At rest one step lighter than a graphic (border-strong) so it recedes behind the titles; row
- * hover darkens it to text.secondary; on the held row it takes the grip tone (--li-grip, text by default).
+ * hover darkens it to text.secondary; on the held row it takes the text colour (--li-grip).
  */
 export const listHandleVariants = cva(
   'relative flex size-icon-md flex-none cursor-grab touch-none items-center justify-center rounded-xs text-border-strong outline-none transition-colors duration-quick ease-standard before:absolute before:-inset-4 group-hover/row:text-text-secondary focus-visible:shadow-focus data-[dragging]:text-[var(--li-grip,var(--cs-color-text))] [&_svg]:size-icon-md',
@@ -361,48 +307,11 @@ export const listIndexVariants = cva(
 export const listTrayVariants = cva('absolute inset-y-0 end-0 flex');
 
 /**
- * One tray action: icon over a short label, 72px wide, full row height. intent is the action's tone and emphasis its
- * variant. solid (default) is the filled action (surface-inverse ink for neutral, the status solid for a tone); hover and
- * press overlay fill-hover / fill-pressed. subtle = the soft fill with the tone text plus a 1px inside edge in the tone;
- * soft = the tone wash with the tone text; outline = the tone edge with the tone text;
- * ghost = the tone text on no fill.
+ * One tray action: icon over a short label, 72px wide, full row height. Filled with surface-inverse ink; hover and press
+ * overlay fill-hover / fill-pressed. The action has no tone or variant: the tray is one neutral control.
  */
 export const listActionVariants = cva(
-  'relative grid w-72 flex-none cursor-pointer place-content-center place-items-center gap-2 border-0 font-ui text-caption font-semibold outline-none after:pointer-events-none after:absolute after:inset-0 hover:after:bg-fill-hover active:after:bg-fill-pressed focus-visible:shadow-focus',
-  {
-    variants: {
-      intent: { neutral: '', success: '', warning: '', danger: '', info: '' },
-      emphasis: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
-    },
-    compoundVariants: [
-      { emphasis: 'solid', intent: 'neutral', className: 'bg-surface-inverse text-text-inverse' },
-      { emphasis: 'solid', intent: 'success', className: 'bg-success-solid text-success-on' },
-      { emphasis: 'solid', intent: 'warning', className: 'bg-warning-solid text-warning-on' },
-      { emphasis: 'solid', intent: 'danger', className: 'bg-danger-solid text-danger-on' },
-      { emphasis: 'solid', intent: 'info', className: 'bg-info-solid text-info-on' },
-      { emphasis: 'subtle', intent: 'neutral', className: `bg-surface-muted text-text ${subtleEdgeClass.neutral}` },
-      { emphasis: 'subtle', intent: 'success', className: `bg-success-wash text-success-text ${subtleEdgeClass.success}` },
-      { emphasis: 'subtle', intent: 'warning', className: `bg-warning-wash text-warning-text ${subtleEdgeClass.warning}` },
-      { emphasis: 'subtle', intent: 'danger', className: `bg-danger-wash text-danger-text ${subtleEdgeClass.danger}` },
-      { emphasis: 'subtle', intent: 'info', className: `bg-info-wash text-info-text ${subtleEdgeClass.info}` },
-      { emphasis: 'soft', intent: 'neutral', className: 'bg-surface-muted text-text' },
-      { emphasis: 'soft', intent: 'success', className: 'bg-success-wash text-success-text' },
-      { emphasis: 'soft', intent: 'warning', className: 'bg-warning-wash text-warning-text' },
-      { emphasis: 'soft', intent: 'danger', className: 'bg-danger-wash text-danger-text' },
-      { emphasis: 'soft', intent: 'info', className: 'bg-info-wash text-info-text' },
-      { emphasis: 'outline', intent: 'neutral', className: 'bg-transparent text-text shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-      { emphasis: 'outline', intent: 'success', className: 'bg-transparent text-success-text shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
-      { emphasis: 'outline', intent: 'warning', className: 'bg-transparent text-warning-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
-      { emphasis: 'outline', intent: 'danger', className: 'bg-transparent text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
-      { emphasis: 'outline', intent: 'info', className: 'bg-transparent text-info-text shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
-      { emphasis: 'ghost', intent: 'neutral', className: 'bg-transparent text-text' },
-      { emphasis: 'ghost', intent: 'success', className: 'bg-transparent text-success-text' },
-      { emphasis: 'ghost', intent: 'warning', className: 'bg-transparent text-warning-text' },
-      { emphasis: 'ghost', intent: 'danger', className: 'bg-transparent text-danger-text' },
-      { emphasis: 'ghost', intent: 'info', className: 'bg-transparent text-info-text' },
-    ],
-    defaultVariants: { intent: 'neutral', emphasis: 'solid' },
-  },
+  'relative grid w-72 flex-none cursor-pointer place-content-center place-items-center gap-2 border-0 bg-surface-inverse font-ui text-caption font-semibold text-text-inverse outline-none after:pointer-events-none after:absolute after:inset-0 hover:after:bg-fill-hover active:after:bg-fill-pressed focus-visible:shadow-focus',
 );
 
 export const listActionIconVariants = cva('inline-flex size-icon-md shrink-0 items-center justify-center [&_svg]:size-icon-md');

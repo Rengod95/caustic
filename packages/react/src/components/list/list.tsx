@@ -6,18 +6,17 @@ import {
   type ReactElement, type ReactNode, type Ref,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { DotOrb } from '../../icons/dot-orb.tsx';
-import { gap2Class, type BlockRadius2, type Gap2, type Size2, type Tone2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Size2 } from '../../lib/common-props.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { playRowPresence } from '../../lib/motion-presets.tsx';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
-  listActionIconVariants, listActionLabelVariants, listActionVariants, listAddVariants, listBehaviourVariants, listDividersVariants, listBodyVariants, listChevronVariants,
+  listActionIconVariants, listActionLabelVariants, listActionVariants, listAddVariants, listDividersVariants, listBodyVariants, listChevronVariants,
   listDescriptionVariants, listDotVariants, listDurationVariants, listEndVariants, listGlyphVariants, listGroupFooterVariants, listGroupHeadingVariants,
   listGroupVariants, listHandleVariants, listHeadingEndVariants, listHeadingTitleVariants, listHeadingVariants, listIndexVariants, listIndicatorVariants,
   listInlineDescriptionVariants, listInlineEndVariants, listInlineTextVariants, listItemsVariants, listLeadVariants, listLeadWrapVariants,
-  listOpaqueRowVariants, listOpaqueVariants, listOrbVariants, listRowBoxVariants, listRowVariants, listTextVariants, listThumbVariants, listTickVariants,
+  listOpaqueRowVariants, listOpaqueVariants, listRowBoxVariants, listRowVariants, listTextVariants, listThumbVariants, listTickVariants,
   listTileVariants, listTitleVariants, listToolsVariants, listTrayVariants, listTriggerVariants, listValueVariants, listVariants,
   type ListTint,
 } from './list.variants.ts';
@@ -34,13 +33,12 @@ export type ListVariant = 'grouped' | 'opaque' | 'subtle' | 'soft' | 'outline' |
 interface ListCtx {
   rowSize: ListSize;
   surface: Surface;
-  tone: Tone2 | undefined;
   rowActions: ListRowActionsMode;
   disabled: boolean;
   /** The first enabled choice: the tab stop of a single selection with nothing chosen. */
   firstValue: string | undefined;
 }
-const ListContext = createContext<ListCtx>({ rowSize: 'md', surface: 'grouped', tone: undefined, rowActions: 'none', disabled: false, firstValue: undefined });
+const ListContext = createContext<ListCtx>({ rowSize: 'md', surface: 'grouped', rowActions: 'none', disabled: false, firstValue: undefined });
 const SelectionContext = createContext<ListSelection | null>(null);
 const ReorderContext = createContext<ListReorder | null>(null);
 /** True for a row added after its list mounted: it rises in. The rows of the first paint do not. */
@@ -83,12 +81,8 @@ interface ListBaseProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'on
   rowSize?: ListSize;
   /** grouped (default) = the inset-grouped surface; opaque = the inspector collection; subtle, soft, outline, ghost change the surface. */
   variant?: ListVariant;
-  /** Status colour of the surface edge or fill, the selection marks and the held grip. neutral (default) is ink. */
-  tone?: Tone2;
   /** Corner radius of the surface. Default md. */
   radius?: BlockRadius2;
-  /** Space between rows only, never between the heading and the rows (D8): auto (rows touch, hairlines between) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24, which lays the rows out as a separated stack. */
-  rowGap?: Gap2;
   /** Caption inside the surface above the rows; also the accessible name. */
   heading?: ReactNode;
   /** Count, meta or one IconButton xs at the end of the heading. */
@@ -158,7 +152,7 @@ const rowText = (title: ReactNode) => (typeof title === 'string' ? title : undef
  */
 export function List(props: ListProps) {
   const {
-    rowSize = 'md', tone, variant, radius, rowGap = 'auto', heading, headingEnd, headingBand = false, dividers = true, 'aria-label': ariaLabel, disabled = false,
+    rowSize = 'md', variant, radius, heading, headingEnd, headingBand = false, dividers = true, 'aria-label': ariaLabel, disabled = false,
     selectionMode = 'none', indicator = 'check', value, defaultValue, onValueChange, selection: selectionProp,
     reorderable = false, order, defaultOrder, onReorder, numbered = false, reorder: reorderProp, rowActions = 'none',
     handleLabel, instructions, announce, className, children, onKeyDown, ref, ...rest
@@ -236,11 +230,10 @@ export function List(props: ListProps) {
       </EnterContext.Provider>
     );
   };
-  const marks = tone ?? 'neutral';
   const surfaceVariant: ListVariant = variant ?? 'grouped';
 
   return (
-    <ListContext.Provider value={{ rowSize, surface, tone, rowActions: actionsMode, disabled, firstValue }}>
+    <ListContext.Provider value={{ rowSize, surface, rowActions: actionsMode, disabled, firstValue }}>
       <SelectionContext.Provider value={selection}>
         <ReorderContext.Provider value={reorder}>
           <div
@@ -250,8 +243,8 @@ export function List(props: ListProps) {
             role={selection ? (selection.mode === 'single' ? 'radiogroup' : 'group') : undefined}
             aria-labelledby={selection && heading != null ? headingId : undefined} aria-label={selection && heading == null ? ariaLabel : undefined}
             className={cn(
-              listVariants({ tone, variant: surfaceVariant, radius }), surface === 'opaque' && listOpaqueVariants({ rowSize }),
-              listBehaviourVariants({ marks, grip: marks }), listDividersVariants({ dividers }), className,
+              listVariants({ variant: surfaceVariant, radius }), surface === 'opaque' && listOpaqueVariants({ rowSize }),
+              listDividersVariants({ dividers }), className,
             )}
             onKeyDown={(e: KeyboardEvent<HTMLDivElement>) => { onKeyDown?.(e); selection?.onKeyDown(e); }}
             {...rest}
@@ -264,7 +257,7 @@ export function List(props: ListProps) {
             )}
             <ul
               data-slot="list-items" role="list" aria-labelledby={heading != null ? headingId : undefined} aria-label={heading != null ? undefined : ariaLabel}
-              className={cn(listItemsVariants(), rowGap !== 'auto' && cn('grid', gap2Class[rowGap]))}
+              className={listItemsVariants({ dividers, rowSize })}
             >
               {shown.map(drawEntry)}
             </ul>
@@ -282,10 +275,6 @@ export function List(props: ListProps) {
 export interface ListRowProps extends Omit<ComponentProps<'li'>, 'title' | 'onClick' | 'value'> {
   /** Row size, minimum height 40 · 48 · 52 · 64; defaults to the list rowSize. */
   rowSize?: ListSize;
-  /** Colour family of the title (danger = a destructive row). */
-  tone?: Tone2;
-  /** working = the agent is working on this row (the orb). */
-  status?: 'idle' | 'working';
   title: ReactNode;
   /** One line under the title (opaque: the muted detail after it). */
   description?: ReactNode;
@@ -333,7 +322,7 @@ export interface ListRowProps extends Omit<ComponentProps<'li'>, 'title' | 'onCl
  * asChild; a choice in a selection list; draggable in a reorderable list; with actions in a rowActions list.
  */
 export function ListRow({
-  rowSize: rowSizeProp, tone, status, title, description, icon, tint, leading, thumb, duration, value, end, navigates = false, href, asChild = false,
+  rowSize: rowSizeProp, title, description, icon, tint, leading, thumb, duration, value, end, navigates = false, href, asChild = false,
   onClick, itemValue, disabled: disabledProp = false, dragging = false, actions, onAction, open, defaultOpen, onOpenChange,
   className, children, style, onKeyDown, ref, ...props
 }: ListRowProps) {
@@ -405,7 +394,7 @@ export function ListRow({
   const setRow = (el: HTMLLIElement | null) => { rowEl.current = el; ra.rowProps.ref.current = el; setRef(ref, el); };
   const keyDown = (e: KeyboardEvent<HTMLLIElement>) => { onKeyDown?.(e); ra.rowProps.onKeyDown(e); };
   const common = {
-    'data-size': rowSize, 'data-tone': tone ?? 'neutral', 'data-status': status ?? 'idle',
+    'data-size': rowSize,
     'data-item-value': itemValue,
   };
 
@@ -414,7 +403,7 @@ export function ListRow({
     return (
       <li data-slot="list-row" {...common} data-lead="none" ref={setRow} className={cn(listOpaqueRowVariants({ rowSize, enter }), className)} style={style} onKeyDown={keyDown} {...props}>
         {trigger}
-        {icon != null ? <span data-slot="list-glyph" aria-hidden className={listGlyphVariants({ tone: list.tone })}>{icon}</span> : (leading ?? <span aria-hidden />)}
+        {icon != null ? <span data-slot="list-glyph" aria-hidden className={listGlyphVariants()}>{icon}</span> : (leading ?? <span aria-hidden />)}
         <span data-slot="list-text" className={listInlineTextVariants()}>
           <span data-slot="list-title" id={titleId}>{title}</span>
           {description != null && <>{' '}<span data-slot="list-row-description" id={descId} className={listInlineDescriptionVariants()}>{description}</span></>}
@@ -446,14 +435,13 @@ export function ListRow({
         </div>
       )}
       <div data-slot="list-text" className={listTextVariants()}>
-        <span data-slot="list-title" id={titleId} className={listTitleVariants({ tone: !!choice && rowDisabled ? null : tone, off: !!choice && rowDisabled })}>{title}</span>
+        <span data-slot="list-title" id={titleId} className={listTitleVariants({ off: !!choice && rowDisabled })}>{title}</span>
         {description != null && <span data-slot="list-row-description" id={descId} className={listDescriptionVariants({ off: !!choice && rowDisabled })}>{description}</span>}
       </div>
       {value != null && <span data-slot="list-value" className={listValueVariants()}>{value}</span>}
-      {(end != null || status === 'working') && (
+      {end != null && (
         <div data-slot="list-end" className={listEndVariants()}>
           {end}
-          {status === 'working' && <span data-slot="list-orb" aria-hidden className={listOrbVariants({ status })}><DotOrb state="working" tone="ink" kind="progress" size={12} /></span>}
         </div>
       )}
       {actionsMode === 'hover' && (
@@ -478,7 +466,7 @@ export function ListRow({
         data-dragging={lifted || undefined} data-follow={held || undefined}
         ref={setRow} style={rowStyle} onKeyDown={keyDown}
         className={cn(
-          listRowVariants({ rowSize, tone, status, reorder: !!moving, actions: actionsMode, enter }), !swipe && listRowBoxVariants({ rowSize }),
+          listRowVariants({ rowSize, reorder: !!moving, actions: actionsMode, enter }), !swipe && listRowBoxVariants({ rowSize }),
           listLeadVariants({ lead: kind }), className,
         )}
         {...props}
@@ -574,8 +562,8 @@ export function ListRowTray({ actions: actionsProp, controller, className, ...pr
     <div ref={ra?.trayRef} data-slot="list-tray" className={cn(listTrayVariants(), className)} onFocus={ra?.onTrayFocus} {...props}>
       {actions.map(a => (
         <button
-          key={a.id} type="button" data-slot="list-action" data-tone={a.tone ?? 'neutral'}
-          className={listActionVariants({ intent: a.tone, emphasis: a.variant })} onClick={() => ra?.run(a.id)}
+          key={a.id} type="button" data-slot="list-action"
+          className={listActionVariants()} onClick={() => ra?.run(a.id)}
         >
           {a.icon != null && <span data-slot="list-action-icon" aria-hidden className={listActionIconVariants()}>{a.icon}</span>}
           <span data-slot="list-action-label" className={listActionLabelVariants()}>{a.label}</span>

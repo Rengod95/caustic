@@ -1589,19 +1589,6 @@
             "ghost"
           ]
         },
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Box colour family and call glyph colour.",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
         "radius": {
           "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "md",
@@ -1733,19 +1720,6 @@
             "required": false,
             "description": "Visually hidden status word before a skipped step."
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Box colour family and call glyph colour.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
           "variant": {
             "type": "ActivityVariant",
             "default": "ghost",
@@ -1774,18 +1748,7 @@
             "ghost"
           ],
           "default": "ghost",
-          "description": "ghost (default) = the bare tree, no box. soft = the tone wash (neutral: surface.muted), 12px padding. subtle = the soft face plus a 1px inside edge in the tone (neutral: border); use it when the box needs its edge. outline = no fill, a 1px tone edge. The rows keep their own text colours. solid is not offered: a tree box is a tint or an edge, never a solid face."
-        },
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Colour family of the box: neutral is surface.muted or border; a status tone takes its wash (soft, subtle) or its edge (outline). It also colours the call glyphs with the status mark colour (neutral = text.secondary). Status glyphs keep their meaning (success check, danger alert)."
+          "description": "ghost (default) = the bare tree, no box. soft = the surface.muted fill, 12px padding. subtle = the soft face plus a 1px inside border; use it when the box needs its edge. outline = no fill, a 1px border edge. The rows keep their own text colours. The tree has no tone. solid is not offered: a tree box is a tint or an edge, never a solid face."
         },
         "radius": {
           "values": [
@@ -1848,12 +1811,12 @@
         {
           "id": "activity-tree",
           "title": "Activity tree",
-          "code": "const nodes: ActivityNode[] = [\n  { id: 's1', kind: 'step', status: 'done', label: 'Read theme tokens' },\n  { id: 'c1', kind: 'call', label: 'read_tokens · theme/lagoon', meta: '128' },\n  { id: 's2', kind: 'step', status: 'done', label: 'Audit contrast' },\n  { id: 'c2', kind: 'call', label: 'audit_contrast · 42 pairs', meta: '0 fail' },\n  { id: 's3', kind: 'step', status: 'active', label: 'Apply spacing and radius', meta: 'step 3' },\n  { id: 'c3', kind: 'call', running: true, label: 'edit_layers · Pricing / Team', meta: 'running' },\n  { id: 'c4', kind: 'call', unassigned: true, label: 'screenshot_frame · Checkout', meta: 'Unassigned' },\n];\n\nconst worker = { name: 'Worker · canvas-editor', meta: 'round 4' };\n\n<ActivityTree nodes={nodes} worker={worker} />"
+          "code": "const nodes: ActivityNode[] = [\n  { id: 's1', kind: 'step', status: 'done', label: 'Read theme tokens' },\n  { id: 'c1', kind: 'call', label: 'read_tokens: theme/lagoon', meta: '128' },\n  { id: 's2', kind: 'step', status: 'done', label: 'Audit contrast' },\n  { id: 'c2', kind: 'call', label: 'audit_contrast: 42 pairs', meta: '0 fail' },\n  { id: 's3', kind: 'step', status: 'active', label: 'Apply spacing and radius', meta: 'step 3' },\n  { id: 'c3', kind: 'call', running: true, label: 'edit_layers: Pricing / Team', meta: 'running' },\n  { id: 'c4', kind: 'call', unassigned: true, label: 'screenshot_frame: Checkout', meta: 'Unassigned' },\n];\n\nconst worker = { name: 'Worker: canvas-editor', meta: 'round 4' };\n\n<ActivityTree nodes={nodes} worker={worker} />"
         },
         {
           "id": "activity-tree-failed",
           "title": "Activity tree · failed step",
-          "code": "const nodes: ActivityNode[] = [\n  { id: 's1', kind: 'step', status: 'done', label: 'Read theme tokens' },\n  { id: 'c1', kind: 'call', label: 'read_tokens · theme/lagoon', meta: '128' },\n  { id: 's2', kind: 'step', status: 'done', label: 'Audit contrast' },\n  { id: 'c2', kind: 'call', label: 'audit_contrast · 42 pairs', meta: '0 fail' },\n  { id: 's3', kind: 'step', status: 'active', label: 'Apply spacing and radius', meta: 'step 3' },\n  { id: 'c3', kind: 'call', running: true, label: 'edit_layers · Pricing / Team', meta: 'running' },\n  { id: 'c4', kind: 'call', unassigned: true, label: 'screenshot_frame · Checkout', meta: 'Unassigned' },\n];\n\nconst failedNodes: ActivityNode[] = [\n  nodes[0]!,\n  { id: 'f1', kind: 'step', status: 'failed', label: 'Apply spacing and radius' },\n  { id: 'fc1', kind: 'call', failed: true, label: 'edit_layers · Pricing / Team', meta: 'timed out' },\n];\n\nconst worker = { name: 'Worker · canvas-editor', meta: 'round 4' };\n\n<ActivityTree nodes={failedNodes} worker={worker} />"
+          "code": "const nodes: ActivityNode[] = [\n  { id: 's1', kind: 'step', status: 'done', label: 'Read theme tokens' },\n  { id: 'c1', kind: 'call', label: 'read_tokens: theme/lagoon', meta: '128' },\n  { id: 's2', kind: 'step', status: 'done', label: 'Audit contrast' },\n  { id: 'c2', kind: 'call', label: 'audit_contrast: 42 pairs', meta: '0 fail' },\n  { id: 's3', kind: 'step', status: 'active', label: 'Apply spacing and radius', meta: 'step 3' },\n  { id: 'c3', kind: 'call', running: true, label: 'edit_layers: Pricing / Team', meta: 'running' },\n  { id: 'c4', kind: 'call', unassigned: true, label: 'screenshot_frame: Checkout', meta: 'Unassigned' },\n];\n\nconst failedNodes: ActivityNode[] = [\n  nodes[0]!,\n  { id: 'f1', kind: 'step', status: 'failed', label: 'Apply spacing and radius' },\n  { id: 'fc1', kind: 'call', failed: true, label: 'edit_layers: Pricing / Team', meta: 'timed out' },\n];\n\nconst worker = { name: 'Worker: canvas-editor', meta: 'round 4' };\n\n<ActivityTree nodes={failedNodes} worker={worker} />"
         }
       ]
     },
@@ -13251,28 +13214,12 @@
       ],
       "el": "figure",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Colour of the card edge on outline and subtle, or the face on soft. The diff line washes and the syntax colours never change.",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
         "variant": {
-          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
+          "type": "'outline' | 'ghost'",
           "default": "outline",
           "required": false,
-          "description": "Card emphasis. outline (default) = surface with the inset edge; subtle = the track with a tone edge; soft = the track or tone wash, no edge; solid = surface.raised, no edge; ghost = no fill or edge.",
+          "description": "Card emphasis: outline (default) or ghost.",
           "values": [
-            "solid",
-            "subtle",
-            "soft",
             "outline",
             "ghost"
           ]
@@ -13463,28 +13410,12 @@
               "lg"
             ]
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Colour of the card edge on outline and subtle, or the face on soft. The diff line washes and the syntax colours never change.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
           "variant": {
-            "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
+            "type": "\"outline\" | \"ghost\"",
             "default": "outline",
             "required": false,
-            "description": "Card emphasis. outline (default) = surface with the inset edge; subtle = the track with a tone edge; soft = the track or tone wash, no edge; solid = surface.raised, no edge; ghost = no fill or edge.",
+            "description": "Card emphasis: outline (default) or ghost.",
             "values": [
-              "solid",
-              "subtle",
-              "soft",
               "outline",
               "ghost"
             ]
@@ -13582,25 +13513,11 @@
       "variants": {
         "variant": {
           "values": [
-            "solid",
-            "subtle",
-            "soft",
             "outline",
             "ghost"
           ],
           "default": "outline",
-          "description": "Card emphasis. outline (default) = surface with the 1px inset edge (border.subtle, or the tone edge); subtle = the track (fill.pressed) with the same edge drawn in the tone (neutral: border); soft = the track, or the tone wash, no edge; solid = surface.raised, no edge; ghost = no fill or edge (the diff sits on its container)."
-        },
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Colour of the card edge on outline and subtle (neutral = border.subtle on outline, border on subtle; a status tone = its edge), or the face on soft (a status tone = its wash). The diff line washes and the syntax colours never change."
+          "description": "Card emphasis. outline (default) = surface with the 1px inset edge (border.subtle); ghost = no fill and no edge. The card has no tone."
         },
         "radius": {
           "values": [
@@ -13721,7 +13638,7 @@
         {
           "id": "realization-review",
           "title": "Code diff",
-          "code": "const lines = (kind?: CodeDiffKind, syntax?: CodeDiffSyntax) => (\n  <>\n    <CodeDiffLine number={12} kind={kind}><T syntax={syntax}>export function</T> PricingCard({'{ plan }'}) {'{'}</CodeDiffLine>\n    <CodeDiffLine number={13} kind=\"remove\">{'  '}<T syntax=\"keyword\">return</T> &lt;Card <T syntax=\"property\">radius</T>=<T syntax=\"string\">\"lg\"</T> <T syntax=\"property\">padding</T>=<T syntax=\"string\">\"6\"</T>&gt;</CodeDiffLine>\n    <CodeDiffLine number={14} kind=\"remove\">{'    '}&lt;Price <T syntax=\"property\">size</T>=<T syntax=\"string\">\"md\"</T> /&gt;</CodeDiffLine>\n    <CodeDiffLine number={13} kind=\"add\">{'  '}<T syntax=\"keyword\">return</T> &lt;Card <T syntax=\"property\">radius</T>=<T syntax=\"string\">\"card\"</T> <T syntax=\"property\">padding</T>=<T syntax=\"string\">\"card\"</T>&gt;</CodeDiffLine>\n    <CodeDiffLine number={14} kind=\"add\">{'    '}&lt;Price <T syntax=\"property\">size</T>=<T syntax=\"string\">\"lg\"</T> <T syntax=\"property\">tone</T>={'{plan.tone}'} /&gt;</CodeDiffLine>\n    <CodeDiffLine number={15} kind=\"add\">{'    '}<T syntax=\"comment\">{'{/* agent: tokens bound, no literals */}'}</T></CodeDiffLine>\n    <CodeDiffLine number={16}>{'    '}&lt;Features <T syntax=\"property\">items</T>={'{plan.features}'} /&gt;</CodeDiffLine>\n  </>\n);\n\n<CodeDiff aria-label=\"Changes to PricingCard.tsx\" filename=\"PricingCard.tsx\">{lines()}</CodeDiff>"
+          "code": "const lines = (kind?: CodeDiffKind, syntax?: CodeDiffSyntax) => (\n  <>\n    <CodeDiffLine number={12} kind={kind}><T syntax={syntax}>export function</T> PricingCard({'{ plan }'}) {'{'}</CodeDiffLine>\n    <CodeDiffLine number={13} kind=\"remove\">{'  '}<T syntax=\"keyword\">return</T> &lt;Card <T syntax=\"property\">radius</T>=<T syntax=\"string\">\"lg\"</T> <T syntax=\"property\">padding</T>=<T syntax=\"string\">\"6\"</T>&gt;</CodeDiffLine>\n    <CodeDiffLine number={14} kind=\"remove\">{'    '}&lt;Price <T syntax=\"property\">size</T>=<T syntax=\"string\">\"md\"</T> /&gt;</CodeDiffLine>\n    <CodeDiffLine number={13} kind=\"add\">{'  '}<T syntax=\"keyword\">return</T> &lt;Card <T syntax=\"property\">radius</T>=<T syntax=\"string\">\"card\"</T> <T syntax=\"property\">padding</T>=<T syntax=\"string\">\"card\"</T>&gt;</CodeDiffLine>\n    <CodeDiffLine number={14} kind=\"add\">{'    '}&lt;Price <T syntax=\"property\">size</T>=<T syntax=\"string\">\"lg\"</T> <T syntax=\"property\">badge</T>={'{plan.badge}'} /&gt;</CodeDiffLine>\n    <CodeDiffLine number={15} kind=\"add\">{'    '}<T syntax=\"comment\">{'{/* agent: tokens bound, no literals */}'}</T></CodeDiffLine>\n    <CodeDiffLine number={16}>{'    '}&lt;Features <T syntax=\"property\">items</T>={'{plan.features}'} /&gt;</CodeDiffLine>\n  </>\n);\n\n<CodeDiff aria-label=\"Changes to PricingCard.tsx\" filename=\"PricingCard.tsx\">{lines()}</CodeDiff>"
         }
       ]
     },
@@ -23725,17 +23642,17 @@
         {
           "id": "anatomy",
           "title": "Field anatomy",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Project name\" required count=\"9 / 40\" hint=\"Shown in the share link and the browser tab.\">\n    <Input defaultValue=\"Orbit Pay\" maxLength={40} />\n  </Field>\n  <Field label=\"Website\" optional optionalLabel=\"Optional\">\n    <Input prefix={<Globe className=\"size-icon-sm\" />} placeholder=\"https://\" />\n  </Field>\n  <Field label=\"Workspace URL\" error=\"Use lowercase letters, numbers and dashes.\">\n    <Input defaultValue=\"orbit pay\" />\n  </Field>\n  <Field label=\"Workspace URL\" warning=\"Uppercase letters are lowered in the link.\">\n    <Input defaultValue=\"Orbit-Pay\" />\n  </Field>\n  <Field label=\"Workspace URL\" success=\"orbit-pay is available.\">\n    <Input defaultValue=\"orbit-pay\" suffix={<CircleCheck className=\"size-icon-sm text-success-text\" />} />\n  </Field>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Project name\" required count=\"9 / 40\" hint=\"Shown in the share link and the browser tab.\">\n    <Input defaultValue=\"Orbit Pay\" maxLength={40} />\n  </Field>\n  <Field label=\"Website\" optional optionalLabel=\"Optional\">\n    <Input prefix={<Globe className=\"size-icon-sm\" />} placeholder=\"https://\" />\n  </Field>\n  <Field label=\"Workspace URL\" error=\"Use lowercase letters, numbers and dashes.\">\n    <Input defaultValue=\"orbit pay\" />\n  </Field>\n  <Field label=\"Workspace URL\" warning=\"Uppercase letters are lowered in the link.\">\n    <Input defaultValue=\"Orbit-Pay\" />\n  </Field>\n  <Field label=\"Workspace URL\" success=\"orbit-pay is available.\">\n    <Input defaultValue=\"orbit-pay\" suffix={<CircleCheck className=\"size-icon-sm text-success-text\" />} />\n  </Field>\n</div>"
         },
         {
           "id": "variants",
           "title": "Field variants",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (\n    <Field key={v} variant={v} label={v} hint=\"The hint stays the same in every variant.\">\n      <Input defaultValue=\"Orbit Pay\" />\n    </Field>\n  ))}\n  <Field variant=\"soft\" label=\"Description\" hint=\"Textarea takes the Field variant too.\">\n    <Textarea defaultValue=\"A payments dashboard.\" rows={2} />\n  </Field>\n  <Field variant=\"soft\" label=\"Plan\" hint=\"So does Select.\">\n    <Select defaultValue=\"team\"><SelectOption value=\"team\">Team</SelectOption><SelectOption value=\"free\">Free</SelectOption></Select>\n  </Field>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (\n    <Field key={v} variant={v} label={v} hint=\"The hint stays the same in every variant.\">\n      <Input defaultValue=\"Orbit Pay\" />\n    </Field>\n  ))}\n  <Field variant=\"soft\" label=\"Description\" hint=\"Textarea takes the Field variant too.\">\n    <Textarea defaultValue=\"A payments dashboard.\" rows={2} />\n  </Field>\n  <Field variant=\"soft\" label=\"Plan\" hint=\"So does Select.\">\n    <Select defaultValue=\"team\"><SelectOption value=\"team\">Team</SelectOption><SelectOption value=\"free\">Free</SelectOption></Select>\n  </Field>\n</div>"
         },
         {
           "id": "sizes",
           "title": "Field sizes",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Small, 36\"><Input size=\"sm\" prefix={<Search className=\"size-icon-sm\" />} placeholder=\"Search\" aria-label=\"Small field\" /></Field>\n  <Field label=\"Medium, 40 (default)\"><Input prefix={<Search className=\"size-icon-sm\" />} placeholder=\"Search\" aria-label=\"Medium field\" /></Field>\n  <Field label=\"Large, 44\"><Input size=\"lg\" prefix={<Search />} placeholder=\"Search\" aria-label=\"Large field\" /></Field>\n  <div className=\"flex flex-wrap items-center gap-8\">\n    <Button variant=\"outline\" size=\"sm\" className=\"h-field-sm\">36</Button>\n    <Button variant=\"outline\" className=\"h-field-md px-14\">40</Button>\n    <Button className=\"h-field-lg rounded-md px-16\">44</Button>\n  </div>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Small, 36\"><Input size=\"sm\" prefix={<Search className=\"size-icon-sm\" />} placeholder=\"Search\" aria-label=\"Small field\" /></Field>\n  <Field label=\"Medium, 40 (default)\"><Input prefix={<Search className=\"size-icon-sm\" />} placeholder=\"Search\" aria-label=\"Medium field\" /></Field>\n  <Field label=\"Large, 44\"><Input size=\"lg\" prefix={<Search />} placeholder=\"Search\" aria-label=\"Large field\" /></Field>\n  <div className=\"flex flex-wrap items-center gap-8\">\n    <Button variant=\"outline\" size=\"sm\" className=\"h-field-sm\">36</Button>\n    <Button variant=\"outline\" className=\"h-field-md px-14\">40</Button>\n    <Button className=\"h-field-lg rounded-md px-16\">44</Button>\n  </div>\n</div>"
         }
       ]
     },
@@ -24155,7 +24072,7 @@
         {
           "id": "file-upload",
           "title": "File upload · dropzone, progress, error",
-          "code": "const rows: Record<FileUploadItem['status'], FileUploadItem> = {\n  uploading: { id: 'u1', name: 'hero-photo.avif', status: 'uploading', progress: 64, description: '2.6 of 4.1 MB · 4s left' },\n  done: { id: 'd1', name: 'brand-guidelines.pdf', status: 'done', description: '1.2 MB · Uploaded' },\n  warning: { id: 'w1', name: 'pitch-deck.pdf', status: 'warning', description: 'Uploaded · 2 fonts were replaced.' },\n  error: { id: 'e1', name: 'export-final-final.fig', status: 'error', description: '72 MB is over the 50 MB limit.' },\n};\n\nconst hint = 'PNG, SVG, PDF or Figma file · up to 50 MB';\n\n<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)+var(--cs-size-control-xl))] gap-16\">\n  <FileUpload hint={hint} files={[rows.uploading, rows.done, rows.warning, rows.error]} />\n</div>"
+          "code": "const rows: Record<FileUploadItem['status'], FileUploadItem> = {\n  uploading: { id: 'u1', name: 'hero-photo.avif', status: 'uploading', progress: 64, description: '2.6 of 4.1 MB · 4s left' },\n  done: { id: 'd1', name: 'brand-guidelines.pdf', status: 'done', description: '1.2 MB · Uploaded' },\n  warning: { id: 'w1', name: 'pitch-deck.pdf', status: 'warning', description: 'Uploaded · 2 fonts were replaced.' },\n  error: { id: 'e1', name: 'export-final-final.fig', status: 'error', description: '72 MB is over the 50 MB limit.' },\n};\n\nconst hint = 'PNG, SVG, PDF or Figma file · up to 50 MB';\n\n<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)+var(--spacing-control-xl))] gap-16\">\n  <FileUpload hint={hint} files={[rows.uploading, rows.done, rows.warning, rows.error]} />\n</div>"
         }
       ]
     },
@@ -28843,7 +28760,7 @@
         {
           "id": "input-variants",
           "title": "Input variants",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Email\"><Input type=\"email\" defaultValue=\"mina@orbit.co\" prefix={<Mail className=\"size-icon-sm\" />} /></Field>\n  <Field label=\"Custom domain\"><Input addons prefix=\"https://\" suffix=\".co\" defaultValue=\"design.orbit\" /></Field>\n  <Field label=\"Password\" success=\"Strong · 10 characters\">\n    <Input type=\"password\" defaultValue=\"lagoon-205\" prefix={<Lock className=\"size-icon-sm\" />} suffix={<IconButton label=\"Show password\" size=\"xs\"><Eye /></IconButton>} />\n  </Field>\n  <Field label=\"Search\">\n    <Input defaultValue=\"button\" prefix={<Search className=\"size-icon-sm\" />} suffix={<><IconButton label=\"Clear\" size=\"xs\"><CircleX /></IconButton><Kbd>⌘K</Kbd></>} />\n  </Field>\n  <div className=\"grid grid-cols-[auto_1fr] items-end gap-16\">\n    <Field label=\"Seats\"><NumberStepper defaultValue={8} /></Field>\n    <Field label=\"Budget\"><Input defaultValue=\"2,400\" prefix=\"$\" suffix=\"/ month\" /></Field>\n  </div>\n  <div className=\"grid gap-16\">\n    <Field label=\"Read-only\"><Input readOnly defaultValue=\"ws_8f2a91\" aria-label=\"Workspace ID\" suffix={<IconButton label=\"Copy\" size=\"xs\"><Copy /></IconButton>} /></Field>\n    <Field label=\"Disabled\"><Input disabled defaultValue=\"Locked by admin\" aria-label=\"Disabled field\" /></Field>\n  </div>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Email\"><Input type=\"email\" defaultValue=\"mina@orbit.co\" prefix={<Mail className=\"size-icon-sm\" />} /></Field>\n  <Field label=\"Custom domain\"><Input addons prefix=\"https://\" suffix=\".co\" defaultValue=\"design.orbit\" /></Field>\n  <Field label=\"Password\" success=\"Strong · 10 characters\">\n    <Input type=\"password\" defaultValue=\"lagoon-205\" prefix={<Lock className=\"size-icon-sm\" />} suffix={<IconButton label=\"Show password\" size=\"xs\"><Eye /></IconButton>} />\n  </Field>\n  <Field label=\"Search\">\n    <Input defaultValue=\"button\" prefix={<Search className=\"size-icon-sm\" />} suffix={<><IconButton label=\"Clear\" size=\"xs\"><CircleX /></IconButton><Kbd>⌘K</Kbd></>} />\n  </Field>\n  <div className=\"grid grid-cols-[auto_1fr] items-end gap-16\">\n    <Field label=\"Seats\"><NumberStepper defaultValue={8} /></Field>\n    <Field label=\"Budget\"><Input defaultValue=\"2,400\" prefix=\"$\" suffix=\"/ month\" /></Field>\n  </div>\n  <div className=\"grid gap-16\">\n    <Field label=\"Read-only\"><Input readOnly defaultValue=\"ws_8f2a91\" aria-label=\"Workspace ID\" suffix={<IconButton label=\"Copy\" size=\"xs\"><Copy /></IconButton>} /></Field>\n    <Field label=\"Disabled\"><Input disabled defaultValue=\"Locked by admin\" aria-label=\"Disabled field\" /></Field>\n  </div>\n</div>"
         },
         {
           "id": "inspector-fields",
@@ -28853,7 +28770,7 @@
         {
           "id": "input-group-addons",
           "title": "Input · add-ons (was InputGroup)",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Custom domain\"><Input addons prefix=\"https://\" suffix=\".co\" defaultValue=\"design.orbit\" /></Field>\n  <Field label=\"URL\"><Input addons prefix=\"caustic.app/\" defaultValue=\"orbit\" /></Field>\n  <Field label=\"Link\">\n    <Input addons aria-label=\"Link\" prefix=\"caustic.app/\" defaultValue=\"orbit/pricing\" suffix={<button type=\"button\" className=\"inline-flex items-center gap-6 text-body font-medium text-text [&_svg]:size-icon-sm\"><Copy />Copy</button>} />\n  </Field>\n  <Field label=\"Version\" required error=\"0.4.0 is already published.\"><Input addons prefix=\"v\" defaultValue=\"0.4.0\" /></Field>\n  <div className=\"grid grid-cols-2 gap-16\">\n    <Field label=\"Small\"><Input addons size=\"sm\" prefix=\"https://\" defaultValue=\"orbit.co\" /></Field>\n    <Field label=\"Disabled\"><Input addons disabled prefix=\"https://\" suffix=\".co\" defaultValue=\"orbit\" /></Field>\n  </div>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Custom domain\"><Input addons prefix=\"https://\" suffix=\".co\" defaultValue=\"design.orbit\" /></Field>\n  <Field label=\"URL\"><Input addons prefix=\"caustic.app/\" defaultValue=\"orbit\" /></Field>\n  <Field label=\"Link\">\n    <Input addons aria-label=\"Link\" prefix=\"caustic.app/\" defaultValue=\"orbit/pricing\" suffix={<button type=\"button\" className=\"inline-flex items-center gap-6 text-body font-medium text-text [&_svg]:size-icon-sm\"><Copy />Copy</button>} />\n  </Field>\n  <Field label=\"Version\" required error=\"0.4.0 is already published.\"><Input addons prefix=\"v\" defaultValue=\"0.4.0\" /></Field>\n  <div className=\"grid grid-cols-2 gap-16\">\n    <Field label=\"Small\"><Input addons size=\"sm\" prefix=\"https://\" defaultValue=\"orbit.co\" /></Field>\n    <Field label=\"Disabled\"><Input addons disabled prefix=\"https://\" suffix=\".co\" defaultValue=\"orbit\" /></Field>\n  </div>\n</div>"
         }
       ]
     },
@@ -31136,21 +31053,6 @@
       ],
       "el": "div",
       "props": {
-        "rowGap": {
-          "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-          "default": "auto",
-          "required": false,
-          "description": "Space between rows only (not between the heading and the rows): auto or a gap token.",
-          "values": [
-            "auto",
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
-        },
         "variant": {
           "type": "'grouped' | 'opaque' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "grouped",
@@ -31189,29 +31091,6 @@
             "sm",
             "md",
             "lg"
-          ]
-        },
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "List and ListRow prop; see the tone axis.",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
-        "status": {
-          "type": "'idle' | 'working'",
-          "default": "idle",
-          "required": false,
-          "description": "ListRow prop. working = the agent is working on this row.",
-          "values": [
-            "idle",
-            "working"
           ]
         },
         "heading": {
@@ -31413,9 +31292,9 @@
           "description": "ListRow state hook for fixtures and tests: renders the lifted look. Normally set internally."
         },
         "actions": {
-          "type": "{ id: string; label: string; icon?: ReactNode; tone?: Tone; variant?: Variant }[]",
+          "type": "{ id: string; label: string; icon?: ReactNode }[]",
           "required": false,
-          "description": "ListRow prop. The row actions for rowActions hover (IconButton xs named by label) or swipe (tray buttons, tone neutral and variant solid by default)."
+          "description": "ListRow prop. The row actions for rowActions hover (IconButton xs named by label) or swipe (tray buttons, neutral solid)."
         },
         "open": {
           "type": "boolean",
@@ -31561,21 +31440,6 @@
               "swipe"
             ]
           },
-          "rowGap": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"auto\"",
-            "default": "auto",
-            "required": false,
-            "description": "Space between rows only (not between the heading and the rows): auto or a gap token.",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "auto"
-            ]
-          },
           "rowSize": {
             "type": "ListSize",
             "default": "md",
@@ -31604,19 +31468,6 @@
               "multiple"
             ]
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "List and ListRow prop; see the tone axis.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
           "value": {
             "type": "string | string[]",
             "required": false,
@@ -31641,7 +31492,7 @@
           "actions": {
             "type": "ListRowAction[]",
             "required": false,
-            "description": "ListRow prop. The row actions for rowActions hover (IconButton xs named by label) or swipe (tray buttons, tone neutral and variant solid by default)."
+            "description": "ListRow prop. The row actions for rowActions hover (IconButton xs named by label) or swipe (tray buttons, neutral solid)."
           },
           "asChild": {
             "type": "boolean",
@@ -31740,16 +31591,6 @@
               "lg"
             ]
           },
-          "status": {
-            "type": "\"idle\" | \"working\"",
-            "default": "idle",
-            "required": false,
-            "description": "ListRow prop. working = the agent is working on this row.",
-            "values": [
-              "idle",
-              "working"
-            ]
-          },
           "thumb": {
             "type": "ReactNode",
             "required": false,
@@ -31772,19 +31613,6 @@
             "type": "ReactNode",
             "required": true,
             "description": "ListRow prop. Row title."
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "List and ListRow prop; see the tone axis.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
           },
           "value": {
             "type": "ReactNode | string | null | string[]",
@@ -31820,7 +31648,7 @@
           "actions": {
             "type": "ListRowAction[]",
             "required": false,
-            "description": "ListRow prop. The row actions for rowActions hover (IconButton xs named by label) or swipe (tray buttons, tone neutral and variant solid by default)."
+            "description": "ListRow prop. The row actions for rowActions hover (IconButton xs named by label) or swipe (tray buttons, neutral solid)."
           },
           "controller": {
             "type": "RowActions",
@@ -31830,19 +31658,6 @@
         }
       },
       "variants": {
-        "rowGap": {
-          "values": [
-            "auto",
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ],
-          "default": "auto",
-          "description": "Space between the rows only; the heading keeps its own band and is never moved by it (D8). auto: rows touch with hairlines between; a token lays the rows out as a separated stack: none 0, xs 4, sm 8, md 12, lg 16, xl 24."
-        },
         "rowSize": {
           "values": [
             "xs",
@@ -31851,7 +31666,7 @@
             "lg"
           ],
           "default": "md",
-          "description": "Row size: minimum height 40, 48, 52, 64."
+          "description": "Row size: minimum height 40, 48, 52, 64. With dividers false the gap between the rows steps with it: 2, 4, 4, 8 (there is no separate row gap prop)."
         },
         "variant": {
           "values": [
@@ -31863,7 +31678,7 @@
             "ghost"
           ],
           "default": "grouped",
-          "description": "List surface. grouped (default, component-specific) = the inset-grouped surface: surface fill with the shadow-edge hairline (the hairline stays neutral whatever the tone). opaque (component-specific, from AppendList) = the same fill with compact rows with a full-width top edge, the semibold heading and the add row (a status tone fills it with its -wash). subtle = the soft fill plus a 1px inside edge in the tone (neutral edge = border). soft = the tone wash fill (surface-muted for neutral), no edge; outline = no fill, the tone edge (border for neutral); ghost = no fill, no edge."
+          "description": "List surface. grouped (default, component-specific) = the inset-grouped surface: surface fill with the shadow-edge hairline. opaque (component-specific, from AppendList) = the same fill with compact rows with a full-width top edge, the semibold heading and the add row. subtle = the soft fill (surface-muted) plus a 1px inside edge (border). soft = the surface-muted fill, no edge. outline = no fill, one 1px border edge; the heading does not redraw it, so the header edge and the container edge are one line. ghost = no fill, no edge. The list has no tone."
         },
         "radius": {
           "values": [
@@ -31876,25 +31691,6 @@
           ],
           "default": "md",
           "description": "Corner radius of the surface by radius token. Default md (14)."
-        },
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "List: the colour of the surface edge (subtle, outline) or fill (subtle, soft, opaque; grouped keeps a neutral edge), the selection marks and the held grip (neutral = ink). ListRow: the title colour; danger = a destructive row (put it alone in its own list)."
-        },
-        "status": {
-          "values": [
-            "idle",
-            "working"
-          ],
-          "default": "idle",
-          "description": "working = the agent is working on this row: shows a breathing status ring in the trailing cluster."
         }
       },
       "parts": [
@@ -31998,17 +31794,16 @@
         "labelRequired": false,
         "notes": [
           "The list is a real ul with role=\"list\" and li rows. The heading title names it through aria-labelledby; without a heading, pass aria-label.",
-          "The stretched trigger is named by the row title (aria-labelledby), and its description by aria-describedby when a description exists. The chevron, tile, glyph, orb and marks are decorative.",
+          "The stretched trigger is named by the row title (aria-labelledby), and its description by aria-describedby when a description exists. The chevron, tile, glyph and marks are decorative.",
           "A row that is not a link or a button (a settings row with a Switch) has no trigger; the control inside the row has its own accessible name.",
           "Selection: single mode is a radio group (root role radiogroup, triggers role radio with aria-checked, roving tabindex); multiple mode is a group of checkboxes (root role group, triggers role checkbox). The root is labelled by the heading or aria-label (required in a selection). The checked state is carried by aria-checked and the mark, never by colour alone.",
           "Reorder: dragging is never the only way. Every handle is a real button named by handleLabel (\"Reorder <title>\"), with aria-pressed while picked up and aria-describedby pointing to the hidden instruction. The live region announces \"Picked up Lagoon, position 1 of 4\", \"Moved to position 2 of 4\", \"Dropped at position 2 of 4\" and \"Cancelled, back at position 1 of 4\" (the consumer's announce). Position numbers are visual; the drop position is shown by geometry (the open slot), and the held row is lifted, not only recoloured. No built-in English: handleLabel, instructions and announce are supplied by the consumer.",
-          "Row actions: swiping is never the only way. The tray actions are real buttons in the tab order after the row content and focusing one opens the row; a closed tray stays in the DOM. Hover tools are IconButtons named by the action label and reachable by Tab (focus within the row shows them). Destructive actions use the danger tone and a label that names the outcome; confirm irreversible ones with an alert dialog. Reduced motion: the body jumps to its open position.",
-          "The working status is carried by the description text as well as the orb; the danger tone by the label text too (Leave workspace).",
+          "Row actions: swiping is never the only way. The tray actions are real buttons in the tab order after the row content and focusing one opens the row; a closed tray stays in the DOM. Hover tools are IconButtons named by the action label and reachable by Tab (focus within the row shows them). Destructive actions use a label that names the outcome; confirm irreversible ones with an alert dialog. Reduced motion: the body jumps to its open position.",
           "Meta text (description, value, end) is text.tertiary, which passes 4.5:1 on the surface. Tile glyphs use the on colour of their identity fill."
         ]
       },
       "flags": {
-        "agent": true,
+        "agent": false,
         "floating": false,
         "field": false
       },
@@ -32025,17 +31820,17 @@
         {
           "id": "grouped-list",
           "title": "Grouped list",
-          "code": "<ListGroup className=\"mx-auto max-w-440\">\n  <ListGroupHeading>Workspace</ListGroupHeading>\n  <List rowSize=\"sm\">\n    <ListRow icon={<User />} tint=\"mint\" title=\"Account\" description=\"mina@orbit.co\" navigates href=\"#\" />\n    <ListRow icon={<Bell />} tint=\"mint\" title=\"Notifications\" value=\"Mentions only\" navigates href=\"#\" />\n    <ListRow\n      icon={<WandSparkles />} tint=\"amber\" title=\"Agent edits shared components\" description=\"Asks before changing instances\"\n      end={<Switch size=\"sm\" defaultChecked aria-label=\"Agent edits shared components\" />}\n    />\n    <ListRow icon={<KeyRound />} tint=\"slate\" title=\"Providers\" value=\"2 connected\" navigates href=\"#\" />\n  </List>\n  <ListGroupFooter>The agent never publishes without your approval.</ListGroupFooter>\n  <List rowSize=\"sm\" className=\"mt-12\" aria-label=\"Danger zone\">\n    <ListRow tone=\"danger\" title=\"Leave workspace\" href=\"#\" />\n  </List>\n</ListGroup>"
+          "code": "<ListGroup className=\"mx-auto max-w-440\">\n  <ListGroupHeading>Workspace</ListGroupHeading>\n  <List rowSize=\"sm\">\n    <ListRow icon={<User />} tint=\"mint\" title=\"Account\" description=\"mina@orbit.co\" navigates href=\"#\" />\n    <ListRow icon={<Bell />} tint=\"mint\" title=\"Notifications\" value=\"Mentions only\" navigates href=\"#\" />\n    <ListRow\n      icon={<WandSparkles />} tint=\"amber\" title=\"Agent edits shared components\" description=\"Asks before changing instances\"\n      end={<Switch size=\"sm\" defaultChecked aria-label=\"Agent edits shared components\" />}\n    />\n    <ListRow icon={<KeyRound />} tint=\"slate\" title=\"Providers\" value=\"2 connected\" navigates href=\"#\" />\n  </List>\n  <ListGroupFooter>The agent never publishes without your approval.</ListGroupFooter>\n  <List rowSize=\"sm\" className=\"mt-12\" aria-label=\"Danger zone\">\n    <ListRow title=\"Leave workspace\" href=\"#\" />\n  </List>\n</ListGroup>"
         },
         {
           "id": "avatar-list",
           "title": "Avatar list",
-          "code": "<List heading=\"Members\" headingEnd=\"4\" className=\"mx-auto max-w-480\">\n  <ListRow\n    leading={<Avatar name=\"Mina Kang\" color=\"coral\" size=\"lg\" presence />} title=\"Mina Kang\" description=\"mina@orbit.co · editing Pricing\"\n    end={<Badge variant=\"outline\" radius=\"xs\">Admin</Badge>}\n  />\n  <ListRow\n    leading={<Avatar name=\"Jun Seo\" color=\"iris\" size=\"lg\" />} title=\"Jun Seo\" description=\"Invited 2 days ago\"\n    end={<Button variant=\"ghost\" size=\"xs\">Resend</Button>}\n  />\n  <ListRow leading={<Avatar name=\"Caustic\" kind=\"agent\" size=\"lg\" />} title=\"Caustic\" description=\"Agent · working on Team card\" status=\"working\" />\n  <ListRow\n    leading={<Avatar name=\"Dahee Han\" color=\"mint\" size=\"lg\" />} title=\"Dahee Han\" description=\"Viewer\"\n    end={<IconButton size=\"xs\" label=\"Member actions\"><Ellipsis /></IconButton>}\n  />\n</List>"
+          "code": "<List heading=\"Members\" headingEnd=\"4\" className=\"mx-auto max-w-480\">\n  <ListRow\n    leading={<Avatar name=\"Mina Kang\" color=\"coral\" size=\"lg\" presence />} title=\"Mina Kang\" description=\"mina@orbit.co · editing Pricing\"\n    end={<Badge variant=\"outline\" radius=\"xs\">Admin</Badge>}\n  />\n  <ListRow\n    leading={<Avatar name=\"Jun Seo\" color=\"iris\" size=\"lg\" />} title=\"Jun Seo\" description=\"Invited 2 days ago\"\n    end={<Button variant=\"ghost\" size=\"xs\">Resend</Button>}\n  />\n  <ListRow leading={<Avatar name=\"Caustic\" kind=\"agent\" size=\"lg\" />} title=\"Caustic\" description=\"Agent · working on Team card\" />\n  <ListRow\n    leading={<Avatar name=\"Dahee Han\" color=\"mint\" size=\"lg\" />} title=\"Dahee Han\" description=\"Viewer\"\n    end={<IconButton size=\"xs\" label=\"Member actions\"><Ellipsis /></IconButton>}\n  />\n</List>"
         },
         {
           "id": "media-list",
           "title": "Media list",
-          "code": "const ThumbA = () => <span className=\"block size-full bg-linear-to-br from-category-green to-text-tertiary\" />;\n\nconst ThumbB = () => <span className=\"block size-full bg-linear-to-br from-category-yellow to-category-blue\" />;\n\nconst ThumbC = () => <span className=\"block size-full bg-linear-to-r from-category-green to-text-tertiary\" />;\n\n<List rowSize=\"lg\" className=\"mx-auto max-w-480\">\n  <ListRow href=\"#\" thumb={<ThumbA />} title=\"Pricing / Desktop\" description=\"4 frames · Mina · 2m ago\" navigates />\n  <ListRow href=\"#\" thumb={<ThumbB />} duration=\"0:12\" title=\"Checkout prototype\" description=\"Recording · Jun · 1h ago\" navigates />\n  <ListRow\n    href=\"#\" thumb={<ThumbC />} title=\"Onboarding / iOS\" description=\"7 frames · Caustic · yesterday\"\n    end={<Badge tone=\"info\">Review</Badge>} navigates\n  />\n</List>"
+          "code": "const ThumbA = () => <span className=\"block size-full bg-linear-to-br from-category-green to-text-tertiary\" />;\n\nconst ThumbB = () => <span className=\"block size-full bg-linear-to-br from-category-yellow to-category-blue\" />;\n\nconst ThumbC = () => <span className=\"block size-full bg-linear-to-r from-category-green to-text-tertiary\" />;\n\n<List rowSize=\"lg\" className=\"mx-auto max-w-480\">\n  <ListRow href=\"#\" thumb={<ThumbA />} title=\"Pricing / Desktop\" description=\"4 frames · Mina · 2m ago\" navigates />\n  <ListRow href=\"#\" thumb={<ThumbB />} duration=\"0:12\" title=\"Checkout prototype\" description=\"Recording · Jun · 1h ago\" navigates />\n  <ListRow\n    href=\"#\" thumb={<ThumbC />} title=\"Onboarding / iOS\" description=\"7 frames · Caustic · yesterday\"\n    end={<Badge>Review</Badge>} navigates\n  />\n</List>"
         },
         {
           "id": "section-header-in-a-list",
@@ -32055,22 +31850,22 @@
         {
           "id": "list-reorder-reorderable-list",
           "title": "Reorderable list",
-          "code": "const announce = (e: ListReorderAnnouncement) => {\n  const at = `position ${e.position} of ${e.size}`;\n  switch (e.type) {\n    case 'picked': return `Picked up ${e.title}, ${at}`;\n    case 'moved': return `Moved to ${at}`;\n    case 'dropped': return `Dropped at ${at}`;\n    case 'cancelled': return `Cancelled, back at ${at}`;\n  }\n};\n\nconst labels = {\n  handleLabel: (t: string) => `Reorder ${t}`,\n  instructions: 'Press Space to pick up, arrow keys to move, Space to drop, Escape to cancel.',\n  announce,\n};\n\n<List {...labels} reorderable heading=\"Theme priority\" numbered className=\"mx-auto max-w-480\">\n  <ListRow\n    itemValue=\"lagoon\" title=\"Lagoon\" description=\"Default\"\n    end={<span aria-hidden className=\"size-12 rounded-full bg-surface-inverse\" />}\n  />\n  <ListRow itemValue=\"lagoon-dark\" title=\"Lagoon Dark\" description=\"Inherits Lagoon\" />\n  <ListRow itemValue=\"orbit-brand\" title=\"Orbit Brand\" description=\"Imported\" />\n  <ListRow itemValue=\"high-contrast\" title=\"High contrast\" description=\"Draft\" end={<Badge tone=\"warning\">Draft</Badge>} />\n</List>"
+          "code": "const announce = (e: ListReorderAnnouncement) => {\n  const at = `position ${e.position} of ${e.size}`;\n  switch (e.type) {\n    case 'picked': return `Picked up ${e.title}, ${at}`;\n    case 'moved': return `Moved to ${at}`;\n    case 'dropped': return `Dropped at ${at}`;\n    case 'cancelled': return `Cancelled, back at ${at}`;\n  }\n};\n\nconst labels = {\n  handleLabel: (t: string) => `Reorder ${t}`,\n  instructions: 'Press Space to pick up, arrow keys to move, Space to drop, Escape to cancel.',\n  announce,\n};\n\n<List {...labels} reorderable heading=\"Theme priority\" numbered className=\"mx-auto max-w-480\">\n  <ListRow\n    itemValue=\"lagoon\" title=\"Lagoon\" description=\"Default\"\n    end={<span aria-hidden className=\"size-12 rounded-full bg-surface-inverse\" />}\n  />\n  <ListRow itemValue=\"lagoon-dark\" title=\"Lagoon Dark\" description=\"Inherits Lagoon\" />\n  <ListRow itemValue=\"orbit-brand\" title=\"Orbit Brand\" description=\"Imported\" />\n  <ListRow itemValue=\"high-contrast\" title=\"High contrast\" description=\"Draft\" end={<Badge>Draft</Badge>} />\n</List>"
         },
         {
           "id": "list-actions-row-actions",
           "title": "Row actions",
-          "code": "const tray = (tone?: Tone2, variant?: Variant2): ListRowAction[] => [\n  { id: 'archive', label: 'Archive', icon: <Archive />, ...(tone && { tone }), ...(variant && { variant }) },\n  { id: 'flag', label: 'Flag', tone: 'warning', icon: <Flag /> },\n  { id: 'delete', label: 'Delete', tone: 'danger', icon: <Trash2 /> },\n];\n\nconst tools: ListRowAction[] = [\n  { id: 'copy', label: 'Copy', icon: <Copy /> },\n  { id: 'download', label: 'Download', icon: <Download /> },\n  { id: 'delete', label: 'Delete', icon: <Trash2 /> },\n];\n\n<div className=\"grid w-full grid-cols-2 items-start gap-14\">\n  <List heading=\"Swipe left\" rowActions=\"swipe\">\n    <ListRow\n      leading={<Avatar name=\"Mina Kang\" color=\"coral\" size=\"lg\" />} title=\"Mina commented\"\n      description=\"Total should be bold, not the label.\" end=\"2m\" actions={tray()}\n    />\n    <ListRow\n      defaultOpen leading={<Avatar name=\"Caustic\" kind=\"agent\" size=\"lg\" />} title=\"Caustic needs approval\"\n      description=\"Edit the shared Button component?\" end=\"5m\" actions={tray()}\n    />\n  </List>\n  <List heading=\"Hover\" rowActions=\"hover\">\n    <ListRow title=\"tokens.css\" description=\"112 lines\" actions={tools} />\n    <ListRow title=\"PricingCard.tsx\" description=\"48 lines\" actions={tools} />\n  </List>\n</div>"
+          "code": "const tray = (): ListRowAction[] => [\n  { id: 'archive', label: 'Archive', icon: <Archive /> },\n  { id: 'flag', label: 'Flag', icon: <Flag /> },\n  { id: 'delete', label: 'Delete', icon: <Trash2 /> },\n];\n\nconst tools: ListRowAction[] = [\n  { id: 'copy', label: 'Copy', icon: <Copy /> },\n  { id: 'download', label: 'Download', icon: <Download /> },\n  { id: 'delete', label: 'Delete', icon: <Trash2 /> },\n];\n\n<div className=\"grid w-full grid-cols-2 items-start gap-14\">\n  <List heading=\"Swipe left\" rowActions=\"swipe\">\n    <ListRow\n      leading={<Avatar name=\"Mina Kang\" color=\"coral\" size=\"lg\" />} title=\"Mina commented\"\n      description=\"Total should be bold, not the label.\" end=\"2m\" actions={tray()}\n    />\n    <ListRow\n      defaultOpen leading={<Avatar name=\"Caustic\" kind=\"agent\" size=\"lg\" />} title=\"Caustic needs approval\"\n      description=\"Edit the shared Button component?\" end=\"5m\" actions={tray()}\n    />\n  </List>\n  <List heading=\"Hover\" rowActions=\"hover\">\n    <ListRow title=\"tokens.css\" description=\"112 lines\" actions={tools} />\n    <ListRow title=\"PricingCard.tsx\" description=\"48 lines\" actions={tools} />\n  </List>\n</div>"
         },
         {
           "id": "append-list",
           "title": "Opaque collection · add row",
-          "code": "const axes = (\n  <>\n    <ListRow icon={<Diamond />} title=\"Size\" description=\"· sm, md, lg\" end={<Badge radius=\"xs\">3</Badge>} />\n    <ListRow icon={<Diamond />} title=\"Tone\" description=\"· neutral, success, danger\" end={<Badge radius=\"xs\">3</Badge>} />\n    <ListRow icon={<Diamond />} title=\"State\" description=\"· rest, hover, press, off\" end={<Badge tone=\"warning\" radius=\"xs\">1 missing</Badge>} />\n  </>\n);\n\nconst options = <IconButton size=\"xs\" label=\"Options\"><Ellipsis /></IconButton>;\n\n<List variant=\"opaque\" heading=\"Variant axes\" headingEnd={options}>\n  {axes}\n  <ListAddRow>Add axis</ListAddRow>\n</List>"
+          "code": "const axes = (\n  <>\n    <ListRow icon={<Diamond />} title=\"Size\" description=\"· sm, md, lg\" end={<Badge radius=\"xs\">3</Badge>} />\n    <ListRow icon={<Diamond />} title=\"Radius\" description=\"· sm, md, lg\" end={<Badge radius=\"xs\">3</Badge>} />\n    <ListRow icon={<Diamond />} title=\"State\" description=\"· rest, hover, press, off\" end={<Badge radius=\"xs\">1 missing</Badge>} />\n  </>\n);\n\nconst options = <IconButton size=\"xs\" label=\"Options\"><Ellipsis /></IconButton>;\n\n<List variant=\"opaque\" heading=\"Variant axes\" headingEnd={options}>\n  {axes}\n  <ListAddRow>Add axis</ListAddRow>\n</List>"
         },
         {
           "id": "append-list-heading-band",
           "title": "Opaque collection · heading band",
-          "code": "const axes = (\n  <>\n    <ListRow icon={<Diamond />} title=\"Size\" description=\"· sm, md, lg\" end={<Badge radius=\"xs\">3</Badge>} />\n    <ListRow icon={<Diamond />} title=\"Tone\" description=\"· neutral, success, danger\" end={<Badge radius=\"xs\">3</Badge>} />\n    <ListRow icon={<Diamond />} title=\"State\" description=\"· rest, hover, press, off\" end={<Badge tone=\"warning\" radius=\"xs\">1 missing</Badge>} />\n  </>\n);\n\nconst options = <IconButton size=\"xs\" label=\"Options\"><Ellipsis /></IconButton>;\n\n<List variant=\"opaque\" headingBand heading=\"Variant axes\" headingEnd={options}>\n  {axes}\n  <ListAddRow>Add axis</ListAddRow>\n</List>"
+          "code": "const axes = (\n  <>\n    <ListRow icon={<Diamond />} title=\"Size\" description=\"· sm, md, lg\" end={<Badge radius=\"xs\">3</Badge>} />\n    <ListRow icon={<Diamond />} title=\"Radius\" description=\"· sm, md, lg\" end={<Badge radius=\"xs\">3</Badge>} />\n    <ListRow icon={<Diamond />} title=\"State\" description=\"· rest, hover, press, off\" end={<Badge radius=\"xs\">1 missing</Badge>} />\n  </>\n);\n\nconst options = <IconButton size=\"xs\" label=\"Options\"><Ellipsis /></IconButton>;\n\n<List variant=\"opaque\" headingBand heading=\"Variant axes\" headingEnd={options}>\n  {axes}\n  <ListAddRow>Add axis</ListAddRow>\n</List>"
         }
       ]
     },
@@ -32126,19 +31921,6 @@
       ],
       "el": "dl",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Status colour of the surface edge or fill.",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
         "variant": {
           "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "outline",
@@ -32274,19 +32056,6 @@
               "auto"
             ]
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Status colour of the surface edge or fill.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
           "variant": {
             "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
             "default": "outline",
@@ -32331,17 +32100,6 @@
         }
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Status colour of the surface (D8). neutral (default) is ink. A status tone colours the edge (outline, solid) or the face (soft, subtle). Terms, values and dividers keep their colours."
-        },
         "variant": {
           "values": [
             "solid",
@@ -32351,7 +32109,7 @@
             "ghost"
           ],
           "default": "outline",
-          "description": "Surface emphasis, strongest first (D8 2-1). outline (default) = the List surface: surface fill with a border-subtle hairline (hued: tone edge); subtle = soft face with a 1px inside edge (neutral: border); soft = soft face (neutral: surface-muted), no edge; solid = surface, no edge (hued: tone edge); ghost = no fill or edge (the row dividers stay)."
+          "description": "Surface emphasis, strongest first (D8 2-1). outline (default) = the List surface: surface fill with a border-subtle hairline; subtle = soft face with a 1px inside border; soft = soft face (surface-muted), no edge; solid = surface, no edge; ghost = no fill or edge (the row dividers stay). The component has no tone."
         },
         "radius": {
           "values": [
@@ -32428,7 +32186,7 @@
         {
           "id": "description-list",
           "title": "Description list",
-          "code": "const theme = <Badge mono size=\"md\" swatch=\"var(--cs-accent-6)\">Lagoon</Badge>;\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing)*480)] py-[1em] text-body\">\n  <ListDescription>\n    <ListDescriptionRow term=\"Workspace ID\" mono copyValue=\"ws_8f2a91c4\">ws_8f2a91c4</ListDescriptionRow>\n    <ListDescriptionRow term=\"Plan\">Team · billed yearly</ListDescriptionRow>\n    <ListDescriptionRow term=\"Default theme\">{theme}</ListDescriptionRow>\n    <ListDescriptionRow term=\"Created\">Mar 14, 2026 by Mina Kang</ListDescriptionRow>\n  </ListDescription>\n</div>"
+          "code": "const theme = <Badge mono size=\"md\" swatch=\"var(--cs-accent-6)\">Lagoon</Badge>;\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing)*480)] py-[1em] text-body\">\n  <ListDescription>\n    <ListDescriptionRow term=\"Workspace ID\" mono copyValue=\"ws_8f2a91c4\">ws_8f2a91c4</ListDescriptionRow>\n    <ListDescriptionRow term=\"Plan\">Team, billed yearly</ListDescriptionRow>\n    <ListDescriptionRow term=\"Default theme\">{theme}</ListDescriptionRow>\n    <ListDescriptionRow term=\"Created\">Mar 14, 2026 by Mina Kang</ListDescriptionRow>\n  </ListDescription>\n</div>"
         }
       ]
     },
@@ -35055,8 +34813,8 @@
             "values": [
               "done",
               "invalid",
-              "idle",
               "failed",
+              "idle",
               "active",
               "dimmed"
             ]
@@ -35877,7 +35635,7 @@
             "info"
           ],
           "default": "neutral",
-          "description": "Status colour. soft and subtle take the tone wash; solid, subtle and outline take the tone edge. States win over it: focus, invalid, locked, reserved and disabled draw as before."
+          "description": "Status colour. soft and subtle take the tone wash; solid, subtle and outline take the tone edge. States win over it: invalid, locked, reserved and disabled draw as before; focus keeps the tone edge and adds the ring."
         },
         "variant": {
           "values": [
@@ -36444,7 +36202,7 @@
           "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
           "default": "neutral",
           "required": false,
-          "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Focus, invalid and disabled win over it.",
+          "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Invalid and disabled win over it; focus keeps it and adds the ring.",
           "values": [
             "neutral",
             "accent",
@@ -36679,7 +36437,7 @@
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
             "default": "neutral",
             "required": false,
-            "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Focus, invalid and disabled win over it.",
+            "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Invalid and disabled win over it; focus keeps it and adds the ring.",
             "values": [
               "neutral",
               "success",
@@ -36721,7 +36479,7 @@
             "agent"
           ],
           "default": "neutral",
-          "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Focus, invalid and disabled win over it."
+          "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Invalid and disabled win over it; focus keeps it and adds the ring."
         },
         "variant": {
           "values": [
@@ -36813,7 +36571,7 @@
         {
           "id": "otp-input",
           "title": "OTP input · 6 digits",
-          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] justify-items-start gap-16\">\n  <Field group label=\"Verification code\" hint={<>Sent to mina@orbit.co · <a href=\"#\" className=\"text-text\">Resend in 0:42</a></>}>\n    <OtpInput defaultValue=\"42\" separatorAfter={3} />\n  </Field>\n</div>"
+          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] justify-items-start gap-16\">\n  <Field group label=\"Verification code\" hint={<>Sent to mina@orbit.co · <a href=\"#\" className=\"text-text\">Resend in 0:42</a></>}>\n    <OtpInput defaultValue=\"42\" separatorAfter={3} />\n  </Field>\n</div>"
         }
       ]
     },
@@ -38250,7 +38008,7 @@
           "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
           "default": "neutral",
           "required": false,
-          "description": "Colour of the field edge (solid, outline) or fill (soft). Focus, invalid and disabled win over it.",
+          "description": "Colour of the field edge (solid, outline) or fill (soft). Invalid and disabled win over it; focus keeps it and adds the ring.",
           "values": [
             "neutral",
             "success",
@@ -38263,7 +38021,7 @@
           "type": "'solid' | 'soft' | 'outline' | 'ghost'",
           "default": "outline",
           "required": false,
-          "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, surface.base while focused, on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
+          "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
           "values": [
             "solid",
             "soft",
@@ -38416,7 +38174,7 @@
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
             "default": "neutral",
             "required": false,
-            "description": "Colour of the field edge (solid, outline) or fill (soft). Focus, invalid and disabled win over it.",
+            "description": "Colour of the field edge (solid, outline) or fill (soft). Invalid and disabled win over it; focus keeps it and adds the ring.",
             "values": [
               "neutral",
               "success",
@@ -38429,7 +38187,7 @@
             "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
             "default": "outline",
             "required": false,
-            "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, surface.base while focused, on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
+            "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
             "values": [
               "solid",
               "soft",
@@ -38449,7 +38207,7 @@
             "info"
           ],
           "default": "neutral",
-          "description": "Colour of the field edge (solid, outline) or fill (soft). Focus, invalid and disabled win over it."
+          "description": "Colour of the field edge (solid, outline) or fill (soft). Invalid and disabled win over it; focus keeps it and adds the ring."
         },
         "variant": {
           "values": [
@@ -38459,7 +38217,7 @@
             "ghost"
           ],
           "default": "outline",
-          "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, surface.base while focused, on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4)."
+          "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4)."
         },
         "radius": {
           "values": [
@@ -38500,7 +38258,7 @@
         "notes": [
           "Wrap in Field so the label, hint and error are wired (aria-labelledby / aria-describedby).",
           "The trailing indicator and a leading icon are aria-hidden.",
-          "The focus edge is the field edge (focus-field on the box), not an outer ring."
+          "The focus ring is the standard one (--cs-focus) on the box, as Input and Textarea, with the edge the box rests on."
         ]
       },
       "flags": {
@@ -49233,7 +48991,7 @@
         {
           "id": "tag-input",
           "title": "Tag input",
-          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16\">\n  <Field label=\"Keywords\" hint=\"The agent uses keywords to find related frames.\">\n    <TagInput defaultValue={['pricing', 'checkout', 'dark mode']} placeholder=\"Add keyword\" />\n  </Field>\n</div>"
+          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16\">\n  <Field label=\"Keywords\" hint=\"The agent uses keywords to find related frames.\">\n    <TagInput defaultValue={['pricing', 'checkout', 'dark mode']} placeholder=\"Add keyword\" />\n  </Field>\n</div>"
         }
       ]
     },
@@ -50070,7 +49828,7 @@
         {
           "id": "textarea",
           "title": "Textarea with a counter",
-          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16\">\n  <Field label=\"Description\" count=\"58 / 200\" hint=\"Shown to the agent as guidance when it edits this component.\">\n    <Textarea maxLength={200} rows={3} defaultValue=\"Primary call to action. Use once per view, never stacked.\" />\n  </Field>\n</div>"
+          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16\">\n  <Field label=\"Description\" count=\"58 / 200\" hint=\"Shown to the agent as guidance when it edits this component.\">\n    <Textarea maxLength={200} rows={3} defaultValue=\"Primary call to action. Use once per view, never stacked.\" />\n  </Field>\n</div>"
         }
       ]
     },

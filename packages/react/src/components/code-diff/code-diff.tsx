@@ -2,7 +2,7 @@
 import { FileCode, Plus } from '../../icons/index.ts';
 import { Children, createContext, Fragment, isValidElement, useContext, useEffect, useRef, useState, type ComponentProps, type MouseEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { type BlockRadius2, type Size2, type Tone2, type Variant2 } from '../../lib/common-props.ts';
+import { type BlockRadius2, type Size2 } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
 import {
   codeDiffActions, codeDiffBody, codeDiffContent, codeDiffFilename, codeDiffHeader, codeDiffIcon, codeDiffLine,
@@ -53,8 +53,7 @@ export interface CodeDiffTokenProps extends ComponentProps<'span'> {
 }
 
 /**
- * variant is the card emphasis (outline, the default: the surface with the inset edge). tone colours the edge (outline,
- * subtle) or the face (soft). size steps the line height and the code type (default md: 20px). radius is the card corner
+ * variant is the card emphasis: outline (the default: the surface with the inset edge) or ghost. size steps the line height and the code type (default md: 20px). radius is the card corner
  * (BlockRadius2, default md).
  */
 export interface CodeDiffProps extends Omit<ComponentProps<'figure'>, 'children'> {
@@ -70,10 +69,8 @@ export interface CodeDiffProps extends Omit<ComponentProps<'figure'>, 'children'
   actions?: boolean;
   onReject?: (event: MouseEvent<HTMLButtonElement>) => void;
   onAccept?: (event: MouseEvent<HTMLButtonElement>) => void;
-  /** Colour of the card edge (outline, subtle) or face (soft). neutral is border. */
-  tone?: Tone2;
-  /** Card emphasis: outline (default), subtle, soft, solid or ghost. */
-  variant?: Variant2;
+  /** Card emphasis: outline (default) or ghost. */
+  variant?: 'outline' | 'ghost';
   /** Card corner radius (default md). */
   radius?: BlockRadius2;
   /** Line height and code type. */
@@ -95,7 +92,7 @@ function countKind(children: ReactNode, kind: CodeDiffKind): number {
 
 /** Review of agent-written code: file header with counts and Reject / Accept over unified diff lines. */
 export function CodeDiff({
-  filename, added, removed, actions = true, onReject, onAccept, tone, variant, radius, size, className, children, 'aria-label': ariaLabel, ...props
+  filename, added, removed, actions = true, onReject, onAccept, variant, radius, size, className, children, 'aria-label': ariaLabel, ...props
 }: CodeDiffProps) {
   const body = useRef<HTMLPreElement>(null);
   const [overflows, setOverflows] = useState(false);
@@ -113,7 +110,7 @@ export function CodeDiff({
   return (
     <figure
       data-slot="code-diff" aria-label={ariaLabel}
-      className={cn(codeDiffVariants({ variant, tone, size, radius }), className)}
+      className={cn(codeDiffVariants({ variant, size, radius }), className)}
       {...props}
     >
       <div data-slot="code-diff-header" className={codeDiffHeader()}>

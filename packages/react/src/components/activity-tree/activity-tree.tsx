@@ -4,7 +4,7 @@ import { useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { DotOrb } from '../../icons/dot-orb.tsx';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { cn } from '../../lib/cn.ts';
-import { type BlockRadius2, type Gap2, type Size2, type Tone2 } from '../../lib/common-props.ts';
+import { type BlockRadius2, type Gap2, type Size2 } from '../../lib/common-props.ts';
 import {
   activityCallGlyphVariants, activityCallVariants, activityChevronVariants, activityLabelVariants, activityListVariants, activityMetaVariants, activityNameVariants, activityOrbVariants,
   activityStepGlyphVariants, activityStepVariants, activityToggleVariants, activityTreeVariants, type ActivityVariant,
@@ -54,8 +54,6 @@ export interface ActivityTreeProps extends Omit<ComponentProps<'div'>, 'children
   'aria-label'?: string;
   /** Space between the rows: auto (the default) keeps them flush; a token sets none 0, xs 4, sm 8, md 12, lg 16, xl 24. */
   gap?: Gap2;
-  /** Colour of the box and of the call glyphs. neutral is grey; a status tone takes its wash (soft, subtle) or edge (outline). */
-  tone?: Tone2;
   /** Box emphasis: ghost (default) is the bare tree; soft, subtle and outline draw the box. */
   variant?: ActivityVariant;
   /** Corner radius of the box (md by default). */
@@ -66,10 +64,9 @@ export interface ActivityTreeProps extends Omit<ComponentProps<'div'>, 'children
 
 /** The plan as a tree with tool calls attached to the step that made them. Read-only. */
 export function ActivityTree({
-  nodes, worker, failedLabel = 'Failed', pendingLabel = 'Pending', skippedLabel = 'Skipped', gap, tone, variant, radius, size, bare = false, className, 'aria-label': ariaLabel = 'Agent activity', ...props
+  nodes, worker, failedLabel = 'Failed', pendingLabel = 'Pending', skippedLabel = 'Skipped', gap, variant, radius, size, bare = false, className, 'aria-label': ariaLabel = 'Agent activity', ...props
 }: ActivityTreeProps) {
   const busy = nodes.some(n => n.kind === 'step' && n.status === 'active');
-  const boxTone = tone ?? 'neutral';
   const listRef = useRef<HTMLUListElement>(null);
   // Rows of the first paint stay still; a row or the worker line that appears later rises in.
   const [firstPaint] = useState(() => new Set(nodes.map(n => n.id)));
@@ -88,7 +85,7 @@ export function ActivityTree({
   return (
     <div
       data-slot="activity-tree" aria-label={ariaLabel} aria-busy={busy || undefined}
-      className={cn(activityTreeVariants({ variant: bare ? 'ghost' : variant, tone: boxTone, radius }), className)}
+      className={cn(activityTreeVariants({ variant: bare ? 'ghost' : variant, radius }), className)}
       {...props}
     >
       <ul ref={listRef} data-slot="activity-tree-list" role="list" className={activityListVariants({ gap })}>
@@ -116,7 +113,7 @@ export function ActivityTree({
               </li>
             );
           }
-          const glyph = <span data-slot="activity-tree-call-glyph" aria-hidden className={cn(activityCallGlyphVariants({ tone: boxTone, failed: n.failed }))}>{n.failed ? <CircleAlert /> : n.unassigned ? <CircleHelp /> : <CallArrow />}</span>;
+          const glyph = <span data-slot="activity-tree-call-glyph" aria-hidden className={cn(activityCallGlyphVariants({ failed: n.failed }))}>{n.failed ? <CircleAlert /> : n.unassigned ? <CircleHelp /> : <CallArrow />}</span>;
           const name = <span data-slot="activity-tree-name" className={activityNameVariants({ size })}><span className="sr-only">{n.failed ? `Tool call ${failedLabel.toLowerCase()}` : 'Tool call'}: </span>{n.label}</span>;
           const meta = n.meta != null && <span data-slot="activity-tree-meta" className={cn(activityMetaVariants({ size }), n.failed && 'text-danger-text')}>{n.meta}</span>;
           // An unassigned call is the same row as any call, in run order (owner 2026-10-27); only its slot and glyph differ.

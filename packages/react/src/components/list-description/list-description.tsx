@@ -2,7 +2,7 @@
 import { Copy } from '../../icons/index.ts';
 import { createContext, useContext, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Variant2 } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
   listDescriptionAction, listDescriptionFrameVariants, listDescriptionRow, listDescriptionTerm, listDescriptionValue, listDescriptionValueText, listDescriptionVariants,
@@ -28,8 +28,6 @@ export interface ListDescriptionRowProps extends Omit<ComponentProps<'div'>, 'ch
 }
 
 export interface ListDescriptionProps extends ComponentProps<'dl'> {
-  /** Status colour of the surface edge or fill; neutral (default) is ink. */
-  tone?: Tone2;
   /** Surface emphasis: outline (default), subtle, soft, solid or ghost. */
   variant?: Variant2;
   /** Corner radius of the surface; unset keeps md. */
@@ -50,10 +48,10 @@ export interface ListDescriptionProps extends ComponentProps<'dl'> {
 /**
  * Label and value pairs on the grouped surface. Compose with ListDescriptionRow.
  */
-export function ListDescription({ tone, variant, radius, size, termWidth, flush = false, className, children, ...props }: ListDescriptionProps) {
+export function ListDescription({ variant, radius, size, termWidth, flush = false, className, children, ...props }: ListDescriptionProps) {
   return (
     <SizeContext.Provider value={size}>
-      <dl data-slot="list-description" className={cn(listDescriptionVariants({ tone, variant: variant ?? (flush ? 'ghost' : undefined), termWidth, flush }), listDescriptionFrameVariants({ radius: radius ?? (flush ? 'none' : undefined) }), className)} {...props}>
+      <dl data-slot="list-description" className={cn(listDescriptionVariants({ variant: variant ?? (flush ? 'ghost' : undefined), termWidth, flush }), listDescriptionFrameVariants({ radius: radius ?? (flush ? 'none' : undefined) }), className)} {...props}>
         {children}
       </dl>
     </SizeContext.Provider>

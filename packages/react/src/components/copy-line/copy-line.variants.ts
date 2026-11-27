@@ -26,14 +26,14 @@ const blockRadiusClass: Record<BlockRadius2, string> = {
   none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl',
 };
 
-/** CopyLine well: min height by field size, 12 inline padding at the start, 8 at the end (the copy button sits inside). */
+/** CopyLine well: min height by field size, 12 inline padding at the start and at the end (the copy button sits inside). */
 export const copyLineVariants = cva('flex min-w-0 items-center gap-8 font-ui text-text', {
   variants: {
     size: {
-      xs: 'min-h-field-xs ps-12 pe-8',
-      sm: 'min-h-field-sm ps-12 pe-8',
-      md: 'min-h-field-md ps-12 pe-8',
-      lg: 'min-h-field-lg ps-12 pe-8',
+      xs: 'min-h-field-xs ps-12 pe-12',
+      sm: 'min-h-field-sm ps-12 pe-12',
+      md: 'min-h-field-md ps-12 pe-12',
+      lg: 'min-h-field-lg ps-12 pe-12',
     },
     variant: wellFace,
     radius: radius2Class,

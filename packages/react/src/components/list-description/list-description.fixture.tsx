@@ -11,7 +11,7 @@ export default defineFixture({
     return (
       <ListDescription {...rest}>
         <ListDescriptionRow term="Workspace ID" mono={mono} copyValue={copyValue ?? 'ws_8f2a91c4'} onCopy={onCopy}>ws_8f2a91c4</ListDescriptionRow>
-        <ListDescriptionRow term="Plan">Team · billed yearly</ListDescriptionRow>
+        <ListDescriptionRow term="Plan">Team, billed yearly</ListDescriptionRow>
         <ListDescriptionRow term="Default theme">{theme}</ListDescriptionRow>
         <ListDescriptionRow term="Created">Mar 14, 2026 by Mina Kang</ListDescriptionRow>
       </ListDescription>
@@ -22,7 +22,7 @@ export default defineFixture({
       <div className="mx-auto w-full max-w-[calc(var(--spacing)*480)] py-[1em] text-body">
         <ListDescription>
           <ListDescriptionRow term="Workspace ID" mono copyValue="ws_8f2a91c4">ws_8f2a91c4</ListDescriptionRow>
-          <ListDescriptionRow term="Plan">Team · billed yearly</ListDescriptionRow>
+          <ListDescriptionRow term="Plan">Team, billed yearly</ListDescriptionRow>
           <ListDescriptionRow term="Default theme">{theme}</ListDescriptionRow>
           <ListDescriptionRow term="Created">Mar 14, 2026 by Mina Kang</ListDescriptionRow>
         </ListDescription>

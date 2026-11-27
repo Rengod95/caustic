@@ -17,8 +17,7 @@ export default defineSpec({
     { name: 'action', el: 'div', parent: 'row', required: false, description: 'Third column, holding one IconButton xs (copy). Opacity 0 until the row is hovered or has focus inside; always visible on devices without hover. An empty third column is kept on rows without an action so the value column stays aligned.' },
   ],
   variants: {
-    tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Status colour of the surface (D8). neutral (default) is ink. A status tone colours the edge (outline, solid) or the face (soft, subtle). Terms, values and dividers keep their colours.' },
-    variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost'], default: 'outline', description: 'Surface emphasis, strongest first (D8 2-1). outline (default) = the List surface: surface fill with a border-subtle hairline (hued: tone edge); subtle = soft face with a 1px inside edge (neutral: border); soft = soft face (neutral: surface-muted), no edge; solid = surface, no edge (hued: tone edge); ghost = no fill or edge (the row dividers stay).' },
+    variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost'], default: 'outline', description: 'Surface emphasis, strongest first (D8 2-1). outline (default) = the List surface: surface fill with a border-subtle hairline; subtle = soft face with a 1px inside border; soft = soft face (surface-muted), no edge; solid = surface, no edge; ghost = no fill or edge (the row dividers stay). The component has no tone.' },
     radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'md', description: 'Corner radius of the surface (BlockRadius2: a container takes no full corner, D8). Unset keeps md, as List.' },
     termWidth: { values: ['auto', 'sm', 'md', 'lg'], default: 'auto', description: 'Width of the term column (one-off axis, not in the D8 table yet; owner to confirm the name). auto = 140 (size-list-term); sm 96, md 128, lg 160, built from space tokens. Below 480px the term still sits on its own line.' },
   },
@@ -27,7 +26,6 @@ export default defineSpec({
     hover: { pseudo: ['hover'], target: 'row' },
   },
   props: {
-    tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Status colour of the surface edge or fill.' },
     variant: { type: "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'", default: 'outline', description: 'Surface emphasis.' },
     radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'md', description: 'Surface radius; unset keeps md.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Whole-row size: minimum height 32 · 36 · 44 · 52, inline padding 12 · 12 · 14 · 16, the padding above and below the separator 4 · 6 · 8 · 12 and type small (medium) · body · body · body (medium). The separator spacing grows with the row. Mono values keep mono.' },
@@ -51,9 +49,7 @@ export default defineSpec({
     { slot: 'action', expect: { opacity: 0 } },
     { slot: 'row', when: { state: 'hover' }, expect: { bg: 'fill-hover' }, note: 'Hover band (owner 2026-10-28): the whole row width, so the term and its value read as one pair on a wide list; the surface clips it at the corners.' },
     { slot: 'action', when: { state: 'hover' }, expect: { opacity: 1 } },
-    { slot: 'root', when: { variant: 'outline', tone: 'success' }, expect: { edge: 'success-edge' } },
-    { slot: 'root', when: { variant: 'subtle' }, expect: { bg: 'surface-muted', edge: 'border' }, note: 'Neutral subtle: the soft face with a 1px inside border. Hued subtle takes the tone wash and edge.' },
-    { slot: 'root', when: { variant: 'soft', tone: 'info' }, expect: { bg: 'info-wash' } },
+    { slot: 'root', when: { variant: 'subtle' }, expect: { bg: 'surface-muted', edge: 'border' }, note: 'Neutral subtle: the soft face with a 1px inside border.' },
     { slot: 'root', when: { variant: 'solid' }, expect: { bg: 'surface' } },
     { slot: 'root', when: { variant: 'ghost' }, expect: { bg: 'transparent' }, note: 'No fill and no edge; the row dividers stay.' },
     { slot: 'root', when: { radius: 'lg' }, expect: { radius: 'lg' } },
@@ -88,7 +84,7 @@ export default defineSpec({
   usage: [
     'Use for facts about one object (an ID, plan, owner or date): one term and one value per row. Use Table for a long sheet of records and Field for facts the person edits.',
     'Set mono on an identifier or hash and copyValue on its row, so the copy button appears on hover.',
-    'Keep the default outline variant and the neutral tone. Use a status tone only when the object carries that status.',
+    'Keep the default outline variant; the list has no tone.',
     'Use subtle when a soft surface needs a boundary, for example on a tinted panel; soft has no edge.',
     'Use ghost to set the rows on a page with no surface; the dividers stay.',
     'Use flush for a settings page: the rows sit on the page with no surface, corner or inline padding; add termWidth sm or md when the terms are short.',

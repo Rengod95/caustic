@@ -1,42 +1,19 @@
 import { cva } from 'class-variance-authority';
-import { subtleEdgeClass } from '../../lib/common-props.ts';
 
-// The card: clipped, mono voice (P4). Foundation 2.0 (D8). variant is the card emphasis: outline (the default) is the surface
-// with a 1px inset edge in the tone (neutral: border-subtle); subtle is the soft face with the same edge drawn in the tone
-// (neutral: border); soft is the track (fill-pressed) or the tone wash, no edge; solid is the raised surface, no edge; ghost
-// has neither. tone colours the edge (outline, subtle) or the face (soft). radius is the card corner (BlockRadius2, md by
-// default). size steps the line height and the code type. The diff tints are status washes: success for added, danger
-// for removed, the sign in the matching text colour. Radius and shadow are applied by CodeDiff after these classes.
+// The card: clipped, mono voice (P4). variant is the card emphasis and has two values: outline (the default) is the surface with
+// a 1px inset border-subtle edge; ghost has neither fill nor edge. The card has no tone. radius is the card corner
+// (BlockRadius2, md by default). size steps the line height and the code type. The diff tints are status washes: success for
+// added, danger for removed, the sign in the matching text colour. Radius and shadow are applied by CodeDiff after these classes.
 export const codeDiffVariants = cva('m-0 max-w-full min-w-0 overflow-hidden font-mono text-text', {
   variants: {
     variant: {
-      solid: 'bg-surface-raised [--code-diff-edge:transparent]',
-      subtle: '',
-      soft: 'bg-fill-pressed [--code-diff-edge:transparent]',
-      outline: 'bg-surface',
+      outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] [--code-diff-edge:var(--cs-color-border-subtle)]',
       ghost: 'bg-transparent [--code-diff-edge:transparent]',
     },
-    tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     size: { xs: 'font-mono text-code-sm', sm: 'font-mono text-code-sm', md: 'font-mono text-code', lg: 'font-mono text-code' },
     radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' },
   },
-  compoundVariants: [
-    { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] [--code-diff-edge:var(--cs-color-border-subtle)]' },
-    { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)] [--code-diff-edge:var(--cs-color-success-edge)]' },
-    { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)] [--code-diff-edge:var(--cs-color-warning-edge)]' },
-    { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] [--code-diff-edge:var(--cs-color-danger-edge)]' },
-    { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)] [--code-diff-edge:var(--cs-color-info-edge)]' },
-    { variant: 'subtle', tone: 'neutral', className: `bg-fill-pressed ${subtleEdgeClass.neutral} [--code-diff-edge:var(--cs-color-border)]` },
-    { variant: 'subtle', tone: 'success', className: `bg-success-wash ${subtleEdgeClass.success} [--code-diff-edge:var(--cs-color-success-edge)]` },
-    { variant: 'subtle', tone: 'warning', className: `bg-warning-wash ${subtleEdgeClass.warning} [--code-diff-edge:var(--cs-color-warning-edge)]` },
-    { variant: 'subtle', tone: 'danger', className: `bg-danger-wash ${subtleEdgeClass.danger} [--code-diff-edge:var(--cs-color-danger-edge)]` },
-    { variant: 'subtle', tone: 'info', className: `bg-info-wash ${subtleEdgeClass.info} [--code-diff-edge:var(--cs-color-info-edge)]` },
-    { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
-  ],
-  defaultVariants: { variant: 'outline', tone: 'neutral', size: 'md', radius: 'md' },
+  defaultVariants: { variant: 'outline', size: 'md', radius: 'md' },
 });
 
 /** The header: a raised control band (surface.raised over the hairline) so the file name and review actions read apart from

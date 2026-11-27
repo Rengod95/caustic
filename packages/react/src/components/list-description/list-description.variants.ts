@@ -2,23 +2,22 @@ import { cva } from 'class-variance-authority';
 import { radius2Class, subtleEdgeClass } from '../../lib/common-props.ts';
 
 // Foundation 2.0 (D8). The inline surface is the List surface: a surface fill with a 1px inset border-subtle hairline, no
-// elevation, never glass (P1). The variant is the surface emphasis and the tone its colour (D8 2-1):
-//   solid    surface, no edge (hued: the tone edge)
-//   subtle   soft face with a 1px inside edge (neutral: border)
-//   soft     soft face (neutral: surface-muted), no edge
-//   outline  surface with the hairline (hued: the tone edge); the default
+// elevation, never glass (P1). The variant is the surface emphasis; the component has no tone:
+//   solid    surface, no edge
+//   subtle   soft face with a 1px inside edge (border)
+//   soft     soft face (surface-muted), no edge
+//   outline  surface with the hairline; the default
 //   ghost    no fill or edge; the row dividers stay
 // size grows the whole row (minimum height and the padding above and below its separator), not only the text.
 
-/** The surface. Its face and edge come from variant × tone; each combination sets one face and at most one edge. */
+/** The surface. Each variant sets one face and at most one edge. */
 export const listDescriptionVariants = cva('m-0 grid w-full overflow-hidden font-ui text-text', {
   variants: {
-    tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     variant: {
       solid: 'bg-surface',
-      subtle: '',
-      soft: '',
-      outline: 'bg-surface',
+      subtle: ['bg-surface-muted', subtleEdgeClass.neutral],
+      soft: 'bg-surface-muted',
+      outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
       ghost: 'bg-transparent',
     },
     // The term column width (--cs-size-list-term, 140 by default). sm 96 · md 128 · lg 160, built from the space tokens.
@@ -31,32 +30,7 @@ export const listDescriptionVariants = cva('m-0 grid w-full overflow-hidden font
     // flush: the rows lose their inline padding so the term lines up with the surrounding page content (settings screens).
     flush: { true: '[&_[data-slot=list-description-row]]:px-0', false: '' },
   },
-  compoundVariants: [
-    // solid × tone: the surface with a tone edge
-    { variant: 'solid', tone: 'success', className: subtleEdgeClass.success },
-    { variant: 'solid', tone: 'warning', className: subtleEdgeClass.warning },
-    { variant: 'solid', tone: 'danger', className: subtleEdgeClass.danger },
-    { variant: 'solid', tone: 'info', className: subtleEdgeClass.info },
-    // subtle × tone: the soft face with a 1px inside edge
-    { variant: 'subtle', tone: 'neutral', className: ['bg-surface-muted', subtleEdgeClass.neutral] },
-    { variant: 'subtle', tone: 'success', className: ['bg-success-wash', subtleEdgeClass.success] },
-    { variant: 'subtle', tone: 'warning', className: ['bg-warning-wash', subtleEdgeClass.warning] },
-    { variant: 'subtle', tone: 'danger', className: ['bg-danger-wash', subtleEdgeClass.danger] },
-    { variant: 'subtle', tone: 'info', className: ['bg-info-wash', subtleEdgeClass.info] },
-    // soft × tone: the soft face, no edge
-    { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
-    // outline × tone: the List hairline (neutral) or the tone edge
-    { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]' },
-    { variant: 'outline', tone: 'success', className: subtleEdgeClass.success },
-    { variant: 'outline', tone: 'warning', className: subtleEdgeClass.warning },
-    { variant: 'outline', tone: 'danger', className: subtleEdgeClass.danger },
-    { variant: 'outline', tone: 'info', className: subtleEdgeClass.info },
-  ],
-  defaultVariants: { tone: 'neutral', variant: 'outline', termWidth: 'auto', flush: false },
+  defaultVariants: { variant: 'outline', termWidth: 'auto', flush: false },
 });
 
 /** Radius of the surface (BlockRadius2), applied after its classes. Unset keeps md, the List surface corner. */

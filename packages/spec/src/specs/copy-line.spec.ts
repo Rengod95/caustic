@@ -9,7 +9,7 @@ export default defineSpec({
   description: 'Two components in one folder, drawn as one well. CopyLine is a single piece: a sunken well with the text in mono (it never wraps and scrolls sideways) and a copy IconButton xs at the end. CodeBlock is the same well with several lines, a maximum height with vertical scroll, and the copy button floating at the top right. After a copy both show Check and the copied label for 1.5 seconds, and a visually hidden live region announces it. There is no solid variant: an ink well would hide the mono text.',
   role: null,
   slots: [
-    { name: 'root', el: 'div', description: 'CopyLine: the well. Flex row, centred on the line (items-center). Minimum height 32, 36, 40 or 44 by size (the field family). Padding 12 at the start and 8 at the end, where the copy button sits. Corner radius md by default; full is allowed.' },
+    { name: 'root', el: 'div', description: 'CopyLine: the well. Flex row, centred on the line (items-center). Minimum height 32, 36, 40 or 44 by size (the field family). Padding 12 at the start and 12 at the end, where the copy button sits (the trailing inset matches the leading one). Corner radius md by default; full is allowed.' },
     { name: 'text', el: 'code', parent: 'root', description: 'The command or URL. Mono: text-code, or text-code-sm at xs and sm. Never wraps (whitespace pre). Flex 1, min-width 0, overflow-x auto: it scrolls sideways. tabIndex 0, so a keyboard user can scroll it.' },
     { name: 'button', el: 'button', parent: 'root', description: 'Copy IconButton xs, ghost: a 24px square at the end, centred in the well. aria-label is copyLabel, and copiedLabel after a copy. Its icon is Copy, then Check for 1.5 seconds.' },
     { name: 'status', el: 'span', parent: 'root', description: 'Visually hidden live region (role status). Holds copiedLabel after a copy and is empty otherwise. Always rendered, so the first copy is announced. CodeBlock has the same span.' },
@@ -37,7 +37,7 @@ export default defineSpec({
     onCopy: { payload: 'string', when: 'the copy button is activated; the argument is the text. The component also writes the text to the clipboard when the API is available.' },
   },
   styles: [
-    { slot: 'root', expect: { bg: 'bg-sunken', radius: 'md', minHeight: 'field-md', padStart: 12, padEnd: 8, gap: 8, fg: 'text' }, note: 'CopyLine: the sunken well. soft has no edge; the face is the boundary.' },
+    { slot: 'root', expect: { bg: 'bg-sunken', radius: 'md', minHeight: 'field-md', padStart: 12, padEnd: 12, gap: 8, fg: 'text' }, note: 'CopyLine: the sunken well. soft has no edge; the face is the boundary.' },
     { slot: 'root', when: { size: 'xs' }, expect: { minHeight: 'field-xs' } },
     { slot: 'root', when: { size: 'sm' }, expect: { minHeight: 'field-sm' } },
     { slot: 'root', when: { size: 'lg' }, expect: { minHeight: 'field-lg' } },
