@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['input.pick', 'navigation.global'],
   placement: ['overlay', 'page'],
   keywords: ['command menu', 'command k', 'quick open', 'spotlight', 'action search', 'palette'],
-  pairs: ['kbd', 'app-shell', 'dialog', 'combobox'],
+  pairs: ['kbd', 'dialog', 'combobox'],
   consider: [
     { id: 'combobox', when: 'the person picks one value for a field rather than running a command' },
     { id: 'menu', when: 'the commands are few and belong to one trigger or one object' },

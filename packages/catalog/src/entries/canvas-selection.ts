@@ -7,9 +7,8 @@ export default defineEntry({
   alsoFits: ['canvas.control'],
   placement: ['canvas'],
   keywords: ['bounding box', 'transform handles', 'marquee', 'rubber band', 'hover outline', 'resize handles', 'size chip'],
-  pairs: ['canvas-artboard', 'floating-bar', 'canvas-guide', 'canvas-ruler', 'agent-work-area', 'canvas-hint'],
+  pairs: ['floating-bar', 'canvas-guide', 'canvas-ruler', 'canvas-hint'],
   consider: [
-    { id: 'agent-work-area', when: 'the agent, not the person, is working on the object' },
   ],
   guidance: [
     'Positions are px from a positioned host; give the host an explicit size, since every overlay is absolute.',

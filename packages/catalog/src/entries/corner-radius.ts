@@ -6,7 +6,7 @@ export default defineEntry({
   roles: ['property.editor', 'input.number'],
   placement: ['inspector'],
   keywords: ['border radius', 'rounded corners', 'squircle', 'smoothing', 'corner shape'],
-  pairs: ['position-size', 'inspector-panel', 'stroke-editor'],
+  pairs: ['position-size', 'side-panel', 'stroke-editor'],
   consider: [
     { id: 'number-field', when: 'a single radius value is all that is needed' },
   ],

@@ -1,13 +1,13 @@
 import { cva } from 'class-variance-authority';
 
 /**
- * A titled stack is an InspectorSection (its padding, gap and bottom rule follow the panel size). Common props (owner
+ * A titled stack is a padded section with a hairline under it (none on the last one). Common props (owner
  * 2026-10-26), unset = today: variant ghost (default) is the bare section (a hue colours the title); solid puts it on
  * surface.raised (a hue adds its border 6 edge), soft on the tone's soft 3, outline draws the tone's border 6 edge. radius
  * and shadow shape that panel. size sets the section rhythm itself: xs 8 / 6 · sm 10 / 8 · lg 16 / 12 (padding / gap);
- * md (default) keeps the panel's rhythm.
+ * md (default) is 12 / 8.
  */
-export const propertyStackVariants = cva('', {
+export const propertyStackVariants = cva('grid content-start gap-8 border-b border-border-subtle bg-inherit p-12 last:border-b-0', {
   variants: {
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     variant: { solid: '', soft: '', outline: '', ghost: '' },
@@ -78,7 +78,7 @@ export const propertyStackListVariants = cva('', {
   defaultVariants: { kind: 'paint', bare: false, size: 'md' },
 });
 
-/** The section title in the inspector caption style (owner 2026-10-28, as InspectorSectionHeader): uppercase caption type
+/** The section title in the inspector caption style (owner 2026-10-28): uppercase caption type
  *  with the caption tracking, text.tertiary, at every size; a ghost hued stack colours it with the tone text. */
 export const propertyStackTitleVariants = cva('text-caption font-medium uppercase text-text-tertiary');
 

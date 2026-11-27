@@ -54,11 +54,11 @@ export type Role = keyof typeof roles;
 export const roleIds = Object.keys(roles) as [Role, ...Role[]];
 
 export const placements = {
-  titlebar: 'The app titlebar band (AppShellTitlebar).',
-  start: 'The start side panel: navigation, layers, files (AppShellStart).',
-  stage: 'The main work surface (AppShellStage).',
-  end: 'The end side panel: inspector, agent conversation (AppShellEnd).',
-  overlay: 'Floating over the stage or the page (AppShellOverlay, popovers, dialogs).',
+  titlebar: 'The app titlebar band.',
+  start: 'The start side panel: navigation, layers, files.',
+  stage: 'The main work surface.',
+  end: 'The end side panel: inspector, agent conversation.',
+  overlay: 'Floating over the stage or the page (popovers, dialogs).',
   canvas: 'Inside the design canvas, in canvas coordinates.',
   toolbar: 'Inside a toolbar or a floating bar.',
   inspector: 'Inside an inspector panel section.',

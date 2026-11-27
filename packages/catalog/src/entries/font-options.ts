@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['choice.multi'],
   placement: ['inspector', 'overlay'],
   keywords: ['variable font', 'opentype', 'font features', 'ligatures', 'tabular numbers', 'font axes', 'typography'],
-  pairs: ['text-properties', 'inspector-panel', 'combobox'],
+  pairs: ['text-properties', 'side-panel', 'combobox'],
   consider: [
     { id: 'text-properties', when: 'editing weight, size, spacing and alignment of the text layer' },
   ],

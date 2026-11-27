@@ -2,14 +2,11 @@
 import type { SpecInput } from '../schema.ts';
 import accordion from './accordion.spec.ts';
 import activityTree from './activity-tree.spec.ts';
-import agentCursor from './agent-cursor.spec.ts';
 import agentRequest from './agent-request.spec.ts';
-import agentWorkArea from './agent-work-area.spec.ts';
 import alert from './alert.spec.ts';
 import aliasChain from './alias-chain.spec.ts';
 import alignmentPad from './alignment-pad.spec.ts';
 import angleDial from './angle-dial.spec.ts';
-import appShell from './app-shell.spec.ts';
 import appTile from './app-tile.spec.ts';
 import autoLayout from './auto-layout.spec.ts';
 import avatar from './avatar.spec.ts';
@@ -18,7 +15,6 @@ import breadcrumb from './breadcrumb.spec.ts';
 import button from './button.spec.ts';
 import buttonGroup from './button-group.spec.ts';
 import calendar from './calendar.spec.ts';
-import canvasArtboard from './canvas-artboard.spec.ts';
 import canvasComment from './canvas-comment.spec.ts';
 import canvasGuide from './canvas-guide.spec.ts';
 import canvasHint from './canvas-hint.spec.ts';
@@ -34,7 +30,6 @@ import chip from './chip.spec.ts';
 import choiceGroup from './choice-group.spec.ts';
 import choiceTiles from './choice-tiles.spec.ts';
 import codeDiff from './code-diff.spec.ts';
-import codeRealization from './code-realization.spec.ts';
 import colorPicker from './color-picker.spec.ts';
 import colorTile from './color-tile.spec.ts';
 import colorWell from './color-well.spec.ts';
@@ -44,30 +39,22 @@ import compareView from './compare-view.spec.ts';
 import composer from './composer.spec.ts';
 import constraintsControl from './constraints-control.spec.ts';
 import contextAnalytics from './context-analytics.spec.ts';
-import contrastInsight from './contrast-insight.spec.ts';
 import copyLine from './copy-line.spec.ts';
 import cornerRadius from './corner-radius.spec.ts';
 import datePicker from './date-picker.spec.ts';
 import dialog from './dialog.spec.ts';
 import easingCurve from './easing-curve.spec.ts';
-import effectEditor from './effect-editor.spec.ts';
 import emptyState from './empty-state.spec.ts';
-import exportControls from './export-controls.spec.ts';
-import expressionEditor from './expression-editor.spec.ts';
 import field from './field.spec.ts';
 import fileUpload from './file-upload.spec.ts';
 import floatingBar from './floating-bar.spec.ts';
 import fontOptions from './font-options.spec.ts';
-import foundationToolbar from './foundation-toolbar.spec.ts';
 import frameLabel from './frame-label.spec.ts';
 import gradientEditor from './gradient-editor.spec.ts';
 import gridTracks from './grid-tracks.spec.ts';
 import iconButton from './icon-button.spec.ts';
-import imageFill from './image-fill.spec.ts';
-import importPanel from './import-panel.spec.ts';
 import input from './input.spec.ts';
 import inspectorBindings from './inspector-bindings.spec.ts';
-import inspectorPanel from './inspector-panel.spec.ts';
 import kbd from './kbd.spec.ts';
 import layerTree from './layer-tree.spec.ts';
 import list from './list.spec.ts';
@@ -77,8 +64,6 @@ import listRowButton from './list-row-button.spec.ts';
 import loadingIndicator from './loading-indicator.spec.ts';
 import menu from './menu.spec.ts';
 import message from './message.spec.ts';
-import motionTimeline from './motion-timeline.spec.ts';
-import nodeGraph from './node-graph.spec.ts';
 import numberField from './number-field.spec.ts';
 import numberStepper from './number-stepper.spec.ts';
 import otpInput from './otp-input.spec.ts';
@@ -108,7 +93,6 @@ import slider from './slider.spec.ts';
 import stackRow from './stack-row.spec.ts';
 import stepper from './stepper.spec.ts';
 import strokeEditor from './stroke-editor.spec.ts';
-import suggestions from './suggestions.spec.ts';
 import switch_ from './switch.spec.ts';
 import systemRow from './system-row.spec.ts';
 import table from './table.spec.ts';
@@ -122,7 +106,6 @@ import timeline from './timeline.spec.ts';
 import toast from './toast.spec.ts';
 import toggleGroup from './toggle-group.spec.ts';
 import tokenDiff from './token-diff.spec.ts';
-import tokenGraph from './token-graph.spec.ts';
 import toolCall from './tool-call.spec.ts';
 import tooltip from './tooltip.spec.ts';
 import wellCard from './well-card.spec.ts';
@@ -130,14 +113,11 @@ import wellCard from './well-card.spec.ts';
 export const registry: Record<string, SpecInput> = {
   'accordion': accordion,
   'activity-tree': activityTree,
-  'agent-cursor': agentCursor,
   'agent-request': agentRequest,
-  'agent-work-area': agentWorkArea,
   'alert': alert,
   'alias-chain': aliasChain,
   'alignment-pad': alignmentPad,
   'angle-dial': angleDial,
-  'app-shell': appShell,
   'app-tile': appTile,
   'auto-layout': autoLayout,
   'avatar': avatar,
@@ -146,7 +126,6 @@ export const registry: Record<string, SpecInput> = {
   'button': button,
   'button-group': buttonGroup,
   'calendar': calendar,
-  'canvas-artboard': canvasArtboard,
   'canvas-comment': canvasComment,
   'canvas-guide': canvasGuide,
   'canvas-hint': canvasHint,
@@ -162,7 +141,6 @@ export const registry: Record<string, SpecInput> = {
   'choice-group': choiceGroup,
   'choice-tiles': choiceTiles,
   'code-diff': codeDiff,
-  'code-realization': codeRealization,
   'color-picker': colorPicker,
   'color-tile': colorTile,
   'color-well': colorWell,
@@ -172,30 +150,22 @@ export const registry: Record<string, SpecInput> = {
   'composer': composer,
   'constraints-control': constraintsControl,
   'context-analytics': contextAnalytics,
-  'contrast-insight': contrastInsight,
   'copy-line': copyLine,
   'corner-radius': cornerRadius,
   'date-picker': datePicker,
   'dialog': dialog,
   'easing-curve': easingCurve,
-  'effect-editor': effectEditor,
   'empty-state': emptyState,
-  'export-controls': exportControls,
-  'expression-editor': expressionEditor,
   'field': field,
   'file-upload': fileUpload,
   'floating-bar': floatingBar,
   'font-options': fontOptions,
-  'foundation-toolbar': foundationToolbar,
   'frame-label': frameLabel,
   'gradient-editor': gradientEditor,
   'grid-tracks': gridTracks,
   'icon-button': iconButton,
-  'image-fill': imageFill,
-  'import-panel': importPanel,
   'input': input,
   'inspector-bindings': inspectorBindings,
-  'inspector-panel': inspectorPanel,
   'kbd': kbd,
   'layer-tree': layerTree,
   'list': list,
@@ -205,8 +175,6 @@ export const registry: Record<string, SpecInput> = {
   'loading-indicator': loadingIndicator,
   'menu': menu,
   'message': message,
-  'motion-timeline': motionTimeline,
-  'node-graph': nodeGraph,
   'number-field': numberField,
   'number-stepper': numberStepper,
   'otp-input': otpInput,
@@ -236,7 +204,6 @@ export const registry: Record<string, SpecInput> = {
   'stack-row': stackRow,
   'stepper': stepper,
   'stroke-editor': strokeEditor,
-  'suggestions': suggestions,
   'switch': switch_,
   'system-row': systemRow,
   'table': table,
@@ -250,7 +217,6 @@ export const registry: Record<string, SpecInput> = {
   'toast': toast,
   'toggle-group': toggleGroup,
   'token-diff': tokenDiff,
-  'token-graph': tokenGraph,
   'tool-call': toolCall,
   'tooltip': tooltip,
   'well-card': wellCard,

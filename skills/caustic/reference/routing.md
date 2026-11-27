@@ -59,7 +59,7 @@ snapshot for orientation; when it disagrees with the CLI, the CLI wins.
 | `canvas.annotation` | Marks drawn over the canvas: selection, guides, rulers, comments, labels, hints. |
 | `canvas.control` | Controls floating over the canvas: zoom, floating bars. |
 
-Placements say where a component usually sits: `titlebar`, `start`, `stage`, `end`, `overlay` (the app-shell
+Placements say where a component usually sits: `titlebar`, `start`, `stage`, `end`, `overlay` (the app frame
 regions, see [composition.md](composition.md)), and `canvas`, `toolbar`, `inspector`, `transcript`, `form`, `card`,
 `page`, `inline`. Filter by them with `caustic list --placement <p>`.
 
@@ -107,7 +107,7 @@ Field meanings:
 4. **Prefer the specific over the generic.** A `PolicyFindings` list beats a `List` of hand-made rows for findings;
    a `CardStat` beats a `Card` with a big number. A generic container is the fallback, not the start.
 5. **Prefer composition over assembly.** If a component already composes the pieces (a `Composer` with chips and a
-   mode switch, an `InspectorPanel` with sections), use it rather than arranging the pieces yourself.
+   mode switch, a `PropertyStack` with its rows), use it rather than arranging the pieces yourself.
 6. **Agent things get agent components.** Anything the agent says, plans, asks or touches has its own role family
    (`agent.*`). Use those instead of restyling a generic component in agent colours.
 

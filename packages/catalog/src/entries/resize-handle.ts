@@ -6,7 +6,7 @@ export default defineEntry({
   roles: ['layout.structure'],
   placement: ['start', 'end', 'stage'],
   keywords: ['splitter', 'gutter', 'sash', 'pane resizer', 'drag handle', 'split view'],
-  pairs: ['side-panel', 'app-shell'],
+  pairs: ['side-panel'],
   consider: [
     { id: 'separator', when: 'the line only divides and is never dragged' },
     { id: 'side-panel', when: 'you need a whole resizable panel; it already includes the handle' },

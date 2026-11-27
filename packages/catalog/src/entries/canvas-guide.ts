@@ -6,7 +6,7 @@ export default defineEntry({
   roles: ['canvas.annotation'],
   placement: ['canvas'],
   keywords: ['smart guides', 'snapping', 'redline', 'spacing', 'alignment line', 'measurement', 'distance'],
-  pairs: ['canvas-ruler', 'canvas-selection', 'canvas-artboard'],
+  pairs: ['canvas-ruler', 'canvas-selection'],
   consider: [
     { id: 'canvas-ruler', when: 'people need the scale along the canvas edge rather than a line across it' },
   ],

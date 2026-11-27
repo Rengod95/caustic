@@ -42,7 +42,7 @@ export interface CanvasSelectionProps extends Omit<ComponentProps<'div'>, 'child
 
 /**
  * The human selection on the canvas, and the other rects a person draws there (hover ring, marquee, draw ghost). Accent
- * by default, never spectrum, so a person is distinct from agent work (see AgentWorkArea). Drawn for pointer use: aria-hidden.
+ * by default, never spectrum, so a person's selection stays distinct from any other mark. Drawn for pointer use: aria-hidden.
  */
 export function CanvasSelection({
   mode = 'select', handles = 'all', rotate = false, label, children, tone, variant, radius, objectRadius, shadow, size, rect, dragging = false, onHandlePointerDown, className, style, ...props

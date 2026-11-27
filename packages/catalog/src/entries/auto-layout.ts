@@ -6,7 +6,7 @@ export default defineEntry({
   roles: ['property.panel', 'property.editor'],
   placement: ['inspector', 'end'],
   keywords: ['flexbox', 'stack layout', 'autolayout', 'spacing', 'padding', 'gap', 'frame layout', 'layout grid'],
-  pairs: ['inspector-panel', 'position-size', 'constraints-control'],
+  pairs: ['side-panel', 'position-size', 'constraints-control'],
   consider: [
     { id: 'alignment-pad', when: 'only the alignment pick is needed, not the whole layout section' },
     { id: 'grid-tracks', when: 'editing grid columns or rows outside a full layout section' },

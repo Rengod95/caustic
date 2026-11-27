@@ -6,7 +6,7 @@ export default defineEntry({
   roles: ['input.color', 'property.editor'],
   placement: ['inspector'],
   keywords: ['fill', 'fill color', 'color row', 'solid paint', 'color field', 'opacity'],
-  pairs: ['color-picker', 'property-stack', 'stroke-editor', 'effect-editor'],
+  pairs: ['color-picker', 'property-stack', 'stroke-editor'],
   consider: [
     { id: 'property-stack', when: 'a layer has several paints with order and visibility' },
     { id: 'color-well', when: 'only the swatch is needed' },

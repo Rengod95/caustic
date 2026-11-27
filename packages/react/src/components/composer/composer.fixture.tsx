@@ -1,7 +1,7 @@
 import { Contrast, FileCode, Frame, Image, SwatchBook, WandSparkles } from '../../icons/index.ts';
 import { defineFixture } from '../../lib/fixture.ts';
 import { Chip } from '../chip/chip.tsx';
-import { Suggestions, SuggestionsItem } from '../suggestions/suggestions.tsx';
+import { Button } from '../button/index.ts';
 import { Composer } from './composer.tsx';
 
 const noop = () => {};
@@ -29,11 +29,11 @@ export default defineFixture({
     composer: () => (
       <div className="grid gap-14">
         <Composer {...labels} context={chips} defaultValue={text} modelLabel="Claude · Deep" usage={42} onAttach={noop} />
-        <Suggestions>
-          <SuggestionsItem icon={<WandSparkles />} hint="from current theme">Generate 3 hero variants</SuggestionsItem>
-          <SuggestionsItem icon={<Contrast />} hint="all frames · 3 themes">Audit contrast</SuggestionsItem>
-          <SuggestionsItem icon={<FileCode />} hint="Tailwind tokens">Export to React</SuggestionsItem>
-        </Suggestions>
+        <div className="flex flex-wrap gap-8">
+          <Button variant="outline" size="sm" iconStart={<WandSparkles />}>Generate 3 hero variants</Button>
+          <Button variant="outline" size="sm" iconStart={<Contrast />}>Audit contrast</Button>
+          <Button variant="outline" size="sm" iconStart={<FileCode />}>Export to React</Button>
+        </div>
       </div>
     ),
     // Optional parts that the default composition leaves out: the mode control, and the usage ring near the limit.

@@ -3,7 +3,7 @@ import { defineRecipe } from '../schema.ts';
 export default defineRecipe({
   id: 'theme-editor',
   title: 'Theme and token editor',
-  intent: 'Pick a theme, inspect how tokens resolve, edit colours and bindings, and review and export the change.',
+  intent: 'Pick a theme, inspect how tokens resolve, edit colours and bindings, and review the change.',
   regions: [
     {
       placement: 'start',
@@ -13,21 +13,21 @@ export default defineRecipe({
     },
     {
       placement: 'stage',
-      purpose: 'The token map: ramps as colour tiles, the alias graph and the chain of one selected token.',
+      purpose: 'The token map: ramps as colour tiles and the chain of one selected token.',
       roles: ['display.token'],
-      suggested: ['color-tile', 'token-graph', 'alias-chain', 'tabs'],
+      suggested: ['color-tile', 'alias-chain', 'tabs'],
     },
     {
       placement: 'inspector',
-      purpose: 'Edit the selected token: its colour, its binding or expression, and its contrast against its pairs.',
-      roles: ['input.color', 'property.editor', 'property.panel', 'feedback.findings'],
-      suggested: ['inspector-panel', 'color-well', 'color-picker', 'input', 'inspector-bindings', 'expression-editor', 'contrast-insight'],
+      purpose: 'Edit the selected token: its colour and its binding.',
+      roles: ['input.color', 'property.editor', 'property.panel'],
+      suggested: ['side-panel', 'color-well', 'color-picker', 'input', 'inspector-bindings'],
     },
     {
       placement: 'overlay',
-      purpose: 'Review the token changes, then import or export the theme in a dialog.',
+      purpose: 'Review the token changes in a dialog.',
       roles: ['overlay.modal', 'display.change', 'action.primary'],
-      suggested: ['dialog', 'token-diff', 'export-controls', 'import-panel', 'button'],
+      suggested: ['dialog', 'token-diff', 'button'],
     },
   ],
   notes: [

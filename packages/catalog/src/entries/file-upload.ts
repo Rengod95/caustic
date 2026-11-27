@@ -9,7 +9,6 @@ export default defineEntry({
   keywords: ['dropzone', 'drag and drop', 'attachment', 'uploader', 'file picker', 'attach files', 'upload queue'],
   pairs: ['field', 'dialog', 'button', 'progress'],
   consider: [
-    { id: 'import-panel', when: 'the files bring an existing design into the canvas' },
     { id: 'composer', when: 'files are attached to a message for the agent' },
   ],
   guidance: [

@@ -25,9 +25,9 @@ export default defineRecipe({
     },
     {
       placement: 'transcript',
-      purpose: 'The prompt area pinned under the transcript: suggested next prompts and the composer with context chips.',
-      roles: ['agent.conversation', 'agent.suggestion'],
-      suggested: ['suggestions', 'composer', 'chip'],
+      purpose: 'The prompt area pinned under the transcript: the composer with context chips.',
+      roles: ['agent.conversation'],
+      suggested: ['composer', 'chip'],
     },
     {
       placement: 'end',

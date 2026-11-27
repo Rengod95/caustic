@@ -6,7 +6,7 @@ export default defineEntry({
   roles: ['property.editor', 'property.panel'],
   placement: ['inspector'],
   keywords: ['typography', 'font size', 'line height', 'letter spacing', 'text align', 'text style', 'type settings'],
-  pairs: ['font-options', 'combobox', 'inspector-panel'],
+  pairs: ['font-options', 'combobox', 'side-panel'],
   consider: [
     { id: 'font-options', when: 'editing variable axes and OpenType features' },
     { id: 'combobox', when: 'picking the font family, which sits above this section' },

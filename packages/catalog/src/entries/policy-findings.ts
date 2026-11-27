@@ -7,9 +7,8 @@ export default defineEntry({
   alsoFits: ['agent.suggestion', 'collection.list', 'feedback.inline'],
   placement: ['end', 'page', 'card', 'transcript'],
   keywords: ['lint', 'audit', 'design linter', 'violations', 'rule check', 'issues', 'problems', 'validation report'],
-  pairs: ['contrast-insight', 'alert', 'chip'],
+  pairs: ['alert', 'chip'],
   consider: [
-    { id: 'contrast-insight', when: 'explaining one contrast pair in depth' },
     { id: 'alert', when: 'there is a single message rather than a list of findings' },
   ],
   guidance: [

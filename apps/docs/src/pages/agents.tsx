@@ -60,7 +60,7 @@ also consider:
   - select: there are more than five options or the labels are long (from segmented-control)
 next: caustic show segmented-control switch --depth api
 
-$ caustic show segmented-control layer-tree inspector-panel --depth api
+$ caustic show segmented-control layer-tree side-panel --depth api
 …props, parts, events, keyboard and label requirements…
 
 $ caustic check src/editor.tsx

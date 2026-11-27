@@ -7,9 +7,9 @@ export default defineRecipe({
   regions: [
     {
       placement: 'transcript',
-      purpose: 'The request and the agent’s progress through its phases, with tool calls as they run.',
+      purpose: 'The request and the agent’s progress, with tool calls as they run.',
       roles: ['agent.conversation', 'agent.plan', 'feedback.progress'],
-      suggested: ['message', 'code-realization', 'tool-call', 'thinking'],
+      suggested: ['message', 'tool-call', 'thinking'],
     },
     {
       placement: 'stage',
@@ -19,13 +19,12 @@ export default defineRecipe({
     },
     {
       placement: 'end',
-      purpose: 'The generated code as a diff the user accepts or rejects, and the export settings.',
+      purpose: 'The generated code as a diff the user accepts or rejects, and the accept action.',
       roles: ['display.code', 'display.change', 'agent.request'],
-      suggested: ['side-panel', 'code-diff', 'agent-request', 'export-controls'],
+      suggested: ['side-panel', 'code-diff', 'agent-request'],
     },
   ],
   notes: [
-    'CodeRealization carries the phase strip; a separate Stepper beside it would repeat it.',
     'Keep the accept action on the diff itself so the decision sits next to the code.',
   ],
 });

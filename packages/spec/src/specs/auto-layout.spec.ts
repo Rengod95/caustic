@@ -6,7 +6,7 @@ export default defineSpec({
   category: 'inspector',
   status: 'ready',
   purpose: 'The auto-layout block of the inspector: flow (free, horizontal, vertical, grid), a 3×3 alignment pad, gap, distribution, wrap, padding with its mode, clip content, an optional live preview and the grid tracks.',
-  description: 'One component for the whole section, because every control edits one layout object and the preview and the grid tracks depend on the flow. It is pure composition: SegmentedControl, AlignmentPad, NumberField, PickerTrigger (variant soft), Switch and GridTracks, laid out in two columns that wrap to one when narrower than 2 × 280px. The section heading and panel frame belong to InspectorPanel.',
+  description: 'One component for the whole section, because every control edits one layout object and the preview and the grid tracks depend on the flow. It is pure composition: SegmentedControl, AlignmentPad, NumberField, PickerTrigger (variant soft), Switch and GridTracks, laid out in two columns that wrap to one when narrower than 2 × 280px. The section heading and panel frame belong to the host (a SidePanel or a plain panel).',
   role: null,
   slots: [
     { name: 'root', el: 'div', description: 'Responsive grid: repeat(auto-fit, minmax(min(100%, 280px), 1fr)), 16px gap. Columns stretch to equal height.' },
@@ -113,7 +113,7 @@ export default defineSpec({
     notes: [
       'Flow items need aria-labels (Free, Horizontal, Vertical, Grid); the padding mode items are text.',
       'The preview is decorative (aria-hidden).',
-      'Every composed control keeps its own accessible name; the section needs a heading from InspectorSection.',
+      'Every composed control keeps its own accessible name; the section needs a heading from the host panel.',
     ],
   },
   policies: ['P5', 'P6', 'P8'],

@@ -34,7 +34,7 @@ export interface SidePanelProps extends Omit<ComponentProps<'aside'>, 'title' | 
   width?: number;
   /** Uncontrolled initial width in px; 352 when omitted. */
   defaultWidth?: number;
-  /** Show the resize handle (not in the compact layout). Needs resizeLabel; without it no handle is rendered. */
+  /** Show the resize handle. Needs resizeLabel; without it no handle is rendered. */
   resizable?: boolean;
   /** Accessible name of the resize handle. */
   resizeLabel?: string;
@@ -137,7 +137,7 @@ export function SidePanel({
         sidePanelWidthClass,
         // The handle sits half outside the panel: lift the panel so the neighbouring stage does not cover the outer half.
         resizable && resizeLabel !== undefined && 'z-10',
-        isCollapsed ? 'invisible w-0 overflow-hidden opacity-0' : 'w-(--side-panel-w) group-data-[layout=compact]/app-shell:w-full',
+        isCollapsed ? 'invisible w-0 overflow-hidden opacity-0' : 'w-(--side-panel-w)',
         className,
       )}
       onKeyDown={handleKeyDown}
@@ -180,7 +180,7 @@ export function SidePanel({
           onKeyDown={() => setResizing(true)}
           onKeyUp={() => setResizing(false)}
           onBlur={() => setResizing(false)}
-          className={cn('absolute inset-y-0 z-10 group-data-[layout=compact]/app-shell:hidden', edge === 'end' ? '-left-4' : '-right-4')}
+          className={cn('absolute inset-y-0 z-10', edge === 'end' ? '-left-4' : '-right-4')}
         />
       )}
     </aside>

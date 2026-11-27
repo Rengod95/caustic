@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['navigation.global'],
   placement: ['titlebar', 'page', 'toolbar', 'start'],
   keywords: ['breadcrumbs', 'path', 'trail', 'location', 'crumbs', 'hierarchy'],
-  pairs: ['tabs', 'section-header', 'app-shell', 'icon-button'],
+  pairs: ['tabs', 'section-header', 'icon-button'],
   consider: [
     { id: 'tabs', when: 'the user moves between siblings rather than up the hierarchy' },
     { id: 'list-navigation', when: 'a side column lists the places to go' },

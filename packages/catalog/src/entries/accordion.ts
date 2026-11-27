@@ -10,7 +10,6 @@ export default defineEntry({
   pairs: ['badge', 'section-header'],
   consider: [
     { id: 'tabs', when: 'the sections are peers and people look at one view at a time' },
-    { id: 'inspector-panel', when: 'the sections hold property editors for a selected object' },
   ],
   guidance: [
     'type="single" suits FAQ-style reading; type="multiple" suits settings groups people compare.',

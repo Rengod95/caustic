@@ -9,7 +9,6 @@ export default defineEntry({
   keywords: ['tool dock', 'toolbox', 'tool palette', 'contextual toolbar', 'action bar', 'bottom bar', 'hud'],
   pairs: ['number-stepper', 'button', 'tooltip', 'canvas-selection'],
   consider: [
-    { id: 'foundation-toolbar', when: 'the toolbar sits in a panel or header on a solid surface' },
     { id: 'button-group', when: 'a few attached buttons belong inline with other content' },
   ],
   guidance: [

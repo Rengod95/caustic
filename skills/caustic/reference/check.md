@@ -184,7 +184,7 @@ without `aria-label`, `aria-labelledby`, `label`, `title` or visible text.
 Severity: `error`.
 
 **Catches** a compound part rendered outside its parent: `TabsTrigger` without `TabsList`, `DialogFooter` outside
-`Dialog`, `InspectorSectionHeader` outside `InspectorSection`.
+`Dialog`, `MenuItem` outside `Menu`.
 
 **Why.** Parts read their parent's context; outside it they lose state, keyboard handling or layout.
 

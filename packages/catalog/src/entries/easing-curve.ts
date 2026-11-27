@@ -7,9 +7,8 @@ export default defineEntry({
   alsoFits: ['display.data', 'input.number'],
   placement: ['inspector', 'overlay', 'end'],
   keywords: ['bezier', 'timing function', 'transition', 'animation curve', 'ease in out', 'cubic-bezier', 'motion'],
-  pairs: ['motion-timeline', 'number-field', 'dialog'],
+  pairs: ['number-field', 'dialog'],
   consider: [
-    { id: 'motion-timeline', when: 'timing several layers or keyframes over time' },
   ],
   guidance: [
     'It is about 480px tall and never scrolls itself; put it in a scrolling container or turn the preview off.',

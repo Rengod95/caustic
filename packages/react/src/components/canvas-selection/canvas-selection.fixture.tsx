@@ -1,10 +1,7 @@
 import { Component, Ellipsis, LayoutPanelLeft, WandSparkles } from '../../icons/index.ts';
 import type { CSSProperties } from 'react';
-import { artboardSwatches } from '../canvas-artboard/canvas-artboard.fixture.tsx';
-import { CanvasArtboardSample } from '../canvas-artboard/canvas-artboard.sample.tsx';
 import { defineFixture } from '../../lib/fixture.ts';
 import { Button } from '../button/index.ts';
-import { CanvasArtboard } from '../canvas-artboard/index.ts';
 import { CanvasGuide } from '../canvas-guide/index.ts';
 import { CanvasHint, CanvasHintItem } from '../canvas-hint/index.ts';
 import { CanvasRuler } from '../canvas-ruler/index.ts';
@@ -34,9 +31,8 @@ export default defineFixture({
         <CanvasRuler orientation="vertical" marks={marksV} band={{ start: 168, size: 44, startLabel: '108', endLabel: '152' }} />
         <CanvasGuide kind="user" orientation="vertical" rect={{ left: 600, top: 20, bottom: 0 }} />
         <FrameLabel kind="artboard" name="Checkout / Desktop" dimensions="960 × 600" rect={{ left: 100, top: 46 }} />
-        <CanvasArtboard rect={{ left: 100, top: 64, width: 560, height: 300 }}>
-          <CanvasArtboardSample swatches={artboardSwatches} />
-        </CanvasArtboard>
+        {/* The artboard sheet is user content: a plain box with the artboard fill and shadow. */}
+        <div className="absolute rounded-xs bg-canvas-artboard shadow-artboard" style={{ left: 100, top: 64, width: 560, height: 300 }} />
         <CanvasSelection mode="hover" objectRadius={14} rect={{ left: 128, top: 168, width: 210, height: 150 }} />
         <CanvasSelection handles="all" rotate label="180 × 44" rect={{ left: 338, top: 168, width: 180, height: 44 }} />
         <CanvasGuide kind="smart" orientation="horizontal" rect={{ left: 128, top: 168, width: 400 }} />

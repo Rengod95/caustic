@@ -26,26 +26,25 @@ Many components are compounds: a root plus named parts exported next to it, alwa
 - Built-from (`uses`, shown at `--depth full`): `HexInput` is a `NumberField`, `Sheet` is a `Dialog` at an edge, `ColorPicker` composes
   sliders and inputs. Configure the composite rather than rebuilding it from its pieces.
 
-## The app shell
+## The app frame
 
-`AppShell` is the frame of a tool-style app. It fills its parent (give the parent a bounded height, normally
-`h-dvh`), and has five regions, each a part:
+A tool-style app builds its frame from plain layout (a grid or flex that fills its parent; give the parent a bounded
+height, normally `h-dvh`) and five regions:
 
-| Part | Placement | Holds |
+| Region | Placement | Holds |
 |---|---|---|
-| `AppShellTitlebar` | `titlebar` | file or project name, undo and redo, status, a mode switch, collaborators, the one main action |
-| `AppShellStart` | `start` | a `SidePanel` with navigation, pages, layers or files |
-| `AppShellStage` | `stage` | the work surface: a canvas, a transcript, a page. It is the `main` landmark; pass `stageLabel` |
-| `AppShellOverlay` | `overlay` | inside the stage: floating bars, zoom, hints. Children position themselves; the canvas under it stays interactive |
-| `AppShellEnd` | `end` | a `SidePanel` with the inspector or the agent conversation |
+| titlebar band | `titlebar` | file or project name, undo and redo, status, a mode switch, collaborators, the one main action |
+| start | `start` | a `SidePanel` with navigation, pages, layers or files |
+| stage | `stage` | the work surface: a canvas, a transcript, a page. Make it the `main` landmark |
+| overlay | `overlay` | inside the stage: floating bars, zoom, hints. Children position themselves; the canvas under it stays interactive |
+| end | `end` | a `SidePanel` with the inspector or the agent conversation |
 
-- The shell handles responsiveness: at medium width the end region becomes a sheet over the stage; at compact width
-  the start region does too, and one region shows at a time. Do not add your own breakpoints for that.
-- Pass `skipLabel` to render a skip link to the stage.
-- A page that is not a tool (a dashboard, settings) does not need `AppShell`; use a centred page column with
+- The app handles responsiveness itself (for example the end region becoming a sheet over the stage on narrow widths).
+- Add a skip link to the stage when the page has more than one landmark.
+- A page that is not a tool (a dashboard, settings) does not need a frame; use a centred page column with
   `SectionHeader`s.
-- Canvas marks (`CanvasSelection`, `CanvasGuide`, `FrameLabel`, `CanvasComment`, `AgentCursor`) are positioned in
-  canvas coordinates with a `rect` prop and live inside the stage. Floating controls go in `AppShellOverlay`.
+- Canvas marks (`CanvasSelection`, `CanvasGuide`, `FrameLabel`, `CanvasComment`) are positioned in
+  canvas coordinates with a `rect` prop and live inside the stage. Floating controls go in the overlay layer.
 
 ## The five common props
 

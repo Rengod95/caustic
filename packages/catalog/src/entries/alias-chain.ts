@@ -7,9 +7,8 @@ export default defineEntry({
   alsoFits: ['display.data', 'display.code'],
   placement: ['inspector', 'inline', 'card', 'transcript'],
   keywords: ['token alias', 'reference chain', 'resolution path', 'token reference', 'inheritance'],
-  pairs: ['token-graph', 'inspector-bindings', 'color-tile', 'token-diff'],
+  pairs: ['inspector-bindings', 'color-tile', 'token-diff'],
   consider: [
-    { id: 'token-graph', when: 'people need the whole dependency picture, not one path' },
     { id: 'breadcrumb', when: 'the path is a place to navigate rather than a token' },
   ],
   guidance: [

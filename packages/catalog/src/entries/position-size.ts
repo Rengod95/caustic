@@ -6,7 +6,7 @@ export default defineEntry({
   roles: ['property.editor', 'property.panel'],
   placement: ['inspector'],
   keywords: ['transform', 'dimensions', 'coordinates', 'frame size', 'rotation', 'resize', 'hug contents', 'fill container'],
-  pairs: ['inspector-panel', 'constraints-control', 'auto-layout', 'corner-radius'],
+  pairs: ['side-panel', 'constraints-control', 'auto-layout', 'corner-radius'],
   consider: [
     { id: 'number-field', when: 'only one or two geometry values are needed outside an inspector' },
   ],

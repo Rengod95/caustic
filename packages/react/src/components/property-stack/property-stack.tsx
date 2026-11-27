@@ -10,7 +10,6 @@ import { usePresence } from '../../hooks/use-presence.ts';
 import { Button } from '../button/button.tsx';
 import { ColorWell } from '../color-well/color-well.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
-import { InspectorSection } from '../inspector-panel/inspector-panel.tsx';
 import { NumberField, type NumberFieldDraft } from '../number-field/number-field.tsx';
 import { Popover } from '../popover/popover.tsx';
 import { StackRow } from '../stack-row/stack-row.tsx';
@@ -287,7 +286,7 @@ export function PropertyStack({
     );
   }
   return (
-    <InspectorSection
+    <section
       data-slot="property-stack" data-kind={kind} role="group" aria-labelledby={titleId}
       className={cn(propertyStackVariants({ tone, variant, radius, shadow, size }), className)} {...busy} {...props}
     >
@@ -301,6 +300,6 @@ export function PropertyStack({
         )}
       </div>
       {summary ?? list}
-    </InspectorSection>
+    </section>
   );
 }

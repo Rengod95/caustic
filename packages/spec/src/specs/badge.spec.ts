@@ -105,7 +105,7 @@ export default defineSpec({
     'Use variant="subtle" instead of soft when the tint needs a boundary: on a grey or tinted surface, or beside other soft tags.',
     'Counts next to a title or a section label are plain text in text-tertiary, not a Badge. Write "Inbox 3" as text.',
     'Token names: `<Badge mono size="md" swatch={colour}>color.semantic.surface</Badge>`; a kind icon instead of a swatch for dimension tokens; size sm in menus and select triggers.',
-    'Contrast results: `<Badge size="md" tone="success" lead="AA">5.1 : 1</Badge>`; warning with "· large text", danger with "· fails". For the large readout with every level use ContrastInsight.',
+    'Contrast results: `<Badge size="md" tone="success" lead="AA">5.1 : 1</Badge>`; warning with "· large text", danger with "· fails".',
     'Use Chip for a removable or clickable token and Kbd for a key. A Badge is never interactive; wrap it in a button if it must be clickable.',
     'Use tone category for a plugin kind or group, with category set to the kind or a hue index; a kind pairs with its KindGlyph icon. Never use category for a status: status is success, warning, danger or info.',
   ],

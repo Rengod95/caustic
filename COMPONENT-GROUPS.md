@@ -1,6 +1,6 @@
 # 컴포넌트 묶음: active와 reserve
 
-결정 D4(Fresnel `docs/review/design-system/caustic-plan.md`)에 따라 Caustic 컴포넌트 131개를 두 묶음으로 나눈다. 이 목록은 2026-11-25에 Fresnel 소스를 읽어 뽑았고, 2026-11-26에 4단계 컴포넌트 131개를 더했다. 2026-11-27에 `dot-orb`, `drawn-check`, `kind-glyph`, `kind-tile`, `info-tip`, `confirm-dialog`, `form-layout` 7개를 뺐다(아래 "뺀 컴포넌트"). 같은 날 카드 분리로 `link-card`, `add-card`, `well-card` 3개를 active에 더했다(아래 "카드 분리"). 같은 날 검토 3차(카드)에서 `link-card`, `add-card`, `notice-card` 3개를 뺐다(아래 "검토 3차 (카드)"). 같은 날 검토 2차에서 `number-stepper`, `percent-field` 2개를 active에 더하고 `zoom-control` 1개를 뺐다(아래 "숫자 입력 분리"). 검토 3차(숫자·입력)에서 `percent-field`를 active에서, `hex-input`을 reserve에서 지웠다(아래 "검토 3차 (숫자·입력)").
+결정 D4(Fresnel `docs/review/design-system/caustic-plan.md`)에 따라 Caustic 컴포넌트 131개를 두 묶음으로 나눈다. 이 목록은 2026-11-25에 Fresnel 소스를 읽어 뽑았고, 2026-11-26에 4단계 컴포넌트 131개를 더했다. 2026-11-27에 `dot-orb`, `drawn-check`, `kind-glyph`, `kind-tile`, `info-tip`, `confirm-dialog`, `form-layout` 7개를 뺐다(아래 "뺀 컴포넌트"). 같은 날 카드 분리로 `link-card`, `add-card`, `well-card` 3개를 active에 더했다(아래 "카드 분리"). 같은 날 검토 3차(카드)에서 `link-card`, `add-card`, `notice-card` 3개를 뺐다(아래 "검토 3차 (카드)"). 같은 날 검토 2차에서 `number-stepper`, `percent-field` 2개를 active에 더하고 `zoom-control` 1개를 뺐다(아래 "숫자 입력 분리"). 검토 3차(숫자·입력)에서 `percent-field`를 active에서, `hex-input`을 reserve에서 지웠다(아래 "검토 3차 (숫자·입력)"). 검토 4차(삭제)에서 reserve 17개를 지웠다(아래 "검토 4차 (삭제)").
 
 ## 뽑은 방법
 
@@ -105,7 +105,34 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - `input`: `sunken` variant를 지웠다. 32px 인스펙터 칸은 `variant="soft" size="xs"`로 만든다(stroke-editor 점선 칸, layer-tree, theme-gallery 예시도 옮겼다).
 - `select`: 고른 값이 트리거에 안 보이던 원인은 Radix 루트에 사용자의 `onValueChange`만 넘겨 Select의 상태가 갱신되지 않은 것이었다. 루트에 `value`와 `onValueChange={setVal}`을 넘기도록 고쳤다. 또 `PickerTrigger`의 outline 기본 가장자리가 soft, ghost에 새던 것을 `PickerTrigger`의 `variant="bare"`(자기 면과 가장자리 없음)로 막았다. 이제 soft는 가장자리가 없고, subtle은 soft 면에 옅은 가장자리다. `combobox` 트리거도 같다. soft는 Input과 같은 variant 묶음에 있어서 남겼다.
 
-## reserve (69개)
+## 검토 4차 (삭제)
+
+화면 단위의 앱 전용 편집기와 한 번 쓰는 화면은 디자인 시스템의 재사용 부품이 아니라서 지웠다(원칙 14). 17개 모두 reserve였고 active 57개는 그대로다. reserve는 69개에서 52개가 됐다. 폴더, 스펙, 카탈로그 항목, 기준 그림(`baselines/<id>`)을 지웠고 호출처는 아래처럼 옮겼다.
+
+| 지운 컴포넌트 | 대체 | 옮긴 호출처 |
+|---|---|---|
+| `agent-cursor` | 없음 | `agent-work-area`만 썼고 함께 지웠다. 카탈로그 짝(`avatar`의 consider)과 `design-editor`, `canvas-review` 레시피에서 뺐다 |
+| `agent-work-area` | 없음 | `canvas-selection`의 스펙 문구와 `canvas-selection`, `canvas-review` 레시피에서 뺐다. 에이전트 작업 표시는 Fresnel을 기준으로 새로 만든다 |
+| `app-shell` | 앱이 직접 짠 grid나 flex와 `side-panel` | `side-panel`에서 `app-shell` 그룹에 걸려 있던 compact 배치 클래스(`group-data-[layout=compact]/app-shell`)와 스펙의 compact 문구를 지웠다. 카탈로그 짝 5곳(`side-panel`, `breadcrumb`, `command-palette`, `list-navigation`, `resize-handle`), 레시피 `design-editor`, 배치 이름 설명(`roles.ts`), 스킬 문서(`composition.md`의 "The app frame")를 고쳤다 |
+| `canvas-artboard` | 일반 `div`(`bg-canvas-artboard shadow-artboard`) | `canvas-selection` 픽스처의 `overlay-set` 예시. 토큰 `canvas-artboard`는 `canvas-comment`와 `compare-view` 픽스처가 그대로 쓴다 |
+| `contrast-insight` | 없음 | 카탈로그 짝(`badge`, `color-tile`, `policy-findings`, `reading-order`)과 레시피(`canvas-review`, `theme-editor`)에서 뺐다. 대비 한 줄은 `badge`가 맡는다 |
+| `effect-editor` | `number-field` 격자(X, Y, Blur, Spread) | `property-stack` 픽스처의 `effect-section` 예시. 설명용으로 있던 `effects-stack-effects-stack-and-shadow` 예시는 지웠다 |
+| `export-controls` | 없음 | 레시피 `design-to-code`, `theme-editor`와 `import-panel` 짝에서 뺐다. 내보내기 화면은 앱이 `choice-tiles`, `button`으로 만든다 |
+| `expression-editor` | 없음 | `inspector-bindings`의 카탈로그 consider와 레시피 `theme-editor`에서 뺐다 |
+| `foundation-toolbar` | `floating-bar`, `segmented-control` | `segmented-control`, `tooltip`, `separator`의 카탈로그 짝과 `floating-bar`의 consider에서 뺐다 |
+| `motion-timeline` | 없음 | `easing-curve`의 카탈로그 짝과 consider에서 뺐다 |
+| `node-graph` | 없음 | Fresnel 기준으로 다시 만든다. 호출처가 없었다 |
+| `token-graph` | 없음 | `alias-chain`, `color-tile`의 카탈로그 짝과 consider, 레시피 `theme-editor`, `color-tile` 스펙 예시의 문서 위치(`color-tile#color-token-tiles`), 문서 사이트 `specimen-groups.ts`에서 뺐다 |
+| `suggestions` | `button`(outline, sm, 아이콘) 줄 | `composer` 픽스처와 스펙 예시, 카탈로그 짝(`composer`, `message`, `chip`), 레시피 `agent-session` |
+| `code-realization` | 없음 | `code-diff`의 카탈로그 짝과 레시피 `design-to-code`에서 뺐다 |
+| `import-panel` | 없음 | `file-upload`의 카탈로그 consider와 레시피 `theme-editor`에서 뺐다 |
+| `inspector-panel` | 일반 패널 `div`와 `section`, 또는 `side-panel` | `property-stack`(제목이 있는 묶음을 `section`으로 바꾸고 패딩, 간격, 아래 선은 `propertyStackVariants` 바닥 클래스로 옮겼다), `property-stack`과 `position-size` 픽스처(일반 `div` 틀), 카탈로그 짝 여러 곳(`side-panel`로 바꾸거나 뺐다), 레시피 `design-editor`, `theme-editor`, 스펙 8곳, 스킬 문서와 문서 사이트 `agents.tsx`의 예 |
+| `image-fill` | 없음 | 쓰는 곳을 찾아봤다. 다른 컴포넌트가 import하는 곳이 없었다(스펙 문구가 `property-stack`, `stroke-editor`에서 이름을 언급한 것뿐). 그래서 지웠다 |
+
+- 남기기로 한 `tool-call`, `composer`, `thinking`은 다른 트랙이 Fresnel을 기준으로 다시 만든다. 이 단계에서는 건드리지 않았다(`composer` 픽스처만 `suggestions` 제거에 맞춰 고쳤다).
+- `gated.json`, `locks.json`의 이 17개 항목은 승인 규칙에 따라 고치지 않았다. 병합 때 main에서 정리한다.
+
+## reserve (52개)
 
 지금 Fresnel 제품 화면이 쓰지 않는 컴포넌트다. 지우지 않고 남긴다.
 
@@ -113,11 +140,11 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - 2단계 클래스 이름 변환은 기계적으로 함께 받는다. G4(기준 그림)는 건너뛴다.
 - Fresnel이 쓰기 시작하면 active로 옮기고, 그때 2.0 토큰으로 다시 만들고 기준 그림을 승인한다.
 
-`agent-cursor`, `agent-work-area`, `alias-chain`, `alignment-pad`, `angle-dial`, `app-shell`, `auto-layout`, `avatar`, `breadcrumb`, `button-group`, `calendar`, `canvas-artboard`, `canvas-comment`, `canvas-guide`, `canvas-hint`, `canvas-ruler`, `canvas-selection`, `change-detail`, `channel-slider`, `code-realization`, `color-picker`, `color-tile`, `color-well`, `command-palette`, `compare-view`, `composer`, `constraints-control`, `contrast-insight`, `corner-radius`, `date-picker`, `easing-curve`, `effect-editor`, `export-controls`, `expression-editor`, `file-upload`, `font-options`, `foundation-toolbar`, `frame-label`, `gradient-editor`, `grid-tracks`, `image-fill`, `import-panel`, `inspector-bindings`, `inspector-panel`, `layer-tree`, `motion-timeline`, `node-graph`, `otp-input`, `pagination`, `paint-well`, `picker-trigger`, `policy-findings`, `position-size`, `property-stack`, `reading-order`, `resize-handle`, `separator`, `slider`, `stack-row`, `stroke-editor`, `suggestions`, `system-row`, `text-properties`, `theme-gallery`, `thinking`, `toggle-group`, `token-diff`, `token-graph`, `tool-call`
+`alias-chain`, `alignment-pad`, `angle-dial`, `auto-layout`, `avatar`, `breadcrumb`, `button-group`, `calendar`, `canvas-comment`, `canvas-guide`, `canvas-hint`, `canvas-ruler`, `canvas-selection`, `change-detail`, `channel-slider`, `color-picker`, `color-tile`, `color-well`, `command-palette`, `compare-view`, `composer`, `constraints-control`, `corner-radius`, `date-picker`, `easing-curve`, `file-upload`, `font-options`, `frame-label`, `gradient-editor`, `grid-tracks`, `inspector-bindings`, `layer-tree`, `otp-input`, `pagination`, `paint-well`, `picker-trigger`, `policy-findings`, `position-size`, `property-stack`, `reading-order`, `resize-handle`, `separator`, `slider`, `stack-row`, `stroke-editor`, `system-row`, `text-properties`, `theme-gallery`, `thinking`, `toggle-group`, `token-diff`, `tool-call`
 
-이 가운데 다음 11개는 Fresnel 목업에서만 쓴다. 목업을 제품 화면으로 옮길 때 active 후보가 된다.
+이 가운데 다음 8개는 Fresnel 목업에서만 쓴다. 목업을 제품 화면으로 옮길 때 active 후보가 된다.
 
-`app-shell`, `composer`, `date-picker`, `file-upload`, `inspector-panel`, `layer-tree`, `node-graph`, `resize-handle`, `theme-gallery`, `thinking`, `tool-call`
+`composer`, `date-picker`, `file-upload`, `layer-tree`, `resize-handle`, `theme-gallery`, `thinking`, `tool-call`
 
 ## 에이전트 색을 쓰는 Fresnel 자리
 

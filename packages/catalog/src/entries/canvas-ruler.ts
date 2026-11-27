@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['canvas.control'],
   placement: ['canvas', 'stage'],
   keywords: ['rulers', 'measure', 'tick marks', 'scale', 'coordinates'],
-  pairs: ['canvas-guide', 'canvas-selection', 'canvas-artboard'],
+  pairs: ['canvas-guide', 'canvas-selection'],
   consider: [
     { id: 'canvas-guide', when: 'a distance or alignment between objects is shown across the canvas' },
   ],

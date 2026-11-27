@@ -9,7 +9,6 @@ export default defineEntry({
   keywords: ['profile picture', 'user icon', 'initials', 'persona', 'avatar stack', 'collaborators', 'facepile'],
   pairs: ['message', 'list', 'badge', 'canvas-comment', 'tooltip'],
   consider: [
-    { id: 'agent-cursor', when: 'it shows where the agent is working on the canvas' },
   ],
   guidance: [
     'People get identity colours; the spectrum core is for the agent.',

@@ -6,7 +6,7 @@ export default defineSpec({
   category: 'inspector',
   status: 'ready',
   purpose: 'The geometry block of the inspector: X and Y, width and height with Fixed / Hug / Fill sizing, an aspect-ratio lock, rotation, flips and the constraints entry point.',
-  description: 'One component for three rows (X Y rotation; W H lock; flips and constraints) so every layer type shows geometry the same way. It is pure composition: NumberField (scrub label), IconButton pressed (lock), Chip (flips) and IconButton (constraints), plus the sizing-mode pill that sits inside the W and H fields. The section heading ("Frame") and its ButtonGroup belong to InspectorPanel / InspectorSection; the sizing menu that the pills open is a Menu.',
+  description: 'One component for three rows (X Y rotation; W H lock; flips and constraints) so every layer type shows geometry the same way. It is pure composition: NumberField (scrub label), IconButton pressed (lock), Chip (flips) and IconButton (constraints), plus the sizing-mode pill that sits inside the W and H fields. The section heading ("Frame") and its ButtonGroup belong to the host panel; the sizing menu that the pills open is a Menu.',
   role: null,
   slots: [
     { name: 'root', el: 'div', description: 'Vertical stack of three rows, 8px gap.' },
@@ -123,7 +123,7 @@ export default defineSpec({
     ],
   },
   policies: ['P6'],
-  composition: { uses: ['number-field', 'chip', 'icon-button', 'inspector-panel', 'button-group', 'menu', 'select'] },
+  composition: { uses: ['number-field', 'chip', 'icon-button', 'button-group', 'menu', 'select'] },
   examples: [
     { id: 'position-and-size', title: 'Position & size', doc: 'position-size#position-and-size' },
   ],
@@ -131,7 +131,7 @@ export default defineSpec({
     'K2d inspector value model (defined on NumberField): onValueChange is the commit; commitMode "release" turns every continuous gesture into onPreviewChange while it runs and one onValueChange when it ends, and keeps typed text as a draft (onDraftChange, aria-invalid, never clamped or dropped) until a valid Enter or blur; discrete choices (toggle, segment, select option, arrow key, preset, swatch) commit at once; mixed fields show the mixed label with no invented value; a reserved field is read-only with aria-busy and data-reserved and keeps focus and its draft; disabled may be a boolean or a per-field record. Fields: \'x\' | \'y\' | \'width\' | \'height\' | \'rotation\' | \'widthMode\' | \'heightMode\' | \'lockRatio\' | \'flipX\' | \'flipY\' | \'constraints\'. widthMode, heightMode, lockRatio, flipX and flipY accept null for mixed.',
     'K2d labels: every string above is labels.*; the fixture and the example pass the specimen strings (X, Y, W, H, Width, Height, Rotation, Lock aspect ratio, Flip horizontal, Flip vertical, H, V, Constraints, Fill, Hug, Fixed, Width sizing: Fill, Mixed) so the rendered output and the baseline stay identical.',
     'A reserved width or height field is read-only but its sizing pill stays usable unless widthMode or heightMode is reserved as well; the owner reserves the property the write touches.',
-    'Example reproduces one InspectorPanel (full column width) with two sections. Section 1: header "Frame" with a tight ButtonGroup on the right (Align left, Align center, Align right) above the PositionSize rows: X 360, Y 96, rotation 0 (unit °); W 640 (mode Fill), H 420 (mode Hug), lock on; flips H and V off and the constraints button. Section 2: an inline Menu (thick glass, in the normal flow of the section, min-width 0, elevation 3) with items Fixed width (move-horizontal, end text "640" in mono), Hug contents (minimize-2), Fill container (check icon, selected), a separator and Add min width… (plus).',
+    'Example reproduces one plain panel (a region with the surface fill, radius md and elevation 3, full column width) with two sections. Section 1: header "Frame" with a tight ButtonGroup on the right (Align left, Align center, Align right) above the PositionSize rows: X 360, Y 96, rotation 0 (unit °); W 640 (mode Fill), H 420 (mode Hug), lock on; flips H and V off and the constraints button. Section 2: an inline Menu (thick glass, in the normal flow of the section, min-width 0, elevation 3) with items Fixed width (move-horizontal, end text "640" in mono), Hug contents (minimize-2), Fill container (check icon, selected), a separator and Add min width… (plus).',
     'Fixture contract: the plain render uses the spec defaults (fixed sizing, lock off, no pills) with value { x: 360, y: 96, width: 640, height: 420, rotation: 0 }; style probes pass widthMode "fill" or "hug" to see the pill. The example passes widthMode "fill", heightMode "hug" and lockRatio true. The "fixed" pill look (fill.selected, text.secondary) is not specified: the specimen never shows it.',
     'A hug or fill field still shows a number but is read-only: the value is derived from the layout.',
     'Specimen: the sizing menu sets --cs-shadow to elevation 3 where the Menu spec says 4; the menu is inline in the panel here, so use the Menu inline mode.',

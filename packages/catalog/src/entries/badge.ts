@@ -11,7 +11,6 @@ export default defineEntry({
   consider: [
     { id: 'chip', when: 'the token can be clicked, toggled or removed' },
     { id: 'kbd', when: 'it shows a key or shortcut' },
-    { id: 'contrast-insight', when: 'the full contrast readout with every level is needed' },
   ],
   guidance: [
     'Keep the label to a word or a count.',

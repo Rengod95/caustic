@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['feedback.inline', 'property.editor'],
   placement: ['end', 'inspector', 'card'],
   keywords: ['accessibility', 'a11y', 'tab order', 'focus order', 'screen reader', 'dom order', 'reorder'],
-  pairs: ['contrast-insight', 'policy-findings', 'badge'],
+  pairs: ['policy-findings', 'badge'],
   consider: [
     { id: 'list', when: 'reordering a list that is not about reading order' },
   ],

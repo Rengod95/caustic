@@ -83,7 +83,6 @@ export const specimenGroup: Record<string, string> = {
   'layers': 'Structure & tokens',
   'append-list': 'Structure & tokens',
   'token-binding': 'Structure & tokens',
-  'token-graph': 'Structure & tokens',
   'theme-gallery': 'Structure & tokens',
   'policy-findings': 'Structure & tokens',
   'accessibility': 'Structure & tokens',

@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['choice.toggle', 'action.secondary', 'agent.request'],
   placement: ['inline', 'toolbar', 'transcript', 'form', 'card'],
   keywords: ['filter chip', 'tag', 'pill', 'token', 'quick reply', 'suggestion chip', 'attachment', 'reference'],
-  pairs: ['tag-input', 'composer', 'calendar', 'suggestions', 'badge'],
+  pairs: ['tag-input', 'composer', 'calendar', 'badge'],
   consider: [
     { id: 'badge', when: 'the label is read-only status or a count' },
     { id: 'tag-input', when: 'the user types the values in' },

@@ -21,16 +21,16 @@ dashboard, workspace settings, a canvas review and a theme editor.
 Design editor (design-editor)
 A canvas design tool: titlebar, pages and layers, the canvas with its marks and floating tools, and an inspector.
   titlebar: File name and sync state, undo and redo, the editor mode switch, collaborators and Share.
-      roles: navigation.global, choice.single, display.identity, action.primary, overlay.hint · suggested: app-shell, badge, …
+      roles: navigation.global, choice.single, display.identity, action.primary, overlay.hint · suggested: badge, tooltip, …
   start: Pages and the layer tree, with a filter field, in a tabbed side panel.
       roles: navigation.local, collection.tree, input.text · suggested: side-panel, tabs, list-navigation, …
   …
   notes:
-  - AppShell owns the frame: put content in its Titlebar, Start, Stage, End and Overlay parts, not in your own grid.
+  - The app owns the frame: a titlebar band, SidePanel for the start and end regions, a stage and an overlay layer, laid out with plain grid or flex.
 ```
 
 - **reference**, when present, names a source file that implements the recipe.
-- **placement** is where the region sits; see [composition.md](composition.md#the-app-shell) for the app-shell
+- **placement** is where the region sits; see [composition.md](composition.md#the-app-frame) for the app frame
   regions.
 - **roles** are what the region needs. They matter more than the suggestions: they let you route to other
   components when the brief differs.

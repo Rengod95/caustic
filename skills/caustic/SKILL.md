@@ -82,7 +82,7 @@ Roles describe fit, not permission.
 Some layouts are where every generator lands. They are defaults to question, not errors:
 
 - A page made only of `Card` and `Button`. Ask which regions want a `Table`, a `List`, a `SectionHeader` with plain
-  content, an `InspectorPanel`, or no container at all.
+  content, a `SidePanel`, or no container at all.
 - A grid of same-size cards with an icon, a heading and a line of text as the page structure.
 - A big number with a small label as the hero of every section (`CardStat` belongs where a number really matters).
 - A modal for a task that needs neither interruption nor protected focus; prefer inline or a side panel.

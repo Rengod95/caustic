@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['agent.conversation', 'display.identity', 'feedback.inline'],
   placement: ['canvas', 'overlay'],
   keywords: ['comment pin', 'annotation', 'sticky note', 'review note', 'feedback pin', 'thread', 'callout'],
-  pairs: ['frame-label', 'canvas-artboard', 'avatar', 'message'],
+  pairs: ['frame-label', 'avatar', 'message'],
   consider: [
     { id: 'message', when: 'the remark belongs to the conversation, not to a place on the design' },
     { id: 'tooltip', when: 'the text is a short hint on a control rather than an authored note' },

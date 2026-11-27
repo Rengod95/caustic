@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['navigation.local', 'choice.multi'],
   placement: ['start', 'end'],
   keywords: ['outline', 'scene graph', 'layers panel', 'hierarchy', 'file tree', 'outliner', 'navigator', 'tree view'],
-  pairs: ['input', 'section-header', 'side-panel', 'canvas-selection', 'inspector-panel'],
+  pairs: ['input', 'section-header', 'side-panel', 'canvas-selection'],
   consider: [
     { id: 'list', when: 'the items are flat with no nesting' },
     { id: 'activity-tree', when: 'the hierarchy is an agent run, not objects people edit' },

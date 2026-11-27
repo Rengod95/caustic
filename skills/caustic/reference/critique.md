@@ -43,8 +43,7 @@ For each question, note one line: pass, or what you changed. Do not score.
   working, or left provenance. Find each one and name the agent fact it marks; remove any that marks nothing.
 - The agent has a voice: its prose is in the serif (`Message`, `Thinking` handle this). Interface text and people
   stay in the sans; machine values in mono.
-- On the canvas, human and agent stay distinct: the human selection is accent with square handles; agent work is
-  the spectrum rim (`AgentWorkArea`) and the agent cursor.
+- On the canvas the human selection is accent with square handles; do not reuse it for marks the agent draws.
 - Approvals and questions from the agent use `agent.request` components in the flow, not a generic modal.
 
 ## 6. Focus and access

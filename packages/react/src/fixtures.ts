@@ -2,14 +2,11 @@
 import type { Fixture } from './lib/fixture.ts';
 import accordion from './components/accordion/accordion.fixture.tsx';
 import activityTree from './components/activity-tree/activity-tree.fixture.tsx';
-import agentCursor from './components/agent-cursor/agent-cursor.fixture.tsx';
 import agentRequest from './components/agent-request/agent-request.fixture.tsx';
-import agentWorkArea from './components/agent-work-area/agent-work-area.fixture.tsx';
 import alert from './components/alert/alert.fixture.tsx';
 import aliasChain from './components/alias-chain/alias-chain.fixture.tsx';
 import alignmentPad from './components/alignment-pad/alignment-pad.fixture.tsx';
 import angleDial from './components/angle-dial/angle-dial.fixture.tsx';
-import appShell from './components/app-shell/app-shell.fixture.tsx';
 import appTile from './components/app-tile/app-tile.fixture.tsx';
 import autoLayout from './components/auto-layout/auto-layout.fixture.tsx';
 import avatar from './components/avatar/avatar.fixture.tsx';
@@ -18,7 +15,6 @@ import breadcrumb from './components/breadcrumb/breadcrumb.fixture.tsx';
 import button from './components/button/button.fixture.tsx';
 import buttonGroup from './components/button-group/button-group.fixture.tsx';
 import calendar from './components/calendar/calendar.fixture.tsx';
-import canvasArtboard from './components/canvas-artboard/canvas-artboard.fixture.tsx';
 import canvasComment from './components/canvas-comment/canvas-comment.fixture.tsx';
 import canvasGuide from './components/canvas-guide/canvas-guide.fixture.tsx';
 import canvasHint from './components/canvas-hint/canvas-hint.fixture.tsx';
@@ -34,7 +30,6 @@ import chip from './components/chip/chip.fixture.tsx';
 import choiceGroup from './components/choice-group/choice-group.fixture.tsx';
 import choiceTiles from './components/choice-tiles/choice-tiles.fixture.tsx';
 import codeDiff from './components/code-diff/code-diff.fixture.tsx';
-import codeRealization from './components/code-realization/code-realization.fixture.tsx';
 import colorPicker from './components/color-picker/color-picker.fixture.tsx';
 import colorTile from './components/color-tile/color-tile.fixture.tsx';
 import colorWell from './components/color-well/color-well.fixture.tsx';
@@ -44,30 +39,22 @@ import compareView from './components/compare-view/compare-view.fixture.tsx';
 import composer from './components/composer/composer.fixture.tsx';
 import constraintsControl from './components/constraints-control/constraints-control.fixture.tsx';
 import contextAnalytics from './components/context-analytics/context-analytics.fixture.tsx';
-import contrastInsight from './components/contrast-insight/contrast-insight.fixture.tsx';
 import copyLine from './components/copy-line/copy-line.fixture.tsx';
 import cornerRadius from './components/corner-radius/corner-radius.fixture.tsx';
 import datePicker from './components/date-picker/date-picker.fixture.tsx';
 import dialog from './components/dialog/dialog.fixture.tsx';
 import easingCurve from './components/easing-curve/easing-curve.fixture.tsx';
-import effectEditor from './components/effect-editor/effect-editor.fixture.tsx';
 import emptyState from './components/empty-state/empty-state.fixture.tsx';
-import exportControls from './components/export-controls/export-controls.fixture.tsx';
-import expressionEditor from './components/expression-editor/expression-editor.fixture.tsx';
 import field from './components/field/field.fixture.tsx';
 import fileUpload from './components/file-upload/file-upload.fixture.tsx';
 import floatingBar from './components/floating-bar/floating-bar.fixture.tsx';
 import fontOptions from './components/font-options/font-options.fixture.tsx';
-import foundationToolbar from './components/foundation-toolbar/foundation-toolbar.fixture.tsx';
 import frameLabel from './components/frame-label/frame-label.fixture.tsx';
 import gradientEditor from './components/gradient-editor/gradient-editor.fixture.tsx';
 import gridTracks from './components/grid-tracks/grid-tracks.fixture.tsx';
 import iconButton from './components/icon-button/icon-button.fixture.tsx';
-import imageFill from './components/image-fill/image-fill.fixture.tsx';
-import importPanel from './components/import-panel/import-panel.fixture.tsx';
 import input from './components/input/input.fixture.tsx';
 import inspectorBindings from './components/inspector-bindings/inspector-bindings.fixture.tsx';
-import inspectorPanel from './components/inspector-panel/inspector-panel.fixture.tsx';
 import kbd from './components/kbd/kbd.fixture.tsx';
 import layerTree from './components/layer-tree/layer-tree.fixture.tsx';
 import list from './components/list/list.fixture.tsx';
@@ -77,8 +64,6 @@ import listRowButton from './components/list-row-button/list-row-button.fixture.
 import loadingIndicator from './components/loading-indicator/loading-indicator.fixture.tsx';
 import menu from './components/menu/menu.fixture.tsx';
 import message from './components/message/message.fixture.tsx';
-import motionTimeline from './components/motion-timeline/motion-timeline.fixture.tsx';
-import nodeGraph from './components/node-graph/node-graph.fixture.tsx';
 import numberField from './components/number-field/number-field.fixture.tsx';
 import numberStepper from './components/number-stepper/number-stepper.fixture.tsx';
 import otpInput from './components/otp-input/otp-input.fixture.tsx';
@@ -108,7 +93,6 @@ import slider from './components/slider/slider.fixture.tsx';
 import stackRow from './components/stack-row/stack-row.fixture.tsx';
 import stepper from './components/stepper/stepper.fixture.tsx';
 import strokeEditor from './components/stroke-editor/stroke-editor.fixture.tsx';
-import suggestions from './components/suggestions/suggestions.fixture.tsx';
 import switch_ from './components/switch/switch.fixture.tsx';
 import systemRow from './components/system-row/system-row.fixture.tsx';
 import table from './components/table/table.fixture.tsx';
@@ -122,7 +106,6 @@ import timeline from './components/timeline/timeline.fixture.tsx';
 import toast from './components/toast/toast.fixture.tsx';
 import toggleGroup from './components/toggle-group/toggle-group.fixture.tsx';
 import tokenDiff from './components/token-diff/token-diff.fixture.tsx';
-import tokenGraph from './components/token-graph/token-graph.fixture.tsx';
 import toolCall from './components/tool-call/tool-call.fixture.tsx';
 import tooltip from './components/tooltip/tooltip.fixture.tsx';
 import wellCard from './components/well-card/well-card.fixture.tsx';
@@ -130,14 +113,11 @@ import wellCard from './components/well-card/well-card.fixture.tsx';
 export const fixtures: Record<string, Fixture> = {
   'accordion': accordion,
   'activity-tree': activityTree,
-  'agent-cursor': agentCursor,
   'agent-request': agentRequest,
-  'agent-work-area': agentWorkArea,
   'alert': alert,
   'alias-chain': aliasChain,
   'alignment-pad': alignmentPad,
   'angle-dial': angleDial,
-  'app-shell': appShell,
   'app-tile': appTile,
   'auto-layout': autoLayout,
   'avatar': avatar,
@@ -146,7 +126,6 @@ export const fixtures: Record<string, Fixture> = {
   'button': button,
   'button-group': buttonGroup,
   'calendar': calendar,
-  'canvas-artboard': canvasArtboard,
   'canvas-comment': canvasComment,
   'canvas-guide': canvasGuide,
   'canvas-hint': canvasHint,
@@ -162,7 +141,6 @@ export const fixtures: Record<string, Fixture> = {
   'choice-group': choiceGroup,
   'choice-tiles': choiceTiles,
   'code-diff': codeDiff,
-  'code-realization': codeRealization,
   'color-picker': colorPicker,
   'color-tile': colorTile,
   'color-well': colorWell,
@@ -172,30 +150,22 @@ export const fixtures: Record<string, Fixture> = {
   'composer': composer,
   'constraints-control': constraintsControl,
   'context-analytics': contextAnalytics,
-  'contrast-insight': contrastInsight,
   'copy-line': copyLine,
   'corner-radius': cornerRadius,
   'date-picker': datePicker,
   'dialog': dialog,
   'easing-curve': easingCurve,
-  'effect-editor': effectEditor,
   'empty-state': emptyState,
-  'export-controls': exportControls,
-  'expression-editor': expressionEditor,
   'field': field,
   'file-upload': fileUpload,
   'floating-bar': floatingBar,
   'font-options': fontOptions,
-  'foundation-toolbar': foundationToolbar,
   'frame-label': frameLabel,
   'gradient-editor': gradientEditor,
   'grid-tracks': gridTracks,
   'icon-button': iconButton,
-  'image-fill': imageFill,
-  'import-panel': importPanel,
   'input': input,
   'inspector-bindings': inspectorBindings,
-  'inspector-panel': inspectorPanel,
   'kbd': kbd,
   'layer-tree': layerTree,
   'list': list,
@@ -205,8 +175,6 @@ export const fixtures: Record<string, Fixture> = {
   'loading-indicator': loadingIndicator,
   'menu': menu,
   'message': message,
-  'motion-timeline': motionTimeline,
-  'node-graph': nodeGraph,
   'number-field': numberField,
   'number-stepper': numberStepper,
   'otp-input': otpInput,
@@ -236,7 +204,6 @@ export const fixtures: Record<string, Fixture> = {
   'stack-row': stackRow,
   'stepper': stepper,
   'stroke-editor': strokeEditor,
-  'suggestions': suggestions,
   'switch': switch_,
   'system-row': systemRow,
   'table': table,
@@ -250,7 +217,6 @@ export const fixtures: Record<string, Fixture> = {
   'toast': toast,
   'toggle-group': toggleGroup,
   'token-diff': tokenDiff,
-  'token-graph': tokenGraph,
   'tool-call': toolCall,
   'tooltip': tooltip,
   'well-card': wellCard,

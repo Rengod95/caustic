@@ -6,7 +6,7 @@ export default defineEntry({
   roles: ['property.panel', 'collection.list'],
   placement: ['inspector'],
   keywords: ['fills', 'multiple fills', 'effects list', 'shadows', 'appearance', 'paint layers', 'styles'],
-  pairs: ['stack-row', 'effect-editor', 'color-picker', 'paint-well', 'inspector-panel'],
+  pairs: ['stack-row', 'color-picker', 'paint-well', 'side-panel'],
   consider: [
     { id: 'stroke-editor', when: 'the stroke weight, dash and caps are edited too' },
     { id: 'paint-well', when: 'there is only one solid paint to edit' },

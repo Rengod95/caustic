@@ -1,7 +1,7 @@
 import { Droplet, SquareStack } from '../../icons/index.ts';
+import type { ReactNode } from 'react';
 import { defineFixture } from '../../lib/fixture.ts';
-import { EffectEditor, type EffectEditorLabels } from '../effect-editor/effect-editor.tsx';
-import { InspectorPanel } from '../inspector-panel/inspector-panel.tsx';
+import { NumberField } from '../number-field/index.ts';
 import { PropertyStack, type PropertyItem, type PropertyStackLabels } from './property-stack.tsx';
 
 const items: PropertyItem[] = [
@@ -25,11 +25,20 @@ const effectLabels: PropertyStackLabels = {
   list: 'Effects', hide: n => `Hide ${n}`, show: n => `Show ${n}`, remove: n => `Remove ${n}`, moveUp: n => `Move ${n} up`, moveDown: n => `Move ${n} down`,
 };
 
-const editorLabels: EffectEditorLabels = {
-  x: 'Shadow X', y: 'Shadow Y', blur: 'Blur', spread: 'Spread', xShort: 'X', yShort: 'Y', blurShort: 'Blur', spreadShort: 'Spread',
-  color: { well: 'Shadow color', hex: 'Shadow hex', alpha: 'Shadow opacity', detach: 'Detach', mixed: 'Mixed' },
-  mixed: 'Mixed',
-};
+// The editor of the shadow row: a plain grid of NumberFields.
+const shadowEditor = (
+  <div className="grid grid-cols-2 gap-8">
+    <NumberField variant="solid" aria-label="Shadow X" label="X" defaultValue={0} suffix="px" />
+    <NumberField variant="solid" aria-label="Shadow Y" label="Y" defaultValue={8} suffix="px" />
+    <NumberField variant="solid" aria-label="Shadow blur" label="Blur" defaultValue={24} min={0} suffix="px" />
+    <NumberField variant="solid" aria-label="Shadow spread" label="Spread" defaultValue={0} suffix="px" />
+  </div>
+);
+
+/** A plain panel frame: the opaque surface that stacks sections. */
+const panel = (children: ReactNode) => (
+  <div role="region" aria-label="Inspector" className="w-full overflow-clip rounded-md bg-surface text-text shadow-3">{children}</div>
+);
 
 export default defineFixture({
   id: 'property-stack',
@@ -38,28 +47,19 @@ export default defineFixture({
     ? <PropertyStack kind="effect" items={effects} labels={effectLabels} {...props} />
     : <PropertyStack title="Fill" labels={labels} items={items} {...props} />),
   examples: {
-    'fill-stack': () => (
-      <InspectorPanel aria-label="Inspector">
+    'fill-stack': () => panel(
+      <>
         <PropertyStack title="Fill" labels={labels} items={items} onStylesClick={() => {}} />
-        <PropertyStack title="Fill · 3 selected" labels={labels} mixed />
-      </InspectorPanel>
+        <PropertyStack title="Fill (3 selected)" labels={labels} mixed />
+      </>,
     ),
     // The effect being edited below the list is the selected row.
     'effects-stack-editing-effect': () => <PropertyStack kind="effect" items={effects} labels={effectLabels} selected="shadow" onSelect={() => undefined} />,
-    'effects-stack-effects-stack-and-shadow': () => (
-      <div className="flex flex-col gap-14">
-        <PropertyStack kind="effect" items={effects} labels={effectLabels} />
-        <EffectEditor preview labels={editorLabels} />
-      </div>
-    ),
-    // A titled effect section: the header add button and the editor opened inline under the pressed row.
-    'effect-section': () => (
-      <InspectorPanel aria-label="Inspector">
-        <PropertyStack
-          kind="effect" title="Effects" items={effects} labels={{ ...effectLabels, add: 'Add effect' }} defaultOpenItem="shadow"
-          detail={item => (item.id === 'shadow' ? <EffectEditor labels={editorLabels} /> : null)}
-        />
-      </InspectorPanel>
+    'effect-section': () => panel(
+      <PropertyStack
+        kind="effect" title="Effects" items={effects} labels={{ ...effectLabels, add: 'Add effect' }} defaultOpenItem="shadow"
+        detail={item => (item.id === 'shadow' ? shadowEditor : null)}
+      />,
     ),
   },
 });

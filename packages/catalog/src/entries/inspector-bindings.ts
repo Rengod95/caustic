@@ -7,10 +7,9 @@ export default defineEntry({
   alsoFits: ['display.data'],
   placement: ['inspector', 'end'],
   keywords: ['token binding', 'variables', 'design tokens', 'linked styles', 'detach', 'styles'],
-  pairs: ['alias-chain', 'badge', 'expression-editor', 'inspector-panel'],
+  pairs: ['alias-chain', 'badge', 'side-panel'],
   consider: [
     { id: 'badge', when: 'a read-only token chip in a list or alias chain is enough' },
-    { id: 'expression-editor', when: 'composing a token value from other tokens' },
   ],
   guidance: [
     'Opening the token picker is yours: the selector reports a pick, or pass options for a combobox per property.',

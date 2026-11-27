@@ -7,9 +7,9 @@ export default defineRecipe({
   regions: [
     {
       placement: 'canvas',
-      purpose: 'The frames under review, with comment pins and the agent work area over what it changed.',
-      roles: ['canvas.surface', 'canvas.annotation', 'agent.presence'],
-      suggested: ['canvas-artboard', 'frame-label', 'canvas-comment', 'agent-work-area', 'agent-cursor', 'canvas-selection'],
+      purpose: 'The frames under review, with comment pins and the selection over what changed.',
+      roles: ['canvas.surface', 'canvas.annotation'],
+      suggested: ['frame-label', 'canvas-comment', 'canvas-selection'],
     },
     {
       placement: 'stage',
@@ -27,11 +27,10 @@ export default defineRecipe({
       placement: 'end',
       purpose: 'What changed and what to decide: structural and token changes, policy and contrast findings, the approval.',
       roles: ['display.change', 'display.token', 'feedback.findings', 'agent.request'],
-      suggested: ['side-panel', 'change-detail', 'token-diff', 'policy-findings', 'contrast-insight', 'reading-order', 'agent-request'],
+      suggested: ['side-panel', 'change-detail', 'token-diff', 'policy-findings', 'reading-order', 'agent-request'],
     },
   ],
   notes: [
-    'Show agent edits with AgentWorkArea and AgentCursor so they never read as the user’s own selection.',
     'Token changes read best in TokenDiff; line-level code changes belong in CodeDiff.',
     'Approve or reject through AgentRequest in the panel, close to the findings it depends on.',
   ],

@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['property.panel'],
   placement: ['inspector'],
   keywords: ['border', 'outline', 'stroke width', 'dashed line', 'line cap', 'border width'],
-  pairs: ['property-stack', 'paint-well', 'inspector-panel', 'corner-radius'],
+  pairs: ['property-stack', 'paint-well', 'side-panel', 'corner-radius'],
   consider: [
     { id: 'property-stack', when: 'a layer carries several stroke paints in a list' },
   ],

@@ -6,7 +6,7 @@ export default defineEntry({
   roles: ['layout.structure'],
   placement: ['inline', 'toolbar', 'card', 'form', 'page'],
   keywords: ['divider', 'rule', 'hr', 'hairline', 'line', 'spacer'],
-  pairs: ['foundation-toolbar', 'button-group', 'menu', 'card'],
+  pairs: ['button-group', 'menu', 'card'],
   consider: [
     { id: 'resize-handle', when: 'people should drag the line to resize the panels on each side' },
   ],

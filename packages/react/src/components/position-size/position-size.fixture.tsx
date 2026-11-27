@@ -2,7 +2,6 @@ import { AlignCenterVertical, AlignEndVertical, AlignStartVertical, Check, Minim
 import { defineFixture } from '../../lib/fixture.ts';
 import { ButtonGroup } from '../button-group/button-group.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
-import { InspectorPanel, InspectorSection, InspectorSectionHeader } from '../inspector-panel/inspector-panel.tsx';
 import { Menu, MenuItem, MenuSeparator } from '../menu/menu.tsx';
 import { PositionSize, type PositionSizeLabels, type PositionSizeProps } from './position-size.tsx';
 
@@ -39,21 +38,19 @@ export default defineFixture({
   ),
   examples: {
     'position-and-size': () => (
-      <InspectorPanel aria-label="Inspector">
-        <InspectorSection>
-          <InspectorSectionHeader
-            title="Frame"
-            actions={(
-              <ButtonGroup density="tight" aria-label="Align">
-                <IconButton label="Align left"><AlignStartVertical /></IconButton>
-                <IconButton label="Align center"><AlignCenterVertical /></IconButton>
-                <IconButton label="Align right"><AlignEndVertical /></IconButton>
-              </ButtonGroup>
-            )}
-          />
+      <div role="region" aria-label="Inspector" className="w-full overflow-clip rounded-md bg-surface text-text shadow-3">
+        <section className="grid content-start gap-8 border-b border-border-subtle p-12">
+          <div className="flex items-center justify-between text-caption font-medium text-text-tertiary uppercase">
+            <span>Frame</span>
+            <ButtonGroup density="tight" aria-label="Align">
+              <IconButton label="Align left"><AlignStartVertical /></IconButton>
+              <IconButton label="Align center"><AlignCenterVertical /></IconButton>
+              <IconButton label="Align right"><AlignEndVertical /></IconButton>
+            </ButtonGroup>
+          </div>
           <PositionSize defaultValue={value} labels={labels} widthMode="fill" heightMode="hug" lockRatio />
-        </InspectorSection>
-        <InspectorSection>
+        </section>
+        <section className="grid content-start gap-8 p-12">
           <Menu inline aria-label="Width sizing" className="min-w-0 glass-shadow-3">
             <MenuItem icon={<MoveHorizontal />} end={<span className="font-mono">640</span>}>Fixed width</MenuItem>
             <MenuItem icon={<Minimize2 />}>Hug contents</MenuItem>
@@ -61,8 +58,8 @@ export default defineFixture({
             <MenuSeparator />
             <MenuItem icon={<Plus />}>Add min width…</MenuItem>
           </Menu>
-        </InspectorSection>
-      </InspectorPanel>
+        </section>
+      </div>
     ),
   },
 });

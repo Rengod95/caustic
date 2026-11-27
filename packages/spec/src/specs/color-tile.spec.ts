@@ -75,7 +75,7 @@ export default defineSpec({
   },
   policies: ['P6'],
   composition: {},
-  examples: [{ id: 'color-tiles', title: 'Color token tiles', doc: 'token-graph#color-token-tiles' }],
+  examples: [{ id: 'color-tiles', title: 'Color token tiles', doc: 'color-tile#color-token-tiles' }],
   usage: [
     'Owner 2026-10-27: the default lost its white footer; the text stands alone under the swatch card. outline keeps the boxed tile.',
     'Fixture render(props): name "brand/600", color "#B4532A", onColor "#fff", value "#B4532A", audit White 4.99 (pass) and Black 4.21 (fail), rendered as "White ✓ 5.0" and "Black ✗ 4.2" (toFixed(1)).',

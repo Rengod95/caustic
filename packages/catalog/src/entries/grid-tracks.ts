@@ -6,7 +6,7 @@ export default defineEntry({
   roles: ['property.editor', 'collection.list'],
   placement: ['inspector'],
   keywords: ['grid columns', 'grid rows', 'css grid', 'track sizes', 'fr units', 'layout grid'],
-  pairs: ['auto-layout', 'inspector-panel'],
+  pairs: ['auto-layout', 'side-panel'],
   consider: [
     { id: 'auto-layout', when: 'the whole layout section is needed, not only the tracks' },
   ],

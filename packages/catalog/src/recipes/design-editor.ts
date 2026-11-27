@@ -9,7 +9,7 @@ export default defineRecipe({
       placement: 'titlebar',
       purpose: 'File name and sync state, undo and redo, the editor mode switch, collaborators and Share.',
       roles: ['navigation.global', 'choice.single', 'display.identity', 'action.primary', 'overlay.hint'],
-      suggested: ['app-shell', 'badge', 'tooltip', 'icon-button', 'segmented-control', 'avatar', 'button'],
+      suggested: ['badge', 'tooltip', 'icon-button', 'segmented-control', 'avatar', 'button'],
     },
     {
       placement: 'start',
@@ -19,9 +19,9 @@ export default defineRecipe({
     },
     {
       placement: 'canvas',
-      purpose: 'Rulers, frames and their labels, the selection, guides, comments and the agent cursor.',
-      roles: ['canvas.surface', 'canvas.annotation', 'agent.presence'],
-      suggested: ['canvas-ruler', 'canvas-artboard', 'frame-label', 'canvas-selection', 'canvas-guide', 'canvas-comment', 'agent-cursor', 'agent-work-area'],
+      purpose: 'Rulers, frame labels, the selection, guides and comments.',
+      roles: ['canvas.surface', 'canvas.annotation'],
+      suggested: ['canvas-ruler', 'frame-label', 'canvas-selection', 'canvas-guide', 'canvas-comment'],
     },
     {
       placement: 'overlay',
@@ -33,13 +33,13 @@ export default defineRecipe({
       placement: 'inspector',
       purpose: 'Properties of the selection in sections: frame, auto layout, fill, radius, effects, layer and export.',
       roles: ['property.panel', 'property.editor', 'action.group'],
-      suggested: ['side-panel', 'inspector-panel', 'button-group', 'position-size', 'auto-layout', 'property-stack', 'corner-radius', 'slider', 'number-field'],
+      suggested: ['side-panel', 'button-group', 'position-size', 'auto-layout', 'property-stack', 'corner-radius', 'slider', 'number-field'],
     },
   ],
   notes: [
-    'AppShell owns the frame: put content in its Titlebar, Start, Stage, End and Overlay parts, not in your own grid.',
-    'Canvas marks take canvas coordinates through rect; floating bars and hints go in AppShellOverlay.',
-    'The human selection is ink with square handles; agent work is the spectrum rim plus the agent cursor.',
+    'The app owns the frame: a titlebar band, SidePanel for the start and end regions, a stage and an overlay layer, laid out with plain grid or flex.',
+    'Canvas marks take canvas coordinates through rect; floating bars and hints go in the overlay layer above the stage.',
+    'The human selection is ink with square handles.',
     'One primary action in the titlebar (Share); the rest of the chrome stays neutral.',
   ],
 });

@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['agent.request'],
   placement: ['transcript', 'end', 'stage', 'overlay'],
   keywords: ['patch', 'changes', 'unified diff', 'pull request', 'code review', 'changeset', 'added removed lines'],
-  pairs: ['code-realization', 'tool-call', 'agent-request', 'message'],
+  pairs: ['tool-call', 'agent-request', 'message'],
   consider: [
     { id: 'token-diff', when: 'the change is a set of token values rather than lines of code' },
     { id: 'compare-view', when: 'the change is visual and best judged as before and after renderings' },

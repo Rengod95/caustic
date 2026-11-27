@@ -6,7 +6,7 @@ export default defineEntry({
   roles: ['overlay.hint'],
   placement: ['overlay', 'toolbar', 'inline', 'titlebar'],
   keywords: ['hint', 'hover text', 'info tip', 'title text', 'label tip'],
-  pairs: ['icon-button', 'kbd', 'foundation-toolbar', 'button-group'],
+  pairs: ['icon-button', 'kbd', 'button-group'],
   consider: [
     { id: 'popover', when: 'the content is longer or holds links or controls' },
     { id: 'canvas-hint', when: 'the hint points at something on the design canvas' },

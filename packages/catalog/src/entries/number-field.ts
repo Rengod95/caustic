@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['input.text'],
   placement: ['inspector', 'form', 'toolbar', 'inline'],
   keywords: ['numeric input', 'scrubber', 'spinner', 'dimension', 'spin button'],
-  pairs: ['inspector-panel', 'position-size', 'slider', 'field'],
+  pairs: ['side-panel', 'position-size', 'slider', 'field'],
   consider: [
     { id: 'slider', when: 'a bounded range is easier to judge by position than by number' },
     { id: 'number-stepper', when: 'a small quantity is changed with − and + buttons, as in a form' },

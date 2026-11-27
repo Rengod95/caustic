@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['collection.tree', 'agent.plan'],
   placement: ['start'],
   keywords: ['sidebar nav', 'side navigation', 'nav menu', 'page list', 'session list', 'tree nav'],
-  pairs: ['side-panel', 'app-shell', 'icon-button', 'menu', 'kbd'],
+  pairs: ['side-panel', 'icon-button', 'menu', 'kbd'],
   consider: [
     { id: 'list', when: 'the rows are settings or content rather than places to go' },
     { id: 'tabs', when: 'a few views switch inside one panel' },
