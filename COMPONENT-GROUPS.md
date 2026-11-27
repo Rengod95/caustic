@@ -141,6 +141,15 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - `tool-call`: Fresnel 도구 줄로 바꿨다. 카드, 진행 막대, 크기 축이 없고, 아이콘 14, 동사, 대상(경로 칩, 명령, 글), 메타, 상태(`running`, `waiting`, `done`, `failed`, `blocked`) 한 줄이다. 결과가 있으면 줄 전체가 펼침 단추다. 결과 상자는 `ToolCallOutput`이다. Fresnel 실행 중 칩 아래 변의 beam 빛은 Caustic에 효과가 없어(D7) 글 반짝임으로 대신한다.
 - 다른 점만 적고 고치지 않았다: `message`(Fresnel은 에이전트 답을 말풍선 없이 본문으로, 사용자 말만 오른쪽 말풍선으로 둔다), `agent-request`, `activity-tree`(Fresnel은 묶음 머리 아래 도구 줄), `shimmer-text`.
 
+## 검토 4차 (편집기)
+
+- `alias-chain`: 화살표를 Fresnel이 쓰는 Solar `ArrowRight` 아이콘(tertiary)으로 바꿨고, 이름 칸은 `Badge`의 mono 칩을 그대로 쓴다. 마지막 칩은 같은 칩에 medium 굵기와 border.strong 테두리만 더한다. `tone`, `variant`, `radius`, `shadow`를 지웠다. 화살표와 칩 사이는 `gap`(auto 6, none, xs, sm, md, lg, xl)으로 정한다. 화살표는 자기가 이어 주는 칩 앞에 놓여서 줄이 바뀌어도 줄 끝에 화살표가 남지 않는다.
+- `compare-view`: 무대에 1px border 테두리(lg 모서리)를 주고, 이름표는 12px 안쪽에 띄웠다. 구분선은 위치를 가운데에 맞췄고 손잡이는 28px 원에 좌우 화살표를 넣었다. `tone`, `variant`, `shadow`를 지웠다(이름표는 유리 재질 하나).
+- `file-upload`: `tone`, `variant`, `radius`, `shadow`, `size`를 지웠다. 놓는 자리는 ghost 모양 하나(배경 없음, 점선 테두리는 border.default, 호버와 끌어 놓기에서 border.strong과 배경)다. 파일 줄의 상태(`uploading`, `done`, `warning`, `error`)는 줄마다 `FileUploadItem.status`로 받는다. 놓는 자리와 목록 사이는 `gap`으로 정한다. 경고와 오류 줄 테두리를 다른 줄과 같은 안쪽 1px로 맞췄다.
+- `font-options`: 맨 아래 줄(`+ Tag` 추가 칩)과 `onAddFeature`를 지우고, 기능 토글 줄을 견본과 축 사이로 옮겼다. `tone`, `variant`, `shadow`, `size`를 지웠고 `radius`는 견본 무대만 정한다. 무대는 테두리 있는 표면 카드로 바꿨다. 켜진 토글의 태그(`liga`)가 잉크 위에 잉크색으로 칠해져 안 보이던 것을 고쳤다.
+- `otp-input`: `tone`, `shadow`를 지웠다. 칸을 채우면 짧게 튀어 오르고(240ms), 다음 칸 캐럿은 별도 막대가 부드럽게 깜빡이며, 잘못된 코드는 칸마다 시차를 둔 흔들림(360ms)이 한 번 돈다. 시스템이나 `data-motion="reduce"`의 움직임 줄이기를 지킨다. 잘못됨(`invalid`)은 variant의 바탕을 그대로 두고 테두리만 danger로 바꾼다(outline과 soft는 1px, solid는 1.5px, ghost는 아래 2px). 채운 칸은 잉크를 유지한 채 danger 테두리가 얹힌다. 기본 모서리는 md다.
+- `property-stack`: 칠 줄의 왼쪽 아이콘이 줄 가운데에서 2px 아래로 어긋나던 원인은 불투명도 칸(NumberField md 40px)이 줄(36px)보다 커서 격자 줄이 늘어난 것이었다. 칸 크기를 줄 크기에 맞춰 한 단계씩 낮췄다(줄 32, 32, 36, 40에 칸 32, 32, 36, 40). `row-sizes` 예시를 더했다.
+
 ## reserve (52개)
 
 지금 Fresnel 제품 화면이 쓰지 않는 컴포넌트다. 지우지 않고 남긴다.

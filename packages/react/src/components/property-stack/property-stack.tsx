@@ -161,6 +161,10 @@ export function PropertyStack({
   const busy = { 'aria-busy': all || undefined, 'data-reserved': all || undefined };
   // A bare stack has no box to style: tone, variant and size go to the rows (StackRow owns the row look).
   const rowLook = bare ? { tone, variant, size } : {};
+  // The opacity field must not be taller than its row, or the grid track grows past the row height and the lead, label and
+  // actions sit below the row centre. A row is 32 / 32 / 36 / 40 high at xs / sm / md / lg, so the field steps down one
+  // size (32 / 32 / 36 / 40).
+  const fieldSize = ({ xs: 'xs', sm: 'xs', md: 'sm', lg: 'md' } as const)[(bare ? size : undefined) ?? 'md'];
   // Rows present at first render stay still; a row added later rises, and a removed one plays its exit (usePresence) before it
   // goes. The rows below an added, removed or moved row slide to their place (useFlip). A keyboard open of an effect detail is
   // instant: the keyboard sets `keys` for its commit.
@@ -226,7 +230,7 @@ export function PropertyStack({
             ) : well}
             control={!effect && item.opacity !== undefined ? (
               <NumberField
-                aria-label={labels.opacity} suffix="%" min={0} max={100} disabled={off} readOnly={held} commitMode={commitMode}
+                aria-label={labels.opacity} size={fieldSize} suffix="%" min={0} max={100} disabled={off} readOnly={held} commitMode={commitMode}
                 {...limits?.opacity}
                 value={item.opacity} placeholder={labels.mixed} containerClassName="w-field-alpha-w"
                 invalid={bad} aria-describedby={describedBy?.[item.id]} data-field="opacity" data-dirty={contract.isDirty(opacityKey) || undefined}

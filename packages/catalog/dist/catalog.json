@@ -2502,78 +2502,35 @@
       "exports": [
         "AliasChain",
         "aliasChainVariants",
-        "aliasChainResolvedVariants"
+        "aliasChainItemVariants"
       ],
       "el": "ol",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
-          "required": false,
-          "description": "Tag tone and arrow colour.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
-        "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
-          "default": "ghost",
-          "required": false,
-          "description": "Resolved-name emphasis.",
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
-        "radius": {
-          "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
-          "required": false,
-          "description": "Tag radius. Unset keeps xs.",
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "required": false,
-          "description": "Tag elevation. Unset keeps none.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ]
-        },
         "size": {
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Type, gap and connector: xs mono-ruler / 2 / 14 × 12, sm mono-sm / 2 / 16 × 12, md mono-md / 2 / 16 × 12, lg mono / 4 / 20 × 14.",
+          "description": "Chip height and type and the arrow size: xs 18 / sm 20 / md 24 / lg 28 high; arrow 12 / 12 / 14 / 16.",
           "values": [
             "xs",
             "sm",
             "md",
             "lg"
+          ]
+        },
+        "gap": {
+          "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "default": "auto",
+          "required": false,
+          "description": "Space between an arrow and the chip it leads into (the own 6px gap of the chain between segments and wrapped lines stays): auto 6, none 0, xs 4, sm 8, md 12, lg 16, xl 24.",
+          "values": [
+            "auto",
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
           ]
         },
         "items": {
@@ -2594,15 +2551,11 @@
             "required": true,
             "description": "Accessible name of the chain."
           },
-          "items": {
-            "type": "string[]",
-            "required": true,
-            "description": "Names from the starting token to the resolved one (at least one)."
-          },
-          "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
+          "gap": {
+            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"auto\"",
+            "default": "auto",
             "required": false,
-            "description": "Tag radius. Unset keeps xs.",
+            "description": "Space between an arrow and the chip it leads into (the own 6px gap of the chain between segments and wrapped lines stays): auto 6, none 0, xs 4, sm 8, md 12, lg 16, xl 24.",
             "values": [
               "none",
               "xs",
@@ -2610,119 +2563,41 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "auto"
             ]
           },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "required": false,
-            "description": "Tag elevation. Unset keeps none.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
+          "items": {
+            "type": "string[]",
+            "required": true,
+            "description": "Names from the starting token to the resolved one (at least one)."
           },
           "size": {
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Type, gap and connector: xs mono-ruler / 2 / 14 × 12, sm mono-sm / 2 / 16 × 12, md mono-md / 2 / 16 × 12, lg mono / 4 / 20 × 14.",
+            "description": "Chip height and type and the arrow size: xs 18 / sm 20 / md 24 / lg 28 high; arrow 12 / 12 / 14 / 16.",
             "values": [
               "xs",
               "sm",
               "md",
               "lg"
             ]
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Tag tone and arrow colour.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
-          },
-          "variant": {
-            "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "ghost",
-            "required": false,
-            "description": "Resolved-name emphasis.",
-            "values": [
-              "solid",
-              "soft",
-              "outline",
-              "ghost"
-            ]
           }
         }
       },
       "variants": {
-        "variant": {
+        "gap": {
           "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "ghost",
-          "description": "Emphasis of the resolved node: ghost = the hairline end node with a border.strong edge (own look); solid / soft / outline draw it as a tag (4px inline padding, xs radius) in the tone: solid fill with on text, soft fill with tone text, or a 1px tone border."
-        },
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Colour family of the resolved node; the connectors take the tone graphic (neutral keeps them secondary)."
-        },
-        "radius": {
-          "values": [
+            "auto",
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
+            "xl"
           ],
-          "default": "xs",
-          "description": "Radius of the resolved-name tag; default xs."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Elevation of the resolved node; default none. An elevation replaces the hairline edge (both are box-shadow)."
+          "default": "auto",
+          "description": "Space between an arrow and its chip: auto 6, none 0, xs 4, sm 8, md 12, lg 16, xl 24."
         }
       },
       "sizes": {
@@ -2740,8 +2615,8 @@
       "a11y": {
         "labelRequired": true,
         "notes": [
-          "An ordered list read as \"button/bg, accent/solid, lagoon/600\"; the connectors are decorative and sit inside the list items, so the list holds only li children.",
-          "The resolved name is marked with aria-current=\"true\" in addition to its stronger edge, color and weight."
+          "An ordered list read as \"button/bg, accent/solid, lagoon/600\"; the arrows are decorative and sit inside the list items, so the list holds only li children.",
+          "The resolved name is marked with aria-current=\"true\" in addition to its stronger edge and weight."
         ]
       },
       "flags": {
@@ -2749,7 +2624,9 @@
         "floating": false,
         "field": false
       },
-      "uses": [],
+      "uses": [
+        "badge"
+      ],
       "usedBy": [],
       "examples": []
     },
@@ -5005,6 +4882,7 @@
       "usedBy": [
         "accordion",
         "agent-request",
+        "alias-chain",
         "card",
         "combobox",
         "inspector-bindings",
@@ -10900,7 +10778,6 @@
         "calendar",
         "composer",
         "easing-curve",
-        "font-options",
         "policy-findings",
         "position-size",
         "tag-input"
@@ -15150,64 +15027,19 @@
       ],
       "el": "div",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
-          "required": false,
-          "description": "Text colour of the two caption pills: neutral = text.primary, a hue = its text 11. The divider and knob are a position thumb and never take the tone.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
-        "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
-          "default": "solid",
-          "required": false,
-          "description": "Surface of the two caption pills. solid (default) = the thick floating material; soft = neutral.track; outline = surface.base with a border.default hairline; ghost = no surface. The stage stays bg.canvas.",
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
         "radius": {
-          "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
-          "default": "xl",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "default": "lg",
           "required": false,
-          "description": "Stage corner radius token. Default xl.",
+          "description": "Stage corner radius token. Default lg.",
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "default": "none",
-          "required": false,
-          "description": "Stage elevation. Default none.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
           ]
         },
         "size": {
@@ -15352,10 +15184,10 @@
             "description": "Overlay mode: opacity of the after side (0 to 1); set as --ov."
           },
           "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
-            "default": "xl",
+            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\"",
+            "default": "lg",
             "required": false,
-            "description": "Stage corner radius token. Default xl.",
+            "description": "Stage corner radius token. Default lg.",
             "values": [
               "none",
               "xs",
@@ -15363,25 +15195,7 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
-            ]
-          },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "default": "none",
-            "required": false,
-            "description": "Stage elevation. Default none.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
+              "full"
             ]
           },
           "size": {
@@ -15396,92 +15210,26 @@
               "lg"
             ]
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Text colour of the two caption pills: neutral = text.primary, a hue = its text 11. The divider and knob are a position thumb and never take the tone.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
-          },
           "value": {
             "type": "number",
             "required": false,
             "description": "Controlled divider position, in percent of the width (4 to 96)."
-          },
-          "variant": {
-            "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "solid",
-            "required": false,
-            "description": "Surface of the two caption pills. solid (default) = the thick floating material; soft = neutral.track; outline = surface.base with a border.default hairline; ghost = no surface. The stage stays bg.canvas.",
-            "values": [
-              "solid",
-              "soft",
-              "outline",
-              "ghost"
-            ]
           }
         }
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Text colour of the two caption pills: neutral = text.primary, a hue = its text 11. The divider and knob are a position thumb and never take the tone."
-        },
-        "variant": {
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "solid",
-          "description": "Surface of the two caption pills. solid (default) = the thick floating material; soft = neutral.track; outline = surface.base with a border.default hairline; ghost = no surface. The stage stays bg.canvas."
-        },
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
-          "default": "xl",
-          "description": "Stage corner radius token. Default xl."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Stage elevation. Default none."
+          "default": "lg",
+          "description": "Stage corner radius token. Default lg."
         },
         "mode": {
           "values": [
@@ -15521,7 +15269,7 @@
           "The divider is a slider with keyboard control; dragging is never the only way.",
           "The two captions name what each side is, so the comparison is not only visual; the consumer should also expose the difference as text (see ChangeDetail).",
           "Overlay opacity is a separate slider owned by the consumer (Slider with aria-label \"Opacity\").",
-          "Focus ring on the divider uses the standard ring; the 26px knob is a 24px+ hit target."
+          "Focus ring on the divider uses the standard ring; the 28px handle is a 24px+ hit target."
         ]
       },
       "flags": {
@@ -19446,74 +19194,19 @@
       ],
       "el": "div",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
+        "gap": {
+          "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "default": "auto",
           "required": false,
-          "description": "Common prop. Colour family of the dropzone (the call to action): the dashes, the hover and drag tint and the browse word.",
+          "description": "Space between the dropzone and the list: auto 16, none 0, xs 4, sm 8, md 12, lg 16, xl 24.",
           "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
-        "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
-          "default": "outline",
-          "required": false,
-          "description": "Common prop. Emphasis of the dropzone. outline = today: the dashed border.control target (a tone takes its border dashes, tint hover and text for the browse word). soft = a filled zone (neutral.well; the tone soft), no dashes until a drag. ghost = no fill and no dashes until a drag. solid = inverted: neutral uses the selected utility (ink fill, paper text); a tone uses its solid fill with every text role re-pointed to its on colour. Disabled stays a colour on every variant.",
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
-        "radius": {
-          "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
-          "required": false,
-          "description": "Common prop. Corner radius of the root. Unset = none (the dropzone keeps 2xl, the rows xl).",
-          "values": [
+            "auto",
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "required": false,
-          "description": "Common prop. Elevation of the root. Unset = none.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ]
-        },
-        "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
-          "default": "md",
-          "required": false,
-          "description": "Common prop. Gap between the dropzone and the list: xs 8, sm 12, md 16 (today), lg 20. The dropzone, rows and actions keep their size (smallest sensible effect for a composition).",
-          "values": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
+            "xl"
           ]
         },
         "files": {
@@ -19592,6 +19285,21 @@
             "required": false,
             "description": "Rows: { id, name, status: \"uploading\" | \"done\" | \"warning\" | \"error\", progress?: number (0–100), description?: ReactNode, icon?: ReactNode }."
           },
+          "gap": {
+            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"auto\"",
+            "default": "auto",
+            "required": false,
+            "description": "Space between the dropzone and the list: auto 16, none 0, xs 4, sm 8, md 12, lg 16, xl 24.",
+            "values": [
+              "none",
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "auto"
+            ]
+          },
           "hint": {
             "type": "ReactNode",
             "required": false,
@@ -19619,136 +19327,14 @@
             "required": false,
             "description": ""
           },
-          "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
-            "required": false,
-            "description": "Common prop. Corner radius of the root. Unset = none (the dropzone keeps 2xl, the rows xl).",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
-            ]
-          },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "required": false,
-            "description": "Common prop. Elevation of the root. Unset = none.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
-          },
-          "size": {
-            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "md",
-            "required": false,
-            "description": "Common prop. Gap between the dropzone and the list: xs 8, sm 12, md 16 (today), lg 20. The dropzone, rows and actions keep their size (smallest sensible effect for a composition).",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Common prop. Colour family of the dropzone (the call to action): the dashes, the hover and drag tint and the browse word.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
-          },
           "uploadLabel": {
             "type": "string",
             "required": false,
             "description": ""
-          },
-          "variant": {
-            "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "outline",
-            "required": false,
-            "description": "Common prop. Emphasis of the dropzone. outline = today: the dashed border.control target (a tone takes its border dashes, tint hover and text for the browse word). soft = a filled zone (neutral.well; the tone soft), no dashes until a drag. ghost = no fill and no dashes until a drag. solid = inverted: neutral uses the selected utility (ink fill, paper text); a tone uses its solid fill with every text role re-pointed to its on colour. Disabled stays a colour on every variant.",
-            "values": [
-              "solid",
-              "soft",
-              "outline",
-              "ghost"
-            ]
           }
         }
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Colour family of the dropzone (the call to action): the dashes, the hover and drag tint and the browse word."
-        },
-        "variant": {
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "outline",
-          "description": "Emphasis of the dropzone. outline = today: the dashed border.control target (a tone takes its border dashes, tint hover and text for the browse word). soft = a filled zone (neutral.well; the tone soft), no dashes until a drag. ghost = no fill and no dashes until a drag. solid = inverted: neutral uses the selected utility (ink fill, paper text); a tone uses its solid fill with every text role re-pointed to its on colour. Disabled stays a colour on every variant."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ],
-          "default": "none",
-          "description": "Corner radius of the root. Unset = none (the dropzone keeps 2xl, the rows xl)."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Elevation of the root. Unset = none."
-        },
         "status": {
           "values": [
             "done",
@@ -19757,17 +19343,8 @@
             "error"
           ],
           "default": "done",
-          "description": "Row status (warning = uploaded with a caveat). Applies to each item; the fixture renders one row of the chosen status."
+          "description": "Row status, a ROW prop (FileUploadItem.status), never a container prop: each row takes its own (warning = uploaded with a caveat). The fixture renders one row of the chosen status."
         }
-      },
-      "sizes": {
-        "values": [
-          "xs",
-          "sm",
-          "md",
-          "lg"
-        ],
-        "default": "md"
       },
       "parts": [],
       "events": {
@@ -19807,8 +19384,8 @@
       "examples": [
         {
           "id": "file-upload",
-          "title": "File upload · dropzone, progress, error",
-          "code": "const rows: Record<FileUploadItem['status'], FileUploadItem> = {\n  uploading: { id: 'u1', name: 'hero-photo.avif', status: 'uploading', progress: 64, description: '2.6 of 4.1 MB · 4s left' },\n  done: { id: 'd1', name: 'brand-guidelines.pdf', status: 'done', description: '1.2 MB · Uploaded' },\n  warning: { id: 'w1', name: 'pitch-deck.pdf', status: 'warning', description: 'Uploaded · 2 fonts were replaced.' },\n  error: { id: 'e1', name: 'export-final-final.fig', status: 'error', description: '72 MB is over the 50 MB limit.' },\n};\n\nconst hint = 'PNG, SVG, PDF or Figma file · up to 50 MB';\n\n<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)+var(--spacing-control-xl))] gap-16\">\n  <FileUpload hint={hint} files={[rows.uploading, rows.done, rows.warning, rows.error]} />\n</div>"
+          "title": "File upload, dropzone, progress, error",
+          "code": "const rows: Record<FileUploadItem['status'], FileUploadItem> = {\n  uploading: { id: 'u1', name: 'hero-photo.avif', status: 'uploading', progress: 64, description: '2.6 of 4.1 MB, 4s left' },\n  done: { id: 'd1', name: 'brand-guidelines.pdf', status: 'done', description: '1.2 MB, Uploaded' },\n  warning: { id: 'w1', name: 'pitch-deck.pdf', status: 'warning', description: 'Uploaded, 2 fonts were replaced.' },\n  error: { id: 'e1', name: 'export-final-final.fig', status: 'error', description: '72 MB is over the 50 MB limit.' },\n};\n\nconst hint = 'PNG, SVG, PDF or Figma file, up to 50 MB';\n\n<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)+var(--spacing-control-xl))] gap-16\">\n  <FileUpload hint={hint} files={[rows.uploading, rows.done, rows.warning, rows.error]} />\n</div>"
         }
       ]
     },
@@ -20273,74 +19850,19 @@
       ],
       "el": "div",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
-          "required": false,
-          "description": "Common prop. Colour family of the sample stage (the emphasis of the part). The sample text and the feature toggles keep their colours.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
-        "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
-          "default": "soft",
-          "required": false,
-          "description": "Common prop. Emphasis of the sample stage. soft = today: bg.inset (a tone takes its tint). solid = a stronger well: neutral.track (the tone soft). outline = no fill, a 1px tone border edge. ghost = no fill, no edge.",
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
         "radius": {
-          "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "default": "lg",
           "required": false,
-          "description": "Common prop. Corner radius of the root. Unset = none (the root has no box of its own).",
+          "description": "Corner radius of the sample stage.",
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "required": false,
-          "description": "Common prop. Elevation of the root. Unset = none.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ]
-        },
-        "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
-          "default": "md",
-          "required": false,
-          "description": "Common prop. Stack gap of the root: xs 8, sm 12, md 14 (today), lg 16. The axis rows, the fields and the feature toggles keep their own size (smallest sensible effect for a composition).",
-          "values": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
           ]
         },
         "sample": {
@@ -20390,7 +19912,7 @@
           "type": "boolean",
           "default": false,
           "required": false,
-          "description": "Disables the controls: the sliders, the axis fields (NumberField disabled: disabled fill and text, not the locked look), the feature toggles (disabled fill, text and border, on or off; the accent drops out) and the add chip. Colour, not opacity."
+          "description": "Disables the controls: the sliders, the axis fields (NumberField disabled: disabled fill and text, not the locked look), the feature toggles (disabled fill, text and border, on or off; the accent drops out). Colour, not opacity."
         }
       },
       "exportProps": {
@@ -20426,17 +19948,12 @@
             "type": "boolean",
             "default": false,
             "required": false,
-            "description": "Disables the controls: the sliders, the axis fields (NumberField disabled: disabled fill and text, not the locked look), the feature toggles (disabled fill, text and border, on or off; the accent drops out) and the add chip. Colour, not opacity."
+            "description": "Disables the controls: the sliders, the axis fields (NumberField disabled: disabled fill and text, not the locked look), the feature toggles (disabled fill, text and border, on or off; the accent drops out). Colour, not opacity."
           },
           "features": {
             "type": "FontFeature[]",
             "required": true,
             "description": "Available OpenType features."
-          },
-          "onAddFeature": {
-            "type": "() => void",
-            "required": false,
-            "description": ""
           },
           "onValueChange": {
             "type": "(value: FontOptionsValue) => void",
@@ -20444,9 +19961,10 @@
             "description": ""
           },
           "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
+            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\"",
+            "default": "lg",
             "required": false,
-            "description": "Common prop. Corner radius of the root. Unset = none (the root has no box of its own).",
+            "description": "Corner radius of the sample stage.",
             "values": [
               "none",
               "xs",
@@ -20454,11 +19972,7 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "sample": {
@@ -20467,137 +19981,33 @@
             "required": false,
             "description": "Sample text."
           },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "required": false,
-            "description": "Common prop. Elevation of the root. Unset = none.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
-          },
-          "size": {
-            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "md",
-            "required": false,
-            "description": "Common prop. Stack gap of the root: xs 8, sm 12, md 14 (today), lg 16. The axis rows, the fields and the feature toggles keep their own size (smallest sensible effect for a composition).",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Common prop. Colour family of the sample stage (the emphasis of the part). The sample text and the feature toggles keep their colours.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
-          },
           "value": {
             "type": "FontOptionsValue",
             "required": false,
             "description": "Controlled axis values and the enabled feature tags."
-          },
-          "variant": {
-            "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "soft",
-            "required": false,
-            "description": "Common prop. Emphasis of the sample stage. soft = today: bg.inset (a tone takes its tint). solid = a stronger well: neutral.track (the tone soft). outline = no fill, a 1px tone border edge. ghost = no fill, no edge.",
-            "values": [
-              "solid",
-              "soft",
-              "outline",
-              "ghost"
-            ]
           }
         }
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Colour family of the sample stage (the emphasis of the part). The sample text and the feature toggles keep their colours."
-        },
-        "variant": {
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "soft",
-          "description": "Emphasis of the sample stage. soft = today: bg.inset (a tone takes its tint). solid = a stronger well: neutral.track (the tone soft). outline = no fill, a 1px tone border edge. ghost = no fill, no edge."
-        },
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
-          "default": "none",
-          "description": "Corner radius of the root. Unset = none (the root has no box of its own)."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Elevation of the root. Unset = none."
+          "default": "lg",
+          "description": "Corner radius of the sample stage."
         }
-      },
-      "sizes": {
-        "values": [
-          "xs",
-          "sm",
-          "md",
-          "lg"
-        ],
-        "default": "md"
       },
       "parts": [],
       "events": {
         "onValueChange": {
           "payload": "{ axes: Record<string, number>; features: string[] }",
           "when": "an axis changes or a feature is toggled"
-        },
-        "onAddFeature": {
-          "payload": "void",
-          "when": "the \"+ Tag\" chip is pressed; the owner asks for a feature tag"
         }
       },
       "keyboard": {
@@ -20620,7 +20030,6 @@
         "field": false
       },
       "uses": [
-        "chip",
         "number-field",
         "slider"
       ],
@@ -28065,26 +27474,11 @@
       ],
       "el": "div",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
-          "required": false,
-          "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Invalid and disabled win over it; focus keeps it and adds the ring.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
         "variant": {
           "type": "'solid' | 'soft' | 'outline' | 'ghost'",
           "default": "outline",
           "required": false,
-          "description": "Cell emphasis (OtpInput passes it to every cell). outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6 edge and solid caret); soft = neutral.well, no edge (a hue: its soft 3); solid = surface.base (a hue: a 1.5px border-strong 7 edge); ghost = no fill, a 1px bottom rule.",
+          "description": "Cell face. outline (default) = surface fill, 1px border edge; soft = surface.muted, no edge; solid = surface fill, 1.5px border-strong edge; ghost = no fill, a 1px bottom rule. Invalid keeps the face and swaps only the edge to danger.",
           "values": [
             "solid",
             "soft",
@@ -28093,36 +27487,18 @@
           ]
         },
         "radius": {
-          "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
-          "default": "xl",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "default": "md",
           "required": false,
-          "description": "Corner radius of every cell by radius token. Default xl. The root is a bare row.",
+          "description": "Corner radius of every cell by radius token. Default md. The root is a bare row.",
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "default": "none",
-          "required": false,
-          "description": "Elevation of every cell. Default none.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
           ]
         },
         "size": {
@@ -28251,10 +27627,10 @@
             "description": ""
           },
           "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
-            "default": "xl",
+            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\"",
+            "default": "md",
             "required": false,
-            "description": "Corner radius of every cell by radius token. Default xl. The root is a bare row.",
+            "description": "Corner radius of every cell by radius token. Default md. The root is a bare row.",
             "values": [
               "none",
               "xs",
@@ -28262,31 +27638,13 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "separatorAfter": {
             "type": "number",
             "required": false,
             "description": "Insert the dash after this many cells (3 for a 3–3 split). No dash when omitted."
-          },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "default": "none",
-            "required": false,
-            "description": "Elevation of every cell. Default none.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
           },
           "size": {
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
@@ -28300,21 +27658,6 @@
               "lg"
             ]
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Invalid and disabled win over it; focus keeps it and adds the ring.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
-          },
           "value": {
             "type": "string",
             "required": false,
@@ -28324,7 +27667,7 @@
             "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
             "default": "outline",
             "required": false,
-            "description": "Cell emphasis (OtpInput passes it to every cell). outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6 edge and solid caret); soft = neutral.well, no edge (a hue: its soft 3); solid = surface.base (a hue: a 1.5px border-strong 7 edge); ghost = no fill, a 1px bottom rule.",
+            "description": "Cell face. outline (default) = surface fill, 1px border edge; soft = surface.muted, no edge; solid = surface fill, 1.5px border-strong edge; ghost = no fill, a 1px bottom rule. Invalid keeps the face and swaps only the edge to danger.",
             "values": [
               "solid",
               "soft",
@@ -28335,19 +27678,6 @@
         }
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Invalid and disabled win over it; focus keeps it and adds the ring."
-        },
         "variant": {
           "values": [
             "solid",
@@ -28356,36 +27686,20 @@
             "ghost"
           ],
           "default": "outline",
-          "description": "Cell emphasis (OtpInput passes it to every cell). outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6 edge and solid caret); soft = neutral.well, no edge (a hue: its soft 3); solid = surface.base (a hue: a 1.5px border-strong 7 edge); ghost = no fill, a 1px bottom rule."
+          "description": "Cell face (OtpInput passes it to every cell). outline (default) = the surface fill with a 1px border edge; soft = surface.muted, no edge; solid = the surface fill with a 1.5px border-strong edge; ghost = no fill, a 1px bottom rule. Invalid keeps the face of the variant and swaps only the edge to danger (outline and soft 1px, solid 1.5px, ghost a 2px bottom rule); focus adds the ring on top."
         },
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
-          "default": "xl",
-          "description": "Corner radius of every cell by radius token. Default xl. The root is a bare row."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Elevation of every cell. Default none."
+          "default": "md",
+          "description": "Corner radius of every cell by radius token. Default md. The root is a bare row."
         }
       },
       "sizes": {
@@ -32226,6 +31540,11 @@
           "id": "effect-section",
           "title": "Effect section",
           "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', mono: true, meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', checker: true, label: '2B1D14', mono: true, meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\nconst effects: PropertyItem[] = [\n  { id: 'shadow', icon: <SquareStack />, label: 'Drop shadow', meta: '24 px' },\n  { id: 'blur', icon: <Droplet />, label: 'Background blur', meta: 'hidden', hidden: true },\n];\n\nconst effectLabels: PropertyStackLabels = {\n  list: 'Effects', hide: n => `Hide ${n}`, show: n => `Show ${n}`, remove: n => `Remove ${n}`, moveUp: n => `Move ${n} up`, moveDown: n => `Move ${n} down`,\n};\n\nconst shadowEditor = (\n  <div className=\"grid grid-cols-2 gap-8\">\n    <NumberField variant=\"solid\" aria-label=\"Shadow X\" label=\"X\" defaultValue={0} suffix=\"px\" />\n    <NumberField variant=\"solid\" aria-label=\"Shadow Y\" label=\"Y\" defaultValue={8} suffix=\"px\" />\n    <NumberField variant=\"solid\" aria-label=\"Shadow blur\" label=\"Blur\" defaultValue={24} min={0} suffix=\"px\" />\n    <NumberField variant=\"solid\" aria-label=\"Shadow spread\" label=\"Spread\" defaultValue={0} suffix=\"px\" />\n  </div>\n);\n\nconst panel = (children: ReactNode) => (\n  <div role=\"region\" aria-label=\"Inspector\" className=\"w-full overflow-clip rounded-md bg-surface text-text shadow-3\">{children}</div>\n);\n\npanel(\n  <PropertyStack\n    kind=\"effect\" title=\"Effects\" items={effects} labels={{ ...effectLabels, add: 'Add effect' }} defaultOpenItem=\"shadow\"\n    detail={item => (item.id === 'shadow' ? shadowEditor : null)}\n  />,\n)"
+        },
+        {
+          "id": "row-sizes",
+          "title": "Row sizes",
+          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', mono: true, meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', checker: true, label: '2B1D14', mono: true, meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\n<div className=\"grid gap-12\">\n  {(['xs', 'sm', 'md', 'lg'] as const).map(size => <PropertyStack key={size} size={size} labels={labels} items={items.slice(0, 2)} />)}\n</div>"
         },
         {
           "id": "effects-stack-editing-effect",

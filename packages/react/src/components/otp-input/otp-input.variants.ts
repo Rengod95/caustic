@@ -1,78 +1,52 @@
 import { cva } from 'class-variance-authority';
 
 /**
- * Each cell is its own field box (P9 per cell): the native input draws the fill, edge and focus edge.
- * Common props (owner 2026-10-26; OtpInput passes them to every cell, the root is a bare row), unset = today:
- *   variant outline (default) the opaque surface fill with a border.default edge (a hue: its border 6 and caret) · soft
- *   neutral.well without edge (a hue: its soft 3) · solid surface.base (a hue: a 1.5px border-strong 7 edge) · ghost no
- *   fill, a 1px bottom rule. Focus, invalid and disabled are (0,2,0)+ and win over every variant.
- *   size: cell 40x32 mono · 48x40 mono-md · 52x44 mono-lg (md) · 64x48 mono-lg.
- * Filled (owner 2026-10-28, data-inverted): a cell holding a character inverts in every variant and tone (selected utility: ink fill,
- * paper text, no edge), so the code's progress reads at a glance. Invalid and disabled drop the inversion: the danger or
- * disabled edge shows on every cell together. Focus keeps the inversion and adds the ring alone: a filled cell has no edge.
- * Focus never changes the fill (owner 2026-11-27, light mode): an empty cell keeps its face and its resting edge and adds the
- * focus ring (--cs-focus), as the Input does. A soft cell has no edge, so it takes the ring alone.
- * Current (owner 2026-10-28, not a bottom rule): the first empty cell carries a static caret mark (a 2px bar, 1em tall,
- * centred, in the tone's solid colour; accent for neutral) that says where the next character lands, also after a paste or
- * while focus is elsewhere. Focus hides it: the native caret and the focus ring take over.
+ * Each cell is its own field box (P9 per cell): the native input draws the fill, edge and focus ring. OtpInput has no tone
+ * and no shadow. Every state is one box-shadow built from two slots, so the variants compose with focus and invalid:
+ * --otp-edge is the edge the variant rests on, --otp-ring the focus ring (none at rest).
+ *   variant outline (default): the surface fill, a 1px border edge. soft: surface.muted, no edge. solid: the surface fill with
+ *   a 1.5px border-strong edge. ghost: no fill, a 1px bottom rule.
+ * Invalid keeps the face of the variant and swaps only the edge to the danger one (outline and soft 1px, solid 1.5px,
+ * ghost a 2px bottom rule); focus on top adds the ring. A filled cell inverts (ink fill, paper text); invalid keeps the
+ * ink and draws a 1.5px danger edge over it. Disabled is a colour: the disabled fill, text and edge.
+ * The next-character caret is a separate bar (OtpInput draws it), not part of this file.
  */
 export const otpCellVariants = cva([
-  'min-w-0 border-0 bg-surface p-0 text-center font-mono text-text outline-none',
-  'caret-surface-inverse transition-control',
-  // The current-cell caret mark, drawn as a background image (an input has no pseudo-elements). --otp-cue is the tone colour.
-  '[--otp-cue:var(--cs-color-surface-inverse)] bg-center bg-no-repeat bg-[length:calc(var(--spacing)*2)_1em]',
-  'data-[current]:not-focus:bg-[image:linear-gradient(var(--otp-cue),var(--otp-cue))]',
-  'shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
-  // Focus adds the ring to the edge each variant and tone rests on (compoundVariants below); the fill does not change.
-  // Invalid is the danger border-strong edge for an enabled cell; invalid + focus keeps it and adds the outer focus ring.
-  'data-[invalid]:not-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]',
-  // Disabled is a colour, not opacity; a disabled cell keeps the disabled edge (the tone drops out).
-  'disabled:pointer-events-none disabled:bg-surface-muted disabled:text-text-disabled disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
-  // Inverted (set on a filled cell that is neither invalid nor disabled): ink inversion, no edge; focus adds the ring alone.
-  'data-[inverted]:selected data-[inverted]:not-focus:shadow-none data-[inverted]:focus:shadow-focus',
+  'peer min-w-0 border-0 bg-surface p-0 text-center font-mono text-text outline-none caret-surface-inverse',
+  'transition-[background-color,box-shadow,color] duration-150 ease-out motion-reduce:transition-none',
+  '[--otp-ring:0_0_0_0_transparent]',
+  '[box-shadow:var(--otp-edge),var(--otp-ring)] focus:[--otp-ring:var(--cs-focus)]',
+  // A filled cell: ink inversion with no edge; the ring still shows on focus.
+  'data-[inverted]:selected data-[inverted]:[--otp-edge:0_0_0_0_transparent]',
+  // Disabled drops the inversion and the invalid edge.
+  'disabled:pointer-events-none disabled:bg-surface-muted disabled:text-text-disabled disabled:[--otp-edge:inset_0_0_0_1px_var(--cs-color-border-subtle)] disabled:[--otp-ring:0_0_0_0_transparent]',
 ], {
   variants: {
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-      variant: { solid: '', soft: '', outline: '', ghost: '' },
-    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-    shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
+    variant: {
+      outline: '[--otp-edge:inset_0_0_0_1px_var(--cs-color-border)] data-[invalid]:[--otp-edge:inset_0_0_0_1px_var(--cs-color-danger-edge)]',
+      soft: 'bg-surface-muted [--otp-edge:0_0_0_0_transparent] data-[invalid]:[--otp-edge:inset_0_0_0_1px_var(--cs-color-danger-edge)]',
+      solid: '[--otp-edge:inset_0_0_0_1.5px_var(--cs-color-border-strong)] data-[invalid]:[--otp-edge:inset_0_0_0_1.5px_var(--cs-color-danger-edge)]',
+      ghost: 'bg-transparent [--otp-edge:inset_0_-1px_0_var(--cs-color-border)] data-[invalid]:[--otp-edge:inset_0_-2px_0_var(--cs-color-danger-edge)]',
+    },
+    radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
     size: {
-      xs: 'h-40 w-32 font-mono text-code', sm: 'h-48 w-40 font-mono text-code-sm', md: 'h-otp-h w-otp-w font-mono text-title-lg', lg: 'h-64 w-48 font-mono text-title-lg',
+      xs: 'h-40 w-32 text-code', sm: 'h-48 w-40 text-code-sm', md: 'h-otp-h w-otp-w text-title-lg', lg: 'h-64 w-48 text-title-lg',
     },
   },
   compoundVariants: [
-    // Focus keeps the edge the cell rests on and adds the ring, per variant and tone (the neutral outline rests on the base edge).
-    { variant: 'outline', tone: 'neutral', className: 'focus:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]' },
-    { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)] caret-surface-inverse focus:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]' },
-    { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)] caret-success-solid [--otp-cue:var(--cs-color-success-solid)] focus:shadow-[inset_0_0_0_1px_var(--cs-color-success-edge),var(--cs-focus)]' },
-    { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)] caret-warning-solid [--otp-cue:var(--cs-color-warning-solid)] focus:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge),var(--cs-focus)]' },
-    { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] caret-danger-solid [--otp-cue:var(--cs-color-danger-solid)] focus:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]' },
-    { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)] caret-info-solid [--otp-cue:var(--cs-color-info-solid)] focus:shadow-[inset_0_0_0_1px_var(--cs-color-info-edge),var(--cs-focus)]' },
-    { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)] caret-surface-inverse [--otp-cue:var(--cs-color-surface-inverse)] focus:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]' },
-    // soft: no edge, so focus is the ring alone; the fill stays.
-    { variant: 'soft', tone: 'neutral', className: 'bg-bg-sunken shadow-none focus:shadow-focus' },
-    { variant: 'soft', tone: 'accent', className: 'bg-surface-muted shadow-none caret-surface-inverse focus:shadow-focus' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-wash shadow-none caret-success-solid [--otp-cue:var(--cs-color-success-solid)] focus:shadow-focus' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash shadow-none caret-warning-solid [--otp-cue:var(--cs-color-warning-solid)] focus:shadow-focus' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash shadow-none caret-danger-solid [--otp-cue:var(--cs-color-danger-solid)] focus:shadow-focus' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-wash shadow-none caret-info-solid [--otp-cue:var(--cs-color-info-solid)] focus:shadow-focus' },
-    { variant: 'soft', tone: 'agent', className: 'bg-surface-muted shadow-none caret-surface-inverse [--otp-cue:var(--cs-color-surface-inverse)] focus:shadow-focus' },
-    { variant: 'solid', tone: 'neutral', className: 'bg-surface focus:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]' },
-    { variant: 'solid', tone: 'accent', className: 'bg-surface shadow-[inset_0_0_0_1.5px_var(--cs-color-border-strong)] caret-surface-inverse focus:shadow-[inset_0_0_0_1.5px_var(--cs-color-border-strong),var(--cs-focus)]' },
-    { variant: 'solid', tone: 'success', className: 'bg-surface shadow-[inset_0_0_0_1.5px_var(--cs-color-success-edge)] caret-success-solid [--otp-cue:var(--cs-color-success-solid)] focus:shadow-[inset_0_0_0_1.5px_var(--cs-color-success-edge),var(--cs-focus)]' },
-    { variant: 'solid', tone: 'warning', className: 'bg-surface shadow-[inset_0_0_0_1.5px_var(--cs-color-warning-edge)] caret-warning-solid [--otp-cue:var(--cs-color-warning-solid)] focus:shadow-[inset_0_0_0_1.5px_var(--cs-color-warning-edge),var(--cs-focus)]' },
-    { variant: 'solid', tone: 'danger', className: 'bg-surface shadow-[inset_0_0_0_1.5px_var(--cs-color-danger-edge)] caret-danger-solid [--otp-cue:var(--cs-color-danger-solid)] focus:shadow-[inset_0_0_0_1.5px_var(--cs-color-danger-edge),var(--cs-focus)]' },
-    { variant: 'solid', tone: 'info', className: 'bg-surface shadow-[inset_0_0_0_1.5px_var(--cs-color-info-edge)] caret-info-solid [--otp-cue:var(--cs-color-info-solid)] focus:shadow-[inset_0_0_0_1.5px_var(--cs-color-info-edge),var(--cs-focus)]' },
-    { variant: 'solid', tone: 'agent', className: 'bg-surface shadow-[inset_0_0_0_1.5px_var(--cs-color-border-strong)] caret-surface-inverse [--otp-cue:var(--cs-color-surface-inverse)] focus:shadow-[inset_0_0_0_1.5px_var(--cs-color-border-strong),var(--cs-focus)]' },
-    { variant: 'ghost', className: 'bg-transparent shadow-[inset_0_-1px_0_var(--cs-color-border)]' },
-    // ghost: the 1px bottom rule stays under the focus ring (the neutral rule is the ghost compound above).
-    { variant: 'ghost', tone: 'neutral', className: 'focus:shadow-[inset_0_-1px_0_var(--cs-color-border),var(--cs-focus)]' },
-    { variant: 'ghost', tone: 'accent', className: 'shadow-[inset_0_-1px_0_var(--cs-color-border)] caret-surface-inverse focus:shadow-[inset_0_-1px_0_var(--cs-color-border),var(--cs-focus)]' },
-    { variant: 'ghost', tone: 'success', className: 'shadow-[inset_0_-1px_0_var(--cs-color-success-edge)] caret-success-solid [--otp-cue:var(--cs-color-success-solid)] focus:shadow-[inset_0_-1px_0_var(--cs-color-success-edge),var(--cs-focus)]' },
-    { variant: 'ghost', tone: 'warning', className: 'shadow-[inset_0_-1px_0_var(--cs-color-warning-edge)] caret-warning-solid [--otp-cue:var(--cs-color-warning-solid)] focus:shadow-[inset_0_-1px_0_var(--cs-color-warning-edge),var(--cs-focus)]' },
-    { variant: 'ghost', tone: 'danger', className: 'shadow-[inset_0_-1px_0_var(--cs-color-danger-edge)] caret-danger-solid [--otp-cue:var(--cs-color-danger-solid)] focus:shadow-[inset_0_-1px_0_var(--cs-color-danger-edge),var(--cs-focus)]' },
-    { variant: 'ghost', tone: 'info', className: 'shadow-[inset_0_-1px_0_var(--cs-color-info-edge)] caret-info-solid [--otp-cue:var(--cs-color-info-solid)] focus:shadow-[inset_0_-1px_0_var(--cs-color-info-edge),var(--cs-focus)]' },
-    { variant: 'ghost', tone: 'agent', className: 'shadow-[inset_0_-1px_0_var(--cs-color-border)] caret-surface-inverse [--otp-cue:var(--cs-color-surface-inverse)] focus:shadow-[inset_0_-1px_0_var(--cs-color-border),var(--cs-focus)]' },
+    // An inverted invalid cell keeps the ink and shows the danger edge over it.
+    { variant: ['outline', 'soft', 'solid'], className: 'data-[inverted]:data-[invalid]:[--otp-edge:inset_0_0_0_1.5px_var(--cs-color-danger-solid)]' },
+    { variant: 'ghost', className: 'data-[inverted]:data-[invalid]:[--otp-edge:inset_0_-2px_0_var(--cs-color-danger-solid)]' },
+    { variant: 'ghost', className: 'data-[inverted]:rounded-b-none' },
   ],
-  defaultVariants: { tone: 'neutral', variant: 'outline', radius: 'xl', shadow: 'none', size: 'md' },
+  defaultVariants: { variant: 'outline', radius: 'md', size: 'md' },
+});
+
+/** The box around a cell: the caret bar is positioned against it. */
+export const otpBoxVariants = cva('relative inline-flex min-w-0 shrink');
+
+/** The next-character caret: a 2px bar centred in the first empty cell that breathes (the glint keyframes, soft in and out). It hides while its cell has focus (the native caret takes over). */
+export const otpCaretVariants = cva('pointer-events-none absolute top-1/2 left-1/2 w-2 -translate-1/2 rounded-full bg-text animate-glint peer-focus:hidden motion-reduce:animate-none', {
+  variants: { size: { xs: 'h-16', sm: 'h-18', md: 'h-22', lg: 'h-26' } },
+  defaultVariants: { size: 'md' },
 });

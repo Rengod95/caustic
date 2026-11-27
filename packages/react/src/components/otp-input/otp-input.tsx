@@ -1,13 +1,18 @@
 'use client';
-import { useEffect, useRef, type ClipboardEvent, type ComponentProps, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type ClipboardEvent, type ComponentProps, type KeyboardEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { Radius2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContext } from '../field/field-context.ts';
-import { otpCellVariants } from './otp-input.variants.ts';
+import { otpBoxVariants, otpCaretVariants, otpCellVariants } from './otp-input.variants.ts';
 
-/** tone, variant, radius, shadow and size style every cell (the cells are the field boxes; the root is a bare row). */
-export interface OtpInputProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, CommonProps {
+export interface OtpInputProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
+  /** Face of every cell (the cells are the field boxes; the root is a bare row): outline (default), soft, solid or ghost. Invalid keeps the face and swaps the edge. */
+  variant?: 'outline' | 'soft' | 'solid' | 'ghost';
+  /** Corner radius of every cell (default md). */
+  radius?: Radius2;
+  /** Cell box and type: xs 32 x 40, sm 40 x 48, md 44 x 52 (default), lg 48 x 64. */
+  size?: 'xs' | 'sm' | 'md' | 'lg';
   /** Number of cells. */
   length?: number;
   /** Controlled code (characters, no separators). */
@@ -31,13 +36,17 @@ export interface OtpInputProps extends Omit<ComponentProps<'div'>, 'defaultValue
 
 const DIGIT = /^[0-9]$/, ALNUM = /^[0-9A-Za-z]$/;
 
+/** Motion plays unless the system or the Caustic root asks for reduced motion (the same two switches base.css reads). */
+const motionOk = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+  && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && document.documentElement.dataset['motion'] !== 'reduce';
+
 /** One character per cell. Typing advances, Backspace steps back, pasting fills the cells. */
 export function OtpInput({
   length = 6, value, defaultValue = '', separatorAfter, inputMode = 'numeric', invalid, disabled, autoFocus = false, onValueChange, onComplete,
-  cellLabel = i => `Digit ${i + 1}`, tone, variant, radius, shadow, size: sizeProp, className, ...props
+  cellLabel = i => `Digit ${i + 1}`, variant, radius, size: sizeProp, className, ...props
 }: OtpInputProps) {
   const field = useFieldContext();
-  const size = sizeProp ?? field?.size;
+  const size = sizeProp ?? (field?.size === 'xs' || field?.size === 'sm' || field?.size === 'md' || field?.size === 'lg' ? field.size : undefined);
   const cells = useRef<(HTMLInputElement | null)[]>([]);
   const [code, setCode] = useControllableState<string>({ value, defaultValue, onChange: v => { onValueChange?.(v); if (v.length === length) onComplete?.(v); } });
   const isInvalid = invalid ?? field?.invalid ?? false;
@@ -45,6 +54,35 @@ export function OtpInput({
   const accepts = (ch: string) => (inputMode === 'numeric' ? DIGIT : ALNUM).test(ch);
   const focusCell = (i: number) => cells.current[Math.max(0, Math.min(length - 1, i))]?.focus();
   useEffect(() => { if (autoFocus) cells.current[Math.min(code.length, length - 1)]?.focus(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Motion. A character that lands pops its cell (a short overshoot); a code that turns invalid shakes the row, cell by
+  // cell with a small stagger, so it reads as a wave. Neither plays on first paint or under reduced motion.
+  const [settled, setSettled] = useState(false);
+  const shown = useRef(code.length);
+  const wasInvalid = useRef(isInvalid);
+  useEffect(() => { setSettled(true); }, []);
+  useEffect(() => {
+    const before = shown.current;
+    shown.current = code.length;
+    if (!settled || !motionOk()) return;
+    for (let i = before; i < code.length; i++) {
+      cells.current[i]?.animate(
+        [{ transform: 'scale(0.9)' }, { transform: 'scale(1.05)', offset: 0.55 }, { transform: 'scale(1)' }],
+        { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+      );
+    }
+  }, [code.length, settled]);
+  useEffect(() => {
+    const was = wasInvalid.current;
+    wasInvalid.current = isInvalid;
+    if (!settled || was || !isInvalid || !motionOk()) return;
+    cells.current.forEach((cell, i) => {
+      cell?.parentElement?.animate(
+        [{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)', offset: 0.2 }, { transform: 'translateX(3px)', offset: 0.45 }, { transform: 'translateX(-2px)', offset: 0.7 }, { transform: 'translateX(0)' }],
+        { duration: 360, delay: i * 24, easing: 'ease-out' },
+      );
+    });
+  }, [isInvalid, settled]);
 
   // Codes are kept compact: a character always lands in the first empty cell at or before the one pressed.
   const write = (i: number, ch: string) => {
@@ -83,13 +121,13 @@ export function OtpInput({
   const items = [];
   for (let i = 0; i < length; i++) {
     items.push(
+      <span key={`cell-${i}`} data-slot="otp-input-box" className={otpBoxVariants()}>
       <input
-        key={`cell-${i}`}
         ref={node => { cells.current[i] = node; }}
         data-slot="otp-input-cell"
         data-filled={i < code.length || undefined}
         data-current={(i === code.length && !isDisabled) || undefined}
-        data-inverted={(i < code.length && !isInvalid && !isDisabled) || undefined}
+        data-inverted={(i < code.length && !isDisabled) || undefined}
         data-invalid={isInvalid || undefined}
         aria-label={cellLabel(i, length)}
         aria-invalid={isInvalid || undefined}
@@ -98,12 +136,14 @@ export function OtpInput({
         maxLength={1}
         disabled={isDisabled}
         value={code[i] ?? ''}
-        className={cn(otpCellVariants({ tone, variant, radius, shadow, size }))}
+        className={cn(otpCellVariants({ variant, radius, size }))}
         onChange={e => change(i, e.target.value)}
         onKeyDown={e => keyDown(i, e)}
         onPaste={e => paste(i, e)}
         onFocus={e => e.currentTarget.select()}
-      />,
+      />
+      {i === code.length && !isDisabled ? <span data-slot="otp-input-caret" aria-hidden className={otpCaretVariants({ size })} /> : null}
+      </span>,
     );
     if (separatorAfter !== undefined && i + 1 === separatorAfter && i + 1 < length) items.push(<span key="separator" data-slot="otp-input-separator" aria-hidden className="h-2 w-10 shrink-0 rounded-xs bg-border-strong" />);
   }
