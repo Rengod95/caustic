@@ -24,7 +24,8 @@ export const pickerTriggerVariants = cva([
 ], {
   variants: {
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-    variant: { solid: '', outline: '', soft: '', ghost: '' },
+    // bare: no face and no edge of its own; a wrapper that brings the field look (Select) takes it.
+    variant: { solid: '', outline: '', soft: '', ghost: '', bare: '' },
     size: {
       xs: 'h-field-xs px-8 text-small font-medium', sm: 'h-field-sm px-10 text-body', md: 'h-field-md px-12 text-body', lg: 'h-field-lg px-14 text-body font-medium',
     },

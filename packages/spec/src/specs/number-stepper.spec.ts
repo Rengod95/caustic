@@ -33,7 +33,7 @@ export default defineSpec({
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Field height 32 · 36 · 40 · 44; − and + are as wide as the field is tall; the centred input is 48 / 64 / 64 / 80 wide. Type: xs small, sm and md body, lg prose.' },
     value: { type: 'number | null', description: 'Controlled value.' },
     defaultValue: { type: 'number | null', description: 'Uncontrolled initial value. An empty stepper starts stepping from min.' },
-    step: { type: 'number', default: 1, description: 'Step for the buttons and arrows (Shift ×10, Alt ×0.1).' },
+    step: { type: 'number', default: 1, description: 'What each − and + press (and each arrow key) adds or takes away: 1 by default, any positive number (5, 0.1, 0.25). A decimal step keeps exact decimals (0.1 + 0.2 reads 0.3) and the result stays inside min and max; the button at a limit is disabled. Shift ×10, Alt ×0.1 on the arrow keys.' },
     min: { type: 'number', description: 'Lower clamp; disables the decrement button at the limit.' },
     max: { type: 'number', description: 'Upper clamp; disables the increment button at the limit.' },
     parse: { type: '(text: string) => number | null', description: 'Text to value (null = syntax error). parsePercent reads "64%" as 64.' },
@@ -76,6 +76,9 @@ export default defineSpec({
     pointer: ['click a button: one step'],
     scenarios: [
       { name: 'plus steps up', props: { defaultValue: 8 }, steps: [{ do: 'click', slot: 'increment' }], expect: [{ event: 'onValueChange', args: [9] }] },
+      { name: 'a decimal step stays exact', props: { defaultValue: 0.2, step: 0.1 }, steps: [{ do: 'click', slot: 'increment' }], expect: [{ event: 'onValueChange', args: [0.3] }] },
+      { name: 'a step of five', props: { defaultValue: 10, step: 5 }, steps: [{ do: 'click', slot: 'increment' }], expect: [{ event: 'onValueChange', args: [15] }] },
+      { name: 'the step stops at max', props: { defaultValue: 8, step: 5, max: 10 }, steps: [{ do: 'click', slot: 'increment' }], expect: [{ event: 'onValueChange', args: [10] }] },
       { name: 'minus steps down', props: { defaultValue: 8 }, steps: [{ do: 'click', slot: 'decrement' }], expect: [{ event: 'onValueChange', args: [7] }] },
       { name: 'ArrowUp steps', props: { defaultValue: 8 }, steps: [{ do: 'focus', slot: 'control' }, { do: 'press', key: 'ArrowUp' }], expect: [{ event: 'onValueChange', args: [9] }, { slot: 'root', attr: { role: 'group' } }] },
       { name: 'Enter commits a typed value', props: { defaultValue: 8 }, steps: [{ do: 'click', slot: 'control' }, { do: 'press', key: 'Control+A' }, { do: 'type', text: '12' }, { do: 'press', key: 'Enter' }], expect: [{ event: 'onValueChange', args: [12] }] },
@@ -88,6 +91,7 @@ export default defineSpec({
   composition: { uses: ['field'] },
   examples: [
     { id: 'sizes-and-states', title: 'Number stepper · sizes and states', doc: 'number-stepper#number-stepper-sizes-and-states' },
+    { id: 'step', title: 'Number stepper · step', doc: 'number-stepper#number-stepper-step' },
     { id: 'percent', title: 'Number stepper · percent and zoom', doc: 'number-stepper#number-stepper-percent' },
   ],
   usage: [

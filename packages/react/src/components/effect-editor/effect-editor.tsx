@@ -142,10 +142,10 @@ export function EffectEditor({
   const number = (key: 'x' | 'y' | 'blur' | 'spread', ariaLabel: string, short: string, min?: number) => (
     <NumberField
       label={short} aria-label={ariaLabel} min={min} commitMode={commitMode}
-      disabled={flagged(disabled, key)} reserved={flagged(reserved, key)} mixed={flagged(mixed, key)} mixedLabel={labels.mixed}
+      disabled={flagged(disabled, key)} readOnly={flagged(reserved, key)} placeholder={labels.mixed}
       {...limits?.[key]}
       {...contract.inputProps(key, flagged(reserved, key) || flagged(disabled, key))}
-      value={shadow[key]} onValueChange={n => { contract.commit(key, { field: key, value: n }, () => patch({ [key]: n })); }}
+      value={flagged(mixed, key) ? null : shadow[key]} onValueChange={n => { contract.commit(key, { field: key, value: n }, () => patch({ [key]: n })); }}
       onDraftChange={d => { contract.draft(key, d); onDraftChange?.({ ...d, field: key }); }}
       onPreviewChange={n => preview1(n === null ? null : { ...committed, [key]: n })}
     />

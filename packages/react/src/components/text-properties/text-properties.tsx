@@ -150,11 +150,10 @@ export function TextProperties({
     const canClear = name !== 'size' && clearable?.[name] === true;
     const blank = () => { if (canClear && typed.current[name] === '' && v[name] !== null) contract.commit(name, { field: name, value: null }, () => patch({ [name]: null })); };
     return {
-    value: shown[name] ?? null,
-    mixed: isMixed(name) || auto,
-    mixedLabel: isMixed(name) ? labels.mixed : (labels.auto ?? labels.mixed),
+    value: isMixed(name) || auto ? null : (shown[name] ?? null),
+    placeholder: isMixed(name) ? labels.mixed : (labels.auto ?? labels.mixed),
     disabled: isDisabled(name),
-    reserved: isReserved(name),
+    readOnly: isReserved(name),
     commitMode,
     ...(name === 'size' ? { min: 1 } : {}),
     ...limits?.[name],
@@ -198,10 +197,10 @@ export function TextProperties({
       </div>
       <div data-slot="text-properties-spacing-row" className={textPropertiesTwoColumnVariants()}>
         <span data-slot="text-properties-line-height" className="min-w-0" {...wrap('lineHeight')}>
-          <NumberField key={shown.lineHeight === null ? 'auto' : 'value'} label={<Baseline />} unit={unit('lineHeight')} aria-label={labels.lineHeight} {...field('lineHeight')} />
+          <NumberField key={shown.lineHeight === null ? 'auto' : 'value'} label={<Baseline />} suffix={unit('lineHeight')} aria-label={labels.lineHeight} {...field('lineHeight')} />
         </span>
         <span data-slot="text-properties-letter-spacing" className="min-w-0" {...wrap('letterSpacing')}>
-          <NumberField key={shown.letterSpacing === null ? 'auto' : 'value'} label={<Space />} unit={unit('letterSpacing')} aria-label={labels.letterSpacing} {...field('letterSpacing')} />
+          <NumberField key={shown.letterSpacing === null ? 'auto' : 'value'} label={<Space />} suffix={unit('letterSpacing')} aria-label={labels.letterSpacing} {...field('letterSpacing')} />
         </span>
       </div>
       <div data-slot="text-properties-align-row" className={textPropertiesRowVariants()}>

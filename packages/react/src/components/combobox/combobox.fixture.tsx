@@ -106,6 +106,14 @@ export default defineFixture({
     </div></ComboboxInPlace.Provider>
   )),
   examples: {
+    // The popup-mode trigger in every variant with a chosen value: the same faces as Input and Select.
+    'trigger-variants': () => (
+      <div className="grid w-full max-w-440 grid-cols-2 gap-12">
+        {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (
+          <Combobox key={v} mode="popup" variant={v} aria-label={v} defaultValue="Geist" options={fonts} />
+        ))}
+      </div>
+    ),
     'select-and-combobox': () => (
       <div className="grid w-full max-w-440 gap-16">
         <Field label="Role">

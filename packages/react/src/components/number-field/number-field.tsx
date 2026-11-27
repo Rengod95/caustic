@@ -7,7 +7,7 @@ import { useFieldContext } from '../field/field-context.ts';
 import type { FieldSize } from '../input/input.variants.ts';
 import type { CommittedValueDraft } from './use-committed-value.ts';
 import { clampNumber, useNumericField } from './use-numeric-field.ts';
-import { numberFieldControlVariants, numberFieldUnitVariants, numberFieldVariants } from './number-field.variants.ts';
+import { numberFieldAffixVariants, numberFieldControlVariants, numberFieldVariants } from './number-field.variants.ts';
 
 /** Field emphasis: solid (surface with a border edge), subtle (soft face with a tone edge), soft (the sunken well, the default), outline, ghost. */
 export type NumberFieldVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
@@ -25,6 +25,7 @@ export interface NumberFieldProps extends Omit<ComponentProps<'input'>, 'value' 
   variant?: NumberFieldVariant | undefined;
   /** Field height 32 · 36 · 40 · 44 (xs · sm · md · lg), the field family. Default md. */
   size?: FieldSize | undefined;
+  /** The number, or null for no value: the field is empty and shows `placeholder` (a selection whose values differ shows its own text there). */
   value?: number | null | undefined;
   defaultValue?: number | null | undefined;
   /** The commit: a step, a scrub (live: every step, release: once on release) or a committed edit. */
@@ -35,23 +36,17 @@ export interface NumberFieldProps extends Omit<ComponentProps<'input'>, 'value' 
   formatValue?: ((value: number) => string) | undefined;
   /** Optional scrub handle: a short label ("X", "W") or an icon. */
   label?: ReactNode;
-  /** Unit shown after the value (px, %, °). */
-  unit?: ReactNode;
-  /** Trailing control, e.g. a clear button. */
-  trailing?: ReactNode;
+  /** Leading content after the scrub label: an icon or a short text such as "$". Nothing by default. */
+  prefix?: ReactNode;
+  /** Trailing content: a unit or symbol ("px", "%", "°"), an icon, or a clear button. Nothing by default. */
+  suffix?: ReactNode;
   step?: number | undefined;
   min?: number | undefined;
   max?: number | undefined;
   /** live (default): the behavior before K2d. release: typed text is a draft that is reported and never clamped or dropped; a scrub commits once on release. */
   commitMode?: 'live' | 'release' | undefined;
-  /** Multi-selection with differing values: shows `mixedLabel`. */
-  mixed?: boolean | undefined;
-  /** Text shown while mixed. Required whenever mixed can be true; there is no built-in default. */
-  mixedLabel?: string | undefined;
   /** Edited elsewhere (another window holds the reservation). */
   locked?: boolean | undefined;
-  /** A write is in flight or another window holds the field: read-only, focusable, aria-busy. */
-  reserved?: boolean | undefined;
   disabled?: boolean | undefined;
   invalid?: boolean | undefined;
   /** The text of the field changed (typing, paste, Escape) or a commit cleared it. */
@@ -64,22 +59,20 @@ export interface NumberFieldProps extends Omit<ComponentProps<'input'>, 'value' 
   containerClassName?: string | undefined;
   /** Attributes for the outer container. */
   containerProps?: NumberFieldContainerProps | undefined;
-  /** Root slot name of a preset built on NumberField (PercentField passes "percent-field"); the parts keep their number-field names. */
-  'data-slot'?: string | undefined;
 }
 
-/** The plain numeric input: drag the optional label to scrub, arrows step, Enter commits. The − and + buttons are NumberStepper; a percent value is PercentField. */
+/** The plain numeric input: drag the optional label to scrub, arrows step, Enter commits. The − and + buttons are NumberStepper; a percent is `suffix="%"`. */
 export function NumberField({
-  value, defaultValue = null, onValueChange, parse, formatValue, label, unit, trailing, step = 1, min, max, commitMode = 'live',
-  mixed = false, mixedLabel, locked = false, reserved = false, disabled, invalid, onDraftChange, onPreviewChange, onScrubStart, tone, variant, size: sizeProp, id,
-  className, containerClassName, containerProps, 'data-slot': rootSlot, onKeyDown, onBlur, ...props
+  value, defaultValue = null, onValueChange, parse, formatValue, label, prefix, suffix, step = 1, min, max, commitMode = 'live',
+  locked = false, readOnly = false, disabled, invalid, onDraftChange, onPreviewChange, onScrubStart, tone, variant, size: sizeProp, id,
+  className, containerClassName, containerProps, onKeyDown, onBlur, ...props
 }: NumberFieldProps): ReactNode {
   // The Field context (id, description ids, required, invalid, disabled and the face) wires the input inside a Field.
   const field = useFieldContext();
   const size = sizeProp ?? field?.size;
   const isDisabled = disabled ?? field?.disabled ?? false;
   const { cv, current, format, inputProps } = useNumericField({
-    value, defaultValue, onValueChange, onDraftChange, parse, formatValue, step, min, max, commitMode, mixed, reserved,
+    value, defaultValue, onValueChange, onDraftChange, parse, formatValue, step, min, max, commitMode, mixed: value === null, reserved: readOnly,
     disabled: isDisabled, invalid: invalid ?? field?.invalid ?? false, onKeyDown, onBlur,
   });
   const [preview, setPreview] = useState<number | null>(null);
@@ -98,14 +91,14 @@ export function NumberField({
     },
     onCancel: () => { latest.current = null; setPreview(null); if (cv.release) onPreviewChange?.(null); },
   });
-  const control = { ...inputProps(preview), placeholder: mixed ? mixedLabel : undefined, id: id ?? field?.id, 'aria-describedby': field?.describedBy, 'aria-required': field?.required || undefined };
+  const control = { ...inputProps(preview), id: id ?? field?.id, 'aria-describedby': field?.describedBy, 'aria-required': field?.required || undefined };
 
   return (
     <div
-      data-slot="number-field" {...(rootSlot ? { 'data-slot': rootSlot } : null)}
-      aria-busy={reserved || undefined} aria-disabled={isDisabled || undefined}
-      data-invalid={cv.invalid || undefined} data-locked={locked || undefined} data-mixed={mixed || undefined} data-scrubbing={scrubbing || undefined}
-      data-reserved={reserved || undefined} data-disabled={isDisabled || undefined} data-dirty={cv.dirty || undefined}
+      data-slot="number-field"
+      aria-disabled={isDisabled || undefined}
+      data-invalid={cv.invalid || undefined} data-locked={locked || undefined} data-scrubbing={scrubbing || undefined}
+      data-readonly={readOnly || undefined} data-disabled={isDisabled || undefined} data-dirty={cv.dirty || undefined}
       className={cn(numberFieldVariants({ tone, variant: variant ?? field?.variant, size }), containerClassName)}
       {...containerProps}
     >
@@ -113,20 +106,20 @@ export function NumberField({
         <span data-slot="number-field-label" aria-hidden {...(locked || cv.inert ? {} : { ...handlers, onPointerDown: (e: PointerEvent<HTMLElement>) => { onScrubStart?.(); handlers.onPointerDown(e); } })}
           className={cn(
             'grid h-full min-w-24 shrink-0 cursor-ew-resize select-none place-items-center pl-6 pr-2 text-caption font-medium text-text-tertiary transition-control hover:text-text [&_svg]:size-icon-sm in-data-[scrubbing]:text-text in-data-[disabled]:text-text-disabled',
-            // The drag cue: a 2px dotted border-strong underline under a live label on hover (not while locked, reserved or disabled).
+            // The drag cue: a 2px dotted border-strong underline under a live label on hover (not while locked, read-only or disabled).
             !(locked || cv.inert) && 'decoration-border-strong decoration-dotted decoration-2 underline-offset-3 hover:underline in-data-[scrubbing]:underline',
           )}>
           {label}
         </span>
       )}
+      {prefix != null && <span data-slot="number-field-prefix" className={numberFieldAffixVariants({ size, side: 'start' })}>{prefix}</span>}
       <input
         data-slot="number-field-control" inputMode="decimal" disabled={locked || isDisabled}
         {...control}
         className={cn(numberFieldControlVariants({ size }), className)}
         {...props}
       />
-      {unit != null && <span data-slot="number-field-unit" className={numberFieldUnitVariants({ size })}>{unit}</span>}
-      {trailing != null && <span data-slot="number-field-trailing" className="mr-2 inline-grid size-control-sm shrink-0 place-items-center rounded-sm text-text-tertiary in-data-[disabled]:text-text-disabled [&_svg]:size-icon-sm">{trailing}</span>}
+      {suffix != null && <span data-slot="number-field-suffix" className={numberFieldAffixVariants({ size, side: 'end' })}>{suffix}</span>}
       {locked && <span data-slot="number-field-lock" aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] outline-1 -outline-offset-1 outline-dashed outline-border-strong" />}
     </div>
   );

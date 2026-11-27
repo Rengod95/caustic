@@ -1,7 +1,7 @@
 import { defineFixture } from '../../lib/fixture.ts';
 import { Field } from '../field/field.tsx';
 import { FloatingBar, FloatingBarItem, FloatingBarSeparator } from '../floating-bar/index.ts';
-import { formatPercent, parsePercent } from '../percent-field/index.ts';
+import { formatPercent, parsePercent } from './percent-format.ts';
 import { Grid3x3, Magnet } from '../../icons/index.ts';
 import { NumberStepper } from './number-stepper.tsx';
 
@@ -21,6 +21,14 @@ export default defineFixture({
           <Field label="Retries" error="Use 5 or fewer."><NumberStepper defaultValue={9} /></Field>
           <Field label="Licenses"><NumberStepper disabled defaultValue={4} /></Field>
         </div>
+      </div>
+    ),
+    // step sets what each press changes: whole steps, a tenth, a quarter; the result stays inside min and max.
+    step: () => (
+      <div className="flex flex-wrap items-end gap-16">
+        <Field label="Pages (step 5)"><NumberStepper defaultValue={10} step={5} min={0} max={50} /></Field>
+        <Field label="Scale (step 0.1)"><NumberStepper defaultValue={1} step={0.1} min={0.1} max={3} /></Field>
+        <Field label="Ratio (step 0.25)"><NumberStepper defaultValue={1.5} step={0.25} min={0} max={4} /></Field>
       </div>
     ),
     // The zoom control: a percent stepper, alone and ghost inside a FloatingBar.

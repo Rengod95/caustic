@@ -13,7 +13,7 @@ export default defineFixture({
       meta="2 stops"
       lead={lead === 'icon' ? 'icon' : 'swatch'}
       leading={lead === 'icon' ? <SquareStack /> : <ColorWell size="sm" color="linear-gradient(90deg, #e2763f, #5f4994)" />}
-      control={lead === 'icon' ? undefined : <NumberField aria-label="Opacity" unit="%" defaultValue={100} containerClassName="w-field-alpha-w" />}
+      control={lead === 'icon' ? undefined : <NumberField aria-label="Opacity" suffix="%" defaultValue={100} containerClassName="w-field-alpha-w" />}
       {...props}
     />
   ),

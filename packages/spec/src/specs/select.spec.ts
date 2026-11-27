@@ -20,7 +20,7 @@ export default defineSpec({
   ],
   variants: {
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Status colour of the trigger: the edge on outline, the wash on soft. neutral keeps the plain border. A select has no accent; emphasis is not a tone.' },
-    variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost'], default: 'outline', description: 'Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge, for a select on a grey panel. The listbox is the same Menu surface in all three.' },
+    variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost'], default: 'outline', description: 'Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge at all (the same fill as Input soft; it is here because the variant set shared with Input has it), for a select on a grey panel. The faces are those of Input, state for state: the same fill and edge for the same variant. The listbox is the same Menu surface in every variant.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
   states: {
@@ -31,7 +31,7 @@ export default defineSpec({
   },
   props: {
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Status colour of the trigger: the edge on outline, the wash on soft. neutral keeps the plain border. A select has no accent; emphasis is not a tone.' },
-    variant: { type: "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'", default: 'outline', description: 'Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge, for a select on a grey panel. The listbox is the same Menu surface in all three.' },
+    variant: { type: "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'", default: 'outline', description: 'Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge at all (the same fill as Input soft; it is here because the variant set shared with Input has it), for a select on a grey panel. The faces are those of Input, state for state: the same fill and edge for the same variant. The listbox is the same Menu surface in every variant.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Steps the trigger (xs field-xs 32, sm field-sm 36, md field-md 40, lg field-lg 44) and the option rows on the same name (option row scale xs 32, sm 36, md 40, lg 44, the same as Menu and Combobox), so trigger and rows are the same height. Under data-density="desktop" the fields take the control scale (xs 24 · sm 28 · md 32 · lg 40), the same heights as Button.' },
     value: { type: 'string', description: 'Controlled value.' },
     defaultValue: { type: 'string', description: 'Uncontrolled initial value.' },
@@ -100,6 +100,7 @@ export default defineSpec({
   policies: ['P1', 'P5', 'P6'],
   flags: { floating: true },
   composition: { uses: ['picker-trigger', 'menu'], radix: ['@radix-ui/react-select'] },
+  examples: [{ id: 'chosen-value', title: 'Select · chosen value in every variant', doc: 'select-menu#select-chosen-value' }],
   usage: [
     'Use Select to choose one value from up to 7 options. For more options, or when the user types to filter, use Combobox. For a list of actions rather than a value, use Menu.',
     'The trigger is a field: outline (default) in a form, soft on a grey panel or inspector. Give it the same size as the Input beside it.',

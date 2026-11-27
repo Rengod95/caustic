@@ -5,7 +5,15 @@ import { IconButton } from '../icon-button/icon-button.tsx';
 import { Kbd } from '../kbd/kbd.tsx';
 import { NumberStepper } from '../number-stepper/number-stepper.tsx';
 import { Textarea } from '../textarea/textarea.tsx';
+import { hexFieldClass, useHexField } from '../../hooks/use-hex-field.ts';
 import { Input } from './input.tsx';
+
+// A hex colour field is an Input: the "#" or a swatch is the prefix; useHexField holds the digits, the draft and the commit.
+function HexField({ prefix, defaultValue, ...rest }: { prefix: 'hash' | 'swatch'; defaultValue: string; 'aria-label': string; invalid?: boolean; disabled?: boolean }) {
+  const hex = useHexField({ defaultValue, invalid: rest.invalid, disabled: rest.disabled });
+  const lead = prefix === 'hash' ? '#' : <span aria-hidden className="size-icon-md rounded-sm shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]" style={{ background: `#${defaultValue}` }} />;
+  return <Input prefix={lead} className={hexFieldClass} invalid={hex.invalid} {...rest} {...hex.inputProps} />;
+}
 
 // The specimen's form column: 440px wide (dialog-md minus control-xl).
 const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';
@@ -43,13 +51,21 @@ export default defineFixture({
         </div>
       </div>
     ),
+    'hex-fields': () => (
+      <div className="grid w-240 gap-6">
+        <HexField prefix="hash" defaultValue="E2763F" aria-label="Fill" />
+        <HexField prefix="swatch" defaultValue="5F4994" aria-label="Stroke" />
+        <HexField prefix="hash" defaultValue="E2763" invalid aria-label="Border" />
+        <HexField prefix="hash" defaultValue="5F4994" disabled aria-label="Disabled" />
+      </div>
+    ),
     'inspector-fields': () => (
       <>
         <div className="grid grid-cols-2 gap-6">
-          <Input variant="sunken" prefix="X" defaultValue="360" aria-label="X" />
-          <Input variant="sunken" prefix="Y" defaultValue="96" aria-label="Y" />
-          <Input variant="sunken" prefix="W" defaultValue="640" aria-label="W" />
-          <Input variant="sunken" prefix="H" defaultValue="Hug" aria-label="H" />
+          <Input variant="soft" size="xs" prefix="X" defaultValue="360" aria-label="X" />
+          <Input variant="soft" size="xs" prefix="Y" defaultValue="96" aria-label="Y" />
+          <Input variant="soft" size="xs" prefix="W" defaultValue="640" aria-label="W" />
+          <Input variant="soft" size="xs" prefix="H" defaultValue="Hug" aria-label="H" />
         </div>
         <Field label="Description"><Textarea size="sm" rows={3} defaultValue="Primary call to action. Use once per view." /></Field>
       </>

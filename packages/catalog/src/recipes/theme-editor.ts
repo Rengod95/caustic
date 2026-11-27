@@ -21,7 +21,7 @@ export default defineRecipe({
       placement: 'inspector',
       purpose: 'Edit the selected token: its colour, its binding or expression, and its contrast against its pairs.',
       roles: ['input.color', 'property.editor', 'property.panel', 'feedback.findings'],
-      suggested: ['inspector-panel', 'color-well', 'color-picker', 'hex-input', 'inspector-bindings', 'expression-editor', 'contrast-insight'],
+      suggested: ['inspector-panel', 'color-well', 'color-picker', 'input', 'inspector-bindings', 'expression-editor', 'contrast-insight'],
     },
     {
       placement: 'overlay',

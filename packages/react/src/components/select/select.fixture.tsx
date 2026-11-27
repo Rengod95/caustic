@@ -1,4 +1,5 @@
 import { defineFixture } from '../../lib/fixture.ts';
+import { Field } from '../field/field.tsx';
 import { Select, SelectGroup, SelectHeading, SelectOption, SelectSeparator } from './select.tsx';
 
 const options = (selected: boolean) => (
@@ -25,5 +26,19 @@ export default defineFixture({
         <Select aria-label="Role (open)" placeholder="Select a role" inline defaultOpen>{options(Boolean(selected))}</Select>
       </div>
     ),
-  examples: {},
+  examples: {
+    // A chosen value in every variant, so the value text shows in the trigger (soft has no edge, subtle adds the edge to soft).
+    'chosen-value': () => (
+      <div className="grid w-400 grid-cols-2 gap-12">
+        {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (
+          <Select key={v} variant={v} aria-label={v} defaultValue="editor">{options(false)}</Select>
+        ))}
+        {(['success', 'warning', 'danger', 'info'] as const).map(t => (
+          <Select key={t} tone={t} variant="soft" aria-label={t} defaultValue="viewer">{options(false)}</Select>
+        ))}
+        <Field label="Role" variant="soft"><Select defaultValue="admin">{options(false)}</Select></Field>
+        <Field label="Role" variant="subtle" size="sm"><Select defaultValue="admin">{options(false)}</Select></Field>
+      </div>
+    ),
+  },
 });

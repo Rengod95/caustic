@@ -6,7 +6,7 @@ export default defineSpec({
   category: 'inspector',
   status: 'ready',
   purpose: 'The popover that edits one paint: a paint-type row, a saturation / brightness plane, hue and alpha sliders with an eyedropper and a live preview, hex and alpha fields, and a strip of swatches used on the page.',
-  description: 'A thick-glass popover (268px wide) opened from a ColorWell. It has two parts of its own, ColorPicker.Plane (the saturation / brightness plane) and ColorPicker.Swatches (the page swatches), and composes two gradient Sliders, HexInput and NumberField, with an IconButton eyedropper and a SegmentedControl that switches between Custom and Tokens. The value is HSVA; the hex and alpha fields mirror it. Choosing a gradient type hands over to GradientEditor in the studio; this spec only draws the type row.',
+  description: 'A thick-glass popover (268px wide) opened from a ColorWell. It has two parts of its own, ColorPicker.Plane (the saturation / brightness plane) and ColorPicker.Swatches (the page swatches), and composes two gradient Sliders, an Input (prefix "#") for the hex and NumberFields, with an IconButton eyedropper and a SegmentedControl that switches between Custom and Tokens. The value is HSVA; the hex and alpha fields mirror it. Choosing a gradient type hands over to GradientEditor in the studio; this spec only draws the type row.',
   role: 'dialog',
   slots: [
     { name: 'root', el: 'div', role: 'dialog', description: 'The popover surface: thick glass, 2xl radius, elevation 4, 268px wide (max-width, 100% of the column), overflow hidden.' },
@@ -27,7 +27,7 @@ export default defineSpec({
     { name: 'preview', el: 'span', parent: 'sliders', description: 'The picked color with alpha over a checkerboard: 30px square, md radius, 1px inset swatch.edge hairline. Not interactive.' },
     { name: 'fields', el: 'div', parent: 'body', description: 'Grid: 78px, 1fr, 52px columns, 4px gap, 32px high.' },
     { name: 'format', el: 'button', parent: 'fields', role: 'button', description: 'Color format select drawn as an inline select, "Hex" and a chevron-down (12px, tertiary): no fill at rest (transparent), neutral.hover on hover, md radius, 12px text, padding 0 6px 0 8px, space between. Only Hex is drawn in the specimen.' },
-    { name: 'hex', el: 'any', parent: 'fields', description: 'HexInput, aria-label "Hex".' },
+    { name: 'hex', el: 'any', parent: 'fields', description: 'Input with prefix "#", aria-label "Hex".' },
     { name: 'alpha-field', el: 'any', parent: 'fields', description: 'NumberField without a label, unit "%", aria-label "Alpha", 0–100.' },
     { name: 'hsv', el: 'div', parent: 'body', required: false, description: 'The H, S and V NumberFields (hsv section, K2e): a three-column grid, 4px gap.' },
     { name: 'foot', el: 'div', parent: 'root', description: 'Footer: a 1px border.subtle line on top, padding 8px 10px, vertical stack with a 6px gap.' },
@@ -157,7 +157,7 @@ export default defineSpec({
   },
   policies: ['P1', 'P5', 'P6', 'P8'],
   flags: { floating: true },
-  composition: { uses: ['segmented-control', 'icon-button', 'slider', 'hex-input', 'number-field'], radix: ['@radix-ui/react-popover'] },
+  composition: { uses: ['segmented-control', 'icon-button', 'slider', 'input', 'number-field'], radix: ['@radix-ui/react-popover'] },
   examples: [
     { id: 'picker-popover', title: 'Picker popover', doc: 'color-picker#picker-popover' },
     { id: 'color-plane-part', title: 'Plane part', doc: 'color-picker#picker-popover' },

@@ -66,7 +66,6 @@
       "components": [
         "composer",
         "expression-editor",
-        "hex-input",
         "input",
         "otp-input",
         "tag-input",
@@ -80,7 +79,6 @@
         "corner-radius",
         "number-field",
         "number-stepper",
-        "percent-field",
         "slider"
       ]
     },
@@ -106,7 +104,6 @@
         "color-picker",
         "color-well",
         "gradient-editor",
-        "hex-input",
         "paint-well"
       ]
     },
@@ -327,7 +324,6 @@
         "motion-timeline",
         "number-field",
         "paint-well",
-        "percent-field",
         "position-size",
         "slider",
         "stack-row",
@@ -652,7 +648,6 @@
         "font-options",
         "gradient-editor",
         "grid-tracks",
-        "hex-input",
         "icon-button",
         "image-fill",
         "input",
@@ -663,7 +658,6 @@
         "motion-timeline",
         "number-field",
         "paint-well",
-        "percent-field",
         "picker-trigger",
         "popover",
         "position-size",
@@ -732,14 +726,12 @@
         "expression-editor",
         "field",
         "file-upload",
-        "hex-input",
         "import-panel",
         "input",
         "list",
         "number-field",
         "number-stepper",
         "otp-input",
-        "percent-field",
         "picker-trigger",
         "radio-group",
         "section-header",
@@ -845,13 +837,11 @@
         "checkbox",
         "chip",
         "color-well",
-        "hex-input",
         "input",
         "kbd",
         "loading-indicator",
         "number-field",
         "number-stepper",
-        "percent-field",
         "progress",
         "separator",
         "tooltip"
@@ -11317,7 +11307,7 @@
       ],
       "pairs": [
         "color-well",
-        "hex-input",
+        "input",
         "alias-chain"
       ],
       "consider": [
@@ -11326,8 +11316,8 @@
           "when": "picking a paint visually on a plane with page swatches"
         },
         {
-          "id": "hex-input",
-          "when": "only the hex digits need editing"
+          "id": "input",
+          "when": "only the hex digits need editing (prefix \"#\")"
         }
       ],
       "guidance": [
@@ -11701,7 +11691,7 @@
         "field": false
       },
       "uses": [
-        "hex-input",
+        "input",
         "segmented-control",
         "slider"
       ],
@@ -15479,8 +15469,8 @@
         "field": false
       },
       "uses": [
-        "hex-input",
         "icon-button",
+        "input",
         "number-field",
         "segmented-control",
         "slider"
@@ -16930,6 +16920,11 @@
         "foundation-toolbar"
       ],
       "examples": [
+        {
+          "id": "trigger-variants",
+          "title": "Combobox trigger · variants",
+          "code": "const fonts: ComboboxOptionData[] = [\n  { value: 'Newsreader', label: 'Newsreader' },\n  { value: 'Geist', label: 'Geist', badge: <Badge radius=\"xs\">Project</Badge> },\n  { value: 'Pretendard Variable', label: '프리텐다드' },\n  { value: 'Tiempos Text', label: 'Tiempos Text', badge: <Badge tone=\"warning\" icon={<TriangleAlert />}>Missing</Badge> },\n];\n\n<div className=\"grid w-full max-w-440 grid-cols-2 gap-12\">\n  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (\n    <Combobox key={v} mode=\"popup\" variant={v} aria-label={v} defaultValue=\"Geist\" options={fonts} />\n  ))}\n</div>"
+        },
         {
           "id": "select-and-combobox",
           "title": "Select & combobox",
@@ -26391,8 +26386,8 @@
       "uses": [
         "angle-dial",
         "color-well",
-        "hex-input",
         "icon-button",
+        "input",
         "number-field",
         "segmented-control"
       ],
@@ -26815,305 +26810,6 @@
         "auto-layout"
       ],
       "examples": []
-    },
-    "hex-input": {
-      "id": "hex-input",
-      "name": "HexInput",
-      "category": "inspector",
-      "status": "ready",
-      "intent": "Edit a colour as hex digits in an uppercase mono field, with token-bound, mixed and invalid looks.",
-      "roles": [
-        "input.color",
-        "input.text"
-      ],
-      "alsoFits": [],
-      "placement": [
-        "inspector",
-        "inline",
-        "form"
-      ],
-      "keywords": [
-        "hex code",
-        "color code",
-        "html color",
-        "hex color",
-        "rgb hex"
-      ],
-      "pairs": [
-        "color-well",
-        "paint-well",
-        "color-picker"
-      ],
-      "consider": [
-        {
-          "id": "paint-well",
-          "when": "the hex sits with a swatch and alpha in a fill row"
-        },
-        {
-          "id": "channel-slider",
-          "when": "the colour is tuned channel by channel"
-        }
-      ],
-      "guidance": [
-        "Pass digits without a leading \"#\"; 3, 4, 6 and 8 digits are accepted and committed uppercase."
-      ],
-      "import": "import { HexInput } from '@caustic/react';",
-      "exports": [
-        "HexInput",
-        "hexInputVariants"
-      ],
-      "el": "label",
-      "props": {
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Colour family of the field emphasis (common prop, the axes are the field family axes): the fill of soft (soft 3), the edge of outline (border 6) and solid (border-strong 7), the hover of ghost (tint 2). Focus, invalid, bound, mixed and disabled are the same in every tone.",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
-        "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
-          "default": "soft",
-          "required": false,
-          "description": "Emphasis (common prop). soft = the sunken inspector field (neutral.well, no edge; default); outline = surface.base with a border.default hairline; solid = raised control fill with the control edge; ghost = no fill until hover.",
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
-        "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
-          "default": "md",
-          "required": false,
-          "description": "Height and mono type: xs 24 / mono-sm, sm 28 / mono-md, md 32 / mono-md (today), lg 40 / mono.",
-          "values": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
-        "commitMode": {
-          "type": "'live' | 'release'",
-          "default": "live",
-          "required": false,
-          "description": "live (default): as before, an invalid value is reverted silently on Enter or blur. release: an invalid draft (not 3, 4, 6 or 8 hex digits) stays in the field, marks it invalid (aria-invalid true, the invalid style) and is reported; only a valid value commits, on Enter or blur.",
-          "values": [
-            "live",
-            "release"
-          ]
-        },
-        "mixedLabel": {
-          "type": "string",
-          "required": false,
-          "description": "Placeholder while mixed is true (e.g. \"Mixed\"; the input still uppercases it by style). Required whenever mixed can be true; no built-in default."
-        },
-        "reserved": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "A write is in flight or another window holds the paint: read-only, focusable, aria-busy=\"true\", data-reserved; the text and any draft are kept; no event while true."
-        },
-        "value": {
-          "type": "string",
-          "required": false,
-          "description": "Controlled hex digits without #, uppercase (\"E2763F\")."
-        },
-        "defaultValue": {
-          "type": "string",
-          "required": false,
-          "description": "Uncontrolled initial value."
-        },
-        "token": {
-          "type": "string",
-          "required": false,
-          "description": "Token path the paint is bound to. Replaces the input by the bound chip."
-        },
-        "mixed": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "Differing values in a multi-selection: empty field with the placeholder from mixedLabel."
-        },
-        "invalid": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "Danger border-strong edge; sets aria-invalid on the input. Dropped while disabled."
-        },
-        "disabled": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "Disables the input and sets aria-disabled on the root; disabled fill and text, the bound and invalid tones drop."
-        }
-      },
-      "exportProps": {
-        "HexInput": {
-          "aria-describedby": {
-            "type": "string",
-            "required": false,
-            "description": ""
-          },
-          "aria-label": {
-            "type": "string",
-            "required": false,
-            "description": ""
-          },
-          "commitMode": {
-            "type": "\"live\" | \"release\"",
-            "default": "live",
-            "required": false,
-            "description": "live (default): as before, an invalid value is reverted silently on Enter or blur. release: an invalid draft (not 3, 4, 6 or 8 hex digits) stays in the field, marks it invalid (aria-invalid true, the invalid style) and is reported; only a valid value commits, on Enter or blur.",
-            "values": [
-              "live",
-              "release"
-            ]
-          },
-          "defaultValue": {
-            "type": "string",
-            "required": false,
-            "description": "Uncontrolled initial value."
-          },
-          "disabled": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Disables the input and sets aria-disabled on the root; disabled fill and text, the bound and invalid tones drop."
-          },
-          "invalid": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Danger border-strong edge; sets aria-invalid on the input. Dropped while disabled."
-          },
-          "mixed": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Differing values in a multi-selection: empty field with the placeholder from mixedLabel."
-          },
-          "mixedLabel": {
-            "type": "string",
-            "required": false,
-            "description": "Placeholder while mixed is true (e.g. \"Mixed\"; the input still uppercases it by style). Required whenever mixed can be true; no built-in default."
-          },
-          "onDraftChange": {
-            "type": "(draft: HexInputDraft) => void",
-            "required": false,
-            "description": ""
-          },
-          "onValueChange": {
-            "type": "(value: string) => void",
-            "required": false,
-            "description": ""
-          },
-          "reserved": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "A write is in flight or another window holds the paint: read-only, focusable, aria-busy=\"true\", data-reserved; the text and any draft are kept; no event while true."
-          },
-          "size": {
-            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "md",
-            "required": false,
-            "description": "Height and mono type: xs 24 / mono-sm, sm 28 / mono-md, md 32 / mono-md (today), lg 40 / mono.",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "token": {
-            "type": "string",
-            "required": false,
-            "description": "Token path the paint is bound to. Replaces the input by the bound chip."
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Colour family of the field emphasis (common prop, the axes are the field family axes): the fill of soft (soft 3), the edge of outline (border 6) and solid (border-strong 7), the hover of ghost (tint 2). Focus, invalid, bound, mixed and disabled are the same in every tone.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
-          "value": {
-            "type": "string",
-            "required": false,
-            "description": "Controlled hex digits without #, uppercase (\"E2763F\")."
-          },
-          "variant": {
-            "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "soft",
-            "required": false,
-            "description": "Emphasis (common prop). soft = the sunken inspector field (neutral.well, no edge; default); outline = surface.base with a border.default hairline; solid = raised control fill with the control edge; ghost = no fill until hover.",
-            "values": [
-              "solid",
-              "soft",
-              "outline",
-              "ghost"
-            ]
-          }
-        }
-      },
-      "variants": {},
-      "parts": [],
-      "events": {
-        "onDraftChange": {
-          "payload": "{ text: string; value: string | null; error: 'empty' | 'syntax' | null; dirty: boolean }",
-          "when": "the text changes by typing, paste or Escape, and when a commit clears it. value is the normalized uppercase digits or null; error is syntax for an invalid length or character, empty for blank text on a field that is not mixed (on a mixed field blank keeps the mixed value, commits nothing and reports error null, dirty false); dirty is true while the text differs from the committed value."
-        },
-        "onValueChange": {
-          "payload": "string",
-          "when": "a valid value (3, 4, 6 or 8 hex digits) is committed with Enter or blur; the payload is uppercase"
-        }
-      },
-      "keyboard": {
-        "Enter": "commit",
-        "Escape": "revert to the last valid value",
-        "Tab": "commit and move on"
-      },
-      "a11y": {
-        "labelRequired": true,
-        "notes": [
-          "aria-label \"Hex\" (or \"Stroke color\", \"Shadow color\"). Errors are not color-only: the owner shows a message under the row (\"Use 3, 4, 6 or 8 hex digits.\", hint role, danger.text).",
-          "The bound chip is not focusable; the Detach button next to it is."
-        ]
-      },
-      "flags": {
-        "agent": false,
-        "floating": false,
-        "field": true
-      },
-      "uses": [],
-      "usedBy": [
-        "channel-slider",
-        "color-picker",
-        "gradient-editor",
-        "paint-well"
-      ],
-      "examples": [
-        {
-          "id": "states",
-          "title": "Hex input · states",
-          "code": "<div className=\"grid w-200 gap-6\">\n  <HexInput aria-label=\"Fill\" defaultValue=\"E2763F\" />\n  <HexInput aria-label=\"Stroke\" token=\"accent/solid\" />\n  <HexInput aria-label=\"Shadow\" mixed mixedLabel=\"Mixed\" />\n  <HexInput aria-label=\"Border\" defaultValue=\"E2763\" invalid />\n  <HexInput aria-label=\"Disabled\" defaultValue=\"5F4994\" disabled />\n</div>"
-        }
-      ]
     },
     "icon-button": {
       "id": "icon-button",
@@ -28432,7 +28128,10 @@
         "search field",
         "url field",
         "input group",
-        "email field"
+        "email field",
+        "hex code",
+        "color code",
+        "hex color"
       ],
       "pairs": [
         "field",
@@ -28454,12 +28153,13 @@
           "when": "the text should be matched against a list of suggestions"
         },
         {
-          "id": "hex-input",
-          "when": "the value is a colour in hex"
+          "id": "paint-well",
+          "when": "the hex sits with a swatch and alpha in a fill row"
         }
       ],
       "guidance": [
-        "Put the label, hint and error in a Field around it; the input itself shows one danger edge only."
+        "Put the label, hint and error in a Field around it; the input itself shows one danger edge only.",
+        "For a hex colour use prefix=\"#\" (or a swatch) with mono uppercase digits; the useHexField hook holds the draft and commit."
       ],
       "import": "import { Input } from '@caustic/react';",
       "exports": [
@@ -28483,7 +28183,7 @@
           "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
           "default": "neutral",
           "required": false,
-          "description": "Status colour of the edge (outline, subtle) or the fill (soft, subtle, sunken).",
+          "description": "Status colour of the edge (outline, subtle) or the fill (soft, subtle).",
           "values": [
             "neutral",
             "success",
@@ -28493,17 +28193,16 @@
           ]
         },
         "variant": {
-          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'sunken'",
+          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "outline",
           "required": false,
-          "description": "Field emphasis; solid is the raised face with the edge, ghost has no face until hover; unset inside a Field = the Field variant; subtle is soft with a 1px tone edge; sunken is the inspector field.",
+          "description": "Field emphasis; solid is the raised face with the edge, ghost has no face until hover; unset inside a Field = the Field variant; subtle is soft with a 1px tone edge.",
           "values": [
             "solid",
             "subtle",
             "soft",
             "outline",
-            "ghost",
-            "sunken"
+            "ghost"
           ]
         },
         "prefix": {
@@ -28597,7 +28296,7 @@
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
             "default": "neutral",
             "required": false,
-            "description": "Status colour of the edge (outline, subtle) or the fill (soft, subtle, sunken).",
+            "description": "Status colour of the edge (outline, subtle) or the fill (soft, subtle).",
             "values": [
               "neutral",
               "success",
@@ -28610,14 +28309,13 @@
             "type": "InputVariant",
             "default": "outline",
             "required": false,
-            "description": "Field emphasis; solid is the raised face with the edge, ghost has no face until hover; unset inside a Field = the Field variant; subtle is soft with a 1px tone edge; sunken is the inspector field.",
+            "description": "Field emphasis; solid is the raised face with the edge, ghost has no face until hover; unset inside a Field = the Field variant; subtle is soft with a 1px tone edge.",
             "values": [
               "solid",
               "subtle",
               "soft",
               "outline",
-              "ghost",
-              "sunken"
+              "ghost"
             ]
           }
         }
@@ -28632,7 +28330,7 @@
             "info"
           ],
           "default": "neutral",
-          "description": "Status colour (common prop): the edge of outline and subtle, the wash of soft, subtle and sunken. Neutral is the ink-free default. Focus, invalid and disabled are the same in every tone; a status message still belongs to Field."
+          "description": "Status colour (common prop): the edge of outline and subtle, the wash of soft and subtle. Neutral is the ink-free default. Focus, invalid and disabled are the same in every tone; a status message still belongs to Field."
         },
         "variant": {
           "values": [
@@ -28640,11 +28338,10 @@
             "subtle",
             "soft",
             "outline",
-            "ghost",
-            "sunken"
+            "ghost"
           ],
           "default": "outline",
-          "description": "Emphasis (common prop; default = outline). outline = surface fill and a 1px border hairline (the form field); subtle = the soft fill plus a 1px tone edge (border when neutral), for a soft field that needs a boundary; soft = muted grey fill, no edge; sunken = the inspector field (32px, sunken well, no hairline), the one value that reads on a grey panel, which outline cannot do."
+          "description": "Emphasis (common prop; default = outline). outline = surface fill and a 1px border hairline (the form field); subtle = the soft fill plus a 1px tone edge (border when neutral), for a soft field that needs a boundary; soft = muted grey fill, no edge (the field that reads on a grey panel, which outline cannot do; xs makes it the 32px inspector field)."
         }
       },
       "sizes": {
@@ -28685,10 +28382,14 @@
       ],
       "usedBy": [
         "card",
+        "channel-slider",
+        "color-picker",
         "combobox",
         "field",
+        "gradient-editor",
         "import-panel",
         "layer-tree",
+        "paint-well",
         "sheet",
         "stroke-editor",
         "table",
@@ -28708,7 +28409,12 @@
         {
           "id": "inspector-fields",
           "title": "Inspector fields",
-          "code": "<>\n  <div className=\"grid grid-cols-2 gap-6\">\n    <Input variant=\"sunken\" prefix=\"X\" defaultValue=\"360\" aria-label=\"X\" />\n    <Input variant=\"sunken\" prefix=\"Y\" defaultValue=\"96\" aria-label=\"Y\" />\n    <Input variant=\"sunken\" prefix=\"W\" defaultValue=\"640\" aria-label=\"W\" />\n    <Input variant=\"sunken\" prefix=\"H\" defaultValue=\"Hug\" aria-label=\"H\" />\n  </div>\n  <Field label=\"Description\"><Textarea size=\"sm\" rows={3} defaultValue=\"Primary call to action. Use once per view.\" /></Field>\n</>"
+          "code": "<>\n  <div className=\"grid grid-cols-2 gap-6\">\n    <Input variant=\"soft\" size=\"xs\" prefix=\"X\" defaultValue=\"360\" aria-label=\"X\" />\n    <Input variant=\"soft\" size=\"xs\" prefix=\"Y\" defaultValue=\"96\" aria-label=\"Y\" />\n    <Input variant=\"soft\" size=\"xs\" prefix=\"W\" defaultValue=\"640\" aria-label=\"W\" />\n    <Input variant=\"soft\" size=\"xs\" prefix=\"H\" defaultValue=\"Hug\" aria-label=\"H\" />\n  </div>\n  <Field label=\"Description\"><Textarea size=\"sm\" rows={3} defaultValue=\"Primary call to action. Use once per view.\" /></Field>\n</>"
+        },
+        {
+          "id": "hex-fields",
+          "title": "Hex colour fields",
+          "code": "function HexField({ prefix, defaultValue, ...rest }: { prefix: 'hash' | 'swatch'; defaultValue: string; 'aria-label': string; invalid?: boolean; disabled?: boolean }) {\n  const hex = useHexField({ defaultValue, invalid: rest.invalid, disabled: rest.disabled });\n  const lead = prefix === 'hash' ? '#' : <span aria-hidden className=\"size-icon-md rounded-sm shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]\" style={{ background: `#${defaultValue}` }} />;\n  return <Input prefix={lead} className={hexFieldClass} invalid={hex.invalid} {...rest} {...hex.inputProps} />;\n}\n\n<div className=\"grid w-240 gap-6\">\n  <HexField prefix=\"hash\" defaultValue=\"E2763F\" aria-label=\"Fill\" />\n  <HexField prefix=\"swatch\" defaultValue=\"5F4994\" aria-label=\"Stroke\" />\n  <HexField prefix=\"hash\" defaultValue=\"E2763\" invalid aria-label=\"Border\" />\n  <HexField prefix=\"hash\" defaultValue=\"5F4994\" disabled aria-label=\"Disabled\" />\n</div>"
         },
         {
           "id": "input-group-addons",
@@ -30536,7 +30242,7 @@
         {
           "id": "layer-tree",
           "title": "Layer tree",
-          "code": "const noun = (names: string[]) => (names.length === 1 ? names[0]! : `${names.length} layers`);\n\nconst announce = (e: LayerTreeAnnouncement) => {\n  switch (e.type) {\n    case 'selected': return e.names.length === 1 ? `Selected ${e.names[0]}` : `${noun(e.names)} selected`;\n    case 'expanded': return `Expanded ${noun(e.names)}`;\n    case 'collapsed': return `Collapsed ${noun(e.names)}`;\n    case 'hid': return `Hid ${noun(e.names)}`;\n    case 'showed': return `Showed ${noun(e.names)}`;\n    case 'locked': return `Locked ${noun(e.names)}`;\n    case 'unlocked': return `Unlocked ${noun(e.names)}`;\n    case 'moved': return e.position === 'inside' ? `Moved ${noun(e.names)} into ${e.target}` : `Moved ${noun(e.names)} ${e.position} ${e.target}`;\n    case 'cancelled': return 'Move cancelled';\n  }\n};\n\nconst labels = {\n  announce,\n  visibilityLabel: (name: string, hidden: boolean) => `${hidden ? 'Show' : 'Hide'} ${name}`,\n  lockLabel: (name: string, locked: boolean) => `${locked ? 'Unlock' : 'Lock'} ${name}`,\n  stateLabels: { hidden: 'hidden', locked: 'locked', agent: 'edited by the agent' },\n};\n\nconst ghostAt = { '--ghost-x': '150px', '--ghost-y': '44px' } as CSSProperties;\n\n<>\n  <Input variant=\"sunken\" prefix={<Search aria-hidden className=\"size-icon-sm\" />} placeholder=\"Filter layers\" aria-label=\"Filter layers\" />\n  <LayerTree {...labels} aria-label=\"Layers\" dragLabel=\"Badge\" dragIcon={<Component />} style={ghostAt}>\n    <LayerTreeItem itemId=\"frame\" depth={0} icon={<Frame />} label=\"Pricing / Desktop\" expandable open />\n    <LayerTreeItem itemId=\"cards\" depth={1} icon={<Rows3 />} label=\"Cards\" expandable open caption=\"auto · 12\" />\n    <LayerTreeItem itemId=\"starter\" depth={2} icon={<Square />} label=\"Starter\" expandable drop=\"before\" />\n    <LayerTreeItem itemId=\"pro\" depth={2} icon={<Square />} label=\"Pro\" expandable open drop=\"inside\" />\n    <LayerTreeItem itemId=\"button-primary\" depth={3} icon={<Component />} label=\"Button / Primary\" tag=\"Instance\" selected />\n    <LayerTreeItem itemId=\"price\" depth={3} icon={<Type />} label=\"Price\" selected secondary />\n    <LayerTreeItem itemId=\"team\" depth={2} icon={<Square />} label=\"Team\" expandable agent />\n    <LayerTreeItem itemId=\"background\" depth={1} icon={<Image />} label=\"Background photo\" invisible locked end={<><EyeOff /><Lock /></>} />\n  </LayerTree>\n</>"
+          "code": "const noun = (names: string[]) => (names.length === 1 ? names[0]! : `${names.length} layers`);\n\nconst announce = (e: LayerTreeAnnouncement) => {\n  switch (e.type) {\n    case 'selected': return e.names.length === 1 ? `Selected ${e.names[0]}` : `${noun(e.names)} selected`;\n    case 'expanded': return `Expanded ${noun(e.names)}`;\n    case 'collapsed': return `Collapsed ${noun(e.names)}`;\n    case 'hid': return `Hid ${noun(e.names)}`;\n    case 'showed': return `Showed ${noun(e.names)}`;\n    case 'locked': return `Locked ${noun(e.names)}`;\n    case 'unlocked': return `Unlocked ${noun(e.names)}`;\n    case 'moved': return e.position === 'inside' ? `Moved ${noun(e.names)} into ${e.target}` : `Moved ${noun(e.names)} ${e.position} ${e.target}`;\n    case 'cancelled': return 'Move cancelled';\n  }\n};\n\nconst labels = {\n  announce,\n  visibilityLabel: (name: string, hidden: boolean) => `${hidden ? 'Show' : 'Hide'} ${name}`,\n  lockLabel: (name: string, locked: boolean) => `${locked ? 'Unlock' : 'Lock'} ${name}`,\n  stateLabels: { hidden: 'hidden', locked: 'locked', agent: 'edited by the agent' },\n};\n\nconst ghostAt = { '--ghost-x': '150px', '--ghost-y': '44px' } as CSSProperties;\n\n<>\n  <Input variant=\"soft\" size=\"xs\" prefix={<Search aria-hidden className=\"size-icon-sm\" />} placeholder=\"Filter layers\" aria-label=\"Filter layers\" />\n  <LayerTree {...labels} aria-label=\"Layers\" dragLabel=\"Badge\" dragIcon={<Component />} style={ghostAt}>\n    <LayerTreeItem itemId=\"frame\" depth={0} icon={<Frame />} label=\"Pricing / Desktop\" expandable open />\n    <LayerTreeItem itemId=\"cards\" depth={1} icon={<Rows3 />} label=\"Cards\" expandable open caption=\"auto · 12\" />\n    <LayerTreeItem itemId=\"starter\" depth={2} icon={<Square />} label=\"Starter\" expandable drop=\"before\" />\n    <LayerTreeItem itemId=\"pro\" depth={2} icon={<Square />} label=\"Pro\" expandable open drop=\"inside\" />\n    <LayerTreeItem itemId=\"button-primary\" depth={3} icon={<Component />} label=\"Button / Primary\" tag=\"Instance\" selected />\n    <LayerTreeItem itemId=\"price\" depth={3} icon={<Type />} label=\"Price\" selected secondary />\n    <LayerTreeItem itemId=\"team\" depth={2} icon={<Square />} label=\"Team\" expandable agent />\n    <LayerTreeItem itemId=\"background\" depth={1} icon={<Image />} label=\"Background photo\" invisible locked end={<><EyeOff /><Lock /></>} />\n  </LayerTree>\n</>"
         },
         {
           "id": "layers",
@@ -34578,7 +34284,7 @@
       "name": "NumberField",
       "category": "inspector",
       "status": "ready",
-      "intent": "The value field for numbers: scrub the label, step with arrows, commit on Enter, with mixed, locked and invalid states.",
+      "intent": "The value field for numbers: scrub the label, step with arrows, commit on Enter, with empty, locked, read-only and invalid states.",
       "roles": [
         "input.number",
         "property.editor"
@@ -34615,17 +34321,14 @@
           "when": "a small quantity is changed with − and + buttons, as in a form"
         },
         {
-          "id": "percent-field",
-          "when": "the value is a percent that should read with its sign inside the input"
-        },
-        {
           "id": "input",
           "when": "the digits are free text such as a phone number or an ID"
         }
       ],
       "guidance": [
         "Use commitMode \"release\" in editors so one scrub or drag commits once and makes one undo step.",
-        "Show a unit after the value with unit (px, °, ms); for a % shown inside the text use PercentField."
+        "Nothing shows around the number by default. Use suffix for a unit or symbol (\"px\", \"%\", \"°\", an icon) and prefix for a leading one.",
+        "For a selection whose values differ pass value null and a placeholder; for a write in flight pass readOnly."
       ],
       "import": "import { NumberField } from '@caustic/react';",
       "exports": [
@@ -34679,7 +34382,7 @@
         "parse": {
           "type": "(text: string) => number | null",
           "required": false,
-          "description": "Replaces the format parser (text to value; null = syntax error). Blank text is handled before it (empty, or the mixed value)."
+          "description": "Replaces the format parser (text to value; null = syntax error). Blank text is handled before it (empty)."
         },
         "formatValue": {
           "type": "(value: number) => string",
@@ -34696,27 +34399,27 @@
             "release"
           ]
         },
-        "mixedLabel": {
-          "type": "string",
-          "required": false,
-          "description": "Text shown (as placeholder) while mixed is true. Required whenever mixed can be true; no built-in default."
-        },
         "disabled": {
           "type": "boolean",
           "default": false,
           "required": false,
-          "description": "Disables the input and the scrub label: not focusable, disabled fill and text, no event. Differs from reserved, which keeps focus and the text."
+          "description": "Disables the input and the scrub label: not focusable, disabled fill and text, no event. Differs from readOnly, which keeps focus and the text."
         },
-        "reserved": {
+        "readOnly": {
           "type": "boolean",
           "default": false,
           "required": false,
-          "description": "A write to this field is in flight, or another window holds it (an Axiom field reservation). The field is read-only like locked but stays focusable and keeps its text and any draft; it sets aria-busy=\"true\" and data-reserved. No event is raised while it is true. When it becomes false the field shows the value prop again."
+          "description": "The input stays focusable and keeps its text and any draft, but no key, scrub or edit raises an event (data-readonly on the root, aria-readonly on the input). Differs from locked, which is not focusable."
         },
         "value": {
           "type": "number | null",
           "required": false,
-          "description": "Controlled value."
+          "description": "Controlled value. null is no value: the field is empty and shows the placeholder (a selection whose values differ passes null and its own placeholder text)."
+        },
+        "placeholder": {
+          "type": "string",
+          "required": false,
+          "description": "Text shown while the field is empty (for example the text of a mixed selection). No built-in default."
         },
         "defaultValue": {
           "type": "number | null",
@@ -34728,15 +34431,15 @@
           "required": false,
           "description": "Optional scrub handle ."
         },
-        "unit": {
+        "prefix": {
           "type": "ReactNode",
           "required": false,
-          "description": "Unit suffix ."
+          "description": "Leading content after the label: an icon or short text such as \"$\". Nothing by default."
         },
-        "trailing": {
+        "suffix": {
           "type": "ReactNode",
           "required": false,
-          "description": "Trailing control ."
+          "description": "Trailing content: a unit or symbol (\"px\", \"%\", \"°\"), an icon or a clear button. Nothing by default; a percent field is suffix=\"%\"."
         },
         "step": {
           "type": "number",
@@ -34753,12 +34456,6 @@
           "type": "number",
           "required": false,
           "description": "Upper clamp."
-        },
-        "mixed": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "Shows “Mixed” for differing multi-selection values."
         },
         "locked": {
           "type": "boolean",
@@ -34795,11 +34492,6 @@
             "required": false,
             "description": ""
           },
-          "data-slot": {
-            "type": "string",
-            "required": false,
-            "description": ""
-          },
           "defaultValue": {
             "type": "number",
             "required": false,
@@ -34809,7 +34501,7 @@
             "type": "boolean",
             "default": false,
             "required": false,
-            "description": "Disables the input and the scrub label: not focusable, disabled fill and text, no event. Differs from reserved, which keeps focus and the text."
+            "description": "Disables the input and the scrub label: not focusable, disabled fill and text, no event. Differs from readOnly, which keeps focus and the text."
           },
           "formatValue": {
             "type": "(value: number) => string",
@@ -34843,17 +34535,6 @@
             "required": false,
             "description": "Lower clamp."
           },
-          "mixed": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Shows “Mixed” for differing multi-selection values."
-          },
-          "mixedLabel": {
-            "type": "string",
-            "required": false,
-            "description": "Text shown (as placeholder) while mixed is true. Required whenever mixed can be true; no built-in default."
-          },
           "onDraftChange": {
             "type": "(draft: NumberFieldDraft) => void",
             "required": false,
@@ -34877,13 +34558,12 @@
           "parse": {
             "type": "(text: string) => number | null",
             "required": false,
-            "description": "Replaces the format parser (text to value; null = syntax error). Blank text is handled before it (empty, or the mixed value)."
+            "description": "Replaces the format parser (text to value; null = syntax error). Blank text is handled before it (empty)."
           },
-          "reserved": {
-            "type": "boolean",
-            "default": false,
+          "prefix": {
+            "type": "ReactNode",
             "required": false,
-            "description": "A write to this field is in flight, or another window holds it (an Axiom field reservation). The field is read-only like locked but stays focusable and keeps its text and any draft; it sets aria-busy=\"true\" and data-reserved. No event is raised while it is true. When it becomes false the field shows the value prop again."
+            "description": "Leading content after the label: an icon or short text such as \"$\". Nothing by default."
           },
           "size": {
             "type": "FieldSize",
@@ -34903,6 +34583,11 @@
             "required": false,
             "description": "Step for arrows and scrub (Shift ×10, Alt ×0.1)."
           },
+          "suffix": {
+            "type": "ReactNode",
+            "required": false,
+            "description": "Trailing content: a unit or symbol (\"px\", \"%\", \"°\"), an icon or a clear button. Nothing by default; a percent field is suffix=\"%\"."
+          },
           "tone": {
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
             "default": "neutral",
@@ -34916,20 +34601,10 @@
               "info"
             ]
           },
-          "trailing": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "Trailing control ."
-          },
-          "unit": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "Unit suffix ."
-          },
           "value": {
             "type": "number",
             "required": false,
-            "description": "Controlled value."
+            "description": "Controlled value. null is no value: the field is empty and shows the placeholder (a selection whose values differ passes null and its own placeholder text)."
           },
           "variant": {
             "type": "NumberFieldVariant",
@@ -34956,7 +34631,7 @@
             "info"
           ],
           "default": "neutral",
-          "description": "Status colour. soft and subtle take the tone wash; solid, subtle and outline take the tone edge. States win over it: invalid, locked, reserved and disabled draw as before; focus keeps the tone edge and adds the ring."
+          "description": "Status colour. soft and subtle take the tone wash; solid, subtle and outline take the tone edge. States win over it: invalid, locked, read-only and disabled draw as before; focus keeps the tone edge and adds the ring."
         },
         "variant": {
           "values": [
@@ -34983,11 +34658,11 @@
       "events": {
         "onScrubStart": {
           "payload": "void",
-          "when": "K2e: a pointer press on the scrub label starts, before any movement and also when it never moves. Lets an owner acquire the field reservation at pointer down as it does on focus. Not raised while the field is reserved, locked or disabled."
+          "when": "K2e: a pointer press on the scrub label starts, before any movement and also when it never moves. Lets an owner acquire the field reservation at pointer down as it does on focus. Not raised while the field is read-only, locked or disabled."
         },
         "onDraftChange": {
           "payload": "{ text: string; value: number | null; error: 'empty' | 'syntax' | 'range' | null; dirty: boolean }",
-          "when": "the text of the field changes by typing, paste or Escape, and when a commit clears it. value is the parsed number or null; error is empty (blank text on a field that is not mixed), syntax (not a finite number) or range (outside min and max; only in release mode, live clamps instead); dirty is true while the text differs from the committed value. A commit or Escape reports dirty false and error null. Blank text while mixed is true is not an error: the mixed value is kept, nothing is committed, and the report is error null with dirty false (the field keeps showing the mixed label)."
+          "when": "the text of the field changes by typing, paste or Escape, and when a commit clears it. value is the parsed number or null; error is empty (blank text on a field that has a value), syntax (not a finite number) or range (outside min and max; only in release mode, live clamps instead); dirty is true while the text differs from the committed value. A commit or Escape reports dirty false and error null. Blank text on an empty field (value null) is not an error: nothing is committed, and the report is error null with dirty false (the field keeps showing its placeholder)."
         },
         "onPreviewChange": {
           "payload": "number | null",
@@ -35010,7 +34685,7 @@
         "notes": [
           "The scrub label is aria-hidden; give the input an aria-label. Inside a Field the input takes its id, description and name from the Field.",
           "aria-invalid is always written: \"true\" while the text is an invalid draft or invalid is set, \"false\" otherwise (the attribute is not removed), so a script can read the state either way.",
-          "reserved sets aria-busy=\"true\" on the root and keeps the input focusable (aria-readonly=\"true\"); disabled uses the native disabled attribute.",
+          "readOnly sets data-readonly on the root and keeps the input focusable (aria-readonly=\"true\"); disabled uses the native disabled attribute.",
           "An invalid draft is not color-only: the owner shows the reason as text next to the field (Field error, role=alert) from the onDraftChange payload."
         ]
       },
@@ -35033,7 +34708,6 @@
         "grid-tracks",
         "input",
         "paint-well",
-        "percent-field",
         "popover",
         "position-size",
         "property-stack",
@@ -35044,9 +34718,14 @@
       ],
       "examples": [
         {
+          "id": "prefix-and-suffix",
+          "title": "Number field · prefix and suffix",
+          "code": "<div className=\"grid w-240 gap-6\">\n  <NumberField variant=\"solid\" aria-label=\"Width\" defaultValue={320} suffix=\"px\" />\n  <NumberField variant=\"solid\" aria-label=\"Opacity\" defaultValue={64} min={0} max={100} suffix=\"%\" />\n  <NumberField variant=\"solid\" aria-label=\"Price\" defaultValue={12} prefix=\"$\" />\n  <NumberField variant=\"solid\" aria-label=\"Fill\" defaultValue={80} prefix={<Droplet />} suffix=\"%\" />\n  <NumberField variant=\"solid\" aria-label=\"Rotation\" label={<RotateCw />} defaultValue={0} suffix=\"°\" />\n  <NumberField variant=\"solid\" aria-label=\"Gap\" label={<SquareDashed />} defaultValue={12} suffix=\"px\" />\n</div>"
+        },
+        {
           "id": "states",
           "title": "Number field · states",
-          "code": "<>\n  <div className=\"grid grid-cols-2 gap-6\">\n    <NumberField label=\"X\" defaultValue={360} aria-label=\"X\" />\n    <NumberField label=\"Y\" defaultValue={96} aria-label=\"Y\" />\n    <NumberField label={<RotateCw />} defaultValue={0} unit=\"°\" aria-label=\"Rotation\" />\n    <NumberField label={<SquareDashed />} defaultValue={12} unit=\"px\" aria-label=\"Gap\" />\n    <NumberField label=\"W\" mixed mixedLabel=\"Mixed\" aria-label=\"Width\" />\n    <NumberField label=\"H\" defaultValue={-8} invalid aria-label=\"Height\" />\n    <NumberField label=\"R\" defaultValue={12} locked trailing={<Lock />} aria-label=\"Radius\" />\n    <NumberField label=\"LH\" defaultValue={1.5} trailing={<X />} aria-label=\"Line height\" />\n  </div>\n  <div className=\"flex items-center gap-6 text-caption text-text-secondary\">\n    <Avatar name=\"Mina Kang\" size=\"xs\" />Radius is being edited by Mina in another window.\n    <Button variant=\"ghost\" size=\"xs\" className=\"ml-auto\">Retry</Button>\n  </div>\n  <span className=\"text-caption text-danger-text\">Height can’t be negative.</span>\n</>"
+          "code": "<>\n  <div className=\"grid grid-cols-2 gap-6\">\n    <NumberField label=\"X\" defaultValue={360} aria-label=\"X\" />\n    <NumberField label=\"Y\" defaultValue={96} aria-label=\"Y\" />\n    <NumberField label=\"W\" value={null} placeholder=\"Mixed\" aria-label=\"Width\" />\n    <NumberField label=\"H\" defaultValue={-8} invalid aria-label=\"Height\" />\n    <NumberField label=\"R\" defaultValue={12} locked suffix={<Lock />} aria-label=\"Radius\" />\n    <NumberField label=\"LH\" defaultValue={1.5} suffix={<X />} aria-label=\"Line height\" />\n  </div>\n  <div className=\"flex items-center gap-6 text-caption text-text-secondary\">\n    <Avatar name=\"Mina Kang\" size=\"xs\" />Radius is being edited by Mina in another window.\n    <Button variant=\"ghost\" size=\"xs\" className=\"ml-auto\">Retry</Button>\n  </div>\n  <span className=\"text-caption text-danger-text\">Height can’t be negative.</span>\n</>"
         }
       ]
     },
@@ -35055,7 +34734,7 @@
       "name": "NumberStepper",
       "category": "inspector",
       "status": "ready",
-      "intent": "A numeric field with − and + buttons around a centred value: a form quantity, or with the percent format the canvas zoom.",
+      "intent": "A numeric field with − and + buttons around a centred value: a form quantity, or with the percent format the canvas zoom. step sets what each press changes.",
       "roles": [
         "input.number",
         "canvas.control"
@@ -35090,11 +34769,7 @@
       "consider": [
         {
           "id": "number-field",
-          "when": "the value is scrubbed or typed in an inspector and buttons are not needed"
-        },
-        {
-          "id": "percent-field",
-          "when": "a percent is typed without buttons"
+          "when": "the value is scrubbed or typed in an inspector and buttons are not needed (a percent there is suffix=\"%\")"
         },
         {
           "id": "slider",
@@ -35102,14 +34777,16 @@
         }
       ],
       "guidance": [
-        "Pass min and max so the button at the limit disables.",
+        "Pass min and max so the button at the limit disables. Pass step for the amount of each press (5, 0.1, 0.25); decimals stay exact.",
         "For zoom, pass parsePercent and formatPercent as parse and formatValue, name the buttons with decrementLabel and incrementLabel, and use ghost in a FloatingBar.",
         "A Fit or presets menu for zoom is your own Menu opened from a button next to the stepper."
       ],
       "import": "import { NumberStepper } from '@caustic/react';",
       "exports": [
         "NumberStepper",
-        "numberStepperVariants"
+        "numberStepperVariants",
+        "formatPercent",
+        "parsePercent"
       ],
       "el": "div",
       "props": {
@@ -35165,7 +34842,7 @@
           "type": "number",
           "default": 1,
           "required": false,
-          "description": "Step for the buttons and arrows (Shift ×10, Alt ×0.1)."
+          "description": "What each − and + press (and each arrow key) adds or takes away: 1 by default, any positive number (5, 0.1, 0.25). A decimal step keeps exact decimals (0.1 + 0.2 reads 0.3) and the result stays inside min and max; the button at a limit is disabled. Shift ×10, Alt ×0.1 on the arrow keys."
         },
         "min": {
           "type": "number",
@@ -35353,7 +35030,7 @@
             "type": "number",
             "default": 1,
             "required": false,
-            "description": "Step for the buttons and arrows (Shift ×10, Alt ×0.1)."
+            "description": "What each − and + press (and each arrow key) adds or takes away: 1 by default, any positive number (5, 0.1, 0.25). A decimal step keeps exact decimals (0.1 + 0.2 reads 0.3) and the result stays inside min and max; the button at a limit is disabled. Shift ×10, Alt ×0.1 on the arrow keys."
           },
           "tone": {
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
@@ -35464,6 +35141,11 @@
           "id": "sizes-and-states",
           "title": "Number stepper · sizes and states",
           "code": "<div className=\"grid gap-16\">\n  <div className=\"flex flex-wrap items-end gap-16\">\n    <Field label=\"Seats\"><NumberStepper defaultValue={8} /></Field>\n    <Field label=\"Guests\"><NumberStepper size=\"sm\" min={1} max={12} defaultValue={1} /></Field>\n    <Field label=\"Rows\"><NumberStepper size=\"lg\" defaultValue={24} /></Field>\n  </div>\n  <div className=\"flex flex-wrap items-end gap-16\">\n    <Field label=\"Retries\" error=\"Use 5 or fewer.\"><NumberStepper defaultValue={9} /></Field>\n    <Field label=\"Licenses\"><NumberStepper disabled defaultValue={4} /></Field>\n  </div>\n</div>"
+        },
+        {
+          "id": "step",
+          "title": "Number stepper · step",
+          "code": "<div className=\"flex flex-wrap items-end gap-16\">\n  <Field label=\"Pages (step 5)\"><NumberStepper defaultValue={10} step={5} min={0} max={50} /></Field>\n  <Field label=\"Scale (step 0.1)\"><NumberStepper defaultValue={1} step={0.1} min={0.1} max={3} /></Field>\n  <Field label=\"Ratio (step 0.25)\"><NumberStepper defaultValue={1.5} step={0.25} min={0} max={4} /></Field>\n</div>"
         },
         {
           "id": "percent",
@@ -36443,7 +36125,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Row height xs 22 · sm 24 · md 28 · lg 36; the ColorWell, HexInput and alpha NumberField take the same size (Detach stays xs, sm at lg).",
+          "description": "Row height xs 22 · sm 24 · md 28 · lg 36; the ColorWell, the hex Input and the alpha NumberField take the same size (Detach stays xs, sm at lg).",
           "values": [
             "xs",
             "sm",
@@ -36712,7 +36394,7 @@
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Row height xs 22 · sm 24 · md 28 · lg 36; the ColorWell, HexInput and alpha NumberField take the same size (Detach stays xs, sm at lg).",
+            "description": "Row height xs 22 · sm 24 · md 28 · lg 36; the ColorWell, the hex Input and the alpha NumberField take the same size (Detach stays xs, sm at lg).",
             "values": [
               "xs",
               "sm",
@@ -36848,7 +36530,7 @@
         },
         "onDraftChange": {
           "payload": "{ field: 'hex' | 'alpha'; text: string; value: string | number | null; error: 'empty' | 'syntax' | 'range' | null; dirty: boolean }",
-          "when": "the hex or alpha text changes (HexInput and NumberField contracts); value is the uppercase digits for hex and the number for alpha. The owner blocks a selection change while any draft is invalid or dirty."
+          "when": "the hex or alpha text changes (the hex text model and the NumberField contract); value is the uppercase digits for hex and the number for alpha. The owner blocks a selection change while any draft is invalid or dirty."
         },
         "onPreviewChange": {
           "payload": "{ hex: string; alpha: number } | null",
@@ -36886,8 +36568,8 @@
       "uses": [
         "badge",
         "color-well",
-        "hex-input",
         "icon-button",
+        "input",
         "number-field"
       ],
       "usedBy": [
@@ -36899,372 +36581,6 @@
           "id": "paint-well-control",
           "title": "Paint well control",
           "code": "const labels: PaintWellLabels = { well: 'Fill color', hex: 'Fill hex', alpha: 'Fill opacity', detach: 'Detach', mixed: 'Mixed' };\n\nconst hint = 'Use 3, 4, 6 or 8 hex digits.';\n\n<div className=\"flex flex-col gap-8\">\n  <PaintWell labels={labels} defaultValue={{ hex: 'E2763F', alpha: 100 }} />\n  <PaintWell labels={labels} defaultValue={{ hex: '5F4994', alpha: 40 }} />\n  <PaintWell labels={labels} token=\"accent/solid\" tokenColor=\"var(--cs-color-surface-inverse)\" />\n  <PaintWell labels={labels} mixed />\n  <PaintWell labels={labels} invalid defaultValue={{ hex: 'E2763', alpha: 100 }} message={hint} />\n</div>"
-        }
-      ]
-    },
-    "percent-field": {
-      "id": "percent-field",
-      "name": "PercentField",
-      "category": "inspector",
-      "status": "ready",
-      "intent": "A numeric field for a percent value: the text reads \"64%\" inside the input, typed with or without the sign, from 0 to 100 by default.",
-      "roles": [
-        "input.number",
-        "property.editor"
-      ],
-      "alsoFits": [
-        "input.text"
-      ],
-      "placement": [
-        "inspector",
-        "form",
-        "inline"
-      ],
-      "keywords": [
-        "percent",
-        "percentage",
-        "opacity",
-        "alpha",
-        "scale",
-        "ratio"
-      ],
-      "pairs": [
-        "number-field",
-        "slider",
-        "property-stack",
-        "number-stepper"
-      ],
-      "consider": [
-        {
-          "id": "number-field",
-          "when": "the unit is shown after the input (px, °, ms) or the value is not a percent"
-        },
-        {
-          "id": "number-stepper",
-          "when": "the percent changes with − and + buttons, such as zoom"
-        },
-        {
-          "id": "slider",
-          "when": "the share is easier to judge by position than by number"
-        }
-      ],
-      "guidance": [
-        "The value is the percent itself: 64 means \"64%\". Pass min and max for another range."
-      ],
-      "import": "import { PercentField } from '@caustic/react';",
-      "exports": [
-        "PercentField",
-        "formatPercent",
-        "parsePercent"
-      ],
-      "el": "div",
-      "props": {
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Status colour. States win over it.",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
-        "variant": {
-          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
-          "default": "soft",
-          "required": false,
-          "description": "Field emphasis.",
-          "values": [
-            "solid",
-            "subtle",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
-        "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
-          "default": "md",
-          "required": false,
-          "description": "Field height 32 · 36 · 40 · 44.",
-          "values": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
-        "value": {
-          "type": "number | null",
-          "required": false,
-          "description": "The percent as a number: 64 is \"64%\"."
-        },
-        "defaultValue": {
-          "type": "number | null",
-          "required": false,
-          "description": "Uncontrolled initial value."
-        },
-        "min": {
-          "type": "number",
-          "default": 0,
-          "required": false,
-          "description": "Lower clamp."
-        },
-        "max": {
-          "type": "number",
-          "default": 100,
-          "required": false,
-          "description": "Upper clamp."
-        },
-        "step": {
-          "type": "number",
-          "default": 1,
-          "required": false,
-          "description": "Step for arrows and scrub (Shift ×10, Alt ×0.1)."
-        },
-        "label": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "Optional scrub handle."
-        },
-        "disabled": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "Not editable: disabled fill and text."
-        },
-        "invalid": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "Danger edge; dropped while disabled."
-        }
-      },
-      "exportProps": {
-        "PercentField": {
-          "commitMode": {
-            "type": "\"live\" | \"release\"",
-            "required": false,
-            "description": "",
-            "values": [
-              "live",
-              "release"
-            ]
-          },
-          "containerClassName": {
-            "type": "string",
-            "required": false,
-            "description": ""
-          },
-          "containerProps": {
-            "type": "NumberFieldContainerProps",
-            "required": false,
-            "description": ""
-          },
-          "data-slot": {
-            "type": "string",
-            "required": false,
-            "description": ""
-          },
-          "defaultValue": {
-            "type": "number",
-            "required": false,
-            "description": "Uncontrolled initial value."
-          },
-          "disabled": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Not editable: disabled fill and text."
-          },
-          "invalid": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Danger edge; dropped while disabled."
-          },
-          "label": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "Optional scrub handle."
-          },
-          "locked": {
-            "type": "boolean",
-            "required": false,
-            "description": ""
-          },
-          "max": {
-            "type": "number",
-            "default": 100,
-            "required": false,
-            "description": "Upper clamp."
-          },
-          "min": {
-            "type": "number",
-            "default": 0,
-            "required": false,
-            "description": "Lower clamp."
-          },
-          "mixed": {
-            "type": "boolean",
-            "required": false,
-            "description": ""
-          },
-          "mixedLabel": {
-            "type": "string",
-            "required": false,
-            "description": ""
-          },
-          "onDraftChange": {
-            "type": "(draft: NumberFieldDraft) => void",
-            "required": false,
-            "description": ""
-          },
-          "onPreviewChange": {
-            "type": "(value: number | null) => void",
-            "required": false,
-            "description": ""
-          },
-          "onScrubStart": {
-            "type": "() => void",
-            "required": false,
-            "description": ""
-          },
-          "onValueChange": {
-            "type": "(value: number) => void",
-            "required": false,
-            "description": ""
-          },
-          "reserved": {
-            "type": "boolean",
-            "required": false,
-            "description": ""
-          },
-          "size": {
-            "type": "FieldSize",
-            "default": "md",
-            "required": false,
-            "description": "Field height 32 · 36 · 40 · 44.",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "step": {
-            "type": "number",
-            "default": 1,
-            "required": false,
-            "description": "Step for arrows and scrub (Shift ×10, Alt ×0.1)."
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Status colour. States win over it.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
-          "trailing": {
-            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
-            "required": false,
-            "description": ""
-          },
-          "value": {
-            "type": "number",
-            "required": false,
-            "description": "The percent as a number: 64 is \"64%\"."
-          },
-          "variant": {
-            "type": "NumberFieldVariant",
-            "default": "soft",
-            "required": false,
-            "description": "Field emphasis.",
-            "values": [
-              "solid",
-              "subtle",
-              "soft",
-              "outline",
-              "ghost"
-            ]
-          }
-        }
-      },
-      "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Status colour (as NumberField)."
-        },
-        "variant": {
-          "values": [
-            "solid",
-            "subtle",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "soft",
-          "description": "Field emphasis (as NumberField)."
-        }
-      },
-      "sizes": {
-        "values": [
-          "xs",
-          "sm",
-          "md",
-          "lg"
-        ],
-        "default": "md"
-      },
-      "parts": [],
-      "events": {
-        "onValueChange": {
-          "payload": "number",
-          "when": "a step, scrub or committed edit changes the value (64 for \"64%\")"
-        }
-      },
-      "keyboard": {
-        "ArrowUp": "+step",
-        "ArrowDown": "−step",
-        "Enter": "commit",
-        "Escape": "revert"
-      },
-      "a11y": {
-        "labelRequired": true,
-        "notes": [
-          "Give the input an aria-label; the scrub label is aria-hidden. The \"%\" in the text is read with the value."
-        ]
-      },
-      "flags": {
-        "agent": false,
-        "floating": false,
-        "field": true
-      },
-      "uses": [
-        "number-field"
-      ],
-      "usedBy": [],
-      "examples": [
-        {
-          "id": "states",
-          "title": "Percent field · states",
-          "code": "<div className=\"grid w-200 gap-6\">\n  <PercentField aria-label=\"Opacity\" label={<Droplet />} defaultValue={100} />\n  <PercentField aria-label=\"Fill\" label=\"F\" defaultValue={64} variant=\"outline\" />\n  <PercentField aria-label=\"Zoom\" defaultValue={150} min={10} max={800} />\n  <PercentField aria-label=\"Mixed\" label=\"M\" mixed mixedLabel=\"Mixed\" />\n  <PercentField aria-label=\"Invalid\" defaultValue={120} invalid />\n  <PercentField aria-label=\"Disabled\" defaultValue={30} disabled />\n</div>"
         }
       ]
     },
@@ -37339,15 +36655,16 @@
           ]
         },
         "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+          "type": "'solid' | 'soft' | 'outline' | 'ghost' | 'bare'",
           "default": "outline",
           "required": false,
-          "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
+          "description": "bare = no face or edge of its own (Select and Combobox bring the field look of Input). Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
           "values": [
             "solid",
             "soft",
             "outline",
-            "ghost"
+            "ghost",
+            "bare"
           ]
         },
         "radius": {
@@ -37505,15 +36822,16 @@
             ]
           },
           "variant": {
-            "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
+            "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\" | \"bare\"",
             "default": "outline",
             "required": false,
-            "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
+            "description": "bare = no face or edge of its own (Select and Combobox bring the field look of Input). Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
             "values": [
               "solid",
               "soft",
               "outline",
-              "ghost"
+              "ghost",
+              "bare"
             ]
           }
         }
@@ -37535,10 +36853,11 @@
             "solid",
             "soft",
             "outline",
-            "ghost"
+            "ghost",
+            "bare"
           ],
           "default": "outline",
-          "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4)."
+          "description": "bare = no face or edge of its own: Select and Combobox pass it and bring the field look of Input themselves. Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4)."
         },
         "radius": {
           "values": [
@@ -42475,7 +41794,7 @@
           "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "outline",
           "required": false,
-          "description": "Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge, for a select on a grey panel. The listbox is the same Menu surface in all three.",
+          "description": "Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge at all (the same fill as Input soft; it is here because the variant set shared with Input has it), for a select on a grey panel. The faces are those of Input, state for state: the same fill and edge for the same variant. The listbox is the same Menu surface in every variant.",
           "values": [
             "solid",
             "subtle",
@@ -42652,7 +41971,7 @@
             "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
             "default": "outline",
             "required": false,
-            "description": "Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge, for a select on a grey panel. The listbox is the same Menu surface in all three.",
+            "description": "Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge at all (the same fill as Input soft; it is here because the variant set shared with Input has it), for a select on a grey panel. The faces are those of Input, state for state: the same fill and edge for the same variant. The listbox is the same Menu surface in every variant.",
             "values": [
               "solid",
               "subtle",
@@ -42710,7 +42029,7 @@
             "ghost"
           ],
           "default": "outline",
-          "description": "Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge, for a select on a grey panel. The listbox is the same Menu surface in all three."
+          "description": "Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge at all (the same fill as Input soft; it is here because the variant set shared with Input has it), for a select on a grey panel. The faces are those of Input, state for state: the same fill and edge for the same variant. The listbox is the same Menu surface in every variant."
         }
       },
       "sizes": {
@@ -42801,7 +42120,13 @@
         "position-size",
         "text-properties"
       ],
-      "examples": []
+      "examples": [
+        {
+          "id": "chosen-value",
+          "title": "Select · chosen value in every variant",
+          "code": "const options = (selected: boolean) => (\n  <>\n    <SelectGroup>\n      <SelectHeading>Roles</SelectHeading>\n      <SelectOption value=\"editor\" selected={selected}>Editor</SelectOption>\n      <SelectOption value=\"viewer\">Viewer</SelectOption>\n    </SelectGroup>\n    <SelectSeparator />\n    <SelectOption value=\"admin\">Admin</SelectOption>\n  </>\n);\n\n<div className=\"grid w-400 grid-cols-2 gap-12\">\n  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (\n    <Select key={v} variant={v} aria-label={v} defaultValue=\"editor\">{options(false)}</Select>\n  ))}\n  {(['success', 'warning', 'danger', 'info'] as const).map(t => (\n    <Select key={t} tone={t} variant=\"soft\" aria-label={t} defaultValue=\"viewer\">{options(false)}</Select>\n  ))}\n  <Field label=\"Role\" variant=\"soft\"><Select defaultValue=\"admin\">{options(false)}</Select></Field>\n  <Field label=\"Role\" variant=\"subtle\" size=\"sm\"><Select defaultValue=\"admin\">{options(false)}</Select></Field>\n</div>"
+        }
+      ]
     },
     "separator": {
       "id": "separator",
@@ -49548,7 +48873,7 @@
         {
           "id": "theme-gallery",
           "title": "Theme gallery",
-          "code": "const themes: [string, string, string, [string, string, string, string, string], string][] = [\n  ['lagoon', 'Lagoon', 'Caustic default', ['#f7f8fa', '#ffffff', '#0e7f93', '#191c20', '#e1e4e9'], '8px'],\n  ['swiss', 'Swiss', 'International style', ['#f2f0eb', '#ffffff', '#e2231a', '#111111', '#dcd8cf'], '0px'],\n  ['bauhaus', 'Bauhaus', 'Primary geometry', ['#f4efe3', '#fffaf0', '#1d4fb8', '#141414', '#e8c547'], '999px'],\n  ['nocturne', 'Nocturne', 'Dark editorial', ['#141519', '#1e2026', '#c7a2ff', '#f2f2f5', '#34363e'], '10px'],\n  ['terrazzo', 'Terrazzo', 'Warm material', ['#f3ece4', '#fffaf5', '#b4532a', '#2b1d14', '#e5d6c6'], '14px'],\n  ['memphis', 'Memphis', 'Loud pattern', ['#fff4d6', '#ffffff', '#ff4f9a', '#1b1b1b', '#47c7c0'], '6px'],\n  ['brutal', 'Brutal', 'Raw web', ['#ffffff', '#ffffff', '#0000ee', '#000000', '#d9d9d9'], '0px'],\n  ['aurora', 'Aurora', 'Soft gradients', ['#eef1fb', '#ffffff', '#6a5cf6', '#1a1830', '#d9ddf5'], '16px'],\n];\n\nconst Gallery = ({ checked, ...props }: Partial<ThemeGalleryProps> & { checked?: boolean }) => (\n  <ThemeGallery aria-label=\"Themes\" defaultValue=\"lagoon\" {...props}>\n    {themes.map(([themeId, name, description, [background, surface, accent, ink, muted], radius], i) => (\n      <ThemeGalleryItem\n        key={themeId} themeId={themeId} name={name} description={description}\n        preview={{ background, surface, accent, ink, muted, radius }}\n        {...(i === 0 && checked !== undefined ? ({ checked } as Partial<ThemeGalleryItemProps>) : {})}\n      />\n    ))}\n  </ThemeGallery>\n);\n\n<div className=\"grid gap-14\">\n  <div className=\"flex items-center justify-between gap-8\">\n    <Input variant=\"sunken\" containerClassName=\"max-w-240\" prefix={<Search />} placeholder=\"Search 128 themes\" aria-label=\"Search themes\" />\n    <SegmentedControl size=\"xs\" aria-label=\"Theme filter\" defaultValue=\"all\">\n      <SegmentedControlItem value=\"all\">All</SegmentedControlItem>\n      <SegmentedControlItem value=\"isms\">Isms</SegmentedControlItem>\n      <SegmentedControlItem value=\"brands\">Brands</SegmentedControlItem>\n      <SegmentedControlItem value=\"mine\">Mine</SegmentedControlItem>\n    </SegmentedControl>\n  </div>\n  <Gallery />\n</div>"
+          "code": "const themes: [string, string, string, [string, string, string, string, string], string][] = [\n  ['lagoon', 'Lagoon', 'Caustic default', ['#f7f8fa', '#ffffff', '#0e7f93', '#191c20', '#e1e4e9'], '8px'],\n  ['swiss', 'Swiss', 'International style', ['#f2f0eb', '#ffffff', '#e2231a', '#111111', '#dcd8cf'], '0px'],\n  ['bauhaus', 'Bauhaus', 'Primary geometry', ['#f4efe3', '#fffaf0', '#1d4fb8', '#141414', '#e8c547'], '999px'],\n  ['nocturne', 'Nocturne', 'Dark editorial', ['#141519', '#1e2026', '#c7a2ff', '#f2f2f5', '#34363e'], '10px'],\n  ['terrazzo', 'Terrazzo', 'Warm material', ['#f3ece4', '#fffaf5', '#b4532a', '#2b1d14', '#e5d6c6'], '14px'],\n  ['memphis', 'Memphis', 'Loud pattern', ['#fff4d6', '#ffffff', '#ff4f9a', '#1b1b1b', '#47c7c0'], '6px'],\n  ['brutal', 'Brutal', 'Raw web', ['#ffffff', '#ffffff', '#0000ee', '#000000', '#d9d9d9'], '0px'],\n  ['aurora', 'Aurora', 'Soft gradients', ['#eef1fb', '#ffffff', '#6a5cf6', '#1a1830', '#d9ddf5'], '16px'],\n];\n\nconst Gallery = ({ checked, ...props }: Partial<ThemeGalleryProps> & { checked?: boolean }) => (\n  <ThemeGallery aria-label=\"Themes\" defaultValue=\"lagoon\" {...props}>\n    {themes.map(([themeId, name, description, [background, surface, accent, ink, muted], radius], i) => (\n      <ThemeGalleryItem\n        key={themeId} themeId={themeId} name={name} description={description}\n        preview={{ background, surface, accent, ink, muted, radius }}\n        {...(i === 0 && checked !== undefined ? ({ checked } as Partial<ThemeGalleryItemProps>) : {})}\n      />\n    ))}\n  </ThemeGallery>\n);\n\n<div className=\"grid gap-14\">\n  <div className=\"flex items-center justify-between gap-8\">\n    <Input variant=\"soft\" size=\"xs\" containerClassName=\"max-w-240\" prefix={<Search />} placeholder=\"Search 128 themes\" aria-label=\"Search themes\" />\n    <SegmentedControl size=\"xs\" aria-label=\"Theme filter\" defaultValue=\"all\">\n      <SegmentedControlItem value=\"all\">All</SegmentedControlItem>\n      <SegmentedControlItem value=\"isms\">Isms</SegmentedControlItem>\n      <SegmentedControlItem value=\"brands\">Brands</SegmentedControlItem>\n      <SegmentedControlItem value=\"mine\">Mine</SegmentedControlItem>\n    </SegmentedControl>\n  </div>\n  <Gallery />\n</div>"
         }
       ]
     },
@@ -53684,7 +53009,7 @@
             "inspector-panel",
             "color-well",
             "color-picker",
-            "hex-input",
+            "input",
             "inspector-bindings",
             "expression-editor",
             "contrast-insight"

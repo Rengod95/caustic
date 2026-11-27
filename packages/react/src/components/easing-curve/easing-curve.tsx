@@ -251,8 +251,8 @@ export function EasingCurve({
         <span data-slot="easing-curve-css" className="min-w-0 font-mono text-code text-text-tertiary">{bezierMixed ? labels.mixed : css}</span>
         <span data-slot="easing-curve-duration" className="flex w-duration-field-w" {...contract.wrapAttrs('duration')} {...(durationReserved ? { 'aria-busy': true as const, 'data-reserved': true as const } : {})}>
           <NumberField
-            aria-label={labels.duration} unit="ms" min={0} containerClassName="w-full" value={current.duration}
-            disabled={flagged(disabled, 'duration')} reserved={durationReserved} mixed={flagged(mixed, 'duration')} mixedLabel={labels.mixed} commitMode={commitMode}
+            aria-label={labels.duration} suffix="ms" min={0} containerClassName="w-full" value={flagged(mixed, 'duration') ? null : current.duration}
+            disabled={flagged(disabled, 'duration')} readOnly={durationReserved} placeholder={labels.mixed} commitMode={commitMode}
             {...limits?.duration}
             {...contract.inputProps('duration', durationReserved || flagged(disabled, 'duration'))}
             onValueChange={v => { contract.commit('duration', { field: 'duration', value: v }, () => setCurrent({ ...current, duration: v })); }}

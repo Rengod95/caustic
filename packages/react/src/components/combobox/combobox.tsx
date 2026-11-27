@@ -356,7 +356,7 @@ export function Combobox({
   const content = typeof triggerContent === 'function' ? triggerContent(chosenOption, { mixed }) : triggerContent;
   const triggerEl = trigger === undefined ? (
     <PickerTrigger
-      ref={triggerRef} data-slot="combobox-trigger" indicator="dropdown" aria-haspopup="dialog"
+      ref={triggerRef} data-slot="combobox-trigger" variant="bare" indicator="dropdown" aria-haspopup="dialog"
       aria-label={triggerLabel ? triggerLabel(shownLabel) : ariaLabel} aria-controls={wanted ? `${listId}-panel` : undefined}
       invalid={field?.invalid}
       open={wanted} disabled={disabled} data-mixed={mixed || undefined}

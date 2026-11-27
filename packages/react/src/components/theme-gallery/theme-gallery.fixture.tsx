@@ -35,7 +35,7 @@ export default defineFixture({
     'theme-gallery': () => (
       <div className="grid gap-14">
         <div className="flex items-center justify-between gap-8">
-          <Input variant="sunken" containerClassName="max-w-240" prefix={<Search />} placeholder="Search 128 themes" aria-label="Search themes" />
+          <Input variant="soft" size="xs" containerClassName="max-w-240" prefix={<Search />} placeholder="Search 128 themes" aria-label="Search themes" />
           <SegmentedControl size="xs" aria-label="Theme filter" defaultValue="all">
             <SegmentedControlItem value="all">All</SegmentedControlItem>
             <SegmentedControlItem value="isms">Isms</SegmentedControlItem>

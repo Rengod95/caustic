@@ -100,12 +100,13 @@ export function CornerRadius({
   const shape = shown.smoothing > 0 ? `superellipse(${Math.round((1 + shown.smoothing / 60) * 100) / 100})` : 'round';
   // The corner field that has focus: the stage rings that corner in accent.
   const [editing, setEditing] = useState<keyof CornerValues | null>(null);
-  /** The props every numeric field shares: value model, mixed, reserved and the draft report. */
+  /** The value of a field: null while the selection's values differ (the field is empty and shows the mixed label). */
+  const val = (name: CornerRadiusDraftField, n: number) => (flagged(mixed, name) ? null : n);
+  /** The props every numeric field shares: value model, mixed label, read-only and the draft report. */
   const field = (name: CornerRadiusDraftField, build: (n: number) => CornerRadiusValue) => ({
     disabled: flagged(disabled, name),
-    reserved: flagged(reserved, name),
-    mixed: flagged(mixed, name),
-    mixedLabel: labels.mixed,
+    readOnly: flagged(reserved, name),
+    placeholder: labels.mixed,
     commitMode,
     ...limits?.[name],
     ...contract.inputProps(name, flagged(reserved, name) || flagged(disabled, name)),
@@ -133,7 +134,7 @@ export function CornerRadius({
             aria-label={labels.radius}
             label={<span data-slot="corner-radius-glyph" aria-hidden className={cornerRadiusGlyph()} />}
             min={0}
-            value={v.radius}
+            value={val('radius', v.radius)}
             {...field('radius', n => ({ ...v, radius: n, corners: { tl: n, tr: n, bl: n, br: n } }))}
           />
         </div>
@@ -141,10 +142,10 @@ export function CornerRadius({
           <NumberField
             aria-label={labels.smoothing}
             label={<Spline />}
-            unit="%"
+            suffix="%"
             min={0}
             max={100}
-            value={v.smoothing}
+            value={val('smoothing', v.smoothing)}
             {...field('smoothing', n => ({ ...v, smoothing: n }))}
           />
         </div>
@@ -175,7 +176,7 @@ export function CornerRadius({
                 aria-label={c.label}
                 label={<span aria-hidden className={cornerRadiusGlyph({ corner: c.key })} />}
                 min={0}
-                value={v.corners[c.key]}
+                value={val(c.key, v.corners[c.key])}
                 {...field(c.key, n => ({ ...v, corners: { ...v.corners, [c.key]: n } }))}
               />
             </div>

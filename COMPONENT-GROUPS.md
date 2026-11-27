@@ -1,6 +1,6 @@
 # 컴포넌트 묶음: active와 reserve
 
-결정 D4(Fresnel `docs/review/design-system/caustic-plan.md`)에 따라 Caustic 컴포넌트 131개를 두 묶음으로 나눈다. 이 목록은 2026-11-25에 Fresnel 소스를 읽어 뽑았고, 2026-11-26에 4단계 컴포넌트 131개를 더했다. 2026-11-27에 `dot-orb`, `drawn-check`, `kind-glyph`, `kind-tile`, `info-tip`, `confirm-dialog`, `form-layout` 7개를 뺐다(아래 "뺀 컴포넌트"). 같은 날 카드 분리로 `link-card`, `add-card`, `well-card` 3개를 active에 더했다(아래 "카드 분리"). 같은 날 검토 3차(카드)에서 `link-card`, `add-card`, `notice-card` 3개를 뺐다(아래 "검토 3차 (카드)"). 같은 날 검토 2차에서 `number-stepper`, `percent-field` 2개를 active에 더하고 `zoom-control` 1개를 뺐다(아래 "숫자 입력 분리").
+결정 D4(Fresnel `docs/review/design-system/caustic-plan.md`)에 따라 Caustic 컴포넌트 131개를 두 묶음으로 나눈다. 이 목록은 2026-11-25에 Fresnel 소스를 읽어 뽑았고, 2026-11-26에 4단계 컴포넌트 131개를 더했다. 2026-11-27에 `dot-orb`, `drawn-check`, `kind-glyph`, `kind-tile`, `info-tip`, `confirm-dialog`, `form-layout` 7개를 뺐다(아래 "뺀 컴포넌트"). 같은 날 카드 분리로 `link-card`, `add-card`, `well-card` 3개를 active에 더했다(아래 "카드 분리"). 같은 날 검토 3차(카드)에서 `link-card`, `add-card`, `notice-card` 3개를 뺐다(아래 "검토 3차 (카드)"). 같은 날 검토 2차에서 `number-stepper`, `percent-field` 2개를 active에 더하고 `zoom-control` 1개를 뺐다(아래 "숫자 입력 분리"). 검토 3차(숫자·입력)에서 `percent-field`를 active에서, `hex-input`을 reserve에서 지웠다(아래 "검토 3차 (숫자·입력)").
 
 ## 뽑은 방법
 
@@ -10,11 +10,11 @@
 - `cn`, `ToneScope` 같은 공용 도구는 컴포넌트가 아니어서 세지 않는다.
 - 4단계 컴포넌트 12개(`caption`부터 `shimmer-text`까지)는 아직 `@caustic/react`로 import되지 않는다. Fresnel 제품 화면이 같은 기능을 사본으로 쓰므로, 4단계에서 Caustic으로 옮기는 대상으로 보고 active에 넣었다(근거: Fresnel `docs/review/design-system/shared-components.md`, `settings.md`, `convo.md`). `shimmer-text`의 에이전트 빛 정의는 아직 정해지지 않았다(Fresnel `README.md` 5절 Q1, Q2).
 
-## active (58개)
+## active (57개)
 
 Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단계(12개 추가)에서 2.0 토큰으로 옮기고 기준 그림을 다시 승인한다.
 
-`accordion`, `activity-tree`, `agent-request`, `alert`, `app-tile`, `badge`, `button`, `caption`, `card`, `card-stat`, `checkbox`, `chip`, `choice-group`, `choice-tiles`, `code-diff`, `combobox`, `context-analytics`, `copy-line`, `dialog`, `empty-state`, `field`, `floating-bar`, `icon-button`, `input`, `kbd`, `list`, `list-description`, `list-navigation`, `list-row-button`, `loading-indicator`, `menu`, `message`, `number-field`, `number-stepper`, `percent-field`, `popover`, `progress`, `radio-group`, `screen-header`, `scroll-area`, `section-header`, `segmented-control`, `select`, `settings-list`, `sheet`, `shimmer-text`, `side-panel`, `skeleton`, `stepper`, `switch`, `table`, `tabs`, `tag-input`, `textarea`, `timeline`, `toast`, `tooltip`, `well-card`
+`accordion`, `activity-tree`, `agent-request`, `alert`, `app-tile`, `badge`, `button`, `caption`, `card`, `card-stat`, `checkbox`, `chip`, `choice-group`, `choice-tiles`, `code-diff`, `combobox`, `context-analytics`, `copy-line`, `dialog`, `empty-state`, `field`, `floating-bar`, `icon-button`, `input`, `kbd`, `list`, `list-description`, `list-navigation`, `list-row-button`, `loading-indicator`, `menu`, `message`, `number-field`, `number-stepper`, `popover`, `progress`, `radio-group`, `screen-header`, `scroll-area`, `section-header`, `segmented-control`, `select`, `settings-list`, `sheet`, `shimmer-text`, `side-panel`, `skeleton`, `stepper`, `switch`, `table`, `tabs`, `tag-input`, `textarea`, `timeline`, `toast`, `tooltip`, `well-card`
 
 ## 카드 분리 (2026-11-27)
 
@@ -47,12 +47,12 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 
 `number-field` 하나가 세 가지 모양과 두 가지 값 형식을 맡던 일을 종류별 컴포넌트로 나눴다. 계산 규칙(초안과 확정, 최소와 최대 제한, 화살표 걸음)은 `number-field/use-numeric-field.ts`와 `use-committed-value.ts` 한 벌을 함께 쓴다.
 
-- `number-field`: 평범한 숫자 입력만 남겼다. 라벨을 끌어 값을 바꾸고(scrub), 단위(`unit`)와 뒤쪽 부품을 둘 수 있다. `appearance`와 `format` 축은 없앴다. 필드 족 면(variant, tone, size)을 따른다.
+- `number-field`: 평범한 숫자 입력만 남겼다. 라벨을 끌어 값을 바꾸고(scrub), 앞뒤에 글자나 아이콘(`prefix`, `suffix`)을 둘 수 있다(검토 3차에서 `unit`과 `trailing`을 이 둘로 바꿨다). `appearance`와 `format` 축은 없앴다. 필드 족 면(variant, tone, size)을 따른다.
 - `number-stepper`(새로 만듦): 예전 `appearance="stepper"`. 가운데 값 양옆에 − 와 + 단추가 있다. 기본 variant는 outline이다.
-- `percent-field`(새로 만듦): 값 글자 안에 % 가 들어간다("64%"). 입력은 "64"와 "64%" 모두 받고, 범위는 기본 0에서 100이다. `parsePercent`, `formatPercent`는 `number-stepper`에도 쓴다.
-- `hex-input`: 예전에는 `NumberField format="hex"`를 감싼 틀이었다. 값이 숫자가 아니라 글자열이라 독립 컴포넌트로 만들었다(reserve 그대로).
+- `percent-field`(새로 만들었다가 검토 3차에서 지움): `number-field`에 `suffix="%"`를 주면 된다. `parsePercent`, `formatPercent`는 `number-stepper`(확대 조절)가 계속 쓴다.
+- `hex-input`(검토 3차에서 지움): `input`에 `prefix="#"`를 주면 된다. 앞자리, 대소문자, 3·4·6·8자리 검사는 `hooks/use-hex-field.ts`(`useHexField`, `hexFieldClass`)가 맡는다.
 - `zoom-control`은 지웠다. 확대 조절은 `number-stepper`에 `parsePercent`, `formatPercent`, `min`, `max`, `step`을 주고 `decrementLabel="Zoom out"`, `incrementLabel="Zoom in"`을 달아 만든다. FloatingBar 안에서는 `variant="ghost"`를 쓴다. 맞춤(Fit)과 미리 정한 배율 메뉴는 소비자가 단추와 `Menu`로 곁에 둔다.
-- 단위 필드(`px`, `°`, `ms`)는 따로 만들지 않았다. `number-field`의 `unit`으로 충분하고 Fresnel도 그렇게 쓴다.
+- 단위 필드(`px`, `°`, `ms`)는 따로 만들지 않았다. `number-field`의 `suffix`로 충분하다.
 
 ## 검토 2차 (2026-11-27 검토 2차): progress 묶음
 
@@ -79,7 +79,16 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - `kbd`: 글 뭉치는 `text-box: trim-both cap alphabetic`으로 대문자 높이에 맞추고, 아이콘 상자 높이는 `1lh`(글 줄 높이)로 맞췄다. `⌘`는 대체 글꼴이 1px 어긋나서 Command 아이콘으로 그린다. 아이콘 중심과 글 중심은 모든 크기에서 0.11px 안에서 맞는다.
 - 문서 사이트 컴포넌트 쪽에 픽스처 `examples`를 그리는 "Examples" 구역을 더했다.
 
-## reserve (71개)
+## 검토 3차 (숫자·입력)
+
+- `number-field`: `reserved`와 `mixed`(`mixedLabel`)를 지웠다. 값이 여럿으로 갈리는 선택은 `value={null}`과 `placeholder`로, 다른 창이 쓰고 있는 값은 `readOnly`로 나타낸다(읽기 전용이면 키, 끌기, 입력 모두 이벤트가 없다). `unit`과 `trailing`은 `prefix`, `suffix`(글자나 아이콘) 둘로 바꿨다. 기본은 앞뒤 아무것도 없다. 합성 컴포넌트(position-size, corner-radius, stroke-editor 등)는 이 방식으로 옮겼다.
+- `number-stepper`: `step`(− 와 + 한 번에 바뀌는 크기)을 문서와 예시에 드러냈다. 소수 걸음(0.1, 0.25)은 자리 수를 맞춰 더해서 부동소수 오차가 없고, 최소와 최대 제한은 그대로다. `reserved`와 `mixed`는 이번에 건드리지 않았다.
+- `percent-field`는 지웠다. 쓰던 자리는 `number-field`에 `suffix="%"`를 준다. `number-stepper`의 확대 조절은 `parsePercent`, `formatPercent`를 그대로 쓴다(`number-stepper/percent-format.ts`).
+- `hex-input`은 지웠다. `input`에 `prefix="#"`(또는 색 견본)를 주고, 검사는 `useHexField` 훅이 맡는다. color-picker, gradient-editor, paint-well, channel-slider를 옮겼다. 토큰에 묶인 단계 색은 읽기 전용 `input`(링크 아이콘 prefix)으로 보인다.
+- `input`: `sunken` variant를 지웠다. 32px 인스펙터 칸은 `variant="soft" size="xs"`로 만든다(stroke-editor 점선 칸, layer-tree, theme-gallery 예시도 옮겼다).
+- `select`: 고른 값이 트리거에 안 보이던 원인은 Radix 루트에 사용자의 `onValueChange`만 넘겨 Select의 상태가 갱신되지 않은 것이었다. 루트에 `value`와 `onValueChange={setVal}`을 넘기도록 고쳤다. 또 `PickerTrigger`의 outline 기본 가장자리가 soft, ghost에 새던 것을 `PickerTrigger`의 `variant="bare"`(자기 면과 가장자리 없음)로 막았다. 이제 soft는 가장자리가 없고, subtle은 soft 면에 옅은 가장자리다. `combobox` 트리거도 같다. soft는 Input과 같은 variant 묶음에 있어서 남겼다.
+
+## reserve (70개)
 
 지금 Fresnel 제품 화면이 쓰지 않는 컴포넌트다. 지우지 않고 남긴다.
 
@@ -87,7 +96,7 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - 2단계 클래스 이름 변환은 기계적으로 함께 받는다. G4(기준 그림)는 건너뛴다.
 - Fresnel이 쓰기 시작하면 active로 옮기고, 그때 2.0 토큰으로 다시 만들고 기준 그림을 승인한다.
 
-`agent-cursor`, `agent-work-area`, `alias-chain`, `alignment-pad`, `angle-dial`, `app-shell`, `auto-layout`, `avatar`, `breadcrumb`, `button-group`, `calendar`, `canvas-artboard`, `canvas-comment`, `canvas-guide`, `canvas-hint`, `canvas-ruler`, `canvas-selection`, `change-detail`, `channel-slider`, `code-realization`, `color-picker`, `color-tile`, `color-well`, `command-palette`, `compare-view`, `composer`, `constraints-control`, `contrast-insight`, `corner-radius`, `date-picker`, `easing-curve`, `effect-editor`, `export-controls`, `expression-editor`, `file-upload`, `font-options`, `foundation-toolbar`, `frame-label`, `gradient-editor`, `grid-tracks`, `hex-input`, `image-fill`, `import-panel`, `inspector-bindings`, `inspector-panel`, `layer-tree`, `motion-timeline`, `node-graph`, `otp-input`, `pagination`, `paint-well`, `picker-trigger`, `plan`, `policy-findings`, `position-size`, `property-stack`, `reading-order`, `resize-handle`, `separator`, `slider`, `stack-row`, `stroke-editor`, `suggestions`, `system-row`, `text-properties`, `theme-gallery`, `thinking`, `toggle-group`, `token-diff`, `token-graph`, `tool-call`
+`agent-cursor`, `agent-work-area`, `alias-chain`, `alignment-pad`, `angle-dial`, `app-shell`, `auto-layout`, `avatar`, `breadcrumb`, `button-group`, `calendar`, `canvas-artboard`, `canvas-comment`, `canvas-guide`, `canvas-hint`, `canvas-ruler`, `canvas-selection`, `change-detail`, `channel-slider`, `code-realization`, `color-picker`, `color-tile`, `color-well`, `command-palette`, `compare-view`, `composer`, `constraints-control`, `contrast-insight`, `corner-radius`, `date-picker`, `easing-curve`, `effect-editor`, `export-controls`, `expression-editor`, `file-upload`, `font-options`, `foundation-toolbar`, `frame-label`, `gradient-editor`, `grid-tracks`, `image-fill`, `import-panel`, `inspector-bindings`, `inspector-panel`, `layer-tree`, `motion-timeline`, `node-graph`, `otp-input`, `pagination`, `paint-well`, `picker-trigger`, `plan`, `policy-findings`, `position-size`, `property-stack`, `reading-order`, `resize-handle`, `separator`, `slider`, `stack-row`, `stroke-editor`, `suggestions`, `system-row`, `text-properties`, `theme-gallery`, `thinking`, `toggle-group`, `token-diff`, `token-graph`, `tool-call`
 
 이 가운데 다음 12개는 Fresnel 목업에서만 쓴다. 목업을 제품 화면으로 옮길 때 active 후보가 된다.
 

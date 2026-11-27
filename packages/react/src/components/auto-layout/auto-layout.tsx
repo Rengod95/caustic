@@ -164,11 +164,10 @@ export function AutoLayout({
   /** The props of one numeric padding field. A field that edits several sides is flagged when any of them is. */
   const padField = (names: AutoLayoutField[], sides: (keyof Padding)[], draft: AutoLayoutDraftField) => ({
     min: 0,
-    value: shown.padding[sides[0]!],
-    mixed: modeMixed || anyFlagged(mixed, names),
-    mixedLabel: labels.mixed,
+    value: modeMixed || anyFlagged(mixed, names) ? null : shown.padding[sides[0]!],
+    placeholder: labels.mixed,
     disabled: anyFlagged(disabled, names),
-    reserved: anyFlagged(reserved, names),
+    readOnly: anyFlagged(reserved, names),
     commitMode,
     ...limits?.[draft],
     ...contract.inputProps(draft, anyFlagged(reserved, names) || anyFlagged(disabled, names)),
@@ -181,8 +180,8 @@ export function AutoLayout({
   /** One gap field: the single gap, or the column or row gap of a grid. */
   const gapField = (name: 'gap' | 'columnGap' | 'rowGap', label: string, icon: ReactNode) => (
     <NumberField
-      aria-label={label} label={icon} unit="px" min={0} value={shown[name] ?? 0} mixed={isMixed(name)} mixedLabel={labels.mixed}
-      disabled={isDisabled(name)} reserved={isReserved(name)} commitMode={commitMode}
+      aria-label={label} label={icon} suffix="px" min={0} value={isMixed(name) ? null : (shown[name] ?? 0)} placeholder={labels.mixed}
+      disabled={isDisabled(name)} readOnly={isReserved(name)} commitMode={commitMode}
       {...limits?.[name]}
       {...contract.inputProps(name, isReserved(name) || isDisabled(name))}
       onValueChange={n => { contract.commit(name, { field: name, value: n }, () => patch({ [name]: n })); }}

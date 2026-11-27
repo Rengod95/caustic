@@ -169,7 +169,7 @@ export function StrokeEditor({
   const wrapField = (k: StrokeEditorField) => ({ ...busy(isHeld(k)), ...contract.wrapAttrs(k) });
   /** Shared NumberField props of a field named `k`. */
   const field = (k: StrokeEditorField) => ({
-    commitMode, disabled: isOff(k), reserved: isHeld(k), mixed: isMixed(k), mixedLabel: labels.mixed,
+    commitMode, disabled: isOff(k), readOnly: isHeld(k), placeholder: labels.mixed,
     ...limits?.[k as 'weight'],
     ...contract.inputProps(k, isHeld(k) || isOff(k)),
   });
@@ -211,7 +211,7 @@ export function StrokeEditor({
     <span data-slot="stroke-editor-side" className={strokeEditorSideVariants({ side: letter })} {...wrapField(k)}>
       <NumberField
         label={labels.sidesShort[k]} aria-label={labels.sides[k]} min={0} containerClassName="w-full" {...field(k)}
-        value={stroke.sides[k]} onValueChange={num(k, v => side(k, v))} onDraftChange={draft(k)}
+        value={isMixed(k) ? null : stroke.sides[k]} onValueChange={num(k, v => side(k, v))} onDraftChange={draft(k)}
         onPreviewChange={n => preview1(n === null ? null : { ...committed, sides: { ...committed.sides, [k]: n } })}
       />
     </span>
@@ -236,8 +236,8 @@ export function StrokeEditor({
           <div data-slot="stroke-editor-weight-row" className={strokeEditorWeightRowVariants()}>
             <span data-slot="stroke-editor-weight" className="min-w-0" {...wrapField('weight')}>
               <NumberField
-                label={<Menu />} unit="px" aria-label={labels.weight} step={0.5} min={0} {...field('weight')}
-                value={stroke.weight} onValueChange={num('weight', weight => patch({ weight }))} onDraftChange={draft('weight')}
+                label={<Menu />} suffix="px" aria-label={labels.weight} step={0.5} min={0} {...field('weight')}
+                value={isMixed('weight') ? null : stroke.weight} onValueChange={num('weight', weight => patch({ weight }))} onDraftChange={draft('weight')}
                 onPreviewChange={n => preview1(n === null ? null : { ...committed, weight: n })}
               />
             </span>
@@ -259,14 +259,14 @@ export function StrokeEditor({
                 <span data-slot="stroke-editor-dash" className="min-w-0" {...wrapField('dash')}>
                   <NumberField
                     label={labels.dash} aria-label={labels.dash} min={0} {...field('dash')}
-                    value={stroke.dash} onValueChange={num('dash', dash => patch({ dash }))} onDraftChange={draft('dash')}
+                    value={isMixed('dash') ? null : stroke.dash} onValueChange={num('dash', dash => patch({ dash }))} onDraftChange={draft('dash')}
                     onPreviewChange={n => preview1(n === null ? null : { ...committed, dash: n })}
                   />
                 </span>
                 <span data-slot="stroke-editor-gap" className="min-w-0" {...wrapField('gap')}>
                   <NumberField
                     label={labels.gap} aria-label={labels.gap} min={0} {...field('gap')}
-                    value={stroke.gap} onValueChange={num('gap', gap => patch({ gap }))} onDraftChange={draft('gap')}
+                    value={isMixed('gap') ? null : stroke.gap} onValueChange={num('gap', gap => patch({ gap }))} onDraftChange={draft('gap')}
                     onPreviewChange={n => preview1(n === null ? null : { ...committed, gap: n })}
                   />
                 </span>
@@ -275,7 +275,7 @@ export function StrokeEditor({
             {pattern !== undefined && (
               <span data-slot="stroke-editor-dash-pattern" className="col-span-2 min-w-0" {...wrapField('dashPattern')}>
                 <Input
-                  variant="sunken" size="xs" aria-label={labels.dashPattern} placeholder={labels.dashPatternPlaceholder} spellCheck={false} autoComplete="off"
+                  variant="soft" size="xs" aria-label={labels.dashPattern} placeholder={labels.dashPatternPlaceholder} spellCheck={false} autoComplete="off"
                   invalid={contract.isInvalid('dashPattern') || patternError !== null} disabled={isOff('dashPattern')} readOnly={isHeld('dashPattern')}
                   aria-describedby={contract.describedBy('dashPattern')} data-field="dashPattern" data-dirty={(patternText !== null) || undefined}
                   value={patternText ?? patternSource}
@@ -330,8 +330,8 @@ export function StrokeEditor({
               {stroke.opacity !== undefined && (
                 <span data-slot="stroke-editor-opacity" className="min-w-0" {...wrapField('opacity')}>
                   <NumberField
-                    label={labels.opacity} aria-label={labels.opacity} unit="%" min={0} max={100} {...field('opacity')}
-                    value={stroke.opacity} onValueChange={num('opacity', opacity => patch({ opacity }))} onDraftChange={draft('opacity')}
+                    label={labels.opacity} aria-label={labels.opacity} suffix="%" min={0} max={100} {...field('opacity')}
+                    value={isMixed('opacity') ? null : stroke.opacity} onValueChange={num('opacity', opacity => patch({ opacity }))} onDraftChange={draft('opacity')}
                     onPreviewChange={n => preview1(n === null ? null : { ...committed, opacity: n })}
                   />
                 </span>
@@ -340,7 +340,7 @@ export function StrokeEditor({
                 <span data-slot="stroke-editor-miter-limit" className="min-w-0" {...wrapField('miterLimit')}>
                   <NumberField
                     label={labels.miterLimit} aria-label={labels.miterLimit} min={1} {...field('miterLimit')}
-                    value={stroke.miterLimit} onValueChange={num('miterLimit', miterLimit => patch({ miterLimit }))} onDraftChange={draft('miterLimit')}
+                    value={isMixed('miterLimit') ? null : stroke.miterLimit} onValueChange={num('miterLimit', miterLimit => patch({ miterLimit }))} onDraftChange={draft('miterLimit')}
                     onPreviewChange={n => preview1(n === null ? null : { ...committed, miterLimit: n })}
                   />
                 </span>

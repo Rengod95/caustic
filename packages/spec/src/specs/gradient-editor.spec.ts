@@ -6,7 +6,7 @@ export default defineSpec({
   category: 'inspector',
   status: 'ready',
   purpose: 'Edits a gradient the way a design tool does: drag the start and end handles and the stops directly on the preview, add stops on the strip, switch between linear, radial and angular, set the angle with a dial, and tune each stop in a list.',
-  description: 'One component for the whole gradient paint. The preview is the main control: the line between the two handles is the gradient axis, the stops sit on that line, and the CSS gradient is computed from the handles so the preview matches them exactly. The strip, the type switch, the angle controls, the stop list and the Start & end fields all edit the same value. Its strip is its own part, GradientEditor.Strip; the rest is composition: SegmentedControl, AngleDial, NumberField, ColorWell, HexInput, IconButton.',
+  description: 'One component for the whole gradient paint. The preview is the main control: the line between the two handles is the gradient axis, the stops sit on that line, and the CSS gradient is computed from the handles so the preview matches them exactly. The strip, the type switch, the angle controls, the stop list and the Start & end fields all edit the same value. Its strip is its own part, GradientEditor.Strip; the rest is composition: SegmentedControl, AngleDial, NumberField, ColorWell, Input, IconButton.',
   role: null,
   slots: [
     { name: 'root', el: 'div', description: 'Responsive grid: repeat(auto-fit, minmax(min(100%, 300px), 1fr)), 16px gap. A column in the 272px inspector, two columns when wide.' },
@@ -38,7 +38,7 @@ export default defineSpec({
     { name: 'row-mixed', el: 'span', parent: 'row', required: false, description: 'Mixed stops: the one row reads labels.mixed in footnote italic secondary, after a mixed ColorWell.' },
     { name: 'row-position', el: 'any', parent: 'row', description: 'NumberField without a label, unit "%", aria-label "Position", 64px.' },
     { name: 'row-well', el: 'any', parent: 'row', description: 'ColorWell sm with the stop color.' },
-    { name: 'row-hex', el: 'any', parent: 'row', description: 'HexInput, aria-label "Color".' },
+    { name: 'row-hex', el: 'any', parent: 'row', description: 'Input with prefix "#" (soft), aria-label "Color"; a token-bound stop shows the token path read-only with a link icon.' },
     { name: 'row-remove', el: 'any', parent: 'row', description: 'IconButton xs (minus), aria-label "Remove stop". Disabled (opacity .3 in the specimen) while only two stops remain.' },
     { name: 'details', el: 'details', parent: 'stops', description: 'Collapsible "Start & end", open by default.' },
     { name: 'summary', el: 'summary', parent: 'details', description: 'Summary row, 24px high: chevron-right (14px, rotates 90° when open, duration-base ease-out), 4px gap, then "Start & end" in the section title type of "Stops" (ui-xs semibold, tertiary).' },
@@ -176,7 +176,7 @@ export default defineSpec({
   },
   policies: ['P1', 'P5', 'P6'],
   flags: { floating: true },
-  composition: { uses: ['angle-dial', 'segmented-control', 'number-field', 'color-well', 'hex-input', 'icon-button'] },
+  composition: { uses: ['angle-dial', 'segmented-control', 'number-field', 'color-well', 'input', 'icon-button'] },
   examples: [
     { id: 'gradient-editor', title: 'Gradient editor', doc: 'gradient-editor#gradient-editor' },
     { id: 'gradient-strip-part', title: 'Strip part', doc: 'gradient-editor#gradient-editor' },
