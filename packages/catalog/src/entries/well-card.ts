@@ -2,7 +2,7 @@ import { defineEntry } from '../schema.ts';
 
 export default defineEntry({
   id: 'well-card',
-  intent: 'A double-bezel well: a shell with a lighter title, an inner panel for one figure, chart or short list, and a footer.',
+  intent: 'The double-bezel card: a shell with a lighter title, an inner panel for one figure, chart or short list, and a footer, with the two faces in opposite colours.',
   roles: ['layout.container'],
   alsoFits: ['display.metric'],
   placement: ['page', 'stage', 'end', 'start', 'card'],
@@ -14,6 +14,6 @@ export default defineEntry({
   ],
   guidance: [
     'Title and meta go in WellCardHeader, the content in one WellCardPanel, notes in WellCardFooter.',
-    'The shell is surface-muted; the panel is the card surface with the inside line.',
+    'The shell is the surface and the panel the sunken face by default; variant soft swaps them, outline draws an edge on the shell. Use flush on the panel for rows.',
   ],
 });

@@ -268,7 +268,7 @@ function mergeProps(spec: ComponentSpec, impl: Record<string, ImplProp>): Record
   const out: Record<string, CatalogProp> = {};
   for (const [name, p] of Object.entries(impl)) {
     // The spec documents props for the whole component; its note applies to this export only when the values agree
-    // (LinkCard's as="a" | "button" says nothing about CardTitle's as="h2" …).
+    // (CardTitle's as="h2" says nothing about another export's as prop).
     const spec_ = spec.props[name];
     const docValues = spec_ && literalValues(spec_.type);
     const fits = !p.values || !docValues || (docValues.some(v => p.values!.includes(v)) && (typeof spec_?.default !== 'string' || p.values.includes(spec_.default)));

@@ -1,51 +1,38 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Shadow2, Tone2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Shadow2 } from '../../lib/common-props.ts';
 import {
   cardFooterVariants, cardHeaderVariants, cardIconVariants, cardReadingVariants, cardTitleVariants, cardVariants,
   type CardFooterVariantProps, type CardHeaderVariantProps, type CardSize, type CardVariant,
 } from './card.variants.ts';
 
-/** The skin and shape props Card and LinkCard share. */
-export interface CardSkinProps {
+export interface CardProps extends ComponentProps<'div'> {
   /** Emphasis: surface (default, the resting card), solid, subtle, soft, outline or ghost. */
   variant?: CardVariant;
-  /** Colour family: neutral (default) or a status tone. */
-  tone?: Tone2;
   /** Corner radius: none, xs, sm, md (default), lg or xl. */
   radius?: BlockRadius2;
   /** Elevation: none (default), sm, md or lg. */
   shadow?: Shadow2;
   /** Inset and gap: xs, sm, md (default) or lg. Parts (divided footer) read it from data-size. */
   size?: CardSize;
-  /** No inset and no gap: rows or media run to the card edge and the card clips them (a list card). */
+  /** No inset and no gap: rows or media run to the card edge and the card clips them inside the 1px line (a list card). */
   flush?: boolean;
   /** A 1px border-subtle hairline between the direct children (rows of a list card). */
   divided?: boolean;
 }
 
-/** The class and the data values of the card root, shared by Card and LinkCard. */
-export function cardSkin({ variant, tone, size, radius, shadow, flush, divided }: CardSkinProps) {
-  const v = variant ?? 'surface';
-  const t = tone ?? 'neutral';
-  const s = size ?? 'md';
-  const cls = cardVariants({ variant: v, tone: t, size: s, radius: radius ?? 'md', shadow: shadow ?? 'none', flush: flush ?? false, divided: divided ?? false });
-  return { v, t, s, cls };
-}
-
-export interface CardProps extends ComponentProps<'div'>, CardSkinProps {}
-
 /**
- * A static card: header, body and footer parts on one of the skins. It stays a div. A card that is one target is a
- * LinkCard, a dashed create tile is an AddCard, a figure in a double bezel is a WellCard, and one option of a set is a
- * ChoiceGroup card item.
+ * A static card: header, body and footer parts on one of the skins. It stays a div. A card that is one target is an
+ * AppTile, a figure in a double bezel is a WellCard, and one option of a set is a ChoiceGroup card item.
  */
-export function Card({ variant, tone, size, radius, shadow, flush, divided, className, ...props }: CardProps) {
-  const k = cardSkin({ variant, tone, size, radius, shadow, flush, divided });
+export function Card({ variant, size, radius, shadow, flush, divided, className, ...props }: CardProps) {
+  const v = variant ?? 'surface';
+  const s = size ?? 'md';
+  const cls = cardVariants({ variant: v, size: s, radius: radius ?? 'md', shadow: shadow ?? 'none', flush: flush ?? false, divided: divided ?? false });
   return (
     <div
-      data-slot="card" data-variant={k.v} data-size={k.s}
-      className={cn(k.cls, k.v === 'surface' && cardReadingVariants(), className)}
+      data-slot="card" data-variant={v} data-size={s}
+      className={cn(cls, v === 'surface' && cardReadingVariants(), className)}
       {...props}
     />
   );
@@ -74,14 +61,9 @@ export function CardIcon({ className, ...props }: CardIconProps) {
   return <span aria-hidden data-slot="card-icon" className={cn(cardIconVariants(), className)} {...props} />;
 }
 
-/** Grid that stacks eyebrow, title and description with a 2px gap. */
+/** Grid that stacks title and description with a 2px gap. */
 export function CardHeading({ className, ...props }: ComponentProps<'div'>) {
   return <div data-slot="card-heading" className={cn('grid min-w-0 flex-1 gap-2', className)} {...props} />;
-}
-
-/** Uppercase caption above the title, one step quieter than the description (text-tertiary) so it does not compete with the title. */
-export function CardEyebrow({ className, ...props }: ComponentProps<'span'>) {
-  return <span data-slot="card-eyebrow" className={cn('block font-ui text-caption font-medium uppercase text-text-tertiary', className)} {...props} />;
 }
 
 export interface CardTitleProps extends ComponentProps<'span'> {

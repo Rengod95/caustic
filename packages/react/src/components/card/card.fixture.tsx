@@ -3,7 +3,6 @@ import {
 } from '../../icons/index.ts';
 import type { ReactNode } from 'react';
 import { defineFixture } from '../../lib/fixture.ts';
-import { AddCard } from '../add-card/add-card.tsx';
 import { Avatar } from '../avatar/avatar.tsx';
 import { Badge } from '../badge/badge.tsx';
 import { Button } from '../button/button.tsx';
@@ -15,7 +14,7 @@ import { Progress } from '../progress/progress.tsx';
 import { SegmentedControl, SegmentedControlItem } from '../segmented-control/segmented-control.tsx';
 import { Switch } from '../switch/switch.tsx';
 import {
-  Card, CardBody, CardDescription, CardEyebrow, CardFooter, CardHeader, CardHeading, CardIcon, CardMeta, CardSpacer, CardTitle, CardTrailing,
+  Card, CardBody, CardDescription, CardFooter, CardHeader, CardHeading, CardIcon, CardMeta, CardSpacer, CardTitle, CardTrailing,
   type CardFooterProps, type CardHeaderProps, type CardProps,
 } from './card.tsx';
 
@@ -51,8 +50,8 @@ const stageStyle = { ['--stage' as string]: stage };
 
 // ---- ported from card-outline
 const axes = [
-  { id: 'size', title: 'Variant axis · Size', values: 'sm, md, lg' },
-  { id: 'tone', title: 'Variant axis · Tone', values: 'neutral, success, warning' },
+  { id: 'size', title: 'Variant axis: Size', values: 'sm, md, lg' },
+  { id: 'variant', title: 'Variant axis: Variant', values: 'surface, soft, outline' },
 ];
 
 /** One instance per gateway case: the card with a header, a body and a footer, on the axes the case sets. */
@@ -63,7 +62,6 @@ function CaseCard(props: CaseProps) {
       <CardHeader headerAlign={headerAlign}>
         <CardIcon><SwatchBook /></CardIcon>
         <CardHeading>
-          <CardEyebrow>Eyebrow</CardEyebrow>
           <CardTitle>Card title</CardTitle>
           <CardDescription>One sentence about the card.</CardDescription>
         </CardHeading>
@@ -104,7 +102,7 @@ export default defineFixture({
         <Card>
           <CardHeader headerAlign="center">
             <CardIcon><SwatchBook /></CardIcon>
-            <CardHeading><CardTitle>Leading tile</CardTitle><CardDescription>3 themes · 128 tokens</CardDescription></CardHeading>
+            <CardHeading><CardTitle>Leading tile</CardTitle><CardDescription>3 themes, 128 tokens</CardDescription></CardHeading>
             <CardTrailing><Badge tone="success" icon={<Check />}>AA</Badge></CardTrailing>
           </CardHeader>
         </Card>
@@ -115,18 +113,12 @@ export default defineFixture({
             <CardTrailing><Switch defaultChecked aria-label="Agent may edit tokens" /></CardTrailing>
           </CardHeader>
         </Card>
-        <Card>
-          <CardHeader>
-            <CardHeading><CardEyebrow>Eyebrow</CardEyebrow><CardTitle>Title with eyebrow</CardTitle></CardHeading>
-            <CardTrailing><IconButton size="sm" label="Open"><ArrowUpRight /></IconButton></CardTrailing>
-          </CardHeader>
-        </Card>
       </div>
     ),
     'body-content': () => (
       <div className={gridTwo}>
         <Card>
-          <CardHeader><CardHeading><CardTitle>Release notes</CardTitle><CardDescription>v2.4 · Oct 1</CardDescription></CardHeading></CardHeader>
+          <CardHeader><CardHeading><CardTitle>Release notes</CardTitle><CardDescription>v2.4, Oct 1</CardDescription></CardHeading></CardHeader>
           <CardBody>
             <p>Themes can now inherit from another theme. Overrides stay local, and every change is checked for contrast in both modes before it saves.</p>
             <p>The agent proposes inherited values instead of copying them.</p>
@@ -169,7 +161,7 @@ export default defineFixture({
             <CardHeading><CardTitle>Recent frames</CardTitle></CardHeading>
             <CardMeta href="#" className="underline">See all<ChevronRight /></CardMeta>
           </CardHeader>
-          <CardBody className="-mx-inset-regular-x gap-0">
+          <CardBody className="-mx-[calc(var(--spacing-inset-regular-x)-1px)] gap-0">
             {rows.map(r => (
               <div key={r.id} className="relative flex min-h-64 items-center gap-12 px-14 py-8 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-74 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle">
                 <span className="h-36 w-48 flex-none rounded-sm shadow-edge [background:var(--thumb)]" style={{ ['--thumb' as string]: r.thumb }} />
@@ -216,10 +208,10 @@ export default defineFixture({
           </CardFooter>
         </Card>
         <Card>
-          <CardHeader><CardHeading><CardTitle>Status footer</CardTitle><CardDescription>Export · React</CardDescription></CardHeading></CardHeader>
+          <CardHeader><CardHeading><CardTitle>Status footer</CardTitle><CardDescription>Export, React</CardDescription></CardHeading></CardHeader>
           <CardFooter footer="divided">
             <Badge tone="success" dot>Ready</Badge>
-            <CardMeta>3 files · 48 KB</CardMeta>
+            <CardMeta>3 files, 48 KB</CardMeta>
             <CardSpacer />
             <IconButton size="sm" label="Download"><Download /></IconButton>
           </CardFooter>
@@ -231,7 +223,7 @@ export default defineFixture({
       <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14">
         <Card>
           <CardHeader>
-            <CardHeading><CardTitle>Team plan</CardTitle><CardDescription>Billed yearly · renews Mar 2027</CardDescription></CardHeading>
+            <CardHeading><CardTitle>Team plan</CardTitle><CardDescription>Billed yearly, renews Mar 2027</CardDescription></CardHeading>
             <CardTrailing><IconButton size="sm" label="More"><Ellipsis /></IconButton></CardTrailing>
           </CardHeader>
           <CardBody>
@@ -248,7 +240,7 @@ export default defineFixture({
         <Card>
           <CardHeader headerAlign="center">
             <CardIcon><GitBranch /></CardIcon>
-            <CardHeading><CardTitle>Lagoon Dark</CardTitle><CardDescription>Inherits Lagoon · 14 overrides</CardDescription></CardHeading>
+            <CardHeading><CardTitle>Lagoon Dark</CardTitle><CardDescription>Inherits Lagoon, 14 overrides</CardDescription></CardHeading>
             <CardTrailing><Badge tone="success" icon={<Check />}>AA</Badge></CardTrailing>
           </CardHeader>
           <CardBody>
@@ -266,12 +258,12 @@ export default defineFixture({
       <div className="relative grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14 overflow-hidden rounded-lg p-28 [background:var(--stage)]" style={stageStyle}>
         <Card shadow="md">
           <CardHeader>
-            <CardHeading><CardTitle>Now playing</CardTitle><CardDescription>Agent session · Pricing refresh</CardDescription></CardHeading>
+            <CardHeading><CardTitle>Now playing</CardTitle><CardDescription>Agent session, Pricing refresh</CardDescription></CardHeading>
             <CardTrailing><Badge tone="info" dot>Live</Badge></CardTrailing>
           </CardHeader>
           <CardBody>
             <Progress value={62} aria-label="Step 3 of 4" />
-            <CardMeta className="leading-19">Step 3 of 4 · Apply spacing and radius</CardMeta>
+            <CardMeta className="leading-19">Step 3 of 4: Apply spacing and radius</CardMeta>
           </CardBody>
           <CardFooter footer="end"><Button variant="outline" size="sm">Pause</Button><Button size="sm">Open</Button></CardFooter>
         </Card>
@@ -294,7 +286,6 @@ export default defineFixture({
             </CardHeader>
           </Card>
         ))}
-        <AddCard>Add axis</AddCard>
       </div>
     ),
     // Spotlight is the resting surface now: the pointer light is gone.

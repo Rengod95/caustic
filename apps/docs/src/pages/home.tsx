@@ -1,4 +1,4 @@
-import { Badge, Card, CardBody, CardDescription, CardEyebrow, CardHeader, CardHeading, CardStat, CardTitle, SectionHeader } from '@caustic/react';
+import { Badge, Card, CardBody, CardDescription, CardHeader, CardHeading, CardStat, CardTitle, SectionHeader } from '@caustic/react';
 import { componentGroups, componentIds, foundationPages, gatedCount, policies } from '../data.ts';
 import { hrefFor } from '../router.ts';
 import { Page, PageHeader, Section } from '../ui.tsx';
@@ -24,15 +24,15 @@ export function Home() {
       <Section id="what" title="What it is" description="Three layers, each with one job.">
         <div className={grid}>
           <Card>
-            <CardHeader><CardHeading><CardEyebrow>Tokens</CardEyebrow><CardTitle>One source of values</CardTitle></CardHeading></CardHeader>
+            <CardHeader><CardHeading><CardTitle>One source of values</CardTitle></CardHeading></CardHeader>
             <CardBody><CardDescription>Color ramps, semantic roles per theme, type, space, radius, elevation and motion are generated once and read as Tailwind utilities. Components never use literal colors.</CardDescription></CardBody>
           </Card>
           <Card>
-            <CardHeader><CardHeading><CardEyebrow>Specs</CardEyebrow><CardTitle>Contracts as data</CardTitle></CardHeading></CardHeader>
+            <CardHeader><CardHeading><CardTitle>Contracts as data</CardTitle></CardHeading></CardHeader>
             <CardBody><CardDescription>Each component has a zod spec: slots, variants, props, states, expected styles, keyboard map and scenarios. The docs on every page below are generated from it.</CardDescription></CardBody>
           </Card>
           <Card>
-            <CardHeader><CardHeading><CardEyebrow>Gateway</CardEyebrow><CardTitle>A gate before approval</CardTitle></CardHeading></CardHeader>
+            <CardHeader><CardHeading><CardTitle>A gate before approval</CardTitle></CardHeading></CardHeader>
             <CardBody><CardDescription>Rendered styles, behavior, accessibility and the approved specimens are checked in Chromium. A passing component is locked by its spec hash.</CardDescription></CardBody>
           </Card>
         </div>

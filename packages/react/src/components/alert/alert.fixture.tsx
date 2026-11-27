@@ -1,5 +1,7 @@
 import { defineFixture } from '../../lib/fixture.ts';
+import { Info } from '../../icons/index.ts';
 import { Button } from '../button/button.tsx';
+import { IconButton } from '../icon-button/icon-button.tsx';
 import { LoadingIndicator } from '../loading-indicator/loading-indicator.tsx';
 import { Progress } from '../progress/progress.tsx';
 import { Skeleton } from '../skeleton/skeleton.tsx';
@@ -22,6 +24,18 @@ export default defineFixture({
         <Alert tone="success"><b>Published v2.4.</b> 42 pairs still meet AA.</Alert>
         <Alert tone="warning"><b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 to 1.</Alert>
         <Alert tone="danger"><b>Export failed.</b> The token file could not be written.</Alert>
+      </>
+    ),
+    // A notice: a bold lead-in, one sentence, an info button after it, actions and a dismiss. Alert covers what a separate notice card did.
+    'alert-notice': () => (
+      <>
+        <Alert tone="info" dismissible dismissLabel="Dismiss" actions={[{ label: 'Open review' }]}>
+          <b>2 plugins are waiting for review.</b> They do not run until you approve them.
+          {' '}<IconButton size="xs" variant="ghost" label="Why do they wait?"><Info aria-hidden /></IconButton>
+        </Alert>
+        <Alert tone="warning" actions={[{ label: 'Try again' }, { label: 'Start in safe mode', primary: true }]}>
+          <b>The app failed to start 3 times.</b> Start in safe mode to turn plugins off and find the cause.
+        </Alert>
       </>
     ),
     // ghost: no fill and no edge, the status on the icon and the text. A result or problem line, with an optional retry action.

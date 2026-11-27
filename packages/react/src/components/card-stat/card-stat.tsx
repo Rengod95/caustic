@@ -14,12 +14,12 @@ export type CardStatSize = CardSize;
 
 export interface CardStatProps extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
   /**
-   * surface (default) is the resting card frame: an opaque surface with the shadow-edge hairline. solid, subtle, soft and
-   * outline paint the card in the tone; ghost has no face and no edge.
+   * surface (default) is the resting card frame: an opaque surface with the shadow-edge hairline. solid is ink, subtle and soft
+   * are the soft face, outline has an edge only; ghost has no face and no edge.
    */
   variant?: 'surface' | Variant2;
   /**
-   * Colour of the change, the sparkline and, on a painted card, the face. Unset: success, and the card stays neutral.
+   * Colour of the change and the sparkline. Unset: success. The card face stays neutral.
    */
   tone?: Tone2;
   /** Corner radius of the card. */
@@ -66,14 +66,11 @@ export function CardStat({
   // One colour family: tone, else success.
   const t: Tone2 = tone ?? 'success';
   const v = variant ?? 'surface';
-  // Only a painted face takes the tone. The resting card and ghost keep the neutral hairline, and an unset tone keeps the card neutral.
-  const painted = v === 'solid' || v === 'subtle' || v === 'soft' || v === 'outline';
-  const face: Tone2 = tone !== undefined && painted ? t : 'neutral';
-  // On a solid card every text part and the sparkline take the on colour of the face.
-  const on = v === 'solid' ? cardStatOnVariants({ tone: face }) : undefined;
+  // The card face is never tinted: the tone colours the change and the sparkline only. A solid card is ink, so its text takes the neutral on colour.
+  const on = v === 'solid' ? cardStatOnVariants({ tone: 'neutral' }) : undefined;
   return (
     <Card
-      data-slot="card-stat" variant={v} tone={face} radius={radius ?? 'md'} shadow={shadow} size={s}
+      data-slot="card-stat" variant={v} radius={radius ?? 'md'} shadow={shadow} size={s}
       className={cn(cardStatVariants(), className)} {...props}
     >
       <div className="grid gap-4">
