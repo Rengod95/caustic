@@ -1,7 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
-// Common props (owner 2026-10-26): size steps the hit strip (xs 4, sm 6, md 8 = today, lg 12) and the line thickness
-// (1px, 1.5px, 2px = today, 3px); the rest go to the line below.
+// Layout only: the hit strip is 8px across the splitter axis; the line inside it is 2px. There are no look props.
 export const resizeHandleVariants = cva(
   [
     'group/resize-handle flex touch-none select-none items-center justify-center outline-none',
@@ -11,103 +10,30 @@ export const resizeHandleVariants = cva(
   {
     variants: {
       orientation: {
-        vertical: 'cursor-col-resize',
-        horizontal: 'cursor-row-resize',
+        vertical: 'w-8 cursor-col-resize',
+        horizontal: 'h-8 cursor-row-resize',
       },
-      size: { xs: '', sm: '', md: '', lg: '' },
     },
-    compoundVariants: [
-      { orientation: 'vertical', size: 'xs', className: 'w-4' },
-      { orientation: 'vertical', size: 'sm', className: 'w-6' },
-      { orientation: 'vertical', size: 'md', className: 'w-8' },
-      { orientation: 'vertical', size: 'lg', className: 'w-12' },
-      { orientation: 'horizontal', size: 'xs', className: 'h-4' },
-      { orientation: 'horizontal', size: 'sm', className: 'h-6' },
-      { orientation: 'horizontal', size: 'md', className: 'h-8' },
-      { orientation: 'horizontal', size: 'lg', className: 'h-12' },
-    ],
-    defaultVariants: { orientation: 'vertical', size: 'md' },
+    defaultVariants: { orientation: 'vertical' },
   },
 );
 
-// The line carries the emphasis. tone is its colour (default accent); variant is how much of it shows at rest:
-//   ghost (default) no line at rest, the tone border line on hover, the tone solid on keyboard focus and drag
-//   soft            the tone soft line at rest, the tone border on hover, the tone solid on focus and drag
-// Hover is the soft step and focus / drag the solid one, so aiming and dragging read apart (owner 2026-10-28, B).
-//   outline         the tone border-strong line at rest, the tone solid on hover, focus and drag
-//   solid           the tone solid line at all times
-// A disabled handle draws no line: disabled is the absence of the affordance, not a faded one.
-// radius / shadow apply to the line (null when unset keeps rounded-full and no shadow).
+// The one look: no line at rest, the border line on hover, the ink line on keyboard focus and drag. Hover is the soft step and
+// focus / drag the solid one, so aiming and dragging read apart. A disabled handle draws no line: disabled is the absence of
+// the affordance, not a faded one.
 export const resizeHandleLineVariants = cva(
   [
     'flex-none rounded-full transition-colors duration-quick ease-standard',
   ],
   {
     variants: {
-      disabled: { false: '', true: 'bg-transparent' },
-      orientation: { vertical: 'h-full', horizontal: 'w-full' },
-      tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-      variant: { solid: '', soft: '', outline: '', ghost: '' },
-      radius: {
-        none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
-        xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
+      disabled: {
+        false: 'group-hover/resize-handle:bg-border group-focus-visible/resize-handle:bg-surface-inverse group-active/resize-handle:bg-surface-inverse',
+        true: 'bg-transparent',
       },
-      shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-      size: { xs: '', sm: '', md: '', lg: '' },
+      orientation: { vertical: 'h-full w-2', horizontal: 'h-2 w-full' },
     },
-    compoundVariants: [
-      { orientation: 'vertical', size: 'xs', className: 'w-[1px]' },
-      { orientation: 'vertical', size: 'sm', className: 'w-[1.5px]' },
-      { orientation: 'vertical', size: 'md', className: 'w-2' },
-      { orientation: 'vertical', size: 'lg', className: 'w-3' },
-      { orientation: 'horizontal', size: 'xs', className: 'h-[1px]' },
-      { orientation: 'horizontal', size: 'sm', className: 'h-[1.5px]' },
-      { orientation: 'horizontal', size: 'md', className: 'h-2' },
-      { orientation: 'horizontal', size: 'lg', className: 'h-3' },
-{ disabled: false, tone: 'neutral', className: 'group-focus-visible/resize-handle:bg-text-secondary group-active/resize-handle:bg-text-secondary' },
-      { disabled: false, tone: 'accent', className: 'group-focus-visible/resize-handle:bg-surface-inverse group-active/resize-handle:bg-surface-inverse' },
-      { disabled: false, tone: 'success', className: 'group-focus-visible/resize-handle:bg-success-solid group-active/resize-handle:bg-success-solid' },
-      { disabled: false, tone: 'warning', className: 'group-focus-visible/resize-handle:bg-warning-solid group-active/resize-handle:bg-warning-solid' },
-      { disabled: false, tone: 'danger', className: 'group-focus-visible/resize-handle:bg-danger-solid group-active/resize-handle:bg-danger-solid' },
-      { disabled: false, tone: 'info', className: 'group-focus-visible/resize-handle:bg-info-solid group-active/resize-handle:bg-info-solid' },
-      { disabled: false, tone: 'agent', className: 'group-focus-visible/resize-handle:bg-surface-inverse group-active/resize-handle:bg-surface-inverse' },
-      { disabled: false, variant: ['ghost', 'soft'], tone: 'neutral', className: 'group-hover/resize-handle:bg-border' },
-      { disabled: false, variant: ['ghost', 'soft'], tone: 'accent', className: 'group-hover/resize-handle:bg-border' },
-      { disabled: false, variant: ['ghost', 'soft'], tone: 'success', className: 'group-hover/resize-handle:bg-success-edge' },
-      { disabled: false, variant: ['ghost', 'soft'], tone: 'warning', className: 'group-hover/resize-handle:bg-warning-edge' },
-      { disabled: false, variant: ['ghost', 'soft'], tone: 'danger', className: 'group-hover/resize-handle:bg-danger-edge' },
-      { disabled: false, variant: ['ghost', 'soft'], tone: 'info', className: 'group-hover/resize-handle:bg-info-edge' },
-      { disabled: false, variant: ['ghost', 'soft'], tone: 'agent', className: 'group-hover/resize-handle:bg-border' },
-      { disabled: false, variant: ['outline', 'solid'], tone: 'neutral', className: 'group-hover/resize-handle:bg-text-secondary' },
-      { disabled: false, variant: ['outline', 'solid'], tone: 'accent', className: 'group-hover/resize-handle:bg-surface-inverse' },
-      { disabled: false, variant: ['outline', 'solid'], tone: 'success', className: 'group-hover/resize-handle:bg-success-solid' },
-      { disabled: false, variant: ['outline', 'solid'], tone: 'warning', className: 'group-hover/resize-handle:bg-warning-solid' },
-      { disabled: false, variant: ['outline', 'solid'], tone: 'danger', className: 'group-hover/resize-handle:bg-danger-solid' },
-      { disabled: false, variant: ['outline', 'solid'], tone: 'info', className: 'group-hover/resize-handle:bg-info-solid' },
-      { disabled: false, variant: ['outline', 'solid'], tone: 'agent', className: 'group-hover/resize-handle:bg-surface-inverse' },
-      { disabled: false, variant: 'soft', tone: 'neutral', className: 'bg-surface-muted' },
-      { disabled: false, variant: 'soft', tone: 'accent', className: 'bg-surface-muted' },
-      { disabled: false, variant: 'soft', tone: 'success', className: 'bg-success-wash' },
-      { disabled: false, variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
-      { disabled: false, variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
-      { disabled: false, variant: 'soft', tone: 'info', className: 'bg-info-wash' },
-      { disabled: false, variant: 'soft', tone: 'agent', className: 'bg-surface-muted' },
-      { disabled: false, variant: 'outline', tone: 'neutral', className: 'bg-border-strong' },
-      { disabled: false, variant: 'outline', tone: 'accent', className: 'bg-border-strong' },
-      { disabled: false, variant: 'outline', tone: 'success', className: 'bg-success-edge' },
-      { disabled: false, variant: 'outline', tone: 'warning', className: 'bg-warning-edge' },
-      { disabled: false, variant: 'outline', tone: 'danger', className: 'bg-danger-edge' },
-      { disabled: false, variant: 'outline', tone: 'info', className: 'bg-info-edge' },
-      { disabled: false, variant: 'outline', tone: 'agent', className: 'bg-border-strong' },
-      { disabled: false, variant: 'solid', tone: 'neutral', className: 'bg-text-secondary' },
-      { disabled: false, variant: 'solid', tone: 'accent', className: 'bg-surface-inverse' },
-      { disabled: false, variant: 'solid', tone: 'success', className: 'bg-success-solid' },
-      { disabled: false, variant: 'solid', tone: 'warning', className: 'bg-warning-solid' },
-      { disabled: false, variant: 'solid', tone: 'danger', className: 'bg-danger-solid' },
-      { disabled: false, variant: 'solid', tone: 'info', className: 'bg-info-solid' },
-      { disabled: false, variant: 'solid', tone: 'agent', className: 'bg-surface-inverse' },
-    ],
-    defaultVariants: { orientation: 'vertical', disabled: false, tone: 'accent', variant: 'ghost', radius: 'full', shadow: 'none', size: 'md' },
+    defaultVariants: { orientation: 'vertical', disabled: false },
   },
 );
 

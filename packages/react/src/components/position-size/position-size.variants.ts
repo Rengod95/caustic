@@ -1,44 +1,7 @@
 import { cva } from 'class-variance-authority';
 
-/**
- * The geometry block: a bare column of rows (variant ghost, the default). Common props (owner 2026-10-26): solid, soft and
- * outline put it on an 8px-inset panel (surface.raised with a hairline, the tone's soft 3, or the tone's border 6 edge; a
- * hue on solid draws its border 6); radius and shadow shape that panel. size steps the row gap (xs 4 · sm 6 · md 8 · lg 12)
- * and every NumberField (PositionSize passes it on).
- */
-export const positionSizeVariants = cva('grid font-ui', {
-  variants: {
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-      variant: { solid: '', soft: '', outline: '', ghost: '' },
-    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-    shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-    size: { xs: 'gap-4', sm: 'gap-6', md: 'gap-8', lg: 'gap-12' },
-  },
-  compoundVariants: [
-    { variant: 'solid', tone: 'neutral', className: 'bg-surface-raised p-8 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]' },
-    { variant: 'solid', tone: 'accent', className: 'bg-surface-raised p-8 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'solid', tone: 'success', className: 'bg-surface-raised p-8 shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
-    { variant: 'solid', tone: 'warning', className: 'bg-surface-raised p-8 shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
-    { variant: 'solid', tone: 'danger', className: 'bg-surface-raised p-8 shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
-    { variant: 'solid', tone: 'info', className: 'bg-surface-raised p-8 shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
-    { variant: 'solid', tone: 'agent', className: 'bg-surface-raised p-8 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted p-8' },
-    { variant: 'soft', tone: 'accent', className: 'bg-surface-muted p-8' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-wash p-8' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash p-8' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash p-8' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-wash p-8' },
-    { variant: 'soft', tone: 'agent', className: 'bg-surface-muted p-8' },
-    { variant: 'outline', tone: 'neutral', className: 'p-8 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'outline', tone: 'accent', className: 'p-8 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'outline', tone: 'success', className: 'p-8 shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
-    { variant: 'outline', tone: 'warning', className: 'p-8 shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
-    { variant: 'outline', tone: 'danger', className: 'p-8 shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
-    { variant: 'outline', tone: 'info', className: 'p-8 shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
-    { variant: 'outline', tone: 'agent', className: 'p-8 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-  ],
-  defaultVariants: { tone: 'neutral', variant: 'ghost', radius: 'none', shadow: 'none', size: 'md' },
-});
+/** The geometry block: one default design, a bare column of rows 8px apart. It takes no styling props. */
+export const positionSizeVariants = cva('grid gap-8 font-ui');
 
 // Rows (owner 2026-10-28): X, Y and rotation share the first row in three equal columns (X and Y need no half width);
 // W and H keep two columns and the lock; the flips and the constraints button sit below, at the two ends.

@@ -6,10 +6,11 @@ import type { CommonProps } from '../../lib/common-props.ts';
 import { IconButton, type IconButtonProps } from '../icon-button/icon-button.tsx';
 import { breadcrumbCurrent, breadcrumbIcon, breadcrumbItem, breadcrumbSeparator, breadcrumbVariants } from './breadcrumb.variants.ts';
 
-const TrailCtx = createContext<CommonProps>({});
+type TrailProps = Pick<CommonProps, 'radius' | 'size'>;
+const TrailCtx = createContext<TrailProps>({});
 
-/** Common props: variant / tone / shadow style the current page (tone also the separators), radius the item corners, size type and padding. */
-export interface BreadcrumbProps extends Omit<ComponentProps<'nav'>, 'aria-label'>, CommonProps {
+/** Common props: variant styles the whole row (ghost = bare, default), radius the row and item corners, size type and padding. */
+export interface BreadcrumbProps extends Omit<ComponentProps<'nav'>, 'aria-label'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
   /** Landmark label; supplied by the consumer (no built-in text). */
   'aria-label': string;
   /** The trail: BreadcrumbItem, BreadcrumbEllipsis and one BreadcrumbCurrent. */
@@ -17,17 +18,17 @@ export interface BreadcrumbProps extends Omit<ComponentProps<'nav'>, 'aria-label
 }
 
 /** Where the current page sits in a hierarchy. Separators are inserted between entries. */
-export function Breadcrumb({ 'aria-label': ariaLabel, tone, variant, radius, shadow, size, className, children, ...props }: BreadcrumbProps) {
+export function Breadcrumb({ 'aria-label': ariaLabel, variant, radius, size, className, children, ...props }: BreadcrumbProps) {
   const entries = Children.toArray(children);
   return (
-    <TrailCtx.Provider value={{ tone, variant, radius, shadow, size }}>
-      <nav data-slot="breadcrumb" aria-label={ariaLabel} className={cn(breadcrumbVariants({ size }), className)} {...props}>
+    <TrailCtx.Provider value={{ radius, size }}>
+      <nav data-slot="breadcrumb" aria-label={ariaLabel} className={cn(breadcrumbVariants({ variant, size, radius }), className)} {...props}>
         <ol data-slot="breadcrumb-list" className="contents">
           {entries.map((entry, i) => (
             // The ancestor right before the current page is the likeliest way back: it reads one step stronger (data-parent).
             <li key={i} className="group/crumb contents" data-parent={isValidElement(entries[i + 1]) && (entries[i + 1] as { type?: unknown }).type === BreadcrumbCurrent ? true : undefined}>
               {i > 0 && (
-                <span data-slot="breadcrumb-separator" aria-hidden="true" className={breadcrumbSeparator({ tone })}><ChevronRight /></span>
+                <span data-slot="breadcrumb-separator" aria-hidden="true" className={breadcrumbSeparator()}><ChevronRight /></span>
               )}
               {entry}
             </li>
@@ -68,6 +69,6 @@ export type BreadcrumbCurrentProps = ComponentProps<'span'>;
 
 /** The current page: primary text, not a link. */
 export function BreadcrumbCurrent({ className, ...props }: BreadcrumbCurrentProps) {
-  const { tone, variant, radius, shadow, size } = useContext(TrailCtx);
-  return <span data-slot="breadcrumb-current" aria-current="page" className={cn(breadcrumbCurrent({ tone, variant, radius, shadow, size }), className)} {...props} />;
+  const { radius, size } = useContext(TrailCtx);
+  return <span data-slot="breadcrumb-current" aria-current="page" className={cn(breadcrumbCurrent({ size, radius }), className)} {...props} />;
 }

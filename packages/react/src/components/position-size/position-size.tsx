@@ -2,7 +2,6 @@
 import { ChevronDown, FlipHorizontal2, FlipVertical2, Link, Maximize2, Minimize2, MoveHorizontal, MoveVertical, RotateCw, SlidersHorizontal } from '../../icons/index.ts';
 import { useState, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContract } from '../../hooks/use-field-contract.ts';
 import { Chip } from '../chip/chip.tsx';
@@ -52,7 +51,7 @@ export interface PositionSizeLabels {
   mixed: string;
 }
 
-export interface PositionSizeProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, CommonProps {
+export interface PositionSizeProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
   /** Controlled geometry. null shows the mixed label in that field. */
   value?: Geometry | undefined;
   /** Uncontrolled initial geometry. */
@@ -115,7 +114,7 @@ export function PositionSize({
   value, defaultValue = EMPTY, onValueChange, widthMode = 'fixed', heightMode = 'fixed', onModeChange, onModeOpen,
   lockRatio, onLockChange, flipX, flipY, onFlipChange, onConstraintsClick, disabled = false, commitMode = 'live', mixed, reserved, labels,
   onDraftChange, onPreviewChange, invalid, describedBy, limits, sizingModes, modeControl = 'pill', derivedReadOnly = true, onFieldFocus, onFieldBlur, onFieldCommit,
-  tone, variant, radius, shadow, size, className, children, ...props
+  className, children, ...props
 }: PositionSizeProps) {
   const contract = useFieldContract<PositionSizeChange, PositionSizeField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
   const [geo, setGeo] = useControllableState<Geometry>({ value, defaultValue, onChange: onValueChange });
@@ -137,7 +136,6 @@ export function PositionSize({
   const field = (key: PositionSizeDraftField, readOnly = false) => ({
     value: geo[key] === null || flagged(mixed, key) ? null : shown[key],
     placeholder: labels.mixed,
-    size,
     disabled: flagged(disabled, key),
     readOnly: readOnly || flagged(reserved, key),
     commitMode,
@@ -227,7 +225,7 @@ export function PositionSize({
   const guard = (name: 'lockRatio' | 'flipX' | 'flipY', set: (on: boolean) => void) => (on: boolean) => { if (!flagged(reserved, name)) contract.commit(name, { field: name, value: on }, () => set(on)); };
 
   return (
-    <div data-slot="position-size" aria-disabled={disabled === true || undefined} className={cn(positionSizeVariants({ tone, variant, radius, shadow, size }), className)} {...props}>
+    <div data-slot="position-size" aria-disabled={disabled === true || undefined} className={cn(positionSizeVariants(), className)} {...props}>
       <div data-slot="position-size-position" className={positionSizeRow({ row: 'position' })}>
         <div data-slot="position-size-x" className="min-w-0" {...wrap('x')}><NumberField aria-label={labels.x} label={labels.xShort} {...field('x')} /></div>
         <div data-slot="position-size-y" className="min-w-0" {...wrap('y')}><NumberField aria-label={labels.y} label={labels.yShort} {...field('y')} /></div>

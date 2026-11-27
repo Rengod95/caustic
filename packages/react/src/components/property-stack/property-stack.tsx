@@ -26,8 +26,6 @@ export interface PropertyItem {
   /** Plain text of the row name for the action labels when label is not a string. */
   name?: string | undefined;
   meta?: ReactNode;
-  /** Draw the label as a token or hex name. */
-  mono?: boolean;
   hidden?: boolean;
   /** effect: the icon in the 20px tile. paint (K2e): replaces the swatch (an upload glyph for an image fill). */
   icon?: ReactNode;
@@ -208,7 +206,7 @@ export function PropertyStack({
             onAnimationEnd={e => { if (!present && e.target === e.currentTarget) exited(key); }}
             data-invalid={bad || undefined} data-field={effect ? undefined : 'opacity'}
             lead={effect ? 'icon' : 'swatch'} actions={effect ? 'always' : 'hover'}
-            mono={item.mono} title={item.label} meta={item.meta} hidden={item.hidden} disabled={off} reserved={held}
+            title={item.label} meta={item.meta} hidden={item.hidden} disabled={off} reserved={held}
             hideLabel={say(labels.hide, name)} showLabel={say(labels.show, name)} removeLabel={say(labels.remove, name)}
             {...(onMove ? {
               moveUpLabel: say(labels.moveUp, name), moveDownLabel: say(labels.moveDown, name),

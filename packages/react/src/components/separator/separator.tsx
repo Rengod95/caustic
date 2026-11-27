@@ -1,30 +1,34 @@
 'use client';
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { radiusClass, type CommonProps } from '../../lib/common-props.ts';
+import type { CommonProps } from '../../lib/common-props.ts';
 import { separatorLabelVariants, separatorLineVariants, separatorVariants } from './separator.variants.ts';
 
-export interface SeparatorProps extends Omit<ComponentProps<'div'>, 'children'>, CommonProps {
+export interface SeparatorProps extends Omit<ComponentProps<'div'>, 'children'>, Pick<CommonProps, 'size'> {
   orientation?: 'horizontal' | 'vertical';
+  /** Line strength: solid (default), soft or outline. */
+  variant?: 'solid' | 'soft' | 'outline';
+  /** Space kept on both sides across the line (above and below a horizontal rule, beside a vertical one): none (default), xs 4, sm 8, md 12, lg 16, xl 24 px. */
+  spacing?: 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   /** true (default) removes the separator role; false keeps role="separator" with aria-orientation. */
   decorative?: boolean;
   /** Centered label; horizontal only. */
   label?: ReactNode;
 }
 
-/** A 1px divider: horizontal, vertical, or a rule with a centered label. */
-export function Separator({ orientation = 'horizontal', decorative = true, label, tone, variant, radius, shadow, size, className, ...props }: SeparatorProps) {
+/** A divider that fills its container (the full width, or the full height of its row): horizontal, vertical, or a rule with a centered label. */
+export function Separator({ orientation = 'horizontal', decorative = true, label, variant, size, spacing, className, ...props }: SeparatorProps) {
   const labeled = label != null && label !== false && orientation === 'horizontal';
   const a11y = decorative
     ? { role: 'none' as const }
     : { role: 'separator' as const, 'aria-orientation': orientation === 'vertical' ? ('vertical' as const) : undefined };
-  const line = cn(separatorLineVariants({ tone, variant, size }), radius ? radiusClass[radius] : undefined);
+  const line = separatorLineVariants({ variant, size });
   return (
     <div
       data-slot="separator"
       data-orientation={orientation}
       {...a11y}
-      className={cn(separatorVariants({ orientation, labeled, tone, variant, size, radius: radius ?? null, shadow: shadow ?? null }), className)}
+      className={cn(separatorVariants({ orientation, labeled, variant, size, spacing }), className)}
       {...props}
     >
       {labeled ? (

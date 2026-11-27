@@ -2,7 +2,7 @@
 import { Check, TriangleAlert, X } from '../../icons/index.ts';
 import { Children, cloneElement, createContext, isValidElement, useContext, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps, Size } from '../../lib/common-props.ts';
+import type { Size } from '../../lib/common-props.ts';
 import { Chip } from '../chip/chip.tsx';
 import {
   policyFindingsActionVariants, policyFindingsBodyVariants, policyFindingsFindingVariants, policyFindingsListVariants, policyFindingsLocationVariants,
@@ -11,7 +11,9 @@ import {
 
 const SizeContext = createContext<Size>('md');
 
-export interface PolicyFindingsProps extends Omit<ComponentProps<'div'>, 'children'>, CommonProps {
+export interface PolicyFindingsProps extends Omit<ComponentProps<'div'>, 'children'> {
+  /** Type and block padding of the finding rows: xs, sm, md (default), lg. */
+  size?: Size | undefined;
   /** Counts shown in the summary chips. */
   summary: { errors: number; warnings: number; passes: number };
   /** Accessible name of the findings list. */
@@ -21,6 +23,7 @@ export interface PolicyFindingsProps extends Omit<ComponentProps<'div'>, 'childr
 }
 
 export interface PolicyFindingsItemProps extends Omit<ComponentProps<'li'>, 'title'>, PolicyFindingsVariantProps {
+  // severity (error, warning, pass) is a row prop: it comes from PolicyFindingsVariantProps.
   /** Finding title. */
   title: ReactNode;
   /** Where it applies. */
@@ -36,10 +39,10 @@ const SEVERITY = {
 } as const;
 
 /** The result of the foundation policy check: a summary of the counts, then one row per finding with one action. */
-export function PolicyFindings({ summary, 'aria-label': ariaLabel, tone, variant, radius, shadow, size = 'md', className, children, ...props }: PolicyFindingsProps) {
+export function PolicyFindings({ summary, 'aria-label': ariaLabel, size = 'md', className, children, ...props }: PolicyFindingsProps) {
   const { errors, warnings, passes } = summary;
   return (
-    <div data-slot="policy-findings" className={cn(policyFindingsVariants({ tone, variant, radius, shadow }), className)} {...props}>
+    <div data-slot="policy-findings" className={cn(policyFindingsVariants(), className)} {...props}>
       <div data-slot="policy-findings-summary" role="group" aria-label="Summary" className={policyFindingsSummaryVariants()}>
         <Chip tone="danger" size="sm">{errors} {errors === 1 ? 'error' : 'errors'}</Chip>
         <Chip tone="warning" size="sm">{warnings} {warnings === 1 ? 'warning' : 'warnings'}</Chip>

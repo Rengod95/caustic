@@ -159,6 +159,33 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - `sheet`: `placement="bottom"`의 손잡이 위쪽 여백을 줄였다(손잡이 8에서 6, 높이 5에서 4, 머리글 위 여백 14에서 8). 가운데 Dialog는 그대로다.
 - `card-stat`: 스파크라인(선과 면)을 얇은 알약 막대로 바꿨다. 막대는 중립(muted)이고 마지막 막대만 ink다. tone은 변화량(delta)에만 쓴다.
 
+## 검토 4차 (prop 정리)
+
+컴포넌트를 더하거나 빼지 않고 prop만 정리했다. 구성 요소의 성격에 맞지 않는 축은 지웠고, 행 단위 상태와 컨테이너 단위 설정을 나눴다.
+
+- `auto-layout`: `tone`을 지웠다. `commitMode`는 남겼다. `live`는 값이 바뀔 때마다 `onValueChange`를 부르고, `release`는 끌기와 스크럽 동안 `onPreviewChange`만 부르며 손을 뗄 때 한 번만 커밋한다. 캔버스처럼 한 번에 한 번만 적용해야 하는 호스트가 쓰는 실제 동작이다. 트랙 목록 아래의 열 추가 단추는 `GridTracks`의 `footer` 자리에 둔 `Button`이다.
+- `avatar`: `radius`를 `full`, `md`, `none` 세 가지로 줄였다.
+- `breadcrumb`: `shadow`와 `tone`을 지웠다. `variant`가 현재 쪽만이 아니라 줄 전체(nav)의 면을 정한다. 기본은 `ghost`이고, `solid`는 면, 테두리, 작은 그림자를 가진 띄운 막대다. 그림자는 이 변형의 일부이고 prop이 아니다.
+- `button-group`: `tone`, `density`, `shadow`를 지웠다. 트랙 안쪽 여백은 2px로 고정했다.
+- `canvas-hint`: `tone`을 지웠다. 높이, 안쪽 여백, 간격을 한 단계씩 줄였고 키 캡(`Kbd`)을 14px로 줄였다.
+- `frame-label`: `padding` prop(`none`, `xs`, `sm`, `md`, `lg`)을 더했다.
+- `pagination`: `tone`, `shadow`를 지웠다. `compact`는 내용 너비의 촘촘한 형태로 바꿨다(작은 요약 글자, `xs` 화살표, 2px 간격).
+- `policy-findings`: 패널 면이 없는 `ghost`만 남기고 `variant`, `radius`, `shadow`, `tone`을 지웠다. 심각도(`severity`)는 행(`PolicyFindingsItem`) prop이다.
+- `position-size`: 꾸밈 prop(`tone`, `variant`, `radius`, `shadow`, `size`)을 모두 지우고 기본 디자인 하나만 둔다.
+- `resize-handle`: 배치와 동작 prop만 남기고 `tone`, `variant`, `radius`, `shadow`, `size`를 지웠다. 선은 호버에서 테두리색, 포커스와 끌기에서 잉크색 하나다.
+- `separator`: 항상 컨테이너 크기만큼 늘어난다(가로선은 전체 너비, 세로선은 줄 높이). `spacing` prop(`none`, `xs`, `sm`, `md`, `lg`, `xl`)으로 선 양옆 여백을 정한다. `tone`, `radius`, `shadow`를 지웠고 `variant`는 선 세기(`solid`, `soft`, `outline`)만 남겼다.
+- `stack-row`: `mono`를 지웠다. 글꼴은 상위에서 상속한다. `property-stack` 항목의 `mono`도 같이 지웠다.
+- `picker-trigger`: `tone`을 지웠다. 끝 쪽에 일수 같은 보조 글을 두는 `trailing` 자리를 더했다. 합치는 문제는 아래에 적는다.
+- `grid-tracks`: 내장 열 추가 단추를 지우고 `footer` 자리를 더했다. 호출하는 쪽이 `Button`을 놓는다. `variant`, `tone`, `shadow`, `radius`를 지웠다. 번호 글자는 mono 대신 상속 글꼴을 쓴다.
+- `inspector-bindings`: 행의 좌우 여백을 줄였다. 토큰 글자는 mono 대신 상속 글꼴을 쓴다. 행 머리(속성 이름)와 아래 줄(컨텍스트) 글자를 12px로 키웠다.
+- `layer-tree`: `tone`, `shadow`를 지웠다. 컨테이너 prop은 `size`, `variant`(안으로 놓기 표시), `radius`(행 모양), `indent`(새로 더함, 깊이 간격), 라벨, 선택과 펼침, 이동·표시·잠금 처리기다. 행 prop은 `itemId`, `depth`, `label`, `icon`, `expandable`, `open`, `selected`, `secondary`, `invisible`, `locked`, `component`, `agent`, `tag`, `caption`, `end`, `drop`이다.
+- `date-picker`: 가운데 점을 쓰지 않는다. 일수는 `picker-trigger`의 `trailing` 자리로 오른쪽 끝, 셰브론 왼쪽에 둔다. `tone`을 지웠고 달력 패널의 `shadow`를 더했다.
+- `reading-order`: `tone`을 지웠다. 끌 때 놓일 자리에 항목이 반투명하게 미리 보이고(목록이 포인터를 따라 바로 다시 정렬된다), 아래 테두리 강조선은 없앴다. 경고(`warning`)는 행(`ReadingOrderItem`) prop이다.
+
+### picker-trigger를 합칠 수 있는지
+
+`Select`와 `Combobox`는 `picker-trigger`에 `variant="bare"`를 주고, 면과 테두리는 자기 쪽의 `selectTriggerVariants`가 입힌다. 그래서 필드 면 스타일이 두 군데(`picker-trigger.variants.ts`, `select.variants.ts`)에 있다. `auto-layout`, `text-properties`, `constraints-control`, `date-picker`는 `picker-trigger`의 면(`soft`, `outline`)을 직접 쓴다. 지금 기준의 권고는 합치지 않고, 면을 한쪽에 모으는 것이다. `picker-trigger`는 값, 자리표시, 앞뒤 자리, 지표(chevron)를 가진 공용 뼈대로 남기고, `Select`와 `Combobox`가 `bare` 대신 `outline`, `soft`, `subtle` 같은 `variant`를 그대로 넘기게 한다. `Select`는 필드 컨텍스트, 포커스, 열림 상태 규칙이 `selectTriggerVariants`에 이미 있어 옮기는 일이 작지 않으므로 이번에는 하지 않았다.
+
 ## reserve (52개)
 
 지금 Fresnel 제품 화면이 쓰지 않는 컴포넌트다. 지우지 않고 남긴다.

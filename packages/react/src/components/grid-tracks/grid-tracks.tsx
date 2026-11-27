@@ -1,12 +1,12 @@
 'use client';
-import { Minus, Plus } from '../../icons/index.ts';
+import { Minus } from '../../icons/index.ts';
 import { useRef, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { NumberField } from '../number-field/number-field.tsx';
 import type { CommonProps, Size } from '../../lib/common-props.ts';
-import { gridTracksAdd, gridTracksFrameVariants, gridTracksHeading, gridTracksIndex, gridTracksRow, gridTracksUnit, gridTracksUnitItem, gridTracksVariants } from './grid-tracks.variants.ts';
+import { gridTracksFooter, gridTracksHeading, gridTracksIndex, gridTracksRow, gridTracksUnit, gridTracksUnitItem, gridTracksVariants } from './grid-tracks.variants.ts';
 
 export type TrackUnit = 'fr' | 'px' | 'auto';
 export interface Track { size: number | null; unit: TrackUnit }
@@ -16,7 +16,7 @@ export type TrackList = Track[];
 const UNITS: TrackUnit[] = ['fr', 'px', 'auto'];
 const DEFAULT_TRACKS: Track[] = [{ size: 1, unit: 'fr' }, { size: 240, unit: 'px' }, { size: null, unit: 'auto' }];
 
-export interface GridTracksProps extends Omit<ComponentProps<'div'>, 'onChange' | 'defaultValue'>, CommonProps {
+export interface GridTracksProps extends Omit<ComponentProps<'div'>, 'onChange' | 'defaultValue'>, Pick<CommonProps, 'size'> {
   /** Controlled tracks. size is null for auto. */
   tracks?: TrackList;
   /** Uncontrolled initial tracks: 1fr, 240px, Auto. */
@@ -24,8 +24,8 @@ export interface GridTracksProps extends Omit<ComponentProps<'div'>, 'onChange' 
   onTracksChange?: (tracks: TrackList) => void;
   /** Optional heading above the list. */
   heading?: ReactNode;
-  /** Label of the add button ("Add column", "Add row"). Required; no built-in default. */
-  addLabel: ReactNode;
+  /** Layout space under the list for the caller's own action, for example a Button "Add column" that appends a track through onTracksChange. The component draws no action of its own. */
+  footer?: ReactNode;
   /** aria-label of the size field of track index (1-based). Required; no built-in default. */
   trackLabel: (index: number) => string;
   /** aria-label of the unit switch of track index (1-based). Required; no built-in default. */
@@ -39,14 +39,14 @@ export interface GridTracksProps extends Omit<ComponentProps<'div'>, 'onChange' 
 
 /** Columns (or rows) of a grid layout: index, size, unit switch and remove button per track, plus add. */
 export function GridTracks({
-  tracks, defaultTracks = DEFAULT_TRACKS, onTracksChange, heading, addLabel, trackLabel, unitLabel, removeLabel, autoLabel, disabled = false,
-  tone, variant, radius, shadow, size, className, ...props
+  tracks, defaultTracks = DEFAULT_TRACKS, onTracksChange, heading, footer, trackLabel, unitLabel, removeLabel, autoLabel, disabled = false,
+  size, className, ...props
 }: GridTracksProps) {
   const [list, setList] = useControllableState<Track[]>({ value: tracks, defaultValue: defaultTracks, onChange: onTracksChange });
   const update = (i: number, next: Track) => setList(list.map((t, at) => (at === i ? next : t)));
   const chooseUnit = (i: number, unit: TrackUnit) => update(i, { unit, size: unit === 'auto' ? null : (list[i]!.size ?? (unit === 'fr' ? 1 : 240)) });
   return (
-    <div data-slot="grid-tracks" role="group" aria-label="Grid tracks" aria-disabled={disabled || undefined} className={cn(gridTracksVariants(), gridTracksFrameVariants({ radius, shadow }), className)} {...props}>
+    <div data-slot="grid-tracks" role="group" aria-label="Grid tracks" aria-disabled={disabled || undefined} className={cn(gridTracksVariants(), className)} {...props}>
       {heading != null && <div data-slot="grid-tracks-heading" className={gridTracksHeading()}>{heading}</div>}
       <div data-slot="grid-tracks-list" className="grid gap-4">
         {list.map((track, i) => (
@@ -69,17 +69,8 @@ export function GridTracks({
             </IconButton>
           </div>
         ))}
-        <button
-          type="button"
-          data-slot="grid-tracks-add"
-          disabled={disabled}
-          className={cn(gridTracksAdd({ tone, variant, size }))}
-          onClick={() => setList([...list, { size: 1, unit: 'fr' }])}
-        >
-          <Plus aria-hidden />
-          {addLabel}
-        </button>
       </div>
+      {footer != null && <div data-slot="grid-tracks-footer" className={gridTracksFooter()}>{footer}</div>}
     </div>
   );
 }

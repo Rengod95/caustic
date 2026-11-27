@@ -3731,21 +3731,6 @@
           "required": false,
           "description": "Uncontrolled initial layout; the default is the specimen state."
         },
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "accent",
-          "required": false,
-          "description": "Box colour family and preview outline colour.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
         "variant": {
           "type": "'solid' | 'soft' | 'outline' | 'ghost'",
           "default": "ghost",
@@ -4000,21 +3985,6 @@
               "lg"
             ]
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "accent",
-            "required": false,
-            "description": "Box colour family and preview outline colour.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
-          },
           "value": {
             "type": "AutoLayoutValue",
             "required": false,
@@ -4043,20 +4013,7 @@
             "ghost"
           ],
           "default": "ghost",
-          "description": "ghost = the bare block (own). solid / soft / outline box it with 12px padding and an xl radius: solid = an opaque surface (surface.base, or the tone soft), soft = the tint (neutral.tint or the tone tint), outline = a 1px tone border, no fill. The controls keep their own colours."
-        },
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "accent",
-          "description": "Colour family of the box and of the preview dashed outline (tone border-strong; accent is the own look)."
+          "description": "ghost = the bare block (own). solid / soft / outline box it with 12px padding and an xl radius: solid = an opaque surface (surface.base), soft = the muted surface, outline = a 1px border, no fill. The controls keep their own colours."
         },
         "radius": {
           "values": [
@@ -4280,21 +4237,13 @@
           ]
         },
         "radius": {
-          "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
+          "type": "'full' | 'md' | 'none'",
           "required": false,
-          "description": "Corner radius. Unset keeps full.",
+          "description": "Corner shape. Unset keeps full.",
           "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
+            "full",
             "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
+            "none"
           ]
         },
         "shadow": {
@@ -4348,21 +4297,13 @@
             "description": "Presence dot."
           },
           "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
+            "type": "\"none\" | \"md\" | \"full\"",
             "required": false,
-            "description": "Corner radius. Unset keeps full.",
+            "description": "Corner shape. Unset keeps full.",
             "values": [
               "none",
-              "xs",
-              "sm",
               "md",
-              "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "shadow": {
@@ -4463,20 +4404,12 @@
         },
         "radius": {
           "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
+            "full",
             "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
+            "none"
           ],
           "default": "full",
-          "description": "Corner radius; default full (circle). The agent core follows it."
+          "description": "Corner shape: full (circle, default), md (rounded square) or none (square). The agent core follows it."
         },
         "shadow": {
           "values": [
@@ -4935,26 +4868,11 @@
           "required": false,
           "description": "The trail: BreadcrumbItem, BreadcrumbEllipsis and one BreadcrumbCurrent."
         },
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
-          "required": false,
-          "description": "Current-page chip and separator colour family.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
         "variant": {
           "type": "'solid' | 'soft' | 'outline' | 'ghost'",
           "default": "ghost",
           "required": false,
-          "description": "Current-page emphasis (ghost = plain text).",
+          "description": "Row face (ghost = none).",
           "values": [
             "solid",
             "soft",
@@ -4965,7 +4883,7 @@
         "radius": {
           "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
           "required": false,
-          "description": "Item and current-page radius. Unset keeps sm.",
+          "description": "Item, current-page and row radius. Unset keeps sm.",
           "values": [
             "none",
             "2xs",
@@ -4978,19 +4896,6 @@
             "3xl",
             "4xl",
             "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "required": false,
-          "description": "Current-page chip elevation. Unset keeps none.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
           ]
         },
         "size": {
@@ -5021,7 +4926,7 @@
           "radius": {
             "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
             "required": false,
-            "description": "Item and current-page radius. Unset keeps sm.",
+            "description": "Item, current-page and row radius. Unset keeps sm.",
             "values": [
               "none",
               "xs",
@@ -5036,19 +4941,6 @@
               "4xl"
             ]
           },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "required": false,
-            "description": "Current-page chip elevation. Unset keeps none.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
-          },
           "size": {
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
@@ -5061,26 +4953,11 @@
               "lg"
             ]
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Current-page chip and separator colour family.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
-          },
           "variant": {
             "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
             "default": "ghost",
             "required": false,
-            "description": "Current-page emphasis (ghost = plain text).",
+            "description": "Row face (ghost = none).",
             "values": [
               "solid",
               "soft",
@@ -5125,7 +5002,7 @@
           "radius": {
             "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\"",
             "required": false,
-            "description": "Item and current-page radius. Unset keeps sm.",
+            "description": "Item, current-page and row radius. Unset keeps sm.",
             "values": [
               "none",
               "xs",
@@ -5140,7 +5017,7 @@
             "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
             "default": "ghost",
             "required": false,
-            "description": "Current-page emphasis (ghost = plain text).",
+            "description": "Row face (ghost = none).",
             "values": [
               "solid",
               "subtle",
@@ -5164,20 +5041,7 @@
             "ghost"
           ],
           "default": "ghost",
-          "description": "The current page: ghost = plain primary text, medium weight (own); solid / soft / outline draw it as a chip in the tone (solid fill with on text, soft fill with tone text, a 1px tone border)."
-        },
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Colour family of the current-page chip; it also colours the separators (tone graphic; neutral = neutral.graphic)."
+          "description": "The face of the whole row (the nav): ghost = no face (own); soft = a muted surface; outline = a 1px border; solid = a raised bar (surface, hairline and a small shadow). The row gets 2px padding when it has a face."
         },
         "radius": {
           "values": [
@@ -5194,19 +5058,7 @@
             "full"
           ],
           "default": "sm",
-          "description": "Item and current-page corner radius; default sm."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Elevation of the current-page chip; default none."
+          "description": "Item and current-page corner radius; default sm. The row corners sit one step up."
         }
       },
       "sizes": {
@@ -5679,31 +5531,6 @@
       ],
       "el": "div",
       "props": {
-        "density": {
-          "type": "'regular' | 'tight'",
-          "default": "regular",
-          "required": false,
-          "description": "Track padding (and 14px icons at tight).",
-          "values": [
-            "regular",
-            "tight"
-          ]
-        },
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
-          "required": false,
-          "description": "Track colour family.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
         "variant": {
           "type": "'solid' | 'soft' | 'outline' | 'ghost'",
           "default": "soft",
@@ -5732,19 +5559,6 @@
             "3xl",
             "4xl",
             "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "required": false,
-          "description": "Track elevation. Unset keeps none.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
           ]
         },
         "size": {
@@ -5782,16 +5596,6 @@
             "required": true,
             "description": "IconButton and Button elements, with ButtonGroupSeparator between runs."
           },
-          "density": {
-            "type": "\"regular\" | \"tight\"",
-            "default": "regular",
-            "required": false,
-            "description": "Track padding (and 14px icons at tight).",
-            "values": [
-              "regular",
-              "tight"
-            ]
-          },
           "radius": {
             "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
             "required": false,
@@ -5810,19 +5614,6 @@
               "4xl"
             ]
           },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "required": false,
-            "description": "Track elevation. Unset keeps none.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
-          },
           "size": {
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
@@ -5833,21 +5624,6 @@
               "sm",
               "md",
               "lg"
-            ]
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Track colour family.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
             ]
           },
           "variant": {
@@ -5866,14 +5642,6 @@
         "ButtonGroupSeparator": {}
       },
       "variants": {
-        "density": {
-          "values": [
-            "regular",
-            "tight"
-          ],
-          "default": "regular",
-          "description": "The track padding: regular = 2px (36px track at md); tight = 1px (34px track) with 14px icons, for a section header where it must not push the heading row taller. The item square comes from size."
-        },
         "variant": {
           "values": [
             "solid",
@@ -5882,20 +5650,7 @@
             "ghost"
           ],
           "default": "soft",
-          "description": "The track: soft = neutral.track (own) or, in a tone, its tint; solid = an opaque surface (surface.base, or the tone soft); outline = a 1px tone border and no fill; ghost = no track. The items keep their own variant (ghost by default for IconButton)."
-        },
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Colour family of the track."
+          "description": "The track: soft = neutral.track (own); solid = an opaque surface (surface.base); outline = a 1px border and no fill; ghost = no track. The items keep their own variant (ghost by default for IconButton)."
         },
         "radius": {
           "values": [
@@ -5912,19 +5667,7 @@
             "full"
           ],
           "default": "lg",
-          "description": "Track radius; default lg (the items keep md, concentric at the regular density)."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Track elevation; default none."
+          "description": "Track radius; default lg (the items keep md, concentric with the 2px padding)."
         }
       },
       "sizes": {
@@ -5961,7 +5704,7 @@
         "labelRequired": true,
         "notes": [
           "The group needs an aria-label (\"Align\"); every IconButton item needs its own label.",
-          "Alignment icons are align-start-vertical / align-center-vertical / align-end-vertical (left, horizontal centers, right) and align-start-horizontal / align-center-horizontal / align-end-horizontal (top, vertical centers, bottom), 14px at tight and 16px at regular."
+          "Alignment icons are align-start-vertical / align-center-vertical / align-end-vertical (left, horizontal centers, right) and align-start-horizontal / align-center-horizontal / align-end-horizontal (top, vertical centers, bottom), 16px."
         ]
       },
       "flags": {
@@ -5978,9 +5721,9 @@
       ],
       "examples": [
         {
-          "id": "align-bar-densities",
+          "id": "align-bar",
           "title": "Alignment bar and actions",
-          "code": "const AlignSample = (props: Partial<ButtonGroupProps>) => (\n  <ButtonGroup aria-label=\"Align\" {...props}>\n    <IconButton label=\"Align left\"><AlignStartVertical /></IconButton>\n    <IconButton label=\"Align horizontal centers\"><AlignCenterVertical /></IconButton>\n    <IconButton label=\"Align right\"><AlignEndVertical /></IconButton>\n    <ButtonGroupSeparator />\n    <IconButton label=\"Align top\"><AlignStartHorizontal /></IconButton>\n    <IconButton label=\"Align vertical centers\"><AlignCenterHorizontal /></IconButton>\n    <IconButton label=\"Align bottom\"><AlignEndHorizontal /></IconButton>\n  </ButtonGroup>\n);\n\n<div className=\"grid justify-items-start gap-12\">\n  <AlignSample />\n  <ButtonGroup density=\"tight\" aria-label=\"Align\">\n    <IconButton label=\"Align left\"><AlignStartVertical /></IconButton>\n    <IconButton label=\"Align center\"><AlignCenterVertical /></IconButton>\n    <IconButton label=\"Align right\"><AlignEndVertical /></IconButton>\n  </ButtonGroup>\n  <ButtonGroup aria-label=\"Edit\" size=\"sm\">\n    <Button variant=\"ghost\" iconStart={<Scissors />}>Cut</Button>\n    <Button variant=\"ghost\" iconStart={<Copy />}>Copy</Button>\n    <ButtonGroupSeparator />\n    <IconButton label=\"Delete\"><Trash2 /></IconButton>\n  </ButtonGroup>\n</div>"
+          "code": "const AlignSample = (props: Partial<ButtonGroupProps>) => (\n  <ButtonGroup aria-label=\"Align\" {...props}>\n    <IconButton label=\"Align left\"><AlignStartVertical /></IconButton>\n    <IconButton label=\"Align horizontal centers\"><AlignCenterVertical /></IconButton>\n    <IconButton label=\"Align right\"><AlignEndVertical /></IconButton>\n    <ButtonGroupSeparator />\n    <IconButton label=\"Align top\"><AlignStartHorizontal /></IconButton>\n    <IconButton label=\"Align vertical centers\"><AlignCenterHorizontal /></IconButton>\n    <IconButton label=\"Align bottom\"><AlignEndHorizontal /></IconButton>\n  </ButtonGroup>\n);\n\n<div className=\"grid justify-items-start gap-12\">\n  <AlignSample />\n  <ButtonGroup aria-label=\"Edit\" size=\"sm\">\n    <Button variant=\"ghost\" iconStart={<Scissors />}>Cut</Button>\n    <Button variant=\"ghost\" iconStart={<Copy />}>Copy</Button>\n    <ButtonGroupSeparator />\n    <IconButton label=\"Delete\"><Trash2 /></IconButton>\n  </ButtonGroup>\n</div>"
         }
       ]
     },
@@ -7347,19 +7090,6 @@
       ],
       "el": "div",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Strip colour family.",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
         "variant": {
           "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "solid",
@@ -7401,7 +7131,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Height, gap between hints and type: xs 24 / 10 / caption, sm 28 / 12 / small, md 32 / 16 / small (default), lg 40 / 20 / body.",
+          "description": "Height, gap between hints and type: xs 20 / 8 / caption, sm 24 / 10 / small, md 28 / 12 / small (default), lg 32 / 16 / body.",
           "values": [
             "xs",
             "sm",
@@ -7450,25 +7180,12 @@
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Height, gap between hints and type: xs 24 / 10 / caption, sm 28 / 12 / small, md 32 / 16 / small (default), lg 40 / 20 / body.",
+            "description": "Height, gap between hints and type: xs 20 / 8 / caption, sm 24 / 10 / small, md 28 / 12 / small (default), lg 32 / 16 / body.",
             "values": [
               "xs",
               "sm",
               "md",
               "lg"
-            ]
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Strip colour family.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
             ]
           },
           "variant": {
@@ -7503,18 +7220,7 @@
             "ghost"
           ],
           "default": "solid",
-          "description": "solid = the opaque raised strip with the md height shadow (default; in a status tone, the tone wash); subtle = the soft face with a 1px inside edge (border for neutral, the tone edge otherwise); soft = the soft face (surface-muted for neutral, the tone wash); outline = no fill and a 1px edge; ghost = no strip and no shadow, so the hints float on the canvas."
-        },
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Strip colour family: the wash (solid), the face (soft) or the edge (subtle, outline). neutral is the raised surface."
+          "description": "solid = the opaque raised strip with the md height shadow (default); subtle = the soft face with a 1px inside edge (border); soft = the soft face (surface-muted); outline = no fill and a 1px edge; ghost = no strip and no shadow, so the hints float on the canvas."
         },
         "radius": {
           "values": [
@@ -16970,19 +16676,6 @@
       ],
       "el": "div",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Common prop. Forwarded to the PickerTrigger: the colour family of the trigger edge or fill (see picker-trigger).",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
         "variant": {
           "type": "'solid' | 'soft' | 'outline' | 'ghost'",
           "default": "outline",
@@ -16993,6 +16686,19 @@
             "soft",
             "outline",
             "ghost"
+          ]
+        },
+        "shadow": {
+          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
+          "required": false,
+          "description": "Elevation of the calendar panel, the floating popup (elevation token). Unset keeps the Calendar own elevation (4).",
+          "values": [
+            "none",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
           ]
         },
         "radius": {
@@ -17086,7 +16792,7 @@
         "formatRangeLength": {
           "type": "((days: number) => ReactNode) | false",
           "required": false,
-          "description": "Formats the range length shown after a complete range (“· 7 days”). Receives the day count, both ends included. Default “N days” (“1 day”); false hides it."
+          "description": "Formats the range length shown at the right end of the trigger after a complete range (“7 days”). Receives the day count, both ends included. Default “N days” (“1 day”); false hides it."
         },
         "inline": {
           "type": "boolean",
@@ -17115,7 +16821,7 @@
           "formatRangeLength": {
             "type": "false | ((days: number) => ReactNode)",
             "required": false,
-            "description": "Formats the range length shown after a complete range (“· 7 days”). Receives the day count, both ends included. Default “N days” (“1 day”); false hides it."
+            "description": "Formats the range length shown at the right end of the trigger after a complete range (“7 days”). Receives the day count, both ends included. Default “N days” (“1 day”); false hides it."
           },
           "inline": {
             "type": "boolean",
@@ -17178,6 +16884,19 @@
               "full"
             ]
           },
+          "shadow": {
+            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
+            "required": false,
+            "description": "Elevation of the calendar panel, the floating popup (elevation token). Unset keeps the Calendar own elevation (4).",
+            "values": [
+              "none",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ]
+          },
           "shortcuts": {
             "type": "boolean | CalendarShortcut[]",
             "default": true,
@@ -17201,19 +16920,6 @@
             "required": false,
             "description": "Override of today (ISO date); fixtures pin 2026-10-01."
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Common prop. Forwarded to the PickerTrigger: the colour family of the trigger edge or fill (see picker-trigger).",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
           "value": {
             "type": "DateValue",
             "required": false,
@@ -17234,17 +16940,6 @@
         }
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Forwarded to the PickerTrigger: the colour family of the trigger edge or fill (see picker-trigger)."
-        },
         "variant": {
           "values": [
             "solid",
@@ -20084,6 +19779,18 @@
             "lg"
           ]
         },
+        "padding": {
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg'",
+          "required": false,
+          "description": "Padding of the label box (inline / block: xs 4/2, sm 6/3, md 8/4, lg 12/6). Unset keeps the own padding.",
+          "values": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
         "kind": {
           "type": "'artboard' | 'frame'",
           "default": "artboard",
@@ -20137,6 +19844,18 @@
             "type": "string",
             "required": true,
             "description": "Frame name."
+          },
+          "padding": {
+            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\"",
+            "required": false,
+            "description": "Padding of the label box (inline / block: xs 4/2, sm 6/3, md 8/4, lg 12/6). Unset keeps the own padding.",
+            "values": [
+              "none",
+              "xs",
+              "sm",
+              "md",
+              "lg"
+            ]
           },
           "radius": {
             "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
@@ -21020,7 +20739,7 @@
       "name": "GridTracks",
       "category": "inspector",
       "status": "ready",
-      "intent": "Edit the columns or rows of a grid layout: one row per track with a size and unit (fr, px, Auto), plus add and remove.",
+      "intent": "Edit the columns or rows of a grid layout: one row per track with a size and unit (fr, px, Auto), plus remove and a footer slot for an add Button.",
       "roles": [
         "property.editor",
         "collection.list"
@@ -21079,10 +20798,10 @@
           "required": false,
           "description": "Optional heading above the list."
         },
-        "addLabel": {
+        "footer": {
           "type": "ReactNode",
-          "required": true,
-          "description": "Label of the add button (\"Add column\", \"Add row\"). Required; no built-in default."
+          "required": false,
+          "description": "Layout space under the list for the caller's own action (a Button \"Add column\"); the component draws no add action."
         },
         "trackLabel": {
           "type": "(index: number) => string",
@@ -21110,71 +20829,11 @@
           "required": false,
           "description": "Disables the list (the frame is not a grid)."
         },
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
-          "required": false,
-          "description": "Colour family of the add row.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
-        "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
-          "default": "outline",
-          "required": false,
-          "description": "Emphasis of the add row: solid, soft, dashed outline (default) or ghost.",
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
-        "radius": {
-          "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
-          "default": "none",
-          "required": false,
-          "description": "Root radius (radius token); unset = none.",
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "default": "none",
-          "required": false,
-          "description": "Root elevation (elevation token); unset is flat.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ]
-        },
         "size": {
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Unit switch 24 · 28 · 32 · 40 (items 20 · 24 · 28 · 32), add row 28 · 32 · 38 · 48 with its type and glyph, remove IconButton xs (sm at lg). The NumberField keeps its 32px height, so rows stay 32 (40 at lg).",
+          "description": "Unit switch 24 · 28 · 32 · 40 (items 20 · 24 · 28 · 32), remove IconButton xs (sm at lg). The NumberField keeps its 32px height, so rows stay 32 (40 at lg).",
           "values": [
             "xs",
             "sm",
@@ -21185,11 +20844,6 @@
       },
       "exportProps": {
         "GridTracks": {
-          "addLabel": {
-            "type": "ReactNode",
-            "required": true,
-            "description": "Label of the add button (\"Add column\", \"Add row\"). Required; no built-in default."
-          },
           "autoLabel": {
             "type": "string",
             "required": true,
@@ -21206,6 +20860,11 @@
             "required": false,
             "description": "Disables the list (the frame is not a grid)."
           },
+          "footer": {
+            "type": "ReactNode",
+            "required": false,
+            "description": "Layout space under the list for the caller's own action (a Button \"Add column\"); the component draws no add action."
+          },
           "heading": {
             "type": "ReactNode",
             "required": false,
@@ -21216,69 +20875,21 @@
             "required": false,
             "description": ""
           },
-          "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
-            "default": "none",
-            "required": false,
-            "description": "Root radius (radius token); unset = none.",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
-            ]
-          },
           "removeLabel": {
             "type": "(index: number) => string",
             "required": true,
             "description": "aria-label of the remove button of track index (1-based), e.g. \"Remove track 1\". Required; no built-in default."
           },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "default": "none",
-            "required": false,
-            "description": "Root elevation (elevation token); unset is flat.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
-          },
           "size": {
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Unit switch 24 · 28 · 32 · 40 (items 20 · 24 · 28 · 32), add row 28 · 32 · 38 · 48 with its type and glyph, remove IconButton xs (sm at lg). The NumberField keeps its 32px height, so rows stay 32 (40 at lg).",
+            "description": "Unit switch 24 · 28 · 32 · 40 (items 20 · 24 · 28 · 32), remove IconButton xs (sm at lg). The NumberField keeps its 32px height, so rows stay 32 (40 at lg).",
             "values": [
               "xs",
               "sm",
               "md",
               "lg"
-            ]
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Colour family of the add row.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
             ]
           },
           "trackLabel": {
@@ -21309,75 +20920,10 @@
             "type": "(index: number) => string",
             "required": true,
             "description": "aria-label of the unit switch of track index (1-based), e.g. \"Track 1 unit\". Required; no built-in default."
-          },
-          "variant": {
-            "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "outline",
-            "required": false,
-            "description": "Emphasis of the add row: solid, soft, dashed outline (default) or ghost.",
-            "values": [
-              "solid",
-              "soft",
-              "outline",
-              "ghost"
-            ]
           }
         }
       },
-      "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Colour family of the add row (common prop), the one emphasised part. The unit thumb stays the raised segment thumb in every tone."
-        },
-        "variant": {
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "outline",
-          "description": "Emphasis of the add row (common prop). outline = dashed border.strong edge (default; hued: border 6 dashes, tone text, tint 2 hover); soft = soft 3 fill; solid = solid 9 fill (neutral: ink); ghost = no edge until hover."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ],
-          "default": "none",
-          "description": "Corner radius token of the root (common prop). Unset = none: the stack has no frame; the add row and the switch keep their own radii."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Elevation of the root (common prop). Unset = flat."
-        }
-      },
+      "variants": {},
       "sizes": {
         "values": [
           "xs",
@@ -21391,14 +20937,14 @@
       "events": {
         "onTracksChange": {
           "payload": "{ size: number | null; unit: 'fr' | 'px' | 'auto' }[]",
-          "when": "a size is committed, a unit is chosen, a track is added or removed"
+          "when": "a size is committed, a unit is chosen or a track is removed (an added track comes from the caller footer Button)"
         }
       },
       "keyboard": {
-        "Tab": "field, unit switch, remove, then the next row, finally the add button",
+        "Tab": "field, unit switch, remove, then the next row, then the footer content",
         "ArrowRight": "in the unit switch: next unit (ArrowDown too)",
         "ArrowLeft": "in the unit switch: previous unit (ArrowUp too)",
-        "Enter": "commit a typed size / activate add or remove"
+        "Enter": "commit a typed size / activate remove"
       },
       "a11y": {
         "labelRequired": true,
@@ -22215,7 +21761,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Selector height and mono type (24 / mono-sm · 28 / mono-md · 32 / mono-md · 40 / mono), row padding (6 · 6 · 8 · 10) and add-row padding and type.",
+          "description": "Selector height and type (24 / caption · 28 / small · 32 / small · 40 / body), row inline padding (4 · 4 · 6 · 8), block padding (6 · 6 · 8 · 10) and add-row padding and type.",
           "values": [
             "xs",
             "sm",
@@ -22384,7 +21930,7 @@
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Selector height and mono type (24 / mono-sm · 28 / mono-md · 32 / mono-md · 40 / mono), row padding (6 · 6 · 8 · 10) and add-row padding and type.",
+            "description": "Selector height and type (24 / caption · 28 / small · 32 / small · 40 / body), row inline padding (4 · 4 · 6 · 8), block padding (6 · 6 · 8 · 10) and add-row padding and type.",
             "values": [
               "xs",
               "sm",
@@ -22615,7 +22161,7 @@
           "el": "div",
           "parent": "InspectorBindings",
           "required": true,
-          "description": "One bound property. Grid of 1fr / auto with a 6px row and column gap (the title line has room above the selector, also next to the mixed badge), 8px padding, lg radius, solid base surface with a subtle hairline edge. aria-label = the property name (a string property, or the selectorLabel stem)."
+          "description": "One bound property. Grid of 1fr / auto with a 6px row and column gap (the title line has room above the selector, also next to the mixed badge), 6px inline and 8px block padding, lg radius, solid base surface with a subtle hairline edge. aria-label = the property name (a string property, or the selectorLabel stem)."
         }
       ],
       "events": {
@@ -22966,19 +22512,15 @@
           "required": true,
           "description": "Accessible name of the tree."
         },
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "accent",
+        "indent": {
+          "type": "'sm' | 'md' | 'lg'",
+          "default": "md",
           "required": false,
-          "description": "Colour of the drop line and the drop-inside row.",
+          "description": "Container prop: depth step of the nested rows (10, 14, 18 px).",
           "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
+            "sm",
+            "md",
+            "lg"
           ]
         },
         "variant": {
@@ -23010,20 +22552,6 @@
             "3xl",
             "4xl",
             "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "default": "none",
-          "required": false,
-          "description": "Tree elevation (elevation token); unset is flat.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
           ]
         },
         "size": {
@@ -23161,7 +22689,7 @@
         "caption": {
           "type": "ReactNode",
           "required": false,
-          "description": "LayerTreeItem prop. Layout summary in the end cluster, for example \"auto · 12\"."
+          "description": "LayerTreeItem prop. Layout summary in the end cluster, for example \"auto, 12\"."
         },
         "end": {
           "type": "ReactNode",
@@ -23222,6 +22750,17 @@
             "required": false,
             "description": "Controlled set of expanded row ids."
           },
+          "indent": {
+            "type": "\"sm\" | \"md\" | \"lg\"",
+            "default": "md",
+            "required": false,
+            "description": "Container prop: depth step of the nested rows (10, 14, 18 px).",
+            "values": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
           "lockLabel": {
             "type": "(name: string, locked: boolean) => string",
             "required": false,
@@ -23271,20 +22810,6 @@
               "4xl"
             ]
           },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "default": "none",
-            "required": false,
-            "description": "Tree elevation (elevation token); unset is flat.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
-          },
           "size": {
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
@@ -23301,21 +22826,6 @@
             "type": "LayerTreeStateLabels",
             "required": false,
             "description": "Words of the visually hidden description that follows the layer name, joined with \", \" (e.g. \"hidden\", \"locked\", \"edited by the agent\"). Required whenever a row can be invisible, locked or agent-marked; no built-in default."
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "accent",
-            "required": false,
-            "description": "Colour of the drop line and the drop-inside row.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
           },
           "value": {
             "type": "string[]",
@@ -23350,7 +22860,7 @@
           "caption": {
             "type": "ReactNode",
             "required": false,
-            "description": "LayerTreeItem prop. Layout summary in the end cluster, for example \"auto · 12\"."
+            "description": "LayerTreeItem prop. Layout summary in the end cluster, for example \"auto, 12\"."
           },
           "component": {
             "type": "boolean",
@@ -23438,18 +22948,14 @@
         }
       },
       "variants": {
-        "tone": {
+        "indent": {
           "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
+            "sm",
+            "md",
+            "lg"
           ],
-          "default": "accent",
-          "description": "Colour of the drag-and-drop feedback (common prop): the drop line, its ring dot and the drop-inside row. accent (default) is the panel drop colour; canvas.selection stays reserved for the canvas (P7). Selection never takes the tone: selected rows take neutral.pressed in every tone."
+          "default": "md",
+          "description": "Container prop: the depth step of the nested rows, sm 10px, md 14px (the tree-indent token, default), lg 18px."
         },
         "variant": {
           "values": [
@@ -23477,18 +22983,6 @@
           ],
           "default": "md",
           "description": "Corner radius token (common prop). The tree is frameless, so the rows take it (hover, selection and drop shapes). Unset keeps md."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Elevation of the tree (common prop). Unset = flat (the tree sits on the panel)."
         }
       },
       "sizes": {
@@ -23576,12 +23070,12 @@
         {
           "id": "layer-tree",
           "title": "Layer tree",
-          "code": "const noun = (names: string[]) => (names.length === 1 ? names[0]! : `${names.length} layers`);\n\nconst announce = (e: LayerTreeAnnouncement) => {\n  switch (e.type) {\n    case 'selected': return e.names.length === 1 ? `Selected ${e.names[0]}` : `${noun(e.names)} selected`;\n    case 'expanded': return `Expanded ${noun(e.names)}`;\n    case 'collapsed': return `Collapsed ${noun(e.names)}`;\n    case 'hid': return `Hid ${noun(e.names)}`;\n    case 'showed': return `Showed ${noun(e.names)}`;\n    case 'locked': return `Locked ${noun(e.names)}`;\n    case 'unlocked': return `Unlocked ${noun(e.names)}`;\n    case 'moved': return e.position === 'inside' ? `Moved ${noun(e.names)} into ${e.target}` : `Moved ${noun(e.names)} ${e.position} ${e.target}`;\n    case 'cancelled': return 'Move cancelled';\n  }\n};\n\nconst labels = {\n  announce,\n  visibilityLabel: (name: string, hidden: boolean) => `${hidden ? 'Show' : 'Hide'} ${name}`,\n  lockLabel: (name: string, locked: boolean) => `${locked ? 'Unlock' : 'Lock'} ${name}`,\n  stateLabels: { hidden: 'hidden', locked: 'locked', agent: 'edited by the agent' },\n};\n\nconst ghostAt = { '--ghost-x': '150px', '--ghost-y': '44px' } as CSSProperties;\n\n<>\n  <Input variant=\"soft\" size=\"xs\" prefix={<Search aria-hidden className=\"size-icon-sm\" />} placeholder=\"Filter layers\" aria-label=\"Filter layers\" />\n  <LayerTree {...labels} aria-label=\"Layers\" dragLabel=\"Badge\" dragIcon={<Component />} style={ghostAt}>\n    <LayerTreeItem itemId=\"frame\" depth={0} icon={<Frame />} label=\"Pricing / Desktop\" expandable open />\n    <LayerTreeItem itemId=\"cards\" depth={1} icon={<Rows3 />} label=\"Cards\" expandable open caption=\"auto · 12\" />\n    <LayerTreeItem itemId=\"starter\" depth={2} icon={<Square />} label=\"Starter\" expandable drop=\"before\" />\n    <LayerTreeItem itemId=\"pro\" depth={2} icon={<Square />} label=\"Pro\" expandable open drop=\"inside\" />\n    <LayerTreeItem itemId=\"button-primary\" depth={3} icon={<Component />} label=\"Button / Primary\" tag=\"Instance\" selected />\n    <LayerTreeItem itemId=\"price\" depth={3} icon={<Type />} label=\"Price\" selected secondary />\n    <LayerTreeItem itemId=\"team\" depth={2} icon={<Square />} label=\"Team\" expandable agent />\n    <LayerTreeItem itemId=\"background\" depth={1} icon={<Image />} label=\"Background photo\" invisible locked end={<><EyeOff /><Lock /></>} />\n  </LayerTree>\n</>"
+          "code": "const noun = (names: string[]) => (names.length === 1 ? names[0]! : `${names.length} layers`);\n\nconst announce = (e: LayerTreeAnnouncement) => {\n  switch (e.type) {\n    case 'selected': return e.names.length === 1 ? `Selected ${e.names[0]}` : `${noun(e.names)} selected`;\n    case 'expanded': return `Expanded ${noun(e.names)}`;\n    case 'collapsed': return `Collapsed ${noun(e.names)}`;\n    case 'hid': return `Hid ${noun(e.names)}`;\n    case 'showed': return `Showed ${noun(e.names)}`;\n    case 'locked': return `Locked ${noun(e.names)}`;\n    case 'unlocked': return `Unlocked ${noun(e.names)}`;\n    case 'moved': return e.position === 'inside' ? `Moved ${noun(e.names)} into ${e.target}` : `Moved ${noun(e.names)} ${e.position} ${e.target}`;\n    case 'cancelled': return 'Move cancelled';\n  }\n};\n\nconst labels = {\n  announce,\n  visibilityLabel: (name: string, hidden: boolean) => `${hidden ? 'Show' : 'Hide'} ${name}`,\n  lockLabel: (name: string, locked: boolean) => `${locked ? 'Unlock' : 'Lock'} ${name}`,\n  stateLabels: { hidden: 'hidden', locked: 'locked', agent: 'edited by the agent' },\n};\n\nconst ghostAt = { '--ghost-x': '150px', '--ghost-y': '44px' } as CSSProperties;\n\n<>\n  <Input variant=\"soft\" size=\"xs\" prefix={<Search aria-hidden className=\"size-icon-sm\" />} placeholder=\"Filter layers\" aria-label=\"Filter layers\" />\n  <LayerTree {...labels} aria-label=\"Layers\" dragLabel=\"Badge\" dragIcon={<Component />} style={ghostAt}>\n    <LayerTreeItem itemId=\"frame\" depth={0} icon={<Frame />} label=\"Pricing / Desktop\" expandable open />\n    <LayerTreeItem itemId=\"cards\" depth={1} icon={<Rows3 />} label=\"Cards\" expandable open caption=\"auto, 12\" />\n    <LayerTreeItem itemId=\"starter\" depth={2} icon={<Square />} label=\"Starter\" expandable drop=\"before\" />\n    <LayerTreeItem itemId=\"pro\" depth={2} icon={<Square />} label=\"Pro\" expandable open drop=\"inside\" />\n    <LayerTreeItem itemId=\"button-primary\" depth={3} icon={<Component />} label=\"Button / Primary\" tag=\"Instance\" selected />\n    <LayerTreeItem itemId=\"price\" depth={3} icon={<Type />} label=\"Price\" selected secondary />\n    <LayerTreeItem itemId=\"team\" depth={2} icon={<Square />} label=\"Team\" expandable agent />\n    <LayerTreeItem itemId=\"background\" depth={1} icon={<Image />} label=\"Background photo\" invisible locked end={<><EyeOff /><Lock /></>} />\n  </LayerTree>\n</>"
         },
         {
           "id": "layers",
           "title": "Layers",
-          "code": "const noun = (names: string[]) => (names.length === 1 ? names[0]! : `${names.length} layers`);\n\nconst announce = (e: LayerTreeAnnouncement) => {\n  switch (e.type) {\n    case 'selected': return e.names.length === 1 ? `Selected ${e.names[0]}` : `${noun(e.names)} selected`;\n    case 'expanded': return `Expanded ${noun(e.names)}`;\n    case 'collapsed': return `Collapsed ${noun(e.names)}`;\n    case 'hid': return `Hid ${noun(e.names)}`;\n    case 'showed': return `Showed ${noun(e.names)}`;\n    case 'locked': return `Locked ${noun(e.names)}`;\n    case 'unlocked': return `Unlocked ${noun(e.names)}`;\n    case 'moved': return e.position === 'inside' ? `Moved ${noun(e.names)} into ${e.target}` : `Moved ${noun(e.names)} ${e.position} ${e.target}`;\n    case 'cancelled': return 'Move cancelled';\n  }\n};\n\nconst labels = {\n  announce,\n  visibilityLabel: (name: string, hidden: boolean) => `${hidden ? 'Show' : 'Hide'} ${name}`,\n  lockLabel: (name: string, locked: boolean) => `${locked ? 'Unlock' : 'Lock'} ${name}`,\n  stateLabels: { hidden: 'hidden', locked: 'locked', agent: 'edited by the agent' },\n};\n\n<LayerTree {...labels} aria-label=\"Layers\">\n  <LayerTreeItem itemId=\"frame\" depth={0} icon={<Frame />} label=\"Pricing / Desktop\" expandable open />\n  <LayerTreeItem itemId=\"cards\" depth={1} icon={<LayoutGrid />} label=\"Cards\" expandable open caption=\"auto · 12\" />\n  <LayerTreeItem itemId=\"starter\" depth={2} icon={<Square />} label=\"Starter\" expandable />\n  <LayerTreeItem itemId=\"pro\" depth={2} icon={<Square />} label=\"Pro\" expandable open />\n  <LayerTreeItem itemId=\"button-primary\" depth={3} icon={<Component />} label=\"Button / Primary\" selected end={<Eye />} />\n  <LayerTreeItem itemId=\"team\" depth={2} icon={<Square />} label=\"Team\" expandable agent />\n  <LayerTreeItem itemId=\"header\" depth={1} icon={<Component />} label=\"Header\" component end={<Lock className=\"text-text-disabled\" />} />\n</LayerTree>"
+          "code": "const noun = (names: string[]) => (names.length === 1 ? names[0]! : `${names.length} layers`);\n\nconst announce = (e: LayerTreeAnnouncement) => {\n  switch (e.type) {\n    case 'selected': return e.names.length === 1 ? `Selected ${e.names[0]}` : `${noun(e.names)} selected`;\n    case 'expanded': return `Expanded ${noun(e.names)}`;\n    case 'collapsed': return `Collapsed ${noun(e.names)}`;\n    case 'hid': return `Hid ${noun(e.names)}`;\n    case 'showed': return `Showed ${noun(e.names)}`;\n    case 'locked': return `Locked ${noun(e.names)}`;\n    case 'unlocked': return `Unlocked ${noun(e.names)}`;\n    case 'moved': return e.position === 'inside' ? `Moved ${noun(e.names)} into ${e.target}` : `Moved ${noun(e.names)} ${e.position} ${e.target}`;\n    case 'cancelled': return 'Move cancelled';\n  }\n};\n\nconst labels = {\n  announce,\n  visibilityLabel: (name: string, hidden: boolean) => `${hidden ? 'Show' : 'Hide'} ${name}`,\n  lockLabel: (name: string, locked: boolean) => `${locked ? 'Unlock' : 'Lock'} ${name}`,\n  stateLabels: { hidden: 'hidden', locked: 'locked', agent: 'edited by the agent' },\n};\n\n<LayerTree {...labels} aria-label=\"Layers\">\n  <LayerTreeItem itemId=\"frame\" depth={0} icon={<Frame />} label=\"Pricing / Desktop\" expandable open />\n  <LayerTreeItem itemId=\"cards\" depth={1} icon={<LayoutGrid />} label=\"Cards\" expandable open caption=\"auto, 12\" />\n  <LayerTreeItem itemId=\"starter\" depth={2} icon={<Square />} label=\"Starter\" expandable />\n  <LayerTreeItem itemId=\"pro\" depth={2} icon={<Square />} label=\"Pro\" expandable open />\n  <LayerTreeItem itemId=\"button-primary\" depth={3} icon={<Component />} label=\"Button / Primary\" selected end={<Eye />} />\n  <LayerTreeItem itemId=\"team\" depth={2} icon={<Square />} label=\"Team\" expandable agent />\n  <LayerTreeItem itemId=\"header\" depth={1} icon={<Component />} label=\"Header\" component end={<Lock className=\"text-text-disabled\" />} />\n</LayerTree>"
         }
       ]
     },
@@ -27726,7 +27220,7 @@
         }
       ],
       "guidance": [
-        "The compact layout suits tables and lists where only forward and back matter."
+        "The compact layout is the dense form (small summary, xs arrows) for tables and lists where only forward and back matter."
       ],
       "import": "import { Pagination } from '@caustic/react';",
       "exports": [
@@ -27735,26 +27229,11 @@
       ],
       "el": "nav",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
-          "required": false,
-          "description": "Colour family of the page buttons in the non-default emphasis (text, fill or edge). The current page keeps the segment thumb in every tone.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
         "variant": {
           "type": "'solid' | 'soft' | 'outline' | 'ghost'",
           "default": "ghost",
           "required": false,
-          "description": "Button emphasis (Pagination passes it to every button). ghost (default) = no fill until hover (a hue colours the text); soft = neutral.track (a hue: its soft 3 and text); outline = the tone border 6 edge; solid = ink (neutral) or the tone solid 9 with its on text. The current page keeps the thumb; disabled drops to bare disabled text.",
+          "description": "Button emphasis (Pagination passes it to every button). ghost (default) = no fill until hover; soft = neutral.track; outline = a 1px border; solid = ink. The current page keeps the thumb; disabled drops to bare disabled text.",
           "values": [
             "solid",
             "soft",
@@ -27781,25 +27260,11 @@
             "full"
           ]
         },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "default": "none",
-          "required": false,
-          "description": "Elevation of every button. Default none.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ]
-        },
         "size": {
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Button height, minimum width and type: xs 22 / ui-xs · sm 24 / ui-sm · md 28 / ui · lg 36 / ui-md (compact control steps). The compact arrows follow one step below (xs, xs, sm, md).",
+          "description": "Button height, minimum width and type: xs 22 / ui-xs · sm 24 / ui-sm · md 28 / ui · lg 36 / ui-md (compact control steps). The compact arrows are xs (sm at lg).",
           "values": [
             "xs",
             "sm",
@@ -27922,20 +27387,6 @@
               "4xl"
             ]
           },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "default": "none",
-            "required": false,
-            "description": "Elevation of every button. Default none.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
-          },
           "siblingCount": {
             "type": "number",
             "default": 1,
@@ -27946,7 +27397,7 @@
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Button height, minimum width and type: xs 22 / ui-xs · sm 24 / ui-sm · md 28 / ui · lg 36 / ui-md (compact control steps). The compact arrows follow one step below (xs, xs, sm, md).",
+            "description": "Button height, minimum width and type: xs 22 / ui-xs · sm 24 / ui-sm · md 28 / ui · lg 36 / ui-md (compact control steps). The compact arrows are xs (sm at lg).",
             "values": [
               "xs",
               "sm",
@@ -27964,21 +27415,6 @@
               "icon"
             ]
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Colour family of the page buttons in the non-default emphasis (text, fill or edge). The current page keeps the segment thumb in every tone.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
-          },
           "total": {
             "type": "number",
             "required": false,
@@ -27993,7 +27429,7 @@
             "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
             "default": "ghost",
             "required": false,
-            "description": "Button emphasis (Pagination passes it to every button). ghost (default) = no fill until hover (a hue colours the text); soft = neutral.track (a hue: its soft 3 and text); outline = the tone border 6 edge; solid = ink (neutral) or the tone solid 9 with its on text. The current page keeps the thumb; disabled drops to bare disabled text.",
+            "description": "Button emphasis (Pagination passes it to every button). ghost (default) = no fill until hover; soft = neutral.track; outline = a 1px border; solid = ink. The current page keeps the thumb; disabled drops to bare disabled text.",
             "values": [
               "solid",
               "soft",
@@ -28004,19 +27440,6 @@
         }
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Colour family of the page buttons in the non-default emphasis (text, fill or edge). The current page keeps the segment thumb in every tone."
-        },
         "variant": {
           "values": [
             "solid",
@@ -28025,7 +27448,7 @@
             "ghost"
           ],
           "default": "ghost",
-          "description": "Button emphasis (Pagination passes it to every button). ghost (default) = no fill until hover (a hue colours the text); soft = neutral.track (a hue: its soft 3 and text); outline = the tone border 6 edge; solid = ink (neutral) or the tone solid 9 with its on text. The current page keeps the thumb; disabled drops to bare disabled text."
+          "description": "Button emphasis (Pagination passes it to every button). ghost (default) = no fill until hover; soft = neutral.track; outline = a 1px border; solid = ink. The current page keeps the thumb; disabled drops to bare disabled text."
         },
         "radius": {
           "values": [
@@ -28043,18 +27466,6 @@
           ],
           "default": "md",
           "description": "Corner radius of every button by radius token. Default md. The root is a bare row."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Elevation of every button. Default none."
         },
         "layout": {
           "values": [
@@ -28750,19 +28161,6 @@
       ],
       "el": "button",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Colour of the field edge (solid, outline) or fill (soft). Invalid and disabled win over it; focus keeps it and adds the ring.",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
         "variant": {
           "type": "'solid' | 'soft' | 'outline' | 'ghost' | 'bare'",
           "default": "outline",
@@ -28917,18 +28315,10 @@
               "lg"
             ]
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
+          "trailing": {
+            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
             "required": false,
-            "description": "Colour of the field edge (solid, outline) or fill (soft). Invalid and disabled win over it; focus keeps it and adds the ring.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
+            "description": ""
           },
           "variant": {
             "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\" | \"bare\"",
@@ -28946,17 +28336,6 @@
         }
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Colour of the field edge (solid, outline) or fill (soft). Invalid and disabled win over it; focus keeps it and adds the ring."
-        },
         "variant": {
           "values": [
             "solid",
@@ -29087,66 +28466,6 @@
       ],
       "el": "div",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
-          "required": false,
-          "description": "Colour of the panel edge (solid, outline) or fill (soft). The rows have no rules; the severity lines keep their status colours.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
-        "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
-          "default": "ghost",
-          "required": false,
-          "description": "ghost (default) = a bare column. solid = a surface.raised panel with a border.subtle hairline (a hue: its border 6); soft = the tone soft 3 panel; outline = no fill, the tone border 6 edge. Every panel insets the content by 12px.",
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
-        "radius": {
-          "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
-          "default": "none",
-          "required": false,
-          "description": "Corner radius of the panel by radius token. Default none (a bare column).",
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "default": "none",
-          "required": false,
-          "description": "Elevation of the panel. Default none.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ]
-        },
         "size": {
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
@@ -29208,39 +28527,6 @@
             "required": false,
             "description": ""
           },
-          "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
-            "default": "none",
-            "required": false,
-            "description": "Corner radius of the panel by radius token. Default none (a bare column).",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
-            ]
-          },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "default": "none",
-            "required": false,
-            "description": "Elevation of the panel. Default none.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
-          },
           "size": {
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
@@ -29257,33 +28543,6 @@
             "type": "{ errors: number; warnings: number; passes: number; }",
             "required": true,
             "description": "Counts shown in the summary chips."
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Colour of the panel edge (solid, outline) or fill (soft). The rows have no rules; the severity lines keep their status colours.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
-          },
-          "variant": {
-            "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "ghost",
-            "required": false,
-            "description": "ghost (default) = a bare column. solid = a surface.raised panel with a border.subtle hairline (a hue: its border 6); soft = the tone soft 3 panel; outline = no fill, the tone border 6 edge. Every panel insets the content by 12px.",
-            "values": [
-              "solid",
-              "soft",
-              "outline",
-              "ghost"
-            ]
           }
         },
         "PolicyFindingsItem": {
@@ -29316,58 +28575,6 @@
         }
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Colour of the panel edge (solid, outline) or fill (soft). The rows have no rules; the severity lines keep their status colours."
-        },
-        "variant": {
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "ghost",
-          "description": "ghost (default) = a bare column. solid = a surface.raised panel with a border.subtle hairline (a hue: its border 6); soft = the tone soft 3 panel; outline = no fill, the tone border 6 edge. Every panel insets the content by 12px."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ],
-          "default": "none",
-          "description": "Corner radius of the panel by radius token. Default none (a bare column)."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Elevation of the panel. Default none."
-        },
         "severity": {
           "values": [
             "error",
@@ -29375,7 +28582,7 @@
             "pass"
           ],
           "default": "error",
-          "description": "Finding severity: the colour of the severity line (danger, warning, success solid) and the hidden word."
+          "description": "Row prop (PolicyFindingsItem). Finding severity: the colour of the severity line (danger, warning, success solid) and the hidden word."
         }
       },
       "sizes": {
@@ -29424,7 +28631,7 @@
         {
           "id": "policy-findings",
           "title": "Policy findings",
-          "code": "const summary = { errors: 1, warnings: 2, passes: 38 };\n\nconst findings = (severity?: PolicyFindingsItemProps['severity']) => (\n  <>\n    <PolicyFindingsItem\n      severity={severity} title=\"Literal color in a component\" location=\"Button / Ghost › hover › fill\"\n      action={<Button variant=\"soft\" size=\"xs\" aria-label=\"Fix: Literal color in a component\">Fix</Button>}\n    />\n    <PolicyFindingsItem\n      severity=\"warning\" title=\"Radius not concentric\" location=\"Card › Media · 16 inside 12\"\n      action={<Button tone=\"neutral\" variant=\"soft\" size=\"xs\" aria-label=\"Show: Radius not concentric\">Show</Button>}\n    />\n    <PolicyFindingsItem\n      severity=\"warning\" title=\"Deprecated token in use\" location=\"color/brand/legacy × 4\"\n      action={<Button tone=\"neutral\" variant=\"soft\" size=\"xs\" aria-label=\"Migrate: Deprecated token in use\">Migrate</Button>}\n    />\n    <PolicyFindingsItem severity=\"pass\" title=\"All text meets AA\" location=\"42 pairs · 3 themes\" />\n  </>\n);\n\n<PolicyFindings summary={summary} aria-label=\"Policy findings\">{findings()}</PolicyFindings>"
+          "code": "const summary = { errors: 1, warnings: 2, passes: 38 };\n\nconst findings = (severity?: PolicyFindingsItemProps['severity']) => (\n  <>\n    <PolicyFindingsItem\n      severity={severity} title=\"Literal color in a component\" location=\"Button / Ghost › hover › fill\"\n      action={<Button variant=\"soft\" size=\"xs\" aria-label=\"Fix: Literal color in a component\">Fix</Button>}\n    />\n    <PolicyFindingsItem\n      severity=\"warning\" title=\"Radius not concentric\" location=\"Card › Media, 16 inside 12\"\n      action={<Button tone=\"neutral\" variant=\"soft\" size=\"xs\" aria-label=\"Show: Radius not concentric\">Show</Button>}\n    />\n    <PolicyFindingsItem\n      severity=\"warning\" title=\"Deprecated token in use\" location=\"color/brand/legacy × 4\"\n      action={<Button tone=\"neutral\" variant=\"soft\" size=\"xs\" aria-label=\"Migrate: Deprecated token in use\">Migrate</Button>}\n    />\n    <PolicyFindingsItem severity=\"pass\" title=\"All text meets AA\" location=\"42 pairs, 3 themes\" />\n  </>\n);\n\n<PolicyFindings summary={summary} aria-label=\"Policy findings\">{findings()}</PolicyFindings>"
         }
       ]
     },
@@ -29922,78 +29129,6 @@
       ],
       "el": "div",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
-          "required": false,
-          "description": "Colour of the block panel edge (solid, outline) or fill (soft). The fields, pills and toggles keep their own colours (no hue encodes a sizing mode).",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
-        "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
-          "default": "ghost",
-          "required": false,
-          "description": "ghost (default) = a bare column of rows. solid = a surface.raised panel with a border.subtle hairline (a hue: its border 6); soft = the tone soft 3 panel; outline = no fill, the tone border 6 edge. Every panel insets the rows by 8px.",
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
-        "radius": {
-          "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
-          "default": "none",
-          "required": false,
-          "description": "Corner radius of the block panel by radius token. Default none (a bare column).",
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "default": "none",
-          "required": false,
-          "description": "Elevation of the block panel. Default none.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ]
-        },
-        "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
-          "default": "md",
-          "required": false,
-          "description": "Row gap xs 4 · sm 6 · md 8 · lg 12, and the size of every NumberField (xs 22 · sm 24 · md 28 · lg 36).",
-          "values": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
         "invalid": {
           "type": "Partial<Record<'x' | 'y' | 'width' | 'height' | 'rotation' | 'widthMode' | 'heightMode' | 'lockRatio' | 'flipX' | 'flipY' | 'constraints', boolean>>",
           "required": false,
@@ -30255,92 +29390,20 @@
             "required": false,
             "description": ""
           },
-          "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
-            "default": "none",
-            "required": false,
-            "description": "Corner radius of the block panel by radius token. Default none (a bare column).",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
-            ]
-          },
           "reserved": {
             "type": "Partial<Record<PositionSizeField, boolean>>",
             "required": false,
             "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
-          },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "default": "none",
-            "required": false,
-            "description": "Elevation of the block panel. Default none.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
-          },
-          "size": {
-            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "md",
-            "required": false,
-            "description": "Row gap xs 4 · sm 6 · md 8 · lg 12, and the size of every NumberField (xs 22 · sm 24 · md 28 · lg 36).",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
-            ]
           },
           "sizingModes": {
             "type": "Partial<Record<SizeAxis, SizingMode[]>>",
             "required": false,
             "description": "K2e: the sizing modes the menu or select offers per axis (the owner filters Hug and Fill per selection). The current mode is always listed. Default: all three. With a single mode the control is not interactive."
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Colour of the block panel edge (solid, outline) or fill (soft). The fields, pills and toggles keep their own colours (no hue encodes a sizing mode).",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
-          },
           "value": {
             "type": "Geometry",
             "required": false,
             "description": "Controlled geometry. null shows Mixed in that field (multi-selection with differing values)."
-          },
-          "variant": {
-            "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "ghost",
-            "required": false,
-            "description": "ghost (default) = a bare column of rows. solid = a surface.raised panel with a border.subtle hairline (a hue: its border 6); soft = the tone soft 3 panel; outline = no fill, the tone border 6 edge. Every panel insets the rows by 8px.",
-            "values": [
-              "solid",
-              "soft",
-              "outline",
-              "ghost"
-            ]
           },
           "widthMode": {
             "type": "SizingMode",
@@ -30355,69 +29418,7 @@
           }
         }
       },
-      "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Colour of the block panel edge (solid, outline) or fill (soft). The fields, pills and toggles keep their own colours (no hue encodes a sizing mode)."
-        },
-        "variant": {
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "ghost",
-          "description": "ghost (default) = a bare column of rows. solid = a surface.raised panel with a border.subtle hairline (a hue: its border 6); soft = the tone soft 3 panel; outline = no fill, the tone border 6 edge. Every panel insets the rows by 8px."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ],
-          "default": "none",
-          "description": "Corner radius of the block panel by radius token. Default none (a bare column)."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Elevation of the block panel. Default none."
-        }
-      },
-      "sizes": {
-        "values": [
-          "xs",
-          "sm",
-          "md",
-          "lg"
-        ],
-        "default": "md"
-      },
+      "variants": {},
       "parts": [],
       "events": {
         "onFieldFocus": {
@@ -30495,7 +29496,7 @@
         {
           "id": "position-and-size",
           "title": "Position & size",
-          "code": "const value = { x: 360, y: 96, width: 640, height: 420, rotation: 0 };\n\nconst labels: PositionSizeLabels = {\n  x: 'X',\n  y: 'Y',\n  width: 'Width',\n  height: 'Height',\n  rotation: 'Rotation',\n  xShort: 'X',\n  yShort: 'Y',\n  widthShort: 'W',\n  heightShort: 'H',\n  lockRatio: 'Lock aspect ratio',\n  flipX: 'Flip horizontal',\n  flipY: 'Flip vertical',\n  flipXShort: 'H',\n  flipYShort: 'V',\n  constraints: 'Constraints',\n  mode: { fixed: 'Fixed', hug: 'Hug', fill: 'Fill' },\n  widthSizing: mode => `Width sizing: ${mode === 'fill' ? 'Fill' : mode === 'hug' ? 'Hug' : 'Fixed'}`,\n  heightSizing: mode => `Height sizing: ${mode === 'fill' ? 'Fill' : mode === 'hug' ? 'Hug' : 'Fixed'}`,\n  mixed: 'Mixed',\n};\n\n<div role=\"region\" aria-label=\"Inspector\" className=\"w-full overflow-clip rounded-md bg-surface text-text shadow-3\">\n  <section className=\"grid content-start gap-8 border-b border-border-subtle p-12\">\n    <div className=\"flex items-center justify-between text-caption font-medium text-text-tertiary uppercase\">\n      <span>Frame</span>\n      <ButtonGroup density=\"tight\" aria-label=\"Align\">\n        <IconButton label=\"Align left\"><AlignStartVertical /></IconButton>\n        <IconButton label=\"Align center\"><AlignCenterVertical /></IconButton>\n        <IconButton label=\"Align right\"><AlignEndVertical /></IconButton>\n      </ButtonGroup>\n    </div>\n    <PositionSize defaultValue={value} labels={labels} widthMode=\"fill\" heightMode=\"hug\" lockRatio />\n  </section>\n  <section className=\"grid content-start gap-8 p-12\">\n    <Menu inline aria-label=\"Width sizing\" className=\"min-w-0 glass-shadow-3\">\n      <MenuItem icon={<MoveHorizontal />} end={<span className=\"font-mono\">640</span>}>Fixed width</MenuItem>\n      <MenuItem icon={<Minimize2 />}>Hug contents</MenuItem>\n      <MenuItem selected icon={<Check />}>Fill container</MenuItem>\n      <MenuSeparator />\n      <MenuItem icon={<Plus />}>Add min width…</MenuItem>\n    </Menu>\n  </section>\n</div>"
+          "code": "const value = { x: 360, y: 96, width: 640, height: 420, rotation: 0 };\n\nconst labels: PositionSizeLabels = {\n  x: 'X',\n  y: 'Y',\n  width: 'Width',\n  height: 'Height',\n  rotation: 'Rotation',\n  xShort: 'X',\n  yShort: 'Y',\n  widthShort: 'W',\n  heightShort: 'H',\n  lockRatio: 'Lock aspect ratio',\n  flipX: 'Flip horizontal',\n  flipY: 'Flip vertical',\n  flipXShort: 'H',\n  flipYShort: 'V',\n  constraints: 'Constraints',\n  mode: { fixed: 'Fixed', hug: 'Hug', fill: 'Fill' },\n  widthSizing: mode => `Width sizing: ${mode === 'fill' ? 'Fill' : mode === 'hug' ? 'Hug' : 'Fixed'}`,\n  heightSizing: mode => `Height sizing: ${mode === 'fill' ? 'Fill' : mode === 'hug' ? 'Hug' : 'Fixed'}`,\n  mixed: 'Mixed',\n};\n\n<div role=\"region\" aria-label=\"Inspector\" className=\"w-full overflow-clip rounded-md bg-surface text-text shadow-3\">\n  <section className=\"grid content-start gap-8 border-b border-border-subtle p-12\">\n    <div className=\"flex items-center justify-between text-caption font-medium text-text-tertiary uppercase\">\n      <span>Frame</span>\n      <ButtonGroup size=\"sm\" aria-label=\"Align\">\n        <IconButton label=\"Align left\"><AlignStartVertical /></IconButton>\n        <IconButton label=\"Align center\"><AlignCenterVertical /></IconButton>\n        <IconButton label=\"Align right\"><AlignEndVertical /></IconButton>\n      </ButtonGroup>\n    </div>\n    <PositionSize defaultValue={value} labels={labels} widthMode=\"fill\" heightMode=\"hug\" lockRatio />\n  </section>\n  <section className=\"grid content-start gap-8 p-12\">\n    <Menu inline aria-label=\"Width sizing\" className=\"min-w-0 glass-shadow-3\">\n      <MenuItem icon={<MoveHorizontal />} end={<span className=\"font-mono\">640</span>}>Fixed width</MenuItem>\n      <MenuItem icon={<Minimize2 />}>Hug contents</MenuItem>\n      <MenuItem selected icon={<Check />}>Fill container</MenuItem>\n      <MenuSeparator />\n      <MenuItem icon={<Plus />}>Add min width…</MenuItem>\n    </Menu>\n  </section>\n</div>"
         }
       ]
     },
@@ -30962,7 +29963,7 @@
           "description": "Section title (\"Fill\", \"Fill (3 selected)\", \"Effects\"). No built-in default (K2d). Omitted: the bare list without section, header or add button."
         },
         "items": {
-          "type": "{ id: string; label: ReactNode; name?: string; meta?: ReactNode; mono?: boolean; hidden?: boolean; icon?: ReactNode; color?: string; split?: boolean; checker?: boolean; opacity?: number | null; detail?: ReactNode; detailLabel?: string }[]",
+          "type": "{ id: string; label: ReactNode; name?: string; meta?: ReactNode; hidden?: boolean; icon?: ReactNode; color?: string; split?: boolean; checker?: boolean; opacity?: number | null; detail?: ReactNode; detailLabel?: string }[]",
           "required": false,
           "description": "The items, top first. name is the plain text given to the action labels when label is not a string. effect: icon is the tile glyph. paint: color is any CSS color or gradient (data), mono draws the label as a token or hex name, checker puts the checkerboard under translucent colors, opacity (0-100, null mixed) draws the opacity field; K2e: icon replaces the swatch content (an upload glyph for an image fill). detail is the editor shown in the popover or inline panel, detailLabel its accessible name (required with detail)."
         },
@@ -31463,7 +30464,7 @@
         {
           "id": "fill-stack",
           "title": "Fill stack",
-          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', mono: true, meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', checker: true, label: '2B1D14', mono: true, meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\nconst panel = (children: ReactNode) => (\n  <div role=\"region\" aria-label=\"Inspector\" className=\"w-full overflow-clip rounded-md bg-surface text-text shadow-3\">{children}</div>\n);\n\npanel(\n  <>\n    <PropertyStack title=\"Fill\" labels={labels} items={items} onStylesClick={() => {}} />\n    <PropertyStack title=\"Fill (3 selected)\" labels={labels} mixed />\n  </>,\n)"
+          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', checker: true, label: '2B1D14', meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\nconst panel = (children: ReactNode) => (\n  <div role=\"region\" aria-label=\"Inspector\" className=\"w-full overflow-clip rounded-md bg-surface text-text shadow-3\">{children}</div>\n);\n\npanel(\n  <>\n    <PropertyStack title=\"Fill\" labels={labels} items={items} onStylesClick={() => {}} />\n    <PropertyStack title=\"Fill (3 selected)\" labels={labels} mixed />\n  </>,\n)"
         },
         {
           "id": "effects-stack-effects-stack-and-shadow",
@@ -31472,17 +30473,17 @@
         {
           "id": "effect-section",
           "title": "Effect section",
-          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', mono: true, meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', checker: true, label: '2B1D14', mono: true, meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\nconst effects: PropertyItem[] = [\n  { id: 'shadow', icon: <SquareStack />, label: 'Drop shadow', meta: '24 px' },\n  { id: 'blur', icon: <Droplet />, label: 'Background blur', meta: 'hidden', hidden: true },\n];\n\nconst effectLabels: PropertyStackLabels = {\n  list: 'Effects', hide: n => `Hide ${n}`, show: n => `Show ${n}`, remove: n => `Remove ${n}`, moveUp: n => `Move ${n} up`, moveDown: n => `Move ${n} down`,\n};\n\nconst shadowEditor = (\n  <div className=\"grid grid-cols-2 gap-8\">\n    <NumberField variant=\"solid\" aria-label=\"Shadow X\" label=\"X\" defaultValue={0} suffix=\"px\" />\n    <NumberField variant=\"solid\" aria-label=\"Shadow Y\" label=\"Y\" defaultValue={8} suffix=\"px\" />\n    <NumberField variant=\"solid\" aria-label=\"Shadow blur\" label=\"Blur\" defaultValue={24} min={0} suffix=\"px\" />\n    <NumberField variant=\"solid\" aria-label=\"Shadow spread\" label=\"Spread\" defaultValue={0} suffix=\"px\" />\n  </div>\n);\n\nconst panel = (children: ReactNode) => (\n  <div role=\"region\" aria-label=\"Inspector\" className=\"w-full overflow-clip rounded-md bg-surface text-text shadow-3\">{children}</div>\n);\n\npanel(\n  <PropertyStack\n    kind=\"effect\" title=\"Effects\" items={effects} labels={{ ...effectLabels, add: 'Add effect' }} defaultOpenItem=\"shadow\"\n    detail={item => (item.id === 'shadow' ? shadowEditor : null)}\n  />,\n)"
+          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', checker: true, label: '2B1D14', meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\nconst effects: PropertyItem[] = [\n  { id: 'shadow', icon: <SquareStack />, label: 'Drop shadow', meta: '24 px' },\n  { id: 'blur', icon: <Droplet />, label: 'Background blur', meta: 'hidden', hidden: true },\n];\n\nconst effectLabels: PropertyStackLabels = {\n  list: 'Effects', hide: n => `Hide ${n}`, show: n => `Show ${n}`, remove: n => `Remove ${n}`, moveUp: n => `Move ${n} up`, moveDown: n => `Move ${n} down`,\n};\n\nconst shadowEditor = (\n  <div className=\"grid grid-cols-2 gap-8\">\n    <NumberField variant=\"solid\" aria-label=\"Shadow X\" label=\"X\" defaultValue={0} suffix=\"px\" />\n    <NumberField variant=\"solid\" aria-label=\"Shadow Y\" label=\"Y\" defaultValue={8} suffix=\"px\" />\n    <NumberField variant=\"solid\" aria-label=\"Shadow blur\" label=\"Blur\" defaultValue={24} min={0} suffix=\"px\" />\n    <NumberField variant=\"solid\" aria-label=\"Shadow spread\" label=\"Spread\" defaultValue={0} suffix=\"px\" />\n  </div>\n);\n\nconst panel = (children: ReactNode) => (\n  <div role=\"region\" aria-label=\"Inspector\" className=\"w-full overflow-clip rounded-md bg-surface text-text shadow-3\">{children}</div>\n);\n\npanel(\n  <PropertyStack\n    kind=\"effect\" title=\"Effects\" items={effects} labels={{ ...effectLabels, add: 'Add effect' }} defaultOpenItem=\"shadow\"\n    detail={item => (item.id === 'shadow' ? shadowEditor : null)}\n  />,\n)"
         },
         {
           "id": "row-sizes",
           "title": "Row sizes",
-          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', mono: true, meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', checker: true, label: '2B1D14', mono: true, meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\n<div className=\"grid gap-12\">\n  {(['xs', 'sm', 'md', 'lg'] as const).map(size => <PropertyStack key={size} size={size} labels={labels} items={items.slice(0, 2)} />)}\n</div>"
+          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', checker: true, label: '2B1D14', meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\n<div className=\"grid gap-12\">\n  {(['xs', 'sm', 'md', 'lg'] as const).map(size => <PropertyStack key={size} size={size} labels={labels} items={items.slice(0, 2)} />)}\n</div>"
         },
         {
           "id": "effects-stack-editing-effect",
           "title": "Effect stack · editing an effect",
-          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', mono: true, meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', checker: true, label: '2B1D14', mono: true, meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\nconst effects: PropertyItem[] = [\n  { id: 'shadow', icon: <SquareStack />, label: 'Drop shadow', meta: '24 px' },\n  { id: 'blur', icon: <Droplet />, label: 'Background blur', meta: 'hidden', hidden: true },\n];\n\nconst effectLabels: PropertyStackLabels = {\n  list: 'Effects', hide: n => `Hide ${n}`, show: n => `Show ${n}`, remove: n => `Remove ${n}`, moveUp: n => `Move ${n} up`, moveDown: n => `Move ${n} down`,\n};\n\n<PropertyStack kind=\"effect\" items={effects} labels={effectLabels} selected=\"shadow\" onSelect={() => undefined} />"
+          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', checker: true, label: '2B1D14', meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\nconst effects: PropertyItem[] = [\n  { id: 'shadow', icon: <SquareStack />, label: 'Drop shadow', meta: '24 px' },\n  { id: 'blur', icon: <Droplet />, label: 'Background blur', meta: 'hidden', hidden: true },\n];\n\nconst effectLabels: PropertyStackLabels = {\n  list: 'Effects', hide: n => `Hide ${n}`, show: n => `Show ${n}`, remove: n => `Remove ${n}`, moveUp: n => `Move ${n} up`, moveDown: n => `Move ${n} down`,\n};\n\n<PropertyStack kind=\"effect\" items={effects} labels={effectLabels} selected=\"shadow\" onSelect={() => undefined} />"
         }
       ]
     },
@@ -31862,26 +30863,11 @@
       ],
       "el": "ol",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "accent",
-          "required": false,
-          "description": "Colour of the 2px landing line while dragging (default accent) and of soft / outline rows.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
         "variant": {
           "type": "'solid' | 'soft' | 'outline' | 'ghost'",
           "default": "ghost",
           "required": false,
-          "description": "Row emphasis, set on the list: ghost = no fill until hover (default); soft = tone soft rows; outline = a 1px tone border edge; solid = raised control rows with the control edge.",
+          "description": "Row emphasis, set on the list: ghost = no fill until hover (default); soft = muted rows; outline = a 1px border edge; solid = raised control rows with the control edge.",
           "values": [
             "solid",
             "soft",
@@ -32044,26 +31030,11 @@
               "lg"
             ]
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "accent",
-            "required": false,
-            "description": "Colour of the 2px landing line while dragging (default accent) and of soft / outline rows.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
-          },
           "variant": {
             "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
             "default": "ghost",
             "required": false,
-            "description": "Row emphasis, set on the list: ghost = no fill until hover (default); soft = tone soft rows; outline = a 1px tone border edge; solid = raised control rows with the control edge.",
+            "description": "Row emphasis, set on the list: ghost = no fill until hover (default); soft = muted rows; outline = a 1px border edge; solid = raised control rows with the control edge.",
             "values": [
               "solid",
               "soft",
@@ -32103,19 +31074,6 @@
         }
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "accent",
-          "description": "Colour of the 2px landing line while dragging (default accent) and of soft / outline rows."
-        },
         "variant": {
           "values": [
             "solid",
@@ -32124,7 +31082,7 @@
             "ghost"
           ],
           "default": "ghost",
-          "description": "Row emphasis, set on the list: ghost = no fill until hover (default); soft = tone soft rows; outline = a 1px tone border edge; solid = raised control rows with the control edge."
+          "description": "Row emphasis, set on the list: ghost = no fill until hover (default); soft = muted rows; outline = a 1px border edge; solid = raised control rows with the control edge."
         },
         "radius": {
           "values": [
@@ -32212,7 +31170,7 @@
         {
           "id": "reading-order",
           "title": "Reading order",
-          "code": "<ReadingOrder aria-label=\"Screen reader order\">\n  <ReadingOrderItem itemId=\"plan\">Plan name · Pro</ReadingOrderItem>\n  <ReadingOrderItem itemId=\"price\">Price · $24 / month</ReadingOrderItem>\n  <ReadingOrderItem itemId=\"badge\" warning note=\"Reads after price\">Popular badge</ReadingOrderItem>\n  <ReadingOrderItem itemId=\"features\">Feature list · 3 items</ReadingOrderItem>\n  <ReadingOrderItem itemId=\"cta\">Upgrade to Pro</ReadingOrderItem>\n</ReadingOrder>"
+          "code": "<ReadingOrder aria-label=\"Screen reader order\">\n  <ReadingOrderItem itemId=\"plan\">Plan name, Pro</ReadingOrderItem>\n  <ReadingOrderItem itemId=\"price\">Price, $24 / month</ReadingOrderItem>\n  <ReadingOrderItem itemId=\"badge\" warning note=\"Reads after price\">Popular badge</ReadingOrderItem>\n  <ReadingOrderItem itemId=\"features\">Feature list, 3 items</ReadingOrderItem>\n  <ReadingOrderItem itemId=\"cta\">Upgrade to Pro</ReadingOrderItem>\n</ReadingOrder>"
         }
       ]
     },
@@ -32264,78 +31222,6 @@
       ],
       "el": "div",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "accent",
-          "required": false,
-          "description": "Colour of the line (default accent): the tone border colour on hover, the tone solid on keyboard focus and drag.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
-        "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
-          "default": "ghost",
-          "required": false,
-          "description": "How much line shows at rest: ghost = none at rest, the tone border on hover, the tone solid on focus / drag (default); soft = the tone soft line (border on hover); outline = the tone border-strong line; solid = the tone solid line at all times. Disabled draws no line in every variant.",
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
-        "radius": {
-          "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
-          "default": "full",
-          "required": false,
-          "description": "Radius of the line; unset keeps full.",
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "default": "none",
-          "required": false,
-          "description": "Elevation of the line; unset is flat.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ]
-        },
-        "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
-          "default": "md",
-          "required": false,
-          "description": "Steps the hit strip (4, 6, 8, 12 px) and the line thickness (1, 1.5, 2, 3 px); md is today.",
-          "values": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
         "value": {
           "type": "number",
           "required": false,
@@ -32469,25 +31355,6 @@
               "vertical"
             ]
           },
-          "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
-            "default": "full",
-            "required": false,
-            "description": "Radius of the line; unset keeps full.",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
-            ]
-          },
           "resetValue": {
             "type": "number",
             "required": false,
@@ -32499,125 +31366,20 @@
             "required": false,
             "description": "The panel grows toward the handle instead of away from it, so the direction flips: for a right-hand panel (handle on its left edge) dragging or pressing left grows it. Vertical: ArrowLeft / drag left grows. Horizontal: ArrowUp / drag up grows."
           },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "default": "none",
-            "required": false,
-            "description": "Elevation of the line; unset is flat.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
-          },
-          "size": {
-            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "md",
-            "required": false,
-            "description": "Steps the hit strip (4, 6, 8, 12 px) and the line thickness (1, 1.5, 2, 3 px); md is today.",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
           "step": {
             "type": "number",
             "default": 8,
             "required": false,
             "description": "Arrow-key step in px."
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "accent",
-            "required": false,
-            "description": "Colour of the line (default accent): the tone border colour on hover, the tone solid on keyboard focus and drag.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
-          },
           "value": {
             "type": "number",
             "required": false,
             "description": "Controlled size in px."
-          },
-          "variant": {
-            "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "ghost",
-            "required": false,
-            "description": "How much line shows at rest: ghost = none at rest, the tone border on hover, the tone solid on focus / drag (default); soft = the tone soft line (border on hover); outline = the tone border-strong line; solid = the tone solid line at all times. Disabled draws no line in every variant.",
-            "values": [
-              "solid",
-              "soft",
-              "outline",
-              "ghost"
-            ]
           }
         }
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "accent",
-          "description": "Colour of the line (default accent): the tone border colour on hover, the tone solid on keyboard focus and drag."
-        },
-        "variant": {
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "ghost",
-          "description": "How much line shows at rest: ghost = none at rest, the tone border on hover, the tone solid on focus / drag (default); soft = the tone soft line (border on hover); outline = the tone border-strong line; solid = the tone solid line at all times. Disabled draws no line in every variant."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ],
-          "default": "full",
-          "description": "Radius of the line; unset keeps full."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Elevation of the line; unset is flat."
-        },
         "orientation": {
           "values": [
             "vertical",
@@ -32626,15 +31388,6 @@
           "default": "vertical",
           "description": "Orientation of the bar itself (the aria-orientation value). vertical: a vertical bar that resizes a width. horizontal: a horizontal bar that resizes a height."
         }
-      },
-      "sizes": {
-        "values": [
-          "xs",
-          "sm",
-          "md",
-          "lg"
-        ],
-        "default": "md"
       },
       "parts": [],
       "events": {
@@ -32681,7 +31434,7 @@
       "examples": [
         {
           "id": "edges",
-          "title": "Resize handle · edges",
+          "title": "Resize handle, edges",
           "code": "const toFormatter = (f: Props['formatValueText']): ResizeHandleProps['formatValueText'] =>\n  typeof f === 'string' ? (new Function(`return (${f})`)() as (v: number) => string) : f;\n\nconst frames = {\n  vertical: { block: 'absolute inset-y-0 left-0 w-160 bg-surface', handle: 'absolute inset-y-0 left-160 -ml-4' },\n  verticalReverse: { block: 'absolute inset-y-0 right-0 w-160 bg-surface', handle: 'absolute inset-y-0 right-160 -mr-4' },\n  horizontal: { block: 'absolute inset-x-0 top-0 h-96 bg-surface', handle: 'absolute inset-x-0 top-96 -mt-4' },\n  horizontalReverse: { block: 'absolute inset-x-0 bottom-0 h-96 bg-surface', handle: 'absolute inset-x-0 bottom-96 -mb-4' },\n} as const;\n\nfunction Stage({ frameClass = 'w-320', ...p }: Props & { frameClass?: string }) {\n  const horizontal = p.orientation === 'horizontal';\n  const f = frames[`${horizontal ? 'horizontal' : 'vertical'}${p.reverse ? 'Reverse' : ''}` as keyof typeof frames];\n  const { formatValueText, className: handleClass, ...rest } = p;\n  return (\n    <div className={`relative h-200 rounded-md bg-bg-sunken ${frameClass}`}>\n      <div className={f.block} />\n      <ResizeHandle\n        min={240}\n        max={480}\n        label=\"Panel width\"\n        {...rest}\n        formatValueText={toFormatter(formatValueText)}\n        className={`${f.handle} ${handleClass ?? ''}`}\n      />\n    </div>\n  );\n}\n\n<div className=\"flex flex-wrap items-start gap-24\">\n  <Stage defaultValue={320} className=\"*:bg-surface-inverse\" />\n  <Stage orientation=\"horizontal\" min={120} max={400} defaultValue={200} label=\"Panel height\" className=\"shadow-focus\" />\n</div>"
         }
       ]
@@ -33951,64 +32704,29 @@
       ],
       "el": "div",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
-          "required": false,
-          "description": "Hue of the line: neutral (default) uses the border family; a hue uses its own slots (see variant).",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
         "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+          "type": "'solid' | 'soft' | 'outline'",
           "default": "solid",
           "required": false,
-          "description": "Line strength: solid = the default line (border.default; a hue: its solid 9); soft = lighter (border.subtle; a hue: its soft 3); outline = stronger (border.strong; a hue: its border 6); ghost = no line, spacing only (a label stays).",
+          "description": "Line strength: solid = the default line (border.default); soft = lighter (border.subtle); outline = stronger (border.strong).",
           "values": [
             "solid",
             "soft",
-            "outline",
-            "ghost"
+            "outline"
           ]
         },
-        "radius": {
-          "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
+        "spacing": {
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "none",
           "required": false,
-          "description": "Line ends; unset is square. full rounds a thick (lg) line.",
+          "description": "Space kept on both sides across the line (margin above and below a horizontal rule, left and right of a vertical one): none 0, xs 4, sm 8, md 12, lg 16, xl 24 px.",
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "default": "none",
-          "required": false,
-          "description": "Line elevation (smallest effect: a shadow under the rule); unset is flat.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
+            "xl"
           ]
         },
         "size": {
@@ -34068,39 +32786,6 @@
               "vertical"
             ]
           },
-          "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
-            "default": "none",
-            "required": false,
-            "description": "Line ends; unset is square. full rounds a thick (lg) line.",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
-            ]
-          },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "default": "none",
-            "required": false,
-            "description": "Line elevation (smallest effect: a shadow under the rule); unset is flat.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
-          },
           "size": {
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
@@ -34113,87 +32798,42 @@
               "lg"
             ]
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
+          "spacing": {
+            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+            "default": "none",
             "required": false,
-            "description": "Hue of the line: neutral (default) uses the border family; a hue uses its own slots (see variant).",
+            "description": "Space kept on both sides across the line (margin above and below a horizontal rule, left and right of a vertical one): none 0, xs 4, sm 8, md 12, lg 16, xl 24 px.",
             "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
+              "none",
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl"
             ]
           },
           "variant": {
-            "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
+            "type": "\"solid\" | \"soft\" | \"outline\"",
             "default": "solid",
             "required": false,
-            "description": "Line strength: solid = the default line (border.default; a hue: its solid 9); soft = lighter (border.subtle; a hue: its soft 3); outline = stronger (border.strong; a hue: its border 6); ghost = no line, spacing only (a label stays).",
+            "description": "Line strength: solid = the default line (border.default); soft = lighter (border.subtle); outline = stronger (border.strong).",
             "values": [
               "solid",
               "soft",
-              "outline",
-              "ghost"
+              "outline"
             ]
           }
         }
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Hue of the line: neutral (default) uses the border family; a hue uses its own slots (see variant)."
-        },
         "variant": {
           "values": [
             "solid",
             "soft",
-            "outline",
-            "ghost"
+            "outline"
           ],
           "default": "solid",
-          "description": "Line strength: solid = the default line (border.default; a hue: its solid 9); soft = lighter (border.subtle; a hue: its soft 3); outline = stronger (border.strong; a hue: its border 6); ghost = no line, spacing only (a label stays)."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ],
-          "default": "none",
-          "description": "Line ends; unset is square. full rounds a thick (lg) line."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Line elevation (smallest effect: a shadow under the rule); unset is flat."
+          "description": "Line strength: solid = the default line (border.default); soft = lighter (border.subtle); outline = stronger (border.strong)."
         },
         "orientation": {
           "values": [
@@ -34202,6 +32842,18 @@
           ],
           "default": "horizontal",
           "description": "vertical stretches to the height of its flex row (align-self: stretch)."
+        },
+        "spacing": {
+          "values": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": "none",
+          "description": "Space kept on both sides across the line: above and below a horizontal rule, left and right of a vertical one. none 0, xs 4, sm 8, md 12, lg 16, xl 24 px."
         }
       },
       "sizes": {
@@ -34234,6 +32886,11 @@
       ],
       "usedBy": [],
       "examples": [
+        {
+          "id": "spacing",
+          "title": "Spacing",
+          "code": "<div className=\"grid w-240 max-w-full rounded-md bg-surface p-12 text-small\">\n  <span>Above</span><Separator spacing=\"md\" /><span>Between, md spacing</span><Separator spacing=\"xl\" variant=\"soft\" /><span>Below, xl spacing</span>\n</div>"
+        },
         {
           "id": "separator-and-spinner",
           "title": "Separator & spinner",
@@ -35974,7 +34631,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Row height and label type: xs control-lg / ui-xs, sm field-compact-sm / ui-sm, md field-compact-md 36 / ui-sm (default), lg field-compact-lg / ui-md. Mono titles keep mono-md.",
+          "description": "Row height and label type: xs control-lg / ui-xs, sm field-compact-sm / ui-sm, md field-compact-md 36 / ui-sm (default), lg field-compact-lg / ui-md.",
           "values": [
             "xs",
             "sm",
@@ -36065,12 +34722,6 @@
           "required": true,
           "description": "Row name."
         },
-        "mono": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "Draw the title in mono (token paths and hex)."
-        },
         "meta": {
           "type": "ReactNode",
           "required": false,
@@ -36145,12 +34796,6 @@
             "type": "ReactNode",
             "required": false,
             "description": "Quiet detail after the title."
-          },
-          "mono": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Draw the title in mono (token paths and hex)."
           },
           "moveDownDisabled": {
             "type": "boolean",
@@ -36247,7 +34892,7 @@
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Row height and label type: xs control-lg / ui-xs, sm field-compact-sm / ui-sm, md field-compact-md 36 / ui-sm (default), lg field-compact-lg / ui-md. Mono titles keep mono-md.",
+            "description": "Row height and label type: xs control-lg / ui-xs, sm field-compact-sm / ui-sm, md field-compact-md 36 / ui-sm (default), lg field-compact-lg / ui-md.",
             "values": [
               "xs",
               "sm",

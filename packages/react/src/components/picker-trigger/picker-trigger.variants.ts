@@ -10,8 +10,8 @@ export type PickerTriggerSize = Exclude<Size2, 'xl'>;
  * never changes the fill (owner 2026-11-27): the trigger keeps its face and edge and adds the focus ring (--cs-focus). Open
  * (data-state=open) gets the same ring while the popup is open. Hover steps a neutral edge to border.strong. Invalid is the
  * danger edge, and disabled is a colour (surface.muted fill, disabled text, subtle edge), not opacity.
- * variant: outline (default) and solid are the field face with the tone edge (neutral: border); soft is the sunken well of an
- * inspector row, no edge, with the tone wash (neutral: sunken); ghost has no face or edge until hover.
+ * variant: outline (default) and solid are the field face with the border edge; soft is the sunken well of an
+ * inspector row, no edge; ghost has no face or edge until hover; bare has neither (a wrapper brings the look).
  */
 export const pickerTriggerVariants = cva([
   // group: the indicator turns on data-state=open (dropdown indicator).
@@ -23,7 +23,6 @@ export const pickerTriggerVariants = cva([
   'disabled:[&_[data-slot^=picker-trigger-]]:text-text-disabled',
 ], {
   variants: {
-    tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     // bare: no face and no edge of its own; a wrapper that brings the field look (Select) takes it.
     variant: { solid: '', outline: '', soft: '', ghost: '', bare: '' },
     size: {
@@ -33,12 +32,8 @@ export const pickerTriggerVariants = cva([
     radius: radius2Class,
   },
   compoundVariants: [
-    // outline and solid: focus and open keep the tone's edge (hover too, when focused or open) and add the ring; the fill stays.
-    { variant: ['solid', 'outline'], tone: 'neutral', className: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] hover:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] data-[state=open]:hover:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]' },
-    { variant: ['solid', 'outline'], tone: 'success', className: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-success-edge),var(--cs-focus)] hover:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-success-edge),var(--cs-focus)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-success-edge),var(--cs-focus)] data-[state=open]:hover:shadow-[inset_0_0_0_1px_var(--cs-color-success-edge),var(--cs-focus)]' },
-    { variant: ['solid', 'outline'], tone: 'warning', className: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge),var(--cs-focus)] hover:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge),var(--cs-focus)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge),var(--cs-focus)] data-[state=open]:hover:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge),var(--cs-focus)]' },
-    { variant: ['solid', 'outline'], tone: 'danger', className: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)] hover:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)] data-[state=open]:hover:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]' },
-    { variant: ['solid', 'outline'], tone: 'info', className: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-info-edge),var(--cs-focus)] hover:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-info-edge),var(--cs-focus)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-info-edge),var(--cs-focus)] data-[state=open]:hover:shadow-[inset_0_0_0_1px_var(--cs-color-info-edge),var(--cs-focus)]' },
+    // outline and solid: focus and open keep the edge (hover too, when focused or open) and add the ring; the fill stays.
+    { variant: ['solid', 'outline'], className: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] hover:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] data-[state=open]:hover:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]' },
     // soft: the inspector well. The glyph rules are (0,2,1)+ and beat the leading span's own 16px tertiary icon.
     {
       variant: 'soft',
@@ -48,12 +43,8 @@ export const pickerTriggerVariants = cva([
         '[&_[data-slot=picker-trigger-leading]_svg]:size-icon-sm',
       ],
     },
-    { variant: 'soft', tone: 'neutral', className: 'bg-bg-sunken' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-wash hover:bg-success-wash' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash hover:bg-warning-wash' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash hover:bg-danger-wash' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-wash hover:bg-info-wash' },
+    { variant: 'soft', className: 'bg-bg-sunken' },
     { variant: 'ghost', className: 'bg-transparent shadow-none hover:bg-fill-hover focus-visible:shadow-focus data-[state=open]:shadow-focus' },
   ],
-  defaultVariants: { tone: 'neutral', variant: 'outline', size: 'md' },
+  defaultVariants: { variant: 'outline', size: 'md' },
 });

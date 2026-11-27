@@ -3,7 +3,7 @@ import * as Popover from '@radix-ui/react-popover';
 import { Calendar as CalendarIcon } from '../../icons/index.ts';
 import { useRef, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius2, Size, Tone2, Variant } from '../../lib/common-props.ts';
+import type { Radius2, Shadow, Size, Variant } from '../../lib/common-props.ts';
 import { formatValue, parseIso, type DateValue } from '../../lib/calendar-date.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
@@ -32,8 +32,8 @@ export interface DatePickerProps extends Omit<ComponentProps<'div'>, 'defaultVal
   disabled?: boolean;
   invalid?: boolean;
   /**
-   * Range length after a complete range in the trigger, in tertiary after a middle dot (“· 7 days”). Receives the day
-   * count (both ends included). Default: “N days” (“1 day”); false hides it.
+   * Range length after a complete range, at the right end of the trigger just left of the chevron, in tertiary
+   * (“7 days”). Receives the day count (both ends included). Default: “N days” (“1 day”); false hides it.
    */
   formatRangeLength?: ((days: number) => ReactNode) | false | undefined;
   /** Form field name (ISO value; a range posts name-from / name-to). */
@@ -42,10 +42,10 @@ export interface DatePickerProps extends Omit<ComponentProps<'div'>, 'defaultVal
   inline?: boolean;
   onValueChange?: (value: DateValue) => void;
   onOpenChange?: (open: boolean) => void;
-  /** Colour family of the trigger (PickerTrigger tone). */
-  tone?: Tone2 | undefined;
   /** Emphasis of the trigger (PickerTrigger variant); outline is the field look. */
   variant?: Variant | undefined;
+  /** Elevation of the calendar panel (the floating popup); unset keeps the panel's own elevation. */
+  shadow?: Shadow | undefined;
   /** Corner radius of the trigger; unset keeps the field corner (md). */
   radius?: Radius2 | undefined;
   /** Trigger height step (PickerTrigger size); also the gap to the inline panel (xs 8, sm 12, md and lg 16). */
@@ -55,7 +55,7 @@ export interface DatePickerProps extends Omit<ComponentProps<'div'>, 'defaultVal
 /** Field-looking trigger that opens a Calendar panel. Wrap in Field for the label. */
 export function DatePicker({
   mode = 'range', value, defaultValue, open, defaultOpen, placeholder = 'Select a date', shortcuts, today, disabled, invalid, name, inline = false, formatRangeLength = defaultRangeLength,
-  onValueChange, onOpenChange, tone, variant, radius, size: sizeProp, className, onKeyDown, ...props
+  onValueChange, onOpenChange, variant, radius, shadow, size: sizeProp, className, onKeyDown, ...props
 }: DatePickerProps) {
   const field = useFieldContext();
   const size = sizeProp ?? field?.size;
@@ -80,17 +80,18 @@ export function DatePicker({
 
   const trigger = (
     <PickerTrigger
-      ref={triggerRef} data-slot="date-picker-trigger" tone={tone} variant={variant} radius={radius} size={size} indicator="dropdown" leading={<CalendarIcon />} placeholder={placeholder}
+      ref={triggerRef} data-slot="date-picker-trigger" variant={variant} radius={radius} size={size} indicator="dropdown" leading={<CalendarIcon />} placeholder={placeholder}
+      trailing={text && length != null ? <span data-slot="date-picker-length" className={datePickerLengthVariants()}>{length}</span> : undefined}
       open={isOpen} invalid={invalid ?? field?.invalid} disabled={disabled ?? field?.disabled} id={field?.id}
       aria-haspopup="dialog" aria-describedby={field?.describedBy}
       aria-labelledby={field ? `${field.id}-label ${field.id}` : undefined}
       onClick={inline ? () => setOpen(!isOpen) : undefined}
     >
-      {text ? <>{text}{length != null && <span data-slot="date-picker-length" className={datePickerLengthVariants()}>{' · '}{length}</span>}</> : undefined}
+      {text || undefined}
     </PickerTrigger>
   );
   const calendar = (extra: Partial<CalendarProps> & { 'data-state'?: string } = {}) => (
-    <Calendar mode={mode} value={val ?? undefined} today={today} shortcuts={shortcuts} onValueChange={choose} {...extra} />
+    <Calendar mode={mode} value={val ?? undefined} today={today} shortcuts={shortcuts} onValueChange={choose} {...(shadow !== undefined ? { shadow } : {})} {...extra} />
   );
   const label = mode === 'single' ? 'Choose a date' : 'Choose dates';
   const hidden = name && (range

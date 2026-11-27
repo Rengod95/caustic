@@ -4,12 +4,12 @@ import { cn } from '../../lib/cn.ts';
 import type { CommonProps, Size } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
-import { buttonGroupSeparatorVariants, buttonGroupVariants, type ButtonGroupVariantProps } from './button-group.variants.ts';
+import { buttonGroupSeparatorVariants, buttonGroupVariants } from './button-group.variants.ts';
 
 const GroupCtx = createContext<{ size: Size }>({ size: 'md' });
 
-/** Common props: variant / tone / radius / shadow style the track; size steps the items and the separator. */
-export interface ButtonGroupProps extends ComponentProps<'div'>, ButtonGroupVariantProps, CommonProps {
+/** Common props: variant / radius style the track; size steps the items and the separator. */
+export interface ButtonGroupProps extends ComponentProps<'div'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
   /** Names the group (aria-label), e.g. "Align". */
   'aria-label'?: string;
   /** IconButton or Button elements, with ButtonGroupSeparator between runs. */
@@ -20,7 +20,7 @@ export interface ButtonGroupProps extends ComponentProps<'div'>, ButtonGroupVari
  * Inset track holding a row of plain actions (IconButtons or Buttons). It keeps no state: each item runs its own
  * action. For a row of toggles use ToggleGroup; for one choice among modes use SegmentedControl.
  */
-export function ButtonGroup({ density, tone, variant, radius, shadow, size, className, children, ...props }: ButtonGroupProps) {
+export function ButtonGroup({ variant, radius, size, className, children, ...props }: ButtonGroupProps) {
   const step = size ?? 'md';
   // Items take the group slot and, unless they set their own, the group size. Wrapped items (a Tooltip around an
   // IconButton) keep their own size and still get the track's hover through the direct-child rule.
@@ -35,8 +35,7 @@ export function ButtonGroup({ density, tone, variant, radius, shadow, size, clas
       <div
         data-slot="button-group"
         role="group"
-        data-density={density ?? 'regular'}
-        className={cn(buttonGroupVariants({ density, tone, variant, radius, shadow }), className)}
+        className={cn(buttonGroupVariants({ variant, radius }), className)}
         {...props}
       >
         {items}

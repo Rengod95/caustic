@@ -7,6 +7,11 @@ export default defineFixture({
   id: 'separator',
   render: props => <div className="flex h-control-md w-240 items-center"><Separator decorative={false} {...props} /></div>,
   examples: {
+    spacing: () => (
+      <div className="grid w-240 max-w-full rounded-md bg-surface p-12 text-small">
+        <span>Above</span><Separator spacing="md" /><span>Between, md spacing</span><Separator spacing="xl" variant="soft" /><span>Below, xl spacing</span>
+      </div>
+    ),
     'separator-and-spinner': () => (
       <div className="grid gap-14">
         <Separator />

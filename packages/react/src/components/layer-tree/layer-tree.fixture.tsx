@@ -37,7 +37,7 @@ export default defineFixture({
     return (
       <LayerTree {...labels} aria-label="Layers" defaultValue={['price', 'button-primary']} dragLabel="Badge" dragIcon={<Component />} {...rest}>
         <LayerTreeItem itemId="frame" depth={0} icon={<Frame />} label="Pricing / Desktop" expandable open selected={selected} secondary={secondary} invisible={invisible} locked={locked} component={component} drop={drop} />
-        <LayerTreeItem itemId="cards" depth={1} icon={<Rows3 />} label="Cards" expandable open caption="auto · 12" />
+        <LayerTreeItem itemId="cards" depth={1} icon={<Rows3 />} label="Cards" expandable open caption="auto, 12" />
         <LayerTreeItem itemId="starter" depth={2} icon={<Square />} label="Starter" expandable />
         <LayerTreeItem itemId="pro" depth={2} icon={<Square />} label="Pro" expandable open />
         <LayerTreeItem itemId="button-primary" depth={3} icon={<Component />} label="Button / Primary" tag="Instance" />
@@ -54,7 +54,7 @@ export default defineFixture({
         <Input variant="soft" size="xs" prefix={<Search aria-hidden className="size-icon-sm" />} placeholder="Filter layers" aria-label="Filter layers" />
         <LayerTree {...labels} aria-label="Layers" dragLabel="Badge" dragIcon={<Component />} style={ghostAt}>
           <LayerTreeItem itemId="frame" depth={0} icon={<Frame />} label="Pricing / Desktop" expandable open />
-          <LayerTreeItem itemId="cards" depth={1} icon={<Rows3 />} label="Cards" expandable open caption="auto · 12" />
+          <LayerTreeItem itemId="cards" depth={1} icon={<Rows3 />} label="Cards" expandable open caption="auto, 12" />
           <LayerTreeItem itemId="starter" depth={2} icon={<Square />} label="Starter" expandable drop="before" />
           <LayerTreeItem itemId="pro" depth={2} icon={<Square />} label="Pro" expandable open drop="inside" />
           <LayerTreeItem itemId="button-primary" depth={3} icon={<Component />} label="Button / Primary" tag="Instance" selected />
@@ -67,7 +67,7 @@ export default defineFixture({
     layers: () => (
       <LayerTree {...labels} aria-label="Layers">
         <LayerTreeItem itemId="frame" depth={0} icon={<Frame />} label="Pricing / Desktop" expandable open />
-        <LayerTreeItem itemId="cards" depth={1} icon={<LayoutGrid />} label="Cards" expandable open caption="auto · 12" />
+        <LayerTreeItem itemId="cards" depth={1} icon={<LayoutGrid />} label="Cards" expandable open caption="auto, 12" />
         <LayerTreeItem itemId="starter" depth={2} icon={<Square />} label="Starter" expandable />
         <LayerTreeItem itemId="pro" depth={2} icon={<Square />} label="Pro" expandable open />
         <LayerTreeItem itemId="button-primary" depth={3} icon={<Component />} label="Button / Primary" selected end={<Eye />} />

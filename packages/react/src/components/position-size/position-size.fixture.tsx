@@ -42,7 +42,7 @@ export default defineFixture({
         <section className="grid content-start gap-8 border-b border-border-subtle p-12">
           <div className="flex items-center justify-between text-caption font-medium text-text-tertiary uppercase">
             <span>Frame</span>
-            <ButtonGroup density="tight" aria-label="Align">
+            <ButtonGroup size="sm" aria-label="Align">
               <IconButton label="Align left"><AlignStartVertical /></IconButton>
               <IconButton label="Align center"><AlignCenterVertical /></IconButton>
               <IconButton label="Align right"><AlignEndVertical /></IconButton>

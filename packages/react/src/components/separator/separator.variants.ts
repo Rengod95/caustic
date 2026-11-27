@@ -1,30 +1,25 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
-// Common props (owner 2026-10-26). The line carries them (the root on a plain rule, the two lines on a labelled one):
-//   variant  solid = the default line (neutral: border.default, today; a hue: its solid 9); soft = a lighter line
-//            (border.subtle; a hue: its soft 3); outline = a stronger line (border.strong; a hue: its border 6);
-//            ghost = no line (spacing only; a label stays)
-//   tone     the hue of that line
-//   size     line thickness (xs 0.5px, sm and md 1px = today, lg 2px) and the label type and gap
-//   radius   the line ends (none by default; full rounds a thick line); shadow is the line's elevation (flat by default)
+// A layout primitive: it always stretches to its container (horizontal = the full width, vertical = the full height of the
+// flex or grid row it sits in). The look axes are only the line strength and thickness; there is no tone, radius or shadow.
+//   variant  solid = the default line (border.default); soft = a lighter line (border.subtle); outline = a stronger line
+//            (border.strong)
+//   size     line thickness (xs 0.5px, sm and md 1px, lg 2px) and the label type and gap
+//   spacing  the space kept on both sides across the line (above and below a horizontal rule, left and right of a vertical one):
+//            none 0, xs 4, sm 8, md 12, lg 16, xl 24
 export const separatorVariants = cva('shrink-0', {
   variants: {
     orientation: {
       horizontal: 'w-full',
-      vertical: 'self-stretch',
+      vertical: 'h-full self-stretch',
     },
     labeled: {
       true: 'h-auto flex items-center bg-transparent font-normal text-text-tertiary',
       false: '',
     },
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-    variant: { solid: '', soft: '', outline: '', ghost: 'bg-transparent' },
-    radius: {
-      none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
-      xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
-    },
-    shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
+    variant: { solid: '', soft: '', outline: '' },
     size: { xs: '', sm: '', md: '', lg: '' },
+    spacing: { none: '', xs: '', sm: '', md: '', lg: '', xl: '' },
   },
   compoundVariants: [
     { orientation: 'horizontal', labeled: false, size: 'xs', className: 'h-[0.5px]' },
@@ -37,62 +32,30 @@ export const separatorVariants = cva('shrink-0', {
     { labeled: true, size: 'sm', className: 'gap-8 text-caption' },
     { labeled: true, size: 'md', className: 'gap-12 text-small font-medium' },
     { labeled: true, size: 'lg', className: 'gap-16 text-body' },
-    { labeled: false, variant: 'solid', tone: 'neutral', className: 'bg-border' },
-    { labeled: false, variant: 'solid', tone: 'accent', className: 'bg-surface-inverse' },
-    { labeled: false, variant: 'solid', tone: 'success', className: 'bg-success-solid' },
-    { labeled: false, variant: 'solid', tone: 'warning', className: 'bg-warning-solid' },
-    { labeled: false, variant: 'solid', tone: 'danger', className: 'bg-danger-solid' },
-    { labeled: false, variant: 'solid', tone: 'info', className: 'bg-info-solid' },
-    { labeled: false, variant: 'solid', tone: 'agent', className: 'bg-surface-inverse' },
-    { labeled: false, variant: 'soft', tone: 'neutral', className: 'bg-border-subtle' },
-    { labeled: false, variant: 'soft', tone: 'accent', className: 'bg-surface-muted' },
-    { labeled: false, variant: 'soft', tone: 'success', className: 'bg-success-wash' },
-    { labeled: false, variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
-    { labeled: false, variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
-    { labeled: false, variant: 'soft', tone: 'info', className: 'bg-info-wash' },
-    { labeled: false, variant: 'soft', tone: 'agent', className: 'bg-surface-muted' },
-    { labeled: false, variant: 'outline', tone: 'neutral', className: 'bg-border-strong' },
-    { labeled: false, variant: 'outline', tone: 'accent', className: 'bg-border' },
-    { labeled: false, variant: 'outline', tone: 'success', className: 'bg-success-edge' },
-    { labeled: false, variant: 'outline', tone: 'warning', className: 'bg-warning-edge' },
-    { labeled: false, variant: 'outline', tone: 'danger', className: 'bg-danger-edge' },
-    { labeled: false, variant: 'outline', tone: 'info', className: 'bg-info-edge' },
-    { labeled: false, variant: 'outline', tone: 'agent', className: 'bg-border' },
+    { labeled: false, variant: 'solid', className: 'bg-border' },
+    { labeled: false, variant: 'soft', className: 'bg-border-subtle' },
+    { labeled: false, variant: 'outline', className: 'bg-border-strong' },
+    { orientation: 'horizontal', spacing: 'xs', className: 'my-4' },
+    { orientation: 'horizontal', spacing: 'sm', className: 'my-8' },
+    { orientation: 'horizontal', spacing: 'md', className: 'my-12' },
+    { orientation: 'horizontal', spacing: 'lg', className: 'my-16' },
+    { orientation: 'horizontal', spacing: 'xl', className: 'my-24' },
+    { orientation: 'vertical', spacing: 'xs', className: 'mx-4' },
+    { orientation: 'vertical', spacing: 'sm', className: 'mx-8' },
+    { orientation: 'vertical', spacing: 'md', className: 'mx-12' },
+    { orientation: 'vertical', spacing: 'lg', className: 'mx-16' },
+    { orientation: 'vertical', spacing: 'xl', className: 'mx-24' },
   ],
-  defaultVariants: { orientation: 'horizontal', labeled: false, tone: 'neutral', variant: 'solid', radius: 'none', shadow: 'none', size: 'md' },
+  defaultVariants: { orientation: 'horizontal', labeled: false, variant: 'solid', size: 'md', spacing: 'none' },
 });
 
-/** The two flexible lines either side of a label: the same colour, thickness and ends as a plain rule. */
+/** The two flexible lines either side of a label: the same colour and thickness as a plain rule. */
 export const separatorLineVariants = cva('flex-1', {
   variants: {
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-    variant: { solid: '', soft: '', outline: '', ghost: 'bg-transparent' },
+    variant: { solid: 'bg-border', soft: 'bg-border-subtle', outline: 'bg-border-strong' },
     size: { xs: 'h-[0.5px]', sm: 'h-px', md: 'h-px', lg: 'h-2' },
   },
-  compoundVariants: [
-    { variant: 'solid', tone: 'neutral', className: 'bg-border' },
-    { variant: 'solid', tone: 'accent', className: 'bg-surface-inverse' },
-    { variant: 'solid', tone: 'success', className: 'bg-success-solid' },
-    { variant: 'solid', tone: 'warning', className: 'bg-warning-solid' },
-    { variant: 'solid', tone: 'danger', className: 'bg-danger-solid' },
-    { variant: 'solid', tone: 'info', className: 'bg-info-solid' },
-    { variant: 'solid', tone: 'agent', className: 'bg-surface-inverse' },
-    { variant: 'soft', tone: 'neutral', className: 'bg-border-subtle' },
-    { variant: 'soft', tone: 'accent', className: 'bg-surface-muted' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
-    { variant: 'soft', tone: 'agent', className: 'bg-surface-muted' },
-    { variant: 'outline', tone: 'neutral', className: 'bg-border-strong' },
-    { variant: 'outline', tone: 'accent', className: 'bg-border' },
-    { variant: 'outline', tone: 'success', className: 'bg-success-edge' },
-    { variant: 'outline', tone: 'warning', className: 'bg-warning-edge' },
-    { variant: 'outline', tone: 'danger', className: 'bg-danger-edge' },
-    { variant: 'outline', tone: 'info', className: 'bg-info-edge' },
-    { variant: 'outline', tone: 'agent', className: 'bg-border' },
-  ],
-  defaultVariants: { tone: 'neutral', variant: 'solid', size: 'md' },
+  defaultVariants: { variant: 'solid', size: 'md' },
 });
 
 /** The label reads as a section heading (owner 2026-10-28, proposal A): uppercase with the caption tracking, like a

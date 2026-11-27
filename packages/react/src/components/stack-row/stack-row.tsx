@@ -17,8 +17,6 @@ export interface StackRowProps extends Omit<ComponentProps<'div'>, 'title' | 'hi
   leading?: ReactNode;
   /** Row name. */
   title: ReactNode;
-  /** Draw the title in mono (token paths and hex). */
-  mono?: boolean | undefined;
   /** Quiet detail after the title. */
   meta?: ReactNode;
   /** Compact field in the third column. */
@@ -54,7 +52,7 @@ export interface StackRowProps extends Omit<ComponentProps<'div'>, 'title' | 'hi
 
 /** One line of a paint or effect stack: leading swatch or icon, name and detail, optional compact field, visibility and remove. */
 export function StackRow({
-  actions = 'hover', lead = 'swatch', leading, title, mono = false, meta, control, hidden = false, actionLabel, disabled = false,
+  actions = 'hover', lead = 'swatch', leading, title, meta, control, hidden = false, actionLabel, disabled = false,
   hideLabel, showLabel, removeLabel, moveUpLabel, moveDownLabel, onMoveUp, onMoveDown, moveUpDisabled = false, moveDownDisabled = false, reserved = false,
   onHiddenChange, onRemove, tone, variant, radius, shadow, size, className, ...props
 }: StackRowProps) {
@@ -78,7 +76,7 @@ export function StackRow({
         <span data-slot="stack-row-leading" className={stackRowLeadVariants({ lead })}>{leading}</span>
       ) : <span aria-hidden />}
       <span data-slot="stack-row-label" className={stackRowLabelVariants({ size })}>
-        <span data-slot="stack-row-title" className={stackRowTitleVariants({ mono, size })}>{title}</span>
+        <span data-slot="stack-row-title" className={stackRowTitleVariants({ size })}>{title}</span>
         {meta !== undefined && meta !== null ? <span data-slot="stack-row-meta" className={stackRowMetaVariants()}>{meta}</span> : null}
       </span>
       {control !== undefined && control !== null ? <span data-slot="stack-row-control" className="inline-flex">{control}</span> : <span aria-hidden />}

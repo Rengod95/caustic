@@ -63,15 +63,9 @@ export const stackRowLabelVariants = cva('transition-control flex min-w-0 items-
 
 export const stackRowTitleVariants = cva('truncate font-normal text-text group-data-[state=hidden]/stack-row:text-text-disabled', {
   variants: {
-    mono: { true: 'font-mono text-code-sm', false: '' },
-    size: { xs: '', sm: '', md: '', lg: '' },
+    size: { xs: 'text-caption', sm: 'text-small font-medium', md: 'text-small font-medium', lg: 'text-body font-medium' },
   },
-  compoundVariants: [
-    { mono: false, size: 'xs', className: 'text-caption' },
-    { mono: false, size: ['sm', 'md'], className: 'text-small font-medium' },
-    { mono: false, size: 'lg', className: 'text-body font-medium' },
-  ],
-  defaultVariants: { mono: false, size: 'md' },
+  defaultVariants: { size: 'md' },
 });
 
 // Tabular figures so values like "24 px" do not shift from row to row (owner 2026-10-28, C).

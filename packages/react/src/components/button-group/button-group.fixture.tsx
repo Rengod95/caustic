@@ -24,15 +24,10 @@ export default defineFixture({
   id: 'button-group',
   render: props => <AlignSample {...(props as Partial<ButtonGroupProps>)} />,
   examples: {
-    // align-bar had no example of its own; this one shows its two densities and a row of labelled actions.
-    'align-bar-densities': () => (
+    // align-bar had no example of its own; this one shows the alignment group and a row of labelled actions.
+    'align-bar': () => (
       <div className="grid justify-items-start gap-12">
         <AlignSample />
-        <ButtonGroup density="tight" aria-label="Align">
-          <IconButton label="Align left"><AlignStartVertical /></IconButton>
-          <IconButton label="Align center"><AlignCenterVertical /></IconButton>
-          <IconButton label="Align right"><AlignEndVertical /></IconButton>
-        </ButtonGroup>
         <ButtonGroup aria-label="Edit" size="sm">
           <Button variant="ghost" iconStart={<Scissors />}>Cut</Button>
           <Button variant="ghost" iconStart={<Copy />}>Copy</Button>

@@ -6,8 +6,8 @@ import { PropertyStack, type PropertyItem, type PropertyStackLabels } from './pr
 
 const items: PropertyItem[] = [
   { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },
-  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', mono: true, meta: 'token', opacity: 100 },
-  { id: 'hidden', color: '#2b1d1480', checker: true, label: '2B1D14', mono: true, meta: 'hidden', opacity: 50, hidden: true },
+  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', meta: 'token', opacity: 100 },
+  { id: 'hidden', color: '#2b1d1480', checker: true, label: '2B1D14', meta: 'hidden', opacity: 50, hidden: true },
 ];
 
 const labels: PropertyStackLabels = {

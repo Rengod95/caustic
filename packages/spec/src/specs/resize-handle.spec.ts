@@ -10,16 +10,11 @@ export default defineSpec({
   role: 'separator',
   slots: [
     { name: 'root', el: 'div', role: 'separator', description: 'Focusable strip (tabIndex 0) with role="separator", aria-orientation, aria-valuenow / min / max / valuetext and aria-label. 8px thick across the drag axis, full length along the panel edge, touch-action none, col-resize (vertical) or row-resize (horizontal) cursor. The consumer positions it (typically absolute on the panel edge, half outside).' },
-    { name: 'line', el: 'span', parent: 'root', description: '2px line centred across the strip, full length. Transparent at rest; the tone border colour on hover, the tone solid on keyboard focus and drag. aria-hidden.' },
+    { name: 'line', el: 'span', parent: 'root', description: '2px line centred across the strip, full length. Transparent at rest; the border colour on hover, the ink (surface-inverse) on keyboard focus and drag. aria-hidden.' },
   ],
   variants: {
-    tone: { values: ['neutral', 'accent', 'success', 'warning', 'danger', 'info', 'agent'], default: 'accent', description: 'Colour of the line (default accent): the tone border colour on hover, the tone solid on keyboard focus and drag.' },
-    variant: { values: ['solid', 'soft', 'outline', 'ghost'], default: 'ghost', description: 'How much line shows at rest: ghost = none at rest, the tone border on hover, the tone solid on focus / drag (default); soft = the tone soft line (border on hover); outline = the tone border-strong line; solid = the tone solid line at all times. Disabled draws no line in every variant.' },
-    radius: { values: ['none', '2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', 'full'], default: 'full', description: 'Radius of the line; unset keeps full.' },
-    shadow: { values: ['none', '1', '2', '3', '4', '5'], default: 'none', description: 'Elevation of the line; unset is flat.' },
     orientation: { values: ['vertical', 'horizontal'], default: 'vertical', description: 'Orientation of the bar itself (the aria-orientation value). vertical: a vertical bar that resizes a width. horizontal: a horizontal bar that resizes a height.' },
   },
-  sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
   states: {
     hover: { pseudo: ['hover'] },
     'focus-visible': { pseudo: ['focus', 'focus-visible'] },
@@ -27,11 +22,6 @@ export default defineSpec({
     disabled: { props: { disabled: true } },
   },
   props: {
-    tone: { type: "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'", default: 'accent', description: 'Colour of the line (default accent): the tone border colour on hover, the tone solid on keyboard focus and drag.' },
-    variant: { type: "'solid' | 'soft' | 'outline' | 'ghost'", default: 'ghost', description: 'How much line shows at rest: ghost = none at rest, the tone border on hover, the tone solid on focus / drag (default); soft = the tone soft line (border on hover); outline = the tone border-strong line; solid = the tone solid line at all times. Disabled draws no line in every variant.' },
-    radius: { type: "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'", default: 'full', description: 'Radius of the line; unset keeps full.' },
-    shadow: { type: "'none' | '1' | '2' | '3' | '4' | '5'", default: 'none', description: 'Elevation of the line; unset is flat.' },
-    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Steps the hit strip (4, 6, 8, 12 px) and the line thickness (1, 1.5, 2, 3 px); md is today.' },
     value: { type: 'number', description: 'Controlled size in px.' },
     defaultValue: { type: 'number', description: 'Uncontrolled initial size in px. Defaults to min when omitted.' },
     min: { type: 'number', required: true, description: 'Lowest allowed size in px (aria-valuemin).' },
@@ -59,14 +49,9 @@ export default defineSpec({
     { slot: 'line', when: { orientation: 'vertical' }, expect: { width: 2, radius: 'full' } },
     { slot: 'line', when: { orientation: 'horizontal' }, expect: { height: 2, radius: 'full' } },
     { slot: 'line', expect: { bg: 'transparent' }, note: 'Rest: invisible.' },
-    { slot: 'line', when: { state: 'hover' }, expect: { bg: 'border' }, note: 'Hover is the soft step (the tone border colour), so aiming reads apart from focus and drag (solid). Fades in with duration-quick and ease-out.' },
+    { slot: 'line', when: { state: 'hover' }, expect: { bg: 'border' }, note: 'Hover is the soft step (the border colour), so aiming reads apart from focus and drag (solid). Fades in with duration-quick and ease-out.' },
     { slot: 'line', when: { state: 'focus-visible' }, expect: { bg: 'surface-inverse' } },
     { slot: 'line', when: { state: 'dragging' }, expect: { bg: 'surface-inverse' } },
-    { slot: 'line', when: { variant: 'solid', tone: 'danger' }, expect: { bg: 'danger.solid' } },
-    { slot: 'line', when: { variant: 'outline' }, expect: { bg: 'border-strong' } },
-    { slot: 'line', when: { radius: 'none' }, expect: { radius: 'none' } },
-    { slot: 'line', when: { shadow: '1' }, expect: { shadow: '1' } },
-    { slot: 'root', when: { size: 'lg' }, expect: { width: 12 } },
   ],
   behavior: {
     keyboard: {
@@ -118,7 +103,7 @@ export default defineSpec({
   policies: ['P6', 'P8'],
   composition: { uses: [], radix: [] },
   examples: [
-    { id: 'edges', title: 'Resize handle · edges', doc: 'react#resize-handle-edges' },
+    { id: 'edges', title: 'Resize handle, edges', doc: 'react#resize-handle-edges' },
   ],
   usage: [
     'Baselines: no HTML specimen exists. Example `doc` values use the pseudo page `react#<id>-<example>`; baselines are recorded from the React render with `pnpm baseline:react resize-handle` (source: "react" in baselines/<id>/<example>.json). Example "edges": the fixture frame with a vertical handle on the panel edge forced into the hover state (line visible) beside a second, horizontal handle in the focus-visible state, so both orientations and the visible line are captured.',
