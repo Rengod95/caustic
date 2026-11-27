@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['layout.container'],
   placement: ['transcript'],
   keywords: ['reasoning', 'chain of thought', 'thoughts', 'scratchpad', 'deliberation', 'working'],
-  pairs: ['message', 'tool-call', 'plan'],
+  pairs: ['message', 'tool-call'],
   consider: [
     { id: 'tool-call', when: 'the agent is running a tool rather than reasoning' },
     { id: 'accordion', when: 'the collapsible text is ordinary content, not agent reasoning' },

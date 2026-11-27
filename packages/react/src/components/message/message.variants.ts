@@ -1,10 +1,18 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { subtleEdgeClass } from '../../lib/common-props.ts';
 
-// One turn: a single soft bubble (fill-pressed face, text ink), no edge and no elevation. There is no author, tone or
-// variant: who is speaking is the parent's business (alignment, a name row), not a style of the bubble. size steps the
-// inset and the type; radius is a block radius (no full). Motion: animate-rise on mount.
-export const messageVariants = cva('grid animate-rise gap-8 bg-fill-pressed text-text', {
+// One turn: a single bubble. There is no author or tone: who is speaking is the parent's business (alignment, a name row),
+// not a style of the bubble. variant is the shared D8 look: soft (default) = fill-pressed face, no edge; subtle = soft plus
+// a 1px inside border edge; outline = the surface with a strong 1px edge; solid = the ink face with inverse text. size steps
+// the inset and the type; radius is a block radius (no full). Motion: animate-rise on mount.
+export const messageVariants = cva('grid animate-rise gap-8', {
   variants: {
+    variant: {
+      solid: 'bg-surface-inverse text-text-inverse',
+      soft: 'bg-fill-pressed text-text',
+      subtle: `bg-fill-pressed text-text ${subtleEdgeClass.neutral}`,
+      outline: 'bg-transparent text-text shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]',
+    },
     radius: {
       none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl',
     },
@@ -14,7 +22,7 @@ export const messageVariants = cva('grid animate-rise gap-8 bg-fill-pressed text
       lg: 'px-14 py-10 text-prose',
     },
   },
-  defaultVariants: { radius: 'md', size: 'md' },
+  defaultVariants: { variant: 'soft', radius: 'md', size: 'md' },
 });
 
 export type MessageVariantProps = VariantProps<typeof messageVariants>;

@@ -92,7 +92,6 @@ export * from './components/pagination/index.ts';
 export * from './components/paint-well/index.ts';
 export * from './components/percent-field/index.ts';
 export * from './components/picker-trigger/index.ts';
-export * from './components/plan/index.ts';
 export * from './components/policy-findings/index.ts';
 export * from './components/popover/index.ts';
 export * from './components/position-size/index.ts';

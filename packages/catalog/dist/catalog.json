@@ -192,7 +192,6 @@
       "description": "Show that something is loading, running or partly done.",
       "components": [
         "loading-indicator",
-        "plan",
         "progress",
         "skeleton",
         "thinking",
@@ -359,7 +358,6 @@
       "components": [
         "activity-tree",
         "code-realization",
-        "plan",
         "timeline"
       ]
     },
@@ -496,7 +494,6 @@
         "list-description",
         "message",
         "pagination",
-        "plan",
         "policy-findings",
         "reading-order",
         "resize-handle",
@@ -698,7 +695,6 @@
         "contrast-insight",
         "loading-indicator",
         "message",
-        "plan",
         "policy-findings",
         "progress",
         "scroll-area",
@@ -774,7 +770,6 @@
         "loading-indicator",
         "menu",
         "pagination",
-        "plan",
         "policy-findings",
         "progress",
         "radio-group",
@@ -1504,14 +1499,13 @@
         "worker status"
       ],
       "pairs": [
-        "plan",
         "tool-call",
         "message",
         "timeline"
       ],
       "consider": [
         {
-          "id": "plan",
+          "id": "stepper",
           "when": "people only need the steps and their progress, not the calls behind them"
         },
         {
@@ -2138,7 +2132,6 @@
         "token-diff",
         "chip",
         "choice-group",
-        "plan",
         "composer"
       ],
       "consider": [
@@ -6929,7 +6922,6 @@
         "system-row",
         "table",
         "text-properties",
-        "timeline",
         "toast",
         "well-card"
       ],
@@ -13387,7 +13379,6 @@
       "pairs": [
         "code-diff",
         "agent-request",
-        "plan",
         "export-controls"
       ],
       "consider": [
@@ -32156,7 +32147,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Bar height: xs 2px, sm 4px, md size-progress-h (6px), lg 8px. Ring: xs icon-xs (12), sm icon-sm (14), md icon-lg (20), lg size-spinner-lg (28); the orb inside is xs 12, sm 14, md and lg 20.",
+          "description": "Bar height: xs 2px, sm 4px, md size-progress-h (6px), lg 8px. Ring: xs icon-md (16), sm icon-lg (20), md icon-xl (24), lg 32; the orb inside fills the box (16, 20, 24, 32).",
           "values": [
             "xs",
             "sm",
@@ -32205,7 +32196,7 @@
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Bar height: xs 2px, sm 4px, md size-progress-h (6px), lg 8px. Ring: xs icon-xs (12), sm icon-sm (14), md icon-lg (20), lg size-spinner-lg (28); the orb inside is xs 12, sm 14, md and lg 20.",
+            "description": "Bar height: xs 2px, sm 4px, md size-progress-h (6px), lg 8px. Ring: xs icon-md (16), sm icon-lg (20), md icon-xl (24), lg 32; the orb inside fills the box (16, 20, 24, 32).",
             "values": [
               "xs",
               "sm",
@@ -32813,7 +32804,6 @@
         "thinking",
         "tool-call",
         "composer",
-        "plan",
         "agent-request",
         "suggestions"
       ],
@@ -32839,6 +32829,18 @@
       ],
       "el": "div",
       "props": {
+        "variant": {
+          "type": "'solid' | 'soft' | 'outline' | 'subtle'",
+          "default": "soft",
+          "required": false,
+          "description": "Look of the bubble: solid, soft, outline or subtle (soft plus a border edge).",
+          "values": [
+            "solid",
+            "soft",
+            "outline",
+            "subtle"
+          ]
+        },
         "radius": {
           "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "md",
@@ -32963,11 +32965,33 @@
             "default": false,
             "required": false,
             "description": "The message is still being written: aria-busy while true so partial text is not announced; the body carries data-streaming and a writing cursor (a 2px bar after the last paragraph, in the text colour, never blinking) that goes when the turn is done. The mark moves only while streaming."
+          },
+          "variant": {
+            "type": "MessageVariant",
+            "default": "soft",
+            "required": false,
+            "description": "Look of the bubble: solid, soft, outline or subtle (soft plus a border edge).",
+            "values": [
+              "solid",
+              "subtle",
+              "soft",
+              "outline"
+            ]
           }
         },
         "MessageCode": {}
       },
       "variants": {
+        "variant": {
+          "values": [
+            "solid",
+            "soft",
+            "outline",
+            "subtle"
+          ],
+          "default": "soft",
+          "description": "The shared look of the bubble. soft (default) = fill-pressed face, no edge; subtle = the soft face plus a 1px border edge; outline = no face and a 1px border-strong edge; solid = the ink face (surface-inverse) with text-inverse. ghost is not offered."
+        },
         "radius": {
           "values": [
             "none",
@@ -37223,269 +37247,6 @@
           "id": "inspector-select",
           "title": "Inspector appearance",
           "code": "<div className=\"grid w-192 gap-8\">\n  <PickerTrigger variant=\"soft\" indicator=\"dropdown\" aria-label=\"Horizontal constraint, Left and right\" leading={<MoveHorizontal />}>Left & right</PickerTrigger>\n  <PickerTrigger variant=\"soft\" indicator=\"dropdown\" aria-label=\"Vertical constraint, Top\" leading={<MoveVertical />}>Top</PickerTrigger>\n  <PickerTrigger variant=\"soft\" indicator=\"dropdown\" aria-label=\"Distribution, Packed\">Packed</PickerTrigger>\n</div>"
-        }
-      ]
-    },
-    "plan": {
-      "id": "plan",
-      "name": "Plan",
-      "category": "agent",
-      "status": "ready",
-      "intent": "The live checklist of what the agent will do, with a title and an \"N of M\" count.",
-      "roles": [
-        "agent.plan",
-        "feedback.progress"
-      ],
-      "alsoFits": [
-        "navigation.steps"
-      ],
-      "placement": [
-        "transcript",
-        "end",
-        "card"
-      ],
-      "keywords": [
-        "todo list",
-        "task list",
-        "checklist",
-        "agent steps",
-        "roadmap",
-        "to-do"
-      ],
-      "pairs": [
-        "message",
-        "activity-tree",
-        "tool-call",
-        "agent-request"
-      ],
-      "consider": [
-        {
-          "id": "stepper",
-          "when": "the checklist is not the agent's work, such as onboarding or a setup flow"
-        },
-        {
-          "id": "activity-tree",
-          "when": "people also need the tool calls made under each step"
-        }
-      ],
-      "guidance": [
-        "People read it; the agent advances it, so update step statuses rather than adding controls."
-      ],
-      "import": "import { Plan } from '@caustic/react';",
-      "exports": [
-        "Plan"
-      ],
-      "el": "div",
-      "props": {
-        "onRowPress": {
-          "type": "(step: PlanStep, index: number) => void",
-          "required": false,
-          "description": "Makes each row a button (e.g. jump to the turn that made the step); a step with clickable false stays plain. Without it rows are read-only."
-        },
-        "bare": {
-          "type": "boolean",
-          "default": "false",
-          "required": false,
-          "description": "No card of its own (no fill, hairline, corner, inset or progress band) for use inside a well or panel that already draws one."
-        },
-        "title": {
-          "type": "ReactNode",
-          "required": true,
-          "description": "Plan name."
-        },
-        "steps": {
-          "type": "{ id: string; label: ReactNode; status: 'done' | 'now' | 'todo' | 'failed'; detail?: ReactNode; clickable?: boolean }[]",
-          "required": true,
-          "description": "Steps in order."
-        },
-        "countLabel": {
-          "type": "(done: number, total: number) => string",
-          "required": true,
-          "description": "Text of the count (e.g. (d, t) => `${d} of ${t}`). No built-in default."
-        },
-        "statusLabels": {
-          "type": "{ done: string; now: string; todo: string; failed?: string }",
-          "required": true,
-          "description": "Visually hidden status word read before each step. failed falls back to \"Failed\"."
-        },
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "The colour family of the live mark (neutral is ink).",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
-        "live": {
-          "type": "(moving: boolean) => ReactNode",
-          "required": false,
-          "description": "The now mark in a 14px box, e.g. the app's own thinking orbs; called with whether it moves. Without it the default particles."
-        },
-        "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-          "default": "md",
-          "required": false,
-          "description": "Card corner by radius token.",
-          "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | 'sm' | 'md' | 'lg'",
-          "default": "none",
-          "required": false,
-          "description": "Card elevation (replaces the hairline).",
-          "values": [
-            "none",
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
-        "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
-          "default": "md",
-          "required": false,
-          "description": "Row height and type.",
-          "values": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
-        }
-      },
-      "exportProps": {
-        "Plan": {
-          "bare": {
-            "type": "boolean",
-            "default": "false",
-            "required": false,
-            "description": "No card of its own (no fill, hairline, corner, inset or progress band) for use inside a well or panel that already draws one."
-          },
-          "countLabel": {
-            "type": "(done: number, total: number) => string",
-            "required": true,
-            "description": "Text of the count (e.g. (d, t) => `${d} of ${t}`). No built-in default."
-          },
-          "live": {
-            "type": "(moving: boolean) => ReactNode",
-            "required": false,
-            "description": "The now mark in a 14px box, e.g. the app's own thinking orbs; called with whether it moves. Without it the default particles."
-          },
-          "onRowPress": {
-            "type": "(step: PlanStep, index: number) => void",
-            "required": false,
-            "description": "Makes each row a button (e.g. jump to the turn that made the step); a step with clickable false stays plain. Without it rows are read-only."
-          },
-          "radius": {
-            "type": "PlanRadius",
-            "default": "md",
-            "required": false,
-            "description": "Card corner by radius token.",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl"
-            ]
-          },
-          "shadow": {
-            "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "none",
-            "required": false,
-            "description": "Card elevation (replaces the hairline).",
-            "values": [
-              "none",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "size": {
-            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "md",
-            "required": false,
-            "description": "Row height and type.",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "statusLabels": {
-            "type": "Record<\"done\" | \"now\" | \"todo\", string> & { failed?: string | undefined; }",
-            "required": true,
-            "description": "Visually hidden status word read before each step. failed falls back to \"Failed\"."
-          },
-          "steps": {
-            "type": "PlanStep[]",
-            "required": true,
-            "description": "Steps in order."
-          },
-          "title": {
-            "type": "ReactNode",
-            "required": true,
-            "description": "Plan name."
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "The colour family of the live mark (neutral is ink).",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          }
-        }
-      },
-      "variants": {},
-      "parts": [],
-      "events": {},
-      "keyboard": {},
-      "a11y": {
-        "labelRequired": false,
-        "notes": [
-          "No built-in English: countLabel and statusLabels are required props; the fixture and the example pass d, t => `${d} of ${t}` and { done: \"Done\", now: \"In progress\", todo: \"To do\", failed: \"Failed\" }.",
-          "Status cues (check, live mark, danger glyph, dash, dashed circle), aria-current and the status region are Plan's own."
-        ]
-      },
-      "flags": {
-        "agent": true,
-        "floating": false,
-        "field": false
-      },
-      "uses": [
-        "stepper"
-      ],
-      "usedBy": [],
-      "examples": [
-        {
-          "id": "plan",
-          "title": "Plan",
-          "code": "const specimen: PlanStep[] = [\n  { id: 'map', label: 'Map screens from brief', status: 'done' },\n  { id: 'pick', label: 'Pick components from library', status: 'done' },\n  { id: 'review', label: 'Lay out Review order', status: 'done' },\n  { id: 'payment', label: 'Lay out Payment', status: 'now', detail: 'Card form' },\n  { id: 'states', label: 'Add error and loading states', status: 'todo' },\n  { id: 'contrast', label: 'Check contrast and tap targets', status: 'todo' },\n];\n\nconst countLabel = (d: number, t: number) => `${d} of ${t}`;\n\nconst statusLabels = { done: 'Done', now: 'In progress', todo: 'To do', failed: 'Failed' };\n\n<Plan title=\"Build checkout flow\" steps={specimen} countLabel={countLabel} statusLabels={statusLabels} />"
-        },
-        {
-          "id": "plan-failed",
-          "title": "Plan · failed step",
-          "code": "const specimen: PlanStep[] = [\n  { id: 'map', label: 'Map screens from brief', status: 'done' },\n  { id: 'pick', label: 'Pick components from library', status: 'done' },\n  { id: 'review', label: 'Lay out Review order', status: 'done' },\n  { id: 'payment', label: 'Lay out Payment', status: 'now', detail: 'Card form' },\n  { id: 'states', label: 'Add error and loading states', status: 'todo' },\n  { id: 'contrast', label: 'Check contrast and tap targets', status: 'todo' },\n];\n\nconst failedSpecimen: PlanStep[] = specimen.map(s => (s.id === 'payment' ? { ...s, status: 'failed', detail: 'Card form' } : s));\n\nconst countLabel = (d: number, t: number) => `${d} of ${t}`;\n\nconst statusLabels = { done: 'Done', now: 'In progress', todo: 'To do', failed: 'Failed' };\n\n<Plan title=\"Build checkout flow\" steps={failedSpecimen} countLabel={countLabel} statusLabels={statusLabels} />"
         }
       ]
     },
@@ -45025,8 +44786,8 @@
       ],
       "consider": [
         {
-          "id": "plan",
-          "when": "it is the live checklist of what the agent will do"
+          "id": "activity-tree",
+          "when": "it is the live run of the agent, with its tool calls under each step"
         },
         {
           "id": "tabs",
@@ -45119,7 +44880,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "The whole step: xs rail 10px, caption 11/16, gap 8; sm rail 12px, small 12/18, gap 12; md rail 14px, body 13/20, gap 16; lg rail 16px, prose 15/24, gap 24 (the gap is the vertical step gap when stepGap is unset). Marks, glyphs and the live mark step with the rail.",
+          "description": "The whole step: xs rail 10px, caption 11/16, gap 12; sm rail 12px, small 12/18, gap 16; md rail 14px, body 13/20, gap 24; lg rail 16px, prose 15/24, gap 32 (the gap is the vertical step gap when stepGap is unset). Marks, glyphs and the live mark step with the rail.",
           "values": [
             "xs",
             "sm",
@@ -45131,7 +44892,7 @@
           "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "auto",
           "required": false,
-          "description": "The space between steps: none 0, xs 4, sm 8, md 12, lg 16, xl 24. auto (unset) keeps the size's own: a column steps 8 to 24px apart, a row has none. In a row it spaces the columns, so each rail ends before the next begins.",
+          "description": "The space between steps. In a column: none 0, xs 8, sm 12, md 16, lg 24, xl 32. In a row: none 0, xs 4, sm 8, md 12, lg 16, xl 24, and it spaces the columns so each rail ends before the next begins. auto (unset) keeps the size's own: a column steps 12 to 32px apart, a row has none.",
           "values": [
             "auto",
             "none",
@@ -45179,7 +44940,7 @@
             "type": "StepperSize",
             "default": "md",
             "required": false,
-            "description": "The whole step: xs rail 10px, caption 11/16, gap 8; sm rail 12px, small 12/18, gap 12; md rail 14px, body 13/20, gap 16; lg rail 16px, prose 15/24, gap 24 (the gap is the vertical step gap when stepGap is unset). Marks, glyphs and the live mark step with the rail.",
+            "description": "The whole step: xs rail 10px, caption 11/16, gap 12; sm rail 12px, small 12/18, gap 16; md rail 14px, body 13/20, gap 24; lg rail 16px, prose 15/24, gap 32 (the gap is the vertical step gap when stepGap is unset). Marks, glyphs and the live mark step with the rail.",
             "values": [
               "xs",
               "sm",
@@ -45196,7 +44957,7 @@
             "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"auto\"",
             "default": "auto",
             "required": false,
-            "description": "The space between steps: none 0, xs 4, sm 8, md 12, lg 16, xl 24. auto (unset) keeps the size's own: a column steps 8 to 24px apart, a row has none. In a row it spaces the columns, so each rail ends before the next begins.",
+            "description": "The space between steps. In a column: none 0, xs 8, sm 12, md 16, lg 24, xl 32. In a row: none 0, xs 4, sm 8, md 12, lg 16, xl 24, and it spaces the columns so each rail ends before the next begins. auto (unset) keeps the size's own: a column steps 12 to 32px apart, a row has none.",
             "values": [
               "none",
               "xs",
@@ -45321,9 +45082,7 @@
         "field": false
       },
       "uses": [],
-      "usedBy": [
-        "plan"
-      ],
+      "usedBy": [],
       "examples": [
         {
           "id": "stepper",
@@ -49199,8 +48958,7 @@
       ],
       "pairs": [
         "message",
-        "tool-call",
-        "plan"
+        "tool-call"
       ],
       "consider": [
         {
@@ -49546,7 +49304,7 @@
       "name": "Timeline",
       "category": "agent",
       "status": "ready",
-      "intent": "A newest-first history on one spine: checkpoints to restore, a revision to pick, or a feed of who did what.",
+      "intent": "A newest-first history on one spine: checkpoints, a revision to pick, or a feed of who did what.",
       "roles": [
         "agent.plan",
         "display.change"
@@ -49568,14 +49326,11 @@
         "activity feed",
         "audit log",
         "changelog",
-        "undo history",
-        "restore"
+        "undo history"
       ],
       "pairs": [
         "avatar",
-        "side-panel",
-        "button",
-        "plan"
+        "side-panel"
       ],
       "consider": [
         {
@@ -49587,13 +49342,13 @@
           "when": "the items have no time order worth a spine"
         },
         {
-          "id": "plan",
+          "id": "stepper",
           "when": "the items are steps still to come rather than things that happened"
         }
       ],
       "guidance": [
         "Use one layout per timeline: give every entry a marker or none, so the spine stays continuous.",
-        "With selectionMode=\"single\", restore from the footer; an option row cannot hold its own button."
+        "With selectionMode=\"single\", the rows are options of a listbox: put no buttons inside a row."
       ],
       "import": "import { Timeline, TimelineItem, TimelineStrong } from '@caustic/react';",
       "exports": [
@@ -49634,39 +49389,6 @@
           "type": "string",
           "required": false,
           "description": "Uncontrolled initial choice."
-        },
-        "restore": {
-          "type": "'none' | 'item' | 'footer'",
-          "default": "none",
-          "required": false,
-          "description": "none; item = Restore on the selected node entry (opt-in confirm per entry); footer = one Restore under the list for the chosen entry.",
-          "values": [
-            "none",
-            "item",
-            "footer"
-          ]
-        },
-        "restoreLabel": {
-          "type": "string",
-          "required": false,
-          "description": "Label of Restore: \"Restore\" (item) or \"Restore this version\" (footer) when unset."
-        },
-        "cancelLabel": {
-          "type": "string",
-          "default": "Cancel",
-          "required": false,
-          "description": "Label of the cancel button of the item confirm step."
-        },
-        "restoreDisabled": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "Disables the footer Restore (the note says why)."
-        },
-        "note": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "Footer note; shows the footer."
         },
         "itemGap": {
           "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
@@ -49713,7 +49435,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Reaches every entry; each step changes type and spacing. Node: node 14 · 16 · 18 · 20, column gap 6 · 8 · 10 · 12, title caption · small · body · prose, detail and time caption · caption · small · small. Row: min height control-md · control-lg · control-xl · control-2xl with block padding 2 · 4 · 4 · 6, title caption · small · body · prose, detail caption · caption · small · small, footer Restore xs (lg: sm). Marker: column and icon disc 24 · 28 · 32 · 40 with glyph 14 · 14 · 16 · 20 (pass the matching Avatar size), column gap 8 · 10 · 12 · 14, sentence small · small · body · prose. The spine follows the mark.",
+          "description": "Reaches every entry; each step changes type and spacing. Node: node 14 · 16 · 18 · 20, column gap 6 · 8 · 10 · 12, title caption · small · body · prose, detail and time caption · caption · small · small. Row: min height control-md · control-lg · control-xl · control-2xl with block padding 2 · 4 · 4 · 6, title caption · small · body · prose, detail caption · caption · small · small. Marker: column and icon disc 24 · 28 · 32 · 40 with glyph 14 · 14 · 16 · 20 (pass the matching Avatar size), column gap 8 · 10 · 12 · 14, sentence small · small · body · prose. The spine follows the mark.",
           "values": [
             "xs",
             "sm",
@@ -49754,7 +49476,7 @@
         "time": {
           "type": "ReactNode",
           "required": false,
-          "description": "TimelineItem prop. Time label; omit on the selected entry of restore=\"item\"."
+          "description": "TimelineItem prop. Time label."
         },
         "dateTime": {
           "type": "string",
@@ -49773,17 +49495,6 @@
           "required": false,
           "description": "TimelineItem prop. The entry being previewed (aria-current; derived from value in selectionMode=\"single\")."
         },
-        "confirmMessage": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "TimelineItem prop. Opt-in confirm step of the item Restore: what will be undone, and that it can be undone again. Without it the first press restores."
-        },
-        "defaultConfirming": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "TimelineItem prop. Opens the confirm step on first render (docs and tests)."
-        },
         "children": {
           "type": "ReactNode",
           "required": false,
@@ -49796,12 +49507,6 @@
             "type": "string",
             "required": true,
             "description": "Accessible name of the list (\"Project history\", \"Revisions\", \"Activity\")."
-          },
-          "cancelLabel": {
-            "type": "string",
-            "default": "Cancel",
-            "required": false,
-            "description": "Label of the cancel button of the item confirm step."
           },
           "defaultValue": {
             "type": "string",
@@ -49823,16 +49528,6 @@
               "auto"
             ]
           },
-          "note": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "Footer note; shows the footer."
-          },
-          "onRestore": {
-            "type": "(event: MouseEvent<HTMLButtonElement, MouseEvent>) => void",
-            "required": false,
-            "description": ""
-          },
           "onValueChange": {
             "type": "(id: string) => void",
             "required": false,
@@ -49852,28 +49547,6 @@
               "xl"
             ]
           },
-          "restore": {
-            "type": "Restore",
-            "default": "none",
-            "required": false,
-            "description": "none; item = Restore on the selected node entry (opt-in confirm per entry); footer = one Restore under the list for the chosen entry.",
-            "values": [
-              "footer",
-              "none",
-              "item"
-            ]
-          },
-          "restoreDisabled": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Disables the footer Restore (the note says why)."
-          },
-          "restoreLabel": {
-            "type": "string",
-            "required": false,
-            "description": "Label of Restore: \"Restore\" (item) or \"Restore this version\" (footer) when unset."
-          },
           "selectionMode": {
             "type": "\"none\" | \"single\"",
             "default": "none",
@@ -49888,7 +49561,7 @@
             "type": "TimelineSize",
             "default": "md",
             "required": false,
-            "description": "Reaches every entry; each step changes type and spacing. Node: node 14 · 16 · 18 · 20, column gap 6 · 8 · 10 · 12, title caption · small · body · prose, detail and time caption · caption · small · small. Row: min height control-md · control-lg · control-xl · control-2xl with block padding 2 · 4 · 4 · 6, title caption · small · body · prose, detail caption · caption · small · small, footer Restore xs (lg: sm). Marker: column and icon disc 24 · 28 · 32 · 40 with glyph 14 · 14 · 16 · 20 (pass the matching Avatar size), column gap 8 · 10 · 12 · 14, sentence small · small · body · prose. The spine follows the mark.",
+            "description": "Reaches every entry; each step changes type and spacing. Node: node 14 · 16 · 18 · 20, column gap 6 · 8 · 10 · 12, title caption · small · body · prose, detail and time caption · caption · small · small. Row: min height control-md · control-lg · control-xl · control-2xl with block padding 2 · 4 · 4 · 6, title caption · small · body · prose, detail caption · caption · small · small. Marker: column and icon disc 24 · 28 · 32 · 40 with glyph 14 · 14 · 16 · 20 (pass the matching Avatar size), column gap 8 · 10 · 12 · 14, sentence small · small · body · prose. The spine follows the mark.",
             "values": [
               "xs",
               "sm",
@@ -49920,21 +49593,10 @@
             "required": false,
             "description": "TimelineItem prop. The sentence of a feed entry; wrap the actor and the object in TimelineStrong."
           },
-          "confirmMessage": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "TimelineItem prop. Opt-in confirm step of the item Restore: what will be undone, and that it can be undone again. Without it the first press restores."
-          },
           "dateTime": {
             "type": "string",
             "required": false,
             "description": "TimelineItem prop. ISO value for the time element."
-          },
-          "defaultConfirming": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "TimelineItem prop. Opens the confirm step on first render (docs and tests)."
           },
           "detail": {
             "type": "ReactNode",
@@ -49976,24 +49638,12 @@
           "time": {
             "type": "ReactNode",
             "required": false,
-            "description": "TimelineItem prop. Time label; omit on the selected entry of restore=\"item\"."
+            "description": "TimelineItem prop. Time label."
           },
           "title": {
             "type": "ReactNode",
             "required": false,
             "description": "TimelineItem prop. Title."
-          },
-          "variant": {
-            "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
-            "required": false,
-            "description": "Emphasis of the selected mark (the chosen row in selectionMode=\"single\"); also a TimelineItem prop.",
-            "values": [
-              "solid",
-              "subtle",
-              "soft",
-              "outline",
-              "ghost"
-            ]
           }
         },
         "TimelineStrong": {}
@@ -50021,7 +49671,7 @@
             "ghost"
           ],
           "default": "outline",
-          "description": "Emphasis of the selected mark, strongest first (TimelineItem variant overrides it). Node, selected: solid = ink node with the on-colour orb; subtle = soft node with an edge; soft = soft node; outline = 1.5px ink ring around the orb; ghost = the orb alone. Row (selectionMode=\"single\"): the look of the CHOSEN row, the same in every variant; other rows stay plain with a hover fill. solid = ink inverted row, detail and time at 75% paper; subtle = surface-muted face with a 1px edge; soft = surface-muted face; outline = a 1px edge, no face; ghost = fill-selected. Marker icon disc: solid = ink disc with the on glyph; subtle = soft disc with an edge; soft = surface-muted disc with a secondary glyph; outline = the glyph in an edge; ghost = the glyph alone. Unset: outline (node), solid (row), soft (marker)."
+          "description": "Emphasis of the selected mark, strongest first. Node, selected: solid = ink node with the on-colour orb; subtle = soft node with an edge; soft = soft node; outline = 1.5px ink ring around the orb; ghost = the orb alone. Row (selectionMode=\"single\"): the look of the CHOSEN row, the same in every variant; other rows stay plain with a hover fill. solid = ink inverted row, detail and time at 75% paper; subtle = surface-muted face with a 1px edge; soft = surface-muted face; outline = a 1px edge, no face; ghost = fill-selected. Marker icon disc: solid = ink disc with the on glyph; subtle = soft disc with an edge; soft = surface-muted disc with a secondary glyph; outline = the glyph in an edge; ghost = the glyph alone. Unset: outline (node), solid (row), soft (marker)."
         },
         "radius": {
           "values": [
@@ -50067,26 +49717,19 @@
         "onValueChange": {
           "payload": "string",
           "when": "a different entry is chosen in selectionMode=\"single\" (click, Enter / Space, or the arrow keys, where selection follows focus)"
-        },
-        "onRestore": {
-          "payload": "React.MouseEvent<HTMLButtonElement>",
-          "when": "Restore is activated (footer), or confirmed (item; activated directly when the entry has no confirmMessage)"
         }
       },
       "keyboard": {
-        "Tab": "none: moves to the item Restore (rows are not focusable). single: enters the list on the chosen entry (or the first) and leaves it, then the footer Restore",
+        "Tab": "none: nothing to focus (rows are not interactive). single: enters the list on the chosen entry (or the first) and leaves it",
         "ArrowDown / ArrowUp": "single: move focus and choose the next / previous entry (selection follows focus, wrapping)",
         "Home / End": "single: choose the first / last entry",
-        "Enter / Space": "single: choose the focused entry; on Restore: activate it",
-        "Escape": "closes the item confirm step and returns focus to Restore"
+        "Enter / Space": "single: choose the focused entry"
       },
       "a11y": {
         "labelRequired": true,
         "notes": [
           "selectionMode none: an ordered list, newest first; the selected entry has aria-current=\"true\" in addition to its mark. single: a single-select listbox of options with roving tabindex; choosing is shown by aria-selected, the inverted fill, the check and the node together (not colour alone).",
           "Who made an entry is carried by the title or the sentence (\"Caustic · …\", \"Mina commented …\"), not only by the mark; the spine, node, status dot and icon disc are decorative. An Avatar marker keeps its own name, which repeats the actor: mark it aria-hidden at the call site to avoid reading the name twice.",
-          "Item Restore is a Button ghost xs (24px hit) named with context (\"Restore Mina · Pro card copy\"); its confirm step is a named group whose Cancel takes focus, and Escape closes it.",
-          "The footer Restore is named \"Restore this version\"; when disabled its reason is the note, linked with aria-describedby.",
           "Time is a time element with a datetime where known.",
           "The status dot (DotOrb) moves only while the entry is running, and stops under reduced motion (P8).",
           "If entries are added live, put the timeline in a region with aria-live=\"polite\" at the call site."
@@ -50098,30 +49741,24 @@
         "field": false
       },
       "uses": [
-        "avatar",
-        "button"
+        "avatar"
       ],
       "usedBy": [],
       "examples": [
         {
           "id": "checkpoint-timeline-timeline",
           "title": "Checkpoints",
-          "code": "const checkpoints = ({ selected, confirmMessage, running = true }: First = {}) => (\n  <>\n    <TimelineItem selected={selected} confirmMessage={confirmMessage} running={running} title=\"Caustic · spacing and radius\" detail=\"6 tokens · 3 layers\" time=\"now\" />\n    <TimelineItem selected title=\"Mina · Pro card copy\" detail=\"2 layers\" />\n    <TimelineItem title=\"Caustic · contrast fixes\" detail=\"2 tokens\" time=\"14m\" />\n    <TimelineItem title=\"Published v2.3\" detail=\"orbit-pay.caustic.app\" time=\"1h\" />\n  </>\n);\n\n<Timeline aria-label=\"Project history\" restore=\"item\">{checkpoints()}</Timeline>"
+          "code": "const checkpoints = ({ selected, running = true }: First = {}) => (\n  <>\n    <TimelineItem selected={selected} running={running} title=\"Caustic · spacing and radius\" detail=\"6 tokens · 3 layers\" time=\"now\" />\n    <TimelineItem selected title=\"Mina · Pro card copy\" detail=\"2 layers\" time=\"2m\" />\n    <TimelineItem title=\"Caustic · contrast fixes\" detail=\"2 tokens\" time=\"14m\" />\n    <TimelineItem title=\"Published v2.3\" detail=\"orbit-pay.caustic.app\" time=\"1h\" />\n  </>\n);\n\n<Timeline aria-label=\"Project history\">{checkpoints()}</Timeline>"
         },
         {
           "id": "revision-history-revisions",
           "title": "Revisions",
-          "code": "const Revisions = ({ selected, confirmMessage: _confirm, running, ...props }: Partial<TimelineProps> & First) => (\n  <Timeline aria-label=\"Revisions\" selectionMode=\"single\" restore=\"footer\" defaultValue=\"pro-card-copy\" note=\"Restore is blocked while a field is being edited.\" {...props}>\n    <TimelineItem itemId=\"spacing-radius\" selected={selected} running={running} title=\"Caustic · spacing and radius\" detail=\"6 tokens · 3 layers\" time=\"2:41\" />\n    <TimelineItem itemId=\"pro-card-copy\" title=\"Mina · Pro card copy\" detail=\"2 layers\" time=\"2:36\" />\n    <TimelineItem itemId=\"contrast-fixes\" title=\"Caustic · contrast fixes\" detail=\"2 tokens\" time=\"2:12\" />\n    <TimelineItem itemId=\"v2-3\" title=\"Published v2.3\" detail=\"orbit-pay.caustic.app\" time=\"1:20\" />\n    <TimelineItem itemId=\"figma-import\" title=\"Imported from Figma\" detail=\"14 frames\" time=\"Mon\" />\n  </Timeline>\n);\n\n<Revisions />"
+          "code": "const Revisions = ({ selected, running, ...props }: Partial<TimelineProps> & First) => (\n  <Timeline aria-label=\"Revisions\" selectionMode=\"single\" defaultValue=\"pro-card-copy\" {...props}>\n    <TimelineItem itemId=\"spacing-radius\" selected={selected} running={running} title=\"Caustic · spacing and radius\" detail=\"6 tokens · 3 layers\" time=\"2:41\" />\n    <TimelineItem itemId=\"pro-card-copy\" title=\"Mina · Pro card copy\" detail=\"2 layers\" time=\"2:36\" />\n    <TimelineItem itemId=\"contrast-fixes\" title=\"Caustic · contrast fixes\" detail=\"2 tokens\" time=\"2:12\" />\n    <TimelineItem itemId=\"v2-3\" title=\"Published v2.3\" detail=\"orbit-pay.caustic.app\" time=\"1:20\" />\n    <TimelineItem itemId=\"figma-import\" title=\"Imported from Figma\" detail=\"14 frames\" time=\"Mon\" />\n  </Timeline>\n);\n\n<Revisions />"
         },
         {
           "id": "list-activity-activity-feed",
           "title": "Activity feed",
           "code": "const Feed = (props: Partial<TimelineProps>) => (\n  <Timeline aria-label=\"Activity\" {...props}>\n    <TimelineItem marker={<Avatar kind=\"agent\" name=\"Caustic\" size=\"md\" />} time=\"2 minutes ago\">\n      <S>Caustic</S> applied 6 token changes to <S>Pricing / Desktop</S>\n    </TimelineItem>\n    <TimelineItem marker={<Avatar name=\"Mina\" color=\"coral\" size=\"md\" />} quote=\"Total should be bold, not the label.\" time=\"14 minutes ago\">\n      <S>Mina</S> commented on <S>Pro card</S>\n    </TimelineItem>\n    <TimelineItem icon={<UploadCloud />} time=\"1 hour ago\">\n      Published <S>v2.3</S> to orbit-pay.caustic.app\n    </TimelineItem>\n    <TimelineItem icon={<UserPlus />} time=\"Yesterday\">\n      <S>Jun</S> joined as an editor\n    </TimelineItem>\n  </Timeline>\n);\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing)*480)]\"><Feed /></div>"
-        },
-        {
-          "id": "checkpoint-timeline-restore-confirm",
-          "title": "Checkpoints · restore confirm open",
-          "code": "<Timeline aria-label=\"Project history\" restore=\"item\">\n  <TimelineItem\n    selected defaultConfirming title=\"Mina · Pro card copy\" detail=\"2 layers\"\n    confirmMessage=\"Everything changed after this checkpoint is undone. Restoring saves a new checkpoint, so you can undo it from history.\"\n  />\n  <TimelineItem title=\"Caustic · contrast fixes\" detail=\"2 tokens\" time=\"14m\" />\n</Timeline>"
         }
       ]
     },
@@ -52829,7 +52466,7 @@
       "regions": [
         {
           "placement": "start",
-          "purpose": "Sessions grouped by day, with run status, plus checkpoints the user can restore.",
+          "purpose": "Sessions grouped by day, with run status, plus the checkpoints of the session.",
           "roles": [
             "navigation.local",
             "display.change",
@@ -52870,7 +52507,6 @@
             "message",
             "thinking",
             "tool-call",
-            "plan",
             "activity-tree",
             "agent-request",
             "choice-group",

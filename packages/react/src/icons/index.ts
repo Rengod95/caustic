@@ -12,7 +12,6 @@ export * from './sets/solar.ts';
 
 // Animated and kind marks (moved from components/effects, owner 2026-11-27): the dot orb (status and working mark), the
 // self-drawing check and the plugin kind glyph. All are icons, not components.
-export { StatusDot, type StatusDotProps, type StatusDotSize } from './status-dot.tsx';
 export { toneMap, statusToneOf, isStatusWord, type StatusTone, type StatusWord } from './status-tone.ts';
 export { DotOrb, ProgressOrb, type DotOrbProps, type DotOrbTone, type DotOrbSize } from './dot-orb.tsx';
 export type { AttentionLiveKind } from '../effects/attention-budget.ts';

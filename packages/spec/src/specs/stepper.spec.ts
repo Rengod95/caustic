@@ -45,8 +45,8 @@ export default defineSpec({
     statusLabels: { type: "{ done?: string; now?: string; todo?: string; failed?: string; skipped?: string }", description: 'Visually hidden status word read with each step (e.g. "Done", "In progress", "To do", "Failed", "Skipped"). Without it the steps keep "completed" / "failed" / "skipped" on those states.' },
     children: { type: 'ReactNode', description: 'A custom header built from StepperHeader, StepperTitle and StepperCount; replaces the one title renders. Point aria-labelledby at the title.' },
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Colour family of the live light. neutral is ink.' },
-    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'The whole step: xs rail 10px, caption 11/16, gap 8; sm rail 12px, small 12/18, gap 12; md rail 14px, body 13/20, gap 16; lg rail 16px, prose 15/24, gap 24 (the gap is the vertical step gap when stepGap is unset). Marks, glyphs and the live mark step with the rail.' },
-    stepGap: { type: "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'auto', description: 'The space between steps: none 0, xs 4, sm 8, md 12, lg 16, xl 24. auto (unset) keeps the size\'s own: a column steps 8 to 24px apart, a row has none. In a row it spaces the columns, so each rail ends before the next begins.' },
+    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'The whole step: xs rail 10px, caption 11/16, gap 12; sm rail 12px, small 12/18, gap 16; md rail 14px, body 13/20, gap 24; lg rail 16px, prose 15/24, gap 32 (the gap is the vertical step gap when stepGap is unset). Marks, glyphs and the live mark step with the rail.' },
+    stepGap: { type: "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'auto', description: 'The space between steps. In a column: none 0, xs 8, sm 12, md 16, lg 24, xl 32. In a row: none 0, xs 4, sm 8, md 12, lg 16, xl 24, and it spaces the columns so each rail ends before the next begins. auto (unset) keeps the size\'s own: a column steps 12 to 32px apart, a row has none.' },
   },
   events: {
     onStepClick: { payload: '(index: number, step: StepperStep)', when: 'a pressable step is pressed' },
@@ -104,7 +104,7 @@ export default defineSpec({
     { id: 'stepper-gap', title: 'Step gap', doc: 'stepper#stepper-gap' },
   ],
   usage: [
-    'Use Stepper for progress through an ordered sequence, such as a setup wizard, onboarding or a multi-step form. Use Progress when the work has no steps to name. For the live checklist of what an agent will do, use Plan.',
+    'Use Stepper for progress through an ordered sequence, such as a setup wizard, onboarding or a multi-step form. Use Progress when the work has no steps to name. For the live run of an agent with its tool calls, use ActivityTree.',
     'Pass value (the 1-based current step), or give each step a status (done, now, todo, failed, skipped). Set busy on the current step while it runs.',
     'Use horizontal (the default) in headers and wizards. Use orientation vertical when each step has a description.',
     'Keep tone neutral (ink) for normal progress, and use a status tone only when the status is the point. A failed step is danger whatever the tone.',

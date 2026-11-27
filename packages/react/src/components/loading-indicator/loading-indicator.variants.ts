@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 // LoadingIndicator: busy work with no known amount. A different behaviour from Progress, so a different component.
 // bar = a horizontal track with a 35% fill sliding through it; ring = a centred DotOrb (connecting, live) with no track.
-// tone colours the fill (bar) or the orb (ring); neutral is the ink. Bar height 2 · 4 · 6 · 8 px; ring 12 · 14 · 20 · 28 px.
+// tone colours the fill (bar) or the orb (ring); neutral is the ink. Bar height 2 · 4 · 6 · 8 px; ring 16 · 20 · 24 · 32 px.
 export const loadingIndicatorVariants = cva('relative overflow-hidden', {
   variants: {
     layout: { bar: 'block w-full rounded-sm bg-fill-pressed', ring: 'inline-grid shrink-0 place-items-center rounded-full' },
@@ -14,10 +14,10 @@ export const loadingIndicatorVariants = cva('relative overflow-hidden', {
     { layout: 'bar', size: 'sm', className: 'h-4' },
     { layout: 'bar', size: 'md', className: 'h-progress-h' },
     { layout: 'bar', size: 'lg', className: 'h-8' },
-    { layout: 'ring', size: 'xs', className: 'size-icon-xs' },
-    { layout: 'ring', size: 'sm', className: 'size-icon-sm' },
-    { layout: 'ring', size: 'md', className: 'size-icon-lg' },
-    { layout: 'ring', size: 'lg', className: 'size-spinner-lg' },
+    { layout: 'ring', size: 'xs', className: 'size-icon-md' },
+    { layout: 'ring', size: 'sm', className: 'size-icon-lg' },
+    { layout: 'ring', size: 'md', className: 'size-icon-xl' },
+    { layout: 'ring', size: 'lg', className: 'size-32' },
     { layout: 'ring', tone: 'success', className: 'text-success-solid' },
     { layout: 'ring', tone: 'warning', className: 'text-warning-solid' },
     { layout: 'ring', tone: 'danger', className: 'text-danger-solid' },

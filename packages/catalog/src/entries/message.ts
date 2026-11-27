@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['display.identity'],
   placement: ['transcript', 'end'],
   keywords: ['chat bubble', 'reply', 'turn', 'chat message', 'response', 'assistant message', 'transcript'],
-  pairs: ['thinking', 'tool-call', 'composer', 'plan', 'agent-request', 'suggestions'],
+  pairs: ['thinking', 'tool-call', 'composer', 'agent-request', 'suggestions'],
   consider: [
     { id: 'canvas-comment', when: 'the remark belongs to a spot on the canvas rather than the conversation' },
     { id: 'timeline', when: 'the turns are a feed of who did what, not a conversation' },

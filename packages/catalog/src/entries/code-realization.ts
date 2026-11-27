@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['navigation.steps', 'feedback.progress'],
   placement: ['end', 'transcript', 'overlay'],
   keywords: ['code export', 'handoff', 'generate code', 'design to code', 'codegen', 'download zip', 'build output'],
-  pairs: ['code-diff', 'agent-request', 'plan', 'export-controls'],
+  pairs: ['code-diff', 'agent-request', 'export-controls'],
   consider: [
     { id: 'export-controls', when: 'people export assets or tokens directly, without an agent writing code' },
     { id: 'code-diff', when: 'people need to read the actual lines of one file' },

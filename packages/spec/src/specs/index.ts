@@ -86,7 +86,6 @@ import pagination from './pagination.spec.ts';
 import paintWell from './paint-well.spec.ts';
 import percentField from './percent-field.spec.ts';
 import pickerTrigger from './picker-trigger.spec.ts';
-import plan from './plan.spec.ts';
 import policyFindings from './policy-findings.spec.ts';
 import popover from './popover.spec.ts';
 import positionSize from './position-size.spec.ts';
@@ -216,7 +215,6 @@ export const registry: Record<string, SpecInput> = {
   'paint-well': paintWell,
   'percent-field': percentField,
   'picker-trigger': pickerTrigger,
-  'plan': plan,
   'policy-findings': policyFindings,
   'popover': popover,
   'position-size': positionSize,

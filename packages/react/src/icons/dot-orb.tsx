@@ -29,8 +29,8 @@ import { useAttentionLive, type AttentionLiveKind } from '../effects/attention-b
  */
 export type DotOrbTone = 'ink' | 'success' | 'warning' | 'danger' | 'info' | 'current';
 
-/** Canvas size in CSS px. 12, 14 and 16 are icon slots. 20 is the inline text size. */
-export type DotOrbSize = 12 | 14 | 16 | 20;
+/** Canvas size in CSS px. 12, 14 and 16 are icon slots. 20 is the inline text size. 24 and 32 are the large rings of a LoadingIndicator. */
+export type DotOrbSize = 12 | 14 | 16 | 20 | 24 | 32;
 
 export interface DotOrbProps {
   readonly state: OrbState;
@@ -181,8 +181,8 @@ function hueOf(canvas: HTMLCanvasElement, tone: DotOrbTone): Rgb | null {
 /** The mode, options and speed for a state at the 20 px preset. Small slots scale the dot radii. */
 function planOf(state: OrbState, size: number): Plan {
   const { mode, opts, speed } = resolvePreset(state, 20);
-  // The radii scale by the square root of the size ratio, so the dots stay readable in 12 and 14 px slots
-  return { mode, opts: size < 20 ? scaleRadii(opts, Math.sqrt(20 / size)) : opts, speed };
+  // The radii scale by the square root of the size ratio, so the dots stay readable in 12 and 14 px slots. Above 20 they grow with the size, so a large orb keeps the look of the 20 px one.
+  return { mode, opts: size < 20 ? scaleRadii(opts, Math.sqrt(20 / size)) : size > 20 ? scaleRadii(opts, size / 20) : opts, speed };
 }
 
 /** The shared clock. It draws every live orb on screen once per frame, and stops when none is left to draw. */

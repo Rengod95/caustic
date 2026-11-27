@@ -20,7 +20,7 @@ export default defineSpec({
   props: {
     layout: { type: "'bar' | 'ring'", default: 'bar', description: 'Horizontal bar, or compact ring.' },
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Fill or orb colour. neutral is the ink.' },
-    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Bar height: xs 2px, sm 4px, md size-progress-h (6px), lg 8px. Ring: xs icon-xs (12), sm icon-sm (14), md icon-lg (20), lg size-spinner-lg (28); the orb inside is xs 12, sm 14, md and lg 20.' },
+    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Bar height: xs 2px, sm 4px, md size-progress-h (6px), lg 8px. Ring: xs icon-md (16), sm icon-lg (20), md icon-xl (24), lg 32; the orb inside fills the box (16, 20, 24, 32).' },
     label: { type: 'string', default: 'Loading', description: 'Accessible name (aria-label).' },
     decorative: { type: 'boolean', default: false, description: 'aria-hidden with no role; use inside a control that already says it is busy (e.g. a loading Button).' },
   },
@@ -30,10 +30,10 @@ export default defineSpec({
     { slot: 'fill', when: { tone: 'info' }, expect: { bg: 'info-solid' } },
     { slot: 'fill', when: { tone: 'danger' }, expect: { bg: 'danger-solid' } },
     { slot: 'root', when: { size: 'lg' }, expect: { height: 8 } },
-    { slot: 'root', when: { layout: 'ring' }, expect: { radius: 'full', height: 'icon-lg', width: 'icon-lg' } },
-    { slot: 'root', when: { layout: 'ring', size: 'xs' }, expect: { height: 'icon-xs', width: 'icon-xs' } },
-    { slot: 'root', when: { layout: 'ring', size: 'sm' }, expect: { height: 'icon-sm', width: 'icon-sm' } },
-    { slot: 'root', when: { layout: 'ring', size: 'lg' }, expect: { height: 'size-spinner-lg', width: 'size-spinner-lg' } },
+    { slot: 'root', when: { layout: 'ring' }, expect: { radius: 'full', height: 'icon-xl', width: 'icon-xl' } },
+    { slot: 'root', when: { layout: 'ring', size: 'xs' }, expect: { height: 'icon-md', width: 'icon-md' } },
+    { slot: 'root', when: { layout: 'ring', size: 'sm' }, expect: { height: 'icon-lg', width: 'icon-lg' } },
+    { slot: 'root', when: { layout: 'ring', size: 'lg' }, expect: { height: 32, width: 32 } },
     { slot: 'root', when: { layout: 'ring', tone: 'success' }, expect: { fg: 'success-solid' }, note: 'The orb reads its hue from this text colour.' },
   ],
   behavior: {

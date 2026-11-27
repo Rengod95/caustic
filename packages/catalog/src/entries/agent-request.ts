@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['feedback.inline', 'overlay.anchored', 'display.data'],
   placement: ['transcript', 'end', 'overlay'],
   keywords: ['approval', 'permission prompt', 'confirm', 'proposal', 'review changes', 'human in the loop', 'consent'],
-  pairs: ['message', 'token-diff', 'chip', 'choice-group', 'plan', 'composer'],
+  pairs: ['message', 'token-diff', 'chip', 'choice-group', 'composer'],
   consider: [
     { id: 'dialog', when: 'the decision must block the whole app until it is answered' },
     { id: 'choice-group', when: 'the agent asks a clarifying question with a few answer options' },

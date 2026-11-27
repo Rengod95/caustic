@@ -7,9 +7,9 @@ export default defineEntry({
   alsoFits: ['feedback.progress', 'display.data'],
   placement: ['end', 'transcript', 'card'],
   keywords: ['run log', 'trace', 'execution tree', 'task tree', 'agent steps', 'worker status'],
-  pairs: ['plan', 'tool-call', 'message', 'timeline'],
+  pairs: ['tool-call', 'message', 'timeline'],
   consider: [
-    { id: 'plan', when: 'people only need the steps and their progress, not the calls behind them' },
+    { id: 'stepper', when: 'people only need the steps and their progress, not the calls behind them' },
     { id: 'tool-call', when: 'one call is shown on its own in the transcript, with its result' },
     { id: 'timeline', when: 'the view is a history of finished checkpoints or revisions' },
   ],
