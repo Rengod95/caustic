@@ -47,7 +47,7 @@ const INPUT_TYPES: Record<string, string[]> = {
   text: ['Input'], email: ['Input'], search: ['Input'], password: ['Input'], url: ['Input'], tel: ['Input'],
 };
 const RAW_TAGS: Record<string, string[]> = {
-  button: ['Button', 'IconButton'], select: ['Select'], textarea: ['Textarea'], dialog: ['Dialog'], progress: ['Progress'],
+  button: ['Button', 'IconButton'], select: ['Select'], textarea: ['Textarea'], dialog: ['Dialog'], progress: ['Progress'], meter: ['Progress'],
 };
 const RAW_ROLES: Record<string, string[]> = { tab: ['Tabs'], switch: ['Switch'], dialog: ['Dialog'], menu: ['Menu'], tooltip: ['Tooltip'] };
 

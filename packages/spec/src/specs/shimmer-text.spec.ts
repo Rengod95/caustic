@@ -36,7 +36,7 @@ export default defineSpec({
     'Use ShimmerText for the live verb next to a working DotOrb: "Thinking", "Searching", "Running tests".',
     'Set active to false when the work ends so the words stop moving; do not remove the text abruptly.',
     'Keep it to one short phrase on one line. For longer text or a loading block use Skeleton.',
-    'Do not use it for status words (use StatusDot) or for a measured wait (use Progress).',
+    'Do not use it for status words (use the StatusDot icon beside the words) or for a measured wait (use Progress).',
     'It inherits type size and weight from the parent; set a type class through className.',
   ],
 });

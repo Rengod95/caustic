@@ -1,6 +1,7 @@
 # 컴포넌트 묶음: active와 reserve
 
 결정 D4(Fresnel `docs/review/design-system/caustic-plan.md`)에 따라 Caustic 컴포넌트 132개를 두 묶음으로 나눈다. 이 목록은 2026-11-25에 Fresnel 소스를 읽어 뽑았고, 2026-11-26에 4단계 컴포넌트 12개를 더했다. 2026-11-27에 `dot-orb`, `drawn-check`, `kind-glyph`, `kind-tile`, `info-tip`, `confirm-dialog`, `form-layout` 7개를 뺐다(아래 "뺀 컴포넌트"). 같은 날 카드 분리로 `link-card`, `add-card`, `well-card` 3개를 active에 더했다(아래 "카드 분리"). 같은 날 검토 2차에서 `number-stepper`, `percent-field` 2개를 active에 더하고 `zoom-control` 1개를 뺐다(아래 "숫자 입력 분리").
+결정 D4(Fresnel `docs/review/design-system/caustic-plan.md`)에 따라 Caustic 컴포넌트 130개를 두 묶음으로 나눈다. 이 목록은 2026-11-25에 Fresnel 소스를 읽어 뽑았고, 2026-11-26에 4단계 컴포넌트 12개를 더했다. 2026-11-27에 `dot-orb`, `drawn-check`, `kind-glyph`, `kind-tile`, `info-tip`, `confirm-dialog`, `form-layout` 7개를 뺐다(아래 "뺀 컴포넌트"). 같은 날 검토 2차에서 `meter`, `status-dot` 2개를 빼고 `loading-indicator` 1개를 더했다(아래 "검토 2차"). 같은 날 카드 분리로 `link-card`, `add-card`, `well-card` 3개를 active에 더했다(아래 "카드 분리").
 
 ## 뽑은 방법
 
@@ -15,6 +16,10 @@
 Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단계(12개 추가)에서 2.0 토큰으로 옮기고 기준 그림을 다시 승인한다.
 
 `accordion`, `activity-tree`, `add-card`, `agent-request`, `alert`, `app-tile`, `badge`, `button`, `caption`, `card`, `card-stat`, `checkbox`, `chip`, `choice-group`, `code-diff`, `combobox`, `context-analytics`, `copy-line`, `dialog`, `empty-state`, `field`, `floating-bar`, `icon-button`, `input`, `kbd`, `link-card`, `list`, `list-description`, `list-navigation`, `list-row-button`, `menu`, `message`, `meter`, `notice-card`, `number-field`, `number-stepper`, `percent-field`, `popover`, `progress`, `radio-group`, `screen-header`, `scroll-area`, `section-header`, `segmented-control`, `select`, `settings-list`, `sheet`, `shimmer-text`, `side-panel`, `skeleton`, `status-dot`, `stepper`, `switch`, `table`, `tabs`, `tag-input`, `textarea`, `timeline`, `toast`, `tooltip`, `well-card`.
+## active (59개)
+
+
+`accordion`, `activity-tree`, `add-card`, `agent-request`, `alert`, `app-tile`, `badge`, `button`, `caption`, `card`, `card-stat`, `checkbox`, `chip`, `choice-group`, `code-diff`, `combobox`, `context-analytics`, `copy-line`, `dialog`, `empty-state`, `field`, `floating-bar`, `icon-button`, `input`, `kbd`, `link-card`, `list`, `list-description`, `list-navigation`, `list-row-button`, `loading-indicator`, `menu`, `message`, `notice-card`, `number-field`, `popover`, `progress`, `radio-group`, `screen-header`, `scroll-area`, `section-header`, `segmented-control`, `select`, `settings-list`, `sheet`, `shimmer-text`, `side-panel`, `skeleton`, `stepper`, `switch`, `table`, `tabs`, `tag-input`, `textarea`, `timeline`, `toast`, `tooltip`, `well-card`, `zoom-control`
 
 ## 카드 분리 (2026-11-27)
 
@@ -52,6 +57,12 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - `hex-input`: 예전에는 `NumberField format="hex"`를 감싼 틀이었다. 값이 숫자가 아니라 글자열이라 독립 컴포넌트로 만들었다(reserve 그대로).
 - `zoom-control`은 지웠다. 확대 조절은 `number-stepper`에 `parsePercent`, `formatPercent`, `min`, `max`, `step`을 주고 `decrementLabel="Zoom out"`, `incrementLabel="Zoom in"`을 달아 만든다. FloatingBar 안에서는 `variant="ghost"`를 쓴다. 맞춤(Fit)과 미리 정한 배율 메뉴는 소비자가 단추와 `Menu`로 곁에 둔다.
 - 단위 필드(`px`, `°`, `ms`)는 따로 만들지 않았다. `number-field`의 `unit`으로 충분하고 Fresnel도 그렇게 쓴다.
+## 검토 2차 (2026-11-27 검토 2차): progress 묶음
+
+- `meter`는 `progress`로 합쳤다. `Progress`의 `kind="meter"`가 role `meter`와 `low`, `high`, `max` 기준에 따른 tone을 맡는다.
+- `progress`는 값이 있는 막대와 링만 남겼다. 값을 모르는 진행(`indeterminate`)은 새 컴포넌트 `loading-indicator`로 나눴다(막대 `layout="bar"`, 링 `layout="ring"`). 서로 다른 동작은 다른 컴포넌트라는 원칙을 따른다.
+- `status-dot`은 컴포넌트가 아니라 아이콘이다. `dot-orb`처럼 `packages/react/src/icons/`로 옮겼고 `@caustic/react/icons`에서 import한다(`StatusDot`, `toneMap`, `statusToneOf`). 글자(label)는 빼서 점만 그리고, `size`(xs 12, sm 14, md 16, lg 20)를 더했다.
+- `stepper`는 `checklist`와 `variant`, `radius`, `shadow`, `bare`를 모두 지웠다. 디자인은 하나이고, 크기(xs, sm, md, lg)가 레일, 표시, 간격, 글자를 함께 바꾼다. 세로일 때 표시와 이름이 첫 줄에서 시작한다. 단계 사이 간격은 `stepGap`으로 정한다. 에이전트 계획 체크리스트는 `plan`이 자체 구현으로 가져갔다.
 
 ## reserve (71개)
 

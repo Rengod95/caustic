@@ -29,8 +29,8 @@ import { useAttentionLive, type AttentionLiveKind } from '../effects/attention-b
  */
 export type DotOrbTone = 'ink' | 'success' | 'warning' | 'danger' | 'info' | 'current';
 
-/** Canvas size in CSS px. 12 and 14 are icon slots. 20 is the inline text size. */
-export type DotOrbSize = 12 | 14 | 20;
+/** Canvas size in CSS px. 12, 14 and 16 are icon slots. 20 is the inline text size. */
+export type DotOrbSize = 12 | 14 | 16 | 20;
 
 export interface DotOrbProps {
   readonly state: OrbState;

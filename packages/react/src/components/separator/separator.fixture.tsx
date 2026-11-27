@@ -1,6 +1,6 @@
 import { defineFixture } from '../../lib/fixture.ts';
 import { Button } from '../button/button.tsx';
-import { Progress } from '../progress/progress.tsx';
+import { LoadingIndicator } from '../loading-indicator/loading-indicator.tsx';
 import { Separator } from './separator.tsx';
 
 export default defineFixture({
@@ -17,7 +17,7 @@ export default defineFixture({
           <span className="text-small">Edited 2m ago</span>
         </div>
         <div className="flex flex-wrap items-center gap-16">
-          <Progress layout="ring" size="sm" /><Progress layout="ring" /><Progress layout="ring" size="lg" /><Progress layout="ring" />
+          <LoadingIndicator layout="ring" size="sm" /><LoadingIndicator layout="ring" /><LoadingIndicator layout="ring" size="lg" /><LoadingIndicator layout="ring" />
           <Button variant="outline" size="sm" loading>Saving</Button>
         </div>
       </div>

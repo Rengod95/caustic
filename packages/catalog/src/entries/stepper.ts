@@ -2,14 +2,14 @@ import { defineEntry } from '../schema.ts';
 
 export default defineEntry({
   id: 'stepper',
-  intent: 'Show progress through a sequence of steps, or the live checklist of what the agent will do.',
-  roles: ['navigation.steps', 'agent.plan'],
+  intent: 'Show progress through a sequence of steps, such as a wizard or onboarding.',
+  roles: ['navigation.steps'],
   alsoFits: ['feedback.progress'],
   placement: ['page', 'overlay', 'card', 'transcript', 'end'],
-  keywords: ['steps', 'wizard', 'step indicator', 'progress steps', 'onboarding', 'checklist', 'task list'],
+  keywords: ['steps', 'wizard', 'step indicator', 'progress steps', 'onboarding'],
   pairs: ['dialog', 'button', 'card', 'progress'],
   consider: [
-    { id: 'plan', when: 'it is the agent plan with its header' },
+    { id: 'plan', when: 'it is the live checklist of what the agent will do' },
     { id: 'tabs', when: 'the user moves freely between sections in any order' },
     { id: 'timeline', when: 'it records what already happened, newest first' },
   ],

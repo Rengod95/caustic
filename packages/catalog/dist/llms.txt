@@ -1,6 +1,6 @@
 # Caustic components
 
-> 126 React components for agent-native design tools, imported from '@caustic/react'.
+> 124 React components for agent-native design tools, imported from '@caustic/react'.
 
 Use the `caustic` CLI (package @caustic/cli) for detail instead of guessing:
 - `caustic find "<need>"` routes a need to fitting components; `caustic list --tree` shows the whole set.
@@ -47,14 +47,12 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 - Input (input): Enter or edit one line of text, optionally with a prefix, a suffix or attached add-on segments.
 - OtpInput (otp-input): Enter a short verification code one character per cell; pasting fills every cell.
 - TagInput (tag-input): Enter a list of short free values as removable tags, such as keywords or email addresses.
-- Textarea (textarea): Enter free text longer than one line in a form, such as a description or a note.
+- Textarea (textarea): Enter free text longer than one line, optionally with a footer of actions and a submit button.
 
 ## input.number: Enter or scrub a number, a dimension or an angle.
 
 - AngleDial (angle-dial): Set a direction or rotation by dragging a needle around a small dial, next to an angle field.
 - NumberField (number-field): The value field for numbers: scrub the label, step with arrows, commit on Enter, with mixed, locked and invalid states.
-- NumberStepper (number-stepper): A numeric field with − and + buttons around a centred value: a form quantity, or with the percent format the canvas zoom.
-- PercentField (percent-field): A numeric field for a percent value: the text reads "64%" inside the input, typed with or without the sign, from 0 to 100 by default.
 - Slider (slider): Set a number on a range by dragging, or step through a few named levels.
 
 ## input.pick: Choose a value from a list or menu that is not all visible at once.
@@ -86,7 +84,6 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 - Badge (badge): A small read-only label for a status, a count, a design token name or a contrast result.
 - Kbd (kbd): Show a keyboard key or shortcut chord inline with text, menus or tooltips.
-- StatusDot (status-dot): Show a short state as a small coloured dot followed by its words, in a table cell, a map cell or a row.
 
 ## display.identity: Show who: a person, an agent, a team.
 
@@ -96,7 +93,6 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 - CardStat (card-stat): Show one KPI: a label, a large value, a coloured change with a note and an optional sparkline.
 - ContextAnalytics (context-analytics): Show how much of the model context window a session uses, per round and by what fills it.
-- Meter (meter): Show a bounded measurement against a limit, such as a budget spent or a quota left, with warning and danger thresholds.
 
 ## display.data: Show structured data: tables, token values, graphs, diffs.
 
@@ -128,7 +124,8 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 ## feedback.progress: Show that something is loading, running or partly done.
 
-- Progress (progress): Show that work is loading or running and, when known, how far it has gone: a bar or a small ring.
+- LoadingIndicator (loading-indicator): Show that work is running when the amount is unknown: a bar with a sliding fill, or a small ring.
+- Progress (progress): Show how far a known amount has gone: work that is running, or a measurement against a limit such as a budget or a quota.
 - Skeleton (skeleton): Hold the place of loading content with a soft shimmering block of the same shape.
 
 ## feedback.empty: What a region shows when it has nothing yet, with the way forward.
@@ -156,18 +153,18 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 ## navigation.steps: Show and move through the steps of a sequence.
 
-- Stepper (stepper): Show progress through a sequence of steps, or the live checklist of what the agent will do.
+- Stepper (stepper): Show progress through a sequence of steps, such as a wizard or onboarding.
 
 ## overlay.modal: Take over the screen for a focused task or a decision.
 
 - CommandPalette (command-palette): Let the person run any command or jump anywhere by typing, from a global shortcut, with commands in groups and their shortcuts shown.
 - Dialog (dialog): Ask for a decision, a short input or a form on top of the page, or hold a secondary task at an edge.
-- Sheet (sheet): A panel that slides in at the right, left or bottom edge for settings, filters or a short sharing flow.
+- Sheet (sheet): A panel that slides in at the right or bottom edge for settings, filters or a short sharing flow.
 
 ## overlay.anchored: Interactive surfaces that open next to a trigger: menus, popovers, pickers.
 
 - Menu (menu): A floating list of actions and choices opened from a button, with icons, shortcuts and groups.
-- Popover (popover): A floating panel anchored to an element, with an optional title and close button: compact controls on press, or a read-only preview on hover.
+- Popover (popover): A small panel anchored to an element: compact controls on press, or a read-only preview on hover.
 
 ## overlay.hint: Read-only help that appears next to a trigger: tooltips and hints.
 
@@ -269,3 +266,4 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 ## canvas.control: Controls floating over the canvas: zoom, floating bars.
 
 - FloatingBar (floating-bar): A capsule toolbar floating over the canvas: tools and toggles, grouped with separators.
+- ZoomControl (zoom-control): Zoom out, the current zoom level and zoom in, as one capsule for the canvas, a floating bar or the titlebar.
