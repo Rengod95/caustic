@@ -7198,7 +7198,6 @@
         "system-row",
         "table",
         "text-properties",
-        "textarea",
         "timeline",
         "toast",
         "well-card",
@@ -11208,7 +11207,7 @@
         {
           "id": "stat-card",
           "title": "Stat card",
-          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 260)),1fr))] items-start gap-14';\n\n<div className={grid}>\n  <CardStat\n    label=\"Published views\" value=\"48,210\" delta=\"12.4%\" deltaNote=\"vs last week\"\n    trend={[6, 8, 7, 12, 11, 16, 14, 20, 19, 25, 27]} trendLabel=\"Views trend, rising\"\n  />\n  <CardStat label=\"Contrast issues\" value=\"0\" unit=\"of 96\" delta=\"3 fixed\" deltaDirection=\"down\" deltaNote=\"today\" />\n  <CardStat\n    label={<><span className=\"inline-flex h-18 items-center\"><DotOrb state=\"working\" tone=\"ink\" kind=\"progress\" size={12} /></span>Agent rounds</>}\n    value=\"3,912\" tone=\"danger\" delta=\"18%\" deltaNote=\"over budget pace\"\n  >\n    <CardFooter footer=\"divided\">\n      <CardMeta>Limit 5,000</CardMeta>\n      <CardSpacer />\n      <Button variant=\"ghost\" size=\"xs\">Set limit</Button>\n    </CardFooter>\n  </CardStat>\n</div>"
+          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14';\n\n<div className={grid}>\n  <CardStat\n    label=\"Published views\" value=\"48,210\" delta=\"12.4%\" deltaNote=\"vs last week\"\n    trend={[6, 8, 7, 12, 11, 16, 14, 20, 19, 25, 27]} trendLabel=\"Views trend, rising\"\n  />\n  <CardStat label=\"Contrast issues\" value=\"0\" unit=\"of 96\" delta=\"3 fixed\" deltaDirection=\"down\" deltaNote=\"today\" />\n  <CardStat\n    label={<><span className=\"inline-flex h-18 items-center\"><DotOrb state=\"working\" tone=\"ink\" kind=\"progress\" size={12} /></span>Agent rounds</>}\n    value=\"3,912\" tone=\"danger\" delta=\"18%\" deltaNote=\"over budget pace\"\n  >\n    <CardFooter footer=\"divided\">\n      <CardMeta>Limit 5,000</CardMeta>\n      <CardSpacer />\n      <Button variant=\"ghost\" size=\"xs\">Set limit</Button>\n    </CardFooter>\n  </CardStat>\n</div>"
         }
       ]
     },
@@ -12026,7 +12025,7 @@
         {
           "id": "oklch",
           "title": "Channel sliders · OKLCH",
-          "code": "<ChannelSlider\n  className=\"gap-14\"\n  defaultValue={{ l: 0.66, c: 0.17, h: 42 }}\n  note={<span className=\"block leading-4.25\">각 트랙은 다른 두 채널을 고정한 채 해당 채널만 바꾼 실제 색 범위를 그립니다. sRGB 밖으로 나가는 구간은 브라우저가 매핑합니다.</span>}\n/>"
+          "code": "<ChannelSlider\n  className=\"gap-14\"\n  defaultValue={{ l: 0.66, c: 0.17, h: 42 }}\n  note={<span className=\"block leading-17\">각 트랙은 다른 두 채널을 고정한 채 해당 채널만 바꾼 실제 색 범위를 그립니다. sRGB 밖으로 나가는 구간은 브라우저가 매핑합니다.</span>}\n/>"
         },
         {
           "id": "hsl-space",
@@ -27562,7 +27561,6 @@
         "stack-row",
         "stroke-editor",
         "table",
-        "textarea",
         "toast",
         "well-card"
       ],
@@ -32398,7 +32396,7 @@
         {
           "id": "description-list",
           "title": "Description list",
-          "code": "const theme = <Badge mono size=\"md\" swatch=\"var(--cs-accent-6)\">Lagoon</Badge>;\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing) * 480)] py-[1em] text-body\">\n  <ListDescription>\n    <ListDescriptionRow term=\"Workspace ID\" mono copyValue=\"ws_8f2a91c4\">ws_8f2a91c4</ListDescriptionRow>\n    <ListDescriptionRow term=\"Plan\">Team · billed yearly</ListDescriptionRow>\n    <ListDescriptionRow term=\"Default theme\">{theme}</ListDescriptionRow>\n    <ListDescriptionRow term=\"Created\">Mar 14, 2026 by Mina Kang</ListDescriptionRow>\n  </ListDescription>\n</div>"
+          "code": "const theme = <Badge mono size=\"md\" swatch=\"var(--cs-accent-6)\">Lagoon</Badge>;\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing)*480)] py-[1em] text-body\">\n  <ListDescription>\n    <ListDescriptionRow term=\"Workspace ID\" mono copyValue=\"ws_8f2a91c4\">ws_8f2a91c4</ListDescriptionRow>\n    <ListDescriptionRow term=\"Plan\">Team · billed yearly</ListDescriptionRow>\n    <ListDescriptionRow term=\"Default theme\">{theme}</ListDescriptionRow>\n    <ListDescriptionRow term=\"Created\">Mar 14, 2026 by Mina Kang</ListDescriptionRow>\n  </ListDescription>\n</div>"
         }
       ]
     },
@@ -33069,12 +33067,12 @@
         {
           "id": "navigation-list",
           "title": "Navigation list",
-          "code": "const projectsSub = (\n  <>\n    <ListNavigationSubItem href=\"#orbit-pay\">Orbit Pay</ListNavigationSubItem>\n    <ListNavigationSubItem href=\"#field-notes\">Field Notes</ListNavigationSubItem>\n  </>\n);\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing) * 260)]\">\n  <ListNavigation aria-label=\"Workspace\">\n    <ListNavigationGroup>\n      <ListNavigationItem icon={<House />} current>Home</ListNavigationItem>\n      <ListNavigationItem icon={<MessageSquare />} count={3} hot>Sessions</ListNavigationItem>\n      <ListNavigationItem icon={<Folder />} defaultExpanded sub={projectsSub}>Projects</ListNavigationItem>\n      <ListNavigationItem icon={<SwatchBook />} count={128}>Themes</ListNavigationItem>\n    </ListNavigationGroup>\n    <ListNavigationGroup heading=\"Library\" headingAction={<IconButton size=\"xs\" label=\"Add\"><Plus /></IconButton>}>\n      <ListNavigationItem icon={<Component />} count={42}>Components</ListNavigationItem>\n      <ListNavigationItem icon={<Image />} count={310}>Assets</ListNavigationItem>\n    </ListNavigationGroup>\n  </ListNavigation>\n</div>"
+          "code": "const projectsSub = (\n  <>\n    <ListNavigationSubItem href=\"#orbit-pay\">Orbit Pay</ListNavigationSubItem>\n    <ListNavigationSubItem href=\"#field-notes\">Field Notes</ListNavigationSubItem>\n  </>\n);\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing)*260)]\">\n  <ListNavigation aria-label=\"Workspace\">\n    <ListNavigationGroup>\n      <ListNavigationItem icon={<House />} current>Home</ListNavigationItem>\n      <ListNavigationItem icon={<MessageSquare />} count={3} hot>Sessions</ListNavigationItem>\n      <ListNavigationItem icon={<Folder />} defaultExpanded sub={projectsSub}>Projects</ListNavigationItem>\n      <ListNavigationItem icon={<SwatchBook />} count={128}>Themes</ListNavigationItem>\n    </ListNavigationGroup>\n    <ListNavigationGroup heading=\"Library\" headingAction={<IconButton size=\"xs\" label=\"Add\"><Plus /></IconButton>}>\n      <ListNavigationItem icon={<Component />} count={42}>Components</ListNavigationItem>\n      <ListNavigationItem icon={<Image />} count={310}>Assets</ListNavigationItem>\n    </ListNavigationGroup>\n  </ListNavigation>\n</div>"
         },
         {
           "id": "nested",
           "title": "Navigation · three levels",
-          "code": "<div className=\"mx-auto w-full max-w-[calc(var(--spacing) * 260)]\">\n  <ListNavigation aria-label=\"Workspace\">\n    <ListNavigationGroup>\n      <ListNavigationItem icon={<House />}>Home</ListNavigationItem>\n      <ListNavigationItem\n        icon={<Folder />} defaultExpanded\n        sub={(\n          <>\n            <ListNavigationSubItem\n              defaultExpanded\n              sub={(\n                <>\n                  <ListNavigationSubItem href=\"#pricing\" current>Pricing</ListNavigationSubItem>\n                  <ListNavigationSubItem href=\"#checkout\">Checkout</ListNavigationSubItem>\n                </>\n              )}\n            >Orbit Pay</ListNavigationSubItem>\n            <ListNavigationSubItem href=\"#field-notes\">Field Notes</ListNavigationSubItem>\n          </>\n        )}\n      >Projects</ListNavigationItem>\n      <ListNavigationItem icon={<SwatchBook />} count={128}>Themes</ListNavigationItem>\n    </ListNavigationGroup>\n    <ListNavigationGroup heading=\"Library\" headingAction={<IconButton size=\"xs\" label=\"Add\"><Plus /></IconButton>}>\n      <ListNavigationItem icon={<Component />} count={42}>Components</ListNavigationItem>\n    </ListNavigationGroup>\n  </ListNavigation>\n</div>"
+          "code": "<div className=\"mx-auto w-full max-w-[calc(var(--spacing)*260)]\">\n  <ListNavigation aria-label=\"Workspace\">\n    <ListNavigationGroup>\n      <ListNavigationItem icon={<House />}>Home</ListNavigationItem>\n      <ListNavigationItem\n        icon={<Folder />} defaultExpanded\n        sub={(\n          <>\n            <ListNavigationSubItem\n              defaultExpanded\n              sub={(\n                <>\n                  <ListNavigationSubItem href=\"#pricing\" current>Pricing</ListNavigationSubItem>\n                  <ListNavigationSubItem href=\"#checkout\">Checkout</ListNavigationSubItem>\n                </>\n              )}\n            >Orbit Pay</ListNavigationSubItem>\n            <ListNavigationSubItem href=\"#field-notes\">Field Notes</ListNavigationSubItem>\n          </>\n        )}\n      >Projects</ListNavigationItem>\n      <ListNavigationItem icon={<SwatchBook />} count={128}>Themes</ListNavigationItem>\n    </ListNavigationGroup>\n    <ListNavigationGroup heading=\"Library\" headingAction={<IconButton size=\"xs\" label=\"Add\"><Plus /></IconButton>}>\n      <ListNavigationItem icon={<Component />} count={42}>Components</ListNavigationItem>\n    </ListNavigationGroup>\n  </ListNavigation>\n</div>"
         },
         {
           "id": "page-list-zoom-menu-and-pages",
@@ -42463,7 +42461,7 @@
           "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "solid",
           "required": false,
-          "description": "Track and selection: solid = sunken track with a border-subtle edge and the raised thumb (default); subtle = soft plus a 1px tone edge (neutral: border) on the track and the selection; soft = sunken track without the edge, tone wash selection; outline = transparent track with a border edge and a flat selection; ghost = no track, flat selection.",
+          "description": "Track and selection: solid = sunken track with a border-subtle edge and the raised thumb (default); subtle = soft plus a 1px tone edge (neutral: border) on the track only (the selection looks the same as in soft, outline and ghost); soft = sunken track without the edge, tone wash selection; outline = transparent track with a border edge and a flat selection; ghost = no track, flat selection.",
           "values": [
             "solid",
             "subtle",
@@ -42485,16 +42483,6 @@
             "lg",
             "xl",
             "full"
-          ]
-        },
-        "track": {
-          "type": "'sunken' | 'overlay'",
-          "default": "sunken",
-          "required": false,
-          "description": "Track fill: sunken (default, bg-sunken) or overlay (translucent fill-pressed, for a control on the app background or a grey panel where sunken disappears). Solid, subtle and soft only.",
-          "values": [
-            "sunken",
-            "overlay"
           ]
         },
         "size": {
@@ -42634,16 +42622,6 @@
               "info"
             ]
           },
-          "track": {
-            "type": "\"sunken\" | \"overlay\"",
-            "default": "sunken",
-            "required": false,
-            "description": "Track fill: sunken (default, bg-sunken) or overlay (translucent fill-pressed, for a control on the app background or a grey panel where sunken disappears). Solid, subtle and soft only.",
-            "values": [
-              "sunken",
-              "overlay"
-            ]
-          },
           "value": {
             "type": "string",
             "required": false,
@@ -42653,7 +42631,7 @@
             "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
             "default": "solid",
             "required": false,
-            "description": "Track and selection: solid = sunken track with a border-subtle edge and the raised thumb (default); subtle = soft plus a 1px tone edge (neutral: border) on the track and the selection; soft = sunken track without the edge, tone wash selection; outline = transparent track with a border edge and a flat selection; ghost = no track, flat selection.",
+            "description": "Track and selection: solid = sunken track with a border-subtle edge and the raised thumb (default); subtle = soft plus a 1px tone edge (neutral: border) on the track only (the selection looks the same as in soft, outline and ghost); soft = sunken track without the edge, tone wash selection; outline = transparent track with a border edge and a flat selection; ghost = no track, flat selection.",
             "values": [
               "solid",
               "subtle",
@@ -42722,7 +42700,7 @@
             "ghost"
           ],
           "default": "solid",
-          "description": "Track and selection: solid = sunken track with a border-subtle edge and the raised thumb (default); subtle = soft plus a 1px tone edge (neutral: border) on the track and the selection; soft = sunken track without the edge, tone wash selection; outline = transparent track with a border edge and a flat selection; ghost = no track, flat selection."
+          "description": "Track and selection: solid = sunken track with a border-subtle edge and the raised thumb (default); subtle = soft plus a 1px tone edge (neutral: border) on the track only (the selection looks the same as in soft, outline and ghost); soft = sunken track without the edge, tone wash selection; outline = transparent track with a border edge and a flat selection; ghost = no track, flat selection."
         },
         "radius": {
           "values": [
@@ -42736,14 +42714,6 @@
           ],
           "default": "md",
           "description": "Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none and full also set the segments."
-        },
-        "track": {
-          "values": [
-            "sunken",
-            "overlay"
-          ],
-          "default": "sunken",
-          "description": "Track fill. sunken (default) = the bg-sunken track. overlay = a translucent fill-pressed track, for a control that sits on the app background or a grey panel, where bg-sunken nearly disappears (dark app background). Applies to solid, subtle and soft; outline and ghost have no track fill."
         }
       },
       "sizes": {
@@ -43173,7 +43143,7 @@
           "el": "div",
           "parent": "SelectGroup",
           "required": false,
-          "description": "Group heading (menu heading style)."
+          "description": "Group heading: the menu heading anatomy one type step larger (small, not caption)."
         },
         {
           "name": "SelectSeparator",
@@ -45252,7 +45222,7 @@
         {
           "id": "slider-field-variants",
           "title": "Slider · rows with a field, sizes (was SliderField)",
-          "code": "const rgbHue = 'linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)';\n\n<div className=\"grid gap-12\">\n  <Slider label=\"Opacity\" field defaultValue={72} unit=\"%\" />\n  <Slider label=\"Hue\" field defaultValue={28} max={360} unit=\"°\" variant=\"gradient\" gradient={rgbHue} thumbColor=\"hsl(28 100% 50%)\" />\n  <Slider label=\"Alpha\" field defaultValue={85} unit=\"%\" variant=\"alpha\" gradient=\"linear-gradient(90deg,transparent,#e2763f)\" />\n  <Slider label=\"Blur\" field defaultValue={24} unit=\"px\" variant=\"ruler\" />\n  <div className=\"text-caption font-semibold leading-4.5 text-text-tertiary\">Sizes</div>\n  <div className=\"flex\"><Slider aria-label=\"Small\" size=\"sm\" defaultValue={30} /></div>\n  <div className=\"flex\"><Slider aria-label=\"Medium\" defaultValue={50} /></div>\n  <div className=\"flex\"><Slider aria-label=\"Large hue\" size=\"lg\" variant=\"gradient\" max={360} defaultValue={205} gradient={rgbHue} thumbColor=\"hsl(205 100% 50%)\" /></div>\n</div>"
+          "code": "const rgbHue = 'linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)';\n\n<div className=\"grid gap-12\">\n  <Slider label=\"Opacity\" field defaultValue={72} unit=\"%\" />\n  <Slider label=\"Hue\" field defaultValue={28} max={360} unit=\"°\" variant=\"gradient\" gradient={rgbHue} thumbColor=\"hsl(28 100% 50%)\" />\n  <Slider label=\"Alpha\" field defaultValue={85} unit=\"%\" variant=\"alpha\" gradient=\"linear-gradient(90deg,transparent,#e2763f)\" />\n  <Slider label=\"Blur\" field defaultValue={24} unit=\"px\" variant=\"ruler\" />\n  <div className=\"text-caption font-semibold leading-18 text-text-tertiary\">Sizes</div>\n  <div className=\"flex\"><Slider aria-label=\"Small\" size=\"sm\" defaultValue={30} /></div>\n  <div className=\"flex\"><Slider aria-label=\"Medium\" defaultValue={50} /></div>\n  <div className=\"flex\"><Slider aria-label=\"Large hue\" size=\"lg\" variant=\"gradient\" max={360} defaultValue={205} gradient={rgbHue} thumbColor=\"hsl(205 100% 50%)\" /></div>\n</div>"
         },
         {
           "id": "step-slider-variants",
@@ -47529,16 +47499,14 @@
           ]
         },
         "variant": {
-          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
+          "type": "'solid' | 'subtle' | 'outline'",
           "default": "solid",
           "required": false,
-          "description": "Emphasis of the on track (see variants).",
+          "description": "Look of the track (see variants).",
           "values": [
             "solid",
             "subtle",
-            "soft",
-            "outline",
-            "ghost"
+            "outline"
           ]
         },
         "size": {
@@ -47614,16 +47582,14 @@
             ]
           },
           "variant": {
-            "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
+            "type": "\"solid\" | \"subtle\" | \"outline\"",
             "default": "solid",
             "required": false,
-            "description": "Emphasis of the on track (see variants).",
+            "description": "Look of the track (see variants).",
             "values": [
               "solid",
               "subtle",
-              "soft",
-              "outline",
-              "ghost"
+              "outline"
             ]
           }
         }
@@ -47644,12 +47610,10 @@
           "values": [
             "solid",
             "subtle",
-            "soft",
-            "outline",
-            "ghost"
+            "outline"
           ],
           "default": "solid",
-          "description": "solid = tone solid track, tone on thumb when on (neutral: surface-inverse track, text-inverse thumb); subtle = soft plus a 1px tone edge (neutral: border) on the on track, tone solid thumb when on; soft = tone wash track, tone solid thumb when on; outline = transparent track with a border-strong edge, tone edge when on, tone solid thumb; ghost = transparent track, tone solid thumb when on."
+          "description": "solid = tone solid track when on; the thumb is the same light control thumb on every status tone (neutral: surface-inverse track, text-inverse thumb, so the ink track inverts in both themes); subtle = off: a darker track with a border-strong edge, on: tone wash track with a tone solid thumb and no edge; outline = transparent track with a border-strong edge, tone edge when on, tone solid thumb."
         }
       },
       "sizes": {
@@ -49638,13 +49602,11 @@
       "name": "Textarea",
       "category": "form",
       "status": "ready",
-      "intent": "Enter free text longer than one line, optionally with a footer of actions and a submit button.",
+      "intent": "Enter free text longer than one line in a form, such as a description or a note.",
       "roles": [
         "input.text"
       ],
-      "alsoFits": [
-        "agent.conversation"
-      ],
+      "alsoFits": [],
       "placement": [
         "form",
         "overlay",
@@ -49655,15 +49617,12 @@
         "multiline",
         "text area",
         "comment box",
-        "message box",
         "notes",
         "description field",
-        "reply box"
+        "reply field"
       ],
       "pairs": [
-        "field",
-        "button",
-        "icon-button"
+        "field"
       ],
       "consider": [
         {
@@ -49672,12 +49631,12 @@
         },
         {
           "id": "composer",
-          "when": "it is the prompt box of an agent conversation with attachments and a model"
+          "when": "it is the prompt box of an agent conversation with send, attachments and a model"
         }
       ],
       "guidance": [
         "Put the character count in the Field so it sits in the label row.",
-        "Add the footer for compose-style fields (attach, mention, send); plain form fields read better without it."
+        "Use Composer, not Textarea, for a chat prompt with send, attach or mode controls."
       ],
       "import": "import { Textarea } from '@caustic/react';",
       "exports": [
@@ -49711,17 +49670,16 @@
           ]
         },
         "variant": {
-          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'sunken'",
+          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "outline",
           "required": false,
-          "description": "Rest look of the field (see variants); solid = raised face with the edge, ghost = no face until hover; unset inside a Field = the Field variant. sunken is the focused look at rest, for a chat composer on a dark app.",
+          "description": "Rest look of the field (see variants); solid = raised face with the edge, ghost = no face until hover; unset inside a Field = the Field variant.",
           "values": [
             "solid",
             "subtle",
             "soft",
             "outline",
-            "ghost",
-            "sunken"
+            "ghost"
           ]
         },
         "size": {
@@ -49769,25 +49727,10 @@
           "default": false,
           "required": false,
           "description": "Inset fill, secondary text."
-        },
-        "actions": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "Footer toolbar content (icon buttons)."
-        },
-        "submit": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "Footer submit control."
         }
       },
       "exportProps": {
         "Textarea": {
-          "actions": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "Footer toolbar content (icon buttons)."
-          },
           "containerClassName": {
             "type": "string",
             "required": false,
@@ -49821,11 +49764,6 @@
               "lg"
             ]
           },
-          "submit": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "Footer submit control."
-          },
           "tone": {
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
             "default": "neutral",
@@ -49848,14 +49786,13 @@
             "type": "TextareaVariant",
             "default": "outline",
             "required": false,
-            "description": "Rest look of the field (see variants); solid = raised face with the edge, ghost = no face until hover; unset inside a Field = the Field variant. sunken is the focused look at rest, for a chat composer on a dark app.",
+            "description": "Rest look of the field (see variants); solid = raised face with the edge, ghost = no face until hover; unset inside a Field = the Field variant.",
             "values": [
               "solid",
               "subtle",
               "soft",
               "outline",
-              "ghost",
-              "sunken"
+              "ghost"
             ]
           }
         }
@@ -49878,11 +49815,10 @@
             "subtle",
             "soft",
             "outline",
-            "ghost",
-            "sunken"
+            "ghost"
           ],
           "default": "outline",
-          "description": "outline = surface fill + 1px tone edge (border when neutral; hover steps a neutral edge to border-strong); subtle = the soft fill plus a 1px tone edge (border when neutral), for a soft field that needs a boundary; soft = tone wash fill (surface-muted when neutral), no edge; sunken = the focused look at rest: the bg-sunken fill and the focus-field edge, with no change on focus or hover, for a chat composer on a dark app. Tone does not change sunken. Focus turns an outline field bg-sunken and a soft field surface-raised, as in Input."
+          "description": "outline = surface fill + 1px tone edge (border when neutral; hover steps a neutral edge to border-strong); subtle = the soft fill plus a 1px tone edge (border when neutral), for a soft field that needs a boundary; soft = tone wash fill (surface-muted when neutral), no edge;; ghost = no face until hover. Focus never changes the fill and never draws a grey edge: it keeps the resting edge and adds the focus ring."
         }
       },
       "sizes": {
@@ -49909,7 +49845,6 @@
         "labelRequired": true,
         "notes": [
           "Wrap in Field for the label, hint, count and error wiring (htmlFor, aria-describedby).",
-          "Footer icon buttons need aria-label (Attach, Mention, Send).",
           "A character count is not live-announced on every keystroke; announce only on reaching the limit.",
           "Forced colours (Windows high contrast): the field gets a CanvasText border and, on focus, a Highlight outline, since the browser drops the box-shadow edges there."
         ]
@@ -49920,9 +49855,7 @@
         "field": true
       },
       "uses": [
-        "button",
-        "field",
-        "icon-button"
+        "field"
       ],
       "usedBy": [
         "expression-editor",
@@ -49931,8 +49864,8 @@
       "examples": [
         {
           "id": "textarea",
-          "title": "Textarea · counter, toolbar",
-          "code": "const toolbar = (\n  <>\n    <IconButton label=\"Attach\" size=\"xs\"><Paperclip /></IconButton>\n    <IconButton label=\"Mention\" size=\"xs\"><AtSign /></IconButton>\n  </>\n);\n\nconst send = <IconButton label=\"Send\" radius=\"full\" size=\"sm\"><ArrowUp /></IconButton>;\n\n<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16\">\n  <Field label=\"Description\" count=\"58 / 200\" hint=\"Shown to the agent as guidance when it edits this component.\">\n    <Textarea maxLength={200} rows={3} defaultValue=\"Primary call to action. Use once per view, never stacked.\" />\n  </Field>\n  <Field label=\"Ask Caustic\">\n    <Textarea rows={2} placeholder=\"Describe the change you want\" actions={toolbar} submit={send} />\n  </Field>\n</div>"
+          "title": "Textarea with a counter",
+          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16\">\n  <Field label=\"Description\" count=\"58 / 200\" hint=\"Shown to the agent as guidance when it edits this component.\">\n    <Textarea maxLength={200} rows={3} defaultValue=\"Primary call to action. Use once per view, never stacked.\" />\n  </Field>\n</div>"
         }
       ]
     },
@@ -51350,7 +51283,7 @@
         {
           "id": "list-activity-activity-feed",
           "title": "Activity feed",
-          "code": "const Feed = (props: Partial<TimelineProps>) => (\n  <Timeline aria-label=\"Activity\" {...props}>\n    <TimelineItem marker={<Avatar kind=\"agent\" name=\"Caustic\" size=\"md\" />} time=\"2 minutes ago\">\n      <S>Caustic</S> applied 6 token changes to <S>Pricing / Desktop</S>\n    </TimelineItem>\n    <TimelineItem marker={<Avatar name=\"Mina\" color=\"coral\" size=\"md\" />} quote=\"Total should be bold, not the label.\" time=\"14 minutes ago\">\n      <S>Mina</S> commented on <S>Pro card</S>\n    </TimelineItem>\n    <TimelineItem icon={<UploadCloud />} time=\"1 hour ago\">\n      Published <S>v2.3</S> to orbit-pay.caustic.app\n    </TimelineItem>\n    <TimelineItem icon={<UserPlus />} time=\"Yesterday\">\n      <S>Jun</S> joined as an editor\n    </TimelineItem>\n  </Timeline>\n);\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing) * 480)]\"><Feed /></div>"
+          "code": "const Feed = (props: Partial<TimelineProps>) => (\n  <Timeline aria-label=\"Activity\" {...props}>\n    <TimelineItem marker={<Avatar kind=\"agent\" name=\"Caustic\" size=\"md\" />} time=\"2 minutes ago\">\n      <S>Caustic</S> applied 6 token changes to <S>Pricing / Desktop</S>\n    </TimelineItem>\n    <TimelineItem marker={<Avatar name=\"Mina\" color=\"coral\" size=\"md\" />} quote=\"Total should be bold, not the label.\" time=\"14 minutes ago\">\n      <S>Mina</S> commented on <S>Pro card</S>\n    </TimelineItem>\n    <TimelineItem icon={<UploadCloud />} time=\"1 hour ago\">\n      Published <S>v2.3</S> to orbit-pay.caustic.app\n    </TimelineItem>\n    <TimelineItem icon={<UserPlus />} time=\"Yesterday\">\n      <S>Jun</S> joined as an editor\n    </TimelineItem>\n  </Timeline>\n);\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing)*480)]\"><Feed /></div>"
         },
         {
           "id": "checkpoint-timeline-restore-confirm",

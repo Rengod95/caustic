@@ -1,12 +1,10 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
 // tone sets the --tone-* slots the on state reads. neutral is ink (the default); the status tones colour the on state only.
-// variant picks how the on track carries it:
-//   solid   on track tone solid, thumb tone on (default)
-//   subtle  on track tone wash with a 1px tone edge (neutral: border), thumb tone solid
-//   soft    on track tone wash, thumb tone solid
+// variant picks how the track carries it:
+//   solid   off: text-disabled track; on: tone solid track, thumb white (control-thumb) on every status tone (default)
+//   subtle  off: a darker track with a border; on: tone wash track, tone solid thumb (the former soft)
 //   outline track transparent with a border-strong edge; on: tone edge, thumb tone solid
-//   ghost   track transparent, no edge; on: thumb tone solid
 export const switchVariants = cva(
   [
     'group relative inline-flex shrink-0 items-center rounded-full bg-text-disabled p-2 transition-control',
@@ -17,18 +15,16 @@ export const switchVariants = cva(
   {
     variants: {
       tone: {
-        neutral: '[--tone-solid:var(--cs-color-surface-inverse)] [--tone-on:var(--cs-color-text-inverse)] [--tone-soft:var(--cs-color-surface-muted)] [--tone-edge:var(--cs-color-border-strong)]',
-        success: '[--tone-solid:var(--cs-color-success-solid)] [--tone-on:var(--cs-color-success-on)] [--tone-soft:var(--cs-color-success-wash)] [--tone-edge:var(--cs-color-success-edge)]',
-        warning: '[--tone-solid:var(--cs-color-warning-solid)] [--tone-on:var(--cs-color-warning-on)] [--tone-soft:var(--cs-color-warning-wash)] [--tone-edge:var(--cs-color-warning-edge)]',
-        danger: '[--tone-solid:var(--cs-color-danger-solid)] [--tone-on:var(--cs-color-danger-on)] [--tone-soft:var(--cs-color-danger-wash)] [--tone-edge:var(--cs-color-danger-edge)]',
-        info: '[--tone-solid:var(--cs-color-info-solid)] [--tone-on:var(--cs-color-info-on)] [--tone-soft:var(--cs-color-info-wash)] [--tone-edge:var(--cs-color-info-edge)]',
+        neutral: '[--tone-solid:var(--cs-color-surface-inverse)] [--thumb-on:var(--cs-color-text-inverse)] [--tone-soft:var(--cs-color-surface-muted)] [--tone-edge:var(--cs-color-border-strong)]',
+        success: '[--tone-solid:var(--cs-color-success-solid)] [--thumb-on:var(--cs-color-control-thumb)] [--tone-soft:var(--cs-color-success-wash)] [--tone-edge:var(--cs-color-success-edge)]',
+        warning: '[--tone-solid:var(--cs-color-warning-solid)] [--thumb-on:var(--cs-color-control-thumb)] [--tone-soft:var(--cs-color-warning-wash)] [--tone-edge:var(--cs-color-warning-edge)]',
+        danger: '[--tone-solid:var(--cs-color-danger-solid)] [--thumb-on:var(--cs-color-control-thumb)] [--tone-soft:var(--cs-color-danger-wash)] [--tone-edge:var(--cs-color-danger-edge)]',
+        info: '[--tone-solid:var(--cs-color-info-solid)] [--thumb-on:var(--cs-color-control-thumb)] [--tone-soft:var(--cs-color-info-wash)] [--tone-edge:var(--cs-color-info-edge)]',
       },
       variant: {
         solid: 'data-[state=checked]:bg-(--tone-solid)',
-        subtle: 'data-[state=checked]:bg-(--tone-soft)',
-        soft: 'data-[state=checked]:bg-(--tone-soft)',
+        subtle: 'bg-[color-mix(in_oklab,var(--cs-color-text-disabled)_82%,black)] inset-ring inset-ring-border-strong data-[state=checked]:bg-(--tone-soft) data-[state=checked]:inset-ring-0 disabled:inset-ring-0',
         outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] data-[state=checked]:bg-transparent data-[state=checked]:shadow-[inset_0_0_0_1px_var(--tone-edge)]',
-        ghost: 'bg-transparent data-[state=checked]:bg-transparent',
       },
       // Four tracks (owner 2026-11-25): xs 28 × 16, sm 34 × 20, md 40 × 24 (default), lg 48 × 28. Capsule thumb inset 2px.
       size: {
@@ -36,15 +32,6 @@ export const switchVariants = cva(
         md: 'h-switch-md-h w-switch-md-w', lg: 'h-switch-lg-h w-switch-lg-w',
       },
     },
-    // subtle's 1px tone edge sits on the on track, where soft paints its wash. inset-ring, so the elevation shadow still
-    // composes. Disabled is a colour: the tone edge drops with the tone.
-    compoundVariants: [
-      { tone: 'neutral', variant: 'subtle', className: 'data-[state=checked]:inset-ring data-[state=checked]:inset-ring-border disabled:data-[state=checked]:inset-ring-0' },
-      { tone: 'success', variant: 'subtle', className: 'data-[state=checked]:inset-ring data-[state=checked]:inset-ring-success-edge disabled:data-[state=checked]:inset-ring-0' },
-      { tone: 'warning', variant: 'subtle', className: 'data-[state=checked]:inset-ring data-[state=checked]:inset-ring-warning-edge disabled:data-[state=checked]:inset-ring-0' },
-      { tone: 'danger', variant: 'subtle', className: 'data-[state=checked]:inset-ring data-[state=checked]:inset-ring-danger-edge disabled:data-[state=checked]:inset-ring-0' },
-      { tone: 'info', variant: 'subtle', className: 'data-[state=checked]:inset-ring data-[state=checked]:inset-ring-info-edge disabled:data-[state=checked]:inset-ring-0' },
-    ],
     defaultVariants: { tone: 'neutral', variant: 'solid', size: 'md' },
   },
 );
@@ -59,14 +46,12 @@ export const switchThumb = cva(
   ],
   {
     variants: {
-      // On, the thumb takes the colour that sits on the on track: tone on on tone solid (text-inverse on the ink track, so it
-      // reads in both themes); tone solid on the subtle, soft, outline and ghost tracks.
+      // On, solid keeps one thumb colour across the status tones (--thumb-on: control-thumb, the same light thumb as off; the
+      // ink track inverts it so it reads in both themes); tone solid on the subtle and outline tracks.
       variant: {
-        solid: 'group-enabled:data-[state=checked]:bg-(--tone-on)',
+        solid: 'group-enabled:data-[state=checked]:bg-(--thumb-on)',
         subtle: 'group-enabled:data-[state=checked]:bg-(--tone-solid)',
-        soft: 'group-enabled:data-[state=checked]:bg-(--tone-solid)',
         outline: 'group-enabled:data-[state=checked]:bg-(--tone-solid)',
-        ghost: 'group-enabled:data-[state=checked]:bg-(--tone-solid)',
       },
       size: {
         xs: 'h-switch-xs-thumb w-switch-xs-thumb-w data-[state=checked]:translate-x-switch-xs-travel group-active:w-switch-xs-press group-active:data-[state=checked]:translate-x-switch-xs-press-travel',

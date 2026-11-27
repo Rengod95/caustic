@@ -38,6 +38,11 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - `form-layout`은 지웠다. 폼은 그때그때 `Field`를 `gap`으로 쌓아 만든다.
 - 카테고리 색 표(`category.ts`)는 `packages/react/src/lib/category.ts`로 옮겼다.
 
+## 2026-11-27 검토 2차 (컨트롤)
+
+- 컴포넌트 id는 바뀌지 않는다. `textarea`는 폼용 일반 필드로 남기고, 보내기·첨부·도구 줄(`actions`, `submit`)과 `sunken` 면은 뺐다. 채팅 입력은 이미 있는 `composer`가 맡는다(합치지 않고 기존 `composer`를 그대로 쓴다).
+- `switch`의 variant는 solid, subtle, outline 셋이다. `segmented-control`의 `track` prop은 없앴다.
+
 ## reserve (71개)
 
 지금 Fresnel 제품 화면이 쓰지 않는 컴포넌트다. 지우지 않고 남긴다.

@@ -1,18 +1,17 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
 
-// The soft fill and focus, shared by soft and subtle. subtle adds the edge of its tone (subtleEdgeClass).
-const softFace = 'bg-(--tone-fill) focus-within:bg-surface-raised hover:focus-within:bg-surface-raised';
+// The soft fill, shared by soft and subtle. subtle adds the edge of its tone (subtleEdgeClass).
+const softFace = 'bg-(--tone-fill)';
 
-// The field family rules of the Input (input.variants.ts): outline is the default field, soft the filled one. The tone
+// The field family faces of the Input (input.variants.ts): outline is the default field, soft the filled one. The tone
 // colours the edge of outline and the fill of soft through two slots, so one class per variant serves every tone.
-// Focus is a fill change (policy 5): an outline field turns bg-sunken, a soft field turns surface-raised. One focus edge
-// (focus-field); the native textarea draws nothing. Invalid, readonly and disabled apply only where the field is enabled,
-// so a disabled field drops its tone.
+// Focus never changes the fill and never draws a grey edge (owner 2026-11-27, light mode): the face stays and the focus ring
+// (--cs-focus, the same ring buttons and Select show) is added around it, keeping the resting edge. The native textarea draws
+// nothing. Invalid, readonly and disabled apply only where the field is enabled, so a disabled field drops its tone.
 export const textareaVariants = cva(
   [
     'grid min-w-0 cursor-text rounded-md transition-control',
-    'focus-within:shadow-[var(--cs-focus-field)] hover:focus-within:shadow-[var(--cs-focus-field)]',
     // The subtle edge (inset-ring) paints above these shadows, so invalid and disabled clear it.
     'data-[invalid]:inset-ring-0 data-[disabled]:inset-ring-0',
     'data-[invalid]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]',
@@ -34,31 +33,26 @@ export const textareaVariants = cva(
       },
       variant: {
         outline: [
-          'bg-surface shadow-[inset_0_0_0_1px_var(--tone-edge)] hover:shadow-[inset_0_0_0_1px_var(--tone-edge-hover)] focus-within:bg-bg-sunken',
-          'data-[readonly]:not-data-[disabled]:bg-bg-sunken data-[readonly]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[readonly]:focus-within:shadow-[var(--cs-focus-field)]',
-          // A read-only field still shows focus: its grey inset fill turns surface (the soft rule), the text stays secondary.
-          'data-[readonly]:not-data-[disabled]:focus-within:bg-surface',
+          'bg-surface shadow-[inset_0_0_0_1px_var(--tone-edge)] hover:shadow-[inset_0_0_0_1px_var(--tone-edge-hover)] focus-within:shadow-[inset_0_0_0_1px_var(--tone-edge),var(--cs-focus)] hover:focus-within:shadow-[inset_0_0_0_1px_var(--tone-edge),var(--cs-focus)]',
+          'data-[readonly]:not-data-[disabled]:bg-bg-sunken data-[readonly]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[readonly]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--cs-focus)]',
         ],
         // solid: the raised face (surface-raised) with the outline's edge and focus.
-        solid: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--tone-edge)] hover:shadow-[inset_0_0_0_1px_var(--tone-edge-hover)] focus-within:bg-bg-sunken',
+        solid: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--tone-edge)] hover:shadow-[inset_0_0_0_1px_var(--tone-edge-hover)] focus-within:shadow-[inset_0_0_0_1px_var(--tone-edge),var(--cs-focus)] hover:focus-within:shadow-[inset_0_0_0_1px_var(--tone-edge),var(--cs-focus)]',
         subtle: '',
-        soft: softFace,
-        // ghost: no face and no edge until hover; focus turns it bg-sunken with the focus-field ring.
-        ghost: 'bg-transparent hover:bg-fill-hover focus-within:bg-bg-sunken hover:focus-within:bg-bg-sunken',
-        // sunken: the focused look at rest (owner 2026-11-08, the dark chat composer): the bg-sunken fill and the focus-field
-        // edge, with no change on focus or hover. Readonly keeps its own inset edge, and on focus its surface fill, as outline does.
-        sunken: 'bg-bg-sunken shadow-[var(--cs-focus-field)] data-[readonly]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[readonly]:not-data-[disabled]:focus-within:bg-surface',
+        soft: `${softFace} focus-within:shadow-focus`,
+        // ghost: no face and no edge until hover; focus adds the ring.
+        ghost: 'bg-transparent hover:bg-fill-hover focus-within:shadow-focus',
       },
       // sm and xs: the specimen's inspector field is a textarea with the browser's 2px default padding; the 2px frame reproduces it.
       size: { xs: 'p-2', sm: 'p-2', md: '', lg: '' },
     },
     compoundVariants: [
-      // subtle × tone: the soft fill (the tone's --tone-fill) plus the tone's 1px edge. Hover and focus are soft's.
-      { variant: 'subtle', tone: 'neutral', className: `${softFace} ${subtleEdgeClass.neutral}` },
-      { variant: 'subtle', tone: 'success', className: `${softFace} ${subtleEdgeClass.success}` },
-      { variant: 'subtle', tone: 'warning', className: `${softFace} ${subtleEdgeClass.warning}` },
-      { variant: 'subtle', tone: 'danger', className: `${softFace} ${subtleEdgeClass.danger}` },
-      { variant: 'subtle', tone: 'info', className: `${softFace} ${subtleEdgeClass.info}` },
+      // subtle × tone: the soft fill (the tone's --tone-fill) plus the tone's 1px edge. Focus adds the ring to it.
+      { variant: 'subtle', tone: 'neutral', className: `${softFace} focus-within:shadow-focus ${subtleEdgeClass.neutral}` },
+      { variant: 'subtle', tone: 'success', className: `${softFace} focus-within:shadow-focus ${subtleEdgeClass.success}` },
+      { variant: 'subtle', tone: 'warning', className: `${softFace} focus-within:shadow-focus ${subtleEdgeClass.warning}` },
+      { variant: 'subtle', tone: 'danger', className: `${softFace} focus-within:shadow-focus ${subtleEdgeClass.danger}` },
+      { variant: 'subtle', tone: 'info', className: `${softFace} focus-within:shadow-focus ${subtleEdgeClass.info}` },
     ],
     defaultVariants: { tone: 'neutral', variant: 'outline', size: 'md' },
   },

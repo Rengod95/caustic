@@ -31,8 +31,6 @@ export interface SegmentedControlProps extends Omit<ComponentProps<typeof R.Root
   variant?: Variant2;
   /** Track radius. md is the default; full is the pill track. */
   radius?: Radius2;
-  /** Track fill: sunken (default, the bg-sunken track) or overlay (a translucent track for a control on the app background or a grey panel, where sunken disappears). Solid, subtle and soft only. */
-  track?: 'sunken' | 'overlay';
   size?: SegmentSize;
   orientation?: Orientation;
   disabled?: boolean;
@@ -41,7 +39,7 @@ export interface SegmentedControlProps extends Omit<ComponentProps<typeof R.Root
 /** A radio group drawn as a segmented track. Compose with SegmentedControlItem. */
 export function SegmentedControl({
   value, defaultValue = '', onValueChange, onKeyDown, size = 'md', variant = 'solid', tone = 'neutral', radius,
-  track = 'sunken', orientation = 'horizontal', disabled = false, className, children, ...props
+  orientation = 'horizontal', disabled = false, className, children, ...props
 }: SegmentedControlProps) {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
@@ -84,7 +82,7 @@ export function SegmentedControl({
         data-slot="segmented-control" data-size={size} data-variant={variant} data-tone={tone}
         data-moving={moves ? '' : undefined}
         value={current} onValueChange={setCurrent} orientation={orientation} disabled={disabled}
-        className={cn(segmentedControlVariants({ variant, tone, size, orientation, radius: radius ?? null, track }), 'relative group/seg', className)}
+        className={cn(segmentedControlVariants({ variant, tone, size, orientation, radius: radius ?? null }), 'relative group/seg', className)}
         {...props}
       >
         {box && (

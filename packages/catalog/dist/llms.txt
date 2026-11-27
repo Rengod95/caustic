@@ -47,7 +47,7 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 - Input (input): Enter or edit one line of text, optionally with a prefix, a suffix or attached add-on segments.
 - OtpInput (otp-input): Enter a short verification code one character per cell; pasting fills every cell.
 - TagInput (tag-input): Enter a list of short free values as removable tags, such as keywords or email addresses.
-- Textarea (textarea): Enter free text longer than one line, optionally with a footer of actions and a submit button.
+- Textarea (textarea): Enter free text longer than one line in a form, such as a description or a note.
 
 ## input.number: Enter or scrub a number, a dimension or an angle.
 

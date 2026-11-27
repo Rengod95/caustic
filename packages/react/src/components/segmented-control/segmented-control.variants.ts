@@ -4,7 +4,8 @@ import { radius2Class, subtleEdgeClass } from '../../lib/common-props.ts';
 // Foundation 2.0. variant is the track and selection treatment:
 //   solid   sunken bg-sunken track with a border-subtle edge; the checked segment is the raised thumb: surface-raised with
 //           one height shadow (shadow-sm, elevation 1 in 1.0; the 1.0 hairline is dropped, FOUNDATION 깊이 keeps one depth)
-//   subtle  soft plus a 1px tone edge (neutral: border) on the track and on the checked segment or thumb
+//   subtle  soft plus a 1px tone edge (neutral: border) on the track only; the checked segment is drawn exactly as in soft,
+//           outline and ghost (one active segment look: the flat tone wash, no edge of its own)
 //   soft    sunken bg-sunken track, no edge; the checked segment is the tone wash (neutral: fill-selected)
 //   outline transparent track with a border edge; the checked segment is flat fill-selected (tone wash)
 //   ghost   no track; the checked segment is flat fill-selected (tone wash)
@@ -12,9 +13,6 @@ import { radius2Class, subtleEdgeClass } from '../../lib/common-props.ts';
 // solid thumb only the label takes the tone text colour, the thumb stays surface-raised).
 // radius sets the track: md (the default) at every size, segments sm inside its 4px inset. none / full also carry to the
 // segments. The track has no elevation.
-// track: sunken (default) is the bg-sunken track. overlay is a translucent fill-pressed track for a control that sits on the app
-// background or a grey panel, where bg-sunken nearly disappears (dark app background). It replaces the fill of solid, subtle
-// and soft (compound variants below, so it wins over the variant fill); outline and ghost have no fill to replace.
 // Forced colours (Windows high contrast): the browser drops the box-shadow edge, so the track gets a system border there.
 export const segmentedControlVariants = cva(
   'inline-flex gap-2 p-segment-pad bg-bg-sunken shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] rounded-md forced-colors:border forced-colors:border-[ButtonBorder]',
@@ -32,7 +30,6 @@ export const segmentedControlVariants = cva(
       orientation: { horizontal: 'flex-row', vertical: 'flex-col items-stretch' },
       // After size, so an explicit radius wins over the size's own track radius.
       radius: radius2Class,
-      track: { sunken: '', overlay: '' },
     },
     // subtle's 1px tone edge on the track. The track is always painted, so it takes no state gate.
     compoundVariants: [
@@ -41,10 +38,8 @@ export const segmentedControlVariants = cva(
       { variant: 'subtle', tone: 'warning', className: subtleEdgeClass.warning },
       { variant: 'subtle', tone: 'danger', className: subtleEdgeClass.danger },
       { variant: 'subtle', tone: 'info', className: subtleEdgeClass.info },
-      // overlay replaces the sunken fill of the filled variants (after the variant fill, so the class merge keeps it).
-      { track: 'overlay', variant: ['solid', 'subtle', 'soft'], className: 'bg-fill-pressed' },
     ],
-    defaultVariants: { variant: 'solid', tone: 'neutral', radius: 'md', size: 'md', orientation: 'horizontal', track: 'sunken' },
+    defaultVariants: { variant: 'solid', tone: 'neutral', radius: 'md', size: 'md', orientation: 'horizontal' },
   },
 );
 
@@ -88,22 +83,15 @@ export const segmentedItemVariants = cva(
       },
     },
     compoundVariants: [
-      { variant: ['soft', 'outline', 'ghost'], tone: 'neutral', className: 'data-[state=checked]:bg-fill-selected' },
+      { variant: ['subtle', 'soft', 'outline', 'ghost'], tone: 'neutral', className: 'data-[state=checked]:bg-fill-selected' },
       { variant: 'solid', tone: 'success', className: 'data-[state=checked]:text-success-text' },
       { variant: 'solid', tone: 'warning', className: 'data-[state=checked]:text-warning-text' },
       { variant: 'solid', tone: 'danger', className: 'data-[state=checked]:text-danger-text' },
       { variant: 'solid', tone: 'info', className: 'data-[state=checked]:text-info-text' },
-      { variant: ['soft', 'outline', 'ghost'], tone: 'success', className: 'data-[state=checked]:bg-success-wash data-[state=checked]:text-success-text' },
-      { variant: ['soft', 'outline', 'ghost'], tone: 'warning', className: 'data-[state=checked]:bg-warning-wash data-[state=checked]:text-warning-text' },
-      { variant: ['soft', 'outline', 'ghost'], tone: 'danger', className: 'data-[state=checked]:bg-danger-wash data-[state=checked]:text-danger-text' },
-      { variant: ['soft', 'outline', 'ghost'], tone: 'info', className: 'data-[state=checked]:bg-info-wash data-[state=checked]:text-info-text' },
-      // subtle: the soft selection with a 1px tone edge on the checked segment. Its edge is gated like the fill, drops while the
-      // thumb slides (the thumb draws the edge then) and drops when disabled (base classes above).
-      { variant: 'subtle', tone: 'neutral', className: 'data-[state=checked]:bg-fill-selected data-[state=checked]:inset-ring data-[state=checked]:inset-ring-border' },
-      { variant: 'subtle', tone: 'success', className: 'data-[state=checked]:bg-success-wash data-[state=checked]:text-success-text data-[state=checked]:inset-ring data-[state=checked]:inset-ring-success-edge' },
-      { variant: 'subtle', tone: 'warning', className: 'data-[state=checked]:bg-warning-wash data-[state=checked]:text-warning-text data-[state=checked]:inset-ring data-[state=checked]:inset-ring-warning-edge' },
-      { variant: 'subtle', tone: 'danger', className: 'data-[state=checked]:bg-danger-wash data-[state=checked]:text-danger-text data-[state=checked]:inset-ring data-[state=checked]:inset-ring-danger-edge' },
-      { variant: 'subtle', tone: 'info', className: 'data-[state=checked]:bg-info-wash data-[state=checked]:text-info-text data-[state=checked]:inset-ring data-[state=checked]:inset-ring-info-edge' },
+      { variant: ['subtle', 'soft', 'outline', 'ghost'], tone: 'success', className: 'data-[state=checked]:bg-success-wash data-[state=checked]:text-success-text' },
+      { variant: ['subtle', 'soft', 'outline', 'ghost'], tone: 'warning', className: 'data-[state=checked]:bg-warning-wash data-[state=checked]:text-warning-text' },
+      { variant: ['subtle', 'soft', 'outline', 'ghost'], tone: 'danger', className: 'data-[state=checked]:bg-danger-wash data-[state=checked]:text-danger-text' },
+      { variant: ['subtle', 'soft', 'outline', 'ghost'], tone: 'info', className: 'data-[state=checked]:bg-info-wash data-[state=checked]:text-info-text' },
     ],
     defaultVariants: { variant: 'solid', tone: 'neutral', size: 'md', orientation: 'horizontal' },
   },
@@ -135,17 +123,11 @@ export const segmentedThumbVariants = cva(
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     },
     compoundVariants: [
-      { variant: ['soft', 'outline', 'ghost'], tone: 'neutral', className: 'bg-fill-selected' },
-      { variant: ['soft', 'outline', 'ghost'], tone: 'success', className: 'bg-success-wash' },
-      { variant: ['soft', 'outline', 'ghost'], tone: 'warning', className: 'bg-warning-wash' },
-      { variant: ['soft', 'outline', 'ghost'], tone: 'danger', className: 'bg-danger-wash' },
-      { variant: ['soft', 'outline', 'ghost'], tone: 'info', className: 'bg-info-wash' },
-      // subtle's thumb is invisible at rest (opacity 0), so its edge takes no state gate.
-      { variant: 'subtle', tone: 'neutral', className: `bg-fill-selected ${subtleEdgeClass.neutral}` },
-      { variant: 'subtle', tone: 'success', className: `bg-success-wash ${subtleEdgeClass.success}` },
-      { variant: 'subtle', tone: 'warning', className: `bg-warning-wash ${subtleEdgeClass.warning}` },
-      { variant: 'subtle', tone: 'danger', className: `bg-danger-wash ${subtleEdgeClass.danger}` },
-      { variant: 'subtle', tone: 'info', className: `bg-info-wash ${subtleEdgeClass.info}` },
+      { variant: ['subtle', 'soft', 'outline', 'ghost'], tone: 'neutral', className: 'bg-fill-selected' },
+      { variant: ['subtle', 'soft', 'outline', 'ghost'], tone: 'success', className: 'bg-success-wash' },
+      { variant: ['subtle', 'soft', 'outline', 'ghost'], tone: 'warning', className: 'bg-warning-wash' },
+      { variant: ['subtle', 'soft', 'outline', 'ghost'], tone: 'danger', className: 'bg-danger-wash' },
+      { variant: ['subtle', 'soft', 'outline', 'ghost'], tone: 'info', className: 'bg-info-wash' },
     ],
     defaultVariants: { tone: 'neutral' },
   },

@@ -5,8 +5,9 @@ import { Children, createContext, isValidElement, useContext, useId, useRef, use
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
 import type { Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
-import { AnimatePresence, motion, useIsPresent } from '../../lib/motion.ts';
-import { surfaceItemVariantsOf, surfaceVariantsOf, useMotionReduced } from '../../lib/motion-presets.tsx';
+import type { Variants } from 'motion/react';
+import { AnimatePresence, DUR, EASE, motion, useIsPresent } from '../../lib/motion.ts';
+import { surfaceVariantsOf, useMotionReduced } from '../../lib/motion-presets.tsx';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useRovingItems } from '../../hooks/use-roving-items.ts';
 import { menuHeadingVariants, menuItemVariants, menuSeparatorVariants, menuSurfaceVariants } from '../menu/menu.variants.ts';
@@ -33,7 +34,7 @@ export interface SelectOptionProps extends Omit<ComponentProps<'div'>, 'children
 export interface SelectProps extends Omit<ComponentProps<'button'>, 'value' | 'defaultValue' | 'onChange' | 'placeholder' | 'name' | 'children'> {
   /** Status colour: the edge on outline, the wash on soft. */
   tone?: Tone2 | undefined;
-  /** Field emphasis: outline (default), solid, subtle, soft or ghost. Unset inside a Field = the Field's variant. */
+  /** Field face, as in Input: outline (default), solid, subtle, soft or ghost. Unset inside a Field = the Field's variant. */
   variant?: SelectVariant | undefined;
   /** Trigger height: xs 32 · sm 36 · md 40 (default) · lg 44. */
   size?: SelectSize | undefined;
@@ -59,6 +60,21 @@ export interface SelectProps extends Omit<ComponentProps<'button'>, 'value' | 'd
   children?: ReactNode;
 }
 
+/**
+ * The listbox enter and exit. The surface opens from the trigger side (its transform-origin follows the Radix placement, so it
+ * grows from the trigger whether it opens below or above) with a short fade and a 4% scale, and the options are already in
+ * place: there is no stagger, so the list never shows an empty box. The exit is the shorter fade. Reduced motion: the
+ * shared opacity-only preset.
+ */
+function listboxVariantsOf(reduced: boolean): Variants {
+  if (reduced) return surfaceVariantsOf(true);
+  return {
+    hidden: { opacity: 0, scale: 0.96 },
+    shown: { opacity: 1, scale: 1, transition: { duration: DUR.enter, ease: EASE.enter } },
+    gone: { opacity: 0, transition: { duration: DUR.exit, ease: EASE.exit } },
+  };
+}
+
 const OPTIONS = '[role="option"]:not([aria-disabled="true"])';
 
 /** Text of the option whose value is `value`, found in the static children tree (inline mode only). */
@@ -82,7 +98,7 @@ function InlineListbox({ children, ...props }: Omit<ComponentProps<'div'>, 'onDr
   const present = useIsPresent();
   const reduced = useMotionReduced();
   return (
-    <motion.div variants={surfaceVariantsOf(reduced)} initial="hidden" animate="shown" exit="gone" {...props} data-state={present ? 'open' : 'closed'} inert={!present || undefined} aria-hidden={!present || undefined}>
+    <motion.div variants={listboxVariantsOf(reduced)} initial="hidden" animate="shown" exit="gone" {...props} data-state={present ? 'open' : 'closed'} inert={!present || undefined} aria-hidden={!present || undefined}>
       {children}
     </motion.div>
   );
@@ -121,7 +137,7 @@ export function Select({ value, defaultValue, onValueChange, open, defaultOpen, 
             <AnimatePresence>
               {isOpen && (
                 <RS.Content key="select" forceMount asChild position="popper" sideOffset={6}>
-                  <motion.div data-slot="select" variants={surfaceVariantsOf(reduced)} initial="hidden" animate="shown" exit="gone" className={cn(surface, 'z-60 min-w-[var(--radix-select-trigger-width)] max-w-modal-sm max-h-(--radix-select-content-available-height) origin-(--radix-select-content-transform-origin) overflow-y-auto', listboxClassName)}>
+                  <motion.div data-slot="select" variants={listboxVariantsOf(reduced)} initial="hidden" animate="shown" exit="gone" className={cn(surface, 'z-60 min-w-[var(--radix-select-trigger-width)] max-w-modal-sm max-h-(--radix-select-content-available-height) origin-(--radix-select-content-transform-origin) overflow-y-auto', listboxClassName)}>
                     <RS.Viewport className="flex flex-col gap-4">{children}</RS.Viewport>
                   </motion.div>
                 </RS.Content>
@@ -163,33 +179,30 @@ export function Select({ value, defaultValue, onValueChange, open, defaultOpen, 
 }
 
 /** One choice (menu item anatomy, role option). */
-export function SelectOption({ value, selected, disabled = false, className, children, onFocus, onBlur, onPointerMove, onClick, onKeyDown, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, ...props }: SelectOptionProps) {
+export function SelectOption({ value, selected, disabled = false, className, children, onFocus, onBlur, onPointerMove, onClick, onKeyDown, ...props }: SelectOptionProps) {
   const ctx = useContext(SelectContext);
   const [highlighted, setHighlighted] = useState(false);
   const chosen = selected ?? (ctx.value !== '' && ctx.value === value);
   // Option rows share the trigger's size name: field and option row heights match (32 / 36 / 40 / 44).
   const classes = cn(menuItemVariants({ size: ctx.size ?? 'md' }), selectOptionVariants(), className);
-  // An option has no initial or animate of its own: it follows the listbox above it and rises in the listbox's stagger.
-  const itemMotion = surfaceItemVariantsOf(ctx.reduced);
   if (!ctx.inline) {
     return (
       <RS.Item asChild data-slot="select-option" value={value} disabled={disabled} onClick={onClick} onKeyDown={onKeyDown} onFocus={onFocus} onBlur={onBlur} onPointerMove={onPointerMove} data-selected={chosen ? '' : undefined} title={typeof children === 'string' ? children : undefined} {...props}>
-        <motion.div variants={itemMotion} className={cn(classes, 'group')}>
+        <div className={cn(classes, 'group')}>
           <RS.ItemText><span data-slot="select-option-label" className="block min-w-0 truncate">{children}</span></RS.ItemText>
           {selected
             ? <span data-slot="select-check" aria-hidden="true" className={selectCheckVariants()}><Check /></span>
             : <RS.ItemIndicator data-slot="select-check" aria-hidden="true" className={selectCheckVariants()}><Check /></RS.ItemIndicator>}
-        </motion.div>
+        </div>
       </RS.Item>
     );
   }
   const choose = () => { if (!disabled) ctx.choose(value); };
   return (
-    <motion.div
+    <div
       role="option" tabIndex={-1} aria-selected={chosen} aria-disabled={disabled || undefined}
       data-slot="select-option" data-selected={chosen ? '' : undefined} data-disabled={disabled ? '' : undefined}
       data-highlighted={highlighted ? '' : undefined}
-      variants={itemMotion}
       className={cn(classes, 'group')}
       onFocus={e => { setHighlighted(true); onFocus?.(e); }}
       onBlur={e => { setHighlighted(false); onBlur?.(e); }}
@@ -200,7 +213,7 @@ export function SelectOption({ value, selected, disabled = false, className, chi
     >
       <span data-slot="select-option-label" className="min-w-0 truncate" title={typeof children === 'string' ? children : undefined}>{children}</span>
       {chosen && <span data-slot="select-check" aria-hidden="true" className={selectCheckVariants()}><Check /></span>}
-    </motion.div>
+    </div>
   );
 }
 
@@ -219,7 +232,7 @@ export function SelectGroup({ children, ...props }: ComponentProps<'div'>) {
 export function SelectHeading({ className, id, ...props }: ComponentProps<'div'>) {
   const group = useContext(GroupContext);
   const ctx = useContext(SelectContext);
-  return <div data-slot="select-heading" id={id ?? group} className={cn(menuHeadingVariants({ size: ctx.size ?? 'md' }), className)} {...props} />;
+  return <div data-slot="select-heading" id={id ?? group} className={cn(menuHeadingVariants({ size: ctx.size ?? 'md' }), 'text-small', className)} {...props} />;
 }
 
 export function SelectSeparator({ className, ...props }: ComponentProps<'div'>) {
