@@ -18,8 +18,8 @@ export const dialogVariants = cva(
       // its edge on the drawer curve (enter gentle, exit base).
       placement: {
         center: 'w-full rounded-lg data-[state=open]:animate-enter-dialog data-[state=closed]:animate-exit enter-scale',
-        right: 'z-60 inset-y-10 right-10 rounded-lg data-[state=open]:animate-enter-panel data-[state=closed]:animate-exit-panel enter-from-end',
-        left: 'z-60 inset-y-10 left-10 rounded-lg data-[state=open]:animate-enter-panel data-[state=closed]:animate-exit-panel enter-from-start',
+        right: 'z-60 inset-y-10 right-10 max-w-[calc(100%-var(--cs-space-20))] rounded-lg data-[state=open]:animate-enter-panel data-[state=closed]:animate-exit-panel enter-from-end',
+        left: 'z-60 inset-y-10 left-10 max-w-[calc(100%-var(--cs-space-20))] rounded-lg data-[state=open]:animate-enter-panel data-[state=closed]:animate-exit-panel enter-from-start',
         bottom: 'z-60 inset-x-8 bottom-8 max-h-[70dvh] rounded-t-xl rounded-b-lg data-[state=open]:animate-enter-panel data-[state=closed]:animate-exit-panel enter-from-bottom',
       },
       frame: { compact: 'grid gap-10 px-inset-compact-x py-inset-compact-y', sectioned: 'flex flex-col overflow-hidden' },

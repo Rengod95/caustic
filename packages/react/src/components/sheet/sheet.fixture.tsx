@@ -9,7 +9,7 @@ import { Sheet } from './sheet.tsx';
 
 // Canvas stage with a scrim over it; the sheet sits inside it. Sizes are token arithmetic.
 const sideStage = 'relative h-[calc(var(--cs-size-dialog-sm)-var(--cs-space-20))] w-full overflow-hidden rounded-md bg-bg-sunken canvas-grid [background-size:var(--cs-space-16)_var(--cs-space-16)]';
-const caseStage = 'relative h-[calc(var(--cs-size-dialog-sm)-var(--cs-space-20))] w-[calc(var(--cs-size-sheet-md)*2)] overflow-hidden rounded-md bg-bg-sunken canvas-grid [background-size:var(--cs-space-16)_var(--cs-space-16)]';
+const caseStage = 'relative h-[calc(var(--cs-size-dialog-sm)-var(--cs-space-20))] w-[calc(var(--cs-size-sheet-md)*2)] max-w-full overflow-hidden rounded-md bg-bg-sunken canvas-grid [background-size:var(--cs-space-16)_var(--cs-space-16)]';
 const bottomStage = 'relative mx-auto h-[var(--cs-size-popover-md)] w-full max-w-[calc(var(--cs-size-sheet-md)-var(--cs-space-20))] overflow-hidden rounded-md bg-bg-sunken canvas-grid [background-size:var(--cs-space-16)_var(--cs-space-16)]';
 const scrim = <div aria-hidden className="absolute inset-0 bg-scrim" />;
 
