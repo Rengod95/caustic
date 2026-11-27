@@ -1,99 +1,32 @@
 import { cva } from 'class-variance-authority';
 
-// The box owns the one focus edge (P9): focus-within adds the focus-field hairline, the native textarea draws nothing.
-// Focus is a fill change, as in Input (owner 2026-10-28, field/input proposal 2): a white or bare box (solid, outline, ghost)
-// turns neutral.well, the grey soft box turns surface.base. The hairline alone is the resting edge of outline.
-// Common props (lib/common-props.ts): variant = the box surface (solid, the default, is the regular floating material),
-// shadow = its elevation (--composer-elev, kept under the focus ring and the disabled edge), size = padding, gap and the
-// text size (input variants below), tone = the usage ring arc (usage variants below); radius is applied by Composer with
-// radiusClass after these classes.
+// The Fresnel chat input (apps/desktop/src/views/composer.tsx): a raised box, 20px corner (Fresnel 2xl + 4), elevation 3, the
+// resting 1px edge kept under the focus ring (focus adds the ring only). The text starts 48px high and grows with its content up
+// to 240px (about eleven lines), then scrolls inside. The footer is one 36px row under the text: attach and the left chips at
+// the start, the right chips, stop and send at the end. A disabled box takes the disabled fill and edge and keeps its elevation.
 export const composerVariants = cva([
-  'grid cursor-text rounded-md',
-  'transition-control',
-  // Disabled is a colour, not opacity: the box takes the disabled fill and edge (the elevation is kept) and the context
-  // chips drop to the disabled text and edge (they are inert, not disabled); the tone drops out.
-  'data-[disabled]:pointer-events-none',
-  'data-[disabled]:[&_[data-slot=chip]]:text-text-disabled data-[disabled]:[&_[data-slot=chip]]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
-  'data-[disabled]:[&_[data-slot=chip-icon]]:text-text-disabled data-[disabled]:[&_[data-slot=chip-remove]]:text-text-disabled',
-], {
-  variants: {
-    variant: {
-      solid: [
-        'glass [--cs-shadow:var(--composer-elev)]',
-        'focus-within:bg-bg-sunken focus-within:[--cs-shadow:var(--cs-focus-field),var(--composer-elev)]',
-        'data-[disabled]:[--cs-material:var(--cs-color-surface-muted)] data-[disabled]:[--cs-shadow:inset_0_0_0_1px_var(--cs-color-border-subtle),var(--composer-elev)]',
-      ],
-      outline: [
-        'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--composer-elev)]',
-        'focus-within:bg-bg-sunken focus-within:shadow-[var(--cs-focus-field),var(--composer-elev)]',
-        'data-[disabled]:bg-surface-muted data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--composer-elev)]',
-      ],
-      soft: [
-        'bg-fill-pressed shadow-[var(--composer-elev)] focus-within:bg-surface focus-within:shadow-[var(--cs-focus-field),var(--composer-elev)]',
-        'data-[disabled]:bg-surface-muted data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--composer-elev)]',
-      ],
-      ghost: [
-        'bg-transparent shadow-[var(--composer-elev)] focus-within:bg-bg-sunken focus-within:shadow-[var(--cs-focus-field),var(--composer-elev)]',
-        'data-[disabled]:bg-surface-muted data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--composer-elev)]',
-      ],
-    },
-    shadow: {
-      none: '[--composer-elev:0_0_0_0_transparent]',
-      '1': '[--composer-elev:var(--cs-elevation-1)]',
-      '2': '[--composer-elev:var(--cs-elevation-2)]',
-      '3': '[--composer-elev:var(--cs-elevation-3)]',
-      '4': '[--composer-elev:var(--cs-elevation-4)]',
-      '5': '[--composer-elev:var(--cs-elevation-5)]',
-    },
-    size: { xs: 'gap-4 p-4', sm: 'gap-6 p-6', md: 'gap-6 p-8', lg: 'gap-8 p-10' },
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-    radius: { none: '', '2xs': '', xs: '', sm: '', md: '', lg: '', xl: '', '2xl': '', '3xl': '', '4xl': '', full: '' },
-  },
-  defaultVariants: { variant: 'solid', shadow: '3', size: 'md', tone: 'accent', radius: '2xl' },
-});
+  'grid min-w-0 cursor-text rounded-lg bg-surface-raised transition-control',
+  '[--composer-elev:var(--cs-elevation-3)]',
+  'shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--composer-elev)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong),var(--composer-elev)]',
+  'focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus),var(--composer-elev)] hover:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus),var(--composer-elev)]',
+  'data-[disabled]:pointer-events-none data-[disabled]:bg-surface-muted data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--composer-elev)]',
+]);
 
+/** The text: 12px start and end, 12px above and none below (the footer owns the space under it), 13px body. */
 export const composerInputVariants = cva(
-  'block w-full resize-none border-0 bg-transparent px-6 py-4 text-text outline-none placeholder:text-text-tertiary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
-  {
-    variants: { inputSize: { xs: 'text-small font-medium', sm: 'text-body', md: 'text-body', lg: 'text-prose' } },
-    defaultVariants: { inputSize: 'md' },
-  },
+  'block max-h-240 min-h-48 w-full resize-none border-0 bg-transparent px-12 pt-12 pb-0 text-body text-text outline-none [field-sizing:content] placeholder:text-text-tertiary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
 );
 
-/** Type hierarchy (owner, 2026-10-27): the prompt is the one primary text; the context chips are supporting information
- *  (secondary label, tertiary glyph from the chip itself); the model trigger is metadata (tertiary). The disabled rules on
- *  the box are more specific and still win. */
-export const composerContextVariants = cva('flex flex-wrap gap-6 [&_[data-slot=chip]]:text-text-secondary');
+/** The context row above the box (attachments, chips): 6px between chips; the box is 6px below it. */
+export const composerContextVariants = cva('flex flex-wrap gap-6');
 
-/** The observing band above the bar: an inset well with the eye glyph and one line of secondary text. */
-export const composerLockedVariants = cva('flex items-center gap-6 rounded-md bg-bg-sunken px-8 py-6 text-small font-medium text-text-secondary [&_svg]:size-icon-sm [&_svg]:shrink-0');
+/** A notice above the box: a sunken band, 56px at least, the text one medium body line. */
+export const composerNoticeVariants = cva('flex min-h-56 items-center gap-12 rounded-lg bg-bg-sunken px-16 py-12 text-body font-medium text-text');
 
-export const composerBarVariants = cva('flex items-center gap-4');
+/** The footer row: 6px at the start (the attach glyph lines up with the text at 12), 8px at the end and below. */
+export const composerFooterVariants = cva('flex items-center justify-between gap-8 pb-8 pl-6 pr-8');
+export const composerActionsVariants = cva('flex shrink-0 items-center gap-2');
+export const composerControlsVariants = cva('flex min-w-0 items-center gap-4');
 
-export const composerModelVariants = cva(
-  'inline-flex h-control-inline cursor-pointer items-center gap-4 rounded-sm pl-8 pr-6 text-small font-medium text-text-tertiary outline-none transition-control press hover:bg-fill-hover hover:text-text disabled:text-text-disabled focus-visible:shadow-focus [&_svg]:size-icon-sm',
-);
-
-/** The usage ring: track in neutral.track, the arc in the tone's solid (the svg colour); disabled.text when disabled.
- *  Composer picks the tone from the usage: above 80% warning, above 95% danger, otherwise the tone prop. */
-export const composerUsageVariants = cva('size-usage-ring shrink-0 fill-none stroke-3 in-data-[disabled]:text-text-disabled', {
-  variants: {
-    usageTone: {
-      neutral: 'text-surface-inverse', accent: 'text-surface-inverse', success: 'text-success-solid', warning: 'text-warning-solid',
-      danger: 'text-danger-solid', info: 'text-info-solid', agent: 'text-surface-inverse',
-    },
-  },
-  defaultVariants: { usageTone: 'accent' },
-});
-
-/** The stop form keeps the ink solid of the send control (hover and pressed stay inside solid). */
-export const composerStopVariants = cva('hover:scale-100');
-
-/**
- * The send arrow and the stop square share one grid cell inside the send control; the active glyph is opaque and the
- * other fades out over quick, so the swap is a cross-fade with no change of size.
- */
-export const composerSwapGlyphVariants = cva('col-start-1 row-start-1 transition-opacity duration-quick ease-out', {
-  variants: { active: { true: 'opacity-100', false: 'opacity-0' } },
-  defaultVariants: { active: true },
-});
+/** The chips of the footer (a ghost sm Button): 13px normal weight tertiary, 8px sides, 14px glyphs, hover only fills. */
+export const composerChipVariants = cva('min-w-0 gap-4 px-8 font-normal text-text-tertiary hover:text-text-secondary [&_svg]:size-icon-sm [&_svg]:shrink-0');

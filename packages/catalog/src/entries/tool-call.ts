@@ -2,7 +2,7 @@ import { defineEntry } from '../schema.ts';
 
 export default defineEntry({
   id: 'tool-call',
-  intent: 'One tool the agent ran, shown in the transcript as running, done with its time, or failed with a reason.',
+  intent: 'One tool the agent ran, shown in the transcript as a single quiet line: running, waiting, done, failed or blocked, opening to its result.',
   roles: ['agent.conversation', 'feedback.progress'],
   alsoFits: ['display.code', 'display.status'],
   placement: ['transcript', 'end'],
@@ -13,7 +13,7 @@ export default defineEntry({
     { id: 'progress', when: 'the work is not an agent tool, just a running task' },
   ],
   guidance: [
-    'Pass progress only when the tool reports it; never simulate a percentage.',
-    'Put the result (a diff, a log line, the failure detail) in children to make the call expandable.',
+    'Put the elapsed time in statusLabel while running; there is no percentage.',
+    'Put the result (a diff, ToolCallOutput, the failure detail) in children to make the row open.',
   ],
 });

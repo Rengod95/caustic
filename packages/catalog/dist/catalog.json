@@ -15544,7 +15544,7 @@
       "name": "Composer",
       "category": "agent",
       "status": "ready",
-      "intent": "The box where a person writes to the agent, with context chips, attach, model, context usage and send or stop.",
+      "intent": "The box where a person writes to the agent, with context chips above, attach, footer chips (permission, model, effort) and send or stop.",
       "roles": [
         "agent.conversation",
         "input.text"
@@ -15585,88 +15585,17 @@
         }
       ],
       "guidance": [
-        "The model trigger and the usage ring only display; wrap them with your own Menu or Popover.",
+        "The footer chips are ComposerChip; wrap each with your own Menu or Popover for the model, effort or permission choice.",
         "A controlled composer is not cleared on submit; clear the value yourself in onSubmit."
       ],
-      "import": "import { Composer } from '@caustic/react';",
+      "import": "import { Composer, ComposerChip } from '@caustic/react';",
       "exports": [
         "Composer",
+        "ComposerChip",
         "composerVariants"
       ],
       "el": "form",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "accent",
-          "required": false,
-          "description": "Colour of the usage ring arc below 80%: the tone solid (neutral = ink). Above 80% the arc is warning.solid and above 95% danger.solid, whatever the tone. The send control stays ink; disabled turns the arc disabled.text.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
-        "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
-          "default": "solid",
-          "required": false,
-          "description": "The box surface. solid (default) = the regular floating material; outline = surface.base with a border.default inset hairline; soft = neutral.track; ghost = no fill. Every variant keeps the focus-field ring on focus-within, the disabled fill and edge when disabled, and the elevation.",
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
-        "radius": {
-          "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
-          "default": "2xl",
-          "required": false,
-          "description": "Box corner radius token. Default 2xl.",
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "default": "3",
-          "required": false,
-          "description": "Box elevation, kept under the focus ring and the disabled edge. Default 3; none flattens the box.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ]
-        },
-        "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
-          "default": "md",
-          "required": false,
-          "description": "Box padding and gap, and the text size: xs 4px / 4px / ui-sm, sm 6px / 6px / ui, md 8px / 6px / ui-md-relaxed, lg 10px / 8px / body. The bar controls keep their size.",
-          "values": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
         "value": {
           "type": "string",
           "required": false,
@@ -15681,136 +15610,104 @@
         "placeholder": {
           "type": "string",
           "required": false,
-          "description": "Placeholder (text.placeholder), e.g. \"Ask Caustic to design, refine or explain…\". No built-in default: without it the textarea has no placeholder."
-        },
-        "rows": {
-          "type": "number",
-          "default": 3,
-          "required": false,
-          "description": "Native rows."
-        },
-        "maxLength": {
-          "type": "number",
-          "required": false,
-          "description": "Passed to the textarea as maxLength; the browser stops typing and pasting at the limit."
+          "description": "Shown while empty. Fresnel gives one only to say why typing is off."
         },
         "inputRef": {
           "type": "Ref<HTMLTextAreaElement>",
           "required": false,
-          "description": "Ref to the native textarea (focus, auto-size, selection). The Composer ref prop keeps pointing at the form."
+          "description": "Ref to the native textarea."
         },
         "inputLabel": {
           "type": "string",
           "required": true,
-          "description": "aria-label of the textarea (e.g. \"Message Caustic\"). Supplied by the consumer so it can be translated; no built-in default."
+          "description": "aria-label of the textarea. No built-in default."
         },
         "sendLabel": {
           "type": "string",
           "required": true,
-          "description": "aria-label of the send control (e.g. \"Send\"). No built-in default."
+          "description": "aria-label of the send control. No built-in default."
         },
         "stopLabel": {
           "type": "string",
           "required": false,
-          "description": "aria-label of the stop control (e.g. \"Stop\"). Required whenever running can be true; no built-in default. Optional in the type only because it is unused while running is false."
+          "description": "aria-label of the stop control; required with running."
         },
         "attachLabel": {
           "type": "string",
           "required": false,
-          "description": "aria-label of the attach button (e.g. \"Add context\"). Required whenever onAttach is given; no built-in default."
-        },
-        "modeLabel": {
-          "type": "string",
-          "required": false,
-          "description": "aria-label of the mode control (e.g. \"Mode\"). Required whenever modes is not empty; no built-in default."
-        },
-        "usageLabel": {
-          "type": "(percent: number) => string",
-          "required": false,
-          "description": "Builds the aria-label of the usage ring from the rounded percentage (e.g. p => `Context ${p}%`). Required whenever usage is given; no built-in default."
-        },
-        "context": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "Context Chips shown above the text."
-        },
-        "modes": {
-          "type": "string[]",
-          "default": "[]",
-          "required": false,
-          "description": "Mode labels, e.g. [\"Ask\", \"Plan\", \"Build\"]; empty or omitted hides the control. No built-in mode names."
-        },
-        "mode": {
-          "type": "string",
-          "required": false,
-          "description": "Controlled mode."
-        },
-        "defaultMode": {
-          "type": "string",
-          "required": false,
-          "description": "Uncontrolled mode; the specimen selects \"Plan\"."
-        },
-        "modelLabel": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "Text of the model trigger (\"Claude · Deep\")."
-        },
-        "usage": {
-          "type": "number",
-          "required": false,
-          "description": "Context used, 0-100. Shows the ring."
+          "description": "aria-label of the attach button; required with onAttach."
         },
         "running": {
           "type": "boolean",
           "default": false,
           "required": false,
-          "description": "The agent is working: the send control becomes stop and Enter does not submit."
+          "description": "The agent is working: the stop control shows left of send. Send stays usable."
+        },
+        "stopping": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "The stop was pressed and the agent has not stopped: the stop control is a spinner and off."
         },
         "disabled": {
           "type": "boolean",
           "default": false,
           "required": false,
-          "description": "Disables the input, the bar controls and the send control; the box takes disabled fill, edge and text."
-        },
-        "locked": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "Observing: someone else holds the prompt. The text is read-only, Enter and send do nothing, attach, mode, model and send are disabled and the observing band shows. Unlike disabled the box keeps its look (no disabled fill) and the text stays selectable."
-        },
-        "lockedLabel": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "Text of the observing band (e.g. \"Observing: Mina is driving\"). Required whenever locked is true; no built-in default."
+          "description": "Turns the box off: disabled fill and edge, elevation kept, controls off."
         },
         "sendDisabled": {
           "type": "boolean",
           "default": false,
           "required": false,
-          "description": "Disables the send control and blocks Enter and form submission, while the textarea and the other controls stay usable (a caller that forbids sending, for example while the provider is not connected or the text is over a limit). The stop control is not affected."
+          "description": "Disables send and Enter only."
+        },
+        "context": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Chips above the box."
+        },
+        "notice": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "A band above the box with the reason the box is closed."
+        },
+        "actions": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Footer chips at the start, after the attach button."
+        },
+        "controls": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Footer chips at the end, before stop and send."
         },
         "onAttach": {
           "type": "() => void",
           "required": false,
-          "description": "Shows the attach IconButton."
+          "description": "Shows the attach button."
         }
       },
       "exportProps": {
         "Composer": {
+          "actions": {
+            "type": "ReactNode",
+            "required": false,
+            "description": "Footer chips at the start, after the attach button."
+          },
           "attachLabel": {
             "type": "string",
             "required": false,
-            "description": "aria-label of the attach button (e.g. \"Add context\"). Required whenever onAttach is given; no built-in default."
+            "description": "aria-label of the attach button; required with onAttach."
           },
           "context": {
             "type": "ReactNode",
             "required": false,
-            "description": "Context Chips shown above the text."
+            "description": "Chips above the box."
           },
-          "defaultMode": {
-            "type": "string",
+          "controls": {
+            "type": "ReactNode",
             "required": false,
-            "description": "Uncontrolled mode; the specimen selects \"Plan\"."
+            "description": "Footer chips at the end, before stop and send."
           },
           "defaultValue": {
             "type": "string",
@@ -15822,69 +15719,27 @@
             "type": "boolean",
             "default": false,
             "required": false,
-            "description": "Disables the input, the bar controls and the send control; the box takes disabled fill, edge and text."
+            "description": "Turns the box off: disabled fill and edge, elevation kept, controls off."
           },
           "inputLabel": {
             "type": "string",
             "required": true,
-            "description": "aria-label of the textarea (e.g. \"Message Caustic\"). Supplied by the consumer so it can be translated; no built-in default."
+            "description": "aria-label of the textarea. No built-in default."
           },
           "inputRef": {
             "type": "Ref<HTMLTextAreaElement>",
             "required": false,
-            "description": "Ref to the native textarea (focus, auto-size, selection). The Composer ref prop keeps pointing at the form."
+            "description": "Ref to the native textarea."
           },
-          "locked": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Observing: someone else holds the prompt. The text is read-only, Enter and send do nothing, attach, mode, model and send are disabled and the observing band shows. Unlike disabled the box keeps its look (no disabled fill) and the text stays selectable."
-          },
-          "lockedLabel": {
+          "notice": {
             "type": "ReactNode",
             "required": false,
-            "description": "Text of the observing band (e.g. \"Observing: Mina is driving\"). Required whenever locked is true; no built-in default."
-          },
-          "maxLength": {
-            "type": "number",
-            "required": false,
-            "description": "Passed to the textarea as maxLength; the browser stops typing and pasting at the limit."
-          },
-          "mode": {
-            "type": "string",
-            "required": false,
-            "description": "Controlled mode."
-          },
-          "modeLabel": {
-            "type": "string",
-            "required": false,
-            "description": "aria-label of the mode control (e.g. \"Mode\"). Required whenever modes is not empty; no built-in default."
-          },
-          "modelLabel": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "Text of the model trigger (\"Claude · Deep\")."
-          },
-          "modes": {
-            "type": "string[]",
-            "default": "[]",
-            "required": false,
-            "description": "Mode labels, e.g. [\"Ask\", \"Plan\", \"Build\"]; empty or omitted hides the control. No built-in mode names."
+            "description": "A band above the box with the reason the box is closed."
           },
           "onAttach": {
             "type": "() => void",
             "required": false,
-            "description": "Shows the attach IconButton."
-          },
-          "onModeChange": {
-            "type": "(mode: string) => void",
-            "required": false,
-            "description": ""
-          },
-          "onModelClick": {
-            "type": "(event: MouseEvent<HTMLButtonElement, MouseEvent>) => void",
-            "required": false,
-            "description": ""
+            "description": "Shows the attach button."
           },
           "onStop": {
             "type": "() => void",
@@ -15904,13 +15759,77 @@
           "placeholder": {
             "type": "string",
             "required": false,
-            "description": "Placeholder (text.placeholder), e.g. \"Ask Caustic to design, refine or explain…\". No built-in default: without it the textarea has no placeholder."
+            "description": "Shown while empty. Fresnel gives one only to say why typing is off."
+          },
+          "running": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "The agent is working: the stop control shows left of send. Send stays usable."
+          },
+          "sendDisabled": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Disables send and Enter only."
+          },
+          "sendLabel": {
+            "type": "string",
+            "required": true,
+            "description": "aria-label of the send control. No built-in default."
+          },
+          "stopLabel": {
+            "type": "string",
+            "required": false,
+            "description": "aria-label of the stop control; required with running."
+          },
+          "stopping": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "The stop was pressed and the agent has not stopped: the stop control is a spinner and off."
+          },
+          "value": {
+            "type": "string",
+            "required": false,
+            "description": "Controlled text."
+          }
+        },
+        "ComposerChip": {
+          "asChild": {
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          "children": {
+            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
+            "required": false,
+            "description": ""
+          },
+          "fieldHeight": {
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          "iconEnd": {
+            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
+            "required": false,
+            "description": ""
+          },
+          "iconStart": {
+            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
+            "required": false,
+            "description": ""
+          },
+          "loading": {
+            "type": "boolean",
+            "required": false,
+            "description": ""
           },
           "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
-            "default": "2xl",
+            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\"",
             "required": false,
-            "description": "Box corner radius token. Default 2xl.",
+            "description": "",
             "values": [
               "none",
               "xs",
@@ -15918,175 +15837,21 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
-            ]
-          },
-          "rows": {
-            "type": "number",
-            "default": 3,
-            "required": false,
-            "description": "Native rows."
-          },
-          "running": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "The agent is working: the send control becomes stop and Enter does not submit."
-          },
-          "sendDisabled": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Disables the send control and blocks Enter and form submission, while the textarea and the other controls stay usable (a caller that forbids sending, for example while the provider is not connected or the text is over a limit). The stop control is not affected."
-          },
-          "sendLabel": {
-            "type": "string",
-            "required": true,
-            "description": "aria-label of the send control (e.g. \"Send\"). No built-in default."
-          },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "default": "3",
-            "required": false,
-            "description": "Box elevation, kept under the focus ring and the disabled edge. Default 3; none flattens the box.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
-          },
-          "size": {
-            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "md",
-            "required": false,
-            "description": "Box padding and gap, and the text size: xs 4px / 4px / ui-sm, sm 6px / 6px / ui, md 8px / 6px / ui-md-relaxed, lg 10px / 8px / body. The bar controls keep their size.",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "stopLabel": {
-            "type": "string",
-            "required": false,
-            "description": "aria-label of the stop control (e.g. \"Stop\"). Required whenever running can be true; no built-in default. Optional in the type only because it is unused while running is false."
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "accent",
-            "required": false,
-            "description": "Colour of the usage ring arc below 80%: the tone solid (neutral = ink). Above 80% the arc is warning.solid and above 95% danger.solid, whatever the tone. The send control stays ink; disabled turns the arc disabled.text.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
-          },
-          "usage": {
-            "type": "number",
-            "required": false,
-            "description": "Context used, 0-100. Shows the ring."
-          },
-          "usageLabel": {
-            "type": "(percent: number) => string",
-            "required": false,
-            "description": "Builds the aria-label of the usage ring from the rounded percentage (e.g. p => `Context ${p}%`). Required whenever usage is given; no built-in default."
-          },
-          "value": {
-            "type": "string",
-            "required": false,
-            "description": "Controlled text."
-          },
-          "variant": {
-            "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "solid",
-            "required": false,
-            "description": "The box surface. solid (default) = the regular floating material; outline = surface.base with a border.default inset hairline; soft = neutral.track; ghost = no fill. Every variant keeps the focus-field ring on focus-within, the disabled fill and edge when disabled, and the elevation.",
-            "values": [
-              "solid",
-              "soft",
-              "outline",
-              "ghost"
+              "full"
             ]
           }
         }
       },
-      "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "accent",
-          "description": "Colour of the usage ring arc below 80%: the tone solid (neutral = ink). Above 80% the arc is warning.solid and above 95% danger.solid, whatever the tone. The send control stays ink; disabled turns the arc disabled.text."
-        },
-        "variant": {
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "solid",
-          "description": "The box surface. solid (default) = the regular floating material; outline = surface.base with a border.default inset hairline; soft = neutral.track; ghost = no fill. Every variant keeps the focus-field ring on focus-within, the disabled fill and edge when disabled, and the elevation."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ],
-          "default": "2xl",
-          "description": "Box corner radius token. Default 2xl."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "3",
-          "description": "Box elevation, kept under the focus ring and the disabled edge. Default 3; none flattens the box."
+      "variants": {},
+      "parts": [
+        {
+          "name": "ComposerChip",
+          "slot": "",
+          "el": "",
+          "required": false,
+          "description": ""
         }
-      },
-      "sizes": {
-        "values": [
-          "xs",
-          "sm",
-          "md",
-          "lg"
-        ],
-        "default": "md"
-      },
-      "parts": [],
+      ],
       "events": {
         "onValueChange": {
           "payload": "string",
@@ -16094,63 +15859,47 @@
         },
         "onSubmit": {
           "payload": "string",
-          "when": "Enter (without Shift, not while composing an IME) or the send control is pressed with non-blank text and running false; the text is passed trimmed"
+          "when": "Enter (without Shift, not while composing an IME) or send is pressed with non-blank text; the text is passed trimmed"
         },
         "onStop": {
           "payload": "void",
-          "when": "the stop control is pressed while running"
-        },
-        "onModeChange": {
-          "payload": "string",
-          "when": "a mode segment is selected"
+          "when": "the stop control is pressed"
         },
         "onAttach": {
           "payload": "void",
-          "when": "the attach IconButton is pressed"
-        },
-        "onModelClick": {
-          "payload": "React.MouseEvent<HTMLButtonElement>",
-          "when": "the model trigger is pressed"
+          "when": "the attach button is pressed"
         }
       },
       "keyboard": {
-        "Enter": "submit when the text is not blank and the agent is not running; otherwise nothing (never inserts a line break)",
+        "Enter": "submit when the text is not blank; never inserts a line break",
         "Shift+Enter": "insert a line break",
-        "Tab": "moves focus through the controls in the bar"
+        "Tab": "moves focus through the controls in the footer"
       },
       "a11y": {
         "labelRequired": true,
         "notes": [
-          "Every accessible name is a prop (inputLabel, sendLabel, stopLabel, attachLabel, modeLabel, usageLabel) and there is no English default; the fixture and the example pass \"Message Caustic\", \"Send\", \"Stop\", \"Add context\", \"Mode\" and p => `Context ${p}%`. A missing name is seen by the a11y attrs gate; the implementation does not invent one.",
-          "The input needs an accessible name; the placeholder is not a label.",
-          "The usage ring is role=\"img\" with the percentage in its label; it is not the only signal when it nears the limit (the product adds text).",
-          "The stop control keeps the send control position and takes the stopLabel name; focus stays on it.",
-          "The mode control is a radio group of text segments, selected state is exposed by aria-checked, not color alone.",
-          "A disabled composer disables the textarea and every bar control, and makes the context row inert, so the chips and their remove controls leave the tab order and the accessibility tree (as in TagInput)."
+          "Every accessible name is a prop (inputLabel, sendLabel, stopLabel, attachLabel); there is no English default.",
+          "The placeholder is not a label.",
+          "The stop control is aria-busy while stopping.",
+          "A disabled composer disables the textarea and every footer control and makes the context row inert."
         ]
       },
       "flags": {
         "agent": false,
-        "floating": true,
+        "floating": false,
         "field": true
       },
       "uses": [
         "button",
         "chip",
-        "icon-button",
-        "segmented-control"
+        "icon-button"
       ],
       "usedBy": [],
       "examples": [
         {
-          "id": "composer",
-          "title": "Composer",
-          "code": "const noop = () => {};\n\nconst labels = {\n  placeholder: 'Ask Caustic to design, refine or explain…', inputLabel: 'Message Caustic', sendLabel: 'Send', stopLabel: 'Stop',\n  attachLabel: 'Add context', usageLabel: (p: number) => `Context ${p}%`,\n};\n\nconst text = 'Add a saved-cards list above the form, max 3, with an \"Add card\" row';\n\nconst chips = (\n  <>\n    <Chip variant=\"surface\" radius=\"sm\" icon={<Frame />} onRemove={noop}>Checkout / iOS</Chip>\n    <Chip variant=\"surface\" radius=\"sm\" icon={<SwatchBook />} onRemove={noop}>Theme · Lagoon</Chip>\n    <Chip variant=\"surface\" radius=\"sm\" icon={<Image />} onRemove={noop}>ref-stripe.png</Chip>\n  </>\n);\n\n<div className=\"grid gap-14\">\n  <Composer {...labels} context={chips} defaultValue={text} modelLabel=\"Claude · Deep\" usage={42} onAttach={noop} />\n  <div className=\"flex flex-wrap gap-8\">\n    <Button variant=\"outline\" size=\"sm\" iconStart={<WandSparkles />}>Generate 3 hero variants</Button>\n    <Button variant=\"outline\" size=\"sm\" iconStart={<Contrast />}>Audit contrast</Button>\n    <Button variant=\"outline\" size=\"sm\" iconStart={<FileCode />}>Export to React</Button>\n  </div>\n</div>"
-        },
-        {
-          "id": "modes-and-limit",
-          "title": "Composer · modes and usage near the limit",
-          "code": "const noop = () => {};\n\nconst labels = {\n  placeholder: 'Ask Caustic to design, refine or explain…', inputLabel: 'Message Caustic', sendLabel: 'Send', stopLabel: 'Stop',\n  attachLabel: 'Add context', usageLabel: (p: number) => `Context ${p}%`,\n};\n\nconst text = 'Add a saved-cards list above the form, max 3, with an \"Add card\" row';\n\nconst chips = (\n  <>\n    <Chip variant=\"surface\" radius=\"sm\" icon={<Frame />} onRemove={noop}>Checkout / iOS</Chip>\n    <Chip variant=\"surface\" radius=\"sm\" icon={<SwatchBook />} onRemove={noop}>Theme · Lagoon</Chip>\n    <Chip variant=\"surface\" radius=\"sm\" icon={<Image />} onRemove={noop}>ref-stripe.png</Chip>\n  </>\n);\n\n<Composer {...labels} context={chips} defaultValue={text} modes={['Ask', 'Plan', 'Build']} modeLabel=\"Mode\" defaultMode=\"Plan\" modelLabel=\"Claude · Deep\" usage={88} onAttach={noop} />"
+          "id": "states",
+          "title": "Composer states",
+          "code": "const noop = () => {};\n\nconst labels = { inputLabel: 'Message', sendLabel: 'Send', stopLabel: 'Stop', attachLabel: 'Add context' };\n\nconst text = 'Add a saved-cards list above the form, max 3, with an \"Add card\" row';\n\nconst actions = <ComposerChip iconStart={<ShieldCheck />}>Ask</ComposerChip>;\n\nconst controls = (\n  <>\n    <ComposerChip>Claude Sonnet</ComposerChip>\n    <ComposerChip>High</ComposerChip>\n  </>\n);\n\n<div className=\"grid w-600 max-w-full gap-16\">\n  <Composer {...labels} onAttach={noop} actions={actions} controls={controls} />\n  <Composer {...labels} onAttach={noop} actions={actions} controls={controls} defaultValue={text} running />\n  <Composer {...labels} onAttach={noop} actions={actions} controls={controls} defaultValue={text} running stopping />\n  <Composer {...labels} onAttach={noop} disabled placeholder=\"Connecting to the engine\" notice=\"This conversation ended.\" />\n</div>"
         }
       ]
     },
@@ -31814,8 +31563,7 @@
         "alert",
         "card",
         "file-upload",
-        "separator",
-        "tool-call"
+        "separator"
       ],
       "examples": [
         {
@@ -34479,7 +34227,6 @@
         "channel-slider",
         "chip",
         "color-picker",
-        "composer",
         "dialog",
         "gradient-editor",
         "stroke-editor",
@@ -41022,7 +40769,7 @@
       "name": "Thinking",
       "category": "agent",
       "status": "ready",
-      "intent": "Show the agent reasoning as a collapsible aside that shimmers while the agent is still thinking.",
+      "intent": "Show the agent reasoning as one quiet line that opens into the thought, with a moving orb and a shimmering word while the agent is still thinking.",
       "roles": [
         "agent.conversation",
         "feedback.progress"
@@ -41056,12 +40803,11 @@
         }
       ],
       "guidance": [
-        "Switch to status=\"done\" with a duration label as soon as the thought ends, so nothing finished shimmers."
+        "Switch to status=\"done\" as soon as the thought ends, so nothing finished moves."
       ],
       "import": "import { Thinking } from '@caustic/react';",
       "exports": [
-        "Thinking",
-        "thinkingLabelVariants"
+        "Thinking"
       ],
       "el": "div",
       "props": {
@@ -41078,104 +40824,32 @@
         },
         "status": {
           "type": "'thinking' | 'done'",
-          "default": "thinking",
+          "default": "done",
           "required": false,
-          "description": "Shimmer while thinking.",
+          "description": "thinking moves the orb and shimmers the word.",
           "values": [
             "thinking",
             "done"
           ]
         },
         "label": {
-          "type": "ReactNode",
+          "type": "string",
           "default": "Thinking",
           "required": false,
-          "description": "Summary text."
+          "description": "The word of the head."
         },
         "children": {
-          "type": "ReactNode",
+          "type": "string",
           "required": false,
-          "description": "The thought text."
-        },
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
-          "required": false,
-          "description": "Colour family of the aside.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
-        "variant": {
-          "type": "'ghost' | 'soft' | 'outline' | 'solid'",
-          "default": "ghost",
-          "required": false,
-          "description": "Container (see variants).",
-          "values": [
-            "ghost",
-            "soft",
-            "outline",
-            "solid"
-          ]
-        },
-        "radius": {
-          "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
-          "default": "xl",
-          "required": false,
-          "description": "Container corner by radius token.",
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "default": "none",
-          "required": false,
-          "description": "Container elevation by elevation token.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ]
-        },
-        "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
-          "default": "md",
-          "required": false,
-          "description": "Summary type: ui-xs / ui-sm / ui-dense / ui for xs / sm / md / lg; the thought text keeps the thought role.",
-          "values": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
+          "description": "The thought text. Without it the line cannot be opened."
         }
       },
       "exportProps": {
         "Thinking": {
           "children": {
-            "type": "ReactNode",
+            "type": "string",
             "required": false,
-            "description": "The thought text."
+            "description": "The thought text. Without it the line cannot be opened."
           },
           "defaultOpen": {
             "type": "boolean",
@@ -41184,10 +40858,10 @@
             "description": "Uncontrolled initial state."
           },
           "label": {
-            "type": "ReactNode",
+            "type": "string",
             "default": "Thinking",
             "required": false,
-            "description": "Summary text."
+            "description": "The word of the head."
           },
           "onOpenChange": {
             "type": "(open: boolean) => void",
@@ -41199,86 +40873,14 @@
             "required": false,
             "description": "Controlled open state."
           },
-          "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
-            "default": "xl",
-            "required": false,
-            "description": "Container corner by radius token.",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
-            ]
-          },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "default": "none",
-            "required": false,
-            "description": "Container elevation by elevation token.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
-          },
-          "size": {
-            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "md",
-            "required": false,
-            "description": "Summary type: ui-xs / ui-sm / ui-dense / ui for xs / sm / md / lg; the thought text keeps the thought role.",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
           "status": {
             "type": "\"done\" | \"thinking\"",
-            "default": "thinking",
+            "default": "done",
             "required": false,
-            "description": "Shimmer while thinking.",
+            "description": "thinking moves the orb and shimmers the word.",
             "values": [
               "done",
               "thinking"
-            ]
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Colour family of the aside.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
-          },
-          "variant": {
-            "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "ghost",
-            "required": false,
-            "description": "Container (see variants).",
-            "values": [
-              "solid",
-              "soft",
-              "outline",
-              "ghost"
             ]
           }
         }
@@ -41289,100 +40891,46 @@
             "thinking",
             "done"
           ],
-          "default": "thinking",
-          "description": "thinking = the label shimmers (the agent is still reasoning); done = static label (for example \"Thought for 8s\")."
-        },
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Colour family of the aside: the start rule of the body (border.default when neutral, the tone border otherwise) and the soft fill."
-        },
-        "variant": {
-          "values": [
-            "ghost",
-            "soft",
-            "outline",
-            "solid"
-          ],
-          "default": "ghost",
-          "description": "Container of the aside: ghost = no fill (the specimen); soft = tone soft fill; outline = 1px tone hairline; solid = surface.raised fill. The three containers pad 4px 12px."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ],
-          "default": "xl",
-          "description": "Container corner; xl is the own radius."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Container elevation; none keeps it flat."
+          "default": "done",
+          "description": "thinking = the orb moves and the word shimmers (the agent is reasoning); done = chevron and static word."
         }
-      },
-      "sizes": {
-        "values": [
-          "xs",
-          "sm",
-          "md",
-          "lg"
-        ],
-        "default": "md"
       },
       "parts": [],
       "events": {
         "onOpenChange": {
           "payload": "boolean",
-          "when": "the summary is activated"
+          "when": "the head is pressed"
         }
       },
       "keyboard": {
-        "Enter": "toggle (on the summary)",
-        "Space": "toggle (on the summary)"
+        "Enter": "toggles the thought",
+        "Space": "toggles the thought"
       },
       "a11y": {
         "labelRequired": false,
         "notes": [
-          "The shimmer is decoration on a text label; the label itself (\"Thinking\") states the status.",
-          "Reduced motion stops the shimmer (the global rule); the label stays tertiary.",
-          "The thought text is the agent reasoning, rendered as prose; it is not announced while streaming."
+          "The head is a disclosure button; a closed body is inert and aria-hidden.",
+          "The orb and chevron are aria-hidden; the word is the name."
         ]
       },
       "flags": {
-        "agent": true,
+        "agent": false,
         "floating": false,
         "field": false
       },
-      "uses": [],
+      "uses": [
+        "shimmer-text"
+      ],
       "usedBy": [
         "message"
       ],
-      "examples": []
+      "examples": [
+        {
+          "id": "states",
+          "title": "Thinking states",
+          "code": "const thought = 'Dark surfaces need a lighter accent step to hold contrast.\\nMoving accent/solid from 600 to 400 keeps the hue and passes on surface.';\n\n<div className=\"grid w-420 max-w-full gap-8\">\n  <Thinking status=\"thinking\" />\n  <Thinking status=\"thinking\" label=\"Thinking\">{thought}</Thinking>\n  <Thinking>{thought}</Thinking>\n  <Thinking defaultOpen>{thought}</Thinking>\n</div>"
+        }
+      ]
     },
     "timeline": {
       "id": "timeline",
@@ -42984,7 +42532,7 @@
       "name": "ToolCall",
       "category": "agent",
       "status": "ready",
-      "intent": "One tool the agent ran, shown in the transcript as running, done with its time, or failed with a reason.",
+      "intent": "One tool the agent ran, shown in the transcript as a single quiet line: running, waiting, done, failed or blocked, opening to its result.",
       "roles": [
         "agent.conversation",
         "feedback.progress"
@@ -43022,324 +42570,160 @@
         }
       ],
       "guidance": [
-        "Pass progress only when the tool reports it; never simulate a percentage.",
-        "Put the result (a diff, a log line, the failure detail) in children to make the call expandable."
+        "Put the elapsed time in statusLabel while running; there is no percentage.",
+        "Put the result (a diff, ToolCallOutput, the failure detail) in children to make the row open."
       ],
-      "import": "import { ToolCall } from '@caustic/react';",
+      "import": "import { ToolCall, ToolCallOutput } from '@caustic/react';",
       "exports": [
-        "ToolCall"
+        "ToolCall",
+        "ToolCallOutput"
       ],
       "el": "div",
       "props": {
-        "collapsible": {
-          "type": "boolean",
-          "default": "false",
+        "icon": {
+          "type": "ReactNode",
           "required": false,
-          "description": "The header becomes a toggle (button with aria-expanded) that folds the result; a chevron ends the row. Without a result there is nothing to fold."
+          "description": "The tool glyph, 14px."
         },
-        "defaultOpen": {
-          "type": "boolean",
-          "default": "true",
+        "verb": {
+          "type": "string",
+          "required": true,
+          "description": "What the tool does, one word."
+        },
+        "target": {
+          "type": "string",
           "required": false,
-          "description": "Uncontrolled initial open state with collapsible."
+          "description": "A path, a command or a short text."
+        },
+        "targetKind": {
+          "type": "'text' | 'path' | 'command'",
+          "default": "text",
+          "required": false,
+          "description": "How the target is drawn.",
+          "values": [
+            "text",
+            "path",
+            "command"
+          ]
+        },
+        "meta": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Text after the target: a diff count, an exit code, a duration."
+        },
+        "status": {
+          "type": "'running' | 'waiting' | 'done' | 'failed' | 'blocked'",
+          "default": "done",
+          "required": false,
+          "description": "State of the call.",
+          "values": [
+            "running",
+            "waiting",
+            "done",
+            "failed",
+            "blocked"
+          ]
+        },
+        "statusLabel": {
+          "type": "string",
+          "required": false,
+          "description": "Pill text: elapsed time while running or waiting; the reason when failed or blocked (required for those)."
         },
         "open": {
           "type": "boolean",
           "required": false,
-          "description": "Controlled open state with collapsible."
+          "description": "Controlled open state."
         },
-        "onOpenChange": {
-          "type": "(open: boolean) => void",
-          "required": false,
-          "description": "Called with the new open state when a collapsible header is activated."
-        },
-        "bare": {
+        "defaultOpen": {
           "type": "boolean",
-          "default": "false",
+          "default": false,
           "required": false,
-          "description": "No card of its own (no fill, hairline, danger edge, rim, elevation or corner clip) for use inside a well or panel that already draws one; the status pill still carries the state."
+          "description": "Uncontrolled initial state."
         },
-        "name": {
-          "type": "string",
-          "required": true,
-          "description": "Tool id."
-        },
-        "detail": {
+        "children": {
           "type": "ReactNode",
           "required": false,
-          "description": "Argument summary."
-        },
-        "icon": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "Tool icon."
-        },
-        "status": {
-          "type": "'running' | 'done' | 'failed'",
-          "default": "done",
-          "required": false,
-          "description": "Lifecycle.",
-          "values": [
-            "running",
-            "done",
-            "failed"
-          ]
-        },
-        "duration": {
-          "type": "string",
-          "required": false,
-          "description": "Elapsed time when done."
-        },
-        "activity": {
-          "type": "string",
-          "required": false,
-          "description": "Running label (e.g. \"Running\", \"Deriving\"). Required whenever status is running; no built-in default."
-        },
-        "failedLabel": {
-          "type": "string",
-          "required": false,
-          "description": "Status text of a failed call (e.g. \"Failed\"). Required whenever status is failed; no built-in default. Optional in the type only because it is unused for the other statuses."
-        },
-        "progressLabel": {
-          "type": "(name: string) => string",
-          "required": false,
-          "description": "Builds the aria-label of the progress bar from the tool name (e.g. n => `${n} progress`). Required whenever progress is given; no built-in default."
-        },
-        "progress": {
-          "type": "number",
-          "required": false,
-          "description": "0–100 while running; omit when unknown."
-        },
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
-          "required": false,
-          "description": "Colour of the tool icon.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
-        "variant": {
-          "type": "'outline' | 'solid' | 'soft' | 'ghost'",
-          "default": "outline",
-          "required": false,
-          "description": "Card look (see variants).",
-          "values": [
-            "outline",
-            "solid",
-            "soft",
-            "ghost"
-          ]
-        },
-        "radius": {
-          "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
-          "default": "xl",
-          "required": false,
-          "description": "Card corner by radius token.",
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "default": "none",
-          "required": false,
-          "description": "Card elevation by elevation token.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ]
-        },
-        "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
-          "default": "md",
-          "required": false,
-          "description": "Header height and type: 28 ui-xs / 32 ui-sm / 40 ui-dense (the specimen) / 48 ui.",
-          "values": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
+          "description": "The result. With it the row opens it."
         }
       },
       "exportProps": {
         "ToolCall": {
-          "activity": {
-            "type": "string",
-            "required": false,
-            "description": "Running label (e.g. \"Running\", \"Deriving\"). Required whenever status is running; no built-in default."
-          },
-          "bare": {
-            "type": "boolean",
-            "default": "false",
-            "required": false,
-            "description": "No card of its own (no fill, hairline, danger edge, rim, elevation or corner clip) for use inside a well or panel that already draws one; the status pill still carries the state."
-          },
           "children": {
-            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
+            "type": "ReactNode",
             "required": false,
-            "description": ""
-          },
-          "collapsible": {
-            "type": "boolean",
-            "default": "false",
-            "required": false,
-            "description": "The header becomes a toggle (button with aria-expanded) that folds the result; a chevron ends the row. Without a result there is nothing to fold."
+            "description": "The result. With it the row opens it."
           },
           "defaultOpen": {
             "type": "boolean",
-            "default": "true",
+            "default": false,
             "required": false,
-            "description": "Uncontrolled initial open state with collapsible."
-          },
-          "detail": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "Argument summary."
-          },
-          "duration": {
-            "type": "string",
-            "required": false,
-            "description": "Elapsed time when done."
-          },
-          "failedLabel": {
-            "type": "string",
-            "required": false,
-            "description": "Status text of a failed call (e.g. \"Failed\"). Required whenever status is failed; no built-in default. Optional in the type only because it is unused for the other statuses."
+            "description": "Uncontrolled initial state."
           },
           "icon": {
             "type": "ReactNode",
             "required": false,
-            "description": "Tool icon."
+            "description": "The tool glyph, 14px."
           },
-          "name": {
-            "type": "string",
-            "required": true,
-            "description": "Tool id."
+          "meta": {
+            "type": "ReactNode",
+            "required": false,
+            "description": "Text after the target: a diff count, an exit code, a duration."
           },
           "onOpenChange": {
             "type": "(open: boolean) => void",
             "required": false,
-            "description": "Called with the new open state when a collapsible header is activated."
+            "description": ""
           },
           "open": {
             "type": "boolean",
             "required": false,
-            "description": "Controlled open state with collapsible."
-          },
-          "progress": {
-            "type": "number",
-            "required": false,
-            "description": "0–100 while running; omit when unknown."
-          },
-          "progressLabel": {
-            "type": "(name: string) => string",
-            "required": false,
-            "description": "Builds the aria-label of the progress bar from the tool name (e.g. n => `${n} progress`). Required whenever progress is given; no built-in default."
-          },
-          "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
-            "default": "xl",
-            "required": false,
-            "description": "Card corner by radius token.",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
-            ]
-          },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "default": "none",
-            "required": false,
-            "description": "Card elevation by elevation token.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
-          },
-          "size": {
-            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "md",
-            "required": false,
-            "description": "Header height and type: 28 ui-xs / 32 ui-sm / 40 ui-dense (the specimen) / 48 ui.",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
-            ]
+            "description": "Controlled open state."
           },
           "status": {
-            "type": "\"done\" | \"running\" | \"failed\"",
+            "type": "ToolCallStatus",
             "default": "done",
             "required": false,
-            "description": "Lifecycle.",
+            "description": "State of the call.",
             "values": [
               "done",
               "running",
-              "failed"
+              "failed",
+              "waiting",
+              "blocked"
             ]
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
+          "statusLabel": {
+            "type": "string",
             "required": false,
-            "description": "Colour of the tool icon.",
+            "description": "Pill text: elapsed time while running or waiting; the reason when failed or blocked (required for those)."
+          },
+          "target": {
+            "type": "string",
+            "required": false,
+            "description": "A path, a command or a short text."
+          },
+          "targetKind": {
+            "type": "\"path\" | \"text\" | \"command\"",
+            "default": "text",
+            "required": false,
+            "description": "How the target is drawn.",
             "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
+              "path",
+              "text",
+              "command"
             ]
           },
-          "variant": {
-            "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "outline",
+          "verb": {
+            "type": "string",
+            "required": true,
+            "description": "What the tool does, one word."
+          }
+        },
+        "ToolCallOutput": {
+          "failed": {
+            "type": "boolean",
             "required": false,
-            "description": "Card look (see variants).",
-            "values": [
-              "solid",
-              "soft",
-              "outline",
-              "ghost"
-            ]
+            "description": ""
           }
         }
       },
@@ -43347,104 +42731,56 @@
         "status": {
           "values": [
             "running",
+            "waiting",
             "done",
-            "failed"
+            "failed",
+            "blocked"
           ],
-          "default": "done"
-        },
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Colour of the tool icon glyph: text.secondary when neutral, the tone text otherwise (no tile). The status keeps its own colours."
-        },
-        "variant": {
-          "values": [
-            "outline",
-            "solid",
-            "soft",
-            "ghost"
-          ],
-          "default": "outline",
-          "description": "Card at rest: outline = surface.base with a border.subtle hairline (the specimen); solid = surface.raised, no hairline; soft = neutral.well, no hairline; ghost = no fill, no hairline. Running (agent rim, elevation 1) and failed (danger.border edge) draw over every variant."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ],
-          "default": "xl",
-          "description": "Card corner; xl is the own radius."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Card elevation; none keeps a done card on its hairline (a running card keeps elevation 1 unless set)."
+          "default": "done",
+          "description": "The state of the call. done is a check; the others are pills."
         }
       },
-      "sizes": {
-        "values": [
-          "xs",
-          "sm",
-          "md",
-          "lg"
-        ],
-        "default": "md"
-      },
-      "parts": [],
+      "parts": [
+        {
+          "name": "ToolCallOutput",
+          "slot": "output",
+          "el": "pre",
+          "parent": "ToolCall",
+          "required": false,
+          "description": "ToolCallOutput: surface-muted, 8px corner, 12px 10px padding, code-sm text.secondary (danger when failed), 320px high at most, scrolls. Focusable."
+        }
+      ],
       "events": {
         "onOpenChange": {
           "payload": "boolean",
-          "when": "a collapsible header is activated, with the new open state"
+          "when": "the row is pressed"
         }
       },
       "keyboard": {
-        "Enter / Space": "on a focused collapsible header: folds or opens the result"
+        "Enter": "toggles the result",
+        "Space": "toggles the result"
       },
       "a11y": {
         "labelRequired": false,
         "notes": [
-          "Status is text, not color alone (the failedLabel text, the duration, the activity label).",
-          "Every built-in English string is a prop (activity, failedLabel, progressLabel) with no default; the fixture passes \"Failed\", \"Running\" and n => `${n} progress`, and the examples pass the same strings as before (\"Deriving\" for the running example), so the baselines stay identical."
+          "The row label is \"verb, target, status text\"; the status pill and the glyph are aria-hidden.",
+          "A row with a result is a disclosure button with aria-expanded."
         ]
       },
       "flags": {
-        "agent": true,
+        "agent": false,
         "floating": false,
         "field": false
       },
       "uses": [
-        "progress"
+        "shimmer-text"
       ],
       "usedBy": [],
       "examples": [
         {
           "id": "states",
-          "title": "Tool calls",
-          "code": "const progressLabel = (n: string) => `${n} progress`;\n\nconst diff: [string, string, string][] = [['accent/solid', 'lagoon/600', 'lagoon/400'], ['surface/base', 'n/0', 'n/900'], ['text/primary', 'n/950', 'n/25']];\n\n<>\n  <ToolCall status=\"running\" name=\"derive_theme\" detail=\"lagoon → lagoon-dark\" icon={<Blend />} activity=\"Deriving\" progress={58} progressLabel={progressLabel} />\n  <ToolCall name=\"audit_contrast\" detail=\"42 pairs · 3 themes\" icon={<Contrast />} duration=\"1.2s\" />\n  <ToolCall name=\"update_tokens\" detail=\"4 changes\" icon={<SwatchBook />} duration=\"0.4s\">\n    <div className=\"grid grid-cols-[1fr_auto_auto_auto] items-center gap-x-8 gap-y-4 font-mono text-code leading-5\">\n      {diff.map(([k, a, b]) => (\n        <Fragment key={k}>\n          <span className=\"truncate text-text-secondary\">{k}</span>\n          <del className=\"rounded-xs bg-danger-wash px-4 text-danger-text\">{a}</del>\n          <span className=\"text-text-tertiary\">→</span>\n          <ins className=\"rounded-xs bg-success-wash px-4 text-success-text no-underline\">{b}</ins>\n        </Fragment>\n      ))}\n    </div>\n  </ToolCall>\n  <ToolCall status=\"failed\" failedLabel=\"Failed\" name=\"export_code\" detail=\"react · tailwind\" icon={<FileCode />}>Button.tsx has unsaved edits from Mina. Save or discard them, then retry.</ToolCall>\n</>"
+          "title": "Tool call states",
+          "code": "<div className=\"grid w-480 max-w-full gap-2\">\n  <ToolCall icon={<FileText />} verb=\"Read\" target=\"packages/react/src/components/composer/composer.tsx\" targetKind=\"path\" />\n  <ToolCall icon={<SquarePen />} verb=\"Edit\" target=\"tokens.mjs\" targetKind=\"path\" meta=\"+12 -3\">\n    <ToolCallOutput>{'- radius: 12\\n+ radius: 14'}</ToolCallOutput>\n  </ToolCall>\n  <ToolCall icon={<Terminal />} verb=\"Run\" target=\"pnpm build\" targetKind=\"command\" status=\"running\" statusLabel=\"12s\" />\n  <ToolCall icon={<Globe />} verb=\"Fetch\" target=\"docs.example.com\" status=\"waiting\" statusLabel=\"Waiting\" />\n  <ToolCall icon={<Terminal />} verb=\"Run\" target=\"rm -rf dist\" targetKind=\"command\" status=\"blocked\" statusLabel=\"Denied\" />\n  <ToolCall icon={<Terminal />} verb=\"Run\" target=\"pnpm test\" targetKind=\"command\" status=\"failed\" statusLabel=\"Failed\" defaultOpen>\n    <ToolCallOutput failed>{'FAIL  composer.test\\nExpected 84, received 96'}</ToolCallOutput>\n  </ToolCall>\n</div>"
         }
       ]
     },
