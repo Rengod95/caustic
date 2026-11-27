@@ -2,7 +2,8 @@
 import type { ComponentProps, CSSProperties, KeyboardEvent, PointerEvent, ReactNode } from 'react';
 import { useRef } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { radiusClass, shadowClass, type CommonProps } from '../../lib/common-props.ts';
+import { radiusClass, type Radius2 } from '../../lib/common-props.ts';
+import { ChevronLeft, ChevronRight } from '../../icons/index.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import {
   compareViewAfterVariants, compareViewDividerVariants, compareViewKnobVariants, compareViewLabelVariants, compareViewSideVariants, compareViewVariants,
@@ -12,12 +13,11 @@ const MIN = 4;
 const MAX = 96;
 const clamp = (n: number) => Math.min(MAX, Math.max(MIN, n));
 
-/**
- * Common props (lib/common-props.ts): size = caption pills (xs 16 · sm 18 · md 20 · lg 24 high), variant = caption
- * pill surface (default solid: thick material), tone = caption text (default neutral), radius = stage corners (default xl),
- * shadow = stage elevation (default none).
- */
-export interface CompareViewProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'style'>, CommonProps {
+export interface CompareViewProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'style'> {
+  /** Stage corner radius token (default lg). */
+  radius?: Radius2;
+  /** Caption pill height and type: xs 16 / sm 18 / md 20 / lg 24. */
+  size?: 'xs' | 'sm' | 'md' | 'lg';
   /** Accessible name of the stage. */
   'aria-label': string;
   /** split = divider reveals before / after; overlay = after at an adjustable opacity. */
@@ -42,7 +42,7 @@ export interface CompareViewProps extends Omit<ComponentProps<'div'>, 'defaultVa
 /** A bounded stage comparing two renderings of a design, by a draggable split or an overlay opacity. */
 export function CompareView({
   mode = 'split', value, defaultValue = 50, onValueChange, opacity = 0.5, before, after, beforeLabel, afterLabel,
-  dividerLabel = 'Split position', dividerValueText = p => `${p}% before`, tone, variant, radius, shadow, size, className, ...props
+  dividerLabel = 'Split position', dividerValueText = p => `${p}% before`, radius, size, className, ...props
 }: CompareViewProps) {
   const [position, setPosition] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const stage = useRef<HTMLDivElement>(null);
@@ -67,13 +67,13 @@ export function CompareView({
   return (
     <div
       ref={stage} role="group" data-slot="compare-view" data-mode={mode}
-      className={cn(compareViewVariants(), radius && radius !== 'xl' && radiusClass[radius], shadow && shadow !== 'none' && shadowClass[shadow], className)}
+      className={cn(compareViewVariants(), radius && radiusClass[radius], className)}
       style={vars} {...props}
     >
       <div data-slot="compare-view-before" className={compareViewSideVariants()}>{before}</div>
       <div data-slot="compare-view-after" className={cn(compareViewSideVariants(), compareViewAfterVariants({ mode }))}>{after}</div>
-      <span data-slot="compare-view-label-before" className={compareViewLabelVariants({ side: 'before', labelSize: size, labelVariant: variant, labelTone: tone })}>{beforeLabel}</span>
-      <span data-slot="compare-view-label-after" className={compareViewLabelVariants({ side: 'after', labelSize: size, labelVariant: variant, labelTone: tone })}>{afterLabel}</span>
+      <span data-slot="compare-view-label-before" className={compareViewLabelVariants({ side: 'before', labelSize: size })}>{beforeLabel}</span>
+      <span data-slot="compare-view-label-after" className={compareViewLabelVariants({ side: 'after', labelSize: size })}>{afterLabel}</span>
       {mode === 'split' && (
         <div
           role="slider" tabIndex={0} aria-label={dividerLabel} aria-orientation="horizontal" aria-valuemin={MIN} aria-valuemax={MAX}
@@ -82,7 +82,9 @@ export function CompareView({
           onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); }}
           onPointerMove={e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) fromPointer(e); }}
         >
-          <span data-slot="compare-view-knob" aria-hidden="true" className={compareViewKnobVariants()} />
+          <span data-slot="compare-view-knob" aria-hidden="true" className={compareViewKnobVariants()}>
+            <ChevronLeft size={12} /><ChevronRight size={12} />
+          </span>
         </div>
       )}
     </div>

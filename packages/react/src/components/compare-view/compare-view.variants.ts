@@ -1,20 +1,7 @@
 import { cva } from 'class-variance-authority';
 
-/**
- * The stage. Common props (lib/common-props.ts): size, variant and tone = the two caption pills (label variants below;
- * the stage height stays size-compare-h), radius / shadow = the stage, applied by CompareView with radiusClass / shadowClass after these
- * classes. The divider and knob are a position thumb and never take the tone.
- */
-export const compareViewVariants = cva('relative h-compare-h w-full overflow-hidden rounded-md bg-bg-sunken', {
-  variants: {
-    size: { xs: '', sm: '', md: '', lg: '' },
-    variant: { solid: '', soft: '', outline: '', ghost: '' },
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-    radius: { none: '', '2xs': '', xs: '', sm: '', md: '', lg: '', xl: '', '2xl': '', '3xl': '', '4xl': '', full: '' },
-    shadow: { none: '', '1': '', '2': '', '3': '', '4': '', '5': '' },
-  },
-  defaultVariants: { size: 'md', variant: 'solid', tone: 'neutral', radius: 'xl', shadow: 'none' },
-});
+/** The stage: a sunken well with a 1px border edge; radius comes from the radius prop (default lg). Side labels, divider and knob sit on tokens: 12px from the edges, a 28px knob. */
+export const compareViewVariants = cva('relative h-compare-h w-full overflow-hidden rounded-lg border border-border bg-bg-sunken');
 
 export const compareViewSideVariants = cva('absolute inset-0 grid place-items-center');
 
@@ -29,34 +16,24 @@ export const compareViewAfterVariants = cva('bg-bg-sunken', {
   defaultVariants: { mode: 'split' },
 });
 
-/** Caption pill: the size steps its height, padding and type; the variant is its surface (solid = thick floating material); the tone its text. */
-export const compareViewLabelVariants = cva('absolute top-10 z-10 grid place-items-center rounded-full font-medium', {
+/** Caption pill: the thick glass material (it floats over any art), medium type; size steps its height, padding and type. */
+export const compareViewLabelVariants = cva('pointer-events-none absolute top-12 z-10 inline-flex items-center rounded-full font-medium text-text glass glass-thick', {
   variants: {
     labelSize: {
-      xs: 'h-16 px-6 text-caption font-semibold',
+      xs: 'h-16 px-6 text-caption',
       sm: 'h-control-compact-xs px-8 text-caption',
       md: 'h-control-xs px-8 text-caption',
-      lg: 'h-control-sm px-10 text-small font-medium',
+      lg: 'h-control-sm px-10 text-small',
     },
-    side: { before: 'left-10', after: 'right-10' },
-    labelVariant: {
-      solid: 'glass glass-thick',
-      soft: 'bg-fill-pressed',
-      outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
-      ghost: 'bg-transparent',
-    },
-    labelTone: {
-      neutral: 'text-text', accent: 'text-text', success: 'text-success-text', warning: 'text-warning-text',
-      danger: 'text-danger-text', info: 'text-info-text', agent: 'text-text-secondary',
-    },
+    side: { before: 'left-12', after: 'right-12' },
   },
-  defaultVariants: { side: 'before', labelSize: 'md', labelVariant: 'solid', labelTone: 'neutral' },
+  defaultVariants: { side: 'before', labelSize: 'md' },
 });
 
-/** The drag thumb (line and knob) carries a strong shadow so it lifts off any art on either side: the line elevation 2
- *  under its 0.5px edge, the knob elevation 5 under the same edge. */
+/** The divider: a 2px full-height line in the thumb colour with a 0.5px edge, the same at every position; focus adds the ring. */
 export const compareViewDividerVariants = cva(
-  'absolute top-0 bottom-0 left-(--split) z-20 w-2 cursor-ew-resize touch-none bg-control-thumb shadow-[0_0_0_0.5px_var(--cs-color-swatch-edge),var(--cs-elevation-2)] outline-none focus-visible:shadow-focus',
+  'absolute top-0 bottom-0 left-(--split) z-20 w-2 -translate-x-1/2 cursor-ew-resize touch-none bg-control-thumb shadow-[0_0_0_0.5px_var(--cs-color-swatch-edge),var(--cs-elevation-2)] outline-none focus-visible:shadow-focus',
 );
 
-export const compareViewKnobVariants = cva('pointer-events-none absolute top-1/2 left-1/2 size-26 -translate-1/2 rounded-full bg-control-thumb shadow-[0_0_0_0.5px_var(--cs-color-swatch-edge),var(--cs-elevation-5)]');
+/** The handle: a 28px thumb circle centred on the line with the two direction chevrons (secondary, 12px), lifted by elevation 3. */
+export const compareViewKnobVariants = cva('pointer-events-none absolute top-1/2 left-1/2 inline-flex size-28 -translate-1/2 items-center justify-center rounded-full bg-control-thumb text-text-secondary shadow-[0_0_0_0.5px_var(--cs-color-swatch-edge),var(--cs-elevation-3)]');

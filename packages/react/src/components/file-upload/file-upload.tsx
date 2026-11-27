@@ -4,7 +4,7 @@ import {
   useRef, useState, type AnimationEvent, type ChangeEvent, type ComponentProps, type DragEvent, type KeyboardEvent, type ReactNode,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Shadow, Size, Tone, Variant } from '../../lib/common-props.ts';
+import type { Gap2 } from '../../lib/common-props.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { Button } from '../button/button.tsx';
@@ -46,16 +46,8 @@ export interface FileUploadProps extends Omit<ComponentProps<'div'>, 'children' 
   onFilesSelected?: (files: File[]) => void;
   /** A row action was pressed: cancel while uploading, remove otherwise. */
   onRemove?: (id: string) => void;
-  /** Colour family of the dropzone (dashes, hover tint, browse word). */
-  tone?: Tone | undefined;
-  /** Emphasis of the dropzone; outline (default) is the dashed target. */
-  variant?: Variant | undefined;
-  /** Corner radius of the root; unset = none. */
-  radius?: Radius | undefined;
-  /** Elevation of the root; unset = none. */
-  shadow?: Shadow | undefined;
-  /** Gap between the dropzone and the list: xs 8, sm 12, md 16, lg 20. */
-  size?: Size | undefined;
+  /** Space between the dropzone and the list: auto (16) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24. */
+  gap?: Gap2 | undefined;
 }
 
 const IMAGE = /\.(png|jpe?g|gif|avif|webp|svg|heic|bmp)$/i;
@@ -64,7 +56,7 @@ const rowIcon = (f: FileUploadItem) => f.icon ?? (f.status === 'error' ? <FileX 
 /** Dashed dropzone plus the file list. The host app uploads and feeds the rows back through `files`. */
 export function FileUpload({
   files = [], label = 'Drop files or', browseLabel = 'browse', hint, accept, multiple = true, disabled = false, dragOver, uploadLabel = 'Upload files',
-  onFilesSelected, onRemove, tone, variant, radius, shadow, size, className, ref, ...props
+  onFilesSelected, onRemove, gap, className, ref, ...props
 }: FileUploadProps) {
   const picker = useRef<HTMLInputElement>(null);
   const root = useRef<HTMLDivElement | null>(null);
@@ -90,7 +82,7 @@ export function FileUpload({
   const drop = (e: DragEvent<HTMLDivElement>) => { if (disabled) return; e.preventDefault(); setDragging(false); report(e.dataTransfer.files); };
   const change = (e: ChangeEvent<HTMLInputElement>) => { report(e.target.files); e.target.value = ''; };
   return (
-    <div ref={setRoot} data-slot="file-upload" className={cn(fileUploadVariants({ radius, shadow, size }), className)} {...props}>
+    <div ref={setRoot} data-slot="file-upload" className={cn(fileUploadVariants({ gap }), className)} {...props}>
       <div
         data-slot="file-upload-dropzone"
         role="button"
@@ -99,7 +91,7 @@ export function FileUpload({
         aria-disabled={disabled || undefined}
         data-dragging={over || undefined}
         data-disabled={disabled || undefined}
-        className={cn(dropzoneVariants({ tone, variant }))}
+        className={cn(dropzoneVariants())}
         onClick={open}
         onKeyDown={keyDown}
         onDragEnter={e => drag(e, true)}
@@ -108,8 +100,8 @@ export function FileUpload({
         onDrop={drop}
       >
         <span data-slot="file-upload-dropzone-icon" aria-hidden className={dropzoneIconVariants()}><Upload /></span>
-        <b data-slot="file-upload-dropzone-label" className="text-body font-medium text-text">{label}{' '}<u data-slot="file-upload-dropzone-browse" className="text-text no-underline">{browseLabel}</u></b>
-        {hint != null && <span data-slot="file-upload-dropzone-hint" className="mt-4 text-small font-normal text-text-tertiary group-hover:text-text-secondary group-data-[dragging]:text-text-secondary">{hint}</span>}
+        <b data-slot="file-upload-dropzone-label" className="text-body font-medium text-text">{label}{' '}<u data-slot="file-upload-dropzone-browse" className="text-text underline decoration-border-strong underline-offset-2 group-hover:decoration-text">{browseLabel}</u></b>
+        {hint != null && <span data-slot="file-upload-dropzone-hint" className="text-small font-normal text-text-tertiary">{hint}</span>}
         <input ref={picker} type="file" hidden accept={accept} multiple={multiple} disabled={disabled} onChange={change} onClick={e => e.stopPropagation()} />
       </div>
       {entries.length > 0 && (

@@ -105,6 +105,15 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - `input`: `sunken` variant를 지웠다. 32px 인스펙터 칸은 `variant="soft" size="xs"`로 만든다(stroke-editor 점선 칸, layer-tree, theme-gallery 예시도 옮겼다).
 - `select`: 고른 값이 트리거에 안 보이던 원인은 Radix 루트에 사용자의 `onValueChange`만 넘겨 Select의 상태가 갱신되지 않은 것이었다. 루트에 `value`와 `onValueChange={setVal}`을 넘기도록 고쳤다. 또 `PickerTrigger`의 outline 기본 가장자리가 soft, ghost에 새던 것을 `PickerTrigger`의 `variant="bare"`(자기 면과 가장자리 없음)로 막았다. 이제 soft는 가장자리가 없고, subtle은 soft 면에 옅은 가장자리다. `combobox` 트리거도 같다. soft는 Input과 같은 variant 묶음에 있어서 남겼다.
 
+## 검토 4차 (편집기)
+
+- `alias-chain`: 화살표를 Fresnel이 쓰는 Solar `ArrowRight` 아이콘(tertiary)으로 바꿨고, 이름 칸은 `Badge`의 mono 칩을 그대로 쓴다. 마지막 칩은 같은 칩에 medium 굵기와 border.strong 테두리만 더한다. `tone`, `variant`, `radius`, `shadow`를 지웠다. 화살표와 칩 사이는 `gap`(auto 6, none, xs, sm, md, lg, xl)으로 정한다. 화살표는 자기가 이어 주는 칩 앞에 놓여서 줄이 바뀌어도 줄 끝에 화살표가 남지 않는다.
+- `compare-view`: 무대에 1px border 테두리(lg 모서리)를 주고, 이름표는 12px 안쪽에 띄웠다. 구분선은 위치를 가운데에 맞췄고 손잡이는 28px 원에 좌우 화살표를 넣었다. `tone`, `variant`, `shadow`를 지웠다(이름표는 유리 재질 하나).
+- `file-upload`: `tone`, `variant`, `radius`, `shadow`, `size`를 지웠다. 놓는 자리는 ghost 모양 하나(배경 없음, 점선 테두리는 border.default, 호버와 끌어 놓기에서 border.strong과 배경)다. 파일 줄의 상태(`uploading`, `done`, `warning`, `error`)는 줄마다 `FileUploadItem.status`로 받는다. 놓는 자리와 목록 사이는 `gap`으로 정한다. 경고와 오류 줄 테두리를 다른 줄과 같은 안쪽 1px로 맞췄다.
+- `font-options`: 맨 아래 줄(`+ Tag` 추가 칩)과 `onAddFeature`를 지우고, 기능 토글 줄을 견본과 축 사이로 옮겼다. `tone`, `variant`, `shadow`, `size`를 지웠고 `radius`는 견본 무대만 정한다. 무대는 테두리 있는 표면 카드로 바꿨다. 켜진 토글의 태그(`liga`)가 잉크 위에 잉크색으로 칠해져 안 보이던 것을 고쳤다.
+- `otp-input`: `tone`, `shadow`를 지웠다. 칸을 채우면 짧게 튀어 오르고(240ms), 다음 칸 캐럿은 별도 막대가 부드럽게 깜빡이며, 잘못된 코드는 칸마다 시차를 둔 흔들림(360ms)이 한 번 돈다. 시스템이나 `data-motion="reduce"`의 움직임 줄이기를 지킨다. 잘못됨(`invalid`)은 variant의 바탕을 그대로 두고 테두리만 danger로 바꾼다(outline과 soft는 1px, solid는 1.5px, ghost는 아래 2px). 채운 칸은 잉크를 유지한 채 danger 테두리가 얹힌다. 기본 모서리는 md다.
+- `property-stack`: 칠 줄의 왼쪽 아이콘이 줄 가운데에서 2px 아래로 어긋나던 원인은 불투명도 칸(NumberField md 40px)이 줄(36px)보다 커서 격자 줄이 늘어난 것이었다. 칸 크기를 줄 크기에 맞춰 한 단계씩 낮췄다(줄 32, 32, 36, 40에 칸 32, 32, 36, 40). `row-sizes` 예시를 더했다.
+
 ## reserve (69개)
 
 지금 Fresnel 제품 화면이 쓰지 않는 컴포넌트다. 지우지 않고 남긴다.

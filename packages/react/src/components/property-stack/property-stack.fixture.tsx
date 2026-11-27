@@ -44,6 +44,12 @@ export default defineFixture({
         <PropertyStack title="Fill · 3 selected" labels={labels} mixed />
       </InspectorPanel>
     ),
+    // Bare paint stacks at every row size: the lead, the label, the opacity field and the actions share the row centre.
+    'row-sizes': () => (
+      <div className="grid gap-12">
+        {(['xs', 'sm', 'md', 'lg'] as const).map(size => <PropertyStack key={size} size={size} labels={labels} items={items.slice(0, 2)} />)}
+      </div>
+    ),
     // The effect being edited below the list is the selected row.
     'effects-stack-editing-effect': () => <PropertyStack kind="effect" items={effects} labels={effectLabels} selected="shadow" onSelect={() => undefined} />,
     'effects-stack-effects-stack-and-shadow': () => (
