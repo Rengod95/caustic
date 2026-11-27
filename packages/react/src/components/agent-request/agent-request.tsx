@@ -3,7 +3,7 @@ import { Check, MessageCircleQuestion, ShieldCheck, X } from '../../icons/index.
 import { Fragment, useId, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius2, Shadow2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
-import { DotOrb } from '../../effects/dot-orb.tsx';
+import { DotOrb } from '../../icons/dot-orb.tsx';
 import { Badge } from '../badge/badge.tsx';
 import { Button } from '../button/button.tsx';
 import { Card } from '../card/card.tsx';

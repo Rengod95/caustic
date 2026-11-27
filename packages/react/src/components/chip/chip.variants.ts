@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
-import { categoryInkClass, categoryTagClass, type CategoryHue } from '../kind-glyph/category.ts';
+import { categoryInkClass, categoryTagClass, type CategoryHue } from '../../lib/category.ts';
 
 // Chip (2.0). Emphasis (variant) and status hue (tone) share one matrix; the state layers come last.
 // Rest: solid = ink (surface-inverse, text-inverse); subtle = soft (surface-muted) plus a 1px inside edge in the tone

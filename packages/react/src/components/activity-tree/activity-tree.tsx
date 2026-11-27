@@ -1,7 +1,7 @@
 'use client';
 import { CallArrow, ChevronDown, Circle, CircleAlert, CircleCheck, CircleHelp, Minus } from '../../icons/index.ts';
 import { useRef, useState, type ComponentProps, type ReactNode } from 'react';
-import { DotOrb } from '../../effects/dot-orb.tsx';
+import { DotOrb } from '../../icons/dot-orb.tsx';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { cn } from '../../lib/cn.ts';
 import { type BlockRadius2, type Gap2, type Size2, type Tone2 } from '../../lib/common-props.ts';

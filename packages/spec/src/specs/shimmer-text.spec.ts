@@ -30,7 +30,7 @@ export default defineSpec({
   a11y: { labelRequired: false, notes: ['Screen readers read the text once; the band is aria-hidden.', 'Reduced motion (app setting or OS) shows plain text with no band.'] },
   policies: ['P8'],
   flags: { motionLoop: true },
-  composition: { uses: ['dot-orb'] },
+  composition: { uses: [] },
   examples: [],
   usage: [
     'Use ShimmerText for the live verb next to a working DotOrb: "Thinking", "Searching", "Running tests".',

@@ -147,7 +147,7 @@ export default defineSpec({
     'Use radius sm with variant surface for a removable token (a referenced file, a tag-input value). Keep the pill (radius full) for filters and quick options.',
     'Size follows the row it sits in: xs (20) in dense rows and table cells, sm (24, default) in toolbars and filter bars, md (28) next to md buttons, lg (32) next to lg buttons and fields.',
     'A count beside a title or label is text in text-tertiary, not a Chip. Use the count prop only inside a filter chip that shows a number.',
-    'Use tone category for a plugin kind or group, with category set to the kind or a hue index. A kind shows its KindGlyph or KindTile mark, and the chip takes the same hue. Never use category for a status: status is success, warning, danger or info.',
+    'Use tone category for a plugin kind or group, with category set to the kind or a hue index. A kind shows its KindGlyph icon or an IconButton tile, and the chip takes the same hue. Never use category for a status: status is success, warning, danger or info.',
     'Use live for a running item, such as a tool call or a sync in progress: the label shimmers, the root is aria-busy and a dot becomes the live orb. Use mono for a token or file name.',
   ],
 });

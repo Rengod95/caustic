@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { categoryEdgeClass, categoryFaceClass, categoryInkClass, categorySolidClass, categoryOnSolidClass } from '../../lib/category.ts';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
 
 // Foundation 2.0. The variant is the emphasis and the tone its status colour (lib/common-props). ghost neutral is the quiet
@@ -39,22 +40,25 @@ export const iconButtonVariants = cva(
       },
     },
     compoundVariants: [
-      // solid × tone (neutral solid is the ink face above)
-      { variant: 'solid', tone: 'success', className: 'bg-success-solid text-success-on' },
-      { variant: 'solid', tone: 'warning', className: 'bg-warning-solid text-warning-on' },
-      { variant: 'solid', tone: 'danger', className: 'bg-danger-solid text-danger-on' },
-      { variant: 'solid', tone: 'info', className: 'bg-info-solid text-info-on' },
-      // soft × tone
-      { variant: 'soft', tone: 'success', className: 'bg-success-wash text-success-text' },
-      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash text-warning-text' },
-      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash text-danger-text' },
-      { variant: 'soft', tone: 'info', className: 'bg-info-wash text-info-text' },
-      // subtle × tone: the soft face (variant above; the tone wash below) plus the tone edge; neutral is the face and the border edge
+      // The solid, soft and subtle faces take the kind tile's colour feel (owner 2026-11-27): the category face with its ink, the
+      // category fill with its on colour. Status tones map onto hues: success green, warning yellow, danger coral, info blue.
+      // Neutral soft and subtle use the block face (surface-muted, text-secondary); neutral solid stays the ink action above.
+      // outline and ghost sit on the plain surface, so they keep the status text colour (the 700 ink would not read on dark).
+      { variant: 'solid', tone: 'success', className: `${categorySolidClass.green} ${categoryOnSolidClass.green}` },
+      { variant: 'solid', tone: 'warning', className: `${categorySolidClass.yellow} ${categoryOnSolidClass.yellow}` },
+      { variant: 'solid', tone: 'danger', className: `${categorySolidClass.coral} ${categoryOnSolidClass.coral}` },
+      { variant: 'solid', tone: 'info', className: `${categorySolidClass.blue} ${categoryOnSolidClass.blue}` },
+      { variant: ['soft', 'subtle'], tone: 'neutral', className: `${categoryFaceClass.block} ${categoryInkClass.block}` },
+      { variant: ['soft', 'subtle'], tone: 'success', className: `${categoryFaceClass.green} ${categoryInkClass.green}` },
+      { variant: ['soft', 'subtle'], tone: 'warning', className: `${categoryFaceClass.yellow} ${categoryInkClass.yellow}` },
+      { variant: ['soft', 'subtle'], tone: 'danger', className: `${categoryFaceClass.coral} ${categoryInkClass.coral}` },
+      { variant: ['soft', 'subtle'], tone: 'info', className: `${categoryFaceClass.blue} ${categoryInkClass.blue}` },
+      // subtle adds the edge: neutral the border, a tone its hue mark at 40%
       { variant: 'subtle', tone: 'neutral', className: subtleEdgeClass.neutral },
-      { variant: 'subtle', tone: 'success', className: `bg-success-wash text-success-text ${subtleEdgeClass.success}` },
-      { variant: 'subtle', tone: 'warning', className: `bg-warning-wash text-warning-text ${subtleEdgeClass.warning}` },
-      { variant: 'subtle', tone: 'danger', className: `bg-danger-wash text-danger-text ${subtleEdgeClass.danger}` },
-      { variant: 'subtle', tone: 'info', className: `bg-info-wash text-info-text ${subtleEdgeClass.info}` },
+      { variant: 'subtle', tone: 'success', className: categoryEdgeClass.green },
+      { variant: 'subtle', tone: 'warning', className: categoryEdgeClass.yellow },
+      { variant: 'subtle', tone: 'danger', className: categoryEdgeClass.coral },
+      { variant: 'subtle', tone: 'info', className: categoryEdgeClass.blue },
       // outline × tone
       { variant: 'outline', tone: 'success', className: 'text-success-text hover:text-success-text shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
       { variant: 'outline', tone: 'warning', className: 'text-warning-text hover:text-warning-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },

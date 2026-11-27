@@ -9,3 +9,12 @@ export type { Icon, IconEmphasis, IconProps, IconSetName } from './lib/types.ts'
 export { IconEmphasisProvider, useIconEmphasis, type IconEmphasisProviderProps } from './lib/emphasis.tsx';
 export { customIcon } from './lib/custom.tsx';
 export * from './sets/solar.ts';
+
+// Animated and kind marks (moved from components/effects, owner 2026-11-27): the dot orb (status and working mark), the
+// self-drawing check and the plugin kind glyph. All are icons, not components.
+export { DotOrb, ProgressOrb, type DotOrbProps, type DotOrbTone, type DotOrbSize } from './dot-orb.tsx';
+export type { AttentionLiveKind } from '../effects/attention-budget.ts';
+export { DrawnCheck } from './drawn-check.tsx';
+export { KindGlyph, type KindGlyphProps } from './kind-glyph.tsx';
+export { kindGlyphVariants, type KindGlyphSize } from './kind-glyph.variants.ts';
+export { CATEGORY_KINDS, type CategoryIndex, type CategoryKind } from '../lib/category.ts';

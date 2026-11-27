@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
-import type { CategoryHue } from '../kind-glyph/category.ts';
+import type { CategoryHue } from '../../lib/category.ts';
 
 // Badge (2.0). tone is the colour family, variant the emphasis. Neutral is ink: its solid is surface-inverse with
 // text-inverse, its soft is fill-pressed with text-secondary. A status tone takes its own wash (soft), solid, edge

@@ -2,8 +2,8 @@
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
-import { DotOrb } from '../../effects/dot-orb.tsx';
-import { categoryKey, categoryTagClass, type CategoryIndex, type CategoryKind } from '../kind-glyph/category.ts';
+import { DotOrb } from '../../icons/dot-orb.tsx';
+import { categoryKey, categoryTagClass, type CategoryIndex, type CategoryKind } from '../../lib/category.ts';
 import {
   badgeCategoryMonoClass, badgeIconVariants, badgeLeadVariants, badgeMonoLabelClass, badgeMonoVariants, badgeSwatchVariants, badgeVariants,
 } from './badge.variants.ts';

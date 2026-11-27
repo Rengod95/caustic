@@ -1,7 +1,7 @@
 'use client';
 import { Check, Copy, RotateCcw } from '../../icons/index.ts';
 import { useEffect, useState, type ComponentProps, type ReactNode } from 'react';
-import { DotOrb } from '../../effects/dot-orb.tsx';
+import { DotOrb } from '../../icons/dot-orb.tsx';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';

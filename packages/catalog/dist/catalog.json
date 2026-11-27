@@ -28244,7 +28244,7 @@
             "ghost"
           ],
           "default": "ghost",
-          "description": "Emphasis. ghost = quiet, fill-hover on hover; subtle = the tone wash with a 1px tone edge (neutral border); soft = the tone wash (neutral surface-muted); outline = a 1px tone edge (neutral border-strong); solid = the tone solid face (neutral = ink, the send button). Hover and pressed are the fill-hover and fill-pressed overlays. A toggle that is on inverts in every variant."
+          "description": "Emphasis. ghost = quiet, fill-hover on hover; subtle = the soft face with a 1px tone edge (neutral border); soft = the kind-tile face: the category face of the tone with its ink (success green, warning yellow, danger coral, info blue; neutral surface-muted with text-secondary); outline = a 1px tone edge (neutral border-strong); solid = the category fill with its on colour (neutral = ink, the send button). Hover and pressed are the fill-hover and fill-pressed overlays. A toggle that is on inverts in every variant."
         },
         "radius": {
           "values": [
@@ -28343,6 +28343,16 @@
           "id": "icon-toggle-states",
           "title": "Toggles",
           "code": "<div className=\"flex items-center gap-12\">\n  <IconButton label=\"Lock aspect ratio\" pressed={false}><Link /></IconButton>\n  <IconButton label=\"Lock aspect ratio\" pressed><Link /></IconButton>\n  <IconButton label=\"Independent corners\" pressed={false}><Scan /></IconButton>\n  <IconButton label=\"Independent corners\" pressed><Scan /></IconButton>\n  <IconButton label=\"Lock aspect ratio\" pressed={false} disabled><Link /></IconButton>\n  <IconButton label=\"Lock aspect ratio\" pressed disabled><Link /></IconButton>\n</div>"
+        },
+        {
+          "id": "info-help",
+          "title": "Info button with a tooltip",
+          "code": "<div className=\"grid justify-items-start gap-12 text-body text-text\">\n  <span className=\"inline-flex items-center gap-4\">\n    Auto-save\n    <Tooltip content=\"Saves the draft every few seconds.\" inline defaultOpen side=\"right\">\n      <IconButton label=\"About auto-save\" size=\"xs\"><Info /></IconButton>\n    </Tooltip>\n  </span>\n</div>"
+        },
+        {
+          "id": "kind-glyph-buttons",
+          "title": "Kind glyph buttons",
+          "code": "<div className=\"grid gap-12\">\n  <div className=\"flex items-center gap-8\">\n    {CATEGORY_KINDS.map(kind => <IconButton key={kind} label={kind} variant=\"soft\" size=\"sm\"><KindGlyph kind={kind} size=\"md\" colored={false} /></IconButton>)}\n  </div>\n  <div className=\"flex items-center gap-8\">\n    {CATEGORY_KINDS.map(kind => <IconButton key={kind} label={kind} variant=\"solid\" tone=\"info\" size=\"sm\"><KindGlyph kind={kind} size=\"md\" colored={false} /></IconButton>)}\n  </div>\n</div>"
         }
       ]
     },
@@ -42321,7 +42331,7 @@
         "info": {
           "type": "ReactNode",
           "required": false,
-          "description": "Slot after the title for an InfoTip or other small help control."
+          "description": "Slot after the title for an IconButton with a Tooltip or other small help control."
         },
         "action": {
           "type": "ReactNode",
@@ -42372,7 +42382,7 @@
           "info": {
             "type": "ReactNode",
             "required": false,
-            "description": "Slot after the title for an InfoTip or other small help control."
+            "description": "Slot after the title for an IconButton with a Tooltip or other small help control."
           },
           "radius": {
             "type": "BlockRadius2",

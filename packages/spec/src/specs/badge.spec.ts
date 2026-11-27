@@ -107,6 +107,6 @@ export default defineSpec({
     'Token names: `<Badge mono size="md" swatch={colour}>color.semantic.surface</Badge>`; a kind icon instead of a swatch for dimension tokens; size sm in menus and select triggers.',
     'Contrast results: `<Badge size="md" tone="success" lead="AA">5.1 : 1</Badge>`; warning with "· large text", danger with "· fails". For the large readout with every level use ContrastInsight.',
     'Use Chip for a removable or clickable token and Kbd for a key. A Badge is never interactive; wrap it in a button if it must be clickable.',
-    'Use tone category for a plugin kind or group, with category set to the kind or a hue index; a kind pairs with its KindGlyph. Never use category for a status: status is success, warning, danger or info.',
+    'Use tone category for a plugin kind or group, with category set to the kind or a hue index; a kind pairs with its KindGlyph icon. Never use category for a status: status is success, warning, danger or info.',
   ],
 });
