@@ -78,6 +78,8 @@
         "angle-dial",
         "corner-radius",
         "number-field",
+        "number-stepper",
+        "percent-field",
         "slider"
       ]
     },
@@ -326,6 +328,7 @@
         "motion-timeline",
         "number-field",
         "paint-well",
+        "percent-field",
         "position-size",
         "slider",
         "stack-row",
@@ -406,7 +409,7 @@
       "description": "Controls floating over the canvas: zoom, floating bars.",
       "components": [
         "floating-bar",
-        "zoom-control"
+        "number-stepper"
       ]
     }
   },
@@ -419,9 +422,9 @@
         "breadcrumb",
         "icon-button",
         "menu",
+        "number-stepper",
         "segmented-control",
-        "tooltip",
-        "zoom-control"
+        "tooltip"
       ]
     },
     "start": {
@@ -574,8 +577,7 @@
         "toast",
         "toggle-group",
         "token-diff",
-        "tooltip",
-        "zoom-control"
+        "tooltip"
       ]
     },
     "canvas": {
@@ -594,7 +596,7 @@
         "floating-bar",
         "frame-label",
         "node-graph",
-        "zoom-control"
+        "number-stepper"
       ]
     },
     "toolbar": {
@@ -614,6 +616,7 @@
         "menu",
         "meter",
         "number-field",
+        "number-stepper",
         "picker-trigger",
         "popover",
         "progress",
@@ -622,8 +625,7 @@
         "separator",
         "slider",
         "toggle-group",
-        "tooltip",
-        "zoom-control"
+        "tooltip"
       ]
     },
     "inspector": {
@@ -667,6 +669,7 @@
         "motion-timeline",
         "number-field",
         "paint-well",
+        "percent-field",
         "picker-trigger",
         "popover",
         "position-size",
@@ -739,7 +742,9 @@
         "input",
         "list",
         "number-field",
+        "number-stepper",
         "otp-input",
+        "percent-field",
         "picker-trigger",
         "radio-group",
         "section-header",
@@ -857,6 +862,8 @@
         "kbd",
         "meter",
         "number-field",
+        "number-stepper",
+        "percent-field",
         "progress",
         "separator",
         "status-dot",
@@ -4508,7 +4515,7 @@
         "resize-handle",
         "scroll-area",
         "list-navigation",
-        "zoom-control",
+        "number-stepper",
         "floating-bar"
       ],
       "consider": [],
@@ -7201,8 +7208,7 @@
         "textarea",
         "timeline",
         "toast",
-        "well-card",
-        "zoom-control"
+        "well-card"
       ],
       "examples": [
         {
@@ -10278,7 +10284,7 @@
         "category-pink",
         "floating-bar",
         "frame-label",
-        "zoom-control"
+        "number-stepper"
       ],
       "usedBy": [],
       "examples": [
@@ -11208,7 +11214,7 @@
         {
           "id": "stat-card",
           "title": "Stat card",
-          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 260)),1fr))] items-start gap-14';\n\n<div className={grid}>\n  <CardStat\n    label=\"Published views\" value=\"48,210\" delta=\"12.4%\" deltaNote=\"vs last week\"\n    trend={[6, 8, 7, 12, 11, 16, 14, 20, 19, 25, 27]} trendLabel=\"Views trend, rising\"\n  />\n  <CardStat label=\"Contrast issues\" value=\"0\" unit=\"of 96\" delta=\"3 fixed\" deltaDirection=\"down\" deltaNote=\"today\" />\n  <CardStat\n    label={<><span className=\"inline-flex h-18 items-center\"><DotOrb state=\"working\" tone=\"ink\" kind=\"progress\" size={12} /></span>Agent rounds</>}\n    value=\"3,912\" tone=\"danger\" delta=\"18%\" deltaNote=\"over budget pace\"\n  >\n    <CardFooter footer=\"divided\">\n      <CardMeta>Limit 5,000</CardMeta>\n      <CardSpacer />\n      <Button variant=\"ghost\" size=\"xs\">Set limit</Button>\n    </CardFooter>\n  </CardStat>\n</div>"
+          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14';\n\n<div className={grid}>\n  <CardStat\n    label=\"Published views\" value=\"48,210\" delta=\"12.4%\" deltaNote=\"vs last week\"\n    trend={[6, 8, 7, 12, 11, 16, 14, 20, 19, 25, 27]} trendLabel=\"Views trend, rising\"\n  />\n  <CardStat label=\"Contrast issues\" value=\"0\" unit=\"of 96\" delta=\"3 fixed\" deltaDirection=\"down\" deltaNote=\"today\" />\n  <CardStat\n    label={<><span className=\"inline-flex h-18 items-center\"><DotOrb state=\"working\" tone=\"ink\" kind=\"progress\" size={12} /></span>Agent rounds</>}\n    value=\"3,912\" tone=\"danger\" delta=\"18%\" deltaNote=\"over budget pace\"\n  >\n    <CardFooter footer=\"divided\">\n      <CardMeta>Limit 5,000</CardMeta>\n      <CardSpacer />\n      <Button variant=\"ghost\" size=\"xs\">Set limit</Button>\n    </CardFooter>\n  </CardStat>\n</div>"
         }
       ]
     },
@@ -12026,7 +12032,7 @@
         {
           "id": "oklch",
           "title": "Channel sliders · OKLCH",
-          "code": "<ChannelSlider\n  className=\"gap-14\"\n  defaultValue={{ l: 0.66, c: 0.17, h: 42 }}\n  note={<span className=\"block leading-4.25\">각 트랙은 다른 두 채널을 고정한 채 해당 채널만 바꾼 실제 색 범위를 그립니다. sRGB 밖으로 나가는 구간은 브라우저가 매핑합니다.</span>}\n/>"
+          "code": "<ChannelSlider\n  className=\"gap-14\"\n  defaultValue={{ l: 0.66, c: 0.17, h: 42 }}\n  note={<span className=\"block leading-17\">각 트랙은 다른 두 채널을 고정한 채 해당 채널만 바꾼 실제 색 범위를 그립니다. sRGB 밖으로 나가는 구간은 브라우저가 매핑합니다.</span>}\n/>"
         },
         {
           "id": "hsl-space",
@@ -23691,6 +23697,7 @@
         "expression-editor",
         "input",
         "number-field",
+        "number-stepper",
         "otp-input",
         "tag-input",
         "textarea"
@@ -24161,7 +24168,7 @@
         "hud"
       ],
       "pairs": [
-        "zoom-control",
+        "number-stepper",
         "button",
         "tooltip",
         "canvas-selection"
@@ -24178,7 +24185,7 @@
       ],
       "guidance": [
         "lg suits the main tool capsule, md the canvas option toggles, sm a contextual bar above a selection.",
-        "Use orientation=\"vertical\" for a dock along the canvas edge; keep ZoomControl in horizontal bars."
+        "Use orientation=\"vertical\" for a dock along the canvas edge; keep the zoom NumberStepper in horizontal bars."
       ],
       "import": "import { FloatingBar, FloatingBarGroup, FloatingBarItem, FloatingBarSeparator } from '@caustic/react';",
       "exports": [
@@ -24291,7 +24298,7 @@
         "children": {
           "type": "ReactNode",
           "required": true,
-          "description": "FloatingBarGroup, FloatingBarItem, FloatingBarSeparator, or a composed control such as ZoomControl."
+          "description": "FloatingBarGroup, FloatingBarItem, FloatingBarSeparator, or a composed control such as the zoom NumberStepper."
         }
       },
       "exportProps": {
@@ -24299,7 +24306,7 @@
           "children": {
             "type": "ReactNode",
             "required": true,
-            "description": "FloatingBarGroup, FloatingBarItem, FloatingBarSeparator, or a composed control such as ZoomControl."
+            "description": "FloatingBarGroup, FloatingBarItem, FloatingBarSeparator, or a composed control such as the zoom NumberStepper."
           },
           "label": {
             "type": "string",
@@ -24511,7 +24518,7 @@
         "End": "focus the last item",
         "Enter": "activate the focused item",
         "Space": "activate the focused item",
-        "Tab": "enter and leave the toolbar (roving tabindex: one tab stop; controls composed into the bar, such as ZoomControl, stay reachable with the arrow keys)"
+        "Tab": "enter and leave the toolbar (roving tabindex: one tab stop; controls composed into the bar, such as the zoom NumberStepper, stay reachable with the arrow keys)"
       },
       "a11y": {
         "labelRequired": true,
@@ -24528,7 +24535,7 @@
       },
       "uses": [
         "button",
-        "zoom-control"
+        "number-stepper"
       ],
       "usedBy": [
         "info"
@@ -24537,7 +24544,7 @@
         {
           "id": "tool-capsule",
           "title": "Tool capsule",
-          "code": "const stage = 'canvas-grid flex flex-col items-center gap-14 rounded-md py-28 [background-size:var(--cs-space-16)_var(--cs-space-16)]';\n\n<div className={stage}>\n  <FloatingBar label=\"Canvas tools\">\n    <FloatingBarGroup>\n      <FloatingBarItem aria-label=\"Move V\" icon={<MousePointer2 />} shortcut=\"V\" active />\n      <FloatingBarItem aria-label=\"Hand H\" icon={<Hand />} shortcut=\"H\" />\n    </FloatingBarGroup>\n    <FloatingBarSeparator />\n    <FloatingBarGroup>\n      <FloatingBarItem aria-label=\"Frame F\" icon={<Frame />} shortcut=\"F\" />\n      <FloatingBarItem aria-label=\"Rectangle R\" icon={<Square />} shortcut=\"R\" />\n      <FloatingBarItem aria-label=\"Text T\" icon={<Type />} shortcut=\"T\" />\n      <FloatingBarItem aria-label=\"Pen P\" icon={<PenTool />} shortcut=\"P\" />\n    </FloatingBarGroup>\n    <FloatingBarSeparator />\n    <FloatingBarGroup>\n      <FloatingBarItem aria-label=\"Comment C, 3 open\" icon={<MessageCircle />} badge=\"3\" />\n      <FloatingBarItem aria-label=\"Ask agent\" icon={<WandSparkles />} />\n    </FloatingBarGroup>\n  </FloatingBar>\n  <FloatingBar label=\"Canvas options\" size=\"md\">\n    <FloatingBarItem aria-label=\"Show grid\" icon={<Grid3x3 />} pressed />\n    <FloatingBarItem aria-label=\"Snap to grid\" icon={<Magnet />} pressed={false} />\n    <FloatingBarSeparator />\n    <ZoomControl value=\"64%\" variant=\"ghost\" label=\"Zoom\" zoomOutLabel=\"Zoom out\" zoomInLabel=\"Zoom in\" />\n  </FloatingBar>\n</div>"
+          "code": "const stage = 'canvas-grid flex flex-col items-center gap-14 rounded-md py-28 [background-size:var(--cs-space-16)_var(--cs-space-16)]';\n\n<div className={stage}>\n  <FloatingBar label=\"Canvas tools\">\n    <FloatingBarGroup>\n      <FloatingBarItem aria-label=\"Move V\" icon={<MousePointer2 />} shortcut=\"V\" active />\n      <FloatingBarItem aria-label=\"Hand H\" icon={<Hand />} shortcut=\"H\" />\n    </FloatingBarGroup>\n    <FloatingBarSeparator />\n    <FloatingBarGroup>\n      <FloatingBarItem aria-label=\"Frame F\" icon={<Frame />} shortcut=\"F\" />\n      <FloatingBarItem aria-label=\"Rectangle R\" icon={<Square />} shortcut=\"R\" />\n      <FloatingBarItem aria-label=\"Text T\" icon={<Type />} shortcut=\"T\" />\n      <FloatingBarItem aria-label=\"Pen P\" icon={<PenTool />} shortcut=\"P\" />\n    </FloatingBarGroup>\n    <FloatingBarSeparator />\n    <FloatingBarGroup>\n      <FloatingBarItem aria-label=\"Comment C, 3 open\" icon={<MessageCircle />} badge=\"3\" />\n      <FloatingBarItem aria-label=\"Ask agent\" icon={<WandSparkles />} />\n    </FloatingBarGroup>\n  </FloatingBar>\n  <FloatingBar label=\"Canvas options\" size=\"md\">\n    <FloatingBarItem aria-label=\"Show grid\" icon={<Grid3x3 />} pressed />\n    <FloatingBarItem aria-label=\"Snap to grid\" icon={<Magnet />} pressed={false} />\n    <FloatingBarSeparator />\n    <NumberStepper variant=\"ghost\" size=\"xs\" defaultValue={64} min={10} max={800} step={10} parse={parsePercent} formatValue={formatPercent} aria-label=\"Zoom\" decrementLabel=\"Zoom out\" incrementLabel=\"Zoom in\" />\n  </FloatingBar>\n</div>"
         },
         {
           "id": "capsule",
@@ -26980,7 +26987,7 @@
           "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
           "default": "neutral",
           "required": false,
-          "description": "Colour family of the field emphasis (common prop, forwarded to NumberField; the axes are its cva): the fill of soft (soft 3), the edge of outline (border 6) and solid (border-strong 7), the hover of ghost (tint 2). Focus, invalid, bound, mixed and disabled are the same in every tone.",
+          "description": "Colour family of the field emphasis (common prop, the axes are the field family axes): the fill of soft (soft 3), the edge of outline (border 6) and solid (border-strong 7), the hover of ghost (tint 2). Focus, invalid, bound, mixed and disabled are the same in every tone.",
           "values": [
             "neutral",
             "success",
@@ -27155,7 +27162,7 @@
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
             "default": "neutral",
             "required": false,
-            "description": "Colour family of the field emphasis (common prop, forwarded to NumberField; the axes are its cva): the fill of soft (soft 3), the edge of outline (border 6) and solid (border-strong 7), the hover of ghost (tint 2). Focus, invalid, bound, mixed and disabled are the same in every tone.",
+            "description": "Colour family of the field emphasis (common prop, the axes are the field family axes): the fill of soft (soft 3), the edge of outline (border 6) and solid (border-strong 7), the hover of ghost (tint 2). Focus, invalid, bound, mixed and disabled are the same in every tone.",
             "values": [
               "neutral",
               "success",
@@ -27212,16 +27219,20 @@
         "floating": false,
         "field": true
       },
-      "uses": [
-        "number-field"
-      ],
+      "uses": [],
       "usedBy": [
         "channel-slider",
         "color-picker",
         "gradient-editor",
         "paint-well"
       ],
-      "examples": []
+      "examples": [
+        {
+          "id": "states",
+          "title": "Hex input · states",
+          "code": "<div className=\"grid w-200 gap-6\">\n  <HexInput aria-label=\"Fill\" defaultValue=\"E2763F\" />\n  <HexInput aria-label=\"Stroke\" token=\"accent/solid\" />\n  <HexInput aria-label=\"Shadow\" mixed mixedLabel=\"Mixed\" />\n  <HexInput aria-label=\"Border\" defaultValue=\"E2763\" invalid />\n  <HexInput aria-label=\"Disabled\" defaultValue=\"5F4994\" disabled />\n</div>"
+        }
+      ]
     },
     "icon-button": {
       "id": "icon-button",
@@ -28813,7 +28824,7 @@
         {
           "id": "input-variants",
           "title": "Input variants",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Email\"><Input type=\"email\" defaultValue=\"mina@orbit.co\" prefix={<Mail className=\"size-icon-sm\" />} /></Field>\n  <Field label=\"Custom domain\"><Input addons prefix=\"https://\" suffix=\".co\" defaultValue=\"design.orbit\" /></Field>\n  <Field label=\"Password\" success=\"Strong · 10 characters\">\n    <Input type=\"password\" defaultValue=\"lagoon-205\" prefix={<Lock className=\"size-icon-sm\" />} suffix={<IconButton label=\"Show password\" size=\"xs\"><Eye /></IconButton>} />\n  </Field>\n  <Field label=\"Search\">\n    <Input defaultValue=\"button\" prefix={<Search className=\"size-icon-sm\" />} suffix={<><IconButton label=\"Clear\" size=\"xs\"><CircleX /></IconButton><Kbd>⌘K</Kbd></>} />\n  </Field>\n  <div className=\"grid grid-cols-[auto_1fr] items-end gap-16\">\n    <Field label=\"Seats\"><NumberField appearance=\"stepper\" defaultValue={8} /></Field>\n    <Field label=\"Budget\"><Input defaultValue=\"2,400\" prefix=\"$\" suffix=\"/ month\" /></Field>\n  </div>\n  <div className=\"grid gap-16\">\n    <Field label=\"Read-only\"><Input readOnly defaultValue=\"ws_8f2a91\" aria-label=\"Workspace ID\" suffix={<IconButton label=\"Copy\" size=\"xs\"><Copy /></IconButton>} /></Field>\n    <Field label=\"Disabled\"><Input disabled defaultValue=\"Locked by admin\" aria-label=\"Disabled field\" /></Field>\n  </div>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Email\"><Input type=\"email\" defaultValue=\"mina@orbit.co\" prefix={<Mail className=\"size-icon-sm\" />} /></Field>\n  <Field label=\"Custom domain\"><Input addons prefix=\"https://\" suffix=\".co\" defaultValue=\"design.orbit\" /></Field>\n  <Field label=\"Password\" success=\"Strong · 10 characters\">\n    <Input type=\"password\" defaultValue=\"lagoon-205\" prefix={<Lock className=\"size-icon-sm\" />} suffix={<IconButton label=\"Show password\" size=\"xs\"><Eye /></IconButton>} />\n  </Field>\n  <Field label=\"Search\">\n    <Input defaultValue=\"button\" prefix={<Search className=\"size-icon-sm\" />} suffix={<><IconButton label=\"Clear\" size=\"xs\"><CircleX /></IconButton><Kbd>⌘K</Kbd></>} />\n  </Field>\n  <div className=\"grid grid-cols-[auto_1fr] items-end gap-16\">\n    <Field label=\"Seats\"><NumberStepper defaultValue={8} /></Field>\n    <Field label=\"Budget\"><Input defaultValue=\"2,400\" prefix=\"$\" suffix=\"/ month\" /></Field>\n  </div>\n  <div className=\"grid gap-16\">\n    <Field label=\"Read-only\"><Input readOnly defaultValue=\"ws_8f2a91\" aria-label=\"Workspace ID\" suffix={<IconButton label=\"Copy\" size=\"xs\"><Copy /></IconButton>} /></Field>\n    <Field label=\"Disabled\"><Input disabled defaultValue=\"Locked by admin\" aria-label=\"Disabled field\" /></Field>\n  </div>\n</div>"
         },
         {
           "id": "inspector-fields",
@@ -32398,7 +32409,7 @@
         {
           "id": "description-list",
           "title": "Description list",
-          "code": "const theme = <Badge mono size=\"md\" swatch=\"var(--cs-accent-6)\">Lagoon</Badge>;\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing) * 480)] py-[1em] text-body\">\n  <ListDescription>\n    <ListDescriptionRow term=\"Workspace ID\" mono copyValue=\"ws_8f2a91c4\">ws_8f2a91c4</ListDescriptionRow>\n    <ListDescriptionRow term=\"Plan\">Team · billed yearly</ListDescriptionRow>\n    <ListDescriptionRow term=\"Default theme\">{theme}</ListDescriptionRow>\n    <ListDescriptionRow term=\"Created\">Mar 14, 2026 by Mina Kang</ListDescriptionRow>\n  </ListDescription>\n</div>"
+          "code": "const theme = <Badge mono size=\"md\" swatch=\"var(--cs-accent-6)\">Lagoon</Badge>;\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing)*480)] py-[1em] text-body\">\n  <ListDescription>\n    <ListDescriptionRow term=\"Workspace ID\" mono copyValue=\"ws_8f2a91c4\">ws_8f2a91c4</ListDescriptionRow>\n    <ListDescriptionRow term=\"Plan\">Team · billed yearly</ListDescriptionRow>\n    <ListDescriptionRow term=\"Default theme\">{theme}</ListDescriptionRow>\n    <ListDescriptionRow term=\"Created\">Mar 14, 2026 by Mina Kang</ListDescriptionRow>\n  </ListDescription>\n</div>"
         }
       ]
     },
@@ -33069,12 +33080,12 @@
         {
           "id": "navigation-list",
           "title": "Navigation list",
-          "code": "const projectsSub = (\n  <>\n    <ListNavigationSubItem href=\"#orbit-pay\">Orbit Pay</ListNavigationSubItem>\n    <ListNavigationSubItem href=\"#field-notes\">Field Notes</ListNavigationSubItem>\n  </>\n);\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing) * 260)]\">\n  <ListNavigation aria-label=\"Workspace\">\n    <ListNavigationGroup>\n      <ListNavigationItem icon={<House />} current>Home</ListNavigationItem>\n      <ListNavigationItem icon={<MessageSquare />} count={3} hot>Sessions</ListNavigationItem>\n      <ListNavigationItem icon={<Folder />} defaultExpanded sub={projectsSub}>Projects</ListNavigationItem>\n      <ListNavigationItem icon={<SwatchBook />} count={128}>Themes</ListNavigationItem>\n    </ListNavigationGroup>\n    <ListNavigationGroup heading=\"Library\" headingAction={<IconButton size=\"xs\" label=\"Add\"><Plus /></IconButton>}>\n      <ListNavigationItem icon={<Component />} count={42}>Components</ListNavigationItem>\n      <ListNavigationItem icon={<Image />} count={310}>Assets</ListNavigationItem>\n    </ListNavigationGroup>\n  </ListNavigation>\n</div>"
+          "code": "const projectsSub = (\n  <>\n    <ListNavigationSubItem href=\"#orbit-pay\">Orbit Pay</ListNavigationSubItem>\n    <ListNavigationSubItem href=\"#field-notes\">Field Notes</ListNavigationSubItem>\n  </>\n);\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing)*260)]\">\n  <ListNavigation aria-label=\"Workspace\">\n    <ListNavigationGroup>\n      <ListNavigationItem icon={<House />} current>Home</ListNavigationItem>\n      <ListNavigationItem icon={<MessageSquare />} count={3} hot>Sessions</ListNavigationItem>\n      <ListNavigationItem icon={<Folder />} defaultExpanded sub={projectsSub}>Projects</ListNavigationItem>\n      <ListNavigationItem icon={<SwatchBook />} count={128}>Themes</ListNavigationItem>\n    </ListNavigationGroup>\n    <ListNavigationGroup heading=\"Library\" headingAction={<IconButton size=\"xs\" label=\"Add\"><Plus /></IconButton>}>\n      <ListNavigationItem icon={<Component />} count={42}>Components</ListNavigationItem>\n      <ListNavigationItem icon={<Image />} count={310}>Assets</ListNavigationItem>\n    </ListNavigationGroup>\n  </ListNavigation>\n</div>"
         },
         {
           "id": "nested",
           "title": "Navigation · three levels",
-          "code": "<div className=\"mx-auto w-full max-w-[calc(var(--spacing) * 260)]\">\n  <ListNavigation aria-label=\"Workspace\">\n    <ListNavigationGroup>\n      <ListNavigationItem icon={<House />}>Home</ListNavigationItem>\n      <ListNavigationItem\n        icon={<Folder />} defaultExpanded\n        sub={(\n          <>\n            <ListNavigationSubItem\n              defaultExpanded\n              sub={(\n                <>\n                  <ListNavigationSubItem href=\"#pricing\" current>Pricing</ListNavigationSubItem>\n                  <ListNavigationSubItem href=\"#checkout\">Checkout</ListNavigationSubItem>\n                </>\n              )}\n            >Orbit Pay</ListNavigationSubItem>\n            <ListNavigationSubItem href=\"#field-notes\">Field Notes</ListNavigationSubItem>\n          </>\n        )}\n      >Projects</ListNavigationItem>\n      <ListNavigationItem icon={<SwatchBook />} count={128}>Themes</ListNavigationItem>\n    </ListNavigationGroup>\n    <ListNavigationGroup heading=\"Library\" headingAction={<IconButton size=\"xs\" label=\"Add\"><Plus /></IconButton>}>\n      <ListNavigationItem icon={<Component />} count={42}>Components</ListNavigationItem>\n    </ListNavigationGroup>\n  </ListNavigation>\n</div>"
+          "code": "<div className=\"mx-auto w-full max-w-[calc(var(--spacing)*260)]\">\n  <ListNavigation aria-label=\"Workspace\">\n    <ListNavigationGroup>\n      <ListNavigationItem icon={<House />}>Home</ListNavigationItem>\n      <ListNavigationItem\n        icon={<Folder />} defaultExpanded\n        sub={(\n          <>\n            <ListNavigationSubItem\n              defaultExpanded\n              sub={(\n                <>\n                  <ListNavigationSubItem href=\"#pricing\" current>Pricing</ListNavigationSubItem>\n                  <ListNavigationSubItem href=\"#checkout\">Checkout</ListNavigationSubItem>\n                </>\n              )}\n            >Orbit Pay</ListNavigationSubItem>\n            <ListNavigationSubItem href=\"#field-notes\">Field Notes</ListNavigationSubItem>\n          </>\n        )}\n      >Projects</ListNavigationItem>\n      <ListNavigationItem icon={<SwatchBook />} count={128}>Themes</ListNavigationItem>\n    </ListNavigationGroup>\n    <ListNavigationGroup heading=\"Library\" headingAction={<IconButton size=\"xs\" label=\"Add\"><Plus /></IconButton>}>\n      <ListNavigationItem icon={<Component />} count={42}>Components</ListNavigationItem>\n    </ListNavigationGroup>\n  </ListNavigation>\n</div>"
         },
         {
           "id": "page-list-zoom-menu-and-pages",
@@ -33577,8 +33588,7 @@
         "combobox",
         "list-navigation",
         "position-size",
-        "select",
-        "zoom-control"
+        "select"
       ],
       "examples": [
         {
@@ -34797,7 +34807,7 @@
         "dependency"
       ],
       "pairs": [
-        "zoom-control",
+        "number-stepper",
         "floating-bar",
         "badge"
       ],
@@ -35576,8 +35586,6 @@
         "numeric input",
         "scrubber",
         "spinner",
-        "stepper",
-        "quantity",
         "dimension",
         "spin button"
       ],
@@ -35593,18 +35601,30 @@
           "when": "a bounded range is easier to judge by position than by number"
         },
         {
+          "id": "number-stepper",
+          "when": "a small quantity is changed with − and + buttons, as in a form"
+        },
+        {
+          "id": "percent-field",
+          "when": "the value is a percent that should read with its sign inside the input"
+        },
+        {
           "id": "input",
           "when": "the digits are free text such as a phone number or an ID"
         }
       ],
       "guidance": [
         "Use commitMode \"release\" in editors so one scrub or drag commits once and makes one undo step.",
-        "For small whole-number quantities in forms, use appearance=\"stepper\"."
+        "Show a unit after the value with unit (px, °, ms); for a % shown inside the text use PercentField."
       ],
       "import": "import { NumberField } from '@caustic/react';",
       "exports": [
         "NumberField",
-        "useCommittedValue"
+        "numberFieldVariants",
+        "useCommittedValue",
+        "clampNumber",
+        "parseNumber",
+        "useNumericField"
       ],
       "el": "div",
       "props": {
@@ -35638,32 +35658,12 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Field height 32 · 36 · 40 · 44 (field-xs · sm · md · lg), the field family as Input. Type: xs small, sm and md body, lg prose. stepper: the same heights; − and + are as wide as the field is tall; the centred input is 48 / 64 / 64 / 80 wide. hex: the same heights, mono type (code-sm, lg code).",
+          "description": "Field height 32 · 36 · 40 · 44 (field-xs · sm · md · lg), the field family as Input. Type: xs small, sm and md body, lg prose.",
           "values": [
             "xs",
             "sm",
             "md",
             "lg"
-          ]
-        },
-        "appearance": {
-          "type": "'scrub' | 'stepper'",
-          "default": "scrub",
-          "required": false,
-          "description": "scrub (default) = the inspector field: optional scrub label, value, unit, trailing. stepper = the form quantity field (was StepperInput): − and + buttons around a centred value, reads Field (id, describedBy, required, invalid, disabled); unset variant is outline and so it renders as StepperInput did (the field corner md). An empty stepper starts stepping from min.",
-          "values": [
-            "scrub",
-            "stepper"
-          ]
-        },
-        "format": {
-          "type": "'number' | 'hex'",
-          "default": "number",
-          "required": false,
-          "description": "number (default) = a finite number. hex = 3, 4, 6 or 8 hex digits without #, typed text drops # and non-hex characters, commits uppercase, value and onValueChange are strings; the look is the hex field (uppercase mono, the sunken well with no hover, the bound token chip). HexInput is the named preset. Arrow keys and the scrub do not apply.",
-          "values": [
-            "number",
-            "hex"
           ]
         },
         "parse": {
@@ -35675,11 +35675,6 @@
           "type": "(value: number) => string",
           "required": false,
           "description": "Replaces the format formatter (value to text)."
-        },
-        "token": {
-          "type": "string",
-          "required": false,
-          "description": "hex only: the token path the paint is bound to; replaces the input by the bound chip (link icon + path)."
         },
         "commitMode": {
           "type": "'live' | 'release'",
@@ -35721,33 +35716,33 @@
         "label": {
           "type": "ReactNode",
           "required": false,
-          "description": "Optional scrub handle (scrub appearance only)."
+          "description": "Optional scrub handle ."
         },
         "unit": {
           "type": "ReactNode",
           "required": false,
-          "description": "Unit suffix (scrub appearance only)."
+          "description": "Unit suffix ."
         },
         "trailing": {
           "type": "ReactNode",
           "required": false,
-          "description": "Trailing control (scrub appearance only)."
+          "description": "Trailing control ."
         },
         "step": {
           "type": "number",
           "default": 1,
           "required": false,
-          "description": "Step for arrows, scrub and the stepper buttons (Shift ×10, Alt ×0.1)."
+          "description": "Step for arrows and scrub (Shift ×10, Alt ×0.1)."
         },
         "min": {
           "type": "number",
           "required": false,
-          "description": "Lower clamp; disables the stepper decrement at the limit."
+          "description": "Lower clamp."
         },
         "max": {
           "type": "number",
           "required": false,
-          "description": "Upper clamp; disables the stepper increment at the limit."
+          "description": "Upper clamp."
         },
         "mixed": {
           "type": "boolean",
@@ -35770,16 +35765,6 @@
       },
       "exportProps": {
         "NumberField": {
-          "appearance": {
-            "type": "NumberFieldAppearance",
-            "default": "scrub",
-            "required": false,
-            "description": "scrub (default) = the inspector field: optional scrub label, value, unit, trailing. stepper = the form quantity field (was StepperInput): − and + buttons around a centred value, reads Field (id, describedBy, required, invalid, disabled); unset variant is outline and so it renders as StepperInput did (the field corner md). An empty stepper starts stepping from min.",
-            "values": [
-              "scrub",
-              "stepper"
-            ]
-          },
           "commitMode": {
             "type": "\"live\" | \"release\"",
             "default": "live",
@@ -35816,16 +35801,6 @@
             "required": false,
             "description": "Disables the input and the scrub label: not focusable, disabled fill and text, no event. Differs from reserved, which keeps focus and the text."
           },
-          "format": {
-            "type": "NumberFieldFormat",
-            "default": "number",
-            "required": false,
-            "description": "number (default) = a finite number. hex = 3, 4, 6 or 8 hex digits without #, typed text drops # and non-hex characters, commits uppercase, value and onValueChange are strings; the look is the hex field (uppercase mono, the sunken well with no hover, the bound token chip). HexInput is the named preset. Arrow keys and the scrub do not apply.",
-            "values": [
-              "number",
-              "hex"
-            ]
-          },
           "formatValue": {
             "type": "(value: number) => string",
             "required": false,
@@ -35840,7 +35815,7 @@
           "label": {
             "type": "ReactNode",
             "required": false,
-            "description": "Optional scrub handle (scrub appearance only)."
+            "description": "Optional scrub handle ."
           },
           "locked": {
             "type": "boolean",
@@ -35851,12 +35826,12 @@
           "max": {
             "type": "number",
             "required": false,
-            "description": "Upper clamp; disables the stepper increment at the limit."
+            "description": "Upper clamp."
           },
           "min": {
             "type": "number",
             "required": false,
-            "description": "Lower clamp; disables the stepper decrement at the limit."
+            "description": "Lower clamp."
           },
           "mixed": {
             "type": "boolean",
@@ -35904,7 +35879,7 @@
             "type": "FieldSize",
             "default": "md",
             "required": false,
-            "description": "Field height 32 · 36 · 40 · 44 (field-xs · sm · md · lg), the field family as Input. Type: xs small, sm and md body, lg prose. stepper: the same heights; − and + are as wide as the field is tall; the centred input is 48 / 64 / 64 / 80 wide. hex: the same heights, mono type (code-sm, lg code).",
+            "description": "Field height 32 · 36 · 40 · 44 (field-xs · sm · md · lg), the field family as Input. Type: xs small, sm and md body, lg prose.",
             "values": [
               "xs",
               "sm",
@@ -35916,12 +35891,7 @@
             "type": "number",
             "default": 1,
             "required": false,
-            "description": "Step for arrows, scrub and the stepper buttons (Shift ×10, Alt ×0.1)."
-          },
-          "token": {
-            "type": "string",
-            "required": false,
-            "description": "hex only: the token path the paint is bound to; replaces the input by the bound chip (link icon + path)."
+            "description": "Step for arrows and scrub (Shift ×10, Alt ×0.1)."
           },
           "tone": {
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
@@ -35939,12 +35909,12 @@
           "trailing": {
             "type": "ReactNode",
             "required": false,
-            "description": "Trailing control (scrub appearance only)."
+            "description": "Trailing control ."
           },
           "unit": {
             "type": "ReactNode",
             "required": false,
-            "description": "Unit suffix (scrub appearance only)."
+            "description": "Unit suffix ."
           },
           "value": {
             "type": "number",
@@ -35987,7 +35957,7 @@
             "ghost"
           ],
           "default": "soft",
-          "description": "Field emphasis (the field family). soft (default) = the sunken well (bg-sunken; a status tone takes its wash), no edge. subtle = the soft face plus a 1px inside edge in the tone (neutral: border), for a soft face that needs a boundary, e.g. on a grey or tinted surface or next to other soft faces. solid = surface face with a border edge (a tone: its edge). outline = no face, a 1px edge. ghost = no face or edge until hover (the tone has no effect). An unset stepper is outline."
+          "description": "Field emphasis (the field family). soft (default) = the sunken well (bg-sunken; a status tone takes its wash), no edge. subtle = the soft face plus a 1px inside edge in the tone (neutral: border), for a soft face that needs a boundary, e.g. on a grey or tinted surface or next to other soft faces. solid = surface face with a border edge (a tone: its edge). outline = no face, a 1px edge. ghost = no face or edge until hover (the tone has no effect)."
         }
       },
       "sizes": {
@@ -36014,8 +35984,8 @@
           "when": "commitMode release only: a scrub drag moves the value (one step per 2px) without committing; null when the drag ends or Escape cancels it. onValueChange follows once, on release, when the value changed."
         },
         "onValueChange": {
-          "payload": "number | string",
-          "when": "a step, scrub, stepper button or committed edit changes the value (a string of uppercase digits with format hex)"
+          "payload": "number",
+          "when": "a step, scrub or committed edit changes the value"
         }
       },
       "keyboard": {
@@ -36028,7 +35998,7 @@
       "a11y": {
         "labelRequired": true,
         "notes": [
-          "The scrub label is aria-hidden; give the input an aria-label. A stepper takes its name from Field (or aria-label); its buttons are named Decrease and Increase and stay out of the tab order. A hex field is named by aria-label (\"Hex\", \"Stroke color\"); its bound chip is not focusable.",
+          "The scrub label is aria-hidden; give the input an aria-label. Inside a Field the input takes its id, description and name from the Field.",
           "aria-invalid is always written: \"true\" while the text is an invalid draft or invalid is set, \"false\" otherwise (the attribute is not removed), so a script can read the state either way.",
           "reserved sets aria-busy=\"true\" on the root and keeps the input focusable (aria-readonly=\"true\"); disabled uses the native disabled attribute.",
           "An invalid draft is not color-only: the owner shows the reason as text next to the field (Field error, role=alert) from the onDraftChange payload."
@@ -36051,9 +36021,9 @@
         "font-options",
         "gradient-editor",
         "grid-tracks",
-        "hex-input",
         "input",
         "paint-well",
+        "percent-field",
         "popover",
         "position-size",
         "property-stack",
@@ -36067,16 +36037,428 @@
           "id": "states",
           "title": "Number field · states",
           "code": "<>\n  <div className=\"grid grid-cols-2 gap-6\">\n    <NumberField label=\"X\" defaultValue={360} aria-label=\"X\" />\n    <NumberField label=\"Y\" defaultValue={96} aria-label=\"Y\" />\n    <NumberField label={<RotateCw />} defaultValue={0} unit=\"°\" aria-label=\"Rotation\" />\n    <NumberField label={<SquareDashed />} defaultValue={12} unit=\"px\" aria-label=\"Gap\" />\n    <NumberField label=\"W\" mixed mixedLabel=\"Mixed\" aria-label=\"Width\" />\n    <NumberField label=\"H\" defaultValue={-8} invalid aria-label=\"Height\" />\n    <NumberField label=\"R\" defaultValue={12} locked trailing={<Lock />} aria-label=\"Radius\" />\n    <NumberField label=\"LH\" defaultValue={1.5} trailing={<X />} aria-label=\"Line height\" />\n  </div>\n  <div className=\"flex items-center gap-6 text-caption text-text-secondary\">\n    <Avatar name=\"Mina Kang\" size=\"xs\" />Radius is being edited by Mina in another window.\n    <Button variant=\"ghost\" size=\"xs\" className=\"ml-auto\">Retry</Button>\n  </div>\n  <span className=\"text-caption text-danger-text\">Height can’t be negative.</span>\n</>"
+        }
+      ]
+    },
+    "number-stepper": {
+      "id": "number-stepper",
+      "name": "NumberStepper",
+      "category": "inspector",
+      "status": "ready",
+      "intent": "A numeric field with − and + buttons around a centred value: a form quantity, or with the percent format the canvas zoom.",
+      "roles": [
+        "input.number",
+        "canvas.control"
+      ],
+      "alsoFits": [
+        "action.group"
+      ],
+      "placement": [
+        "form",
+        "toolbar",
+        "canvas",
+        "titlebar",
+        "inline"
+      ],
+      "keywords": [
+        "stepper",
+        "quantity",
+        "plus minus",
+        "increment",
+        "spinner",
+        "zoom",
+        "zoom level",
+        "magnification",
+        "scale"
+      ],
+      "pairs": [
+        "field",
+        "floating-bar",
+        "menu",
+        "button"
+      ],
+      "consider": [
+        {
+          "id": "number-field",
+          "when": "the value is scrubbed or typed in an inspector and buttons are not needed"
         },
         {
-          "id": "stepper-input-stepper",
-          "title": "Number field · stepper (was StepperInput)",
-          "code": "<div className=\"grid gap-16\">\n  <div className=\"flex flex-wrap items-end gap-16\">\n    <Field label=\"Seats\"><NumberField appearance=\"stepper\" defaultValue={8} /></Field>\n    <Field label=\"Guests\"><NumberField appearance=\"stepper\" size=\"sm\" min={1} max={12} defaultValue={1} /></Field>\n    <Field label=\"Rows\"><NumberField appearance=\"stepper\" size=\"lg\" defaultValue={24} /></Field>\n  </div>\n  <div className=\"flex flex-wrap items-end gap-16\">\n    <Field label=\"Retries\" error=\"Use 5 or fewer.\"><NumberField appearance=\"stepper\" defaultValue={9} /></Field>\n    <Field label=\"Licenses\"><NumberField appearance=\"stepper\" disabled defaultValue={4} /></Field>\n  </div>\n</div>"
+          "id": "percent-field",
+          "when": "a percent is typed without buttons"
         },
         {
-          "id": "hex-input-hex",
-          "title": "Number field · hex (HexInput)",
-          "code": "<div className=\"grid w-200 gap-6\">\n  <NumberField format=\"hex\" aria-label=\"Fill\" defaultValue=\"E2763F\" />\n  <NumberField format=\"hex\" aria-label=\"Stroke\" token=\"accent/solid\" />\n  <NumberField format=\"hex\" aria-label=\"Shadow\" mixed mixedLabel=\"Mixed\" />\n  <NumberField format=\"hex\" aria-label=\"Border\" defaultValue=\"E2763\" invalid />\n  <NumberField format=\"hex\" aria-label=\"Disabled\" defaultValue=\"5F4994\" disabled />\n</div>"
+          "id": "slider",
+          "when": "the scale is set by dragging across a range"
+        }
+      ],
+      "guidance": [
+        "Pass min and max so the button at the limit disables.",
+        "For zoom, pass parsePercent and formatPercent as parse and formatValue, name the buttons with decrementLabel and incrementLabel, and use ghost in a FloatingBar.",
+        "A Fit or presets menu for zoom is your own Menu opened from a button next to the stepper."
+      ],
+      "import": "import { NumberStepper } from '@caustic/react';",
+      "exports": [
+        "NumberStepper",
+        "numberStepperVariants"
+      ],
+      "el": "div",
+      "props": {
+        "tone": {
+          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
+          "default": "neutral",
+          "required": false,
+          "description": "Status colour. States win over it.",
+          "values": [
+            "neutral",
+            "success",
+            "warning",
+            "danger",
+            "info"
+          ]
+        },
+        "variant": {
+          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
+          "default": "outline",
+          "required": false,
+          "description": "Field emphasis; unset is outline (NumberField is soft).",
+          "values": [
+            "solid",
+            "subtle",
+            "soft",
+            "outline",
+            "ghost"
+          ]
+        },
+        "size": {
+          "type": "'xs' | 'sm' | 'md' | 'lg'",
+          "default": "md",
+          "required": false,
+          "description": "Field height 32 · 36 · 40 · 44; − and + are as wide as the field is tall; the centred input is 48 / 64 / 64 / 80 wide. Type: xs small, sm and md body, lg prose.",
+          "values": [
+            "xs",
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        "value": {
+          "type": "number | null",
+          "required": false,
+          "description": "Controlled value."
+        },
+        "defaultValue": {
+          "type": "number | null",
+          "required": false,
+          "description": "Uncontrolled initial value. An empty stepper starts stepping from min."
+        },
+        "step": {
+          "type": "number",
+          "default": 1,
+          "required": false,
+          "description": "Step for the buttons and arrows (Shift ×10, Alt ×0.1)."
+        },
+        "min": {
+          "type": "number",
+          "required": false,
+          "description": "Lower clamp; disables the decrement button at the limit."
+        },
+        "max": {
+          "type": "number",
+          "required": false,
+          "description": "Upper clamp; disables the increment button at the limit."
+        },
+        "parse": {
+          "type": "(text: string) => number | null",
+          "required": false,
+          "description": "Text to value (null = syntax error). parsePercent reads \"64%\" as 64."
+        },
+        "formatValue": {
+          "type": "(value: number) => string",
+          "required": false,
+          "description": "Value to text. formatPercent writes 64 as \"64%\"."
+        },
+        "commitMode": {
+          "type": "'live' | 'release'",
+          "default": "live",
+          "required": false,
+          "description": "live: a typed value is clamped on Enter or blur. release: typed text is a draft that is reported and never clamped or dropped.",
+          "values": [
+            "live",
+            "release"
+          ]
+        },
+        "mixed": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "Differing multi-selection values: the input shows mixedLabel."
+        },
+        "mixedLabel": {
+          "type": "string",
+          "required": false,
+          "description": "Text shown (as placeholder) while mixed is true. Required whenever mixed can be true; no built-in default."
+        },
+        "reserved": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "A write is in flight or another window holds the field: read-only, focusable, aria-busy; the buttons are disabled."
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "Disables the input and the buttons: disabled fill, edge and text."
+        },
+        "invalid": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "Danger edge; dropped while disabled."
+        },
+        "decrementLabel": {
+          "type": "string",
+          "default": "Decrease",
+          "required": false,
+          "description": "aria-label of the minus button. Pass a translated or specific text (for example \"Zoom out\")."
+        },
+        "incrementLabel": {
+          "type": "string",
+          "default": "Increase",
+          "required": false,
+          "description": "aria-label of the plus button."
+        }
+      },
+      "exportProps": {
+        "NumberStepper": {
+          "commitMode": {
+            "type": "\"live\" | \"release\"",
+            "default": "live",
+            "required": false,
+            "description": "live: a typed value is clamped on Enter or blur. release: typed text is a draft that is reported and never clamped or dropped.",
+            "values": [
+              "live",
+              "release"
+            ]
+          },
+          "containerClassName": {
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          "containerProps": {
+            "type": "HTMLAttributes<HTMLElement> & { [key: `data-${string}`]: string | number | boolean | undefined; }",
+            "required": false,
+            "description": ""
+          },
+          "decrementLabel": {
+            "type": "string",
+            "default": "Decrease",
+            "required": false,
+            "description": "aria-label of the minus button. Pass a translated or specific text (for example \"Zoom out\")."
+          },
+          "defaultValue": {
+            "type": "number",
+            "required": false,
+            "description": "Uncontrolled initial value. An empty stepper starts stepping from min."
+          },
+          "disabled": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Disables the input and the buttons: disabled fill, edge and text."
+          },
+          "formatValue": {
+            "type": "(value: number) => string",
+            "required": false,
+            "description": "Value to text. formatPercent writes 64 as \"64%\"."
+          },
+          "incrementLabel": {
+            "type": "string",
+            "default": "Increase",
+            "required": false,
+            "description": "aria-label of the plus button."
+          },
+          "invalid": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Danger edge; dropped while disabled."
+          },
+          "max": {
+            "type": "number",
+            "required": false,
+            "description": "Upper clamp; disables the increment button at the limit."
+          },
+          "min": {
+            "type": "number",
+            "required": false,
+            "description": "Lower clamp; disables the decrement button at the limit."
+          },
+          "mixed": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Differing multi-selection values: the input shows mixedLabel."
+          },
+          "mixedLabel": {
+            "type": "string",
+            "required": false,
+            "description": "Text shown (as placeholder) while mixed is true. Required whenever mixed can be true; no built-in default."
+          },
+          "onDraftChange": {
+            "type": "(draft: CommittedValueDraft<number>) => void",
+            "required": false,
+            "description": ""
+          },
+          "onValueChange": {
+            "type": "(value: number) => void",
+            "required": false,
+            "description": ""
+          },
+          "parse": {
+            "type": "(text: string) => number | null",
+            "required": false,
+            "description": "Text to value (null = syntax error). parsePercent reads \"64%\" as 64."
+          },
+          "reserved": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "A write is in flight or another window holds the field: read-only, focusable, aria-busy; the buttons are disabled."
+          },
+          "size": {
+            "type": "FieldSize",
+            "default": "md",
+            "required": false,
+            "description": "Field height 32 · 36 · 40 · 44; − and + are as wide as the field is tall; the centred input is 48 / 64 / 64 / 80 wide. Type: xs small, sm and md body, lg prose.",
+            "values": [
+              "xs",
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "step": {
+            "type": "number",
+            "default": 1,
+            "required": false,
+            "description": "Step for the buttons and arrows (Shift ×10, Alt ×0.1)."
+          },
+          "tone": {
+            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+            "default": "neutral",
+            "required": false,
+            "description": "Status colour. States win over it.",
+            "values": [
+              "neutral",
+              "success",
+              "warning",
+              "danger",
+              "info"
+            ]
+          },
+          "value": {
+            "type": "number",
+            "required": false,
+            "description": "Controlled value."
+          },
+          "variant": {
+            "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
+            "default": "outline",
+            "required": false,
+            "description": "Field emphasis; unset is outline (NumberField is soft).",
+            "values": [
+              "solid",
+              "subtle",
+              "soft",
+              "outline",
+              "ghost"
+            ]
+          }
+        }
+      },
+      "variants": {
+        "tone": {
+          "values": [
+            "neutral",
+            "success",
+            "warning",
+            "danger",
+            "info"
+          ],
+          "default": "neutral",
+          "description": "Status colour: the wash of soft and subtle, the edge of solid, subtle and outline. States win over it."
+        },
+        "variant": {
+          "values": [
+            "solid",
+            "subtle",
+            "soft",
+            "outline",
+            "ghost"
+          ],
+          "default": "outline",
+          "description": "Field emphasis. outline (default) = surface face with a 1px edge, the form field. subtle = the tone fill plus a 1px tone edge. soft = the tone fill, no edge. solid = raised face with an edge. ghost = no face or edge until focus, for use inside a FloatingBar."
+        }
+      },
+      "sizes": {
+        "values": [
+          "xs",
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "md"
+      },
+      "parts": [],
+      "events": {
+        "onValueChange": {
+          "payload": "number",
+          "when": "a button or arrow step, or a committed edit changes the value"
+        },
+        "onDraftChange": {
+          "payload": "{ text: string; value: number | null; error: 'empty' | 'syntax' | 'range' | null; dirty: boolean }",
+          "when": "the text changes by typing, paste or Escape, and when a commit clears it (as NumberField)."
+        }
+      },
+      "keyboard": {
+        "ArrowUp": "+step",
+        "ArrowDown": "−step",
+        "Shift+Arrow": "×10",
+        "Enter": "commit",
+        "Escape": "revert"
+      },
+      "a11y": {
+        "labelRequired": true,
+        "notes": [
+          "The input is a spinbutton named by Field (or aria-label). The buttons are named by decrementLabel and incrementLabel (default Decrease and Increase) and stay out of the tab order: the arrow keys step.",
+          "aria-invalid is always written: \"true\" while the text is an invalid draft or invalid is set, \"false\" otherwise.",
+          "reserved sets aria-busy=\"true\" and keeps the input focusable (aria-readonly=\"true\"); disabled uses the native disabled attribute."
+        ]
+      },
+      "flags": {
+        "agent": false,
+        "floating": false,
+        "field": true
+      },
+      "uses": [
+        "field"
+      ],
+      "usedBy": [
+        "floating-bar",
+        "info"
+      ],
+      "examples": [
+        {
+          "id": "sizes-and-states",
+          "title": "Number stepper · sizes and states",
+          "code": "<div className=\"grid gap-16\">\n  <div className=\"flex flex-wrap items-end gap-16\">\n    <Field label=\"Seats\"><NumberStepper defaultValue={8} /></Field>\n    <Field label=\"Guests\"><NumberStepper size=\"sm\" min={1} max={12} defaultValue={1} /></Field>\n    <Field label=\"Rows\"><NumberStepper size=\"lg\" defaultValue={24} /></Field>\n  </div>\n  <div className=\"flex flex-wrap items-end gap-16\">\n    <Field label=\"Retries\" error=\"Use 5 or fewer.\"><NumberStepper defaultValue={9} /></Field>\n    <Field label=\"Licenses\"><NumberStepper disabled defaultValue={4} /></Field>\n  </div>\n</div>"
+        },
+        {
+          "id": "percent",
+          "title": "Number stepper · percent and zoom",
+          "code": "<div className=\"flex flex-wrap items-center gap-16\">\n  <NumberStepper size=\"xs\" variant=\"solid\" defaultValue={100} min={10} max={800} step={10} parse={parsePercent} formatValue={formatPercent} aria-label=\"Zoom\" decrementLabel=\"Zoom out\" incrementLabel=\"Zoom in\" />\n  <FloatingBar label=\"Canvas options\" size=\"md\">\n    <FloatingBarItem aria-label=\"Show grid\" icon={<Grid3x3 />} pressed />\n    <FloatingBarItem aria-label=\"Snap to grid\" icon={<Magnet />} pressed={false} />\n    <FloatingBarSeparator />\n    <NumberStepper size=\"xs\" variant=\"ghost\" defaultValue={64} min={10} max={800} step={10} parse={parsePercent} formatValue={formatPercent} aria-label=\"Zoom\" decrementLabel=\"Zoom out\" incrementLabel=\"Zoom in\" />\n  </FloatingBar>\n</div>"
         }
       ]
     },
@@ -37507,6 +37889,372 @@
           "id": "paint-well-control",
           "title": "Paint well control",
           "code": "const labels: PaintWellLabels = { well: 'Fill color', hex: 'Fill hex', alpha: 'Fill opacity', detach: 'Detach', mixed: 'Mixed' };\n\nconst hint = 'Use 3, 4, 6 or 8 hex digits.';\n\n<div className=\"flex flex-col gap-8\">\n  <PaintWell labels={labels} defaultValue={{ hex: 'E2763F', alpha: 100 }} />\n  <PaintWell labels={labels} defaultValue={{ hex: '5F4994', alpha: 40 }} />\n  <PaintWell labels={labels} token=\"accent/solid\" tokenColor=\"var(--cs-color-surface-inverse)\" />\n  <PaintWell labels={labels} mixed />\n  <PaintWell labels={labels} invalid defaultValue={{ hex: 'E2763', alpha: 100 }} message={hint} />\n</div>"
+        }
+      ]
+    },
+    "percent-field": {
+      "id": "percent-field",
+      "name": "PercentField",
+      "category": "inspector",
+      "status": "ready",
+      "intent": "A numeric field for a percent value: the text reads \"64%\" inside the input, typed with or without the sign, from 0 to 100 by default.",
+      "roles": [
+        "input.number",
+        "property.editor"
+      ],
+      "alsoFits": [
+        "input.text"
+      ],
+      "placement": [
+        "inspector",
+        "form",
+        "inline"
+      ],
+      "keywords": [
+        "percent",
+        "percentage",
+        "opacity",
+        "alpha",
+        "scale",
+        "ratio"
+      ],
+      "pairs": [
+        "number-field",
+        "slider",
+        "property-stack",
+        "number-stepper"
+      ],
+      "consider": [
+        {
+          "id": "number-field",
+          "when": "the unit is shown after the input (px, °, ms) or the value is not a percent"
+        },
+        {
+          "id": "number-stepper",
+          "when": "the percent changes with − and + buttons, such as zoom"
+        },
+        {
+          "id": "slider",
+          "when": "the share is easier to judge by position than by number"
+        }
+      ],
+      "guidance": [
+        "The value is the percent itself: 64 means \"64%\". Pass min and max for another range."
+      ],
+      "import": "import { PercentField } from '@caustic/react';",
+      "exports": [
+        "PercentField",
+        "formatPercent",
+        "parsePercent"
+      ],
+      "el": "div",
+      "props": {
+        "tone": {
+          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
+          "default": "neutral",
+          "required": false,
+          "description": "Status colour. States win over it.",
+          "values": [
+            "neutral",
+            "success",
+            "warning",
+            "danger",
+            "info"
+          ]
+        },
+        "variant": {
+          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
+          "default": "soft",
+          "required": false,
+          "description": "Field emphasis.",
+          "values": [
+            "solid",
+            "subtle",
+            "soft",
+            "outline",
+            "ghost"
+          ]
+        },
+        "size": {
+          "type": "'xs' | 'sm' | 'md' | 'lg'",
+          "default": "md",
+          "required": false,
+          "description": "Field height 32 · 36 · 40 · 44.",
+          "values": [
+            "xs",
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        "value": {
+          "type": "number | null",
+          "required": false,
+          "description": "The percent as a number: 64 is \"64%\"."
+        },
+        "defaultValue": {
+          "type": "number | null",
+          "required": false,
+          "description": "Uncontrolled initial value."
+        },
+        "min": {
+          "type": "number",
+          "default": 0,
+          "required": false,
+          "description": "Lower clamp."
+        },
+        "max": {
+          "type": "number",
+          "default": 100,
+          "required": false,
+          "description": "Upper clamp."
+        },
+        "step": {
+          "type": "number",
+          "default": 1,
+          "required": false,
+          "description": "Step for arrows and scrub (Shift ×10, Alt ×0.1)."
+        },
+        "label": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional scrub handle."
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "Not editable: disabled fill and text."
+        },
+        "invalid": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "Danger edge; dropped while disabled."
+        }
+      },
+      "exportProps": {
+        "PercentField": {
+          "commitMode": {
+            "type": "\"live\" | \"release\"",
+            "required": false,
+            "description": "",
+            "values": [
+              "live",
+              "release"
+            ]
+          },
+          "containerClassName": {
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          "containerProps": {
+            "type": "NumberFieldContainerProps",
+            "required": false,
+            "description": ""
+          },
+          "data-slot": {
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          "defaultValue": {
+            "type": "number",
+            "required": false,
+            "description": "Uncontrolled initial value."
+          },
+          "disabled": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Not editable: disabled fill and text."
+          },
+          "invalid": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Danger edge; dropped while disabled."
+          },
+          "label": {
+            "type": "ReactNode",
+            "required": false,
+            "description": "Optional scrub handle."
+          },
+          "locked": {
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          "max": {
+            "type": "number",
+            "default": 100,
+            "required": false,
+            "description": "Upper clamp."
+          },
+          "min": {
+            "type": "number",
+            "default": 0,
+            "required": false,
+            "description": "Lower clamp."
+          },
+          "mixed": {
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          "mixedLabel": {
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          "onDraftChange": {
+            "type": "(draft: NumberFieldDraft) => void",
+            "required": false,
+            "description": ""
+          },
+          "onPreviewChange": {
+            "type": "(value: number | null) => void",
+            "required": false,
+            "description": ""
+          },
+          "onScrubStart": {
+            "type": "() => void",
+            "required": false,
+            "description": ""
+          },
+          "onValueChange": {
+            "type": "(value: number) => void",
+            "required": false,
+            "description": ""
+          },
+          "reserved": {
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          "size": {
+            "type": "FieldSize",
+            "default": "md",
+            "required": false,
+            "description": "Field height 32 · 36 · 40 · 44.",
+            "values": [
+              "xs",
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "step": {
+            "type": "number",
+            "default": 1,
+            "required": false,
+            "description": "Step for arrows and scrub (Shift ×10, Alt ×0.1)."
+          },
+          "tone": {
+            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+            "default": "neutral",
+            "required": false,
+            "description": "Status colour. States win over it.",
+            "values": [
+              "neutral",
+              "success",
+              "warning",
+              "danger",
+              "info"
+            ]
+          },
+          "trailing": {
+            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
+            "required": false,
+            "description": ""
+          },
+          "value": {
+            "type": "number",
+            "required": false,
+            "description": "The percent as a number: 64 is \"64%\"."
+          },
+          "variant": {
+            "type": "NumberFieldVariant",
+            "default": "soft",
+            "required": false,
+            "description": "Field emphasis.",
+            "values": [
+              "solid",
+              "subtle",
+              "soft",
+              "outline",
+              "ghost"
+            ]
+          }
+        }
+      },
+      "variants": {
+        "tone": {
+          "values": [
+            "neutral",
+            "success",
+            "warning",
+            "danger",
+            "info"
+          ],
+          "default": "neutral",
+          "description": "Status colour (as NumberField)."
+        },
+        "variant": {
+          "values": [
+            "solid",
+            "subtle",
+            "soft",
+            "outline",
+            "ghost"
+          ],
+          "default": "soft",
+          "description": "Field emphasis (as NumberField)."
+        }
+      },
+      "sizes": {
+        "values": [
+          "xs",
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "md"
+      },
+      "parts": [],
+      "events": {
+        "onValueChange": {
+          "payload": "number",
+          "when": "a step, scrub or committed edit changes the value (64 for \"64%\")"
+        }
+      },
+      "keyboard": {
+        "ArrowUp": "+step",
+        "ArrowDown": "−step",
+        "Enter": "commit",
+        "Escape": "revert"
+      },
+      "a11y": {
+        "labelRequired": true,
+        "notes": [
+          "Give the input an aria-label; the scrub label is aria-hidden. The \"%\" in the text is read with the value."
+        ]
+      },
+      "flags": {
+        "agent": false,
+        "floating": false,
+        "field": true
+      },
+      "uses": [
+        "number-field"
+      ],
+      "usedBy": [],
+      "examples": [
+        {
+          "id": "states",
+          "title": "Percent field · states",
+          "code": "<div className=\"grid w-200 gap-6\">\n  <PercentField aria-label=\"Opacity\" label={<Droplet />} defaultValue={100} />\n  <PercentField aria-label=\"Fill\" label=\"F\" defaultValue={64} variant=\"outline\" />\n  <PercentField aria-label=\"Zoom\" defaultValue={150} min={10} max={800} />\n  <PercentField aria-label=\"Mixed\" label=\"M\" mixed mixedLabel=\"Mixed\" />\n  <PercentField aria-label=\"Invalid\" defaultValue={120} invalid />\n  <PercentField aria-label=\"Disabled\" defaultValue={30} disabled />\n</div>"
         }
       ]
     },
@@ -42813,8 +43561,7 @@
         "motion-timeline",
         "stroke-editor",
         "text-properties",
-        "theme-gallery",
-        "zoom-control"
+        "theme-gallery"
       ],
       "examples": [
         {
@@ -45252,7 +45999,7 @@
         {
           "id": "slider-field-variants",
           "title": "Slider · rows with a field, sizes (was SliderField)",
-          "code": "const rgbHue = 'linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)';\n\n<div className=\"grid gap-12\">\n  <Slider label=\"Opacity\" field defaultValue={72} unit=\"%\" />\n  <Slider label=\"Hue\" field defaultValue={28} max={360} unit=\"°\" variant=\"gradient\" gradient={rgbHue} thumbColor=\"hsl(28 100% 50%)\" />\n  <Slider label=\"Alpha\" field defaultValue={85} unit=\"%\" variant=\"alpha\" gradient=\"linear-gradient(90deg,transparent,#e2763f)\" />\n  <Slider label=\"Blur\" field defaultValue={24} unit=\"px\" variant=\"ruler\" />\n  <div className=\"text-caption font-semibold leading-4.5 text-text-tertiary\">Sizes</div>\n  <div className=\"flex\"><Slider aria-label=\"Small\" size=\"sm\" defaultValue={30} /></div>\n  <div className=\"flex\"><Slider aria-label=\"Medium\" defaultValue={50} /></div>\n  <div className=\"flex\"><Slider aria-label=\"Large hue\" size=\"lg\" variant=\"gradient\" max={360} defaultValue={205} gradient={rgbHue} thumbColor=\"hsl(205 100% 50%)\" /></div>\n</div>"
+          "code": "const rgbHue = 'linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)';\n\n<div className=\"grid gap-12\">\n  <Slider label=\"Opacity\" field defaultValue={72} unit=\"%\" />\n  <Slider label=\"Hue\" field defaultValue={28} max={360} unit=\"°\" variant=\"gradient\" gradient={rgbHue} thumbColor=\"hsl(28 100% 50%)\" />\n  <Slider label=\"Alpha\" field defaultValue={85} unit=\"%\" variant=\"alpha\" gradient=\"linear-gradient(90deg,transparent,#e2763f)\" />\n  <Slider label=\"Blur\" field defaultValue={24} unit=\"px\" variant=\"ruler\" />\n  <div className=\"text-caption font-semibold leading-18 text-text-tertiary\">Sizes</div>\n  <div className=\"flex\"><Slider aria-label=\"Small\" size=\"sm\" defaultValue={30} /></div>\n  <div className=\"flex\"><Slider aria-label=\"Medium\" defaultValue={50} /></div>\n  <div className=\"flex\"><Slider aria-label=\"Large hue\" size=\"lg\" variant=\"gradient\" max={360} defaultValue={205} gradient={rgbHue} thumbColor=\"hsl(205 100% 50%)\" /></div>\n</div>"
         },
         {
           "id": "step-slider-variants",
@@ -51350,7 +52097,7 @@
         {
           "id": "list-activity-activity-feed",
           "title": "Activity feed",
-          "code": "const Feed = (props: Partial<TimelineProps>) => (\n  <Timeline aria-label=\"Activity\" {...props}>\n    <TimelineItem marker={<Avatar kind=\"agent\" name=\"Caustic\" size=\"md\" />} time=\"2 minutes ago\">\n      <S>Caustic</S> applied 6 token changes to <S>Pricing / Desktop</S>\n    </TimelineItem>\n    <TimelineItem marker={<Avatar name=\"Mina\" color=\"coral\" size=\"md\" />} quote=\"Total should be bold, not the label.\" time=\"14 minutes ago\">\n      <S>Mina</S> commented on <S>Pro card</S>\n    </TimelineItem>\n    <TimelineItem icon={<UploadCloud />} time=\"1 hour ago\">\n      Published <S>v2.3</S> to orbit-pay.caustic.app\n    </TimelineItem>\n    <TimelineItem icon={<UserPlus />} time=\"Yesterday\">\n      <S>Jun</S> joined as an editor\n    </TimelineItem>\n  </Timeline>\n);\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing) * 480)]\"><Feed /></div>"
+          "code": "const Feed = (props: Partial<TimelineProps>) => (\n  <Timeline aria-label=\"Activity\" {...props}>\n    <TimelineItem marker={<Avatar kind=\"agent\" name=\"Caustic\" size=\"md\" />} time=\"2 minutes ago\">\n      <S>Caustic</S> applied 6 token changes to <S>Pricing / Desktop</S>\n    </TimelineItem>\n    <TimelineItem marker={<Avatar name=\"Mina\" color=\"coral\" size=\"md\" />} quote=\"Total should be bold, not the label.\" time=\"14 minutes ago\">\n      <S>Mina</S> commented on <S>Pro card</S>\n    </TimelineItem>\n    <TimelineItem icon={<UploadCloud />} time=\"1 hour ago\">\n      Published <S>v2.3</S> to orbit-pay.caustic.app\n    </TimelineItem>\n    <TimelineItem icon={<UserPlus />} time=\"Yesterday\">\n      <S>Jun</S> joined as an editor\n    </TimelineItem>\n  </Timeline>\n);\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing)*480)]\"><Feed /></div>"
         },
         {
           "id": "checkpoint-timeline-restore-confirm",
@@ -53971,381 +54718,6 @@
           "code": "const gridTwo = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14';\n\nconst bars = [30, 45, 38, 62, 54, 70, 88, 20];\n\nconst providers = [\n  { id: 'a', initial: 'A', name: 'Anthropic', meta: 'Claude · default', live: true },\n  { id: 'o', initial: 'O', name: 'OpenAI', meta: 'Not connected', live: false },\n];\n\nfunction Usage(props: WellCardProps) {\n  return (\n    <WellCard {...props}>\n      <WellCardHeader><CardTitle>Usage this month</CardTitle><CardMeta>Oct 2026</CardMeta></WellCardHeader>\n      <WellCardPanel>\n        <div className=\"grid gap-4\"><span className=\"font-ui text-stat tabular-nums text-text\">3,912 <small className=\"text-body font-medium leading-[inherit] tracking-normal text-text-tertiary\">rounds</small></span></div>\n        <div className=\"flex h-44 items-end gap-4\" aria-hidden>\n          {bars.map((h, i) => (\n            <i key={h + '-' + i} style={{ ['--h' as string]: `${h}%` }} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'} />\n          ))}\n        </div>\n      </WellCardPanel>\n      <WellCardFooter>\n        <CardMeta><Info />Resets Nov 1</CardMeta>\n        <CardSpacer />\n        <CardMeta href=\"#\" className=\"text-text underline\">Details</CardMeta>\n      </WellCardFooter>\n    </WellCard>\n  );\n}\n\n<div className={gridTwo}>\n  <Usage />\n  <WellCard>\n    <WellCardHeader>\n      <CardTitle>Connected providers</CardTitle>\n      <CardTrailing><IconButton size=\"xs\" label=\"Add provider\"><Plus /></IconButton></CardTrailing>\n    </WellCardHeader>\n    <WellCardPanel>\n      <div className=\"-mx-inset-regular-x\">\n        {providers.map(p => (\n          <div key={p.id} className=\"relative flex min-h-52 items-center gap-12 px-14 py-8 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-58 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle\">\n            <span aria-hidden className=\"grid size-32 flex-none place-items-center rounded-md bg-surface-muted font-ui text-body font-medium text-text\">{p.initial}</span>\n            <span className=\"grid min-w-0 flex-1 gap-px\"><b className=\"truncate font-ui text-body font-medium leading-19 text-text\">{p.name}</b><span className=\"truncate text-small font-normal leading-19 text-text-tertiary\">{p.meta}</span></span>\n            {p.live ? <Badge tone=\"success\" dot>Live</Badge> : <Button variant=\"outline\" size=\"xs\">Connect</Button>}\n          </div>\n        ))}\n      </div>\n    </WellCardPanel>\n  </WellCard>\n</div>"
         }
       ]
-    },
-    "zoom-control": {
-      "id": "zoom-control",
-      "name": "ZoomControl",
-      "category": "canvas",
-      "status": "ready",
-      "intent": "Zoom out, the current zoom level and zoom in, as one capsule for the canvas, a floating bar or the titlebar.",
-      "roles": [
-        "canvas.control"
-      ],
-      "alsoFits": [
-        "input.number",
-        "action.group"
-      ],
-      "placement": [
-        "canvas",
-        "toolbar",
-        "titlebar",
-        "overlay"
-      ],
-      "keywords": [
-        "magnification",
-        "scale",
-        "fit to screen",
-        "zoom level",
-        "percentage",
-        "zoom to fit"
-      ],
-      "pairs": [
-        "floating-bar",
-        "menu",
-        "segmented-control",
-        "button"
-      ],
-      "consider": [
-        {
-          "id": "number-field",
-          "when": "people type an exact scale value in a form or inspector"
-        },
-        {
-          "id": "slider",
-          "when": "the scale is set by dragging across a range"
-        }
-      ],
-      "guidance": [
-        "Use variant=\"ghost\" inside a FloatingBar so it drops its own surface and shadow.",
-        "With readout=\"menu\", open your own Menu from the level (Fit all, Fit selection, 100%)."
-      ],
-      "import": "import { ZoomControl } from '@caustic/react';",
-      "exports": [
-        "ZoomControl",
-        "zoomControlVariants"
-      ],
-      "el": "div",
-      "props": {
-        "value": {
-          "type": "string",
-          "required": true,
-          "description": "The formatted zoom level."
-        },
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Common prop. Status colour of the zoom value; subtle also draws the tone edge (see variants).",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
-        "variant": {
-          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
-          "default": "solid",
-          "required": false,
-          "description": "Common prop. Capsule (see variants).",
-          "values": [
-            "solid",
-            "subtle",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
-        "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-          "default": "md",
-          "required": false,
-          "description": "Common prop. Capsule corner by radius token.",
-          "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | 'sm' | 'md' | 'lg'",
-          "required": false,
-          "description": "Common prop. Capsule elevation by D8 shadow token. Unset is md on solid, none on the other variants.",
-          "values": [
-            "none",
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
-        "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
-          "default": "md",
-          "required": false,
-          "description": "Common prop. Control height 24 / 26 / 28 / 32 (control-sm, control-inline, control-md, control-lg) for xs / sm / md / lg.",
-          "values": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
-        "readout": {
-          "type": "'menu' | 'static'",
-          "default": "menu",
-          "required": false,
-          "description": "Part behaviour, not a style axis. menu = the value is a button that opens the zoom menu; static = plain mono text.",
-          "values": [
-            "menu",
-            "static"
-          ]
-        },
-        "open": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "Part state, not a style axis. The zoom menu is open: the readout sets aria-expanded and its chevron turns up."
-        },
-        "label": {
-          "type": "string",
-          "required": true,
-          "description": "aria-label of the group (e.g. \"Zoom\"). Supplied by the consumer so it can be translated; there is no built-in default."
-        },
-        "zoomOutLabel": {
-          "type": "string",
-          "required": true,
-          "description": "aria-label of the minus button (e.g. \"Zoom out\"). No built-in default."
-        },
-        "zoomInLabel": {
-          "type": "string",
-          "required": true,
-          "description": "aria-label of the plus button (e.g. \"Zoom in\"). No built-in default."
-        }
-      },
-      "exportProps": {
-        "ZoomControl": {
-          "label": {
-            "type": "string",
-            "required": true,
-            "description": "aria-label of the group (e.g. \"Zoom\"). Supplied by the consumer so it can be translated; there is no built-in default."
-          },
-          "onReadoutClick": {
-            "type": "(event: MouseEvent<HTMLButtonElement, MouseEvent>) => void",
-            "required": false,
-            "description": ""
-          },
-          "onZoomIn": {
-            "type": "(event: MouseEvent<HTMLButtonElement, MouseEvent>) => void",
-            "required": false,
-            "description": ""
-          },
-          "onZoomOut": {
-            "type": "(event: MouseEvent<HTMLButtonElement, MouseEvent>) => void",
-            "required": false,
-            "description": ""
-          },
-          "open": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Part state, not a style axis. The zoom menu is open: the readout sets aria-expanded and its chevron turns up."
-          },
-          "radius": {
-            "type": "BlockRadius2",
-            "default": "md",
-            "required": false,
-            "description": "Common prop. Capsule corner by radius token.",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl"
-            ]
-          },
-          "readout": {
-            "type": "\"menu\" | \"static\"",
-            "default": "menu",
-            "required": false,
-            "description": "Part behaviour, not a style axis. menu = the value is a button that opens the zoom menu; static = plain mono text.",
-            "values": [
-              "menu",
-              "static"
-            ]
-          },
-          "shadow": {
-            "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
-            "required": false,
-            "description": "Common prop. Capsule elevation by D8 shadow token. Unset is md on solid, none on the other variants.",
-            "values": [
-              "none",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "size": {
-            "type": "ZoomSize",
-            "default": "md",
-            "required": false,
-            "description": "Common prop. Control height 24 / 26 / 28 / 32 (control-sm, control-inline, control-md, control-lg) for xs / sm / md / lg.",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Common prop. Status colour of the zoom value; subtle also draws the tone edge (see variants).",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
-          "value": {
-            "type": "string",
-            "required": true,
-            "description": "The formatted zoom level."
-          },
-          "variant": {
-            "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "solid",
-            "required": false,
-            "description": "Common prop. Capsule (see variants).",
-            "values": [
-              "solid",
-              "subtle",
-              "soft",
-              "outline",
-              "ghost"
-            ]
-          },
-          "zoomInLabel": {
-            "type": "string",
-            "required": true,
-            "description": "aria-label of the plus button (e.g. \"Zoom in\"). No built-in default."
-          },
-          "zoomOutLabel": {
-            "type": "string",
-            "required": true,
-            "description": "aria-label of the minus button (e.g. \"Zoom out\"). No built-in default."
-          }
-        }
-      },
-      "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Status colour of the zoom value (text ink when neutral, the specimen). subtle also draws a 1px tone edge on the capsule. The other variants keep a neutral capsule."
-        },
-        "variant": {
-          "values": [
-            "solid",
-            "subtle",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "solid",
-          "description": "Capsule, strongest first (D8). solid = raised fill (surface-raised) with the height shadow md, the default. subtle = the soft face (surface-muted) with a 1px inside edge (border). soft = the soft face. outline = transparent with a 1px border edge. ghost = no surface, no padding, no shadow, for use inside a FloatingBar (was appearance bare)."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ],
-          "default": "md",
-          "description": "Capsule corner (BlockRadius2; no full, the capsule is a container). md is the 14px toolbar corner, the default."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "sm",
-            "md",
-            "lg"
-          ],
-          "default": "md",
-          "description": "Capsule elevation (D8, floating). Unset is md on solid and none on the other variants; a value set on the prop wins."
-        }
-      },
-      "sizes": {
-        "values": [
-          "xs",
-          "sm",
-          "md",
-          "lg"
-        ],
-        "default": "md"
-      },
-      "parts": [],
-      "events": {
-        "onZoomOut": {
-          "payload": "React.MouseEvent<HTMLButtonElement>",
-          "when": "the minus button is activated"
-        },
-        "onZoomIn": {
-          "payload": "React.MouseEvent<HTMLButtonElement>",
-          "when": "the plus button is activated"
-        },
-        "onReadoutClick": {
-          "payload": "React.MouseEvent<HTMLButtonElement>",
-          "when": "the value button is activated (readout=\"menu\"); the consumer opens the zoom menu"
-        }
-      },
-      "keyboard": {
-        "Enter": "activate the focused button",
-        "Space": "activate the focused button",
-        "Tab": "moves through zoom out, the value, zoom in (inside a FloatingBar the bar roving focus applies)"
-      },
-      "a11y": {
-        "labelRequired": true,
-        "notes": [
-          "Every user-visible or announced string is a prop (label, zoomOutLabel, zoomInLabel) and there is no English default; the examples pass \"Zoom\", \"Zoom out\" and \"Zoom in\". The zoom buttons are named by those props; the readout button has aria-haspopup=\"menu\" and its text is the value. A static readout is text, not a button."
-        ]
-      },
-      "flags": {
-        "agent": false,
-        "floating": true,
-        "field": false
-      },
-      "uses": [
-        "button",
-        "menu",
-        "segmented-control"
-      ],
-      "usedBy": [
-        "floating-bar",
-        "info"
-      ],
-      "examples": [
-        {
-          "id": "breakpoints-and-zoom",
-          "title": "Breakpoints & zoom",
-          "code": "<>\n  <div className=\"flex flex-wrap items-center gap-8\">\n    <SegmentedControl aria-label=\"Breakpoint\" defaultValue=\"1280\">\n      <SegmentedControlItem value=\"1440\" icon={<Monitor />}>1440</SegmentedControlItem>\n      <SegmentedControlItem value=\"1280\" icon={<Laptop />}>1280</SegmentedControlItem>\n      <SegmentedControlItem value=\"834\" icon={<Tablet />}>834</SegmentedControlItem>\n      <SegmentedControlItem value=\"390\" icon={<Smartphone />}>390</SegmentedControlItem>\n    </SegmentedControl>\n  </div>\n  <div className=\"flex flex-wrap items-center gap-8\">\n    <ZoomControl value=\"64%\" variant=\"solid\" readout=\"static\" size=\"sm\" label=\"Zoom\" zoomOutLabel=\"Zoom out\" zoomInLabel=\"Zoom in\" />\n    <Button variant=\"outline\" radius=\"full\" size=\"sm\" iconStart={<Play />}>Preview</Button>\n  </div>\n</>"
-        }
-      ]
     }
   },
   "recipes": {
@@ -54604,7 +54976,7 @@
           ],
           "suggested": [
             "floating-bar",
-            "zoom-control",
+            "number-stepper",
             "tooltip"
           ]
         },
@@ -54706,7 +55078,7 @@
             "floating-bar",
             "button",
             "canvas-hint",
-            "zoom-control"
+            "number-stepper"
           ]
         },
         {

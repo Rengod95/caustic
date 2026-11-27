@@ -6,7 +6,7 @@ export default defineEntry({
   roles: ['navigation.global', 'layout.structure'],
   placement: ['titlebar', 'start', 'stage', 'end', 'overlay'],
   keywords: ['window frame', 'workbench', 'scaffold', 'app layout', 'chrome', 'shell'],
-  pairs: ['side-panel', 'resize-handle', 'scroll-area', 'list-navigation', 'zoom-control', 'floating-bar'],
+  pairs: ['side-panel', 'resize-handle', 'scroll-area', 'list-navigation', 'number-stepper', 'floating-bar'],
   consider: [
   ],
   guidance: [

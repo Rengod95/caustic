@@ -6,14 +6,16 @@ export default defineEntry({
   roles: ['input.number', 'property.editor'],
   alsoFits: ['input.text'],
   placement: ['inspector', 'form', 'toolbar', 'inline'],
-  keywords: ['numeric input', 'scrubber', 'spinner', 'stepper', 'quantity', 'dimension', 'spin button'],
+  keywords: ['numeric input', 'scrubber', 'spinner', 'dimension', 'spin button'],
   pairs: ['inspector-panel', 'position-size', 'slider', 'field'],
   consider: [
     { id: 'slider', when: 'a bounded range is easier to judge by position than by number' },
+    { id: 'number-stepper', when: 'a small quantity is changed with − and + buttons, as in a form' },
+    { id: 'percent-field', when: 'the value is a percent that should read with its sign inside the input' },
     { id: 'input', when: 'the digits are free text such as a phone number or an ID' },
   ],
   guidance: [
     'Use commitMode "release" in editors so one scrub or drag commits once and makes one undo step.',
-    'For small whole-number quantities in forms, use appearance="stepper".',
+    'Show a unit after the value with unit (px, °, ms); for a % shown inside the text use PercentField.',
   ],
 });

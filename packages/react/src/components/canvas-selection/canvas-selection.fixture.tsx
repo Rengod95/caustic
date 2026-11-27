@@ -8,9 +8,10 @@ import { CanvasArtboard } from '../canvas-artboard/index.ts';
 import { CanvasGuide } from '../canvas-guide/index.ts';
 import { CanvasHint, CanvasHintItem } from '../canvas-hint/index.ts';
 import { CanvasRuler } from '../canvas-ruler/index.ts';
+import { NumberStepper } from '../number-stepper/index.ts';
+import { formatPercent, parsePercent } from '../percent-field/index.ts';
 import { FloatingBar, FloatingBarItem, FloatingBarSeparator } from '../floating-bar/index.ts';
 import { FrameLabel } from '../frame-label/index.ts';
-import { ZoomControl } from '../zoom-control/index.ts';
 import { CanvasSelection, type CanvasSelectionProps } from './canvas-selection.tsx';
 
 const marksH = Array.from({ length: 9 }, (_, i) => ({ at: 80 + i * 100, label: String(i * 100) }));
@@ -55,7 +56,7 @@ export default defineFixture({
         <CanvasSelection mode="marquee" rect={{ left: 700, top: 250, width: 120, height: 90 }} />
         <CanvasSelection mode="draw" label="150 × 96" rect={{ left: 720, top: 84, width: 150, height: 96 }} />
         <div className="absolute top-34 right-14 z-20">
-          <ZoomControl value="100%" label="Zoom" zoomOutLabel="Zoom out" zoomInLabel="Zoom in" />
+          <NumberStepper variant="solid" size="xs" defaultValue={100} min={10} max={800} step={10} parse={parsePercent} formatValue={formatPercent} aria-label="Zoom" decrementLabel="Zoom out" incrementLabel="Zoom in" />
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-14 z-20 flex justify-center">
           <CanvasHint>

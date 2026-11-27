@@ -21,7 +21,7 @@ export default defineRecipe({
       placement: 'overlay',
       purpose: 'Floating review tools: comment, compare, zoom.',
       roles: ['canvas.control'],
-      suggested: ['floating-bar', 'zoom-control', 'tooltip'],
+      suggested: ['floating-bar', 'number-stepper', 'tooltip'],
     },
     {
       placement: 'end',

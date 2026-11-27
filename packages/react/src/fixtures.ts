@@ -83,9 +83,11 @@ import motionTimeline from './components/motion-timeline/motion-timeline.fixture
 import nodeGraph from './components/node-graph/node-graph.fixture.tsx';
 import noticeCard from './components/notice-card/notice-card.fixture.tsx';
 import numberField from './components/number-field/number-field.fixture.tsx';
+import numberStepper from './components/number-stepper/number-stepper.fixture.tsx';
 import otpInput from './components/otp-input/otp-input.fixture.tsx';
 import pagination from './components/pagination/pagination.fixture.tsx';
 import paintWell from './components/paint-well/paint-well.fixture.tsx';
+import percentField from './components/percent-field/percent-field.fixture.tsx';
 import pickerTrigger from './components/picker-trigger/picker-trigger.fixture.tsx';
 import plan from './components/plan/plan.fixture.tsx';
 import policyFindings from './components/policy-findings/policy-findings.fixture.tsx';
@@ -130,7 +132,6 @@ import tokenGraph from './components/token-graph/token-graph.fixture.tsx';
 import toolCall from './components/tool-call/tool-call.fixture.tsx';
 import tooltip from './components/tooltip/tooltip.fixture.tsx';
 import wellCard from './components/well-card/well-card.fixture.tsx';
-import zoomControl from './components/zoom-control/zoom-control.fixture.tsx';
 
 export const fixtures: Record<string, Fixture> = {
   'accordion': accordion,
@@ -216,9 +217,11 @@ export const fixtures: Record<string, Fixture> = {
   'node-graph': nodeGraph,
   'notice-card': noticeCard,
   'number-field': numberField,
+  'number-stepper': numberStepper,
   'otp-input': otpInput,
   'pagination': pagination,
   'paint-well': paintWell,
+  'percent-field': percentField,
   'picker-trigger': pickerTrigger,
   'plan': plan,
   'policy-findings': policyFindings,
@@ -263,5 +266,4 @@ export const fixtures: Record<string, Fixture> = {
   'tool-call': toolCall,
   'tooltip': tooltip,
   'well-card': wellCard,
-  'zoom-control': zoomControl,
 };

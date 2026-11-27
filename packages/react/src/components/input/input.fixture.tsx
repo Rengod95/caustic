@@ -3,7 +3,7 @@ import { defineFixture } from '../../lib/fixture.ts';
 import { Field } from '../field/field.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { Kbd } from '../kbd/kbd.tsx';
-import { NumberField } from '../number-field/number-field.tsx';
+import { NumberStepper } from '../number-stepper/number-stepper.tsx';
 import { Textarea } from '../textarea/textarea.tsx';
 import { Input } from './input.tsx';
 
@@ -34,7 +34,7 @@ export default defineFixture({
           <Input defaultValue="button" prefix={<Search className="size-icon-sm" />} suffix={<><IconButton label="Clear" size="xs"><CircleX /></IconButton><Kbd>⌘K</Kbd></>} />
         </Field>
         <div className="grid grid-cols-[auto_1fr] items-end gap-16">
-          <Field label="Seats"><NumberField appearance="stepper" defaultValue={8} /></Field>
+          <Field label="Seats"><NumberStepper defaultValue={8} /></Field>
           <Field label="Budget"><Input defaultValue="2,400" prefix="$" suffix="/ month" /></Field>
         </div>
         <div className="grid gap-16">

@@ -6,7 +6,7 @@ export default defineSpec({
   category: 'canvas',
   status: 'ready',
   purpose: 'A capsule toolbar that floats over the canvas, horizontal or vertical: groups of icon tools (with a one-letter shortcut), hairline separators and a count on an item. The capsule is an opaque raised surface. A toggle that is on inverts to ink (surface-inverse); the current tool is a location (fill-selected).',
-  description: 'FloatingBar is the capsule, FloatingBarGroup a run of items, FloatingBarItem one icon button (aria-label required) and FloatingBarSeparator the 1px divider. Three sizes cover the three capsules of the specimen: the tool capsule (lg), the canvas option toggles (md) and the contextual bar above a selection (sm). orientation="vertical" stacks the same parts in a column (a tool dock along the canvas edge); only the main axis, the separator and the arrow keys change. ZoomControl and Button are composed inside it, not specified here.',
+  description: 'FloatingBar is the capsule, FloatingBarGroup a run of items, FloatingBarItem one icon button (aria-label required) and FloatingBarSeparator the 1px divider. Three sizes cover the three capsules of the specimen: the tool capsule (lg), the canvas option toggles (md) and the contextual bar above a selection (sm). orientation="vertical" stacks the same parts in a column (a tool dock along the canvas edge); only the main axis, the separator and the arrow keys change. the zoom NumberStepper and Button are composed inside it, not specified here.',
   role: 'toolbar',
   slots: [
     { name: 'root', el: 'div', role: 'toolbar', description: 'The capsule: inline-flex (a row; a column when vertical), centered, 2px gap, radius md (14), the solid raised fill, elevation md (none for a ghost). Needs an accessible name.' },
@@ -44,7 +44,7 @@ export default defineSpec({
     disabled: { type: 'boolean', default: false, description: 'FloatingBarItem prop. Native disabled.' },
     shortcut: { type: 'string', description: 'FloatingBarItem prop. The one-letter hint.' },
     icon: { type: 'ReactNode', description: 'FloatingBarItem prop. The icon.' },
-    children: { type: 'ReactNode', required: true, description: 'FloatingBarGroup, FloatingBarItem, FloatingBarSeparator, or a composed control such as ZoomControl.' },
+    children: { type: 'ReactNode', required: true, description: 'FloatingBarGroup, FloatingBarItem, FloatingBarSeparator, or a composed control such as the zoom NumberStepper.' },
   },
   events: {
     onClick: { payload: 'React.MouseEvent<HTMLButtonElement>', when: 'FloatingBarItem prop: an item is activated by pointer, Enter or Space and is not disabled' },
@@ -93,7 +93,7 @@ export default defineSpec({
       End: 'focus the last item',
       Enter: 'activate the focused item',
       Space: 'activate the focused item',
-      Tab: 'enter and leave the toolbar (roving tabindex: one tab stop; controls composed into the bar, such as ZoomControl, stay reachable with the arrow keys)',
+      Tab: 'enter and leave the toolbar (roving tabindex: one tab stop; controls composed into the bar, such as the zoom NumberStepper, stay reachable with the arrow keys)',
     },
     pointer: ['hover fills the item with fill-hover in 120ms', 'hover or keyboard focus shows the item shortcut hint (hidden at rest)', 'click activates; a toggle flips pressed'],
     scenarios: [
@@ -119,7 +119,7 @@ export default defineSpec({
   },
   policies: ['P1', 'P5', 'P6', 'P8'],
   flags: { floating: true },
-  composition: { uses: ['zoom-control', 'button'] },
+  composition: { uses: ['number-stepper', 'button'] },
   examples: [
     { id: 'tool-capsule', title: 'Tool capsule', doc: 'floating-toolbar#tool-capsule' },
     { id: 'capsule', title: 'Capsule e4', doc: 'floating-toolbar#floating-toolbar' },
@@ -128,10 +128,10 @@ export default defineSpec({
   usage: [
     'Use FloatingBar for a canvas tool strip or a bar above a selection: icon-only FloatingBarItem tools with an aria-label that names the tool and its shortcut (e.g. "Move V"), grouped by FloatingBarGroup and split by FloatingBarSeparator. Use ButtonGroup for labelled actions in a row.',
     'Size sets the item height: lg (34) for the main tool strip, md (30) for canvas option toggles, sm (28) for a bar above a selection, xs (24) for a dense dock.',
-    'Use orientation="vertical" for a tool dock along a canvas edge. Items, groups and separators stack; ZoomControl and Button are horizontal parts and are not for a vertical bar.',
+    'Use orientation="vertical" for a tool dock along a canvas edge. Items, groups and separators stack; the zoom NumberStepper and Button are horizontal parts and are not for a vertical bar.',
     'Keep the defaults (solid, neutral, radius md, shadow md) for a floating capsule. Use variant ghost when the items should float on the canvas with no surface; a ghost bar takes no shadow unless one is set.',
     'Use variant subtle instead of soft when the bar sits on a tinted surface or next to other soft faces, where the face needs a 1px boundary.',
     'Mark the current tool with active (a location, fill-selected) and a toggle that is on with pressed (ink inversion). A count (badge) takes a short number and repeats it in the aria-label.',
-    'Compose ZoomControl inside a horizontal bar with variant ghost, so the zoom sits in the capsule without a second surface.',
+    'Compose the zoom NumberStepper inside a horizontal bar with variant ghost, so the zoom sits in the capsule without a second surface.',
   ],
 });
