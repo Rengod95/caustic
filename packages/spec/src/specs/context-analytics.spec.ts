@@ -112,6 +112,6 @@ export default defineSpec({
     'The composition bar and legend name each part (Scene, Tokens, Transcript, Tools, Free). Series colours are data and do not take the tone.',
     'Use tone on the share figure only: neutral by default, warning or danger when the window is nearly full.',
     'Use soft (default) for the track. Use subtle instead of soft when the track sits on a grey or tinted surface or next to other soft tracks, so the column keeps its edge.',
-    'For one value against a limit, use Meter or Progress instead.',
+    'For one value against a limit, use Progress (kind="meter") instead.',
   ],
 });

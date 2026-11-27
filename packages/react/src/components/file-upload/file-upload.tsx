@@ -9,6 +9,7 @@ import { useFlip } from '../../hooks/use-flip.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { Button } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
+import { LoadingIndicator } from '../loading-indicator/loading-indicator.tsx';
 import { Progress } from '../progress/progress.tsx';
 import { dropzoneIconVariants, dropzoneVariants, fileItemIconVariants, fileItemVariants, fileUploadVariants } from './file-upload.variants.ts';
 
@@ -122,7 +123,9 @@ export function FileUpload({
               <span data-slot="file-upload-item-icon" aria-hidden className={fileItemIconVariants({ status: f.status })}>{rowIcon(f)}</span>
               <div data-slot="file-upload-item-text" className="grid min-w-0 gap-4">
                 <b data-slot="file-upload-item-name" className="truncate text-body font-medium">{f.name}</b>
-                {f.status === 'uploading' && <Progress data-slot="file-upload-item-progress" value={f.progress} aria-label={`Uploading ${f.name}`} />}
+                {f.status === 'uploading' && (f.progress === undefined
+                  ? <LoadingIndicator data-slot="file-upload-item-progress" label={`Uploading ${f.name}`} />
+                  : <Progress data-slot="file-upload-item-progress" value={f.progress} aria-label={`Uploading ${f.name}`} />)}
                 {f.description != null && <span data-slot="file-upload-item-meta" className={cn('text-caption', f.status === 'error' ? 'text-danger-text' : f.status === 'warning' ? 'text-warning-text' : 'text-text-tertiary')}>{f.description}</span>}
               </div>
               {f.status === 'uploading' ? (

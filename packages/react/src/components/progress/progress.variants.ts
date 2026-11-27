@@ -1,8 +1,8 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
 
-// Progress on foundation 2.0 (FOUNDATION 색·깊이, D8). layout is the inner shape: bar (horizontal track) or ring (the former
-// Spinner). tone is the status colour of the fill; neutral is the ink (surface-inverse), so ordinary progress is ink and
+// Progress on foundation 2.0 (FOUNDATION 색·깊이, D8): a known amount only (busy work with no amount is LoadingIndicator; the former
+// Meter is kind="meter"). layout is the inner shape: bar (horizontal track) or ring. tone is the status colour of the fill; neutral is the ink (surface-inverse), so ordinary progress is ink and
 // only finished, at-risk and failed work takes a status colour. variant is the track: solid = fill-pressed with a 1px
 // border-subtle edge on a bar (shadow-edge, the resting depth cue); subtle = the soft track plus a 1px inside edge in the tone (border for neutral); soft = the tone wash (surface-muted for neutral);
 // outline = the tone edge on a bar, or the tone edge as the ring track, no fill; ghost = no track. The fill keeps the
@@ -49,7 +49,6 @@ export const progressVariants = cva('relative overflow-hidden', {
 export const progressIndicator = cva('block h-full w-(--cs-progress) rounded-[inherit] transition-[width] duration-base ease-standard', {
   variants: {
     tone: { neutral: 'bg-surface-inverse', success: 'bg-success-solid', warning: 'bg-warning-solid', danger: 'bg-danger-solid', info: 'bg-info-solid' },
-    indeterminate: { true: 'w-[35%] animate-indeterminate', false: '' },
   },
 });
 
@@ -80,30 +79,14 @@ export const progressRingTrack = cva('absolute inset-0 rounded-[inherit] border-
   ],
 });
 
-// Ring arc: neutral = the ink (surface-inverse), a hue = its status solid. Determinate is the whole ring masked clockwise from
-// 12 o'clock to the value (the mask only reads alpha; the colour var is any opaque token). The value is the registered
-// --cs-progress, so a change sweeps the arc (duration-base) instead of jumping. Indeterminate has no arc: the indicator is a
-// centred DotOrb (connecting, live; see progress.tsx) in the text colour set here (neutral is the ink, so no class).
-export const progressRingIndicator = cva('absolute inset-0 rounded-[inherit] border-solid', {
+// Ring arc: neutral = the ink (surface-inverse), a hue = its status solid. The whole ring is masked clockwise from 12 o'clock to the
+// value (the mask only reads alpha; the colour var is any opaque token). The value is the registered --cs-progress, so a change
+// sweeps the arc (duration-base) instead of jumping.
+export const progressRingIndicator = cva('absolute inset-0 rounded-[inherit] border-solid [mask-image:conic-gradient(var(--cs-color-surface-inverse)_var(--cs-progress),transparent_0)] transition-[--cs-progress] duration-base ease-standard', {
   variants: {
     size: { xs: 'border-[1.5px]', sm: 'border-[1.5px]', md: 'border-2', lg: 'border-2' },
-    tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-    indeterminate: {
-      true: 'grid place-items-center border-transparent',
-      false: '[mask-image:conic-gradient(var(--cs-color-surface-inverse)_var(--cs-progress),transparent_0)] transition-[--cs-progress] duration-base ease-standard',
-    },
+    tone: { neutral: 'border-surface-inverse', success: 'border-success-solid', warning: 'border-warning-solid', danger: 'border-danger-solid', info: 'border-info-solid' },
   },
-  compoundVariants: [
-    { indeterminate: true, tone: 'success', className: 'text-success-solid' },
-    { indeterminate: true, tone: 'warning', className: 'text-warning-solid' },
-    { indeterminate: true, tone: 'danger', className: 'text-danger-solid' },
-    { indeterminate: true, tone: 'info', className: 'text-info-solid' },
-    { indeterminate: false, tone: 'neutral', className: 'border-surface-inverse' },
-    { indeterminate: false, tone: 'success', className: 'border-success-solid' },
-    { indeterminate: false, tone: 'warning', className: 'border-warning-solid' },
-    { indeterminate: false, tone: 'danger', className: 'border-danger-solid' },
-    { indeterminate: false, tone: 'info', className: 'border-info-solid' },
-  ],
 });
 
 export type ProgressVariantProps = VariantProps<typeof progressVariants>;

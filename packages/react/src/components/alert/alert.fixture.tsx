@@ -1,5 +1,6 @@
 import { defineFixture } from '../../lib/fixture.ts';
 import { Button } from '../button/button.tsx';
+import { LoadingIndicator } from '../loading-indicator/loading-indicator.tsx';
 import { Progress } from '../progress/progress.tsx';
 import { Skeleton } from '../skeleton/skeleton.tsx';
 import { Alert, type AlertProps } from './alert.tsx';
@@ -56,7 +57,7 @@ export default defineFixture({
         <Alert tone="info">Theme changes apply to all 3 themes.</Alert>
         <div className="flex flex-col gap-8">
           <Progress aria-label="Upload" value={64} />
-          <Progress aria-label="Processing" indeterminate />
+          <LoadingIndicator label="Processing" />
           <Progress aria-label="Done" value={100} />
         </div>
         <div className="flex flex-nowrap items-center gap-10">

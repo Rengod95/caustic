@@ -76,9 +76,9 @@ import list from './components/list/list.fixture.tsx';
 import listDescription from './components/list-description/list-description.fixture.tsx';
 import listNavigation from './components/list-navigation/list-navigation.fixture.tsx';
 import listRowButton from './components/list-row-button/list-row-button.fixture.tsx';
+import loadingIndicator from './components/loading-indicator/loading-indicator.fixture.tsx';
 import menu from './components/menu/menu.fixture.tsx';
 import message from './components/message/message.fixture.tsx';
-import meter from './components/meter/meter.fixture.tsx';
 import motionTimeline from './components/motion-timeline/motion-timeline.fixture.tsx';
 import nodeGraph from './components/node-graph/node-graph.fixture.tsx';
 import noticeCard from './components/notice-card/notice-card.fixture.tsx';
@@ -109,7 +109,6 @@ import sidePanel from './components/side-panel/side-panel.fixture.tsx';
 import skeleton from './components/skeleton/skeleton.fixture.tsx';
 import slider from './components/slider/slider.fixture.tsx';
 import stackRow from './components/stack-row/stack-row.fixture.tsx';
-import statusDot from './components/status-dot/status-dot.fixture.tsx';
 import stepper from './components/stepper/stepper.fixture.tsx';
 import strokeEditor from './components/stroke-editor/stroke-editor.fixture.tsx';
 import suggestions from './components/suggestions/suggestions.fixture.tsx';
@@ -209,9 +208,9 @@ export const fixtures: Record<string, Fixture> = {
   'list-description': listDescription,
   'list-navigation': listNavigation,
   'list-row-button': listRowButton,
+  'loading-indicator': loadingIndicator,
   'menu': menu,
   'message': message,
-  'meter': meter,
   'motion-timeline': motionTimeline,
   'node-graph': nodeGraph,
   'notice-card': noticeCard,
@@ -242,7 +241,6 @@ export const fixtures: Record<string, Fixture> = {
   'skeleton': skeleton,
   'slider': slider,
   'stack-row': stackRow,
-  'status-dot': statusDot,
   'stepper': stepper,
   'stroke-editor': strokeEditor,
   'suggestions': suggestions,

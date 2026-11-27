@@ -120,8 +120,7 @@
       "components": [
         "badge",
         "chip",
-        "kbd",
-        "status-dot"
+        "kbd"
       ]
     },
     "display.identity": {
@@ -136,7 +135,7 @@
         "card-stat",
         "context-analytics",
         "contrast-insight",
-        "meter"
+        "progress"
       ]
     },
     "display.data": {
@@ -192,6 +191,7 @@
     "feedback.progress": {
       "description": "Show that something is loading, running or partly done.",
       "components": [
+        "loading-indicator",
         "plan",
         "progress",
         "skeleton",
@@ -360,7 +360,6 @@
         "activity-tree",
         "code-realization",
         "plan",
-        "stepper",
         "timeline"
       ]
     },
@@ -611,8 +610,8 @@
         "icon-button",
         "input",
         "kbd",
+        "loading-indicator",
         "menu",
-        "meter",
         "number-field",
         "picker-trigger",
         "popover",
@@ -703,6 +702,7 @@
         "code-realization",
         "composer",
         "contrast-insight",
+        "loading-indicator",
         "message",
         "notice-card",
         "plan",
@@ -778,8 +778,8 @@
         "icon-button",
         "link-card",
         "list-description",
+        "loading-indicator",
         "menu",
-        "meter",
         "pagination",
         "plan",
         "policy-findings",
@@ -791,7 +791,6 @@
         "separator",
         "skeleton",
         "stack-row",
-        "status-dot",
         "stepper",
         "switch",
         "textarea",
@@ -822,7 +821,7 @@
         "link-card",
         "list",
         "list-description",
-        "meter",
+        "loading-indicator",
         "node-graph",
         "notice-card",
         "otp-input",
@@ -832,7 +831,6 @@
         "section-header",
         "separator",
         "skeleton",
-        "status-dot",
         "stepper",
         "table",
         "tabs",
@@ -855,11 +853,10 @@
         "hex-input",
         "input",
         "kbd",
-        "meter",
+        "loading-indicator",
         "number-field",
         "progress",
         "separator",
-        "status-dot",
         "tooltip"
       ]
     }
@@ -3365,7 +3362,7 @@
         {
           "id": "feedback",
           "title": "Alerts, progress, skeleton",
-          "code": "<>\n  <Alert tone=\"warning\" action={<Button variant=\"ghost\" size=\"xs\">Fix</Button>}>\n    <b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 to 1.\n  </Alert>\n  <Alert tone=\"info\">Theme changes apply to all 3 themes.</Alert>\n  <div className=\"flex flex-col gap-8\">\n    <Progress aria-label=\"Upload\" value={64} />\n    <Progress aria-label=\"Processing\" indeterminate />\n    <Progress aria-label=\"Done\" value={100} />\n  </div>\n  <div className=\"flex flex-nowrap items-center gap-10\">\n    <Skeleton width={32} height={32} radius=\"md\" />\n    <div className=\"flex flex-1 flex-col gap-6\">\n      <Skeleton height={10} width=\"70%\" />\n      <Skeleton height={10} width=\"45%\" />\n    </div>\n  </div>\n</>"
+          "code": "<>\n  <Alert tone=\"warning\" action={<Button variant=\"ghost\" size=\"xs\">Fix</Button>}>\n    <b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 to 1.\n  </Alert>\n  <Alert tone=\"info\">Theme changes apply to all 3 themes.</Alert>\n  <div className=\"flex flex-col gap-8\">\n    <Progress aria-label=\"Upload\" value={64} />\n    <LoadingIndicator label=\"Processing\" />\n    <Progress aria-label=\"Done\" value={100} />\n  </div>\n  <div className=\"flex flex-nowrap items-center gap-10\">\n    <Skeleton width={32} height={32} radius=\"md\" />\n    <div className=\"flex flex-1 flex-col gap-6\">\n      <Skeleton height={10} width=\"70%\" />\n      <Skeleton height={10} width=\"45%\" />\n    </div>\n  </div>\n</>"
         },
         {
           "id": "alert-ghost",
@@ -11208,7 +11205,7 @@
         {
           "id": "stat-card",
           "title": "Stat card",
-          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 260)),1fr))] items-start gap-14';\n\n<div className={grid}>\n  <CardStat\n    label=\"Published views\" value=\"48,210\" delta=\"12.4%\" deltaNote=\"vs last week\"\n    trend={[6, 8, 7, 12, 11, 16, 14, 20, 19, 25, 27]} trendLabel=\"Views trend, rising\"\n  />\n  <CardStat label=\"Contrast issues\" value=\"0\" unit=\"of 96\" delta=\"3 fixed\" deltaDirection=\"down\" deltaNote=\"today\" />\n  <CardStat\n    label={<><span className=\"inline-flex h-18 items-center\"><DotOrb state=\"working\" tone=\"ink\" kind=\"progress\" size={12} /></span>Agent rounds</>}\n    value=\"3,912\" tone=\"danger\" delta=\"18%\" deltaNote=\"over budget pace\"\n  >\n    <CardFooter footer=\"divided\">\n      <CardMeta>Limit 5,000</CardMeta>\n      <CardSpacer />\n      <Button variant=\"ghost\" size=\"xs\">Set limit</Button>\n    </CardFooter>\n  </CardStat>\n</div>"
+          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14';\n\n<div className={grid}>\n  <CardStat\n    label=\"Published views\" value=\"48,210\" delta=\"12.4%\" deltaNote=\"vs last week\"\n    trend={[6, 8, 7, 12, 11, 16, 14, 20, 19, 25, 27]} trendLabel=\"Views trend, rising\"\n  />\n  <CardStat label=\"Contrast issues\" value=\"0\" unit=\"of 96\" delta=\"3 fixed\" deltaDirection=\"down\" deltaNote=\"today\" />\n  <CardStat\n    label={<><span className=\"inline-flex h-18 items-center\"><DotOrb state=\"working\" tone=\"ink\" kind=\"progress\" size={12} /></span>Agent rounds</>}\n    value=\"3,912\" tone=\"danger\" delta=\"18%\" deltaNote=\"over budget pace\"\n  >\n    <CardFooter footer=\"divided\">\n      <CardMeta>Limit 5,000</CardMeta>\n      <CardSpacer />\n      <Button variant=\"ghost\" size=\"xs\">Set limit</Button>\n    </CardFooter>\n  </CardStat>\n</div>"
         }
       ]
     },
@@ -12026,7 +12023,7 @@
         {
           "id": "oklch",
           "title": "Channel sliders · OKLCH",
-          "code": "<ChannelSlider\n  className=\"gap-14\"\n  defaultValue={{ l: 0.66, c: 0.17, h: 42 }}\n  note={<span className=\"block leading-4.25\">각 트랙은 다른 두 채널을 고정한 채 해당 채널만 바꾼 실제 색 범위를 그립니다. sRGB 밖으로 나가는 구간은 브라우저가 매핑합니다.</span>}\n/>"
+          "code": "<ChannelSlider\n  className=\"gap-14\"\n  defaultValue={{ l: 0.66, c: 0.17, h: 42 }}\n  note={<span className=\"block leading-17\">각 트랙은 다른 두 채널을 고정한 채 해당 채널만 바꾼 실제 색 범위를 그립니다. sRGB 밖으로 나가는 구간은 브라우저가 매핑합니다.</span>}\n/>"
         },
         {
           "id": "hsl-space",
@@ -24121,6 +24118,7 @@
       "uses": [
         "button",
         "icon-button",
+        "loading-indicator",
         "progress"
       ],
       "usedBy": [],
@@ -32398,7 +32396,7 @@
         {
           "id": "description-list",
           "title": "Description list",
-          "code": "const theme = <Badge mono size=\"md\" swatch=\"var(--cs-accent-6)\">Lagoon</Badge>;\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing) * 480)] py-[1em] text-body\">\n  <ListDescription>\n    <ListDescriptionRow term=\"Workspace ID\" mono copyValue=\"ws_8f2a91c4\">ws_8f2a91c4</ListDescriptionRow>\n    <ListDescriptionRow term=\"Plan\">Team · billed yearly</ListDescriptionRow>\n    <ListDescriptionRow term=\"Default theme\">{theme}</ListDescriptionRow>\n    <ListDescriptionRow term=\"Created\">Mar 14, 2026 by Mina Kang</ListDescriptionRow>\n  </ListDescription>\n</div>"
+          "code": "const theme = <Badge mono size=\"md\" swatch=\"var(--cs-accent-6)\">Lagoon</Badge>;\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing)*480)] py-[1em] text-body\">\n  <ListDescription>\n    <ListDescriptionRow term=\"Workspace ID\" mono copyValue=\"ws_8f2a91c4\">ws_8f2a91c4</ListDescriptionRow>\n    <ListDescriptionRow term=\"Plan\">Team · billed yearly</ListDescriptionRow>\n    <ListDescriptionRow term=\"Default theme\">{theme}</ListDescriptionRow>\n    <ListDescriptionRow term=\"Created\">Mar 14, 2026 by Mina Kang</ListDescriptionRow>\n  </ListDescription>\n</div>"
         }
       ]
     },
@@ -33069,12 +33067,12 @@
         {
           "id": "navigation-list",
           "title": "Navigation list",
-          "code": "const projectsSub = (\n  <>\n    <ListNavigationSubItem href=\"#orbit-pay\">Orbit Pay</ListNavigationSubItem>\n    <ListNavigationSubItem href=\"#field-notes\">Field Notes</ListNavigationSubItem>\n  </>\n);\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing) * 260)]\">\n  <ListNavigation aria-label=\"Workspace\">\n    <ListNavigationGroup>\n      <ListNavigationItem icon={<House />} current>Home</ListNavigationItem>\n      <ListNavigationItem icon={<MessageSquare />} count={3} hot>Sessions</ListNavigationItem>\n      <ListNavigationItem icon={<Folder />} defaultExpanded sub={projectsSub}>Projects</ListNavigationItem>\n      <ListNavigationItem icon={<SwatchBook />} count={128}>Themes</ListNavigationItem>\n    </ListNavigationGroup>\n    <ListNavigationGroup heading=\"Library\" headingAction={<IconButton size=\"xs\" label=\"Add\"><Plus /></IconButton>}>\n      <ListNavigationItem icon={<Component />} count={42}>Components</ListNavigationItem>\n      <ListNavigationItem icon={<Image />} count={310}>Assets</ListNavigationItem>\n    </ListNavigationGroup>\n  </ListNavigation>\n</div>"
+          "code": "const projectsSub = (\n  <>\n    <ListNavigationSubItem href=\"#orbit-pay\">Orbit Pay</ListNavigationSubItem>\n    <ListNavigationSubItem href=\"#field-notes\">Field Notes</ListNavigationSubItem>\n  </>\n);\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing)*260)]\">\n  <ListNavigation aria-label=\"Workspace\">\n    <ListNavigationGroup>\n      <ListNavigationItem icon={<House />} current>Home</ListNavigationItem>\n      <ListNavigationItem icon={<MessageSquare />} count={3} hot>Sessions</ListNavigationItem>\n      <ListNavigationItem icon={<Folder />} defaultExpanded sub={projectsSub}>Projects</ListNavigationItem>\n      <ListNavigationItem icon={<SwatchBook />} count={128}>Themes</ListNavigationItem>\n    </ListNavigationGroup>\n    <ListNavigationGroup heading=\"Library\" headingAction={<IconButton size=\"xs\" label=\"Add\"><Plus /></IconButton>}>\n      <ListNavigationItem icon={<Component />} count={42}>Components</ListNavigationItem>\n      <ListNavigationItem icon={<Image />} count={310}>Assets</ListNavigationItem>\n    </ListNavigationGroup>\n  </ListNavigation>\n</div>"
         },
         {
           "id": "nested",
           "title": "Navigation · three levels",
-          "code": "<div className=\"mx-auto w-full max-w-[calc(var(--spacing) * 260)]\">\n  <ListNavigation aria-label=\"Workspace\">\n    <ListNavigationGroup>\n      <ListNavigationItem icon={<House />}>Home</ListNavigationItem>\n      <ListNavigationItem\n        icon={<Folder />} defaultExpanded\n        sub={(\n          <>\n            <ListNavigationSubItem\n              defaultExpanded\n              sub={(\n                <>\n                  <ListNavigationSubItem href=\"#pricing\" current>Pricing</ListNavigationSubItem>\n                  <ListNavigationSubItem href=\"#checkout\">Checkout</ListNavigationSubItem>\n                </>\n              )}\n            >Orbit Pay</ListNavigationSubItem>\n            <ListNavigationSubItem href=\"#field-notes\">Field Notes</ListNavigationSubItem>\n          </>\n        )}\n      >Projects</ListNavigationItem>\n      <ListNavigationItem icon={<SwatchBook />} count={128}>Themes</ListNavigationItem>\n    </ListNavigationGroup>\n    <ListNavigationGroup heading=\"Library\" headingAction={<IconButton size=\"xs\" label=\"Add\"><Plus /></IconButton>}>\n      <ListNavigationItem icon={<Component />} count={42}>Components</ListNavigationItem>\n    </ListNavigationGroup>\n  </ListNavigation>\n</div>"
+          "code": "<div className=\"mx-auto w-full max-w-[calc(var(--spacing)*260)]\">\n  <ListNavigation aria-label=\"Workspace\">\n    <ListNavigationGroup>\n      <ListNavigationItem icon={<House />}>Home</ListNavigationItem>\n      <ListNavigationItem\n        icon={<Folder />} defaultExpanded\n        sub={(\n          <>\n            <ListNavigationSubItem\n              defaultExpanded\n              sub={(\n                <>\n                  <ListNavigationSubItem href=\"#pricing\" current>Pricing</ListNavigationSubItem>\n                  <ListNavigationSubItem href=\"#checkout\">Checkout</ListNavigationSubItem>\n                </>\n              )}\n            >Orbit Pay</ListNavigationSubItem>\n            <ListNavigationSubItem href=\"#field-notes\">Field Notes</ListNavigationSubItem>\n          </>\n        )}\n      >Projects</ListNavigationItem>\n      <ListNavigationItem icon={<SwatchBook />} count={128}>Themes</ListNavigationItem>\n    </ListNavigationGroup>\n    <ListNavigationGroup heading=\"Library\" headingAction={<IconButton size=\"xs\" label=\"Add\"><Plus /></IconButton>}>\n      <ListNavigationItem icon={<Component />} count={42}>Components</ListNavigationItem>\n    </ListNavigationGroup>\n  </ListNavigation>\n</div>"
         },
         {
           "id": "page-list-zoom-menu-and-pages",
@@ -33085,6 +33083,213 @@
           "id": "session-list-sessions",
           "title": "Sessions (was session-list)",
           "code": "<ListNavigation aria-label=\"Sessions\" kind=\"sessions\" as=\"div\">\n  <ListNavigationGroup>\n    <ListNavigationItem status=\"running\" current meta=\"now\">Make pricing feel premium</ListNavigationItem>\n    <ListNavigationItem status=\"review\" meta=\"Review\">Dark variant for Lagoon</ListNavigationItem>\n    <ListNavigationItem status=\"failed\" meta=\"Failed\">Export checkout to React</ListNavigationItem>\n    <ListNavigationItem status=\"done\" meta=\"2h\">Onboarding empty states</ListNavigationItem>\n    <ListNavigationItem status=\"done\" meta=\"Mon\">Audit tap targets on iOS</ListNavigationItem>\n  </ListNavigationGroup>\n</ListNavigation>"
+        }
+      ]
+    },
+    "loading-indicator": {
+      "id": "loading-indicator",
+      "name": "LoadingIndicator",
+      "category": "data",
+      "status": "ready",
+      "intent": "Show that work is running when the amount is unknown: a bar with a sliding fill, or a small ring.",
+      "roles": [
+        "feedback.progress"
+      ],
+      "alsoFits": [],
+      "placement": [
+        "inline",
+        "toolbar",
+        "card",
+        "page",
+        "transcript"
+      ],
+      "keywords": [
+        "spinner",
+        "loader",
+        "loading bar",
+        "busy indicator",
+        "activity indicator",
+        "indeterminate"
+      ],
+      "pairs": [
+        "button",
+        "file-upload",
+        "alert",
+        "skeleton"
+      ],
+      "consider": [
+        {
+          "id": "progress",
+          "when": "you know how far the work has gone"
+        },
+        {
+          "id": "skeleton",
+          "when": "a region is loading and its layout is already known"
+        }
+      ],
+      "guidance": [
+        "The ring fits inline, in toolbars or while a region loads; the bar fits long tasks with no known length.",
+        "Inside a control, mark it decorative and let the control carry aria-busy."
+      ],
+      "import": "import { LoadingIndicator } from '@caustic/react';",
+      "exports": [
+        "LoadingIndicator"
+      ],
+      "el": "div",
+      "props": {
+        "layout": {
+          "type": "'bar' | 'ring'",
+          "default": "bar",
+          "required": false,
+          "description": "Horizontal bar, or compact ring.",
+          "values": [
+            "bar",
+            "ring"
+          ]
+        },
+        "tone": {
+          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
+          "default": "neutral",
+          "required": false,
+          "description": "Fill or orb colour. neutral is the ink.",
+          "values": [
+            "neutral",
+            "success",
+            "warning",
+            "danger",
+            "info"
+          ]
+        },
+        "size": {
+          "type": "'xs' | 'sm' | 'md' | 'lg'",
+          "default": "md",
+          "required": false,
+          "description": "Bar height: xs 2px, sm 4px, md size-progress-h (6px), lg 8px. Ring: xs icon-xs (12), sm icon-sm (14), md icon-lg (20), lg size-spinner-lg (28); the orb inside is xs 12, sm 14, md and lg 20.",
+          "values": [
+            "xs",
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "default": "Loading",
+          "required": false,
+          "description": "Accessible name (aria-label)."
+        },
+        "decorative": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "aria-hidden with no role; use inside a control that already says it is busy (e.g. a loading Button)."
+        }
+      },
+      "exportProps": {
+        "LoadingIndicator": {
+          "decorative": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "aria-hidden with no role; use inside a control that already says it is busy (e.g. a loading Button)."
+          },
+          "label": {
+            "type": "string",
+            "default": "Loading",
+            "required": false,
+            "description": "Accessible name (aria-label)."
+          },
+          "layout": {
+            "type": "\"bar\" | \"ring\"",
+            "default": "bar",
+            "required": false,
+            "description": "Horizontal bar, or compact ring.",
+            "values": [
+              "bar",
+              "ring"
+            ]
+          },
+          "size": {
+            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
+            "default": "md",
+            "required": false,
+            "description": "Bar height: xs 2px, sm 4px, md size-progress-h (6px), lg 8px. Ring: xs icon-xs (12), sm icon-sm (14), md icon-lg (20), lg size-spinner-lg (28); the orb inside is xs 12, sm 14, md and lg 20.",
+            "values": [
+              "xs",
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "tone": {
+            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+            "default": "neutral",
+            "required": false,
+            "description": "Fill or orb colour. neutral is the ink.",
+            "values": [
+              "neutral",
+              "success",
+              "warning",
+              "danger",
+              "info"
+            ]
+          }
+        }
+      },
+      "variants": {
+        "layout": {
+          "values": [
+            "bar",
+            "ring"
+          ],
+          "default": "bar",
+          "description": "bar = horizontal track with a sliding fill; ring = compact dotted orb for inline and control use."
+        },
+        "tone": {
+          "values": [
+            "neutral",
+            "success",
+            "warning",
+            "danger",
+            "info"
+          ],
+          "default": "neutral",
+          "description": "Colour of the fill (bar) or the orb (ring). neutral is the ink: surface-inverse on a bar, the ink orb on a ring; each status tone takes its status solid."
+        }
+      },
+      "sizes": {
+        "values": [
+          "xs",
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "md"
+      },
+      "parts": [],
+      "events": {},
+      "keyboard": {},
+      "a11y": {
+        "labelRequired": false,
+        "notes": [
+          "Named \"Loading\" unless label says otherwise; announce completion elsewhere.",
+          "Reduced motion holds the ring orb at a still frame."
+        ]
+      },
+      "flags": {
+        "agent": false,
+        "floating": false,
+        "field": false
+      },
+      "uses": [],
+      "usedBy": [
+        "file-upload"
+      ],
+      "examples": [
+        {
+          "id": "loading-indicator-ring",
+          "title": "Ring",
+          "code": "<div className=\"flex flex-wrap items-center gap-16\">\n  <LoadingIndicator layout=\"ring\" size=\"xs\" /><LoadingIndicator layout=\"ring\" size=\"sm\" /><LoadingIndicator layout=\"ring\" />\n  <LoadingIndicator layout=\"ring\" size=\"lg\" /><LoadingIndicator layout=\"ring\" tone=\"info\" /><LoadingIndicator layout=\"ring\" tone=\"danger\" />\n</div>"
         }
       ]
     },
@@ -33945,195 +34150,6 @@
           "code": "<div className=\"grid gap-12\">\n  <Message author=\"user\">Generate a dark variant of the theme. Keep the buttons recognizable.</Message>\n  <Thinking defaultOpen>Dark surfaces need the text colour to flip. Moving the fill from surface-inverse to text-inverse keeps the contrast on the surface.</Thinking>\n  <Message meta=\"Caustic · 3 tool calls · 12s\" onCopy={() => {}} onRetry={() => {}} copyLabel=\"Copy\" retryLabel=\"Retry\">\n    <p>I derived 14 tokens for dark. The fill moves from <MessageCode>surface-inverse</MessageCode> to <MessageCode>text-inverse</MessageCode>, so buttons stay recognizable and pass AA on every surface.</p>\n  </Message>\n</div>"
         }
       ]
-    },
-    "meter": {
-      "id": "meter",
-      "name": "Meter",
-      "category": "data",
-      "status": "ready",
-      "intent": "Show a bounded measurement against a limit, such as a budget spent or a quota left, with warning and danger thresholds.",
-      "roles": [
-        "display.metric"
-      ],
-      "alsoFits": [
-        "feedback.progress"
-      ],
-      "placement": [
-        "inline",
-        "toolbar",
-        "card",
-        "page"
-      ],
-      "keywords": [
-        "gauge",
-        "budget bar",
-        "quota",
-        "usage meter",
-        "limit"
-      ],
-      "pairs": [
-        "card-stat",
-        "progress"
-      ],
-      "consider": [
-        {
-          "id": "progress",
-          "when": "the bar shows work that is running, not a measurement against a limit"
-        }
-      ],
-      "guidance": [
-        "Pass high as 50% of max for a budget so half spent reads warning and the full budget reads danger.",
-        "The tone is on the bar only; keep the label and value as neutral text."
-      ],
-      "import": "import { Meter } from '@caustic/react';",
-      "exports": [
-        "Meter",
-        "meterTone"
-      ],
-      "el": "div",
-      "props": {
-        "value": {
-          "type": "number",
-          "required": false,
-          "description": "Current measurement, 0 to max."
-        },
-        "max": {
-          "type": "number",
-          "default": "100",
-          "required": false,
-          "description": "Upper bound. A value at or over max reads danger."
-        },
-        "low": {
-          "type": "number",
-          "required": false,
-          "description": "A value at or under this reads warning (a quota that is running out)."
-        },
-        "high": {
-          "type": "number",
-          "required": false,
-          "description": "A value at or over this reads warning (a budget that is half spent: pass 50% of max)."
-        },
-        "tone": {
-          "type": "'neutral' | 'warning' | 'danger'",
-          "required": false,
-          "description": "Force the bar tone; unset resolves it from value, low, high and max (common axis).",
-          "values": [
-            "neutral",
-            "warning",
-            "danger"
-          ]
-        },
-        "size": {
-          "type": "'sm' | 'md'",
-          "default": "md",
-          "required": false,
-          "description": "Bar height: sm 4px, md size-progress-h (6px).",
-          "values": [
-            "sm",
-            "md"
-          ]
-        },
-        "label": {
-          "type": "string",
-          "required": false,
-          "description": "Accessible name (aria-label)."
-        },
-        "valueText": {
-          "type": "string",
-          "required": false,
-          "description": "Human text for the value (aria-valuetext), e.g. \"6.2 of 10 hours\"."
-        }
-      },
-      "exportProps": {
-        "Meter": {
-          "high": {
-            "type": "number",
-            "required": false,
-            "description": "A value at or over this reads warning (a budget that is half spent: pass 50% of max)."
-          },
-          "label": {
-            "type": "string",
-            "required": false,
-            "description": "Accessible name (aria-label)."
-          },
-          "low": {
-            "type": "number",
-            "required": false,
-            "description": "A value at or under this reads warning (a quota that is running out)."
-          },
-          "max": {
-            "type": "number",
-            "default": "100",
-            "required": false,
-            "description": "Upper bound. A value at or over max reads danger."
-          },
-          "size": {
-            "type": "\"sm\" | \"md\"",
-            "default": "md",
-            "required": false,
-            "description": "Bar height: sm 4px, md size-progress-h (6px).",
-            "values": [
-              "sm",
-              "md"
-            ]
-          },
-          "tone": {
-            "type": "MeterTone",
-            "required": false,
-            "description": "Force the bar tone; unset resolves it from value, low, high and max (common axis).",
-            "values": [
-              "neutral",
-              "warning",
-              "danger"
-            ]
-          },
-          "value": {
-            "type": "number",
-            "required": true,
-            "description": "Current measurement, 0 to max."
-          },
-          "valueText": {
-            "type": "string",
-            "required": false,
-            "description": "Human text for the value (aria-valuetext), e.g. \"6.2 of 10 hours\"."
-          }
-        }
-      },
-      "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "warning",
-            "danger"
-          ],
-          "default": "neutral",
-          "description": "Status tone of the bar. Resolved from value and thresholds unless the tone prop forces it: value at or over max is danger; at or over high, or at or under low, is warning; otherwise neutral (ink). Colours the bar only."
-        }
-      },
-      "sizes": {
-        "values": [
-          "sm",
-          "md"
-        ],
-        "default": "md"
-      },
-      "parts": [],
-      "events": {},
-      "keyboard": {},
-      "a11y": {
-        "labelRequired": true,
-        "notes": [
-          "Colour alone never carries the tone: pass valueText that states the state in words when it matters (for example \"9 of 10 hours, near limit\")."
-        ]
-      },
-      "flags": {
-        "agent": false,
-        "floating": false,
-        "field": false
-      },
-      "uses": [],
-      "usedBy": [],
-      "examples": []
     },
     "motion-timeline": {
       "id": "motion-timeline",
@@ -37933,7 +37949,7 @@
           "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
           "default": "neutral",
           "required": false,
-          "description": "Passed to Stepper: the colour family of the live mark (neutral is ink).",
+          "description": "The colour family of the live mark (neutral is ink).",
           "values": [
             "neutral",
             "success",
@@ -37945,22 +37961,13 @@
         "live": {
           "type": "(moving: boolean) => ReactNode",
           "required": false,
-          "description": "Passed to Stepper: the now mark in a 14px box, e.g. the app's own thinking orbs; called with whether it moves. Without it the Stepper particles."
-        },
-        "variant": {
-          "type": "'checklist'",
-          "default": "checklist",
-          "required": false,
-          "description": "Fixed: Plan is always the checklist.",
-          "values": [
-            "checklist"
-          ]
+          "description": "The now mark in a 14px box, e.g. the app's own thinking orbs; called with whether it moves. Without it the default particles."
         },
         "radius": {
           "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "md",
           "required": false,
-          "description": "Passed to Stepper: card corner.",
+          "description": "Card corner by radius token.",
           "values": [
             "none",
             "xs",
@@ -37974,7 +37981,7 @@
           "type": "'none' | 'sm' | 'md' | 'lg'",
           "default": "none",
           "required": false,
-          "description": "Passed to Stepper: card elevation (replaces the hairline).",
+          "description": "Card elevation (replaces the hairline).",
           "values": [
             "none",
             "sm",
@@ -37986,7 +37993,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Passed to Stepper: step row height and type.",
+          "description": "Row height and type.",
           "values": [
             "xs",
             "sm",
@@ -38011,7 +38018,7 @@
           "live": {
             "type": "(moving: boolean) => ReactNode",
             "required": false,
-            "description": "Passed to Stepper: the now mark in a 14px box, e.g. the app's own thinking orbs; called with whether it moves. Without it the Stepper particles."
+            "description": "The now mark in a 14px box, e.g. the app's own thinking orbs; called with whether it moves. Without it the default particles."
           },
           "onRowPress": {
             "type": "(step: PlanStep, index: number) => void",
@@ -38019,10 +38026,10 @@
             "description": "Makes each row a button (e.g. jump to the turn that made the step); a step with clickable false stays plain. Without it rows are read-only."
           },
           "radius": {
-            "type": "StepperRadius",
+            "type": "PlanRadius",
             "default": "md",
             "required": false,
-            "description": "Passed to Stepper: card corner.",
+            "description": "Card corner by radius token.",
             "values": [
               "none",
               "xs",
@@ -38036,7 +38043,7 @@
             "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
             "default": "none",
             "required": false,
-            "description": "Passed to Stepper: card elevation (replaces the hairline).",
+            "description": "Card elevation (replaces the hairline).",
             "values": [
               "none",
               "sm",
@@ -38045,10 +38052,10 @@
             ]
           },
           "size": {
-            "type": "StepperSize",
+            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Passed to Stepper: step row height and type.",
+            "description": "Row height and type.",
             "values": [
               "xs",
               "sm",
@@ -38075,22 +38082,13 @@
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
             "default": "neutral",
             "required": false,
-            "description": "Passed to Stepper: the colour family of the live mark (neutral is ink).",
+            "description": "The colour family of the live mark (neutral is ink).",
             "values": [
               "neutral",
               "success",
               "warning",
               "danger",
               "info"
-            ]
-          },
-          "variant": {
-            "type": "\"checklist\"",
-            "default": "checklist",
-            "required": false,
-            "description": "Fixed: Plan is always the checklist.",
-            "values": [
-              "checklist"
             ]
           }
         }
@@ -38103,7 +38101,7 @@
         "labelRequired": false,
         "notes": [
           "No built-in English: countLabel and statusLabels are required props; the fixture and the example pass d, t => `${d} of ${t}` and { done: \"Done\", now: \"In progress\", todo: \"To do\", failed: \"Failed\" }.",
-          "Status cues, aria-current and the aria-live list come from Stepper."
+          "Status cues (check, live mark, danger glyph, dash, dashed circle), aria-current and the status region are Plan's own."
         ]
       },
       "flags": {
@@ -39623,13 +39621,12 @@
       "name": "Progress",
       "category": "data",
       "status": "ready",
-      "intent": "Show that work is loading or running and, when known, how far it has gone: a bar or a small ring.",
+      "intent": "Show how far a known amount has gone: work that is running, or a measurement against a limit such as a budget or a quota.",
       "roles": [
-        "feedback.progress"
-      ],
-      "alsoFits": [
+        "feedback.progress",
         "display.metric"
       ],
+      "alsoFits": [],
       "placement": [
         "inline",
         "toolbar",
@@ -39638,23 +39635,25 @@
         "transcript"
       ],
       "keywords": [
-        "spinner",
-        "loader",
-        "loading bar",
         "progress bar",
-        "busy indicator",
-        "activity indicator"
+        "gauge",
+        "meter",
+        "budget bar",
+        "quota",
+        "usage meter",
+        "limit",
+        "ring progress"
       ],
       "pairs": [
         "button",
         "file-upload",
         "alert",
-        "skeleton"
+        "card-stat"
       ],
       "consider": [
         {
-          "id": "skeleton",
-          "when": "a region is loading and its layout is already known"
+          "id": "loading-indicator",
+          "when": "the amount is unknown"
         },
         {
           "id": "stepper",
@@ -39662,9 +39661,9 @@
         }
       ],
       "guidance": [
-        "Leave value unset when the amount is unknown; never invent a number.",
-        "The ring fits inline, in toolbars or while a region loads; the bar fits files, steps and long tasks.",
-        "Inside a control, mark it decorative and let the control carry aria-busy."
+        "Use kind=\"meter\" for a measurement against a limit; pass high as 50% of max for a budget so half spent reads warning and the full budget reads danger.",
+        "For work with no known amount use LoadingIndicator; never invent a number.",
+        "The tone colours the bar only; keep the label and value as neutral text."
       ],
       "import": "import { Progress } from '@caustic/react';",
       "exports": [
@@ -39674,19 +39673,45 @@
       "props": {
         "value": {
           "type": "number",
-          "required": false,
-          "description": "0–100. Omit when unknown: a ring is indeterminate by default, and a value makes it determinate."
+          "required": true,
+          "description": "Current amount, 0 to max. For an unknown amount use LoadingIndicator; never invent a number."
         },
-        "indeterminate": {
-          "type": "boolean",
+        "max": {
+          "type": "number",
+          "default": "100",
           "required": false,
-          "description": "Unknown amount. Never simulate a number."
+          "description": "Upper bound. With kind=\"meter\", a value at or over max reads danger."
+        },
+        "kind": {
+          "type": "'progress' | 'meter'",
+          "default": "progress",
+          "required": false,
+          "description": "progress is work that is running (role progressbar). meter is a measurement against a limit (role meter): its tone follows low, high and max unless tone is set.",
+          "values": [
+            "progress",
+            "meter"
+          ]
+        },
+        "low": {
+          "type": "number",
+          "required": false,
+          "description": "Meter only: a value at or under this reads warning (a quota that is running out)."
+        },
+        "high": {
+          "type": "number",
+          "required": false,
+          "description": "Meter only: a value at or over this reads warning (a budget half spent: pass 50% of max)."
+        },
+        "valueText": {
+          "type": "string",
+          "required": false,
+          "description": "Human text for the value (aria-valuetext), e.g. \"6.2 of 10 hours\". Pass it for a meter so the state is in words."
         },
         "layout": {
           "type": "'bar' | 'ring'",
           "default": "bar",
           "required": false,
-          "description": "Horizontal bar, or compact ring (the former Spinner).",
+          "description": "Horizontal bar, or compact ring.",
           "values": [
             "bar",
             "ring"
@@ -39722,7 +39747,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Bar height: xs 2px, sm 4px, md size-progress-h (6px), lg 8px. Ring and stroke: xs icon-xs 1.5px, sm icon-sm (14) 1.5px, md icon-lg (20) 2px, lg size-spinner-lg (28) 2px. An indeterminate ring holds a DotOrb: xs 12, sm 14, md and lg 20.",
+          "description": "Bar height: xs 2px, sm 4px, md size-progress-h (6px), lg 8px. Ring and stroke: xs icon-xs 1.5px, sm icon-sm (14) 1.5px, md icon-lg (20) 2px, lg size-spinner-lg (28) 2px.",
           "values": [
             "xs",
             "sm",
@@ -39733,7 +39758,7 @@
         "label": {
           "type": "string",
           "required": false,
-          "description": "Accessible name (aria-label). Unset is \"Loading\" on a ring; a bar takes aria-label or aria-labelledby."
+          "description": "Accessible name (aria-label); or use aria-labelledby."
         },
         "decorative": {
           "type": "boolean",
@@ -39750,31 +39775,52 @@
             "required": false,
             "description": "aria-hidden with no role; use inside a control that already says it is busy (e.g. a loading Button)."
           },
-          "indeterminate": {
-            "type": "boolean",
+          "high": {
+            "type": "number",
             "required": false,
-            "description": "Unknown amount. Never simulate a number."
+            "description": "Meter only: a value at or over this reads warning (a budget half spent: pass 50% of max)."
+          },
+          "kind": {
+            "type": "\"meter\" | \"progress\"",
+            "default": "progress",
+            "required": false,
+            "description": "progress is work that is running (role progressbar). meter is a measurement against a limit (role meter): its tone follows low, high and max unless tone is set.",
+            "values": [
+              "meter",
+              "progress"
+            ]
           },
           "label": {
             "type": "string",
             "required": false,
-            "description": "Accessible name (aria-label). Unset is \"Loading\" on a ring; a bar takes aria-label or aria-labelledby."
+            "description": "Accessible name (aria-label); or use aria-labelledby."
           },
           "layout": {
             "type": "\"bar\" | \"ring\"",
             "default": "bar",
             "required": false,
-            "description": "Horizontal bar, or compact ring (the former Spinner).",
+            "description": "Horizontal bar, or compact ring.",
             "values": [
               "bar",
               "ring"
             ]
           },
+          "low": {
+            "type": "number",
+            "required": false,
+            "description": "Meter only: a value at or under this reads warning (a quota that is running out)."
+          },
+          "max": {
+            "type": "number",
+            "default": "100",
+            "required": false,
+            "description": "Upper bound. With kind=\"meter\", a value at or over max reads danger."
+          },
           "size": {
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Bar height: xs 2px, sm 4px, md size-progress-h (6px), lg 8px. Ring and stroke: xs icon-xs 1.5px, sm icon-sm (14) 1.5px, md icon-lg (20) 2px, lg size-spinner-lg (28) 2px. An indeterminate ring holds a DotOrb: xs 12, sm 14, md and lg 20.",
+            "description": "Bar height: xs 2px, sm 4px, md size-progress-h (6px), lg 8px. Ring and stroke: xs icon-xs 1.5px, sm icon-sm (14) 1.5px, md icon-lg (20) 2px, lg size-spinner-lg (28) 2px.",
             "values": [
               "xs",
               "sm",
@@ -39797,8 +39843,13 @@
           },
           "value": {
             "type": "number",
+            "required": true,
+            "description": "Current amount, 0 to max. For an unknown amount use LoadingIndicator; never invent a number."
+          },
+          "valueText": {
+            "type": "string",
             "required": false,
-            "description": "0–100. Omit when unknown: a ring is indeterminate by default, and a value makes it determinate."
+            "description": "Human text for the value (aria-valuetext), e.g. \"6.2 of 10 hours\". Pass it for a meter so the state is in words."
           },
           "variant": {
             "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
@@ -39822,7 +39873,7 @@
             "ring"
           ],
           "default": "bar",
-          "description": "Inner shape. bar = horizontal track (default); ring = compact busy ring for inline and control use (the former Spinner). Named layout, not shape: D8 has no shape name."
+          "description": "Inner shape. bar = horizontal track (default); ring = compact arc for inline use. Named layout, not shape: D8 has no shape name."
         },
         "tone": {
           "values": [
@@ -39862,8 +39913,8 @@
       "a11y": {
         "labelRequired": true,
         "notes": [
-          "A ring is named \"Loading\" unless label says otherwise; announce completion elsewhere.",
-          "Reduced motion holds the ring orb at a still frame."
+          "Name every Progress (label or aria-labelledby); announce completion elsewhere.",
+          "Colour alone never carries a meter tone: pass valueText that states the state in words when it matters (for example \"9 of 10 hours, near limit\")."
         ]
       },
       "flags": {
@@ -39883,7 +39934,12 @@
         {
           "id": "progress-ring",
           "title": "Ring",
-          "code": "<div className=\"grid gap-16\">\n  <div className=\"flex flex-wrap items-center gap-16\">\n    <Progress layout=\"ring\" size=\"xs\" /><Progress layout=\"ring\" size=\"sm\" /><Progress layout=\"ring\" />\n    <Progress layout=\"ring\" size=\"lg\" /><Progress layout=\"ring\" tone=\"info\" /><Progress layout=\"ring\" tone=\"neutral\" />\n  </div>\n  <div className=\"flex flex-wrap items-center gap-16\">\n    <Progress layout=\"ring\" variant=\"soft\" tone=\"info\" /><Progress layout=\"ring\" variant=\"outline\" tone=\"success\" />\n    <Progress layout=\"ring\" variant=\"ghost\" tone=\"danger\" />\n  </div>\n  <div className=\"flex flex-wrap items-center gap-16\">\n    <Progress layout=\"ring\" label=\"Upload\" value={25} /><Progress layout=\"ring\" label=\"Upload\" value={64} tone=\"info\" />\n    <Progress layout=\"ring\" label=\"Upload\" value={90} size=\"lg\" tone=\"success\" />\n  </div>\n</div>"
+          "code": "<div className=\"grid gap-16\">\n  <div className=\"flex flex-wrap items-center gap-16\">\n    <Progress layout=\"ring\" label=\"Upload\" value={64} size=\"xs\" /><Progress layout=\"ring\" label=\"Upload\" value={64} size=\"sm\" />\n    <Progress layout=\"ring\" label=\"Upload\" value={64} /><Progress layout=\"ring\" label=\"Upload\" value={64} size=\"lg\" />\n    <Progress layout=\"ring\" label=\"Upload\" value={64} tone=\"info\" /><Progress layout=\"ring\" label=\"Upload\" value={90} tone=\"success\" />\n  </div>\n  <div className=\"flex flex-wrap items-center gap-16\">\n    <Progress layout=\"ring\" label=\"Upload\" value={64} variant=\"soft\" tone=\"info\" /><Progress layout=\"ring\" label=\"Upload\" value={64} variant=\"outline\" tone=\"success\" />\n    <Progress layout=\"ring\" label=\"Upload\" value={64} variant=\"ghost\" tone=\"danger\" />\n  </div>\n</div>"
+        },
+        {
+          "id": "progress-meter",
+          "title": "Meter",
+          "code": "<div className=\"grid w-240 gap-16\">\n  <Progress kind=\"meter\" label=\"Budget\" value={30} high={50} valueText=\"30 of 100, within budget\" />\n  <Progress kind=\"meter\" label=\"Budget\" value={60} high={50} valueText=\"60 of 100, over half\" />\n  <Progress kind=\"meter\" label=\"Budget\" value={100} high={50} valueText=\"100 of 100, spent\" />\n  <Progress kind=\"meter\" label=\"Quota\" value={8} low={10} size=\"sm\" valueText=\"8 left, running out\" />\n</div>"
         }
       ]
     },
@@ -43565,7 +43621,7 @@
         {
           "id": "separator-and-spinner",
           "title": "Separator & spinner",
-          "code": "<div className=\"grid gap-14\">\n  <Separator />\n  <Separator label=\"or continue with\" />\n  <div className=\"flex h-control-md flex-wrap items-center gap-12\">\n    <span className=\"text-small\">Draft</span><Separator orientation=\"vertical\" />\n    <span className=\"text-small\">3 frames</span><Separator orientation=\"vertical\" />\n    <span className=\"text-small\">Edited 2m ago</span>\n  </div>\n  <div className=\"flex flex-wrap items-center gap-16\">\n    <Progress layout=\"ring\" size=\"sm\" /><Progress layout=\"ring\" /><Progress layout=\"ring\" size=\"lg\" /><Progress layout=\"ring\" />\n    <Button variant=\"outline\" size=\"sm\" loading>Saving</Button>\n  </div>\n</div>"
+          "code": "<div className=\"grid gap-14\">\n  <Separator />\n  <Separator label=\"or continue with\" />\n  <div className=\"flex h-control-md flex-wrap items-center gap-12\">\n    <span className=\"text-small\">Draft</span><Separator orientation=\"vertical\" />\n    <span className=\"text-small\">3 frames</span><Separator orientation=\"vertical\" />\n    <span className=\"text-small\">Edited 2m ago</span>\n  </div>\n  <div className=\"flex flex-wrap items-center gap-16\">\n    <LoadingIndicator layout=\"ring\" size=\"sm\" /><LoadingIndicator layout=\"ring\" /><LoadingIndicator layout=\"ring\" size=\"lg\" /><LoadingIndicator layout=\"ring\" />\n    <Button variant=\"outline\" size=\"sm\" loading>Saving</Button>\n  </div>\n</div>"
         }
       ]
     },
@@ -45252,7 +45308,7 @@
         {
           "id": "slider-field-variants",
           "title": "Slider · rows with a field, sizes (was SliderField)",
-          "code": "const rgbHue = 'linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)';\n\n<div className=\"grid gap-12\">\n  <Slider label=\"Opacity\" field defaultValue={72} unit=\"%\" />\n  <Slider label=\"Hue\" field defaultValue={28} max={360} unit=\"°\" variant=\"gradient\" gradient={rgbHue} thumbColor=\"hsl(28 100% 50%)\" />\n  <Slider label=\"Alpha\" field defaultValue={85} unit=\"%\" variant=\"alpha\" gradient=\"linear-gradient(90deg,transparent,#e2763f)\" />\n  <Slider label=\"Blur\" field defaultValue={24} unit=\"px\" variant=\"ruler\" />\n  <div className=\"text-caption font-semibold leading-4.5 text-text-tertiary\">Sizes</div>\n  <div className=\"flex\"><Slider aria-label=\"Small\" size=\"sm\" defaultValue={30} /></div>\n  <div className=\"flex\"><Slider aria-label=\"Medium\" defaultValue={50} /></div>\n  <div className=\"flex\"><Slider aria-label=\"Large hue\" size=\"lg\" variant=\"gradient\" max={360} defaultValue={205} gradient={rgbHue} thumbColor=\"hsl(205 100% 50%)\" /></div>\n</div>"
+          "code": "const rgbHue = 'linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)';\n\n<div className=\"grid gap-12\">\n  <Slider label=\"Opacity\" field defaultValue={72} unit=\"%\" />\n  <Slider label=\"Hue\" field defaultValue={28} max={360} unit=\"°\" variant=\"gradient\" gradient={rgbHue} thumbColor=\"hsl(28 100% 50%)\" />\n  <Slider label=\"Alpha\" field defaultValue={85} unit=\"%\" variant=\"alpha\" gradient=\"linear-gradient(90deg,transparent,#e2763f)\" />\n  <Slider label=\"Blur\" field defaultValue={24} unit=\"px\" variant=\"ruler\" />\n  <div className=\"text-caption font-semibold leading-18 text-text-tertiary\">Sizes</div>\n  <div className=\"flex\"><Slider aria-label=\"Small\" size=\"sm\" defaultValue={30} /></div>\n  <div className=\"flex\"><Slider aria-label=\"Medium\" defaultValue={50} /></div>\n  <div className=\"flex\"><Slider aria-label=\"Large hue\" size=\"lg\" variant=\"gradient\" max={360} defaultValue={205} gradient={rgbHue} thumbColor=\"hsl(205 100% 50%)\" /></div>\n</div>"
         },
         {
           "id": "step-slider-variants",
@@ -45803,191 +45859,14 @@
       ],
       "examples": []
     },
-    "status-dot": {
-      "id": "status-dot",
-      "name": "StatusDot",
-      "category": "primitive",
-      "status": "ready",
-      "intent": "Show a short state as a small coloured dot followed by its words, in a table cell, a map cell or a row.",
-      "roles": [
-        "display.status"
-      ],
-      "alsoFits": [],
-      "placement": [
-        "inline",
-        "card",
-        "page"
-      ],
-      "keywords": [
-        "status dot",
-        "state indicator",
-        "health",
-        "on off",
-        "status cell"
-      ],
-      "pairs": [
-        "table",
-        "list",
-        "card-stat"
-      ],
-      "consider": [
-        {
-          "id": "badge",
-          "when": "the state is the focus of its row and should read as a pill"
-        }
-      ],
-      "guidance": [
-        "Write the whole state in the label, such as \"On · 2 failures\"; the dot tone only repeats it.",
-        "The tone colours the dot only; the label stays neutral secondary text."
-      ],
-      "import": "import { StatusDot } from '@caustic/react';",
-      "exports": [
-        "StatusDot",
-        "toneMap",
-        "statusToneOf",
-        "isStatusWord"
-      ],
-      "el": "span",
-      "props": {
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Colour of the mark. neutral is the ink orb; the status tones colour it.",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
-        "status": {
-          "type": "StatusWord",
-          "required": false,
-          "description": "A status word (ready, connected, confirmed, valid, expiring, needs-key, rejected, expired, unavailable, running, off ...). The tone comes from the exported toneMap; an explicit tone wins. toneMap, statusToneOf, StatusTone and StatusWord are exported from the same module so apps keep no copy of their own."
-        },
-        "label": {
-          "type": "ReactNode",
-          "required": true,
-          "description": "The state in words, e.g. \"On\" or \"On · 2 failures\"."
-        },
-        "live": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "The state is in progress or happening now, so the orb moves (slowly; a still frame under reduced motion). Leave it unset for a status that is only information."
-        }
-      },
-      "exportProps": {
-        "StatusDot": {
-          "label": {
-            "type": "ReactNode",
-            "required": true,
-            "description": "The state in words, e.g. \"On\" or \"On · 2 failures\"."
-          },
-          "live": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "The state is in progress or happening now, so the orb moves (slowly; a still frame under reduced motion). Leave it unset for a status that is only information."
-          },
-          "status": {
-            "type": "StatusWord",
-            "required": false,
-            "description": "A status word (ready, connected, confirmed, valid, expiring, needs-key, rejected, expired, unavailable, running, off ...). The tone comes from the exported toneMap; an explicit tone wins. toneMap, statusToneOf, StatusTone and StatusWord are exported from the same module so apps keep no copy of their own.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "off",
-              "on",
-              "done",
-              "pending",
-              "rejected",
-              "idle",
-              "running",
-              "failed",
-              "connected",
-              "error",
-              "ready",
-              "confirmed",
-              "valid",
-              "ok",
-              "passed",
-              "expiring",
-              "needs-key",
-              "noKey",
-              "noModels",
-              "degraded",
-              "expired",
-              "missing",
-              "missingKey",
-              "unavailable",
-              "syncing",
-              "checking",
-              "unchecked",
-              "orphaned",
-              "unknown"
-            ]
-          },
-          "tone": {
-            "type": "StatusTone",
-            "default": "neutral",
-            "required": false,
-            "description": "Colour of the mark. neutral is the ink orb; the status tones colour it.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          }
-        }
-      },
-      "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Colour of the mark only. neutral maps to DotOrb tone ink (greyscale, no colour class). success, warning, danger and info map to the DotOrb tone of the same name, each in its one hue (text-success, text-warning, text-danger, text-info). The label stays text.secondary."
-        }
-      },
-      "parts": [],
-      "events": {},
-      "keyboard": {},
-      "a11y": {
-        "labelRequired": false,
-        "notes": [
-          "The state is the label text; the orb is decorative (aria-hidden), so colour alone never carries it."
-        ]
-      },
-      "flags": {
-        "agent": false,
-        "floating": false,
-        "field": false
-      },
-      "uses": [],
-      "usedBy": [],
-      "examples": []
-    },
     "stepper": {
       "id": "stepper",
       "name": "Stepper",
       "category": "navigation",
       "status": "ready",
-      "intent": "Show progress through a sequence of steps, or the live checklist of what the agent will do.",
+      "intent": "Show progress through a sequence of steps, such as a wizard or onboarding.",
       "roles": [
-        "navigation.steps",
-        "agent.plan"
+        "navigation.steps"
       ],
       "alsoFits": [
         "feedback.progress"
@@ -46004,9 +45883,7 @@
         "wizard",
         "step indicator",
         "progress steps",
-        "onboarding",
-        "checklist",
-        "task list"
+        "onboarding"
       ],
       "pairs": [
         "dialog",
@@ -46017,7 +45894,7 @@
       "consider": [
         {
           "id": "plan",
-          "when": "it is the agent plan with its header"
+          "when": "it is the live checklist of what the agent will do"
         },
         {
           "id": "tabs",
@@ -46047,12 +45924,6 @@
           "required": false,
           "description": "Makes steps pressable, e.g. to reopen a finished step: each step (except those with clickable false) becomes a button. Without it steps stay read-only."
         },
-        "bare": {
-          "type": "boolean",
-          "default": "false",
-          "required": false,
-          "description": "Checklist only: no card of its own (no fill, edge, corner, inset or progress band) for use inside a well or panel that already draws one."
-        },
         "value": {
           "type": "number",
           "default": 0,
@@ -46063,16 +45934,16 @@
           "type": "'horizontal' | 'vertical'",
           "default": "horizontal",
           "required": false,
-          "description": "Layout of the progress look.",
+          "description": "Layout of the steps.",
           "values": [
             "horizontal",
             "vertical"
           ]
         },
         "steps": {
-          "type": "{ id?: string; label: ReactNode; description?: ReactNode; status?: 'done' | 'now' | 'todo' | 'failed' | 'skipped'; busy?: boolean; detail?: ReactNode; clickable?: boolean }[]",
+          "type": "{ id?: string; label: ReactNode; description?: ReactNode; status?: 'done' | 'now' | 'todo' | 'failed' | 'skipped'; busy?: boolean; clickable?: boolean }[]",
           "required": true,
-          "description": "The steps in order. status overrides the value index for that step; busy marks the current step as working (its live mark moves, a glint runs through its grooves); description belongs to the progress look, detail to the checklist."
+          "description": "The steps in order. status overrides the value index for that step; busy marks the current step as working (its live mark moves, a glint runs through its grooves)."
         },
         "title": {
           "type": "ReactNode",
@@ -46082,7 +45953,7 @@
         "live": {
           "type": "(moving: boolean) => ReactNode",
           "required": false,
-          "description": "The live mark of the current step (progress) and the checklist now step, drawn in a 14px box: e.g. the app's own thinking orbs, so the stepper and the rest of the app share one \"working\" mark. Called with whether the step is busy. Without it the default particles."
+          "description": "The live mark of the current step, drawn in a box as wide as the size's live mark (12 to 20px): e.g. the app's own thinking orbs, so the stepper and the rest of the app share one \"working\" mark. Called with whether the step is busy. Without it the default particles."
         },
         "countLabel": {
           "type": "(done: number, total: number) => string",
@@ -46092,7 +45963,7 @@
         "statusLabels": {
           "type": "{ done?: string; now?: string; todo?: string; failed?: string; skipped?: string }",
           "required": false,
-          "description": "Visually hidden status word read with each step (e.g. \"Done\", \"In progress\", \"To do\", \"Failed\", \"Skipped\"). Without it the progress look keeps \"completed\" / \"failed\" / \"skipped\" on those steps; the checklist reads no word."
+          "description": "Visually hidden status word read with each step (e.g. \"Done\", \"In progress\", \"To do\", \"Failed\", \"Skipped\"). Without it the steps keep \"completed\" / \"failed\" / \"skipped\" on those states."
         },
         "children": {
           "type": "ReactNode",
@@ -46112,25 +45983,25 @@
             "info"
           ]
         },
-        "variant": {
-          "type": "'solid' | 'subtle' | 'soft' | 'ghost' | 'checklist'",
-          "default": "soft",
-          "required": false,
-          "description": "Light of reached steps on the progress look (subtle matches soft), or the checklist card (see variants).",
-          "values": [
-            "solid",
-            "subtle",
-            "soft",
-            "ghost",
-            "checklist"
-          ]
-        },
-        "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+        "size": {
+          "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Checklist card corner by radius token.",
+          "description": "The whole step: xs rail 10px, caption 11/16, gap 8; sm rail 12px, small 12/18, gap 12; md rail 14px, body 13/20, gap 16; lg rail 16px, prose 15/24, gap 24 (the gap is the vertical step gap when stepGap is unset). Marks, glyphs and the live mark step with the rail.",
           "values": [
+            "xs",
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        "stepGap": {
+          "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "default": "auto",
+          "required": false,
+          "description": "The space between steps: none 0, xs 4, sm 8, md 12, lg 16, xl 24. auto (unset) keeps the size's own: a column steps 8 to 24px apart, a row has none. In a row it spaces the columns, so each rail ends before the next begins.",
+          "values": [
+            "auto",
             "none",
             "xs",
             "sm",
@@ -46138,40 +46009,10 @@
             "lg",
             "xl"
           ]
-        },
-        "shadow": {
-          "type": "'none' | 'sm' | 'md' | 'lg'",
-          "default": "none",
-          "required": false,
-          "description": "Checklist card depth: none keeps the inset edge; an elevation replaces it.",
-          "values": [
-            "none",
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
-        "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
-          "default": "md",
-          "required": false,
-          "description": "Progress: the name xs small (12), sm / md / lg body (13), on an 18px line (20 at lg); the rail, grooves and marks keep their size so the light reads the same at every size. Checklist: row minimum height and type xs 24 / caption (11) · sm 26 / small (12, medium) · md 28 / body (13) · lg 32 / body.",
-          "values": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
         }
       },
       "exportProps": {
         "Stepper": {
-          "bare": {
-            "type": "boolean",
-            "default": "false",
-            "required": false,
-            "description": "Checklist only: no card of its own (no fill, edge, corner, inset or progress band) for use inside a well or panel that already draws one."
-          },
           "children": {
             "type": "ReactNode",
             "required": false,
@@ -46185,7 +46026,7 @@
           "live": {
             "type": "(moving: boolean) => ReactNode",
             "required": false,
-            "description": "The live mark of the current step (progress) and the checklist now step, drawn in a 14px box: e.g. the app's own thinking orbs, so the stepper and the rest of the app share one \"working\" mark. Called with whether the step is busy. Without it the default particles."
+            "description": "The live mark of the current step, drawn in a box as wide as the size's live mark (12 to 20px): e.g. the app's own thinking orbs, so the stepper and the rest of the app share one \"working\" mark. Called with whether the step is busy. Without it the default particles."
           },
           "onStepClick": {
             "type": "(index: number, step: StepperStep) => void",
@@ -46196,43 +46037,17 @@
             "type": "\"horizontal\" | \"vertical\"",
             "default": "horizontal",
             "required": false,
-            "description": "Layout of the progress look.",
+            "description": "Layout of the steps.",
             "values": [
               "horizontal",
               "vertical"
-            ]
-          },
-          "radius": {
-            "type": "StepperRadius",
-            "default": "md",
-            "required": false,
-            "description": "Checklist card corner by radius token.",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl"
-            ]
-          },
-          "shadow": {
-            "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "none",
-            "required": false,
-            "description": "Checklist card depth: none keeps the inset edge; an elevation replaces it.",
-            "values": [
-              "none",
-              "sm",
-              "md",
-              "lg"
             ]
           },
           "size": {
             "type": "StepperSize",
             "default": "md",
             "required": false,
-            "description": "Progress: the name xs small (12), sm / md / lg body (13), on an 18px line (20 at lg); the rail, grooves and marks keep their size so the light reads the same at every size. Checklist: row minimum height and type xs 24 / caption (11) · sm 26 / small (12, medium) · md 28 / body (13) · lg 32 / body.",
+            "description": "The whole step: xs rail 10px, caption 11/16, gap 8; sm rail 12px, small 12/18, gap 12; md rail 14px, body 13/20, gap 16; lg rail 16px, prose 15/24, gap 24 (the gap is the vertical step gap when stepGap is unset). Marks, glyphs and the live mark step with the rail.",
             "values": [
               "xs",
               "sm",
@@ -46243,12 +46058,27 @@
           "statusLabels": {
             "type": "Partial<Record<StepperStatus, string>>",
             "required": false,
-            "description": "Visually hidden status word read with each step (e.g. \"Done\", \"In progress\", \"To do\", \"Failed\", \"Skipped\"). Without it the progress look keeps \"completed\" / \"failed\" / \"skipped\" on those steps; the checklist reads no word."
+            "description": "Visually hidden status word read with each step (e.g. \"Done\", \"In progress\", \"To do\", \"Failed\", \"Skipped\"). Without it the steps keep \"completed\" / \"failed\" / \"skipped\" on those states."
+          },
+          "stepGap": {
+            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"auto\"",
+            "default": "auto",
+            "required": false,
+            "description": "The space between steps: none 0, xs 4, sm 8, md 12, lg 16, xl 24. auto (unset) keeps the size's own: a column steps 8 to 24px apart, a row has none. In a row it spaces the columns, so each rail ends before the next begins.",
+            "values": [
+              "none",
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "auto"
+            ]
           },
           "steps": {
             "type": "StepperStep[]",
             "required": true,
-            "description": "The steps in order. status overrides the value index for that step; busy marks the current step as working (its live mark moves, a glint runs through its grooves); description belongs to the progress look, detail to the checklist."
+            "description": "The steps in order. status overrides the value index for that step; busy marks the current step as working (its live mark moves, a glint runs through its grooves)."
           },
           "title": {
             "type": "ReactNode",
@@ -46273,19 +46103,6 @@
             "default": 0,
             "required": false,
             "description": "Current step, 1-based, for steps without a status. Earlier steps are done, later ones upcoming. 0 = none started. State probes: checked = first item done (value 2), selected = first item current (value 1), unchecked = first item upcoming (value 0)."
-          },
-          "variant": {
-            "type": "StepperVariant",
-            "default": "soft",
-            "required": false,
-            "description": "Light of reached steps on the progress look (subtle matches soft), or the checklist card (see variants).",
-            "values": [
-              "solid",
-              "subtle",
-              "soft",
-              "ghost",
-              "checklist"
-            ]
           }
         },
         "StepperCount": {},
@@ -46299,7 +46116,7 @@
             "vertical"
           ],
           "default": "horizontal",
-          "description": "Progress look: equal columns with the rail over the heads, or a column with the rail down the start edge. The checklist is always a column."
+          "description": "Equal columns with the rail over the heads, or a column with the rail down the start edge."
         },
         "tone": {
           "values": [
@@ -46310,40 +46127,7 @@
             "info"
           ],
           "default": "neutral",
-          "description": "Colour family of the live light: the busy glint, the default particles, and the lit grooves with variant solid. neutral is ink (surface-inverse), the 2.0 emphasis and the default; a status tone takes its solid. Done checks stay success and failed stays danger. Motion does not show the agent by tone: a checklist mark moves only while its step is busy."
-        },
-        "variant": {
-          "values": [
-            "solid",
-            "subtle",
-            "soft",
-            "ghost",
-            "checklist"
-          ],
-          "default": "soft",
-          "description": "solid / subtle / soft / ghost: the light of reached steps (--stepper-lit). soft, the default: text-secondary, so finished work is quiet and the busy glint leads; solid: the tone solid, the strongest light; ghost: border-strong (no light, the marks alone tell progress). subtle: the same light as soft, since a groove is 1px wide and takes no inside edge (the edge would replace the light). outline is not offered: it drew the same light as solid. checklist: a different look, not a light: the card with rows, a progress edge and no rail (the agent plan, see root)."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ],
-          "default": "md",
-          "description": "Checklist: corner of the card by radius token. md (14) is the card default; the inset rows take sm (14 − 6). full is not offered: a pill is not a card corner. The progress look has no surface to round."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "sm",
-            "md",
-            "lg"
-          ],
-          "default": "none",
-          "description": "Checklist: depth of the card. none keeps the 1px inset edge (shadow-edge); sm, md and lg are elevations and replace the edge (one depth cue). The progress look has no surface to lift."
+          "description": "Colour family of the live light: the busy glint and the default particles. neutral is ink (surface-inverse), the 2.0 emphasis and the default; a status tone takes its solid. Done checks stay text-secondary and failed stays danger."
         }
       },
       "sizes": {
@@ -46392,11 +46176,10 @@
         "labelRequired": false,
         "notes": [
           "The current item has aria-current=\"step\".",
-          "Colour is never the only cue: done shows a check (and, on the checklist, a strike-through), current the live mark and semibold weight, todo the two-digit index or a dashed circle, failed a cross or the danger glyph, skipped a dash and a strike-through; the rail repeats it in shape (failed light stops a third in, skipped grooves are half as many and short).",
+          "Colour is never the only cue: done shows a check, current the live mark and semibold weight, todo the two-digit index, failed a cross, skipped a dash and a strike-through; the rail repeats it in shape (failed light stops a third in, skipped grooves are half as many and short).",
           "Busy: the current item has aria-busy=\"true\"; the motion (the glint through the grooves, the particles) stops under reduced motion and the marks keep their still shape.",
           "Narrow horizontal row: the labels the row hides stay in the accessibility tree (visually hidden).",
-          "Progress look: each mark carries a visually hidden status word (statusLabels, else \"completed\" / \"failed\" / \"skipped\"); the rail, glyphs, index and live mark are aria-hidden.",
-          "Checklist: each step gets a visually hidden status word from statusLabels; a visually hidden status region (role status) announces only the step that changed, so the whole list is not reread; the count text is the visible progress statement (the top edge is aria-hidden; there is no progressbar).",
+          "Each mark carries a visually hidden status word (statusLabels, else \"completed\" / \"failed\" / \"skipped\"); the rail, glyphs, index and live mark are aria-hidden.",
           "With a header the root is role=\"group\" named by the title (aria-labelledby)."
         ]
       },
@@ -46416,14 +46199,14 @@
           "code": "const horizontal = [\n  { label: 'Brief', description: 'Done' },\n  { label: 'Theme', description: 'Lagoon' },\n  { label: 'Screens', description: 'In progress' },\n  { label: 'Review', description: 'Next' },\n];\n\nconst vertical = [\n  { label: 'Connect a provider', description: 'Anthropic connected.' },\n  { label: 'Pick a starting theme', description: 'Choose from 128 themes or generate one from a prompt.' },\n  { label: 'Describe your first screen', description: 'The agent drafts it; you review every change.' },\n];\n\n<>\n  <Stepper value={3} steps={horizontal} />\n  <Stepper orientation=\"vertical\" value={2} steps={vertical} />\n</>"
         },
         {
-          "id": "stepper-checklist",
-          "title": "Checklist (agent plan)",
-          "code": "const checklist: StepperStep[] = [\n  { id: 'map', label: 'Map screens from brief', status: 'done' },\n  { id: 'pick', label: 'Pick components from library', status: 'done' },\n  { id: 'review', label: 'Lay out Review order', status: 'done' },\n  { id: 'payment', label: 'Lay out Payment', status: 'now', detail: 'Card form', busy: true },\n  { id: 'states', label: 'Add error and loading states', status: 'todo' },\n  { id: 'contrast', label: 'Check contrast and tap targets', status: 'todo' },\n];\n\nconst countLabel = (d: number, t: number) => `${d} of ${t}`;\n\nconst statusLabels = { done: 'Done', now: 'In progress', todo: 'To do', failed: 'Failed' };\n\n<Stepper variant=\"checklist\" title=\"Build checkout flow\" countLabel={countLabel} statusLabels={statusLabels} steps={checklist} />"
+          "id": "stepper-sizes",
+          "title": "Sizes",
+          "code": "const horizontal = [\n  { label: 'Brief', description: 'Done' },\n  { label: 'Theme', description: 'Lagoon' },\n  { label: 'Screens', description: 'In progress' },\n  { label: 'Review', description: 'Next' },\n];\n\nconst vertical = [\n  { label: 'Connect a provider', description: 'Anthropic connected.' },\n  { label: 'Pick a starting theme', description: 'Choose from 128 themes or generate one from a prompt.' },\n  { label: 'Describe your first screen', description: 'The agent drafts it; you review every change.' },\n];\n\nconst sizes = ['xs', 'sm', 'md', 'lg'] as const;\n\n<div className=\"grid gap-24\">\n  {sizes.map(size => <Stepper key={size} size={size} value={3} steps={horizontal} />)}\n  <div className=\"flex flex-wrap items-start gap-32\">\n    {sizes.map(size => <Stepper key={size} size={size} orientation=\"vertical\" value={2} steps={vertical.slice(0, 2)} className=\"w-240\" />)}\n  </div>\n</div>"
         },
         {
-          "id": "stepper-checklist-failed",
-          "title": "Checklist · failed step",
-          "code": "const checklist: StepperStep[] = [\n  { id: 'map', label: 'Map screens from brief', status: 'done' },\n  { id: 'pick', label: 'Pick components from library', status: 'done' },\n  { id: 'review', label: 'Lay out Review order', status: 'done' },\n  { id: 'payment', label: 'Lay out Payment', status: 'now', detail: 'Card form', busy: true },\n  { id: 'states', label: 'Add error and loading states', status: 'todo' },\n  { id: 'contrast', label: 'Check contrast and tap targets', status: 'todo' },\n];\n\nconst checklistFailed = checklist.map(s => (s.id === 'payment' ? { ...s, status: 'failed' as const } : s));\n\nconst countLabel = (d: number, t: number) => `${d} of ${t}`;\n\nconst statusLabels = { done: 'Done', now: 'In progress', todo: 'To do', failed: 'Failed' };\n\n<Stepper variant=\"checklist\" title=\"Build checkout flow\" countLabel={countLabel} statusLabels={statusLabels} steps={checklistFailed} />"
+          "id": "stepper-gap",
+          "title": "Step gap",
+          "code": "const vertical = [\n  { label: 'Connect a provider', description: 'Anthropic connected.' },\n  { label: 'Pick a starting theme', description: 'Choose from 128 themes or generate one from a prompt.' },\n  { label: 'Describe your first screen', description: 'The agent drafts it; you review every change.' },\n];\n\n<div className=\"flex flex-wrap items-start gap-32\">\n  {(['none', 'sm', 'lg'] as const).map(gap => <Stepper key={gap} orientation=\"vertical\" stepGap={gap} value={2} steps={vertical} className=\"w-240\" />)}\n</div>"
         }
       ]
     },
@@ -51350,7 +51133,7 @@
         {
           "id": "list-activity-activity-feed",
           "title": "Activity feed",
-          "code": "const Feed = (props: Partial<TimelineProps>) => (\n  <Timeline aria-label=\"Activity\" {...props}>\n    <TimelineItem marker={<Avatar kind=\"agent\" name=\"Caustic\" size=\"md\" />} time=\"2 minutes ago\">\n      <S>Caustic</S> applied 6 token changes to <S>Pricing / Desktop</S>\n    </TimelineItem>\n    <TimelineItem marker={<Avatar name=\"Mina\" color=\"coral\" size=\"md\" />} quote=\"Total should be bold, not the label.\" time=\"14 minutes ago\">\n      <S>Mina</S> commented on <S>Pro card</S>\n    </TimelineItem>\n    <TimelineItem icon={<UploadCloud />} time=\"1 hour ago\">\n      Published <S>v2.3</S> to orbit-pay.caustic.app\n    </TimelineItem>\n    <TimelineItem icon={<UserPlus />} time=\"Yesterday\">\n      <S>Jun</S> joined as an editor\n    </TimelineItem>\n  </Timeline>\n);\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing) * 480)]\"><Feed /></div>"
+          "code": "const Feed = (props: Partial<TimelineProps>) => (\n  <Timeline aria-label=\"Activity\" {...props}>\n    <TimelineItem marker={<Avatar kind=\"agent\" name=\"Caustic\" size=\"md\" />} time=\"2 minutes ago\">\n      <S>Caustic</S> applied 6 token changes to <S>Pricing / Desktop</S>\n    </TimelineItem>\n    <TimelineItem marker={<Avatar name=\"Mina\" color=\"coral\" size=\"md\" />} quote=\"Total should be bold, not the label.\" time=\"14 minutes ago\">\n      <S>Mina</S> commented on <S>Pro card</S>\n    </TimelineItem>\n    <TimelineItem icon={<UploadCloud />} time=\"1 hour ago\">\n      Published <S>v2.3</S> to orbit-pay.caustic.app\n    </TimelineItem>\n    <TimelineItem icon={<UserPlus />} time=\"Yesterday\">\n      <S>Jun</S> joined as an editor\n    </TimelineItem>\n  </Timeline>\n);\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing)*480)]\"><Feed /></div>"
         },
         {
           "id": "checkpoint-timeline-restore-confirm",

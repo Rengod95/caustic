@@ -2,7 +2,7 @@ import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import tokens from '@caustic/tokens/tokens';
 import contrast from '@caustic/tokens/contrast';
 import { Badge, Button, Input, SegmentedControl, SegmentedControlItem, Table, type TableColumn, type TableRow } from '@caustic/react';
-import { CATEGORY_KINDS, DotOrb, DrawnCheck, KindGlyph, ProgressOrb } from '@caustic/react/icons';
+import { CATEGORY_KINDS, DotOrb, DrawnCheck, KindGlyph, ProgressOrb, StatusDot } from '@caustic/react/icons';
 import { foundationPages } from '../data.ts';
 import { useSettings } from '../settings.tsx';
 import { Bullets, Chip, Mono, Page, PageHeader, Section } from '../ui.tsx';
@@ -450,6 +450,21 @@ function IconsPage() {
             <ProgressOrb size="sm" />
             <ProgressOrb size="md" />
           </div>
+        </div>
+      </Section>
+      <Section id="status-dot" title="StatusDot" description="A status as a dotted orb in the tone colour. A graphic: write the state in words beside it. Sizes xs 12, sm 14, md 16, lg 20.">
+        <div className="grid gap-16">
+          {(['xs', 'sm', 'md', 'lg'] as const).map(size => (
+            <div key={size} className="flex flex-wrap items-center gap-24">
+              <span className="w-96"><Mono>{size}</Mono></span>
+              {(['neutral', 'success', 'warning', 'danger', 'info'] as const).map(tone => (
+                <span key={tone} className="grid justify-items-center gap-6">
+                  <StatusDot tone={tone} size={size} title={tone} />
+                  <span className="font-mono text-code-sm text-text-tertiary">{tone}</span>
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </Section>
       <Section id="drawn-check" title="DrawnCheck" description="A check that draws its stroke on the render where the state changes. Checkbox uses it.">

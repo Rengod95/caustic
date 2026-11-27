@@ -1,6 +1,6 @@
 # Caustic components
 
-> 125 React components for agent-native design tools, imported from '@caustic/react'.
+> 124 React components for agent-native design tools, imported from '@caustic/react'.
 
 Use the `caustic` CLI (package @caustic/cli) for detail instead of guessing:
 - `caustic find "<need>"` routes a need to fitting components; `caustic list --tree` shows the whole set.
@@ -84,7 +84,6 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 - Badge (badge): A small read-only label for a status, a count, a design token name or a contrast result.
 - Kbd (kbd): Show a keyboard key or shortcut chord inline with text, menus or tooltips.
-- StatusDot (status-dot): Show a short state as a small coloured dot followed by its words, in a table cell, a map cell or a row.
 
 ## display.identity: Show who: a person, an agent, a team.
 
@@ -94,7 +93,6 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 - CardStat (card-stat): Show one KPI: a label, a large value, a coloured change with a note and an optional sparkline.
 - ContextAnalytics (context-analytics): Show how much of the model context window a session uses, per round and by what fills it.
-- Meter (meter): Show a bounded measurement against a limit, such as a budget spent or a quota left, with warning and danger thresholds.
 
 ## display.data: Show structured data: tables, token values, graphs, diffs.
 
@@ -126,7 +124,8 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 ## feedback.progress: Show that something is loading, running or partly done.
 
-- Progress (progress): Show that work is loading or running and, when known, how far it has gone: a bar or a small ring.
+- LoadingIndicator (loading-indicator): Show that work is running when the amount is unknown: a bar with a sliding fill, or a small ring.
+- Progress (progress): Show how far a known amount has gone: work that is running, or a measurement against a limit such as a budget or a quota.
 - Skeleton (skeleton): Hold the place of loading content with a soft shimmering block of the same shape.
 
 ## feedback.empty: What a region shows when it has nothing yet, with the way forward.
@@ -154,7 +153,7 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 ## navigation.steps: Show and move through the steps of a sequence.
 
-- Stepper (stepper): Show progress through a sequence of steps, or the live checklist of what the agent will do.
+- Stepper (stepper): Show progress through a sequence of steps, such as a wizard or onboarding.
 
 ## overlay.modal: Take over the screen for a focused task or a decision.
 

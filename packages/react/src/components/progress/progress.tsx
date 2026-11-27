@@ -2,19 +2,20 @@
 import type { ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Tone2, Variant2 } from '../../lib/common-props.ts';
-import { DotOrb, type DotOrbTone } from '../../icons/dot-orb.tsx';
 import { progressIndicator, progressRingIndicator, progressRingTrack, progressVariants } from './progress.variants.ts';
 
-/** The orb of an indeterminate ring, by ring size: xs 12, sm 14, md and lg 20 (the largest orb). */
-const ORB_SIZE = { xs: 12, sm: 14, md: 20, lg: 20 } as const;
-/** neutral is the ink orb; the status tones take their one hue from the indicator's text colour (progressRingIndicator). */
-const ORB_TONE: Record<Tone2, DotOrbTone> = { neutral: 'ink', success: 'success', warning: 'warning', danger: 'danger', info: 'info' };
-
 export interface ProgressProps extends Omit<ComponentProps<'div'>, 'children'> {
-  /** 0–100. Omit (or set indeterminate) when progress is unknown; never invent a number. */
-  value?: number | undefined;
-  indeterminate?: boolean;
-  /** 'bar' (default) is a horizontal track; 'ring' is the compact busy ring (the former Spinner). */
+  /** Current amount, 0 to max. For work with no known amount use LoadingIndicator. */
+  value: number;
+  /** Upper bound (default 100). With kind="meter", a value at or over max reads danger. */
+  max?: number | undefined;
+  /** progress (default) is work that is running (role progressbar). meter is a measurement against a limit, such as a budget or a quota (role meter); its tone follows low and high unless tone is set. */
+  kind?: 'progress' | 'meter' | undefined;
+  /** Meter only: a value at or under this reads warning (a quota that is running out). */
+  low?: number | undefined;
+  /** Meter only: a value at or over this reads warning (a budget half spent). */
+  high?: number | undefined;
+  /** 'bar' (default) is a horizontal track; 'ring' is a compact arc. */
   layout?: 'bar' | 'ring' | undefined;
   /** Status colour of the fill. neutral (default) is the ink; the status tones fill with the status solid. */
   tone?: Tone2 | undefined;
@@ -22,40 +23,49 @@ export interface ProgressProps extends Omit<ComponentProps<'div'>, 'children'> {
   variant?: Variant2 | undefined;
   /** Bar height 2 · 4 · 6 · 8 px; ring 12 · 14 · 20 · 28 px. */
   size?: 'xs' | 'sm' | 'md' | 'lg' | undefined;
-  /** Accessible name (aria-label). Unset is 'Loading' on a ring; a bar takes aria-label or aria-labelledby. */
+  /** Accessible name (aria-label); or use aria-labelledby. */
   label?: string;
+  /** Human text for the value (aria-valuetext), e.g. "6.2 of 10 hours". */
+  valueText?: string;
   /** aria-hidden with no role; use inside a control that already says it is busy. */
   decorative?: boolean;
 }
 
+/** The tone a meter reading has, from the thresholds. */
+function meterTone(value: number, max: number, low?: number, high?: number): Tone2 {
+  if (value >= max) return 'danger';
+  if (high !== undefined && value >= high) return 'warning';
+  if (low !== undefined && value <= low) return 'warning';
+  return 'neutral';
+}
+
 export function Progress({
-  value, indeterminate, layout, tone: toneProp, variant, size, label, decorative = false, className, ...props
+  value, max = 100, kind: kindProp, low, high, layout, tone: toneProp, variant, size, label, valueText, decorative = false, className, ...props
 }: ProgressProps) {
-  const kind = layout ?? 'bar';
-  const ring = kind === 'ring';
-  const tone: Tone2 = toneProp ?? 'neutral';
-  const unknown = indeterminate ?? value === undefined;
-  const pct = Math.max(0, Math.min(100, value ?? 0));
-  const fill = unknown ? undefined : { ['--cs-progress' as string]: `${pct}%` };
-  const name = label ?? (ring ? 'Loading' : undefined);
+  const shape = layout ?? 'bar';
+  const ring = shape === 'ring';
+  const meter = kindProp === 'meter';
+  const tone: Tone2 = toneProp ?? (meter ? meterTone(value, max, low, high) : 'neutral');
+  const clamped = Math.max(0, Math.min(max, value));
+  const pct = max > 0 ? (clamped / max) * 100 : 0;
+  const fill = { ['--cs-progress' as string]: `${pct}%` };
+  const role = meter ? 'meter' : 'progressbar';
   return (
     <div
-      role={decorative ? undefined : 'progressbar'} data-slot="progress" data-layout={kind} data-tone={tone}
-      data-size={size ?? 'md'} data-state={unknown ? 'indeterminate' : 'determinate'}
-      aria-label={decorative ? undefined : name} aria-hidden={decorative || undefined}
-      aria-valuemin={decorative ? undefined : 0} aria-valuemax={decorative ? undefined : 100}
-      aria-valuenow={decorative || unknown ? undefined : pct}
-      className={cn(progressVariants({ layout: kind, tone, variant, size }), className)} {...props}
+      role={decorative ? undefined : role} data-slot="progress" data-kind={meter ? 'meter' : 'progress'} data-layout={shape} data-tone={tone}
+      data-size={size ?? 'md'}
+      aria-label={decorative ? undefined : label} aria-valuetext={decorative ? undefined : valueText} aria-hidden={decorative || undefined}
+      aria-valuemin={decorative ? undefined : 0} aria-valuemax={decorative ? undefined : max}
+      aria-valuenow={decorative ? undefined : clamped}
+      className={cn(progressVariants({ layout: shape, tone, variant, size }), className)} {...props}
     >
       {ring ? (
         <>
-          {unknown ? null : <span data-slot="progress-track" className={progressRingTrack({ size: size ?? 'md', tone, variant: variant ?? 'solid' })} />}
-          <span data-slot="progress-indicator" className={progressRingIndicator({ size: size ?? 'md', tone, indeterminate: unknown })} style={fill}>
-            {unknown ? <DotOrb state="connecting" tone={ORB_TONE[tone]} size={ORB_SIZE[size ?? 'md']} kind="progress" live /> : null}
-          </span>
+          <span data-slot="progress-track" className={progressRingTrack({ size: size ?? 'md', tone, variant: variant ?? 'solid' })} />
+          <span data-slot="progress-indicator" className={progressRingIndicator({ size: size ?? 'md', tone })} style={fill} />
         </>
       ) : (
-        <span data-slot="progress-indicator" className={progressIndicator({ tone, indeterminate: unknown })} style={fill} />
+        <span data-slot="progress-indicator" className={progressIndicator({ tone })} style={fill} />
       )}
     </div>
   );

@@ -76,9 +76,9 @@ import list from './list.spec.ts';
 import listDescription from './list-description.spec.ts';
 import listNavigation from './list-navigation.spec.ts';
 import listRowButton from './list-row-button.spec.ts';
+import loadingIndicator from './loading-indicator.spec.ts';
 import menu from './menu.spec.ts';
 import message from './message.spec.ts';
-import meter from './meter.spec.ts';
 import motionTimeline from './motion-timeline.spec.ts';
 import nodeGraph from './node-graph.spec.ts';
 import noticeCard from './notice-card.spec.ts';
@@ -109,7 +109,6 @@ import sidePanel from './side-panel.spec.ts';
 import skeleton from './skeleton.spec.ts';
 import slider from './slider.spec.ts';
 import stackRow from './stack-row.spec.ts';
-import statusDot from './status-dot.spec.ts';
 import stepper from './stepper.spec.ts';
 import strokeEditor from './stroke-editor.spec.ts';
 import suggestions from './suggestions.spec.ts';
@@ -209,9 +208,9 @@ export const registry: Record<string, SpecInput> = {
   'list-description': listDescription,
   'list-navigation': listNavigation,
   'list-row-button': listRowButton,
+  'loading-indicator': loadingIndicator,
   'menu': menu,
   'message': message,
-  'meter': meter,
   'motion-timeline': motionTimeline,
   'node-graph': nodeGraph,
   'notice-card': noticeCard,
@@ -242,7 +241,6 @@ export const registry: Record<string, SpecInput> = {
   'skeleton': skeleton,
   'slider': slider,
   'stack-row': stackRow,
-  'status-dot': statusDot,
   'stepper': stepper,
   'stroke-editor': strokeEditor,
   'suggestions': suggestions,

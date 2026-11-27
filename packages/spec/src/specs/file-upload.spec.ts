@@ -20,7 +20,7 @@ export default defineSpec({
     { name: 'item-icon', el: 'span', parent: 'item', required: false, description: '32px tile with a file-type icon (file-x on error): neutral.track / secondary; error danger.soft / danger.text; warning warning.soft / warning.text.' },
     { name: 'item-text', el: 'div', parent: 'item', required: false, description: 'Name, optional progress bar, meta line; 4px gap.' },
     { name: 'item-name', el: 'b', parent: 'item-text', required: false, description: 'File name; single line with an ellipsis.' },
-    { name: 'item-progress', el: 'any', parent: 'item-text', required: false, description: 'Progress bar, shown while status is uploading.' },
+    { name: 'item-progress', el: 'any', parent: 'item-text', required: false, description: 'Progress bar (a LoadingIndicator when no progress is given), shown while status is uploading.' },
     { name: 'item-meta', el: 'span', parent: 'item-text', required: false, description: 'Size, remaining time, "Uploaded" or the failure reason.' },
     { name: 'item-action', el: 'button', parent: 'item', required: false, description: 'uploading: IconButton xs "Cancel upload" (x); done: IconButton xs "Remove" (trash); error: ghost xs Button labelled "Remove".' },
   ],
@@ -117,12 +117,12 @@ export default defineSpec({
     ],
   },
   policies: ['P6', 'P8'],
-  composition: { uses: ['button', 'icon-button', 'progress'] },
+  composition: { uses: ['button', 'icon-button', 'progress', 'loading-indicator'] },
   examples: [{ id: 'file-upload', title: 'File upload · dropzone, progress, error', doc: 'file-upload#file-upload' }],
   usage: [
     'Common props (owner 2026-10-26): tone, variant, radius, shadow and size. Defaults (neutral, outline, none, none, md) render today’s upload. tone and variant style the dropzone only; size steps the gap only.',
     'Write the allowed formats and the size limit inside the dropzone.',
     'A failed file states the reason in its row and offers Remove.',
-    'Show progress only while uploading; if the amount is unknown, use an indeterminate progress.',
+    'Show progress only while uploading; if the amount is unknown (no progress given), the row shows a LoadingIndicator.',
   ],
 });

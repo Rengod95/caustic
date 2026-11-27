@@ -2,19 +2,18 @@ import { defineEntry } from '../schema.ts';
 
 export default defineEntry({
   id: 'progress',
-  intent: 'Show that work is loading or running and, when known, how far it has gone: a bar or a small ring.',
-  roles: ['feedback.progress'],
-  alsoFits: ['display.metric'],
+  intent: 'Show how far a known amount has gone: work that is running, or a measurement against a limit such as a budget or a quota.',
+  roles: ['feedback.progress', 'display.metric'],
   placement: ['inline', 'toolbar', 'card', 'page', 'transcript'],
-  keywords: ['spinner', 'loader', 'loading bar', 'progress bar', 'busy indicator', 'activity indicator'],
-  pairs: ['button', 'file-upload', 'alert', 'skeleton'],
+  keywords: ['progress bar', 'gauge', 'meter', 'budget bar', 'quota', 'usage meter', 'limit', 'ring progress'],
+  pairs: ['button', 'file-upload', 'alert', 'card-stat'],
   consider: [
-    { id: 'skeleton', when: 'a region is loading and its layout is already known' },
+    { id: 'loading-indicator', when: 'the amount is unknown' },
     { id: 'stepper', when: 'the progress is a sequence of named steps' },
   ],
   guidance: [
-    'Leave value unset when the amount is unknown; never invent a number.',
-    'The ring fits inline, in toolbars or while a region loads; the bar fits files, steps and long tasks.',
-    'Inside a control, mark it decorative and let the control carry aria-busy.',
+    'Use kind="meter" for a measurement against a limit; pass high as 50% of max for a budget so half spent reads warning and the full budget reads danger.',
+    'For work with no known amount use LoadingIndicator; never invent a number.',
+    'The tone colours the bar only; keep the label and value as neutral text.',
   ],
 });
