@@ -6,13 +6,13 @@ export default defineSpec({
   category: 'form',
   status: 'ready',
   purpose: 'Picks one or several options from a short set shown all at once: plans or export targets as cards with a description and a price, an export format or import source as a grid of equal tiles, or the answer to an agent question as rows with a hint.',
-  description: 'One radiogroup (type="single") or group of checkboxes (type="multiple") with roving focus, in three item layouts (layout). card (default): whole-card options on CardChoice with a title, an indicator, a description and an optional price; responsive grid. tile: flat equal tiles in 1 to 5 columns; a tile with an icon is laid out glyph over name, one without caption over name (the layout follows the item, D8). answer: rows of a radio or check mark, a label and a hint under the label, below the question. Every layout marks the chosen item by inversion (selection invert, the default: the selected utility) or, with selection tint, by a tone wash and a stronger edge, the text unchanged. question labels the group and renders above the items in the voice serif. Use RadioGroup for plain form radios and SegmentedControl for a compact mode switch.',
+  description: 'One radiogroup (type="single") or group of checkboxes (type="multiple") with roving focus, in three item layouts (layout). card (default): whole-card options, each a button with a title, an indicator, a description and an optional price; responsive grid. tile: flat equal tiles in 1 to 5 columns; a tile with an icon is laid out glyph over name, one without caption over name (the layout follows the item, D8). answer: rows of a radio or check mark, a label and a hint under the label, below the question. Every layout marks the chosen item by inversion (selection invert, the default: the selected utility) or, with selection tint, by a tone wash and a stronger edge, the text unchanged. question labels the group and renders above the items in the voice serif. Use RadioGroup for plain form radios and SegmentedControl for a compact mode switch.',
   role: 'radiogroup',
   slots: [
     { name: 'root', el: 'div', role: 'radiogroup', description: 'A bare grid (the items are the visible boxes). role=radiogroup (single) or group (multiple); named by aria-label or by the question (aria-labelledby). card: auto-fit columns at a 180px minimum, 10px gap; tile: 6px gap, 4 equal columns unless columns says otherwise; answer: one column, 6px gap.' },
     { name: 'question', el: 'span', parent: 'root', required: false, description: 'question prop: the agent question in the voice serif, spanning every column, with 4px extra below it (10px to the first answer against 6px between answers).' },
-    { name: 'item', el: 'button', parent: 'root', role: 'radio', description: 'One option: role radio (single, roving tabindex) or checkbox (multiple), aria-checked, data-state, data-value. card: a CardChoice painted with the card look: grid content | indicator, md radius, 14px padding, surface border edge (outline). tile: grid, content centred, md radius, 54px (caption) or 62px (glyph) tall. answer: grid with a 20px indicator column and the text, 8px gap, 10px padding, md radius, 1px inset edge.' },
-    { name: 'indicator', el: 'span', parent: 'item', required: false, description: 'card and answer: the 18px radio mark (dot) or checkbox mark (rounded square with a check), decorative and aria-hidden. card: the CardIndicator, top-right. Unchosen: surface with a border-strong ring. Chosen under invert: a neutral disc is paper (text-inverse) with an ink dot; under tint it is an ink disc with a paper dot. A status tone takes its solid with its on colour in both.' },
+    { name: 'item', el: 'button', parent: 'root', role: 'radio', description: 'One option: role radio (single, roving tabindex) or checkbox (multiple), aria-checked, data-state, data-value. card: a button painted with the card look (it replaces the former CardChoice): grid content | indicator, md radius, 14px padding, surface border edge (outline). tile: grid, content centred, md radius, 54px (caption) or 62px (glyph) tall. answer: grid with a 20px indicator column and the text, 8px gap, 10px padding, md radius, 1px inset edge.' },
+    { name: 'indicator', el: 'span', parent: 'item', required: false, description: 'card and answer: the 18px radio mark (dot) or checkbox mark (rounded square with a check), decorative and aria-hidden. card: the radio or checkbox mark, top-right. Unchosen: surface with a border-strong ring. Chosen under invert: a neutral disc is paper (text-inverse) with an ink dot; under tint it is an ink disc with a paper dot. A status tone takes its solid with its on colour in both.' },
     { name: 'icon', el: 'span', parent: 'item', required: false, description: 'Decorative glyph, 18px, text: above the name on a tile (the tile takes the glyph layout), before the title on a card.' },
     { name: 'title', el: 'any', parent: 'item', description: 'Option name. card: a b, top-left, semibold ui-md. tile: a span, the tile name. answer: a block span holding the label and the description (the item is a button, which only takes phrasing content).' },
     { name: 'description', el: 'span', parent: 'item', required: false, description: 'card: one short line under the title (ui-sm, text-tertiary). tile: the caption under the name, tight to it (14px line box; ui-xs, text-tertiary). answer: the hint on its own line inside the title block, 4px under the label (caption, text-tertiary). A chosen item inverts it to text-inverse at 75%.' },
@@ -143,7 +143,7 @@ export default defineSpec({
       'ArrowLeft / ArrowUp': 'single: choose the previous item (wraps) and move focus to it',
       'Space / Enter': 'choose (single) or toggle (multiple) the focused item',
     },
-    pointer: ['pressing an item chooses or toggles it', 'card items take the fill-hover overlay on hover and do not move (CardChoice)'],
+    pointer: ['pressing an item chooses or toggles it', 'card items take the fill-hover overlay on hover and do not move'],
     scenarios: [
       { name: 'card: click selects a card', props: { defaultValue: 'pro' }, steps: [{ do: 'click', slot: 'item' }], expect: [{ event: 'onValueChange', args: ['starter'] }, { slot: 'item', attr: { 'aria-checked': 'true' } }] },
       { name: 'card: arrow selects next', props: { defaultValue: 'starter' }, steps: [{ do: 'focus', slot: 'item' }, { do: 'press', key: 'ArrowDown' }], expect: [{ event: 'onValueChange', args: ['pro'] }] },
@@ -169,7 +169,7 @@ export default defineSpec({
     ],
   },
   policies: ['P4', 'P5', 'P6', 'P8'],
-  composition: { uses: ['card'], radix: [] },
+  composition: { uses: [], radix: [] },
   examples: [
     { id: 'choice-cards-choice-cards', title: 'Cards', doc: 'choice-cards#choice-cards' },
     { id: 'option-tiles-option-tiles-fill', title: 'Tiles: border or fill', doc: 'import-export#export' },
@@ -182,7 +182,7 @@ export default defineSpec({
     'Use card for 2 to 4 options that need a sentence or a price, tile for a few short options worth showing at once (for many options use Select), answer for an agent question in the transcript. The answer applies on selection; there is no submit.',
     'Keep the default outline face and the neutral tone: the chosen item is ink. Use a status tone only when the choice carries that status. Use subtle when a soft face needs a boundary, for example on a grey or tinted surface.',
     'Use selection tint when a short list of cards sits in a form or dialog and an ink block would be too loud: the chosen card keeps its text and takes a soft wash with a stronger edge. Keep the default invert for a choice that is the page\'s main action.',
-    'The card item is a CardChoice (composition uses card): it keeps the Card choice behaviour (button, role, aria-checked, the hover lift, the chosen inversion) and the CardIndicator; choice-group paints the card look on the plain card. Arrow-key movement is the group\'s.',
+    'The card item is its own button (CardChoice was merged into it, 2026-11-27): button, role radio or checkbox, aria-checked, data-state, the hover and pressed overlays, the chosen marking and the indicator are all here. For one standalone option use a ChoiceGroup with one item. Arrow-key movement is the group\'s.',
     'On narrow screens pass columns="3" to tile grids (the specimen collapses them at 480px and below).',
   ],
 });

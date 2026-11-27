@@ -4,7 +4,6 @@ import { createContext, useContext, useId, useRef, type ComponentProps, type Key
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius2, Gap2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import { CardChoice, CardIndicator } from '../card/card.tsx';
 import {
   choiceGroupAnswerDescriptionVariants, choiceGroupAnswerIndicatorVariants, choiceGroupAnswerVariants, choiceGroupCardDescriptionVariants,
   choiceGroupCardIndicatorVariants, choiceGroupCardTitleVariants, choiceGroupCardVariants, choiceGroupCheckVariants, choiceGroupPriceUnitVariants,
@@ -142,11 +141,12 @@ export function ChoiceGroupItem({ value, title, description, icon, price, priceU
   const choose = (e: Parameters<NonNullable<ComponentProps<'button'>['onClick']>>[0]) => { onClick?.(e); if (!e.defaultPrevented) ctx.select(value); };
   const tone: Tone2 = ctx.tone ?? 'neutral';
   const common = { 'data-layout': ctx.layout, 'data-value': value, disabled: off, tabIndex } as const;
+  const state = { role, 'aria-checked': checked, 'data-state': checked ? 'checked' : 'unchecked' } as const;
 
   if (ctx.layout === 'card') {
     return (
-      <CardChoice
-        data-slot="choice-group-item" {...common} type={role} checked={checked} variant="ghost" data-variant={ctx.variant ?? 'outline'}
+      <button
+        type="button" data-slot="choice-group-item" {...common} {...state} data-type={role} data-variant={ctx.variant ?? 'outline'}
         className={cn(choiceGroupCardVariants({ variant: ctx.variant, size: ctx.size, radius: ctx.radius, shadow: ctx.shadow, selection: ctx.selection, tone }), className)}
         onClick={choose} {...props}
       >
@@ -154,7 +154,10 @@ export function ChoiceGroupItem({ value, title, description, icon, price, priceU
           {icon != null && <span data-slot="choice-group-icon" aria-hidden="true" className={choiceGroupTileIconVariants()}>{icon}</span>}
           {title}
         </b>
-        <CardIndicator data-slot="choice-group-indicator" className={choiceGroupCardIndicatorVariants({ tone, selection: ctx.selection })} />
+        <span aria-hidden data-slot="choice-group-indicator" className={choiceGroupCardIndicatorVariants({ tone, selection: ctx.selection })}>
+          <span data-slot="choice-group-indicator-dot" className="size-radio-dot rounded-full bg-current opacity-0 group-data-[state=checked]/choice:opacity-100 group-data-[state=checked]/choice:animate-pop group-data-[type=checkbox]/choice:hidden" />
+          <Check className="hidden opacity-0 group-data-[type=checkbox]/choice:block group-data-[state=checked]/choice:opacity-100 group-data-[state=checked]/choice:animate-pop" />
+        </span>
         {description != null && <span data-slot="choice-group-description" className={choiceGroupCardDescriptionVariants({ size: ctx.size, selection: ctx.selection })}>{description}</span>}
         {price != null && (
           <span data-slot="choice-group-price" className={choiceGroupPriceVariants({ selection: ctx.selection })}>
@@ -162,11 +165,9 @@ export function ChoiceGroupItem({ value, title, description, icon, price, priceU
             {priceUnit != null && <small data-slot="choice-group-price-unit" className={choiceGroupPriceUnitVariants({ selection: ctx.selection })}>{priceUnit}</small>}
           </span>
         )}
-      </CardChoice>
+      </button>
     );
   }
-
-  const state = { role, 'aria-checked': checked, 'data-state': checked ? 'checked' : 'unchecked' } as const;
 
   if (ctx.layout === 'tile') {
     return (

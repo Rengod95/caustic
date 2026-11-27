@@ -2,6 +2,7 @@
 import type { Fixture } from './lib/fixture.ts';
 import accordion from './components/accordion/accordion.fixture.tsx';
 import activityTree from './components/activity-tree/activity-tree.fixture.tsx';
+import addCard from './components/add-card/add-card.fixture.tsx';
 import agentCursor from './components/agent-cursor/agent-cursor.fixture.tsx';
 import agentRequest from './components/agent-request/agent-request.fixture.tsx';
 import agentWorkArea from './components/agent-work-area/agent-work-area.fixture.tsx';
@@ -69,6 +70,7 @@ import inspectorBindings from './components/inspector-bindings/inspector-binding
 import inspectorPanel from './components/inspector-panel/inspector-panel.fixture.tsx';
 import kbd from './components/kbd/kbd.fixture.tsx';
 import layerTree from './components/layer-tree/layer-tree.fixture.tsx';
+import linkCard from './components/link-card/link-card.fixture.tsx';
 import list from './components/list/list.fixture.tsx';
 import listDescription from './components/list-description/list-description.fixture.tsx';
 import listNavigation from './components/list-navigation/list-navigation.fixture.tsx';
@@ -125,11 +127,13 @@ import tokenDiff from './components/token-diff/token-diff.fixture.tsx';
 import tokenGraph from './components/token-graph/token-graph.fixture.tsx';
 import toolCall from './components/tool-call/tool-call.fixture.tsx';
 import tooltip from './components/tooltip/tooltip.fixture.tsx';
+import wellCard from './components/well-card/well-card.fixture.tsx';
 import zoomControl from './components/zoom-control/zoom-control.fixture.tsx';
 
 export const fixtures: Record<string, Fixture> = {
   'accordion': accordion,
   'activity-tree': activityTree,
+  'add-card': addCard,
   'agent-cursor': agentCursor,
   'agent-request': agentRequest,
   'agent-work-area': agentWorkArea,
@@ -197,6 +201,7 @@ export const fixtures: Record<string, Fixture> = {
   'inspector-panel': inspectorPanel,
   'kbd': kbd,
   'layer-tree': layerTree,
+  'link-card': linkCard,
   'list': list,
   'list-description': listDescription,
   'list-navigation': listNavigation,
@@ -253,5 +258,6 @@ export const fixtures: Record<string, Fixture> = {
   'token-graph': tokenGraph,
   'tool-call': toolCall,
   'tooltip': tooltip,
+  'well-card': wellCard,
   'zoom-control': zoomControl,
 };

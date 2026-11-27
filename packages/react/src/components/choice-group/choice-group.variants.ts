@@ -45,16 +45,18 @@ export const choiceGroupVariants = cva('grid w-full', {
 // to the first answer against 6px between answers). It spans every column.
 export const choiceGroupQuestionVariants = cva('col-span-full mb-4 font-voice text-prose text-text');
 
-// ---- layout card (was ChoiceCards), painted on CardChoice ----------------------------------------------------------
-// CardChoice brings the button, role, aria-checked, data-state, the focus ring and the chosen inversion. It is rendered
-// with the plain skin; these classes put the card look on it: a two-column grid (content | indicator), the face of the
-// variant and the padding of the size. radius and shadow are set here, so they win over the card's own (the class merge
-// of CardChoice keeps the last value). The chosen inversion of CardChoice is re-set by selection (invert or tint).
+// ---- layout card (was ChoiceCards) -----------------------------------------------------------------------------------
+// The card item is a button with its own look: a two-column grid (content | indicator), the face of the variant, the
+// padding of the size, the hover and pressed overlays, the focus ring and the chosen marking (selection invert or tint).
 export const choiceGroupCardVariants = cva(
   [
-    'grid grid-cols-[1fr_auto] content-start items-start',
-    // Chosen: no elevation and no edge of the card's own (the selection sets the edge it wants).
-    'data-[state=checked]:not-disabled:shadow-none',
+    'group/choice relative grid min-w-0 grid-cols-[1fr_auto] content-start items-start font-ui text-text',
+    'cursor-pointer text-left no-underline outline-none transition-[box-shadow,background-color,color] duration-quick ease-out',
+    'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
+    'active:bg-[image:linear-gradient(var(--cs-color-fill-pressed),var(--cs-color-fill-pressed))]',
+    'focus-visible:shadow-focus',
+    // Chosen: no elevation and no edge of its own (the selection sets the edge it wants); the focus ring stays.
+    'data-[state=checked]:not-disabled:shadow-none data-[state=checked]:not-disabled:inset-ring-0 data-[state=checked]:not-disabled:focus-visible:shadow-focus',
     // Disabled is a colour, not opacity, and drops the inversion. A checked disabled card keeps a 1.5px edge.
     'disabled:pointer-events-none disabled:bg-surface-muted disabled:text-text-disabled disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
     'data-[state=checked]:disabled:shadow-[inset_0_0_0_1.5px_var(--cs-color-border-subtle)]',
@@ -86,8 +88,8 @@ export const choiceGroupCardVariants = cva(
       { selection: 'tint', tone: 'warning', className: 'data-[state=checked]:not-disabled:bg-warning-wash data-[state=checked]:not-disabled:inset-ring-warning-edge' },
       { selection: 'tint', tone: 'danger', className: 'data-[state=checked]:not-disabled:bg-danger-wash data-[state=checked]:not-disabled:inset-ring-danger-edge' },
       { selection: 'tint', tone: 'info', className: 'data-[state=checked]:not-disabled:bg-info-wash data-[state=checked]:not-disabled:inset-ring-info-edge' },
-      // Tint, unchosen hover: the fill-hover overlay on the faces; an outline card keeps its face and steps its edge. CardChoice
-      // lays its own unconditional hover overlay, so the outline turns the background image off for the unchosen state.
+      // Tint, unchosen hover: the fill-hover overlay on the faces; an outline card keeps its face and steps its edge. The
+      // base lays an unconditional hover overlay, so the outline turns the background image off for the unchosen state.
       { selection: 'tint', variant: ['solid', 'subtle', 'soft', 'ghost'], className: 'data-[state=unchecked]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]' },
       { selection: 'tint', variant: 'outline', className: 'data-[state=unchecked]:not-disabled:hover:bg-none data-[state=unchecked]:not-disabled:hover:shadow-edge-strong' },
     ],
@@ -98,7 +100,7 @@ export const choiceGroupCardVariants = cva(
 export const choiceGroupCardTitleVariants = cva('col-start-1 row-start-1 font-semibold text-text', {
   variants: {
     size: { xs: 'text-small font-medium', sm: 'text-body', md: 'text-body font-medium', lg: 'text-title-sm' },
-    selection: { invert: 'group-data-[state=checked]/card:group-enabled/card:text-text-inverse', tint: '' },
+    selection: { invert: 'group-data-[state=checked]/choice:group-enabled/choice:text-text-inverse', tint: '' },
   },
   defaultVariants: { size: 'md', selection: 'invert' },
 });
@@ -111,24 +113,27 @@ export const choiceGroupCardTitleVariants = cva('col-start-1 row-start-1 font-se
  */
 export const choiceGroupCardIndicatorVariants = cva(
   [
-    'col-start-2 row-start-1 bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] [&_[data-slot=card-indicator-dot]]:bg-current [&_svg]:size-icon-sm',
-    'group-disabled/card:bg-surface-muted group-disabled/card:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
-    'group-data-[state=checked]/card:group-disabled/card:bg-surface-muted group-data-[state=checked]/card:group-disabled/card:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+    'pointer-events-none inline-grid size-check flex-none place-items-center rounded-full transition-control [&_svg]:size-icon-sm',
+    'col-start-2 row-start-1 bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]',
+    'group-data-[type=checkbox]/choice:rounded-sm',
+    'group-data-[state=checked]/choice:shadow-none',
+    'group-disabled/choice:bg-surface-muted group-disabled/choice:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+    'group-data-[state=checked]/choice:group-disabled/choice:bg-surface-muted group-data-[state=checked]/choice:group-disabled/choice:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
   ],
   {
     variants: {
       tone: {
         neutral: 'text-surface',
-        success: 'text-success-on group-data-[state=checked]/card:bg-success-solid',
-        warning: 'text-warning-on group-data-[state=checked]/card:bg-warning-solid',
-        danger: 'text-danger-on group-data-[state=checked]/card:bg-danger-solid',
-        info: 'text-info-on group-data-[state=checked]/card:bg-info-solid',
+        success: 'text-success-on group-data-[state=checked]/choice:bg-success-solid',
+        warning: 'text-warning-on group-data-[state=checked]/choice:bg-warning-solid',
+        danger: 'text-danger-on group-data-[state=checked]/choice:bg-danger-solid',
+        info: 'text-info-on group-data-[state=checked]/choice:bg-info-solid',
       },
       selection: { invert: '', tint: '' },
     },
     compoundVariants: [
-      { selection: 'invert', tone: 'neutral', className: 'group-data-[state=checked]/card:bg-text-inverse group-data-[state=checked]/card:text-surface-inverse' },
-      { selection: 'tint', tone: 'neutral', className: 'group-data-[state=checked]/card:bg-surface-inverse group-data-[state=checked]/card:text-text-inverse' },
+      { selection: 'invert', tone: 'neutral', className: 'group-data-[state=checked]/choice:bg-text-inverse group-data-[state=checked]/choice:text-surface-inverse' },
+      { selection: 'tint', tone: 'neutral', className: 'group-data-[state=checked]/choice:bg-surface-inverse group-data-[state=checked]/choice:text-text-inverse' },
     ],
     defaultVariants: { tone: 'neutral', selection: 'invert' },
   },
@@ -141,19 +146,19 @@ export const choiceGroupCardIndicatorVariants = cva(
 export const choiceGroupCardDescriptionVariants = cva('col-start-1 font-normal text-text-tertiary', {
   variants: {
     size: { xs: 'text-small', sm: 'text-small', md: 'text-small', lg: 'text-body' },
-    selection: { invert: 'group-data-[state=checked]/card:group-enabled/card:text-text-inverse/75', tint: '' },
+    selection: { invert: 'group-data-[state=checked]/choice:group-enabled/choice:text-text-inverse/75', tint: '' },
   },
   defaultVariants: { size: 'md', selection: 'invert' },
 });
 export const choiceGroupPriceVariants = cva('col-span-full mt-6 text-title-lg tabular-nums text-text', {
   variants: {
-    selection: { invert: 'group-data-[state=checked]/card:group-enabled/card:text-text-inverse', tint: '' },
+    selection: { invert: 'group-data-[state=checked]/choice:group-enabled/choice:text-text-inverse', tint: '' },
   },
   defaultVariants: { selection: 'invert' },
 });
 export const choiceGroupPriceUnitVariants = cva('ms-4 text-caption text-text-tertiary', {
   variants: {
-    selection: { invert: 'group-data-[state=checked]/card:group-enabled/card:text-text-inverse/75', tint: '' },
+    selection: { invert: 'group-data-[state=checked]/choice:group-enabled/choice:text-text-inverse/75', tint: '' },
   },
   defaultVariants: { selection: 'invert' },
 });

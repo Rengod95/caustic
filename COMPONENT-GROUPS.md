@@ -1,6 +1,6 @@
 # 컴포넌트 묶음: active와 reserve
 
-결정 D4(Fresnel `docs/review/design-system/caustic-plan.md`)에 따라 Caustic 컴포넌트 126개를 두 묶음으로 나눈다. 이 목록은 2026-11-25에 Fresnel 소스를 읽어 뽑았고, 2026-11-26에 4단계 컴포넌트 12개를 더했다. 2026-11-27에 `dot-orb`, `drawn-check`, `kind-glyph`, `kind-tile`, `info-tip`, `confirm-dialog`, `form-layout` 7개를 뺐다(아래 "뺀 컴포넌트").
+결정 D4(Fresnel `docs/review/design-system/caustic-plan.md`)에 따라 Caustic 컴포넌트 129개를 두 묶음으로 나눈다. 이 목록은 2026-11-25에 Fresnel 소스를 읽어 뽑았고, 2026-11-26에 4단계 컴포넌트 12개를 더했다. 2026-11-27에 `dot-orb`, `drawn-check`, `kind-glyph`, `kind-tile`, `info-tip`, `confirm-dialog`, `form-layout` 7개를 뺐다(아래 "뺀 컴포넌트"). 같은 날 카드 분리로 `link-card`, `add-card`, `well-card` 3개를 active에 더했다(아래 "카드 분리").
 
 ## 뽑은 방법
 
@@ -10,11 +10,22 @@
 - `cn`, `ToneScope` 같은 공용 도구는 컴포넌트가 아니어서 세지 않는다.
 - 4단계 컴포넌트 12개(`caption`부터 `shimmer-text`까지)는 아직 `@caustic/react`로 import되지 않는다. Fresnel 제품 화면이 같은 기능을 사본으로 쓰므로, 4단계에서 Caustic으로 옮기는 대상으로 보고 active에 넣었다(근거: Fresnel `docs/review/design-system/shared-components.md`, `settings.md`, `convo.md`). `shimmer-text`의 에이전트 빛 정의는 아직 정해지지 않았다(Fresnel `README.md` 5절 Q1, Q2).
 
-## active (55개)
+## active (58개)
 
 Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단계(12개 추가)에서 2.0 토큰으로 옮기고 기준 그림을 다시 승인한다.
 
-`accordion`, `activity-tree`, `agent-request`, `alert`, `badge`, `button`, `caption`, `card`, `card-stat`, `checkbox`, `chip`, `choice-group`, `code-diff`, `combobox`, `context-analytics`, `copy-line`, `dialog`, `empty-state`, `field`, `floating-bar`, `icon-button`, `input`, `kbd`, `list`, `list-description`, `list-navigation`, `list-row-button`, `menu`, `message`, `meter`, `number-field`, `popover`, `progress`, `radio-group`, `screen-header`, `scroll-area`, `section-header`, `segmented-control`, `select`, `settings-list`, `sheet`, `shimmer-text`, `side-panel`, `skeleton`, `status-dot`, `stepper`, `switch`, `table`, `tabs`, `tag-input`, `textarea`, `timeline`, `toast`, `tooltip`, `zoom-control`
+`accordion`, `activity-tree`, `add-card`, `agent-request`, `alert`, `badge`, `button`, `caption`, `card`, `card-stat`, `checkbox`, `chip`, `choice-group`, `code-diff`, `combobox`, `context-analytics`, `copy-line`, `dialog`, `empty-state`, `field`, `floating-bar`, `icon-button`, `input`, `kbd`, `link-card`, `list`, `list-description`, `list-navigation`, `list-row-button`, `menu`, `message`, `meter`, `number-field`, `popover`, `progress`, `radio-group`, `screen-header`, `scroll-area`, `section-header`, `segmented-control`, `select`, `settings-list`, `sheet`, `shimmer-text`, `side-panel`, `skeleton`, `status-dot`, `stepper`, `switch`, `table`, `tabs`, `tag-input`, `textarea`, `timeline`, `toast`, `tooltip`, `well-card`, `zoom-control`
+
+## 카드 분리 (2026-11-27)
+
+`card` 하나가 맡던 일을 디자인 기준으로 나눴다. `card`는 정적 상자만 남기고, 나머지는 별도 컴포넌트로 옮기거나 지웠다.
+
+- `card`: 정적 상자와 공용 부품(`CardHeader`, `CardIcon`, `CardHeading`, `CardEyebrow`, `CardTitle`, `CardDescription`, `CardTrailing`, `CardBody`, `CardFooter`, `CardMeta`, `CardSpacer`). `variant`는 surface, solid, subtle, soft, outline, ghost. dashed, well, `layout="fill"`, `density="shell"`은 뺐다.
+- `link-card`: 예전 `CardLink`. 카드 전체가 링크이거나(`as="button"`이면 제자리 동작) 한 번의 동작이다. 헤더 끝에 `LinkCardArrow`가 온다.
+- `add-card`: 예전 `variant="dashed"` + `CardLink as="button"`. 격자 끝에 두는 점선 만들기 타일이다.
+- `well-card`: 예전 `variant="well"` + `CardPanel` + `density="shell"`. 바깥 껍데기와 안쪽 패널의 이중 베젤이다.
+- `choice-group`: 예전 `CardChoice`는 `ChoiceGroup`의 카드 항목으로 합쳤다. 라디오와 체크박스 표시, 제목과 설명, 선택 상태가 모두 그 항목에 있다.
+- 지운 것: `CardCover`와 오버레이 부품, 히어로 타일(`CardHeadline`, `CardVisual`), `CardOrb`. Fresnel 제품 화면이 쓰지 않는다.
 
 ## 뺀 컴포넌트 (2026-11-27 검토)
 

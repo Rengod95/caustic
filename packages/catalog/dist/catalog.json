@@ -12,6 +12,7 @@
     "action.secondary": {
       "description": "Other commands next to the main one, or quiet commands in rows and toolbars.",
       "components": [
+        "add-card",
         "button",
         "menu",
         "suggestions"
@@ -223,6 +224,7 @@
       "components": [
         "breadcrumb",
         "foundation-toolbar",
+        "link-card",
         "list-navigation",
         "pagination",
         "tabs"
@@ -263,7 +265,8 @@
         "card",
         "inspector-panel",
         "scroll-area",
-        "side-panel"
+        "side-panel",
+        "well-card"
       ]
     },
     "layout.structure": {
@@ -427,6 +430,7 @@
         "card",
         "empty-state",
         "layer-tree",
+        "link-card",
         "list",
         "list-navigation",
         "resize-handle",
@@ -434,12 +438,14 @@
         "side-panel",
         "skeleton",
         "tabs",
-        "timeline"
+        "timeline",
+        "well-card"
       ]
     },
     "stage": {
       "description": "The main work surface (AppShellStage).",
       "components": [
+        "add-card",
         "agent-work-area",
         "app-shell",
         "canvas-artboard",
@@ -451,13 +457,15 @@
         "empty-state",
         "floating-bar",
         "foundation-toolbar",
+        "link-card",
         "motion-timeline",
         "node-graph",
         "resize-handle",
         "suggestions",
         "table",
         "theme-gallery",
-        "token-graph"
+        "token-graph",
+        "well-card"
       ]
     },
     "end": {
@@ -485,6 +493,7 @@
         "inspector-bindings",
         "inspector-panel",
         "layer-tree",
+        "link-card",
         "list",
         "list-description",
         "message",
@@ -503,7 +512,8 @@
         "tabs",
         "textarea",
         "timeline",
-        "tool-call"
+        "tool-call",
+        "well-card"
       ]
     },
     "overlay": {
@@ -740,6 +750,7 @@
       "description": "Inside a card or a list row.",
       "components": [
         "activity-tree",
+        "add-card",
         "alert",
         "alias-chain",
         "avatar",
@@ -759,6 +770,7 @@
         "empty-state",
         "field",
         "icon-button",
+        "link-card",
         "list-description",
         "menu",
         "meter",
@@ -778,13 +790,15 @@
         "switch",
         "textarea",
         "timeline",
-        "token-diff"
+        "token-diff",
+        "well-card"
       ]
     },
     "page": {
       "description": "Directly on a page or a dashboard grid.",
       "components": [
         "accordion",
+        "add-card",
         "alert",
         "breadcrumb",
         "button",
@@ -798,6 +812,7 @@
         "context-analytics",
         "empty-state",
         "file-upload",
+        "link-card",
         "list",
         "list-description",
         "meter",
@@ -815,7 +830,8 @@
         "tabs",
         "theme-gallery",
         "timeline",
-        "token-graph"
+        "token-graph",
+        "well-card"
       ]
     },
     "inline": {
@@ -1826,6 +1842,195 @@
           "id": "activity-tree-failed",
           "title": "Activity tree · failed step",
           "code": "const nodes: ActivityNode[] = [\n  { id: 's1', kind: 'step', status: 'done', label: 'Read theme tokens' },\n  { id: 'c1', kind: 'call', label: 'read_tokens · theme/lagoon', meta: '128' },\n  { id: 's2', kind: 'step', status: 'done', label: 'Audit contrast' },\n  { id: 'c2', kind: 'call', label: 'audit_contrast · 42 pairs', meta: '0 fail' },\n  { id: 's3', kind: 'step', status: 'active', label: 'Apply spacing and radius', meta: 'step 3' },\n  { id: 'c3', kind: 'call', running: true, label: 'edit_layers · Pricing / Team', meta: 'running' },\n  { id: 'c4', kind: 'call', unassigned: true, label: 'screenshot_frame · Checkout', meta: 'Unassigned' },\n];\n\nconst failedNodes: ActivityNode[] = [\n  nodes[0]!,\n  { id: 'f1', kind: 'step', status: 'failed', label: 'Apply spacing and radius' },\n  { id: 'fc1', kind: 'call', failed: true, label: 'edit_layers · Pricing / Team', meta: 'timed out' },\n];\n\nconst worker = { name: 'Worker · canvas-editor', meta: 'round 4' };\n\n<ActivityTree nodes={failedNodes} worker={worker} />"
+        }
+      ]
+    },
+    "add-card": {
+      "id": "add-card",
+      "name": "AddCard",
+      "category": "card",
+      "status": "ready",
+      "intent": "The dashed create tile at the end of a grid of cards: a plus icon and a label that creates a new item.",
+      "roles": [
+        "action.secondary"
+      ],
+      "alsoFits": [
+        "layout.container"
+      ],
+      "placement": [
+        "page",
+        "stage",
+        "card"
+      ],
+      "keywords": [
+        "add tile",
+        "create card",
+        "new item",
+        "dashed card",
+        "placeholder tile"
+      ],
+      "pairs": [
+        "card",
+        "link-card"
+      ],
+      "consider": [
+        {
+          "id": "button",
+          "when": "the action sits in a toolbar, a form or a row rather than at the end of a grid"
+        },
+        {
+          "id": "empty-state",
+          "when": "nothing exists yet and the area needs an explanation and next steps"
+        }
+      ],
+      "guidance": [
+        "Name what it creates in the label (\"Add axis\"), not just \"Add\".",
+        "It fills its grid cell and is at least 76px tall; put it last in the grid."
+      ],
+      "import": "import { AddCard } from '@caustic/react';",
+      "exports": [
+        "AddCard",
+        "addCardVariants"
+      ],
+      "el": "button",
+      "props": {
+        "tone": {
+          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
+          "default": "neutral",
+          "required": false,
+          "description": "Status colour (text and dashed edge).",
+          "values": [
+            "neutral",
+            "success",
+            "warning",
+            "danger",
+            "info"
+          ]
+        },
+        "radius": {
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "default": "md",
+          "required": false,
+          "description": "Corner radius (radius token).",
+          "values": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        "icon": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "The leading glyph. Default: a plus."
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "Blocks activation; the label and edge take the disabled colours."
+        },
+        "children": {
+          "type": "ReactNode",
+          "required": true,
+          "description": "The label: what is created (\"Add axis\")."
+        }
+      },
+      "exportProps": {
+        "AddCard": {
+          "icon": {
+            "type": "ReactNode",
+            "required": false,
+            "description": "The leading glyph. Default: a plus."
+          },
+          "radius": {
+            "type": "BlockRadius2",
+            "default": "md",
+            "required": false,
+            "description": "Corner radius (radius token).",
+            "values": [
+              "none",
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "tone": {
+            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+            "default": "neutral",
+            "required": false,
+            "description": "Status colour (text and dashed edge).",
+            "values": [
+              "neutral",
+              "success",
+              "warning",
+              "danger",
+              "info"
+            ]
+          }
+        }
+      },
+      "variants": {
+        "tone": {
+          "values": [
+            "neutral",
+            "success",
+            "warning",
+            "danger",
+            "info"
+          ],
+          "default": "neutral",
+          "description": "Status colour. neutral is secondary text on a border-strong edge. A status tone takes its text and its dashed edge."
+        },
+        "radius": {
+          "values": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": "md",
+          "description": "Corner radius by radius token. md matches the cards in the grid."
+        }
+      },
+      "parts": [],
+      "events": {
+        "onClick": {
+          "payload": "MouseEvent<HTMLButtonElement>",
+          "when": "the tile is pressed"
+        }
+      },
+      "keyboard": {
+        "Enter": "presses the tile",
+        "Space": "presses the tile"
+      },
+      "a11y": {
+        "labelRequired": false,
+        "notes": [
+          "AddCard is a native button named by its label; name what it creates (\"Add axis\"), not just \"Add\".",
+          "The icon is aria-hidden; the label carries the meaning."
+        ]
+      },
+      "flags": {
+        "agent": false,
+        "floating": false,
+        "field": false
+      },
+      "uses": [],
+      "usedBy": [
+        "card"
+      ],
+      "examples": [
+        {
+          "id": "add-card",
+          "title": "Add cards",
+          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*200)),1fr))] items-stretch gap-14';\n\nconst tiles = [\n  { id: 'size', title: 'Size', values: 'sm, md, lg' },\n  { id: 'tone', title: 'Tone', values: 'neutral, success, warning' },\n];\n\n<div className=\"grid w-full gap-14\">\n  <div className={grid}>\n    {tiles.map(t => (\n      <Card key={t.id} variant=\"outline\">\n        <CardHeader><CardHeading><CardTitle>{t.title}</CardTitle><CardDescription>{t.values}</CardDescription></CardHeading></CardHeader>\n      </Card>\n    ))}\n    <AddCard>Add axis</AddCard>\n  </div>\n  <div className={grid}>\n    <AddCard icon={<FileUp />}>Import file</AddCard>\n    <AddCard tone=\"info\">Add provider</AddCard>\n    <AddCard disabled>Add seat</AddCard>\n  </div>\n</div>"
         }
       ]
     },
@@ -5942,7 +6147,8 @@
         "menu",
         "paint-well",
         "reading-order",
-        "table"
+        "table",
+        "well-card"
       ],
       "examples": [
         {
@@ -6709,6 +6915,7 @@
         "textarea",
         "timeline",
         "toast",
+        "well-card",
         "zoom-control"
       ],
       "examples": [
@@ -9800,13 +10007,11 @@
       "name": "Card",
       "category": "card",
       "status": "ready",
-      "intent": "Group related content into one surface: a static card, a whole-card link or a whole-card choice.",
+      "intent": "Group related content into one static surface with a header, a body and a footer.",
       "roles": [
         "layout.container"
       ],
       "alsoFits": [
-        "choice.single",
-        "navigation.local",
         "display.metric",
         "agent.request"
       ],
@@ -9822,8 +10027,7 @@
         "panel",
         "box",
         "surface",
-        "feature card",
-        "link card"
+        "feature card"
       ],
       "pairs": [
         "card-stat",
@@ -9835,72 +10039,61 @@
       ],
       "consider": [
         {
+          "id": "link-card",
+          "when": "the whole card is one link or one action"
+        },
+        {
+          "id": "choice-group",
+          "when": "the cards are options of a set that the user picks from"
+        },
+        {
+          "id": "well-card",
+          "when": "one figure or short list should sit in a sunken double bezel"
+        },
+        {
           "id": "card-stat",
           "when": "the card shows one KPI with a delta and a sparkline"
-        },
-        {
-          "id": "list",
-          "when": "many similar items should read as rows rather than tiles"
-        },
-        {
-          "id": "empty-state",
-          "when": "the card is an add or empty placeholder with next steps"
         }
       ],
       "guidance": [
-        "CardLink makes the whole card one target; CardChoice makes the whole card one choice.",
+        "Card is static; its header, body and footer parts are shared by LinkCard and WellCard.",
         "shadow=\"md\" lifts a card over a stage; content an agent produced stays a neutral card and names its author in the text.",
         "The root sets the inset and the gap between sections; parts carry no outer padding."
       ],
-      "import": "import { Card, CardLink, CardChoice, CardHeader, CardIcon, CardOrb, CardHeading, CardEyebrow, CardTitle, CardDescription, CardTrailing, CardBody, CardPanel, CardHeadline, CardVisual, CardFooter, CardMeta, CardSpacer, CardArrow, CardIndicator, CardCover, CardImage, CardCoverTag, CardOverlay, CardOverlayTag, CardOverlayTitle, CardOverlayDescription } from '@caustic/react';",
+      "import": "import { Card, CardHeader, CardIcon, CardHeading, CardEyebrow, CardTitle, CardDescription, CardTrailing, CardBody, CardFooter, CardMeta, CardSpacer } from '@caustic/react';",
       "exports": [
         "Card",
-        "CardLink",
-        "CardChoice",
         "CardHeader",
         "CardIcon",
-        "CardOrb",
         "CardHeading",
         "CardEyebrow",
         "CardTitle",
         "CardDescription",
         "CardTrailing",
         "CardBody",
-        "CardPanel",
-        "CardHeadline",
-        "CardVisual",
         "CardFooter",
         "CardMeta",
         "CardSpacer",
-        "CardArrow",
-        "CardIndicator",
-        "CardCover",
-        "CardImage",
-        "CardCoverTag",
-        "CardOverlay",
-        "CardOverlayTag",
-        "CardOverlayTitle",
-        "CardOverlayDescription",
+        "cardSkin",
         "cardVariants",
         "cardHeaderVariants",
         "cardIconVariants",
         "cardTitleVariants",
-        "cardFooterVariants",
-        "cardCoverVariants"
+        "cardFooterVariants"
       ],
-      "el": "any",
+      "el": "div",
       "props": {
         "flush": {
           "type": "boolean",
           "default": false,
           "required": false,
-          "description": "Card, CardLink, CardChoice: no inset and no gap; children run to the edge and the card clips them (a list card: rows with their own padding)."
+          "description": "No inset and no gap; children run to the edge and the card clips them (a list card: rows with their own padding)."
         },
         "divided": {
           "type": "boolean",
           "default": false,
           "required": false,
-          "description": "Card, CardLink, CardChoice: a 1px border-subtle hairline between the direct children. Use with flush for a card of rows."
+          "description": "A 1px border-subtle hairline between the direct children. Use with flush for a card of rows."
         },
         "badge": {
           "type": "ReactNode",
@@ -9908,19 +10101,17 @@
           "description": "CardHeader: one short Badge at the end of the header row (slot badge). Absent renders nothing; the header is unchanged."
         },
         "variant": {
-          "type": "'surface' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'dashed' | 'well'",
+          "type": "'surface' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "surface",
           "required": false,
-          "description": "The emphasis (Card, CardLink and CardChoice). See the variant axis.",
+          "description": "The emphasis. See the variant axis.",
           "values": [
             "surface",
             "solid",
             "subtle",
             "soft",
             "outline",
-            "ghost",
-            "dashed",
-            "well"
+            "ghost"
           ]
         },
         "tone": {
@@ -9966,69 +10157,12 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Inset and gap: xs 8 / 6, sm 12 / 8, md 15 x 14 / 10, lg 20 / 12 (well: the bezel 2 / 3 / 4 / 6). Parts read it from the root (data-size).",
+          "description": "Inset and gap: xs 8 / 6, sm 12 / 8, md 15 x 14 / 10, lg 20 / 12. Parts read it from the root (data-size).",
           "values": [
             "xs",
             "sm",
             "md",
             "lg"
-          ]
-        },
-        "href": {
-          "type": "string",
-          "required": false,
-          "description": "CardLink: destination. The whole card is one link."
-        },
-        "asChild": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "CardLink: render the child element (a router link) as the card."
-        },
-        "as": {
-          "type": "'a' | 'button'",
-          "default": "a",
-          "required": false,
-          "description": "CardLink: a navigates; button is an in-place action (variant dashed: the add card).",
-          "values": [
-            "a",
-            "button"
-          ]
-        },
-        "type": {
-          "type": "'radio' | 'checkbox'",
-          "default": "radio",
-          "required": false,
-          "description": "CardChoice: radio = one of a set (in a role=\"radiogroup\"; a click selects), checkbox = toggles on its own.",
-          "values": [
-            "radio",
-            "checkbox"
-          ]
-        },
-        "value": {
-          "type": "string",
-          "required": false,
-          "description": "CardChoice: the value the card stands for (data-value), for the group that owns the selection."
-        },
-        "checked": {
-          "type": "boolean",
-          "required": false,
-          "description": "CardChoice: controlled selection."
-        },
-        "defaultChecked": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "CardChoice: uncontrolled initial selection."
-        },
-        "layout": {
-          "type": "'cover' | 'overlay'",
-          "default": "cover",
-          "required": false,
-          "description": "CardCover part prop (not the root layout): cover = picture above header and footer, which sit on the content panel; overlay = text over the picture on a scrim (the card drops its inset).",
-          "values": [
-            "cover",
-            "overlay"
           ]
         },
         "headerAlign": {
@@ -10039,16 +10173,6 @@
           "values": [
             "start",
             "center"
-          ]
-        },
-        "density": {
-          "type": "'default' | 'shell'",
-          "default": "default",
-          "required": false,
-          "description": "CardHeader / CardFooter: shell for a well card.",
-          "values": [
-            "default",
-            "shell"
           ]
         },
         "footer": {
@@ -10066,7 +10190,7 @@
         "children": {
           "type": "ReactNode",
           "required": false,
-          "description": "Parts: header, body or panel, footer, cover, or any other section."
+          "description": "Parts: header, body, footer, or any other section."
         }
       },
       "exportProps": {
@@ -10075,22 +10199,13 @@
             "type": "boolean",
             "default": false,
             "required": false,
-            "description": "Card, CardLink, CardChoice: a 1px border-subtle hairline between the direct children. Use with flush for a card of rows."
+            "description": "A 1px border-subtle hairline between the direct children. Use with flush for a card of rows."
           },
           "flush": {
             "type": "boolean",
             "default": false,
             "required": false,
-            "description": "Card, CardLink, CardChoice: no inset and no gap; children run to the edge and the card clips them (a list card: rows with their own padding)."
-          },
-          "layout": {
-            "type": "CardLayout",
-            "required": false,
-            "description": "",
-            "values": [
-              "fill",
-              "hug"
-            ]
+            "description": "No inset and no gap; children run to the edge and the card clips them (a list card: rows with their own padding)."
           },
           "radius": {
             "type": "BlockRadius2",
@@ -10122,7 +10237,7 @@
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Inset and gap: xs 8 / 6, sm 12 / 8, md 15 x 14 / 10, lg 20 / 12 (well: the bezel 2 / 3 / 4 / 6). Parts read it from the root (data-size).",
+            "description": "Inset and gap: xs 8 / 6, sm 12 / 8, md 15 x 14 / 10, lg 20 / 12. Parts read it from the root (data-size).",
             "values": [
               "xs",
               "sm",
@@ -10147,248 +10262,14 @@
             "type": "CardVariant",
             "default": "surface",
             "required": false,
-            "description": "The emphasis (Card, CardLink and CardChoice). See the variant axis.",
+            "description": "The emphasis. See the variant axis.",
             "values": [
               "solid",
               "subtle",
               "soft",
               "outline",
               "ghost",
-              "surface",
-              "dashed",
-              "well"
-            ]
-          }
-        },
-        "CardLink": {
-          "as": {
-            "type": "\"a\" | \"button\"",
-            "default": "a",
-            "required": false,
-            "description": "CardLink: a navigates; button is an in-place action (variant dashed: the add card).",
-            "values": [
-              "a",
-              "button"
-            ]
-          },
-          "asChild": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "CardLink: render the child element (a router link) as the card."
-          },
-          "divided": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Card, CardLink, CardChoice: a 1px border-subtle hairline between the direct children. Use with flush for a card of rows."
-          },
-          "flush": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Card, CardLink, CardChoice: no inset and no gap; children run to the edge and the card clips them (a list card: rows with their own padding)."
-          },
-          "layout": {
-            "type": "CardLayout",
-            "required": false,
-            "description": "",
-            "values": [
-              "fill",
-              "hug"
-            ]
-          },
-          "onClick": {
-            "type": "MouseEventHandler<HTMLElement>",
-            "required": false,
-            "description": ""
-          },
-          "radius": {
-            "type": "BlockRadius2",
-            "default": "md",
-            "required": false,
-            "description": "Root corner radius (radius token).",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl"
-            ]
-          },
-          "shadow": {
-            "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "none",
-            "required": false,
-            "description": "Root elevation (elevation token). An elevation replaces the resting line (one depth cue).",
-            "values": [
-              "none",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "size": {
-            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "md",
-            "required": false,
-            "description": "Inset and gap: xs 8 / 6, sm 12 / 8, md 15 x 14 / 10, lg 20 / 12 (well: the bezel 2 / 3 / 4 / 6). Parts read it from the root (data-size).",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Status colour of the card. See the tone axis.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
-          "variant": {
-            "type": "CardVariant",
-            "default": "surface",
-            "required": false,
-            "description": "The emphasis (Card, CardLink and CardChoice). See the variant axis.",
-            "values": [
-              "solid",
-              "subtle",
-              "soft",
-              "outline",
-              "ghost",
-              "surface",
-              "dashed",
-              "well"
-            ]
-          }
-        },
-        "CardChoice": {
-          "checked": {
-            "type": "boolean",
-            "required": false,
-            "description": "CardChoice: controlled selection."
-          },
-          "defaultChecked": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "CardChoice: uncontrolled initial selection."
-          },
-          "divided": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Card, CardLink, CardChoice: a 1px border-subtle hairline between the direct children. Use with flush for a card of rows."
-          },
-          "flush": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Card, CardLink, CardChoice: no inset and no gap; children run to the edge and the card clips them (a list card: rows with their own padding)."
-          },
-          "layout": {
-            "type": "CardLayout",
-            "required": false,
-            "description": "",
-            "values": [
-              "fill",
-              "hug"
-            ]
-          },
-          "onCheckedChange": {
-            "type": "(checked: boolean) => void",
-            "required": false,
-            "description": ""
-          },
-          "radius": {
-            "type": "BlockRadius2",
-            "default": "md",
-            "required": false,
-            "description": "Root corner radius (radius token).",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl"
-            ]
-          },
-          "shadow": {
-            "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "none",
-            "required": false,
-            "description": "Root elevation (elevation token). An elevation replaces the resting line (one depth cue).",
-            "values": [
-              "none",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "size": {
-            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "md",
-            "required": false,
-            "description": "Inset and gap: xs 8 / 6, sm 12 / 8, md 15 x 14 / 10, lg 20 / 12 (well: the bezel 2 / 3 / 4 / 6). Parts read it from the root (data-size).",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Status colour of the card. See the tone axis.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
-          "type": {
-            "type": "\"checkbox\" | \"radio\"",
-            "default": "radio",
-            "required": false,
-            "description": "CardChoice: radio = one of a set (in a role=\"radiogroup\"; a click selects), checkbox = toggles on its own.",
-            "values": [
-              "checkbox",
-              "radio"
-            ]
-          },
-          "value": {
-            "type": "string",
-            "required": false,
-            "description": "CardChoice: the value the card stands for (data-value), for the group that owns the selection."
-          },
-          "variant": {
-            "type": "CardVariant",
-            "default": "surface",
-            "required": false,
-            "description": "The emphasis (Card, CardLink and CardChoice). See the variant axis.",
-            "values": [
-              "solid",
-              "subtle",
-              "soft",
-              "outline",
-              "ghost",
-              "surface",
-              "dashed",
-              "well"
+              "surface"
             ]
           }
         },
@@ -10397,16 +10278,6 @@
             "type": "ReactNode",
             "required": false,
             "description": "CardHeader: one short Badge at the end of the header row (slot badge). Absent renders nothing; the header is unchanged."
-          },
-          "density": {
-            "type": "\"default\" | \"shell\"",
-            "default": "default",
-            "required": false,
-            "description": "CardHeader / CardFooter: shell for a well card.",
-            "values": [
-              "default",
-              "shell"
-            ]
           },
           "headerAlign": {
             "type": "\"center\" | \"start\"",
@@ -10420,13 +10291,6 @@
           }
         },
         "CardIcon": {},
-        "CardOrb": {
-          "live": {
-            "type": "boolean",
-            "required": false,
-            "description": ""
-          }
-        },
         "CardHeading": {},
         "CardEyebrow": {},
         "CardTitle": {
@@ -10447,20 +10311,7 @@
         "CardDescription": {},
         "CardTrailing": {},
         "CardBody": {},
-        "CardPanel": {},
-        "CardHeadline": {},
-        "CardVisual": {},
         "CardFooter": {
-          "density": {
-            "type": "\"default\" | \"shell\"",
-            "default": "default",
-            "required": false,
-            "description": "CardHeader / CardFooter: shell for a well card.",
-            "values": [
-              "default",
-              "shell"
-            ]
-          },
           "footer": {
             "type": "\"start\" | \"end\" | \"block\" | \"divided\"",
             "default": "start",
@@ -10478,220 +10329,10 @@
           "href": {
             "type": "string",
             "required": false,
-            "description": "CardLink: destination. The whole card is one link."
+            "description": ""
           }
         },
-        "CardSpacer": {},
-        "CardArrow": {},
-        "CardIndicator": {},
-        "CardCover": {
-          "layout": {
-            "type": "\"cover\" | \"overlay\"",
-            "default": "cover",
-            "required": false,
-            "description": "CardCover part prop (not the root layout): cover = picture above header and footer, which sit on the content panel; overlay = text over the picture on a scrim (the card drops its inset).",
-            "values": [
-              "cover",
-              "overlay"
-            ]
-          }
-        },
-        "CardImage": {},
-        "CardCoverTag": {
-          "category": {
-            "type": "CategoryIndex | \"inject\" | \"hook\" | \"drive\" | \"tool\" | \"block\"",
-            "required": false,
-            "description": ""
-          },
-          "children": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "Parts: header, body or panel, footer, cover, or any other section."
-          },
-          "dot": {
-            "type": "boolean",
-            "required": false,
-            "description": ""
-          },
-          "icon": {
-            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
-            "required": false,
-            "description": ""
-          },
-          "lead": {
-            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
-            "required": false,
-            "description": ""
-          },
-          "mono": {
-            "type": "boolean",
-            "required": false,
-            "description": ""
-          },
-          "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\"",
-            "default": "md",
-            "required": false,
-            "description": "Root corner radius (radius token).",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "full"
-            ],
-            "deprecatedValues": [
-              "full"
-            ]
-          },
-          "size": {
-            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "md",
-            "required": false,
-            "description": "Inset and gap: xs 8 / 6, sm 12 / 8, md 15 x 14 / 10, lg 20 / 12 (well: the bezel 2 / 3 / 4 / 6). Parts read it from the root (data-size).",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "swatch": {
-            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
-            "required": false,
-            "description": ""
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"category\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Status colour of the card. See the tone axis.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "category"
-            ],
-            "deprecatedValues": [
-              "category"
-            ]
-          },
-          "variant": {
-            "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
-            "required": false,
-            "description": "",
-            "values": [
-              "solid",
-              "subtle",
-              "soft",
-              "outline",
-              "ghost"
-            ]
-          }
-        },
-        "CardOverlay": {},
-        "CardOverlayTag": {
-          "category": {
-            "type": "CategoryIndex | \"inject\" | \"hook\" | \"drive\" | \"tool\" | \"block\"",
-            "required": false,
-            "description": ""
-          },
-          "children": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "Parts: header, body or panel, footer, cover, or any other section."
-          },
-          "dot": {
-            "type": "boolean",
-            "required": false,
-            "description": ""
-          },
-          "icon": {
-            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
-            "required": false,
-            "description": ""
-          },
-          "lead": {
-            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
-            "required": false,
-            "description": ""
-          },
-          "mono": {
-            "type": "boolean",
-            "required": false,
-            "description": ""
-          },
-          "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\"",
-            "default": "md",
-            "required": false,
-            "description": "Root corner radius (radius token).",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "full"
-            ],
-            "deprecatedValues": [
-              "full"
-            ]
-          },
-          "size": {
-            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "md",
-            "required": false,
-            "description": "Inset and gap: xs 8 / 6, sm 12 / 8, md 15 x 14 / 10, lg 20 / 12 (well: the bezel 2 / 3 / 4 / 6). Parts read it from the root (data-size).",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "swatch": {
-            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
-            "required": false,
-            "description": ""
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"category\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Status colour of the card. See the tone axis.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "category"
-            ],
-            "deprecatedValues": [
-              "category"
-            ]
-          },
-          "variant": {
-            "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
-            "required": false,
-            "description": "",
-            "values": [
-              "solid",
-              "subtle",
-              "soft",
-              "outline",
-              "ghost"
-            ]
-          }
-        },
-        "CardOverlayTitle": {},
-        "CardOverlayDescription": {}
+        "CardSpacer": {}
       },
       "variants": {
         "variant": {
@@ -10701,12 +10342,10 @@
             "subtle",
             "soft",
             "outline",
-            "ghost",
-            "dashed",
-            "well"
+            "ghost"
           ],
           "default": "surface",
-          "description": "Emphasis, strongest first. surface (default) is the resting card: surface fill with the 1px inside line (shadow-edge). solid = the tone solid fill (neutral is ink, surface-inverse with text-inverse). subtle = the soft face with a 1px tone edge (inset ring). soft = the tone wash, no edge. outline = no fill, a 1px edge (border, border-strong on hover; a tone takes its edge). ghost = transparent, no edge. Component-specific: dashed = the add card (dashed outline, centred, secondary text; render as CardLink as=\"button\"); well = the double bezel (a surface-muted shell with a CardPanel inside)."
+          "description": "Emphasis, strongest first. surface (default) is the resting card: surface fill with the 1px inside line (shadow-edge). solid = the tone solid fill (neutral is ink, surface-inverse with text-inverse). subtle = the soft face with a 1px tone edge (inset ring). soft = the tone wash, no edge. outline = no fill, a 1px edge (border, border-strong on hover; a tone takes its edge). ghost = transparent, no edge."
         },
         "tone": {
           "values": [
@@ -10717,7 +10356,7 @@
             "info"
           ],
           "default": "neutral",
-          "description": "Status colour of the card. neutral is ink. A status tone takes its inside ring on surface, its edge on outline and dashed, its wash on soft, subtle and well, its solid on solid, and its text on soft, subtle, outline and dashed."
+          "description": "Status colour of the card. neutral is ink. A status tone takes its inside ring on surface, its edge on outline, its wash on soft and subtle, its solid on solid, and its text on soft, subtle and outline."
         },
         "radius": {
           "values": [
@@ -10740,14 +10379,6 @@
           ],
           "default": "none",
           "description": "Root elevation for a floating card. none keeps the resting line. An explicit elevation replaces the resting surface line (one depth cue); a tone ring and the subtle edge still show."
-        },
-        "layout": {
-          "values": [
-            "hug",
-            "fill"
-          ],
-          "default": "hug",
-          "description": "The root layout. hug stacks the sections from the top; fill spreads them top to bottom so a tall tile aligns its visual to the bottom. Not the CardCover layout (cover | overlay), which is a part prop."
         }
       },
       "sizes": {
@@ -10761,26 +10392,12 @@
       },
       "parts": [
         {
-          "name": "CardLink",
-          "slot": "",
-          "el": "",
-          "required": false,
-          "description": ""
-        },
-        {
-          "name": "CardChoice",
-          "slot": "",
-          "el": "",
-          "required": false,
-          "description": ""
-        },
-        {
           "name": "CardHeader",
           "slot": "header",
           "el": "div",
           "parent": "Card",
           "required": true,
-          "description": "Row, 12px gap: optional leading icon tile (or orb), the heading stack (flexible), optional trailing control. Top-aligned, or center-aligned when it holds a tile, badge or switch. density shell (well card): centred, padding 10 12 12, title in text-secondary."
+          "description": "Row, 12px gap: optional leading icon tile, the heading stack (flexible), optional trailing control. Top-aligned, or center-aligned when it holds a tile, badge or switch."
         },
         {
           "name": "CardIcon",
@@ -10789,14 +10406,6 @@
           "parent": "CardHeader",
           "required": true,
           "description": "Leading tile, 36px (size-card-tile), surface-muted with text, the 18px glyph centred (aria-hidden). One colour."
-        },
-        {
-          "name": "CardOrb",
-          "slot": "orb",
-          "el": "span",
-          "parent": "CardHeader",
-          "required": false,
-          "description": "Leading working mark: a 14px DotOrb (tone ink, state working, progress), aria-hidden, in place of a tile. Live by default; live={false} draws a still frame. State the work in text as well."
         },
         {
           "name": "CardHeading",
@@ -10820,7 +10429,7 @@
           "el": "span",
           "parent": "Card",
           "required": true,
-          "description": "Card title, title-sm (15 / 22, semibold). Lives in the heading stack, in a shell header, or in the body when the card has no heading. Pass as=\"h3\" for a real heading; not inside a link or choice card."
+          "description": "Card title, title-sm (15 / 22, semibold). Lives in the heading stack or in the body when the card has no heading. Pass as=\"h3\" for a real heading."
         },
         {
           "name": "CardDescription",
@@ -10844,31 +10453,7 @@
           "el": "div",
           "parent": "Card",
           "required": true,
-          "description": "Grid with a 10px gap, body in 13 / 18. Paragraphs have no margin. text on the static surface card (the reading card); text-secondary on every other emphasis and on link and choice cards."
-        },
-        {
-          "name": "CardPanel",
-          "slot": "panel",
-          "el": "div",
-          "parent": "Card",
-          "required": false,
-          "description": "Well card: the inset surface panel holding the content (a body: 10px gap). Surface fill with a 1px inside line, radius sm (the shell radius md less the 4px bezel)."
-        },
-        {
-          "name": "CardHeadline",
-          "slot": "headline",
-          "el": "span",
-          "parent": "Card",
-          "required": false,
-          "description": "Large title (balanced wrapping, title 17 / 24) of a tall hero tile (layout fill); small tiles use the card title."
-        },
-        {
-          "name": "CardVisual",
-          "slot": "visual",
-          "el": "div",
-          "parent": "Card",
-          "required": false,
-          "description": "Inset visual well of a tall tile: radius sm, bg-sunken fill, at least 80px tall, content centred, pushed to the bottom (margin-top auto), fills the remaining height."
+          "description": "Grid with a 10px gap, body in 13 / 18. Paragraphs have no margin. text on the static surface card (the reading card); text-secondary on every other emphasis."
         },
         {
           "name": "CardFooter",
@@ -10876,7 +10461,7 @@
           "el": "div",
           "parent": "Card",
           "required": true,
-          "description": "Row, 8px gap, wraps, items centred. Plain, end-aligned, divided (full-bleed hairline above) or block (child button fills the width). density shell (well card): padding 10 12 8."
+          "description": "Row, 8px gap, wraps, items centred. Plain, end-aligned, divided (full-bleed hairline above) or block (child button fills the width)."
         },
         {
           "name": "CardMeta",
@@ -10893,103 +10478,16 @@
           "parent": "Card",
           "required": false,
           "description": "Flexible filler that pushes what follows to the end."
-        },
-        {
-          "name": "CardArrow",
-          "slot": "arrow",
-          "el": "span",
-          "parent": "Card",
-          "required": false,
-          "description": "Link card: arrow-up-right (14px, aria-hidden) at the trailing end of the header; moves 2px up and right on hover."
-        },
-        {
-          "name": "CardIndicator",
-          "slot": "indicator",
-          "el": "span",
-          "parent": "Card",
-          "required": false,
-          "description": "Choice card: decorative radio mark (18px, aria-hidden, no pointer events) at the trailing end of the header. Unchecked: a surface disc with a 1px inside border-strong line. Checked: a paper disc (text-inverse); a rounded square with a check for type checkbox."
-        },
-        {
-          "name": "CardCover",
-          "slot": "cover",
-          "el": "div",
-          "parent": "Card",
-          "required": false,
-          "description": "Full-bleed media box, first in the card. layout cover: a 16:9 window (an in-flow 16:9 ::before) that is not positioned, so the picture fills the whole card behind it; its ::after, at the window bottom edge, is the content panel: the card surface at full opacity (no blur, no translucency), running to the card bottom. layout overlay: 4/5, overflow hidden, and the card drops its inset and gap."
-        },
-        {
-          "name": "CardImage",
-          "slot": "image",
-          "el": "any",
-          "parent": "CardCover",
-          "required": false,
-          "description": "The picture (an img, or a decorative element). cover: fills the whole card, sharp in the 16:9 window and under the content panel; overlay: fills the cover. Scales to 1.04 on card hover (duration-slow, ease-out)."
-        },
-        {
-          "name": "CardCoverTag",
-          "slot": "cover-tag",
-          "el": "any",
-          "parent": "CardCover",
-          "required": false,
-          "description": "Cover layout: a Badge pinned 12px from the top-left corner (variant solid for Draft)."
-        },
-        {
-          "name": "CardOverlay",
-          "slot": "overlay",
-          "el": "div",
-          "parent": "CardCover",
-          "required": false,
-          "description": "Overlay layout: bottom-anchored stack over a scrim (dark gradient from transparent at 40% to the scrim colour at 78%), 16px padding, 4px gap, text-inverse text."
-        },
-        {
-          "name": "CardOverlayTag",
-          "slot": "overlay-tag",
-          "el": "any",
-          "parent": "CardOverlay",
-          "required": false,
-          "description": "Badge over the image: a solid ink Badge (surface-inverse with text-inverse), readable on any picture in both themes."
-        },
-        {
-          "name": "CardOverlayTitle",
-          "slot": "overlay-title",
-          "el": "b",
-          "parent": "CardOverlay",
-          "required": false,
-          "description": "Large headline over the image (title 17 / 24)."
-        },
-        {
-          "name": "CardOverlayDescription",
-          "slot": "overlay-description",
-          "el": "span",
-          "parent": "CardOverlay",
-          "required": false,
-          "description": "Supporting line over the image, text-inverse at 80%."
         }
       ],
-      "events": {
-        "onClick": {
-          "payload": "MouseEvent<HTMLElement>",
-          "when": "a link card or the dashed add card is pressed"
-        },
-        "onCheckedChange": {
-          "payload": "boolean",
-          "when": "a choice card is chosen (radio) or toggled (checkbox) by click, Enter or Space"
-        }
-      },
-      "keyboard": {
-        "Enter": "follows a link card, presses the add card, or chooses a choice card",
-        "Space": "presses the add card or chooses (toggles) a choice card"
-      },
+      "events": {},
+      "keyboard": {},
       "a11y": {
         "labelRequired": false,
         "notes": [
           "Card is a static container, not a landmark. Give it a heading (title as=\"h3\") only when it should appear in the outline.",
-          "CardLink is a native anchor (or a button with as=\"button\") named by its content; CardChoice is a button with role radio or checkbox and aria-checked. Group radio choice cards in a role=\"radiogroup\" with an aria-label; arrow-key movement is the group owner's job.",
-          "Do not nest interactive controls inside a link or choice card (the overlay \"Use template\" is a visual affordance on a static card).",
-          "Decorative parts (tile glyph, orb, arrow, indicator) are aria-hidden; selection is also exposed as aria-checked, never colour alone.",
-          "A working state is also stated in text next to the orb; reduced motion stops the orb (the global rule).",
-          "Overlay text always sits on the scrim; informative images need alt, decorative covers alt=\"\"."
+          "Do not put an onClick on Card. A card that is one target is a LinkCard; one option of a set is a ChoiceGroup card item.",
+          "The tile glyph is aria-hidden; state is never carried by colour alone."
         ]
       },
       "flags": {
@@ -10998,6 +10496,7 @@
         "field": false
       },
       "uses": [
+        "add-card",
         "avatar",
         "badge",
         "button",
@@ -11012,68 +10511,44 @@
       "usedBy": [
         "agent-request",
         "card-stat",
-        "choice-group"
+        "link-card",
+        "well-card"
       ],
       "examples": [
         {
           "id": "header-variations",
           "title": "Header variations",
-          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 260)),1fr))] items-start gap-14';\n\n<div className={grid}>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Title only</CardTitle></CardHeading></CardHeader>\n    <CardBody><p>Short cards with one idea do not need a description.</p></CardBody>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Title + description</CardTitle><CardDescription>A sentence that says what this card is for.</CardDescription></CardHeading></CardHeader>\n    <CardBody><p>The description sits 2px under the title; the body starts one gap below.</p></CardBody>\n  </Card>\n  <Card>\n    <CardHeader>\n      <CardHeading><CardTitle>Trailing icon</CardTitle><CardDescription>Menu, close or expand.</CardDescription></CardHeading>\n      <CardTrailing><IconButton size=\"sm\" label=\"More\"><Ellipsis /></IconButton></CardTrailing>\n    </CardHeader>\n    <CardBody><p>The icon button is pulled into the corner so its hit area does not push the title down.</p></CardBody>\n  </Card>\n  <Card>\n    <CardHeader headerAlign=\"center\">\n      <CardIcon><SwatchBook /></CardIcon>\n      <CardHeading><CardTitle>Leading tile</CardTitle><CardDescription>3 themes · 128 tokens</CardDescription></CardHeading>\n      <CardTrailing><Badge tone=\"success\" icon={<Check />}>AA</Badge></CardTrailing>\n    </CardHeader>\n  </Card>\n  <Card>\n    <CardHeader headerAlign=\"center\">\n      <CardIcon><WandSparkles /></CardIcon>\n      <CardHeading><CardTitle>Trailing switch</CardTitle><CardDescription>Agent may edit tokens</CardDescription></CardHeading>\n      <CardTrailing><Switch defaultChecked aria-label=\"Agent may edit tokens\" /></CardTrailing>\n    </CardHeader>\n  </Card>\n  <Card>\n    <CardHeader>\n      <CardHeading><CardEyebrow>Eyebrow</CardEyebrow><CardTitle>Title with eyebrow</CardTitle></CardHeading>\n      <CardTrailing><IconButton size=\"sm\" label=\"Open\"><ArrowUpRight /></IconButton></CardTrailing>\n    </CardHeader>\n  </Card>\n</div>"
+          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14';\n\n<div className={grid}>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Title only</CardTitle></CardHeading></CardHeader>\n    <CardBody><p>Short cards with one idea do not need a description.</p></CardBody>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Title + description</CardTitle><CardDescription>A sentence that says what this card is for.</CardDescription></CardHeading></CardHeader>\n    <CardBody><p>The description sits 2px under the title; the body starts one gap below.</p></CardBody>\n  </Card>\n  <Card>\n    <CardHeader>\n      <CardHeading><CardTitle>Trailing icon</CardTitle><CardDescription>Menu, close or expand.</CardDescription></CardHeading>\n      <CardTrailing><IconButton size=\"sm\" label=\"More\"><Ellipsis /></IconButton></CardTrailing>\n    </CardHeader>\n    <CardBody><p>The icon button is pulled into the corner so its hit area does not push the title down.</p></CardBody>\n  </Card>\n  <Card>\n    <CardHeader headerAlign=\"center\">\n      <CardIcon><SwatchBook /></CardIcon>\n      <CardHeading><CardTitle>Leading tile</CardTitle><CardDescription>3 themes · 128 tokens</CardDescription></CardHeading>\n      <CardTrailing><Badge tone=\"success\" icon={<Check />}>AA</Badge></CardTrailing>\n    </CardHeader>\n  </Card>\n  <Card>\n    <CardHeader headerAlign=\"center\">\n      <CardIcon><WandSparkles /></CardIcon>\n      <CardHeading><CardTitle>Trailing switch</CardTitle><CardDescription>Agent may edit tokens</CardDescription></CardHeading>\n      <CardTrailing><Switch defaultChecked aria-label=\"Agent may edit tokens\" /></CardTrailing>\n    </CardHeader>\n  </Card>\n  <Card>\n    <CardHeader>\n      <CardHeading><CardEyebrow>Eyebrow</CardEyebrow><CardTitle>Title with eyebrow</CardTitle></CardHeading>\n      <CardTrailing><IconButton size=\"sm\" label=\"Open\"><ArrowUpRight /></IconButton></CardTrailing>\n    </CardHeader>\n  </Card>\n</div>"
         },
         {
           "id": "body-content",
           "title": "Body content",
-          "code": "<div className={gridTwo}>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Release notes</CardTitle><CardDescription>v2.4 · Oct 1</CardDescription></CardHeading></CardHeader>\n    <CardBody>\n      <p>Themes can now inherit from another theme. Overrides stay local, and every change is checked for contrast in both modes before it saves.</p>\n      <p>The agent proposes inherited values instead of copying them.</p>\n    </CardBody>\n  </Card>\n  <Card>\n    <CardHeader>\n      <CardHeading><CardTitle>Seats</CardTitle><CardDescription>Team plan</CardDescription></CardHeading>\n      <CardTrailing><Badge>8 / 10</Badge></CardTrailing>\n    </CardHeader>\n    <CardBody>\n      <Progress value={80} aria-label=\"Seats used\" />\n      <div className=\"flex items-center justify-between gap-8\">\n        <Stack>\n          <Avatar name=\"Mina Kim\" color=\"coral\" />\n          <Avatar name=\"Jin Soo\" color=\"iris\" />\n          <Avatar name=\"Dae Ho\" color=\"mint\" />\n          <span className=\"relative inline-grid size-avatar-sm shrink-0 place-items-center rounded-full bg-surface-muted font-ui text-caption font-semibold text-text-secondary shadow-[0_0_0_2px_var(--cs-color-surface)]\">+5</span>\n        </Stack>\n        <CardMeta>2 seats left</CardMeta>\n      </div>\n    </CardBody>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Invite a teammate</CardTitle><CardDescription>They join as an editor.</CardDescription></CardHeading></CardHeader>\n    <CardBody>\n      <Field label=\"Email\" className=\"[&_[data-slot=field-label]]:leading-4.75\"><Input prefix={<Mail />} placeholder=\"name@company.com\" /></Field>\n      <div className=\"flex items-center justify-between gap-8\">\n        <span className=\"text-small text-text-secondary\">Role</span>\n        <SegmentedControl size=\"xs\" aria-label=\"Role\" defaultValue=\"editor\">\n          <SegmentedControlItem value=\"viewer\">Viewer</SegmentedControlItem>\n          <SegmentedControlItem value=\"editor\">Editor</SegmentedControlItem>\n        </SegmentedControl>\n      </div>\n    </CardBody>\n    <CardFooter footer=\"end\"><Button size=\"sm\">Send invite</Button></CardFooter>\n  </Card>\n  <Card>\n    <CardHeader>\n      <CardHeading><CardTitle>Recent frames</CardTitle></CardHeading>\n      <CardMeta href=\"#\" className=\"underline\">See all<ChevronRight /></CardMeta>\n    </CardHeader>\n    <CardBody className=\"-mx-inset-regular-x gap-0\">\n      {rows.map(r => (\n        <div key={r.id} className=\"relative flex min-h-64 items-center gap-12 px-14 py-8 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-74 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle\">\n          <span className=\"h-36 w-48 flex-none rounded-sm shadow-edge [background:var(--thumb)]\" style={{ ['--thumb' as string]: r.thumb }} />\n          <span className=\"grid min-w-0 flex-1 gap-px\"><b className=\"truncate font-ui text-body font-medium text-text\">{r.title}</b><span className=\"truncate text-small font-normal text-text-tertiary\">{r.meta}</span></span>\n          <ChevronRight className=\"size-icon-lg flex-none text-text-tertiary\" aria-hidden />\n        </div>\n      ))}\n    </CardBody>\n  </Card>\n</div>"
+          "code": "<div className={gridTwo}>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Release notes</CardTitle><CardDescription>v2.4 · Oct 1</CardDescription></CardHeading></CardHeader>\n    <CardBody>\n      <p>Themes can now inherit from another theme. Overrides stay local, and every change is checked for contrast in both modes before it saves.</p>\n      <p>The agent proposes inherited values instead of copying them.</p>\n    </CardBody>\n  </Card>\n  <Card>\n    <CardHeader>\n      <CardHeading><CardTitle>Seats</CardTitle><CardDescription>Team plan</CardDescription></CardHeading>\n      <CardTrailing><Badge>8 / 10</Badge></CardTrailing>\n    </CardHeader>\n    <CardBody>\n      <Progress value={80} aria-label=\"Seats used\" />\n      <div className=\"flex items-center justify-between gap-8\">\n        <Stack>\n          <Avatar name=\"Mina Kim\" color=\"coral\" />\n          <Avatar name=\"Jin Soo\" color=\"iris\" />\n          <Avatar name=\"Dae Ho\" color=\"mint\" />\n          <span className=\"relative inline-grid size-avatar-sm shrink-0 place-items-center rounded-full bg-surface-muted font-ui text-caption font-semibold text-text-secondary shadow-[0_0_0_2px_var(--cs-color-surface)]\">+5</span>\n        </Stack>\n        <CardMeta>2 seats left</CardMeta>\n      </div>\n    </CardBody>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Invite a teammate</CardTitle><CardDescription>They join as an editor.</CardDescription></CardHeading></CardHeader>\n    <CardBody>\n      <Field label=\"Email\" className=\"[&_[data-slot=field-label]]:leading-19\"><Input prefix={<Mail />} placeholder=\"name@company.com\" /></Field>\n      <div className=\"flex items-center justify-between gap-8\">\n        <span className=\"text-small text-text-secondary\">Role</span>\n        <SegmentedControl size=\"xs\" aria-label=\"Role\" defaultValue=\"editor\">\n          <SegmentedControlItem value=\"viewer\">Viewer</SegmentedControlItem>\n          <SegmentedControlItem value=\"editor\">Editor</SegmentedControlItem>\n        </SegmentedControl>\n      </div>\n    </CardBody>\n    <CardFooter footer=\"end\"><Button size=\"sm\">Send invite</Button></CardFooter>\n  </Card>\n  <Card>\n    <CardHeader>\n      <CardHeading><CardTitle>Recent frames</CardTitle></CardHeading>\n      <CardMeta href=\"#\" className=\"underline\">See all<ChevronRight /></CardMeta>\n    </CardHeader>\n    <CardBody className=\"-mx-inset-regular-x gap-0\">\n      {rows.map(r => (\n        <div key={r.id} className=\"relative flex min-h-64 items-center gap-12 px-14 py-8 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-74 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle\">\n          <span className=\"h-36 w-48 flex-none rounded-sm shadow-edge [background:var(--thumb)]\" style={{ ['--thumb' as string]: r.thumb }} />\n          <span className=\"grid min-w-0 flex-1 gap-px\"><b className=\"truncate font-ui text-body font-medium text-text\">{r.title}</b><span className=\"truncate text-small font-normal text-text-tertiary\">{r.meta}</span></span>\n          <ChevronRight className=\"size-icon-lg flex-none text-text-tertiary\" aria-hidden />\n        </div>\n      ))}\n    </CardBody>\n  </Card>\n</div>"
         },
         {
           "id": "footer-variations",
           "title": "Footer variations",
-          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 260)),1fr))] items-start gap-14';\n\nfunction Stack({ children }: { children: ReactNode }) {\n  return <div className=\"flex [&>*]:shadow-[0_0_0_2px_var(--cs-color-surface)] [&>*+*]:-ml-6\">{children}</div>;\n}\n\n<div className={grid}>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Actions, right</CardTitle><CardDescription>Plain footer, one gap above.</CardDescription></CardHeading></CardHeader>\n    <CardFooter footer=\"end\"><Button variant=\"ghost\" size=\"sm\">Dismiss</Button><Button size=\"sm\">Apply</Button></CardFooter>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Divided footer</CardTitle><CardDescription>Body keeps its own bottom inset.</CardDescription></CardHeading></CardHeader>\n    <CardBody><p>Use a divider when the footer holds controls that act on the whole card.</p></CardBody>\n    <CardFooter footer=\"divided\"><CardMeta><Clock />Saved 2m ago</CardMeta><CardSpacer /><Button variant=\"outline\" size=\"sm\">Open</Button></CardFooter>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>People + link</CardTitle><CardDescription>Pricing refresh</CardDescription></CardHeading></CardHeader>\n    <CardFooter>\n      <Stack><Avatar name=\"Mina Kim\" color=\"coral\" /><Avatar name=\"Caustic\" kind=\"agent\" /></Stack>\n      <CardMeta>Mina and Caustic</CardMeta>\n      <CardSpacer />\n      <CardMeta href=\"#\" className=\"text-text underline\">Open<ArrowUpRight /></CardMeta>\n    </CardFooter>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Full-width action</CardTitle><CardDescription>One primary step.</CardDescription></CardHeading></CardHeader>\n    <CardFooter footer=\"block\"><Button>Continue</Button></CardFooter>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Checkbox + buttons</CardTitle></CardHeading></CardHeader>\n    <CardBody><p>Publishing replaces v2.3 for everyone with the link.</p></CardBody>\n    <CardFooter footer=\"divided\">\n      <span className=\"inline-flex items-center gap-8\"><Checkbox aria-label=\"Don't ask again\" /><span className=\"text-small text-text-secondary\">Don’t ask again</span></span>\n      <CardSpacer />\n      <Button variant=\"ghost\" size=\"sm\">Cancel</Button>\n      <Button size=\"sm\">Publish</Button>\n    </CardFooter>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Status footer</CardTitle><CardDescription>Export · React</CardDescription></CardHeading></CardHeader>\n    <CardFooter footer=\"divided\">\n      <Badge tone=\"success\" dot>Ready</Badge>\n      <CardMeta>3 files · 48 KB</CardMeta>\n      <CardSpacer />\n      <IconButton size=\"sm\" label=\"Download\"><Download /></IconButton>\n    </CardFooter>\n  </Card>\n</div>"
+          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14';\n\nfunction Stack({ children }: { children: ReactNode }) {\n  return <div className=\"flex [&>*]:shadow-[0_0_0_2px_var(--cs-color-surface)] [&>*+*]:-ml-6\">{children}</div>;\n}\n\n<div className={grid}>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Actions, right</CardTitle><CardDescription>Plain footer, one gap above.</CardDescription></CardHeading></CardHeader>\n    <CardFooter footer=\"end\"><Button variant=\"ghost\" size=\"sm\">Dismiss</Button><Button size=\"sm\">Apply</Button></CardFooter>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Divided footer</CardTitle><CardDescription>Body keeps its own bottom inset.</CardDescription></CardHeading></CardHeader>\n    <CardBody><p>Use a divider when the footer holds controls that act on the whole card.</p></CardBody>\n    <CardFooter footer=\"divided\"><CardMeta><Clock />Saved 2m ago</CardMeta><CardSpacer /><Button variant=\"outline\" size=\"sm\">Open</Button></CardFooter>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>People + link</CardTitle><CardDescription>Pricing refresh</CardDescription></CardHeading></CardHeader>\n    <CardFooter>\n      <Stack><Avatar name=\"Mina Kim\" color=\"coral\" /><Avatar name=\"Caustic\" kind=\"agent\" /></Stack>\n      <CardMeta>Mina and Caustic</CardMeta>\n      <CardSpacer />\n      <CardMeta href=\"#\" className=\"text-text underline\">Open<ArrowUpRight /></CardMeta>\n    </CardFooter>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Full-width action</CardTitle><CardDescription>One primary step.</CardDescription></CardHeading></CardHeader>\n    <CardFooter footer=\"block\"><Button>Continue</Button></CardFooter>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Checkbox + buttons</CardTitle></CardHeading></CardHeader>\n    <CardBody><p>Publishing replaces v2.3 for everyone with the link.</p></CardBody>\n    <CardFooter footer=\"divided\">\n      <span className=\"inline-flex items-center gap-8\"><Checkbox aria-label=\"Don't ask again\" /><span className=\"text-small text-text-secondary\">Don’t ask again</span></span>\n      <CardSpacer />\n      <Button variant=\"ghost\" size=\"sm\">Cancel</Button>\n      <Button size=\"sm\">Publish</Button>\n    </CardFooter>\n  </Card>\n  <Card>\n    <CardHeader><CardHeading><CardTitle>Status footer</CardTitle><CardDescription>Export · React</CardDescription></CardHeading></CardHeader>\n    <CardFooter footer=\"divided\">\n      <Badge tone=\"success\" dot>Ready</Badge>\n      <CardMeta>3 files · 48 KB</CardMeta>\n      <CardSpacer />\n      <IconButton size=\"sm\" label=\"Download\"><Download /></IconButton>\n    </CardFooter>\n  </Card>\n</div>"
         },
         {
           "id": "card-surface-surface-card",
           "title": "Surface card",
-          "code": "function Meter({ label, value, pct }: { label: string; value: string; pct: number }) {\n  return (\n    <div className=\"grid gap-6\">\n      <div className=\"flex justify-between text-small font-normal leading-4.75\"><span className=\"text-text-secondary\">{label}</span><b className=\"font-semibold tabular-nums text-text\">{value}</b></div>\n      <Progress value={pct} aria-label={label} />\n    </div>\n  );\n}\n\n<div className=\"grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 320)),1fr))] items-start gap-14\">\n  <Card>\n    <CardHeader>\n      <CardHeading><CardTitle>Team plan</CardTitle><CardDescription>Billed yearly · renews Mar 2027</CardDescription></CardHeading>\n      <CardTrailing><IconButton size=\"sm\" label=\"More\"><Ellipsis /></IconButton></CardTrailing>\n    </CardHeader>\n    <CardBody>\n      <Meter label=\"Seats\" value=\"8 / 10\" pct={80} />\n      <Meter label=\"Agent rounds\" value=\"3,912 / 5,000\" pct={78} />\n    </CardBody>\n    <CardFooter footer=\"divided\">\n      <CardMeta>Resets Nov 1</CardMeta>\n      <CardSpacer />\n      <Button variant=\"ghost\" size=\"sm\">Manage</Button>\n      <Button size=\"sm\">Upgrade</Button>\n    </CardFooter>\n  </Card>\n  <Card>\n    <CardHeader headerAlign=\"center\">\n      <CardIcon><GitBranch /></CardIcon>\n      <CardHeading><CardTitle>Lagoon Dark</CardTitle><CardDescription>Inherits Lagoon · 14 overrides</CardDescription></CardHeading>\n      <CardTrailing><Badge tone=\"success\" icon={<Check />}>AA</Badge></CardTrailing>\n    </CardHeader>\n    <CardBody>\n      <div className=\"flex gap-6\">\n        <Badge mono size=\"md\" swatch=\"var(--cs-color-surface-inverse)\">surface-inverse</Badge>\n        <Badge mono size=\"md\" swatch=\"var(--cs-color-surface)\">surface</Badge>\n        <Badge mono size=\"md\">+12</Badge>\n      </div>\n    </CardBody>\n  </Card>\n</div>"
+          "code": "function Meter({ label, value, pct }: { label: string; value: string; pct: number }) {\n  return (\n    <div className=\"grid gap-6\">\n      <div className=\"flex justify-between text-small font-normal leading-19\"><span className=\"text-text-secondary\">{label}</span><b className=\"font-semibold tabular-nums text-text\">{value}</b></div>\n      <Progress value={pct} aria-label={label} />\n    </div>\n  );\n}\n\n<div className=\"grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14\">\n  <Card>\n    <CardHeader>\n      <CardHeading><CardTitle>Team plan</CardTitle><CardDescription>Billed yearly · renews Mar 2027</CardDescription></CardHeading>\n      <CardTrailing><IconButton size=\"sm\" label=\"More\"><Ellipsis /></IconButton></CardTrailing>\n    </CardHeader>\n    <CardBody>\n      <Meter label=\"Seats\" value=\"8 / 10\" pct={80} />\n      <Meter label=\"Agent rounds\" value=\"3,912 / 5,000\" pct={78} />\n    </CardBody>\n    <CardFooter footer=\"divided\">\n      <CardMeta>Resets Nov 1</CardMeta>\n      <CardSpacer />\n      <Button variant=\"ghost\" size=\"sm\">Manage</Button>\n      <Button size=\"sm\">Upgrade</Button>\n    </CardFooter>\n  </Card>\n  <Card>\n    <CardHeader headerAlign=\"center\">\n      <CardIcon><GitBranch /></CardIcon>\n      <CardHeading><CardTitle>Lagoon Dark</CardTitle><CardDescription>Inherits Lagoon · 14 overrides</CardDescription></CardHeading>\n      <CardTrailing><Badge tone=\"success\" icon={<Check />}>AA</Badge></CardTrailing>\n    </CardHeader>\n    <CardBody>\n      <div className=\"flex gap-6\">\n        <Badge mono size=\"md\" swatch=\"var(--cs-color-surface-inverse)\">surface-inverse</Badge>\n        <Badge mono size=\"md\" swatch=\"var(--cs-color-surface)\">surface</Badge>\n        <Badge mono size=\"md\">+12</Badge>\n      </div>\n    </CardBody>\n  </Card>\n</div>"
         },
         {
           "id": "card-glass-glass-card",
           "title": "Elevated card",
-          "code": "const stage = 'radial-gradient(circle at 18% 22%, oklch(.78 .13 205 / .9), transparent 42%), radial-gradient(circle at 82% 30%, oklch(.82 .12 80 / .85), transparent 40%), radial-gradient(circle at 55% 95%, oklch(.7 .14 158 / .7), transparent 45%), var(--cs-color-bg)';\n\nconst stageStyle = { ['--stage' as string]: stage };\n\n<div className=\"relative grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,calc(var(--spacing) * 260)),1fr))] items-start gap-14 overflow-hidden rounded-lg p-28 [background:var(--stage)]\" style={stageStyle}>\n  <Card shadow=\"md\">\n    <CardHeader>\n      <CardHeading><CardTitle>Now playing</CardTitle><CardDescription>Agent session · Pricing refresh</CardDescription></CardHeading>\n      <CardOrb />\n    </CardHeader>\n    <CardBody>\n      <Progress value={62} aria-label=\"Step 3 of 4\" />\n      <CardMeta className=\"leading-4.75\">Step 3 of 4 · Apply spacing and radius</CardMeta>\n    </CardBody>\n    <CardFooter footer=\"end\"><Button variant=\"outline\" size=\"sm\">Pause</Button><Button size=\"sm\">Open</Button></CardFooter>\n  </Card>\n  <Card shadow=\"md\">\n    <CardHeader headerAlign=\"center\">\n      <CardIcon><Sun /></CardIcon>\n      <CardHeading><CardTitle>Light theme</CardTitle><CardDescription>Preview over the canvas</CardDescription></CardHeading>\n      <CardTrailing><Switch defaultChecked aria-label=\"Light theme\" /></CardTrailing>\n    </CardHeader>\n  </Card>\n</div>"
+          "code": "const stage = 'radial-gradient(circle at 18% 22%, oklch(.78 .13 205 / .9), transparent 42%), radial-gradient(circle at 82% 30%, oklch(.82 .12 80 / .85), transparent 40%), radial-gradient(circle at 55% 95%, oklch(.7 .14 158 / .7), transparent 45%), var(--cs-color-bg)';\n\nconst stageStyle = { ['--stage' as string]: stage };\n\n<div className=\"relative grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14 overflow-hidden rounded-lg p-28 [background:var(--stage)]\" style={stageStyle}>\n  <Card shadow=\"md\">\n    <CardHeader>\n      <CardHeading><CardTitle>Now playing</CardTitle><CardDescription>Agent session · Pricing refresh</CardDescription></CardHeading>\n      <CardTrailing><Badge tone=\"info\" dot>Live</Badge></CardTrailing>\n    </CardHeader>\n    <CardBody>\n      <Progress value={62} aria-label=\"Step 3 of 4\" />\n      <CardMeta className=\"leading-19\">Step 3 of 4 · Apply spacing and radius</CardMeta>\n    </CardBody>\n    <CardFooter footer=\"end\"><Button variant=\"outline\" size=\"sm\">Pause</Button><Button size=\"sm\">Open</Button></CardFooter>\n  </Card>\n  <Card shadow=\"md\">\n    <CardHeader headerAlign=\"center\">\n      <CardIcon><Sun /></CardIcon>\n      <CardHeading><CardTitle>Light theme</CardTitle><CardDescription>Preview over the canvas</CardDescription></CardHeading>\n      <CardTrailing><Switch defaultChecked aria-label=\"Light theme\" /></CardTrailing>\n    </CardHeader>\n  </Card>\n</div>"
         },
         {
           "id": "card-outline-outline-card",
           "title": "Outline card",
-          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 260)),1fr))] items-start gap-14';\n\nconst axes = [\n  { id: 'size', title: 'Variant axis · Size', values: 'sm, md, lg' },\n  { id: 'tone', title: 'Variant axis · Tone', values: 'neutral, success, warning' },\n];\n\n<div className={grid}>\n  {axes.map(a => (\n    <Card key={a.id} variant=\"outline\">\n      <CardHeader>\n        <CardHeading><CardTitle>{a.title}</CardTitle><CardDescription>{a.values}</CardDescription></CardHeading>\n        <CardTrailing><IconButton size=\"sm\" label=\"Edit\"><Pencil /></IconButton></CardTrailing>\n      </CardHeader>\n    </Card>\n  ))}\n  <CardLink as=\"button\" variant=\"dashed\"><Plus className=\"size-icon-sm\" aria-hidden />Add axis</CardLink>\n</div>"
-        },
-        {
-          "id": "card-well-well-card",
-          "title": "Well card",
-          "code": "const gridTwo = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 320)),1fr))] items-start gap-14';\n\nconst bars = [30, 45, 38, 62, 54, 70, 88, 20];\n\nconst providers = [\n  { id: 'a', initial: 'A', name: 'Anthropic', meta: 'Claude · default', live: true },\n  { id: 'o', initial: 'O', name: 'OpenAI', meta: 'Not connected', live: false },\n];\n\nfunction Usage() {\n  return (\n    <Card variant=\"well\">\n      <CardHeader density=\"shell\"><CardTitle>Usage this month</CardTitle><CardMeta>Oct 2026</CardMeta></CardHeader>\n      <CardPanel>\n        <div className=\"grid gap-4\"><span className=\"font-ui text-stat tabular-nums text-text\">3,912 <small className=\"text-body font-medium leading-[inherit] tracking-normal text-text-tertiary\">rounds</small></span></div>\n        <div className=\"flex h-44 items-end gap-4\" aria-hidden>\n          {bars.map((h, i) => (\n            <i key={h + '-' + i} style={{ ['--h' as string]: `${h}%` }} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'} />\n          ))}\n        </div>\n      </CardPanel>\n      <CardFooter density=\"shell\">\n        <CardMeta><Info />Resets Nov 1</CardMeta>\n        <CardSpacer />\n        <CardMeta href=\"#\" className=\"text-text underline\">Details</CardMeta>\n      </CardFooter>\n    </Card>\n  );\n}\n\n<div className={gridTwo}>\n  <Usage />\n  <Card variant=\"well\">\n    <CardHeader density=\"shell\"><CardTitle>Connected providers</CardTitle><CardTrailing><IconButton size=\"xs\" label=\"Add provider\"><Plus /></IconButton></CardTrailing></CardHeader>\n    <CardPanel>\n      <div className=\"-mx-inset-regular-x\">\n        {providers.map(p => (\n          <div key={p.id} className=\"relative flex min-h-52 items-center gap-12 px-14 py-8 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-58 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle\">\n            <span aria-hidden className=\"grid size-32 flex-none place-items-center rounded-md bg-surface-muted font-ui text-body font-medium text-text\">{p.initial}</span>\n            <span className=\"grid min-w-0 flex-1 gap-px\"><b className=\"truncate font-ui text-body font-medium leading-4.75 text-text\">{p.name}</b><span className=\"truncate text-small font-normal leading-4.75 text-text-tertiary\">{p.meta}</span></span>\n            {p.live ? <Badge tone=\"success\" dot>Live</Badge> : <Button variant=\"outline\" size=\"xs\">Connect</Button>}\n          </div>\n        ))}\n      </div>\n    </CardPanel>\n  </Card>\n</div>"
-        },
-        {
-          "id": "card-agent-agent-card",
-          "title": "Agent card",
-          "code": "const gridTwo = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 320)),1fr))] items-start gap-14';\n\nconst thumbs = [\n  'linear-gradient(150deg, oklch(.72 .08 220), oklch(.42 .09 260))',\n  'radial-gradient(circle at 70% 30%, oklch(.82 .12 80), transparent 55%), linear-gradient(200deg, oklch(.62 .14 30), oklch(.4 .08 300))',\n  'linear-gradient(120deg, oklch(.86 .08 158), oklch(.6 .1 205))',\n];\n\nconst AgentResult = (props: Partial<CardProps>) => (\n  <Card {...props}>\n    <CardHeader headerAlign=\"center\">\n      <CardOrb />\n      <CardHeading>\n        <CardTitle>3 hero variants</CardTitle>\n        <CardDescription>Generated from Lagoon · 12s</CardDescription>\n      </CardHeading>\n    </CardHeader>\n    <CardBody>\n      <div className=\"flex flex-nowrap gap-8\">\n        {thumbs.map(t => (\n          <span\n            key={t} aria-hidden\n            className=\"h-thumb-md flex-1 rounded-sm shadow-edge [background:var(--thumb)]\"\n            style={{ ['--thumb' as string]: t }}\n          />\n        ))}\n      </div>\n    </CardBody>\n    <CardFooter footer=\"divided\">\n      <CardMeta>Not applied yet</CardMeta>\n      <CardSpacer />\n      <Button variant=\"ghost\" size=\"sm\">Discard</Button>\n      <Button size=\"sm\">Review</Button>\n    </CardFooter>\n  </Card>\n);\n\n<div className={gridTwo}>\n  <AgentResult />\n</div>"
+          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14';\n\nconst axes = [\n  { id: 'size', title: 'Variant axis · Size', values: 'sm, md, lg' },\n  { id: 'tone', title: 'Variant axis · Tone', values: 'neutral, success, warning' },\n];\n\n<div className={grid}>\n  {axes.map(a => (\n    <Card key={a.id} variant=\"outline\">\n      <CardHeader>\n        <CardHeading><CardTitle>{a.title}</CardTitle><CardDescription>{a.values}</CardDescription></CardHeading>\n        <CardTrailing><IconButton size=\"sm\" label=\"Edit\"><Pencil /></IconButton></CardTrailing>\n      </CardHeader>\n    </Card>\n  ))}\n  <AddCard>Add axis</AddCard>\n</div>"
         },
         {
           "id": "card-spotlight-spotlight-card",
           "title": "Spotlight card",
-          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 260)),1fr))] items-start gap-14';\n\n<div className={grid}>\n  <Card>\n    <CardHeader><CardIcon><Layers /></CardIcon></CardHeader>\n    <CardBody><CardTitle className=\"leading-[inherit]\">Layers</CardTitle><p>Tree with drop hints, instances and agent marks.</p></CardBody>\n  </Card>\n  <Card>\n    <CardHeader><CardIcon><SwatchBook /></CardIcon></CardHeader>\n    <CardBody><CardTitle className=\"leading-[inherit]\">Tokens</CardTitle><p>Bindings, graph and theme gallery.</p></CardBody>\n  </Card>\n  <Card>\n    <CardHeader><CardIcon><History /></CardIcon></CardHeader>\n    <CardBody><CardTitle className=\"leading-[inherit]\">History</CardTitle><p>Revisions, diffs and visual compare.</p></CardBody>\n  </Card>\n</div>"
-        },
-        {
-          "id": "card-feature-feature-card",
-          "title": "Feature card · bento",
-          "code": "const bento = 'grid w-full grid-cols-4 auto-rows-[minmax(calc(var(--spacing) * 150),auto)] gap-14 max-[760px]:grid-cols-2 max-[460px]:grid-cols-1';\n\nconst MockComposer = () => (\n  <div className=\"grid w-[86%] gap-6 rounded-sm bg-surface p-8 font-ui shadow-edge\">\n    <span className=\"p-6 text-small font-medium text-text-secondary\">Make the pricing cards feel premium</span>\n    <div className=\"flex items-center gap-4\">\n      <span className=\"flex-1\" />\n      <button type=\"button\" aria-label=\"Send\" className=\"grid size-control-md place-items-center rounded-full bg-surface-inverse text-text-inverse [&_svg]:size-icon-md\">\n        <ArrowUp />\n      </button>\n    </div>\n  </div>\n);\n\n<div className={bento}>\n  <Card layout=\"fill\" className=\"col-span-2 row-span-2 max-[460px]:col-auto max-[460px]:row-auto\">\n    <CardHeader><CardIcon><WandSparkles /></CardIcon></CardHeader>\n    <CardBody>\n      <CardHeadline>Describe a screen. Review every change.</CardHeadline>\n      <p>The agent drafts frames from your theme and asks before it touches anything shared.</p>\n    </CardBody>\n    <CardBody className=\"flex-1\">\n      <CardVisual><MockComposer /></CardVisual>\n    </CardBody>\n  </Card>\n  <Card className=\"col-span-2 max-[460px]:col-auto\">\n    <CardHeader headerAlign=\"center\">\n      <CardIcon><Contrast /></CardIcon>\n      <CardHeading>\n        <CardTitle>Contrast is a build gate</CardTitle>\n        <CardDescription>96 rules · 24 hues</CardDescription>\n      </CardHeading>\n    </CardHeader>\n  </Card>\n  <Card>\n    <CardHeader><CardIcon><GitBranch /></CardIcon></CardHeader>\n    <CardBody><CardTitle>Theme inheritance</CardTitle><p>Override only what differs.</p></CardBody>\n  </Card>\n  <Card>\n    <CardHeader><CardIcon><FileCode /></CardIcon></CardHeader>\n    <CardBody><CardTitle>Code you review</CardTitle><p>React, SwiftUI, tokens.</p></CardBody>\n  </Card>\n</div>"
-        },
-        {
-          "id": "card-action-action-card",
-          "title": "Link and choice cards",
-          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 260)),1fr))] items-start gap-14';\n\n<div className=\"grid gap-14\">\n  <div className={grid}>\n    <CardLink href=\"#\">\n      <CardHeader><CardIcon><Plus /></CardIcon><CardSpacer /><CardArrow /></CardHeader>\n      <CardBody><CardTitle className=\"leading-[inherit]\">New project</CardTitle><p>Start blank or from a theme.</p></CardBody>\n    </CardLink>\n    <CardLink href=\"#\">\n      <CardHeader><CardIcon><FileUp /></CardIcon><CardSpacer /><CardArrow /></CardHeader>\n      <CardBody><CardTitle className=\"leading-[inherit]\">Import</CardTitle><p>URL, HTML, JSX or Figma.</p></CardBody>\n    </CardLink>\n  </div>\n  <div className={grid} role=\"radiogroup\" aria-label=\"Starting point\">\n    <CardChoice checked>\n      <CardHeader headerAlign=\"center\">\n        <CardIcon><Monitor /></CardIcon>\n        <CardHeading><CardTitle>Desktop</CardTitle><CardDescription>1440 × 900</CardDescription></CardHeading>\n        <CardIndicator />\n      </CardHeader>\n    </CardChoice>\n    <CardChoice checked={false}>\n      <CardHeader headerAlign=\"center\">\n        <CardIcon><Smartphone /></CardIcon>\n        <CardHeading><CardTitle>Phone</CardTitle><CardDescription>390 × 844</CardDescription></CardHeading>\n        <CardIndicator />\n      </CardHeader>\n    </CardChoice>\n  </div>\n</div>"
-        },
-        {
-          "id": "card-media-media-card",
-          "title": "Cover cards",
-          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 260)),1fr))] items-start gap-14';\n\nconst artA = 'radial-gradient(circle at 30% 30%, oklch(.86 .1 70), transparent 45%), radial-gradient(circle at 75% 70%, oklch(.6 .14 30), transparent 55%), linear-gradient(150deg, oklch(.72 .08 220), oklch(.38 .09 260))';\n\nconst artB = 'radial-gradient(circle at 70% 25%, oklch(.8 .13 158), transparent 45%), linear-gradient(200deg, oklch(.7 .1 205), oklch(.3 .05 240))';\n\nconst artC = 'conic-gradient(from 210deg at 60% 60%, oklch(.82 .12 80), oklch(.62 .15 28), oklch(.5 .12 300), oklch(.82 .12 80))';\n\nconst vars = (v: Record<string, string>) => v as CSSProperties;\n\nfunction MediaOverlay() {\n  return (\n    <Card>\n      <CardCover layout=\"overlay\">\n        <CardImage className=\"scale-120 [background:var(--art)] [filter:var(--art-filter)]\" style={vars({ '--art': artC, '--art-filter': 'blur(10px) saturate(1.1)' })} />\n        <CardOverlay>\n          <CardOverlayTag>Template</CardOverlayTag>\n          <CardOverlayTitle>Checkout flow for subscription apps</CardOverlayTitle>\n          <CardOverlayDescription>6 screens · light and dark</CardOverlayDescription>\n          <div className=\"mt-8 flex\">\n            <Button asChild variant=\"outline\" size=\"xs\"><a href=\"#template\">Use template</a></Button>\n          </div>\n        </CardOverlay>\n      </CardCover>\n    </Card>\n  );\n}\n\n<div className={grid}>\n  <CardLink href=\"#\">\n    <CardCover>\n      <CardImage className=\"[background:var(--art)]\" style={vars({ '--art': artA })} />\n      <CardCoverTag variant=\"solid\">Draft</CardCoverTag>\n    </CardCover>\n    <CardHeader><CardHeading><CardTitle>Orbit Pay · Pricing</CardTitle><CardDescription>4 frames · edited 2m ago</CardDescription></CardHeading></CardHeader>\n    <CardFooter>\n      <div className=\"flex [&>*]:shadow-[0_0_0_2px_var(--cs-color-surface)] [&>*+*]:-ml-6\"><Avatar name=\"Mina Kim\" color=\"coral\" /><Avatar name=\"Caustic\" kind=\"agent\" /></div>\n      <CardSpacer />\n      <CardMeta><MessageCircle />3</CardMeta>\n    </CardFooter>\n  </CardLink>\n  <CardLink href=\"#\">\n    <CardCover><CardImage className=\"[background:var(--art)]\" style={vars({ '--art': artB })} /></CardCover>\n    <CardHeader>\n      <CardHeading><CardTitle>Lagoon</CardTitle><CardDescription>Caustic default · 128 tokens</CardDescription></CardHeading>\n      <CardTrailing><Badge tone=\"success\">AA</Badge></CardTrailing>\n    </CardHeader>\n  </CardLink>\n  <MediaOverlay />\n</div>"
+          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14';\n\n<div className={grid}>\n  <Card>\n    <CardHeader><CardIcon><Layers /></CardIcon></CardHeader>\n    <CardBody><CardTitle className=\"leading-[inherit]\">Layers</CardTitle><p>Tree with drop hints, instances and agent marks.</p></CardBody>\n  </Card>\n  <Card>\n    <CardHeader><CardIcon><SwatchBook /></CardIcon></CardHeader>\n    <CardBody><CardTitle className=\"leading-[inherit]\">Tokens</CardTitle><p>Bindings, graph and theme gallery.</p></CardBody>\n  </Card>\n  <Card>\n    <CardHeader><CardIcon><History /></CardIcon></CardHeader>\n    <CardBody><CardTitle className=\"leading-[inherit]\">History</CardTitle><p>Revisions, diffs and visual compare.</p></CardBody>\n  </Card>\n</div>"
         }
       ]
     },
@@ -13374,7 +12849,7 @@
           "el": "button",
           "parent": "ChoiceGroup",
           "required": true,
-          "description": "One option: role radio (single, roving tabindex) or checkbox (multiple), aria-checked, data-state, data-value. card: a CardChoice painted with the card look: grid content | indicator, md radius, 14px padding, surface border edge (outline). tile: grid, content centred, md radius, 54px (caption) or 62px (glyph) tall. answer: grid with a 20px indicator column and the text, 8px gap, 10px padding, md radius, 1px inset edge."
+          "description": "One option: role radio (single, roving tabindex) or checkbox (multiple), aria-checked, data-state, data-value. card: a button painted with the card look (it replaces the former CardChoice): grid content | indicator, md radius, 14px padding, surface border edge (outline). tile: grid, content centred, md radius, 54px (caption) or 62px (glyph) tall. answer: grid with a 20px indicator column and the text, 8px gap, 10px padding, md radius, 1px inset edge."
         }
       ],
       "events": {
@@ -13403,9 +12878,7 @@
         "floating": false,
         "field": false
       },
-      "uses": [
-        "card"
-      ],
+      "uses": [],
       "usedBy": [
         "agent-request",
         "export-controls",
@@ -17630,13 +17103,13 @@
             "description": "aria-valuetext of the split handle from the position in percent. Default: p => `${p}% before`."
           },
           "mode": {
-            "type": "\"overlay\" | \"split\"",
+            "type": "\"split\" | \"overlay\"",
             "default": "split",
             "required": false,
             "description": "Comparison mode.",
             "values": [
-              "overlay",
-              "split"
+              "split",
+              "overlay"
             ]
           },
           "onValueChange": {
@@ -27802,7 +27275,8 @@
         "stroke-editor",
         "table",
         "textarea",
-        "toast"
+        "toast",
+        "well-card"
       ],
       "examples": [
         {
@@ -30884,6 +30358,374 @@
           "id": "layers",
           "title": "Layers",
           "code": "const noun = (names: string[]) => (names.length === 1 ? names[0]! : `${names.length} layers`);\n\nconst announce = (e: LayerTreeAnnouncement) => {\n  switch (e.type) {\n    case 'selected': return e.names.length === 1 ? `Selected ${e.names[0]}` : `${noun(e.names)} selected`;\n    case 'expanded': return `Expanded ${noun(e.names)}`;\n    case 'collapsed': return `Collapsed ${noun(e.names)}`;\n    case 'hid': return `Hid ${noun(e.names)}`;\n    case 'showed': return `Showed ${noun(e.names)}`;\n    case 'locked': return `Locked ${noun(e.names)}`;\n    case 'unlocked': return `Unlocked ${noun(e.names)}`;\n    case 'moved': return e.position === 'inside' ? `Moved ${noun(e.names)} into ${e.target}` : `Moved ${noun(e.names)} ${e.position} ${e.target}`;\n    case 'cancelled': return 'Move cancelled';\n  }\n};\n\nconst labels = {\n  announce,\n  visibilityLabel: (name: string, hidden: boolean) => `${hidden ? 'Show' : 'Hide'} ${name}`,\n  lockLabel: (name: string, locked: boolean) => `${locked ? 'Unlock' : 'Lock'} ${name}`,\n  stateLabels: { hidden: 'hidden', locked: 'locked', agent: 'edited by the agent' },\n};\n\n<LayerTree {...labels} aria-label=\"Layers\">\n  <LayerTreeItem itemId=\"frame\" depth={0} icon={<Frame />} label=\"Pricing / Desktop\" expandable open />\n  <LayerTreeItem itemId=\"cards\" depth={1} icon={<LayoutGrid />} label=\"Cards\" expandable open caption=\"auto · 12\" />\n  <LayerTreeItem itemId=\"starter\" depth={2} icon={<Square />} label=\"Starter\" expandable />\n  <LayerTreeItem itemId=\"pro\" depth={2} icon={<Square />} label=\"Pro\" expandable open />\n  <LayerTreeItem itemId=\"button-primary\" depth={3} icon={<Component />} label=\"Button / Primary\" selected end={<Eye />} />\n  <LayerTreeItem itemId=\"team\" depth={2} icon={<Square />} label=\"Team\" expandable agent />\n  <LayerTreeItem itemId=\"header\" depth={1} icon={<Component />} label=\"Header\" component end={<Lock className=\"text-text-disabled\" />} />\n</LayerTree>"
+        }
+      ]
+    },
+    "link-card": {
+      "id": "link-card",
+      "name": "LinkCard",
+      "category": "card",
+      "status": "ready",
+      "intent": "A card that is one link or one in-place action: the whole card is the target, with an arrow at the end of the header.",
+      "roles": [
+        "navigation.local"
+      ],
+      "alsoFits": [
+        "layout.container",
+        "action.secondary"
+      ],
+      "placement": [
+        "page",
+        "stage",
+        "end",
+        "start",
+        "card"
+      ],
+      "keywords": [
+        "clickable card",
+        "tile link",
+        "navigation card",
+        "project card",
+        "feature link"
+      ],
+      "pairs": [
+        "card",
+        "badge",
+        "avatar",
+        "add-card"
+      ],
+      "consider": [
+        {
+          "id": "card",
+          "when": "the content is read-only and the card does not navigate"
+        },
+        {
+          "id": "add-card",
+          "when": "the tile only creates a new item at the end of a grid"
+        },
+        {
+          "id": "choice-group",
+          "when": "pressing the card selects it among options instead of leaving"
+        }
+      ],
+      "guidance": [
+        "Use asChild with a router link; as=\"button\" runs an action in place.",
+        "Nothing interactive goes inside a link card; end the header with a LinkCardArrow."
+      ],
+      "import": "import { LinkCard, LinkCardArrow } from '@caustic/react';",
+      "exports": [
+        "LinkCard",
+        "LinkCardArrow",
+        "linkCardVariants",
+        "linkCardArrowVariants"
+      ],
+      "el": "a",
+      "props": {
+        "href": {
+          "type": "string",
+          "required": false,
+          "description": "Destination. The whole card is one link."
+        },
+        "asChild": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "Render the child element (a router link) as the card."
+        },
+        "as": {
+          "type": "'a' | 'button'",
+          "default": "a",
+          "required": false,
+          "description": "a navigates; button is an in-place action.",
+          "values": [
+            "a",
+            "button"
+          ]
+        },
+        "variant": {
+          "type": "'surface' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
+          "default": "surface",
+          "required": false,
+          "description": "The emphasis. See the variant axis.",
+          "values": [
+            "surface",
+            "solid",
+            "subtle",
+            "soft",
+            "outline",
+            "ghost"
+          ]
+        },
+        "tone": {
+          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
+          "default": "neutral",
+          "required": false,
+          "description": "Status colour of the card.",
+          "values": [
+            "neutral",
+            "success",
+            "warning",
+            "danger",
+            "info"
+          ]
+        },
+        "radius": {
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "default": "md",
+          "required": false,
+          "description": "Root corner radius (radius token).",
+          "values": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        "shadow": {
+          "type": "'none' | 'sm' | 'md' | 'lg'",
+          "default": "none",
+          "required": false,
+          "description": "Root elevation (elevation token).",
+          "values": [
+            "none",
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        "size": {
+          "type": "'xs' | 'sm' | 'md' | 'lg'",
+          "default": "md",
+          "required": false,
+          "description": "Inset and gap: xs 8 / 6, sm 12 / 8, md 15 x 14 / 10, lg 20 / 12.",
+          "values": [
+            "xs",
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        "flush": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "No inset and no gap; children run to the edge and the card clips them."
+        },
+        "divided": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "A 1px border-subtle hairline between the direct children."
+        },
+        "children": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Card parts: header (ending in a LinkCardArrow), body, footer."
+        }
+      },
+      "exportProps": {
+        "LinkCard": {
+          "as": {
+            "type": "\"a\" | \"button\"",
+            "default": "a",
+            "required": false,
+            "description": "a navigates; button is an in-place action.",
+            "values": [
+              "a",
+              "button"
+            ]
+          },
+          "asChild": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Render the child element (a router link) as the card."
+          },
+          "divided": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "A 1px border-subtle hairline between the direct children."
+          },
+          "flush": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "No inset and no gap; children run to the edge and the card clips them."
+          },
+          "onClick": {
+            "type": "MouseEventHandler<HTMLElement>",
+            "required": false,
+            "description": ""
+          },
+          "radius": {
+            "type": "BlockRadius2",
+            "default": "md",
+            "required": false,
+            "description": "Root corner radius (radius token).",
+            "values": [
+              "none",
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "shadow": {
+            "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+            "default": "none",
+            "required": false,
+            "description": "Root elevation (elevation token).",
+            "values": [
+              "none",
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "size": {
+            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
+            "default": "md",
+            "required": false,
+            "description": "Inset and gap: xs 8 / 6, sm 12 / 8, md 15 x 14 / 10, lg 20 / 12.",
+            "values": [
+              "xs",
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "tone": {
+            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+            "default": "neutral",
+            "required": false,
+            "description": "Status colour of the card.",
+            "values": [
+              "neutral",
+              "success",
+              "warning",
+              "danger",
+              "info"
+            ]
+          },
+          "variant": {
+            "type": "CardVariant",
+            "default": "surface",
+            "required": false,
+            "description": "The emphasis. See the variant axis.",
+            "values": [
+              "solid",
+              "subtle",
+              "soft",
+              "outline",
+              "ghost",
+              "surface"
+            ]
+          }
+        },
+        "LinkCardArrow": {}
+      },
+      "variants": {
+        "variant": {
+          "values": [
+            "surface",
+            "solid",
+            "subtle",
+            "soft",
+            "outline",
+            "ghost"
+          ],
+          "default": "surface",
+          "description": "Emphasis, as on Card. surface (default): surface fill with the 1px inside line. solid = the tone solid fill (neutral is ink). subtle = the soft face with a 1px tone edge. soft = the tone wash. outline = no fill, a 1px edge. ghost = transparent, no edge."
+        },
+        "tone": {
+          "values": [
+            "neutral",
+            "success",
+            "warning",
+            "danger",
+            "info"
+          ],
+          "default": "neutral",
+          "description": "Status colour of the card, as on Card."
+        },
+        "radius": {
+          "values": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": "md",
+          "description": "Root corner radius by radius token."
+        },
+        "shadow": {
+          "values": [
+            "none",
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "none",
+          "description": "Root elevation for a floating card. An elevation replaces the resting line (one depth cue)."
+        }
+      },
+      "sizes": {
+        "values": [
+          "xs",
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "md"
+      },
+      "parts": [
+        {
+          "name": "LinkCardArrow",
+          "slot": "arrow",
+          "el": "span",
+          "parent": "LinkCard",
+          "required": false,
+          "description": "LinkCardArrow: arrow-up-right (14px, aria-hidden) at the trailing end of the header; text-tertiary, text on hover; moves 2px up and right while the card is hovered."
+        }
+      ],
+      "events": {
+        "onClick": {
+          "payload": "MouseEvent<HTMLElement>",
+          "when": "the card is pressed (a button card runs its action; an anchor card also navigates)"
+        }
+      },
+      "keyboard": {
+        "Enter": "follows the link, or presses the button card",
+        "Space": "presses the button card (as=\"button\")"
+      },
+      "a11y": {
+        "labelRequired": false,
+        "notes": [
+          "LinkCard is a native anchor (or a button with as=\"button\") named by its content; give the title the text that says where the link goes.",
+          "Do not nest interactive controls (buttons, links, switches) inside a link card; a Badge or a CardMeta without href is fine.",
+          "The arrow is aria-hidden."
+        ]
+      },
+      "flags": {
+        "agent": false,
+        "floating": false,
+        "field": false
+      },
+      "uses": [
+        "card"
+      ],
+      "usedBy": [],
+      "examples": [
+        {
+          "id": "link-card",
+          "title": "Link cards",
+          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14';\n\nfunction NewProject(props: LinkCardProps) {\n  return (\n    <LinkCard {...(props.as === 'button' ? {} : { href: '#' })} {...props}>\n      <CardHeader><CardIcon><Plus /></CardIcon><CardSpacer /><LinkCardArrow /></CardHeader>\n      <CardBody><CardTitle className=\"leading-[inherit]\">New project</CardTitle><p>Start blank or from a theme.</p></CardBody>\n    </LinkCard>\n  );\n}\n\n<div className=\"grid gap-14\">\n  <div className={grid}>\n    <NewProject />\n    <LinkCard href=\"#\">\n      <CardHeader><CardIcon><FileUp /></CardIcon><CardSpacer /><LinkCardArrow /></CardHeader>\n      <CardBody><CardTitle className=\"leading-[inherit]\">Import</CardTitle><p>URL, HTML, JSX or Figma.</p></CardBody>\n    </LinkCard>\n    <LinkCard as=\"button\" variant=\"outline\" onClick={() => {}}>\n      <CardHeader>\n        <CardHeading><CardTitle>Run in place</CardTitle><CardDescription>A button card runs its action.</CardDescription></CardHeading>\n        <LinkCardArrow />\n      </CardHeader>\n    </LinkCard>\n  </div>\n  <div className={grid}>\n    <LinkCard href=\"#\">\n      <CardHeader>\n        <CardHeading><CardTitle>Orbit Pay · Pricing</CardTitle><CardDescription>4 frames · edited 2m ago</CardDescription></CardHeading>\n        <CardTrailing><Badge tone=\"success\">AA</Badge></CardTrailing>\n      </CardHeader>\n      <CardFooter>\n        <div className=\"flex [&>*]:shadow-[0_0_0_2px_var(--cs-color-surface)] [&>*+*]:-ml-6\"><Avatar name=\"Mina Kim\" color=\"coral\" /><Avatar name=\"Caustic\" kind=\"agent\" /></div>\n        <CardSpacer />\n        <CardMeta><MessageCircle />3</CardMeta>\n      </CardFooter>\n    </LinkCard>\n    <Card variant=\"soft\">\n      <CardHeader><CardHeading><CardTitle>Not a link</CardTitle><CardDescription>A plain Card does not react to the pointer.</CardDescription></CardHeading></CardHeader>\n    </Card>\n  </div>\n</div>"
         }
       ]
     },
@@ -35046,8 +34888,8 @@
             "description": "NodeGraphNode and NodeGraphPort prop. Node: where the run is (active ring, done, failed and invalid danger container, dimmed). Port: idle, connected, target, invalid, active, off.",
             "values": [
               "off",
-              "target",
               "invalid",
+              "target",
               "idle",
               "active",
               "connected"
@@ -36842,7 +36684,7 @@
             "description": "Error text for an invalid row."
           },
           "mixed": {
-            "type": "boolean | Partial<Record<\"well\" | \"hex\" | \"alpha\", boolean>>",
+            "type": "boolean | Partial<Record<\"hex\" | \"alpha\" | \"well\", boolean>>",
             "default": false,
             "required": false,
             "description": "Differing paints in the selection: true marks the well, hex and alpha; a record marks only the named parts (differing hex with the same alpha)."
@@ -38887,8 +38729,8 @@
             "description": "Vertical sizing.",
             "values": [
               "fill",
-              "hug",
-              "fixed"
+              "fixed",
+              "hug"
             ]
           },
           "invalid": {
@@ -39076,8 +38918,8 @@
             "description": "Horizontal sizing. hug and fill show the pill and make the field read-only (the number is the computed size).",
             "values": [
               "fill",
-              "hug",
-              "fixed"
+              "fixed",
+              "hug"
             ]
           }
         }
@@ -42244,13 +42086,13 @@
             ]
           },
           "track": {
-            "type": "\"overlay\" | \"sunken\"",
+            "type": "\"sunken\" | \"overlay\"",
             "default": "sunken",
             "required": false,
             "description": "Track fill: sunken (default, bg-sunken) or overlay (translucent fill-pressed, for a control on the app background or a grey panel where sunken disappears). Solid, subtle and soft only.",
             "values": [
-              "overlay",
-              "sunken"
+              "sunken",
+              "overlay"
             ]
           },
           "value": {
@@ -53305,6 +53147,280 @@
         "toggle-group"
       ],
       "examples": []
+    },
+    "well-card": {
+      "id": "well-card",
+      "name": "WellCard",
+      "category": "card",
+      "status": "ready",
+      "intent": "A double-bezel well: a shell with a lighter title, an inner panel for one figure, chart or short list, and a footer.",
+      "roles": [
+        "layout.container"
+      ],
+      "alsoFits": [
+        "display.metric"
+      ],
+      "placement": [
+        "page",
+        "stage",
+        "end",
+        "start",
+        "card"
+      ],
+      "keywords": [
+        "well",
+        "double bezel",
+        "sunken panel",
+        "figure panel",
+        "usage panel",
+        "inset panel"
+      ],
+      "pairs": [
+        "card",
+        "badge",
+        "icon-button",
+        "progress"
+      ],
+      "consider": [
+        {
+          "id": "card",
+          "when": "the content is general and needs no sunken panel"
+        },
+        {
+          "id": "card-stat",
+          "when": "the panel is one KPI with a delta and a sparkline"
+        }
+      ],
+      "guidance": [
+        "Title and meta go in WellCardHeader, the content in one WellCardPanel, notes in WellCardFooter.",
+        "The shell is surface-muted; the panel is the card surface with the inside line."
+      ],
+      "import": "import { WellCard, WellCardHeader, WellCardPanel, WellCardFooter } from '@caustic/react';",
+      "exports": [
+        "WellCard",
+        "WellCardHeader",
+        "WellCardPanel",
+        "WellCardFooter",
+        "wellCardVariants",
+        "wellCardHeaderVariants",
+        "wellCardPanelVariants",
+        "wellCardFooterVariants"
+      ],
+      "el": "div",
+      "props": {
+        "tone": {
+          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
+          "default": "neutral",
+          "required": false,
+          "description": "Status colour of the shell.",
+          "values": [
+            "neutral",
+            "success",
+            "warning",
+            "danger",
+            "info"
+          ]
+        },
+        "radius": {
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "default": "md",
+          "required": false,
+          "description": "Shell corner radius (radius token).",
+          "values": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        "shadow": {
+          "type": "'none' | 'sm' | 'md' | 'lg'",
+          "default": "none",
+          "required": false,
+          "description": "Shell elevation (elevation token).",
+          "values": [
+            "none",
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        "size": {
+          "type": "'xs' | 'sm' | 'md' | 'lg'",
+          "default": "md",
+          "required": false,
+          "description": "The bezel around the panel: xs 2, sm 3, md 4, lg 6.",
+          "values": [
+            "xs",
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        "children": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "WellCardHeader, WellCardPanel and WellCardFooter."
+        }
+      },
+      "exportProps": {
+        "WellCard": {
+          "radius": {
+            "type": "BlockRadius2",
+            "default": "md",
+            "required": false,
+            "description": "Shell corner radius (radius token).",
+            "values": [
+              "none",
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "shadow": {
+            "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+            "default": "none",
+            "required": false,
+            "description": "Shell elevation (elevation token).",
+            "values": [
+              "none",
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "size": {
+            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
+            "default": "md",
+            "required": false,
+            "description": "The bezel around the panel: xs 2, sm 3, md 4, lg 6.",
+            "values": [
+              "xs",
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "tone": {
+            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+            "default": "neutral",
+            "required": false,
+            "description": "Status colour of the shell.",
+            "values": [
+              "neutral",
+              "success",
+              "warning",
+              "danger",
+              "info"
+            ]
+          }
+        },
+        "WellCardHeader": {},
+        "WellCardPanel": {},
+        "WellCardFooter": {}
+      },
+      "variants": {
+        "tone": {
+          "values": [
+            "neutral",
+            "success",
+            "warning",
+            "danger",
+            "info"
+          ],
+          "default": "neutral",
+          "description": "Status colour of the shell. neutral keeps surface-muted with the line; a status tone takes its wash and its inside ring."
+        },
+        "radius": {
+          "values": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": "md",
+          "description": "Shell corner radius by radius token. The panel stays concentric only at md; set the panel radius yourself for another shell radius."
+        },
+        "shadow": {
+          "values": [
+            "none",
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "none",
+          "description": "Shell elevation. An elevation replaces the resting line (one depth cue)."
+        }
+      },
+      "sizes": {
+        "values": [
+          "xs",
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "md"
+      },
+      "parts": [
+        {
+          "name": "WellCardHeader",
+          "slot": "header",
+          "el": "div",
+          "parent": "WellCard",
+          "required": true,
+          "description": "Row on the shell, centred, 12px gap, padding 10 12 12. Holds a CardTitle (flexible, text-secondary) and optionally a CardMeta, CardTrailing or Badge."
+        },
+        {
+          "name": "WellCardPanel",
+          "slot": "panel",
+          "el": "div",
+          "parent": "WellCard",
+          "required": true,
+          "description": "The inner surface panel holding the content: a body grid with a 10px gap, text-secondary, the surface fill with a 1px inside line, radius sm (the shell radius md less the 4px bezel)."
+        },
+        {
+          "name": "WellCardFooter",
+          "slot": "footer",
+          "el": "div",
+          "parent": "WellCard",
+          "required": false,
+          "description": "Row on the shell, wraps, items centred, 8px gap, padding 10 12 8. Holds CardMeta lines and a CardSpacer."
+        }
+      ],
+      "events": {},
+      "keyboard": {},
+      "a11y": {
+        "labelRequired": false,
+        "notes": [
+          "WellCard is a static container, not a landmark. Give its CardTitle as=\"h3\" only when it should appear in the outline.",
+          "Do not put an onClick on WellCard; the panel may hold its own controls (a row button, a link)."
+        ]
+      },
+      "flags": {
+        "agent": false,
+        "floating": false,
+        "field": false
+      },
+      "uses": [
+        "badge",
+        "button",
+        "card",
+        "icon-button"
+      ],
+      "usedBy": [],
+      "examples": [
+        {
+          "id": "well-card",
+          "title": "Well cards",
+          "code": "const gridTwo = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14';\n\nconst bars = [30, 45, 38, 62, 54, 70, 88, 20];\n\nconst providers = [\n  { id: 'a', initial: 'A', name: 'Anthropic', meta: 'Claude · default', live: true },\n  { id: 'o', initial: 'O', name: 'OpenAI', meta: 'Not connected', live: false },\n];\n\nfunction Usage(props: WellCardProps) {\n  return (\n    <WellCard {...props}>\n      <WellCardHeader><CardTitle>Usage this month</CardTitle><CardMeta>Oct 2026</CardMeta></WellCardHeader>\n      <WellCardPanel>\n        <div className=\"grid gap-4\"><span className=\"font-ui text-stat tabular-nums text-text\">3,912 <small className=\"text-body font-medium leading-[inherit] tracking-normal text-text-tertiary\">rounds</small></span></div>\n        <div className=\"flex h-44 items-end gap-4\" aria-hidden>\n          {bars.map((h, i) => (\n            <i key={h + '-' + i} style={{ ['--h' as string]: `${h}%` }} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'} />\n          ))}\n        </div>\n      </WellCardPanel>\n      <WellCardFooter>\n        <CardMeta><Info />Resets Nov 1</CardMeta>\n        <CardSpacer />\n        <CardMeta href=\"#\" className=\"text-text underline\">Details</CardMeta>\n      </WellCardFooter>\n    </WellCard>\n  );\n}\n\n<div className={gridTwo}>\n  <Usage />\n  <WellCard>\n    <WellCardHeader>\n      <CardTitle>Connected providers</CardTitle>\n      <CardTrailing><IconButton size=\"xs\" label=\"Add provider\"><Plus /></IconButton></CardTrailing>\n    </WellCardHeader>\n    <WellCardPanel>\n      <div className=\"-mx-inset-regular-x\">\n        {providers.map(p => (\n          <div key={p.id} className=\"relative flex min-h-52 items-center gap-12 px-14 py-8 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-58 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle\">\n            <span aria-hidden className=\"grid size-32 flex-none place-items-center rounded-md bg-surface-muted font-ui text-body font-medium text-text\">{p.initial}</span>\n            <span className=\"grid min-w-0 flex-1 gap-px\"><b className=\"truncate font-ui text-body font-medium leading-19 text-text\">{p.name}</b><span className=\"truncate text-small font-normal leading-19 text-text-tertiary\">{p.meta}</span></span>\n            {p.live ? <Badge tone=\"success\" dot>Live</Badge> : <Button variant=\"outline\" size=\"xs\">Connect</Button>}\n          </div>\n        ))}\n      </div>\n    </WellCardPanel>\n  </WellCard>\n</div>"
+        }
+      ]
     },
     "zoom-control": {
       "id": "zoom-control",
