@@ -7,8 +7,8 @@ import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { paginationButton, paginationGap, paginationStepVariants, paginationVariants, type PaginationVariantProps } from './pagination.variants.ts';
 
-/** tone, variant, radius, shadow and size style every page button (the root is a bare row). */
-export interface PaginationProps extends Omit<ComponentProps<'nav'>, 'defaultValue' | 'onChange'>, PaginationVariantProps, CommonProps {
+/** variant, radius and size style every page button (the root is a bare row). The compact layout is the dense one: a small summary and two xs arrows. */
+export interface PaginationProps extends Omit<ComponentProps<'nav'>, 'defaultValue' | 'onChange'>, PaginationVariantProps, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
   /** Controlled current page, 1-based. */
   value?: number;
   /** Uncontrolled initial page. */
@@ -43,7 +43,7 @@ function pageWindow(current: number, count: number, siblings: number): (number |
 
 /** Moves between pages of a long result: numbered pages with Prev/Next, or a compact range summary with arrows. */
 export function Pagination({
-  value, defaultValue = 1, onValueChange, pageCount, layout, siblingCount = 1, total = 0, pageSize = 10, itemLabel, stepLabel = 'text', tone, variant, radius, shadow, size,
+  value, defaultValue = 1, onValueChange, pageCount, layout, siblingCount = 1, total = 0, pageSize = 10, itemLabel, stepLabel = 'text', variant, radius, size,
   'aria-label': ariaLabel = 'Pagination', className, ...props
 }: PaginationProps) {
   const compact = layout === 'compact';
@@ -51,21 +51,21 @@ export function Pagination({
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const page = Math.min(Math.max(current, 1), count);
   const go = (next: number) => setCurrent(Math.min(Math.max(next, 1), count));
-  const button = cn(paginationButton({ tone, variant, radius, shadow, size }));
+  const button = cn(paginationButton({ variant, radius, size }));
   const step = cn(button, paginationStepVariants({ stepLabel }));
   const words = stepLabel === 'text';
-  // The compact arrows are IconButtons one step below the page buttons (md pages, sm arrows).
-  const arrow = ({ xs: 'xs', sm: 'xs', md: 'sm', lg: 'md' } as const)[size ?? 'md'];
+  // The compact arrows are the smallest IconButtons (xs), sm only at the lg step: the compact layout is the dense one.
+  const arrow = size === 'lg' ? 'sm' : 'xs';
 
   if (compact) {
     const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
     const to = Math.min(page * pageSize, total);
     return (
       <nav data-slot="pagination" data-layout="compact" aria-label={ariaLabel} className={cn(paginationVariants({ layout: 'compact' }), className)} {...props}>
-        <span data-slot="pagination-summary" className="text-small text-text-tertiary">
+        <span data-slot="pagination-summary" className="text-caption text-text-tertiary">
           {`${from}–${to} of ${total}${itemLabel ? ` ${itemLabel}` : ''}`}
         </span>
-        <div data-slot="pagination-controls" className="flex gap-4">
+        <div data-slot="pagination-controls" className="flex gap-2">
           <IconButton data-slot="pagination-prev-icon" size={arrow} label="Previous" disabled={page <= 1} onClick={() => go(page - 1)}><ChevronLeft /></IconButton>
           <IconButton data-slot="pagination-next-icon" size={arrow} label="Next" disabled={page >= count} onClick={() => go(page + 1)}><ChevronRight /></IconButton>
         </div>

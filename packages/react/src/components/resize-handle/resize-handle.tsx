@@ -2,12 +2,10 @@
 import { useEffect, useRef, type ComponentProps, type KeyboardEvent, type PointerEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
 import { resizeHandleLineVariants, resizeHandleVariants } from './resize-handle.variants.ts';
 
 export interface ResizeHandleProps
-  extends Omit<ComponentProps<'div'>, 'role' | 'children' | 'defaultValue' | 'aria-label' | 'aria-controls'>,
-    CommonProps {
+  extends Omit<ComponentProps<'div'>, 'role' | 'children' | 'defaultValue' | 'aria-label' | 'aria-controls'> {
   /** vertical = a column splitter (drag left / right), horizontal = a row splitter. */
   orientation?: 'vertical' | 'horizontal';
   /** Controlled size in px. */
@@ -50,7 +48,7 @@ const preventSelect = (e: Event) => e.preventDefault();
 
 /** Window splitter: a focusable separator that owns one size in px and reports every change. The consumer positions it on the panel edge. */
 export function ResizeHandle({
-  orientation, tone, variant, radius, shadow, size, value, defaultValue, min, max, step = 8, largeStep = 32, resetValue, reverse = false, label, formatValueText, controls,
+  orientation, value, defaultValue, min, max, step = 8, largeStep = 32, resetValue, reverse = false, label, formatValueText, controls,
   disabled = false, onValueChange, onResizeStart, onResizeEnd, className, onKeyDown, onPointerDown, onPointerMove, onPointerUp, onPointerCancel, onLostPointerCapture, onDoubleClick, ...props
 }: ResizeHandleProps) {
   const axis = orientation ?? 'vertical';
@@ -132,7 +130,7 @@ export function ResizeHandle({
       aria-controls={controls}
       aria-disabled={disabled ? true : undefined}
       tabIndex={disabled ? undefined : 0}
-      className={cn(resizeHandleVariants({ orientation: axis, size }), className)}
+      className={cn(resizeHandleVariants({ orientation: axis }), className)}
       onKeyDown={handleKeyDown}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
@@ -142,7 +140,7 @@ export function ResizeHandle({
       onDoubleClick={e => { onDoubleClick?.(e); if (!disabled && resetValue !== undefined) set(resetValue); }}
       {...props}
     >
-      <span data-slot="resize-handle-line" aria-hidden className={cn(resizeHandleLineVariants({ orientation: axis, disabled, tone, variant, size, radius: radius ?? null, shadow: shadow ?? null }))} />
+      <span data-slot="resize-handle-line" aria-hidden className={cn(resizeHandleLineVariants({ orientation: axis, disabled }))} />
     </div>
   );
 }

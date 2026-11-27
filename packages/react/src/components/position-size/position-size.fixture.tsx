@@ -44,7 +44,7 @@ export default defineFixture({
           <InspectorSectionHeader
             title="Frame"
             actions={(
-              <ButtonGroup density="tight" aria-label="Align">
+              <ButtonGroup size="sm" aria-label="Align">
                 <IconButton label="Align left"><AlignStartVertical /></IconButton>
                 <IconButton label="Align center"><AlignCenterVertical /></IconButton>
                 <IconButton label="Align right"><AlignEndVertical /></IconButton>

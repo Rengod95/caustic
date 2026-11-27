@@ -16,7 +16,6 @@ export default defineSpec({
     { name: 'indicator', el: 'span', parent: 'root', description: 'Trailing chevron icon, 14px, tertiary (soft: the text colour, 8px after the value). chevrons-up-down for a list choice, chevron-down for a dropdown panel or an inspector choice.' },
   ],
   variants: {
-    tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Colour of the field edge (solid, outline) or fill (soft). Invalid and disabled win over it; focus keeps it and adds the ring.' },
     variant: { values: ['solid', 'soft', 'outline', 'ghost', 'bare'], default: 'outline', description: 'bare = no face or edge of its own: Select and Combobox pass it and bring the field look of Input themselves. Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).' },
     radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'full'], default: 'xl', description: 'Corner radius of the field by radius token. xl (the default) keeps the box radius: xl for the field variants, the size radius for soft; any other value replaces it.' },
   },
@@ -31,7 +30,6 @@ export default defineSpec({
     'invalid-disabled': { props: { invalid: true, disabled: true } },
   },
   props: {
-    tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Colour of the field edge (solid, outline) or fill (soft). Invalid and disabled win over it; focus keeps it and adds the ring.' },
     variant: { type: "'solid' | 'soft' | 'outline' | 'ghost' | 'bare'", default: 'outline', description: 'bare = no face or edge of its own (Select and Combobox bring the field look of Input). Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).' },
     radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'", default: 'xl', description: 'Corner radius of the field by radius token. xl (the default) keeps the box radius (xl, or the size radius for soft).' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Height, inline padding and type: xs field-xs / 8 / ui-sm · sm field-sm / 10 / ui · md field-md / 12 / ui · lg field-lg / 14 / ui-md (32 · 36 · 40 · 44; under data-density="desktop" 24 · 28 · 32 · 40). soft (inspector) is on the control scale: xs 24 / 8 / ui-xs / 12px glyphs · sm 28 / 10 / ui-sm · md 32 / 10 / ui-sm (the inspector row) · lg 40 / 12 / ui / 16px glyphs.' },
@@ -46,12 +44,11 @@ export default defineSpec({
   },
   events: { onClick: { payload: 'React.MouseEvent<HTMLButtonElement>', when: 'activated by pointer, Enter or Space, and not disabled' } },
   styles: [
-    { slot: 'root', when: { tone: 'neutral' }, expect: { edge: 'border' }, note: 'Hover steps a hue edge to its border-strong 7.' },
+    { slot: 'root', when: { variant: 'outline' }, expect: { edge: 'border' }, note: 'Hover steps the edge to border-strong.' },
     { slot: 'root', when: { variant: 'soft' }, expect: { bg: 'bg-sunken', fg: 'text', radius: 'md', height: 'control-lg', padX: 10, gap: 6, text: 'small', weight: 400 }, note: 'The inspector appearance (was InspectorSelect): the sunken well of an inspector row, no edge. The 6px gap sits between the leading glyph and the value; the indicator adds 2px, so the chevron is 8px after it.' },
     { slot: 'root', when: { variant: 'soft', state: 'hover' }, expect: { bg: 'fill-hover' } },
     { slot: 'root', when: { variant: 'soft', state: 'focus-visible' }, expect: { bg: 'bg-sunken', ring: 'focus' }, note: 'Focus never changes the fill: the soft well stays and takes the ring.' },
     { slot: 'root', when: { variant: 'soft', state: 'invalid-focus' }, expect: { bg: 'bg-sunken', edge: 'danger-edge', ring: 'focus' } },
-    { slot: 'root', when: { variant: 'soft', tone: 'neutral' }, expect: { bg: 'surface-muted' } },
     { slot: 'root', when: { variant: 'soft', size: 'lg' }, expect: { height: 'control-xl', radius: 'md', padX: 12, text: 'body' } },
     { slot: 'leading', when: { variant: 'soft' }, expect: { fg: 'text', height: 'icon-sm', width: 'icon-sm' } },
     { slot: 'indicator', when: { variant: 'soft' }, expect: { fg: 'text', height: 'icon-sm', width: 'icon-sm' } },
@@ -67,7 +64,7 @@ export default defineSpec({
     { slot: 'root', when: { state: 'invalid-focus' }, expect: { edge: 'danger-edge', ring: 'focus' }, note: 'Invalid + focus shows both: the danger edge stays and the outer focus ring is added.' },
     { slot: 'root', when: { state: 'disabled' }, expect: { bg: 'surface-muted', edge: 'border-subtle', fg: 'text-disabled' }, note: 'Disabled is a colour, not opacity: disabled fill, edge and text; the leading, value and indicator glyphs follow.' },
     { slot: 'indicator', when: { state: 'disabled' }, expect: { fg: 'text-disabled' } },
-    { slot: 'root', when: { state: 'invalid-disabled' }, expect: { bg: 'surface-muted', edge: 'border-subtle', fg: 'text-disabled' }, note: 'Disabled drops the tone: the invalid danger edge gives way to the disabled edge.' },
+    { slot: 'root', when: { state: 'invalid-disabled' }, expect: { bg: 'surface-muted', edge: 'border-subtle', fg: 'text-disabled' }, note: 'The invalid danger edge gives way to the disabled edge.' },
     { slot: 'leading', expect: { fg: 'text.tertiary' } },
     { slot: 'placeholder', expect: { fg: 'text-tertiary' } },
     { slot: 'indicator', expect: { fg: 'text.tertiary', height: 'icon-sm', width: 'icon-sm' } },

@@ -23,12 +23,12 @@ export const inspectorBindingsFrameVariants = cva('', {
 export const inspectorBindingsRowVariants = cva(
   'group/row grid grid-cols-[1fr_auto] items-center gap-6 rounded-md bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
   {
-    variants: { size: { xs: 'p-6', sm: 'p-6', md: 'p-8', lg: 'p-10' } },
+    variants: { size: { xs: 'px-4 py-6', sm: 'px-4 py-6', md: 'px-6 py-8', lg: 'px-8 py-10' } },
     defaultVariants: { size: 'md' },
   },
 );
 
-export const inspectorBindingsPropertyVariants = cva('flex min-w-0 items-center gap-6 text-caption font-medium text-text-secondary');
+export const inspectorBindingsPropertyVariants = cva('flex min-w-0 items-center gap-6 text-small font-medium text-text-secondary');
 
 export const inspectorBindingsPropertyIconVariants = cva('inline-flex size-icon-sm flex-none items-center justify-center [&_svg]:size-full');
 
@@ -49,13 +49,13 @@ export const inspectorBindingsActionVariants = cva('flex items-center justify-se
 
 /**
  * The bound token as a button across the full row. The variant is its emphasis and the tone its colour family
- * (lib/common-props): soft accent (default) is the accent soft selector with mono primary text; solid = solid 9 fill
+ * (lib/common-props): soft accent (default) is the accent soft selector with primary text in the inherited font; solid = solid 9 fill
  * with the tone on text (neutral: ink); outline = border 6 edge, no fill; ghost = no fill or edge.
  * Mixed overrides the tone and the variant: warning soft with the warning border-strong edge (the compounds below run last).
  */
 export const inspectorBindingsSelectorVariants = cva(
   [
-    'col-span-full flex w-full min-w-0 cursor-pointer items-center gap-6 rounded-sm border-0 ps-4 pe-6 text-start font-mono font-normal text-text outline-none',
+    'col-span-full flex w-full min-w-0 cursor-pointer items-center gap-6 rounded-sm border-0 ps-4 pe-6 text-start font-normal text-text outline-none',
     'transition-control focus-visible:shadow-focus',
   ],
   {
@@ -69,10 +69,10 @@ export const inspectorBindingsSelectorVariants = cva(
       },
       binding: { bound: '', mixed: '' },
       size: {
-        xs: 'h-control-sm font-mono text-code-sm',
-        sm: 'h-control-md font-mono text-code-sm',
-        md: 'h-control-lg font-mono text-code-sm',
-        lg: 'h-control-xl font-mono text-code',
+        xs: 'h-control-sm text-caption',
+        sm: 'h-control-md text-small',
+        md: 'h-control-lg text-small',
+        lg: 'h-control-xl text-body',
       },
     },
     compoundVariants: [
@@ -140,7 +140,7 @@ export const inspectorBindingsNameVariants = cva('min-w-0 truncate');
  * (round 5), so screen readers still read it; the card grows by one line under the pointer. A mixed row's line explains
  * the state and is always shown.
  */
-export const inspectorBindingsContextVariants = cva('col-span-full flex flex-wrap gap-8 text-caption text-text-tertiary', {
+export const inspectorBindingsContextVariants = cva('col-span-full flex flex-wrap gap-8 text-small text-text-tertiary', {
   variants: {
     binding: {
       bound: 'sr-only group-hover/row:not-sr-only group-focus-within/row:not-sr-only pointer-coarse:not-sr-only',
@@ -153,7 +153,7 @@ export const inspectorBindingsContextVariants = cva('col-span-full flex flex-wra
 /** The bind-a-property row: a dashed strong border all round. */
 export const inspectorBindingsAddVariants = cva(
   [
-    'flex w-full cursor-pointer items-center gap-6 rounded-md border border-dashed border-border-strong bg-transparent px-12 text-start font-ui text-body text-text-secondary outline-none',
+    'flex w-full cursor-pointer items-center gap-6 rounded-md border border-dashed border-border-strong bg-transparent px-8 text-start font-ui text-body text-text-secondary outline-none',
     'transition-control hover:bg-fill-hover hover:text-text focus-visible:shadow-focus',
     'disabled:pointer-events-none disabled:border-border-subtle disabled:text-text-disabled',
     '[&_svg]:size-icon-sm [&_svg]:flex-none',

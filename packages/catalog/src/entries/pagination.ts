@@ -12,6 +12,6 @@ export default defineEntry({
     { id: 'scroll-area', when: 'the result reads better as one continuous scroll' },
   ],
   guidance: [
-    'The compact layout suits tables and lists where only forward and back matter.',
+    'The compact layout is the dense form (small summary, xs arrows) for tables and lists where only forward and back matter.',
   ],
 });

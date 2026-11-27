@@ -4,7 +4,8 @@ import { cva, type VariantProps } from 'class-variance-authority';
 //   variant / tone  solid with tone neutral = the identity colour (own: color picks the hue). Any other tone, or the soft /
 //                   outline / ghost variants, replace the identity fill: solid = tone solid with on initials, soft = tone soft,
 //                   outline = a 1px tone border on no fill, ghost = the initials alone in the tone text.
-//   radius / shadow the circle (full) and its elevation (none: flat, no ring; owner 2026-10-27 dropped the 2px cut-out ring).
+//   radius   full (the circle, own), md (a rounded square) or none (a square).
+//   shadow   its elevation (none: flat, no ring; owner 2026-10-27 dropped the 2px cut-out ring).
 export const avatarVariants = cva('relative inline-grid shrink-0 select-none place-items-center rounded-full font-ui', {
   variants: {
     kind: { person: '', agent: 'bg-surface' },
@@ -19,10 +20,7 @@ export const avatarVariants = cva('relative inline-grid shrink-0 select-none pla
     size: { xs: 'size-avatar-xs text-caption font-semibold', sm: 'size-avatar-sm text-caption font-semibold', md: 'size-avatar-md text-small font-medium', lg: 'size-avatar-lg text-body font-medium' },
     variant: { solid: '', soft: '', outline: '', ghost: '' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-    radius: {
-      none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
-      xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: '',
-    },
+    radius: { full: '', md: 'rounded-md', none: 'rounded-none' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
   compoundVariants: [

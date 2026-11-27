@@ -202,7 +202,7 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 - EffectEditor (effect-editor): Edit one shadow or blur effect with a live preview card, X, Y, blur, spread and the shadow colour.
 - ExpressionEditor (expression-editor): Edit a token value built from references to other tokens, one binding row per reference, with a raw expression fallback.
 - FontOptions (font-options): Tune a font's variable axes and OpenType features, with a live sample set in the current face.
-- GridTracks (grid-tracks): Edit the columns or rows of a grid layout: one row per track with a size and unit (fr, px, Auto), plus add and remove.
+- GridTracks (grid-tracks): Edit the columns or rows of a grid layout: one row per track with a size and unit (fr, px, Auto), plus remove and a footer slot for an add Button.
 - ImageFill (image-fill): Edit an image paint: a preview of how the image sits in its shape, the fit mode, crop, replace and the file facts.
 - InspectorBindings (inspector-bindings): Show and edit which design tokens the selected properties are bound to, with unbind, a mixed state and a bind row.
 - MotionTimeline (motion-timeline): A keyframe timeline: a ruler in seconds, one lane per animated layer or property, a playhead and a player bar.

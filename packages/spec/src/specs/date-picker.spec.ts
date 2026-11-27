@@ -11,21 +11,20 @@ export default defineSpec({
   slots: [
     { name: 'root', el: 'div', description: 'Stack: trigger, then (inline) the calendar panel 16px below it. In floating mode the panel is portaled and the root holds only the trigger.' },
     { name: 'trigger', el: 'button', parent: 'root', required: false, role: 'button', description: 'The PickerTrigger, rendered with data-slot="date-picker-trigger": leading calendar icon, value or placeholder, chevron-down indicator. aria-haspopup="dialog". Styles are those of picker-trigger.' },
-    { name: 'length', el: 'span', parent: 'trigger', required: false, description: 'Range length after the value, “ · 7 days” (both ends counted), tertiary text in the value’s type (owner 2026-10-27, proposal C). Only for a complete range with from ≠ to; the host formats it with formatRangeLength.' },
+    { name: 'length', el: 'span', parent: 'trigger', required: false, description: 'Range length “7 days” (both ends counted), at the right end of the trigger just left of the chevron (the PickerTrigger trailing slot), tertiary, no middle dot. Only for a complete range with from ≠ to; the host formats it with formatRangeLength.' },
   ],
   states: {
     open: { props: { open: true } },
     disabled: { props: { disabled: true } },
   },
   variants: {
-    tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Forwarded to the PickerTrigger: the colour family of the trigger edge or fill (see picker-trigger).' },
     variant: { values: ['solid', 'soft', 'outline', 'ghost'], default: 'outline', description: 'Forwarded to the PickerTrigger. outline = today: the field look (translucent fill, border.default hairline). solid, soft and ghost as PickerTrigger defines them.' },
     radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'full'], default: 'xl', description: 'Forwarded to the PickerTrigger: corner radius of the trigger. Unset = xl.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
   props: {
-    tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Common prop. Forwarded to the PickerTrigger: the colour family of the trigger edge or fill (see picker-trigger).' },
     variant: { type: "'solid' | 'soft' | 'outline' | 'ghost'", default: 'outline', description: 'Common prop. Forwarded to the PickerTrigger. outline = today: the field look (translucent fill, border.default hairline). solid, soft and ghost as PickerTrigger defines them.' },
+    shadow: { type: "'none' | '1' | '2' | '3' | '4' | '5'", description: 'Elevation of the calendar panel, the floating popup (elevation token). Unset keeps the Calendar own elevation (4).' },
     radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'", description: 'Common prop. Forwarded to the PickerTrigger: corner radius of the trigger. Unset = xl.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Common prop. Forwarded to the PickerTrigger (its height and type step); it also steps the gap between the trigger and the inline panel: xs 8, sm 12, md and lg 16 (today).' },
     mode: { type: "'single' | 'range'", default: 'range', description: 'One date or a start–end range.' },
@@ -39,7 +38,7 @@ export default defineSpec({
     disabled: { type: 'boolean', description: 'Disables the trigger.' },
     invalid: { type: 'boolean', description: 'Danger trigger edge; also taken from an enclosing Field with an error.' },
     name: { type: 'string', description: 'Form field name (ISO value; range as from/to pair of hidden inputs name-from / name-to).' },
-    formatRangeLength: { type: '((days: number) => ReactNode) | false', description: 'Formats the range length shown after a complete range (“· 7 days”). Receives the day count, both ends included. Default “N days” (“1 day”); false hides it.' },
+    formatRangeLength: { type: '((days: number) => ReactNode) | false', description: 'Formats the range length shown at the right end of the trigger after a complete range (“7 days”). Receives the day count, both ends included. Default “N days” (“1 day”); false hides it.' },
     inline: { type: 'boolean', default: false, description: 'Render the Calendar in place under the trigger, open, without portal or positioning. For docs and specimens.' },
   },
   events: {
@@ -48,7 +47,6 @@ export default defineSpec({
   },
   styles: [
     { slot: 'length', expect: { fg: 'text.tertiary' } },
-    { slot: 'trigger', when: { tone: 'danger' }, expect: { edge: 'danger-edge' }, note: 'PickerTrigger outline with a tone: the tone border hairline.' },
     { slot: 'trigger', when: { variant: 'soft' }, expect: { bg: 'bg-sunken' } },
     { slot: 'trigger', when: { radius: 'md' }, expect: { radius: 'sm' } },
     { slot: 'root', when: { inline: true, size: 'xs' }, expect: { gap: 8 } },
@@ -84,8 +82,8 @@ export default defineSpec({
   composition: { uses: ['field', 'picker-trigger', 'calendar'], radix: ['@radix-ui/react-popover'] },
   examples: [{ id: 'range-calendar', title: 'Date picker', doc: 'date-picker#date-picker' }],
   usage: [
-    'Common props (owner 2026-10-26): tone, variant, radius and size are forwarded to the PickerTrigger, which owns the trigger look; the date-picker cva mirrors those axes with no classes of its own, and size also steps the gap to the inline panel. Defaults (neutral, outline, xl, md) render today’s picker.',
-    'The example reproduces: Field “Publish window”, a PickerTrigger (indicator="dropdown", calendar icon) reading “Oct 8 – Oct 14, 2026 · 7 days” (the length in tertiary), and, 16px below it, the inline Calendar (range, Oct 8–14 selected, today = Oct 1, shortcuts Today / Next 7 days / This month). The column is max 300px wide.',
+    'Common props (owner 2026-10-26): variant, radius and size are forwarded to the PickerTrigger, which owns the trigger look; the date-picker cva mirrors those axes with no classes of its own, and size also steps the gap to the inline panel. Defaults (outline, xl, md) render today’s picker.',
+    'The example reproduces: Field “Publish window”, a PickerTrigger (indicator="dropdown", calendar icon) reading “Oct 8 – Oct 14, 2026” with “7 days” in tertiary at the right end, left of the chevron, and, 16px below it, the inline Calendar (range, Oct 8–14 selected, today = Oct 1, shortcuts Today / Next 7 days / This month). The column is max 300px wide.',
     'Radix Popover provides the floating behavior (focus return, Escape, outside press). inline renders the Calendar in place without it. The panel itself is the Calendar surface (thick glass); the Popover Content adds no chrome of its own.',
     'Fixture convention: render(props) renders the Field, trigger and inline panel with the specimen value and today = 2026-10-01.',
     'Trigger text is formatted with the English locale and en dash; the calendar title is “October 2026”. Other locales are out of scope for this spec.',

@@ -1,51 +1,10 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
 /**
- * The panel content: summary, then the findings, 14px apart. A bare column (variant ghost, the default). Common props
- * (owner 2026-10-26): solid, soft and outline put it on a 12px-inset panel (surface.raised with a hairline, the tone's soft
- * 3, or the tone's border 6 edge; a hue on solid draws its border 6); a hue colours nothing else; radius and shadow
- * shape the panel. size steps the finding rows (policyFindingsFindingVariants).
+ * The panel content: summary, then the findings, 14px apart. A bare column (the ghost look only; there is no panel face).
+ * size steps the finding rows (policyFindingsFindingVariants); the severity belongs to each row (policyFindingsSeverityVariants).
  */
-export const policyFindingsVariants = cva('grid gap-14 font-ui text-body text-text', {
-  variants: {
-    tone: {
-      neutral: '',
-      accent: '',
-      success: '',
-      warning: '',
-      danger: '',
-      info: '',
-      agent: '',
-    },
-    variant: { solid: '', soft: '', outline: '', ghost: '' },
-    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-    shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
-  },
-  compoundVariants: [
-    { variant: 'solid', tone: 'neutral', className: 'bg-surface-raised p-12 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]' },
-    { variant: 'solid', tone: 'accent', className: 'bg-surface-raised p-12 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'solid', tone: 'success', className: 'bg-surface-raised p-12 shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
-    { variant: 'solid', tone: 'warning', className: 'bg-surface-raised p-12 shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
-    { variant: 'solid', tone: 'danger', className: 'bg-surface-raised p-12 shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
-    { variant: 'solid', tone: 'info', className: 'bg-surface-raised p-12 shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
-    { variant: 'solid', tone: 'agent', className: 'bg-surface-raised p-12 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted p-12' },
-    { variant: 'soft', tone: 'accent', className: 'bg-surface-muted p-12' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-wash p-12' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash p-12' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash p-12' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-wash p-12' },
-    { variant: 'soft', tone: 'agent', className: 'bg-surface-muted p-12' },
-    { variant: 'outline', tone: 'neutral', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'outline', tone: 'accent', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'outline', tone: 'success', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
-    { variant: 'outline', tone: 'warning', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
-    { variant: 'outline', tone: 'danger', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
-    { variant: 'outline', tone: 'info', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
-    { variant: 'outline', tone: 'agent', className: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-  ],
-  defaultVariants: { tone: 'neutral', variant: 'ghost', radius: 'none', shadow: 'none' },
-});
+export const policyFindingsVariants = cva('grid gap-14 font-ui text-body text-text');
 
 /** Counts: a wrapping row of three Chip sm. */
 export const policyFindingsSummaryVariants = cva('flex flex-wrap items-center gap-8');

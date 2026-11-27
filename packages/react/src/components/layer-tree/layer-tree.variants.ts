@@ -1,15 +1,14 @@
 import { cva } from 'class-variance-authority';
 
-/** The tree: a grid with a 3px row gap (owner 2026-10-27: 1px was too tight; filled rows now read apart). Relative, because
- *  the drag ghost is positioned inside it. */
-export const layerTreeVariants = cva('relative grid gap-4 font-ui text-body text-text');
-
-/** Common shadow (lib/common-props) of the tree; unset keeps it flat (the tree sits on the panel). */
-export const layerTreeFrameVariants = cva('', {
+/** The tree: a grid with a 4px row gap (owner 2026-10-27: 1px was too tight; filled rows now read apart). Relative, because
+ *  the drag ghost is positioned inside it. Container-level props live here: indent (the depth step of every row). Row-level
+ *  state (selected, hidden, locked, agent, component) is carried by the rows. */
+export const layerTreeVariants = cva('relative grid gap-4 font-ui text-body text-text', {
   variants: {
-    shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
+    // The depth step of the nested rows: sm 10px, md 14px (the tree-indent token, own), lg 18px.
+    indent: { sm: '[--cs-size-tree-indent:calc(var(--spacing)*10)]', md: '', lg: '[--cs-size-tree-indent:calc(var(--spacing)*18)]' },
   },
-  defaultVariants: { shadow: 'none' },
+  defaultVariants: { indent: 'md' },
 });
 
 /** Common radius (lib/common-props): the tree is frameless, so the rows (hover, selection, drop shapes) take it. Unset keeps md. */
@@ -26,7 +25,7 @@ export const layerTreeRowRadiusVariants = cva('', {
  * day: the checked rows read too dark): every selected row takes neutral.pressed (neutral.selected under the pointer), no
  * edge, and shows the check glyph in the end cluster, which carries the selection. The primary row reads primary text, the others keep
  * secondary text. Focus is the plain focus ring.
- * data-drop="inside" marks the drop target in the tree tone and variant (lib/common-props): soft accent (default) = accent soft
+ * data-drop="inside" marks the drop target in the tree variant (lib/common-props): soft accent (default) = accent soft
  * fill with a 1px dashed accent border-strong outline (a temporary target, not a heavy solid frame); solid = solid 9 fill with the on text; outline = the 1.5px solid edge alone; ghost = tint 2.
  * size steps the row height and type (md = 28px / ui-dense, today).
  * A main component reads in one category hue (info text) on the row, its glyph, its label and its tag.
@@ -40,7 +39,6 @@ export const layerTreeRowVariants = cva(
   ],
   {
     variants: {
-      tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       variant: { solid: '', soft: '', outline: '', ghost: '' },
       size: {
         xs: 'h-control-sm text-caption',
@@ -52,40 +50,13 @@ export const layerTreeRowVariants = cva(
       enter: { true: 'animate-rise', false: '' },
     },
     compoundVariants: [
-      // solid × tone
-      { variant: 'solid', tone: 'neutral', className: 'data-[drop=inside]:bg-text-secondary data-[drop=inside]:text-text-inverse' },
-      { variant: 'solid', tone: 'accent', className: 'data-[drop=inside]:bg-surface-inverse data-[drop=inside]:text-text-inverse' },
-      { variant: 'solid', tone: 'success', className: 'data-[drop=inside]:bg-success-solid data-[drop=inside]:text-success-on' },
-      { variant: 'solid', tone: 'warning', className: 'data-[drop=inside]:bg-warning-solid data-[drop=inside]:text-warning-on' },
-      { variant: 'solid', tone: 'danger', className: 'data-[drop=inside]:bg-danger-solid data-[drop=inside]:text-danger-on' },
-      { variant: 'solid', tone: 'info', className: 'data-[drop=inside]:bg-info-solid data-[drop=inside]:text-info-on' },
-      { variant: 'solid', tone: 'agent', className: 'data-[drop=inside]:bg-surface-inverse data-[drop=inside]:text-text-inverse' },
-      // soft × tone
-      { variant: 'soft', tone: 'neutral', className: 'data-[drop=inside]:bg-surface-muted data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-border-strong' },
-      { variant: 'soft', tone: 'accent', className: 'data-[drop=inside]:bg-surface-muted data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-border-strong' },
-      { variant: 'soft', tone: 'success', className: 'data-[drop=inside]:bg-success-wash data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-success-edge' },
-      { variant: 'soft', tone: 'warning', className: 'data-[drop=inside]:bg-warning-wash data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-warning-edge' },
-      { variant: 'soft', tone: 'danger', className: 'data-[drop=inside]:bg-danger-wash data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-danger-edge' },
-      { variant: 'soft', tone: 'info', className: 'data-[drop=inside]:bg-info-wash data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-info-edge' },
-      { variant: 'soft', tone: 'agent', className: 'data-[drop=inside]:bg-surface-muted data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-border-strong' },
-      // outline × tone
-      { variant: 'outline', tone: 'neutral', className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-text-secondary)]' },
-      { variant: 'outline', tone: 'accent', className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-surface-inverse)]' },
-      { variant: 'outline', tone: 'success', className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-success-solid)]' },
-      { variant: 'outline', tone: 'warning', className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-warning-solid)]' },
-      { variant: 'outline', tone: 'danger', className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-danger-solid)]' },
-      { variant: 'outline', tone: 'info', className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-info-solid)]' },
-      { variant: 'outline', tone: 'agent', className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-surface-inverse)]' },
-      // ghost × tone
-      { variant: 'ghost', tone: 'neutral', className: 'data-[drop=inside]:bg-surface-muted' },
-      { variant: 'ghost', tone: 'accent', className: 'data-[drop=inside]:bg-surface-muted' },
-      { variant: 'ghost', tone: 'success', className: 'data-[drop=inside]:bg-success-wash' },
-      { variant: 'ghost', tone: 'warning', className: 'data-[drop=inside]:bg-warning-wash' },
-      { variant: 'ghost', tone: 'danger', className: 'data-[drop=inside]:bg-danger-wash' },
-      { variant: 'ghost', tone: 'info', className: 'data-[drop=inside]:bg-info-wash' },
-      { variant: 'ghost', tone: 'agent', className: 'data-[drop=inside]:bg-surface-muted' },
+      // The drop-inside row is always in the ink accent: solid = ink fill; soft = muted fill with a dashed outline; outline = a 1.5px ink edge; ghost = the muted fill.
+      { variant: 'solid', className: 'data-[drop=inside]:bg-surface-inverse data-[drop=inside]:text-text-inverse' },
+      { variant: 'soft', className: 'data-[drop=inside]:bg-surface-muted data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-border-strong' },
+      { variant: 'outline', className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-surface-inverse)]' },
+      { variant: 'ghost', className: 'data-[drop=inside]:bg-surface-muted' },
     ],
-    defaultVariants: { tone: 'accent', variant: 'soft', size: 'md' },
+    defaultVariants: { variant: 'soft', size: 'md' },
   },
 );
 
@@ -166,22 +137,8 @@ export const layerTreeDropVariants = cva(
     'left-[calc(var(--spacing)*6+var(--depth)*var(--cs-size-tree-indent))]',
     'before:absolute before:-left-4 before:-top-3 before:size-8 before:rounded-full before:bg-surface before:content-[""]',
     'data-[drop=after]:-bottom-[calc(var(--spacing)*2.5)] data-[drop=after]:top-auto',
+    'bg-surface-inverse before:shadow-[inset_0_0_0_2px_var(--cs-color-surface-inverse)]',
   ],
-  {
-    // The line and its ring dot take the tree tone's solid (accent by default).
-    variants: {
-      tone: {
-        neutral: 'bg-text-secondary before:shadow-[inset_0_0_0_2px_var(--cs-color-text-secondary)]',
-        accent: 'bg-surface-inverse before:shadow-[inset_0_0_0_2px_var(--cs-color-surface-inverse)]',
-        success: 'bg-success-solid before:shadow-[inset_0_0_0_2px_var(--cs-color-success-solid)]',
-        warning: 'bg-warning-solid before:shadow-[inset_0_0_0_2px_var(--cs-color-warning-solid)]',
-        danger: 'bg-danger-solid before:shadow-[inset_0_0_0_2px_var(--cs-color-danger-solid)]',
-        info: 'bg-info-solid before:shadow-[inset_0_0_0_2px_var(--cs-color-info-solid)]',
-        agent: 'bg-surface-inverse before:shadow-[inset_0_0_0_2px_var(--cs-color-surface-inverse)]',
-      },
-    },
-    defaultVariants: { tone: 'accent' },
-  },
 );
 
 /** The dragged layer under the pointer: a thick glass chip, tilted, ignoring the pointer. */

@@ -18,7 +18,7 @@ export interface ReadingOrderEvent { id: string; from: number; to: number; order
 type Drop = { id: string; edge: 'above' | 'below' };
 
 interface Ctx {
-  common: CommonProps;
+  common: Omit<CommonProps, 'tone'>;
   shown: string[];
   host: string | undefined;
   picked: string | null;
@@ -41,7 +41,7 @@ export interface ReadingOrderItemProps extends Omit<ComponentProps<'li'>, 'child
   itemId: string;
   /** Element description. */
   children: ReactNode;
-  /** The element reads out of visual order: the index and badge use the warning tint. */
+  /** Row prop: the element reads out of visual order (the index and badge use the warning tint). Never a list prop. */
   warning?: boolean;
   /** Badge text on a warning row. */
   note?: ReactNode;
@@ -49,8 +49,8 @@ export interface ReadingOrderItemProps extends Omit<ComponentProps<'li'>, 'child
   dragging?: boolean;
 }
 
-/** The five common props apply to every row: see readingOrderRowVariants. */
-export interface ReadingOrderProps extends Omit<ComponentProps<'ol'>, 'defaultValue'>, CommonProps {
+/** variant, radius, shadow and size apply to every row: see readingOrderRowVariants. No tone (a warning is a row prop). */
+export interface ReadingOrderProps extends Omit<ComponentProps<'ol'>, 'defaultValue'>, Omit<CommonProps, 'tone'> {
   /** Controlled order: the item ids from first to last. */
   order?: string[];
   /** Uncontrolled initial order. Defaults to the order of the children. */
@@ -67,7 +67,7 @@ const text = (children: ReactNode, id: string) => (typeof children === 'string' 
  * The order in which a screen reader reads the elements of a frame, as a numbered list that can be reordered
  * by pointer drag or from the keyboard (the model of ListReorder). A flagged row says where it lands.
  */
-export function ReadingOrder({ order, defaultOrder, onReorder, tone, variant, radius, shadow, size, className, children, ...props }: ReadingOrderProps) {
+export function ReadingOrder({ order, defaultOrder, onReorder, variant, radius, shadow, size, className, children, ...props }: ReadingOrderProps) {
   const instructionId = useId();
   const root = useRef<HTMLOListElement>(null);
 
@@ -85,7 +85,16 @@ export function ReadingOrder({ order, defaultOrder, onReorder, tone, variant, ra
   // The order a pointer drop committed. Only that order glides (useFlip); keyboard moves and drags stay instant.
   const [dropped, setDropped] = useState<string[] | null>(null);
   const [message, setMessage] = useState('');
-  const shown = preview ?? resolve(stored);
+  // A pointer drag previews live: the dragged row sits, semi-transparent, at the slot where it would land.
+  const settled = resolve(stored);
+  const dragPreview = (() => {
+    const d = drag?.drop;
+    if (!drag || !d) return null;
+    const without = settled.filter(x => x !== drag.id);
+    const at = without.indexOf(d.id) + (d.edge === 'below' ? 1 : 0);
+    return [...without.slice(0, at), drag.id, ...without.slice(at)];
+  })();
+  const shown = preview ?? dragPreview ?? settled;
   const flipOn = dropped !== null && picked === null && dropped.length === shown.length && dropped.every((id, i) => id === shown[i]);
   useFlip(root, '[data-item-id]', 'itemId', flipOn);
   const byId = new Map(nodes.map(n => [n.props.itemId, n.props]));
@@ -189,6 +198,9 @@ export function ReadingOrder({ order, defaultOrder, onReorder, tone, variant, ra
       if (hit && hitId && hitId !== p.id) {
         const b = hit.getBoundingClientRect();
         drop = { id: hitId, edge: e.clientY < b.top + b.height / 2 ? 'above' : 'below' };
+      } else if (hitId === p.id) {
+        // Over the previewed row itself (it already sits at the landing slot): keep the slot.
+        drop = p.drop;
       }
     }
     p.drop = drop;
@@ -220,7 +232,7 @@ export function ReadingOrder({ order, defaultOrder, onReorder, tone, variant, ra
   };
 
   const ctx: Ctx = {
-    common: { tone, variant, radius, shadow, size }, shown, host: ids[0], picked, dragId: drag?.id ?? null, drop: drag?.drop ?? null, instructionId, message,
+    common: { variant, radius, shadow, size }, shown, host: ids[0], picked, dragId: drag?.id ?? null, drop: drag?.drop ?? null, instructionId, message,
     startPointer, movePointer, endPointer, cancelPointer, handleKey, handleClick, handleBlur,
   };
   const sorted = [...nodes].sort((a, b) => shown.indexOf(a.props.itemId) - shown.indexOf(b.props.itemId));
@@ -239,13 +251,12 @@ export function ReadingOrderItem({ itemId, children, warning = false, note, drag
   const ctx = useContext(OrderContext)!;
   const position = ctx.shown.indexOf(itemId);
   const active = dragging || ctx.picked === itemId || ctx.dragId === itemId;
-  const drop = ctx.drop?.id === itemId ? ctx.drop.edge : undefined;
   return (
     <li data-slot="reading-order-item" data-item-id={itemId} className={cn(readingOrderItemVariants(), className)} {...props}>
       <button
         type="button" data-slot="reading-order-row" aria-pressed={ctx.picked === itemId} aria-describedby={ctx.instructionId}
-        data-warning={warning || undefined} data-dragging={active || undefined} data-drop={drop}
-        className={cn(readingOrderRowVariants({ tone: ctx.common.tone, variant: ctx.common.variant, size: ctx.common.size, radius: ctx.common.radius ?? null, shadow: ctx.common.shadow ?? null }))}
+        data-warning={warning || undefined} data-dragging={active || undefined}
+        className={cn(readingOrderRowVariants({ variant: ctx.common.variant, size: ctx.common.size, radius: ctx.common.radius ?? null, shadow: ctx.common.shadow ?? null }))}
         onKeyDown={e => ctx.handleKey(e, itemId)} onClick={() => ctx.handleClick(itemId)} onBlur={e => ctx.handleBlur(itemId, e.currentTarget)}
         onPointerDown={e => ctx.startPointer(e, itemId)} onPointerMove={ctx.movePointer} onPointerUp={ctx.endPointer} onPointerCancel={ctx.cancelPointer}
       >

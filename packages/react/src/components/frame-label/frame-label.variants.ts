@@ -48,6 +48,12 @@ export const frameLabelVariants = cva('pointer-events-none absolute top-(--rect-
   defaultVariants: { kind: 'artboard', tone: 'neutral', variant: 'ghost', radius: 'none', shadow: 'none', size: 'md' },
 });
 
+/** Padding of the label box by step (inline and block); unset keeps the own padding (none on ghost, 4px inline on a tag). Applied after the variant so it wins. */
+export const frameLabelPaddingClass = {
+  none: 'p-0', xs: 'px-4 py-2', sm: 'px-6 py-3', md: 'px-8 py-4', lg: 'px-12 py-6',
+} as const;
+export type FrameLabelPadding = keyof typeof frameLabelPaddingClass;
+
 /** Marker: a 7px diamond (artboard) or a 12px frame icon (frame). The diamond is drawn by a rotated ring so the box stays 7px square. */
 export const frameLabelMarkerVariants = cva('relative inline-flex shrink-0', {
   variants: {

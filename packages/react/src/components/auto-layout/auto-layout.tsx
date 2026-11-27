@@ -1,11 +1,12 @@
 'use client';
-import { ArrowDown, ArrowRight, Check, LayoutGrid, Move, MoveHorizontal, MoveVertical, Space } from '../../icons/index.ts';
+import { ArrowDown, ArrowRight, Check, LayoutGrid, Move, MoveHorizontal, MoveVertical, Plus, Space } from '../../icons/index.ts';
 import { useId, useState, type ComponentProps, type CSSProperties, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { CommonProps } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContract } from '../../hooks/use-field-contract.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
+import { Button } from '../button/button.tsx';
 import { AlignmentPad, type AlignmentCellLabels, type AlignmentPosition } from '../alignment-pad/alignment-pad.tsx';
 import { GridTracks, type TrackList } from '../grid-tracks/grid-tracks.tsx';
 import { PickerTrigger } from '../picker-trigger/picker-trigger.tsx';
@@ -95,8 +96,8 @@ const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-reserved': true }
 /** Attributes of a switch that shows a mixed selection: a pressed-state button, since a switch has no mixed state. */
 const mixedSwitch = { role: 'button', 'aria-pressed': 'mixed', 'aria-checked': undefined } as const;
 
-/** Common props: variant / tone / radius / shadow box the block (tone also the preview outline); size steps its spacing. */
-export interface AutoLayoutProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, CommonProps {
+/** Common props: variant / radius / shadow box the block; size steps its spacing. */
+export interface AutoLayoutProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, Omit<CommonProps, 'tone'> {
   /** Controlled layout. */
   value?: AutoLayoutValue | undefined;
   /** Uncontrolled initial layout: the specimen state. */
@@ -133,7 +134,7 @@ export interface AutoLayoutProps extends Omit<ComponentProps<'div'>, 'defaultVal
 /** The auto-layout block of the inspector: flow, alignment pad, gap, distribution, wrap, padding, clip and grid tracks. */
 export function AutoLayout({
   value, defaultValue = defaultAutoLayout, onValueChange, preview = false, disabled = false, commitMode = 'live', mixed, reserved, labels,
-  onDraftChange, onPreviewChange, invalid, describedBy, limits, onFieldFocus, onFieldBlur, onFieldCommit, tone, variant, radius, shadow, size, className, children, ...props
+  onDraftChange, onPreviewChange, invalid, describedBy, limits, onFieldFocus, onFieldBlur, onFieldCommit, variant, radius, shadow, size, className, children, ...props
 }: AutoLayoutProps) {
   const contract = useFieldContract<AutoLayoutChange, AutoLayoutField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
   const [v, setV] = useControllableState<AutoLayoutValue>({ value, defaultValue, onChange: onValueChange });
@@ -195,7 +196,7 @@ export function AutoLayout({
   const tracksInert = isDisabled('tracks');
 
   return (
-    <div data-slot="auto-layout" aria-disabled={disabled === true || undefined} className={cn(autoLayoutVariants({ tone, variant, radius, shadow, size }), className)} {...props}>
+    <div data-slot="auto-layout" aria-disabled={disabled === true || undefined} className={cn(autoLayoutVariants({ variant, radius, shadow, size }), className)} {...props}>
       <div data-slot="auto-layout-controls" className={autoLayoutColumn({ size })}>
         <SegmentedControl
           data-slot="auto-layout-flow" aria-label={labels.flowGroup} className="w-full" value={isMixed('flow') ? '' : v.flow} disabled={isDisabled('flow')}
@@ -298,7 +299,7 @@ export function AutoLayout({
           <div
             data-slot="auto-layout-preview"
             aria-hidden
-            className={autoLayoutPreview({ tone, flow: shown.flow, justify, align })}
+            className={autoLayoutPreview({ flow: shown.flow, justify, align })}
             style={{ '--gap': `${shown.gap}px` } as CSSProperties}
           >
             {(['a', 'b', 'c'] as const).map((height, i) => (
@@ -315,9 +316,17 @@ export function AutoLayout({
           {isMixed('tracks') && <span data-slot="auto-layout-tracks-mixed" className={cn('text-caption italic text-text-secondary group-aria-disabled/auto-layout:text-text-disabled', tracksInert && 'text-text-disabled')}>{labels.mixed}</span>}
           <GridTracks
             heading={labels.tracksHeading}
-            addLabel={labels.addTrack}
             trackLabel={labels.track}
             unitLabel={labels.trackUnit}
+            footer={(
+              <Button
+                data-slot="auto-layout-add-track" variant="outline" size="sm" iconStart={<Plus />} className="w-full"
+                disabled={isDisabled('tracks') || isMixed('tracks')}
+                onClick={() => guard('tracks', (tracks: TrackList) => patch({ tracks }))([...v.tracks, { size: 1, unit: 'fr' }])}
+              >
+                {labels.addTrack}
+              </Button>
+            )}
             removeLabel={labels.trackRemove}
             autoLabel={labels.trackAuto}
             tracks={isMixed('tracks') ? [] : v.tracks}
