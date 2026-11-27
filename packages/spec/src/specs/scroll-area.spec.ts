@@ -6,26 +6,20 @@ export default defineSpec({
   category: 'structure',
   status: 'ready',
   purpose: 'A scroll container with a token-styled thin scrollbar, optional edge fade and overflow state attributes. It keeps native scrolling (wheel, touch, keyboard, find-in-page) and replaces the Studio overlay that tracked arbitrary scroll containers.',
-  description: 'One wrapper plus one native scrolling viewport; no Radix and no custom scrollbar thumb. The scrollbar is the browser\'s thin scrollbar. Its thumb is border-strong (neutral) or the mark colour of a status tone, shown on hover and focus, or always. The scrollbar is thin at rest and widens to the platform width while the pointer is over the area, so the thumb is easier to grab. The area is flat: it has no elevation, and its surface (variant) is a fill or a 1px edge. The viewport reports whether more content lies before or after the visible window through data attributes, which the edge fade and the consumer (for example a sticky shadow) read. The viewport is a keyboard-focusable region only while it actually overflows.',
+  description: 'One wrapper plus one native scrolling viewport; no Radix and no custom scrollbar thumb. The scrollbar is the browser\'s thin scrollbar. Its thumb is border-strong, shown on hover and focus, or always. The scrollbar is thin at rest and widens to the platform width while the pointer is over the area, so the thumb is easier to grab. The area is a pure layout primitive: it has no surface, tone, radius or elevation of its own; put the fill and edge on the parent. The viewport reports whether more content lies before or after the visible window through data attributes, which the edge fade and the consumer (for example a sticky shadow) read. The viewport is a keyboard-focusable region only while it actually overflows.',
   role: null,
   slots: [
-    { name: 'root', el: 'div', description: 'Relative, min-height 0 and min-width 0 so it can shrink inside a flex or grid parent; fills the space the parent gives it (the parent sets the bounded size). overflow hidden. The corner is the parent\'s radius unless radius is set; the surface follows variant.' },
+    { name: 'root', el: 'div', description: 'Relative, min-height 0 and min-width 0 so it can shrink inside a flex or grid parent; fills the space the parent gives it (the parent sets the bounded size). overflow hidden. The corner follows the parent\'s radius; there is no surface.' },
     { name: 'viewport', el: 'div', parent: 'root', role: 'region', description: 'The native scroller: fills the root, overflow auto on the axes named by orientation (hidden on the other), overscroll-behavior contain, scroll-behavior auto. Carries tabIndex 0 and role="region" with aria-label only while it overflows and a label is given. Data attributes data-overflow-y-start / -y-end / -x-start / -x-end ("true" when content lies before / after the visible window on that axis; present only for scrollable axes). With fade on, a mask-image fades the first and last band of the overflowing axis, only on the side where content continues: 24px.' },
     { name: 'content', el: 'div', parent: 'viewport', description: 'Plain wrapper for the children, min-width 0; with horizontal scrolling it is width max-content so it can exceed the viewport.' },
   ],
   variants: {
     orientation: { values: ['vertical', 'horizontal', 'both'], default: 'vertical', description: 'Which axes scroll; the others are overflow hidden. vertical for lists, trees, logs and chat; horizontal for one row of tokens or chips; both only for a grid that scrolls on two axes.' },
-    tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Colour of the scrollbar thumb, and of the wash or edge of the surface. neutral (default) is a border-strong thumb and the neutral edge and wash. A status tone takes its mark colour for the thumb and its -wash and -edge for the surface; use it only when the area carries that status.' },
-    variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost'], default: 'ghost', description: 'Surface of the area, strongest first. solid = surface (a flat panel fill); subtle = the soft face plus a 1px inside edge (tone edge, neutral border); soft = tone wash (neutral: surface-muted); outline = the 1px inside edge alone (tone edge, neutral border); ghost = none, the parent shows through (default).' },
-    radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'none', description: 'Root corner (BlockRadius2: a container takes no full). Unset (the default) inherits the parent radius (rounded-[inherit]); a value sets that radius token, and none only when set explicitly.' },
   },
   states: {
     'focus-visible': { pseudo: ['focus', 'focus-visible'], target: 'viewport' },
   },
   props: {
-    tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Colour of the scrollbar thumb, and of the wash or edge of the surface. neutral (default) is a border-strong thumb; a status tone takes its mark colour.' },
-    variant: { type: "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'", default: 'ghost', description: 'Surface of the area: ghost = none, the parent shows through (default); solid = surface; soft = tone wash; subtle = soft plus a 1px inside edge; outline = the 1px inside edge alone.' },
-    radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", description: 'Root corner. Unset inherits the parent radius (rounded-[inherit]); a value sets that radius token.' },
     orientation: { type: "'vertical' | 'horizontal' | 'both'", default: 'vertical', description: 'Which axes scroll. The others are overflow hidden.' },
     scrollbar: { type: "'hover' | 'always'", default: 'hover', description: 'Scrollbar visibility: hover shows the thumb on pointer, focus and scroll; always keeps it visible for dense reference panes.' },
     fade: { type: 'boolean', default: false, description: 'Fade the content out at the edges where more content continues (mask on the viewport, so it works on any surface colour).' },
@@ -39,13 +33,6 @@ export default defineSpec({
   styles: [
     { slot: 'viewport', when: { state: 'focus-visible' }, expect: { ring: 'focus' }, note: 'Focus ring is inset so the root\'s overflow hidden does not clip it.' },
     { slot: 'viewport', expect: { outline: 'none' } },
-    { slot: 'root', when: { variant: 'solid' }, expect: { bg: 'surface' } },
-    { slot: 'root', when: { variant: 'soft', tone: 'neutral' }, expect: { bg: 'surface-muted' } },
-    { slot: 'root', when: { variant: 'soft', tone: 'info' }, expect: { bg: 'info-wash' } },
-    { slot: 'root', when: { variant: 'subtle', tone: 'neutral' }, expect: { bg: 'surface-muted', edge: 'border' }, note: 'subtle is the soft face with a 1px inside edge drawn by inset-ring, so the box keeps its size.' },
-    { slot: 'root', when: { variant: 'subtle', tone: 'info' }, expect: { bg: 'info-wash', edge: 'info-edge' } },
-    { slot: 'root', when: { variant: 'outline', tone: 'info' }, expect: { edge: 'info-edge' } },
-    { slot: 'root', when: { radius: 'lg' }, expect: { radius: 'lg' } },
   ],
   behavior: {
     keyboard: {
@@ -95,8 +82,7 @@ export default defineSpec({
     'orientation: vertical (default) for lists and panels; horizontal for one row of tokens or chips; both only for a grid that scrolls on two axes.',
     'Turn fade on for a list that continues past the visible window, so the edge hints at more content. Keep it off where the first or last item must read at full strength.',
     'Use scrollbar always for dense reference panes (layer trees, token lists, long logs) where the thumb should show the position. Keep hover for side panels and chat.',
-    'Keep variant ghost (default) on a panel that already has its surface. Use solid for a flat panel fill and soft for a tinted well.',
-    'Use variant subtle instead of soft when the tinted face sits on a grey or tinted surface or next to other soft faces, so it needs a 1px edge to read.',
+    'ScrollArea has no surface. Give the parent the fill, edge and radius; the area follows the parent corner.',
     'Use SidePanel for a panel with a header and a scrolling body. Give label when the area is a primary reading surface; use viewportRef to auto-scroll a chat, since the component never scrolls by itself.',
   ],
 });

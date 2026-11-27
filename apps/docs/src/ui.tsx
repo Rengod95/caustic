@@ -36,7 +36,7 @@ export function PageHeader({ eyebrow, title, lead, badges }: { eyebrow?: ReactNo
 export function Section({ id, title, description, children }: { id?: string; title: string; description?: ReactNode; children: ReactNode }) {
   return (
     <section id={id} data-section={id} className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-16">
-      <SectionHeader size="md" title={title} description={description} divided />
+      <SectionHeader title={title} description={description} divided />
       {children}
     </section>
   );

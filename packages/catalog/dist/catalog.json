@@ -33641,37 +33641,11 @@
       ],
       "el": "div",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Colour of the bubble (user) or the panel (agent). neutral is ink or grey; a status tone colours it per variant.",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
-        "variant": {
-          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
-          "default": "soft",
-          "required": false,
-          "description": "Emphasis of the bubble or panel. Unset: user soft, agent ghost (no panel). subtle is soft with a 1px inside edge.",
-          "values": [
-            "solid",
-            "subtle",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
         "radius": {
           "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "md",
           "required": false,
-          "description": "Corner radius token of the bubble or panel; md keeps the user sender corner, other values are uniform.",
+          "description": "Corner radius token of the bubble.",
           "values": [
             "none",
             "xs",
@@ -33682,106 +33656,85 @@
           ]
         },
         "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
+          "type": "'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "User bubble: xs 4 / 8 small · sm 6 / 10 body · md 8 / 12 body · lg 10 / 14 body medium. Agent prose: xs, sm and md at the prose step; lg at the title step.",
+          "description": "Inset and type: sm 6 / 10 body; md 8 / 12 body; lg 10 / 14 prose.",
           "values": [
-            "xs",
             "sm",
             "md",
             "lg"
-          ]
-        },
-        "author": {
-          "type": "'user' | 'agent'",
-          "default": "agent",
-          "required": false,
-          "description": "Who is speaking.",
-          "values": [
-            "user",
-            "agent"
           ]
         },
         "streaming": {
           "type": "boolean",
           "default": false,
           "required": false,
-          "description": "The agent is still writing this message: aria-busy while true so partial text is not announced; the body carries data-streaming and a writing cursor (a 2px bar after the last paragraph, in the text colour, never blinking) that goes when the turn is done. The mark moves only while streaming."
+          "description": "The message is still being written: aria-busy while true so partial text is not announced; the body carries data-streaming and a writing cursor (a 2px bar after the last paragraph, in the text colour, never blinking) that goes when the turn is done. The mark moves only while streaming."
         },
         "meta": {
           "type": "ReactNode",
           "required": false,
-          "description": "Agent only. Summary text of the meta row; the row (and its mark) renders when this or an action handler is given."
+          "description": "Summary text of the meta row; the row (and its mark) renders when this or an action handler is given."
         },
         "onCopy": {
           "type": "() => void",
           "required": false,
-          "description": "Agent only. Shows the copy IconButton."
+          "description": "Shows the copy IconButton."
         },
         "onRetry": {
           "type": "() => void",
           "required": false,
-          "description": "Agent only. Shows the retry IconButton."
+          "description": "Shows the retry IconButton."
         },
         "copyLabel": {
           "type": "string",
           "required": false,
-          "description": "Agent only. aria-label of the copy button (e.g. \"Copy\"). Required whenever onCopy is given; no built-in default."
+          "description": "aria-label of the copy button (e.g. \"Copy\"). Required whenever onCopy is given; no built-in default."
         },
         "retryLabel": {
           "type": "string",
           "required": false,
-          "description": "Agent only. aria-label of the retry button (e.g. \"Retry\"). Required whenever onRetry is given; no built-in default."
+          "description": "aria-label of the retry button (e.g. \"Retry\"). Required whenever onRetry is given; no built-in default."
         },
         "children": {
           "type": "ReactNode",
           "required": true,
-          "description": "The text. User: inline text. Agent: paragraphs (<p>) and <code>."
+          "description": "The text: paragraphs (<p>), inline text and <code>."
         }
       },
       "exportProps": {
         "Message": {
-          "author": {
-            "type": "\"agent\" | \"user\"",
-            "default": "agent",
-            "required": false,
-            "description": "Who is speaking.",
-            "values": [
-              "agent",
-              "user"
-            ]
-          },
           "children": {
             "type": "ReactNode",
             "required": true,
-            "description": "The text. User: inline text. Agent: paragraphs (<p>) and <code>."
+            "description": "The text: paragraphs (<p>), inline text and <code>."
           },
           "copyLabel": {
             "type": "string",
             "required": false,
-            "description": "Agent only. aria-label of the copy button (e.g. \"Copy\"). Required whenever onCopy is given; no built-in default."
+            "description": "aria-label of the copy button (e.g. \"Copy\"). Required whenever onCopy is given; no built-in default."
           },
           "meta": {
             "type": "ReactNode",
             "required": false,
-            "description": "Agent only. Summary text of the meta row; the row (and its mark) renders when this or an action handler is given."
+            "description": "Summary text of the meta row; the row (and its mark) renders when this or an action handler is given."
           },
           "onCopy": {
             "type": "() => void",
             "required": false,
-            "description": "Agent only. Shows the copy IconButton."
+            "description": "Shows the copy IconButton."
           },
           "onRetry": {
             "type": "() => void",
             "required": false,
-            "description": "Agent only. Shows the retry IconButton."
+            "description": "Shows the retry IconButton."
           },
           "radius": {
             "type": "BlockRadius2",
             "default": "md",
             "required": false,
-            "description": "Corner radius token of the bubble or panel; md keeps the user sender corner, other values are uniform.",
+            "description": "Corner radius token of the bubble.",
             "values": [
               "none",
               "xs",
@@ -33794,15 +33747,14 @@
           "retryLabel": {
             "type": "string",
             "required": false,
-            "description": "Agent only. aria-label of the retry button (e.g. \"Retry\"). Required whenever onRetry is given; no built-in default."
+            "description": "aria-label of the retry button (e.g. \"Retry\"). Required whenever onRetry is given; no built-in default."
           },
           "size": {
             "type": "MessageSize",
             "default": "md",
             "required": false,
-            "description": "User bubble: xs 4 / 8 small · sm 6 / 10 body · md 8 / 12 body · lg 10 / 14 body medium. Agent prose: xs, sm and md at the prose step; lg at the title step.",
+            "description": "Inset and type: sm 6 / 10 body; md 8 / 12 body; lg 10 / 14 prose.",
             "values": [
-              "xs",
               "sm",
               "md",
               "lg"
@@ -33812,60 +33764,12 @@
             "type": "boolean",
             "default": false,
             "required": false,
-            "description": "The agent is still writing this message: aria-busy while true so partial text is not announced; the body carries data-streaming and a writing cursor (a 2px bar after the last paragraph, in the text colour, never blinking) that goes when the turn is done. The mark moves only while streaming."
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Colour of the bubble (user) or the panel (agent). neutral is ink or grey; a status tone colours it per variant.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
-          "variant": {
-            "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "soft",
-            "required": false,
-            "description": "Emphasis of the bubble or panel. Unset: user soft, agent ghost (no panel). subtle is soft with a 1px inside edge.",
-            "values": [
-              "solid",
-              "subtle",
-              "soft",
-              "outline",
-              "ghost"
-            ]
+            "description": "The message is still being written: aria-busy while true so partial text is not announced; the body carries data-streaming and a writing cursor (a 2px bar after the last paragraph, in the text colour, never blinking) that goes when the turn is done. The mark moves only while streaming."
           }
         },
         "MessageCode": {}
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Colour of the bubble (user) or the panel (agent). neutral is ink or grey; a status tone colours the face, text and edge per variant. accent and agent are gone: emphasis is ink (solid)."
-        },
-        "variant": {
-          "values": [
-            "solid",
-            "subtle",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "soft",
-          "description": "Emphasis, strongest first (D8 2-1). User bubble, unset is soft: solid = ink (neutral: surface-inverse with text-inverse) or the tone solid fill with its on text; subtle = the soft face with a 1px inside edge (neutral: border); soft = fill-pressed (neutral) or the tone wash with its text; outline = no face, a 1px edge with text; ghost = bare text. Agent prose, unset is ghost (no panel): solid = a raised panel with a hairline (neutral) or the tone wash with an edge, text ink; subtle = surface-muted with an edge (tone: wash with edge and tone text); soft = surface-muted (tone: wash with tone text); outline = no panel, a 1px edge; ghost = no panel, tone text."
-        },
         "radius": {
           "values": [
             "none",
@@ -33876,20 +33780,11 @@
             "xl"
           ],
           "default": "md",
-          "description": "Corner radius of the bubble or panel. A block radius: full is not offered. md (default) keeps the 8px sender corner on the user bubble; any other value is uniform."
-        },
-        "author": {
-          "values": [
-            "user",
-            "agent"
-          ],
-          "default": "agent",
-          "description": "user = grey bubble in the interface voice; agent = prose with a meta row."
+          "description": "Corner radius of the bubble. A block radius: full is not offered."
         }
       },
       "sizes": {
         "values": [
-          "xs",
           "sm",
           "md",
           "lg"
@@ -33922,8 +33817,7 @@
         "notes": [
           "The copy and retry buttons are named by the copyLabel and retryLabel props; there is no built-in English name. The fixture and the example pass \"Copy\" and \"Retry\".",
           "The transcript container is the live region (role=\"log\"); a streaming message sets aria-busy so only the finished text is announced, not every token.",
-          "The DotOrb is aria-hidden; the summary text states the author and the work done.",
-          "The user bubble is plain text; no role."
+          "The DotOrb is aria-hidden; the summary text states who and the work done."
         ]
       },
       "flags": {
@@ -33940,7 +33834,7 @@
         {
           "id": "messages-and-thinking",
           "title": "Messages & thinking",
-          "code": "<div className=\"grid gap-12\">\n  <Message author=\"user\">Generate a dark variant of the theme. Keep the buttons recognizable.</Message>\n  <Thinking defaultOpen>Dark surfaces need the text colour to flip. Moving the fill from surface-inverse to text-inverse keeps the contrast on the surface.</Thinking>\n  <Message meta=\"Caustic · 3 tool calls · 12s\" onCopy={() => {}} onRetry={() => {}} copyLabel=\"Copy\" retryLabel=\"Retry\">\n    <p>I derived 14 tokens for dark. The fill moves from <MessageCode>surface-inverse</MessageCode> to <MessageCode>text-inverse</MessageCode>, so buttons stay recognizable and pass AA on every surface.</p>\n  </Message>\n</div>"
+          "code": "<div className=\"grid gap-12\">\n  <Message>Generate a dark variant of the theme. Keep the buttons recognizable.</Message>\n  <Thinking defaultOpen>Dark surfaces need the text colour to flip. Moving the fill from surface-inverse to text-inverse keeps the contrast on the surface.</Thinking>\n  <Message meta=\"Caustic · 3 tool calls · 12s\" onCopy={() => {}} onRetry={() => {}} copyLabel=\"Copy\" retryLabel=\"Retry\">\n    <p>I derived 14 tokens for dark. The fill moves from <MessageCode>surface-inverse</MessageCode> to <MessageCode>text-inverse</MessageCode>, so buttons stay recognizable and pass AA on every surface.</p>\n  </Message>\n</div>"
         }
       ]
     },
@@ -41797,45 +41691,6 @@
       ],
       "el": "div",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Colour of the scrollbar thumb, and of the wash or edge of the surface. neutral (default) is a border-strong thumb; a status tone takes its mark colour.",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
-        "variant": {
-          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
-          "default": "ghost",
-          "required": false,
-          "description": "Surface of the area: ghost = none, the parent shows through (default); solid = surface; soft = tone wash; subtle = soft plus a 1px inside edge; outline = the 1px inside edge alone.",
-          "values": [
-            "solid",
-            "subtle",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
-        "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-          "required": false,
-          "description": "Root corner. Unset inherits the parent radius (rounded-[inherit]); a value sets that radius token.",
-          "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
-        },
         "orientation": {
           "type": "'vertical' | 'horizontal' | 'both'",
           "default": "vertical",
@@ -41913,19 +41768,6 @@
               "both"
             ]
           },
-          "radius": {
-            "type": "BlockRadius2",
-            "required": false,
-            "description": "Root corner. Unset inherits the parent radius (rounded-[inherit]); a value sets that radius token.",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl"
-            ]
-          },
           "scrollbar": {
             "type": "\"hover\" | \"always\"",
             "default": "hover",
@@ -41934,32 +41776,6 @@
             "values": [
               "hover",
               "always"
-            ]
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Colour of the scrollbar thumb, and of the wash or edge of the surface. neutral (default) is a border-strong thumb; a status tone takes its mark colour.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
-          "variant": {
-            "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "ghost",
-            "required": false,
-            "description": "Surface of the area: ghost = none, the parent shows through (default); solid = surface; soft = tone wash; subtle = soft plus a 1px inside edge; outline = the 1px inside edge alone.",
-            "values": [
-              "solid",
-              "subtle",
-              "soft",
-              "outline",
-              "ghost"
             ]
           },
           "viewportRef": {
@@ -41978,40 +41794,6 @@
           ],
           "default": "vertical",
           "description": "Which axes scroll; the others are overflow hidden. vertical for lists, trees, logs and chat; horizontal for one row of tokens or chips; both only for a grid that scrolls on two axes."
-        },
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Colour of the scrollbar thumb, and of the wash or edge of the surface. neutral (default) is a border-strong thumb and the neutral edge and wash. A status tone takes its mark colour for the thumb and its -wash and -edge for the surface; use it only when the area carries that status."
-        },
-        "variant": {
-          "values": [
-            "solid",
-            "subtle",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "ghost",
-          "description": "Surface of the area, strongest first. solid = surface (a flat panel fill); subtle = the soft face plus a 1px inside edge (tone edge, neutral border); soft = tone wash (neutral: surface-muted); outline = the 1px inside edge alone (tone edge, neutral border); ghost = none, the parent shows through (default)."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ],
-          "default": "none",
-          "description": "Root corner (BlockRadius2: a container takes no full). Unset (the default) inherits the parent radius (rounded-[inherit]); a value sets that radius token, and none only when set explicitly."
         }
       },
       "parts": [],
@@ -42104,53 +41886,12 @@
       ],
       "el": "div",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Colour of a soft, subtle or outline band. The title and eyebrow stay ink.",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
-        "variant": {
-          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
-          "default": "ghost",
-          "required": false,
-          "description": "Band behind the header. ghost (default) = no band; solid = surface-raised; subtle = soft face with a 1px tone edge; soft = tone wash; outline = 1px tone edge. A band adds 12px / 10px padding.",
-          "values": [
-            "solid",
-            "subtle",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
-        "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-          "default": "none",
-          "required": false,
-          "description": "Band corner radius. Only visible with a band.",
-          "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
-        },
         "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
-          "default": "md",
+          "type": "'sm' | 'md' | 'lg'",
+          "default": "sm",
           "required": false,
-          "description": "Title and description steps: lg = title-lg / prose (page); md = title-sm / body (section); sm = title-sm / body (list group); xs = title-sm / small (dense panel group).",
+          "description": "Title and description steps: lg = title-lg (21) / prose (page); md = title (17) / body (section); sm = title-sm (15) / body (list group, dense panel).",
           "values": [
-            "xs",
             "sm",
             "md",
             "lg"
@@ -42238,27 +41979,12 @@
             "required": false,
             "description": "Slot after the title for an IconButton with a Tooltip or other small help control."
           },
-          "radius": {
-            "type": "BlockRadius2",
-            "default": "none",
-            "required": false,
-            "description": "Band corner radius. Only visible with a band.",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl"
-            ]
-          },
           "size": {
             "type": "SectionHeaderSize",
-            "default": "md",
+            "default": "sm",
             "required": false,
-            "description": "Title and description steps: lg = title-lg / prose (page); md = title-sm / body (section); sm = title-sm / body (list group); xs = title-sm / small (dense panel group).",
+            "description": "Title and description steps: lg = title-lg (21) / prose (page); md = title (17) / body (section); sm = title-sm (15) / body (list group, dense panel).",
             "values": [
-              "xs",
               "sm",
               "md",
               "lg"
@@ -42268,32 +41994,6 @@
             "type": "ReactNode",
             "required": true,
             "description": "Heading text."
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Colour of a soft, subtle or outline band. The title and eyebrow stay ink.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
-          "variant": {
-            "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "ghost",
-            "required": false,
-            "description": "Band behind the header. ghost (default) = no band; solid = surface-raised; subtle = soft face with a 1px tone edge; soft = tone wash; outline = 1px tone edge. A band adds 12px / 10px padding.",
-            "values": [
-              "solid",
-              "subtle",
-              "soft",
-              "outline",
-              "ghost"
-            ]
           }
         },
         "SectionHeaderLink": {
@@ -42304,50 +42004,14 @@
           }
         }
       },
-      "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Colour of a soft, subtle or outline band (neutral = surface-muted, or border for the edge). It does not colour the title or the eyebrow, which stay ink. Unused by ghost and solid."
-        },
-        "variant": {
-          "values": [
-            "solid",
-            "subtle",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "ghost",
-          "description": "Band behind the header. ghost (default) = no band, plain type; solid = the raised surface (surface-raised); subtle = the soft face with a 1px tone edge; soft = the tone wash face; outline = no face, a 1px tone edge. Every band adds 12px / 10px padding."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ],
-          "default": "none",
-          "description": "Band corner radius (radius token). Only visible with a band; a plain header has no corner to round. Containers take no full radius."
-        }
-      },
+      "variants": {},
       "sizes": {
         "values": [
-          "xs",
           "sm",
           "md",
           "lg"
         ],
-        "default": "md"
+        "default": "sm"
       },
       "parts": [
         {
@@ -42383,7 +42047,7 @@
         {
           "id": "sizes",
           "title": "Section header · sizes",
-          "code": "<div className=\"grid w-full gap-28\">\n  <SectionHeader\n    size=\"lg\" title=\"Projects\" headingLevel={1} description=\"Everything your team is designing, newest first.\"\n    action={<Button size=\"sm\" iconStart={<Plus />}>New project</Button>}\n  />\n  <SectionHeader\n    eyebrow=\"Recommended\" title=\"Start from a theme\" description=\"Prebuilt themes pass AA in light and dark.\"\n    action={<SectionHeaderLink href=\"#\">See all</SectionHeaderLink>}\n  />\n  <SectionHeader\n    size=\"sm\" divided title=\"Recent sessions\" headingLevel={3} description=\"Agent work from the last 7 days.\"\n    action={\n      <SegmentedControl size=\"xs\" aria-label=\"Sessions\" defaultValue=\"all\">\n        <SegmentedControlItem value=\"all\">All</SegmentedControlItem>\n        <SegmentedControlItem value=\"mine\">Mine</SegmentedControlItem>\n      </SegmentedControl>\n    }\n  />\n</div>"
+          "code": "<div className=\"grid w-full gap-28\">\n  <SectionHeader\n    size=\"lg\" title=\"Projects\" headingLevel={1} description=\"Everything your team is designing, newest first.\"\n    action={<Button size=\"sm\" iconStart={<Plus />}>New project</Button>}\n  />\n  <SectionHeader\n    size=\"md\" eyebrow=\"Recommended\" title=\"Start from a theme\" description=\"Prebuilt themes pass AA in light and dark.\"\n    action={<SectionHeaderLink href=\"#\">See all</SectionHeaderLink>}\n  />\n  <SectionHeader\n    divided title=\"Recent sessions\" headingLevel={3} description=\"Agent work from the last 7 days.\"\n    action={\n      <SegmentedControl size=\"xs\" aria-label=\"Sessions\" defaultValue=\"all\">\n        <SegmentedControlItem value=\"all\">All</SegmentedControlItem>\n        <SegmentedControlItem value=\"mine\">Mine</SegmentedControlItem>\n      </SegmentedControl>\n    }\n  />\n</div>"
         }
       ]
     },
@@ -44570,18 +44234,6 @@
             "full"
           ]
         },
-        "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
-          "default": "md",
-          "required": false,
-          "description": "Line height when no height is given: xs 6, sm 8, md 10 (default), lg 14.",
-          "values": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
         "width": {
           "type": "number | string",
           "default": "100%",
@@ -44591,7 +44243,7 @@
         "height": {
           "type": "number | string",
           "required": false,
-          "description": "Pixels or any CSS length. Without it the size sets the line height (md 10px)."
+          "description": "Pixels or any CSS length. Without it the block is a 10px line."
         }
       },
       "exportProps": {
@@ -44599,7 +44251,7 @@
           "height": {
             "type": "string | number",
             "required": false,
-            "description": "Pixels or any CSS length. Without it the size sets the line height (md 10px)."
+            "description": "Pixels or any CSS length. Without it the block is a 10px line."
           },
           "radius": {
             "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\"",
@@ -44614,18 +44266,6 @@
               "lg",
               "xl",
               "full"
-            ]
-          },
-          "size": {
-            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "md",
-            "required": false,
-            "description": "Line height when no height is given: xs 6, sm 8, md 10 (default), lg 14.",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
             ]
           },
           "width": {
@@ -44650,15 +44290,6 @@
           "default": "full",
           "description": "Corner token: full (text lines, so the placeholder reads as text) by default, md for tiles."
         }
-      },
-      "sizes": {
-        "values": [
-          "xs",
-          "sm",
-          "md",
-          "lg"
-        ],
-        "default": "md"
       },
       "parts": [],
       "events": {},
@@ -47917,19 +47548,6 @@
           "required": false,
           "description": "Caps the scroll area height in px; the body scrolls under the sticky header. Unset, the table grows with its rows (the header is sticky either way)."
         },
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Status colour of the container edge or fill.",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
         "variant": {
           "type": "'outline' | 'subtle' | 'soft' | 'ghost'",
           "default": "outline",
@@ -48105,19 +47723,6 @@
             "required": false,
             "description": "Footer summary; defaults to \"<n> of <total> selected\" when selectable."
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Status colour of the container edge or fill.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
           "toolbar": {
             "type": "ReactNode",
             "required": false,
@@ -48138,17 +47743,6 @@
         }
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Status colour of the container edge (outline, subtle) or fill (subtle, soft). Neutral is the border colour. Selected rows are not tinted by tone."
-        },
         "variant": {
           "values": [
             "outline",
@@ -48157,7 +47751,7 @@
             "ghost"
           ],
           "default": "outline",
-          "description": "outline = surface fill + 1px inset edge (border-subtle when neutral, the status edge otherwise): the specimen. subtle = the soft fill + a 1px inset edge in the tone (border when neutral, the status edge otherwise). soft = bg-sunken fill (neutral) or the status wash, no edge. ghost = no fill, no edge, so the grid sits on the page. solid is gone: it looked like outline without the edge."
+          "description": "Container face and matching header. outline = surface fill + 1px inset edge (border-subtle), raised header set off by a line (the specimen). subtle = bg-sunken fill + 1px inset edge, muted header with a line. soft = bg-sunken fill, no edge, header a darker tint of the fill, no line. ghost = no fill, no edge, header with no fill and a hairline only, so the grid sits on the page. A table is a layout component and has no tone."
         },
         "radius": {
           "values": [
@@ -48373,12 +47967,11 @@
           ]
         },
         "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
+          "type": "'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Trigger height and type: xs 24 small, sm 28 small, md 34 (tab-h) body, lg 40 body.",
+          "description": "Trigger height and type: sm 28 small, md 34 (tab-h) body, lg 40 body.",
           "values": [
-            "xs",
             "sm",
             "md",
             "lg"
@@ -48464,9 +48057,8 @@
             "type": "TabsSize",
             "default": "md",
             "required": false,
-            "description": "Trigger height and type: xs 24 small, sm 28 small, md 34 (tab-h) body, lg 40 body.",
+            "description": "Trigger height and type: sm 28 small, md 34 (tab-h) body, lg 40 body.",
             "values": [
-              "xs",
               "sm",
               "md",
               "lg"
@@ -48600,7 +48192,6 @@
       },
       "sizes": {
         "values": [
-          "xs",
           "sm",
           "md",
           "lg"
@@ -48648,7 +48239,7 @@
         "labelRequired": true,
         "notes": [
           "Give the tab list an aria-label when more than one tab list is on the page.",
-          "Triggers are 24px or taller, so the target meets the minimum at every size."
+          "Triggers are 28px or taller, so the target meets the minimum at every size."
         ]
       },
       "flags": {
@@ -50763,23 +50354,25 @@
           "required": false,
           "description": "Footer note; shows the footer."
         },
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
+        "itemGap": {
+          "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "default": "auto",
           "required": false,
-          "description": "Colour of the emphasis of each mark (ink for neutral); also a TimelineItem prop that overrides it per entry (a failed publish in danger).",
+          "description": "Space between entries: auto (layout and size) or a gap token none 0, xs 4, sm 8, md 12, lg 16, xl 24.",
           "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
+            "auto",
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
           ]
         },
         "variant": {
           "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "required": false,
-          "description": "Emphasis of the marks; also a TimelineItem prop.",
+          "description": "Emphasis of the selected mark (the chosen row in selectionMode=\"single\"); also a TimelineItem prop.",
           "values": [
             "solid",
             "subtle",
@@ -50802,23 +50395,11 @@
             "xl"
           ]
         },
-        "shadow": {
-          "type": "'none' | 'sm' | 'md' | 'lg'",
-          "default": "none",
-          "required": false,
-          "description": "Frame elevation for a floating timeline.",
-          "values": [
-            "none",
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
         "size": {
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Reaches every entry. Node: node 14 · 16 · 18 · 20 and title caption · small · body · body. Row: min height control-md · control-lg · control-xl · control-2xl with block padding 2 · 4 · 4 · 6, title caption · body · body · body, footer Restore xs (lg: sm). Marker: column and icon disc 24 · 28 · 32 · 40 with glyph 14 · 14 · 16 · 20 (pass the matching Avatar size). The spine follows the mark.",
+          "description": "Reaches every entry; each step changes type and spacing. Node: node 14 · 16 · 18 · 20, column gap 6 · 8 · 10 · 12, title caption · small · body · prose, detail and time caption · caption · small · small. Row: min height control-md · control-lg · control-xl · control-2xl with block padding 2 · 4 · 4 · 6, title caption · small · body · prose, detail caption · caption · small · small, footer Restore xs (lg: sm). Marker: column and icon disc 24 · 28 · 32 · 40 with glyph 14 · 14 · 16 · 20 (pass the matching Avatar size), column gap 8 · 10 · 12 · 14, sentence small · small · body · prose. The spine follows the mark.",
           "values": [
             "xs",
             "sm",
@@ -50830,17 +50411,6 @@
           "type": "string",
           "required": false,
           "description": "TimelineItem prop. Identity of the entry (the value in selectionMode=\"single\"); data-item-id."
-        },
-        "author": {
-          "type": "'human' | 'agent' | 'system'",
-          "default": "human",
-          "required": false,
-          "description": "TimelineItem prop. Who made the entry; it names the actor and does not change the mark.",
-          "values": [
-            "human",
-            "agent",
-            "system"
-          ]
         },
         "marker": {
           "type": "ReactNode",
@@ -50924,6 +50494,21 @@
             "required": false,
             "description": "Uncontrolled initial choice."
           },
+          "itemGap": {
+            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"auto\"",
+            "default": "auto",
+            "required": false,
+            "description": "Space between entries: auto (layout and size) or a gap token none 0, xs 4, sm 8, md 12, lg 16, xl 24.",
+            "values": [
+              "none",
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "auto"
+            ]
+          },
           "note": {
             "type": "ReactNode",
             "required": false,
@@ -50985,41 +50570,16 @@
               "single"
             ]
           },
-          "shadow": {
-            "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "none",
-            "required": false,
-            "description": "Frame elevation for a floating timeline.",
-            "values": [
-              "none",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
           "size": {
             "type": "TimelineSize",
             "default": "md",
             "required": false,
-            "description": "Reaches every entry. Node: node 14 · 16 · 18 · 20 and title caption · small · body · body. Row: min height control-md · control-lg · control-xl · control-2xl with block padding 2 · 4 · 4 · 6, title caption · body · body · body, footer Restore xs (lg: sm). Marker: column and icon disc 24 · 28 · 32 · 40 with glyph 14 · 14 · 16 · 20 (pass the matching Avatar size). The spine follows the mark.",
+            "description": "Reaches every entry; each step changes type and spacing. Node: node 14 · 16 · 18 · 20, column gap 6 · 8 · 10 · 12, title caption · small · body · prose, detail and time caption · caption · small · small. Row: min height control-md · control-lg · control-xl · control-2xl with block padding 2 · 4 · 4 · 6, title caption · small · body · prose, detail caption · caption · small · small, footer Restore xs (lg: sm). Marker: column and icon disc 24 · 28 · 32 · 40 with glyph 14 · 14 · 16 · 20 (pass the matching Avatar size), column gap 8 · 10 · 12 · 14, sentence small · small · body · prose. The spine follows the mark.",
             "values": [
               "xs",
               "sm",
               "md",
               "lg"
-            ]
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Colour of the emphasis of each mark (ink for neutral); also a TimelineItem prop that overrides it per entry (a failed publish in danger).",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
             ]
           },
           "value": {
@@ -51030,7 +50590,7 @@
           "variant": {
             "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
             "required": false,
-            "description": "Emphasis of the marks; also a TimelineItem prop.",
+            "description": "Emphasis of the selected mark (the chosen row in selectionMode=\"single\"); also a TimelineItem prop.",
             "values": [
               "solid",
               "subtle",
@@ -51041,17 +50601,6 @@
           }
         },
         "TimelineItem": {
-          "author": {
-            "type": "\"agent\" | \"human\" | \"system\"",
-            "default": "human",
-            "required": false,
-            "description": "TimelineItem prop. Who made the entry; it names the actor and does not change the mark.",
-            "values": [
-              "agent",
-              "human",
-              "system"
-            ]
-          },
           "children": {
             "type": "ReactNode",
             "required": false,
@@ -51120,23 +50669,10 @@
             "required": false,
             "description": "TimelineItem prop. Title."
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Colour of the emphasis of each mark (ink for neutral); also a TimelineItem prop that overrides it per entry (a failed publish in danger).",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
           "variant": {
             "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
             "required": false,
-            "description": "Emphasis of the marks; also a TimelineItem prop.",
+            "description": "Emphasis of the selected mark (the chosen row in selectionMode=\"single\"); also a TimelineItem prop.",
             "values": [
               "solid",
               "subtle",
@@ -51149,25 +50685,18 @@
         "TimelineStrong": {}
       },
       "variants": {
-        "author": {
+        "itemGap": {
           "values": [
-            "human",
-            "agent",
-            "system"
+            "auto",
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
           ],
-          "default": "human",
-          "description": "TimelineItem. Who made the entry. Every author draws the same mark: an agent is told apart by its name in the title or sentence and by its Avatar in the marker layout, not by a colour. system = a published or imported event, drawn as an icon disc in the marker layout."
-        },
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Colour of the emphasis of each mark. neutral is ink (policy 1): the selected node, the chosen row and a solid icon disc take surface-inverse with text-inverse. A status tone takes its own wash, solid, edge and text. Node: the selected node only; unselected dots stay ink. Row: every unchosen dot takes the tone. Marker: the icon disc. TimelineItem tone overrides it per entry."
+          "default": "auto",
+          "description": "Space between entries (TimelineList). auto follows the layout and size: node 10 · 12 · 14 · 16, feed 12 · 14 · 16 · 20, rows 2. A token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24. The spine bridges it, so a larger gap keeps the line continuous."
         },
         "variant": {
           "values": [
@@ -51178,7 +50707,7 @@
             "ghost"
           ],
           "default": "outline",
-          "description": "Emphasis of the same marks, strongest first (TimelineItem variant overrides it). subtle is soft with a 1px tone edge: use it where a soft face needs a boundary. Node, selected: solid = ink (or tone solid) node with the on-colour orb; subtle = soft node with an edge; soft = soft node; outline = 1.5px ring in the tone around the orb; ghost = the orb alone. Row: solid = raised rows with the control edge; subtle = soft rows with an edge; soft = tone wash rows; outline = 1px tone edge; ghost = no fill until hover. Marker icon disc: solid = ink disc with the on glyph (status: tone solid); subtle = soft disc with an edge; soft = surface-muted disc with a secondary glyph (status: tone wash); outline = the glyph in an edge; ghost = the glyph alone. Unset: outline (node), ghost (row), soft (marker)."
+          "description": "Emphasis of the selected mark, strongest first (TimelineItem variant overrides it). Node, selected: solid = ink node with the on-colour orb; subtle = soft node with an edge; soft = soft node; outline = 1.5px ink ring around the orb; ghost = the orb alone. Row (selectionMode=\"single\"): the look of the CHOSEN row, the same in every variant; other rows stay plain with a hover fill. solid = ink inverted row, detail and time at 75% paper; subtle = surface-muted face with a 1px edge; soft = surface-muted face; outline = a 1px edge, no face; ghost = fill-selected. Marker icon disc: solid = ink disc with the on glyph; subtle = soft disc with an edge; soft = surface-muted disc with a secondary glyph; outline = the glyph in an edge; ghost = the glyph alone. Unset: outline (node), solid (row), soft (marker)."
         },
         "radius": {
           "values": [
@@ -51190,17 +50719,7 @@
             "xl"
           ],
           "default": "none",
-          "description": "Corner radius of the frame. A composite, so it never takes full. Shows only with a frame or a shadow; the rows keep sm."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "sm",
-            "md",
-            "lg"
-          ],
-          "default": "none",
-          "description": "Elevation of the frame, for a timeline that floats (in a side panel or popover). none is flat."
+          "description": "Corner radius of the frame. A composite, so it never takes full. Shows only with a frame; the rows keep sm."
         }
       },
       "sizes": {
@@ -51219,7 +50738,7 @@
           "el": "li",
           "parent": "Timeline",
           "required": true,
-          "description": "One entry, positioned for the spine, with data-layout node | row | marker and data-author. Node: grid 18px / 1fr / auto, 10px gap, aligned to the start, no padding (the body carries the 14px). Row: role option, grid 22px / 1fr / auto / 14px, 8px gap, centred, min 40px tall with 4px block padding (44px with two text lines), 8px inline padding, sm radius, aria-selected, roving tabindex; hover fill-hover; the chosen row inverts (selected utility) and shows the check. Marker: grid 32px / 1fr, 12px gap, 16px bottom padding."
+          "description": "One entry, positioned for the spine, with data-layout node | row | marker. Node: grid 18px / 1fr / auto, 10px gap, aligned to the start, no padding (the body carries the 14px). Row: role option, grid 22px / 1fr / auto / 14px, 8px gap, centred, min 40px tall with 4px block padding (44px with two text lines), 8px inline padding, sm radius, aria-selected, roving tabindex; hover fill-hover; the chosen row takes the look of variant (solid inverts it) and shows the check; rows are --timeline-gap apart. Marker: grid 32px / 1fr, 12px gap, bottom padding --timeline-gap (16px)."
         },
         {
           "name": "TimelineStrong",
@@ -51251,7 +50770,7 @@
         "labelRequired": true,
         "notes": [
           "selectionMode none: an ordered list, newest first; the selected entry has aria-current=\"true\" in addition to its mark. single: a single-select listbox of options with roving tabindex; choosing is shown by aria-selected, the inverted fill, the check and the node together (not colour alone).",
-          "The author is carried by the title or the sentence (\"Caustic · …\", \"Mina commented …\"), not only by the mark; the spine, node, status dot and icon disc are decorative. An Avatar marker keeps its own name, which repeats the actor: mark it aria-hidden at the call site to avoid reading the name twice.",
+          "Who made an entry is carried by the title or the sentence (\"Caustic · …\", \"Mina commented …\"), not only by the mark; the spine, node, status dot and icon disc are decorative. An Avatar marker keeps its own name, which repeats the actor: mark it aria-hidden at the call site to avoid reading the name twice.",
           "Item Restore is a Button ghost xs (24px hit) named with context (\"Restore Mina · Pro card copy\"); its confirm step is a named group whose Cancel takes focus, and Escape closes it.",
           "The footer Restore is named \"Restore this version\"; when disabled its reason is the note, linked with aria-describedby.",
           "Time is a time element with a datetime where known.",
@@ -51273,12 +50792,12 @@
         {
           "id": "checkpoint-timeline-timeline",
           "title": "Checkpoints",
-          "code": "const checkpoints = ({ author, selected, confirmMessage, running = true }: First = {}) => (\n  <>\n    <TimelineItem author={author ?? 'agent'} selected={selected} confirmMessage={confirmMessage} running={running} title=\"Caustic · spacing and radius\" detail=\"6 tokens · 3 layers\" time=\"now\" />\n    <TimelineItem selected title=\"Mina · Pro card copy\" detail=\"2 layers\" />\n    <TimelineItem author=\"agent\" title=\"Caustic · contrast fixes\" detail=\"2 tokens\" time=\"14m\" />\n    <TimelineItem author=\"system\" title=\"Published v2.3\" detail=\"orbit-pay.caustic.app\" time=\"1h\" />\n  </>\n);\n\n<Timeline aria-label=\"Project history\" restore=\"item\">{checkpoints()}</Timeline>"
+          "code": "const checkpoints = ({ selected, confirmMessage, running = true }: First = {}) => (\n  <>\n    <TimelineItem selected={selected} confirmMessage={confirmMessage} running={running} title=\"Caustic · spacing and radius\" detail=\"6 tokens · 3 layers\" time=\"now\" />\n    <TimelineItem selected title=\"Mina · Pro card copy\" detail=\"2 layers\" />\n    <TimelineItem title=\"Caustic · contrast fixes\" detail=\"2 tokens\" time=\"14m\" />\n    <TimelineItem title=\"Published v2.3\" detail=\"orbit-pay.caustic.app\" time=\"1h\" />\n  </>\n);\n\n<Timeline aria-label=\"Project history\" restore=\"item\">{checkpoints()}</Timeline>"
         },
         {
           "id": "revision-history-revisions",
           "title": "Revisions",
-          "code": "const Revisions = ({ author, selected, confirmMessage: _confirm, running, ...props }: Partial<TimelineProps> & First) => (\n  <Timeline aria-label=\"Revisions\" selectionMode=\"single\" restore=\"footer\" defaultValue=\"pro-card-copy\" note=\"Restore is blocked while a field is being edited.\" {...props}>\n    <TimelineItem itemId=\"spacing-radius\" author={author ?? 'agent'} selected={selected} running={running} title=\"Caustic · spacing and radius\" detail=\"6 tokens · 3 layers\" time=\"2:41\" />\n    <TimelineItem itemId=\"pro-card-copy\" title=\"Mina · Pro card copy\" detail=\"2 layers\" time=\"2:36\" />\n    <TimelineItem itemId=\"contrast-fixes\" author=\"agent\" title=\"Caustic · contrast fixes\" detail=\"2 tokens\" time=\"2:12\" />\n    <TimelineItem itemId=\"v2-3\" author=\"system\" title=\"Published v2.3\" detail=\"orbit-pay.caustic.app\" time=\"1:20\" />\n    <TimelineItem itemId=\"figma-import\" author=\"system\" title=\"Imported from Figma\" detail=\"14 frames\" time=\"Mon\" />\n  </Timeline>\n);\n\n<Revisions />"
+          "code": "const Revisions = ({ selected, confirmMessage: _confirm, running, ...props }: Partial<TimelineProps> & First) => (\n  <Timeline aria-label=\"Revisions\" selectionMode=\"single\" restore=\"footer\" defaultValue=\"pro-card-copy\" note=\"Restore is blocked while a field is being edited.\" {...props}>\n    <TimelineItem itemId=\"spacing-radius\" selected={selected} running={running} title=\"Caustic · spacing and radius\" detail=\"6 tokens · 3 layers\" time=\"2:41\" />\n    <TimelineItem itemId=\"pro-card-copy\" title=\"Mina · Pro card copy\" detail=\"2 layers\" time=\"2:36\" />\n    <TimelineItem itemId=\"contrast-fixes\" title=\"Caustic · contrast fixes\" detail=\"2 tokens\" time=\"2:12\" />\n    <TimelineItem itemId=\"v2-3\" title=\"Published v2.3\" detail=\"orbit-pay.caustic.app\" time=\"1:20\" />\n    <TimelineItem itemId=\"figma-import\" title=\"Imported from Figma\" detail=\"14 frames\" time=\"Mon\" />\n  </Timeline>\n);\n\n<Revisions />"
         },
         {
           "id": "list-activity-activity-feed",
@@ -51288,7 +50807,7 @@
         {
           "id": "checkpoint-timeline-restore-confirm",
           "title": "Checkpoints · restore confirm open",
-          "code": "<Timeline aria-label=\"Project history\" restore=\"item\">\n  <TimelineItem\n    selected defaultConfirming title=\"Mina · Pro card copy\" detail=\"2 layers\"\n    confirmMessage=\"Everything changed after this checkpoint is undone. Restoring saves a new checkpoint, so you can undo it from history.\"\n  />\n  <TimelineItem author=\"agent\" title=\"Caustic · contrast fixes\" detail=\"2 tokens\" time=\"14m\" />\n</Timeline>"
+          "code": "<Timeline aria-label=\"Project history\" restore=\"item\">\n  <TimelineItem\n    selected defaultConfirming title=\"Mina · Pro card copy\" detail=\"2 layers\"\n    confirmMessage=\"Everything changed after this checkpoint is undone. Restoring saves a new checkpoint, so you can undo it from history.\"\n  />\n  <TimelineItem title=\"Caustic · contrast fixes\" detail=\"2 tokens\" time=\"14m\" />\n</Timeline>"
         }
       ]
     },

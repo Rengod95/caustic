@@ -1,117 +1,92 @@
 import { cva } from 'class-variance-authority';
-import { subtleEdgeClass, type Tone2 } from '../../lib/common-props.ts';
 
 // Timeline (foundation 2.0; round 3 merge of checkpoint-timeline, revision-history and list-activity). One vertical spine with
 // one entry per row, newest first. Each entry takes one of three layouts, picked by what it shows:
 // - node: a node dot, title and detail, a trailing time or the item Restore (was CheckpointTimeline);
 // - row: selectionMode="single" turns the entries into chosen rows of a listbox on a ring spine (was RevisionHistory);
 // - marker: an entry with a marker (Avatar) or an icon disc reads as a feed sentence with an optional quote (was ListActivity).
-// Colour: neutral is ink, the emphasis of the timeline (FOUNDATION policy 1). The selected node, the chosen row and a solid icon
-// disc take the ink face with text-inverse. A status tone takes its own wash, solid, edge and on colours. There is no agent colour:
-// an agent entry is told apart by its name and its Avatar marker (policy 3). Status marks are DotOrb (D6), see timelineDotVariants.
-// tone and variant land on the slot that carries each layout's emphasis; unset keeps that layout's own default.
+// Colour: ink only. There is no tone and no author: the mark is the same for every entry, and an agent entry is told apart by
+// its name and its Avatar marker. variant is the emphasis of the selected mark (the selected node, the chosen row, the icon disc):
+// solid = ink fill with text-inverse, subtle = soft face with a 1px edge, soft = soft face, outline = a ring or edge, ghost = quiet.
+// itemGap is the space between entries (--timeline-gap, set on the list); the spine bridges it. Status marks are DotOrb (D6).
 
-/* ── colour by tone (literal class names, so Tailwind sees them) ───────────────────────────────────────────────────────── */
-
-const TONES = ['neutral', 'success', 'warning', 'danger', 'info'] as const;
-
-/** Soft face: the tone's wash. Neutral is surface-muted (as Alert soft). */
-const SOFT_FACE: Record<Tone2, string> = {
-  neutral: 'bg-surface-muted', success: 'bg-success-wash', warning: 'bg-warning-wash', danger: 'bg-danger-wash', info: 'bg-info-wash',
-};
-/** Solid face: ink for neutral (surface-inverse), the tone solid otherwise. */
-const SOLID_FACE: Record<Tone2, string> = {
-  neutral: 'bg-surface-inverse', success: 'bg-success-solid', warning: 'bg-warning-solid', danger: 'bg-danger-solid', info: 'bg-info-solid',
-};
-/** Text on a solid face. */
-const SOLID_TEXT: Record<Tone2, string> = {
-  neutral: 'text-text-inverse', success: 'text-success-on', warning: 'text-warning-on', danger: 'text-danger-on', info: 'text-info-on',
-};
-/** A 1px inside edge (outline). Neutral is border, as the 1.0 neutral border. */
-const EDGE: Record<Tone2, string> = {
-  neutral: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
-  success: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]',
-  warning: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]',
-  danger: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]',
-  info: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]',
-};
-/** The 1.5px ring of the selected node (outline): ink for neutral, the tone's mark colour otherwise. */
-const RING: Record<Tone2, string> = {
-  neutral: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-text)]',
-  success: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-success)]',
-  warning: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-warning)]',
-  danger: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-danger)]',
-  info: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-info)]',
-};
-/** Hover and pressed on a face: the fill-hover overlay as a background image, so the face colour stays. */
-const FACE_HOVER = 'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]';
+/** Soft face (surface-muted, as Alert soft). */
+const SOFT_FACE = 'bg-surface-muted';
+/** A 1px inside edge (outline). */
+const EDGE = 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]';
+/** The 1.5px ring of the selected node (outline), ink. */
+const RING = 'shadow-[inset_0_0_0_1.5px_var(--cs-color-text)]';
 
 /* ── row layout (selectionMode="single") ───────────────────────────────────────────────────────────────────────────── */
 
-// Rows keep a 2px gap so a chosen or hovered row never touches its neighbour; the spine bridges it.
-export const timelineRowListVariants = cva('gap-2');
+// Rows are separated by --timeline-gap (default 2px) so a chosen or hovered row never touches its neighbour; the spine bridges it.
+export const timelineRowListVariants = cva('gap-(--timeline-gap)');
 
-// variant is the row emphasis: ghost = no fill until hover (default here); soft = tone soft rows; subtle = the soft rows with a
-// tone edge; outline = a 1px tone edge; solid = raised control rows with the control edge. The chosen entry always inverts.
+// variant is the look of the CHOSEN row, the same in every variant; the other rows stay plain and take fill-hover under the pointer:
+//   solid   the chosen row inverts: ink fill, paper text (selected utility), detail and time at 75%
+//   soft    surface-muted face
+//   subtle  surface-muted face and a 1px inside edge
+//   outline a 1px inside edge, no face
+//   ghost   fill-selected, the quietest
 export const timelineRowVariants = cva(
   [
     'transition-control press group relative grid w-full cursor-pointer grid-cols-[calc(var(--spacing)*22)_1fr_auto_var(--cs-icon-sm)] items-center gap-8 rounded-sm px-8 text-left font-ui text-text outline-none',
+    '[--row-sub:var(--cs-color-text-tertiary)] hover:bg-fill-hover',
     'focus-visible:shadow-focus aria-selected:focus-visible:shadow-focus',
-    // The chosen entry inverts (selected utility: ink fill, paper text, no edge). Hover on it keeps the ink.
-    'aria-selected:selected aria-selected:hover:bg-surface-inverse',
   ],
   {
     variants: {
-      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       // rise: as timelineMarkerItemVariants (rows of the first paint stay still).
       rise: { true: 'animate-rise', false: '' },
       variant: {
-        solid: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)] aria-selected:shadow-none hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
-        subtle: '',
-        soft: '',
-        outline: 'hover:bg-fill-hover aria-selected:shadow-none',
-        ghost: 'hover:bg-fill-hover',
+        solid: 'aria-selected:selected aria-selected:hover:bg-surface-inverse aria-selected:[--row-sub:color-mix(in_srgb,var(--cs-color-text-inverse)_75%,transparent)]',
+        subtle: 'aria-selected:bg-surface-muted aria-selected:hover:bg-surface-muted aria-selected:shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
+        soft: 'aria-selected:bg-surface-muted aria-selected:hover:bg-surface-muted',
+        outline: 'aria-selected:bg-transparent aria-selected:hover:bg-transparent aria-selected:shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
+        ghost: 'aria-selected:bg-fill-selected aria-selected:hover:bg-fill-selected',
       },
       // A little block padding so the two text lines do not touch the row edge: md 40 → 44.
       size: { xs: 'min-h-control-md py-2', sm: 'min-h-control-lg py-4', md: 'min-h-control-xl py-4', lg: 'min-h-control-2xl py-6' },
     },
-    compoundVariants: [
-      ...TONES.map(tone => ({ tone, variant: 'outline' as const, className: EDGE[tone] })),
-      ...TONES.map(tone => ({ tone, variant: 'soft' as const, className: `${SOFT_FACE[tone]} ${FACE_HOVER}` })),
-      ...TONES.map(tone => ({ tone, variant: 'subtle' as const, className: `${SOFT_FACE[tone]} ${subtleEdgeClass[tone]} ${FACE_HOVER}` })),
-    ],
-    defaultVariants: { tone: 'neutral', variant: 'ghost', size: 'md', rise: true },
+    defaultVariants: { variant: 'solid', size: 'md', rise: true },
   },
 );
 
-/** The spine of a row: 1px border-strong through the node centre (8px inset + half the 22px cell), 1px past each row edge to
+/** The spine of a row: 1px border-strong through the node centre (8px inset + half the 22px cell), half the item gap past each row edge to
  *  bridge the row gap; the first row starts at its middle and the last ends at its middle. */
-export const timelineRowSpineVariants = cva('absolute -top-px -bottom-px left-[calc(var(--spacing)*19)] w-px -translate-x-1/2 bg-border-strong group-first:top-1/2 group-last:bottom-1/2');
+export const timelineRowSpineVariants = cva('absolute -top-[calc(var(--timeline-gap)/2)] -bottom-[calc(var(--timeline-gap)/2)] left-[calc(var(--spacing)*19)] w-px -translate-x-1/2 bg-border-strong group-first:top-1/2 group-last:bottom-1/2');
 
 export const timelineRowNodeVariants = cva('grid h-full place-items-center');
 
 export const timelineRowTitleVariants = cva('block truncate font-ui font-medium text-text', {
-  variants: { size: { xs: 'text-caption', sm: 'text-body', md: 'text-body', lg: 'text-body' } },
+  variants: { size: { xs: 'text-caption', sm: 'text-small', md: 'text-body', lg: 'text-prose' } },
   defaultVariants: { size: 'md' },
 });
-// On the chosen (inverted) row the detail and the time take the inverse text at 75%, one step under the title.
-export const timelineRowDetailVariants = cva('block font-ui text-caption font-normal text-text-tertiary transition-colors duration-quick ease-standard group-aria-selected:text-text-inverse/75');
-export const timelineRowTimeVariants = cva('font-ui text-caption font-normal text-text-tertiary tabular-nums transition-colors duration-quick ease-standard group-aria-selected:text-text-inverse/75');
+// The detail and the time take --row-sub: text-tertiary, or on the inverted (solid) chosen row the inverse text at 75%.
+export const timelineRowDetailVariants = cva('block font-ui font-normal text-(--row-sub) transition-colors duration-quick ease-standard', {
+  variants: { size: { xs: 'text-caption', sm: 'text-caption', md: 'text-small', lg: 'text-small' } },
+  defaultVariants: { size: 'md' },
+});
+export const timelineRowTimeVariants = cva('font-ui font-normal tabular-nums text-(--row-sub) transition-colors duration-quick ease-standard', {
+  variants: { size: { xs: 'text-caption', sm: 'text-caption', md: 'text-small', lg: 'text-small' } },
+  defaultVariants: { size: 'md' },
+});
 /** Trailing check cell: kept on every row so the times align; the check shows on the chosen entry (text takes the inverted colour). */
 export const timelineCheckVariants = cva('inline-grid size-icon-sm shrink-0 place-items-center text-text [&_svg]:size-full');
 
 /* ── marker layout (an Avatar or an icon disc) ─────────────────────────────────────────────────────────────────────── */
 
-/** A feed entry: the marker column and the content column, 16px bottom padding. size steps the marker column (md = 32px). */
+/** A feed entry: the marker column and the content column. size steps the marker column (md = 32px), the column gap and the sentence type.
+ *  The bottom padding is --timeline-gap (itemGap), so the spine joins the entries. */
 // rise: an entry that appears after the list has painted rises in; the entries of the first paint do not (no shimmer on load).
-export const timelineMarkerItemVariants = cva('group relative grid items-start gap-12 pb-16', {
+export const timelineMarkerItemVariants = cva('group relative grid items-start pb-(--timeline-gap)', {
   variants: {
     rise: { true: 'animate-rise', false: '' },
     size: {
-      xs: 'grid-cols-[calc(var(--spacing)*24)_1fr]',
-      sm: 'grid-cols-[calc(var(--spacing)*28)_1fr]',
-      md: 'grid-cols-[calc(var(--spacing)*32)_1fr]',
-      lg: 'grid-cols-[calc(var(--spacing)*40)_1fr]',
+      xs: 'grid-cols-[calc(var(--spacing)*24)_1fr] gap-8',
+      sm: 'grid-cols-[calc(var(--spacing)*28)_1fr] gap-10',
+      md: 'grid-cols-[calc(var(--spacing)*32)_1fr] gap-12',
+      lg: 'grid-cols-[calc(var(--spacing)*40)_1fr] gap-14',
     },
   },
   defaultVariants: { rise: true, size: 'md' },
@@ -135,28 +110,19 @@ export const timelineMarkerVariants = cva('inline-grid place-items-center rounde
   defaultVariants: { size: 'md' },
 });
 
-const ICON_SOLID: Record<Tone2, string> = {
-  neutral: 'bg-surface-inverse text-text-inverse', success: 'bg-success-solid text-success-on', warning: 'bg-warning-solid text-warning-on',
-  danger: 'bg-danger-solid text-danger-on', info: 'bg-info-solid text-info-on',
-};
-const ICON_SOFT: Record<Tone2, string> = {
-  neutral: 'bg-surface-muted text-text-secondary', success: 'bg-success-wash text-success-text', warning: 'bg-warning-wash text-warning-text',
-  danger: 'bg-danger-wash text-danger-text', info: 'bg-info-wash text-info-text',
-};
-/** The glyph alone (ghost) and the glyph inside an edge (outline). */
-const ICON_TEXT: Record<Tone2, string> = {
-  neutral: 'text-text-secondary', success: 'text-success-text', warning: 'text-warning-text', danger: 'text-danger-text', info: 'text-info-text',
-};
-
 /**
- * Icon disc of a system event. The variant is its emphasis and the tone its colour family. soft (default) is the surface-muted disc
- * with a secondary glyph; a hued soft disc takes the tone wash and text. solid = the ink disc with the on glyph (a status tone takes
- * its solid). subtle = soft with a 1px edge. outline = the glyph in an edge. ghost = the glyph alone.
+ * Icon disc of a system event. The variant is its emphasis. soft (default) is the surface-muted disc with a secondary glyph;
+ * solid = the ink disc with the on glyph; subtle = soft with a 1px edge; outline = the glyph in an edge; ghost = the glyph alone.
  */
 export const timelineIconVariants = cva('grid place-items-center rounded-full', {
   variants: {
-    tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-    variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
+    variant: {
+      solid: 'bg-surface-inverse text-text-inverse',
+      subtle: `${SOFT_FACE} text-text-secondary inset-ring inset-ring-border`,
+      soft: `${SOFT_FACE} text-text-secondary`,
+      outline: `text-text-secondary ${EDGE}`,
+      ghost: 'text-text-secondary',
+    },
     size: {
       xs: 'size-control-sm [&>svg]:size-icon-sm',
       sm: 'size-control-md [&>svg]:size-icon-sm',
@@ -164,20 +130,13 @@ export const timelineIconVariants = cva('grid place-items-center rounded-full', 
       lg: 'size-control-xl [&>svg]:size-icon-lg',
     },
   },
-  compoundVariants: [
-    ...TONES.map(tone => ({ tone, variant: 'solid' as const, className: ICON_SOLID[tone] })),
-    ...TONES.map(tone => ({ tone, variant: 'soft' as const, className: ICON_SOFT[tone] })),
-    ...TONES.map(tone => ({ tone, variant: 'subtle' as const, className: `${ICON_SOFT[tone]} ${subtleEdgeClass[tone]}` })),
-    ...TONES.map(tone => ({ tone, variant: 'outline' as const, className: `${ICON_TEXT[tone]} ${EDGE[tone]}` })),
-    ...TONES.map(tone => ({ tone, variant: 'ghost' as const, className: ICON_TEXT[tone] })),
-  ],
-  defaultVariants: { tone: 'neutral', variant: 'soft', size: 'md' },
+  defaultVariants: { variant: 'soft', size: 'md' },
 });
 
 /** Content column of a feed entry; the top padding centres the first line on the marker. */
 export const timelineMarkerBodyVariants = cva('min-w-0 pb-[1px] font-ui text-text-secondary', {
   variants: {
-    size: { xs: 'pt-2 text-body', sm: 'pt-4 text-body', md: 'pt-6 text-body', lg: 'pt-10 text-body' },
+    size: { xs: 'pt-2 text-small', sm: 'pt-4 text-small', md: 'pt-6 text-body', lg: 'pt-8 text-prose' },
   },
   defaultVariants: { size: 'md' },
 });
@@ -202,15 +161,15 @@ export const timelineNoteVariants = cva('text-caption text-text-tertiary');
 
 /* ── node layout (default) ─────────────────────────────────────────────────────────────────────────────────────────── */
 
-/** One entry: grid node / 1fr / auto (node 18px at md). The spine is its own span; the 14px row spacing sits on the body so the item has no padding. */
-export const timelineItemVariants = cva('group relative grid grid-cols-[var(--cs-size-check)_1fr_auto] items-start gap-10', {
+/** One entry: grid node / 1fr / auto (node 18px at md). The spine is its own span; the item gap (--timeline-gap) sits on the body so the item has no padding. */
+export const timelineItemVariants = cva('group relative grid items-start', {
   variants: {
     rise: { true: 'animate-rise', false: '' },
     size: {
-      xs: 'grid-cols-[calc(var(--spacing)*14)_1fr_auto]',
-      sm: 'grid-cols-[calc(var(--spacing)*16)_1fr_auto]',
-      md: '',
-      lg: 'grid-cols-[calc(var(--spacing)*20)_1fr_auto]',
+      xs: 'grid-cols-[calc(var(--spacing)*14)_1fr_auto] gap-6',
+      sm: 'grid-cols-[calc(var(--spacing)*16)_1fr_auto] gap-8',
+      md: 'grid-cols-[var(--cs-size-check)_1fr_auto] gap-10',
+      lg: 'grid-cols-[calc(var(--spacing)*20)_1fr_auto] gap-12',
     },
   },
   defaultVariants: { rise: true, size: 'md' },
@@ -229,76 +188,64 @@ export const timelineSpineVariants = cva('absolute bottom-0 left-[calc(var(--spa
   defaultVariants: { size: 'md' },
 });
 
-/** The node: an 18px cell that holds the dot. A resting node draws nothing itself (the dot is the mark); the selected node takes the
- *  tone around its dot: the ring (outline), the ink or tone face (solid), the wash (soft) or the wash with an edge (subtle). */
+/** The node: an 18px cell that holds the dot. A resting node draws nothing itself (the dot is the mark); the selected node takes
+ *  the emphasis around its dot: the ring (outline), the ink face (solid), the soft face (soft) or the soft face with an edge (subtle). */
 export const timelineNodeVariants = cva('grid size-check place-items-center rounded-full transition-[background-color,box-shadow] duration-quick ease-standard', {
   variants: {
     selected: { true: '', false: '' },
-    tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
     size: { xs: 'size-14', sm: 'size-16', md: '', lg: 'size-20' },
   },
   compoundVariants: [
-    ...TONES.map(tone => ({ selected: true, tone, variant: 'outline' as const, className: RING[tone] })),
-    ...TONES.map(tone => ({ selected: true, tone, variant: 'solid' as const, className: SOLID_FACE[tone] })),
-    ...TONES.map(tone => ({ selected: true, tone, variant: 'soft' as const, className: SOFT_FACE[tone] })),
-    ...TONES.map(tone => ({ selected: true, tone, variant: 'subtle' as const, className: `${SOFT_FACE[tone]} ${subtleEdgeClass[tone]}` })),
+    { selected: true, variant: 'outline', className: RING },
+    { selected: true, variant: 'solid', className: 'bg-surface-inverse' },
+    { selected: true, variant: 'soft', className: SOFT_FACE },
+    { selected: true, variant: 'subtle', className: `${SOFT_FACE} inset-ring inset-ring-border` },
   ],
-  defaultVariants: { selected: false, tone: 'neutral', variant: 'outline', size: 'md' },
+  defaultVariants: { selected: false, variant: 'outline', size: 'md' },
 });
 
 /**
- * Colour class of a status mark drawn by DotOrb (D6). The orb reads its hue from the text colour, so a status tone takes its mark
- * colour (text-success …) and neutral takes none (ink). On a filled mark (the solid selected node, the chosen row) the orb is
- * 'current' and takes the on colour of that fill.
+ * The status mark drawn by DotOrb (D6). The orb reads its hue from the text colour: ink by default. On a filled mark (the solid
+ * selected node, the solid chosen row) the orb is 'current' and takes the on colour of that fill.
  */
 export const timelineDotVariants = cva('inline-grid place-items-center', {
-  variants: {
-    tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-    onFill: { true: '', false: '' },
-  },
-  compoundVariants: [
-    { tone: 'success', onFill: false, className: 'text-success' },
-    { tone: 'warning', onFill: false, className: 'text-warning' },
-    { tone: 'danger', onFill: false, className: 'text-danger' },
-    { tone: 'info', onFill: false, className: 'text-info' },
-    ...TONES.map(tone => ({ tone, onFill: true as const, className: SOLID_TEXT[tone] })),
-  ],
-  defaultVariants: { tone: 'neutral', onFill: false },
+  variants: { onFill: { true: 'text-text-inverse', false: '' } },
+  defaultVariants: { onFill: false },
 });
 
-export const timelineBodyVariants = cva('min-w-0 pb-14');
+/** The node body: the item gap (--timeline-gap) is its bottom padding, so the spine runs through it. */
+export const timelineBodyVariants = cva('min-w-0 pb-(--timeline-gap)');
 
 export const timelineTitleVariants = cva('block font-ui font-medium text-text', {
-  variants: { size: { xs: 'text-caption', sm: 'text-small font-medium', md: 'text-body', lg: 'text-body' } },
+  variants: { size: { xs: 'text-caption', sm: 'text-small', md: 'text-body', lg: 'text-prose' } },
   defaultVariants: { size: 'md' },
 });
 
 export const timelineDetailVariants = cva('block font-ui text-text-tertiary', {
-  variants: { size: { xs: 'text-caption font-semibold', sm: 'text-caption', md: 'text-caption', lg: 'text-small font-medium' } },
+  variants: { size: { xs: 'text-caption', sm: 'text-caption', md: 'text-small', lg: 'text-small font-medium' } },
   defaultVariants: { size: 'md' },
 });
 
 export const timelineTimeVariants = cva('font-ui text-text-tertiary', {
-  variants: { size: { xs: 'text-caption font-semibold', sm: 'text-caption', md: 'text-caption', lg: 'text-small font-medium' } },
+  variants: { size: { xs: 'text-caption', sm: 'text-caption', md: 'text-small', lg: 'text-small font-medium' } },
   defaultVariants: { size: 'md' },
 });
 
 /** The item restore confirm step: spans the body and action columns under the row, on the sunken inset fill. */
 // The confirm step keeps its place for the exit (data-state closed) before the list removes it.
-export const timelineConfirmVariants = cva('animate-rise data-[state=closed]:animate-exit col-span-2 col-start-2 mb-14 grid gap-8 rounded-md bg-bg-sunken px-10 py-8');
+export const timelineConfirmVariants = cva('animate-rise data-[state=closed]:animate-exit col-span-2 col-start-2 mb-(--timeline-gap) grid gap-8 rounded-md bg-bg-sunken px-10 py-8');
 
 /* ── root (last, so its defaults are the spec defaults) ────────────────────────────────────────────────────────────── */
 
 /** The list: no gap in the node and marker layouts (entries carry their own bottom padding); the row layout adds its 2px gap. */
 export const timelineListVariants = cva('m-0 grid list-none gap-0 p-0');
 
-/** The root: the list, then the footer (14px apart). radius and shadow shape the frame (unset: no frame, the spine is the structure);
- *  tone, variant and size are read by every entry through context. */
+/** The root: the list, then the footer (14px apart). radius shapes the frame (unset: no frame, the spine is the structure);
+ *  variant and size are read by every entry through context. */
 export const timelineVariants = cva('grid gap-14', {
   variants: {
     radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' },
-    shadow: { none: 'shadow-none', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
   },
-  defaultVariants: { radius: 'none', shadow: 'none' },
+  defaultVariants: { radius: 'none' },
 });
