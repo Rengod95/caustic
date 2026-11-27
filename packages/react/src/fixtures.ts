@@ -40,7 +40,6 @@ import combobox from './components/combobox/combobox.fixture.tsx';
 import commandPalette from './components/command-palette/command-palette.fixture.tsx';
 import compareView from './components/compare-view/compare-view.fixture.tsx';
 import composer from './components/composer/composer.fixture.tsx';
-import confirmDialog from './components/confirm-dialog/confirm-dialog.fixture.tsx';
 import constraintsControl from './components/constraints-control/constraints-control.fixture.tsx';
 import contextAnalytics from './components/context-analytics/context-analytics.fixture.tsx';
 import contrastInsight from './components/contrast-insight/contrast-insight.fixture.tsx';
@@ -175,7 +174,6 @@ export const fixtures: Record<string, Fixture> = {
   'command-palette': commandPalette,
   'compare-view': compareView,
   'composer': composer,
-  'confirm-dialog': confirmDialog,
   'constraints-control': constraintsControl,
   'context-analytics': contextAnalytics,
   'contrast-insight': contrastInsight,

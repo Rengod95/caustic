@@ -127,7 +127,7 @@ export function CodeBlock({
         variant="ghost"
         label={copied ? copiedLabel : copyLabel}
         onClick={copy}
-        className="absolute end-4 top-4"
+        className="absolute end-8 top-8"
       >
         {copied ? <Check /> : <Copy />}
       </IconButton>

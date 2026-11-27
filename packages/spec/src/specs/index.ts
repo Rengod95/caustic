@@ -40,7 +40,6 @@ import combobox from './combobox.spec.ts';
 import commandPalette from './command-palette.spec.ts';
 import compareView from './compare-view.spec.ts';
 import composer from './composer.spec.ts';
-import confirmDialog from './confirm-dialog.spec.ts';
 import constraintsControl from './constraints-control.spec.ts';
 import contextAnalytics from './context-analytics.spec.ts';
 import contrastInsight from './contrast-insight.spec.ts';
@@ -175,7 +174,6 @@ export const registry: Record<string, SpecInput> = {
   'command-palette': commandPalette,
   'compare-view': compareView,
   'composer': composer,
-  'confirm-dialog': confirmDialog,
   'constraints-control': constraintsControl,
   'context-analytics': contextAnalytics,
   'contrast-insight': contrastInsight,

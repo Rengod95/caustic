@@ -46,7 +46,6 @@ export * from './components/combobox/index.ts';
 export * from './components/command-palette/index.ts';
 export * from './components/compare-view/index.ts';
 export * from './components/composer/index.ts';
-export * from './components/confirm-dialog/index.ts';
 export * from './components/constraints-control/index.ts';
 export * from './components/context-analytics/index.ts';
 export * from './components/contrast-insight/index.ts';

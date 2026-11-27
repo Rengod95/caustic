@@ -16552,7 +16552,7 @@
           "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "md",
           "required": false,
-          "description": "Corner of the floating listbox or panel. Not the field.",
+          "description": "Corner of the field (the inline search Input or the popup trigger) and of the floating listbox or panel.",
           "values": [
             "none",
             "xs",
@@ -16675,7 +16675,7 @@
           "type": "'trigger' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "popup mode: panel width: md 280 (font picker), lg 300 (model menu), trigger = the trigger width.",
+          "description": "popup mode: panel width: md 280 (font picker), lg 300 (model menu), trigger = the trigger width (in place: the width of the combobox).",
           "values": [
             "trigger",
             "md",
@@ -16697,12 +16697,6 @@
           "type": "boolean",
           "required": false,
           "description": "Disables the field (the Input, or the trigger: the panel cannot open)."
-        },
-        "reserved": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "popup mode: a write is in flight or another window holds the value: the trigger stays focusable but does not open; aria-busy, data-reserved."
         },
         "filter": {
           "type": "(label: string, query: string) => boolean",
@@ -16890,7 +16884,7 @@
             "type": "\"md\" | \"lg\" | \"trigger\"",
             "default": "md",
             "required": false,
-            "description": "popup mode: panel width: md 280 (font picker), lg 300 (model menu), trigger = the trigger width.",
+            "description": "popup mode: panel width: md 280 (font picker), lg 300 (model menu), trigger = the trigger width (in place: the width of the combobox).",
             "values": [
               "md",
               "lg",
@@ -16901,7 +16895,7 @@
             "type": "BlockRadius2",
             "default": "md",
             "required": false,
-            "description": "Corner of the floating listbox or panel. Not the field.",
+            "description": "Corner of the field (the inline search Input or the popup trigger) and of the floating listbox or panel.",
             "values": [
               "none",
               "xs",
@@ -16915,12 +16909,6 @@
             "type": "(option: ComboboxOptionData, state: ComboboxOptionState) => ReactNode",
             "required": false,
             "description": "Draws the text part of an option (font picker: the name in its face and a meta line). The leading, meta, badge and check stay the component’s."
-          },
-          "reserved": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "popup mode: a write is in flight or another window holds the value: the trigger stays focusable but does not open; aria-busy, data-reserved."
           },
           "resultsLabel": {
             "type": "(count: number) => string",
@@ -17110,7 +17098,7 @@
             "xl"
           ],
           "default": "md",
-          "description": "Corner of the floating listbox or panel, not the field. md (default) is the menu surface corner. full is not offered for a panel."
+          "description": "Corner of the field (the search Input in inline mode, the PickerTrigger in popup mode) and of the floating listbox or panel. md (default) is the menu surface corner. full is not offered."
         },
         "shadow": {
           "values": [
@@ -20769,7 +20757,7 @@
           "type": "'dialog' | 'alert'",
           "default": "dialog",
           "required": false,
-          "description": "Dialog or alert dialog.",
+          "description": "dialog = a regular dialog. alert = the confirm case: role alertdialog, no outside-press dismissal, focus on cancel, danger icon tile and DialogAction for the destructive confirm.",
           "values": [
             "dialog",
             "alert"
@@ -20946,7 +20934,7 @@
             "type": "\"dialog\" | \"alert\"",
             "default": "dialog",
             "required": false,
-            "description": "Dialog or alert dialog.",
+            "description": "dialog = a regular dialog. alert = the confirm case: role alertdialog, no outside-press dismissal, focus on cancel, danger icon tile and DialogAction for the destructive confirm.",
             "values": [
               "dialog",
               "alert"
@@ -21150,7 +21138,7 @@
             "alert"
           ],
           "default": "dialog",
-          "description": "dialog = Radix Dialog (role dialog, outside press closes); alert = role alertdialog, a Radix AlertDialog in portal mode (outside press does not close), danger icon tile."
+          "description": "dialog = Radix Dialog (role dialog, outside press closes), for forms and information. alert = the confirm case (it replaces the removed ConfirmDialog): the user must answer before going on, usually to confirm a destructive action. role alertdialog, a Radix AlertDialog in portal mode (outside press does not close), first focus on the cancel action (DialogClose), danger icon tile, DialogAction as the danger confirm."
         },
         "radius": {
           "values": [
@@ -21199,7 +21187,7 @@
           "el": "div",
           "parent": "Dialog",
           "required": false,
-          "description": "DialogBody, scrolls vertically. Sectioned centre: grid, 12px gap, padding 20px 16px 14px (20px from the heading; 14px top with dividers). Edge: flex-1 grid, content at the start, 12px gap, padding 6px 14px 14px at md (18px from the title band; 14px top with dividers). Owner 2026-11-08: all dialog padding one step down."
+          "description": "DialogBody, scrolls vertically. Sectioned centre: grid, 12px gap, padding 20px 16px 14px (20px from the heading; 14px top with dividers). Edge: flex-1 grid, content at the start, 12px gap, padding 6px 14px 8px at md (18px from the title band and 18px to the footer; 14px top and bottom with dividers). Owner 2026-11-08: all dialog padding one step down."
         },
         {
           "name": "DialogClose",
@@ -21231,7 +21219,7 @@
           "el": "div",
           "parent": "Dialog",
           "required": false,
-          "description": "Compact: grid, 4px gap (title and description). Sectioned centre: flex row, items start, 12px gap, padding 16px 16px 0 (14px bottom and a border.subtle hairline with dividers). Edge: flex row, items centred, 10px gap, padding 12px 14px at md (steps with size; owner 2026-11-08: one step down), a hairline only with dividers (owner 2026-10-28)."
+          "description": "Compact: grid, 4px gap (title and description). Sectioned centre: flex row, items start, 12px gap, padding 16px 16px 0 (14px bottom and a border.subtle hairline with dividers). Edge: flex row, items centred (items start with a description, the close button aligned to the title line), 10px gap, padding 12px 14px at md (steps with size; owner 2026-11-08: one step down), a hairline only with dividers (owner 2026-10-28)."
         },
         {
           "name": "DialogTitle",
@@ -21291,8 +21279,18 @@
         },
         {
           "id": "modal-alert-dialog",
-          "title": "Alert dialog",
+          "title": "Alert dialog (confirm)",
           "code": "const stage = 'relative grid w-full place-items-center overflow-hidden rounded-md bg-scrim px-16 py-28';\n\n<div className={stage}>\n  <Dialog\n    inline defaultOpen kind=\"alert\" size=\"sm\" icon={<Trash2 />}\n    title=\"Delete “Lagoon Dark”?\"\n    description=\"14 tokens and 3 bindings are removed. You can restore it from history for 30 days.\"\n    footer={<><DialogClose asChild><Button variant=\"outline\" size=\"sm\">Keep theme</Button></DialogClose><DialogAction>Delete theme</DialogAction></>}\n  />\n</div>"
+        },
+        {
+          "id": "edge-right",
+          "title": "Side sheet",
+          "code": "const edgeStage = 'relative h-[calc(var(--cs-size-dialog-sm)-var(--cs-space-20))] w-[calc(var(--cs-size-sheet-md)*2)] overflow-hidden rounded-md bg-bg-sunken canvas-grid [background-size:var(--cs-space-16)_var(--cs-space-16)]';\n\n<div className={edgeStage}>\n  <div data-slot=\"dialog-overlay\" aria-hidden className=\"absolute inset-0 bg-scrim\" />\n  <Dialog\n    inline defaultOpen placement=\"right\" title=\"Filters\" description=\"Narrow the list by component.\" showClose closeLabel=\"Close\"\n    footer={<><Button variant=\"ghost\" size=\"sm\">Reset</Button><Button size=\"sm\">Apply</Button></>}\n  >\n    {['Components', 'Tokens', 'Icons', 'Patterns', 'Motion', 'Layout', 'Forms', 'Overlays'].map(name => <p key={name} className=\"text-body text-text-secondary\">{name}</p>)}\n  </Dialog>\n</div>"
+        },
+        {
+          "id": "edge-bottom",
+          "title": "Bottom sheet",
+          "code": "const edgeStage = 'relative h-[calc(var(--cs-size-dialog-sm)-var(--cs-space-20))] w-[calc(var(--cs-size-sheet-md)*2)] overflow-hidden rounded-md bg-bg-sunken canvas-grid [background-size:var(--cs-space-16)_var(--cs-space-16)]';\n\n<div className={edgeStage}>\n  <div data-slot=\"dialog-overlay\" aria-hidden className=\"absolute inset-0 bg-scrim\" />\n  <Dialog\n    inline defaultOpen placement=\"bottom\" title=\"Filters\" description=\"Narrow the list by component.\" showClose closeLabel=\"Close\"\n    footer={<><Button variant=\"ghost\" size=\"sm\">Reset</Button><Button size=\"sm\">Apply</Button></>}\n  >\n    <p className=\"text-body text-text-secondary\">Components</p>\n  </Dialog>\n</div>"
         }
       ]
     },
@@ -24514,19 +24512,6 @@
           "required": true,
           "description": "Accessible name of the toolbar, rendered as aria-label (\"Canvas tools\")."
         },
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Common prop. Status colour of the capsule (see variants).",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
         "variant": {
           "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "solid",
@@ -24685,19 +24670,6 @@
               "lg"
             ]
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Common prop. Status colour of the capsule (see variants).",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
           "variant": {
             "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
             "default": "solid",
@@ -24759,17 +24731,6 @@
         "FloatingBarSeparator": {}
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Status colour of the capsule (D8). neutral = the plain capsule. A status tone draws a 1px status edge on solid and outline, a status wash on soft, and a wash with the edge on subtle. ghost has no surface, so tone has no effect there. Emphasis is ink (solid with neutral), never a tone."
-        },
         "variant": {
           "values": [
             "solid",
@@ -24779,7 +24740,7 @@
             "ghost"
           ],
           "default": "solid",
-          "description": "Emphasis of the capsule, strongest first (D8). solid = raised fill (surface-raised) with the height shadow, the default; as popover and menu, a status tone adds a 1px status edge. subtle = the soft face (surface-muted) with a 1px inside edge (border, or the status edge). soft = the soft face, or the status wash. outline = raised fill with a 1px edge (border, or the status edge). ghost = transparent with no shadow, so the items float on the canvas. A toolbar ghost draws no raised fill, unlike the popover ghost, because its items must float."
+          "description": "Emphasis of the capsule, strongest first (D8). solid = raised fill (surface-raised) with the height shadow, the default. subtle = the soft face (surface-muted) with a 1px inside edge (border). soft = the soft face. outline = raised fill with a 1px edge (border). ghost = transparent with no shadow, so the items float on the canvas. A toolbar ghost draws no raised fill, unlike the popover ghost, because its items must float."
         },
         "radius": {
           "values": [
