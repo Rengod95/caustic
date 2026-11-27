@@ -89,10 +89,10 @@ export const alertIcon = cva('inline-flex flex-none items-center justify-center'
 export const alertBody = '[&_b]:font-semibold';
 
 /**
- * The dismiss slot: a box one text line high (h-lh) that joins the row's baseline alignment through a zero-width space, as the
- * icon does. The xs IconButton is centred in it and may be taller than the line: the box keeps its height, so the button sits on
- * the first line at the top right and never pushes the content.
+ * The dismiss slot: centred on the whole alert (align-self center), not on the first text line. With one line of text the
+ * button lines up with it; with a title and a description it sits at the middle of the content block. The box is one text
+ * line high so the taller xs button overflows into the padding and never adds height to the row (the text stays centred).
  */
-export const alertDismiss = 'inline-flex h-lh flex-none items-center justify-center';
+export const alertDismiss = 'inline-flex h-lh flex-none items-center justify-center self-center';
 
 export type AlertVariantProps = Pick<VariantProps<typeof alertVariants>, 'tone' | 'variant' | 'size'>;

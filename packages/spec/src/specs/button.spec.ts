@@ -91,7 +91,7 @@ export default defineSpec({
     'Primary action: the default (neutral solid = ink). Use one per view or dialog; do not add a second coloured primary.',
     'Secondary actions: variant="outline" for a bordered button, variant="soft" for a quiet filled one, variant="ghost" for toolbars, cancel and tertiary actions.',
     'Use variant="subtle" instead of soft when the filled face needs a boundary: on a grey or tinted surface, or next to other soft buttons.',
-    'Destructive: tone="danger" variant="solid" for the confirming action of a destructive decision (Dialog kind="alert"); tone="danger" variant="soft" or "outline" for a quiet destructive option in a list or form.',
+    'Destructive: tone="danger" variant="solid" for the confirming action of a destructive decision (a Dialog footer); tone="danger" variant="soft" or "outline" for a quiet destructive option in a list or form.',
     'tone is status only (neutral, success, warning, danger, info). There is no accent or agent tone: emphasis is variant solid with neutral.',
     'size xs 24, sm 28, md 32 (default), lg 40 tall. Pass fieldHeight to match the Input of the same size name beside it.',
     'Inside an Alert a Button without a tone takes the alert tone (soft unless it sets a variant).',

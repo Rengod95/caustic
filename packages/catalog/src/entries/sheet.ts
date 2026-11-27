@@ -13,7 +13,7 @@ export default defineEntry({
     { id: 'side-panel', when: 'the panel stays docked beside the stage instead of overlaying it' },
   ],
   guidance: [
-    'Sheet is Dialog with placement right, left or bottom; use whichever name reads better.',
+    'Sheet is the edge-attached sibling of Dialog (right, left or bottom); Dialog itself is always centred.',
     'padding (sm, md, lg) sets the inset of the header, body and footer; the footer stays pinned to the bottom of a right or left sheet.',
     'The bottom-sheet grabber is decorative; it does not drag.',
   ],

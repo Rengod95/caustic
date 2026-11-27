@@ -6,7 +6,7 @@ export default defineSpec({
   category: 'overlay',
   status: 'ready',
   purpose: 'A panel attached to the right, left or bottom edge for a secondary task that keeps the page visible behind a scrim: filters, settings and a short sharing flow. placement="right" or "left" is the side sheet; placement="bottom" is the bottom sheet with a grabber.',
-  description: 'Sheet renders <Dialog placement={placement} showClose closeLabel="Close" … /> and carries data-slot="sheet" on the surface. It has no surface, overlay or band implementation of its own: the edge placement, the header, body and footer bands, the grabber, dividers, size, radius and shadow are specified by Dialog (placement right and bottom).',
+  description: 'Sheet renders the Dialog surface with the edge placement, showClose and closeLabel="Close" and carries data-slot="sheet" on the surface. It has no surface, overlay or band implementation of its own: the edge placement, the header, body and footer bands, the grabber, dividers, size, radius and shadow are specified by Dialog (placement right and bottom).',
   role: 'dialog',
   slots: [
     { name: 'root', el: 'div', role: 'dialog', description: 'The Dialog surface at placement, re-tagged data-slot="sheet": surface-raised with shadow lg by default. Right: lg radius on every corner. Bottom: xl top corners and lg bottom corners. Its parts keep the dialog-* slot names (dialog-header, dialog-title, dialog-body, dialog-footer, dialog-close, dialog-grabber, dialog-overlay).' },

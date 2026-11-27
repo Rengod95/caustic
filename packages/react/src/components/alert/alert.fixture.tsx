@@ -33,7 +33,7 @@ export default defineFixture({
         <Alert variant="ghost" tone="neutral" size="xs">Nothing to review yet.</Alert>
       </>
     ),
-    // Dismiss sits top right, level with the first line of the message, in every variant and size, with or without actions.
+    // Dismiss sits at the right, vertically centred on the whole alert, in every variant and size, with or without actions.
     'alert-dismissible': () => (
       <>
         <Alert tone="info" dismissible dismissLabel="Dismiss" actions={[{ label: 'Learn more' }]}>
