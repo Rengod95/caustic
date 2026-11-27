@@ -31,10 +31,10 @@ function Frame({ placement, attached, children }: { placement?: 'start' | 'end';
 function Pair({ attached }: { attached: boolean }) {
   return (
     <div className={`flex h-[480px] w-full justify-between bg-bg ${attached ? 'p-0' : 'p-10'}`}>
-      <SidePanel label="Layers" title="Layers" attached={attached} preset="pane" resizable resizeLabel="Panel width" collapseLabel="Hide layers panel">
+      <SidePanel label="Layers" title="Layers" attached={attached} resizable resizeLabel="Panel width" collapseLabel="Hide layers panel">
         <Rows label="Layers" />
       </SidePanel>
-      <SidePanel label="Inspector" title="Inspector" attached={attached} placement="end" preset="inspector" collapseLabel="Hide inspector panel">
+      <SidePanel label="Inspector" title="Inspector" attached={attached} placement="end" defaultWidth={272} collapseLabel="Hide inspector panel">
         <Rows label="Inspector" />
       </SidePanel>
     </div>
@@ -53,6 +53,7 @@ export default defineFixture({
           actions={<IconButton size="xs" label="Add layer"><Plus /></IconButton>}
           footer={<span className="font-ui text-body font-medium text-text-tertiary">3 layers</span>}
           resizeLabel="Panel width"
+          className="max-w-full"
           {...p}
           label={p.label ?? caseLabel(p)}
         >

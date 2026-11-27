@@ -3,21 +3,17 @@ import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type CSS
 import { PanelLeft, PanelRight } from '../../icons/index.ts';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { BlockRadius2, Shadow2, Tone2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Shadow2 } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { ResizeHandle } from '../resize-handle/resize-handle.tsx';
 import { ScrollArea } from '../scroll-area/scroll-area.tsx';
 import {
-  sidePanelCollapseClass, sidePanelFooterVariants, sidePanelHeaderVariants, sidePanelPresetClass, sidePanelTitleVariants, sidePanelVariants,
-  type SidePanelPreset, type SidePanelSize,
+  sidePanelFooterVariants, sidePanelHeaderVariants, sidePanelTitleVariants, sidePanelVariants, sidePanelWidthClass, type SidePanelSize,
 } from './side-panel.variants.ts';
 
-/** Width presets in px: the Foundation shell metrics (studio.inspector-*, studio.pane-*). "wide" is fixed. */
-const PRESETS: Record<SidePanelPreset, { width: number; bounds: { min: number; max: number } | null }> = {
-  inspector: { width: 272, bounds: { min: 240, max: 360 } },
-  pane: { width: 352, bounds: { min: 320, max: 480 } },
-  wide: { width: 480, bounds: null },
-};
+/** Default width in px (the Foundation shell metric studio.pane-w) and the range the panel can be resized or set to. */
+const DEFAULT_WIDTH = 352;
+const BOUNDS = { min: 240, max: 480 };
 
 export interface SidePanelProps extends Omit<ComponentProps<'aside'>, 'title' | 'children' | 'style'> {
   /** Accessible name of the landmark, supplied by the app so it can be translated. */
@@ -26,21 +22,17 @@ export interface SidePanelProps extends Omit<ComponentProps<'aside'>, 'title' | 
   placement?: 'start' | 'end';
   /** Look of the surface: solid (default, the plain surface fill) or subtle (the same fill with a 1px inside edge). */
   variant?: 'solid' | 'subtle';
-  /** Status colour: a ring on solid, the edge and wash on subtle, the hairline when attached. Default neutral. */
-  tone?: Tone2;
   /** Structure, not a look: false (default) floats the panel inset from the stage; true sits it flush with the wall (no radius, no shadow, one hairline on the stage edge). */
   attached?: boolean;
   /** Corner radius. Default md when floating, none when attached. */
   radius?: BlockRadius2;
   /** Height shadow: none, sm, md or lg. Default md when floating, none when attached. */
   shadow?: Shadow2;
-  /** Width preset: inspector 272 (240-360), pane 352 (320-480), wide 480 (fixed). */
-  preset?: SidePanelPreset;
   /** Density of the header and footer (xs, sm, md = default, lg). */
   size?: SidePanelSize;
-  /** Controlled width in px, clamped to the preset's bounds. Ignored by the fixed "wide" preset. */
+  /** Controlled width in px, clamped to 240-480. */
   width?: number;
-  /** Uncontrolled initial width in px; the preset width when omitted. */
+  /** Uncontrolled initial width in px; 352 when omitted. */
   defaultWidth?: number;
   /** Show the resize handle (not in the compact layout). Needs resizeLabel; without it no handle is rendered. */
   resizable?: boolean;
@@ -88,15 +80,13 @@ function matchesShortcut(e: KeyboardEvent, shortcut: string) {
 
 /** Frame of a studio side region: labelled landmark, header, scrolling body, optional footer, resize and collapse. Holds no content logic. */
 export function SidePanel({
-  label, placement, variant: variantProp, tone, attached = false, radius, shadow, preset: presetProp, size, width, defaultWidth, resizable = false, resizeLabel, formatWidthText,
+  label, placement, variant: variantProp, attached = false, radius, shadow, size, width, defaultWidth, resizable = false, resizeLabel, formatWidthText,
   collapsed, defaultCollapsed = false, collapsible = true, collapseLabel, shortcut, title, header, actions, footer, dividers = true, scrollLabel,
   onCollapsedChange, onWidthChange, id, className, children, onKeyDown, ...props
 }: SidePanelProps) {
   const generated = useId();
   const panelId = id ?? generated;
   const edge = placement ?? 'start';
-  const presetName: SidePanelPreset = presetProp ?? 'pane';
-  const preset = PRESETS[presetName];
   const variant = variantProp ?? 'solid';
   const ref = useRef<HTMLElement | null>(null);
 
@@ -105,9 +95,8 @@ export function SidePanel({
   // A drag, or a key step on the handle, is direct manipulation: the width follows at once (no transition).
   const [resizing, setResizing] = useState(false);
   const [isCollapsed, setCollapsed] = useControllableState({ value: collapsed, defaultValue: defaultCollapsed, onChange: onCollapsedChange });
-  const [raw, setWidth] = useControllableState({ value: preset.bounds ? width : undefined, defaultValue: defaultWidth ?? preset.width, onChange: onWidthChange });
-  const bounds = preset.bounds;
-  const current = bounds ? Math.round(Math.min(bounds.max, Math.max(bounds.min, raw))) : preset.width;
+  const [raw, setWidth] = useControllableState({ value: width, defaultValue: defaultWidth ?? DEFAULT_WIDTH, onChange: onWidthChange });
+  const current = Math.round(Math.min(BOUNDS.max, Math.max(BOUNDS.min, raw)));
 
   // Collapsing makes the content inert; hand focus to the external toggle (or the body) before it is lost.
   useLayoutEffect(() => {
@@ -124,8 +113,8 @@ export function SidePanel({
     setCollapsed(!isCollapsed);
   };
 
-  // The preset's token supplies the width until the panel is resized or given a custom width.
-  const customWidth = current !== preset.width ? `${current}px` : undefined;
+  // The width token supplies the default until the panel is resized or given a custom width.
+  const customWidth = current !== DEFAULT_WIDTH ? `${current}px` : undefined;
   const hasHeader = title != null || header != null;
 
   return (
@@ -136,7 +125,6 @@ export function SidePanel({
       data-placement={edge}
       data-variant={variant}
       data-attached={attached || undefined}
-      data-preset={presetName}
       data-state={isCollapsed ? 'collapsed' : 'expanded'}
       data-resizing={resizing || undefined}
       aria-label={label}
@@ -144,11 +132,11 @@ export function SidePanel({
       style={{ '--side-panel-w': customWidth } as CSSProperties}
       className={cn(
         sidePanelVariants({
-          placement: edge, variant, tone, attached, radius: radius ?? null, shadow: shadow ?? (attached ? 'none' : 'md'),
+          placement: edge, variant, attached, radius: radius ?? null, shadow: shadow ?? (attached ? 'none' : 'md'),
         }),
-        sidePanelPresetClass[presetName],
+        sidePanelWidthClass,
         // The handle sits half outside the panel: lift the panel so the neighbouring stage does not cover the outer half.
-        resizable && bounds && resizeLabel !== undefined && 'z-10',
+        resizable && resizeLabel !== undefined && 'z-10',
         isCollapsed ? 'invisible w-0 overflow-hidden opacity-0' : 'w-(--side-panel-w) group-data-[layout=compact]/app-shell:w-full',
         className,
       )}
@@ -168,7 +156,6 @@ export function SidePanel({
             aria-expanded={!isCollapsed}
             aria-controls={panelId}
             onClick={() => setCollapsed(true)}
-            className={sidePanelCollapseClass}
           >
             {edge === 'end' ? <PanelRight /> : <PanelLeft />}
           </IconButton>
@@ -176,14 +163,14 @@ export function SidePanel({
       </div>
       <ScrollArea data-slot="side-panel-body" label={scrollLabel} onScroll={e => setScrolled(e.currentTarget.scrollTop > 0)} className={cn('flex-1 rounded-t-none', footer != null && 'rounded-b-none')}>{children}</ScrollArea>
       {footer != null && <div data-slot="side-panel-footer" className={sidePanelFooterVariants({ dividers, size })}>{footer}</div>}
-      {resizable && bounds && resizeLabel !== undefined && (
+      {resizable && resizeLabel !== undefined && (
         <ResizeHandle
           data-slot="side-panel-handle"
           label={resizeLabel}
-          min={bounds.min}
-          max={bounds.max}
+          min={BOUNDS.min}
+          max={BOUNDS.max}
           value={current}
-          resetValue={preset.width}
+          resetValue={DEFAULT_WIDTH}
           reverse={edge === 'end'}
           formatValueText={formatWidthText}
           controls={panelId}

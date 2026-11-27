@@ -71,14 +71,8 @@ export function popoverVariants(props: PopoverSurfaceProps = {}): string {
   return popoverCva({ size: props.size, tone: props.tone, variant: props.variant, radius: props.radius, shadow: props.shadow });
 }
 
-/**
- * How the panel grows from its trigger: the height bound and transform origin of the Radix primitive that opened it.
- * This is behaviour, not a style axis, so it is a plain map keyed by the `trigger` prop.
- */
-export const popoverTriggerClass: Record<'click' | 'hover', string> = {
-  click: 'max-h-(--radix-popover-content-available-height) origin-(--radix-popover-content-transform-origin)',
-  hover: 'max-h-(--radix-hover-card-content-available-height) origin-(--radix-hover-card-content-transform-origin)',
-};
+/** The height bound and transform origin that Radix Popover exposes: the panel grows from its anchor and never runs past the viewport. */
+export const popoverPanelBound = 'max-h-(--radix-popover-content-available-height) origin-(--radix-popover-content-transform-origin)';
 
 /**
  * The pointer: an 8px (space-2) box clipped to a diamond, centered on the panel edge (owner 2026-10-28, proposal B: the

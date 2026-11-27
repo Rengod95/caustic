@@ -88,6 +88,14 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - `plan`을 지웠다. 부르는 곳은 없었고, 카탈로그의 안내와 짝은 `stepper`와 `activity-tree`로 옮겼다.
 - `status-dot`(`StatusDot`)을 지우고 `DotOrb`로 바꿨다. 쓰는 곳은 문서 사이트 foundation 페이지의 아이콘 항목 하나뿐이었고, `DotOrb` 항목이 같은 톤을 이미 보여 준다.
 
+## 검토 3차 (오버레이)
+
+- `popover`는 남겼다. `hover` 방식(`trigger`, `openDelay`, `closeDelay`)을 지웠다. 마우스를 올려 보는 안내는 `tooltip`이 맡는다. Dialog와는 겹치지 않는다. Popover는 앵커에 붙고 배경을 막지 않으며 눌러서 연다. Dialog는 가운데에 놓고 배경을 막는다. `calendar`, `image-fill`, `property-stack`이 `Popover`를 그대로 쓰고, `combobox`와 `date-picker`는 같은 Radix popover 위에 올라가 있어서 앵커 패널이 따로 필요하다. 그래서 `@radix-ui/react-hover-card` 의존도 함께 뺐다.
+- `toast`는 `iconAlign`(`start` 기본, `center`)을 더했다. `start`는 제목 첫 줄에, `center`는 제목과 설명 전체 가운데에 아이콘을 맞춘다. 아이콘과 본문 사이 간격은 한 단계 넓혔다(6에서 8, lg는 8에서 10).
+- `sheet`는 제목과 본문 사이를 줄였다. 머리글 아래 여백을 없애고 본문 위 여백을 4(padding lg는 6)로 했다. 가운데 Dialog는 바꾸지 않았다.
+- `side-panel`은 `tone`과 `preset`(inspector, pane, wide)을 지웠다. 기본 너비는 352이고 `width`, `defaultWidth`로 정한다(범위 240에서 480). 접기 단추는 마우스를 올릴 때만 보이던 것을 항상 보이게 했다.
+- `tabs`는 `tone`을 지웠다. 선택한 탭은 잉크 색 하나만 쓴다.
+
 ## reserve (70개)
 
 지금 Fresnel 제품 화면이 쓰지 않는 컴포넌트다. 지우지 않고 남긴다.

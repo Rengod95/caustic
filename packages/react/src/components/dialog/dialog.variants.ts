@@ -68,12 +68,12 @@ export const dialogHeaderVariants = cva('flex shrink-0', {
     { placement: 'center', pad: '12', className: 'px-12 pt-12' },
     { placement: 'center', pad: '16', className: 'px-16 pt-16' },
     { placement: 'center', pad: '20', className: 'px-20 pt-20' },
-    // Edge: the title sits one gutter above the content (header bottom half + body top half), never more.
-    { placement: edge, dividers: false, pad: '10', className: 'px-10 pt-10 pb-5' },
-    { placement: edge, dividers: false, pad: '12', className: 'px-12 pt-12 pb-6' },
-    { placement: edge, dividers: false, pad: '14', className: 'px-14 pt-14 pb-7' },
-    { placement: edge, dividers: false, pad: '16', className: 'px-16 pt-16 pb-8' },
-    { placement: edge, dividers: false, pad: '20', className: 'px-20 pt-20 pb-10' },
+    // Edge: the body starts 4px under the title (6 at padding 20): the header has no bottom padding, the body a small top one.
+    { placement: edge, dividers: false, pad: '10', className: 'px-10 pt-10 pb-0' },
+    { placement: edge, dividers: false, pad: '12', className: 'px-12 pt-12 pb-0' },
+    { placement: edge, dividers: false, pad: '14', className: 'px-14 pt-14 pb-0' },
+    { placement: edge, dividers: false, pad: '16', className: 'px-16 pt-16 pb-0' },
+    { placement: edge, dividers: false, pad: '20', className: 'px-20 pt-20 pb-0' },
     { placement: edge, dividers: true, pad: '10', className: 'px-10 py-10' },
     { placement: edge, dividers: true, pad: '12', className: 'px-12 py-12' },
     { placement: edge, dividers: true, pad: '14', className: 'px-14 py-14' },
@@ -119,7 +119,7 @@ export const dialogDescriptionVariants = cva('text-text-secondary', {
 
 /**
  * Body: scrolls. Compact: a plain stack inside the padded surface. Sectioned centre: 24px under the heading (owner
- * 2026-10-28; 16 with dividers). Edge: fills the height; half a step under the header without dividers (md 8px).
+ * 2026-10-28; 16 with dividers). Edge: fills the height; 4px under the header without dividers (6 at padding 20).
  */
 export const dialogBodyVariants = cva('grid min-h-0 overflow-y-auto', {
   variants: {
@@ -140,11 +140,11 @@ export const dialogBodyVariants = cva('grid min-h-0 overflow-y-auto', {
     { placement: edge, size: 'sm', className: 'gap-10' },
     { placement: edge, size: 'md', className: 'gap-12' },
     { placement: edge, size: 'lg', className: 'gap-14' },
-    { placement: edge, dividers: false, pad: '10', className: 'px-10 pt-5 pb-5' },
-    { placement: edge, dividers: false, pad: '12', className: 'px-12 pt-6 pb-6' },
-    { placement: edge, dividers: false, pad: '14', className: 'px-14 pt-7 pb-7' },
-    { placement: edge, dividers: false, pad: '16', className: 'px-16 pt-8 pb-8' },
-    { placement: edge, dividers: false, pad: '20', className: 'px-20 pt-10 pb-10' },
+    { placement: edge, dividers: false, pad: '10', className: 'px-10 pt-4 pb-5' },
+    { placement: edge, dividers: false, pad: '12', className: 'px-12 pt-4 pb-6' },
+    { placement: edge, dividers: false, pad: '14', className: 'px-14 pt-4 pb-7' },
+    { placement: edge, dividers: false, pad: '16', className: 'px-16 pt-4 pb-8' },
+    { placement: edge, dividers: false, pad: '20', className: 'px-20 pt-6 pb-10' },
     { placement: edge, dividers: true, pad: '10', className: 'px-10 py-10' },
     { placement: edge, dividers: true, pad: '12', className: 'px-12 py-12' },
     { placement: edge, dividers: true, pad: '14', className: 'px-14 py-14' },
