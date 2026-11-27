@@ -15,7 +15,7 @@ export interface DisclosureProps {
   /** Uncontrolled initial open state. */
   defaultOpen?: boolean | undefined;
   onOpenChange?: ((open: boolean) => void) | undefined;
-  /** Header row height and type: xs 28 · sm 32 (default) · md 48 · lg 48 with larger type. */
+  /** Header row height and type: xs 28 · sm 32 (default) · md 44 · lg 48 with larger type. */
   size?: Exclude<Size2, 'xl'> | undefined;
   /** Status colour of the icon and chevron. */
   tone?: Tone2 | undefined;

@@ -37,20 +37,44 @@ export const activityListVariants = cva('m-0 grid list-none p-0', {
   defaultVariants: { gap: 'auto' },
 });
 
+/** Row type, height and gutter by size. md and lg differ in type (body 13 against prose 15), height (28 against 32) and gap (8 against 10). */
+const ROW_SIZE = {
+  xs: 'min-h-24 gap-8 text-caption',
+  sm: 'min-h-24 gap-8 text-small font-medium',
+  md: 'min-h-28 gap-8 text-body',
+  lg: 'min-h-32 gap-10 text-prose',
+} as const;
+
 /** List rows: glyph column, text, auto meta column. rise: a row that appears after the first paint rises in (see ActivityTree). */
-export const activityStepVariants = cva('grid grid-cols-[var(--cs-size-check)_1fr_auto] items-center gap-8 text-text', {
+export const activityStepVariants = cva('grid grid-cols-[var(--cs-size-check)_1fr_auto] items-center text-text', {
   variants: {
     rise: { true: 'animate-rise', false: '' },
-    size: { xs: 'min-h-24 text-caption', sm: 'min-h-24 text-small font-medium', md: 'min-h-28 text-body', lg: 'min-h-32 text-body' },
+    size: ROW_SIZE,
   },
   defaultVariants: { rise: true, size: 'md' },
 });
-export const activityCallVariants = cva('grid grid-cols-[var(--cs-size-check)_1fr_auto] items-center gap-8 pl-check text-text-secondary', {
+/** Call rows sit under their step, so their arrow starts right of the step glyph column: check column + 6 at depth 1
+ *  (a call of a step, the second level of the tree), and 6 more for each further depth (spacing tokens only). */
+export const activityCallVariants = cva('grid grid-cols-[var(--cs-size-check)_1fr_auto] items-center text-text-secondary', {
   variants: {
     rise: { true: 'animate-rise', false: '' },
-    size: { xs: 'min-h-24 text-caption', sm: 'min-h-24 text-small font-medium', md: 'min-h-28 text-body', lg: 'min-h-32 text-body' },
+    size: ROW_SIZE,
+    depth: {
+      1: 'pl-[calc(var(--cs-size-check)+var(--spacing)*6)]',
+      2: 'pl-[calc(var(--cs-size-check)+var(--spacing)*12)]',
+      3: 'pl-[calc(var(--cs-size-check)+var(--spacing)*18)]',
+    },
   },
-  defaultVariants: { rise: true, size: 'md' },
+  defaultVariants: { rise: true, size: 'md', depth: 1 },
+});
+/** Call name (mono) and the end text step with the row size. */
+export const activityNameVariants = cva('font-mono text-text-secondary', {
+  variants: { size: { xs: 'text-code-sm', sm: 'text-code-sm', md: 'text-code-sm', lg: 'text-code' } },
+  defaultVariants: { size: 'md' },
+});
+export const activityMetaVariants = cva('tabular-nums text-text-tertiary', {
+  variants: { size: { xs: 'text-caption', sm: 'text-caption', md: 'text-caption', lg: 'text-small' } },
+  defaultVariants: { size: 'md' },
 });
 /** Step label: a finished step steps back to secondary, the running one stays primary in medium weight (owner B). */
 export const activityLabelVariants = cva('', {

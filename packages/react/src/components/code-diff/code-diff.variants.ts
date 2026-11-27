@@ -40,22 +40,25 @@ export const codeDiffVariants = cva('m-0 max-w-full min-w-0 overflow-hidden font
 });
 
 /** The header: a raised control band (surface.raised over the hairline) so the file name and review actions read apart from
- *  the code. Its fill would cover the card's inset edge, so it redraws that edge on its top and sides (--code-diff-edge, set
- *  by the card) and inherits the card's top corners. */
+ *  the code. One fixed-height line, never wrapped: the file name, the counts and the actions are centred on it, the file
+ *  name truncates first, and the actions sit together at the end (the Fresnel review file strip: path and counts on the
+ *  left, actions on the right). Its fill would cover the card's inset edge, so it redraws that edge on its top and sides
+ *  (--code-diff-edge, set by the card) and inherits the card's top corners. */
 export const codeDiffHeader = cva([
-  'flex min-h-tab-h flex-wrap items-center gap-x-8 gap-y-4 rounded-t-[inherit] border-b border-border-subtle bg-surface-raised py-4 pl-12 pr-8 font-ui text-small text-text',
+  'flex h-field-sm items-center gap-8 rounded-t-[inherit] border-b border-border-subtle bg-surface-raised pl-12 pr-6 font-ui text-small text-text',
   'shadow-[inset_0_1px_0_var(--code-diff-edge,transparent),inset_1px_0_0_var(--code-diff-edge,transparent),inset_-1px_0_0_var(--code-diff-edge,transparent)]',
 ]);
 
 export const codeDiffIcon = cva('inline-flex size-icon-sm shrink-0 text-text-secondary [&_svg]:size-full');
 
-export const codeDiffFilename = cva('min-w-0 break-all font-mono text-small text-text');
+export const codeDiffFilename = cva('min-w-0 truncate font-mono text-small text-text');
 
-export const codeDiffStatAdd = cva('font-mono text-code-sm font-normal text-success-text');
+export const codeDiffStatAdd = cva('shrink-0 font-mono text-code-sm font-normal tabular-nums text-success-text');
 
-export const codeDiffStatDel = cva('font-mono text-code-sm font-normal text-danger-text');
+export const codeDiffStatDel = cva('shrink-0 font-mono text-code-sm font-normal tabular-nums text-danger-text');
 
-export const codeDiffActions = cva('ms-auto flex shrink-0 items-center gap-2');
+/** The review buttons as one group at the end of the header, 4 apart, both Button xs (24) centred in the 36 band. */
+export const codeDiffActions = cva('ms-auto flex shrink-0 items-center gap-4 ps-4');
 
 export const codeDiffBody = cva('m-0 overflow-x-auto py-6 outline-none focus-visible:shadow-focus');
 

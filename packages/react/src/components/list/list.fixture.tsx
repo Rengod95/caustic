@@ -142,7 +142,7 @@ export default defineFixture({
     'grouped-list': () => (
       <ListGroup className="mx-auto max-w-440">
         <ListGroupHeading>Workspace</ListGroupHeading>
-        <List size="sm">
+        <List rowSize="sm">
           <ListRow icon={<User />} tint="mint" title="Account" description="mina@orbit.co" navigates href="#" />
           <ListRow icon={<Bell />} tint="mint" title="Notifications" value="Mentions only" navigates href="#" />
           <ListRow
@@ -152,7 +152,7 @@ export default defineFixture({
           <ListRow icon={<KeyRound />} tint="slate" title="Providers" value="2 connected" navigates href="#" />
         </List>
         <ListGroupFooter>The agent never publishes without your approval.</ListGroupFooter>
-        <List size="sm" className="mt-12" aria-label="Danger zone">
+        <List rowSize="sm" className="mt-12" aria-label="Danger zone">
           <ListRow tone="danger" title="Leave workspace" href="#" />
         </List>
       </ListGroup>
@@ -175,7 +175,7 @@ export default defineFixture({
       </List>
     ),
     'media-list': () => (
-      <List size="lg" className="mx-auto max-w-480">
+      <List rowSize="lg" className="mx-auto max-w-480">
         <ListRow href="#" thumb={<ThumbA />} title="Pricing / Desktop" description="4 frames · Mina · 2m ago" navigates />
         <ListRow href="#" thumb={<ThumbB />} duration="0:12" title="Checkout prototype" description="Recording · Jun · 1h ago" navigates />
         <ListRow
@@ -187,7 +187,7 @@ export default defineFixture({
     'section-header-in-a-list': () => (
       <div className="mx-auto grid w-full max-w-440 gap-20">
         <SectionHeader size="sm" title="Today" action={<Badge>3</Badge>} />
-        <List size="sm" aria-label="Today">
+        <List rowSize="sm" aria-label="Today">
           <ListRow href="#" icon={<Frame />} tint="mint" title="Pricing / Desktop" description="Caustic applied spacing" value="2:41" navigates />
           <ListRow href="#" icon={<Component />} tint="iris" title="Button / Primary" description="Mina changed radius" value="1:12" navigates />
         </List>

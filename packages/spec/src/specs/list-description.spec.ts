@@ -9,7 +9,7 @@ export default defineSpec({
   description: 'Own component because the semantics and layout differ from List: a native description list (dl, dt, dd) with a three-column grid per row instead of a leading and trailing layout. It shares the List surface. Below 480px the term sits on its own line above the value.',
   role: null,
   slots: [
-    { name: 'root', el: 'dl', description: 'Description list and the list surface (same as List root): surface fill, a 1px inset border-subtle hairline (one depth cue, no elevation), md radius, clips its rows. Margin 0. The gap axis sets the space between rows; auto keeps them flush.' },
+    { name: 'root', el: 'dl', description: 'Description list and the list surface (same as List root): surface fill, a 1px inset border-subtle hairline (one depth cue, no elevation), md radius, clips its rows. Margin 0.' },
     { name: 'row', el: 'div', parent: 'root', description: 'One term/value group (a div wrapper is valid inside dl). Grid: 140px term, flexible value, auto action; 12px gap; 14px inline padding; 44px minimum height at md. A 1px border-subtle line on its top edge except the first row. A hovered row takes a full-width fill-hover band.' },
     { name: 'term', el: 'dt', parent: 'row', description: 'The label. Tertiary text; one line.' },
     { name: 'value', el: 'dd', parent: 'row', description: 'The value. Primary text, margin 0, one line, truncates. Mono for identifiers (mono prop) or any node (a Badge (mono)).' },
@@ -20,7 +20,6 @@ export default defineSpec({
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Status colour of the surface (D8). neutral (default) is ink. A status tone colours the edge (outline, solid) or the face (soft, subtle). Terms, values and dividers keep their colours.' },
     variant: { values: ['solid', 'subtle', 'soft', 'outline', 'ghost'], default: 'outline', description: 'Surface emphasis, strongest first (D8 2-1). outline (default) = the List surface: surface fill with a border-subtle hairline (hued: tone edge); subtle = soft face with a 1px inside edge (neutral: border); soft = soft face (neutral: surface-muted), no edge; solid = surface, no edge (hued: tone edge); ghost = no fill or edge (the row dividers stay).' },
     radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'md', description: 'Corner radius of the surface (BlockRadius2: a container takes no full corner, D8). Unset keeps md, as List.' },
-    gap: { values: ['auto', 'none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'auto', description: 'Space between the rows (D8). auto keeps them flush, divided by the hairlines; a token adds that space: none 0, xs 4, sm 8, md 12, lg 16, xl 24.' },
     termWidth: { values: ['auto', 'sm', 'md', 'lg'], default: 'auto', description: 'Width of the term column (one-off axis, not in the D8 table yet; owner to confirm the name). auto = 140 (size-list-term); sm 96, md 128, lg 160, built from space tokens. Below 480px the term still sits on its own line.' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
@@ -31,8 +30,7 @@ export default defineSpec({
     tone: { type: "'neutral' | 'success' | 'warning' | 'danger' | 'info'", default: 'neutral', description: 'Status colour of the surface edge or fill.' },
     variant: { type: "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'", default: 'outline', description: 'Surface emphasis.' },
     radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'md', description: 'Surface radius; unset keeps md.' },
-    gap: { type: "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'auto', description: 'Space between the rows: auto (flush) or a gap token.' },
-    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Row minimum height 32 · 36 · 44 · 48, inline padding 12 · 12 · 14 · 16 and type small (medium) · body · body · body (medium). Mono values keep mono.' },
+    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Whole-row size: minimum height 32 · 36 · 44 · 52, inline padding 12 · 12 · 14 · 16, the padding above and below the separator 4 · 6 · 8 · 12 and type small (medium) · body · body · body (medium). The separator spacing grows with the row. Mono values keep mono.' },
     mono: { type: 'boolean', default: false, description: 'ListDescriptionRow prop. Set the value in the mono voice (ids, hashes, paths).' },
     copyValue: { type: 'string', description: 'ListDescriptionRow prop. Text to copy; adds the action column with a copy IconButton xs (aria-label "Copy <term>").' },
     term: { type: 'ReactNode', required: true, description: 'ListDescriptionRow prop. The label.' },
@@ -46,7 +44,7 @@ export default defineSpec({
   },
   styles: [
     { slot: 'root', expect: { bg: 'surface', edge: 'border-subtle', radius: 'md' }, note: 'Identical to List root: one depth cue (the hairline), no elevation; no frost.' },
-    { slot: 'row', expect: { minHeight: 'field-lg', padX: 14, padY: 6, gap: 12, text: 'body', fg: 'text' }, note: 'Grid columns: size-list-term (140), minmax(0, 1fr), auto. At 480px and narrower: columns 1fr and auto, the term spans the first row.' },
+    { slot: 'row', expect: { minHeight: 'field-lg', padX: 14, padY: 8, gap: 12, text: 'body', fg: 'text' }, note: 'Grid columns: size-list-term (140), minmax(0, 1fr), auto. At 480px and narrower: columns 1fr and auto, the term spans the first row.' },
     { slot: 'term', expect: { fg: 'text-tertiary', text: 'body' } },
     { slot: 'value', expect: { fg: 'text', text: 'body' } },
     { slot: 'value', when: { mono: true }, expect: { font: 'mono', text: 'code' } },
@@ -59,10 +57,9 @@ export default defineSpec({
     { slot: 'root', when: { variant: 'solid' }, expect: { bg: 'surface' } },
     { slot: 'root', when: { variant: 'ghost' }, expect: { bg: 'transparent' }, note: 'No fill and no edge; the row dividers stay.' },
     { slot: 'root', when: { radius: 'lg' }, expect: { radius: 'lg' } },
-    { slot: 'root', when: { gap: 'md' }, expect: { gap: 12 } },
     { slot: 'root', when: { flush: true }, expect: { bg: 'transparent', radius: 'none' }, note: 'The rows lose their inline padding (padX 0); the term column starts at the surface edge.' },
     { slot: 'root', when: { termWidth: 'sm' }, expect: { gap: 12 }, note: 'The term column is 96 wide (auto 140, md 128, lg 160).' },
-    { slot: 'row', when: { size: 'lg' }, expect: { minHeight: 'control-2xl', padX: 16, text: 'body' } },
+    { slot: 'row', when: { size: 'lg' }, expect: { minHeight: 'size-list-row', padX: 16, padY: 12, text: 'body' } },
   ],
   behavior: {
     keyboard: {

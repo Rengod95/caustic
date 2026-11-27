@@ -107,8 +107,8 @@ export const accordionTriggerVariants = cva(
       size: {
         xs: 'min-h-control-md py-4 text-small font-medium',
         sm: 'min-h-control-lg py-4 text-body',
-        md: 'min-h-control-2xl py-4 text-body font-medium',
-        lg: 'min-h-control-2xl py-10 text-body font-medium',
+        md: 'min-h-field-lg py-4 text-body font-medium',
+        lg: 'min-h-control-2xl py-8 text-prose font-medium',
       },
       variant: {
         flush: 'px-2 hover:bg-fill-hover',

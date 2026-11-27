@@ -995,7 +995,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Header row: xs 28 / small, sm 32 / body, md 48 / body medium, lg 48 / body medium with 10px block padding.",
+          "description": "Header row: xs 28 / small, sm 32 / body, md 44 / body medium, lg 48 / prose (15) medium with 8px block padding.",
           "values": [
             "xs",
             "sm",
@@ -1120,7 +1120,7 @@
             "type": "AccordionSize",
             "default": "md",
             "required": false,
-            "description": "Header row: xs 28 / small, sm 32 / body, md 48 / body medium, lg 48 / body medium with 10px block padding.",
+            "description": "Header row: xs 28 / small, sm 32 / body, md 44 / body medium, lg 48 / prose (15) medium with 8px block padding.",
             "values": [
               "xs",
               "sm",
@@ -1289,7 +1289,7 @@
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Header row: xs 28 / small, sm 32 / body, md 48 / body medium, lg 48 / body medium with 10px block padding.",
+            "description": "Header row: xs 28 / small, sm 32 / body, md 44 / body medium, lg 48 / prose (15) medium with 8px block padding.",
             "values": [
               "xs",
               "sm",
@@ -1402,7 +1402,7 @@
           "el": "button",
           "parent": "AccordionItem",
           "required": true,
-          "description": "Header row (inside an h3 header), at least 48px tall at md, with a trailing chevron. Toggles aria-expanded. Hover lays fill-hover over the row (an overlay, md radius on cards) and lifts a neutral chevron to text-secondary. On a card the row carries the card inset and corners, so the fill runs edge to edge inside the card."
+          "description": "Header row (inside an h3 header), at least 44px tall at md (48px at lg), with a trailing chevron. Toggles aria-expanded. Hover lays fill-hover over the row (an overlay, md radius on cards) and lifts a neutral chevron to text-secondary. On a card the row carries the card inset and corners, so the fill runs edge to edge inside the card."
         },
         {
           "name": "AccordionContent",
@@ -1612,7 +1612,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Row height and type: xs 24 / caption, sm 24 / small medium, md 28 / body, lg 32 / body.",
+          "description": "Row height and type: xs 24 / caption, sm 24 / small medium, md 28 / body, lg 32 / prose (15) with 10px gap, a 13px mono call name (code) and small end text.",
           "values": [
             "xs",
             "sm",
@@ -1696,7 +1696,7 @@
             "type": "RowSize",
             "default": "md",
             "required": false,
-            "description": "Row height and type: xs 24 / caption, sm 24 / small medium, md 28 / body, lg 32 / body.",
+            "description": "Row height and type: xs 24 / caption, sm 24 / small medium, md 28 / body, lg 32 / prose (15) with 10px gap, a 13px mono call name (code) and small end text.",
             "values": [
               "xs",
               "sm",
@@ -31490,11 +31490,11 @@
       ],
       "el": "div",
       "props": {
-        "gap": {
+        "rowGap": {
           "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "auto",
           "required": false,
-          "description": "Space between rows: auto or a gap token.",
+          "description": "Space between rows only (not between the heading and the rows): auto or a gap token.",
           "values": [
             "auto",
             "none",
@@ -31533,11 +31533,11 @@
             "xl"
           ]
         },
-        "size": {
+        "rowSize": {
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Row minimum height 40 · 48 · 52 · 64. xs for dense pickers, sm for settings rows with an icon tile, md for people, files and choices, lg for media rows. Opaque: row type and padding (xs ui-xs · sm ui-sm · md ui-dense · lg ui). Set on List; a row may override it.",
+          "description": "List and ListRow prop. Row minimum height 40 · 48 · 52 · 64. xs for dense pickers, sm for settings rows with an icon tile, md for people, files and choices, lg for media rows. Opaque: row type and padding (xs ui-xs · sm ui-sm · md ui-dense · lg ui). Set on List; a row may override it.",
           "values": [
             "xs",
             "sm",
@@ -31822,21 +31822,6 @@
             "required": false,
             "description": "List prop. false drops the separators between rows (and the opaque border-top) and gives each row lg corners, so a surface-less list (variant ghost: no fill, no edge, transparent) reads as rows that fill on hover. Pair it with ListRow description for the two-line row (title above one tertiary secondary line). Default true keeps the separators."
           },
-          "gap": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"auto\"",
-            "default": "auto",
-            "required": false,
-            "description": "Space between rows: auto or a gap token.",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "auto"
-            ]
-          },
           "handleLabel": {
             "type": "((title: string) => string) | ((title: string) => string)",
             "required": false,
@@ -31930,6 +31915,33 @@
               "swipe"
             ]
           },
+          "rowGap": {
+            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"auto\"",
+            "default": "auto",
+            "required": false,
+            "description": "Space between rows only (not between the heading and the rows): auto or a gap token.",
+            "values": [
+              "none",
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "auto"
+            ]
+          },
+          "rowSize": {
+            "type": "ListSize",
+            "default": "md",
+            "required": false,
+            "description": "List and ListRow prop. Row minimum height 40 · 48 · 52 · 64. xs for dense pickers, sm for settings rows with an icon tile, md for people, files and choices, lg for media rows. Opaque: row type and padding (xs ui-xs · sm ui-sm · md ui-dense · lg ui). Set on List; a row may override it.",
+            "values": [
+              "xs",
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
           "selection": {
             "type": "ListSelection",
             "required": false,
@@ -31944,18 +31956,6 @@
               "none",
               "single",
               "multiple"
-            ]
-          },
-          "size": {
-            "type": "ListSize",
-            "default": "md",
-            "required": false,
-            "description": "Row minimum height 40 · 48 · 52 · 64. xs for dense pickers, sm for settings rows with an icon tile, md for people, files and choices, lg for media rows. Opaque: row type and padding (xs ui-xs · sm ui-sm · md ui-dense · lg ui). Set on List; a row may override it.",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
             ]
           },
           "tone": {
@@ -32082,11 +32082,11 @@
             "required": false,
             "description": "ListRow prop, swipe actions. Controlled open state of the row."
           },
-          "size": {
+          "rowSize": {
             "type": "ListSize",
             "default": "md",
             "required": false,
-            "description": "Row minimum height 40 · 48 · 52 · 64. xs for dense pickers, sm for settings rows with an icon tile, md for people, files and choices, lg for media rows. Opaque: row type and padding (xs ui-xs · sm ui-sm · md ui-dense · lg ui). Set on List; a row may override it.",
+            "description": "List and ListRow prop. Row minimum height 40 · 48 · 52 · 64. xs for dense pickers, sm for settings rows with an icon tile, md for people, files and choices, lg for media rows. Opaque: row type and padding (xs ui-xs · sm ui-sm · md ui-dense · lg ui). Set on List; a row may override it.",
             "values": [
               "xs",
               "sm",
@@ -32184,7 +32184,7 @@
         }
       },
       "variants": {
-        "gap": {
+        "rowGap": {
           "values": [
             "auto",
             "none",
@@ -32195,7 +32195,17 @@
             "xl"
           ],
           "default": "auto",
-          "description": "Space between rows (D8). auto: rows touch with hairlines between; a token lays the rows out as a separated stack: none 0, xs 4, sm 8, md 12, lg 16, xl 24."
+          "description": "Space between the rows only; the heading keeps its own band and is never moved by it (D8). auto: rows touch with hairlines between; a token lays the rows out as a separated stack: none 0, xs 4, sm 8, md 12, lg 16, xl 24."
+        },
+        "rowSize": {
+          "values": [
+            "xs",
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md",
+          "description": "Row size: minimum height 40, 48, 52, 64."
         },
         "variant": {
           "values": [
@@ -32207,7 +32217,7 @@
             "ghost"
           ],
           "default": "grouped",
-          "description": "List surface. grouped (default, component-specific) = the inset-grouped surface: surface fill with the shadow-edge hairline (a status tone draws the edge in its -edge colour). opaque (component-specific, from AppendList) = the same fill with compact rows with a full-width top edge, the semibold heading and the add row (a status tone fills it with its -wash). subtle = the soft fill plus a 1px inside edge in the tone (neutral edge = border). soft = the tone wash fill (surface-muted for neutral), no edge; outline = no fill, the tone edge (border for neutral); ghost = no fill, no edge."
+          "description": "List surface. grouped (default, component-specific) = the inset-grouped surface: surface fill with the shadow-edge hairline (the hairline stays neutral whatever the tone). opaque (component-specific, from AppendList) = the same fill with compact rows with a full-width top edge, the semibold heading and the add row (a status tone fills it with its -wash). subtle = the soft fill plus a 1px inside edge in the tone (neutral edge = border). soft = the tone wash fill (surface-muted for neutral), no edge; outline = no fill, the tone edge (border for neutral); ghost = no fill, no edge."
         },
         "radius": {
           "values": [
@@ -32230,7 +32240,7 @@
             "info"
           ],
           "default": "neutral",
-          "description": "List: the colour of the surface edge (grouped, outline) or fill (soft, opaque), the selection marks and the held grip (neutral = ink). ListRow: the title colour; danger = a destructive row (put it alone in its own list)."
+          "description": "List: the colour of the surface edge (subtle, outline) or fill (subtle, soft, opaque; grouped keeps a neutral edge), the selection marks and the held grip (neutral = ink). ListRow: the title colour; danger = a destructive row (put it alone in its own list)."
         },
         "status": {
           "values": [
@@ -32240,15 +32250,6 @@
           "default": "idle",
           "description": "working = the agent is working on this row: shows a breathing status ring in the trailing cluster."
         }
-      },
-      "sizes": {
-        "values": [
-          "xs",
-          "sm",
-          "md",
-          "lg"
-        ],
-        "default": "md"
       },
       "parts": [
         {
@@ -32378,7 +32379,7 @@
         {
           "id": "grouped-list",
           "title": "Grouped list",
-          "code": "<ListGroup className=\"mx-auto max-w-440\">\n  <ListGroupHeading>Workspace</ListGroupHeading>\n  <List size=\"sm\">\n    <ListRow icon={<User />} tint=\"mint\" title=\"Account\" description=\"mina@orbit.co\" navigates href=\"#\" />\n    <ListRow icon={<Bell />} tint=\"mint\" title=\"Notifications\" value=\"Mentions only\" navigates href=\"#\" />\n    <ListRow\n      icon={<WandSparkles />} tint=\"amber\" title=\"Agent edits shared components\" description=\"Asks before changing instances\"\n      end={<Switch size=\"sm\" defaultChecked aria-label=\"Agent edits shared components\" />}\n    />\n    <ListRow icon={<KeyRound />} tint=\"slate\" title=\"Providers\" value=\"2 connected\" navigates href=\"#\" />\n  </List>\n  <ListGroupFooter>The agent never publishes without your approval.</ListGroupFooter>\n  <List size=\"sm\" className=\"mt-12\" aria-label=\"Danger zone\">\n    <ListRow tone=\"danger\" title=\"Leave workspace\" href=\"#\" />\n  </List>\n</ListGroup>"
+          "code": "<ListGroup className=\"mx-auto max-w-440\">\n  <ListGroupHeading>Workspace</ListGroupHeading>\n  <List rowSize=\"sm\">\n    <ListRow icon={<User />} tint=\"mint\" title=\"Account\" description=\"mina@orbit.co\" navigates href=\"#\" />\n    <ListRow icon={<Bell />} tint=\"mint\" title=\"Notifications\" value=\"Mentions only\" navigates href=\"#\" />\n    <ListRow\n      icon={<WandSparkles />} tint=\"amber\" title=\"Agent edits shared components\" description=\"Asks before changing instances\"\n      end={<Switch size=\"sm\" defaultChecked aria-label=\"Agent edits shared components\" />}\n    />\n    <ListRow icon={<KeyRound />} tint=\"slate\" title=\"Providers\" value=\"2 connected\" navigates href=\"#\" />\n  </List>\n  <ListGroupFooter>The agent never publishes without your approval.</ListGroupFooter>\n  <List rowSize=\"sm\" className=\"mt-12\" aria-label=\"Danger zone\">\n    <ListRow tone=\"danger\" title=\"Leave workspace\" href=\"#\" />\n  </List>\n</ListGroup>"
         },
         {
           "id": "avatar-list",
@@ -32388,12 +32389,12 @@
         {
           "id": "media-list",
           "title": "Media list",
-          "code": "const ThumbA = () => <span className=\"block size-full bg-linear-to-br from-category-green to-text-tertiary\" />;\n\nconst ThumbB = () => <span className=\"block size-full bg-linear-to-br from-category-yellow to-category-blue\" />;\n\nconst ThumbC = () => <span className=\"block size-full bg-linear-to-r from-category-green to-text-tertiary\" />;\n\n<List size=\"lg\" className=\"mx-auto max-w-480\">\n  <ListRow href=\"#\" thumb={<ThumbA />} title=\"Pricing / Desktop\" description=\"4 frames · Mina · 2m ago\" navigates />\n  <ListRow href=\"#\" thumb={<ThumbB />} duration=\"0:12\" title=\"Checkout prototype\" description=\"Recording · Jun · 1h ago\" navigates />\n  <ListRow\n    href=\"#\" thumb={<ThumbC />} title=\"Onboarding / iOS\" description=\"7 frames · Caustic · yesterday\"\n    end={<Badge tone=\"info\">Review</Badge>} navigates\n  />\n</List>"
+          "code": "const ThumbA = () => <span className=\"block size-full bg-linear-to-br from-category-green to-text-tertiary\" />;\n\nconst ThumbB = () => <span className=\"block size-full bg-linear-to-br from-category-yellow to-category-blue\" />;\n\nconst ThumbC = () => <span className=\"block size-full bg-linear-to-r from-category-green to-text-tertiary\" />;\n\n<List rowSize=\"lg\" className=\"mx-auto max-w-480\">\n  <ListRow href=\"#\" thumb={<ThumbA />} title=\"Pricing / Desktop\" description=\"4 frames · Mina · 2m ago\" navigates />\n  <ListRow href=\"#\" thumb={<ThumbB />} duration=\"0:12\" title=\"Checkout prototype\" description=\"Recording · Jun · 1h ago\" navigates />\n  <ListRow\n    href=\"#\" thumb={<ThumbC />} title=\"Onboarding / iOS\" description=\"7 frames · Caustic · yesterday\"\n    end={<Badge tone=\"info\">Review</Badge>} navigates\n  />\n</List>"
         },
         {
           "id": "section-header-in-a-list",
           "title": "Section header · in a list",
-          "code": "<div className=\"mx-auto grid w-full max-w-440 gap-20\">\n  <SectionHeader size=\"sm\" title=\"Today\" action={<Badge>3</Badge>} />\n  <List size=\"sm\" aria-label=\"Today\">\n    <ListRow href=\"#\" icon={<Frame />} tint=\"mint\" title=\"Pricing / Desktop\" description=\"Caustic applied spacing\" value=\"2:41\" navigates />\n    <ListRow href=\"#\" icon={<Component />} tint=\"iris\" title=\"Button / Primary\" description=\"Mina changed radius\" value=\"1:12\" navigates />\n  </List>\n  <SectionHeader\n    size=\"sm\" title=\"Earlier this week\" description=\"Restorable for 30 days.\"\n    action={<SectionHeaderLink href=\"#\" chevron={false}>Show all</SectionHeaderLink>}\n  />\n</div>"
+          "code": "<div className=\"mx-auto grid w-full max-w-440 gap-20\">\n  <SectionHeader size=\"sm\" title=\"Today\" action={<Badge>3</Badge>} />\n  <List rowSize=\"sm\" aria-label=\"Today\">\n    <ListRow href=\"#\" icon={<Frame />} tint=\"mint\" title=\"Pricing / Desktop\" description=\"Caustic applied spacing\" value=\"2:41\" navigates />\n    <ListRow href=\"#\" icon={<Component />} tint=\"iris\" title=\"Button / Primary\" description=\"Mina changed radius\" value=\"1:12\" navigates />\n  </List>\n  <SectionHeader\n    size=\"sm\" title=\"Earlier this week\" description=\"Restorable for 30 days.\"\n    action={<SectionHeaderLink href=\"#\" chevron={false}>Show all</SectionHeaderLink>}\n  />\n</div>"
         },
         {
           "id": "list-selection-selection-list",
@@ -32523,26 +32524,11 @@
             "xl"
           ]
         },
-        "gap": {
-          "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-          "default": "auto",
-          "required": false,
-          "description": "Space between the rows: auto (flush) or a gap token.",
-          "values": [
-            "auto",
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
-        },
         "size": {
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Row minimum height 32 · 36 · 44 · 48, inline padding 12 · 12 · 14 · 16 and type small (medium) · body · body · body (medium). Mono values keep mono.",
+          "description": "Whole-row size: minimum height 32 · 36 · 44 · 52, inline padding 12 · 12 · 14 · 16, the padding above and below the separator 4 · 6 · 8 · 12 and type small (medium) · body · body · body (medium). The separator spacing grows with the row. Mono values keep mono.",
           "values": [
             "xs",
             "sm",
@@ -32608,21 +32594,6 @@
             "required": false,
             "description": "Settings-page look: variant ghost unless set, radius none and no inline padding on the rows, so terms line up with the page content. Dividers stay."
           },
-          "gap": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"auto\"",
-            "default": "auto",
-            "required": false,
-            "description": "Space between the rows: auto (flush) or a gap token.",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "auto"
-            ]
-          },
           "radius": {
             "type": "BlockRadius2",
             "default": "md",
@@ -32641,7 +32612,7 @@
             "type": "ListDescriptionSize",
             "default": "md",
             "required": false,
-            "description": "Row minimum height 32 · 36 · 44 · 48, inline padding 12 · 12 · 14 · 16 and type small (medium) · body · body · body (medium). Mono values keep mono.",
+            "description": "Whole-row size: minimum height 32 · 36 · 44 · 52, inline padding 12 · 12 · 14 · 16, the padding above and below the separator 4 · 6 · 8 · 12 and type small (medium) · body · body · body (medium). The separator spacing grows with the row. Mono values keep mono.",
             "values": [
               "xs",
               "sm",
@@ -32751,19 +32722,6 @@
           ],
           "default": "md",
           "description": "Corner radius of the surface (BlockRadius2: a container takes no full corner, D8). Unset keeps md, as List."
-        },
-        "gap": {
-          "values": [
-            "auto",
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ],
-          "default": "auto",
-          "description": "Space between the rows (D8). auto keeps them flush, divided by the hairlines; a token adds that space: none 0, xs 4, sm 8, md 12, lg 16, xl 24."
         },
         "termWidth": {
           "values": [

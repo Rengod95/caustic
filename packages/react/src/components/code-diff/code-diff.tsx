@@ -118,7 +118,7 @@ export function CodeDiff({
     >
       <div data-slot="code-diff-header" className={codeDiffHeader()}>
         <span data-slot="code-diff-icon" aria-hidden="true" className={codeDiffIcon()}><FileCode /></span>
-        <span data-slot="code-diff-filename" className={codeDiffFilename()}>{filename}</span>
+        <span data-slot="code-diff-filename" title={typeof filename === 'string' ? filename : undefined} className={codeDiffFilename()}>{filename}</span>
         {add > 0 && <span data-slot="code-diff-stat-add" className={codeDiffStatAdd()}>+{add}</span>}
         {del > 0 && <span data-slot="code-diff-stat-del" className={codeDiffStatDel()}>−{del}</span>}
         {actions && (

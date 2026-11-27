@@ -6,7 +6,7 @@ import { useFlip } from '../../hooks/use-flip.ts';
 import { cn } from '../../lib/cn.ts';
 import { type BlockRadius2, type Gap2, type Size2, type Tone2 } from '../../lib/common-props.ts';
 import {
-  activityCallGlyphVariants, activityCallVariants, activityChevronVariants, activityLabelVariants, activityListVariants, activityOrbVariants,
+  activityCallGlyphVariants, activityCallVariants, activityChevronVariants, activityLabelVariants, activityListVariants, activityMetaVariants, activityNameVariants, activityOrbVariants,
   activityStepGlyphVariants, activityStepVariants, activityToggleVariants, activityTreeVariants, type ActivityVariant,
 } from './activity-tree.variants.ts';
 
@@ -32,6 +32,8 @@ export interface ActivityNode {
   running?: boolean;
   /** Calls only: the call failed; danger glyph and meta. */
   failed?: boolean;
+  /** Calls only: nesting depth, 1 (default) to 3. The arrow starts 6px right of the step glyph column at depth 1 and 6px further for each deeper level. */
+  depth?: 1 | 2 | 3;
   /** Calls only: the call matches no step; it stays in run order with the other calls, marked by the help glyph. */
   unassigned?: boolean;
 }
@@ -58,11 +60,9 @@ export interface ActivityTreeProps extends Omit<ComponentProps<'div'>, 'children
   variant?: ActivityVariant;
   /** Corner radius of the box (md by default). */
   radius?: BlockRadius2;
-  /** Row height and type: xs, sm, md (default) or lg. */
+  /** Row height, type and gap: xs 24 / caption, sm 24 / small, md 28 / body (default), lg 32 / prose with the larger mono name and end text. */
   size?: RowSize;
 }
-
-const metaClass = 'text-caption tabular-nums text-text-tertiary';
 
 /** The plan as a tree with tool calls attached to the step that made them. Read-only. */
 export function ActivityTree({
@@ -112,24 +112,24 @@ export function ActivityTree({
                 {n.collapsible
                   ? <button type="button" data-slot="activity-tree-toggle" aria-expanded={open} className={activityToggleVariants()} onClick={() => toggle(n)}>{label}<ChevronDown aria-hidden className={activityChevronVariants({ open })} /></button>
                   : label}
-                {n.meta != null && <span data-slot="activity-tree-meta" className={cn(metaClass, failed && 'text-danger-text')}>{n.meta}</span>}
+                {n.meta != null && <span data-slot="activity-tree-meta" className={cn(activityMetaVariants({ size }), failed && 'text-danger-text')}>{n.meta}</span>}
               </li>
             );
           }
           const glyph = <span data-slot="activity-tree-call-glyph" aria-hidden className={cn(activityCallGlyphVariants({ tone: boxTone, failed: n.failed }))}>{n.failed ? <CircleAlert /> : n.unassigned ? <CircleHelp /> : <CallArrow />}</span>;
-          const name = <span data-slot="activity-tree-name" className="font-mono text-code-sm text-text-secondary"><span className="sr-only">{n.failed ? `Tool call ${failedLabel.toLowerCase()}` : 'Tool call'}: </span>{n.label}</span>;
-          const meta = n.meta != null && <span data-slot="activity-tree-meta" className={cn(metaClass, n.failed && 'text-danger-text')}>{n.meta}</span>;
+          const name = <span data-slot="activity-tree-name" className={activityNameVariants({ size })}><span className="sr-only">{n.failed ? `Tool call ${failedLabel.toLowerCase()}` : 'Tool call'}: </span>{n.label}</span>;
+          const meta = n.meta != null && <span data-slot="activity-tree-meta" className={cn(activityMetaVariants({ size }), n.failed && 'text-danger-text')}>{n.meta}</span>;
           // An unassigned call is the same row as any call, in run order (owner 2026-10-27); only its slot and glyph differ.
           return n.unassigned
-            ? <li key={n.id} data-node-id={n.id} data-slot="activity-tree-unassigned" data-depth={1} className={activityCallVariants({ size, rise })}>{glyph}{name}{meta}</li>
-            : <li key={n.id} data-node-id={n.id} data-slot="activity-tree-call" data-depth={1} className={activityCallVariants({ size, rise })}>{glyph}{name}{meta}</li>;
+            ? <li key={n.id} data-node-id={n.id} data-slot="activity-tree-unassigned" data-depth={n.depth ?? 1} className={activityCallVariants({ size, rise, depth: n.depth ?? 1 })}>{glyph}{name}{meta}</li>
+            : <li key={n.id} data-node-id={n.id} data-slot="activity-tree-call" data-depth={n.depth ?? 1} className={activityCallVariants({ size, rise, depth: n.depth ?? 1 })}>{glyph}{name}{meta}</li>;
         })}
       </ul>
       {worker && (
         <div data-slot="activity-tree-worker" className={cn('flex items-center gap-8 rounded-md bg-bg-sunken px-10 py-8 text-small font-normal text-text', !workerAtMount && 'animate-rise')}>
           <span data-slot="activity-tree-worker-orb" aria-hidden className="inline-flex flex-none"><DotOrb state="working" tone="ink" kind="progress" size={12} live={busy} /></span>
           <b data-slot="activity-tree-worker-name" className="font-medium">{worker.name}</b>
-          {worker.meta != null && <span data-slot="activity-tree-worker-meta" className={cn('ml-auto', metaClass)}>{worker.meta}</span>}
+          {worker.meta != null && <span data-slot="activity-tree-worker-meta" className={cn('ml-auto', activityMetaVariants())}>{worker.meta}</span>}
         </div>
       )}
     </div>

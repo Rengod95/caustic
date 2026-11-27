@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { gap2Class, radius2Class, subtleEdgeClass } from '../../lib/common-props.ts';
+import { radius2Class, subtleEdgeClass } from '../../lib/common-props.ts';
 
 // Foundation 2.0 (D8). The inline surface is the List surface: a surface fill with a 1px inset border-subtle hairline, no
 // elevation, never glass (P1). The variant is the surface emphasis and the tone its colour (D8 2-1):
@@ -8,7 +8,7 @@ import { gap2Class, radius2Class, subtleEdgeClass } from '../../lib/common-props
 //   soft     soft face (neutral: surface-muted), no edge
 //   outline  surface with the hairline (hued: the tone edge); the default
 //   ghost    no fill or edge; the row dividers stay
-// gap is the space between the rows; auto keeps them flush, divided by the hairlines.
+// size grows the whole row (minimum height and the padding above and below its separator), not only the text.
 
 /** The surface. Its face and edge come from variant × tone; each combination sets one face and at most one edge. */
 export const listDescriptionVariants = cva('m-0 grid w-full overflow-hidden font-ui text-text', {
@@ -21,8 +21,6 @@ export const listDescriptionVariants = cva('m-0 grid w-full overflow-hidden font
       outline: 'bg-surface',
       ghost: 'bg-transparent',
     },
-    // Space between the rows (D8 gap). auto keeps them flush; the hairlines divide them.
-    gap: gap2Class,
     // The term column width (--cs-size-list-term, 140 by default). sm 96 · md 128 · lg 160, built from the space tokens.
     termWidth: {
       auto: '',
@@ -58,7 +56,7 @@ export const listDescriptionVariants = cva('m-0 grid w-full overflow-hidden font
     { variant: 'outline', tone: 'danger', className: subtleEdgeClass.danger },
     { variant: 'outline', tone: 'info', className: subtleEdgeClass.info },
   ],
-  defaultVariants: { tone: 'neutral', variant: 'outline', gap: 'auto', termWidth: 'auto', flush: false },
+  defaultVariants: { tone: 'neutral', variant: 'outline', termWidth: 'auto', flush: false },
 });
 
 /** Radius of the surface (BlockRadius2), applied after its classes. Unset keeps md, the List surface corner. */
@@ -67,7 +65,7 @@ export const listDescriptionFrameVariants = cva('', {
   defaultVariants: { radius: 'md' },
 });
 
-/** One term/value group; size steps the minimum height, the padding and the type (md = 44px / body, today). A hovered row
+/** One term/value group; size steps the minimum height, the padding around the separator and the type (md = 44px / body). A hovered row
  *  takes a full-width fill-hover band (owner 2026-10-28, A) so the eye keeps the term and its value together on a wide
  *  list; the surface clips the band at its corners. */
 export const listDescriptionRow = cva(
@@ -81,9 +79,9 @@ export const listDescriptionRow = cva(
     variants: {
       size: {
         xs: 'min-h-control-lg px-12 py-4 text-small font-medium',
-        sm: 'min-h-field-sm px-12 py-4 text-body',
-        md: 'min-h-field-lg px-14 py-6 text-body',
-        lg: 'min-h-control-2xl px-16 py-8 text-body font-medium',
+        sm: 'min-h-field-sm px-12 py-6 text-body',
+        md: 'min-h-field-lg px-14 py-8 text-body',
+        lg: 'min-h-list-row px-16 py-12 text-body font-medium',
       },
     },
     defaultVariants: { size: 'md' },

@@ -32,7 +32,7 @@ type ListSize = Exclude<Size2, 'xl'>;
 export type ListVariant = 'grouped' | 'opaque' | 'subtle' | 'soft' | 'outline' | 'ghost';
 
 interface ListCtx {
-  size: ListSize;
+  rowSize: ListSize;
   surface: Surface;
   tone: Tone2 | undefined;
   rowActions: ListRowActionsMode;
@@ -40,7 +40,7 @@ interface ListCtx {
   /** The first enabled choice: the tab stop of a single selection with nothing chosen. */
   firstValue: string | undefined;
 }
-const ListContext = createContext<ListCtx>({ size: 'md', surface: 'grouped', tone: undefined, rowActions: 'none', disabled: false, firstValue: undefined });
+const ListContext = createContext<ListCtx>({ rowSize: 'md', surface: 'grouped', tone: undefined, rowActions: 'none', disabled: false, firstValue: undefined });
 const SelectionContext = createContext<ListSelection | null>(null);
 const ReorderContext = createContext<ListReorder | null>(null);
 /** True for a row added after its list mounted: it rises in. The rows of the first paint do not. */
@@ -79,16 +79,16 @@ export function ListGroupFooter({ className, ...props }: ComponentProps<'div'>) 
 // ── List
 
 interface ListBaseProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
-  /** Row minimum height 40 · 48 · 52 · 64 (xs · sm · md · lg). A row may override it. Opaque: the row type and padding. */
-  size?: ListSize;
+  /** Row size: minimum height 40 · 48 · 52 · 64 (xs · sm · md · lg). A row may override it. Opaque: the row type and padding. */
+  rowSize?: ListSize;
   /** grouped (default) = the inset-grouped surface; opaque = the inspector collection; subtle, soft, outline, ghost change the surface. */
   variant?: ListVariant;
   /** Status colour of the surface edge or fill, the selection marks and the held grip. neutral (default) is ink. */
   tone?: Tone2;
   /** Corner radius of the surface. Default md. */
   radius?: BlockRadius2;
-  /** Space between rows (D8): auto (rows touch, hairlines between) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24, which lays the rows out as a separated stack. */
-  gap?: Gap2;
+  /** Space between rows only, never between the heading and the rows (D8): auto (rows touch, hairlines between) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24, which lays the rows out as a separated stack. */
+  rowGap?: Gap2;
   /** Caption inside the surface above the rows; also the accessible name. */
   heading?: ReactNode;
   /** Count, meta or one IconButton xs at the end of the heading. */
@@ -158,7 +158,7 @@ const rowText = (title: ReactNode) => (typeof title === 'string' ? title : undef
  */
 export function List(props: ListProps) {
   const {
-    size = 'md', tone, variant, radius, gap = 'auto', heading, headingEnd, headingBand = false, dividers = true, 'aria-label': ariaLabel, disabled = false,
+    rowSize = 'md', tone, variant, radius, rowGap = 'auto', heading, headingEnd, headingBand = false, dividers = true, 'aria-label': ariaLabel, disabled = false,
     selectionMode = 'none', indicator = 'check', value, defaultValue, onValueChange, selection: selectionProp,
     reorderable = false, order, defaultOrder, onReorder, numbered = false, reorder: reorderProp, rowActions = 'none',
     handleLabel, instructions, announce, className, children, onKeyDown, ref, ...rest
@@ -240,31 +240,31 @@ export function List(props: ListProps) {
   const surfaceVariant: ListVariant = variant ?? 'grouped';
 
   return (
-    <ListContext.Provider value={{ size, surface, tone, rowActions: actionsMode, disabled, firstValue }}>
+    <ListContext.Provider value={{ rowSize, surface, tone, rowActions: actionsMode, disabled, firstValue }}>
       <SelectionContext.Provider value={selection}>
         <ReorderContext.Provider value={reorder}>
           <div
-            ref={setRoot} data-slot="list" data-size={size} data-variant={surfaceVariant} data-dividers={dividers ? undefined : 'false'}
+            ref={setRoot} data-slot="list" data-size={rowSize} data-variant={surfaceVariant} data-dividers={dividers ? undefined : 'false'}
             data-selection={selection?.mode} data-indicator={selection?.mode === 'single' ? selection.indicator : undefined}
             data-pointer-drag={reorder?.drag ? '' : undefined} data-settling={reorder?.settling ? '' : undefined}
             role={selection ? (selection.mode === 'single' ? 'radiogroup' : 'group') : undefined}
             aria-labelledby={selection && heading != null ? headingId : undefined} aria-label={selection && heading == null ? ariaLabel : undefined}
             className={cn(
-              listVariants({ tone, variant: surfaceVariant, radius }), surface === 'opaque' && listOpaqueVariants({ size }),
-              listBehaviourVariants({ marks, grip: marks }), listDividersVariants({ dividers }), gap !== 'auto' && cn('grid', gap2Class[gap]), className,
+              listVariants({ tone, variant: surfaceVariant, radius }), surface === 'opaque' && listOpaqueVariants({ rowSize }),
+              listBehaviourVariants({ marks, grip: marks }), listDividersVariants({ dividers }), className,
             )}
             onKeyDown={(e: KeyboardEvent<HTMLDivElement>) => { onKeyDown?.(e); selection?.onKeyDown(e); }}
             {...rest}
           >
             {heading != null && (
-              <div data-slot="list-heading" data-band={headingBand || undefined} className={cn(listHeadingVariants({ surface, size, band: headingBand }))}>
+              <div data-slot="list-heading" data-band={headingBand || undefined} className={cn(listHeadingVariants({ surface, rowSize, band: headingBand }))}>
                 <span data-slot="list-heading-title" id={headingId} className={listHeadingTitleVariants()}>{heading}</span>
                 {headingEnd != null && <span data-slot="list-heading-end" className={listHeadingEndVariants({ surface })}>{headingEnd}</span>}
               </div>
             )}
             <ul
               data-slot="list-items" role="list" aria-labelledby={heading != null ? headingId : undefined} aria-label={heading != null ? undefined : ariaLabel}
-              className={listItemsVariants()}
+              className={cn(listItemsVariants(), rowGap !== 'auto' && cn('grid', gap2Class[rowGap]))}
             >
               {shown.map(drawEntry)}
             </ul>
@@ -280,8 +280,8 @@ export function List(props: ListProps) {
 // ── Row
 
 export interface ListRowProps extends Omit<ComponentProps<'li'>, 'title' | 'onClick' | 'value'> {
-  /** Row minimum height 40 · 48 · 52 · 64; defaults to the list size. */
-  size?: ListSize;
+  /** Row size, minimum height 40 · 48 · 52 · 64; defaults to the list rowSize. */
+  rowSize?: ListSize;
   /** Colour family of the title (danger = a destructive row). */
   tone?: Tone2;
   /** working = the agent is working on this row (the orb). */
@@ -333,7 +333,7 @@ export interface ListRowProps extends Omit<ComponentProps<'li'>, 'title' | 'onCl
  * asChild; a choice in a selection list; draggable in a reorderable list; with actions in a rowActions list.
  */
 export function ListRow({
-  size, tone, status, title, description, icon, tint, leading, thumb, duration, value, end, navigates = false, href, asChild = false,
+  rowSize: rowSizeProp, tone, status, title, description, icon, tint, leading, thumb, duration, value, end, navigates = false, href, asChild = false,
   onClick, itemValue, disabled: disabledProp = false, dragging = false, actions, onAction, open, defaultOpen, onOpenChange,
   className, children, style, onKeyDown, ref, ...props
 }: ListRowProps) {
@@ -353,7 +353,7 @@ export function ListRow({
   useLayoutEffect(() => {
     if (leaving && rowEl.current) return playRowPresence(rowEl.current, 'exit', () => leaveRef.current?.());
   }, [leaving]);
-  const rowSize = size ?? list.size;
+  const rowSize = rowSizeProp ?? list.rowSize;
   const uid = useId();
   const titleId = `${uid}-title`;
   const descId = `${uid}-desc`;
@@ -412,7 +412,7 @@ export function ListRow({
   // Opaque: the compact collection row (the former AppendList row).
   if (list.surface === 'opaque') {
     return (
-      <li data-slot="list-row" {...common} data-lead="none" ref={setRow} className={cn(listOpaqueRowVariants({ size: rowSize, enter }), className)} style={style} onKeyDown={keyDown} {...props}>
+      <li data-slot="list-row" {...common} data-lead="none" ref={setRow} className={cn(listOpaqueRowVariants({ rowSize, enter }), className)} style={style} onKeyDown={keyDown} {...props}>
         {trigger}
         {icon != null ? <span data-slot="list-glyph" aria-hidden className={listGlyphVariants({ tone: list.tone })}>{icon}</span> : (leading ?? <span aria-hidden />)}
         <span data-slot="list-text" className={listInlineTextVariants()}>
@@ -478,7 +478,7 @@ export function ListRow({
         data-dragging={lifted || undefined} data-follow={held || undefined}
         ref={setRow} style={rowStyle} onKeyDown={keyDown}
         className={cn(
-          listRowVariants({ size: rowSize, tone, status, reorder: !!moving, actions: actionsMode, enter }), !swipe && listRowBoxVariants({ size: rowSize }),
+          listRowVariants({ rowSize, tone, status, reorder: !!moving, actions: actionsMode, enter }), !swipe && listRowBoxVariants({ rowSize }),
           listLeadVariants({ lead: kind }), className,
         )}
         {...props}
@@ -487,7 +487,7 @@ export function ListRow({
         {swipe ? (
           <>
             <ListRowTray />
-            <div data-slot="list-body" {...ra.bodyProps} className={cn(listRowBoxVariants({ size: rowSize }), listBodyVariants())}>
+            <div data-slot="list-body" {...ra.bodyProps} className={cn(listRowBoxVariants({ rowSize }), listBodyVariants())}>
               {content}
             </div>
           </>
@@ -595,7 +595,7 @@ export function ListAddRow({ onAdd, className, children, ...props }: ListAddRowP
   const list = useContext(ListContext);
   return (
     <li data-slot="list-add-row" data-flip-id="add">
-      <button type="button" data-slot="list-add" className={cn(listAddVariants({ surface: list.surface, size: list.size }), className)} onClick={onAdd} {...props}>
+      <button type="button" data-slot="list-add" className={cn(listAddVariants({ surface: list.surface, rowSize: list.rowSize }), className)} onClick={onAdd} {...props}>
         <Plus aria-hidden />
         {children}
       </button>

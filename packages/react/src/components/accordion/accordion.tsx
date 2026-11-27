@@ -12,7 +12,7 @@ import {
 
 /** flush = hairline rows; separated = one card per item; solid, subtle, soft, outline, ghost = cards in that emphasis. */
 export type AccordionVariant = 'flush' | 'separated' | Variant2;
-/** Header row sizes: xs 28, sm 32, md 48, lg 48 with larger type. */
+/** Header row sizes: xs 28, sm 32, md 44, lg 48 with larger type. */
 export type AccordionSize = Exclude<Size2, 'xl'>;
 
 interface AccordionLook {
@@ -43,7 +43,7 @@ export interface AccordionProps extends Omit<ComponentProps<'div'>, 'defaultValu
   radius?: BlockRadius2;
   /** Item elevation. Unset keeps none. */
   shadow?: Shadow2;
-  /** Header row height and type: xs 28 · sm 32 · md 48 (default) · lg 48 with larger type. */
+  /** Header row height and type: xs 28 · sm 32 · md 44 (default) · lg 48 with larger type. */
   size?: AccordionSize;
   /** Space between the items: auto (8 on cards, none on flush rows) or a gap token. */
   gap?: Gap2;

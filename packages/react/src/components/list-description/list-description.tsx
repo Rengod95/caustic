@@ -2,13 +2,13 @@
 import { Copy } from '../../icons/index.ts';
 import { createContext, useContext, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Gap2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Tone2, Variant2 } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
   listDescriptionAction, listDescriptionFrameVariants, listDescriptionRow, listDescriptionTerm, listDescriptionValue, listDescriptionValueText, listDescriptionVariants,
 } from './list-description.variants.ts';
 
-/** Row scale: minimum height 32 · 36 · 44 · 48 (xs · sm · md · lg). */
+/** Row scale: minimum height 32 · 36 · 44 · 52 (xs · sm · md · lg). */
 export type ListDescriptionSize = 'xs' | 'sm' | 'md' | 'lg';
 
 /** The list size, read by its rows. */
@@ -34,10 +34,8 @@ export interface ListDescriptionProps extends ComponentProps<'dl'> {
   variant?: Variant2;
   /** Corner radius of the surface; unset keeps md. */
   radius?: BlockRadius2;
-  /** Row minimum height and type. */
+  /** Whole-row size: minimum height, the padding above and below the separator, and the type. */
   size?: ListDescriptionSize;
-  /** Space between the rows; auto keeps them flush. */
-  gap?: Gap2;
   /** Width of the term column: auto (140, default), sm 96, md 128, lg 160. */
   termWidth?: 'auto' | 'sm' | 'md' | 'lg';
   /**
@@ -52,10 +50,10 @@ export interface ListDescriptionProps extends ComponentProps<'dl'> {
 /**
  * Label and value pairs on the grouped surface. Compose with ListDescriptionRow.
  */
-export function ListDescription({ tone, variant, radius, size, gap, termWidth, flush = false, className, children, ...props }: ListDescriptionProps) {
+export function ListDescription({ tone, variant, radius, size, termWidth, flush = false, className, children, ...props }: ListDescriptionProps) {
   return (
     <SizeContext.Provider value={size}>
-      <dl data-slot="list-description" className={cn(listDescriptionVariants({ tone, variant: variant ?? (flush ? 'ghost' : undefined), gap, termWidth, flush }), listDescriptionFrameVariants({ radius: radius ?? (flush ? 'none' : undefined) }), className)} {...props}>
+      <dl data-slot="list-description" className={cn(listDescriptionVariants({ tone, variant: variant ?? (flush ? 'ghost' : undefined), termWidth, flush }), listDescriptionFrameVariants({ radius: radius ?? (flush ? 'none' : undefined) }), className)} {...props}>
         {children}
       </dl>
     </SizeContext.Provider>

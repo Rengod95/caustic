@@ -16,7 +16,7 @@ export const listGroupFooterVariants = cva('px-14 pb-2 font-ui text-small text-t
  * (the former AppendList): the same fill with compact rows, a semibold heading, rows with a full-width top edge and an add row;
  * a status tone fills it with the tone wash. subtle = the soft fill plus a 1px inside edge in the tone (border for neutral);
  * soft = the tone wash fill (surface-muted for neutral), no edge; outline = no
- * fill, the tone edge (border for neutral); ghost = no fill or edge. On grouped a status tone draws the edge in its -edge colour.
+ * fill, the tone edge (border for neutral); ghost = no fill or edge. grouped keeps its neutral hairline whatever the tone.
  * radius replaces the md corner. Unset keeps all of this.
  */
 export const listVariants = cva(
@@ -39,10 +39,6 @@ export const listVariants = cva(
       radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
     },
     compoundVariants: [
-      { variant: 'grouped', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)] [--list-edge:var(--cs-color-success-edge)]' },
-      { variant: 'grouped', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)] [--list-edge:var(--cs-color-warning-edge)]' },
-      { variant: 'grouped', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] [--list-edge:var(--cs-color-danger-edge)]' },
-      { variant: 'grouped', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)] [--list-edge:var(--cs-color-info-edge)]' },
       { variant: 'opaque', tone: 'success', className: 'bg-success-wash' },
       { variant: 'opaque', tone: 'warning', className: 'bg-warning-wash' },
       { variant: 'opaque', tone: 'danger', className: 'bg-danger-wash' },
@@ -80,8 +76,8 @@ export const listDividersVariants = cva('', {
 
 /** The opaque surface steps its type with the list size (md = ui-dense, the former AppendList). */
 export const listOpaqueVariants = cva('', {
-  variants: { size: { xs: 'text-caption', sm: 'text-small font-medium', md: 'text-body', lg: 'text-body' } },
-  defaultVariants: { size: 'md' },
+  variants: { rowSize: { xs: 'text-caption', sm: 'text-small font-medium', md: 'text-body', lg: 'text-body' } },
+  defaultVariants: { rowSize: 'md' },
 });
 
 /**
@@ -123,18 +119,18 @@ export const listHeadingVariants = cva('flex items-center justify-between font-u
       ],
       opaque: 'px-12 font-semibold text-text',
     },
-    size: { xs: '', sm: '', md: '', lg: '' },
+    rowSize: { xs: '', sm: '', md: '', lg: '' },
     band: { true: 'rounded-t-[inherit] bg-bg-sunken', false: '' },
   },
   compoundVariants: [
-    { surface: 'opaque', size: 'xs', className: 'py-6 text-caption' },
-    { surface: 'opaque', size: 'sm', className: 'py-8 text-small font-medium' },
-    { surface: 'opaque', size: 'md', className: 'py-10 text-body' },
-    { surface: 'opaque', size: 'lg', className: 'py-12 text-body' },
+    { surface: 'opaque', rowSize: 'xs', className: 'py-6 text-caption' },
+    { surface: 'opaque', rowSize: 'sm', className: 'py-8 text-small font-medium' },
+    { surface: 'opaque', rowSize: 'md', className: 'py-10 text-body' },
+    { surface: 'opaque', rowSize: 'lg', className: 'py-12 text-body' },
     // The opaque band's fill would cover the inset hairline: it redraws the edge on its top and sides.
     { surface: 'opaque', band: true, className: 'shadow-[inset_0_1px_0_var(--list-edge,transparent),inset_1px_0_0_var(--list-edge,transparent),inset_-1px_0_0_var(--list-edge,transparent)]' },
   ],
-  defaultVariants: { surface: 'grouped', size: 'md', band: false },
+  defaultVariants: { surface: 'grouped', rowSize: 'md', band: false },
 });
 
 /** The heading text; truncates so a long title never pushes the end content out. */
@@ -178,7 +174,7 @@ export const listRowVariants = cva(
   ],
   {
     variants: {
-      size: { xs: '', sm: '', md: '', lg: '' },
+      rowSize: { xs: '', sm: '', md: '', lg: '' },
       // The row tone colours the title (listTitleVariants).
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       status: { idle: '', working: '' },
@@ -190,14 +186,14 @@ export const listRowVariants = cva(
       },
       actions: { none: '', hover: 'hover:bg-fill-hover', swipe: 'overflow-hidden before:z-20' },
     },
-    defaultVariants: { size: 'md', tone: 'neutral', status: 'idle', reorder: false, actions: 'none', enter: false },
+    defaultVariants: { rowSize: 'md', tone: 'neutral', status: 'idle', reorder: false, actions: 'none', enter: false },
   },
 );
 
 /** The row box: flex, 12 gap, 14 / 8 padding, minimum height by size. On the li, or on the sliding body of a swipe row. */
 export const listRowBoxVariants = cva('flex items-center gap-12 px-14 py-8', {
-  variants: { size: { xs: 'min-h-row-xl', sm: 'min-h-control-2xl', md: 'min-h-list-row', lg: 'min-h-64' } },
-  defaultVariants: { size: 'md' },
+  variants: { rowSize: { xs: 'min-h-row-xl', sm: 'min-h-control-2xl', md: 'min-h-list-row', lg: 'min-h-64' } },
+  defaultVariants: { rowSize: 'md' },
 });
 
 /**
@@ -214,10 +210,10 @@ export const listOpaqueRowVariants = cva(
   'relative grid grid-cols-[auto_1fr_auto] items-center gap-8 border-t border-border-subtle px-12 text-text transition-[background-color] duration-quick ease-standard hover:bg-fill-hover data-[state=closed]:pointer-events-none',
   {
     variants: {
-      size: { xs: 'py-4 text-caption', sm: 'py-4 text-small font-medium', md: 'py-6 text-body', lg: 'py-8 text-body' },
+      rowSize: { xs: 'py-4 text-caption', sm: 'py-4 text-small font-medium', md: 'py-6 text-body', lg: 'py-8 text-body' },
       enter: { true: '', false: '' },
     },
-    defaultVariants: { size: 'md', enter: false },
+    defaultVariants: { rowSize: 'md', enter: false },
   },
 );
 
@@ -431,19 +427,19 @@ export const listAddVariants = cva(
   {
     variants: {
       surface: { grouped: 'px-14 text-body font-medium', opaque: 'px-12' },
-      size: { xs: '', sm: '', md: '', lg: '' },
+      rowSize: { xs: '', sm: '', md: '', lg: '' },
     },
     compoundVariants: [
-      { surface: 'opaque', size: 'xs', className: 'py-6 text-caption' },
-      { surface: 'opaque', size: 'sm', className: 'py-8 text-small font-medium' },
-      { surface: 'opaque', size: 'md', className: 'py-10 text-body' },
-      { surface: 'opaque', size: 'lg', className: 'py-10 text-body' },
-      { surface: 'grouped', size: 'xs', className: 'min-h-row-xl' },
-      { surface: 'grouped', size: 'sm', className: 'min-h-control-2xl' },
-      { surface: 'grouped', size: 'md', className: 'min-h-list-row' },
-      { surface: 'grouped', size: 'lg', className: 'min-h-64' },
+      { surface: 'opaque', rowSize: 'xs', className: 'py-6 text-caption' },
+      { surface: 'opaque', rowSize: 'sm', className: 'py-8 text-small font-medium' },
+      { surface: 'opaque', rowSize: 'md', className: 'py-10 text-body' },
+      { surface: 'opaque', rowSize: 'lg', className: 'py-10 text-body' },
+      { surface: 'grouped', rowSize: 'xs', className: 'min-h-row-xl' },
+      { surface: 'grouped', rowSize: 'sm', className: 'min-h-control-2xl' },
+      { surface: 'grouped', rowSize: 'md', className: 'min-h-list-row' },
+      { surface: 'grouped', rowSize: 'lg', className: 'min-h-64' },
     ],
-    defaultVariants: { surface: 'grouped', size: 'md' },
+    defaultVariants: { surface: 'grouped', rowSize: 'md' },
   },
 );
 
