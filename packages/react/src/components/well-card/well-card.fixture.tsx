@@ -37,7 +37,7 @@ function Usage(props: WellCardProps) {
 
 export default defineFixture({
   id: 'well-card',
-  frame: children => <div className="w-320 bg-surface">{children}</div>,
+  frame: children => <div className="w-320 max-w-full bg-surface">{children}</div>,
   render: props => <Usage {...(props as WellCardProps)} />,
   examples: {
     // The three variants: the shell and the panel take opposite faces.

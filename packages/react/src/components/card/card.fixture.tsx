@@ -79,7 +79,7 @@ function CaseCard(props: CaseProps) {
 
 export default defineFixture({
   id: 'card',
-  frame: children => <div className="w-320 bg-surface">{children}</div>,
+  frame: children => <div className="w-320 max-w-full bg-surface">{children}</div>,
   render: props => <CaseCard {...(props as CaseProps)} />,
   examples: {
     'header-variations': () => (

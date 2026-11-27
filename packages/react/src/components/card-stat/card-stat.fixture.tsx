@@ -8,7 +8,7 @@ const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(-
 
 export default defineFixture({
   id: 'card-stat',
-  frame: children => <div className="w-320 bg-bg p-16">{children}</div>,
+  frame: children => <div className="w-320 max-w-full bg-bg p-16">{children}</div>,
   render: props => {
     const p = props as Partial<CardStatProps>;
     return (
