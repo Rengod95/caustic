@@ -6,7 +6,7 @@ import {
   type ComponentProps, type KeyboardEvent, type MouseEvent, type ReactElement, type ReactNode,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Shadow2, Tone2 } from '../../lib/common-props.ts';
+import { radius2Class, type BlockRadius2, type Shadow2, type Tone2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { Input, type InputProps } from '../input/input.tsx';
 import type { FieldSize } from '../input/input.variants.ts';
@@ -47,8 +47,8 @@ export function ComboboxOption(_props: ComboboxOptionProps): null { return null;
 export type ComboboxVariant = 'outline' | 'soft' | 'sunken';
 
 /**
- * The field the user sees takes tone, variant and size: the search Input (inline mode, outline by default) or the
- * PickerTrigger (popup mode). The floating listbox or panel takes radius and shadow; the field is flat.
+ * The field the user sees takes tone, variant, size and radius: the search Input (inline mode, outline by default) or the
+ * PickerTrigger (popup mode). The floating listbox or panel takes radius and shadow too; the field is flat.
  */
 export interface ComboboxProps
   extends Omit<InputProps, 'value' | 'defaultValue' | 'onChange' | 'onValueChange' | 'children' | 'size' | 'prefix' | 'suffix' | 'tone' | 'variant' | 'radius' | 'shadow' | 'width'> {
@@ -58,7 +58,7 @@ export interface ComboboxProps
   variant?: ComboboxVariant | undefined;
   /** Field height 32 · 36 · 40 · 44 (xs · sm · md · lg). Default md. */
   size?: FieldSize | undefined;
-  /** Corner of the floating listbox or panel: md (default) through xl, or none, xs, sm. Not the field. */
+  /** Corner of the field (the search Input or the popup trigger) and of the floating listbox or panel: md (default) through xl, or none, xs, sm. */
   radius?: BlockRadius2 | undefined;
   /** Elevation of the floating listbox or panel: md (default), sm, lg or none. Not the field. */
   shadow?: Shadow2 | undefined;
@@ -96,8 +96,6 @@ export interface ComboboxProps
   /** popup mode: the selection holds several values; the trigger shows mixedLabel and no option is chosen. */
   mixed?: boolean | undefined;
   mixedLabel?: string | undefined;
-  /** popup mode: a write is in flight; the trigger stays focusable (aria-busy) but does not open. */
-  reserved?: boolean | undefined;
   /** Defaults to a case-insensitive substring match of the label (and a text description). */
   filter?: (label: string, query: string) => boolean;
   /** Shown when nothing matches. */
@@ -169,7 +167,7 @@ function pickerVariant(variant: ComboboxVariant | undefined): 'outline' | 'soft'
 /** Chooses from a long list by typing. A search Input filters a thick-glass listbox, in place of the field (inline) or in a panel a trigger opens (popup). */
 export function Combobox({
   mode = 'inline', value, defaultValue, inputValue, defaultInputValue, open, defaultOpen, options, groups, renderOption, footer, trigger, triggerContent, triggerLabel,
-  searchLabel, popupLabel, popupWidth = 'md', mixed = false, mixedLabel, reserved = false, filter, emptyMessage, listLabel, resultsLabel, inline = false, selected,
+  searchLabel, popupLabel, popupWidth = 'md', mixed = false, mixedLabel, filter, emptyMessage, listLabel, resultsLabel, inline = false, selected,
   onValueChange, onInputValueChange, onOpenChange, tone, variant, radius, shadow, size, disabled, placeholder, className, children, onKeyDown, onFocus, onBlur,
   'aria-label': ariaLabel, ...props
 }: ComboboxProps) {
@@ -201,7 +199,7 @@ export function Combobox({
   const matches = sections.flatMap(s => s.options);
   const all = [...declared, ...(groups ?? []).flatMap(g => g.options)];
   const chosenOption = mixed ? undefined : all.find(o => o.value === val && val !== '');
-  const blocked = disabled === true || reserved;
+  const blocked = disabled === true;
   const panelOnly = popup && trigger === null;
 
   const auto = (inline || focused) && text !== '';
@@ -324,6 +322,7 @@ export function Combobox({
               <Input
                 prefix={<Search aria-hidden className="size-icon-sm" />} autoComplete="off" aria-label={ariaLabel}
                 tone={tone} variant={variant} size={size} disabled={disabled} placeholder={placeholder}
+                containerClassName={radius ? radius2Class[radius] : undefined}
                 role="combobox" aria-expanded={showList} aria-controls={showList ? listId : undefined} aria-autocomplete="list"
                 aria-activedescendant={showList && active >= 0 ? optionId(active) : undefined}
                 value={text}
@@ -362,8 +361,8 @@ export function Combobox({
     <PickerTrigger
       ref={triggerRef} data-slot="combobox-trigger" indicator="dropdown" aria-haspopup="dialog"
       aria-label={triggerLabel ? triggerLabel(shownLabel) : ariaLabel} aria-controls={wanted ? `${listId}-panel` : undefined}
-      tone={tone} variant={pickerVariant(variant)} size={size}
-      open={wanted} disabled={disabled} data-mixed={mixed || undefined} data-reserved={reserved || undefined} aria-busy={reserved || undefined}
+      tone={tone} variant={pickerVariant(variant)} size={size} radius={radius}
+      open={wanted} disabled={disabled} data-mixed={mixed || undefined}
       className={comboboxTriggerVariants()}
       onClick={inline ? () => setOpen(!wanted) : undefined}
       onKeyDown={e => { if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !wanted && !blocked) { e.preventDefault(); setOpen(true); } }}

@@ -24,7 +24,7 @@ export default defineFixture({
       <div className={edgeStage}>
         <div data-slot="dialog-overlay" aria-hidden className="absolute inset-0 bg-scrim" />
         <Dialog
-          inline defaultOpen title="Filters" showClose closeLabel="Close"
+          inline defaultOpen title="Filters" description="Narrow the list by component." showClose closeLabel="Close"
           footer={<><Button variant="ghost" size="sm">Reset</Button><Button size="sm">Apply</Button></>}
           {...props}
         >
@@ -94,7 +94,30 @@ export default defineFixture({
         </div>
       </>
     ),
-    // Former Modal "alert-dialog": kind="alert", danger icon tile, no body, outcome-named buttons.
+    // Edge placements: the header stays at the top, the body scrolls, the footer stays at the bottom.
+    'edge-right': () => (
+      <div className={edgeStage}>
+        <div data-slot="dialog-overlay" aria-hidden className="absolute inset-0 bg-scrim" />
+        <Dialog
+          inline defaultOpen placement="right" title="Filters" description="Narrow the list by component." showClose closeLabel="Close"
+          footer={<><Button variant="ghost" size="sm">Reset</Button><Button size="sm">Apply</Button></>}
+        >
+          {['Components', 'Tokens', 'Icons', 'Patterns', 'Motion', 'Layout', 'Forms', 'Overlays'].map(name => <p key={name} className="text-body text-text-secondary">{name}</p>)}
+        </Dialog>
+      </div>
+    ),
+    'edge-bottom': () => (
+      <div className={edgeStage}>
+        <div data-slot="dialog-overlay" aria-hidden className="absolute inset-0 bg-scrim" />
+        <Dialog
+          inline defaultOpen placement="bottom" title="Filters" description="Narrow the list by component." showClose closeLabel="Close"
+          footer={<><Button variant="ghost" size="sm">Reset</Button><Button size="sm">Apply</Button></>}
+        >
+          <p className="text-body text-text-secondary">Components</p>
+        </Dialog>
+      </div>
+    ),
+    // Confirm case (replaces the removed ConfirmDialog). Former Modal "alert-dialog": kind="alert", danger icon tile, no body, outcome-named buttons.
     'modal-alert-dialog': () => (
       <div className={stage}>
         <Dialog

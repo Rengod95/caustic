@@ -95,6 +95,10 @@ export const comboboxPanelVariants = cva('flex min-w-0 flex-col', {
     // In place the panel enters once it mounts (it is conditionally mounted, so it has no exit).
     inline: { true: 'max-w-full justify-self-center animate-enter enter-scale origin-top', false: 'z-60 max-h-(--radix-popover-content-available-height) overflow-y-auto' },
   },
+  compoundVariants: [
+    // In place there is no Radix trigger variable: the panel follows the width of the combobox, which is the trigger's.
+    { width: 'trigger', inline: true, className: 'w-full' },
+  ],
   defaultVariants: { width: 'md', inline: false },
 });
 

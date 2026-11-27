@@ -2,12 +2,12 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { radius2Class, shadow2Class, subtleEdgeClass, type Size2 } from '../../lib/common-props.ts';
 
 // The toolbar is one opaque capsule (FOUNDATION 깊이: no glass, no translucent fill). Each variant value is one class set,
-// so no two classes set the same property. A status tone takes the edge or wash of the value; neutral is the plain capsule.
-//   solid   (default) raised fill (surface-raised) with the height shadow; a status tone adds a 1px status edge (popover).
-//   subtle  soft face (surface-muted) with a 1px inside edge (border, or the status edge); the face needs a boundary.
-//   soft    soft face (surface-muted, or the status wash).
-//   outline raised fill with a 1px edge (border, or the status edge).
-//   ghost   transparent, no shadow (the items float on the canvas). A ghost has no surface, so tone has no effect.
+// so no two classes set the same property. The capsule has no status tone.
+//   solid   (default) raised fill (surface-raised) with the height shadow.
+//   subtle  soft face (surface-muted) with a 1px inside edge (border); the face needs a boundary.
+//   soft    soft face (surface-muted).
+//   outline raised fill with a 1px edge (border).
+//   ghost   transparent, no shadow (the items float on the canvas). 
 // Popover and menu draw a ghost panel raised; a toolbar ghost stays open on purpose, so its items float on the canvas.
 
 /** The bar sizes: 2.0 sizes without xl. */
@@ -17,7 +17,7 @@ export type FloatingBarSize = Exclude<Size2, 'xl'>;
 const raised = 'bg-surface-raised [--cs-color-surface:var(--color-surface-raised)]';
 const face = 'bg-surface-muted [--cs-color-surface:var(--color-surface-muted)]';
 
-// Common props: size, tone, variant, radius, shadow, orientation. The elevation is one class from the shadow axis.
+// Common props: size, variant, radius, shadow, orientation. The elevation is one class from the shadow axis.
 export const floatingBarVariants = cva(
   'animate-enter enter-scale inline-flex items-center gap-2',
   {
@@ -29,33 +29,16 @@ export const floatingBarVariants = cva(
         lg: 'p-4',
       },
       orientation: { horizontal: '', vertical: 'flex-col' },
-      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       variant: { solid: raised, subtle: '', soft: '', outline: raised, ghost: 'bg-transparent' },
       radius: radius2Class,
       shadow: shadow2Class,
     },
     compoundVariants: [
-      { variant: 'solid', tone: 'success', className: 'outline outline-1 -outline-offset-1 outline-success-edge' },
-      { variant: 'solid', tone: 'warning', className: 'outline outline-1 -outline-offset-1 outline-warning-edge' },
-      { variant: 'solid', tone: 'danger', className: 'outline outline-1 -outline-offset-1 outline-danger-edge' },
-      { variant: 'solid', tone: 'info', className: 'outline outline-1 -outline-offset-1 outline-info-edge' },
-      { variant: 'soft', tone: 'neutral', className: face },
-      { variant: 'soft', tone: 'success', className: 'bg-success-wash [--cs-color-surface:var(--color-success-wash)]' },
-      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash [--cs-color-surface:var(--color-warning-wash)]' },
-      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash [--cs-color-surface:var(--color-danger-wash)]' },
-      { variant: 'soft', tone: 'info', className: 'bg-info-wash [--cs-color-surface:var(--color-info-wash)]' },
-      { variant: 'subtle', tone: 'neutral', className: `${face} ${subtleEdgeClass.neutral}` },
-      { variant: 'subtle', tone: 'success', className: `bg-success-wash [--cs-color-surface:var(--color-success-wash)] ${subtleEdgeClass.success}` },
-      { variant: 'subtle', tone: 'warning', className: `bg-warning-wash [--cs-color-surface:var(--color-warning-wash)] ${subtleEdgeClass.warning}` },
-      { variant: 'subtle', tone: 'danger', className: `bg-danger-wash [--cs-color-surface:var(--color-danger-wash)] ${subtleEdgeClass.danger}` },
-      { variant: 'subtle', tone: 'info', className: `bg-info-wash [--cs-color-surface:var(--color-info-wash)] ${subtleEdgeClass.info}` },
-      { variant: 'outline', tone: 'neutral', className: 'outline outline-1 -outline-offset-1 outline-border' },
-      { variant: 'outline', tone: 'success', className: 'outline outline-1 -outline-offset-1 outline-success-edge' },
-      { variant: 'outline', tone: 'warning', className: 'outline outline-1 -outline-offset-1 outline-warning-edge' },
-      { variant: 'outline', tone: 'danger', className: 'outline outline-1 -outline-offset-1 outline-danger-edge' },
-      { variant: 'outline', tone: 'info', className: 'outline outline-1 -outline-offset-1 outline-info-edge' },
+      { variant: 'soft', className: face },
+      { variant: 'subtle', className: `${face} ${subtleEdgeClass.neutral}` },
+      { variant: 'outline', className: 'outline outline-1 -outline-offset-1 outline-border' },
     ],
-    defaultVariants: { size: 'lg', orientation: 'horizontal', tone: 'neutral', variant: 'solid', radius: 'md', shadow: 'md' },
+    defaultVariants: { size: 'lg', orientation: 'horizontal', variant: 'solid', radius: 'md', shadow: 'md' },
   },
 );
 

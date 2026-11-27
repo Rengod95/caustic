@@ -1,7 +1,7 @@
 'use client';
 import { createContext, useContext, useEffect, useRef, type ComponentProps, type FocusEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Shadow2, Variant2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { IconEmphasisProvider } from '../../icons/index.ts';
 import {
@@ -19,8 +19,6 @@ export interface FloatingBarProps extends Omit<ComponentProps<'div'>, 'aria-labe
   label: string;
   /** Item size 34, 30, 28, 24 (lg, md, sm, xs); capsule padding 4 (2 at xs); icon 16, 14, 14, 12. */
   size?: FloatingBarSize | undefined;
-  /** Status colour: a 1px edge (solid, outline), a wash (soft) or a wash with an edge (subtle). ghost has no surface, so tone does not apply. */
-  tone?: Tone2 | undefined;
   /** solid (default) = raised fill with the height shadow; subtle = soft face with a 1px inside edge; soft = soft face; outline = raised fill with a 1px edge; ghost = transparent, no shadow. */
   variant?: Variant2 | undefined;
   /** Corner radius of the capsule; the items keep their own corner. Default md, the 14px toolbar corner. */
@@ -33,7 +31,7 @@ export interface FloatingBarProps extends Omit<ComponentProps<'div'>, 'aria-labe
 }
 
 /** A capsule toolbar floating over the canvas. Compose with FloatingBarGroup, FloatingBarItem and FloatingBarSeparator. */
-export function FloatingBar({ label, size = 'lg', orientation = 'horizontal', tone, variant, radius, shadow, className, children, onKeyDown, onFocus, ...props }: FloatingBarProps) {
+export function FloatingBar({ label, size = 'lg', orientation = 'horizontal', variant, radius, shadow, className, children, onKeyDown, onFocus, ...props }: FloatingBarProps) {
   const ref = useRef<HTMLDivElement>(null);
   const stop = useRef<HTMLElement | null>(null);
 
@@ -77,7 +75,7 @@ export function FloatingBar({ label, size = 'lg', orientation = 'horizontal', to
         role="toolbar"
         aria-label={label}
         aria-orientation={orientation}
-        className={cn(floatingBarVariants({ size, orientation, tone, variant, radius, shadow: elevation }), className)}
+        className={cn(floatingBarVariants({ size, orientation, variant, radius, shadow: elevation }), className)}
         onKeyDown={handleKeyDown}
         onFocus={handleFocus}
         {...props}

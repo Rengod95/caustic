@@ -26,14 +26,14 @@ const blockRadiusClass: Record<BlockRadius2, string> = {
   none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl',
 };
 
-/** CopyLine well: min height by field size, 12 inline padding at the start, 4 at the end (the copy button sits inside). */
+/** CopyLine well: min height by field size, 12 inline padding at the start, 8 at the end (the copy button sits inside). */
 export const copyLineVariants = cva('flex min-w-0 items-center gap-8 font-ui text-text', {
   variants: {
     size: {
-      xs: 'min-h-field-xs ps-12 pe-4',
-      sm: 'min-h-field-sm ps-12 pe-4',
-      md: 'min-h-field-md ps-12 pe-4',
-      lg: 'min-h-field-lg ps-12 pe-4',
+      xs: 'min-h-field-xs ps-12 pe-8',
+      sm: 'min-h-field-sm ps-12 pe-8',
+      md: 'min-h-field-md ps-12 pe-8',
+      lg: 'min-h-field-lg ps-12 pe-8',
     },
     variant: wellFace,
     radius: radius2Class,
@@ -69,15 +69,15 @@ export const codeBlockFrameVariants = cva('relative min-w-0 font-ui text-text', 
   defaultVariants: { variant: 'soft', radius: 'md' },
 });
 
-/** CodeBlock code area: padding by size, 36px kept clear at the end for the floating copy button. The height limit is the
+/** CodeBlock code area: padding by size, 40px kept clear at the end for the floating copy button. The height limit is the
  *  --copy-line-max-h custom property, set inline from the maxHeight prop (CSS custom properties only, as D8 requires). */
 export const codeBlockTextVariants = cva('m-0 max-h-(--copy-line-max-h) overflow-auto rounded-xs font-mono text-text outline-none focus-visible:shadow-focus', {
   variants: {
     size: {
-      xs: 'p-8 pe-36 text-code-sm',
-      sm: 'p-10 pe-36 text-code-sm',
-      md: 'p-12 pe-36 text-code',
-      lg: 'p-16 pe-36 text-code',
+      xs: 'p-8 pe-40 text-code-sm',
+      sm: 'p-10 pe-40 text-code-sm',
+      md: 'p-12 pe-40 text-code',
+      lg: 'p-16 pe-40 text-code',
     },
     wrap: {
       true: 'whitespace-pre-wrap break-words',
