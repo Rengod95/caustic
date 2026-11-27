@@ -133,3 +133,12 @@ FOUNDATION 2.0은 `agent` 상태 색과 `shadow-glow-agent`를 없앤다. Fresne
 | `apps/desktop/src/views/pages/shared/stacked-bar.tsx` | `bg-agent-solid` |
 
 Caustic 컴포넌트 안의 `agent` 톤은 3단계에서 컴포넌트를 다시 만들 때 함께 걷어 낸다.
+
+## 검토 4차 (수정)
+- `well-card`: 모서리가 이상해 보인 원인은 docs 틀(`frame`)이 사각형 `bg-surface`를 껍데기 뒤에 깔아 둥근 모서리 밖이 흰 네모로 보인 것이다. 틀의 배경을 지웠다. `variant="surface"`일 때 안쪽 패널의 테두리(`shadow-edge`)를 없앴다. soft와 outline은 패널 테두리를 유지한다.
+- `app-tile`: `menu`, `menuLabel`, `menuOpen`, `onMenuOpenChange`와 우클릭 메뉴 연결을 모두 지웠다. 메뉴 열림은 Menu가 관리한다. `trailing`을 면(face) 밖 오른쪽 위로 옮겼고, 호출부가 `trailing={<Menu …/>}`로 Menu를 넣는다.
+- `checkbox`: 체크가 그려지지 않는 것처럼 보이던 `drawn-check`(클립 방식, 거의 150ms에 끝나는 급한 곡선)를 `stroke-dashoffset`(1에서 0, 280ms) 방식으로 바꿨다. `kbd`는 글자 크기와 아이콘 크기를 맞췄다(11/12/13/15px). `lg`는 글자를 `prose`(15)로 올렸다.
+- `choice-tiles`: `tone`을 모든 곳에서 지웠다. 제목은 굵게(semibold, text), 부제는 한 단계 작게(text-tertiary), 둘 사이 간격은 3px(lg는 4px)이다. 글자는 크기마다 한 단계씩 올렸다(제목/부제 xs 12/11, sm 13/11, md 15/12, lg 17/13).
+- `number-field`: 가로 안쪽 여백을 Input과 같게 했다(xs 10, sm 10, md 12, lg 14 + 값 칸 2px).
+- `sheet`: `placement="bottom"`의 손잡이 위쪽 여백을 줄였다(손잡이 8에서 6, 높이 5에서 4, 머리글 위 여백 14에서 8). 가운데 Dialog는 그대로다.
+- `card-stat`: 스파크라인(선과 면)을 얇은 알약 막대로 바꿨다. 막대는 중립(muted)이고 마지막 막대만 ink다. tone은 변화량(delta)에만 쓴다.

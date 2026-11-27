@@ -33,13 +33,13 @@ const SourceTiles = (props: P) => (
 export default defineFixture({
   id: 'choice-tiles',
   // Cases: the export formats in a 400px column.
-  render: props => <div className="w-400"><FormatTiles {...(props as P)} /></div>,
+  render: props => <div className="w-400 max-w-full"><FormatTiles {...(props as P)} /></div>,
   examples: {
     // Border or fill: outline (default) draws an edge on every tile; soft fills them with surface-muted and no edge. The chosen
     // tile inverts in both; the last grid turns the corner check on (check). The icon tiles are a separate grid: every tile of
     // one grid takes the same glyph layout.
     'choice-tiles-fill': () => (
-      <div className="grid w-400 gap-16">
+      <div className="grid w-400 max-w-full gap-16">
         <FormatTiles />
         <FormatTiles variant="soft" />
         <SourceTiles variant="soft" />

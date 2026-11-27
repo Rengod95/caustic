@@ -9,7 +9,7 @@ export default defineSpec({
   role: 'checkbox',
   slots: [
     { name: 'root', el: 'button', role: 'checkbox', description: '20px box by default (size lg; owner 2026-10-27 asked for 1–2px more than the former 18px md).' },
-    { name: 'indicator', el: 'span', parent: 'root', description: 'Check mark or mixed dash. The check is drawn in over 220ms when the user checks the box; a box that starts checked shows it whole. Instant under reduced motion. The mixed dash pops in.' },
+    { name: 'indicator', el: 'span', parent: 'root', description: 'Check mark or mixed dash. The check is drawn in over 280ms (the stroke dash offset runs 1 to 0) when the user checks the box; a box that starts checked shows it whole. Instant under reduced motion. The mixed dash pops in.' },
   ],
   variants: {
     tone: { values: ['neutral', 'success', 'warning', 'danger', 'info'], default: 'neutral', description: 'Colour of the checked and mixed box. neutral is ink, the default; the status tones colour the box only. The unchecked box is the same in every tone.' },

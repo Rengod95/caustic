@@ -1,7 +1,8 @@
 /* Drawn check (`drawn-check.tsx`). The check is 1em square by default. Callers set the size with className.
    The size sits in the components layer, so a utility such as `size-icon-sm` (utilities layer) overrides it.
-   The stroke reveals left to right with a clip-path, not a dash, because a non-scaling stroke ignores pathLength.
-   The path runs from x 4 to x 20 on the 24-unit grid. The clip opens from 88% to fully open, so the round caps of any stroke width stay in view. */
+   The stroke draws itself: the path has pathLength 1, so one dash as long as the path slides in by stroke-dashoffset
+   from 1 to 0. The ease starts slowly enough that the first part of the stroke is seen, and the opacity ramp keeps the
+   round cap from showing as a dot before the stroke starts. */
 @layer components {
   .drawn-check {
     width: 1em;
@@ -9,29 +10,39 @@
     flex: none;
   }
 
-  .drawn-check[data-draw="true"] {
-    animation: drawn-check-draw 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  .drawn-check path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .drawn-check[data-draw="true"] path {
+    animation: drawn-check-draw 280ms cubic-bezier(0.4, 0, 0.2, 1) both;
   }
 
   /* Reduced motion: the finished check shows at once */
   @media (prefers-reduced-motion: reduce) {
-    .drawn-check[data-draw="true"] {
+    .drawn-check[data-draw="true"] path {
       animation: none;
     }
   }
 
-  :root[data-motion="reduce"] .drawn-check[data-draw="true"] {
+  :root[data-motion="reduce"] .drawn-check[data-draw="true"] path {
     animation: none;
   }
 }
 
 @keyframes drawn-check-draw {
   from {
-    clip-path: inset(0 88% 0 0);
+    stroke-dashoffset: 1;
+    opacity: 0;
   }
 
-  /* Ends fully open, so a thick stroke (the checkbox draws 3) keeps its round end cap. */
+  8% {
+    opacity: 1;
+  }
+
   to {
-    clip-path: inset(0 0 0 0);
+    stroke-dashoffset: 0;
+    opacity: 1;
   }
 }

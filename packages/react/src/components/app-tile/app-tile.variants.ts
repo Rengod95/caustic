@@ -1,14 +1,14 @@
 import { cva } from 'class-variance-authority';
 
-// App tile: the plugin tile of a launcher grid. One tile is one target; a menu sits beside it, not inside it.
+// App tile: the plugin tile of a launcher grid. One tile is one target; the trailing slot (a Menu, a badge) sits beside it, not inside it.
 // The face is the card surface with the 1px inside line (shadow-edge); hover and press lay the fill overlays over it.
 const OVERLAY_HOVER = 'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]';
 const OVERLAY_PRESSED = 'active:bg-[image:linear-gradient(var(--cs-color-fill-pressed),var(--cs-color-fill-pressed))]';
 
-/** The wrapper: positions the corner menu over the tile. */
+/** The wrapper: positions the trailing slot over the tile. */
 export const appTileRoot = 'relative min-w-0 font-ui';
 
-/** The tile target: glyph row, name, two-line description. The end padding of the glyph row leaves room for the menu. */
+/** The tile target: glyph row, name, two-line description. */
 export const appTileFace = cva([
   'grid h-full min-h-132 w-full min-w-0 content-start gap-16 rounded-lg bg-surface p-16 text-left no-underline shadow-edge outline-none',
   'cursor-pointer transition-[box-shadow,background-color] duration-quick ease-out focus-visible:shadow-focus',
@@ -16,7 +16,7 @@ export const appTileFace = cva([
   OVERLAY_PRESSED,
 ]);
 
-/** The glyph row: the glyph at the start, the trailing slot at the end. `pr-32` keeps them clear of the corner menu. */
+/** The glyph row: the glyph at the start. */
 export const appTileHead = 'flex min-w-0 items-center gap-12';
 
 /** The glyph box: a 36px rounded square, the glyph 18px centred in it. A muted tile dims the ink. */
@@ -25,8 +25,8 @@ export const appTileGlyph = cva('inline-flex size-card-tile flex-none items-cent
   defaultVariants: { muted: false },
 });
 
-/** The trailing slot: free content at the end of the glyph row. */
-export const appTileTrailing = 'ml-auto flex flex-none items-center gap-8';
+/** The trailing slot: free content at the top right, as high as the glyph box (36) so an xs control sits on the glyph row's centre. Outside the tile target; the box passes clicks through, its children take them. */
+export const appTileTrailing = 'pointer-events-none absolute right-12 top-16 flex h-card-tile items-center gap-8 [&>*]:pointer-events-auto';
 
 /** Title and description: a tight 2px stack (CardHeading's gap), well apart from the glyph row above. */
 export const appTileText = 'grid min-w-0 gap-2';
@@ -41,5 +41,3 @@ export const appTileDescription = 'line-clamp-2 font-ui text-body text-text-seco
 /** The meta slot: a free line under the description, tertiary small text. */
 export const appTileMeta = 'flex min-w-0 items-center gap-6 font-ui text-small text-text-tertiary';
 
-/** The menu box: as high as the glyph box (36) so the xs button sits on the glyph row's centre. Outside the tile target. */
-export const appTileMenu = 'absolute right-12 top-16 flex h-card-tile items-center';

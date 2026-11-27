@@ -88,7 +88,7 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 ## display.metric: Show a number that matters, with its trend or context.
 
-- CardStat (card-stat): Show one KPI: a label, a large value, a coloured change with a note and an optional sparkline.
+- CardStat (card-stat): Show one KPI: a label, a large value, a coloured change with a note and an optional row of slim bars with the last one highlighted.
 - ContextAnalytics (context-analytics): Show how much of the model context window a session uses, per round and by what fills it.
 
 ## display.data: Show structured data: tables, token values, graphs, diffs.
@@ -139,7 +139,7 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 ## navigation.local: Move between views, pages or sections inside one area.
 
-- AppTile (app-tile): A tile card for one app, plugin or link: glyph, name, two-line description; the whole tile is the target. Free trailing and meta slots, optional corner menu.
+- AppTile (app-tile): A tile card for one app, plugin or link: glyph, name, two-line description. Free trailing slot (put a Menu there) and meta slot.
 - Breadcrumb (breadcrumb): Show where the current page sits in a hierarchy, with links back up to its ancestors.
 - FoundationToolbar (foundation-toolbar): The dock of a token workspace: switch families of views, pick a domain and reach add and host actions.
 - ListNavigation (list-navigation): A sidebar column of nav items, canvas pages or agent sessions, with groups, counts and nesting.

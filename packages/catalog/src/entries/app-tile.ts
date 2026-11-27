@@ -2,7 +2,7 @@ import { defineEntry } from '../schema.ts';
 
 export default defineEntry({
   id: 'app-tile',
-  intent: 'A tile card for one app, plugin or link: glyph, name, two-line description; the whole tile is the target. Free trailing and meta slots, optional corner menu.',
+  intent: 'A tile card for one app, plugin or link: glyph, name, two-line description. Free trailing slot (put a Menu there) and meta slot.',
   roles: ['navigation.local'],
   alsoFits: ['collection.list', 'display.status'],
   placement: ['page', 'stage'],
@@ -13,7 +13,7 @@ export default defineEntry({
     { id: 'choice-group', when: 'pressing the tile selects it among options instead of leaving' },
   ],
   guidance: [
-    'Put actions in the corner menu; nothing else interactive goes inside the tile.',
+    'Put actions in a Menu in the trailing slot; the Menu owns its open state. Nothing interactive goes inside the tile target.',
     'Put marks and status in the trailing and meta slots, and say the state in text as well as colour.',
   ],
 });

@@ -9,7 +9,7 @@ export default defineSpec({
   description: 'One draft / commit model for every value field: the headless useCommittedValue hook (number-field/use-committed-value.ts, exported from the package) holds the draft, the release commit, empty, read-only and invalid reporting; parse and formatValue replace the format\'s parser and formatter. NumberStepper shares this model; the field takes the field family heights (32 · 36 · 40 · 44).',
   role: null,
   slots: [
-    { name: 'root', el: 'div', description: 'Field box at 32 · 36 · 40 · 44 (the field family), radius md; owns the focus ring.' },
+    { name: 'root', el: 'div', description: 'Field box at 32 · 36 · 40 · 44 (the field family), radius md; owns the focus ring. Its horizontal inset is the same as Input at each size (xs 10, sm 10, md 12, lg 14) with a 6px gap between label, prefix, value and suffix; the control keeps the same 2px as Input; the label and the affixes carry none.' },
     { name: 'label', el: 'span', parent: 'root', required: false, description: 'Optional scrub handle (ew-resize).' },
     { name: 'control', el: 'input', parent: 'root', role: 'textbox', description: 'Bare input, tabular numbers.' },
     { name: 'prefix', el: 'span', parent: 'root', required: false, description: 'Leading content after the label: text or an icon (16px). Nothing by default.' },
@@ -59,10 +59,10 @@ export default defineSpec({
     onPreviewChange: { payload: 'number | null', when: 'commitMode release only: a scrub drag moves the value (one step per 2px) without committing; null when the drag ends or Escape cancels it. onValueChange follows once, on release, when the value changed.' },
     onValueChange: { payload: 'number', when: 'a step, scrub or committed edit changes the value' } },
   styles: [
-    { slot: 'root', expect: { bg: 'bg-sunken', radius: 'md', height: 'field-md' }, note: 'The default soft field is the sunken well with no edge at rest. The field corner is md at every size.' },
-    { slot: 'root', when: { size: 'xs' }, expect: { height: 'field-xs' } },
-    { slot: 'root', when: { size: 'sm' }, expect: { height: 'field-sm' } },
-    { slot: 'root', when: { size: 'lg' }, expect: { height: 'field-lg' } },
+    { slot: 'root', expect: { bg: 'bg-sunken', radius: 'md', height: 'field-md', padX: 12, gap: 6 }, note: 'The default soft field is the sunken well with no edge at rest. The field corner is md at every size.' },
+    { slot: 'root', when: { size: 'xs' }, expect: { height: 'field-xs', padX: 10 } },
+    { slot: 'root', when: { size: 'sm' }, expect: { height: 'field-sm', padX: 10 } },
+    { slot: 'root', when: { size: 'lg' }, expect: { height: 'field-lg', padX: 14 } },
     { slot: 'control', when: { size: 'lg' }, expect: { text: 'prose' } },
     { slot: 'control', when: { size: 'xs' }, expect: { text: 'small', weight: 500 } },
     { slot: 'root', when: { variant: 'soft', tone: 'success' }, expect: { bg: 'success-wash' } },

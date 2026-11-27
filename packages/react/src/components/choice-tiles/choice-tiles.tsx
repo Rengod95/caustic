@@ -2,7 +2,7 @@
 import { Check } from '../../icons/index.ts';
 import { createContext, useContext, useRef, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Gap2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Gap2, Shadow2, Variant2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { choiceTilesCheckVariants, choiceTilesDescriptionVariants, choiceTilesIconVariants, choiceTilesItemVariants, choiceTilesVariants, type ChoiceTilesSelection } from './choice-tiles.variants.ts';
 
@@ -17,7 +17,6 @@ interface Ctx {
   select: (v: string) => void;
   disabled: boolean;
   check: boolean;
-  tone: Tone2 | undefined;
   variant: Variant2 | undefined;
   radius: BlockRadius2 | undefined;
   shadow: Shadow2 | undefined;
@@ -26,12 +25,11 @@ interface Ctx {
 }
 const TilesCtx = createContext<Ctx>({
   type: 'single', value: '', select: () => {}, disabled: false, check: false,
-  tone: undefined, variant: undefined, radius: undefined, shadow: undefined, size: undefined, selection: 'invert',
+  variant: undefined, radius: undefined, shadow: undefined, size: undefined, selection: 'invert',
 });
 
 /**
- * Common props (lib/common-props.ts) style every tile, unset = the tile default: variant = the tile face (outline), tone =
- * the status face (neutral), size = height and type (md), radius = corners (md), shadow = elevation (none).
+ * Common props (lib/common-props.ts) style every tile, unset = the tile default: variant = the tile face (outline), size = height and type (md), radius = corners (md), shadow = elevation (none).
  */
 export interface ChoiceTilesProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'dir'> {
   /** single = a radiogroup (one value) · multiple = a group of checkboxes (a list of values). */
@@ -43,10 +41,8 @@ export interface ChoiceTilesProps extends Omit<ComponentProps<'div'>, 'defaultVa
   disabled?: boolean;
   /** Space between tiles: auto (6) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24. */
   gap?: Gap2;
-  /** Colour of a tile's status face; under selection tint, of the chosen face too. neutral is ink. */
-  tone?: Tone2;
   variant?: Variant2;
-  /** How the chosen tile is marked. invert (default): an ink face with paper text. tint: a soft tone face with a stronger edge. */
+  /** How the chosen tile is marked. invert (default): an ink face with paper text. tint: a soft wash with a stronger edge. */
   selection?: ChoiceTilesSelection;
   /** Equal columns (default 4). */
   columns?: Columns;
@@ -62,7 +58,7 @@ const ARROWS: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft:
 /** One or several choices from a short set, as a grid of equal tiles that invert when chosen. One radiogroup (or checkbox group) with roving focus. */
 export function ChoiceTiles({
   type = 'single', value, defaultValue, onValueChange, disabled = false, columns = '4', check = false, gap,
-  tone, variant, radius, shadow, size, selection = 'invert', className, onKeyDown, children, ...props
+  variant, radius, shadow, size, selection = 'invert', className, onKeyDown, children, ...props
 }: ChoiceTilesProps) {
   const [current, setCurrent] = useControllableState<string | string[]>({ value, defaultValue: defaultValue ?? (type === 'single' ? '' : []), onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
@@ -86,7 +82,7 @@ export function ChoiceTiles({
     if (next?.dataset.value !== undefined) setCurrent(next.dataset.value);
   };
   return (
-    <TilesCtx.Provider value={{ type, value: current, select, disabled, check, tone, variant, radius, shadow, size, selection }}>
+    <TilesCtx.Provider value={{ type, value: current, select, disabled, check, variant, radius, shadow, size, selection }}>
       <div
         ref={ref} role={type === 'single' ? 'radiogroup' : 'group'} aria-disabled={disabled || undefined}
         data-slot="choice-tiles" data-type={type} data-columns={columns}
@@ -121,7 +117,7 @@ export function ChoiceTilesItem({ value, title, description, icon, disabled, cla
     <button
       type="button" data-slot="choice-tiles-item" data-value={value} disabled={off} tabIndex={tabIndex}
       role={multiple ? 'checkbox' : 'radio'} aria-checked={checked} data-state={checked ? 'checked' : 'unchecked'}
-      className={cn(choiceTilesItemVariants({ glyph: icon != null, tone: ctx.tone, variant: ctx.variant, radius: ctx.radius, shadow: ctx.shadow, size: ctx.size, selection: ctx.selection }), className)}
+      className={cn(choiceTilesItemVariants({ glyph: icon != null, variant: ctx.variant, radius: ctx.radius, shadow: ctx.shadow, size: ctx.size, selection: ctx.selection }), className)}
       onClick={choose} {...props}
     >
       {icon != null && <span data-slot="choice-tiles-icon" aria-hidden="true" className={choiceTilesIconVariants()}>{icon}</span>}
