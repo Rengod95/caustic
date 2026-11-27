@@ -10,11 +10,13 @@
 - `cn`, `ToneScope` 같은 공용 도구는 컴포넌트가 아니어서 세지 않는다.
 - 4단계 컴포넌트 12개(`caption`부터 `shimmer-text`까지)는 아직 `@caustic/react`로 import되지 않는다. Fresnel 제품 화면이 같은 기능을 사본으로 쓰므로, 4단계에서 Caustic으로 옮기는 대상으로 보고 active에 넣었다(근거: Fresnel `docs/review/design-system/shared-components.md`, `settings.md`, `convo.md`). `shimmer-text`의 에이전트 빛 정의는 아직 정해지지 않았다(Fresnel `README.md` 5절 Q1, Q2).
 
-## active (55개)
+## active (57개)
 
 Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단계(12개 추가)에서 2.0 토큰으로 옮기고 기준 그림을 다시 승인한다.
 
-`accordion`, `activity-tree`, `agent-request`, `alert`, `badge`, `button`, `caption`, `card`, `card-stat`, `checkbox`, `chip`, `choice-group`, `code-diff`, `combobox`, `context-analytics`, `copy-line`, `dialog`, `empty-state`, `field`, `floating-bar`, `icon-button`, `input`, `kbd`, `list`, `list-description`, `list-navigation`, `list-row-button`, `menu`, `message`, `meter`, `number-field`, `popover`, `progress`, `radio-group`, `screen-header`, `scroll-area`, `section-header`, `segmented-control`, `select`, `settings-list`, `sheet`, `shimmer-text`, `side-panel`, `skeleton`, `status-dot`, `stepper`, `switch`, `table`, `tabs`, `tag-input`, `textarea`, `timeline`, `toast`, `tooltip`, `zoom-control`
+2026-11-27 카드 분리: Card 하나가 맡던 역할을 나눠 `app-tile`(플러그인 타일, 메뉴가 타일 밖 형제)과 `notice-card`(제목, 한 문장, 닫기, 동작 줄의 알림 카드)를 active에 더했다(55개에서 57개). 둘 다 Card 컴포넌트가 아니라 카드 면 토큰 위에 만든다.
+
+`accordion`, `activity-tree`, `agent-request`, `alert`, `app-tile`, `badge`, `button`, `caption`, `card`, `card-stat`, `checkbox`, `chip`, `choice-group`, `code-diff`, `combobox`, `context-analytics`, `copy-line`, `dialog`, `empty-state`, `field`, `floating-bar`, `icon-button`, `input`, `kbd`, `list`, `list-description`, `list-navigation`, `list-row-button`, `menu`, `message`, `meter`, `notice-card`, `number-field`, `popover`, `progress`, `radio-group`, `screen-header`, `scroll-area`, `section-header`, `segmented-control`, `select`, `settings-list`, `sheet`, `shimmer-text`, `side-panel`, `skeleton`, `status-dot`, `stepper`, `switch`, `table`, `tabs`, `tag-input`, `textarea`, `timeline`, `toast`, `tooltip`, `zoom-control`
 
 ## 뺀 컴포넌트 (2026-11-27 검토)
 

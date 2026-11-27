@@ -10,6 +10,7 @@ import aliasChain from './components/alias-chain/alias-chain.fixture.tsx';
 import alignmentPad from './components/alignment-pad/alignment-pad.fixture.tsx';
 import angleDial from './components/angle-dial/angle-dial.fixture.tsx';
 import appShell from './components/app-shell/app-shell.fixture.tsx';
+import appTile from './components/app-tile/app-tile.fixture.tsx';
 import autoLayout from './components/auto-layout/auto-layout.fixture.tsx';
 import avatar from './components/avatar/avatar.fixture.tsx';
 import badge from './components/badge/badge.fixture.tsx';
@@ -78,6 +79,7 @@ import message from './components/message/message.fixture.tsx';
 import meter from './components/meter/meter.fixture.tsx';
 import motionTimeline from './components/motion-timeline/motion-timeline.fixture.tsx';
 import nodeGraph from './components/node-graph/node-graph.fixture.tsx';
+import noticeCard from './components/notice-card/notice-card.fixture.tsx';
 import numberField from './components/number-field/number-field.fixture.tsx';
 import otpInput from './components/otp-input/otp-input.fixture.tsx';
 import pagination from './components/pagination/pagination.fixture.tsx';
@@ -138,6 +140,7 @@ export const fixtures: Record<string, Fixture> = {
   'alignment-pad': alignmentPad,
   'angle-dial': angleDial,
   'app-shell': appShell,
+  'app-tile': appTile,
   'auto-layout': autoLayout,
   'avatar': avatar,
   'badge': badge,
@@ -206,6 +209,7 @@ export const fixtures: Record<string, Fixture> = {
   'meter': meter,
   'motion-timeline': motionTimeline,
   'node-graph': nodeGraph,
+  'notice-card': noticeCard,
   'number-field': numberField,
   'otp-input': otpInput,
   'pagination': pagination,

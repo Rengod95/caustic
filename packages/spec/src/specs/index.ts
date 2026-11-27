@@ -10,6 +10,7 @@ import aliasChain from './alias-chain.spec.ts';
 import alignmentPad from './alignment-pad.spec.ts';
 import angleDial from './angle-dial.spec.ts';
 import appShell from './app-shell.spec.ts';
+import appTile from './app-tile.spec.ts';
 import autoLayout from './auto-layout.spec.ts';
 import avatar from './avatar.spec.ts';
 import badge from './badge.spec.ts';
@@ -78,6 +79,7 @@ import message from './message.spec.ts';
 import meter from './meter.spec.ts';
 import motionTimeline from './motion-timeline.spec.ts';
 import nodeGraph from './node-graph.spec.ts';
+import noticeCard from './notice-card.spec.ts';
 import numberField from './number-field.spec.ts';
 import otpInput from './otp-input.spec.ts';
 import pagination from './pagination.spec.ts';
@@ -138,6 +140,7 @@ export const registry: Record<string, SpecInput> = {
   'alignment-pad': alignmentPad,
   'angle-dial': angleDial,
   'app-shell': appShell,
+  'app-tile': appTile,
   'auto-layout': autoLayout,
   'avatar': avatar,
   'badge': badge,
@@ -206,6 +209,7 @@ export const registry: Record<string, SpecInput> = {
   'meter': meter,
   'motion-timeline': motionTimeline,
   'node-graph': nodeGraph,
+  'notice-card': noticeCard,
   'number-field': numberField,
   'otp-input': otpInput,
   'pagination': pagination,
