@@ -16,6 +16,7 @@ export default defineConfig({
     alias: [
       { find: /^@caustic\/react$/, replacement: pkg('react/src/index.ts') },
       { find: /^@caustic\/react\/styles\.css$/, replacement: pkg('react/src/styles.css') },
+      { find: /^@caustic\/react\/icons$/, replacement: pkg('react/src/icons/index.ts') },
       { find: /^@caustic\/spec$/, replacement: pkg('spec/src/index.ts') },
       { find: /^@caustic\/spec\/all$/, replacement: pkg('spec/src/all.ts') },
       { find: /^@caustic\/tokens\/tokens$/, replacement: pkg('tokens/dist/tokens.mjs') },

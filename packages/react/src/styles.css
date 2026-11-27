@@ -5,7 +5,8 @@
 @import "@caustic/tokens/theme.css";
 @import "./icons/drawn-check.css";
 @source "./components";
-/* effects (shimmer-text, dot-orb) spell their classes in .tsx files outside components/: without this line Tailwind never emits them */
+/* effects (shimmer-text) and icons (dot-orb, drawn-check, kind-glyph) spell their classes in .tsx files outside components/: without this line Tailwind never emits them */
 @source "./effects";
+@source "./icons";
 /* the common props (lib/common-props.ts) map radius and shadow to classes no component may spell out itself */
 @source "./lib";

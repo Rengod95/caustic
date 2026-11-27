@@ -2,6 +2,7 @@ import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import tokens from '@caustic/tokens/tokens';
 import contrast from '@caustic/tokens/contrast';
 import { Badge, Button, Input, SegmentedControl, SegmentedControlItem, Table, type TableColumn, type TableRow } from '@caustic/react';
+import { CATEGORY_KINDS, DotOrb, DrawnCheck, KindGlyph, ProgressOrb } from '@caustic/react/icons';
 import { foundationPages } from '../data.ts';
 import { useSettings } from '../settings.tsx';
 import { Bullets, Chip, Mono, Page, PageHeader, Section } from '../ui.tsx';
@@ -421,6 +422,61 @@ function MotionPage() {
   );
 }
 
+// ───────────────────────── Icons
+
+const ORB_STATES = ['connecting', 'listening', 'working'] as const;
+const ORB_TONES = ['ink', 'success', 'warning', 'danger', 'info'] as const;
+const ORB_TONE_CLASS: Record<(typeof ORB_TONES)[number], string> = { ink: 'text-text', success: 'text-success', warning: 'text-warning', danger: 'text-danger', info: 'text-info' };
+
+function IconsPage() {
+  const [run, setRun] = useState(0);
+  return (
+    <>
+      <Section id="dot-orb" title="DotOrb and ProgressOrb" description="Dotted orbs for agent states. Sizes 12 and 14 fill icon slots, 20 sits inline with text.">
+        <div className="grid gap-16">
+          {ORB_STATES.map(state => (
+            <div key={state} className="flex flex-wrap items-center gap-24">
+              <span className="w-96"><Mono>{state}</Mono></span>
+              {ORB_TONES.map(tone => (
+                <span key={tone} className="grid justify-items-center gap-6">
+                  <DotOrb state={state} tone={tone} size={20} kind="mark" className={ORB_TONE_CLASS[tone]} />
+                  <span className="font-mono text-code-sm text-text-tertiary">{tone}</span>
+                </span>
+              ))}
+            </div>
+          ))}
+          <div className="flex flex-wrap items-center gap-24">
+            <span className="w-96"><Mono>ProgressOrb</Mono></span>
+            <ProgressOrb size="sm" />
+            <ProgressOrb size="md" />
+          </div>
+        </div>
+      </Section>
+      <Section id="drawn-check" title="DrawnCheck" description="A check that draws its stroke on the render where the state changes. Checkbox uses it.">
+        <div className="flex items-center gap-24">
+          <span key={run} className="size-24 text-success"><DrawnCheck draw={run > 0} strokeWidth={2} className="size-24" /></span>
+          <Button size="sm" variant="outline" onClick={() => setRun(n => n + 1)}>Draw again</Button>
+        </div>
+      </Section>
+      <Section id="kind-glyph" title="KindGlyph" description="Plugin kind marks on a 12-unit grid, 1px stroke at every size.">
+        <div className="grid gap-16">
+          {(['xs', 'sm', 'md', 'lg'] as const).map(size => (
+            <div key={size} className="flex flex-wrap items-center gap-24">
+              <span className="w-96"><Mono>{size}</Mono></span>
+              {CATEGORY_KINDS.map(kind => (
+                <span key={kind} className="grid justify-items-center gap-6">
+                  <KindGlyph kind={kind} size={size} title={kind} />
+                  <span className="font-mono text-code-sm text-text-tertiary">{kind}</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </Section>
+    </>
+  );
+}
+
 // ───────────────────────── Page switch
 
 const bodies: Record<string, { lead: string; view: () => ReactNode }> = {
@@ -433,6 +489,7 @@ const bodies: Record<string, { lead: string; view: () => ReactNode }> = {
   sizes: { lead: 'Control, field, icon and component dimensions in two densities.', view: SizesPage },
   elevation: { lead: 'Five levels plus named shadows for cards, thumbs and artboards.', view: ElevationPage },
   materials: { lead: 'Solid floating surfaces. The old glass classes remain as aliases.', view: MaterialsPage },
+  icons: { lead: 'Animated and custom icons: the agent orbs, the drawn check and the plugin kind marks.', view: IconsPage },
   motion: { lead: 'Durations, curves and springs, with a demo that honors reduced motion.', view: MotionPage },
 };
 

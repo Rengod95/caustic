@@ -63,5 +63,6 @@ export const foundationPages = [
   { slug: 'elevation', title: 'Elevation' },
   { slug: 'materials', title: 'Materials' },
   { slug: 'motion', title: 'Motion' },
+  { slug: 'icons', title: 'Icons' },
 ] as const;
 export type FoundationSlug = (typeof foundationPages)[number]['slug'];
