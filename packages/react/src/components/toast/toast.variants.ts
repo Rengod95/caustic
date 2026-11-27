@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import type { Tone2 } from '../../lib/common-props.ts';
+import { subtleEdgeClass, type Tone2 } from '../../lib/common-props.ts';
 
 // Toast on foundation 2.0 (FOUNDATION 깊이, D8). A toast floats, so it takes one height shadow and no edge: an opaque
 // surface-raised panel (shadow-md by default, shadow-lg for a larger one). tone colours only the status glyph, in the
@@ -9,12 +9,17 @@ import type { Tone2 } from '../../lib/common-props.ts';
 // motion is global, so no variant is needed.
 export const toastVariants = cva(
   [
-    'flex min-w-0 items-center bg-surface-raised font-ui text-text',
+    'flex min-w-0 items-center font-ui text-text',
     'transition-[opacity,translate] duration-gentle ease-out starting:translate-y-8 starting:opacity-0',
     'data-[state=closed]:translate-y-4 data-[state=closed]:opacity-0 data-[state=closed]:duration-swift data-[state=closed]:ease-out',
   ],
   {
     variants: {
+      // Look only (D8): solid = the raised panel (default); subtle = the tone wash with a 1px inside edge; soft = the tone
+      // wash; outline = the raised panel with a 1px rim in the tone's edge colour. A floating panel is never see-through, so
+      // there is no ghost.
+      variant: { solid: 'bg-surface-raised', subtle: '', soft: '', outline: 'bg-surface-raised' },
+      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       // A trailing xs button (action or close) ends the row: the end padding drops 4px so the button sits concentric with the corner.
       action: { true: '', false: '' },
       size: {
@@ -27,6 +32,21 @@ export const toastVariants = cva(
       shadow: { none: 'shadow-none', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
     },
     compoundVariants: [
+      { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted' },
+      { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
+      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
+      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
+      { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
+      { variant: 'subtle', tone: 'neutral', className: `bg-surface-muted ${subtleEdgeClass.neutral}` },
+      { variant: 'subtle', tone: 'success', className: `bg-success-wash ${subtleEdgeClass.success}` },
+      { variant: 'subtle', tone: 'warning', className: `bg-warning-wash ${subtleEdgeClass.warning}` },
+      { variant: 'subtle', tone: 'danger', className: `bg-danger-wash ${subtleEdgeClass.danger}` },
+      { variant: 'subtle', tone: 'info', className: `bg-info-wash ${subtleEdgeClass.info}` },
+      { variant: 'outline', tone: 'neutral', className: 'inset-ring inset-ring-border' },
+      { variant: 'outline', tone: 'success', className: 'inset-ring inset-ring-success-edge' },
+      { variant: 'outline', tone: 'warning', className: 'inset-ring inset-ring-warning-edge' },
+      { variant: 'outline', tone: 'danger', className: 'inset-ring inset-ring-danger-edge' },
+      { variant: 'outline', tone: 'info', className: 'inset-ring inset-ring-info-edge' },
       { size: 'xs', action: false, className: 'pe-8' },
       { size: 'xs', action: true, className: 'pe-4' },
       { size: 'sm', action: false, className: 'pe-10' },
@@ -36,7 +56,7 @@ export const toastVariants = cva(
       { size: 'lg', action: false, className: 'pe-14' },
       { size: 'lg', action: true, className: 'pe-10' },
     ],
-    defaultVariants: { action: false, size: 'md', radius: 'md', shadow: 'md' },
+    defaultVariants: { variant: 'solid', tone: 'neutral', action: false, size: 'md', radius: 'md', shadow: 'md' },
   },
 );
 

@@ -9,7 +9,7 @@ export default defineSpec({
   description: 'One overlay surface (round 3: Modal folded in; Sheet is a preset over placement right / bottom). Two frames, derived, not a prop. Compact (placement center, no title prop): a padded stack composed from DialogHeader / Title / Description / Footer, title-3. Sectioned (the title prop, or any edge placement): independent header, scrolling body and footer bands; the title, description, icon and footer props render the parts for the simple case, and the parts stay for custom layouts. Centre sectioned is the former Modal (16px inline inset, 20px title, icon tile). Right and bottom are the former Sheet: edge-attached 10px (right) or 8px (bottom) off the viewport edge, band padding stepping with size; bottom adds the grabber and xl top corners. kind="dialog" is a Radix Dialog; kind="alert" has role alertdialog and is a Radix AlertDialog in portal mode (no outside-press dismissal).',
   role: 'dialog',
   slots: [
-    { name: 'root', el: 'div', role: 'dialog', description: 'The surface (Radix Content): surface-raised, shadow lg. Centre: lg radius, fixed and centred, max-height 100% minus 32px; compact = grid with the compact inset and a 10px gap (owner 2026-11-08: one step down from the regular inset and 12px); sectioned = flex column, overflow hidden. Right: fixed 10px from top, right and bottom, lg radius, width min(380, 100% - 20px) (inline: 56% of the container). Bottom: fixed 8px from left, right and bottom, max-height 70vh, xl top corners and lg bottom corners. Motion per placement (not drawn yet; no entry keyframes exist): centre scales in, edges slide in from their edge, all with duration-slow and ease-spring; reduced motion shows the surface without moving.' },
+    { name: 'root', el: 'div', role: 'dialog', description: 'The surface (Radix Content): surface-raised, shadow lg. Centre: lg radius, fixed and centred, max-height 100% minus 32px; compact = grid with the compact inset and a 10px gap (owner 2026-11-08: one step down from the regular inset and 12px); sectioned = flex column, overflow hidden. Right and left: fixed 10px from top, bottom and the edge, lg radius, width min(380, 100% - 20px) (inline: 56% of the container). Bottom: fixed 8px from left, right and bottom, max-height 70vh, xl top corners and lg bottom corners. Motion per placement (not drawn yet; no entry keyframes exist): centre scales in, edges slide in from their edge, all with duration-slow and ease-spring; reduced motion shows the surface without moving.' },
     { name: 'overlay', el: 'div', required: false, description: 'Scrim behind the surface (portal mode): scrim, fades in with duration-base. A sibling of the surface for every placement.' },
     { name: 'grabber', el: 'span', parent: 'root', required: false, description: 'placement bottom only: 36x5 bar, xs radius, fill-pressed fill, centred, 8px from the top. aria-hidden; not a drag handle in this version.' },
     { name: 'header', el: 'div', parent: 'root', required: false, description: 'Compact: grid, 4px gap (title and description). Sectioned centre: flex row, items start, 12px gap, padding 16px 16px 0 (14px bottom and a border.subtle hairline with dividers). Edge: flex row, items centred (items start with a description, the close button aligned to the title line), 10px gap, padding 12px 14px at md (steps with size; owner 2026-11-08: one step down), a hairline only with dividers (owner 2026-10-28).' },
@@ -23,7 +23,7 @@ export default defineSpec({
     { name: 'action', el: 'button', parent: 'footer', required: false, description: 'DialogAction, the destructive confirm of kind="alert": Button tone="danger" variant="solid" size="sm"; closes the dialog.' },
   ],
   variants: {
-    placement: { values: ['center', 'right', 'bottom'], default: 'center', description: 'center = the dialog (compact or sectioned); right = the side sheet; bottom = the bottom sheet with the grabber. Edge placements are always sectioned.' },
+    placement: { values: ['center', 'right', 'left', 'bottom'], default: 'center', description: 'center = the dialog (compact or sectioned); right and left = the side sheet; bottom = the bottom sheet with the grabber. Edge placements are always sectioned.' },
     kind: { values: ['dialog', 'alert'], default: 'dialog', description: 'dialog = Radix Dialog (role dialog, outside press closes), for forms and information. alert = the confirm case (it replaces the removed ConfirmDialog): the user must answer before going on, usually to confirm a destructive action. role alertdialog, a Radix AlertDialog in portal mode (outside press does not close), first focus on the cancel action (DialogClose), danger icon tile, DialogAction as the danger confirm.' },
     radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'lg', description: 'Corner radius of every corner. Unset = the placement radius: centre and right lg on every corner; bottom xl on the top corners and lg below. Another key rounds every corner with that token.' },
     shadow: { values: ['none', 'sm', 'md', 'lg'], default: 'lg', description: 'Height shadow of the surface; none removes it. The surface is always the opaque surface-raised fill.' },
@@ -33,7 +33,8 @@ export default defineSpec({
     open: { props: { open: true, inline: true } },
   },
   props: {
-    placement: { type: "'center' | 'right' | 'bottom'", default: 'center', description: 'Where the surface sits. right and bottom are the sheets (Sheet is the named preset).' },
+    placement: { type: "'center' | 'right' | 'left' | 'bottom'", default: 'center', description: 'Where the surface sits. right, left and bottom are the sheets (Sheet is the named preset).' },
+    padding: { type: "'sm' | 'md' | 'lg'", description: 'Edge placements: inset of the header, body and footer (sm 12, md 16, lg 20). Unset follows size.' },
     kind: { type: "'dialog' | 'alert'", default: 'dialog', description: 'dialog = a regular dialog. alert = the confirm case: role alertdialog, no outside-press dismissal, focus on cancel, danger icon tile and DialogAction for the destructive confirm.' },
     radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'lg', description: 'Corner radius. Unset = the placement radius.' },
     shadow: { type: "'none' | 'sm' | 'md' | 'lg'", default: 'lg', description: 'Height shadow of the surface.' },
@@ -86,15 +87,15 @@ export default defineSpec({
     { slot: 'root', when: { placement: 'bottom' }, expect: { radius: 'xl' }, note: 'Top corners xl; the bottom corners stay at lg. The radius probe checks the top-left corner.' },
     { slot: 'root', when: { placement: 'bottom', radius: 'sm' }, expect: { radius: 'sm' } },
     { slot: 'grabber', when: { placement: 'bottom' }, expect: { bg: 'fill-pressed', radius: 'xs', height: 5, width: 36 }, note: 'A filled bar takes the fill-pressed layer, not a border token.' },
-    { slot: 'header', when: { placement: 'right' }, expect: { padX: 14, padY: 12, gap: 10, border: 'transparent' }, note: 'Owner 2026-10-28: no hairline under the header. Owner 2026-11-08: one step down.' },
+    { slot: 'header', when: { placement: 'right' }, expect: { padX: 14, padTop: 14, padBottom: 7, gap: 10, border: 'transparent' }, note: 'Owner 2026-10-28: no hairline under the header. Round 3: the header bottom is half an inset so title to content is one inset.' },
     { slot: 'header', when: { placement: 'right', dividers: true }, expect: { border: 'border-subtle' } },
-    { slot: 'header', when: { placement: 'right', size: 'lg' }, expect: { padX: 16, padY: 14 } },
+    { slot: 'header', when: { placement: 'right', size: 'lg' }, expect: { padX: 16, padTop: 16, padBottom: 8 } },
     { slot: 'title', when: { placement: 'right' }, expect: { text: 'title-sm', fg: 'text' } },
     { slot: 'title', when: { placement: 'right', size: 'xs' }, expect: { text: 'body' } },
     { slot: 'title', when: { placement: 'bottom' }, expect: { text: 'title-sm' }, note: 'A bottom sheet header sits next to xl top corners: one title step up at lg (owner 2026-10-28).' },
-    { slot: 'body', when: { placement: 'right' }, expect: { padX: 14, padTop: 6, padBottom: 8, gap: 12 }, note: 'Owner 2026-10-28: header to content 22px, was 30. Owner 2026-11-08: one step down (header 12 + body 6 = 18px). Round 1: the bottom padding is 8 so footer 10 + body 8 = 18px matches the top without dividers.' },
+    { slot: 'body', when: { placement: 'right' }, expect: { padX: 14, padTop: 7, padBottom: 7, gap: 12 }, note: 'Round 3: half an inset on each side of the band joins (header 7 + body 7, body 7 + footer 7) so title to content and content to footer are one inset (14).' },
     { slot: 'body', when: { placement: 'right', dividers: true }, expect: { padX: 14, padY: 14 } },
-    { slot: 'footer', when: { placement: 'right' }, expect: { padX: 14, padY: 10, gap: 8, border: 'transparent' }, note: 'Owner 2026-10-28: no hairline above the footer. Owner 2026-11-08: one step down.' },
+    { slot: 'footer', when: { placement: 'right' }, expect: { padX: 14, padTop: 7, padBottom: 14, gap: 8, border: 'transparent' }, note: 'Owner 2026-10-28: no hairline above the footer.' },
     { slot: 'footer', when: { placement: 'right', dividers: true }, expect: { border: 'border-subtle' } },
   ],
   behavior: {
@@ -102,7 +103,7 @@ export default defineSpec({
     pointer: [
       'kind dialog: pressing the overlay closes it; kind alert: the overlay press is ignored',
       'DialogAction and DialogClose buttons close it through onOpenChange(false)',
-      'motion by placement: centre scales in from 96% with a fade, right slides in from the right edge, bottom slides up from the bottom edge; duration-slow, ease-spring; the overlay fades with duration-base; reduced motion shows the surface without moving',
+      'motion by placement: centre scales in from 96% with a fade, right and left slide in from their edge, bottom slides up from the bottom edge; duration-slow, ease-spring; the overlay fades with duration-base; reduced motion shows the surface without moving',
     ],
     scenarios: [
       { name: 'Escape closes', steps: [{ do: 'focus', slot: 'root' }, { do: 'press', key: 'Escape' }], expect: [{ event: 'onOpenChange', args: [false] }] },

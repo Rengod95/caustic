@@ -18,8 +18,10 @@ export interface TooltipProps extends Omit<ComponentProps<typeof T.Content>, 'co
   arrow?: boolean;
   /** Distance between trigger and bubble in px: 6 without the arrow, 10 with it (includes the 4px arrow). */
   sideOffset?: number;
-  /** Hover delay in ms before opening. */
+  /** Hover delay in ms before opening (250; was 400). Moving to a neighbouring tooltip within skipDelayDuration opens it at once. */
   delayDuration?: number;
+  /** After one tooltip closes, ms during which the next tooltip opens with no delay. */
+  skipDelayDuration?: number;
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -33,7 +35,7 @@ export interface TooltipProps extends Omit<ComponentProps<typeof T.Content>, 'co
 
 /** Inverse ink bubble that names an icon-only control. Wraps its trigger; never interactive. */
 export function Tooltip({
-  content, shortcut, side = 'top', align = 'center', arrow = false, sideOffset = arrow ? 10 : 6, delayDuration = 400,
+  content, shortcut, side = 'top', align = 'center', arrow = false, sideOffset = arrow ? 10 : 6, delayDuration = 250, skipDelayDuration = 300,
   open, defaultOpen = false, onOpenChange, inline = false, size,
   className, children, ...props
 }: TooltipProps) {
@@ -53,7 +55,7 @@ export function Tooltip({
     </T.Content>
   );
   return (
-    <T.Provider delayDuration={delayDuration}>
+    <T.Provider delayDuration={delayDuration} skipDelayDuration={skipDelayDuration}>
       <T.Root {...defined({ open, defaultOpen, onOpenChange })} delayDuration={delayDuration}>
         <T.Trigger asChild data-slot="tooltip-trigger">{children}</T.Trigger>
         {inline ? bubble : <T.Portal>{bubble}</T.Portal>}

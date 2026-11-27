@@ -197,7 +197,7 @@ function MonthYearPicker({ defaultOpen, month, today, yearRange, titleId, onMont
 
   return (
     <Popover
-      open={open} onOpenChange={setOpen} side="bottom" align="center" size="xs" aria-label="Choose month and year"
+      open={open} onOpenChange={setOpen} side="bottom" align="center" size="xs" arrow aria-label="Choose month and year"
       anchor={(
         <button type="button" data-slot="calendar-title-button" className={calendarTitleVariants()}>
           <b id={titleId} data-slot="calendar-title" aria-live="polite" className="font-semibold">{formatMonthTitle(month)}</b>

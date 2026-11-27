@@ -3,7 +3,7 @@ import { Check, CircleAlert, Info, TriangleAlert, X } from '../../icons/index.ts
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Shadow2, Tone2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Shadow2, Variant2 } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { toastMain, toastMark, toastVariants, toastViewport, type ToastTone } from './toast.variants.ts';
@@ -13,6 +13,8 @@ import { DismissTimer } from './toast.timer.ts';
 export interface ToastProps extends Omit<ComponentProps<'div'>, 'title'> {
   /** Status: success (default), info, warning or danger (role alert, never auto-dismisses). neutral is plain text with no glyph. */
   tone?: ToastTone | undefined;
+  /** Panel look: solid (default, raised), subtle (tone wash with an edge), soft (tone wash) or outline (raised with a tone rim). No ghost: a floating panel is never see-through. */
+  variant?: Exclude<Variant2, 'ghost'> | undefined;
   /** Corner radius of the panel; unset is md (14). */
   radius?: BlockRadius2 | undefined;
   /** Height shadow of the floating panel: md (default), sm, lg for a larger one, or none. */
@@ -22,8 +24,10 @@ export interface ToastProps extends Omit<ComponentProps<'div'>, 'title'> {
   title: ReactNode;
   /** One line of detail. */
   description?: ReactNode;
-  /** Label of the action button; omit for none. */
+  /** Label of the action button (ghost xs Button, calls onAction); omit for none. */
   actionLabel?: string;
+  /** A custom action element in place of the actionLabel button (a link, a split button); it sits before the close button. */
+  action?: ReactNode;
   /** aria-label of a trailing close button (IconButton xs, after the action); omit for none. Clicking it calls onDismiss. */
   dismissLabel?: string;
   /** Milliseconds before auto-dismiss; 0 keeps it until dismissed. Default 4000, or 8000 for warning and for a toast with an action. Paused while the pointer moves over it or focus is inside. A danger toast never auto-dismisses. */
@@ -52,11 +56,11 @@ export function toastDuration(tone: ToastTone, hasAction: boolean): number {
 
 /** Transient confirmation on a raised panel. Rises in (gentle), auto-dismisses, pauses while the pointer moves over it or focus is inside. A failure (tone danger) stays until dismissed. */
 export function Toast({
-  tone, radius, shadow, size, title, description, actionLabel, dismissLabel, statusLabel, duration: durationProp, inline = false, onAction, onDismiss, className, onKeyDown, onPointerMove, onPointerLeave, ...props
+  tone, variant, radius, shadow, size, title, description, actionLabel, action, dismissLabel, statusLabel, duration: durationProp, inline = false, onAction, onDismiss, className, onKeyDown, onPointerMove, onPointerLeave, ...props
 }: ToastProps) {
   const t = tone ?? 'success';
   const z = size ?? 'md';
-  const duration = durationProp ?? toastDuration(t, actionLabel != null);
+  const duration = durationProp ?? toastDuration(t, actionLabel != null || action != null);
   const [paused, setPaused] = useState(false);
   // The countdown calls the latest onDismiss; a parent that re-renders with a new function does not restart it.
   const dismissRef = useRef(onDismiss);
@@ -85,7 +89,7 @@ export function Toast({
   return (
     <div
       role={t === 'danger' ? 'alert' : 'status'} tabIndex={-1} data-slot="toast" data-tone={t}
-      className={cn(toastVariants({ action: actionLabel != null || dismissLabel != null, size: z, radius, shadow }), className)}
+      className={cn(toastVariants({ variant, tone: t, action: actionLabel != null || action != null || dismissLabel != null, size: z, radius, shadow }), className)}
       onPointerMove={(e: PointerEvent<HTMLDivElement>) => { onPointerMove?.(e); if (e.movementX !== 0 || e.movementY !== 0) setPaused(true); }}
       onPointerLeave={(e: PointerEvent<HTMLDivElement>) => { onPointerLeave?.(e); setPaused(false); }}
       onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
@@ -98,11 +102,12 @@ export function Toast({
         <div data-slot="toast-title" className={cn(t === 'neutral' ? 'col-span-full' : 'col-start-2', z === 'lg' ? 'text-body font-medium' : z === 'xs' ? 'text-small font-medium' : 'text-body font-medium', 'text-text')}>{statusLabel != null && <span className="sr-only">{statusLabel}: </span>}{title}</div>
         {description != null && <div data-slot="toast-description" className={cn(t === 'neutral' ? 'col-span-full' : 'col-start-2', 'text-small font-normal', t === 'danger' ? 'text-danger-text' : 'text-text-secondary')}>{description}</div>}
       </div>
-      {actionLabel != null && (
+      {action != null && <div data-slot="toast-action" className="flex flex-none items-center">{action}</div>}
+      {action == null && actionLabel != null && (
         <Button data-slot="toast-action" size="xs" variant="ghost" onClick={() => onAction?.()}>{actionLabel}</Button>
       )}
       {dismissLabel != null && (
-        <IconButton data-slot="toast-close" size="xs" variant="ghost" label={dismissLabel} className={actionLabel != null ? '-ms-4' : undefined} onClick={() => onDismiss?.()}><X /></IconButton>
+        <IconButton data-slot="toast-close" size="xs" variant="ghost" label={dismissLabel} className={actionLabel != null || action != null ? '-ms-4' : undefined} onClick={() => onDismiss?.()}><X /></IconButton>
       )}
     </div>
   );

@@ -11,7 +11,7 @@ export default defineEntry({
     { id: 'alert', when: 'the message must stay until the situation changes' },
   ],
   guidance: [
-    'Mount one Toaster, then call toast({ tone, title, description, actionLabel }) from anywhere.',
+    'Mount one Toaster, then call toast({ tone, variant, title, description, actionLabel }) from anywhere.',
     'One title, one line of detail and at most one action.',
   ],
 });

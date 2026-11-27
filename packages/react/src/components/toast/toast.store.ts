@@ -1,11 +1,15 @@
 import type { ReactNode } from 'react';
 import type { ToastTone } from './toast.variants.ts';
+import type { ToastProps } from './toast.tsx';
 
 export interface ToastOptions {
   tone?: ToastTone;
+  variant?: ToastProps['variant'];
   title: ReactNode;
   description?: ReactNode;
   actionLabel?: string;
+  /** A custom action element in place of the actionLabel button. */
+  action?: ReactNode;
   /** aria-label of a trailing close button; omit for none. */
   dismissLabel?: string;
   onAction?: () => void;

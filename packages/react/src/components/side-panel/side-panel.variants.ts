@@ -17,63 +17,56 @@ export const sidePanelPresetClass: Record<SidePanelPreset, string> = {
 };
 
 /**
- * The root surface (FOUNDATION 깊이, 색). Floating variants are opaque cards; docked variants are flat columns.
- *   solid   floating, raised fill, shadow md, radius md (default); a status tone adds a 1px inset ring in its edge colour
- *   subtle  floating, the tone wash (neutral: surface-muted) with a 1px inset edge in the tone (neutral: border)
- *   soft    floating, the tone wash alone
- *   outline docked, flat surface column, no radius, no shadow, one 1px hairline on the edge facing the stage (border, or the
- *           tone edge)
- *   ghost   docked, the same column without the hairline
- * An explicit radius or shadow overrides the variant default: tailwind-merge in cn keeps the later class. A docked panel
- * ignores shadow (the component passes none). Focus rings inside a floating panel take the panel fill (--cs-focus-offset).
+ * The root surface (FOUNDATION 깊이, 색). Two looks and two structural props; none of the structure is a variant.
+ *   variant solid   the surface fill (bg-surface, the outline fill of the former docked column); a status tone adds a 1px
+ *                   inset ring in its edge colour
+ *   variant subtle  the same fill with a 1px inside edge in the tone (neutral: border); a status tone washes the fill
+ *   attached        false (default): the panel floats inset from the stage, radius md and shadow md. true: the panel is flush
+ *                   with the wall, no radius, no shadow, one 1px hairline (border, or the tone edge) on the edge facing the stage.
+ *   shadow          none, sm, md or lg; an explicit value wins over the attached/floating default.
+ * An explicit radius overrides the default: tailwind-merge in cn keeps the later class. Focus rings inside take the panel
+ * fill (--cs-focus-offset).
  */
 export const sidePanelVariants = cva(
   [
-    'relative flex min-h-0 flex-none flex-col self-stretch font-ui text-text',
+    'relative flex min-h-0 flex-none flex-col self-stretch bg-surface font-ui text-text [--cs-focus-offset:var(--color-surface)]',
     // The width eases on open and close only: a drag or a key step (data-resizing) moves it at once.
     'transition-[width,visibility,opacity] duration-base ease-standard data-[resizing]:transition-none',
   ],
   {
     variants: {
       placement: { start: '', end: '' },
-      variant: {
-        solid: 'rounded-md bg-surface-raised shadow-md [--cs-focus-offset:var(--color-surface-raised)]',
-        subtle: 'rounded-md shadow-md',
-        soft: 'rounded-md shadow-md',
-        outline: 'rounded-none bg-surface shadow-none',
-        ghost: 'rounded-none bg-surface shadow-none',
-      },
+      variant: { solid: '', subtle: '' },
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
+      attached: { true: 'rounded-none', false: 'rounded-md' },
       radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' },
       shadow: { none: 'shadow-none', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
     },
     compoundVariants: [
-      // Docked hairline: one edge, the one that faces the stage.
-      { variant: 'outline', placement: 'start', className: 'border-r' },
-      { variant: 'outline', placement: 'end', className: 'border-l' },
-      { variant: 'outline', tone: 'neutral', className: 'border-border' },
-      { variant: 'outline', tone: 'success', className: 'border-success-edge' },
-      { variant: 'outline', tone: 'warning', className: 'border-warning-edge' },
-      { variant: 'outline', tone: 'danger', className: 'border-danger-edge' },
-      { variant: 'outline', tone: 'info', className: 'border-info-edge' },
-      // Solid: a 1px inset ring in the tone edge; neutral draws none.
-      { variant: 'solid', tone: 'success', className: subtleEdgeClass.success },
-      { variant: 'solid', tone: 'warning', className: subtleEdgeClass.warning },
-      { variant: 'solid', tone: 'danger', className: subtleEdgeClass.danger },
-      { variant: 'solid', tone: 'info', className: subtleEdgeClass.info },
-      // Soft: the tone wash. Subtle: the same wash plus the edge.
-      { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted [--cs-focus-offset:var(--color-surface-muted)]' },
-      { variant: 'soft', tone: 'success', className: 'bg-success-wash [--cs-focus-offset:var(--color-success-wash)]' },
-      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash [--cs-focus-offset:var(--color-warning-wash)]' },
-      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash [--cs-focus-offset:var(--color-danger-wash)]' },
-      { variant: 'soft', tone: 'info', className: 'bg-info-wash [--cs-focus-offset:var(--color-info-wash)]' },
-      { variant: 'subtle', tone: 'neutral', className: `bg-surface-muted [--cs-focus-offset:var(--color-surface-muted)] ${subtleEdgeClass.neutral}` },
-      { variant: 'subtle', tone: 'success', className: `bg-success-wash [--cs-focus-offset:var(--color-success-wash)] ${subtleEdgeClass.success}` },
-      { variant: 'subtle', tone: 'warning', className: `bg-warning-wash [--cs-focus-offset:var(--color-warning-wash)] ${subtleEdgeClass.warning}` },
-      { variant: 'subtle', tone: 'danger', className: `bg-danger-wash [--cs-focus-offset:var(--color-danger-wash)] ${subtleEdgeClass.danger}` },
-      { variant: 'subtle', tone: 'info', className: `bg-info-wash [--cs-focus-offset:var(--color-info-wash)] ${subtleEdgeClass.info}` },
+      // Floating: a 1px inset ring (solid: hued tones only; subtle: every tone) and a washed fill for a hued subtle.
+      { variant: 'solid', attached: false, tone: 'success', className: subtleEdgeClass.success },
+      { variant: 'solid', attached: false, tone: 'warning', className: subtleEdgeClass.warning },
+      { variant: 'solid', attached: false, tone: 'danger', className: subtleEdgeClass.danger },
+      { variant: 'solid', attached: false, tone: 'info', className: subtleEdgeClass.info },
+      { variant: 'subtle', attached: false, tone: 'neutral', className: subtleEdgeClass.neutral },
+      { variant: 'subtle', attached: false, tone: 'success', className: subtleEdgeClass.success },
+      { variant: 'subtle', attached: false, tone: 'warning', className: subtleEdgeClass.warning },
+      { variant: 'subtle', attached: false, tone: 'danger', className: subtleEdgeClass.danger },
+      { variant: 'subtle', attached: false, tone: 'info', className: subtleEdgeClass.info },
+      { variant: 'subtle', tone: 'success', className: 'bg-success-wash [--cs-focus-offset:var(--color-success-wash)]' },
+      { variant: 'subtle', tone: 'warning', className: 'bg-warning-wash [--cs-focus-offset:var(--color-warning-wash)]' },
+      { variant: 'subtle', tone: 'danger', className: 'bg-danger-wash [--cs-focus-offset:var(--color-danger-wash)]' },
+      { variant: 'subtle', tone: 'info', className: 'bg-info-wash [--cs-focus-offset:var(--color-info-wash)]' },
+      // Attached: the hairline on the edge that faces the stage, in the tone.
+      { attached: true, placement: 'start', className: 'border-r' },
+      { attached: true, placement: 'end', className: 'border-l' },
+      { attached: true, tone: 'neutral', className: 'border-border' },
+      { attached: true, tone: 'success', className: 'border-success-edge' },
+      { attached: true, tone: 'warning', className: 'border-warning-edge' },
+      { attached: true, tone: 'danger', className: 'border-danger-edge' },
+      { attached: true, tone: 'info', className: 'border-info-edge' },
     ],
-    defaultVariants: { placement: 'start', variant: 'solid', tone: 'neutral' },
+    defaultVariants: { placement: 'start', variant: 'solid', tone: 'neutral', attached: false },
   },
 );
 

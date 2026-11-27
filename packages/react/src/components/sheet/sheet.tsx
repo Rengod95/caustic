@@ -3,8 +3,10 @@ import type { ComponentProps } from 'react';
 import { Dialog, DialogClose, type DialogProps } from '../dialog/dialog.tsx';
 
 export interface SheetProps extends Omit<DialogProps, 'placement' | 'kind' | 'title' | 'icon' | 'modal'> {
-  /** Edge the sheet is attached to: right (a side sheet) or bottom (a bottom sheet with the grabber). Default right. */
-  placement?: 'right' | 'bottom';
+  /** Edge the sheet is attached to: right or left (a side sheet) or bottom (a bottom sheet with the grabber). Default right. */
+  placement?: 'right' | 'left' | 'bottom';
+  /** Inset of the header, body and footer: sm 12, md 16, lg 20. Unset follows size. */
+  padding?: 'sm' | 'md' | 'lg';
   /** Header title. */
   title: DialogProps['title'];
 }

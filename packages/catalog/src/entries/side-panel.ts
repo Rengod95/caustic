@@ -14,5 +14,6 @@ export default defineEntry({
   guidance: [
     'Put panel tabs (Tabs, SegmentedControl or chips) in the header; the panel holds no content logic.',
     'It reports collapse and width changes; remembering them is up to the app.',
+    'variant is only solid or subtle. Use attached for a panel flush with the wall (no radius, no shadow) and shadow to tune the lift; resizable needs a resizeLabel.',
   ],
 });

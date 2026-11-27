@@ -1,4 +1,4 @@
-import { Copy, PanelBottom, PanelRight } from '../../icons/index.ts';
+import { Copy, PanelBottom, PanelLeft, PanelRight } from '../../icons/index.ts';
 import type { ReactNode } from 'react';
 import { defineFixture } from '../../lib/fixture.ts';
 import { Button } from '../button/button.tsx';
@@ -50,9 +50,34 @@ export default defineFixture({
         </div>
         <div className="flex flex-wrap items-center gap-8">
           <Button variant="outline" size="sm" iconStart={<PanelRight />}>Open side sheet</Button>
+          <Button variant="outline" size="sm" iconStart={<PanelLeft />}>Open left sheet</Button>
           <Button variant="outline" size="sm" iconStart={<PanelBottom />}>Open bottom sheet</Button>
         </div>
       </>
+    ),
+    left: () => (
+      <div className={sideStage}>
+        {scrim}
+        <Sheet
+          inline defaultOpen placement="left" title="Layers" description="Pick what the canvas shows."
+          footer={<><Button variant="ghost" size="sm">Hide all</Button><Button size="sm">Done</Button></>}
+        >
+          <Row><Checkbox defaultChecked aria-label="Frames" /><span className="min-w-0 flex-1">Frames</span><Count>18</Count></Row>
+          <Row><Checkbox aria-label="Guides" /><span className="min-w-0 flex-1">Guides</span><Count>6</Count></Row>
+        </Sheet>
+      </div>
+    ),
+    padding: () => (
+      <div className="grid gap-10">
+        {(['sm', 'md', 'lg'] as const).map(padding => (
+          <div key={padding} className={sideStage}>
+            {scrim}
+            <Sheet inline defaultOpen padding={padding} title={`Padding ${padding}`} footer={<Button size="sm">Apply</Button>}>
+              <Row><Checkbox defaultChecked aria-label="Components" /><span className="min-w-0 flex-1">Components</span></Row>
+            </Sheet>
+          </div>
+        ))}
+      </div>
     ),
     bottom: () => (
       <div className={bottomStage}>

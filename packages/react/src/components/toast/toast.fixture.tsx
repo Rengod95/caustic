@@ -9,7 +9,7 @@ function CaseRegion(props: Partial<ToastProps>) {
   const id = useId();
   return (
     <ToastViewport label={`Notifications ${id}`} className="static w-320">
-      <Toast title="Published v2.4" description="orbit-pay.caustic.app" {...props} />
+      <Toast title="Published v2.4" description="orbit-pay.caustic.app" actionLabel="Open" dismissLabel="Dismiss" {...props} />
     </ToastViewport>
   );
 }
@@ -28,6 +28,19 @@ export default defineFixture({
         <Toast inline tone="warning" title="2 tokens fail AA in dark" description="text/tertiary on surface is 3.9 : 1" actionLabel="Fix" />
         <Toast inline tone="danger" statusLabel="Failed" title="Publish failed" description="orbit-pay.caustic.app is unreachable" actionLabel="Retry" />
       </>
+    ),
+    // The look axis: solid (raised, default), subtle, soft and outline, each with an action and a close button.
+    'toast-variants': () => (
+      <>
+        <Toast inline title="Published v2.4" description="orbit-pay.caustic.app" actionLabel="Open" dismissLabel="Dismiss" />
+        <Toast inline variant="subtle" tone="info" title="Sync paused" description="Reconnects when you are back online" actionLabel="Details" dismissLabel="Dismiss" />
+        <Toast inline variant="soft" tone="warning" title="2 tokens fail AA in dark" description="text/tertiary on surface is 3.9 : 1" actionLabel="Fix" dismissLabel="Dismiss" />
+        <Toast inline variant="outline" tone="danger" statusLabel="Failed" title="Publish failed" description="orbit-pay.caustic.app is unreachable" actionLabel="Retry" dismissLabel="Dismiss" />
+      </>
+    ),
+    // A custom action element in place of the label button.
+    'toast-action': () => (
+      <Toast inline tone="info" title="Link copied" action={<Button variant="outline" size="xs">Undo</Button>} dismissLabel="Dismiss" />
     ),
     // The optional close button (dismissLabel): after the action, or alone at the end.
     'toast-dismiss': () => (

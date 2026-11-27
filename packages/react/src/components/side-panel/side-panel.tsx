@@ -3,7 +3,7 @@ import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type CSS
 import { PanelLeft, PanelRight } from '../../icons/index.ts';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { BlockRadius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Shadow2, Tone2 } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { ResizeHandle } from '../resize-handle/resize-handle.tsx';
 import { ScrollArea } from '../scroll-area/scroll-area.tsx';
@@ -24,13 +24,15 @@ export interface SidePanelProps extends Omit<ComponentProps<'aside'>, 'title' | 
   label: string;
   /** Region the panel sits in: start (the left column of the stage) or end (the right column). Default start. */
   placement?: 'start' | 'end';
-  /** Surface: solid (default), subtle and soft (floating), outline and ghost (docked). */
-  variant?: Variant2;
-  /** Status colour: a ring on solid, the edge and wash on subtle, the wash on soft, the hairline on outline. Default neutral. */
+  /** Look of the surface: solid (default, the plain surface fill) or subtle (the same fill with a 1px inside edge). */
+  variant?: 'solid' | 'subtle';
+  /** Status colour: a ring on solid, the edge and wash on subtle, the hairline when attached. Default neutral. */
   tone?: Tone2;
-  /** Corner radius. Default md when floating, none when docked. */
+  /** Structure, not a look: false (default) floats the panel inset from the stage; true sits it flush with the wall (no radius, no shadow, one hairline on the stage edge). */
+  attached?: boolean;
+  /** Corner radius. Default md when floating, none when attached. */
   radius?: BlockRadius2;
-  /** Height shadow of a floating panel: none, sm, md (default) or lg. Ignored when docked. */
+  /** Height shadow: none, sm, md or lg. Default md when floating, none when attached. */
   shadow?: Shadow2;
   /** Width preset: inspector 272 (240-360), pane 352 (320-480), wide 480 (fixed). */
   preset?: SidePanelPreset;
@@ -86,7 +88,7 @@ function matchesShortcut(e: KeyboardEvent, shortcut: string) {
 
 /** Frame of a studio side region: labelled landmark, header, scrolling body, optional footer, resize and collapse. Holds no content logic. */
 export function SidePanel({
-  label, placement, variant: variantProp, tone, radius, shadow, preset: presetProp, size, width, defaultWidth, resizable = false, resizeLabel, formatWidthText,
+  label, placement, variant: variantProp, tone, attached = false, radius, shadow, preset: presetProp, size, width, defaultWidth, resizable = false, resizeLabel, formatWidthText,
   collapsed, defaultCollapsed = false, collapsible = true, collapseLabel, shortcut, title, header, actions, footer, dividers = true, scrollLabel,
   onCollapsedChange, onWidthChange, id, className, children, onKeyDown, ...props
 }: SidePanelProps) {
@@ -95,8 +97,7 @@ export function SidePanel({
   const edge = placement ?? 'start';
   const presetName: SidePanelPreset = presetProp ?? 'pane';
   const preset = PRESETS[presetName];
-  const variant: Variant2 = variantProp ?? 'solid';
-  const docked = variant === 'outline' || variant === 'ghost';
+  const variant = variantProp ?? 'solid';
   const ref = useRef<HTMLElement | null>(null);
 
   // The header hairline separates it from content that slid under it: it shows only once the body is scrolled.
@@ -134,6 +135,7 @@ export function SidePanel({
       data-slot="side-panel"
       data-placement={edge}
       data-variant={variant}
+      data-attached={attached || undefined}
       data-preset={presetName}
       data-state={isCollapsed ? 'collapsed' : 'expanded'}
       data-resizing={resizing || undefined}
@@ -142,9 +144,11 @@ export function SidePanel({
       style={{ '--side-panel-w': customWidth } as CSSProperties}
       className={cn(
         sidePanelVariants({
-          placement: edge, variant, tone, radius: radius ?? null, shadow: docked ? null : (shadow ?? null),
+          placement: edge, variant, tone, attached, radius: radius ?? null, shadow: shadow ?? (attached ? 'none' : 'md'),
         }),
         sidePanelPresetClass[presetName],
+        // The handle sits half outside the panel: lift the panel so the neighbouring stage does not cover the outer half.
+        resizable && bounds && resizeLabel !== undefined && 'z-10',
         isCollapsed ? 'invisible w-0 overflow-hidden opacity-0' : 'w-(--side-panel-w) group-data-[layout=compact]/app-shell:w-full',
         className,
       )}
