@@ -38,6 +38,13 @@ export default defineFixture({
         <Toast inline variant="outline" tone="danger" statusLabel="Failed" title="Publish failed" description="orbit-pay.caustic.app is unreachable" actionLabel="Retry" dismissLabel="Dismiss" />
       </>
     ),
+    // The leading glyph's vertical alignment: start (default) on the title line, center on the whole text block.
+    'toast-icon-align': () => (
+      <>
+        <Toast inline tone="info" iconAlign="start" title="Sync paused" description="Reconnects when you are back online" dismissLabel="Dismiss" />
+        <Toast inline tone="info" iconAlign="center" title="Sync paused" description="Reconnects when you are back online" dismissLabel="Dismiss" />
+      </>
+    ),
     // A custom action element in place of the label button.
     'toast-action': () => (
       <Toast inline tone="info" title="Link copied" action={<Button variant="outline" size="xs">Undo</Button>} dismissLabel="Dismiss" />

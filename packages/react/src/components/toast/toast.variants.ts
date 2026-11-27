@@ -60,26 +60,32 @@ export const toastVariants = cva(
   },
 );
 
-/** The text block: a mark column and the title/detail column, 6px apart (8 at lg). */
+/** The text block: a mark column and the title/detail column, 8px apart (10 at lg). */
 export const toastMain = cva('grid min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)] items-start break-keep wrap-anywhere', {
   variants: {
-    size: { xs: 'gap-x-6', sm: 'gap-x-6', md: 'gap-x-6', lg: 'gap-x-8' },
+    size: { xs: 'gap-x-8', sm: 'gap-x-8', md: 'gap-x-8', lg: 'gap-x-10' },
   },
   defaultVariants: { size: 'md' },
 });
 
-/** The status mark: a bare glyph in the status text colour (no fill), in a box as tall as the title line. neutral has no mark. */
+/** The status mark: a bare glyph in the status text colour (no fill), in a box as tall as the title line (align start) or as the whole text block (align center). neutral has no mark. */
 export const toastMark = cva('grid flex-none place-items-center', {
   variants: {
     tone: { neutral: '', success: 'text-success-text', warning: 'text-warning-text', danger: 'text-danger-text', info: 'text-info-text' },
+    // start: the box is the first text line, so the glyph centres on the title. center: the box spans the whole text block (title and detail) and the glyph centres on it.
+    align: { start: '', center: 'row-span-2 self-center' },
     size: {
-      xs: 'h-18 [&_svg]:size-icon-sm',
-      sm: 'h-18 [&_svg]:size-icon-md',
-      md: 'h-18 [&_svg]:size-icon-md',
-      lg: 'h-20 [&_svg]:size-icon-lg',
+      xs: '[&_svg]:size-icon-sm',
+      sm: '[&_svg]:size-icon-md',
+      md: '[&_svg]:size-icon-md',
+      lg: '[&_svg]:size-icon-lg',
     },
   },
-  defaultVariants: { tone: 'success', size: 'md' },
+  compoundVariants: [
+    { align: 'start', size: ['xs', 'sm', 'md'], className: 'h-18' },
+    { align: 'start', size: 'lg', className: 'h-20' },
+  ],
+  defaultVariants: { tone: 'success', align: 'start', size: 'md' },
 });
 
 export const toastViewport = cva(

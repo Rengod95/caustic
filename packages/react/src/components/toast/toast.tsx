@@ -21,6 +21,8 @@ export interface ToastProps extends Omit<ComponentProps<'div'>, 'title'> {
   shadow?: Shadow2 | undefined;
   /** xs / sm / md / lg: type, padding and glyph step together. */
   size?: 'xs' | 'sm' | 'md' | 'lg' | undefined;
+  /** Vertical alignment of the leading glyph: start (default) centres it on the first text line (the title), center centres it on the whole text block (title and detail). No effect without a description or on neutral. */
+  iconAlign?: 'start' | 'center' | undefined;
   title: ReactNode;
   /** One line of detail. */
   description?: ReactNode;
@@ -56,7 +58,7 @@ export function toastDuration(tone: ToastTone, hasAction: boolean): number {
 
 /** Transient confirmation on a raised panel. Rises in (gentle), auto-dismisses, pauses while the pointer moves over it or focus is inside. A failure (tone danger) stays until dismissed. */
 export function Toast({
-  tone, variant, radius, shadow, size, title, description, actionLabel, action, dismissLabel, statusLabel, duration: durationProp, inline = false, onAction, onDismiss, className, onKeyDown, onPointerMove, onPointerLeave, ...props
+  tone, variant, radius, shadow, size, iconAlign, title, description, actionLabel, action, dismissLabel, statusLabel, duration: durationProp, inline = false, onAction, onDismiss, className, onKeyDown, onPointerMove, onPointerLeave, ...props
 }: ToastProps) {
   const t = tone ?? 'success';
   const z = size ?? 'md';
@@ -98,7 +100,7 @@ export function Toast({
       <div data-slot="toast-main" className={toastMain({ size: z })}>
         {t === 'neutral'
           ? null
-          : <span data-slot="toast-icon" aria-hidden="true" className={toastMark({ tone: t, size: z })}>{glyph[t]}</span>}
+          : <span data-slot="toast-icon" aria-hidden="true" className={toastMark({ tone: t, align: iconAlign ?? 'start', size: z })}>{glyph[t]}</span>}
         <div data-slot="toast-title" className={cn(t === 'neutral' ? 'col-span-full' : 'col-start-2', z === 'lg' ? 'text-body font-medium' : z === 'xs' ? 'text-small font-medium' : 'text-body font-medium', 'text-text')}>{statusLabel != null && <span className="sr-only">{statusLabel}: </span>}{title}</div>
         {description != null && <div data-slot="toast-description" className={cn(t === 'neutral' ? 'col-span-full' : 'col-start-2', 'text-small font-normal', t === 'danger' ? 'text-danger-text' : 'text-text-secondary')}>{description}</div>}
       </div>

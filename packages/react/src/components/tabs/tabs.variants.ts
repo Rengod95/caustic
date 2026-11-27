@@ -3,29 +3,17 @@ import { gap2Class, radius2Class, type Size2 } from '../../lib/common-props.ts';
 
 // Axes (FOUNDATION D8). Tabs are not floating, so there is no shadow axis.
 // variant underline is component-specific: text tabs on a hairline, one 2px bar under the selected tab. subtle, soft and ghost are
-// pill tabs; subtle is the soft pill plus a 1px inside edge in the tone. The selected tab takes ink (text) when tone is neutral,
-// the status colour otherwise.
+// pill tabs; subtle is the soft pill plus a 1px inside edge. The selected tab takes ink (text).
 
 const TABS_VARIANTS = ['underline', 'subtle', 'soft', 'ghost'] as const;
 export type TabsVariant = (typeof TABS_VARIANTS)[number];
 /** Trigger heights: sm 28, md 34 (tab-h, default), lg 40. There is no xs or xl. */
 export type TabsSize = Extract<Size2, 'sm' | 'md' | 'lg'>;
 
-// The tone sets the --tone-* slots of the selected tab: bar (the underline and the sliding thumb), soft (pill fill), text and
-// edge (the subtle pill's 1px inside edge: border when neutral). Neutral is ink: the bar is surface.inverse, the pill fill
-// surface.muted, the text text.
-export const tabsVariants = cva('flex flex-col', {
-  variants: {
-    tone: {
-      neutral: '[--tone-bar:var(--cs-color-surface-inverse)] [--tone-soft:var(--cs-color-surface-muted)] [--tone-text:var(--cs-color-text)] [--tone-edge:var(--cs-color-border)]',
-      success: '[--tone-bar:var(--cs-color-success-solid)] [--tone-soft:var(--cs-color-success-wash)] [--tone-text:var(--cs-color-success-text)] [--tone-edge:var(--cs-color-success-edge)]',
-      warning: '[--tone-bar:var(--cs-color-warning-solid)] [--tone-soft:var(--cs-color-warning-wash)] [--tone-text:var(--cs-color-warning-text)] [--tone-edge:var(--cs-color-warning-edge)]',
-      danger: '[--tone-bar:var(--cs-color-danger-solid)] [--tone-soft:var(--cs-color-danger-wash)] [--tone-text:var(--cs-color-danger-text)] [--tone-edge:var(--cs-color-danger-edge)]',
-      info: '[--tone-bar:var(--cs-color-info-solid)] [--tone-soft:var(--cs-color-info-wash)] [--tone-text:var(--cs-color-info-text)] [--tone-edge:var(--cs-color-info-edge)]',
-    },
-  },
-  defaultVariants: { tone: 'neutral' },
-});
+// The root sets the --tab-* slots of the selected tab: bar (the underline and the sliding thumb), soft (pill fill), text and
+// edge (the subtle pill's 1px inside edge). Ink only: the bar is surface.inverse, the pill fill surface.muted, the text text,
+// the edge border. Tabs carry no status colour.
+export const tabsRootClass = 'flex flex-col [--tab-bar:var(--cs-color-surface-inverse)] [--tab-soft:var(--cs-color-surface-muted)] [--tab-text:var(--cs-color-text)] [--tab-edge:var(--cs-color-border)]';
 
 // relative: the sliding thumb is drawn in the list, under the triggers. group/tabs-list: the moving state (data-moving).
 export const tabsListVariants = cva('relative group/tabs-list flex', {
@@ -51,7 +39,7 @@ export const tabsTriggerVariants = cva(
   [
     'group relative inline-flex items-center gap-4 whitespace-nowrap font-ui text-text-tertiary',
     'transition-control outline-none hover:text-text focus-visible:shadow-focus',
-    // Disabled is colour and the tone drops: the stacked disabled + active rule (0,3,0) beats the active text, and the bar greys out.
+    // Disabled is colour and the ink drops: the stacked disabled + active rule (0,3,0) beats the active text, and the bar greys out.
     'data-[state=active]:text-text disabled:pointer-events-none disabled:text-text-disabled disabled:data-[state=active]:text-text-disabled',
   ],
   {
@@ -61,9 +49,9 @@ export const tabsTriggerVariants = cva(
       variant: {
         underline: '',
         // The edge is an inset ring on the selected pill; while the list moves, the thumb paints the pill and its edge.
-        subtle: 'px-12 hover:bg-fill-hover data-[state=active]:bg-(--tone-soft) data-[state=active]:text-(--tone-text) data-[state=active]:inset-ring data-[state=active]:inset-ring-(color:--tone-edge) disabled:data-[state=active]:bg-surface-muted group-data-[moving]/tabs-list:transition-none group-data-[moving]/tabs-list:data-[state=active]:not-disabled:bg-transparent group-data-[moving]/tabs-list:data-[state=active]:not-disabled:inset-ring-transparent',
-        soft: 'px-12 hover:bg-fill-hover data-[state=active]:bg-(--tone-soft) data-[state=active]:text-(--tone-text) disabled:data-[state=active]:bg-surface-muted group-data-[moving]/tabs-list:transition-none group-data-[moving]/tabs-list:data-[state=active]:not-disabled:bg-transparent',
-        ghost: 'px-12 hover:bg-fill-hover data-[state=active]:text-(--tone-text)',
+        subtle: 'px-12 hover:bg-fill-hover data-[state=active]:bg-(--tab-soft) data-[state=active]:text-(--tab-text) data-[state=active]:inset-ring data-[state=active]:inset-ring-(color:--tab-edge) disabled:data-[state=active]:bg-surface-muted group-data-[moving]/tabs-list:transition-none group-data-[moving]/tabs-list:data-[state=active]:not-disabled:bg-transparent group-data-[moving]/tabs-list:data-[state=active]:not-disabled:inset-ring-transparent',
+        soft: 'px-12 hover:bg-fill-hover data-[state=active]:bg-(--tab-soft) data-[state=active]:text-(--tab-text) disabled:data-[state=active]:bg-surface-muted group-data-[moving]/tabs-list:transition-none group-data-[moving]/tabs-list:data-[state=active]:not-disabled:bg-transparent',
+        ghost: 'px-12 hover:bg-fill-hover data-[state=active]:text-(--tab-text)',
       },
       size: {
         sm: 'h-control-md text-small font-medium',
@@ -85,7 +73,7 @@ export const tabsCountVariants = cva('inline-flex items-center rounded-full bg-f
  *  it in border.strong as a hint that it is clickable. While the list slides its thumb, no bar of its own is shown, so the
  *  thumb is the only bar. */
 export const tabsIndicatorVariants = cva(
-  'absolute inset-x-0 -bottom-[0.5px] h-2 rounded-xs bg-(--tone-bar) opacity-0 transition-[opacity,background-color] duration-base ease-out group-data-[state=active]:opacity-100 group-data-[state=inactive]:group-hover:bg-border-strong group-data-[state=inactive]:group-hover:opacity-100 group-disabled:bg-text-disabled group-data-[moving]/tabs-list:transition-none group-data-[moving]/tabs-list:group-data-[state=active]:opacity-0',
+  'absolute inset-x-0 -bottom-[0.5px] h-2 rounded-xs bg-(--tab-bar) opacity-0 transition-[opacity,background-color] duration-base ease-out group-data-[state=active]:opacity-100 group-data-[state=inactive]:group-hover:bg-border-strong group-data-[state=inactive]:group-hover:opacity-100 group-disabled:bg-text-disabled group-data-[moving]/tabs-list:transition-none group-data-[moving]/tabs-list:group-data-[state=active]:opacity-0',
   {
     variants: { variant: { underline: '', subtle: 'hidden', soft: 'hidden', ghost: 'hidden' } },
     defaultVariants: { variant: 'underline' },
@@ -109,14 +97,14 @@ export const tabsThumbVariants = cva(
   {
     variants: {
       look: {
-        underline: '-bottom-[0.5px] left-0 h-2 w-(--thumb-w) translate-x-(--thumb-x) rounded-xs bg-(--tone-bar) group-has-[[role=tab][data-state=active]:disabled]/tabs-list:bg-text-disabled',
+        underline: '-bottom-[0.5px] left-0 h-2 w-(--thumb-w) translate-x-(--thumb-x) rounded-xs bg-(--tab-bar) group-has-[[role=tab][data-state=active]:disabled]/tabs-list:bg-text-disabled',
         subtle: '',
         soft: '',
       },
     },
     compoundVariants: [
-      { look: 'subtle', className: 'top-0 left-0 h-(--thumb-h) w-(--thumb-w) translate-x-(--thumb-x) translate-y-(--thumb-y) rounded-(--thumb-r) bg-(--tone-soft) inset-ring inset-ring-(color:--tone-edge) group-has-[[role=tab][data-state=active]:disabled]/tabs-list:bg-surface-muted group-has-[[role=tab][data-state=active]:disabled]/tabs-list:shadow-none' },
-      { look: 'soft', className: 'top-0 left-0 h-(--thumb-h) w-(--thumb-w) translate-x-(--thumb-x) translate-y-(--thumb-y) rounded-(--thumb-r) bg-(--tone-soft) group-has-[[role=tab][data-state=active]:disabled]/tabs-list:bg-surface-muted group-has-[[role=tab][data-state=active]:disabled]/tabs-list:shadow-none' },
+      { look: 'subtle', className: 'top-0 left-0 h-(--thumb-h) w-(--thumb-w) translate-x-(--thumb-x) translate-y-(--thumb-y) rounded-(--thumb-r) bg-(--tab-soft) inset-ring inset-ring-(color:--tab-edge) group-has-[[role=tab][data-state=active]:disabled]/tabs-list:bg-surface-muted group-has-[[role=tab][data-state=active]:disabled]/tabs-list:shadow-none' },
+      { look: 'soft', className: 'top-0 left-0 h-(--thumb-h) w-(--thumb-w) translate-x-(--thumb-x) translate-y-(--thumb-y) rounded-(--thumb-r) bg-(--tab-soft) group-has-[[role=tab][data-state=active]:disabled]/tabs-list:bg-surface-muted group-has-[[role=tab][data-state=active]:disabled]/tabs-list:shadow-none' },
     ],
   },
 );

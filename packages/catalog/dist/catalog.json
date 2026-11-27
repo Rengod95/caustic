@@ -4675,12 +4675,12 @@
         {
           "id": "wide",
           "title": "App shell · wide",
-          "code": "const rowNames = ['Frame', 'Header', 'Navigation', 'Content'];\n\nfunction Rows({ label }: { label: string }) {\n  return (\n    <div className=\"grid py-4\">\n      {rowNames.map(r => <div key={r} className=\"px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary\">{label} · {r}</div>)}\n    </div>\n  );\n}\n\nfunction Shell({ stageLabel = 'Design canvas', skipLabel = 'Skip to canvas', endCollapsed = false, statusbar = false, ...p }: Props) {\n  return (\n    <div className=\"h-[480px] w-[1200px]\">\n      <AppShell skipLabel={skipLabel} {...p}>\n        <AppShellTitlebar>\n          <span className=\"font-ui text-title-sm text-text\">Axiom</span>\n          <IconButton size=\"sm\" label=\"Undo\"><Undo2 /></IconButton>\n          <IconButton size=\"sm\" label=\"Redo\"><Redo2 /></IconButton>\n        </AppShellTitlebar>\n        <AppShellStart>\n          <SidePanel label=\"Layers\" title=\"Layers\" preset=\"pane\" collapseLabel=\"Hide layers panel\"><Rows label=\"Layers\" /></SidePanel>\n        </AppShellStart>\n        <AppShellStage stageLabel={stageLabel}>\n          <div className=\"canvas-grid absolute inset-0 [background-size:var(--cs-space-16)_var(--cs-space-16)]\" />\n          <AppShellOverlay>\n            <div className=\"absolute inset-x-0 bottom-14 flex justify-center\">\n              <FloatingBar label=\"Canvas tools\" size=\"md\">\n                <FloatingBarItem aria-label=\"Move\" icon={<MousePointer2 />} active />\n                <FloatingBarItem aria-label=\"Hand\" icon={<Hand />} />\n                <FloatingBarSeparator />\n                <FloatingBarItem aria-label=\"Frame\" icon={<Frame />} />\n                <FloatingBarItem aria-label=\"Text\" icon={<Type />} />\n              </FloatingBar>\n            </div>\n          </AppShellOverlay>\n        </AppShellStage>\n        <AppShellEnd>\n          <SidePanel label=\"Inspector\" title=\"Inspector\" placement=\"end\" preset=\"inspector\" collapseLabel=\"Hide inspector panel\" defaultCollapsed={endCollapsed}>\n            <Rows label=\"Inspector\" />\n          </SidePanel>\n        </AppShellEnd>\n        {statusbar && (\n          <AppShellStatusbar>\n            <AppShellStatusbarCell><Button size=\"xs\" tone=\"neutral\" variant=\"ghost\">main</Button></AppShellStatusbarCell>\n            <AppShellStatusbarCell>\n              <Popover anchor={<Button size=\"xs\" tone=\"neutral\" variant=\"ghost\">2 running</Button>}>\n                <PopoverDescription>Two agents are working.</PopoverDescription>\n              </Popover>\n            </AppShellStatusbarCell>\n            <AppShellStatusbarCell align=\"end\"><Badge size=\"xs\">Synced</Badge></AppShellStatusbarCell>\n          </AppShellStatusbar>\n        )}\n      </AppShell>\n    </div>\n  );\n}\n\n<Shell layout=\"wide\" />"
+          "code": "const rowNames = ['Frame', 'Header', 'Navigation', 'Content'];\n\nfunction Rows({ label }: { label: string }) {\n  return (\n    <div className=\"grid py-4\">\n      {rowNames.map(r => <div key={r} className=\"px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary\">{label} · {r}</div>)}\n    </div>\n  );\n}\n\nfunction Shell({ stageLabel = 'Design canvas', skipLabel = 'Skip to canvas', endCollapsed = false, statusbar = false, ...p }: Props) {\n  return (\n    <div className=\"h-[480px] w-[1200px]\">\n      <AppShell skipLabel={skipLabel} {...p}>\n        <AppShellTitlebar>\n          <span className=\"font-ui text-title-sm text-text\">Axiom</span>\n          <IconButton size=\"sm\" label=\"Undo\"><Undo2 /></IconButton>\n          <IconButton size=\"sm\" label=\"Redo\"><Redo2 /></IconButton>\n        </AppShellTitlebar>\n        <AppShellStart>\n          <SidePanel label=\"Layers\" title=\"Layers\" collapseLabel=\"Hide layers panel\"><Rows label=\"Layers\" /></SidePanel>\n        </AppShellStart>\n        <AppShellStage stageLabel={stageLabel}>\n          <div className=\"canvas-grid absolute inset-0 [background-size:var(--cs-space-16)_var(--cs-space-16)]\" />\n          <AppShellOverlay>\n            <div className=\"absolute inset-x-0 bottom-14 flex justify-center\">\n              <FloatingBar label=\"Canvas tools\" size=\"md\">\n                <FloatingBarItem aria-label=\"Move\" icon={<MousePointer2 />} active />\n                <FloatingBarItem aria-label=\"Hand\" icon={<Hand />} />\n                <FloatingBarSeparator />\n                <FloatingBarItem aria-label=\"Frame\" icon={<Frame />} />\n                <FloatingBarItem aria-label=\"Text\" icon={<Type />} />\n              </FloatingBar>\n            </div>\n          </AppShellOverlay>\n        </AppShellStage>\n        <AppShellEnd>\n          <SidePanel label=\"Inspector\" title=\"Inspector\" placement=\"end\" defaultWidth={272} collapseLabel=\"Hide inspector panel\" defaultCollapsed={endCollapsed}>\n            <Rows label=\"Inspector\" />\n          </SidePanel>\n        </AppShellEnd>\n        {statusbar && (\n          <AppShellStatusbar>\n            <AppShellStatusbarCell><Button size=\"xs\" tone=\"neutral\" variant=\"ghost\">main</Button></AppShellStatusbarCell>\n            <AppShellStatusbarCell>\n              <Popover anchor={<Button size=\"xs\" tone=\"neutral\" variant=\"ghost\">2 running</Button>}>\n                <PopoverDescription>Two agents are working.</PopoverDescription>\n              </Popover>\n            </AppShellStatusbarCell>\n            <AppShellStatusbarCell align=\"end\"><Badge size=\"xs\">Synced</Badge></AppShellStatusbarCell>\n          </AppShellStatusbar>\n        )}\n      </AppShell>\n    </div>\n  );\n}\n\n<Shell layout=\"wide\" />"
         },
         {
           "id": "compact",
           "title": "App shell · compact",
-          "code": "const rowNames = ['Frame', 'Header', 'Navigation', 'Content'];\n\nfunction Rows({ label }: { label: string }) {\n  return (\n    <div className=\"grid py-4\">\n      {rowNames.map(r => <div key={r} className=\"px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary\">{label} · {r}</div>)}\n    </div>\n  );\n}\n\nfunction Shell({ stageLabel = 'Design canvas', skipLabel = 'Skip to canvas', endCollapsed = false, statusbar = false, ...p }: Props) {\n  return (\n    <div className=\"h-[480px] w-[1200px]\">\n      <AppShell skipLabel={skipLabel} {...p}>\n        <AppShellTitlebar>\n          <span className=\"font-ui text-title-sm text-text\">Axiom</span>\n          <IconButton size=\"sm\" label=\"Undo\"><Undo2 /></IconButton>\n          <IconButton size=\"sm\" label=\"Redo\"><Redo2 /></IconButton>\n        </AppShellTitlebar>\n        <AppShellStart>\n          <SidePanel label=\"Layers\" title=\"Layers\" preset=\"pane\" collapseLabel=\"Hide layers panel\"><Rows label=\"Layers\" /></SidePanel>\n        </AppShellStart>\n        <AppShellStage stageLabel={stageLabel}>\n          <div className=\"canvas-grid absolute inset-0 [background-size:var(--cs-space-16)_var(--cs-space-16)]\" />\n          <AppShellOverlay>\n            <div className=\"absolute inset-x-0 bottom-14 flex justify-center\">\n              <FloatingBar label=\"Canvas tools\" size=\"md\">\n                <FloatingBarItem aria-label=\"Move\" icon={<MousePointer2 />} active />\n                <FloatingBarItem aria-label=\"Hand\" icon={<Hand />} />\n                <FloatingBarSeparator />\n                <FloatingBarItem aria-label=\"Frame\" icon={<Frame />} />\n                <FloatingBarItem aria-label=\"Text\" icon={<Type />} />\n              </FloatingBar>\n            </div>\n          </AppShellOverlay>\n        </AppShellStage>\n        <AppShellEnd>\n          <SidePanel label=\"Inspector\" title=\"Inspector\" placement=\"end\" preset=\"inspector\" collapseLabel=\"Hide inspector panel\" defaultCollapsed={endCollapsed}>\n            <Rows label=\"Inspector\" />\n          </SidePanel>\n        </AppShellEnd>\n        {statusbar && (\n          <AppShellStatusbar>\n            <AppShellStatusbarCell><Button size=\"xs\" tone=\"neutral\" variant=\"ghost\">main</Button></AppShellStatusbarCell>\n            <AppShellStatusbarCell>\n              <Popover anchor={<Button size=\"xs\" tone=\"neutral\" variant=\"ghost\">2 running</Button>}>\n                <PopoverDescription>Two agents are working.</PopoverDescription>\n              </Popover>\n            </AppShellStatusbarCell>\n            <AppShellStatusbarCell align=\"end\"><Badge size=\"xs\">Synced</Badge></AppShellStatusbarCell>\n          </AppShellStatusbar>\n        )}\n      </AppShell>\n    </div>\n  );\n}\n\n<Shell layout=\"compact\" endCollapsed />"
+          "code": "const rowNames = ['Frame', 'Header', 'Navigation', 'Content'];\n\nfunction Rows({ label }: { label: string }) {\n  return (\n    <div className=\"grid py-4\">\n      {rowNames.map(r => <div key={r} className=\"px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary\">{label} · {r}</div>)}\n    </div>\n  );\n}\n\nfunction Shell({ stageLabel = 'Design canvas', skipLabel = 'Skip to canvas', endCollapsed = false, statusbar = false, ...p }: Props) {\n  return (\n    <div className=\"h-[480px] w-[1200px]\">\n      <AppShell skipLabel={skipLabel} {...p}>\n        <AppShellTitlebar>\n          <span className=\"font-ui text-title-sm text-text\">Axiom</span>\n          <IconButton size=\"sm\" label=\"Undo\"><Undo2 /></IconButton>\n          <IconButton size=\"sm\" label=\"Redo\"><Redo2 /></IconButton>\n        </AppShellTitlebar>\n        <AppShellStart>\n          <SidePanel label=\"Layers\" title=\"Layers\" collapseLabel=\"Hide layers panel\"><Rows label=\"Layers\" /></SidePanel>\n        </AppShellStart>\n        <AppShellStage stageLabel={stageLabel}>\n          <div className=\"canvas-grid absolute inset-0 [background-size:var(--cs-space-16)_var(--cs-space-16)]\" />\n          <AppShellOverlay>\n            <div className=\"absolute inset-x-0 bottom-14 flex justify-center\">\n              <FloatingBar label=\"Canvas tools\" size=\"md\">\n                <FloatingBarItem aria-label=\"Move\" icon={<MousePointer2 />} active />\n                <FloatingBarItem aria-label=\"Hand\" icon={<Hand />} />\n                <FloatingBarSeparator />\n                <FloatingBarItem aria-label=\"Frame\" icon={<Frame />} />\n                <FloatingBarItem aria-label=\"Text\" icon={<Type />} />\n              </FloatingBar>\n            </div>\n          </AppShellOverlay>\n        </AppShellStage>\n        <AppShellEnd>\n          <SidePanel label=\"Inspector\" title=\"Inspector\" placement=\"end\" defaultWidth={272} collapseLabel=\"Hide inspector panel\" defaultCollapsed={endCollapsed}>\n            <Rows label=\"Inspector\" />\n          </SidePanel>\n        </AppShellEnd>\n        {statusbar && (\n          <AppShellStatusbar>\n            <AppShellStatusbarCell><Button size=\"xs\" tone=\"neutral\" variant=\"ghost\">main</Button></AppShellStatusbarCell>\n            <AppShellStatusbarCell>\n              <Popover anchor={<Button size=\"xs\" tone=\"neutral\" variant=\"ghost\">2 running</Button>}>\n                <PopoverDescription>Two agents are working.</PopoverDescription>\n              </Popover>\n            </AppShellStatusbarCell>\n            <AppShellStatusbarCell align=\"end\"><Badge size=\"xs\">Synced</Badge></AppShellStatusbarCell>\n          </AppShellStatusbar>\n        )}\n      </AppShell>\n    </div>\n  );\n}\n\n<Shell layout=\"compact\" endCollapsed />"
         }
       ]
     },
@@ -5826,7 +5826,6 @@
       "usedBy": [
         "card",
         "list",
-        "popover",
         "table",
         "timeline"
       ],
@@ -37894,13 +37893,12 @@
       "name": "Popover",
       "category": "overlay",
       "status": "ready",
-      "intent": "A floating panel anchored to an element, with an optional title and close button: compact controls on press, or a read-only preview on hover.",
+      "intent": "A floating panel anchored to an element, with an optional title and close button: compact controls on press.",
       "roles": [
         "overlay.anchored"
       ],
       "alsoFits": [
-        "property.editor",
-        "display.identity"
+        "property.editor"
       ],
       "placement": [
         "overlay",
@@ -37908,7 +37906,6 @@
         "inspector"
       ],
       "keywords": [
-        "hover card",
         "flyout",
         "popup",
         "callout",
@@ -37919,8 +37916,7 @@
         "button",
         "icon-button",
         "number-field",
-        "color-picker",
-        "avatar"
+        "color-picker"
       ],
       "consider": [
         {
@@ -37939,7 +37935,7 @@
       "guidance": [
         "Give it a title (and showClose with closeLabel) when it holds controls; a tooltip is the compact hint, a popover is a panel you can operate.",
         "Width comes from size, not content; lay out the inner grid or rows yourself.",
-        "trigger=\"hover\" suits read-only previews such as a person card; controls belong behind a press."
+        "A hover preview is a Tooltip; a popover always opens on press."
       ],
       "import": "import { Popover, PopoverTitle, PopoverDescription } from '@caustic/react';",
       "exports": [
@@ -38014,16 +38010,6 @@
             "lg"
           ]
         },
-        "trigger": {
-          "type": "'click' | 'hover'",
-          "default": "click",
-          "required": false,
-          "description": "How it opens. click = Popover with interactive content; hover = HoverCard preview that opens on hover and keyboard focus of its anchor.",
-          "values": [
-            "click",
-            "hover"
-          ]
-        },
         "open": {
           "type": "boolean",
           "required": false,
@@ -38084,18 +38070,6 @@
           "required": false,
           "description": "Show the pointer arrow. Off by default: a panel floats clear of its anchor."
         },
-        "openDelay": {
-          "type": "number",
-          "default": 320,
-          "required": false,
-          "description": "Hover only: ms before opening."
-        },
-        "closeDelay": {
-          "type": "number",
-          "default": 120,
-          "required": false,
-          "description": "Hover only: ms before closing."
-        },
         "inline": {
           "type": "boolean",
           "default": false,
@@ -38132,12 +38106,6 @@
             "required": false,
             "description": ""
           },
-          "closeDelay": {
-            "type": "number",
-            "default": 120,
-            "required": false,
-            "description": "Hover only: ms before closing."
-          },
           "closeLabel": {
             "type": "string",
             "required": false,
@@ -38163,12 +38131,6 @@
             "type": "boolean",
             "required": false,
             "description": "Controlled open state."
-          },
-          "openDelay": {
-            "type": "number",
-            "default": 320,
-            "required": false,
-            "description": "Hover only: ms before opening."
           },
           "radius": {
             "type": "BlockRadius2",
@@ -38242,16 +38204,6 @@
               "warning",
               "danger",
               "info"
-            ]
-          },
-          "trigger": {
-            "type": "\"hover\" | \"click\"",
-            "default": "click",
-            "required": false,
-            "description": "How it opens. click = Popover with interactive content; hover = HoverCard preview that opens on hover and keyboard focus of its anchor.",
-            "values": [
-              "hover",
-              "click"
             ]
           },
           "variant": {
@@ -38333,7 +38285,7 @@
           "el": "b",
           "parent": "Popover",
           "required": false,
-          "description": "Semibold heading (13px / 600). In the hover card, the person’s name."
+          "description": "Semibold heading (13px / 600)."
         },
         {
           "name": "PopoverDescription",
@@ -38341,25 +38293,24 @@
           "el": "p",
           "parent": "Popover",
           "required": false,
-          "description": "Secondary text, 13px / 18, tertiary. Not the aria description of a hover card."
+          "description": "Secondary text, 13px / 18, tertiary."
         }
       ],
       "events": {
         "onOpenChange": {
           "payload": "boolean",
-          "when": "the anchor opens it; Escape, an outside press (click) or leaving (hover) closes it"
+          "when": "the anchor opens it; Escape or an outside press closes it"
         }
       },
       "keyboard": {
-        "Enter": "on the anchor (click): open; Space likewise",
+        "Enter": "on the anchor: open; Space likewise",
         "Escape": "close and return focus to the anchor",
-        "Tab": "click: focus moves into the panel on open (the first control, else the panel), through the content, and closes when it leaves the panel (not trapped); hover: the content is reachable by Tab from the anchor"
+        "Tab": "focus moves into the panel on open (the first control, else the panel), through the content, and closes when it leaves the panel (not trapped)"
       },
       "a11y": {
         "labelRequired": true,
         "notes": [
-          "Click: anchor has aria-haspopup=\"dialog\" and aria-expanded; the panel is role=\"dialog\" labelled by its title (or aria-label).",
-          "Hover card content is supplementary: everything in it must also be reachable another way (the profile page), because touch has no hover.",
+          "The anchor has aria-haspopup=\"dialog\" and aria-expanded; the panel is role=\"dialog\" labelled by its title (or aria-label).",
           "The arrow is aria-hidden and has no hit area."
         ]
       },
@@ -38369,7 +38320,6 @@
         "field": false
       },
       "uses": [
-        "avatar",
         "button",
         "number-field"
       ],
@@ -38382,8 +38332,8 @@
       "examples": [
         {
           "id": "anchored",
-          "title": "Popover & hover card",
-          "code": "<div className=\"flex items-start gap-24\">\n  <div className=\"grid justify-items-start gap-10\">\n    <Popover\n      inline title=\"Spacing\" showClose closeLabel=\"Close\"\n      anchor={<Button variant=\"outline\" size=\"sm\"><SlidersHorizontal />Spacing</Button>}\n    >\n      <div className=\"grid grid-cols-2 gap-6\">\n        <NumberField label=\"Gap\" defaultValue={12} aria-label=\"Gap\" />\n        <NumberField label=\"Pad\" defaultValue={16} aria-label=\"Padding\" />\n      </div>\n      <div className=\"flex items-center justify-between gap-8\">\n        <span className=\"text-body text-text-tertiary\">Bound to space/3</span>\n        <Button variant=\"ghost\" size=\"xs\">Detach</Button>\n      </div>\n    </Popover>\n  </div>\n  <div className=\"grid justify-items-start gap-10\">\n    <Popover inline trigger=\"hover\" size=\"sm\" anchor={<Avatar name=\"Mina Kang\" size=\"md\" presence />}>\n      <div className=\"flex items-center gap-10\">\n        <Avatar name=\"Mina Kang\" size=\"md\" />\n        <div>\n          <PopoverTitle className=\"block\">Mina Kang</PopoverTitle>\n          <span className=\"text-body text-text-tertiary\">Product designer · Seoul</span>\n        </div>\n      </div>\n      <span className=\"text-body text-text-tertiary\">Editing Pricing / Desktop now</span>\n      <div className=\"flex items-center gap-8\">\n        <Button variant=\"outline\" size=\"xs\">Follow</Button>\n        <Button variant=\"ghost\" size=\"xs\">Message</Button>\n      </div>\n    </Popover>\n  </div>\n</div>"
+          "title": "Popover",
+          "code": "<div className=\"flex items-start gap-24\">\n  <div className=\"grid justify-items-start gap-10\">\n    <Popover\n      inline title=\"Spacing\" showClose closeLabel=\"Close\"\n      anchor={<Button variant=\"outline\" size=\"sm\"><SlidersHorizontal />Spacing</Button>}\n    >\n      <div className=\"grid grid-cols-2 gap-6\">\n        <NumberField label=\"Gap\" defaultValue={12} aria-label=\"Gap\" />\n        <NumberField label=\"Pad\" defaultValue={16} aria-label=\"Padding\" />\n      </div>\n      <div className=\"flex items-center justify-between gap-8\">\n        <span className=\"text-body text-text-tertiary\">Bound to space/3</span>\n        <Button variant=\"ghost\" size=\"xs\">Detach</Button>\n      </div>\n    </Popover>\n  </div>\n</div>"
         }
       ]
     },
@@ -42827,7 +42777,7 @@
         "padding": {
           "type": "'sm' | 'md' | 'lg'",
           "required": false,
-          "description": "Inset of the header, body and footer: sm 12, md 16, lg 20. Unset follows size (xs 10, sm 12, md 14, lg 16). The title sits one inset above the content.",
+          "description": "Inset of the header, body and footer: sm 12, md 16, lg 20. Unset follows size (xs 10, sm 12, md 14, lg 16). Without dividers the content starts 4px under the title (6 at lg).",
           "values": [
             "sm",
             "md",
@@ -43030,7 +42980,7 @@
           "padding": {
             "type": "\"sm\" | \"md\" | \"lg\"",
             "required": false,
-            "description": "Inset of the header, body and footer: sm 12, md 16, lg 20. Unset follows size (xs 10, sm 12, md 14, lg 16). The title sits one inset above the content.",
+            "description": "Inset of the header, body and footer: sm 12, md 16, lg 20. Unset follows size (xs 10, sm 12, md 14, lg 16). Without dividers the content starts 4px under the title (6 at lg).",
             "values": [
               "sm",
               "md",
@@ -43277,19 +43227,6 @@
             "subtle"
           ]
         },
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Status colour of the edge: the ring (solid), the edge and wash (subtle), the hairline (attached).",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
         "attached": {
           "type": "boolean",
           "default": false,
@@ -43334,17 +43271,6 @@
             "lg"
           ]
         },
-        "preset": {
-          "type": "'inspector' | 'pane' | 'wide'",
-          "default": "pane",
-          "required": false,
-          "description": "Width preset: inspector = 272 (bounds 240–360), pane = 352 (bounds 320–480), wide = 480 (fixed). A prop, not a style axis.",
-          "values": [
-            "inspector",
-            "pane",
-            "wide"
-          ]
-        },
         "label": {
           "type": "string",
           "required": true,
@@ -43353,18 +43279,18 @@
         "width": {
           "type": "number",
           "required": false,
-          "description": "Controlled width in px, clamped to the width preset's bounds. Only honoured when the preset has bounds (not wide)."
+          "description": "Controlled width in px, clamped to 240 to 480."
         },
         "defaultWidth": {
           "type": "number",
           "required": false,
-          "description": "Uncontrolled initial width in px; the preset width when omitted."
+          "description": "Uncontrolled initial width in px; 352 when omitted."
         },
         "resizable": {
           "type": "boolean",
           "default": false,
           "required": false,
-          "description": "Show the ResizeHandle on the edge facing the stage (not in the compact layout, where the panel is a full-screen sheet). Drag it, or focus it and use ArrowLeft / ArrowRight (8px, Shift 32px), Home and End; double-click returns to the preset width. The width stays within the preset bounds and only presets with bounds (inspector, pane) resize."
+          "description": "Show the ResizeHandle on the edge facing the stage (not in the compact layout, where the panel is a full-screen sheet). Drag it, or focus it and use ArrowLeft / ArrowRight (8px, Shift 32px), Home and End; double-click returns to 352. The width stays within 240 to 480."
         },
         "resizeLabel": {
           "type": "string",
@@ -43488,7 +43414,7 @@
           "defaultWidth": {
             "type": "number",
             "required": false,
-            "description": "Uncontrolled initial width in px; the preset width when omitted."
+            "description": "Uncontrolled initial width in px; 352 when omitted."
           },
           "dividers": {
             "type": "boolean",
@@ -43536,17 +43462,6 @@
               "end"
             ]
           },
-          "preset": {
-            "type": "SidePanelPreset",
-            "default": "pane",
-            "required": false,
-            "description": "Width preset: inspector = 272 (bounds 240–360), pane = 352 (bounds 320–480), wide = 480 (fixed). A prop, not a style axis.",
-            "values": [
-              "wide",
-              "inspector",
-              "pane"
-            ]
-          },
           "radius": {
             "type": "BlockRadius2",
             "default": "md",
@@ -43565,7 +43480,7 @@
             "type": "boolean",
             "default": false,
             "required": false,
-            "description": "Show the ResizeHandle on the edge facing the stage (not in the compact layout, where the panel is a full-screen sheet). Drag it, or focus it and use ArrowLeft / ArrowRight (8px, Shift 32px), Home and End; double-click returns to the preset width. The width stays within the preset bounds and only presets with bounds (inspector, pane) resize."
+            "description": "Show the ResizeHandle on the edge facing the stage (not in the compact layout, where the panel is a full-screen sheet). Drag it, or focus it and use ArrowLeft / ArrowRight (8px, Shift 32px), Home and End; double-click returns to 352. The width stays within 240 to 480."
           },
           "resizeLabel": {
             "type": "string",
@@ -43611,19 +43526,6 @@
             "required": false,
             "description": "Header title. Use header instead for tabs."
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Status colour of the edge: the ring (solid), the edge and wash (subtle), the hairline (attached).",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
           "variant": {
             "type": "\"solid\" | \"subtle\"",
             "default": "solid",
@@ -43637,7 +43539,7 @@
           "width": {
             "type": "number",
             "required": false,
-            "description": "Controlled width in px, clamped to the width preset's bounds. Only honoured when the preset has bounds (not wide)."
+            "description": "Controlled width in px, clamped to 240 to 480."
           }
         }
       },
@@ -43656,18 +43558,7 @@
             "subtle"
           ],
           "default": "solid",
-          "description": "Look of the surface; both use the surface fill. solid (default) = the plain fill, with a 1px inset ring in the tone edge for a status tone (none for neutral). subtle = the same fill with a 1px inside edge in the tone (neutral: border); a status tone washes the fill. Structure (attached, shadow) is not a variant."
-        },
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Status colour of the edge. solid draws a 1px inset ring in the tone edge (none for neutral); subtle draws the edge and washes the fill; an attached panel draws its hairline in the tone edge (neutral: border)."
+          "description": "Look of the surface; both use the surface fill. solid (default) = the plain fill. subtle = the same fill with a 1px inside edge (border). Structure (attached, shadow) is not a variant."
         },
         "radius": {
           "values": [
@@ -43745,12 +43636,12 @@
         {
           "id": "floating",
           "title": "Side panel · floating",
-          "code": "const rowNames = ['Header', 'Navigation', 'Footer'];\n\nfunction Rows({ label }: { label: string }) {\n  return (\n    <div className=\"grid py-4\">\n      {rowNames.map(r => <div key={r} className=\"px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary\">{label} · {r}</div>)}\n    </div>\n  );\n}\n\nfunction Pair({ attached }: { attached: boolean }) {\n  return (\n    <div className={`flex h-[480px] w-full justify-between bg-bg ${attached ? 'p-0' : 'p-10'}`}>\n      <SidePanel label=\"Layers\" title=\"Layers\" attached={attached} preset=\"pane\" resizable resizeLabel=\"Panel width\" collapseLabel=\"Hide layers panel\">\n        <Rows label=\"Layers\" />\n      </SidePanel>\n      <SidePanel label=\"Inspector\" title=\"Inspector\" attached={attached} placement=\"end\" preset=\"inspector\" collapseLabel=\"Hide inspector panel\">\n        <Rows label=\"Inspector\" />\n      </SidePanel>\n    </div>\n  );\n}\n\n<Pair attached={false} />"
+          "code": "const rowNames = ['Header', 'Navigation', 'Footer'];\n\nfunction Rows({ label }: { label: string }) {\n  return (\n    <div className=\"grid py-4\">\n      {rowNames.map(r => <div key={r} className=\"px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary\">{label} · {r}</div>)}\n    </div>\n  );\n}\n\nfunction Pair({ attached }: { attached: boolean }) {\n  return (\n    <div className={`flex h-[480px] w-full justify-between bg-bg ${attached ? 'p-0' : 'p-10'}`}>\n      <SidePanel label=\"Layers\" title=\"Layers\" attached={attached} resizable resizeLabel=\"Panel width\" collapseLabel=\"Hide layers panel\">\n        <Rows label=\"Layers\" />\n      </SidePanel>\n      <SidePanel label=\"Inspector\" title=\"Inspector\" attached={attached} placement=\"end\" defaultWidth={272} collapseLabel=\"Hide inspector panel\">\n        <Rows label=\"Inspector\" />\n      </SidePanel>\n    </div>\n  );\n}\n\n<Pair attached={false} />"
         },
         {
           "id": "attached",
           "title": "Side panel · attached",
-          "code": "const rowNames = ['Header', 'Navigation', 'Footer'];\n\nfunction Rows({ label }: { label: string }) {\n  return (\n    <div className=\"grid py-4\">\n      {rowNames.map(r => <div key={r} className=\"px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary\">{label} · {r}</div>)}\n    </div>\n  );\n}\n\nfunction Pair({ attached }: { attached: boolean }) {\n  return (\n    <div className={`flex h-[480px] w-full justify-between bg-bg ${attached ? 'p-0' : 'p-10'}`}>\n      <SidePanel label=\"Layers\" title=\"Layers\" attached={attached} preset=\"pane\" resizable resizeLabel=\"Panel width\" collapseLabel=\"Hide layers panel\">\n        <Rows label=\"Layers\" />\n      </SidePanel>\n      <SidePanel label=\"Inspector\" title=\"Inspector\" attached={attached} placement=\"end\" preset=\"inspector\" collapseLabel=\"Hide inspector panel\">\n        <Rows label=\"Inspector\" />\n      </SidePanel>\n    </div>\n  );\n}\n\n<Pair attached />"
+          "code": "const rowNames = ['Header', 'Navigation', 'Footer'];\n\nfunction Rows({ label }: { label: string }) {\n  return (\n    <div className=\"grid py-4\">\n      {rowNames.map(r => <div key={r} className=\"px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary\">{label} · {r}</div>)}\n    </div>\n  );\n}\n\nfunction Pair({ attached }: { attached: boolean }) {\n  return (\n    <div className={`flex h-[480px] w-full justify-between bg-bg ${attached ? 'p-0' : 'p-10'}`}>\n      <SidePanel label=\"Layers\" title=\"Layers\" attached={attached} resizable resizeLabel=\"Panel width\" collapseLabel=\"Hide layers panel\">\n        <Rows label=\"Layers\" />\n      </SidePanel>\n      <SidePanel label=\"Inspector\" title=\"Inspector\" attached={attached} placement=\"end\" defaultWidth={272} collapseLabel=\"Hide inspector panel\">\n        <Rows label=\"Inspector\" />\n      </SidePanel>\n    </div>\n  );\n}\n\n<Pair attached />"
         }
       ]
     },
@@ -47241,19 +47132,6 @@
           "required": false,
           "description": "Disables every trigger."
         },
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "neutral",
-          "required": false,
-          "description": "Status colour of the selected tab. Neutral is ink.",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
         "variant": {
           "type": "'underline' | 'subtle' | 'soft' | 'ghost'",
           "default": "underline",
@@ -47378,19 +47256,6 @@
               "lg"
             ]
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Status colour of the selected tab. Neutral is ink.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
           "value": {
             "type": "string",
             "required": false,
@@ -47470,17 +47335,6 @@
           "default": "auto",
           "description": "Space between triggers (D8). auto: 20 on underline, 4 between pills; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24."
         },
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "neutral",
-          "description": "Status colour of the selected tab. Neutral is ink: the text and the bar (surface.inverse), and a soft pill fills surface.muted. A status tone takes its solid bar and status text, and a soft pill takes the status wash."
-        },
         "variant": {
           "values": [
             "underline",
@@ -47489,7 +47343,7 @@
             "ghost"
           ],
           "default": "underline",
-          "description": "underline is component-specific: text tabs on a hairline with a 2px tone bar under the selected one (the specimen). subtle = the selected pill on its tone fill plus a 1px inside edge in the tone (border when neutral). soft = the selected pill on its tone fill (surface.muted when neutral). ghost = the selected pill in the tone text, no fill. Pills hover fill.hover."
+          "description": "underline is component-specific: text tabs on a hairline with a 2px bar under the selected one (the specimen). subtle = the selected pill on surface.muted plus a 1px inside edge (border). soft = the selected pill on surface.muted. ghost = the selected pill with no fill. Pills hover fill.hover."
         },
         "radius": {
           "values": [
@@ -50252,6 +50106,16 @@
           "required": false,
           "description": "A custom action element in the action slot in place of the actionLabel button (a link, an outline Button); before the close button. Also lengthens the default duration to 8000ms."
         },
+        "iconAlign": {
+          "type": "'start' | 'center'",
+          "default": "start",
+          "required": false,
+          "description": "Vertical alignment of the leading glyph. start centres it on the first text line (the title); center centres it on the whole text block (title and detail). Same as start without a description; neutral has no glyph.",
+          "values": [
+            "start",
+            "center"
+          ]
+        },
         "dismissLabel": {
           "type": "string",
           "required": false,
@@ -50311,6 +50175,16 @@
             "type": "number",
             "required": false,
             "description": "Milliseconds before auto-dismiss; 0 keeps it until dismissed. Default by tone: 4000, or 8000 for warning and for a toast with an action; danger never auto-dismisses. Paused while the pointer moves over it or focus is inside; a toast that appears under a resting pointer keeps counting."
+          },
+          "iconAlign": {
+            "type": "\"center\" | \"start\"",
+            "default": "start",
+            "required": false,
+            "description": "Vertical alignment of the leading glyph. start centres it on the first text line (the title); center centres it on the whole text block (title and detail). Same as start without a description; neutral has no glyph.",
+            "values": [
+              "center",
+              "start"
+            ]
           },
           "inline": {
             "type": "boolean",
@@ -50540,6 +50414,11 @@
           "id": "toast-action",
           "title": "Custom action",
           "code": "<Toast inline tone=\"info\" title=\"Link copied\" action={<Button variant=\"outline\" size=\"xs\">Undo</Button>} dismissLabel=\"Dismiss\" />"
+        },
+        {
+          "id": "toast-icon-align",
+          "title": "Icon alignment",
+          "code": "<>\n  <Toast inline tone=\"info\" iconAlign=\"start\" title=\"Sync paused\" description=\"Reconnects when you are back online\" dismissLabel=\"Dismiss\" />\n  <Toast inline tone=\"info\" iconAlign=\"center\" title=\"Sync paused\" description=\"Reconnects when you are back online\" dismissLabel=\"Dismiss\" />\n</>"
         },
         {
           "id": "toast-dismiss",
