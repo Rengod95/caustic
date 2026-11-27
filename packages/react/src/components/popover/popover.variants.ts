@@ -90,8 +90,8 @@ export const popoverArrow = cva([
   'group-data-[side=bottom]:-top-4 group-data-[side=top]:-bottom-4 group-data-[side=right]:-left-4 group-data-[side=left]:-right-4',
   'group-data-[side=bottom]:group-data-[align=start]:left-24 group-data-[side=top]:group-data-[align=start]:left-24',
   'group-data-[side=bottom]:group-data-[align=end]:right-24 group-data-[side=top]:group-data-[align=end]:right-24',
-  'group-data-[side=bottom]:group-data-[align=center]:left-[calc(50%-var(--spacing) * 4)] group-data-[side=top]:group-data-[align=center]:left-[calc(50%-var(--spacing) * 4)]',
+  'group-data-[side=bottom]:group-data-[align=center]:left-[calc(50%-var(--spacing)*4)] group-data-[side=top]:group-data-[align=center]:left-[calc(50%-var(--spacing)*4)]',
   'group-data-[side=left]:group-data-[align=start]:top-24 group-data-[side=right]:group-data-[align=start]:top-24',
   'group-data-[side=left]:group-data-[align=end]:bottom-24 group-data-[side=right]:group-data-[align=end]:bottom-24',
-  'group-data-[side=left]:group-data-[align=center]:top-[calc(50%-var(--spacing) * 4)] group-data-[side=right]:group-data-[align=center]:top-[calc(50%-var(--spacing) * 4)]',
+  'group-data-[side=left]:group-data-[align=center]:top-[calc(50%-var(--spacing)*4)] group-data-[side=right]:group-data-[align=center]:top-[calc(50%-var(--spacing)*4)]',
 ]);

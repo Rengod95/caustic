@@ -29,7 +29,7 @@ export default defineFixture({
         <Slider label="Hue" field defaultValue={28} max={360} unit="°" variant="gradient" gradient={rgbHue} thumbColor="hsl(28 100% 50%)" />
         <Slider label="Alpha" field defaultValue={85} unit="%" variant="alpha" gradient="linear-gradient(90deg,transparent,#e2763f)" />
         <Slider label="Blur" field defaultValue={24} unit="px" variant="ruler" />
-        <div className="text-caption font-semibold leading-4.5 text-text-tertiary">Sizes</div>
+        <div className="text-caption font-semibold leading-18 text-text-tertiary">Sizes</div>
         <div className="flex"><Slider aria-label="Small" size="sm" defaultValue={30} /></div>
         <div className="flex"><Slider aria-label="Medium" defaultValue={50} /></div>
         <div className="flex"><Slider aria-label="Large hue" size="lg" variant="gradient" max={360} defaultValue={205} gradient={rgbHue} thumbColor="hsl(205 100% 50%)" /></div>

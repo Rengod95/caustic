@@ -10,7 +10,7 @@ export default defineFixture({
   ),
   examples: {
     'list-row-button': () => (
-      <div className="grid w-full max-w-[calc(var(--spacing) * 320)] gap-4">
+      <div className="grid w-full max-w-[calc(var(--spacing)*320)] gap-4">
         <ListRowButton icon={<Folder />}>Files</ListRowButton>
         <ListRowButton icon={<Package />} meta="12 packages" chevron>Dependencies</ListRowButton>
         <ListRowButton icon={<FileText />} value="v2.1">Changelog</ListRowButton>
@@ -18,7 +18,7 @@ export default defineFixture({
       </div>
     ),
     'list-row-button-danger': () => (
-      <div className="grid w-full max-w-[calc(var(--spacing) * 320)] gap-4">
+      <div className="grid w-full max-w-[calc(var(--spacing)*320)] gap-4">
         <ListRowButton tone="danger" icon={<Trash2 />}>Delete workspace</ListRowButton>
         <ListRowButton tone="danger" variant="soft" icon={<Trash2 />}>Remove members</ListRowButton>
       </div>

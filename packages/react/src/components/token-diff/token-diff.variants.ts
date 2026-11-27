@@ -30,7 +30,7 @@ export const tokenDiffKeyVariants = cva('flex min-w-0 items-center gap-8 rounded
 
 /** A dotted divider.line leader from the end of the name to the values (2px dots every 6px), so a value reads back to its name. */
 export const tokenDiffLeaderVariants = cva(
-  'h-6 min-w-8 flex-1 bg-[radial-gradient(circle,var(--cs-color-border)_1px,transparent_1px)] bg-size-[calc(var(--spacing) * 6)_calc(var(--spacing) * 6)] bg-position-[right_center] bg-repeat-x',
+  'h-6 min-w-8 flex-1 bg-[radial-gradient(circle,var(--cs-color-border)_1px,transparent_1px)] bg-size-[calc(var(--spacing)*6)_calc(var(--spacing)*6)] bg-position-[right_center] bg-repeat-x',
 );
 
 // The old and new values. variant: soft = the diff fills and texts (the specimen); solid = danger.solid / success.solid with

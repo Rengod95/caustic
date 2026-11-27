@@ -179,7 +179,8 @@
     "feedback.inline": {
       "description": "A message about the current context that stays on the page.",
       "components": [
-        "alert"
+        "alert",
+        "notice-card"
       ]
     },
     "feedback.transient": {
@@ -222,6 +223,7 @@
     "navigation.local": {
       "description": "Move between views, pages or sections inside one area.",
       "components": [
+        "app-tile",
         "breadcrumb",
         "foundation-toolbar",
         "link-card",
@@ -448,6 +450,7 @@
         "add-card",
         "agent-work-area",
         "app-shell",
+        "app-tile",
         "canvas-artboard",
         "canvas-ruler",
         "card",
@@ -460,6 +463,7 @@
         "link-card",
         "motion-timeline",
         "node-graph",
+        "notice-card",
         "resize-handle",
         "suggestions",
         "table",
@@ -497,6 +501,7 @@
         "list",
         "list-description",
         "message",
+        "notice-card",
         "pagination",
         "plan",
         "policy-findings",
@@ -699,6 +704,7 @@
         "composer",
         "contrast-insight",
         "message",
+        "notice-card",
         "plan",
         "policy-findings",
         "progress",
@@ -800,6 +806,7 @@
         "accordion",
         "add-card",
         "alert",
+        "app-tile",
         "breadcrumb",
         "button",
         "card",
@@ -817,6 +824,7 @@
         "list-description",
         "meter",
         "node-graph",
+        "notice-card",
         "otp-input",
         "pagination",
         "policy-findings",
@@ -4908,6 +4916,283 @@
         }
       ]
     },
+    "app-tile": {
+      "id": "app-tile",
+      "name": "AppTile",
+      "category": "card",
+      "status": "ready",
+      "intent": "A grid tile for one app or plugin: glyph, name and a two-line description; the whole tile opens it, with an optional status orb, pin mark and a corner menu.",
+      "roles": [
+        "navigation.local"
+      ],
+      "alsoFits": [
+        "collection.list",
+        "display.status"
+      ],
+      "placement": [
+        "page",
+        "stage"
+      ],
+      "keywords": [
+        "app tile",
+        "plugin tile",
+        "launcher",
+        "app grid",
+        "home grid"
+      ],
+      "pairs": [
+        "add-card",
+        "menu",
+        "icon-button"
+      ],
+      "consider": [
+        {
+          "id": "link-card",
+          "when": "the card carries more content than a glyph, a name and two lines"
+        },
+        {
+          "id": "add-card",
+          "when": "the tile at the end of the grid only creates a new item"
+        }
+      ],
+      "guidance": [
+        "Put actions in the corner menu; nothing else interactive goes inside the tile.",
+        "State attention or an off state in statusLabel as well as the orb."
+      ],
+      "import": "import { AppTile } from '@caustic/react';",
+      "exports": [
+        "AppTile",
+        "appTileFace",
+        "appTileGlyph",
+        "appTileTitle"
+      ],
+      "el": "div",
+      "props": {
+        "icon": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "The glyph: an icon, a monogram or an image, centred in the 36px box."
+        },
+        "title": {
+          "type": "ReactNode",
+          "required": true,
+          "description": "The name, one line."
+        },
+        "description": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "The description, two lines then clamped."
+        },
+        "muted": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "Dims the glyph and the name (an app that is off)."
+        },
+        "pinned": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "Shows the pin mark before the status orb."
+        },
+        "pinnedLabel": {
+          "type": "string",
+          "required": false,
+          "description": "Accessible name of the pin mark; supply it whenever pinned."
+        },
+        "status": {
+          "type": "'info' | 'success' | 'warning' | 'danger' | 'ink'",
+          "required": false,
+          "description": "Shows one orb at the end of the glyph row in this tone (needs attention, problem, off).",
+          "values": [
+            "info",
+            "success",
+            "warning",
+            "danger",
+            "ink"
+          ]
+        },
+        "statusLabel": {
+          "type": "string",
+          "required": false,
+          "description": "Tooltip and screen-reader text of the orb; supply it whenever status is set."
+        },
+        "menu": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "MenuItem children. Without it there is no corner button and no context menu."
+        },
+        "menuLabel": {
+          "type": "string",
+          "required": false,
+          "description": "aria-label of the corner menu button and the menu; supply it whenever menu is set."
+        },
+        "menuOpen": {
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled open state of the menu."
+        },
+        "onMenuOpenChange": {
+          "type": "(open: boolean) => void",
+          "required": false,
+          "description": "Called when the menu opens or closes (corner button, right click, Escape, a choice)."
+        },
+        "asChild": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "Renders the tile as its single child (for example an a with href); the tile content is placed inside it."
+        },
+        "onClick": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false,
+          "description": "Activates the tile."
+        }
+      },
+      "exportProps": {
+        "AppTile": {
+          "asChild": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Renders the tile as its single child (for example an a with href); the tile content is placed inside it."
+          },
+          "children": {
+            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
+            "required": false,
+            "description": ""
+          },
+          "description": {
+            "type": "ReactNode",
+            "required": false,
+            "description": "The description, two lines then clamped."
+          },
+          "icon": {
+            "type": "ReactNode",
+            "required": false,
+            "description": "The glyph: an icon, a monogram or an image, centred in the 36px box."
+          },
+          "menu": {
+            "type": "ReactNode",
+            "required": false,
+            "description": "MenuItem children. Without it there is no corner button and no context menu."
+          },
+          "menuLabel": {
+            "type": "string",
+            "required": false,
+            "description": "aria-label of the corner menu button and the menu; supply it whenever menu is set."
+          },
+          "menuOpen": {
+            "type": "boolean",
+            "required": false,
+            "description": "Controlled open state of the menu."
+          },
+          "muted": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Dims the glyph and the name (an app that is off)."
+          },
+          "onMenuOpenChange": {
+            "type": "(open: boolean) => void",
+            "required": false,
+            "description": "Called when the menu opens or closes (corner button, right click, Escape, a choice)."
+          },
+          "pinned": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Shows the pin mark before the status orb."
+          },
+          "pinnedLabel": {
+            "type": "string",
+            "required": false,
+            "description": "Accessible name of the pin mark; supply it whenever pinned."
+          },
+          "status": {
+            "type": "AppTileStatus",
+            "required": false,
+            "description": "Shows one orb at the end of the glyph row in this tone (needs attention, problem, off).",
+            "values": [
+              "success",
+              "warning",
+              "danger",
+              "info",
+              "ink"
+            ]
+          },
+          "statusLabel": {
+            "type": "string",
+            "required": false,
+            "description": "Tooltip and screen-reader text of the orb; supply it whenever status is set."
+          },
+          "title": {
+            "type": "ReactNode",
+            "required": true,
+            "description": "The name, one line."
+          }
+        }
+      },
+      "variants": {},
+      "parts": [],
+      "events": {
+        "onClick": {
+          "payload": "MouseEvent",
+          "when": "the tile is activated by pointer, Enter or Space"
+        },
+        "onMenuOpenChange": {
+          "payload": "boolean",
+          "when": "the menu opens or closes"
+        }
+      },
+      "keyboard": {
+        "Tab": "the tile and the menu button are two separate tab stops",
+        "Enter": "activates the focused tile or opens the focused menu button",
+        "Space": "activates the focused tile or opens the focused menu button",
+        "Escape": "closes the menu"
+      },
+      "a11y": {
+        "labelRequired": true,
+        "notes": [
+          "The tile is a button whose name is its title and description. The menu button is a separate sibling with its own aria-label (menuLabel), so no interactive element is nested.",
+          "The orb is decorative; statusLabel is the spoken text (sr-only) and the tooltip. The pin mark is named by pinnedLabel.",
+          "Focus draws the focus ring on the face and on the menu button; the ring is never the only state cue: the orb and pin mark carry state in text as well."
+        ]
+      },
+      "flags": {
+        "agent": false,
+        "floating": false,
+        "field": false
+      },
+      "uses": [
+        "icon-button",
+        "menu",
+        "tooltip"
+      ],
+      "usedBy": [],
+      "examples": [
+        {
+          "id": "app-tile-states",
+          "title": "States",
+          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*220)),1fr))] items-start gap-12';\n\nconst items = (\n  <>\n    <MenuItem icon={<Settings aria-hidden />}>Manage</MenuItem>\n    <MenuItem icon={<MessageSquare aria-hidden />}>Ask to change</MenuItem>\n  </>\n);\n\n<div className={grid}>\n  <AppTile icon={<FileText aria-hidden />} title=\"Notes\" description=\"Write and search notes next to the conversation, kept in your project folder.\" menu={items} menuLabel=\"More actions for Notes\" />\n  <AppTile icon={<Calendar aria-hidden />} title=\"Calendar\" description=\"See today's events and add one without leaving the chat.\" pinned pinnedLabel=\"Pinned\" menu={items} menuLabel=\"More actions for Calendar\" />\n  <AppTile icon={<Globe aria-hidden />} title=\"Warehouse\" description=\"Run read-only queries. The connection needs a new key.\" status=\"warning\" statusLabel=\"Needs attention\" menu={items} menuLabel=\"More actions for Warehouse\" />\n  <AppTile icon={<Settings aria-hidden />} title=\"Build watcher\" description=\"Switched off. Turn it on in Manage.\" muted status=\"ink\" statusLabel=\"Off\" pinned pinnedLabel=\"Pinned\" menu={items} menuLabel=\"More actions for Build watcher\" />\n</div>"
+        },
+        {
+          "id": "app-tile-menu",
+          "title": "Corner menu",
+          "code": "const items = (\n  <>\n    <MenuItem icon={<Settings aria-hidden />}>Manage</MenuItem>\n    <MenuItem icon={<MessageSquare aria-hidden />}>Ask to change</MenuItem>\n  </>\n);\n\n<div className=\"w-240\">\n  <AppTile icon={<FileText aria-hidden />} title=\"Notes\" description=\"Press the corner button, or right click the tile, for the menu.\" menu={items} menuLabel=\"More actions for Notes\" />\n</div>"
+        },
+        {
+          "id": "app-tile-link",
+          "title": "As a link",
+          "code": "<div className=\"w-240\">\n  <AppTile asChild icon={<Calendar aria-hidden />} title=\"Calendar\" description=\"A tile that is a link to the app's page.\"><a href=\"#calendar\" /></AppTile>\n</div>"
+        },
+        {
+          "id": "app-tile-plain",
+          "title": "Without a menu, clamped text",
+          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*220)),1fr))] items-start gap-12';\n\n<div className={grid}>\n  <AppTile icon={<Globe aria-hidden />} title=\"Warehouse explorer for every connected data source in the project\" description=\"One tile has one name line and two description lines, and a longer text is cut after the second line with an ellipsis so the grid keeps its rows.\" />\n  <AppTile title=\"No glyph\" description=\"The glyph is optional.\" />\n</div>"
+        }
+      ]
+    },
     "auto-layout": {
       "id": "auto-layout",
       "name": "AutoLayout",
@@ -6903,6 +7188,7 @@
         "info",
         "list",
         "motion-timeline",
+        "notice-card",
         "policy-findings",
         "popover",
         "property-stack",
@@ -27246,6 +27532,7 @@
       ],
       "usedBy": [
         "alert",
+        "app-tile",
         "breadcrumb",
         "button-group",
         "calendar",
@@ -27266,6 +27553,7 @@
         "list-navigation",
         "message",
         "motion-timeline",
+        "notice-card",
         "pagination",
         "paint-well",
         "position-size",
@@ -33285,6 +33573,7 @@
         "picker-trigger"
       ],
       "usedBy": [
+        "app-tile",
         "combobox",
         "list-navigation",
         "position-size",
@@ -35001,6 +35290,266 @@
           "id": "connecting",
           "title": "Connecting two ports",
           "code": "const edges: GraphEdge[] = [\n  { from: 'a-out', to: 'b-in', state: 'done', label: 'ready' },\n  { from: 'b-out', to: 'c-in', state: 'active', label: 'started' },\n  { from: 'b-fail', to: 'd-in', dashed: true, label: 'failed' },\n];\n\nconst Graph = (props: Partial<NodeGraphProps>) => (\n  <NodeGraph aria-label=\"State machine\" surface=\"grid\" radius=\"xl\" width={720} height={240} edges={edges} {...props}>\n    <NodeGraphNode x={24} y={80} width={140} title=\"Idle\" meta=\"start\" state=\"done\">\n      <NodeGraphPort portId=\"a-out\" side=\"end\" state=\"connected\">next</NodeGraphPort>\n    </NodeGraphNode>\n    <NodeGraphNode x={230} y={70} width={160} title=\"Explore\" meta=\"spawn 3\" state=\"active\">\n      <NodeGraphPort portId=\"b-in\" state=\"connected\">in</NodeGraphPort>\n      <NodeGraphPort portId=\"b-out\" side=\"end\" state=\"active\">all settled</NodeGraphPort>\n      <NodeGraphPort portId=\"b-fail\" side=\"end\">all failed</NodeGraphPort>\n    </NodeGraphNode>\n    <NodeGraphNode x={500} y={40} width={150} title=\"Converge\" state=\"dimmed\">\n      <NodeGraphPort portId=\"c-in\" state=\"connected\">in</NodeGraphPort>\n    </NodeGraphNode>\n    <NodeGraphNode x={500} y={150} width={150} title=\"End\" variant=\"ghost\">\n      <NodeGraphPort portId=\"d-in\">in</NodeGraphPort>\n    </NodeGraphNode>\n  </NodeGraph>\n);\n\n<Graph draft={{ from: 'b-fail', to: { x: 470, y: 205 }, label: 'connect' }} />"
+        }
+      ]
+    },
+    "notice-card": {
+      "id": "notice-card",
+      "name": "NoticeCard",
+      "category": "card",
+      "status": "ready",
+      "intent": "A notice on its own card surface: a strong title, one sentence, an optional dismiss and a row of actions.",
+      "roles": [
+        "feedback.inline"
+      ],
+      "alsoFits": [
+        "layout.container"
+      ],
+      "placement": [
+        "page",
+        "stage",
+        "transcript",
+        "end"
+      ],
+      "keywords": [
+        "notice",
+        "suggestion card",
+        "banner card",
+        "safe mode",
+        "project notice"
+      ],
+      "pairs": [
+        "button",
+        "icon-button"
+      ],
+      "consider": [
+        {
+          "id": "alert",
+          "when": "the message sits inside a form, card or panel rather than on its own surface"
+        },
+        {
+          "id": "toast",
+          "when": "the message is transient and needs no decision"
+        }
+      ],
+      "guidance": [
+        "Keep the description to one sentence; put longer detail behind an info IconButton in descriptionEnd.",
+        "danger tone announces as an alert; the other tones are a status."
+      ],
+      "import": "import { NoticeCard } from '@caustic/react';",
+      "exports": [
+        "NoticeCard",
+        "noticeCardVariants"
+      ],
+      "el": "div",
+      "props": {
+        "tone": {
+          "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+          "default": "neutral",
+          "required": false,
+          "description": "Status; danger announces as alert.",
+          "values": [
+            "neutral",
+            "info",
+            "success",
+            "warning",
+            "danger"
+          ]
+        },
+        "title": {
+          "type": "ReactNode",
+          "required": true,
+          "description": "The title."
+        },
+        "titleAs": {
+          "type": "'h2' | 'h3' | 'h4'",
+          "default": "h2",
+          "required": false,
+          "description": "The heading element of the title.",
+          "values": [
+            "h2",
+            "h3",
+            "h4"
+          ]
+        },
+        "description": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "The one sentence."
+        },
+        "descriptionEnd": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Placed right after the sentence on the same line, for example an info button that holds the long explanation."
+        },
+        "actions": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "The action row: Buttons sm."
+        },
+        "actionsAlign": {
+          "type": "'start' | 'end'",
+          "default": "start",
+          "required": false,
+          "description": "start: the actions flow after the sentence, left aligned. end: the actions take their own row at the end of the card.",
+          "values": [
+            "start",
+            "end"
+          ]
+        },
+        "dismissible": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "Shows the dismiss button. The card does not hide itself; the owner removes it in onDismiss."
+        },
+        "dismissLabel": {
+          "type": "string",
+          "required": false,
+          "description": "aria-label of the dismiss button; supply it whenever dismissible."
+        },
+        "children": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Extra content between the sentence and an end-aligned action row (for example a ListDescription)."
+        }
+      },
+      "exportProps": {
+        "NoticeCard": {
+          "actions": {
+            "type": "ReactNode",
+            "required": false,
+            "description": "The action row: Buttons sm."
+          },
+          "actionsAlign": {
+            "type": "\"start\" | \"end\"",
+            "default": "start",
+            "required": false,
+            "description": "start: the actions flow after the sentence, left aligned. end: the actions take their own row at the end of the card.",
+            "values": [
+              "start",
+              "end"
+            ]
+          },
+          "description": {
+            "type": "ReactNode",
+            "required": false,
+            "description": "The one sentence."
+          },
+          "descriptionEnd": {
+            "type": "ReactNode",
+            "required": false,
+            "description": "Placed right after the sentence on the same line, for example an info button that holds the long explanation."
+          },
+          "dismissible": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Shows the dismiss button. The card does not hide itself; the owner removes it in onDismiss."
+          },
+          "dismissLabel": {
+            "type": "string",
+            "required": false,
+            "description": "aria-label of the dismiss button; supply it whenever dismissible."
+          },
+          "onDismiss": {
+            "type": "() => void",
+            "required": false,
+            "description": ""
+          },
+          "title": {
+            "type": "ReactNode",
+            "required": true,
+            "description": "The title."
+          },
+          "titleAs": {
+            "type": "\"h2\" | \"h3\" | \"h4\"",
+            "default": "h2",
+            "required": false,
+            "description": "The heading element of the title.",
+            "values": [
+              "h2",
+              "h3",
+              "h4"
+            ]
+          },
+          "tone": {
+            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+            "default": "neutral",
+            "required": false,
+            "description": "Status; danger announces as alert.",
+            "values": [
+              "neutral",
+              "success",
+              "warning",
+              "danger",
+              "info"
+            ]
+          }
+        }
+      },
+      "variants": {
+        "tone": {
+          "values": [
+            "neutral",
+            "info",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "neutral",
+          "description": "Status. Sets the edge ring and the role; neutral keeps the card line."
+        }
+      },
+      "parts": [],
+      "events": {
+        "onDismiss": {
+          "payload": "void",
+          "when": "the dismiss button is activated"
+        }
+      },
+      "keyboard": {
+        "Enter": "activates a focused action or the dismiss button",
+        "Space": "activates a focused action or the dismiss button"
+      },
+      "a11y": {
+        "labelRequired": false,
+        "notes": [
+          "The root is a live region named by its title: role=\"status\" (polite), role=\"alert\" for danger.",
+          "The tone is carried by the title and sentence, not by the edge colour alone.",
+          "Dismiss and actions are separate buttons in tab order after the title."
+        ]
+      },
+      "flags": {
+        "agent": false,
+        "floating": false,
+        "field": false
+      },
+      "uses": [
+        "button",
+        "icon-button"
+      ],
+      "usedBy": [],
+      "examples": [
+        {
+          "id": "notice-card-default",
+          "title": "Title, sentence, action",
+          "code": "const infoTip = <IconButton size=\"xs\" variant=\"ghost\" label=\"What does safe mode turn off?\"><Info aria-hidden /></IconButton>;\n\n<div className=\"w-520\">\n  <NoticeCard\n    title=\"2 plugins are waiting for review\" description=\"They do not run until you approve them.\" descriptionEnd={infoTip}\n    dismissible dismissLabel=\"Dismiss\" actions={<Button size=\"sm\" variant=\"outline\">Open review</Button>}\n  />\n</div>"
+        },
+        {
+          "id": "notice-card-narrow",
+          "title": "Narrow column",
+          "code": "const infoTip = <IconButton size=\"xs\" variant=\"ghost\" label=\"What does safe mode turn off?\"><Info aria-hidden /></IconButton>;\n\n<div className=\"w-280\">\n  <NoticeCard\n    title=\"2 plugins are waiting for review\" description=\"They do not run until you approve them.\" descriptionEnd={infoTip}\n    dismissible dismissLabel=\"Dismiss\" actions={<><Button size=\"sm\" variant=\"outline\">Open review</Button><Button size=\"sm\" variant=\"ghost\">Later</Button></>}\n  />\n</div>"
+        },
+        {
+          "id": "notice-card-warning",
+          "title": "Actions at the end",
+          "code": "const infoTip = <IconButton size=\"xs\" variant=\"ghost\" label=\"What does safe mode turn off?\"><Info aria-hidden /></IconButton>;\n\n<div className=\"w-520\">\n  <NoticeCard\n    tone=\"warning\" title=\"The app failed to start 3 times\" description=\"Start in safe mode to turn plugins off and find the cause.\" descriptionEnd={infoTip}\n    actionsAlign=\"end\" actions={<><Button size=\"sm\" variant=\"outline\">Try again</Button><Button size=\"sm\">Start in safe mode</Button></>}\n  />\n</div>"
+        },
+        {
+          "id": "notice-card-tones",
+          "title": "Tones",
+          "code": "<div className=\"grid w-520 gap-8\">\n  <NoticeCard tone=\"neutral\" title=\"Neutral\" description=\"A plain note.\" />\n  <NoticeCard tone=\"info\" title=\"Info\" description=\"A hint about the next step.\" />\n  <NoticeCard tone=\"success\" title=\"Success\" description=\"The change was applied.\" />\n  <NoticeCard tone=\"warning\" title=\"Warning\" description=\"Something needs a look.\" />\n  <NoticeCard tone=\"danger\" title=\"Danger\" description=\"The action did not finish.\" dismissible dismissLabel=\"Dismiss\" />\n</div>"
         }
       ]
     },
@@ -53143,6 +53692,7 @@
         "kbd"
       ],
       "usedBy": [
+        "app-tile",
         "icon-button",
         "toggle-group"
       ],

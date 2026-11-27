@@ -1,6 +1,6 @@
 # Caustic components
 
-> 123 React components for agent-native design tools, imported from '@caustic/react'.
+> 125 React components for agent-native design tools, imported from '@caustic/react'.
 
 Use the `caustic` CLI (package @caustic/cli) for detail instead of guessing:
 - `caustic find "<need>"` routes a need to fitting components; `caustic list --tree` shows the whole set.
@@ -118,6 +118,7 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 ## feedback.inline: A message about the current context that stays on the page.
 
 - Alert (alert): A message about the current context that stays on the page, inline in a card, panel or form.
+- NoticeCard (notice-card): A notice on its own card surface: a strong title, one sentence, an optional dismiss and a row of actions.
 
 ## feedback.transient: A short confirmation or error that comes and goes.
 
@@ -143,6 +144,7 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 ## navigation.local: Move between views, pages or sections inside one area.
 
+- AppTile (app-tile): A grid tile for one app or plugin: glyph, name and a two-line description; the whole tile opens it, with an optional status orb, pin mark and a corner menu.
 - Breadcrumb (breadcrumb): Show where the current page sits in a hierarchy, with links back up to its ancestors.
 - FoundationToolbar (foundation-toolbar): The dock of a token workspace: switch families of views, pick a domain and reach add and host actions.
 - LinkCard (link-card): A card that is one link or one in-place action: the whole card is the target, with an arrow at the end of the header.

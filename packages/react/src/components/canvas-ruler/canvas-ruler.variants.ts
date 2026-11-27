@@ -11,9 +11,9 @@ export const canvasRulerVariants = cva(
     variants: {
       orientation: {
         horizontal:
-          'top-0 right-0 left-control-xs z-10 h-control-xs border-b border-border bg-no-repeat [background-image:repeating-linear-gradient(90deg,var(--cs-color-border-strong)_0_1px,transparent_1px_calc(var(--spacing) * 10)),repeating-linear-gradient(90deg,var(--cs-color-text-tertiary)_0_1px,transparent_1px_calc(var(--spacing) * 100))] [background-position:0_100%,0_100%] [background-size:100%_5px,100%_9px]',
+          'top-0 right-0 left-control-xs z-10 h-control-xs border-b border-border bg-no-repeat [background-image:repeating-linear-gradient(90deg,var(--cs-color-border-strong)_0_1px,transparent_1px_calc(var(--spacing)*10)),repeating-linear-gradient(90deg,var(--cs-color-text-tertiary)_0_1px,transparent_1px_calc(var(--spacing)*100))] [background-position:0_100%,0_100%] [background-size:100%_5px,100%_9px]',
         vertical:
-          'top-control-xs bottom-0 left-0 z-10 w-control-xs border-r border-border bg-no-repeat [background-image:repeating-linear-gradient(180deg,var(--cs-color-border-strong)_0_1px,transparent_1px_calc(var(--spacing) * 10)),repeating-linear-gradient(180deg,var(--cs-color-text-tertiary)_0_1px,transparent_1px_calc(var(--spacing) * 100))] [background-position:100%_0,100%_0] [background-size:5px_100%,9px_100%]',
+          'top-control-xs bottom-0 left-0 z-10 w-control-xs border-r border-border bg-no-repeat [background-image:repeating-linear-gradient(180deg,var(--cs-color-border-strong)_0_1px,transparent_1px_calc(var(--spacing)*10)),repeating-linear-gradient(180deg,var(--cs-color-text-tertiary)_0_1px,transparent_1px_calc(var(--spacing)*100))] [background-position:100%_0,100%_0] [background-size:5px_100%,9px_100%]',
         corner: 'top-0 left-0 z-20 size-control-xs border-r border-b border-border',
       },
       radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },

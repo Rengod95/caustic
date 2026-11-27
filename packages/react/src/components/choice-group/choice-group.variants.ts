@@ -25,7 +25,7 @@ export type ChoiceSelection = 'invert' | 'tint';
 export const choiceGroupVariants = cva('grid w-full', {
   variants: {
     layout: {
-      card: 'grid-cols-[repeat(auto-fit,minmax(min(100%,calc(var(--spacing) * 180)),1fr))]',
+      card: 'grid-cols-[repeat(auto-fit,minmax(min(100%,calc(var(--spacing)*180)),1fr))]',
       tile: '',
       answer: '',
     },
@@ -252,7 +252,7 @@ export const choiceGroupTileVariants = cva(
 );
 
 export const choiceGroupTileIconVariants = cva('inline-grid size-check place-items-center text-text [&_svg]:size-full');
-export const choiceGroupTileDescriptionVariants = cva('text-caption leading-3.5 font-normal text-text-tertiary', {
+export const choiceGroupTileDescriptionVariants = cva('text-caption leading-14 font-normal text-text-tertiary', {
   variants: {
     selection: { invert: 'group-aria-checked:text-text-inverse/75', tint: '' },
   },

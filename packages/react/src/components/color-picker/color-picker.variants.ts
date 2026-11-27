@@ -113,7 +113,7 @@ export const colorPickerFootVariants = cva(['grid gap-6 border-t border-border-s
 export const colorPickerPreviewFillVariants = cva('absolute inset-0', {
   variants: {
     mixed: {
-      true: 'bg-[repeating-linear-gradient(135deg,var(--cs-color-fill-selected)_0_calc(var(--spacing) * 3),transparent_calc(var(--spacing) * 3)_calc(var(--spacing) * 6))]',
+      true: 'bg-[repeating-linear-gradient(135deg,var(--cs-color-fill-selected)_0_calc(var(--spacing)*3),transparent_calc(var(--spacing)*3)_calc(var(--spacing)*6))]',
       false: 'bg-(--picked)',
     },
   },

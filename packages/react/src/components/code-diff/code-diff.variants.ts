@@ -64,7 +64,7 @@ export const codeDiffBody = cva('m-0 overflow-x-auto py-6 outline-none focus-vis
 
 /** One line: grid 34 / 16 / 1fr plus a 12px end track, no wrap; 20px high at md, stepping with the CodeDiff size. */
 export const codeDiffLine = cva(
-  'group/line relative grid grid-cols-[calc(var(--spacing) * 34)_calc(var(--spacing) * 16)_1fr_calc(var(--spacing) * 12)] whitespace-pre font-mono text-text',
+  'group/line relative grid grid-cols-[calc(var(--spacing)*34)_calc(var(--spacing)*16)_1fr_calc(var(--spacing)*12)] whitespace-pre font-mono text-text',
   {
     variants: {
       kind: { context: '', add: 'bg-success-wash', remove: 'bg-danger-wash' },

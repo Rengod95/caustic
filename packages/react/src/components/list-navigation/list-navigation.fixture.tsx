@@ -9,7 +9,7 @@ import {
   ListNavigation, ListNavigationGroup, ListNavigationItem, ListNavigationSubItem, type ListNavigationItemProps, type ListNavigationProps,
 } from './list-navigation.tsx';
 
-const frame = (children: ReactNode) => <div className="w-full max-w-[calc(var(--spacing) * 260)]">{children}</div>;
+const frame = (children: ReactNode) => <div className="w-full max-w-[calc(var(--spacing)*260)]">{children}</div>;
 
 const projectsSub = (
   <>
@@ -51,7 +51,7 @@ export default defineFixture({
   render: raw => <Cases {...(raw as Parameters<typeof Cases>[0])} />,
   examples: {
     'navigation-list': () => (
-      <div className="mx-auto w-full max-w-[calc(var(--spacing) * 260)]">
+      <div className="mx-auto w-full max-w-[calc(var(--spacing)*260)]">
         <ListNavigation aria-label="Workspace">
           <ListNavigationGroup>
             <ListNavigationItem icon={<House />} current>Home</ListNavigationItem>
@@ -68,7 +68,7 @@ export default defineFixture({
     ),
     // Three levels (owner 2026-10-28): Projects > Orbit Pay > its pages; each nested list draws its guide.
     nested: () => (
-      <div className="mx-auto w-full max-w-[calc(var(--spacing) * 260)]">
+      <div className="mx-auto w-full max-w-[calc(var(--spacing)*260)]">
         <ListNavigation aria-label="Workspace">
           <ListNavigationGroup>
             <ListNavigationItem icon={<House />}>Home</ListNavigationItem>

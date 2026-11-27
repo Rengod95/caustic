@@ -31,7 +31,7 @@ export const gradientStripBarVariants = cva(
   [
     'absolute inset-0 rounded-[inherit] in-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
     'bg-[image:var(--gradient),conic-gradient(var(--cs-color-surface-muted)_25%,var(--cs-color-surface)_0_50%,var(--cs-color-surface-muted)_0_75%,var(--cs-color-surface)_0)]',
-    'bg-size-[100%_100%,calc(var(--spacing) * 8)_calc(var(--spacing) * 8)]',
+    'bg-size-[100%_100%,calc(var(--spacing)*8)_calc(var(--spacing)*8)]',
   ],
   {
     variants: {

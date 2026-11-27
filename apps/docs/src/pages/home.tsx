@@ -3,7 +3,7 @@ import { componentGroups, componentIds, foundationPages, gatedCount, policies } 
 import { hrefFor } from '../router.ts';
 import { Page, PageHeader, Section } from '../ui.tsx';
 
-const grid = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 260)),1fr))] gap-14';
+const grid = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] gap-14';
 
 export function Home() {
   return (

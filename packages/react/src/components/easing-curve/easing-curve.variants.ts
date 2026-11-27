@@ -43,7 +43,7 @@ export const easingCurveTrackVariants = cva('pointer-events-none absolute inset-
 export const easingCurveBallVariants = cva(
   [
     'absolute top-14 size-28 rounded-sm bg-surface-inverse shadow-2',
-    'left-[calc(var(--spacing) * 12+(100%-var(--spacing) * 52)*var(--p))] scale-(--s) opacity-(--o)',
+    'left-[calc(var(--spacing)*12+(100%-var(--spacing)*52)*var(--p))] scale-(--s) opacity-(--o)',
     'transition-[left,scale,opacity] [transition-duration:var(--dur)] [transition-timing-function:var(--ease)]',
   ],
   {

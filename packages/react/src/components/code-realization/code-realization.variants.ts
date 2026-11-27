@@ -78,7 +78,7 @@ export const codeRealizationSeparatorVariants = cva('h-2 min-w-16 flex-1 rounded
   variants: {
     reached: {
       true: 'bg-success',
-      false: 'bg-[repeating-linear-gradient(90deg,var(--cs-color-border-strong)_0_var(--spacing),transparent_var(--spacing)_calc(var(--spacing) * 8))]',
+      false: 'bg-[repeating-linear-gradient(90deg,var(--cs-color-border-strong)_0_var(--spacing),transparent_var(--spacing)_calc(var(--spacing)*8))]',
     },
   },
   defaultVariants: { reached: false },

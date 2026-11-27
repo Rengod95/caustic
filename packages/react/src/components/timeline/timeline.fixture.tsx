@@ -68,6 +68,6 @@ export default defineFixture({
       </Timeline>
     ),
     'revision-history-revisions': () => <Revisions />,
-    'list-activity-activity-feed': () => <div className="mx-auto w-full max-w-[calc(var(--spacing) * 480)]"><Feed /></div>,
+    'list-activity-activity-feed': () => <div className="mx-auto w-full max-w-[calc(var(--spacing)*480)]"><Feed /></div>,
   },
 });

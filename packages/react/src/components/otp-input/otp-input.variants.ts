@@ -21,7 +21,7 @@ export const otpCellVariants = cva([
   'min-w-0 border-0 bg-surface p-0 text-center font-mono text-text outline-none',
   'caret-surface-inverse transition-control',
   // The current-cell caret mark, drawn as a background image (an input has no pseudo-elements). --otp-cue is the tone colour.
-  '[--otp-cue:var(--cs-color-surface-inverse)] bg-center bg-no-repeat bg-[length:calc(var(--spacing) * 2)_1em]',
+  '[--otp-cue:var(--cs-color-surface-inverse)] bg-center bg-no-repeat bg-[length:calc(var(--spacing)*2)_1em]',
   'data-[current]:not-focus:bg-[image:linear-gradient(var(--otp-cue),var(--otp-cue))]',
   'shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
   'focus:shadow-[var(--cs-focus-field)] not-data-[inverted]:focus:bg-bg-sunken data-[inverted]:focus:bg-surface-inverse',

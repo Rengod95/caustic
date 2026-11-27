@@ -81,7 +81,7 @@ export const imageFillImageVariants = cva(
 );
 
 export const imageFillCropFrameVariants = cva(
-  'pointer-events-none absolute left-[calc(var(--spacing) * 30)] right-[calc(var(--spacing) * 30)] top-14 bottom-14 rounded-xs border-[1.5px] border-dashed border-canvas-handle shadow-[0_0_0_999px_var(--cs-color-media-scrim)] transition-opacity duration-base ease-out',
+  'pointer-events-none absolute left-[calc(var(--spacing)*30)] right-[calc(var(--spacing)*30)] top-14 bottom-14 rounded-xs border-[1.5px] border-dashed border-canvas-handle shadow-[0_0_0_999px_var(--cs-color-media-scrim)] transition-opacity duration-base ease-out',
   {
     variants: { mode: { fill: 'opacity-0', fit: 'opacity-0', crop: 'opacity-100', tile: 'opacity-0' } },
     defaultVariants: { mode: 'fill' },

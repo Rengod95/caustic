@@ -52,7 +52,7 @@ export const themeGalleryItemVariants = cva([
 });
 
 export const themeGalleryPreviewVariants = cva(
-  'm-8 grid h-theme-preview-h grid-cols-[calc(var(--spacing) * 32)_1fr] gap-6 overflow-hidden rounded-sm bg-(--m-bg) p-8 shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]',
+  'm-8 grid h-theme-preview-h grid-cols-[calc(var(--spacing)*32)_1fr] gap-6 overflow-hidden rounded-sm bg-(--m-bg) p-8 shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]',
 );
 export const themeGallerySidebarVariants = cva('grid content-start gap-4 rounded-sm bg-(--m-surf) p-6');
 export const themeGallerySidebarItemVariants = cva('h-4 rounded-xs bg-(--m-muted) first:bg-(--m-acc)');

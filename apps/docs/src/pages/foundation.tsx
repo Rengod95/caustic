@@ -8,7 +8,7 @@ import { useSettings } from '../settings.tsx';
 import { Bullets, Chip, Mono, Page, PageHeader, Section } from '../ui.tsx';
 
 const T = tokens;
-const grid = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 200)),1fr))] gap-12';
+const grid = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*200)),1fr))] gap-12';
 const card = 'rounded-md bg-surface p-14 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]';
 
 /** A color from resolved token data, drawn over a checker so alpha stays visible. */

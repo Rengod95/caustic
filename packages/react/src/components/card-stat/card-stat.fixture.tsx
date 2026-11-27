@@ -4,7 +4,7 @@ import { Button } from '../button/index.ts';
 import { CardFooter, CardMeta, CardSpacer } from '../card/index.ts';
 import { CardStat, type CardStatProps } from './card-stat.tsx';
 
-const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing) * 260)),1fr))] items-start gap-14';
+const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14';
 
 export default defineFixture({
   id: 'card-stat',

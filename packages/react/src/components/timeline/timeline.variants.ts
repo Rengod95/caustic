@@ -55,7 +55,7 @@ export const timelineRowListVariants = cva('gap-2');
 // tone edge; outline = a 1px tone edge; solid = raised control rows with the control edge. The chosen entry always inverts.
 export const timelineRowVariants = cva(
   [
-    'transition-control press group relative grid w-full cursor-pointer grid-cols-[calc(var(--spacing) * 22)_1fr_auto_var(--cs-icon-sm)] items-center gap-8 rounded-sm px-8 text-left font-ui text-text outline-none',
+    'transition-control press group relative grid w-full cursor-pointer grid-cols-[calc(var(--spacing)*22)_1fr_auto_var(--cs-icon-sm)] items-center gap-8 rounded-sm px-8 text-left font-ui text-text outline-none',
     'focus-visible:shadow-focus aria-selected:focus-visible:shadow-focus',
     // The chosen entry inverts (selected utility: ink fill, paper text, no edge). Hover on it keeps the ink.
     'aria-selected:selected aria-selected:hover:bg-surface-inverse',
@@ -86,7 +86,7 @@ export const timelineRowVariants = cva(
 
 /** The spine of a row: 1px border-strong through the node centre (8px inset + half the 22px cell), 1px past each row edge to
  *  bridge the row gap; the first row starts at its middle and the last ends at its middle. */
-export const timelineRowSpineVariants = cva('absolute -top-px -bottom-px left-[calc(var(--spacing) * 19)] w-px -translate-x-1/2 bg-border-strong group-first:top-1/2 group-last:bottom-1/2');
+export const timelineRowSpineVariants = cva('absolute -top-px -bottom-px left-[calc(var(--spacing)*19)] w-px -translate-x-1/2 bg-border-strong group-first:top-1/2 group-last:bottom-1/2');
 
 export const timelineRowNodeVariants = cva('grid h-full place-items-center');
 
@@ -108,10 +108,10 @@ export const timelineMarkerItemVariants = cva('group relative grid items-start g
   variants: {
     rise: { true: 'animate-rise', false: '' },
     size: {
-      xs: 'grid-cols-[calc(var(--spacing) * 24)_1fr]',
-      sm: 'grid-cols-[calc(var(--spacing) * 28)_1fr]',
-      md: 'grid-cols-[calc(var(--spacing) * 32)_1fr]',
-      lg: 'grid-cols-[calc(var(--spacing) * 40)_1fr]',
+      xs: 'grid-cols-[calc(var(--spacing)*24)_1fr]',
+      sm: 'grid-cols-[calc(var(--spacing)*28)_1fr]',
+      md: 'grid-cols-[calc(var(--spacing)*32)_1fr]',
+      lg: 'grid-cols-[calc(var(--spacing)*40)_1fr]',
     },
   },
   defaultVariants: { rise: true, size: 'md' },
@@ -121,10 +121,10 @@ export const timelineMarkerItemVariants = cva('group relative grid items-start g
 export const timelineMarkerSpineVariants = cva('absolute bottom-2 w-[1px] bg-border group-last:hidden', {
   variants: {
     size: {
-      xs: 'left-[calc(var(--spacing) * 11.5)] top-[calc(var(--spacing) * 26)]',
-      sm: 'left-[calc(var(--spacing) * 13.5)] top-[calc(var(--spacing) * 30)]',
-      md: 'left-[calc(var(--spacing) * 15.5)] top-[calc(var(--spacing) * 34)]',
-      lg: 'left-[calc(var(--spacing) * 19.5)] top-[calc(var(--spacing) * 42)]',
+      xs: 'left-[calc(var(--spacing)*11.5)] top-[calc(var(--spacing)*26)]',
+      sm: 'left-[calc(var(--spacing)*13.5)] top-[calc(var(--spacing)*30)]',
+      md: 'left-[calc(var(--spacing)*15.5)] top-[calc(var(--spacing)*34)]',
+      lg: 'left-[calc(var(--spacing)*19.5)] top-[calc(var(--spacing)*42)]',
     },
   },
   defaultVariants: { size: 'md' },
@@ -207,23 +207,23 @@ export const timelineItemVariants = cva('group relative grid grid-cols-[var(--cs
   variants: {
     rise: { true: 'animate-rise', false: '' },
     size: {
-      xs: 'grid-cols-[calc(var(--spacing) * 14)_1fr_auto]',
-      sm: 'grid-cols-[calc(var(--spacing) * 16)_1fr_auto]',
+      xs: 'grid-cols-[calc(var(--spacing)*14)_1fr_auto]',
+      sm: 'grid-cols-[calc(var(--spacing)*16)_1fr_auto]',
       md: '',
-      lg: 'grid-cols-[calc(var(--spacing) * 20)_1fr_auto]',
+      lg: 'grid-cols-[calc(var(--spacing)*20)_1fr_auto]',
     },
   },
   defaultVariants: { rise: true, size: 'md' },
 });
 
 /** The spine: 1px line from below the node to the row bottom, centred under the node; hidden on the last entry. */
-export const timelineSpineVariants = cva('absolute bottom-0 left-[calc(var(--spacing) * 8.5)] top-check w-[1px] bg-border group-last:hidden', {
+export const timelineSpineVariants = cva('absolute bottom-0 left-[calc(var(--spacing)*8.5)] top-check w-[1px] bg-border group-last:hidden', {
   variants: {
     size: {
-      xs: 'top-14 left-[calc(var(--spacing) * 6.5)]',
-      sm: 'top-16 left-[calc(var(--spacing) * 7.5)]',
+      xs: 'top-14 left-[calc(var(--spacing)*6.5)]',
+      sm: 'top-16 left-[calc(var(--spacing)*7.5)]',
       md: '',
-      lg: 'top-20 left-[calc(var(--spacing) * 9.5)]',
+      lg: 'top-20 left-[calc(var(--spacing)*9.5)]',
     },
   },
   defaultVariants: { size: 'md' },

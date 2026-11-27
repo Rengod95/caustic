@@ -72,10 +72,10 @@ export const cardStatSparkVariants = cva(
   {
     variants: {
       size: {
-        xs: '-mx-8 -mb-8 w-[calc(100%+var(--spacing) * 16)]',
+        xs: '-mx-8 -mb-8 w-[calc(100%+var(--spacing)*16)]',
         sm: '-mx-inset-compact-x -mb-inset-compact-y w-[calc(100%+2*var(--cs-inset-compact-x))]',
         md: '-mx-inset-regular-x -mb-inset-regular-y w-[calc(100%+2*var(--cs-inset-regular-x))]',
-        lg: '-mx-20 -mb-20 w-[calc(100%+var(--spacing) * 40)]',
+        lg: '-mx-20 -mb-20 w-[calc(100%+var(--spacing)*40)]',
       },
     },
     defaultVariants: { size: 'md' },

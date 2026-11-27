@@ -162,10 +162,10 @@ export const layerTreeDropVariants = cva(
   [
     // Centred in the 3px row gap: half the gap plus half the 2px line above the row edge.
     // The enter offsets reset to rest: they inherit from a popover's enter modifiers, and the fade is opacity only.
-    'animate-enter [--cs-enter-x:0] [--cs-enter-y:0] [--cs-enter-scale:1] pointer-events-none absolute right-6 -top-[calc(var(--spacing) * 2.5)] h-2 rounded-xs',
-    'left-[calc(var(--spacing) * 6+var(--depth)*var(--cs-size-tree-indent))]',
+    'animate-enter [--cs-enter-x:0] [--cs-enter-y:0] [--cs-enter-scale:1] pointer-events-none absolute right-6 -top-[calc(var(--spacing)*2.5)] h-2 rounded-xs',
+    'left-[calc(var(--spacing)*6+var(--depth)*var(--cs-size-tree-indent))]',
     'before:absolute before:-left-4 before:-top-3 before:size-8 before:rounded-full before:bg-surface before:content-[""]',
-    'data-[drop=after]:-bottom-[calc(var(--spacing) * 2.5)] data-[drop=after]:top-auto',
+    'data-[drop=after]:-bottom-[calc(var(--spacing)*2.5)] data-[drop=after]:top-auto',
   ],
   {
     // The line and its ring dot take the tree tone's solid (accent by default).

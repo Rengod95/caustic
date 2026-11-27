@@ -20,7 +20,8 @@ function defaultsFor(spec: Spec): Record<string, unknown> {
 
 const axes = (spec: Spec): { name: string; values: string[]; default: string; description?: string }[] => [
   ...Object.entries(spec.variants).map(([name, v]) => ({ name, values: v.values, default: v.default, description: v.description })),
-  ...(spec.sizes ? [{ name: 'size', values: spec.sizes.values, default: spec.sizes.default, description: undefined }] : []),
+  // A spec may list size both as a variant axis and in sizes; show it once (the variant carries the description).
+  ...(spec.sizes && !('size' in spec.variants) ? [{ name: 'size', values: spec.sizes.values, default: spec.sizes.default, description: undefined }] : []),
 ];
 
 /** Props typed as a union of string literals ('a' | 'b') that are not already variant axes: the playground offers them too. */

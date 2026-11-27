@@ -27,10 +27,10 @@ export const listVariants = cva(
     // One separator column: every separator starts at 14 + the widest leading element + 12, so a mixed list
     // draws one clean column of hairlines. Each leading kind present publishes its width; the rows take the max.
     'has-[[data-lead=tile]]:[--li-max-tile:var(--cs-size-list-tile)] has-[[data-lead=avatar]]:[--li-max-avatar:var(--cs-size-avatar-lg)]',
-    'has-[[data-lead=thumb]]:[--li-max-thumb:calc(var(--spacing) * 64)] has-[[data-lead=check]]:[--li-max-check:var(--cs-size-check)]',
+    'has-[[data-lead=thumb]]:[--li-max-thumb:calc(var(--spacing)*64)] has-[[data-lead=check]]:[--li-max-check:var(--cs-size-check)]',
     // Reorder rows: the grip (16), or the grip, a 12 gap and the 22px position badge (50) when numbered.
-    'has-[[data-lead=grip]]:[--li-max-grip:var(--cs-icon-md)] has-[[data-lead=grip-index]]:[--li-max-grip:calc(var(--spacing) * 50)]',
-    'has-[[data-lead=tile],[data-lead=avatar],[data-lead=thumb],[data-lead=check],[data-lead=grip],[data-lead=grip-index]]:[--li-sep-gap:calc(var(--spacing) * 12)]',
+    'has-[[data-lead=grip]]:[--li-max-grip:var(--cs-icon-md)] has-[[data-lead=grip-index]]:[--li-max-grip:calc(var(--spacing)*50)]',
+    'has-[[data-lead=tile],[data-lead=avatar],[data-lead=thumb],[data-lead=check],[data-lead=grip],[data-lead=grip-index]]:[--li-sep-gap:calc(var(--spacing)*12)]',
   ],
   {
     variants: {
@@ -162,7 +162,7 @@ export const listRowVariants = cva(
   [
     'group/row relative text-body text-text',
     'before:absolute before:end-0 before:top-0 before:h-px before:bg-border-subtle',
-    'before:start-[calc(var(--spacing) * 14+max(var(--li-lead,0px),var(--li-max-tile,0px),var(--li-max-avatar,0px),var(--li-max-thumb,0px),var(--li-max-check,0px),var(--li-max-grip,0px))+var(--li-sep-gap,0px))] first:before:hidden',
+    'before:start-[calc(var(--spacing)*14+max(var(--li-lead,0px),var(--li-max-tile,0px),var(--li-max-avatar,0px),var(--li-max-thumb,0px),var(--li-max-check,0px),var(--li-max-grip,0px))+var(--li-sep-gap,0px))] first:before:hidden',
     'has-[[data-slot=list-trigger]]:hover:bg-fill-hover has-[[data-slot=list-trigger]:active]:bg-fill-pressed',
     'data-[state=checked]:not-data-[disabled]:bg-fill-selected data-[state=checked]:not-data-[disabled]:hover:bg-fill-selected',
     'data-[disabled]:pointer-events-none data-[disabled]:text-text-disabled data-[disabled]:data-[state=checked]:bg-surface-muted',
@@ -238,12 +238,12 @@ export const listLeadVariants = cva('', {
   variants: {
     lead: {
       none: '',
-      tile: '[--li-lead:var(--cs-size-list-tile)] [--li-sep-gap:calc(var(--spacing) * 12)]',
-      avatar: '[--li-lead:var(--cs-size-avatar-lg)] [--li-sep-gap:calc(var(--spacing) * 12)]',
-      thumb: '[--li-lead:calc(var(--spacing) * 64)] [--li-sep-gap:calc(var(--spacing) * 12)]',
-      check: '[--li-lead:var(--cs-size-check)] [--li-sep-gap:calc(var(--spacing) * 12)]',
-      grip: '[--li-lead:var(--cs-icon-md)] [--li-sep-gap:calc(var(--spacing) * 12)]',
-      'grip-index': '[--li-lead:calc(var(--spacing) * 50)] [--li-sep-gap:calc(var(--spacing) * 12)]',
+      tile: '[--li-lead:var(--cs-size-list-tile)] [--li-sep-gap:calc(var(--spacing)*12)]',
+      avatar: '[--li-lead:var(--cs-size-avatar-lg)] [--li-sep-gap:calc(var(--spacing)*12)]',
+      thumb: '[--li-lead:calc(var(--spacing)*64)] [--li-sep-gap:calc(var(--spacing)*12)]',
+      check: '[--li-lead:var(--cs-size-check)] [--li-sep-gap:calc(var(--spacing)*12)]',
+      grip: '[--li-lead:var(--cs-icon-md)] [--li-sep-gap:calc(var(--spacing)*12)]',
+      'grip-index': '[--li-lead:calc(var(--spacing)*50)] [--li-sep-gap:calc(var(--spacing)*12)]',
     },
   },
   defaultVariants: { lead: 'none' },

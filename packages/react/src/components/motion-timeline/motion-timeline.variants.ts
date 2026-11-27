@@ -45,7 +45,7 @@ export const motionTimelineBodyVariants = cva('relative');
 /** Time ruler: starts after the label column, a hairline below and a tick every 5 % along the bottom. */
 export const motionTimelineRulerVariants = cva([
   'relative ml-timeline-label-w h-24 cursor-col-resize touch-none border-b border-border-subtle',
-  'bg-[repeating-linear-gradient(90deg,var(--cs-color-border)_0_1px,transparent_1px_5%)] bg-position-[0_100%] bg-size-[100%_calc(var(--spacing) * 6)] bg-no-repeat',
+  'bg-[repeating-linear-gradient(90deg,var(--cs-color-border)_0_1px,transparent_1px_5%)] bg-position-[0_100%] bg-size-[100%_calc(var(--spacing)*6)] bg-no-repeat',
 ]);
 
 export const motionTimelineRulerLabelVariants = cva('absolute top-4 left-(--x) -translate-x-1/2 font-mono text-code-sm whitespace-nowrap text-text-tertiary');
@@ -71,11 +71,11 @@ export const motionTimelineLaneLabelVariants = cva([
 export const motionTimelineTrackVariants = cva('relative h-full cursor-col-resize touch-none');
 
 /** The animated range: a chart-family series colour (PROPOSAL E9), not accent; the chart family has no edge. Centred on the lane. */
-export const motionTimelineBarVariants = cva('absolute top-[calc(50%-var(--spacing) * 7)] left-(--l) h-14 w-(--w) rounded-xs bg-category-blue');
+export const motionTimelineBarVariants = cva('absolute top-[calc(50%-var(--spacing)*7)] left-(--l) h-14 w-(--w) rounded-xs bg-category-blue');
 
 /** A keyframe, centred on the lane: its ring and selected fill read --mt-key (the root tone), accent by default. */
 export const motionTimelineKeyframeVariants = cva([
-  'absolute top-[calc(50%-var(--spacing) * 6)] left-(--l) size-10 -translate-x-1/2 rotate-45 cursor-pointer rounded-xs bg-surface outline-none transition-control press-sm',
+  'absolute top-[calc(50%-var(--spacing)*6)] left-(--l) size-10 -translate-x-1/2 rotate-45 cursor-pointer rounded-xs bg-surface outline-none transition-control press-sm',
   'shadow-[inset_0_0_0_1.5px_var(--mt-key,var(--cs-color-surface-inverse))]',
   'focus-visible:shadow-focus aria-pressed:bg-[color:var(--mt-key,var(--cs-color-surface-inverse))]',
 ]);
