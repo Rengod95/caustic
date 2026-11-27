@@ -121,10 +121,11 @@ export function Select({ value, defaultValue, onValueChange, open, defaultOpen, 
   if (!inline) {
     return (
       <SelectContext.Provider value={{ inline: false, value: val, choose: () => {}, size, reduced }}>
-        <RS.Root {...defined({ value, defaultValue, onValueChange, disabled, name })} open={isOpen} onOpenChange={setOpen}>
+        {/* The Select owns the value (controlled or not), so the trigger label follows every choice even while the listbox is unmounted. */}
+        <RS.Root {...defined({ disabled, name })} value={val} onValueChange={setVal} open={isOpen} onOpenChange={setOpen}>
           <RS.Trigger asChild>
             <PickerTrigger
-              data-slot="select-trigger" indicator="select" invalid={invalid} disabled={disabled}
+              data-slot="select-trigger" variant="bare" indicator="select" invalid={invalid} disabled={disabled}
               className={cn(trigger, '[&[data-placeholder]_[data-slot=picker-trigger-value]]:text-text-tertiary', className)}
               {...props}
             >
@@ -155,7 +156,7 @@ export function Select({ value, defaultValue, onValueChange, open, defaultOpen, 
   return (
     <SelectContext.Provider value={{ inline: true, value: val, choose, size, reduced }}>
       <PickerTrigger
-        ref={triggerRef} data-slot="select-trigger" role="combobox" indicator="select" open={isOpen} invalid={invalid} disabled={disabled}
+        ref={triggerRef} data-slot="select-trigger" variant="bare" role="combobox" indicator="select" open={isOpen} invalid={invalid} disabled={disabled}
         aria-haspopup="listbox" aria-controls={isOpen ? listId : undefined} placeholder={placeholder}
         onClick={() => setOpen(!isOpen)}
         className={cn(trigger, className)}

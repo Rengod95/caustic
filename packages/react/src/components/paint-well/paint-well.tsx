@@ -8,7 +8,8 @@ import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContract } from '../../hooks/use-field-contract.ts';
 import { Badge } from '../badge/badge.tsx';
 import { ColorWell } from '../color-well/color-well.tsx';
-import { HexInput } from '../hex-input/hex-input.tsx';
+import { hexFieldClass, useHexField } from '../../hooks/use-hex-field.ts';
+import { Input } from '../input/input.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { NumberField } from '../number-field/number-field.tsx';
 import { paintWellMessageVariants, paintWellRowVariants, paintWellTokenVariants, paintWellVariants } from './paint-well.variants.ts';
@@ -123,6 +124,15 @@ export function PaintWell({
   const shownMessage = ownerInvalid ? message : draftInvalid ? invalidMessage : null;
   const hasMessage = shownMessage != null;
   const wellInert = isDisabled('well') || isReserved('well');
+  const hexField = useHexField({
+    value: paint.hex, mixed: isMixed('hex'), invalid: hexBad, disabled: isDisabled('hex'), reserved: isReserved('hex'), commitMode,
+    onDraftChange: d => {
+      contract.draft('hex', d);
+      setHexInvalid(d.error !== null);
+      onDraftChange?.({ field: 'hex', text: d.text, value: d.value, error: d.error, dirty: d.dirty });
+    },
+    onValueChange: hex => { contract.commit('hex', { field: 'hex', value: hex }, () => setPaint({ ...paint, hex })); },
+  });
   return (
     <div
       data-slot="paint-well" data-bound={bound || undefined} data-mixed={isMixed('hex') || isMixed('alpha') || wellMixed || undefined}
@@ -173,30 +183,25 @@ export function PaintWell({
         ) : (
           <>
           <div data-slot="paint-well-hex" aria-busy={isReserved('hex') || undefined} data-reserved={isReserved('hex') || undefined} {...contract.wrapAttrs('hex')} className="min-w-0">
-            <HexInput
-              aria-label={labels.hex} size={size} value={paint.hex} mixed={isMixed('hex')} mixedLabel={labels.mixed} invalid={hexBad}
-              disabled={isDisabled('hex')} reserved={isReserved('hex')} commitMode={commitMode}
+            <Input
+              aria-label={labels.hex} size={size} variant="soft" prefix="#" className={hexFieldClass} invalid={hexField.invalid} disabled={isDisabled('hex')}
+              placeholder={isMixed('hex') ? labels.mixed : undefined}
               aria-describedby={hasMessage ? messageId : contract.describedBy('hex')}
               data-field="hex" data-dirty={contract.isDirty('hex') || undefined}
+              {...hexField.inputProps}
               onFocus={() => { if (!isReserved('hex') && !isDisabled('hex')) contract.focus('hex'); }}
-              onBlur={() => { if (!isReserved('hex') && !isDisabled('hex')) contract.blur('hex'); }}
-              onDraftChange={d => {
-                contract.draft('hex', d);
-                setHexInvalid(d.error !== null);
-                onDraftChange?.({ field: 'hex', text: d.text, value: d.value, error: d.error, dirty: d.dirty });
-              }}
-              onValueChange={hex => { contract.commit('hex', { field: 'hex', value: hex }, () => setPaint({ ...paint, hex })); }}
+              onBlur={() => { hexField.inputProps.onBlur(); if (!isReserved('hex') && !isDisabled('hex')) contract.blur('hex'); }}
             />
           </div>
           <div data-slot="paint-well-alpha" aria-busy={isReserved('alpha') || undefined} data-reserved={isReserved('alpha') || undefined} {...contract.wrapAttrs('alpha')} className="w-field-alpha-w">
             <NumberField
-              aria-label={labels.alpha} size={size} unit="%" min={0} max={100} mixed={isMixed('alpha')} mixedLabel={labels.mixed}
-              disabled={isDisabled('alpha')} reserved={isReserved('alpha')} commitMode={commitMode}
+              aria-label={labels.alpha} size={size} suffix="%" min={0} max={100} placeholder={labels.mixed}
+              disabled={isDisabled('alpha')} readOnly={isReserved('alpha')} commitMode={commitMode}
               {...limits?.alpha}
               {...contract.inputProps('alpha', isReserved('alpha') || isDisabled('alpha'))}
               aria-describedby={contract.describedBy('alpha')}
               invalid={contract.isInvalid('alpha') || (typeof invalidProp === 'object' && invalidProp.alpha === true)}
-              value={paint.alpha} onValueChange={alpha => { contract.commit('alpha', { field: 'alpha', value: alpha }, () => setPaint({ ...paint, alpha })); }}
+              value={isMixed('alpha') ? null : paint.alpha} onValueChange={alpha => { contract.commit('alpha', { field: 'alpha', value: alpha }, () => setPaint({ ...paint, alpha })); }}
               onDraftChange={d => { contract.draft('alpha', d); onDraftChange?.({ field: 'alpha', text: d.text, value: d.value, error: d.error, dirty: d.dirty }); }}
               onPreviewChange={v => onPreviewChange?.(v === null ? null : { hex: paint.hex, alpha: v })}
             />

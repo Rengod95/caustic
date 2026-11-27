@@ -165,6 +165,7 @@ export default defineSpec({
   flags: { floating: true, agent: { shimmer: ['true'] }, motionLoop: true },
   composition: { uses: ['field', 'input', 'menu', 'select', 'picker-trigger', 'badge'], radix: ['@radix-ui/react-popover'] },
   examples: [
+    { id: 'trigger-variants', title: 'Combobox trigger · variants', doc: 'select-menu#combobox-trigger-variants' },
     { id: 'select-and-combobox', title: 'Select & combobox', doc: 'select-menu#select-and-combobox' },
     { id: 'font-picker-open', title: 'Font picker (popup)', doc: 'typography-controls#font-picker' },
     { id: 'model-menu', title: 'Model menu (popup)', doc: 'model-menu#model-menu' },

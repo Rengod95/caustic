@@ -135,13 +135,11 @@ export function PositionSize({
     return next;
   };
   const field = (key: PositionSizeDraftField, readOnly = false) => ({
-    value: shown[key],
+    value: geo[key] === null || flagged(mixed, key) ? null : shown[key],
+    placeholder: labels.mixed,
     size,
-    mixed: geo[key] === null || flagged(mixed, key),
-    mixedLabel: labels.mixed,
     disabled: flagged(disabled, key),
-    reserved: flagged(reserved, key),
-    readOnly,
+    readOnly: readOnly || flagged(reserved, key),
     commitMode,
     ...limits?.[key],
     ...contract.inputProps(key, flagged(reserved, key) || flagged(disabled, key)),
@@ -233,11 +231,11 @@ export function PositionSize({
       <div data-slot="position-size-position" className={positionSizeRow({ row: 'position' })}>
         <div data-slot="position-size-x" className="min-w-0" {...wrap('x')}><NumberField aria-label={labels.x} label={labels.xShort} {...field('x')} /></div>
         <div data-slot="position-size-y" className="min-w-0" {...wrap('y')}><NumberField aria-label={labels.y} label={labels.yShort} {...field('y')} /></div>
-        <div data-slot="position-size-rotation" className="min-w-0" {...wrap('rotation')}><NumberField aria-label={labels.rotation} label={<RotateCw />} unit="°" {...field('rotation')} /></div>
+        <div data-slot="position-size-rotation" className="min-w-0" {...wrap('rotation')}><NumberField aria-label={labels.rotation} label={<RotateCw />} suffix="°" {...field('rotation')} /></div>
       </div>
       <div data-slot="position-size-size" className={positionSizeRow({ row: 'size' })}>
-        <div data-slot="position-size-width" className={modeControl === 'select' ? 'grid min-w-0 gap-4' : 'min-w-0'} {...wrap('width')}><NumberField aria-label={labels.width} label={labels.widthShort} unit={mode('width', widthMode)} {...field('width', derivedReadOnly && (widthMode === 'hug' || widthMode === 'fill'))} />{modeSelect('width', widthMode)}</div>
-        <div data-slot="position-size-height" className={modeControl === 'select' ? 'grid min-w-0 gap-4' : 'min-w-0'} {...wrap('height')}><NumberField aria-label={labels.height} label={labels.heightShort} unit={mode('height', heightMode)} {...field('height', derivedReadOnly && (heightMode === 'hug' || heightMode === 'fill'))} />{modeSelect('height', heightMode)}</div>
+        <div data-slot="position-size-width" className={modeControl === 'select' ? 'grid min-w-0 gap-4' : 'min-w-0'} {...wrap('width')}><NumberField aria-label={labels.width} label={labels.widthShort} suffix={mode('width', widthMode)} {...field('width', derivedReadOnly && (widthMode === 'hug' || widthMode === 'fill'))} />{modeSelect('width', widthMode)}</div>
+        <div data-slot="position-size-height" className={modeControl === 'select' ? 'grid min-w-0 gap-4' : 'min-w-0'} {...wrap('height')}><NumberField aria-label={labels.height} label={labels.heightShort} suffix={mode('height', heightMode)} {...field('height', derivedReadOnly && (heightMode === 'hug' || heightMode === 'fill'))} />{modeSelect('height', heightMode)}</div>
         <IconButton data-slot="position-size-lock" label={labels.lockRatio} size="xs" onPressedChange={guard('lockRatio', setLock)} {...toggle('lockRatio', lock)}><Link /></IconButton>
       </div>
       <div data-slot="position-size-turn" className={positionSizeTurnRow()}>

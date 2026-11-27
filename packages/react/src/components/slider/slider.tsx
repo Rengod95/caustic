@@ -19,7 +19,7 @@ export type SliderVariant = Exclude<Variant2, 'subtle'> | Track | Form;
 
 /** NumberField props the row passes through to its field; the value, bounds and value model come from the Slider. */
 export type SliderFieldOptions = Omit<NumberFieldProps,
-  'value' | 'defaultValue' | 'onValueChange' | 'min' | 'max' | 'step' | 'unit' | 'mixed' | 'mixedLabel' | 'reserved' | 'locked' | 'commitMode' | 'onDraftChange' | 'onPreviewChange' | 'disabled'>;
+  'value' | 'defaultValue' | 'onValueChange' | 'min' | 'max' | 'step' | 'suffix' | 'placeholder' | 'readOnly' | 'locked' | 'commitMode' | 'onDraftChange' | 'onPreviewChange' | 'disabled'>;
 
 export interface SliderProps extends Omit<ComponentProps<typeof S.Root>, 'value' | 'defaultValue' | 'onValueChange' | 'onValueCommit' | 'asChild' | 'orientation' | 'inverted' | 'minStepsBetweenThumbs' | 'onClick'> {
   /** Track: solid (default), soft, outline, ghost, the own tracks gradient, alpha and ruler, or the discrete forms dots and bars. */
@@ -232,8 +232,8 @@ export function Slider({
       {field && (
         <div data-slot="slider-field" className={sliderFieldVariants()}>
           <NumberField
-            aria-label={name} {...fieldProps} unit={unit} disabled={disabled} reserved={reserved} locked={false} mixed={mixed} mixedLabel={mixedLabel} commitMode={commitMode}
-            value={round(current / fieldScale)} onValueChange={v => setCurrent(clamp(round(v * fieldScale), min, max))}
+            aria-label={name} {...fieldProps} suffix={unit} disabled={disabled} readOnly={reserved} locked={false} placeholder={mixedLabel} commitMode={commitMode}
+            value={mixed ? null : round(current / fieldScale)} onValueChange={v => setCurrent(clamp(round(v * fieldScale), min, max))}
             onDraftChange={d => onDraftChange?.({ ...d, value: d.value === null ? null : round(d.value * fieldScale) })}
             min={min / fieldScale} max={max / fieldScale} step={step / fieldScale}
           />

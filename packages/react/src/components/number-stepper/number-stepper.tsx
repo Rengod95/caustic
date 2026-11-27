@@ -24,6 +24,7 @@ export interface NumberStepperProps extends Omit<ComponentProps<'input'>, 'value
   parse?: ((text: string) => number | null) | undefined;
   /** Value to text. Pass formatPercent for a percent value. */
   formatValue?: ((value: number) => string) | undefined;
+  /** What each − and + press (and each arrow key) adds or takes away. Default 1; a decimal step (0.1, 0.25) keeps exact decimals. The result stays inside min and max. */
   step?: number | undefined;
   min?: number | undefined;
   max?: number | undefined;
@@ -70,7 +71,7 @@ export function NumberStepper({
     >
       <button type="button" tabIndex={-1} data-slot="number-stepper-decrement" aria-label={decrementLabel} disabled={isDisabled || reserved || (min !== undefined && current !== null && current <= min)} className={button} onClick={() => stepBy(-step)}><Minus aria-hidden /></button>
       <input
-        data-slot="number-stepper-control" role="spinbutton" inputMode="numeric"
+        data-slot="number-stepper-control" role="spinbutton" inputMode={Number.isInteger(step) ? 'numeric' : 'decimal'}
         aria-valuenow={current ?? undefined} aria-valuemin={min} aria-valuemax={max}
         aria-describedby={field?.describedBy} aria-required={field?.required || undefined} disabled={isDisabled}
         className={cn(numberStepperControlVariants({ size }), className)}

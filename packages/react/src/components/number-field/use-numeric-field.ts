@@ -1,7 +1,7 @@
 import type { FocusEvent, KeyboardEvent } from 'react';
 import { useCommittedValue, type CommittedValueDraft } from './use-committed-value.ts';
 
-/** The value-model props every numeric field (NumberField, NumberStepper, PercentField) takes. */
+/** The value-model props every numeric field (NumberField, NumberStepper) takes. */
 export interface NumericFieldOptions {
   value?: number | null | undefined;
   defaultValue?: number | null | undefined;
@@ -24,6 +24,16 @@ export interface NumericFieldOptions {
 }
 
 export const clampNumber = (v: number, min = -Infinity, max = Infinity): number => Math.min(max, Math.max(min, v));
+/** The decimal places of a number as written ("0.25" is 2, "1e-7" is 7). */
+const decimalsOf = (n: number): number => {
+  const [mantissa = '', exponent = '0'] = String(n).split('e');
+  return Math.max(0, (mantissa.split('.')[1]?.length ?? 0) - Number(exponent));
+};
+/** `a + b` without float noise (0.1 + 0.2 is 0.3): rounded to the finer of the two decimal counts. */
+export const addExact = (a: number, b: number): number => {
+  const places = Math.min(12, Math.max(decimalsOf(a), decimalsOf(b)));
+  return Number((a + b).toFixed(places));
+};
 export const parseNumber = (text: string): number | null => { const n = Number(text); return Number.isFinite(n) ? n : null; };
 
 /**
@@ -42,11 +52,11 @@ export function useNumericField(o: NumericFieldOptions) {
   });
   const current = cv.current;
   /** A discrete step (arrow key or stepper button). */
-  const stepBy = (by: number) => cv.commitValue(clampNumber(Math.round(((current ?? (startFromMin ? min ?? 0 : 0)) + by) * 1000) / 1000, min, max));
+  const stepBy = (by: number) => cv.commitValue(clampNumber(addExact(current ?? (startFromMin ? min ?? 0 : 0), by), min, max));
   const keyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     onKeyDown?.(e);
     if (cv.inert) return;
-    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); stepBy((e.key === 'ArrowUp' ? 1 : -1) * step * (e.shiftKey ? 10 : e.altKey ? 0.1 : 1)); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); stepBy((e.key === 'ArrowUp' ? 1 : -1) * Number((step * (e.shiftKey ? 10 : e.altKey ? 0.1 : 1)).toPrecision(12))); }
     cv.keyDown(e);
   };
   /** The props of the input, the same in every numeric field. `value` is the draft text unless a preview replaces it. */

@@ -62,7 +62,6 @@ import foundationToolbar from './foundation-toolbar.spec.ts';
 import frameLabel from './frame-label.spec.ts';
 import gradientEditor from './gradient-editor.spec.ts';
 import gridTracks from './grid-tracks.spec.ts';
-import hexInput from './hex-input.spec.ts';
 import iconButton from './icon-button.spec.ts';
 import imageFill from './image-fill.spec.ts';
 import importPanel from './import-panel.spec.ts';
@@ -85,7 +84,6 @@ import numberStepper from './number-stepper.spec.ts';
 import otpInput from './otp-input.spec.ts';
 import pagination from './pagination.spec.ts';
 import paintWell from './paint-well.spec.ts';
-import percentField from './percent-field.spec.ts';
 import pickerTrigger from './picker-trigger.spec.ts';
 import policyFindings from './policy-findings.spec.ts';
 import popover from './popover.spec.ts';
@@ -192,7 +190,6 @@ export const registry: Record<string, SpecInput> = {
   'frame-label': frameLabel,
   'gradient-editor': gradientEditor,
   'grid-tracks': gridTracks,
-  'hex-input': hexInput,
   'icon-button': iconButton,
   'image-fill': imageFill,
   'import-panel': importPanel,
@@ -215,7 +212,6 @@ export const registry: Record<string, SpecInput> = {
   'otp-input': otpInput,
   'pagination': pagination,
   'paint-well': paintWell,
-  'percent-field': percentField,
   'picker-trigger': pickerTrigger,
   'policy-findings': policyFindings,
   'popover': popover,

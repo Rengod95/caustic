@@ -9,7 +9,8 @@ import { cssColor, hsvToHex, parseHex, rgbToHsv } from '../../lib/color-math.ts'
 import { resolveCssColor } from '../../lib/color-resolve.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContract } from '../../hooks/use-field-contract.ts';
-import { HexInput } from '../hex-input/hex-input.tsx';
+import { hexFieldClass, useHexField } from '../../hooks/use-hex-field.ts';
+import { Input } from '../input/input.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { NumberField } from '../number-field/number-field.tsx';
 import { SegmentedControl, SegmentedControlItem } from '../segmented-control/segmented-control.tsx';
@@ -216,6 +217,10 @@ export function ColorPicker({
     const hsv = rgbToHsv(rgb);
     commitTo('hex', { field: 'hex', value: digits.toUpperCase() }, { h: hsv.s === 0 || hsv.v === 0 ? color.h : hsv.h, s: hsv.s, v: hsv.v, a: digits.length === 8 ? rgb.a / 100 : color.a });
   };
+  const hexField = useHexField({
+    value: hex, mixed: isMixed('hex'), invalid: contract.isInvalid('hex'), disabled: isDisabled('hex'), reserved: isReserved('hex'), commitMode, onValueChange: setHex,
+    onDraftChange: d => { contract.draft('hex', d); onDraftChange?.({ field: 'hex', text: d.text, value: d.value, error: d.error, dirty: d.dirty }); },
+  });
   const pickSwatch = (id: string) => {
     if (isReserved('swatches')) return;
     const item = items.find(i => i.id === id);
@@ -351,19 +356,19 @@ export function ColorPicker({
             {has('fields') && <div data-slot="color-picker-fields" className={colorPickerFieldsVariants()}>
               <button data-slot="color-picker-format" type="button" aria-label={labels.format} className={colorPickerFormatVariants()}>{labels.hex}<ChevronDown aria-hidden /></button>
               <div data-slot="color-picker-hex" className="min-w-0" {...wrap('hex')} {...contract.wrapAttrs('hex')}>
-                <HexInput
-                  aria-label={labels.hex} value={hex} mixed={isMixed('hex')} mixedLabel={labels.mixed} disabled={isDisabled('hex')} reserved={isReserved('hex')} commitMode={commitMode}
-                  invalid={contract.isInvalid('hex')} aria-describedby={contract.describedBy('hex')} data-field="hex" data-dirty={contract.isDirty('hex') || undefined}
+                <Input
+                  aria-label={labels.hex} variant="soft" prefix="#" className={hexFieldClass} disabled={isDisabled('hex')} invalid={hexField.invalid}
+                  placeholder={isMixed('hex') ? labels.mixed : undefined}
+                  aria-describedby={contract.describedBy('hex')} data-field="hex" data-dirty={contract.isDirty('hex') || undefined}
+                  {...hexField.inputProps}
                   onFocus={() => { if (!isReserved('hex') && !isDisabled('hex')) contract.focus('hex'); }}
-                  onBlur={() => { if (!isReserved('hex') && !isDisabled('hex')) contract.blur('hex'); }}
-                  onValueChange={setHex}
-                  onDraftChange={d => { contract.draft('hex', d); onDraftChange?.({ field: 'hex', text: d.text, value: d.value, error: d.error, dirty: d.dirty }); }}
+                  onBlur={() => { hexField.inputProps.onBlur(); if (!isReserved('hex') && !isDisabled('hex')) contract.blur('hex'); }}
                 />
               </div>
               <div data-slot="color-picker-alpha-field" className="w-picker-alpha-w" {...wrap('alpha')} {...contract.wrapAttrs('alphaField')}>
                 <NumberField
-                  aria-label={labels.alphaField} unit="%" min={0} max={100} value={alphaPct} mixed={isMixed('alpha')} mixedLabel={labels.mixed}
-                  disabled={isDisabled('alpha')} reserved={isReserved('alpha')} commitMode={commitMode}
+                  aria-label={labels.alphaField} suffix="%" min={0} max={100} value={isMixed('alpha') ? null : alphaPct} placeholder={labels.mixed}
+                  disabled={isDisabled('alpha')} readOnly={isReserved('alpha')} commitMode={commitMode}
                   {...contract.inputProps('alphaField', isReserved('alpha') || isDisabled('alpha'))}
                   onValueChange={a => { commitTo('alphaField', { field: 'alphaField', value: a }, { ...color, a: a / 100 }); }}
                   onDraftChange={d => { contract.draft('alphaField', d); onDraftChange?.({ field: 'alphaField', text: d.text, value: d.value, error: d.error, dirty: d.dirty }); }}
@@ -380,8 +385,8 @@ export function ColorPicker({
                 ] as const).map(([key, name, letter, current, max, unit, build]) => (
                   <div key={key} className="min-w-0" {...contract.wrapAttrs(key)}>
                     <NumberField
-                      aria-label={name} label={letter} unit={unit} min={0} max={max} value={Math.round(current)} mixed={wholeMixed} mixedLabel={labels.mixed}
-                      disabled={isDisabled('plane')} reserved={isReserved('plane')} commitMode={commitMode}
+                      aria-label={name} label={letter} suffix={unit} min={0} max={max} value={wholeMixed ? null : Math.round(current)} placeholder={labels.mixed}
+                      disabled={isDisabled('plane')} readOnly={isReserved('plane')} commitMode={commitMode}
                       {...contract.inputProps(key, isReserved('plane') || isDisabled('plane'))}
                       onValueChange={n => { commitTo(key, { field: key, value: n }, build(n)); }}
                       onDraftChange={d => { contract.draft(key, d); onDraftChange?.({ field: key, text: d.text, value: d.value, error: d.error, dirty: d.dirty }); }}

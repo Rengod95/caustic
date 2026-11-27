@@ -62,7 +62,6 @@ import foundationToolbar from './components/foundation-toolbar/foundation-toolba
 import frameLabel from './components/frame-label/frame-label.fixture.tsx';
 import gradientEditor from './components/gradient-editor/gradient-editor.fixture.tsx';
 import gridTracks from './components/grid-tracks/grid-tracks.fixture.tsx';
-import hexInput from './components/hex-input/hex-input.fixture.tsx';
 import iconButton from './components/icon-button/icon-button.fixture.tsx';
 import imageFill from './components/image-fill/image-fill.fixture.tsx';
 import importPanel from './components/import-panel/import-panel.fixture.tsx';
@@ -85,7 +84,6 @@ import numberStepper from './components/number-stepper/number-stepper.fixture.ts
 import otpInput from './components/otp-input/otp-input.fixture.tsx';
 import pagination from './components/pagination/pagination.fixture.tsx';
 import paintWell from './components/paint-well/paint-well.fixture.tsx';
-import percentField from './components/percent-field/percent-field.fixture.tsx';
 import pickerTrigger from './components/picker-trigger/picker-trigger.fixture.tsx';
 import policyFindings from './components/policy-findings/policy-findings.fixture.tsx';
 import popover from './components/popover/popover.fixture.tsx';
@@ -192,7 +190,6 @@ export const fixtures: Record<string, Fixture> = {
   'frame-label': frameLabel,
   'gradient-editor': gradientEditor,
   'grid-tracks': gridTracks,
-  'hex-input': hexInput,
   'icon-button': iconButton,
   'image-fill': imageFill,
   'import-panel': importPanel,
@@ -215,7 +212,6 @@ export const fixtures: Record<string, Fixture> = {
   'otp-input': otpInput,
   'pagination': pagination,
   'paint-well': paintWell,
-  'percent-field': percentField,
   'picker-trigger': pickerTrigger,
   'policy-findings': policyFindings,
   'popover': popover,

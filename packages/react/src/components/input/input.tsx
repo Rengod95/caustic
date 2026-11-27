@@ -6,15 +6,15 @@ import { useFieldContext } from '../field/field-context.ts';
 import { inputAddonVariants, inputPrefixVariants, inputSuffixClass, inputVariants, type FieldSize } from './input.variants.ts';
 import { IconEmphasisProvider } from '../../icons/index.ts';
 
-/** Field emphasis (2.0): outline (default), solid (raised face with the edge), subtle (soft with a tone edge), soft, ghost (no face until hover), or sunken (the 32px inspector well that sits on grey). Inside a Field the Field's variant is the default. */
-export type InputVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'sunken';
+/** Field emphasis (2.0): outline (default), solid (raised face with the edge), subtle (soft with a tone edge), soft, or ghost (no face until hover). Inside a Field the Field's variant is the default. */
+export type InputVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
 
 export interface InputProps extends Omit<ComponentProps<'input'>, 'size' | 'prefix'> {
   /** Field height 32 · 36 · 40 · 44 (xs · sm · md · lg). */
   size?: FieldSize;
   /** Status colour: the edge of outline, the wash of soft. Neutral is the default. */
   tone?: Tone2;
-  /** Field emphasis: outline (default), solid, subtle, soft, ghost, or sunken (the 32px inspector well). Unset inside a Field = the Field's variant. */
+  /** Field emphasis: outline (default), solid, subtle, soft, or ghost. Unset inside a Field = the Field's variant. */
   variant?: InputVariant;
   /** Leading content: an icon or a short text such as "$". */
   prefix?: ReactNode;

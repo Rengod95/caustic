@@ -1,6 +1,6 @@
 # Caustic components
 
-> 122 React components for agent-native design tools, imported from '@caustic/react'.
+> 120 React components for agent-native design tools, imported from '@caustic/react'.
 
 Use the `caustic` CLI (package @caustic/cli) for detail instead of guessing:
 - `caustic find "<need>"` routes a need to fitting components; `caustic list --tree` shows the whole set.
@@ -49,9 +49,8 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 ## input.number: Enter or scrub a number, a dimension or an angle.
 
 - AngleDial (angle-dial): Set a direction or rotation by dragging a needle around a small dial, next to an angle field.
-- NumberField (number-field): The value field for numbers: scrub the label, step with arrows, commit on Enter, with mixed, locked and invalid states.
-- NumberStepper (number-stepper): A numeric field with − and + buttons around a centred value: a form quantity, or with the percent format the canvas zoom.
-- PercentField (percent-field): A numeric field for a percent value: the text reads "64%" inside the input, typed with or without the sign, from 0 to 100 by default.
+- NumberField (number-field): The value field for numbers: scrub the label, step with arrows, commit on Enter, with empty, locked, read-only and invalid states.
+- NumberStepper (number-stepper): A numeric field with − and + buttons around a centred value: a form quantity, or with the percent format the canvas zoom. step sets what each press changes.
 - Slider (slider): Set a number on a range by dragging, or step through a few named levels.
 
 ## input.pick: Choose a value from a list or menu that is not all visible at once.
@@ -71,7 +70,6 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 - ColorPicker (color-picker): Pick one paint in a popover: a saturation and brightness plane, hue and alpha, eyedropper, hex fields and page swatches.
 - ColorWell (color-well): A swatch of the current paint: flat colour, gradient or translucent colour, with a mixed look for multi-selections.
 - GradientEditor (gradient-editor): Edit a gradient on its preview: drag handles and stops, switch linear, radial or angular, set the angle, tune each stop.
-- HexInput (hex-input): Edit a colour as hex digits in an uppercase mono field, with token-bound, mixed and invalid looks.
 - PaintWell (paint-well): One solid paint in a row: a colour swatch, its hex digits and alpha, with token-bound, mixed and invalid looks.
 
 ## input.file: Add files or images.

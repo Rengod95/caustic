@@ -15,7 +15,7 @@ export default defineSpec({
     { name: 'channel', el: 'span', parent: 'readout', description: 'One pair: the channel letter (tertiary) and its value, 4px apart.' },
     { name: 'mode', el: 'any', parent: 'header', required: false, description: 'SegmentedControl xs (radio group, aria-label spaceLabel "Color space") with OKLCH, HSL and HEX: switches the rows. Hidden when spaces has one entry.' },
     { name: 'rows', el: 'div', parent: 'root', description: 'Vertical stack, 12px gap: three Slider rows with label and field (OKLCH: L, C, H; HSL: H, S, L), or the hex row.' },
-    { name: 'hex', el: 'div', parent: 'rows', required: false, description: 'HEX space only: a row with a # in the label column and a HexInput (aria-label "Hex") filling the rest.' },
+    { name: 'hex', el: 'div', parent: 'rows', required: false, description: 'HEX space only: a row with an Input (aria-label "Hex", prefix "#", soft, xs) filling the width.' },
     { name: 'note', el: 'p', parent: 'root', required: false, description: 'Explanatory line under the rows.' },
   ],
   variants: {
@@ -74,7 +74,7 @@ export default defineSpec({
     notes: ['Rows are labelled Lightness, Chroma and Hue (the visible L, C, H are abbreviations).', 'The readout is a polite live region so value changes are announced once per commit.', 'Track gradients leave sRGB at high chroma; the browser maps the out-of-gamut part, which is why a numeric field is always present.'],
   },
   policies: ['P4', 'P6'],
-  composition: { uses: ['slider', 'segmented-control', 'hex-input'] },
+  composition: { uses: ['slider', 'segmented-control', 'input'] },
   examples: [
     { id: 'oklch', title: 'Channel sliders · OKLCH', doc: 'slider#channel-sliders-oklch' },
     { id: 'hsl-space', title: 'Channel sliders · HSL', doc: 'react#channel-slider-hsl-space' },
@@ -83,7 +83,7 @@ export default defineSpec({
   usage: [
     'Row scales: L 0–100 (%), C 0–37 shown as 0.00–0.37 (fieldScale 100, no unit), H 0–360 (°).',
     'Each track is a linear-gradient built from about a dozen oklch() stops across the channel range; the thumb shows the current color.',
-    'Rows use Slider with label, field and variant="gradient". The space switch is SegmentedControl xs (owner 2026-10-27, proposal B: the OKLCH badge looked like a control but could not be changed). HSL rows paint hsl() ramps; the hex row is HexInput. The value stays OKLCH: HSL and hex edits go through sRGB (clamped to the sRGB cube), so a colour outside sRGB moves into it when edited there.',
+    'Rows use Slider with label, field and variant="gradient". The space switch is SegmentedControl xs (owner 2026-10-27, proposal B: the OKLCH badge looked like a control but could not be changed). HSL rows paint hsl() ramps; the hex row is an Input with prefix "#". The value stays OKLCH: HSL and hex edits go through sRGB (clamped to the sRGB cube), so a colour outside sRGB moves into it when edited there.',
     'Examples hsl-space and hex-space show the other two spaces (React baselines, no specimen).',
     'Example default: oklch(0.66 0.17 42).',
   ],

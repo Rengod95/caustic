@@ -9,7 +9,7 @@ import { CanvasGuide } from '../canvas-guide/index.ts';
 import { CanvasHint, CanvasHintItem } from '../canvas-hint/index.ts';
 import { CanvasRuler } from '../canvas-ruler/index.ts';
 import { NumberStepper } from '../number-stepper/index.ts';
-import { formatPercent, parsePercent } from '../percent-field/index.ts';
+import { formatPercent, parsePercent } from '../number-stepper/percent-format.ts';
 import { FloatingBar, FloatingBarItem, FloatingBarSeparator } from '../floating-bar/index.ts';
 import { FrameLabel } from '../frame-label/index.ts';
 import { CanvasSelection, type CanvasSelectionProps } from './canvas-selection.tsx';

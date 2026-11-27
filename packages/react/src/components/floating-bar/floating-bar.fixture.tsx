@@ -1,7 +1,7 @@
 import { Frame, Grid3x3, Hand, Magnet, MessageCircle, MousePointer2, PenTool, Square, Type, WandSparkles } from '../../icons/index.ts';
 import { defineFixture } from '../../lib/fixture.ts';
 import { NumberStepper } from '../number-stepper/index.ts';
-import { formatPercent, parsePercent } from '../percent-field/index.ts';
+import { formatPercent, parsePercent } from '../number-stepper/percent-format.ts';
 import { FloatingBar, FloatingBarGroup, FloatingBarItem, FloatingBarSeparator, type FloatingBarItemProps, type FloatingBarProps } from './floating-bar.tsx';
 
 const stage = 'canvas-grid flex flex-col items-center gap-14 rounded-md py-28 [background-size:var(--cs-space-16)_var(--cs-space-16)]';

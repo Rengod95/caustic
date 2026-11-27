@@ -4,7 +4,8 @@ import { cn } from '../../lib/cn.ts';
 import type { CommonProps, Tone2 } from '../../lib/common-props.ts';
 import { clamp, parseHex, rgbToHex, type Rgb } from '../../lib/color-math.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import { HexInput } from '../hex-input/hex-input.tsx';
+import { hexFieldClass, useHexField } from '../../hooks/use-hex-field.ts';
+import { Input } from '../input/input.tsx';
 import { SegmentedControl, SegmentedControlItem } from '../segmented-control/segmented-control.tsx';
 import { Slider } from '../slider/slider.tsx';
 import {
@@ -96,6 +97,7 @@ export function ChannelSlider({
   const swatch = color(round(v.l, 2), round(v.c, 2), Math.round(v.h));
   const rgb = oklchToRgb(v);
   const hex = rgbToHex(rgb);
+  const hexField = useHexField({ value: hex, disabled, onValueChange: h => { const p = parseHex(h); if (p) setV(rgbToOklch(p)); } });
   const x = rgbToHsl(rgb);
   const vars = { '--c': swatch } as CSSProperties;
   // The readout names each channel (tertiary letter, primary value): values to read, not a CSS string.
@@ -167,10 +169,9 @@ export function ChannelSlider({
         )}
         {mode === 'hex' && (
           <div data-slot="channel-slider-hex" className="flex items-center gap-10">
-            <span aria-hidden className="w-slider-label-w shrink-0 text-caption text-text-secondary">#</span>
-            <HexInput
-              aria-label="Hex" disabled={disabled} className="min-w-0 flex-1" value={hex}
-              onValueChange={h => { const p = parseHex(h); if (p) setV(rgbToOklch(p)); }}
+            <Input
+              aria-label="Hex" prefix="#" size="xs" variant="soft" disabled={disabled} containerClassName="min-w-0 flex-1" className={hexFieldClass}
+              invalid={hexField.invalid} {...hexField.inputProps}
             />
           </div>
         )}

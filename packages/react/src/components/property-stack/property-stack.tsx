@@ -227,9 +227,9 @@ export function PropertyStack({
             ) : well}
             control={!effect && item.opacity !== undefined ? (
               <NumberField
-                aria-label={labels.opacity} unit="%" min={0} max={100} disabled={off} reserved={held} commitMode={commitMode}
+                aria-label={labels.opacity} suffix="%" min={0} max={100} disabled={off} readOnly={held} commitMode={commitMode}
                 {...limits?.opacity}
-                value={item.opacity} mixed={item.opacity === null} mixedLabel={labels.mixed} containerClassName="w-field-alpha-w"
+                value={item.opacity} placeholder={labels.mixed} containerClassName="w-field-alpha-w"
                 invalid={bad} aria-describedby={describedBy?.[item.id]} data-field="opacity" data-dirty={contract.isDirty(opacityKey) || undefined}
                 onFocus={() => { if (!off && !held) onFieldFocus?.({ field: 'opacity', id: item.id }); }}
                 onScrubStart={() => { if (!off && !held) onFieldFocus?.({ field: 'opacity', id: item.id }); }}
