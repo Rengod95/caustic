@@ -14,7 +14,7 @@
 
 Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단계(12개 추가)에서 2.0 토큰으로 옮기고 기준 그림을 다시 승인한다.
 
-`accordion`, `activity-tree`, `add-card`, `agent-request`, `alert`, `app-tile`, `badge`, `button`, `caption`, `card`, `card-stat`, `checkbox`, `chip`, `choice-group`, `code-diff`, `combobox`, `context-analytics`, `copy-line`, `dialog`, `empty-state`, `field`, `floating-bar`, `icon-button`, `input`, `kbd`, `link-card`, `list`, `list-description`, `list-navigation`, `list-row-button`, `loading-indicator`, `menu`, `message`, `notice-card`, `number-field`, `number-stepper`, `percent-field`, `popover`, `progress`, `radio-group`, `screen-header`, `scroll-area`, `section-header`, `segmented-control`, `select`, `settings-list`, `sheet`, `shimmer-text`, `side-panel`, `skeleton`, `stepper`, `switch`, `table`, `tabs`, `tag-input`, `textarea`, `timeline`, `toast`, `tooltip`, `well-card`
+`accordion`, `activity-tree`, `add-card`, `agent-request`, `alert`, `app-tile`, `badge`, `button`, `caption`, `card`, `card-stat`, `checkbox`, `chip`, `choice-group`, `choice-tiles`, `code-diff`, `combobox`, `context-analytics`, `copy-line`, `dialog`, `empty-state`, `field`, `floating-bar`, `icon-button`, `input`, `kbd`, `link-card`, `list`, `list-description`, `list-navigation`, `list-row-button`, `loading-indicator`, `menu`, `message`, `notice-card`, `number-field`, `number-stepper`, `percent-field`, `popover`, `progress`, `radio-group`, `screen-header`, `scroll-area`, `section-header`, `segmented-control`, `select`, `settings-list`, `sheet`, `shimmer-text`, `side-panel`, `skeleton`, `stepper`, `switch`, `table`, `tabs`, `tag-input`, `textarea`, `timeline`, `toast`, `tooltip`, `well-card`
 
 ## 카드 분리 (2026-11-27)
 
@@ -60,6 +60,15 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - `progress`는 값이 있는 막대와 링만 남겼다. 값을 모르는 진행(`indeterminate`)은 새 컴포넌트 `loading-indicator`로 나눴다(막대 `layout="bar"`, 링 `layout="ring"`). 서로 다른 동작은 다른 컴포넌트라는 원칙을 따른다.
 - `status-dot`은 컴포넌트가 아니라 아이콘이다. `dot-orb`처럼 `packages/react/src/icons/`로 옮겼고 `@caustic/react/icons`에서 import한다(`StatusDot`, `toneMap`, `statusToneOf`). 글자(label)는 빼서 점만 그리고, `size`(xs 12, sm 14, md 16, lg 20)를 더했다.
 - `stepper`는 `checklist`와 `variant`, `radius`, `shadow`, `bare`를 모두 지웠다. 디자인은 하나이고, 크기(xs, sm, md, lg)가 레일, 표시, 간격, 글자를 함께 바꾼다. 세로일 때 표시와 이름이 첫 줄에서 시작한다. 단계 사이 간격은 `stepGap`으로 정한다. 에이전트 계획 체크리스트는 `plan`이 자체 구현으로 가져갔다.
+
+## 검토 3차 (폼)
+
+- `choice-tiles`를 `choice-group`에서 나눠 새 컴포넌트로 만들었다(`ChoiceTiles`, `ChoiceTilesItem`). 동작과 prop은 예전 `layout="tile"`과 같고, `columns` 기본값은 4다. `choice-group`의 `layout`은 `answer`(기본)와 `card` 둘이고 `check` prop은 타일 전용이라 `choice-tiles`로 갔다. `export-controls`와 `import-panel`은 `ChoiceTiles`를 쓴다. active 개수는 병합 때 main에서 다시 센다.
+- `field`: `group`은 `multiControl`로 이름을 바꿨다(OTP 칸, 라디오처럼 컨트롤 여럿을 한 라벨로 묶을 때, `role="group"`). `required`와 `optional`은 `necessity: 'required' | 'optional'` 하나로 합쳤고, `optionalLabel`과 `optionalPlacement`는 `optional`일 때만 쓸 수 있다. 필수 별표는 variant와 tone에 상관없이 항상 danger 색이다. `size`는 라벨과 간격뿐 아니라 안쪽 컨트롤(Input, Textarea, Select, NumberField, NumberStepper, TagInput, OtpInput, DatePicker, Combobox)의 높이와 글자도 바꾼다. 컨트롤이 자기 `size`를 지정하면 그 값이 이긴다.
+- `checkbox`: 눌러서 켜지는 동작은 이미 정상이었다. 문제는 문서 쪽이었다. 변형 표가 켜지지 않은 상자만 보여 주어 checked, mixed, tone, variant 차이를 볼 수 없었고, 상자를 라벨로 감싼 예시가 없었다. 픽스처에 `states`, `variants`, `sizes`, `labelled` 예시를 더했다.
+- `combobox`: `sunken` variant, `tint`(`ComboboxTile`), `popupWidth`, 보통 `inline` prop을 없앴다. variant는 Input, Select와 같은 solid, subtle, soft, outline, ghost이고 같은 모양이다. 팝업 트리거는 Select 트리거와 같은 클래스로 그린다. 패널 너비는 항상 트리거(컨테이너) 너비다. 제자리 그리기는 prop이 아니라 내부 컨텍스트(`ComboboxInPlace`)이며 커맨드 팔레트와 문서 견본만 쓴다. `radius`는 트리거에도 적용된다. `shimmer`는 `ComboboxRow`의 prop이고, 놀이터 스위치가 연결되지 않았던 것을 픽스처에 연결했다.
+- `kbd`: 글 뭉치는 `text-box: trim-both cap alphabetic`으로 대문자 높이에 맞추고, 아이콘 상자 높이는 `1lh`(글 줄 높이)로 맞췄다. `⌘`는 대체 글꼴이 1px 어긋나서 Command 아이콘으로 그린다. 아이콘 중심과 글 중심은 모든 크기에서 0.11px 안에서 맞는다.
+- 문서 사이트 컴포넌트 쪽에 픽스처 `examples`를 그리는 "Examples" 구역을 더했다.
 
 ## reserve (71개)
 

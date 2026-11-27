@@ -49,10 +49,11 @@ const keyOf = (list: string[], i: number) => JSON.stringify([list[i], list.slice
 
 /** Enters a list of short strings as removable tags (Chips). */
 export function TagInput({
-  value, defaultValue, delimiters = DEFAULT_DELIMITERS, allowDuplicates = false, invalid, disabled, tone, variant, radius, gap, size, id, onValueChange,
+  value, defaultValue, delimiters = DEFAULT_DELIMITERS, allowDuplicates = false, invalid, disabled, tone, variant, radius, gap, size: sizeProp, id, onValueChange,
   onKeyDown, className, containerClassName, ...props
 }: TagInputProps) {
   const field = useFieldContext();
+  const size = sizeProp ?? field?.size;
   const control = useRef<HTMLInputElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const [tags, setTags] = useControllableState<string[]>({ value, defaultValue: defaultValue ?? [], onChange: onValueChange });

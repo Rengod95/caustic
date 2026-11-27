@@ -1,7 +1,6 @@
 import { Globe, Search } from '../../icons/index.ts';
 import { CircleCheck } from '../../icons/index.ts';
 import { defineFixture } from '../../lib/fixture.ts';
-import { Button } from '../button/button.tsx';
 import { Input } from '../input/input.tsx';
 import { Select, SelectOption } from '../select/select.tsx';
 import { Textarea } from '../textarea/textarea.tsx';
@@ -16,10 +15,10 @@ export default defineFixture({
   examples: {
     anatomy: () => (
       <div className={col}>
-        <Field label="Project name" required count="9 / 40" hint="Shown in the share link and the browser tab.">
+        <Field label="Project name" necessity="required" count="9 / 40" hint="Shown in the share link and the browser tab.">
           <Input defaultValue="Orbit Pay" maxLength={40} />
         </Field>
-        <Field label="Website" optional optionalLabel="Optional">
+        <Field label="Website" necessity="optional" optionalLabel="Optional">
           <Input prefix={<Globe className="size-icon-sm" />} placeholder="https://" />
         </Field>
         <Field label="Workspace URL" error="Use lowercase letters, numbers and dashes.">
@@ -49,16 +48,16 @@ export default defineFixture({
         </Field>
       </div>
     ),
+    // size steps the gap, the label type and the control inside it; the controls here set no size of their own.
     sizes: () => (
       <div className={col}>
-        <Field label="Small, 36"><Input size="sm" prefix={<Search className="size-icon-sm" />} placeholder="Search" aria-label="Small field" /></Field>
-        <Field label="Medium, 40 (default)"><Input prefix={<Search className="size-icon-sm" />} placeholder="Search" aria-label="Medium field" /></Field>
-        <Field label="Large, 44"><Input size="lg" prefix={<Search />} placeholder="Search" aria-label="Large field" /></Field>
-        <div className="flex flex-wrap items-center gap-8">
-          <Button variant="outline" size="sm" className="h-field-sm">36</Button>
-          <Button variant="outline" className="h-field-md px-14">40</Button>
-          <Button className="h-field-lg rounded-md px-16">44</Button>
-        </div>
+        {(['xs', 'sm', 'md', 'lg'] as const).map(size => (
+          <Field key={size} size={size} label={`Size ${size}`} necessity="required" hint="The label, the gap and the control follow the Field size.">
+            <Input prefix={<Search className="size-icon-sm" />} placeholder="Search" />
+          </Field>
+        ))}
+        <Field size="sm" label="Plan"><Select defaultValue="team"><SelectOption value="team">Team</SelectOption><SelectOption value="free">Free</SelectOption></Select></Field>
+        <Field size="lg" label="Description"><Textarea defaultValue="A payments dashboard." rows={2} /></Field>
       </div>
     ),
   },

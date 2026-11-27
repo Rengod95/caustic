@@ -85,34 +85,20 @@ export const comboboxEmptyVariants = cva('flex items-center text-body text-text-
 
 /**
  * popup mode: the panel is the Menu surface (raised face, md corner, shadow md by default) holding the search, the listbox
- * and the footer. A column flex, so the search and listbox margins add up. width md = 280 (font picker), lg = 300 (model
- * menu), trigger = the trigger width. In place it centres in its column and shrinks with it; floating it scrolls within
+ * and the footer. A column flex, so the search and listbox margins add up. The panel is as wide as the trigger. In place it centres in its column and shrinks with it; floating it scrolls within
  * the available height.
  */
 export const comboboxPanelVariants = cva('flex min-w-0 flex-col', {
   variants: {
-    width: { trigger: 'w-[var(--radix-popover-trigger-width)]', md: 'w-popover-md', lg: 'w-model-menu-w' },
-    // In place the panel enters once it mounts (it is conditionally mounted, so it has no exit).
-    inline: { true: 'max-w-full justify-self-center animate-enter enter-scale origin-top', false: 'z-60 max-h-(--radix-popover-content-available-height) overflow-y-auto' },
+    // The panel is as wide as the trigger. In place there is no Radix trigger variable: it follows the width of the combobox, which is the trigger's.
+    // In place the panel enters once it mounted (it is conditionally mounted, so it has no exit).
+    inline: { true: 'w-full animate-enter enter-scale origin-top', false: 'z-60 w-[var(--radix-popover-trigger-width)] max-h-(--radix-popover-content-available-height) overflow-y-auto' },
   },
-  compoundVariants: [
-    // In place there is no Radix trigger variable: the panel follows the width of the combobox, which is the trigger's.
-    { width: 'trigger', inline: true, className: 'w-full' },
-  ],
-  defaultVariants: { width: 'md', inline: false },
+  defaultVariants: { inline: false },
 });
 
 /** The search Input wrapper, 4px above the list. */
 export const comboboxSearchVariants = cva('mb-4 text-body');
-
-/** In place and closed: an invisible zero-height box as wide as the panel in the trigger's cell, so the trigger has one width open or closed (owner 2026-10-27, font picker). */
-export const comboboxSizerVariants = cva('invisible col-start-1 row-start-1 h-0 max-w-full', {
-  variants: { width: { trigger: 'w-0', md: 'w-popover-md', lg: 'w-model-menu-w' } },
-  defaultVariants: { width: 'md' },
-});
-
-/** The trigger shares its grid cell with the sizer. */
-export const comboboxTriggerVariants = cva('col-start-1 row-start-1');
 
 /** Footer rows after the listbox, 2px apart and 2px under it. */
 export const comboboxFooterVariants = cva('grid gap-4');
@@ -139,17 +125,7 @@ export const comboboxRowLabelVariants = cva('min-w-0 truncate', {
 });
 
 /**
- * 18px tile with one centred capital or a 12px glyph. A provider tint is the category colour of its family (the mark
- * for the fill, the ink on the face for the glyph; FOUNDATION 분류 색), kept on the chosen (inverted) option. neutral: the
- * track fill with a secondary glyph (the + of a connect row). Disabled fill and text on a disabled option.
+ * 18px tile with one centred capital or a 12px glyph, on the track fill with a secondary glyph. Disabled fill and text on a
+ * disabled option.
  */
-export const comboboxTileVariants = cva('inline-grid size-check shrink-0 place-items-center rounded-sm text-caption font-semibold group-data-[disabled]:bg-surface-muted group-data-[disabled]:text-text-disabled [&_svg]:size-icon-xs', {
-  variants: {
-    tint: {
-      neutral: 'bg-fill-pressed text-text-secondary',
-      coral: 'bg-category-coral text-category-coral-ink', iris: 'bg-category-blue text-category-blue-ink', mint: 'bg-category-green text-category-green-ink',
-      amber: 'bg-category-yellow text-category-yellow-ink', slate: 'bg-text-tertiary text-text-inverse',
-    },
-  },
-  defaultVariants: { tint: 'iris' },
-});
+export const comboboxTileVariants = cva('inline-grid size-check shrink-0 place-items-center rounded-sm bg-fill-pressed text-caption font-semibold text-text-secondary group-data-[disabled]:bg-surface-muted group-data-[disabled]:text-text-disabled [&_svg]:size-icon-xs');

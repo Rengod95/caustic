@@ -34,9 +34,10 @@ const DIGIT = /^[0-9]$/, ALNUM = /^[0-9A-Za-z]$/;
 /** One character per cell. Typing advances, Backspace steps back, pasting fills the cells. */
 export function OtpInput({
   length = 6, value, defaultValue = '', separatorAfter, inputMode = 'numeric', invalid, disabled, autoFocus = false, onValueChange, onComplete,
-  cellLabel = i => `Digit ${i + 1}`, tone, variant, radius, shadow, size, className, ...props
+  cellLabel = i => `Digit ${i + 1}`, tone, variant, radius, shadow, size: sizeProp, className, ...props
 }: OtpInputProps) {
   const field = useFieldContext();
+  const size = sizeProp ?? field?.size;
   const cells = useRef<(HTMLInputElement | null)[]>([]);
   const [code, setCode] = useControllableState<string>({ value, defaultValue, onChange: v => { onValueChange?.(v); if (v.length === length) onComplete?.(v); } });
   const isInvalid = invalid ?? field?.invalid ?? false;

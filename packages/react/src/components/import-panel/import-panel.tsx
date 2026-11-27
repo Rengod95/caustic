@@ -5,7 +5,7 @@ import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { Button } from '../button/button.tsx';
 import { Input } from '../input/input.tsx';
-import { ChoiceGroup, ChoiceGroupItem } from '../choice-group/choice-group.tsx';
+import { ChoiceTiles, ChoiceTilesItem } from '../choice-tiles/choice-tiles.tsx';
 import { SegmentedControl, SegmentedControlItem } from '../segmented-control/segmented-control.tsx';
 import type { CommonProps, Size } from '../../lib/common-props.ts';
 import {
@@ -72,9 +72,9 @@ export function ImportPanel({
   const isUrl = currentSource === 'url';
   return (
     <div data-slot="import-panel" className={cn(importPanelVariants({ tone, variant }), importPanelFrameVariants({ radius, shadow, size }), className)} {...props}>
-      <ChoiceGroup data-slot="import-panel-sources" layout="tile" aria-label="Import source" columns="5" size={sizes.tiles} value={currentSource} onValueChange={v => setSource(v as string)}>
-        {SOURCES.map(s => <ChoiceGroupItem key={s.id} value={s.id} title={s.label} icon={s.icon} />)}
-      </ChoiceGroup>
+      <ChoiceTiles data-slot="import-panel-sources" aria-label="Import source" columns="5" size={sizes.tiles} value={currentSource} onValueChange={v => setSource(v as string)}>
+        {SOURCES.map(s => <ChoiceTilesItem key={s.id} value={s.id} title={s.label} icon={s.icon} />)}
+      </ChoiceTiles>
       <div data-slot="import-panel-field" className={importPanelFieldVariants()}>
         {children ?? (
           <Input aria-label="URL" size={sizes.field} prefix={<Globe />} value={currentUrl} onValueChange={setUrl} />

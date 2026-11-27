@@ -257,7 +257,7 @@ hover, pressed, selected는 아래 면 위에 겹치는 반투명 층(`fill-hove
 | `kind` | 내용의 종류 | code-diff add/remove, agent-request proposal/review |
 | `status` | 진행 상태 | pending/answered, idle/working |
 | `author` | 말한 쪽 | user/agent/system |
-| `layout` | 안쪽 배치 모양 | alert inline/page, choice-group card/tile |
+| `layout` | 안쪽 배치 모양 | alert inline/page, choice-group answer/card |
 
 이 표에 없는 축이 필요하면 먼저 이 표에 더한다. 같은 뜻을 다른 이름으로 두지 않는다.
 

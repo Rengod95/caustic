@@ -33,6 +33,7 @@ import channelSlider from './channel-slider.spec.ts';
 import checkbox from './checkbox.spec.ts';
 import chip from './chip.spec.ts';
 import choiceGroup from './choice-group.spec.ts';
+import choiceTiles from './choice-tiles.spec.ts';
 import codeDiff from './code-diff.spec.ts';
 import codeRealization from './code-realization.spec.ts';
 import colorPicker from './color-picker.spec.ts';
@@ -166,6 +167,7 @@ export const registry: Record<string, SpecInput> = {
   'checkbox': checkbox,
   'chip': chip,
   'choice-group': choiceGroup,
+  'choice-tiles': choiceTiles,
   'code-diff': codeDiff,
   'code-realization': codeRealization,
   'color-picker': colorPicker,

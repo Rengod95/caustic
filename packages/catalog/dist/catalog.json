@@ -37,6 +37,7 @@
       "components": [
         "alignment-pad",
         "choice-group",
+        "choice-tiles",
         "radio-group",
         "segmented-control",
         "theme-gallery",
@@ -49,6 +50,7 @@
         "checkbox",
         "chip",
         "choice-group",
+        "choice-tiles",
         "tag-input",
         "toggle-group"
       ]
@@ -536,6 +538,7 @@
         "canvas-hint",
         "checkbox",
         "choice-group",
+        "choice-tiles",
         "code-diff",
         "code-realization",
         "color-picker",
@@ -641,6 +644,7 @@
         "calendar",
         "channel-slider",
         "checkbox",
+        "choice-tiles",
         "color-picker",
         "color-tile",
         "color-well",
@@ -732,6 +736,7 @@
         "checkbox",
         "chip",
         "choice-group",
+        "choice-tiles",
         "combobox",
         "date-picker",
         "expression-editor",
@@ -2796,7 +2801,7 @@
         {
           "id": "proposal-proposal-and-clarification",
           "title": "Proposal & clarification",
-          "code": "const proposalBody = (\n  <>\n    <AgentRequestProse>I’ll add a list of up to three saved cards above the form, with an “Add card” row.</AgentRequestProse>\n    <AgentRequestSummary>\n      <Chip size=\"sm\">+ 1 component</Chip>\n      <Chip size=\"sm\">4 layers</Chip>\n    </AgentRequestSummary>\n  </>\n);\n\nconst Proposal = (props: Record<string, unknown>) => (\n  <AgentRequest kind=\"proposal\" title=\"Add saved cards\" badge=\"Plan mode\" {...props}>{proposalBody}</AgentRequest>\n);\n\n<div className=\"grid gap-14\">\n  <Proposal />\n  <ChoiceGroup layout=\"answer\" question=\"Should saved cards show the expiry date?\" defaultValue=\"show\">\n    <ChoiceGroupItem value=\"show\" title=\"Show expiry\" description=\"“Visa •••• 4242 · 08/27”\" />\n    <ChoiceGroupItem value=\"hide\" title=\"Hide expiry\" description=\"Shorter rows, details on tap\" />\n  </ChoiceGroup>\n</div>"
+          "code": "const proposalBody = (\n  <>\n    <AgentRequestProse>I’ll add a list of up to three saved cards above the form, with an “Add card” row.</AgentRequestProse>\n    <AgentRequestSummary>\n      <Chip size=\"sm\">+ 1 component</Chip>\n      <Chip size=\"sm\">4 layers</Chip>\n    </AgentRequestSummary>\n  </>\n);\n\nconst Proposal = (props: Record<string, unknown>) => (\n  <AgentRequest kind=\"proposal\" title=\"Add saved cards\" badge=\"Plan mode\" {...props}>{proposalBody}</AgentRequest>\n);\n\n<div className=\"grid gap-14\">\n  <Proposal />\n  <ChoiceGroup layout=\"answer\" question=\"Should saved cards show the expiry date?\" defaultValue=\"show\">\n    <ChoiceGroupItem value=\"show\" title=\"Show expiry\" description=\"“Visa •••• 4242, 08/27”\" />\n    <ChoiceGroupItem value=\"hide\" title=\"Hide expiry\" description=\"Shorter rows, details on tap\" />\n  </ChoiceGroup>\n</div>"
         },
         {
           "id": "review-request-review-request",
@@ -12283,7 +12288,28 @@
         "sheet",
         "table"
       ],
-      "examples": []
+      "examples": [
+        {
+          "id": "states",
+          "title": "Checkbox states",
+          "code": "<div className=\"flex flex-wrap items-center gap-16\">\n  <Checkbox aria-label=\"Unchecked\" />\n  <Checkbox aria-label=\"Checked\" defaultChecked />\n  <Checkbox aria-label=\"Mixed\" defaultChecked=\"indeterminate\" />\n  <Checkbox aria-label=\"Invalid\" invalid />\n  <Checkbox aria-label=\"Checked and invalid\" defaultChecked invalid />\n  <Checkbox aria-label=\"Disabled\" disabled />\n  <Checkbox aria-label=\"Checked and disabled\" defaultChecked disabled />\n</div>"
+        },
+        {
+          "id": "variants",
+          "title": "Checkbox variants and tones",
+          "code": "const tones = ['neutral', 'success', 'warning', 'danger', 'info'] as const;\n\nconst variants = ['solid', 'subtle', 'soft', 'outline', 'ghost'] as const;\n\n<div className=\"grid w-fit grid-cols-[auto_repeat(5,auto)] items-center gap-x-24 gap-y-12\">\n  <span />\n  {tones.map(t => <span key={t} className=\"text-caption text-text-tertiary\">{t}</span>)}\n  {variants.map(v => (\n    <div key={v} className=\"contents\">\n      <span className=\"text-caption text-text-tertiary\">{v}</span>\n      {tones.map(t => <Checkbox key={t} variant={v} tone={t} defaultChecked aria-label={`${v} ${t}`} />)}\n    </div>\n  ))}\n</div>"
+        },
+        {
+          "id": "sizes",
+          "title": "Checkbox sizes",
+          "code": "const sizes = ['xs', 'sm', 'md', 'lg'] as const;\n\n<div className=\"flex flex-wrap items-center gap-16\">\n  {sizes.map(s => <Checkbox key={s} size={s} defaultChecked aria-label={`Size ${s}`} />)}\n  {sizes.map(s => <Checkbox key={`m-${s}`} size={s} defaultChecked=\"indeterminate\" aria-label={`Mixed size ${s}`} />)}\n</div>"
+        },
+        {
+          "id": "labelled",
+          "title": "Checkbox with a label",
+          "code": "<div className=\"grid gap-12\">\n  <label className=\"flex w-fit cursor-pointer items-center gap-8 text-body text-text\">\n    <Checkbox defaultChecked /> Send me release notes\n  </label>\n  <label className=\"flex w-fit cursor-pointer items-center gap-8 text-body text-text\">\n    <Checkbox /> Share usage data\n  </label>\n</div>"
+        }
+      ]
     },
     "chip": {
       "id": "chip",
@@ -12697,7 +12723,7 @@
       "name": "ChoiceGroup",
       "category": "form",
       "status": "ready",
-      "intent": "Pick one or several options from a short set shown at once as cards, tiles or answer rows with room to explain.",
+      "intent": "Pick one or several options from a short set shown at once as answer rows (the default) or cards with room to explain.",
       "roles": [
         "choice.single",
         "choice.multi"
@@ -12715,12 +12741,10 @@
       "keywords": [
         "choice cards",
         "radio cards",
-        "option tiles",
         "pricing plans",
         "plan picker",
         "selectable cards",
-        "clarifying question",
-        "export format"
+        "clarifying question"
       ],
       "pairs": [
         "field",
@@ -12729,6 +12753,10 @@
         "message"
       ],
       "consider": [
+        {
+          "id": "choice-tiles",
+          "when": "a few short options fit best as a grid of equal tiles (an export format, an import source)"
+        },
         {
           "id": "radio-group",
           "when": "plain labels are enough and the list sits in a dense form"
@@ -12743,9 +12771,8 @@
         }
       ],
       "guidance": [
-        "card fits 2 to 4 options with a sentence or a price; tile fits a few short options; answer fits an agent question.",
-        "The answer layout applies on selection; there is no submit step.",
-        "In narrow columns give tile grids three columns or fewer."
+        "answer (the default) fits an agent question; card fits 2 to 4 options with a sentence or a price. For a grid of short options use ChoiceTiles.",
+        "The answer layout applies on selection; there is no submit step."
       ],
       "import": "import { ChoiceGroup, ChoiceGroupItem } from '@caustic/react';",
       "exports": [
@@ -12753,7 +12780,6 @@
         "ChoiceGroupItem",
         "choiceGroupVariants",
         "choiceGroupCardVariants",
-        "choiceGroupTileVariants",
         "choiceGroupAnswerVariants"
       ],
       "el": "div",
@@ -12788,7 +12814,7 @@
           "type": "'auto' | '1' | '2' | '3' | '4' | '5'",
           "default": "auto",
           "required": false,
-          "description": "Equal columns; auto = the layout's own (card auto-fit, tile 4, answer 1). Not a D8 axis yet: it stays a plain prop until the D8 table takes it.",
+          "description": "Equal columns; auto = the layout's own (answer 1, card auto-fit). Not a D8 axis yet: it stays a plain prop until the D8 table takes it.",
           "values": [
             "auto",
             "1",
@@ -12797,12 +12823,6 @@
             "4",
             "5"
           ]
-        },
-        "check": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "tile: corner check on the chosen tile. false: the inversion alone marks the choice. A chosen disabled tile shows it either way."
         },
         "selection": {
           "type": "'invert' | 'tint'",
@@ -12827,17 +12847,17 @@
         "title": {
           "type": "ReactNode",
           "required": true,
-          "description": "ChoiceGroupItem prop. Option name: card title, tile name, answer label."
+          "description": "ChoiceGroupItem prop. Option name: answer label, card title."
         },
         "description": {
           "type": "ReactNode",
           "required": false,
-          "description": "ChoiceGroupItem prop. card: the line under the title; tile: the caption; answer: the hint."
+          "description": "ChoiceGroupItem prop. answer: the hint; card: the line under the title."
         },
         "icon": {
           "type": "ReactNode",
           "required": false,
-          "description": "ChoiceGroupItem prop. Decorative glyph: above the name on a tile (the tile takes the glyph layout), before the title on a card."
+          "description": "ChoiceGroupItem prop. Decorative glyph before the title on a card."
         },
         "price": {
           "type": "ReactNode",
@@ -12852,17 +12872,11 @@
       },
       "exportProps": {
         "ChoiceGroup": {
-          "check": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "tile: corner check on the chosen tile. false: the inversion alone marks the choice. A chosen disabled tile shows it either way."
-          },
           "columns": {
             "type": "Columns",
             "default": "auto",
             "required": false,
-            "description": "Equal columns; auto = the layout's own (card auto-fit, tile 4, answer 1). Not a D8 axis yet: it stays a plain prop until the D8 table takes it.",
+            "description": "Equal columns; auto = the layout's own (answer 1, card auto-fit). Not a D8 axis yet: it stays a plain prop until the D8 table takes it.",
             "values": [
               "auto",
               "1",
@@ -12902,9 +12916,8 @@
             "required": false,
             "description": "",
             "values": [
-              "card",
-              "tile",
-              "answer"
+              "answer",
+              "card"
             ]
           },
           "onValueChange": {
@@ -13006,12 +13019,12 @@
           "description": {
             "type": "ReactNode",
             "required": false,
-            "description": "ChoiceGroupItem prop. card: the line under the title; tile: the caption; answer: the hint."
+            "description": "ChoiceGroupItem prop. answer: the hint; card: the line under the title."
           },
           "icon": {
             "type": "ReactNode",
             "required": false,
-            "description": "ChoiceGroupItem prop. Decorative glyph: above the name on a tile (the tile takes the glyph layout), before the title on a card."
+            "description": "ChoiceGroupItem prop. Decorative glyph before the title on a card."
           },
           "price": {
             "type": "ReactNode",
@@ -13026,7 +13039,7 @@
           "title": {
             "type": "ReactNode",
             "required": true,
-            "description": "ChoiceGroupItem prop. Option name: card title, tile name, answer label."
+            "description": "ChoiceGroupItem prop. Option name: answer label, card title."
           },
           "value": {
             "type": "string",
@@ -13038,12 +13051,11 @@
       "variants": {
         "layout": {
           "values": [
-            "card",
-            "tile",
-            "answer"
+            "answer",
+            "card"
           ],
-          "default": "card",
-          "description": "The item layout: card (whole-card options with a title, description and price), tile (a grid of equal tiles that invert when chosen; glyph over name when an item has an icon, else caption over name), answer (rows of an indicator, a label and a hint under a question)."
+          "default": "answer",
+          "description": "The item layout: answer (the default: rows of an indicator, a label and a hint under a question) or card (whole-card options with a title, description and price). Equal tiles are the separate ChoiceTiles component."
         },
         "tone": {
           "values": [
@@ -13054,7 +13066,7 @@
             "info"
           ],
           "default": "neutral",
-          "description": "Colour of the checked mark: neutral (default) is ink, paper on the inverted item with an ink dot; a status tone takes its solid with its on colour. On a tile it colours the tile face in the variant (solid, subtle, soft, outline, ghost); the chosen tile inverts whatever the tone."
+          "description": "Colour of the checked mark: neutral (default) is ink, paper on the inverted item with an ink dot; a status tone takes its solid with its on colour."
         },
         "variant": {
           "values": [
@@ -13065,7 +13077,7 @@
             "ghost"
           ],
           "default": "outline",
-          "description": "The item face (D8 2-1). outline (default): no face, a 1px border edge; tile and answer as well. subtle: the soft face plus a 1px inside edge (border). soft: the surface-muted face, no edge. solid: the raised face (neutral), or the tone solid face on a tile (on text). ghost: no face and no edge until hover. Every variant inverts when chosen. Hover is the fill-hover overlay."
+          "description": "The item face (D8 2-1). outline (default): no face, a 1px border edge. subtle: the soft face plus a 1px inside edge (border). soft: the surface-muted face, no edge. solid: the raised face (neutral). ghost: no face and no edge until hover. Every variant inverts when chosen. Hover is the fill-hover overlay."
         },
         "radius": {
           "values": [
@@ -13097,7 +13109,7 @@
             "lg"
           ],
           "default": "md",
-          "description": "card: padding and title, xs 8px / ui-sm, sm 10px / ui-dense, md 14px / ui-md, lg 20px / title-sm. tile: height and type, caption xs 40 / caption · sm 48 / small · md 54 / small · lg 64 / body; glyph xs 48 / caption · sm 54 / caption · md 62 / caption · lg 72 / small. answer: padding and type, xs 6px / caption, sm 8px / small, md 10px / body, lg 12px / body."
+          "description": "card: padding and title, xs 8px / ui-sm, sm 10px / ui-dense, md 14px / ui-md, lg 20px / title-sm. answer: padding and type, xs 6px / caption, sm 8px / small, md 10px / body, lg 12px / body."
         },
         "gap": {
           "values": [
@@ -13110,7 +13122,7 @@
             "xl"
           ],
           "default": "auto",
-          "description": "Space between items (D8). auto keeps the gap of the layout (card 10, tile and answer 6); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24."
+          "description": "Space between items (D8). auto keeps the gap of the layout (card 10, answer 6); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24."
         },
         "selection": {
           "values": [
@@ -13137,7 +13149,7 @@
           "el": "button",
           "parent": "ChoiceGroup",
           "required": true,
-          "description": "One option: role radio (single, roving tabindex) or checkbox (multiple), aria-checked, data-state, data-value. card: a button painted with the card look (it replaces the former CardChoice): grid content | indicator, md radius, 14px padding, surface border edge (outline). tile: grid, content centred, md radius, 54px (caption) or 62px (glyph) tall. answer: grid with a 20px indicator column and the text, 8px gap, 10px padding, md radius, 1px inset edge."
+          "description": "One option: role radio (single, roving tabindex) or checkbox (multiple), aria-checked, data-state, data-value. card: a button painted with the card look (it replaces the former CardChoice): grid content | indicator, md radius, 14px padding, surface border edge (outline). answer: grid with a 20px indicator column and the text, 8px gap, 10px padding, md radius, 1px inset edge."
         }
       ],
       "events": {
@@ -13156,9 +13168,9 @@
         "labelRequired": true,
         "notes": [
           "The group needs a name: aria-label (\"Plan\", \"Export format\") or the question, which names it through aria-labelledby.",
-          "The item is the radio or checkbox; the indicator, icon and check are decorative (aria-hidden). A tile is named by its title plus description (\"PNG 2×\").",
-          "Selection is aria-checked plus the inverted face (ink and paper swap, a luminance change, not hue alone); card and answer items also keep the indicator, and a chosen disabled tile keeps a check because it loses the inversion. Focus is the ring, never the selection.",
-          "Under selection tint the chosen face is a tone wash with a 1px edge, not an inversion: aria-checked and the indicator carry the state. A tile tint has no check unless check is on, so its wash and edge are the only mark."
+          "The item is the radio or checkbox; the indicator and icon are decorative (aria-hidden).",
+          "Selection is aria-checked plus the inverted face (ink and paper swap, a luminance change, not hue alone); card and answer items also keep the indicator. Focus is the ring, never the selection.",
+          "Under selection tint the chosen face is a tone wash with a 1px edge, not an inversion: aria-checked and the indicator carry the state."
         ]
       },
       "flags": {
@@ -13168,25 +13180,445 @@
       },
       "uses": [],
       "usedBy": [
-        "agent-request",
-        "export-controls",
-        "import-panel"
+        "agent-request"
       ],
       "examples": [
         {
           "id": "choice-cards-choice-cards",
           "title": "Cards",
-          "code": "const Plans = (props: P) => (\n  <ChoiceGroup aria-label=\"Plan\" defaultValue=\"pro\" {...props}>\n    <ChoiceGroupItem value=\"starter\" title=\"Starter\" description=\"1 editor · 3 projects\" price=\"$0\" priceUnit=\" / month\" />\n    <ChoiceGroupItem value=\"pro\" title=\"Pro\" description=\"Unlimited projects\" price=\"$24\" priceUnit=\" / month\" />\n    <ChoiceGroupItem value=\"team\" title=\"Team\" description=\"Roles & audit log\" price=\"$64\" priceUnit=\" / month\" />\n  </ChoiceGroup>\n);\n\nconst Targets = (props: P) => (\n  <ChoiceGroup type=\"multiple\" aria-label=\"Export targets\" defaultValue={['react', 'tokens']} {...props}>\n    <ChoiceGroupItem value=\"react\" title=\"React\" description=\"Components + Tailwind\" />\n    <ChoiceGroupItem value=\"swiftui\" title=\"SwiftUI\" description=\"Views + asset catalog\" />\n    <ChoiceGroupItem value=\"tokens\" title=\"Tokens\" description=\"DTCG JSON\" />\n  </ChoiceGroup>\n);\n\n<>\n  <Plans />\n  <Targets />\n</>"
-        },
-        {
-          "id": "option-tiles-option-tiles-fill",
-          "title": "Tiles: border or fill",
-          "code": "const formats: [string, string, string][] = [\n  ['svg', 'SVG', 'vector'], ['png', 'PNG', '2×'], ['jpg', 'JPG', 'quality'], ['webp', 'WebP', 'quality'],\n  ['pdf', 'PDF', 'print'], ['fig', 'FIG', 'selection'], ['jsx', 'JSX', 'React'], ['tokens', 'Tokens', 'DTCG'],\n];\n\nconst sources = [\n  { id: 'url', label: 'URL', icon: <Link /> },\n  { id: 'file', label: 'File', icon: <FileUp /> },\n  { id: 'html', label: 'HTML', icon: <CodeXml /> },\n  { id: 'jsx', label: 'JSX', icon: <FileCode /> },\n  { id: 'workspace', label: 'Workspace', icon: <Braces /> },\n];\n\nconst FormatTiles = (props: P) => (\n  <ChoiceGroup layout=\"tile\" aria-label=\"Export format\" defaultValue=\"png\" {...props}>\n    {formats.map(([id, label, caption]) => <ChoiceGroupItem key={id} value={id} title={label} description={caption} />)}\n  </ChoiceGroup>\n);\n\nconst SourceTiles = (props: P) => (\n  <ChoiceGroup layout=\"tile\" aria-label=\"Import source\" defaultValue=\"file\" columns=\"5\" {...props}>\n    {sources.map(s => <ChoiceGroupItem key={s.id} value={s.id} title={s.label} icon={s.icon} />)}\n  </ChoiceGroup>\n);\n\n<div className=\"grid w-400 gap-16\">\n  <FormatTiles />\n  <FormatTiles variant=\"soft\" />\n  <SourceTiles variant=\"soft\" />\n  <FormatTiles check />\n</div>"
+          "code": "const Plans = (props: P) => (\n  <ChoiceGroup layout=\"card\" aria-label=\"Plan\" defaultValue=\"pro\" {...props}>\n    <ChoiceGroupItem value=\"starter\" title=\"Starter\" description=\"1 editor, 3 projects\" price=\"$0\" priceUnit=\" / month\" />\n    <ChoiceGroupItem value=\"pro\" title=\"Pro\" description=\"Unlimited projects\" price=\"$24\" priceUnit=\" / month\" />\n    <ChoiceGroupItem value=\"team\" title=\"Team\" description=\"Roles & audit log\" price=\"$64\" priceUnit=\" / month\" />\n  </ChoiceGroup>\n);\n\nconst Targets = (props: P) => (\n  <ChoiceGroup layout=\"card\" type=\"multiple\" aria-label=\"Export targets\" defaultValue={['react', 'tokens']} {...props}>\n    <ChoiceGroupItem value=\"react\" title=\"React\" description=\"Components + Tailwind\" />\n    <ChoiceGroupItem value=\"swiftui\" title=\"SwiftUI\" description=\"Views + asset catalog\" />\n    <ChoiceGroupItem value=\"tokens\" title=\"Tokens\" description=\"DTCG JSON\" />\n  </ChoiceGroup>\n);\n\n<>\n  <Plans />\n  <Targets />\n</>"
         },
         {
           "id": "clarification-answer",
           "title": "Answers",
-          "code": "const Answers = (props: P) => (\n  <ChoiceGroup layout=\"answer\" question=\"Should saved cards show the expiry date?\" {...props}>\n    <ChoiceGroupItem value=\"show\" title=\"Show expiry\" description=\"“Visa •••• 4242 · 08/27”\" />\n    <ChoiceGroupItem value=\"hide\" title=\"Hide expiry\" description=\"Shorter rows, details on tap\" />\n  </ChoiceGroup>\n);\n\n<div className=\"w-400\">\n  <Answers defaultValue=\"show\" />\n</div>"
+          "code": "const Answers = (props: P) => (\n  <ChoiceGroup question=\"Should saved cards show the expiry date?\" {...props}>\n    <ChoiceGroupItem value=\"show\" title=\"Show expiry\" description=\"“Visa •••• 4242, 08/27”\" />\n    <ChoiceGroupItem value=\"hide\" title=\"Hide expiry\" description=\"Shorter rows, details on tap\" />\n  </ChoiceGroup>\n);\n\n<div className=\"w-400\">\n  <Answers defaultValue=\"show\" />\n</div>"
+        }
+      ]
+    },
+    "choice-tiles": {
+      "id": "choice-tiles",
+      "name": "ChoiceTiles",
+      "category": "form",
+      "status": "ready",
+      "intent": "Pick one or several options from a short set shown at once as a grid of equal tiles, such as an export format or an import source.",
+      "roles": [
+        "choice.single",
+        "choice.multi"
+      ],
+      "alsoFits": [
+        "input.pick"
+      ],
+      "placement": [
+        "form",
+        "overlay",
+        "inspector"
+      ],
+      "keywords": [
+        "option tiles",
+        "format picker",
+        "export format",
+        "import source",
+        "tile picker",
+        "selectable tiles"
+      ],
+      "pairs": [
+        "field",
+        "button",
+        "dialog"
+      ],
+      "consider": [
+        {
+          "id": "choice-group",
+          "when": "the options need a sentence, a price or an agent question"
+        },
+        {
+          "id": "segmented-control",
+          "when": "it is a compact switch between a few short modes"
+        },
+        {
+          "id": "select",
+          "when": "there are many options and space is tight"
+        }
+      ],
+      "guidance": [
+        "Tiles fit a few short options; give them three columns or fewer in narrow columns.",
+        "Keep every tile of one grid the same kind: all with an icon or all with a caption."
+      ],
+      "import": "import { ChoiceTiles, ChoiceTilesItem } from '@caustic/react';",
+      "exports": [
+        "ChoiceTiles",
+        "ChoiceTilesItem",
+        "choiceTilesVariants",
+        "choiceTilesItemVariants"
+      ],
+      "el": "div",
+      "props": {
+        "type": {
+          "type": "'single' | 'multiple'",
+          "default": "single",
+          "required": false,
+          "description": "single = a radiogroup (one value); multiple = a group of checkboxes (a list of values).",
+          "values": [
+            "single",
+            "multiple"
+          ]
+        },
+        "value": {
+          "type": "string | string[]",
+          "required": false,
+          "description": "Controlled value: a string (single) or a list (multiple). On ChoiceTilesItem: the identity of the option."
+        },
+        "defaultValue": {
+          "type": "string | string[]",
+          "required": false,
+          "description": "Uncontrolled initial value(s)."
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "Disables every tile (on ChoiceTilesItem: that tile). Disabled is a colour, not opacity."
+        },
+        "columns": {
+          "type": "'1' | '2' | '3' | '4' | '5'",
+          "default": "4",
+          "required": false,
+          "description": "Equal columns. Not a D8 axis yet: it stays a plain prop until the D8 table takes it.",
+          "values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        "check": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "Corner check on the chosen tile. false: the inversion alone marks the choice. A chosen disabled tile shows it either way."
+        },
+        "selection": {
+          "type": "'invert' | 'tint'",
+          "default": "invert",
+          "required": false,
+          "description": "How the chosen tile is marked: invert (ink face, paper text) or tint (a tone wash and a stronger edge, text unchanged). See the selection variant.",
+          "values": [
+            "invert",
+            "tint"
+          ]
+        },
+        "children": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "ChoiceTilesItem tiles."
+        },
+        "title": {
+          "type": "ReactNode",
+          "required": true,
+          "description": "ChoiceTilesItem prop. The tile name."
+        },
+        "description": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "ChoiceTilesItem prop. The caption under the name."
+        },
+        "icon": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "ChoiceTilesItem prop. Decorative glyph above the name (the tile takes the glyph layout)."
+        }
+      },
+      "exportProps": {
+        "ChoiceTiles": {
+          "check": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Corner check on the chosen tile. false: the inversion alone marks the choice. A chosen disabled tile shows it either way."
+          },
+          "columns": {
+            "type": "Columns",
+            "default": "4",
+            "required": false,
+            "description": "Equal columns. Not a D8 axis yet: it stays a plain prop until the D8 table takes it.",
+            "values": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ]
+          },
+          "defaultValue": {
+            "type": "string | string[]",
+            "required": false,
+            "description": "Uncontrolled initial value(s)."
+          },
+          "disabled": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Disables every tile (on ChoiceTilesItem: that tile). Disabled is a colour, not opacity."
+          },
+          "gap": {
+            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"auto\"",
+            "required": false,
+            "description": "",
+            "values": [
+              "none",
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "auto"
+            ]
+          },
+          "onValueChange": {
+            "type": "(value: string | string[]) => void",
+            "required": false,
+            "description": ""
+          },
+          "radius": {
+            "type": "BlockRadius2",
+            "required": false,
+            "description": "",
+            "values": [
+              "none",
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "selection": {
+            "type": "ChoiceTilesSelection",
+            "default": "invert",
+            "required": false,
+            "description": "How the chosen tile is marked: invert (ink face, paper text) or tint (a tone wash and a stronger edge, text unchanged). See the selection variant.",
+            "values": [
+              "invert",
+              "tint"
+            ]
+          },
+          "shadow": {
+            "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+            "required": false,
+            "description": "",
+            "values": [
+              "none",
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "size": {
+            "type": "ChoiceTilesSize",
+            "required": false,
+            "description": "",
+            "values": [
+              "xs",
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "tone": {
+            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+            "required": false,
+            "description": "",
+            "values": [
+              "neutral",
+              "success",
+              "warning",
+              "danger",
+              "info"
+            ]
+          },
+          "type": {
+            "type": "TilesType",
+            "default": "single",
+            "required": false,
+            "description": "single = a radiogroup (one value); multiple = a group of checkboxes (a list of values).",
+            "values": [
+              "single",
+              "multiple"
+            ]
+          },
+          "value": {
+            "type": "string | string[]",
+            "required": false,
+            "description": "Controlled value: a string (single) or a list (multiple). On ChoiceTilesItem: the identity of the option."
+          },
+          "variant": {
+            "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
+            "required": false,
+            "description": "",
+            "values": [
+              "solid",
+              "subtle",
+              "soft",
+              "outline",
+              "ghost"
+            ]
+          }
+        },
+        "ChoiceTilesItem": {
+          "description": {
+            "type": "ReactNode",
+            "required": false,
+            "description": "ChoiceTilesItem prop. The caption under the name."
+          },
+          "icon": {
+            "type": "ReactNode",
+            "required": false,
+            "description": "ChoiceTilesItem prop. Decorative glyph above the name (the tile takes the glyph layout)."
+          },
+          "title": {
+            "type": "ReactNode",
+            "required": true,
+            "description": "ChoiceTilesItem prop. The tile name."
+          },
+          "value": {
+            "type": "string",
+            "required": true,
+            "description": "Controlled value: a string (single) or a list (multiple). On ChoiceTilesItem: the identity of the option."
+          }
+        }
+      },
+      "variants": {
+        "tone": {
+          "values": [
+            "neutral",
+            "success",
+            "warning",
+            "danger",
+            "info"
+          ],
+          "default": "neutral",
+          "description": "Colour of the tile face in the variant (solid, subtle, soft, outline, ghost); the chosen tile inverts whatever the tone."
+        },
+        "variant": {
+          "values": [
+            "solid",
+            "subtle",
+            "soft",
+            "outline",
+            "ghost"
+          ],
+          "default": "outline",
+          "description": "The tile face (D8 2-1). outline (default): no face, a 1px border edge. subtle: the soft face plus a 1px inside edge (border). soft: the surface-muted face, no edge. solid: the raised face (neutral) or the tone solid face (on text). ghost: no face and no edge until hover. Every variant inverts when chosen. Hover is the fill-hover overlay."
+        },
+        "radius": {
+          "values": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": "md",
+          "description": "Corner radius of every tile by radius token (composite: no full)."
+        },
+        "shadow": {
+          "values": [
+            "none",
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "none",
+          "description": "Elevation of every tile. Default none: one depth cue, the edge; an elevation replaces the edge."
+        },
+        "size": {
+          "values": [
+            "xs",
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md",
+          "description": "Height and type: caption xs 40 / caption, sm 48 / small, md 54 / small, lg 64 / body; glyph xs 48 / caption, sm 54 / caption, md 62 / caption, lg 72 / small."
+        },
+        "gap": {
+          "values": [
+            "auto",
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": "auto",
+          "description": "Space between tiles (D8). auto is 6; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24."
+        },
+        "selection": {
+          "values": [
+            "invert",
+            "tint"
+          ],
+          "default": "invert",
+          "description": "How the chosen tile is marked. invert (default): an ink face with paper text. tint: no inversion; the chosen tile takes the tone wash (neutral: fill-selected) with its text unchanged and a 1px inside edge one step stronger than the resting edge (neutral: border-strong; a tone: its edge). Disabled tiles drop the marking under both values."
+        }
+      },
+      "sizes": {
+        "values": [
+          "xs",
+          "sm",
+          "md",
+          "lg"
+        ],
+        "default": "md"
+      },
+      "parts": [
+        {
+          "name": "ChoiceTilesItem",
+          "slot": "item",
+          "el": "button",
+          "parent": "ChoiceTiles",
+          "required": true,
+          "description": "One tile: role radio (single, roving tabindex) or checkbox (multiple), aria-checked, data-state, data-value. Grid, content centred, md radius, 54px (caption) or 62px (glyph) tall."
+        }
+      ],
+      "events": {
+        "onValueChange": {
+          "payload": "string | string[]",
+          "when": "a tile is selected (single: click, Space, Enter or an arrow key) or toggled (multiple: click or Space)"
+        }
+      },
+      "keyboard": {
+        "Tab": "single: enters the group on the chosen tile (or any tile while none is chosen) and leaves it; multiple: every tile is a tab stop",
+        "ArrowRight / ArrowDown": "single: choose the next tile (wraps) and move focus to it",
+        "ArrowLeft / ArrowUp": "single: choose the previous tile (wraps) and move focus to it",
+        "Space / Enter": "choose (single) or toggle (multiple) the focused tile"
+      },
+      "a11y": {
+        "labelRequired": true,
+        "notes": [
+          "The group needs a name: aria-label (\"Export format\"). A tile is named by its title plus description (\"PNG 2×\").",
+          "The tile is the radio or checkbox; the icon and check are decorative (aria-hidden). Selection is aria-checked plus the inverted face (ink and paper swap, a luminance change, not hue alone); a chosen disabled tile keeps a check because it loses the inversion. Focus is the ring, never the selection.",
+          "Under selection tint the chosen face is a tone wash with a 1px edge, not an inversion: aria-checked carries the state. A tint tile has no check unless check is on, so its wash and edge are the only mark."
+        ]
+      },
+      "flags": {
+        "agent": false,
+        "floating": false,
+        "field": false
+      },
+      "uses": [],
+      "usedBy": [
+        "export-controls",
+        "import-panel"
+      ],
+      "examples": [
+        {
+          "id": "choice-tiles-fill",
+          "title": "Tiles: border or fill",
+          "code": "const formats: [string, string, string][] = [\n  ['svg', 'SVG', 'vector'], ['png', 'PNG', '2×'], ['jpg', 'JPG', 'quality'], ['webp', 'WebP', 'quality'],\n  ['pdf', 'PDF', 'print'], ['fig', 'FIG', 'selection'], ['jsx', 'JSX', 'React'], ['tokens', 'Tokens', 'DTCG'],\n];\n\nconst sources = [\n  { id: 'url', label: 'URL', icon: <Link /> },\n  { id: 'file', label: 'File', icon: <FileUp /> },\n  { id: 'html', label: 'HTML', icon: <CodeXml /> },\n  { id: 'jsx', label: 'JSX', icon: <FileCode /> },\n  { id: 'workspace', label: 'Workspace', icon: <Braces /> },\n];\n\nconst FormatTiles = (props: P) => (\n  <ChoiceTiles aria-label=\"Export format\" defaultValue=\"png\" {...props}>\n    {formats.map(([id, label, caption]) => <ChoiceTilesItem key={id} value={id} title={label} description={caption} />)}\n  </ChoiceTiles>\n);\n\nconst SourceTiles = (props: P) => (\n  <ChoiceTiles aria-label=\"Import source\" defaultValue=\"file\" columns=\"5\" {...props}>\n    {sources.map(s => <ChoiceTilesItem key={s.id} value={s.id} title={s.label} icon={s.icon} />)}\n  </ChoiceTiles>\n);\n\n<div className=\"grid w-400 gap-16\">\n  <FormatTiles />\n  <FormatTiles variant=\"soft\" />\n  <SourceTiles variant=\"soft\" />\n  <FormatTiles check />\n</div>"
         }
       ]
     },
@@ -16248,7 +16680,7 @@
           "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
           "default": "neutral",
           "required": false,
-          "description": "Forwarded to the field: the search Input (inline) or the PickerTrigger (popup).",
+          "description": "Forwarded to the field: the search Input (inline) or the trigger (popup).",
           "values": [
             "neutral",
             "success",
@@ -16258,21 +16690,23 @@
           ]
         },
         "variant": {
-          "type": "'outline' | 'soft' | 'sunken'",
+          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "outline",
           "required": false,
-          "description": "Forwarded to the field: the search Input (inline) or the PickerTrigger (popup; soft and sunken draw the inspector well there).",
+          "description": "Face of the field, the same set and the same look as Input and Select: the search Input (inline) or the trigger (popup).",
           "values": [
-            "outline",
+            "solid",
+            "subtle",
             "soft",
-            "sunken"
+            "outline",
+            "ghost"
           ]
         },
         "radius": {
           "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "md",
           "required": false,
-          "description": "Corner of the field (the inline search Input or the popup trigger) and of the floating listbox or panel.",
+          "description": "Corner of the field (the inline search Input or the popup trigger; both take it) and of the floating listbox or panel.",
           "values": [
             "none",
             "xs",
@@ -16298,7 +16732,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Forwarded to the field: the Input (xs 32 · sm 36 · md 40 · lg 44) or the PickerTrigger (its scale). popup mode in place: also the trigger-to-panel gap (xs 8, sm 12, md and lg 14). The rows keep the menu item size.",
+          "description": "Forwarded to the field: the Input (xs 32 · sm 36 · md 40 · lg 44) or the trigger (the same heights). popup mode in place: also the trigger-to-panel gap (xs 8, sm 12, md and lg 14). The rows keep the menu item size.",
           "values": [
             "xs",
             "sm",
@@ -16310,7 +16744,7 @@
           "type": "'inline' | 'popup'",
           "default": "inline",
           "required": false,
-          "description": "inline: the search Input is the field and the listbox drops under it. popup: a PickerTrigger opens a panel (search, listbox, footer); was FontPicker / ModelMenu.",
+          "description": "inline: the search Input is the field and the listbox drops under it. popup: a trigger opens a panel (search, listbox, footer); was FontPicker / ModelMenu.",
           "values": [
             "inline",
             "popup"
@@ -16369,7 +16803,7 @@
         "trigger": {
           "type": "ReactElement | null",
           "required": false,
-          "description": "popup mode: the trigger element (wrapped by a Radix Popover trigger). Unset = the default PickerTrigger; null = no trigger (in place: the panel alone, always open)."
+          "description": "popup mode: the trigger element (wrapped by a Radix Popover trigger). Unset = the default trigger; null = no trigger (in place: the panel alone, always open)."
         },
         "triggerContent": {
           "type": "ReactNode | ((option: ComboboxOptionData | undefined, state: { mixed: boolean }) => ReactNode)",
@@ -16390,17 +16824,6 @@
           "type": "string",
           "required": false,
           "description": "popup mode: aria-label of the panel (dialog); defaults to aria-label."
-        },
-        "popupWidth": {
-          "type": "'trigger' | 'md' | 'lg'",
-          "default": "md",
-          "required": false,
-          "description": "popup mode: panel width: md 280 (font picker), lg 300 (model menu), trigger = the trigger width (in place: the width of the combobox).",
-          "values": [
-            "trigger",
-            "md",
-            "lg"
-          ]
         },
         "mixed": {
           "type": "boolean",
@@ -16438,12 +16861,6 @@
           "required": false,
           "description": "Builds the polite announcement while the list is open (e.g. n => `${n} results`). Required for a screen reader to hear the count; when omitted the region stays empty. No built-in default."
         },
-        "inline": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "Render in place (in flow), without portal or positioning: the listbox under the input, or the panel under the trigger. For docs and specimens."
-        },
         "selected": {
           "type": "boolean",
           "default": false,
@@ -16460,20 +16877,6 @@
           "default": false,
           "required": false,
           "description": "ComboboxRow prop. The agent shimmer sweeps the label (an action that starts an agent flow, P2)."
-        },
-        "tint": {
-          "type": "'neutral' | 'coral' | 'iris' | 'mint' | 'amber' | 'slate'",
-          "default": "iris",
-          "required": false,
-          "description": "ComboboxTile prop. A provider colour (its category colour), or neutral for the muted + tile.",
-          "values": [
-            "neutral",
-            "coral",
-            "iris",
-            "mint",
-            "amber",
-            "slate"
-          ]
         }
       },
       "exportProps": {
@@ -16528,12 +16931,6 @@
             "required": false,
             "description": "Options under headings, a separator between groups. A group declared without options keeps its heading while the search is empty (a provider that is not connected)."
           },
-          "inline": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Render in place (in flow), without portal or positioning: the listbox under the input, or the panel under the trigger. For docs and specimens."
-          },
           "inputValue": {
             "type": "string",
             "required": false,
@@ -16564,7 +16961,7 @@
             "type": "\"inline\" | \"popup\"",
             "default": "inline",
             "required": false,
-            "description": "inline: the search Input is the field and the listbox drops under it. popup: a PickerTrigger opens a panel (search, listbox, footer); was FontPicker / ModelMenu.",
+            "description": "inline: the search Input is the field and the listbox drops under it. popup: a trigger opens a panel (search, listbox, footer); was FontPicker / ModelMenu.",
             "values": [
               "inline",
               "popup"
@@ -16600,22 +16997,11 @@
             "required": false,
             "description": "popup mode: aria-label of the panel (dialog); defaults to aria-label."
           },
-          "popupWidth": {
-            "type": "\"md\" | \"lg\" | \"trigger\"",
-            "default": "md",
-            "required": false,
-            "description": "popup mode: panel width: md 280 (font picker), lg 300 (model menu), trigger = the trigger width (in place: the width of the combobox).",
-            "values": [
-              "md",
-              "lg",
-              "trigger"
-            ]
-          },
           "radius": {
             "type": "BlockRadius2",
             "default": "md",
             "required": false,
-            "description": "Corner of the field (the inline search Input or the popup trigger) and of the floating listbox or panel.",
+            "description": "Corner of the field (the inline search Input or the popup trigger; both take it) and of the floating listbox or panel.",
             "values": [
               "none",
               "xs",
@@ -16662,7 +17048,7 @@
             "type": "FieldSize",
             "default": "md",
             "required": false,
-            "description": "Forwarded to the field: the Input (xs 32 · sm 36 · md 40 · lg 44) or the PickerTrigger (its scale). popup mode in place: also the trigger-to-panel gap (xs 8, sm 12, md and lg 14). The rows keep the menu item size.",
+            "description": "Forwarded to the field: the Input (xs 32 · sm 36 · md 40 · lg 44) or the trigger (the same heights). popup mode in place: also the trigger-to-panel gap (xs 8, sm 12, md and lg 14). The rows keep the menu item size.",
             "values": [
               "xs",
               "sm",
@@ -16674,7 +17060,7 @@
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
             "default": "neutral",
             "required": false,
-            "description": "Forwarded to the field: the search Input (inline) or the PickerTrigger (popup).",
+            "description": "Forwarded to the field: the search Input (inline) or the trigger (popup).",
             "values": [
               "neutral",
               "success",
@@ -16686,7 +17072,7 @@
           "trigger": {
             "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
             "required": false,
-            "description": "popup mode: the trigger element (wrapped by a Radix Popover trigger). Unset = the default PickerTrigger; null = no trigger (in place: the panel alone, always open)."
+            "description": "popup mode: the trigger element (wrapped by a Radix Popover trigger). Unset = the default trigger; null = no trigger (in place: the panel alone, always open)."
           },
           "triggerContent": {
             "type": "ReactNode | ((option: ComboboxOptionData | undefined, state: { mixed: boolean }) => ReactNode)",
@@ -16704,14 +17090,16 @@
             "description": "Controlled chosen option value."
           },
           "variant": {
-            "type": "ComboboxVariant",
+            "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
             "default": "outline",
             "required": false,
-            "description": "Forwarded to the field: the search Input (inline) or the PickerTrigger (popup; soft and sunken draw the inspector well there).",
+            "description": "Face of the field, the same set and the same look as Input and Select: the search Input (inline) or the trigger (popup).",
             "values": [
+              "solid",
+              "subtle",
               "soft",
               "outline",
-              "sunken"
+              "ghost"
             ]
           }
         },
@@ -16770,22 +17158,7 @@
             "description": "ComboboxRow prop. The agent shimmer sweeps the label (an action that starts an agent flow, P2)."
           }
         },
-        "ComboboxTile": {
-          "tint": {
-            "type": "\"neutral\" | \"coral\" | \"iris\" | \"mint\" | \"amber\" | \"slate\"",
-            "default": "iris",
-            "required": false,
-            "description": "ComboboxTile prop. A provider colour (its category colour), or neutral for the muted + tile.",
-            "values": [
-              "neutral",
-              "coral",
-              "iris",
-              "mint",
-              "amber",
-              "slate"
-            ]
-          }
-        }
+        "ComboboxTile": {}
       },
       "variants": {
         "tone": {
@@ -16797,16 +17170,18 @@
             "info"
           ],
           "default": "neutral",
-          "description": "Status colour of the field the user sees: the search Input (inline mode) or the PickerTrigger (popup mode). The listbox, the match highlight and the chosen option do not change."
+          "description": "Status colour of the field the user sees: the search Input (inline mode) or the trigger (popup mode). The listbox, the match highlight and the chosen option do not change."
         },
         "variant": {
           "values": [
-            "outline",
+            "solid",
+            "subtle",
             "soft",
-            "sunken"
+            "outline",
+            "ghost"
           ],
           "default": "outline",
-          "description": "Emphasis of the field, with the Input names: outline (default) = surface face with a border edge; soft = the grey face (in popup mode the inspector well, as the PickerTrigger soft); sunken = the inspector well (bg-sunken, no hairline). The listbox and panel stay the menu surface."
+          "description": "Face of the field, identical to Input and Select (D8): outline (default) = edge on the surface; solid = raised face with the edge; subtle = soft face with a tone edge; soft = filled face, no edge; ghost = no face until hover. Inside a Field it defaults to the Field variant. The listbox and panel stay the menu surface."
         },
         "radius": {
           "values": [
@@ -16818,7 +17193,7 @@
             "xl"
           ],
           "default": "md",
-          "description": "Corner of the field (the search Input in inline mode, the PickerTrigger in popup mode) and of the floating listbox or panel. md (default) is the menu surface corner. full is not offered."
+          "description": "Corner of the field (the search Input in inline mode, the trigger in popup mode) and of the floating listbox or panel. md (default) is the menu surface corner. full is not offered."
         },
         "shadow": {
           "values": [
@@ -16863,7 +17238,7 @@
           "el": "span",
           "parent": "Combobox",
           "required": false,
-          "description": "ComboboxTile: 18px, sm radius, one centred capital (micro) or a 12px glyph. A provider tint (the model menu, owner 2026-10-28) or neutral (the muted + of a connect row)."
+          "description": "ComboboxTile: 18px, sm radius, one centred capital (micro) or a 12px glyph. One neutral look: the track fill with a secondary glyph."
         }
       ],
       "events": {
@@ -16927,17 +17302,17 @@
         {
           "id": "select-and-combobox",
           "title": "Select & combobox",
-          "code": "const swatch = (color: string) => <span data-slot=\"combobox-swatch\" className=\"inline-flex size-icon-md shrink-0 rounded-full bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]\" style={{ '--swatch': `var(--cs-color-${color})` } as CSSProperties} />;\n\nconst resultsLabel = (n: number) => `${n} results`;\n\nconst tokens = [\n  { value: 'color/accent/solid', label: 'color/accent/solid', meta: 'color', leading: swatch('surface-inverse') },\n  { value: 'color/accent/soft', label: 'color/accent/soft', meta: 'color', leading: swatch('fill-selected') },\n  { value: 'color/accent/text', label: 'color/accent/text', meta: 'color', leading: swatch('text') },\n  { value: 'space/accent-gap', label: 'space/accent-gap', meta: 'dimension', leading: <Ruler /> },\n];\n\n<div className=\"grid w-full max-w-440 gap-16\">\n  <Field label=\"Role\">\n    <Select aria-label=\"Role\" defaultValue=\"editor\">\n      <SelectOption value=\"editor\">Editor</SelectOption>\n      <SelectOption value=\"viewer\">Viewer</SelectOption>\n      <SelectOption value=\"admin\">Admin</SelectOption>\n    </Select>\n  </Field>\n  <Field label=\"Country\">\n    <Select aria-label=\"Country\" placeholder=\"Select a country\">\n      <SelectOption value=\"kr\">South Korea</SelectOption>\n      <SelectOption value=\"us\">United States</SelectOption>\n    </Select>\n  </Field>\n  <Field label=\"Bind to token\" className=\"max-w-320\">\n    <Combobox aria-label=\"Search tokens\" resultsLabel={resultsLabel} inline defaultInputValue=\"acc\" selected options={tokens} />\n  </Field>\n</div>"
+          "code": "const swatch = (color: string) => <span data-slot=\"combobox-swatch\" className=\"inline-flex size-icon-md shrink-0 rounded-full bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]\" style={{ '--swatch': `var(--cs-color-${color})` } as CSSProperties} />;\n\nconst resultsLabel = (n: number) => `${n} results`;\n\nconst tokens = [\n  { value: 'color/accent/solid', label: 'color/accent/solid', meta: 'color', leading: swatch('surface-inverse') },\n  { value: 'color/accent/soft', label: 'color/accent/soft', meta: 'color', leading: swatch('fill-selected') },\n  { value: 'color/accent/text', label: 'color/accent/text', meta: 'color', leading: swatch('text') },\n  { value: 'space/accent-gap', label: 'space/accent-gap', meta: 'dimension', leading: <Ruler /> },\n];\n\n<div className=\"grid w-full max-w-440 gap-16\">\n  <Field label=\"Role\">\n    <Select aria-label=\"Role\" defaultValue=\"editor\">\n      <SelectOption value=\"editor\">Editor</SelectOption>\n      <SelectOption value=\"viewer\">Viewer</SelectOption>\n      <SelectOption value=\"admin\">Admin</SelectOption>\n    </Select>\n  </Field>\n  <Field label=\"Country\">\n    <Select aria-label=\"Country\" placeholder=\"Select a country\">\n      <SelectOption value=\"kr\">South Korea</SelectOption>\n      <SelectOption value=\"us\">United States</SelectOption>\n    </Select>\n  </Field>\n  <Field label=\"Bind to token\" className=\"max-w-320\">\n    <ComboboxInPlace.Provider value><Combobox aria-label=\"Search tokens\" resultsLabel={resultsLabel} defaultInputValue=\"acc\" selected options={tokens} /></ComboboxInPlace.Provider>\n  </Field>\n</div>"
         },
         {
           "id": "font-picker-open",
           "title": "Font picker (popup)",
-          "code": "const face = (family: string) => ({ '--face': family }) as CSSProperties;\n\nconst FONTS: Record<string, { css: string; meta: string; italic?: boolean }> = {\n  Newsreader: { css: 'Newsreader, serif', meta: 'Variable · opsz wght' },\n  Geist: { css: 'Geist, sans-serif', meta: 'Variable · wght' },\n  'Pretendard Variable': { css: \"'Pretendard Variable', sans-serif\", meta: 'Pretendard · 9 weights' },\n  'Tiempos Text': { css: 'Georgia, serif', meta: 'Previewing with Georgia', italic: true },\n};\n\nconst fonts: ComboboxOptionData[] = [\n  { value: 'Newsreader', label: 'Newsreader' },\n  { value: 'Geist', label: 'Geist', badge: <Badge radius=\"xs\">Project</Badge> },\n  { value: 'Pretendard Variable', label: '프리텐다드' },\n  { value: 'Tiempos Text', label: 'Tiempos Text', badge: <Badge tone=\"warning\" icon={<TriangleAlert />}>Missing</Badge> },\n];\n\nconst fontRow = (o: ComboboxOptionData) => {\n  const f = FONTS[o.value];\n  return (\n    <span className=\"block min-w-0 py-6\">\n      <span data-italic={f?.italic || undefined} className=\"block truncate text-title font-normal text-text [font-family:var(--face)] data-[italic]:italic\" style={face(f?.css ?? '')}>{o.label}</span>\n      <span className=\"block text-caption text-text-tertiary\">{f?.meta}</span>\n    </span>\n  );\n};\n\nconst fontTrigger = (o: ComboboxOptionData | undefined, { mixed }: { mixed: boolean }) => {\n  const f = o ? FONTS[o.value] : undefined;\n  return (\n    <span className=\"flex min-w-0 items-center gap-8\">\n      <span aria-hidden=\"true\" data-italic={f?.italic || undefined} className=\"w-control-compact-sm shrink-0 text-center text-title-sm font-normal [font-family:var(--face)] data-[italic]:italic\" style={face(f?.css ?? '')}>Aa</span>\n      <span data-mixed={mixed || undefined} className=\"min-w-0 truncate text-body font-medium data-[mixed]:italic data-[mixed]:text-text-secondary\">{mixed ? 'Mixed' : o?.label}</span>\n    </span>\n  );\n};\n\nconst fontPicker = {\n  mode: 'popup', variant: 'soft', radius: 'md', 'aria-label': 'Font', triggerLabel: (f: string | undefined) => (f ? `Font: ${f}` : 'Font'),\n  searchLabel: 'Search fonts', placeholder: 'Search fonts', listLabel: 'Fonts', popupLabel: 'Font list', emptyMessage: 'No matching fonts',\n  options: fonts, renderOption: fontRow, triggerContent: fontTrigger,\n} as const;\n\n<Combobox {...fontPicker} inline defaultOpen defaultValue=\"Newsreader\" />"
+          "code": "const face = (family: string) => ({ '--face': family }) as CSSProperties;\n\nconst FONTS: Record<string, { css: string; meta: string; italic?: boolean }> = {\n  Newsreader: { css: 'Newsreader, serif', meta: 'Variable · opsz wght' },\n  Geist: { css: 'Geist, sans-serif', meta: 'Variable · wght' },\n  'Pretendard Variable': { css: \"'Pretendard Variable', sans-serif\", meta: 'Pretendard · 9 weights' },\n  'Tiempos Text': { css: 'Georgia, serif', meta: 'Previewing with Georgia', italic: true },\n};\n\nconst fonts: ComboboxOptionData[] = [\n  { value: 'Newsreader', label: 'Newsreader' },\n  { value: 'Geist', label: 'Geist', badge: <Badge radius=\"xs\">Project</Badge> },\n  { value: 'Pretendard Variable', label: '프리텐다드' },\n  { value: 'Tiempos Text', label: 'Tiempos Text', badge: <Badge tone=\"warning\" icon={<TriangleAlert />}>Missing</Badge> },\n];\n\nconst fontRow = (o: ComboboxOptionData) => {\n  const f = FONTS[o.value];\n  return (\n    <span className=\"block min-w-0 py-6\">\n      <span data-italic={f?.italic || undefined} className=\"block truncate text-title font-normal text-text [font-family:var(--face)] data-[italic]:italic\" style={face(f?.css ?? '')}>{o.label}</span>\n      <span className=\"block text-caption text-text-tertiary\">{f?.meta}</span>\n    </span>\n  );\n};\n\nconst fontTrigger = (o: ComboboxOptionData | undefined, { mixed }: { mixed: boolean }) => {\n  const f = o ? FONTS[o.value] : undefined;\n  return (\n    <span className=\"flex min-w-0 items-center gap-8\">\n      <span aria-hidden=\"true\" data-italic={f?.italic || undefined} className=\"w-control-compact-sm shrink-0 text-center text-title-sm font-normal [font-family:var(--face)] data-[italic]:italic\" style={face(f?.css ?? '')}>Aa</span>\n      <span data-mixed={mixed || undefined} className=\"min-w-0 truncate text-body font-medium data-[mixed]:italic data-[mixed]:text-text-secondary\">{mixed ? 'Mixed' : o?.label}</span>\n    </span>\n  );\n};\n\nconst fontPicker = {\n  mode: 'popup', variant: 'soft', radius: 'md', 'aria-label': 'Font', triggerLabel: (f: string | undefined) => (f ? `Font: ${f}` : 'Font'),\n  searchLabel: 'Search fonts', placeholder: 'Search fonts', listLabel: 'Fonts', popupLabel: 'Font list', emptyMessage: 'No matching fonts',\n  options: fonts, renderOption: fontRow, triggerContent: fontTrigger,\n} as const;\n\n<ComboboxInPlace.Provider value><div className=\"w-popover-md\"><Combobox {...fontPicker} defaultOpen defaultValue=\"Newsreader\" /></div></ComboboxInPlace.Provider>"
         },
         {
           "id": "model-menu",
           "title": "Model menu (popup)",
-          "code": "const tile = (initial: string) => <ComboboxTile tint=\"iris\">{initial}</ComboboxTile>;\n\nconst models = (sonnet: string): ComboboxGroupData[] => [\n  {\n    label: 'Anthropic · connected',\n    options: [\n      { value: 'claude-opus', label: 'Claude Opus', description: 'Deep · 1M context', leading: tile('A') },\n      { value: 'claude-sonnet', label: 'Claude Sonnet', description: sonnet, leading: tile('A') },\n    ],\n  },\n  { label: 'OpenAI · not connected', options: [] },\n];\n\nconst connect = (shimmer = true, onSelect?: never) => (\n  <ComboboxRow shimmer={shimmer} onSelect={onSelect} leading={<ComboboxTile tint=\"neutral\"><Plus /></ComboboxTile>}>Connect provider…</ComboboxRow>\n);\n\n<Combobox\n  mode=\"popup\" inline trigger={null} popupWidth=\"lg\" aria-label=\"Models\" searchLabel=\"Search models\" placeholder=\"Search models\" defaultValue=\"claude-opus\"\n  groups={models('Balanced')} footer={connect()}\n/>"
+          "code": "const tile = (initial: string) => <ComboboxTile>{initial}</ComboboxTile>;\n\nconst models = (sonnet: string): ComboboxGroupData[] => [\n  {\n    label: 'Anthropic · connected',\n    options: [\n      { value: 'claude-opus', label: 'Claude Opus', description: 'Deep · 1M context', leading: tile('A') },\n      { value: 'claude-sonnet', label: 'Claude Sonnet', description: sonnet, leading: tile('A') },\n    ],\n  },\n  { label: 'OpenAI · not connected', options: [] },\n];\n\nconst connect = (shimmer = true, onSelect?: never) => (\n  <ComboboxRow shimmer={shimmer} onSelect={onSelect} leading={<ComboboxTile><Plus /></ComboboxTile>}>Connect provider…</ComboboxRow>\n);\n\n<ComboboxInPlace.Provider value>\n  <div className=\"w-model-menu-w\">\n    <Combobox\n      mode=\"popup\" trigger={null} aria-label=\"Models\" searchLabel=\"Search models\" placeholder=\"Search models\" defaultValue=\"claude-opus\"\n      groups={models('Balanced')} footer={connect()}\n    />\n  </div>\n</ComboboxInPlace.Provider>"
         }
       ]
     },
@@ -22844,7 +23219,7 @@
       },
       "uses": [
         "button",
-        "choice-group",
+        "choice-tiles",
         "segmented-control"
       ],
       "usedBy": [],
@@ -23393,9 +23768,9 @@
       ],
       "consider": [],
       "guidance": [
-        "Mark the smaller set: a required mark on required fields or \"Optional\" on optional ones, not both.",
+        "Mark the smaller set: necessity=\"required\" (danger asterisk) or necessity=\"optional\" (\"Optional\" text); the two cannot be combined.",
         "Errors say what to fix; a success message confirms in one short line.",
-        "Use group mode to label a set of controls such as OTP cells or radios."
+        "Use multiControl to label a set of controls such as OTP cells or radios."
       ],
       "import": "import { Field } from '@caustic/react';",
       "exports": [
@@ -23443,7 +23818,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Gap and label type: xs 4px and sm 6px with the caption label; md (default) 6px with the body label (13px / 500); lg 8px with the body label. The control inside keeps its own size (pass the control its size).",
+          "description": "Size of the whole field: gap 4 / 6 / 6 / 8 and the label type (caption for xs and sm, body 13px / 500 for md and lg), and the control inside it (height 32 / 36 / 40 / 44). A control that sets its own size keeps it. Unset = each control keeps its default size.",
           "values": [
             "xs",
             "sm",
@@ -23481,20 +23856,19 @@
           "required": false,
           "description": "Success message with a check icon (success.text). Ignored when error or warning is set."
         },
-        "required": {
-          "type": "boolean",
+        "necessity": {
+          "type": "'required' | 'optional'",
           "required": false,
-          "description": "Shows * and sets aria-required."
-        },
-        "optional": {
-          "type": "boolean",
-          "required": false,
-          "description": "Shows the optional mark (optionalLabel)."
+          "description": "One choice, never both. required: a danger-coloured * after the label and aria-required on the control. optional: the optionalLabel mark after the label. Unset: no mark.",
+          "values": [
+            "required",
+            "optional"
+          ]
         },
         "optionalLabel": {
           "type": "string",
           "required": false,
-          "description": "Text of the optional mark (e.g. \"Optional\"). Required whenever optional is true; no built-in default. Optional in the type only because it is unused when optional is false."
+          "description": "Text of the optional mark (e.g. \"Optional\"). Required, and only allowed, when necessity is optional (a discriminated union); no built-in default."
         },
         "count": {
           "type": "ReactNode",
@@ -23507,11 +23881,11 @@
           "required": false,
           "description": "Colours the count danger.text when the limit is exceeded."
         },
-        "group": {
+        "multiControl": {
           "type": "boolean",
           "default": false,
           "required": false,
-          "description": "Group mode for multi-control fields: root gets role=\"group\" and aria-labelledby, the label is a span, and the control id wiring is skipped."
+          "description": "The field labels a set of controls (OTP cells, radios, a pair of inputs) instead of one: the root gets role=\"group\" and aria-labelledby, the label is a span, and the single-control id wiring is skipped."
         },
         "disabled": {
           "type": "boolean",
@@ -23551,12 +23925,6 @@
             "required": false,
             "description": "Error message with a circle-alert icon; sets invalid on the control."
           },
-          "group": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Group mode for multi-control fields: root gets role=\"group\" and aria-labelledby, the label is a span, and the control id wiring is skipped."
-          },
           "hint": {
             "type": "ReactNode",
             "required": false,
@@ -23572,15 +23940,25 @@
             "required": false,
             "description": "Visible label."
           },
-          "optional": {
+          "multiControl": {
             "type": "boolean",
+            "default": false,
             "required": false,
-            "description": "Shows the optional mark (optionalLabel)."
+            "description": "The field labels a set of controls (OTP cells, radios, a pair of inputs) instead of one: the root gets role=\"group\" and aria-labelledby, the label is a span, and the single-control id wiring is skipped."
+          },
+          "necessity": {
+            "type": "\"required\" | \"optional\"",
+            "required": false,
+            "description": "One choice, never both. required: a danger-coloured * after the label and aria-required on the control. optional: the optionalLabel mark after the label. Unset: no mark.",
+            "values": [
+              "required",
+              "optional"
+            ]
           },
           "optionalLabel": {
             "type": "string",
             "required": false,
-            "description": "Text of the optional mark (e.g. \"Optional\"). Required whenever optional is true; no built-in default. Optional in the type only because it is unused when optional is false."
+            "description": "Text of the optional mark (e.g. \"Optional\"). Required, and only allowed, when necessity is optional (a discriminated union); no built-in default."
           },
           "optionalPlacement": {
             "type": "\"label\" | \"row\"",
@@ -23598,16 +23976,11 @@
             "required": false,
             "description": "Colours the count danger.text when the limit is exceeded."
           },
-          "required": {
-            "type": "boolean",
-            "required": false,
-            "description": "Shows * and sets aria-required."
-          },
           "size": {
             "type": "FieldSize",
             "default": "md",
             "required": false,
-            "description": "Gap and label type: xs 4px and sm 6px with the caption label; md (default) 6px with the body label (13px / 500); lg 8px with the body label. The control inside keeps its own size (pass the control its size).",
+            "description": "Size of the whole field: gap 4 / 6 / 6 / 8 and the label type (caption for xs and sm, body 13px / 500 for md and lg), and the control inside it (height 32 / 36 / 40 / 44). A control that sets its own size keeps it. Unset = each control keeps its default size.",
             "values": [
               "xs",
               "sm",
@@ -23693,9 +24066,9 @@
         "labelRequired": false,
         "notes": [
           "The error message has role=\"alert\" so a screen reader announces it when it appears; the screens no longer add their own <p role=\"alert\">. The success message and the hint stay silent (they are read through aria-describedby when the control is focused).",
-          "The optional mark text is the optionalLabel prop; there is no built-in English. The example passes \"Optional\".",
+          "The optional mark text is the optionalLabel prop (only with necessity=\"optional\"); there is no built-in English. The example passes \"Optional\".",
           "The control receives id, aria-describedby (hint, success or error), aria-invalid and aria-required from context.",
-          "Group mode: the label is not a label element; the group is named through aria-labelledby.",
+          "multiControl: the label is not a label element; the group is named through aria-labelledby.",
           "Colour is never the only signal: success and error carry an icon and text."
         ]
       },
@@ -23725,17 +24098,17 @@
         {
           "id": "anatomy",
           "title": "Field anatomy",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Project name\" required count=\"9 / 40\" hint=\"Shown in the share link and the browser tab.\">\n    <Input defaultValue=\"Orbit Pay\" maxLength={40} />\n  </Field>\n  <Field label=\"Website\" optional optionalLabel=\"Optional\">\n    <Input prefix={<Globe className=\"size-icon-sm\" />} placeholder=\"https://\" />\n  </Field>\n  <Field label=\"Workspace URL\" error=\"Use lowercase letters, numbers and dashes.\">\n    <Input defaultValue=\"orbit pay\" />\n  </Field>\n  <Field label=\"Workspace URL\" warning=\"Uppercase letters are lowered in the link.\">\n    <Input defaultValue=\"Orbit-Pay\" />\n  </Field>\n  <Field label=\"Workspace URL\" success=\"orbit-pay is available.\">\n    <Input defaultValue=\"orbit-pay\" suffix={<CircleCheck className=\"size-icon-sm text-success-text\" />} />\n  </Field>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Project name\" necessity=\"required\" count=\"9 / 40\" hint=\"Shown in the share link and the browser tab.\">\n    <Input defaultValue=\"Orbit Pay\" maxLength={40} />\n  </Field>\n  <Field label=\"Website\" necessity=\"optional\" optionalLabel=\"Optional\">\n    <Input prefix={<Globe className=\"size-icon-sm\" />} placeholder=\"https://\" />\n  </Field>\n  <Field label=\"Workspace URL\" error=\"Use lowercase letters, numbers and dashes.\">\n    <Input defaultValue=\"orbit pay\" />\n  </Field>\n  <Field label=\"Workspace URL\" warning=\"Uppercase letters are lowered in the link.\">\n    <Input defaultValue=\"Orbit-Pay\" />\n  </Field>\n  <Field label=\"Workspace URL\" success=\"orbit-pay is available.\">\n    <Input defaultValue=\"orbit-pay\" suffix={<CircleCheck className=\"size-icon-sm text-success-text\" />} />\n  </Field>\n</div>"
         },
         {
           "id": "variants",
           "title": "Field variants",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (\n    <Field key={v} variant={v} label={v} hint=\"The hint stays the same in every variant.\">\n      <Input defaultValue=\"Orbit Pay\" />\n    </Field>\n  ))}\n  <Field variant=\"soft\" label=\"Description\" hint=\"Textarea takes the Field variant too.\">\n    <Textarea defaultValue=\"A payments dashboard.\" rows={2} />\n  </Field>\n  <Field variant=\"soft\" label=\"Plan\" hint=\"So does Select.\">\n    <Select defaultValue=\"team\"><SelectOption value=\"team\">Team</SelectOption><SelectOption value=\"free\">Free</SelectOption></Select>\n  </Field>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (\n    <Field key={v} variant={v} label={v} hint=\"The hint stays the same in every variant.\">\n      <Input defaultValue=\"Orbit Pay\" />\n    </Field>\n  ))}\n  <Field variant=\"soft\" label=\"Description\" hint=\"Textarea takes the Field variant too.\">\n    <Textarea defaultValue=\"A payments dashboard.\" rows={2} />\n  </Field>\n  <Field variant=\"soft\" label=\"Plan\" hint=\"So does Select.\">\n    <Select defaultValue=\"team\"><SelectOption value=\"team\">Team</SelectOption><SelectOption value=\"free\">Free</SelectOption></Select>\n  </Field>\n</div>"
         },
         {
           "id": "sizes",
           "title": "Field sizes",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Small, 36\"><Input size=\"sm\" prefix={<Search className=\"size-icon-sm\" />} placeholder=\"Search\" aria-label=\"Small field\" /></Field>\n  <Field label=\"Medium, 40 (default)\"><Input prefix={<Search className=\"size-icon-sm\" />} placeholder=\"Search\" aria-label=\"Medium field\" /></Field>\n  <Field label=\"Large, 44\"><Input size=\"lg\" prefix={<Search />} placeholder=\"Search\" aria-label=\"Large field\" /></Field>\n  <div className=\"flex flex-wrap items-center gap-8\">\n    <Button variant=\"outline\" size=\"sm\" className=\"h-field-sm\">36</Button>\n    <Button variant=\"outline\" className=\"h-field-md px-14\">40</Button>\n    <Button className=\"h-field-lg rounded-md px-16\">44</Button>\n  </div>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  {(['xs', 'sm', 'md', 'lg'] as const).map(size => (\n    <Field key={size} size={size} label={`Size ${size}`} necessity=\"required\" hint=\"The label, the gap and the control follow the Field size.\">\n      <Input prefix={<Search className=\"size-icon-sm\" />} placeholder=\"Search\" />\n    </Field>\n  ))}\n  <Field size=\"sm\" label=\"Plan\"><Select defaultValue=\"team\"><SelectOption value=\"team\">Team</SelectOption><SelectOption value=\"free\">Free</SelectOption></Select></Field>\n  <Field size=\"lg\" label=\"Description\"><Textarea defaultValue=\"A payments dashboard.\" rows={2} /></Field>\n</div>"
         }
       ]
     },
@@ -24155,7 +24528,7 @@
         {
           "id": "file-upload",
           "title": "File upload · dropzone, progress, error",
-          "code": "const rows: Record<FileUploadItem['status'], FileUploadItem> = {\n  uploading: { id: 'u1', name: 'hero-photo.avif', status: 'uploading', progress: 64, description: '2.6 of 4.1 MB · 4s left' },\n  done: { id: 'd1', name: 'brand-guidelines.pdf', status: 'done', description: '1.2 MB · Uploaded' },\n  warning: { id: 'w1', name: 'pitch-deck.pdf', status: 'warning', description: 'Uploaded · 2 fonts were replaced.' },\n  error: { id: 'e1', name: 'export-final-final.fig', status: 'error', description: '72 MB is over the 50 MB limit.' },\n};\n\nconst hint = 'PNG, SVG, PDF or Figma file · up to 50 MB';\n\n<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)+var(--cs-size-control-xl))] gap-16\">\n  <FileUpload hint={hint} files={[rows.uploading, rows.done, rows.warning, rows.error]} />\n</div>"
+          "code": "const rows: Record<FileUploadItem['status'], FileUploadItem> = {\n  uploading: { id: 'u1', name: 'hero-photo.avif', status: 'uploading', progress: 64, description: '2.6 of 4.1 MB · 4s left' },\n  done: { id: 'd1', name: 'brand-guidelines.pdf', status: 'done', description: '1.2 MB · Uploaded' },\n  warning: { id: 'w1', name: 'pitch-deck.pdf', status: 'warning', description: 'Uploaded · 2 fonts were replaced.' },\n  error: { id: 'e1', name: 'export-final-final.fig', status: 'error', description: '72 MB is over the 50 MB limit.' },\n};\n\nconst hint = 'PNG, SVG, PDF or Figma file · up to 50 MB';\n\n<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)+var(--spacing-control-xl))] gap-16\">\n  <FileUpload hint={hint} files={[rows.uploading, rows.done, rows.warning, rows.error]} />\n</div>"
         }
       ]
     },
@@ -27828,9 +28201,9 @@
             "description": "Uncontrolled initial mode.",
             "values": [
               "fill",
-              "tile",
               "fit",
-              "crop"
+              "crop",
+              "tile"
             ]
           },
           "disabled": {
@@ -27861,9 +28234,9 @@
             "description": "Fit mode (controlled).",
             "values": [
               "fill",
-              "tile",
               "fit",
-              "crop"
+              "crop",
+              "tile"
             ]
           },
           "onCropChange": {
@@ -28533,7 +28906,7 @@
       },
       "uses": [
         "button",
-        "choice-group",
+        "choice-tiles",
         "input",
         "segmented-control"
       ],
@@ -28843,7 +29216,7 @@
         {
           "id": "input-variants",
           "title": "Input variants",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Email\"><Input type=\"email\" defaultValue=\"mina@orbit.co\" prefix={<Mail className=\"size-icon-sm\" />} /></Field>\n  <Field label=\"Custom domain\"><Input addons prefix=\"https://\" suffix=\".co\" defaultValue=\"design.orbit\" /></Field>\n  <Field label=\"Password\" success=\"Strong · 10 characters\">\n    <Input type=\"password\" defaultValue=\"lagoon-205\" prefix={<Lock className=\"size-icon-sm\" />} suffix={<IconButton label=\"Show password\" size=\"xs\"><Eye /></IconButton>} />\n  </Field>\n  <Field label=\"Search\">\n    <Input defaultValue=\"button\" prefix={<Search className=\"size-icon-sm\" />} suffix={<><IconButton label=\"Clear\" size=\"xs\"><CircleX /></IconButton><Kbd>⌘K</Kbd></>} />\n  </Field>\n  <div className=\"grid grid-cols-[auto_1fr] items-end gap-16\">\n    <Field label=\"Seats\"><NumberStepper defaultValue={8} /></Field>\n    <Field label=\"Budget\"><Input defaultValue=\"2,400\" prefix=\"$\" suffix=\"/ month\" /></Field>\n  </div>\n  <div className=\"grid gap-16\">\n    <Field label=\"Read-only\"><Input readOnly defaultValue=\"ws_8f2a91\" aria-label=\"Workspace ID\" suffix={<IconButton label=\"Copy\" size=\"xs\"><Copy /></IconButton>} /></Field>\n    <Field label=\"Disabled\"><Input disabled defaultValue=\"Locked by admin\" aria-label=\"Disabled field\" /></Field>\n  </div>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Email\"><Input type=\"email\" defaultValue=\"mina@orbit.co\" prefix={<Mail className=\"size-icon-sm\" />} /></Field>\n  <Field label=\"Custom domain\"><Input addons prefix=\"https://\" suffix=\".co\" defaultValue=\"design.orbit\" /></Field>\n  <Field label=\"Password\" success=\"Strong · 10 characters\">\n    <Input type=\"password\" defaultValue=\"lagoon-205\" prefix={<Lock className=\"size-icon-sm\" />} suffix={<IconButton label=\"Show password\" size=\"xs\"><Eye /></IconButton>} />\n  </Field>\n  <Field label=\"Search\">\n    <Input defaultValue=\"button\" prefix={<Search className=\"size-icon-sm\" />} suffix={<><IconButton label=\"Clear\" size=\"xs\"><CircleX /></IconButton><Kbd>⌘K</Kbd></>} />\n  </Field>\n  <div className=\"grid grid-cols-[auto_1fr] items-end gap-16\">\n    <Field label=\"Seats\"><NumberStepper defaultValue={8} /></Field>\n    <Field label=\"Budget\"><Input defaultValue=\"2,400\" prefix=\"$\" suffix=\"/ month\" /></Field>\n  </div>\n  <div className=\"grid gap-16\">\n    <Field label=\"Read-only\"><Input readOnly defaultValue=\"ws_8f2a91\" aria-label=\"Workspace ID\" suffix={<IconButton label=\"Copy\" size=\"xs\"><Copy /></IconButton>} /></Field>\n    <Field label=\"Disabled\"><Input disabled defaultValue=\"Locked by admin\" aria-label=\"Disabled field\" /></Field>\n  </div>\n</div>"
         },
         {
           "id": "inspector-fields",
@@ -28853,7 +29226,7 @@
         {
           "id": "input-group-addons",
           "title": "Input · add-ons (was InputGroup)",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Custom domain\"><Input addons prefix=\"https://\" suffix=\".co\" defaultValue=\"design.orbit\" /></Field>\n  <Field label=\"URL\"><Input addons prefix=\"caustic.app/\" defaultValue=\"orbit\" /></Field>\n  <Field label=\"Link\">\n    <Input addons aria-label=\"Link\" prefix=\"caustic.app/\" defaultValue=\"orbit/pricing\" suffix={<button type=\"button\" className=\"inline-flex items-center gap-6 text-body font-medium text-text [&_svg]:size-icon-sm\"><Copy />Copy</button>} />\n  </Field>\n  <Field label=\"Version\" required error=\"0.4.0 is already published.\"><Input addons prefix=\"v\" defaultValue=\"0.4.0\" /></Field>\n  <div className=\"grid grid-cols-2 gap-16\">\n    <Field label=\"Small\"><Input addons size=\"sm\" prefix=\"https://\" defaultValue=\"orbit.co\" /></Field>\n    <Field label=\"Disabled\"><Input addons disabled prefix=\"https://\" suffix=\".co\" defaultValue=\"orbit\" /></Field>\n  </div>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Custom domain\"><Input addons prefix=\"https://\" suffix=\".co\" defaultValue=\"design.orbit\" /></Field>\n  <Field label=\"URL\"><Input addons prefix=\"caustic.app/\" defaultValue=\"orbit\" /></Field>\n  <Field label=\"Link\">\n    <Input addons aria-label=\"Link\" prefix=\"caustic.app/\" defaultValue=\"orbit/pricing\" suffix={<button type=\"button\" className=\"inline-flex items-center gap-6 text-body font-medium text-text [&_svg]:size-icon-sm\"><Copy />Copy</button>} />\n  </Field>\n  <Field label=\"Version\" necessity=\"required\" error=\"0.4.0 is already published.\"><Input addons prefix=\"v\" defaultValue=\"0.4.0\" /></Field>\n  <div className=\"grid grid-cols-2 gap-16\">\n    <Field label=\"Small\"><Input addons size=\"sm\" prefix=\"https://\" defaultValue=\"orbit.co\" /></Field>\n    <Field label=\"Disabled\"><Input addons disabled prefix=\"https://\" suffix=\".co\" defaultValue=\"orbit\" /></Field>\n  </div>\n</div>"
         }
       ]
     },
@@ -29995,7 +30368,13 @@
         "menu",
         "tooltip"
       ],
-      "examples": []
+      "examples": [
+        {
+          "id": "icon-and-text",
+          "title": "Kbd with an icon and text",
+          "code": "const sizes = ['xs', 'sm', 'md', 'lg'] as const;\n\n<div className=\"grid gap-12\">\n  {sizes.map(size => (\n    <div key={size} className=\"flex flex-wrap items-center gap-8\">\n      <Kbd size={size}><Command />K</Kbd>\n      <Kbd size={size}><ArrowUp />Shift</Kbd>\n      <Kbd size={size}>⌘K</Kbd>\n      <Kbd size={size}>⇧⌥P</Kbd>\n      <Kbd size={size}>Esc</Kbd>\n    </div>\n  ))}\n</div>"
+        }
+      ]
     },
     "layer-tree": {
       "id": "layer-tree",
@@ -35877,7 +36256,7 @@
             "info"
           ],
           "default": "neutral",
-          "description": "Status colour. soft and subtle take the tone wash; solid, subtle and outline take the tone edge. States win over it: focus, invalid, locked, reserved and disabled draw as before."
+          "description": "Status colour. soft and subtle take the tone wash; solid, subtle and outline take the tone edge. States win over it: invalid, locked, reserved and disabled draw as before; focus keeps the tone edge and adds the ring."
         },
         "variant": {
           "values": [
@@ -36444,7 +36823,7 @@
           "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
           "default": "neutral",
           "required": false,
-          "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Focus, invalid and disabled win over it.",
+          "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Invalid and disabled win over it; focus keeps it and adds the ring.",
           "values": [
             "neutral",
             "accent",
@@ -36679,7 +37058,7 @@
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
             "default": "neutral",
             "required": false,
-            "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Focus, invalid and disabled win over it.",
+            "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Invalid and disabled win over it; focus keeps it and adds the ring.",
             "values": [
               "neutral",
               "success",
@@ -36721,7 +37100,7 @@
             "agent"
           ],
           "default": "neutral",
-          "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Focus, invalid and disabled win over it."
+          "description": "Colour family of every cell in the non-default emphasis (edge or fill and the caret). Invalid and disabled win over it; focus keeps it and adds the ring."
         },
         "variant": {
           "values": [
@@ -36797,7 +37176,7 @@
           "The group is labelled (aria-label or aria-labelledby); each cell is \"Digit n\".",
           "The first cell has autocomplete=\"one-time-code\" so the platform can fill the whole code.",
           "Filled cells are not colour alone: they hold the character, and the inversion is a luminance swap visible in both themes. The caret mark is decorative (the cells keep their \"Digit n\" names); keyboard focus lands on the same cell.",
-          "Group a visible Field label with the group via aria-labelledby; Field currently renders a label element, which targets a single control."
+          "Group a visible Field label with the group via aria-labelledby; Field with multiControl renders a span label and role=\"group\"; without it Field renders a label element, which targets a single control."
         ]
       },
       "flags": {
@@ -36813,7 +37192,7 @@
         {
           "id": "otp-input",
           "title": "OTP input · 6 digits",
-          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] justify-items-start gap-16\">\n  <Field group label=\"Verification code\" hint={<>Sent to mina@orbit.co · <a href=\"#\" className=\"text-text\">Resend in 0:42</a></>}>\n    <OtpInput defaultValue=\"42\" separatorAfter={3} />\n  </Field>\n</div>"
+          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] justify-items-start gap-16\">\n  <Field multiControl label=\"Verification code\" hint={<>Sent to mina@orbit.co. <a href=\"#\" className=\"text-text\">Resend in 0:42</a></>}>\n    <OtpInput defaultValue=\"42\" separatorAfter={3} />\n  </Field>\n</div>"
         }
       ]
     },
@@ -38250,7 +38629,7 @@
           "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
           "default": "neutral",
           "required": false,
-          "description": "Colour of the field edge (solid, outline) or fill (soft). Focus, invalid and disabled win over it.",
+          "description": "Colour of the field edge (solid, outline) or fill (soft). Invalid and disabled win over it; focus keeps it and adds the ring.",
           "values": [
             "neutral",
             "success",
@@ -38263,7 +38642,7 @@
           "type": "'solid' | 'soft' | 'outline' | 'ghost'",
           "default": "outline",
           "required": false,
-          "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, surface.base while focused, on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
+          "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
           "values": [
             "solid",
             "soft",
@@ -38416,7 +38795,7 @@
             "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
             "default": "neutral",
             "required": false,
-            "description": "Colour of the field edge (solid, outline) or fill (soft). Focus, invalid and disabled win over it.",
+            "description": "Colour of the field edge (solid, outline) or fill (soft). Invalid and disabled win over it; focus keeps it and adds the ring.",
             "values": [
               "neutral",
               "success",
@@ -38429,7 +38808,7 @@
             "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
             "default": "outline",
             "required": false,
-            "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, surface.base while focused, on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
+            "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
             "values": [
               "solid",
               "soft",
@@ -38449,7 +38828,7 @@
             "info"
           ],
           "default": "neutral",
-          "description": "Colour of the field edge (solid, outline) or fill (soft). Focus, invalid and disabled win over it."
+          "description": "Colour of the field edge (solid, outline) or fill (soft). Invalid and disabled win over it; focus keeps it and adds the ring."
         },
         "variant": {
           "values": [
@@ -38459,7 +38838,7 @@
             "ghost"
           ],
           "default": "outline",
-          "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, surface.base while focused, on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4)."
+          "description": "Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4)."
         },
         "radius": {
           "values": [
@@ -38500,7 +38879,7 @@
         "notes": [
           "Wrap in Field so the label, hint and error are wired (aria-labelledby / aria-describedby).",
           "The trailing indicator and a leading icon are aria-hidden.",
-          "The focus edge is the field edge (focus-field on the box), not an outer ring."
+          "The focus ring is the standard one (--cs-focus) on the box, as Input and Textarea, with the edge the box rests on."
         ]
       },
       "flags": {
@@ -41344,7 +41723,7 @@
         }
       ],
       "guidance": [
-        "Label the set with a Field in group mode so the question reads above the radios."
+        "Label the set with a Field with multiControl so the question reads above the radios."
       ],
       "import": "import { RadioGroup, RadioGroupItem } from '@caustic/react';",
       "exports": [
@@ -49233,7 +49612,7 @@
         {
           "id": "tag-input",
           "title": "Tag input",
-          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16\">\n  <Field label=\"Keywords\" hint=\"The agent uses keywords to find related frames.\">\n    <TagInput defaultValue={['pricing', 'checkout', 'dark mode']} placeholder=\"Add keyword\" />\n  </Field>\n</div>"
+          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16\">\n  <Field label=\"Keywords\" hint=\"The agent uses keywords to find related frames.\">\n    <TagInput defaultValue={['pricing', 'checkout', 'dark mode']} placeholder=\"Add keyword\" />\n  </Field>\n</div>"
         }
       ]
     },
@@ -50070,7 +50449,7 @@
         {
           "id": "textarea",
           "title": "Textarea with a counter",
-          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--cs-size-control-xl))] gap-16\">\n  <Field label=\"Description\" count=\"58 / 200\" hint=\"Shown to the agent as guidance when it edits this component.\">\n    <Textarea maxLength={200} rows={3} defaultValue=\"Primary call to action. Use once per view, never stacked.\" />\n  </Field>\n</div>"
+          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16\">\n  <Field label=\"Description\" count=\"58 / 200\" hint=\"Shown to the agent as guidance when it edits this component.\">\n    <Textarea maxLength={200} rows={3} defaultValue=\"Primary call to action. Use once per view, never stacked.\" />\n  </Field>\n</div>"
         }
       ]
     },

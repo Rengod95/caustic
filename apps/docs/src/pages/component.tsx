@@ -157,6 +157,22 @@ function Variants({ spec, fx }: { spec: Spec; fx: Fixture | undefined }) {
   );
 }
 
+// ───────────────────────── Examples
+
+/** The fixture's own examples (a state row, a labelled box, icon beside text): live, each in its own specimen. */
+function Examples({ spec, fx }: { spec: Spec; fx: Fixture }) {
+  const list = Object.entries(fx.examples);
+  return (
+    <div className="grid min-w-0 gap-20">
+      {list.map(([name, render]) => (
+        <Specimen key={name} title={spec.examples.find(e => e.id === name)?.title ?? name} meta="example">
+          <div className="min-w-0"><Boundary label={`${spec.id} ${name}`}><Call fn={render} /></Boundary></div>
+        </Specimen>
+      ))}
+    </div>
+  );
+}
+
 // ───────────────────────── Page
 // Kept small on purpose (2026-11-25): the playground and live variants show the component; props, policies, composition
 // and accessibility live in the code and the spec. "For agents" is the LLM context: when and how to apply the component.
@@ -177,6 +193,7 @@ export function ComponentPage({ id }: { id: string }) {
   const sections: { id: string; title: string; show: boolean }[] = [
     { id: 'playground', title: 'Playground', show: true },
     { id: 'variants', title: 'Variants & sizes', show: true },
+    { id: 'examples', title: 'Examples', show: !!fx && Object.keys(fx.examples).length > 0 },
     { id: 'anatomy', title: 'Anatomy', show: true },
     { id: 'keyboard', title: 'Keyboard', show: keyboard.length > 0 },
     { id: 'agents', title: 'For agents', show: true },
@@ -203,6 +220,12 @@ export function ComponentPage({ id }: { id: string }) {
       <Section id="variants" title="Variants & sizes">
         <Variants spec={spec} fx={fx ?? undefined} />
       </Section>
+
+      {fx && Object.keys(fx.examples).length > 0 ? (
+        <Section id="examples" title="Examples">
+          <Examples spec={spec} fx={fx} />
+        </Section>
+      ) : null}
 
       <Section id="anatomy" title="Anatomy">
         <div className="rounded-md bg-surface p-16 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]"><SlotTree spec={spec} /></div>

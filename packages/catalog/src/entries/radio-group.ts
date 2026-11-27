@@ -14,6 +14,6 @@ export default defineEntry({
     { id: 'select', when: 'there are many options or little room' },
   ],
   guidance: [
-    'Label the set with a Field in group mode so the question reads above the radios.',
+    'Label the set with a Field with multiControl so the question reads above the radios.',
   ],
 });

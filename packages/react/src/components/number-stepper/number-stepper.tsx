@@ -49,10 +49,11 @@ export interface NumberStepperProps extends Omit<ComponentProps<'input'>, 'value
 /** − value +: the stepper that was NumberField appearance="stepper". An empty field starts stepping from min. */
 export function NumberStepper({
   value, defaultValue = null, onValueChange, parse, formatValue, step = 1, min, max, commitMode = 'live', mixed = false, mixedLabel, reserved = false,
-  disabled, invalid, onDraftChange, decrementLabel = 'Decrease', incrementLabel = 'Increase', tone, variant, size, id, className, containerClassName, containerProps,
+  disabled, invalid, onDraftChange, decrementLabel = 'Decrease', incrementLabel = 'Increase', tone, variant, size: sizeProp, id, className, containerClassName, containerProps,
   onKeyDown, onBlur, ...props
 }: NumberStepperProps): ReactNode {
   const field = useFieldContext();
+  const size = sizeProp ?? field?.size;
   const isDisabled = disabled ?? field?.disabled ?? false;
   const { cv, current, stepBy, inputProps } = useNumericField({
     value, defaultValue, onValueChange, onDraftChange, parse, formatValue, step, min, max, commitMode, mixed, reserved,

@@ -2,21 +2,24 @@
 import * as Popover from '@radix-ui/react-popover';
 import { Check, Search } from '../../icons/index.ts';
 import {
-  Children, Fragment, isValidElement, useId, useRef, useState,
+  Children, Fragment, isValidElement, useContext, useId, useRef, useState,
   type ComponentProps, type KeyboardEvent, type MouseEvent, type ReactElement, type ReactNode,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { radius2Class, type BlockRadius2, type Shadow2, type Tone2 } from '../../lib/common-props.ts';
+import { radius2Class, type BlockRadius2, type Shadow2, type Tone2, type Variant2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
+import { useFieldContext } from '../field/field-context.ts';
 import { Input, type InputProps } from '../input/input.tsx';
 import type { FieldSize } from '../input/input.variants.ts';
 import { menuHeadingVariants, menuItemVariants, menuSeparatorVariants, menuSurfaceVariants } from '../menu/menu.variants.ts';
 import { PickerTrigger } from '../picker-trigger/picker-trigger.tsx';
+import { selectTriggerVariants } from '../select/select.variants.ts';
+import { ComboboxInPlace } from './combobox-in-place.ts';
 import {
   comboboxBadgeVariants, comboboxCheckVariants, comboboxDescriptionVariants, comboboxEmptyVariants, comboboxFooterVariants, comboboxGroupVariants,
   comboboxLabelVariants, comboboxLeadingVariants, comboboxListboxVariants, comboboxMetaVariants, comboboxOptionVariants, comboboxPanelVariants,
-  comboboxRowLabelVariants, comboboxRowVariants, comboboxSearchVariants, comboboxSizerVariants, comboboxTextVariants, comboboxTileVariants,
-  comboboxTriggerVariants, comboboxVariants,
+  comboboxRowLabelVariants, comboboxRowVariants, comboboxSearchVariants, comboboxTextVariants, comboboxTileVariants,
+  comboboxVariants,
 } from './combobox.variants.ts';
 
 export interface ComboboxOptionData {
@@ -43,20 +46,20 @@ export interface ComboboxOptionState { selected: boolean; highlighted: boolean; 
 /** Declarative option. It renders nothing itself: Combobox reads its props, so it can filter and highlight. */
 export function ComboboxOption(_props: ComboboxOptionProps): null { return null; }
 
-/** Field emphasis of the search Input (inline) or the PickerTrigger (popup): outline (default), soft, or sunken (the inspector well). */
-export type ComboboxVariant = 'outline' | 'soft' | 'sunken';
+/** Face of the field, the shared field-family set of Input and Select: outline, solid, subtle, soft or ghost. */
+export type ComboboxVariant = Variant2;
 
 /**
- * The field the user sees takes tone, variant, size and radius: the search Input (inline mode, outline by default) or the
- * PickerTrigger (popup mode). The floating listbox or panel takes radius and shadow too; the field is flat.
+ * The field the user sees takes tone, variant, size and radius, and looks exactly like Input and Select: the search Input
+ * (inline mode) or the Select-style trigger (popup mode), outline by default. The floating listbox or panel takes radius and shadow too; the field is flat.
  */
 export interface ComboboxProps
   extends Omit<InputProps, 'value' | 'defaultValue' | 'onChange' | 'onValueChange' | 'children' | 'size' | 'prefix' | 'suffix' | 'tone' | 'variant' | 'radius' | 'shadow' | 'width'> {
   /** Status colour of the field. Neutral is the default. */
   tone?: Tone2 | undefined;
-  /** Field emphasis: outline (default), soft (the grey field, the inspector well in popup mode) or sunken (the inspector well). */
+  /** Face of the field, as Input and Select: outline (default, edge on the surface), solid (raised face with the edge), subtle (soft face with a tone edge), soft (filled face), ghost (no face until hover). Unset inside a Field = the Field's variant. */
   variant?: ComboboxVariant | undefined;
-  /** Field height 32 · 36 · 40 · 44 (xs · sm · md · lg). Default md. */
+  /** Field height 32 · 36 · 40 · 44 (xs · sm · md · lg). Default md; unset inside a Field = the Field's size. */
   size?: FieldSize | undefined;
   /** Corner of the field (the search Input or the popup trigger) and of the floating listbox or panel: md (default) through xl, or none, xs, sm. */
   radius?: BlockRadius2 | undefined;
@@ -91,8 +94,6 @@ export interface ComboboxProps
   searchLabel?: string | undefined;
   /** popup mode: aria-label of the panel; defaults to aria-label. */
   popupLabel?: string | undefined;
-  /** popup mode: panel width: md 280 (default), lg 300, trigger = the trigger width. */
-  popupWidth?: 'trigger' | 'md' | 'lg';
   /** popup mode: the selection holds several values; the trigger shows mixedLabel and no option is chosen. */
   mixed?: boolean | undefined;
   mixedLabel?: string | undefined;
@@ -104,8 +105,6 @@ export interface ComboboxProps
   listLabel?: string | undefined;
   /** Polite announcement of the result count while open. */
   resultsLabel?: ((count: number) => string) | undefined;
-  /** Render in place (in flow), without portal or positioning. */
-  inline?: boolean;
   /** Fixtures: the first option is the chosen one. */
   selected?: boolean;
   onValueChange?: (value: string) => void;
@@ -115,7 +114,7 @@ export interface ComboboxProps
 }
 
 export interface ComboboxRowProps extends Omit<ComponentProps<'button'>, 'onSelect'> {
-  /** A tile or icon before the label (ComboboxTile tint="neutral" with a + for a connect row). */
+  /** A tile or icon before the label (a ComboboxTile with a + for a connect row). */
   leading?: ReactNode;
   /** The agent shimmer sweeps the label (an action that starts an agent flow). */
   shimmer?: boolean;
@@ -134,13 +133,11 @@ export function ComboboxRow({ leading, shimmer = false, onSelect, onClick, class
 }
 
 export interface ComboboxTileProps extends ComponentProps<'span'> {
-  /** A provider colour (its category colour), or neutral for the muted + tile. */
-  tint?: 'neutral' | 'coral' | 'iris' | 'mint' | 'amber' | 'slate';
 }
 
 /** 18px leading tile: one capital or a small glyph. aria-hidden. */
-export function ComboboxTile({ tint, className, ...props }: ComboboxTileProps) {
-  return <span data-slot="combobox-tile" aria-hidden="true" className={cn(comboboxTileVariants({ tint }), className)} {...props} />;
+export function ComboboxTile({ className, ...props }: ComboboxTileProps) {
+  return <span data-slot="combobox-tile" aria-hidden="true" className={cn(comboboxTileVariants(), className)} {...props} />;
 }
 
 const plain = (n: ReactNode) => (typeof n === 'string' || typeof n === 'number' ? String(n) : '');
@@ -159,19 +156,19 @@ function highlight(label: string, query: string) {
   );
 }
 
-/** The PickerTrigger takes outline or soft. Its soft is the inspector well, so sunken maps there too. */
-function pickerVariant(variant: ComboboxVariant | undefined): 'outline' | 'soft' | undefined {
-  return variant === 'sunken' ? 'soft' : variant;
-}
-
 /** Chooses from a long list by typing. A search Input filters a thick-glass listbox, in place of the field (inline) or in a panel a trigger opens (popup). */
 export function Combobox({
   mode = 'inline', value, defaultValue, inputValue, defaultInputValue, open, defaultOpen, options, groups, renderOption, footer, trigger, triggerContent, triggerLabel,
-  searchLabel, popupLabel, popupWidth = 'md', mixed = false, mixedLabel, filter, emptyMessage, listLabel, resultsLabel, inline = false, selected,
-  onValueChange, onInputValueChange, onOpenChange, tone, variant, radius, shadow, size, disabled, placeholder, className, children, onKeyDown, onFocus, onBlur,
+  searchLabel, popupLabel, mixed = false, mixedLabel, filter, emptyMessage, listLabel, resultsLabel, selected,
+  onValueChange, onInputValueChange, onOpenChange, tone, variant: variantProp, radius, shadow, size: sizeProp, disabled, placeholder, className, children, onKeyDown, onFocus, onBlur,
   'aria-label': ariaLabel, ...props
 }: ComboboxProps) {
   const popup = mode === 'popup';
+  // In place (in flow, no portal): set by a surface that owns the layer, such as the command palette dialog, or by a docs specimen.
+  const inline = useContext(ComboboxInPlace);
+  const field = useFieldContext();
+  const variant = variantProp ?? field?.variant;
+  const size = sizeProp ?? field?.size;
   const [val, setVal] = useControllableState<string>({ value, defaultValue: defaultValue ?? '', onChange: onValueChange });
   const [text, setText] = useControllableState<string>({ value: inputValue, defaultValue: defaultInputValue ?? '', onChange: onInputValueChange });
   // inline mode: null = automatic (open while the input is focused and has text; always while it has text when in place).
@@ -361,9 +358,9 @@ export function Combobox({
     <PickerTrigger
       ref={triggerRef} data-slot="combobox-trigger" indicator="dropdown" aria-haspopup="dialog"
       aria-label={triggerLabel ? triggerLabel(shownLabel) : ariaLabel} aria-controls={wanted ? `${listId}-panel` : undefined}
-      tone={tone} variant={pickerVariant(variant)} size={size} radius={radius}
+      invalid={field?.invalid}
       open={wanted} disabled={disabled} data-mixed={mixed || undefined}
-      className={comboboxTriggerVariants()}
+      className={cn(selectTriggerVariants({ tone: tone ?? 'neutral', variant: variant ?? 'outline', size }), radius ? radius2Class[radius] : undefined)}
       onClick={inline ? () => setOpen(!wanted) : undefined}
       onKeyDown={e => { if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !wanted && !blocked) { e.preventDefault(); setOpen(true); } }}
     >
@@ -378,7 +375,7 @@ export function Combobox({
         onFocus={e => { if (e.target === e.currentTarget) focusInput(); }}
       >
         <Input
-          variant="sunken" prefix={<Search aria-hidden="true" className="size-icon-sm" />} placeholder={placeholder} aria-label={searchLabel ?? ariaLabel} autoComplete="off"
+          variant="soft" size="xs" prefix={<Search aria-hidden="true" className="size-icon-sm" />} placeholder={placeholder} aria-label={searchLabel ?? ariaLabel} autoComplete="off"
           autoFocus={!inline}
           role="combobox" aria-expanded="true" aria-controls={listId} aria-autocomplete="list"
           aria-activedescendant={active >= 0 && matches[active] ? optionId(active) : undefined}
@@ -405,8 +402,8 @@ export function Combobox({
       >
         {triggerEl}
         {wanted
-          ? <div {...panelProps} data-slot="combobox-panel" className={cn(menuSurfaceVariants({ radius, shadow }), comboboxPanelVariants({ width: popupWidth, inline: true }))}>{panelBody}</div>
-          : !panelOnly && <span aria-hidden="true" className={comboboxSizerVariants({ width: popupWidth })} />}
+          ? <div {...panelProps} data-slot="combobox-panel" className={cn(menuSurfaceVariants({ radius, shadow }), comboboxPanelVariants({ inline: true }))}>{panelBody}</div>
+          : null}
       </div>
     );
   }
@@ -417,7 +414,7 @@ export function Combobox({
         <Popover.Portal>
           <Popover.Content
             {...panelProps} data-slot="combobox-panel" side="bottom" align="start" sideOffset={6} inert={!wanted || undefined}
-            className={cn(menuSurfaceVariants({ radius, shadow }), 'origin-(--radix-popover-content-transform-origin)', comboboxPanelVariants({ width: popupWidth, inline: false }))}
+            className={cn(menuSurfaceVariants({ radius, shadow }), 'origin-(--radix-popover-content-transform-origin)', comboboxPanelVariants({ inline: false }))}
           >
             {panelBody}
           </Popover.Content>
