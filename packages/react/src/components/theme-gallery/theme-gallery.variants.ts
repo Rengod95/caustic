@@ -1,39 +1,27 @@
 import { cva } from 'class-variance-authority';
 
-// The five common props are set on ThemeGallery and reach every card. tone sets --tone-solid / --tone-on, the check mark
-// of the checked card (accent by default); the selection ring stays the ink ring. size steps the grid gap.
-export const themeGalleryVariants = cva('grid grid-cols-[repeat(auto-fill,minmax(var(--cs-size-theme-card-min),1fr))] gap-12', {
+// variant, radius and shadow are set on ThemeGallery and reach every card; size steps the grid gap. The check on the
+// checked card and the selection outline are always the ink (selection.fill): the preview is the content and cannot invert.
+export const themeGalleryVariants = cva('grid grid-cols-[repeat(auto-fill,minmax(var(--cs-size-theme-card-min),1fr))] gap-16', {
   variants: {
-    tone: {
-      neutral: '[--tone-solid:var(--cs-color-text-secondary)] [--tone-on:var(--cs-color-text-inverse)]',
-      accent: '[--tone-solid:var(--cs-color-surface-inverse)] [--tone-on:var(--cs-color-text-inverse)]',
-      success: '[--tone-solid:var(--cs-color-success-solid)] [--tone-on:var(--cs-color-success-on)]',
-      warning: '[--tone-solid:var(--cs-color-warning-solid)] [--tone-on:var(--cs-color-warning-on)]',
-      danger: '[--tone-solid:var(--cs-color-danger-solid)] [--tone-on:var(--cs-color-danger-on)]',
-      info: '[--tone-solid:var(--cs-color-info-solid)] [--tone-on:var(--cs-color-info-on)]',
-      agent: '[--tone-solid:var(--cs-color-surface-inverse)] [--tone-on:var(--cs-color-text-inverse)]',
-    },
-    size: { xs: 'gap-6', sm: 'gap-8', md: '', lg: 'gap-16' },
+    size: { xs: 'gap-8', sm: 'gap-12', md: '', lg: 'gap-20' },
   },
-  defaultVariants: { tone: 'accent', size: 'md' },
+  defaultVariants: { size: 'md' },
 });
 
 /**
- * One theme card. At rest a hairline, no elevation (one depth cue); hover does not move it, presses to 0.98 and
- * swaps the hairline for elevation 3. The checked card draws a 1.5px inset ring in the selection ink (selection.fill:
- * the preview is the content and cannot invert, so the ring carries the one selection colour) over elevation 3 and a check
- * in the meta row, never the focus ring.
+ * One theme card. At rest a hairline, no elevation (one depth cue); hover raises it to elevation 3 and presses to 0.98.
+ * The checked card keeps its hairline and draws a 2px ink outline set 2px off the card (the outline follows the corner and
+ * leaves the gap transparent, so it reads on any page colour) with a check badge on the preview corner; never the focus ring.
  */
 export const themeGalleryItemVariants = cva([
-  'grid overflow-hidden rounded-md bg-surface text-left font-ui text-body text-text outline-none',
+  'relative grid content-start overflow-hidden rounded-md bg-surface text-left font-ui text-body text-text outline-2 outline-offset-2 outline-transparent',
   'shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
   // Position and size on the spring; the ring and the elevation (box-shadow) run on quick / out.
-  'transition-[scale,box-shadow] duration-[var(--cs-duration-spring),var(--cs-duration-quick)] ease-[var(--cs-ease-spring),var(--cs-ease-out)] press',
+  'transition-[scale,box-shadow,outline-color] duration-[var(--cs-duration-spring),var(--cs-duration-quick),var(--cs-duration-quick)] ease-[var(--cs-ease-spring),var(--cs-ease-out),var(--cs-ease-out)] press',
   'hover:shadow-[var(--cs-elevation-3)]',
-  'aria-checked:shadow-[inset_0_0_0_1.5px_var(--cs-color-surface-inverse),var(--cs-elevation-3)]',
-  'aria-checked:hover:shadow-[inset_0_0_0_1.5px_var(--cs-color-surface-inverse),var(--cs-elevation-3)]',
+  'aria-checked:outline-surface-inverse motion-reduce:transition-none',
   'focus-visible:shadow-[var(--cs-focus),var(--cs-elevation-3)]',
-  'aria-checked:focus-visible:shadow-[inset_0_0_0_1.5px_var(--cs-color-surface-inverse),var(--cs-focus),var(--cs-elevation-3)]',
 ], {
   variants: {
     // outline = surface.base + border.subtle hairline (the specimen); solid = surface.raised, no hairline; soft = neutral.well,
@@ -52,21 +40,23 @@ export const themeGalleryItemVariants = cva([
 });
 
 export const themeGalleryPreviewVariants = cva(
-  'm-8 grid h-theme-preview-h grid-cols-[calc(var(--spacing)*32)_1fr] gap-6 overflow-hidden rounded-sm bg-(--m-bg) p-8 shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]',
+  'm-8 grid h-theme-preview-h grid-cols-[calc(var(--spacing)*32)_1fr] gap-8 overflow-hidden rounded-sm bg-(--m-bg) p-8 shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]',
 );
-export const themeGallerySidebarVariants = cva('grid content-start gap-4 rounded-sm bg-(--m-surf) p-6');
+export const themeGallerySidebarVariants = cva('grid content-start gap-4 rounded-xs bg-(--m-surf) p-6');
 export const themeGallerySidebarItemVariants = cva('h-4 rounded-xs bg-(--m-muted) first:bg-(--m-acc)');
-export const themeGalleryMainVariants = cva('grid content-start gap-6');
-export const themeGalleryHeadingBarVariants = cva('h-7 w-3/5 rounded-xs bg-(--m-ink)');
-export const themeGalleryPanelVariants = cva('grid gap-4 rounded-sm bg-(--m-surf) p-6');
+export const themeGalleryMainVariants = cva('grid content-start gap-8');
+export const themeGalleryHeadingBarVariants = cva('h-8 w-3/5 rounded-xs bg-(--m-ink)');
+export const themeGalleryPanelVariants = cva('grid gap-4 rounded-xs bg-(--m-surf) p-6');
 export const themeGalleryPanelLineVariants = cva('h-4 rounded-xs bg-(--m-muted) first:w-4/5 last:w-[55%]');
 export const themeGalleryActionsVariants = cva('flex gap-4');
 export const themeGalleryActionVariants = cva('h-12 rounded-(--m-r) first:w-32 first:bg-(--m-acc) last:w-24 last:bg-(--m-muted)');
 
-export const themeGalleryMetaVariants = cva('flex items-center gap-8 px-12 pt-2 pb-12');
+/** Name and description on the left, the three-colour dots on the right, on the first line of the text. */
+export const themeGalleryMetaVariants = cva('flex items-start justify-between gap-8 px-12 pt-4 pb-12');
 export const themeGalleryNameVariants = cva('text-body font-semibold text-text');
 export const themeGalleryCaptionVariants = cva('text-small font-normal text-text-tertiary');
-/** The check of the checked card (row G): the solid check mark of ChoiceGroup cards, before the dots. */
-export const themeGalleryCheckVariants = cva('pointer-events-none inline-grid size-check shrink-0 place-items-center rounded-full bg-(--tone-solid) text-(--tone-on) animate-pop [&_svg]:size-icon-sm');
-export const themeGallerySwatchesVariants = cva('flex');
+/** The check of the checked card: an ink badge on the preview corner (top right, 8px in), 18px (size-check). */
+export const themeGalleryCheckVariants = cva('pointer-events-none absolute top-16 right-16 z-10 inline-grid size-check place-items-center rounded-full bg-surface-inverse text-text-inverse shadow-thumb-sm animate-pop [&_svg]:size-icon-sm');
+/** The dots sit in an 18px box, the line height of the name, so their centre is the name's. */
+export const themeGallerySwatchesVariants = cva('flex h-18 shrink-0 items-center');
 export const themeGallerySwatchVariants = cva('size-12 rounded-full shadow-[0_0_0_1.5px_var(--cs-color-surface)] not-first:-ml-4');

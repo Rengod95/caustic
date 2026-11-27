@@ -8,7 +8,7 @@ export const parseHexDigits = (text: string): string | null => (/^[0-9a-fA-F]+$/
 export const sanitizeHexDigits = (text: string): string => text.replace(/^#/, '').replace(/[^0-9a-fA-F]/g, '').slice(0, 8);
 
 /** The class that sets a field's text in the mono hex look; put it on the Input (its control). */
-export const hexFieldClass = 'font-mono uppercase';
+export const hexFieldClass = 'uppercase tabular-nums';
 
 /** What the owner is told about the text of a hex field. */
 export interface HexFieldDraft {

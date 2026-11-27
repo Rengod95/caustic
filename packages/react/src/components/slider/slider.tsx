@@ -9,7 +9,7 @@ import { NumberField, type NumberFieldDraft, type NumberFieldProps } from '../nu
 import {
   sliderBarsVariants, sliderBarVariants, sliderChevronVariants, sliderControlVariants, sliderDotsVariants, sliderEndsVariants, sliderFieldVariants,
   sliderGlyphVariants, sliderHeaderLabelVariants, sliderKnob, sliderLabelVariants, sliderLevelsRange, sliderLevelsVariants, sliderMarkVariants,
-  sliderRange, sliderRowVariants, sliderStepVariants, sliderTextVariants, sliderThumb, sliderToneVars, sliderTrack, sliderValueVariants, sliderVariants,
+  sliderBubble, sliderFace, sliderRange, sliderRowVariants, sliderStepVariants, sliderTextVariants, sliderThumb, sliderToneVars, sliderTrack, sliderValueVariants, sliderVariants,
 } from './slider.variants.ts';
 
 type Track = 'gradient' | 'alpha' | 'ruler';
@@ -215,7 +215,10 @@ export function Slider({
         data-slot="slider-thumb" aria-label={name} aria-labelledby={ariaLabelledBy} aria-valuetext={mixed && mixedLabel ? mixedLabel : undefined}
         className={cn(sliderThumb({ variant, tone, size }))}
       >
-        {variant === 'ruler' && <span data-slot="slider-knob" aria-hidden className={sliderKnob({ tone })} />}
+        {variant === 'ruler'
+          ? <span data-slot="slider-knob" aria-hidden className={sliderKnob({ tone })} />
+          : <span data-slot="slider-face" aria-hidden className={sliderFace({ variant })} />}
+        {variant !== 'ruler' && <span data-slot="slider-bubble" aria-hidden className={sliderBubble()}>{mixed ? mixedLabel : <>{round((preview ?? current) / fieldScale)}{unit}</>}</span>}
       </S.Thumb>
     </S.Root>
   );

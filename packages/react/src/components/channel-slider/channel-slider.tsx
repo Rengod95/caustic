@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps, Tone2 } from '../../lib/common-props.ts';
+import type { CommonProps } from '../../lib/common-props.ts';
 import { clamp, parseHex, rgbToHex, type Rgb } from '../../lib/color-math.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { hexFieldClass, useHexField } from '../../hooks/use-hex-field.ts';
@@ -9,16 +9,14 @@ import { Input } from '../input/input.tsx';
 import { SegmentedControl, SegmentedControlItem } from '../segmented-control/segmented-control.tsx';
 import { Slider } from '../slider/slider.tsx';
 import {
-  channelSliderChannelVariants, channelSliderReadoutVariants, channelSliderShapeVariants, channelSliderVariants, channelSliderWellVariants,
+  channelSliderChannelVariants, channelSliderReadoutVariants, channelSliderVariants, channelSliderWellVariants,
 } from './channel-slider.variants.ts';
 
 export interface OklchValue { l: number; c: number; h: number }
 /** The rows the editor shows: OKLCH channels, HSL channels, or one hex field. The value is OKLCH in every space. */
 export type ChannelSpace = 'oklch' | 'hsl' | 'hex';
 
-export interface ChannelSliderProps extends Omit<ComponentProps<'div'>, 'onChange' | 'defaultValue'>, Omit<CommonProps, 'tone'> {
-  /** Status colour of the space switch. neutral (default) is ink. */
-  tone?: Tone2;
+export interface ChannelSliderProps extends Omit<ComponentProps<'div'>, 'onChange' | 'defaultValue'>, Pick<CommonProps, 'variant' | 'size'> {
   /** Controlled color: l 0–1, c 0–0.37, h 0–360. */
   value?: OklchValue;
   defaultValue?: OklchValue;
@@ -39,6 +37,8 @@ export interface ChannelSliderProps extends Omit<ComponentProps<'div'>, 'onChang
 
 const DEFAULT: OklchValue = { l: 0.66, c: 0.17, h: 42 };
 const MAX_C = 0.37;
+/** The value field beside each row: the xs field (32), as the hex field and the readout of the editor. */
+const FIELD = { size: 'xs' } as const;
 const SPACES: ChannelSpace[] = ['oklch', 'hsl', 'hex'];
 const SPACE_LABEL: Record<ChannelSpace, string> = { oklch: 'OKLCH', hsl: 'HSL', hex: 'HEX' };
 
@@ -90,7 +90,7 @@ function hslToRgb(h: number, s: number, l: number): Rgb {
 /** Token value editor for one color: swatch, readout, a color-space switch and the rows of that space (OKLCH or HSL channels, or a hex field). */
 export function ChannelSlider({
   value, defaultValue = DEFAULT, onValueChange, space, defaultSpace = 'oklch', onSpaceChange, spaces = SPACES, spaceLabel = 'Color space', note, disabled = false,
-  tone, variant, radius, shadow, size, className, ...props
+  variant, size, className, ...props
 }: ChannelSliderProps) {
   const [v, setV] = useControllableState<OklchValue>({ value, defaultValue, onChange: onValueChange });
   const [mode, setMode] = useControllableState<ChannelSpace>({ value: space, defaultValue: defaultSpace, onChange: onSpaceChange });
@@ -107,7 +107,7 @@ export function ChannelSlider({
       : [['L', `${round(v.l, 2)}`], ['C', `${round(v.c, 2)}`], ['H', `${Math.round(v.h)}°`]];
   const fromHsl = (h: number, s: number, l: number) => setV(rgbToOklch(hslToRgb(h, s, l)));
   return (
-    <div data-slot="channel-slider" data-space={mode} className={cn(channelSliderVariants({ tone, variant, size }), channelSliderShapeVariants({ radius, shadow }), className)} {...props}>
+    <div data-slot="channel-slider" data-space={mode} className={cn(channelSliderVariants({ variant, size }), className)} {...props}>
       <div data-slot="channel-slider-header" className="flex items-center justify-between gap-8">
         <span className="flex min-w-0 items-center gap-10">
           <span data-slot="channel-slider-well" aria-hidden style={vars} className={cn(channelSliderWellVariants({ size }))} />
@@ -121,7 +121,7 @@ export function ChannelSlider({
         </span>
         {spaces.length > 1 && (
           <SegmentedControl
-            data-slot="channel-slider-mode" aria-label={spaceLabel} size="xs" tone={tone} variant={variant} disabled={disabled}
+            data-slot="channel-slider-mode" aria-label={spaceLabel} size="xs" variant={variant} disabled={disabled}
             value={mode} onValueChange={s => setMode(s as ChannelSpace)} className="shrink-0"
           >
             {spaces.map(s => <SegmentedControlItem key={s} value={s}>{SPACE_LABEL[s]}</SegmentedControlItem>)}
@@ -132,17 +132,17 @@ export function ChannelSlider({
         {mode === 'oklch' && (
           <>
             <Slider
-              field label="L" aria-label="Lightness" unit="%" variant="gradient" disabled={disabled} thumbColor={swatch}
+              field={FIELD} label="L" aria-label="Lightness" unit="%" variant="gradient" disabled={disabled} thumbColor={swatch}
               gradient={ramp(t => color(t, v.c, v.h))}
               value={round(v.l * 100, 2)} min={0} max={100} onValueChange={n => setV({ ...v, l: n / 100 })}
             />
             <Slider
-              field label="C" aria-label="Chroma" variant="gradient" disabled={disabled} thumbColor={swatch}
+              field={FIELD} label="C" aria-label="Chroma" variant="gradient" disabled={disabled} thumbColor={swatch}
               gradient={ramp(t => color(v.l, round(t * MAX_C, 4), v.h))}
               value={round(v.c * 100, 2)} min={0} max={MAX_C * 100} fieldScale={100} onValueChange={n => setV({ ...v, c: n / 100 })}
             />
             <Slider
-              field label="H" aria-label="Hue" unit="°" variant="gradient" disabled={disabled} thumbColor={swatch}
+              field={FIELD} label="H" aria-label="Hue" unit="°" variant="gradient" disabled={disabled} thumbColor={swatch}
               gradient={ramp(t => color(v.l, v.c, t * 360), 12)}
               value={round(v.h, 2)} min={0} max={360} onValueChange={n => setV({ ...v, h: n })}
             />
@@ -151,17 +151,17 @@ export function ChannelSlider({
         {mode === 'hsl' && (
           <>
             <Slider
-              field label="H" aria-label="Hue" unit="°" variant="gradient" disabled={disabled} thumbColor={swatch}
+              field={FIELD} label="H" aria-label="Hue" unit="°" variant="gradient" disabled={disabled} thumbColor={swatch}
               gradient={ramp(t => hsl(Math.round(t * 360), x.s, x.l), 12)}
               value={x.h} min={0} max={360} onValueChange={n => fromHsl(n, x.s, x.l)}
             />
             <Slider
-              field label="S" aria-label="Saturation" unit="%" variant="gradient" disabled={disabled} thumbColor={swatch}
+              field={FIELD} label="S" aria-label="Saturation" unit="%" variant="gradient" disabled={disabled} thumbColor={swatch}
               gradient={ramp(t => hsl(x.h, Math.round(t * 100), x.l))}
               value={x.s} min={0} max={100} onValueChange={n => fromHsl(x.h, n, x.l)}
             />
             <Slider
-              field label="L" aria-label="Lightness" unit="%" variant="gradient" disabled={disabled} thumbColor={swatch}
+              field={FIELD} label="L" aria-label="Lightness" unit="%" variant="gradient" disabled={disabled} thumbColor={swatch}
               gradient={ramp(t => hsl(x.h, x.s, Math.round(t * 100)))}
               value={x.l} min={0} max={100} onValueChange={n => fromHsl(x.h, x.s, n)}
             />

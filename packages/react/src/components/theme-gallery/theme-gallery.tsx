@@ -14,7 +14,7 @@ import {
 interface Ctx { value: string; select: (id: string) => void; variant?: Variant | undefined; radius?: Radius | undefined; shadow?: Shadow | undefined }
 const GalleryCtx = createContext<Ctx | null>(null);
 
-export interface ThemeGalleryProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, CommonProps {
+export interface ThemeGalleryProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, Omit<CommonProps, 'tone'> {
   value?: string;
   defaultValue?: string;
   /** Called when a different theme is picked. It previews; the consumer applies. */
@@ -22,7 +22,7 @@ export interface ThemeGalleryProps extends Omit<ComponentProps<'div'>, 'defaultV
 }
 
 /** A radiogroup of theme cards: each is a miniature app drawn from the theme's own colors and radius. */
-export function ThemeGallery({ value, defaultValue = '', onValueChange, tone, variant, radius, shadow, size, onKeyDown, className, ...props }: ThemeGalleryProps) {
+export function ThemeGallery({ value, defaultValue = '', onValueChange, variant, radius, shadow, size, onKeyDown, className, ...props }: ThemeGalleryProps) {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
   // Arrow keys and Home/End select synchronously and move focus, so selection never lags behind roving focus.
@@ -41,7 +41,7 @@ export function ThemeGallery({ value, defaultValue = '', onValueChange, tone, va
   };
   return (
     <GalleryCtx.Provider value={{ value: current, select: setCurrent, variant, radius, shadow }}>
-      <div ref={ref} role="radiogroup" data-slot="theme-gallery" className={cn(themeGalleryVariants({ tone, size }), className)} onKeyDown={handleKeyDown} {...props} />
+      <div ref={ref} role="radiogroup" data-slot="theme-gallery" className={cn(themeGalleryVariants({ size }), className)} onKeyDown={handleKeyDown} {...props} />
     </GalleryCtx.Provider>
   );
 }
@@ -82,6 +82,7 @@ export function ThemeGalleryItem({ themeId, name, description, preview, checked,
       onClick={e => { onClick?.(e); if (!e.defaultPrevented) ctx?.select(themeId); }}
       {...props}
     >
+      {selected && <span data-slot="theme-gallery-check" aria-hidden="true" className={themeGalleryCheckVariants()}><Check /></span>}
       <div data-slot="theme-gallery-preview" aria-hidden="true" className={themeGalleryPreviewVariants()}>
         <div data-slot="theme-gallery-sidebar" className={themeGallerySidebarVariants()}>
           {[0, 1, 2, 3].map(n => <i key={n} data-slot="theme-gallery-sidebar-item" className={themeGallerySidebarItemVariants()} />)}
@@ -99,11 +100,10 @@ export function ThemeGalleryItem({ themeId, name, description, preview, checked,
         </div>
       </div>
       <div data-slot="theme-gallery-meta" className={themeGalleryMetaVariants()}>
-        <div className="grid flex-1">
+        <div className="grid min-w-0 flex-1">
           <b id={nameId} data-slot="theme-gallery-name" className={themeGalleryNameVariants()}>{name}</b>
           {description != null && <span id={captionId} data-slot="theme-gallery-caption" className={themeGalleryCaptionVariants()}>{description}</span>}
         </div>
-        {selected && <span data-slot="theme-gallery-check" aria-hidden="true" className={themeGalleryCheckVariants()}><Check /></span>}
         <span data-slot="theme-gallery-swatches" aria-hidden="true" className={themeGallerySwatchesVariants()}>
           <i data-slot="theme-gallery-swatch" className={cn(themeGallerySwatchVariants(), 'bg-(--m-acc)')} />
           <i data-slot="theme-gallery-swatch" className={cn(themeGallerySwatchVariants(), 'bg-(--m-ink)')} />

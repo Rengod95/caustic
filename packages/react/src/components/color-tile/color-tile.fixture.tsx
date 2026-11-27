@@ -12,28 +12,25 @@ const tile = (name: string, hex: string) => {
   const c = rgb(hex);
   const w = contrast(c, [255, 255, 255]);
   const k = contrast(c, [0, 0, 0]);
-  return (
-    <ColorTile
-      key={name} name={name} color={hex} onColor={w >= k ? '#fff' : '#000'} value={hex}
-      audit={[{ against: 'White', ratio: w, pass: w >= 4.5 }, { against: 'Black', ratio: k, pass: k >= 4.5 }]}
-    />
-  );
+  return <ColorTile key={name} name={name} color={hex} value={hex} audit={[{ against: 'White', ratio: w, pass: w >= 4.5 }, { against: 'Black', ratio: k, pass: k >= 4.5 }]} />;
 };
 
 export default defineFixture({
   id: 'color-tile',
   render: ({ result, ...props }) => (
-    <ColorTile
-      name="brand/600" color="#B4532A" onColor="#fff" value="#B4532A"
-      audit={result === 'fail'
-        ? [{ against: 'White', ratio: 4.21, pass: false }, { against: 'Black', ratio: 4.21, pass: false }]
-        : [{ against: 'White', ratio: 4.99, pass: true }, { against: 'Black', ratio: 4.21, pass: false }]}
-      {...(props as Partial<ColorTileProps>)}
-    />
+    <div className="w-208 max-w-full">
+      <ColorTile
+        name="brand/600" color="#B4532A" value="#B4532A"
+        audit={result === 'fail'
+          ? [{ against: 'White', ratio: 4.21, pass: false }, { against: 'Black', ratio: 4.21, pass: false }]
+          : [{ against: 'White', ratio: 4.99, pass: true }, { against: 'Black', ratio: 4.21, pass: false }]}
+        {...(props as Partial<ColorTileProps>)}
+      />
+    </div>
   ),
   examples: {
     'color-tiles': () => (
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-2 gap-8">
         {tile('brand/600', '#B4532A')}
         {tile('brand/200', '#F7D0A1')}
         {tile('ink/900', '#191C20')}

@@ -1,30 +1,26 @@
 'use client';
-import { useEffect, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
+import { useRef, useState, type ComponentProps, type KeyboardEvent, type PointerEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Shadow, Size, Tone, Variant } from '../../lib/common-props.ts';
+import type { Size } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContract } from '../../hooks/use-field-contract.ts';
-import { Chip } from '../chip/chip.tsx';
 import { NumberField, type NumberFieldDraft } from '../number-field/number-field.tsx';
 import {
-  easingCurveBallVariants, easingCurveDiagonalVariants, easingCurveEndpointVariants, easingCurveFooterVariants, easingCurveGraphVariants,
-  easingCurveGridLineVariants, easingCurveHandleLineVariants, easingCurveHandleVariants, easingCurvePathVariants, easingCurvePresetsVariants,
-  easingCurveStageVariants, easingCurveSvgVariants, easingCurveTrackVariants, easingCurveVariants,
+  easingCurveDiagonalVariants, easingCurveEndpointVariants, easingCurveFieldVariants, easingCurveGraphVariants, easingCurveGridLineVariants,
+  easingCurveHandleLineVariants, easingCurveHandleVariants, easingCurvePathVariants, easingCurveSvgVariants, easingCurveVariants,
 } from './easing-curve.variants.ts';
 
 export type Bezier = [number, number, number, number];
 export interface EasingValue { bezier: Bezier; duration: number }
-export interface EasingPreset { id: string; label: string; bezier: Bezier }
-export type EasingCurveField = 'bezier' | 'preset' | 'duration';
+export type EasingCurveField = 'bezier' | 'duration';
 export type EasingCurveFieldFlags = Partial<Record<EasingCurveField, boolean>>;
 export interface EasingCurveDraft extends NumberFieldDraft { field: 'duration' }
-export type EasingCurveChange = { field: 'bezier'; value: Bezier } | { field: 'preset'; value: string } | { field: 'duration'; value: number };
+export type EasingCurveChange = { field: 'bezier'; value: Bezier } | { field: 'duration'; value: number };
 export interface EasingCurveLabels {
   graph: string;
   handle1: string;
   handle2: string;
   handleValueText: (x: number, y: number) => string;
-  presetsGroup: string;
   duration: string;
   mixed: string;
 }
@@ -34,13 +30,7 @@ export interface EasingCurveProps extends Omit<ComponentProps<'div'>, 'defaultVa
   defaultValue?: EasingValue | undefined;
   /** Shorthand for the initial control points. */
   defaultBezier?: Bezier | undefined;
-  /** The preset chips. There are no built-in presets; an empty list hides the row. */
-  presets: EasingPreset[];
-  /** Pins the ball position (0-1); ignores autoplay. */
-  progress?: number | undefined;
-  /** Run the preview loop (1100ms). Stops under prefers-reduced-motion. */
-  autoplay?: boolean | undefined;
-  /** true disables handles, chips and the field; a record disables the named parts. */
+  /** true disables the handles and the field; a record disables the named parts. */
   disabled?: boolean | EasingCurveFieldFlags | undefined;
   /** live (default): the behavior before K2d. release: a handle drag previews and commits on release. */
   commitMode?: 'live' | 'release' | undefined;
@@ -51,13 +41,10 @@ export interface EasingCurveProps extends Omit<ComponentProps<'div'>, 'defaultVa
   /** Every accessible name and the mixed text; no English default. */
   labels: EasingCurveLabels;
   onValueChange?: ((value: EasingValue) => void) | undefined;
-  onPresetChange?: ((id: string | null) => void) | undefined;
   /** The duration text changed. */
   onDraftChange?: ((draft: EasingCurveDraft) => void) | undefined;
   /** release mode: a drag or scrub is in progress with the value being previewed; null when it ends or is cancelled. */
   onPreviewChange?: ((value: EasingValue | null) => void) | undefined;
-  /** K2e: false removes the motion preview stage. */
-  preview?: boolean | undefined;
   /** K2e: fields the owner marks invalid. */
   invalid?: EasingCurveFieldFlags | undefined;
   /** K2e: id of the owner error text per field. */
@@ -68,15 +55,7 @@ export interface EasingCurveProps extends Omit<ComponentProps<'div'>, 'defaultVa
   onFieldBlur?: ((event: { field: EasingCurveField; dirty: boolean }) => void) | undefined;
   /** K2e: one field commits; return false to reject. */
   onFieldCommit?: ((change: EasingCurveChange) => boolean | void) | undefined;
-  /** Colour family of the preview ball. */
-  tone?: Tone | undefined;
-  /** Emphasis of the preview ball; solid (default) is the ink ball. */
-  variant?: Variant | undefined;
-  /** Corner radius of the root; unset = none. */
-  radius?: Radius | undefined;
-  /** Elevation of the root; unset = none. */
-  shadow?: Shadow | undefined;
-  /** Stack gap step (xs 8, sm 12, md 14, lg 16); the graph, chips and field keep their size. */
+  /** Stack gap step (xs 8, sm 12, md 14, lg 16); the graph and the field keep their size. */
   size?: Size | undefined;
 }
 
@@ -84,16 +63,15 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 const round = (v: number, n: number) => Math.round(v * 10 ** n) / 10 ** n;
 const X = (v: number) => v * 100;
 const Y = (v: number) => 100 - v * 100;
-const same = (a: Bezier, b: Bezier) => a.every((v, i) => Math.abs(v - b[i]!) < 1e-6);
 const flagged = (flags: boolean | EasingCurveFieldFlags | undefined, field: EasingCurveField) => flags === true || (typeof flags === 'object' && flags[field] === true);
 /** Attributes of a control whose part is being written elsewhere. */
 const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-reserved': true } as const;
 
-/** A cubic-bezier easing edited by dragging two handles, with presets, a live preview and the duration. */
+/** A cubic-bezier easing edited by dragging two handles on the curve graph, and its duration in one field below. */
 export function EasingCurve({
-  value, defaultValue, defaultBezier, presets, progress, autoplay = false, disabled = false, commitMode = 'live', mixed, reserved, labels,
-  onValueChange, onPresetChange, onDraftChange, onPreviewChange, preview: showStage = true, invalid, describedBy, limits, onFieldFocus, onFieldBlur, onFieldCommit,
-  tone, variant, radius, shadow, size, className, ...props
+  value, defaultValue, defaultBezier, disabled = false, commitMode = 'live', mixed, reserved, labels,
+  onValueChange, onDraftChange, onPreviewChange, invalid, describedBy, limits, onFieldFocus, onFieldBlur, onFieldCommit,
+  size, className, ...props
 }: EasingCurveProps) {
   const contract = useFieldContract<EasingCurveChange, EasingCurveField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
   const initial: EasingValue = { bezier: defaultBezier ?? defaultValue?.bezier ?? [0.4, 0, 1, 1], duration: defaultValue?.duration ?? 320 };
@@ -106,34 +84,13 @@ export function EasingCurve({
   const svgRef = useRef<SVGSVGElement>(null);
   const drag = useRef<number | null>(null);
   const bezierMixed = flagged(mixed, 'bezier');
-  const presetMixed = flagged(mixed, 'preset');
   const bezierReserved = flagged(reserved, 'bezier');
   const bezierOff = flagged(disabled, 'bezier');
   const bezierInert = bezierOff || bezierReserved;
-  const presetReserved = flagged(reserved, 'preset');
   const durationReserved = flagged(reserved, 'duration');
-  const active = bezierMixed ? undefined : presets.find(p => same(p.bezier, b));
-
-  // Preview ball position: pinned, or driven by the loop, or flipped once when the curve changes.
-  const [p, setP] = useState(0);
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => { setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches); }, []);
-  useEffect(() => {
-    if (!autoplay || progress !== undefined || reduced) return;
-    const id = window.setInterval(() => setP(v => (v === 0 ? 1 : 0)), 1100);
-    return () => window.clearInterval(id);
-  }, [autoplay, progress, reduced]);
-  const first = useRef(true);
-  const key = `${b.join(',')}|${duration}`;
-  useEffect(() => {
-    if (first.current) { first.current = false; return; }
-    if (!autoplay && progress === undefined) setP(v => (v === 0 ? 1 : 0));
-  }, [key, autoplay, progress]);
-  const at = progress ?? p;
 
   const commitBezier = (next: Bezier) => {
     contract.commit('bezier', { field: 'bezier', value: next }, () => {
-      if (active && !same(active.bezier, next)) onPresetChange?.(null);
       setCurrent({ ...current, bezier: next });
     });
   };
@@ -177,12 +134,6 @@ export function EasingCurve({
     else if (e.key === 'End') { e.preventDefault(); commitBezier(nextBezier(i, 1, y, current.bezier)); }
   };
 
-  const css = `cubic-bezier(${b.map(v => round(v, 2)).join(', ')})`;
-  const ballVars = {
-    ['--p' as string]: at, ['--s' as string]: 0.8 + at * 0.2, ['--o' as string]: 0.5 + at * 0.5,
-    ['--ease' as string]: css, ['--dur' as string]: `${duration}ms`,
-  } as CSSProperties;
-
   const handle = (i: number) => (
     <circle
       key={i} data-slot="easing-curve-handle" role="slider" tabIndex={bezierOff ? -1 : 0} aria-disabled={bezierOff || undefined}
@@ -200,7 +151,7 @@ export function EasingCurve({
   );
 
   return (
-    <div data-slot="easing-curve" className={cn(easingCurveVariants({ radius, shadow, size }), className)} {...props}>
+    <div data-slot="easing-curve" className={cn(easingCurveVariants({ size }), className)} {...props}>
       <div data-slot="easing-curve-graph" data-field="bezier" data-invalid={contract.isInvalid('bezier') || undefined} className={easingCurveGraphVariants()}>
         <svg
           ref={svgRef} viewBox="-10 -40 120 180" role="group" aria-label={labels.graph} className={easingCurveSvgVariants()}
@@ -225,41 +176,16 @@ export function EasingCurve({
           {!bezierMixed && handle(1)}
         </svg>
       </div>
-      {presets.length > 0 && (
-        <div data-slot="easing-curve-presets" role="group" aria-label={labels.presetsGroup} className={easingCurvePresetsVariants()}>
-          {presets.map(pr => (
-            <Chip
-              key={pr.id} data-slot="easing-curve-preset" variant="outline" size="md" disabled={flagged(disabled, 'preset')}
-              pressed={active?.id === pr.id}
-              onClick={() => { if (presetReserved) return; contract.commit('preset', { field: 'preset', value: pr.id }, () => { setCurrent({ ...current, bezier: [...pr.bezier] as Bezier }); onPresetChange?.(pr.id); }); }}
-              data-field="preset"
-              {...(presetMixed ? { 'aria-pressed': 'mixed' as const } : {})}
-              {...(presetReserved ? busy : {})}
-            >
-              {pr.label}
-            </Chip>
-          ))}
-        </div>
-      )}
-      {showStage && (
-        <div data-slot="easing-curve-stage" aria-hidden className={easingCurveStageVariants()}>
-          <span data-slot="easing-curve-track" className={easingCurveTrackVariants()} />
-          <span data-slot="easing-curve-ball" className={cn(easingCurveBallVariants({ tone, variant }))} style={ballVars} />
-        </div>
-      )}
-      <div data-slot="easing-curve-footer" className={easingCurveFooterVariants()}>
-        <span data-slot="easing-curve-css" className="min-w-0 font-mono text-code text-text-tertiary">{bezierMixed ? labels.mixed : css}</span>
-        <span data-slot="easing-curve-duration" className="flex w-duration-field-w" {...contract.wrapAttrs('duration')} {...(durationReserved ? { 'aria-busy': true as const, 'data-reserved': true as const } : {})}>
-          <NumberField
-            aria-label={labels.duration} suffix="ms" min={0} containerClassName="w-full" value={flagged(mixed, 'duration') ? null : current.duration}
-            disabled={flagged(disabled, 'duration')} readOnly={durationReserved} placeholder={labels.mixed} commitMode={commitMode}
-            {...limits?.duration}
-            {...contract.inputProps('duration', durationReserved || flagged(disabled, 'duration'))}
-            onValueChange={v => { contract.commit('duration', { field: 'duration', value: v }, () => setCurrent({ ...current, duration: v })); }}
-            onDraftChange={d => { contract.draft('duration', d); onDraftChange?.({ ...d, field: 'duration' }); }}
-            onPreviewChange={n => showPreview(n === null ? null : { ...current, duration: n })}
-          />
-        </span>
+      <div data-slot="easing-curve-duration" className={easingCurveFieldVariants()} {...contract.wrapAttrs('duration')} {...(durationReserved ? { 'aria-busy': true as const, 'data-reserved': true as const } : {})}>
+        <NumberField
+          size="xs" aria-label={labels.duration} suffix="ms" min={0} containerClassName="w-full" value={flagged(mixed, 'duration') ? null : current.duration}
+          disabled={flagged(disabled, 'duration')} readOnly={durationReserved} placeholder={labels.mixed} commitMode={commitMode}
+          {...limits?.duration}
+          {...contract.inputProps('duration', durationReserved || flagged(disabled, 'duration'))}
+          onValueChange={v => { contract.commit('duration', { field: 'duration', value: v }, () => setCurrent({ ...current, duration: v })); }}
+          onDraftChange={d => { contract.draft('duration', d); onDraftChange?.({ ...d, field: 'duration' }); }}
+          onPreviewChange={n => showPreview(n === null ? null : { ...current, duration: n })}
+        />
       </div>
     </div>
   );

@@ -99,19 +99,19 @@ export const sliderKnob = cva('absolute -top-5 left-1/2 size-12 -translate-x-1/2
   defaultVariants: { tone: 'neutral' },
 });
 
+/**
+ * The thumb box (Radix Thumb): a transparent, focusable square that carries the hit area (6px past the face) and the value
+ * bubble. The face inside it is what scales, so hover and press never move the bubble or the hit area. The ruler has no face:
+ * its thumb is the line itself.
+ */
 export const sliderThumb = cva(
-  [
-    'relative block rounded-full bg-control-thumb shadow-thumb outline-none transition-control',
-    'before:absolute before:-inset-6 before:content-[""]',
-    'hover:scale-[1.08] group-active:scale-[1.18] focus-visible:shadow-focus',
-  ],
+  ['group/thumb relative block rounded-full outline-none before:absolute before:-inset-6 before:content-[""]'],
   {
     variants: {
       variant: {
         solid: '', soft: '', outline: '', ghost: '',
-        gradient: 'size-20 bg-(color:--swatch) shadow-thumb-swatch focus-visible:shadow-focus data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--cs-elevation-thumb-sm)]',
-        alpha: 'size-20 bg-(color:--swatch) shadow-thumb-swatch focus-visible:shadow-focus data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--cs-elevation-thumb-sm)]',
-        ruler: 'h-slider-ruler-h w-2 rounded-xs shadow-none hover:scale-100 group-active:scale-100 data-[disabled]:bg-text-disabled',
+        gradient: 'size-20', alpha: 'size-20',
+        ruler: 'h-slider-ruler-h w-2 rounded-xs transition-control focus-visible:shadow-focus data-[disabled]:bg-text-disabled',
         dots: '',
         bars: '',
       },
@@ -130,6 +130,39 @@ export const sliderThumb = cva(
     defaultVariants: { variant: 'solid', tone: 'neutral', size: 'md' },
   },
 );
+
+/**
+ * The thumb face: a clean white disc with the thumb shadow. It grows 10 % on hover and 25 % while the slider is pressed
+ * (the spring easing, no motion under prefers-reduced-motion) and takes the focus ring on keyboard focus. gradient and
+ * alpha paint the colour at the value into it (--swatch).
+ */
+export const sliderFace = cva(
+  [
+    'pointer-events-none absolute inset-0 rounded-full shadow-thumb',
+    'transition-[scale,box-shadow] duration-[var(--cs-duration-spring)] ease-[var(--cs-ease-spring)] motion-reduce:transition-none',
+    'group-hover/thumb:scale-110 group-active:scale-125 group-focus-visible/thumb:shadow-focus',
+  ],
+  {
+    variants: {
+      variant: {
+        solid: 'bg-control-thumb', soft: 'bg-control-thumb', outline: 'bg-control-thumb', ghost: 'bg-control-thumb', dots: '', bars: '',
+        gradient: 'bg-(color:--swatch) shadow-thumb-swatch group-focus-visible/thumb:shadow-focus group-data-[disabled]/thumb:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--cs-elevation-thumb-sm)]',
+        alpha: 'bg-(color:--swatch) shadow-thumb-swatch group-focus-visible/thumb:shadow-focus group-data-[disabled]/thumb:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--cs-elevation-thumb-sm)]',
+        ruler: '',
+      },
+    },
+    defaultVariants: { variant: 'solid' },
+  },
+);
+
+/** The value bubble above the thumb: ink pill with the current value, shown while the slider is pressed or the thumb has keyboard focus. */
+export const sliderBubble = cva([
+  'pointer-events-none absolute bottom-full left-1/2 mb-8 grid h-20 min-w-28 -translate-x-1/2 translate-y-4 scale-90 place-items-center whitespace-nowrap rounded-sm bg-surface-inverse px-6',
+  'text-caption font-medium tabular-nums text-text-inverse opacity-0 shadow-thumb-sm',
+  'transition-[opacity,translate,scale] duration-[var(--cs-duration-quick)] ease-[var(--cs-ease-spring)] motion-reduce:transition-none',
+  'group-active:translate-y-0 group-active:scale-100 group-active:opacity-100 group-focus-visible/thumb:translate-y-0 group-focus-visible/thumb:scale-100 group-focus-visible/thumb:opacity-100',
+  'group-data-[disabled]:hidden',
+]);
 
 // ── Row: label + slider + field (was SliderField) ──────────────────────────────────────────────────────────────────
 

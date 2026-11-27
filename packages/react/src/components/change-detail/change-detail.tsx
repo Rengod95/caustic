@@ -2,25 +2,25 @@
 import { ArrowRight } from '../../icons/index.ts';
 import { createContext, useContext, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps, Size, Tone, Variant } from '../../lib/common-props.ts';
+import type { CommonProps, Size, Variant } from '../../lib/common-props.ts';
 import {
   changeDetailArrowVariants, changeDetailFromVariants, changeDetailItemVariants, changeDetailKindVariants, changeDetailPathVariants,
   changeDetailShapeVariants, changeDetailSwatchVariants, changeDetailToVariants, changeDetailValuesVariants, changeDetailVariants,
 } from './change-detail.variants.ts';
 
-/** tone / variant / size of the list, read by every item. */
-const ChangeDetailContext = createContext<{ tone?: Tone; variant?: Variant; size?: Size }>({});
+/** variant / size of the list, read by every item. */
+const ChangeDetailContext = createContext<{ variant?: Variant; size?: Size }>({});
 
-export interface ChangeDetailProps extends ComponentProps<'ul'>, CommonProps {
+export interface ChangeDetailProps extends ComponentProps<'ul'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
   /** Accessible name of the list. */
   'aria-label'?: string;
 }
 
 /** The changes of one revision: kind, layer path and old / new values. Machine output, read-only. */
-export function ChangeDetail({ tone, variant, radius, shadow, size, className, ...props }: ChangeDetailProps) {
+export function ChangeDetail({ variant, radius, size, className, ...props }: ChangeDetailProps) {
   return (
-    <ChangeDetailContext.Provider value={{ tone, variant, size }}>
-      <ul data-slot="change-detail" className={cn(changeDetailVariants({ tone, variant, size }), changeDetailShapeVariants({ radius, shadow }), className)} {...props} />
+    <ChangeDetailContext.Provider value={{ variant, size }}>
+      <ul data-slot="change-detail" className={cn(changeDetailVariants({ variant, size }), changeDetailShapeVariants({ radius }), className)} {...props} />
     </ChangeDetailContext.Provider>
   );
 }
@@ -51,16 +51,16 @@ const swatch = (value: ReactNode) => (typeof value === 'string'
 const text = (node: ReactNode) => (typeof node === 'string' || typeof node === 'number' ? String(node) : null);
 
 export function ChangeDetailItem({ kind = 'mod', path, from, to, fromSwatch, toSwatch, className, ...props }: ChangeDetailItemProps) {
-  const { tone, variant, size } = useContext(ChangeDetailContext);
+  const { variant, size } = useContext(ChangeDetailContext);
   const p = text(path), f = text(from), t = text(to);
   const label = p == null ? undefined : `${KIND_WORD[kind]} ${p.replace(/\s*›\s*/g, ' ')}${f != null ? `, from ${f}` : ''}${t != null ? `${f != null ? ' to' : ', to'} ${t}` : ''}`;
   return (
-    <li data-slot="change-detail-item" data-kind={kind} aria-label={label} className={cn(changeDetailItemVariants({ tone, size }), className)} {...props}>
+    <li data-slot="change-detail-item" data-kind={kind} aria-label={label} className={cn(changeDetailItemVariants({ size }), className)} {...props}>
       <span data-slot="change-detail-kind" data-kind={kind} aria-hidden="true" className={cn(changeDetailKindVariants({ kind, variant, size }))}>{KIND_TEXT[kind]}</span>
       <span data-slot="change-detail-path" className={cn(changeDetailPathVariants({ size }))}>{path}</span>
       <span data-slot="change-detail-values" className={cn(changeDetailValuesVariants({ size }))}>
         {from != null && <del data-slot="change-detail-from" className={changeDetailFromVariants()}>{swatch(fromSwatch)}{from}</del>}
-        {from != null && to != null && <span data-slot="change-detail-arrow" aria-hidden="true" className={cn(changeDetailArrowVariants({ tone }))}><ArrowRight /></span>}
+        {from != null && to != null && <span data-slot="change-detail-arrow" aria-hidden="true" className={cn(changeDetailArrowVariants())}><ArrowRight /></span>}
         {to != null && <ins data-slot="change-detail-to" className={changeDetailToVariants()}>{swatch(toSwatch)}{to}</ins>}
       </span>
     </li>
