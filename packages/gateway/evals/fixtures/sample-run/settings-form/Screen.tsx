@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Field, Input, Select, SelectOption, Switch, Textarea } from '@caustic/react';
+import { Button, Checkbox, Field, Input, Select, SelectOption, Textarea } from '@caustic/react';
 
 export function SettingsForm() {
   const [displayName, setDisplayName] = useState('Mina Kang');
@@ -68,11 +68,11 @@ export function SettingsForm() {
           <span className="text-body font-medium text-text">Email notifications</span>
           <span className="text-small text-text-secondary">Mentions and replies, sent once a day.</span>
         </div>
-        <Switch
+        <Checkbox
           aria-label="Email notifications"
           checked={notifications}
           onCheckedChange={value => {
-            setNotifications(value);
+            setNotifications(value === true);
             setDirty(true);
           }}
         />

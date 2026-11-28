@@ -57,10 +57,10 @@
   },
   {
     "id": "settings-form",
-    "requirement": "A profile form with a display name, an email address, a short bio, a role picker and a switch for email notifications. The Save button stays disabled until something in the form changes.",
-    "expect": ["field", "input", "textarea", "select", "switch", "button"],
+    "requirement": "A profile form with a display name, an email address, a short bio, a role picker and an option to receive email notifications. The Save button stays disabled until something in the form changes.",
+    "expect": ["field", "input", "textarea", "select", "checkbox", "button"],
     "forbidHandBuilt": ["button", "input", "textarea", "select"],
-    "notes": "Tricky: a switch applies at once, but Save gates the rest of the form."
+    "notes": "The notification option is saved with the form, so it is a checkbox, not a switch (a switch applies at once)."
   },
   {
     "id": "file-list-upload",
