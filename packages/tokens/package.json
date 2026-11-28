@@ -1,15 +1,49 @@
 {
   "name": "@caustic/tokens",
-  "version": "1.0.0",
-  "private": true,
+  "version": "0.1.0",
+  "description": "Caustic design tokens: CSS variables, a Tailwind CSS 4 theme, self-hosted fonts and DTCG token files.",
+  "license": "MIT",
   "type": "module",
   "exports": {
     "./caustic.css": "./dist/caustic.css",
     "./theme.css": "./dist/theme.css",
     "./fonts.css": "./dist/fonts.css",
     "./tokens.css": "./dist/caustic.tokens.css",
-    "./tokens": "./dist/tokens.mjs",
-    "./source": "./src/tokens.mjs",
-    "./tw-merge.json": "./dist/tw-merge.json"
+    "./tokens": {
+      "types": "./dist/tokens.d.mts",
+      "default": "./dist/tokens.mjs"
+    },
+    "./tw-merge.json": "./dist/tw-merge.json",
+    "./tokens.core.json": "./dist/tokens.core.json",
+    "./tokens.light.json": "./dist/tokens.light.json",
+    "./tokens.dark.json": "./dist/tokens.dark.json",
+    "./source": "./src/tokens.mjs"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      "./caustic.css": "./dist/caustic.css",
+      "./theme.css": "./dist/theme.css",
+      "./fonts.css": "./dist/fonts.css",
+      "./tokens.css": "./dist/caustic.tokens.css",
+      "./tokens": {
+        "types": "./dist/tokens.d.mts",
+        "default": "./dist/tokens.mjs"
+      },
+      "./tw-merge.json": "./dist/tw-merge.json",
+      "./tokens.core.json": "./dist/tokens.core.json",
+      "./tokens.light.json": "./dist/tokens.light.json",
+      "./tokens.dark.json": "./dist/tokens.dark.json",
+      "./package.json": "./package.json"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/tokens.js",
+    "!dist/contrast.js",
+    "fonts"
+  ],
+  "scripts": {
+    "build": "node src/build.mjs"
   }
 }
