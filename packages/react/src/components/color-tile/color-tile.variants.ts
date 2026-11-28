@@ -17,7 +17,7 @@ export const colorTileVariants = cva(
 );
 
 /** The token name: the display line, in the serif face. */
-export const colorTileNameVariants = cva('m-0 font-serif font-medium tracking-tight [text-wrap:balance]', {
+export const colorTileNameVariants = cva('m-0 font-serif font-medium [text-wrap:balance]', {
   variants: { size: { xs: 'text-title-sm', sm: 'text-title', md: 'text-title-lg', lg: 'text-stat' } },
   defaultVariants: { size: 'md' },
 });

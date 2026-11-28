@@ -91,6 +91,11 @@
         "agent"
       ]
     },
+    "chip": {
+      "live": [
+        "true"
+      ]
+    },
     "combobox": {
       "shimmer": [
         "true"

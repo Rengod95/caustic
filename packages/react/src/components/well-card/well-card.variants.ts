@@ -55,10 +55,10 @@ export const wellCardVariants = cva(
  * size (xs 12, sm 13, md 15, lg 17).
  */
 export const wellCardHeaderVariants = cva([
-  'flex items-center gap-12 px-8 pb-10 pt-6 [&_[data-slot=card-title]]:min-w-0 [&_[data-slot=card-title]]:flex-1 [&_[data-slot=card-title]]:text-text-secondary [&_[data-slot=card-title]]:font-normal [&_[data-slot=card-title]]:leading-18!',
+  'flex items-center gap-12 px-8 pb-10 pt-6 [&_[data-slot=card-title]]:min-w-0 [&_[data-slot=card-title]]:flex-1 [&_[data-slot=card-title]]:text-text-secondary [&_[data-slot=card-title]]:font-normal [&_[data-slot=card-title]]:leading-18',
   'group-data-[size=xs]/well:px-4 group-data-[size=xs]/well:pb-6 group-data-[size=xs]/well:pt-4 group-data-[size=xs]/well:gap-8 group-data-[size=xs]/well:[&_[data-slot=card-title]]:text-small group-data-[size=xs]/well:[&_[data-slot=card-title]]:font-medium',
   'group-data-[size=sm]/well:px-6 group-data-[size=sm]/well:pb-8 group-data-[size=sm]/well:pt-6 group-data-[size=sm]/well:gap-8 group-data-[size=sm]/well:[&_[data-slot=card-title]]:text-body group-data-[size=sm]/well:[&_[data-slot=card-title]]:font-medium',
-  'group-data-[size=lg]/well:px-12 group-data-[size=lg]/well:pb-14 group-data-[size=lg]/well:pt-8 group-data-[size=lg]/well:[&_[data-slot=card-title]]:text-title group-data-[size=lg]/well:[&_[data-slot=card-title]]:leading-20!',
+  'group-data-[size=lg]/well:px-12 group-data-[size=lg]/well:pb-14 group-data-[size=lg]/well:pt-8 group-data-[size=lg]/well:[&_[data-slot=card-title]]:text-title group-data-[size=lg]/well:[&_[data-slot=card-title]]:leading-20',
 ]);
 
 /**
@@ -68,15 +68,19 @@ export const wellCardHeaderVariants = cva([
  */
 export const wellCardPanelVariants = cva(
   [
-    'grid min-w-0 rounded-[max(0px,calc(var(--well-r)-var(--well-b)))] bg-surface-muted p-12 gap-10 font-ui text-body text-text-secondary [&_p]:m-0',
+    'grid min-w-0 rounded-[max(0px,calc(var(--well-r)-var(--well-b)))] bg-surface-muted font-ui text-body text-text-secondary [&_p]:m-0',
     'group-data-[variant=soft]/well:bg-surface',
     'group-data-[variant=soft]/well:shadow-edge group-data-[variant=outline]/well:shadow-edge',
-    'group-data-[size=xs]/well:p-8 group-data-[size=xs]/well:gap-6 group-data-[size=xs]/well:text-caption',
-    'group-data-[size=sm]/well:p-10 group-data-[size=sm]/well:gap-8 group-data-[size=sm]/well:text-small',
-    'group-data-[size=lg]/well:p-16 group-data-[size=lg]/well:gap-12 group-data-[size=lg]/well:text-prose',
+    'group-data-[size=xs]/well:text-caption group-data-[size=sm]/well:text-small group-data-[size=lg]/well:text-prose',
   ],
   {
-    variants: { flush: { true: 'gap-0! overflow-hidden p-px!', false: '' } },
+    variants: {
+      // The size steps pad and space the panel only when it is not flush; a flush panel has no padding and no gap.
+      flush: {
+        true: 'gap-0 overflow-hidden p-px',
+        false: 'p-12 gap-10 group-data-[size=xs]/well:p-8 group-data-[size=xs]/well:gap-6 group-data-[size=sm]/well:p-10 group-data-[size=sm]/well:gap-8 group-data-[size=lg]/well:p-16 group-data-[size=lg]/well:gap-12',
+      },
+    },
     defaultVariants: { flush: false },
   },
 );

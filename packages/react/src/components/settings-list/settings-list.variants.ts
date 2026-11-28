@@ -58,10 +58,10 @@ export const settingsListSurfaceVariants = cva('grid min-w-0 w-full overflow-hid
     // gap: auto keeps the rows flush and divides them with the hairline; a token replaces the dividers with space
     { gap: 'auto', className: '[&>*+*]:border-t [&>*+*]:border-border-subtle' },
     // children that are not rows take the row inline inset (xs 12, 4; sm 12, 6; md 16, 8; lg 16, 8)
-    { size: 'xs', className: '[&>:not([data-slot=settings-row])]:px-12 [&>:not([data-slot=settings-row])]:py-4' },
-    { size: 'sm', className: '[&>:not([data-slot=settings-row])]:px-12 [&>:not([data-slot=settings-row])]:py-6' },
-    { size: 'md', className: '[&>:not([data-slot=settings-row])]:px-16 [&>:not([data-slot=settings-row])]:py-8' },
-    { size: 'lg', className: '[&>:not([data-slot=settings-row])]:px-16 [&>:not([data-slot=settings-row])]:py-8' },
+    { size: 'xs', className: '[&>:not([data-slot=settings-list-row])]:px-12 [&>:not([data-slot=settings-list-row])]:py-4' },
+    { size: 'sm', className: '[&>:not([data-slot=settings-list-row])]:px-12 [&>:not([data-slot=settings-list-row])]:py-6' },
+    { size: 'md', className: '[&>:not([data-slot=settings-list-row])]:px-16 [&>:not([data-slot=settings-list-row])]:py-8' },
+    { size: 'lg', className: '[&>:not([data-slot=settings-list-row])]:px-16 [&>:not([data-slot=settings-list-row])]:py-8' },
   ],
   defaultVariants: { variant: 'outline', radius: 'md', gap: 'auto', size: 'md' },
 });
@@ -71,7 +71,7 @@ export const settingsListSurfaceVariants = cva('grid min-w-0 w-full overflow-hid
  * vertical inset 4, 6, 8, 8, or 8, 10, 12, 12 when stacked. The hover and focus-within overlay is off on a disabled
  * row (interactive false).
  */
-export const settingsRowVariants = cva('group/settings-row grid min-w-0 gap-8 font-ui text-text transition-colors duration-quick ease-standard', {
+export const settingsRowVariants = cva('group/settings-list-row grid min-w-0 gap-8 font-ui text-text transition-colors duration-quick ease-standard', {
   variants: {
     size: {
       xs: 'min-h-control-lg px-12',

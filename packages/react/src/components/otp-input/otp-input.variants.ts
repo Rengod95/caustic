@@ -14,7 +14,7 @@ import { radiusClass } from '../../lib/common-props.ts';
  */
 export const otpCellVariants = cva([
   'peer min-w-0 border-0 bg-surface p-0 text-center tabular-nums text-text outline-none caret-surface-inverse',
-  'transition-[background-color,box-shadow,color] duration-150 ease-out motion-reduce:transition-none',
+  'transition-[background-color,box-shadow,color] duration-swift ease-out motion-reduce:transition-none',
   '[--otp-ring:0_0_0_0_transparent]',
   '[box-shadow:var(--otp-edge),var(--otp-ring)] focus:[--otp-ring:var(--cs-focus)]',
   // A filled cell: ink inversion with no edge; the ring still shows on focus.

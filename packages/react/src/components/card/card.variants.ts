@@ -47,7 +47,7 @@ export const cardVariants = cva(
       radius: blockRadiusClass,
       shadow: shadowFlatClass,
       // flush: no gap and only the 1px edge as padding; the rows run to the line and the card clips them (a list card). divided: a hairline between direct children.
-      flush: { true: 'gap-0! overflow-hidden p-px!', false: '' },
+      flush: { true: 'gap-0 overflow-hidden p-px', false: '' },
       divided: { true: '[&>*+*]:border-t [&>*+*]:border-border-subtle', false: '' },
     },
     compoundVariants: [

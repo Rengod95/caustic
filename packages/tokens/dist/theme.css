@@ -31,6 +31,9 @@
   --color-text-tertiary: var(--cs-color-text-tertiary);
   --color-text-disabled: var(--cs-color-text-disabled);
   --color-text-inverse: var(--cs-color-text-inverse);
+  --color-text-inverse-secondary: var(--cs-color-text-inverse-secondary);
+  --color-fill-inverse: var(--cs-color-fill-inverse);
+  --color-track-off: var(--cs-color-track-off);
   --color-border-subtle: var(--cs-color-border-subtle);
   --color-border: var(--cs-color-border);
   --color-border-strong: var(--cs-color-border-strong);
@@ -64,30 +67,39 @@
   --color-info-on: var(--cs-color-info-on);
   --color-category-green: var(--cs-color-category-green);
   --color-category-green-face: var(--cs-color-category-green-face);
+  --color-category-green-edge: var(--cs-color-category-green-edge);
   --color-category-green-ink: var(--cs-color-category-green-ink);
   --color-category-yellow: var(--cs-color-category-yellow);
   --color-category-yellow-face: var(--cs-color-category-yellow-face);
+  --color-category-yellow-edge: var(--cs-color-category-yellow-edge);
   --color-category-yellow-ink: var(--cs-color-category-yellow-ink);
   --color-category-coral: var(--cs-color-category-coral);
   --color-category-coral-face: var(--cs-color-category-coral-face);
+  --color-category-coral-edge: var(--cs-color-category-coral-edge);
   --color-category-coral-ink: var(--cs-color-category-coral-ink);
   --color-category-blue: var(--cs-color-category-blue);
   --color-category-blue-face: var(--cs-color-category-blue-face);
+  --color-category-blue-edge: var(--cs-color-category-blue-edge);
   --color-category-blue-ink: var(--cs-color-category-blue-ink);
   --color-category-purple: var(--cs-color-category-purple);
   --color-category-purple-face: var(--cs-color-category-purple-face);
+  --color-category-purple-edge: var(--cs-color-category-purple-edge);
   --color-category-purple-ink: var(--cs-color-category-purple-ink);
   --color-category-cobalt: var(--cs-color-category-cobalt);
   --color-category-cobalt-face: var(--cs-color-category-cobalt-face);
+  --color-category-cobalt-edge: var(--cs-color-category-cobalt-edge);
   --color-category-cobalt-ink: var(--cs-color-category-cobalt-ink);
   --color-category-teal: var(--cs-color-category-teal);
   --color-category-teal-face: var(--cs-color-category-teal-face);
+  --color-category-teal-edge: var(--cs-color-category-teal-edge);
   --color-category-teal-ink: var(--cs-color-category-teal-ink);
   --color-category-orange: var(--cs-color-category-orange);
   --color-category-orange-face: var(--cs-color-category-orange-face);
+  --color-category-orange-edge: var(--cs-color-category-orange-edge);
   --color-category-orange-ink: var(--cs-color-category-orange-ink);
   --color-category-pink: var(--cs-color-category-pink);
   --color-category-pink-face: var(--cs-color-category-pink-face);
+  --color-category-pink-edge: var(--cs-color-category-pink-edge);
   --color-category-pink-ink: var(--cs-color-category-pink-ink);
   --color-syntax-keyword: var(--cs-color-syntax-keyword);
   --color-syntax-string: var(--cs-color-syntax-string);
@@ -107,6 +119,8 @@
   --color-canvas-hover: var(--cs-color-canvas-hover);
   --color-canvas-marquee: var(--cs-color-canvas-marquee);
   --color-canvas-artboard: var(--cs-color-canvas-artboard);
+  --color-tint-hover: var(--cs-color-tint-hover);
+  --color-tint-pressed: var(--cs-color-tint-pressed);
 
   /* radius */
   --radius-none: var(--cs-radius-none);

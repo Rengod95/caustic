@@ -1,3 +1,5 @@
+'use client';
+
 import type { ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow } from '../../lib/common-props.ts';

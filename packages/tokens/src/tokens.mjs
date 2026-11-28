@@ -127,6 +127,11 @@ export const semantic = {
   'text-tertiary': ['gray-500', 'gray-400'],
   'text-disabled': ['gray-400', 'gray-500'],
   'text-inverse': ['gray-50', 'gray-900'],
+  // Secondary text and a faint fill on an inverse surface (a solid message, a selected solid row): alpha lives here, not in classes.
+  'text-inverse-secondary': ['gray-50/0.75', 'gray-900/0.75'],
+  'fill-inverse': ['gray-50/0.15', 'gray-900/0.15'],
+  // The off track of a subtle switch: the disabled grey, one step darker.
+  'track-off': ['gray-500', 'gray-600'],
   'border-subtle': ['gray-900/0.05', 'white/0.05'],
   border: ['gray-900/0.08', 'white/0.08'],
   'border-strong': ['gray-900/0.12', 'white/0.12'],
@@ -145,6 +150,7 @@ export const semantic = {
   ...Object.fromEntries(categoryHues.flatMap(h => [
     [`category-${h}`, both(`${h}-300`)],
     [`category-${h}-face`, both(`${h}-100`)],
+    [`category-${h}-edge`, both(`${h}-300/0.4`)],
     [`category-${h}-ink`, both(`${h}-700`)],
   ])),
   'syntax-keyword': ['pink-500', 'pink-300'],

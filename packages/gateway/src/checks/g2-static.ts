@@ -8,7 +8,7 @@ import { Collector } from '../report.ts';
 import { componentsDir, root, tokensDist } from '../paths.ts';
 import { tokenIndex } from '../tokens.ts';
 import { unknownClasses } from '../tw.ts';
-import { colorLanguage } from './color-language.ts';
+import { colorLanguage, loadColorConfig } from './color-language.ts';
 
 const LITERAL_COLOR = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb|color-mix)\(/;
 const BASE_IMPORTS = new Set(['react', 'react/jsx-runtime', 'class-variance-authority', 'motion/react']);
@@ -230,6 +230,14 @@ function staticString(e0: ts.Expression, ctx: Ctx, seen: Set<string>): string | 
     const a = staticString(e.left, ctx, seen), b = staticString(e.right, ctx, seen);
     return a !== undefined && b !== undefined ? a + b : undefined;
   }
+  // ['a', 'b'].join(' '): an array literal of constants joined by a constant separator.
+  if (ts.isCallExpression(e) && ts.isPropertyAccessExpression(e.expression) && e.expression.name.text === 'join' && e.arguments.length <= 1) {
+    const arr = staticArray(e.expression.expression, ctx, seen);
+    const sep = e.arguments[0] === undefined ? ',' : staticString(e.arguments[0], ctx, seen);
+    if (!arr || sep === undefined) return undefined;
+    const parts = arr.elements.map(el => staticString(el, ctx, seen));
+    return parts.every((x): x is string => x !== undefined) ? parts.join(sep) : undefined;
+  }
   if (ts.isIdentifier(e)) {
     const found = topLevelConst(ctx, e.text, new Set(seen));
     return found ? staticString(found.init, found.ctx, seen) : undefined;
@@ -242,6 +250,17 @@ function staticString(e0: ts.Expression, ctx: Ctx, seen: Set<string>): string | 
     for (const p of base.obj.properties) {
       if (ts.isPropertyAssignment(p) && p.name.getText(base.ctx.sf).replace(/^['"]|['"]$/g, '') === key) return staticString(p.initializer, base.ctx, seen);
     }
+  }
+  return undefined;
+}
+
+/** The array literal an expression is (or names through a module-level const). */
+function staticArray(e0: ts.Expression, ctx: Ctx, seen: Set<string>): ts.ArrayLiteralExpression | undefined {
+  const e = unwrap(e0);
+  if (ts.isArrayLiteralExpression(e)) return e;
+  if (ts.isIdentifier(e)) {
+    const found = topLevelConst(ctx, e.text, new Set(seen));
+    return found ? staticArray(found.init, found.ctx, seen) : undefined;
   }
   return undefined;
 }
@@ -531,6 +550,7 @@ export async function g2(c: Collector, id: string) {
   const t = await tokenIndex();
   const p = loadPrinciples();
   const relOf = (file: string) => relative(root, file).replace(/\\/g, '/');
+  const colourMath = loadColorConfig().literalColorAllow.colourMath.includes(id);
 
   const uses: ClassUse[] = [];
   const slots: { value: string; where: string }[] = [];
@@ -542,7 +562,8 @@ export async function g2(c: Collector, id: string) {
     const scan = scanSource(rel, text);
     uses.push(...scan.uses);
     slots.push(...scan.slots);
-    emit(c, scan.hits);
+    // Code that computes colours (color-language.json literalColorAllow.colourMath) may hold colour literals: the same allowlist CL6 reads.
+    emit(c, colourMath ? scan.hits.filter(h => h.check !== 'literal-color') : scan.hits);
     for (const imp of scan.imports) if (!importAllowed(imp.module, id)) c.fail({ gate: 'G2', check: 'imports', where: imp.where, message: `Import "${imp.module}" is not allowed.`, fix: 'Allowed: local files, ../../lib, ../../hooks, ../../icons (the icon adapter; Solar is reached only through it), react, cva, @radix-ui/react-*, and sibling component folders (../<name>/).' });
   }
 

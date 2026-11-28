@@ -21,7 +21,7 @@ export const readingOrderRowVariants = cva(
   [
     'group grid w-full cursor-grab touch-none select-none grid-cols-[var(--cs-icon-lg)_1fr_auto] items-center gap-8 rounded-sm border-0 px-8 text-left font-ui text-text outline-none',
     'transition-[background-color,opacity] duration-quick ease-out focus-visible:shadow-focus',
-    'data-[dragging]:bg-fill-pressed data-[dragging]:opacity-50 data-[dragging]:hover:bg-fill-pressed',
+    'data-[dragging]:bg-fill-pressed data-[dragging]:opacity-42 data-[dragging]:hover:bg-fill-pressed',
   ],
   {
     variants: {

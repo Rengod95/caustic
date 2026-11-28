@@ -87,7 +87,7 @@ export const choiceTilesItemVariants = cva(
 export const choiceTilesIconVariants = cva('inline-grid size-check place-items-center text-text [&_svg]:size-full');
 export const choiceTilesDescriptionVariants = cva('font-normal text-text-tertiary', {
   variants: {
-    selection: { invert: 'group-aria-checked:text-text-inverse/75', tint: '' },
+    selection: { invert: 'group-aria-checked:text-text-inverse-secondary', tint: '' },
   },
   defaultVariants: { selection: 'invert' },
 });

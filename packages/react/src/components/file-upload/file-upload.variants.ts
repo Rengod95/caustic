@@ -24,7 +24,7 @@ export const dropzoneVariants = cva([
 ]);
 
 /** The upload glyph alone, no tile (owner 2026-10-27): 20px, secondary; disabled.text when disabled. */
-export const dropzoneIconVariants = cva('inline-flex text-text-secondary transition-transform duration-200 motion-reduce:transition-none group-hover:-translate-y-2 group-data-[dragging]:-translate-y-2 group-data-[disabled]:text-text-disabled [&_svg]:size-icon-lg');
+export const dropzoneIconVariants = cva('inline-flex text-text-secondary transition-transform duration-base motion-reduce:transition-none group-hover:-translate-y-2 group-data-[dragging]:-translate-y-2 group-data-[disabled]:text-text-disabled [&_svg]:size-icon-lg');
 
 /** File rows are opaque surface.base (owner 2026-10-27, proposal A: no translucent fills) with the same hairline. */
 export const fileItemVariants = cva(

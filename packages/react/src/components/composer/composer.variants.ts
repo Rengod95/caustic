@@ -39,7 +39,7 @@ export const composerSubmitVariants = cva('flex shrink-0 items-center gap-6');
 /** An image attachment above the box: a 56px rounded thumbnail (object-cover) with the remove button on its corner. */
 export const composerImageVariants = cva('group/image relative inline-block size-56 shrink-0 overflow-hidden rounded-lg bg-surface-muted shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]');
 export const composerImageImgVariants = cva('size-full object-cover');
-export const composerImageRemoveVariants = cva('absolute end-4 top-4 inline-grid size-20 place-items-center rounded-full bg-surface-inverse text-text-inverse outline-none transition-control hover:opacity-80 focus-visible:shadow-focus [&_svg]:size-icon-xs');
+export const composerImageRemoveVariants = cva('absolute end-4 top-4 inline-grid size-20 place-items-center rounded-full bg-surface-inverse text-text-inverse outline-none transition-control hover:opacity-64 focus-visible:shadow-focus [&_svg]:size-icon-xs');
 
 /** The chips of the footer (a ghost sm Button): 13px normal weight tertiary, 8px sides, 14px glyphs, hover only fills. */
 export const composerChipVariants = cva('min-w-0 gap-4 px-8 font-normal text-text-tertiary hover:text-text-secondary [&_svg]:size-icon-sm [&_svg]:shrink-0');

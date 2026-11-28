@@ -12,6 +12,7 @@
     "colourMath": [
       "channel-slider",
       "color-picker",
+      "color-tile",
       "paint-well"
     ],
     "contentFixtures": [

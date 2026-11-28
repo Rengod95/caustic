@@ -8,7 +8,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { checkComponent, slotContrast, type ColorConfig, type RuleId, type Source } from './checks/color-language.ts';
-import { fontMonoHits, literalColorHits, middleDotHits, principleHits, shadowPropHits, staleIdHits, loadPrinciples, toneHits, type Hit } from './checks/g2-static.ts';
+import { fontMonoHits, literalColorHits, middleDotHits, principleHits, scanSource, shadowPropHits, staleIdHits, loadPrinciples, toneHits, type Hit } from './checks/g2-static.ts';
 
 // ── Colour language rule cases ──
 const cfg: ColorConfig = { migrated: [], slotOnlyBlocking: [], contrastBlocking: false, literalColorAllow: { colourMath: ['color-picker'], contentFixtures: ['theme-gallery'] }, designOverContrast: {}, designAllow: {} };
@@ -87,6 +87,10 @@ const snippetCases: SnippetCase[] = [
   { check: 'P3 flat', name: 'inset-ring is an edge, not a highlight', id: 'x', file: 'x/x.variants.ts', hit: false, text: "import { cva } from 'class-variance-authority';\nexport const xVariants = cva('inset-ring inset-ring-border');\n", run: principleHits },
   { check: 'P3 flat', name: 'inset-shadow highlight on a control', id: 'x', file: 'x/x.variants.ts', hit: true, text: "import { cva } from 'class-variance-authority';\nexport const xVariants = cva('inset-shadow-sm');\n", run: principleHits },
   { check: 'P3 flat', name: 'gradient fill on a control', id: 'x', file: 'x/x.variants.ts', hit: true, text: "import { cva } from 'class-variance-authority';\nexport const xVariants = cva('bg-linear-to-b from-surface to-surface-muted');\n", run: principleHits },
+  { check: 'dynamic-class', name: 'template of module constants', id: 'x', file: 'x/x.variants.ts', hit: false, text: "import { cva } from 'class-variance-authority';\nconst A = 'bg-surface';\nconst B = [A, 'p-8'].join(' ');\nexport const xVariants = cva('x', { variants: { v: { a: `${B} text-text` } } });\n", run: (_id, rel, text) => scanSource(rel, text).hits },
+  { check: 'dynamic-class', name: 'template of a runtime value', id: 'x', file: 'x/x.variants.ts', hit: true, text: "import { cva } from 'class-variance-authority';\nexport const xVariants = (c: string) => cva(`bg-${c}`);\n", run: (_id, rel, text) => scanSource(rel, text).hits },
+  { check: 'inline-style', name: 'cssVars spread and the caller style', id: 'x', file: 'x/x.tsx', hit: false, text: "export const X = ({ style }: { style?: object }) => <div style={{ ...style, ...cssVars({ '--a': '1' }) }} />;\n", run: (_id, rel, text) => scanSource(rel, text).hits },
+  { check: 'inline-style', name: 'a real style property', id: 'x', file: 'x/x.tsx', hit: true, text: "export const X = () => <div style={{ width: 4 }} />;\n", run: (_id, rel, text) => scanSource(rel, text).hits },
   { check: 'literal-color', name: 'classes only', id: 'x', file: 'x/x.tsx', hit: false, text: 'export const X = () => <span className="bg-surface-raised text-text-primary" />;\n', run: (_id, rel, text) => literalColorHits(rel, text) },
   { check: 'literal-color', name: 'literal colour in a string', id: 'x', file: 'x/x.tsx', hit: true, text: "export const tint = 'oklch(0.5 0.1 250)';\n", run: (_id, rel, text) => literalColorHits(rel, text) },
 ];
