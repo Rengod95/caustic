@@ -168,8 +168,8 @@ Node and pnpm versions come from `package.json` (`engines`, `packageManager`); `
 
 - **While working:** `pnpm typecheck`, `pnpm tokens:check`, `pnpm catalog:check`, `pnpm check:static <id>` for the components you changed.
 - **Before a PR:** `pnpm check` (G0, G2 and the unit tests; the unit tests take a few minutes because they render every fixture).
-- **Code quality:** `pnpm lint` (oxlint), `pnpm fmt:check` (oxfmt), `pnpm knip` (unused code), `pnpm depcruise` (package boundaries). `lint` and `depcruise` run in warn mode; `fmt:check` and `knip` still fail on existing code until the cleanup in PLAN-release.md stage 3. None of them is required yet.
-- **CI** is started by hand (`workflow_dispatch`) for now: install, `typecheck`, `tokens:check`, `catalog:check`, `test:check` and `lint`.
+- **Code quality:** `pnpm lint` (oxlint), `pnpm fmt:check` (oxfmt), `pnpm knip` (unused code), `pnpm depcruise` (package boundaries). `lint` and `depcruise` run in warn mode; `fmt:check` and `knip` still fail on existing code. None of them is required yet.
+- **CI** is started by hand (`workflow_dispatch`) for now: install, `typecheck`, `tokens:check`, `catalog:check`, `registry:check`, `test:check`, `test:install`, `test:install:next` and `lint` (warn mode). `pnpm check` joins once it passes.
 
 ## Registry
 
@@ -195,6 +195,8 @@ The type and the reader are in `packages/cli/src/registry/item.ts`. An item is o
 ## Packaging and releasing
 
 `@caustic/react`, `@caustic/tokens`, `@caustic/catalog` and `@caustic/cli` are published; `@caustic/gateway` is private. In the workspace the packages export their TypeScript sources; `publishConfig.exports` swaps in the built files when you run `pnpm pack` or `pnpm publish`, so publish with pnpm, not npm. `pnpm build` builds all four (`dist/`).
+
+Publishing with npm would ship a broken package: npm ignores `publishConfig.exports`, so `exports` would point at `src/` files that are not in the package, and `workspace:` ranges would go out unreplaced. Each public package therefore has a `prepublishOnly` script that fails unless the publishing tool is pnpm. `pnpm release` (`changeset publish`) uses pnpm in this repository and passes it.
 
 - `pnpm test:install` installs the packed packages and the registry copies into an empty Vite + React + Tailwind 4 app (offline, from the pnpm store) and checks type-check, build, server render and the generated CSS. `pnpm test:install:next` does the same for Next.js and needs the network.
 - Versions are managed with changesets and move together: `pnpm changeset`, then `pnpm version-packages`, `pnpm registry:build`, commit, and `pnpm release`.

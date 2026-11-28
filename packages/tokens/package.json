@@ -44,6 +44,7 @@
     "fonts"
   ],
   "scripts": {
-    "build": "node src/build.mjs"
+    "build": "node src/build.mjs",
+    "prepublishOnly": "node -e \"if(!String(process.env.npm_config_user_agent||'').startsWith('pnpm/')){console.error('Publish with pnpm (pnpm publish or pnpm release); npm ships src exports and workspace: ranges.');process.exit(1)}\""
   }
 }

@@ -1,10 +1,12 @@
 // Caustic foundation — single source of truth.
 // Layers: primitive (ramps, scales) → semantic (per theme) → studio (layout metrics).
-// Edit here, then run `node foundation/build.mjs`. Never edit dist/ by hand.
+// Edit here, then run `pnpm tokens`. Never edit dist/ by hand.
+import pkg from '../package.json' with { type: 'json' };
 
 export const meta = {
   name: 'Caustic',
-  version: '2.0.0-draft',
+  /** The @caustic/tokens package version, so generated files name the release they belong to. */
+  version: pkg.version,
   prefix: 'cs',
 };
 

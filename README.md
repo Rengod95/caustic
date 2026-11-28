@@ -12,14 +12,14 @@ React 19 and Tailwind CSS 4 (Vite plugin, PostCSS plugin or CLI). Node 20 or lat
 npm install @caustic/react
 ```
 
-Add the stylesheet once, in the CSS file Tailwind compiles. It imports Tailwind, the design tokens and a `@source` line that reads the built components, so Tailwind emits the classes they use:
+Add the stylesheet once, in the CSS file Tailwind compiles. It imports Tailwind, the design tokens and a `@source` line that reads the built components, so Tailwind emits the classes they use. It replaces your own `@import "tailwindcss";`, so remove that line; importing Tailwind twice duplicates its layers:
 
 ```css
 /* src/index.css */
 @import "@caustic/react/styles.css";
 ```
 
-Web fonts are optional: add `@import "@caustic/tokens/fonts.css";` to self-host the default typefaces.
+The font stacks name Geist and Geist Mono first and fall back to system faces. Caustic does not ship Geist; load it from your own host or a font service if you want it. `@import "@caustic/tokens/fonts.css";` self-hosts the Hangul face (SUIT), limited to Hangul and CJK punctuation so Latin text keeps Geist.
 
 Then import components:
 
@@ -55,7 +55,7 @@ npx @caustic/cli diff [id]     # how your copy differs from the registry
 npx @caustic/cli update [id]   # take the registry version; files you edited are kept unless you pass --force
 ```
 
-The registry location comes from `caustic.json` (`registry`), the `--registry` flag or `CAUSTIC_REGISTRY`. It can be an https URL or a local folder.
+The registry location comes from `caustic.json` (`registry`), the `--registry` flag or `CAUSTIC_REGISTRY`. It can be an https URL or a local folder. Until the hosted registry is published, point it at a local build: run `pnpm registry:build` in a clone of this repository and pass `--registry <clone>/apps/docs/public/registry`.
 
 ## Find and check components
 
@@ -82,4 +82,4 @@ The four packages share one version.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Icons use the Solar set (CC BY 4.0) and the fonts are SIL OFL; see `ICONS-NOTICE.md` and `packages/tokens/fonts`.
+MIT, see [LICENSE](LICENSE). Icons use the Solar set (CC BY 4.0) and the fonts are SIL OFL; see [`packages/react/ICONS-NOTICE.md`](packages/react/ICONS-NOTICE.md) and `packages/tokens/fonts`.

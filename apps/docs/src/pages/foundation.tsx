@@ -500,7 +500,7 @@ export function FoundationPage({ slug }: { slug: string }) {
   const View = body.view;
   return (
     <Page>
-      <PageHeader eyebrow={<>Foundation · tokens {T.meta.version}</>} title={meta.title} lead={body.lead} />
+      <PageHeader eyebrow={<>Foundation, tokens {T.meta.version}</>} title={meta.title} lead={body.lead} />
       <View />
     </Page>
   );

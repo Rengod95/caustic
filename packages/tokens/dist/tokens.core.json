@@ -1,5 +1,5 @@
 {
-  "$description": "Caustic 2.0.0-draft primitives: one 1–11 ramp per colour per mode",
+  "$description": "Caustic 0.1.0 primitives: one 1–11 ramp per colour per mode",
   "color": {
     "neutral-light": {
       "1": {

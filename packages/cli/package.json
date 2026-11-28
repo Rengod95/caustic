@@ -16,7 +16,8 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "prepack": "rm -rf skills && mkdir -p skills && cp -r ../../skills/caustic skills/caustic && pnpm build"
+    "prepack": "rm -rf skills && mkdir -p skills && cp -r ../../skills/caustic skills/caustic && pnpm build",
+    "prepublishOnly": "node -e \"if(!String(process.env.npm_config_user_agent||'').startsWith('pnpm/')){console.error('Publish with pnpm (pnpm publish or pnpm release); npm ships src exports and workspace: ranges.');process.exit(1)}\""
   },
   "dependencies": {
     "@caustic/catalog": "workspace:*",

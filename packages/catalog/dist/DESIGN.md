@@ -348,7 +348,7 @@ Read the values in this file, then use the utilities of the same names (`bg-surf
 
 ## Colors
 
-Every color is a semantic token with a light and a dark value (Caustic 2.0.0-draft). Components read only these tokens. The theme changes the value; the name stays. Never use a `dark:` variant.
+Every color is a semantic token with a light and a dark value (Caustic 0.1.0). Components read only these tokens. The theme changes the value; the name stays. Never use a `dark:` variant.
 
 - **Surfaces.** Four depths: `bg-sunken` below `bg` below `surface`, which is level with `surface-raised`. Two fills: the pale `surface-muted` and the deep `surface-inverse`.
 - **Text.** `text`, `text-secondary`, `text-tertiary`, `text-disabled`, `text-inverse`, `text-inverse-secondary`. Use `text` for primary text, `text-secondary` for descriptions and `text-tertiary` for metadata.

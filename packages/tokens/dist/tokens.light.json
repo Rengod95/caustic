@@ -1,5 +1,5 @@
 {
-  "$description": "Caustic 2.0.0-draft semantic tokens — light",
+  "$description": "Caustic 0.1.0 semantic tokens — light",
   "bg": {
     "$root": {
       "$type": "color",

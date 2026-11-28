@@ -214,7 +214,7 @@ export default {
   },
   "meta": {
     "name": "Caustic",
-    "version": "2.0.0-draft",
+    "version": "0.1.0",
     "prefix": "cs"
   },
   "hueSteps": [
