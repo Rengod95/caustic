@@ -34,11 +34,13 @@ Naming rules:
 
 ### Raw values
 
-**12-step gray scale.** Lightness is in OKLCH, and chroma is 0.
+**14-step gray scale.** Lightness is in OKLCH, and chroma is 0.
 
-| Step | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 750 | 800 | 900 | 950 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| L | .995 | .975 | .945 | .72 | .64 | .52 | .46 | .29 | .225 | .18 | .13 | .09 |
+| Step | 50 | 100 | 200 | 300 | 350 | 400 | 500 | 550 | 600 | 700 | 750 | 800 | 900 | 950 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L | .995 | .975 | .945 | .72 | .68 | .64 | .52 | .50 | .46 | .29 | .225 | .18 | .13 | .09 |
+
+Step 350 is the dark-theme ink of `text-tertiary` and `syntax-comment`. Step 550 is the light-theme ink of the same two tokens.
 
 The large gaps between 200 and 300, and between 600 and 700, are intentional. No role uses those lightness levels. Add a step only when a role needs one.
 
@@ -56,9 +58,9 @@ The large gaps between 200 and 300, and between 600 and 700, are intentional. No
 | 500 | Text on light backgrounds |
 | 600 | Edge in the dark theme |
 | 700 | Ink on surfaces |
-| 800 | Pale wash in the dark theme |
+| 800 | Wash in the dark theme |
 
-State colors have all nine steps: green 150°, yellow 88°, coral 33°, blue 235°. Colors used only for categories have just the steps they need: purple 288°, cobalt 260°, teal 210°, orange 58°, pink 345°.
+State colors have all nine steps: green 150°, yellow 88°, coral 33°, blue 235°. Colors used only for categories have just the steps they need: purple 288° (100, 300, 500, 700), cobalt 260° (100, 300, 500, 700), teal 210° (100, 300, 500, 700), orange 58° (100, 300, 500, 700), and pink 345° (100, 200, 300, 500, 700).
 
 ### Semantic tokens
 
