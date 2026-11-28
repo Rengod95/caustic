@@ -11,11 +11,10 @@ import {
 
 /**
  * Common props (lib/common-props.ts) style the pin: variant = human pin fill (default solid: the identity colour),
- * tone = the 2px ring (default neutral = canvas.handle), size = 20 · 24 · 28 · 32 (default md 28; it also steps the
- * bubble), radius = corners (2xl, the default, keeps the 14px pin radius; the tail stays xs), shadow = elevation (default 3).
- * The bubble's own common props are on CanvasCommentBubble.
+ * size = 20, 24, 28, 32 (default md 28; it also steps the bubble), radius = corners (2xl, the default, keeps the 14px
+ * pin radius; the tail stays xs), shadow = elevation (default 3). The bubble's own common props are on CanvasCommentBubble.
  */
-export interface CanvasCommentProps extends Omit<ComponentProps<'div'>, 'children' | 'onClick'>, CommonProps {
+export interface CanvasCommentProps extends Omit<ComponentProps<'div'>, 'children' | 'onClick'>, Omit<CommonProps, 'tone'> {
   /** human = coral pin with initials; agent = ink pin with the orb. */
   author?: 'human' | 'agent';
   /** Initials for the human pin (two letters). */
@@ -41,11 +40,11 @@ export interface CanvasCommentProps extends Omit<ComponentProps<'div'>, 'childre
 /** A comment pinned to the canvas: the pin marker and, when open, its speech bubble beside it. */
 export function CanvasComment({
   author = 'human', initials = 'MK', label, rect, open: openProp, defaultOpen = false, onOpenChange, authorName, body, children, onClick,
-  tone, variant, radius, shadow, size, className, style, ...props
+  variant, radius, shadow, size, className, style, ...props
 }: CanvasCommentProps) {
   const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange });
   const thread = children != null || body != null;
-  const name = label ?? (authorName ? `Comment by ${authorName}` : author === 'agent' ? 'Comment by Caustic' : 'Comment');
+  const name = label ?? (authorName ? `Comment by ${authorName}` : author === 'agent' ? 'Comment by agent' : 'Comment');
   // The default bubble stays mounted while it closes, so its exit plays. A custom bubble (children) is shown while open.
   const bubbles = usePresence(open && children == null && body != null ? [{ authorName, size, body }] : [], () => 'bubble');
   return (
@@ -63,7 +62,7 @@ export function CanvasComment({
         aria-label={name}
         aria-expanded={thread ? open : undefined}
         className={cn(
-          canvasCommentPinVariants({ author, variant, tone, shadow, size }),
+          canvasCommentPinVariants({ author, variant, shadow, size }),
           radius && radius !== '2xl' && radiusClass[radius], radius && radius !== '2xl' && radius !== 'none' && 'rounded-bl-xs',
         )}
         onClick={event => { onClick?.(event); if (!event.defaultPrevented) setOpen(o => !o); }}
@@ -85,10 +84,10 @@ export function CanvasComment({
 
 /**
  * Common props (lib/common-props.ts) of the bubble: variant = surface (default solid: thick floating material),
- * tone = author name colour (default neutral), size = padding and type (default md: footnote), radius = corners (2xl,
- * the default, keeps the 14px bubble radius; the tail corner stays square), shadow = elevation (default 3).
+ * size = padding and type (default md: footnote), radius = corners (2xl, the default, keeps the 14px bubble radius;
+ * the tail corner stays square), shadow = elevation (default 3).
  */
-export interface CanvasCommentBubbleProps extends ComponentProps<'div'>, CommonProps {
+export interface CanvasCommentBubbleProps extends ComponentProps<'div'>, Omit<CommonProps, 'tone'> {
   /** Author name, on its own line above the message. */
   authorName?: string;
   /** Position in px from the comment root (the pin's top-left), replacing the place beside the pin. Pass left and top. */
@@ -98,7 +97,7 @@ export interface CanvasCommentBubbleProps extends ComponentProps<'div'>, CommonP
 }
 
 /** The bubble part (formerly CommentBubble): a thick-glass speech bubble with the author on its own line and the message under it. */
-export function CanvasCommentBubble({ authorName, rect, tone, variant, radius, shadow, size, className, style, children, ...props }: CanvasCommentBubbleProps) {
+export function CanvasCommentBubble({ authorName, rect, variant, radius, shadow, size, className, style, children, ...props }: CanvasCommentBubbleProps) {
   const surface = variant ?? 'solid';
   const cls = cn(
     canvasCommentBubbleVariants({ placed: rect !== undefined, surface, elevation: shadow, bubbleSize: size }),
@@ -109,7 +108,7 @@ export function CanvasCommentBubble({ authorName, rect, tone, variant, radius, s
   );
   return (
     <div data-slot="canvas-comment-bubble" className={cls} style={overlayRectStyle(rect, style)} {...props}>
-      {authorName != null && <><b data-slot="canvas-comment-author" className={canvasCommentAuthorVariants({ authorTone: tone, bubbleSize: size })}>{authorName}</b>{' '}</>}
+      {authorName != null && <><b data-slot="canvas-comment-author" className={canvasCommentAuthorVariants({ bubbleSize: size })}>{authorName}</b>{' '}</>}
       <span data-slot="canvas-comment-body">{children}</span>
     </div>
   );

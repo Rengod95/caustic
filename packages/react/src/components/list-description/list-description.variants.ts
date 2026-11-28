@@ -1,8 +1,8 @@
 import { cva } from 'class-variance-authority';
 import { radius2Class, subtleEdgeClass } from '../../lib/common-props.ts';
 
-// Foundation 2.0 (D8). The inline surface is the List surface: a surface fill with a 1px inset border-subtle hairline, no
-// elevation, never glass (P1). The variant is the surface emphasis; the component has no tone:
+// The inline surface is the List surface: a surface fill with a 1px inset border-subtle hairline, no
+// elevation, never glass. The variant is the surface emphasis; there is no status colour axis:
 //   solid    surface, no edge
 //   subtle   soft face with a 1px inside edge (border)
 //   soft     soft face (surface-muted), no edge
@@ -20,7 +20,7 @@ export const listDescriptionVariants = cva('m-0 grid w-full overflow-hidden font
       outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
       ghost: 'bg-transparent',
     },
-    // The term column width (--cs-size-list-term, 140 by default). sm 96 · md 128 · lg 160, built from the space tokens.
+    // The term column width (--cs-size-list-term, 140 by default). sm 96, md 128, lg 160, built from the space tokens.
     termWidth: {
       auto: '',
       sm: '[--cs-size-list-term:var(--cs-space-96)]',
@@ -40,7 +40,7 @@ export const listDescriptionFrameVariants = cva('', {
 });
 
 /** One term/value group; size steps the minimum height, the padding around the separator and the type (md = 44px / body). A hovered row
- *  takes a full-width fill-hover band (owner 2026-10-28, A) so the eye keeps the term and its value together on a wide
+ *  takes a full-width fill-hover band so the eye keeps the term and its value together on a wide
  *  list; the surface clips the band at its corners. */
 export const listDescriptionRow = cva(
   [
@@ -65,7 +65,7 @@ export const listDescriptionRow = cva(
 export const listDescriptionTerm = cva('m-0 font-ui text-text-tertiary max-[480px]:col-span-full');
 
 export const listDescriptionValue = cva('m-0 flex min-w-0 items-center gap-12 text-text col-span-2', {
-  variants: { mono: { true: 'font-mono text-code', false: 'font-ui' } },
+  variants: { mono: { true: 'text-code tabular-nums', false: 'font-ui' } },
   defaultVariants: { mono: false },
 });
 

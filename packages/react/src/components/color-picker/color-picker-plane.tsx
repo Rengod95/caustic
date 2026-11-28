@@ -1,7 +1,7 @@
 'use client';
 import { useRef, type ComponentProps, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { radiusClass, shadowClass, type CommonProps } from '../../lib/common-props.ts';
+import { radiusClass, type CommonProps } from '../../lib/common-props.ts';
 import { clamp, round } from '../../lib/color-math.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { colorPickerPlaneThumbVariants, colorPickerPlaneVariants } from './color-picker-plane.variants.ts';
@@ -9,11 +9,10 @@ import { colorPickerPlaneThumbVariants, colorPickerPlaneVariants } from './color
 export interface PlaneValue { s: number; v: number }
 
 /**
- * Common props (lib/common-props.ts): variant = the frame (default outline: 1px inset edge), tone = the frame colour
- * (default neutral = swatch.edge), size = the thumb (xs 12 · sm 14 · md 16 · lg 20; the plane stays 150 high), radius = corners
- * (default xl), shadow = elevation (default none).
+ * Common props this part supports (lib/common-props.ts): variant = the frame (default outline: 1px inset edge), size = the
+ * thumb (xs 12, sm 14, md 16, lg 20; the plane stays 150 high), radius = corners (default xl).
  */
-export interface ColorPickerPlaneProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, CommonProps {
+export interface ColorPickerPlaneProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
   /** aria-label of the thumb ("Saturation and brightness"). Required; no built-in default. */
   label: string;
   /** aria-valuetext from the rounded percentages. Without it the thumb has no aria-valuetext. */
@@ -36,7 +35,7 @@ const keys = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
  * ColorPicker.Plane: saturation (horizontal) and brightness (vertical) of one hue; drag the thumb or use the arrow keys.
  * ColorPicker renders it for the plane section; it also works on its own.
  */
-export function ColorPickerPlane({ label, valueText, value, defaultValue = { s: 0, v: 1 }, hue = 0, pickedColor, disabled = false, onValueChange, onValueCommit, tone, variant, radius, shadow, size, className, style, ...props }: ColorPickerPlaneProps) {
+export function ColorPickerPlane({ label, valueText, value, defaultValue = { s: 0, v: 1 }, hue = 0, pickedColor, disabled = false, onValueChange, onValueCommit, variant, radius, size, className, style, ...props }: ColorPickerPlaneProps) {
   const [current, setCurrent] = useControllableState<PlaneValue>({ value, defaultValue, onChange: onValueChange });
   const latest = useRef(current); latest.current = current;
   const dragging = useRef(false);
@@ -90,7 +89,7 @@ export function ColorPickerPlane({ label, valueText, value, defaultValue = { s: 
     <div
       data-slot="color-picker-plane" data-disabled={disabled || undefined}
       onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
-      className={cn(colorPickerPlaneVariants({ frame: variant, frameTone: tone }), radius && radius !== 'xl' && radiusClass[radius], shadow && shadow !== 'none' && shadowClass[shadow], className)}
+      className={cn(colorPickerPlaneVariants({ frame: variant }), radius && radius !== 'xl' && radiusClass[radius], className)}
       style={vars} {...props}
     >
       <span

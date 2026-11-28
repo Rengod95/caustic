@@ -22,7 +22,7 @@ export default defineFixture({
     );
   },
   examples: {
-    // Was SliderField's variants example: four labelled rows with a field, then the bare sizes.
+    // Four labelled rows with a field, then the bare sizes.
     'slider-field-variants': () => (
       <div className="grid gap-12">
         <Slider label="Opacity" field defaultValue={72} unit="%" />
@@ -35,7 +35,7 @@ export default defineFixture({
         <div className="flex"><Slider aria-label="Large hue" size="lg" variant="gradient" max={360} defaultValue={205} gradient={rgbHue} thumbColor="hsl(205 100% 50%)" /></div>
       </div>
     ),
-    // Was StepSlider's variants example: the levels track, the segmented form (now a SegmentedControl), dots and bars.
+    // The levels track, a segmented control, dots and bars.
     'step-slider-variants': () => (
       <>
         <Slider label="Reasoning effort" levels={levels} endLabels={['Faster', 'Deeper']} defaultValue={2} />

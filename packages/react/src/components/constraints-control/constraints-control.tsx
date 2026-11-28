@@ -2,7 +2,7 @@
 import { Check, MoveHorizontal, MoveVertical } from '../../icons/index.ts';
 import { useId, useState, type ComponentProps, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { radiusClass, shadowClass, type CommonProps } from '../../lib/common-props.ts';
+import { radiusClass, type CommonProps } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { PickerTrigger, PickerTriggerChevron } from '../picker-trigger/picker-trigger.tsx';
@@ -42,11 +42,10 @@ const flagged = (flags: boolean | ConstraintsAxisFlags | undefined, axis: Constr
 const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-reserved': true } as const;
 
 /**
- * Common props (lib/common-props.ts): variant = the box (default soft: the sunken well with the subtle hairline), tone =
- * the on pins (default accent), size = the edge pin stroke (xs 2 · sm 3 · md 4 · lg 5), radius = box corners (default
- * lg), shadow = box elevation (default none).
+ * Common props (lib/common-props.ts): variant = the box (default soft: the sunken well with the subtle hairline), size = the
+ * edge pin stroke (xs 2px, sm 3px, md 4px, lg 5px), radius = box corners (default lg). The on pins are solid neutral ink.
  */
-export interface ConstraintsControlProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'children'>, CommonProps {
+export interface ConstraintsControlProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'children'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
   /** Controlled constraints. */
   value?: Constraints | undefined;
   /** Uncontrolled initial constraints. */
@@ -67,7 +66,7 @@ export interface ConstraintsControlProps extends Omit<ComponentProps<'div'>, 'de
 /** Pins a frame to its parent: six pins in a 96px box plus two selects that name the same choice. */
 export function ConstraintsControl({
   value, defaultValue = { horizontal: 'scale', vertical: 'scale' }, onValueChange, note, disabled = false, mixed, reserved, labels,
-  tone, variant, radius, shadow, size, className, ...props
+  variant, radius, size, className, ...props
 }: ConstraintsControlProps) {
   const [current, setCurrent] = useControllableState<Constraints>({ value, defaultValue, onChange: onValueChange });
   const { horizontal: h, vertical: v } = current;
@@ -87,7 +86,7 @@ export function ConstraintsControl({
     <div data-slot="constraints-control" role="group" aria-label={labels.group} aria-disabled={disabled === true || undefined} className={cn(constraintsControlVariants(), className)} {...props}>
       <div
         data-slot="constraints-control-box"
-        className={cn(constraintsBoxVariants({ variant }), radius && radius !== 'lg' && radiusClass[radius], shadow && shadow !== 'none' && shadowClass[shadow])}
+        className={cn(constraintsBoxVariants({ variant }), radius && radius !== 'lg' && radiusClass[radius])}
       >
         <span data-slot="constraints-control-frame" aria-hidden className={constraintsFrameVariants()} />
         {pins.map(p => {
@@ -101,7 +100,7 @@ export function ConstraintsControl({
               aria-label={p.label}
               aria-pressed={(p.axis === 'horizontal' ? hMixed : vMixed) ? 'mixed' : p.on}
               disabled={flagged(disabled, p.axis)}
-              className={constraintsPinVariants({ pin: p.pin, stroke: size, pinTone: tone })}
+              className={constraintsPinVariants({ pin: p.pin, stroke: size })}
               onClick={() => { if (!isReserved) setCurrent(p.next); }}
               {...(isReserved ? busy : {})}
             />

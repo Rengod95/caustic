@@ -42,7 +42,7 @@ export default defineFixture({
         <CanvasGuide kind="measure" orientation="vertical" rect={{ left: 428, top: 64, height: 104 }}>104</CanvasGuide>
         <div className="absolute top-(--y) left-(--x) z-10" style={at(452, 112)}>
           <FloatingBar label="Selection actions" size="sm">
-            <Button variant="outline" radius="full" size="xs" iconStart={<WandSparkles />} className="mr-2">Ask Caustic</Button>
+            <Button variant="outline" radius="full" size="xs" iconStart={<WandSparkles />} className="mr-2">Ask agent</Button>
             <FloatingBarSeparator />
             <FloatingBarItem aria-label="Create component" icon={<Component />} />
             <FloatingBarItem aria-label="Auto layout" icon={<LayoutPanelLeft />} />

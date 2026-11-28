@@ -33,9 +33,6 @@ export default defineFixture({
         {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (
           <Select key={v} variant={v} aria-label={v} defaultValue="editor">{options(false)}</Select>
         ))}
-        {(['success', 'warning', 'danger', 'info'] as const).map(t => (
-          <Select key={t} tone={t} variant="soft" aria-label={t} defaultValue="viewer">{options(false)}</Select>
-        ))}
         <Field label="Role" variant="soft"><Select defaultValue="admin">{options(false)}</Select></Field>
         <Field label="Role" variant="subtle" size="sm"><Select defaultValue="admin">{options(false)}</Select></Field>
       </div>

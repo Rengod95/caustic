@@ -4,7 +4,7 @@ import { ListRowButton } from './list-row-button.tsx';
 
 export default defineFixture({
   id: 'list-row-button',
-  // Every spec axis and boolean prop passes through, so the Playground drives the row (tone, variant, size, radius, selected, disabled).
+  // Every spec axis and boolean prop passes through, so the Playground drives the row (danger, variant, size, radius, selected, disabled).
   render: props => (
     <ListRowButton icon={<Package />} meta="12 packages" chevron {...props}>Dependencies</ListRowButton>
   ),
@@ -19,8 +19,8 @@ export default defineFixture({
     ),
     'list-row-button-danger': () => (
       <div className="grid w-full max-w-[calc(var(--spacing)*320)] gap-4">
-        <ListRowButton tone="danger" icon={<Trash2 />}>Delete workspace</ListRowButton>
-        <ListRowButton tone="danger" variant="soft" icon={<Trash2 />}>Remove members</ListRowButton>
+        <ListRowButton danger icon={<Trash2 />}>Delete workspace</ListRowButton>
+        <ListRowButton danger variant="soft" icon={<Trash2 />}>Remove members</ListRowButton>
       </div>
     ),
   },

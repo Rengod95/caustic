@@ -5,7 +5,7 @@ import { SegmentedControl, SegmentedControlItem } from '../segmented-control/ind
 import { ThemeGallery, ThemeGalleryItem, type ThemeGalleryItemProps, type ThemeGalleryProps } from './theme-gallery.tsx';
 
 const themes: [string, string, string, [string, string, string, string, string], string][] = [
-  ['lagoon', 'Lagoon', 'Caustic default', ['#f7f8fa', '#ffffff', '#0e7f93', '#191c20', '#e1e4e9'], '8px'],
+  ['lagoon', 'Lagoon', 'Default theme', ['#f7f8fa', '#ffffff', '#0e7f93', '#191c20', '#e1e4e9'], '8px'],
   ['swiss', 'Swiss', 'International style', ['#f2f0eb', '#ffffff', '#e2231a', '#111111', '#dcd8cf'], '0px'],
   ['bauhaus', 'Bauhaus', 'Primary geometry', ['#f4efe3', '#fffaf0', '#1d4fb8', '#141414', '#e8c547'], '999px'],
   ['nocturne', 'Nocturne', 'Dark editorial', ['#141519', '#1e2026', '#c7a2ff', '#f2f2f5', '#34363e'], '10px'],

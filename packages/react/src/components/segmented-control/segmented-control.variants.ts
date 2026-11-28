@@ -1,16 +1,15 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { radius2Class, subtleEdgeClass } from '../../lib/common-props.ts';
 
-// Foundation 2.0. variant is the track and selection treatment:
+// variant is the track and selection treatment:
 //   solid   sunken bg-sunken track with a border-subtle edge; the checked segment is the raised thumb: surface-raised with
-//           one height shadow (shadow-sm, elevation 1 in 1.0; the 1.0 hairline is dropped, FOUNDATION 깊이 keeps one depth)
-//   subtle  soft plus a 1px tone edge (neutral: border) on the track only; the checked segment is drawn exactly as in soft,
-//           outline and ghost (one active segment look: the flat tone wash, no edge of its own)
-//   soft    sunken bg-sunken track, no edge; the checked segment is the tone wash (neutral: fill-selected)
-//   outline transparent track with a border edge; the checked segment is flat fill-selected (tone wash)
-//   ghost   no track; the checked segment is flat fill-selected (tone wash)
-// tone colours the checked segment: neutral = ink (text) on the fill; a status tone takes its wash and text colour (on the
-// solid thumb only the label takes the tone text colour, the thumb stays surface-raised).
+//           one height shadow (shadow-sm, a single shadow with no hairline)
+//   subtle  soft plus a 1px border edge on the track only; the checked segment is drawn exactly as in soft,
+//           outline and ghost (one active segment look: the flat fill-selected wash, no edge of its own)
+//   soft    sunken bg-sunken track, no edge; the checked segment is the flat fill-selected wash
+//   outline transparent track with a border edge; the checked segment is flat fill-selected
+//   ghost   no track; the checked segment is flat fill-selected
+// The checked label is ink (text) on the fill. On the solid thumb the thumb stays surface-raised.
 // radius sets the track: md (the default) at every size, segments sm inside its 4px inset. none / full also carry to the
 // segments. The track has no elevation.
 // Forced colours (Windows high contrast): the browser drops the box-shadow edge, so the track gets a system border there.
@@ -20,26 +19,18 @@ export const segmentedControlVariants = cva(
     variants: {
       variant: {
         solid: '',
-        subtle: 'shadow-none',
+        // subtle's 1px border edge on the track. The track is always painted, so it takes no state gate.
+        subtle: `shadow-none ${subtleEdgeClass.neutral}`,
         soft: 'shadow-none',
         outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
         ghost: 'bg-transparent shadow-none',
       },
-      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       size: { xs: 'rounded-md', sm: 'rounded-md', md: '', lg: '' },
       orientation: { horizontal: 'flex-row', vertical: 'flex-col items-stretch' },
       // After size, so an explicit radius wins over the size's own track radius.
       radius: radius2Class,
     },
-    // subtle's 1px tone edge on the track. The track is always painted, so it takes no state gate.
-    compoundVariants: [
-      { variant: 'subtle', tone: 'neutral', className: subtleEdgeClass.neutral },
-      { variant: 'subtle', tone: 'success', className: subtleEdgeClass.success },
-      { variant: 'subtle', tone: 'warning', className: subtleEdgeClass.warning },
-      { variant: 'subtle', tone: 'danger', className: subtleEdgeClass.danger },
-      { variant: 'subtle', tone: 'info', className: subtleEdgeClass.info },
-    ],
-    defaultVariants: { variant: 'solid', tone: 'neutral', radius: 'md', size: 'md', orientation: 'horizontal' },
+    defaultVariants: { variant: 'solid', radius: 'md', size: 'md', orientation: 'horizontal' },
   },
 );
 
@@ -62,14 +53,13 @@ export const segmentedItemVariants = cva(
   {
     variants: {
       variant: {
-        // Solid: the segment thumb (surface-raised, one height shadow). The others: a flat selection fill (compound variants).
+        // Solid: the segment thumb (surface-raised, one height shadow). The others: a flat selection fill.
         solid: 'data-[state=checked]:bg-surface-raised data-[state=checked]:shadow-sm',
-        subtle: '',
-        soft: '',
-        outline: '',
-        ghost: '',
+        subtle: 'data-[state=checked]:bg-fill-selected',
+        soft: 'data-[state=checked]:bg-fill-selected',
+        outline: 'data-[state=checked]:bg-fill-selected',
+        ghost: 'data-[state=checked]:bg-fill-selected',
       },
-      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       size: {
         xs: 'h-segment-xs px-8 text-small font-medium rounded-sm',
         sm: 'h-segment-sm px-8 text-body rounded-sm',
@@ -82,18 +72,7 @@ export const segmentedItemVariants = cva(
         none: 'rounded-none', xs: '', sm: '', md: '', lg: '', xl: '', full: 'rounded-full',
       },
     },
-    compoundVariants: [
-      { variant: ['subtle', 'soft', 'outline', 'ghost'], tone: 'neutral', className: 'data-[state=checked]:bg-fill-selected' },
-      { variant: 'solid', tone: 'success', className: 'data-[state=checked]:text-success-text' },
-      { variant: 'solid', tone: 'warning', className: 'data-[state=checked]:text-warning-text' },
-      { variant: 'solid', tone: 'danger', className: 'data-[state=checked]:text-danger-text' },
-      { variant: 'solid', tone: 'info', className: 'data-[state=checked]:text-info-text' },
-      { variant: ['subtle', 'soft', 'outline', 'ghost'], tone: 'success', className: 'data-[state=checked]:bg-success-wash data-[state=checked]:text-success-text' },
-      { variant: ['subtle', 'soft', 'outline', 'ghost'], tone: 'warning', className: 'data-[state=checked]:bg-warning-wash data-[state=checked]:text-warning-text' },
-      { variant: ['subtle', 'soft', 'outline', 'ghost'], tone: 'danger', className: 'data-[state=checked]:bg-danger-wash data-[state=checked]:text-danger-text' },
-      { variant: ['subtle', 'soft', 'outline', 'ghost'], tone: 'info', className: 'data-[state=checked]:bg-info-wash data-[state=checked]:text-info-text' },
-    ],
-    defaultVariants: { variant: 'solid', tone: 'neutral', size: 'md', orientation: 'horizontal' },
+    defaultVariants: { variant: 'solid', size: 'md', orientation: 'horizontal' },
   },
 );
 
@@ -115,21 +94,12 @@ export const segmentedThumbVariants = cva(
     variants: {
       variant: {
         solid: 'bg-surface-raised shadow-sm',
-        subtle: '',
-        soft: '',
-        outline: '',
-        ghost: '',
+        subtle: 'bg-fill-selected',
+        soft: 'bg-fill-selected',
+        outline: 'bg-fill-selected',
+        ghost: 'bg-fill-selected',
       },
-      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     },
-    compoundVariants: [
-      { variant: ['subtle', 'soft', 'outline', 'ghost'], tone: 'neutral', className: 'bg-fill-selected' },
-      { variant: ['subtle', 'soft', 'outline', 'ghost'], tone: 'success', className: 'bg-success-wash' },
-      { variant: ['subtle', 'soft', 'outline', 'ghost'], tone: 'warning', className: 'bg-warning-wash' },
-      { variant: ['subtle', 'soft', 'outline', 'ghost'], tone: 'danger', className: 'bg-danger-wash' },
-      { variant: ['subtle', 'soft', 'outline', 'ghost'], tone: 'info', className: 'bg-info-wash' },
-    ],
-    defaultVariants: { tone: 'neutral' },
   },
 );
 

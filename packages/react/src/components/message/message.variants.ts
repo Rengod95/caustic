@@ -1,8 +1,8 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
 
-// One turn: a single bubble. There is no author or tone: who is speaking is the parent's business (alignment, a name row),
-// not a style of the bubble. variant is the shared D8 look: soft (default) = fill-pressed face, no edge; subtle = soft plus
+// One turn: a single bubble. There is no author or colour style: who is speaking is the parent's business (alignment, a name row),
+// not a style of the bubble. variant is the look: soft (default) = fill-pressed face, no edge; subtle = soft plus
 // a 1px inside border edge; outline = the surface with a strong 1px edge; solid = the ink face with inverse text. size steps
 // the inset and the type; radius is a block radius (no full). Motion: animate-rise on mount.
 export const messageVariants = cva('grid animate-rise gap-8', {
@@ -28,7 +28,7 @@ export const messageVariants = cva('grid animate-rise gap-8', {
 export type MessageVariantProps = VariantProps<typeof messageVariants>;
 
 /** The message body: paragraphs and inline code, 8px apart. The writing cursor is a still bar after the last paragraph, in
- *  the text colour, never blinking (P8) and gone when the turn is done. */
+ *  the text colour, never blinking and gone when the turn is done. */
 export const messageBodyVariants = cva('grid gap-8', {
   variants: {
     streaming: { true: '[&>p:last-of-type]:after:ml-2 [&>p:last-of-type]:after:inline-block [&>p:last-of-type]:after:h-16 [&>p:last-of-type]:after:w-2 [&>p:last-of-type]:after:translate-y-2 [&>p:last-of-type]:after:rounded-full [&>p:last-of-type]:after:bg-current [&>p:last-of-type]:after:content-[""]', false: '' },
@@ -36,11 +36,11 @@ export const messageBodyVariants = cva('grid gap-8', {
   defaultVariants: { streaming: false },
 });
 
-/** The DotOrb box in the meta row: 12 px wide, one text line high, so the orb sits on the first line (D8 6). */
+/** The DotOrb box in the meta row: 12 px wide, one text line high, so the orb sits on the first line. */
 export const messageOrbVariants = cva('inline-flex h-lh w-12 flex-none items-center justify-center');
 
 /**
- * The copy and retry cluster at the end of the meta row (owner 2026-10-28, B): hidden until the message is hovered or holds
+ * The copy and retry cluster at the end of the meta row: hidden until the message is hovered or holds
  * focus, so a long transcript is not repeated actions under every agent turn; the mark and the summary stay. Always shown on
  * devices without hover. Hidden by opacity, so the buttons stay in the tab order and focusing one reveals the cluster.
  */

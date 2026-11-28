@@ -1,0 +1,66 @@
+/**
+ * Package boundaries.
+ * tokens imports nothing internal. react imports only tokens. catalog reads react sources only from
+ * build scripts (src/build.ts, src/lib/**), never from the runtime entry. gateway and cli may read
+ * everything below them; nothing imports gateway, cli or the docs app.
+ */
+module.exports = {
+  forbidden: [
+    {
+      name: 'no-circular',
+      severity: 'warn',
+      from: {},
+      to: { circular: true },
+    },
+    {
+      name: 'tokens-imports-nothing-internal',
+      severity: 'error',
+      from: { path: '^packages/tokens/' },
+      to: { path: '^(packages/(?!tokens/)|apps/)' },
+    },
+    {
+      name: 'react-not-upward',
+      comment: 'react must not import catalog, gateway, cli or spec.',
+      severity: 'error',
+      from: { path: '^packages/react/', pathNot: '^packages/react/tests/' },
+      to: { path: '^packages/(catalog|gateway|cli|spec)/' },
+    },
+    {
+      name: 'catalog-reads-react-only-in-build',
+      severity: 'error',
+      from: { path: '^packages/catalog/src/', pathNot: '^packages/catalog/src/(build|lib/)[^/]*' },
+      to: { path: '^packages/react/' },
+    },
+    {
+      name: 'catalog-not-upward',
+      severity: 'error',
+      from: { path: '^packages/catalog/' },
+      to: { path: '^packages/(gateway|cli)/' },
+    },
+    {
+      name: 'no-package-imports-docs',
+      severity: 'error',
+      from: { path: '^packages/' },
+      to: { path: '^apps/docs/' },
+    },
+    {
+      name: 'nothing-imports-gateway-cli-docs',
+      severity: 'error',
+      from: { path: '^(packages/(?!(gateway|cli)/)|apps/docs/src/)', pathNot: '^packages/react/tests/' },
+      to: { path: '^packages/(gateway|cli)/' },
+    },
+    {
+      name: 'no-package-src-reach',
+      comment: 'Use the package exports, not a relative path into another package.',
+      severity: 'warn',
+      from: { path: '^packages/([^/]+)/' },
+      to: { path: '^packages/[^/]+/', pathNot: '^packages/$1/', dependencyTypesNot: ['aliased'] },
+    },
+  ],
+  options: {
+    doNotFollow: { path: 'node_modules' },
+    tsPreCompilationDeps: true,
+    tsConfig: { fileName: 'tsconfig.json' },
+    exclude: { path: '(dist|dist-docs|reports)/' },
+  },
+};

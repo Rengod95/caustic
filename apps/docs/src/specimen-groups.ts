@@ -25,7 +25,7 @@ export const specimenGroup: Record<string, string> = {
   'list-selection': 'Lists',
   'list-reorder': 'Lists',
   'list-activity': 'Lists',
-  'list-navigation': 'Lists',
+  'nav-list': 'Lists',
   'list-actions': 'Lists',
   'list-description': 'Lists',
   'field': 'Forms',

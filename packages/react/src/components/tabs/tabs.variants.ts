@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 import { gap2Class, radius2Class, type Size2 } from '../../lib/common-props.ts';
 
-// Axes (FOUNDATION D8). Tabs are not floating, so there is no shadow axis.
+// Axes (FOUNDATION D8). Tabs are not floating, so they take no elevation.
 // variant underline is component-specific: text tabs on a hairline, one 2px bar under the selected tab. subtle, soft and ghost are
 // pill tabs; subtle is the soft pill plus a 1px inside edge. The selected tab takes ink (text).
 

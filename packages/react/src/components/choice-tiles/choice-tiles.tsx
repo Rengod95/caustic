@@ -32,7 +32,7 @@ const TilesCtx = createContext<Ctx>({
  * Common props (lib/common-props.ts) style every tile, unset = the tile default: variant = the tile face (outline), size = height and type (md), radius = corners (md), shadow = elevation (none).
  */
 export interface ChoiceTilesProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'dir'> {
-  /** single = a radiogroup (one value) · multiple = a group of checkboxes (a list of values). */
+  /** single = a radiogroup (one value); multiple = a group of checkboxes (a list of values). */
   type?: TilesType;
   value?: string | string[];
   defaultValue?: string | string[];

@@ -1,6 +1,8 @@
 pre-commit:
+  parallel: true
   commands:
-    ws-check:
-      run: ws check
     gitleaks:
       run: gitleaks git --staged --redact --no-banner
+    lint:
+      glob: "*.{ts,tsx,mjs}"
+      run: pnpm exec oxlint -c .oxlintrc.json {staged_files}

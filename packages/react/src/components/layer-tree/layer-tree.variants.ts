@@ -95,7 +95,8 @@ export const layerTreeEndVariants = cva([
 /** Selection check on every selected row: 14px, primary text (disabled colour on a hidden row). Its svg follows the span colour, not the end cluster's tertiary. */
 export const layerTreeCheckVariants = cva('inline-flex size-icon-sm flex-none items-center justify-center animate-pop text-text group-data-[hidden]:text-text-disabled [&_svg]:size-full [&_svg]:text-current');
 
-export const layerTreeCaptionVariants = cva('text-caption font-medium text-text-tertiary');
+// Tabular figures: a caption can carry a size or count ("auto, 12"), which should not shift from row to row.
+export const layerTreeCaptionVariants = cva('text-caption font-medium tabular-nums text-text-tertiary');
 
 /** Agent mark: a 6px spinning spectrum dot. */
 export const layerTreeMarkVariants = cva('size-6 flex-none rounded-full spectrum-fill');

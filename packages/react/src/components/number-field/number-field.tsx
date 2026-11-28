@@ -2,25 +2,22 @@
 import { useRef, useState, type ComponentProps, type HTMLAttributes, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useScrub } from '../../hooks/use-scrub.ts';
-import type { Tone2 } from '../../lib/common-props.ts';
 import { useFieldContext } from '../field/field-context.ts';
 import type { FieldSize } from '../input/input.variants.ts';
 import type { CommittedValueDraft } from './use-committed-value.ts';
 import { clampNumber, useNumericField } from './use-numeric-field.ts';
 import { numberFieldAffixVariants, numberFieldControlVariants, numberFieldVariants } from './number-field.variants.ts';
 
-/** Field emphasis: solid (surface with a border edge), subtle (soft face with a tone edge), soft (the sunken well, the default), outline, ghost. */
+/** Field emphasis: solid (surface with a border edge), subtle (soft face with a border edge), soft (the sunken well, the default), outline, ghost. */
 export type NumberFieldVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
 
-/** What the owner is told about the text of the field (K2d inspector value model). error range is release mode only. */
+/** What the owner is told about the text of the field. error range is release mode only. */
 export type NumberFieldDraft = CommittedValueDraft<number>;
 
 /** Attributes for the root element (data-*, focus and blur, a ref); a preset passes the rest of its own props here. */
 export type NumberFieldContainerProps = HTMLAttributes<HTMLElement> & { [key: `data-${string}`]: string | number | boolean | undefined };
 
 export interface NumberFieldProps extends Omit<ComponentProps<'input'>, 'value' | 'defaultValue' | 'onChange' | 'prefix' | 'size' | 'disabled'> {
-  /** Status colour: the wash of soft and subtle, the edge of solid, subtle and outline. Neutral is the default. */
-  tone?: Tone2 | undefined;
   /** Field emphasis: soft (default, the sunken well), subtle, solid, outline or ghost. */
   variant?: NumberFieldVariant | undefined;
   /** Field height 32 · 36 · 40 · 44 (xs · sm · md · lg), the field family. Default md. */
@@ -43,7 +40,7 @@ export interface NumberFieldProps extends Omit<ComponentProps<'input'>, 'value' 
   step?: number | undefined;
   min?: number | undefined;
   max?: number | undefined;
-  /** live (default): the behavior before K2d. release: typed text is a draft that is reported and never clamped or dropped; a scrub commits once on release. */
+  /** live (default): typed text is clamped on commit. release: typed text is a draft that is reported and never clamped or dropped; a scrub commits once on release. */
   commitMode?: 'live' | 'release' | undefined;
   /** Edited elsewhere (another window holds the reservation). */
   locked?: boolean | undefined;
@@ -53,7 +50,7 @@ export interface NumberFieldProps extends Omit<ComponentProps<'input'>, 'value' 
   onDraftChange?: ((draft: NumberFieldDraft) => void) | undefined;
   /** release mode: a scrub is moving the value (not a commit); null when it ends or is cancelled. */
   onPreviewChange?: ((value: number | null) => void) | undefined;
-  /** K2e: a pointer press on the scrub label starts (before any movement). */
+  /** A pointer press on the scrub label starts (before any movement). */
   onScrubStart?: (() => void) | undefined;
   /** Class names for the outer container. */
   containerClassName?: string | undefined;
@@ -64,7 +61,7 @@ export interface NumberFieldProps extends Omit<ComponentProps<'input'>, 'value' 
 /** The plain numeric input: drag the optional label to scrub, arrows step, Enter commits. The − and + buttons are NumberStepper; a percent is `suffix="%"`. */
 export function NumberField({
   value, defaultValue = null, onValueChange, parse, formatValue, label, prefix, suffix, step = 1, min, max, commitMode = 'live',
-  locked = false, readOnly = false, disabled, invalid, onDraftChange, onPreviewChange, onScrubStart, tone, variant, size: sizeProp, id,
+  locked = false, readOnly = false, disabled, invalid, onDraftChange, onPreviewChange, onScrubStart, variant, size: sizeProp, id,
   className, containerClassName, containerProps, onKeyDown, onBlur, ...props
 }: NumberFieldProps): ReactNode {
   // The Field context (id, description ids, required, invalid, disabled and the face) wires the input inside a Field.
@@ -99,7 +96,7 @@ export function NumberField({
       aria-disabled={isDisabled || undefined}
       data-invalid={cv.invalid || undefined} data-locked={locked || undefined} data-scrubbing={scrubbing || undefined}
       data-readonly={readOnly || undefined} data-disabled={isDisabled || undefined} data-dirty={cv.dirty || undefined}
-      className={cn(numberFieldVariants({ tone, variant: variant ?? field?.variant, size }), containerClassName)}
+      className={cn(numberFieldVariants({ variant: variant ?? field?.variant, size }), containerClassName)}
       {...containerProps}
     >
       {label != null && (

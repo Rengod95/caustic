@@ -19,7 +19,7 @@ export default defineFixture({
         </AccordionItem>
         <AccordionItem value="export">
           <AccordionTrigger>Can I export to code?</AccordionTrigger>
-          <AccordionContent>Yes. React and Tailwind exports go through a review step.</AccordionContent>
+          <AccordionContent>Yes. Code exports go through a review step.</AccordionContent>
         </AccordionItem>
       </Accordion>
     </div>
@@ -44,7 +44,7 @@ export default defineFixture({
         </AccordionItem>
         <AccordionItem value="export">
           <AccordionTrigger>Can I export to code?</AccordionTrigger>
-          <AccordionContent>Yes. React and Tailwind exports go through a review step before you download them.</AccordionContent>
+          <AccordionContent>Yes. Code exports go through a review step before you download them.</AccordionContent>
         </AccordionItem>
       </Accordion>
     ),
@@ -56,7 +56,7 @@ export default defineFixture({
         </AccordionItem>
         <AccordionItem value="typography">
           <AccordionTrigger icon={<Type />} accessory={<Badge>15</Badge>}>Typography</AccordionTrigger>
-          <AccordionContent>Fifteen roles in three families. Interface at 13/18, agent voice in Newsreader.</AccordionContent>
+          <AccordionContent>Fifteen roles in three families. Interface at 13/18, agent voice in a serif.</AccordionContent>
         </AccordionItem>
         <AccordionItem value="space">
           <AccordionTrigger icon={<Ruler />} accessory={<Badge>26</Badge>}>Space &amp; radius</AccordionTrigger>

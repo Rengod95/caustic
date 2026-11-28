@@ -9,7 +9,7 @@ export default defineRecipe({
       placement: 'page',
       purpose: 'Section navigation down the side, sticky on wide screens and on top on narrow ones.',
       roles: ['navigation.local'],
-      suggested: ['list-navigation'],
+      suggested: ['nav-list'],
     },
     {
       placement: 'form',

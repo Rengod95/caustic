@@ -178,7 +178,7 @@ export function PositionSize({
     if (isReserved) return pill;
     return (
       <Menu trigger={pill} aria-label={labels[axis]} align="end">
-        {offers('fixed') && <MenuItem icon={fixedIcon} end={<span className="font-mono">{geo[axis]}</span>} onSelect={pick('fixed')}>{labels.mode.fixed}</MenuItem>}
+        {offers('fixed') && <MenuItem icon={fixedIcon} end={<span className="tabular-nums">{geo[axis]}</span>} onSelect={pick('fixed')}>{labels.mode.fixed}</MenuItem>}
         {offers('hug') && <MenuItem icon={<Minimize2 />} onSelect={pick('hug')}>{labels.mode.hug}</MenuItem>}
         {offers('fill') && <MenuItem icon={<Maximize2 />} onSelect={pick('fill')}>{labels.mode.fill}</MenuItem>}
       </Menu>

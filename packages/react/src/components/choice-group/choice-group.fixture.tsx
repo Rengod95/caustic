@@ -3,15 +3,15 @@ import { ChoiceGroup, ChoiceGroupItem, type ChoiceGroupProps } from './choice-gr
 
 type P = Partial<ChoiceGroupProps>;
 
-// ---- layout answer (the default; was Clarification)
+// ---- layout answer (the default)
 const Answers = (props: P) => (
   <ChoiceGroup question="Should saved cards show the expiry date?" {...props}>
-    <ChoiceGroupItem value="show" title="Show expiry" description="“Visa •••• 4242, 08/27”" />
+    <ChoiceGroupItem value="show" title="Show expiry" description="“Card •••• 4242, 08/27”" />
     <ChoiceGroupItem value="hide" title="Hide expiry" description="Shorter rows, details on tap" />
   </ChoiceGroup>
 );
 
-// ---- layout card (was ChoiceCards)
+// ---- layout card
 const Plans = (props: P) => (
   <ChoiceGroup layout="card" aria-label="Plan" defaultValue="pro" {...props}>
     <ChoiceGroupItem value="starter" title="Starter" description="1 editor, 3 projects" price="$0" priceUnit=" / month" />
@@ -38,7 +38,7 @@ export default defineFixture({
     return <div className="w-400"><Answers {...p} /></div>;
   },
   examples: {
-    // The agent's question with two answers, the first chosen (was Clarification; it had no example of its own).
+    // The agent's question with two answers, the first chosen.
     'clarification-answer': () => (
       <div className="w-400">
         <Answers defaultValue="show" />

@@ -1,11 +1,11 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { subtleEdgeClass, type BlockRadius2, type Shadow2, type Tone2 } from '../../lib/common-props.ts';
 
-// AgentRequest (Foundation 2.0, D8). One component, four kinds: proposal (a plan not applied yet), review (a floating
+// AgentRequest. One component, four kinds: proposal (a plan not applied yet), review (a floating
 // panel), permission and question (resting cards in the transcript), and the one-line record every kind collapses to once
-// answered. Depth follows FOUNDATION 깊이: a resting card carries its 1px hairline (shadow-edge) and no elevation; the
+// answered. Depth: a resting card carries its 1px hairline (shadow-edge) and no elevation; the
 // floating review panel carries a height shadow and no hairline. A status tone colours only the edge, the tile and the
-// soft faces. The 1.0 spectrum, rim, glow and orb are gone: the working mark is a still DotOrb (in the component).
+// soft faces. The working mark is a still DotOrb (in the component).
 
 const RADIUS: Record<BlockRadius2, string> = {
   none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl',
@@ -63,7 +63,7 @@ export const agentRequestProposalVariants = cva('relative block gap-0 overflow-h
 /**
  * kind review (was ReviewRequest): a non-modal floating panel on an opaque raised face, with a height shadow (lg) and no
  * hairline: the elevation is its depth cue. solid = the raised face; subtle = the soft face with the tone edge (a subtle
- * edge may sit with elevation, FOUNDATION 2-1); soft = the tone soft face; outline = the raised face with the 1px edge;
+ * edge may sit with elevation); soft = the tone soft face; outline = the raised face with the 1px edge;
  * ghost = the raised face without elevation. size steps padding and gap.
  */
 export const agentRequestReviewVariants = cva('grid rounded-lg text-text', {
@@ -137,7 +137,7 @@ export const agentRequestCardVariants = cva('grid min-w-0 max-w-full gap-0 text-
 });
 
 /**
- * Header row. The row is top-aligned so a wrapped title keeps the orb or tile on its first line (D8 §6). proposal: the
+ * Header row. The row is top-aligned so a wrapped title keeps the orb or tile on its first line. proposal: the
  * padded band (size steps the padding and the header type), orb, quiet lead-in, badge. review: orb and the title block,
  * 10px gap, title type. permission: the 36px tile and the text stack, 12px gap. The record is one quiet line, centred.
  */
@@ -190,7 +190,7 @@ export const agentRequestHeadingVariants = cva('min-w-0', {
 });
 
 /**
- * Title. proposal: the quiet lead-in ("Proposal · …" in text-secondary, the header's weight and type) so the serif prose
+ * Title. proposal: the quiet lead-in ("Proposal: …" in text-secondary, the header's weight and type) so the serif prose
  * leads. review: the count title, tabular, stepped by size. permission: ui-strong semibold. record: ui-strong medium.
  */
 export const agentRequestTitleVariants = cva('min-w-0', {

@@ -65,7 +65,7 @@ export const gradientDotVariants = cva([
 ]);
 
 export const gradientReadoutVariants = cva(
-  'glass glass-thick pointer-events-none absolute top-(--ry) left-(--rx) -translate-x-1/2 -translate-y-[calc(100%+var(--spacing)*12)] rounded-sm px-8 py-4 text-center font-mono text-code-sm whitespace-nowrap text-text',
+  'glass glass-thick pointer-events-none absolute top-(--ry) left-(--rx) -translate-x-1/2 -translate-y-[calc(100%+var(--spacing)*12)] rounded-sm px-8 py-4 text-center tabular-nums text-code-sm whitespace-nowrap text-text',
 );
 
 export const gradientControlsVariants = cva('mt-14 flex items-center justify-between gap-8');

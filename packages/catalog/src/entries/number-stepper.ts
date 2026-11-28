@@ -15,6 +15,7 @@ export default defineEntry({
   guidance: [
     'Pass min and max so the button at the limit disables. Pass step for the amount of each press (5, 0.1, 0.25); decimals stay exact.',
     'For zoom, pass parsePercent and formatPercent as parse and formatValue, name the buttons with decrementLabel and incrementLabel, and use ghost in a FloatingBar.',
+    'For a selection whose values differ pass value null and a placeholder; for a write in flight pass readOnly.',
     'A Fit or presets menu for zoom is your own Menu opened from a button next to the stepper.',
   ],
   category: 'inspector',

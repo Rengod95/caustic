@@ -1,52 +1,22 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { gap2Class, subtleEdgeClass, TONES_2, type Tone2, type Variant2 } from '../../lib/common-props.ts';
+import { gap2Class } from '../../lib/common-props.ts';
 
 // Foundation 2.0 (D8). Axes: variant (flush, separated, or a card emphasis solid / subtle / soft / outline / ghost),
-// tone (status only), radius (BlockRadius2: items are containers, no full), shadow (floating only, a card may lift), size
+// radius (BlockRadius2: items are containers, no full), shadow (floating only, a card may lift), size
 // (header row height) and gap (space between items; auto = 8 on cards, none on flush rows).
 // flush and separated are the accordion's own looks. Every card emphasis turns each item into a card with the card corners.
 // Classes are literal names so Tailwind sees them.
 
-/** Card faces by emphasis and tone. The text colour goes with the face; neutral solid is ink. */
-const SOLID: Record<Tone2, string> = {
-  neutral: 'bg-surface-inverse text-text-inverse',
-  success: 'bg-success-solid text-success-on',
-  warning: 'bg-warning-solid text-warning-on',
-  danger: 'bg-danger-solid text-danger-on',
-  info: 'bg-info-solid text-info-on',
-};
-const SUBTLE: Record<Tone2, string> = {
-  neutral: `bg-surface-muted text-text ${subtleEdgeClass.neutral}`,
-  success: `bg-success-wash text-success-text ${subtleEdgeClass.success}`,
-  warning: `bg-warning-wash text-warning-text ${subtleEdgeClass.warning}`,
-  danger: `bg-danger-wash text-danger-text ${subtleEdgeClass.danger}`,
-  info: `bg-info-wash text-info-text ${subtleEdgeClass.info}`,
-};
-const SOFT: Record<Tone2, string> = {
-  neutral: 'bg-surface-muted text-text',
-  success: 'bg-success-wash text-success-text',
-  warning: 'bg-warning-wash text-warning-text',
-  danger: 'bg-danger-wash text-danger-text',
-  info: 'bg-info-wash text-info-text',
-};
-const OUTLINE: Record<Tone2, string> = {
-  neutral: `bg-transparent text-text ${subtleEdgeClass.neutral}`,
-  success: `bg-transparent text-success-text ${subtleEdgeClass.success}`,
-  warning: `bg-transparent text-warning-text ${subtleEdgeClass.warning}`,
-  danger: `bg-transparent text-danger-text ${subtleEdgeClass.danger}`,
-  info: `bg-transparent text-info-text ${subtleEdgeClass.info}`,
-};
-const GHOST: Record<Tone2, string> = {
-  neutral: 'bg-transparent text-text',
-  success: 'bg-transparent text-success-text',
-  warning: 'bg-transparent text-warning-text',
-  danger: 'bg-transparent text-danger-text',
-  info: 'bg-transparent text-info-text',
-};
+/** Card faces by emphasis. The text colour goes with the face; solid is ink. */
+const SOLID = 'bg-surface-inverse text-text-inverse';
+const SUBTLE = 'bg-surface-muted text-text inset-ring inset-ring-border';
+const SOFT = 'bg-surface-muted text-text';
+const OUTLINE = 'bg-transparent text-text inset-ring inset-ring-border';
+const GHOST = 'bg-transparent text-text';
 
-function faces<V extends Variant2>(variant: V, face: Record<Tone2, string>) {
-  return TONES_2.map(tone => ({ variant, tone, className: face[tone] }));
-}
+/** The card header: a 1px transparent border (bg-clip-padding keeps the fill inside the card's edge) and a padding of
+ *  inset-regular-x less that 1px, so the border and the padding together equal the card content's inset-regular-x. */
+const CARD_HEAD = 'rounded-[inherit] border border-transparent bg-clip-padding px-[calc(var(--spacing-inset-regular-x)_-_var(--spacing))] focus-visible:rounded-[inherit]';
 
 const CARD_VARIANTS = ['separated', 'solid', 'subtle', 'soft', 'outline', 'ghost'] as const;
 
@@ -62,7 +32,7 @@ export const accordionVariants = cva('grid w-full', {
 
 /**
  * One item. flush: a bottom hairline. separated: the surface card with a shadow-edge hairline; open, a 1px border ring
- * (only without an elevation). Cards in a face take their tone's text and face (see faces above). The card carries no
+ * (only without an elevation). Each card emphasis takes its own face and text (see the faces above). The card carries no
  * rounding of its own here: the radius comes from the item prop (md on cards, none on flush rows, unless set).
  */
 export const accordionItemVariants = cva('transition-control', {
@@ -70,33 +40,27 @@ export const accordionItemVariants = cva('transition-control', {
     variant: {
       flush: 'border-b border-border-subtle text-text',
       separated: 'bg-surface text-text',
-      solid: '[&_[data-slot=accordion-trigger]]:text-current [&_[data-slot=accordion-content]]:text-current [&_[data-slot=accordion-icon]]:text-current [&_[data-slot=accordion-chevron]]:text-current',
-      subtle: '',
-      soft: '',
-      outline: '',
-      ghost: '',
+      solid: `${SOLID} [&_[data-slot=accordion-trigger]]:text-current [&_[data-slot=accordion-content]]:text-current [&_[data-slot=accordion-icon]]:text-current [&_[data-slot=accordion-chevron]]:text-current`,
+      subtle: SUBTLE,
+      soft: SOFT,
+      outline: OUTLINE,
+      ghost: GHOST,
     },
-    tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' },
     // An elevation replaces the separated hairline (both are box-shadow), so the edge only applies with shadow none.
     shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
   },
   compoundVariants: [
     { variant: 'separated', shadow: 'none', className: 'shadow-edge data-[state=open]:shadow-[0_0_0_1px_var(--cs-color-border)]' },
-    ...faces('solid', SOLID),
-    ...faces('subtle', SUBTLE),
-    ...faces('soft', SOFT),
-    ...faces('outline', OUTLINE),
-    ...faces('ghost', GHOST),
   ],
-  defaultVariants: { variant: 'flush', tone: 'neutral', shadow: 'none' },
+  defaultVariants: { variant: 'flush', shadow: 'none' },
 });
 
-/** Header row; size steps its height and type. Hover fills the row with fill-hover (an overlay, neutral only on the solid card
- *  it is left off) and lifts the chevron to text-secondary (neutral tone only; a tone keeps its graphic chevron). On a card the
- *  row carries the card inset: a 1px transparent border plus 14px padding (= inset-regular-x), with the padding-box clip, so the
- *  fill runs edge to edge inside the card's 1px edge. The corners come from the item through the header; the trigger drops its
- *  bottom border while the item is open so the fill meets the content. */
+/** Header row; size steps its height and type. Hover fills the row with fill-hover (an overlay; the solid card has none) and
+ *  lifts the chevron to text-secondary (not on solid). On a card the row carries the card inset (CARD_HEAD): a 1px transparent
+ *  border and a padding that adds up to inset-regular-x, with the padding-box clip, so the fill runs edge to edge inside the
+ *  card's 1px edge and the header text starts on the same line as the content. The corners come from the item through the
+ *  header; the trigger drops its bottom border while the item is open so the fill meets the content. */
 export const accordionTriggerVariants = cva(
   [
     'group flex w-full cursor-pointer items-center gap-10 rounded-sm text-start font-ui',
@@ -112,31 +76,20 @@ export const accordionTriggerVariants = cva(
       },
       variant: {
         flush: 'px-2 hover:bg-fill-hover',
-        separated: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-fill-hover',
-        solid: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0',
-        subtle: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-fill-hover',
-        soft: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-fill-hover',
-        outline: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-fill-hover',
-        ghost: 'rounded-[inherit] border border-transparent bg-clip-padding px-14 focus-visible:rounded-[inherit] data-[state=open]:border-b-0 hover:bg-fill-hover',
+        separated: `${CARD_HEAD} data-[state=open]:border-b-0 hover:bg-fill-hover`,
+        solid: `${CARD_HEAD} data-[state=open]:border-b-0`,
+        subtle: `${CARD_HEAD} data-[state=open]:border-b-0 hover:bg-fill-hover`,
+        soft: `${CARD_HEAD} data-[state=open]:border-b-0 hover:bg-fill-hover`,
+        outline: `${CARD_HEAD} data-[state=open]:border-b-0 hover:bg-fill-hover`,
+        ghost: `${CARD_HEAD} data-[state=open]:border-b-0 hover:bg-fill-hover`,
       },
     },
     defaultVariants: { size: 'md', variant: 'flush' },
   },
 );
 
-/** Leading icon and trailing chevron: tertiary by default; a status tone colours them with its graphic colour. */
-export const accordionGlyphVariants = cva('shrink-0 group-disabled:text-text-disabled', {
-  variants: {
-    tone: {
-      neutral: 'text-text-tertiary',
-      success: 'text-success',
-      warning: 'text-warning',
-      danger: 'text-danger',
-      info: 'text-info',
-    },
-  },
-  defaultVariants: { tone: 'neutral' },
-});
+/** Leading icon and trailing chevron: tertiary, and disabled with the trigger. */
+export const accordionGlyphClass = 'shrink-0 text-text-tertiary group-disabled:text-text-disabled';
 
 /** h3 header around the trigger: on a card it passes the item's corners down to the trigger, square at the bottom while
  *  the item is open (the content continues below). */

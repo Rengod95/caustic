@@ -9,16 +9,16 @@ const text = 'Add a saved-cards list above the form, max 3, with an "Add card" r
 const photo = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7aa2f7"/><stop offset="1" stop-color="#bb9af7"/></linearGradient></defs><rect width="160" height="160" fill="url(#g)"/><circle cx="56" cy="62" r="18" fill="#fff" fill-opacity=".8"/><path d="M0 130 50 90l40 34 30-24 40 36v30H0z" fill="#1a1b26" fill-opacity=".45"/></svg>')}`;
 const context = (
   <>
-    <ComposerImage src={photo} alt="ref-stripe.png" onRemove={noop} />
-    <ComposerImage src={photo} alt="checkout-ios.png" onRemove={noop} />
-    <Chip size="sm" variant="outline" radius="lg" icon={<Frame />} onRemove={noop}>Checkout / iOS</Chip>
+    <ComposerImage src={photo} alt="ref-pricing.png" onRemove={noop} />
+    <ComposerImage src={photo} alt="checkout-mobile.png" onRemove={noop} />
+    <Chip size="sm" variant="outline" radius="lg" icon={<Frame />} onRemove={noop}>Checkout / Mobile</Chip>
     <Chip size="sm" variant="outline" radius="lg" icon={<FileText />} onRemove={noop}>requirements.pdf</Chip>
   </>
 );
 const actions = <ComposerChip iconStart={<ShieldCheck />}>Ask</ComposerChip>;
 const controls = (
   <>
-    <ComposerChip>Claude Sonnet</ComposerChip>
+    <ComposerChip>Model A</ComposerChip>
     <ComposerChip>High</ComposerChip>
   </>
 );

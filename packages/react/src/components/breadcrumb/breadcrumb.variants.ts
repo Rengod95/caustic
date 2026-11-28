@@ -2,9 +2,9 @@ import { cva } from 'class-variance-authority';
 
 // Common props (lib/common-props.ts); each axis' default is the trail's own look and adds no class:
 //   variant  the face of the whole row (the nav): ghost = no face (own); soft = a muted surface; outline = a 1px border;
-//            solid = a raised bar (surface, hairline and a small shadow; the shadow belongs to this variant, there is no shadow prop).
+//            solid = a raised bar (surface, hairline and a small elevation; the elevation belongs to this variant).
 //   radius   the item corners and, one step up, the row corners (sm).
-//   size     type and padding: xs ui-xs · sm ui-sm · md ui (own) · lg ui-lg.
+//   size     type and padding: xs ui-xs, sm ui-sm, md ui (own), lg ui-lg.
 export const breadcrumbVariants = cva('flex flex-wrap items-center font-ui', {
   variants: {
     variant: {

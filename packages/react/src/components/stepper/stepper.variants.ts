@@ -1,23 +1,16 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
-// The root. tone sets --tone-solid: the colour of the busy glint and the default particles. neutral is ink (surface-inverse,
-// the 2.0 emphasis); the status tones take their solid. size steps the whole step, not only its type:
+// The root. --stepper-solid is the colour of the busy glint and the default particles: ink (surface-inverse, the 2.0 emphasis).
+// size steps the whole step, not only its type:
 //   --stepper-line   the line height of the name, which the marks and the vertical separator groove centre on
 //   --stepper-rail   the height of the major groove (the separator); a fine groove is half of it
 //   --stepper-glyph  the check, cross and dash
 //   --stepper-live   the live mark box (the default particles scale to it from their 14px drawing)
-//   --stepper-vgap-auto the space between steps of a column when stepGap is unset (12 · 16 · 24 · 32; a horizontal row has none)
+//   --stepper-vgap-auto the space between steps of a column when stepGap is unset (12, 16, 24, 32; a horizontal row has none)
 //   --stepper-head-gap  the space from the rail to the head (horizontal) and from the mark to the name
 // The name's type steps with it: xs caption 11/16, sm small 12/18, md body 13/20, lg prose 15/24.
-export const stepperVariants = cva('w-full text-start', {
+export const stepperVariants = cva('w-full text-start [--stepper-solid:var(--cs-color-surface-inverse)]', {
   variants: {
-    tone: {
-      neutral: '[--tone-solid:var(--cs-color-surface-inverse)]',
-      success: '[--tone-solid:var(--cs-color-success-solid)]',
-      warning: '[--tone-solid:var(--cs-color-warning-solid)]',
-      danger: '[--tone-solid:var(--cs-color-danger-solid)]',
-      info: '[--tone-solid:var(--cs-color-info-solid)]',
-    },
     size: {
       xs: '[--stepper-line:16px] [--stepper-rail:10px] [--stepper-groove:5px] [--stepper-glyph:10px] [--stepper-live:12px] [--stepper-live-scale:0.857] [--stepper-vgap-auto:12px] [--stepper-head-gap:6px]',
       sm: '[--stepper-line:18px] [--stepper-rail:12px] [--stepper-groove:6px] [--stepper-glyph:12px] [--stepper-live:14px] [--stepper-live-scale:1] [--stepper-vgap-auto:16px] [--stepper-head-gap:6px]',
@@ -25,8 +18,8 @@ export const stepperVariants = cva('w-full text-start', {
       lg: '[--stepper-line:24px] [--stepper-rail:16px] [--stepper-groove:8px] [--stepper-glyph:16px] [--stepper-live:20px] [--stepper-live-scale:1.429] [--stepper-vgap-auto:32px] [--stepper-head-gap:10px]',
     },
     // The space between steps. auto keeps the size's own (a vertical column; a horizontal row has none). A set value
-    // spaces the columns of a row (--stepper-gap: 0 · 4 · 8 · 12 · 16 · 24) and the steps of a column (--stepper-vgap: 0 · 8 · 12 ·
-    // 16 · 24 · 32): a column carries a text block under each mark, so it needs more air than a row of columns.
+    // spaces the columns of a row (--stepper-gap: 0, 4, 8, 12, 16, 24) and the steps of a column (--stepper-vgap: 0, 8, 12,
+    // 16, 24, 32): a column carries a text block under each mark, so it needs more air than a row of columns.
     stepGap: {
       auto: '',
       none: '[--stepper-gap:0px] [--stepper-vgap:0px]',
@@ -37,7 +30,7 @@ export const stepperVariants = cva('w-full text-start', {
       xl: '[--stepper-gap:var(--cs-gap-xl)] [--stepper-vgap:32px]',
     },
   },
-  defaultVariants: { tone: 'neutral', size: 'md', stepGap: 'auto' },
+  defaultVariants: { size: 'md', stepGap: 'auto' },
 });
 
 /** The step list: a row of equal columns (horizontal) or a column (max-width 420). */
@@ -66,9 +59,9 @@ export const stepperItem = cva('relative min-w-0', {
 /** The head of a step: mark and text, a head gap apart, 8px clear of the next rail (horizontal). */
 export const stepperHeadClass = 'flex w-full min-w-0 items-start text-start gap-(--stepper-head-gap) pe-8';
 
-// The Fresnel groove rail (owner 2026-11-13, dzV2 round 2): a lens profile unrolled. Each step is one run of fine grooves
+// The groove rail (owner 2026-11-13, dzV2 round 2): a lens profile unrolled. Each step is one run of fine grooves
 // (1px wide, half the rail high, full radius) whose spacing tightens toward the next step (about 2:1 from first to last, like the
-// rings of a Fresnel lens toward its rim), opened by a major groove that is the separator. Light fills the grooves: done steps are
+// rings of an optical lens toward its rim), opened by a major groove that is the separator. Light fills the grooves: done steps are
 // lit, the current step glows dim and, while busy, a glint runs through its grooves toward the next step; a failed step's light
 // stops a third of the way in (danger); skipped steps keep every other groove, 2px tall.
 export const stepperRail = cva('block', {
@@ -102,7 +95,7 @@ export const stepperGroove = cva('absolute rounded-full transition-colors durati
       lit: 'bg-(--stepper-lit)',
       dim: 'bg-text-tertiary',
       rest: 'bg-border-strong',
-      glint: 'animate-glint bg-(--tone-solid) [animation-delay:var(--delay)]',
+      glint: 'animate-glint bg-(--stepper-solid) [animation-delay:var(--delay)]',
       danger: 'bg-danger-solid',
     },
     skipped: { true: '', false: '' },
@@ -115,7 +108,7 @@ export const stepperGroove = cva('absolute rounded-full transition-colors durati
 });
 
 // The mark before the name, on the name's line (--stepper-line high):
-//   upcoming  the two-digit index, mono, text-tertiary (tabular)
+//   upcoming  the two-digit index, text-tertiary (tabular)
 //   current   the live mark: the app's own (live prop) or the default particle orb; still unless busy
 //   done      a check stroke, text-secondary
 //   failed    a cross stroke, danger-text
@@ -125,7 +118,7 @@ export const stepperMark = cva('relative grid h-(--stepper-line) min-w-(--steppe
     status: {
       done: 'text-text-secondary',
       current: 'w-(--stepper-live)',
-      upcoming: 'font-mono text-text-tertiary tabular-nums',
+      upcoming: 'text-text-tertiary tabular-nums',
       failed: 'text-danger-text',
       skipped: 'text-text-tertiary',
     },

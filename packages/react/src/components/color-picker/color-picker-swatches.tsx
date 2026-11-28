@@ -12,11 +12,11 @@ export interface SwatchItem {
   color: string;
   /** Accessible name; token labels should say so ("accent token"). */
   label: string;
-  /** Token swatch: carries the accent dot. */
+  /** Token swatch: carries the token dot. */
   token?: boolean;
 }
 
-export interface ColorPickerSwatchesProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'children'>, CommonProps {
+export interface ColorPickerSwatchesProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'children'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
   items: SwatchItem[];
   /** Controlled id of the picked swatch. */
   value?: string;
@@ -28,9 +28,9 @@ export interface ColorPickerSwatchesProps extends Omit<ComponentProps<'div'>, 'd
 
 /**
  * ColorPicker.Swatches: a radio group of equal palette swatches; the checked one carries a bare check over the colour
- * (no ring), token swatches carry an accent dot. ColorPicker renders it in the swatches section; it also works on its own.
+ * (no ring), token swatches carry a token dot. ColorPicker renders it in the swatches section; it also works on its own.
  */
-export function ColorPickerSwatches({ items, value, defaultValue = '', onValueChange, columns = 9, tone, variant, radius, shadow, size, className, style, onKeyDown, ...props }: ColorPickerSwatchesProps) {
+export function ColorPickerSwatches({ items, value, defaultValue = '', onValueChange, columns = 9, variant, radius, size, className, style, onKeyDown, ...props }: ColorPickerSwatchesProps) {
   const [current, setCurrent] = useControllableState<string>({ value, defaultValue, onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
   const tabbable = items.some(i => i.id === current) ? current : items[0]?.id;
@@ -50,7 +50,7 @@ export function ColorPickerSwatches({ items, value, defaultValue = '', onValueCh
   return (
     <div
       ref={ref} role="radiogroup" data-slot="color-picker-swatches" onKeyDown={keyDown}
-      className={cn(colorPickerSwatchesVariants({ swatchTone: tone, swatchVariant: variant, swatchGap: size, swatchShadow: shadow }), className)}
+      className={cn(colorPickerSwatchesVariants({ swatchVariant: variant, swatchGap: size }), className)}
       style={{ ...style, '--swatch-cols': `repeat(${columns}, minmax(0, 1fr))` } as CSSProperties}
       {...props}
     >

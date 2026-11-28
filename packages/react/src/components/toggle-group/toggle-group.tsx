@@ -2,7 +2,7 @@
 import * as G from '@radix-ui/react-toggle-group';
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Size2, Variant2 } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useIndicator } from '../../hooks/use-indicator.ts';
@@ -14,7 +14,7 @@ type ToggleVariant = Exclude<Variant2, 'subtle'>;
 /** Control heights of the items: 2.0 sizes without xl. */
 export type ToggleGroupSize = Exclude<Size2, 'xl'>;
 
-const ItemCtx = createContext<{ tone?: Tone2 | undefined; size?: ToggleGroupSize | undefined; current?: string | string[] | undefined }>({});
+const ItemCtx = createContext<{ size?: ToggleGroupSize | undefined; current?: string | string[] | undefined }>({});
 
 /** The snappy duration in ms (--cs-duration-snappy, read from the stylesheet; 210 when none defines it). */
 function snappyMs(): number {
@@ -26,8 +26,6 @@ function snappyMs(): number {
 type Common = Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'dir'> & {
   /** Track: soft (default, inset fill with a hairline), outline, solid or ghost. */
   variant?: ToggleVariant | undefined;
-  /** Status colour of the on item's icon. Default neutral. */
-  tone?: Tone2 | undefined;
   /** Track corner. Default: the component's own corner. */
   radius?: BlockRadius2 | undefined;
   /** Control height of the items: xs, sm, md (default) or lg. */
@@ -47,7 +45,7 @@ export type ToggleGroupProps = Common & {
 
 /** A row of icon toggles in an inset track. Compose with ToggleGroupItem. It holds state only; a row of plain actions is a ButtonGroup. */
 export function ToggleGroup({
-  type = 'multiple', value, defaultValue, onValueChange, tone, variant, radius, size, orientation = 'horizontal', disabled, className, children, ...props
+  type = 'multiple', value, defaultValue, onValueChange, variant, radius, size, orientation = 'horizontal', disabled, className, children, ...props
 }: ToggleGroupProps) {
   const [current, setCurrent] = useControllableState<string | string[]>({
     value, defaultValue: defaultValue ?? (type === 'single' ? '' : []), onChange: onValueChange,
@@ -86,7 +84,7 @@ export function ToggleGroup({
       style={{ '--thumb-x': `${box.x}px`, '--thumb-y': `${box.y}px`, '--thumb-w': `${box.w}px`, '--thumb-h': `${box.h}px`, '--thumb-r': box.r } as CSSProperties}
     />
   );
-  const items = <ItemCtx.Provider value={{ tone, size, current }}>{thumb}{children}</ItemCtx.Provider>;
+  const items = <ItemCtx.Provider value={{ size, current }}>{thumb}{children}</ItemCtx.Provider>;
   if (single) {
     // Radix lets the on item turn off (value ''); a single group keeps one item on.
     return <G.Root data-slot="toggle-group" role="group" type="single" value={current as string} onValueChange={(v: string) => { if (v !== '') setCurrent(v); }} {...common}>{items}</G.Root>;
@@ -111,7 +109,7 @@ export function ToggleGroupItem({ icon, label, value, className, children, ...pr
       // Stated here as well as by Radix: a Tooltip trigger would otherwise write its own data-state (closed / open) onto the item.
       data-state={on ? 'on' : 'off'}
       {...(label !== undefined ? { 'aria-label': label } : {})}
-      className={cn(toggleGroupItem({ tone: look.tone, size: look.size }), className)}
+      className={cn(toggleGroupItem({ size: look.size }), className)}
       {...props}
     >
       {icon != null && <span data-slot="toggle-group-icon" aria-hidden className="inline-grid size-icon-sm place-items-center [&_svg]:size-icon-sm">{icon}</span>}

@@ -9,7 +9,7 @@ export default defineRecipe({
       placement: 'start',
       purpose: 'Sessions grouped by day, with run status, plus the checkpoints of the session.',
       roles: ['navigation.local', 'display.change', 'action.icon'],
-      suggested: ['side-panel', 'list-navigation', 'timeline', 'icon-button'],
+      suggested: ['side-panel', 'nav-list', 'timeline', 'icon-button'],
     },
     {
       placement: 'stage',

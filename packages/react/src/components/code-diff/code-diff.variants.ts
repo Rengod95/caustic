@@ -1,9 +1,9 @@
 import { cva } from 'class-variance-authority';
 
-// The card: clipped, mono voice (P4). variant is the card emphasis and has two values: outline (the default) is the surface with
-// a 1px inset border-subtle edge; ghost has neither fill nor edge. The card has no tone. radius is the card corner
-// (BlockRadius2, md by default). size steps the line height and the code type. The diff tints are status washes: success for
-// added, danger for removed, the sign in the matching text colour. Radius and shadow are applied by CodeDiff after these classes.
+// The card: clipped, code voice. variant is the card emphasis and has two values: outline (the default) is the surface with
+// a 1px inset border-subtle edge; ghost has neither fill nor edge. The card takes no status colour of its own. radius is the
+// card corner (BlockRadius2, md by default). size steps the line height and the code type. The diff tints are status washes:
+// success for added, danger for removed, the sign in the matching text colour. Radius is a variant too.
 export const codeDiffVariants = cva('m-0 max-w-full min-w-0 overflow-hidden font-mono text-text', {
   variants: {
     variant: {
@@ -18,7 +18,7 @@ export const codeDiffVariants = cva('m-0 max-w-full min-w-0 overflow-hidden font
 
 /** The header: a raised control band (surface.raised over the hairline) so the file name and review actions read apart from
  *  the code. One fixed-height line, never wrapped: the file name, the counts and the actions are centred on it, the file
- *  name truncates first, and the actions sit together at the end (the Fresnel review file strip: path and counts on the
+ *  name truncates first, and the actions sit together at the end (a review file strip: path and counts on the
  *  left, actions on the right). Its fill would cover the card's inset edge, so it redraws that edge on its top and sides
  *  (--code-diff-edge, set by the card) and inherits the card's top corners. */
 export const codeDiffHeader = cva([

@@ -31,8 +31,6 @@ export interface ChipProps extends Omit<ComponentProps<'button'>, 'children' | '
   icon?: ReactNode;
   /** Leading status dot (in the text color). With live it is the live orb of a running item. */
   dot?: boolean;
-  /** A token or file name: the label is in the mono face (the tag-scale size stays) and the leading icon dims like the token form. */
-  mono?: boolean;
   /** A running item: the label shimmers, the root is aria-busy, and a dot becomes the live orb. */
   live?: boolean;
   /** Trailing count, inside the chip (a filter with a number). */
@@ -55,7 +53,7 @@ function toSize(size: ChipSize | undefined): ChipSize {
 
 /** The one chip: filter, quick option, toggle or removable reference. A button only when interactive. */
 export function Chip({
-  variant, tone, category, radius, size, icon, dot = false, mono = false, live = false, count, pressed, defaultPressed,
+  variant, tone, category, radius, size, icon, dot = false, live = false, count, pressed, defaultPressed,
   onPressedChange, onRemove, removeLabel = 'Remove', className, children, onClick, ...props
 }: ChipProps) {
   const toggle = pressed !== undefined || defaultPressed !== undefined;
@@ -78,14 +76,14 @@ export function Chip({
     <>
       {/* The on state is carried by aria-pressed and this check, never by the fill alone. */}
       {toggle && on ? <span data-slot="chip-check" aria-hidden className={chipCheckVariants({ size: sz })}><Check aria-hidden /></span> : null}
-      {icon ? <span data-slot="chip-icon" aria-hidden className={chipIconVariants({ size: sz, token, mono })}>{icon}</span> : null}
+      {icon ? <span data-slot="chip-icon" aria-hidden className={chipIconVariants({ size: sz, token })}>{icon}</span> : null}
       {dot ? (
         <span data-slot="chip-dot" aria-hidden className="inline-flex size-icon-xs shrink-0 items-center justify-center">
-          {/* A running item moves: the live orb. Otherwise the still mark (D6). */}
+          {/* A running item moves: the live orb. Otherwise the still mark. */}
           {live ? <DotOrb state="working" tone="current" kind="progress" size={12} /> : <DotOrb state="listening" tone="current" kind="mark" size={12} live={false} />}
         </span>
       ) : null}
-      <span data-slot="chip-label" className={chipLabelVariants({ mono, live })}>{children}</span>
+      <span data-slot="chip-label" className={chipLabelVariants({ live })}>{children}</span>
       {count !== undefined && count !== null ? <span data-slot="chip-count" className={chipCountVariants()}>{count}</span> : null}
       {removable ? (
         <button

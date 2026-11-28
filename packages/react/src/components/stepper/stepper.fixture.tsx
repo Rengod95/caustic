@@ -3,12 +3,12 @@ import { Stepper, type StepperProps } from './stepper.tsx';
 
 const horizontal = [
   { label: 'Brief', description: 'Done' },
-  { label: 'Theme', description: 'Lagoon' },
+  { label: 'Theme', description: 'Harbor' },
   { label: 'Screens', description: 'In progress' },
   { label: 'Review', description: 'Next' },
 ];
 const vertical = [
-  { label: 'Connect a provider', description: 'Anthropic connected.' },
+  { label: 'Connect a provider', description: 'Provider connected.' },
   { label: 'Pick a starting theme', description: 'Choose from 128 themes or generate one from a prompt.' },
   { label: 'Describe your first screen', description: 'The agent drafts it; you review every change.' },
 ];

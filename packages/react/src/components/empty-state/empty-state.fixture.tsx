@@ -48,7 +48,7 @@ export default defineFixture({
         ]}
       />
     ),
-    // The former agent preset (was CanvasEmpty): the same region with the dashed outline and the bare icon, no orb or serif.
+    // A canvas prompt: the same region with the dashed outline and the bare icon, no orb or serif.
     'canvas-empty-empty-canvas': () => (
       <EmptyState
         variant="dashed" icon={<PenTool />}
@@ -62,12 +62,12 @@ export default defineFixture({
         )}
       />
     ),
-    // The former agent preset with media in place of the icon and three action objects on the ladder.
+    // A canvas prompt with media in place of the icon and three action objects on the ladder.
     'canvas-empty-empty-canvas-media': () => (
       <EmptyState
         variant="dashed" media={<><Frame /><PenTool /><LayoutTemplate /></>}
         title="Start from a frame"
-        description="Draw a frame, drop an image, or let Caustic lay out a first screen."
+        description="Draw a frame, drop an image, or let the agent lay out a first screen."
         actions={[
           { label: 'Describe a screen', icon: <WandSparkles /> },
           { label: 'Import image', icon: <ImagePlus /> },
@@ -75,7 +75,7 @@ export default defineFixture({
         ]}
       />
     ),
-    // The plain default, as Fresnel draws it (size sm, no outline): a toned icon, title, description and two actions.
+    // The plain default at size sm (no outline): a toned icon, title, description and two actions.
     'empty-state-mixed': () => (
       <EmptyState
         size="sm" tone="info"

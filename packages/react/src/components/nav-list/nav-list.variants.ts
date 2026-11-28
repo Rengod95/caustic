@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority';
 import { gap2Class, radius2Class, subtleEdgeClass } from '../../lib/common-props.ts';
 import { optionRowSize } from '../menu/menu.variants.ts';
 
-// Foundation 2.0 (D8). Rows take the option row scale (optionRowSize, shared with Menu and Select): xs 32 · sm 36 · md 40 ·
+// Rows take the option row scale (optionRowSize, shared with Menu and Select): xs 32, sm 36, md 40,
 // lg 44. The landmark publishes the row's inline padding, gap and icon width per size (--nav-pad, --nav-gap, --nav-icon), so
 // a nested list indents to the parent label and its guide sits under the parent icon at every size.
 
@@ -12,7 +12,7 @@ import { optionRowSize } from '../menu/menu.variants.ts';
  * session-list). size sets the row scale and publishes the item icon width and inline padding (--nav-icon, --nav-pad,
  * --nav-gap), which place the nesting guides.
  */
-export const listNavigationVariants = cva('grid w-full gap-2', {
+export const navListVariants = cva('grid w-full gap-2', {
   variants: {
     kind: { navigation: '', pages: '', sessions: '' },
     size: {
@@ -26,17 +26,17 @@ export const listNavigationVariants = cva('grid w-full gap-2', {
 });
 
 /** Radius of the landmark (BlockRadius2); unset = none: the items sit on the sidebar. */
-export const listNavigationFrameVariants = cva('', {
+export const navListFrameVariants = cva('', {
   variants: { radius: radius2Class },
   defaultVariants: { radius: 'none' },
 });
 
 /**
  * Section heading. navigation and sessions: it starts 2px before the rows' icons and ends on the row's end padding, so the
- * rows read as sitting one step inside the heading (owner 2026-10-28). pages (was page-list): the small "Pages" title row,
+ * rows read as sitting one step inside the heading. pages (was page-list): the small "Pages" title row,
  * 11px / 600 tertiary, no padding, the add button at the end with an 8px gap.
  */
-export const listNavigationHeading = cva('flex items-center justify-between', {
+export const navListHeading = cva('flex items-center justify-between', {
   variants: {
     kind: {
       navigation: 'pb-4 pt-12 ps-[calc(var(--nav-pad)-2px)] pe-[var(--nav-pad)] font-ui text-caption font-medium uppercase text-text-tertiary',
@@ -49,11 +49,11 @@ export const listNavigationHeading = cva('flex items-center justify-between', {
 
 /**
  * The heading action wrapper. The IconButton xs box is 24 around a 14 glyph, so with the box on the row's end padding the
- * glyph would sit 5px inside the counts and chevrons (owner 2026-10-28). The wrapper pulls the box out by that 5px,
+ * glyph would sit 5px inside the counts and chevrons. The wrapper pulls the box out by that 5px,
  * (control-sm − icon-sm) / 2, so the glyph's end edge lands on the item column; the hit area is unchanged.
  * pages keeps page-list's header: the button box ends on the column edge.
  */
-export const listNavigationHeadingAction = cva('flex items-center', {
+export const navListHeadingAction = cva('flex items-center', {
   variants: {
     kind: {
       navigation: '-me-[calc((var(--cs-control-sm)-var(--cs-icon-sm))/2)]',
@@ -65,7 +65,7 @@ export const listNavigationHeadingAction = cva('flex items-center', {
 });
 
 /** A run of items. gap sets the space between them; auto keeps today's spacing per kind (2px; sessions 1px). */
-export const listNavigationGroup = cva('m-0 grid list-none p-0', {
+export const navListGroup = cva('m-0 grid list-none p-0', {
   variants: {
     kind: { navigation: '', pages: '', sessions: '' },
     gap: gap2Class,
@@ -82,7 +82,7 @@ export const listNavigationGroup = cva('m-0 grid list-none p-0', {
  * The current page is the segment thumb (surface-raised with a 1px border edge, as the selected segment of a segmented
  * control). Under the pointer the thumb keeps its face and takes the fill-hover overlay; focus keeps the edge.
  */
-export const listNavigationLink = cva(
+export const navListLink = cva(
   [
     'group flex w-full cursor-pointer items-center text-start font-ui no-underline outline-none ease-out',
     'hover:bg-fill-hover',
@@ -119,7 +119,7 @@ export const listNavigationLink = cva(
 );
 
 /** Leading glyph: 14 (xs), 16 (sm, md), 20 (lg) in the row colour. pages: the 14px file icon in text-tertiary at every size. */
-export const listNavigationIcon = cva('inline-grid shrink-0 place-items-center [&_svg]:size-full', {
+export const navListIcon = cva('inline-grid shrink-0 place-items-center [&_svg]:size-full', {
   variants: {
     kind: { navigation: '', pages: 'size-icon-sm text-text-tertiary', sessions: '' },
     size: { xs: '', sm: '', md: '', lg: '' },
@@ -133,41 +133,40 @@ export const listNavigationIcon = cva('inline-grid shrink-0 place-items-center [
 });
 
 /** Any leading node (an avatar, a custom mark): centred, never shrinks, sized by its content. */
-export const listNavigationLeading = cva('inline-grid shrink-0 place-items-center');
+export const navListLeading = cva('inline-grid shrink-0 place-items-center');
 
-/** Item text; fills the row so the meta and count sit at the end. The running session reads first (medium, proposal C). */
-export const listNavigationLabel = cva('min-w-0 flex-1 truncate', {
+/** Item text; fills the row so the meta and count sit at the end. The running session reads first (medium weight). */
+export const navListLabel = cva('min-w-0 flex-1 truncate', {
   variants: { status: { running: 'font-medium', review: '', failed: '', done: '' } },
 });
 
 /** Meta: trailing time or status word (session "now", "2h"), caption tertiary. */
-export const listNavigationMeta = cva('shrink-0 text-caption text-text-tertiary');
+export const navListMeta = cva('shrink-0 text-caption text-text-tertiary');
 
-/** Status column (was session-list): a 16px box; colour carries the status (the small dot is a graphic mark, the tone solid). */
-export const listNavigationStatus = cva('grid size-icon-md shrink-0 place-items-center', {
+/** Status column (was session-list): a 16px box; colour carries the status (the small dot is a graphic mark, filled in the status colour). */
+export const navListStatus = cva('grid size-icon-md shrink-0 place-items-center', {
   variants: {
     status: { running: 'text-text-tertiary', review: 'text-info', failed: 'text-danger', done: 'text-text-tertiary' },
   },
 });
 
-/** The spectrum orb exists only while the agent works on the row (status running, P2). */
-export const listNavigationOrb = cva('', { variants: { status: { running: 'orb orb-sm', review: '', failed: '', done: '' } } });
+/** The spectrum orb exists only while the agent works on the row (status running). */
+export const navListOrb = cva('', { variants: { status: { running: 'orb orb-sm', review: '', failed: '', done: '' } } });
 
-export const listNavigationDot = cva('size-radio-dot rounded-full bg-current');
+export const navListDot = cva('size-radio-dot rounded-full bg-current');
 
-/** Done check: icon-sm with a heavier stroke (2.5, owner 2026-10-28) so it holds its own next to the dots and the orb. */
-export const listNavigationCheck = cva('size-icon-sm animate-pop stroke-[2.5]');
+/** Done check: icon-sm with a heavier stroke (2.5) so it holds its own next to the dots and the orb. */
+export const navListCheck = cva('size-icon-sm animate-pop stroke-[2.5]');
 
 /**
- * The count. A hot count is a pill whose emphasis is the variant and whose colour is the tone (D8 2-1): solid = the tone
- * solid face with the on text (neutral: surface-inverse with text-inverse, ink); subtle = the soft face with a 1px inside
- * edge; soft = the wash face with the tone text; outline = a 1px tone edge; ghost = the tone text alone.
- * A plain count is text-tertiary in every tone.
- * pages (was page-list, owner 2026-10-28 B): the frame count is caption tertiary and shows only on the current page, under the
+ * The count. A hot count is a pill whose emphasis is the variant, in ink: solid = surface-inverse with text-inverse; subtle =
+ * the muted face with a 1px inside edge; soft = the muted face; outline = a 1px edge with secondary text; ghost = secondary
+ * text alone. A plain count is text-tertiary.
+ * pages (was page-list): the frame count is caption tertiary and shows only on the current page, under the
  * pointer and while the row has keyboard focus; on devices without hover it stays visible. Hidden by opacity, so it stays
  * in the row's accessible name.
  */
-export const listNavigationCount = cva('ms-auto shrink-0 font-ui', {
+export const navListCount = cva('ms-auto shrink-0 font-ui', {
   variants: {
     hot: { true: 'grid h-control-compact-xs min-w-control-compact-xs place-items-center rounded-full px-6 font-semibold', false: '' },
     kind: {
@@ -175,7 +174,6 @@ export const listNavigationCount = cva('ms-auto shrink-0 font-ui', {
       pages: 'text-caption',
       sessions: 'text-caption tabular-nums',
     },
-    tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
   },
   compoundVariants: [
@@ -187,50 +185,25 @@ export const listNavigationCount = cva('ms-auto shrink-0 font-ui', {
         'group-hover:opacity-100 group-focus-visible:opacity-100 group-aria-[current=page]:opacity-100 [@media(hover:none)]:opacity-100',
       ],
     },
-    // neutral (ink)
-    { hot: true, variant: 'solid', tone: 'neutral', className: 'bg-surface-inverse text-text-inverse' },
-    { hot: true, variant: 'subtle', tone: 'neutral', className: ['bg-surface-muted text-text', subtleEdgeClass.neutral] },
-    { hot: true, variant: 'soft', tone: 'neutral', className: 'bg-surface-muted text-text' },
-    { hot: true, variant: 'outline', tone: 'neutral', className: ['text-text-secondary', subtleEdgeClass.neutral] },
-    { hot: true, variant: 'ghost', tone: 'neutral', className: 'text-text-secondary' },
-    // solid × tone
-    { hot: true, variant: 'solid', tone: 'success', className: 'bg-success-solid text-success-on' },
-    { hot: true, variant: 'solid', tone: 'warning', className: 'bg-warning-solid text-warning-on' },
-    { hot: true, variant: 'solid', tone: 'danger', className: 'bg-danger-solid text-danger-on' },
-    { hot: true, variant: 'solid', tone: 'info', className: 'bg-info-solid text-info-on' },
-    // subtle × tone
-    { hot: true, variant: 'subtle', tone: 'success', className: ['bg-success-wash text-success-text', subtleEdgeClass.success] },
-    { hot: true, variant: 'subtle', tone: 'warning', className: ['bg-warning-wash text-warning-text', subtleEdgeClass.warning] },
-    { hot: true, variant: 'subtle', tone: 'danger', className: ['bg-danger-wash text-danger-text', subtleEdgeClass.danger] },
-    { hot: true, variant: 'subtle', tone: 'info', className: ['bg-info-wash text-info-text', subtleEdgeClass.info] },
-    // soft × tone
-    { hot: true, variant: 'soft', tone: 'success', className: 'bg-success-wash text-success-text' },
-    { hot: true, variant: 'soft', tone: 'warning', className: 'bg-warning-wash text-warning-text' },
-    { hot: true, variant: 'soft', tone: 'danger', className: 'bg-danger-wash text-danger-text' },
-    { hot: true, variant: 'soft', tone: 'info', className: 'bg-info-wash text-info-text' },
-    // outline × tone
-    { hot: true, variant: 'outline', tone: 'success', className: ['text-success-text', subtleEdgeClass.success] },
-    { hot: true, variant: 'outline', tone: 'warning', className: ['text-warning-text', subtleEdgeClass.warning] },
-    { hot: true, variant: 'outline', tone: 'danger', className: ['text-danger-text', subtleEdgeClass.danger] },
-    { hot: true, variant: 'outline', tone: 'info', className: ['text-info-text', subtleEdgeClass.info] },
-    // ghost × tone
-    { hot: true, variant: 'ghost', tone: 'success', className: 'text-success-text' },
-    { hot: true, variant: 'ghost', tone: 'warning', className: 'text-warning-text' },
-    { hot: true, variant: 'ghost', tone: 'danger', className: 'text-danger-text' },
-    { hot: true, variant: 'ghost', tone: 'info', className: 'text-info-text' },
+    // The hot count is in ink: the landmark has one look, so no status colour is set here.
+    { hot: true, variant: 'solid', className: 'bg-surface-inverse text-text-inverse' },
+    { hot: true, variant: 'subtle', className: ['bg-surface-muted text-text', subtleEdgeClass.neutral] },
+    { hot: true, variant: 'soft', className: 'bg-surface-muted text-text' },
+    { hot: true, variant: 'outline', className: ['text-text-secondary', subtleEdgeClass.neutral] },
+    { hot: true, variant: 'ghost', className: 'text-text-secondary' },
   ],
-  defaultVariants: { hot: false, kind: 'navigation', tone: 'neutral', variant: 'solid' },
+  defaultVariants: { hot: false, kind: 'navigation', variant: 'solid' },
 });
 
-export const listNavigationChevron = cva('ms-auto size-icon-sm shrink-0 text-text-tertiary transition-[rotate] duration-base ease-out data-[expanded=true]:rotate-90');
+export const navListChevron = cva('ms-auto size-icon-sm shrink-0 text-text-tertiary transition-[rotate] duration-base ease-out data-[expanded=true]:rotate-90');
 
 /**
- * A nested list. Up to three levels (owner 2026-10-28): depth 2 under a top-level item, depth 3 under a sub-item. Each draws
+ * A nested list. Up to three levels: depth 2 under a top-level item, depth 3 under a sub-item. Each draws
  * a 1px guide down its whole height in text-secondary. Depth 2 starts one tree indent before the parent label (the row's
  * padding + gap + icon, less the tree indent), so its rows' text lands under the parent label; its guide sits under the
  * centre of the parent icon. Depth 3 rows start one tree indent further, and its guide 4px before them.
  */
-export const listNavigationSub = cva(
+export const navListSub = cva(
   'relative mx-0 mb-0 mt-2 grid list-none gap-2 py-0 pe-0 before:pointer-events-none before:absolute before:inset-y-0 before:w-px before:bg-text-secondary',
   {
     variants: {
@@ -244,10 +217,10 @@ export const listNavigationSub = cva(
 );
 
 /**
- * A nested link keeps its own scale (24 · 28 · 30 · 32, not the option row scale): text-secondary, the same current thumb
+ * A nested link keeps its own scale (24, 28, 30, 32, not the option row scale): text-secondary, the same current thumb
  * and fill-hover as a top-level link. The row begins at its list's start padding, right of the guides.
  */
-export const listNavigationSubLink = cva(
+export const navListSubLink = cva(
   [
     'flex w-full cursor-pointer items-center gap-10 rounded-md pe-10 text-start font-ui text-text-secondary no-underline outline-none',
     'transition-control',

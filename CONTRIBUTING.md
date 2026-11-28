@@ -8,7 +8,7 @@ This guide is written for agents (and people) adding or fixing components. The d
 
 Implementation follows these sources; it never leads them. The gateway (`pnpm gate`) is how that is enforced.
 
-Two documents say what the sources mean. [FOUNDATION.md](FOUNDATION.md) is the design language: the values and the shared prop vocabulary. [PRINCIPLES.md](PRINCIPLES.md) is written first for people and agents who build product UI with Caustic: how to find, choose, check and compose components (sections 1 to 6). Its section 7 holds the building rules for contributors (B1 to B22) and their checklist. Before writing a component, read section 2 (the classification and the two layers, primitive and composite), section 4.2 (which layer carries which style axes) and section 7; run the checklist (7.5) before you hand it back. If this guide, FOUNDATION and PRINCIPLES disagree, stop and report it; do not pick one.
+Two documents say what the sources mean. [FOUNDATION.md](FOUNDATION.md) is the design language: the values and the shared prop vocabulary. [PRINCIPLES.md](PRINCIPLES.md) is written first for people and agents who build product UI with Caustic: how to find, choose, check and compose components (sections 1 to 6). Its section 7 holds the building rules for contributors (B1 to B27) and their checklist. Before writing a component, read section 2 (the classification and the two tiers, primitive and composite), section 4.2 (which tier carries which style axes) and section 7; run the checklist (7.5) before you hand it back. If this guide, FOUNDATION and PRINCIPLES disagree, stop and report it; do not pick one.
 
 ## Roles
 
@@ -41,11 +41,11 @@ The registries are generated; do not edit them. Run `pnpm registry` after adding
 
 - **React 19.** `ref` is a regular prop; no `forwardRef`. Extend `ComponentProps<'el'>` (omit conflicting keys) and spread `...props` last onto the root.
 - **Slots.** Every spec slot is rendered with `data-slot`. The root carries `data-slot="<id>"`, and other slots carry `data-slot="<id>-<slot>"`. Expose variant state as `data-*` attributes where the spec names them, for example `data-tone` or `data-state`.
-- **Props.** Keep only the axes the component's layer carries (PRINCIPLES section 4.2). In short:
+- **Props.** Keep only the axes the component's tier carries (PRINCIPLES section 4.2). In short:
   - A primitive with a face (button, input, select, badge, chip and the like) supports the whole shared `variant` set: `solid`, `subtle`, `soft`, `outline`, `ghost`. Leave a value out only when it cannot be drawn differently on that component, and say why in the spec.
   - A composite (card, composer, date picker, property editors and the like) has one default design and no `variant` axis. Do not fold several designs into one component.
-  - `tone` only on components that report status (the feedback components and `badge`). A status that belongs to one row is a prop of that row, not a tone on the container. Whether controls keep a `tone` for a danger look is undecided (PLAN-release.md, decision 3).
-  - `shadow` only on components that float (popover, menu, dialog, sheet, toast, floating-bar).
+  - `tone` only on the status components alert, toast, badge, progress, empty-state, loading-indicator, agent-request, avatar, and kbd, and on the controls button, icon-button, chip, checkbox, switch, slider, and radio-group. A status that belongs to one row is a prop of that row, not a tone on the container.
+  - `shadow` only on floating components (dialog, popover, menu, toast, floating-bar, date-picker, sheet, tooltip, canvas-comment, and the popups of select, combobox and color-picker) and on card and surface components (side-panel, card, well-card, choice-tiles, theme-gallery, property-stack, stack-row, calendar, agent-request, and accordion). Controls, editors, and canvas markers have no shadow prop.
   - `radius` takes the radius token names only: `none`, `xs`, `sm`, `md`, `lg`, `xl`, `full`. Do not add the 1.0 names (`2xs`, `2xl`, `3xl`, `4xl`) to new code. `full` is for single-piece components.
   - `variant` changes the look only. Placement, padding and elevation are separate props.
   - Lists, timelines and steppers take a `gap` prop.
@@ -62,7 +62,7 @@ The registries are generated; do not edit them. Run `pnpm registry` after adding
   - Use `font-mono` only where the component shows code. Everything else inherits the parent font.
   - Never put a middle dot in rendered text as a separator. Join pieces with layout (gap) or with a slot such as `trailing`.
   - Put an icon next to text in a box as tall as the text's line height (PRINCIPLES B17 and section 5.2). Do not centre an icon on a multi-line block.
-  - Motion lengths and curves come from the motion tokens (`duration-quick`, `duration-swift`, `duration-base`, `duration-gentle`, `duration-slow`; `ease-out`, `ease-in-out`, and `ease-spring` with `duration-spring`). Nothing overshoots its target. Whether overshoot is allowed at all is undecided (PLAN-release.md, decision 4).
+  - Motion lengths and curves come from the motion tokens (`duration-quick`, `duration-swift`, `duration-base`, `duration-gentle`, `duration-slow`; `ease-out`, `ease-in-out`, and `ease-spring` with `duration-spring`). Nothing overshoots its target. The only exception is directly manipulated inputs (`slider`, `switch`), through the `ease-spring-soft` token.
 - **Materials:** FOUNDATION says surfaces are opaque and depth is one mark: `shadow-edge` for a surface that sits, one height shadow for a surface that floats. Do not add new uses of `glass`, `glass-thin`, `glass-thick`, `frost`, `agent-rim`, `agent-glow` or `spectrum-*`. `focus-ring` and `focus-field` stay. The policies below still constrain whatever uses remain.
 - **Behavior:**
   - Use `useControllableState` for value, open and checked props: `value` / `defaultValue` / `onValueChange`, and the same pattern for `open` and `checked`.
@@ -141,7 +141,7 @@ A full pass records the component in `packages/spec/gated.json`. Never edit that
 
 Baselines are now recorded from the React render (`source: "react"` in each `baselines/<id>/<example>.json`); the HTML specimens were the reference until every component matched them. To change a component's look on purpose: change the spec, get it approved, then re-record with `pnpm baseline:react <id>` (main session only).
 
-`pnpm gate:all` runs the whole gate in parallel shards (all 106 components; heavy, so day to day gate the ids you changed with `just gate <id…>`). `pnpm docs:dev` serves the docs app (apps/docs, port 5180); `pnpm docs:build` builds it.
+`pnpm gate:all` runs the whole gate in parallel shards (all 105 components; heavy, so day to day gate the ids you changed with `pnpm gate <id…>`). `pnpm docs:dev` serves the docs app (apps/docs, port 5180); `pnpm docs:build` builds it.
 
 After changing the gateway, run `pnpm gate:selftest`. It applies known-bad mutations to Button and fails if any one slips through.
 
@@ -149,8 +149,7 @@ After changing the gateway, run `pnpm gate:selftest`. It applies known-bad mutat
 
 Agents that build with Caustic route through the catalog (`@caustic/catalog`), not through the specs. When you add a
 component or change what it is for, update `packages/catalog/src/entries/<id>.ts` and run `pnpm catalog`
-(`pnpm catalog:check` fails when `dist/` is stale or an entry is missing or invalid). The plan is
-[PLAN-agent-catalog.md](PLAN-agent-catalog.md).
+(`pnpm catalog:check` fails when `dist/` is stale or an entry is missing or invalid).
 
 - **Write** only what the code cannot say: `intent` (one consumer sentence), `roles` (1–2 from `roles.ts`),
   `alsoFits`, `placement`, `keywords`, `pairs`, `consider` (`{ id, when }`), at most three `guidance` notes, and an
@@ -190,13 +189,13 @@ grep -l "font-mono" packages/react/src/components/*/*.ts packages/react/src/comp
 grep -rn "$(printf '\302\267')" packages/react/src/components --include=*.tsx | grep -v fixture | grep -vE "^\S+:[0-9]+:\s*(//|\*|/\*)"
 ```
 
-Each command lists files that need a reason or a fix. A hit on a component that reports status, a floating component or a code component is fine.
+Each command lists files that need a reason or a fix. A hit on a component named in the tone or shadow lists (PRINCIPLES B11 and B14), or on a code component, is fine.
 
 ## When checks run
 
-The gate is slow (the full set takes over ten minutes), so it does not run on every change.
+The gate is slow (the full set takes over ten minutes), so it does not run on every change. Node and pnpm versions come from `package.json` (`engines`, `packageManager`); `just` and `mise` are optional conveniences.
 
-- **While working:** `just verify` (no gate) and `just gate <id>` for the specs you changed.
-- **Right before merging a PR, and only then:** `just verify-merge`, run by the main session or the owner. Subagents never run it, nor `pnpm gate:all`.
-- **CI** is manual and runs the same thing: `gh workflow run verify --ref <branch>`.
-- Run on the Mac when it is available.
+- **While working:** `pnpm typecheck`, `pnpm tokens:check`, `pnpm catalog:check`, `pnpm test:check`, and `pnpm gate <id>` for the specs you changed.
+- **Code quality:** `pnpm lint` (oxlint), `pnpm fmt:check` (oxfmt), `pnpm knip` (unused code), `pnpm depcruise` (package boundaries). `lint` and `depcruise` run in warn mode; `fmt:check` and `knip` still fail on existing code until the cleanup in PLAN-release.md stage 3. None of them is required yet.
+- **Right before merging a PR, and only then:** `pnpm gate:all`, run by the maintainer.
+- **CI** is started by hand (`workflow_dispatch`) for now: install, `typecheck`, `tokens:check`, `catalog:check`, `test:check` and `lint`.

@@ -15,7 +15,7 @@ export interface LoadingIndicatorProps extends Omit<ComponentProps<'div'>, 'chil
   layout?: 'bar' | 'ring' | undefined;
   /** Colour of the fill or the orb. neutral (default) is the ink. */
   tone?: Tone2 | undefined;
-  /** Bar height 2 · 4 · 6 · 8 px; ring 16 · 20 · 24 · 32 px. */
+  /** Bar height 2, 4, 6 or 8 px; ring 16, 20, 24 or 32 px. */
   size?: 'xs' | 'sm' | 'md' | 'lg' | undefined;
   /** Accessible name (aria-label). Unset is 'Loading'. */
   label?: string;

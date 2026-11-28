@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
-// size steps the stack gap (8 · 12 · 14 · 16). The part is the graph and one duration field: no tone, variant, radius or
-// shadow. The root is the curve width (size-curve-w, at most its column), so the graph and the field share one width.
+// size steps the stack gap (8, 12, 14, 16). The part is the graph and one duration field, so it takes none of the other
+// common props. The root is the curve width (size-curve-w, at most its column), so the graph and the field share one width.
 export const easingCurveVariants = cva('grid w-curve-w max-w-full min-w-0 gap-14 font-ui', {
   variants: { size: { xs: 'gap-8', sm: 'gap-12', md: '', lg: 'gap-16' } },
   defaultVariants: { size: 'md' },

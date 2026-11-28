@@ -1,335 +1,338 @@
-# Caustic 디자인 언어
+# Caustic design language
 
-Caustic은 React, Tailwind 4, Radix로 만든 범용 UI 컴포넌트 라이브러리다. 이 문서는 값의 정의(색, 글, 간격, 모서리, 깊이, 모션)와 컴포넌트 prop 규격을 담은 디자인 언어다. 컴포넌트를 찾고, 고르고, 조립하는 방법과 컴포넌트를 만드는 규칙은 [PRINCIPLES.md](PRINCIPLES.md)가, 코드를 쓰는 절차는 [CONTRIBUTING.md](CONTRIBUTING.md)가 정한다. 세 문서가 서로 다르면 이 순서로 맞춘다: 토큰(`tokens.mjs`), 이 문서, PRINCIPLES, CONTRIBUTING.
+Caustic is a general-purpose UI component library built with React, Tailwind 4, and Radix. This document is the design language. It defines values (color, typography, spacing, radius, depth, and motion) and the component prop specifications. [PRINCIPLES.md](PRINCIPLES.md) defines how to find, choose, and compose components and the rules for building them, and [CONTRIBUTING.md](CONTRIBUTING.md) defines the procedure for writing code. If the three documents conflict, resolve them in this order: the tokens (`tokens.mjs`), this document, PRINCIPLES, CONTRIBUTING.
 
-2.0은 1.0의 유리 재질과 살아 있는 강조 색상을 걷어 내고 더 작은 체계를 만들었다. 1.0 색은 모두 2.0 기준 색으로 바뀌었고, Lagoon 강조색과 에이전트 색 스펙트럼도 없다.
+2.0 removes the glass material and the vivid accent colors of 1.0 and builds a smaller system. Every 1.0 color has been mapped to its 2.0 reference color. The Lagoon accent color and the agent color spectrum are gone.
 
-**상태.** 색, 그림자, 간격, 모서리, 글 스타일, 모션의 값은 `tokens.mjs`에서 2.0으로 확정되어 있다. 아직 남은 일은 두 가지다. 첫째, 컴포넌트 prop을 이 문서의 규격으로 옮기는 일이다(`tone` 정리, `radius` 어휘 통일, `shadow` 정리, mono 정리). 릴리즈 계획 [PLAN-release.md](PLAN-release.md)의 2, 3단계가 맡는다. 둘째, 아직 정해지지 않은 항목이다. 이 문서에서 `[결정 필요: <번호>]`로 표시했고, 번호는 PLAN-release.md 3절의 번호다.
+**Status.** The values for color, shadow, spacing, radius, text style, and motion are finalized at 2.0 in `tokens.mjs`. One task remains: move the component props to the specification in this document (tidy `tone`, unify the `radius` vocabulary, tidy `shadow`, tidy mono). Steps 2 and 3 of the release plan, [PLAN-release.md](PLAN-release.md), handle this.
 
-배포 방식과 CSS 전달 방식(패키지 빌드, 미리 컴파일한 CSS)은 이 문서가 다루지 않는다. `[결정 필요: 1, 2]`
+This document does not cover the distribution method or the CSS delivery method. The package is distributed through npm and Caustic's own registry (`caustic add`, `caustic diff`, `caustic update`), and styles come from the consumer's Tailwind 4 setup reading the package's `dist` output.
 
-## 파일
+## Files
 
-| 경로 | 역할 |
+| Path | Role |
 |---|---|
-| `packages/tokens/src/tokens.mjs` | 유일한 원본. 원시 값, 의미 테마, 척도, 대비 규칙을 담는다 |
-| `packages/tokens/src/base.css` | 손으로 쓰는 기본 층. 초기화, 글 스타일, squircle 모서리를 담는다 |
-| `packages/tokens/src/build.mjs` | 대비를 검사한 뒤 `dist/`를 쓴다 |
-| `packages/tokens/dist/` | 생성물. CSS 변수, Tailwind 테마, JSON, 대비 보고서, G2 허용 목록 |
+| `packages/tokens/src/tokens.mjs` | The single source. Holds raw values, semantic themes, scales, and contrast rules |
+| `packages/tokens/src/base.css` | The hand-written base layer. Holds the reset, typography styles, and squircle radii |
+| `packages/tokens/src/build.mjs` | Checks contrast, then writes `dist/` |
+| `packages/tokens/dist/` | Generated output. CSS variables, Tailwind theme, JSON, contrast report, G2 allowlist |
 
-`dist/`는 손으로 고치지 않는다.
+Do not edit `dist/` by hand.
 
-## 층
+## Layers
 
-1. **원시(primitive).** 테마와 상관없는 값이다. 색 단계는 50과 100 단위로 부르고, 밝은 쪽이 작은 번호다(`--cs-gray-600`, `--cs-green-300`). 컴포넌트는 원시 값을 읽지 않는다.
-2. **의미(semantic).** 역할 이름이다. 테마마다 의미 토큰 하나가 원시 값 하나를 가리킨다. 컴포넌트는 이 층만 읽는다.
+1. **Primitive.** Values that do not depend on the theme. Color steps are named in units of 50 and 100, and the lighter the shade, the smaller the number (`--cs-gray-600`, `--cs-green-300`). Components never read primitive values.
+2. **Semantic.** Role names. In each theme, one semantic token points to one raw value. Components read only this layer.
 
-컴포넌트 토큰 층은 두지 않는다. 한 컴포넌트에만 쓰는 값(스위치 손잡이, 세그먼트 안쪽 여백)은 그 컴포넌트 안에 둔다.
+We do not define a component token layer. A value used by only one component (a switch thumb, the inner padding of a segment) stays inside that component.
 
-이름 규칙:
-- 모든 변수는 `--cs-<분류>-<이름>`이다. 접두사는 `--cs-`를 그대로 쓴다(결정 D2).
-- 값 하나에는 이름 하나를 붙인다. 예외는 둘이다. `border-*`와 `fill-*`는 같은 5, 8, 12% 알파를 다른 역할로 쓴다. `focus-ring`은 글 잉크를 쓴다.
+Naming rules:
+- Every variable is named `--cs-<category>-<name>`. Keep the prefix `--cs-` as is (decision D2).
+- Give each value one name. There are two exceptions. `border-*` and `fill-*` use the same 5, 8, and 12% alphas for different roles. `focus-ring` uses the text ink.
 
-## 색
+## Color
 
-### 원시 값
+### Raw values
 
-**회색 12단계.** OKLCH 명도이고 채도는 0이다.
+**12-step gray scale.** Lightness is in OKLCH, and chroma is 0.
 
-| 단계 | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 750 | 800 | 900 | 950 |
+| Step | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 750 | 800 | 900 | 950 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | L | .995 | .975 | .945 | .72 | .64 | .52 | .46 | .29 | .225 | .18 | .13 | .09 |
 
-200과 300 사이, 600과 700 사이가 크게 벌어진 것은 일부러다. 그 명도를 쓰는 역할이 없다. 역할이 생길 때만 단계를 더한다.
+The large gaps between 200 and 300, and between 600 and 700, are intentional. No role uses those lightness levels. Add a step only when a role needs one.
 
-**알파.** `black-a*`와 `white-a*`를 5, 8, 12, 24, 50%로 둔다. 선, 상태 층, 가림막을 그린다. 검정 알파는 글 잉크(L .13)를 쓰고, `black-a50`만 순수 검정이다.
+**Alpha.** `black-a*` and `white-a*` are set at 5, 8, 12, 24, and 50%. They draw lines, state layers, and scrims. Black alpha uses the text ink (L .13), and only `black-a50` is pure black.
 
-**색상.** 단계 번호는 모든 색상에서 같은 역할을 맡는다.
+**Colors.** Each step number plays the same role in every color.
 
-| 단계 | 역할 |
+| Step | Role |
 |---|---|
-| 50 | 라이트 테마의 옅은 바탕(wash) |
-| 100 | 면(face), 라이트 테마의 테두리(edge) |
-| 200 | 어두운 바탕 위의 글 |
-| 300 | 표지(점, 아이콘, 차트) |
-| 400 | 흰 글을 얹는 채움, 라이트 테마의 상태 표지 |
-| 500 | 밝은 바탕 위의 글 |
-| 600 | 다크 테마의 테두리 |
-| 700 | 면 위의 잉크 |
-| 800 | 다크 테마의 옅은 바탕 |
+| 50 | Pale wash in the light theme |
+| 100 | Face, and edge in the light theme |
+| 200 | Text on dark backgrounds |
+| 300 | Marks (dots, icons, charts) |
+| 400 | Fill that carries white text, and state marks in the light theme |
+| 500 | Text on light backgrounds |
+| 600 | Edge in the dark theme |
+| 700 | Ink on surfaces |
+| 800 | Pale wash in the dark theme |
 
-상태 색상은 아홉 단계를 모두 가진다: green 150°, yellow 88°, coral 33°, blue 235°. 분류에만 쓰는 색상은 필요한 단계만 가진다: purple 288°, cobalt 260°, teal 210°, orange 58°, pink 345°.
+State colors have all nine steps: green 150°, yellow 88°, coral 33°, blue 235°. Colors used only for categories have just the steps they need: purple 288°, cobalt 260°, teal 210°, orange 58°, pink 345°.
 
-### 의미 토큰
+### Semantic tokens
 
-| 묶음 | 토큰 |
+| Group | Tokens |
 |---|---|
-| 바탕과 면 (7) | `bg`, `bg-sunken`, `surface`, `surface-raised`, `surface-muted`, `surface-inverse`, `scrim` |
-| 글 (5) | `text`, `text-secondary`, `text-tertiary`, `text-disabled`, `text-inverse` |
-| 선과 상태 층 (7) | `border-subtle`, `border`, `border-strong`, `fill-hover`, `fill-pressed`, `fill-selected`, `focus-ring` |
-| 상태 4 × 6 (24) | `success`, `warning`, `danger`, `info` × (표지, `-text`, `-wash`, `-edge`, `-solid`, `-on`) |
-| 분류 9 × 3 (27) | `category-<색상>`(표지), `-face`, `-ink` |
-| 문법 강조 (7) | `syntax-keyword`, `-string`, `-property`, `-number`, `-function`, `-type`, `-comment` |
+| Backgrounds and surfaces (7) | `bg`, `bg-sunken`, `surface`, `surface-raised`, `surface-muted`, `surface-inverse`, `scrim` |
+| Text (5) | `text`, `text-secondary`, `text-tertiary`, `text-disabled`, `text-inverse` |
+| Lines and state layers (7) | `border-subtle`, `border`, `border-strong`, `fill-hover`, `fill-pressed`, `fill-selected`, `focus-ring` |
+| State 4 × 6 (24) | `success`, `warning`, `danger`, `info` × (mark, `-text`, `-wash`, `-edge`, `-solid`, `-on`) |
+| Category 9 × 3 (27) | `category-<color>` (mark), `-face`, `-ink` |
+| Syntax highlighting (7) | `syntax-keyword`, `-string`, `-property`, `-number`, `-function`, `-type`, `-comment` |
 
-- 면의 깊이는 넷이다: `bg-sunken` < `bg` < `surface` ≤ `surface-raised`. 채움은 둘이다: 옅은 `surface-muted`, 진한 `surface-inverse`.
-- 상태 표지는 라이트 테마에서 400단계, 다크 테마에서 300단계를 쓴다.
-- 분류 색은 점, 타일, 칩을 그린다. 분류 점 옆의 이름은 분류 색이 아니라 `text`로 쓴다.
-- 에이전트를 나타내는 색 묶음은 두지 않는다. 에이전트는 아래 "에이전트 효과"의 빛줄기로만 나타낸다.
+- There are four surface depths: `bg-sunken` < `bg` < `surface` ≤ `surface-raised`. There are two fills: the pale `surface-muted` and the deep `surface-inverse`.
+- State marks use step 400 in the light theme and step 300 in the dark theme.
+- Category colors draw dots, tiles, and chips. A name beside a category dot is set in `text`, not in the category color.
+- We do not define a color group for agents. Agents are shown only by the glow beam described in "Agent effect" below.
 
-1.0에서 빠지는 것: `material-*`와 `*-translucent`(반투명 면이 없다), 면마다 둔 `--on-*` 변형 49개(상태 층이 대신한다), `accent-*`, `ink-*`, `selection-*`(강조는 잉크다), Lagoon 강조색, 에이전트 색 스펙트럼, `identity-*`와 `chart-*`(분류 9색이 대신한다), 캔버스와 미디어 묶음(2.0 토큰은 디자인 캔버스를 다루지 않는다). `diff-*`는 success와 danger의 글과 바탕 토큰으로 옮긴다.
+Dropped from 1.0: `material-*` and `*-translucent` (there are no translucent surfaces); the 49 `--on-*` variants defined for each surface (state layers replace them); `accent-*`, `ink-*`, `selection-*` (emphasis is ink); the Lagoon accent color; the agent color spectrum; `identity-*` and `chart-*` (the nine category colors replace them); and the canvas and media group (2.0 tokens do not cover design canvases). `diff-*` moves to the text and background tokens of success and danger.
 
-## 대비
+## Contrast
 
-대비는 꼭 지킬 짝만 빌드에서 막고, 나머지는 보고서로 알린다.
+The build blocks only the pairs that must pass, and reports the rest.
 
-| 짝 | 기준 | 처리 |
+| Pair | Threshold | Handling |
 |---|---|---|
-| `text`, `text-secondary`를 `bg`, `surface` 위에 | 4.5 : 1 | 빌드 실패 |
-| `-solid` 채움 위의 `-on` 글 | 4.5 : 1 | 빌드 실패 |
-| `text-tertiary`, 상태 `-text`, 분류 `-ink` | 4.5 : 1 권장 | 보고서 경고 |
-| 상태와 분류 표지 | 3 : 1 권장 | 보고서 경고 |
-| 문법 강조 색 | 4.5 : 1 권장 | 보고서 경고 |
-| `text-disabled` | 기준 없음 | 재지 않는다 |
+| `text` and `text-secondary` on `bg` and `surface` | 4.5 : 1 | Build fails |
+| `-on` text on `-solid` fills | 4.5 : 1 | Build fails |
+| `text-tertiary`, state `-text`, category `-ink` | 4.5 : 1 recommended | Report warning |
+| State and category marks | 3 : 1 recommended | Report warning |
+| Syntax highlight colors | 4.5 : 1 recommended | Report warning |
+| `text-disabled` | No threshold | Not measured |
 
-- 알파 토큰은 실제 바탕 위에 겹친 뒤에 잰다.
-- 1단계에서 이 표를 `contrastRules`로 옮긴다. 경고는 빌드를 멈추지 않는다.
+- Measure alpha tokens after they are composited over the actual background.
+- This table lives in `contrastRules` in `packages/tokens/src/tokens.mjs`. Warnings do not stop the build.
 
-## 글자
+## Typography
 
-**글꼴.** 사람이 읽는 글은 모두 산세리프 하나로 쓴다. Geist가 먼저이고, 한글은 SUIT Variable이 받는다(`@caustic/tokens/fonts.css`에서 직접 싣는다). 코드에만 Geist Mono를 쓴다. 코드가 아닌 숫자, 이름, 값 칸은 부모 글꼴을 따른다(PRINCIPLES B15). 1.0의 세리프 에이전트 목소리(Newsreader)는 없앤다. 에이전트 답은 `prose`로 산세리프에서 쓴다.
+**Typeface.** Set all human-readable text in one sans-serif. Geist comes first, and SUIT Variable handles Hangul (loaded directly from `@caustic/tokens/fonts.css`). Use Geist Mono only for code. Numbers, names, and value cells that are not code inherit the parent typeface (PRINCIPLES B15). The serif agent voice of 1.0 (Newsreader) is removed. Set agent replies in the sans-serif `prose` style.
 
-**스타일.** 두 묶음, 열한 개다. 굵기는 400, 500, 600 세 가지다.
+**Styles.** There are two groups and eleven styles. Weights come in three values: 400, 500, and 600.
 
-| 묶음 | 스타일 | 크기 / 줄 높이 | 굵기 | 쓰는 곳 |
+| Group | Style | Size / line height | Weight | Used for |
 |---|---|---|---|---|
-| 일반 | `caption` | 11 / 16 | 400 | 메타, 배지, 단축키 |
-| 일반 | `small` | 12 / 18 | 400 | 보조 라벨, 행의 둘째 줄, 각주 |
-| 일반 | `body` | 13 / 18 | 400 | 기본 화면 글 |
-| 일반 | `prose` | 15 / 24 | 400 | 읽는 글: 에이전트 답, 문서 |
-| 일반 | `title-sm` | 15 / 22 | 600 | 구역, 카드, 대화상자 제목 |
-| 일반 | `title` | 17 / 24 | 600 | 화면 안의 큰 제목 |
-| 일반 | `title-lg` | 21 / 28 | 600 | 화면 제목 |
-| 일반 | `stat` | 27 / 32 | 600 | 지표 숫자 |
-| 일반 | `display` | 35 / 40 | 600 | 첫 실행, 표지 화면 |
-| 코드 | `code-sm` | 11 / 16 | 400 | 글 속 경로, 해시 |
-| 코드 | `code` | 13 / 20 | 400 | 코드 블록, 명령 줄, 비교 |
+| General | `caption` | 11 / 16 | 400 | Meta text, badges, keyboard shortcuts |
+| General | `small` | 12 / 18 | 400 | Secondary labels, second line of a row, footnotes |
+| General | `body` | 13 / 18 | 400 | Default screen text |
+| General | `prose` | 15 / 24 | 400 | Long-form reading text: agent replies, documents |
+| General | `title-sm` | 15 / 22 | 600 | Section, card, and dialog titles |
+| General | `title` | 17 / 24 | 600 | Large titles within a screen |
+| General | `title-lg` | 21 / 28 | 600 | Screen titles |
+| General | `stat` | 27 / 32 | 600 | Metric numbers |
+| General | `display` | 35 / 40 | 600 | First-run and cover screens |
+| Code | `code-sm` | 11 / 16 | 400 | Paths and hashes in text |
+| Code | `code` | 13 / 20 | 400 | Code blocks, command lines, comparisons |
 
-- 크기는 홀수이고 서로 2px 이상 떨어진다: 11, 13, 15, 17, 21, 27, 35. 짝수 크기는 `small`(12) 하나뿐이다. 줄 높이는 모두 짝수다.
-- 굵기만 다르던 스타일은 하나로 합쳤다. 굵기는 `font-medium`, `font-semibold`로 준다.
-- 기능을 하는 글은 11px보다 작게 쓰지 않는다.
+- Sizes are odd numbers and sit at least 2px apart: 11, 13, 15, 17, 21, 27, and 35. The only even size is `small` (12). All line heights are even.
+- Styles that differed only in weight are merged into one. Set the weight with `font-medium` or `font-semibold`.
+- Do not set functional text smaller than 11px.
 
-**한글.** `word-break: keep-all`을 유지한다. 한글 자간은 스타일마다 따로 두지 않고 묶음마다 한 값(일반 −0.01em)을 쓴다. SUIT를 18px 이상에서 600으로 쓰면 700으로 그리는 규칙은 그대로 둔다.
+**Hangul.** Keep `word-break: keep-all`. Do not set Hangul letter spacing per style. Use one value per group instead (General: −0.01em). Keep the rule that draws SUIT at weight 700 when it is set at 600 at 18px or larger.
 
-## 간격, 선, 모서리, 크기
+## Spacing, lines, radius, and sizes
 
-**간격.** 이름이 곧 px 값이다(`p-12`는 12px). 0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64, 80, 96을 둔다. 16까지는 2px씩, 48까지는 4px씩, 그 위는 8px 이상씩 커진다. 목록에 없는 값은 클래스가 없으므로 어긋난 값이 바로 드러난다.
+**Spacing.** The name is the px value (`p-12` is 12px). The scale is 0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64, 80, and 96. Steps are 2px up to 16, 4px up to 48, and 8px or more above that. A value not on the list has no class, so a mismatched value shows up immediately.
 
-**의미 간격.**
+**Semantic spacing.**
 
-| 이름 | 값 | 쓰는 곳 |
+| Name | Value | Used for |
 |---|---|---|
-| `gap-xs` | 4 | 아이콘과 글 |
-| `gap-sm` | 8 | 한 줄 안의 항목 |
-| `gap-md` | 12 | 카드 안의 묶음 |
-| `gap-lg` | 16 | 카드와 블록 |
-| `gap-xl` | 24 | 구역 |
-| `gap-2xl` | 32 | 화면의 큰 영역 |
-| `pad-control-x` / `-y` | 8 / 4 | 단추, 입력란 |
-| `pad-card` | 12 | 카드, 행 묶음 |
-| `pad-panel` | 16 | 패널, 대화상자 |
-| `pad-page` | 24 | 설정 같은 화면 |
+| `gap-xs` | 4 | Icon and text |
+| `gap-sm` | 8 | Items within a line |
+| `gap-md` | 12 | Groups within a card |
+| `gap-lg` | 16 | Cards and blocks |
+| `gap-xl` | 24 | Sections |
+| `gap-2xl` | 32 | Large areas of a screen |
+| `pad-control-x` / `-y` | 8 / 4 | Buttons, input fields |
+| `pad-card` | 12 | Cards, row groups |
+| `pad-panel` | 16 | Panels, dialogs |
+| `pad-page` | 24 | Screens such as settings |
 
-**선 굵기.** 0.5, 1, 1.5, 2px는 선 굵기로만 쓴다(머리카락 선, 안쪽 선, 아이콘 획). 간격으로 쓰지 않는다. 아이콘 획은 1이다.
+**Line widths.** Use 0.5, 1, 1.5, and 2px only as line widths (hairlines, inset lines, icon strokes). Do not use them as spacing. Icon strokes are 1.
 
-**모서리.** 토큰은 일곱 개다: `radius-none` 0, `radius-xs` 4, `radius-sm` 8, `radius-md` 14, `radius-lg` 20, `radius-xl` 24, `radius-full`. 카드는 `radius-md`를 쓴다.
+**Radius.** There are seven tokens: `radius-none` 0, `radius-xs` 4, `radius-sm` 8, `radius-md` 14, `radius-lg` 20, `radius-xl` 24, `radius-full`. Cards use `radius-md`.
 
-- **목표: 어휘는 하나, 곧 토큰 이름이다.** 컴포넌트의 `radius` prop은 `none`, `xs`, `sm`, `md`, `lg`, `xl`, `full`만 받는다. 새 값은 더하지 않는다.
-- **지금은 어휘가 둘이다.** 1.0 공용 prop(`lib/common-props.ts`의 `RADII`)은 `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl`을 받아 `radiusClass`로 토큰 이름까지 낮춰 그린다(예: `md`는 `rounded-sm`, `4xl`은 `rounded-xl`). 같은 이름이 토큰과 prop에서 다른 크기를 가리킨다. 2.0 공용 집합(`RADII_2`, `radius2Class`)은 이미 토큰 이름과 같다. 아직 `2xs`, `3xl`, `4xl` 같은 1.0 이름을 적은 컴포넌트 파일이 28개 컴포넌트에 남아 있다.
-- **이행.** 컴포넌트마다 `RADII_2`로 옮기고 1.0 이름을 지우는 일은 PLAN-release.md 2, 3단계의 몫이다. 옮길 때 1.0 이름의 실제 크기가 어느 토큰으로 가는지 컴포넌트마다 확인한다. 화면이 바뀌지 않는 것은 4단계 게이트에서 확인한다.
-- `full`은 한 덩어리로 된 단일형 컴포넌트(단추, 아이콘 단추, 배지, 칩, 입력란, 뼈대)만 받는다. 여러 항목을 담는 컨테이너와 복합 컴포넌트는 받지 않는다.
+- **Goal: one vocabulary, which is the token name.** A component's `radius` prop accepts only `none`, `xs`, `sm`, `md`, `lg`, `xl`, and `full`. Do not add new values.
+- **The vocabulary is currently split in two.** The 1.0 shared prop (`RADII` in `lib/common-props.ts`) accepts `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, and `4xl`, and `radiusClass` maps each to a token name when drawing (for example, `md` becomes `rounded-sm`, and `4xl` becomes `rounded-xl`). The same name points to different sizes in the tokens and in the prop. The 2.0 shared set (`RADII_2`, `radius2Class`) already uses the token names. Component files that still use 1.0 names such as `2xs`, `3xl`, and `4xl` remain in 28 components.
+- **Migration.** Moving each component to `RADII_2` and removing the 1.0 names belongs to steps 2 and 3 of PLAN-release.md. When moving a component, check which token its 1.0 name's actual size maps to. Confirm by comparing docs site screenshots before and after that the screens do not change.
+- `full` is accepted only by single-piece components (buttons, icon buttons, badges, chips, inputs, skeletons). Containers that hold several items and composite components do not accept it.
 
-**Squircle(결정 D3).** 모서리 부드러움(corner smoothing)은 핵심 시각 원칙이다.
-- 둥근 요소는 모두 모서리 토큰과 `corner-shape: squircle`로 그린다. 임의 반경은 없고 G2가 막는다.
-- 토큰은 정수로 적고, 그릴 때 `--cs-corner-scale`을 곱한다. `corner-shape`가 있는 곳(Chromium 139 이상, Electron)은 1.2배다. 없는 곳은 0.684배다. 0.684는 squircle에 가장 가까운 원호이고, 그림자와 머리카락 선, 포커스 링이 그대로 맞는다.
-- 기준 그림은 Chromium에서 찍으므로 squircle 모양이 기준이다.
-- 동심 모서리 규칙은 그대로다. 작은 반경 안에 더 큰 반경을 넣지 않는다.
+**Squircle (decision D3).** Corner smoothing is a core visual principle.
+- Draw every rounded element with a radius token and `corner-shape: squircle`. Arbitrary radii are not allowed, and G2 blocks them.
+- Write tokens as integers and multiply by `--cs-corner-scale` when drawing. Where `corner-shape` is supported (Chromium 139 or later, Electron), the scale is 1.2. Where it is not, the scale is 0.684. 0.684 is the arc closest to a squircle, and shadows, hairlines, and focus rings still line up with it.
+- Reference images are captured in Chromium, so the squircle shape is the reference.
+- The concentric radius rule still applies. Do not nest a larger radius inside a smaller one.
 
-**크기.**
-- 아이콘: 12, 14, 16, 20.
-- 컨트롤: `control-xs` 20(칩), `-sm` 24, `-md` 28, `-lg` 32, `-xl` 40.
-- 목록 행: `row-sm` 28, `row-md` 32, `row-lg` 36, `row-xl` 40. 표의 행은 `row-md`다.
-- 설정 행: 높이 44, 좌우 여백 16, 구역 사이 40.
+**Sizes.**
+- Icons: 12, 14, 16, 20.
+- Controls: `control-xs` 20 (chips), `-sm` 24, `-md` 28, `-lg` 32, `-xl` 40.
+- List rows: `row-sm` 28, `row-md` 32, `row-lg` 36, `row-xl` 40. Table rows use `row-md`.
+- Settings rows: height 44, side padding 16, 40 between sections.
 
-## 깊이
+## Depth
 
-**면은 불투명하고, 깊이 표시는 하나다.** 반투명 면과 `backdrop-filter`는 쓰지 않는다. 놓여 있는 요소는 `shadow-edge`를, 떠 있는 요소는 높이 그림자 하나를 쓴다. 둘을 함께 쓰지 않는다.
+**Surfaces are opaque, and there is one way to show depth.** Do not use translucent surfaces or `backdrop-filter`. Resting elements use `shadow-edge`, and floating elements use one elevation shadow. Do not use both together.
 
-| 그림자 | 쓰는 곳 |
+| Shadow | Used for |
 |---|---|
-| `shadow-edge` | 테두리 대신 1px 안쪽 선(카드) |
-| `shadow-edge-strong` | 강조한 안쪽 선 |
-| `shadow-outline` | 1px 바깥 선(선택) |
-| `shadow-divider` | 머리 띠 아래 선 |
-| `shadow-focus` | 키보드 포커스 |
-| `shadow-sm` | 조금 띄우는 요소 |
-| `shadow-md` | 메뉴, 팝오버, 떠 있는 막대 |
-| `shadow-lg` | 대화상자, 시트 |
+| `shadow-edge` | 1px inset line in place of a border (cards) |
+| `shadow-edge-strong` | Emphasized inset line |
+| `shadow-outline` | 1px outer line (selection) |
+| `shadow-divider` | Line below a header band |
+| `shadow-focus` | Keyboard focus |
+| `shadow-sm` | Elements raised slightly |
+| `shadow-md` | Menus, popovers, floating bars |
+| `shadow-lg` | Dialogs, sheets |
 
-테마마다 값이 다르고, 상대 색 문법 없이 `oklch(0 0 0 / a)`로 적는다. 1.0의 `shadow-glow-agent`는 없앤다.
+Values differ by theme, and they are written as `oklch(0 0 0 / a)` without relative color syntax. Remove `shadow-glow-agent` from 1.0.
 
-## 상태
+## States
 
-hover, pressed, selected는 아래 면 위에 겹치는 반투명 층(`fill-hover`, `fill-pressed`, `fill-selected`)이다. 면마다 변형을 두지 않고, `*-hover` 색 토큰도 두지 않는다. 채운 단추의 hover도 `fill-hover`를 겹친다.
+The hover, pressed, and selected states are translucent layers (`fill-hover`, `fill-pressed`, `fill-selected`) laid over the surface below. Do not define a variant for each surface, and do not define `*-hover` color tokens. A filled button's hover also overlays `fill-hover`.
 
-## 에이전트 효과
+## Agent effect
 
-에이전트를 나타내는 효과는 대화 입력창의 빛줄기(glow beam) 하나뿐이다. 다른 곳에서는 색, 그림자, 빛, 움직임으로 에이전트를 나타내지 않는다.
+The only effect that represents an agent is the glow beam on the chat input. Elsewhere, do not represent an agent with color, shadow, light, or motion.
 
-- **모양.** 입력창 아래 변의 곧은 구간에만 빛이 선다. 가는 무지개 선이 흐르고, 그 위의 빛 알갱이가 상자 안쪽으로 흐리게 번진다. 둥근 모서리 곡선, 옆면, 윗면은 보통 테두리 색이다. 양 끝은 곡선이 시작하기 전에 옅어진다.
-- **상태.** 턴이 도는 동안(`run`)에만 빛이 움직인다. 승인을 기다리면(`wait`) 빛이 멈추고 아래 변이 경고 색으로 고정된다. 움직임 줄이기에서는 멈춘 무지개 선이고, 쉬는 동안(`off`)에는 그리지 않는다.
-- **같은 규칙을 따르는 곳.** 실행 중 도구 칩의 아래 변과 대화를 불러오는 동안 머리 줄 아래 선도 같은 빛을 쓴다.
-- **값의 위치.** 빛깔 11개와 세기 값은 의미 토큰이 아니라 효과 컴포넌트 안의 값이다. 라이트 테마는 곱하기, 다크 테마는 더하기 혼합으로 겹친다.
-- **구현.** 이 효과를 그리는 컴포넌트는 아직 Caustic에 없다. 컴포넌트로 만들 때 이 절의 모양과 상태를 따른다.
+- **Shape.** Light appears only on the straight segment of the input's bottom edge. A thin rainbow line flows along it, and the light particles above it spread faintly into the inside of the box. The rounded corner curves, side edges, and top edge use the normal border color. Both ends fade out before the curve begins.
+- **States.** Light moves only while a turn is running (`run`). When the turn waits for approval (`wait`), the light stops and the bottom edge locks to the warning color. With reduced motion, it is a still rainbow line. While idle (`off`), it is not drawn.
+- **Where the same rule applies.** The bottom edge of a running tool chip and the line below the header while a conversation loads also use the same light.
+- **Where the values live.** The 11 glow colors and the intensity values are not semantic tokens. They are values inside the effect component. The light theme layers with multiply blending, and the dark theme with additive blending.
+- **Implementation.** No Caustic component draws this effect yet. When building it as a component, follow the shape and states in this section.
 
-## 정렬과 간격 리듬
+## Alignment and spacing rhythm
 
-- **줄 높이로 정렬하지 않는다.** 아이콘이나 컴포넌트를 글과 한 줄에 둘 때는 아이콘 상자의 높이를 옆 글의 줄 높이와 같게 둔다(`body` 13/18 옆 아이콘은 18px 상자 가운데). 글이 여러 줄이 될 수 있으면 아이콘을 첫 줄에 맞춘다(`items-start`와 줄 높이 상자). 여러 줄 묶음에 `items-center`를 쓰지 않는다. 높이가 정해진 컨트롤 안의 한 줄 글은 컨트롤 높이 안에서 가운데에 두고, 줄 높이가 컨트롤 높이를 밀어내지 않게 한다. 크기가 다른 글을 한 줄에 두면 기준선에 맞추고, 아이콘이 섞이면 첫 줄 상자에 맞춘다.
-- **간격과 정렬은 한 체계다.** 구역 사이 간격은 한 화면에서 의미 간격 한 단계로 정하고 섞지 않는다. 형제 요소는 `gap`으로 띄우고 요소마다 margin을 붙이지 않는다. 같은 종류의 행은 시작선, 기준선, 끝선을 맞춘다.
+- **Don't align by line height.** When you place an icon or component on the same line as text, make the icon box height equal to the line height of the adjacent text (for an icon next to `body` 13/18 text, use an 18px box and center the icon in it). If the text can wrap onto several lines, align the icon to the first line (`items-start` with a line-height box). Don't use `items-center` on a multi-line group. Center single-line text inside a control with a fixed height, and make sure the line height doesn't push the control's height out. When text of different sizes shares one line, align it on the baseline; when an icon is mixed in, align it to the first-line box instead.
+- **Spacing and alignment form one system.** Use one semantic spacing step for the gap between sections on a given screen, and don't mix steps. Separate sibling elements with `gap`, and don't attach margin to each element. Align the start line, baseline, and end line of rows of the same kind.
 
-## 움직임
+## Motion
 
-값의 원본은 `tokens.mjs`의 `motion`이다. 컴포넌트는 이 토큰만 쓴다.
+The source of truth for values is `motion` in `tokens.mjs`. Components use only these tokens.
 
-**길이(ms).** 화면 전환과 반응에 쓰는 여섯 단계와, 반복 움직임에 쓰는 이름이다.
+**Duration (ms).** Six steps for screen transitions and responses, plus names for repeating motion.
 
-| 토큰 | 값 | 쓰는 곳 |
+| Token | Value | Used for |
 |---|---|---|
-| `instant` | 0 | 움직임 없음 |
-| `quick` | 120 | 즉각 반응(호버, 누름), 사라질 때 |
-| `swift` | 180 | 짧은 전환, 작은 요소의 나타남 |
-| `base` | 220 | 보통 전환 |
-| `gentle` | 280 | 넓은 영역이나 큰 요소의 전환 |
-| `slow` | 400 | 가장 느린 전환 |
-| `spin` 700, `indeterminate` 1400, `orb` 1600, `shimmer` 2200, `slide` 2400, `scan` 2600, `agent` 4800 | | 반복 움직임 |
+| `instant` | 0 | No motion |
+| `quick` | 120 | Immediate response (hover, press), and exit |
+| `swift` | 180 | Short transitions, appearance of small elements |
+| `base` | 220 | Standard transitions |
+| `gentle` | 280 | Transitions of large areas or large elements |
+| `slow` | 400 | Slowest transition |
+| `spin` 700, `indeterminate` 1400, `orb` 1600, `shimmer` 2200, `slide` 2400, `scan` 2600, `agent` 4800 | | Repeating motion |
 
-- 사라지는 움직임은 나타나는 움직임의 60% 안팎이다(`swift` 180이면 `quick` 120, `gentle` 280이면 `swift` 180).
-- 1.0의 길이(quick 120, base 200, gentle 320, slow 480)는 쓰지 않는다.
-- `agent` 길이(4800)와 "에이전트 표지만 반복한다"는 규칙은 빛줄기 컴포넌트 안으로 옮긴다.
+- Exit motion runs at about 60% of enter motion (for example, `swift` 180 pairs with `quick` 120, and `gentle` 280 pairs with `swift` 180).
+- Don't use the 1.0 durations (quick 120, base 200, gentle 320, slow 480).
+- Move the `agent` duration (4800) and the rule "only the agent mark repeats" into the light-beam component.
 
-**곡선.** `standard`(색, 크기, 화면에 남는 변화), `out`(나타남), `in-out`(화면 안에서의 이동), `drawer`(시트와 옆 패널), `in`(사라짐), `linear`. 스프링은 `ease-spring`과 `duration-spring`을 짝으로 쓴다.
+**Curves.** `standard` (color, size, and changes that stay on screen), `out` (appearance), `in-out` (movement within the screen), `drawer` (sheets and side panels), `in` (disappearance), `spring-soft` (soft overshoot, see the rules below), `linear`. Use `ease-spring` and `duration-spring` as a pair for springs.
 
-**스프링.** 위치, 크기, 배율을 움직일 때 쓰고 색과 불투명도는 곡선을 쓴다. 질량은 1이고 감쇠비 ζ는 1이다. 곧 임계 감쇠이고 넘치지 않는다. `snappy`(강성 700), `spring`(380), `bounce`(300) 셋 모두 ζ 1이다. `bounce`는 이름만 남았고 튀지 않는다.
+**Springs.** Use springs to move position, size, and scale; use curves for color and opacity. Mass is 1, and damping ratio ζ is 1. That is critical damping, so nothing overshoots. `snappy` (stiffness 700), `spring` (380), and `bounce` (300) all have ζ 1. Only the name of `bounce` remains; it doesn't bounce.
 
-**규칙.**
-- 누르면 2%만 작아진다(`scale.press` 0.98). 올려도 크기나 위치가 바뀌지 않는다(들리지 않는다). 나타날 때는 0.96에서 시작하고 4px 이동한다.
-- 목록의 차례 나타남은 40ms 간격으로 최대 8개까지다.
-- 움직임에는 할 일이 있다. 장식으로 반복하지 않는다. 반복은 에이전트와 로딩 표시에만 허용된다.
-- `prefers-reduced-motion`이면 반복과 전환을 모두 멈춘다.
-- **넘침은 없다.** 현재 규칙은 "어떤 움직임도 목표를 넘지 않는다"이다. 예외로 `slider`가 있다. 눌렀을 때 엄지가 1.5배까지 커지며 "스프링 정점이 이동 거리를 15% 넘는" 부드러운 넘침을 쓴다고 `slider.variants.ts`에 적혀 있고, `ease-spring`을 쓴다. 이것이 규칙과 어긋난다. 넘침을 디자인 언어로 받아들일지는 정해지지 않았다. `[결정 필요: 4]` 받아들이면 `bounce`를 실제로 넘치게 고치거나 `ease-spring-soft` 같은 토큰을 따로 만들고, 받아들이지 않으면 `slider`의 곡선을 임계 감쇠 스프링으로 바꾼다.
+**Rules.**
+- On press, scale down by only 2% (`scale.press` 0.98). On hover, don't change size or position: the element does not lift. When an element appears, start at 0.96 and move 4px.
+- Stagger list items in sequence at 40ms intervals, for up to 8 items.
+- Motion must have a job. Don't repeat it as decoration. Repeating motion is allowed only for agents and loading indicators.
+- With `prefers-reduced-motion`, stop both repeating motion and transitions. `:root[data-motion="reduce"]` has the same effect, so an application's own setting reaches every component.
+- **Where it appears.** Popups scale in from 0.96 with opacity, from the trigger's transform origin. Modal dialogs scale in from the centre. Sheets slide in from their edge. Exits use `in` at about 60% of the enter duration.
+- **Where it does not.** Don't animate keyboard-driven or high-frequency moments (command palette, moving from one tooltip to the next, typing, streaming text, canvas drag). Direct manipulation responds immediately.
+- **What moves.** Animate `transform`, `opacity`, `scale`, and `translate`, plus colors on controls. Never use `transition: all`. A collapsing height uses the measured height variable of the primitive.
+- **Utilities.** `transition-control` is the one transition list for interactive controls: color, background, border, outline, text-decoration color, fill, stroke, box-shadow, and opacity at `quick`, and scale and translate on the spring so a release eases back. `press` applies the press scale on `:active` when the control is enabled and motion is allowed.
+- **Springs in CSS.** The token build turns each spring into a `linear()` easing and its settle time, emitted as `ease-<name>` and `duration-<name>`, so the two always pair.
+- **No overshoot.** Nothing passes its target. The only exception is directly manipulated inputs (`slider`, `switch`), which may overshoot softly through the `ease-spring-soft` easing token and never through any other curve. `slider` uses that token for its thumb press.
 
-## 쌓임 순서
+## Stacking order
 
-1.0과 같다. z-index: canvas 0, canvas-overlay 10, chrome 20, sticky 30, popover 40, dialog 60, toast 80, tooltip 90, palette 100.
+Same as 1.0. z-index: canvas 0, canvas-overlay 10, chrome 20, sticky 30, popover 40, dialog 60, toast 80, tooltip 90, palette 100.
 
-## 정책
+## Policy
 
-1. **강조는 잉크다.** 주 단추는 `surface-inverse` 바탕에 `text-inverse` 글이다. 색을 띤 강조 색상은 없다.
-2. **상태 색은 상태만, 분류 색은 분류만 나타낸다.**
-3. **에이전트는 빛줄기로만 나타낸다.** 장식으로 빛이나 반복 움직임을 쓰지 않는다.
-4. **색은 토큰으로만 쓴다.** 컴포넌트에 색 값을 직접 적지 않는다. 대비는 위 "대비" 표대로 검사한다.
-5. **입력란은 포커스를 스스로 보인다.** 1.0과 같다. 포커스된 입력란은 채움이 바뀐다. 단추와 다른 컨트롤은 키보드 포커스일 때만 2px 바깥 링을 보인다.
+1. **Emphasis is ink.** The primary button uses `text-inverse` text on a `surface-inverse` background. There is no tinted accent color.
+2. **State colors show only state, and category colors show only category.**
+3. **Agents appear only as a light beam.** Don't use light or repeating motion as decoration.
+4. **Use color only through tokens.** Don't write color values directly in components. Check contrast as the "Contrast" table above specifies.
+5. **Input fields show their own focus.** Same as 1.0. A focused input changes its fill. Buttons and other controls show a 2px outer ring only on keyboard focus.
 
-## 컴포넌트
+## Components
 
-**묶음(결정 D4).** 제품 화면에서 쓰임이 확인된 컴포넌트는 `active` 묶음이다. 나머지는 `reserve` 묶음으로 둔다. reserve 컴포넌트는 스펙을 그대로 두고, 문서 사이트와 카탈로그에서 따로 묶이며, 에이전트 기본 맥락에서 빠지고, G4를 건너뛴다. 쓰임이 생기면 `active`로 옮긴다. 목록은 `COMPONENT-GROUPS.md`에 있고 개수는 검토마다 바뀌므로 거기서 센다.
+**Classification and tier.** Each component belongs to one functional category based on what it does: actions, input and selection, data display, feedback, navigation, overlays, layout and structure, or domain group. A tier is either a primitive that can go anywhere, or a composite whose design is set for one situation. Each tier has different axes. The definitions and full classification are in section 2 of PRINCIPLES.md, and the per-tier axes are in section 4.2.
 
-**분류와 계층.** 컴포넌트는 하는 일에 따라 기능 분류(액션, 입력과 선택, 데이터 표시, 피드백, 내비게이션, 오버레이, 레이아웃과 구조, 도메인 묶음) 하나에 속한다. 계층은 어디에나 놓는 프리미티브이거나, 한 상황을 위해 디자인을 정해 둔 복합 컴포넌트다. 계층에 따라 가지는 축이 다르다. 정의와 전체 분류는 PRINCIPLES.md 2절에, 계층별 축은 4.2절에 있다.
+**Component decisions.**
+- `Alert` is the only inline alert. Its default variant sits on a regular surface with a state `-edge` border, `text` ink, and a state icon. The sub-variant `soft` fills with `-wash`, uses `-text` ink, and its buttons are soft buttons too. `Alert` also owns the bold first sentence, the guidance button, and the action and dismiss buttons. Use `Toast` only for alerts that pop up and then disappear.
+- Don't create a dedicated component for metric values. Put them in the body of a `Card` or `WellCard`. The label uses `body` with `text-tertiary`, and the value uses the `stat` style.
+- Chips come in two sizes: `xs` 20 and `sm` 24.
+- Draw all state dots with `DotOrb`. `DotOrb` is an icon, not a component, and you import it from `@caustic/react/icons`. There are no filled state dots.
+- Write counts beside titles and labels as text. Don't create a count badge component.
+- Use `text-secondary` for descriptions and `text-tertiary` for metadata. List titles are medium (500).
 
-**컴포넌트 결정.**
-- `Alert`가 유일한 인라인 알림이다. 기본 변형은 보통 면에 상태 `-edge` 테두리, `text` 잉크, 상태 아이콘이다. 하위 변형 `soft`는 `-wash`로 채우고 `-text` 잉크를 쓰며, 안의 단추도 soft 단추다. 굵은 첫 문장, 안내 단추, 동작과 닫기 단추도 `Alert`가 가진다. `Toast`는 떠올랐다 사라지는 알림에만 쓴다.
-- 지표 값은 전용 컴포넌트를 두지 않는다. `Card`나 `WellCard` 본문에 둔다. 라벨은 `body`에 `text-tertiary`, 값은 `stat` 스타일이다.
-- 칩은 `xs` 20, `sm` 24 두 크기다.
-- 상태 점은 모두 `DotOrb`로 그린다. `DotOrb`는 컴포넌트가 아니라 아이콘이고 `@caustic/react/icons`에서 import한다. 꽉 찬 상태 점은 없다.
-- 제목과 라벨 옆의 개수는 글자로 쓴다. 개수 배지 컴포넌트는 두지 않는다.
-- 설명은 `text-secondary`, 메타는 `text-tertiary`로 쓴다. 목록 제목은 medium(500)이다.
+## Style props specification (decision D8)
 
-## Style props 규격 (결정 D8)
+This is the style props specification for components. The spec's `variants` and `sizes` are the reference. The Playground on the documentation site reads the spec as is and lets you manipulate every axis. Section 4.2 of PRINCIPLES.md decides which axes each component has; this section defines the names and values of the axes.
 
-컴포넌트의 style props 규격이다. 스펙의 `variants`와 `sizes`가 기준이고, 문서 사이트의 Playground는 스펙을 그대로 읽어 모든 축을 조작하게 한다. 어떤 컴포넌트가 어떤 축을 가지는지는 PRINCIPLES.md 4.2절이 정하고, 이 절은 축의 이름과 값을 정한다.
+**1. Add an axis only when the shape actually changes.** Don't add an axis that makes no visible difference on screen. Don't attach common axes mechanically to every component, as 1.0 did (PRINCIPLES B4, B8). Don't add an axis that the component's tier doesn't have.
 
-**1. 축은 모양이 실제로 바뀔 때만 둔다.** 화면에서 차이가 없는 축은 그 컴포넌트에 두지 않는다. 1.0처럼 모든 컴포넌트에 공통 축을 기계적으로 붙이지 않는다(PRINCIPLES B4, B8). 컴포넌트의 계층이 가지지 않는 축도 두지 않는다.
+**2. Fix the names and values of common axes.** A component that has a common axis uses only the values below and adds no new ones. A value may be removed only when that component cannot render it differently.
 
-**2. 공통 축은 이름과 값을 고정한다.** 공통 축을 두는 컴포넌트는 아래 값만 쓰고, 새 값을 더하지 않는다. 값을 빼는 경우는 그 컴포넌트에서 다르게 그릴 수 없을 때뿐이다.
-
-| 축 | 값 | 기준 |
+| Axis | Values | Basis |
 |---|---|---|
-| `size` | `xs` `sm` `md` `lg` `xl` | 컨트롤은 `control-*` 높이(20, 24, 28, 32, 40), 행은 `row-*` 높이를 따른다. 기본값은 `md`다 |
-| `tone` | `neutral` `success` `warning` `danger` `info` | 상태 색만 나타낸다. **상태를 알리는 컴포넌트(alert, toast, badge, progress, empty-state 등)가 가진다.** 레이아웃, 편집기, 목록, 카드는 가지지 않는다. 행 하나에 속한 상태(심각도, 경고, 오류)는 컨테이너 `tone`이 아니라 행 prop이다. `agent`, `accent`는 없다. 강조는 `variant="solid"`와 `neutral`(잉크)로 나타낸다. 단추, 칩, 체크박스, 스위치, 슬라이더 같은 컨트롤에 위험 표시용 `tone`을 남길지는 `[결정 필요: 3]`이다 |
-| `variant` | `solid` `subtle` `soft` `outline` `ghost` | 공통 다섯 값이다. 면이 있는 프리미티브(단추, 입력란, 선택 칸, 배지, 칩 등)는 다섯 값을 모두 지원한다. 복합 컴포넌트는 `variant` 없이 기본 디자인 하나를 쓴다. 모양만 정한다. 위치, 여백, 높이 그림자 같은 구조 선택은 variant가 아니라 별도 prop이다. `soft`를 두는 컴포넌트는 `subtle`도 둔다(아래 2-1). 컴포넌트 고유 값은 스펙의 `description`에 이유를 적고 따로 둔다(예: tabs `underline`) |
-| `radius` | `none` `xs` `sm` `md` `lg` `xl` `full` | 모서리 토큰 이름과 같다(위 모서리 절). 모서리를 바꿀 이유가 있는 컴포넌트에만 둔다. `full`은 한 덩어리로 된 단일형 컴포넌트(단추, 아이콘 단추, 배지, 칩, 입력란, 뼈대)만 받는다. 여러 항목을 담는 컨테이너와 복합 컴포넌트는 `full`을 받지 않는다 |
-| `gap` | `auto` `none` `xs` `sm` `md` `lg` `xl` | 항목을 여러 개 나열하는 컴포넌트(라디오 묶음, 탭, 목록, 선택 묶음, 태그 입력처럼 목록 성격인 것)는 반드시 둔다. `auto`는 크기와 방향에 맞춘 컴포넌트 기본 간격이고, 나머지는 의미 간격 토큰(0, 4, 8, 12, 16, 24)이다. 항목이 선으로 이어지는 스테퍼 레일처럼 간격이 모양을 깨는 곳에는 두지 않는다 |
-| `shadow` | `none` `sm` `md` `lg` | "깊이" 표의 높이 그림자와 같다. **떠 있는 컴포넌트(popover, menu, dialog, sheet, toast, floating-bar)에만 둔다.** 행이나 부품에 속한 그림자는 그 부분에 적용한다 |
+| `size` | `xs` `sm` `md` `lg` `xl` | Controls follow the `control-*` heights (20, 24, 28, 32, 40), and rows follow the `row-*` heights. The default is `md` |
+| `tone` | `neutral` `success` `warning` `danger` `info` | Shows state colors only. **Only these components have it:** the status components alert, toast, badge, progress, empty-state, loading-indicator, agent-request (a composite), avatar, and kbd, and the controls button, icon-button, chip, checkbox, switch, slider, and radio-group. Everything else has none, including layout, editor, list, and card components, and the `skeleton` and `shimmer-text` components. A state that belongs to one row (severity, warning, error) is a row prop, not the container's `tone`. `agent` and `accent` do not exist. Show emphasis with `variant="solid"` and `neutral` (ink). |
+| `variant` | `solid` `subtle` `soft` `outline` `ghost` | The five common values. Primitives with a surface (buttons, inputs, select boxes, badges, chips, and so on) support all five. Composite components take no `variant` and use one default design. A variant sets only the appearance. Structural choices such as position, padding, and elevation shadow are separate props, not variants. A component that has `soft` also has `subtle` (see 2-1 below). A value specific to one component is kept apart: record its reason in the spec's `description` (for example, tabs `underline`) |
+| `radius` | `none` `xs` `sm` `md` `lg` `xl` `full` | Same as the radius token names (see the radius section above). Add it only to components that have a reason to change their corners. `full` applies only to single-piece components (buttons, icon buttons, badges, chips, inputs, skeletons). Containers that hold several items, and composite components, don't accept `full` |
+| `gap` | `auto` `none` `xs` `sm` `md` `lg` `xl` | Components that arrange several items (radio groups, tabs, lists, choice groups, and list-like components such as tag input) must have it. `auto` is the component's default spacing, matched to its size and direction. The other values are semantic spacing tokens (0, 4, 8, 12, 16, 24). Don't add it where spacing would break the shape, such as a stepper rail whose items are joined by a line |
+| `shadow` | `none` `sm` `md` `lg` | Same as the elevation shadows in the "Depth" table. **Add it only to floating components (dialog, popover, menu, toast, floating-bar, date-picker, sheet, tooltip, canvas-comment, and the popups of select, combobox and color-picker) and to card and surface components (side-panel, card, well-card, choice-tiles, theme-gallery, property-stack, stack-row, calendar, agent-request, and accordion).** Controls, editors, and canvas markers have no shadow prop. A shadow that belongs to a row or part applies to that part |
 
-**2-1. `subtle`과 `soft`(2026-11-25 결정).** 다섯 값은 강조가 센 순서로 `solid`, `subtle`, `soft`, `outline`, `ghost`다.
+**2-1. `subtle` and `soft` (decided 2026-11-25).** The five values are ordered from strongest to weakest emphasis: `solid`, `subtle`, `soft`, `outline`, `ghost`.
 
-| 값 | 면 | 테두리 | 글 |
+| Value | Surface | Border | Text |
 |---|---|---|---|
-| `solid` | 톤의 진한 면(`<tone>-solid`, neutral은 `surface-inverse`) | 없음 | `<tone>-on` |
-| `subtle` | `soft`와 같은 면 | 1px 안쪽 톤 테두리(`<tone>-edge`, neutral은 `border`) | `soft`와 같음 |
-| `soft` | 톤의 옅은 면(`<tone>-wash`, neutral은 컴포넌트가 정한 회색 면) | 없음 | `<tone>-text` |
-| `outline` | 없음 | 1px 톤 테두리 | `<tone>-text` |
-| `ghost` | 없음(올리면 `fill-hover`) | 없음 | `<tone>-text` |
+| `solid` | Strong tone surface (`<tone>-solid`; for neutral, `surface-inverse`) | None | `<tone>-on` |
+| `subtle` | Same surface as `soft` | 1px inset tone border (`<tone>-edge`; for neutral, `border`) | Same as `soft` |
+| `soft` | Light tone surface (`<tone>-wash`; for neutral, the gray surface the component defines) | None | `<tone>-text` |
+| `outline` | None | 1px tone border | `<tone>-text` |
+| `ghost` | None (`fill-hover` when hovered) | None | `<tone>-text` |
 
-`tone`이 없는 컴포넌트는 neutral로만 그린다.
+Components without a `tone` draw only in neutral.
 
-- `subtle`은 컴포넌트의 `soft` 면을 그대로 쓰고 테두리만 더한다. 트랙(진행 막대, 스위치, 세그먼트 컨트롤)처럼 `soft`가 칠하는 곳이 면이 아니면, `soft`가 칠하는 그 자리에 테두리를 더한다.
-- 테두리는 `inset-ring`(`subtleEdgeClass`)으로 그린다. 크기를 바꾸지 않고, 떠 있는 컴포넌트의 높이 그림자와 함께 쓸 수 있다.
-- 올리기와 누르기는 `soft`와 같은 겹침(`fill-hover`, `fill-pressed`)이다.
+- `subtle` uses the component's `soft` surface and adds only a border. For tracks such as progress bars, switches, and segmented controls, where `soft` paints a track rather than a surface, add the border to the same area that `soft` paints.
+- Draw the border with `inset-ring` (`subtleEdgeClass`). It doesn't change size, and it can be used together with a floating component's elevation shadow.
+- Hover and press use the same overlays as `soft` (`fill-hover`, `fill-pressed`).
 
-**3. 고유 축은 정해진 이름만 쓴다.**
+**3. Unique axes use only the fixed names.**
 
-| 축 | 뜻 | 예 |
+| Axis | Meaning | Examples |
 |---|---|---|
-| `placement` | 화면이나 기준 요소에 대한 위치 | dialog center/right/bottom, side-panel start/end |
-| `orientation` | 배치 방향 | horizontal/vertical |
-| `kind` | 내용의 종류 | code-diff add/remove, agent-request proposal/review |
-| `status` | 진행 상태 | pending/answered, idle/working. 행 하나의 상태는 행 prop으로 둔다(예: file-upload 줄의 `status`) |
-| `author` | 말한 쪽 | user/agent/system |
-| `layout` | 안쪽 배치 모양 | choice-group answer/card |
+| `placement` | Position relative to the screen or an anchor element | dialog center/right/bottom, side-panel start/end |
+| `orientation` | Layout direction | horizontal/vertical |
+| `kind` | Type of content | code-diff add/remove, agent-request proposal/review |
+| `status` | Progress state | pending/answered, idle/working. A state that belongs to one row is a row prop (for example, `status` on a file-upload row) |
+| `author` | Who is speaking | user/agent/system |
+| `layout` | Inner arrangement | choice-group answer/card |
 
-이 표에 없는 축이 필요하면 먼저 이 표에 더한다. 같은 뜻을 다른 이름으로 두지 않는다.
+If you need an axis that isn't in this table, add it to this table first. Don't use a different name for the same meaning.
 
-**4. 다른 축과 뜻이 겹치는 축은 합친다.** 진행 정도에 따른 단계 색은 `tone`으로, chip `shape`는 `radius`로, side-panel `side`는 `placement`로, choice-group `appearance`는 `layout`으로 합친다. accent가 없어지면서 뜻이 사라진 `eyebrowStyle`, `iconTone`, `selectedFill`과 자식 내용으로 알 수 있는 segmented-control `content`는 지운다.
+**4. Merge axes whose meanings overlap with another axis.** Fold the step colors by progress level into `tone`, chip `shape` into `radius`, side-panel `side` into `placement`, and choice-group `appearance` into `layout`. Delete `eyebrowStyle`, `iconTone`, and `selectedFill`, whose meanings were lost when `accent` went away, and the segmented-control `content`, which can be inferred from child content.
 
-**5. 같은 계열은 크기 척도를 하나로 쓴다.** 같은 크기 이름은 계열 안 어디서나 같은 높이, 여백, 글, 아이콘이다.
+**5. Components in the same family share one size scale.** A size name means the same height, padding, text, and icon anywhere in its family.
 
-| 계열 | 컴포넌트 | xs | sm | md | lg | 기본 |
+| Family | Components | xs | sm | md | lg | Default |
 |---|---|---|---|---|---|---|
-| 컨트롤 | 단추, 아이콘 단추 | 24 | 28 | 32 | 40 | md |
-| 입력란 | 입력란, 여러 줄 입력, select 트리거, combobox | 32 | 36 | 40 | 44 | md |
-| 선택지 행 | menu 항목, select 선택지, combobox 선택지와 행 | 32 | 36 | 40 | 44 | menu xs, select와 combobox는 트리거와 같은 이름 |
-| 태그 | 칩, 배지 | 20 | 24 | 28 | 32 | 칩 sm, 배지 xs |
-| 표 행 | 표 | `sm` 28 | `md` 32 | `lg` 36 | `xl` 40 | md |
-| 스위치 트랙 | 스위치 | 28×16 | 34×20 | 40×24 | 48×28 | md |
+| Control | Buttons, icon buttons | 24 | 28 | 32 | 40 | md |
+| Input | Input, multiline input, select trigger, combobox | 32 | 36 | 40 | 44 | md |
+| Option row | Menu item, select option, combobox option and row | 32 | 36 | 40 | 44 | menu xs; select and combobox use the same name as their trigger |
+| Tag | Chip, badge | 20 | 24 | 28 | 32 | chip sm, badge xs |
+| Table row | Table | `sm` 28 | `md` 32 | `lg` 36 | `xl` 40 | md |
+| Switch track | Switch | 28×16 | 34×20 | 40×24 | 48×28 | md |
 
-- 선택지 행: 좌우 여백 8, 10, 12, 12, 아이콘과 글 사이 8, 8, 10, 10, 글은 `body`, 아이콘 16. 28px 행은 두지 않는다. select와 combobox는 트리거와 선택지 행이 같은 이름이면 같은 높이다. 항목 모서리는 `sm`이고 `md` 패널 안에서 동심이다.
-- 태그: 좌우 여백 6, 8, 10, 12, 글 `caption`, `small`, `body`, `body`, 아이콘 12, 12, 14, 16. 지우기(×) 단추는 칩 글 색(variant와 tone)을 따른다. 평소 64%, 누르거나 올리면 100%와 같은 색 12% 바탕이다.
-- 표 칸: 행 높이는 최소 높이이고, 위아래 여백 4, 6, 8, 10으로 모든 크기에서 20px 내용 상자를 남긴다. 두 줄 칸도 위아래 여백이 같다.
-- 글과 아이콘은 모든 크기에서 비례한다. 아이콘이 글보다 커지지 않는다(PRINCIPLES B16).
+- Option row: horizontal padding 8, 10, 12, 12; gap between icon and text 8, 8, 10, 10; text `body`, icon 16. Don't add a 28px row. Select and combobox have the same height as their trigger when both use the same size name. Item corners are `sm` and concentric inside an `md` panel.
+- Tag: horizontal padding 6, 8, 10, 12; text `caption`, `small`, `body`, `body`; icon 12, 12, 14, 16. The clear (×) button follows the chip's text color (by variant and tone). At rest it is 64%; when pressed or hovered, it is 100% with a 12% background of the same color.
+- Table cell: row height is a minimum. With top and bottom padding of 4, 6, 8, 10, every size keeps a 20px content box. Two-line cells use the same top and bottom padding.
+- Text and icons scale proportionally at every size. An icon never grows larger than its text (PRINCIPLES B16).
 
-**6. 아이콘과 글을 한 줄에 둘 때(구속).** 모든 컴포넌트가 지킨다. 같은 내용을 위 "정렬과 간격 리듬"과 PRINCIPLES 5.2절과 B17이 정한다.
-- 아이콘 상자는 정사각형이고 `inline-flex items-center justify-center`로 글리프를 가운데 둔다.
-- 높이가 정해진 컨트롤(단추, 칩, 배지, 입력란, 선택지 행)은 `items-center`로 아이콘 중심과 글 중심을 맞추고, 줄 높이가 컨트롤 높이를 밀어내지 않게 한다.
-- 글이 여러 줄이 될 수 있으면 `items-start`로 두고 아이콘 상자 높이를 첫 줄의 줄 높이와 같게 해서 첫 줄에 맞춘다. 여러 줄 묶음에 `items-center`를 쓰지 않는다.
-- 크기가 다른 글을 한 줄에 둘 때는 `items-baseline`으로 기준선을 맞춘다. 아이콘이 섞이면 기준선 대신 첫 줄 상자에 맞춘다.
-- 같은 종류의 줄은 시작선, 기준선, 끝선이 서로 맞는다(예: 메뉴 제목은 항목 글이 시작하는 자리에서 시작한다).
+**6. Icon and text on one line (binding).** Every component follows this. The same rules are set by "Alignment and spacing rhythm" above, section 5.2 of PRINCIPLES, and B17.
+- The icon box is square, and `inline-flex items-center justify-center` centers the glyph.
+- For controls with a fixed height (buttons, chips, badges, inputs, option rows), use `items-center` to align the icon's center with the text's center, and don't let the line height push out the control's height.
+- If the text can wrap onto several lines, use `items-start` and set the icon box height equal to the line height of the first line, so the icon aligns to the first line. Don't use `items-center` on a multi-line group.
+- When text of different sizes shares one line, align baselines with `items-baseline`. When an icon is mixed in, align to the first-line box instead of the baseline.
+- Lines of the same kind share a start line, baseline, and end line (for example, a menu title starts where the item text starts).
 
-## 브라우저 기준
+## Browser baseline
 
-OKLCH, `color-mix()`, `linear()` 곡선: Chrome과 Edge 113 이상, Safari 17 이상, Firefox 128 이상. squircle 모서리는 Chromium 139 이상이 필요하고, 그 밖에서는 위에 적은 대로 원호로 그린다.
+OKLCH, `color-mix()`, and `linear()` curves need Chrome and Edge 113 or later, Safari 17 or later, or Firefox 128 or later. Squircle corners need Chromium 139 or later; elsewhere, draw them as circular arcs, as noted above.
 
-## 2.0에서 다루지 않는 것
+## Not covered in 2.0
 
-- 터미널 색(`ansi-*`)과 확장 문법 강조.
-- 고대비 테마. 검사기는 `themes`의 세 번째 항목을 이미 받는다.
-- 디자인 캔버스 토큰(아트보드 선택, 안내선, 눈금자).
+- Terminal colors (`ansi-*`) and extended syntax highlighting.
+- High-contrast theme. The checker already accepts a third item in `themes`.
+- Design canvas tokens (artboard selection, guides, rulers).

@@ -5,7 +5,6 @@ import { cva, type VariantProps } from 'class-variance-authority';
 //                   outline / ghost variants, replace the identity fill: solid = tone solid with on initials, soft = tone soft,
 //                   outline = a 1px tone border on no fill, ghost = the initials alone in the tone text.
 //   radius   full (the circle, own), md (a rounded square) or none (a square).
-//   shadow   its elevation (none: flat, no ring; owner 2026-10-27 dropped the 2px cut-out ring).
 export const avatarVariants = cva('relative inline-grid shrink-0 select-none place-items-center rounded-full font-ui', {
   variants: {
     kind: { person: '', agent: 'bg-surface' },
@@ -21,7 +20,6 @@ export const avatarVariants = cva('relative inline-grid shrink-0 select-none pla
     variant: { solid: '', soft: '', outline: '', ghost: '' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     radius: { full: '', md: 'rounded-md', none: 'rounded-none' },
-    shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
   compoundVariants: [
     // The agent kind keeps surface.base over the identity colour (color sorts after kind).
@@ -54,10 +52,10 @@ export const avatarVariants = cva('relative inline-grid shrink-0 select-none pla
     { variant: 'ghost', tone: 'info', className: 'bg-transparent text-info-text shadow-none' },
     { variant: 'ghost', tone: 'agent', className: 'bg-transparent text-text-secondary shadow-none' },
   ],
-  defaultVariants: { kind: 'person', color: 'coral', size: 'sm', variant: 'solid', tone: 'neutral', radius: 'full', shadow: 'none' },
+  defaultVariants: { kind: 'person', color: 'coral', size: 'sm', variant: 'solid', tone: 'neutral', radius: 'full' },
 });
 
-/** The agent's spectrum core; only the agent kind renders it (P2). It follows the root radius. */
+/** The agent's spectrum core; only the agent kind renders it. It follows the root radius. */
 export const avatarCore = cva('absolute inset-4 rounded-[inherit]', {
   variants: { kind: { person: 'hidden', agent: 'spectrum-fill' } },
   defaultVariants: { kind: 'person' },

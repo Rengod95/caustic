@@ -6,7 +6,7 @@ import { cn } from '../../lib/cn.ts';
 import type { BlockRadius2 } from '../../lib/common-props.ts';
 import type { OptionRowSize } from '../menu/menu.variants.ts';
 import {
-  listRowButtonVariants, listRowIconVariants, listRowPartVariants, type ListRowButtonTone, type ListRowButtonVariant,
+  listRowButtonVariants, listRowIconVariants, listRowPartVariants, type ListRowButtonVariant,
 } from './list-row-button.variants.ts';
 
 export interface ListRowButtonProps extends Omit<ComponentProps<'button'>, 'children' | 'value'> {
@@ -22,8 +22,8 @@ export interface ListRowButtonProps extends Omit<ComponentProps<'button'>, 'chil
   chevron?: boolean;
   /** The current row: fill-selected, data-selected and aria-current="true". */
   selected?: boolean;
-  /** Status colour. danger: the title and icon take danger-text; a transparent row takes danger-wash under the pointer. */
-  tone?: ListRowButtonTone;
+  /** Destructive row: the title and icon take danger-text, and a transparent row takes danger-wash under the pointer. */
+  danger?: boolean;
   /** Emphasis of the face, strongest first. Default ghost. */
   variant?: ListRowButtonVariant;
   /** The option-row scale: xs 32 (default), sm 36, md 40, lg 44. */
@@ -35,14 +35,14 @@ export interface ListRowButtonProps extends Omit<ComponentProps<'button'>, 'chil
 }
 
 export function ListRowButton({
-  icon, children, meta, value, chevron = false, selected = false, tone = 'neutral', variant = 'ghost', size = 'xs', radius = 'sm',
+  icon, children, meta, value, chevron = false, selected = false, danger = false, variant = 'ghost', size = 'xs', radius = 'sm',
   type = 'button', disabled = false, asChild = false, className, ...props
 }: ListRowButtonProps) {
   const Comp = asChild ? Slot : 'button';
   return (
     <Comp
       data-slot="list-row-button"
-      data-tone={tone}
+      data-danger={danger ? '' : undefined}
       data-variant={variant}
       data-size={size}
       data-selected={selected ? '' : undefined}
@@ -51,10 +51,10 @@ export function ListRowButton({
       type={asChild ? undefined : type}
       disabled={asChild ? undefined : disabled}
       aria-disabled={asChild && disabled ? true : undefined}
-      className={cn(listRowButtonVariants({ tone, variant, size, radius }), className)}
+      className={cn(listRowButtonVariants({ danger, variant, size, radius }), className)}
       {...props}
     >
-      {icon ? <span data-slot="list-row-button-icon" aria-hidden className={listRowIconVariants({ tone })}>{icon}</span> : null}
+      {icon ? <span data-slot="list-row-button-icon" aria-hidden className={listRowIconVariants({ danger })}>{icon}</span> : null}
       {asChild ? <Slottable>{children}</Slottable> : <span data-slot="list-row-button-title" className={meta ? listRowPartVariants.title : listRowPartVariants.titleFill}>{children}</span>}
       {meta ? <span data-slot="list-row-button-meta" className={listRowPartVariants.meta}>{meta}</span> : null}
       {value ? <span data-slot="list-row-button-value" className={listRowPartVariants.value}>{value}</span> : null}

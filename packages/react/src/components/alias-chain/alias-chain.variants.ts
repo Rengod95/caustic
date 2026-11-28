@@ -1,8 +1,8 @@
 import { cva } from 'class-variance-authority';
 import { gap2Class } from '../../lib/common-props.ts';
 
-// AliasChain has no tone, variant, radius or shadow: it is a read-only path of token chips (the mono Badge) joined by
-// Fresnel's arrow (the Solar ArrowRight icon, text.tertiary). size is passed to the chips; gap spaces chip and arrow.
+// AliasChain has no colour, variant, radius or elevation prop: it is a read-only path of token chips (the mono Badge) joined by
+// an arrow (the ArrowRight icon, text.tertiary). size is passed to the chips; gap spaces chip and arrow.
 
 const GAP_AUTO = 'gap-6';
 
@@ -16,7 +16,7 @@ export const aliasChainItemVariants = cva('inline-flex items-center', {
   compoundVariants: [{ gap: 'auto', className: GAP_AUTO }],
 });
 
-/** The arrow: a box as tall as the chip so the icon centre is the chip centre; tertiary like Fresnel's separators. */
+/** The arrow: a box as tall as the chip so the icon centre is the chip centre; tertiary like the other separators. */
 export const aliasChainArrowVariants = cva('inline-flex flex-none items-center justify-center text-text-tertiary');
 
 /** The resolved chip: one step stronger edge, primary text, medium weight. */

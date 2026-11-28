@@ -10,7 +10,7 @@ export default defineEntry({
   pairs: ['badge', 'section-header', 'breadcrumb', 'scroll-area'],
   consider: [
     { id: 'segmented-control', when: 'the choice switches a view or mode of the same content' },
-    { id: 'list-navigation', when: 'there are many sections listed in a side column' },
+    { id: 'nav-list', when: 'there are many sections listed in a side column' },
     { id: 'breadcrumb', when: 'the user moves up a hierarchy rather than across siblings' },
   ],
   category: 'navigation',

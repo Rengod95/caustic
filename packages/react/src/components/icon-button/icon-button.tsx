@@ -19,7 +19,7 @@ export interface IconButtonProps extends Omit<ComponentProps<'button'>, 'childre
   variant?: Variant2;
   /** Corner radius; unset keeps the size radius (xs sm, the others md). full is the circle. */
   radius?: Radius2;
-  /** Hit target 24 · 28 · 32 · 40. */
+  /** Hit target 24, 28, 32 or 40. */
   size?: 'xs' | 'sm' | 'md' | 'lg';
   /** Controlled on state. Makes the button a toggle (aria-pressed, data-state). */
   pressed?: boolean;
@@ -33,8 +33,8 @@ export interface IconButtonProps extends Omit<ComponentProps<'button'>, 'childre
 
 /**
  * Square, frameless icon action. Pair with Tooltip for the name and shortcut. With pressed / defaultPressed it is a toggle
- * (aria-pressed): a ghost toggle rests on the neutral well and inverts when on (the former IconToggle). A toggle defaults to
- * sm (28px, 16px icon, md radius; owner 2026-10-28, icon-toggle proposal 2); a plain IconButton keeps md. Dense inspector
+ * (aria-pressed): a ghost toggle rests on the neutral well and inverts when on. A toggle defaults to
+ * sm (28px, 16px icon, md radius); a plain IconButton keeps md. Dense inspector
  * rows pass size="xs".
  */
 export function IconButton({

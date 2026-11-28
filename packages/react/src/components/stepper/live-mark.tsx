@@ -13,7 +13,7 @@ const particlesClass = 'relative block size-14 scale-(--stepper-live-scale,1)';
 const orbitClass = 'absolute inset-0 block';
 const orbitReverseClass = '[animation-direction:reverse]';
 const orbitBusyClass = 'animate-orbit';
-const particleClass = 'absolute start-(--x) top-(--y) block size-2 rounded-full bg-(--tone-solid) [animation-delay:var(--delay)]';
+const particleClass = 'absolute start-(--x) top-(--y) block size-2 rounded-full bg-(--stepper-solid) [animation-delay:var(--delay)]';
 const particleBusyClass = 'animate-breathe';
 
 export function Particles({ moving }: { moving: boolean }) {

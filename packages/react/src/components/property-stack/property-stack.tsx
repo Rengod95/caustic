@@ -74,7 +74,7 @@ export type PropertyStackChange = { field: 'opacity'; id: string; value: number 
 export interface PropertyStackProps extends Omit<ComponentProps<'section'>, 'title' | 'children' | 'onSelect'>, Omit<CommonProps, 'tone'> {
   /** paint: swatch lead, opacity field, actions on hover, rows 8px apart. effect: icon lead, no field, actions always, rows 4px apart. */
   kind?: PropertyStackKind | undefined;
-  /** Section title ("Fill", "Fill · 3 selected"). Omitted: the bare list without a section or header. */
+  /** Section title ("Fill", "Fill, 3 selected"). Omitted: the bare list without a section or header. */
   title?: ReactNode;
   /** The items, top first. */
   items?: PropertyItem[] | undefined;

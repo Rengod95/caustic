@@ -2,18 +2,18 @@ import { cva } from 'class-variance-authority';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
 
 /**
- * The field family (FOUNDATION D8 §5): the box is 32 · 36 · 40 · 44 (xs · sm · md · lg), md by default. The field
+ * The field family: the box is 32 · 36 · 40 · 44 (xs · sm · md · lg), md by default. The field
  * takes that height, and the corner is md (the field corner, as Input). The stepper (NumberStepper) is its own component on the same family.
  *
- * Emphasis (variant) and tone follow the Input:
- *   solid   surface-raised face with a 1px border edge (a tone: its edge)
- *   subtle  the soft face plus a 1px inside tone edge (neutral: border), drawn with inset-ring
- *   soft    the muted face (surface-muted, as Input); a status tone takes its wash. The default: an inspector value on grey
- *   outline the surface face and a 1px border edge (a tone: its edge)
+ * Emphasis (variant), as Input:
+ *   solid   surface-raised face with a 1px border edge
+ *   subtle  the soft face plus a 1px inside border edge, drawn with inset-ring
+ *   soft    the muted face (surface-muted, as Input). The default: an inspector value on grey
+ *   outline the surface face and a 1px border edge
  *   ghost   no face or edge until hover
- * Hover and pressed are an overlay of fill-hover / fill-pressed on the face (FOUNDATION 상태), so the face colour stays.
- * Focus never changes the face and never draws focus-field (owner 2026-11-27): the field keeps its face and edge and adds
- * the focus ring (--cs-focus). Invalid is the danger edge (kept with focus); disabled is a colour (surface-muted, text-disabled).
+ * Hover and pressed are an overlay of fill-hover / fill-pressed on the face, so the face colour stays.
+ * Focus never changes the face: the field keeps its face and edge and adds the focus ring (--cs-focus).
+ * Invalid is the danger edge (kept with focus); disabled is a colour (surface-muted, text-disabled).
  * The state rules (data-*) are (0,2,0) and win over the variant faces and edges (0,1,0).
  */
 
@@ -38,43 +38,20 @@ export const numberFieldVariants = cva([
   'data-[disabled]:pointer-events-none data-[disabled]:bg-surface-muted data-[disabled]:text-text-disabled',
 ], {
   variants: {
-    tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
+    // The faces are the Input's (round 4): solid surface-raised, subtle and soft surface-muted, outline surface.
+    // solid, subtle and outline keep their border edge under focus and add the ring.
     variant: {
-      // solid and outline draw their focus ring in compoundVariants, with the tone's edge.
-      // The faces are the Input's (round 4): solid surface-raised, subtle and soft surface-muted, outline surface.
-      solid: 'bg-surface-raised',
-      subtle: 'bg-surface-muted focus-within:shadow-focus',
+      solid: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]',
+      subtle: `bg-surface-muted focus-within:shadow-focus ${subtleEdgeClass.neutral}`,
       soft: 'bg-surface-muted focus-within:shadow-focus',
-      outline: 'bg-surface',
+      outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]',
       ghost: 'bg-transparent focus-within:shadow-focus',
     },
     // The horizontal inset is the Input's at each size (10 / 10 / 12 / 14), on the box, so the label, prefix, value and suffix
     // sit inside it; the control keeps the same 2px as Input; the label and the affixes carry none.
     size: { xs: 'h-field-xs px-10', sm: 'h-field-sm px-10', md: 'h-field-md px-12', lg: 'h-field-lg px-14' },
   },
-  compoundVariants: [
-    { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
-    { variant: 'subtle', tone: 'neutral', className: subtleEdgeClass.neutral },
-    { variant: 'subtle', tone: 'success', className: `bg-success-wash ${subtleEdgeClass.success}` },
-    { variant: 'subtle', tone: 'warning', className: `bg-warning-wash ${subtleEdgeClass.warning}` },
-    { variant: 'subtle', tone: 'danger', className: `bg-danger-wash ${subtleEdgeClass.danger}` },
-    { variant: 'subtle', tone: 'info', className: `bg-info-wash ${subtleEdgeClass.info}` },
-    // solid and outline: focus keeps the tone's edge and adds the ring.
-    { variant: 'solid', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]' },
-    { variant: 'solid', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-success-edge),var(--cs-focus)]' },
-    { variant: 'solid', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge),var(--cs-focus)]' },
-    { variant: 'solid', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]' },
-    { variant: 'solid', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-info-edge),var(--cs-focus)]' },
-    { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]' },
-    { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-success-edge),var(--cs-focus)]' },
-    { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge),var(--cs-focus)]' },
-    { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]' },
-    { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-info-edge),var(--cs-focus)]' },
-  ],
-  defaultVariants: { tone: 'neutral', variant: 'soft', size: 'md' },
+  defaultVariants: { variant: 'soft', size: 'md' },
 });
 
 /** The input: the bare value text, tabular figures, the type step of the size. */

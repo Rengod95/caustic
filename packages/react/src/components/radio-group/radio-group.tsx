@@ -38,7 +38,7 @@ export interface RadioGroupProps extends Omit<ComponentProps<'div'>, 'onChange' 
 export function RadioGroup({ value, defaultValue = '', onValueChange, disabled = false, orientation = 'vertical', tone, variant, size, gap, className, children, ...props }: RadioGroupProps) {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
-  // One Tab stop (WAI-ARIA radio group, owner 2026-10-28 proposal C): the checked enabled item, or the first enabled item
+  // One Tab stop (WAI-ARIA radio group): the checked enabled item, or the first enabled item
   // while nothing is checked. Read from the DOM after every render so it follows items being added, removed or disabled.
   const [stop, setStop] = useState<string | null | undefined>(undefined);
   useLayoutEffect(() => {

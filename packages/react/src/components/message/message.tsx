@@ -10,7 +10,7 @@ import { messageActionsVariants, messageBodyVariants, messageOrbVariants, messag
 /** Message steps sm, md (default) and lg. */
 type MessageSize = Extract<Size2, 'sm' | 'md' | 'lg'>;
 
-/** The four looks of a bubble (D8). */
+/** The four looks of a bubble. */
 type MessageVariant = Extract<Variant2, 'solid' | 'soft' | 'outline' | 'subtle'>;
 
 export interface MessageProps extends Omit<ComponentProps<'div'>, 'children'> {
@@ -54,7 +54,7 @@ export function Message({ variant, radius, size, streaming = false, meta, onCopy
       <div data-slot="message-body" data-streaming={streaming || undefined} className={messageBodyVariants({ streaming })}>{children}</div>
       {hasMeta && (
         <div data-slot="message-meta" className="flex items-start gap-6 text-caption tracking-[var(--cs-text-prose-tracking)] text-text-tertiary group-data-[variant=solid]/message:text-text-inverse/70">
-          {/* The identity mark is the ink DotOrb (D6): it moves while the turn streams and stays still when done. */}
+          {/* The identity mark is the ink DotOrb: it moves while the turn streams and stays still when done. */}
           <span data-slot="message-orb" aria-hidden className={messageOrbVariants()}>
             <DotOrb state="working" tone={variant === 'solid' ? 'current' : 'ink'} kind="progress" size={12} live={streaming} />
           </span>

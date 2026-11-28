@@ -37,10 +37,10 @@ const Proposal = (props: Record<string, unknown>) => (
   <AgentRequest kind="proposal" title="Add saved cards" badge="Plan mode" {...props}>{proposalBody}</AgentRequest>
 );
 const Review = (props: Record<string, unknown>) => (
-  <AgentRequest kind="review" title={reviewTitle} subtitle="Caustic · Pricing refresh" {...props}>{reviewBody}</AgentRequest>
+  <AgentRequest kind="review" title={reviewTitle} subtitle="Pricing refresh" {...props}>{reviewBody}</AgentRequest>
 );
 const Question = (props: Record<string, unknown>) => (
-  <AgentRequest kind="question" lead="Question" title="Expiry date" subtitle="Cards chat · 2:41 PM" {...props}>
+  <AgentRequest kind="question" lead="Question" title="Expiry date" subtitle="Cards chat, 2:41 PM" {...props}>
     <ChoiceGroup layout="answer" question="Should saved cards show the expiry date?" defaultValue="show">
       <ChoiceGroupItem value="show" title="Show expiry" description="“Visa •••• 4242, 08/27”" />
       <ChoiceGroupItem value="hide" title="Hide expiry" description="Shorter rows, details on tap" />
@@ -59,7 +59,7 @@ export default defineFixture({
     if (status != null && status !== 'pending') {
       return (
         <div className="w-400 max-w-full">
-          <AgentRequest kind={k} status={status as 'answered'} title="Allowed once" subtitle="Edited 12 instances · 2:41 PM" {...props} />
+          <AgentRequest kind={k} status={status as 'answered'} title="Allowed once" subtitle="Edited 12 instances, 2:41 PM" {...props} />
         </div>
       );
     }
@@ -79,7 +79,7 @@ export default defineFixture({
     'permission-request-permission-request': () => (
       <div className="grid gap-14">
         <Permission />
-        <AgentRequest kind="permission" status="allowed" title="Allowed once" subtitle="Edited 12 instances · 2:41 PM" />
+        <AgentRequest kind="permission" status="allowed" title="Allowed once" subtitle="Edited 12 instances, 2:41 PM" />
       </div>
     ),
   },

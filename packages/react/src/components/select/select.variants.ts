@@ -5,6 +5,8 @@ import { subtleEdgeClass } from '../../lib/common-props.ts';
 // one family: no hover step on an edge or a fill, focus and an open list add the focus ring and keep the face.
 // Focus and an open list never change the face: they add the focus ring (owner 2026-11-27, the field family rule).
 const SOFT_FACE = 'focus-visible:shadow-focus data-[state=open]:shadow-focus';
+// The outline and solid edge: focus and an open list keep it and add the ring.
+const EDGE_RING = 'shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]';
 
 /**
  * Option state on top of the menu item anatomy. The chosen option (data-selected; Radix also sets data-state="checked")
@@ -23,10 +25,10 @@ export const selectOptionVariants = cva([
 export const selectCheckVariants = cva('ml-auto inline-flex shrink-0 items-center text-text-secondary group-data-[disabled]:text-text-disabled animate-pop [&_svg]:size-icon-sm');
 
 /**
- * The select trigger is the field family, as Input. variant outline (default) is a field with a 1px edge in the tone's
- * edge colour (neutral: border); soft is a grey well with no edge, filled with the tone's wash (neutral: surface-muted); subtle is soft with a 1px tone edge (neutral: border).
+ * The select trigger is the field family, as Input. variant outline (default) is a field with a 1px border edge; soft is a
+ * grey well with no edge, filled with surface-muted; subtle is soft with a 1px border edge.
  * Hover changes nothing but ghost (fill-hover), as in Input. Focus and an open
- * list keep the face and its edge and add the focus ring, in every tone.
+ * list keep the face and its edge and add the focus ring.
  * Invalid is the danger edge. Disabled is a colour (surface-muted fill, disabled text, subtle edge), not opacity.
  * size keeps the field heights: xs 32 · sm 36 · md 40 (default) · lg 44.
  */
@@ -38,12 +40,11 @@ export const selectTriggerVariants = cva([
   'disabled:pointer-events-none disabled:bg-surface-muted disabled:text-text-disabled disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
 ], {
   variants: {
-    tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     variant: {
-      outline: 'bg-surface',
-      solid: 'bg-surface-raised',
-      subtle: '',
-      soft: SOFT_FACE,
+      outline: `bg-surface ${EDGE_RING}`,
+      solid: `bg-surface-raised ${EDGE_RING}`,
+      subtle: `${SOFT_FACE} bg-surface-muted ${subtleEdgeClass.neutral}`,
+      soft: `${SOFT_FACE} bg-surface-muted`,
       ghost: 'bg-transparent hover:bg-fill-hover focus-visible:shadow-focus data-[state=open]:shadow-focus',
     },
     size: {
@@ -53,23 +54,5 @@ export const selectTriggerVariants = cva([
       lg: 'h-field-lg px-12 text-body font-medium',
     },
   },
-  compoundVariants: [
-    { variant: ['outline', 'solid'], tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]' },
-    { variant: ['outline', 'solid'], tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-success-edge),var(--cs-focus)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-success-edge),var(--cs-focus)]' },
-    { variant: ['outline', 'solid'], tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge),var(--cs-focus)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge),var(--cs-focus)]' },
-    { variant: ['outline', 'solid'], tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]' },
-    { variant: ['outline', 'solid'], tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-info-edge),var(--cs-focus)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-info-edge),var(--cs-focus)]' },
-    { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
-    // subtle × tone: soft's face and tone wash plus the tone's 1px edge (neutral: border). Hover and open are soft's.
-    { variant: 'subtle', tone: 'neutral', className: `${SOFT_FACE} bg-surface-muted ${subtleEdgeClass.neutral}` },
-    { variant: 'subtle', tone: 'success', className: `${SOFT_FACE} bg-success-wash ${subtleEdgeClass.success}` },
-    { variant: 'subtle', tone: 'warning', className: `${SOFT_FACE} bg-warning-wash ${subtleEdgeClass.warning}` },
-    { variant: 'subtle', tone: 'danger', className: `${SOFT_FACE} bg-danger-wash ${subtleEdgeClass.danger}` },
-    { variant: 'subtle', tone: 'info', className: `${SOFT_FACE} bg-info-wash ${subtleEdgeClass.info}` },
-  ],
-  defaultVariants: { tone: 'neutral', variant: 'outline', size: 'md' },
+  defaultVariants: { variant: 'outline', size: 'md' },
 });

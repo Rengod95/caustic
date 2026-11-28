@@ -1,7 +1,7 @@
 import { defineEntry } from '../schema.ts';
 
 export default defineEntry({
-  id: 'list-navigation',
+  id: 'nav-list',
   intent: 'A sidebar column of nav items, canvas pages or agent sessions, with groups, counts and nesting.',
   roles: ['navigation.local', 'navigation.global'],
   alsoFits: ['collection.tree', 'agent.plan'],

@@ -29,7 +29,7 @@ const FONTS: Record<string, { css: string; meta: string; italic?: boolean }> = {
 const fonts: ComboboxOptionData[] = [
   { value: 'Newsreader', label: 'Newsreader' },
   { value: 'Geist', label: 'Geist', badge: <Badge radius="xs">Project</Badge> },
-  { value: 'Pretendard Variable', label: '프리텐다드' },
+  { value: 'Pretendard Variable', label: 'Pretendard Variable' },
   { value: 'Tiempos Text', label: 'Tiempos Text', badge: <Badge tone="warning" icon={<TriangleAlert />}>Missing</Badge> },
 ];
 const fontRow = (o: ComboboxOptionData) => {
@@ -61,13 +61,13 @@ const fontPicker = {
 const tile = (initial: string) => <ComboboxTile>{initial}</ComboboxTile>;
 const models = (sonnet: string): ComboboxGroupData[] => [
   {
-    label: 'Anthropic · connected',
+    label: 'Provider A, connected',
     options: [
-      { value: 'claude-opus', label: 'Claude Opus', description: 'Deep · 1M context', leading: tile('A') },
-      { value: 'claude-sonnet', label: 'Claude Sonnet', description: sonnet, leading: tile('A') },
+      { value: 'model-a', label: 'Model A', description: 'Deep, 1M context', leading: tile('A') },
+      { value: 'model-b', label: 'Model B', description: sonnet, leading: tile('A') },
     ],
   },
-  { label: 'OpenAI · not connected', options: [] },
+  { label: 'Provider B, not connected', options: [] },
 ];
 const connect = (shimmer = true, onSelect?: never) => (
   <ComboboxRow shimmer={shimmer} onSelect={onSelect} leading={<ComboboxTile><Plus /></ComboboxTile>}>Connect provider…</ComboboxRow>
@@ -77,24 +77,24 @@ export default defineFixture({
   id: 'combobox',
   // inline mode (default): the list is always in place. Cases (inline = false) show the specimen text “acc”; scenario
   // instances start empty unless they set defaultInputValue. Item-level props apply to the first option.
-  // popup mode: the panel is rendered in place and open, under a default trigger, with the model groups (Claude
-  // Sonnet chosen), a badge on the first model and the connect row. onSelect is injected on the connect row;
+  // popup mode: the panel is rendered in place and open, under a default trigger, with the model groups (Model B
+  // chosen), a badge on the first model and the connect row. onSelect is injected on the connect row;
   // optionDisabled disables the first model; shimmer sweeps the connect row's label.
   // The fixture draws in place (ComboboxInPlace), so the specimen shows the list without a floating layer.
   render: ({ defaultInputValue, mode, onSelect, optionDisabled, shimmer, ...props }) => (mode === 'popup' ? (
     <ComboboxInPlace.Provider value><div className="w-320">
       <Combobox
         mode="popup" defaultOpen aria-label="Model" searchLabel="Search models" placeholder="Search models" listLabel="Models" popupLabel="Models"
-        resultsLabel={resultsLabel} triggerLabel={l => (l ? `Model: ${l}` : 'Model')} defaultValue="claude-sonnet"
+        resultsLabel={resultsLabel} triggerLabel={l => (l ? `Model: ${l}` : 'Model')} defaultValue="model-b"
         groups={[
           {
-            label: 'Anthropic · connected',
+            label: 'Provider A, connected',
             options: [
-              { value: 'claude-opus', label: 'Claude Opus', description: 'Deep · 1M context', leading: tile('A'), badge: <Badge radius="xs">New</Badge>, disabled: optionDisabled === true },
-              { value: 'claude-sonnet', label: 'Claude Sonnet', description: 'Balanced', leading: tile('A') },
+              { value: 'model-a', label: 'Model A', description: 'Deep, 1M context', leading: tile('A'), badge: <Badge radius="xs">New</Badge>, disabled: optionDisabled === true },
+              { value: 'model-b', label: 'Model B', description: 'Balanced', leading: tile('A') },
             ],
           },
-          { label: 'OpenAI · not connected', options: [] },
+          { label: 'Provider B, not connected', options: [] },
         ]}
         footer={connect(shimmer === true, onSelect as never)}
         {...props}
@@ -141,7 +141,7 @@ export default defineFixture({
       <ComboboxInPlace.Provider value>
         <div className="w-model-menu-w">
           <Combobox
-            mode="popup" trigger={null} aria-label="Models" searchLabel="Search models" placeholder="Search models" defaultValue="claude-opus"
+            mode="popup" trigger={null} aria-label="Models" searchLabel="Search models" placeholder="Search models" defaultValue="model-a"
             groups={models('Balanced')} footer={connect()}
           />
         </div>

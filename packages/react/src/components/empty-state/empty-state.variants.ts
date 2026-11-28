@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
-// Empty state (FOUNDATION 2.0, D8). Three groups stacked one gap apart: the mark (icon or media), the text (title and
-// description) and the actions. The one variant axis is the region's outline: plain (default, as Fresnel draws it: no outline,
+// Empty state. Three groups stacked one gap apart: the mark (icon or media), the text (title and
+// description) and the actions. The one variant axis is the region's outline: plain (default: no outline,
 // no fill) or dashed. The icon is a bare glyph (no tile); tone colours it.
 export const emptyStateVariants = cva('animate-enter grid w-full justify-items-center px-16 text-center', {
   variants: {
@@ -27,7 +27,7 @@ export const emptyStateVariants = cva('animate-enter grid w-full justify-items-c
   defaultVariants: { variant: 'plain', radius: 'md', size: 'md' },
 });
 
-// The icon: a bare glyph, no tile or fill behind it (round 3). icon-md at xs, icon-lg at sm, icon-xl at md and lg. The tone colours it.
+// The icon: a bare glyph, no tile or fill behind it. icon-md at xs, icon-lg at sm, icon-xl at md and lg. The tone colours it.
 export const emptyStateIcon = cva('inline-flex flex-none items-center justify-center', {
   variants: {
     size: {
@@ -47,7 +47,7 @@ export const emptyStateIcon = cva('inline-flex flex-none items-center justify-ce
   defaultVariants: { size: 'md', tone: 'neutral' },
 });
 
-/** The title: sans in the root ink. md is one step up from title-sm (owner 2026-10-27); lg follows; xs keeps the list step. */
+/** The title: sans in the root ink. md is one step up from title-sm; lg follows; xs keeps the list step. */
 export const emptyStateTitle = cva('text-text', {
   variants: {
     size: { xs: 'text-body font-medium', sm: 'text-title-sm', md: 'text-title-sm', lg: 'text-title-lg' },

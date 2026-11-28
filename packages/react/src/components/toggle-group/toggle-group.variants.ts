@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
-// variant is the track: soft = inset fill + border.subtle hairline (the specimen); outline = transparent + border.default
-// hairline; solid = neutral.track fill, no edge; ghost = no fill, no edge. The track is inset, not floating: no shadow axis.
+// variant is the track: soft = inset fill + border-subtle hairline; outline = transparent + border hairline; solid = fill-pressed
+// track, no edge; ghost = no fill, no edge. The track is inset, not floating: no shadow axis.
 // relative and group: a single group draws its sliding thumb in the track (toggleGroupThumb), under the items.
 export const toggleGroupVariants = cva(
   'relative group/toggle-group inline-flex gap-2 rounded-md p-4',
@@ -26,7 +26,7 @@ export const toggleGroupItem = cva(
     // relative: the sliding thumb sits under the items (single groups).
     'relative inline-grid shrink-0 place-items-center rounded-sm bg-transparent text-text-secondary',
     'transition-control outline-none',
-    // An off item hovers as a neutral.hover well inside the track (owner 2026-10-28): text colour alone was too weak a cue on a 32px icon target.
+    // An off item hovers with a fill-hover well inside the track: a text colour change alone is too weak a cue on a 32px icon target.
     'hover:text-text data-[state=off]:hover:bg-fill-hover focus-visible:shadow-focus',
     // On = the segment thumb (control family): raised fill + control edge.
     'data-[state=on]:bg-surface-raised data-[state=on]:text-text',
@@ -38,18 +38,10 @@ export const toggleGroupItem = cva(
   ],
   {
     variants: {
-      // tone colours the icon of an on item; the thumb stays the control-raised chip (neutral = text.primary, the specimen).
-      tone: {
-        neutral: '',
-        success: 'data-[state=on]:text-success-text',
-        warning: 'data-[state=on]:text-warning-text',
-        danger: 'data-[state=on]:text-danger-text',
-        info: 'data-[state=on]:text-info-text',
-      },
       // Icon targets at 28px and under press with press-sm, larger ones with press (both 0.98).
       size: { xs: 'size-control-sm press-sm', sm: 'size-control-md press-sm', md: 'size-control-lg press', lg: 'size-control-xl press' },
     },
-    defaultVariants: { tone: 'neutral', size: 'md' },
+    defaultVariants: { size: 'md' },
   },
 );
 

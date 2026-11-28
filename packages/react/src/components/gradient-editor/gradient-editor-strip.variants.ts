@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 
-// GradientEditor.Strip. The part's common props map onto axes with their own names (barSize, stripRadius, stripShadow,
-// barTone, barVariant) so they do not shadow the GradientEditor root axes.
+// GradientEditor.Strip. The part's common props map onto axes with their own names (barSize, stripRadius, barVariant)
+// so they do not shadow the GradientEditor root axes.
 
 /** The strip; size steps the bar height (md = 26px, today). */
 export const gradientStripVariants = cva(
@@ -12,20 +12,18 @@ export const gradientStripVariants = cva(
   },
 );
 
-/** Common radius / shadow (lib/common-props) of the strip; the bar follows the radius. */
+/** Common radius (lib/common-props) of the strip; the bar follows the radius. */
 export const gradientStripFrameVariants = cva('', {
   variants: {
-    // Common radius / shadow (lib/common-props): the default key is the component's own look (no class).
+    // Common radius (lib/common-props): the default key is the component's own look (no class).
     stripRadius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: '', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-    stripShadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
-  defaultVariants: { stripRadius: 'sm', stripShadow: 'none' },
+  defaultVariants: { stripRadius: 'sm' },
 });
 
 /**
- * The ramp over a checkerboard. The variant is the emphasis of its edge and the tone the edge colour (lib/common-props):
- * outline neutral is the 1px swatch.edge hairline (today); outline hued = border 6; soft = a 2px soft 3 ring outside;
- * solid = a 1.5px solid 9 edge; ghost = no edge. Disabled takes the disabled.border edge in every tone.
+ * The ramp over a checkerboard. The variant is the emphasis of its edge: outline is the 1px swatch.edge hairline (today);
+ * soft = a 2px soft 3 ring outside; solid = a 1.5px solid 9 edge; ghost = no edge. Disabled takes the disabled.border edge.
  */
 export const gradientStripBarVariants = cva(
   [
@@ -35,7 +33,6 @@ export const gradientStripBarVariants = cva(
   ],
   {
     variants: {
-      barTone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       barVariant: {
         solid: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-surface-inverse)]',
         soft: 'shadow-[0_0_0_2px_var(--cs-color-surface-muted)]',
@@ -43,30 +40,7 @@ export const gradientStripBarVariants = cva(
         ghost: 'shadow-none',
       },
     },
-    compoundVariants: [
-    // solid × tone
-    { barVariant: 'solid', barTone: 'accent', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-surface-inverse)]' },
-    { barVariant: 'solid', barTone: 'success', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-success-solid)]' },
-    { barVariant: 'solid', barTone: 'warning', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-warning-solid)]' },
-    { barVariant: 'solid', barTone: 'danger', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-danger-solid)]' },
-    { barVariant: 'solid', barTone: 'info', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-info-solid)]' },
-    { barVariant: 'solid', barTone: 'agent', className: 'shadow-[inset_0_0_0_1.5px_var(--cs-color-surface-inverse)]' },
-    // soft × tone
-    { barVariant: 'soft', barTone: 'accent', className: 'shadow-[0_0_0_2px_var(--cs-color-surface-muted)]' },
-    { barVariant: 'soft', barTone: 'success', className: 'shadow-[0_0_0_2px_var(--cs-color-success-wash)]' },
-    { barVariant: 'soft', barTone: 'warning', className: 'shadow-[0_0_0_2px_var(--cs-color-warning-wash)]' },
-    { barVariant: 'soft', barTone: 'danger', className: 'shadow-[0_0_0_2px_var(--cs-color-danger-wash)]' },
-    { barVariant: 'soft', barTone: 'info', className: 'shadow-[0_0_0_2px_var(--cs-color-info-wash)]' },
-    { barVariant: 'soft', barTone: 'agent', className: 'shadow-[0_0_0_2px_var(--cs-color-surface-muted)]' },
-    // outline × tone
-    { barVariant: 'outline', barTone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { barVariant: 'outline', barTone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
-    { barVariant: 'outline', barTone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
-    { barVariant: 'outline', barTone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
-    { barVariant: 'outline', barTone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
-    { barVariant: 'outline', barTone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    ],
-    defaultVariants: { barTone: 'neutral', barVariant: 'outline' },
+    defaultVariants: { barVariant: 'outline' },
   },
 );
 

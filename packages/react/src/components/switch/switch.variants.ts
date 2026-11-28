@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 // tone sets the --tone-* slots the on state reads. neutral is ink (the default); the status tones colour the on state only.
 // variant picks how the track carries it:
 //   solid   off: text-disabled track; on: tone solid track, thumb white (control-thumb) on every status tone (default)
-//   subtle  off: a darker track with a border; on: tone wash track, tone solid thumb (the former soft)
+//   subtle  off: a darker track with a border; on: tone wash track, tone solid thumb
 //   outline track transparent with a border-strong edge; on: tone edge, thumb tone solid
 export const switchVariants = cva(
   [
@@ -26,7 +26,7 @@ export const switchVariants = cva(
         subtle: 'bg-[color-mix(in_oklab,var(--cs-color-text-disabled)_82%,black)] inset-ring inset-ring-border-strong data-[state=checked]:bg-(--tone-soft) data-[state=checked]:inset-ring-0 disabled:inset-ring-0',
         outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] data-[state=checked]:bg-transparent data-[state=checked]:shadow-[inset_0_0_0_1px_var(--tone-edge)]',
       },
-      // Four tracks (owner 2026-11-25): xs 28 × 16, sm 34 × 20, md 40 × 24 (default), lg 48 × 28. Capsule thumb inset 2px.
+      // Four tracks: xs 28 × 16, sm 34 × 20, md 40 × 24 (default), lg 48 × 28. Capsule thumb inset 2px.
       size: {
         xs: 'h-switch-xs-h w-switch-xs-w', sm: 'h-switch-sm-h w-switch-sm-w',
         md: 'h-switch-md-h w-switch-md-w', lg: 'h-switch-lg-h w-switch-lg-w',
@@ -36,12 +36,12 @@ export const switchVariants = cva(
   },
 );
 
-// The iOS 26 thumb is a capsule, wider than tall (owner 2026-10-28): 40 × 24 at md, 28 × 19 at sm, inset 2px. It travels
-// 20 / 16px when on, and while held it widens to 48 / 32px toward the centre (a static :active width; the press motion is later).
+// The thumb is a capsule, wider than tall: 24 × 20 at md, 20 × 16 at sm, inset 2px. It travels 12px when on at md,
+// and while held it widens to 30px toward the centre (a static :active width).
 export const switchThumb = cva(
   [
-    // Movement and width on the snappy spring; the thumb colour changes on quick / out (springs only move).
-    'block rounded-full bg-control-thumb transition-[translate,width,background-color] duration-[var(--cs-duration-snappy),var(--cs-duration-snappy),var(--cs-duration-quick)] ease-[var(--cs-ease-snappy),var(--cs-ease-snappy),var(--cs-ease-out)]',
+    // Movement, width and colour share the snappy spring, which is critically damped (no overshoot).
+    'block rounded-full bg-control-thumb transition-[translate,width,background-color] duration-snappy ease-snappy',
     'shadow-md',
   ],
   {

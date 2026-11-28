@@ -5200,6 +5200,7 @@ export default {
       "in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
       "drawer": "cubic-bezier(0.32, 0.72, 0, 1)",
       "in": "cubic-bezier(0.4, 0, 1, 1)",
+      "spring-soft": "cubic-bezier(0.34, 1.9, 0.64, 1)",
       "linear": "linear"
     },
     "spring": {
