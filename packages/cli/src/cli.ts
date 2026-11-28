@@ -51,7 +51,7 @@ usage
   caustic roles [role]
   caustic recipes [id]
   caustic tokens [group] [--values [--theme light|dark]]   --values: semantic colors with light and dark values
-  caustic prompt <id|recipe> [--no-source]   one prompt that installs and fits a component or a screen
+  caustic prompt <id|recipe> [--no-source] [--registry dir]   one prompt that installs and fits a component or a screen
   caustic info                              installed versions, catalog digest, tokens and skill
   caustic check <files…> [--rules a,b] [--github] [--advisory] [--list-rules]
   caustic init [--dir path] [--force] [--no-skill] [--target dir] [--alias a] [--css file] [--registry url]
@@ -461,7 +461,7 @@ const COMMANDS: Record<string, { bools: string[]; values: string[] }> = {
   roles: { bools: [], values: [] },
   recipes: { bools: [], values: [] },
   tokens: { bools: ['values'], values: ['theme'] },
-  prompt: { bools: ['no-source'], values: [] },
+  prompt: { bools: ['no-source'], values: ['registry'] },
   info: { bools: [], values: [] },
   check: { bools: ['github', 'advisory', 'list-rules'], values: ['rules'] },
   init: { bools: ['force', 'dry-run', ...INIT_FLAGS.bools], values: ['dir', 'client', ...INIT_FLAGS.values] },
