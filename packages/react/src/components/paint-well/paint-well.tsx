@@ -3,6 +3,7 @@ import { Link2, Unlink } from '../../icons/index.ts';
 import { useId, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import type * as React from 'react';
 import { cn } from '../../lib/cn.ts';
+import { defined } from '../../lib/defined.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContract } from '../../hooks/use-field-contract.ts';
@@ -186,7 +187,7 @@ export function PaintWell({
           <>
           <div data-slot="paint-well-hex" aria-busy={isReadOnly('hex') || undefined} data-readonly={isReadOnly('hex') || undefined} {...contract.wrapAttrs('hex')} className="min-w-0">
             <Input
-              aria-label={labels.hex} size={size} variant="outline" prefix="#" className={hexInputClass} invalid={hexField.invalid} disabled={isDisabled('hex')}
+              aria-label={labels.hex} {...defined({ size })} variant="outline" prefix="#" className={hexInputClass} invalid={hexField.invalid} disabled={isDisabled('hex')}
               placeholder={isMixed('hex') ? labels.mixed : undefined}
               aria-describedby={hasMessage ? messageId : contract.describedBy('hex')}
               data-field="hex" data-dirty={contract.isDirty('hex') || undefined}
