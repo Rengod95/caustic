@@ -84,7 +84,7 @@
 
 - radius, shadow, size 맵을 `lib/common-props.ts`의 공용 정의로 모은다. 컴포넌트는 공용 맵을 쓰고, 다른 점만 덧붙인다.
 - 입력칸 면(solid, outline, soft, subtle, ghost와 크기)을 `lib/field-face.ts` 하나로 모으고 8개 입력 컴포넌트가 함께 쓴다.
-- number-field 안의 훅을 `hooks/`로 옮긴다. `use-hex-field`는 쓰임에 맞는 이름으로 바꾼다.
+- number-field 안의 훅을 `hooks/`로 옮긴다. `use-hex-input`는 쓰임에 맞는 이름으로 바꾼다.
 - 지운 컴포넌트 이름이 남은 곳(icon-button 스펙의 kind-tile 등)을 정리한다.
 - 끝 상태: 같은 맵 정의가 두 곳 이상에 없고, 화면 결과는 바뀌지 않는다. 바뀌지 않았다는 것은 문서 사이트 화면을 고치기 전과 뒤로 찍어 비교해 확인한다.
 

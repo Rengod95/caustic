@@ -55,7 +55,7 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - `number-field`: 평범한 숫자 입력만 남겼다. 라벨을 끌어 값을 바꾸고(scrub), 앞뒤에 글자나 아이콘(`prefix`, `suffix`)을 둘 수 있다(검토 3차에서 `unit`과 `trailing`을 이 둘로 바꿨다). `appearance`와 `format` 축은 없앴다. 필드 족 면(variant, tone, size)을 따른다.
 - `number-stepper`(새로 만듦): 예전 `appearance="stepper"`. 가운데 값 양옆에 − 와 + 단추가 있다. 기본 variant는 outline이다.
 - `percent-field`(새로 만들었다가 검토 3차에서 지움): `number-field`에 `suffix="%"`를 주면 된다. `parsePercent`, `formatPercent`는 `number-stepper`(확대 조절)가 계속 쓴다.
-- `hex-input`(검토 3차에서 지움): `input`에 `prefix="#"`를 주면 된다. 앞자리, 대소문자, 3·4·6·8자리 검사는 `hooks/use-hex-field.ts`(`useHexField`, `hexFieldClass`)가 맡는다.
+- `hex-input`(검토 3차에서 지움): `input`에 `prefix="#"`를 주면 된다. 앞자리, 대소문자, 3·4·6·8자리 검사는 `hooks/use-hex-input.ts`(`useHexInput`, `hexInputClass`)가 맡는다.
 - `zoom-control`은 지웠다. 확대 조절은 `number-stepper`에 `parsePercent`, `formatPercent`, `min`, `max`, `step`을 주고 `decrementLabel="Zoom out"`, `incrementLabel="Zoom in"`을 달아 만든다. FloatingBar 안에서는 `variant="ghost"`를 쓴다. 맞춤(Fit)과 미리 정한 배율 메뉴는 소비자가 단추와 `Menu`로 곁에 둔다.
 - 단위 필드(`px`, `°`, `ms`)는 따로 만들지 않았다. `number-field`의 `suffix`로 충분하다.
 
@@ -106,7 +106,7 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - `number-field`: `reserved`와 `mixed`(`mixedLabel`)를 지웠다. 값이 여럿으로 갈리는 선택은 `value={null}`과 `placeholder`로, 다른 창이 쓰고 있는 값은 `readOnly`로 나타낸다(읽기 전용이면 키, 끌기, 입력 모두 이벤트가 없다). `unit`과 `trailing`은 `prefix`, `suffix`(글자나 아이콘) 둘로 바꿨다. 기본은 앞뒤 아무것도 없다. 합성 컴포넌트(position-size, corner-radius, stroke-editor 등)는 이 방식으로 옮겼다.
 - `number-stepper`: `step`(− 와 + 한 번에 바뀌는 크기)을 문서와 예시에 드러냈다. 소수 걸음(0.1, 0.25)은 자리 수를 맞춰 더해서 부동소수 오차가 없고, 최소와 최대 제한은 그대로다. `reserved`와 `mixed`는 이번에 건드리지 않았다.
 - `percent-field`는 지웠다. 쓰던 자리는 `number-field`에 `suffix="%"`를 준다. `number-stepper`의 확대 조절은 `parsePercent`, `formatPercent`를 그대로 쓴다(`number-stepper/percent-format.ts`).
-- `hex-input`은 지웠다. `input`에 `prefix="#"`(또는 색 견본)를 주고, 검사는 `useHexField` 훅이 맡는다. color-picker, gradient-editor, paint-well, channel-slider를 옮겼다. 토큰에 묶인 단계 색은 읽기 전용 `input`(링크 아이콘 prefix)으로 보인다.
+- `hex-input`은 지웠다. `input`에 `prefix="#"`(또는 색 견본)를 주고, 검사는 `useHexInput` 훅이 맡는다. color-picker, gradient-editor, paint-well, channel-slider를 옮겼다. 토큰에 묶인 단계 색은 읽기 전용 `input`(링크 아이콘 prefix)으로 보인다.
 - `input`: `sunken` variant를 지웠다. 32px 인스펙터 칸은 `variant="soft" size="xs"`로 만든다(stroke-editor 점선 칸, layer-tree, theme-gallery 예시도 옮겼다).
 - `select`: 고른 값이 트리거에 안 보이던 원인은 Radix 루트에 사용자의 `onValueChange`만 넘겨 Select의 상태가 갱신되지 않은 것이었다. 루트에 `value`와 `onValueChange={setVal}`을 넘기도록 고쳤다. 또 `PickerTrigger`의 outline 기본 가장자리가 soft, ghost에 새던 것을 `PickerTrigger`의 `variant="bare"`(자기 면과 가장자리 없음)로 막았다. 이제 soft는 가장자리가 없고, subtle은 soft 면에 옅은 가장자리다. `combobox` 트리거도 같다. soft는 Input과 같은 variant 묶음에 있어서 남겼다.
 
@@ -196,7 +196,7 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - `channel-slider`: 새 슬라이더 엄지와 움직임을 그대로 쓴다(그라디언트 트랙에 현재 색 엄지). 값 입력은 xs 필드로 줄였고 `tone`, `radius`, `shadow`를 지웠다.
 - `color-tile`: 색이 타일 전체 배경이고 이름, 값, 대비 검사가 그 위에 세리프 글꼴로 얹힌다. 글자색은 배경색에서 밝은색과 어두운색 중 대비가 큰 쪽을 자동으로 고른다. `tone`, `variant`, `shadow`, "Aa" 견본, 박스형 하단을 지웠다. 세리프 글꼴 토큰 `font.serif`를 더했다.
 - `color-well`: `appearance`, `split`, `solidColor`를 지웠다. 체커 판은 항상 색 밑에 깔려 투명한 색이 보인다. 선택 상태는 체크 배지를 없애고 스워치에서 2px 띄운 2px 잉크 외곽선으로 바꿨다. 단추일 때 `aria-pressed`를 낸다.
-- `paint-well`: 행 높이를 Input 높이(32 · 36 · 40 · 44)에 맞췄다. 왼쪽 스워치는 16 · 20 · 20 · 24px이다. hex와 알파 입력은 같은 글꼴, 같은 글자 단계(xs 12px, sm·md 13px, lg 15px)를 쓰고 `outline` 면으로 맞췄다. `hexFieldClass`는 모노 글꼴을 버리고 `uppercase tabular-nums`가 되었다.
+- `paint-well`: 행 높이를 Input 높이(32 · 36 · 40 · 44)에 맞췄다. 왼쪽 스워치는 16 · 20 · 20 · 24px이다. hex와 알파 입력은 같은 글꼴, 같은 글자 단계(xs 12px, sm·md 13px, lg 15px)를 쓰고 `outline` 면으로 맞췄다. `hexInputClass`는 모노 글꼴을 버리고 `uppercase tabular-nums`가 되었다.
 - `gradient-editor`: `variant`는 이제 안쪽 필드(각도, 정지점 위치와 색, 시작·끝)의 면이다. NumberField와 Input이 같은 면과 xs 크기를 쓴다. 선택된 정지점 행은 반전하지 않고 잉크 고리를 두른다. `tone`, `radius`, `shadow`를 지웠다.
 - `number-field`: 면을 Input 기준으로 맞췄다(soft와 subtle은 surface-muted, outline은 surface, solid는 surface-raised).
 - `change-detail`: 종류 태그와 바뀐 값에 상태 가장자리(edge)와 굵은 글씨를 더해 진하게 했다. 태그는 너비 40px로 고정해 경로가 한 줄에서 시작한다. `tone`, `shadow`를 지웠다.

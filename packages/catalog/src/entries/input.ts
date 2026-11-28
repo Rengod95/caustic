@@ -16,6 +16,6 @@ export default defineEntry({
   ],
   guidance: [
     'Put the label, hint and error in a Field around it; the input itself shows one danger edge only.',
-    'For a hex colour use prefix="#" (or a swatch) with mono uppercase digits; the useHexField hook holds the draft and commit.',
+    'For a hex colour use prefix="#" (or a swatch) with mono uppercase digits; the useHexInput hook holds the draft and commit.',
   ],
 });

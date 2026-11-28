@@ -8,7 +8,7 @@ import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContract } from '../../hooks/use-field-contract.ts';
 import { Badge } from '../badge/badge.tsx';
 import { ColorWell } from '../color-well/color-well.tsx';
-import { hexFieldClass, useHexField } from '../../hooks/use-hex-field.ts';
+import { hexInputClass, useHexInput } from '../../hooks/use-hex-input.ts';
 import { Input } from '../input/input.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { NumberField } from '../number-field/number-field.tsx';
@@ -130,7 +130,7 @@ export function PaintWell({
   const shownMessage = ownerInvalid ? message : draftInvalid ? invalidMessage : null;
   const hasMessage = shownMessage != null;
   const wellInert = isDisabled('well') || isReserved('well');
-  const hexField = useHexField({
+  const hexField = useHexInput({
     value: paint.hex, mixed: isMixed('hex'), invalid: hexBad, disabled: isDisabled('hex'), reserved: isReserved('hex'), commitMode,
     onDraftChange: d => {
       contract.draft('hex', d);
@@ -186,7 +186,7 @@ export function PaintWell({
           <>
           <div data-slot="paint-well-hex" aria-busy={isReserved('hex') || undefined} data-reserved={isReserved('hex') || undefined} {...contract.wrapAttrs('hex')} className="min-w-0">
             <Input
-              aria-label={labels.hex} size={size} variant="outline" prefix="#" className={hexFieldClass} invalid={hexField.invalid} disabled={isDisabled('hex')}
+              aria-label={labels.hex} size={size} variant="outline" prefix="#" className={hexInputClass} invalid={hexField.invalid} disabled={isDisabled('hex')}
               placeholder={isMixed('hex') ? labels.mixed : undefined}
               aria-describedby={hasMessage ? messageId : contract.describedBy('hex')}
               data-field="hex" data-dirty={contract.isDirty('hex') || undefined}

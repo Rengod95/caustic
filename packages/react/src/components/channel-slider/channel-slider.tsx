@@ -4,7 +4,7 @@ import { cn } from '../../lib/cn.ts';
 import type { Size, Variant } from '../../lib/common-props.ts';
 import { clamp, parseHex, rgbToHex, type Rgb } from '../../lib/color-math.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import { hexFieldClass, useHexField } from '../../hooks/use-hex-field.ts';
+import { hexInputClass, useHexInput } from '../../hooks/use-hex-input.ts';
 import { Input } from '../input/input.tsx';
 import { SegmentedControl, SegmentedControlItem } from '../segmented-control/segmented-control.tsx';
 import { Slider } from '../slider/slider.tsx';
@@ -101,7 +101,7 @@ export function ChannelSlider({
   const swatch = color(round(v.l, 2), round(v.c, 2), Math.round(v.h));
   const rgb = oklchToRgb(v);
   const hex = rgbToHex(rgb);
-  const hexField = useHexField({ value: hex, disabled, onValueChange: h => { const p = parseHex(h); if (p) setV(rgbToOklch(p)); } });
+  const hexField = useHexInput({ value: hex, disabled, onValueChange: h => { const p = parseHex(h); if (p) setV(rgbToOklch(p)); } });
   const x = rgbToHsl(rgb);
   const vars = { '--c': swatch } as CSSProperties;
   // The readout names each channel (tertiary letter, primary value): values to read, not a CSS string.
@@ -174,7 +174,7 @@ export function ChannelSlider({
         {mode === 'hex' && (
           <div data-slot="channel-slider-hex" className="flex items-center gap-10">
             <Input
-              aria-label="Hex" prefix="#" size="xs" variant="soft" disabled={disabled} containerClassName="min-w-0 flex-1" className={hexFieldClass}
+              aria-label="Hex" prefix="#" size="xs" variant="soft" disabled={disabled} containerClassName="min-w-0 flex-1" className={hexInputClass}
               invalid={hexField.invalid} {...hexField.inputProps}
             />
           </div>

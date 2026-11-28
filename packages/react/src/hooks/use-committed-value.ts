@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { useControllableState } from '../../hooks/use-controllable-state.ts';
+import { useControllableState } from './use-controllable-state.ts';
 
 /** empty: blank text on a field that is not mixed; syntax: the text does not parse; range: parsed but rejected by `check` (release only). */
 export type CommittedValueError = 'empty' | 'syntax' | 'range';

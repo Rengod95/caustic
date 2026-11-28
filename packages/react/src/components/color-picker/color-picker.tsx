@@ -9,7 +9,7 @@ import { cssColor, hsvToHex, parseHex, rgbToHsv } from '../../lib/color-math.ts'
 import { resolveCssColor } from '../../lib/color-resolve.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContract } from '../../hooks/use-field-contract.ts';
-import { hexFieldClass, useHexField } from '../../hooks/use-hex-field.ts';
+import { hexInputClass, useHexInput } from '../../hooks/use-hex-input.ts';
 import { Input } from '../input/input.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { NumberField } from '../number-field/number-field.tsx';
@@ -225,7 +225,7 @@ export function ColorPicker({
     const hsv = rgbToHsv(rgb);
     commitTo('hex', { field: 'hex', value: digits.toUpperCase() }, { h: hsv.s === 0 || hsv.v === 0 ? color.h : hsv.h, s: hsv.s, v: hsv.v, a: digits.length === 8 ? rgb.a / 100 : color.a });
   };
-  const hexField = useHexField({
+  const hexField = useHexInput({
     value: hex, mixed: isMixed('hex'), invalid: contract.isInvalid('hex'), disabled: isDisabled('hex'), reserved: isReserved('hex'), commitMode, onValueChange: setHex,
     onDraftChange: d => { contract.draft('hex', d); onDraftChange?.({ field: 'hex', text: d.text, value: d.value, error: d.error, dirty: d.dirty }); },
   });
@@ -365,7 +365,7 @@ export function ColorPicker({
               <button data-slot="color-picker-format" type="button" aria-label={labels.format} className={colorPickerFormatVariants()}>{labels.hex}<ChevronDown aria-hidden /></button>
               <div data-slot="color-picker-hex" className="min-w-0" {...wrap('hex')} {...contract.wrapAttrs('hex')}>
                 <Input
-                  aria-label={labels.hex} variant="soft" prefix="#" className={hexFieldClass} disabled={isDisabled('hex')} invalid={hexField.invalid}
+                  aria-label={labels.hex} variant="soft" prefix="#" className={hexInputClass} disabled={isDisabled('hex')} invalid={hexField.invalid}
                   placeholder={isMixed('hex') ? labels.mixed : undefined}
                   aria-describedby={contract.describedBy('hex')} data-field="hex" data-dirty={contract.isDirty('hex') || undefined}
                   {...hexField.inputProps}

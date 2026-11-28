@@ -14,7 +14,7 @@ import { useFlip } from '../../hooks/use-flip.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { AngleDial } from '../angle-dial/angle-dial.tsx';
 import { ColorWell } from '../color-well/color-well.tsx';
-import { hexFieldClass, useHexField, type HexFieldDraft } from '../../hooks/use-hex-field.ts';
+import { hexInputClass, useHexInput, type HexInputDraft } from '../../hooks/use-hex-input.ts';
 import { Input } from '../input/input.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { NumberField, type NumberFieldDraft } from '../number-field/number-field.tsx';
@@ -155,17 +155,17 @@ interface StopHexFieldProps {
   onFocus: () => void;
   onBlur: () => void;
   onValueChange: (hex: string) => void;
-  onDraftChange: (draft: HexFieldDraft) => void;
+  onDraftChange: (draft: HexInputDraft) => void;
 }
 
 /** The colour of a stop: its hex digits behind a "#", or the bound token's path (read-only) when the colour is a token. */
 function StopHexField({ variant, label, placeholder, color, mixed, disabled, reserved, invalid, dirty, describedBy, commitMode, onFocus, onBlur, onValueChange, onDraftChange }: StopHexFieldProps) {
   const bound = !isHexColor(color);
-  const field = useHexField({ value: bound ? undefined : color.slice(1).toUpperCase(), mixed, invalid, disabled, reserved, commitMode, onValueChange, onDraftChange });
+  const field = useHexInput({ value: bound ? undefined : color.slice(1).toUpperCase(), mixed, invalid, disabled, reserved, commitMode, onValueChange, onDraftChange });
   if (bound) return <Input aria-label={label} variant={variant} size="xs" prefix={<Link2 />} readOnly disabled={disabled} value={color} data-field="stopColor" aria-describedby={describedBy} onFocus={onFocus} onBlur={onBlur} />;
   return (
     <Input
-      aria-label={label} variant={variant} size="xs" prefix="#" className={hexFieldClass} disabled={disabled} invalid={field.invalid} placeholder={placeholder}
+      aria-label={label} variant={variant} size="xs" prefix="#" className={hexInputClass} disabled={disabled} invalid={field.invalid} placeholder={placeholder}
       aria-describedby={describedBy} data-field="stopColor" data-dirty={dirty || undefined}
       {...field.inputProps}
       onFocus={onFocus}
