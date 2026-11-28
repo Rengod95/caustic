@@ -1,4 +1,4 @@
-# Checks: install, typecheck, tokens, catalog, registry, check tests, install tests, pnpm check (G0, G2, unit tests), lint. Run by hand (workflow_dispatch) for now.
+# Checks: install, typecheck, tokens, catalog, registry, check tests, install tests, pnpm check (G0, G2, unit tests), lint, format, knip, dependency-cruiser. Run by hand (workflow_dispatch) for now.
 # Node and pnpm versions come from package.json (engines, packageManager).
 name: verify
 on:
@@ -31,3 +31,8 @@ jobs:
       - run: pnpm test:install:next
       # Any oxlint warning fails the run.
       - run: pnpm lint:strict
+      - run: pnpm fmt:check
+      # Unused files, exports and dependencies.
+      - run: pnpm knip
+      # Package boundaries and import cycles.
+      - run: pnpm depcruise
