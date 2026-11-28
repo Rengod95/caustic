@@ -36,7 +36,7 @@ export interface RuleHit { rule: RuleId; where: string; message: string; actual?
 export interface Source { rel: string; text: string; fixture: boolean }
 
 const configPath = join(dirname(fileURLToPath(import.meta.url)), '../color-language.json');
-export function loadColorConfig(path = configPath): ColorConfig {
+export function loadColorConfig(path: string = configPath): ColorConfig {
   const raw = JSON.parse(readFileSync(path, 'utf8'));
   return {
     migrated: raw.migrated ?? [], slotOnlyBlocking: raw.slotOnlyBlocking ?? [], contrastBlocking: !!raw.contrastBlocking,
@@ -46,7 +46,7 @@ export function loadColorConfig(path = configPath): ColorConfig {
   };
 }
 const listed = (list: string[], id: string) => list.includes('*') || list.includes(id);
-export function isBlocking(cfg: ColorConfig, rule: RuleId, id: string) {
+export function isBlocking(cfg: ColorConfig, rule: RuleId, id: string): boolean {
   if (cfg.designAllow[rule]?.[id]) return false;
   if (rule === 'CL1') return listed(cfg.slotOnlyBlocking, id);
   if (rule === 'CL7') return cfg.contrastBlocking;
@@ -71,7 +71,7 @@ export const LEGACY: Record<string, string> = {
   'spectrum-1': 'agent-stop-1', 'spectrum-2': 'agent-stop-2', 'spectrum-3': 'agent-stop-3',
 };
 const COLOR_PROP = /^-?(bg|text|border(?:-[xytrblse])?|ring(?:-offset)?|outline|fill|stroke|from|via|to|decoration|accent|caret|divide|placeholder|shadow|inset-shadow|inset-ring)-(.+)$/;
-export const LITERAL_COLOR = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb|color-mix)\(/;
+export const LITERAL_COLOR: RegExp = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb|color-mix)\(/;
 
 let themeColors: Set<string> | null = null;
 /** Colour names theme.css exposes as Tailwind colours (--color-*). */
@@ -365,7 +365,7 @@ function emit(c: Collector, gate: Gate, hits: RuleHit[], blocking: (r: RuleId) =
 }
 
 /** G2 entry: CL1–CL6 for one component. */
-export function colorLanguage(c: Collector, id: string, cfg = loadColorConfig()) {
+export function colorLanguage(c: Collector, id: string, cfg: ColorConfig = loadColorConfig()): void {
   emit(c, 'G2', checkComponent(id, componentSources(id), cfg), r => isBlocking(cfg, r, id));
 }
 
@@ -412,7 +412,7 @@ export function parseColor(v: string): RGBA | null {
 /** Gamma-space source-over, as browsers composite. */
 const over = (fg: RGBA, bg: RGBA): RGBA => [0, 1, 2].map(i => fg[i]! * fg[3] + bg[i]! * (1 - fg[3])).concat(1) as RGBA;
 const lum = (c: RGBA) => 0.2126 * toLinear(c[0]) + 0.7152 * toLinear(c[1]) + 0.0722 * toLinear(c[2]);
-export const contrast = (a: RGBA, b: RGBA) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+export const contrast = (a: RGBA, b: RGBA): number => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 
 const CONTRAST_TONES = ['accent', 'neutral', 'success', 'warning', 'danger', 'info', 'agent'];
 /** CL7 over a token stylesheet (dist/caustic.css): light = :root, dark = :root[data-theme="dark"] over light. */
@@ -442,7 +442,7 @@ export function slotContrast(css: string): { hits: RuleHit[]; checked: number } 
 }
 
 /** G0 entry: CL7 once per gate run. */
-export function colorContrast(c: Collector, cfg = loadColorConfig()) {
+export function colorContrast(c: Collector, cfg: ColorConfig = loadColorConfig()): void {
   const f = join(tokensDist, 'caustic.css'); if (!existsSync(f)) return;
   // The "slots not built yet" notice never blocks; only a measured pair below its floor does.
   const hits = slotContrast(readFileSync(f, 'utf8')).hits;

@@ -15,7 +15,7 @@ export interface Finding {
 export class Collector {
   findings: Finding[] = [];
   constructor(public id: string) {}
-  fail(f: Omit<Finding, 'blocking'> & { blocking?: boolean }) { this.findings.push({ blocking: true, ...f }); }
-  warn(f: Omit<Finding, 'blocking'>) { this.findings.push({ ...f, blocking: false }); }
-  get blocking() { return this.findings.filter(f => f.blocking); }
+  fail(f: Omit<Finding, 'blocking'> & { blocking?: boolean }): void { this.findings.push({ blocking: true, ...f }); }
+  warn(f: Omit<Finding, 'blocking'>): void { this.findings.push({ ...f, blocking: false }); }
+  get blocking(): Finding[] { return this.findings.filter(f => f.blocking); }
 }

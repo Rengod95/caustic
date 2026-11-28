@@ -110,7 +110,7 @@ export interface Scan {
 }
 
 const callName = (n: ts.Node) => (ts.isCallExpression(n) && ts.isIdentifier(n.expression) ? n.expression.text : null);
-export const pascal = (id: string) => id.split('-').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join('');
+export const pascal = (id: string): string => id.split('-').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join('');
 const sourceFile = (rel: string, text: string) => ts.createSourceFile(rel, text, ts.ScriptTarget.Latest, true, rel.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
 const whereOf = (rel: string, sf: ts.SourceFile, n: ts.Node) => `${rel}:${sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1}`;
 /** The text of a key or a binding name with its quotes removed: 'tone' and tone both read tone. */
@@ -537,11 +537,11 @@ function checkExport(c: Collector, id: string, main: string) {
 
 // ── G2 entry ─────────────────────────────────────────────────────────────────────────────────
 
-export function g2Principles(c: Collector) {
+export function g2Principles(c: Collector): void {
   emit(c, staleIdHits(loadPrinciples(), id => existsSync(join(componentsDir, id))));
 }
 
-export async function g2(c: Collector, id: string) {
+export async function g2(c: Collector, id: string): Promise<void> {
   const dir = join(componentsDir, id);
   if (!existsSync(dir)) { c.fail({ gate: 'G2', check: 'files', message: `components/${id}/ does not exist.` }); return; }
   const names = readdirSync(dir).filter(f => /\.(tsx?|css)$/.test(f));

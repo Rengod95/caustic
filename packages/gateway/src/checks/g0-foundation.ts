@@ -7,7 +7,7 @@ import { root, tokensDist } from '../paths.ts';
 import { tokenIndex } from '../tokens.ts';
 import { colorContrast } from './color-language.ts';
 
-export async function g0(c: Collector) {
+export async function g0(c: Collector): Promise<void> {
   // 1. Contrast gate and build integrity: rebuilding must succeed and leave dist unchanged.
   const before = readFileSync(join(tokensDist, 'caustic.css'), 'utf8') + readFileSync(join(tokensDist, 'theme.css'), 'utf8');
   try {

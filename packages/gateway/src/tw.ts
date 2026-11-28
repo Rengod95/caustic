@@ -7,7 +7,7 @@ import { root } from './paths.ts';
 
 let compiler: Awaited<ReturnType<typeof compile>> | null = null;
 
-export async function twCompiler() {
+export async function twCompiler(): Promise<Awaited<ReturnType<typeof compile>>> {
   if (compiler) return compiler;
   const base = join(root, 'packages/react/src');
   const css = readFileSync(join(base, 'styles.css'), 'utf8').replace(/@source[^;]*;/g, '');
