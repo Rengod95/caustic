@@ -1,0 +1,107 @@
+# Caustic 릴리즈 준비 계획
+
+작성: 2026-11-28. 기준: `fresnel-ds` 8046477. 8차까지 컴포넌트 검토를 마친 뒤, Caustic을 릴리즈할 수 있는 디자인 시스템으로 만드는 순서를 정한다. Fresnel 소스 교체는 이 계획이 끝난 뒤 따로 진행한다.
+
+## 1. 지금 상태
+
+| 영역 | 상태 |
+|---|---|
+| 패키지 | `@caustic/react`, `@caustic/tokens`는 `private: true`이고 TS 소스를 그대로 내보낸다. 빌드, `.d.ts`, `files`가 없다. 공개 준비가 된 것은 `@caustic/catalog`, `@caustic/cli`뿐이다. |
+| CSS | `@caustic/react/styles.css`가 `tailwindcss`를 import하고 컴포넌트 소스를 `@source`로 읽는다. 쓰는 쪽이 Tailwind 4로 Caustic 소스를 다시 컴파일해야 한다. |
+| 의존성 | `lucide-react`가 문서 전용인데 `dependencies`에 있다. Radix 12개는 정확한 버전으로 고정돼 있다. |
+| 타입 | Caustic은 TS 5.9.3, `exactOptionalPropertyTypes: false`다. Fresnel은 TS 7, `isolatedDeclarations`, `exactOptionalPropertyTypes`를 쓴다. Fresnel 기준으로 Caustic 소스를 검사한 적이 없다. |
+| Fresnel 연결 | Fresnel은 submodule `external/caustic`을 11-17 커밋(fd1de68)에 고정해 쓴다. 검토 1~8차 결과는 아직 Fresnel에 없다. |
+| 브랜치 | `fresnel-ds`가 `main`보다 87커밋 앞서 있다. 원격에 정리되지 않은 브랜치가 15개 있다. |
+| 게이트 상태 | `gated.json` 120개, `locks.json` 121개 가운데 26개가 지운 컴포넌트다. 살아 있는 컴포넌트 12개는 게이트 기록이 없다. 마지막 기록은 11-17이라 검토로 바뀐 컴포넌트는 모두 다시 게이트해야 한다. `baselines/`에 지운 컴포넌트 폴더가 3개 남아 있다. |
+| 카탈로그 | `catalog:check`가 실패한다. caption, copy-line, list-row-button, screen-header, settings-list, shimmer-text 6개에 항목이 없다. |
+| CI | `verify.yml` 하나뿐이고 수동 실행이다. 개인 dotfiles 비밀 값이 있어야 돈다. lefthook도 개인 도구(`ws check`)에 기댄다. |
+| 중복 코드 | radius 맵이 51개 파일에 있고 내용은 14가지로 갈린다. shadow 맵은 32곳, 입력칸 면 정의는 8곳(input, number-field, select, combobox, picker-trigger, textarea, tag-input, number-stepper)에 따로 있다. |
+| 원칙 위반 잔여 | tone 축이 남은 컴포넌트가 55개다. 상태 컴포넌트를 빼면 약 45개가 원칙 10에 어긋난다. 코드가 아닌 곳에 `font-mono`를 쓰는 컴포넌트가 19개다. |
+| 문서 | 루트 md 10개 가운데 7개(PLAN 4개, PROPOSAL 2개, COMPONENT-GROUPS)는 지난 계획과 기록이다. 원칙 문서가 따로 없고, 검토에서 정한 원칙 18개와 컴포넌트 성격 분류는 저장소 어디에도 적혀 있지 않다. FOUNDATION.md는 "초안"이고 모션 시간, radius 척도, tone 정의가 지금 코드와 다르다. 숫자 "116"이 justfile, CONTRIBUTING, 문서 앱 agents 페이지에 남아 있다(실제 106). |
+| 시험 | 시험 파일은 `packages/cli/tests/check/check.test.ts` 하나뿐이고, React 컴포넌트 단위 시험은 없다. |
+
+## 2. 단계
+
+단계마다 끝 상태를 적었다. 게이트(`pnpm gate*`), `spec:approve`, CI는 계획 안에서도 오너가 직접 돌린다.
+
+### 1단계: 원칙과 디자인 언어를 글로 고정
+
+다른 단계가 모두 이 문서를 기준으로 삼으므로 먼저 한다.
+
+- `PRINCIPLES.md`를 새로 쓴다. 컴포넌트 성격 분류 6가지(그래픽, 레이아웃, 입력, 상태, 오버레이, 디자인 단위)와 성격마다 가질 수 있는 축, 검토에서 정한 원칙 18개를 담는다. 원칙마다 근거가 된 검토 사례를 한 줄씩 붙인다.
+- FOUNDATION.md를 "디자인 언어" 확정본으로 고친다.
+  - tone을 공용 prop에서 빼고, 상태 컴포넌트 전용 prop으로 다시 정의한다.
+  - 모션 시간을 `tokens.mjs`(120/180/220/280/400)에 맞춘다. slider처럼 탄성을 쓰는 예외를 허용할지 정하고, 허용하면 `ease-spring-soft` 같은 토큰으로 만든다.
+  - radius 어휘를 하나로 정한다. 지금은 토큰 7단계(none~full)와 컴포넌트 prop 11단계(2xs~4xl)가 함께 있다.
+  - mono 글꼴은 코드에만 쓴다고 적는다.
+- CONTRIBUTING.md의 구현 규칙을 원칙과 맞추고, 숫자를 고친다.
+- 끝 상태: 원칙, 디자인 언어, 구현 규칙이 세 문서로 나뉘고 서로 모순이 없다.
+
+### 2단계: 남은 컴포넌트에 원칙 적용
+
+- tone 정리: 상태 컴포넌트(alert, toast, badge, progress, empty-state 등)만 남기고 약 45개에서 지운다. 행 단위 상태는 행 prop으로 옮긴다.
+- mono 정리: 코드가 아닌 19곳을 부모 글꼴로 바꾼다.
+- shadow 정리: 떠 있지 않은 컴포넌트에서 shadow prop을 지운다.
+- 남은 검토 항목을 마무리한다: accordion, screen-header, settings-list와 list-navigation 이름, number-stepper의 reserved·mixed, paint-well·color-well의 tone, radius, shadow.
+- 끝 상태: 모든 컴포넌트가 PRINCIPLES.md 점검표를 통과한다. 점검표는 grep으로 확인할 수 있는 항목(tone, font-mono, shadow)을 스크립트로 만든다.
+
+### 3단계: 중복 코드 정리
+
+2단계에서 tone과 shadow가 빠진 뒤에 해야 공용 맵이 단순해진다.
+
+- radius, shadow, size 맵을 `lib/common-props.ts`의 공용 정의로 모은다. 컴포넌트는 공용 맵을 쓰고, 다른 점만 덧붙인다.
+- 입력칸 면(solid, outline, soft, subtle, ghost와 크기)을 `lib/field-face.ts` 하나로 모으고 8개 입력 컴포넌트가 함께 쓴다.
+- number-field 안의 훅을 `hooks/`로 옮긴다. `use-hex-field`는 쓰임에 맞는 이름으로 바꾼다.
+- 지운 컴포넌트 이름이 남은 곳(icon-button 스펙의 kind-tile 등)을 정리한다.
+- 끝 상태: 같은 맵 정의가 두 곳 이상에 없고, 화면 결과는 바뀌지 않는다. 바뀌지 않았다는 것은 4단계에서 게이트로 확인한다.
+
+### 4단계: 저장소 정리와 게이트 갱신
+
+- `gated.json`, `locks.json`, `baselines/`에서 지운 컴포넌트 26개를 뺀다(오너 작업).
+- 카탈로그 항목이 없는 6개에 항목을 쓰고 `catalog:check`를 통과시킨다.
+- 오너가 전체 게이트(`pnpm gate:all`)와 `spec:approve`를 돌려, 106개 컴포넌트의 기준 상태를 새로 기록한다.
+- `fresnel-ds`를 `main`에 합치고, 원격 브랜치 15개 가운데 합쳐진 것을 지운다.
+- 끝 상태: `main`이 최신이고 게이트 기록이 실제 컴포넌트와 1:1로 맞는다.
+
+### 5단계: 패키징
+
+- `@caustic/react`, `@caustic/tokens`를 빌드해 `dist`(ESM과 `.d.ts`)로 내보낸다. `files`, `exports`, `sideEffects`를 정리하고 버전을 매긴다.
+- CSS 배포 방식을 정한다(아래 결정 1).
+- `lucide-react`를 devDependencies로 옮긴다. `react`, `react-dom`은 peer로 둔다.
+- Fresnel의 TS 7 설정(`exactOptionalPropertyTypes`, `isolatedDeclarations`)으로 Caustic을 검사해 통과시킨다. Caustic도 같은 설정으로 올린다.
+- LICENSE, 루트 README(설치, 쓰는 법, 패키지 구성), CHANGELOG를 쓰고 changesets를 들인다.
+- CI를 개인 도구 없이 돌게 바꾼다: PR마다 typecheck, tokens:check, catalog:check, 시험. 전체 게이트는 지금처럼 수동으로 둔다.
+- 문서 사이트를 정적 배포한다.
+- 끝 상태: 빈 프로젝트에서 패키지를 설치해 README대로 컴포넌트 하나를 그릴 수 있다.
+
+### 6단계: 문서 정리
+
+- PLAN.md, PLAN-agent-catalog.md, PLAN-color-language-phase2.md, PROPOSAL 2개는 지운다. 내용은 git 기록에 남는다. PLAN-motion.md는 살아 있는 결정만 FOUNDATION으로 옮기고 지운다.
+- COMPONENT-GROUPS.md는 검토 기록이므로 `docs/history/review-2026-11.md`로 옮기고, 결정만 PRINCIPLES.md에 남긴다.
+- 문서 앱에 원칙, 디자인 언어, 설치, 변경 기록 페이지를 더하고, agents 페이지의 숫자를 카탈로그에서 읽게 바꾼다.
+- `skills/caustic/` 참조 문서를 원칙과 새 prop에 맞춘다.
+- 끝 상태: 루트에는 README, CONTRIBUTING, PRINCIPLES, FOUNDATION, CHANGELOG, LICENSE, CLAUDE.md만 남는다.
+
+### 7단계: 1.0 릴리즈와 Fresnel 연결
+
+- 1.0.0으로 버전을 매기고 태그를 단다.
+- Fresnel 소스 교체는 별도 계획으로 진행한다. 이 계획에서는 submodule을 새 태그로 올렸을 때 Fresnel 빌드가 깨지는 곳의 목록만 만든다.
+
+## 3. 오너가 정할 것
+
+1. **배포 방식.**
+   - 권장: npm(또는 GitHub Packages)으로 빌드 결과를 배포하고, Fresnel은 submodule 대신 버전으로 받는다.
+   - 다른 길: 지금처럼 submodule로 소스를 받고, 태그만 매긴다.
+2. **CSS.**
+   - 권장: 지금처럼 쓰는 쪽이 Tailwind 4로 컴파일하되, `@source`가 `dist`를 읽게 한다. Fresnel도 Tailwind 4를 쓰므로 바뀌는 것이 적다.
+   - 다른 길: 미리 컴파일한 CSS를 함께 배포한다. Tailwind 없이도 쓸 수 있지만 크기가 커진다.
+3. **tone 범위.** 원칙 10을 그대로 적용하면 button, chip, checkbox, switch, slider 같은 컨트롤에서도 tone이 빠진다. danger 버튼처럼 꼭 필요한 경우를 남길지 정한다.
+4. **탄성 모션.** slider의 스프링 같은 넘침을 디자인 언어로 받아들일지 정한다.
+5. **이름.** settings-list, list-navigation, screen-header의 존폐와 이름을 정한다.
+
+## 4. 진행 방식
+
+- 1단계는 메인 세션이 쓰고 오너 검토를 받는다.
+- 2, 3단계는 컴포넌트 묶음별 트랙으로 병렬 진행하고, 지금처럼 검토표로 확인받는다.
+- 4단계의 게이트, spec 승인, 병합, CI는 오너가 돌리거나 요청할 때만 한다.
+- 5, 6단계는 파일이 겹치지 않으므로 병렬로 진행할 수 있다.
