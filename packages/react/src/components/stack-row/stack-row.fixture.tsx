@@ -13,7 +13,7 @@ export default defineFixture({
   id: 'stack-row',
   render: ({ lead, leading, ...props }) => (
     <StackRow
-      hideLabel="Hide" showLabel="Show" removeLabel="Remove"
+      hideLabel="Hide" showLabel="Show" removeLabel="Remove" moveUpLabel="Move up" moveDownLabel="Move down"
       title="Linear"
       meta="2 stops"
       lead={lead === 'icon' ? 'icon' : 'swatch'}

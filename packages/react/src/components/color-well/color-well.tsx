@@ -50,6 +50,6 @@ export function ColorWell({ size, variant, radius, color, selected = false, asCh
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); }
         },
       }
-    : {};
+    : props['aria-label'] !== undefined ? { role: 'img' } : {};
   return <span {...props} {...press} data-slot="color-well" {...state} className={className2} style={vars}>{inner}</span>;
 }
