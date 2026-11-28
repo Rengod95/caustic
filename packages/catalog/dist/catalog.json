@@ -46473,9 +46473,9 @@
           "css": "#dcf7e1"
         },
         "dark": {
-          "hex": "#04270f",
+          "hex": "#0c2e16",
           "alpha": 1,
-          "css": "#04270f"
+          "css": "#0c2e16"
         }
       },
       "success-edge": {
@@ -46557,9 +46557,9 @@
           "css": "#fbedcd"
         },
         "dark": {
-          "hex": "#291d00",
+          "hex": "#312504",
           "alpha": 1,
-          "css": "#291d00"
+          "css": "#312504"
         }
       },
       "warning-edge": {
@@ -46641,9 +46641,9 @@
           "css": "#ffe9e4"
         },
         "dark": {
-          "hex": "#2f0501",
+          "hex": "#42170e",
           "alpha": 1,
-          "css": "#2f0501"
+          "css": "#42170e"
         }
       },
       "danger-edge": {
@@ -46725,9 +46725,9 @@
           "css": "#dff2fd"
         },
         "dark": {
-          "hex": "#052231",
+          "hex": "#0c2a39",
           "alpha": 1,
-          "css": "#052231"
+          "css": "#0c2a39"
         }
       },
       "info-edge": {

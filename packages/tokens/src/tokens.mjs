@@ -90,21 +90,21 @@ export const aliases = {};
 /* ── 2.0 colour (FOUNDATION.md) ─────────────────────────────
    Primitives are theme-free OKLCH values named in 50/100 steps, lighter first. Semantic tokens point at one primitive
    per theme. Alpha primitives are written in place: black-aN is gray-900/0.0N, white-aN is white/0.0N, black-a50 is black/0.5.
-   The 1.0 ramps above stay emitted until phase 5 (docs and fixtures still read them); no semantic token reads them. */
+   The 1.0 ramps above are still emitted: the docs foundation page and one react fixture read their mode-following variables. No semantic token reads them. */
 export const gray = { 50: .995, 100: .975, 200: .945, 300: .72, 350: .68, 400: .64, 500: .52, 550: .5, 600: .46, 700: .29, 750: .225, 800: .18, 900: .13, 950: .09 };
 export const alphaSteps = [5, 8, 12, 24, 50];
 // Hue steps: 50 light wash, 100 face and light edge, 200 text on dark, 300 mark, 400 white-text fill and light status mark,
-// 500 text on light, 600 dark edge, 700 ink on a face, 800 dark wash. A category-only hue has only the steps it needs.
+// 500 text on light, 600 dark edge, 800 dark wash, 900 ink on a face. A category-only hue has only the steps it needs.
 export const hues = {
-  green: [150, { 50: [.95, .04], 100: [.86, .16], 200: [.82, .2], 300: [.76, .2], 400: [.62, .18], 500: [.5, .137], 600: [.42, .116], 700: [.26, .096], 800: [.24, .06] }],
-  yellow: [88, { 50: [.95, .045], 100: [.86, .16], 200: [.84, .17], 300: [.76, .151], 400: [.64, .13], 500: [.52, .105], 600: [.42, .087], 700: [.26, .072], 800: [.24, .05] }],
-  coral: [33, { 50: [.95, .025], 100: [.8, .116], 200: [.7, .19], 300: [.64, .2], 400: [.58, .2], 500: [.54, .19], 600: [.42, .148], 700: [.22, .129], 800: [.2, .07] }],
-  blue: [235, { 50: [.95, .025], 100: [.86, .079], 200: [.77, .135], 300: [.74, .152], 400: [.63, .15], 500: [.51, .108], 600: [.42, .08], 700: [.26, .074], 800: [.24, .045] }],
-  purple: [288, { 100: [.78, .115], 300: [.64, .199], 500: [.53, .142], 700: [.26, .13] }],
-  cobalt: [260, { 100: [.78, .109], 300: [.64, .1875], 500: [.52, .2], 700: [.26, .13] }],
-  teal: [210, { 100: [.86, .124], 300: [.76, .128], 500: [.51, .086], 700: [.26, .06] }],
-  orange: [58, { 100: [.86, .089], 300: [.75, .174], 500: [.52, .12], 700: [.26, .084] }],
-  pink: [345, { 100: [.82, .128], 200: [.74, .19], 300: [.66, .2], 500: [.54, .2], 700: [.26, .13] }],
+  green: [150, { 50: [.95, .04], 100: [.86, .16], 200: [.82, .2], 300: [.76, .2], 400: [.62, .18], 500: [.5, .137], 600: [.42, .116], 800: [.27, .06], 900: [.26, .096] }],
+  yellow: [88, { 50: [.95, .045], 100: [.86, .16], 200: [.84, .17], 300: [.76, .151], 400: [.64, .13], 500: [.52, .105], 600: [.42, .087], 800: [.27, .05], 900: [.26, .072] }],
+  coral: [33, { 50: [.95, .025], 100: [.8, .116], 200: [.7, .19], 300: [.64, .2], 400: [.58, .2], 500: [.54, .19], 600: [.42, .148], 800: [.27, .07], 900: [.22, .129] }],
+  blue: [235, { 50: [.95, .025], 100: [.86, .079], 200: [.77, .135], 300: [.74, .152], 400: [.63, .15], 500: [.51, .108], 600: [.42, .08], 800: [.27, .045], 900: [.26, .074] }],
+  purple: [288, { 100: [.78, .115], 300: [.64, .199], 500: [.53, .142], 900: [.26, .13] }],
+  cobalt: [260, { 100: [.78, .109], 300: [.64, .1875], 500: [.52, .2], 900: [.26, .13] }],
+  teal: [210, { 100: [.86, .124], 300: [.76, .128], 500: [.51, .086], 900: [.26, .06] }],
+  orange: [58, { 100: [.86, .089], 300: [.75, .174], 500: [.52, .12], 900: [.26, .084] }],
+  pink: [345, { 100: [.82, .128], 200: [.74, .19], 300: [.66, .2], 500: [.54, .2], 900: [.26, .13] }],
 };
 /** name → [L, C, h] for every 2.0 primitive (gray-*, <hue>-*) */
 export const primitives = {
@@ -148,13 +148,13 @@ export const semantic = {
     [`${tone}-wash`, [`${h}-50`, `${h}-800`]],
     [`${tone}-edge`, [`${h}-100`, `${h}-600`]],
     [`${tone}-solid`, both(tone === 'danger' ? `${h}-400` : `${h}-300`)],
-    [`${tone}-on`, both(tone === 'danger' ? 'gray-50' : `${h}-700`)],
+    [`${tone}-on`, both(tone === 'danger' ? 'gray-50' : `${h}-900`)],
   ])),
   ...Object.fromEntries(categoryHues.flatMap(h => [
     [`category-${h}`, both(`${h}-300`)],
     [`category-${h}-face`, both(`${h}-100`)],
     [`category-${h}-edge`, both(`${h}-300/0.4`)],
-    [`category-${h}-ink`, both(`${h}-700`)],
+    [`category-${h}-ink`, both(`${h}-900`)],
   ])),
   'syntax-keyword': ['pink-500', 'pink-200'],
   'syntax-string': ['green-500', 'green-200'],
@@ -167,7 +167,7 @@ export const semantic = {
   // text on a photo stays white, a swatch keeps a black hairline, an artboard is paper. Promoted from the 1.0 names in phase 5.
   'media-on': both('white/1'), 'media-on-muted': both('white/0.82'), 'media-scrim': both('black/0.55'), 'media-shade': both('black/1'),
   'swatch-edge': both('black/0.1'), 'control-thumb': both('gray-50'),
-  'canvas-handle': both('gray-50'), 'canvas-guide-on': both('pink-700'), 'canvas-hover': both('blue-400/0.6'),
+  'canvas-handle': both('gray-50'), 'canvas-guide-on': both('pink-900'), 'canvas-hover': both('blue-400/0.6'),
   'canvas-marquee': both('blue-400/0.14'), 'canvas-artboard': both('gray-50'),
 };
 

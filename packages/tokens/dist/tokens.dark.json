@@ -228,7 +228,7 @@
     },
     "on": {
       "$type": "color",
-      "$value": "{color.green.700}",
+      "$value": "{color.green.900}",
       "$description": "Label and icon color on `success-solid`."
     }
   },
@@ -260,7 +260,7 @@
     },
     "on": {
       "$type": "color",
-      "$value": "{color.yellow.700}",
+      "$value": "{color.yellow.900}",
       "$description": "Label and icon color on `warning-solid`."
     }
   },
@@ -324,7 +324,7 @@
     },
     "on": {
       "$type": "color",
-      "$value": "{color.blue.700}",
+      "$value": "{color.blue.900}",
       "$description": "Label and icon color on `info-solid`."
     }
   },
@@ -355,7 +355,7 @@
     },
     "green-ink": {
       "$type": "color",
-      "$value": "{color.green.700}",
+      "$value": "{color.green.900}",
       "$description": "Ink on `category-green-face`."
     },
     "yellow": {
@@ -384,7 +384,7 @@
     },
     "yellow-ink": {
       "$type": "color",
-      "$value": "{color.yellow.700}",
+      "$value": "{color.yellow.900}",
       "$description": "Ink on `category-yellow-face`."
     },
     "coral": {
@@ -413,7 +413,7 @@
     },
     "coral-ink": {
       "$type": "color",
-      "$value": "{color.coral.700}",
+      "$value": "{color.coral.900}",
       "$description": "Ink on `category-coral-face`."
     },
     "blue": {
@@ -442,7 +442,7 @@
     },
     "blue-ink": {
       "$type": "color",
-      "$value": "{color.blue.700}",
+      "$value": "{color.blue.900}",
       "$description": "Ink on `category-blue-face`."
     },
     "purple": {
@@ -471,7 +471,7 @@
     },
     "purple-ink": {
       "$type": "color",
-      "$value": "{color.purple.700}",
+      "$value": "{color.purple.900}",
       "$description": "Ink on `category-purple-face`."
     },
     "cobalt": {
@@ -500,7 +500,7 @@
     },
     "cobalt-ink": {
       "$type": "color",
-      "$value": "{color.cobalt.700}",
+      "$value": "{color.cobalt.900}",
       "$description": "Ink on `category-cobalt-face`."
     },
     "teal": {
@@ -529,7 +529,7 @@
     },
     "teal-ink": {
       "$type": "color",
-      "$value": "{color.teal.700}",
+      "$value": "{color.teal.900}",
       "$description": "Ink on `category-teal-face`."
     },
     "orange": {
@@ -558,7 +558,7 @@
     },
     "orange-ink": {
       "$type": "color",
-      "$value": "{color.orange.700}",
+      "$value": "{color.orange.900}",
       "$description": "Ink on `category-orange-face`."
     },
     "pink": {
@@ -587,7 +587,7 @@
     },
     "pink-ink": {
       "$type": "color",
-      "$value": "{color.pink.700}",
+      "$value": "{color.pink.900}",
       "$description": "Ink on `category-pink-face`."
     }
   },
@@ -712,7 +712,7 @@
     },
     "guide-on": {
       "$type": "color",
-      "$value": "{color.pink.700}",
+      "$value": "{color.pink.900}",
       "$description": "Label color on a canvas smart guide. Fixed in both themes."
     },
     "hover": {

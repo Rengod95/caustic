@@ -43,7 +43,7 @@ export const iconButtonVariants = cva(
       // The solid, soft and subtle faces take the category colour feel: the category face with its ink, the
       // category fill with its on colour. Status tones map onto hues: success green, warning yellow, danger coral, info blue.
       // Neutral soft and subtle use the block face (surface-muted, text-secondary); neutral solid stays the ink action above.
-      // outline and ghost sit on the plain surface, so they keep the status text colour (the 700 ink would not read on dark).
+      // outline and ghost sit on the plain surface, so they keep the status text colour (the 900 ink would not read on dark).
       { variant: 'solid', tone: 'success', className: `${categorySolidClass.green} ${categoryOnSolidClass.green}` },
       { variant: 'solid', tone: 'warning', className: `${categorySolidClass.yellow} ${categoryOnSolidClass.yellow}` },
       { variant: 'solid', tone: 'danger', className: `${categorySolidClass.coral} ${categoryOnSolidClass.coral}` },

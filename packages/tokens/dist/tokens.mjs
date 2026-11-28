@@ -2971,13 +2971,13 @@ export default {
           0.42,
           0.116
         ],
-        "700": [
+        "800": [
+          0.27,
+          0.06
+        ],
+        "900": [
           0.26,
           0.096
-        ],
-        "800": [
-          0.24,
-          0.06
         ]
       }
     ],
@@ -3012,13 +3012,13 @@ export default {
           0.42,
           0.087
         ],
-        "700": [
+        "800": [
+          0.27,
+          0.05
+        ],
+        "900": [
           0.26,
           0.072
-        ],
-        "800": [
-          0.24,
-          0.05
         ]
       }
     ],
@@ -3053,13 +3053,13 @@ export default {
           0.42,
           0.148
         ],
-        "700": [
+        "800": [
+          0.27,
+          0.07
+        ],
+        "900": [
           0.22,
           0.129
-        ],
-        "800": [
-          0.2,
-          0.07
         ]
       }
     ],
@@ -3094,13 +3094,13 @@ export default {
           0.42,
           0.08
         ],
-        "700": [
+        "800": [
+          0.27,
+          0.045
+        ],
+        "900": [
           0.26,
           0.074
-        ],
-        "800": [
-          0.24,
-          0.045
         ]
       }
     ],
@@ -3119,7 +3119,7 @@ export default {
           0.53,
           0.142
         ],
-        "700": [
+        "900": [
           0.26,
           0.13
         ]
@@ -3140,7 +3140,7 @@ export default {
           0.52,
           0.2
         ],
-        "700": [
+        "900": [
           0.26,
           0.13
         ]
@@ -3161,7 +3161,7 @@ export default {
           0.51,
           0.086
         ],
-        "700": [
+        "900": [
           0.26,
           0.06
         ]
@@ -3182,7 +3182,7 @@ export default {
           0.52,
           0.12
         ],
-        "700": [
+        "900": [
           0.26,
           0.084
         ]
@@ -3207,7 +3207,7 @@ export default {
           0.54,
           0.2
         ],
-        "700": [
+        "900": [
           0.26,
           0.13
         ]
@@ -3320,14 +3320,14 @@ export default {
       0.116,
       150
     ],
-    "green-700": [
-      0.26,
-      0.096,
+    "green-800": [
+      0.27,
+      0.06,
       150
     ],
-    "green-800": [
-      0.24,
-      0.06,
+    "green-900": [
+      0.26,
+      0.096,
       150
     ],
     "yellow-50": [
@@ -3365,14 +3365,14 @@ export default {
       0.087,
       88
     ],
-    "yellow-700": [
-      0.26,
-      0.072,
+    "yellow-800": [
+      0.27,
+      0.05,
       88
     ],
-    "yellow-800": [
-      0.24,
-      0.05,
+    "yellow-900": [
+      0.26,
+      0.072,
       88
     ],
     "coral-50": [
@@ -3410,14 +3410,14 @@ export default {
       0.148,
       33
     ],
-    "coral-700": [
-      0.22,
-      0.129,
+    "coral-800": [
+      0.27,
+      0.07,
       33
     ],
-    "coral-800": [
-      0.2,
-      0.07,
+    "coral-900": [
+      0.22,
+      0.129,
       33
     ],
     "blue-50": [
@@ -3455,14 +3455,14 @@ export default {
       0.08,
       235
     ],
-    "blue-700": [
-      0.26,
-      0.074,
+    "blue-800": [
+      0.27,
+      0.045,
       235
     ],
-    "blue-800": [
-      0.24,
-      0.045,
+    "blue-900": [
+      0.26,
+      0.074,
       235
     ],
     "purple-100": [
@@ -3480,7 +3480,7 @@ export default {
       0.142,
       288
     ],
-    "purple-700": [
+    "purple-900": [
       0.26,
       0.13,
       288
@@ -3500,7 +3500,7 @@ export default {
       0.2,
       260
     ],
-    "cobalt-700": [
+    "cobalt-900": [
       0.26,
       0.13,
       260
@@ -3520,7 +3520,7 @@ export default {
       0.086,
       210
     ],
-    "teal-700": [
+    "teal-900": [
       0.26,
       0.06,
       210
@@ -3540,7 +3540,7 @@ export default {
       0.12,
       58
     ],
-    "orange-700": [
+    "orange-900": [
       0.26,
       0.084,
       58
@@ -3565,7 +3565,7 @@ export default {
       0.2,
       345
     ],
-    "pink-700": [
+    "pink-900": [
       0.26,
       0.13,
       345
@@ -3681,8 +3681,8 @@ export default {
       "green-300"
     ],
     "success-on": [
-      "green-700",
-      "green-700"
+      "green-900",
+      "green-900"
     ],
     "warning": [
       "yellow-400",
@@ -3705,8 +3705,8 @@ export default {
       "yellow-300"
     ],
     "warning-on": [
-      "yellow-700",
-      "yellow-700"
+      "yellow-900",
+      "yellow-900"
     ],
     "danger": [
       "coral-400",
@@ -3753,8 +3753,8 @@ export default {
       "blue-300"
     ],
     "info-on": [
-      "blue-700",
-      "blue-700"
+      "blue-900",
+      "blue-900"
     ],
     "category-green": [
       "green-300",
@@ -3769,8 +3769,8 @@ export default {
       "green-300/0.4"
     ],
     "category-green-ink": [
-      "green-700",
-      "green-700"
+      "green-900",
+      "green-900"
     ],
     "category-yellow": [
       "yellow-300",
@@ -3785,8 +3785,8 @@ export default {
       "yellow-300/0.4"
     ],
     "category-yellow-ink": [
-      "yellow-700",
-      "yellow-700"
+      "yellow-900",
+      "yellow-900"
     ],
     "category-coral": [
       "coral-300",
@@ -3801,8 +3801,8 @@ export default {
       "coral-300/0.4"
     ],
     "category-coral-ink": [
-      "coral-700",
-      "coral-700"
+      "coral-900",
+      "coral-900"
     ],
     "category-blue": [
       "blue-300",
@@ -3817,8 +3817,8 @@ export default {
       "blue-300/0.4"
     ],
     "category-blue-ink": [
-      "blue-700",
-      "blue-700"
+      "blue-900",
+      "blue-900"
     ],
     "category-purple": [
       "purple-300",
@@ -3833,8 +3833,8 @@ export default {
       "purple-300/0.4"
     ],
     "category-purple-ink": [
-      "purple-700",
-      "purple-700"
+      "purple-900",
+      "purple-900"
     ],
     "category-cobalt": [
       "cobalt-300",
@@ -3849,8 +3849,8 @@ export default {
       "cobalt-300/0.4"
     ],
     "category-cobalt-ink": [
-      "cobalt-700",
-      "cobalt-700"
+      "cobalt-900",
+      "cobalt-900"
     ],
     "category-teal": [
       "teal-300",
@@ -3865,8 +3865,8 @@ export default {
       "teal-300/0.4"
     ],
     "category-teal-ink": [
-      "teal-700",
-      "teal-700"
+      "teal-900",
+      "teal-900"
     ],
     "category-orange": [
       "orange-300",
@@ -3881,8 +3881,8 @@ export default {
       "orange-300/0.4"
     ],
     "category-orange-ink": [
-      "orange-700",
-      "orange-700"
+      "orange-900",
+      "orange-900"
     ],
     "category-pink": [
       "pink-300",
@@ -3897,8 +3897,8 @@ export default {
       "pink-300/0.4"
     ],
     "category-pink-ink": [
-      "pink-700",
-      "pink-700"
+      "pink-900",
+      "pink-900"
     ],
     "syntax-keyword": [
       "pink-500",
@@ -3957,8 +3957,8 @@ export default {
       "gray-50"
     ],
     "canvas-guide-on": [
-      "pink-700",
-      "pink-700"
+      "pink-900",
+      "pink-900"
     ],
     "canvas-hover": [
       "blue-400/0.6",
@@ -4003,13 +4003,13 @@ export default {
       "success-wash": "green-50",
       "success-edge": "green-100",
       "success-solid": "green-300",
-      "success-on": "green-700",
+      "success-on": "green-900",
       "warning": "yellow-400",
       "warning-text": "yellow-500",
       "warning-wash": "yellow-50",
       "warning-edge": "yellow-100",
       "warning-solid": "yellow-300",
-      "warning-on": "yellow-700",
+      "warning-on": "yellow-900",
       "danger": "coral-400",
       "danger-text": "coral-500",
       "danger-wash": "coral-50",
@@ -4021,43 +4021,43 @@ export default {
       "info-wash": "blue-50",
       "info-edge": "blue-100",
       "info-solid": "blue-300",
-      "info-on": "blue-700",
+      "info-on": "blue-900",
       "category-green": "green-300",
       "category-green-face": "green-100",
       "category-green-edge": "green-300/0.4",
-      "category-green-ink": "green-700",
+      "category-green-ink": "green-900",
       "category-yellow": "yellow-300",
       "category-yellow-face": "yellow-100",
       "category-yellow-edge": "yellow-300/0.4",
-      "category-yellow-ink": "yellow-700",
+      "category-yellow-ink": "yellow-900",
       "category-coral": "coral-300",
       "category-coral-face": "coral-100",
       "category-coral-edge": "coral-300/0.4",
-      "category-coral-ink": "coral-700",
+      "category-coral-ink": "coral-900",
       "category-blue": "blue-300",
       "category-blue-face": "blue-100",
       "category-blue-edge": "blue-300/0.4",
-      "category-blue-ink": "blue-700",
+      "category-blue-ink": "blue-900",
       "category-purple": "purple-300",
       "category-purple-face": "purple-100",
       "category-purple-edge": "purple-300/0.4",
-      "category-purple-ink": "purple-700",
+      "category-purple-ink": "purple-900",
       "category-cobalt": "cobalt-300",
       "category-cobalt-face": "cobalt-100",
       "category-cobalt-edge": "cobalt-300/0.4",
-      "category-cobalt-ink": "cobalt-700",
+      "category-cobalt-ink": "cobalt-900",
       "category-teal": "teal-300",
       "category-teal-face": "teal-100",
       "category-teal-edge": "teal-300/0.4",
-      "category-teal-ink": "teal-700",
+      "category-teal-ink": "teal-900",
       "category-orange": "orange-300",
       "category-orange-face": "orange-100",
       "category-orange-edge": "orange-300/0.4",
-      "category-orange-ink": "orange-700",
+      "category-orange-ink": "orange-900",
       "category-pink": "pink-300",
       "category-pink-face": "pink-100",
       "category-pink-edge": "pink-300/0.4",
-      "category-pink-ink": "pink-700",
+      "category-pink-ink": "pink-900",
       "syntax-keyword": "pink-500",
       "syntax-string": "green-500",
       "syntax-property": "blue-500",
@@ -4072,7 +4072,7 @@ export default {
       "swatch-edge": "black/0.1",
       "control-thumb": "gray-50",
       "canvas-handle": "gray-50",
-      "canvas-guide-on": "pink-700",
+      "canvas-guide-on": "pink-900",
       "canvas-hover": "blue-400/0.6",
       "canvas-marquee": "blue-400/0.14",
       "canvas-artboard": "gray-50"
@@ -4105,13 +4105,13 @@ export default {
       "success-wash": "green-800",
       "success-edge": "green-600",
       "success-solid": "green-300",
-      "success-on": "green-700",
+      "success-on": "green-900",
       "warning": "yellow-300",
       "warning-text": "yellow-200",
       "warning-wash": "yellow-800",
       "warning-edge": "yellow-600",
       "warning-solid": "yellow-300",
-      "warning-on": "yellow-700",
+      "warning-on": "yellow-900",
       "danger": "coral-300",
       "danger-text": "coral-200",
       "danger-wash": "coral-800",
@@ -4123,43 +4123,43 @@ export default {
       "info-wash": "blue-800",
       "info-edge": "blue-600",
       "info-solid": "blue-300",
-      "info-on": "blue-700",
+      "info-on": "blue-900",
       "category-green": "green-300",
       "category-green-face": "green-100",
       "category-green-edge": "green-300/0.4",
-      "category-green-ink": "green-700",
+      "category-green-ink": "green-900",
       "category-yellow": "yellow-300",
       "category-yellow-face": "yellow-100",
       "category-yellow-edge": "yellow-300/0.4",
-      "category-yellow-ink": "yellow-700",
+      "category-yellow-ink": "yellow-900",
       "category-coral": "coral-300",
       "category-coral-face": "coral-100",
       "category-coral-edge": "coral-300/0.4",
-      "category-coral-ink": "coral-700",
+      "category-coral-ink": "coral-900",
       "category-blue": "blue-300",
       "category-blue-face": "blue-100",
       "category-blue-edge": "blue-300/0.4",
-      "category-blue-ink": "blue-700",
+      "category-blue-ink": "blue-900",
       "category-purple": "purple-300",
       "category-purple-face": "purple-100",
       "category-purple-edge": "purple-300/0.4",
-      "category-purple-ink": "purple-700",
+      "category-purple-ink": "purple-900",
       "category-cobalt": "cobalt-300",
       "category-cobalt-face": "cobalt-100",
       "category-cobalt-edge": "cobalt-300/0.4",
-      "category-cobalt-ink": "cobalt-700",
+      "category-cobalt-ink": "cobalt-900",
       "category-teal": "teal-300",
       "category-teal-face": "teal-100",
       "category-teal-edge": "teal-300/0.4",
-      "category-teal-ink": "teal-700",
+      "category-teal-ink": "teal-900",
       "category-orange": "orange-300",
       "category-orange-face": "orange-100",
       "category-orange-edge": "orange-300/0.4",
-      "category-orange-ink": "orange-700",
+      "category-orange-ink": "orange-900",
       "category-pink": "pink-300",
       "category-pink-face": "pink-100",
       "category-pink-edge": "pink-300/0.4",
-      "category-pink-ink": "pink-700",
+      "category-pink-ink": "pink-900",
       "syntax-keyword": "pink-200",
       "syntax-string": "green-200",
       "syntax-property": "blue-200",
@@ -4174,7 +4174,7 @@ export default {
       "swatch-edge": "black/0.1",
       "control-thumb": "gray-50",
       "canvas-handle": "gray-50",
-      "canvas-guide-on": "pink-700",
+      "canvas-guide-on": "pink-900",
       "canvas-hover": "blue-400/0.6",
       "canvas-marquee": "blue-400/0.14",
       "canvas-artboard": "gray-50"
@@ -4681,7 +4681,7 @@ export default {
         "alpha": 1
       },
       "success-wash": {
-        "hex": "#04270f",
+        "hex": "#0c2e16",
         "alpha": 1
       },
       "success-edge": {
@@ -4705,7 +4705,7 @@ export default {
         "alpha": 1
       },
       "warning-wash": {
-        "hex": "#291d00",
+        "hex": "#312504",
         "alpha": 1
       },
       "warning-edge": {
@@ -4729,7 +4729,7 @@ export default {
         "alpha": 1
       },
       "danger-wash": {
-        "hex": "#2f0501",
+        "hex": "#42170e",
         "alpha": 1
       },
       "danger-edge": {
@@ -4753,7 +4753,7 @@ export default {
         "alpha": 1
       },
       "info-wash": {
-        "hex": "#052231",
+        "hex": "#0c2a39",
         "alpha": 1
       },
       "info-edge": {
