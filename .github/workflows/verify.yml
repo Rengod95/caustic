@@ -1,4 +1,4 @@
-# Checks: install, typecheck, tokens, catalog, registry, check tests, install tests, lint. Run by hand (workflow_dispatch) for now.
+# Checks: install, typecheck, tokens, catalog, registry, check tests, install tests, pnpm check (G0, G2, unit tests), lint. Run by hand (workflow_dispatch) for now.
 # Node and pnpm versions come from package.json (engines, packageManager).
 name: verify
 on:
@@ -25,7 +25,9 @@ jobs:
       - run: pnpm registry:check
       - run: pnpm test:check
       - run: pnpm test:install
-      # TODO: add `pnpm check` (G0, G2 and unit tests) here once it passes.
+      # The unit tests render every fixture in Chromium.
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm check
       - run: pnpm test:install:next
       # Warn mode while the codebase is being cleaned up; remove continue-on-error once lint is clean.
       - run: pnpm lint

@@ -169,7 +169,7 @@ Node and pnpm versions come from `package.json` (`engines`, `packageManager`); `
 - **While working:** `pnpm typecheck`, `pnpm tokens:check`, `pnpm catalog:check`, `pnpm check:static <id>` for the components you changed.
 - **Before a PR:** `pnpm check` (G0, G2 and the unit tests; the unit tests take a few minutes because they render every fixture).
 - **Code quality:** `pnpm lint` (oxlint), `pnpm fmt:check` (oxfmt), `pnpm knip` (unused code), `pnpm depcruise` (package boundaries). `lint` and `depcruise` run in warn mode; `fmt:check` and `knip` still fail on existing code. None of them is required yet.
-- **CI** is started by hand (`workflow_dispatch`) for now: install, `typecheck`, `tokens:check`, `catalog:check`, `registry:check`, `test:check`, `test:install`, `test:install:next` and `lint` (warn mode). `pnpm check` joins once it passes.
+- **CI** is started by hand (`workflow_dispatch`) for now: install, `typecheck`, `tokens:check`, `catalog:check`, `registry:check`, `test:check`, `test:install`, `pnpm check`, `test:install:next` and `lint` (warn mode).
 
 ## Registry
 
