@@ -57,6 +57,8 @@ export interface ListReorder {
   instructions: string;
   instructionId: string;
   rootRef: RefObject<HTMLElement | null>;
+  /** Called by List with the element that holds the rows (null when it unmounts); the hook keeps it in rootRef. */
+  setRoot: (el: HTMLElement | null) => void;
   handleLabel: (id: string) => string;
   isDisabled: (id: string) => boolean;
   /** The vertical offset of a row: the held row follows the pointer; the rows it passes slide aside. */
@@ -198,8 +200,10 @@ export function useListReorder({
   const handleBlur = (id: string, el: HTMLElement) => {
     window.setTimeout(() => { if (pickedRef.current?.id === id && document.activeElement !== el) cancelPick(); }, 0);
   };
+  // Runs again after each preview move too: moving the row in the DOM can drop the focus from its handle. A pick-up always
+  // has a preview (both are set and cleared together), so the guard reads it.
   useLayoutEffect(() => {
-    if (!picked) return;
+    if (!picked || !preview) return;
     const row = Array.from(rootRef.current?.querySelectorAll<HTMLElement>('[data-item-value]') ?? []).find(r => r.dataset.itemValue === picked);
     row?.querySelector<HTMLElement>(HANDLE)?.focus();
   }, [preview, picked]);
@@ -295,8 +299,9 @@ export function useListReorder({
     return 0;
   };
 
+  const setRoot = (el: HTMLElement | null) => { rootRef.current = el; };
   const state: ListReorder = {
-    enabled, numbered, shown, picked, drag, settling: settle, keyboardCommit, message, instructions, instructionId, rootRef,
+    enabled, numbered, shown, picked, drag, settling: settle, keyboardCommit, message, instructions, instructionId, rootRef, setRoot,
     handleLabel: id => handleLabel(label(id)), isDisabled, offset,
     startPointer, movePointer, endPointer, cancelPointer, handleKey, handleClick, handleBlur,
   };

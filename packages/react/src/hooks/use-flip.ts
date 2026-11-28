@@ -25,18 +25,20 @@ function place(node: HTMLElement): { x: number; y: number } {
  * elements under `root` matching `items`, keyed by their `data-<idAttr>` (camelCase, as in `dataset`). New items do not
  * move; give them their own enter (`animate-rise`). A move interrupted by the next commit continues from where it is.
  *
- * `enabled: false` (keyboard reorder, a drag in progress) makes that commit instant. Reduced motion is always instant.
+ * `enabled: false` (keyboard reorder, a drag in progress) makes that commit instant. A function is called once per commit,
+ * inside the layout effect, for state that is only known at commit time. Reduced motion is always instant.
  * The move runs on the `translate` property with `duration-base` and `ease-in-out`, through the Web Animations API, so the
  * items need no transition class and their own `transition-control` stays untouched.
  */
-export function useFlip(root: RefObject<HTMLElement | null>, items: string, idAttr: string, enabled = true): void {
+export function useFlip(root: RefObject<HTMLElement | null>, items: string, idAttr: string, enabled: boolean | (() => boolean) = true): void {
   const last = useRef(new Map<string, { x: number; y: number }>());
   // No dependency list: runs after every commit, compares with the positions the previous commit left.
   useLayoutEffect(() => {
     const el = root.current;
     if (!el) return;
     const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const animate = enabled && !reduce && typeof Element.prototype.animate === 'function';
+    const on = typeof enabled === 'function' ? enabled() : enabled;
+    const animate = on && !reduce && typeof Element.prototype.animate === 'function';
     const origin = place(el);
     const next = new Map<string, { x: number; y: number }>();
     const moves: { node: HTMLElement; dx: number; dy: number }[] = [];
