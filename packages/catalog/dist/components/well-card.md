@@ -53,26 +53,50 @@ The default value is marked with *.
 Well card variants:
 
 ```tsx
-const gridTwo = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14';
+const gridTwo =
+  'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14';
 
 const bars = [30, 45, 38, 62, 54, 70, 88, 20];
 
 function Usage(props: WellCardProps) {
   return (
     <WellCard {...props}>
-      <WellCardHeader><CardTitle>Usage this month</CardTitle><CardMeta>Oct 2026</CardMeta></WellCardHeader>
+      <WellCardHeader>
+        <CardTitle>Usage this month</CardTitle>
+        <CardMeta>Oct 2026</CardMeta>
+      </WellCardHeader>
       <WellCardPanel>
-        <div className="grid gap-4"><span className="font-ui text-stat tabular-nums text-text">3,912 <small className="text-body font-medium leading-[inherit] tracking-normal text-text-tertiary">rounds</small></span></div>
+        <div className="grid gap-4">
+          <span className="font-ui text-stat tabular-nums text-text">
+            3,912{' '}
+            <small className="text-body font-medium leading-[inherit] tracking-normal text-text-tertiary">
+              rounds
+            </small>
+          </span>
+        </div>
         <div className="flex h-44 items-end gap-4" aria-hidden>
           {bars.map((h, i) => (
-            <i key={h} style={cssVars({ '--h': `${h}%` })} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'} />
+            <i
+              key={h}
+              style={cssVars({ '--h': `${h}%` })}
+              className={
+                i === 6
+                  ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue'
+                  : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'
+              }
+            />
           ))}
         </div>
       </WellCardPanel>
       <WellCardFooter>
-        <CardMeta><Info />Resets Nov 1</CardMeta>
+        <CardMeta>
+          <Info />
+          Resets Nov 1
+        </CardMeta>
         <CardSpacer />
-        <CardMeta href="#" className="text-text underline">Details</CardMeta>
+        <CardMeta href="#" className="text-text underline">
+          Details
+        </CardMeta>
       </WellCardFooter>
     </WellCard>
   );
@@ -88,26 +112,50 @@ function Usage(props: WellCardProps) {
 Well card sizes:
 
 ```tsx
-const gridTwo = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14';
+const gridTwo =
+  'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14';
 
 const bars = [30, 45, 38, 62, 54, 70, 88, 20];
 
 function Usage(props: WellCardProps) {
   return (
     <WellCard {...props}>
-      <WellCardHeader><CardTitle>Usage this month</CardTitle><CardMeta>Oct 2026</CardMeta></WellCardHeader>
+      <WellCardHeader>
+        <CardTitle>Usage this month</CardTitle>
+        <CardMeta>Oct 2026</CardMeta>
+      </WellCardHeader>
       <WellCardPanel>
-        <div className="grid gap-4"><span className="font-ui text-stat tabular-nums text-text">3,912 <small className="text-body font-medium leading-[inherit] tracking-normal text-text-tertiary">rounds</small></span></div>
+        <div className="grid gap-4">
+          <span className="font-ui text-stat tabular-nums text-text">
+            3,912{' '}
+            <small className="text-body font-medium leading-[inherit] tracking-normal text-text-tertiary">
+              rounds
+            </small>
+          </span>
+        </div>
         <div className="flex h-44 items-end gap-4" aria-hidden>
           {bars.map((h, i) => (
-            <i key={h} style={cssVars({ '--h': `${h}%` })} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'} />
+            <i
+              key={h}
+              style={cssVars({ '--h': `${h}%` })}
+              className={
+                i === 6
+                  ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue'
+                  : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'
+              }
+            />
           ))}
         </div>
       </WellCardPanel>
       <WellCardFooter>
-        <CardMeta><Info />Resets Nov 1</CardMeta>
+        <CardMeta>
+          <Info />
+          Resets Nov 1
+        </CardMeta>
         <CardSpacer />
-        <CardMeta href="#" className="text-text underline">Details</CardMeta>
+        <CardMeta href="#" className="text-text underline">
+          Details
+        </CardMeta>
       </WellCardFooter>
     </WellCard>
   );

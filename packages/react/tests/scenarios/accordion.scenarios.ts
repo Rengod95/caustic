@@ -16,9 +16,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          'agent',
-        ],
+        args: ['agent'],
       },
       {
         slot: 'trigger',
@@ -48,9 +46,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          '',
-        ],
+        args: [''],
       },
       {
         slot: 'trigger',

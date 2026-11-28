@@ -18,18 +18,25 @@ const twMerge = extendTailwindMerge({
   },
 });
 
-type ClassValue = string | number | null | undefined | false | ClassValue[] | Record<string, boolean | null | undefined>;
+type ClassValue =
+  | string
+  | number
+  | null
+  | undefined
+  | false
+  | ClassValue[]
+  | Record<string, boolean | null | undefined>;
 
 function flatten(input: ClassValue, out: string[]) {
   if (!input) return;
   if (typeof input === 'string' || typeof input === 'number') out.push(String(input));
-  else if (Array.isArray(input)) input.forEach(v => flatten(v, out));
+  else if (Array.isArray(input)) input.forEach((v) => flatten(v, out));
   else for (const [k, v] of Object.entries(input)) if (v) out.push(k);
 }
 
 /** Joins class values and resolves Tailwind conflicts (last wins). */
 export function cn(...inputs: ClassValue[]): string {
   const out: string[] = [];
-  inputs.forEach(v => flatten(v, out));
+  inputs.forEach((v) => flatten(v, out));
   return twMerge(out.join(' '));
 }

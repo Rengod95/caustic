@@ -1,5 +1,10 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { blockRadiusClass, subtleEdgeClass, type BlockRadius, type Variant } from '../../lib/common-props.ts';
+import {
+  blockRadiusClass,
+  subtleEdgeClass,
+  type BlockRadius,
+  type Variant,
+} from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 /** The stack of binding rows and the add row. */
@@ -11,12 +16,15 @@ type InspectorBindingsFrameVariantAxes = { radius?: BlockRadius };
  * Common radius (lib/common-props). The stack is frameless, so it applies to its cards: every row and the add row
  * (InspectorBindings passes it down). Unset keeps md, the cards' own corner.
  */
-export const inspectorBindingsFrameVariants: VariantFn<InspectorBindingsFrameVariantAxes> = cva('', {
-  variants: {
-    radius: blockRadiusClass,
+export const inspectorBindingsFrameVariants: VariantFn<InspectorBindingsFrameVariantAxes> = cva(
+  '',
+  {
+    variants: {
+      radius: blockRadiusClass,
+    },
+    defaultVariants: { radius: 'md' },
   },
-  defaultVariants: { radius: 'md' },
-});
+);
 
 type InspectorBindingsRowVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -32,9 +40,13 @@ export const inspectorBindingsRowVariants: VariantFn<InspectorBindingsRowVariant
   },
 );
 
-export const inspectorBindingsPropertyVariants: StaticVariantFn = cva('flex min-w-0 items-center gap-6 text-small font-medium text-text-secondary');
+export const inspectorBindingsPropertyVariants: StaticVariantFn = cva(
+  'flex min-w-0 items-center gap-6 text-small font-medium text-text-secondary',
+);
 
-export const inspectorBindingsPropertyIconVariants: StaticVariantFn = cva('inline-flex size-icon-sm flex-none items-center justify-center [&_svg]:size-full');
+export const inspectorBindingsPropertyIconVariants: StaticVariantFn = cva(
+  'inline-flex size-icon-sm flex-none items-center justify-center [&_svg]:size-full',
+);
 
 type InspectorBindingsActionVariantAxes = { reveal?: boolean };
 
@@ -43,15 +55,18 @@ type InspectorBindingsActionVariantAxes = { reveal?: boolean };
  * (owner 2026-10-27, A), so a long list does not repeat it next to every token; it stays on a coarse pointer (touch has no
  * hover). The mixed count badge is always shown.
  */
-export const inspectorBindingsActionVariants: VariantFn<InspectorBindingsActionVariantAxes> = cva('flex items-center justify-self-end', {
-  variants: {
-    reveal: {
-      true: 'opacity-0 transition-control group-hover/row:opacity-100 group-focus-within/row:opacity-100 pointer-coarse:opacity-100',
-      false: '',
+export const inspectorBindingsActionVariants: VariantFn<InspectorBindingsActionVariantAxes> = cva(
+  'flex items-center justify-self-end',
+  {
+    variants: {
+      reveal: {
+        true: 'opacity-0 transition-control group-hover/row:opacity-100 group-focus-within/row:opacity-100 pointer-coarse:opacity-100',
+        false: '',
+      },
     },
+    defaultVariants: { reveal: false },
   },
-  defaultVariants: { reveal: false },
-});
+);
 
 type InspectorBindingsSelectorVariantAxes = {
   variant?: Variant;
@@ -65,51 +80,66 @@ type InspectorBindingsSelectorVariantAxes = {
  * with no fill; ghost has no fill or edge. Mixed overrides the variant: warning soft with a warning edge (its compound
  * runs last).
  */
-export const inspectorBindingsSelectorVariants: VariantFn<InspectorBindingsSelectorVariantAxes> = cva(
-  [
-    'col-span-full flex w-full min-w-0 cursor-pointer items-center gap-6 rounded-sm border-0 ps-4 pe-6 text-start font-normal text-text outline-none',
-    'transition-control focus-visible:shadow-focus',
-  ],
-  {
-    variants: {
-      variant: {
-        solid: 'bg-surface-inverse text-text-inverse',
-        subtle: `bg-surface-muted ${subtleEdgeClass.neutral}`,
-        soft: 'bg-surface-muted',
-        outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
-        ghost: 'bg-transparent',
-      },
-      binding: { bound: '', mixed: '' },
-      size: {
-        xs: 'h-control-sm text-caption',
-        sm: 'h-control-md text-small',
-        md: 'h-control-lg text-small',
-        lg: 'h-control-xl text-body',
-      },
-    },
-    compoundVariants: [
-      // mixed (last, so it wins over the variant cells)
-      { variant: 'subtle', binding: 'mixed', className: 'inset-ring-0' },
-      { binding: 'mixed', className: 'bg-warning-wash text-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge),var(--cs-focus)]' },
+export const inspectorBindingsSelectorVariants: VariantFn<InspectorBindingsSelectorVariantAxes> =
+  cva(
+    [
+      'col-span-full flex w-full min-w-0 cursor-pointer items-center gap-6 rounded-sm border-0 ps-4 pe-6 text-start font-normal text-text outline-none',
+      'transition-control focus-visible:shadow-focus',
     ],
-    defaultVariants: { variant: 'soft', binding: 'bound', size: 'md' },
-  },
-);
-export type InspectorBindingsVariantProps = Pick<VariantProps<typeof inspectorBindingsSelectorVariants>, 'binding'>;
+    {
+      variants: {
+        variant: {
+          solid: 'bg-surface-inverse text-text-inverse',
+          subtle: `bg-surface-muted ${subtleEdgeClass.neutral}`,
+          soft: 'bg-surface-muted',
+          outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
+          ghost: 'bg-transparent',
+        },
+        binding: { bound: '', mixed: '' },
+        size: {
+          xs: 'h-control-sm text-caption',
+          sm: 'h-control-md text-small',
+          md: 'h-control-lg text-small',
+          lg: 'h-control-xl text-body',
+        },
+      },
+      compoundVariants: [
+        // mixed (last, so it wins over the variant cells)
+        { variant: 'subtle', binding: 'mixed', className: 'inset-ring-0' },
+        {
+          binding: 'mixed',
+          className:
+            'bg-warning-wash text-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge),var(--cs-focus)]',
+        },
+      ],
+      defaultVariants: { variant: 'soft', binding: 'bound', size: 'md' },
+    },
+  );
+export type InspectorBindingsVariantProps = Pick<
+  VariantProps<typeof inspectorBindingsSelectorVariants>,
+  'binding'
+>;
 
 type InspectorBindingsGlyphVariantAxes = { variant?: Variant; binding?: 'bound' | 'mixed' };
 
 /** Link glyph and chevron: 12px in primary text (inverse text on a solid selector); warning text on a mixed row. */
-export const inspectorBindingsGlyphVariants: VariantFn<InspectorBindingsGlyphVariantAxes> = cva('size-icon-xs flex-none stroke-[1.75]', {
-  variants: {
-    variant: { solid: 'text-text-inverse', subtle: 'text-text', soft: 'text-text', outline: 'text-text', ghost: 'text-text' },
-    binding: { bound: '', mixed: '' },
+export const inspectorBindingsGlyphVariants: VariantFn<InspectorBindingsGlyphVariantAxes> = cva(
+  'size-icon-xs flex-none stroke-[1.75]',
+  {
+    variants: {
+      variant: {
+        solid: 'text-text-inverse',
+        subtle: 'text-text',
+        soft: 'text-text',
+        outline: 'text-text',
+        ghost: 'text-text',
+      },
+      binding: { bound: '', mixed: '' },
+    },
+    compoundVariants: [{ binding: 'mixed', className: 'text-warning-text' }],
+    defaultVariants: { variant: 'soft', binding: 'bound' },
   },
-  compoundVariants: [
-    { binding: 'mixed', className: 'text-warning-text' },
-  ],
-  defaultVariants: { variant: 'soft', binding: 'bound' },
-});
+);
 
 /** Token color: an 18px square with a 1px inset ring; the fill is the --swatch custom property. */
 export const inspectorBindingsSwatchVariants: StaticVariantFn = cva(
@@ -127,16 +157,19 @@ type InspectorBindingsContextVariantAxes = { binding?: 'bound' | 'mixed' };
  * (round 5), so screen readers still read it; the card grows by one line under the pointer. A mixed row's line explains
  * the state and is always shown.
  */
-export const inspectorBindingsContextVariants: VariantFn<InspectorBindingsContextVariantAxes> =
-  cva('col-span-full flex flex-wrap gap-8 text-small text-text-tertiary', {
-  variants: {
-    binding: {
-      bound: 'sr-only group-hover/row:not-sr-only group-focus-within/row:not-sr-only pointer-coarse:not-sr-only',
-      mixed: '',
+export const inspectorBindingsContextVariants: VariantFn<InspectorBindingsContextVariantAxes> = cva(
+  'col-span-full flex flex-wrap gap-8 text-small text-text-tertiary',
+  {
+    variants: {
+      binding: {
+        bound:
+          'sr-only group-hover/row:not-sr-only group-focus-within/row:not-sr-only pointer-coarse:not-sr-only',
+        mixed: '',
+      },
     },
+    defaultVariants: { binding: 'bound' },
   },
-  defaultVariants: { binding: 'bound' },
-});
+);
 
 type InspectorBindingsAddVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -149,7 +182,14 @@ export const inspectorBindingsAddVariants: VariantFn<InspectorBindingsAddVariant
     '[&_svg]:size-icon-sm [&_svg]:flex-none',
   ],
   {
-    variants: { size: { xs: 'py-6 text-caption', sm: 'py-8 text-small font-medium', md: 'py-10', lg: 'py-12 text-body' } },
+    variants: {
+      size: {
+        xs: 'py-6 text-caption',
+        sm: 'py-8 text-small font-medium',
+        md: 'py-10',
+        lg: 'py-12 text-body',
+      },
+    },
     defaultVariants: { size: 'md' },
   },
 );

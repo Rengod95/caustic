@@ -34,9 +34,22 @@ export interface Harness {
 
 // Dependencies the harness loads up front, so the first render does not trigger a dependency re-optimise.
 const OPTIMIZE_INCLUDE = [
-  'react', 'react-dom/client', 'class-variance-authority', 'tailwind-merge', '@solar-icons/react', '@radix-ui/react-slot', '@radix-ui/react-dialog',
-  '@radix-ui/react-accordion', '@radix-ui/react-dropdown-menu', '@radix-ui/react-popover', '@radix-ui/react-radio-group',
-  '@radix-ui/react-select', '@radix-ui/react-slider', '@radix-ui/react-tabs', '@radix-ui/react-toggle-group', '@radix-ui/react-tooltip',
+  'react',
+  'react-dom/client',
+  'class-variance-authority',
+  'tailwind-merge',
+  '@solar-icons/react',
+  '@radix-ui/react-slot',
+  '@radix-ui/react-dialog',
+  '@radix-ui/react-accordion',
+  '@radix-ui/react-dropdown-menu',
+  '@radix-ui/react-popover',
+  '@radix-ui/react-radio-group',
+  '@radix-ui/react-select',
+  '@radix-ui/react-slider',
+  '@radix-ui/react-tabs',
+  '@radix-ui/react-toggle-group',
+  '@radix-ui/react-tooltip',
 ];
 
 async function launchBrowser(): Promise<Browser> {
@@ -44,7 +57,9 @@ async function launchBrowser(): Promise<Browser> {
     return await chromium.launch({ channel: 'chrome' });
   } catch (error) {
     // No installed Chrome: use Playwright's bundled Chromium. The reason goes to stderr so the run says what it used.
-    process.stderr.write(`[harness] Chrome unavailable (${errorLine(error)}), using the bundled Chromium\n`);
+    process.stderr.write(
+      `[harness] Chrome unavailable (${errorLine(error)}), using the bundled Chromium\n`,
+    );
     return chromium.launch();
   }
 }
@@ -87,24 +102,37 @@ export async function startHarness(): Promise<Harness> {
           await page.addInitScript({ content: 'globalThis.__name = (f) => f;' });
           if (options.props) {
             const props = options.props;
-            await page.addInitScript(value => { window.harnessProps = value; }, props);
+            await page.addInitScript((value) => {
+              window.harnessProps = value;
+            }, props);
           }
-          const params = new URLSearchParams({ theme: options.theme ?? 'light', freeze: options.freeze === false ? '0' : '1' });
+          const params = new URLSearchParams({
+            theme: options.theme ?? 'light',
+            freeze: options.freeze === false ? '0' : '1',
+          });
           // Tests must not depend on the internet: answer every request to a foreign origin (the web font sheets, which axe also
           // fetches itself) with an empty stylesheet, so no network error reaches the console and the console-error rule stays as strict as before.
           const origin = new URL(url).origin;
           await page.route(
-            target => target.protocol.startsWith('http') && target.origin !== origin,
-            route => route.fulfill({
-              status: 200,
-              contentType: 'text/css',
-              headers: { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true' },
-              body: '/* offline stand-in */',
-            }),
+            (target) => target.protocol.startsWith('http') && target.origin !== origin,
+            (route) =>
+              route.fulfill({
+                status: 200,
+                contentType: 'text/css',
+                headers: {
+                  'access-control-allow-origin': origin,
+                  'access-control-allow-credentials': 'true',
+                },
+                body: '/* offline stand-in */',
+              }),
           );
           // 'commit': the external font sheets can hold up 'load'; the harness says when it is ready.
           await page.goto(`${url}/?${params}`, { waitUntil: 'commit' });
-          await page.waitForFunction(() => window.harnessReady === true || window.harnessError !== undefined, undefined, { timeout: 60_000 });
+          await page.waitForFunction(
+            () => window.harnessReady === true || window.harnessError !== undefined,
+            undefined,
+            { timeout: 60_000 },
+          );
           const error = await page.evaluate(() => window.harnessError);
           if (error !== undefined) throw new Error(`Harness failed to boot: ${error}`);
           return page;
@@ -125,13 +153,20 @@ export async function startHarness(): Promise<Harness> {
 }
 
 /** Renders a fixture in the page (its default case, or one example) and waits until it is painted. */
-export async function renderFixture(page: Page, id: string, options: RenderOptions = {}): Promise<void> {
-  await page.evaluate(async ([fixtureId, renderOptions]) => {
-    await window.harnessRenderFixture(fixtureId, renderOptions);
-  }, [id, options] as const);
+export async function renderFixture(
+  page: Page,
+  id: string,
+  options: RenderOptions = {},
+): Promise<void> {
+  await page.evaluate(
+    async ([fixtureId, renderOptions]) => {
+      await window.harnessRenderFixture(fixtureId, renderOptions);
+    },
+    [id, options] as const,
+  );
 }
 
 /** The example keys of a fixture. */
 export function exampleKeys(page: Page, id: string): Promise<string[]> {
-  return page.evaluate(fixtureId => window.harnessExamples(fixtureId), id);
+  return page.evaluate((fixtureId) => window.harnessExamples(fixtureId), id);
 }

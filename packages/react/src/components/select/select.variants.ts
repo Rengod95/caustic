@@ -8,7 +8,8 @@ import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 // Focus and an open list never change the face: they add the focus ring (owner 2026-11-27, the field family rule).
 const SOFT_FACE = 'focus-visible:shadow-focus data-[state=open]:shadow-focus';
 // The outline and solid edge: focus and an open list keep it and add the ring.
-const EDGE_RING = 'shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]';
+const EDGE_RING =
+  'shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]';
 
 /**
  * Option state on top of the menu item anatomy. The chosen option (data-selected; Radix also sets data-state="checked")
@@ -38,27 +39,31 @@ type SelectTriggerVariantAxes = { variant?: Variant; size?: 'xs' | 'sm' | 'md' |
  * Invalid is the danger edge. Disabled is a colour (surface-muted fill, disabled text, subtle edge), not opacity.
  * size keeps the field heights: xs 32, sm 36, md 40 (default), lg 44.
  */
-export const selectTriggerVariants: VariantFn<SelectTriggerVariantAxes> = cva([
-  'group flex w-full min-w-0 cursor-pointer items-center gap-8 rounded-md text-left text-text outline-none transition-control',
-  // The subtle edge (inset-ring) paints above these shadows, so invalid and disabled clear it.
-  'data-[invalid]:inset-ring-0 disabled:inset-ring-0',
-  'data-[invalid]:not-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]',
-  'disabled:pointer-events-none disabled:bg-surface-muted disabled:text-text-disabled disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
-], {
-  variants: {
-    variant: {
-      outline: `bg-surface ${EDGE_RING}`,
-      solid: `bg-surface-raised ${EDGE_RING}`,
-      subtle: `${SOFT_FACE} bg-surface-muted ${subtleEdgeClass.neutral}`,
-      soft: `${SOFT_FACE} bg-surface-muted`,
-      ghost: 'bg-transparent hover:bg-fill-hover focus-visible:shadow-focus data-[state=open]:shadow-focus',
+export const selectTriggerVariants: VariantFn<SelectTriggerVariantAxes> = cva(
+  [
+    'group flex w-full min-w-0 cursor-pointer items-center gap-8 rounded-md text-left text-text outline-none transition-control',
+    // The subtle edge (inset-ring) paints above these shadows, so invalid and disabled clear it.
+    'data-[invalid]:inset-ring-0 disabled:inset-ring-0',
+    'data-[invalid]:not-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]',
+    'disabled:pointer-events-none disabled:bg-surface-muted disabled:text-text-disabled disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+  ],
+  {
+    variants: {
+      variant: {
+        outline: `bg-surface ${EDGE_RING}`,
+        solid: `bg-surface-raised ${EDGE_RING}`,
+        subtle: `${SOFT_FACE} bg-surface-muted ${subtleEdgeClass.neutral}`,
+        soft: `${SOFT_FACE} bg-surface-muted`,
+        ghost:
+          'bg-transparent hover:bg-fill-hover focus-visible:shadow-focus data-[state=open]:shadow-focus',
+      },
+      size: {
+        xs: `${fieldHeightClass.xs} px-10 text-body`,
+        sm: `${fieldHeightClass.sm} px-12 text-body`,
+        md: `${fieldHeightClass.md} px-12 text-body`,
+        lg: `${fieldHeightClass.lg} px-12 text-body font-medium`,
+      },
     },
-    size: {
-      xs: `${fieldHeightClass.xs} px-10 text-body`,
-      sm: `${fieldHeightClass.sm} px-12 text-body`,
-      md: `${fieldHeightClass.md} px-12 text-body`,
-      lg: `${fieldHeightClass.lg} px-12 text-body font-medium`,
-    },
+    defaultVariants: { variant: 'outline', size: 'md' },
   },
-  defaultVariants: { variant: 'outline', size: 'md' },
-});
+);

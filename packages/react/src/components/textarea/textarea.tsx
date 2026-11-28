@@ -8,7 +8,10 @@ import { textareaControlVariants, textareaVariants } from './textarea.variants.t
 /** Field emphasis (2.0): outline (default), solid, subtle (soft with a 1px edge), soft or ghost. */
 type TextareaVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
 
-export interface TextareaProps extends Omit<ComponentProps<'textarea'>, 'size' | 'value' | 'defaultValue'> {
+export interface TextareaProps extends Omit<
+  ComponentProps<'textarea'>,
+  'size' | 'value' | 'defaultValue'
+> {
   /** Field size: md and lg are form fields, sm and xs the inspector size. */
   size?: FieldSize;
   /** Field emphasis: outline (default), solid, subtle, soft or ghost. */
@@ -24,7 +27,18 @@ export interface TextareaProps extends Omit<ComponentProps<'textarea'>, 'size' |
 
 /** Multi-line text entry for forms. The container owns the fill, edge and focus ring. Enter inserts a line break. A chat prompt box with send, attach and mode controls is Composer. */
 export function Textarea({
-  variant: variantProp, size: sizeProp, rows = 3, invalid, disabled, readOnly, id, onChange, onValueChange, className, containerClassName, ...props
+  variant: variantProp,
+  size: sizeProp,
+  rows = 3,
+  invalid,
+  disabled,
+  readOnly,
+  id,
+  onChange,
+  onValueChange,
+  className,
+  containerClassName,
+  ...props
 }: TextareaProps): JSX.Element {
   const field = useFieldContext();
   const variant = variantProp ?? field?.variant;
@@ -50,7 +64,10 @@ export function Textarea({
         disabled={isDisabled}
         readOnly={readOnly}
         className={cn(textareaControlVariants({ size }), className)}
-        onChange={e => { onChange?.(e); onValueChange?.(e.target.value); }}
+        onChange={(e) => {
+          onChange?.(e);
+          onValueChange?.(e.target.value);
+        }}
         {...props}
       />
     </div>

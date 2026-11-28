@@ -5,7 +5,14 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { dirname, isAbsolute, join, posix, relative, resolve } from 'node:path';
 import { closest, str, UsageError, type Parsed } from '../args.ts';
-import { CONFIG_FILE, ConfigError, DEFAULT_REGISTRY, readConfig, writeConfig, type CausticConfig } from './config.ts';
+import {
+  CONFIG_FILE,
+  ConfigError,
+  DEFAULT_REGISTRY,
+  readConfig,
+  writeConfig,
+  type CausticConfig,
+} from './config.ts';
 import { fileBytes, RegistryFormatError, sha256, type RegistryItem } from './item.ts';
 import { rewriteImports, unifiedDiff } from './rewrite.ts';
 import { openRegistry, RegistryUnavailableError, type RegistrySource } from './source.ts';
@@ -18,7 +25,10 @@ export const REGISTRY_COMMANDS = {
 } as const;
 
 /** Extra init flags for caustic.json (init itself lives in cli.ts because it also installs the skill). */
-export const INIT_FLAGS = { bools: ['no-skill'], values: ['target', 'alias', 'css', 'registry', 'cwd'] } as const;
+export const INIT_FLAGS = {
+  bools: ['no-skill'],
+  values: ['target', 'alias', 'css', 'registry', 'cwd'],
+} as const;
 
 const out = (lines: string[]) => process.stdout.write(`${lines.join('\n')}\n`);
 const json = (v: unknown) => process.stdout.write(`${JSON.stringify(v, null, 2)}\n`);
@@ -31,13 +41,19 @@ async function detectAlias(cwd: string, dir: string): Promise<string> {
   const path = join(cwd, 'tsconfig.json');
   if (!existsSync(path)) return '';
   const ts = (await import('typescript')).default;
-  const parsed = ts.readConfigFile(path, file => ts.sys.readFile(file));
+  const parsed = ts.readConfigFile(path, (file) => ts.sys.readFile(file));
   const paths: unknown = parsed.config?.compilerOptions?.paths;
   if (typeof paths !== 'object' || paths === null) return '';
   const baseUrl: unknown = parsed.config?.compilerOptions?.baseUrl;
   const base = typeof baseUrl === 'string' ? baseUrl : '.';
   for (const [key, value] of Object.entries(paths)) {
-    if (!key.endsWith('/*') || !Array.isArray(value) || typeof value[0] !== 'string' || !value[0].endsWith('/*')) continue;
+    if (
+      !key.endsWith('/*') ||
+      !Array.isArray(value) ||
+      typeof value[0] !== 'string' ||
+      !value[0].endsWith('/*')
+    )
+      continue;
     const target = posix.normalize(posix.join(toPosix(base), value[0].slice(0, -2)));
     const prefix = target === '.' ? '' : target;
     if (prefix === '' || dir === prefix || dir.startsWith(`${prefix}/`)) {
@@ -53,15 +69,44 @@ export type InitResult = { path: string; created: boolean; config: CausticConfig
 /** Writes caustic.json. The folder, alias and CSS entry default to what the app already has. */
 export async function initProject(p: Parsed, cwd: string): Promise<InitResult> {
   const path = join(cwd, CONFIG_FILE);
-  if (existsSync(path) && !p.flags.force) throw new UsageError(`${CONFIG_FILE} already exists; pass --force to replace it (the record of installed items is kept)`);
+  if (existsSync(path) && !p.flags.force)
+    throw new UsageError(
+      `${CONFIG_FILE} already exists; pass --force to replace it (the record of installed items is kept)`,
+    );
   let previous: CausticConfig | undefined;
-  try { previous = readConfig(cwd); } catch { previous = undefined; }
+  try {
+    previous = readConfig(cwd);
+  } catch {
+    previous = undefined;
+  }
   const hasSrc = existsSync(join(cwd, 'src'));
-  const dir = toPosix(str(p.flags.target) ?? (hasSrc ? 'src/caustic' : 'caustic')).replace(/\/$/, '');
+  const dir = toPosix(str(p.flags.target) ?? (hasSrc ? 'src/caustic' : 'caustic')).replace(
+    /\/$/,
+    '',
+  );
   const alias = str(p.flags.alias) ?? (await detectAlias(cwd, dir));
-  const cssCandidates = ['src/index.css', 'src/app/globals.css', 'app/globals.css', 'src/styles.css', 'src/globals.css', 'styles/globals.css', 'src/style.css'];
-  const css = toPosix(str(p.flags.css) ?? cssCandidates.find(c => existsSync(join(cwd, c))) ?? (hasSrc ? 'src/index.css' : 'globals.css'));
-  const config: CausticConfig = { formatVersion: 1, registry: str(p.flags.registry) ?? DEFAULT_REGISTRY, dir, alias, css, installed: previous?.installed ?? {} };
+  const cssCandidates = [
+    'src/index.css',
+    'src/app/globals.css',
+    'app/globals.css',
+    'src/styles.css',
+    'src/globals.css',
+    'styles/globals.css',
+    'src/style.css',
+  ];
+  const css = toPosix(
+    str(p.flags.css) ??
+      cssCandidates.find((c) => existsSync(join(cwd, c))) ??
+      (hasSrc ? 'src/index.css' : 'globals.css'),
+  );
+  const config: CausticConfig = {
+    formatVersion: 1,
+    registry: str(p.flags.registry) ?? DEFAULT_REGISTRY,
+    dir,
+    alias,
+    css,
+    installed: previous?.installed ?? {},
+  };
   writeConfig(cwd, config);
   return { path, created: true, config };
 }
@@ -74,7 +119,8 @@ function context(p: Parsed): Context {
   const cwd = resolve(str(p.flags.cwd) ?? '.');
   const config = readConfig(cwd);
   const location = str(p.flags.registry) ?? process.env.CAUSTIC_REGISTRY ?? config.registry;
-  const resolved = /^(https?|file):/.test(location) || isAbsolute(location) ? location : resolve(cwd, location);
+  const resolved =
+    /^(https?|file):/.test(location) || isAbsolute(location) ? location : resolve(cwd, location);
   return { cwd, config, source: openRegistry(resolved), asJson: Boolean(p.flags.json) };
 }
 
@@ -82,46 +128,72 @@ type Materialized = { path: string; abs: string; bytes: Buffer; hash: string };
 
 /** The files of an item as they are written into the app. */
 function materialize(ctx: Context, item: RegistryItem): Materialized[] {
-  return item.files.map(file => {
+  return item.files.map((file) => {
     const abs = join(ctx.cwd, ctx.config.dir, file.path);
-    const bytes = file.encoding === 'base64' || !TEXT.test(file.path) ? fileBytes(file) : Buffer.from(rewriteImports(file.content, file.path, ctx.config.alias), 'utf8');
+    const bytes =
+      file.encoding === 'base64' || !TEXT.test(file.path)
+        ? fileBytes(file)
+        : Buffer.from(rewriteImports(file.content, file.path, ctx.config.alias), 'utf8');
     return { path: file.path, abs, bytes, hash: sha256(bytes) };
   });
 }
 
 /** The ids to install, dependencies first. Ids already in `skip` (installed) are not visited again. */
-async function resolveItems(ctx: Context, ids: string[], skip: ReadonlySet<string>): Promise<RegistryItem[]> {
+async function resolveItems(
+  ctx: Context,
+  ids: string[],
+  skip: ReadonlySet<string>,
+): Promise<RegistryItem[]> {
   const seen = new Set<string>();
   const order: RegistryItem[] = [];
-  const known = (await ctx.source.index()).items.map(i => i.id);
+  const known = (await ctx.source.index()).items.map((i) => i.id);
   const visit = async (id: string, requested: boolean): Promise<void> => {
     if (seen.has(id) || (!requested && skip.has(id))) return;
     seen.add(id);
-    if (!known.includes(id)) throw new UsageError(`unknown registry item "${id}"`, closest(id, known));
+    if (!known.includes(id))
+      throw new UsageError(`unknown registry item "${id}"`, closest(id, known));
     const item = await ctx.source.item(id);
-    await eachSequentially(item.registryDependencies, dep => visit(dep, false));
+    await eachSequentially(item.registryDependencies, (dep) => visit(dep, false));
     order.push(item);
   };
-  await eachSequentially(ids, id => visit(id, true));
+  await eachSequentially(ids, (id) => visit(id, true));
   return order;
 }
 
-type Pkg = { dependencies?: Record<string, string>; devDependencies?: Record<string, string>; peerDependencies?: Record<string, string> };
+type Pkg = {
+  dependencies?: Record<string, string>;
+  devDependencies?: Record<string, string>;
+  peerDependencies?: Record<string, string>;
+};
 
 function missingPackages(cwd: string, items: RegistryItem[]): { name: string; version: string }[] {
   let pkg: Pkg = {};
-  try { pkg = JSON.parse(readFileSync(join(cwd, 'package.json'), 'utf8')); } catch { pkg = {}; }
-  const have = new Set([...Object.keys(pkg.dependencies ?? {}), ...Object.keys(pkg.devDependencies ?? {}), ...Object.keys(pkg.peerDependencies ?? {})]);
+  try {
+    pkg = JSON.parse(readFileSync(join(cwd, 'package.json'), 'utf8'));
+  } catch {
+    pkg = {};
+  }
+  const have = new Set([
+    ...Object.keys(pkg.dependencies ?? {}),
+    ...Object.keys(pkg.devDependencies ?? {}),
+    ...Object.keys(pkg.peerDependencies ?? {}),
+  ]);
   const wanted = new Map<string, string>();
-  for (const item of items) for (const [name, version] of Object.entries(item.dependencies)) if (!have.has(name)) wanted.set(name, version);
-  return [...wanted].toSorted(([a], [b]) => a.localeCompare(b)).map(([name, version]) => ({ name, version }));
+  for (const item of items)
+    for (const [name, version] of Object.entries(item.dependencies))
+      if (!have.has(name)) wanted.set(name, version);
+  return [...wanted]
+    .toSorted(([a], [b]) => a.localeCompare(b))
+    .map(([name, version]) => ({ name, version }));
 }
 
 function installCommand(cwd: string, packages: { name: string; version: string }[]): string[] {
-  const specs = packages.map(p => `${p.name}@${p.version}`);
-  if (existsSync(join(cwd, 'pnpm-lock.yaml')) || existsSync(join(cwd, 'pnpm-workspace.yaml'))) return ['pnpm', 'add', ...specs];
+  const specs = packages.map((p) => `${p.name}@${p.version}`);
+  if (existsSync(join(cwd, 'pnpm-lock.yaml')) || existsSync(join(cwd, 'pnpm-workspace.yaml')))
+    return ['pnpm', 'add', ...specs];
   if (existsSync(join(cwd, 'yarn.lock'))) return ['yarn', 'add', ...specs];
-  if (existsSync(join(cwd, 'bun.lock')) || existsSync(join(cwd, 'bun.lockb'))) return ['bun', 'add', ...specs];
+  if (existsSync(join(cwd, 'bun.lock')) || existsSync(join(cwd, 'bun.lockb')))
+    return ['bun', 'add', ...specs];
   return ['npm', 'install', ...specs];
 }
 
@@ -130,10 +202,16 @@ function write(file: Materialized) {
   writeFileSync(file.abs, file.bytes);
 }
 
-const readIfExists = (abs: string): Buffer | undefined => (existsSync(abs) ? readFileSync(abs) : undefined);
+const readIfExists = (abs: string): Buffer | undefined =>
+  existsSync(abs) ? readFileSync(abs) : undefined;
 const sameBytes = (a: Buffer | undefined, b: Buffer) => a !== undefined && a.equals(b);
 
-function packagesStep(ctx: Context, items: RegistryItem[], install: boolean, lines: string[]): { name: string; version: string }[] {
+function packagesStep(
+  ctx: Context,
+  items: RegistryItem[],
+  install: boolean,
+  lines: string[],
+): { name: string; version: string }[] {
   const missing = missingPackages(ctx.cwd, items);
   if (!missing.length) return missing;
   const command = installCommand(ctx.cwd, missing);
@@ -141,7 +219,10 @@ function packagesStep(ctx: Context, items: RegistryItem[], install: boolean, lin
     lines.push(`running: ${command.join(' ')}`);
     const [bin, ...args] = command;
     const result = spawnSync(bin ?? 'npm', args, { cwd: ctx.cwd, stdio: 'inherit' });
-    if (result.status !== 0) lines.push(`the install command failed (exit ${result.status ?? 'unknown'}); run it yourself`);
+    if (result.status !== 0)
+      lines.push(
+        `the install command failed (exit ${result.status ?? 'unknown'}); run it yourself`,
+      );
   } else {
     lines.push('', 'install the npm packages these files import:', `  ${command.join(' ')}`);
   }
@@ -160,59 +241,111 @@ function cssStep(ctx: Context, lines: string[]) {
     writeFileSync(cssPath, `${line}\n`);
     lines.push(`created ${ctx.config.css} with ${line}`);
   } else if (!readFileSync(cssPath, 'utf8').includes(line)) {
-    lines.push(``, `add this line to ${ctx.config.css} (after any @import "tailwindcss", which styles.css already includes, so you can remove that one):`, `  ${line}`);
+    lines.push(
+      ``,
+      `add this line to ${ctx.config.css} (after any @import "tailwindcss", which styles.css already includes, so you can remove that one):`,
+      `  ${line}`,
+    );
   }
 }
 
 // ---- add ----
 
-type AddResult = { added: string[]; unchanged: string[]; skipped: string[]; conflicts: string[]; items: string[] };
+type AddResult = {
+  added: string[];
+  unchanged: string[];
+  skipped: string[];
+  conflicts: string[];
+  items: string[];
+};
 
 async function addCommand(p: Parsed): Promise<number> {
   const ctx = context(p);
-  if (!p.positionals.length) throw new UsageError(`usage: ${run('add <id…> [--force] [--install] [--registry location]')}; ids come from \`${run('list')}\``);
+  if (!p.positionals.length)
+    throw new UsageError(
+      `usage: ${run('add <id…> [--force] [--install] [--registry location]')}; ids come from \`${run('list')}\``,
+    );
   const force = Boolean(p.flags.force);
   const installed = new Set(Object.keys(ctx.config.installed));
   const requested = [...p.positionals];
-  const items = await resolveItems(ctx, requested.concat(installed.has('styles') ? [] : ['styles']), force ? new Set() : installed);
+  const items = await resolveItems(
+    ctx,
+    requested.concat(installed.has('styles') ? [] : ['styles']),
+    force ? new Set() : installed,
+  );
   const lines: string[] = [];
   const result: AddResult = { added: [], unchanged: [], skipped: [], conflicts: [], items: [] };
   const done: RegistryItem[] = [];
   for (const item of items) {
-    if (installed.has(item.id) && !force) { result.skipped.push(item.id); lines.push(`${item.id}: already installed (use \`${run(`update ${item.id}`)}\`)`); continue; }
+    if (installed.has(item.id) && !force) {
+      result.skipped.push(item.id);
+      lines.push(`${item.id}: already installed (use \`${run(`update ${item.id}`)}\`)`);
+      continue;
+    }
     const files = materialize(ctx, item);
-    const clash = files.filter(f => { const have = readIfExists(f.abs); return have !== undefined && !sameBytes(have, f.bytes); });
+    const clash = files.filter((f) => {
+      const have = readIfExists(f.abs);
+      return have !== undefined && !sameBytes(have, f.bytes);
+    });
     if (clash.length && !force) {
-      result.conflicts.push(...clash.map(f => f.path));
-      lines.push(`${item.id}: not copied, ${clash.length} existing file${clash.length === 1 ? '' : 's'} differ (${clash.map(f => f.path).join(', ')}); review them or pass --force`);
+      result.conflicts.push(...clash.map((f) => f.path));
+      lines.push(
+        `${item.id}: not copied, ${clash.length} existing file${clash.length === 1 ? '' : 's'} differ (${clash.map((f) => f.path).join(', ')}); review them or pass --force`,
+      );
       continue;
     }
     for (const f of files) {
-      if (sameBytes(readIfExists(f.abs), f.bytes)) { result.unchanged.push(f.path); continue; }
+      if (sameBytes(readIfExists(f.abs), f.bytes)) {
+        result.unchanged.push(f.path);
+        continue;
+      }
       write(f);
       result.added.push(f.path);
       lines.push(`wrote ${toPosix(join(ctx.config.dir, f.path))}`);
     }
-    ctx.config.installed[item.id] = { version: item.version, files: Object.fromEntries(files.map(f => [f.path, f.hash])) };
+    ctx.config.installed[item.id] = {
+      version: item.version,
+      files: Object.fromEntries(files.map((f) => [f.path, f.hash])),
+    };
     result.items.push(item.id);
     done.push(item);
   }
   writeConfig(ctx.cwd, ctx.config);
-  if (done.some(i => i.id === 'styles')) cssStep(ctx, lines);
+  if (done.some((i) => i.id === 'styles')) cssStep(ctx, lines);
   const missing = packagesStep(ctx, done, Boolean(p.flags.install), lines);
   // Hints follow the kind: a component has a module to import; a recipe has notes to read and no module of its own.
-  const picked = items.filter(i => requested.includes(i.id) && ctx.config.installed[i.id]);
-  const ids = picked.filter(i => i.kind === 'component').map(i => i.id);
+  const picked = items.filter((i) => requested.includes(i.id) && ctx.config.installed[i.id]);
+  const ids = picked.filter((i) => i.kind === 'component').map((i) => i.id);
   if (ids.length && !ctx.asJson) {
-    lines.push('', `import from ${ctx.config.alias || ctx.config.dir}/components/<id>, for example:`);
-    for (const id of ids.slice(0, 3)) lines.push(`  import { ${id.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('')} } from '${ctx.config.alias ? `${ctx.config.alias}/components/${id}` : `./${posix.join(ctx.config.dir, 'components', id)}`}';`);
+    lines.push(
+      '',
+      `import from ${ctx.config.alias || ctx.config.dir}/components/<id>, for example:`,
+    );
+    for (const id of ids.slice(0, 3))
+      lines.push(
+        `  import { ${id
+          .split('-')
+          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+          .join(
+            '',
+          )} } from '${ctx.config.alias ? `${ctx.config.alias}/components/${id}` : `./${posix.join(ctx.config.dir, 'components', id)}`}';`,
+      );
   }
   if (!ctx.asJson) {
-    for (const r of picked.filter(i => i.kind === 'recipe')) {
-      lines.push('', `recipe ${r.id}: notes in ${r.files.map(f => toPosix(join(ctx.config.dir, f.path))).join(', ')}`, `  read them with: ${run(`prompt ${r.id.replace(/^recipe-/, '')}`)}`);
+    for (const r of picked.filter((i) => i.kind === 'recipe')) {
+      lines.push(
+        '',
+        `recipe ${r.id}: notes in ${r.files.map((f) => toPosix(join(ctx.config.dir, f.path))).join(', ')}`,
+        `  read them with: ${run(`prompt ${r.id.replace(/^recipe-/, '')}`)}`,
+      );
     }
   }
-  if (ctx.asJson) json({ ...result, packages: missing, installCommand: missing.length ? installCommand(ctx.cwd, missing) : undefined });
+  if (ctx.asJson)
+    json({
+      ...result,
+      packages: missing,
+      installCommand: missing.length ? installCommand(ctx.cwd, missing) : undefined,
+    });
   else out(lines.length ? lines : ['nothing to do']);
   return result.conflicts.length ? 1 : 0;
 }
@@ -237,18 +370,31 @@ function stateOf(ctx: Context, id: string, file: Materialized): FileState {
 function targets(ctx: Context, p: Parsed): string[] {
   const ids = Object.keys(ctx.config.installed);
   if (!p.positionals.length) return ids;
-  for (const id of p.positionals) if (!ctx.config.installed[id]) throw new UsageError(`"${id}" is not installed in this app`, closest(id, ids));
+  for (const id of p.positionals)
+    if (!ctx.config.installed[id])
+      throw new UsageError(`"${id}" is not installed in this app`, closest(id, ids));
   return p.positionals;
 }
 
 /** Runs `fn` for each value one after another; the first rejection stops the rest. */
-async function eachSequentially<T>(values: readonly T[], fn: (value: T) => Promise<void>): Promise<void> {
-  await values.reduce<Promise<void>>((prev, value) => prev.then(() => fn(value)), Promise.resolve());
+async function eachSequentially<T>(
+  values: readonly T[],
+  fn: (value: T) => Promise<void>,
+): Promise<void> {
+  await values.reduce<Promise<void>>(
+    (prev, value) => prev.then(() => fn(value)),
+    Promise.resolve(),
+  );
 }
 
-async function mapSequentially<T, R>(values: readonly T[], fn: (value: T) => Promise<R>): Promise<R[]> {
+async function mapSequentially<T, R>(
+  values: readonly T[],
+  fn: (value: T) => Promise<R>,
+): Promise<R[]> {
   const results: R[] = [];
-  await eachSequentially(values, async value => { results.push(await fn(value)); });
+  await eachSequentially(values, async (value) => {
+    results.push(await fn(value));
+  });
   return results;
 }
 
@@ -257,7 +403,7 @@ async function diffCommand(p: Parsed): Promise<number> {
   const lines: string[] = [];
   const report: { id: string; path: string; state: FileState }[] = [];
   const ids = targets(ctx, p);
-  const fetched = await mapSequentially(ids, id => ctx.source.item(id));
+  const fetched = await mapSequentially(ids, (id) => ctx.source.item(id));
   for (const [n, id] of ids.entries()) {
     const item = fetched[n];
     if (!item) throw new Error(`registry item "${id}" was not fetched`);
@@ -266,13 +412,24 @@ async function diffCommand(p: Parsed): Promise<number> {
       report.push({ id, path: f.path, state });
       if (state === 'unchanged') continue;
       const label = toPosix(join(ctx.config.dir, f.path));
-      lines.push(`${label}: ${state === 'edited' ? 'edited in the app, same as the registry version you installed' : state === 'outdated' ? 'the registry has a newer version' : state === 'conflict' ? 'edited in the app and changed in the registry' : state === 'missing' ? 'deleted from the app' : 'new in the registry'}`);
+      lines.push(
+        `${label}: ${state === 'edited' ? 'edited in the app, same as the registry version you installed' : state === 'outdated' ? 'the registry has a newer version' : state === 'conflict' ? 'edited in the app and changed in the registry' : state === 'missing' ? 'deleted from the app' : 'new in the registry'}`,
+      );
       const have = readIfExists(f.abs);
-      if (TEXT.test(f.path) || /\.(css|json|md)$/.test(f.path)) lines.push(unifiedDiff(have ? have.toString('utf8') : '', f.bytes.toString('utf8'), `app/${label}`, `registry/${f.path}`), '');
+      if (TEXT.test(f.path) || /\.(css|json|md)$/.test(f.path))
+        lines.push(
+          unifiedDiff(
+            have ? have.toString('utf8') : '',
+            f.bytes.toString('utf8'),
+            `app/${label}`,
+            `registry/${f.path}`,
+          ),
+          '',
+        );
     }
   }
   if (ctx.asJson) json({ files: report });
-  else out(report.every(r => r.state === 'unchanged') ? ['the app matches the registry'] : lines);
+  else out(report.every((r) => r.state === 'unchanged') ? ['the app matches the registry'] : lines);
   return 0;
 }
 
@@ -291,8 +448,16 @@ async function updateCommand(p: Parsed): Promise<number> {
   for (const item of items) {
     if (!installed.has(item.id)) {
       // A new registry dependency of an updated item.
-      for (const f of materialize(ctx, item)) { if (!dry) write(f); result.added.push(f.path); lines.push(`${dry ? 'would add' : 'added'} ${toPosix(join(ctx.config.dir, f.path))}`); }
-      if (!dry) ctx.config.installed[item.id] = { version: item.version, files: Object.fromEntries(materialize(ctx, item).map(f => [f.path, f.hash])) };
+      for (const f of materialize(ctx, item)) {
+        if (!dry) write(f);
+        result.added.push(f.path);
+        lines.push(`${dry ? 'would add' : 'added'} ${toPosix(join(ctx.config.dir, f.path))}`);
+      }
+      if (!dry)
+        ctx.config.installed[item.id] = {
+          version: item.version,
+          files: Object.fromEntries(materialize(ctx, item).map((f) => [f.path, f.hash])),
+        };
       touched.push(item);
       continue;
     }
@@ -302,12 +467,22 @@ async function updateCommand(p: Parsed): Promise<number> {
     for (const f of materialize(ctx, item)) {
       const state = stateOf(ctx, item.id, f);
       const label = toPosix(join(ctx.config.dir, f.path));
-      if (state === 'unchanged') { nextFiles[f.path] = f.hash; continue; }
-      if (state === 'edited') { result.kept.push(f.path); lines.push(`kept ${label} (your edits; the registry did not change it)`); allApplied = false; continue; }
+      if (state === 'unchanged') {
+        nextFiles[f.path] = f.hash;
+        continue;
+      }
+      if (state === 'edited') {
+        result.kept.push(f.path);
+        lines.push(`kept ${label} (your edits; the registry did not change it)`);
+        allApplied = false;
+        continue;
+      }
       if (state === 'conflict' && !force) {
         result.refused.push(f.path);
         allApplied = false;
-        lines.push(`refused ${label}: edited in the app and changed in the registry. Review \`${run(`diff ${item.id}`)}\`; pass --force to overwrite.`);
+        lines.push(
+          `refused ${label}: edited in the app and changed in the registry. Review \`${run(`diff ${item.id}`)}\`; pass --force to overwrite.`,
+        );
         continue;
       }
       if (!dry) write(f);
@@ -315,7 +490,11 @@ async function updateCommand(p: Parsed): Promise<number> {
       result.updated.push(f.path);
       lines.push(`${dry ? 'would update' : 'updated'} ${label}`);
     }
-    if (!dry) ctx.config.installed[item.id] = { version: allApplied ? item.version : (record?.version ?? item.version), files: nextFiles };
+    if (!dry)
+      ctx.config.installed[item.id] = {
+        version: allApplied ? item.version : (record?.version ?? item.version),
+        files: nextFiles,
+      };
     touched.push(item);
   }
   if (!dry) writeConfig(ctx.cwd, ctx.config);
@@ -334,7 +513,11 @@ export async function registryCommand(name: 'add' | 'diff' | 'update', p: Parsed
     if (name === 'diff') return await diffCommand(p);
     return await updateCommand(p);
   } catch (e) {
-    if (e instanceof RegistryUnavailableError || e instanceof RegistryFormatError || e instanceof ConfigError) {
+    if (
+      e instanceof RegistryUnavailableError ||
+      e instanceof RegistryFormatError ||
+      e instanceof ConfigError
+    ) {
       if (p.flags.json) json({ error: e.message });
       else process.stderr.write(`caustic: ${e.message}\n`);
       return 2;

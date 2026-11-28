@@ -11,7 +11,15 @@
     "id": "agent-session",
     "requirement": "A coding session screen for working with an agent. The left column lists past sessions grouped by day, each with a run status, and the middle shows the live conversation with the agent's messages, tool calls and a request to approve a command, with a composer at the bottom to reply. A side panel on the right lists the files the agent changed, and the header has a menu of session options.",
     "recipe": "agent-session",
-    "expect": ["side-panel", "nav-list", "message", "tool-call", "agent-request", "composer", "menu"],
+    "expect": [
+      "side-panel",
+      "nav-list",
+      "message",
+      "tool-call",
+      "agent-request",
+      "composer",
+      "menu"
+    ],
     "forbidHandBuilt": ["menu"],
     "notes": "Recipe brief. The approval request sits inline in the transcript, not in a modal."
   },
@@ -27,7 +35,16 @@
     "id": "canvas-review",
     "requirement": "A review screen for a design change, showing the frames before and after the change side by side, with a mode switch between side by side and a split view. Reviewers can pin comments to the frames and use a floating toolbar with comment, compare and zoom tools. A panel lists the changed layers, the color variables that changed, the policy and contrast findings, and an approve or request-changes decision for the agent's proposal.",
     "recipe": "canvas-review",
-    "expect": ["segmented-control", "canvas-comment", "floating-bar", "change-detail", "token-diff", "policy-findings", "agent-request", "tooltip"],
+    "expect": [
+      "segmented-control",
+      "canvas-comment",
+      "floating-bar",
+      "change-detail",
+      "token-diff",
+      "policy-findings",
+      "agent-request",
+      "tooltip"
+    ],
     "forbidHandBuilt": ["tooltip"],
     "notes": "Recipe brief. The compare and zoom tools are icon-only, so they need tooltips."
   },
@@ -35,7 +52,16 @@
     "id": "design-editor",
     "requirement": "A canvas tool for one design file, with a title bar that shows the file name, a saving status, undo and redo, a mode switch and a Share button. The left panel has tabs for pages and layers, with a filter field above the layer tree, and the canvas in the middle has rulers and a floating toolbar of drawing tools. The right side shows the position and size, auto layout and corner radius of the selected layer.",
     "recipe": "design-editor",
-    "expect": ["side-panel", "tabs", "layer-tree", "floating-bar", "position-size", "auto-layout", "segmented-control", "tooltip"],
+    "expect": [
+      "side-panel",
+      "tabs",
+      "layer-tree",
+      "floating-bar",
+      "position-size",
+      "auto-layout",
+      "segmented-control",
+      "tooltip"
+    ],
     "forbidHandBuilt": ["tabs", "tooltip"],
     "notes": "Recipe brief. The mode switch is a segmented control, and the icon-only title bar buttons need tooltips."
   },
@@ -51,7 +77,16 @@
     "id": "theme-editor",
     "requirement": "A screen for building and reviewing color themes. Preview cards on the side let the person pick a starting theme, and the middle shows color ramps as swatches, with tabs for colors and type, plus the chain of links the selected color resolves through down to a base value. An inspector lets them change that color in a color picker with hex entry or rebind it to another variable, and a dialog lists every change for review before anything is applied.",
     "recipe": "theme-editor",
-    "expect": ["theme-gallery", "color-tile", "alias-chain", "tabs", "color-picker", "inspector-bindings", "token-diff", "dialog"],
+    "expect": [
+      "theme-gallery",
+      "color-tile",
+      "alias-chain",
+      "tabs",
+      "color-picker",
+      "inspector-bindings",
+      "token-diff",
+      "dialog"
+    ],
     "forbidHandBuilt": ["dialog", "tabs"],
     "notes": "Recipe brief. The change list in the dialog should be a token diff, not a plain list."
   },

@@ -78,9 +78,18 @@ Context analytics:
 
 ```tsx
 const ROUNDS: ContextAnalyticsRoundData[] = [
-  { total: 22, out: 6 }, { total: 35, out: 8 }, { total: 41, out: 5 }, { total: 48, out: 12 },
-  { total: 55, out: 9 }, { total: 52, out: 7 }, { total: 64, out: 14 }, { total: 70, out: 10 },
-  { total: 0, out: 0 }, { total: 0, out: 0 }, { total: 0, out: 0 }, { total: 0, out: 0 },
+  { total: 22, out: 6 },
+  { total: 35, out: 8 },
+  { total: 41, out: 5 },
+  { total: 48, out: 12 },
+  { total: 55, out: 9 },
+  { total: 52, out: 7 },
+  { total: 64, out: 14 },
+  { total: 70, out: 10 },
+  { total: 0, out: 0 },
+  { total: 0, out: 0 },
+  { total: 0, out: 0 },
+  { total: 0, out: 0 },
 ];
 
 const segments = (series: ContextAnalyticsSeries = 'scene') => [

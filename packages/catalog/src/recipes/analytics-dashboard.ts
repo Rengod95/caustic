@@ -3,7 +3,8 @@ import { defineRecipe, type RecipeInput } from '../schema.ts';
 export const recipe: RecipeInput = defineRecipe({
   id: 'analytics-dashboard',
   title: 'Analytics dashboard',
-  intent: 'An admin analytics page: filters, headline metrics, charts, a sortable account table and an activity feed.',
+  intent:
+    'An admin analytics page: filters, headline metrics, charts, a sortable account table and an activity feed.',
   regions: [
     {
       placement: 'page',
@@ -13,15 +14,26 @@ export const recipe: RecipeInput = defineRecipe({
     },
     {
       placement: 'page',
-      purpose: 'A dismissible page alert when the data is incomplete or stale, with a recovery action.',
+      purpose:
+        'A dismissible page alert when the data is incomplete or stale, with a recovery action.',
       roles: ['feedback.inline'],
       suggested: ['alert', 'button'],
     },
     {
       placement: 'page',
-      purpose: 'One filter bar for the whole page: search, pickers, a date range, plan and status toggles, tags.',
+      purpose:
+        'One filter bar for the whole page: search, pickers, a date range, plan and status toggles, tags.',
       roles: ['input.text', 'input.pick', 'input.date', 'choice.single', 'choice.multi'],
-      suggested: ['input', 'select', 'combobox', 'date-picker', 'segmented-control', 'chip', 'tag-input', 'button'],
+      suggested: [
+        'input',
+        'select',
+        'combobox',
+        'date-picker',
+        'segmented-control',
+        'chip',
+        'tag-input',
+        'button',
+      ],
     },
     {
       placement: 'page',
@@ -31,19 +43,30 @@ export const recipe: RecipeInput = defineRecipe({
     },
     {
       placement: 'card',
-      purpose: 'Charts inside cards, with a small switch for the measure shown and a short summary under the chart.',
+      purpose:
+        'Charts inside cards, with a small switch for the measure shown and a short summary under the chart.',
       roles: ['layout.container', 'display.data', 'choice.single'],
       suggested: ['card', 'segmented-control', 'alert'],
     },
     {
       placement: 'page',
-      purpose: 'The account table: sort, select, page, row menus, status badges and an empty state when filters match nothing.',
+      purpose:
+        'The account table: sort, select, page, row menus, status badges and an empty state when filters match nothing.',
       roles: ['collection.list', 'display.data', 'display.status', 'feedback.empty'],
-      suggested: ['section-header', 'table', 'badge', 'progress', 'menu', 'icon-button', 'empty-state'],
+      suggested: [
+        'section-header',
+        'table',
+        'badge',
+        'progress',
+        'menu',
+        'icon-button',
+        'empty-state',
+      ],
     },
     {
       placement: 'card',
-      purpose: 'Recent activity by people and the agent, paged, beside a card that is still loading.',
+      purpose:
+        'Recent activity by people and the agent, paged, beside a card that is still loading.',
       roles: ['collection.list', 'display.identity', 'feedback.progress'],
       suggested: ['card', 'timeline', 'avatar', 'pagination', 'skeleton', 'badge'],
     },

@@ -12,11 +12,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          [
-            'frame',
-          ],
-        ],
+        args: [['frame']],
         calls: 1,
       },
     ],
@@ -36,11 +32,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          [
-            'frame',
-          ],
-        ],
+        args: [['frame']],
         calls: 1,
       },
     ],

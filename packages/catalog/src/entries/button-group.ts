@@ -2,11 +2,19 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'button-group',
-  intent: 'Keep a row of related plain actions together on a small inset track, like the align bar of an inspector.',
+  intent:
+    'Keep a row of related plain actions together on a small inset track, like the align bar of an inspector.',
   roles: ['action.group'],
   alsoFits: ['property.editor', 'canvas.control'],
   placement: ['inspector', 'toolbar', 'card', 'overlay'],
-  keywords: ['align bar', 'alignment buttons', 'attached buttons', 'button bar', 'action group', 'distribute'],
+  keywords: [
+    'align bar',
+    'alignment buttons',
+    'attached buttons',
+    'button bar',
+    'action group',
+    'distribute',
+  ],
   pairs: ['icon-button', 'button', 'section-header', 'tooltip'],
   consider: [
     { id: 'toggle-group', when: 'items stay pressed to show a state' },
@@ -42,10 +50,12 @@ export const entry: CatalogEntryInput = defineEntry({
     children: 'IconButton and Button elements, with ButtonGroupSeparator between runs.',
   },
   events: {
-    onClick: 'an item is pressed (the click bubbles from the item to the group; put the action in the item handler)',
+    onClick:
+      'an item is pressed (the click bubbles from the item to the group; put the action in the item handler)',
   },
   variants: {
-    variant: 'The track: soft = neutral.track; solid = an opaque surface (surface.base); outline = a 1px border and no fill; ghost = no track. The items keep their own variant (ghost by default for IconButton).',
+    variant:
+      'The track: soft = neutral.track; solid = an opaque surface (surface.base); outline = a 1px border and no fill; ghost = no track. The items keep their own variant (ghost by default for IconButton).',
     radius: 'Track radius; default lg (the items keep md, concentric with the 2px padding).',
   },
 });

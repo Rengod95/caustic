@@ -15,14 +15,22 @@ const here = dirname(fileURLToPath(import.meta.url));
 const bin = join(here, '../src/bin.ts');
 const dist = join(here, '../../catalog/dist');
 const catalog = testCatalog();
-const run = (...args: string[]) => spawnSync(process.execPath, ['--import', 'tsx', bin, ...args], { encoding: 'utf8', cwd: join(here, '../../..') });
+const run = (...args: string[]) =>
+  spawnSync(process.execPath, ['--import', 'tsx', bin, ...args], {
+    encoding: 'utf8',
+    cwd: join(here, '../../..'),
+  });
 
 void describe('generated markdown', () => {
   void it('has a file per component, role and recipe, and the indexes', () => {
-    for (const id of Object.keys(catalog.components)) assert.ok(existsSync(join(dist, 'components', `${id}.md`)), id);
-    for (const r of Object.keys(catalog.roles)) assert.ok(existsSync(join(dist, 'roles', `${r}.md`)), r);
-    for (const r of Object.keys(catalog.recipes)) assert.ok(existsSync(join(dist, 'recipes', `${r}.md`)), r);
-    for (const f of ['llms.txt', 'llms-full.txt', 'guide.md', 'tokens.md', 'DESIGN.md']) assert.ok(existsSync(join(dist, f)), f);
+    for (const id of Object.keys(catalog.components))
+      assert.ok(existsSync(join(dist, 'components', `${id}.md`)), id);
+    for (const r of Object.keys(catalog.roles))
+      assert.ok(existsSync(join(dist, 'roles', `${r}.md`)), r);
+    for (const r of Object.keys(catalog.recipes))
+      assert.ok(existsSync(join(dist, 'recipes', `${r}.md`)), r);
+    for (const f of ['llms.txt', 'llms-full.txt', 'guide.md', 'tokens.md', 'DESIGN.md'])
+      assert.ok(existsSync(join(dist, f)), f);
   });
   void it('llms.txt starts with the agent header and links each component file', () => {
     const txt = readFileSync(join(dist, 'llms.txt'), 'utf8');
@@ -34,9 +42,22 @@ void describe('generated markdown', () => {
   void it('DESIGN.md has front matter and the sections in order', () => {
     const md = readFileSync(join(dist, 'DESIGN.md'), 'utf8');
     assert.ok(md.startsWith('---\nversion: alpha\nname: Caustic'));
-    const order = ['## Overview', '## Colors', '## Typography', '## Layout', '## Elevation & Depth', '## Shapes', '## Motion & Micro-interaction', '## Components', "## Do's and Don'ts"];
-    const at = order.map(h => md.indexOf(h));
-    assert.ok(at.every((n, i) => n > 0 && (i === 0 || n > (at[i - 1] ?? 0))), at.join(','));
+    const order = [
+      '## Overview',
+      '## Colors',
+      '## Typography',
+      '## Layout',
+      '## Elevation & Depth',
+      '## Shapes',
+      '## Motion & Micro-interaction',
+      '## Components',
+      "## Do's and Don'ts",
+    ];
+    const at = order.map((h) => md.indexOf(h));
+    assert.ok(
+      at.every((n, i) => n > 0 && (i === 0 || n > (at[i - 1] ?? 0))),
+      at.join(','),
+    );
   });
 });
 
@@ -51,7 +72,9 @@ void describe('caustic prompt', () => {
     assert.match(p?.text ?? '', /source is not included/);
   });
   void it('includes the source files when given', () => {
-    const p = promptFor(catalog, 'button', { source: [{ path: 'src/components/button/button.tsx', content: 'export const x = `a`;' }] });
+    const p = promptFor(catalog, 'button', {
+      source: [{ path: 'src/components/button/button.tsx', content: 'export const x = `a`;' }],
+    });
     assert.match(p?.text ?? '', /### src\/components\/button\/button\.tsx/);
     assert.match(p?.text ?? '', /export const x/);
   });
@@ -78,13 +101,22 @@ void describe('generated text', () => {
     for (const t of texts) assert.ok(!bare.test(t), `found "${bareBinCommand}" in generated text`);
     assert.match(texts[0] ?? '', /npx @caustic\/cli add button/);
     assert.match(texts[1] ?? '', /npx @caustic\/cli add recipe-agent-session/);
-    assert.match(texts[4] ?? '', /npx -y -p @caustic\/cli -p @modelcontextprotocol\/sdk@1\.32\.2 caustic mcp/);
+    assert.match(
+      texts[4] ?? '',
+      /npx -y -p @caustic\/cli -p @modelcontextprotocol\/sdk@1\.32\.2 caustic mcp/,
+    );
   });
 });
 
 void describe('caustic docs', () => {
   void it('prints each bundled doc as it is in @caustic/catalog', () => {
-    for (const [name, file] of [['guide', 'guide.md'], ['tokens', 'tokens.md'], ['design', 'DESIGN.md'], ['llms', 'llms.txt'], ['llms-full', 'llms-full.txt']]) {
+    for (const [name, file] of [
+      ['guide', 'guide.md'],
+      ['tokens', 'tokens.md'],
+      ['design', 'DESIGN.md'],
+      ['llms', 'llms.txt'],
+      ['llms-full', 'llms-full.txt'],
+    ]) {
       const r = run('docs', name);
       assert.equal(r.status, 0, r.stderr);
       assert.equal(r.stdout, readFileSync(join(dist, file), 'utf8'), name);

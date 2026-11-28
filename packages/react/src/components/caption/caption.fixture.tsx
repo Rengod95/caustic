@@ -1,11 +1,12 @@
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Caption } from './caption.tsx';
 
-const DEFAULT_TEXT = 'Changes apply to every open window. Restart the app to load a new setting, and the list refreshes on its own after each sync.';
+const DEFAULT_TEXT =
+  'Changes apply to every open window. Restart the app to load a new setting, and the list refreshes on its own after each sync.';
 
 export const fixture: Fixture = defineFixture({
   id: 'caption',
-  render: props => <Caption {...props}>{DEFAULT_TEXT}</Caption>,
+  render: (props) => <Caption {...props}>{DEFAULT_TEXT}</Caption>,
   examples: {
     captions: () => (
       <div className="grid justify-items-start gap-gap-xs">

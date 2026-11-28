@@ -3,7 +3,8 @@ import { defineRecipe, type RecipeInput } from '../schema.ts';
 export const recipe: RecipeInput = defineRecipe({
   id: 'theme-editor',
   title: 'Theme and token editor',
-  intent: 'Pick a theme, inspect how tokens resolve, edit colours and bindings, and review the change.',
+  intent:
+    'Pick a theme, inspect how tokens resolve, edit colours and bindings, and review the change.',
   regions: [
     {
       placement: 'start',

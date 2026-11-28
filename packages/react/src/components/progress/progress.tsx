@@ -3,7 +3,12 @@ import type { ComponentProps, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 import type { Tone, Variant } from '../../lib/common-props.ts';
-import { progressIndicator, progressRingIndicator, progressRingTrack, progressVariants } from './progress.variants.ts';
+import {
+  progressIndicator,
+  progressRingIndicator,
+  progressRingTrack,
+  progressVariants,
+} from './progress.variants.ts';
 
 export interface ProgressProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** Current amount, 0 to max. For work with no known amount use LoadingIndicator. */
@@ -41,7 +46,20 @@ function meterTone(value: number, max: number, low?: number, high?: number): Ton
 }
 
 export function Progress({
-  value, max = 100, kind: kindProp, low, high, layout, tone: toneProp, variant, size, label, valueText, decorative = false, className, ...props
+  value,
+  max = 100,
+  kind: kindProp,
+  low,
+  high,
+  layout,
+  tone: toneProp,
+  variant,
+  size,
+  label,
+  valueText,
+  decorative = false,
+  className,
+  ...props
 }: ProgressProps): JSX.Element {
   const shape = layout ?? 'bar';
   const ring = shape === 'ring';
@@ -53,17 +71,32 @@ export function Progress({
   const role = meter ? 'meter' : 'progressbar';
   return (
     <div
-      role={decorative ? undefined : role} data-slot="progress" data-kind={meter ? 'meter' : 'progress'} data-layout={shape} data-tone={tone}
+      role={decorative ? undefined : role}
+      data-slot="progress"
+      data-kind={meter ? 'meter' : 'progress'}
+      data-layout={shape}
+      data-tone={tone}
       data-size={size ?? 'md'}
-      aria-label={decorative ? undefined : label} aria-valuetext={decorative ? undefined : valueText} aria-hidden={decorative || undefined}
-      aria-valuemin={decorative ? undefined : 0} aria-valuemax={decorative ? undefined : max}
+      aria-label={decorative ? undefined : label}
+      aria-valuetext={decorative ? undefined : valueText}
+      aria-hidden={decorative || undefined}
+      aria-valuemin={decorative ? undefined : 0}
+      aria-valuemax={decorative ? undefined : max}
       aria-valuenow={decorative ? undefined : clamped}
-      className={cn(progressVariants({ layout: shape, tone, variant, size }), className)} {...props}
+      className={cn(progressVariants({ layout: shape, tone, variant, size }), className)}
+      {...props}
     >
       {ring ? (
         <>
-          <span data-slot="progress-track" className={progressRingTrack({ size: size ?? 'md', tone, variant: variant ?? 'solid' })} />
-          <span data-slot="progress-indicator" className={progressRingIndicator({ size: size ?? 'md', tone })} style={fill} />
+          <span
+            data-slot="progress-track"
+            className={progressRingTrack({ size: size ?? 'md', tone, variant: variant ?? 'solid' })}
+          />
+          <span
+            data-slot="progress-indicator"
+            className={progressRingIndicator({ size: size ?? 'md', tone })}
+            style={fill}
+          />
         </>
       ) : (
         <span data-slot="progress-indicator" className={progressIndicator({ tone })} style={fill} />

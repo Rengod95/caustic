@@ -3,6 +3,12 @@ import { AliasChain } from './alias-chain.tsx';
 
 export const fixture: Fixture = defineFixture({
   id: 'alias-chain',
-  render: props => <AliasChain aria-label="Alias chain for button/bg" items={['button/bg', 'accent/solid', 'lagoon/600']} {...props} />,
+  render: (props) => (
+    <AliasChain
+      aria-label="Alias chain for button/bg"
+      items={['button/bg', 'accent/solid', 'lagoon/600']}
+      {...props}
+    />
+  ),
   examples: {},
 });

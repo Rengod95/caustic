@@ -16,27 +16,76 @@ const columns: TableColumn[] = [
 ];
 
 const rows: TableRow[] = [
-  { id: 'mina', member: 'Mina Kang', email: 'mina@orbit.co', role: 'Admin', status: 'Active', edits: '1,284' },
-  { id: 'jun', member: 'Jun Seo', email: 'jun@orbit.co', role: 'Editor', status: 'Invited', edits: '0' },
-  { id: 'caustic', member: 'Caustic', email: 'agent@example.com', role: 'Agent', status: 'Working', edits: '3,912' },
-  { id: 'dahee', member: 'Dahee Han', email: 'dahee@orbit.co', role: 'Viewer', status: 'Suspended', edits: '56' },
+  {
+    id: 'mina',
+    member: 'Mina Kang',
+    email: 'mina@orbit.co',
+    role: 'Admin',
+    status: 'Active',
+    edits: '1,284',
+  },
+  {
+    id: 'jun',
+    member: 'Jun Seo',
+    email: 'jun@orbit.co',
+    role: 'Editor',
+    status: 'Invited',
+    edits: '0',
+  },
+  {
+    id: 'caustic',
+    member: 'Caustic',
+    email: 'agent@example.com',
+    role: 'Agent',
+    status: 'Working',
+    edits: '3,912',
+  },
+  {
+    id: 'dahee',
+    member: 'Dahee Han',
+    email: 'dahee@orbit.co',
+    role: 'Viewer',
+    status: 'Suspended',
+    edits: '56',
+  },
 ];
 
 // A longer roster for the sticky-header example: the four members repeated so the body scrolls under the heading.
-const longRows: TableRow[] = Array.from({ length: 3 }, (_, i) => rows.map(r => ({ ...r, id: `${r.id}-${i}` }))).flat();
+const longRows: TableRow[] = Array.from({ length: 3 }, (_, i) =>
+  rows.map((r) => ({ ...r, id: `${r.id}-${i}` })),
+).flat();
 
 const avatarOf = (id: string): ReactNode => {
   id = id.replace(/-\d+$/, '');
-  const name = String(rows.find(r => r.id === id)?.member);
+  const name = String(rows.find((r) => r.id === id)?.member);
   if (id === 'caustic') return <Avatar name={name} kind="agent" />;
   return <Avatar name={name} color={id === 'mina' ? 'coral' : id === 'jun' ? 'iris' : 'mint'} />;
 };
 
 const status = (value: string): ReactNode => {
-  if (value === 'Active') return <Badge tone="success" dot>Active</Badge>;
-  if (value === 'Invited') return <Badge tone="info" dot>Invited</Badge>;
-  if (value === 'Working') return <Badge tone="neutral" dot>Working</Badge>;
-  return <Badge tone="neutral" dot>Suspended</Badge>;
+  if (value === 'Active')
+    return (
+      <Badge tone="success" dot>
+        Active
+      </Badge>
+    );
+  if (value === 'Invited')
+    return (
+      <Badge tone="info" dot>
+        Invited
+      </Badge>
+    );
+  if (value === 'Working')
+    return (
+      <Badge tone="neutral" dot>
+        Working
+      </Badge>
+    );
+  return (
+    <Badge tone="neutral" dot>
+      Suspended
+    </Badge>
+  );
 };
 
 const renderCell = (row: TableRow, column: TableColumn): ReactNode => {
@@ -46,7 +95,9 @@ const renderCell = (row: TableRow, column: TableColumn): ReactNode => {
         {avatarOf(row.id)}
         <div>
           <b className="block font-medium">{String(row.member)}</b>
-          <span className="text-small font-normal text-text-tertiary [[aria-selected=true]_&]:text-text-secondary">{String(row.email)}</span>
+          <span className="text-small font-normal text-text-tertiary [[aria-selected=true]_&]:text-text-secondary">
+            {String(row.email)}
+          </span>
         </div>
       </div>
     );
@@ -55,40 +106,79 @@ const renderCell = (row: TableRow, column: TableColumn): ReactNode => {
   return String(row[column.key]);
 };
 
-const rowActions = () => <IconButton label="Row actions" size="xs"><Ellipsis /></IconButton>;
+const rowActions = () => (
+  <IconButton label="Row actions" size="xs">
+    <Ellipsis />
+  </IconButton>
+);
 
 const toolbar = (
   <>
-    <div className="w-[var(--cs-size-menu-min)]"><Input size="sm" aria-label="Search members" prefix={<Search />} placeholder="Search members" /></div>
+    <div className="w-[var(--cs-size-menu-min)]">
+      <Input
+        size="sm"
+        aria-label="Search members"
+        prefix={<Search />}
+        placeholder="Search members"
+      />
+    </div>
     <span className="flex-1" />
-    <Button variant="outline" size="sm" iconStart={<Filter />}>Role</Button>
-    <Button size="sm" iconStart={<UserPlus />}>Invite</Button>
+    <Button variant="outline" size="sm" iconStart={<Filter />}>
+      Role
+    </Button>
+    <Button size="sm" iconStart={<UserPlus />}>
+      Invite
+    </Button>
   </>
 );
 
 // Cases share one page; each pager gets its own name so the landmarks stay unique.
 function Case(props: Record<string, unknown>) {
   const id = useId();
-  return <Table columns={columns} rows={rows} renderCell={renderCell} rowActions={rowActions} toolbar={toolbar} page={2} pageCount={2} pagerLabel={`Pagination ${id}`} {...props} />;
+  return (
+    <Table
+      columns={columns}
+      rows={rows}
+      renderCell={renderCell}
+      rowActions={rowActions}
+      toolbar={toolbar}
+      page={2}
+      pageCount={2}
+      pagerLabel={`Pagination ${id}`}
+      {...props}
+    />
+  );
 }
 
 export const fixture: Fixture = defineFixture({
   id: 'table',
   // No selection and no sort by default. The current page is 2 so the first page button is a
   // plain one; the "selected" state (page 1) shows the current-page style.
-  render: props => <Case {...props} />,
+  render: (props) => <Case {...props} />,
   examples: {
     table: () => (
       <Table
-        columns={columns} rows={rows} renderCell={renderCell} rowActions={rowActions} toolbar={toolbar}
-        selectable defaultSelectedKeys={['mina']} sort={{ key: 'member', direction: 'descending' }} page={1} pageCount={2}
-        rowLabel={row => String(row.member).split(' ')[0] ?? ''}
+        columns={columns}
+        rows={rows}
+        renderCell={renderCell}
+        rowActions={rowActions}
+        toolbar={toolbar}
+        selectable
+        defaultSelectedKeys={['mina']}
+        sort={{ key: 'member', direction: 'descending' }}
+        page={1}
+        pageCount={2}
+        rowLabel={(row) => String(row.member).split(' ')[0] ?? ''}
       />
     ),
     // maxHeight caps the scroll area: the body scrolls and the heading stays at the top with its raised fill.
     'sticky-header': () => (
       <Table
-        columns={columns} rows={longRows} renderCell={renderCell} rowActions={rowActions} maxHeight={280}
+        columns={columns}
+        rows={longRows}
+        renderCell={renderCell}
+        rowActions={rowActions}
+        maxHeight={280}
         summary={`${longRows.length} members`}
       />
     ),

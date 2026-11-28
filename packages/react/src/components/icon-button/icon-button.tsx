@@ -4,7 +4,12 @@ import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Tone, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { scopedTone, useToneScope } from '../../lib/tone-scope.ts';
-import { iconButtonFrameVariants, iconButtonIconVariants, iconButtonToggleVariants, iconButtonVariants } from './icon-button.variants.ts';
+import {
+  iconButtonFrameVariants,
+  iconButtonIconVariants,
+  iconButtonToggleVariants,
+  iconButtonVariants,
+} from './icon-button.variants.ts';
 
 export interface IconButtonProps extends Omit<ComponentProps<'button'>, 'children'> {
   /** Accessible name; rendered as aria-label. */
@@ -34,10 +39,26 @@ export interface IconButtonProps extends Omit<ComponentProps<'button'>, 'childre
  * rows pass size="xs".
  */
 export function IconButton({
-  label, tone: toneProp, variant: variantProp, radius, size, pressed, defaultPressed, onPressedChange, disabled = false, className, children, onClick, ...props
+  label,
+  tone: toneProp,
+  variant: variantProp,
+  radius,
+  size,
+  pressed,
+  defaultPressed,
+  onPressedChange,
+  disabled = false,
+  className,
+  children,
+  onClick,
+  ...props
 }: IconButtonProps): JSX.Element {
   const toggle = pressed !== undefined || defaultPressed !== undefined;
-  const [on, setOn] = useControllableState({ value: pressed, defaultValue: defaultPressed ?? false, onChange: onPressedChange });
+  const [on, setOn] = useControllableState({
+    value: pressed,
+    defaultValue: defaultPressed ?? false,
+    onChange: onPressedChange,
+  });
   // Inside a coloured container (Alert) an icon button without its own tone takes the container's tone (lib/tone-scope.ts).
   // On a solid container an icon button keeps its own look (the dismiss stays as it was).
   const scopeAll = useToneScope();
@@ -57,11 +78,25 @@ export function IconButton({
       aria-label={label}
       aria-pressed={toggle ? on : undefined}
       disabled={disabled}
-      className={cn(iconButtonVariants({ tone, variant, size: sized }), toggle && iconButtonToggleVariants({ variant }), iconButtonFrameVariants({ radius }), className)}
-      onClick={(e: MouseEvent<HTMLButtonElement>) => { onClick?.(e); if (toggle) setOn(!on); }}
+      className={cn(
+        iconButtonVariants({ tone, variant, size: sized }),
+        toggle && iconButtonToggleVariants({ variant }),
+        iconButtonFrameVariants({ radius }),
+        className,
+      )}
+      onClick={(e: MouseEvent<HTMLButtonElement>) => {
+        onClick?.(e);
+        if (toggle) setOn(!on);
+      }}
       {...props}
     >
-      <span data-slot="icon-button-icon" aria-hidden className={iconButtonIconVariants({ size: sized, variant })}>{children}</span>
+      <span
+        data-slot="icon-button-icon"
+        aria-hidden
+        className={iconButtonIconVariants({ size: sized, variant })}
+      >
+        {children}
+      </span>
     </button>
   );
 }

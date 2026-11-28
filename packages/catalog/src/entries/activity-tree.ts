@@ -2,14 +2,18 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'activity-tree',
-  intent: 'Show an agent run as its plan steps with each tool call nested under the step that made it.',
+  intent:
+    'Show an agent run as its plan steps with each tool call nested under the step that made it.',
   roles: ['agent.plan', 'collection.tree'],
   alsoFits: ['feedback.progress', 'display.data'],
   placement: ['end', 'transcript', 'card'],
   keywords: ['run log', 'trace', 'execution tree', 'task tree', 'agent steps', 'worker status'],
   pairs: ['tool-call', 'message', 'timeline'],
   consider: [
-    { id: 'stepper', when: 'people only need the steps and their progress, not the calls behind them' },
+    {
+      id: 'stepper',
+      when: 'people only need the steps and their progress, not the calls behind them',
+    },
     { id: 'tool-call', when: 'one call is shown on its own in the transcript, with its result' },
     { id: 'timeline', when: 'the view is a history of finished checkpoints or revisions' },
   ],
@@ -36,7 +40,8 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   props: {
     bare: 'Drops the box whatever variant says (the ghost look), for use inside a well or panel that already draws one.',
-    nodes: 'In order: { id; kind: "step" | "call"; label: ReactNode (step text, or call "name: argument"); meta?: ReactNode; status?: "done" | "active" | "failed" | "pending" | "skipped" (steps); collapsible?: boolean, defaultOpen?: boolean (default true), onOpenChange?: (open: boolean) => void (steps: fold the calls that follow); running?: boolean (calls); failed?: boolean (calls); unassigned?: boolean (calls) }. Calls follow the step they belong to; an unassigned call sits in run order with the others.',
+    nodes:
+      'In order: { id; kind: "step" | "call"; label: ReactNode (step text, or call "name: argument"); meta?: ReactNode; status?: "done" | "active" | "failed" | "pending" | "skipped" (steps); collapsible?: boolean, defaultOpen?: boolean (default true), onOpenChange?: (open: boolean) => void (steps: fold the calls that follow); running?: boolean (calls); failed?: boolean (calls); unassigned?: boolean (calls) }. Calls follow the step they belong to; an unassigned call sits in run order with the others.',
     pendingLabel: 'Visually hidden status word before a pending step.',
     skippedLabel: 'Visually hidden status word before a skipped step.',
     failedLabel: 'Visually hidden status word before a failed step or call.',
@@ -48,8 +53,10 @@ export const entry: CatalogEntryInput = defineEntry({
     'aria-label': 'Accessible name.',
   },
   variants: {
-    variant: 'ghost (default) = the bare tree, no box. soft = the surface.muted fill, 12px padding. subtle = the soft face plus a 1px inside border; use it when the box needs its edge. outline = no fill, a 1px border edge. The rows keep their own text colours. The tree has no tone. solid is not offered: a tree box is a tint or an edge, never a solid face.',
-    radius: 'Box corner radius (BlockRadius2: a container takes no full). Default md. It shows on a boxed variant; a bare tree has no box.',
+    variant:
+      'ghost (default) = the bare tree, no box. soft = the surface.muted fill, 12px padding. subtle = the soft face plus a 1px inside border; use it when the box needs its edge. outline = no fill, a 1px border edge. The rows keep their own text colours. The tree has no tone. solid is not offered: a tree box is a tint or an edge, never a solid face.',
+    radius:
+      'Box corner radius (BlockRadius2: a container takes no full). Default md. It shows on a boxed variant; a bare tree has no box.',
     gap: 'Space between the rows. auto keeps the rows flush; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24. Calls under a step are rows too.',
   },
 });

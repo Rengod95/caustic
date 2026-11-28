@@ -80,30 +80,62 @@ The default value is marked with *.
 Side:
 
 ```tsx
-const sideStage = 'relative h-[calc(var(--cs-size-dialog-sm)-var(--cs-space-20))] w-full overflow-hidden rounded-md bg-bg-sunken canvas-grid [background-size:var(--cs-space-16)_var(--cs-space-16)]';
+const sideStage =
+  'relative h-[calc(var(--cs-size-dialog-sm)-var(--cs-space-20))] w-full overflow-hidden rounded-md bg-bg-sunken canvas-grid [background-size:var(--cs-space-16)_var(--cs-space-16)]';
 
 const scrim = <div aria-hidden className="absolute inset-0 bg-scrim" />;
 
-const Row = ({ children }: { children: ReactNode }) => <div className="flex min-h-28 items-center gap-10">{children}</div>;
+const Row = ({ children }: { children: ReactNode }) => (
+  <div className="flex min-h-28 items-center gap-10">{children}</div>
+);
 
-const Count = ({ children }: { children: ReactNode }) => <span className="text-caption tabular-nums text-text-tertiary">{children}</span>;
+const Count = ({ children }: { children: ReactNode }) => (
+  <span className="text-caption tabular-nums text-text-tertiary">{children}</span>
+);
 
 <>
   <div className={sideStage}>
     {scrim}
     <Sheet
-      inline defaultOpen title="Filters"
-      footer={<><Button variant="ghost" size="sm">Reset</Button><Button size="sm">Show 51</Button></>}
+      inline
+      defaultOpen
+      title="Filters"
+      footer={
+        <>
+          <Button variant="ghost" size="sm">
+            Reset
+          </Button>
+          <Button size="sm">Show 51</Button>
+        </>
+      }
     >
-      <Row><Checkbox defaultChecked aria-label="Components" /><span className="min-w-0 flex-1">Components</span><Count>42</Count></Row>
-      <Row><Checkbox aria-label="Frames" /><span className="min-w-0 flex-1">Frames</span><Count>18</Count></Row>
-      <Row><Checkbox defaultChecked aria-label="Edited by agent" /><span className="min-w-0 flex-1">Edited by agent</span><Count>9</Count></Row>
+      <Row>
+        <Checkbox defaultChecked aria-label="Components" />
+        <span className="min-w-0 flex-1">Components</span>
+        <Count>42</Count>
+      </Row>
+      <Row>
+        <Checkbox aria-label="Frames" />
+        <span className="min-w-0 flex-1">Frames</span>
+        <Count>18</Count>
+      </Row>
+      <Row>
+        <Checkbox defaultChecked aria-label="Edited by agent" />
+        <span className="min-w-0 flex-1">Edited by agent</span>
+        <Count>9</Count>
+      </Row>
     </Sheet>
   </div>
   <div className="flex flex-wrap items-center gap-8">
-    <Button variant="outline" size="sm" iconStart={<PanelRight />}>Open side sheet</Button>
-    <Button variant="outline" size="sm" iconStart={<PanelLeft />}>Open left sheet</Button>
-    <Button variant="outline" size="sm" iconStart={<PanelBottom />}>Open bottom sheet</Button>
+    <Button variant="outline" size="sm" iconStart={<PanelRight />}>
+      Open side sheet
+    </Button>
+    <Button variant="outline" size="sm" iconStart={<PanelLeft />}>
+      Open left sheet
+    </Button>
+    <Button variant="outline" size="sm" iconStart={<PanelBottom />}>
+      Open bottom sheet
+    </Button>
   </div>
 </>
 ```
@@ -111,22 +143,46 @@ const Count = ({ children }: { children: ReactNode }) => <span className="text-c
 Left:
 
 ```tsx
-const sideStage = 'relative h-[calc(var(--cs-size-dialog-sm)-var(--cs-space-20))] w-full overflow-hidden rounded-md bg-bg-sunken canvas-grid [background-size:var(--cs-space-16)_var(--cs-space-16)]';
+const sideStage =
+  'relative h-[calc(var(--cs-size-dialog-sm)-var(--cs-space-20))] w-full overflow-hidden rounded-md bg-bg-sunken canvas-grid [background-size:var(--cs-space-16)_var(--cs-space-16)]';
 
 const scrim = <div aria-hidden className="absolute inset-0 bg-scrim" />;
 
-const Row = ({ children }: { children: ReactNode }) => <div className="flex min-h-28 items-center gap-10">{children}</div>;
+const Row = ({ children }: { children: ReactNode }) => (
+  <div className="flex min-h-28 items-center gap-10">{children}</div>
+);
 
-const Count = ({ children }: { children: ReactNode }) => <span className="text-caption tabular-nums text-text-tertiary">{children}</span>;
+const Count = ({ children }: { children: ReactNode }) => (
+  <span className="text-caption tabular-nums text-text-tertiary">{children}</span>
+);
 
 <div className={sideStage}>
   {scrim}
   <Sheet
-    inline defaultOpen placement="left" title="Layers" description="Pick what the canvas shows."
-    footer={<><Button variant="ghost" size="sm">Hide all</Button><Button size="sm">Done</Button></>}
+    inline
+    defaultOpen
+    placement="left"
+    title="Layers"
+    description="Pick what the canvas shows."
+    footer={
+      <>
+        <Button variant="ghost" size="sm">
+          Hide all
+        </Button>
+        <Button size="sm">Done</Button>
+      </>
+    }
   >
-    <Row><Checkbox defaultChecked aria-label="Frames" /><span className="min-w-0 flex-1">Frames</span><Count>18</Count></Row>
-    <Row><Checkbox aria-label="Guides" /><span className="min-w-0 flex-1">Guides</span><Count>6</Count></Row>
+    <Row>
+      <Checkbox defaultChecked aria-label="Frames" />
+      <span className="min-w-0 flex-1">Frames</span>
+      <Count>18</Count>
+    </Row>
+    <Row>
+      <Checkbox aria-label="Guides" />
+      <span className="min-w-0 flex-1">Guides</span>
+      <Count>6</Count>
+    </Row>
   </Sheet>
 </div>
 ```

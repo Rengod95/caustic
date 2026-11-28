@@ -27,22 +27,35 @@ type FieldFaceVar = Extract<Variant, 'outline' | 'soft' | 'ghost'>;
 /** The same faces drawn from the --field-edge / --field-fill / --field-raised custom properties, for fields whose root sets them
  *  (tag input, number stepper). subtle differs per field and stays with it. */
 export const fieldFaceVarClass: Readonly<Record<FieldFaceVar, string>> = {
-  outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--field-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--field-edge),var(--cs-focus)]',
+  outline:
+    'bg-surface shadow-[inset_0_0_0_1px_var(--field-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--field-edge),var(--cs-focus)]',
   soft: 'bg-(--field-fill) focus-within:shadow-focus',
   ghost: fieldFaceClass.ghost,
 } as const;
 
 /** Field heights 32, 36, 40, 44. */
-export const fieldHeightClass = { xs: 'h-field-xs', sm: 'h-field-sm', md: 'h-field-md', lg: 'h-field-lg' } as const;
+export const fieldHeightClass = {
+  xs: 'h-field-xs',
+  sm: 'h-field-sm',
+  md: 'h-field-md',
+  lg: 'h-field-lg',
+} as const;
 
 /** Field minimum heights, for fields that grow with their content. */
-export const fieldMinHeightClass = { xs: 'min-h-field-xs', sm: 'min-h-field-sm', md: 'min-h-field-md', lg: 'min-h-field-lg' } as const;
+export const fieldMinHeightClass = {
+  xs: 'min-h-field-xs',
+  sm: 'min-h-field-sm',
+  md: 'min-h-field-md',
+  lg: 'min-h-field-lg',
+} as const;
 
 /** Horizontal inset of a field at each size (10, 10, 12, 14). */
 export const fieldPadXClass = { xs: 'px-10', sm: 'px-10', md: 'px-12', lg: 'px-14' } as const;
 
 /** Disabled is a colour (disabled fill, text and edge), not opacity. */
-export const fieldDisabledClass = 'data-[disabled]:pointer-events-none data-[disabled]:bg-surface-muted data-[disabled]:text-text-disabled data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]';
+export const fieldDisabledClass =
+  'data-[disabled]:pointer-events-none data-[disabled]:bg-surface-muted data-[disabled]:text-text-disabled data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]';
 
 /** The danger edge of an enabled invalid field, with the focus ring added while focused. */
-export const fieldInvalidClass = 'data-[invalid]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]';
+export const fieldInvalidClass =
+  'data-[invalid]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]';

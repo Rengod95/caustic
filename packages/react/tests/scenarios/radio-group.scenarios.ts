@@ -46,9 +46,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          'fill',
-        ],
+        args: ['fill'],
       },
     ],
   },

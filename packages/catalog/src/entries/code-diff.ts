@@ -2,11 +2,20 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'code-diff',
-  intent: 'Let a person review code the agent wrote as a unified diff with line numbers and Accept or Reject.',
+  intent:
+    'Let a person review code the agent wrote as a unified diff with line numbers and Accept or Reject.',
   roles: ['display.change', 'display.code'],
   alsoFits: ['agent.request'],
   placement: ['transcript', 'end', 'stage', 'overlay'],
-  keywords: ['patch', 'changes', 'unified diff', 'pull request', 'code review', 'changeset', 'added removed lines'],
+  keywords: [
+    'patch',
+    'changes',
+    'unified diff',
+    'pull request',
+    'code review',
+    'changeset',
+    'added removed lines',
+  ],
   pairs: ['tool-call', 'agent-request', 'message'],
   consider: [
     { id: 'token-diff', when: 'the change is a set of token values rather than lines of code' },
@@ -42,12 +51,17 @@ export const entry: CatalogEntryInput = defineEntry({
     kind: 'CodeDiffLine prop. Fixture convention: applied to the first line in probes.',
     syntax: 'CodeDiffToken prop. Fixture convention: applied to the first token.',
     number: 'CodeDiffLine prop. Line number (old for removed, new for added and context).',
-    actions: 'CodeDiff: show Reject and Accept in the header. CodeDiffHunk: show them in the hunk header.',
-    header: 'CodeDiffHunk prop. The hunk header text, e.g. "@@ -12,5 +12,6 @@ PricingCard". Fixture convention: setting it renders the lines as one hunk with a comment.',
-    decision: 'CodeDiffHunk prop. The review decision of the hunk: sets data-decision and which button is pressed. Fixture convention: setting it renders the lines as one hunk with a comment.',
+    actions:
+      'CodeDiff: show Reject and Accept in the header. CodeDiffHunk: show them in the hunk header.',
+    header:
+      'CodeDiffHunk prop. The hunk header text, e.g. "@@ -12,5 +12,6 @@ PricingCard". Fixture convention: setting it renders the lines as one hunk with a comment.',
+    decision:
+      'CodeDiffHunk prop. The review decision of the hunk: sets data-decision and which button is pressed. Fixture convention: setting it renders the lines as one hunk with a comment.',
     onDecide: 'CodeDiffHunk prop. Called when the hunk Reject or Accept is pressed.',
-    onComment: 'CodeDiffLine prop. Shows the add-comment button over the line number; called when it is pressed.',
-    commentLabel: 'CodeDiffLine prop. aria-label of the add-comment button; required with onComment, no built-in default.',
+    onComment:
+      'CodeDiffLine prop. Shows the add-comment button over the line number; called when it is pressed.',
+    commentLabel:
+      'CodeDiffLine prop. aria-label of the add-comment button; required with onComment, no built-in default.',
     author: 'CodeDiffComment prop. Who wrote the comment (bold, before the text).',
   },
   events: {
@@ -57,7 +71,8 @@ export const entry: CatalogEntryInput = defineEntry({
     onComment: 'the add-comment button of a line is activated',
   },
   variants: {
-    variant: 'Card emphasis. outline (default) = surface with the 1px inset edge (border.subtle); ghost = no fill and no edge. The card has no tone.',
+    variant:
+      'Card emphasis. outline (default) = surface with the 1px inset edge (border.subtle); ghost = no fill and no edge. The card has no tone.',
     radius: 'Card corner radius (BlockRadius2: a container takes no full). Default md.',
     kind: 'CodeDiffLine kind. add = success wash with a + sign; remove = danger wash with a − sign.',
     syntax: 'CodeDiffToken kind.',

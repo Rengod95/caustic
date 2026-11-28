@@ -8,13 +8,13 @@ const labels: GradientEditorLabels = {
   typesGroup: 'Gradient type',
   types: { linear: 'Linear', radial: 'Radial', angular: 'Angular' },
   dial: 'Angle',
-  dialValueText: degrees => `${degrees} degrees`,
+  dialValueText: (degrees) => `${degrees} degrees`,
   angle: 'Angle',
   rotate: 'Rotate 90°',
   flip: 'Flip',
   stops: 'Stops',
   add: 'Add stop',
-  stop: n => `Stop ${n}`,
+  stop: (n) => `Stop ${n}`,
   position: 'Position',
   color: 'Color',
   remove: 'Remove stop',
@@ -27,13 +27,13 @@ const labels: GradientEditorLabels = {
   startYShort: 'Y1',
   endXShort: 'X2',
   endYShort: 'Y2',
-  radiusReadout: px => `r ${px}px`,
+  radiusReadout: (px) => `r ${px}px`,
   mixed: 'Mixed',
 };
 
 export const fixture: Fixture = defineFixture({
   id: 'gradient-editor',
-  render: props => <GradientEditor defaultSelected={1} labels={labels} {...props} />,
+  render: (props) => <GradientEditor defaultSelected={1} labels={labels} {...props} />,
   examples: {
     'gradient-editor': () => <GradientEditor defaultSelected={1} labels={labels} />,
     // The removed GradientStrip, now a part used on its own (its old fixture render).
@@ -41,11 +41,15 @@ export const fixture: Fixture = defineFixture({
       <div className="w-392">
         <GradientEditor.Strip
           stopLabel={labels.stop}
-          stops={[{ position: 0, color: '#E2763F' }, { position: 52, color: '#F4C26B' }, { position: 100, color: '#5F4994' }]}
+          stops={[
+            { position: 0, color: '#E2763F' },
+            { position: 52, color: '#F4C26B' },
+            { position: 100, color: '#5F4994' },
+          ]}
           selected={1}
         />
       </div>
     ),
   },
-  frame: children => <div className="w-800">{children}</div>,
+  frame: (children) => <div className="w-800">{children}</div>,
 });

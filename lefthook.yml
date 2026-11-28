@@ -4,5 +4,5 @@ pre-commit:
     gitleaks:
       run: gitleaks git --staged --redact --no-banner
     lint:
-      glob: "*.{ts,tsx,mjs}"
+      glob: '*.{ts,tsx,mjs}'
       run: pnpm exec oxlint -c .oxlintrc.json {staged_files}

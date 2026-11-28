@@ -48,11 +48,17 @@ export interface PopoverSurfaceProps {
 
 /** Classes for the anchored panel. */
 export function popoverVariants(props: PopoverSurfaceProps = {}): string {
-  return popoverCva({ size: props.size, variant: props.variant, radius: props.radius, shadow: props.shadow });
+  return popoverCva({
+    size: props.size,
+    variant: props.variant,
+    radius: props.radius,
+    shadow: props.shadow,
+  });
 }
 
 /** The height bound and transform origin that Radix Popover exposes: the panel grows from its anchor and never runs past the viewport. */
-export const popoverPanelBound = 'max-h-(--radix-popover-content-available-height) origin-(--radix-popover-content-transform-origin)';
+export const popoverPanelBound =
+  'max-h-(--radix-popover-content-available-height) origin-(--radix-popover-content-transform-origin)';
 
 /**
  * The pointer: an 8px (space-2) box clipped to a diamond, centered on the panel edge. The 12px diamond read as a separate

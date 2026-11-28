@@ -1,5 +1,10 @@
 import { cva } from 'class-variance-authority';
-import { fieldFaceClass, fieldHeightClass, fieldInvalidClass, fieldPadXClass } from '../../lib/field-face.ts';
+import {
+  fieldFaceClass,
+  fieldHeightClass,
+  fieldInvalidClass,
+  fieldPadXClass,
+} from '../../lib/field-face.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 import type { Variant } from '../../lib/common-props.ts';
 
@@ -21,7 +26,8 @@ import type { Variant } from '../../lib/common-props.ts';
 
 // A face's hover or press is a translucent overlay on the face, not a colour. Focus does not change the face, so the overlay
 // also shows on a focused field.
-const hoverOverlay = 'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]';
+const hoverOverlay =
+  'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]';
 
 /** The type steps of the field family (the same as Input): the value, the prefix, the suffix and the stepper input. */
 const fieldType = {
@@ -34,29 +40,37 @@ const fieldType = {
 type NumberFieldVariantAxes = { variant?: Variant; size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /** The field box (the root) of the scrub field. */
-export const numberFieldVariants: VariantFn<NumberFieldVariantAxes> = cva([
-  'relative flex min-w-0 items-center gap-6 rounded-md transition-control',
-  hoverOverlay,
-  fieldInvalidClass,
-  'data-[locked]:pointer-events-none data-[locked]:bg-bg-sunken data-[scrubbing]:bg-[image:linear-gradient(var(--cs-color-fill-pressed),var(--cs-color-fill-pressed))]',
-  'data-[disabled]:pointer-events-none data-[disabled]:bg-surface-muted data-[disabled]:text-text-disabled',
-], {
-  variants: {
-    // The faces are the Input's (round 4): solid surface-raised, subtle and soft surface-muted, outline surface.
-    // solid, subtle and outline keep their border edge under focus and add the ring.
-    variant: {
-      solid: fieldFaceClass.solid,
-      subtle: fieldFaceClass.subtle,
-      soft: fieldFaceClass.soft,
-      outline: fieldFaceClass.outline,
-      ghost: fieldFaceClass.ghost,
+export const numberFieldVariants: VariantFn<NumberFieldVariantAxes> = cva(
+  [
+    'relative flex min-w-0 items-center gap-6 rounded-md transition-control',
+    hoverOverlay,
+    fieldInvalidClass,
+    'data-[locked]:pointer-events-none data-[locked]:bg-bg-sunken data-[scrubbing]:bg-[image:linear-gradient(var(--cs-color-fill-pressed),var(--cs-color-fill-pressed))]',
+    'data-[disabled]:pointer-events-none data-[disabled]:bg-surface-muted data-[disabled]:text-text-disabled',
+  ],
+  {
+    variants: {
+      // The faces are the Input's (round 4): solid surface-raised, subtle and soft surface-muted, outline surface.
+      // solid, subtle and outline keep their border edge under focus and add the ring.
+      variant: {
+        solid: fieldFaceClass.solid,
+        subtle: fieldFaceClass.subtle,
+        soft: fieldFaceClass.soft,
+        outline: fieldFaceClass.outline,
+        ghost: fieldFaceClass.ghost,
+      },
+      // The horizontal inset is the Input's at each size (10 / 10 / 12 / 14), on the box, so the label, prefix, value and suffix
+      // sit inside it; the control keeps the same 2px as Input; the label and the affixes carry none.
+      size: {
+        xs: `${fieldHeightClass.xs} ${fieldPadXClass.xs}`,
+        sm: `${fieldHeightClass.sm} ${fieldPadXClass.sm}`,
+        md: `${fieldHeightClass.md} ${fieldPadXClass.md}`,
+        lg: `${fieldHeightClass.lg} ${fieldPadXClass.lg}`,
+      },
     },
-    // The horizontal inset is the Input's at each size (10 / 10 / 12 / 14), on the box, so the label, prefix, value and suffix
-    // sit inside it; the control keeps the same 2px as Input; the label and the affixes carry none.
-    size: { xs: `${fieldHeightClass.xs} ${fieldPadXClass.xs}`, sm: `${fieldHeightClass.sm} ${fieldPadXClass.sm}`, md: `${fieldHeightClass.md} ${fieldPadXClass.md}`, lg: `${fieldHeightClass.lg} ${fieldPadXClass.lg}` },
+    defaultVariants: { variant: 'soft', size: 'md' },
   },
-  defaultVariants: { variant: 'soft', size: 'md' },
-});
+);
 
 type NumberFieldControlVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 

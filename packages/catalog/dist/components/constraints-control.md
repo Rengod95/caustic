@@ -68,33 +68,41 @@ The default value is marked with *.
 Alignment and constraints:
 
 ```tsx
-const labels: ConstraintsControlLabels = {
-  group: 'Constraints',
-  pins: { top: 'Top', bottom: 'Bottom', left: 'Left', right: 'Right', centerX: 'Center X', centerY: 'Center Y' },
-  horizontal: 'Horizontal constraint',
-  vertical: 'Vertical constraint',
-  horizontalOptions: { left: 'Left', right: 'Right', 'left-right': 'Left & right', center: 'Center', scale: 'Scale' },
-  verticalOptions: { top: 'Top', bottom: 'Bottom', 'top-bottom': 'Top & bottom', center: 'Center', scale: 'Scale' },
-  mixed: 'Mixed',
-};
-
 <>
   <div className="flex items-center justify-between gap-8">
     <ButtonGroup aria-label="Align">
-      <IconButton label="Align left"><AlignStartVertical /></IconButton>
-      <IconButton label="Align horizontal centers"><AlignCenterVertical /></IconButton>
-      <IconButton label="Align right"><AlignEndVertical /></IconButton>
+      <IconButton label="Align left">
+        <AlignStartVertical />
+      </IconButton>
+      <IconButton label="Align horizontal centers">
+        <AlignCenterVertical />
+      </IconButton>
+      <IconButton label="Align right">
+        <AlignEndVertical />
+      </IconButton>
       <ButtonGroupSeparator />
-      <IconButton label="Align top"><AlignStartHorizontal /></IconButton>
-      <IconButton label="Align vertical centers"><AlignCenterHorizontal /></IconButton>
-      <IconButton label="Align bottom"><AlignEndHorizontal /></IconButton>
+      <IconButton label="Align top">
+        <AlignStartHorizontal />
+      </IconButton>
+      <IconButton label="Align vertical centers">
+        <AlignCenterHorizontal />
+      </IconButton>
+      <IconButton label="Align bottom">
+        <AlignEndHorizontal />
+      </IconButton>
     </ButtonGroup>
     <Badge>3 frames</Badge>
   </div>
   <div className="flex flex-wrap items-center gap-8">
-    <Button variant="outline" size="xs" iconStart={<AlignHorizontalDistributeCenter />}>Distribute H</Button>
-    <Button variant="outline" size="xs" iconStart={<AlignVerticalDistributeCenter />}>Distribute V</Button>
-    <Button variant="ghost" size="xs" iconStart={<Scan />}>Fit to selection</Button>
+    <Button variant="outline" size="xs" iconStart={<AlignHorizontalDistributeCenter />}>
+      Distribute H
+    </Button>
+    <Button variant="outline" size="xs" iconStart={<AlignVerticalDistributeCenter />}>
+      Distribute V
+    </Button>
+    <Button variant="ghost" size="xs" iconStart={<Scan />}>
+      Fit to selection
+    </Button>
   </div>
   {/* The constraints are their own section: a divider and room above it (owner 2026-10-27). */}
   <div className="mt-6 border-t border-border pt-20">

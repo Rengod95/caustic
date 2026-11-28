@@ -10,7 +10,14 @@ export const briefsFile: string = join(evalsDir, 'briefs.json');
 export const catalogFile: string = join(root, 'packages/catalog/dist/catalog.json');
 const cliBin = join(root, 'packages/cli/src/bin.ts');
 
-export type Brief = { id: string; requirement: string; recipe?: string; expect: string[]; forbidHandBuilt: string[]; notes?: string };
+export type Brief = {
+  id: string;
+  requirement: string;
+  recipe?: string;
+  expect: string[];
+  forbidHandBuilt: string[];
+  notes?: string;
+};
 
 /** Raw markup that a Caustic component replaces, by component id. A brief's `forbidHandBuilt` names ids from this table. */
 export const HAND_BUILT: Record<string, RegExp> = {
@@ -32,16 +39,23 @@ export const HAND_BUILT: Record<string, RegExp> = {
   alert: /role=["']alert["']/g,
 };
 
-export type Catalog = { components: Record<string, { exports?: string[] }>; recipes: Record<string, unknown> };
+export type Catalog = {
+  components: Record<string, { exports?: string[] }>;
+  recipes: Record<string, unknown>;
+};
 
-const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
-const isStrings = (v: unknown): v is string[] => Array.isArray(v) && v.every(x => typeof x === 'string');
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
+const isStrings = (v: unknown): v is string[] =>
+  Array.isArray(v) && v.every((x) => typeof x === 'string');
 
 export function loadCatalog(): Catalog {
   const raw: unknown = JSON.parse(readFileSync(catalogFile, 'utf8'));
-  if (!isRecord(raw) || !isRecord(raw.components) || !isRecord(raw.recipes)) throw new Error(`${catalogFile} is not a catalog (run \`pnpm catalog\`).`);
+  if (!isRecord(raw) || !isRecord(raw.components) || !isRecord(raw.recipes))
+    throw new Error(`${catalogFile} is not a catalog (run \`pnpm catalog\`).`);
   const components: Catalog['components'] = {};
-  for (const [id, c] of Object.entries(raw.components)) components[id] = { exports: isRecord(c) && isStrings(c.exports) ? c.exports : [] };
+  for (const [id, c] of Object.entries(raw.components))
+    components[id] = { exports: isRecord(c) && isStrings(c.exports) ? c.exports : [] };
   return { components, recipes: raw.recipes };
 }
 
@@ -54,7 +68,13 @@ export function loadBriefs(file: string = briefsFile, catalog: Catalog = loadCat
   const briefs: Brief[] = [];
   raw.forEach((b: unknown, i) => {
     const at = `brief #${i + 1}`;
-    if (!isRecord(b) || typeof b.id !== 'string' || typeof b.requirement !== 'string' || !isStrings(b.expect) || !isStrings(b.forbidHandBuilt)) {
+    if (
+      !isRecord(b) ||
+      typeof b.id !== 'string' ||
+      typeof b.requirement !== 'string' ||
+      !isStrings(b.expect) ||
+      !isStrings(b.forbidHandBuilt)
+    ) {
       problems.push(`${at}: needs id, requirement, expect[] and forbidHandBuilt[].`);
       return;
     }
@@ -62,10 +82,24 @@ export function loadBriefs(file: string = briefsFile, catalog: Catalog = loadCat
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) problems.push(`${at}: id "${id}" is not kebab-case.`);
     if (seen.has(id)) problems.push(`${at}: duplicate id "${id}".`);
     seen.add(id);
-    for (const c of expect) if (!catalog.components[c]) problems.push(`${id}: expected component "${c}" is not in the catalog.`);
-    for (const c of forbidHandBuilt) if (!HAND_BUILT[c]) problems.push(`${id}: forbidHandBuilt "${c}" has no pattern (known: ${Object.keys(HAND_BUILT).join(', ')}).`);
-    if (typeof b.recipe === 'string' && !catalog.recipes[b.recipe]) problems.push(`${id}: recipe "${b.recipe}" is not in the catalog.`);
-    briefs.push({ id, requirement, expect, forbidHandBuilt, ...(typeof b.recipe === 'string' ? { recipe: b.recipe } : {}), ...(typeof b.notes === 'string' ? { notes: b.notes } : {}) });
+    for (const c of expect)
+      if (!catalog.components[c])
+        problems.push(`${id}: expected component "${c}" is not in the catalog.`);
+    for (const c of forbidHandBuilt)
+      if (!HAND_BUILT[c])
+        problems.push(
+          `${id}: forbidHandBuilt "${c}" has no pattern (known: ${Object.keys(HAND_BUILT).join(', ')}).`,
+        );
+    if (typeof b.recipe === 'string' && !catalog.recipes[b.recipe])
+      problems.push(`${id}: recipe "${b.recipe}" is not in the catalog.`);
+    briefs.push({
+      id,
+      requirement,
+      expect,
+      forbidHandBuilt,
+      ...(typeof b.recipe === 'string' ? { recipe: b.recipe } : {}),
+      ...(typeof b.notes === 'string' ? { notes: b.notes } : {}),
+    });
   });
   if (problems.length) throw new Error(`${file}:\n  ${problems.join('\n  ')}`);
   return briefs;
@@ -80,8 +114,10 @@ export function sourceFiles(dir: string): string[] {
   const out: string[] = [];
   const walk = (d: string) => {
     for (const ent of readdirSync(d, { withFileTypes: true })) {
-      if (ent.isDirectory()) { if (!SKIP.has(ent.name) && !ent.name.startsWith('.')) walk(join(d, ent.name)); }
-      else if (SOURCE.test(ent.name) && !/\.d\.[mc]?ts$/.test(ent.name)) out.push(join(d, ent.name));
+      if (ent.isDirectory()) {
+        if (!SKIP.has(ent.name) && !ent.name.startsWith('.')) walk(join(d, ent.name));
+      } else if (SOURCE.test(ent.name) && !/\.d\.[mc]?ts$/.test(ent.name))
+        out.push(join(d, ent.name));
     }
   };
   walk(dir);
@@ -93,13 +129,26 @@ export type CheckFinding = { rule: string; severity: string; file: string; line:
 /** Runs `caustic check --json` once over the given files (cwd is the repository root) and returns its findings. */
 export function runCheck(files: string[]): CheckFinding[] {
   if (!files.length) return [];
-  const r = spawnSync(process.execPath, ['--import', 'tsx', cliBin, 'check', '--json', ...files], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-  if (r.status !== 0 && r.status !== 1) throw new Error(`caustic check failed (exit ${String(r.status)}): ${r.stderr || r.stdout}`);
+  const r = spawnSync(process.execPath, ['--import', 'tsx', cliBin, 'check', '--json', ...files], {
+    cwd: root,
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  if (r.status !== 0 && r.status !== 1)
+    throw new Error(`caustic check failed (exit ${String(r.status)}): ${r.stderr || r.stdout}`);
   const parsed: unknown = JSON.parse(r.stdout);
-  if (!isRecord(parsed) || !Array.isArray(parsed.findings)) throw new Error('caustic check --json: unexpected output.');
+  if (!isRecord(parsed) || !Array.isArray(parsed.findings))
+    throw new Error('caustic check --json: unexpected output.');
   const out: CheckFinding[] = [];
   for (const f of parsed.findings) {
-    if (isRecord(f) && typeof f.rule === 'string' && typeof f.severity === 'string' && typeof f.file === 'string' && typeof f.line === 'number') out.push({ rule: f.rule, severity: f.severity, file: f.file, line: f.line });
+    if (
+      isRecord(f) &&
+      typeof f.rule === 'string' &&
+      typeof f.severity === 'string' &&
+      typeof f.file === 'string' &&
+      typeof f.line === 'number'
+    )
+      out.push({ rule: f.rule, severity: f.severity, file: f.file, line: f.line });
   }
   return out;
 }

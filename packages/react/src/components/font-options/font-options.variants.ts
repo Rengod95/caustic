@@ -9,13 +9,15 @@ export const fontOptionsVariants: StaticVariantFn = cva('flex min-w-0 flex-col g
 type FontOptionsStageVariantAxes = { radius?: BlockRadius };
 
 // The stage is a surface with a 1px border edge so it reads as a specimen card on any page background.
-export const fontOptionsStageVariants: VariantFn<FontOptionsStageVariantAxes> =
-  cva('grid place-items-center bg-surface px-16 py-24 shadow-[inset_0_0_0_1px_var(--cs-color-border)]', {
-  variants: {
-    radius: blockRadiusClass,
+export const fontOptionsStageVariants: VariantFn<FontOptionsStageVariantAxes> = cva(
+  'grid place-items-center bg-surface px-16 py-24 shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
+  {
+    variants: {
+      radius: blockRadiusClass,
+    },
+    defaultVariants: { radius: 'lg' },
   },
-  defaultVariants: { radius: 'lg' },
-});
+);
 
 /** The sample is set in the user font (runtime --face), with the axis settings as a runtime variable. */
 export const fontOptionsSampleVariants: StaticVariantFn = cva(

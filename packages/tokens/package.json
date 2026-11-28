@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "description": "Caustic design tokens: CSS variables, a Tailwind CSS 4 theme, self-hosted fonts and DTCG token files.",
   "license": "MIT",
+  "files": [
+    "dist",
+    "!dist/tokens.js",
+    "!dist/contrast.js",
+    "fonts"
+  ],
   "type": "module",
   "exports": {
     "./caustic.css": "./dist/caustic.css",
@@ -20,7 +26,6 @@
     "./source": "./src/tokens.mjs"
   },
   "publishConfig": {
-    "access": "public",
     "exports": {
       "./caustic.css": "./dist/caustic.css",
       "./theme.css": "./dist/theme.css",
@@ -35,14 +40,9 @@
       "./tokens.light.json": "./dist/tokens.light.json",
       "./tokens.dark.json": "./dist/tokens.dark.json",
       "./package.json": "./package.json"
-    }
+    },
+    "access": "public"
   },
-  "files": [
-    "dist",
-    "!dist/tokens.js",
-    "!dist/contrast.js",
-    "fonts"
-  ],
   "scripts": {
     "build": "node src/build.mjs",
     "prepublishOnly": "node -e \"if(!String(process.env.npm_config_user_agent||'').startsWith('pnpm/')){console.error('Publish with pnpm (pnpm publish or pnpm release); npm ships src exports and workspace: ranges.');process.exit(1)}\""

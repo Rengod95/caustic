@@ -70,101 +70,115 @@ On `CardFooter`:
 
 ## Examples
 
-Header variations:
+Card surface surface card:
 
 ```tsx
-const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14';
-
-<div className={grid}>
-  <Card>
-    <CardHeader><CardHeading><CardTitle>Title only</CardTitle></CardHeading></CardHeader>
-    <CardBody><p>Short cards with one idea do not need a description.</p></CardBody>
-  </Card>
-  <Card>
-    <CardHeader><CardHeading><CardTitle>Title + description</CardTitle><CardDescription>A sentence that says what this card is for.</CardDescription></CardHeading></CardHeader>
-    <CardBody><p>The description sits 2px under the title; the body starts one gap below.</p></CardBody>
-  </Card>
+<div className="grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14">
   <Card>
     <CardHeader>
-      <CardHeading><CardTitle>Trailing icon</CardTitle><CardDescription>Menu, close or expand.</CardDescription></CardHeading>
-      <CardTrailing><IconButton size="sm" label="More"><Ellipsis /></IconButton></CardTrailing>
+      <CardHeading>
+        <CardTitle>Team plan</CardTitle>
+        <CardDescription>Billed yearly, renews Mar 2027</CardDescription>
+      </CardHeading>
+      <CardTrailing>
+        <IconButton size="sm" label="More">
+          <Ellipsis />
+        </IconButton>
+      </CardTrailing>
     </CardHeader>
-    <CardBody><p>The icon button is pulled into the corner so its hit area does not push the title down.</p></CardBody>
+    <CardBody>
+      <Meter label="Seats" value="8 / 10" pct={80} />
+      <Meter label="Agent rounds" value="3,912 / 5,000" pct={78} />
+    </CardBody>
+    <CardFooter footer="divided">
+      <CardMeta>Resets Nov 1</CardMeta>
+      <CardSpacer />
+      <Button variant="ghost" size="sm">
+        Manage
+      </Button>
+      <Button size="sm">Upgrade</Button>
+    </CardFooter>
   </Card>
   <Card>
     <CardHeader headerAlign="center">
-      <CardIcon><SwatchBook /></CardIcon>
-      <CardHeading><CardTitle>Leading tile</CardTitle><CardDescription>3 themes, 128 tokens</CardDescription></CardHeading>
-      <CardTrailing><Badge tone="success" icon={<Check />}>AA</Badge></CardTrailing>
+      <CardIcon>
+        <GitBranch />
+      </CardIcon>
+      <CardHeading>
+        <CardTitle>Lagoon Dark</CardTitle>
+        <CardDescription>Inherits Lagoon, 14 overrides</CardDescription>
+      </CardHeading>
+      <CardTrailing>
+        <Badge tone="success" icon={<Check />}>
+          AA
+        </Badge>
+      </CardTrailing>
     </CardHeader>
-  </Card>
-  <Card>
-    <CardHeader headerAlign="center">
-      <CardIcon><WandSparkles /></CardIcon>
-      <CardHeading><CardTitle>Trailing switch</CardTitle><CardDescription>Agent may edit tokens</CardDescription></CardHeading>
-      <CardTrailing><Switch defaultChecked aria-label="Agent may edit tokens" /></CardTrailing>
-    </CardHeader>
+    <CardBody>
+      <div className="flex gap-6">
+        <Badge token size="md" swatch="var(--cs-color-surface-inverse)">
+          surface-inverse
+        </Badge>
+        <Badge token size="md" swatch="var(--cs-color-surface)">
+          surface
+        </Badge>
+        <Badge token size="md">
+          +12
+        </Badge>
+      </div>
+    </CardBody>
   </Card>
 </div>
 ```
 
-Body content:
+Card glass glass card:
 
 ```tsx
-<div className={gridTwo}>
-  <Card>
-    <CardHeader><CardHeading><CardTitle>Release notes</CardTitle><CardDescription>v2.4, Oct 1</CardDescription></CardHeading></CardHeader>
-    <CardBody>
-      <p>Themes can now inherit from another theme. Overrides stay local, and every change is checked for contrast in both modes before it saves.</p>
-      <p>The agent proposes inherited values instead of copying them.</p>
-    </CardBody>
-  </Card>
-  <Card>
+const stage =
+  'radial-gradient(circle at 18% 22%, oklch(.78 .13 205 / .9), transparent 42%), radial-gradient(circle at 82% 30%, oklch(.82 .12 80 / .85), transparent 40%), radial-gradient(circle at 55% 95%, oklch(.7 .14 158 / .7), transparent 45%), var(--cs-color-bg)';
+
+const stageStyle = cssVars({ '--stage': stage });
+
+<div
+  className="relative grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14 overflow-hidden rounded-lg p-28 [background:var(--stage)]"
+  style={stageStyle}
+>
+  <Card shadow="md">
     <CardHeader>
-      <CardHeading><CardTitle>Seats</CardTitle><CardDescription>Team plan</CardDescription></CardHeading>
-      <CardTrailing><Badge>8 / 10</Badge></CardTrailing>
+      <CardHeading>
+        <CardTitle>Now playing</CardTitle>
+        <CardDescription>Agent session, Pricing refresh</CardDescription>
+      </CardHeading>
+      <CardTrailing>
+        <Badge tone="info" dot>
+          Live
+        </Badge>
+      </CardTrailing>
     </CardHeader>
     <CardBody>
-      <Progress value={80} aria-label="Seats used" />
-      <div className="flex items-center justify-between gap-8">
-        <Stack>
-          <Avatar name="Mina Kim" color="coral" />
-          <Avatar name="Jin Soo" color="iris" />
-          <Avatar name="Dae Ho" color="mint" />
-          <span className="relative inline-grid size-avatar-sm shrink-0 place-items-center rounded-full bg-surface-muted font-ui text-caption font-semibold text-text-secondary shadow-[0_0_0_2px_var(--cs-color-surface)]">+5</span>
-        </Stack>
-        <CardMeta>2 seats left</CardMeta>
-      </div>
+      <Progress value={62} aria-label="Step 3 of 4" />
+      <CardMeta className="leading-19">Step 3 of 4: Apply spacing and radius</CardMeta>
     </CardBody>
+    <CardFooter footer="end">
+      <Button variant="outline" size="sm">
+        Pause
+      </Button>
+      <Button size="sm">Open</Button>
+    </CardFooter>
   </Card>
-  <Card>
-    <CardHeader><CardHeading><CardTitle>Invite a teammate</CardTitle><CardDescription>They join as an editor.</CardDescription></CardHeading></CardHeader>
-    <CardBody>
-      <Field label="Email" className="[&_[data-slot=field-label]]:leading-19"><Input prefix={<Mail />} placeholder="name@company.com" /></Field>
-      <div className="flex items-center justify-between gap-8">
-        <span className="text-small text-text-secondary">Role</span>
-        <SegmentedControl size="xs" aria-label="Role" defaultValue="editor">
-          <SegmentedControlItem value="viewer">Viewer</SegmentedControlItem>
-          <SegmentedControlItem value="editor">Editor</SegmentedControlItem>
-        </SegmentedControl>
-      </div>
-    </CardBody>
-    <CardFooter footer="end"><Button size="sm">Send invite</Button></CardFooter>
-  </Card>
-  <Card>
-    <CardHeader>
-      <CardHeading><CardTitle>Recent frames</CardTitle></CardHeading>
-      <CardMeta href="#" className="underline">See all<ChevronRight /></CardMeta>
+  <Card shadow="md">
+    <CardHeader headerAlign="center">
+      <CardIcon>
+        <Sun />
+      </CardIcon>
+      <CardHeading>
+        <CardTitle>Light theme</CardTitle>
+        <CardDescription>Preview over the canvas</CardDescription>
+      </CardHeading>
+      <CardTrailing>
+        <Switch defaultChecked aria-label="Light theme" />
+      </CardTrailing>
     </CardHeader>
-    <CardBody className="-mx-[calc(var(--spacing-inset-regular-x)-1px)] gap-0">
-      {rows.map(r => (
-        <div key={r.id} className="relative flex min-h-64 items-center gap-12 px-14 py-8 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-74 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle">
-          <span className="h-36 w-48 flex-none rounded-sm shadow-edge [background:var(--thumb)]" style={cssVars({ '--thumb': r.thumb })} />
-          <span className="grid min-w-0 flex-1 gap-px"><b className="truncate font-ui text-body font-medium text-text">{r.title}</b><span className="truncate text-small font-normal text-text-tertiary">{r.meta}</span></span>
-          <ChevronRight className="size-icon-lg flex-none text-text-tertiary" aria-hidden />
-        </div>
-      ))}
-    </CardBody>
   </Card>
 </div>
 ```

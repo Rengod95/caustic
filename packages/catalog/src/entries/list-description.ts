@@ -6,14 +6,17 @@ export const entry: CatalogEntryInput = defineEntry({
   roles: ['display.data'],
   alsoFits: ['property.panel'],
   placement: ['card', 'end', 'inspector', 'page'],
-  keywords: ['key value', 'description list', 'definition list', 'metadata', 'details', 'properties'],
+  keywords: [
+    'key value',
+    'description list',
+    'definition list',
+    'metadata',
+    'details',
+    'properties',
+  ],
   pairs: ['badge', 'card', 'section-header'],
-  consider: [
-    { id: 'table', when: 'there are many facts or several objects to compare' },
-  ],
-  guidance: [
-    'Use code for IDs and other machine values; copyValue adds the copy button on hover.',
-  ],
+  consider: [{ id: 'table', when: 'there are many facts or several objects to compare' }],
+  guidance: ['Use code for IDs and other machine values; copyValue adds the copy button on hover.'],
   category: 'list',
   keyboard: {
     Tab: 'moves to the copy buttons; focusing one shows it (focus within the row reveals the action)',
@@ -36,19 +39,25 @@ export const entry: CatalogEntryInput = defineEntry({
     variant: 'Surface emphasis.',
     radius: 'Surface radius; unset keeps md.',
     size: 'Whole-row size. Minimum height 32, 36, 44, 52. Inline padding 12, 12, 14, 16. Padding above and below the separator 4, 6, 8, 12. Type small (medium), body, body, body (medium). The separator spacing grows with the row. Mono values keep mono.',
-    copyValue: 'ListDescriptionRow prop. Text to copy; adds the action column with a copy IconButton xs (aria-label "Copy <term>").',
+    copyValue:
+      'ListDescriptionRow prop. Text to copy; adds the action column with a copy IconButton xs (aria-label "Copy <term>").',
     term: 'ListDescriptionRow prop. The label.',
     children: 'ListDescriptionRow prop. The value content.',
     termWidth: 'Width of the term column: auto 140, sm 96, md 128, lg 160.',
-    flush: 'Settings-page look: variant ghost unless set, radius none and no inline padding on the rows, so terms line up with the page content. Dividers stay.',
+    flush:
+      'Settings-page look: variant ghost unless set, radius none and no inline padding on the rows, so terms line up with the page content. Dividers stay.',
     'aria-label': 'Accessible name of the list when it needs one.',
   },
   events: {
-    onCopy: 'the copy button is activated; the argument is copyValue. The component also writes it to the clipboard when the API is available (ListDescriptionRow prop)',
+    onCopy:
+      'the copy button is activated; the argument is copyValue. The component also writes it to the clipboard when the API is available (ListDescriptionRow prop)',
   },
   variants: {
-    variant: 'Surface emphasis, strongest first. outline (default) = the List surface: surface fill with a border-subtle hairline; subtle = soft face with a 1px inside border; soft = soft face (surface-muted), no edge; solid = surface, no edge; ghost = no fill or edge (the row dividers stay). The component has no tone.',
-    radius: 'Corner radius of the surface. A container takes no full corner. Unset keeps md, as List.',
-    termWidth: 'Width of the term column. auto = 140 (size-list-term); sm 96, md 128, lg 160, built from space tokens. Below 480px the term still sits on its own line.',
+    variant:
+      'Surface emphasis, strongest first. outline (default) = the List surface: surface fill with a border-subtle hairline; subtle = soft face with a 1px inside border; soft = soft face (surface-muted), no edge; solid = surface, no edge; ghost = no fill or edge (the row dividers stay). The component has no tone.',
+    radius:
+      'Corner radius of the surface. A container takes no full corner. Unset keeps md, as List.',
+    termWidth:
+      'Width of the term column. auto = 140 (size-list-term); sm 96, md 128, lg 160, built from space tokens. Below 480px the term still sits on its own line.',
   },
 });

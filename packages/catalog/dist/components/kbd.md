@@ -40,10 +40,15 @@ Icon and text:
 const sizes = ['xs', 'sm', 'md', 'lg'] as const;
 
 <div className="grid gap-12">
-  {sizes.map(size => (
+  {sizes.map((size) => (
     <div key={size} className="flex flex-wrap items-center gap-8">
-      <Kbd size={size}><Command />K</Kbd>
-      <Kbd size={size}><ArrowUp />Shift</Kbd>
+      <Kbd size={size}>
+        <Command />K
+      </Kbd>
+      <Kbd size={size}>
+        <ArrowUp />
+        Shift
+      </Kbd>
       <Kbd size={size}>⌘K</Kbd>
       <Kbd size={size}>⇧⌥P</Kbd>
       <Kbd size={size}>Esc</Kbd>

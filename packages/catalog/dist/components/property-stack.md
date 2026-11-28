@@ -43,7 +43,11 @@ The default value is marked with *.
 - `invalid`: `Record<string, boolean>`. A record keyed by item id. Set an item to true to mark its opacity field invalid (aria-invalid, data-invalid, danger edge). Your code sets it.
 - `items`: `PropertyItem[]`, default `[]`. The items, top first. name is the plain text used in the action labels when label is not a string. effect: icon is the tile glyph. paint: color is any CSS color or gradient, mono draws the label as a token or hex name, checker draws a checkerboard under translucent colors, and opacity (0 to 100, null means mixed) draws the opacity field. In paint rows, icon replaces the swatch content, for example an upload glyph for an image fill. detail is the editor shown in the popover or inline panel. detailLabel is its accessible name, and it is required with detail.
 - `labels`: `PropertyStackLabels`, required. All accessible names and text come from here. The library ships no English defaults. list names the row list ("Fill layers", "Effects"). The row action labels are a stem that the row name is appended to ("Hide" gives "Hide Linear"), or a builder (n => "Hide " + n). styles and add name the header buttons ("Styles", "Add fill"), and add is drawn only while it is set. mixedPaints is the mixed summary text, and replaceAll names its Replace all button. opacity is the aria-label of the paint opacity field, and mixed is its placeholder while the value is mixed. detailClose names the popover close button.
-- `limits`: `{ opacity?: { min?: number | undefined; max?: number | undefined; step?: number | undefined } | undefined }`. Range and step of the opacity field. Default 0 to 100, step 1.
+- `limits`: `| {
+        opacity?:
+          | { min?: number | undefined; max?: number | undefined; step?: number | undefined }
+          | undefined;
+      }`. Range and step of the opacity field. Default 0 to 100, step 1.
 - `mixed`: `boolean`, default `false`. Show the mixed summary instead of the rows (multi-selection with differing paints).
 - `openItem`: `string | null`. Controlled id of the item whose detail is open. null closes all. Your code can block a close by not updating this value, for example while the editor holds an invalid draft.
 - `readOnly`: `boolean | Record<string, boolean>`. true makes the whole stack read-only. A record keyed by item id makes those rows read-only.
@@ -92,18 +96,46 @@ Fill stack:
 
 ```tsx
 const items: PropertyItem[] = [
-  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },
-  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', meta: 'token', opacity: 100 },
+  {
+    id: 'linear',
+    color: 'linear-gradient(90deg, #e2763f, #5f4994)',
+    label: 'Linear',
+    meta: '2 stops',
+    opacity: 100,
+  },
+  {
+    id: 'token',
+    color: 'var(--cs-color-surface-inverse)',
+    label: 'accent/solid',
+    meta: 'token',
+    opacity: 100,
+  },
   { id: 'hidden', color: '#2b1d1480', label: '2B1D14', meta: 'hidden', opacity: 50, hidden: true },
 ];
 
 const labels: PropertyStackLabels = {
-  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',
-  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',
+  list: 'Fill layers',
+  styles: 'Styles',
+  add: 'Add fill',
+  mixedPaints: 'Mixed paints',
+  replaceAll: 'Replace all',
+  hide: 'Hide',
+  show: 'Show',
+  remove: 'Remove',
+  moveUp: 'Move up',
+  moveDown: 'Move down',
+  opacity: 'Opacity',
+  mixed: 'Mixed',
 };
 
 const panel = (children: ReactNode) => (
-  <div role="region" aria-label="Inspector" className="w-full overflow-clip rounded-md bg-surface text-text shadow-md">{children}</div>
+  <div
+    role="region"
+    aria-label="Inspector"
+    className="w-full overflow-clip rounded-md bg-surface text-text shadow-md"
+  >
+    {children}
+  </div>
 );
 
 panel(
@@ -118,18 +150,42 @@ Row sizes:
 
 ```tsx
 const items: PropertyItem[] = [
-  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },
-  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', meta: 'token', opacity: 100 },
+  {
+    id: 'linear',
+    color: 'linear-gradient(90deg, #e2763f, #5f4994)',
+    label: 'Linear',
+    meta: '2 stops',
+    opacity: 100,
+  },
+  {
+    id: 'token',
+    color: 'var(--cs-color-surface-inverse)',
+    label: 'accent/solid',
+    meta: 'token',
+    opacity: 100,
+  },
   { id: 'hidden', color: '#2b1d1480', label: '2B1D14', meta: 'hidden', opacity: 50, hidden: true },
 ];
 
 const labels: PropertyStackLabels = {
-  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',
-  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',
+  list: 'Fill layers',
+  styles: 'Styles',
+  add: 'Add fill',
+  mixedPaints: 'Mixed paints',
+  replaceAll: 'Replace all',
+  hide: 'Hide',
+  show: 'Show',
+  remove: 'Remove',
+  moveUp: 'Move up',
+  moveDown: 'Move down',
+  opacity: 'Opacity',
+  mixed: 'Mixed',
 };
 
 <div className="grid gap-12">
-  {(['xs', 'sm', 'md', 'lg'] as const).map(size => <PropertyStack key={size} size={size} labels={labels} items={items.slice(0, 2)} />)}
+  {(['xs', 'sm', 'md', 'lg'] as const).map((size) => (
+    <PropertyStack key={size} size={size} labels={labels} items={items.slice(0, 2)} />
+  ))}
 </div>
 ```
 

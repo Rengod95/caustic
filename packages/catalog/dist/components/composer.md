@@ -88,7 +88,12 @@ States:
 ```tsx
 const noop = () => {};
 
-const labels = { inputLabel: 'Message', sendLabel: 'Send', stopLabel: 'Stop', attachLabel: 'Add context' };
+const labels = {
+  inputLabel: 'Message',
+  sendLabel: 'Send',
+  stopLabel: 'Stop',
+  attachLabel: 'Add context',
+};
 
 const text = 'Add a saved-cards list above the form, max 3, with an "Add card" row';
 
@@ -103,9 +108,30 @@ const controls = (
 
 <div className="grid w-600 max-w-full gap-16">
   <Composer {...labels} onAttach={noop} actions={actions} controls={controls} />
-  <Composer {...labels} onAttach={noop} actions={actions} controls={controls} defaultValue={text} running />
-  <Composer {...labels} onAttach={noop} actions={actions} controls={controls} defaultValue={text} running stopping />
-  <Composer {...labels} onAttach={noop} disabled placeholder="Connecting to the engine" notice="This conversation ended." />
+  <Composer
+    {...labels}
+    onAttach={noop}
+    actions={actions}
+    controls={controls}
+    defaultValue={text}
+    running
+  />
+  <Composer
+    {...labels}
+    onAttach={noop}
+    actions={actions}
+    controls={controls}
+    defaultValue={text}
+    running
+    stopping
+  />
+  <Composer
+    {...labels}
+    onAttach={noop}
+    disabled
+    placeholder="Connecting to the engine"
+    notice="This conversation ended."
+  />
 </div>
 ```
 
@@ -114,7 +140,12 @@ Attachments:
 ```tsx
 const noop = () => {};
 
-const labels = { inputLabel: 'Message', sendLabel: 'Send', stopLabel: 'Stop', attachLabel: 'Add context' };
+const labels = {
+  inputLabel: 'Message',
+  sendLabel: 'Send',
+  stopLabel: 'Stop',
+  attachLabel: 'Add context',
+};
 
 const text = 'Add a saved-cards list above the form, max 3, with an "Add card" row';
 
@@ -124,8 +155,12 @@ const context = (
   <>
     <ComposerImage src={photo} alt="ref-pricing.png" onRemove={noop} />
     <ComposerImage src={photo} alt="checkout-mobile.png" onRemove={noop} />
-    <Chip size="sm" variant="outline" radius="lg" icon={<Frame />} onRemove={noop}>Checkout / Mobile</Chip>
-    <Chip size="sm" variant="outline" radius="lg" icon={<FileText />} onRemove={noop}>requirements.pdf</Chip>
+    <Chip size="sm" variant="outline" radius="lg" icon={<Frame />} onRemove={noop}>
+      Checkout / Mobile
+    </Chip>
+    <Chip size="sm" variant="outline" radius="lg" icon={<FileText />} onRemove={noop}>
+      requirements.pdf
+    </Chip>
   </>
 );
 
@@ -139,7 +174,15 @@ const controls = (
 );
 
 <div className="w-600 max-w-full">
-  <Composer {...labels} context={context} actions={actions} controls={controls} defaultValue={text} running onAttach={noop} />
+  <Composer
+    {...labels}
+    context={context}
+    actions={actions}
+    controls={controls}
+    defaultValue={text}
+    running
+    onAttach={noop}
+  />
 </div>
 ```
 

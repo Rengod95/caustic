@@ -7,7 +7,19 @@
 import { z } from 'zod';
 import { placementIds, roleIds, type Placement, type Role } from './roles.ts';
 
-export const categories = ['primitive', 'form', 'overlay', 'navigation', 'data', 'card', 'list', 'agent', 'canvas', 'inspector', 'structure'] as const;
+export const categories = [
+  'primitive',
+  'form',
+  'overlay',
+  'navigation',
+  'data',
+  'card',
+  'list',
+  'agent',
+  'canvas',
+  'inspector',
+  'structure',
+] as const;
 
 export type Category = (typeof categories)[number];
 
@@ -61,21 +73,59 @@ export const CatalogEntry: z.ZodType<CatalogEntry, CatalogEntryInput> = z.object
   id: z.string().regex(/^[a-z][a-z0-9-]*$/),
   intent: sentence.describe('one consumer-facing sentence: what it is for'),
   roles: z.array(z.enum(roleIds)).min(1).max(2).describe('primary roles, strongest first'),
-  alsoFits: z.array(z.enum(roleIds)).max(4).default([]).describe('roles it can also serve in applied design'),
+  alsoFits: z
+    .array(z.enum(roleIds))
+    .max(4)
+    .default([])
+    .describe('roles it can also serve in applied design'),
   placement: z.array(z.enum(placementIds)).min(1).max(5).describe('where it usually sits'),
-  keywords: z.array(z.string().min(2).max(30)).max(10).default([]).describe('search words people use for it that are not in its name or intent'),
-  pairs: z.array(z.string()).max(6).default([]).describe('component ids it is commonly placed with'),
-  consider: z.array(z.object({ id: z.string(), when: sentence })).max(4).default([]).describe('a sibling that may fit better, and when'),
+  keywords: z
+    .array(z.string().min(2).max(30))
+    .max(10)
+    .default([])
+    .describe('search words people use for it that are not in its name or intent'),
+  pairs: z
+    .array(z.string())
+    .max(6)
+    .default([])
+    .describe('component ids it is commonly placed with'),
+  consider: z
+    .array(z.object({ id: z.string(), when: sentence }))
+    .max(4)
+    .default([])
+    .describe('a sibling that may fit better, and when'),
   guidance: z.array(sentence).max(3).default([]).describe('consumer notes the props do not show'),
   detail: z.string().max(1500).optional().describe('optional markdown shown only at --depth full'),
   category: z.enum(categories).describe('grouping in the docs navigation and the CLI list'),
-  keyboard: z.record(z.string(), z.string()).default({}).describe('key or key combination -> what it does'),
-  pointer: z.array(z.string()).default([]).describe('pointer and motion behaviour in one line each'),
-  a11y: z.object({ labelRequired: z.boolean().default(false), notes: z.array(z.string()).default([]) }).default({ labelRequired: false, notes: [] }),
-  parts: z.record(z.string(), sentence).default({}).describe('part export name -> what it is, for a part whose export has no TSDoc; the part must exist in the code'),
-  props: z.record(z.string(), z.string().max(800)).default({}).describe('prop name -> note; the prop must exist in the code'),
-  events: z.record(z.string(), z.string().max(800)).default({}).describe('event prop name -> when it fires; the prop must exist in the code'),
-  variants: z.record(z.string(), z.string().max(800)).default({}).describe('cva axis name -> note; the axis must exist in the code'),
+  keyboard: z
+    .record(z.string(), z.string())
+    .default({})
+    .describe('key or key combination -> what it does'),
+  pointer: z
+    .array(z.string())
+    .default([])
+    .describe('pointer and motion behaviour in one line each'),
+  a11y: z
+    .object({ labelRequired: z.boolean().default(false), notes: z.array(z.string()).default([]) })
+    .default({ labelRequired: false, notes: [] }),
+  parts: z
+    .record(z.string(), sentence)
+    .default({})
+    .describe(
+      'part export name -> what it is, for a part whose export has no TSDoc; the part must exist in the code',
+    ),
+  props: z
+    .record(z.string(), z.string().max(800))
+    .default({})
+    .describe('prop name -> note; the prop must exist in the code'),
+  events: z
+    .record(z.string(), z.string().max(800))
+    .default({})
+    .describe('event prop name -> when it fires; the prop must exist in the code'),
+  variants: z
+    .record(z.string(), z.string().max(800))
+    .default({})
+    .describe('cva axis name -> note; the axis must exist in the code'),
 });
 export const defineEntry = (entry: CatalogEntryInput): CatalogEntryInput => entry;
 
@@ -111,12 +161,16 @@ export const Recipe: z.ZodType<Recipe, RecipeInput> = z.object({
   id: z.string().regex(/^[a-z][a-z0-9-]*$/),
   title: z.string(),
   intent: sentence,
-  regions: z.array(z.object({
-    placement: z.enum(placementIds),
-    purpose: sentence,
-    roles: z.array(z.enum(roleIds)).min(1).describe('roles this region is built from'),
-    suggested: z.array(z.string()).default([]).describe('component ids that usually fill it'),
-  })).min(1),
+  regions: z
+    .array(
+      z.object({
+        placement: z.enum(placementIds),
+        purpose: sentence,
+        roles: z.array(z.enum(roleIds)).min(1).describe('roles this region is built from'),
+        suggested: z.array(z.string()).default([]).describe('component ids that usually fill it'),
+      }),
+    )
+    .min(1),
   notes: z.array(sentence).max(5).default([]),
   reference: z.string().optional().describe('a source file that implements the recipe'),
 });
@@ -126,13 +180,37 @@ export const defineRecipe = (recipe: RecipeInput): RecipeInput => recipe;
 
 /** `values`: the string literals the type accepts; `deprecated`: the TSDoc has @deprecated or the entry note starts with
  *  "Deprecated"; `deprecatedValues`: literal values whose entry note or TSDoc says deprecated (optional). */
-export type CatalogProp = { type: string; default?: unknown; required: boolean; description: string; values?: string[]; deprecated?: boolean; deprecatedValues?: string[] };
+export type CatalogProp = {
+  type: string;
+  default?: unknown;
+  required: boolean;
+  description: string;
+  values?: string[];
+  deprecated?: boolean;
+  deprecatedValues?: string[];
+};
 /** `el`: the slot's element ('any' when the part renders what it is given; '' for an export that matches no slot). */
-export type CatalogPart = { name: string; slot: string; el: string; parent?: string; required: boolean; description: string };
+export type CatalogPart = {
+  name: string;
+  slot: string;
+  el: string;
+  parent?: string;
+  required: boolean;
+  description: string;
+};
 /** `slot`: the part name ('root' or e.g. 'title'); `dataSlot`: the data-slot attribute value; `el`: the tag the element renders
  *  ('any' when it renders what it is given); `parent`: the nearest enclosing slot; `optional`: rendered conditionally. */
-export type CatalogSlot = { slot: string; dataSlot: string; el: string; parent?: string; optional: boolean };
-export type CatalogComponent = Omit<CatalogEntry, 'parts' | 'props' | 'events' | 'variants' | 'a11y' | 'keyboard' | 'pointer' | 'category'> & {
+export type CatalogSlot = {
+  slot: string;
+  dataSlot: string;
+  el: string;
+  parent?: string;
+  optional: boolean;
+};
+export type CatalogComponent = Omit<
+  CatalogEntry,
+  'parts' | 'props' | 'events' | 'variants' | 'a11y' | 'keyboard' | 'pointer' | 'category'
+> & {
   name: string;
   category: string;
   import: string;
@@ -145,7 +223,10 @@ export type CatalogComponent = Omit<CatalogEntry, 'parts' | 'props' | 'events' |
    *  export name. Description comes from the entry note, default from the destructuring default or cva default. */
   exportProps: Record<string, Record<string, CatalogProp>>;
   /** `owner`: 'root' when the main export takes the axis, else the part export whose props and cva declare it. */
-  variants: Record<string, { values: string[]; default?: string; description?: string; owner: string }>;
+  variants: Record<
+    string,
+    { values: string[]; default?: string; description?: string; owner: string }
+  >;
   sizes?: { values: string[]; default?: string };
   parts: CatalogPart[];
   /** Every data-slot found in the component's source files, in source order. */
@@ -163,9 +244,19 @@ export type CatalogComponent = Omit<CatalogEntry, 'parts' | 'props' | 'events' |
 /** A semantic color in one theme: `hex` is sRGB, `alpha` 0 to 1, `css` the hex with the alpha channel when it is below 1. */
 export type SemanticValue = { css: string; hex: string; alpha: number };
 /** `group`: a key of `CatalogSemantic.groups`; `use`: where to use the token. */
-export type SemanticToken = { group: string; use: string; light: SemanticValue; dark: SemanticValue };
+export type SemanticToken = {
+  group: string;
+  use: string;
+  light: SemanticValue;
+  dark: SemanticValue;
+};
 /** The semantic color tokens with their light and dark values. `version` is the design-language version of the tokens. */
-export type CatalogSemantic = { name: string; version: string; groups: Record<string, string>; tokens: Record<string, SemanticToken> };
+export type CatalogSemantic = {
+  name: string;
+  version: string;
+  groups: Record<string, string>;
+  tokens: Record<string, SemanticToken>;
+};
 /** Guidance for agents, markdown, taken from the written principles at build time: how to choose, adapt and check. */
 export type CatalogGuide = { choosing: string; adapting: string; checking: string };
 export type Catalog = {

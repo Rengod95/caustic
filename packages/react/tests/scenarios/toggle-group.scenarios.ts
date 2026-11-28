@@ -31,9 +31,7 @@ export const scenarios = [
     name: 'multiple: click turns it off again',
     props: {
       type: 'multiple',
-      defaultValue: [
-        'bold',
-      ],
+      defaultValue: ['bold'],
     },
     steps: [
       {
@@ -44,9 +42,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          [],
-        ],
+        args: [[]],
       },
       {
         slot: 'item',

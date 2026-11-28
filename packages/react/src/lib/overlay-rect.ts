@@ -10,11 +10,28 @@ export interface OverlayRect {
   height?: number;
 }
 
-const keys = { left: '--rect-l', top: '--rect-t', right: '--rect-r', bottom: '--rect-b', width: '--rect-w', height: '--rect-h' } as const;
-const rectKeys: readonly (keyof OverlayRect)[] = ['left', 'top', 'right', 'bottom', 'width', 'height'];
+const keys = {
+  left: '--rect-l',
+  top: '--rect-t',
+  right: '--rect-r',
+  bottom: '--rect-b',
+  width: '--rect-w',
+  height: '--rect-h',
+} as const;
+const rectKeys: readonly (keyof OverlayRect)[] = [
+  'left',
+  'top',
+  'right',
+  'bottom',
+  'width',
+  'height',
+];
 
 /** Maps a rect to custom properties (--rect-l/t/r/b/w/h) that utilities such as left-(--rect-l) read back. Merge with any caller style. */
-export function overlayRectStyle(rect: OverlayRect | undefined, style?: CSSProperties): CSSProperties | undefined {
+export function overlayRectStyle(
+  rect: OverlayRect | undefined,
+  style?: CSSProperties,
+): CSSProperties | undefined {
   if (!rect) return style;
   const out: Record<`--${string}`, string> = {};
   for (const k of rectKeys) {

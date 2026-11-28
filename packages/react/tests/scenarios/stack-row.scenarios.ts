@@ -15,9 +15,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onHiddenChange',
-        args: [
-          true,
-        ],
+        args: [true],
       },
     ],
   },

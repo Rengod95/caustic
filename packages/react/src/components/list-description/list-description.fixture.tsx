@@ -1,17 +1,35 @@
 import { defined } from '../../lib/defined.ts';
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Badge } from '../badge/badge.tsx';
-import { ListDescription, ListDescriptionRow, type ListDescriptionProps, type ListDescriptionRowProps } from './list-description.tsx';
+import {
+  ListDescription,
+  ListDescriptionRow,
+  type ListDescriptionProps,
+  type ListDescriptionRowProps,
+} from './list-description.tsx';
 
-const theme = <Badge token size="md" swatch="var(--cs-color-category-teal)">Lagoon</Badge>;
+const theme = (
+  <Badge token size="md" swatch="var(--cs-color-category-teal)">
+    Lagoon
+  </Badge>
+);
 
 export const fixture: Fixture = defineFixture({
   id: 'list-description',
-  render: (raw: ListDescriptionProps & Partial<Pick<ListDescriptionRowProps, 'code' | 'copyValue' | 'onCopy' | 'term'>>) => {
+  render: (
+    raw: ListDescriptionProps &
+      Partial<Pick<ListDescriptionRowProps, 'code' | 'copyValue' | 'onCopy' | 'term'>>,
+  ) => {
     const { code, copyValue, onCopy, term: _term, ...rest } = raw;
     return (
       <ListDescription {...rest}>
-        <ListDescriptionRow term="Workspace ID" {...defined({ code, onCopy })} copyValue={copyValue ?? 'ws_8f2a91c4'}>ws_8f2a91c4</ListDescriptionRow>
+        <ListDescriptionRow
+          term="Workspace ID"
+          {...defined({ code, onCopy })}
+          copyValue={copyValue ?? 'ws_8f2a91c4'}
+        >
+          ws_8f2a91c4
+        </ListDescriptionRow>
         <ListDescriptionRow term="Plan">Team, billed yearly</ListDescriptionRow>
         <ListDescriptionRow term="Default theme">{theme}</ListDescriptionRow>
         <ListDescriptionRow term="Created">Mar 14, 2026 by Mina Kang</ListDescriptionRow>
@@ -22,7 +40,9 @@ export const fixture: Fixture = defineFixture({
     'description-list': () => (
       <div className="mx-auto w-full max-w-[calc(var(--spacing)*480)] py-[1em] text-body">
         <ListDescription>
-          <ListDescriptionRow term="Workspace ID" code copyValue="ws_8f2a91c4">ws_8f2a91c4</ListDescriptionRow>
+          <ListDescriptionRow term="Workspace ID" code copyValue="ws_8f2a91c4">
+            ws_8f2a91c4
+          </ListDescriptionRow>
           <ListDescriptionRow term="Plan">Team, billed yearly</ListDescriptionRow>
           <ListDescriptionRow term="Default theme">{theme}</ListDescriptionRow>
           <ListDescriptionRow term="Created">Mar 14, 2026 by Mina Kang</ListDescriptionRow>

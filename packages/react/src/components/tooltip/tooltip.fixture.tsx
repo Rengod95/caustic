@@ -8,8 +8,20 @@ export const fixture: Fixture = defineFixture({
   // (delayDuration 0) start from the props they set.
   render: ({ shortcut = '⌘Z', ...props }: Partial<TooltipProps>) => (
     <div className="grid h-96 w-192 place-items-end justify-center">
-      <Tooltip content="Undo" shortcut={shortcut} inline {...props} defaultOpen={props.delayDuration === 0 ? props.defaultOpen === true : true}>
-        <button type="button" aria-label="Undo" className="inline-grid size-control-lg place-items-center rounded-sm text-text-secondary [&_svg]:size-icon-md"><Undo2 /></button>
+      <Tooltip
+        content="Undo"
+        shortcut={shortcut}
+        inline
+        {...props}
+        defaultOpen={props.delayDuration === 0 ? props.defaultOpen === true : true}
+      >
+        <button
+          type="button"
+          aria-label="Undo"
+          className="inline-grid size-control-lg place-items-center rounded-sm text-text-secondary [&_svg]:size-icon-md"
+        >
+          <Undo2 />
+        </button>
       </Tooltip>
     </div>
   ),

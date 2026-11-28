@@ -1,5 +1,13 @@
 import { cva } from 'class-variance-authority';
-import { radiusClass, shadowClass, subtleEdgeClass, type Size, type Variant, type Radius, type Shadow } from '../../lib/common-props.ts';
+import {
+  radiusClass,
+  shadowClass,
+  subtleEdgeClass,
+  type Size,
+  type Variant,
+  type Radius,
+  type Shadow,
+} from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // The toolbar is one opaque capsule (FOUNDATION elevation: no glass, no translucent fill). Each variant value is one class set,
@@ -8,7 +16,7 @@ import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 //   subtle  soft face (surface-muted) with a 1px inside edge (border); the face needs a boundary.
 //   soft    soft face (surface-muted).
 //   outline raised fill with a 1px edge (border).
-//   ghost   transparent, no shadow (the items float on the canvas). 
+//   ghost   transparent, no shadow (the items float on the canvas).
 // Popover and menu draw a ghost panel raised; a toolbar ghost stays open on purpose, so its items float on the canvas.
 
 /** The bar sizes: 2.0 sizes without xl. */
@@ -47,25 +55,37 @@ export const floatingBarVariants: VariantFn<FloatingBarVariantAxes> = cva(
       { variant: 'subtle', className: `${face} ${subtleEdgeClass.neutral}` },
       { variant: 'outline', className: 'outline outline-1 -outline-offset-1 outline-border' },
     ],
-    defaultVariants: { size: 'lg', orientation: 'horizontal', variant: 'solid', radius: 'md', shadow: 'md' },
+    defaultVariants: {
+      size: 'lg',
+      orientation: 'horizontal',
+      variant: 'solid',
+      radius: 'md',
+      shadow: 'md',
+    },
   },
 );
 
 type FloatingBarGroupVariantAxes = { orientation?: 'horizontal' | 'vertical' };
 
-export const floatingBarGroupVariants: VariantFn<FloatingBarGroupVariantAxes> = cva('inline-flex items-center gap-2', {
-  variants: { orientation: { horizontal: '', vertical: 'flex-col' } },
-  defaultVariants: { orientation: 'horizontal' },
-});
+export const floatingBarGroupVariants: VariantFn<FloatingBarGroupVariantAxes> = cva(
+  'inline-flex items-center gap-2',
+  {
+    variants: { orientation: { horizontal: '', vertical: 'flex-col' } },
+    defaultVariants: { orientation: 'horizontal' },
+  },
+);
 
 type FloatingBarSeparatorVariantAxes = { orientation?: 'horizontal' | 'vertical' };
 
 // The divider role (PROPOSAL E15): the border token, short (16px across the bar) with 8px either side along the bar, so it
 // groups the tools without cutting the capsule.
-export const floatingBarSeparatorVariants: VariantFn<FloatingBarSeparatorVariantAxes> = cva('shrink-0 bg-border', {
-  variants: { orientation: { horizontal: 'mx-8 h-16 w-px', vertical: 'my-8 h-px w-16' } },
-  defaultVariants: { orientation: 'horizontal' },
-});
+export const floatingBarSeparatorVariants: VariantFn<FloatingBarSeparatorVariantAxes> = cva(
+  'shrink-0 bg-border',
+  {
+    variants: { orientation: { horizontal: 'mx-8 h-16 w-px', vertical: 'my-8 h-px w-16' } },
+    defaultVariants: { orientation: 'horizontal' },
+  },
+);
 
 type FloatingBarItemVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -100,10 +120,15 @@ export const floatingBarItemVariants: VariantFn<FloatingBarItemVariantAxes> = cv
 
 type FloatingBarIconVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
-export const floatingBarIconVariants: VariantFn<FloatingBarIconVariantAxes> = cva('inline-flex items-center justify-center [&_svg]:size-full', {
-  variants: { size: { lg: 'size-icon-md', md: 'size-icon-sm', sm: 'size-icon-sm', xs: 'size-icon-xs' } },
-  defaultVariants: { size: 'lg' },
-});
+export const floatingBarIconVariants: VariantFn<FloatingBarIconVariantAxes> = cva(
+  'inline-flex items-center justify-center [&_svg]:size-full',
+  {
+    variants: {
+      size: { lg: 'size-icon-md', md: 'size-icon-sm', sm: 'size-icon-sm', xs: 'size-icon-xs' },
+    },
+    defaultVariants: { size: 'lg' },
+  },
+);
 
 type FloatingBarShortcutVariantAxes = { disabled?: boolean };
 

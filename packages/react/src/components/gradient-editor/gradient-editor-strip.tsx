@@ -1,17 +1,35 @@
 'use client';
-import { useLayoutEffect, useRef, type ComponentProps, type KeyboardEvent, type PointerEvent, type JSX } from 'react';
+import {
+  useLayoutEffect,
+  useRef,
+  type ComponentProps,
+  type KeyboardEvent,
+  type PointerEvent,
+  type JSX,
+} from 'react';
 import { cn } from '../../lib/cn.ts';
 import { clamp } from '../../lib/color-math.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import {
-  gradientStripBarVariants, gradientStripFrameVariants, gradientStripStemVariants, gradientStripStopVariants, gradientStripSwatchVariants, gradientStripVariants,
+  gradientStripBarVariants,
+  gradientStripFrameVariants,
+  gradientStripStemVariants,
+  gradientStripStopVariants,
+  gradientStripSwatchVariants,
+  gradientStripVariants,
 } from './gradient-editor-strip.variants.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 
-export interface GradientStop { position: number; color: string }
+export interface GradientStop {
+  position: number;
+  color: string;
+}
 
-export interface GradientEditorStripProps extends Omit<ComponentProps<'div'>, 'onChange' | 'children'> {
+export interface GradientEditorStripProps extends Omit<
+  ComponentProps<'div'>,
+  'onChange' | 'children'
+> {
   /** Emphasis of the bar edge: outline (default), solid, subtle, soft or ghost. */
   variant?: Variant | undefined;
   /** Corner radius of the strip; the bar follows it. Unset keeps sm. */
@@ -34,14 +52,35 @@ export interface GradientEditorStripProps extends Omit<ComponentProps<'div'>, 'o
  * GradientEditor renders it under the preview; it also works on its own.
  */
 export function GradientEditorStrip({
-  variant, radius, size, stopLabel, stops, selected, disabled = false, onStopsChange, onSelectedChange, className, style, ...props
+  variant,
+  radius,
+  size,
+  stopLabel,
+  stops,
+  selected,
+  disabled = false,
+  onStopsChange,
+  onSelectedChange,
+  className,
+  style,
+  ...props
 }: GradientEditorStripProps): JSX.Element {
-  const [current, setCurrent] = useControllableState<number | undefined>({ value: selected, defaultValue: undefined, onChange: i => { if (i !== undefined) onSelectedChange?.(i); } });
+  const [current, setCurrent] = useControllableState<number | undefined>({
+    value: selected,
+    defaultValue: undefined,
+    onChange: (i) => {
+      if (i !== undefined) onSelectedChange?.(i);
+    },
+  });
   const rootRef = useRef<HTMLDivElement>(null);
   const drag = useRef<number | null>(null);
   const latest = useRef(stops);
-  useLayoutEffect(() => { latest.current = stops; });
-  const ordered = stops.map((stop, index) => ({ stop, index })).toSorted((a, b) => a.stop.position - b.stop.position);
+  useLayoutEffect(() => {
+    latest.current = stops;
+  });
+  const ordered = stops
+    .map((stop, index) => ({ stop, index }))
+    .toSorted((a, b) => a.stop.position - b.stop.position);
   const ramp = `linear-gradient(90deg, ${ordered.map(({ stop }) => `${stop.color} ${stop.position}%`).join(', ')})`;
   const positionAt = (clientX: number) => {
     const rect = rootRef.current?.getBoundingClientRect();
@@ -54,9 +93,18 @@ export function GradientEditorStrip({
     onStopsChange?.(next);
   };
   const addAt = (e: PointerEvent<HTMLDivElement>) => {
-    if (disabled || e.button !== 0 || (e.target instanceof Element && e.target.closest('[data-slot="gradient-editor-strip-stop"]') !== null)) return;
+    if (
+      disabled ||
+      e.button !== 0 ||
+      (e.target instanceof Element &&
+        e.target.closest('[data-slot="gradient-editor-strip-stop"]') !== null)
+    )
+      return;
     e.preventDefault();
-    const next = [...latest.current, { position: positionAt(e.clientX), color: 'var(--cs-color-media-on)' }];
+    const next = [
+      ...latest.current,
+      { position: positionAt(e.clientX), color: 'var(--cs-color-media-on)' },
+    ];
     latest.current = next;
     onStopsChange?.(next);
     setCurrent(next.length - 1);
@@ -76,14 +124,24 @@ export function GradientEditorStrip({
   };
   const stopUp = (e: PointerEvent<HTMLButtonElement>) => {
     drag.current = null;
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+    if (e.currentTarget.hasPointerCapture(e.pointerId))
+      e.currentTarget.releasePointerCapture(e.pointerId);
   };
   const stopKey = (index: number) => (e: KeyboardEvent<HTMLButtonElement>) => {
     if (disabled) return;
     // Slider keys: arrows step 1 (Shift 10), PageUp / PageDown step 10, Home / End go to 0 / 100.
     const at = latest.current[index]?.position ?? 0;
     const step = e.shiftKey ? 10 : 1;
-    const targets: Record<string, number> = { ArrowRight: at + step, ArrowUp: at + step, ArrowLeft: at - step, ArrowDown: at - step, PageUp: at + 10, PageDown: at - 10, Home: 0, End: 100 };
+    const targets: Record<string, number> = {
+      ArrowRight: at + step,
+      ArrowUp: at + step,
+      ArrowLeft: at - step,
+      ArrowDown: at - step,
+      PageUp: at + 10,
+      PageDown: at - 10,
+      Home: 0,
+      End: 100,
+    };
     const target = targets[e.key];
     if (target === undefined) return;
     e.preventDefault();
@@ -92,22 +150,59 @@ export function GradientEditorStrip({
   };
   return (
     <div
-      ref={rootRef} role="group" aria-label="Gradient stops" data-slot="gradient-editor-strip" data-disabled={disabled || undefined}
+      ref={rootRef}
+      role="group"
+      aria-label="Gradient stops"
+      data-slot="gradient-editor-strip"
+      data-disabled={disabled || undefined}
       onPointerDown={addAt}
-      className={cn(gradientStripVariants({ barSize: size }), gradientStripFrameVariants({ stripRadius: radius }), className)} style={{ ...style, ...cssVars({ '--gradient': ramp }) }} {...props}
+      className={cn(
+        gradientStripVariants({ barSize: size }),
+        gradientStripFrameVariants({ stripRadius: radius }),
+        className,
+      )}
+      style={{ ...style, ...cssVars({ '--gradient': ramp }) }}
+      {...props}
     >
-      <div data-slot="gradient-editor-strip-bar" aria-hidden className={gradientStripBarVariants({ barVariant: variant })} />
+      <div
+        data-slot="gradient-editor-strip-bar"
+        aria-hidden
+        className={gradientStripBarVariants({ barVariant: variant })}
+      />
       {ordered.map(({ stop, index }) => (
         <button
-          key={index} type="button" role="slider" data-slot="gradient-editor-strip-stop" data-selected={current === index || undefined}
+          key={index}
+          type="button"
+          role="slider"
+          data-slot="gradient-editor-strip-stop"
+          data-selected={current === index || undefined}
           aria-disabled={disabled || undefined}
-          aria-label={stopLabel(index + 1)} aria-valuemin={0} aria-valuemax={100} aria-valuenow={stop.position} aria-valuetext={`${stop.position} %, ${stop.color}`}
-          onPointerDown={stopDown(index)} onPointerMove={stopMove(index)} onPointerUp={stopUp} onPointerCancel={stopUp}
-          onKeyDown={stopKey(index)} onFocus={() => { if (current !== index) setCurrent(index); }}
-          className={gradientStripStopVariants()} style={cssVars({ '--stop-pos': `${stop.position}%`, '--stop-color': stop.color })}
+          aria-label={stopLabel(index + 1)}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={stop.position}
+          aria-valuetext={`${stop.position} %, ${stop.color}`}
+          onPointerDown={stopDown(index)}
+          onPointerMove={stopMove(index)}
+          onPointerUp={stopUp}
+          onPointerCancel={stopUp}
+          onKeyDown={stopKey(index)}
+          onFocus={() => {
+            if (current !== index) setCurrent(index);
+          }}
+          className={gradientStripStopVariants()}
+          style={cssVars({ '--stop-pos': `${stop.position}%`, '--stop-color': stop.color })}
         >
-          <span data-slot="gradient-editor-strip-stem" aria-hidden className={gradientStripStemVariants()} />
-          <span data-slot="gradient-editor-strip-swatch" aria-hidden className={gradientStripSwatchVariants()} />
+          <span
+            data-slot="gradient-editor-strip-stem"
+            aria-hidden
+            className={gradientStripStemVariants()}
+          />
+          <span
+            data-slot="gradient-editor-strip-swatch"
+            aria-hidden
+            className={gradientStripSwatchVariants()}
+          />
         </button>
       ))}
     </div>

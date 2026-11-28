@@ -5,19 +5,30 @@ type EasingCurveVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 // size steps the stack gap (8, 12, 14, 16). The part is the graph and one duration field, so it takes none of the other
 // common props. The root is the curve width (size-curve-w, at most its column), so the graph and the field share one width.
-export const easingCurveVariants: VariantFn<EasingCurveVariantAxes> = cva('grid w-curve-w max-w-full min-w-0 gap-14 font-ui', {
-  variants: { size: { xs: 'gap-8', sm: 'gap-12', md: '', lg: 'gap-16' } },
-  defaultVariants: { size: 'md' },
-});
+export const easingCurveVariants: VariantFn<EasingCurveVariantAxes> = cva(
+  'grid w-curve-w max-w-full min-w-0 gap-14 font-ui',
+  {
+    variants: { size: { xs: 'gap-8', sm: 'gap-12', md: '', lg: 'gap-16' } },
+    defaultVariants: { size: 'md' },
+  },
+);
 
-export const easingCurveGraphVariants: StaticVariantFn = cva('relative aspect-square w-full touch-none rounded-md bg-surface-muted');
+export const easingCurveGraphVariants: StaticVariantFn = cva(
+  'relative aspect-square w-full touch-none rounded-md bg-surface-muted',
+);
 
-export const easingCurveSvgVariants: StaticVariantFn = cva('absolute inset-0 size-full overflow-visible');
+export const easingCurveSvgVariants: StaticVariantFn = cva(
+  'absolute inset-0 size-full overflow-visible',
+);
 
 // SVG strokes take their color from currentColor: the token is the element's text color.
-export const easingCurveGridLineVariants: StaticVariantFn = cva('stroke-current text-border-subtle');
+export const easingCurveGridLineVariants: StaticVariantFn = cva(
+  'stroke-current text-border-subtle',
+);
 export const easingCurveDiagonalVariants: StaticVariantFn = cva('stroke-current text-border');
-export const easingCurveHandleLineVariants: StaticVariantFn = cva('stroke-current text-text-tertiary');
+export const easingCurveHandleLineVariants: StaticVariantFn = cva(
+  'stroke-current text-text-tertiary',
+);
 export const easingCurvePathVariants: StaticVariantFn = cva('fill-none stroke-current text-text');
 export const easingCurveEndpointVariants: StaticVariantFn = cva('fill-current text-text');
 

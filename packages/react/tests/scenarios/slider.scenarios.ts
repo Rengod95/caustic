@@ -22,9 +22,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          51,
-        ],
+        args: [51],
       },
     ],
   },
@@ -49,9 +47,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          40,
-        ],
+        args: [40],
       },
     ],
   },
@@ -75,9 +71,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          100,
-        ],
+        args: [100],
       },
     ],
   },
@@ -101,9 +95,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          0,
-        ],
+        args: [0],
       },
     ],
   },
@@ -128,9 +120,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          60,
-        ],
+        args: [60],
       },
     ],
   },
@@ -186,9 +176,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          30,
-        ],
+        args: [30],
         calls: 1,
       },
     ],
@@ -221,12 +209,7 @@ export const scenarios = [
   {
     name: 'levels: ArrowRight steps up',
     props: {
-      levels: [
-        'Low',
-        'Medium',
-        'High',
-        'Max',
-      ],
+      levels: ['Low', 'Medium', 'High', 'Max'],
       defaultValue: 2,
     },
     steps: [
@@ -242,21 +225,14 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          3,
-        ],
+        args: [3],
       },
     ],
   },
   {
     name: 'levels: Home goes to the first level',
     props: {
-      levels: [
-        'Low',
-        'Medium',
-        'High',
-        'Max',
-      ],
+      levels: ['Low', 'Medium', 'High', 'Max'],
       defaultValue: 2,
     },
     steps: [
@@ -272,21 +248,14 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          0,
-        ],
+        args: [0],
       },
     ],
   },
   {
     name: 'levels: End goes to the last level',
     props: {
-      levels: [
-        'Low',
-        'Medium',
-        'High',
-        'Max',
-      ],
+      levels: ['Low', 'Medium', 'High', 'Max'],
       defaultValue: 2,
     },
     steps: [
@@ -302,21 +271,14 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          3,
-        ],
+        args: [3],
       },
     ],
   },
   {
     name: 'levels: disabled ignores keys',
     props: {
-      levels: [
-        'Low',
-        'Medium',
-        'High',
-        'Max',
-      ],
+      levels: ['Low', 'Medium', 'High', 'Max'],
       defaultValue: 2,
       disabled: true,
     },
@@ -341,12 +303,7 @@ export const scenarios = [
     name: 'dots: click selects a dot',
     props: {
       variant: 'dots',
-      levels: [
-        'Low',
-        'Medium',
-        'High',
-        'Max',
-      ],
+      levels: ['Low', 'Medium', 'High', 'Max'],
       defaultValue: 1,
     },
     steps: [
@@ -358,9 +315,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          0,
-        ],
+        args: [0],
       },
     ],
   },

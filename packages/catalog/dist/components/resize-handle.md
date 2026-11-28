@@ -95,10 +95,20 @@ function Stage({ frameClass, ...p }: Props & { frameClass?: string }) {
     : `absolute inset-y-0 ${reverse ? 'right-0' : 'left-0'} bg-surface`;
   const panelSize: CSSProperties = horizontal ? { height: shown } : { width: shown };
   const handleStyle: CSSProperties = horizontal
-    ? { [reverse ? 'bottom' : 'top']: shown, marginTop: reverse ? 0 : -4, marginBottom: reverse ? -4 : 0 }
-    : { [reverse ? 'right' : 'left']: shown, marginLeft: reverse ? 0 : -4, marginRight: reverse ? -4 : 0 };
+    ? {
+        [reverse ? 'bottom' : 'top']: shown,
+        marginTop: reverse ? 0 : -4,
+        marginBottom: reverse ? -4 : 0,
+      }
+    : {
+        [reverse ? 'right' : 'left']: shown,
+        marginLeft: reverse ? 0 : -4,
+        marginRight: reverse ? -4 : 0,
+      };
   return (
-    <div className={`relative overflow-hidden rounded-md bg-bg-sunken max-w-full ${horizontal ? 'h-224 w-320' : 'h-200 w-512'} ${frameClass ?? ''}`}>
+    <div
+      className={`relative overflow-hidden rounded-md bg-bg-sunken max-w-full ${horizontal ? 'h-224 w-320' : 'h-200 w-512'} ${frameClass ?? ''}`}
+    >
       <div className={panel} style={panelSize} />
       <ResizeHandle
         min={min}
@@ -106,7 +116,10 @@ function Stage({ frameClass, ...p }: Props & { frameClass?: string }) {
         label={horizontal ? 'Panel height' : 'Panel width'}
         {...rest}
         value={shown}
-        onValueChange={v => { setSize(v); onValueChange?.(v); }}
+        onValueChange={(v) => {
+          setSize(v);
+          onValueChange?.(v);
+        }}
         formatValueText={toFormatter(formatValueText)}
         className={`absolute ${horizontal ? 'inset-x-0' : 'inset-y-0'} ${handleClass ?? ''}`}
         style={handleStyle}
@@ -117,7 +130,13 @@ function Stage({ frameClass, ...p }: Props & { frameClass?: string }) {
 
 <div className="flex flex-wrap items-start gap-24">
   <Stage defaultValue={320} className="*:bg-surface-inverse" />
-  <Stage orientation="horizontal" min={80} max={180} defaultValue={120} className="shadow-focus" />
+  <Stage
+    orientation="horizontal"
+    min={80}
+    max={180}
+    defaultValue={120}
+    className="shadow-focus"
+  />
 </div>
 ```
 

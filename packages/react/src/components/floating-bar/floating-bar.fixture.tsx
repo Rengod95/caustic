@@ -1,17 +1,52 @@
-import { Frame, Grid3x3, Hand, Magnet, MessageCircle, MousePointer2, PenTool, Square, Type, WandSparkles } from '../../icons/index.ts';
+import {
+  Frame,
+  Grid3x3,
+  Hand,
+  Magnet,
+  MessageCircle,
+  MousePointer2,
+  PenTool,
+  Square,
+  Type,
+  WandSparkles,
+} from '../../icons/index.ts';
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { NumberStepper } from '../number-stepper/index.ts';
 import { formatPercent, parsePercent } from '../number-stepper/percent-format.ts';
-import { FloatingBar, FloatingBarGroup, FloatingBarItem, FloatingBarSeparator, type FloatingBarItemProps, type FloatingBarProps } from './floating-bar.tsx';
+import {
+  FloatingBar,
+  FloatingBarGroup,
+  FloatingBarItem,
+  FloatingBarSeparator,
+  type FloatingBarItemProps,
+  type FloatingBarProps,
+} from './floating-bar.tsx';
 
-const stage = 'canvas-grid flex flex-col items-center gap-14 rounded-md py-28 [background-size:var(--cs-space-16)_var(--cs-space-16)]';
+const stage =
+  'canvas-grid flex flex-col items-center gap-14 rounded-md py-28 [background-size:var(--cs-space-16)_var(--cs-space-16)]';
 
 export const fixture: Fixture = defineFixture({
   id: 'floating-bar',
   render: (props: Partial<FloatingBarProps> & FloatingBarItemProps) => {
-    const { size, label, orientation, variant, radius, shadow, children: _children, ...item } = props;
+    const {
+      size,
+      label,
+      orientation,
+      variant,
+      radius,
+      shadow,
+      children: _children,
+      ...item
+    } = props;
     return (
-      <FloatingBar label={label ?? 'Canvas tools'} size={size} orientation={orientation} variant={variant} radius={radius} shadow={shadow}>
+      <FloatingBar
+        label={label ?? 'Canvas tools'}
+        size={size}
+        orientation={orientation}
+        variant={variant}
+        radius={radius}
+        shadow={shadow}
+      >
         <FloatingBarGroup>
           <FloatingBarItem aria-label="Move V" icon={<MousePointer2 />} shortcut="V" {...item} />
           <FloatingBarItem aria-label="Hand H" icon={<Hand />} shortcut="H" />
@@ -48,7 +83,19 @@ export const fixture: Fixture = defineFixture({
           <FloatingBarItem aria-label="Show grid" icon={<Grid3x3 />} pressed />
           <FloatingBarItem aria-label="Snap to grid" icon={<Magnet />} pressed={false} />
           <FloatingBarSeparator />
-          <NumberStepper variant="ghost" size="xs" defaultValue={64} min={10} max={800} step={10} parse={parsePercent} formatValue={formatPercent} aria-label="Zoom" decrementLabel="Zoom out" incrementLabel="Zoom in" />
+          <NumberStepper
+            variant="ghost"
+            size="xs"
+            defaultValue={64}
+            min={10}
+            max={800}
+            step={10}
+            parse={parsePercent}
+            formatValue={formatPercent}
+            aria-label="Zoom"
+            decrementLabel="Zoom out"
+            incrementLabel="Zoom in"
+          />
         </FloatingBar>
       </div>
     ),

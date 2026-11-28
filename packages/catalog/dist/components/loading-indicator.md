@@ -45,8 +45,12 @@ Loading indicator ring:
 
 ```tsx
 <div className="flex flex-wrap items-center gap-16">
-  <LoadingIndicator layout="ring" size="xs" /><LoadingIndicator layout="ring" size="sm" /><LoadingIndicator layout="ring" />
-  <LoadingIndicator layout="ring" size="lg" /><LoadingIndicator layout="ring" tone="info" /><LoadingIndicator layout="ring" tone="danger" />
+  <LoadingIndicator layout="ring" size="xs" />
+  <LoadingIndicator layout="ring" size="sm" />
+  <LoadingIndicator layout="ring" />
+  <LoadingIndicator layout="ring" size="lg" />
+  <LoadingIndicator layout="ring" tone="info" />
+  <LoadingIndicator layout="ring" tone="danger" />
 </div>
 ```
 

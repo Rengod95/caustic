@@ -51,9 +51,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          'spacing-radius',
-        ],
+        args: ['spacing-radius'],
         calls: 1,
       },
     ],
@@ -77,9 +75,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          'contrast-fixes',
-        ],
+        args: ['contrast-fixes'],
         calls: 1,
       },
     ],

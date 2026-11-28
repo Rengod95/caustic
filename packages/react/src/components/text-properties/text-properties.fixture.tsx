@@ -1,5 +1,9 @@
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
-import { TextProperties, type TextPropertiesLabels, type TextPropertiesProps } from './text-properties.tsx';
+import {
+  TextProperties,
+  type TextPropertiesLabels,
+  type TextPropertiesProps,
+} from './text-properties.tsx';
 
 const labels: TextPropertiesLabels = {
   weight: 'Font weight',
@@ -16,7 +20,7 @@ const labels: TextPropertiesLabels = {
   caseSamples: { none: 'Aa', upper: 'AA', lower: 'aa', title: 'Ab' },
   caseGroup: 'Letter case',
   details: 'Details',
-  notice: styleRuns => `This text has ${styleRuns} style runs. Changes apply to the whole layer.`,
+  notice: (styleRuns) => `This text has ${styleRuns} style runs. Changes apply to the whole layer.`,
   mixed: 'Mixed',
 };
 

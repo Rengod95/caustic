@@ -14,7 +14,14 @@ export type Radius = (typeof RADII)[number];
 /** Containers and composites take no full corner: full is for single-piece components only. */
 export type BlockRadius = Exclude<Radius, 'full'>;
 /** The radius token names a container takes (RADII without full). */
-export const BLOCK_RADII: readonly ["none", "xs", "sm", "md", "lg", "xl"] = ['none', 'xs', 'sm', 'md', 'lg', 'xl'] as const satisfies readonly BlockRadius[];
+export const BLOCK_RADII: readonly ['none', 'xs', 'sm', 'md', 'lg', 'xl'] = [
+  'none',
+  'xs',
+  'sm',
+  'md',
+  'lg',
+  'xl',
+] as const satisfies readonly BlockRadius[];
 
 /** Height shadows. Floating and card components only. */
 const SHADOWS = ['none', 'sm', 'md', 'lg'] as const;
@@ -33,26 +40,49 @@ export const VARIANTS = ['solid', 'subtle', 'soft', 'outline', 'ghost'] as const
 export type Variant = (typeof VARIANTS)[number];
 
 export const radiusClass: Record<Radius, string> = {
-  none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full',
+  none: 'rounded-none',
+  xs: 'rounded-xs',
+  sm: 'rounded-sm',
+  md: 'rounded-md',
+  lg: 'rounded-lg',
+  xl: 'rounded-xl',
+  full: 'rounded-full',
 };
 
 /** The radius of a container or composite: the token names without full. */
 export const blockRadiusClass: Record<BlockRadius, string> = {
-  none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl',
+  none: 'rounded-none',
+  xs: 'rounded-xs',
+  sm: 'rounded-sm',
+  md: 'rounded-md',
+  lg: 'rounded-lg',
+  xl: 'rounded-xl',
 };
 
 /** Explicit elevation; `none` removes the component's own shadow. */
 export const shadowClass: Record<Shadow, string> = {
-  none: 'shadow-none', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg',
+  none: 'shadow-none',
+  sm: 'shadow-sm',
+  md: 'shadow-md',
+  lg: 'shadow-lg',
 };
 
 /** Elevation for a surface that rests flat: `none` adds no class. */
 export const shadowFlatClass: Record<Shadow, string> = {
-  none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg',
+  none: '',
+  sm: 'shadow-sm',
+  md: 'shadow-md',
+  lg: 'shadow-lg',
 };
 
 export const gapClass: Record<Gap, string> = {
-  auto: '', none: 'gap-0', xs: 'gap-gap-xs', sm: 'gap-gap-sm', md: 'gap-gap-md', lg: 'gap-gap-lg', xl: 'gap-gap-xl',
+  auto: '',
+  none: 'gap-0',
+  xs: 'gap-gap-xs',
+  sm: 'gap-gap-sm',
+  md: 'gap-gap-md',
+  lg: 'gap-gap-lg',
+  xl: 'gap-gap-xl',
 };
 
 /** A size axis that only carries the value (the component reads it elsewhere) and adds no class. */

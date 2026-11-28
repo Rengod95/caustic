@@ -13,7 +13,7 @@ const CONFIG = `{
 
 export const fixture: Fixture = defineFixture({
   id: 'copy-line',
-  render: props => {
+  render: (props) => {
     const { wrap, maxHeight, ...shared } = props;
     const wrapLines = typeof wrap === 'boolean' ? wrap : undefined;
     const maxPx = typeof maxHeight === 'number' ? maxHeight : undefined;

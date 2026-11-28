@@ -18,27 +18,30 @@ type ListDescriptionVariantAxes = {
 };
 
 /** The surface. Each variant sets one face and at most one edge. */
-export const listDescriptionVariants: VariantFn<ListDescriptionVariantAxes> = cva('m-0 grid w-full overflow-hidden font-ui text-text', {
-  variants: {
-    variant: {
-      solid: 'bg-surface',
-      subtle: ['bg-surface-muted', subtleEdgeClass.neutral],
-      soft: 'bg-surface-muted',
-      outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
-      ghost: 'bg-transparent',
+export const listDescriptionVariants: VariantFn<ListDescriptionVariantAxes> = cva(
+  'm-0 grid w-full overflow-hidden font-ui text-text',
+  {
+    variants: {
+      variant: {
+        solid: 'bg-surface',
+        subtle: ['bg-surface-muted', subtleEdgeClass.neutral],
+        soft: 'bg-surface-muted',
+        outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+        ghost: 'bg-transparent',
+      },
+      // The term column width (--cs-size-list-term, 140 by default). sm 96, md 128, lg 160, built from the space tokens.
+      termWidth: {
+        auto: '',
+        sm: '[--cs-size-list-term:var(--cs-space-96)]',
+        md: '[--cs-size-list-term:calc(var(--cs-space-96)+var(--cs-space-32))]',
+        lg: '[--cs-size-list-term:calc(var(--cs-space-96)+var(--cs-space-64))]',
+      },
+      // flush: the rows lose their inline padding so the term lines up with the surrounding page content (settings screens).
+      flush: { true: '[&_[data-slot=list-description-row]]:px-0', false: '' },
     },
-    // The term column width (--cs-size-list-term, 140 by default). sm 96, md 128, lg 160, built from the space tokens.
-    termWidth: {
-      auto: '',
-      sm: '[--cs-size-list-term:var(--cs-space-96)]',
-      md: '[--cs-size-list-term:calc(var(--cs-space-96)+var(--cs-space-32))]',
-      lg: '[--cs-size-list-term:calc(var(--cs-space-96)+var(--cs-space-64))]',
-    },
-    // flush: the rows lose their inline padding so the term lines up with the surrounding page content (settings screens).
-    flush: { true: '[&_[data-slot=list-description-row]]:px-0', false: '' },
+    defaultVariants: { variant: 'outline', termWidth: 'auto', flush: false },
   },
-  defaultVariants: { variant: 'outline', termWidth: 'auto', flush: false },
-});
+);
 
 type ListDescriptionFrameVariantAxes = { radius?: Radius };
 
@@ -73,14 +76,19 @@ export const listDescriptionRow: VariantFn<ListDescriptionRowVariantAxes> = cva(
   },
 );
 
-export const listDescriptionTerm: StaticVariantFn = cva('m-0 font-ui text-text-tertiary max-[480px]:col-span-full');
+export const listDescriptionTerm: StaticVariantFn = cva(
+  'm-0 font-ui text-text-tertiary max-[480px]:col-span-full',
+);
 
 type ListDescriptionValueVariantAxes = { code?: boolean };
 
-export const listDescriptionValue: VariantFn<ListDescriptionValueVariantAxes> = cva('m-0 flex min-w-0 items-center gap-12 text-text col-span-2', {
-  variants: { code: { true: 'text-code tabular-nums', false: 'font-ui' } },
-  defaultVariants: { code: false },
-});
+export const listDescriptionValue: VariantFn<ListDescriptionValueVariantAxes> = cva(
+  'm-0 flex min-w-0 items-center gap-12 text-text col-span-2',
+  {
+    variants: { code: { true: 'text-code tabular-nums', false: 'font-ui' } },
+    defaultVariants: { code: false },
+  },
+);
 
 export const listDescriptionValueText: StaticVariantFn = cva('block min-w-0 flex-1 truncate');
 

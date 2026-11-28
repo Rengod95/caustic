@@ -12,9 +12,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onOpenChange',
-        args: [
-          true,
-        ],
+        args: [true],
       },
     ],
   },
@@ -37,9 +35,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onOpenChange',
-        args: [
-          false,
-        ],
+        args: [false],
       },
     ],
   },

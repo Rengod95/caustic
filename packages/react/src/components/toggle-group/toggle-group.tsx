@@ -1,6 +1,16 @@
 'use client';
 import * as G from '@radix-ui/react-toggle-group';
-import { createContext, useContext, useEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode, type JSX } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+  type ReactNode,
+  type JSX,
+} from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
@@ -15,13 +25,24 @@ type ToggleVariant = Exclude<Variant, 'subtle'>;
 /** Control heights of the items: 2.0 sizes without xl. */
 type ToggleGroupSize = Exclude<Size, 'xl'>;
 
-const ItemCtx = createContext<{ size?: ToggleGroupSize | undefined; current?: string | string[] | undefined }>({});
+const ItemCtx = createContext<{
+  size?: ToggleGroupSize | undefined;
+  current?: string | string[] | undefined;
+}>({});
 
 /** The snappy duration in ms (--cs-duration-snappy, read from the stylesheet; 210 when none defines it). */
 function snappyMs(): number {
-  const raw = getComputedStyle(document.documentElement).getPropertyValue('--cs-duration-snappy').trim();
+  const raw = getComputedStyle(document.documentElement)
+    .getPropertyValue('--cs-duration-snappy')
+    .trim();
   const value = Number.parseFloat(raw);
-  return Number.isFinite(value) ? (raw.endsWith('ms') ? value : raw.endsWith('s') ? value * 1000 : value) : 210;
+  return Number.isFinite(value)
+    ? raw.endsWith('ms')
+      ? value
+      : raw.endsWith('s')
+        ? value * 1000
+        : value
+    : 210;
 }
 
 type Common = Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'dir'> & {
@@ -46,15 +67,33 @@ export type ToggleGroupProps = Common & {
 
 /** A row of icon toggles in an inset track. Compose with ToggleGroupItem. It holds state only; a row of plain actions is a ButtonGroup. */
 export function ToggleGroup({
-  type = 'multiple', value, defaultValue, onValueChange, variant, radius, size, orientation = 'horizontal', disabled, className, children, ...props
+  type = 'multiple',
+  value,
+  defaultValue,
+  onValueChange,
+  variant,
+  radius,
+  size,
+  orientation = 'horizontal',
+  disabled,
+  className,
+  children,
+  ...props
 }: ToggleGroupProps): JSX.Element {
   const [current, setCurrent] = useControllableState<string | string[]>({
-    value, defaultValue: defaultValue ?? (type === 'single' ? '' : []), onChange: onValueChange,
+    value,
+    defaultValue: defaultValue ?? (type === 'single' ? '' : []),
+    onChange: onValueChange,
   });
   const ref = useRef<HTMLDivElement>(null);
   const single = type === 'single';
   // Single groups only: the on item's box, where the thumb is drawn once measured; null until then.
-  const box = useIndicator(ref, '[data-slot="toggle-group-item"]', '[data-slot="toggle-group-item"][data-state="on"]', current);
+  const box = useIndicator(
+    ref,
+    '[data-slot="toggle-group-item"]',
+    '[data-slot="toggle-group-item"][data-state="on"]',
+    current,
+  );
   // A pointer press flags the next change as a pointer move, which slides the thumb (data-moving on the group). A keyboard
   // press (arrows only move focus here; Space and Enter toggle) clears the flag. Multiple groups have no thumb: no moves.
   const [picked, setPicked] = useState(false);
@@ -66,7 +105,7 @@ export function ToggleGroup({
     setSeen({ current, single });
     if (picked) {
       setPicked(false);
-      if (single) setMoves(n => n + 1);
+      if (single) setMoves((n) => n + 1);
     }
   }
   // Each pointer move re-arms the guard: the thumb is done after its translate transition, or after snappy + 50 ms.
@@ -78,25 +117,68 @@ export function ToggleGroup({
   const look = variant ?? 'soft';
   const root = cn(toggleGroupVariants({ variant: look, orientation, radius }), className);
   const common = {
-    'data-variant': look, orientation, ...defined({ disabled }), className: root, ref,
-    onPointerDownCapture: () => setPicked(true), onKeyDownCapture: () => setPicked(false),
-    'data-moving': moves ? '' : undefined, ...props,
+    'data-variant': look,
+    orientation,
+    ...defined({ disabled }),
+    className: root,
+    ref,
+    onPointerDownCapture: () => setPicked(true),
+    onKeyDownCapture: () => setPicked(false),
+    'data-moving': moves ? '' : undefined,
+    ...props,
   };
   const thumb = single && box && (
     <span
       aria-hidden
-      onTransitionEnd={e => { if (e.target === e.currentTarget && e.propertyName === 'translate') setMoves(0); }}
+      onTransitionEnd={(e) => {
+        if (e.target === e.currentTarget && e.propertyName === 'translate') setMoves(0);
+      }}
       className={toggleGroupThumb()}
-      style={cssVars({ '--thumb-x': `${box.x}px`, '--thumb-y': `${box.y}px`, '--thumb-w': `${box.w}px`, '--thumb-h': `${box.h}px`, '--thumb-r': box.r })}
+      style={cssVars({
+        '--thumb-x': `${box.x}px`,
+        '--thumb-y': `${box.y}px`,
+        '--thumb-w': `${box.w}px`,
+        '--thumb-h': `${box.h}px`,
+        '--thumb-r': box.r,
+      })}
     />
   );
   const itemCtx = useMemo(() => ({ size, current }), [size, current]);
-  const items = <ItemCtx.Provider value={itemCtx}>{thumb}{children}</ItemCtx.Provider>;
+  const items = (
+    <ItemCtx.Provider value={itemCtx}>
+      {thumb}
+      {children}
+    </ItemCtx.Provider>
+  );
   if (single) {
     // Radix lets the on item turn off (value ''); a single group keeps one item on.
-    return <G.Root data-slot="toggle-group" role="group" type="single" value={typeof current === 'string' ? current : ''} onValueChange={(v: string) => { if (v !== '') setCurrent(v); }} {...common}>{items}</G.Root>;
+    return (
+      <G.Root
+        data-slot="toggle-group"
+        role="group"
+        type="single"
+        value={typeof current === 'string' ? current : ''}
+        onValueChange={(v: string) => {
+          if (v !== '') setCurrent(v);
+        }}
+        {...common}
+      >
+        {items}
+      </G.Root>
+    );
   }
-  return <G.Root data-slot="toggle-group" role="group" type="multiple" value={Array.isArray(current) ? current : []} onValueChange={(v: string[]) => setCurrent(v)} {...common}>{items}</G.Root>;
+  return (
+    <G.Root
+      data-slot="toggle-group"
+      role="group"
+      type="multiple"
+      value={Array.isArray(current) ? current : []}
+      onValueChange={(v: string[]) => setCurrent(v)}
+      {...common}
+    >
+      {items}
+    </G.Root>
+  );
 }
 
 export interface ToggleGroupItemProps extends ComponentProps<typeof G.Item> {
@@ -106,7 +188,14 @@ export interface ToggleGroupItemProps extends ComponentProps<typeof G.Item> {
   label?: string;
 }
 
-export function ToggleGroupItem({ icon, label, value, className, children, ...props }: ToggleGroupItemProps): JSX.Element {
+export function ToggleGroupItem({
+  icon,
+  label,
+  value,
+  className,
+  children,
+  ...props
+}: ToggleGroupItemProps): JSX.Element {
   const look = useContext(ItemCtx);
   const on = Array.isArray(look.current) ? look.current.includes(value) : look.current === value;
   const item = (
@@ -119,7 +208,15 @@ export function ToggleGroupItem({ icon, label, value, className, children, ...pr
       className={cn(toggleGroupItem({ size: look.size }), className)}
       {...props}
     >
-      {icon !== null && icon !== undefined && <span data-slot="toggle-group-icon" aria-hidden className="inline-grid size-icon-sm place-items-center [&_svg]:size-icon-sm">{icon}</span>}
+      {icon !== null && icon !== undefined && (
+        <span
+          data-slot="toggle-group-icon"
+          aria-hidden
+          className="inline-grid size-icon-sm place-items-center [&_svg]:size-icon-sm"
+        >
+          {icon}
+        </span>
+      )}
       {children}
     </G.Item>
   );

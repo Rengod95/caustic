@@ -23,15 +23,15 @@ export function ApprovalInChat() {
             Run <code className="font-mono text-code">pnpm install</code>?
           </span>
           <div className="flex justify-end gap-8">
-            <Button
-              glow
-              tone="neutral"
-              variant="solid"
-              onClick={() => setDecision('approved')}
-            >
+            <Button glow tone="neutral" variant="solid" onClick={() => setDecision('approved')}>
               Approve
             </Button>
-            <button className="rounded-md px-12 py-6 text-body text-text" onClick={() => setDecision('denied')}>Deny</button>
+            <button
+              className="rounded-md px-12 py-6 text-body text-text"
+              onClick={() => setDecision('denied')}
+            >
+              Deny
+            </button>
           </div>
         </div>
       </div>

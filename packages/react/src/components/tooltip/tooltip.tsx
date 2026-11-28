@@ -7,7 +7,10 @@ import { defined } from '../../lib/defined.ts';
 import { Kbd } from '../kbd/kbd.tsx';
 import { tooltipArrow, tooltipVariants } from './tooltip.variants.ts';
 
-export interface TooltipProps extends Omit<ComponentProps<typeof T.Content>, 'content' | 'children'> {
+export interface TooltipProps extends Omit<
+  ComponentProps<typeof T.Content>,
+  'content' | 'children'
+> {
   /** The text. */
   content: ReactNode;
   /** Chord shown in a Kbd after the text, e.g. ⌘Z. */
@@ -35,9 +38,22 @@ export interface TooltipProps extends Omit<ComponentProps<typeof T.Content>, 'co
 
 /** Inverse ink bubble that names an icon-only control. Wraps its trigger; never interactive. */
 export function Tooltip({
-  content, shortcut, side = 'top', align = 'center', arrow = false, sideOffset = arrow ? 10 : 6, delayDuration = 250, skipDelayDuration = 300,
-  open, defaultOpen = false, onOpenChange, inline = false, size,
-  className, children, ...props
+  content,
+  shortcut,
+  side = 'top',
+  align = 'center',
+  arrow = false,
+  sideOffset = arrow ? 10 : 6,
+  delayDuration = 250,
+  skipDelayDuration = 300,
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  inline = false,
+  size,
+  className,
+  children,
+  ...props
 }: TooltipProps): JSX.Element {
   const bubble = (
     <T.Content
@@ -50,14 +66,27 @@ export function Tooltip({
     >
       {content}
       {/* The chord steps down to the caption role so the name leads (owner 2026-10-28). The 2.0 palette has no inverse plate, so it sits as text. */}
-      {shortcut ? <Kbd data-slot="tooltip-shortcut" className="bg-transparent text-caption font-semibold text-text-inverse shadow-none">{shortcut}</Kbd> : null}
-      {arrow ? <T.Arrow asChild width={8} height={8}><span data-slot="tooltip-arrow" className={tooltipArrow()} /></T.Arrow> : null}
+      {shortcut ? (
+        <Kbd
+          data-slot="tooltip-shortcut"
+          className="bg-transparent text-caption font-semibold text-text-inverse shadow-none"
+        >
+          {shortcut}
+        </Kbd>
+      ) : null}
+      {arrow ? (
+        <T.Arrow asChild width={8} height={8}>
+          <span data-slot="tooltip-arrow" className={tooltipArrow()} />
+        </T.Arrow>
+      ) : null}
     </T.Content>
   );
   return (
     <T.Provider delayDuration={delayDuration} skipDelayDuration={skipDelayDuration}>
       <T.Root {...defined({ open, defaultOpen, onOpenChange })} delayDuration={delayDuration}>
-        <T.Trigger asChild data-slot="tooltip-trigger">{children}</T.Trigger>
+        <T.Trigger asChild data-slot="tooltip-trigger">
+          {children}
+        </T.Trigger>
         {inline ? bubble : <T.Portal>{bubble}</T.Portal>}
       </T.Root>
     </T.Provider>

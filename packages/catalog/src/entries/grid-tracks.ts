@@ -2,7 +2,8 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'grid-tracks',
-  intent: 'Edit the columns or rows of a grid layout: one row per track with a size and unit (fr, px, Auto), plus remove and a footer slot for an add Button.',
+  intent:
+    'Edit the columns or rows of a grid layout: one row per track with a size and unit (fr, px, Auto), plus remove and a footer slot for an add Button.',
   roles: ['property.editor', 'collection.list'],
   placement: ['inspector'],
   keywords: ['grid columns', 'grid rows', 'css grid', 'track sizes', 'fr units', 'layout grid'],
@@ -32,15 +33,21 @@ export const entry: CatalogEntryInput = defineEntry({
     tracks: 'Controlled tracks. size is null for auto.',
     defaultTracks: 'Uncontrolled initial tracks; unset starts as 1fr, 240px, Auto.',
     heading: 'Optional heading above the list.',
-    footer: 'Layout space under the list for your own action, such as a Button "Add column". The component draws no add action.',
-    trackLabel: 'aria-label of the size field of track index (1-based), e.g. n => "Track " + n. Required; no built-in default.',
-    unitLabel: 'aria-label of the unit switch of track index (1-based), e.g. "Track 1 unit". Required; no built-in default.',
-    removeLabel: 'aria-label of the remove button of track index (1-based), e.g. "Remove track 1". Required; no built-in default.',
-    autoLabel: 'Text of the Auto unit item and the placeholder of an auto track (e.g. "Auto"). Required; no built-in default.',
+    footer:
+      'Layout space under the list for your own action, such as a Button "Add column". The component draws no add action.',
+    trackLabel:
+      'aria-label of the size field of track index (1-based), e.g. n => "Track " + n. Required; no built-in default.',
+    unitLabel:
+      'aria-label of the unit switch of track index (1-based), e.g. "Track 1 unit". Required; no built-in default.',
+    removeLabel:
+      'aria-label of the remove button of track index (1-based), e.g. "Remove track 1". Required; no built-in default.',
+    autoLabel:
+      'Text of the Auto unit item and the placeholder of an auto track (e.g. "Auto"). Required; no built-in default.',
     disabled: 'Disables the list and its controls.',
     size: 'Row, field and unit switch height 24, 28, 32, 40 (items 20, 24, 28, 32). The field and item type, the insets and the gaps step together. The remove IconButton is xs, or sm at lg.',
   },
   events: {
-    onTracksChange: 'a size is committed, a unit is chosen or a track is removed. An added track comes from your footer Button.',
+    onTracksChange:
+      'a size is committed, a unit is chosen or a track is removed. An added track comes from your footer Button.',
   },
 });

@@ -14,40 +14,63 @@ const MODES = ['light', 'dark'];
 
 /* ── Color math (OKLCH → sRGB, CSS Color 4 chroma-reduction gamut map) ── */
 function oklchToLinear(L, C, h) {
-  const a = C * Math.cos(h * Math.PI / 180), b = C * Math.sin(h * Math.PI / 180);
+  const a = C * Math.cos((h * Math.PI) / 180),
+    b = C * Math.sin((h * Math.PI) / 180);
   const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
   const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
-  const s = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3;
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
   return [
     4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
     -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-    -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
   ];
 }
-const inGamut = rgb => rgb.every(v => v >= -1e-4 && v <= 1 + 1e-4);
-const enc = v => { v = Math.min(1, Math.max(0, v)); return v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055; };
-const dec = v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+const inGamut = (rgb) => rgb.every((v) => v >= -1e-4 && v <= 1 + 1e-4);
+const enc = (v) => {
+  v = Math.min(1, Math.max(0, v));
+  return v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055;
+};
+const dec = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
 // Browsers differ on out-of-gamut OKLCH: CSS Color 4 reduces chroma, Chromium clips each channel.
 // Contrast is checked under both, so a pair passes however it is rendered.
 let GAMUT = 'map';
 function toSrgb(L, C, h) {
   let rgb = oklchToLinear(L, C, h);
   if (GAMUT === 'map' && !inGamut(rgb)) {
-    let lo = 0, hi = C;
-    for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; if (inGamut(oklchToLinear(L, mid, h))) lo = mid; else hi = mid; }
+    let lo = 0,
+      hi = C;
+    for (let i = 0; i < 24; i++) {
+      const mid = (lo + hi) / 2;
+      if (inGamut(oklchToLinear(L, mid, h))) lo = mid;
+      else hi = mid;
+    }
     rgb = oklchToLinear(L, lo, h);
   }
   return rgb.map(enc); // gamma-encoded 0..1
 }
-const lum = srgb => { const [r, g, b] = srgb.map(dec); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].toSorted((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const lum = (srgb) => {
+  const [r, g, b] = srgb.map(dec);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const ratio = (a, b) => {
+  const [x, y] = [lum(a), lum(b)].toSorted((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+};
 // Browsers blend CSS colours in gamma-encoded sRGB, so alpha layers are mixed there.
 const over = (fg, a, bg) => fg.map((v, i) => v * a + bg[i] * (1 - a));
-const hex = srgb => '#' + srgb.map(v => Math.round(Math.min(1, Math.max(0, v)) * 255).toString(16).padStart(2, '0')).join('');
+const hex = (srgb) =>
+  '#' +
+  srgb
+    .map((v) =>
+      Math.round(Math.min(1, Math.max(0, v)) * 255)
+        .toString(16)
+        .padStart(2, '0'),
+    )
+    .join('');
 
 /* ── Primitive lookup ── a spec is "<primitive>" or "<primitive>/<alpha>"; white and black are fixed. */
-const r4 = n => +n.toFixed(4);
-const parse = spec => {
+const r4 = (n) => +n.toFixed(4);
+const parse = (spec) => {
   const [name, a] = spec.split('/');
   return { name, alpha: a === undefined ? 1 : +a };
 };
@@ -59,36 +82,50 @@ function primitive(spec) {
   if (!c) throw new Error(`unknown primitive ${name}`);
   return c;
 }
-const oklch = ([L, C, h], alpha = 1) => `oklch(${r4(L)} ${r4(C)} ${r4(h)}${alpha < 1 ? ` / ${alpha}` : ''})`;
+const oklch = ([L, C, h], alpha = 1) =>
+  `oklch(${r4(L)} ${r4(C)} ${r4(h)}${alpha < 1 ? ` / ${alpha}` : ''})`;
 /** The primitive spec a semantic token points at in a theme. */
 function specOf(theme, name) {
   const spec = T.themes[theme][name];
   if (spec === undefined) throw new Error(`${theme}: unknown semantic color ${name}`);
   return spec;
 }
-const oklchSpec = (theme, spec) => { const p = parse(spec); return oklch(primitive(spec), p.alpha); };
-const kebab = s => String(s).replace(/\./g, '-');
+const oklchSpec = (theme, spec) => {
+  const p = parse(spec);
+  return oklch(primitive(spec), p.alpha);
+};
+const kebab = (s) => String(s).replace(/\./g, '-');
 
 // Every spec must resolve in both themes before anything is emitted.
-for (const theme of MODES) for (const name of Object.keys(T.themes[theme])) primitive(specOf(theme, name));
-for (const name of Object.keys(T.themes.light)) if (!(name in T.themes.dark)) throw new Error(`dark is missing ${name}`);
-for (const name of Object.keys(T.themes.dark)) if (!(name in T.themes.light)) throw new Error(`light is missing ${name}`);
+for (const theme of MODES)
+  for (const name of Object.keys(T.themes[theme])) primitive(specOf(theme, name));
+for (const name of Object.keys(T.themes.light))
+  if (!(name in T.themes.dark)) throw new Error(`dark is missing ${name}`);
+for (const name of Object.keys(T.themes.dark))
+  if (!(name in T.themes.light)) throw new Error(`light is missing ${name}`);
 
 /* ── Step order (FOUNDATION.md, Primitive): the lighter the shade, the smaller the number. Gray and every hue must fall
    in lightness strictly as the step rises, so `<name>-<next>` is always darker than `<name>-<step>`. */
 const rampOrderErrors = [];
 const rampOrder = (name, steps) => {
-  const sorted = Object.entries(steps).map(([s, L]) => [Number(s), L]).toSorted((a, b) => a[0] - b[0]);
+  const sorted = Object.entries(steps)
+    .map(([s, L]) => [Number(s), L])
+    .toSorted((a, b) => a[0] - b[0]);
   for (let i = 1; i < sorted.length; i++) {
-    const [s0, L0] = sorted[i - 1], [s1, L1] = sorted[i];
-    if (L1 >= L0) rampOrderErrors.push(`${name}-${s1} (L ${L1}) is not darker than ${name}-${s0} (L ${L0})`);
+    const [s0, L0] = sorted[i - 1],
+      [s1, L1] = sorted[i];
+    if (L1 >= L0)
+      rampOrderErrors.push(`${name}-${s1} (L ${L1}) is not darker than ${name}-${s0} (L ${L0})`);
   }
 };
-for (const [name, [, steps]] of Object.entries(T.hues)) rampOrder(name, Object.fromEntries(Object.entries(steps).map(([s, [L]]) => [s, L])));
+for (const [name, [, steps]] of Object.entries(T.hues))
+  rampOrder(name, Object.fromEntries(Object.entries(steps).map(([s, [L]]) => [s, L])));
 rampOrder('gray', T.gray);
 if (rampOrderErrors.length) {
   for (const e of rampOrderErrors) console.error(`ramp order: ${e}`);
-  console.error(`${rampOrderErrors.length} ramp step(s) out of order in tokens.mjs (gray and hues).`);
+  console.error(
+    `${rampOrderErrors.length} ramp step(s) out of order in tokens.mjs (gray and hues).`,
+  );
   process.exit(1);
 }
 
@@ -102,7 +139,10 @@ function layer(theme, expr) {
   const parts = expr.split('@');
   const base = resolveRgb(theme, parts[parts.length - 1]);
   let rgb = base.alpha < 1 ? over(base.rgb, base.alpha, resolveRgb(theme, 'bg').rgb) : base.rgb;
-  for (let i = parts.length - 2; i >= 0; i--) { const top = resolveRgb(theme, parts[i]); rgb = over(top.rgb, top.alpha, rgb); }
+  for (let i = parts.length - 2; i >= 0; i--) {
+    const top = resolveRgb(theme, parts[i]);
+    rgb = over(top.rgb, top.alpha, rgb);
+  }
   return rgb;
 }
 /* Surface-relative opaque fills: there are no translucent backgrounds. The interaction fills are authored as alpha in
@@ -112,15 +152,23 @@ function layer(theme, expr) {
    inside a raised card is the hover-over-raised colour, opaque. */
 const FILLS = ['fill-hover', 'fill-pressed', 'fill-selected'];
 const UNDER = {
-  bg: ['bg-bg'], 'bg-sunken': ['bg-bg-sunken'], surface: ['bg-surface'], 'surface-muted': ['bg-surface-muted'],
-  'surface-raised': ['bg-surface-raised', 'glass', 'glass-thick'], 'surface-inverse': [],
+  bg: ['bg-bg'],
+  'bg-sunken': ['bg-bg-sunken'],
+  surface: ['bg-surface'],
+  'surface-muted': ['bg-surface-muted'],
+  'surface-raised': ['bg-surface-raised', 'glass', 'glass-thick'],
+  'surface-inverse': [],
   // surface-inverse: the selected item (the selected utility re-points the fills itself; no static class)
 };
 const onVar = (f, u) => `${P}-color-${kebab(f)}--on-${kebab(u)}`;
 // Over the inverted selection the fill direction flips too: it reads the dark theme's fill (paper alpha) on the ink.
 const opaqueOver = (theme, f, u) => {
-  const rgb = u === 'surface-inverse' ? (fd => over(fd.rgb, fd.alpha, layer(theme, u)))(resolveRgb('dark', f)) : layer(theme, `${f}@${u}`);
-  const [r, g, b] = rgb.map(x => Math.round(Math.min(1, Math.max(0, x)) * 255)); return `rgb(${r} ${g} ${b})`;
+  const rgb =
+    u === 'surface-inverse'
+      ? ((fd) => over(fd.rgb, fd.alpha, layer(theme, u)))(resolveRgb('dark', f))
+      : layer(theme, `${f}@${u}`);
+  const [r, g, b] = rgb.map((x) => Math.round(Math.min(1, Math.max(0, x)) * 255));
+  return `rgb(${r} ${g} ${b})`;
 };
 
 const results = [];
@@ -138,70 +186,124 @@ for (const theme of MODES) {
     GAMUT = 'map';
     // level 'warn': a design-over-contrast pair; reported, never failing. 'warn:<mode>[,<mode>]' waives
     // only those modes.
-    const warn = level === 'warn' || (typeof level === 'string' && level.startsWith('warn:') && level.slice(5).split(',').includes(theme));
+    const warn =
+      level === 'warn' ||
+      (typeof level === 'string' &&
+        level.startsWith('warn:') &&
+        level.slice(5).split(',').includes(theme));
     const pass = worst >= min;
     if (!pass && !warn) failures++;
-    results.push({ theme, fg, bg, min, ratio: +worst.toFixed(2), pass, warn, note, sweep: false, worstHue: null });
+    results.push({
+      theme,
+      fg,
+      bg,
+      min,
+      ratio: +worst.toFixed(2),
+      pass,
+      warn,
+      note,
+      sweep: false,
+      worstHue: null,
+    });
   }
 }
 
 /* ── Report ── */
 const pad = (s, n) => String(s).padEnd(n);
-for (const r of results.filter(res => !res.pass || process.argv.includes('--verbose')))
-  console.log(`${!r.pass && r.warn ? 'WARN' : r.pass ? 'ok  ' : 'FAIL'} ${pad(r.theme, 6)} ${pad(r.fg, 22)} on ${pad(r.bg, 34)} ${r.ratio.toFixed(2).padStart(6)} ≥ ${r.min}`);
-console.log(`contrast: ${results.length - failures}/${results.length} rules pass (${results.filter(r => r.warn && !r.pass).length} design-over-contrast warnings) across ${MODES.length} themes (${Object.keys(T.primitives).length} primitives, ${Object.keys(T.themes.light).length} semantic colors)`);
-if (failures) { console.error(`${failures} contrast rule(s) failed.`); process.exit(1); }
+for (const r of results.filter((res) => !res.pass || process.argv.includes('--verbose')))
+  console.log(
+    `${!r.pass && r.warn ? 'WARN' : r.pass ? 'ok  ' : 'FAIL'} ${pad(r.theme, 6)} ${pad(r.fg, 22)} on ${pad(r.bg, 34)} ${r.ratio.toFixed(2).padStart(6)} ≥ ${r.min}`,
+  );
+console.log(
+  `contrast: ${results.length - failures}/${results.length} rules pass (${results.filter((r) => r.warn && !r.pass).length} design-over-contrast warnings) across ${MODES.length} themes (${Object.keys(T.primitives).length} primitives, ${Object.keys(T.themes.light).length} semantic colors)`,
+);
+if (failures) {
+  console.error(`${failures} contrast rule(s) failed.`);
+  process.exit(1);
+}
 if (checkOnly) process.exit(0);
 
 /* ── Motion ── a spring is a CSS linear() curve and a settle time, so `ease-spring duration-spring` always pair. */
 const LOOPS = new Set(['spin', 'indeterminate', 'orb', 'shimmer', 'slide', 'scan', 'agent']);
-const UI_DURATIONS = Object.keys(T.motion.duration).filter(k => !LOOPS.has(k));
+const UI_DURATIONS = Object.keys(T.motion.duration).filter((k) => !LOOPS.has(k));
 /** A damped spring (mass 1, ω0 = √stiffness, ζ = damping) from rest to a unit step: its linear() easing and settle time. */
 function springCurve({ stiffness, damping: z }) {
   const w = Math.sqrt(stiffness);
-  const x = t => {
-    if (z < 1) { const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)); }
+  const x = (t) => {
+    if (z < 1) {
+      const wd = w * Math.sqrt(1 - z * z);
+      return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + ((z * w) / wd) * Math.sin(wd * t));
+    }
     if (z === 1) return 1 - Math.exp(-w * t) * (1 + w * t);
-    const wr = w * Math.sqrt(z * z - 1); return 1 - Math.exp(-z * w * t) * (Math.cosh(wr * t) + (z * w / wr) * Math.sinh(wr * t));
+    const wr = w * Math.sqrt(z * z - 1);
+    return 1 - Math.exp(-z * w * t) * (Math.cosh(wr * t) + ((z * w) / wr) * Math.sinh(wr * t));
   };
   // Settle: the first ms after which |x - 1| stays under 0.005, rounded up to 10 ms.
   let last = 0;
   for (let ms = 0; ms <= 10000; ms++) if (Math.abs(x(ms / 1000) - 1) >= 0.005) last = ms;
   const settle = Math.ceil((last + 1) / 10) * 10;
   const N = 40;
-  const pts = Array.from({ length: N + 1 }, (_, i) => (i === N ? 1 : +x((i * settle) / N / 1000).toFixed(4)));
+  const pts = Array.from({ length: N + 1 }, (_, i) =>
+    i === N ? 1 : +x((i * settle) / N / 1000).toFixed(4),
+  );
   return { ms: settle, easing: `linear(${pts.join(', ')})`, points: pts.length };
 }
-const SPRINGS = Object.fromEntries(Object.entries(T.motion.spring).map(([k, s]) => [k, springCurve(s)]));
-for (const [k, s] of Object.entries(SPRINGS)) console.log(`spring ${k}: settle ${s.ms} ms, linear() ${s.points} points, ${s.easing.length} chars`);
+const SPRINGS = Object.fromEntries(
+  Object.entries(T.motion.spring).map(([k, s]) => [k, springCurve(s)]),
+);
+for (const [k, s] of Object.entries(SPRINGS))
+  console.log(
+    `spring ${k}: settle ${s.ms} ms, linear() ${s.points} points, ${s.easing.length} chars`,
+  );
 
 /* ── Emit CSS ── */
 const v = (name, value) => `  --${P}-${name}: ${value};`;
 const root = [];
-root.push(`  /* ${T.meta.name} ${T.meta.version} — generated by packages/tokens/src/build.mjs. Do not edit. */`);
+root.push(
+  `  /* ${T.meta.name} ${T.meta.version} — generated by packages/tokens/src/build.mjs. Do not edit. */`,
+);
 root.push('', '  /* primitives: gray, hues and alpha (theme-free) */');
 for (const [name, c] of Object.entries(T.primitives)) root.push(v(name, oklch(c)));
-for (const a of T.alphaSteps) { root.push(v(`black-a${a}`, oklch(a === 50 ? [0, 0, 0] : T.primitives['gray-900'], a / 100))); root.push(v(`white-a${a}`, oklch([1, 0, 0], a / 100))); }
+for (const a of T.alphaSteps) {
+  root.push(v(`black-a${a}`, oklch(a === 50 ? [0, 0, 0] : T.primitives['gray-900'], a / 100)));
+  root.push(v(`white-a${a}`, oklch([1, 0, 0], a / 100)));
+}
 const SPECTRUM = ['purple', 'cobalt', 'teal'];
-const inkMix = pct => (pct === 100 ? `var(--${P}-color-text-inverse)` : `color-mix(in oklab, var(--${P}-color-text-inverse) ${pct}%, var(--${P}-color-surface-inverse))`);
-const stop = i => `var(--${P}-color-category-${SPECTRUM[i - 1]})`;
-root.push(v('spectrum-conic', `conic-gradient(from var(--${P}-spin, 0deg), ${stop(1)}, ${stop(2)}, ${stop(3)}, ${stop(1)})`));
-root.push(v('spectrum-linear', `linear-gradient(90deg, ${stop(1)}, ${stop(2)}, ${stop(3)}, ${stop(1)})`));
+const inkMix = (pct) =>
+  pct === 100
+    ? `var(--${P}-color-text-inverse)`
+    : `color-mix(in oklab, var(--${P}-color-text-inverse) ${pct}%, var(--${P}-color-surface-inverse))`;
+const stop = (i) => `var(--${P}-color-category-${SPECTRUM[i - 1]})`;
+root.push(
+  v(
+    'spectrum-conic',
+    `conic-gradient(from var(--${P}-spin, 0deg), ${stop(1)}, ${stop(2)}, ${stop(3)}, ${stop(1)})`,
+  ),
+);
+root.push(
+  v('spectrum-linear', `linear-gradient(90deg, ${stop(1)}, ${stop(2)}, ${stop(3)}, ${stop(1)})`),
+);
 
 root.push('', '  /* space */');
 for (const [k, px] of Object.entries(T.space)) root.push(v(`space-${k}`, `${px}px`));
 for (const [k, px] of Object.entries(T.spaceSemantic)) root.push(v(k, `${px}px`));
 for (const [k, px] of Object.entries(T.stroke)) root.push(v(`stroke-${k}`, `${px}px`));
 root.push('', '  /* inset (container padding) */');
-for (const [k, [y, x]] of Object.entries(T.inset)) { root.push(v(`inset-${k}`, `${y}px ${x}px`)); root.push(v(`inset-${k}-y`, `${y}px`)); root.push(v(`inset-${k}-x`, `${x}px`)); }
+for (const [k, [y, x]] of Object.entries(T.inset)) {
+  root.push(v(`inset-${k}`, `${y}px ${x}px`));
+  root.push(v(`inset-${k}-y`, `${y}px`));
+  root.push(v(`inset-${k}-x`, `${x}px`));
+}
 root.push('', '  /* radius */');
 for (const [k, px] of Object.entries(T.radius)) root.push(v(`radius-${k}`, `${px}px`));
 root.push('', '  /* size */');
 for (const [k, px] of Object.entries(T.size.control)) root.push(v(`control-${k}`, `${px}px`));
 for (const [k, px] of Object.entries(T.size.field)) root.push(v(`field-${k}`, `${px}px`));
 // The compact steps also exist as fixed sizes (they do not follow density): a 22px badge is 22px everywhere.
-for (const [k, px] of Object.entries(T.size['control-compact'])) root.push(v(`control-compact-${k}`, `${px}px`));
-for (const [k, px] of Object.entries(T.size['field-compact'])) root.push(v(`field-compact-${k}`, `${px}px`));
+for (const [k, px] of Object.entries(T.size['control-compact']))
+  root.push(v(`control-compact-${k}`, `${px}px`));
+for (const [k, px] of Object.entries(T.size['field-compact']))
+  root.push(v(`field-compact-${k}`, `${px}px`));
 for (const [k, px] of Object.entries(T.size.component)) root.push(v(`size-${k}`, `${px}px`));
 for (const [k, px] of Object.entries(T.size.icon)) root.push(v(`icon-${k}`, `${px}px`));
 for (const [k, px] of Object.entries(T.size.row)) root.push(v(`row-${k}`, `${px}px`));
@@ -226,24 +328,36 @@ for (const [k, n] of Object.entries(T.z)) root.push(v(`z-${k}`, n));
 root.push('', '  /* studio shell */');
 for (const [k, px] of Object.entries(T.studio)) root.push(v(`studio-${k}`, `${px}px`));
 
-const themeBlock = theme => {
+const themeBlock = (theme) => {
   const out = [];
   out.push('  /* agent spectrum: three category hues */');
-  for (const i of [1, 2, 3]) out.push(v(`spectrum-${i}`, `var(--${P}-color-category-${SPECTRUM[i - 1]})`));
+  for (const i of [1, 2, 3])
+    out.push(v(`spectrum-${i}`, `var(--${P}-color-category-${SPECTRUM[i - 1]})`));
   out.push(`  /* semantic: ${theme} */`);
-  for (const [name, spec] of Object.entries(T.themes[theme])) out.push(v(`color-${kebab(name)}`, FILLS.includes(name) ? `var(--${onVar(name, 'bg')})` : oklchSpec(theme, spec)));
+  for (const [name, spec] of Object.entries(T.themes[theme]))
+    out.push(
+      v(
+        `color-${kebab(name)}`,
+        FILLS.includes(name) ? `var(--${onVar(name, 'bg')})` : oklchSpec(theme, spec),
+      ),
+    );
   // A tint of the current text colour, for a control that sits on any face (a chip's remove button): alpha lives here.
-  out.push(v('color-tint-hover', 'color-mix(in oklab, currentColor 12%, transparent)'), v('color-tint-pressed', 'color-mix(in oklab, currentColor 20%, transparent)'));
+  out.push(
+    v('color-tint-hover', 'color-mix(in oklab, currentColor 12%, transparent)'),
+    v('color-tint-pressed', 'color-mix(in oklab, currentColor 20%, transparent)'),
+  );
   out.push('  /* opaque interaction fills over each surface (see FILLS) */');
-  for (const f of FILLS) for (const u of Object.keys(UNDER)) out.push(`  --${onVar(f, u)}: ${opaqueOver(theme, f, u)};`);
+  for (const f of FILLS)
+    for (const u of Object.keys(UNDER)) out.push(`  --${onVar(f, u)}: ${opaqueOver(theme, f, u)};`);
   for (const [k, s] of Object.entries(T.elevation[theme])) out.push(v(`elevation-${k}`, s));
   // A focused text field keeps its resting border hairline; the fill change (a well on a white field, the surface
   // on a grey one) is the focus cue, with no heavy edge.
   out.push(v('focus-field', `inset 0 0 0 1px var(--${P}-color-border)`));
-  out.push(v('focus', `0 0 0 1px var(--${P}-color-surface), 0 0 0 3px var(--${P}-color-focus-ring)`));
+  out.push(
+    v('focus', `0 0 0 1px var(--${P}-color-surface), 0 0 0 3px var(--${P}-color-focus-ring)`),
+  );
   return out.join('\n');
 };
-
 
 // Corner smoothing: progressive enhancement. Where CSS corner-shape exists (Chromium 139+), base.css turns
 // rounded corners into squircles. A squircle corner bulges toward the box corner, so it reads smaller than a
@@ -256,8 +370,12 @@ const themeBlock = theme => {
 const CORNER_SCALE = 1.2;
 const CORNER_SCALE_FALLBACK = +(CORNER_SCALE * 0.57).toFixed(3);
 const cornerScaled = [
-  ...Object.entries(T.radius).filter(([k]) => k !== 'none' && k !== 'full').map(([k, px]) => v(`radius-${k}`, `calc(${px}px * var(--${P}-corner-scale))`)),
-  ...Object.entries(T.studio).filter(([k]) => k.includes('radius')).map(([k, px]) => v(`studio-${k}`, `calc(${px}px * var(--${P}-corner-scale))`)),
+  ...Object.entries(T.radius)
+    .filter(([k]) => k !== 'none' && k !== 'full')
+    .map(([k, px]) => v(`radius-${k}`, `calc(${px}px * var(--${P}-corner-scale))`)),
+  ...Object.entries(T.studio)
+    .filter(([k]) => k.includes('radius'))
+    .map(([k, px]) => v(`studio-${k}`, `calc(${px}px * var(--${P}-corner-scale))`)),
 ].join('\n');
 
 // Korean tracking per role: mono keeps its grid, `except` wins, otherwise the first size step the role reaches.
@@ -266,19 +384,45 @@ const hangulTracking = ([fam, sz, , , tr], k) => {
   if (k in T.hangul.except) return T.hangul.except[k];
   return T.hangul.tracking.find(([from]) => sz >= from)[1];
 };
-const trackingDecls = fn => Object.entries(T.type).flatMap(([k, t]) => [v(`text-${k}-tracking`, `${fn(t, k)}em`), `  --text-${k}--letter-spacing: var(--${P}-text-${k}-tracking);`]).join('\n');
+const trackingDecls = (fn) =>
+  Object.entries(T.type)
+    .flatMap(([k, t]) => [
+      v(`text-${k}-tracking`, `${fn(t, k)}em`),
+      `  --text-${k}--letter-spacing: var(--${P}-text-${k}-tracking);`,
+    ])
+    .join('\n');
 // Korean weight per role (hangul.heavier): ui roles at or above `from` px swap weight; returns the default weight otherwise.
-const hangulWeight = ([fam, sz, , w]) => (fam === 'ui' && sz >= T.hangul.heavier.from && T.hangul.heavier.weights[w]) || w;
+const hangulWeight = ([fam, sz, , w]) =>
+  (fam === 'ui' && sz >= T.hangul.heavier.from && T.hangul.heavier.weights[w]) || w;
 // Roles whose weight differs between the two blocks re-declare the font shorthand and the Tailwind weight twin.
-const weightDecls = fn => Object.entries(T.type).filter(([, t]) => hangulWeight(t) !== t[3]).flatMap(([k, t]) => {
-  const [fam, sz, lh] = t;
-  return [v(`text-${k}`, `${fn(t)} ${sz}px/${lh}px var(--${P}-font-${fam})`), `  --text-${k}--font-weight: ${fn(t)};`];
-}).join('\n');
-const fillDecls = u => FILLS.flatMap(f => [`--${P}-color-${kebab(f)}`, `--color-${kebab(f)}`].map(k => `  ${k}: var(--${onVar(f, u)});`));
-const SURFACE_RULE = Object.entries(UNDER).filter(([, classes]) => classes.length).map(([u, classes]) => {
-  const decl = FILLS.flatMap(f => [`--${P}-color-${kebab(f)}`, `--color-${kebab(f)}`].map(k => `  ${k}: var(--${onVar(f, u)});`));
-  return `:where(${classes.map(c => `[class~="${c}"]`).join(', ')}) {\n${decl.join('\n')}\n}`;
-}).join('\n');
+const weightDecls = (fn) =>
+  Object.entries(T.type)
+    .filter(([, t]) => hangulWeight(t) !== t[3])
+    .flatMap(([k, t]) => {
+      const [fam, sz, lh] = t;
+      return [
+        v(`text-${k}`, `${fn(t)} ${sz}px/${lh}px var(--${P}-font-${fam})`),
+        `  --text-${k}--font-weight: ${fn(t)};`,
+      ];
+    })
+    .join('\n');
+const fillDecls = (u) =>
+  FILLS.flatMap((f) =>
+    [`--${P}-color-${kebab(f)}`, `--color-${kebab(f)}`].map(
+      (k) => `  ${k}: var(--${onVar(f, u)});`,
+    ),
+  );
+const SURFACE_RULE = Object.entries(UNDER)
+  .filter(([, classes]) => classes.length)
+  .map(([u, classes]) => {
+    const decl = FILLS.flatMap((f) =>
+      [`--${P}-color-${kebab(f)}`, `--color-${kebab(f)}`].map(
+        (k) => `  ${k}: var(--${onVar(f, u)});`,
+      ),
+    );
+    return `:where(${classes.map((c) => `[class~="${c}"]`).join(', ')}) {\n${decl.join('\n')}\n}`;
+  })
+  .join('\n');
 
 const css = `/* ${T.meta.name} foundation ${T.meta.version} — tokens. Generated; edit packages/tokens/src/tokens.mjs, then run pnpm tokens. */
 @property --${P}-spin { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
@@ -319,14 +463,22 @@ ${themeBlock('dark')}
 }
 
 :root[data-density="compact"] {
-${Object.entries(T.size['control-compact']).map(([k, px]) => v(`control-${k}`, `${px}px`)).join('\n')}
-${Object.entries(T.size['field-compact']).map(([k, px]) => v(`field-${k}`, `${px}px`)).join('\n')}
+${Object.entries(T.size['control-compact'])
+  .map(([k, px]) => v(`control-${k}`, `${px}px`))
+  .join('\n')}
+${Object.entries(T.size['field-compact'])
+  .map(([k, px]) => v(`field-${k}`, `${px}px`))
+  .join('\n')}
 }
 
 /* Desktop density: fields take the control scale (tokens.mjs densityDesktop). */
 :root[data-density="desktop"] {
-${Object.entries(T.densityDesktop.field).map(([k, px]) => v(`field-${k}`, `${px}px`)).join('\n')}
-${Object.entries(T.densityDesktop.component).map(([k, px]) => v(`size-${k}`, `${px}px`)).join('\n')}
+${Object.entries(T.densityDesktop.field)
+  .map(([k, px]) => v(`field-${k}`, `${px}px`))
+  .join('\n')}
+${Object.entries(T.densityDesktop.component)
+  .map(([k, px]) => v(`size-${k}`, `${px}px`))
+  .join('\n')}
 }
 
 /* Korean tracking (tokens.mjs hangul). Attribute selectors, so only the elements that carry lang declare these:
@@ -346,42 +498,128 @@ ${weightDecls(([, , , w]) => w)}
 ${SURFACE_RULE}
 `;
 
-
 /* ── Emit DTCG JSON ── */
-const dtcgColor = ([L, C, h], alpha = 1) => ({ colorSpace: 'oklch', components: [L, C, h], alpha, hex: hex(toSrgb(L, C, h)) });
-const core = { $description: `${T.meta.name} ${T.meta.version} primitives: gray and hue steps`, color: {} };
-for (const [name, c] of Object.entries(T.primitives)) { const [hue, step] = [name.slice(0, name.lastIndexOf('-')), name.slice(name.lastIndexOf('-') + 1)]; (core.color[hue] ??= { $description: `primitive ${hue}` })[step] = { $type: 'color', $value: dtcgColor(c) }; }
-core.space = Object.fromEntries(Object.entries(T.space).map(([k, px]) => [k, { $type: 'dimension', $value: { value: px, unit: 'px' } }]));
-core.inset = Object.fromEntries(Object.entries(T.inset).map(([k, [y, x]]) => [k, { $type: 'dimension', $description: `block ${y}px, inline ${x}px`, $value: { value: y, unit: 'px' }, $extensions: { 'cs.inline': { value: x, unit: 'px' } } }]));
-core.radius = Object.fromEntries(Object.entries(T.radius).map(([k, px]) => [k, { $type: 'dimension', $value: { value: px, unit: 'px' } }]));
-core.size = { control: Object.fromEntries(Object.entries(T.size.control).map(([k, px]) => [k, { $type: 'dimension', $value: { value: px, unit: 'px' } }])), icon: Object.fromEntries(Object.entries(T.size.icon).map(([k, px]) => [k, { $type: 'dimension', $value: { value: px, unit: 'px' } }])) };
-core.font = { family: Object.fromEntries(Object.entries(T.font).map(([k, f]) => [k, { $type: 'fontFamily', $value: f.split(',').map(s => s.trim().replace(/"/g, '')) }])) };
-core.typography = Object.fromEntries(Object.entries(T.type).map(([k, [fam, sz, lh, w, tr]]) => [k, { $type: 'typography', $value: { fontFamily: `{font.family.${fam}}`, fontSize: { value: sz, unit: 'px' }, lineHeight: lh / sz, fontWeight: w, letterSpacing: { value: tr, unit: 'em' } } }]));
-core.duration = Object.fromEntries(Object.entries(T.motion.duration).map(([k, ms]) => [k, { $type: 'duration', $value: { value: ms, unit: 'ms' } }]));
-core.blur = Object.fromEntries(Object.entries(T.blur).map(([k, px]) => [k, { $type: 'dimension', $value: { value: px, unit: 'px' } }]));
+const dtcgColor = ([L, C, h], alpha = 1) => ({
+  colorSpace: 'oklch',
+  components: [L, C, h],
+  alpha,
+  hex: hex(toSrgb(L, C, h)),
+});
+const core = {
+  $description: `${T.meta.name} ${T.meta.version} primitives: gray and hue steps`,
+  color: {},
+};
+for (const [name, c] of Object.entries(T.primitives)) {
+  const [hue, step] = [name.slice(0, name.lastIndexOf('-')), name.slice(name.lastIndexOf('-') + 1)];
+  (core.color[hue] ??= { $description: `primitive ${hue}` })[step] = {
+    $type: 'color',
+    $value: dtcgColor(c),
+  };
+}
+core.space = Object.fromEntries(
+  Object.entries(T.space).map(([k, px]) => [
+    k,
+    { $type: 'dimension', $value: { value: px, unit: 'px' } },
+  ]),
+);
+core.inset = Object.fromEntries(
+  Object.entries(T.inset).map(([k, [y, x]]) => [
+    k,
+    {
+      $type: 'dimension',
+      $description: `block ${y}px, inline ${x}px`,
+      $value: { value: y, unit: 'px' },
+      $extensions: { 'cs.inline': { value: x, unit: 'px' } },
+    },
+  ]),
+);
+core.radius = Object.fromEntries(
+  Object.entries(T.radius).map(([k, px]) => [
+    k,
+    { $type: 'dimension', $value: { value: px, unit: 'px' } },
+  ]),
+);
+core.size = {
+  control: Object.fromEntries(
+    Object.entries(T.size.control).map(([k, px]) => [
+      k,
+      { $type: 'dimension', $value: { value: px, unit: 'px' } },
+    ]),
+  ),
+  icon: Object.fromEntries(
+    Object.entries(T.size.icon).map(([k, px]) => [
+      k,
+      { $type: 'dimension', $value: { value: px, unit: 'px' } },
+    ]),
+  ),
+};
+core.font = {
+  family: Object.fromEntries(
+    Object.entries(T.font).map(([k, f]) => [
+      k,
+      { $type: 'fontFamily', $value: f.split(',').map((s) => s.trim().replace(/"/g, '')) },
+    ]),
+  ),
+};
+core.typography = Object.fromEntries(
+  Object.entries(T.type).map(([k, [fam, sz, lh, w, tr]]) => [
+    k,
+    {
+      $type: 'typography',
+      $value: {
+        fontFamily: `{font.family.${fam}}`,
+        fontSize: { value: sz, unit: 'px' },
+        lineHeight: lh / sz,
+        fontWeight: w,
+        letterSpacing: { value: tr, unit: 'em' },
+      },
+    },
+  ]),
+);
+core.duration = Object.fromEntries(
+  Object.entries(T.motion.duration).map(([k, ms]) => [
+    k,
+    { $type: 'duration', $value: { value: ms, unit: 'ms' } },
+  ]),
+);
+core.blur = Object.fromEntries(
+  Object.entries(T.blur).map(([k, px]) => [
+    k,
+    { $type: 'dimension', $value: { value: px, unit: 'px' } },
+  ]),
+);
 
 /** DTCG reference for a primitive spec: {color.<hue>.<step>}, or an inline value when white, black or an alpha is involved. */
 function dtcgRef(spec) {
   const p = parse(spec);
-  if (p.name === 'white' || p.name === 'black') return { colorSpace: 'oklch', components: [p.name === 'white' ? 1 : 0, 0, 0], alpha: p.alpha };
-  const i = p.name.lastIndexOf('-'); const [hue, step] = [p.name.slice(0, i), p.name.slice(i + 1)];
-  return p.alpha < 1 ? { ...core.color[hue][step].$value, alpha: p.alpha } : `{color.${hue}.${step}}`;
+  if (p.name === 'white' || p.name === 'black')
+    return { colorSpace: 'oklch', components: [p.name === 'white' ? 1 : 0, 0, 0], alpha: p.alpha };
+  const i = p.name.lastIndexOf('-');
+  const [hue, step] = [p.name.slice(0, i), p.name.slice(i + 1)];
+  return p.alpha < 1
+    ? { ...core.color[hue][step].$value, alpha: p.alpha }
+    : `{color.${hue}.${step}}`;
 }
-const semantic = theme => {
+const semantic = (theme) => {
   const out = { $description: `${T.meta.name} ${T.meta.version} semantic tokens — ${theme}` };
   for (const [name, spec] of Object.entries(T.themes[theme])) {
     // Names split at the first hyphen (text-secondary → text.secondary, bg → bg.$root).
     const i = name.indexOf('-');
     const [group, key] = i < 0 ? [name, '$root'] : [name.slice(0, i), name.slice(i + 1)];
     out[group] ??= {};
-    out[group][key] = { $type: 'color', $value: dtcgRef(spec), ...(semanticUse[name] ? { $description: semanticUse[name] } : {}) };
+    out[group][key] = {
+      $type: 'color',
+      $value: dtcgRef(spec),
+      ...(semanticUse[name] ? { $description: semanticUse[name] } : {}),
+    };
   }
   return out;
 };
 
 // fonts.css holds only self-hosted faces: no remote @import (an app must not call a third party at load). Apps that want the Google
 // faces put fontHref in a <link> themselves.
-const face = f => `@font-face {\n  font-family: "${f.family}";\n  src: url("${f.src}") format("${f.format}");\n  font-weight: ${f.weight};\n  font-style: normal;\n  font-display: swap;\n  unicode-range: ${f.unicodeRange};\n}\n`;
+const face = (f) =>
+  `@font-face {\n  font-family: "${f.family}";\n  src: url("${f.src}") format("${f.format}");\n  font-weight: ${f.weight};\n  font-style: normal;\n  font-display: swap;\n  unicode-range: ${f.unicodeRange};\n}\n`;
 
 if (!checkOnly) {
   mkdirSync(dist, { recursive: true });
@@ -394,7 +632,32 @@ if (!checkOnly) {
   const report = { version: T.meta.version, hueSweep: [], results };
   writeFileSync(join(dist, 'contrast.json'), JSON.stringify(report, null, 2));
   writeFileSync(join(dist, 'contrast.js'), `window.CS_CONTRAST = ${JSON.stringify(report)};\n`);
-  const { meta, gray, hues, primitives, semantic: semanticPairs, themes, space, spaceSemantic, stroke, inset, radius, size, font, fontHref, fontFaces, hangul, type, elevation, blur, motion, opacity, z, breakpoint, studio } = T;
+  const {
+    meta,
+    gray,
+    hues,
+    primitives,
+    semantic: semanticPairs,
+    themes,
+    space,
+    spaceSemantic,
+    stroke,
+    inset,
+    radius,
+    size,
+    font,
+    fontHref,
+    fontFaces,
+    hangul,
+    type,
+    elevation,
+    blur,
+    motion,
+    opacity,
+    z,
+    breakpoint,
+    studio,
+  } = T;
   const resolved = {};
   for (const theme of MODES) {
     resolved[theme] = {};
@@ -404,16 +667,61 @@ if (!checkOnly) {
     }
   }
   // sRGB hex of every primitive, for display next to the OKLCH source values.
-  const primitiveHex = Object.fromEntries(Object.entries(primitives).map(([name, c]) => [name, hex(toSrgb(...c))]));
-  const source = { semanticUse, semanticGroups, semanticGroupOf: Object.fromEntries(Object.keys(themes.light).map(n => [n, semanticGroupOf(n)])), meta, gray, hues, primitives, primitiveHex, semantic: semanticPairs, themes, resolved, space, spaceSemantic, stroke, inset, radius, size, font, fontHref, fontFaces, hangul, type, elevation, blur, motion, opacity, z, breakpoint, studio };
+  const primitiveHex = Object.fromEntries(
+    Object.entries(primitives).map(([name, c]) => [name, hex(toSrgb(...c))]),
+  );
+  const source = {
+    semanticUse,
+    semanticGroups,
+    semanticGroupOf: Object.fromEntries(
+      Object.keys(themes.light).map((n) => [n, semanticGroupOf(n)]),
+    ),
+    meta,
+    gray,
+    hues,
+    primitives,
+    primitiveHex,
+    semantic: semanticPairs,
+    themes,
+    resolved,
+    space,
+    spaceSemantic,
+    stroke,
+    inset,
+    radius,
+    size,
+    font,
+    fontHref,
+    fontFaces,
+    hangul,
+    type,
+    elevation,
+    blur,
+    motion,
+    opacity,
+    z,
+    breakpoint,
+    studio,
+  };
   writeFileSync(join(dist, 'tokens.js'), `window.CS_TOKENS = ${JSON.stringify(source)};\n`);
-  writeFileSync(join(dist, 'tokens.mjs'), `export default ${JSON.stringify({ ...source, contrastRules: T.contrastRules }, null, 2)};\n`);
-  writeFileSync(join(dist, 'tokens.d.mts'), `/** The Caustic token source (values, scales, themes). Generated by packages/tokens/src/build.mjs. Do not edit. */\ndeclare const tokens: { readonly [group: string]: unknown };\nexport default tokens;\n`);
+  writeFileSync(
+    join(dist, 'tokens.mjs'),
+    `export default ${JSON.stringify({ ...source, contrastRules: T.contrastRules }, null, 2)};\n`,
+  );
+  writeFileSync(
+    join(dist, 'tokens.d.mts'),
+    `/** The Caustic token source (values, scales, themes). Generated by packages/tokens/src/build.mjs. Do not edit. */\ndeclare const tokens: { readonly [group: string]: unknown };\nexport default tokens;\n`,
+  );
   writeFileSync(join(dist, 'theme.css'), tailwindTheme());
-  writeFileSync(join(dist, 'fonts.css'), `/* ${T.meta.name} ${T.meta.version} — web fonts. Generated by packages/tokens/src/build.mjs. Do not edit. */\n\n${T.fontFaces.map(f => `/* ${f.version}, ${f.license} */\n${face(f)}`).join('\n')}`);
+  writeFileSync(
+    join(dist, 'fonts.css'),
+    `/* ${T.meta.name} ${T.meta.version} — web fonts. Generated by packages/tokens/src/build.mjs. Do not edit. */\n\n${T.fontFaces.map((f) => `/* ${f.version}, ${f.license} */\n${face(f)}`).join('\n')}`,
+  );
   writeFileSync(join(dist, 'allowlist.json'), JSON.stringify(allowlist(), null, 2));
   writeFileSync(join(dist, 'tw-merge.json'), JSON.stringify(twMergeScales(), null, 2));
-  console.log('wrote dist/caustic.css, caustic.tokens.css, theme.css, fonts.css, allowlist.json, tw-merge.json, tokens.{core,light,dark}.json, tokens.{js,mjs,d.mts}, contrast.{json,js}');
+  console.log(
+    'wrote dist/caustic.css, caustic.tokens.css, theme.css, fonts.css, allowlist.json, tw-merge.json, tokens.{core,light,dark}.json, tokens.{js,mjs,d.mts}, contrast.{json,js}',
+  );
 }
 
 /* ── Tailwind 4 theme ──────────────────────────────────────────────────
@@ -424,50 +732,92 @@ if (!checkOnly) {
 function tailwindTheme() {
   const L = [];
   const add = (k, val) => L.push(`  --${k}: ${val};`);
-  L.push(`/* ${T.meta.name} ${T.meta.version} — Tailwind 4 theme. Generated by packages/tokens/src/build.mjs. Do not edit. */`);
+  L.push(
+    `/* ${T.meta.name} ${T.meta.version} — Tailwind 4 theme. Generated by packages/tokens/src/build.mjs. Do not edit. */`,
+  );
   L.push('@theme {');
-  for (const ns of ['color', 'radius', 'spacing', 'shadow', 'inset-shadow', 'drop-shadow', 'text-shadow', 'font', 'text', 'tracking', 'leading', 'blur', 'breakpoint', 'ease', 'animate', 'container', 'perspective'])
+  for (const ns of [
+    'color',
+    'radius',
+    'spacing',
+    'shadow',
+    'inset-shadow',
+    'drop-shadow',
+    'text-shadow',
+    'font',
+    'text',
+    'tracking',
+    'leading',
+    'blur',
+    'breakpoint',
+    'ease',
+    'animate',
+    'container',
+    'perspective',
+  ])
     L.push(`  --${ns}-*: initial;`);
   L.push('', '  /* color: semantic tokens only (primitives are not exposed) */');
-  for (const name of Object.keys(T.themes.light)) add(`color-${kebab(name)}`, `var(--${P}-color-${kebab(name)})`);
-  add('color-tint-hover', `var(--${P}-color-tint-hover)`); add('color-tint-pressed', `var(--${P}-color-tint-pressed)`);
+  for (const name of Object.keys(T.themes.light))
+    add(`color-${kebab(name)}`, `var(--${P}-color-${kebab(name)})`);
+  add('color-tint-hover', `var(--${P}-color-tint-hover)`);
+  add('color-tint-pressed', `var(--${P}-color-tint-pressed)`);
   L.push('', '  /* radius */');
   for (const k of Object.keys(T.radius)) add(`radius-${k}`, `var(--${P}-radius-${k})`);
-  add('radius-window', `var(--${P}-studio-window-radius)`); add('radius-panel', `var(--${P}-studio-panel-radius)`);
-  add('radius-toolbar', `var(--${P}-studio-toolbar-radius)`); add('radius-toolbar-item', `var(--${P}-studio-toolbar-item-radius)`); add('radius-toast', `var(--${P}-studio-toast-radius)`);
+  add('radius-window', `var(--${P}-studio-window-radius)`);
+  add('radius-panel', `var(--${P}-studio-panel-radius)`);
+  add('radius-toolbar', `var(--${P}-studio-toolbar-radius)`);
+  add('radius-toolbar-item', `var(--${P}-studio-toolbar-item-radius)`);
+  add('radius-toast', `var(--${P}-studio-toast-radius)`);
   L.push('', '  /* spacing: 1px multiplier (names are pixels) + named tokens */');
   add('spacing', '1px');
   for (const k of Object.keys(T.spaceSemantic)) add(`spacing-${k}`, `var(--${P}-${k})`);
   for (const k of Object.keys(T.size.row)) add(`spacing-row-${k}`, `var(--${P}-row-${k})`);
-  for (const [k] of Object.entries(T.inset)) { add(`spacing-inset-${k}-x`, `var(--${P}-inset-${k}-x)`); add(`spacing-inset-${k}-y`, `var(--${P}-inset-${k}-y)`); }
-  for (const k of Object.keys(T.size.control)) add(`spacing-control-${k}`, `var(--${P}-control-${k})`);
+  for (const [k] of Object.entries(T.inset)) {
+    add(`spacing-inset-${k}-x`, `var(--${P}-inset-${k}-x)`);
+    add(`spacing-inset-${k}-y`, `var(--${P}-inset-${k}-y)`);
+  }
+  for (const k of Object.keys(T.size.control))
+    add(`spacing-control-${k}`, `var(--${P}-control-${k})`);
   for (const k of Object.keys(T.size.field)) add(`spacing-field-${k}`, `var(--${P}-field-${k})`);
-  for (const k of Object.keys(T.size['control-compact'])) add(`spacing-control-compact-${k}`, `var(--${P}-control-compact-${k})`);
-  for (const k of Object.keys(T.size['field-compact'])) add(`spacing-field-compact-${k}`, `var(--${P}-field-compact-${k})`);
+  for (const k of Object.keys(T.size['control-compact']))
+    add(`spacing-control-compact-${k}`, `var(--${P}-control-compact-${k})`);
+  for (const k of Object.keys(T.size['field-compact']))
+    add(`spacing-field-compact-${k}`, `var(--${P}-field-compact-${k})`);
   for (const k of Object.keys(T.size.icon)) add(`spacing-icon-${k}`, `var(--${P}-icon-${k})`);
   for (const k of Object.keys(T.size.component)) add(`spacing-${k}`, `var(--${P}-size-${k})`);
   add('spacing-hit', `var(--${P}-hit-min)`);
-  for (const k of Object.keys(T.studio)) if (!k.includes('radius')) add(`spacing-studio-${k}`, `var(--${P}-studio-${k})`);
+  for (const k of Object.keys(T.studio))
+    if (!k.includes('radius')) add(`spacing-studio-${k}`, `var(--${P}-studio-${k})`);
   L.push('', '  /* typography */');
   for (const k of Object.keys(T.font)) add(`font-${k}`, `var(--${P}-font-${k})`);
   for (const [k, [, sz, lh, w]] of Object.entries(T.type)) {
-    add(`text-${k}`, `${sz}px`); add(`text-${k}--line-height`, `${lh}px`); add(`text-${k}--letter-spacing`, `var(--${P}-text-${k}-tracking)`); add(`text-${k}--font-weight`, `${w}`);
+    add(`text-${k}`, `${sz}px`);
+    add(`text-${k}--line-height`, `${lh}px`);
+    add(`text-${k}--letter-spacing`, `var(--${P}-text-${k}-tracking)`);
+    add(`text-${k}--font-weight`, `${w}`);
   }
   L.push('', '  /* depth, blur, motion */');
   for (const k of Object.keys(T.elevation.light)) add(`shadow-${k}`, `var(--${P}-elevation-${k})`);
-  add('shadow-focus', `var(--${P}-focus)`); add('shadow-focus-field', `var(--${P}-focus-field)`);
+  add('shadow-focus', `var(--${P}-focus)`);
+  add('shadow-focus-field', `var(--${P}-focus-field)`);
   for (const k of Object.keys(T.blur)) add(`blur-${k}`, `var(--${P}-blur-${k})`);
   // Durations and curves for transitions; springs (move only) are named with the curves. Tailwind 4 reads duration-* from
   // --transition-duration-*, so the names must be spelt that way.
-  for (const k of [...UI_DURATIONS, ...Object.keys(SPRINGS)]) add(`transition-duration-${k}`, `var(--${P}-duration-${k})`);
-  for (const k of [...Object.keys(T.motion.easing), ...Object.keys(SPRINGS)]) add(`ease-${k}`, `var(--${P}-ease-${k})`);
-  add('default-transition-duration', `var(--${P}-duration-swift)`); add('default-transition-timing-function', `var(--${P}-ease-out)`);
+  for (const k of [...UI_DURATIONS, ...Object.keys(SPRINGS)])
+    add(`transition-duration-${k}`, `var(--${P}-duration-${k})`);
+  for (const k of [...Object.keys(T.motion.easing), ...Object.keys(SPRINGS)])
+    add(`ease-${k}`, `var(--${P}-ease-${k})`);
+  add('default-transition-duration', `var(--${P}-duration-swift)`);
+  add('default-transition-timing-function', `var(--${P}-ease-out)`);
   for (const [k, px] of Object.entries(T.breakpoint)) add(`breakpoint-${k}`, `${px}px`);
   add('animate-agent', `cs-spin var(--${P}-duration-agent) linear infinite`);
   add('animate-orb', `cs-spin var(--${P}-duration-orb) linear infinite`);
   add('animate-shimmer', `cs-shimmer var(--${P}-duration-shimmer) linear infinite`);
   add('animate-spinner', `cs-rot var(--${P}-duration-spin) linear infinite`);
-  add('animate-indeterminate', `cs-indet var(--${P}-duration-indeterminate) var(--${P}-ease-out) infinite`);
+  add(
+    'animate-indeterminate',
+    `cs-indet var(--${P}-duration-indeterminate) var(--${P}-ease-out) infinite`,
+  );
   add('animate-slide', `cs-slide var(--${P}-duration-slide) linear infinite`);
   // Agent scanning a region: a glow band sweeping down a 200%-tall gradient.
   add('animate-scan', `cs-scan var(--${P}-duration-scan) var(--${P}-ease-out) infinite`);
@@ -475,10 +825,16 @@ function tailwindTheme() {
   add('animate-enter', `cs-enter var(--${P}-duration-swift) var(--${P}-ease-out) backwards`);
   add('animate-exit', `cs-exit var(--${P}-duration-quick) var(--${P}-ease-in) both`);
   add('animate-enter-dialog', `cs-enter var(--${P}-duration-base) var(--${P}-ease-out) backwards`);
-  add('animate-enter-panel', `cs-enter var(--${P}-duration-gentle) var(--${P}-ease-drawer) backwards`);
+  add(
+    'animate-enter-panel',
+    `cs-enter var(--${P}-duration-gentle) var(--${P}-ease-drawer) backwards`,
+  );
   add('animate-exit-panel', `cs-exit var(--${P}-duration-swift) var(--${P}-ease-in) both`);
   add('animate-collapse-open', `cs-collapse-open var(--${P}-duration-base) var(--${P}-ease-out)`);
-  add('animate-collapse-close', `cs-collapse-close var(--${P}-duration-swift) var(--${P}-ease-standard) forwards`);
+  add(
+    'animate-collapse-close',
+    `cs-collapse-close var(--${P}-duration-swift) var(--${P}-ease-standard) forwards`,
+  );
   add('animate-rise', `cs-rise var(--${P}-duration-swift) var(--${P}-ease-out) backwards`);
   add('animate-pop', `cs-pop var(--${P}-duration-snappy) var(--${P}-ease-snappy) backwards`);
   // Live step (Stepper): a glint that runs along the grooves (each groove with its own
@@ -487,19 +843,35 @@ function tailwindTheme() {
   add('animate-breathe', `cs-breathe var(--${P}-duration-orb) var(--${P}-ease-in-out) infinite`);
   add('animate-orbit', `cs-rot var(--${P}-duration-shimmer) linear infinite`);
   L.push('  @keyframes cs-rot { to { transform: rotate(360deg); } }');
-  L.push('  @keyframes cs-scan { from { background-position: 0 100%; } to { background-position: 0 -100%; } }');
-  L.push('  @keyframes cs-indet { from { transform: translateX(-100%); } to { transform: translateX(300%); } }');
+  L.push(
+    '  @keyframes cs-scan { from { background-position: 0 100%; } to { background-position: 0 -100%; } }',
+  );
+  L.push(
+    '  @keyframes cs-indet { from { transform: translateX(-100%); } to { transform: translateX(300%); } }',
+  );
   L.push('  @keyframes cs-slide { to { background-position: -200% 0; } }');
   // Enter and exit move with transform, so they compose with the translate/scale properties (centring, press). Exits run at
   // about 60% of the enter on the in curve; a collapse closes a little longer (swift) on standard.
-  L.push(`  @keyframes cs-enter { from { opacity: 0; transform: translate(var(--${P}-enter-x, 0), var(--${P}-enter-y, 0)) scale(var(--${P}-enter-scale, 1)); } }`);
-  L.push(`  @keyframes cs-exit { to { opacity: 0; transform: translate(var(--${P}-enter-x, 0), var(--${P}-enter-y, 0)) scale(var(--${P}-enter-scale, 1)); } }`);
-  L.push(`  @keyframes cs-collapse-open { from { height: 0; padding-block: 0; opacity: 0; } to { height: var(--${P}-collapse-height, var(--radix-accordion-content-height, var(--radix-collapsible-content-height, auto))); } }`);
-  L.push(`  @keyframes cs-collapse-close { from { height: var(--${P}-collapse-height, var(--radix-accordion-content-height, var(--radix-collapsible-content-height, auto))); } to { height: 0; padding-block: 0; opacity: 0; } }`);
-  L.push(`  @keyframes cs-rise { from { opacity: 0; transform: translateY(var(--${P}-shift-enter)); } }`);
+  L.push(
+    `  @keyframes cs-enter { from { opacity: 0; transform: translate(var(--${P}-enter-x, 0), var(--${P}-enter-y, 0)) scale(var(--${P}-enter-scale, 1)); } }`,
+  );
+  L.push(
+    `  @keyframes cs-exit { to { opacity: 0; transform: translate(var(--${P}-enter-x, 0), var(--${P}-enter-y, 0)) scale(var(--${P}-enter-scale, 1)); } }`,
+  );
+  L.push(
+    `  @keyframes cs-collapse-open { from { height: 0; padding-block: 0; opacity: 0; } to { height: var(--${P}-collapse-height, var(--radix-accordion-content-height, var(--radix-collapsible-content-height, auto))); } }`,
+  );
+  L.push(
+    `  @keyframes cs-collapse-close { from { height: var(--${P}-collapse-height, var(--radix-accordion-content-height, var(--radix-collapsible-content-height, auto))); } to { height: 0; padding-block: 0; opacity: 0; } }`,
+  );
+  L.push(
+    `  @keyframes cs-rise { from { opacity: 0; transform: translateY(var(--${P}-shift-enter)); } }`,
+  );
   L.push('  @keyframes cs-pop { from { opacity: 0; transform: scale(0.6); } }');
   L.push('  @keyframes cs-glint { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }');
-  L.push('  @keyframes cs-breathe { 0%, 100% { opacity: 0.35; transform: scale(0.75); } 50% { opacity: 1; transform: scale(1); } }');
+  L.push(
+    '  @keyframes cs-breathe { 0%, 100% { opacity: 0.35; transform: scale(0.75); } 50% { opacity: 1; transform: scale(1); } }',
+  );
   L.push('}', '');
   L.push(`/* Caustic utilities: materials, agent signature, focus policy */
 @utility glass {
@@ -529,12 +901,23 @@ function tailwindTheme() {
 @utility selected {
   background-color: var(--${P}-color-surface-inverse); background-image: none; color: var(--${P}-color-text-inverse);
   --${P}-focus-offset: var(--${P}-color-surface-inverse);
-${[['text', inkMix(100)], ['text-secondary', inkMix(72)], ['text-tertiary', inkMix(56)]]
-  .flatMap(([k, to]) => [`  --${P}-color-${k}: ${to};`, `  --color-${k}: ${to};`]).join('\n')}
+${[
+  ['text', inkMix(100)],
+  ['text-secondary', inkMix(72)],
+  ['text-tertiary', inkMix(56)],
+]
+  .flatMap(([k, to]) => [`  --${P}-color-${k}: ${to};`, `  --color-${k}: ${to};`])
+  .join('\n')}
   /* controls inside (checks, ticks, boxes) read the Tailwind twins; the raw --${P}-color-* stay, so a swatch that shows a
      token's colour as content keeps the real colour */
-${[['surface-inverse', inkMix(100)], ['text-inverse', `var(--${P}-color-surface-inverse)`], ['border-strong', inkMix(40)], ['surface', `var(--${P}-color-surface-inverse)`]]
-  .map(([k, to]) => `  --color-${k}: ${to};`).join('\n')}
+${[
+  ['surface-inverse', inkMix(100)],
+  ['text-inverse', `var(--${P}-color-surface-inverse)`],
+  ['border-strong', inkMix(40)],
+  ['surface', `var(--${P}-color-surface-inverse)`],
+]
+  .map(([k, to]) => `  --color-${k}: ${to};`)
+  .join('\n')}
   /* fields and wells inside a selected item read the fills composited over the ink */
 ${fillDecls('surface-inverse').join('\n')}
 }
@@ -627,8 +1010,18 @@ ${fillDecls('surface-inverse').join('\n')}
 // Named theme scales for tailwind-merge, so conflicting Caustic utilities resolve (last wins).
 function twMergeScales() {
   const theme = tailwindTheme();
-  const names = ns => [...theme.matchAll(new RegExp(`--${ns}-([a-z0-9-]+):`, 'g'))].map(m => m[1]).filter(n => !n.includes('--'));
-  return { spacing: names('spacing'), text: names('text'), radius: names('radius'), shadow: names('shadow'), blur: names('blur'), color: names('color') };
+  const names = (ns) =>
+    [...theme.matchAll(new RegExp(`--${ns}-([a-z0-9-]+):`, 'g'))]
+      .map((m) => m[1])
+      .filter((n) => !n.includes('--'));
+  return {
+    spacing: names('spacing'),
+    text: names('text'),
+    radius: names('radius'),
+    shadow: names('shadow'),
+    blur: names('blur'),
+    color: names('color'),
+  };
 }
 
 // Numeric scales the gateway accepts for numeric utilities (p-3, z-40, opacity-42). Durations are named (durationNames).

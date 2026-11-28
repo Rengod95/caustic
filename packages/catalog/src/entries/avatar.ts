@@ -2,14 +2,22 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'avatar',
-  intent: 'Show who someone is with an identity colour and initials, or mark the agent with its spectrum core.',
+  intent:
+    'Show who someone is with an identity colour and initials, or mark the agent with its spectrum core.',
   roles: ['display.identity'],
   alsoFits: ['agent.presence', 'display.status'],
   placement: ['card', 'transcript', 'titlebar', 'inline', 'canvas'],
-  keywords: ['profile picture', 'user icon', 'initials', 'persona', 'avatar stack', 'collaborators', 'facepile'],
-  pairs: ['message', 'list', 'badge', 'canvas-comment', 'tooltip'],
-  consider: [
+  keywords: [
+    'profile picture',
+    'user icon',
+    'initials',
+    'persona',
+    'avatar stack',
+    'collaborators',
+    'facepile',
   ],
+  pairs: ['message', 'list', 'badge', 'canvas-comment', 'tooltip'],
+  consider: [],
   guidance: [
     'People get identity colours; the spectrum core is for the agent.',
     'Overlapping stacks touch without a ring; give the stack its own gap when it needs separation.',
@@ -30,8 +38,10 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     color: 'Identity color for people.',
-    variant: 'solid with tone neutral = the identity colour. soft = tone soft fill with tone text; outline = a 1px tone border, no fill; ghost = the initials alone in the tone text. These replace the identity fill.',
+    variant:
+      'solid with tone neutral = the identity colour. soft = tone soft fill with tone text; outline = a 1px tone border, no fill; ghost = the initials alone in the tone text. These replace the identity fill.',
     tone: 'neutral keeps the identity colour in the solid variant; any other tone replaces it with the tone family (solid = tone solid with on initials).',
-    radius: 'Corner shape: full (circle, default), md (rounded square) or none (square). The agent core follows it.',
+    radius:
+      'Corner shape: full (circle, default), md (rounded square) or none (square). The agent core follows it.',
   },
 });

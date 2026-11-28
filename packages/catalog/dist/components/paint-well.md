@@ -81,16 +81,31 @@ The default value is marked with *.
 Paint well control:
 
 ```tsx
-const labels: PaintWellLabels = { well: 'Fill color', hex: 'Fill hex', alpha: 'Fill opacity', detach: 'Detach', mixed: 'Mixed' };
+const labels: PaintWellLabels = {
+  well: 'Fill color',
+  hex: 'Fill hex',
+  alpha: 'Fill opacity',
+  detach: 'Detach',
+  mixed: 'Mixed',
+};
 
 const hint = 'Use 3, 4, 6 or 8 hex digits.';
 
 <div className="flex flex-col gap-8">
   <PaintWell labels={labels} defaultValue={{ hex: 'E2763F', alpha: 100 }} />
   <PaintWell labels={labels} defaultValue={{ hex: '5F4994', alpha: 40 }} />
-  <PaintWell labels={labels} token="accent/solid" tokenColor="var(--cs-color-surface-inverse)" />
+  <PaintWell
+    labels={labels}
+    token="accent/solid"
+    tokenColor="var(--cs-color-surface-inverse)"
+  />
   <PaintWell labels={labels} mixed />
-  <PaintWell labels={labels} invalid defaultValue={{ hex: 'E2763', alpha: 100 }} message={hint} />
+  <PaintWell
+    labels={labels}
+    invalid
+    defaultValue={{ hex: 'E2763', alpha: 100 }}
+    message={hint}
+  />
 </div>
 ```
 

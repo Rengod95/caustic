@@ -36,9 +36,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onRemove',
-        args: [
-          'f1',
-        ],
+        args: ['f1'],
       },
     ],
   },
@@ -63,9 +61,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onRemove',
-        args: [
-          'f2',
-        ],
+        args: ['f2'],
       },
     ],
   },

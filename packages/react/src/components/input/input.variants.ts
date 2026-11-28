@@ -1,11 +1,16 @@
 import { cva } from 'class-variance-authority';
 import type { Size, Variant } from '../../lib/common-props.ts';
-import { fieldDisabledClass, fieldFaceClass, fieldHeightClass, fieldInvalidClass, fieldPadXClass } from '../../lib/field-face.ts';
+import {
+  fieldDisabledClass,
+  fieldFaceClass,
+  fieldHeightClass,
+  fieldInvalidClass,
+  fieldPadXClass,
+} from '../../lib/field-face.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
 /** Field sizes (height 32, 36, 40, 44). The field family has no xl. */
 export type FieldSize = Exclude<Size, 'xl'>;
-
 
 type InputVariantAxes = { variant?: Variant; size?: 'xs' | 'sm' | 'md' | 'lg'; addons?: boolean };
 
@@ -59,12 +64,16 @@ export const inputVariants: VariantFn<InputVariantAxes> = cva(
 type InputPrefixVariantAxes = { variant?: Variant };
 
 // Icons size to 16 unless the icon sets its own size (:where keeps this default weaker than any class on the svg).
-export const inputPrefixVariants: VariantFn<InputPrefixVariantAxes> = cva('inline-flex shrink-0 items-center text-text-tertiary in-data-[disabled]:text-text-disabled [:where(&)_svg]:size-icon-md', {
-  variants: { variant: { outline: '', solid: '', subtle: '', soft: '', ghost: '' } },
-  defaultVariants: { variant: 'outline' },
-});
+export const inputPrefixVariants: VariantFn<InputPrefixVariantAxes> = cva(
+  'inline-flex shrink-0 items-center text-text-tertiary in-data-[disabled]:text-text-disabled [:where(&)_svg]:size-icon-md',
+  {
+    variants: { variant: { outline: '', solid: '', subtle: '', soft: '', ghost: '' } },
+    defaultVariants: { variant: 'outline' },
+  },
+);
 // An IconButton in the suffix sits 6px closer to the edge so its hit area balances the padding.
-export const inputSuffixClass = 'inline-flex shrink-0 items-center gap-8 text-body text-text-tertiary in-data-[disabled]:text-text-disabled [:where(&)_svg]:size-icon-md [&_[data-slot=icon-button]]:-me-6';
+export const inputSuffixClass =
+  'inline-flex shrink-0 items-center gap-8 text-body text-text-tertiary in-data-[disabled]:text-text-disabled [:where(&)_svg]:size-icon-md [&_[data-slot=icon-button]]:-me-6';
 
 type InputAddonVariantAxes = { side?: 'start' | 'end'; size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -75,7 +84,12 @@ export const inputAddonVariants: VariantFn<InputAddonVariantAxes> = cva(
   {
     variants: {
       side: { start: 'border-e', end: 'border-s' },
-      size: { xs: 'px-10 text-small font-medium', sm: 'text-body', md: 'text-body', lg: 'text-body' },
+      size: {
+        xs: 'px-10 text-small font-medium',
+        sm: 'text-body',
+        md: 'text-body',
+        lg: 'text-body',
+      },
     },
     defaultVariants: { side: 'start', size: 'md' },
   },

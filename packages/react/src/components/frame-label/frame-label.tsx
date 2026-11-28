@@ -4,7 +4,13 @@ import type { ComponentProps, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { overlayRectStyle, type OverlayRect } from '../../lib/overlay-rect.ts';
-import { frameLabelMarkerVariants, frameLabelPaddingClass, type FrameLabelPadding, frameLabelSizeVariants, frameLabelVariants } from './frame-label.variants.ts';
+import {
+  frameLabelMarkerVariants,
+  frameLabelPaddingClass,
+  type FrameLabelPadding,
+  frameLabelSizeVariants,
+  frameLabelVariants,
+} from './frame-label.variants.ts';
 
 export interface FrameLabelProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** artboard = canvas label with a diamond and a small size readout; frame = quiet label with a frame icon. */
@@ -29,7 +35,18 @@ export interface FrameLabelProps extends Omit<ComponentProps<'div'>, 'children'>
 
 /** The name and size of a frame, written above it on the canvas. Decorative over the canvas: the name is also the layer name. */
 export function FrameLabel({
-  kind = 'artboard', name, dimensions, size, selected = false, rect, variant, radius, padding, className, style, ...props
+  kind = 'artboard',
+  name,
+  dimensions,
+  size,
+  selected = false,
+  rect,
+  variant,
+  radius,
+  padding,
+  className,
+  style,
+  ...props
 }: FrameLabelProps): JSX.Element {
   return (
     <div
@@ -37,7 +54,12 @@ export function FrameLabel({
       data-slot="frame-label"
       data-kind={kind}
       data-state={selected ? 'selected' : undefined}
-      className={cn(frameLabelVariants({ kind, variant, radius, size }), padding !== null && padding !== undefined && frameLabelPaddingClass[padding], kind === 'artboard' && selected && 'text-info', className)}
+      className={cn(
+        frameLabelVariants({ kind, variant, radius, size }),
+        padding !== null && padding !== undefined && frameLabelPaddingClass[padding],
+        kind === 'artboard' && selected && 'text-info',
+        className,
+      )}
       style={overlayRectStyle(rect, style)}
       {...props}
     >
@@ -45,8 +67,14 @@ export function FrameLabel({
         {kind === 'frame' && <Frame />}
       </span>
       {/* A long name ends in an ellipsis at popover-sm; the size stays visible (owner B); the full name is the layer name. */}
-      <span data-slot="frame-label-name" className="max-w-popover-sm min-w-0 truncate">{name}</span>
-      {dimensions !== null && dimensions !== undefined && <span data-slot="frame-label-size" className={frameLabelSizeVariants({ kind })}>{dimensions}</span>}
+      <span data-slot="frame-label-name" className="max-w-popover-sm min-w-0 truncate">
+        {name}
+      </span>
+      {dimensions !== null && dimensions !== undefined && (
+        <span data-slot="frame-label-size" className={frameLabelSizeVariants({ kind })}>
+          {dimensions}
+        </span>
+      )}
     </div>
   );
 }

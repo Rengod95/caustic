@@ -33,13 +33,20 @@ export const readingOrderRowVariants: VariantFn<ReadingOrderRowVariantAxes> = cv
   {
     variants: {
       variant: {
-        solid: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:bg-surface-raised',
+        solid:
+          'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:bg-surface-raised',
         soft: 'bg-surface-muted hover:bg-surface-muted',
-        outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:bg-fill-hover',
+        outline:
+          'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:bg-fill-hover',
         ghost: 'bg-transparent hover:bg-fill-hover',
       },
       radius: blockRadiusClass,
-      size: { xs: 'h-control-sm text-caption', sm: 'h-control-md text-body', md: 'h-menu-item text-body', lg: 'h-control-xl text-body' },
+      size: {
+        xs: 'h-control-sm text-caption',
+        sm: 'h-control-md text-body',
+        md: 'h-menu-item text-body',
+        lg: 'h-control-xl text-body',
+      },
     },
     defaultVariants: { variant: 'ghost', radius: 'sm', size: 'md' },
   },
@@ -53,4 +60,6 @@ export const readingOrderIndexVariants: StaticVariantFn = cva(
 export const readingOrderLabelVariants: StaticVariantFn = cva('min-w-0 truncate text-text');
 
 /** Grip glyph: 14px, tertiary, decorative. */
-export const readingOrderHandleVariants: StaticVariantFn = cva('size-icon-sm flex-none justify-self-end stroke-[1.75] text-text-tertiary');
+export const readingOrderHandleVariants: StaticVariantFn = cva(
+  'size-icon-sm flex-none justify-self-end stroke-[1.75] text-text-tertiary',
+);

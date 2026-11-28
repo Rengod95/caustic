@@ -57,9 +57,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onPressedChange',
-        args: [
-          true,
-        ],
+        args: [true],
       },
       {
         slot: 'root',
@@ -86,9 +84,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onPressedChange',
-        args: [
-          false,
-        ],
+        args: [false],
       },
       {
         slot: 'root',

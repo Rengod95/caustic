@@ -19,7 +19,12 @@ export const colorWellVariants: VariantFn<ColorWellVariantAxes> = cva(
   ],
   {
     variants: {
-      size: { xs: 'size-16 rounded-xs', sm: 'size-control-xs rounded-sm', md: 'size-control-lg rounded-sm', lg: 'size-control-xl rounded-md' },
+      size: {
+        xs: 'size-16 rounded-xs',
+        sm: 'size-control-xs rounded-sm',
+        md: 'size-control-lg rounded-sm',
+        lg: 'size-control-xl rounded-md',
+      },
       interactive: { true: 'cursor-pointer focus-visible:shadow-focus active:scale-95', false: '' },
     },
     defaultVariants: { size: 'md', interactive: false },
@@ -36,7 +41,10 @@ export const colorWellPaintVariants: VariantFn<ColorWellPaintVariantAxes> = cva(
   'absolute inset-0 rounded-[inherit] transition-colors duration-quick ease-standard in-aria-disabled:inset-ring in-aria-disabled:inset-ring-border-subtle',
   {
     variants: {
-      mixed: { true: 'bg-surface bg-[repeating-linear-gradient(135deg,var(--cs-color-fill-selected)_0_calc(var(--spacing)*3),transparent_calc(var(--spacing)*3)_calc(var(--spacing)*6))]', false: '[background:var(--well-color)]' },
+      mixed: {
+        true: 'bg-surface bg-[repeating-linear-gradient(135deg,var(--cs-color-fill-selected)_0_calc(var(--spacing)*3),transparent_calc(var(--spacing)*3)_calc(var(--spacing)*6))]',
+        false: '[background:var(--well-color)]',
+      },
       edge: {
         solid: 'inset-ring-2 inset-ring-text-tertiary',
         soft: 'inset-ring-3 inset-ring-fill-pressed',

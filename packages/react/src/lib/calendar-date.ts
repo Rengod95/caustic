@@ -2,7 +2,10 @@
 // All arithmetic runs in UTC so results never depend on the viewer's time zone.
 
 export type IsoDate = string;
-export interface DateRange { from: IsoDate; to?: IsoDate }
+export interface DateRange {
+  from: IsoDate;
+  to?: IsoDate;
+}
 export type DateValue = IsoDate | DateRange;
 
 const pad = (n: number, w = 2) => String(n).padStart(w, '0');
@@ -24,7 +27,9 @@ export function todayIso(): IsoDate {
 }
 
 export function addDays(iso: IsoDate, n: number): IsoDate {
-  const d = parseIso(iso); d.setUTCDate(d.getUTCDate() + n); return toIso(d);
+  const d = parseIso(iso);
+  d.setUTCDate(d.getUTCDate() + n);
+  return toIso(d);
 }
 
 export const daysInMonth = (month: string): number => {
@@ -53,12 +58,20 @@ export function normalizeRange(a: IsoDate, b: IsoDate): DateRange {
   return a <= b ? { from: a, to: b } : { from: b, to: a };
 }
 
-const fmt = (opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...opts });
-export const formatMonthTitle = (month: string): string => fmt({ month: 'long', year: 'numeric' }).format(parseIso(firstOfMonth(month)));
-export const formatLongDate = (iso: IsoDate): string => fmt({ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(parseIso(iso));
+const fmt = (opts: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...opts });
+export const formatMonthTitle = (month: string): string =>
+  fmt({ month: 'long', year: 'numeric' }).format(parseIso(firstOfMonth(month)));
+export const formatLongDate = (iso: IsoDate): string =>
+  fmt({ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(parseIso(iso));
 const formatShort = (iso: IsoDate, year = true): string =>
-  fmt(year ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' }).format(parseIso(iso));
-export const weekdayNames = (): string[] => [0, 1, 2, 3, 4, 5, 6].map(i => fmt({ weekday: 'long' }).format(new Date(Date.UTC(2026, 0, 4 + i))));
+  fmt(
+    year ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' },
+  ).format(parseIso(iso));
+export const weekdayNames = (): string[] =>
+  [0, 1, 2, 3, 4, 5, 6].map((i) =>
+    fmt({ weekday: 'long' }).format(new Date(Date.UTC(2026, 0, 4 + i))),
+  );
 
 /** “Oct 8 – Oct 14, 2026”, or “Oct 8, 2026 – Jan 3, 2027” when the years differ; a single date for from = to. */
 export function formatValue(value: DateValue | null | undefined): string {

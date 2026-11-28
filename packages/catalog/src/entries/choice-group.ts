@@ -2,14 +2,25 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'choice-group',
-  intent: 'Pick one or several options from a short set shown at once as answer rows (the default) or cards with room to explain.',
+  intent:
+    'Pick one or several options from a short set shown at once as answer rows (the default) or cards with room to explain.',
   roles: ['choice.single', 'choice.multi'],
   alsoFits: ['agent.request', 'input.pick'],
   placement: ['form', 'page', 'overlay', 'transcript'],
-  keywords: ['choice cards', 'radio cards', 'pricing plans', 'plan picker', 'selectable cards', 'clarifying question'],
+  keywords: [
+    'choice cards',
+    'radio cards',
+    'pricing plans',
+    'plan picker',
+    'selectable cards',
+    'clarifying question',
+  ],
   pairs: ['field', 'button', 'dialog', 'message'],
   consider: [
-    { id: 'choice-tiles', when: 'a few short options fit best as a grid of equal tiles (an export format, an import source)' },
+    {
+      id: 'choice-tiles',
+      when: 'a few short options fit best as a grid of equal tiles (an export format, an import source)',
+    },
     { id: 'radio-group', when: 'plain labels are enough and the list sits in a dense form' },
     { id: 'segmented-control', when: 'it is a compact switch between a few short modes' },
     { id: 'select', when: 'there are many options and space is tight' },
@@ -39,15 +50,19 @@ export const entry: CatalogEntryInput = defineEntry({
     ],
   },
   parts: {
-    ChoiceGroupItem: 'One option. Reads as a radio in single selection and as a checkbox in multiple selection.',
+    ChoiceGroupItem:
+      'One option. Reads as a radio in single selection and as a checkbox in multiple selection.',
   },
   props: {
     type: 'single = a radiogroup (one value); multiple = a group of checkboxes (a list of values).',
-    value: 'Controlled value: a string (single) or a list (multiple). On ChoiceGroupItem: the identity of the option.',
+    value:
+      'Controlled value: a string (single) or a list (multiple). On ChoiceGroupItem: the identity of the option.',
     defaultValue: 'Uncontrolled initial value(s).',
-    disabled: 'Disables every item (on ChoiceGroupItem: that item). Disabled is a colour, not opacity.',
-    columns: 'Equal columns; auto = the layout\'s own (answer 1, card auto-fit).',
-    selection: 'How the chosen item is marked: invert (ink face, paper text) or tint (a tone wash and a stronger edge, text unchanged). See the selection variant.',
+    disabled:
+      'Disables every item (on ChoiceGroupItem: that item). Disabled is a colour, not opacity.',
+    columns: "Equal columns; auto = the layout's own (answer 1, card auto-fit).",
+    selection:
+      'How the chosen item is marked: invert (ink face, paper text) or tint (a tone wash and a stronger edge, text unchanged). See the selection variant.',
     question: 'Labels the group (aria-labelledby) and renders above the items in the voice serif.',
     children: 'ChoiceGroupItem items.',
     title: 'ChoiceGroupItem prop. Option name: answer label, card title.',
@@ -57,14 +72,18 @@ export const entry: CatalogEntryInput = defineEntry({
     priceUnit: 'ChoiceGroupItem prop, card: unit after the figure, e.g. " / month".',
   },
   events: {
-    onValueChange: 'an item is selected (single: click, Space, Enter or an arrow key) or toggled (multiple: click or Space)',
+    onValueChange:
+      'an item is selected (single: click, Space, Enter or an arrow key) or toggled (multiple: click or Space)',
   },
   variants: {
-    layout: 'The item layout: answer (the default: rows of an indicator, a label and a hint under a question) or card (whole-card options with a title, description and price). Equal tiles are the separate ChoiceTiles component.',
-    variant: 'The item face. outline (default): no face, a 1px border edge. subtle: the soft face plus a 1px inside edge (border). soft: the surface-muted face, no edge. solid: the raised face (neutral). ghost: no face and no edge until hover. Every variant inverts when chosen. Hover is the fill-hover overlay.',
+    layout:
+      'The item layout: answer (the default: rows of an indicator, a label and a hint under a question) or card (whole-card options with a title, description and price). Equal tiles are the separate ChoiceTiles component.',
+    variant:
+      'The item face. outline (default): no face, a 1px border edge. subtle: the soft face plus a 1px inside edge (border). soft: the surface-muted face, no edge. solid: the raised face (neutral). ghost: no face and no edge until hover. Every variant inverts when chosen. Hover is the fill-hover overlay.',
     radius: 'Corner radius of every item by radius token (composite: no full).',
     size: 'card: padding and title, xs 8px / ui-sm, sm 10px / ui-dense, md 14px / ui-md, lg 20px / title-sm. answer: padding and type, xs 6px / caption, sm 8px / small, md 10px / body, lg 12px / body.',
     gap: 'Space between items. auto keeps the gap of the layout (card 10, answer 6); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',
-    selection: 'How the chosen item is marked. invert (default): an ink face with paper text, and the indicator inverts with it. tint: no inversion; the chosen item takes the tone wash (neutral: fill-selected) with its text unchanged and a 1px inside edge one step stronger than the resting edge (neutral: border-strong; a tone: its edge). A neutral indicator is an ink disc with a paper dot. Disabled items drop the marking under both values.',
+    selection:
+      'How the chosen item is marked. invert (default): an ink face with paper text, and the indicator inverts with it. tint: no inversion; the chosen item takes the tone wash (neutral: fill-selected) with its text unchanged and a 1px inside edge one step stronger than the resting edge (neutral: border-strong; a tone: its edge). A neutral indicator is an ink disc with a paper dot. Disabled items drop the marking under both values.',
   },
 });

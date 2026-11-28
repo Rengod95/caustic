@@ -2,7 +2,13 @@
 import { useRef, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useFieldContext } from '../field/field-context.ts';
-import { inputAddonVariants, inputPrefixVariants, inputSuffixClass, inputVariants, type FieldSize } from './input.variants.ts';
+import {
+  inputAddonVariants,
+  inputPrefixVariants,
+  inputSuffixClass,
+  inputVariants,
+  type FieldSize,
+} from './input.variants.ts';
 import { IconEmphasisProvider } from '../../icons/index.ts';
 
 /** Field emphasis (2.0): outline (default), solid (raised face with the edge), subtle (soft with a 1px edge), soft, or ghost (no face until hover). Inside a Field the Field's variant is the default. */
@@ -29,8 +35,21 @@ export interface InputProps extends Omit<ComponentProps<'input'>, 'size' | 'pref
 }
 
 export function Input({
-  size: sizeProp, variant: variantProp, prefix, suffix, addons = false, invalid, disabled, readOnly, id, value, onChange, onValueChange, className,
-  containerClassName, ...props
+  size: sizeProp,
+  variant: variantProp,
+  prefix,
+  suffix,
+  addons = false,
+  invalid,
+  disabled,
+  readOnly,
+  id,
+  value,
+  onChange,
+  onValueChange,
+  className,
+  containerClassName,
+  ...props
 }: InputProps): JSX.Element {
   const field = useFieldContext();
   const variant = variantProp ?? field?.variant;
@@ -49,9 +68,32 @@ export function Input({
       aria-disabled={isDisabled || undefined}
       className={cn(inputVariants({ variant, size, addons }), containerClassName)}
       // A press focuses the control; an add-on may hold its own control (a Copy button), which keeps its press.
-      onMouseDown={e => { if (e.target !== ref.current && !(addons && e.target instanceof Element && e.target.closest('button,a,input,select,textarea,[role=button]'))) { e.preventDefault(); ref.current?.focus(); } }}
+      onMouseDown={(e) => {
+        if (
+          e.target !== ref.current &&
+          !(
+            addons &&
+            e.target instanceof Element &&
+            e.target.closest('button,a,input,select,textarea,[role=button]')
+          )
+        ) {
+          e.preventDefault();
+          ref.current?.focus();
+        }
+      }}
     >
-      {prefix !== null && prefix !== undefined && <span data-slot="input-prefix" className={addons ? cn(inputAddonVariants({ side: 'start', size })) : inputPrefixVariants({ variant })}>{addons ? prefix : <IconEmphasisProvider value="muted">{prefix}</IconEmphasisProvider>}</span>}
+      {prefix !== null && prefix !== undefined && (
+        <span
+          data-slot="input-prefix"
+          className={
+            addons
+              ? cn(inputAddonVariants({ side: 'start', size }))
+              : inputPrefixVariants({ variant })
+          }
+        >
+          {addons ? prefix : <IconEmphasisProvider value="muted">{prefix}</IconEmphasisProvider>}
+        </span>
+      )}
       <input
         ref={ref}
         data-slot="input-control"
@@ -62,11 +104,25 @@ export function Input({
         disabled={isDisabled}
         readOnly={readOnly}
         {...(value === undefined ? {} : { value: value ?? '' })}
-        className={cn('h-full w-full min-w-0 flex-1 border-0 bg-transparent px-2 text-text outline-none placeholder:text-text-tertiary in-data-[readonly]:not-disabled:text-text-secondary disabled:text-text-disabled disabled:placeholder:text-text-disabled', addons && 'px-12', className)}
-        onChange={e => { onChange?.(e); onValueChange?.(e.target.value); }}
+        className={cn(
+          'h-full w-full min-w-0 flex-1 border-0 bg-transparent px-2 text-text outline-none placeholder:text-text-tertiary in-data-[readonly]:not-disabled:text-text-secondary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
+          addons && 'px-12',
+          className,
+        )}
+        onChange={(e) => {
+          onChange?.(e);
+          onValueChange?.(e.target.value);
+        }}
         {...props}
       />
-      {suffix !== null && suffix !== undefined && <span data-slot="input-suffix" className={addons ? cn(inputAddonVariants({ side: 'end', size })) : inputSuffixClass}>{suffix}</span>}
+      {suffix !== null && suffix !== undefined && (
+        <span
+          data-slot="input-suffix"
+          className={addons ? cn(inputAddonVariants({ side: 'end', size })) : inputSuffixClass}
+        >
+          {suffix}
+        </span>
+      )}
     </div>
   );
 }

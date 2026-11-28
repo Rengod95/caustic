@@ -2,11 +2,23 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'input',
-  intent: 'Enter or edit one line of text, optionally with a prefix, a suffix or attached add-on segments.',
+  intent:
+    'Enter or edit one line of text, optionally with a prefix, a suffix or attached add-on segments.',
   roles: ['input.text'],
   alsoFits: ['property.editor'],
   placement: ['form', 'toolbar', 'inspector', 'overlay', 'inline'],
-  keywords: ['text field', 'text box', 'textfield', 'search field', 'url field', 'input group', 'email field', 'hex code', 'color code', 'hex color'],
+  keywords: [
+    'text field',
+    'text box',
+    'textfield',
+    'search field',
+    'url field',
+    'input group',
+    'email field',
+    'hex code',
+    'color code',
+    'hex color',
+  ],
   pairs: ['field', 'button', 'icon-button', 'kbd'],
   consider: [
     { id: 'textarea', when: 'the text may run longer than one line' },
@@ -19,9 +31,7 @@ export const entry: CatalogEntryInput = defineEntry({
     'For a hex colour use prefix="#" (or a swatch) with uppercase digits; the useHexInput hook holds the draft and commit.',
   ],
   category: 'form',
-  pointer: [
-    'pressing anywhere in the container focuses the control',
-  ],
+  pointer: ['pressing anywhere in the container focuses the control'],
   a11y: {
     labelRequired: true,
     notes: [
@@ -31,11 +41,14 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   props: {
     size: 'Field height 32, 36, 40, 44 (field-xs, sm, md, lg; xs uses small text). Under data-density="desktop" the fields take the control scale (xs 24, sm 28, md 32, lg 40), the same heights as Button.',
-    variant: 'Field emphasis; solid is the raised face with the edge, ghost has no face until hover; unset inside a Field = the Field variant; subtle is soft with a 1px tone edge.',
+    variant:
+      'Field emphasis; solid is the raised face with the edge, ghost has no face until hover; unset inside a Field = the Field variant; subtle is soft with a 1px tone edge.',
     prefix: 'Leading content.',
     suffix: 'Trailing content.',
-    addons: 'Add-on mode: prefix and suffix become full-height segments set off by a 1px border-subtle divider, sharing the field fill. For a fixed scheme, host or unit the user must not retype; plain prefix / suffix stay light inline adornments. xs add-ons take 10px padding and small text.',
-    invalid: 'Danger edge; also taken from an enclosing Field with an error. Dropped while disabled.',
+    addons:
+      'Add-on mode: prefix and suffix become full-height segments set off by a 1px border-subtle divider, sharing the field fill. For a fixed scheme, host or unit the user must not retype; plain prefix / suffix stay light inline adornments. xs add-ons take 10px padding and small text.',
+    invalid:
+      'Danger edge; also taken from an enclosing Field with an error. Dropped while disabled.',
     disabled: 'Disables the control.',
     readOnly: 'Inset fill, secondary text.',
     value: 'Controlled value (native).',
@@ -45,6 +58,7 @@ export const entry: CatalogEntryInput = defineEntry({
     onValueChange: 'the text changes',
   },
   variants: {
-    variant: 'Emphasis (default = outline). outline = surface fill and a 1px border hairline (the form field); subtle = the soft fill plus a 1px tone edge (border when neutral), for a soft field that needs a boundary; soft = muted grey fill, no edge (the field that reads on a grey panel, which outline cannot do; xs makes it the 32px inspector field).',
+    variant:
+      'Emphasis (default = outline). outline = surface fill and a 1px border hairline (the form field); subtle = the soft fill plus a 1px tone edge (border when neutral), for a soft field that needs a boundary; soft = muted grey fill, no edge (the field that reads on a grey panel, which outline cannot do; xs makes it the 32px inspector field).',
   },
 });

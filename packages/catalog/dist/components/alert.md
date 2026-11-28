@@ -63,9 +63,15 @@ Alert tones:
 ```tsx
 <>
   <Alert tone="info">Theme changes apply to all 3 themes.</Alert>
-  <Alert tone="success"><b>Published v2.4.</b> 42 pairs still meet AA.</Alert>
-  <Alert tone="warning"><b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 to 1.</Alert>
-  <Alert tone="danger"><b>Export failed.</b> The token file could not be written.</Alert>
+  <Alert tone="success">
+    <b>Published v2.4.</b> 42 pairs still meet AA.
+  </Alert>
+  <Alert tone="warning">
+    <b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 to 1.
+  </Alert>
+  <Alert tone="danger">
+    <b>Export failed.</b> The token file could not be written.
+  </Alert>
 </>
 ```
 
@@ -74,11 +80,17 @@ Alert notice:
 ```tsx
 <>
   <Alert tone="info" dismissible dismissLabel="Dismiss" actions={[{ label: 'Open review' }]}>
-    <b>2 plugins are waiting for review.</b> They do not run until you approve them.
-    {' '}<IconButton size="xs" variant="ghost" label="Why do they wait?"><Info aria-hidden /></IconButton>
+    <b>2 plugins are waiting for review.</b> They do not run until you approve them.{' '}
+    <IconButton size="xs" variant="ghost" label="Why do they wait?">
+      <Info aria-hidden />
+    </IconButton>
   </Alert>
-  <Alert tone="warning" actions={[{ label: 'Try again' }, { label: 'Start in safe mode', primary: true }]}>
-    <b>The app failed to start 3 times.</b> Start in safe mode to turn plugins off and find the cause.
+  <Alert
+    tone="warning"
+    actions={[{ label: 'Try again' }, { label: 'Start in safe mode', primary: true }]}
+  >
+    <b>The app failed to start 3 times.</b> Start in safe mode to turn plugins off and find
+    the cause.
   </Alert>
 </>
 ```

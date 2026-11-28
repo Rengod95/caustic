@@ -1,5 +1,10 @@
 import { cva } from 'class-variance-authority';
-import { fieldDisabledClass, fieldFaceVarClass, fieldHeightClass, fieldInvalidClass } from '../../lib/field-face.ts';
+import {
+  fieldDisabledClass,
+  fieldFaceVarClass,
+  fieldHeightClass,
+  fieldInvalidClass,
+} from '../../lib/field-face.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 import type { Variant } from '../../lib/common-props.ts';
 
@@ -25,9 +30,11 @@ export const numberStepperVariants: VariantFn<NumberStepperVariantAxes> = cva(
     variants: {
       variant: {
         outline: fieldFaceVarClass.outline,
-        subtle: 'bg-(--field-fill) shadow-[inset_0_0_0_1px_var(--field-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--field-edge),var(--cs-focus)]',
+        subtle:
+          'bg-(--field-fill) shadow-[inset_0_0_0_1px_var(--field-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--field-edge),var(--cs-focus)]',
         soft: fieldFaceVarClass.soft,
-        solid: 'bg-(--field-raised) shadow-[inset_0_0_0_1px_var(--field-raised-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--field-raised-edge),var(--cs-focus)]',
+        solid:
+          'bg-(--field-raised) shadow-[inset_0_0_0_1px_var(--field-raised-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--field-raised-edge),var(--cs-focus)]',
         ghost: fieldFaceVarClass.ghost,
       },
       size: fieldHeightClass,
@@ -44,7 +51,9 @@ export const numberStepperButtonVariants: VariantFn<NumberStepperButtonVariantAx
   'grid h-full shrink-0 place-items-center text-text-secondary transition-control hover:bg-fill-hover hover:text-text disabled:pointer-events-none disabled:text-text-disabled [&_svg]:size-icon-sm',
   {
     // Press: every size presses to 0.98 (press-sm and press are both 0.98).
-    variants: { size: { xs: 'w-32 press-sm', sm: 'w-36 press-sm', md: 'w-40 press-sm', lg: 'w-44 press' } },
+    variants: {
+      size: { xs: 'w-32 press-sm', sm: 'w-36 press-sm', md: 'w-40 press-sm', lg: 'w-44 press' },
+    },
     defaultVariants: { size: 'md' },
   },
 );
@@ -57,7 +66,12 @@ export const numberStepperControlVariants: VariantFn<NumberStepperControlVariant
   'h-full min-w-0 border-0 border-x border-border bg-transparent text-center tabular-nums text-text outline-none disabled:text-text-disabled in-data-[disabled]:border-border-subtle',
   {
     variants: {
-      size: { xs: 'w-48 text-small font-medium', sm: 'w-64 text-body', md: 'w-64 text-body', lg: 'w-80 text-prose' },
+      size: {
+        xs: 'w-48 text-small font-medium',
+        sm: 'w-64 text-body',
+        md: 'w-64 text-body',
+        lg: 'w-80 text-prose',
+      },
     },
     defaultVariants: { size: 'md' },
   },

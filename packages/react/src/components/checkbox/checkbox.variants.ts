@@ -5,7 +5,8 @@ import type { Tone, Variant } from '../../lib/common-props.ts';
 // subtle's 1px tone edge (subtleEdgeClass) is drawn on the checked and mixed box only, where soft paints its face; the unchecked
 // box keeps its border-strong ring. Written out per tone so Tailwind sees each class under the state variant. Invalid keeps the
 // danger edge (drawn as the box shadow), and disabled drops the tone edge.
-const SUBTLE_EDGE_OFF = 'enabled:aria-invalid:inset-ring-0 disabled:data-[state=checked]:inset-ring-0 disabled:data-[state=indeterminate]:inset-ring-0';
+const SUBTLE_EDGE_OFF =
+  'enabled:aria-invalid:inset-ring-0 disabled:data-[state=checked]:inset-ring-0 disabled:data-[state=indeterminate]:inset-ring-0';
 
 type CheckboxVariantAxes = { tone?: Tone; variant?: Variant; size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -35,31 +36,151 @@ export const checkboxVariants: VariantFn<CheckboxVariantAxes> = cva(
       size: { xs: 'size-14', sm: 'size-16', md: '', lg: 'size-20' },
     },
     compoundVariants: [
-      { tone: 'neutral', variant: 'solid', class: 'text-text-inverse data-[state=checked]:bg-surface-inverse data-[state=indeterminate]:bg-surface-inverse' },
-      { tone: 'success', variant: 'solid', class: 'text-success-on data-[state=checked]:bg-success-solid data-[state=indeterminate]:bg-success-solid' },
-      { tone: 'warning', variant: 'solid', class: 'text-warning-on data-[state=checked]:bg-warning-solid data-[state=indeterminate]:bg-warning-solid' },
-      { tone: 'danger', variant: 'solid', class: 'text-danger-on data-[state=checked]:bg-danger-solid data-[state=indeterminate]:bg-danger-solid' },
-      { tone: 'info', variant: 'solid', class: 'text-info-on data-[state=checked]:bg-info-solid data-[state=indeterminate]:bg-info-solid' },
-      { tone: 'neutral', variant: 'soft', class: 'text-text data-[state=checked]:bg-surface-muted data-[state=indeterminate]:bg-surface-muted' },
-      { tone: 'success', variant: 'soft', class: 'text-success-text data-[state=checked]:bg-success-wash data-[state=indeterminate]:bg-success-wash' },
-      { tone: 'warning', variant: 'soft', class: 'text-warning-text data-[state=checked]:bg-warning-wash data-[state=indeterminate]:bg-warning-wash' },
-      { tone: 'danger', variant: 'soft', class: 'text-danger-text data-[state=checked]:bg-danger-wash data-[state=indeterminate]:bg-danger-wash' },
-      { tone: 'info', variant: 'soft', class: 'text-info-text data-[state=checked]:bg-info-wash data-[state=indeterminate]:bg-info-wash' },
-      { tone: 'neutral', variant: 'outline', class: 'text-text data-[state=checked]:bg-surface data-[state=indeterminate]:bg-surface data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-border-strong)] data-[state=indeterminate]:shadow-[inset_0_0_0_1.5px_var(--cs-color-border-strong)]' },
-      { tone: 'success', variant: 'outline', class: 'text-success-text data-[state=checked]:bg-surface data-[state=indeterminate]:bg-surface data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-success-edge)] data-[state=indeterminate]:shadow-[inset_0_0_0_1.5px_var(--cs-color-success-edge)]' },
-      { tone: 'warning', variant: 'outline', class: 'text-warning-text data-[state=checked]:bg-surface data-[state=indeterminate]:bg-surface data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-warning-edge)] data-[state=indeterminate]:shadow-[inset_0_0_0_1.5px_var(--cs-color-warning-edge)]' },
-      { tone: 'danger', variant: 'outline', class: 'text-danger-text data-[state=checked]:bg-surface data-[state=indeterminate]:bg-surface data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-danger-edge)] data-[state=indeterminate]:shadow-[inset_0_0_0_1.5px_var(--cs-color-danger-edge)]' },
-      { tone: 'info', variant: 'outline', class: 'text-info-text data-[state=checked]:bg-surface data-[state=indeterminate]:bg-surface data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-info-edge)] data-[state=indeterminate]:shadow-[inset_0_0_0_1.5px_var(--cs-color-info-edge)]' },
-      { tone: 'neutral', variant: 'ghost', class: 'text-text data-[state=checked]:bg-transparent data-[state=indeterminate]:bg-transparent' },
-      { tone: 'success', variant: 'ghost', class: 'text-success-text data-[state=checked]:bg-transparent data-[state=indeterminate]:bg-transparent' },
-      { tone: 'warning', variant: 'ghost', class: 'text-warning-text data-[state=checked]:bg-transparent data-[state=indeterminate]:bg-transparent' },
-      { tone: 'danger', variant: 'ghost', class: 'text-danger-text data-[state=checked]:bg-transparent data-[state=indeterminate]:bg-transparent' },
-      { tone: 'info', variant: 'ghost', class: 'text-info-text data-[state=checked]:bg-transparent data-[state=indeterminate]:bg-transparent' },
-      { tone: 'neutral', variant: 'subtle', class: `text-text data-[state=checked]:bg-surface-muted data-[state=indeterminate]:bg-surface-muted data-[state=checked]:inset-ring data-[state=checked]:inset-ring-border data-[state=indeterminate]:inset-ring data-[state=indeterminate]:inset-ring-border ${SUBTLE_EDGE_OFF}` },
-      { tone: 'success', variant: 'subtle', class: `text-success-text data-[state=checked]:bg-success-wash data-[state=indeterminate]:bg-success-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-success-edge data-[state=indeterminate]:inset-ring data-[state=indeterminate]:inset-ring-success-edge ${SUBTLE_EDGE_OFF}` },
-      { tone: 'warning', variant: 'subtle', class: `text-warning-text data-[state=checked]:bg-warning-wash data-[state=indeterminate]:bg-warning-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-warning-edge data-[state=indeterminate]:inset-ring data-[state=indeterminate]:inset-ring-warning-edge ${SUBTLE_EDGE_OFF}` },
-      { tone: 'danger', variant: 'subtle', class: `text-danger-text data-[state=checked]:bg-danger-wash data-[state=indeterminate]:bg-danger-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-danger-edge data-[state=indeterminate]:inset-ring data-[state=indeterminate]:inset-ring-danger-edge ${SUBTLE_EDGE_OFF}` },
-      { tone: 'info', variant: 'subtle', class: `text-info-text data-[state=checked]:bg-info-wash data-[state=indeterminate]:bg-info-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-info-edge data-[state=indeterminate]:inset-ring data-[state=indeterminate]:inset-ring-info-edge ${SUBTLE_EDGE_OFF}` },
+      {
+        tone: 'neutral',
+        variant: 'solid',
+        class:
+          'text-text-inverse data-[state=checked]:bg-surface-inverse data-[state=indeterminate]:bg-surface-inverse',
+      },
+      {
+        tone: 'success',
+        variant: 'solid',
+        class:
+          'text-success-on data-[state=checked]:bg-success-solid data-[state=indeterminate]:bg-success-solid',
+      },
+      {
+        tone: 'warning',
+        variant: 'solid',
+        class:
+          'text-warning-on data-[state=checked]:bg-warning-solid data-[state=indeterminate]:bg-warning-solid',
+      },
+      {
+        tone: 'danger',
+        variant: 'solid',
+        class:
+          'text-danger-on data-[state=checked]:bg-danger-solid data-[state=indeterminate]:bg-danger-solid',
+      },
+      {
+        tone: 'info',
+        variant: 'solid',
+        class:
+          'text-info-on data-[state=checked]:bg-info-solid data-[state=indeterminate]:bg-info-solid',
+      },
+      {
+        tone: 'neutral',
+        variant: 'soft',
+        class:
+          'text-text data-[state=checked]:bg-surface-muted data-[state=indeterminate]:bg-surface-muted',
+      },
+      {
+        tone: 'success',
+        variant: 'soft',
+        class:
+          'text-success-text data-[state=checked]:bg-success-wash data-[state=indeterminate]:bg-success-wash',
+      },
+      {
+        tone: 'warning',
+        variant: 'soft',
+        class:
+          'text-warning-text data-[state=checked]:bg-warning-wash data-[state=indeterminate]:bg-warning-wash',
+      },
+      {
+        tone: 'danger',
+        variant: 'soft',
+        class:
+          'text-danger-text data-[state=checked]:bg-danger-wash data-[state=indeterminate]:bg-danger-wash',
+      },
+      {
+        tone: 'info',
+        variant: 'soft',
+        class:
+          'text-info-text data-[state=checked]:bg-info-wash data-[state=indeterminate]:bg-info-wash',
+      },
+      {
+        tone: 'neutral',
+        variant: 'outline',
+        class:
+          'text-text data-[state=checked]:bg-surface data-[state=indeterminate]:bg-surface data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-border-strong)] data-[state=indeterminate]:shadow-[inset_0_0_0_1.5px_var(--cs-color-border-strong)]',
+      },
+      {
+        tone: 'success',
+        variant: 'outline',
+        class:
+          'text-success-text data-[state=checked]:bg-surface data-[state=indeterminate]:bg-surface data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-success-edge)] data-[state=indeterminate]:shadow-[inset_0_0_0_1.5px_var(--cs-color-success-edge)]',
+      },
+      {
+        tone: 'warning',
+        variant: 'outline',
+        class:
+          'text-warning-text data-[state=checked]:bg-surface data-[state=indeterminate]:bg-surface data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-warning-edge)] data-[state=indeterminate]:shadow-[inset_0_0_0_1.5px_var(--cs-color-warning-edge)]',
+      },
+      {
+        tone: 'danger',
+        variant: 'outline',
+        class:
+          'text-danger-text data-[state=checked]:bg-surface data-[state=indeterminate]:bg-surface data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-danger-edge)] data-[state=indeterminate]:shadow-[inset_0_0_0_1.5px_var(--cs-color-danger-edge)]',
+      },
+      {
+        tone: 'info',
+        variant: 'outline',
+        class:
+          'text-info-text data-[state=checked]:bg-surface data-[state=indeterminate]:bg-surface data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-info-edge)] data-[state=indeterminate]:shadow-[inset_0_0_0_1.5px_var(--cs-color-info-edge)]',
+      },
+      {
+        tone: 'neutral',
+        variant: 'ghost',
+        class:
+          'text-text data-[state=checked]:bg-transparent data-[state=indeterminate]:bg-transparent',
+      },
+      {
+        tone: 'success',
+        variant: 'ghost',
+        class:
+          'text-success-text data-[state=checked]:bg-transparent data-[state=indeterminate]:bg-transparent',
+      },
+      {
+        tone: 'warning',
+        variant: 'ghost',
+        class:
+          'text-warning-text data-[state=checked]:bg-transparent data-[state=indeterminate]:bg-transparent',
+      },
+      {
+        tone: 'danger',
+        variant: 'ghost',
+        class:
+          'text-danger-text data-[state=checked]:bg-transparent data-[state=indeterminate]:bg-transparent',
+      },
+      {
+        tone: 'info',
+        variant: 'ghost',
+        class:
+          'text-info-text data-[state=checked]:bg-transparent data-[state=indeterminate]:bg-transparent',
+      },
+      {
+        tone: 'neutral',
+        variant: 'subtle',
+        class: `text-text data-[state=checked]:bg-surface-muted data-[state=indeterminate]:bg-surface-muted data-[state=checked]:inset-ring data-[state=checked]:inset-ring-border data-[state=indeterminate]:inset-ring data-[state=indeterminate]:inset-ring-border ${SUBTLE_EDGE_OFF}`,
+      },
+      {
+        tone: 'success',
+        variant: 'subtle',
+        class: `text-success-text data-[state=checked]:bg-success-wash data-[state=indeterminate]:bg-success-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-success-edge data-[state=indeterminate]:inset-ring data-[state=indeterminate]:inset-ring-success-edge ${SUBTLE_EDGE_OFF}`,
+      },
+      {
+        tone: 'warning',
+        variant: 'subtle',
+        class: `text-warning-text data-[state=checked]:bg-warning-wash data-[state=indeterminate]:bg-warning-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-warning-edge data-[state=indeterminate]:inset-ring data-[state=indeterminate]:inset-ring-warning-edge ${SUBTLE_EDGE_OFF}`,
+      },
+      {
+        tone: 'danger',
+        variant: 'subtle',
+        class: `text-danger-text data-[state=checked]:bg-danger-wash data-[state=indeterminate]:bg-danger-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-danger-edge data-[state=indeterminate]:inset-ring data-[state=indeterminate]:inset-ring-danger-edge ${SUBTLE_EDGE_OFF}`,
+      },
+      {
+        tone: 'info',
+        variant: 'subtle',
+        class: `text-info-text data-[state=checked]:bg-info-wash data-[state=indeterminate]:bg-info-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-info-edge data-[state=indeterminate]:inset-ring data-[state=indeterminate]:inset-ring-info-edge ${SUBTLE_EDGE_OFF}`,
+      },
     ],
     defaultVariants: { tone: 'neutral', variant: 'solid', size: 'lg' },
   },

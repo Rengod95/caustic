@@ -16,9 +16,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          '42',
-        ],
+        args: ['42'],
       },
     ],
   },
@@ -40,9 +38,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onComplete',
-        args: [
-          '123',
-        ],
+        args: ['123'],
       },
     ],
   },
@@ -65,9 +61,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          '4',
-        ],
+        args: ['4'],
       },
     ],
   },

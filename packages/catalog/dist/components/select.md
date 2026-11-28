@@ -91,7 +91,9 @@ const options = (selected: boolean) => (
   <>
     <SelectGroup>
       <SelectHeading>Roles</SelectHeading>
-      <SelectOption value="editor" selected={selected}>Editor</SelectOption>
+      <SelectOption value="editor" selected={selected}>
+        Editor
+      </SelectOption>
       <SelectOption value="viewer">Viewer</SelectOption>
     </SelectGroup>
     <SelectSeparator />
@@ -100,11 +102,17 @@ const options = (selected: boolean) => (
 );
 
 <div className="grid w-400 grid-cols-2 gap-12">
-  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (
-    <Select key={v} variant={v} aria-label={v} defaultValue="editor">{options(false)}</Select>
+  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map((v) => (
+    <Select key={v} variant={v} aria-label={v} defaultValue="editor">
+      {options(false)}
+    </Select>
   ))}
-  <Field label="Role" variant="soft"><Select defaultValue="admin">{options(false)}</Select></Field>
-  <Field label="Role" variant="subtle" size="sm"><Select defaultValue="admin">{options(false)}</Select></Field>
+  <Field label="Role" variant="soft">
+    <Select defaultValue="admin">{options(false)}</Select>
+  </Field>
+  <Field label="Role" variant="subtle" size="sm">
+    <Select defaultValue="admin">{options(false)}</Select>
+  </Field>
 </div>
 ```
 

@@ -31,9 +31,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          'svg',
-        ],
+        args: ['svg'],
         calls: 1,
       },
       {

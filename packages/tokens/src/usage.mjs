@@ -12,24 +12,32 @@ const tones = {
 
 const fixed = {
   bg: 'Page background behind every other surface. Use as `bg-bg`.',
-  'bg-sunken': 'Recessed area below the page level: wells, code blocks, track backgrounds. Use as `bg-bg-sunken`.',
+  'bg-sunken':
+    'Recessed area below the page level: wells, code blocks, track backgrounds. Use as `bg-bg-sunken`.',
   surface: 'Resting card, panel, field and dialog surface. Use as `bg-surface`.',
-  'surface-raised': 'Surface that floats above other surfaces, such as a popover, menu or toast. Use as `bg-surface-raised` together with one elevation shadow.',
-  'surface-muted': 'Pale fill for a quiet control, tag or track on a surface. Use as `bg-surface-muted`.',
-  'surface-inverse': 'Deep fill for the primary button and for emphasis. Pair with `text-inverse`. Use as `bg-surface-inverse`.',
+  'surface-raised':
+    'Surface that floats above other surfaces, such as a popover, menu or toast. Use as `bg-surface-raised` together with one elevation shadow.',
+  'surface-muted':
+    'Pale fill for a quiet control, tag or track on a surface. Use as `bg-surface-muted`.',
+  'surface-inverse':
+    'Deep fill for the primary button and for emphasis. Pair with `text-inverse`. Use as `bg-surface-inverse`.',
   scrim: 'Dim layer behind a modal dialog or sheet. Translucent, so the page stays visible.',
   text: 'Primary text and icons. Use as `text-text`.',
-  'text-secondary': 'Descriptions, secondary labels and supporting copy. Use as `text-text-secondary`.',
+  'text-secondary':
+    'Descriptions, secondary labels and supporting copy. Use as `text-text-secondary`.',
   'text-tertiary': 'Metadata, placeholders and hints. Use as `text-text-tertiary`.',
   'text-disabled': 'Text and icons of a disabled control. It is not measured for contrast.',
   'text-inverse': 'Text and icons on `surface-inverse` and other deep fills.',
   'text-inverse-secondary': 'Secondary text and icons on `surface-inverse` and other deep fills.',
-  'fill-inverse': 'Faint translucent layer on a deep fill, such as a hovered or selected row on `surface-inverse`.',
+  'fill-inverse':
+    'Faint translucent layer on a deep fill, such as a hovered or selected row on `surface-inverse`.',
   'track-off': 'Track of a switch that is off.',
   'border-subtle': 'Faintest line: dividers inside a surface and the resting edge of a card.',
   border: 'Default line: field outlines, table rules and separators.',
-  'border-strong': 'Emphasized line: a focused edge, a selected outline or a divider that must stay visible.',
-  'fill-hover': 'Translucent layer over any surface while the pointer is over it. Never define a separate hover color.',
+  'border-strong':
+    'Emphasized line: a focused edge, a selected outline or a divider that must stay visible.',
+  'fill-hover':
+    'Translucent layer over any surface while the pointer is over it. Never define a separate hover color.',
   'fill-pressed': 'Translucent layer over any surface while it is pressed.',
   'fill-selected': 'Translucent layer over a selected row, item or tab.',
   'focus-ring': 'Outer ring of a keyboard-focused control.',
@@ -42,9 +50,11 @@ const fixed = {
   'syntax-comment': 'Comments in code.',
   'media-on': 'Text and icons drawn over a photo or video. Fixed white in both themes.',
   'media-on-muted': 'Secondary text and icons drawn over a photo or video. Fixed in both themes.',
-  'media-scrim': 'Darkening gradient behind text that sits on a photo or video. Fixed in both themes.',
+  'media-scrim':
+    'Darkening gradient behind text that sits on a photo or video. Fixed in both themes.',
   'media-shade': 'Solid black shade for media letterboxing. Fixed in both themes.',
-  'swatch-edge': 'Hairline around a color swatch so a light swatch stays visible on a light surface. Fixed in both themes.',
+  'swatch-edge':
+    'Hairline around a color swatch so a light swatch stays visible on a light surface. Fixed in both themes.',
   'control-thumb': 'Thumb of a switch or slider. Stays light in both themes.',
   'canvas-handle': 'Fill of a selection handle on a design canvas. Fixed in both themes.',
   'canvas-guide-on': 'Label color on a canvas smart guide. Fixed in both themes.',
@@ -56,20 +66,30 @@ const fixed = {
 const statusUse = (tone, suffix) => {
   const meaning = tones[tone];
   switch (suffix) {
-    case '': return `Mark for ${meaning}. Draws dots, icons and chart marks, never body text.`;
-    case 'text': return `Text and icon ink for ${tone} on \`bg\`, \`surface\` or the ${tone} wash.`;
-    case 'wash': return `Pale fill behind ${tone} content: an alert, a badge or a diff line.`;
-    case 'edge': return `Border of a ${tone} alert, badge or field.`;
-    case 'solid': return `Strong fill of a ${tone} button or badge. Pair the label with \`${tone}-on\`.`;
-    case 'on': return `Label and icon color on \`${tone}-solid\`.`;
-    default: throw new Error(`unknown status suffix ${suffix}`);
+    case '':
+      return `Mark for ${meaning}. Draws dots, icons and chart marks, never body text.`;
+    case 'text':
+      return `Text and icon ink for ${tone} on \`bg\`, \`surface\` or the ${tone} wash.`;
+    case 'wash':
+      return `Pale fill behind ${tone} content: an alert, a badge or a diff line.`;
+    case 'edge':
+      return `Border of a ${tone} alert, badge or field.`;
+    case 'solid':
+      return `Strong fill of a ${tone} button or badge. Pair the label with \`${tone}-on\`.`;
+    case 'on':
+      return `Label and icon color on \`${tone}-solid\`.`;
+    default:
+      throw new Error(`unknown status suffix ${suffix}`);
   }
 };
 
 const entries = { ...fixed };
-for (const tone of Object.keys(tones)) for (const suffix of ['', 'text', 'wash', 'edge', 'solid', 'on']) entries[suffix ? `${tone}-${suffix}` : tone] = statusUse(tone, suffix);
+for (const tone of Object.keys(tones))
+  for (const suffix of ['', 'text', 'wash', 'edge', 'solid', 'on'])
+    entries[suffix ? `${tone}-${suffix}` : tone] = statusUse(tone, suffix);
 for (const h of categoryHues) {
-  entries[`category-${h}`] = `Mark for the ${h} category: a dot, tile or chip accent. The name beside a dot is set in \`text\`.`;
+  entries[`category-${h}`] =
+    `Mark for the ${h} category: a dot, tile or chip accent. The name beside a dot is set in \`text\`.`;
   entries[`category-${h}-face`] = `Pale face of a ${h} category chip or tile.`;
   entries[`category-${h}-edge`] = `Border of a ${h} category chip or tile.`;
   entries[`category-${h}-ink`] = `Ink on \`category-${h}-face\`.`;
@@ -97,9 +117,12 @@ export function semanticGroupOf(name) {
   return 'fixed';
 }
 
-const missing = Object.keys(semantic).filter(name => !entries[name]);
-const extra = Object.keys(entries).filter(name => !semantic[name]);
-if (missing.length || extra.length) throw new Error(`usage.mjs does not match the semantic tokens${missing.length ? `; missing: ${missing.join(', ')}` : ''}${extra.length ? `; unknown: ${extra.join(', ')}` : ''}`);
+const missing = Object.keys(semantic).filter((name) => !entries[name]);
+const extra = Object.keys(entries).filter((name) => !semantic[name]);
+if (missing.length || extra.length)
+  throw new Error(
+    `usage.mjs does not match the semantic tokens${missing.length ? `; missing: ${missing.join(', ')}` : ''}${extra.length ? `; unknown: ${extra.join(', ')}` : ''}`,
+  );
 
 /** semantic token name → where to use it */
 export const semanticUse = entries;

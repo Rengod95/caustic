@@ -69,14 +69,21 @@ Oklch:
 <ChannelSlider
   className="gap-14"
   defaultValue={{ l: 0.66, c: 0.17, h: 42 }}
-  note={<span className="block leading-17">Each track paints the real color range of its channel, with the other two channels held fixed. Ranges outside sRGB are mapped by the browser.</span>}
+  note={
+    <span className="block leading-17">
+      Each track paints the real color range of its channel, with the other two channels held
+      fixed. Ranges outside sRGB are mapped by the browser.
+    </span>
+  }
 />
 ```
 
 Hsl space:
 
 ```tsx
-<div className="w-384"><ChannelSlider defaultSpace="hsl" defaultValue={{ l: 0.66, c: 0.17, h: 42 }} /></div>
+<div className="w-384">
+  <ChannelSlider defaultSpace="hsl" defaultValue={{ l: 0.66, c: 0.17, h: 42 }} />
+</div>
 ```
 
 More examples: Hex space. Read them with `npx @caustic/cli show channel-slider --depth full`.

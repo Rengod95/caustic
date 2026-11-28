@@ -33,18 +33,43 @@ function withGlyphs(child: ReactNode): ReactNode {
     if (part !== '') runs.push({ key: offset, part });
     offset += part.length;
   }
-  return runs.map(({ key, part }) => (
+  return runs.map(({ key, part }) =>
     // ⌘ is not in the UI font: the fallback font draws it about 1px off the cap centre and differently per platform, so it is the Command icon (as big as the text, centred like any icon). The symbol stays in the text for screen readers.
-    part === '⌘'
-      ? <span key={key} data-slot="kbd-glyph" className="inline-flex"><Command aria-hidden /><span className="sr-only">⌘</span></span>
-      : GLYPH.test(part)
-      ? <span key={key} data-slot="kbd-glyph" className="inline-block leading-none [text-box:trim-both_cap_alphabetic]">{part}</span>
-      : <span key={key} data-slot="kbd-text" className="inline-block [text-box:trim-both_cap_alphabetic]">{part}</span>
-  ));
+    part === '⌘' ? (
+      <span key={key} data-slot="kbd-glyph" className="inline-flex">
+        <Command aria-hidden />
+        <span className="sr-only">⌘</span>
+      </span>
+    ) : GLYPH.test(part) ? (
+      <span
+        key={key}
+        data-slot="kbd-glyph"
+        className="inline-block leading-none [text-box:trim-both_cap_alphabetic]"
+      >
+        {part}
+      </span>
+    ) : (
+      <span
+        key={key}
+        data-slot="kbd-text"
+        className="inline-block [text-box:trim-both_cap_alphabetic]"
+      >
+        {part}
+      </span>
+    ),
+  );
 }
 
 /** A keyboard key or shortcut chord, e.g. <Kbd>⌘K</Kbd>. an svg icon is as big as the text (1em), so icon and text share one centre line. */
-export function Kbd({ tone, variant, size, radius, className, children, ...props }: KbdProps): JSX.Element {
+export function Kbd({
+  tone,
+  variant,
+  size,
+  radius,
+  className,
+  children,
+  ...props
+}: KbdProps): JSX.Element {
   return (
     <kbd
       data-slot="kbd"

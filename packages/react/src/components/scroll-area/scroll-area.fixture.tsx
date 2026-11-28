@@ -12,11 +12,19 @@ function Frame(props: ScrollAreaProps) {
       <ScrollArea {...props}>
         {horizontal ? (
           <div className="flex items-center gap-8 whitespace-nowrap px-12 py-12 font-ui text-body font-medium text-text">
-            {tokens.map(t => <span key={t} className="flex-none rounded-sm bg-surface-muted px-8 py-4">{t}</span>)}
+            {tokens.map((t) => (
+              <span key={t} className="flex-none rounded-sm bg-surface-muted px-8 py-4">
+                {t}
+              </span>
+            ))}
           </div>
         ) : (
           <div className="grid">
-            {rows.map(r => <div key={r} className="px-12 py-6 font-ui text-body font-medium text-text">{r}</div>)}
+            {rows.map((r) => (
+              <div key={r} className="px-12 py-6 font-ui text-body font-medium text-text">
+                {r}
+              </div>
+            ))}
           </div>
         )}
       </ScrollArea>
@@ -26,7 +34,7 @@ function Frame(props: ScrollAreaProps) {
 
 export const fixture: Fixture = defineFixture({
   id: 'scroll-area',
-  render: props => <Frame {...props} />,
+  render: (props) => <Frame {...props} />,
   examples: {
     vertical: () => <Frame scrollbar="always" fade label="Layers" />,
   },

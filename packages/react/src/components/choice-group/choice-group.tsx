@@ -1,13 +1,35 @@
 'use client';
 import { Check } from '../../icons/index.ts';
-import { createContext, useCallback, useContext, useId, useMemo, useRef, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useId,
+  useMemo,
+  useRef,
+  type ComponentProps,
+  type KeyboardEvent,
+  type ReactNode,
+  type JSX,
+} from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Gap, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import {
-  choiceGroupAnswerDescriptionVariants, choiceGroupAnswerIndicatorVariants, choiceGroupAnswerVariants, choiceGroupCardDescriptionVariants,
-  choiceGroupCardIndicatorVariants, choiceGroupCardTitleVariants, choiceGroupCardVariants, choiceGroupIconVariants, choiceGroupPriceUnitVariants,
-  choiceGroupPriceVariants, choiceGroupQuestionVariants, choiceGroupVariants, type ChoiceLayout, type ChoiceSelection,
+  choiceGroupAnswerDescriptionVariants,
+  choiceGroupAnswerIndicatorVariants,
+  choiceGroupAnswerVariants,
+  choiceGroupCardDescriptionVariants,
+  choiceGroupCardIndicatorVariants,
+  choiceGroupCardTitleVariants,
+  choiceGroupCardVariants,
+  choiceGroupIconVariants,
+  choiceGroupPriceUnitVariants,
+  choiceGroupPriceVariants,
+  choiceGroupQuestionVariants,
+  choiceGroupVariants,
+  type ChoiceLayout,
+  type ChoiceSelection,
 } from './choice-group.variants.ts';
 
 type ChoiceType = 'single' | 'multiple';
@@ -27,8 +49,15 @@ interface Ctx {
   selection: ChoiceSelection;
 }
 const GroupCtx = createContext<Ctx>({
-  layout: 'answer', type: 'single', value: '', select: () => {}, disabled: false,
-  variant: undefined, radius: undefined, size: undefined, selection: 'invert',
+  layout: 'answer',
+  type: 'single',
+  value: '',
+  select: () => {},
+  disabled: false,
+  variant: undefined,
+  radius: undefined,
+  size: undefined,
+  selection: 'invert',
 });
 
 /**
@@ -36,7 +65,10 @@ const GroupCtx = createContext<Ctx>({
  * (outline in every layout), size = padding and type (md), radius = item corners (md). A grid of equal tiles is
  * ChoiceTiles.
  */
-export interface ChoiceGroupProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'dir'> {
+export interface ChoiceGroupProps extends Omit<
+  ComponentProps<'div'>,
+  'defaultValue' | 'onChange' | 'dir'
+> {
   /** answer (default) = rows of an indicator, a label and a hint under a question; card = whole-card options with a title, description and price. */
   layout?: ChoiceLayout;
   /** single = a radiogroup (one value); multiple = a group of checkboxes (a list of values). */
@@ -64,17 +96,42 @@ const ARROWS: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft:
 
 /** One or several choices from a set, as answer rows or cards. One radiogroup (or checkbox group) with roving focus. */
 export function ChoiceGroup({
-  layout, type = 'single', value, defaultValue, onValueChange, disabled = false, columns, gap, question,
-  variant, radius, size, selection = 'invert', className, onKeyDown, children, ...props
+  layout,
+  type = 'single',
+  value,
+  defaultValue,
+  onValueChange,
+  disabled = false,
+  columns,
+  gap,
+  question,
+  variant,
+  radius,
+  size,
+  selection = 'invert',
+  className,
+  onKeyDown,
+  children,
+  ...props
 }: ChoiceGroupProps): JSX.Element {
   const resolved: ChoiceLayout = layout ?? 'answer';
-  const [current, setCurrent] = useControllableState<string | string[]>({ value, defaultValue: defaultValue ?? (type === 'single' ? '' : []), onChange: onValueChange });
+  const [current, setCurrent] = useControllableState<string | string[]>({
+    value,
+    defaultValue: defaultValue ?? (type === 'single' ? '' : []),
+    onChange: onValueChange,
+  });
   const ref = useRef<HTMLDivElement>(null);
   const questionId = useId();
-  const select = useCallback((v: string) => {
-    if (type === 'single') setCurrent(v);
-    else { const list = Array.isArray(current) ? current : []; setCurrent(list.includes(v) ? list.filter(x => x !== v) : [...list, v]); }
-  }, [type, current, setCurrent]);
+  const select = useCallback(
+    (v: string) => {
+      if (type === 'single') setCurrent(v);
+      else {
+        const list = Array.isArray(current) ? current : [];
+        setCurrent(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
+      }
+    },
+    [type, current, setCurrent],
+  );
   // Single: arrow keys choose the item they move to, so the selection never lags behind roving focus. Multiple: every
   // checkbox is its own tab stop and Space toggles it.
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -82,35 +139,70 @@ export function ChoiceGroup({
     if (e.defaultPrevented || type !== 'single' || disabled) return;
     const step = ARROWS[e.key];
     if (!step) return;
-    const items = [...(ref.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]:not(:disabled)') ?? [])];
+    const items = [
+      ...(ref.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]:not(:disabled)') ?? []),
+    ];
     if (!items.length) return;
-    const i = items.findIndex(el => el === document.activeElement);
+    const i = items.findIndex((el) => el === document.activeElement);
     const next = items[(i + step + items.length) % items.length];
     e.preventDefault();
     next?.focus();
     if (next?.dataset.value !== undefined) setCurrent(next.dataset.value);
   };
   const cols = columns ?? 'auto';
-  const named = question !== null && question !== undefined && (props['aria-label'] === null || props['aria-label'] === undefined) && (props['aria-labelledby'] === null || props['aria-labelledby'] === undefined);
+  const named =
+    question !== null &&
+    question !== undefined &&
+    (props['aria-label'] === null || props['aria-label'] === undefined) &&
+    (props['aria-labelledby'] === null || props['aria-labelledby'] === undefined);
   const group = useMemo(
-    () => ({ layout: resolved, type, value: current, select, disabled, variant, radius, size, selection }),
+    () => ({
+      layout: resolved,
+      type,
+      value: current,
+      select,
+      disabled,
+      variant,
+      radius,
+      size,
+      selection,
+    }),
     [resolved, type, current, select, disabled, variant, radius, size, selection],
   );
   return (
     <GroupCtx.Provider value={group}>
       <div
-        ref={ref} role={type === 'single' ? 'radiogroup' : 'group'} aria-disabled={disabled || undefined} aria-labelledby={named ? questionId : undefined}
-        data-slot="choice-group" data-layout={resolved} data-type={type} data-columns={cols}
-        className={cn(choiceGroupVariants({ layout: resolved, columns: cols, gap }), className)} onKeyDown={handleKeyDown} {...props}
+        ref={ref}
+        role={type === 'single' ? 'radiogroup' : 'group'}
+        aria-disabled={disabled || undefined}
+        aria-labelledby={named ? questionId : undefined}
+        data-slot="choice-group"
+        data-layout={resolved}
+        data-type={type}
+        data-columns={cols}
+        className={cn(choiceGroupVariants({ layout: resolved, columns: cols, gap }), className)}
+        onKeyDown={handleKeyDown}
+        {...props}
       >
-        {question !== null && question !== undefined && <span id={questionId} data-slot="choice-group-question" className={choiceGroupQuestionVariants()}>{question}</span>}
+        {question !== null && question !== undefined && (
+          <span
+            id={questionId}
+            data-slot="choice-group-question"
+            className={choiceGroupQuestionVariants()}
+          >
+            {question}
+          </span>
+        )}
         {children}
       </div>
     </GroupCtx.Provider>
   );
 }
 
-export interface ChoiceGroupItemProps extends Omit<ComponentProps<'button'>, 'value' | 'title' | 'children' | 'type'> {
+export interface ChoiceGroupItemProps extends Omit<
+  ComponentProps<'button'>,
+  'value' | 'title' | 'children' | 'type'
+> {
   /** Identity of the option (the radio or checkbox value). */
   value: string;
   /** Option name: answer label, card title. */
@@ -126,39 +218,117 @@ export interface ChoiceGroupItemProps extends Omit<ComponentProps<'button'>, 'va
 }
 
 export function ChoiceGroupItem({
-  value, title, description, icon, price, priceUnit, disabled, className, onClick, ...props
+  value,
+  title,
+  description,
+  icon,
+  price,
+  priceUnit,
+  disabled,
+  className,
+  onClick,
+  ...props
 }: ChoiceGroupItemProps): JSX.Element {
   const ctx = useContext(GroupCtx);
   const multiple = ctx.type === 'multiple';
-  const checked = multiple ? Array.isArray(ctx.value) && ctx.value.includes(value) : ctx.value === value;
+  const checked = multiple
+    ? Array.isArray(ctx.value) && ctx.value.includes(value)
+    : ctx.value === value;
   const off = disabled || ctx.disabled;
   const role = multiple ? 'checkbox' : 'radio';
   // Roving focus (single): the chosen item is the tab stop; with nothing chosen every item is.
   const tabIndex = multiple || checked || !ctx.value ? 0 : -1;
-  const choose = (e: Parameters<NonNullable<ComponentProps<'button'>['onClick']>>[0]) => { onClick?.(e); if (!e.defaultPrevented) ctx.select(value); };
-  const common = { 'data-layout': ctx.layout, 'data-value': value, disabled: off, tabIndex } as const;
-  const state = { role, 'aria-checked': checked, 'data-state': checked ? 'checked' : 'unchecked' } as const;
+  const choose = (e: Parameters<NonNullable<ComponentProps<'button'>['onClick']>>[0]) => {
+    onClick?.(e);
+    if (!e.defaultPrevented) ctx.select(value);
+  };
+  const common = {
+    'data-layout': ctx.layout,
+    'data-value': value,
+    disabled: off,
+    tabIndex,
+  } as const;
+  const state = {
+    role,
+    'aria-checked': checked,
+    'data-state': checked ? 'checked' : 'unchecked',
+  } as const;
 
   if (ctx.layout === 'card') {
     return (
       <button
-        type="button" data-slot="choice-group-item" {...common} {...state} data-type={role} data-variant={ctx.variant ?? 'outline'}
-        className={cn(choiceGroupCardVariants({ variant: ctx.variant, size: ctx.size, radius: ctx.radius, selection: ctx.selection }), className)}
-        onClick={choose} {...props}
+        type="button"
+        data-slot="choice-group-item"
+        {...common}
+        {...state}
+        data-type={role}
+        data-variant={ctx.variant ?? 'outline'}
+        className={cn(
+          choiceGroupCardVariants({
+            variant: ctx.variant,
+            size: ctx.size,
+            radius: ctx.radius,
+            selection: ctx.selection,
+          }),
+          className,
+        )}
+        onClick={choose}
+        {...props}
       >
-        <b data-slot="choice-group-title" className={cn(choiceGroupCardTitleVariants({ size: ctx.size, selection: ctx.selection }), icon !== null && icon !== undefined && 'flex items-center gap-8')}>
-          {icon !== null && icon !== undefined && <span data-slot="choice-group-icon" aria-hidden="true" className={choiceGroupIconVariants()}>{icon}</span>}
+        <b
+          data-slot="choice-group-title"
+          className={cn(
+            choiceGroupCardTitleVariants({ size: ctx.size, selection: ctx.selection }),
+            icon !== null && icon !== undefined && 'flex items-center gap-8',
+          )}
+        >
+          {icon !== null && icon !== undefined && (
+            <span
+              data-slot="choice-group-icon"
+              aria-hidden="true"
+              className={choiceGroupIconVariants()}
+            >
+              {icon}
+            </span>
+          )}
           {title}
         </b>
-        <span aria-hidden data-slot="choice-group-indicator" className={choiceGroupCardIndicatorVariants({ selection: ctx.selection })}>
-          <span data-slot="choice-group-indicator-dot" className="size-radio-dot rounded-full bg-current opacity-0 group-data-[state=checked]/choice:opacity-100 group-data-[state=checked]/choice:animate-pop group-data-[type=checkbox]/choice:hidden" />
+        <span
+          aria-hidden
+          data-slot="choice-group-indicator"
+          className={choiceGroupCardIndicatorVariants({ selection: ctx.selection })}
+        >
+          <span
+            data-slot="choice-group-indicator-dot"
+            className="size-radio-dot rounded-full bg-current opacity-0 group-data-[state=checked]/choice:opacity-100 group-data-[state=checked]/choice:animate-pop group-data-[type=checkbox]/choice:hidden"
+          />
           <Check className="hidden opacity-0 group-data-[type=checkbox]/choice:block group-data-[state=checked]/choice:opacity-100 group-data-[state=checked]/choice:animate-pop" />
         </span>
-        {description !== null && description !== undefined && <span data-slot="choice-group-description" className={choiceGroupCardDescriptionVariants({ size: ctx.size, selection: ctx.selection })}>{description}</span>}
+        {description !== null && description !== undefined && (
+          <span
+            data-slot="choice-group-description"
+            className={choiceGroupCardDescriptionVariants({
+              size: ctx.size,
+              selection: ctx.selection,
+            })}
+          >
+            {description}
+          </span>
+        )}
         {price !== null && price !== undefined && (
-          <span data-slot="choice-group-price" className={choiceGroupPriceVariants({ selection: ctx.selection })}>
+          <span
+            data-slot="choice-group-price"
+            className={choiceGroupPriceVariants({ selection: ctx.selection })}
+          >
             {price}
-            {priceUnit !== null && priceUnit !== undefined && <small data-slot="choice-group-price-unit" className={choiceGroupPriceUnitVariants({ selection: ctx.selection })}>{priceUnit}</small>}
+            {priceUnit !== null && priceUnit !== undefined && (
+              <small
+                data-slot="choice-group-price-unit"
+                className={choiceGroupPriceUnitVariants({ selection: ctx.selection })}
+              >
+                {priceUnit}
+              </small>
+            )}
           </span>
         )}
       </button>
@@ -167,16 +337,47 @@ export function ChoiceGroupItem({
 
   return (
     <button
-      type="button" data-slot="choice-group-item" {...common} {...state}
-      className={cn(choiceGroupAnswerVariants({ variant: ctx.variant, size: ctx.size, radius: ctx.radius, selection: ctx.selection }), className)}
-      onClick={choose} {...props}
+      type="button"
+      data-slot="choice-group-item"
+      {...common}
+      {...state}
+      className={cn(
+        choiceGroupAnswerVariants({
+          variant: ctx.variant,
+          size: ctx.size,
+          radius: ctx.radius,
+          selection: ctx.selection,
+        }),
+        className,
+      )}
+      onClick={choose}
+      {...props}
     >
-      <span data-slot="choice-group-indicator" aria-hidden="true" className={choiceGroupAnswerIndicatorVariants({ type: ctx.type, selection: ctx.selection })}>
-        {checked && (multiple ? <Check aria-hidden className="size-icon-sm stroke-3 animate-pop" /> : <span className="size-radio-dot rounded-full bg-current animate-pop" />)}
+      <span
+        data-slot="choice-group-indicator"
+        aria-hidden="true"
+        className={choiceGroupAnswerIndicatorVariants({ type: ctx.type, selection: ctx.selection })}
+      >
+        {checked &&
+          (multiple ? (
+            <Check aria-hidden className="size-icon-sm stroke-3 animate-pop" />
+          ) : (
+            <span className="size-radio-dot rounded-full bg-current animate-pop" />
+          ))}
       </span>
       <span data-slot="choice-group-title" className="block">
         {title}
-        {description !== null && description !== undefined && <span data-slot="choice-group-description" className={choiceGroupAnswerDescriptionVariants({ size: ctx.size, selection: ctx.selection })}>{description}</span>}
+        {description !== null && description !== undefined && (
+          <span
+            data-slot="choice-group-description"
+            className={choiceGroupAnswerDescriptionVariants({
+              size: ctx.size,
+              selection: ctx.selection,
+            })}
+          >
+            {description}
+          </span>
+        )}
       </span>
     </button>
   );

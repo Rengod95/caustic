@@ -2,33 +2,49 @@ import { cva } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
-type PaintWellVariantAxes = { variant?: 'solid' | 'soft' | 'outline' | 'ghost'; radius?: BlockRadius };
+type PaintWellVariantAxes = {
+  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
+  radius?: BlockRadius;
+};
 
 /**
  * The paint row and its message: a bare column (variant ghost, the default). Common props this row supports: solid, soft
  * and outline put the row on a 6px-inset panel (surface.raised with a subtle hairline, surface.muted, or the border
  * hairline); radius shapes that panel, and it has no visible effect on the bare ghost column. The paint itself never changes.
  */
-export const paintWellVariants: VariantFn<PaintWellVariantAxes> = cva('flex min-w-0 flex-col gap-8', {
-  variants: {
-    variant: {
-      solid: 'bg-surface-raised p-6 inset-ring inset-ring-border-subtle',
-      soft: 'bg-surface-muted p-6',
-      outline: 'p-6 inset-ring inset-ring-border',
-      ghost: '',
+export const paintWellVariants: VariantFn<PaintWellVariantAxes> = cva(
+  'flex min-w-0 flex-col gap-8',
+  {
+    variants: {
+      variant: {
+        solid: 'bg-surface-raised p-6 inset-ring inset-ring-border-subtle',
+        soft: 'bg-surface-muted p-6',
+        outline: 'p-6 inset-ring inset-ring-border',
+        ghost: '',
+      },
+      radius: blockRadiusClass,
     },
-    radius: blockRadiusClass,
+    defaultVariants: { variant: 'ghost', radius: 'none' },
   },
-  defaultVariants: { variant: 'ghost', radius: 'none' },
-});
+);
 
 type PaintWellRowVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /** Well, hex and alpha (or Detach) in one row; the row is the height of the Input at that size (xs 32, sm 36, md 40, lg 44) and the gap steps with it (8, 8, 10, 12). */
-export const paintWellRowVariants: VariantFn<PaintWellRowVariantAxes> = cva('grid grid-cols-[auto_1fr_auto] items-center', {
-  variants: { size: { xs: 'h-field-xs gap-8', sm: 'h-field-sm gap-8', md: 'h-field-md gap-10', lg: 'h-field-lg gap-12' } },
-  defaultVariants: { size: 'md' },
-});
+export const paintWellRowVariants: VariantFn<PaintWellRowVariantAxes> = cva(
+  'grid grid-cols-[auto_1fr_auto] items-center',
+  {
+    variants: {
+      size: {
+        xs: 'h-field-xs gap-8',
+        sm: 'h-field-sm gap-8',
+        md: 'h-field-md gap-10',
+        lg: 'h-field-lg gap-12',
+      },
+    },
+    defaultVariants: { size: 'md' },
+  },
+);
 
 type PaintWellSwatchVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -37,10 +53,13 @@ type PaintWellSwatchVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
  * fields), always a square, sm radius. It sits flush with the field's top and bottom edge lines (the inset keeps it a touch
  * lighter than the field so it does not read as a second, bigger control). Round 5 (owner 2026-11-28).
  */
-export const paintWellSwatchVariants: VariantFn<PaintWellSwatchVariantAxes> = cva('shrink-0 rounded-sm', {
-  variants: { size: { xs: 'size-24', sm: 'size-28', md: 'size-32', lg: 'size-36' } },
-  defaultVariants: { size: 'md' },
-});
+export const paintWellSwatchVariants: VariantFn<PaintWellSwatchVariantAxes> = cva(
+  'shrink-0 rounded-sm',
+  {
+    variants: { size: { xs: 'size-24', sm: 'size-28', md: 'size-32', lg: 'size-36' } },
+    defaultVariants: { size: 'md' },
+  },
+);
 
 type PaintWellAlphaVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 

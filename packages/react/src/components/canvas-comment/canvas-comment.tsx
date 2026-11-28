@@ -4,10 +4,21 @@ import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
-import { blockRadiusClass, shadowClass, type BlockRadius, type Shadow, type Size, type Variant } from '../../lib/common-props.ts';
+import {
+  blockRadiusClass,
+  shadowClass,
+  type BlockRadius,
+  type Shadow,
+  type Size,
+  type Variant,
+} from '../../lib/common-props.ts';
 import { overlayRectStyle, type OverlayRect } from '../../lib/overlay-rect.ts';
 import {
-  canvasCommentAuthorVariants, canvasCommentBubbleVariants, canvasCommentOrbVariants, canvasCommentPinVariants, canvasCommentVariants,
+  canvasCommentAuthorVariants,
+  canvasCommentBubbleVariants,
+  canvasCommentOrbVariants,
+  canvasCommentPinVariants,
+  canvasCommentVariants,
 } from './canvas-comment.variants.ts';
 
 /**
@@ -48,15 +59,41 @@ export interface CanvasCommentProps extends Omit<ComponentProps<'div'>, 'childre
 
 /** A comment pinned to the canvas: the pin marker and, when open, its speech bubble beside it. */
 export function CanvasComment({
-  author = 'human', initials = 'MK', label, rect, open: openProp, defaultOpen = false, onOpenChange, authorName, body, children, onClick,
-  variant, radius, shadow, size, className, style, ...props
+  author = 'human',
+  initials = 'MK',
+  label,
+  rect,
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
+  authorName,
+  body,
+  children,
+  onClick,
+  variant,
+  radius,
+  shadow,
+  size,
+  className,
+  style,
+  ...props
 }: CanvasCommentProps): JSX.Element {
-  const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange });
-  const thread = (children !== null && children !== undefined) || (body !== null && body !== undefined);
-  const name = label ?? (authorName ? `Comment by ${authorName}` : author === 'agent' ? 'Comment by agent' : 'Comment');
+  const [open, setOpen] = useControllableState({
+    value: openProp,
+    defaultValue: defaultOpen,
+    onChange: onOpenChange,
+  });
+  const thread =
+    (children !== null && children !== undefined) || (body !== null && body !== undefined);
+  const name =
+    label ??
+    (authorName ? `Comment by ${authorName}` : author === 'agent' ? 'Comment by agent' : 'Comment');
   // The default bubble stays mounted while it closes, so its exit plays. A custom bubble (children) is shown while open.
   const bubbleItems = useMemo(
-    () => (open && (children === null || children === undefined) && body !== null && body !== undefined ? [{ authorName, size, body }] : []),
+    () =>
+      open && (children === null || children === undefined) && body !== null && body !== undefined
+        ? [{ authorName, size, body }]
+        : [],
     [open, children, body, authorName, size],
   );
   const bubbles = usePresence(bubbleItems, () => 'bubble');
@@ -76,20 +113,40 @@ export function CanvasComment({
         aria-expanded={thread ? open : undefined}
         className={cn(
           canvasCommentPinVariants({ author, variant, shadow, size }),
-          radius && radius !== 'md' && blockRadiusClass[radius], radius && radius !== 'md' && radius !== 'none' && 'rounded-bl-xs',
+          radius && radius !== 'md' && blockRadiusClass[radius],
+          radius && radius !== 'md' && radius !== 'none' && 'rounded-bl-xs',
         )}
-        onClick={event => { onClick?.(event); if (!event.defaultPrevented) setOpen(o => !o); }}
+        onClick={(event) => {
+          onClick?.(event);
+          if (!event.defaultPrevented) setOpen((o) => !o);
+        }}
       >
-        {author === 'agent'
-          ? <span data-slot="canvas-comment-orb" aria-hidden className={canvasCommentOrbVariants({ author })} />
-          : <span data-slot="canvas-comment-initials" aria-hidden>{initials}</span>}
+        {author === 'agent' ? (
+          <span
+            data-slot="canvas-comment-orb"
+            aria-hidden
+            className={canvasCommentOrbVariants({ author })}
+          />
+        ) : (
+          <span data-slot="canvas-comment-initials" aria-hidden>
+            {initials}
+          </span>
+        )}
       </button>
       {bubbles.entries.map(({ item, present }) => (
         <CanvasCommentBubble
-          key="bubble" {...defined({ authorName: item.authorName })} size={item.size} data-state={present ? 'open' : 'closed'}
-          aria-hidden={present ? undefined : true} inert={!present}
-          onAnimationEnd={e => { if (e.target === e.currentTarget) bubbles.exited('bubble'); }}
-        >{item.body}</CanvasCommentBubble>
+          key="bubble"
+          {...defined({ authorName: item.authorName })}
+          size={item.size}
+          data-state={present ? 'open' : 'closed'}
+          aria-hidden={present ? undefined : true}
+          inert={!present}
+          onAnimationEnd={(e) => {
+            if (e.target === e.currentTarget) bubbles.exited('bubble');
+          }}
+        >
+          {item.body}
+        </CanvasCommentBubble>
       ))}
       {open && children}
     </div>
@@ -120,19 +177,48 @@ export interface CanvasCommentBubbleProps extends ComponentProps<'div'> {
 
 /** The bubble part: a thick-glass speech bubble with the author on its own line and the message under it. */
 export function CanvasCommentBubble({
-  authorName, rect, variant, radius, shadow, size, className, style, children, ...props
+  authorName,
+  rect,
+  variant,
+  radius,
+  shadow,
+  size,
+  className,
+  style,
+  children,
+  ...props
 }: CanvasCommentBubbleProps): JSX.Element {
   const surface = variant ?? 'solid';
   const cls = cn(
-    canvasCommentBubbleVariants({ placed: rect !== undefined, surface, elevation: shadow, bubbleSize: size }),
+    canvasCommentBubbleVariants({
+      placed: rect !== undefined,
+      surface,
+      elevation: shadow,
+      bubbleSize: size,
+    }),
     surface !== 'solid' && shadow && shadow !== 'md' && shadowClass[shadow],
     // An explicit radius replaces the bubble radius; the tail corner stays square.
-    radius && radius !== 'md' && blockRadiusClass[radius], radius && radius !== 'md' && 'rounded-bl-none',
+    radius && radius !== 'md' && blockRadiusClass[radius],
+    radius && radius !== 'md' && 'rounded-bl-none',
     className,
   );
   return (
-    <div data-slot="canvas-comment-bubble" className={cls} style={overlayRectStyle(rect, style)} {...props}>
-      {authorName !== null && authorName !== undefined && <><b data-slot="canvas-comment-author" className={canvasCommentAuthorVariants({ bubbleSize: size })}>{authorName}</b>{' '}</>}
+    <div
+      data-slot="canvas-comment-bubble"
+      className={cls}
+      style={overlayRectStyle(rect, style)}
+      {...props}
+    >
+      {authorName !== null && authorName !== undefined && (
+        <>
+          <b
+            data-slot="canvas-comment-author"
+            className={canvasCommentAuthorVariants({ bubbleSize: size })}
+          >
+            {authorName}
+          </b>{' '}
+        </>
+      )}
       <span data-slot="canvas-comment-body">{children}</span>
     </div>
   );

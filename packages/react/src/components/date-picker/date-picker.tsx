@@ -15,7 +15,10 @@ import { datePickerLengthVariants, datePickerVariants } from './date-picker.vari
 
 const defaultRangeLength = (days: number) => `${days} ${days === 1 ? 'day' : 'days'}`;
 
-export interface DatePickerProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'placeholder'> {
+export interface DatePickerProps extends Omit<
+  ComponentProps<'div'>,
+  'defaultValue' | 'onChange' | 'placeholder'
+> {
   /** One date or a start–end range. */
   mode?: 'single' | 'range';
   /** Controlled value: ISO date (single) or { from, to } (range). */
@@ -55,36 +58,92 @@ export interface DatePickerProps extends Omit<ComponentProps<'div'>, 'defaultVal
 
 /** Field-looking trigger that opens a Calendar panel. Wrap in Field for the label. */
 export function DatePicker({
-  mode = 'range', value, defaultValue, open, defaultOpen, placeholder = 'Select a date', shortcuts, today, disabled, invalid, name, inline = false, formatRangeLength = defaultRangeLength,
-  onValueChange, onOpenChange, variant, radius, shadow, size: sizeProp, className, onKeyDown, ...props
+  mode = 'range',
+  value,
+  defaultValue,
+  open,
+  defaultOpen,
+  placeholder = 'Select a date',
+  shortcuts,
+  today,
+  disabled,
+  invalid,
+  name,
+  inline = false,
+  formatRangeLength = defaultRangeLength,
+  onValueChange,
+  onOpenChange,
+  variant,
+  radius,
+  shadow,
+  size: sizeProp,
+  className,
+  onKeyDown,
+  ...props
 }: DatePickerProps): JSX.Element {
   const field = useFieldContext();
   const size = sizeProp ?? field?.size;
-  const [val, setVal] = useControllableState<DateValue | null>({ value, defaultValue: defaultValue ?? null, onChange: v => { if (v !== null && v !== undefined) onValueChange?.(v); } });
-  const [isOpen, setOpen] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen ?? false, onChange: onOpenChange });
+  const [val, setVal] = useControllableState<DateValue | null>({
+    value,
+    defaultValue: defaultValue ?? null,
+    onChange: (v) => {
+      if (v !== null && v !== undefined) onValueChange?.(v);
+    },
+  });
+  const [isOpen, setOpen] = useControllableState<boolean>({
+    value: open,
+    defaultValue: defaultOpen ?? false,
+    onChange: onOpenChange,
+  });
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   // Inline: the calendar stays mounted while it exits (data-state closed, inert), then leaves the DOM.
-  const presence = usePresence(inline && isOpen ? ['calendar'] : [], key => key);
+  const presence = usePresence(inline && isOpen ? ['calendar'] : [], (key) => key);
   const panel = presence.entries[0];
 
   const text = formatValue(val);
-  const complete = (v: DateValue) => mode === 'single' || typeof v === 'string' || v.to !== undefined;
+  const complete = (v: DateValue) =>
+    mode === 'single' || typeof v === 'string' || v.to !== undefined;
   const choose = (v: DateValue) => {
     setVal(v);
-    if (complete(v)) { setOpen(false); if (inline) triggerRef.current?.focus(); }
+    if (complete(v)) {
+      setOpen(false);
+      if (inline) triggerRef.current?.focus();
+    }
   };
   const range = val !== null && val !== undefined && typeof val !== 'string' ? val : null;
   const single = typeof val === 'string' ? val : null;
-  const days = range?.to !== null && range?.to !== undefined && range.to !== range.from ? Math.round((parseIso(range.to).getTime() - parseIso(range.from).getTime()) / 86_400_000) + 1 : null;
-  const length = days !== null && days !== undefined && formatRangeLength ? formatRangeLength(days) : null;
+  const days =
+    range?.to !== null && range?.to !== undefined && range.to !== range.from
+      ? Math.round((parseIso(range.to).getTime() - parseIso(range.from).getTime()) / 86_400_000) + 1
+      : null;
+  const length =
+    days !== null && days !== undefined && formatRangeLength ? formatRangeLength(days) : null;
 
   const trigger = (
     <PickerTrigger
-      ref={triggerRef} data-slot="date-picker-trigger" {...defined({ variant, radius, size, placeholder })} leading={<CalendarIcon />}
-      trailing={<>{text && length !== null && length !== undefined ? <span data-slot="date-picker-length" className={datePickerLengthVariants()}>{length}</span> : null}<PickerTriggerChevron kind="dropdown" /></>}
-      open={isOpen} {...defined({ invalid: invalid ?? field?.invalid, disabled: disabled ?? field?.disabled, id: field?.id })}
-      aria-haspopup="dialog" {...defined({ 'aria-describedby': field?.describedBy })}
+      ref={triggerRef}
+      data-slot="date-picker-trigger"
+      {...defined({ variant, radius, size, placeholder })}
+      leading={<CalendarIcon />}
+      trailing={
+        <>
+          {text && length !== null && length !== undefined ? (
+            <span data-slot="date-picker-length" className={datePickerLengthVariants()}>
+              {length}
+            </span>
+          ) : null}
+          <PickerTriggerChevron kind="dropdown" />
+        </>
+      }
+      open={isOpen}
+      {...defined({
+        invalid: invalid ?? field?.invalid,
+        disabled: disabled ?? field?.disabled,
+        id: field?.id,
+      })}
+      aria-haspopup="dialog"
+      {...defined({ 'aria-describedby': field?.describedBy })}
       {...defined({ 'aria-labelledby': field ? `${field.id}-label ${field.id}` : undefined })}
       {...defined({ onClick: inline ? () => setOpen(!isOpen) : undefined })}
     >
@@ -92,28 +151,59 @@ export function DatePicker({
     </PickerTrigger>
   );
   const calendar = (extra: Partial<CalendarProps> & { 'data-state'?: string } = {}) => (
-    <Calendar mode={mode} value={val ?? undefined} today={today} shortcuts={shortcuts} onValueChange={choose} {...(shadow !== undefined ? { shadow } : {})} {...extra} />
+    <Calendar
+      mode={mode}
+      value={val ?? undefined}
+      today={today}
+      shortcuts={shortcuts}
+      onValueChange={choose}
+      {...(shadow !== undefined ? { shadow } : {})}
+      {...extra}
+    />
   );
   const label = mode === 'single' ? 'Choose a date' : 'Choose dates';
-  const hidden = name && (range
-    ? <><input type="hidden" name={`${name}-from`} value={range.from} /><input type="hidden" name={`${name}-to`} value={range.to ?? ''} /></>
-    : <input type="hidden" name={name} value={single ?? ''} />);
+  const hidden =
+    name &&
+    (range ? (
+      <>
+        <input type="hidden" name={`${name}-from`} value={range.from} />
+        <input type="hidden" name={`${name}-to`} value={range.to ?? ''} />
+      </>
+    ) : (
+      <input type="hidden" name={name} value={single ?? ''} />
+    ));
 
   const onRootKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(e);
-    if (inline && isOpen && e.key === 'Escape') { e.preventDefault(); setOpen(false); triggerRef.current?.focus(); }
+    if (inline && isOpen && e.key === 'Escape') {
+      e.preventDefault();
+      setOpen(false);
+      triggerRef.current?.focus();
+    }
   };
 
   if (inline) {
     return (
-      <div data-slot="date-picker" className={cn(datePickerVariants({ size }), className)} onKeyDown={onRootKeyDown} {...props}>
+      <div
+        data-slot="date-picker"
+        className={cn(datePickerVariants({ size }), className)}
+        onKeyDown={onRootKeyDown}
+        {...props}
+      >
         {trigger}
-        {panel && calendar({
-          role: 'dialog', 'aria-label': label,
-          className: 'data-[state=open]:animate-enter data-[state=closed]:animate-exit data-[state=closed]:pointer-events-none enter-scale origin-top',
-          'data-state': panel.present ? 'open' : 'closed', inert: !panel.present || undefined, 'aria-hidden': !panel.present || undefined,
-          onAnimationEnd: e => { if (!panel.present && e.target === e.currentTarget) presence.exited(panel.key); },
-        })}
+        {panel &&
+          calendar({
+            role: 'dialog',
+            'aria-label': label,
+            className:
+              'data-[state=open]:animate-enter data-[state=closed]:animate-exit data-[state=closed]:pointer-events-none enter-scale origin-top',
+            'data-state': panel.present ? 'open' : 'closed',
+            inert: !panel.present || undefined,
+            'aria-hidden': !panel.present || undefined,
+            onAnimationEnd: (e) => {
+              if (!panel.present && e.target === e.currentTarget) presence.exited(panel.key);
+            },
+          })}
         {hidden}
       </div>
     );
@@ -124,8 +214,18 @@ export function DatePicker({
         <Popover.Trigger asChild>{trigger}</Popover.Trigger>
         <Popover.Portal>
           <Popover.Content
-            ref={panelRef} aria-label={label} side="bottom" align="start" sideOffset={6} className="z-60 origin-(--radix-popover-content-transform-origin) outline-none data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side"
-            onOpenAutoFocus={e => { e.preventDefault(); panelRef.current?.querySelector<HTMLElement>('[data-slot="calendar-day"][tabindex="0"]')?.focus(); }}
+            ref={panelRef}
+            aria-label={label}
+            side="bottom"
+            align="start"
+            sideOffset={6}
+            className="z-60 origin-(--radix-popover-content-transform-origin) outline-none data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side"
+            onOpenAutoFocus={(e) => {
+              e.preventDefault();
+              panelRef.current
+                ?.querySelector<HTMLElement>('[data-slot="calendar-day"][tabindex="0"]')
+                ?.focus();
+            }}
           >
             {calendar()}
           </Popover.Content>

@@ -14,7 +14,7 @@ void describe('dialog portal', () => {
   before(async () => {
     harness = await startHarness();
     page = await harness.newPage({ theme: 'light' });
-    page.on('pageerror', error => errors.push(error.message));
+    page.on('pageerror', (error) => errors.push(error.message));
   });
 
   after(async () => {
@@ -39,12 +39,19 @@ void describe('dialog portal', () => {
       });
       const found = await page.evaluate(() => ({
         title: document.querySelector('[data-slot="dialog-title"]')?.textContent ?? null,
-        description: document.querySelector('[data-slot="dialog-description"]')?.textContent ?? null,
-        close: document.querySelector('[data-slot="dialog-close"]')?.getAttribute('aria-label') ?? null,
+        description:
+          document.querySelector('[data-slot="dialog-description"]')?.textContent ?? null,
+        close:
+          document.querySelector('[data-slot="dialog-close"]')?.getAttribute('aria-label') ?? null,
         role: document.querySelector('[data-slot="dialog"]')?.getAttribute('role') ?? null,
       }));
       assert.deepEqual(errors, []);
-      assert.deepEqual(found, { title: 'Delete theme', description: 'This removes 14 tokens.', close: 'Close', role: kind });
+      assert.deepEqual(found, {
+        title: 'Delete theme',
+        description: 'This removes 14 tokens.',
+        close: 'Close',
+        role: kind,
+      });
     });
   }
 });

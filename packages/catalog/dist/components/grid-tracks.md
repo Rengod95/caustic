@@ -64,23 +64,48 @@ The default value is marked with *.
 Grid tracks sizes:
 
 ```tsx
-const initial: TrackList = [{ size: null, unit: 'auto' }, { size: 1, unit: 'fr' }, { size: 240, unit: 'px' }];
+const initial: TrackList = [
+  { size: null, unit: 'auto' },
+  { size: 1, unit: 'fr' },
+  { size: 240, unit: 'px' },
+];
 
 function Sample(props: Partial<GridTracksProps>) {
   const [tracks, setTracks] = useState<TrackList>(props.tracks ?? props.defaultTracks ?? initial);
   return (
     <div className="w-272 max-w-full">
       <GridTracks
-        heading="Grid tracks" trackLabel={n => `Track ${n}`} unitLabel={n => `Track ${n} unit`} removeLabel={n => `Remove track ${n}`} autoLabel="Auto"
-        footer={<Button variant="outline" size="sm" iconStart={<Plus />} className="w-full" onClick={() => setTracks([...tracks, { size: 1, unit: 'fr' }])}>Add column</Button>}
-        {...props} tracks={tracks} onTracksChange={next => { setTracks(next); props.onTracksChange?.(next); }}
+        heading="Grid tracks"
+        trackLabel={(n) => `Track ${n}`}
+        unitLabel={(n) => `Track ${n} unit`}
+        removeLabel={(n) => `Remove track ${n}`}
+        autoLabel="Auto"
+        footer={
+          <Button
+            variant="outline"
+            size="sm"
+            iconStart={<Plus />}
+            className="w-full"
+            onClick={() => setTracks([...tracks, { size: 1, unit: 'fr' }])}
+          >
+            Add column
+          </Button>
+        }
+        {...props}
+        tracks={tracks}
+        onTracksChange={(next) => {
+          setTracks(next);
+          props.onTracksChange?.(next);
+        }}
       />
     </div>
   );
 }
 
 <div className="flex flex-wrap items-start gap-24">
-  {(['xs', 'sm', 'md', 'lg'] as const).map(size => <Sample key={size} size={size} heading={`Size ${size}`} />)}
+  {(['xs', 'sm', 'md', 'lg'] as const).map((size) => (
+    <Sample key={size} size={size} heading={`Size ${size}`} />
+  ))}
 </div>
 ```
 

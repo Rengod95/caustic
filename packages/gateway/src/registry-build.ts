@@ -2,32 +2,57 @@
 // (format: packages/cli/src/registry/item.ts). Output: apps/docs/public/registry/<id>.json and index.json, which the docs
 // site serves at /registry/. `--check` fails when the files on disk differ from a fresh build.
 // Usage: pnpm registry:build | pnpm registry:check
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join, posix, relative } from 'node:path';
 import ts from 'typescript';
-import { FORMAT_VERSION, sha256, type ItemKind, type RegistryFile, type RegistryIndex, type RegistryItem } from '@caustic/cli/registry-item';
+import {
+  FORMAT_VERSION,
+  sha256,
+  type ItemKind,
+  type RegistryFile,
+  type RegistryIndex,
+  type RegistryItem,
+} from '@caustic/cli/registry-item';
 import { componentsDir, reactSrc, root, tokensDist } from './paths.ts';
 import { assertShippable } from './registry-ext.ts';
 import { recipeItems } from './registry-recipes.ts';
 
 const outDir = join(root, 'apps/docs/public/registry');
 const reactDir = join(root, 'packages/react');
-const reactPkg: { version: string; dependencies: Record<string, string> } = JSON.parse(readFileSync(join(reactDir, 'package.json'), 'utf8'));
+const reactPkg: { version: string; dependencies: Record<string, string> } = JSON.parse(
+  readFileSync(join(reactDir, 'package.json'), 'utf8'),
+);
 const tokensDir = join(root, 'packages/tokens');
 
 const BINARY = /\.(woff2?|ttf|otf|png|jpg|jpeg|gif|webp)$/;
 const FIXTURE = /\.fixture\.tsx$/;
 const SKIP_DEPS = new Set(['react', 'react-dom']);
 
-type Draft = { id: string; kind: ItemKind; title: string; files: { path: string; abs: string; content: string; encoding?: 'base64' }[] };
+type Draft = {
+  id: string;
+  kind: ItemKind;
+  title: string;
+  files: { path: string; abs: string; content: string; encoding?: 'base64' }[];
+};
 
 function listFiles(dir: string): string[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? listFiles(join(dir, e.name)) : [join(dir, e.name)])).toSorted();
+  return readdirSync(dir, { withFileTypes: true })
+    .flatMap((e) => (e.isDirectory() ? listFiles(join(dir, e.name)) : [join(dir, e.name)]))
+    .toSorted();
 }
 
 function draftFile(abs: string, path: string): Draft['files'][number] {
   assertShippable(abs);
-  if (BINARY.test(abs)) return { path, abs, content: readFileSync(abs).toString('base64'), encoding: 'base64' };
+  if (BINARY.test(abs))
+    return { path, abs, content: readFileSync(abs).toString('base64'), encoding: 'base64' };
   return { path, abs, content: readFileSync(abs, 'utf8') };
 }
 
@@ -35,16 +60,33 @@ const stem = (file: string) => file.replace(/\.[^.]+$/, '');
 
 function collectDrafts(): Draft[] {
   const drafts: Draft[] = [];
-  for (const id of readdirSync(componentsDir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).toSorted()) {
+  for (const id of readdirSync(componentsDir, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .toSorted()) {
     const dir = join(componentsDir, id);
-    const files = listFiles(dir).filter(f => !FIXTURE.test(f)).map(f => draftFile(f, posix.join('components', id, relative(dir, f).split('\\').join('/'))));
+    const files = listFiles(dir)
+      .filter((f) => !FIXTURE.test(f))
+      .map((f) =>
+        draftFile(f, posix.join('components', id, relative(dir, f).split('\\').join('/'))),
+      );
     if (files.length) drafts.push({ id, kind: 'component', title: id, files });
   }
   const perFile = (folder: string, prefix: string) => {
     const dir = join(reactSrc, folder);
     for (const name of readdirSync(dir).toSorted()) {
-      if (!statSync(join(dir, name)).isFile() || FIXTURE.test(name) || (folder === 'lib' && name === 'fixture.ts')) continue;
-      drafts.push({ id: `${prefix}-${stem(name)}`, kind: 'lib', title: `${folder}/${name}`, files: [draftFile(join(dir, name), `${folder}/${name}`)] });
+      if (
+        !statSync(join(dir, name)).isFile() ||
+        FIXTURE.test(name) ||
+        (folder === 'lib' && name === 'fixture.ts')
+      )
+        continue;
+      drafts.push({
+        id: `${prefix}-${stem(name)}`,
+        kind: 'lib',
+        title: `${folder}/${name}`,
+        files: [draftFile(join(dir, name), `${folder}/${name}`)],
+      });
     }
   };
   perFile('lib', 'lib');
@@ -58,7 +100,9 @@ function collectDrafts(): Draft[] {
     kind: 'lib',
     title: 'icons (Solar set with Caustic gaps, drawn check, kind glyph)',
     files: [
-      ...listFiles(iconsDir).filter(f => f !== orbFile).map(f => draftFile(f, `icons/${relative(iconsDir, f).split('\\').join('/')}`)),
+      ...listFiles(iconsDir)
+        .filter((f) => f !== orbFile)
+        .map((f) => draftFile(f, `icons/${relative(iconsDir, f).split('\\').join('/')}`)),
       draftFile(join(reactDir, 'ICONS-NOTICE.md'), 'icons/ICONS-NOTICE.md'),
     ],
   });
@@ -72,18 +116,32 @@ function collectDrafts(): Draft[] {
     id: 'tokens',
     kind: 'tokens',
     title: 'token CSS (variables, Tailwind 4 theme) and the tailwind-merge scales',
-    files: ['caustic.css', 'theme.css', 'tw-merge.json'].map(f => draftFile(join(tokensDist, f), `tokens/${f}`)),
+    files: ['caustic.css', 'theme.css', 'tw-merge.json'].map((f) =>
+      draftFile(join(tokensDist, f), `tokens/${f}`),
+    ),
   });
   const fonts = join(tokensDir, 'fonts');
   drafts.push({
     id: 'tokens-fonts',
     kind: 'tokens',
     title: 'self-hosted web fonts and fonts.css',
-    files: [draftFile(join(tokensDist, 'fonts.css'), 'tokens/fonts.css'), ...listFiles(fonts).map(f => draftFile(f, `fonts/${relative(fonts, f).split('\\').join('/')}`))],
+    files: [
+      draftFile(join(tokensDist, 'fonts.css'), 'tokens/fonts.css'),
+      ...listFiles(fonts).map((f) =>
+        draftFile(f, `fonts/${relative(fonts, f).split('\\').join('/')}`),
+      ),
+    ],
   });
   // The stylesheet entry: the package's styles.css with the token imports pointed at the copied token files.
-  const styles = readFileSync(join(reactSrc, 'styles.css'), 'utf8').replaceAll('@caustic/tokens/caustic.css', './tokens/caustic.css').replaceAll('@caustic/tokens/theme.css', './tokens/theme.css');
-  drafts.push({ id: 'styles', kind: 'tokens', title: 'stylesheet entry: imports Tailwind, the token CSS and scans the copied files', files: [{ path: 'styles.css', abs: join(reactSrc, 'styles.css'), content: styles }] });
+  const styles = readFileSync(join(reactSrc, 'styles.css'), 'utf8')
+    .replaceAll('@caustic/tokens/caustic.css', './tokens/caustic.css')
+    .replaceAll('@caustic/tokens/theme.css', './tokens/theme.css');
+  drafts.push({
+    id: 'styles',
+    kind: 'tokens',
+    title: 'stylesheet entry: imports Tailwind, the token CSS and scans the copied files',
+    files: [{ path: 'styles.css', abs: join(reactSrc, 'styles.css'), content: styles }],
+  });
   return drafts;
 }
 
@@ -102,8 +160,14 @@ function build(): { items: RegistryItem[]; index: RegistryIndex } {
   const drafts = collectDrafts();
   const owner = new Map<string, string>(); // absolute source path -> item id
   const targetOwner = new Map<string, string>(); // registry path -> item id
-  for (const d of drafts) for (const f of d.files) { owner.set(f.abs, d.id); targetOwner.set(f.path, d.id); }
-  const tokenFiles = new Set(drafts.filter(d => d.kind === 'tokens').flatMap(d => d.files.map(f => f.path)));
+  for (const d of drafts)
+    for (const f of d.files) {
+      owner.set(f.abs, d.id);
+      targetOwner.set(f.path, d.id);
+    }
+  const tokenFiles = new Set(
+    drafts.filter((d) => d.kind === 'tokens').flatMap((d) => d.files.map((f) => f.path)),
+  );
   const items: RegistryItem[] = [];
 
   for (const d of drafts) {
@@ -117,27 +181,47 @@ function build(): { items: RegistryItem[]; index: RegistryIndex } {
           const spec = ref.fileName;
           if (spec.startsWith('.')) {
             const target = owner.get(join(dirname(f.abs), spec));
-            if (!target) throw new Error(`${d.id}: ${f.path} imports ${spec}, which no registry item contains`);
+            if (!target)
+              throw new Error(
+                `${d.id}: ${f.path} imports ${spec}, which no registry item contains`,
+              );
             if (target !== d.id) registryDeps.add(target);
           } else if (spec.startsWith('@caustic/tokens/')) {
             const target = tokenTarget(spec, tokenFiles);
-            if (!target) throw new Error(`${d.id}: ${f.path} imports ${spec}, which the tokens item does not copy`);
+            if (!target)
+              throw new Error(
+                `${d.id}: ${f.path} imports ${spec}, which the tokens item does not copy`,
+              );
             const rel = posix.relative(posix.dirname(f.path), target);
-            content = content.replaceAll(`'${spec}'`, `'${rel.startsWith('.') ? rel : `./${rel}`}'`).replaceAll(`"${spec}"`, `"${rel.startsWith('.') ? rel : `./${rel}`}"`);
+            content = content
+              .replaceAll(`'${spec}'`, `'${rel.startsWith('.') ? rel : `./${rel}`}'`)
+              .replaceAll(`"${spec}"`, `"${rel.startsWith('.') ? rel : `./${rel}`}"`);
             registryDeps.add(targetOwner.get(target) ?? 'tokens');
           } else {
             const pkg = packageOf(spec);
             if (SKIP_DEPS.has(pkg)) continue;
             const version = reactPkg.dependencies[pkg];
-            if (!version) throw new Error(`${d.id}: ${f.path} imports ${spec}, but ${pkg} is not a dependency of @caustic/react`);
+            if (!version)
+              throw new Error(
+                `${d.id}: ${f.path} imports ${spec}, but ${pkg} is not a dependency of @caustic/react`,
+              );
             deps.add(pkg);
           }
         }
       }
-      const bytes = f.encoding === 'base64' ? Buffer.from(content, 'base64') : Buffer.from(content, 'utf8');
-      files.push({ path: f.path, content, ...(f.encoding ? { encoding: f.encoding } : {}), sha256: sha256(bytes) });
+      const bytes =
+        f.encoding === 'base64' ? Buffer.from(content, 'base64') : Buffer.from(content, 'utf8');
+      files.push({
+        path: f.path,
+        content,
+        ...(f.encoding ? { encoding: f.encoding } : {}),
+        sha256: sha256(bytes),
+      });
     }
-    if (d.id === 'styles') { registryDeps.add('tokens'); registryDeps.add('icons'); }
+    if (d.id === 'styles') {
+      registryDeps.add('tokens');
+      registryDeps.add('icons');
+    }
     registryDeps.delete(d.id);
     items.push({
       formatVersion: FORMAT_VERSION,
@@ -146,16 +230,30 @@ function build(): { items: RegistryItem[]; index: RegistryIndex } {
       title: d.title,
       version: reactPkg.version,
       files,
-      dependencies: Object.fromEntries([...deps].toSorted().map(p => [p, reactPkg.dependencies[p] ?? ''])),
+      dependencies: Object.fromEntries(
+        [...deps].toSorted().map((p) => [p, reactPkg.dependencies[p] ?? '']),
+      ),
       registryDependencies: [...registryDeps].toSorted(),
     });
   }
-  items.push(...recipeItems(new Set(items.filter(i => i.kind === 'component').map(i => i.id)), reactPkg.version));
+  items.push(
+    ...recipeItems(
+      new Set(items.filter((i) => i.kind === 'component').map((i) => i.id)),
+      reactPkg.version,
+    ),
+  );
   items.sort((a, b) => a.id.localeCompare(b.id));
   const index: RegistryIndex = {
     formatVersion: FORMAT_VERSION,
     version: reactPkg.version,
-    items: items.map(i => ({ id: i.id, kind: i.kind, title: i.title, files: i.files.map(f => f.path), dependencies: i.dependencies, registryDependencies: i.registryDependencies })),
+    items: items.map((i) => ({
+      id: i.id,
+      kind: i.kind,
+      title: i.title,
+      files: i.files.map((f) => f.path),
+      dependencies: i.dependencies,
+      registryDependencies: i.registryDependencies,
+    })),
   };
   return { items, index };
 }
@@ -178,14 +276,21 @@ function main() {
     console.error(e instanceof Error ? e.message : String(e));
     process.exit(1);
   }
-  const have = existsSync(outDir) ? readdirSync(outDir).filter(f => f.endsWith('.json')) : [];
+  const have = existsSync(outDir) ? readdirSync(outDir).filter((f) => f.endsWith('.json')) : [];
   if (check) {
     const stale = [
-      ...[...wanted].filter(([name, text]) => !existsSync(join(outDir, name)) || readFileSync(join(outDir, name), 'utf8') !== text).map(([name]) => name),
-      ...have.filter(name => !wanted.has(name)),
+      ...[...wanted]
+        .filter(
+          ([name, text]) =>
+            !existsSync(join(outDir, name)) || readFileSync(join(outDir, name), 'utf8') !== text,
+        )
+        .map(([name]) => name),
+      ...have.filter((name) => !wanted.has(name)),
     ];
     if (stale.length) {
-      console.error(`registry is stale (${stale.length} file${stale.length === 1 ? '' : 's'}: ${stale.slice(0, 6).join(', ')}${stale.length > 6 ? ', ...' : ''}). Run \`pnpm registry:build\` and commit apps/docs/public/registry.`);
+      console.error(
+        `registry is stale (${stale.length} file${stale.length === 1 ? '' : 's'}: ${stale.slice(0, 6).join(', ')}${stale.length > 6 ? ', ...' : ''}). Run \`pnpm registry:build\` and commit apps/docs/public/registry.`,
+      );
       process.exit(1);
     }
     console.log(`registry is up to date (${wanted.size - 1} items)`);
@@ -193,7 +298,9 @@ function main() {
   }
   mkdirSync(outDir, { recursive: true });
   for (const name of have) if (!wanted.has(name)) rmSync(join(outDir, name));
-  for (const [name, text] of wanted) if (!existsSync(join(outDir, name)) || readFileSync(join(outDir, name), 'utf8') !== text) writeFileSync(join(outDir, name), text);
+  for (const [name, text] of wanted)
+    if (!existsSync(join(outDir, name)) || readFileSync(join(outDir, name), 'utf8') !== text)
+      writeFileSync(join(outDir, name), text);
   console.log(`wrote ${wanted.size - 1} items to ${relative(root, outDir)}`);
 }
 

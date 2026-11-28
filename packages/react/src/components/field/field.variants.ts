@@ -18,18 +18,29 @@ export const fieldVariants: VariantFn<FieldVariantAxes> = cva('grid min-w-0 gap-
 type FieldLabelVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 // The label is body 13 / 500 for md and lg, caption for xs and sm (dense rows).
-export const fieldLabelVariants: VariantFn<FieldLabelVariantAxes> = cva('inline-flex items-center gap-4 text-body font-medium text-text-secondary', {
-  variants: { size: { xs: 'text-caption', sm: 'text-caption', md: '', lg: 'text-body font-medium' } },
-  defaultVariants: { size: 'md' },
-});
+export const fieldLabelVariants: VariantFn<FieldLabelVariantAxes> = cva(
+  'inline-flex items-center gap-4 text-body font-medium text-text-secondary',
+  {
+    variants: {
+      size: { xs: 'text-caption', sm: 'text-caption', md: '', lg: 'text-body font-medium' },
+    },
+    defaultVariants: { size: 'md' },
+  },
+);
 
 /** Shared by the hint and the three messages: an inline row, 6px gap, caption type (11/16). A message can wrap, so the
  *  row is items-start and the icon box is one caption line high (16): the icon sits on the first line. */
-export const fieldMessageVariants: StaticVariantFn = cva('inline-flex items-start gap-6 text-caption animate-rise');
+export const fieldMessageVariants: StaticVariantFn = cva(
+  'inline-flex items-start gap-6 text-caption animate-rise',
+);
 
 /** The 12px glyph that leads a message, centred in a box one caption line high (16 × 12). */
-export const fieldIconVariants: StaticVariantFn = cva('inline-flex h-16 w-icon-xs shrink-0 items-center justify-center [&_svg]:size-icon-xs');
+export const fieldIconVariants: StaticVariantFn = cva(
+  'inline-flex h-16 w-icon-xs shrink-0 items-center justify-center [&_svg]:size-icon-xs',
+);
 
 // The hint is always a plain tertiary line: error, warning and success replace it with their own colour. The Field's variant
 // is the face of the control inside it, not of the hint, so the hint does not change with it.
-export const fieldHintVariants: StaticVariantFn = cva('inline-flex items-start gap-6 text-caption text-text-tertiary animate-rise');
+export const fieldHintVariants: StaticVariantFn = cva(
+  'inline-flex items-start gap-6 text-caption text-text-tertiary animate-rise',
+);

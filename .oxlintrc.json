@@ -30,7 +30,10 @@
     "typescript/no-explicit-any": "warn",
     "typescript/no-non-null-assertion": "warn",
     "typescript/no-non-null-asserted-optional-chain": "warn",
-    "typescript/ban-ts-comment": ["warn", { "ts-expect-error": true, "ts-ignore": true, "ts-nocheck": true, "ts-check": false }],
+    "typescript/ban-ts-comment": [
+      "warn",
+      { "ts-expect-error": true, "ts-ignore": true, "ts-nocheck": true, "ts-check": false }
+    ],
     "typescript/consistent-type-assertions": ["warn", { "assertionStyle": "never" }],
     "typescript/no-unsafe-type-assertion": "warn",
     "typescript/consistent-type-imports": ["warn", { "fixStyle": "inline-type-imports" }],
@@ -47,7 +50,14 @@
       "rules": { "import/no-default-export": "off" }
     },
     {
-      "files": ["scripts/**", "packages/cli/src/bin.ts", "packages/*/src/build.*", "packages/*/src/cli.ts", "packages/gateway/**", "**/*.test.ts"],
+      "files": [
+        "scripts/**",
+        "packages/cli/src/bin.ts",
+        "packages/*/src/build.*",
+        "packages/*/src/cli.ts",
+        "packages/gateway/**",
+        "**/*.test.ts"
+      ],
       "rules": { "no-console": "off" }
     }
   ]

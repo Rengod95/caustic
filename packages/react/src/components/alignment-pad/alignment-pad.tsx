@@ -3,28 +3,57 @@ import { useRef, type ComponentProps, type KeyboardEvent, type JSX } from 'react
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import { alignmentPadCell, alignmentPadMark, alignmentPadVariants } from './alignment-pad.variants.ts';
+import {
+  alignmentPadCell,
+  alignmentPadMark,
+  alignmentPadVariants,
+} from './alignment-pad.variants.ts';
 
 export type AlignmentPosition =
-  | 'top-left' | 'top-center' | 'top-right'
-  | 'middle-left' | 'middle-center' | 'middle-right'
-  | 'bottom-left' | 'bottom-center' | 'bottom-right';
+  | 'top-left'
+  | 'top-center'
+  | 'top-right'
+  | 'middle-left'
+  | 'middle-center'
+  | 'middle-right'
+  | 'bottom-left'
+  | 'bottom-center'
+  | 'bottom-right';
 
 /** One aria-label per position. The optional `position` marker only exposes the literal union to the type check; label maps never carry it. */
-export type AlignmentCellLabels = Record<AlignmentPosition, string> & { position?: AlignmentPosition };
+export type AlignmentCellLabels = Record<AlignmentPosition, string> & {
+  position?: AlignmentPosition;
+};
 
 const POSITIONS: AlignmentPosition[] = [
-  'top-left', 'top-center', 'top-right', 'middle-left', 'middle-center', 'middle-right', 'bottom-left', 'bottom-center', 'bottom-right',
+  'top-left',
+  'top-center',
+  'top-right',
+  'middle-left',
+  'middle-center',
+  'middle-right',
+  'bottom-left',
+  'bottom-center',
+  'bottom-right',
 ];
 
 /** Arrow key to the step it moves the focus by: column, row. */
-const KEY_STEPS: Record<string, readonly [number, number]> = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
+const KEY_STEPS: Record<string, readonly [number, number]> = {
+  ArrowRight: [1, 0],
+  ArrowLeft: [-1, 0],
+  ArrowDown: [0, 1],
+  ArrowUp: [0, -1],
+};
 
 /** Narrows a string (an auto-layout align value) to a position of the pad. */
-export const isAlignmentPosition = (value: string): value is AlignmentPosition => POSITIONS.some(p => p === value);
+export const isAlignmentPosition = (value: string): value is AlignmentPosition =>
+  POSITIONS.some((p) => p === value);
 
 /** Common props: variant and radius style the well, size sets the pad box. */
-export interface AlignmentPadProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'dir'> {
+export interface AlignmentPadProps extends Omit<
+  ComponentProps<'div'>,
+  'defaultValue' | 'onChange' | 'dir'
+> {
   /** soft (default) = the neutral well with its hairline; solid = an opaque surface; outline = the edge only; ghost = no well. */
   variant?: Exclude<Variant, 'subtle'> | undefined;
   /** Corner of the well. Unset keeps md. */
@@ -47,10 +76,26 @@ export interface AlignmentPadProps extends Omit<ComponentProps<'div'>, 'defaultV
 
 /** 3×3 radio grid that picks where children sit inside an auto-layout frame. */
 export function AlignmentPad({
-  label, cellLabels, value, defaultValue = 'middle-left', onValueChange, orientation = 'row', disabled = false, variant, radius, size, className, onKeyDown, ...props
+  label,
+  cellLabels,
+  value,
+  defaultValue = 'middle-left',
+  onValueChange,
+  orientation = 'row',
+  disabled = false,
+  variant,
+  radius,
+  size,
+  className,
+  onKeyDown,
+  ...props
 }: AlignmentPadProps): JSX.Element {
   const [current, setCurrent] = useControllableState<AlignmentPosition | null>({
-    value, defaultValue, onChange: next => { if (next !== null) onValueChange?.(next); },
+    value,
+    defaultValue,
+    onChange: (next) => {
+      if (next !== null) onValueChange?.(next);
+    },
   });
   const cells = useRef<(HTMLButtonElement | null)[]>([]);
   const move = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -84,7 +129,9 @@ export function AlignmentPad({
         return (
           <button
             key={position}
-            ref={el => { cells.current[i] = el; }}
+            ref={(el) => {
+              cells.current[i] = el;
+            }}
             type="button"
             role="radio"
             data-slot="alignment-pad-cell"
@@ -96,7 +143,11 @@ export function AlignmentPad({
             className={alignmentPadCell()}
             onClick={() => setCurrent(position)}
           >
-            <span data-slot="alignment-pad-mark" aria-hidden className={cn(alignmentPadMark({ checked, orientation }))} />
+            <span
+              data-slot="alignment-pad-mark"
+              aria-hidden
+              className={cn(alignmentPadMark({ checked, orientation }))}
+            />
           </button>
         );
       })}

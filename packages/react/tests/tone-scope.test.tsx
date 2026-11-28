@@ -13,7 +13,7 @@ import { scopedTone } from '../src/lib/tone-scope.ts';
 
 /** data-tone / data-variant of every element with the given data-slot, in document order. */
 function tones(html: string, slot: string): string[] {
-  return [...html.matchAll(new RegExp(`<[^>]*data-slot="${slot}"[^>]*>`, 'g'))].map(m => {
+  return [...html.matchAll(new RegExp(`<[^>]*data-slot="${slot}"[^>]*>`, 'g'))].map((m) => {
     const tone = /data-tone="([^"]+)"/.exec(m[0])?.[1] ?? '-';
     const variant = /data-variant="([^"]+)"/.exec(m[0])?.[1] ?? '-';
     return `${tone}/${variant}`;
@@ -21,16 +21,44 @@ function tones(html: string, slot: string): string[] {
 }
 
 void test('scopedTone resolves tone and variant', () => {
-  assert.deepEqual(scopedTone(null, undefined, 'solid', 'soft'), { tone: undefined, variant: 'solid' });
-  assert.deepEqual(scopedTone({ tone: 'danger', variant: 'soft' }, undefined, undefined, 'soft'), { tone: 'danger', variant: 'soft' });
-  assert.deepEqual(scopedTone({ tone: 'danger', variant: 'soft' }, undefined, 'solid', 'soft'), { tone: 'danger', variant: 'solid' });
-  assert.deepEqual(scopedTone({ tone: 'danger', variant: 'soft' }, 'neutral', 'outline', 'soft'), { tone: 'neutral', variant: 'outline' });
-  assert.deepEqual(scopedTone({ tone: 'warning', variant: 'solid' }, undefined, 'ghost', 'soft'), { tone: 'neutral', variant: 'outline' });
+  assert.deepEqual(scopedTone(null, undefined, 'solid', 'soft'), {
+    tone: undefined,
+    variant: 'solid',
+  });
+  assert.deepEqual(scopedTone({ tone: 'danger', variant: 'soft' }, undefined, undefined, 'soft'), {
+    tone: 'danger',
+    variant: 'soft',
+  });
+  assert.deepEqual(scopedTone({ tone: 'danger', variant: 'soft' }, undefined, 'solid', 'soft'), {
+    tone: 'danger',
+    variant: 'solid',
+  });
+  assert.deepEqual(scopedTone({ tone: 'danger', variant: 'soft' }, 'neutral', 'outline', 'soft'), {
+    tone: 'neutral',
+    variant: 'outline',
+  });
+  assert.deepEqual(scopedTone({ tone: 'warning', variant: 'solid' }, undefined, 'ghost', 'soft'), {
+    tone: 'neutral',
+    variant: 'outline',
+  });
 });
 
 void test('buttons in an alert action take the alert tone', () => {
   const html = renderToStaticMarkup(
-    <Alert tone="danger" action={<><IconButton label="Detail">i</IconButton><Button size="xs" variant="solid">Re-register key</Button><Button size="xs">Later</Button></>}>Key does not match.</Alert>,
+    <Alert
+      tone="danger"
+      action={
+        <>
+          <IconButton label="Detail">i</IconButton>
+          <Button size="xs" variant="solid">
+            Re-register key
+          </Button>
+          <Button size="xs">Later</Button>
+        </>
+      }
+    >
+      Key does not match.
+    </Alert>,
   );
   assert.deepEqual(tones(html, 'button'), ['danger/solid', 'danger/soft']);
   assert.deepEqual(tones(html, 'icon-button'), ['danger/ghost']);
@@ -38,14 +66,30 @@ void test('buttons in an alert action take the alert tone', () => {
 
 void test('an explicit tone wins and the dismiss takes the tone', () => {
   const html = renderToStaticMarkup(
-    <Alert tone="warning" dismissible dismissLabel="Dismiss" action={<Button size="xs" tone="neutral" variant="outline">Open</Button>}>Settings file changed.</Alert>,
+    <Alert
+      tone="warning"
+      dismissible
+      dismissLabel="Dismiss"
+      action={
+        <Button size="xs" tone="neutral" variant="outline">
+          Open
+        </Button>
+      }
+    >
+      Settings file changed.
+    </Alert>,
   );
   assert.deepEqual(tones(html, 'button'), ['neutral/outline']);
   assert.deepEqual(tones(html, 'alert-dismiss'), ['warning/ghost']);
 });
 
 void test('outside an alert nothing changes', () => {
-  const html = renderToStaticMarkup(<><Button>Save</Button><IconButton label="More">m</IconButton></>);
+  const html = renderToStaticMarkup(
+    <>
+      <Button>Save</Button>
+      <IconButton label="More">m</IconButton>
+    </>,
+  );
   assert.deepEqual(tones(html, 'button'), ['neutral/solid']);
   assert.deepEqual(tones(html, 'icon-button'), ['neutral/ghost']);
 });

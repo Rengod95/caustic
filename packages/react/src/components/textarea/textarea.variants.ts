@@ -28,7 +28,8 @@ export const textareaVariants: VariantFn<TextareaVariantAxes> = cva(
           'data-[readonly]:not-data-[disabled]:bg-bg-sunken data-[readonly]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[readonly]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--cs-focus)]',
         ],
         // solid: the raised face (surface-raised) with the outline's edge and focus.
-        solid: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] hover:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]',
+        solid:
+          'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] hover:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]',
         subtle: fieldFaceClass.subtle,
         soft: fieldFaceClass.soft,
         // ghost: no face and no edge until hover; focus adds the ring.

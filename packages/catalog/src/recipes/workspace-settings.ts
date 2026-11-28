@@ -3,29 +3,34 @@ import { defineRecipe, type RecipeInput } from '../schema.ts';
 export const recipe: RecipeInput = defineRecipe({
   id: 'workspace-settings',
   title: 'Workspace settings',
-  intent: 'A settings page for a team: section navigation, forms, members, plan and billing, notifications and a danger zone.',
+  intent:
+    'A settings page for a team: section navigation, forms, members, plan and billing, notifications and a danger zone.',
   regions: [
     {
       placement: 'page',
-      purpose: 'Section navigation down the side, sticky on wide screens and on top on narrow ones.',
+      purpose:
+        'Section navigation down the side, sticky on wide screens and on top on narrow ones.',
       roles: ['navigation.local'],
       suggested: ['nav-list'],
     },
     {
       placement: 'form',
-      purpose: 'Profile forms in titled sections: upload, labelled fields with hints and errors, and one save footer.',
+      purpose:
+        'Profile forms in titled sections: upload, labelled fields with hints and errors, and one save footer.',
       roles: ['layout.form', 'input.text', 'input.file'],
       suggested: ['field', 'input', 'file-upload', 'alert'],
     },
     {
       placement: 'form',
-      purpose: 'Invite people: a list of addresses, a role picker, the send action and the confirmation.',
+      purpose:
+        'Invite people: a list of addresses, a role picker, the send action and the confirmation.',
       roles: ['input.text', 'input.pick', 'action.primary', 'feedback.transient'],
       suggested: ['section-header', 'field', 'tag-input', 'select', 'button', 'toast'],
     },
     {
       placement: 'page',
-      purpose: 'Members and invoices as tables with identity, inline role pickers, status and row menus.',
+      purpose:
+        'Members and invoices as tables with identity, inline role pickers, status and row menus.',
       roles: ['collection.list', 'display.identity', 'display.status'],
       suggested: ['section-header', 'table', 'avatar', 'select', 'badge', 'menu', 'icon-button'],
     },
@@ -37,7 +42,8 @@ export const recipe: RecipeInput = defineRecipe({
     },
     {
       placement: 'form',
-      purpose: 'Notification preferences: switches with descriptions, checkbox and radio groups, a small option toggle.',
+      purpose:
+        'Notification preferences: switches with descriptions, checkbox and radio groups, a small option toggle.',
       roles: ['choice.toggle', 'choice.multi', 'choice.single', 'layout.form'],
       suggested: ['switch', 'checkbox', 'radio-group', 'toggle-group', 'field'],
     },

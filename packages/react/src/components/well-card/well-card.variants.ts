@@ -1,5 +1,11 @@
 import { cva } from 'class-variance-authority';
-import { shadowFlatClass, subtleEdgeClass, type Size, type BlockRadius, type Shadow } from '../../lib/common-props.ts';
+import {
+  shadowFlatClass,
+  subtleEdgeClass,
+  type Size,
+  type BlockRadius,
+  type Shadow,
+} from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 /** WellCard size: the bezel, the paddings and the type steps move together. No xl. */
@@ -88,7 +94,8 @@ export const wellCardPanelVariants: VariantFn<WellCardPanelVariantAxes> = cva(
       // The size steps pad and space the panel only when it is not flush; a flush panel has no padding and no gap.
       flush: {
         true: 'gap-0 overflow-hidden p-px',
-        false: 'p-12 gap-10 group-data-[size=xs]/well:p-8 group-data-[size=xs]/well:gap-6 group-data-[size=sm]/well:p-10 group-data-[size=sm]/well:gap-8 group-data-[size=lg]/well:p-16 group-data-[size=lg]/well:gap-12',
+        false:
+          'p-12 gap-10 group-data-[size=xs]/well:p-8 group-data-[size=xs]/well:gap-6 group-data-[size=sm]/well:p-10 group-data-[size=sm]/well:gap-8 group-data-[size=lg]/well:p-16 group-data-[size=lg]/well:gap-12',
       },
     },
     defaultVariants: { flush: false },

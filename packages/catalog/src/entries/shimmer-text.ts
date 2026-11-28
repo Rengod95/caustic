@@ -2,14 +2,29 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'shimmer-text',
-  intent: 'Quiet text with a light band sweeping across it, for the live verb beside a working indicator.',
+  intent:
+    'Quiet text with a light band sweeping across it, for the live verb beside a working indicator.',
   roles: ['feedback.progress'],
   alsoFits: ['agent.conversation', 'display.status'],
   placement: ['transcript', 'inline', 'toolbar', 'card'],
-  keywords: ['loading text', 'shine effect', 'text sweep', 'animated text', 'working verb', 'busy label', 'status verb', 'live label', 'pending text', 'moving text'],
+  keywords: [
+    'loading text',
+    'shine effect',
+    'text sweep',
+    'animated text',
+    'working verb',
+    'busy label',
+    'status verb',
+    'live label',
+    'pending text',
+    'moving text',
+  ],
   pairs: ['thinking', 'tool-call', 'loading-indicator'],
   consider: [
-    { id: 'skeleton', when: 'a longer text or a block of content is loading and has a shape to hold' },
+    {
+      id: 'skeleton',
+      when: 'a longer text or a block of content is loading and has a shape to hold',
+    },
     { id: 'progress', when: 'the wait is measured, so the amount done can be shown' },
   ],
   guidance: [
@@ -27,7 +42,8 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   props: {
     children: 'The words. A string, because the band repeats it.',
-    active: 'false shows the plain text without the band (the work is done). Reduced motion does the same.',
+    active:
+      'false shows the plain text without the band (the work is done). Reduced motion does the same.',
     className: 'Extra classes on the root, e.g. a type role.',
   },
 });

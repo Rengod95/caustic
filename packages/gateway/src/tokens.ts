@@ -11,8 +11,13 @@ export interface RawTokens {
   radius: Record<string, number>;
   studio: Record<string, number>;
   size: {
-    control: Record<string, number>; field: Record<string, number>; icon: Record<string, number>; component: Record<string, number>;
-    'control-compact'?: Record<string, number>; 'field-compact'?: Record<string, number>; 'hit-min': number;
+    control: Record<string, number>;
+    field: Record<string, number>;
+    icon: Record<string, number>;
+    component: Record<string, number>;
+    'control-compact'?: Record<string, number>;
+    'field-compact'?: Record<string, number>;
+    'hit-min': number;
   };
   inset: Record<string, [number, number]>;
   type: Record<string, [string, number, number, number, number, string?]>;
@@ -20,7 +25,7 @@ export interface RawTokens {
 }
 
 export interface TokenIndex {
-  colors: Set<string>;          // semantic color names: "ink.solid"
+  colors: Set<string>; // semantic color names: "ink.solid"
   radius: Record<string, number | undefined>;
   control: Record<string, number>;
   field: Record<string, number>;
@@ -30,8 +35,16 @@ export interface TokenIndex {
   elevation: string[];
   studio: Record<string, number>;
   allow: {
-    spacingSteps: number[]; durations: number[]; durationNames: string[]; zIndex: number[]; opacity: number[]; fontWeights: string[];
-    arbitraryPx: string[]; semanticColors: string[]; textRoles: string[]; radii: string[];
+    spacingSteps: number[];
+    durations: number[];
+    durationNames: string[];
+    zIndex: number[];
+    opacity: number[];
+    fontWeights: string[];
+    arbitraryPx: string[];
+    semanticColors: string[];
+    textRoles: string[];
+    radii: string[];
   };
   raw: RawTokens;
 }
@@ -42,12 +55,27 @@ export async function tokenIndex(): Promise<TokenIndex> {
   const raw: RawTokens = (await import(pathToFileURL(join(tokensDist, 'tokens.mjs')).href)).default;
   const allow = JSON.parse(readFileSync(join(tokensDist, 'allowlist.json'), 'utf8'));
   const light = raw.themes.light;
-  if (light === undefined) throw new Error('tokens.mjs has no light theme; rebuild packages/tokens/dist.');
+  if (light === undefined)
+    throw new Error('tokens.mjs has no light theme; rebuild packages/tokens/dist.');
   cache = {
     colors: new Set(Object.keys(light)),
-    radius: { ...raw.radius, window: raw.studio['window-radius'], panel: raw.studio['panel-radius'], toolbar: raw.studio['toolbar-radius'], 'toolbar-item': raw.studio['toolbar-item-radius'], toast: raw.studio['toast-radius'] },
-    control: raw.size.control, field: raw.size.field, icon: raw.size.icon,
-    inset: raw.inset, type: raw.type, elevation: Object.keys(raw.elevation.light), studio: raw.studio, allow, raw,
+    radius: {
+      ...raw.radius,
+      window: raw.studio['window-radius'],
+      panel: raw.studio['panel-radius'],
+      toolbar: raw.studio['toolbar-radius'],
+      'toolbar-item': raw.studio['toolbar-item-radius'],
+      toast: raw.studio['toast-radius'],
+    },
+    control: raw.size.control,
+    field: raw.size.field,
+    icon: raw.size.icon,
+    inset: raw.inset,
+    type: raw.type,
+    elevation: Object.keys(raw.elevation.light),
+    studio: raw.studio,
+    allow,
+    raw,
   };
   return cache;
 }
@@ -56,14 +84,20 @@ export async function tokenIndex(): Promise<TokenIndex> {
 export function dimPx(t: TokenIndex, key: string | number): number | null {
   if (typeof key === 'number') return key;
   if (/^\d+(\.\d+)?$/.test(key)) return Number(key);
-  const [ns, ...rest] = key.split('-'); const k = rest.join('-');
-  if (key.startsWith('control-compact-')) return t.raw.size['control-compact']?.[key.slice(16)] ?? null;
+  const [ns, ...rest] = key.split('-');
+  const k = rest.join('-');
+  if (key.startsWith('control-compact-'))
+    return t.raw.size['control-compact']?.[key.slice(16)] ?? null;
   if (key.startsWith('field-compact-')) return t.raw.size['field-compact']?.[key.slice(14)] ?? null;
   if (ns === 'control') return t.control[k] ?? null;
   if (ns === 'field') return t.field[k] ?? null;
   if (ns === 'icon') return t.icon[k] ?? null;
   if (key === 'hit') return t.raw.size['hit-min'];
   if (ns === 'size') return t.raw.size.component[k] ?? null;
-  if (ns === 'inset') { const [kind, axis] = [rest.slice(0, -1).join('-'), rest.at(-1)]; const v = t.inset[kind]; return v ? (axis === 'x' ? v[1] : v[0]) : null; }
+  if (ns === 'inset') {
+    const [kind, axis] = [rest.slice(0, -1).join('-'), rest.at(-1)];
+    const v = t.inset[kind];
+    return v ? (axis === 'x' ? v[1] : v[0]) : null;
+  }
   return null;
 }

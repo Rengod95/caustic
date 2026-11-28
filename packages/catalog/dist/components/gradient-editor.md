@@ -32,12 +32,52 @@ The default value is marked with *.
 - `commitMode`: `'live' | 'release'`, default `live`. live (default): each step commits at once, including each step of a drag. release: every numeric field uses the NumberField value model, and each continuous gesture commits once. A handle, dot, strip handle, or dial drag previews while it runs and commits on release. In release mode, keyboard moves commit on each key press.
 - `defaultSelected`: `number`, default `1`. Uncontrolled selected stop index. Defaults to 1, the middle stop of the default gradient.
 - `defaultValue`: `GradientEditorValue`, default `{"type":"linear","start":{"x":15,"y":50},"end":{"x":85,"y":50},"stops":[{"position":0,"color":"#E2763F"},{"position":52,"color":"#F4C26B"},{"position":100,"color":"#5F4994"}]}`. Uncontrolled initial gradient. The default is a linear gradient with three stops.
-- `describedBy`: `Partial<Record<GradientEditorField | `stopPosition:${number}` | `stopColor:${number}`, string>>`. The id of your error or hint text for each field. Sets aria-describedby on the field input.
-- `disabled`: `boolean | Partial<Record<'type' | 'start' | 'end' | 'angle' | 'stopPosition' | 'stopColor' | 'stops' | 'startX' | 'startY' | 'endX' | 'endY', boolean>>`, default `false`. true disables every control; a record disables the named fields (stops covers add and remove).
-- `invalid`: `Partial<Record<GradientEditorField | `stopPosition:${number}` | `stopColor:${number}`, boolean>>`. Fields your code marks as invalid, for example after it rejects a commit, or a bound value that needs an explicit local edit. Sets aria-invalid="true", data-invalid and the danger edge on that field only. The draft and value stay. This is separate from the rejection the part tracks itself when onFieldCommit returns false.
+- `describedBy`: `| Partial<
+        Record<GradientEditorField | `stopPosition:${number}` | `stopColor:${number}`, string>
+      >`. The id of your error or hint text for each field. Sets aria-describedby on the field input.
+- `disabled`: `| boolean
+    | Partial<
+        Record<
+          | 'type'
+          | 'start'
+          | 'end'
+          | 'angle'
+          | 'stopPosition'
+          | 'stopColor'
+          | 'stops'
+          | 'startX'
+          | 'startY'
+          | 'endX'
+          | 'endY',
+          boolean
+        >
+      >`, default `false`. true disables every control; a record disables the named fields (stops covers add and remove).
+- `invalid`: `| Partial<
+        Record<GradientEditorField | `stopPosition:${number}` | `stopColor:${number}`, boolean>
+      >`. Fields your code marks as invalid, for example after it rejects a commit, or a bound value that needs an explicit local edit. Sets aria-invalid="true", data-invalid and the danger edge on that field only. The draft and value stay. This is separate from the rejection the part tracks itself when onFieldCommit returns false.
 - `labels`: `GradientEditorLabels`, required. Every text and accessible name of the part and of the parts it composes (GradientEditor.Strip stop names, AngleDial name and value text, the stop row paint wells and hex fields); no English default. The example values: "Gradient start, drag to move", "Gradient end, drag to set angle and length", Linear, Radial, Angular, Angle, "Rotate 90°", Flip, Stops, "Add stop", Stop N, Position, Color, "Remove stop", "Start & end", Start X, Start Y, End X, End Y, X1, Y1, X2, Y2, and radiusReadout "r 281px". The angle readout is a number followed by the degree sign.
-- `limits`: `Partial<Record<'angle' | 'stopPosition' | 'startX' | 'startY' | 'endX' | 'endY', GradientEditorLimit>>`. Per-field range and step from your code. A typed value outside the range is a range error in release mode and is clamped on commit in live mode.
-- `readOnly`: `Partial<Record<'type' | 'start' | 'end' | 'angle' | 'stopPosition' | 'stopColor' | 'stops' | 'startX' | 'startY' | 'endX' | 'endY', boolean>>`. Fields being written or held by another window.
+- `limits`: `| Partial<
+        Record<
+          'angle' | 'stopPosition' | 'startX' | 'startY' | 'endX' | 'endY',
+          GradientEditorLimit
+        >
+      >`. Per-field range and step from your code. A typed value outside the range is a range error in release mode and is clamped on commit in live mode.
+- `readOnly`: `| Partial<
+        Record<
+          | 'type'
+          | 'start'
+          | 'end'
+          | 'angle'
+          | 'stopPosition'
+          | 'stopColor'
+          | 'stops'
+          | 'startX'
+          | 'startY'
+          | 'endX'
+          | 'endY',
+          boolean
+        >
+      >`. Fields being written or held by another window.
 - `reorderStops`: `boolean`, default `true`. true (default) re-sorts the stops by position after an edit. false keeps their order and clamps a stop position between its neighbors, so a stop index keeps identifying the same stop.
 - `selected`: `number`. Controlled index of the selected stop.
 - `showTypeSwitch`: `boolean`, default `true`. true (default) shows the Linear / Radial / Angular switch. false hides it. Pick the paint type in a select above the editor instead; that select can also offer Diamond.
@@ -93,13 +133,13 @@ const labels: GradientEditorLabels = {
   typesGroup: 'Gradient type',
   types: { linear: 'Linear', radial: 'Radial', angular: 'Angular' },
   dial: 'Angle',
-  dialValueText: degrees => `${degrees} degrees`,
+  dialValueText: (degrees) => `${degrees} degrees`,
   angle: 'Angle',
   rotate: 'Rotate 90°',
   flip: 'Flip',
   stops: 'Stops',
   add: 'Add stop',
-  stop: n => `Stop ${n}`,
+  stop: (n) => `Stop ${n}`,
   position: 'Position',
   color: 'Color',
   remove: 'Remove stop',
@@ -112,7 +152,7 @@ const labels: GradientEditorLabels = {
   startYShort: 'Y1',
   endXShort: 'X2',
   endYShort: 'Y2',
-  radiusReadout: px => `r ${px}px`,
+  radiusReadout: (px) => `r ${px}px`,
   mixed: 'Mixed',
 };
 
@@ -129,13 +169,13 @@ const labels: GradientEditorLabels = {
   typesGroup: 'Gradient type',
   types: { linear: 'Linear', radial: 'Radial', angular: 'Angular' },
   dial: 'Angle',
-  dialValueText: degrees => `${degrees} degrees`,
+  dialValueText: (degrees) => `${degrees} degrees`,
   angle: 'Angle',
   rotate: 'Rotate 90°',
   flip: 'Flip',
   stops: 'Stops',
   add: 'Add stop',
-  stop: n => `Stop ${n}`,
+  stop: (n) => `Stop ${n}`,
   position: 'Position',
   color: 'Color',
   remove: 'Remove stop',
@@ -148,14 +188,18 @@ const labels: GradientEditorLabels = {
   startYShort: 'Y1',
   endXShort: 'X2',
   endYShort: 'Y2',
-  radiusReadout: px => `r ${px}px`,
+  radiusReadout: (px) => `r ${px}px`,
   mixed: 'Mixed',
 };
 
 <div className="w-392">
   <GradientEditor.Strip
     stopLabel={labels.stop}
-    stops={[{ position: 0, color: '#E2763F' }, { position: 52, color: '#F4C26B' }, { position: 100, color: '#5F4994' }]}
+    stops={[
+      { position: 0, color: '#E2763F' },
+      { position: 52, color: '#F4C26B' },
+      { position: 100, color: '#5F4994' },
+    ]}
     selected={1}
   />
 </div>

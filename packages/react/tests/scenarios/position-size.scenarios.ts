@@ -99,9 +99,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onLockChange',
-        args: [
-          false,
-        ],
+        args: [false],
       },
     ],
   },

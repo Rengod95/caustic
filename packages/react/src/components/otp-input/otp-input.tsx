@@ -1,5 +1,13 @@
 'use client';
-import { useEffect, useRef, useState, type ClipboardEvent, type ComponentProps, type KeyboardEvent, type JSX } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ClipboardEvent,
+  type ComponentProps,
+  type KeyboardEvent,
+  type JSX,
+} from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -34,23 +42,52 @@ export interface OtpInputProps extends Omit<ComponentProps<'div'>, 'defaultValue
   cellLabel?: (index: number, length: number) => string;
 }
 
-const DIGIT = /^[0-9]$/, ALNUM = /^[0-9A-Za-z]$/;
+const DIGIT = /^[0-9]$/,
+  ALNUM = /^[0-9A-Za-z]$/;
 
 /** Motion plays unless the system or the document root asks for reduced motion (the same two switches base.css reads). */
-const motionOk = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-  && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && document.documentElement.dataset['motion'] !== 'reduce';
+const motionOk = () =>
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+  document.documentElement.dataset['motion'] !== 'reduce';
 
 const digitCellLabel = (index: number) => `Digit ${index + 1}`;
 
 /** One character per cell. Typing advances, Backspace steps back, pasting fills the cells. */
 export function OtpInput({
-  length = 6, value, defaultValue = '', separatorAfter, inputMode = 'numeric', invalid, disabled, autoFocus = false, onValueChange, onComplete,
-  cellLabel = digitCellLabel, variant, radius, size: sizeProp, className, ...props
+  length = 6,
+  value,
+  defaultValue = '',
+  separatorAfter,
+  inputMode = 'numeric',
+  invalid,
+  disabled,
+  autoFocus = false,
+  onValueChange,
+  onComplete,
+  cellLabel = digitCellLabel,
+  variant,
+  radius,
+  size: sizeProp,
+  className,
+  ...props
 }: OtpInputProps): JSX.Element {
   const field = useFieldContext();
-  const size = sizeProp ?? (field?.size === 'xs' || field?.size === 'sm' || field?.size === 'md' || field?.size === 'lg' ? field.size : undefined);
+  const size =
+    sizeProp ??
+    (field?.size === 'xs' || field?.size === 'sm' || field?.size === 'md' || field?.size === 'lg'
+      ? field.size
+      : undefined);
   const cells = useRef<(HTMLInputElement | null)[]>([]);
-  const [code, setCode] = useControllableState<string>({ value, defaultValue, onChange: v => { onValueChange?.(v); if (v.length === length) onComplete?.(v); } });
+  const [code, setCode] = useControllableState<string>({
+    value,
+    defaultValue,
+    onChange: (v) => {
+      onValueChange?.(v);
+      if (v.length === length) onComplete?.(v);
+    },
+  });
   const isInvalid = invalid ?? field?.invalid ?? false;
   const isDisabled = disabled ?? field?.disabled ?? false;
   const accepts = (ch: string) => (inputMode === 'numeric' ? DIGIT : ALNUM).test(ch);
@@ -58,7 +95,8 @@ export function OtpInput({
   // The autofocus is read once, on mount: the initial values are kept so the effect does not run again as the code grows.
   const [mountValues] = useState(() => ({ autoFocus, codeLength: code.length, length }));
   useEffect(() => {
-    if (mountValues.autoFocus) cells.current[Math.min(mountValues.codeLength, mountValues.length - 1)]?.focus();
+    if (mountValues.autoFocus)
+      cells.current[Math.min(mountValues.codeLength, mountValues.length - 1)]?.focus();
   }, [mountValues]);
 
   // Motion. A character that lands pops its cell (a short overshoot); a code that turns invalid shakes the row, cell by
@@ -73,7 +111,11 @@ export function OtpInput({
     if (!motionOk()) return;
     for (let i = before; i < code.length; i++) {
       cells.current[i]?.animate(
-        [{ transform: 'scale(0.9)' }, { transform: 'scale(1.05)', offset: 0.55 }, { transform: 'scale(1)' }],
+        [
+          { transform: 'scale(0.9)' },
+          { transform: 'scale(1.05)', offset: 0.55 },
+          { transform: 'scale(1)' },
+        ],
         { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
       );
     }
@@ -84,7 +126,13 @@ export function OtpInput({
     if (was || !isInvalid || !motionOk()) return;
     cells.current.forEach((cell, i) => {
       cell?.parentElement?.animate(
-        [{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)', offset: 0.2 }, { transform: 'translateX(3px)', offset: 0.45 }, { transform: 'translateX(-2px)', offset: 0.7 }, { transform: 'translateX(0)' }],
+        [
+          { transform: 'translateX(0)' },
+          { transform: 'translateX(-4px)', offset: 0.2 },
+          { transform: 'translateX(3px)', offset: 0.45 },
+          { transform: 'translateX(-2px)', offset: 0.7 },
+          { transform: 'translateX(0)' },
+        ],
         { duration: 360, delay: i * 24, easing: 'ease-out' },
       );
     });
@@ -96,18 +144,36 @@ export function OtpInput({
     setCode((code.slice(0, at) + ch + code.slice(at + 1)).slice(0, length));
     focusCell(at + 1);
   };
-  const remove = (i: number) => { setCode(code.slice(0, i) + code.slice(i + 1)); };
+  const remove = (i: number) => {
+    setCode(code.slice(0, i) + code.slice(i + 1));
+  };
   const keyDown = (i: number, e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Backspace') {
       e.preventDefault();
       if (i < code.length) remove(i);
-      else if (i > 0) { remove(i - 1); focusCell(i - 1); }
-    } else if (e.key === 'Delete') { e.preventDefault(); if (i < code.length) remove(i); }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); focusCell(i - 1); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); focusCell(i + 1); }
-    else if (e.key === 'Home') { e.preventDefault(); focusCell(0); }
-    else if (e.key === 'End') { e.preventDefault(); focusCell(length - 1); }
-    else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); if (accepts(e.key)) write(i, e.key); }
+      else if (i > 0) {
+        remove(i - 1);
+        focusCell(i - 1);
+      }
+    } else if (e.key === 'Delete') {
+      e.preventDefault();
+      if (i < code.length) remove(i);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      focusCell(i - 1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      focusCell(i + 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      focusCell(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      focusCell(length - 1);
+    } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      if (accepts(e.key)) write(i, e.key);
+    }
   };
   const paste = (i: number, e: ClipboardEvent<HTMLInputElement>) => {
     e.preventDefault();
@@ -128,33 +194,52 @@ export function OtpInput({
   for (let i = 0; i < length; i++) {
     items.push(
       <span key={`cell-${i}`} data-slot="otp-input-box" className={otpBoxVariants()}>
-      <input
-        ref={node => { cells.current[i] = node; }}
-        data-slot="otp-input-cell"
-        data-filled={i < code.length || undefined}
-        data-current={(i === code.length && !isDisabled) || undefined}
-        data-inverted={(i < code.length && !isDisabled) || undefined}
-        data-invalid={isInvalid || undefined}
-        aria-label={cellLabel(i, length)}
-        aria-invalid={isInvalid || undefined}
-        inputMode={inputMode}
-        autoComplete={i === 0 ? 'one-time-code' : 'off'}
-        maxLength={1}
-        disabled={isDisabled}
-        value={code[i] ?? ''}
-        className={cn(otpCellVariants({ variant, radius, size }))}
-        onChange={e => change(i, e.target.value)}
-        onKeyDown={e => keyDown(i, e)}
-        onPaste={e => paste(i, e)}
-        onFocus={e => e.currentTarget.select()}
-      />
-      {i === code.length && !isDisabled ? <span data-slot="otp-input-caret" aria-hidden className={otpCaretVariants({ size })} /> : null}
+        <input
+          ref={(node) => {
+            cells.current[i] = node;
+          }}
+          data-slot="otp-input-cell"
+          data-filled={i < code.length || undefined}
+          data-current={(i === code.length && !isDisabled) || undefined}
+          data-inverted={(i < code.length && !isDisabled) || undefined}
+          data-invalid={isInvalid || undefined}
+          aria-label={cellLabel(i, length)}
+          aria-invalid={isInvalid || undefined}
+          inputMode={inputMode}
+          autoComplete={i === 0 ? 'one-time-code' : 'off'}
+          maxLength={1}
+          disabled={isDisabled}
+          value={code[i] ?? ''}
+          className={cn(otpCellVariants({ variant, radius, size }))}
+          onChange={(e) => change(i, e.target.value)}
+          onKeyDown={(e) => keyDown(i, e)}
+          onPaste={(e) => paste(i, e)}
+          onFocus={(e) => e.currentTarget.select()}
+        />
+        {i === code.length && !isDisabled ? (
+          <span data-slot="otp-input-caret" aria-hidden className={otpCaretVariants({ size })} />
+        ) : null}
       </span>,
     );
-    if (separatorAfter !== undefined && i + 1 === separatorAfter && i + 1 < length) items.push(<span key="separator" data-slot="otp-input-separator" aria-hidden className="h-2 w-10 shrink-0 rounded-xs bg-border-strong" />);
+    if (separatorAfter !== undefined && i + 1 === separatorAfter && i + 1 < length)
+      items.push(
+        <span
+          key="separator"
+          data-slot="otp-input-separator"
+          aria-hidden
+          className="h-2 w-10 shrink-0 rounded-xs bg-border-strong"
+        />,
+      );
   }
   return (
-    <div role="group" aria-label="Verification code" aria-describedby={field?.describedBy} data-slot="otp-input" className={cn('flex items-center gap-8', className)} {...props}>
+    <div
+      role="group"
+      aria-label="Verification code"
+      aria-describedby={field?.describedBy}
+      data-slot="otp-input"
+      className={cn('flex items-center gap-8', className)}
+      {...props}
+    >
       {items}
     </div>
   );

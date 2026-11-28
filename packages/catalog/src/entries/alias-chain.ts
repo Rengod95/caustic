@@ -8,16 +8,12 @@ export const entry: CatalogEntryInput = defineEntry({
   placement: ['inspector', 'inline', 'card', 'transcript'],
   keywords: ['token alias', 'reference chain', 'resolution path', 'token reference', 'inheritance'],
   pairs: ['inspector-bindings', 'color-tile', 'token-diff'],
-  consider: [
-    { id: 'breadcrumb', when: 'the path is a place to navigate rather than a token' },
-  ],
+  consider: [{ id: 'breadcrumb', when: 'the path is a place to navigate rather than a token' }],
   guidance: [
     'List names from the token itself to its primitive; the last item is drawn as the resolved value.',
   ],
   category: 'data',
-  pointer: [
-    'read-only',
-  ],
+  pointer: ['read-only'],
   a11y: {
     labelRequired: true,
     notes: [

@@ -6,12 +6,17 @@ type CornerRadiusVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 // Disabled is a colour, not opacity: the fields draw their own disabled colours; the corner glyphs take disabled text.
 // size steps the stack gap (8, 12, 14 and 16 px); the fields keep their own control size. The part has one design: no tone,
 // variant, radius or shadow (the preview shape is the one ink outline).
-export const cornerRadiusVariants: VariantFn<CornerRadiusVariantAxes> = cva('group/corner-radius grid gap-14 font-ui', {
-  variants: { size: { xs: 'gap-8', sm: 'gap-12', md: '', lg: 'gap-16' } },
-  defaultVariants: { size: 'md' },
-});
+export const cornerRadiusVariants: VariantFn<CornerRadiusVariantAxes> = cva(
+  'group/corner-radius grid gap-14 font-ui',
+  {
+    variants: { size: { xs: 'gap-8', sm: 'gap-12', md: '', lg: 'gap-16' } },
+    defaultVariants: { size: 'md' },
+  },
+);
 
-export const cornerRadiusStage: StaticVariantFn = cva('flex items-center justify-center gap-14 rounded-md bg-bg-sunken px-14 py-20');
+export const cornerRadiusStage: StaticVariantFn = cva(
+  'flex items-center justify-center gap-14 rounded-md bg-bg-sunken px-14 py-20',
+);
 
 // The radius is data: --r holds the border-radius shorthand derived from the value, --shape the corner-shape derived from
 // the smoothing (round at 0 %, a superellipse above; owner 2026-10-27, proposal C). It overrides the system squircle.
@@ -28,10 +33,13 @@ export const cornerRadiusShape: StaticVariantFn = cva([
 type CornerRadiusFieldsVariantAxes = { smoothing?: boolean };
 
 /** Radius, smoothing and the link toggle on one row; without smoothing the radius takes the row. */
-export const cornerRadiusFields: VariantFn<CornerRadiusFieldsVariantAxes> = cva('grid items-center gap-8', {
-  variants: { smoothing: { true: 'grid-cols-[1fr_1fr_auto]', false: 'grid-cols-[1fr_auto]' } },
-  defaultVariants: { smoothing: true },
-});
+export const cornerRadiusFields: VariantFn<CornerRadiusFieldsVariantAxes> = cva(
+  'grid items-center gap-8',
+  {
+    variants: { smoothing: { true: 'grid-cols-[1fr_1fr_auto]', false: 'grid-cols-[1fr_auto]' } },
+    defaultVariants: { smoothing: true },
+  },
+);
 
 export const cornerRadiusCorners: StaticVariantFn = cva('grid grid-cols-2 gap-8 animate-enter');
 

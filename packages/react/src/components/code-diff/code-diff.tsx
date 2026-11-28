@@ -1,15 +1,42 @@
 'use client';
 import { FileCode, Plus } from '../../icons/index.ts';
 import {
-  Children, createContext, Fragment, isValidElement, useContext, useEffect, useRef, useState, type ComponentProps, type MouseEvent, type ReactNode,
+  Children,
+  createContext,
+  Fragment,
+  isValidElement,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type MouseEvent,
+  type ReactNode,
   type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { type BlockRadius, type Size } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
 import {
-  codeDiffActions, codeDiffBody, codeDiffContent, codeDiffFilename, codeDiffHeader, codeDiffIcon, codeDiffLine,
-  codeDiffCommentAdd, codeDiffComment, codeDiffCommentAuthor, codeDiffHunk, codeDiffHunkActions, codeDiffHunkHeader, codeDiffNumber, codeDiffSign, codeDiffStatAdd, codeDiffStatDel, codeDiffToken, codeDiffVariants,
+  codeDiffActions,
+  codeDiffBody,
+  codeDiffContent,
+  codeDiffFilename,
+  codeDiffHeader,
+  codeDiffIcon,
+  codeDiffLine,
+  codeDiffCommentAdd,
+  codeDiffComment,
+  codeDiffCommentAuthor,
+  codeDiffHunk,
+  codeDiffHunkActions,
+  codeDiffHunkHeader,
+  codeDiffNumber,
+  codeDiffSign,
+  codeDiffStatAdd,
+  codeDiffStatDel,
+  codeDiffToken,
+  codeDiffVariants,
 } from './code-diff.variants.ts';
 
 export type CodeDiffKind = 'context' | 'add' | 'remove';
@@ -95,7 +122,19 @@ function countKind(children: ReactNode, kind: CodeDiffKind): number {
 
 /** Review of agent-written code: file header with counts and Reject / Accept over unified diff lines. */
 export function CodeDiff({
-  filename, added, removed, actions = true, onReject, onAccept, variant, radius, size, className, children, 'aria-label': ariaLabel, ...props
+  filename,
+  added,
+  removed,
+  actions = true,
+  onReject,
+  onAccept,
+  variant,
+  radius,
+  size,
+  className,
+  children,
+  'aria-label': ariaLabel,
+  ...props
 }: CodeDiffProps): JSX.Element {
   const body = useRef<HTMLPreElement>(null);
   const [overflows, setOverflows] = useState(false);
@@ -114,59 +153,147 @@ export function CodeDiff({
   const del = removed ?? countKind(children, 'remove');
   return (
     <figure
-      data-slot="code-diff" aria-label={ariaLabel}
+      data-slot="code-diff"
+      aria-label={ariaLabel}
       className={cn(codeDiffVariants({ variant, size, radius }), className)}
       {...props}
     >
       <div data-slot="code-diff-header" className={codeDiffHeader()}>
-        <span data-slot="code-diff-icon" aria-hidden="true" className={codeDiffIcon()}><FileCode /></span>
-        <span data-slot="code-diff-filename" title={typeof filename === 'string' ? filename : undefined} className={codeDiffFilename()}>{filename}</span>
-        {add > 0 && <span data-slot="code-diff-stat-add" className={codeDiffStatAdd()}>+{add}</span>}
-        {del > 0 && <span data-slot="code-diff-stat-del" className={codeDiffStatDel()}>−{del}</span>}
+        <span data-slot="code-diff-icon" aria-hidden="true" className={codeDiffIcon()}>
+          <FileCode />
+        </span>
+        <span
+          data-slot="code-diff-filename"
+          title={typeof filename === 'string' ? filename : undefined}
+          className={codeDiffFilename()}
+        >
+          {filename}
+        </span>
+        {add > 0 && (
+          <span data-slot="code-diff-stat-add" className={codeDiffStatAdd()}>
+            +{add}
+          </span>
+        )}
+        {del > 0 && (
+          <span data-slot="code-diff-stat-del" className={codeDiffStatDel()}>
+            −{del}
+          </span>
+        )}
         {actions && (
           <span data-slot="code-diff-actions" className={codeDiffActions()}>
-            <Button data-slot="code-diff-reject" variant="ghost" size="xs" onClick={onReject}>Reject</Button>
-            <Button data-slot="code-diff-accept" size="xs" onClick={onAccept}>Accept</Button>
+            <Button data-slot="code-diff-reject" variant="ghost" size="xs" onClick={onReject}>
+              Reject
+            </Button>
+            <Button data-slot="code-diff-accept" size="xs" onClick={onAccept}>
+              Accept
+            </Button>
           </span>
         )}
       </div>
       <pre
-        ref={body} data-slot="code-diff-body" className={codeDiffBody()}
+        ref={body}
+        data-slot="code-diff-body"
+        className={codeDiffBody()}
         {...(overflows ? { tabIndex: 0, role: 'region', 'aria-label': ariaLabel } : {})}
-      ><SizeCtx.Provider value={size}>{children}</SizeCtx.Provider></pre>
+      >
+        <SizeCtx.Provider value={size}>{children}</SizeCtx.Provider>
+      </pre>
     </figure>
   );
 }
 
 /** One unified diff line: number, sign and content. */
-export function CodeDiffLine({ kind = 'context', number, onComment, commentLabel, className, children, ...props }: CodeDiffLineProps): JSX.Element {
+export function CodeDiffLine({
+  kind = 'context',
+  number,
+  onComment,
+  commentLabel,
+  className,
+  children,
+  ...props
+}: CodeDiffLineProps): JSX.Element {
   const size = useContext(SizeCtx);
   return (
     // A span with display grid: the body is a <pre>, which only takes phrasing content.
-    <span data-slot="code-diff-line" data-kind={kind} className={cn(codeDiffLine({ kind, lineSize: size }), className)} {...props}>
-      <span data-slot="code-diff-number" aria-hidden="true" data-line={number} className={codeDiffNumber()} />
+    <span
+      data-slot="code-diff-line"
+      data-kind={kind}
+      className={cn(codeDiffLine({ kind, lineSize: size }), className)}
+      {...props}
+    >
+      <span
+        data-slot="code-diff-number"
+        aria-hidden="true"
+        data-line={number}
+        className={codeDiffNumber()}
+      />
       <span data-slot="code-diff-sign" className={codeDiffSign({ kind })}>
         <span aria-hidden="true">{SIGN[kind]}</span>
-        {kind !== 'context' && <span className="sr-only">{kind === 'add' ? 'added' : 'removed'}</span>}
+        {kind !== 'context' && (
+          <span className="sr-only">{kind === 'add' ? 'added' : 'removed'}</span>
+        )}
       </span>
-      <span data-slot="code-diff-content" className={codeDiffContent()}>{children}</span>
+      <span data-slot="code-diff-content" className={codeDiffContent()}>
+        {children}
+      </span>
       {onComment !== undefined && (
-        <button type="button" data-slot="code-diff-comment-add" aria-label={commentLabel ?? ''} className={codeDiffCommentAdd()} onClick={() => onComment()}><Plus aria-hidden /></button>
+        <button
+          type="button"
+          data-slot="code-diff-comment-add"
+          aria-label={commentLabel ?? ''}
+          className={codeDiffCommentAdd()}
+          onClick={() => onComment()}
+        >
+          <Plus aria-hidden />
+        </button>
       )}
     </span>
   );
 }
 
 /** One hunk of a diff: a header with the hunk's own Reject / Accept, then its lines (and comments). */
-export function CodeDiffHunk({ header, decision = 'pending', onDecide, actions = true, className, children, ...props }: CodeDiffHunkProps): JSX.Element {
+export function CodeDiffHunk({
+  header,
+  decision = 'pending',
+  onDecide,
+  actions = true,
+  className,
+  children,
+  ...props
+}: CodeDiffHunkProps): JSX.Element {
   return (
-    <span data-slot="code-diff-hunk" data-decision={decision} className={cn(codeDiffHunk(), className)} {...props}>
+    <span
+      data-slot="code-diff-hunk"
+      data-decision={decision}
+      className={cn(codeDiffHunk(), className)}
+      {...props}
+    >
       <span data-slot="code-diff-hunk-header" className={codeDiffHunkHeader()}>
-        <span data-slot="code-diff-hunk-title" className="min-w-0 break-all">{header}</span>
+        <span data-slot="code-diff-hunk-title" className="min-w-0 break-all">
+          {header}
+        </span>
         {actions && (
           <span data-slot="code-diff-hunk-actions" className={codeDiffHunkActions()}>
-            <Button data-slot="code-diff-hunk-reject" tone={decision === 'rejected' ? 'danger' : 'neutral'} variant={decision === 'rejected' ? 'soft' : 'ghost'} size="xs" aria-pressed={decision === 'rejected'} onClick={() => onDecide?.('rejected')}>Reject</Button>
-            <Button data-slot="code-diff-hunk-accept" tone={decision === 'accepted' ? 'success' : 'neutral'} variant={decision === 'accepted' ? 'soft' : 'solid'} size="xs" aria-pressed={decision === 'accepted'} onClick={() => onDecide?.('accepted')}>Accept</Button>
+            <Button
+              data-slot="code-diff-hunk-reject"
+              tone={decision === 'rejected' ? 'danger' : 'neutral'}
+              variant={decision === 'rejected' ? 'soft' : 'ghost'}
+              size="xs"
+              aria-pressed={decision === 'rejected'}
+              onClick={() => onDecide?.('rejected')}
+            >
+              Reject
+            </Button>
+            <Button
+              data-slot="code-diff-hunk-accept"
+              tone={decision === 'accepted' ? 'success' : 'neutral'}
+              variant={decision === 'accepted' ? 'soft' : 'solid'}
+              size="xs"
+              aria-pressed={decision === 'accepted'}
+              onClick={() => onDecide?.('accepted')}
+            >
+              Accept
+            </Button>
           </span>
         )}
       </span>
@@ -176,16 +303,41 @@ export function CodeDiffHunk({ header, decision = 'pending', onDecide, actions =
 }
 
 /** A review comment under a line, in the interface voice. */
-export function CodeDiffComment({ author, className, children, ...props }: CodeDiffCommentProps): JSX.Element {
+export function CodeDiffComment({
+  author,
+  className,
+  children,
+  ...props
+}: CodeDiffCommentProps): JSX.Element {
   return (
-    <span data-slot="code-diff-comment" role="note" className={cn(codeDiffComment(), className)} {...props}>
-      {author !== null && author !== undefined && <b data-slot="code-diff-comment-author" className={codeDiffCommentAuthor()}>{author}</b>}
+    <span
+      data-slot="code-diff-comment"
+      role="note"
+      className={cn(codeDiffComment(), className)}
+      {...props}
+    >
+      {author !== null && author !== undefined && (
+        <b data-slot="code-diff-comment-author" className={codeDiffCommentAuthor()}>
+          {author}
+        </b>
+      )}
       {children}
     </span>
   );
 }
 
 /** A syntax span inside a line. Syntax colours only; the diff tints never change. */
-export function CodeDiffToken({ syntax = 'keyword', className, ...props }: CodeDiffTokenProps): JSX.Element {
-  return <span data-slot="code-diff-token" data-syntax={syntax} className={cn(codeDiffToken({ syntax }), className)} {...props} />;
+export function CodeDiffToken({
+  syntax = 'keyword',
+  className,
+  ...props
+}: CodeDiffTokenProps): JSX.Element {
+  return (
+    <span
+      data-slot="code-diff-token"
+      data-syntax={syntax}
+      className={cn(codeDiffToken({ syntax }), className)}
+      {...props}
+    />
+  );
 }

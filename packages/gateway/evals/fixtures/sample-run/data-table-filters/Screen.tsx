@@ -1,5 +1,14 @@
 import { useMemo, useState } from 'react';
-import { Badge, Input, Select, SelectOption, Table, type TableColumn, type TableRow, type TableSort } from '@caustic/react';
+import {
+  Badge,
+  Input,
+  Select,
+  SelectOption,
+  Table,
+  type TableColumn,
+  type TableRow,
+  type TableSort,
+} from '@caustic/react';
 import { Search } from '@caustic/react/icons';
 
 const PAGE_SIZE = 2;
@@ -22,13 +31,29 @@ const orders: TableRow[] = [
 function statusBadge(value: string) {
   switch (value) {
     case 'paid':
-      return <Badge tone="success" dot>Paid</Badge>;
+      return (
+        <Badge tone="success" dot>
+          Paid
+        </Badge>
+      );
     case 'pending':
-      return <Badge tone="warning" dot>Pending</Badge>;
+      return (
+        <Badge tone="warning" dot>
+          Pending
+        </Badge>
+      );
     case 'refunded':
-      return <Badge tone="neutral" dot>Refunded</Badge>;
+      return (
+        <Badge tone="neutral" dot>
+          Refunded
+        </Badge>
+      );
     default:
-      return <Badge tone="danger" dot>Failed</Badge>;
+      return (
+        <Badge tone="danger" dot>
+          Failed
+        </Badge>
+      );
   }
 }
 
@@ -41,14 +66,20 @@ export function DataTableFilters() {
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    const filtered = orders.filter(row => {
+    const filtered = orders.filter((row) => {
       if (status !== 'all' && row.status !== status) return false;
       if (needle === '') return true;
-      return String(row.order).toLowerCase().includes(needle) || String(row.customer).toLowerCase().includes(needle);
+      return (
+        String(row.order).toLowerCase().includes(needle) ||
+        String(row.customer).toLowerCase().includes(needle)
+      );
     });
     if (sort === null) return filtered;
     const direction = sort.direction === 'ascending' ? 1 : -1;
-    return filtered.toSorted((a, b) => direction * String(a[sort.key]).localeCompare(String(b[sort.key]), 'en', { numeric: true }));
+    return filtered.toSorted(
+      (a, b) =>
+        direction * String(a[sort.key]).localeCompare(String(b[sort.key]), 'en', { numeric: true }),
+    );
   }, [query, status, sort]);
 
   const pageCount = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
@@ -62,7 +93,7 @@ export function DataTableFilters() {
         placeholder="Search orders"
         prefix={<Search />}
         value={query}
-        onValueChange={value => {
+        onValueChange={(value) => {
           setQuery(value);
           setPage(1);
         }}
@@ -70,7 +101,7 @@ export function DataTableFilters() {
       <Select
         aria-label="Status filter"
         value={status}
-        onValueChange={value => {
+        onValueChange={(value) => {
           setStatus(value);
           setPage(1);
         }}
@@ -90,7 +121,9 @@ export function DataTableFilters() {
       <Table
         columns={columns}
         rows={pageRows}
-        renderCell={(row, column) => (column.key === 'status' ? statusBadge(String(row.status)) : String(row[column.key]))}
+        renderCell={(row, column) =>
+          column.key === 'status' ? statusBadge(String(row.status)) : String(row[column.key])
+        }
         toolbar={toolbar}
         selectable
         selectedKeys={selectedKeys}

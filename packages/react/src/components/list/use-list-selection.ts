@@ -43,33 +43,56 @@ export interface UseListSelectionResult extends ListSelection {
   /** Spread on ListRow: its identity in the selection. */
   rowProps: (value: string) => { itemValue: string };
   /** For a custom row element that is itself the choice: role, aria-checked, roving tabindex and the press handler. */
-  itemProps: (value: string, opts?: { disabled?: boolean; first?: boolean }) => {
-    role: 'radio' | 'checkbox'; 'aria-checked': boolean; tabIndex: number; disabled: boolean; 'data-state': 'checked' | 'unchecked';
-    'data-item-value': string; onClick: (e: MouseEvent<HTMLElement>) => void;
+  itemProps: (
+    value: string,
+    opts?: { disabled?: boolean; first?: boolean },
+  ) => {
+    role: 'radio' | 'checkbox';
+    'aria-checked': boolean;
+    tabIndex: number;
+    disabled: boolean;
+    'data-state': 'checked' | 'unchecked';
+    'data-item-value': string;
+    onClick: (e: MouseEvent<HTMLElement>) => void;
   };
 }
 
-const toArray = (v: string | null | string[] | undefined): string[] => (v === null || v === undefined ? [] : Array.isArray(v) ? v : [v]);
+const toArray = (v: string | null | string[] | undefined): string[] =>
+  v === null || v === undefined ? [] : Array.isArray(v) ? v : [v];
 
 /** The focusable choice of each row: a ListRow trigger, or a custom row that is itself the choice. */
-const CHOICE = '[data-item-value]:not([data-disabled]) [data-slot=list-trigger]:not(:disabled), [role=radio][data-item-value]:not(:disabled)';
+const CHOICE =
+  '[data-item-value]:not([data-disabled]) [data-slot=list-trigger]:not(:disabled), [role=radio][data-item-value]:not(:disabled)';
 
 /** The arrow keys of a single selection: down and right move forward, up and left move back. */
-const ARROW_STEP = new Map<string, number>([['ArrowDown', 1], ['ArrowRight', 1], ['ArrowUp', -1], ['ArrowLeft', -1]]);
+const ARROW_STEP = new Map<string, number>([
+  ['ArrowDown', 1],
+  ['ArrowRight', 1],
+  ['ArrowUp', -1],
+  ['ArrowLeft', -1],
+]);
 
 /**
  * Headless single or multiple selection for a List (the former ListSelection). List calls it for its selectionMode props;
  * a custom list calls it directly and spreads rootProps on List and rowProps on each ListRow.
  */
 export function useListSelection({
-  mode = 'single', indicator = 'check', value, defaultValue, onValueChange, disabled = false,
+  mode = 'single',
+  indicator = 'check',
+  value,
+  defaultValue,
+  onValueChange,
+  disabled = false,
 }: UseListSelectionOptions = {}): UseListSelectionResult {
   const rootRef = useRef<HTMLElement | null>(null);
   const [selected, setSelected] = useControllableState<string[]>({
     value: value === undefined ? undefined : toArray(value),
     defaultValue: toArray(defaultValue),
-    onChange: next => {
-      if (mode === 'multiple') { onValueChange?.(next); return; }
+    onChange: (next) => {
+      if (mode === 'multiple') {
+        onValueChange?.(next);
+        return;
+      }
       // Single mode always reports one value: select sets [value].
       const [first] = next;
       if (first !== undefined) onValueChange?.(first);
@@ -83,15 +106,24 @@ export function useListSelection({
       return;
     }
     const on = selected.includes(v);
-    const order = Array.from(rootRef.current?.querySelectorAll<HTMLElement>('[data-item-value]') ?? []).flatMap(r => { const id = r.dataset.itemValue; return id === undefined ? [] : [id]; });
-    const next = on ? selected.filter(s => s !== v) : [...selected, v];
-    setSelected(order.length ? order.filter(o => next.includes(o)).concat(next.filter(n => !order.includes(n))) : next);
+    const order = Array.from(
+      rootRef.current?.querySelectorAll<HTMLElement>('[data-item-value]') ?? [],
+    ).flatMap((r) => {
+      const id = r.dataset.itemValue;
+      return id === undefined ? [] : [id];
+    });
+    const next = on ? selected.filter((s) => s !== v) : [...selected, v];
+    setSelected(
+      order.length
+        ? order.filter((o) => next.includes(o)).concat(next.filter((n) => !order.includes(n)))
+        : next,
+    );
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
     if (e.defaultPrevented || mode !== 'single') return;
     const choices = Array.from(e.currentTarget.querySelectorAll<HTMLElement>(CHOICE));
-    const at = choices.findIndex(c => c === document.activeElement);
+    const at = choices.findIndex((c) => c === document.activeElement);
     if (at < 0) return;
     let to = -1;
     const step = ARROW_STEP.get(e.key);
@@ -106,22 +138,38 @@ export function useListSelection({
     if (v !== undefined) select(v);
   };
 
-  const setRoot = (el: HTMLElement | null) => { rootRef.current = el; };
+  const setRoot = (el: HTMLElement | null) => {
+    rootRef.current = el;
+  };
   const state: ListSelection = {
-    mode, indicator, selected, disabled, isSelected: v => selected.includes(v), select, rootRef, setRoot, onKeyDown,
+    mode,
+    indicator,
+    selected,
+    disabled,
+    isSelected: (v) => selected.includes(v),
+    select,
+    rootRef,
+    setRoot,
+    onKeyDown,
   };
   return {
     ...state,
     rootProps: { selection: state },
-    rowProps: v => ({ itemValue: v }),
+    rowProps: (v) => ({ itemValue: v }),
     itemProps: (v, opts = {}) => {
       const checked = selected.includes(v);
       const off = disabled || !!opts.disabled;
       const tabbable = mode === 'multiple' || checked || (selected.length === 0 && !!opts.first);
       return {
-        role: mode === 'multiple' ? 'checkbox' : 'radio', 'aria-checked': checked, tabIndex: tabbable ? 0 : -1, disabled: off,
-        'data-state': checked ? 'checked' : 'unchecked', 'data-item-value': v,
-        onClick: e => { if (!e.defaultPrevented && !off) select(v); },
+        role: mode === 'multiple' ? 'checkbox' : 'radio',
+        'aria-checked': checked,
+        tabIndex: tabbable ? 0 : -1,
+        disabled: off,
+        'data-state': checked ? 'checked' : 'unchecked',
+        'data-item-value': v,
+        onClick: (e) => {
+          if (!e.defaultPrevented && !off) select(v);
+        },
       };
     },
   };

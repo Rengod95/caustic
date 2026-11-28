@@ -13,30 +13,120 @@ export const meta = {
 /* ── Colour (FOUNDATION.md) ─────────────────────────────
    Primitives are theme-free OKLCH values named in 50/100 steps, lighter first. Semantic tokens point at one primitive
    per theme. Alpha primitives are written in place: black-aN is gray-900/0.0N, white-aN is white/0.0N, black-a50 is black/0.5. */
-export const gray = { 50: .995, 100: .975, 200: .945, 300: .72, 350: .68, 400: .64, 500: .52, 550: .5, 600: .46, 700: .29, 750: .225, 800: .18, 900: .13, 950: .09 };
+export const gray = {
+  50: 0.995,
+  100: 0.975,
+  200: 0.945,
+  300: 0.72,
+  350: 0.68,
+  400: 0.64,
+  500: 0.52,
+  550: 0.5,
+  600: 0.46,
+  700: 0.29,
+  750: 0.225,
+  800: 0.18,
+  900: 0.13,
+  950: 0.09,
+};
 export const alphaSteps = [5, 8, 12, 24, 50];
 // Hue steps: 50 light wash, 100 face and light edge, 200 text on dark, 300 mark, 400 white-text fill and light status mark,
 // 500 text on light, 600 dark edge, 800 dark wash, 900 ink on a face. A category-only hue has only the steps it needs.
 export const hues = {
-  green: [150, { 50: [.95, .04], 100: [.86, .16], 200: [.82, .2], 300: [.76, .2], 400: [.62, .18], 500: [.5, .137], 600: [.42, .116], 800: [.27, .06], 900: [.26, .096] }],
-  yellow: [88, { 50: [.95, .045], 100: [.86, .16], 200: [.84, .17], 300: [.76, .151], 400: [.64, .13], 500: [.52, .105], 600: [.42, .087], 800: [.27, .05], 900: [.26, .072] }],
-  coral: [33, { 50: [.95, .025], 100: [.8, .116], 200: [.7, .19], 300: [.64, .2], 400: [.58, .2], 500: [.54, .19], 600: [.42, .148], 800: [.27, .07], 900: [.22, .129] }],
-  blue: [235, { 50: [.95, .025], 100: [.86, .079], 200: [.77, .135], 300: [.74, .152], 400: [.63, .15], 500: [.51, .108], 600: [.42, .08], 800: [.27, .045], 900: [.26, .074] }],
-  purple: [288, { 100: [.78, .115], 300: [.64, .199], 500: [.53, .142], 900: [.26, .13] }],
-  cobalt: [260, { 100: [.78, .109], 300: [.64, .1875], 500: [.52, .2], 900: [.26, .13] }],
-  teal: [210, { 100: [.86, .124], 300: [.76, .128], 500: [.51, .086], 900: [.26, .06] }],
-  orange: [58, { 100: [.86, .089], 300: [.75, .174], 500: [.52, .12], 900: [.26, .084] }],
-  pink: [345, { 100: [.82, .128], 200: [.74, .19], 300: [.66, .2], 500: [.54, .2], 900: [.26, .13] }],
+  green: [
+    150,
+    {
+      50: [0.95, 0.04],
+      100: [0.86, 0.16],
+      200: [0.82, 0.2],
+      300: [0.76, 0.2],
+      400: [0.62, 0.18],
+      500: [0.5, 0.137],
+      600: [0.42, 0.116],
+      800: [0.27, 0.06],
+      900: [0.26, 0.096],
+    },
+  ],
+  yellow: [
+    88,
+    {
+      50: [0.95, 0.045],
+      100: [0.86, 0.16],
+      200: [0.84, 0.17],
+      300: [0.76, 0.151],
+      400: [0.64, 0.13],
+      500: [0.52, 0.105],
+      600: [0.42, 0.087],
+      800: [0.27, 0.05],
+      900: [0.26, 0.072],
+    },
+  ],
+  coral: [
+    33,
+    {
+      50: [0.95, 0.025],
+      100: [0.8, 0.116],
+      200: [0.7, 0.19],
+      300: [0.64, 0.2],
+      400: [0.58, 0.2],
+      500: [0.54, 0.19],
+      600: [0.42, 0.148],
+      800: [0.27, 0.07],
+      900: [0.22, 0.129],
+    },
+  ],
+  blue: [
+    235,
+    {
+      50: [0.95, 0.025],
+      100: [0.86, 0.079],
+      200: [0.77, 0.135],
+      300: [0.74, 0.152],
+      400: [0.63, 0.15],
+      500: [0.51, 0.108],
+      600: [0.42, 0.08],
+      800: [0.27, 0.045],
+      900: [0.26, 0.074],
+    },
+  ],
+  purple: [288, { 100: [0.78, 0.115], 300: [0.64, 0.199], 500: [0.53, 0.142], 900: [0.26, 0.13] }],
+  cobalt: [260, { 100: [0.78, 0.109], 300: [0.64, 0.1875], 500: [0.52, 0.2], 900: [0.26, 0.13] }],
+  teal: [210, { 100: [0.86, 0.124], 300: [0.76, 0.128], 500: [0.51, 0.086], 900: [0.26, 0.06] }],
+  orange: [58, { 100: [0.86, 0.089], 300: [0.75, 0.174], 500: [0.52, 0.12], 900: [0.26, 0.084] }],
+  pink: [
+    345,
+    {
+      100: [0.82, 0.128],
+      200: [0.74, 0.19],
+      300: [0.66, 0.2],
+      500: [0.54, 0.2],
+      900: [0.26, 0.13],
+    },
+  ],
 };
 /** name → [L, C, h] for every primitive (gray-*, <hue>-*) */
 export const primitives = {
   ...Object.fromEntries(Object.entries(gray).map(([s, L]) => [`gray-${s}`, [L, 0, 0]])),
-  ...Object.fromEntries(Object.entries(hues).flatMap(([name, [h, steps]]) => Object.entries(steps).map(([s, [L, C]]) => [`${name}-${s}`, [L, C, h]]))),
+  ...Object.fromEntries(
+    Object.entries(hues).flatMap(([name, [h, steps]]) =>
+      Object.entries(steps).map(([s, [L, C]]) => [`${name}-${s}`, [L, C, h]]),
+    ),
+  ),
 };
 
-const both = spec => [spec, spec];
+const both = (spec) => [spec, spec];
 const statusTones = { success: 'green', warning: 'yellow', danger: 'coral', info: 'blue' };
-export const categoryHues = ['green', 'yellow', 'coral', 'blue', 'purple', 'cobalt', 'teal', 'orange', 'pink'];
+export const categoryHues = [
+  'green',
+  'yellow',
+  'coral',
+  'blue',
+  'purple',
+  'cobalt',
+  'teal',
+  'orange',
+  'pink',
+];
 /** The semantic tokens: name → [light spec, dark spec]. */
 export const semantic = {
   bg: ['gray-100', 'gray-900'],
@@ -64,20 +154,24 @@ export const semantic = {
   'fill-pressed': ['gray-900/0.08', 'white/0.08'],
   'fill-selected': ['gray-900/0.12', 'white/0.12'],
   'focus-ring': ['gray-900', 'gray-100'],
-  ...Object.fromEntries(Object.entries(statusTones).flatMap(([tone, h]) => [
-    [tone, [`${h}-400`, `${h}-300`]],
-    [`${tone}-text`, [`${h}-500`, `${h}-200`]],
-    [`${tone}-wash`, [`${h}-50`, `${h}-800`]],
-    [`${tone}-edge`, [`${h}-100`, `${h}-600`]],
-    [`${tone}-solid`, both(tone === 'danger' ? `${h}-400` : `${h}-300`)],
-    [`${tone}-on`, both(tone === 'danger' ? 'gray-50' : `${h}-900`)],
-  ])),
-  ...Object.fromEntries(categoryHues.flatMap(h => [
-    [`category-${h}`, both(`${h}-300`)],
-    [`category-${h}-face`, both(`${h}-100`)],
-    [`category-${h}-edge`, both(`${h}-300/0.4`)],
-    [`category-${h}-ink`, both(`${h}-900`)],
-  ])),
+  ...Object.fromEntries(
+    Object.entries(statusTones).flatMap(([tone, h]) => [
+      [tone, [`${h}-400`, `${h}-300`]],
+      [`${tone}-text`, [`${h}-500`, `${h}-200`]],
+      [`${tone}-wash`, [`${h}-50`, `${h}-800`]],
+      [`${tone}-edge`, [`${h}-100`, `${h}-600`]],
+      [`${tone}-solid`, both(tone === 'danger' ? `${h}-400` : `${h}-300`)],
+      [`${tone}-on`, both(tone === 'danger' ? 'gray-50' : `${h}-900`)],
+    ]),
+  ),
+  ...Object.fromEntries(
+    categoryHues.flatMap((h) => [
+      [`category-${h}`, both(`${h}-300`)],
+      [`category-${h}-face`, both(`${h}-100`)],
+      [`category-${h}-edge`, both(`${h}-300/0.4`)],
+      [`category-${h}-ink`, both(`${h}-900`)],
+    ]),
+  ),
   'syntax-keyword': ['pink-500', 'pink-200'],
   'syntax-string': ['green-500', 'green-200'],
   'syntax-property': ['blue-500', 'blue-200'],
@@ -87,13 +181,21 @@ export const semantic = {
   'syntax-comment': ['gray-550', 'gray-350'],
   // Fixed colours for media, swatches and the design canvas (reserve tools). They do not follow the theme on purpose:
   // text on a photo stays white, a swatch keeps a black hairline, an artboard is paper.
-  'media-on': both('white/1'), 'media-on-muted': both('white/0.82'), 'media-scrim': both('black/0.55'), 'media-shade': both('black/1'),
-  'swatch-edge': both('black/0.1'), 'control-thumb': both('gray-50'),
-  'canvas-handle': both('gray-50'), 'canvas-guide-on': both('pink-900'), 'canvas-hover': both('blue-400/0.6'),
-  'canvas-marquee': both('blue-400/0.14'), 'canvas-artboard': both('gray-50'),
+  'media-on': both('white/1'),
+  'media-on-muted': both('white/0.82'),
+  'media-scrim': both('black/0.55'),
+  'media-shade': both('black/1'),
+  'swatch-edge': both('black/0.1'),
+  'control-thumb': both('gray-50'),
+  'canvas-handle': both('gray-50'),
+  'canvas-guide-on': both('pink-900'),
+  'canvas-hover': both('blue-400/0.6'),
+  'canvas-marquee': both('blue-400/0.14'),
+  'canvas-artboard': both('gray-50'),
 };
 
-const themeOf = i => Object.fromEntries(Object.entries(semantic).map(([k, pair]) => [k, pair[i]]));
+const themeOf = (i) =>
+  Object.fromEntries(Object.entries(semantic).map(([k, pair]) => [k, pair[i]]));
 
 export const themes = { light: themeOf(0), dark: themeOf(1) };
 
@@ -102,18 +204,44 @@ export const themes = { light: themeOf(0), dark: themeOf(1) };
    other pair is reported ('warn'). text-disabled is not measured. A background may be "<token>@<token>". */
 const tone4 = ['success', 'warning', 'danger', 'info'];
 export const contrastRules = [
-  ...['bg', 'surface', 'surface-raised'].map(bg => ['text', bg, 4.5, 'text on bg and surfaces']),
-  ...['bg', 'surface', 'surface-raised'].map(bg => ['text-secondary', bg, 4.5, 'secondary text on bg and surfaces']),
+  ...['bg', 'surface', 'surface-raised'].map((bg) => ['text', bg, 4.5, 'text on bg and surfaces']),
+  ...['bg', 'surface', 'surface-raised'].map((bg) => [
+    'text-secondary',
+    bg,
+    4.5,
+    'secondary text on bg and surfaces',
+  ]),
   ['text-inverse', 'surface-inverse', 4.5, 'label on the ink fill (primary button)'],
-  ...tone4.map(t => [`${t}-on`, `${t}-solid`, 4.5, 'label on a status fill']),
+  ...tone4.map((t) => [`${t}-on`, `${t}-solid`, 4.5, 'label on a status fill']),
 
   // Pairs the axe sweep measures are hard rules. Tertiary text reads on every surface, the muted fill and the
   // pressed and selected layers; the selected layer over the raised surface is the one place it is too faint (dark), so
   // there the row uses secondary text.
-  ...['bg', 'surface', 'surface-raised', 'surface-muted', 'fill-pressed@bg', 'fill-pressed@surface', 'fill-selected@surface'].map(bg => ['text-tertiary', bg, 4.5, 'meta text']),
-  ['text-secondary', 'fill-selected@surface-raised', 4.5, 'secondary text on a selected row over a raised surface'],
-  ...['success-wash', 'danger-wash'].flatMap(w => [['syntax-comment', w, 4.5, 'comment on a diff line'], ['syntax-keyword', w, 4.5, 'keyword on a diff line']]),
-  ...categoryHues.map(h => [`category-${h}-ink`, `category-${h}`, 4.5, 'initials on a category mark (avatar)']),
+  ...[
+    'bg',
+    'surface',
+    'surface-raised',
+    'surface-muted',
+    'fill-pressed@bg',
+    'fill-pressed@surface',
+    'fill-selected@surface',
+  ].map((bg) => ['text-tertiary', bg, 4.5, 'meta text']),
+  [
+    'text-secondary',
+    'fill-selected@surface-raised',
+    4.5,
+    'secondary text on a selected row over a raised surface',
+  ],
+  ...['success-wash', 'danger-wash'].flatMap((w) => [
+    ['syntax-comment', w, 4.5, 'comment on a diff line'],
+    ['syntax-keyword', w, 4.5, 'keyword on a diff line'],
+  ]),
+  ...categoryHues.map((h) => [
+    `category-${h}-ink`,
+    `category-${h}`,
+    4.5,
+    'initials on a category mark (avatar)',
+  ]),
   ['canvas-guide-on', 'category-pink', 4.5, 'label on a canvas smart guide'],
   ['info-on', 'info-solid', 4.5, 'label on the info fill (canvas selection label)'],
   ['info-text', 'surface', 4.5, 'info text on the strip (canvas ruler band label)'],
@@ -121,17 +249,23 @@ export const contrastRules = [
   ['text', 'bg-sunken', 4.5, 'text on a sunken area', 'warn'],
   ['text-secondary', 'bg-sunken', 4.5, 'secondary text on a sunken area', 'warn'],
   ['text', 'fill-selected@surface', 4.5, 'selected row', 'warn'],
-  ...tone4.flatMap(t => [
+  ...tone4.flatMap((t) => [
     [`${t}-text`, 'bg', 4.5, 'status text on bg', 'warn'],
     [`${t}-text`, 'surface', 4.5, 'status text on surface', 'warn'],
     [`${t}-text`, `${t}-wash`, 4.5, 'status text on its wash', 'warn'],
     [t, 'surface', 3, 'status mark on surface', 'warn'],
   ]),
-  ...categoryHues.flatMap(h => [
+  ...categoryHues.flatMap((h) => [
     [`category-${h}`, 'surface', 3, 'category mark on surface', 'warn'],
     [`category-${h}-ink`, `category-${h}-face`, 4.5, 'ink on a category face', 'warn'],
   ]),
-  ...['keyword', 'string', 'property', 'number', 'function', 'type', 'comment'].map(s => [`syntax-${s}`, 'surface', 4.5, 'syntax on the code surface', 'warn']),
+  ...['keyword', 'string', 'property', 'number', 'function', 'type', 'comment'].map((s) => [
+    `syntax-${s}`,
+    'surface',
+    4.5,
+    'syntax on the code surface',
+    'warn',
+  ]),
   ['focus-ring', 'surface', 3, 'focus indicator', 'warn'],
 ];
 
@@ -139,9 +273,26 @@ export const contrastRules = [
 // Space (FOUNDATION.md): names are pixels (p-12 is 12px). 2px steps to 16, 4px to 48, then 8px or more. Tailwind's
 // --spacing is 1px, so a numeric utility (w-260, top-6) is that many pixels; the gateway allows only these steps for
 // padding, margin and gap.
-export const space = Object.fromEntries([0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64, 80, 96].map(n => [n, n]));
+export const space = Object.fromEntries(
+  [0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64, 80, 96].map((n) => [
+    n,
+    n,
+  ]),
+);
 // Semantic space: gap-xs … gap-2xl between things, pad-* inside them (Tailwind: gap-gap-sm, p-pad-card, px-pad-control-x).
-export const spaceSemantic = { 'gap-xs': 4, 'gap-sm': 8, 'gap-md': 12, 'gap-lg': 16, 'gap-xl': 24, 'gap-2xl': 32, 'pad-control-x': 8, 'pad-control-y': 4, 'pad-card': 12, 'pad-panel': 16, 'pad-page': 24 };
+export const spaceSemantic = {
+  'gap-xs': 4,
+  'gap-sm': 8,
+  'gap-md': 12,
+  'gap-lg': 16,
+  'gap-xl': 24,
+  'gap-2xl': 32,
+  'pad-control-x': 8,
+  'pad-control-y': 4,
+  'pad-card': 12,
+  'pad-panel': 16,
+  'pad-page': 24,
+};
 // Line widths only, never spacing.
 export const stroke = { hair: 0.5, 1: 1, '1_5': 1.5, 2: 2 };
 
@@ -160,54 +311,172 @@ export const size = {
   icon: { xs: 12, sm: 14, md: 16, lg: 20, xl: 24 },
   // Fixed component geometry. Every dimension a component uses is a token.
   component: {
-    check: 18, 'radio-dot': 7, 'progress-h': 6, presence: 8,
+    check: 18,
+    'radio-dot': 7,
+    'progress-h': 6,
+    presence: 8,
     // Switch: four distinct tracks, each a capsule thumb inset 2px. Travel = track − 4 − thumb width;
     // pressed, the thumb widens and the on thumb moves back by the same amount (press-travel = track − 4 − press).
-    'switch-xs-w': 28, 'switch-xs-h': 16, 'switch-xs-thumb': 12, 'switch-xs-thumb-w': 16, 'switch-xs-travel': 8, 'switch-xs-press': 20, 'switch-xs-press-travel': 4,
-    'switch-sm-w': 34, 'switch-sm-h': 20, 'switch-sm-thumb': 16, 'switch-sm-thumb-w': 20, 'switch-sm-travel': 10, 'switch-sm-press': 24, 'switch-sm-press-travel': 6,
-    'switch-md-w': 40, 'switch-md-h': 24, 'switch-md-thumb': 20, 'switch-md-thumb-w': 24, 'switch-md-travel': 12, 'switch-md-press': 30, 'switch-md-press-travel': 6,
-    'switch-lg-w': 48, 'switch-lg-h': 28, 'switch-lg-thumb': 24, 'switch-lg-thumb-w': 28, 'switch-lg-travel': 16, 'switch-lg-press': 36, 'switch-lg-press-travel': 8,
+    'switch-xs-w': 28,
+    'switch-xs-h': 16,
+    'switch-xs-thumb': 12,
+    'switch-xs-thumb-w': 16,
+    'switch-xs-travel': 8,
+    'switch-xs-press': 20,
+    'switch-xs-press-travel': 4,
+    'switch-sm-w': 34,
+    'switch-sm-h': 20,
+    'switch-sm-thumb': 16,
+    'switch-sm-thumb-w': 20,
+    'switch-sm-travel': 10,
+    'switch-sm-press': 24,
+    'switch-sm-press-travel': 6,
+    'switch-md-w': 40,
+    'switch-md-h': 24,
+    'switch-md-thumb': 20,
+    'switch-md-thumb-w': 24,
+    'switch-md-travel': 12,
+    'switch-md-press': 30,
+    'switch-md-press-travel': 6,
+    'switch-lg-w': 48,
+    'switch-lg-h': 28,
+    'switch-lg-thumb': 24,
+    'switch-lg-thumb-w': 28,
+    'switch-lg-travel': 16,
+    'switch-lg-press': 36,
+    'switch-lg-press-travel': 8,
     // Segmented control: track padding and the segment height per size (outer = segment + 2 × pad).
-    'segment-pad': 4, 'segment-xs': 22, 'segment-sm': 24, 'segment-md': 26, 'segment-lg': 32,
+    'segment-pad': 4,
+    'segment-xs': 22,
+    'segment-sm': 24,
+    'segment-md': 26,
+    'segment-lg': 32,
     // Tag input: the inner row (tag chips and the text control) and the block padding at sm and md.
-    'tag-input-row': 26, 'tag-input-pad-sm': 4, 'tag-input-pad-md': 6,
-    'avatar-xs': 16, 'avatar-sm': 26, 'avatar-md': 32, 'avatar-lg': 36,
-    'dialog-sm': 320, 'dialog-md': 480, 'dialog-lg': 640, 'modal-sm': 380, 'sheet-md': 380,
-    'card-tile': 36, 'card-glyph': 18,
-    'list-row': 52, 'list-tile': 30, 'list-term': 140,
+    'tag-input-row': 26,
+    'tag-input-pad-sm': 4,
+    'tag-input-pad-md': 6,
+    'avatar-xs': 16,
+    'avatar-sm': 26,
+    'avatar-md': 32,
+    'avatar-lg': 36,
+    'dialog-sm': 320,
+    'dialog-md': 480,
+    'dialog-lg': 640,
+    'modal-sm': 380,
+    'sheet-md': 380,
+    'card-tile': 36,
+    'card-glyph': 18,
+    'list-row': 52,
+    'list-tile': 30,
+    'list-term': 140,
     // Layout widths: form columns, header text minimum, stepper and tag-input bounds, toast height.
-    'section-text-min': 160, 'stepper-max': 420, 'tag-input-min': 90, 'toast-w': 360,
+    'section-text-min': 160,
+    'stepper-max': 420,
+    'tag-input-min': 90,
+    'toast-w': 360,
     'stop-glyph': 9,
-    'toolbar-item': 34, 'toolbar-item-md': 30, cursor: 18, 'orb-xs': 10, 'comment-max': 160,
+    'toolbar-item': 34,
+    'toolbar-item-md': 30,
+    cursor: 18,
+    'orb-xs': 10,
+    'comment-max': 160,
     // Fixed geometry found during implementation: feature visual, analytics columns, model menu, thumbnails, badges.
-    'rounds-h': 80, 'model-menu-w': 300, 'thumb-h': 44, 'index-badge': 22,
+    'rounds-h': 80,
+    'model-menu-w': 300,
+    'thumb-h': 44,
+    'index-badge': 22,
     // Structure & tokens views: tree indent, graph, tiles, gallery, contrast sample, compare stage, option tiles.
-    'tree-indent': 14, 'graph-node-w': 150, 'theme-card-min': 170, 'theme-preview-h': 120,
+    'tree-indent': 14,
+    'graph-node-w': 150,
+    'theme-card-min': 170,
+    'theme-preview-h': 120,
     'option-tile-h': 54,
     // Inspector: alignment pad, previews, field columns, color picker, gradient, effects, motion.
-    'pad-box': 96, 'layout-preview': 96, 'add-row': 38, 'radius-preview-w': 120, 'radius-preview-h': 84, 'field-alpha-w': 58,
-    'color-plane-h': 150, 'color-picker-w': 268, 'color-preview': 30, 'picker-format-w': 78, 'picker-alpha-w': 52,
-    'gradient-preview-h': 188, 'gradient-angle-w': 66, 'axis-field-w': 56,
-    'curve-w': 280, 'chevron-xs': 10,
+    'pad-box': 96,
+    'layout-preview': 96,
+    'add-row': 38,
+    'radius-preview-w': 120,
+    'radius-preview-h': 84,
+    'field-alpha-w': 58,
+    'color-plane-h': 150,
+    'color-picker-w': 268,
+    'color-preview': 30,
+    'picker-format-w': 78,
+    'picker-alpha-w': 52,
+    'gradient-preview-h': 188,
+    'gradient-angle-w': 66,
+    'axis-field-w': 56,
+    'curve-w': 280,
+    'chevron-xs': 10,
     // Sheet grabber and table geometry.
-    'grabber-w': 36, 'table-select-w': 36, 'table-min-w': 560,
-    'chip-icon': 13, 'spinner-lg': 28, 'control-inline': 26, 'tab-h': 34,
-    'textarea-min': 92, 'otp-w': 44, 'otp-h': 52,
+    'grabber-w': 36,
+    'table-select-w': 36,
+    'table-min-w': 560,
+    'chip-icon': 13,
+    'spinner-lg': 28,
+    'control-inline': 26,
+    'tab-h': 34,
+    'textarea-min': 92,
+    'otp-w': 44,
+    'otp-h': 52,
     // slider-field-w: the Slider row's number column, just wide enough for the italic "Mixed" placeholder with a % unit
     // (58px clipped it).
-    'slider-ruler-h': 30, 'slider-label-w': 52, 'slider-field-w': 64,
-    'menu-item': 30, 'menu-min': 220, 'listbox-max': 220,
-    'popover-sm': 240, 'popover-md': 280, 'popover-arrow': 12,
-    'calendar': 284, 'calendar-day': 36, 'icon-send': 15,
+    'slider-ruler-h': 30,
+    'slider-label-w': 52,
+    'slider-field-w': 64,
+    'menu-item': 30,
+    'menu-min': 220,
+    'listbox-max': 220,
+    'popover-sm': 240,
+    'popover-md': 280,
+    'popover-arrow': 12,
+    calendar: 284,
+    'calendar-day': 36,
+    'icon-send': 15,
     // card-bleed = the divided footer padding minus its 1px edge (xs 8, lg 20); tree-pad = the check column (18) plus 6 per depth.
     // Fixed geometry that sits off the spacing scale (G2 space-scale: a box dimension is a scale step or a named size).
-    'dial-tick': 3, 'app-tile-min': 132, 'auto-layout-h-c': 18, 'canvas-handle': 7, 'guide-arm': 9, 'rotate-handle-offset': 26,
-    'tile-h-lg': 76, 'tile-glyph-sm': 60, 'tile-glyph-md': 68,
-    'plane-thumb-active': 18, 'swatch-dot': 7, 'color-tile-xs': 104, 'color-tile-sm': 136, 'color-tile-md': 176, 'color-tile-lg': 224,
-    'tool-call-max-h': 320, 'card-bleed-xs': 7, 'card-bleed-lg': 19, 'tree-pad-1': 24, 'tree-pad-2': 30, 'tree-pad-3': 36, 'stream-max-h': 240, 'line-body': 18, 'pin-stroke-sm': 3, 'pin-stroke-lg': 5,
-    'gradient-track-md': 26, 'stop-handle': 18, 'kbd-icon-xs': 11, 'kbd-icon-md': 13, 'kbd-icon-lg': 15, 'tree-row-sm': 26,
-    'list-badge-w': 72, 'otp-caret-sm': 18, 'otp-caret-md': 22, 'otp-caret-lg': 26, 'paint-well-sm': 68, 'paint-well-md': 72,
-    'severity-w': 3, 'slider-track-lg': 18, 'level-w': 3, 'level-0': 5, 'theme-swatches-h': 18,
+    'dial-tick': 3,
+    'app-tile-min': 132,
+    'auto-layout-h-c': 18,
+    'canvas-handle': 7,
+    'guide-arm': 9,
+    'rotate-handle-offset': 26,
+    'tile-h-lg': 76,
+    'tile-glyph-sm': 60,
+    'tile-glyph-md': 68,
+    'plane-thumb-active': 18,
+    'swatch-dot': 7,
+    'color-tile-xs': 104,
+    'color-tile-sm': 136,
+    'color-tile-md': 176,
+    'color-tile-lg': 224,
+    'tool-call-max-h': 320,
+    'card-bleed-xs': 7,
+    'card-bleed-lg': 19,
+    'tree-pad-1': 24,
+    'tree-pad-2': 30,
+    'tree-pad-3': 36,
+    'stream-max-h': 240,
+    'line-body': 18,
+    'pin-stroke-sm': 3,
+    'pin-stroke-lg': 5,
+    'gradient-track-md': 26,
+    'stop-handle': 18,
+    'kbd-icon-xs': 11,
+    'kbd-icon-md': 13,
+    'kbd-icon-lg': 15,
+    'tree-row-sm': 26,
+    'list-badge-w': 72,
+    'otp-caret-sm': 18,
+    'otp-caret-md': 22,
+    'otp-caret-lg': 26,
+    'paint-well-sm': 68,
+    'paint-well-md': 72,
+    'severity-w': 3,
+    'slider-track-lg': 18,
+    'level-w': 3,
+    'level-0': 5,
+    'theme-swatches-h': 18,
     'pad-box-md': 72,
   },
   'hit-min': 24,
@@ -223,8 +492,14 @@ export const size = {
 export const densityDesktop = {
   field: { xs: 24, sm: 28, md: 32, lg: 40 },
   component: {
-    'segment-pad': 3, 'segment-xs': 18, 'segment-sm': 22, 'segment-md': 26, 'segment-lg': 34,
-    'tag-input-row': 24, 'tag-input-pad-sm': 2, 'tag-input-pad-md': 4,
+    'segment-pad': 3,
+    'segment-xs': 18,
+    'segment-sm': 22,
+    'segment-md': 26,
+    'segment-lg': 34,
+    'tag-input-row': 24,
+    'tag-input-pad-sm': 2,
+    'tag-input-pad-md': 4,
   },
 };
 
@@ -237,22 +512,33 @@ export const densityDesktop = {
 export const font = {
   ui: '"Geist", "SUIT Variable", "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
   // There is one sans for everything people read; voice is an alias of ui, kept for the agent components.
-  voice: '"Geist", "SUIT Variable", "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
+  voice:
+    '"Geist", "SUIT Variable", "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
   // serif: display text of ColorTile only. Newsreader and Noto Serif KR lead the stack but are not self-hosted; an app that wants them loads them itself, otherwise the stack falls to a system serif (a Myeongjo face for Korean).
-  serif: '"Newsreader", "Noto Serif KR", "Iowan Old Style", "Palatino Linotype", Palatino, "AppleMyungjo", "Nanum Myeongjo", Georgia, "Times New Roman", serif',
+  serif:
+    '"Newsreader", "Noto Serif KR", "Iowan Old Style", "Palatino Linotype", Palatino, "AppleMyungjo", "Nanum Myeongjo", Georgia, "Times New Roman", serif',
   mono: '"Geist Mono", ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace',
 };
 
 // The web fonts: import @caustic/tokens/fonts.css before any other stylesheet. It declares only the self-hosted faces (fontFaces) and
 // makes no remote request. fontHref is the Google Fonts URL for Geist and Geist Mono; an app that wants
 // those faces puts it in a <link>, fonts.css never imports it.
-export const fontHref = 'https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap';
+export const fontHref =
+  'https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap';
 // Self-hosted faces. `src` is relative to dist/fonts.css; Vite and other bundlers resolve and copy the file. The
 // unicode-range is Hangul (jamo, compatibility jamo, extended A/B, syllables), CJK symbols and punctuation and the
 // full-width forms, so the browser fetches SUIT only for a page with Korean text and never uses it for Latin.
 export const fontFaces = [
-  { family: 'SUIT Variable', src: '../fonts/suit/SUIT-Variable.woff2', format: 'woff2', weight: '100 900', license: 'SIL OFL 1.1, fonts/suit/OFL.txt', version: 'SUIT v2.0.5 (github.com/sun-typeface/SUIT)',
-    unicodeRange: 'U+1100-11FF, U+3000-303F, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF, U+FF00-FFEF' },
+  {
+    family: 'SUIT Variable',
+    src: '../fonts/suit/SUIT-Variable.woff2',
+    format: 'woff2',
+    weight: '100 900',
+    license: 'SIL OFL 1.1, fonts/suit/OFL.txt',
+    version: 'SUIT v2.0.5 (github.com/sun-typeface/SUIT)',
+    unicodeRange:
+      'U+1100-11FF, U+3000-303F, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF, U+FF00-FFEF',
+  },
 ];
 
 // Type: two groups, eleven styles. [family, size, lineHeight, weight, tracking(em)]. Sizes are odd and 2px apart
@@ -306,16 +592,24 @@ const shadow2 = {
 const thumbs = {
   thumb: '0 1px 2px oklch(0 0 0 / 0.16), 0 3px 8px oklch(0 0 0 / 0.12)',
   'thumb-sm': '0 2px 6px oklch(0 0 0 / 0.2)',
-  'thumb-swatch': 'inset 0 0 0 1px var(--cs-color-swatch-edge), var(--cs-elevation-thumb), var(--cs-elevation-thumb-sm)',
+  'thumb-swatch':
+    'inset 0 0 0 1px var(--cs-color-swatch-edge), var(--cs-elevation-thumb), var(--cs-elevation-thumb-sm)',
 };
-const depth = m => ({
+const depth = (m) => ({
   edge: 'inset 0 0 0 1px var(--cs-color-border-subtle)',
   'edge-strong': 'inset 0 0 0 1px var(--cs-color-border-strong)',
   outline: '0 0 0 1px var(--cs-color-border-strong)',
   divider: '0 1px 0 var(--cs-color-border-subtle)',
   ...shadow2[m],
-  1: shadow2[m].sm, 2: shadow2[m].md, 3: shadow2[m].md, 4: shadow2[m].lg, 5: shadow2[m].lg,
-  card: shadow2[m].sm, lift: shadow2[m].md, well: shadow2[m].sm, artboard: shadow2[m].sm,
+  1: shadow2[m].sm,
+  2: shadow2[m].md,
+  3: shadow2[m].md,
+  4: shadow2[m].lg,
+  5: shadow2[m].lg,
+  card: shadow2[m].sm,
+  lift: shadow2[m].md,
+  well: shadow2[m].sm,
+  artboard: shadow2[m].sm,
   // D7: no agent glow. The name stays so the reserve components resolve.
   agent: '0 0 0 0 transparent',
   ...thumbs,
@@ -329,20 +623,37 @@ export const motion = {
   // UI durations (ms). Loops below them keep their names. Motion is quick to start,
   // settling softly, never overshooting. Exits run at about 60% of their enter (quick 120 for swift 180, swift 180 for
   // gentle 280).
-  duration: { instant: 0, quick: 120, swift: 180, base: 220, gentle: 280, slow: 400,
-    spin: 700, indeterminate: 1400, orb: 1600, shimmer: 2200, slide: 2400, scan: 2600, agent: 4800 },
+  duration: {
+    instant: 0,
+    quick: 120,
+    swift: 180,
+    base: 220,
+    gentle: 280,
+    slow: 400,
+    spin: 700,
+    indeterminate: 1400,
+    orb: 1600,
+    shimmer: 2200,
+    slide: 2400,
+    scan: 2600,
+    agent: 4800,
+  },
   easing: {
-    standard: 'cubic-bezier(0.2, 0, 0, 1)',      // colour, size, anything that stays on screen; collapsing height
-    out: 'cubic-bezier(0.22, 1, 0.36, 1)',       // enter
+    standard: 'cubic-bezier(0.2, 0, 0, 1)', // colour, size, anything that stays on screen; collapsing height
+    out: 'cubic-bezier(0.22, 1, 0.36, 1)', // enter
     'in-out': 'cubic-bezier(0.77, 0, 0.175, 1)', // on-screen moves
-    drawer: 'cubic-bezier(0.32, 0.72, 0, 1)',    // sheets and side panels
-    in: 'cubic-bezier(0.4, 0, 1, 1)',            // exit (short, so the slow start does not read as lag)
+    drawer: 'cubic-bezier(0.32, 0.72, 0, 1)', // sheets and side panels
+    in: 'cubic-bezier(0.4, 0, 1, 1)', // exit (short, so the slow start does not read as lag)
     'spring-soft': 'cubic-bezier(0.34, 1.9, 0.64, 1)', // soft overshoot (about 15%), only for directly manipulated inputs (slider thumb)
     linear: 'linear',
   },
   // Springs move things (position, size, scale); colour and opacity use curves. Mass 1; damping is the ratio ζ. Every
   // spring is critically damped (ζ 1, no overshoot). bounce keeps its name for existing consumers only; it no longer bounces.
-  spring: { snappy: { stiffness: 700, damping: 1 }, spring: { stiffness: 380, damping: 1 }, bounce: { stiffness: 300, damping: 1 } },
+  spring: {
+    snappy: { stiffness: 700, damping: 1 },
+    spring: { stiffness: 380, damping: 1 },
+    bounce: { stiffness: 300, damping: 1 },
+  },
   // Press is a 2% settle for every size; hover never scales or moves (no lift).
   scale: { press: 0.98, 'press-sm': 0.98, enter: 0.96 },
   shift: { enter: 4 },
@@ -351,15 +662,36 @@ export const motion = {
 
 export const opacity = { disabled: 0.42, muted: 0.64 };
 
-export const z = { canvas: 0, 'canvas-overlay': 10, chrome: 20, sticky: 30, popover: 40, dialog: 60, toast: 80, tooltip: 90, palette: 100 };
+export const z = {
+  canvas: 0,
+  'canvas-overlay': 10,
+  chrome: 20,
+  sticky: 30,
+  popover: 40,
+  dialog: 60,
+  toast: 80,
+  tooltip: 90,
+  palette: 100,
+};
 
 export const breakpoint = { compact: 720, medium: 1100, wide: 1440 };
 
 // Studio shell metrics. Window radius minus inset equals panel radius (concentric).
 export const studio = {
-  'window-radius': 32, 'window-inset': 10, 'panel-radius': 22, 'titlebar-h': 44,
-  'rail-w': 48, 'pane-w': 352, 'pane-min': 320, 'pane-max': 480,
-  'inspector-w': 272, 'inspector-min': 240, 'inspector-max': 360, 'toolbar-h': 42,
+  'window-radius': 32,
+  'window-inset': 10,
+  'panel-radius': 22,
+  'titlebar-h': 44,
+  'rail-w': 48,
+  'pane-w': 352,
+  'pane-min': 320,
+  'pane-max': 480,
+  'inspector-w': 272,
+  'inspector-min': 240,
+  'inspector-max': 360,
+  'toolbar-h': 42,
   // Toolbars are squircle-ish: rounder than a card, never a full pill. Items stay concentric (14 − 4 = 10).
-  'toolbar-radius': 14, 'toolbar-item-radius': 10, 'toast-radius': 22,
+  'toolbar-radius': 14,
+  'toolbar-item-radius': 10,
+  'toast-radius': 22,
 };

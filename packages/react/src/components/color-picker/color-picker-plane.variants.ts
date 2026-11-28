@@ -2,7 +2,10 @@ import { cva } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
-type ColorPickerPlaneVariantAxes = { frame?: 'outline' | 'solid' | 'soft' | 'ghost'; radius?: BlockRadius };
+type ColorPickerPlaneVariantAxes = {
+  frame?: 'outline' | 'solid' | 'soft' | 'ghost';
+  radius?: BlockRadius;
+};
 
 // ColorPicker.Plane. Common props of the part (lib/common-props.ts): variant = the frame around the paint (axis frame:
 // outline, the default, is the 1px inset edge in swatch.edge; solid a 2px edge in text.tertiary; soft a 3px mat in

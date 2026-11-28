@@ -90,7 +90,14 @@ const rowNames = ['Header', 'Navigation', 'Footer'];
 function Rows({ label }: { label: string }) {
   return (
     <div className="grid py-4">
-      {rowNames.map(r => <div key={r} className="px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary">{label}: {r}</div>)}
+      {rowNames.map((r) => (
+        <div
+          key={r}
+          className="px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary"
+        >
+          {label}: {r}
+        </div>
+      ))}
     </div>
   );
 }
@@ -98,10 +105,24 @@ function Rows({ label }: { label: string }) {
 function Pair({ attached }: { attached: boolean }) {
   return (
     <div className={`flex h-[480px] w-full justify-between bg-bg ${attached ? 'p-0' : 'p-10'}`}>
-      <SidePanel label="Layers" title="Layers" attached={attached} resizable resizeLabel="Panel width" collapseLabel="Hide layers panel">
+      <SidePanel
+        label="Layers"
+        title="Layers"
+        attached={attached}
+        resizable
+        resizeLabel="Panel width"
+        collapseLabel="Hide layers panel"
+      >
         <Rows label="Layers" />
       </SidePanel>
-      <SidePanel label="Inspector" title="Inspector" attached={attached} placement="end" defaultWidth={272} collapseLabel="Hide inspector panel">
+      <SidePanel
+        label="Inspector"
+        title="Inspector"
+        attached={attached}
+        placement="end"
+        defaultWidth={272}
+        collapseLabel="Hide inspector panel"
+      >
         <Rows label="Inspector" />
       </SidePanel>
     </div>
@@ -119,7 +140,14 @@ const rowNames = ['Header', 'Navigation', 'Footer'];
 function Rows({ label }: { label: string }) {
   return (
     <div className="grid py-4">
-      {rowNames.map(r => <div key={r} className="px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary">{label}: {r}</div>)}
+      {rowNames.map((r) => (
+        <div
+          key={r}
+          className="px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary"
+        >
+          {label}: {r}
+        </div>
+      ))}
     </div>
   );
 }
@@ -127,10 +155,24 @@ function Rows({ label }: { label: string }) {
 function Pair({ attached }: { attached: boolean }) {
   return (
     <div className={`flex h-[480px] w-full justify-between bg-bg ${attached ? 'p-0' : 'p-10'}`}>
-      <SidePanel label="Layers" title="Layers" attached={attached} resizable resizeLabel="Panel width" collapseLabel="Hide layers panel">
+      <SidePanel
+        label="Layers"
+        title="Layers"
+        attached={attached}
+        resizable
+        resizeLabel="Panel width"
+        collapseLabel="Hide layers panel"
+      >
         <Rows label="Layers" />
       </SidePanel>
-      <SidePanel label="Inspector" title="Inspector" attached={attached} placement="end" defaultWidth={272} collapseLabel="Hide inspector panel">
+      <SidePanel
+        label="Inspector"
+        title="Inspector"
+        attached={attached}
+        placement="end"
+        defaultWidth={272}
+        collapseLabel="Hide inspector panel"
+      >
         <Rows label="Inspector" />
       </SidePanel>
     </div>

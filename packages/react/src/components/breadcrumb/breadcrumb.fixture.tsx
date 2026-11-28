@@ -1,12 +1,19 @@
 import { House } from '../../icons/index.ts';
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
-import { Breadcrumb, BreadcrumbCurrent, BreadcrumbEllipsis, BreadcrumbItem } from './breadcrumb.tsx';
+import {
+  Breadcrumb,
+  BreadcrumbCurrent,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+} from './breadcrumb.tsx';
 
 export const fixture: Fixture = defineFixture({
   id: 'breadcrumb',
-  render: props => (
+  render: (props) => (
     <Breadcrumb aria-label="Breadcrumb" {...props}>
-      <BreadcrumbItem href="#" icon={<House />}>Home</BreadcrumbItem>
+      <BreadcrumbItem href="#" icon={<House />}>
+        Home
+      </BreadcrumbItem>
       <BreadcrumbItem href="#">Pricing refresh</BreadcrumbItem>
       <BreadcrumbItem href="#">Pages</BreadcrumbItem>
       <BreadcrumbCurrent>Pricing / Desktop</BreadcrumbCurrent>
@@ -16,7 +23,9 @@ export const fixture: Fixture = defineFixture({
     trail: () => (
       <>
         <Breadcrumb aria-label="Breadcrumb">
-          <BreadcrumbItem href="#" icon={<House />}>Home</BreadcrumbItem>
+          <BreadcrumbItem href="#" icon={<House />}>
+            Home
+          </BreadcrumbItem>
           <BreadcrumbItem href="#">Pricing refresh</BreadcrumbItem>
           <BreadcrumbItem href="#">Pages</BreadcrumbItem>
           <BreadcrumbCurrent>Pricing / Desktop</BreadcrumbCurrent>

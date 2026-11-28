@@ -78,7 +78,8 @@ On `FloatingBarItem`:
 Tool capsule:
 
 ```tsx
-const stage = 'canvas-grid flex flex-col items-center gap-14 rounded-md py-28 [background-size:var(--cs-space-16)_var(--cs-space-16)]';
+const stage =
+  'canvas-grid flex flex-col items-center gap-14 rounded-md py-28 [background-size:var(--cs-space-16)_var(--cs-space-16)]';
 
 <div className={stage}>
   <FloatingBar label="Canvas tools">
@@ -103,7 +104,19 @@ const stage = 'canvas-grid flex flex-col items-center gap-14 rounded-md py-28 [b
     <FloatingBarItem aria-label="Show grid" icon={<Grid3x3 />} pressed />
     <FloatingBarItem aria-label="Snap to grid" icon={<Magnet />} pressed={false} />
     <FloatingBarSeparator />
-    <NumberStepper variant="ghost" size="xs" defaultValue={64} min={10} max={800} step={10} parse={parsePercent} formatValue={formatPercent} aria-label="Zoom" decrementLabel="Zoom out" incrementLabel="Zoom in" />
+    <NumberStepper
+      variant="ghost"
+      size="xs"
+      defaultValue={64}
+      min={10}
+      max={800}
+      step={10}
+      parse={parsePercent}
+      formatValue={formatPercent}
+      aria-label="Zoom"
+      decrementLabel="Zoom out"
+      incrementLabel="Zoom in"
+    />
   </FloatingBar>
 </div>
 ```
@@ -111,7 +124,8 @@ const stage = 'canvas-grid flex flex-col items-center gap-14 rounded-md py-28 [b
 Vertical dock:
 
 ```tsx
-const stage = 'canvas-grid flex flex-col items-center gap-14 rounded-md py-28 [background-size:var(--cs-space-16)_var(--cs-space-16)]';
+const stage =
+  'canvas-grid flex flex-col items-center gap-14 rounded-md py-28 [background-size:var(--cs-space-16)_var(--cs-space-16)]';
 
 <div className={stage}>
   <FloatingBar label="Canvas tools" orientation="vertical">

@@ -1,5 +1,12 @@
 'use client';
-import { cloneElement, isValidElement, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
+import {
+  cloneElement,
+  isValidElement,
+  type ComponentProps,
+  type KeyboardEvent,
+  type ReactNode,
+  type JSX,
+} from 'react';
 import { cn } from '../../lib/cn.ts';
 import { radiusClass, type Radius, type Size, type Variant } from '../../lib/common-props.ts';
 import { colorWellPaintVariants, colorWellVariants } from './color-well.variants.ts';
@@ -25,20 +32,51 @@ export interface ColorWellProps extends Omit<ComponentProps<'span'>, 'color'> {
 
 /** The swatch of a paint: flat color, gradient or alpha over a checkerboard. A button when it has an onClick (or asChild). */
 export function ColorWell({
-  size, variant, radius, color, selected = false, asChild = false, className, style, children, onClick, ...props
+  size,
+  variant,
+  radius,
+  color,
+  selected = false,
+  asChild = false,
+  className,
+  style,
+  children,
+  onClick,
+  ...props
 }: ColorWellProps): JSX.Element {
   const mixed = color === null;
   const interactive = asChild || (onClick !== null && onClick !== undefined);
   const vars = { ...style, ...cssVars(color ? { '--well-color': color } : {}) };
-  const inner: ReactNode = <span data-slot="color-well-paint" aria-hidden className={colorWellPaintVariants({ mixed, edge: variant })} />;
+  const inner: ReactNode = (
+    <span
+      data-slot="color-well-paint"
+      aria-hidden
+      className={colorWellPaintVariants({ mixed, edge: variant })}
+    />
+  );
   const className2 = cn(
     colorWellVariants({ size, interactive }),
-    radius && radiusClass[radius], className,
+    radius && radiusClass[radius],
+    className,
   );
-  const state = { 'data-size': size ?? 'md', 'data-selected': selected || undefined, 'data-mixed': mixed || undefined };
+  const state = {
+    'data-size': size ?? 'md',
+    'data-selected': selected || undefined,
+    'data-mixed': mixed || undefined,
+  };
   if (asChild && isValidElement<Record<string, unknown>>(children)) {
     const childClass = children.props.className;
-    return cloneElement(children, { ...props, ...state, 'data-slot': 'color-well', className: cn(className2, typeof childClass === 'string' ? childClass : undefined), style: vars }, inner);
+    return cloneElement(
+      children,
+      {
+        ...props,
+        ...state,
+        'data-slot': 'color-well',
+        className: cn(className2, typeof childClass === 'string' ? childClass : undefined),
+        style: vars,
+      },
+      inner,
+    );
   }
   const press = onClick
     ? {
@@ -49,9 +87,25 @@ export function ColorWell({
         onKeyDown: (e: KeyboardEvent<HTMLSpanElement>) => {
           props.onKeyDown?.(e);
           if (e.defaultPrevented) return;
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); }
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            e.currentTarget.click();
+          }
         },
       }
-    : props['aria-label'] !== undefined ? { role: 'img' } : {};
-  return <span {...props} {...press} data-slot="color-well" {...state} className={className2} style={vars}>{inner}</span>;
+    : props['aria-label'] !== undefined
+      ? { role: 'img' }
+      : {};
+  return (
+    <span
+      {...props}
+      {...press}
+      data-slot="color-well"
+      {...state}
+      className={className2}
+      style={vars}
+    >
+      {inner}
+    </span>
+  );
 }

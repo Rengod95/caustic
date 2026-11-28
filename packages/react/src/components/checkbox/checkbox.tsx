@@ -8,7 +8,10 @@ import { checkboxMarkVariants, checkboxVariants } from './checkbox.variants.ts';
 
 export type CheckedState = boolean | 'indeterminate';
 
-export interface CheckboxProps extends Omit<ComponentProps<'button'>, 'onChange' | 'value' | 'defaultValue' | 'checked' | 'defaultChecked'> {
+export interface CheckboxProps extends Omit<
+  ComponentProps<'button'>,
+  'onChange' | 'value' | 'defaultValue' | 'checked' | 'defaultChecked'
+> {
   checked?: CheckedState;
   defaultChecked?: CheckedState;
   onCheckedChange?: (checked: CheckedState) => void;
@@ -23,10 +26,25 @@ export interface CheckboxProps extends Omit<ComponentProps<'button'>, 'onChange'
 }
 
 export function Checkbox({
-  checked, defaultChecked = false, onCheckedChange, invalid = false, tone, variant, size, disabled, className, onClick, ...props
+  checked,
+  defaultChecked = false,
+  onCheckedChange,
+  invalid = false,
+  tone,
+  variant,
+  size,
+  disabled,
+  className,
+  onClick,
+  ...props
 }: CheckboxProps): JSX.Element {
-  const [state, setState] = useControllableState<CheckedState>({ value: checked, defaultValue: defaultChecked, onChange: onCheckedChange });
-  const on = state === true, mixed = state === 'indeterminate';
+  const [state, setState] = useControllableState<CheckedState>({
+    value: checked,
+    defaultValue: defaultChecked,
+    onChange: onCheckedChange,
+  });
+  const on = state === true,
+    mixed = state === 'indeterminate';
   // draw turns on in the render where the box becomes checked while mounted, so the check draws in. A box that starts checked
   // shows its finished check.
   const [wasOn, setWasOn] = useState(on);
@@ -45,11 +63,20 @@ export function Checkbox({
       aria-invalid={invalid || undefined}
       disabled={disabled}
       className={cn(checkboxVariants({ tone, variant, size }), className)}
-      onClick={e => { onClick?.(e); if (!e.defaultPrevented) setState(mixed ? true : !on); }}
+      onClick={(e) => {
+        onClick?.(e);
+        if (!e.defaultPrevented) setState(mixed ? true : !on);
+      }}
       {...props}
     >
-      <span data-slot="checkbox-indicator" aria-hidden className="col-start-1 row-start-1 inline-grid place-items-center">
-        {on && <DrawnCheck draw={draw} strokeWidth={3} className={checkboxMarkVariants({ size })} />}
+      <span
+        data-slot="checkbox-indicator"
+        aria-hidden
+        className="col-start-1 row-start-1 inline-grid place-items-center"
+      >
+        {on && (
+          <DrawnCheck draw={draw} strokeWidth={3} className={checkboxMarkVariants({ size })} />
+        )}
         {mixed && <span className="h-2 w-8 rounded-xs bg-current animate-pop" />}
       </span>
     </button>

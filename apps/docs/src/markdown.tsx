@@ -14,7 +14,11 @@ const internal: Record<string, string> = {
 };
 
 export const slugify = (text: string): string =>
-  text.toLowerCase().replace(/`/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  text
+    .toLowerCase()
+    .replace(/`/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 
 const marked = new Marked({
   gfm: true,
@@ -24,21 +28,31 @@ const marked = new Marked({
     },
     link({ href, title, tokens }: Tokens.Link) {
       const inner = this.parser.parseInline(tokens);
-      if (/^(https?:|mailto:)/.test(href)) return `<a href="${href}"${title ? ` title="${title}"` : ''} rel="noreferrer">${inner}</a>`;
+      if (/^(https?:|mailto:)/.test(href))
+        return `<a href="${href}"${title ? ` title="${title}"` : ''} rel="noreferrer">${inner}</a>`;
       const target = internal[href.split('#')[0] ?? ''];
       if (target) return `<a href="${target}">${inner}</a>`;
       return inner;
     },
     table(token: Tokens.Table) {
-      const head = token.header.map(c => `<th>${this.parser.parseInline(c.tokens)}</th>`).join('');
-      const body = token.rows.map(r => `<tr>${r.map(c => `<td>${this.parser.parseInline(c.tokens)}</td>`).join('')}</tr>`).join('');
+      const head = token.header
+        .map((c) => `<th>${this.parser.parseInline(c.tokens)}</th>`)
+        .join('');
+      const body = token.rows
+        .map(
+          (r) =>
+            `<tr>${r.map((c) => `<td>${this.parser.parseInline(c.tokens)}</td>`).join('')}</tr>`,
+        )
+        .join('');
       return `<div class="md-table"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>\n`;
     },
   },
 });
 
 function renderMarkdown(source: string, inline = false): string {
-  return inline ? marked.parseInline(source, { async: false }) : marked.parse(source, { async: false });
+  return inline
+    ? marked.parseInline(source, { async: false })
+    : marked.parse(source, { async: false });
 }
 
 /** The `## ` sections of a document: the text before the first one, then each section with its heading line. */
@@ -58,7 +72,13 @@ export function splitSections(source: string): { title: string; body: string }[]
   return out;
 }
 
-export function Markdown({ source, inline = false }: { source: string; inline?: boolean }): JSX.Element {
+export function Markdown({
+  source,
+  inline = false,
+}: {
+  source: string;
+  inline?: boolean;
+}): JSX.Element {
   const html = useMemo(() => renderMarkdown(source, inline), [source, inline]);
   if (inline) return <span className="md-inline" dangerouslySetInnerHTML={{ __html: html }} />;
   return <div className="md" dangerouslySetInnerHTML={{ __html: html }} />;

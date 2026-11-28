@@ -2,11 +2,23 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'copy-line',
-  intent: 'Text the person copies in one go: a command, a URL or a key name on one line, or a block of code.',
+  intent:
+    'Text the person copies in one go: a command, a URL or a key name on one line, or a block of code.',
   roles: ['display.code'],
   alsoFits: ['display.data'],
   placement: ['form', 'card', 'transcript', 'inline'],
-  keywords: ['clipboard', 'copy button', 'code block', 'snippet', 'monospace', 'copy to clipboard', 'code well', 'terminal line', 'config block', 'copy text'],
+  keywords: [
+    'clipboard',
+    'copy button',
+    'code block',
+    'snippet',
+    'monospace',
+    'copy to clipboard',
+    'code well',
+    'terminal line',
+    'config block',
+    'copy text',
+  ],
   pairs: ['list-description', 'field', 'button', 'alert', 'card'],
   consider: [
     { id: 'input', when: 'the value is edited or selected around, not only copied in one go' },
@@ -38,7 +50,8 @@ export const entry: CatalogEntryInput = defineEntry({
   props: {
     text: 'The text shown and copied. CopyLine: one line that never wraps. CodeBlock: several lines.',
     copyLabel: 'Accessible name of the copy button before a copy.',
-    copiedLabel: 'Accessible name of the copy button after a copy, and the text the live region announces. The copied state lasts 1.5 seconds.',
+    copiedLabel:
+      'Accessible name of the copy button after a copy, and the text the live region announces. The copied state lasts 1.5 seconds.',
     size: 'CopyLine: minimum height 32, 36, 40 or 44 (the field family), mono text-code-sm at xs and sm. CodeBlock: padding 8, 10, 12 or 16 and the same type steps.',
     variant: 'Well emphasis (see the variant axis). No solid.',
     radius: 'Well corner. CopyLine also takes full (a pill). CodeBlock takes the block set only.',
@@ -47,10 +60,13 @@ export const entry: CatalogEntryInput = defineEntry({
     'aria-label': 'CodeBlock prop. Accessible name of the scroll region that holds the code.',
   },
   events: {
-    onCopy: 'the copy button is activated; the argument is the text. The component also writes the text to the clipboard when the API is available.',
+    onCopy:
+      'the copy button is activated; the argument is the text. The component also writes the text to the clipboard when the API is available.',
   },
   variants: {
-    variant: 'Well emphasis, strongest first. subtle = the sunken well with a 1px inside border (neutral: border). soft (default) = the sunken well, no edge. outline = the surface with a 1px inside border. ghost = no face and no edge, the text sits on the page. There is no solid: an ink well would hide the mono text. Both components take it.',
-    radius: 'Corner radius of the well (a container takes no full corner). CopyLine also accepts full, because it is a single piece: a pill. CodeBlock takes the block set only.',
+    variant:
+      'Well emphasis, strongest first. subtle = the sunken well with a 1px inside border (neutral: border). soft (default) = the sunken well, no edge. outline = the surface with a 1px inside border. ghost = no face and no edge, the text sits on the page. There is no solid: an ink well would hide the mono text. Both components take it.',
+    radius:
+      'Corner radius of the well (a container takes no full corner). CopyLine also accepts full, because it is a single piece: a pill. CodeBlock takes the block set only.',
   },
 });

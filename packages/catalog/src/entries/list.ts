@@ -2,7 +2,8 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'list',
-  intent: 'Rows in a rounded container for settings, people, media or collections, with selection, reorder and row actions.',
+  intent:
+    'Rows in a rounded container for settings, people, media or collections, with selection, reorder and row actions.',
   roles: ['collection.list'],
   alsoFits: ['choice.single', 'choice.multi', 'property.panel', 'navigation.local'],
   placement: ['page', 'end', 'start', 'inspector', 'form'],
@@ -22,10 +23,14 @@ export const entry: CatalogEntryInput = defineEntry({
   keyboard: {
     Tab: 'moves through the row triggers and the controls inside rows in DOM order. Selection single: one tab stop (the checked row, or the first row when nothing is checked); multiple: every row. Reorder: the handles. Actions: the tools and the tray actions (focus inside the tray opens a swipe row).',
     Enter: 'activates the focused trigger, handle, action or add row',
-    Space: 'activates the focused trigger (selects / toggles a choice), picks a row up or drops it from its handle',
-    'ArrowDown / ArrowRight, ArrowUp / ArrowLeft': 'selection single: move focus to the next / previous row and select it (wraps). Reorder, handle not picked up: previous / next handle; picked up (Up / Down): move the row one position, stopping at the ends',
-    'Home / End': 'selection single: first / last row, selects it. Reorder, picked up: move the row to the first / last position',
-    Escape: 'reorder: cancel a pick-up (the row returns, onReorder is not called). Swipe actions: close the row and return focus to it',
+    Space:
+      'activates the focused trigger (selects / toggles a choice), picks a row up or drops it from its handle',
+    'ArrowDown / ArrowRight, ArrowUp / ArrowLeft':
+      'selection single: move focus to the next / previous row and select it (wraps). Reorder, handle not picked up: previous / next handle; picked up (Up / Down): move the row one position, stopping at the ends',
+    'Home / End':
+      'selection single: first / last row, selects it. Reorder, picked up: move the row to the first / last position',
+    Escape:
+      'reorder: cancel a pick-up (the row returns, onReorder is not called). Swipe actions: close the row and return focus to it',
     Blur: 'reorder: losing focus while picked up cancels, same as Escape',
   },
   pointer: [
@@ -55,56 +60,81 @@ export const entry: CatalogEntryInput = defineEntry({
   props: {
     variant: 'List surface; see the variant axis.',
     radius: 'Corner radius of the surface by radius token. Default md.',
-    rowSize: 'List and ListRow prop. Row minimum height 40, 48, 52, 64. xs for dense pickers, sm for settings rows with an icon tile, md for people, files and choices, lg for media rows. Opaque: row type and padding (xs ui-xs, sm ui-sm, md ui-dense, lg ui). Set on List; a row may override it.',
+    rowSize:
+      'List and ListRow prop. Row minimum height 40, 48, 52, 64. xs for dense pickers, sm for settings rows with an icon tile, md for people, files and choices, lg for media rows. Opaque: row type and padding (xs ui-xs, sm ui-sm, md ui-dense, lg ui). Set on List; a row may override it.',
     heading: 'List prop. Caption inside the surface above the rows; also the accessible name.',
     headingEnd: 'List prop. Count, meta or one IconButton xs at the end of the heading.',
-    dividers: 'List prop. false drops the separators between rows (and the opaque border-top) and gives each row lg corners, so a surface-less list (variant ghost: no fill, no edge, transparent) reads as rows that fill on hover. Pair it with ListRow description for the two-line row (title above one tertiary secondary line). Default true keeps the separators.',
-    headingBand: 'List prop. Puts the heading on a bg-sunken band so it reads apart from the first row. Default off.',
+    dividers:
+      'List prop. false drops the separators between rows (and the opaque border-top) and gives each row lg corners, so a surface-less list (variant ghost: no fill, no edge, transparent) reads as rows that fill on hover. Pair it with ListRow description for the two-line row (title above one tertiary secondary line). Default true keeps the separators.',
+    headingBand:
+      'List prop. Puts the heading on a bg-sunken band so it reads apart from the first row. Default off.',
     'aria-label': 'List prop. Accessible name when there is no heading.',
-    disabled: 'List prop: disables every choice, handle and trigger. ListRow prop: this row cannot be chosen or moved (other rows skip over it).',
-    selectionMode: 'List prop. single = one choice (radio group); multiple = any number (checkbox group). Rows need itemValue. The same as useListSelection.',
-    indicator: 'List prop, single mode only: check = the tick at the end of the checked row; radio = an 18px radio circle at the start of every row. Multiple mode always shows the box.',
-    value: 'List prop: controlled selection, a string (or null) in single mode, string[] in multiple mode. ListRow prop: the setting value at the end of the row (ReactNode).',
-    defaultValue: 'List prop. Uncontrolled initial selection. Default null in single mode, [] in multiple mode.',
-    reorderable: 'List prop. Rows can be reordered by pointer drag or from the keyboard handle. Rows need itemValue. Type rule: a reorderable list takes rowActions none or hover only (swipe would fight the drag).',
+    disabled:
+      'List prop: disables every choice, handle and trigger. ListRow prop: this row cannot be chosen or moved (other rows skip over it).',
+    selectionMode:
+      'List prop. single = one choice (radio group); multiple = any number (checkbox group). Rows need itemValue. The same as useListSelection.',
+    indicator:
+      'List prop, single mode only: check = the tick at the end of the checked row; radio = an 18px radio circle at the start of every row. Multiple mode always shows the box.',
+    value:
+      'List prop: controlled selection, a string (or null) in single mode, string[] in multiple mode. ListRow prop: the setting value at the end of the row (ReactNode).',
+    defaultValue:
+      'List prop. Uncontrolled initial selection. Default null in single mode, [] in multiple mode.',
+    reorderable:
+      'List prop. Rows can be reordered by pointer drag or from the keyboard handle. Rows need itemValue. Type rule: a reorderable list takes rowActions none or hover only (swipe would fight the drag).',
     order: 'List prop. Controlled order: the row itemValues from first to last.',
     defaultOrder: 'List prop. Uncontrolled initial order. Defaults to the order of the children.',
     numbered: 'List prop. Show the position badge on reorderable rows.',
-    handleLabel: 'List prop, required when reorderable. Builds the aria-label of each drag handle from the row title (the itemValue when the title is not a string), e.g. t => `Reorder ${t}`. No built-in default.',
-    instructions: 'List prop, required when reorderable. The hidden instruction the handles are described by. No built-in default.',
-    announce: 'List prop, required when reorderable. Builds the text of the polite live region from { type: "picked" | "moved" | "dropped" | "cancelled"; title; position; size } (position is 1-based; for "cancelled" the original position). No built-in default.',
-    rowActions: 'List prop. hover = the row actions are IconButton xs that appear on row hover or focus (desktop); swipe = the row slides left to reveal a tray of labelled actions (touch).',
-    selection: 'List prop. A selection from useListSelection (spread its rootProps) instead of the selection props.',
-    reorder: 'List prop. A reorder from useListReorder (spread its rootProps) instead of the reorder props.',
+    handleLabel:
+      'List prop, required when reorderable. Builds the aria-label of each drag handle from the row title (the itemValue when the title is not a string), e.g. t => `Reorder ${t}`. No built-in default.',
+    instructions:
+      'List prop, required when reorderable. The hidden instruction the handles are described by. No built-in default.',
+    announce:
+      'List prop, required when reorderable. Builds the text of the polite live region from { type: "picked" | "moved" | "dropped" | "cancelled"; title; position; size } (position is 1-based; for "cancelled" the original position). No built-in default.',
+    rowActions:
+      'List prop. hover = the row actions are IconButton xs that appear on row hover or focus (desktop); swipe = the row slides left to reveal a tray of labelled actions (touch).',
+    selection:
+      'List prop. A selection from useListSelection (spread its rootProps) instead of the selection props.',
+    reorder:
+      'List prop. A reorder from useListReorder (spread its rootProps) instead of the reorder props.',
     title: 'ListRow prop. Row title.',
     description: 'ListRow prop. One line under the title (opaque: the muted detail after it).',
     icon: 'ListRow prop. Glyph for the icon tile (opaque: the 14px leading glyph).',
     tint: 'ListRow prop. Identity color of the icon tile.',
-    leading: 'ListRow prop. Custom leading element (Avatar, ListRowIndicator); use instead of icon.',
+    leading:
+      'ListRow prop. Custom leading element (Avatar, ListRowIndicator); use instead of icon.',
     thumb: 'ListRow prop. Media for the thumbnail; makes the leading element a thumb.',
     duration: 'ListRow prop. Text of the thumbnail corner badge.',
     end: 'ListRow prop. Trailing content: time, Badge, Button, IconButton, Switch.',
     navigates: 'ListRow prop. Shows the chevron; the row should be interactive.',
     href: 'ListRow prop. Makes the trigger a link.',
     asChild: 'ListRow prop. Render the trigger as the child element (a router link).',
-    itemValue: 'ListRow prop (rendered as data-item-value). The row identity in a selection (its value) and in a reorder (its id, key of the order array and the announcements).',
-    dragging: 'ListRow state hook for tests and demos: renders the lifted look. Normally set internally.',
-    actions: 'ListRow prop. The row actions for rowActions hover (IconButton xs named by label) or swipe (tray buttons, neutral solid).',
+    itemValue:
+      'ListRow prop (rendered as data-item-value). The row identity in a selection (its value) and in a reorder (its id, key of the order array and the announcements).',
+    dragging:
+      'ListRow state hook for tests and demos: renders the lifted look. Normally set internally.',
+    actions:
+      'ListRow prop. The row actions for rowActions hover (IconButton xs named by label) or swipe (tray buttons, neutral solid).',
     open: 'ListRow prop, swipe actions. Controlled open state of the row.',
     defaultOpen: 'ListRow prop, swipe actions. Uncontrolled initial open state.',
-    controller: 'ListRowTray prop. The row actions state from useRowActions (spread its trayProps) in a custom row.',
+    controller:
+      'ListRowTray prop. The row actions state from useRowActions (spread its trayProps) in a custom row.',
   },
   events: {
     onClick: 'the row trigger is activated by pointer, Enter or Space (ListRow prop)',
-    onValueChange: 'the selection changes (List prop): single mode reports the chosen value, multiple mode the full new array in row order',
-    onReorder: 'a row is dropped at a new position, by pointer or keyboard (List prop). from and to are zero-based; order is the full new order. Not called for a drop in place or a cancel.',
+    onValueChange:
+      'the selection changes (List prop): single mode reports the chosen value, multiple mode the full new array in row order',
+    onReorder:
+      'a row is dropped at a new position, by pointer or keyboard (List prop). from and to are zero-based; order is the full new order. Not called for a drop in place or a cancel.',
     onAction: 'a row action is activated (ListRow prop); a swipe row closes afterwards',
-    onOpenChange: 'swipe actions: the row opens or closes by swipe, tap, Escape, outside press or focus entering the tray (ListRow prop)',
+    onOpenChange:
+      'swipe actions: the row opens or closes by swipe, tap, Escape, outside press or focus entering the tray (ListRow prop)',
     onAdd: 'the add row is activated (ListAddRow prop)',
   },
   variants: {
-    rowSize: 'Row size: minimum height 40, 48, 52, 64. With dividers false the gap between the rows steps with it: 2, 4, 4, 8 (there is no separate row gap prop).',
-    variant: 'List surface. grouped (default) = the inset-grouped surface: surface fill with the shadow-edge hairline. opaque = the same fill with compact rows, a full-width top edge, the semibold heading and the add row. subtle = the soft fill (surface-muted) plus a 1px inside edge (border). soft = the surface-muted fill, no edge. outline = no fill, one 1px border edge; the heading does not redraw it, so the header edge and the container edge are one line. ghost = no fill, no edge. The list has no tone.',
+    rowSize:
+      'Row size: minimum height 40, 48, 52, 64. With dividers false the gap between the rows steps with it: 2, 4, 4, 8 (there is no separate row gap prop).',
+    variant:
+      'List surface. grouped (default) = the inset-grouped surface: surface fill with the shadow-edge hairline. opaque = the same fill with compact rows, a full-width top edge, the semibold heading and the add row. subtle = the soft fill (surface-muted) plus a 1px inside edge (border). soft = the surface-muted fill, no edge. outline = no fill, one 1px border edge; the heading does not redraw it, so the header edge and the container edge are one line. ghost = no fill, no edge. The list has no tone.',
     radius: 'Corner radius of the surface by radius token. Default md (14).',
   },
 });

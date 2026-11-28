@@ -3,7 +3,11 @@ import { ChevronRight } from '../../icons/index.ts';
 import type { ComponentProps, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import {
-  sectionHeaderCount, sectionHeaderDescription, sectionHeaderEyebrow, sectionHeaderTitle, sectionHeaderVariants,
+  sectionHeaderCount,
+  sectionHeaderDescription,
+  sectionHeaderEyebrow,
+  sectionHeaderTitle,
+  sectionHeaderVariants,
 } from './section-header.variants.ts';
 
 /** Header sizes: lg for a page, md for a section, sm for a list group or a dense panel. */
@@ -33,26 +37,75 @@ const headingTags = { 1: 'h1', 2: 'h2', 3: 'h3', 4: 'h4', 5: 'h5', 6: 'h6' } as 
 
 /** Title, one-sentence description and one action that open a page, section or grouped list. */
 export function SectionHeader({
-  size, title, headingLevel = 2, eyebrow, count, info, description, action, divided = false, className, ...props
+  size,
+  title,
+  headingLevel = 2,
+  eyebrow,
+  count,
+  info,
+  description,
+  action,
+  divided = false,
+  className,
+  ...props
 }: SectionHeaderProps): JSX.Element {
   const Heading = headingTags[headingLevel];
   return (
     <div
-      data-slot="section-header" data-size={size ?? 'sm'} data-divided={divided || undefined}
+      data-slot="section-header"
+      data-size={size ?? 'sm'}
+      data-divided={divided || undefined}
       className={cn(sectionHeaderVariants({ divided }), className)}
       {...props}
     >
       <div data-slot="section-header-text" className="flex min-w-0 flex-1 flex-col gap-4">
-        {eyebrow !== null && eyebrow !== undefined && <span data-slot="section-header-eyebrow" className={sectionHeaderEyebrow()}>{eyebrow}</span>}
-        <div data-slot="section-header-row" className="flex flex-wrap items-baseline gap-x-12 gap-y-4">
-          <div data-slot="section-header-heading" className="flex min-w-section-text-min flex-1 items-baseline gap-x-6">
-            <Heading data-slot="section-header-title" className={cn(sectionHeaderTitle({ size }), 'min-w-0')}>{title}</Heading>
-            {count !== null && count !== undefined && <span data-slot="section-header-count" className={sectionHeaderCount({ size })}>{count}</span>}
-            {info !== null && info !== undefined && <span data-slot="section-header-info" className="inline-flex flex-none items-center self-center">{info}</span>}
+        {eyebrow !== null && eyebrow !== undefined && (
+          <span data-slot="section-header-eyebrow" className={sectionHeaderEyebrow()}>
+            {eyebrow}
+          </span>
+        )}
+        <div
+          data-slot="section-header-row"
+          className="flex flex-wrap items-baseline gap-x-12 gap-y-4"
+        >
+          <div
+            data-slot="section-header-heading"
+            className="flex min-w-section-text-min flex-1 items-baseline gap-x-6"
+          >
+            <Heading
+              data-slot="section-header-title"
+              className={cn(sectionHeaderTitle({ size }), 'min-w-0')}
+            >
+              {title}
+            </Heading>
+            {count !== null && count !== undefined && (
+              <span data-slot="section-header-count" className={sectionHeaderCount({ size })}>
+                {count}
+              </span>
+            )}
+            {info !== null && info !== undefined && (
+              <span
+                data-slot="section-header-info"
+                className="inline-flex flex-none items-center self-center"
+              >
+                {info}
+              </span>
+            )}
           </div>
-          {action !== null && action !== undefined && <div data-slot="section-header-action" className="flex flex-none items-center">{action}</div>}
+          {action !== null && action !== undefined && (
+            <div data-slot="section-header-action" className="flex flex-none items-center">
+              {action}
+            </div>
+          )}
         </div>
-        {description !== null && description !== undefined && <span data-slot="section-header-description" className={sectionHeaderDescription({ size })}>{description}</span>}
+        {description !== null && description !== undefined && (
+          <span
+            data-slot="section-header-description"
+            className={sectionHeaderDescription({ size })}
+          >
+            {description}
+          </span>
+        )}
       </div>
     </div>
   );
@@ -64,16 +117,28 @@ export interface SectionHeaderLinkProps extends ComponentProps<'a'> {
 }
 
 /** Text link for the SectionHeader action. Ink, medium weight, with the chevron in a centred icon box. */
-export function SectionHeaderLink({ chevron = true, className, children, ...props }: SectionHeaderLinkProps): JSX.Element {
+export function SectionHeaderLink({
+  chevron = true,
+  className,
+  children,
+  ...props
+}: SectionHeaderLinkProps): JSX.Element {
   return (
     <a
       data-slot="section-header-link"
-      className={cn('inline-flex items-center gap-2 whitespace-nowrap font-ui text-body font-medium text-text no-underline underline-offset-2 outline-none hover:underline focus-visible:shadow-focus', className)}
+      className={cn(
+        'inline-flex items-center gap-2 whitespace-nowrap font-ui text-body font-medium text-text no-underline underline-offset-2 outline-none hover:underline focus-visible:shadow-focus',
+        className,
+      )}
       {...props}
     >
       {children}
       {chevron && (
-        <span data-slot="section-header-link-chevron" aria-hidden className="inline-flex size-icon-sm shrink-0 items-center justify-center">
+        <span
+          data-slot="section-header-link-chevron"
+          aria-hidden
+          className="inline-flex size-icon-sm shrink-0 items-center justify-center"
+        >
           <ChevronRight className="size-full" />
         </span>
       )}

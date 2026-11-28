@@ -1,5 +1,13 @@
 'use client';
-import { useMemo, useRef, useState, type ClipboardEvent, type ComponentProps, type KeyboardEvent, type JSX } from 'react';
+import {
+  useMemo,
+  useRef,
+  useState,
+  type ClipboardEvent,
+  type ComponentProps,
+  type KeyboardEvent,
+  type JSX,
+} from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Gap, Radius } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -7,14 +15,15 @@ import { useFlip } from '../../hooks/use-flip.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { Chip } from '../chip/chip.tsx';
 import { useFieldContext } from '../field/field-context.ts';
-import {
-  tagInputVariants, type TagInputVariant,
-} from './tag-input.variants.ts';
+import { tagInputVariants, type TagInputVariant } from './tag-input.variants.ts';
 
 /** The field sizes of the field family: height 32, 36, 40, 44. */
 type TagInputSize = 'xs' | 'sm' | 'md' | 'lg';
 
-export interface TagInputProps extends Omit<ComponentProps<'input'>, 'value' | 'defaultValue' | 'onChange' | 'size' | 'type'> {
+export interface TagInputProps extends Omit<
+  ComponentProps<'input'>,
+  'value' | 'defaultValue' | 'onChange' | 'size' | 'type'
+> {
   /** Controlled tags. */
   value?: string[];
   /** Uncontrolled initial tags. */
@@ -43,47 +52,81 @@ const DEFAULT_DELIMITERS: readonly Delimiter[] = ['Enter', ','];
 
 // A stable key per tag: the tag and its occurrence among equal tags (JSON, so it is also a clean data attribute). Removing one
 // tag then leaves the other chips mounted, so an entering tag's animation is not replayed on them.
-const keyOf = (list: string[], i: number) => JSON.stringify([list[i], list.slice(0, i).filter(t => t === list[i]).length]);
+const keyOf = (list: string[], i: number) =>
+  JSON.stringify([list[i], list.slice(0, i).filter((t) => t === list[i]).length]);
 
 /** Enters a list of short strings as removable tags (Chips). */
 export function TagInput({
-  value, defaultValue, delimiters = DEFAULT_DELIMITERS, allowDuplicates = false, invalid, disabled, variant, radius, gap, size: sizeProp, id, onValueChange,
-  onKeyDown, className, containerClassName, ...props
+  value,
+  defaultValue,
+  delimiters = DEFAULT_DELIMITERS,
+  allowDuplicates = false,
+  invalid,
+  disabled,
+  variant,
+  radius,
+  gap,
+  size: sizeProp,
+  id,
+  onValueChange,
+  onKeyDown,
+  className,
+  containerClassName,
+  ...props
 }: TagInputProps): JSX.Element {
   const field = useFieldContext();
   const size = sizeProp ?? field?.size;
   const control = useRef<HTMLInputElement>(null);
   const root = useRef<HTMLDivElement>(null);
-  const [tags, setTags] = useControllableState<string[]>({ value, defaultValue: defaultValue ?? [], onChange: onValueChange });
+  const [tags, setTags] = useControllableState<string[]>({
+    value,
+    defaultValue: defaultValue ?? [],
+    onChange: onValueChange,
+  });
   const [draft, setDraft] = useState('');
   const [note, setNote] = useState('');
   // Tags there at the first paint do not rise (a list that loads with tags stays still); a tag added later does.
   const [mounted] = useState(() => new Set(tags.map((_, i) => keyOf(tags, i))));
   // A removed tag stays drawn, leaving, until its exit has played; the tags after it then slide over the gap (useFlip).
-  const tagItems = useMemo(() => tags.map((tag, i) => ({ key: keyOf(tags, i), tag, index: i })), [tags]);
-  const { entries, exited } = usePresence(tagItems, t => t.key);
+  const tagItems = useMemo(
+    () => tags.map((tag, i) => ({ key: keyOf(tags, i), tag, index: i })),
+    [tags],
+  );
+  const { entries, exited } = usePresence(tagItems, (t) => t.key);
   useFlip(root, ':scope > [data-flip-id]', 'flipId');
   const keys: readonly string[] = typeof delimiters === 'string' ? [delimiters] : delimiters;
   const isInvalid = invalid ?? field?.invalid ?? false;
   const isDisabled = disabled ?? field?.disabled ?? false;
 
   const add = (items: string[]) => {
-    const next = [...tags]; const added: string[] = [];
+    const next = [...tags];
+    const added: string[] = [];
     for (const raw of items) {
       const tag = raw.trim();
       if (!tag || (!allowDuplicates && next.includes(tag))) continue;
-      next.push(tag); added.push(tag);
+      next.push(tag);
+      added.push(tag);
     }
-    if (added.length) { setTags(next); setNote(`${added.join(', ')} added`); }
+    if (added.length) {
+      setTags(next);
+      setNote(`${added.join(', ')} added`);
+    }
   };
-  const remove = (index: number) => { setNote(`${tags[index]} removed`); setTags(tags.filter((_, i) => i !== index)); };
+  const remove = (index: number) => {
+    setNote(`${tags[index]} removed`);
+    setTags(tags.filter((_, i) => i !== index));
+  };
   const keyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     onKeyDown?.(e);
     if (e.defaultPrevented) return;
     if (keys.includes(e.key) && !e.nativeEvent.isComposing) {
       if (e.key === ',' || draft.trim()) e.preventDefault();
-      add([draft]); setDraft('');
-    } else if (e.key === 'Backspace' && draft === '' && tags.length) { e.preventDefault(); remove(tags.length - 1); }
+      add([draft]);
+      setDraft('');
+    } else if (e.key === 'Backspace' && draft === '' && tags.length) {
+      e.preventDefault();
+      remove(tags.length - 1);
+    }
   };
   const paste = (e: ClipboardEvent<HTMLInputElement>) => {
     const text = e.clipboardData.getData('text');
@@ -99,16 +142,37 @@ export function TagInput({
       data-disabled={isDisabled || undefined}
       data-size={size ?? 'md'}
       className={cn(tagInputVariants({ variant, size, radius, gap }), containerClassName)}
-      onMouseDown={e => { if (e.target !== control.current && !(e.target instanceof Element && e.target.closest('button'))) { e.preventDefault(); control.current?.focus(); } }}
+      onMouseDown={(e) => {
+        if (
+          e.target !== control.current &&
+          !(e.target instanceof Element && e.target.closest('button'))
+        ) {
+          e.preventDefault();
+          control.current?.focus();
+        }
+      }}
     >
       {/* Tags are Chips on the tag scale (sm) with the remove button. Radius sm, one step under the token chip, so they sit concentric in the field. */}
       {entries.map(({ key, item, present }) => (
         <Chip
-          key={key} data-flip-id={key} data-state={present ? undefined : 'closed'} variant="surface" radius="sm"
-          className={cn('rounded-sm', present ? (!mounted.has(key) && 'animate-rise') : 'pointer-events-none animate-exit')}
-          inert={!present || isDisabled || undefined} aria-hidden={!present || undefined}
-          onAnimationEnd={e => { if (e.target === e.currentTarget) exited(key); }}
-          onRemove={() => { remove(item.index); control.current?.focus(); }}
+          key={key}
+          data-flip-id={key}
+          data-state={present ? undefined : 'closed'}
+          variant="surface"
+          radius="sm"
+          className={cn(
+            'rounded-sm',
+            present ? !mounted.has(key) && 'animate-rise' : 'pointer-events-none animate-exit',
+          )}
+          inert={!present || isDisabled || undefined}
+          aria-hidden={!present || undefined}
+          onAnimationEnd={(e) => {
+            if (e.target === e.currentTarget) exited(key);
+          }}
+          onRemove={() => {
+            remove(item.index);
+            control.current?.focus();
+          }}
         >
           {item.tag}
         </Chip>
@@ -123,13 +187,18 @@ export function TagInput({
         aria-required={field?.required || undefined}
         disabled={isDisabled}
         value={draft}
-        className={cn('h-tag-input-row min-w-tag-input-min flex-1 border-0 bg-transparent px-4 text-text outline-none placeholder:text-text-tertiary disabled:text-text-disabled disabled:placeholder:text-text-disabled', className)}
-        onChange={e => setDraft(e.target.value)}
+        className={cn(
+          'h-tag-input-row min-w-tag-input-min flex-1 border-0 bg-transparent px-4 text-text outline-none placeholder:text-text-tertiary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
+          className,
+        )}
+        onChange={(e) => setDraft(e.target.value)}
         onKeyDown={keyDown}
         onPaste={paste}
         {...props}
       />
-      <span aria-live="polite" className="sr-only">{note}</span>
+      <span aria-live="polite" className="sr-only">
+        {note}
+      </span>
     </div>
   );
 }

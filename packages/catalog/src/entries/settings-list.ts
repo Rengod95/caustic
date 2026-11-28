@@ -2,15 +2,33 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'settings-list',
-  intent: 'A settings section: a title over a surface of rows, each pairing a label with its control.',
+  intent:
+    'A settings section: a title over a surface of rows, each pairing a label with its control.',
   roles: ['layout.form', 'layout.container'],
   alsoFits: ['property.panel', 'collection.list'],
   placement: ['form', 'page', 'card', 'end'],
-  keywords: ['preferences', 'preference row', 'config panel', 'options group', 'control row', 'form rows', 'switch row', 'toggle row', 'prefs', 'grouped rows'],
+  keywords: [
+    'preferences',
+    'preference row',
+    'config panel',
+    'options group',
+    'control row',
+    'form rows',
+    'switch row',
+    'toggle row',
+    'prefs',
+    'grouped rows',
+  ],
   pairs: ['switch', 'select', 'number-field', 'segmented-control', 'button', 'alert'],
   consider: [
-    { id: 'list-row-button', when: 'the rows open a view or select an item rather than set a value' },
-    { id: 'field', when: 'one form field with its own label, help text and error, such as in a dialog' },
+    {
+      id: 'list-row-button',
+      when: 'the rows open a view or select an item rather than set a value',
+    },
+    {
+      id: 'field',
+      when: 'one form field with its own label, help text and error, such as in a dialog',
+    },
     { id: 'accordion', when: 'the sections should collapse to save room on a long page' },
   ],
   guidance: [
@@ -35,28 +53,37 @@ export const entry: CatalogEntryInput = defineEntry({
   props: {
     title: 'The section title (title-sm, text). It names the section.',
     headingLevel: 'Heading level of the title: 2 (default), 3 or 4.',
-    description: 'SettingsList: one line under the title (body, text-tertiary). SettingsRow: one line under the label (body, text-tertiary; small at xs).',
+    description:
+      'SettingsList: one line under the title (body, text-tertiary). SettingsRow: one line under the label (body, text-tertiary; small at xs).',
     end: 'Right end of the title row: a ghost Button sm or a link.',
-    label: 'SettingsList: aria-label of the section when it has no title. SettingsRow: the label, required on a row.',
-    labelId: 'Id of the label element. The control names itself with it (aria-labelledby), or the group does when group is set.',
+    label:
+      'SettingsList: aria-label of the section when it has no title. SettingsRow: the label, required on a row.',
+    labelId:
+      'Id of the label element. The control names itself with it (aria-labelledby), or the group does when group is set.',
     info: 'Info mark after the label: an IconButton with a Tooltip or any node, in an inline-flex box.',
     badges: 'Badges after the label, 6px apart.',
     lead: 'Before the control at its end: an undo or a secondary button.',
     notes: 'SettingsNote items below the row, 4px apart.',
-    children: 'SettingsList: SettingsRow, SettingsNote or any node (a list, an empty state). SettingsRow: the control. SettingsNote: the note text.',
+    children:
+      'SettingsList: SettingsRow, SettingsNote or any node (a list, an empty state). SettingsRow: the control. SettingsNote: the note text.',
     variant: 'SettingsList: surface emphasis, outline by default.',
     radius: 'SettingsList: corner of the surface, md by default.',
     gap: 'SettingsList: space between the rows; auto keeps the dividers.',
     size: 'SettingsList: size of the rows, passed to them by context. SettingsRow: overrides the list size for that row.',
-    layout: 'SettingsRow: inline (label left, control right) or stacked (control full width under the label).',
-    disabled: 'SettingsRow: greys the label and description, removes the hover band and sets aria-disabled. Disable the control too.',
+    layout:
+      'SettingsRow: inline (label left, control right) or stacked (control full width under the label).',
+    disabled:
+      'SettingsRow: greys the label and description, removes the hover band and sets aria-disabled. Disable the control too.',
     group: 'SettingsRow: role group named by labelId.',
     actions: 'SettingsNote: actions under the text (Button xs), indented to the text start.',
   },
   variants: {
-    variant: 'Surface emphasis, strongest first. outline (default): the surface fill with a 1px border-subtle hairline (hued: the tone edge). subtle: the soft face with a 1px inside edge (neutral: border). soft: the soft face (neutral: surface-muted), no edge. solid: the surface, no edge (hued: the tone edge). ghost: no face and no edge; the row dividers stay.',
-    radius: 'Corner radius of the surface (a container takes no full corner). Unset keeps md, the List corner.',
+    variant:
+      'Surface emphasis, strongest first. outline (default): the surface fill with a 1px border-subtle hairline (hued: the tone edge). subtle: the soft face with a 1px inside edge (neutral: border). soft: the soft face (neutral: surface-muted), no edge. solid: the surface, no edge (hued: the tone edge). ghost: no face and no edge; the row dividers stay.',
+    radius:
+      'Corner radius of the surface (a container takes no full corner). Unset keeps md, the List corner.',
     gap: 'Space between the rows. auto keeps them flush with a 1px border-subtle divider between them. A token adds that space and drops the dividers: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',
-    layout: 'Row layout. inline (default): label block on the left, control on the right, for short controls such as a switch, select or number field. stacked: control full width under the label, for paths, lists, tables and code.',
+    layout:
+      'Row layout. inline (default): label block on the left, control on the right, for short controls such as a switch, select or number field. stacked: control full width under the label, for paths, lists, tables and code.',
   },
 });

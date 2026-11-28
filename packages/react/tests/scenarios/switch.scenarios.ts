@@ -12,9 +12,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onCheckedChange',
-        args: [
-          true,
-        ],
+        args: [true],
       },
       {
         attr: {
@@ -42,9 +40,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onCheckedChange',
-        args: [
-          false,
-        ],
+        args: [false],
       },
       {
         attr: {

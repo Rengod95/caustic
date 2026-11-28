@@ -17,9 +17,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onOpenChange',
-        args: [
-          true,
-        ],
+        args: [true],
       },
     ],
   },

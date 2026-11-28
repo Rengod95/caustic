@@ -79,7 +79,9 @@ Proposal proposal and clarification:
 ```tsx
 const proposalBody = (
   <>
-    <AgentRequestProse>I’ll add a list of up to three saved cards above the form, with an “Add card” row.</AgentRequestProse>
+    <AgentRequestProse>
+      I’ll add a list of up to three saved cards above the form, with an “Add card” row.
+    </AgentRequestProse>
     <AgentRequestSummary>
       <Chip size="sm">+ 1 component</Chip>
       <Chip size="sm">4 layers</Chip>
@@ -88,14 +90,24 @@ const proposalBody = (
 );
 
 const Proposal = (props: Record<string, unknown>) => (
-  <AgentRequest kind="proposal" title="Add saved cards" badge="Plan mode" {...props}>{proposalBody}</AgentRequest>
+  <AgentRequest kind="proposal" title="Add saved cards" badge="Plan mode" {...props}>
+    {proposalBody}
+  </AgentRequest>
 );
 
 <div className="grid gap-14">
   <Proposal />
-  <ChoiceGroup layout="answer" question="Should saved cards show the expiry date?" defaultValue="show">
+  <ChoiceGroup
+    layout="answer"
+    question="Should saved cards show the expiry date?"
+    defaultValue="show"
+  >
     <ChoiceGroupItem value="show" title="Show expiry" description="“Visa •••• 4242, 08/27”" />
-    <ChoiceGroupItem value="hide" title="Hide expiry" description="Shorter rows, details on tap" />
+    <ChoiceGroupItem
+      value="hide"
+      title="Hide expiry"
+      description="Shorter rows, details on tap"
+    />
   </ChoiceGroup>
 </div>
 ```
@@ -103,7 +115,11 @@ const Proposal = (props: Record<string, unknown>) => (
 Review request review request:
 
 ```tsx
-const reviewTitle = <>Review <AgentRequestCount>9</AgentRequestCount> changes</>;
+const reviewTitle = (
+  <>
+    Review <AgentRequestCount>9</AgentRequestCount> changes
+  </>
+);
 
 const changes: TokenDiffRow[] = [
   { name: 'radius.card', from: '12', to: '20' },
@@ -114,16 +130,22 @@ const changes: TokenDiffRow[] = [
 const reviewBody = (
   <>
     <AgentRequestSummary>
-      <Chip size="sm" tone="info">6 tokens</Chip>
+      <Chip size="sm" tone="info">
+        6 tokens
+      </Chip>
       <Chip size="sm">3 layers</Chip>
-      <Chip size="sm" tone="success">AA kept</Chip>
+      <Chip size="sm" tone="success">
+        AA kept
+      </Chip>
     </AgentRequestSummary>
     <TokenDiff rows={changes} />
   </>
 );
 
 const Review = (props: Record<string, unknown>) => (
-  <AgentRequest kind="review" title={reviewTitle} subtitle="Pricing refresh" {...props}>{reviewBody}</AgentRequest>
+  <AgentRequest kind="review" title={reviewTitle} subtitle="Pricing refresh" {...props}>
+    {reviewBody}
+  </AgentRequest>
 );
 
 <Review />

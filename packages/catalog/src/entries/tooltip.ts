@@ -7,9 +7,7 @@ export const entry: CatalogEntryInput = defineEntry({
   placement: ['overlay', 'toolbar', 'inline', 'titlebar'],
   keywords: ['hint', 'hover text', 'info tip', 'title text', 'label tip'],
   pairs: ['icon-button', 'kbd', 'button-group'],
-  consider: [
-    { id: 'popover', when: 'the content is longer or holds links or controls' },
-  ],
+  consider: [{ id: 'popover', when: 'the content is longer or holds links or controls' }],
   guidance: [
     'It opens after 250 ms, and a neighbouring tooltip opens at once while you move along a toolbar (skipDelayDuration).',
     'Pass the shortcut prop instead of building Kbds by hand.',
@@ -36,10 +34,14 @@ export const entry: CatalogEntryInput = defineEntry({
     shortcut: 'Chord shown in a Kbd after the text, e.g. ⌘Z.',
     side: 'Preferred side; flips on collision.',
     align: 'Alignment against the trigger.',
-    arrow: 'Show the 8px arrow. Off by default. The bubble sits 6px from the trigger without the arrow, and 10px with it.',
-    sideOffset: 'Distance between trigger and bubble in px: 6 without the arrow, 10 with it (includes the 4px arrow).',
-    delayDuration: 'Hover delay in ms before opening. Default 250, so a hint appears as the pointer settles, not after a pause.',
-    skipDelayDuration: 'After one tooltip closes, the window in ms in which the next tooltip opens with no delay (moving along a toolbar).',
+    arrow:
+      'Show the 8px arrow. Off by default. The bubble sits 6px from the trigger without the arrow, and 10px with it.',
+    sideOffset:
+      'Distance between trigger and bubble in px: 6 without the arrow, 10 with it (includes the 4px arrow).',
+    delayDuration:
+      'Hover delay in ms before opening. Default 250, so a hint appears as the pointer settles, not after a pause.',
+    skipDelayDuration:
+      'After one tooltip closes, the window in ms in which the next tooltip opens with no delay (moving along a toolbar).',
     open: 'Controlled open state.',
     defaultOpen: 'Uncontrolled initial open state.',
     children: 'The trigger element.',

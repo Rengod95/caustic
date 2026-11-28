@@ -11,24 +11,35 @@ import { testCatalog } from './check/cli.ts';
 const here = dirname(fileURLToPath(import.meta.url));
 const bin = join(here, '../src/bin.ts');
 const catalog = testCatalog();
-const run = (...args: string[]) => spawnSync(process.execPath, ['--import', 'tsx', bin, ...args], { encoding: 'utf8', cwd: join(here, '../../..') });
+const run = (...args: string[]) =>
+  spawnSync(process.execPath, ['--import', 'tsx', bin, ...args], {
+    encoding: 'utf8',
+    cwd: join(here, '../../..'),
+  });
 
 void describe('planFor', () => {
   void it('matches a recipe and fills its regions with components and roles', () => {
     const plan = planFor(catalog, 'a dashboard with charts and filters');
     assert.equal(plan.recipe?.id, 'analytics-dashboard');
     assert.ok(plan.regions.length > 0);
-    for (const g of plan.regions) for (const c of g.components) {
-      assert.ok(catalog.components[c.id], c.id);
-      assert.ok(c.role.length > 0);
-    }
+    for (const g of plan.regions)
+      for (const c of g.components) {
+        assert.ok(catalog.components[c.id], c.id);
+        assert.ok(c.role.length > 0);
+      }
     assert.match(plan.install.add, /^npx @caustic\/cli add /);
     assert.ok(plan.prompts.includes('npx @caustic/cli prompt analytics-dashboard'));
-    assert.ok(plan.prompts.every(p => /^npx @caustic\/cli prompt [a-z0-9-]+$/.test(p)));
+    assert.ok(plan.prompts.every((p) => /^npx @caustic\/cli prompt [a-z0-9-]+$/.test(p)));
   });
   void it('picks the recipe that fits each requirement', () => {
-    assert.equal(planFor(catalog, 'chat with an agent that runs tools and asks for approval').recipe?.id, 'agent-session');
-    assert.equal(planFor(catalog, 'edit a design on a canvas with layers and properties').recipe?.id, 'design-editor');
+    assert.equal(
+      planFor(catalog, 'chat with an agent that runs tools and asks for approval').recipe?.id,
+      'agent-session',
+    );
+    assert.equal(
+      planFor(catalog, 'edit a design on a canvas with layers and properties').recipe?.id,
+      'design-editor',
+    );
   });
   void it('falls back to find results when no recipe fits', () => {
     const plan = planFor(catalog, 'a login form');
@@ -41,14 +52,20 @@ void describe('planFor', () => {
     const bare = { ...catalog, components: {} };
     const plan = planFor(bare, 'an analytics dashboard with filters');
     assert.equal(plan.recipe?.id, 'analytics-dashboard');
-    assert.equal(plan.regions.flatMap(g => g.components).length, 0);
+    assert.equal(plan.regions.flatMap((g) => g.components).length, 0);
     const text = planLines(plan).join('\n');
     assert.doesNotMatch(text, /@caustic\/cli show/);
     assert.doesNotMatch(text, /--depth api/);
-    assert.match(text, /next: npx @caustic\/cli recipes analytics-dashboard; npx @caustic\/cli check <files>/);
+    assert.match(
+      text,
+      /next: npx @caustic\/cli recipes analytics-dashboard; npx @caustic\/cli check <files>/,
+    );
   });
   void it('is deterministic', () => {
-    assert.deepEqual(planFor(catalog, 'settings with a save bar'), planFor(catalog, 'settings with a save bar'));
+    assert.deepEqual(
+      planFor(catalog, 'settings with a save bar'),
+      planFor(catalog, 'settings with a save bar'),
+    );
   });
   void it('rejects an empty requirement', () => {
     assert.throws(() => planFor(catalog, '  '), /needs a requirement/);

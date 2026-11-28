@@ -3,7 +3,16 @@ import { blockRadiusClass, type BlockRadius, type Tone } from '../../lib/common-
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type SliderVariantAxes = {
-  variant?: 'solid' | 'soft' | 'outline' | 'ghost' | 'gradient' | 'alpha' | 'ruler' | 'dots' | 'bars';
+  variant?:
+    | 'solid'
+    | 'soft'
+    | 'outline'
+    | 'ghost'
+    | 'gradient'
+    | 'alpha'
+    | 'ruler'
+    | 'dots'
+    | 'bars';
   size?: 'xs' | 'sm' | 'md' | 'lg';
 };
 
@@ -29,17 +38,38 @@ export const sliderVariants: VariantFn<SliderVariantAxes> = cva(
   ],
   {
     variants: {
-      variant: { solid: '', soft: '', outline: '', ghost: '', gradient: '', alpha: '', ruler: 'h-slider-ruler-h', dots: '', bars: '' },
+      variant: {
+        solid: '',
+        soft: '',
+        outline: '',
+        ghost: '',
+        gradient: '',
+        alpha: '',
+        ruler: 'h-slider-ruler-h',
+        dots: '',
+        bars: '',
+      },
       size: { xs: 'h-12', sm: 'h-16', md: 'h-20', lg: 'h-control-inline' },
     },
     // The ruler is the same height at every size.
-    compoundVariants: [{ variant: 'ruler', size: ['xs', 'sm', 'md', 'lg'], className: 'h-slider-ruler-h' }],
+    compoundVariants: [
+      { variant: 'ruler', size: ['xs', 'sm', 'md', 'lg'], className: 'h-slider-ruler-h' },
+    ],
     defaultVariants: { variant: 'solid', size: 'md' },
   },
 );
 
 type SliderTrackVariantAxes = {
-  variant?: 'solid' | 'soft' | 'outline' | 'ghost' | 'gradient' | 'alpha' | 'ruler' | 'dots' | 'bars';
+  variant?:
+    | 'solid'
+    | 'soft'
+    | 'outline'
+    | 'ghost'
+    | 'gradient'
+    | 'alpha'
+    | 'ruler'
+    | 'dots'
+    | 'bars';
   tone?: Tone;
   size?: 'xs' | 'sm' | 'md' | 'lg';
   radius?: BlockRadius;
@@ -53,9 +83,11 @@ export const sliderTrack: VariantFn<SliderTrackVariantAxes> = cva('relative grow
     variant: {
       solid: 'h-4 overflow-hidden rounded-xs bg-fill-pressed data-[disabled]:bg-surface-muted',
       soft: 'h-4 overflow-hidden rounded-xs data-[disabled]:bg-surface-muted',
-      outline: 'h-4 overflow-hidden rounded-xs bg-transparent data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+      outline:
+        'h-4 overflow-hidden rounded-xs bg-transparent data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
       ghost: 'h-4 overflow-hidden rounded-xs bg-transparent',
-      gradient: 'h-12 rounded-sm bg-(image:--track) shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+      gradient:
+        'h-12 rounded-sm bg-(image:--track) shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
       alpha: [
         'h-12 rounded-sm shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
         'bg-[image:var(--track),conic-gradient(var(--cs-color-surface-muted)_25%,var(--cs-color-surface)_0_50%,var(--cs-color-surface-muted)_0_75%,var(--cs-color-surface)_0)]',
@@ -85,11 +117,31 @@ export const sliderTrack: VariantFn<SliderTrackVariantAxes> = cva('relative grow
     { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
     { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
     { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
-    { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
-    { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
-    { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
-    { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+    {
+      variant: 'outline',
+      tone: 'neutral',
+      className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
+    },
+    {
+      variant: 'outline',
+      tone: 'success',
+      className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]',
+    },
+    {
+      variant: 'outline',
+      tone: 'warning',
+      className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]',
+    },
+    {
+      variant: 'outline',
+      tone: 'danger',
+      className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]',
+    },
+    {
+      variant: 'outline',
+      tone: 'info',
+      className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]',
+    },
   ],
   defaultVariants: { variant: 'solid', tone: 'neutral', size: 'md' },
 });
@@ -97,32 +149,52 @@ export const sliderTrack: VariantFn<SliderTrackVariantAxes> = cva('relative grow
 type SliderRangeVariantAxes = { tone?: Tone };
 
 /** The amount from the start to the thumb (solid, soft, outline, ghost): the tone solid; disabled.text when disabled. */
-export const sliderRange: VariantFn<SliderRangeVariantAxes> = cva('absolute inset-y-0 data-[disabled]:bg-text-disabled', {
-  variants: {
-    tone: {
-      neutral: 'bg-surface-inverse', success: 'bg-success-solid', warning: 'bg-warning-solid',
-      danger: 'bg-danger-solid', info: 'bg-info-solid',
+export const sliderRange: VariantFn<SliderRangeVariantAxes> = cva(
+  'absolute inset-y-0 data-[disabled]:bg-text-disabled',
+  {
+    variants: {
+      tone: {
+        neutral: 'bg-surface-inverse',
+        success: 'bg-success-solid',
+        warning: 'bg-warning-solid',
+        danger: 'bg-danger-solid',
+        info: 'bg-info-solid',
+      },
     },
+    defaultVariants: { tone: 'neutral' },
   },
-  defaultVariants: { tone: 'neutral' },
-});
+);
 
 type SliderKnobVariantAxes = { tone?: Tone };
 
 /** Ruler only: the 12px dot above the line thumb, in the tone solid with the thumb shadow, no ring. */
-export const sliderKnob: VariantFn<SliderKnobVariantAxes> =
-  cva('absolute -top-4 left-1/2 size-12 -translate-x-1/2 rounded-full shadow-thumb group-data-[disabled]:bg-text-disabled', {
-  variants: {
-    tone: {
-      neutral: 'bg-surface-inverse', success: 'bg-success-solid', warning: 'bg-warning-solid',
-      danger: 'bg-danger-solid', info: 'bg-info-solid',
+export const sliderKnob: VariantFn<SliderKnobVariantAxes> = cva(
+  'absolute -top-4 left-1/2 size-12 -translate-x-1/2 rounded-full shadow-thumb group-data-[disabled]:bg-text-disabled',
+  {
+    variants: {
+      tone: {
+        neutral: 'bg-surface-inverse',
+        success: 'bg-success-solid',
+        warning: 'bg-warning-solid',
+        danger: 'bg-danger-solid',
+        info: 'bg-info-solid',
+      },
     },
+    defaultVariants: { tone: 'neutral' },
   },
-  defaultVariants: { tone: 'neutral' },
-});
+);
 
 type SliderThumbVariantAxes = {
-  variant?: 'solid' | 'soft' | 'outline' | 'ghost' | 'gradient' | 'alpha' | 'ruler' | 'dots' | 'bars';
+  variant?:
+    | 'solid'
+    | 'soft'
+    | 'outline'
+    | 'ghost'
+    | 'gradient'
+    | 'alpha'
+    | 'ruler'
+    | 'dots'
+    | 'bars';
   tone?: Tone;
   size?: 'xs' | 'sm' | 'md' | 'lg';
 };
@@ -133,13 +205,20 @@ type SliderThumbVariantAxes = {
  * its thumb is the line itself.
  */
 export const sliderThumb: VariantFn<SliderThumbVariantAxes> = cva(
-  ['group/thumb relative block shrink-0 rounded-full outline-none before:absolute before:-inset-6 before:content-[""]'],
+  [
+    'group/thumb relative block shrink-0 rounded-full outline-none before:absolute before:-inset-6 before:content-[""]',
+  ],
   {
     variants: {
       variant: {
-        solid: '', soft: '', outline: '', ghost: '',
-        gradient: '', alpha: '',
-        ruler: 'h-slider-ruler-h w-2 rounded-xs transition-control focus-visible:shadow-focus data-[disabled]:bg-text-disabled',
+        solid: '',
+        soft: '',
+        outline: '',
+        ghost: '',
+        gradient: '',
+        alpha: '',
+        ruler:
+          'h-slider-ruler-h w-2 rounded-xs transition-control focus-visible:shadow-focus data-[disabled]:bg-text-disabled',
         dots: '',
         bars: '',
       },
@@ -162,7 +241,16 @@ export const sliderThumb: VariantFn<SliderThumbVariantAxes> = cva(
 );
 
 type SliderFaceVariantAxes = {
-  variant?: 'solid' | 'soft' | 'outline' | 'ghost' | 'dots' | 'bars' | 'gradient' | 'alpha' | 'ruler';
+  variant?:
+    | 'solid'
+    | 'soft'
+    | 'outline'
+    | 'ghost'
+    | 'dots'
+    | 'bars'
+    | 'gradient'
+    | 'alpha'
+    | 'ruler';
 };
 
 /**
@@ -180,9 +268,16 @@ export const sliderFace: VariantFn<SliderFaceVariantAxes> = cva(
   {
     variants: {
       variant: {
-        solid: 'bg-control-thumb', soft: 'bg-control-thumb', outline: 'bg-control-thumb', ghost: 'bg-control-thumb', dots: '', bars: '',
-        gradient: 'bg-(color:--swatch) shadow-thumb-swatch group-focus-visible/thumb:shadow-focus group-data-[disabled]/thumb:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--cs-elevation-thumb-sm)]',
-        alpha: 'bg-(color:--swatch) shadow-thumb-swatch group-focus-visible/thumb:shadow-focus group-data-[disabled]/thumb:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--cs-elevation-thumb-sm)]',
+        solid: 'bg-control-thumb',
+        soft: 'bg-control-thumb',
+        outline: 'bg-control-thumb',
+        ghost: 'bg-control-thumb',
+        dots: '',
+        bars: '',
+        gradient:
+          'bg-(color:--swatch) shadow-thumb-swatch group-focus-visible/thumb:shadow-focus group-data-[disabled]/thumb:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--cs-elevation-thumb-sm)]',
+        alpha:
+          'bg-(color:--swatch) shadow-thumb-swatch group-focus-visible/thumb:shadow-focus group-data-[disabled]/thumb:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--cs-elevation-thumb-sm)]',
         ruler: '',
       },
     },
@@ -204,18 +299,31 @@ export const sliderBubble: StaticVariantFn = cva([
 type SliderRowVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /** The row: size steps the gap (8, 10, 10 and 12). flex-1 so it fills a flex parent as the bare slider does. */
-export const sliderRowVariants: VariantFn<SliderRowVariantAxes> = cva('flex min-w-0 flex-1 items-center', {
-  variants: { size: { xs: 'gap-8', sm: 'gap-10', md: 'gap-10', lg: 'gap-12' } },
-  defaultVariants: { size: 'md' },
-});
+export const sliderRowVariants: VariantFn<SliderRowVariantAxes> = cva(
+  'flex min-w-0 flex-1 items-center',
+  {
+    variants: { size: { xs: 'gap-8', sm: 'gap-10', md: 'gap-10', lg: 'gap-12' } },
+    defaultVariants: { size: 'md' },
+  },
+);
 
 type SliderLabelVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /** Row label: fixed column (size-slider-label-w), secondary text, hint type (ui-xs at xs, ui-sm at lg). */
-export const sliderLabelVariants: VariantFn<SliderLabelVariantAxes> = cva('w-slider-label-w shrink-0 text-text-secondary', {
-  variants: { size: { xs: 'text-caption', sm: 'text-caption', md: 'text-caption', lg: 'text-small font-medium' } },
-  defaultVariants: { size: 'md' },
-});
+export const sliderLabelVariants: VariantFn<SliderLabelVariantAxes> = cva(
+  'w-slider-label-w shrink-0 text-text-secondary',
+  {
+    variants: {
+      size: {
+        xs: 'text-caption',
+        sm: 'text-caption',
+        md: 'text-caption',
+        lg: 'text-small font-medium',
+      },
+    },
+    defaultVariants: { size: 'md' },
+  },
+);
 
 /** Field column: size-slider-field-w (64px): narrow, so the slider keeps its length in a 240px inspector,
  *  and just wide enough for the italic "Mixed" placeholder next to a % unit (a 58px column clipped it). */
@@ -230,8 +338,10 @@ export const sliderToneVars: VariantFn<SliderToneVarsVariantAxes> = cva('', {
   variants: {
     tone: {
       neutral: '[--tone-solid:var(--cs-color-surface-inverse)]',
-      success: '[--tone-solid:var(--cs-color-success-solid)]', warning: '[--tone-solid:var(--cs-color-warning-solid)]',
-      danger: '[--tone-solid:var(--cs-color-danger-solid)]', info: '[--tone-solid:var(--cs-color-info-solid)]',
+      success: '[--tone-solid:var(--cs-color-success-solid)]',
+      warning: '[--tone-solid:var(--cs-color-warning-solid)]',
+      danger: '[--tone-solid:var(--cs-color-danger-solid)]',
+      info: '[--tone-solid:var(--cs-color-info-solid)]',
     },
   },
   defaultVariants: { tone: 'neutral' },
@@ -241,8 +351,12 @@ export const sliderToneVars: VariantFn<SliderToneVarsVariantAxes> = cva('', {
 export const sliderLevelsVariants: StaticVariantFn = cva('grid min-w-0 flex-1 gap-8');
 
 /** Levels header: label (tertiary) left, the current level name (primary, semibold) right. */
-export const sliderHeaderLabelVariants: StaticVariantFn = cva('text-small font-normal text-text-tertiary');
-export const sliderValueVariants: StaticVariantFn = cva('ml-auto text-small font-semibold text-text');
+export const sliderHeaderLabelVariants: StaticVariantFn = cva(
+  'text-small font-normal text-text-tertiary',
+);
+export const sliderValueVariants: StaticVariantFn = cva(
+  'ml-auto text-small font-semibold text-text',
+);
 
 type SliderControlVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -256,7 +370,9 @@ export const sliderControlVariants: VariantFn<SliderControlVariantAxes> = cva(
 );
 
 /** Levels fill: the range, from the start to the current level, following with a spring. */
-export const sliderLevelsRange: StaticVariantFn = cva('left-0 w-(--fill) transition-[width] duration-snappy ease-snappy');
+export const sliderLevelsRange: StaticVariantFn = cva(
+  'left-0 w-(--fill) transition-[width] duration-snappy ease-snappy',
+);
 
 /** One level mark: 8px hollow dot; filled in the tone up to the current level; the current level is a 16px white thumb
  *  with a 2px tone ring and the small thumb shadow, so it closes the fill. */
@@ -267,7 +383,9 @@ export const sliderMarkVariants: StaticVariantFn = cva([
 ]);
 
 /** Levels end captions. */
-export const sliderEndsVariants: StaticVariantFn = cva('flex justify-between text-caption text-text-tertiary');
+export const sliderEndsVariants: StaticVariantFn = cva(
+  'flex justify-between text-caption text-text-tertiary',
+);
 
 /** Dots: a radio row, 10px gap. */
 export const sliderDotsVariants: StaticVariantFn = cva('flex items-center gap-10');
@@ -315,7 +433,11 @@ export const sliderBarVariants: VariantFn<SliderBarVariantAxes> = cva(
 );
 
 /** Bars only: the level name in text.primary, so the lit glyph and the word read as one value. */
-export const sliderTextVariants: StaticVariantFn = cva('text-text group-disabled:text-text-disabled');
+export const sliderTextVariants: StaticVariantFn = cva(
+  'text-text group-disabled:text-text-disabled',
+);
 
 /** Bars only: the trailing chevron stays quiet (text.tertiary). */
-export const sliderChevronVariants: StaticVariantFn = cva('size-icon-sm text-text-tertiary group-disabled:text-text-disabled');
+export const sliderChevronVariants: StaticVariantFn = cva(
+  'size-icon-sm text-text-tertiary group-disabled:text-text-disabled',
+);

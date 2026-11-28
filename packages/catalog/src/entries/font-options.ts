@@ -2,14 +2,17 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'font-options',
-  intent: 'Tune a font\'s variable axes, with a live sample set in the current face.',
+  intent: "Tune a font's variable axes, with a live sample set in the current face.",
   roles: ['property.editor'],
   alsoFits: [],
   placement: ['inspector', 'overlay'],
   keywords: ['variable font', 'font axes', 'weight axis', 'optical size', 'typography'],
   pairs: ['text-properties', 'side-panel', 'combobox'],
   consider: [
-    { id: 'text-properties', when: 'editing weight, size, spacing and alignment of the text layer' },
+    {
+      id: 'text-properties',
+      when: 'editing weight, size, spacing and alignment of the text layer',
+    },
   ],
   guidance: [
     'Axes come from your font data; list only those the face actually supports. OpenType feature toggles are not part of it: compose Switch yourself.',
@@ -36,7 +39,8 @@ export const entry: CatalogEntryInput = defineEntry({
     axes: 'Variable axes of the font. label names the axis for assistive tech ("Weight", "Optical size").',
     value: 'Controlled axis values.',
     defaultValue: 'Uncontrolled initial value. Defaults to wght 600 and opsz 36.',
-    disabled: 'Disables the controls: the sliders, the axis fields (NumberField disabled: disabled fill and text, not the locked look). Colour, not opacity.',
+    disabled:
+      'Disables the controls: the sliders, the axis fields (NumberField disabled: disabled fill and text, not the locked look). Colour, not opacity.',
   },
   events: {
     onValueChange: 'an axis changes',

@@ -5,11 +5,19 @@ import { Separator } from './separator.tsx';
 
 export const fixture: Fixture = defineFixture({
   id: 'separator',
-  render: props => <div className="flex h-control-md w-240 items-center"><Separator decorative={false} {...props} /></div>,
+  render: (props) => (
+    <div className="flex h-control-md w-240 items-center">
+      <Separator decorative={false} {...props} />
+    </div>
+  ),
   examples: {
     spacing: () => (
       <div className="grid w-240 max-w-full rounded-md bg-surface p-12 text-small">
-        <span>Above</span><Separator spacing="md" /><span>Between, md spacing</span><Separator spacing="xl" variant="soft" /><span>Below, xl spacing</span>
+        <span>Above</span>
+        <Separator spacing="md" />
+        <span>Between, md spacing</span>
+        <Separator spacing="xl" variant="soft" />
+        <span>Below, xl spacing</span>
       </div>
     ),
     'separator-and-spinner': () => (
@@ -17,13 +25,20 @@ export const fixture: Fixture = defineFixture({
         <Separator />
         <Separator label="or continue with" />
         <div className="flex h-control-md flex-wrap items-center gap-12">
-          <span className="text-small">Draft</span><Separator orientation="vertical" />
-          <span className="text-small">3 frames</span><Separator orientation="vertical" />
+          <span className="text-small">Draft</span>
+          <Separator orientation="vertical" />
+          <span className="text-small">3 frames</span>
+          <Separator orientation="vertical" />
           <span className="text-small">Edited 2m ago</span>
         </div>
         <div className="flex flex-wrap items-center gap-16">
-          <LoadingIndicator layout="ring" size="sm" /><LoadingIndicator layout="ring" /><LoadingIndicator layout="ring" size="lg" /><LoadingIndicator layout="ring" />
-          <Button variant="outline" size="sm" loading>Saving</Button>
+          <LoadingIndicator layout="ring" size="sm" />
+          <LoadingIndicator layout="ring" />
+          <LoadingIndicator layout="ring" size="lg" />
+          <LoadingIndicator layout="ring" />
+          <Button variant="outline" size="sm" loading>
+            Saving
+          </Button>
         </div>
       </div>
     ),

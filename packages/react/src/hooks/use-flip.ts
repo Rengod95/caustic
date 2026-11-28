@@ -14,8 +14,16 @@ function ms(raw: string): number {
 
 /** The layout position (offsets, so transforms and running animations do not count) in document coordinates. */
 function place(node: HTMLElement): { x: number; y: number } {
-  let x = 0, y = 0;
-  for (let n: HTMLElement | null = node; n; n = n.offsetParent instanceof HTMLElement ? n.offsetParent : null) { x += n.offsetLeft; y += n.offsetTop; }
+  let x = 0,
+    y = 0;
+  for (
+    let n: HTMLElement | null = node;
+    n;
+    n = n.offsetParent instanceof HTMLElement ? n.offsetParent : null
+  ) {
+    x += n.offsetLeft;
+    y += n.offsetTop;
+  }
   return { x, y };
 }
 
@@ -30,43 +38,57 @@ function place(node: HTMLElement): { x: number; y: number } {
  * The move runs on the `translate` property with `duration-base` and `ease-in-out`, through the Web Animations API, so the
  * items need no transition class and their own `transition-control` stays untouched.
  */
-export function useFlip(root: RefObject<HTMLElement | null>, items: string, idAttr: string, enabled: boolean | (() => boolean) = true): void {
+export function useFlip(
+  root: RefObject<HTMLElement | null>,
+  items: string,
+  idAttr: string,
+  enabled: boolean | (() => boolean) = true,
+): void {
   const last = useRef(new Map<string, { x: number; y: number }>());
   // No dependency list: runs after every commit, compares with the positions the previous commit left.
   useLayoutEffect(() => {
     const el = root.current;
     if (!el) return;
-    const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce =
+      typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const on = typeof enabled === 'function' ? enabled() : enabled;
     const animate = on && !reduce && typeof Element.prototype.animate === 'function';
     const origin = place(el);
     const next = new Map<string, { x: number; y: number }>();
     const moves: { node: HTMLElement; dx: number; dy: number }[] = [];
-    el.querySelectorAll<HTMLElement>(items).forEach(node => {
+    el.querySelectorAll<HTMLElement>(items).forEach((node) => {
       const id = node.dataset[idAttr];
       if (id === undefined) return;
       // A move still running continues from where it is drawn: its offset is the difference its cancel makes.
-      const running = node.getAnimations().filter(a => a.id === FLIP_ID);
-      let ox = 0, oy = 0;
+      const running = node.getAnimations().filter((a) => a.id === FLIP_ID);
+      let ox = 0,
+        oy = 0;
       if (running.length) {
         const drawn = node.getBoundingClientRect();
-        running.forEach(a => a.cancel());
+        running.forEach((a) => a.cancel());
         const rest = node.getBoundingClientRect();
-        ox = drawn.left - rest.left; oy = drawn.top - rest.top;
+        ox = drawn.left - rest.left;
+        oy = drawn.top - rest.top;
       }
       const p = place(node);
       const at = { x: p.x - origin.x, y: p.y - origin.y };
       next.set(id, at);
       const before = last.current.get(id);
       if (!animate || !before) return;
-      const dx = before.x + ox - at.x, dy = before.y + oy - at.y;
+      const dx = before.x + ox - at.x,
+        dy = before.y + oy - at.y;
       if (Math.abs(dx) >= 0.5 || Math.abs(dy) >= 0.5) moves.push({ node, dx, dy });
     });
     last.current = next;
     if (!moves.length) return;
-    const duration = ms(token('--cs-duration-base', '200ms')), easing = token('--cs-ease-in-out', 'ease-in-out');
+    const duration = ms(token('--cs-duration-base', '200ms')),
+      easing = token('--cs-ease-in-out', 'ease-in-out');
     for (const { node, dx, dy } of moves) {
-      const a = node.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0 0' }], { duration, easing, composite: 'add' });
+      const a = node.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0 0' }], {
+        duration,
+        easing,
+        composite: 'add',
+      });
       a.id = FLIP_ID;
     }
   });

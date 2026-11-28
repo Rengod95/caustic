@@ -62,34 +62,63 @@ Text fields:
 
 ```tsx
 <div className="grid gap-10">
-  <Field label="Project name"><Input defaultValue="Quarterly plan" /></Field>
-  <Field label="Search"><Input prefix={<Search />} placeholder="Tokens, layers, components" suffix={<Kbd>⌘K</Kbd>} /></Field>
-  <Field label="Token name" error="Use lowercase and slashes, like accent/solid."><Input defaultValue="Accent Solid" /></Field>
+  <Field label="Project name">
+    <Input defaultValue="Quarterly plan" />
+  </Field>
+  <Field label="Search">
+    <Input
+      prefix={<Search />}
+      placeholder="Tokens, layers, components"
+      suffix={<Kbd>⌘K</Kbd>}
+    />
+  </Field>
+  <Field label="Token name" error="Use lowercase and slashes, like accent/solid.">
+    <Input defaultValue="Accent Solid" />
+  </Field>
 </div>
 ```
 
-Input variants:
+Hex fields:
 
 ```tsx
-const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';
+function HexField({
+  prefix,
+  defaultValue,
+  ...rest
+}: {
+  prefix: 'hash' | 'swatch';
+  defaultValue: string;
+  'aria-label': string;
+  invalid?: boolean;
+  disabled?: boolean;
+}) {
+  const hex = useHexInput({ defaultValue, invalid: rest.invalid, disabled: rest.disabled });
+  const lead =
+    prefix === 'hash' ? (
+      '#'
+    ) : (
+      <span
+        aria-hidden
+        className="size-icon-md rounded-sm shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]"
+        style={{ background: `#${defaultValue}` }}
+      />
+    );
+  return (
+    <Input
+      prefix={lead}
+      className={hexInputClass}
+      invalid={hex.invalid}
+      {...rest}
+      {...hex.inputProps}
+    />
+  );
+}
 
-<div className={col}>
-  <Field label="Email"><Input type="email" defaultValue="mina@example.com" prefix={<Mail className="size-icon-sm" />} /></Field>
-  <Field label="Custom domain"><Input addons prefix="https://" suffix=".co" defaultValue="design-team" /></Field>
-  <Field label="Password" success="Strong, 10 characters">
-    <Input type="password" defaultValue="lagoon-205" prefix={<Lock className="size-icon-sm" />} suffix={<IconButton label="Show password" size="xs"><Eye /></IconButton>} />
-  </Field>
-  <Field label="Search">
-    <Input defaultValue="button" prefix={<Search className="size-icon-sm" />} suffix={<><IconButton label="Clear" size="xs"><CircleX /></IconButton><Kbd>⌘K</Kbd></>} />
-  </Field>
-  <div className="grid grid-cols-[auto_1fr] items-end gap-16">
-    <Field label="Seats"><NumberStepper defaultValue={8} /></Field>
-    <Field label="Budget"><Input defaultValue="2,400" prefix="$" suffix="/ month" /></Field>
-  </div>
-  <div className="grid gap-16">
-    <Field label="Read-only"><Input readOnly defaultValue="ws_8f2a91" aria-label="Workspace ID" suffix={<IconButton label="Copy" size="xs"><Copy /></IconButton>} /></Field>
-    <Field label="Disabled"><Input disabled defaultValue="Locked by admin" aria-label="Disabled field" /></Field>
-  </div>
+<div className="grid w-240 gap-6">
+  <HexField prefix="hash" defaultValue="E2763F" aria-label="Fill" />
+  <HexField prefix="swatch" defaultValue="5F4994" aria-label="Stroke" />
+  <HexField prefix="hash" defaultValue="E2763" invalid aria-label="Border" />
+  <HexField prefix="hash" defaultValue="5F4994" disabled aria-label="Disabled" />
 </div>
 ```
 

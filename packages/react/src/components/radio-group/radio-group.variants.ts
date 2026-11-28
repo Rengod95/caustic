@@ -55,31 +55,131 @@ export const radioItemVariants: VariantFn<RadioItemVariantAxes> = cva(
     variants: {
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       // subtle drops the control edge on the checked circle like solid; its tone edge comes from the compound rows below.
-      variant: { solid: 'data-[state=checked]:shadow-none', subtle: 'data-[state=checked]:shadow-none', soft: '', outline: '', ghost: '' },
+      variant: {
+        solid: 'data-[state=checked]:shadow-none',
+        subtle: 'data-[state=checked]:shadow-none',
+        soft: '',
+        outline: '',
+        ghost: '',
+      },
       size: { xs: 'size-14', sm: 'size-16', md: 'size-check', lg: 'size-20' },
     },
     compoundVariants: [
-      { variant: 'solid', tone: 'neutral', className: 'text-text-inverse data-[state=checked]:bg-surface-inverse' },
-      { variant: 'solid', tone: 'success', className: 'text-success-on data-[state=checked]:bg-success-solid' },
-      { variant: 'solid', tone: 'warning', className: 'text-warning-on data-[state=checked]:bg-warning-solid' },
-      { variant: 'solid', tone: 'danger', className: 'text-danger-on data-[state=checked]:bg-danger-solid' },
-      { variant: 'solid', tone: 'info', className: 'text-info-on data-[state=checked]:bg-info-solid' },
-      { variant: 'soft', tone: 'neutral', className: 'text-text data-[state=checked]:bg-surface-muted data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]' },
-      { variant: 'soft', tone: 'success', className: 'text-success-text data-[state=checked]:bg-success-wash data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
-      { variant: 'soft', tone: 'warning', className: 'text-warning-text data-[state=checked]:bg-warning-wash data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
-      { variant: 'soft', tone: 'danger', className: 'text-danger-text data-[state=checked]:bg-danger-wash data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
-      { variant: 'soft', tone: 'info', className: 'text-info-text data-[state=checked]:bg-info-wash data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+      {
+        variant: 'solid',
+        tone: 'neutral',
+        className: 'text-text-inverse data-[state=checked]:bg-surface-inverse',
+      },
+      {
+        variant: 'solid',
+        tone: 'success',
+        className: 'text-success-on data-[state=checked]:bg-success-solid',
+      },
+      {
+        variant: 'solid',
+        tone: 'warning',
+        className: 'text-warning-on data-[state=checked]:bg-warning-solid',
+      },
+      {
+        variant: 'solid',
+        tone: 'danger',
+        className: 'text-danger-on data-[state=checked]:bg-danger-solid',
+      },
+      {
+        variant: 'solid',
+        tone: 'info',
+        className: 'text-info-on data-[state=checked]:bg-info-solid',
+      },
+      {
+        variant: 'soft',
+        tone: 'neutral',
+        className:
+          'text-text data-[state=checked]:bg-surface-muted data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]',
+      },
+      {
+        variant: 'soft',
+        tone: 'success',
+        className:
+          'text-success-text data-[state=checked]:bg-success-wash data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]',
+      },
+      {
+        variant: 'soft',
+        tone: 'warning',
+        className:
+          'text-warning-text data-[state=checked]:bg-warning-wash data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]',
+      },
+      {
+        variant: 'soft',
+        tone: 'danger',
+        className:
+          'text-danger-text data-[state=checked]:bg-danger-wash data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]',
+      },
+      {
+        variant: 'soft',
+        tone: 'info',
+        className:
+          'text-info-text data-[state=checked]:bg-info-wash data-[state=checked]:shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]',
+      },
       // subtle: the soft face with a 1px tone edge on the checked circle only (inset-ring, gated like the face). Disabled drops the edge.
-      { variant: 'subtle', tone: 'neutral', className: 'text-text data-[state=checked]:bg-surface-muted data-[state=checked]:inset-ring data-[state=checked]:inset-ring-border disabled:data-[state=checked]:inset-ring-0' },
-      { variant: 'subtle', tone: 'success', className: 'text-success-text data-[state=checked]:bg-success-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-success-edge disabled:data-[state=checked]:inset-ring-0' },
-      { variant: 'subtle', tone: 'warning', className: 'text-warning-text data-[state=checked]:bg-warning-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-warning-edge disabled:data-[state=checked]:inset-ring-0' },
-      { variant: 'subtle', tone: 'danger', className: 'text-danger-text data-[state=checked]:bg-danger-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-danger-edge disabled:data-[state=checked]:inset-ring-0' },
-      { variant: 'subtle', tone: 'info', className: 'text-info-text data-[state=checked]:bg-info-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-info-edge disabled:data-[state=checked]:inset-ring-0' },
-      { variant: 'outline', tone: 'neutral', className: 'text-text data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-text)]' },
-      { variant: 'outline', tone: 'success', className: 'text-success-solid data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-success-solid)]' },
-      { variant: 'outline', tone: 'warning', className: 'text-warning-solid data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-warning-solid)]' },
-      { variant: 'outline', tone: 'danger', className: 'text-danger-solid data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-danger-solid)]' },
-      { variant: 'outline', tone: 'info', className: 'text-info-solid data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-info-solid)]' },
+      {
+        variant: 'subtle',
+        tone: 'neutral',
+        className:
+          'text-text data-[state=checked]:bg-surface-muted data-[state=checked]:inset-ring data-[state=checked]:inset-ring-border disabled:data-[state=checked]:inset-ring-0',
+      },
+      {
+        variant: 'subtle',
+        tone: 'success',
+        className:
+          'text-success-text data-[state=checked]:bg-success-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-success-edge disabled:data-[state=checked]:inset-ring-0',
+      },
+      {
+        variant: 'subtle',
+        tone: 'warning',
+        className:
+          'text-warning-text data-[state=checked]:bg-warning-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-warning-edge disabled:data-[state=checked]:inset-ring-0',
+      },
+      {
+        variant: 'subtle',
+        tone: 'danger',
+        className:
+          'text-danger-text data-[state=checked]:bg-danger-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-danger-edge disabled:data-[state=checked]:inset-ring-0',
+      },
+      {
+        variant: 'subtle',
+        tone: 'info',
+        className:
+          'text-info-text data-[state=checked]:bg-info-wash data-[state=checked]:inset-ring data-[state=checked]:inset-ring-info-edge disabled:data-[state=checked]:inset-ring-0',
+      },
+      {
+        variant: 'outline',
+        tone: 'neutral',
+        className: 'text-text data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-text)]',
+      },
+      {
+        variant: 'outline',
+        tone: 'success',
+        className:
+          'text-success-solid data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-success-solid)]',
+      },
+      {
+        variant: 'outline',
+        tone: 'warning',
+        className:
+          'text-warning-solid data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-warning-solid)]',
+      },
+      {
+        variant: 'outline',
+        tone: 'danger',
+        className:
+          'text-danger-solid data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-danger-solid)]',
+      },
+      {
+        variant: 'outline',
+        tone: 'info',
+        className:
+          'text-info-solid data-[state=checked]:shadow-[inset_0_0_0_1.5px_var(--cs-color-info-solid)]',
+      },
       { variant: 'ghost', tone: 'neutral', className: 'text-text' },
       { variant: 'ghost', tone: 'success', className: 'text-success-solid' },
       { variant: 'ghost', tone: 'warning', className: 'text-warning-solid' },
@@ -92,22 +192,36 @@ export const radioItemVariants: VariantFn<RadioItemVariantAxes> = cva(
 
 type RadioIndicatorVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
-export const radioIndicatorVariants: VariantFn<RadioIndicatorVariantAxes> = cva('animate-pop rounded-full bg-current', {
-  variants: { size: { xs: 'size-6', sm: 'size-6', md: 'size-8', lg: 'size-10' } },
-  defaultVariants: { size: 'md' },
-});
+export const radioIndicatorVariants: VariantFn<RadioIndicatorVariantAxes> = cva(
+  'animate-pop rounded-full bg-current',
+  {
+    variants: { size: { xs: 'size-6', sm: 'size-6', md: 'size-8', lg: 'size-10' } },
+    defaultVariants: { size: 'md' },
+  },
+);
 
 type RadioLabelVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; multiline?: boolean };
 
 // The label text dims with a disabled item (text-disabled), like the dot.
-export const radioLabelVariants: VariantFn<RadioLabelVariantAxes> = cva('inline-flex text-text has-disabled:text-text-disabled', {
-  variants: {
-    size: { xs: 'gap-6 text-caption', sm: 'gap-8 text-body', md: 'gap-10 text-body', lg: 'gap-12 text-body font-medium' },
-    // With a description the label may wrap: the circle sits level with the first line instead of the block centre.
-    multiline: { true: 'items-start [&>[data-slot=radio-group-item]]:mt-px', false: 'items-center' },
+export const radioLabelVariants: VariantFn<RadioLabelVariantAxes> = cva(
+  'inline-flex text-text has-disabled:text-text-disabled',
+  {
+    variants: {
+      size: {
+        xs: 'gap-6 text-caption',
+        sm: 'gap-8 text-body',
+        md: 'gap-10 text-body',
+        lg: 'gap-12 text-body font-medium',
+      },
+      // With a description the label may wrap: the circle sits level with the first line instead of the block centre.
+      multiline: {
+        true: 'items-start [&>[data-slot=radio-group-item]]:mt-px',
+        false: 'items-center',
+      },
+    },
+    defaultVariants: { size: 'md', multiline: false },
   },
-  defaultVariants: { size: 'md', multiline: false },
-});
+);
 
 type RadioNameVariantAxes = { checked?: boolean };
 

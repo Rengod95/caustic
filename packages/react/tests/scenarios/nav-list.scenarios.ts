@@ -60,9 +60,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onExpandedChange',
-        args: [
-          true,
-        ],
+        args: [true],
       },
     ],
   },

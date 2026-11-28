@@ -19,9 +19,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onCopy',
-        args: [
-          'ws_8f2a91c4',
-        ],
+        args: ['ws_8f2a91c4'],
       },
     ],
   },

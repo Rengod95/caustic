@@ -12,30 +12,65 @@ const rowNames = ['Header', 'Navigation', 'Footer'];
 function Rows({ label }: { label: string }) {
   return (
     <div className="grid py-4">
-      {rowNames.map(r => <div key={r} className="px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary">{label}: {r}</div>)}
+      {rowNames.map((r) => (
+        <div
+          key={r}
+          className="px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary"
+        >
+          {label}: {r}
+        </div>
+      ))}
     </div>
   );
 }
 
 /** Gate cases share one page, and two landmarks with the same name fail axe; a case without a label gets one from its props. */
 function caseLabel(p: Props) {
-  const parts = Object.entries(p).filter(([, v]) => typeof v !== 'function' && v !== undefined).map(([k, v]) => `${k} ${String(v)}`);
+  const parts = Object.entries(p)
+    .filter(([, v]) => typeof v !== 'function' && v !== undefined)
+    .map(([k, v]) => `${k} ${String(v)}`);
   return parts.length ? `Layers ${parts.join(' ')}` : 'Layers';
 }
 
-function Frame({ placement, attached, children }: { placement?: 'start' | 'end'; attached: boolean; children: ReactNode }) {
+function Frame({
+  placement,
+  attached,
+  children,
+}: {
+  placement?: 'start' | 'end';
+  attached: boolean;
+  children: ReactNode;
+}) {
   return (
-    <div className={`flex h-[480px] w-full bg-bg ${attached ? 'p-0' : 'p-10'} ${placement === 'end' ? 'justify-end' : 'justify-start'}`}>{children}</div>
+    <div
+      className={`flex h-[480px] w-full bg-bg ${attached ? 'p-0' : 'p-10'} ${placement === 'end' ? 'justify-end' : 'justify-start'}`}
+    >
+      {children}
+    </div>
   );
 }
 
 function Pair({ attached }: { attached: boolean }) {
   return (
     <div className={`flex h-[480px] w-full justify-between bg-bg ${attached ? 'p-0' : 'p-10'}`}>
-      <SidePanel label="Layers" title="Layers" attached={attached} resizable resizeLabel="Panel width" collapseLabel="Hide layers panel">
+      <SidePanel
+        label="Layers"
+        title="Layers"
+        attached={attached}
+        resizable
+        resizeLabel="Panel width"
+        collapseLabel="Hide layers panel"
+      >
         <Rows label="Layers" />
       </SidePanel>
-      <SidePanel label="Inspector" title="Inspector" attached={attached} placement="end" defaultWidth={272} collapseLabel="Hide inspector panel">
+      <SidePanel
+        label="Inspector"
+        title="Inspector"
+        attached={attached}
+        placement="end"
+        defaultWidth={272}
+        collapseLabel="Hide inspector panel"
+      >
         <Rows label="Inspector" />
       </SidePanel>
     </div>
@@ -50,8 +85,14 @@ export const fixture: Fixture = defineFixture({
         <SidePanel
           title="Layers"
           collapseLabel="Hide layers panel"
-          actions={<IconButton size="xs" label="Add layer"><Plus /></IconButton>}
-          footer={<span className="font-ui text-body font-medium text-text-tertiary">3 layers</span>}
+          actions={
+            <IconButton size="xs" label="Add layer">
+              <Plus />
+            </IconButton>
+          }
+          footer={
+            <span className="font-ui text-body font-medium text-text-tertiary">3 layers</span>
+          }
           resizeLabel="Panel width"
           className="max-w-full"
           {...p}

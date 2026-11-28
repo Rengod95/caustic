@@ -2,7 +2,8 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'tool-call',
-  intent: 'One tool the agent ran, shown in the transcript as a single quiet line: running, waiting, done, failed or blocked, opening to its result.',
+  intent:
+    'One tool the agent ran, shown in the transcript as a single quiet line: running, waiting, done, failed or blocked, opening to its result.',
   roles: ['agent.conversation', 'feedback.progress'],
   alsoFits: ['display.code', 'display.status'],
   placement: ['transcript', 'end'],
@@ -21,9 +22,7 @@ export const entry: CatalogEntryInput = defineEntry({
     Enter: 'toggles the result',
     Space: 'toggles the result',
   },
-  pointer: [
-    'pressing the row toggles the result when there is one',
-  ],
+  pointer: ['pressing the row toggles the result when there is one'],
   a11y: {
     labelRequired: false,
     notes: [
@@ -38,7 +37,8 @@ export const entry: CatalogEntryInput = defineEntry({
     targetKind: 'How the target is drawn.',
     meta: 'Text after the target: a diff count, an exit code, a duration.',
     status: 'State of the call.',
-    statusLabel: 'Text beside the status icon: elapsed time while running or waiting; the reason when failed or blocked (required for those).',
+    statusLabel:
+      'Text beside the status icon: elapsed time while running or waiting; the reason when failed or blocked (required for those).',
     open: 'Controlled open state.',
     defaultOpen: 'Uncontrolled initial state.',
     children: 'The result. With it the row opens it.',

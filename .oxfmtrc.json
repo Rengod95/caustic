@@ -13,6 +13,8 @@
     "**/node_modules/**",
     "packages/gateway/reports/**",
     "packages/catalog/dist/**",
+    "packages/cli/tests/check/fixtures/**",
+    "apps/docs/public/registry/**",
     "pnpm-lock.yaml",
     "**/*.md",
     "**/*.html",

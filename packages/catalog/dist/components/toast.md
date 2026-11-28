@@ -75,17 +75,48 @@ The default value is marked with *.
 Toast failed:
 
 ```tsx
-<Toast inline tone="danger" statusLabel="Failed" title="Publish failed" description="orbit-pay.caustic.app is unreachable" actionLabel="Retry" />
+<Toast
+  inline
+  tone="danger"
+  statusLabel="Failed"
+  title="Publish failed"
+  description="orbit-pay.caustic.app is unreachable"
+  actionLabel="Retry"
+/>
 ```
 
 Toast tones:
 
 ```tsx
 <>
-  <Toast inline title="Published v2.4" description="orbit-pay.caustic.app" actionLabel="Open" />
-  <Toast inline tone="info" title="Sync paused" description="Reconnects when you are back online" actionLabel="Details" />
-  <Toast inline tone="warning" title="2 tokens fail AA in dark" description="text/tertiary on surface is 3.9 : 1" actionLabel="Fix" />
-  <Toast inline tone="danger" statusLabel="Failed" title="Publish failed" description="orbit-pay.caustic.app is unreachable" actionLabel="Retry" />
+  <Toast
+    inline
+    title="Published v2.4"
+    description="orbit-pay.caustic.app"
+    actionLabel="Open"
+  />
+  <Toast
+    inline
+    tone="info"
+    title="Sync paused"
+    description="Reconnects when you are back online"
+    actionLabel="Details"
+  />
+  <Toast
+    inline
+    tone="warning"
+    title="2 tokens fail AA in dark"
+    description="text/tertiary on surface is 3.9 : 1"
+    actionLabel="Fix"
+  />
+  <Toast
+    inline
+    tone="danger"
+    statusLabel="Failed"
+    title="Publish failed"
+    description="orbit-pay.caustic.app is unreachable"
+    actionLabel="Retry"
+  />
 </>
 ```
 

@@ -8,9 +8,7 @@ export const entry: CatalogEntryInput = defineEntry({
   placement: ['form', 'inspector', 'toolbar'],
   keywords: ['datepicker', 'date field', 'date range', 'date input', 'publish date', 'schedule'],
   pairs: ['field', 'button'],
-  consider: [
-    { id: 'calendar', when: 'the month grid should stay open on the page or in a panel' },
-  ],
+  consider: [{ id: 'calendar', when: 'the month grid should stay open on the page or in a panel' }],
   guidance: [
     'Values are ISO date strings; the trigger formats them in English, as in Oct 8 – Oct 14, 2026.',
     'In range mode the panel stays open between the start and the end; a shortcut sets both at once.',
@@ -39,9 +37,12 @@ export const entry: CatalogEntryInput = defineEntry({
     ],
   },
   props: {
-    variant: 'Common prop. Forwarded to the PickerTrigger. outline = the field look (translucent fill, border.default hairline). solid, soft and ghost as PickerTrigger defines them.',
-    shadow: 'Elevation of the calendar panel, the floating popup (elevation token). Unset keeps the Calendar own elevation (4).',
-    radius: 'Common prop. Forwarded to the PickerTrigger: corner radius of the trigger. Unset = xl.',
+    variant:
+      'Common prop. Forwarded to the PickerTrigger. outline = the field look (translucent fill, border.default hairline). solid, soft and ghost as PickerTrigger defines them.',
+    shadow:
+      'Elevation of the calendar panel, the floating popup (elevation token). Unset keeps the Calendar own elevation (4).',
+    radius:
+      'Common prop. Forwarded to the PickerTrigger: corner radius of the trigger. Unset = xl.',
     size: 'Common prop. Forwarded to the PickerTrigger (its height and type step); it also steps the gap between the trigger and the inline panel: xs 8, sm 12, md and lg 16.',
     mode: 'One date or a start–end range.',
     value: 'Controlled value: ISO date (single) or { from, to } (range).',
@@ -54,11 +55,14 @@ export const entry: CatalogEntryInput = defineEntry({
     disabled: 'Disables the trigger.',
     invalid: 'Danger trigger edge; also taken from an enclosing Field with an error.',
     name: 'Form field name (ISO value; range as from/to pair of hidden inputs name-from / name-to).',
-    formatRangeLength: 'Formats the range length shown at the right end of the trigger after a complete range (“7 days”). Receives the day count, both ends included. Default “N days” (“1 day”); false hides it.',
-    inline: 'Render the Calendar in place under the trigger, open, without portal or positioning. For docs and examples.',
+    formatRangeLength:
+      'Formats the range length shown at the right end of the trigger after a complete range (“7 days”). Receives the day count, both ends included. Default “N days” (“1 day”); false hides it.',
+    inline:
+      'Render the Calendar in place under the trigger, open, without portal or positioning. For docs and examples.',
   },
   events: {
-    onValueChange: 'the selection changes (range: after each of the two presses; the panel closes after the end is chosen)',
+    onValueChange:
+      'the selection changes (range: after each of the two presses; the panel closes after the end is chosen)',
     onOpenChange: 'the trigger opens it; Escape, a completed choice or an outside press closes it',
   },
 });

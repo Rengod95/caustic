@@ -2,14 +2,28 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'number-stepper',
-  intent: 'A numeric field with − and + buttons around a centred value, such as a form quantity or a zoom level. step sets what each press changes.',
+  intent:
+    'A numeric field with − and + buttons around a centred value, such as a form quantity or a zoom level. step sets what each press changes.',
   roles: ['input.number', 'canvas.control'],
   alsoFits: ['action.group'],
   placement: ['form', 'toolbar', 'canvas', 'titlebar', 'inline'],
-  keywords: ['stepper', 'quantity', 'plus minus', 'increment', 'spinner', 'zoom', 'zoom level', 'magnification', 'scale'],
+  keywords: [
+    'stepper',
+    'quantity',
+    'plus minus',
+    'increment',
+    'spinner',
+    'zoom',
+    'zoom level',
+    'magnification',
+    'scale',
+  ],
   pairs: ['field', 'floating-bar', 'menu', 'button'],
   consider: [
-    { id: 'number-field', when: 'the value is scrubbed or typed in an inspector and buttons are not needed (a percent there is suffix="%")' },
+    {
+      id: 'number-field',
+      when: 'the value is scrubbed or typed in an inspector and buttons are not needed (a percent there is suffix="%")',
+    },
     { id: 'slider', when: 'the scale is set by dragging across a range' },
   ],
   guidance: [
@@ -25,9 +39,7 @@ export const entry: CatalogEntryInput = defineEntry({
     Enter: 'commit',
     Escape: 'revert',
   },
-  pointer: [
-    'click a button: one step',
-  ],
+  pointer: ['click a button: one step'],
   a11y: {
     labelRequired: true,
     notes: [
@@ -46,17 +58,21 @@ export const entry: CatalogEntryInput = defineEntry({
     max: 'Upper clamp; disables the increment button at the limit.',
     parse: 'Text to value (null = syntax error). parsePercent reads "64%" as 64.',
     formatValue: 'Value to text. formatPercent writes 64 as "64%".',
-    commitMode: 'live: a typed value is clamped on Enter or blur. release: typed text is a draft that is reported and never clamped or dropped.',
+    commitMode:
+      'live: a typed value is clamped on Enter or blur. release: typed text is a draft that is reported and never clamped or dropped.',
     disabled: 'Disables the input and the buttons: disabled fill, edge and text.',
     invalid: 'Danger edge; dropped while disabled.',
-    decrementLabel: 'aria-label of the minus button. Pass a translated or specific text (for example "Zoom out").',
+    decrementLabel:
+      'aria-label of the minus button. Pass a translated or specific text (for example "Zoom out").',
     incrementLabel: 'aria-label of the plus button.',
   },
   events: {
     onValueChange: 'a button or arrow step, or a committed edit changes the value',
-    onDraftChange: 'the text changes by typing, paste or Escape, and when a commit clears it (as NumberField).',
+    onDraftChange:
+      'the text changes by typing, paste or Escape, and when a commit clears it (as NumberField).',
   },
   variants: {
-    variant: 'Field emphasis. outline (default) = surface face with a 1px edge, the form field. subtle = the tone fill plus a 1px tone edge. soft = the tone fill, no edge. solid = raised face with an edge. ghost = no face or edge until focus, for use inside a FloatingBar.',
+    variant:
+      'Field emphasis. outline (default) = surface face with a 1px edge, the form field. subtle = the tone fill plus a 1px tone edge. soft = the tone fill, no edge. solid = raised face with an edge. ghost = no face or edge until focus, for use inside a FloatingBar.',
   },
 });

@@ -1,5 +1,16 @@
 'use client';
-import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from 'react';
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 
@@ -48,12 +59,22 @@ export interface UseRowActionsResult extends RowActions {
   /** Spread on ListRowTray in a custom row. */
   trayProps: { controller: RowActions };
   /** Spread on the row element (the li): Escape closes, the open state, outside presses close. */
-  rowProps: { ref: RefObject<HTMLLIElement | null>; onKeyDown: (e: KeyboardEvent<HTMLElement>) => void; 'data-actions': ListRowActionsMode };
+  rowProps: {
+    ref: RefObject<HTMLLIElement | null>;
+    onKeyDown: (e: KeyboardEvent<HTMLElement>) => void;
+    'data-actions': ListRowActionsMode;
+  };
   /** Spread on the sliding body (swipe): the gesture and the offset (a CSS custom property). */
   bodyProps: {
-    ref: RefObject<HTMLDivElement | null>; tabIndex: number | undefined; style: CSSProperties | undefined; 'data-state': 'open' | 'closed';
-    'data-dragging': true | undefined; onPointerDown: (e: PointerEvent<HTMLElement>) => void; onPointerMove: (e: PointerEvent<HTMLElement>) => void;
-    onPointerUp: (e: PointerEvent<HTMLElement>) => void; onPointerCancel: (e: PointerEvent<HTMLElement>) => void;
+    ref: RefObject<HTMLDivElement | null>;
+    tabIndex: number | undefined;
+    style: CSSProperties | undefined;
+    'data-state': 'open' | 'closed';
+    'data-dragging': true | undefined;
+    onPointerDown: (e: PointerEvent<HTMLElement>) => void;
+    onPointerMove: (e: PointerEvent<HTMLElement>) => void;
+    onPointerUp: (e: PointerEvent<HTMLElement>) => void;
+    onPointerCancel: (e: PointerEvent<HTMLElement>) => void;
   };
 }
 
@@ -65,18 +86,30 @@ const OPEN_EVENT = 'caustic:list-row-open';
  * actions props; a custom row calls it directly and renders ListRowTray.
  */
 export function useRowActions({
-  mode = 'hover', actions = [], onAction, open, defaultOpen = false, onOpenChange, rowRef: rowRefOption,
+  mode = 'hover',
+  actions = [],
+  onAction,
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  rowRef: rowRefOption,
 }: UseRowActionsOptions = {}): UseRowActionsResult {
   const swipe = mode === 'swipe';
   const uid = useId();
-  const [isOpen, setOpen] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });
+  const [isOpen, setOpen] = useControllableState<boolean>({
+    value: open,
+    defaultValue: defaultOpen,
+    onChange: onOpenChange,
+  });
   const ownRowRef = useRef<HTMLLIElement | null>(null);
   const rowRef = rowRefOption ?? ownRowRef;
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const trayRef = useRef<HTMLDivElement | null>(null);
   const [trayWidth, setTrayWidth] = useState(0);
   const [dragX, setDragX] = useState<number | null>(null);
-  const gesture = useRef<{ pid: number; x: number; y: number; active: boolean; dx: number } | null>(null);
+  const gesture = useRef<{ pid: number; x: number; y: number; active: boolean; dx: number } | null>(
+    null,
+  );
 
   // The tray's width is the distance an open row slides. It is measured when the row turns swipe on, and again whenever the
   // tray resizes, which is what a change in its action count does.
@@ -94,21 +127,40 @@ export function useRowActions({
   // One open row per page, and a press outside closes this one.
   useEffect(() => {
     if (!swipe || !isOpen) return undefined;
-    const closeOther = (e: Event) => { const detail: unknown = e instanceof CustomEvent ? e.detail : undefined; if (detail !== uid) setOpen(false); };
-    const outside = (e: globalThis.PointerEvent) => { const inside = e.target instanceof Node && rowRef.current?.contains(e.target); if (!inside) setOpen(false); };
+    const closeOther = (e: Event) => {
+      const detail: unknown = e instanceof CustomEvent ? e.detail : undefined;
+      if (detail !== uid) setOpen(false);
+    };
+    const outside = (e: globalThis.PointerEvent) => {
+      const inside = e.target instanceof Node && rowRef.current?.contains(e.target);
+      if (!inside) setOpen(false);
+    };
     document.addEventListener(OPEN_EVENT, closeOther);
     document.addEventListener('pointerdown', outside);
-    return () => { document.removeEventListener(OPEN_EVENT, closeOther); document.removeEventListener('pointerdown', outside); };
+    return () => {
+      document.removeEventListener(OPEN_EVENT, closeOther);
+      document.removeEventListener('pointerdown', outside);
+    };
   }, [swipe, isOpen, uid, setOpen, rowRef]);
-  const openRow = () => { setOpen(true); document.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: uid })); };
+  const openRow = () => {
+    setOpen(true);
+    document.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: uid }));
+  };
 
   const down = (e: PointerEvent<HTMLElement>) => {
-    if (!swipe || e.button !== 0 || (e.target instanceof Element && e.target.closest('button, a, input, select, textarea'))) return;
+    if (
+      !swipe ||
+      e.button !== 0 ||
+      (e.target instanceof Element && e.target.closest('button, a, input, select, textarea'))
+    )
+      return;
     gesture.current = { pid: e.pointerId, x: e.clientX, y: e.clientY, active: false, dx: 0 };
   };
   const move = (e: PointerEvent<HTMLElement>) => {
-    const g = gesture.current; if (!g || g.pid !== e.pointerId) return;
-    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    const g = gesture.current;
+    if (!g || g.pid !== e.pointerId) return;
+    const dx = e.clientX - g.x,
+      dy = e.clientY - g.y;
     if (!g.active) {
       if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
       g.active = true;
@@ -119,31 +171,63 @@ export function useRowActions({
     setDragX(Math.min(0, Math.max(-trayWidth, base + dx)));
   };
   const up = (e: PointerEvent<HTMLElement>) => {
-    const g = gesture.current; if (!g || g.pid !== e.pointerId) return;
-    gesture.current = null; setDragX(null);
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
-    if (!g.active) { if (isOpen) setOpen(false); return; }
+    const g = gesture.current;
+    if (!g || g.pid !== e.pointerId) return;
+    gesture.current = null;
+    setDragX(null);
+    if (e.currentTarget.hasPointerCapture(e.pointerId))
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    if (!g.active) {
+      if (isOpen) setOpen(false);
+      return;
+    }
     if (g.dx <= -30 && !isOpen) openRow();
     else if (g.dx >= 30 && isOpen) setOpen(false);
   };
-  const cancel = (e: PointerEvent<HTMLElement>) => { if (gesture.current?.pid === e.pointerId) { gesture.current = null; setDragX(null); } };
+  const cancel = (e: PointerEvent<HTMLElement>) => {
+    if (gesture.current?.pid === e.pointerId) {
+      gesture.current = null;
+      setDragX(null);
+    }
+  };
 
   const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
     if (e.defaultPrevented || !swipe || e.key !== 'Escape' || !isOpen) return;
-    e.preventDefault(); setOpen(false); bodyRef.current?.focus();
+    e.preventDefault();
+    setOpen(false);
+    bodyRef.current?.focus();
   };
 
   const x = dragX ?? (isOpen ? -trayWidth : 0);
-  const run = (id: string) => { onAction?.({ id }); if (swipe) setOpen(false); };
-  const state: RowActions = { mode, actions, isOpen, setOpen, run, trayRef, onTrayFocus: () => { if (swipe && !isOpen) openRow(); } };
+  const run = (id: string) => {
+    onAction?.({ id });
+    if (swipe) setOpen(false);
+  };
+  const state: RowActions = {
+    mode,
+    actions,
+    isOpen,
+    setOpen,
+    run,
+    trayRef,
+    onTrayFocus: () => {
+      if (swipe && !isOpen) openRow();
+    },
+  };
   return {
     ...state,
     trayProps: { controller: state },
     rowProps: { ref: rowRef, onKeyDown, 'data-actions': mode },
     bodyProps: {
-      ref: bodyRef, tabIndex: swipe ? -1 : undefined, style: swipe ? cssVars({ '--row-x': `${x}px` }) : undefined,
-      'data-state': isOpen ? 'open' : 'closed', 'data-dragging': dragX !== null || undefined,
-      onPointerDown: down, onPointerMove: move, onPointerUp: up, onPointerCancel: cancel,
+      ref: bodyRef,
+      tabIndex: swipe ? -1 : undefined,
+      style: swipe ? cssVars({ '--row-x': `${x}px` }) : undefined,
+      'data-state': isOpen ? 'open' : 'closed',
+      'data-dragging': dragX !== null || undefined,
+      onPointerDown: down,
+      onPointerMove: move,
+      onPointerUp: up,
+      onPointerCancel: cancel,
     },
   };
 }

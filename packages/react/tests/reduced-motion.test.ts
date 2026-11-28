@@ -24,11 +24,18 @@ void describe('reduced motion', () => {
       try {
         await renderFixture(page, id);
         await page.waitForTimeout(100);
-        const running = await page.evaluate(() => document.getAnimations()
-          .filter(animation => animation.playState === 'running')
-          .map(animation => (animation instanceof CSSAnimation ? animation.animationName
-            : animation instanceof CSSTransition ? animation.transitionProperty
-              : animation.constructor.name)));
+        const running = await page.evaluate(() =>
+          document
+            .getAnimations()
+            .filter((animation) => animation.playState === 'running')
+            .map((animation) =>
+              animation instanceof CSSAnimation
+                ? animation.animationName
+                : animation instanceof CSSTransition
+                  ? animation.transitionProperty
+                  : animation.constructor.name,
+            ),
+        );
         assert.equal(running.length, 0, `still running: ${running.join(', ')}`);
       } finally {
         await page.close();

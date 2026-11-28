@@ -12,7 +12,8 @@ function idTuple<K extends string>(keys: string[], isId: (id: string) => id is K
 
 export const roles = {
   'action.primary': 'The main thing to do in a region: submit, run, create, apply.',
-  'action.secondary': 'Other commands next to the main one, or quiet commands in rows and toolbars.',
+  'action.secondary':
+    'Other commands next to the main one, or quiet commands in rows and toolbars.',
   'action.icon': 'A command shown as an icon only, in toolbars, rows and panel headers.',
   'action.group': 'A set of related commands kept together (toolbars, split and attached buttons).',
   'choice.single': 'Pick exactly one of a few options.',
@@ -35,14 +36,16 @@ export const roles = {
   'feedback.transient': 'A short confirmation or error that comes and goes.',
   'feedback.progress': 'Show that something is loading, running or partly done.',
   'feedback.empty': 'What a region shows when it has nothing yet, with the way forward.',
-  'feedback.findings': 'Results of a check (contrast, policy, lint) with their severity and the fix.',
+  'feedback.findings':
+    'Results of a check (contrast, policy, lint) with their severity and the fix.',
   'navigation.global': 'Move between the main areas of the app; the app frame and its bars.',
   'navigation.local': 'Move between views, pages or sections inside one area.',
   'navigation.steps': 'Show and move through the steps of a sequence.',
   'overlay.modal': 'Take over the screen for a focused task or a decision.',
   'overlay.anchored': 'Interactive surfaces that open next to a trigger: menus, popovers, pickers.',
   'overlay.hint': 'Read-only help that appears next to a trigger: tooltips and hints.',
-  'layout.container': 'Group content into a surface: cards, panels, collapsible sections, scroll areas.',
+  'layout.container':
+    'Group content into a surface: cards, panels, collapsible sections, scroll areas.',
   'layout.structure': 'Arrange a page or a form: regions, headers, separators, resize handles.',
   'layout.form': 'Label, describe and arrange form controls: fields, form layouts.',
   'collection.list': 'A list of items that can be scanned, selected or reordered.',
@@ -55,7 +58,8 @@ export const roles = {
   'agent.suggestion': 'An agent offering next steps or prompts the person can pick.',
   'agent.presence': 'Where an agent is working on the canvas or the page.',
   'canvas.surface': 'The design surface and its frames.',
-  'canvas.annotation': 'Marks drawn over the canvas: selection, guides, rulers, comments, labels, hints.',
+  'canvas.annotation':
+    'Marks drawn over the canvas: selection, guides, rulers, comments, labels, hints.',
   'canvas.control': 'Controls floating over the canvas: zoom, floating bars.',
 } as const;
 export type Role = keyof typeof roles;
@@ -79,4 +83,7 @@ export const placements = {
 } as const;
 export type Placement = keyof typeof placements;
 const isPlacement = (id: string): id is Placement => Object.hasOwn(placements, id);
-export const placementIds: [Placement, ...Placement[]] = idTuple(Object.keys(placements), isPlacement);
+export const placementIds: [Placement, ...Placement[]] = idTuple(
+  Object.keys(placements),
+  isPlacement,
+);

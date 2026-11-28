@@ -79,8 +79,12 @@ Disclosure:
 
 ```tsx
 <div className="w-384">
-  <Disclosure title="Advanced fields" count={3} defaultOpen>Timeout, retries and the proxy address.</Disclosure>
-  <Disclosure title="Hidden checks" count={12}>Twelve checks run after every save.</Disclosure>
+  <Disclosure title="Advanced fields" count={3} defaultOpen>
+    Timeout, retries and the proxy address.
+  </Disclosure>
+  <Disclosure title="Hidden checks" count={12}>
+    Twelve checks run after every save.
+  </Disclosure>
 </div>
 ```
 
@@ -90,15 +94,23 @@ Flush:
 <Accordion type="single" defaultValue="agent">
   <AccordionItem value="agent">
     <AccordionTrigger>What can the agent change on its own?</AccordionTrigger>
-    <AccordionContent>Layers inside the frame you are working on. Shared components, tokens and publishing always ask first.</AccordionContent>
+    <AccordionContent>
+      Layers inside the frame you are working on. Shared components, tokens and publishing
+      always ask first.
+    </AccordionContent>
   </AccordionItem>
   <AccordionItem value="themes">
     <AccordionTrigger>How are themes kept accessible?</AccordionTrigger>
-    <AccordionContent>Every color pairing is checked at build time in light and dark, across 24 accent hues. A failing pair stops the build.</AccordionContent>
+    <AccordionContent>
+      Every color pairing is checked at build time in light and dark, across 24 accent hues. A
+      failing pair stops the build.
+    </AccordionContent>
   </AccordionItem>
   <AccordionItem value="export">
     <AccordionTrigger>Can I export to code?</AccordionTrigger>
-    <AccordionContent>Yes. Code exports go through a review step before you download them.</AccordionContent>
+    <AccordionContent>
+      Yes. Code exports go through a review step before you download them.
+    </AccordionContent>
   </AccordionItem>
 </Accordion>
 ```

@@ -7,9 +7,16 @@ import { useFieldContext } from '../field/field-context.ts';
 import type { FieldSize } from '../input/input.variants.ts';
 import type { CommittedValueDraft } from '../../hooks/use-committed-value.ts';
 import { useNumericField } from '../../hooks/use-numeric-field.ts';
-import { numberStepperButtonVariants, numberStepperControlVariants, numberStepperVariants } from './number-stepper.variants.ts';
+import {
+  numberStepperButtonVariants,
+  numberStepperControlVariants,
+  numberStepperVariants,
+} from './number-stepper.variants.ts';
 
-export interface NumberStepperProps extends Omit<ComponentProps<'input'>, 'value' | 'defaultValue' | 'onChange' | 'prefix' | 'size' | 'disabled' | 'min' | 'max' | 'step'> {
+export interface NumberStepperProps extends Omit<
+  ComponentProps<'input'>,
+  'value' | 'defaultValue' | 'onChange' | 'prefix' | 'size' | 'disabled' | 'min' | 'max' | 'step'
+> {
   /** Field emphasis: outline (default, the form field), subtle, soft, solid or ghost. */
   variant?: Variant | undefined;
   /** Field height 32, 36, 40, 44 (xs, sm, md, lg), the field family. Default md. */
@@ -39,40 +46,119 @@ export interface NumberStepperProps extends Omit<ComponentProps<'input'>, 'value
   /** Class names for the outer group. */
   containerClassName?: string | undefined;
   /** Attributes for the outer group. */
-  containerProps?: HTMLAttributes<HTMLElement> & { [key: `data-${string}`]: string | number | boolean | undefined } | undefined;
+  containerProps?:
+    | (HTMLAttributes<HTMLElement> & {
+        [key: `data-${string}`]: string | number | boolean | undefined;
+      })
+    | undefined;
 }
 
 /** − value +: the quantity field with step buttons. An empty field starts stepping from min. */
 export function NumberStepper({
-  value, defaultValue = null, onValueChange, parse, formatValue, step = 1, min, max, commitMode = 'live', readOnly = false,
-  disabled, invalid, onDraftChange, decrementLabel = 'Decrease', incrementLabel = 'Increase', variant, size: sizeProp, id, className, containerClassName, containerProps,
-  onKeyDown, onBlur, ...props
+  value,
+  defaultValue = null,
+  onValueChange,
+  parse,
+  formatValue,
+  step = 1,
+  min,
+  max,
+  commitMode = 'live',
+  readOnly = false,
+  disabled,
+  invalid,
+  onDraftChange,
+  decrementLabel = 'Decrease',
+  incrementLabel = 'Increase',
+  variant,
+  size: sizeProp,
+  id,
+  className,
+  containerClassName,
+  containerProps,
+  onKeyDown,
+  onBlur,
+  ...props
 }: NumberStepperProps): ReactNode {
   const field = useFieldContext();
   const size = sizeProp ?? field?.size;
   const isDisabled = disabled ?? field?.disabled ?? false;
   const { cv, current, stepBy, inputProps } = useNumericField({
-    value, defaultValue, onValueChange, onDraftChange, parse, formatValue, step, min, max, commitMode,
-    mixed: value === null && props.placeholder !== null && props.placeholder !== undefined, readOnly,
-    disabled: isDisabled, invalid: invalid ?? field?.invalid ?? false, startFromMin: true, onKeyDown, onBlur,
+    value,
+    defaultValue,
+    onValueChange,
+    onDraftChange,
+    parse,
+    formatValue,
+    step,
+    min,
+    max,
+    commitMode,
+    mixed: value === null && props.placeholder !== null && props.placeholder !== undefined,
+    readOnly,
+    disabled: isDisabled,
+    invalid: invalid ?? field?.invalid ?? false,
+    startFromMin: true,
+    onKeyDown,
+    onBlur,
   });
   const button = numberStepperButtonVariants({ size });
   return (
     <div
-      data-slot="number-stepper" role="group" data-size={size ?? 'md'}
-      data-invalid={cv.invalid || undefined} data-readonly={readOnly || undefined} data-disabled={isDisabled || undefined} data-dirty={cv.dirty || undefined}
-      className={cn(numberStepperVariants({ variant: variant ?? field?.variant ?? 'outline', size }), containerClassName)}
+      data-slot="number-stepper"
+      role="group"
+      data-size={size ?? 'md'}
+      data-invalid={cv.invalid || undefined}
+      data-readonly={readOnly || undefined}
+      data-disabled={isDisabled || undefined}
+      data-dirty={cv.dirty || undefined}
+      className={cn(
+        numberStepperVariants({ variant: variant ?? field?.variant ?? 'outline', size }),
+        containerClassName,
+      )}
       {...containerProps}
     >
-      <button type="button" tabIndex={-1} data-slot="number-stepper-decrement" aria-label={decrementLabel} disabled={isDisabled || readOnly || (min !== undefined && current !== null && current <= min)} className={button} onClick={() => stepBy(-step)}><Minus aria-hidden /></button>
+      <button
+        type="button"
+        tabIndex={-1}
+        data-slot="number-stepper-decrement"
+        aria-label={decrementLabel}
+        disabled={
+          isDisabled || readOnly || (min !== undefined && current !== null && current <= min)
+        }
+        className={button}
+        onClick={() => stepBy(-step)}
+      >
+        <Minus aria-hidden />
+      </button>
       <input
-        data-slot="number-stepper-control" role="spinbutton" inputMode={Number.isInteger(step) ? 'numeric' : 'decimal'}
-        aria-valuenow={current ?? undefined} aria-valuemin={min} aria-valuemax={max}
-        aria-describedby={field?.describedBy} aria-required={field?.required || undefined} disabled={isDisabled}
+        data-slot="number-stepper-control"
+        role="spinbutton"
+        inputMode={Number.isInteger(step) ? 'numeric' : 'decimal'}
+        aria-valuenow={current ?? undefined}
+        aria-valuemin={min}
+        aria-valuemax={max}
+        aria-describedby={field?.describedBy}
+        aria-required={field?.required || undefined}
+        disabled={isDisabled}
         className={cn(numberStepperControlVariants({ size }), className)}
-        {...props} {...inputProps()} id={id ?? field?.id}
+        {...props}
+        {...inputProps()}
+        id={id ?? field?.id}
       />
-      <button type="button" tabIndex={-1} data-slot="number-stepper-increment" aria-label={incrementLabel} disabled={isDisabled || readOnly || (max !== undefined && current !== null && current >= max)} className={button} onClick={() => stepBy(step)}><Plus aria-hidden /></button>
+      <button
+        type="button"
+        tabIndex={-1}
+        data-slot="number-stepper-increment"
+        aria-label={incrementLabel}
+        disabled={
+          isDisabled || readOnly || (max !== undefined && current !== null && current >= max)
+        }
+        className={button}
+        onClick={() => stepBy(step)}
+      >
+        <Plus aria-hidden />
+      </button>
     </div>
   );
 }

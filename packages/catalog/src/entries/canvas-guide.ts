@@ -2,13 +2,25 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'canvas-guide',
-  intent: 'Alignment aids over the canvas: smart and user guides, distance measurements and snap marks.',
+  intent:
+    'Alignment aids over the canvas: smart and user guides, distance measurements and snap marks.',
   roles: ['canvas.annotation'],
   placement: ['canvas'],
-  keywords: ['smart guides', 'snapping', 'redline', 'spacing', 'alignment line', 'measurement', 'distance'],
+  keywords: [
+    'smart guides',
+    'snapping',
+    'redline',
+    'spacing',
+    'alignment line',
+    'measurement',
+    'distance',
+  ],
   pairs: ['canvas-ruler', 'canvas-selection'],
   consider: [
-    { id: 'canvas-ruler', when: 'people need the scale along the canvas edge rather than a line across it' },
+    {
+      id: 'canvas-ruler',
+      when: 'people need the scale along the canvas edge rather than a line across it',
+    },
   ],
   guidance: [
     'Draw guides only while they apply (dragging, measuring); user guides stay until removed.',
@@ -33,7 +45,9 @@ export const entry: CatalogEntryInput = defineEntry({
   variants: {
     kind: 'smart = coral snap guide; user = iris guide placed by the person; measure = distance with a value label; snap = the mark at a snapped corner.',
     orientation: 'Line direction. Ignored for snap.',
-    variant: 'Line colour step: solid = the kind\'s own colour in tone neutral, or the tone solid; soft = the tone border-strong; outline = the tone border (quieter); ghost = no line (a measurement keeps its caps and label).',
-    radius: 'Line box radius; default full (round line ends next to the round handles); none squares them.',
+    variant:
+      "Line colour step: solid = the kind's own colour in tone neutral, or the tone solid; soft = the tone border-strong; outline = the tone border (quieter); ghost = no line (a measurement keeps its caps and label).",
+    radius:
+      'Line box radius; default full (round line ends next to the round handles); none squares them.',
   },
 });

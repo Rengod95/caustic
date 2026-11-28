@@ -2,7 +2,8 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'button',
-  intent: 'Run one action with a text label, from the main submit of a form to quiet commands in a row.',
+  intent:
+    'Run one action with a text label, from the main submit of a form to quiet commands in a row.',
   roles: ['action.primary', 'action.secondary'],
   alsoFits: ['agent.request', 'action.group'],
   placement: ['form', 'overlay', 'toolbar', 'card', 'page'],
@@ -38,7 +39,8 @@ export const entry: CatalogEntryInput = defineEntry({
     variant: 'Emphasis.',
     radius: 'Corner radius. Unset keeps the size radius (xs sm, the others md).',
     size: 'Control height: 24, 28, 32, 40.',
-    fieldHeight: 'Opt-in: the button takes the height of the Input of the same size name (xs 32, sm 36, md 40, lg 44 = field-xs, field-sm, field-md, field-lg; under data-density="desktop" the fields are the control heights, so it changes nothing) so a button beside a field lines up without stepping size. Off keeps the control heights above.',
+    fieldHeight:
+      'Opt-in: the button takes the height of the Input of the same size name (xs 32, sm 36, md 40, lg 44 = field-xs, field-sm, field-md, field-lg; under data-density="desktop" the fields are the control heights, so it changes nothing) so a button beside a field lines up without stepping size. Off keeps the control heights above.',
     loading: 'Shows a spinner, sets aria-busy and blocks activation.',
     disabled: 'Native disabled.',
     asChild: 'Render the child element (e.g. a link) with button styling.',
@@ -49,7 +51,9 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     tone: 'Status colour only. neutral solid = ink (surface-inverse, text-inverse), the primary action; danger solid = the confirming action of a destructive decision; danger soft or outline = a quiet destructive option. There is no accent or agent tone: emphasis is the ink button.',
-    variant: 'solid = the tone solid face with its on text (neutral = ink); subtle = the soft face plus a 1px inside tone edge (neutral = border); soft = the tone wash (neutral = surface-muted); outline = a 1px tone edge and no fill (neutral = border-strong); ghost = no fill until hover. Hover and pressed are the fill-hover and fill-pressed overlays on every variant.',
-    radius: 'Corner radius token. Unset keeps the size radius (xs sm, the other sizes md). full is the pill.',
+    variant:
+      'solid = the tone solid face with its on text (neutral = ink); subtle = the soft face plus a 1px inside tone edge (neutral = border); soft = the tone wash (neutral = surface-muted); outline = a 1px tone edge and no fill (neutral = border-strong); ghost = no fill until hover. Hover and pressed are the fill-hover and fill-pressed overlays on every variant.',
+    radius:
+      'Corner radius token. Unset keeps the size radius (xs sm, the other sizes md). full is the pill.',
   },
 });

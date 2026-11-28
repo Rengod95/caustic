@@ -6,7 +6,11 @@ import { Button } from './button.tsx';
 export const fixture: Fixture = defineFixture({
   id: 'button',
   // Every spec axis (tone, variant, radius, size) and the boolean props pass through, so the Playground drives the component.
-  render: props => <Button iconStart={<Plus />} {...props}>Publish</Button>,
+  render: (props) => (
+    <Button iconStart={<Plus />} {...props}>
+      Publish
+    </Button>
+  ),
   examples: {
     variants: () => (
       <div className="flex flex-wrap items-center gap-8">
@@ -14,8 +18,12 @@ export const fixture: Fixture = defineFixture({
         <Button variant="soft">Duplicate</Button>
         <Button variant="outline">Duplicate</Button>
         <Button variant="ghost">Cancel</Button>
-        <Button tone="danger" iconStart={<Trash2 />}>Delete</Button>
-        <Button tone="danger" variant="soft" iconStart={<Trash2 />}>Delete</Button>
+        <Button tone="danger" iconStart={<Trash2 />}>
+          Delete
+        </Button>
+        <Button tone="danger" variant="soft" iconStart={<Trash2 />}>
+          Delete
+        </Button>
       </div>
     ),
     sizes: () => (
@@ -28,9 +36,15 @@ export const fixture: Fixture = defineFixture({
         </div>
         <div className="flex flex-wrap items-center gap-8">
           <Button loading>Exporting</Button>
-          <Button variant="outline" disabled>Disabled</Button>
-          <Button radius="full" iconStart={<Share />}>Share</Button>
-          <Button variant="outline" radius="full" iconEnd={<ChevronDown />}>Pill outline</Button>
+          <Button variant="outline" disabled>
+            Disabled
+          </Button>
+          <Button radius="full" iconStart={<Share />}>
+            Share
+          </Button>
+          <Button variant="outline" radius="full" iconEnd={<ChevronDown />}>
+            Pill outline
+          </Button>
         </div>
       </>
     ),

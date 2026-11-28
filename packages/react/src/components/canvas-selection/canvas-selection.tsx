@@ -5,7 +5,11 @@ import { defined } from '../../lib/defined.ts';
 import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { overlayRectStyle, type OverlayRect } from '../../lib/overlay-rect.ts';
 import {
-  canvasSelectionHandlePosition, canvasSelectionHandleVariants, canvasSelectionLabelVariants, canvasSelectionRotateVariants, canvasSelectionVariants,
+  canvasSelectionHandlePosition,
+  canvasSelectionHandleVariants,
+  canvasSelectionLabelVariants,
+  canvasSelectionRotateVariants,
+  canvasSelectionVariants,
   type CanvasSelectionHandle,
 } from './canvas-selection.variants.ts';
 import { cssVars } from '../../lib/css-vars.ts';
@@ -51,7 +55,21 @@ export interface CanvasSelectionProps extends Omit<ComponentProps<'div'>, 'child
  * by default, never spectrum, so a person's selection stays distinct from any other mark. Drawn for pointer use: aria-hidden.
  */
 export function CanvasSelection({
-  mode = 'select', handles = 'all', rotate = false, label, children, variant, radius, objectRadius, size, rect, dragging = false, onHandlePointerDown, className, style, ...props
+  mode = 'select',
+  handles = 'all',
+  rotate = false,
+  label,
+  children,
+  variant,
+  radius,
+  objectRadius,
+  size,
+  rect,
+  dragging = false,
+  onHandlePointerDown,
+  className,
+  style,
+  ...props
 }: CanvasSelectionProps): JSX.Element {
   const select = mode === 'select';
   const shown = select ? (handles === 'all' ? ALL : handles === 'corners' ? CORNERS : []) : [];
@@ -66,23 +84,35 @@ export function CanvasSelection({
       data-slot="canvas-selection"
       data-mode={mode}
       data-state={dragging ? 'dragging' : undefined}
-      className={cn(canvasSelectionVariants({ mode, variant: look, radius: token, size }), px !== undefined && 'rounded-(--obj-r)', className)}
+      className={cn(
+        canvasSelectionVariants({ mode, variant: look, radius: token, size }),
+        px !== undefined && 'rounded-(--obj-r)',
+        className,
+      )}
       style={overlayRectStyle(rect, { ...vars, ...style })}
       {...props}
     >
-      {shown.map(h => (
+      {shown.map((h) => (
         <i
           key={h}
           data-slot="canvas-selection-handle"
           data-handle={h}
           className={cn(canvasSelectionHandleVariants({ size }), canvasSelectionHandlePosition[h])}
-          onPointerDown={event => onHandlePointerDown?.({ handle: h, event })}
+          onPointerDown={(event) => onHandlePointerDown?.({ handle: h, event })}
         />
       ))}
       {select && rotate && (
-        <span data-slot="canvas-selection-rotate" className={cn(canvasSelectionRotateVariants({ size }))} onPointerDown={event => onHandlePointerDown?.({ handle: 'rotate', event })} />
+        <span
+          data-slot="canvas-selection-rotate"
+          className={cn(canvasSelectionRotateVariants({ size }))}
+          onPointerDown={(event) => onHandlePointerDown?.({ handle: 'rotate', event })}
+        />
       )}
-      {mode !== 'hover' && (children ?? (label !== null && label !== undefined && <CanvasSelectionLabel {...defined({ size })}>{label}</CanvasSelectionLabel>))}
+      {mode !== 'hover' &&
+        (children ??
+          (label !== null && label !== undefined && (
+            <CanvasSelectionLabel {...defined({ size })}>{label}</CanvasSelectionLabel>
+          )))}
     </div>
   );
 }
@@ -100,12 +130,21 @@ export interface CanvasSelectionLabelProps extends ComponentProps<'span'> {
  * The size chip: a pill under the rect reporting its size, e.g. "180 × 44". CanvasSelection
  * draws it from `label`; render it as a child only for a chip with its own variant or radius. Decorative.
  */
-export function CanvasSelectionLabel({ variant, radius, size, className, ...props }: CanvasSelectionLabelProps): JSX.Element {
+export function CanvasSelectionLabel({
+  variant,
+  radius,
+  size,
+  className,
+  ...props
+}: CanvasSelectionLabelProps): JSX.Element {
   return (
     <span
       aria-hidden
       data-slot="canvas-selection-label"
-      className={cn(canvasSelectionLabelVariants({ chipVariant: variant, chipRadius: radius, chipSize: size }), className)}
+      className={cn(
+        canvasSelectionLabelVariants({ chipVariant: variant, chipRadius: radius, chipSize: size }),
+        className,
+      )}
       {...props}
     />
   );

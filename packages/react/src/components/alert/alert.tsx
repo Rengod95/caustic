@@ -48,7 +48,13 @@ export interface AlertProps extends ComponentProps<'div'> {
   onDismiss?: (() => void) | undefined;
 }
 
-const defaultIcon: Record<Tone, ReactNode> = { neutral: <Info />, info: <Info />, success: <CircleCheck />, warning: <TriangleAlert />, danger: <CircleAlert /> };
+const defaultIcon: Record<Tone, ReactNode> = {
+  neutral: <Info />,
+  info: <Info />,
+  success: <CircleCheck />,
+  warning: <TriangleAlert />,
+  danger: <CircleAlert />,
+};
 
 /**
  * Keys for the actions, taken from their content: the label text, href and emphasis. An action whose content repeats an
@@ -57,8 +63,12 @@ const defaultIcon: Record<Tone, ReactNode> = { neutral: <Info />, info: <Info />
 function actionKeys(actions: AlertAction[] | undefined): { key: string; action: AlertAction }[] {
   if (actions === undefined) return [];
   const seen = new Map<string, number>();
-  return actions.map(action => {
-    const content = JSON.stringify([typeof action.label === 'string' ? action.label : '', action.href ?? '', action.primary === true]);
+  return actions.map((action) => {
+    const content = JSON.stringify([
+      typeof action.label === 'string' ? action.label : '',
+      action.href ?? '',
+      action.primary === true,
+    ]);
     const occurrence = seen.get(content) ?? 0;
     seen.set(content, occurrence + 1);
     return { key: `${content}#${occurrence}`, action };
@@ -70,8 +80,18 @@ function actionKeys(actions: AlertAction[] | undefined): { key: string; action: 
  * Danger announces as an alert, the other tones as status.
  */
 export function Alert({
-  tone, variant, size, icon, actions, action, dismissible = false, dismissLabel, onDismiss,
-  className, children, ...props
+  tone,
+  variant,
+  size,
+  icon,
+  actions,
+  action,
+  dismissible = false,
+  dismissLabel,
+  onDismiss,
+  className,
+  children,
+  ...props
 }: AlertProps): JSX.Element {
   const t: Tone = tone ?? 'info';
   const v = variant ?? 'outline';
@@ -79,30 +99,69 @@ export function Alert({
   const hasAction = (action !== null && action !== undefined) || hasActions;
   return (
     <div
-      role={t === 'danger' ? 'alert' : 'status'} data-slot="alert" data-tone={t} data-variant={v}
-      className={cn(alertVariants({ tone: t, variant: v, size, trailing: hasAction || dismissible, both: hasAction && dismissible }), className)}
+      role={t === 'danger' ? 'alert' : 'status'}
+      data-slot="alert"
+      data-tone={t}
+      data-variant={v}
+      className={cn(
+        alertVariants({
+          tone: t,
+          variant: v,
+          size,
+          trailing: hasAction || dismissible,
+          both: hasAction && dismissible,
+        }),
+        className,
+      )}
       {...props}
     >
       {/* Controls inside (free action, links in the message, dismiss) take the alert tone unless they set their own (lib/tone-scope.ts) */}
       <ToneScopeContext value={{ tone: t, variant: v }}>
-      <span data-slot="alert-icon" aria-hidden="true" className={cn(alertIcon({ tone: t, variant: v, size }))}>{/* zero-width space: gives the box a text baseline (alertIcon) */}{'\u200B'}{icon ?? defaultIcon[t]}</span>
-      <div data-slot="alert-body" className={alertBody}>{children}</div>
-      {hasAction && (
-        <div data-slot="alert-action" className="flex flex-none items-center gap-6">
-          {actionKeys(actions).map(({ key, action: a }) => {
-            // Tone-matched: primary = tone solid, the rest tone soft.
-            const tv = { tone: t, variant: a.primary ? 'solid' as const : 'soft' as const };
-            return a.href !== null && a.href !== undefined
-              ? <Button key={key} asChild size="xs" {...tv}><a href={a.href} onClick={a.onClick}>{a.label}</a></Button>
-              : <Button key={key} size="xs" {...tv} onClick={a.onClick}>{a.label}</Button>;
-          })}
-          {action}
+        <span
+          data-slot="alert-icon"
+          aria-hidden="true"
+          className={cn(alertIcon({ tone: t, variant: v, size }))}
+        >
+          {/* zero-width space: gives the box a text baseline (alertIcon) */}
+          {'\u200B'}
+          {icon ?? defaultIcon[t]}
+        </span>
+        <div data-slot="alert-body" className={alertBody}>
+          {children}
         </div>
-      )}
-      {/* label is required by IconButton's type; when the consumer omits dismissLabel it is the empty string, so no name text is drawn (no English fallback). */}
-      {dismissible && (
-        <span data-slot="alert-dismiss-box" className={alertDismiss}><IconButton data-slot="alert-dismiss" size="xs" label={typeof dismissLabel === 'string' ? dismissLabel : ''} onClick={() => onDismiss?.()}><X /></IconButton></span>
-      )}
+        {hasAction && (
+          <div data-slot="alert-action" className="flex flex-none items-center gap-6">
+            {actionKeys(actions).map(({ key, action: a }) => {
+              // Tone-matched: primary = tone solid, the rest tone soft.
+              const tv = { tone: t, variant: a.primary ? ('solid' as const) : ('soft' as const) };
+              return a.href !== null && a.href !== undefined ? (
+                <Button key={key} asChild size="xs" {...tv}>
+                  <a href={a.href} onClick={a.onClick}>
+                    {a.label}
+                  </a>
+                </Button>
+              ) : (
+                <Button key={key} size="xs" {...tv} onClick={a.onClick}>
+                  {a.label}
+                </Button>
+              );
+            })}
+            {action}
+          </div>
+        )}
+        {/* label is required by IconButton's type; when the consumer omits dismissLabel it is the empty string, so no name text is drawn (no English fallback). */}
+        {dismissible && (
+          <span data-slot="alert-dismiss-box" className={alertDismiss}>
+            <IconButton
+              data-slot="alert-dismiss"
+              size="xs"
+              label={typeof dismissLabel === 'string' ? dismissLabel : ''}
+              onClick={() => onDismiss?.()}
+            >
+              <X />
+            </IconButton>
+          </span>
+        )}
       </ToneScopeContext>
     </div>
   );

@@ -6,7 +6,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import type { Plugin } from 'vite';
 
-const FILES = /^\/(llms\.txt|llms-full\.txt|guide\.md|tokens\.md|DESIGN\.md|(?:components|roles|recipes)\/[\w.-]+\.md)$/;
+const FILES =
+  /^\/(llms\.txt|llms-full\.txt|guide\.md|tokens\.md|DESIGN\.md|(?:components|roles|recipes)\/[\w.-]+\.md)$/;
 const FOLDER = /^\/((?:components|roles|recipes)\/[\w.-]+)$/;
 
 export function catalogMarkdown(distDir: string): Plugin {
@@ -26,7 +27,12 @@ export function catalogMarkdown(distDir: string): Plugin {
         else if (wantsMarkdown && url === '/') path = 'llms.txt';
         const body = path ? read(path) : undefined;
         if (path === undefined || body === undefined) return next();
-        res.setHeader('Content-Type', extname(path) === '.md' || wantsMarkdown ? 'text/markdown; charset=utf-8' : 'text/plain; charset=utf-8');
+        res.setHeader(
+          'Content-Type',
+          extname(path) === '.md' || wantsMarkdown
+            ? 'text/markdown; charset=utf-8'
+            : 'text/plain; charset=utf-8',
+        );
         res.setHeader('Vary', 'Accept');
         res.end(body);
       });
@@ -39,7 +45,8 @@ export function catalogMarkdown(distDir: string): Plugin {
       for (const f of ['llms.txt', 'llms-full.txt', 'guide.md', 'tokens.md', 'DESIGN.md']) emit(f);
       for (const dir of ['components', 'roles', 'recipes']) {
         const full = join(distDir, dir);
-        if (existsSync(full)) for (const f of readdirSync(full).filter(n => n.endsWith('.md'))) emit(`${dir}/${f}`);
+        if (existsSync(full))
+          for (const f of readdirSync(full).filter((n) => n.endsWith('.md'))) emit(`${dir}/${f}`);
       }
     },
   };

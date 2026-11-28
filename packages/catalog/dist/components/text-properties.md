@@ -35,16 +35,56 @@ The default value is marked with *.
 - `commitMode`: `'live' | 'release'`, default `live`. live (default): values commit as they change. release: every numeric field uses the NumberField value model, and each continuous gesture commits once.
 - `defaultValue`: `TextPropertiesValue`, default `{"weight":"Semibold","size":28,"lineHeight":120,"letterSpacing":-2,"align":"left","valign":"middle","resize":"fixed","case":"none"}`. Uncontrolled initial properties.
 - `describedBy`: `Partial<Record<TextPropertiesField, string>>`. The id of your error or hint text for each field. Sets aria-describedby on the field input.
-- `disabled`: `boolean | Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>>`, default `false`. true disables every control; a record disables the named fields. The Details button is disabled only when disabled is true.
+- `disabled`: `| boolean
+    | Partial<
+        Record<
+          | 'weight'
+          | 'size'
+          | 'lineHeight'
+          | 'letterSpacing'
+          | 'italic'
+          | 'align'
+          | 'valign'
+          | 'resize'
+          | 'case',
+          boolean
+        >
+      >`, default `false`. true disables every control; a record disables the named fields. The Details button is disabled only when disabled is true.
 - `invalid`: `TextPropertiesFieldFlags`. Fields your code marks as invalid, for example after it rejects a commit, or a bound value that needs an explicit local edit. Sets aria-invalid="true", data-invalid and the danger edge on that field only. The draft and value stay. This is separate from the rejection the part tracks itself when onFieldCommit returns false.
 - `labels`: `TextPropertiesLabels`, required. Every text and accessible name; no English default. The example values: "Font weight", Size, "Line height", "Letter spacing", Align left, Align center, Align right, Justify, Top, Middle, Bottom, Fixed, Auto H, Auto W, Truncate, As typed, Uppercase, Lowercase, Title case with the samples Aa, AA, aa, Ab, Details, the notice "This text has N style runs. Changes apply to the whole layer." and Mixed.
 - `limits`: `Partial<Record<TextPropertiesDraftField, TextPropertiesLimit>>`. Per-field range and step from your code (for example, a size is 0 or more, and letter spacing steps 0.1). A typed value outside the range is a range error in release mode and is clamped on commit in live mode.
-- `mixed`: `Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>>`. Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed "mixed", selects as the select value) and never a substituted first value. A mixed weight shows the mixed text in the weight select; a mixed segment group has none selected (aria-checked false on every item).
+- `mixed`: `| Partial<
+        Record<
+          | 'weight'
+          | 'size'
+          | 'lineHeight'
+          | 'letterSpacing'
+          | 'italic'
+          | 'align'
+          | 'valign'
+          | 'resize'
+          | 'case',
+          boolean
+        >
+      >`. Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed "mixed", selects as the select value) and never a substituted first value. A mixed weight shows the mixed text in the weight select; a mixed segment group has none selected (aria-checked false on every item).
 - `noticeStatus`: `'warning' | 'neutral'`, default `warning`. Look of the style-runs notice: warning (default) or neutral.
-- `readOnly`: `Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>>`. Fields being written or held by another window.
+- `readOnly`: `| Partial<
+        Record<
+          | 'weight'
+          | 'size'
+          | 'lineHeight'
+          | 'letterSpacing'
+          | 'italic'
+          | 'align'
+          | 'valign'
+          | 'resize'
+          | 'case',
+          boolean
+        >
+      >`. Fields being written or held by another window.
 - `showDetails`: `boolean`, default `true`. true (default) shows the Details button. false hides it, so supply your own typography details trigger through children.
 - `styleRuns`: `number`, default `1`. Number of style runs in the layer; the notice is shown when it is greater than 1.
-- `units`: `{ lineHeight?: 'percent' | 'px' | undefined; letterSpacing?: 'percent' | 'px' | undefined }`. The unit of line height and letter spacing: the number is in that unit, and the suffix reads % or px. The host app stores pixels.
+- `units`: `| { lineHeight?: 'percent' | 'px' | undefined; letterSpacing?: 'percent' | 'px' | undefined }`. The unit of line height and letter spacing: the number is in that unit, and the suffix reads % or px. The host app stores pixels.
 - `value`: `TextPropertiesValue`. Controlled text properties. lineHeight and letterSpacing are percentages.
 - `weightOptions`: `{ value: string; label: string }[]`. Renders the weight as a Select over these options (role combobox, aria-label labels.weight). Choosing one raises onFieldCommit and onValueChange with the option value. Without it, the weight is a button that raises onWeightClick.
 
@@ -94,7 +134,7 @@ const labels: TextPropertiesLabels = {
   caseSamples: { none: 'Aa', upper: 'AA', lower: 'aa', title: 'Ab' },
   caseGroup: 'Letter case',
   details: 'Details',
-  notice: styleRuns => `This text has ${styleRuns} style runs. Changes apply to the whole layer.`,
+  notice: (styleRuns) => `This text has ${styleRuns} style runs. Changes apply to the whole layer.`,
   mixed: 'Mixed',
 };
 
@@ -119,7 +159,7 @@ const labels: TextPropertiesLabels = {
   caseSamples: { none: 'Aa', upper: 'AA', lower: 'aa', title: 'Ab' },
   caseGroup: 'Letter case',
   details: 'Details',
-  notice: styleRuns => `This text has ${styleRuns} style runs. Changes apply to the whole layer.`,
+  notice: (styleRuns) => `This text has ${styleRuns} style runs. Changes apply to the whole layer.`,
   mixed: 'Mixed',
 };
 

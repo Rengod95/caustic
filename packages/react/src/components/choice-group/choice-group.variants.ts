@@ -1,5 +1,11 @@
 import { cva } from 'class-variance-authority';
-import { gapClass, radiusClass, type Gap, type Variant, type Radius } from '../../lib/common-props.ts';
+import {
+  gapClass,
+  radiusClass,
+  type Gap,
+  type Variant,
+  type Radius,
+} from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // Choice group. A bare grid: the items are the visible boxes. layout (answer, card) sets the item skin, the gap and the
@@ -34,7 +40,14 @@ export const choiceGroupVariants: VariantFn<ChoiceGroupVariantAxes> = cva('grid 
       card: 'grid-cols-[repeat(auto-fit,minmax(min(100%,calc(var(--spacing)*180)),1fr))]',
       answer: '',
     },
-    columns: { auto: '', '1': 'grid-cols-1', '2': 'grid-cols-2', '3': 'grid-cols-3', '4': 'grid-cols-4', '5': 'grid-cols-5' },
+    columns: {
+      auto: '',
+      '1': 'grid-cols-1',
+      '2': 'grid-cols-2',
+      '3': 'grid-cols-3',
+      '4': 'grid-cols-4',
+      '5': 'grid-cols-5',
+    },
     // Space between items (the gap axis). auto is the layout's own gap below.
     gap: gapClass,
   },
@@ -47,7 +60,9 @@ export const choiceGroupVariants: VariantFn<ChoiceGroupVariantAxes> = cva('grid 
 
 // The question: the voice serif, 4px more under it than between the items, so the items group under it (10px question
 // to the first answer against 6px between answers). It spans every column.
-export const choiceGroupQuestionVariants: StaticVariantFn = cva('col-span-full mb-4 font-ui text-prose text-text');
+export const choiceGroupQuestionVariants: StaticVariantFn = cva(
+  'col-span-full mb-4 font-ui text-prose text-text',
+);
 
 type ChoiceGroupCardVariantAxes = {
   variant?: Variant;
@@ -86,7 +101,8 @@ export const choiceGroupCardVariants: VariantFn<ChoiceGroupCardVariantAxes> = cv
       radius: radiusClass,
       selection: {
         // The unchosen hover overlay (every variant) and the ink of a chosen card.
-        invert: 'data-[state=unchecked]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))] data-[state=checked]:not-disabled:bg-surface-inverse data-[state=checked]:not-disabled:text-text-inverse data-[state=checked]:not-disabled:inset-ring-transparent',
+        invert:
+          'data-[state=unchecked]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))] data-[state=checked]:not-disabled:bg-surface-inverse data-[state=checked]:not-disabled:text-text-inverse data-[state=checked]:not-disabled:inset-ring-transparent',
         // The chosen card keeps its text and takes the fill-selected wash and a 1px inside edge one step stronger.
         tint: 'data-[state=checked]:not-disabled:text-text data-[state=checked]:not-disabled:inset-ring data-[state=checked]:not-disabled:bg-fill-selected data-[state=checked]:not-disabled:inset-ring-border-strong',
       },
@@ -94,22 +110,46 @@ export const choiceGroupCardVariants: VariantFn<ChoiceGroupCardVariantAxes> = cv
     compoundVariants: [
       // Tint, unchosen hover: the fill-hover overlay on the faces; an outline card keeps its face and steps its edge. The
       // base lays an unconditional hover overlay, so the outline turns the background image off for the unchosen state.
-      { selection: 'tint', variant: ['solid', 'subtle', 'soft', 'ghost'], className: 'data-[state=unchecked]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]' },
-      { selection: 'tint', variant: 'outline', className: 'data-[state=unchecked]:not-disabled:hover:bg-none data-[state=unchecked]:not-disabled:hover:shadow-edge-strong' },
+      {
+        selection: 'tint',
+        variant: ['solid', 'subtle', 'soft', 'ghost'],
+        className:
+          'data-[state=unchecked]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
+      },
+      {
+        selection: 'tint',
+        variant: 'outline',
+        className:
+          'data-[state=unchecked]:not-disabled:hover:bg-none data-[state=unchecked]:not-disabled:hover:shadow-edge-strong',
+      },
     ],
     defaultVariants: { variant: 'outline', size: 'md', radius: 'md', selection: 'invert' },
   },
 );
 
-type ChoiceGroupCardTitleVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; selection?: 'invert' | 'tint' };
+type ChoiceGroupCardTitleVariantAxes = {
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  selection?: 'invert' | 'tint';
+};
 
-export const choiceGroupCardTitleVariants: VariantFn<ChoiceGroupCardTitleVariantAxes> = cva('col-start-1 row-start-1 font-semibold text-text', {
-  variants: {
-    size: { xs: 'text-small font-medium', sm: 'text-body', md: 'text-body font-medium', lg: 'text-title-sm' },
-    selection: { invert: 'group-data-[state=checked]/choice:group-enabled/choice:text-text-inverse', tint: '' },
+export const choiceGroupCardTitleVariants: VariantFn<ChoiceGroupCardTitleVariantAxes> = cva(
+  'col-start-1 row-start-1 font-semibold text-text',
+  {
+    variants: {
+      size: {
+        xs: 'text-small font-medium',
+        sm: 'text-body',
+        md: 'text-body font-medium',
+        lg: 'text-title-sm',
+      },
+      selection: {
+        invert: 'group-data-[state=checked]/choice:group-enabled/choice:text-text-inverse',
+        tint: '',
+      },
+    },
+    defaultVariants: { size: 'md', selection: 'invert' },
   },
-  defaultVariants: { size: 'md', selection: 'invert' },
-});
+);
 
 type ChoiceGroupCardIndicatorVariantAxes = { selection?: 'invert' | 'tint' };
 
@@ -130,7 +170,8 @@ export const choiceGroupCardIndicatorVariants: VariantFn<ChoiceGroupCardIndicato
   {
     variants: {
       selection: {
-        invert: 'group-data-[state=checked]/choice:bg-text-inverse group-data-[state=checked]/choice:text-surface-inverse',
+        invert:
+          'group-data-[state=checked]/choice:bg-text-inverse group-data-[state=checked]/choice:text-surface-inverse',
         tint: 'group-data-[state=checked]/choice:bg-surface-inverse group-data-[state=checked]/choice:text-text-inverse',
       },
     },
@@ -147,32 +188,52 @@ type ChoiceGroupCardDescriptionVariantAxes = {
 // 4px after it, so the digits line up from card to card and the unit stays attached to the number. Under invert the
 // chosen text is the inverted paper (the secondary lines at 75%); under tint it keeps its colour.
 // The description is text-small (12px), text-body (13px) on the large card.
-export const choiceGroupCardDescriptionVariants: VariantFn<ChoiceGroupCardDescriptionVariantAxes> = cva('col-start-1 font-normal text-text-tertiary', {
-  variants: {
-    size: { xs: 'text-small', sm: 'text-small', md: 'text-small', lg: 'text-body' },
-    selection: { invert: 'group-data-[state=checked]/choice:group-enabled/choice:text-text-inverse-secondary', tint: '' },
-  },
-  defaultVariants: { size: 'md', selection: 'invert' },
-});
+export const choiceGroupCardDescriptionVariants: VariantFn<ChoiceGroupCardDescriptionVariantAxes> =
+  cva('col-start-1 font-normal text-text-tertiary', {
+    variants: {
+      size: { xs: 'text-small', sm: 'text-small', md: 'text-small', lg: 'text-body' },
+      selection: {
+        invert:
+          'group-data-[state=checked]/choice:group-enabled/choice:text-text-inverse-secondary',
+        tint: '',
+      },
+    },
+    defaultVariants: { size: 'md', selection: 'invert' },
+  });
 type ChoiceGroupPriceVariantAxes = { selection?: 'invert' | 'tint' };
 
-export const choiceGroupPriceVariants: VariantFn<ChoiceGroupPriceVariantAxes> = cva('col-span-full mt-6 text-title-lg tabular-nums text-text', {
-  variants: {
-    selection: { invert: 'group-data-[state=checked]/choice:group-enabled/choice:text-text-inverse', tint: '' },
+export const choiceGroupPriceVariants: VariantFn<ChoiceGroupPriceVariantAxes> = cva(
+  'col-span-full mt-6 text-title-lg tabular-nums text-text',
+  {
+    variants: {
+      selection: {
+        invert: 'group-data-[state=checked]/choice:group-enabled/choice:text-text-inverse',
+        tint: '',
+      },
+    },
+    defaultVariants: { selection: 'invert' },
   },
-  defaultVariants: { selection: 'invert' },
-});
+);
 type ChoiceGroupPriceUnitVariantAxes = { selection?: 'invert' | 'tint' };
 
-export const choiceGroupPriceUnitVariants: VariantFn<ChoiceGroupPriceUnitVariantAxes> = cva('ms-4 text-caption text-text-tertiary', {
-  variants: {
-    selection: { invert: 'group-data-[state=checked]/choice:group-enabled/choice:text-text-inverse-secondary', tint: '' },
+export const choiceGroupPriceUnitVariants: VariantFn<ChoiceGroupPriceUnitVariantAxes> = cva(
+  'ms-4 text-caption text-text-tertiary',
+  {
+    variants: {
+      selection: {
+        invert:
+          'group-data-[state=checked]/choice:group-enabled/choice:text-text-inverse-secondary',
+        tint: '',
+      },
+    },
+    defaultVariants: { selection: 'invert' },
   },
-  defaultVariants: { selection: 'invert' },
-});
+);
 
 /** Decorative glyph beside a card title. */
-export const choiceGroupIconVariants: StaticVariantFn = cva('inline-grid size-check place-items-center text-text [&_svg]:size-full');
+export const choiceGroupIconVariants: StaticVariantFn = cva(
+  'inline-grid size-check place-items-center text-text [&_svg]:size-full',
+);
 
 type ChoiceGroupAnswerVariantAxes = {
   variant?: Variant;
@@ -200,47 +261,64 @@ export const choiceGroupAnswerVariants: VariantFn<ChoiceGroupAnswerVariantAxes> 
         subtle: 'bg-surface-muted inset-ring inset-ring-border',
         soft: 'bg-surface-muted',
         // The hairline steps to border-strong on hover, so the hovered row reads raised, not faded.
-        outline: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)] data-[state=unchecked]:not-disabled:hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]',
+        outline:
+          'shadow-[inset_0_0_0_1px_var(--cs-color-border)] data-[state=unchecked]:not-disabled:hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]',
         ghost: 'bg-transparent',
       },
-      size: { xs: 'p-6 text-caption', sm: 'p-8 text-small font-medium', md: 'p-10 text-body', lg: 'p-12 text-body font-medium' },
+      size: {
+        xs: 'p-6 text-caption',
+        sm: 'p-8 text-small font-medium',
+        md: 'p-10 text-body',
+        lg: 'p-12 text-body font-medium',
+      },
       radius: radiusClass,
       selection: {
         // The unchosen hover overlay (every variant) and the ink of a chosen row.
-        invert: 'data-[state=unchecked]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))] data-[state=checked]:not-disabled:bg-surface-inverse data-[state=checked]:not-disabled:text-text-inverse data-[state=checked]:not-disabled:inset-ring-transparent',
+        invert:
+          'data-[state=unchecked]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))] data-[state=checked]:not-disabled:bg-surface-inverse data-[state=checked]:not-disabled:text-text-inverse data-[state=checked]:not-disabled:inset-ring-transparent',
         // The chosen row takes the fill-selected wash and a 1px inside edge one step stronger. Its text keeps its colour.
         tint: 'data-[state=checked]:not-disabled:inset-ring data-[state=checked]:not-disabled:bg-fill-selected data-[state=checked]:not-disabled:inset-ring-border-strong',
       },
     },
     compoundVariants: [
       // Tint, unchosen hover: the fill-hover overlay on the faces; an outline row keeps its face and steps its edge (variant outline).
-      { selection: 'tint', variant: ['solid', 'subtle', 'soft', 'ghost'], className: 'data-[state=unchecked]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]' },
+      {
+        selection: 'tint',
+        variant: ['solid', 'subtle', 'soft', 'ghost'],
+        className:
+          'data-[state=unchecked]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
+      },
     ],
     defaultVariants: { variant: 'outline', size: 'md', radius: 'md', selection: 'invert' },
   },
 );
 
-type ChoiceGroupAnswerIndicatorVariantAxes = { type?: 'single' | 'multiple'; selection?: 'invert' | 'tint' };
+type ChoiceGroupAnswerIndicatorVariantAxes = {
+  type?: 'single' | 'multiple';
+  selection?: 'invert' | 'tint';
+};
 
 // The mark of a row: a disc (single) or a rounded square (multiple) with its dot or check in currentColor. Chosen, it is
 // paper with an ink dot under invert, and an ink disc with a paper dot under tint.
-export const choiceGroupAnswerIndicatorVariants: VariantFn<ChoiceGroupAnswerIndicatorVariantAxes> = cva(
-  [
-    'pointer-events-none inline-grid size-check shrink-0 place-items-center bg-surface text-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] group-data-[state=checked]:shadow-none transition-control',
-    'group-disabled:bg-surface-muted group-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] group-disabled:text-text-disabled',
-    'group-data-[state=checked]:group-disabled:bg-surface-muted group-data-[state=checked]:group-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
-  ],
-  {
-    variants: {
-      type: { single: 'rounded-full', multiple: 'rounded-sm' },
-      selection: {
-        invert: 'group-data-[state=checked]:bg-text-inverse group-data-[state=checked]:text-surface-inverse',
-        tint: 'group-data-[state=checked]:bg-surface-inverse group-data-[state=checked]:text-text-inverse',
+export const choiceGroupAnswerIndicatorVariants: VariantFn<ChoiceGroupAnswerIndicatorVariantAxes> =
+  cva(
+    [
+      'pointer-events-none inline-grid size-check shrink-0 place-items-center bg-surface text-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] group-data-[state=checked]:shadow-none transition-control',
+      'group-disabled:bg-surface-muted group-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] group-disabled:text-text-disabled',
+      'group-data-[state=checked]:group-disabled:bg-surface-muted group-data-[state=checked]:group-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+    ],
+    {
+      variants: {
+        type: { single: 'rounded-full', multiple: 'rounded-sm' },
+        selection: {
+          invert:
+            'group-data-[state=checked]:bg-text-inverse group-data-[state=checked]:text-surface-inverse',
+          tint: 'group-data-[state=checked]:bg-surface-inverse group-data-[state=checked]:text-text-inverse',
+        },
       },
+      defaultVariants: { type: 'single', selection: 'invert' },
     },
-    defaultVariants: { type: 'single', selection: 'invert' },
-  },
-);
+  );
 
 type ChoiceGroupAnswerDescriptionVariantAxes = {
   size?: 'xs' | 'sm' | 'md' | 'lg';
@@ -249,16 +327,17 @@ type ChoiceGroupAnswerDescriptionVariantAxes = {
 
 // The description sits inside the title block, 4px under the label, so it aligns with the label. Under invert a chosen
 // description is the inverted paper at 75%; under tint it keeps its colour. xs and sm are caption, md and lg are small.
-export const choiceGroupAnswerDescriptionVariants: VariantFn<ChoiceGroupAnswerDescriptionVariantAxes> = cva(
-  'block pt-4 font-normal text-text-tertiary group-disabled:text-text-disabled group-data-[state=checked]:group-disabled:text-text-disabled',
-  {
-    variants: {
-      size: { xs: 'text-caption', sm: 'text-caption', md: 'text-small', lg: 'text-small' },
-      selection: { invert: 'group-data-[state=checked]:text-text-inverse-secondary', tint: '' },
+export const choiceGroupAnswerDescriptionVariants: VariantFn<ChoiceGroupAnswerDescriptionVariantAxes> =
+  cva(
+    'block pt-4 font-normal text-text-tertiary group-disabled:text-text-disabled group-data-[state=checked]:group-disabled:text-text-disabled',
+    {
+      variants: {
+        size: { xs: 'text-caption', sm: 'text-caption', md: 'text-small', lg: 'text-small' },
+        selection: { invert: 'group-data-[state=checked]:text-text-inverse-secondary', tint: '' },
+      },
+      defaultVariants: { size: 'md', selection: 'invert' },
     },
-    defaultVariants: { size: 'md', selection: 'invert' },
-  },
-);
+  );
 
 /** The layout values of the group: answer rows (the default) or whole-card options. */
 export type ChoiceLayout = 'answer' | 'card';

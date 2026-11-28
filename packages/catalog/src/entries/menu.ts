@@ -2,7 +2,8 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'menu',
-  intent: 'A floating list of actions and choices opened from a button, with icons, shortcuts and groups.',
+  intent:
+    'A floating list of actions and choices opened from a button, with icons, shortcuts and groups.',
   roles: ['overlay.anchored', 'action.secondary'],
   alsoFits: ['input.pick', 'choice.single'],
   placement: ['overlay', 'toolbar', 'titlebar', 'card'],
@@ -13,9 +14,7 @@ export const entry: CatalogEntryInput = defineEntry({
     { id: 'combobox', when: 'the list is long enough that people need to search it' },
     { id: 'popover', when: 'the floating panel holds controls rather than a list' },
   ],
-  guidance: [
-    'Destructive items sit last, below a separator, and name the outcome (Delete theme).',
-  ],
+  guidance: ['Destructive items sit last, below a separator, and name the outcome (Delete theme).'],
   category: 'overlay',
   keyboard: {
     ArrowDown: 'highlight the next item (wraps)',
@@ -53,11 +52,14 @@ export const entry: CatalogEntryInput = defineEntry({
     size: 'The option row scale on every MenuItem (shared with Select and Combobox): xs 32 (default), sm 36, md 40, lg 44; padding 8 / 10 / 12 / 12, gap 8 / 8 / 10 / 10, body text.',
     open: 'Controlled open state.',
     defaultOpen: 'Uncontrolled initial state.',
-    trigger: 'Element that opens the menu (rendered with asChild). A field-looking trigger is a PickerTrigger.',
+    trigger:
+      'Element that opens the menu (rendered with asChild). A field-looking trigger is a PickerTrigger.',
     side: 'Side of the trigger. Flips when there is no room.',
     align: 'Alignment against the trigger.',
-    inline: 'Render the surface in place, open, without portal, positioning or dismissal on outside press. For documentation pages.',
-    selected: 'MenuItem prop. Marks the chosen item (fill-selected, text colours kept, trailing check); sets aria-checked inside a radio group.',
+    inline:
+      'Render the surface in place, open, without portal, positioning or dismissal on outside press. For documentation pages.',
+    selected:
+      'MenuItem prop. Marks the chosen item (fill-selected, text colours kept, trailing check); sets aria-checked inside a radio group.',
     disabled: 'MenuItem prop. Not activatable; label, icon and end in disabled text colour.',
     icon: 'MenuItem prop. Leading icon or swatch.',
     end: 'MenuItem prop. Trailing meta text or Kbd chord.',
@@ -67,7 +69,8 @@ export const entry: CatalogEntryInput = defineEntry({
     onSelect: 'an item is activated by pointer, Enter or Space (MenuItem prop)',
   },
   variants: {
-    variant: 'Surface emphasis. solid (default) = raised fill with the shadow; subtle = the soft wash with a 1px inside edge in the tone (neutral: border); soft = the tone wash; outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating surface is never see-through).',
+    variant:
+      'Surface emphasis. solid (default) = raised fill with the shadow; subtle = the soft wash with a 1px inside edge in the tone (neutral: border); soft = the tone wash; outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating surface is never see-through).',
     radius: 'Corner radius of the surface. Default md (14). Items keep md.',
     shadow: 'Elevation of the surface. Default md; none = flat. A ghost menu defaults to none.',
   },

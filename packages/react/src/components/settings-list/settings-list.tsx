@@ -4,11 +4,32 @@ import { CircleCheck, Info, TriangleAlert } from '../../icons/index.ts';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Gap, Variant } from '../../lib/common-props.ts';
 import {
-  settingsListDescriptionVariants, settingsListEndVariants, settingsListHeaderVariants, settingsListSectionVariants, settingsListSurfaceVariants,
-  settingsListTitleRowVariants, settingsListTitleVariants, settingsNoteActionVariants, settingsNoteIconVariants, settingsNoteTextVariants,
-  settingsNoteVariants, settingsRowBadgesVariants, settingsRowControlVariants, settingsRowDescriptionVariants, settingsRowEndVariants,
-  settingsRowInfoVariants, settingsRowLabelGroupVariants, settingsRowLabelTextVariants, settingsRowLabelVariants, settingsRowLeadVariants,
-  settingsRowLineVariants, settingsRowMainVariants, settingsRowNotesVariants, settingsRowVariants, type SettingsNoteStatus, type SettingsSize,
+  settingsListDescriptionVariants,
+  settingsListEndVariants,
+  settingsListHeaderVariants,
+  settingsListSectionVariants,
+  settingsListSurfaceVariants,
+  settingsListTitleRowVariants,
+  settingsListTitleVariants,
+  settingsNoteActionVariants,
+  settingsNoteIconVariants,
+  settingsNoteTextVariants,
+  settingsNoteVariants,
+  settingsRowBadgesVariants,
+  settingsRowControlVariants,
+  settingsRowDescriptionVariants,
+  settingsRowEndVariants,
+  settingsRowInfoVariants,
+  settingsRowLabelGroupVariants,
+  settingsRowLabelTextVariants,
+  settingsRowLabelVariants,
+  settingsRowLeadVariants,
+  settingsRowLineVariants,
+  settingsRowMainVariants,
+  settingsRowNotesVariants,
+  settingsRowVariants,
+  type SettingsNoteStatus,
+  type SettingsSize,
 } from './settings-list.variants.ts';
 
 export type { SettingsNoteStatus, SettingsSize } from './settings-list.variants.ts';
@@ -47,7 +68,18 @@ export interface SettingsListProps extends Omit<ComponentProps<'section'>, 'titl
  * The surface draws the face and edge of its variant.
  */
 export function SettingsList({
-  title, headingLevel = 2, description, end, label, variant, radius, gap, size, className, children, ...props
+  title,
+  headingLevel = 2,
+  description,
+  end,
+  label,
+  variant,
+  radius,
+  gap,
+  size,
+  className,
+  children,
+  ...props
 }: SettingsListProps): ReactNode {
   const titleId = useId();
   const hasTitle = present(title);
@@ -69,15 +101,28 @@ export function SettingsList({
           {hasTitle || hasEnd ? (
             <div data-slot="settings-list-title-row" className={settingsListTitleRowVariants()}>
               {hasTitle ? (
-                <Heading id={titleId} data-slot="settings-list-title" className={settingsListTitleVariants()}>
+                <Heading
+                  id={titleId}
+                  data-slot="settings-list-title"
+                  className={settingsListTitleVariants()}
+                >
                   {title}
                 </Heading>
               ) : null}
-              {hasEnd ? <div data-slot="settings-list-end" className={settingsListEndVariants()}>{end}</div> : null}
+              {hasEnd ? (
+                <div data-slot="settings-list-end" className={settingsListEndVariants()}>
+                  {end}
+                </div>
+              ) : null}
             </div>
           ) : null}
           {hasDescription ? (
-            <div data-slot="settings-list-description" className={settingsListDescriptionVariants()}>{description}</div>
+            <div
+              data-slot="settings-list-description"
+              className={settingsListDescriptionVariants()}
+            >
+              {description}
+            </div>
           ) : null}
         </div>
       ) : null}
@@ -122,7 +167,20 @@ export interface SettingsRowProps extends Omit<ComponentProps<'div'>, 'children'
  * One setting: a label with its description, and the control. The hover and focus-within band covers the whole row.
  */
 export function SettingsRow({
-  label, labelId, info, badges, description, children, lead, notes, layout = 'inline', size, disabled = false, group = false, className, ...props
+  label,
+  labelId,
+  info,
+  badges,
+  description,
+  children,
+  lead,
+  notes,
+  layout = 'inline',
+  size,
+  disabled = false,
+  group = false,
+  className,
+  ...props
 }: SettingsRowProps): ReactNode {
   const listSize = useContext(SettingsSizeContext);
   const rowSize: SettingsSize = size ?? listSize ?? 'md';
@@ -130,9 +188,15 @@ export function SettingsRow({
   const hasControl = present(children);
   const hasLead = present(lead);
   const control = hasControl ? (
-    <div data-slot="settings-list-row-control" className={settingsRowControlVariants({ layout })}>{children}</div>
+    <div data-slot="settings-list-row-control" className={settingsRowControlVariants({ layout })}>
+      {children}
+    </div>
   ) : null;
-  const leadNode = hasLead ? <div data-slot="settings-list-row-lead" className={settingsRowLeadVariants()}>{lead}</div> : null;
+  const leadNode = hasLead ? (
+    <div data-slot="settings-list-row-lead" className={settingsRowLeadVariants()}>
+      {lead}
+    </div>
+  ) : null;
   return (
     <div
       {...props}
@@ -141,21 +205,42 @@ export function SettingsRow({
       role={group ? 'group' : undefined}
       aria-labelledby={group ? labelId : undefined}
       aria-disabled={disabled ? true : undefined}
-      className={cn(settingsRowVariants({ size: rowSize, layout, interactive: !disabled }), className)}
+      className={cn(
+        settingsRowVariants({ size: rowSize, layout, interactive: !disabled }),
+        className,
+      )}
     >
-      <div data-slot="settings-list-row-main" className={settingsRowMainVariants({ size: rowSize })}>
+      <div
+        data-slot="settings-list-row-main"
+        className={settingsRowMainVariants({ size: rowSize })}
+      >
         <div data-slot="settings-list-row-label" className={settingsRowLabelVariants()}>
           <div className={settingsRowLineVariants()}>
             <span className={settingsRowLabelGroupVariants()}>
-              <span id={labelId} data-slot="settings-list-row-label-text" className={settingsRowLabelTextVariants({ disabled })}>
+              <span
+                id={labelId}
+                data-slot="settings-list-row-label-text"
+                className={settingsRowLabelTextVariants({ disabled })}
+              >
                 {label}
               </span>
-              {present(info) ? <span data-slot="settings-list-row-info" className={settingsRowInfoVariants()}>{info}</span> : null}
+              {present(info) ? (
+                <span data-slot="settings-list-row-info" className={settingsRowInfoVariants()}>
+                  {info}
+                </span>
+              ) : null}
             </span>
-            {present(badges) ? <span data-slot="settings-list-row-badges" className={settingsRowBadgesVariants()}>{badges}</span> : null}
+            {present(badges) ? (
+              <span data-slot="settings-list-row-badges" className={settingsRowBadgesVariants()}>
+                {badges}
+              </span>
+            ) : null}
           </div>
           {present(description) ? (
-            <div data-slot="settings-list-row-description" className={settingsRowDescriptionVariants({ size: rowSize, disabled })}>
+            <div
+              data-slot="settings-list-row-description"
+              className={settingsRowDescriptionVariants({ size: rowSize, disabled })}
+            >
               {description}
             </div>
           ) : null}
@@ -170,7 +255,11 @@ export function SettingsRow({
         ) : null}
       </div>
       {stacked ? control : null}
-      {present(notes) ? <div data-slot="settings-list-row-notes" className={settingsRowNotesVariants()}>{notes}</div> : null}
+      {present(notes) ? (
+        <div data-slot="settings-list-row-notes" className={settingsRowNotesVariants()}>
+          {notes}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -196,16 +285,35 @@ const noteIcon: Record<SettingsNoteStatus, ReactNode> = {
  * A status note under a row, for a warning or an error about that row. Its size follows the row's type; it has no size or
  * variant axis, so it does not shift off the row text.
  */
-export function SettingsNote({ status = 'warning', children, actions, className, ...props }: SettingsNoteProps): ReactNode {
+export function SettingsNote({
+  status = 'warning',
+  children,
+  actions,
+  className,
+  ...props
+}: SettingsNoteProps): ReactNode {
   return (
-    <div {...props} role="note" data-slot="settings-list-note" className={cn(settingsNoteVariants(), className)}>
+    <div
+      {...props}
+      role="note"
+      data-slot="settings-list-note"
+      className={cn(settingsNoteVariants(), className)}
+    >
       <div className={settingsNoteTextVariants()}>
-        <span data-slot="settings-list-note-icon" aria-hidden="true" className={settingsNoteIconVariants({ status })}>
+        <span
+          data-slot="settings-list-note-icon"
+          aria-hidden="true"
+          className={settingsNoteIconVariants({ status })}
+        >
           {noteIcon[status]}
         </span>
         <span className="min-w-0 text-text-secondary">{children}</span>
       </div>
-      {present(actions) ? <div data-slot="settings-list-note-actions" className={settingsNoteActionVariants()}>{actions}</div> : null}
+      {present(actions) ? (
+        <div data-slot="settings-list-note-actions" className={settingsNoteActionVariants()}>
+          {actions}
+        </div>
+      ) : null}
     </div>
   );
 }

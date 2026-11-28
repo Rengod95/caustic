@@ -31,7 +31,9 @@ export interface ToastItem extends ToastOptions {
  */
 function exitMs(): number {
   if (typeof document === 'undefined') return 180;
-  const raw = getComputedStyle(document.documentElement).getPropertyValue('--cs-duration-swift').trim();
+  const raw = getComputedStyle(document.documentElement)
+    .getPropertyValue('--cs-duration-swift')
+    .trim();
   const value = Number.parseFloat(raw);
   const ms = raw.endsWith('s') && !raw.endsWith('ms') ? value * 1000 : value;
   return Number.isFinite(ms) ? ms : 180;
@@ -43,10 +45,15 @@ const listeners = new Set<() => void>();
 
 function emit(next: ToastItem[]) {
   items = next;
-  listeners.forEach(l => l());
+  listeners.forEach((l) => l());
 }
 
-export const subscribe = (l: () => void): () => void => { listeners.add(l); return () => { listeners.delete(l); }; };
+export const subscribe = (l: () => void): (() => void) => {
+  listeners.add(l);
+  return () => {
+    listeners.delete(l);
+  };
+};
 export const getSnapshot = (): ToastItem[] => items;
 const empty: ToastItem[] = [];
 export const getServerSnapshot = (): ToastItem[] => empty;
@@ -61,11 +68,11 @@ export function toast(options: ToastOptions): number {
 /** The static part of toast: closes one toast (or all of them) with the exit animation. */
 export namespace toast {
   export const dismiss = (id?: number): void => {
-    const closing = items.filter(i => i.open && (id === undefined || i.id === id));
+    const closing = items.filter((i) => i.open && (id === undefined || i.id === id));
     if (!closing.length) return;
-    const ids = new Set(closing.map(i => i.id));
-    emit(items.map(i => (ids.has(i.id) ? { ...i, open: false } : i)));
-    closing.forEach(i => i.onDismiss?.());
-    setTimeout(() => emit(items.filter(i => !ids.has(i.id))), exitMs());
+    const ids = new Set(closing.map((i) => i.id));
+    emit(items.map((i) => (ids.has(i.id) ? { ...i, open: false } : i)));
+    closing.forEach((i) => i.onDismiss?.());
+    setTimeout(() => emit(items.filter((i) => !ids.has(i.id))), exitMs());
   };
 }

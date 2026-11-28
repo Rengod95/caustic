@@ -79,8 +79,16 @@ Anchored:
 <div className="flex items-start gap-24">
   <div className="grid justify-items-start gap-10">
     <Popover
-      inline title="Spacing" showClose closeLabel="Close"
-      anchor={<Button variant="outline" size="sm"><SlidersHorizontal />Spacing</Button>}
+      inline
+      title="Spacing"
+      showClose
+      closeLabel="Close"
+      anchor={
+        <Button variant="outline" size="sm">
+          <SlidersHorizontal />
+          Spacing
+        </Button>
+      }
     >
       <div className="grid grid-cols-2 gap-6">
         <NumberField label="Gap" defaultValue={12} aria-label="Gap" />
@@ -88,7 +96,9 @@ Anchored:
       </div>
       <div className="flex items-center justify-between gap-8">
         <span className="text-body text-text-tertiary">Bound to space/3</span>
-        <Button variant="ghost" size="xs">Detach</Button>
+        <Button variant="ghost" size="xs">
+          Detach
+        </Button>
       </div>
     </Popover>
   </div>

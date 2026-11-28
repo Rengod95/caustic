@@ -63,13 +63,21 @@ async function withTimeout<T>(ms: number, what: string, work: () => Promise<T>):
 
 /** Runs in the page: the fractional opacities of the elements under body, joined into one string. */
 function fractionalOpacities(): string {
-  return [...document.querySelectorAll('body *')].map(el => getComputedStyle(el).opacity).filter(value => value !== '1' && value !== '0').join(',');
+  return [...document.querySelectorAll('body *')]
+    .map((el) => getComputedStyle(el).opacity)
+    .filter((value) => value !== '1' && value !== '0')
+    .join(',');
 }
 
 /** One step of settle: waits 40 ms, samples again, and goes on until three samples in a row match or 40 steps have passed. */
-async function settleFrom(page: Page, previous: string, steady: number, frame: number): Promise<void> {
+async function settleFrom(
+  page: Page,
+  previous: string,
+  steady: number,
+  frame: number,
+): Promise<void> {
   if (frame >= 40 || steady >= 3) return;
-  await new Promise(resolve => setTimeout(resolve, 40));
+  await new Promise((resolve) => setTimeout(resolve, 40));
   const current = await page.evaluate(fractionalOpacities);
   await settleFrom(page, current, current === previous ? steady + 1 : 0, frame + 1);
 }
@@ -95,36 +103,66 @@ async function scan(page: Page): Promise<PageViolation[]> {
         'landmark-no-duplicate-contentinfo': { enabled: false },
       },
     });
-    return result.violations.map(violation => ({
+    return result.violations.map((violation) => ({
       rule: violation.id,
       help: violation.help,
-      nodes: violation.nodes.map(node => {
+      nodes: violation.nodes.map((node) => {
         const only = node.target.length === 1 ? node.target[0] : undefined;
-        const slot = violation.id === 'color-contrast' && typeof only === 'string'
-          ? (document.querySelector(only)?.closest('[data-slot]')?.getAttribute('data-slot') ?? null)
-          : null;
-        return { target: node.target.map(part => (Array.isArray(part) ? part.join(' ') : part)).join(' '), slot };
+        const slot =
+          violation.id === 'color-contrast' && typeof only === 'string'
+            ? (document.querySelector(only)?.closest('[data-slot]')?.getAttribute('data-slot') ??
+              null)
+            : null;
+        return {
+          target: node.target
+            .map((part) => (Array.isArray(part) ? part.join(' ') : part))
+            .join(' '),
+          slot,
+        };
       }),
     }));
   });
 }
 
-function rowFor(id: string, theme: Theme, where: string, violation: PageViolation, waived: string[]): Row {
+function rowFor(
+  id: string,
+  theme: Theme,
+  where: string,
+  violation: PageViolation,
+  waived: string[],
+): Row {
   const nodes = violation.nodes;
-  const open = nodes.filter(node => !(violation.rule === 'color-contrast' && node.slot !== null && waived.includes(node.slot)));
-  const status: Status = knownRules(id).includes(violation.rule) ? 'known' : open.length > 0 ? 'blocking' : 'waived';
+  const open = nodes.filter(
+    (node) =>
+      !(violation.rule === 'color-contrast' && node.slot !== null && waived.includes(node.slot)),
+  );
+  const status: Status = knownRules(id).includes(violation.rule)
+    ? 'known'
+    : open.length > 0
+      ? 'blocking'
+      : 'waived';
   const first = open[0] ?? nodes[0];
   return { id, theme, where, rule: violation.rule, status, target: first?.target ?? '' };
 }
 
 /** Renders one case of a fixture on the page and scans it. A case that fails or hangs becomes one error row. */
-async function scanCase(page: Page, id: string, theme: Theme, where: string, waived: string[]): Promise<Row[]> {
+async function scanCase(
+  page: Page,
+  id: string,
+  theme: Theme,
+  where: string,
+  waived: string[],
+): Promise<Row[]> {
   try {
-    const violations = await withTimeout(RENDER_LIMIT_MS, `render and scan of ${where}`, async () => {
-      await renderFixture(page, id, { ex: where === 'default' ? undefined : where });
-      return scan(page);
-    });
-    return violations.map(violation => rowFor(id, theme, where, violation, waived));
+    const violations = await withTimeout(
+      RENDER_LIMIT_MS,
+      `render and scan of ${where}`,
+      async () => {
+        await renderFixture(page, id, { ex: where === 'default' ? undefined : where });
+        return scan(page);
+      },
+    );
+    return violations.map((violation) => rowFor(id, theme, where, violation, waived));
   } catch (error) {
     return [errorRow(id, theme, where, error)];
   }
@@ -136,7 +174,10 @@ function errorRow(id: string, theme: Theme, where: string, error: unknown): Row 
 
 /** One line per warning: the boilerplate advice after the first sentence is dropped so the offending prop name stays in view. */
 function compactWarning(text: string): string {
-  const line = (text.split('\n')[0] ?? '').replace(/ If you intentionally want it to appear.*$/, '');
+  const line = (text.split('\n')[0] ?? '').replace(
+    / If you intentionally want it to appear.*$/,
+    '',
+  );
   const arg = text.split('\n')[1] ?? '';
   return arg === '' ? line : `${line} ${arg}`;
 }
@@ -146,12 +187,27 @@ function printTable(rows: Row[]): void {
     console.log('axe: no violations');
     return;
   }
-  const count = (status: Status) => rows.filter(row => row.status === status).length;
+  const count = (status: Status) => rows.filter((row) => row.status === status).length;
   const header = ['id', 'theme', 'where', 'rule', 'status', 'first target'];
-  const body = rows.map(row => [row.id, row.theme, row.where, row.rule, row.status, row.target.slice(0, 90)]);
-  const widths = header.map((title, column) => Math.max(title.length, ...body.map(line => (line[column] ?? '').length)));
-  const line = (cells: string[]) => cells.map((cell, column) => cell.padEnd(widths[column] ?? 0)).join('  ').trimEnd();
-  console.log(`axe: ${rows.length} rows (blocking ${count('blocking')}, error ${count('error')}, known ${count('known')}, waived ${count('waived')})`);
+  const body = rows.map((row) => [
+    row.id,
+    row.theme,
+    row.where,
+    row.rule,
+    row.status,
+    row.target.slice(0, 90),
+  ]);
+  const widths = header.map((title, column) =>
+    Math.max(title.length, ...body.map((line) => (line[column] ?? '').length)),
+  );
+  const line = (cells: string[]) =>
+    cells
+      .map((cell, column) => cell.padEnd(widths[column] ?? 0))
+      .join('  ')
+      .trimEnd();
+  console.log(
+    `axe: ${rows.length} rows (blocking ${count('blocking')}, error ${count('error')}, known ${count('known')}, waived ${count('waived')})`,
+  );
   console.log(line(header));
   for (const cells of body) console.log(line(cells));
 }
@@ -173,7 +229,11 @@ void describe('axe', () => {
 
   async function runSweep(theme: Theme): Promise<Row[]> {
     // One fixture that hangs or crashes its page must cost only its own rows: the sweep of the theme is shared by every test of it.
-    const rows = (await mapInSequence(fixtureIds(), id => sweepFixture(id, theme).catch((error: unknown) => [errorRow(id, theme, 'sweep', error)]))).flat();
+    const rows = (
+      await mapInSequence(fixtureIds(), (id) =>
+        sweepFixture(id, theme).catch((error: unknown) => [errorRow(id, theme, 'sweep', error)]),
+      )
+    ).flat();
     collected.push(...rows);
     return rows;
   }
@@ -186,8 +246,9 @@ void describe('axe', () => {
     const rows: Row[] = [];
     // React reports unknown DOM props and event handlers as console errors: a render that logs one is a failure (rule react-warning).
     const warnings: string[] = [];
-    page.on('console', message => {
-      if (message.type() === 'error' || message.type() === 'warning') warnings.push(compactWarning(message.text()));
+    page.on('console', (message) => {
+      if (message.type() === 'error' || message.type() === 'warning')
+        warnings.push(compactWarning(message.text()));
     });
     try {
       await page.addScriptTag({ path: AXE_PATH });
@@ -198,9 +259,19 @@ void describe('axe', () => {
       } catch (error) {
         return [errorRow(id, theme, 'examples', error)];
       }
-      const cases = await mapInSequence(['default', ...examples], where => scanCase(page, id, theme, where, waived));
+      const cases = await mapInSequence(['default', ...examples], (where) =>
+        scanCase(page, id, theme, where, waived),
+      );
       rows.push(...cases.flat());
-      for (const text of new Set(warnings)) rows.push({ id, theme, where: 'console', rule: 'react-warning', status: 'blocking', target: text });
+      for (const text of new Set(warnings))
+        rows.push({
+          id,
+          theme,
+          where: 'console',
+          rule: 'react-warning',
+          status: 'blocking',
+          target: text,
+        });
     } finally {
       await page.close();
     }
@@ -218,8 +289,14 @@ void describe('axe', () => {
   for (const id of fixtureIds()) {
     for (const theme of THEMES) {
       void test(`${id} [${theme}] has no blocking axe violation`, async () => {
-        const blocking = (await sweepOf(theme)).filter(row => row.id === id && (row.status === 'blocking' || row.status === 'error'));
-        assert.equal(blocking.length, 0, blocking.map(row => `${row.where} ${row.rule} ${row.status}: ${row.target}`).join('\n'));
+        const blocking = (await sweepOf(theme)).filter(
+          (row) => row.id === id && (row.status === 'blocking' || row.status === 'error'),
+        );
+        assert.equal(
+          blocking.length,
+          0,
+          blocking.map((row) => `${row.where} ${row.rule} ${row.status}: ${row.target}`).join('\n'),
+        );
       });
     }
   }

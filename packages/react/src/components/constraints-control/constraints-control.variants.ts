@@ -1,12 +1,19 @@
 import { cva } from 'class-variance-authority';
-import { blockRadiusClass, sizeNoneClass, type BlockRadius, type Size } from '../../lib/common-props.ts';
+import {
+  blockRadiusClass,
+  sizeNoneClass,
+  type BlockRadius,
+  type Size,
+} from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // Disabled is a colour, not opacity: the selects and pins draw their own disabled colours, the box takes the disabled fill
 // and the drawn child frame's edge takes disabled-border.
 // The box and the column share a top edge (owner 2026-10-27: the centred box sat off the selects): the first select lines
 // up with the top of the box, the note runs under the selects.
-export const constraintsControlVariants: StaticVariantFn = cva('group/constraints grid grid-cols-[var(--cs-size-pad-box)_1fr] items-start gap-12 font-ui');
+export const constraintsControlVariants: StaticVariantFn = cva(
+  'group/constraints grid grid-cols-[var(--cs-size-pad-box)_1fr] items-start gap-12 font-ui',
+);
 
 type ConstraintsBoxVariantAxes = {
   variant?: 'solid' | 'soft' | 'outline' | 'ghost';
@@ -16,19 +23,22 @@ type ConstraintsBoxVariantAxes = {
 
 // Common props (lib/common-props.ts): variant = the box emphasis (soft, the default, is the sunken well with the subtle
 // hairline), size = the pin stroke; radius is the blockRadiusClass token of the box (default md).
-export const constraintsBoxVariants: VariantFn<ConstraintsBoxVariantAxes> = cva('relative size-pad-box group-aria-disabled/constraints:bg-surface-muted', {
-  variants: {
-    variant: {
-      soft: 'bg-bg-sunken shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
-      outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
-      solid: 'bg-surface-raised',
-      ghost: 'bg-transparent',
+export const constraintsBoxVariants: VariantFn<ConstraintsBoxVariantAxes> = cva(
+  'relative size-pad-box group-aria-disabled/constraints:bg-surface-muted',
+  {
+    variants: {
+      variant: {
+        soft: 'bg-bg-sunken shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+        outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
+        solid: 'bg-surface-raised',
+        ghost: 'bg-transparent',
+      },
+      size: sizeNoneClass,
+      radius: blockRadiusClass,
     },
-    size: sizeNoneClass,
-    radius: blockRadiusClass,
+    defaultVariants: { variant: 'soft', size: 'md', radius: 'md' },
   },
-  defaultVariants: { variant: 'soft', size: 'md', radius: 'md' },
-});
+);
 
 export const constraintsFrameVariants: StaticVariantFn = cva(
   'absolute top-1/2 left-1/2 size-card-tile -translate-x-1/2 -translate-y-1/2 rounded-xs bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] group-aria-disabled/constraints:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
@@ -54,8 +64,10 @@ export const constraintsPinVariants: VariantFn<ConstraintsPinVariantAxes> = cva(
         bottom: 'bottom-8 left-1/2 h-16 -translate-x-1/2 before:-inset-x-10 before:-inset-y-4',
         left: 'top-1/2 left-8 w-16 -translate-y-1/2 before:-inset-x-4 before:-inset-y-10',
         right: 'top-1/2 right-8 w-16 -translate-y-1/2 before:-inset-x-4 before:-inset-y-10',
-        'center-x': 'top-1/2 left-1/2 h-2 w-20 -translate-x-1/2 -translate-y-1/2 before:-inset-x-2 before:-inset-y-10',
-        'center-y': 'top-1/2 left-1/2 h-20 w-2 -translate-x-1/2 -translate-y-1/2 before:-inset-x-10 before:-inset-y-2',
+        'center-x':
+          'top-1/2 left-1/2 h-2 w-20 -translate-x-1/2 -translate-y-1/2 before:-inset-x-2 before:-inset-y-10',
+        'center-y':
+          'top-1/2 left-1/2 h-20 w-2 -translate-x-1/2 -translate-y-1/2 before:-inset-x-10 before:-inset-y-2',
       },
       stroke: sizeNoneClass,
     },
@@ -86,6 +98,10 @@ export const constraintsOptionVariants: StaticVariantFn = cva(
 export const constraintsColumnVariants: StaticVariantFn = cva('grid gap-8');
 
 /** The select's leading glyph: tertiary, so the icon does not outweigh the constraint name (owner 2026-10-27). */
-export const constraintsGlyphVariants: StaticVariantFn = cva('text-text-tertiary in-disabled:text-text-disabled');
+export const constraintsGlyphVariants: StaticVariantFn = cva(
+  'text-text-tertiary in-disabled:text-text-disabled',
+);
 
-export const constraintsNoteVariants: StaticVariantFn = cva('-mb-px m-0 text-caption text-text-tertiary group-aria-disabled/constraints:text-text-disabled');
+export const constraintsNoteVariants: StaticVariantFn = cva(
+  '-mb-px m-0 text-caption text-text-tertiary group-aria-disabled/constraints:text-text-disabled',
+);

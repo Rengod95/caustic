@@ -6,14 +6,19 @@ const labels: EasingCurveLabels = {
   handle1: 'Easing handle 1',
   handle2: 'Easing handle 2',
   handleValueText: (x, y) => `x ${x}, y ${y}`,
-  bezierFields: ['Control point 1 x', 'Control point 1 y', 'Control point 2 x', 'Control point 2 y'],
+  bezierFields: [
+    'Control point 1 x',
+    'Control point 1 y',
+    'Control point 2 x',
+    'Control point 2 y',
+  ],
   duration: 'Duration',
   mixed: 'Mixed',
 };
 
 export const fixture: Fixture = defineFixture({
   id: 'easing-curve',
-  render: props => <EasingCurve labels={labels} {...props} />,
+  render: (props) => <EasingCurve labels={labels} {...props} />,
   examples: {
     'easing-curve': () => <EasingCurve defaultBezier={[0.2, 0.8, 0.2, 1]} labels={labels} />,
   },

@@ -15,7 +15,7 @@ export async function twCompiler(): Promise<Awaited<ReturnType<typeof compile>>>
   return compiler;
 }
 
-const escapeClass = (c: string) => c.replace(/[^a-zA-Z0-9_-]/g, m => '\\' + m);
+const escapeClass = (c: string) => c.replace(/[^a-zA-Z0-9_-]/g, (m) => '\\' + m);
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** Returns the classes that produce no CSS (not backed by the Caustic theme). */
@@ -29,7 +29,9 @@ export async function unknownClasses(candidates: string[]): Promise<string[]> {
     // split() always returns at least one part, so the fallback is never used.
     const bare = (cand.split(':').pop() ?? cand).replace(/^!/, '');
     // The bare class as a whole selector token (after "." or an escaped colon): --cs-duration-base does not count.
-    const selector = new RegExp(`(?:\\.|\\\\:)${escapeRe(escapeClass(bare))}(?![a-zA-Z0-9_-]|\\\\)`);
+    const selector = new RegExp(
+      `(?:\\.|\\\\:)${escapeRe(escapeClass(bare))}(?![a-zA-Z0-9_-]|\\\\)`,
+    );
     if (!out.includes('.' + escapeClass(cand)) && !selector.test(out)) unknown.push(cand);
   }
   return unknown;

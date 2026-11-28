@@ -7,12 +7,21 @@ import type { Catalog } from './schema.ts';
 export type TokensSource = {
   meta: { name: string; version: string };
   font: Record<string, string>;
-  type: Record<string, [family: string, size: number, lineHeight: number, weight: number, tracking: number]>;
+  type: Record<
+    string,
+    [family: string, size: number, lineHeight: number, weight: number, tracking: number]
+  >;
   radius: Record<string, number>;
   spaceSemantic: Record<string, number>;
   size: { control: Record<string, number>; icon: Record<string, number> };
   elevation: { light: Record<string, string>; dark: Record<string, string> };
-  motion: { duration: Record<string, number>; easing: Record<string, string>; scale: Record<string, number>; shift: { enter: number }; stagger: { step: number; max: number } };
+  motion: {
+    duration: Record<string, number>;
+    easing: Record<string, string>;
+    scale: Record<string, number>;
+    shift: { enter: number };
+    stagger: { step: number; max: number };
+  };
   z: Record<string, number>;
   contrastRules: [string, string, number, ...unknown[]][];
 };
@@ -20,7 +29,8 @@ export type TokensSource = {
 type Tree = { [key: string]: string | number | Tree };
 
 const px = (n: number) => `${n}px`;
-const family = (stack: string | undefined) => (stack ?? '').split(',')[0]?.trim().replace(/^"|"$/g, '') ?? '';
+const family = (stack: string | undefined) =>
+  (stack ?? '').split(',')[0]?.trim().replace(/^"|"$/g, '') ?? '';
 
 // ---- YAML (the subset the format needs) ----
 
@@ -52,15 +62,24 @@ function leaves(tree: Tree, prefix = ''): [string, string | number][] {
 function designTokenProblems(tree: Tree): string[] {
   const all = leaves(tree);
   const paths = new Set(all.map(([p]) => p));
-  const groups = new Set(all.flatMap(([p]) => p.split('.').slice(0, -1).map((_, i, a) => a.slice(0, i + 1).join('.'))));
+  const groups = new Set(
+    all.flatMap(([p]) =>
+      p
+        .split('.')
+        .slice(0, -1)
+        .map((_, i, a) => a.slice(0, i + 1).join('.')),
+    ),
+  );
   const problems: string[] = [];
   for (const [path, v] of all) {
     for (const m of typeof v === 'string' ? v.matchAll(/\{([^}]+)\}/g) : []) {
       const ref = m[1] ?? '';
       // Inside components a reference may name a whole typography style.
       const wholeStyle = path.startsWith('components.') && ref.startsWith('typography.');
-      if (groups.has(ref) && !wholeStyle) problems.push(`DESIGN.md token ${path}: reference {${ref}} points to a group`);
-      else if (!paths.has(ref) && !(wholeStyle && groups.has(ref))) problems.push(`DESIGN.md token ${path}: reference {${ref}} does not exist`);
+      if (groups.has(ref) && !wholeStyle)
+        problems.push(`DESIGN.md token ${path}: reference {${ref}} points to a group`);
+      else if (!paths.has(ref) && !(wholeStyle && groups.has(ref)))
+        problems.push(`DESIGN.md token ${path}: reference {${ref}} does not exist`);
     }
   }
   return problems;
@@ -91,21 +110,51 @@ function designTree(catalog: Catalog, t: TokensSource): Tree {
 
   const typography: Tree = {};
   for (const [name, [fam, size, lh, weight, tracking]] of Object.entries(t.type)) {
-    typography[name] = { fontFamily: family(t.font[fam]), fontSize: px(size), fontWeight: weight, lineHeight: Math.round((lh / size) * 1000) / 1000, ...(tracking ? { letterSpacing: `${tracking}em` } : {}) };
+    typography[name] = {
+      fontFamily: family(t.font[fam]),
+      fontSize: px(size),
+      fontWeight: weight,
+      lineHeight: Math.round((lh / size) * 1000) / 1000,
+      ...(tracking ? { letterSpacing: `${tracking}em` } : {}),
+    };
   }
   const rounded: Tree = Object.fromEntries(Object.entries(t.radius).map(([k, v]) => [k, px(v)]));
-  const spacing: Tree = Object.fromEntries(Object.entries(t.spaceSemantic).map(([k, v]) => [k, px(v)]));
+  const spacing: Tree = Object.fromEntries(
+    Object.entries(t.spaceSemantic).map(([k, v]) => [k, px(v)]),
+  );
   const motion: Tree = {};
   for (const [name, m] of Object.entries(motionPurposes)) {
     const duration = t.motion.duration[m.duration];
     const easing = t.motion.easing[m.easing];
-    if (duration !== undefined && easing) motion[name] = { duration: `${duration}ms`, delay: '0ms', timingFunction: easing };
+    if (duration !== undefined && easing)
+      motion[name] = { duration: `${duration}ms`, delay: '0ms', timingFunction: easing };
   }
   const components: Tree = {
-    'button-primary': { backgroundColor: '{colors.light.surface-inverse}', textColor: '{colors.light.text-inverse}', typography: '{typography.body}', rounded: '{rounded.md}', height: px(t.size.control.md ?? 0) },
-    card: { backgroundColor: '{colors.light.surface}', textColor: '{colors.light.text}', rounded: '{rounded.md}', padding: '{spacing.pad-card}' },
-    popover: { backgroundColor: '{colors.light.surface-raised}', textColor: '{colors.light.text}', rounded: '{rounded.md}', padding: '{spacing.pad-card}' },
-    'alert-danger': { backgroundColor: '{colors.light.danger-wash}', textColor: '{colors.light.danger-text}', rounded: '{rounded.md}', padding: '{spacing.pad-card}' },
+    'button-primary': {
+      backgroundColor: '{colors.light.surface-inverse}',
+      textColor: '{colors.light.text-inverse}',
+      typography: '{typography.body}',
+      rounded: '{rounded.md}',
+      height: px(t.size.control.md ?? 0),
+    },
+    card: {
+      backgroundColor: '{colors.light.surface}',
+      textColor: '{colors.light.text}',
+      rounded: '{rounded.md}',
+      padding: '{spacing.pad-card}',
+    },
+    popover: {
+      backgroundColor: '{colors.light.surface-raised}',
+      textColor: '{colors.light.text}',
+      rounded: '{rounded.md}',
+      padding: '{spacing.pad-card}',
+    },
+    'alert-danger': {
+      backgroundColor: '{colors.light.danger-wash}',
+      textColor: '{colors.light.danger-text}',
+      rounded: '{rounded.md}',
+      padding: '{spacing.pad-card}',
+    },
     'dialog-scrim': { backgroundColor: '{colors.light.scrim}' },
   };
   return { colors, typography, rounded, spacing, motion, components };
@@ -120,20 +169,40 @@ export function designMd(catalog: Catalog, t: TokensSource): { text: string; pro
   const problems = designTokenProblems(tree);
   const s = catalog.semantic;
   const groupTitle = (g: string) => s.groups[g] ?? g;
-  const names = (group: string) => Object.entries(s.tokens).filter(([, v]) => v.group === group).map(([k]) => inline(k));
-  const radiusList = Object.entries(t.radius).filter(([k]) => k !== 'none').map(([k, v]) => `${inline(k)} ${v === 999 ? 'full pill' : px(v)}`);
+  const names = (group: string) =>
+    Object.entries(s.tokens)
+      .filter(([, v]) => v.group === group)
+      .map(([k]) => inline(k));
+  const radiusList = Object.entries(t.radius)
+    .filter(([k]) => k !== 'none')
+    .map(([k, v]) => `${inline(k)} ${v === 999 ? 'full pill' : px(v)}`);
   const gaps = Object.entries(t.spaceSemantic).map(([k, v]) => `${inline(k)} ${px(v)}`);
-  const durations = Object.entries(motionPurposes).map(([k, m]) => `${inline(k)} (${m.duration} ${t.motion.duration[m.duration]}ms, ${m.easing})`);
-  const shadows = (theme: 'light' | 'dark') => Object.entries(t.elevation[theme]).filter(([k]) => ['edge', 'sm', 'md', 'lg'].includes(k)).map(([k, v]) => `${k}: ${v}`);
+  const durations = Object.entries(motionPurposes).map(
+    ([k, m]) => `${inline(k)} (${m.duration} ${t.motion.duration[m.duration]}ms, ${m.easing})`,
+  );
+  const shadows = (theme: 'light' | 'dark') =>
+    Object.entries(t.elevation[theme])
+      .filter(([k]) => ['edge', 'sm', 'md', 'lg'].includes(k))
+      .map(([k, v]) => `${k}: ${v}`);
 
-  const front = ['---', 'version: alpha', `name: ${s.name}`, `description: ${JSON.stringify('A calm, neutral design language for product screens and agent tools. Emphasis is ink, color means state or category, depth has one cue per element.')}`, ...yaml(tree), '---'];
+  const front = [
+    '---',
+    'version: alpha',
+    `name: ${s.name}`,
+    `description: ${JSON.stringify('A calm, neutral design language for product screens and agent tools. Emphasis is ink, color means state or category, depth has one cue per element.')}`,
+    ...yaml(tree),
+    '---',
+  ];
 
   const colorTables: string[] = [];
   for (const [group, title] of Object.entries(s.groups)) {
     const members = Object.entries(s.tokens).filter(([, v]) => v.group === group);
     if (!members.length) continue;
     colorTables.push(`### ${title}`, '', '| Token | Light | Dark | Use |', '|---|---|---|---|');
-    for (const [name, v] of members) colorTables.push(`| ${inline(name)} | ${inline(v.light.css)} | ${inline(v.dark.css)} | ${v.use.replace(/\|/g, '\\|')} |`);
+    for (const [name, v] of members)
+      colorTables.push(
+        `| ${inline(name)} | ${inline(v.light.css)} | ${inline(v.dark.css)} | ${v.use.replace(/\|/g, '\\|')} |`,
+      );
     colorTables.push('');
   }
 
@@ -166,15 +235,19 @@ export function designMd(catalog: Catalog, t: TokensSource): { text: string; pro
     '',
     `Spacing names are pixels: ${inline('p-12')} is 12px. Gaps and padding use only the scale steps, and a value off the scale has no class. Between things use the gap tokens, inside things use the padding tokens: ${gaps.join(', ')}. Separate siblings with ${inline('gap')}, never with a margin on each element. Use one gap step between the sections of a screen.`,
     '',
-    `Controls come in fixed heights (${Object.entries(t.size.control).map(([k, v]) => `${inline(k)} ${v}`).join(', ')}). Icons are ${Object.values(t.size.icon).join(', ')} px, and an icon sits in a box as tall as the line of the text beside it. When the text can wrap, align the icon to the first line.`,
+    `Controls come in fixed heights (${Object.entries(t.size.control)
+      .map(([k, v]) => `${inline(k)} ${v}`)
+      .join(
+        ', ',
+      )}). Icons are ${Object.values(t.size.icon).join(', ')} px, and an icon sits in a box as tall as the line of the text beside it. When the text can wrap, align the icon to the first line.`,
     '',
     '## Elevation & Depth',
     '',
     `Surfaces are opaque and there is one way to show depth per element. A resting element is drawn with ${inline('shadow-edge')}, a 1px inset line. A floating element uses one elevation shadow (${inline('shadow-sm')}, ${inline('shadow-md')} or ${inline('shadow-lg')}) and no edge line. Stacking order, lowest to highest: ${Object.keys(t.z).map(inline).join(', ')}.`,
     '',
     '```text',
-    ...shadows('light').map(l => `light  ${l}`),
-    ...shadows('dark').map(l => `dark   ${l}`),
+    ...shadows('light').map((l) => `light  ${l}`),
+    ...shadows('dark').map((l) => `dark   ${l}`),
     '```',
     '',
     '## Shapes',
@@ -193,7 +266,11 @@ export function designMd(catalog: Catalog, t: TokensSource): { text: string; pro
     '',
     '### Do',
     '',
-    `- Use tokens through utilities and use each semantic token for the job its description names. The groups are ${Object.keys(s.groups).map(g => groupTitle(g).toLowerCase()).join(', ')}.`,
+    `- Use tokens through utilities and use each semantic token for the job its description names. The groups are ${Object.keys(
+      s.groups,
+    )
+      .map((g) => groupTitle(g).toLowerCase())
+      .join(', ')}.`,
     '- Keep one primary (solid) action per area.',
     '- Give every area that can lack data an empty, a loading and an error state.',
     `- Check contrast in both themes. Text and secondary text on the background and surfaces need ${t.contrastRules[0]?.[2] ?? 4.5} to 1.`,

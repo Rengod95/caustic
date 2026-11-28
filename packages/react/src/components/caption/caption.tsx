@@ -16,7 +16,20 @@ export interface CaptionProps extends ComponentProps<'p'> {
 }
 
 /** One or two sentences of description: under a section title, beside a control, or as a hint. */
-export function Caption({ as = 'p', muted, size, maxWidth, className, ...props }: CaptionProps): JSX.Element {
+export function Caption({
+  as = 'p',
+  muted,
+  size,
+  maxWidth,
+  className,
+  ...props
+}: CaptionProps): JSX.Element {
   const Tag = as;
-  return <Tag data-slot="caption" className={cn(captionVariants({ muted, size, maxWidth }), className)} {...props} />;
+  return (
+    <Tag
+      data-slot="caption"
+      className={cn(captionVariants({ muted, size, maxWidth }), className)}
+      {...props}
+    />
+  );
 }

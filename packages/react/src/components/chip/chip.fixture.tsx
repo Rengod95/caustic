@@ -9,7 +9,9 @@ const noop = () => {};
 const recorder = (value: unknown) => {
   if (typeof value !== 'function') return undefined;
   const record = value;
-  return (event: unknown) => { record(event); };
+  return (event: unknown) => {
+    record(event);
+  };
 };
 
 export const fixture: Fixture = defineFixture({
@@ -17,7 +19,9 @@ export const fixture: Fixture = defineFixture({
   // A case chip is not interactive unless a toggle prop says so (the harness injects onClick for
   // every event), and carries a remove button so the remove slot can be measured.
   render: ({ onClick: _onClick, onRemove, ...props }) => (
-    <Chip icon={<Paperclip />} onRemove={recorder(onRemove) ?? noop} {...props}>Button.tsx</Chip>
+    <Chip icon={<Paperclip />} onRemove={recorder(onRemove) ?? noop} {...props}>
+      Button.tsx
+    </Chip>
   ),
   examples: {
     'chips-and-segmented': () => (
@@ -27,20 +31,32 @@ export const fixture: Fixture = defineFixture({
           <Chip variant="subtle">Subtle</Chip>
           <Chip variant="outline">Outline</Chip>
           <Chip variant="solid">Solid</Chip>
-          <Chip variant="dashed" icon={<Plus />}>Dashed</Chip>
+          <Chip variant="dashed" icon={<Plus />}>
+            Dashed
+          </Chip>
         </div>
         <div className="flex flex-wrap items-center gap-8">
-          <Chip tone="info" dot>Review</Chip>
-          <Chip tone="success" icon={<Check />}>Passed</Chip>
+          <Chip tone="info" dot>
+            Review
+          </Chip>
+          <Chip tone="success" icon={<Check />}>
+            Passed
+          </Chip>
           <Chip tone="warning">Draft</Chip>
           <Chip tone="danger">Broken ref</Chip>
-          <Chip variant="outline" count="14">Frames</Chip>
+          <Chip variant="outline" count="14">
+            Frames
+          </Chip>
         </div>
         <div className="flex flex-wrap items-center gap-8">
           <Chip size="xs">xs</Chip>
           <Chip>sm</Chip>
-          <Chip variant="outline" defaultPressed>Toggle on</Chip>
-          <Chip variant="outline" defaultPressed={false}>Toggle off</Chip>
+          <Chip variant="outline" defaultPressed>
+            Toggle on
+          </Chip>
+          <Chip variant="outline" defaultPressed={false}>
+            Toggle off
+          </Chip>
         </div>
         <div className="flex flex-wrap items-start gap-12">
           <div className="grid gap-8">
@@ -54,9 +70,15 @@ export const fixture: Fixture = defineFixture({
             </SegmentedControl>
           </div>
           <SegmentedControl aria-label="Library" orientation="vertical" defaultValue="color">
-            <SegmentedControlItem value="color" icon={<Palette />}>Color</SegmentedControlItem>
-            <SegmentedControlItem value="type" icon={<Type />}>Type</SegmentedControlItem>
-            <SegmentedControlItem value="space" icon={<Ruler />} count="14">Space</SegmentedControlItem>
+            <SegmentedControlItem value="color" icon={<Palette />}>
+              Color
+            </SegmentedControlItem>
+            <SegmentedControlItem value="type" icon={<Type />}>
+              Type
+            </SegmentedControlItem>
+            <SegmentedControlItem value="space" icon={<Ruler />} count="14">
+              Space
+            </SegmentedControlItem>
           </SegmentedControl>
         </div>
       </>

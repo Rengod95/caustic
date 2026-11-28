@@ -5,7 +5,12 @@ import { DotOrb } from '../../icons/dot-orb.tsx';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
-import { messageActionsVariants, messageBodyVariants, messageOrbVariants, messageVariants } from './message.variants.ts';
+import {
+  messageActionsVariants,
+  messageBodyVariants,
+  messageOrbVariants,
+  messageVariants,
+} from './message.variants.ts';
 
 /** Message steps sm, md (default) and lg. */
 type MessageSize = Extract<Size, 'sm' | 'md' | 'lg'>;
@@ -41,7 +46,18 @@ const COPIED_FOR_MS = 1500;
 
 /** One turn of the transcript: a bubble with prose, and an optional meta row with copy and retry. */
 export function Message({
-  variant, radius, size, streaming = false, meta, onCopy, onRetry, copyLabel, retryLabel, className, children, ...props
+  variant,
+  radius,
+  size,
+  streaming = false,
+  meta,
+  onCopy,
+  onRetry,
+  copyLabel,
+  retryLabel,
+  className,
+  children,
+  ...props
 }: MessageProps): JSX.Element {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
@@ -50,25 +66,64 @@ export function Message({
     return () => window.clearTimeout(timer);
   }, [copied]);
   const busy = streaming ? true : undefined;
-  const hasMeta = (meta !== null && meta !== undefined) || onCopy !== undefined || onRetry !== undefined;
+  const hasMeta =
+    (meta !== null && meta !== undefined) || onCopy !== undefined || onRetry !== undefined;
   return (
-    <div data-slot="message" data-variant={variant ?? 'soft'} aria-busy={busy} className={cn('group/message', messageVariants({ variant, radius, size }), className)} {...props}>
-      <div data-slot="message-body" data-streaming={streaming || undefined} className={messageBodyVariants({ streaming })}>{children}</div>
+    <div
+      data-slot="message"
+      data-variant={variant ?? 'soft'}
+      aria-busy={busy}
+      className={cn('group/message', messageVariants({ variant, radius, size }), className)}
+      {...props}
+    >
+      <div
+        data-slot="message-body"
+        data-streaming={streaming || undefined}
+        className={messageBodyVariants({ streaming })}
+      >
+        {children}
+      </div>
       {hasMeta && (
-        <div data-slot="message-meta" className="flex items-start gap-6 text-caption tracking-[var(--cs-text-prose-tracking)] text-text-tertiary group-data-[variant=solid]/message:text-text-inverse-secondary">
+        <div
+          data-slot="message-meta"
+          className="flex items-start gap-6 text-caption tracking-[var(--cs-text-prose-tracking)] text-text-tertiary group-data-[variant=solid]/message:text-text-inverse-secondary"
+        >
           {/* The identity mark is the ink DotOrb: it moves while the turn streams and stays still when done. */}
           <span data-slot="message-orb" aria-hidden className={messageOrbVariants()}>
-            <DotOrb state="working" tone={variant === 'solid' ? 'current' : 'ink'} kind="progress" size={12} live={streaming} />
+            <DotOrb
+              state="working"
+              tone={variant === 'solid' ? 'current' : 'ink'}
+              kind="progress"
+              size={12}
+              live={streaming}
+            />
           </span>
           {meta !== null && meta !== undefined && <span data-slot="message-summary">{meta}</span>}
           {(onCopy !== undefined || onRetry !== undefined) && (
             <span data-slot="message-actions" className={messageActionsVariants()}>
               {onCopy !== undefined && (
-                <IconButton data-slot="message-copy" size="xs" label={copyLabel ?? ''} onClick={() => { onCopy(); setCopied(true); }}>
+                <IconButton
+                  data-slot="message-copy"
+                  size="xs"
+                  label={copyLabel ?? ''}
+                  onClick={() => {
+                    onCopy();
+                    setCopied(true);
+                  }}
+                >
                   {copied ? <Check className="animate-pop" /> : <Copy />}
                 </IconButton>
               )}
-              {onRetry !== undefined && <IconButton data-slot="message-retry" size="xs" label={retryLabel ?? ''} onClick={() => onRetry()}><RotateCcw /></IconButton>}
+              {onRetry !== undefined && (
+                <IconButton
+                  data-slot="message-retry"
+                  size="xs"
+                  label={retryLabel ?? ''}
+                  onClick={() => onRetry()}
+                >
+                  <RotateCcw />
+                </IconButton>
+              )}
             </span>
           )}
         </div>
@@ -81,5 +136,14 @@ export type MessageCodeProps = ComponentProps<'code'>;
 
 /** Inline code inside agent prose. */
 export function MessageCode({ className, ...props }: MessageCodeProps): JSX.Element {
-  return <code data-slot="message-code" className={cn('rounded-sm bg-fill-pressed px-6 py-2 font-mono text-code group-data-[variant=solid]/message:bg-fill-inverse', className)} {...props} />;
+  return (
+    <code
+      data-slot="message-code"
+      className={cn(
+        'rounded-sm bg-fill-pressed px-6 py-2 font-mono text-code group-data-[variant=solid]/message:bg-fill-inverse',
+        className,
+      )}
+      {...props}
+    />
+  );
 }

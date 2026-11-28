@@ -49,7 +49,8 @@ export const gradientHandleVariants: VariantFn<GradientHandleVariantAxes> = cva(
   {
     variants: {
       end: {
-        false: 'bg-canvas-handle shadow-thumb-sm focus-visible:shadow-focus data-[on-stop]:not-focus-visible:shadow-none data-[disabled]:bg-surface-muted data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+        false:
+          'bg-canvas-handle shadow-thumb-sm focus-visible:shadow-focus data-[on-stop]:not-focus-visible:shadow-none data-[disabled]:bg-surface-muted data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
         // The ring is --ring wide: 3px, 2px inside a stop diamond.
         true: '[--ring:calc(var(--spacing)*3)] data-[on-stop]:[--ring:calc(var(--spacing)*2)] bg-transparent shadow-[inset_0_0_0_var(--ring)_var(--cs-color-canvas-handle),var(--cs-elevation-thumb-sm)] focus-visible:shadow-[inset_0_0_0_var(--ring)_var(--cs-color-canvas-handle),var(--cs-focus)] data-[on-stop]:not-focus-visible:shadow-[inset_0_0_0_var(--ring)_var(--cs-color-canvas-handle)] data-[disabled]:shadow-[inset_0_0_0_3px_var(--cs-color-surface-muted),inset_0_0_0_4px_var(--cs-color-border-subtle)]',
       },
@@ -73,13 +74,17 @@ export const gradientReadoutVariants: StaticVariantFn = cva(
   'glass glass-thick pointer-events-none absolute top-(--ry) left-(--rx) -translate-x-1/2 -translate-y-[calc(100%+var(--spacing)*12)] rounded-sm px-8 py-4 text-center tabular-nums text-code-sm whitespace-nowrap text-text',
 );
 
-export const gradientControlsVariants: StaticVariantFn = cva('mt-14 flex items-center justify-between gap-8');
+export const gradientControlsVariants: StaticVariantFn = cva(
+  'mt-14 flex items-center justify-between gap-8',
+);
 
 // The stops column: head (8px under it), rows, and Start & end right after the rows (4px), one block (owner 2026-10-27).
 export const gradientStopsVariants: StaticVariantFn = cva('grid min-w-0 content-start gap-4');
 
 /** Section titles of the stops column ("Stops", "Start & end"): one type, ui-xs semibold tertiary. */
-export const gradientSectionTitleVariants: StaticVariantFn = cva('text-caption font-semibold text-text-tertiary');
+export const gradientSectionTitleVariants: StaticVariantFn = cva(
+  'text-caption font-semibold text-text-tertiary',
+);
 
 type GradientRowVariantAxes = { enter?: boolean; leaving?: boolean };
 
@@ -90,7 +95,10 @@ export const gradientRowVariants: VariantFn<GradientRowVariantAxes> = cva(
   {
     variants: {
       enter: { true: 'animate-rise', false: '' },
-      leaving: { true: 'animate-exit pointer-events-none [--cs-enter-x:0] [--cs-enter-y:0] [--cs-enter-scale:1]', false: '' },
+      leaving: {
+        true: 'animate-exit pointer-events-none [--cs-enter-x:0] [--cs-enter-y:0] [--cs-enter-scale:1]',
+        false: '',
+      },
     },
     defaultVariants: { enter: false, leaving: false },
   },

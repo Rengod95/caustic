@@ -116,7 +116,12 @@ function baseAt(entry: Entry): Rgb | null {
   return entry.tone === 'ink' ? null : entry.hue;
 }
 
-function paintFrame(ctx: CanvasRenderingContext2D, frame: OrbFrame, entry: Entry, dark: boolean): void {
+function paintFrame(
+  ctx: CanvasRenderingContext2D,
+  frame: OrbFrame,
+  entry: Entry,
+  dark: boolean,
+): void {
   for (const line of frame.lines) {
     ctx.strokeStyle = inkOf(baseAt(entry), line.white, line.a ?? 1, dark);
     ctx.lineWidth = line.w;
@@ -184,7 +189,16 @@ function hueOf(canvas: HTMLCanvasElement, tone: DotOrbTone): Rgb | null {
 function planOf(state: OrbState, size: number): Plan {
   const { mode, opts, speed } = resolvePreset(state, 20);
   // The radii scale by the square root of the size ratio, so the dots stay readable in 12 and 14 px slots. Above 20 they grow with the size, so a large orb keeps the look of the 20 px one.
-  return { mode, opts: size < 20 ? scaleRadii(opts, Math.sqrt(20 / size)) : size > 20 ? scaleRadii(opts, size / 20) : opts, speed };
+  return {
+    mode,
+    opts:
+      size < 20
+        ? scaleRadii(opts, Math.sqrt(20 / size))
+        : size > 20
+          ? scaleRadii(opts, size / 20)
+          : opts,
+    speed,
+  };
 }
 
 /** The shared clock. It draws every live orb on screen once per frame, and stops when none is left to draw. */

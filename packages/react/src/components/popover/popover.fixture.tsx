@@ -6,9 +6,21 @@ import { Popover, PopoverDescription } from './popover.tsx';
 
 export const fixture: Fixture = defineFixture({
   id: 'popover',
-  render: props => (
+  render: (props) => (
     <div className="grid justify-items-start gap-10">
-      <Popover inline defaultOpen title="Spacing" showClose closeLabel="Close" anchor={<Button variant="outline" size="sm">Spacing</Button>} {...props}>
+      <Popover
+        inline
+        defaultOpen
+        title="Spacing"
+        showClose
+        closeLabel="Close"
+        anchor={
+          <Button variant="outline" size="sm">
+            Spacing
+          </Button>
+        }
+        {...props}
+      >
         <PopoverDescription>Gap and padding are bound to tokens.</PopoverDescription>
       </Popover>
     </div>
@@ -18,8 +30,16 @@ export const fixture: Fixture = defineFixture({
       <div className="flex items-start gap-24">
         <div className="grid justify-items-start gap-10">
           <Popover
-            inline title="Spacing" showClose closeLabel="Close"
-            anchor={<Button variant="outline" size="sm"><SlidersHorizontal />Spacing</Button>}
+            inline
+            title="Spacing"
+            showClose
+            closeLabel="Close"
+            anchor={
+              <Button variant="outline" size="sm">
+                <SlidersHorizontal />
+                Spacing
+              </Button>
+            }
           >
             <div className="grid grid-cols-2 gap-6">
               <NumberField label="Gap" defaultValue={12} aria-label="Gap" />
@@ -27,7 +47,9 @@ export const fixture: Fixture = defineFixture({
             </div>
             <div className="flex items-center justify-between gap-8">
               <span className="text-body text-text-tertiary">Bound to space/3</span>
-              <Button variant="ghost" size="xs">Detach</Button>
+              <Button variant="ghost" size="xs">
+                Detach
+              </Button>
             </div>
           </Popover>
         </div>

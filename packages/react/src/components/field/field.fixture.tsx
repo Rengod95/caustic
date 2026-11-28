@@ -10,11 +10,20 @@ const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-cont
 
 export const fixture: Fixture = defineFixture({
   id: 'field',
-  render: props => <Field label="Project name" hint="Shown in the share link and the browser tab." {...props}><Input defaultValue="Quarterly plan" /></Field>,
+  render: (props) => (
+    <Field label="Project name" hint="Shown in the share link and the browser tab." {...props}>
+      <Input defaultValue="Quarterly plan" />
+    </Field>
+  ),
   examples: {
     anatomy: () => (
       <div className={col}>
-        <Field label="Project name" necessity="required" count="9 / 40" hint="Shown in the share link and the browser tab.">
+        <Field
+          label="Project name"
+          necessity="required"
+          count="9 / 40"
+          hint="Shown in the share link and the browser tab."
+        >
           <Input defaultValue="Quarterly plan" maxLength={40} />
         </Field>
         <Field label="Website" necessity="optional" optionalLabel="Optional">
@@ -27,14 +36,17 @@ export const fixture: Fixture = defineFixture({
           <Input defaultValue="Quarterly-Plan" />
         </Field>
         <Field label="Workspace URL" success="quarterly-plan is available.">
-          <Input defaultValue="quarterly-plan" suffix={<CircleCheck className="size-icon-sm text-success-text" />} />
+          <Input
+            defaultValue="quarterly-plan"
+            suffix={<CircleCheck className="size-icon-sm text-success-text" />}
+          />
         </Field>
       </div>
     ),
     // The Field variant is the face of the control inside it; the hint under it stays the same.
     variants: () => (
       <div className={col}>
-        {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (
+        {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map((v) => (
           <Field key={v} variant={v} label={v} hint="The hint stays the same in every variant.">
             <Input defaultValue="Quarterly plan" />
           </Field>
@@ -43,20 +55,36 @@ export const fixture: Fixture = defineFixture({
           <Textarea defaultValue="A payments dashboard." rows={2} />
         </Field>
         <Field variant="soft" label="Plan" hint="So does Select.">
-          <Select defaultValue="team"><SelectOption value="team">Team</SelectOption><SelectOption value="free">Free</SelectOption></Select>
+          <Select defaultValue="team">
+            <SelectOption value="team">Team</SelectOption>
+            <SelectOption value="free">Free</SelectOption>
+          </Select>
         </Field>
       </div>
     ),
     // size steps the gap, the label type and the control inside it; the controls here set no size of their own.
     sizes: () => (
       <div className={col}>
-        {(['xs', 'sm', 'md', 'lg'] as const).map(size => (
-          <Field key={size} size={size} label={`Size ${size}`} necessity="required" hint="The label, the gap and the control follow the Field size.">
+        {(['xs', 'sm', 'md', 'lg'] as const).map((size) => (
+          <Field
+            key={size}
+            size={size}
+            label={`Size ${size}`}
+            necessity="required"
+            hint="The label, the gap and the control follow the Field size."
+          >
             <Input prefix={<Search className="size-icon-sm" />} placeholder="Search" />
           </Field>
         ))}
-        <Field size="sm" label="Plan"><Select defaultValue="team"><SelectOption value="team">Team</SelectOption><SelectOption value="free">Free</SelectOption></Select></Field>
-        <Field size="lg" label="Description"><Textarea defaultValue="A payments dashboard." rows={2} /></Field>
+        <Field size="sm" label="Plan">
+          <Select defaultValue="team">
+            <SelectOption value="team">Team</SelectOption>
+            <SelectOption value="free">Free</SelectOption>
+          </Select>
+        </Field>
+        <Field size="lg" label="Description">
+          <Textarea defaultValue="A payments dashboard." rows={2} />
+        </Field>
       </div>
     ),
   },

@@ -5,7 +5,14 @@ export const entry: CatalogEntryInput = defineEntry({
   intent: 'Hold the place of loading content with a soft shimmering block of the same shape.',
   roles: ['feedback.progress'],
   placement: ['card', 'page', 'end', 'start', 'transcript'],
-  keywords: ['shimmer', 'placeholder', 'loading state', 'ghost content', 'content loader', 'skeleton screen'],
+  keywords: [
+    'shimmer',
+    'placeholder',
+    'loading state',
+    'ghost content',
+    'content loader',
+    'skeleton screen',
+  ],
   pairs: ['card', 'list', 'avatar', 'table'],
   consider: [
     { id: 'progress', when: 'the amount is known or a task is running' },
@@ -24,11 +31,13 @@ export const entry: CatalogEntryInput = defineEntry({
     ],
   },
   props: {
-    radius: 'Corner token: full (text lines, so the placeholder reads as text) by default, md for tiles.',
+    radius:
+      'Corner token: full (text lines, so the placeholder reads as text) by default, md for tiles.',
     width: 'Pixels or any CSS length such as "70%"; applied through a CSS variable.',
     height: 'Pixels or any CSS length. Without it the block is a 10px line.',
   },
   variants: {
-    radius: 'Corner token: full (text lines, so the placeholder reads as text) by default, md for tiles.',
+    radius:
+      'Corner token: full (text lines, so the placeholder reads as text) by default, md for tiles.',
   },
 });

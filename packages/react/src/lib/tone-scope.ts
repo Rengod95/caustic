@@ -24,7 +24,12 @@ export function useToneScope(): ToneScope | null {
  * In a solid container every control is the neutral outline button; otherwise the scope tone with the given variant,
  * or `fallback` when the control has none.
  */
-export function scopedTone(scope: ToneScope | null, tone: Tone | undefined, variant: Variant | undefined, fallback: Variant): { tone: Tone | undefined; variant: Variant | undefined } {
+export function scopedTone(
+  scope: ToneScope | null,
+  tone: Tone | undefined,
+  variant: Variant | undefined,
+  fallback: Variant,
+): { tone: Tone | undefined; variant: Variant | undefined } {
   if (scope === null || tone !== undefined) return { tone, variant };
   if (scope.variant === 'solid') return { tone: 'neutral', variant: 'outline' };
   return { tone: scope.tone, variant: variant ?? fallback };

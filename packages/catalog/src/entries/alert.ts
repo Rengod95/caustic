@@ -2,7 +2,8 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'alert',
-  intent: 'A message about the current context that stays on the page, inline in a card, panel or form.',
+  intent:
+    'A message about the current context that stays on the page, inline in a card, panel or form.',
   roles: ['feedback.inline'],
   alsoFits: ['display.status', 'agent.request'],
   placement: ['page', 'card', 'form', 'inspector'],
@@ -12,17 +13,13 @@ export const entry: CatalogEntryInput = defineEntry({
     { id: 'toast', when: 'the message confirms an action and can go away on its own' },
     { id: 'empty-state', when: 'the region has nothing in it yet and needs a way forward' },
   ],
-  guidance: [
-    'A dismissible alert needs dismissLabel; the dismiss button has no name otherwise.',
-  ],
+  guidance: ['A dismissible alert needs dismissLabel; the dismiss button has no name otherwise.'],
   category: 'structure',
   keyboard: {
     Enter: 'activates a focused action or dismiss button',
     Space: 'activates a focused action or dismiss button',
   },
-  pointer: [
-    'clicking dismiss calls onDismiss',
-  ],
+  pointer: ['clicking dismiss calls onDismiss'],
   a11y: {
     labelRequired: false,
     notes: [
@@ -33,20 +30,26 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   props: {
     tone: 'Status; also selects the default icon (info for neutral) and the live-region role.',
-    variant: 'outline = surface with the status edge; subtle = the status wash fill with a 1px status edge; soft = the status wash fill; ghost = no fill and no edge, the status on the icon and text only.',
+    variant:
+      'outline = surface with the status edge; subtle = the status wash fill with a 1px status edge; soft = the status wash fill; ghost = no fill and no edge, the status on the icon and text only.',
     size: 'Min height, padding, type and icon. xs 32 / small / 14 icon, sm 40 / small, md 44 / body, lg 48 / body / 20 icon.',
     icon: 'Replaces the default tone icon.',
     children: 'The message.',
-    actions: 'AlertAction = { label: ReactNode; onClick?: () => void; href?: string; primary?: boolean }. One or two actions the alert draws in its tone (Button xs): primary = tone solid (e.g. Upgrade), the others tone soft (e.g. Learn more). href renders a link.',
-    action: 'Free action content (e.g. a Button xs), rendered after actions. The alert provides a tone scope (ToneScopeContext): a Button or IconButton without tone takes the alert tone. Popover, Menu and Dialog content opened from it reset the scope.',
-    dismissible: 'Shows the dismiss button. The alert does not hide itself; your code removes it in onDismiss.',
-    dismissLabel: 'aria-label of the dismiss button (e.g. "Dismiss"). Required whenever dismissible is true; no built-in default. Optional in the type only because it is unused when dismissible is false.',
+    actions:
+      'AlertAction = { label: ReactNode; onClick?: () => void; href?: string; primary?: boolean }. One or two actions the alert draws in its tone (Button xs): primary = tone solid (e.g. Upgrade), the others tone soft (e.g. Learn more). href renders a link.',
+    action:
+      'Free action content (e.g. a Button xs), rendered after actions. The alert provides a tone scope (ToneScopeContext): a Button or IconButton without tone takes the alert tone. Popover, Menu and Dialog content opened from it reset the scope.',
+    dismissible:
+      'Shows the dismiss button. The alert does not hide itself; your code removes it in onDismiss.',
+    dismissLabel:
+      'aria-label of the dismiss button (e.g. "Dismiss"). Required whenever dismissible is true; no built-in default. Optional in the type only because it is unused when dismissible is false.',
   },
   events: {
     onDismiss: 'the dismiss button is activated',
   },
   variants: {
     tone: 'Status. Sets the edge (-edge), the icon colour, and on soft the wash fill and -text ink. neutral uses border-strong, text-tertiary and surface-muted.',
-    variant: 'outline (the default) = the surface fill with a 1px status -edge border, text ink and the status icon; subtle = the status -wash fill with -text ink and a 1px status -edge (neutral: border), with soft buttons inside; soft = the status -wash fill with -text ink and no edge, and the buttons inside are soft buttons. The default is a bordered surface. Solid and ghost values are not offered.',
+    variant:
+      'outline (the default) = the surface fill with a 1px status -edge border, text ink and the status icon; subtle = the status -wash fill with -text ink and a 1px status -edge (neutral: border), with soft buttons inside; soft = the status -wash fill with -text ink and no edge, and the buttons inside are soft buttons. The default is a bordered surface. Solid and ghost values are not offered.',
   },
 });

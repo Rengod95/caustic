@@ -3,7 +3,15 @@ import { Slot, Slottable } from '@radix-ui/react-slot';
 import type { ComponentProps, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import {
-  appTileDescription, appTileFace, appTileGlyph, appTileHead, appTileMeta, appTileRoot, appTileText, appTileTitle, appTileTrailing,
+  appTileDescription,
+  appTileFace,
+  appTileGlyph,
+  appTileHead,
+  appTileMeta,
+  appTileRoot,
+  appTileText,
+  appTileTitle,
+  appTileTrailing,
 } from './app-tile.variants.ts';
 
 export interface AppTileProps extends Omit<ComponentProps<'button'>, 'title' | 'children'> {
@@ -31,20 +39,41 @@ export interface AppTileProps extends Omit<ComponentProps<'button'>, 'title' | '
  * so a Menu placed there is a separate tab stop, owns its open state and its choices never reach the tile's click.
  */
 export function AppTile({
-  icon, title, description, trailing, meta, muted = false, asChild = false, className, children, ...props
+  icon,
+  title,
+  description,
+  trailing,
+  meta,
+  muted = false,
+  asChild = false,
+  className,
+  children,
+  ...props
 }: AppTileProps): JSX.Element {
   const content = (
     <>
       {icon !== null && icon !== undefined && (
         <span data-slot="app-tile-head" className={appTileHead}>
-          <span data-slot="app-tile-glyph" aria-hidden="true" className={appTileGlyph({ muted })}>{icon}</span>
+          <span data-slot="app-tile-glyph" aria-hidden="true" className={appTileGlyph({ muted })}>
+            {icon}
+          </span>
         </span>
       )}
       <span data-slot="app-tile-text" className={appTileText}>
-        <span data-slot="app-tile-title" className={appTileTitle({ muted })}>{title}</span>
-        {description !== null && description !== undefined && <span data-slot="app-tile-description" className={appTileDescription}>{description}</span>}
+        <span data-slot="app-tile-title" className={appTileTitle({ muted })}>
+          {title}
+        </span>
+        {description !== null && description !== undefined && (
+          <span data-slot="app-tile-description" className={appTileDescription}>
+            {description}
+          </span>
+        )}
       </span>
-      {meta !== null && meta !== undefined && <span data-slot="app-tile-meta" className={appTileMeta}>{meta}</span>}
+      {meta !== null && meta !== undefined && (
+        <span data-slot="app-tile-meta" className={appTileMeta}>
+          {meta}
+        </span>
+      )}
     </>
   );
   const faceProps = {
@@ -53,11 +82,22 @@ export function AppTile({
   };
   return (
     <div data-slot="app-tile" data-muted={muted || undefined} className={appTileRoot}>
-      {asChild
-        ? <Slot {...faceProps} {...props}><Slottable>{children}</Slottable>{content}</Slot>
-        : <button type="button" {...faceProps} {...props}>{content}</button>}
+      {asChild ? (
+        <Slot {...faceProps} {...props}>
+          <Slottable>{children}</Slottable>
+          {content}
+        </Slot>
+      ) : (
+        <button type="button" {...faceProps} {...props}>
+          {content}
+        </button>
+      )}
       {/* The trailing slot is a sibling of the tile target: an interactive child (a Menu) never nests in the button and never reaches its click. */}
-      {trailing !== null && trailing !== undefined && <div data-slot="app-tile-trailing" className={appTileTrailing}>{trailing}</div>}
+      {trailing !== null && trailing !== undefined && (
+        <div data-slot="app-tile-trailing" className={appTileTrailing}>
+          {trailing}
+        </div>
+      )}
     </div>
   );
 }

@@ -67,23 +67,41 @@ Align bar:
 ```tsx
 const AlignSample = (props: Partial<ButtonGroupProps>) => (
   <ButtonGroup aria-label="Align" {...props}>
-    <IconButton label="Align left"><AlignStartVertical /></IconButton>
-    <IconButton label="Align horizontal centers"><AlignCenterVertical /></IconButton>
-    <IconButton label="Align right"><AlignEndVertical /></IconButton>
+    <IconButton label="Align left">
+      <AlignStartVertical />
+    </IconButton>
+    <IconButton label="Align horizontal centers">
+      <AlignCenterVertical />
+    </IconButton>
+    <IconButton label="Align right">
+      <AlignEndVertical />
+    </IconButton>
     <ButtonGroupSeparator />
-    <IconButton label="Align top"><AlignStartHorizontal /></IconButton>
-    <IconButton label="Align vertical centers"><AlignCenterHorizontal /></IconButton>
-    <IconButton label="Align bottom"><AlignEndHorizontal /></IconButton>
+    <IconButton label="Align top">
+      <AlignStartHorizontal />
+    </IconButton>
+    <IconButton label="Align vertical centers">
+      <AlignCenterHorizontal />
+    </IconButton>
+    <IconButton label="Align bottom">
+      <AlignEndHorizontal />
+    </IconButton>
   </ButtonGroup>
 );
 
 <div className="grid justify-items-start gap-12">
   <AlignSample />
   <ButtonGroup aria-label="Edit" size="sm">
-    <Button variant="ghost" iconStart={<Scissors />}>Cut</Button>
-    <Button variant="ghost" iconStart={<Copy />}>Copy</Button>
+    <Button variant="ghost" iconStart={<Scissors />}>
+      Cut
+    </Button>
+    <Button variant="ghost" iconStart={<Copy />}>
+      Copy
+    </Button>
     <ButtonGroupSeparator />
-    <IconButton label="Delete"><Trash2 /></IconButton>
+    <IconButton label="Delete">
+      <Trash2 />
+    </IconButton>
   </ButtonGroup>
 </div>
 ```

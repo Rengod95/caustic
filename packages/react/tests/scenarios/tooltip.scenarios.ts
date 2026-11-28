@@ -18,9 +18,7 @@ export const scenarios = [
       },
       {
         event: 'onOpenChange',
-        args: [
-          true,
-        ],
+        args: [true],
       },
     ],
   },

@@ -3,9 +3,20 @@ import type { ComponentProps, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Tone, Variant } from '../../lib/common-props.ts';
 import { DotOrb } from '../../icons/dot-orb.tsx';
-import { categoryKey, categoryTagClass, type CategoryIndex, type CategoryKind } from '../../lib/category.ts';
 import {
-  badgeCategoryTokenClass, badgeIconVariants, badgeLeadVariants, badgeTokenLabelClass, badgeTokenVariants, badgeSwatchVariants, badgeVariants,
+  categoryKey,
+  categoryTagClass,
+  type CategoryIndex,
+  type CategoryKind,
+} from '../../lib/category.ts';
+import {
+  badgeCategoryTokenClass,
+  badgeIconVariants,
+  badgeLeadVariants,
+  badgeTokenLabelClass,
+  badgeTokenVariants,
+  badgeSwatchVariants,
+  badgeVariants,
 } from './badge.variants.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 
@@ -38,7 +49,19 @@ const present = (n: ReactNode) => n !== null && n !== undefined && n !== false;
 
 /** Small read-only status or count label, token name (token, swatch) or graded result (lead). Use Chip for removable tokens and Kbd for keys. */
 export function Badge({
-  tone: toneProp, variant: variantProp, radius: radiusProp, category, size, icon, dot = false, swatch, token = false, lead, className, children, ...props
+  tone: toneProp,
+  variant: variantProp,
+  radius: radiusProp,
+  category,
+  size,
+  icon,
+  dot = false,
+  swatch,
+  token = false,
+  lead,
+  className,
+  children,
+  ...props
 }: BadgeProps): JSX.Element {
   const tone: Tone | 'category' = toneProp ?? 'neutral';
   const variant: Variant = variantProp ?? 'soft';
@@ -48,33 +71,80 @@ export function Badge({
   const radius: Radius | undefined = radiusProp ?? (token || hasLead ? 'sm' : undefined);
   // Category: the hue of the index or kind (blue when unset). block is the neutral kind, so it takes the neutral classes.
   const key = tone === 'category' ? categoryKey(category) : undefined;
-  const hueClass = key !== undefined && key !== 'block' ? (token ? badgeCategoryTokenClass[key] : categoryTagClass(variant, key)) : '';
+  const hueClass =
+    key !== undefined && key !== 'block'
+      ? token
+        ? badgeCategoryTokenClass[key]
+        : categoryTagClass(variant, key)
+      : '';
   const colour: Tone | 'category' = tone === 'category' && hueClass === '' ? 'neutral' : tone;
   const root = token
     ? badgeTokenVariants({ tone: colour, variant, radius: radius ?? 'sm', size: sz })
     : badgeVariants({ tone: colour, variant, radius, size: sz, lead: hasLead });
   const color = typeof swatch === 'string' ? swatch : undefined;
   return (
-    <span data-slot="badge" data-tone={tone} data-category={key} data-variant={variant} data-token={token || undefined} className={cn(root, hueClass, className)} {...props}>
+    <span
+      data-slot="badge"
+      data-tone={tone}
+      data-category={key}
+      data-variant={variant}
+      data-token={token || undefined}
+      className={cn(root, hueClass, className)}
+      {...props}
+    >
       {present(swatch) ? (
-        <span data-slot="badge-swatch" aria-hidden className={badgeSwatchVariants({ size: sz })} style={color ? cssVars({ '--swatch': color }) : undefined}>
+        <span
+          data-slot="badge-swatch"
+          aria-hidden
+          className={badgeSwatchVariants({ size: sz })}
+          style={color ? cssVars({ '--swatch': color }) : undefined}
+        >
           {color ? null : swatch}
         </span>
       ) : null}
-      {icon ? <span data-slot="badge-icon" aria-hidden className={badgeIconVariants({ size: sz, token })}>{icon}</span> : null}
+      {icon ? (
+        <span data-slot="badge-icon" aria-hidden className={badgeIconVariants({ size: sz, token })}>
+          {icon}
+        </span>
+      ) : null}
       {/* The status mark is the still DotOrb in the badge text colour, so it follows tone and variant. */}
-      {dot ? <span data-slot="badge-dot" aria-hidden className="inline-flex size-icon-xs shrink-0 items-center justify-center"><DotOrb state="listening" tone="current" kind="mark" size={12} live={false} /></span> : null}
+      {dot ? (
+        <span
+          data-slot="badge-dot"
+          aria-hidden
+          className="inline-flex size-icon-xs shrink-0 items-center justify-center"
+        >
+          <DotOrb state="listening" tone="current" kind="mark" size={12} live={false} />
+        </span>
+      ) : null}
       {/* The lead pill is neutral for a category badge: the grade reads as ink, and the hue stays on the root. */}
-      {hasLead ? <span data-slot="badge-lead" className={badgeLeadVariants({ tone: tone === 'category' ? 'neutral' : tone, on: variant, size: sz })}>{lead}</span> : null}
+      {hasLead ? (
+        <span
+          data-slot="badge-lead"
+          className={badgeLeadVariants({
+            tone: tone === 'category' ? 'neutral' : tone,
+            on: variant,
+            size: sz,
+          })}
+        >
+          {lead}
+        </span>
+      ) : null}
       {token && present(children) ? (
         // A long path truncates from the front so the useful end (".solid") stays visible: the label runs rtl (ellipsis at
         // the start) and the text sits in an ltr isolate so the dots keep their order. title carries the full path.
-        <span data-slot="badge-label" title={typeof children === 'string' ? children : undefined} className={badgeTokenLabelClass}>
+        <span
+          data-slot="badge-label"
+          title={typeof children === 'string' ? children : undefined}
+          className={badgeTokenLabelClass}
+        >
           <bdi dir="ltr">{children}</bdi>
         </span>
       ) : hasLead && present(children) ? (
         <span data-slot="badge-label">{children}</span>
-      ) : children}
+      ) : (
+        children
+      )}
     </span>
   );
 }

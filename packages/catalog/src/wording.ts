@@ -9,11 +9,23 @@ const wordingRules: { pattern: RegExp; message: string }[] = [
   { pattern: /·/, message: 'middle dot (use a comma, a colon or two sentences)' },
   { pattern: /[ᄀ-ᇿ㄰-㆏가-힣]/, message: 'Korean text (write English only)' },
   { pattern: /\b(fresnel|axiom)\b/i, message: 'product name (write for any library user)' },
-  { pattern: /\b(as before|formerly)\b/i, message: 'process or history wording (describe what the component does now, in present tense)' },
-  { pattern: /\b(foundation|principles)\b/i, message: 'internal document or rule name (state the rule, not where it was written)' },
+  {
+    pattern: /\b(as before|formerly)\b/i,
+    message: 'process or history wording (describe what the component does now, in present tense)',
+  },
+  {
+    pattern: /\b(foundation|principles)\b/i,
+    message: 'internal document or rule name (state the rule, not where it was written)',
+  },
   // A policy code is an uppercase P and one or two digits. "Display P3" is a colour space, not a code.
-  { pattern: /(?<!Display[ -])\bP\d{1,2}\b/, message: 'internal document or rule name (state the rule, not where it was written)' },
-  { pattern: /\bspecs?\b/i, message: 'the word "spec" (describe the component, not the document it came from)' },
+  {
+    pattern: /(?<!Display[ -])\bP\d{1,2}\b/,
+    message: 'internal document or rule name (state the rule, not where it was written)',
+  },
+  {
+    pattern: /\bspecs?\b/i,
+    message: 'the word "spec" (describe the component, not the document it came from)',
+  },
 ];
 
 /** Sentences the rules must accept (true) or block (false). A rule change that blocks ordinary wording, or lets an internal
@@ -38,15 +50,18 @@ const selfCases: [string, boolean][] = [
 /** Problems with the rules themselves: an accepted sentence that is blocked, or a blocked one that passes. */
 export function wordingSelfCheck(): string[] {
   return selfCases.flatMap(([text, accepted]) => {
-    const blocked = wordingRules.some(rule => rule.pattern.test(text));
-    return blocked === accepted ? [`wording self-check: "${text}" should ${accepted ? 'pass' : 'be blocked'}`] : [];
+    const blocked = wordingRules.some((rule) => rule.pattern.test(text));
+    return blocked === accepted
+      ? [`wording self-check: "${text}" should ${accepted ? 'pass' : 'be blocked'}`]
+      : [];
   });
 }
 
 /** Every string in an authored value (record keys included), with a path for the message. */
 function* strings(value: unknown, path: string): Generator<[string, string]> {
   if (typeof value === 'string') yield [path, value];
-  else if (Array.isArray(value)) for (const [i, v] of value.entries()) yield* strings(v, `${path}[${i}]`);
+  else if (Array.isArray(value))
+    for (const [i, v] of value.entries()) yield* strings(v, `${path}[${i}]`);
   else if (typeof value === 'object' && value !== null) {
     for (const [k, v] of Object.entries(value)) {
       yield [`${path}.${k}`, k];
@@ -61,7 +76,10 @@ export function wordingProblems(label: string, value: unknown): string[] {
   for (const [path, text] of strings(value, '')) {
     for (const rule of wordingRules) {
       const m = rule.pattern.exec(text);
-      if (m) out.push(`${label}${path}: ${rule.message}, found "${m[0]}" in "${text.length > 70 ? `${text.slice(0, 70)}...` : text}"`);
+      if (m)
+        out.push(
+          `${label}${path}: ${rule.message}, found "${m[0]}" in "${text.length > 70 ? `${text.slice(0, 70)}...` : text}"`,
+        );
     }
   }
   return out;

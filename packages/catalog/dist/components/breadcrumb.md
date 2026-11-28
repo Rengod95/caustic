@@ -68,7 +68,9 @@ Trail:
 ```tsx
 <>
   <Breadcrumb aria-label="Breadcrumb">
-    <BreadcrumbItem href="#" icon={<House />}>Home</BreadcrumbItem>
+    <BreadcrumbItem href="#" icon={<House />}>
+      Home
+    </BreadcrumbItem>
     <BreadcrumbItem href="#">Pricing refresh</BreadcrumbItem>
     <BreadcrumbItem href="#">Pages</BreadcrumbItem>
     <BreadcrumbCurrent>Pricing / Desktop</BreadcrumbCurrent>

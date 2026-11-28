@@ -7,7 +7,7 @@ const sizes = ['xs', 'sm', 'md', 'lg'] as const;
 
 export const fixture: Fixture = defineFixture({
   id: 'checkbox',
-  render: props => <Checkbox aria-label="High contrast" {...props} />,
+  render: (props) => <Checkbox aria-label="High contrast" {...props} />,
   examples: {
     // Every state the box has, side by side. Each box is live: press it to see the check draw in.
     states: () => (
@@ -25,19 +25,34 @@ export const fixture: Fixture = defineFixture({
     variants: () => (
       <div className="grid w-fit grid-cols-[auto_repeat(5,auto)] items-center gap-x-24 gap-y-12">
         <span />
-        {tones.map(t => <span key={t} className="text-caption text-text-tertiary">{t}</span>)}
-        {variants.map(v => (
+        {tones.map((t) => (
+          <span key={t} className="text-caption text-text-tertiary">
+            {t}
+          </span>
+        ))}
+        {variants.map((v) => (
           <div key={v} className="contents">
             <span className="text-caption text-text-tertiary">{v}</span>
-            {tones.map(t => <Checkbox key={t} variant={v} tone={t} defaultChecked aria-label={`${v} ${t}`} />)}
+            {tones.map((t) => (
+              <Checkbox key={t} variant={v} tone={t} defaultChecked aria-label={`${v} ${t}`} />
+            ))}
           </div>
         ))}
       </div>
     ),
     sizes: () => (
       <div className="flex flex-wrap items-center gap-16">
-        {sizes.map(s => <Checkbox key={s} size={s} defaultChecked aria-label={`Size ${s}`} />)}
-        {sizes.map(s => <Checkbox key={`m-${s}`} size={s} defaultChecked="indeterminate" aria-label={`Mixed size ${s}`} />)}
+        {sizes.map((s) => (
+          <Checkbox key={s} size={s} defaultChecked aria-label={`Size ${s}`} />
+        ))}
+        {sizes.map((s) => (
+          <Checkbox
+            key={`m-${s}`}
+            size={s}
+            defaultChecked="indeterminate"
+            aria-label={`Mixed size ${s}`}
+          />
+        ))}
       </div>
     ),
     // A native label around the box: pressing the text toggles it.

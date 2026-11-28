@@ -2,7 +2,18 @@
 import * as RS from '@radix-ui/react-select';
 import { Check } from '../../icons/index.ts';
 import {
-  Children, createContext, isValidElement, useCallback, useContext, useId, useMemo, useRef, useState, type ComponentProps, type ReactNode, type JSX,
+  Children,
+  createContext,
+  isValidElement,
+  useCallback,
+  useContext,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+  type ReactNode,
+  type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
@@ -12,16 +23,37 @@ import { AnimatePresence, DUR, EASE, motion, motionStyle, useIsPresent } from '.
 import { surfaceVariantsOf, useMotionReduced } from '../../lib/motion-presets.tsx';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useRovingItems } from '../../hooks/use-roving-items.ts';
-import { menuHeadingVariants, menuItemVariants, menuSeparatorVariants, menuSurfaceVariants } from '../menu/menu.variants.ts';
+import {
+  menuHeadingVariants,
+  menuItemVariants,
+  menuSeparatorVariants,
+  menuSurfaceVariants,
+} from '../menu/menu.variants.ts';
 import { useFieldContext } from '../field/field-context.ts';
 import { PickerTrigger, PickerTriggerChevron } from '../picker-trigger/picker-trigger.tsx';
-import { selectCheckVariants, selectOptionVariants, selectTriggerVariants } from './select.variants.ts';
+import {
+  selectCheckVariants,
+  selectOptionVariants,
+  selectTriggerVariants,
+} from './select.variants.ts';
 
 /** The field-family sizes: trigger heights xs 32, sm 36, md 40, lg 44 (the control xl is not a field size). */
 type SelectSize = Exclude<Size, 'xl'>;
 type SelectVariant = Variant;
-interface SelectContextValue { inline: boolean; value: string; choose: (value: string) => void; size: SelectSize | undefined; reduced: boolean }
-const SelectContext = createContext<SelectContextValue>({ inline: false, value: '', choose: () => {}, size: undefined, reduced: false });
+interface SelectContextValue {
+  inline: boolean;
+  value: string;
+  choose: (value: string) => void;
+  size: SelectSize | undefined;
+  reduced: boolean;
+}
+const SelectContext = createContext<SelectContextValue>({
+  inline: false,
+  value: '',
+  choose: () => {},
+  size: undefined,
+  reduced: false,
+});
 const GroupContext = createContext<string | undefined>(undefined);
 
 export interface SelectOptionProps extends Omit<ComponentProps<'div'>, 'children' | 'onSelect'> {
@@ -33,7 +65,10 @@ export interface SelectOptionProps extends Omit<ComponentProps<'div'>, 'children
 }
 
 /** variant styles the trigger as a field; size steps its height. The listbox is the Menu surface in every case. */
-export interface SelectProps extends Omit<ComponentProps<'button'>, 'value' | 'defaultValue' | 'onChange' | 'placeholder' | 'name' | 'children'> {
+export interface SelectProps extends Omit<
+  ComponentProps<'button'>,
+  'value' | 'defaultValue' | 'onChange' | 'placeholder' | 'name' | 'children'
+> {
   /** Field face, as in Input: outline (default), solid, subtle, soft or ghost. Unset inside a Field = the Field's variant. */
   variant?: SelectVariant | undefined;
   /** Trigger height: xs 32, sm 36, md 40 (default), lg 44. */
@@ -79,16 +114,22 @@ function listboxVariantsOf(reduced: boolean): Variants {
 const OPTIONS = '[role="option"]:not([aria-disabled="true"])';
 
 /** The props an option element is read by: its value and its label. */
-interface OptionElementProps { value?: string; children?: ReactNode }
+interface OptionElementProps {
+  value?: string;
+  children?: ReactNode;
+}
 
 /** Text of the option whose value is `value`, found in the static children tree (inline mode only). */
 function labelOf(children: ReactNode, value: string): ReactNode {
   let found: ReactNode = null;
-  const walk = (nodes: ReactNode) => Children.forEach(nodes, node => {
-    if ((found !== null && found !== undefined) || !isValidElement<OptionElementProps>(node)) return;
-    if (typeof node.props.value === 'string' && node.props.value === value) found = node.props.children;
-    else walk(node.props.children);
-  });
+  const walk = (nodes: ReactNode) =>
+    Children.forEach(nodes, (node) => {
+      if ((found !== null && found !== undefined) || !isValidElement<OptionElementProps>(node))
+        return;
+      if (typeof node.props.value === 'string' && node.props.value === value)
+        found = node.props.children;
+      else walk(node.props.children);
+    });
   walk(children);
   return found;
 }
@@ -97,13 +138,24 @@ function labelOf(children: ReactNode, value: string): ReactNode {
  * The inline listbox. It reads its exit state from the AnimatePresence above it: while it fades out it is inert and
  * hidden from assistive tech. Motion's own drag handlers are left out, since they would replace the DOM ones.
  */
-function InlineListbox({ children, style, ...props }: Omit<ComponentProps<'div'>, 'onDrag' | 'onDragStart' | 'onDragEnd' | 'onAnimationStart'>) {
+function InlineListbox({
+  children,
+  style,
+  ...props
+}: Omit<ComponentProps<'div'>, 'onDrag' | 'onDragStart' | 'onDragEnd' | 'onAnimationStart'>) {
   const present = useIsPresent();
   const reduced = useMotionReduced();
   return (
     <motion.div
-      variants={listboxVariantsOf(reduced)} initial="hidden" animate="shown" exit="gone" {...defined(props)} {...defined({ style: motionStyle(style) })}
-      data-state={present ? 'open' : 'closed'} inert={!present || undefined} aria-hidden={!present || undefined}
+      variants={listboxVariantsOf(reduced)}
+      initial="hidden"
+      animate="shown"
+      exit="gone"
+      {...defined(props)}
+      {...defined({ style: motionStyle(style) })}
+      data-state={present ? 'open' : 'closed'}
+      inert={!present || undefined}
+      aria-hidden={!present || undefined}
     >
       {children}
     </motion.div>
@@ -112,11 +164,35 @@ function InlineListbox({ children, style, ...props }: Omit<ComponentProps<'div'>
 
 /** Chooses one value from a short list. The listbox is the Menu surface with role="option" items. */
 export function Select({
-  value, defaultValue, onValueChange, open, defaultOpen, onOpenChange, placeholder, disabled, invalid, name, inline = false, selected: _selected,
-  listboxClassName, variant, size: sizeProp, className, children, ...props
+  value,
+  defaultValue,
+  onValueChange,
+  open,
+  defaultOpen,
+  onOpenChange,
+  placeholder,
+  disabled,
+  invalid,
+  name,
+  inline = false,
+  selected: _selected,
+  listboxClassName,
+  variant,
+  size: sizeProp,
+  className,
+  children,
+  ...props
 }: SelectProps): JSX.Element {
-  const [val, setVal] = useControllableState<string>({ value: value === null ? '' : value, defaultValue: defaultValue ?? '', onChange: onValueChange });
-  const [isOpen, setOpen] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen ?? false, onChange: onOpenChange });
+  const [val, setVal] = useControllableState<string>({
+    value: value === null ? '' : value,
+    defaultValue: defaultValue ?? '',
+    onChange: onValueChange,
+  });
+  const [isOpen, setOpen] = useControllableState<boolean>({
+    value: open,
+    defaultValue: defaultOpen ?? false,
+    onChange: onOpenChange,
+  });
   const reduced = useMotionReduced();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const listId = useId();
@@ -125,24 +201,58 @@ export function Select({
   const field = useFieldContext();
   const size = sizeProp ?? field?.size;
   const trigger = selectTriggerVariants({ variant: variant ?? field?.variant ?? 'outline', size });
-  const onKeyDown = useRovingItems({ selector: OPTIONS, onEscape: () => { setOpen(false); triggerRef.current?.focus(); }, onTab: () => setOpen(false) });
-  const choose = useCallback((next: string) => { setVal(next); setOpen(false); triggerRef.current?.focus(); }, [setVal, setOpen]);
-  const ctxValue = useMemo<SelectContextValue>(() => ({ inline, value: val, choose, size, reduced }), [inline, val, choose, size, reduced]);
+  const onKeyDown = useRovingItems({
+    selector: OPTIONS,
+    onEscape: () => {
+      setOpen(false);
+      triggerRef.current?.focus();
+    },
+    onTab: () => setOpen(false),
+  });
+  const choose = useCallback(
+    (next: string) => {
+      setVal(next);
+      setOpen(false);
+      triggerRef.current?.focus();
+    },
+    [setVal, setOpen],
+  );
+  const ctxValue = useMemo<SelectContextValue>(
+    () => ({ inline, value: val, choose, size, reduced }),
+    [inline, val, choose, size, reduced],
+  );
 
   if (!inline) {
     return (
       <SelectContext.Provider value={ctxValue}>
         {/* The Select owns the value (controlled or not), so the trigger label follows every choice even while the listbox is unmounted. */}
-        <RS.Root {...defined({ disabled, name })} value={val} onValueChange={setVal} open={isOpen} onOpenChange={setOpen}>
+        <RS.Root
+          {...defined({ disabled, name })}
+          value={val}
+          onValueChange={setVal}
+          open={isOpen}
+          onOpenChange={setOpen}
+        >
           <RS.Trigger asChild>
             <PickerTrigger
-              id={field?.id} data-slot="select-trigger" variant="bare" trailing={<PickerTriggerChevron />} invalid={invalid} disabled={disabled}
-              className={cn(trigger, '[&[data-placeholder]_[data-slot=picker-trigger-value]]:text-text-tertiary', className)}
+              id={field?.id}
+              data-slot="select-trigger"
+              variant="bare"
+              trailing={<PickerTriggerChevron />}
+              invalid={invalid}
+              disabled={disabled}
+              className={cn(
+                trigger,
+                '[&[data-placeholder]_[data-slot=picker-trigger-value]]:text-text-tertiary',
+                className,
+              )}
               {...props}
             >
               {/* The listbox mounts only while open (it animates in and out), so Radix cannot copy the chosen item's text
                   while closed. The label is read from the static children instead. */}
-              <RS.Value placeholder={placeholder}>{val ? labelOf(children, val) : undefined}</RS.Value>
+              <RS.Value placeholder={placeholder}>
+                {val ? labelOf(children, val) : undefined}
+              </RS.Value>
             </PickerTrigger>
           </RS.Trigger>
           <RS.Portal>
@@ -150,7 +260,18 @@ export function Select({
             <AnimatePresence>
               {isOpen && (
                 <RS.Content key="select" forceMount asChild position="popper" sideOffset={6}>
-                  <motion.div data-slot="select" variants={listboxVariantsOf(reduced)} initial="hidden" animate="shown" exit="gone" className={cn(surface, 'z-60 min-w-[var(--radix-select-trigger-width)] max-w-modal-sm max-h-(--radix-select-content-available-height) origin-(--radix-select-content-transform-origin) overflow-y-auto', listboxClassName)}>
+                  <motion.div
+                    data-slot="select"
+                    variants={listboxVariantsOf(reduced)}
+                    initial="hidden"
+                    animate="shown"
+                    exit="gone"
+                    className={cn(
+                      surface,
+                      'z-60 min-w-[var(--radix-select-trigger-width)] max-w-modal-sm max-h-(--radix-select-content-available-height) origin-(--radix-select-content-transform-origin) overflow-y-auto',
+                      listboxClassName,
+                    )}
+                  >
                     <RS.Viewport className="flex flex-col gap-4">{children}</RS.Viewport>
                   </motion.div>
                 </RS.Content>
@@ -166,8 +287,18 @@ export function Select({
   return (
     <SelectContext.Provider value={ctxValue}>
       <PickerTrigger
-        ref={triggerRef} id={field?.id} data-slot="select-trigger" variant="bare" role="combobox" trailing={<PickerTriggerChevron />} open={isOpen} invalid={invalid} disabled={disabled}
-        aria-haspopup="listbox" aria-controls={isOpen ? listId : undefined} placeholder={placeholder}
+        ref={triggerRef}
+        id={field?.id}
+        data-slot="select-trigger"
+        variant="bare"
+        role="combobox"
+        trailing={<PickerTriggerChevron />}
+        open={isOpen}
+        invalid={invalid}
+        disabled={disabled}
+        aria-haspopup="listbox"
+        aria-controls={isOpen ? listId : undefined}
+        placeholder={placeholder}
         onClick={() => setOpen(!isOpen)}
         className={cn(trigger, className)}
         {...props}
@@ -177,9 +308,18 @@ export function Select({
       <AnimatePresence>
         {isOpen && (
           <InlineListbox
-            key="select" id={listId} role="listbox" tabIndex={-1} data-slot="select" data-inline=""
+            key="select"
+            id={listId}
+            role="listbox"
+            tabIndex={-1}
+            data-slot="select"
+            data-inline=""
             aria-label={typeof props['aria-label'] === 'string' ? props['aria-label'] : undefined}
-            className={cn(surface, 'flex flex-col gap-4 data-[state=closed]:pointer-events-none', listboxClassName)}
+            className={cn(
+              surface,
+              'flex flex-col gap-4 data-[state=closed]:pointer-events-none',
+              listboxClassName,
+            )}
             onKeyDown={onKeyDown}
           >
             {children}
@@ -192,41 +332,117 @@ export function Select({
 
 /** One choice (menu item anatomy, role option). */
 export function SelectOption({
-  value, selected, disabled = false, className, children, onFocus, onBlur, onPointerMove, onClick, onKeyDown, ...props
+  value,
+  selected,
+  disabled = false,
+  className,
+  children,
+  onFocus,
+  onBlur,
+  onPointerMove,
+  onClick,
+  onKeyDown,
+  ...props
 }: SelectOptionProps): JSX.Element {
   const ctx = useContext(SelectContext);
   const [highlighted, setHighlighted] = useState(false);
   const chosen = selected ?? (ctx.value !== '' && ctx.value === value);
   // Option rows share the trigger's size name: field and option row heights match (32 / 36 / 40 / 44).
-  const classes = cn(menuItemVariants({ size: ctx.size ?? 'md' }), selectOptionVariants(), className);
+  const classes = cn(
+    menuItemVariants({ size: ctx.size ?? 'md' }),
+    selectOptionVariants(),
+    className,
+  );
   if (!ctx.inline) {
     return (
-      <RS.Item asChild data-slot="select-option" value={value} disabled={disabled} onClick={onClick} onKeyDown={onKeyDown} onFocus={onFocus} onBlur={onBlur} onPointerMove={onPointerMove} data-selected={chosen ? '' : undefined} title={typeof children === 'string' ? children : undefined} {...props}>
+      <RS.Item
+        asChild
+        data-slot="select-option"
+        value={value}
+        disabled={disabled}
+        onClick={onClick}
+        onKeyDown={onKeyDown}
+        onFocus={onFocus}
+        onBlur={onBlur}
+        onPointerMove={onPointerMove}
+        data-selected={chosen ? '' : undefined}
+        title={typeof children === 'string' ? children : undefined}
+        {...props}
+      >
         <div className={cn(classes, 'group')}>
-          <RS.ItemText><span data-slot="select-option-label" className="block min-w-0 truncate">{children}</span></RS.ItemText>
-          {selected
-            ? <span data-slot="select-check" aria-hidden="true" className={selectCheckVariants()}><Check /></span>
-            : <RS.ItemIndicator data-slot="select-check" aria-hidden="true" className={selectCheckVariants()}><Check /></RS.ItemIndicator>}
+          <RS.ItemText>
+            <span data-slot="select-option-label" className="block min-w-0 truncate">
+              {children}
+            </span>
+          </RS.ItemText>
+          {selected ? (
+            <span data-slot="select-check" aria-hidden="true" className={selectCheckVariants()}>
+              <Check />
+            </span>
+          ) : (
+            <RS.ItemIndicator
+              data-slot="select-check"
+              aria-hidden="true"
+              className={selectCheckVariants()}
+            >
+              <Check />
+            </RS.ItemIndicator>
+          )}
         </div>
       </RS.Item>
     );
   }
-  const choose = () => { if (!disabled) ctx.choose(value); };
+  const choose = () => {
+    if (!disabled) ctx.choose(value);
+  };
   return (
     <div
-      role="option" tabIndex={-1} aria-selected={chosen} aria-disabled={disabled || undefined}
-      data-slot="select-option" data-selected={chosen ? '' : undefined} data-disabled={disabled ? '' : undefined}
+      role="option"
+      tabIndex={-1}
+      aria-selected={chosen}
+      aria-disabled={disabled || undefined}
+      data-slot="select-option"
+      data-selected={chosen ? '' : undefined}
+      data-disabled={disabled ? '' : undefined}
       data-highlighted={highlighted ? '' : undefined}
       className={cn(classes, 'group')}
-      onFocus={e => { setHighlighted(true); onFocus?.(e); }}
-      onBlur={e => { setHighlighted(false); onBlur?.(e); }}
-      onPointerMove={e => { if (!disabled && document.activeElement !== e.currentTarget) e.currentTarget.focus(); onPointerMove?.(e); }}
-      onClick={e => { onClick?.(e); if (!e.defaultPrevented) choose(); }}
-      onKeyDown={e => { onKeyDown?.(e); if (!e.defaultPrevented && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); choose(); } }}
+      onFocus={(e) => {
+        setHighlighted(true);
+        onFocus?.(e);
+      }}
+      onBlur={(e) => {
+        setHighlighted(false);
+        onBlur?.(e);
+      }}
+      onPointerMove={(e) => {
+        if (!disabled && document.activeElement !== e.currentTarget) e.currentTarget.focus();
+        onPointerMove?.(e);
+      }}
+      onClick={(e) => {
+        onClick?.(e);
+        if (!e.defaultPrevented) choose();
+      }}
+      onKeyDown={(e) => {
+        onKeyDown?.(e);
+        if (!e.defaultPrevented && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          choose();
+        }
+      }}
       {...props}
     >
-      <span data-slot="select-option-label" className="min-w-0 truncate" title={typeof children === 'string' ? children : undefined}>{children}</span>
-      {chosen && <span data-slot="select-check" aria-hidden="true" className={selectCheckVariants()}><Check /></span>}
+      <span
+        data-slot="select-option-label"
+        className="min-w-0 truncate"
+        title={typeof children === 'string' ? children : undefined}
+      >
+        {children}
+      </span>
+      {chosen && (
+        <span data-slot="select-check" aria-hidden="true" className={selectCheckVariants()}>
+          <Check />
+        </span>
+      )}
     </div>
   );
 }
@@ -236,9 +452,15 @@ export function SelectGroup({ children, ...props }: ComponentProps<'div'>): JSX.
   const ctx = useContext(SelectContext);
   return (
     <GroupContext.Provider value={id}>
-      {ctx.inline
-        ? <div role="group" aria-labelledby={id} data-slot="select-group" {...props}>{children}</div>
-        : <RS.Group data-slot="select-group" aria-labelledby={id} {...props}>{children}</RS.Group>}
+      {ctx.inline ? (
+        <div role="group" aria-labelledby={id} data-slot="select-group" {...props}>
+          {children}
+        </div>
+      ) : (
+        <RS.Group data-slot="select-group" aria-labelledby={id} {...props}>
+          {children}
+        </RS.Group>
+      )}
     </GroupContext.Provider>
   );
 }
@@ -246,9 +468,23 @@ export function SelectGroup({ children, ...props }: ComponentProps<'div'>): JSX.
 export function SelectHeading({ className, id, ...props }: ComponentProps<'div'>): JSX.Element {
   const group = useContext(GroupContext);
   const ctx = useContext(SelectContext);
-  return <div data-slot="select-heading" id={id ?? group} className={cn(menuHeadingVariants({ size: ctx.size ?? 'md' }), 'text-small', className)} {...props} />;
+  return (
+    <div
+      data-slot="select-heading"
+      id={id ?? group}
+      className={cn(menuHeadingVariants({ size: ctx.size ?? 'md' }), 'text-small', className)}
+      {...props}
+    />
+  );
 }
 
 export function SelectSeparator({ className, ...props }: ComponentProps<'div'>): JSX.Element {
-  return <div aria-hidden="true" data-slot="select-separator" className={cn(menuSeparatorVariants(), className)} {...props} />;
+  return (
+    <div
+      aria-hidden="true"
+      data-slot="select-separator"
+      className={cn(menuSeparatorVariants(), className)}
+      {...props}
+    />
+  );
 }

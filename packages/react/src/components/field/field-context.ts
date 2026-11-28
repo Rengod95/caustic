@@ -7,6 +7,15 @@ import type { Variant } from '../../lib/common-props.ts';
  * `variant` and `size` are the Field's face and size for the control inside it (an explicit control prop wins).
  * With multiControl there is no single control: `id` is undefined and controls only read invalid, disabled and required.
  */
-export interface FieldContextValue { id?: string | undefined; describedBy?: string | undefined; invalid: boolean; disabled: boolean; required: boolean; variant?: Variant | undefined; size?: FieldSize | undefined }
-export const FieldContext: Context<FieldContextValue | null> = createContext<FieldContextValue | null>(null);
+export interface FieldContextValue {
+  id?: string | undefined;
+  describedBy?: string | undefined;
+  invalid: boolean;
+  disabled: boolean;
+  required: boolean;
+  variant?: Variant | undefined;
+  size?: FieldSize | undefined;
+}
+export const FieldContext: Context<FieldContextValue | null> =
+  createContext<FieldContextValue | null>(null);
 export const useFieldContext = (): FieldContextValue | null => useContext(FieldContext);

@@ -1,5 +1,15 @@
 import { cva } from 'class-variance-authority';
-import { gapClass, radiusClass, shadowFlatClass, sizeNoneClass, type Gap, type Variant, type Radius, type Size, type Shadow } from '../../lib/common-props.ts';
+import {
+  gapClass,
+  radiusClass,
+  shadowFlatClass,
+  sizeNoneClass,
+  type Gap,
+  type Variant,
+  type Radius,
+  type Size,
+  type Shadow,
+} from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // Choice tiles. A bare grid of equal tiles that invert when chosen. Every tile reads the common props:
@@ -19,7 +29,13 @@ type ChoiceTilesVariantAxes = { columns?: '1' | '2' | '3' | '4' | '5'; gap?: Gap
 /** Root: the grid and its gap. auto keeps the tile gap of 6. */
 export const choiceTilesVariants: VariantFn<ChoiceTilesVariantAxes> = cva('grid w-full', {
   variants: {
-    columns: { '1': 'grid-cols-1', '2': 'grid-cols-2', '3': 'grid-cols-3', '4': 'grid-cols-4', '5': 'grid-cols-5' },
+    columns: {
+      '1': 'grid-cols-1',
+      '2': 'grid-cols-2',
+      '3': 'grid-cols-3',
+      '4': 'grid-cols-4',
+      '5': 'grid-cols-5',
+    },
     gap: gapClass,
   },
   compoundVariants: [{ gap: 'auto', className: 'gap-6' }],
@@ -65,48 +81,106 @@ export const choiceTilesItemVariants: VariantFn<ChoiceTilesItemVariantAxes> = cv
       size: sizeNoneClass,
       shadow: shadowFlatClass,
       selection: {
-        invert: 'aria-checked:not-disabled:bg-surface-inverse aria-checked:not-disabled:text-text-inverse aria-checked:not-disabled:[&_[data-slot^=choice-tiles-]]:text-text-inverse aria-[checked=false]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
+        invert:
+          'aria-checked:not-disabled:bg-surface-inverse aria-checked:not-disabled:text-text-inverse aria-checked:not-disabled:[&_[data-slot^=choice-tiles-]]:text-text-inverse aria-[checked=false]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
         // The chosen tile takes a 1px inside edge; the tint rule below sets its wash and edge.
         tint: 'aria-checked:not-disabled:inset-ring',
       },
     },
     compoundVariants: [
       // Typography steps (title / description): xs 12 / 11, sm 13 / 11, md 15 / 12, lg 17 / 13. Heights fit the pair.
-      { glyph: false, size: 'xs', className: 'h-48 [&_[data-slot=choice-tiles-title]]:text-small [&_[data-slot=choice-tiles-description]]:text-caption' },
-      { glyph: false, size: 'sm', className: 'h-option-tile-h [&_[data-slot=choice-tiles-title]]:text-body [&_[data-slot=choice-tiles-description]]:text-caption' },
-      { glyph: false, size: 'md', className: 'h-64 gap-4 [&_[data-slot=choice-tiles-title]]:text-title-sm [&_[data-slot=choice-tiles-description]]:text-small' },
-      { glyph: false, size: 'lg', className: 'h-tile-h-lg gap-4 [&_[data-slot=choice-tiles-title]]:text-title [&_[data-slot=choice-tiles-description]]:text-body' },
+      {
+        glyph: false,
+        size: 'xs',
+        className:
+          'h-48 [&_[data-slot=choice-tiles-title]]:text-small [&_[data-slot=choice-tiles-description]]:text-caption',
+      },
+      {
+        glyph: false,
+        size: 'sm',
+        className:
+          'h-option-tile-h [&_[data-slot=choice-tiles-title]]:text-body [&_[data-slot=choice-tiles-description]]:text-caption',
+      },
+      {
+        glyph: false,
+        size: 'md',
+        className:
+          'h-64 gap-4 [&_[data-slot=choice-tiles-title]]:text-title-sm [&_[data-slot=choice-tiles-description]]:text-small',
+      },
+      {
+        glyph: false,
+        size: 'lg',
+        className:
+          'h-tile-h-lg gap-4 [&_[data-slot=choice-tiles-title]]:text-title [&_[data-slot=choice-tiles-description]]:text-body',
+      },
       // Glyph tiles take the same title steps: xs 12, sm 13, md 15, lg 17.
       { glyph: true, size: 'xs', className: 'h-56 [&_[data-slot=choice-tiles-title]]:text-small' },
-      { glyph: true, size: 'sm', className: 'h-tile-glyph-sm [&_[data-slot=choice-tiles-title]]:text-body' },
-      { glyph: true, size: 'md', className: 'h-tile-glyph-md [&_[data-slot=choice-tiles-title]]:text-title-sm' },
-      { glyph: true, size: 'lg', className: 'h-80 gap-8 [&_[data-slot=choice-tiles-title]]:text-title' },
+      {
+        glyph: true,
+        size: 'sm',
+        className: 'h-tile-glyph-sm [&_[data-slot=choice-tiles-title]]:text-body',
+      },
+      {
+        glyph: true,
+        size: 'md',
+        className: 'h-tile-glyph-md [&_[data-slot=choice-tiles-title]]:text-title-sm',
+      },
+      {
+        glyph: true,
+        size: 'lg',
+        className: 'h-80 gap-8 [&_[data-slot=choice-tiles-title]]:text-title',
+      },
       // The outline and subtle edges are the border token; solid is the raised face. An ink solid would look chosen.
       { variant: 'solid', className: 'bg-surface-raised' },
       { variant: 'subtle', className: 'bg-surface-muted inset-ring inset-ring-border' },
       { variant: 'soft', className: 'bg-surface-muted' },
       { variant: 'outline', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
       // Tint, chosen: the fill-selected wash and a 1px edge one step stronger (border-strong).
-      { selection: 'tint', className: 'aria-checked:not-disabled:bg-fill-selected aria-checked:not-disabled:inset-ring-border-strong' },
+      {
+        selection: 'tint',
+        className:
+          'aria-checked:not-disabled:bg-fill-selected aria-checked:not-disabled:inset-ring-border-strong',
+      },
       // Tint, unchosen hover: the overlay on the faces; a neutral outline tile steps its edge to border-strong instead.
-      { selection: 'tint', variant: ['solid', 'subtle', 'soft', 'ghost'], className: 'aria-[checked=false]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]' },
-      { selection: 'tint', variant: 'outline', className: 'aria-[checked=false]:not-disabled:hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]' },
+      {
+        selection: 'tint',
+        variant: ['solid', 'subtle', 'soft', 'ghost'],
+        className:
+          'aria-[checked=false]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
+      },
+      {
+        selection: 'tint',
+        variant: 'outline',
+        className:
+          'aria-[checked=false]:not-disabled:hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]',
+      },
     ],
-    defaultVariants: { glyph: false, variant: 'outline', radius: 'md', shadow: 'none', size: 'md', selection: 'invert' },
+    defaultVariants: {
+      glyph: false,
+      variant: 'outline',
+      radius: 'md',
+      shadow: 'none',
+      size: 'md',
+      selection: 'invert',
+    },
   },
 );
 
-export const choiceTilesIconVariants: StaticVariantFn = cva('inline-grid size-check place-items-center text-text [&_svg]:size-full');
+export const choiceTilesIconVariants: StaticVariantFn = cva(
+  'inline-grid size-check place-items-center text-text [&_svg]:size-full',
+);
 type ChoiceTilesDescriptionVariantAxes = { selection?: 'invert' | 'tint' };
 
-export const choiceTilesDescriptionVariants: VariantFn<ChoiceTilesDescriptionVariantAxes> = cva('font-normal text-text-tertiary', {
-  variants: {
-    selection: { invert: 'group-aria-checked:text-text-inverse-secondary', tint: '' },
+export const choiceTilesDescriptionVariants: VariantFn<ChoiceTilesDescriptionVariantAxes> = cva(
+  'font-normal text-text-tertiary',
+  {
+    variants: {
+      selection: { invert: 'group-aria-checked:text-text-inverse-secondary', tint: '' },
+    },
+    defaultVariants: { selection: 'invert' },
   },
-  defaultVariants: { selection: 'invert' },
-});
+);
 /** The check of a chosen tile, top-right, 14px. Drawn only when check is on, or for a chosen disabled tile. */
 export const choiceTilesCheckVariants: StaticVariantFn = cva(
   'pointer-events-none absolute top-4 right-4 inline-grid size-icon-sm place-items-center text-text animate-pop [&_svg]:size-full',
 );
-

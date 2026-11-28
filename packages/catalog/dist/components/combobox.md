@@ -57,7 +57,8 @@ The default value is marked with *.
 - `selected`: `boolean`. Marks the first option as chosen while no value is set.
 - `shadow`: `'none' | 'sm' | 'md' | 'lg'`. Elevation of the floating listbox or panel. Not the field, which is flat.
 - `trigger`: `ReactElement | null`. popup mode: the trigger element (wrapped by a Radix Popover trigger). Unset = the default trigger; null = no trigger (in place: the panel alone, always open).
-- `triggerContent`: `ReactNode | ((option: ComboboxOptionData | undefined, state: { mixed: boolean }) => ReactNode)`. popup mode: content of the default trigger, from the chosen option (undefined when none or mixed). Defaults to its label (the mixedLabel while mixed).
+- `triggerContent`: `| ReactNode
+    | ((option: ComboboxOptionData | undefined, state: { mixed: boolean }) => ReactNode)`. popup mode: content of the default trigger, from the chosen option (undefined when none or mixed). Defaults to its label (the mixedLabel while mixed).
 - `triggerLabel`: `(label: string | undefined) => string`. popup mode: accessible name of the default trigger from the chosen label or the mixed label (f => f ? `Font: ${f}` : "Font"). Unset: aria-label, else the visible value.
 - `value`: `string | null`. Controlled chosen option value.
 
@@ -113,12 +114,27 @@ const fonts: ComboboxOptionData[] = [
   { value: 'Newsreader', label: 'Newsreader' },
   { value: 'Geist', label: 'Geist', badge: <Badge radius="xs">Project</Badge> },
   { value: 'Pretendard Variable', label: 'Pretendard Variable' },
-  { value: 'Tiempos Text', label: 'Tiempos Text', badge: <Badge tone="warning" icon={<TriangleAlert />}>Missing</Badge> },
+  {
+    value: 'Tiempos Text',
+    label: 'Tiempos Text',
+    badge: (
+      <Badge tone="warning" icon={<TriangleAlert />}>
+        Missing
+      </Badge>
+    ),
+  },
 ];
 
 <div className="grid w-full max-w-440 grid-cols-2 gap-12">
-  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (
-    <Combobox key={v} mode="popup" variant={v} aria-label={v} defaultValue="Geist" options={fonts} />
+  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map((v) => (
+    <Combobox
+      key={v}
+      mode="popup"
+      variant={v}
+      aria-label={v}
+      defaultValue="Geist"
+      options={fonts}
+    />
   ))}
 </div>
 ```
@@ -126,14 +142,35 @@ const fonts: ComboboxOptionData[] = [
 Select and combobox:
 
 ```tsx
-const swatch = (color: string) => <span data-slot="combobox-swatch" className="inline-flex size-icon-md shrink-0 rounded-full bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]" style={cssVars({ '--swatch': `var(--cs-color-${color})` })} />;
+const swatch = (color: string) => (
+  <span
+    data-slot="combobox-swatch"
+    className="inline-flex size-icon-md shrink-0 rounded-full bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]"
+    style={cssVars({ '--swatch': `var(--cs-color-${color})` })}
+  />
+);
 
 const resultsLabel = (n: number) => `${n} results`;
 
 const tokens = [
-  { value: 'color/accent/solid', label: 'color/accent/solid', meta: 'color', leading: swatch('surface-inverse') },
-  { value: 'color/accent/soft', label: 'color/accent/soft', meta: 'color', leading: swatch('fill-selected') },
-  { value: 'color/accent/text', label: 'color/accent/text', meta: 'color', leading: swatch('text') },
+  {
+    value: 'color/accent/solid',
+    label: 'color/accent/solid',
+    meta: 'color',
+    leading: swatch('surface-inverse'),
+  },
+  {
+    value: 'color/accent/soft',
+    label: 'color/accent/soft',
+    meta: 'color',
+    leading: swatch('fill-selected'),
+  },
+  {
+    value: 'color/accent/text',
+    label: 'color/accent/text',
+    meta: 'color',
+    leading: swatch('text'),
+  },
   { value: 'space/accent-gap', label: 'space/accent-gap', meta: 'dimension', leading: <Ruler /> },
 ];
 
@@ -152,7 +189,15 @@ const tokens = [
     </Select>
   </Field>
   <Field label="Bind to token" className="max-w-320">
-    <ComboboxInPlace.Provider value><Combobox aria-label="Search tokens" resultsLabel={resultsLabel} defaultInputValue="acc" selected options={tokens} /></ComboboxInPlace.Provider>
+    <ComboboxInPlace.Provider value>
+      <Combobox
+        aria-label="Search tokens"
+        resultsLabel={resultsLabel}
+        defaultInputValue="acc"
+        selected
+        options={tokens}
+      />
+    </ComboboxInPlace.Provider>
   </Field>
 </div>
 ```

@@ -6,8 +6,14 @@ type P = Partial<ChoiceTilesProps>;
 
 // A tile without an icon is laid out caption under name, one with an icon glyph over name.
 const formats: [string, string, string][] = [
-  ['svg', 'SVG', 'vector'], ['png', 'PNG', '2×'], ['jpg', 'JPG', 'quality'], ['webp', 'WebP', 'quality'],
-  ['pdf', 'PDF', 'print'], ['fig', 'FIG', 'selection'], ['jsx', 'JSX', 'React'], ['tokens', 'Tokens', 'DTCG'],
+  ['svg', 'SVG', 'vector'],
+  ['png', 'PNG', '2×'],
+  ['jpg', 'JPG', 'quality'],
+  ['webp', 'WebP', 'quality'],
+  ['pdf', 'PDF', 'print'],
+  ['fig', 'FIG', 'selection'],
+  ['jsx', 'JSX', 'React'],
+  ['tokens', 'Tokens', 'DTCG'],
 ];
 
 const sources = [
@@ -20,20 +26,28 @@ const sources = [
 
 const FormatTiles = (props: P) => (
   <ChoiceTiles aria-label="Export format" defaultValue="png" {...props}>
-    {formats.map(([id, label, caption]) => <ChoiceTilesItem key={id} value={id} title={label} description={caption} />)}
+    {formats.map(([id, label, caption]) => (
+      <ChoiceTilesItem key={id} value={id} title={label} description={caption} />
+    ))}
   </ChoiceTiles>
 );
 
 const SourceTiles = (props: P) => (
   <ChoiceTiles aria-label="Import source" defaultValue="file" columns="5" {...props}>
-    {sources.map(s => <ChoiceTilesItem key={s.id} value={s.id} title={s.label} icon={s.icon} />)}
+    {sources.map((s) => (
+      <ChoiceTilesItem key={s.id} value={s.id} title={s.label} icon={s.icon} />
+    ))}
   </ChoiceTiles>
 );
 
 export const fixture: Fixture = defineFixture({
   id: 'choice-tiles',
   // Cases: the export formats in a 400px column.
-  render: (props: P) => <div className="w-400 max-w-full"><FormatTiles {...props} /></div>,
+  render: (props: P) => (
+    <div className="w-400 max-w-full">
+      <FormatTiles {...props} />
+    </div>
+  ),
   examples: {
     // Border or fill: outline (default) draws an edge on every tile; soft fills them with surface-muted and no edge. The chosen
     // tile inverts in both; the last grid turns the corner check on (check). The icon tiles are a separate grid: every tile of

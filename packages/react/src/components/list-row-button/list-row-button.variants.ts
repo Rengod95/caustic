@@ -18,10 +18,13 @@ import type { VariantFn } from '../../lib/cva-types.ts';
 export type ListRowButtonVariant = 'subtle' | 'soft' | 'outline' | 'ghost';
 
 const HOVER = 'hover:bg-fill-hover active:bg-fill-pressed';
-const HOVER_IMAGE = 'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))] active:bg-[image:linear-gradient(var(--cs-color-fill-pressed),var(--cs-color-fill-pressed))]';
+const HOVER_IMAGE =
+  'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))] active:bg-[image:linear-gradient(var(--cs-color-fill-pressed),var(--cs-color-fill-pressed))]';
 // Selected stays selected under the pointer and while pressed, so its rules outrank the hover and active ones.
-const SELECTED = 'data-[selected]:bg-fill-selected data-[selected]:hover:bg-fill-selected data-[selected]:active:bg-fill-selected';
-const SELECTED_IMAGE = 'data-[selected]:bg-[image:linear-gradient(var(--cs-color-fill-selected),var(--cs-color-fill-selected))] data-[selected]:hover:bg-[image:linear-gradient(var(--cs-color-fill-selected),var(--cs-color-fill-selected))] data-[selected]:active:bg-[image:linear-gradient(var(--cs-color-fill-selected),var(--cs-color-fill-selected))]';
+const SELECTED =
+  'data-[selected]:bg-fill-selected data-[selected]:hover:bg-fill-selected data-[selected]:active:bg-fill-selected';
+const SELECTED_IMAGE =
+  'data-[selected]:bg-[image:linear-gradient(var(--cs-color-fill-selected),var(--cs-color-fill-selected))] data-[selected]:hover:bg-[image:linear-gradient(var(--cs-color-fill-selected),var(--cs-color-fill-selected))] data-[selected]:active:bg-[image:linear-gradient(var(--cs-color-fill-selected),var(--cs-color-fill-selected))]';
 
 type ListRowButtonVariantAxes = {
   danger?: boolean;
@@ -48,13 +51,41 @@ export const listRowButtonVariants: VariantFn<ListRowButtonVariantAxes> = cva(
     },
     compoundVariants: [
       { variant: 'ghost', danger: false, className: `bg-transparent ${HOVER} ${SELECTED}` },
-      { variant: 'ghost', danger: true, className: `bg-transparent hover:bg-danger-wash active:bg-fill-pressed ${SELECTED}` },
-      { variant: 'outline', danger: false, className: `bg-transparent inset-ring inset-ring-border-subtle ${HOVER} ${SELECTED}` },
-      { variant: 'outline', danger: true, className: `bg-transparent ${subtleEdgeClass.danger} hover:bg-danger-wash active:bg-fill-pressed ${SELECTED}` },
-      { variant: 'soft', danger: false, className: `bg-surface-muted ${HOVER_IMAGE} ${SELECTED_IMAGE}` },
-      { variant: 'soft', danger: true, className: `bg-danger-wash ${HOVER_IMAGE} ${SELECTED_IMAGE}` },
-      { variant: 'subtle', danger: false, className: `bg-surface-muted ${subtleEdgeClass.neutral} ${HOVER_IMAGE} ${SELECTED_IMAGE}` },
-      { variant: 'subtle', danger: true, className: `bg-danger-wash ${subtleEdgeClass.danger} ${HOVER_IMAGE} ${SELECTED_IMAGE}` },
+      {
+        variant: 'ghost',
+        danger: true,
+        className: `bg-transparent hover:bg-danger-wash active:bg-fill-pressed ${SELECTED}`,
+      },
+      {
+        variant: 'outline',
+        danger: false,
+        className: `bg-transparent inset-ring inset-ring-border-subtle ${HOVER} ${SELECTED}`,
+      },
+      {
+        variant: 'outline',
+        danger: true,
+        className: `bg-transparent ${subtleEdgeClass.danger} hover:bg-danger-wash active:bg-fill-pressed ${SELECTED}`,
+      },
+      {
+        variant: 'soft',
+        danger: false,
+        className: `bg-surface-muted ${HOVER_IMAGE} ${SELECTED_IMAGE}`,
+      },
+      {
+        variant: 'soft',
+        danger: true,
+        className: `bg-danger-wash ${HOVER_IMAGE} ${SELECTED_IMAGE}`,
+      },
+      {
+        variant: 'subtle',
+        danger: false,
+        className: `bg-surface-muted ${subtleEdgeClass.neutral} ${HOVER_IMAGE} ${SELECTED_IMAGE}`,
+      },
+      {
+        variant: 'subtle',
+        danger: true,
+        className: `bg-danger-wash ${subtleEdgeClass.danger} ${HOVER_IMAGE} ${SELECTED_IMAGE}`,
+      },
     ],
     defaultVariants: { danger: false, variant: 'ghost', size: 'xs', radius: 'sm' },
   },
@@ -79,5 +110,6 @@ export const listRowPartVariants = {
   titleFill: 'min-w-0 flex-1 truncate font-medium',
   meta: 'min-w-0 flex-1 truncate text-small text-text-tertiary group-data-[disabled]:text-text-disabled',
   value: 'shrink-0 text-body text-text-tertiary group-data-[disabled]:text-text-disabled',
-  chevron: 'inline-flex size-icon-md shrink-0 items-center justify-center text-text-tertiary group-data-[disabled]:text-text-disabled [&_svg]:size-icon-md',
+  chevron:
+    'inline-flex size-icon-md shrink-0 items-center justify-center text-text-tertiary group-data-[disabled]:text-text-disabled [&_svg]:size-icon-md',
 } as const;

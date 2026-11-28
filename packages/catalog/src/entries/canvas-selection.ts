@@ -2,14 +2,22 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'canvas-selection',
-  intent: 'The rects a person puts on the canvas: selection with handles, hover ring, marquee and shape being drawn.',
+  intent:
+    'The rects a person puts on the canvas: selection with handles, hover ring, marquee and shape being drawn.',
   roles: ['canvas.annotation'],
   alsoFits: ['canvas.control'],
   placement: ['canvas'],
-  keywords: ['bounding box', 'transform handles', 'marquee', 'rubber band', 'hover outline', 'resize handles', 'size chip'],
-  pairs: ['floating-bar', 'canvas-guide', 'canvas-ruler'],
-  consider: [
+  keywords: [
+    'bounding box',
+    'transform handles',
+    'marquee',
+    'rubber band',
+    'hover outline',
+    'resize handles',
+    'size chip',
   ],
+  pairs: ['floating-bar', 'canvas-guide', 'canvas-ruler'],
+  consider: [],
   guidance: [
     'Positions are px from a positioned host; give the host an explicit size, since every overlay is absolute.',
   ],
@@ -37,23 +45,31 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   props: {
     mode: 'Selection, hover ring, marquee or draw ghost.',
-    handles: 'Which resize handles (select only): all eight, the four corners, or none (a locked object).',
+    handles:
+      'Which resize handles (select only): all eight, the four corners, or none (a locked object).',
     rotate: 'Show the rotate handle above the top edge (select only).',
     label: 'Size chip text, e.g. "180 × 44" (select, marquee, draw). Omit to hide it.',
-    children: 'A custom label part (CanvasSelectionLabel with its own variant, radius or shadow), drawn in place of the chip. Not in hover.',
-    variant: 'outline = the line only (select and hover default; no tint for marquee and draw); soft = line plus the translucent canvas.marquee tint (marquee and draw default); solid = a 2px line; ghost = no line (handles only, or the tint only).',
-    radius: 'Corner radius of the box by radius token (2xs keeps each mode its own: marquee square, the others 2xs). A number is the deprecated px form of objectRadius. On CanvasSelectionLabel: the chip radius (default full).',
+    children:
+      'A custom label part (CanvasSelectionLabel with its own variant, radius or shadow), drawn in place of the chip. Not in hover.',
+    variant:
+      'outline = the line only (select and hover default; no tint for marquee and draw); soft = line plus the translucent canvas.marquee tint (marquee and draw default); solid = a 2px line; ghost = no line (handles only, or the tint only).',
+    radius:
+      'Corner radius of the box by radius token (2xs keeps each mode its own: marquee square, the others 2xs). A number is the deprecated px form of objectRadius. On CanvasSelectionLabel: the chip radius (default full).',
     size: 'Scales the handles and the rotate handle about their centres (xs 0.7, sm 0.85, md 1, lg 1.3) and steps the size chip: height, padding and mono type together (xs 14 / mono-micro, sm 16 / mono-micro, md 18 / mono-sm, lg 22 / mono-md).',
-    objectRadius: 'Corner radius of the hovered or selected object in px (the hover ring follows it). Wins over radius.',
+    objectRadius:
+      'Corner radius of the hovered or selected object in px (the hover ring follows it). Wins over radius.',
     rect: 'The object (or dragged rectangle) bounds in px from the canvas host origin. Applied as CSS custom properties.',
-    dragging: 'A handle is being dragged: the size chip stays visible and the handles keep the pressed state.',
+    dragging:
+      'A handle is being dragged: the size chip stays visible and the handles keep the pressed state.',
   },
   events: {
     onHandlePointerDown: 'a handle is pressed; the canvas host starts the resize or rotate gesture',
   },
   variants: {
     mode: 'select = outline, handles, label; hover = ring only; marquee = dashed selection rectangle; draw = dashed ghost of a shape being created.',
-    variant: 'outline = line only (the select and hover default); soft = line + canvas.marquee tint (the marquee and draw default); solid = 2px line; ghost = no line (handles only; the tint only for marquee and draw).',
-    radius: 'Root corner radius by radius token; 2xs (the default) keeps each mode its own corners (marquee square, the others 2xs).',
+    variant:
+      'outline = line only (the select and hover default); soft = line + canvas.marquee tint (the marquee and draw default); solid = 2px line; ghost = no line (handles only; the tint only for marquee and draw).',
+    radius:
+      'Root corner radius by radius token; 2xs (the default) keeps each mode its own corners (marquee square, the others 2xs).',
   },
 });

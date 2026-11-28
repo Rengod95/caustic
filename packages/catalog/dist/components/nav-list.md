@@ -95,14 +95,33 @@ const projectsSub = (
 <div className="mx-auto w-full max-w-[calc(var(--spacing)*260)]">
   <NavList aria-label="Workspace">
     <NavListGroup>
-      <NavListItem icon={<House />} current>Home</NavListItem>
-      <NavListItem icon={<MessageSquare />} count={3} hot>Sessions</NavListItem>
-      <NavListItem icon={<Folder />} defaultExpanded sub={projectsSub}>Projects</NavListItem>
-      <NavListItem icon={<SwatchBook />} count={128}>Themes</NavListItem>
+      <NavListItem icon={<House />} current>
+        Home
+      </NavListItem>
+      <NavListItem icon={<MessageSquare />} count={3} hot>
+        Sessions
+      </NavListItem>
+      <NavListItem icon={<Folder />} defaultExpanded sub={projectsSub}>
+        Projects
+      </NavListItem>
+      <NavListItem icon={<SwatchBook />} count={128}>
+        Themes
+      </NavListItem>
     </NavListGroup>
-    <NavListGroup heading="Library" headingAction={<IconButton size="xs" label="Add"><Plus /></IconButton>}>
-      <NavListItem icon={<Component />} count={42}>Components</NavListItem>
-      <NavListItem icon={<Image />} count={310}>Assets</NavListItem>
+    <NavListGroup
+      heading="Library"
+      headingAction={
+        <IconButton size="xs" label="Add">
+          <Plus />
+        </IconButton>
+      }
+    >
+      <NavListItem icon={<Component />} count={42}>
+        Components
+      </NavListItem>
+      <NavListItem icon={<Image />} count={310}>
+        Assets
+      </NavListItem>
     </NavListGroup>
   </NavList>
 </div>
@@ -116,26 +135,44 @@ Nested:
     <NavListGroup>
       <NavListItem icon={<House />}>Home</NavListItem>
       <NavListItem
-        icon={<Folder />} defaultExpanded
-        sub={(
+        icon={<Folder />}
+        defaultExpanded
+        sub={
           <>
             <NavListSubItem
               defaultExpanded
-              sub={(
+              sub={
                 <>
-                  <NavListSubItem href="#pricing" current>Pricing</NavListSubItem>
+                  <NavListSubItem href="#pricing" current>
+                    Pricing
+                  </NavListSubItem>
                   <NavListSubItem href="#checkout">Checkout</NavListSubItem>
                 </>
-              )}
-            >Orbit Pay</NavListSubItem>
+              }
+            >
+              Orbit Pay
+            </NavListSubItem>
             <NavListSubItem href="#field-notes">Field Notes</NavListSubItem>
           </>
-        )}
-      >Projects</NavListItem>
-      <NavListItem icon={<SwatchBook />} count={128}>Themes</NavListItem>
+        }
+      >
+        Projects
+      </NavListItem>
+      <NavListItem icon={<SwatchBook />} count={128}>
+        Themes
+      </NavListItem>
     </NavListGroup>
-    <NavListGroup heading="Library" headingAction={<IconButton size="xs" label="Add"><Plus /></IconButton>}>
-      <NavListItem icon={<Component />} count={42}>Components</NavListItem>
+    <NavListGroup
+      heading="Library"
+      headingAction={
+        <IconButton size="xs" label="Add">
+          <Plus />
+        </IconButton>
+      }
+    >
+      <NavListItem icon={<Component />} count={42}>
+        Components
+      </NavListItem>
     </NavListGroup>
   </NavList>
 </div>

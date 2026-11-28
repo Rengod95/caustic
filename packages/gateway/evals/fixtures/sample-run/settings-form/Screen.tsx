@@ -13,13 +13,15 @@ export function SettingsForm() {
     <div className="grid max-w-dialog-md gap-16 p-16">
       <div className="grid gap-4">
         <h2 className="text-title-sm font-semibold text-text">Profile</h2>
-        <p className="text-small text-text-secondary">These details appear next to your name in shared workspaces.</p>
+        <p className="text-small text-text-secondary">
+          These details appear next to your name in shared workspaces.
+        </p>
       </div>
 
       <Field label="Display name">
         <Input
           value={displayName}
-          onValueChange={value => {
+          onValueChange={(value) => {
             setDisplayName(value);
             setDirty(true);
           }}
@@ -30,7 +32,7 @@ export function SettingsForm() {
         <Input
           type="email"
           value={email}
-          onValueChange={value => {
+          onValueChange={(value) => {
             setEmail(value);
             setDirty(true);
           }}
@@ -42,7 +44,7 @@ export function SettingsForm() {
           rows={3}
           maxLength={160}
           value={bio}
-          onValueChange={value => {
+          onValueChange={(value) => {
             setBio(value);
             setDirty(true);
           }}
@@ -52,7 +54,7 @@ export function SettingsForm() {
       <Field label="Role">
         <Select
           value={role}
-          onValueChange={value => {
+          onValueChange={(value) => {
             setRole(value);
             setDirty(true);
           }}
@@ -66,12 +68,14 @@ export function SettingsForm() {
       <div className="flex items-center justify-between gap-16">
         <div className="grid gap-2">
           <span className="text-body font-medium text-text">Email notifications</span>
-          <span className="text-small text-text-secondary">Mentions and replies, sent once a day.</span>
+          <span className="text-small text-text-secondary">
+            Mentions and replies, sent once a day.
+          </span>
         </div>
         <Checkbox
           aria-label="Email notifications"
           checked={notifications}
-          onCheckedChange={value => {
+          onCheckedChange={(value) => {
             setNotifications(value === true);
             setDirty(true);
           }}

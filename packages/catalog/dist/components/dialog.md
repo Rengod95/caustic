@@ -97,8 +97,18 @@ Compact:
 <div className="grid place-items-center gap-12 rounded-md bg-bg-sunken p-16">
   <Dialog inline defaultOpen size="sm">
     <DialogTitle>Detach from component?</DialogTitle>
-    <DialogDescription>This layer stops receiving updates from Button / Primary. You can reattach it from the history panel.</DialogDescription>
-    <DialogFooter><DialogClose asChild><Button variant="ghost" size="sm">Cancel</Button></DialogClose><Button size="sm">Detach</Button></DialogFooter>
+    <DialogDescription>
+      This layer stops receiving updates from Button / Primary. You can reattach it from the
+      history panel.
+    </DialogDescription>
+    <DialogFooter>
+      <DialogClose asChild>
+        <Button variant="ghost" size="sm">
+          Cancel
+        </Button>
+      </DialogClose>
+      <Button size="sm">Detach</Button>
+    </DialogFooter>
   </Dialog>
 </div>
 ```
@@ -106,17 +116,27 @@ Compact:
 Modal modal:
 
 ```tsx
-const stage = 'relative grid w-full place-items-center overflow-hidden rounded-md bg-scrim px-16 py-28';
+const stage =
+  'relative grid w-full place-items-center overflow-hidden rounded-md bg-scrim px-16 py-28';
 
 <>
   <div className={stage}>
     <Dialog
-      inline defaultOpen title="Invite people" description="They join Orbit Pay as editors." showClose closeLabel="Close"
+      inline
+      defaultOpen
+      title="Invite people"
+      description="They join Orbit Pay as editors."
+      showClose
+      closeLabel="Close"
       footer={
         <>
-          <Button variant="ghost" size="sm" iconStart={<Link />}>Copy link</Button>
+          <Button variant="ghost" size="sm" iconStart={<Link />}>
+            Copy link
+          </Button>
           <span className="flex-1" />
-          <Button variant="outline" size="sm">Cancel</Button>
+          <Button variant="outline" size="sm">
+            Cancel
+          </Button>
           <Button size="sm">Send invites</Button>
         </>
       }
@@ -135,8 +155,12 @@ const stage = 'relative grid w-full place-items-center overflow-hidden rounded-m
     </Dialog>
   </div>
   <div className="flex flex-wrap items-center gap-8">
-    <Button variant="outline" size="sm" iconStart={<Maximize2 />}>Open modal</Button>
-    <Button variant="outline" size="sm">Open alert dialog</Button>
+    <Button variant="outline" size="sm" iconStart={<Maximize2 />}>
+      Open modal
+    </Button>
+    <Button variant="outline" size="sm">
+      Open alert dialog
+    </Button>
   </div>
 </>
 ```

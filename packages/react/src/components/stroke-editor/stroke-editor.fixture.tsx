@@ -2,7 +2,13 @@ import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { StrokeEditor, type StrokeEditorLabels } from './stroke-editor.tsx';
 
 const labels: StrokeEditorLabels = {
-  color: { well: 'Stroke color', hex: 'Stroke hex', alpha: 'Opacity', detach: 'Detach', mixed: 'Mixed' },
+  color: {
+    well: 'Stroke color',
+    hex: 'Stroke hex',
+    alpha: 'Opacity',
+    detach: 'Detach',
+    mixed: 'Mixed',
+  },
   weight: 'Weight',
   positionGroup: 'Stroke position',
   position: { inside: 'In', center: 'Center', outside: 'Out' },
@@ -21,7 +27,7 @@ const labels: StrokeEditorLabels = {
 
 export const fixture: Fixture = defineFixture({
   id: 'stroke-editor',
-  render: props => <StrokeEditor labels={labels} {...props} />,
+  render: (props) => <StrokeEditor labels={labels} {...props} />,
   examples: {
     stroke: () => <StrokeEditor labels={labels} />,
   },

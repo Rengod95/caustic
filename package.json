@@ -1,8 +1,8 @@
 {
   "name": "caustic",
   "private": true,
+  "license": "MIT",
   "type": "module",
-  "packageManager": "pnpm@11.19.0",
   "scripts": {
     "tokens": "node packages/tokens/src/build.mjs",
     "tokens:check": "node packages/tokens/src/build.mjs --check",
@@ -64,5 +64,5 @@
     "node": ">=24.19.0",
     "pnpm": ">=11.19.0"
   },
-  "license": "MIT"
+  "packageManager": "pnpm@11.19.0"
 }

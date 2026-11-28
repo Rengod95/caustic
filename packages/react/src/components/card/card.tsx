@@ -4,8 +4,16 @@ import { createElement, type ComponentProps, type ReactNode, type JSX } from 're
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow } from '../../lib/common-props.ts';
 import {
-  cardFooterVariants, cardHeaderVariants, cardIconVariants, cardReadingVariants, cardTitleVariants, cardVariants,
-  type CardFooterVariantProps, type CardHeaderVariantProps, type CardSize, type CardVariant,
+  cardFooterVariants,
+  cardHeaderVariants,
+  cardIconVariants,
+  cardReadingVariants,
+  cardTitleVariants,
+  cardVariants,
+  type CardFooterVariantProps,
+  type CardHeaderVariantProps,
+  type CardSize,
+  type CardVariant,
 } from './card.variants.ts';
 
 export interface CardProps extends ComponentProps<'div'> {
@@ -27,13 +35,31 @@ export interface CardProps extends ComponentProps<'div'> {
  * A static card: header, body and footer parts on one of the skins. It stays a div. A card that is one target is an
  * AppTile, a figure in a double bezel is a WellCard, and one option of a set is a ChoiceGroup card item.
  */
-export function Card({ variant, size, radius, shadow, flush, divided, className, ...props }: CardProps): JSX.Element {
+export function Card({
+  variant,
+  size,
+  radius,
+  shadow,
+  flush,
+  divided,
+  className,
+  ...props
+}: CardProps): JSX.Element {
   const v = variant ?? 'surface';
   const s = size ?? 'md';
-  const cls = cardVariants({ variant: v, size: s, radius: radius ?? 'md', shadow: shadow ?? 'none', flush: flush ?? false, divided: divided ?? false });
+  const cls = cardVariants({
+    variant: v,
+    size: s,
+    radius: radius ?? 'md',
+    shadow: shadow ?? 'none',
+    flush: flush ?? false,
+    divided: divided ?? false,
+  });
   return (
     <div
-      data-slot="card" data-variant={v} data-size={s}
+      data-slot="card"
+      data-variant={v}
+      data-size={s}
       className={cn(cls, v === 'surface' && cardReadingVariants(), className)}
       {...props}
     />
@@ -46,12 +72,27 @@ export interface CardHeaderProps extends ComponentProps<'div'>, CardHeaderVarian
 }
 
 /** Row: optional leading CardIcon, a CardHeading (flexible) and an optional CardTrailing. Use headerAlign="center" with a tile, badge or switch. */
-export function CardHeader({ headerAlign, badge, className, children, ...props }: CardHeaderProps): JSX.Element {
+export function CardHeader({
+  headerAlign,
+  badge,
+  className,
+  children,
+  ...props
+}: CardHeaderProps): JSX.Element {
   const align = headerAlign ?? 'start';
   return (
-    <div data-slot="card-header" data-align={align} className={cn(cardHeaderVariants({ headerAlign: align }), className)} {...props}>
+    <div
+      data-slot="card-header"
+      data-align={align}
+      className={cn(cardHeaderVariants({ headerAlign: align }), className)}
+      {...props}
+    >
       {children}
-      {badge !== null && badge !== undefined && <span data-slot="card-badge" className="flex flex-none items-center">{badge}</span>}
+      {badge !== null && badge !== undefined && (
+        <span data-slot="card-badge" className="flex flex-none items-center">
+          {badge}
+        </span>
+      )}
     </div>
   );
 }
@@ -60,12 +101,25 @@ export type CardIconProps = ComponentProps<'span'>;
 
 /** Leading tile for an 18px icon glyph. Decorative, so it is hidden from assistive technology. */
 export function CardIcon({ className, ...props }: CardIconProps): JSX.Element {
-  return <span aria-hidden data-slot="card-icon" className={cn(cardIconVariants(), className)} {...props} />;
+  return (
+    <span
+      aria-hidden
+      data-slot="card-icon"
+      className={cn(cardIconVariants(), className)}
+      {...props}
+    />
+  );
 }
 
 /** Grid that stacks title and description with a 2px gap. */
 export function CardHeading({ className, ...props }: ComponentProps<'div'>): JSX.Element {
-  return <div data-slot="card-heading" className={cn('grid min-w-0 flex-1 gap-2', className)} {...props} />;
+  return (
+    <div
+      data-slot="card-heading"
+      className={cn('grid min-w-0 flex-1 gap-2', className)}
+      {...props}
+    />
+  );
 }
 
 export interface CardTitleProps extends ComponentProps<'span'> {
@@ -75,12 +129,22 @@ export interface CardTitleProps extends ComponentProps<'span'> {
 
 /** Card title: title-sm, in the header or the body. */
 export function CardTitle({ as, className, ...props }: CardTitleProps): JSX.Element {
-  return createElement(as ?? 'span', { 'data-slot': 'card-title', className: cn(cardTitleVariants(), className), ...props });
+  return createElement(as ?? 'span', {
+    'data-slot': 'card-title',
+    className: cn(cardTitleVariants(), className),
+    ...props,
+  });
 }
 
 /** One sentence under the title. */
 export function CardDescription({ className, ...props }: ComponentProps<'span'>): JSX.Element {
-  return <span data-slot="card-description" className={cn('block font-ui text-body text-text-secondary', className)} {...props} />;
+  return (
+    <span
+      data-slot="card-description"
+      className={cn('block font-ui text-body text-text-secondary', className)}
+      {...props}
+    />
+  );
 }
 
 /**
@@ -91,7 +155,10 @@ export function CardTrailing({ className, ...props }: ComponentProps<'div'>): JS
   return (
     <div
       data-slot="card-trailing"
-      className={cn('flex flex-none items-center -mt-2 has-[[data-slot=icon-button]]:-mt-4 has-[[data-slot=icon-button]]:-mr-6', className)}
+      className={cn(
+        'flex flex-none items-center -mt-2 has-[[data-slot=icon-button]]:-mt-4 has-[[data-slot=icon-button]]:-mr-6',
+        className,
+      )}
       {...props}
     />
   );
@@ -99,14 +166,30 @@ export function CardTrailing({ className, ...props }: ComponentProps<'div'>): JS
 
 /** Secondary-colored content grid (primary on the reading surface card). Bleed rows with a negative inline margin equal to the inset. */
 export function CardBody({ className, ...props }: ComponentProps<'div'>): JSX.Element {
-  return <div data-slot="card-body" className={cn('grid min-w-0 gap-10 font-ui text-body text-text-secondary [&_p]:m-0', className)} {...props} />;
+  return (
+    <div
+      data-slot="card-body"
+      className={cn(
+        'grid min-w-0 gap-10 font-ui text-body text-text-secondary [&_p]:m-0',
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 export interface CardFooterProps extends ComponentProps<'div'>, CardFooterVariantProps {}
 
 /** Row of actions or meta. footer: start (free), end (actions right), divided (hairline above) or block (full-width button). */
 export function CardFooter({ footer, className, ...props }: CardFooterProps): JSX.Element {
-  return <div data-slot="card-footer" data-layout={footer ?? 'start'} className={cn(cardFooterVariants({ footer }), className)} {...props} />;
+  return (
+    <div
+      data-slot="card-footer"
+      data-layout={footer ?? 'start'}
+      className={cn(cardFooterVariants({ footer }), className)}
+      {...props}
+    />
+  );
 }
 
 export interface CardMetaProps extends ComponentProps<'span'> {
@@ -116,12 +199,23 @@ export interface CardMetaProps extends ComponentProps<'span'> {
 
 /** Tertiary 12px line with an optional 14px icon. Valid in a footer or a header. */
 export function CardMeta({ href, className, ...props }: CardMetaProps): JSX.Element {
-  const cls = cn('inline-flex items-center gap-6 font-ui text-small font-normal text-text-tertiary [&_svg]:size-icon-sm', className);
-  if (href !== null && href !== undefined) return createElement('a', { 'data-slot': 'card-meta', href, className: cn(cls, 'outline-none focus-visible:shadow-focus'), ...props });
+  const cls = cn(
+    'inline-flex items-center gap-6 font-ui text-small font-normal text-text-tertiary [&_svg]:size-icon-sm',
+    className,
+  );
+  if (href !== null && href !== undefined)
+    return createElement('a', {
+      'data-slot': 'card-meta',
+      href,
+      className: cn(cls, 'outline-none focus-visible:shadow-focus'),
+      ...props,
+    });
   return <span data-slot="card-meta" className={cls} {...props} />;
 }
 
 /** Flexible filler that pushes what follows to the end of a footer. */
 export function CardSpacer({ className, ...props }: ComponentProps<'span'>): JSX.Element {
-  return <span aria-hidden data-slot="card-spacer" className={cn('flex-1', className)} {...props} />;
+  return (
+    <span aria-hidden data-slot="card-spacer" className={cn('flex-1', className)} {...props} />
+  );
 }

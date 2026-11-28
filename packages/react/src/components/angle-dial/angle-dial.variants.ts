@@ -29,7 +29,12 @@ export const angleDialVariants: VariantFn<AngleDialVariantAxes> = cva(
         ghost: 'bg-transparent',
       },
       radius: radiusClass,
-      size: { xs: 'size-control-sm', sm: 'size-control-md', md: 'size-control-lg', lg: 'size-control-xl' },
+      size: {
+        xs: 'size-control-sm',
+        sm: 'size-control-md',
+        md: 'size-control-lg',
+        lg: 'size-control-xl',
+      },
     },
     defaultVariants: { variant: 'soft', radius: 'full', size: 'md' },
   },
@@ -57,15 +62,17 @@ type AngleDialTickVariantAxes = { at?: 0 | 90 | 180 | 270 };
 
 /** Quarter ticks (owner 2026-10-27, proposal A): 1 × 3px border.strong marks just inside the face at 0, 90, 180 and 270°,
  *  so the quarter angles read without the field. disabled.border when disabled. */
-export const angleDialTickVariants: VariantFn<AngleDialTickVariantAxes> =
-  cva('pointer-events-none absolute bg-border-strong in-data-[disabled]:bg-border-subtle', {
-  variants: {
-    at: {
-      0: 'top-2 left-1/2 h-dial-tick w-px -translate-x-1/2',
-      90: 'top-1/2 right-2 h-px w-dial-tick -translate-y-1/2',
-      180: 'bottom-2 left-1/2 h-dial-tick w-px -translate-x-1/2',
-      270: 'top-1/2 left-2 h-px w-dial-tick -translate-y-1/2',
+export const angleDialTickVariants: VariantFn<AngleDialTickVariantAxes> = cva(
+  'pointer-events-none absolute bg-border-strong in-data-[disabled]:bg-border-subtle',
+  {
+    variants: {
+      at: {
+        0: 'top-2 left-1/2 h-dial-tick w-px -translate-x-1/2',
+        90: 'top-1/2 right-2 h-px w-dial-tick -translate-y-1/2',
+        180: 'bottom-2 left-1/2 h-dial-tick w-px -translate-x-1/2',
+        270: 'top-1/2 left-2 h-px w-dial-tick -translate-y-1/2',
+      },
     },
+    defaultVariants: { at: 0 },
   },
-  defaultVariants: { at: 0 },
-});
+);

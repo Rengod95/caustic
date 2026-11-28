@@ -5,7 +5,16 @@ export const entry: CatalogEntryInput = defineEntry({
   intent: 'Enter a short verification code one character per cell; pasting fills every cell.',
   roles: ['input.text'],
   placement: ['form', 'overlay', 'page'],
-  keywords: ['one-time password', 'verification code', '2FA', 'MFA', 'pin code', 'pin input', 'auth code', 'sign-in code'],
+  keywords: [
+    'one-time password',
+    'verification code',
+    '2FA',
+    'MFA',
+    'pin code',
+    'pin input',
+    'auth code',
+    'sign-in code',
+  ],
   pairs: ['field', 'button', 'dialog'],
   consider: [
     { id: 'input', when: 'the code is long, free form or pasted from elsewhere as one string' },
@@ -38,16 +47,20 @@ export const entry: CatalogEntryInput = defineEntry({
     ],
   },
   props: {
-    variant: 'Cell face. outline (default) = surface fill, 1px border edge; soft = surface.muted, no edge; solid = surface fill, 1.5px border-strong edge; ghost = no fill, a 1px bottom rule. Invalid keeps the face and swaps only the edge to danger.',
+    variant:
+      'Cell face. outline (default) = surface fill, 1px border edge; soft = surface.muted, no edge; solid = surface fill, 1.5px border-strong edge; ghost = no fill, a 1px bottom rule. Invalid keeps the face and swaps only the edge to danger.',
     radius: 'Corner radius of every cell by radius token. Default md. The root is a bare row.',
     size: 'Cell box and type: xs 32 × 40 (mono), sm 40 × 48 (mono-md), md 44 × 52 (mono-lg), lg 48 × 64 (mono-lg).',
-    cellLabel: 'aria-label of each cell from its 0-based index and the length, so it can be translated. Default `Digit ${index + 1}`.',
+    cellLabel:
+      'aria-label of each cell from its 0-based index and the length, so it can be translated. Default `Digit ${index + 1}`.',
     length: 'Number of cells.',
     value: 'Controlled code (characters, no separators).',
     defaultValue: 'Uncontrolled initial code.',
-    separatorAfter: 'Insert the dash after this many cells (3 for a 3–3 split). No dash when omitted.',
+    separatorAfter:
+      'Insert the dash after this many cells (3 for a 3–3 split). No dash when omitted.',
     inputMode: 'numeric accepts digits only; text accepts letters and digits.',
-    invalid: 'Danger border-strong edge on every cell; also taken from an enclosing Field with an error. Dropped while disabled.',
+    invalid:
+      'Danger border-strong edge on every cell; also taken from an enclosing Field with an error. Dropped while disabled.',
     disabled: 'Disables every cell; disabled fill, edge and text.',
     autoFocus: 'Focuses the first empty cell on mount.',
   },
@@ -56,7 +69,8 @@ export const entry: CatalogEntryInput = defineEntry({
     onComplete: 'every cell is filled',
   },
   variants: {
-    variant: 'Cell face (OtpInput passes it to every cell). outline (default) = the surface fill with a 1px border edge; soft = surface.muted, no edge; solid = the surface fill with a 1.5px border-strong edge; ghost = no fill, a 1px bottom rule. Invalid keeps the face of the variant and swaps only the edge to danger (outline and soft 1px, solid 1.5px, ghost a 2px bottom rule); focus adds the ring on top.',
+    variant:
+      'Cell face (OtpInput passes it to every cell). outline (default) = the surface fill with a 1px border edge; soft = surface.muted, no edge; solid = the surface fill with a 1.5px border-strong edge; ghost = no fill, a 1px bottom rule. Invalid keeps the face of the variant and swaps only the edge to danger (outline and soft 1px, solid 1.5px, ghost a 2px bottom rule); focus adds the ring on top.',
     radius: 'Corner radius of every cell by radius token. Default md. The root is a bare row.',
   },
 });

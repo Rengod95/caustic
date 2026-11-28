@@ -2,14 +2,29 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'list-row-button',
-  intent: 'One list row that is a whole button, for opening a view or selecting an item, with an optional value and chevron.',
+  intent:
+    'One list row that is a whole button, for opening a view or selecting an item, with an optional value and chevron.',
   roles: ['navigation.local', 'collection.list'],
   alsoFits: ['action.secondary'],
   placement: ['start', 'end', 'form', 'page'],
-  keywords: ['drill in', 'chevron row', 'menu row', 'settings row', 'nav row', 'option row', 'destructive row', 'selectable row', 'file row', 'member row'],
+  keywords: [
+    'drill in',
+    'chevron row',
+    'menu row',
+    'settings row',
+    'nav row',
+    'option row',
+    'destructive row',
+    'selectable row',
+    'file row',
+    'member row',
+  ],
   pairs: ['side-panel', 'badge', 'avatar', 'icon-button'],
   consider: [
-    { id: 'menu', when: 'the row is a choice inside a floating menu rather than a row on the page' },
+    {
+      id: 'menu',
+      when: 'the row is a choice inside a floating menu rather than a row on the page',
+    },
     { id: 'list', when: 'the rows are read-only or scanned, not each a way into a view' },
     { id: 'settings-list', when: 'each row sets one value with a control on the same line' },
     { id: 'nav-list', when: 'the rows form a sidebar of pages or sessions with groups and counts' },
@@ -44,18 +59,22 @@ export const entry: CatalogEntryInput = defineEntry({
     meta: 'Small text after the title, tertiary.',
     value: 'Trailing value text, tertiary; does not shrink.',
     chevron: 'Trailing ChevronRight for a row that opens a deeper view.',
-    selected: 'The current row: fill-selected, data-selected and aria-current="true". It keeps the fill under the pointer.',
+    selected:
+      'The current row: fill-selected, data-selected and aria-current="true". It keeps the fill under the pointer.',
     variant: 'Face emphasis: subtle, soft, outline or ghost. Default ghost.',
     size: 'The option-row scale shared with Menu items: xs 32 (default), sm 36, md 40, lg 44; padding 8 / 10 / 12 / 12, gap 8 / 8 / 10 / 10, body text.',
     radius: 'Corner radius of the row. Default sm.',
     disabled: 'Native disabled: text-disabled, no pointer events, no hover.',
-    asChild: 'Render the child element (e.g. a router link) as the row. Its children become the title, which is not wrapped, so a long title in this mode does not truncate.',
+    asChild:
+      'Render the child element (e.g. a router link) as the row. Its children become the title, which is not wrapped, so a long title in this mode does not truncate.',
   },
   events: {
     onClick: 'activated by pointer, Enter or Space, and not disabled',
   },
   variants: {
-    variant: 'Face emphasis, strongest first. subtle = the soft face plus a 1px inside edge (neutral: border; danger: danger edge). soft = the surface-muted face (danger: danger-wash). outline = no face, a 1px inside border-subtle hairline (danger: danger edge). ghost = no face until hover. Hover and pressed draw fill-hover and fill-pressed over the face in every variant.',
-    radius: 'Corner radius of the row. Default sm (8), concentric inside a md panel. full is not offered.',
+    variant:
+      'Face emphasis, strongest first. subtle = the soft face plus a 1px inside edge (neutral: border; danger: danger edge). soft = the surface-muted face (danger: danger-wash). outline = no face, a 1px inside border-subtle hairline (danger: danger edge). ghost = no face until hover. Hover and pressed draw fill-hover and fill-pressed over the face in every variant.',
+    radius:
+      'Corner radius of the row. Default sm (8), concentric inside a md panel. full is not offered.',
   },
 });

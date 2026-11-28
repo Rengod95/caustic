@@ -1,5 +1,16 @@
 import {
-  FileImage, FolderOpen, Frame, ImagePlus, LayoutTemplate, PenTool, Plus, SearchX, Shapes, SwatchBook, Upload, WandSparkles,
+  FileImage,
+  FolderOpen,
+  Frame,
+  ImagePlus,
+  LayoutTemplate,
+  PenTool,
+  Plus,
+  SearchX,
+  Shapes,
+  SwatchBook,
+  Upload,
+  WandSparkles,
 } from '../../icons/index.ts';
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Button } from '../button/button.tsx';
@@ -7,9 +18,10 @@ import { EmptyState } from './empty-state.tsx';
 
 export const fixture: Fixture = defineFixture({
   id: 'empty-state',
-  render: props => (
+  render: (props) => (
     <EmptyState
-      icon={<FolderOpen />} title="No projects yet"
+      icon={<FolderOpen />}
+      title="No projects yet"
       description="Projects hold your frames, themes and agent sessions. Start from a theme or describe a screen."
       actions={<Button size="sm">New project</Button>}
       {...props}
@@ -19,26 +31,46 @@ export const fixture: Fixture = defineFixture({
     'empty-state': () => (
       <>
         <EmptyState
-          variant="dashed" icon={<FolderOpen />} title="No projects yet"
+          variant="dashed"
+          icon={<FolderOpen />}
+          title="No projects yet"
           description="Projects hold your frames, themes and agent sessions. Start from a theme or describe a screen."
-          actions={(
+          actions={
             <>
-              <Button size="sm" iconStart={<Plus />}>New project</Button>
-              <Button variant="outline" size="sm" iconStart={<WandSparkles />}>Describe a screen</Button>
+              <Button size="sm" iconStart={<Plus />}>
+                New project
+              </Button>
+              <Button variant="outline" size="sm" iconStart={<WandSparkles />}>
+                Describe a screen
+              </Button>
             </>
-          )}
+          }
         />
         <EmptyState
-          size="sm" variant="dashed" icon={<SearchX />} title="No tokens match “brnd”"
+          size="sm"
+          variant="dashed"
+          icon={<SearchX />}
+          title="No tokens match “brnd”"
           description="Check the spelling or clear the filter."
-          actions={<Button variant="outline" size="xs">Clear filter</Button>}
+          actions={
+            <Button variant="outline" size="xs">
+              Clear filter
+            </Button>
+          }
         />
       </>
     ),
     // Media in place of the icon (three icons) and three action objects on the ladder: ink, secondary, quiet.
     'empty-state-media': () => (
       <EmptyState
-        variant="dashed" media={<><Frame /><Shapes /><FileImage /></>}
+        variant="dashed"
+        media={
+          <>
+            <Frame />
+            <Shapes />
+            <FileImage />
+          </>
+        }
         title="No frames on this page"
         description="Add a frame, import a design, or start from a template."
         actions={[
@@ -51,21 +83,33 @@ export const fixture: Fixture = defineFixture({
     // A canvas prompt: the same region with the dashed outline and the bare icon, no orb or serif.
     'canvas-empty-empty-canvas': () => (
       <EmptyState
-        variant="dashed" icon={<PenTool />}
+        variant="dashed"
+        icon={<PenTool />}
         title="What are we designing today?"
         description="Describe a screen, paste a reference, or pick a theme to start from."
-        actions={(
+        actions={
           <>
-            <Button variant="outline" size="sm" iconStart={<WandSparkles />}>Describe a screen</Button>
-            <Button variant="outline" size="sm" iconStart={<SwatchBook />}>Browse themes</Button>
+            <Button variant="outline" size="sm" iconStart={<WandSparkles />}>
+              Describe a screen
+            </Button>
+            <Button variant="outline" size="sm" iconStart={<SwatchBook />}>
+              Browse themes
+            </Button>
           </>
-        )}
+        }
       />
     ),
     // A canvas prompt with media in place of the icon and three action objects on the ladder.
     'canvas-empty-empty-canvas-media': () => (
       <EmptyState
-        variant="dashed" media={<><Frame /><PenTool /><LayoutTemplate /></>}
+        variant="dashed"
+        media={
+          <>
+            <Frame />
+            <PenTool />
+            <LayoutTemplate />
+          </>
+        }
         title="Start from a frame"
         description="Draw a frame, drop an image, or let the agent lay out a first screen."
         actions={[
@@ -78,7 +122,8 @@ export const fixture: Fixture = defineFixture({
     // The plain default at size sm (no outline): a toned icon, title, description and two actions.
     'empty-state-mixed': () => (
       <EmptyState
-        size="sm" tone="info"
+        size="sm"
+        tone="info"
         icon={<Shapes />}
         title="Nothing on this layer yet"
         description="Ask the agent to fill it, or draw a frame."

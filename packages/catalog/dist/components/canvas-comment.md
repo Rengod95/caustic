@@ -71,13 +71,28 @@ Comments and frame labels:
 const at = cssVars;
 
 <div className="relative block h-150 overflow-hidden rounded-md bg-bg-sunken">
-  <FrameLabel kind="frame" name="Checkout / iOS" dimensions="390 × 844" rect={{ left: 16, top: 12 }} />
+  <FrameLabel
+    kind="frame"
+    name="Checkout / iOS"
+    dimensions="390 × 844"
+    rect={{ left: 16, top: 12 }}
+  />
   <div className="absolute top-32 right-16 bottom-16 left-16 rounded-sm bg-canvas-artboard shadow-[0_0_0_1px_var(--cs-color-border-subtle)]" />
   <CanvasComment
-    label="Comment by Mina Kim" initials="MK" open authorName="Mina" body="Total should be bold, not the label."
-    className="absolute top-(--rect-t) left-(--rect-l)" style={at({ '--rect-l': '60%', '--rect-t': '46px' })}
+    label="Comment by Mina Kim"
+    initials="MK"
+    open
+    authorName="Mina"
+    body="Total should be bold, not the label."
+    className="absolute top-(--rect-t) left-(--rect-l)"
+    style={at({ '--rect-l': '60%', '--rect-t': '46px' })}
   />
-  <CanvasComment label="Comment by agent" author="agent" className="absolute top-(--rect-t) left-(--rect-l)" style={at({ '--rect-l': '28%', '--rect-t': '80px' })} />
+  <CanvasComment
+    label="Comment by agent"
+    author="agent"
+    className="absolute top-(--rect-t) left-(--rect-l)"
+    style={at({ '--rect-l': '28%', '--rect-t': '80px' })}
+  />
 </div>
 ```
 

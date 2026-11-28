@@ -1,4 +1,12 @@
-import { AlignCenter, AlignLeft, AlignRight, Bold, Italic, Strikethrough, Underline } from '../../icons/index.ts';
+import {
+  AlignCenter,
+  AlignLeft,
+  AlignRight,
+  Bold,
+  Italic,
+  Strikethrough,
+  Underline,
+} from '../../icons/index.ts';
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ToggleGroup, ToggleGroupItem, type ToggleGroupProps } from './toggle-group.tsx';
 
@@ -19,7 +27,11 @@ export const fixture: Fixture = defineFixture({
         <ToggleGroupItem value="bold" aria-label="Bold" icon={<Bold />} />
         <ToggleGroupItem value="italic" aria-label="Italic" icon={<Italic />} />
         <ToggleGroupItem value="underline" aria-label="Underline" icon={<Underline />} />
-        <ToggleGroupItem value="strikethrough" aria-label="Strikethrough" icon={<Strikethrough />} />
+        <ToggleGroupItem
+          value="strikethrough"
+          aria-label="Strikethrough"
+          icon={<Strikethrough />}
+        />
       </ToggleGroup>
     );
   },
@@ -30,7 +42,11 @@ export const fixture: Fixture = defineFixture({
           <ToggleGroupItem value="bold" aria-label="Bold" icon={<Bold />} />
           <ToggleGroupItem value="italic" aria-label="Italic" icon={<Italic />} />
           <ToggleGroupItem value="underline" aria-label="Underline" icon={<Underline />} />
-          <ToggleGroupItem value="strikethrough" aria-label="Strikethrough" icon={<Strikethrough />} />
+          <ToggleGroupItem
+            value="strikethrough"
+            aria-label="Strikethrough"
+            icon={<Strikethrough />}
+          />
         </ToggleGroup>
         <ToggleGroup type="single" variant="outline" aria-label="Alignment" defaultValue="left">
           <ToggleGroupItem value="left" aria-label="Left" icon={<AlignLeft />} />

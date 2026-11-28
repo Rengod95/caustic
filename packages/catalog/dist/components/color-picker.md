@@ -36,13 +36,46 @@ The default value is marked with *.
 
 - `commitMode`: `'live' | 'release'`, default `live`. live (default): each drag step commits at once. release: every numeric field uses the NumberField value model, and each continuous gesture commits once. The plane, hue, and alpha sliders preview while dragging and commit on release. The hex and alpha fields are drafts. A swatch, a paint type, a tab, and the eyedropper commit at once.
 - `defaultValue`: `ColorValue`, default `{"h":22,"s":0.72,"v":0.89,"a":1}`. Uncontrolled initial color. Defaults to hue 22, saturation 0.72, brightness 0.89, alpha 1.
-- `describedBy`: `Partial<Record<'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV', string>>`. The id of your error or hint text for each field. Sets aria-describedby on the field input.
-- `disabled`: `boolean | Partial<Record<'plane' | 'hue' | 'alpha' | 'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV' | 'paintType' | 'mode' | 'eyedropper' | 'swatches', boolean>>`, default `false`. true disables every control; a record disables the named parts (for example paintType while the paint type cannot change).
+- `describedBy`: `| Partial<Record<'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV', string>>`. The id of your error or hint text for each field. Sets aria-describedby on the field input.
+- `disabled`: `| boolean
+    | Partial<
+        Record<
+          | 'plane'
+          | 'hue'
+          | 'alpha'
+          | 'hex'
+          | 'alphaField'
+          | 'hsvH'
+          | 'hsvS'
+          | 'hsvV'
+          | 'paintType'
+          | 'mode'
+          | 'eyedropper'
+          | 'swatches',
+          boolean
+        >
+      >`, default `false`. true disables every control; a record disables the named parts (for example paintType while the paint type cannot change).
 - `invalid`: `Partial<Record<'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV', boolean>>`. Fields your code marks as invalid, for example after it rejects a commit, or a bound value that needs an explicit local edit. Sets aria-invalid="true", data-invalid and the danger edge on that field only. The draft and value stay. This is separate from the rejection the part tracks itself when onFieldCommit returns false.
 - `labels`: `ColorPickerLabels`, required. Every text and accessible name of the part and of its parts (the ColorPicker.Plane label and valueText); no English default. The example values: "Color picker", Custom, Tokens, Close, Solid, Linear, Radial, Angular, Diamond, Image, "Saturation and brightness", Eyedropper, Hue, Alpha, Hex, "On this page", "Add swatch", Mixed. The swatch labels already come from swatches[].label.
 - `mode`: `'custom' | 'tokens'`, default `custom`. Header tab: custom or tokens. Defaults to custom. The picker draws no body for the Tokens tab, except when embedded.
 - `paintType`: `'solid' | 'linear' | 'radial' | 'angular' | 'diamond' | 'image'`. Selected paint type. When omitted, no type is selected. The examples pass "solid".
-- `readOnly`: `Partial<Record<'plane' | 'hue' | 'alpha' | 'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV' | 'paintType' | 'mode' | 'eyedropper' | 'swatches', boolean>>`. Parts being written or held by another window.
+- `readOnly`: `| Partial<
+        Record<
+          | 'plane'
+          | 'hue'
+          | 'alpha'
+          | 'hex'
+          | 'alphaField'
+          | 'hsvH'
+          | 'hsvS'
+          | 'hsvV'
+          | 'paintType'
+          | 'mode'
+          | 'eyedropper'
+          | 'swatches',
+          boolean
+        >
+      >`. Parts being written or held by another window.
 - `sections`: `ColorPickerSection[]`. Which blocks render. The dialog shows all but hsv by default; embedded shows plane, hue, alpha, and fields by default. hsv adds three NumberFields H, S and V (0 to 360, 0 to 100, 0 to 100) under the hex row (labels.hsv). The order is fixed.
 - `swatches`: `SwatchItem[]`, default `[]`. Colors used on the page, shown in the footer strip.
 - `value`: `ColorValue | null`. Controlled color: hue 0–360, saturation and brightness 0–1, alpha 0–1. null is a mixed selection (no thumb, mixed hex and alpha, hatched preview); the first change sets a value for the whole selection.
@@ -106,9 +139,17 @@ const labels: ColorPickerLabels = {
   tabs: { custom: 'Custom', tokens: 'Tokens' },
   close: 'Close',
   typesGroup: 'Paint type',
-  types: { solid: 'Solid', linear: 'Linear', radial: 'Radial', angular: 'Angular', diamond: 'Diamond', image: 'Image' },
+  types: {
+    solid: 'Solid',
+    linear: 'Linear',
+    radial: 'Radial',
+    angular: 'Angular',
+    diamond: 'Diamond',
+    image: 'Image',
+  },
   plane: 'Saturation and brightness',
-  planeValueText: (saturation, brightness) => `Saturation ${saturation} %, brightness ${brightness} %`,
+  planeValueText: (saturation, brightness) =>
+    `Saturation ${saturation} %, brightness ${brightness} %`,
   eyedropper: 'Eyedropper',
   hue: 'Hue',
   alpha: 'Alpha',
@@ -121,7 +162,12 @@ const labels: ColorPickerLabels = {
 };
 
 <div className="canvas-grid grid place-items-center rounded-md px-14 py-20 [background-size:var(--cs-space-16)_var(--cs-space-16)]">
-  <ColorPicker defaultValue={orange} paintType="solid" swatches={specimenSwatches} labels={labels} />
+  <ColorPicker
+    defaultValue={orange}
+    paintType="solid"
+    swatches={specimenSwatches}
+    labels={labels}
+  />
 </div>
 ```
 
@@ -134,9 +180,17 @@ const labels: ColorPickerLabels = {
   tabs: { custom: 'Custom', tokens: 'Tokens' },
   close: 'Close',
   typesGroup: 'Paint type',
-  types: { solid: 'Solid', linear: 'Linear', radial: 'Radial', angular: 'Angular', diamond: 'Diamond', image: 'Image' },
+  types: {
+    solid: 'Solid',
+    linear: 'Linear',
+    radial: 'Radial',
+    angular: 'Angular',
+    diamond: 'Diamond',
+    image: 'Image',
+  },
   plane: 'Saturation and brightness',
-  planeValueText: (saturation, brightness) => `Saturation ${saturation} %, brightness ${brightness} %`,
+  planeValueText: (saturation, brightness) =>
+    `Saturation ${saturation} %, brightness ${brightness} %`,
   eyedropper: 'Eyedropper',
   hue: 'Hue',
   alpha: 'Alpha',
@@ -149,7 +203,13 @@ const labels: ColorPickerLabels = {
 };
 
 <div className="w-248">
-  <ColorPicker.Plane label={labels.plane} valueText={labels.planeValueText} hue={22} pickedColor="#E2763F" defaultValue={{ s: 0.72, v: 0.89 }} />
+  <ColorPicker.Plane
+    label={labels.plane}
+    valueText={labels.planeValueText}
+    hue={22}
+    pickedColor="#E2763F"
+    defaultValue={{ s: 0.72, v: 0.89 }}
+  />
 </div>
 ```
 

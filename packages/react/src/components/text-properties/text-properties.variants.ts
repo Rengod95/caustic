@@ -11,36 +11,46 @@ type TextPropertiesVariantAxes = {
 // variant is the section container: ghost = none (the specimen, the inspector panel draws it); soft = neutral.well fill;
 // outline = border.subtle hairline; solid = surface.raised fill; the three containers pad 12px. size steps the row gap;
 // the composed controls stay xs. The style-runs notice (textPropertiesNoticeVariants) is warning by default; its `noticeStatus` prop sets a neutral look instead.
-export const textPropertiesVariants: VariantFn<TextPropertiesVariantAxes> = cva('flex min-w-0 flex-col gap-8 font-ui', {
-  variants: {
-    variant: {
-      ghost: '',
-      soft: 'bg-bg-sunken p-12',
-      outline: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
-      solid: 'bg-surface-raised p-12',
+export const textPropertiesVariants: VariantFn<TextPropertiesVariantAxes> = cva(
+  'flex min-w-0 flex-col gap-8 font-ui',
+  {
+    variants: {
+      variant: {
+        ghost: '',
+        soft: 'bg-bg-sunken p-12',
+        outline: 'p-12 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+        solid: 'bg-surface-raised p-12',
+      },
+      size: { xs: 'gap-4', sm: 'gap-6', md: '', lg: 'gap-12' },
+      // The section has no corner of its own, so the default none (square) renders as before.
+      radius: blockRadiusClass,
     },
-    size: { xs: 'gap-4', sm: 'gap-6', md: '', lg: 'gap-12' },
-    // The section has no corner of its own, so the default none (square) renders as before.
-    radius: blockRadiusClass,
+    defaultVariants: { variant: 'ghost', size: 'md', radius: 'none' },
   },
-  defaultVariants: { variant: 'ghost', size: 'md', radius: 'none' },
-});
+);
 
 export const textPropertiesTwoColumnVariants: StaticVariantFn = cva('grid grid-cols-2 gap-6');
 
-export const textPropertiesRowVariants: StaticVariantFn = cva('flex items-center justify-between gap-8');
+export const textPropertiesRowVariants: StaticVariantFn = cva(
+  'flex items-center justify-between gap-8',
+);
 
 type TextPropertiesNoticeVariantAxes = { status?: 'warning' | 'neutral' };
 
-export const textPropertiesNoticeVariants: VariantFn<TextPropertiesNoticeVariantAxes> =
-  cva('grid grid-cols-[auto_1fr] gap-8 rounded-md px-10 py-8 text-caption text-text', {
-  variants: { status: { warning: 'bg-warning-wash', neutral: 'bg-surface-muted' } },
-  defaultVariants: { status: 'warning' },
-});
+export const textPropertiesNoticeVariants: VariantFn<TextPropertiesNoticeVariantAxes> = cva(
+  'grid grid-cols-[auto_1fr] gap-8 rounded-md px-10 py-8 text-caption text-text',
+  {
+    variants: { status: { warning: 'bg-warning-wash', neutral: 'bg-surface-muted' } },
+    defaultVariants: { status: 'warning' },
+  },
+);
 
 type TextPropertiesNoticeIconVariantAxes = { status?: 'warning' | 'neutral' };
 
-export const textPropertiesNoticeIconVariants: VariantFn<TextPropertiesNoticeIconVariantAxes> = cva('mt-2 inline-flex size-icon-sm [&_svg]:size-full', {
-  variants: { status: { warning: 'text-warning-text', neutral: 'text-text' } },
-  defaultVariants: { status: 'warning' },
-});
+export const textPropertiesNoticeIconVariants: VariantFn<TextPropertiesNoticeIconVariantAxes> = cva(
+  'mt-2 inline-flex size-icon-sm [&_svg]:size-full',
+  {
+    variants: { status: { warning: 'text-warning-text', neutral: 'text-text' } },
+    defaultVariants: { status: 'warning' },
+  },
+);

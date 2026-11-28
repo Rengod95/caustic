@@ -5,7 +5,13 @@ import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Variant } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
-  listDescriptionAction, listDescriptionFrameVariants, listDescriptionRow, listDescriptionTerm, listDescriptionValue, listDescriptionValueText, listDescriptionVariants,
+  listDescriptionAction,
+  listDescriptionFrameVariants,
+  listDescriptionRow,
+  listDescriptionTerm,
+  listDescriptionValue,
+  listDescriptionValueText,
+  listDescriptionVariants,
 } from './list-description.variants.ts';
 
 /** Row scale: minimum height 32, 36, 44, 52 (xs, sm, md, lg). */
@@ -14,7 +20,10 @@ type ListDescriptionSize = 'xs' | 'sm' | 'md' | 'lg';
 /** The list size, read by its rows. */
 const SizeContext = createContext<ListDescriptionSize | undefined>(undefined);
 
-export interface ListDescriptionRowProps extends Omit<ComponentProps<'div'>, 'children' | 'onCopy'> {
+export interface ListDescriptionRowProps extends Omit<
+  ComponentProps<'div'>,
+  'children' | 'onCopy'
+> {
   /** The label. */
   term: ReactNode;
   /** The value content. */
@@ -48,10 +57,31 @@ export interface ListDescriptionProps extends ComponentProps<'dl'> {
 /**
  * Label and value pairs on the grouped surface. Compose with ListDescriptionRow.
  */
-export function ListDescription({ variant, radius, size, termWidth, flush = false, className, children, ...props }: ListDescriptionProps): JSX.Element {
+export function ListDescription({
+  variant,
+  radius,
+  size,
+  termWidth,
+  flush = false,
+  className,
+  children,
+  ...props
+}: ListDescriptionProps): JSX.Element {
   return (
     <SizeContext.Provider value={size}>
-      <dl data-slot="list-description" className={cn(listDescriptionVariants({ variant: variant ?? (flush ? 'ghost' : undefined), termWidth, flush }), listDescriptionFrameVariants({ radius: radius ?? (flush ? 'none' : undefined) }), className)} {...props}>
+      <dl
+        data-slot="list-description"
+        className={cn(
+          listDescriptionVariants({
+            variant: variant ?? (flush ? 'ghost' : undefined),
+            termWidth,
+            flush,
+          }),
+          listDescriptionFrameVariants({ radius: radius ?? (flush ? 'none' : undefined) }),
+          className,
+        )}
+        {...props}
+      >
         {children}
       </dl>
     </SizeContext.Provider>
@@ -59,21 +89,51 @@ export function ListDescription({ variant, radius, size, termWidth, flush = fals
 }
 
 /** One term/value group; the third column holds the copy button when copyValue is set. */
-export function ListDescriptionRow({ term, code = false, copyValue, onCopy, className, children, ...props }: ListDescriptionRowProps): JSX.Element {
+export function ListDescriptionRow({
+  term,
+  code = false,
+  copyValue,
+  onCopy,
+  className,
+  children,
+  ...props
+}: ListDescriptionRowProps): JSX.Element {
   const size = useContext(SizeContext);
   const copy = () => {
     if (copyValue === null || copyValue === undefined) return;
     onCopy?.(copyValue);
-    try { void globalThis.navigator?.clipboard?.writeText(copyValue)?.catch(() => {}); } catch { /* clipboard unavailable */ }
+    try {
+      void globalThis.navigator?.clipboard?.writeText(copyValue)?.catch(() => {});
+    } catch {
+      /* clipboard unavailable */
+    }
   };
   return (
-    <div data-slot="list-description-row" className={cn(listDescriptionRow({ size }), className)} {...props}>
-      <dt data-slot="list-description-term" className={listDescriptionTerm()}>{term}</dt>
-      <dd data-slot="list-description-value" data-code={code || undefined} className={listDescriptionValue({ code })}>
-        <span data-slot="list-description-value-text" className={listDescriptionValueText()}>{children}</span>
+    <div
+      data-slot="list-description-row"
+      className={cn(listDescriptionRow({ size }), className)}
+      {...props}
+    >
+      <dt data-slot="list-description-term" className={listDescriptionTerm()}>
+        {term}
+      </dt>
+      <dd
+        data-slot="list-description-value"
+        data-code={code || undefined}
+        className={listDescriptionValue({ code })}
+      >
+        <span data-slot="list-description-value-text" className={listDescriptionValueText()}>
+          {children}
+        </span>
         {copyValue !== null && copyValue !== undefined && (
           <div data-slot="list-description-action" role="none" className={listDescriptionAction()}>
-            <IconButton size="xs" label={typeof term === 'string' ? `Copy ${term}` : 'Copy'} onClick={copy}><Copy /></IconButton>
+            <IconButton
+              size="xs"
+              label={typeof term === 'string' ? `Copy ${term}` : 'Copy'}
+              onClick={copy}
+            >
+              <Copy />
+            </IconButton>
           </div>
         )}
       </dd>

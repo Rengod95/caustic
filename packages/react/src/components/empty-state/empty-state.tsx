@@ -4,7 +4,13 @@ import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Tone } from '../../lib/common-props.ts';
 import { Button, type ButtonProps } from '../button/index.ts';
 import {
-  emptyStateActions, emptyStateDescription, emptyStateIcon, emptyStateMedia, emptyStateText, emptyStateTitle, emptyStateVariants,
+  emptyStateActions,
+  emptyStateDescription,
+  emptyStateIcon,
+  emptyStateMedia,
+  emptyStateText,
+  emptyStateTitle,
+  emptyStateVariants,
 } from './empty-state.variants.ts';
 
 /** One structured action: a Button with a label and an optional leading icon. Unset tone / variant follow its position. */
@@ -14,7 +20,10 @@ export interface EmptyStateAction extends Omit<ButtonProps, 'children' | 'iconSt
 }
 
 /** One, two or three actions. */
-export type EmptyStateActions = [EmptyStateAction] | [EmptyStateAction, EmptyStateAction] | [EmptyStateAction, EmptyStateAction, EmptyStateAction];
+export type EmptyStateActions =
+  | [EmptyStateAction]
+  | [EmptyStateAction, EmptyStateAction]
+  | [EmptyStateAction, EmptyStateAction, EmptyStateAction];
 
 /** Empty state has no xl step: the region takes the four control-family sizes. */
 type EmptyStateSize = Exclude<Size, 'xl'>;
@@ -51,11 +60,25 @@ export interface EmptyStateProps extends Omit<ComponentProps<'div'>, 'title'> {
 }
 
 /** Emphasis ladder for action objects: primary, secondary, quiet (at most one primary action). */
-const LADDER: Pick<ButtonProps, 'tone' | 'variant'>[] = [{ tone: 'neutral', variant: 'solid' }, { tone: 'neutral', variant: 'outline' }, { tone: 'neutral', variant: 'ghost' }];
-const BUTTON_SIZE: Record<EmptyStateSize, EmptyStateSize> = { xs: 'xs', sm: 'xs', md: 'sm', lg: 'md' };
+const LADDER: Pick<ButtonProps, 'tone' | 'variant'>[] = [
+  { tone: 'neutral', variant: 'solid' },
+  { tone: 'neutral', variant: 'outline' },
+  { tone: 'neutral', variant: 'ghost' },
+];
+const BUTTON_SIZE: Record<EmptyStateSize, EmptyStateSize> = {
+  xs: 'xs',
+  sm: 'xs',
+  md: 'sm',
+  lg: 'md',
+};
 
 const isActionList = (a: EmptyStateProps['actions']): a is EmptyStateActions =>
-  Array.isArray(a) && a.length > 0 && a.every(x => x !== null && x !== undefined && typeof x === 'object' && !isValidElement(x) && 'label' in x);
+  Array.isArray(a) &&
+  a.length > 0 &&
+  a.every(
+    (x) =>
+      x !== null && x !== undefined && typeof x === 'object' && !isValidElement(x) && 'label' in x,
+  );
 
 const shown = (n: ReactNode) => n !== null && n !== undefined && n !== false;
 
@@ -65,7 +88,7 @@ const shown = (n: ReactNode) => n !== null && n !== undefined && n !== false;
  */
 const actionKeys = (actions: EmptyStateAction[]): { key: string; action: EmptyStateAction }[] => {
   const seen = new Map<string, number>();
-  return actions.map(action => {
+  return actions.map((action) => {
     const content = typeof action.label === 'string' ? action.label : '';
     const occurrence = seen.get(content) ?? 0;
     seen.set(content, occurrence + 1);
@@ -75,31 +98,79 @@ const actionKeys = (actions: EmptyStateAction[]): { key: string; action: EmptySt
 
 /** Fills a region that has no content yet, or no results: a mark (icon or media), title, reason and one to three next actions. */
 export function EmptyState({
-  size, tone, variant, radius, mark, icon, media, title, description, actions, className, ...props
+  size,
+  tone,
+  variant,
+  radius,
+  mark,
+  icon,
+  media,
+  title,
+  description,
+  actions,
+  className,
+  ...props
 }: EmptyStateProps): JSX.Element {
   const m = mark === undefined ? 'icon' : mark;
   const list = isActionList(actions) ? actions.slice(0, 3) : undefined;
-  const markNode = shown(media)
-    ? <div data-slot="empty-state-media" className={emptyStateMedia({ size })}>{media}</div>
-    : m === 'icon'
-      ? (icon !== null && icon !== undefined ? <span data-slot="empty-state-icon" aria-hidden="true" className={cn(emptyStateIcon({ size, tone }))}>{icon}</span> : null)
-      : shown(m)
-        ? <div data-slot="empty-state-media" className={emptyStateMedia({ size })}>{m}</div>
-        : null;
+  const markNode = shown(media) ? (
+    <div data-slot="empty-state-media" className={emptyStateMedia({ size })}>
+      {media}
+    </div>
+  ) : m === 'icon' ? (
+    icon !== null && icon !== undefined ? (
+      <span
+        data-slot="empty-state-icon"
+        aria-hidden="true"
+        className={cn(emptyStateIcon({ size, tone }))}
+      >
+        {icon}
+      </span>
+    ) : null
+  ) : shown(m) ? (
+    <div data-slot="empty-state-media" className={emptyStateMedia({ size })}>
+      {m}
+    </div>
+  ) : null;
   return (
     <div
-      data-slot="empty-state" data-size={size ?? 'md'} data-variant={variant ?? 'plain'}
-      className={cn(emptyStateVariants({ size, variant, radius }), className)} {...props}
+      data-slot="empty-state"
+      data-size={size ?? 'md'}
+      data-variant={variant ?? 'plain'}
+      className={cn(emptyStateVariants({ size, variant, radius }), className)}
+      {...props}
     >
       {markNode}
       <div data-slot="empty-state-text" className={emptyStateText({ size })}>
-        <b data-slot="empty-state-title" className={emptyStateTitle({ size })}>{title}</b>
-        {description !== null && description !== undefined && <p data-slot="empty-state-description" className={emptyStateDescription()}>{description}</p>}
+        <b data-slot="empty-state-title" className={emptyStateTitle({ size })}>
+          {title}
+        </b>
+        {description !== null && description !== undefined && (
+          <p data-slot="empty-state-description" className={emptyStateDescription()}>
+            {description}
+          </p>
+        )}
       </div>
       {actions !== null && actions !== undefined && (
-        <div data-slot="empty-state-actions" data-count={list?.length} className={emptyStateActions()}>
+        <div
+          data-slot="empty-state-actions"
+          data-count={list?.length}
+          className={emptyStateActions()}
+        >
           {isActionList(actions)
-            ? actionKeys(actions.slice(0, 3)).map(({ key, action: { label, icon: glyph, ...a } }, i) => <Button key={key} size={BUTTON_SIZE[size ?? 'md']} {...LADDER[i]} {...a} iconStart={glyph}>{label}</Button>)
+            ? actionKeys(actions.slice(0, 3)).map(
+                ({ key, action: { label, icon: glyph, ...a } }, i) => (
+                  <Button
+                    key={key}
+                    size={BUTTON_SIZE[size ?? 'md']}
+                    {...LADDER[i]}
+                    {...a}
+                    iconStart={glyph}
+                  >
+                    {label}
+                  </Button>
+                ),
+              )
             : actions}
         </div>
       )}

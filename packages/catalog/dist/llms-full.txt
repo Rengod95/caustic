@@ -1777,8 +1777,12 @@ Disclosure:
 
 ```tsx
 <div className="w-384">
-  <Disclosure title="Advanced fields" count={3} defaultOpen>Timeout, retries and the proxy address.</Disclosure>
-  <Disclosure title="Hidden checks" count={12}>Twelve checks run after every save.</Disclosure>
+  <Disclosure title="Advanced fields" count={3} defaultOpen>
+    Timeout, retries and the proxy address.
+  </Disclosure>
+  <Disclosure title="Hidden checks" count={12}>
+    Twelve checks run after every save.
+  </Disclosure>
 </div>
 ```
 
@@ -1864,7 +1868,13 @@ const nodes: ActivityNode[] = [
   { id: 'c2', kind: 'call', label: 'audit_contrast: 42 pairs', meta: '0 fail' },
   { id: 's3', kind: 'step', status: 'active', label: 'Apply spacing and radius', meta: 'step 3' },
   { id: 'c3', kind: 'call', running: true, label: 'edit_layers: Pricing / Team', meta: 'running' },
-  { id: 'c4', kind: 'call', unassigned: true, label: 'screenshot_frame: Checkout', meta: 'Unassigned' },
+  {
+    id: 'c4',
+    kind: 'call',
+    unassigned: true,
+    label: 'screenshot_frame: Checkout',
+    meta: 'Unassigned',
+  },
 ];
 
 const worker = { name: 'Worker: canvas-editor', meta: 'round 4' };
@@ -1963,7 +1973,9 @@ Proposal proposal and clarification:
 ```tsx
 const proposalBody = (
   <>
-    <AgentRequestProse>I’ll add a list of up to three saved cards above the form, with an “Add card” row.</AgentRequestProse>
+    <AgentRequestProse>
+      I’ll add a list of up to three saved cards above the form, with an “Add card” row.
+    </AgentRequestProse>
     <AgentRequestSummary>
       <Chip size="sm">+ 1 component</Chip>
       <Chip size="sm">4 layers</Chip>
@@ -1972,14 +1984,24 @@ const proposalBody = (
 );
 
 const Proposal = (props: Record<string, unknown>) => (
-  <AgentRequest kind="proposal" title="Add saved cards" badge="Plan mode" {...props}>{proposalBody}</AgentRequest>
+  <AgentRequest kind="proposal" title="Add saved cards" badge="Plan mode" {...props}>
+    {proposalBody}
+  </AgentRequest>
 );
 
 <div className="grid gap-14">
   <Proposal />
-  <ChoiceGroup layout="answer" question="Should saved cards show the expiry date?" defaultValue="show">
+  <ChoiceGroup
+    layout="answer"
+    question="Should saved cards show the expiry date?"
+    defaultValue="show"
+  >
     <ChoiceGroupItem value="show" title="Show expiry" description="“Visa •••• 4242, 08/27”" />
-    <ChoiceGroupItem value="hide" title="Hide expiry" description="Shorter rows, details on tap" />
+    <ChoiceGroupItem
+      value="hide"
+      title="Hide expiry"
+      description="Shorter rows, details on tap"
+    />
   </ChoiceGroup>
 </div>
 ```
@@ -2063,9 +2085,15 @@ Alert tones:
 ```tsx
 <>
   <Alert tone="info">Theme changes apply to all 3 themes.</Alert>
-  <Alert tone="success"><b>Published v2.4.</b> 42 pairs still meet AA.</Alert>
-  <Alert tone="warning"><b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 to 1.</Alert>
-  <Alert tone="danger"><b>Export failed.</b> The token file could not be written.</Alert>
+  <Alert tone="success">
+    <b>Published v2.4.</b> 42 pairs still meet AA.
+  </Alert>
+  <Alert tone="warning">
+    <b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 to 1.
+  </Alert>
+  <Alert tone="danger">
+    <b>Export failed.</b> The token file could not be written.
+  </Alert>
 </>
 ```
 
@@ -2361,21 +2389,53 @@ The default value is marked with *.
 App tile slots:
 
 ```tsx
-const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*220)),1fr))] items-start gap-12';
-
-const menuFor = (name: string) => (
-  <Menu size="sm" align="end" aria-label={`More actions for ${name}`} trigger={<IconButton size="xs" variant="ghost" label={`More actions for ${name}`}><Ellipsis aria-hidden /></IconButton>}>
-    <MenuItem icon={<Settings aria-hidden />}>Manage</MenuItem>
-    <MenuItem icon={<MessageSquare aria-hidden />}>Ask to change</MenuItem>
-  </Menu>
-);
-
 <div className={grid}>
-  <AppTile icon={<FileText aria-hidden />} title="Notes" description="Write and search notes next to the conversation, kept in your project folder." trailing={menuFor('Notes')} />
-  <AppTile icon={<Calendar aria-hidden />} title="Calendar" description="See today's events and add one without leaving the chat." trailing={menuFor('Calendar')} meta={<Badge tone="info" dot>New</Badge>} />
-  <AppTile icon={<Globe aria-hidden />} title="Warehouse" description="Run read-only queries. The connection needs a new key." meta={<Badge tone="warning" dot>Needs attention</Badge>} trailing={menuFor('Warehouse')} />
-  <AppTile icon={<Settings aria-hidden />} title="Build watcher" description="Switched off. Turn it on in Manage." muted meta="Off" trailing={menuFor('Build watcher')} />
-  <AppTile icon={<Globe aria-hidden />} title="Status page" description="A badge in the trailing slot instead of a menu." trailing={<Badge tone="success" dot>Live</Badge>} />
+  <AppTile
+    icon={<FileText aria-hidden />}
+    title="Notes"
+    description="Write and search notes next to the conversation, kept in your project folder."
+    trailing={menuFor('Notes')}
+  />
+  <AppTile
+    icon={<Calendar aria-hidden />}
+    title="Calendar"
+    description="See today's events and add one without leaving the chat."
+    trailing={menuFor('Calendar')}
+    meta={
+      <Badge tone="info" dot>
+        New
+      </Badge>
+    }
+  />
+  <AppTile
+    icon={<Globe aria-hidden />}
+    title="Warehouse"
+    description="Run read-only queries. The connection needs a new key."
+    meta={
+      <Badge tone="warning" dot>
+        Needs attention
+      </Badge>
+    }
+    trailing={menuFor('Warehouse')}
+  />
+  <AppTile
+    icon={<Settings aria-hidden />}
+    title="Build watcher"
+    description="Switched off. Turn it on in Manage."
+    muted
+    meta="Off"
+    trailing={menuFor('Build watcher')}
+  />
+  <AppTile
+    icon={<Globe aria-hidden />}
+    title="Status page"
+    description="A badge in the trailing slot instead of a menu."
+    trailing={
+      <Badge tone="success" dot>
+        Live
+      </Badge>
+    }
+  />
 </div>
 ```
 
@@ -2425,13 +2485,68 @@ The default value is marked with *.
 - `commitMode`: `'live' | 'release'`, default `live`. live (default): typed values are clamped on commit, and a scrub commits at every step. release: a typed value stays a reported draft and is never clamped or dropped, and a scrub commits once, on release. This applies to every numeric field of this part.
 - `defaultValue`: `AutoLayoutValue`, default `{"flow":"row","align":"middle-left","gap":8,"distribution":"packed","wrap":false,"paddingMode":"axes","padding":{"top":12,"right":16,"bottom":12,"left":16},"clip":true,"tracks":[{"size":1,"unit":"fr"},{"size":240,"unit":"px"},{"size":null,"unit":"auto"}]}`. Initial layout when uncontrolled. It defaults to a row aligned middle-left, with a gap of 8, packed distribution, no wrap, axes padding (12 vertical, 16 horizontal), clip on, and tracks 1fr, 240px and auto.
 - `describedBy`: `Partial<Record<AutoLayoutField, string>>`. Id of the error or hint text for each field, set by your code (aria-describedby on the field input).
-- `disabled`: `boolean | Partial<Record<'flow' | 'align' | 'gap' | 'columnGap' | 'rowGap' | 'distribution' | 'wrap' | 'paddingMode' | 'paddingTop' | 'paddingRight' | 'paddingBottom' | 'paddingLeft' | 'clip' | 'tracks', boolean>>`, default `false`. true disables every control, for example for a selection that is not a container. A record disables the named fields. The keys paddingTop to paddingLeft also name the fields of the all and axes modes. Axes edits top and bottom, or left and right, together.
+- `disabled`: `| boolean
+    | Partial<
+        Record<
+          | 'flow'
+          | 'align'
+          | 'gap'
+          | 'columnGap'
+          | 'rowGap'
+          | 'distribution'
+          | 'wrap'
+          | 'paddingMode'
+          | 'paddingTop'
+          | 'paddingRight'
+          | 'paddingBottom'
+          | 'paddingLeft'
+          | 'clip'
+          | 'tracks',
+          boolean
+        >
+      >`, default `false`. true disables every control, for example for a selection that is not a container. A record disables the named fields. The keys paddingTop to paddingLeft also name the fields of the all and axes modes. Axes edits top and bottom, or left and right, together.
 - `invalid`: `AutoLayoutFieldFlags`. Fields your code marks invalid, for example a bound value that the user must set on purpose. Sets aria-invalid="true", data-invalid and the danger edge on that field only. Its draft and value stay. This is separate from the rejections the part tracks itself through onFieldCommit returning false.
 - `labels`: `AutoLayoutLabels`, required. Every text and accessible name of this part and of the parts it composes: AlignmentPad (pad, padCells), and GridTracks (tracksHeading, addTrack, and the three index functions). The library ships no English defaults. Example values used in the docs: Free, Horizontal, Vertical, Grid; Alignment; Gap; Packed, Space between; Wrap; Padding; All, Axes, Sides; Horizontal padding, Vertical padding; Clip content; Grid tracks; Add column; Track N; Mixed.
 - `limits`: `Partial<Record<AutoLayoutDraftField, AutoLayoutLimit>>`. Range and step for each field, set by your code. For example, the gap field has a minimum of 0. A typed value outside the range is a draft error in release mode, and it is clamped in live mode.
-- `mixed`: `Partial<Record<'flow' | 'align' | 'gap' | 'columnGap' | 'rowGap' | 'distribution' | 'wrap' | 'paddingMode' | 'paddingTop' | 'paddingRight' | 'paddingBottom' | 'paddingLeft' | 'clip' | 'tracks', boolean>>`. Fields whose selected values differ. Each one shows labels.mixed instead of a value: text fields show it as a placeholder, toggles get aria-pressed "mixed", and selects show it as their value. A mixed field never shows a substituted first value. With a mixed paddingMode, the padding fields are mixed too.
+- `mixed`: `| Partial<
+        Record<
+          | 'flow'
+          | 'align'
+          | 'gap'
+          | 'columnGap'
+          | 'rowGap'
+          | 'distribution'
+          | 'wrap'
+          | 'paddingMode'
+          | 'paddingTop'
+          | 'paddingRight'
+          | 'paddingBottom'
+          | 'paddingLeft'
+          | 'clip'
+          | 'tracks',
+          boolean
+        >
+      >`. Fields whose selected values differ. Each one shows labels.mixed instead of a value: text fields show it as a placeholder, toggles get aria-pressed "mixed", and selects show it as their value. A mixed field never shows a substituted first value. With a mixed paddingMode, the padding fields are mixed too.
 - `preview`: `boolean`, default `false`. Shows a live preview above the tracks. Off by default. Docs and onboarding use it.
-- `readOnly`: `Partial<Record<'flow' | 'align' | 'gap' | 'columnGap' | 'rowGap' | 'distribution' | 'wrap' | 'paddingMode' | 'paddingTop' | 'paddingRight' | 'paddingBottom' | 'paddingLeft' | 'clip' | 'tracks', boolean>>`. Fields being written or held by another window.
+- `readOnly`: `| Partial<
+        Record<
+          | 'flow'
+          | 'align'
+          | 'gap'
+          | 'columnGap'
+          | 'rowGap'
+          | 'distribution'
+          | 'wrap'
+          | 'paddingMode'
+          | 'paddingTop'
+          | 'paddingRight'
+          | 'paddingBottom'
+          | 'paddingLeft'
+          | 'clip'
+          | 'tracks',
+          boolean
+        >
+      >`. Fields being written or held by another window.
 - `value`: `AutoLayoutValue`. Controlled layout. When flow is grid, and columnGap and rowGap are both present, they replace the single gap field with two fields: Column gap and Row gap. align is an AlignmentPad value, such as "middle-left". Padding always has four sides. The padding mode only decides how the fields edit it.
 
 ## Events
@@ -2472,9 +2587,15 @@ const labels: AutoLayoutLabels = {
   flow: { free: 'Free', row: 'Horizontal', column: 'Vertical', grid: 'Grid' },
   pad: 'Alignment',
   padCells: {
-    'top-left': 'Top left', 'top-center': 'Top center', 'top-right': 'Top right',
-    'middle-left': 'Middle left', 'middle-center': 'Middle center', 'middle-right': 'Middle right',
-    'bottom-left': 'Bottom left', 'bottom-center': 'Bottom center', 'bottom-right': 'Bottom right',
+    'top-left': 'Top left',
+    'top-center': 'Top center',
+    'top-right': 'Top right',
+    'middle-left': 'Middle left',
+    'middle-center': 'Middle center',
+    'middle-right': 'Middle right',
+    'bottom-left': 'Bottom left',
+    'bottom-center': 'Bottom center',
+    'bottom-right': 'Bottom right',
   },
   gap: 'Gap',
   distribution: 'Distribution',
@@ -2493,9 +2614,9 @@ const labels: AutoLayoutLabels = {
   clip: 'Clip content',
   tracksHeading: 'Grid tracks',
   addTrack: 'Add column',
-  track: n => `Track ${n}`,
-  trackUnit: n => `Track ${n} unit`,
-  trackRemove: n => `Remove track ${n}`,
+  track: (n) => `Track ${n}`,
+  trackUnit: (n) => `Track ${n} unit`,
+  trackRemove: (n) => `Remove track ${n}`,
   trackAuto: 'Auto',
   mixed: 'Mixed',
 };
@@ -2621,21 +2742,33 @@ const noop = () => {};
 <>
   <div className="flex flex-wrap items-center gap-8">
     <Badge>Draft</Badge>
-    <Badge variant="solid" dot>Live</Badge>
-    <Badge tone="success" icon={<Check />}>Passed</Badge>
+    <Badge variant="solid" dot>
+      Live
+    </Badge>
+    <Badge tone="success" icon={<Check />}>
+      Passed
+    </Badge>
     <Badge tone="warning">3 warnings</Badge>
     <Badge tone="danger">Failed</Badge>
     <Badge tone="info">In review</Badge>
     <Badge variant="solid">v2.4</Badge>
-    <Badge variant="outline" radius="xs">Instance</Badge>
+    <Badge variant="outline" radius="xs">
+      Instance
+    </Badge>
     <Badge variant="ghost">Agent edit</Badge>
   </div>
   <div className="flex flex-wrap items-center gap-8">
-    <Chip radius="sm" variant="surface" icon={<Frame />} onRemove={noop}>Pricing / Desktop</Chip>
-    <Chip radius="sm" variant="surface" icon={<FileCode />} onRemove={noop}>Button.tsx</Chip>
+    <Chip radius="sm" variant="surface" icon={<Frame />} onRemove={noop}>
+      Pricing / Desktop
+    </Chip>
+    <Chip radius="sm" variant="surface" icon={<FileCode />} onRemove={noop}>
+      Button.tsx
+    </Chip>
   </div>
   <div className="flex flex-wrap items-center gap-8">
-    <Kbd>⌘</Kbd><Kbd>⇧</Kbd><Kbd>P</Kbd>
+    <Kbd>⌘</Kbd>
+    <Kbd>⇧</Kbd>
+    <Kbd>P</Kbd>
     <span className="text-small text-text-tertiary">Command palette</span>
   </div>
 </>
@@ -2724,7 +2857,9 @@ Trail:
 ```tsx
 <>
   <Breadcrumb aria-label="Breadcrumb">
-    <BreadcrumbItem href="#" icon={<House />}>Home</BreadcrumbItem>
+    <BreadcrumbItem href="#" icon={<House />}>
+      Home
+    </BreadcrumbItem>
     <BreadcrumbItem href="#">Pricing refresh</BreadcrumbItem>
     <BreadcrumbItem href="#">Pages</BreadcrumbItem>
     <BreadcrumbCurrent>Pricing / Desktop</BreadcrumbCurrent>
@@ -2824,8 +2959,12 @@ Variants:
   <Button variant="soft">Duplicate</Button>
   <Button variant="outline">Duplicate</Button>
   <Button variant="ghost">Cancel</Button>
-  <Button tone="danger" iconStart={<Trash2 />}>Delete</Button>
-  <Button tone="danger" variant="soft" iconStart={<Trash2 />}>Delete</Button>
+  <Button tone="danger" iconStart={<Trash2 />}>
+    Delete
+  </Button>
+  <Button tone="danger" variant="soft" iconStart={<Trash2 />}>
+    Delete
+  </Button>
 </div>
 ```
 
@@ -2913,23 +3052,41 @@ Align bar:
 ```tsx
 const AlignSample = (props: Partial<ButtonGroupProps>) => (
   <ButtonGroup aria-label="Align" {...props}>
-    <IconButton label="Align left"><AlignStartVertical /></IconButton>
-    <IconButton label="Align horizontal centers"><AlignCenterVertical /></IconButton>
-    <IconButton label="Align right"><AlignEndVertical /></IconButton>
+    <IconButton label="Align left">
+      <AlignStartVertical />
+    </IconButton>
+    <IconButton label="Align horizontal centers">
+      <AlignCenterVertical />
+    </IconButton>
+    <IconButton label="Align right">
+      <AlignEndVertical />
+    </IconButton>
     <ButtonGroupSeparator />
-    <IconButton label="Align top"><AlignStartHorizontal /></IconButton>
-    <IconButton label="Align vertical centers"><AlignCenterHorizontal /></IconButton>
-    <IconButton label="Align bottom"><AlignEndHorizontal /></IconButton>
+    <IconButton label="Align top">
+      <AlignStartHorizontal />
+    </IconButton>
+    <IconButton label="Align vertical centers">
+      <AlignCenterHorizontal />
+    </IconButton>
+    <IconButton label="Align bottom">
+      <AlignEndHorizontal />
+    </IconButton>
   </ButtonGroup>
 );
 
 <div className="grid justify-items-start gap-12">
   <AlignSample />
   <ButtonGroup aria-label="Edit" size="sm">
-    <Button variant="ghost" iconStart={<Scissors />}>Cut</Button>
-    <Button variant="ghost" iconStart={<Copy />}>Copy</Button>
+    <Button variant="ghost" iconStart={<Scissors />}>
+      Cut
+    </Button>
+    <Button variant="ghost" iconStart={<Copy />}>
+      Copy
+    </Button>
     <ButtonGroupSeparator />
-    <IconButton label="Delete"><Trash2 /></IconButton>
+    <IconButton label="Delete">
+      <Trash2 />
+    </IconButton>
   </ButtonGroup>
 </div>
 ```
@@ -3040,7 +3197,12 @@ The default value is marked with *.
 Month year picker:
 
 ```tsx
-<Calendar today="2026-10-01" defaultMonth="2026-10" defaultValue={{ from: '2026-10-08', to: '2026-10-14' }} defaultMonthPickerOpen />
+<Calendar
+  today="2026-10-01"
+  defaultMonth="2026-10"
+  defaultValue={{ from: '2026-10-08', to: '2026-10-14' }}
+  defaultMonthPickerOpen
+/>
 ```
 
 ## Related
@@ -3130,13 +3292,28 @@ Comments and frame labels:
 const at = cssVars;
 
 <div className="relative block h-150 overflow-hidden rounded-md bg-bg-sunken">
-  <FrameLabel kind="frame" name="Checkout / iOS" dimensions="390 × 844" rect={{ left: 16, top: 12 }} />
+  <FrameLabel
+    kind="frame"
+    name="Checkout / iOS"
+    dimensions="390 × 844"
+    rect={{ left: 16, top: 12 }}
+  />
   <div className="absolute top-32 right-16 bottom-16 left-16 rounded-sm bg-canvas-artboard shadow-[0_0_0_1px_var(--cs-color-border-subtle)]" />
   <CanvasComment
-    label="Comment by Mina Kim" initials="MK" open authorName="Mina" body="Total should be bold, not the label."
-    className="absolute top-(--rect-t) left-(--rect-l)" style={at({ '--rect-l': '60%', '--rect-t': '46px' })}
+    label="Comment by Mina Kim"
+    initials="MK"
+    open
+    authorName="Mina"
+    body="Total should be bold, not the label."
+    className="absolute top-(--rect-t) left-(--rect-l)"
+    style={at({ '--rect-l': '60%', '--rect-t': '46px' })}
   />
-  <CanvasComment label="Comment by agent" author="agent" className="absolute top-(--rect-t) left-(--rect-l)" style={at({ '--rect-l': '28%', '--rect-t': '80px' })} />
+  <CanvasComment
+    label="Comment by agent"
+    author="agent"
+    className="absolute top-(--rect-t) left-(--rect-l)"
+    style={at({ '--rect-l': '28%', '--rect-t': '80px' })}
+  />
 </div>
 ```
 
@@ -3310,56 +3487,6 @@ The default value is marked with *.
 - Contrast: canvas.selection on bg.canvas and canvas.artboard passes 3:1; canvas.handle against canvas.selection passes 3:1.
 - Hit size: the handles are 7px, below the 24px default, and the minimum hit size is also 7px. The canvas host should enlarge the pointer target (transparent hit area) without changing the drawing.
 
-## Example
-
-Overlay set:
-
-```tsx
-const marksH = Array.from({ length: 9 }, (_, i) => ({ at: 80 + i * 100, label: String(i * 100) }));
-
-const marksV = Array.from({ length: 4 }, (_, i) => ({ at: 60 + i * 100, label: String(i * 100) }));
-
-const at = (x: number, y: number) => cssVars({ '--x': `${x}px`, '--y': `${y}px` });
-
-<div className="canvas-grid relative h-420 w-848 overflow-hidden rounded-md">
-  <CanvasRuler orientation="corner" />
-  <CanvasRuler orientation="horizontal" marks={marksH} band={{ start: 338, size: 180, startLabel: '258', endLabel: '438' }} />
-  <CanvasRuler orientation="vertical" marks={marksV} band={{ start: 168, size: 44, startLabel: '108', endLabel: '152' }} />
-  <CanvasGuide kind="user" orientation="vertical" rect={{ left: 600, top: 20, bottom: 0 }} />
-  <FrameLabel kind="artboard" name="Checkout / Desktop" dimensions="960 × 600" rect={{ left: 100, top: 46 }} />
-  {/* The artboard sheet is user content: a plain box with the artboard fill and shadow. */}
-  <div className="absolute rounded-xs bg-canvas-artboard shadow-artboard" style={{ left: 100, top: 64, width: 560, height: 300 }} />
-  <CanvasSelection mode="hover" objectRadius={14} rect={{ left: 128, top: 168, width: 210, height: 150 }} />
-  <CanvasSelection handles="all" rotate label="180 × 44" rect={{ left: 338, top: 168, width: 180, height: 44 }} />
-  <CanvasGuide kind="smart" orientation="horizontal" rect={{ left: 128, top: 168, width: 400 }} />
-  <CanvasGuide kind="snap" rect={{ left: 338, top: 168 }} />
-  <CanvasGuide kind="snap" rect={{ left: 128, top: 168 }} />
-  <CanvasGuide kind="measure" orientation="horizontal" rect={{ left: 518, top: 190, width: 142 }}>142</CanvasGuide>
-  <CanvasGuide kind="measure" orientation="vertical" rect={{ left: 428, top: 64, height: 104 }}>104</CanvasGuide>
-  <div className="absolute top-(--y) left-(--x) z-10" style={at(452, 112)}>
-    <FloatingBar label="Selection actions" size="sm">
-      <Button variant="outline" radius="full" size="xs" iconStart={<WandSparkles />} className="mr-2">Ask agent</Button>
-      <FloatingBarSeparator />
-      <FloatingBarItem aria-label="Create component" icon={<Component />} />
-      <FloatingBarItem aria-label="Auto layout" icon={<LayoutPanelLeft />} />
-      <FloatingBarItem aria-label="More" icon={<Ellipsis />} />
-    </FloatingBar>
-  </div>
-  <CanvasSelection mode="marquee" rect={{ left: 700, top: 250, width: 120, height: 90 }} />
-  <CanvasSelection mode="draw" label="150 × 96" rect={{ left: 720, top: 84, width: 150, height: 96 }} />
-  <div className="absolute top-34 right-14 z-20">
-    <NumberStepper variant="solid" size="xs" defaultValue={100} min={10} max={800} step={10} parse={parsePercent} formatValue={formatPercent} aria-label="Zoom" decrementLabel="Zoom out" incrementLabel="Zoom in" />
-  </div>
-  <div className="pointer-events-none absolute inset-x-0 bottom-14 z-20 flex justify-center">
-    <div className="flex h-control-md items-center gap-12 rounded-md bg-surface-raised px-10 text-small whitespace-nowrap text-text-secondary shadow-md">
-      {[['⇧', 'constrain'], ['⌥', 'from center'], ['esc', 'cancel']].map(([key, label]) => (
-        <span key={key} className="inline-flex items-center gap-4"><Kbd>{key}</Kbd>{label}</span>
-      ))}
-    </div>
-  </div>
-</div>
-```
-
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
@@ -3499,40 +3626,63 @@ On `CardFooter`:
 
 ## Examples
 
-Header variations:
+Card surface surface card:
 
 ```tsx
-const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14';
-
-<div className={grid}>
-  <Card>
-    <CardHeader><CardHeading><CardTitle>Title only</CardTitle></CardHeading></CardHeader>
-    <CardBody><p>Short cards with one idea do not need a description.</p></CardBody>
-  </Card>
-  <Card>
-    <CardHeader><CardHeading><CardTitle>Title + description</CardTitle><CardDescription>A sentence that says what this card is for.</CardDescription></CardHeading></CardHeader>
-    <CardBody><p>The description sits 2px under the title; the body starts one gap below.</p></CardBody>
-  </Card>
+<div className="grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14">
   <Card>
     <CardHeader>
-      <CardHeading><CardTitle>Trailing icon</CardTitle><CardDescription>Menu, close or expand.</CardDescription></CardHeading>
-      <CardTrailing><IconButton size="sm" label="More"><Ellipsis /></IconButton></CardTrailing>
+      <CardHeading>
+        <CardTitle>Team plan</CardTitle>
+        <CardDescription>Billed yearly, renews Mar 2027</CardDescription>
+      </CardHeading>
+      <CardTrailing>
+        <IconButton size="sm" label="More">
+          <Ellipsis />
+        </IconButton>
+      </CardTrailing>
     </CardHeader>
-    <CardBody><p>The icon button is pulled into the corner so its hit area does not push the title down.</p></CardBody>
+    <CardBody>
+      <Meter label="Seats" value="8 / 10" pct={80} />
+      <Meter label="Agent rounds" value="3,912 / 5,000" pct={78} />
+    </CardBody>
+    <CardFooter footer="divided">
+      <CardMeta>Resets Nov 1</CardMeta>
+      <CardSpacer />
+      <Button variant="ghost" size="sm">
+        Manage
+      </Button>
+      <Button size="sm">Upgrade</Button>
+    </CardFooter>
   </Card>
   <Card>
     <CardHeader headerAlign="center">
-      <CardIcon><SwatchBook /></CardIcon>
-      <CardHeading><CardTitle>Leading tile</CardTitle><CardDescription>3 themes, 128 tokens</CardDescription></CardHeading>
-      <CardTrailing><Badge tone="success" icon={<Check />}>AA</Badge></CardTrailing>
+      <CardIcon>
+        <GitBranch />
+      </CardIcon>
+      <CardHeading>
+        <CardTitle>Lagoon Dark</CardTitle>
+        <CardDescription>Inherits Lagoon, 14 overrides</CardDescription>
+      </CardHeading>
+      <CardTrailing>
+        <Badge tone="success" icon={<Check />}>
+          AA
+        </Badge>
+      </CardTrailing>
     </CardHeader>
-  </Card>
-  <Card>
-    <CardHeader headerAlign="center">
-      <CardIcon><WandSparkles /></CardIcon>
-      <CardHeading><CardTitle>Trailing switch</CardTitle><CardDescription>Agent may edit tokens</CardDescription></CardHeading>
-      <CardTrailing><Switch defaultChecked aria-label="Agent may edit tokens" /></CardTrailing>
-    </CardHeader>
+    <CardBody>
+      <div className="flex gap-6">
+        <Badge token size="md" swatch="var(--cs-color-surface-inverse)">
+          surface-inverse
+        </Badge>
+        <Badge token size="md" swatch="var(--cs-color-surface)">
+          surface
+        </Badge>
+        <Badge token size="md">
+          +12
+        </Badge>
+      </div>
+    </CardBody>
   </Card>
 </div>
 ```
@@ -3607,10 +3757,18 @@ On `ChangeDetailItem`:
 Change detail:
 
 ```tsx
-const Changes = ({ kind, ...props }: Partial<ChangeDetailProps> & Pick<Partial<ChangeDetailItemProps>, 'kind'>) => (
+const Changes = ({
+  kind,
+  ...props
+}: Partial<ChangeDetailProps> & Pick<Partial<ChangeDetailItemProps>, 'kind'>) => (
   <ChangeDetail aria-label="Changes in this revision" {...props}>
     <ChangeDetailItem
-      {...defined({ kind })} path="Pro › fill" from="2B1D14" fromSwatch="#2b1d14" to="accent/solid" toSwatch="var(--cs-color-surface-inverse)"
+      {...defined({ kind })}
+      path="Pro › fill"
+      from="2B1D14"
+      fromSwatch="#2b1d14"
+      to="accent/solid"
+      toSwatch="var(--cs-color-surface-inverse)"
     />
     <ChangeDetailItem path="Cards › radius" from="12" to="20" />
     <ChangeDetailItem kind="add" path="Pro › Badge" to="Popular" />
@@ -3700,7 +3858,12 @@ Oklch:
 <ChannelSlider
   className="gap-14"
   defaultValue={{ l: 0.66, c: 0.17, h: 42 }}
-  note={<span className="block leading-17">Each track paints the real color range of its channel, with the other two channels held fixed. Ranges outside sRGB are mapped by the browser.</span>}
+  note={
+    <span className="block leading-17">
+      Each track paints the real color range of its channel, with the other two channels held
+      fixed. Ranges outside sRGB are mapped by the browser.
+    </span>
+  }
 />
 ```
 
@@ -3878,20 +4041,32 @@ Chips and segmented:
     <Chip variant="subtle">Subtle</Chip>
     <Chip variant="outline">Outline</Chip>
     <Chip variant="solid">Solid</Chip>
-    <Chip variant="dashed" icon={<Plus />}>Dashed</Chip>
+    <Chip variant="dashed" icon={<Plus />}>
+      Dashed
+    </Chip>
   </div>
   <div className="flex flex-wrap items-center gap-8">
-    <Chip tone="info" dot>Review</Chip>
-    <Chip tone="success" icon={<Check />}>Passed</Chip>
+    <Chip tone="info" dot>
+      Review
+    </Chip>
+    <Chip tone="success" icon={<Check />}>
+      Passed
+    </Chip>
     <Chip tone="warning">Draft</Chip>
     <Chip tone="danger">Broken ref</Chip>
-    <Chip variant="outline" count="14">Frames</Chip>
+    <Chip variant="outline" count="14">
+      Frames
+    </Chip>
   </div>
   <div className="flex flex-wrap items-center gap-8">
     <Chip size="xs">xs</Chip>
     <Chip>sm</Chip>
-    <Chip variant="outline" defaultPressed>Toggle on</Chip>
-    <Chip variant="outline" defaultPressed={false}>Toggle off</Chip>
+    <Chip variant="outline" defaultPressed>
+      Toggle on
+    </Chip>
+    <Chip variant="outline" defaultPressed={false}>
+      Toggle off
+    </Chip>
   </div>
   <div className="flex flex-wrap items-start gap-12">
     <div className="grid gap-8">
@@ -3905,9 +4080,15 @@ Chips and segmented:
       </SegmentedControl>
     </div>
     <SegmentedControl aria-label="Library" orientation="vertical" defaultValue="color">
-      <SegmentedControlItem value="color" icon={<Palette />}>Color</SegmentedControlItem>
-      <SegmentedControlItem value="type" icon={<Type />}>Type</SegmentedControlItem>
-      <SegmentedControlItem value="space" icon={<Ruler />} count="14">Space</SegmentedControlItem>
+      <SegmentedControlItem value="color" icon={<Palette />}>
+        Color
+      </SegmentedControlItem>
+      <SegmentedControlItem value="type" icon={<Type />}>
+        Type
+      </SegmentedControlItem>
+      <SegmentedControlItem value="space" icon={<Ruler />} count="14">
+        Space
+      </SegmentedControlItem>
     </SegmentedControl>
   </div>
 </>
@@ -4108,8 +4289,14 @@ Choice tiles fill:
 
 ```tsx
 const formats: [string, string, string][] = [
-  ['svg', 'SVG', 'vector'], ['png', 'PNG', '2×'], ['jpg', 'JPG', 'quality'], ['webp', 'WebP', 'quality'],
-  ['pdf', 'PDF', 'print'], ['fig', 'FIG', 'selection'], ['jsx', 'JSX', 'React'], ['tokens', 'Tokens', 'DTCG'],
+  ['svg', 'SVG', 'vector'],
+  ['png', 'PNG', '2×'],
+  ['jpg', 'JPG', 'quality'],
+  ['webp', 'WebP', 'quality'],
+  ['pdf', 'PDF', 'print'],
+  ['fig', 'FIG', 'selection'],
+  ['jsx', 'JSX', 'React'],
+  ['tokens', 'Tokens', 'DTCG'],
 ];
 
 const sources = [
@@ -4122,13 +4309,17 @@ const sources = [
 
 const FormatTiles = (props: P) => (
   <ChoiceTiles aria-label="Export format" defaultValue="png" {...props}>
-    {formats.map(([id, label, caption]) => <ChoiceTilesItem key={id} value={id} title={label} description={caption} />)}
+    {formats.map(([id, label, caption]) => (
+      <ChoiceTilesItem key={id} value={id} title={label} description={caption} />
+    ))}
   </ChoiceTiles>
 );
 
 const SourceTiles = (props: P) => (
   <ChoiceTiles aria-label="Import source" defaultValue="file" columns="5" {...props}>
-    {sources.map(s => <ChoiceTilesItem key={s.id} value={s.id} title={s.label} icon={s.icon} />)}
+    {sources.map((s) => (
+      <ChoiceTilesItem key={s.id} value={s.id} title={s.label} icon={s.icon} />
+    ))}
   </ChoiceTiles>
 );
 
@@ -4236,17 +4427,40 @@ Realization review:
 ```tsx
 const lines = (kind?: CodeDiffKind, syntax?: CodeDiffSyntax) => (
   <>
-    <CodeDiffLine number={12} {...defined({ kind })}><T {...defined({ syntax })}>export function</T> PricingCard({'{ plan }'}) {'{'}</CodeDiffLine>
-    <CodeDiffLine number={13} kind="remove">{'  '}<T syntax="keyword">return</T> &lt;Card <T syntax="property">radius</T>=<T syntax="string">"lg"</T> <T syntax="property">padding</T>=<T syntax="string">"6"</T>&gt;</CodeDiffLine>
-    <CodeDiffLine number={14} kind="remove">{'    '}&lt;Price <T syntax="property">size</T>=<T syntax="string">"md"</T> /&gt;</CodeDiffLine>
-    <CodeDiffLine number={13} kind="add">{'  '}<T syntax="keyword">return</T> &lt;Card <T syntax="property">radius</T>=<T syntax="string">"card"</T> <T syntax="property">padding</T>=<T syntax="string">"card"</T>&gt;</CodeDiffLine>
-    <CodeDiffLine number={14} kind="add">{'    '}&lt;Price <T syntax="property">size</T>=<T syntax="string">"lg"</T> <T syntax="property">badge</T>={'{plan.badge}'} /&gt;</CodeDiffLine>
-    <CodeDiffLine number={15} kind="add">{'    '}<T syntax="comment">{'{/* agent: tokens bound, no literals */}'}</T></CodeDiffLine>
-    <CodeDiffLine number={16}>{'    '}&lt;Features <T syntax="property">items</T>={'{plan.features}'} /&gt;</CodeDiffLine>
+    <CodeDiffLine number={12} {...defined({ kind })}>
+      <T {...defined({ syntax })}>export function</T> PricingCard({'{ plan }'}) {'{'}
+    </CodeDiffLine>
+    <CodeDiffLine number={13} kind="remove">
+      {'  '}
+      <T syntax="keyword">return</T> &lt;Card <T syntax="property">radius</T>=
+      <T syntax="string">"lg"</T> <T syntax="property">padding</T>=<T syntax="string">"6"</T>&gt;
+    </CodeDiffLine>
+    <CodeDiffLine number={14} kind="remove">
+      {'    '}&lt;Price <T syntax="property">size</T>=<T syntax="string">"md"</T> /&gt;
+    </CodeDiffLine>
+    <CodeDiffLine number={13} kind="add">
+      {'  '}
+      <T syntax="keyword">return</T> &lt;Card <T syntax="property">radius</T>=
+      <T syntax="string">"card"</T> <T syntax="property">padding</T>=<T syntax="string">"card"</T>
+      &gt;
+    </CodeDiffLine>
+    <CodeDiffLine number={14} kind="add">
+      {'    '}&lt;Price <T syntax="property">size</T>=<T syntax="string">"lg"</T>{' '}
+      <T syntax="property">badge</T>={'{plan.badge}'} /&gt;
+    </CodeDiffLine>
+    <CodeDiffLine number={15} kind="add">
+      {'    '}
+      <T syntax="comment">{'{/* agent: tokens bound, no literals */}'}</T>
+    </CodeDiffLine>
+    <CodeDiffLine number={16}>
+      {'    '}&lt;Features <T syntax="property">items</T>={'{plan.features}'} /&gt;
+    </CodeDiffLine>
   </>
 );
 
-<CodeDiff aria-label="Changes to PricingCard.tsx" filename="PricingCard.tsx">{lines()}</CodeDiff>
+<CodeDiff aria-label="Changes to PricingCard.tsx" filename="PricingCard.tsx">
+  {lines()}
+</CodeDiff>
 ```
 
 ## Related
@@ -4301,13 +4515,46 @@ The default value is marked with *.
 
 - `commitMode`: `'live' | 'release'`, default `live`. live (default): each drag step commits at once. release: every numeric field uses the NumberField value model, and each continuous gesture commits once. The plane, hue, and alpha sliders preview while dragging and commit on release. The hex and alpha fields are drafts. A swatch, a paint type, a tab, and the eyedropper commit at once.
 - `defaultValue`: `ColorValue`, default `{"h":22,"s":0.72,"v":0.89,"a":1}`. Uncontrolled initial color. Defaults to hue 22, saturation 0.72, brightness 0.89, alpha 1.
-- `describedBy`: `Partial<Record<'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV', string>>`. The id of your error or hint text for each field. Sets aria-describedby on the field input.
-- `disabled`: `boolean | Partial<Record<'plane' | 'hue' | 'alpha' | 'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV' | 'paintType' | 'mode' | 'eyedropper' | 'swatches', boolean>>`, default `false`. true disables every control; a record disables the named parts (for example paintType while the paint type cannot change).
+- `describedBy`: `| Partial<Record<'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV', string>>`. The id of your error or hint text for each field. Sets aria-describedby on the field input.
+- `disabled`: `| boolean
+    | Partial<
+        Record<
+          | 'plane'
+          | 'hue'
+          | 'alpha'
+          | 'hex'
+          | 'alphaField'
+          | 'hsvH'
+          | 'hsvS'
+          | 'hsvV'
+          | 'paintType'
+          | 'mode'
+          | 'eyedropper'
+          | 'swatches',
+          boolean
+        >
+      >`, default `false`. true disables every control; a record disables the named parts (for example paintType while the paint type cannot change).
 - `invalid`: `Partial<Record<'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV', boolean>>`. Fields your code marks as invalid, for example after it rejects a commit, or a bound value that needs an explicit local edit. Sets aria-invalid="true", data-invalid and the danger edge on that field only. The draft and value stay. This is separate from the rejection the part tracks itself when onFieldCommit returns false.
 - `labels`: `ColorPickerLabels`, required. Every text and accessible name of the part and of its parts (the ColorPicker.Plane label and valueText); no English default. The example values: "Color picker", Custom, Tokens, Close, Solid, Linear, Radial, Angular, Diamond, Image, "Saturation and brightness", Eyedropper, Hue, Alpha, Hex, "On this page", "Add swatch", Mixed. The swatch labels already come from swatches[].label.
 - `mode`: `'custom' | 'tokens'`, default `custom`. Header tab: custom or tokens. Defaults to custom. The picker draws no body for the Tokens tab, except when embedded.
 - `paintType`: `'solid' | 'linear' | 'radial' | 'angular' | 'diamond' | 'image'`. Selected paint type. When omitted, no type is selected. The examples pass "solid".
-- `readOnly`: `Partial<Record<'plane' | 'hue' | 'alpha' | 'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV' | 'paintType' | 'mode' | 'eyedropper' | 'swatches', boolean>>`. Parts being written or held by another window.
+- `readOnly`: `| Partial<
+        Record<
+          | 'plane'
+          | 'hue'
+          | 'alpha'
+          | 'hex'
+          | 'alphaField'
+          | 'hsvH'
+          | 'hsvS'
+          | 'hsvV'
+          | 'paintType'
+          | 'mode'
+          | 'eyedropper'
+          | 'swatches',
+          boolean
+        >
+      >`. Parts being written or held by another window.
 - `sections`: `ColorPickerSection[]`. Which blocks render. The dialog shows all but hsv by default; embedded shows plane, hue, alpha, and fields by default. hsv adds three NumberFields H, S and V (0 to 360, 0 to 100, 0 to 100) under the hex row (labels.hsv). The order is fixed.
 - `swatches`: `SwatchItem[]`, default `[]`. Colors used on the page, shown in the footer strip.
 - `value`: `ColorValue | null`. Controlled color: hue 0–360, saturation and brightness 0–1, alpha 0–1. null is a mixed selection (no thumb, mixed hex and alpha, hatched preview); the first change sets a value for the whole selection.
@@ -4371,9 +4618,17 @@ const labels: ColorPickerLabels = {
   tabs: { custom: 'Custom', tokens: 'Tokens' },
   close: 'Close',
   typesGroup: 'Paint type',
-  types: { solid: 'Solid', linear: 'Linear', radial: 'Radial', angular: 'Angular', diamond: 'Diamond', image: 'Image' },
+  types: {
+    solid: 'Solid',
+    linear: 'Linear',
+    radial: 'Radial',
+    angular: 'Angular',
+    diamond: 'Diamond',
+    image: 'Image',
+  },
   plane: 'Saturation and brightness',
-  planeValueText: (saturation, brightness) => `Saturation ${saturation} %, brightness ${brightness} %`,
+  planeValueText: (saturation, brightness) =>
+    `Saturation ${saturation} %, brightness ${brightness} %`,
   eyedropper: 'Eyedropper',
   hue: 'Hue',
   alpha: 'Alpha',
@@ -4386,7 +4641,12 @@ const labels: ColorPickerLabels = {
 };
 
 <div className="canvas-grid grid place-items-center rounded-md px-14 py-20 [background-size:var(--cs-space-16)_var(--cs-space-16)]">
-  <ColorPicker defaultValue={orange} paintType="solid" swatches={specimenSwatches} labels={labels} />
+  <ColorPicker
+    defaultValue={orange}
+    paintType="solid"
+    swatches={specimenSwatches}
+    labels={labels}
+  />
 </div>
 ```
 
@@ -4457,11 +4717,18 @@ The default value is marked with *.
 Color tiles:
 
 ```tsx
-const linear = (c: number) => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+const linear = (c: number) => {
+  const s = c / 255;
+  return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+};
 
 const lum = ([r, g, b]: Rgb) => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
 
-const contrast = (a: Rgb, b: Rgb) => { const la = lum(a); const lb = lum(b); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05); };
+const contrast = (a: Rgb, b: Rgb) => {
+  const la = lum(a);
+  const lb = lum(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+};
 
 const channel = (hex: string, i: number) => parseInt(hex.slice(i, i + 2), 16);
 
@@ -4471,7 +4738,18 @@ const tile = (name: string, hex: string) => {
   const c = rgb(hex);
   const w = contrast(c, [255, 255, 255]);
   const k = contrast(c, [0, 0, 0]);
-  return <ColorTile key={name} name={name} color={hex} value={hex} audit={[{ against: 'White', ratio: w, pass: w >= 4.5 }, { against: 'Black', ratio: k, pass: k >= 4.5 }]} />;
+  return (
+    <ColorTile
+      key={name}
+      name={name}
+      color={hex}
+      value={hex}
+      audit={[
+        { against: 'White', ratio: w, pass: w >= 4.5 },
+        { against: 'Black', ratio: k, pass: k >= 4.5 },
+      ]}
+    />
+  );
 };
 
 <div className="grid grid-cols-[repeat(auto-fill,minmax(calc(var(--spacing)*176),1fr))] justify-items-start gap-8">
@@ -4552,8 +4830,19 @@ Color well states:
 
 ```tsx
 <div className="flex items-center gap-12 p-4">
-  <ColorWell aria-label="Fill 40 percent" color="color-mix(in oklab, #5f4994 40%, transparent)" />
-  {['#e2763f', '#5f4994', '#2b8a6e'].map((c, i) => <ColorWell key={c} aria-label={`Choice ${c}`} color={c} selected={i === 1} onClick={() => {}} />)}
+  <ColorWell
+    aria-label="Fill 40 percent"
+    color="color-mix(in oklab, #5f4994 40%, transparent)"
+  />
+  {['#e2763f', '#5f4994', '#2b8a6e'].map((c, i) => (
+    <ColorWell
+      key={c}
+      aria-label={`Choice ${c}`}
+      color={c}
+      selected={i === 1}
+      onClick={() => {}}
+    />
+  ))}
 </div>
 ```
 
@@ -4629,7 +4918,8 @@ The default value is marked with *.
 - `selected`: `boolean`. Marks the first option as chosen while no value is set.
 - `shadow`: `'none' | 'sm' | 'md' | 'lg'`. Elevation of the floating listbox or panel. Not the field, which is flat.
 - `trigger`: `ReactElement | null`. popup mode: the trigger element (wrapped by a Radix Popover trigger). Unset = the default trigger; null = no trigger (in place: the panel alone, always open).
-- `triggerContent`: `ReactNode | ((option: ComboboxOptionData | undefined, state: { mixed: boolean }) => ReactNode)`. popup mode: content of the default trigger, from the chosen option (undefined when none or mixed). Defaults to its label (the mixedLabel while mixed).
+- `triggerContent`: `| ReactNode
+    | ((option: ComboboxOptionData | undefined, state: { mixed: boolean }) => ReactNode)`. popup mode: content of the default trigger, from the chosen option (undefined when none or mixed). Defaults to its label (the mixedLabel while mixed).
 - `triggerLabel`: `(label: string | undefined) => string`. popup mode: accessible name of the default trigger from the chosen label or the mixed label (f => f ? `Font: ${f}` : "Font"). Unset: aria-label, else the visible value.
 - `value`: `string | null`. Controlled chosen option value.
 
@@ -4685,12 +4975,27 @@ const fonts: ComboboxOptionData[] = [
   { value: 'Newsreader', label: 'Newsreader' },
   { value: 'Geist', label: 'Geist', badge: <Badge radius="xs">Project</Badge> },
   { value: 'Pretendard Variable', label: 'Pretendard Variable' },
-  { value: 'Tiempos Text', label: 'Tiempos Text', badge: <Badge tone="warning" icon={<TriangleAlert />}>Missing</Badge> },
+  {
+    value: 'Tiempos Text',
+    label: 'Tiempos Text',
+    badge: (
+      <Badge tone="warning" icon={<TriangleAlert />}>
+        Missing
+      </Badge>
+    ),
+  },
 ];
 
 <div className="grid w-full max-w-440 grid-cols-2 gap-12">
-  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (
-    <Combobox key={v} mode="popup" variant={v} aria-label={v} defaultValue="Geist" options={fonts} />
+  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map((v) => (
+    <Combobox
+      key={v}
+      mode="popup"
+      variant={v}
+      aria-label={v}
+      defaultValue="Geist"
+      options={fonts}
+    />
   ))}
 </div>
 ```
@@ -4876,7 +5181,12 @@ States:
 ```tsx
 const noop = () => {};
 
-const labels = { inputLabel: 'Message', sendLabel: 'Send', stopLabel: 'Stop', attachLabel: 'Add context' };
+const labels = {
+  inputLabel: 'Message',
+  sendLabel: 'Send',
+  stopLabel: 'Stop',
+  attachLabel: 'Add context',
+};
 
 const text = 'Add a saved-cards list above the form, max 3, with an "Add card" row';
 
@@ -4891,9 +5201,30 @@ const controls = (
 
 <div className="grid w-600 max-w-full gap-16">
   <Composer {...labels} onAttach={noop} actions={actions} controls={controls} />
-  <Composer {...labels} onAttach={noop} actions={actions} controls={controls} defaultValue={text} running />
-  <Composer {...labels} onAttach={noop} actions={actions} controls={controls} defaultValue={text} running stopping />
-  <Composer {...labels} onAttach={noop} disabled placeholder="Connecting to the engine" notice="This conversation ended." />
+  <Composer
+    {...labels}
+    onAttach={noop}
+    actions={actions}
+    controls={controls}
+    defaultValue={text}
+    running
+  />
+  <Composer
+    {...labels}
+    onAttach={noop}
+    actions={actions}
+    controls={controls}
+    defaultValue={text}
+    running
+    stopping
+  />
+  <Composer
+    {...labels}
+    onAttach={noop}
+    disabled
+    placeholder="Connecting to the engine"
+    notice="This conversation ended."
+  />
 </div>
 ```
 
@@ -4983,33 +5314,41 @@ The default value is marked with *.
 Alignment and constraints:
 
 ```tsx
-const labels: ConstraintsControlLabels = {
-  group: 'Constraints',
-  pins: { top: 'Top', bottom: 'Bottom', left: 'Left', right: 'Right', centerX: 'Center X', centerY: 'Center Y' },
-  horizontal: 'Horizontal constraint',
-  vertical: 'Vertical constraint',
-  horizontalOptions: { left: 'Left', right: 'Right', 'left-right': 'Left & right', center: 'Center', scale: 'Scale' },
-  verticalOptions: { top: 'Top', bottom: 'Bottom', 'top-bottom': 'Top & bottom', center: 'Center', scale: 'Scale' },
-  mixed: 'Mixed',
-};
-
 <>
   <div className="flex items-center justify-between gap-8">
     <ButtonGroup aria-label="Align">
-      <IconButton label="Align left"><AlignStartVertical /></IconButton>
-      <IconButton label="Align horizontal centers"><AlignCenterVertical /></IconButton>
-      <IconButton label="Align right"><AlignEndVertical /></IconButton>
+      <IconButton label="Align left">
+        <AlignStartVertical />
+      </IconButton>
+      <IconButton label="Align horizontal centers">
+        <AlignCenterVertical />
+      </IconButton>
+      <IconButton label="Align right">
+        <AlignEndVertical />
+      </IconButton>
       <ButtonGroupSeparator />
-      <IconButton label="Align top"><AlignStartHorizontal /></IconButton>
-      <IconButton label="Align vertical centers"><AlignCenterHorizontal /></IconButton>
-      <IconButton label="Align bottom"><AlignEndHorizontal /></IconButton>
+      <IconButton label="Align top">
+        <AlignStartHorizontal />
+      </IconButton>
+      <IconButton label="Align vertical centers">
+        <AlignCenterHorizontal />
+      </IconButton>
+      <IconButton label="Align bottom">
+        <AlignEndHorizontal />
+      </IconButton>
     </ButtonGroup>
     <Badge>3 frames</Badge>
   </div>
   <div className="flex flex-wrap items-center gap-8">
-    <Button variant="outline" size="xs" iconStart={<AlignHorizontalDistributeCenter />}>Distribute H</Button>
-    <Button variant="outline" size="xs" iconStart={<AlignVerticalDistributeCenter />}>Distribute V</Button>
-    <Button variant="ghost" size="xs" iconStart={<Scan />}>Fit to selection</Button>
+    <Button variant="outline" size="xs" iconStart={<AlignHorizontalDistributeCenter />}>
+      Distribute H
+    </Button>
+    <Button variant="outline" size="xs" iconStart={<AlignVerticalDistributeCenter />}>
+      Distribute V
+    </Button>
+    <Button variant="ghost" size="xs" iconStart={<Scan />}>
+      Fit to selection
+    </Button>
   </div>
   {/* The constraints are their own section: a divider and room above it (owner 2026-10-27). */}
   <div className="mt-6 border-t border-border pt-20">
@@ -5115,9 +5454,18 @@ Context analytics:
 
 ```tsx
 const ROUNDS: ContextAnalyticsRoundData[] = [
-  { total: 22, out: 6 }, { total: 35, out: 8 }, { total: 41, out: 5 }, { total: 48, out: 12 },
-  { total: 55, out: 9 }, { total: 52, out: 7 }, { total: 64, out: 14 }, { total: 70, out: 10 },
-  { total: 0, out: 0 }, { total: 0, out: 0 }, { total: 0, out: 0 }, { total: 0, out: 0 },
+  { total: 22, out: 6 },
+  { total: 35, out: 8 },
+  { total: 41, out: 5 },
+  { total: 48, out: 12 },
+  { total: 55, out: 9 },
+  { total: 52, out: 7 },
+  { total: 64, out: 14 },
+  { total: 70, out: 10 },
+  { total: 0, out: 0 },
+  { total: 0, out: 0 },
+  { total: 0, out: 0 },
+  { total: 0, out: 0 },
 ];
 
 const segments = (series: ContextAnalyticsSeries = 'scene') => [
@@ -5253,14 +5601,15 @@ The default value is marked with *.
 - `defaultIndependent`: `boolean`, default `false`. Uncontrolled initial state. Defaults to false.
 - `defaultValue`: `CornerRadiusValue`, default `{"radius":16,"smoothing":60,"corners":{"tl":16,"tr":16,"bl":4,"br":16}}`. Uncontrolled initial value. Defaults to radius 16, smoothing 60, and corners tl 16, tr 16, bl 4, br 16.
 - `describedBy`: `Partial<Record<CornerRadiusField, string>>`. The id of the error or hint text the host app sets for each field. Sets aria-describedby on the field input.
-- `disabled`: `boolean | Partial<Record<'radius' | 'smoothing' | 'independent' | 'tl' | 'tr' | 'bl' | 'br', boolean>>`, default `false`. true disables every control; a record disables the named fields.
+- `disabled`: `| boolean
+    | Partial<Record<'radius' | 'smoothing' | 'independent' | 'tl' | 'tr' | 'bl' | 'br', boolean>>`, default `false`. true disables every control; a record disables the named fields.
 - `independent`: `boolean`. Controlled independent-corners state.
 - `invalid`: `CornerRadiusFieldFlags`. Fields the host app marks invalid, for example after a rejected commit or for a bound value that needs an explicit local edit. Sets aria-invalid="true", data-invalid and the danger edge on that field only. Its draft and value stay. Separate from a rejection the component tracks itself when onFieldCommit returns false.
 - `labels`: `CornerRadiusLabels`, required. Every accessible name and the mixed text. Required, with no built-in English text. Keys: radius, smoothing, topLeft, topRight, bottomLeft and bottomRight label the fields. independent labels the toggle. mixed is the placeholder for mixed values.
 - `limits`: `Partial<Record<CornerRadiusDraftField, CornerRadiusLimit>>`. Min, max and step for each field, keyed by field name: radius, smoothing, tl, tr, bl, br. Radius and corner fields default to a minimum of 0. Smoothing defaults to 0 to 100. A typed value outside the range reports a range error in release mode and is clamped in live mode.
-- `mixed`: `Partial<Record<'radius' | 'smoothing' | 'independent' | 'tl' | 'tr' | 'bl' | 'br', boolean>>`. Fields whose selection values differ; each shows labels.mixed instead of a value. Text fields show it as the placeholder, and the toggle sets aria-pressed to "mixed". It never shows the first value instead.
+- `mixed`: `| Partial<Record<'radius' | 'smoothing' | 'independent' | 'tl' | 'tr' | 'bl' | 'br', boolean>>`. Fields whose selection values differ; each shows labels.mixed instead of a value. Text fields show it as the placeholder, and the toggle sets aria-pressed to "mixed". It never shows the first value instead.
 - `preview`: `boolean`, default `false`. Shows the preview stage above the fields.
-- `readOnly`: `Partial<Record<'radius' | 'smoothing' | 'independent' | 'tl' | 'tr' | 'bl' | 'br', boolean>>`. Fields being written or held by another window.
+- `readOnly`: `| Partial<Record<'radius' | 'smoothing' | 'independent' | 'tl' | 'tr' | 'bl' | 'br', boolean>>`. Fields being written or held by another window.
 - `unit`: `string | null`, default `px`. Suffix of the radius and corner fields. Defaults to "px". Pass null for none.
 - `value`: `CornerRadiusValue`. Controlled value. radius is the all-corners value; corners holds the four individual values.
 
@@ -5405,7 +5754,9 @@ Range calendar:
 const range = { from: '2026-10-08', to: '2026-10-14' };
 
 <div className="grid w-full max-w-300 gap-16">
-  <Field label="Publish window"><DatePicker inline defaultOpen today="2026-10-01" defaultValue={range} /></Field>
+  <Field label="Publish window">
+    <DatePicker inline defaultOpen today="2026-10-01" defaultValue={range} />
+  </Field>
 </div>
 ```
 
@@ -5522,8 +5873,18 @@ Compact:
 <div className="grid place-items-center gap-12 rounded-md bg-bg-sunken p-16">
   <Dialog inline defaultOpen size="sm">
     <DialogTitle>Detach from component?</DialogTitle>
-    <DialogDescription>This layer stops receiving updates from Button / Primary. You can reattach it from the history panel.</DialogDescription>
-    <DialogFooter><DialogClose asChild><Button variant="ghost" size="sm">Cancel</Button></DialogClose><Button size="sm">Detach</Button></DialogFooter>
+    <DialogDescription>
+      This layer stops receiving updates from Button / Primary. You can reattach it from the
+      history panel.
+    </DialogDescription>
+    <DialogFooter>
+      <DialogClose asChild>
+        <Button variant="ghost" size="sm">
+          Cancel
+        </Button>
+      </DialogClose>
+      <Button size="sm">Detach</Button>
+    </DialogFooter>
   </Dialog>
 </div>
 ```
@@ -5582,7 +5943,11 @@ The default value is marked with *.
 - `disabled`: `boolean | EasingCurveFieldFlags`, default `false`. true disables the handles and the field; a record disables the named parts.
 - `invalid`: `EasingCurveFieldFlags`. Fields the host app marks invalid, for example after a rejected commit or for a bound value that needs an explicit local edit. Sets aria-invalid="true", data-invalid and the danger edge on that field only. Its draft and value stay. Separate from a rejection the component tracks itself when onFieldCommit returns false.
 - `labels`: `EasingCurveLabels`, required. Every accessible name and the mixed text. Required, with no built-in English text. Example values: "Easing curve", "Easing handle 1", "Easing handle 2", "Duration", "Mixed". handleValueText(x, y) gives text such as "x 0.2, y 0.8".
-- `limits`: `{ duration?: { min?: number | undefined; max?: number | undefined; step?: number | undefined } | undefined }`. Min, max and step for the duration field, passed to its NumberField. A min replaces the built-in minimum of 0. A typed value outside the range reports a range error in release mode and is clamped in live mode.
+- `limits`: `| {
+        duration?:
+          | { min?: number | undefined; max?: number | undefined; step?: number | undefined }
+          | undefined;
+      }`. Min, max and step for the duration field, passed to its NumberField. A min replaces the built-in minimum of 0. A typed value outside the range reports a range error in release mode and is clamped in live mode.
 - `mixed`: `EasingCurveFieldFlags`. Fields whose selection values differ. Each shows labels.mixed in place of a value and never shows the first value instead. A mixed bezier draws no handles and no curve. Dragging on the graph creates one curve for the whole selection.
 - `readOnly`: `EasingCurveFieldFlags`. Parts being written or held by another window.
 - `value`: `EasingValue`. Controlled easing and duration in ms.
@@ -5622,7 +5987,12 @@ const labels: EasingCurveLabels = {
   handle1: 'Easing handle 1',
   handle2: 'Easing handle 2',
   handleValueText: (x, y) => `x ${x}, y ${y}`,
-  bezierFields: ['Control point 1 x', 'Control point 1 y', 'Control point 2 x', 'Control point 2 y'],
+  bezierFields: [
+    'Control point 1 x',
+    'Control point 1 y',
+    'Control point 2 x',
+    'Control point 2 y',
+  ],
   duration: 'Duration',
   mixed: 'Mixed',
 };
@@ -5697,19 +6067,32 @@ Empty state:
 ```tsx
 <>
   <EmptyState
-    variant="dashed" icon={<FolderOpen />} title="No projects yet"
+    variant="dashed"
+    icon={<FolderOpen />}
+    title="No projects yet"
     description="Projects hold your frames, themes and agent sessions. Start from a theme or describe a screen."
-    actions={(
+    actions={
       <>
-        <Button size="sm" iconStart={<Plus />}>New project</Button>
-        <Button variant="outline" size="sm" iconStart={<WandSparkles />}>Describe a screen</Button>
+        <Button size="sm" iconStart={<Plus />}>
+          New project
+        </Button>
+        <Button variant="outline" size="sm" iconStart={<WandSparkles />}>
+          Describe a screen
+        </Button>
       </>
-    )}
+    }
   />
   <EmptyState
-    size="sm" variant="dashed" icon={<SearchX />} title="No tokens match “brnd”"
+    size="sm"
+    variant="dashed"
+    icon={<SearchX />}
+    title="No tokens match “brnd”"
     description="Check the spelling or clear the filter."
-    actions={<Button variant="outline" size="xs">Clear filter</Button>}
+    actions={
+      <Button variant="outline" size="xs">
+        Clear filter
+      </Button>
+    }
   />
 </>
 ```
@@ -5791,7 +6174,12 @@ Anatomy:
 const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';
 
 <div className={col}>
-  <Field label="Project name" necessity="required" count="9 / 40" hint="Shown in the share link and the browser tab.">
+  <Field
+    label="Project name"
+    necessity="required"
+    count="9 / 40"
+    hint="Shown in the share link and the browser tab."
+  >
     <Input defaultValue="Quarterly plan" maxLength={40} />
   </Field>
   <Field label="Website" necessity="optional" optionalLabel="Optional">
@@ -5804,7 +6192,10 @@ const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-cont
     <Input defaultValue="Quarterly-Plan" />
   </Field>
   <Field label="Workspace URL" success="quarterly-plan is available.">
-    <Input defaultValue="quarterly-plan" suffix={<CircleCheck className="size-icon-sm text-success-text" />} />
+    <Input
+      defaultValue="quarterly-plan"
+      suffix={<CircleCheck className="size-icon-sm text-success-text" />}
+    />
   </Field>
 </div>
 ```
@@ -5891,10 +6282,26 @@ File upload:
 
 ```tsx
 const rows: Record<FileUploadItem['status'], FileUploadItem> = {
-  uploading: { id: 'u1', name: 'hero-photo.avif', status: 'uploading', progress: 64, description: '2.6 of 4.1 MB, 4s left' },
+  uploading: {
+    id: 'u1',
+    name: 'hero-photo.avif',
+    status: 'uploading',
+    progress: 64,
+    description: '2.6 of 4.1 MB, 4s left',
+  },
   done: { id: 'd1', name: 'brand-guidelines.pdf', status: 'done', description: '1.2 MB, Uploaded' },
-  warning: { id: 'w1', name: 'pitch-deck.pdf', status: 'warning', description: 'Uploaded, 2 fonts were replaced.' },
-  error: { id: 'e1', name: 'export-final-final.fig', status: 'error', description: '72 MB is over the 50 MB limit.' },
+  warning: {
+    id: 'w1',
+    name: 'pitch-deck.pdf',
+    status: 'warning',
+    description: 'Uploaded, 2 fonts were replaced.',
+  },
+  error: {
+    id: 'e1',
+    name: 'export-final-final.fig',
+    status: 'error',
+    description: '72 MB is over the 50 MB limit.',
+  },
 };
 
 const hint = 'PNG, SVG, PDF or Figma file, up to 50 MB';
@@ -5997,7 +6404,8 @@ On `FloatingBarItem`:
 Tool capsule:
 
 ```tsx
-const stage = 'canvas-grid flex flex-col items-center gap-14 rounded-md py-28 [background-size:var(--cs-space-16)_var(--cs-space-16)]';
+const stage =
+  'canvas-grid flex flex-col items-center gap-14 rounded-md py-28 [background-size:var(--cs-space-16)_var(--cs-space-16)]';
 
 <div className={stage}>
   <FloatingBar label="Canvas tools">
@@ -6022,7 +6430,19 @@ const stage = 'canvas-grid flex flex-col items-center gap-14 rounded-md py-28 [b
     <FloatingBarItem aria-label="Show grid" icon={<Grid3x3 />} pressed />
     <FloatingBarItem aria-label="Snap to grid" icon={<Magnet />} pressed={false} />
     <FloatingBarSeparator />
-    <NumberStepper variant="ghost" size="xs" defaultValue={64} min={10} max={800} step={10} parse={parsePercent} formatValue={formatPercent} aria-label="Zoom" decrementLabel="Zoom out" incrementLabel="Zoom in" />
+    <NumberStepper
+      variant="ghost"
+      size="xs"
+      defaultValue={64}
+      min={10}
+      max={800}
+      step={10}
+      parse={parsePercent}
+      formatValue={formatPercent}
+      aria-label="Zoom"
+      decrementLabel="Zoom out"
+      incrementLabel="Zoom in"
+    />
   </FloatingBar>
 </div>
 ```
@@ -6204,12 +6624,52 @@ The default value is marked with *.
 - `commitMode`: `'live' | 'release'`, default `live`. live (default): each step commits at once, including each step of a drag. release: every numeric field uses the NumberField value model, and each continuous gesture commits once. A handle, dot, strip handle, or dial drag previews while it runs and commits on release. In release mode, keyboard moves commit on each key press.
 - `defaultSelected`: `number`, default `1`. Uncontrolled selected stop index. Defaults to 1, the middle stop of the default gradient.
 - `defaultValue`: `GradientEditorValue`, default `{"type":"linear","start":{"x":15,"y":50},"end":{"x":85,"y":50},"stops":[{"position":0,"color":"#E2763F"},{"position":52,"color":"#F4C26B"},{"position":100,"color":"#5F4994"}]}`. Uncontrolled initial gradient. The default is a linear gradient with three stops.
-- `describedBy`: `Partial<Record<GradientEditorField | `stopPosition:${number}` | `stopColor:${number}`, string>>`. The id of your error or hint text for each field. Sets aria-describedby on the field input.
-- `disabled`: `boolean | Partial<Record<'type' | 'start' | 'end' | 'angle' | 'stopPosition' | 'stopColor' | 'stops' | 'startX' | 'startY' | 'endX' | 'endY', boolean>>`, default `false`. true disables every control; a record disables the named fields (stops covers add and remove).
-- `invalid`: `Partial<Record<GradientEditorField | `stopPosition:${number}` | `stopColor:${number}`, boolean>>`. Fields your code marks as invalid, for example after it rejects a commit, or a bound value that needs an explicit local edit. Sets aria-invalid="true", data-invalid and the danger edge on that field only. The draft and value stay. This is separate from the rejection the part tracks itself when onFieldCommit returns false.
+- `describedBy`: `| Partial<
+        Record<GradientEditorField | `stopPosition:${number}` | `stopColor:${number}`, string>
+      >`. The id of your error or hint text for each field. Sets aria-describedby on the field input.
+- `disabled`: `| boolean
+    | Partial<
+        Record<
+          | 'type'
+          | 'start'
+          | 'end'
+          | 'angle'
+          | 'stopPosition'
+          | 'stopColor'
+          | 'stops'
+          | 'startX'
+          | 'startY'
+          | 'endX'
+          | 'endY',
+          boolean
+        >
+      >`, default `false`. true disables every control; a record disables the named fields (stops covers add and remove).
+- `invalid`: `| Partial<
+        Record<GradientEditorField | `stopPosition:${number}` | `stopColor:${number}`, boolean>
+      >`. Fields your code marks as invalid, for example after it rejects a commit, or a bound value that needs an explicit local edit. Sets aria-invalid="true", data-invalid and the danger edge on that field only. The draft and value stay. This is separate from the rejection the part tracks itself when onFieldCommit returns false.
 - `labels`: `GradientEditorLabels`, required. Every text and accessible name of the part and of the parts it composes (GradientEditor.Strip stop names, AngleDial name and value text, the stop row paint wells and hex fields); no English default. The example values: "Gradient start, drag to move", "Gradient end, drag to set angle and length", Linear, Radial, Angular, Angle, "Rotate 90°", Flip, Stops, "Add stop", Stop N, Position, Color, "Remove stop", "Start & end", Start X, Start Y, End X, End Y, X1, Y1, X2, Y2, and radiusReadout "r 281px". The angle readout is a number followed by the degree sign.
-- `limits`: `Partial<Record<'angle' | 'stopPosition' | 'startX' | 'startY' | 'endX' | 'endY', GradientEditorLimit>>`. Per-field range and step from your code. A typed value outside the range is a range error in release mode and is clamped on commit in live mode.
-- `readOnly`: `Partial<Record<'type' | 'start' | 'end' | 'angle' | 'stopPosition' | 'stopColor' | 'stops' | 'startX' | 'startY' | 'endX' | 'endY', boolean>>`. Fields being written or held by another window.
+- `limits`: `| Partial<
+        Record<
+          'angle' | 'stopPosition' | 'startX' | 'startY' | 'endX' | 'endY',
+          GradientEditorLimit
+        >
+      >`. Per-field range and step from your code. A typed value outside the range is a range error in release mode and is clamped on commit in live mode.
+- `readOnly`: `| Partial<
+        Record<
+          | 'type'
+          | 'start'
+          | 'end'
+          | 'angle'
+          | 'stopPosition'
+          | 'stopColor'
+          | 'stops'
+          | 'startX'
+          | 'startY'
+          | 'endX'
+          | 'endY',
+          boolean
+        >
+      >`. Fields being written or held by another window.
 - `reorderStops`: `boolean`, default `true`. true (default) re-sorts the stops by position after an edit. false keeps their order and clamps a stop position between its neighbors, so a stop index keeps identifying the same stop.
 - `selected`: `number`. Controlled index of the selected stop.
 - `showTypeSwitch`: `boolean`, default `true`. true (default) shows the Linear / Radial / Angular switch. false hides it. Pick the paint type in a select above the editor instead; that select can also offer Diamond.
@@ -6265,13 +6725,13 @@ const labels: GradientEditorLabels = {
   typesGroup: 'Gradient type',
   types: { linear: 'Linear', radial: 'Radial', angular: 'Angular' },
   dial: 'Angle',
-  dialValueText: degrees => `${degrees} degrees`,
+  dialValueText: (degrees) => `${degrees} degrees`,
   angle: 'Angle',
   rotate: 'Rotate 90°',
   flip: 'Flip',
   stops: 'Stops',
   add: 'Add stop',
-  stop: n => `Stop ${n}`,
+  stop: (n) => `Stop ${n}`,
   position: 'Position',
   color: 'Color',
   remove: 'Remove stop',
@@ -6284,7 +6744,7 @@ const labels: GradientEditorLabels = {
   startYShort: 'Y1',
   endXShort: 'X2',
   endYShort: 'Y2',
-  radiusReadout: px => `r ${px}px`,
+  radiusReadout: (px) => `r ${px}px`,
   mixed: 'Mixed',
 };
 
@@ -6373,23 +6833,48 @@ The default value is marked with *.
 Grid tracks sizes:
 
 ```tsx
-const initial: TrackList = [{ size: null, unit: 'auto' }, { size: 1, unit: 'fr' }, { size: 240, unit: 'px' }];
+const initial: TrackList = [
+  { size: null, unit: 'auto' },
+  { size: 1, unit: 'fr' },
+  { size: 240, unit: 'px' },
+];
 
 function Sample(props: Partial<GridTracksProps>) {
   const [tracks, setTracks] = useState<TrackList>(props.tracks ?? props.defaultTracks ?? initial);
   return (
     <div className="w-272 max-w-full">
       <GridTracks
-        heading="Grid tracks" trackLabel={n => `Track ${n}`} unitLabel={n => `Track ${n} unit`} removeLabel={n => `Remove track ${n}`} autoLabel="Auto"
-        footer={<Button variant="outline" size="sm" iconStart={<Plus />} className="w-full" onClick={() => setTracks([...tracks, { size: 1, unit: 'fr' }])}>Add column</Button>}
-        {...props} tracks={tracks} onTracksChange={next => { setTracks(next); props.onTracksChange?.(next); }}
+        heading="Grid tracks"
+        trackLabel={(n) => `Track ${n}`}
+        unitLabel={(n) => `Track ${n} unit`}
+        removeLabel={(n) => `Remove track ${n}`}
+        autoLabel="Auto"
+        footer={
+          <Button
+            variant="outline"
+            size="sm"
+            iconStart={<Plus />}
+            className="w-full"
+            onClick={() => setTracks([...tracks, { size: 1, unit: 'fr' }])}
+          >
+            Add column
+          </Button>
+        }
+        {...props}
+        tracks={tracks}
+        onTracksChange={(next) => {
+          setTracks(next);
+          props.onTracksChange?.(next);
+        }}
       />
     </div>
   );
 }
 
 <div className="flex flex-wrap items-start gap-24">
-  {(['xs', 'sm', 'md', 'lg'] as const).map(size => <Sample key={size} size={size} heading={`Size ${size}`} />)}
+  {(['xs', 'sm', 'md', 'lg'] as const).map((size) => (
+    <Sample key={size} size={size} heading={`Size ${size}`} />
+  ))}
 </div>
 ```
 
@@ -6478,12 +6963,24 @@ Toolbar:
 <div className="grid place-items-center gap-12 rounded-md bg-bg-sunken p-16 pt-40">
   <Tooltip content="Undo" shortcut="⌘Z" inline defaultOpen>
     <div className="relative mt-4 flex gap-2">
-      <IconButton label="Undo"><Undo2 /></IconButton>
-      <IconButton label="Redo"><Redo2 /></IconButton>
-      <IconButton label="Grid" size="md" defaultPressed><Grid3x3 /></IconButton>
-      <IconButton label="Visibility"><Eye /></IconButton>
-      <IconButton label="Lock"><Lock /></IconButton>
-      <IconButton label="More"><Ellipsis /></IconButton>
+      <IconButton label="Undo">
+        <Undo2 />
+      </IconButton>
+      <IconButton label="Redo">
+        <Redo2 />
+      </IconButton>
+      <IconButton label="Grid" size="md" defaultPressed>
+        <Grid3x3 />
+      </IconButton>
+      <IconButton label="Visibility">
+        <Eye />
+      </IconButton>
+      <IconButton label="Lock">
+        <Lock />
+      </IconButton>
+      <IconButton label="More">
+        <Ellipsis />
+      </IconButton>
     </div>
   </Tooltip>
 </div>
@@ -6568,9 +7065,19 @@ Text fields:
 
 ```tsx
 <div className="grid gap-10">
-  <Field label="Project name"><Input defaultValue="Quarterly plan" /></Field>
-  <Field label="Search"><Input prefix={<Search />} placeholder="Tokens, layers, components" suffix={<Kbd>⌘K</Kbd>} /></Field>
-  <Field label="Token name" error="Use lowercase and slashes, like accent/solid."><Input defaultValue="Accent Solid" /></Field>
+  <Field label="Project name">
+    <Input defaultValue="Quarterly plan" />
+  </Field>
+  <Field label="Search">
+    <Input
+      prefix={<Search />}
+      placeholder="Tokens, layers, components"
+      suffix={<Kbd>⌘K</Kbd>}
+    />
+  </Field>
+  <Field label="Token name" error="Use lowercase and slashes, like accent/solid.">
+    <Input defaultValue="Accent Solid" />
+  </Field>
 </div>
 ```
 
@@ -6662,12 +7169,34 @@ Foundation bindings:
 const rows = (first: Partial<InspectorBindingsRowProps> = {}) => (
   <>
     <InspectorBindingsRow
-      property="Fill" selectorLabel="Fill, color/accent/solid" unbindLabel="Unbind Fill" mixedLabel="Mixed tokens" icon={<PaintBucket />} token="color/accent/solid" swatch="var(--cs-color-surface-inverse)"
-      context={['color', 'alias depth 2', 'light, dark']} count={first.binding === 'mixed' ? '3 / 5' : undefined} {...first}
+      property="Fill"
+      selectorLabel="Fill, color/accent/solid"
+      unbindLabel="Unbind Fill"
+      mixedLabel="Mixed tokens"
+      icon={<PaintBucket />}
+      token="color/accent/solid"
+      swatch="var(--cs-color-surface-inverse)"
+      context={['color', 'alias depth 2', 'light, dark']}
+      count={first.binding === 'mixed' ? '3 / 5' : undefined}
+      {...first}
     />
-    <InspectorBindingsRow property="Corner radius" selectorLabel="Corner radius, radius/card 20" unbindLabel="Unbind Corner radius" icon={<Scan />} token="radius/card 20" context={['dimension', 'direct']} />
     <InspectorBindingsRow
-      property="Text style" selectorLabel="Text style, Mixed tokens" unbindLabel="Unbind Text style" mixedLabel="Mixed tokens" icon={<Type />} binding="mixed" count="3 / 5" token="Mixed tokens"
+      property="Corner radius"
+      selectorLabel="Corner radius, radius/card 20"
+      unbindLabel="Unbind Corner radius"
+      icon={<Scan />}
+      token="radius/card 20"
+      context={['dimension', 'direct']}
+    />
+    <InspectorBindingsRow
+      property="Text style"
+      selectorLabel="Text style, Mixed tokens"
+      unbindLabel="Unbind Text style"
+      mixedLabel="Mixed tokens"
+      icon={<Type />}
+      binding="mixed"
+      count="3 / 5"
+      token="Mixed tokens"
       context={['3 of 5 layers use label/md, 2 use literals']}
     />
   </>
@@ -6730,10 +7259,15 @@ Icon and text:
 const sizes = ['xs', 'sm', 'md', 'lg'] as const;
 
 <div className="grid gap-12">
-  {sizes.map(size => (
+  {sizes.map((size) => (
     <div key={size} className="flex flex-wrap items-center gap-8">
-      <Kbd size={size}><Command />K</Kbd>
-      <Kbd size={size}><ArrowUp />Shift</Kbd>
+      <Kbd size={size}>
+        <Command />K
+      </Kbd>
+      <Kbd size={size}>
+        <ArrowUp />
+        Shift
+      </Kbd>
       <Kbd size={size}>⌘K</Kbd>
       <Kbd size={size}>⇧⌥P</Kbd>
       <Kbd size={size}>Esc</Kbd>
@@ -6849,53 +7383,49 @@ The default value is marked with *.
 - The agent mark is decorative; the layer description says the agent edited it.
 - Focus ring on the focused row is the standard inset focus ring; roving tabindex keeps the tree to one tab stop.
 
-## Examples
+## Example
 
-Layer tree:
+Layers:
 
 ```tsx
-const noun = (names: string[]) => {
-  const [only] = names;
-  return names.length === 1 && only !== undefined ? only : `${names.length} layers`;
-};
-
-const announce = (e: LayerTreeAnnouncement) => {
-  switch (e.type) {
-    case 'selected': return e.names.length === 1 ? `Selected ${e.names[0]}` : `${noun(e.names)} selected`;
-    case 'expanded': return `Expanded ${noun(e.names)}`;
-    case 'collapsed': return `Collapsed ${noun(e.names)}`;
-    case 'hid': return `Hid ${noun(e.names)}`;
-    case 'showed': return `Showed ${noun(e.names)}`;
-    case 'locked': return `Locked ${noun(e.names)}`;
-    case 'unlocked': return `Unlocked ${noun(e.names)}`;
-    case 'moved': return e.position === 'inside' ? `Moved ${noun(e.names)} into ${e.target}` : `Moved ${noun(e.names)} ${e.position} ${e.target}`;
-    case 'cancelled': return 'Move cancelled';
-    default: throw new Error(`Unhandled layer announcement: ${JSON.stringify(e)}`);
-  }
-};
-
-const labels = {
-  announce,
-  visibilityLabel: (name: string, hidden: boolean) => `${hidden ? 'Show' : 'Hide'} ${name}`,
-  lockLabel: (name: string, locked: boolean) => `${locked ? 'Unlock' : 'Lock'} ${name}`,
-  stateLabels: { hidden: 'hidden', locked: 'locked', agent: 'edited by the agent' },
-};
-
-const ghostAt = cssVars({ '--ghost-x': '150px', '--ghost-y': '44px' });
-
-<>
-  <Input variant="soft" size="xs" prefix={<Search aria-hidden className="size-icon-sm" />} placeholder="Filter layers" aria-label="Filter layers" />
-  <LayerTree {...labels} aria-label="Layers" dragLabel="Badge" dragIcon={<Component />} style={ghostAt}>
-    <LayerTreeItem itemId="frame" depth={0} icon={<Frame />} label="Pricing / Desktop" expandable open />
-    <LayerTreeItem itemId="cards" depth={1} icon={<Rows3 />} label="Cards" expandable open caption="auto, 12" />
-    <LayerTreeItem itemId="starter" depth={2} icon={<Square />} label="Starter" expandable drop="before" />
-    <LayerTreeItem itemId="pro" depth={2} icon={<Square />} label="Pro" expandable open drop="inside" />
-    <LayerTreeItem itemId="button-primary" depth={3} icon={<Component />} label="Button / Primary" tag="Instance" selected />
-    <LayerTreeItem itemId="price" depth={3} icon={<Type />} label="Price" selected secondary />
-    <LayerTreeItem itemId="team" depth={2} icon={<Square />} label="Team" expandable agent />
-    <LayerTreeItem itemId="background" depth={1} icon={<Image />} label="Background photo" invisible locked end={<><EyeOff /><Lock /></>} />
-  </LayerTree>
-</>
+<LayerTree {...labels} aria-label="Layers">
+  <LayerTreeItem
+    itemId="frame"
+    depth={0}
+    icon={<Frame />}
+    label="Pricing / Desktop"
+    expandable
+    open
+  />
+  <LayerTreeItem
+    itemId="cards"
+    depth={1}
+    icon={<LayoutGrid />}
+    label="Cards"
+    expandable
+    open
+    caption="auto, 12"
+  />
+  <LayerTreeItem itemId="starter" depth={2} icon={<Square />} label="Starter" expandable />
+  <LayerTreeItem itemId="pro" depth={2} icon={<Square />} label="Pro" expandable open />
+  <LayerTreeItem
+    itemId="button-primary"
+    depth={3}
+    icon={<Component />}
+    label="Button / Primary"
+    selected
+    end={<Eye />}
+  />
+  <LayerTreeItem itemId="team" depth={2} icon={<Square />} label="Team" expandable agent />
+  <LayerTreeItem
+    itemId="header"
+    depth={1}
+    icon={<Component />}
+    label="Header"
+    component
+    end={<Lock className="text-text-disabled" />}
+  />
+</LayerTree>
 ```
 
 More examples: Layers. Read them with `npx @caustic/cli show layer-tree --depth full`.
@@ -7032,13 +7562,37 @@ Grouped list:
 <ListGroup className="mx-auto max-w-440">
   <ListGroupHeading>Workspace</ListGroupHeading>
   <List rowSize="sm">
-    <ListRow icon={<User />} tint="mint" title="Account" description="mina@example.com" navigates href="#" />
-    <ListRow icon={<Bell />} tint="mint" title="Notifications" value="Mentions only" navigates href="#" />
     <ListRow
-      icon={<WandSparkles />} tint="amber" title="Agent edits shared components" description="Asks before changing instances"
+      icon={<User />}
+      tint="mint"
+      title="Account"
+      description="mina@example.com"
+      navigates
+      href="#"
+    />
+    <ListRow
+      icon={<Bell />}
+      tint="mint"
+      title="Notifications"
+      value="Mentions only"
+      navigates
+      href="#"
+    />
+    <ListRow
+      icon={<WandSparkles />}
+      tint="amber"
+      title="Agent edits shared components"
+      description="Asks before changing instances"
       end={<Switch size="sm" defaultChecked aria-label="Agent edits shared components" />}
     />
-    <ListRow icon={<KeyRound />} tint="slate" title="Providers" value="2 connected" navigates href="#" />
+    <ListRow
+      icon={<KeyRound />}
+      tint="slate"
+      title="Providers"
+      value="2 connected"
+      navigates
+      href="#"
+    />
   </List>
   <ListGroupFooter>The agent never publishes without your approval.</ListGroupFooter>
   <List rowSize="sm" className="mt-12" aria-label="Danger zone">
@@ -7128,11 +7682,17 @@ The default value is marked with *.
 Description list:
 
 ```tsx
-const theme = <Badge token size="md" swatch="var(--cs-color-category-teal)">Lagoon</Badge>;
+const theme = (
+  <Badge token size="md" swatch="var(--cs-color-category-teal)">
+    Lagoon
+  </Badge>
+);
 
 <div className="mx-auto w-full max-w-[calc(var(--spacing)*480)] py-[1em] text-body">
   <ListDescription>
-    <ListDescriptionRow term="Workspace ID" code copyValue="ws_8f2a91c4">ws_8f2a91c4</ListDescriptionRow>
+    <ListDescriptionRow term="Workspace ID" code copyValue="ws_8f2a91c4">
+      ws_8f2a91c4
+    </ListDescriptionRow>
     <ListDescriptionRow term="Plan">Team, billed yearly</ListDescriptionRow>
     <ListDescriptionRow term="Default theme">{theme}</ListDescriptionRow>
     <ListDescriptionRow term="Created">Mar 14, 2026 by Mina Kang</ListDescriptionRow>
@@ -7228,9 +7788,15 @@ List row button:
 ```tsx
 <div className="grid w-full max-w-[calc(var(--spacing)*320)] gap-4">
   <ListRowButton icon={<Folder />}>Files</ListRowButton>
-  <ListRowButton icon={<Package />} meta="12 packages" chevron>Dependencies</ListRowButton>
-  <ListRowButton icon={<FileText />} value="v2.1">Changelog</ListRowButton>
-  <ListRowButton icon={<Settings />} selected chevron>Plugins</ListRowButton>
+  <ListRowButton icon={<Package />} meta="12 packages" chevron>
+    Dependencies
+  </ListRowButton>
+  <ListRowButton icon={<FileText />} value="v2.1">
+    Changelog
+  </ListRowButton>
+  <ListRowButton icon={<Settings />} selected chevron>
+    Plugins
+  </ListRowButton>
 </div>
 ```
 
@@ -7295,8 +7861,12 @@ Loading indicator ring:
 
 ```tsx
 <div className="flex flex-wrap items-center gap-16">
-  <LoadingIndicator layout="ring" size="xs" /><LoadingIndicator layout="ring" size="sm" /><LoadingIndicator layout="ring" />
-  <LoadingIndicator layout="ring" size="lg" /><LoadingIndicator layout="ring" tone="info" /><LoadingIndicator layout="ring" tone="danger" />
+  <LoadingIndicator layout="ring" size="xs" />
+  <LoadingIndicator layout="ring" size="sm" />
+  <LoadingIndicator layout="ring" />
+  <LoadingIndicator layout="ring" size="lg" />
+  <LoadingIndicator layout="ring" tone="info" />
+  <LoadingIndicator layout="ring" tone="danger" />
 </div>
 ```
 
@@ -7397,17 +7967,43 @@ Select and menu:
 
 ```tsx
 <>
-  <PickerTrigger open aria-haspopup="menu" trailing={<PickerTriggerChevron />} leading={<Badge token size="sm" swatch="var(--cs-color-category-blue)">lagoon</Badge>}>Theme</PickerTrigger>
+  <PickerTrigger
+    open
+    aria-haspopup="menu"
+    trailing={<PickerTriggerChevron />}
+    leading={
+      <Badge token size="sm" swatch="var(--cs-color-category-blue)">
+        lagoon
+      </Badge>
+    }
+  >
+    Theme
+  </PickerTrigger>
   <Menu aria-label="Themes" inline defaultOpen>
     <MenuGroup>
       <MenuHeading>Themes</MenuHeading>
-      <MenuItem selected icon={<Check />} end="default">Lagoon</MenuItem>
+      <MenuItem selected icon={<Check />} end="default">
+        Lagoon
+      </MenuItem>
       <MenuItem icon={<Moon />}>Lagoon Dark</MenuItem>
-      <MenuItem data-highlighted="" icon={<Palette />} end={<><Kbd>⌘</Kbd><Kbd>3</Kbd></>}>Orbit Brand</MenuItem>
+      <MenuItem
+        data-highlighted=""
+        icon={<Palette />}
+        end={
+          <>
+            <Kbd>⌘</Kbd>
+            <Kbd>3</Kbd>
+          </>
+        }
+      >
+        Orbit Brand
+      </MenuItem>
     </MenuGroup>
     <MenuSeparator />
     <MenuItem icon={<WandSparkles />}>Generate from prompt…</MenuItem>
-    <MenuItem danger icon={<Trash2 />}>Delete theme</MenuItem>
+    <MenuItem danger icon={<Trash2 />}>
+      Delete theme
+    </MenuItem>
   </Menu>
 </>
 ```
@@ -7491,9 +8087,22 @@ Messages and thinking:
 ```tsx
 <div className="grid gap-12">
   <Message>Generate a dark variant of the theme. Keep the buttons recognizable.</Message>
-  <Thinking defaultOpen>Dark surfaces need the text colour to flip. Moving the fill from surface-inverse to text-inverse keeps the contrast on the surface.</Thinking>
-  <Message meta="Agent, 3 tool calls, 12s" onCopy={() => {}} onRetry={() => {}} copyLabel="Copy" retryLabel="Retry">
-    <p>I derived 14 tokens for dark. The fill moves from <MessageCode>surface-inverse</MessageCode> to <MessageCode>text-inverse</MessageCode>, so buttons stay recognizable and pass AA on every surface.</p>
+  <Thinking defaultOpen>
+    Dark surfaces need the text colour to flip. Moving the fill from surface-inverse to
+    text-inverse keeps the contrast on the surface.
+  </Thinking>
+  <Message
+    meta="Agent, 3 tool calls, 12s"
+    onCopy={() => {}}
+    onRetry={() => {}}
+    copyLabel="Copy"
+    retryLabel="Retry"
+  >
+    <p>
+      I derived 14 tokens for dark. The fill moves from{' '}
+      <MessageCode>surface-inverse</MessageCode> to <MessageCode>text-inverse</MessageCode>,
+      so buttons stay recognizable and pass AA on every surface.
+    </p>
   </Message>
 </div>
 ```
@@ -7607,14 +8216,33 @@ const projectsSub = (
 <div className="mx-auto w-full max-w-[calc(var(--spacing)*260)]">
   <NavList aria-label="Workspace">
     <NavListGroup>
-      <NavListItem icon={<House />} current>Home</NavListItem>
-      <NavListItem icon={<MessageSquare />} count={3} hot>Sessions</NavListItem>
-      <NavListItem icon={<Folder />} defaultExpanded sub={projectsSub}>Projects</NavListItem>
-      <NavListItem icon={<SwatchBook />} count={128}>Themes</NavListItem>
+      <NavListItem icon={<House />} current>
+        Home
+      </NavListItem>
+      <NavListItem icon={<MessageSquare />} count={3} hot>
+        Sessions
+      </NavListItem>
+      <NavListItem icon={<Folder />} defaultExpanded sub={projectsSub}>
+        Projects
+      </NavListItem>
+      <NavListItem icon={<SwatchBook />} count={128}>
+        Themes
+      </NavListItem>
     </NavListGroup>
-    <NavListGroup heading="Library" headingAction={<IconButton size="xs" label="Add"><Plus /></IconButton>}>
-      <NavListItem icon={<Component />} count={42}>Components</NavListItem>
-      <NavListItem icon={<Image />} count={310}>Assets</NavListItem>
+    <NavListGroup
+      heading="Library"
+      headingAction={
+        <IconButton size="xs" label="Add">
+          <Plus />
+        </IconButton>
+      }
+    >
+      <NavListItem icon={<Component />} count={42}>
+        Components
+      </NavListItem>
+      <NavListItem icon={<Image />} count={310}>
+        Assets
+      </NavListItem>
     </NavListGroup>
   </NavList>
 </div>
@@ -7723,11 +8351,36 @@ Prefix and suffix:
 ```tsx
 <div className="grid w-240 gap-6">
   <NumberField variant="solid" aria-label="Width" defaultValue={320} suffix="px" />
-  <NumberField variant="solid" aria-label="Opacity" defaultValue={64} min={0} max={100} suffix="%" />
+  <NumberField
+    variant="solid"
+    aria-label="Opacity"
+    defaultValue={64}
+    min={0}
+    max={100}
+    suffix="%"
+  />
   <NumberField variant="solid" aria-label="Price" defaultValue={12} prefix="$" />
-  <NumberField variant="solid" aria-label="Fill" defaultValue={80} prefix={<Droplet />} suffix="%" />
-  <NumberField variant="solid" aria-label="Rotation" label={<RotateCw />} defaultValue={0} suffix="°" />
-  <NumberField variant="solid" aria-label="Gap" label={<SquareDashed />} defaultValue={12} suffix="px" />
+  <NumberField
+    variant="solid"
+    aria-label="Fill"
+    defaultValue={80}
+    prefix={<Droplet />}
+    suffix="%"
+  />
+  <NumberField
+    variant="solid"
+    aria-label="Rotation"
+    label={<RotateCw />}
+    defaultValue={0}
+    suffix="°"
+  />
+  <NumberField
+    variant="solid"
+    aria-label="Gap"
+    label={<SquareDashed />}
+    defaultValue={12}
+    suffix="px"
+  />
 </div>
 ```
 
@@ -7783,7 +8436,9 @@ The default value is marked with *.
 
 - `commitMode`: `'live' | 'release'`, default `live`. live: a typed value is clamped on Enter or blur. release: typed text is a draft that is reported and never clamped or dropped.
 - `containerClassName`: `string`. Class names for the outer group.
-- `containerProps`: `HTMLAttributes<HTMLElement> & { [key: `data-${string}`]: string | number | boolean | undefined }`. Attributes for the outer group.
+- `containerProps`: `| (HTMLAttributes<HTMLElement> & {
+        [key: `data-${string}`]: string | number | boolean | undefined;
+      })`. Attributes for the outer group.
 - `decrementLabel`: `string`, default `Decrease`. aria-label of the minus button. Pass a translated or specific text (for example "Zoom out").
 - `defaultValue`: `number | null`, default `null`. Uncontrolled initial value. An empty stepper starts stepping from min.
 - `disabled`: `boolean`, default `false`. Disables the input and the buttons: disabled fill, edge and text.
@@ -7827,15 +8482,29 @@ Sizes and states:
 ```tsx
 <div className="grid gap-16">
   <div className="flex flex-wrap items-end gap-16">
-    <Field label="Seats"><NumberStepper defaultValue={8} /></Field>
-    <Field label="Guests"><NumberStepper size="sm" min={1} max={12} defaultValue={1} /></Field>
-    <Field label="Rows"><NumberStepper size="lg" defaultValue={24} /></Field>
+    <Field label="Seats">
+      <NumberStepper defaultValue={8} />
+    </Field>
+    <Field label="Guests">
+      <NumberStepper size="sm" min={1} max={12} defaultValue={1} />
+    </Field>
+    <Field label="Rows">
+      <NumberStepper size="lg" defaultValue={24} />
+    </Field>
   </div>
   <div className="flex flex-wrap items-end gap-16">
-    <Field label="Retries" error="Use 5 or fewer."><NumberStepper defaultValue={9} /></Field>
-    <Field label="Rooms"><NumberStepper value={null} placeholder="Mixed" /></Field>
-    <Field label="Locked"><NumberStepper readOnly defaultValue={3} /></Field>
-    <Field label="Licenses"><NumberStepper disabled defaultValue={4} /></Field>
+    <Field label="Retries" error="Use 5 or fewer.">
+      <NumberStepper defaultValue={9} />
+    </Field>
+    <Field label="Rooms">
+      <NumberStepper value={null} placeholder="Mixed" />
+    </Field>
+    <Field label="Locked">
+      <NumberStepper readOnly defaultValue={3} />
+    </Field>
+    <Field label="Licenses">
+      <NumberStepper disabled defaultValue={4} />
+    </Field>
   </div>
 </div>
 ```
@@ -7932,7 +8601,18 @@ Otp input:
 
 ```tsx
 <div className="grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] justify-items-start gap-16">
-  <Field multiControl label="Verification code" hint={<>Sent to name@example.com.{' '}<a href="#" className="text-text">Resend in 0:42</a></>}>
+  <Field
+    multiControl
+    label="Verification code"
+    hint={
+      <>
+        Sent to name@example.com.{' '}
+        <a href="#" className="text-text">
+          Resend in 0:42
+        </a>
+      </>
+    }
+  >
     <OtpInput defaultValue="42" separatorAfter={3} />
   </Field>
 </div>
@@ -8112,16 +8792,31 @@ The default value is marked with *.
 Paint well control:
 
 ```tsx
-const labels: PaintWellLabels = { well: 'Fill color', hex: 'Fill hex', alpha: 'Fill opacity', detach: 'Detach', mixed: 'Mixed' };
+const labels: PaintWellLabels = {
+  well: 'Fill color',
+  hex: 'Fill hex',
+  alpha: 'Fill opacity',
+  detach: 'Detach',
+  mixed: 'Mixed',
+};
 
 const hint = 'Use 3, 4, 6 or 8 hex digits.';
 
 <div className="flex flex-col gap-8">
   <PaintWell labels={labels} defaultValue={{ hex: 'E2763F', alpha: 100 }} />
   <PaintWell labels={labels} defaultValue={{ hex: '5F4994', alpha: 40 }} />
-  <PaintWell labels={labels} token="accent/solid" tokenColor="var(--cs-color-surface-inverse)" />
+  <PaintWell
+    labels={labels}
+    token="accent/solid"
+    tokenColor="var(--cs-color-surface-inverse)"
+  />
   <PaintWell labels={labels} mixed />
-  <PaintWell labels={labels} invalid defaultValue={{ hex: 'E2763', alpha: 100 }} message={hint} />
+  <PaintWell
+    labels={labels}
+    invalid
+    defaultValue={{ hex: 'E2763', alpha: 100 }}
+    message={hint}
+  />
 </div>
 ```
 
@@ -8212,9 +8907,29 @@ Inspector select:
 
 ```tsx
 <div className="grid w-192 gap-8">
-  <PickerTrigger variant="soft" trailing={<PickerTriggerChevron kind="dropdown" />} aria-label="Horizontal constraint, Left and right" leading={<MoveHorizontal />}>Left & right</PickerTrigger>
-  <PickerTrigger variant="soft" trailing={<PickerTriggerChevron kind="dropdown" />} aria-label="Vertical constraint, Top" leading={<MoveVertical />}>Top</PickerTrigger>
-  <PickerTrigger variant="soft" trailing={<PickerTriggerChevron kind="dropdown" />} aria-label="Distribution, Packed">Packed</PickerTrigger>
+  <PickerTrigger
+    variant="soft"
+    trailing={<PickerTriggerChevron kind="dropdown" />}
+    aria-label="Horizontal constraint, Left and right"
+    leading={<MoveHorizontal />}
+  >
+    Left & right
+  </PickerTrigger>
+  <PickerTrigger
+    variant="soft"
+    trailing={<PickerTriggerChevron kind="dropdown" />}
+    aria-label="Vertical constraint, Top"
+    leading={<MoveVertical />}
+  >
+    Top
+  </PickerTrigger>
+  <PickerTrigger
+    variant="soft"
+    trailing={<PickerTriggerChevron kind="dropdown" />}
+    aria-label="Distribution, Packed"
+  >
+    Packed
+  </PickerTrigger>
 </div>
 ```
 
@@ -8299,16 +9014,39 @@ const counts = { errors: 1, warnings: 2, passes: 38 };
 const findings = (severity?: PolicyFindingsItemProps['severity']) => (
   <>
     <PolicyFindingsItem
-      severity={severity} title="Literal color in a component" location="Button / Ghost › hover › fill"
-      action={<Button variant="soft" size="xs" aria-label="Fix: Literal color in a component">Fix</Button>}
+      severity={severity}
+      title="Literal color in a component"
+      location="Button / Ghost › hover › fill"
+      action={
+        <Button variant="soft" size="xs" aria-label="Fix: Literal color in a component">
+          Fix
+        </Button>
+      }
     />
     <PolicyFindingsItem
-      severity="warning" title="Radius not concentric" location="Card › Media, 16 inside 12"
-      action={<Button tone="neutral" variant="soft" size="xs" aria-label="Show: Radius not concentric">Show</Button>}
+      severity="warning"
+      title="Radius not concentric"
+      location="Card › Media, 16 inside 12"
+      action={
+        <Button tone="neutral" variant="soft" size="xs" aria-label="Show: Radius not concentric">
+          Show
+        </Button>
+      }
     />
     <PolicyFindingsItem
-      severity="warning" title="Deprecated token in use" location="color/brand/legacy × 4"
-      action={<Button tone="neutral" variant="soft" size="xs" aria-label="Migrate: Deprecated token in use">Migrate</Button>}
+      severity="warning"
+      title="Deprecated token in use"
+      location="color/brand/legacy × 4"
+      action={
+        <Button
+          tone="neutral"
+          variant="soft"
+          size="xs"
+          aria-label="Migrate: Deprecated token in use"
+        >
+          Migrate
+        </Button>
+      }
     />
     <PolicyFindingsItem severity="pass" title="All text meets AA" location="42 pairs, 3 themes" />
   </>
@@ -8416,8 +9154,16 @@ Anchored:
 <div className="flex items-start gap-24">
   <div className="grid justify-items-start gap-10">
     <Popover
-      inline title="Spacing" showClose closeLabel="Close"
-      anchor={<Button variant="outline" size="sm"><SlidersHorizontal />Spacing</Button>}
+      inline
+      title="Spacing"
+      showClose
+      closeLabel="Close"
+      anchor={
+        <Button variant="outline" size="sm">
+          <SlidersHorizontal />
+          Spacing
+        </Button>
+      }
     >
       <div className="grid grid-cols-2 gap-6">
         <NumberField label="Gap" defaultValue={12} aria-label="Gap" />
@@ -8425,7 +9171,9 @@ Anchored:
       </div>
       <div className="flex items-center justify-between gap-8">
         <span className="text-body text-text-tertiary">Bound to space/3</span>
-        <Button variant="ghost" size="xs">Detach</Button>
+        <Button variant="ghost" size="xs">
+          Detach
+        </Button>
       </div>
     </Popover>
   </div>
@@ -8529,47 +9277,43 @@ Used by [calendar](calendar.md), [property-stack](property-stack.md).
 Position and size:
 
 ```tsx
-const value = { x: 360, y: 96, width: 640, height: 420, rotation: 0 };
-
-const labels: PositionSizeLabels = {
-  x: 'X',
-  y: 'Y',
-  width: 'Width',
-  height: 'Height',
-  rotation: 'Rotation',
-  xShort: 'X',
-  yShort: 'Y',
-  widthShort: 'W',
-  heightShort: 'H',
-  lockRatio: 'Lock aspect ratio',
-  flipX: 'Flip horizontal',
-  flipY: 'Flip vertical',
-  flipXShort: 'H',
-  flipYShort: 'V',
-  constraints: 'Constraints',
-  mode: { fixed: 'Fixed', hug: 'Hug', fill: 'Fill' },
-  widthSizing: mode => `Width sizing: ${mode === 'fill' ? 'Fill' : mode === 'hug' ? 'Hug' : 'Fixed'}`,
-  heightSizing: mode => `Height sizing: ${mode === 'fill' ? 'Fill' : mode === 'hug' ? 'Hug' : 'Fixed'}`,
-  mixed: 'Mixed',
-};
-
-<div role="region" aria-label="Inspector" className="w-full overflow-clip rounded-md bg-surface text-text shadow-md">
+<div
+  role="region"
+  aria-label="Inspector"
+  className="w-full overflow-clip rounded-md bg-surface text-text shadow-md"
+>
   <section className="grid content-start gap-8 border-b border-border-subtle p-12">
     <div className="flex items-center justify-between text-caption font-medium text-text-tertiary uppercase">
       <span>Frame</span>
       <ButtonGroup size="sm" aria-label="Align">
-        <IconButton label="Align left"><AlignStartVertical /></IconButton>
-        <IconButton label="Align center"><AlignCenterVertical /></IconButton>
-        <IconButton label="Align right"><AlignEndVertical /></IconButton>
+        <IconButton label="Align left">
+          <AlignStartVertical />
+        </IconButton>
+        <IconButton label="Align center">
+          <AlignCenterVertical />
+        </IconButton>
+        <IconButton label="Align right">
+          <AlignEndVertical />
+        </IconButton>
       </ButtonGroup>
     </div>
-    <PositionSize defaultValue={value} labels={labels} widthMode="fill" heightMode="hug" lockRatio />
+    <PositionSize
+      defaultValue={value}
+      labels={labels}
+      widthMode="fill"
+      heightMode="hug"
+      lockRatio
+    />
   </section>
   <section className="grid content-start gap-8 p-12">
     <Menu inline aria-label="Width sizing" className="min-w-0 glass-shadow-md">
-      <MenuItem icon={<MoveHorizontal />} end={<span className="tabular-nums">640</span>}>Fixed width</MenuItem>
+      <MenuItem icon={<MoveHorizontal />} end={<span className="tabular-nums">640</span>}>
+        Fixed width
+      </MenuItem>
       <MenuItem icon={<Minimize2 />}>Hug contents</MenuItem>
-      <MenuItem selected icon={<Check />}>Fill container</MenuItem>
+      <MenuItem selected icon={<Check />}>
+        Fill container
+      </MenuItem>
       <MenuSeparator />
       <MenuItem icon={<Plus />}>Add min width…</MenuItem>
     </Menu>
@@ -8647,12 +9391,16 @@ Progress ring:
 ```tsx
 <div className="grid gap-16">
   <div className="flex flex-wrap items-center gap-16">
-    <Progress layout="ring" label="Upload" value={64} size="xs" /><Progress layout="ring" label="Upload" value={64} size="sm" />
-    <Progress layout="ring" label="Upload" value={64} /><Progress layout="ring" label="Upload" value={64} size="lg" />
-    <Progress layout="ring" label="Upload" value={64} tone="info" /><Progress layout="ring" label="Upload" value={90} tone="success" />
+    <Progress layout="ring" label="Upload" value={64} size="xs" />
+    <Progress layout="ring" label="Upload" value={64} size="sm" />
+    <Progress layout="ring" label="Upload" value={64} />
+    <Progress layout="ring" label="Upload" value={64} size="lg" />
+    <Progress layout="ring" label="Upload" value={64} tone="info" />
+    <Progress layout="ring" label="Upload" value={90} tone="success" />
   </div>
   <div className="flex flex-wrap items-center gap-16">
-    <Progress layout="ring" label="Upload" value={64} variant="soft" tone="info" /><Progress layout="ring" label="Upload" value={64} variant="outline" tone="success" />
+    <Progress layout="ring" label="Upload" value={64} variant="soft" tone="info" />
+    <Progress layout="ring" label="Upload" value={64} variant="outline" tone="success" />
     <Progress layout="ring" label="Upload" value={64} variant="ghost" tone="danger" />
   </div>
 </div>
@@ -8717,7 +9465,11 @@ The default value is marked with *.
 - `invalid`: `Record<string, boolean>`. A record keyed by item id. Set an item to true to mark its opacity field invalid (aria-invalid, data-invalid, danger edge). Your code sets it.
 - `items`: `PropertyItem[]`, default `[]`. The items, top first. name is the plain text used in the action labels when label is not a string. effect: icon is the tile glyph. paint: color is any CSS color or gradient, mono draws the label as a token or hex name, checker draws a checkerboard under translucent colors, and opacity (0 to 100, null means mixed) draws the opacity field. In paint rows, icon replaces the swatch content, for example an upload glyph for an image fill. detail is the editor shown in the popover or inline panel. detailLabel is its accessible name, and it is required with detail.
 - `labels`: `PropertyStackLabels`, required. All accessible names and text come from here. The library ships no English defaults. list names the row list ("Fill layers", "Effects"). The row action labels are a stem that the row name is appended to ("Hide" gives "Hide Linear"), or a builder (n => "Hide " + n). styles and add name the header buttons ("Styles", "Add fill"), and add is drawn only while it is set. mixedPaints is the mixed summary text, and replaceAll names its Replace all button. opacity is the aria-label of the paint opacity field, and mixed is its placeholder while the value is mixed. detailClose names the popover close button.
-- `limits`: `{ opacity?: { min?: number | undefined; max?: number | undefined; step?: number | undefined } | undefined }`. Range and step of the opacity field. Default 0 to 100, step 1.
+- `limits`: `| {
+        opacity?:
+          | { min?: number | undefined; max?: number | undefined; step?: number | undefined }
+          | undefined;
+      }`. Range and step of the opacity field. Default 0 to 100, step 1.
 - `mixed`: `boolean`, default `false`. Show the mixed summary instead of the rows (multi-selection with differing paints).
 - `openItem`: `string | null`. Controlled id of the item whose detail is open. null closes all. Your code can block a close by not updating this value, for example while the editor holds an invalid draft.
 - `readOnly`: `boolean | Record<string, boolean>`. true makes the whole stack read-only. A record keyed by item id makes those rows read-only.
@@ -8766,18 +9518,46 @@ Fill stack:
 
 ```tsx
 const items: PropertyItem[] = [
-  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },
-  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', meta: 'token', opacity: 100 },
+  {
+    id: 'linear',
+    color: 'linear-gradient(90deg, #e2763f, #5f4994)',
+    label: 'Linear',
+    meta: '2 stops',
+    opacity: 100,
+  },
+  {
+    id: 'token',
+    color: 'var(--cs-color-surface-inverse)',
+    label: 'accent/solid',
+    meta: 'token',
+    opacity: 100,
+  },
   { id: 'hidden', color: '#2b1d1480', label: '2B1D14', meta: 'hidden', opacity: 50, hidden: true },
 ];
 
 const labels: PropertyStackLabels = {
-  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',
-  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',
+  list: 'Fill layers',
+  styles: 'Styles',
+  add: 'Add fill',
+  mixedPaints: 'Mixed paints',
+  replaceAll: 'Replace all',
+  hide: 'Hide',
+  show: 'Show',
+  remove: 'Remove',
+  moveUp: 'Move up',
+  moveDown: 'Move down',
+  opacity: 'Opacity',
+  mixed: 'Mixed',
 };
 
 const panel = (children: ReactNode) => (
-  <div role="region" aria-label="Inspector" className="w-full overflow-clip rounded-md bg-surface text-text shadow-md">{children}</div>
+  <div
+    role="region"
+    aria-label="Inspector"
+    className="w-full overflow-clip rounded-md bg-surface text-text shadow-md"
+  >
+    {children}
+  </div>
 );
 
 panel(
@@ -8948,7 +9728,9 @@ Reading order:
 <ReadingOrder aria-label="Screen reader order">
   <ReadingOrderItem itemId="plan">Plan name, Pro</ReadingOrderItem>
   <ReadingOrderItem itemId="price">Price, $24 / month</ReadingOrderItem>
-  <ReadingOrderItem itemId="badge" warning note="Reads after price">Popular badge</ReadingOrderItem>
+  <ReadingOrderItem itemId="badge" warning note="Reads after price">
+    Popular badge
+  </ReadingOrderItem>
   <ReadingOrderItem itemId="features">Feature list, 3 items</ReadingOrderItem>
   <ReadingOrderItem itemId="cta">Upgrade to Pro</ReadingOrderItem>
 </ReadingOrder>
@@ -9065,10 +9847,20 @@ function Stage({ frameClass, ...p }: Props & { frameClass?: string }) {
     : `absolute inset-y-0 ${reverse ? 'right-0' : 'left-0'} bg-surface`;
   const panelSize: CSSProperties = horizontal ? { height: shown } : { width: shown };
   const handleStyle: CSSProperties = horizontal
-    ? { [reverse ? 'bottom' : 'top']: shown, marginTop: reverse ? 0 : -4, marginBottom: reverse ? -4 : 0 }
-    : { [reverse ? 'right' : 'left']: shown, marginLeft: reverse ? 0 : -4, marginRight: reverse ? -4 : 0 };
+    ? {
+        [reverse ? 'bottom' : 'top']: shown,
+        marginTop: reverse ? 0 : -4,
+        marginBottom: reverse ? -4 : 0,
+      }
+    : {
+        [reverse ? 'right' : 'left']: shown,
+        marginLeft: reverse ? 0 : -4,
+        marginRight: reverse ? -4 : 0,
+      };
   return (
-    <div className={`relative overflow-hidden rounded-md bg-bg-sunken max-w-full ${horizontal ? 'h-224 w-320' : 'h-200 w-512'} ${frameClass ?? ''}`}>
+    <div
+      className={`relative overflow-hidden rounded-md bg-bg-sunken max-w-full ${horizontal ? 'h-224 w-320' : 'h-200 w-512'} ${frameClass ?? ''}`}
+    >
       <div className={panel} style={panelSize} />
       <ResizeHandle
         min={min}
@@ -9076,7 +9868,10 @@ function Stage({ frameClass, ...p }: Props & { frameClass?: string }) {
         label={horizontal ? 'Panel height' : 'Panel width'}
         {...rest}
         value={shown}
-        onValueChange={v => { setSize(v); onValueChange?.(v); }}
+        onValueChange={(v) => {
+          setSize(v);
+          onValueChange?.(v);
+        }}
         formatValueText={toFormatter(formatValueText)}
         className={`absolute ${horizontal ? 'inset-x-0' : 'inset-y-0'} ${handleClass ?? ''}`}
         style={handleStyle}
@@ -9087,7 +9882,13 @@ function Stage({ frameClass, ...p }: Props & { frameClass?: string }) {
 
 <div className="flex flex-wrap items-start gap-24">
   <Stage defaultValue={320} className="*:bg-surface-inverse" />
-  <Stage orientation="horizontal" min={80} max={180} defaultValue={120} className="shadow-focus" />
+  <Stage
+    orientation="horizontal"
+    min={80}
+    max={180}
+    defaultValue={120}
+    className="shadow-focus"
+  />
 </div>
 ```
 
@@ -9184,11 +9985,19 @@ function Frame(props: ScrollAreaProps) {
       <ScrollArea {...props}>
         {horizontal ? (
           <div className="flex items-center gap-8 whitespace-nowrap px-12 py-12 font-ui text-body font-medium text-text">
-            {tokens.map(t => <span key={t} className="flex-none rounded-sm bg-surface-muted px-8 py-4">{t}</span>)}
+            {tokens.map((t) => (
+              <span key={t} className="flex-none rounded-sm bg-surface-muted px-8 py-4">
+                {t}
+              </span>
+            ))}
           </div>
         ) : (
           <div className="grid">
-            {rows.map(r => <div key={r} className="px-12 py-6 font-ui text-body font-medium text-text">{r}</div>)}
+            {rows.map((r) => (
+              <div key={r} className="px-12 py-6 font-ui text-body font-medium text-text">
+                {r}
+              </div>
+            ))}
           </div>
         )}
       </ScrollArea>
@@ -9266,15 +10075,28 @@ Sizes:
 ```tsx
 <div className="grid w-full gap-28">
   <SectionHeader
-    size="lg" title="Projects" headingLevel={1} description="Everything your team is designing, newest first."
-    action={<Button size="sm" iconStart={<Plus />}>New project</Button>}
+    size="lg"
+    title="Projects"
+    headingLevel={1}
+    description="Everything your team is designing, newest first."
+    action={
+      <Button size="sm" iconStart={<Plus />}>
+        New project
+      </Button>
+    }
   />
   <SectionHeader
-    size="md" eyebrow="Recommended" title="Start from a theme" description="Prebuilt themes pass AA in light and dark."
+    size="md"
+    eyebrow="Recommended"
+    title="Start from a theme"
+    description="Prebuilt themes pass AA in light and dark."
     action={<SectionHeaderLink href="#">See all</SectionHeaderLink>}
   />
   <SectionHeader
-    divided title="Recent sessions" headingLevel={3} description="Agent work from the last 7 days."
+    divided
+    title="Recent sessions"
+    headingLevel={3}
+    description="Agent work from the last 7 days."
     action={
       <SegmentedControl size="xs" aria-label="Sessions" defaultValue="all">
         <SegmentedControlItem value="all">All</SegmentedControlItem>
@@ -9392,13 +10214,23 @@ Segmented and tabs:
   </SegmentedControl>
   <Tabs defaultValue="tokens">
     <TabsList aria-label="Library">
-      <TabsTrigger value="tokens" count="128">Tokens</TabsTrigger>
-      <TabsTrigger value="components" count="42">Components</TabsTrigger>
+      <TabsTrigger value="tokens" count="128">
+        Tokens
+      </TabsTrigger>
+      <TabsTrigger value="components" count="42">
+        Components
+      </TabsTrigger>
       <TabsTrigger value="assets">Assets</TabsTrigger>
     </TabsList>
-    <TabsContent value="tokens" className="sr-only">Tokens</TabsContent>
-    <TabsContent value="components" className="sr-only">Components</TabsContent>
-    <TabsContent value="assets" className="sr-only">Assets</TabsContent>
+    <TabsContent value="tokens" className="sr-only">
+      Tokens
+    </TabsContent>
+    <TabsContent value="components" className="sr-only">
+      Components
+    </TabsContent>
+    <TabsContent value="assets" className="sr-only">
+      Assets
+    </TabsContent>
   </Tabs>
 </>
 ```
@@ -9510,7 +10342,9 @@ const options = (selected: boolean) => (
   <>
     <SelectGroup>
       <SelectHeading>Roles</SelectHeading>
-      <SelectOption value="editor" selected={selected}>Editor</SelectOption>
+      <SelectOption value="editor" selected={selected}>
+        Editor
+      </SelectOption>
       <SelectOption value="viewer">Viewer</SelectOption>
     </SelectGroup>
     <SelectSeparator />
@@ -9519,11 +10353,17 @@ const options = (selected: boolean) => (
 );
 
 <div className="grid w-400 grid-cols-2 gap-12">
-  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (
-    <Select key={v} variant={v} aria-label={v} defaultValue="editor">{options(false)}</Select>
+  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map((v) => (
+    <Select key={v} variant={v} aria-label={v} defaultValue="editor">
+      {options(false)}
+    </Select>
   ))}
-  <Field label="Role" variant="soft"><Select defaultValue="admin">{options(false)}</Select></Field>
-  <Field label="Role" variant="subtle" size="sm"><Select defaultValue="admin">{options(false)}</Select></Field>
+  <Field label="Role" variant="soft">
+    <Select defaultValue="admin">{options(false)}</Select>
+  </Field>
+  <Field label="Role" variant="subtle" size="sm">
+    <Select defaultValue="admin">{options(false)}</Select>
+  </Field>
 </div>
 ```
 
@@ -9590,7 +10430,11 @@ Spacing:
 
 ```tsx
 <div className="grid w-240 max-w-full rounded-md bg-surface p-12 text-small">
-  <span>Above</span><Separator spacing="md" /><span>Between, md spacing</span><Separator spacing="xl" variant="soft" /><span>Below, xl spacing</span>
+  <span>Above</span>
+  <Separator spacing="md" />
+  <span>Between, md spacing</span>
+  <Separator spacing="xl" variant="soft" />
+  <span>Below, xl spacing</span>
 </div>
 ```
 
@@ -9761,30 +10605,62 @@ The default value is marked with *.
 Side:
 
 ```tsx
-const sideStage = 'relative h-[calc(var(--cs-size-dialog-sm)-var(--cs-space-20))] w-full overflow-hidden rounded-md bg-bg-sunken canvas-grid [background-size:var(--cs-space-16)_var(--cs-space-16)]';
+const sideStage =
+  'relative h-[calc(var(--cs-size-dialog-sm)-var(--cs-space-20))] w-full overflow-hidden rounded-md bg-bg-sunken canvas-grid [background-size:var(--cs-space-16)_var(--cs-space-16)]';
 
 const scrim = <div aria-hidden className="absolute inset-0 bg-scrim" />;
 
-const Row = ({ children }: { children: ReactNode }) => <div className="flex min-h-28 items-center gap-10">{children}</div>;
+const Row = ({ children }: { children: ReactNode }) => (
+  <div className="flex min-h-28 items-center gap-10">{children}</div>
+);
 
-const Count = ({ children }: { children: ReactNode }) => <span className="text-caption tabular-nums text-text-tertiary">{children}</span>;
+const Count = ({ children }: { children: ReactNode }) => (
+  <span className="text-caption tabular-nums text-text-tertiary">{children}</span>
+);
 
 <>
   <div className={sideStage}>
     {scrim}
     <Sheet
-      inline defaultOpen title="Filters"
-      footer={<><Button variant="ghost" size="sm">Reset</Button><Button size="sm">Show 51</Button></>}
+      inline
+      defaultOpen
+      title="Filters"
+      footer={
+        <>
+          <Button variant="ghost" size="sm">
+            Reset
+          </Button>
+          <Button size="sm">Show 51</Button>
+        </>
+      }
     >
-      <Row><Checkbox defaultChecked aria-label="Components" /><span className="min-w-0 flex-1">Components</span><Count>42</Count></Row>
-      <Row><Checkbox aria-label="Frames" /><span className="min-w-0 flex-1">Frames</span><Count>18</Count></Row>
-      <Row><Checkbox defaultChecked aria-label="Edited by agent" /><span className="min-w-0 flex-1">Edited by agent</span><Count>9</Count></Row>
+      <Row>
+        <Checkbox defaultChecked aria-label="Components" />
+        <span className="min-w-0 flex-1">Components</span>
+        <Count>42</Count>
+      </Row>
+      <Row>
+        <Checkbox aria-label="Frames" />
+        <span className="min-w-0 flex-1">Frames</span>
+        <Count>18</Count>
+      </Row>
+      <Row>
+        <Checkbox defaultChecked aria-label="Edited by agent" />
+        <span className="min-w-0 flex-1">Edited by agent</span>
+        <Count>9</Count>
+      </Row>
     </Sheet>
   </div>
   <div className="flex flex-wrap items-center gap-8">
-    <Button variant="outline" size="sm" iconStart={<PanelRight />}>Open side sheet</Button>
-    <Button variant="outline" size="sm" iconStart={<PanelLeft />}>Open left sheet</Button>
-    <Button variant="outline" size="sm" iconStart={<PanelBottom />}>Open bottom sheet</Button>
+    <Button variant="outline" size="sm" iconStart={<PanelRight />}>
+      Open side sheet
+    </Button>
+    <Button variant="outline" size="sm" iconStart={<PanelLeft />}>
+      Open left sheet
+    </Button>
+    <Button variant="outline" size="sm" iconStart={<PanelBottom />}>
+      Open bottom sheet
+    </Button>
   </div>
 </>
 ```
@@ -9939,7 +10815,14 @@ const rowNames = ['Header', 'Navigation', 'Footer'];
 function Rows({ label }: { label: string }) {
   return (
     <div className="grid py-4">
-      {rowNames.map(r => <div key={r} className="px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary">{label}: {r}</div>)}
+      {rowNames.map((r) => (
+        <div
+          key={r}
+          className="px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary"
+        >
+          {label}: {r}
+        </div>
+      ))}
     </div>
   );
 }
@@ -9947,10 +10830,24 @@ function Rows({ label }: { label: string }) {
 function Pair({ attached }: { attached: boolean }) {
   return (
     <div className={`flex h-[480px] w-full justify-between bg-bg ${attached ? 'p-0' : 'p-10'}`}>
-      <SidePanel label="Layers" title="Layers" attached={attached} resizable resizeLabel="Panel width" collapseLabel="Hide layers panel">
+      <SidePanel
+        label="Layers"
+        title="Layers"
+        attached={attached}
+        resizable
+        resizeLabel="Panel width"
+        collapseLabel="Hide layers panel"
+      >
         <Rows label="Layers" />
       </SidePanel>
-      <SidePanel label="Inspector" title="Inspector" attached={attached} placement="end" defaultWidth={272} collapseLabel="Hide inspector panel">
+      <SidePanel
+        label="Inspector"
+        title="Inspector"
+        attached={attached}
+        placement="end"
+        defaultWidth={272}
+        collapseLabel="Hide inspector panel"
+      >
         <Rows label="Inspector" />
       </SidePanel>
     </div>
@@ -10125,13 +11022,43 @@ const rgbHue = 'linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)';
 
 <div className="grid gap-12">
   <Slider label="Opacity" field defaultValue={72} unit="%" />
-  <Slider label="Hue" field defaultValue={28} max={360} unit="°" variant="gradient" gradient={rgbHue} thumbColor="hsl(28 100% 50%)" />
-  <Slider label="Alpha" field defaultValue={85} unit="%" variant="alpha" gradient="linear-gradient(90deg,transparent,#e2763f)" />
+  <Slider
+    label="Hue"
+    field
+    defaultValue={28}
+    max={360}
+    unit="°"
+    variant="gradient"
+    gradient={rgbHue}
+    thumbColor="hsl(28 100% 50%)"
+  />
+  <Slider
+    label="Alpha"
+    field
+    defaultValue={85}
+    unit="%"
+    variant="alpha"
+    gradient="linear-gradient(90deg,transparent,#e2763f)"
+  />
   <Slider label="Blur" field defaultValue={24} unit="px" variant="ruler" />
   <div className="text-caption font-semibold leading-18 text-text-tertiary">Sizes</div>
-  <div className="flex"><Slider aria-label="Small" size="sm" defaultValue={30} /></div>
-  <div className="flex"><Slider aria-label="Medium" defaultValue={50} /></div>
-  <div className="flex"><Slider aria-label="Large hue" size="lg" variant="gradient" max={360} defaultValue={205} gradient={rgbHue} thumbColor="hsl(205 100% 50%)" /></div>
+  <div className="flex">
+    <Slider aria-label="Small" size="sm" defaultValue={30} />
+  </div>
+  <div className="flex">
+    <Slider aria-label="Medium" defaultValue={50} />
+  </div>
+  <div className="flex">
+    <Slider
+      aria-label="Large hue"
+      size="lg"
+      variant="gradient"
+      max={360}
+      defaultValue={205}
+      gradient={rgbHue}
+      thumbColor="hsl(205 100% 50%)"
+    />
+  </div>
 </div>
 ```
 
@@ -10319,8 +11246,14 @@ const horizontal = [
 
 const vertical = [
   { label: 'Connect a provider', description: 'Provider connected.' },
-  { label: 'Pick a starting theme', description: 'Choose from 128 themes or generate one from a prompt.' },
-  { label: 'Describe your first screen', description: 'The agent drafts it; you review every change.' },
+  {
+    label: 'Pick a starting theme',
+    description: 'Choose from 128 themes or generate one from a prompt.',
+  },
+  {
+    label: 'Describe your first screen',
+    description: 'The agent drafts it; you review every change.',
+  },
 ];
 
 <>
@@ -10377,7 +11310,12 @@ The default value is marked with *.
 - `disabled`: `boolean | StrokeEditorFlags`, default `false`. true disables every control; a record disables the named fields.
 - `invalid`: `StrokeEditorFlags`. Fields your code marks as invalid, for example after it rejects a commit, or a bound value that needs an explicit local edit. Sets aria-invalid="true", data-invalid and the danger edge on that field only. The draft and value stay. This is separate from the rejection the part tracks itself when onFieldCommit returns false.
 - `labels`: `StrokeEditorLabels`, required. Every text and accessible name of the part and of the PaintWell it composes (color); no English default. The example values: "Stroke color", "Stroke hex", "Opacity", Weight, In, Center, Out, "Stroke details", Dash, Gap, Butt cap, Round cap, Arrow cap, "Independent stroke widths", "Independent widths", Top, Left, Right, Bottom and the letters T, L, R, B.
-- `limits`: `Partial<Record<'weight' | 'dash' | 'gap' | 'miterLimit' | 'opacity' | keyof StrokeSides, StrokeEditorLimit>>`. Per-field range and step from your code. A typed value outside the range is a range error in release mode and is clamped on commit in live mode.
+- `limits`: `| Partial<
+        Record<
+          'weight' | 'dash' | 'gap' | 'miterLimit' | 'opacity' | keyof StrokeSides,
+          StrokeEditorLimit
+        >
+      >`. Per-field range and step from your code. A typed value outside the range is a range error in release mode and is clamped on commit in live mode.
 - `mixed`: `StrokeEditorFlags`. Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed "mixed", selects as the select value) and never a substituted first value.
 - `readOnly`: `StrokeEditorFlags`. Fields being written or held elsewhere: read-only, aria-busy, no event.
 - `value`: `StrokeValue`. Controlled stroke.
@@ -10413,7 +11351,13 @@ Stroke:
 
 ```tsx
 const labels: StrokeEditorLabels = {
-  color: { well: 'Stroke color', hex: 'Stroke hex', alpha: 'Opacity', detach: 'Detach', mixed: 'Mixed' },
+  color: {
+    well: 'Stroke color',
+    hex: 'Stroke hex',
+    alpha: 'Opacity',
+    detach: 'Detach',
+    mixed: 'Mixed',
+  },
   weight: 'Weight',
   positionGroup: 'Stroke position',
   position: { inside: 'In', center: 'Center', outside: 'Out' },
@@ -10505,18 +11449,43 @@ The default value is marked with *.
 Toggles:
 
 ```tsx
-const Row = ({ children }: { children: ReactNode }) => <div className="flex min-h-28 items-center gap-10">{children}</div>;
+const Row = ({ children }: { children: ReactNode }) => (
+  <div className="flex min-h-28 items-center gap-10">{children}</div>
+);
 
 <div className="grid gap-10">
-  <Row><span className="min-w-0 flex-1">Snap to pixel grid</span><Switch defaultChecked aria-label="Snap to pixel grid" /></Row>
-  <Row><span className="min-w-0 flex-1">Let agent edit shared components</span><Switch aria-label="Let agent edit shared components" /></Row>
-  <Row><Checkbox defaultChecked aria-label="Light" /><span className="min-w-0 flex-1">Light theme</span></Row>
-  <Row><Checkbox defaultChecked="indeterminate" aria-label="All themes" /><span className="min-w-0 flex-1">All themes <span className="text-text-tertiary">2 of 3</span></span></Row>
-  <Row><Checkbox aria-label="High contrast" /><span className="min-w-0 flex-1">High contrast</span></Row>
+  <Row>
+    <span className="min-w-0 flex-1">Snap to pixel grid</span>
+    <Switch defaultChecked aria-label="Snap to pixel grid" />
+  </Row>
+  <Row>
+    <span className="min-w-0 flex-1">Let agent edit shared components</span>
+    <Switch aria-label="Let agent edit shared components" />
+  </Row>
+  <Row>
+    <Checkbox defaultChecked aria-label="Light" />
+    <span className="min-w-0 flex-1">Light theme</span>
+  </Row>
+  <Row>
+    <Checkbox defaultChecked="indeterminate" aria-label="All themes" />
+    <span className="min-w-0 flex-1">
+      All themes <span className="text-text-tertiary">2 of 3</span>
+    </span>
+  </Row>
+  <Row>
+    <Checkbox aria-label="High contrast" />
+    <span className="min-w-0 flex-1">High contrast</span>
+  </Row>
   <RadioGroup defaultValue="hug" orientation="horizontal" className="min-h-28 gap-[22px]">
-    <RadioGroupItem value="hug" aria-label="Hug">Hug</RadioGroupItem>
-    <RadioGroupItem value="fill" aria-label="Fill">Fill</RadioGroupItem>
-    <RadioGroupItem value="fixed" aria-label="Fixed">Fixed</RadioGroupItem>
+    <RadioGroupItem value="hug" aria-label="Hug">
+      Hug
+    </RadioGroupItem>
+    <RadioGroupItem value="fill" aria-label="Fill">
+      Fill
+    </RadioGroupItem>
+    <RadioGroupItem value="fixed" aria-label="Fixed">
+      Fixed
+    </RadioGroupItem>
   </RadioGroup>
 </div>
 ```
@@ -10665,9 +11634,17 @@ Table:
 
 ```tsx
 <Table
-  columns={columns} rows={rows} renderCell={renderCell} rowActions={rowActions} toolbar={toolbar}
-  selectable defaultSelectedKeys={['mina']} sort={{ key: 'member', direction: 'descending' }} page={1} pageCount={2}
-  rowLabel={row => String(row.member).split(' ')[0] ?? ''}
+  columns={columns}
+  rows={rows}
+  renderCell={renderCell}
+  rowActions={rowActions}
+  toolbar={toolbar}
+  selectable
+  defaultSelectedKeys={['mina']}
+  sort={{ key: 'member', direction: 'descending' }}
+  page={1}
+  pageCount={2}
+  rowLabel={(row) => String(row.member).split(' ')[0] ?? ''}
 />
 ```
 
@@ -10893,16 +11870,56 @@ The default value is marked with *.
 - `commitMode`: `'live' | 'release'`, default `live`. live (default): values commit as they change. release: every numeric field uses the NumberField value model, and each continuous gesture commits once.
 - `defaultValue`: `TextPropertiesValue`, default `{"weight":"Semibold","size":28,"lineHeight":120,"letterSpacing":-2,"align":"left","valign":"middle","resize":"fixed","case":"none"}`. Uncontrolled initial properties.
 - `describedBy`: `Partial<Record<TextPropertiesField, string>>`. The id of your error or hint text for each field. Sets aria-describedby on the field input.
-- `disabled`: `boolean | Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>>`, default `false`. true disables every control; a record disables the named fields. The Details button is disabled only when disabled is true.
+- `disabled`: `| boolean
+    | Partial<
+        Record<
+          | 'weight'
+          | 'size'
+          | 'lineHeight'
+          | 'letterSpacing'
+          | 'italic'
+          | 'align'
+          | 'valign'
+          | 'resize'
+          | 'case',
+          boolean
+        >
+      >`, default `false`. true disables every control; a record disables the named fields. The Details button is disabled only when disabled is true.
 - `invalid`: `TextPropertiesFieldFlags`. Fields your code marks as invalid, for example after it rejects a commit, or a bound value that needs an explicit local edit. Sets aria-invalid="true", data-invalid and the danger edge on that field only. The draft and value stay. This is separate from the rejection the part tracks itself when onFieldCommit returns false.
 - `labels`: `TextPropertiesLabels`, required. Every text and accessible name; no English default. The example values: "Font weight", Size, "Line height", "Letter spacing", Align left, Align center, Align right, Justify, Top, Middle, Bottom, Fixed, Auto H, Auto W, Truncate, As typed, Uppercase, Lowercase, Title case with the samples Aa, AA, aa, Ab, Details, the notice "This text has N style runs. Changes apply to the whole layer." and Mixed.
 - `limits`: `Partial<Record<TextPropertiesDraftField, TextPropertiesLimit>>`. Per-field range and step from your code (for example, a size is 0 or more, and letter spacing steps 0.1). A typed value outside the range is a range error in release mode and is clamped on commit in live mode.
-- `mixed`: `Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>>`. Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed "mixed", selects as the select value) and never a substituted first value. A mixed weight shows the mixed text in the weight select; a mixed segment group has none selected (aria-checked false on every item).
+- `mixed`: `| Partial<
+        Record<
+          | 'weight'
+          | 'size'
+          | 'lineHeight'
+          | 'letterSpacing'
+          | 'italic'
+          | 'align'
+          | 'valign'
+          | 'resize'
+          | 'case',
+          boolean
+        >
+      >`. Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed "mixed", selects as the select value) and never a substituted first value. A mixed weight shows the mixed text in the weight select; a mixed segment group has none selected (aria-checked false on every item).
 - `noticeStatus`: `'warning' | 'neutral'`, default `warning`. Look of the style-runs notice: warning (default) or neutral.
-- `readOnly`: `Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>>`. Fields being written or held by another window.
+- `readOnly`: `| Partial<
+        Record<
+          | 'weight'
+          | 'size'
+          | 'lineHeight'
+          | 'letterSpacing'
+          | 'italic'
+          | 'align'
+          | 'valign'
+          | 'resize'
+          | 'case',
+          boolean
+        >
+      >`. Fields being written or held by another window.
 - `showDetails`: `boolean`, default `true`. true (default) shows the Details button. false hides it, so supply your own typography details trigger through children.
 - `styleRuns`: `number`, default `1`. Number of style runs in the layer; the notice is shown when it is greater than 1.
-- `units`: `{ lineHeight?: 'percent' | 'px' | undefined; letterSpacing?: 'percent' | 'px' | undefined }`. The unit of line height and letter spacing: the number is in that unit, and the suffix reads % or px. The host app stores pixels.
+- `units`: `| { lineHeight?: 'percent' | 'px' | undefined; letterSpacing?: 'percent' | 'px' | undefined }`. The unit of line height and letter spacing: the number is in that unit, and the suffix reads % or px. The host app stores pixels.
 - `value`: `TextPropertiesValue`. Controlled text properties. lineHeight and letterSpacing are percentages.
 - `weightOptions`: `{ value: string; label: string }[]`. Renders the weight as a Select over these options (role combobox, aria-label labels.weight). Choosing one raises onFieldCommit and onValueChange with the option value. Without it, the weight is a button that raises onWeightClick.
 
@@ -10952,7 +11969,7 @@ const labels: TextPropertiesLabels = {
   caseSamples: { none: 'Aa', upper: 'AA', lower: 'aa', title: 'Ab' },
   caseGroup: 'Letter case',
   details: 'Details',
-  notice: styleRuns => `This text has ${styleRuns} style runs. Changes apply to the whole layer.`,
+  notice: (styleRuns) => `This text has ${styleRuns} style runs. Changes apply to the whole layer.`,
   mixed: 'Mixed',
 };
 
@@ -11043,8 +12060,16 @@ Textarea:
 
 ```tsx
 <div className="grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16">
-  <Field label="Description" count="58 / 200" hint="Shown to the agent as guidance when it edits this component.">
-    <Textarea maxLength={200} rows={3} defaultValue="Primary call to action. Use once per view, never stacked." />
+  <Field
+    label="Description"
+    count="58 / 200"
+    hint="Shown to the agent as guidance when it edits this component."
+  >
+    <Textarea
+      maxLength={200}
+      rows={3}
+      defaultValue="Primary call to action. Use once per view, never stacked."
+    />
   </Field>
 </div>
 ```
@@ -11135,32 +12160,16 @@ The default value is marked with *.
 Theme gallery:
 
 ```tsx
-const themes: [string, string, string, [string, string, string, string, string], string][] = [
-  ['lagoon', 'Lagoon', 'Default theme', ['#f7f8fa', '#ffffff', '#0e7f93', '#191c20', '#e1e4e9'], '8px'],
-  ['swiss', 'Swiss', 'International style', ['#f2f0eb', '#ffffff', '#e2231a', '#111111', '#dcd8cf'], '0px'],
-  ['bauhaus', 'Bauhaus', 'Primary geometry', ['#f4efe3', '#fffaf0', '#1d4fb8', '#141414', '#e8c547'], '999px'],
-  ['nocturne', 'Nocturne', 'Dark editorial', ['#141519', '#1e2026', '#c7a2ff', '#f2f2f5', '#34363e'], '10px'],
-  ['terrazzo', 'Terrazzo', 'Warm material', ['#f3ece4', '#fffaf5', '#b4532a', '#2b1d14', '#e5d6c6'], '14px'],
-  ['memphis', 'Memphis', 'Loud pattern', ['#fff4d6', '#ffffff', '#ff4f9a', '#1b1b1b', '#47c7c0'], '6px'],
-  ['brutal', 'Brutal', 'Raw web', ['#ffffff', '#ffffff', '#0000ee', '#000000', '#d9d9d9'], '0px'],
-  ['aurora', 'Aurora', 'Soft gradients', ['#eef1fb', '#ffffff', '#6a5cf6', '#1a1830', '#d9ddf5'], '16px'],
-];
-
-const Gallery = ({ checked, ...props }: Partial<ThemeGalleryProps> & { checked?: boolean }) => (
-  <ThemeGallery aria-label="Themes" defaultValue="lagoon" {...props}>
-    {themes.map(([themeId, name, description, [background, surface, accent, ink, muted], radius], i) => (
-      <ThemeGalleryItem
-        key={themeId} themeId={themeId} name={name} description={description}
-        preview={{ background, surface, accent, ink, muted, radius }}
-        {...(i === 0 && checked !== undefined ? { checked } : {})}
-      />
-    ))}
-  </ThemeGallery>
-);
-
 <div className="grid gap-14">
   <div className="flex items-center justify-between gap-8">
-    <Input variant="soft" size="xs" containerClassName="max-w-240" prefix={<Search />} placeholder="Search 128 themes" aria-label="Search themes" />
+    <Input
+      variant="soft"
+      size="xs"
+      containerClassName="max-w-240"
+      prefix={<Search />}
+      placeholder="Search 128 themes"
+      aria-label="Search themes"
+    />
     <SegmentedControl size="xs" aria-label="Theme filter" defaultValue="all">
       <SegmentedControlItem value="all">All</SegmentedControlItem>
       <SegmentedControlItem value="isms">Isms</SegmentedControlItem>
@@ -11235,11 +12244,14 @@ const Gallery = ({ checked, ...props }: Partial<ThemeGalleryProps> & { checked?:
 States:
 
 ```tsx
-const thought = 'Dark surfaces need a lighter accent step to hold contrast.\nMoving accent/solid from 600 to 400 keeps the hue and passes on surface.';
+const thought =
+  'Dark surfaces need a lighter accent step to hold contrast.\nMoving accent/solid from 600 to 400 keeps the hue and passes on surface.';
 
 <div className="grid w-420 max-w-full gap-8">
   <Thinking status="thinking" />
-  <Thinking status="thinking" label="Thinking">{thought}</Thinking>
+  <Thinking status="thinking" label="Thinking">
+    {thought}
+  </Thinking>
   <Thinking>{thought}</Thinking>
   <Thinking defaultOpen>{thought}</Thinking>
 </div>
@@ -11331,7 +12343,12 @@ Checkpoint timeline timeline:
 ```tsx
 const checkpoints = ({ selected, running = true }: First = {}) => (
   <>
-    <TimelineItem {...defined({ selected, running })} title="Caustic: spacing and radius" detail="6 tokens, 3 layers" time="now" />
+    <TimelineItem
+      {...defined({ selected, running })}
+      title="Caustic: spacing and radius"
+      detail="6 tokens, 3 layers"
+      time="now"
+    />
     <TimelineItem selected title="Mina: Pro card copy" detail="2 layers" time="2m" />
     <TimelineItem title="Caustic: contrast fixes" detail="2 tokens" time="14m" />
     <TimelineItem title="Published v2.3" detail="orbit-pay.caustic.app" time="1h" />
@@ -11430,7 +12447,14 @@ The default value is marked with *.
 Toast failed:
 
 ```tsx
-<Toast inline tone="danger" statusLabel="Failed" title="Publish failed" description="orbit-pay.caustic.app is unreachable" actionLabel="Retry" />
+<Toast
+  inline
+  tone="danger"
+  statusLabel="Failed"
+  title="Publish failed"
+  description="orbit-pay.caustic.app is unreachable"
+  actionLabel="Retry"
+/>
 ```
 
 More examples: Toast tones; Toast variants; Toast icon align; Toast action; Toast dismiss; Toasts. Read them with `npx @caustic/cli show toast --depth full`.
@@ -11526,7 +12550,11 @@ Toggle group:
     <ToggleGroupItem value="bold" aria-label="Bold" icon={<Bold />} />
     <ToggleGroupItem value="italic" aria-label="Italic" icon={<Italic />} />
     <ToggleGroupItem value="underline" aria-label="Underline" icon={<Underline />} />
-    <ToggleGroupItem value="strikethrough" aria-label="Strikethrough" icon={<Strikethrough />} />
+    <ToggleGroupItem
+      value="strikethrough"
+      aria-label="Strikethrough"
+      icon={<Strikethrough />}
+    />
   </ToggleGroup>
   <ToggleGroup type="single" variant="outline" aria-label="Alignment" defaultValue="left">
     <ToggleGroupItem value="left" aria-label="Left" icon={<AlignLeft />} />
@@ -11604,13 +12632,15 @@ export const specimenRows: TokenDiffRow[] = [
 ];
 
 <div className="w-480">
-  <TokenDiff rows={[
-    ...specimenRows,
-    { name: 'radius.field', from: '6', to: '8' },
-    { name: 'space.stack.md', from: '12', to: '16' },
-    { name: 'size.control-lg', from: '32', to: '36' },
-    { name: 'color.accent.solid', from: 'blue.9', to: 'indigo.9' },
-  ]} />
+  <TokenDiff
+    rows={[
+      ...specimenRows,
+      { name: 'radius.field', from: '6', to: '8' },
+      { name: 'space.stack.md', from: '12', to: '16' },
+      { name: 'size.control-lg', from: '32', to: '36' },
+      { name: 'color.accent.solid', from: 'blue.9', to: 'indigo.9' },
+    ]}
+  />
 </div>
 ```
 
@@ -11690,14 +12720,53 @@ States:
 
 ```tsx
 <div className="grid w-480 max-w-full gap-2">
-  <ToolCall icon={<FileText />} verb="Read" target="packages/react/src/components/composer/composer.tsx" targetKind="path" />
-  <ToolCall icon={<SquarePen />} verb="Edit" target="tokens.mjs" targetKind="path" meta="+12 -3">
+  <ToolCall
+    icon={<FileText />}
+    verb="Read"
+    target="packages/react/src/components/composer/composer.tsx"
+    targetKind="path"
+  />
+  <ToolCall
+    icon={<SquarePen />}
+    verb="Edit"
+    target="tokens.mjs"
+    targetKind="path"
+    meta="+12 -3"
+  >
     <ToolCallOutput>{'- radius: 12\n+ radius: 14'}</ToolCallOutput>
   </ToolCall>
-  <ToolCall icon={<Terminal />} verb="Run" target="pnpm build" targetKind="command" status="running" statusLabel="12s" />
-  <ToolCall icon={<Globe />} verb="Fetch" target="docs.example.com" status="waiting" statusLabel="Waiting" />
-  <ToolCall icon={<Terminal />} verb="Run" target="rm -rf dist" targetKind="command" status="blocked" statusLabel="Denied" />
-  <ToolCall icon={<Terminal />} verb="Run" target="pnpm test" targetKind="command" status="failed" statusLabel="Failed" defaultOpen>
+  <ToolCall
+    icon={<Terminal />}
+    verb="Run"
+    target="pnpm build"
+    targetKind="command"
+    status="running"
+    statusLabel="12s"
+  />
+  <ToolCall
+    icon={<Globe />}
+    verb="Fetch"
+    target="docs.example.com"
+    status="waiting"
+    statusLabel="Waiting"
+  />
+  <ToolCall
+    icon={<Terminal />}
+    verb="Run"
+    target="rm -rf dist"
+    targetKind="command"
+    status="blocked"
+    statusLabel="Denied"
+  />
+  <ToolCall
+    icon={<Terminal />}
+    verb="Run"
+    target="pnpm test"
+    targetKind="command"
+    status="failed"
+    statusLabel="Failed"
+    defaultOpen
+  >
     <ToolCallOutput failed>{'FAIL  composer.test\nExpected 84, received 96'}</ToolCallOutput>
   </ToolCall>
 </div>
@@ -11859,26 +12928,50 @@ The default value is marked with *.
 Well card variants:
 
 ```tsx
-const gridTwo = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14';
+const gridTwo =
+  'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14';
 
 const bars = [30, 45, 38, 62, 54, 70, 88, 20];
 
 function Usage(props: WellCardProps) {
   return (
     <WellCard {...props}>
-      <WellCardHeader><CardTitle>Usage this month</CardTitle><CardMeta>Oct 2026</CardMeta></WellCardHeader>
+      <WellCardHeader>
+        <CardTitle>Usage this month</CardTitle>
+        <CardMeta>Oct 2026</CardMeta>
+      </WellCardHeader>
       <WellCardPanel>
-        <div className="grid gap-4"><span className="font-ui text-stat tabular-nums text-text">3,912 <small className="text-body font-medium leading-[inherit] tracking-normal text-text-tertiary">rounds</small></span></div>
+        <div className="grid gap-4">
+          <span className="font-ui text-stat tabular-nums text-text">
+            3,912{' '}
+            <small className="text-body font-medium leading-[inherit] tracking-normal text-text-tertiary">
+              rounds
+            </small>
+          </span>
+        </div>
         <div className="flex h-44 items-end gap-4" aria-hidden>
           {bars.map((h, i) => (
-            <i key={h} style={cssVars({ '--h': `${h}%` })} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'} />
+            <i
+              key={h}
+              style={cssVars({ '--h': `${h}%` })}
+              className={
+                i === 6
+                  ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue'
+                  : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'
+              }
+            />
           ))}
         </div>
       </WellCardPanel>
       <WellCardFooter>
-        <CardMeta><Info />Resets Nov 1</CardMeta>
+        <CardMeta>
+          <Info />
+          Resets Nov 1
+        </CardMeta>
         <CardSpacer />
-        <CardMeta href="#" className="text-text underline">Details</CardMeta>
+        <CardMeta href="#" className="text-text underline">
+          Details
+        </CardMeta>
       </WellCardFooter>
     </WellCard>
   );

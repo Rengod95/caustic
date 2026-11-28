@@ -9,7 +9,9 @@ export interface DismissClock {
 const system: DismissClock = {
   now: () => performance.now(),
   setTimeout: (run, ms) => window.setTimeout(run, ms),
-  clearTimeout: id => { if (typeof id === 'number') window.clearTimeout(id); },
+  clearTimeout: (id) => {
+    if (typeof id === 'number') window.clearTimeout(id);
+  },
 };
 
 /**

@@ -1,13 +1,28 @@
 'use client';
-import { useLayoutEffect, useRef, type ComponentProps, type KeyboardEvent, type PointerEvent, type JSX } from 'react';
+import {
+  useLayoutEffect,
+  useRef,
+  type ComponentProps,
+  type KeyboardEvent,
+  type PointerEvent,
+  type JSX,
+} from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import { angleDialHubVariants, angleDialNeedleVariants, angleDialTickVariants, angleDialVariants } from './angle-dial.variants.ts';
+import {
+  angleDialHubVariants,
+  angleDialNeedleVariants,
+  angleDialTickVariants,
+  angleDialVariants,
+} from './angle-dial.variants.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 
 /** Common props: variant and radius style the face, size sets the dial and the needle. */
-export interface AngleDialProps extends Omit<ComponentProps<'span'>, 'defaultValue' | 'onChange' | 'children' | 'aria-label'> {
+export interface AngleDialProps extends Omit<
+  ComponentProps<'span'>,
+  'defaultValue' | 'onChange' | 'children' | 'aria-label'
+> {
   variant?: Exclude<Variant, 'subtle'>;
   radius?: Radius;
   size?: Exclude<Size, 'xl'>;
@@ -29,14 +44,38 @@ const wrap = (n: number) => ((Math.round(n) % 360) + 360) % 360;
 
 /** A 32px dial with a short needle: 0 degrees points up, 90 points right. Pair it with an Angle field. */
 export function AngleDial({
-  label, valueText, value, defaultValue = 0, step = 1, disabled = false, onValueChange, onValueCommit, variant, radius, size, className, style, onKeyDown,
-  onKeyUp, ...props
+  label,
+  valueText,
+  value,
+  defaultValue = 0,
+  step = 1,
+  disabled = false,
+  onValueChange,
+  onValueCommit,
+  variant,
+  radius,
+  size,
+  className,
+  style,
+  onKeyDown,
+  onKeyUp,
+  ...props
 }: AngleDialProps): JSX.Element {
-  const [current, setCurrent] = useControllableState<number>({ value, defaultValue, onChange: onValueChange });
+  const [current, setCurrent] = useControllableState<number>({
+    value,
+    defaultValue,
+    onChange: onValueChange,
+  });
   const latest = useRef(current);
-  useLayoutEffect(() => { latest.current = current; });
+  useLayoutEffect(() => {
+    latest.current = current;
+  });
   const dragging = useRef(false);
-  const set = (n: number) => { const next = wrap(n); latest.current = next; setCurrent(next); };
+  const set = (n: number) => {
+    const next = wrap(n);
+    latest.current = next;
+    setCurrent(next);
+  };
   const fromPointer = (e: PointerEvent<HTMLSpanElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const dx = e.clientX - (rect.left + rect.width / 2);
@@ -52,11 +91,14 @@ export function AngleDial({
     dragging.current = true;
     fromPointer(e);
   };
-  const move = (e: PointerEvent<HTMLSpanElement>) => { if (dragging.current) fromPointer(e); };
+  const move = (e: PointerEvent<HTMLSpanElement>) => {
+    if (dragging.current) fromPointer(e);
+  };
   const up = (e: PointerEvent<HTMLSpanElement>) => {
     if (!dragging.current) return;
     dragging.current = false;
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+    if (e.currentTarget.hasPointerCapture(e.pointerId))
+      e.currentTarget.releasePointerCapture(e.pointerId);
     onValueCommit?.(latest.current);
   };
   const keyDown = (e: KeyboardEvent<HTMLSpanElement>) => {
@@ -77,18 +119,56 @@ export function AngleDial({
   };
   const keyUp = (e: KeyboardEvent<HTMLSpanElement>) => {
     onKeyUp?.(e);
-    if (!disabled && ['ArrowRight', 'ArrowUp', 'ArrowLeft', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key)) onValueCommit?.(latest.current);
+    if (
+      !disabled &&
+      [
+        'ArrowRight',
+        'ArrowUp',
+        'ArrowLeft',
+        'ArrowDown',
+        'PageUp',
+        'PageDown',
+        'Home',
+        'End',
+      ].includes(e.key)
+    )
+      onValueCommit?.(latest.current);
   };
   return (
     <span
-      data-slot="angle-dial" role="slider" tabIndex={disabled ? -1 : 0} data-disabled={disabled || undefined}
-      aria-label={label} aria-valuemin={0} aria-valuemax={359} aria-valuenow={current} aria-valuetext={valueText?.(current)} aria-disabled={disabled || undefined}
-      onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={keyDown} onKeyUp={keyUp}
-      className={cn(angleDialVariants({ variant, radius, size }), className)} style={{ ...style, ...cssVars({ '--dial-angle': `${current}deg` }) }}
+      data-slot="angle-dial"
+      role="slider"
+      tabIndex={disabled ? -1 : 0}
+      data-disabled={disabled || undefined}
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={359}
+      aria-valuenow={current}
+      aria-valuetext={valueText?.(current)}
+      aria-disabled={disabled || undefined}
+      onPointerDown={down}
+      onPointerMove={move}
+      onPointerUp={up}
+      onPointerCancel={up}
+      onKeyDown={keyDown}
+      onKeyUp={keyUp}
+      className={cn(angleDialVariants({ variant, radius, size }), className)}
+      style={{ ...style, ...cssVars({ '--dial-angle': `${current}deg` }) }}
       {...props}
     >
-      {([0, 90, 180, 270] as const).map(at => <span key={at} data-slot="angle-dial-tick" aria-hidden className={angleDialTickVariants({ at })} />)}
-      <span data-slot="angle-dial-needle" aria-hidden className={angleDialNeedleVariants({ size })} />
+      {([0, 90, 180, 270] as const).map((at) => (
+        <span
+          key={at}
+          data-slot="angle-dial-tick"
+          aria-hidden
+          className={angleDialTickVariants({ at })}
+        />
+      ))}
+      <span
+        data-slot="angle-dial-needle"
+        aria-hidden
+        className={angleDialNeedleVariants({ size })}
+      />
       <span data-slot="angle-dial-hub" aria-hidden className={angleDialHubVariants()} />
     </span>
   );

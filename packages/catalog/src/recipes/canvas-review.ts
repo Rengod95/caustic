@@ -3,7 +3,8 @@ import { defineRecipe, type RecipeInput } from '../schema.ts';
 export const recipe: RecipeInput = defineRecipe({
   id: 'canvas-review',
   title: 'Canvas review',
-  intent: 'Review a design change on the canvas: before and after, comments, where the agent worked, and the findings.',
+  intent:
+    'Review a design change on the canvas: before and after, comments, where the agent worked, and the findings.',
   regions: [
     {
       placement: 'canvas',
@@ -25,9 +26,17 @@ export const recipe: RecipeInput = defineRecipe({
     },
     {
       placement: 'end',
-      purpose: 'What changed and what to decide: structural and token changes, policy and contrast findings, the approval.',
+      purpose:
+        'What changed and what to decide: structural and token changes, policy and contrast findings, the approval.',
       roles: ['display.change', 'display.token', 'feedback.findings', 'agent.request'],
-      suggested: ['side-panel', 'change-detail', 'token-diff', 'policy-findings', 'reading-order', 'agent-request'],
+      suggested: [
+        'side-panel',
+        'change-detail',
+        'token-diff',
+        'policy-findings',
+        'reading-order',
+        'agent-request',
+      ],
     },
   ],
   notes: [

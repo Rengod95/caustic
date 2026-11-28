@@ -3,7 +3,8 @@ import { defineRecipe, type RecipeInput } from '../schema.ts';
 export const recipe: RecipeInput = defineRecipe({
   id: 'agent-session',
   title: 'Agent session',
-  intent: 'A coding or design session with an agent: past sessions, the live transcript and a review pane for what changed.',
+  intent:
+    'A coding or design session with an agent: past sessions, the live transcript and a review pane for what changed.',
   regions: [
     {
       placement: 'start',
@@ -13,15 +14,26 @@ export const recipe: RecipeInput = defineRecipe({
     },
     {
       placement: 'stage',
-      purpose: 'A slim header over the transcript: session title, where it runs, its live status and options.',
+      purpose:
+        'A slim header over the transcript: session title, where it runs, its live status and options.',
       roles: ['layout.structure', 'display.status', 'action.icon'],
       suggested: ['chip', 'icon-button', 'menu'],
     },
     {
       placement: 'transcript',
-      purpose: 'The exchange itself: messages, reasoning, tool calls, the plan, diffs and requests for approval.',
+      purpose:
+        'The exchange itself: messages, reasoning, tool calls, the plan, diffs and requests for approval.',
       roles: ['agent.conversation', 'agent.plan', 'agent.request', 'display.code'],
-      suggested: ['scroll-area', 'message', 'thinking', 'tool-call', 'activity-tree', 'agent-request', 'choice-group', 'code-diff'],
+      suggested: [
+        'scroll-area',
+        'message',
+        'thinking',
+        'tool-call',
+        'activity-tree',
+        'agent-request',
+        'choice-group',
+        'code-diff',
+      ],
     },
     {
       placement: 'transcript',
@@ -31,9 +43,18 @@ export const recipe: RecipeInput = defineRecipe({
     },
     {
       placement: 'end',
-      purpose: 'Review of the agent work: preview, revisions, structural changes, policy findings, context use and model.',
+      purpose:
+        'Review of the agent work: preview, revisions, structural changes, policy findings, context use and model.',
       roles: ['display.change', 'feedback.findings', 'agent.plan', 'input.pick'],
-      suggested: ['side-panel', 'timeline', 'change-detail', 'policy-findings', 'context-analytics', 'combobox', 'button'],
+      suggested: [
+        'side-panel',
+        'timeline',
+        'change-detail',
+        'policy-findings',
+        'context-analytics',
+        'combobox',
+        'button',
+      ],
     },
   ],
   notes: [

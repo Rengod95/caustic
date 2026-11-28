@@ -11,21 +11,33 @@ type ToolCallRowVariantAxes = { toggle?: boolean };
 export const toolCallRowVariants: VariantFn<ToolCallRowVariantAxes> = cva(
   'group/row -mx-6 flex min-h-28 w-[calc(100%+var(--spacing)*12)] min-w-0 items-center gap-6 rounded-sm px-6 text-left text-body text-text-secondary outline-none transition-control',
   {
-    variants: { toggle: { true: 'cursor-pointer hover:bg-fill-hover focus-visible:shadow-focus', false: '' } },
+    variants: {
+      toggle: { true: 'cursor-pointer hover:bg-fill-hover focus-visible:shadow-focus', false: '' },
+    },
     defaultVariants: { toggle: false },
   },
 );
 
-export const toolCallIconVariants: StaticVariantFn = cva('inline-grid size-icon-sm shrink-0 place-items-center text-text-tertiary [&_svg]:size-icon-sm');
-export const toolCallVerbVariants: StaticVariantFn = cva('shrink-0 font-medium text-text-secondary');
-export const toolCallTargetVariants: StaticVariantFn = cva('flex min-w-0 flex-1 items-center gap-6 overflow-hidden');
+export const toolCallIconVariants: StaticVariantFn = cva(
+  'inline-grid size-icon-sm shrink-0 place-items-center text-text-tertiary [&_svg]:size-icon-sm',
+);
+export const toolCallVerbVariants: StaticVariantFn = cva(
+  'shrink-0 font-medium text-text-secondary',
+);
+export const toolCallTargetVariants: StaticVariantFn = cva(
+  'flex min-w-0 flex-1 items-center gap-6 overflow-hidden',
+);
 export const toolCallTextVariants: StaticVariantFn = cva('min-w-0 truncate text-text-tertiary');
 /** A path: a 20px chip with 6px sides, set in the code size step. */
 export const toolCallPathVariants: StaticVariantFn = cva(
   'inline-flex h-control-xs min-w-0 items-center truncate rounded-xs bg-surface-muted px-6 text-code-sm text-text-secondary',
 );
-export const toolCallCommandVariants: StaticVariantFn = cva('min-w-0 truncate font-mono text-code-sm');
-export const toolCallMetaVariants: StaticVariantFn = cva('max-w-1/3 shrink-0 truncate text-small tabular-nums text-text-tertiary');
+export const toolCallCommandVariants: StaticVariantFn = cva(
+  'min-w-0 truncate font-mono text-code-sm',
+);
+export const toolCallMetaVariants: StaticVariantFn = cva(
+  'max-w-1/3 shrink-0 truncate text-small tabular-nums text-text-tertiary',
+);
 
 /** The end of the row: status, then the 14px chevron cell (hidden until hover, focus or open; the cell stays so rows end on one line). */
 export const toolCallEndVariants: StaticVariantFn = cva('ml-auto flex shrink-0 items-center gap-6');
@@ -36,18 +48,21 @@ export const toolCallChevronVariants: StaticVariantFn = cva(
 type ToolCallStatusVariantAxes = { status?: 'running' | 'waiting' | 'done' | 'failed' | 'blocked' };
 
 /** The status: the icon alone, no chip, circle or fill. A 14px glyph in the status colour; an optional label (elapsed time, reason) sits beside it as bare small text. */
-export const toolCallStatusVariants: VariantFn<ToolCallStatusVariantAxes> = cva('inline-flex h-icon-sm shrink-0 items-center gap-4 whitespace-nowrap text-small leading-none [&_svg]:size-icon-sm [&_svg]:shrink-0', {
-  variants: {
-    status: {
-      running: 'text-text-tertiary',
-      waiting: 'text-warning-text',
-      done: 'text-success-text',
-      failed: 'text-danger-text',
-      blocked: 'text-warning-text',
+export const toolCallStatusVariants: VariantFn<ToolCallStatusVariantAxes> = cva(
+  'inline-flex h-icon-sm shrink-0 items-center gap-4 whitespace-nowrap text-small leading-none [&_svg]:size-icon-sm [&_svg]:shrink-0',
+  {
+    variants: {
+      status: {
+        running: 'text-text-tertiary',
+        waiting: 'text-warning-text',
+        done: 'text-success-text',
+        failed: 'text-danger-text',
+        blocked: 'text-warning-text',
+      },
     },
+    defaultVariants: { status: 'running' },
   },
-  defaultVariants: { status: 'running' },
-});
+);
 
 /** The result under the row: 20px in (under the verb), 8px between parts. */
 export const toolCallDetailVariants: StaticVariantFn = cva(
@@ -59,5 +74,8 @@ type ToolCallOutputVariantAxes = { failed?: boolean };
 /** Raw output: no fill, the code size step, 320px high at most; long lines wrap (even unbroken ones) and a tall output scrolls inside. */
 export const toolCallOutputVariants: VariantFn<ToolCallOutputVariantAxes> = cva(
   'm-0 max-h-tool-call-max-h min-w-0 max-w-full overflow-x-hidden overflow-y-auto whitespace-pre-wrap rounded-sm bg-transparent py-4 text-code-sm text-text-secondary [overflow-wrap:anywhere] focus-visible:shadow-focus focus-visible:outline-none',
-  { variants: { failed: { true: 'text-danger-text', false: '' } }, defaultVariants: { failed: false } },
+  {
+    variants: { failed: { true: 'text-danger-text', false: '' } },
+    defaultVariants: { failed: false },
+  },
 );

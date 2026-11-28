@@ -82,65 +82,29 @@ Table:
 
 ```tsx
 <Table
-  columns={columns} rows={rows} renderCell={renderCell} rowActions={rowActions} toolbar={toolbar}
-  selectable defaultSelectedKeys={['mina']} sort={{ key: 'member', direction: 'descending' }} page={1} pageCount={2}
-  rowLabel={row => String(row.member).split(' ')[0] ?? ''}
+  columns={columns}
+  rows={rows}
+  renderCell={renderCell}
+  rowActions={rowActions}
+  toolbar={toolbar}
+  selectable
+  defaultSelectedKeys={['mina']}
+  sort={{ key: 'member', direction: 'descending' }}
+  page={1}
+  pageCount={2}
+  rowLabel={(row) => String(row.member).split(' ')[0] ?? ''}
 />
 ```
 
 Sticky header:
 
 ```tsx
-const columns: TableColumn[] = [
-  { key: 'member', header: 'Member', sortable: true },
-  { key: 'role', header: 'Role' },
-  { key: 'status', header: 'Status' },
-  { key: 'edits', header: 'Edits', align: 'end', sortable: true },
-];
-
-const rows: TableRow[] = [
-  { id: 'mina', member: 'Mina Kang', email: 'mina@orbit.co', role: 'Admin', status: 'Active', edits: '1,284' },
-  { id: 'jun', member: 'Jun Seo', email: 'jun@orbit.co', role: 'Editor', status: 'Invited', edits: '0' },
-  { id: 'caustic', member: 'Caustic', email: 'agent@example.com', role: 'Agent', status: 'Working', edits: '3,912' },
-  { id: 'dahee', member: 'Dahee Han', email: 'dahee@orbit.co', role: 'Viewer', status: 'Suspended', edits: '56' },
-];
-
-const longRows: TableRow[] = Array.from({ length: 3 }, (_, i) => rows.map(r => ({ ...r, id: `${r.id}-${i}` }))).flat();
-
-const avatarOf = (id: string): ReactNode => {
-  id = id.replace(/-\d+$/, '');
-  const name = String(rows.find(r => r.id === id)?.member);
-  if (id === 'caustic') return <Avatar name={name} kind="agent" />;
-  return <Avatar name={name} color={id === 'mina' ? 'coral' : id === 'jun' ? 'iris' : 'mint'} />;
-};
-
-const status = (value: string): ReactNode => {
-  if (value === 'Active') return <Badge tone="success" dot>Active</Badge>;
-  if (value === 'Invited') return <Badge tone="info" dot>Invited</Badge>;
-  if (value === 'Working') return <Badge tone="neutral" dot>Working</Badge>;
-  return <Badge tone="neutral" dot>Suspended</Badge>;
-};
-
-const renderCell = (row: TableRow, column: TableColumn): ReactNode => {
-  if (column.key === 'member') {
-    return (
-      <div className="flex items-center gap-10">
-        {avatarOf(row.id)}
-        <div>
-          <b className="block font-medium">{String(row.member)}</b>
-          <span className="text-small font-normal text-text-tertiary [[aria-selected=true]_&]:text-text-secondary">{String(row.email)}</span>
-        </div>
-      </div>
-    );
-  }
-  if (column.key === 'status') return status(String(row.status));
-  return String(row[column.key]);
-};
-
-const rowActions = () => <IconButton label="Row actions" size="xs"><Ellipsis /></IconButton>;
-
 <Table
-  columns={columns} rows={longRows} renderCell={renderCell} rowActions={rowActions} maxHeight={280}
+  columns={columns}
+  rows={longRows}
+  renderCell={renderCell}
+  rowActions={rowActions}
+  maxHeight={280}
   summary={`${longRows.length} members`}
 />
 ```

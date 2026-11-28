@@ -62,7 +62,12 @@ Anatomy:
 const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';
 
 <div className={col}>
-  <Field label="Project name" necessity="required" count="9 / 40" hint="Shown in the share link and the browser tab.">
+  <Field
+    label="Project name"
+    necessity="required"
+    count="9 / 40"
+    hint="Shown in the share link and the browser tab."
+  >
     <Input defaultValue="Quarterly plan" maxLength={40} />
   </Field>
   <Field label="Website" necessity="optional" optionalLabel="Optional">
@@ -75,7 +80,10 @@ const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-cont
     <Input defaultValue="Quarterly-Plan" />
   </Field>
   <Field label="Workspace URL" success="quarterly-plan is available.">
-    <Input defaultValue="quarterly-plan" suffix={<CircleCheck className="size-icon-sm text-success-text" />} />
+    <Input
+      defaultValue="quarterly-plan"
+      suffix={<CircleCheck className="size-icon-sm text-success-text" />}
+    />
   </Field>
 </div>
 ```
@@ -86,7 +94,7 @@ Variants:
 const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';
 
 <div className={col}>
-  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (
+  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map((v) => (
     <Field key={v} variant={v} label={v} hint="The hint stays the same in every variant.">
       <Input defaultValue="Quarterly plan" />
     </Field>
@@ -95,7 +103,10 @@ const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-cont
     <Textarea defaultValue="A payments dashboard." rows={2} />
   </Field>
   <Field variant="soft" label="Plan" hint="So does Select.">
-    <Select defaultValue="team"><SelectOption value="team">Team</SelectOption><SelectOption value="free">Free</SelectOption></Select>
+    <Select defaultValue="team">
+      <SelectOption value="team">Team</SelectOption>
+      <SelectOption value="free">Free</SelectOption>
+    </Select>
   </Field>
 </div>
 ```

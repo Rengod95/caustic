@@ -55,12 +55,16 @@ Progress ring:
 ```tsx
 <div className="grid gap-16">
   <div className="flex flex-wrap items-center gap-16">
-    <Progress layout="ring" label="Upload" value={64} size="xs" /><Progress layout="ring" label="Upload" value={64} size="sm" />
-    <Progress layout="ring" label="Upload" value={64} /><Progress layout="ring" label="Upload" value={64} size="lg" />
-    <Progress layout="ring" label="Upload" value={64} tone="info" /><Progress layout="ring" label="Upload" value={90} tone="success" />
+    <Progress layout="ring" label="Upload" value={64} size="xs" />
+    <Progress layout="ring" label="Upload" value={64} size="sm" />
+    <Progress layout="ring" label="Upload" value={64} />
+    <Progress layout="ring" label="Upload" value={64} size="lg" />
+    <Progress layout="ring" label="Upload" value={64} tone="info" />
+    <Progress layout="ring" label="Upload" value={90} tone="success" />
   </div>
   <div className="flex flex-wrap items-center gap-16">
-    <Progress layout="ring" label="Upload" value={64} variant="soft" tone="info" /><Progress layout="ring" label="Upload" value={64} variant="outline" tone="success" />
+    <Progress layout="ring" label="Upload" value={64} variant="soft" tone="info" />
+    <Progress layout="ring" label="Upload" value={64} variant="outline" tone="success" />
     <Progress layout="ring" label="Upload" value={64} variant="ghost" tone="danger" />
   </div>
 </div>
@@ -70,10 +74,29 @@ Progress meter:
 
 ```tsx
 <div className="grid w-240 gap-16">
-  <Progress kind="meter" label="Budget" value={30} high={50} valueText="30 of 100, within budget" />
-  <Progress kind="meter" label="Budget" value={60} high={50} valueText="60 of 100, over half" />
+  <Progress
+    kind="meter"
+    label="Budget"
+    value={30}
+    high={50}
+    valueText="30 of 100, within budget"
+  />
+  <Progress
+    kind="meter"
+    label="Budget"
+    value={60}
+    high={50}
+    valueText="60 of 100, over half"
+  />
   <Progress kind="meter" label="Budget" value={100} high={50} valueText="100 of 100, spent" />
-  <Progress kind="meter" label="Quota" value={8} low={10} size="sm" valueText="8 left, running out" />
+  <Progress
+    kind="meter"
+    label="Quota"
+    value={8}
+    low={10}
+    size="sm"
+    valueText="8 left, running out"
+  />
 </div>
 ```
 

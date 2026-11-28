@@ -2,14 +2,26 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'theme-gallery',
-  intent: 'A grid of theme cards, each a miniature app in the theme\'s own colours and radius, to pick a theme to preview.',
+  intent:
+    "A grid of theme cards, each a miniature app in the theme's own colours and radius, to pick a theme to preview.",
   roles: ['choice.single', 'collection.list'],
   alsoFits: ['input.pick'],
   placement: ['page', 'stage', 'overlay'],
-  keywords: ['themes', 'theme picker', 'skins', 'color schemes', 'presets', 'templates', 'style picker'],
+  keywords: [
+    'themes',
+    'theme picker',
+    'skins',
+    'color schemes',
+    'presets',
+    'templates',
+    'style picker',
+  ],
   pairs: ['input', 'segmented-control', 'dialog'],
   consider: [
-    { id: 'segmented-control', when: 'switching between two or three modes such as light and dark' },
+    {
+      id: 'segmented-control',
+      when: 'switching between two or three modes such as light and dark',
+    },
     { id: 'select', when: 'the themes need no visual preview' },
   ],
   guidance: [
@@ -47,7 +59,7 @@ export const entry: CatalogEntryInput = defineEntry({
     themeId: 'ThemeGalleryItem prop. Identity of the theme (the radio value).',
     name: 'ThemeGalleryItem prop. Theme name.',
     description: 'ThemeGalleryItem prop. One-line description.',
-    preview: 'ThemeGalleryItem prop. The theme\'s colors and button radius, as CSS values.',
+    preview: "ThemeGalleryItem prop. The theme's colors and button radius, as CSS values.",
     checked: 'ThemeGalleryItem prop. State hook for fixtures; normally derived from value.',
     variant: 'Card look (see variants).',
     radius: 'Card corner by radius token.',
@@ -55,11 +67,14 @@ export const entry: CatalogEntryInput = defineEntry({
     size: 'Grid gap: 6 / 8 / 12 / 16px for xs / sm / md / lg; the card size follows the column minimum.',
   },
   events: {
-    onValueChange: 'a different theme is picked (click, Space, Enter or an arrow key). It previews only; your code applies it.',
+    onValueChange:
+      'a different theme is picked (click, Space, Enter or an arrow key). It previews only; your code applies it.',
   },
   variants: {
-    variant: 'Card look, set on ThemeGallery for every card: outline = surface.base with a border.subtle hairline (the default); solid = surface.raised, no hairline; soft = neutral.well, no hairline; ghost = no fill, no hairline. Hover, checked and focus are the same in every variant.',
+    variant:
+      'Card look, set on ThemeGallery for every card: outline = surface.base with a border.subtle hairline (the default); solid = surface.raised, no hairline; soft = neutral.well, no hairline; ghost = no fill, no hairline. Hover, checked and focus are the same in every variant.',
     radius: 'Card corner; 2xl is the built-in radius.',
-    shadow: 'Card elevation at rest; none is the default (the hairline is the one depth cue); hover still raises the shadow to elevation 3.',
+    shadow:
+      'Card elevation at rest; none is the default (the hairline is the one depth cue); hover still raises the shadow to elevation 3.',
   },
 });

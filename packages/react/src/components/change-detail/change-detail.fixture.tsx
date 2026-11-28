@@ -1,11 +1,24 @@
 import { defined } from '../../lib/defined.ts';
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
-import { ChangeDetail, ChangeDetailItem, type ChangeDetailItemProps, type ChangeDetailProps } from './change-detail.tsx';
+import {
+  ChangeDetail,
+  ChangeDetailItem,
+  type ChangeDetailItemProps,
+  type ChangeDetailProps,
+} from './change-detail.tsx';
 
-const Changes = ({ kind, ...props }: Partial<ChangeDetailProps> & Pick<Partial<ChangeDetailItemProps>, 'kind'>) => (
+const Changes = ({
+  kind,
+  ...props
+}: Partial<ChangeDetailProps> & Pick<Partial<ChangeDetailItemProps>, 'kind'>) => (
   <ChangeDetail aria-label="Changes in this revision" {...props}>
     <ChangeDetailItem
-      {...defined({ kind })} path="Pro › fill" from="2B1D14" fromSwatch="#2b1d14" to="accent/solid" toSwatch="var(--cs-color-surface-inverse)"
+      {...defined({ kind })}
+      path="Pro › fill"
+      from="2B1D14"
+      fromSwatch="#2b1d14"
+      to="accent/solid"
+      toSwatch="var(--cs-color-surface-inverse)"
     />
     <ChangeDetailItem path="Cards › radius" from="12" to="20" />
     <ChangeDetailItem kind="add" path="Pro › Badge" to="Popular" />
@@ -15,8 +28,8 @@ const Changes = ({ kind, ...props }: Partial<ChangeDetailProps> & Pick<Partial<C
 
 export const fixture: Fixture = defineFixture({
   id: 'change-detail',
-  frame: children => <div className="w-800">{children}</div>,
-  render: props => <Changes {...props} />,
+  frame: (children) => <div className="w-800">{children}</div>,
+  render: (props) => <Changes {...props} />,
   examples: {
     'change-detail': () => <Changes />,
   },

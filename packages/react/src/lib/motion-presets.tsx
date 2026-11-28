@@ -338,7 +338,11 @@ export function PresenceItem(props: {
  * it cannot wrap them in `PresenceItem`). Same motion as `PresenceItem`: on enter the height opens from 0 while the row fades
  * in; on exit the height closes while it fades out. Returns a stop function. Reduced: enter does nothing and exit calls `onDone` at once
  */
-export function playRowPresence(el: HTMLElement, kind: 'enter' | 'exit', onDone?: () => void): () => void {
+export function playRowPresence(
+  el: HTMLElement,
+  kind: 'enter' | 'exit',
+  onDone?: () => void,
+): () => void {
   if (isMotionReduced() || typeof el.animate !== 'function') {
     onDone?.();
     return () => {};

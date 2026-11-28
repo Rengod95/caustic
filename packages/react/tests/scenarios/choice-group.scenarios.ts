@@ -16,9 +16,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          'starter',
-        ],
+        args: ['starter'],
       },
       {
         slot: 'item',
@@ -47,9 +45,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          'pro',
-        ],
+        args: ['pro'],
       },
     ],
   },
@@ -58,10 +54,7 @@ export const scenarios = [
     props: {
       layout: 'card',
       type: 'multiple',
-      defaultValue: [
-        'react',
-        'tokens',
-      ],
+      defaultValue: ['react', 'tokens'],
     },
     steps: [
       {
@@ -72,11 +65,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          [
-            'tokens',
-          ],
-        ],
+        args: [['tokens']],
       },
       {
         slot: 'item',
@@ -119,9 +108,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          'show',
-        ],
+        args: ['show'],
       },
       {
         slot: 'item',
@@ -150,9 +137,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          'hide',
-        ],
+        args: ['hide'],
       },
     ],
   },

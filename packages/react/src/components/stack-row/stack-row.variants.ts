@@ -1,5 +1,10 @@
 import { cva } from 'class-variance-authority';
-import { blockRadiusClass, shadowFlatClass, type BlockRadius, type Shadow } from '../../lib/common-props.ts';
+import {
+  blockRadiusClass,
+  shadowFlatClass,
+  type BlockRadius,
+  type Shadow,
+} from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type StackRowVariantAxes = {
@@ -19,14 +24,20 @@ export const stackRowVariants: VariantFn<StackRowVariantAxes> = cva(
   {
     variants: {
       variant: {
-        solid: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:bg-surface-raised',
+        solid:
+          'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:bg-surface-raised',
         soft: 'bg-surface-muted hover:bg-surface-muted',
         outline: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:bg-fill-hover',
         ghost: 'hover:bg-fill-hover',
       },
       radius: blockRadiusClass,
       shadow: shadowFlatClass,
-      size: { xs: 'h-control-lg', sm: 'h-field-compact-sm', md: 'h-field-compact-md', lg: 'h-field-compact-lg' },
+      size: {
+        xs: 'h-control-lg',
+        sm: 'h-field-compact-sm',
+        md: 'h-field-compact-md',
+        lg: 'h-field-compact-lg',
+      },
       // A row that acts as one target (it has an onClick, and is not disabled or readOnly) presses like a control.
       pressable: { true: 'press', false: '' },
     },
@@ -38,32 +49,52 @@ type StackRowLeadVariantAxes = { lead?: 'swatch' | 'icon' };
 
 // A hidden layer (data-state=hidden) takes the disabled colour (PROPOSAL A9): name, detail, meta and icon use
 // disabled-text and the meta no longer brightens. The swatch is user paint (content), so it only steps back to 64 %.
-export const stackRowLeadVariants: VariantFn<StackRowLeadVariantAxes> = cva('inline-flex shrink-0 transition-control', {
-  variants: {
-    lead: {
-      swatch: 'group-data-[state=hidden]/stack-row:opacity-64',
-      icon: 'size-control-xs place-items-center rounded-xs bg-fill-pressed text-text-secondary [&_svg]:size-icon-sm group-data-[state=hidden]/stack-row:text-text-disabled',
+export const stackRowLeadVariants: VariantFn<StackRowLeadVariantAxes> = cva(
+  'inline-flex shrink-0 transition-control',
+  {
+    variants: {
+      lead: {
+        swatch: 'group-data-[state=hidden]/stack-row:opacity-64',
+        icon: 'size-control-xs place-items-center rounded-xs bg-fill-pressed text-text-secondary [&_svg]:size-icon-sm group-data-[state=hidden]/stack-row:text-text-disabled',
+      },
     },
+    defaultVariants: { lead: 'swatch' },
   },
-  defaultVariants: { lead: 'swatch' },
-});
+);
 
 type StackRowLabelVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
-export const stackRowLabelVariants: VariantFn<StackRowLabelVariantAxes> = cva('transition-control flex min-w-0 items-baseline gap-6 overflow-hidden whitespace-nowrap font-normal text-text group-data-[state=hidden]/stack-row:text-text-disabled', {
-  variants: { size: { xs: 'text-caption', sm: 'text-small font-medium', md: 'text-small font-medium', lg: 'text-body font-medium' } },
-  defaultVariants: { size: 'md' },
-});
+export const stackRowLabelVariants: VariantFn<StackRowLabelVariantAxes> = cva(
+  'transition-control flex min-w-0 items-baseline gap-6 overflow-hidden whitespace-nowrap font-normal text-text group-data-[state=hidden]/stack-row:text-text-disabled',
+  {
+    variants: {
+      size: {
+        xs: 'text-caption',
+        sm: 'text-small font-medium',
+        md: 'text-small font-medium',
+        lg: 'text-body font-medium',
+      },
+    },
+    defaultVariants: { size: 'md' },
+  },
+);
 
 type StackRowTitleVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
-export const stackRowTitleVariants: VariantFn<StackRowTitleVariantAxes> =
-  cva('truncate font-normal text-text group-data-[state=hidden]/stack-row:text-text-disabled', {
-  variants: {
-    size: { xs: 'text-caption', sm: 'text-small font-medium', md: 'text-small font-medium', lg: 'text-body font-medium' },
+export const stackRowTitleVariants: VariantFn<StackRowTitleVariantAxes> = cva(
+  'truncate font-normal text-text group-data-[state=hidden]/stack-row:text-text-disabled',
+  {
+    variants: {
+      size: {
+        xs: 'text-caption',
+        sm: 'text-small font-medium',
+        md: 'text-small font-medium',
+        lg: 'text-body font-medium',
+      },
+    },
+    defaultVariants: { size: 'md' },
   },
-  defaultVariants: { size: 'md' },
-});
+);
 
 // Tabular figures so values like "24 px" do not shift from row to row (owner 2026-10-28, C).
 export const stackRowMetaVariants: StaticVariantFn = cva(
@@ -77,30 +108,37 @@ type StackRowControlVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
  * must be clearly smaller than the row). Row 32 (xs, sm) takes a 24 field, row 36 (md) a 28 field, row 40 (lg) a 32 field.
  * It applies to every Input and NumberField in the column; pass them the field size whose type matches (xs, xs, xs, sm).
  */
-export const stackRowControlVariants: VariantFn<StackRowControlVariantAxes> = cva('inline-flex items-center', {
-  variants: {
-    size: {
-      xs: '[&_[data-slot=input]]:h-control-sm [&_[data-slot=number-field]]:h-control-sm',
-      sm: '[&_[data-slot=input]]:h-control-sm [&_[data-slot=number-field]]:h-control-sm',
-      md: '[&_[data-slot=input]]:h-control-md [&_[data-slot=number-field]]:h-control-md',
-      lg: '[&_[data-slot=input]]:h-control-lg [&_[data-slot=number-field]]:h-control-lg',
+export const stackRowControlVariants: VariantFn<StackRowControlVariantAxes> = cva(
+  'inline-flex items-center',
+  {
+    variants: {
+      size: {
+        xs: '[&_[data-slot=input]]:h-control-sm [&_[data-slot=number-field]]:h-control-sm',
+        sm: '[&_[data-slot=input]]:h-control-sm [&_[data-slot=number-field]]:h-control-sm',
+        md: '[&_[data-slot=input]]:h-control-md [&_[data-slot=number-field]]:h-control-md',
+        lg: '[&_[data-slot=input]]:h-control-lg [&_[data-slot=number-field]]:h-control-lg',
+      },
     },
+    defaultVariants: { size: 'md' },
   },
-  defaultVariants: { size: 'md' },
-});
+);
 
 type StackRowActionsVariantAxes = { actions?: 'hover' | 'always'; pinned?: boolean };
 
 // A hidden layer pins the actions (pinned: always visible), so it can be shown again. A touch screen has no hover, so on a
 // coarse pointer the actions are always shown (owner 2026-10-28, B).
-export const stackRowActionsVariants: VariantFn<StackRowActionsVariantAxes> = cva('flex transition-control', {
-  variants: {
-    actions: {
-      hover: 'opacity-0 group-hover/stack-row:opacity-100 group-focus-within/stack-row:opacity-100 pointer-coarse:opacity-100',
-      always: 'opacity-100',
+export const stackRowActionsVariants: VariantFn<StackRowActionsVariantAxes> = cva(
+  'flex transition-control',
+  {
+    variants: {
+      actions: {
+        hover:
+          'opacity-0 group-hover/stack-row:opacity-100 group-focus-within/stack-row:opacity-100 pointer-coarse:opacity-100',
+        always: 'opacity-100',
+      },
+      // cn() in the component resolves the opacity conflict with the hover mode (last wins).
+      pinned: { true: 'opacity-100', false: '' },
     },
-    // cn() in the component resolves the opacity conflict with the hover mode (last wins).
-    pinned: { true: 'opacity-100', false: '' },
+    defaultVariants: { actions: 'hover', pinned: false },
   },
-  defaultVariants: { actions: 'hover', pinned: false },
-});
+);

@@ -33,7 +33,9 @@ The default value is marked with *.
 
 - `commitMode`: `'live' | 'release'`, default `live`. live: a typed value is clamped on Enter or blur. release: typed text is a draft that is reported and never clamped or dropped.
 - `containerClassName`: `string`. Class names for the outer group.
-- `containerProps`: `HTMLAttributes<HTMLElement> & { [key: `data-${string}`]: string | number | boolean | undefined }`. Attributes for the outer group.
+- `containerProps`: `| (HTMLAttributes<HTMLElement> & {
+        [key: `data-${string}`]: string | number | boolean | undefined;
+      })`. Attributes for the outer group.
 - `decrementLabel`: `string`, default `Decrease`. aria-label of the minus button. Pass a translated or specific text (for example "Zoom out").
 - `defaultValue`: `number | null`, default `null`. Uncontrolled initial value. An empty stepper starts stepping from min.
 - `disabled`: `boolean`, default `false`. Disables the input and the buttons: disabled fill, edge and text.
@@ -77,15 +79,29 @@ Sizes and states:
 ```tsx
 <div className="grid gap-16">
   <div className="flex flex-wrap items-end gap-16">
-    <Field label="Seats"><NumberStepper defaultValue={8} /></Field>
-    <Field label="Guests"><NumberStepper size="sm" min={1} max={12} defaultValue={1} /></Field>
-    <Field label="Rows"><NumberStepper size="lg" defaultValue={24} /></Field>
+    <Field label="Seats">
+      <NumberStepper defaultValue={8} />
+    </Field>
+    <Field label="Guests">
+      <NumberStepper size="sm" min={1} max={12} defaultValue={1} />
+    </Field>
+    <Field label="Rows">
+      <NumberStepper size="lg" defaultValue={24} />
+    </Field>
   </div>
   <div className="flex flex-wrap items-end gap-16">
-    <Field label="Retries" error="Use 5 or fewer."><NumberStepper defaultValue={9} /></Field>
-    <Field label="Rooms"><NumberStepper value={null} placeholder="Mixed" /></Field>
-    <Field label="Locked"><NumberStepper readOnly defaultValue={3} /></Field>
-    <Field label="Licenses"><NumberStepper disabled defaultValue={4} /></Field>
+    <Field label="Retries" error="Use 5 or fewer.">
+      <NumberStepper defaultValue={9} />
+    </Field>
+    <Field label="Rooms">
+      <NumberStepper value={null} placeholder="Mixed" />
+    </Field>
+    <Field label="Locked">
+      <NumberStepper readOnly defaultValue={3} />
+    </Field>
+    <Field label="Licenses">
+      <NumberStepper disabled defaultValue={4} />
+    </Field>
   </div>
 </div>
 ```
@@ -94,9 +110,15 @@ Step:
 
 ```tsx
 <div className="flex flex-wrap items-end gap-16">
-  <Field label="Pages (step 5)"><NumberStepper defaultValue={10} step={5} min={0} max={50} /></Field>
-  <Field label="Scale (step 0.1)"><NumberStepper defaultValue={1} step={0.1} min={0.1} max={3} /></Field>
-  <Field label="Ratio (step 0.25)"><NumberStepper defaultValue={1.5} step={0.25} min={0} max={4} /></Field>
+  <Field label="Pages (step 5)">
+    <NumberStepper defaultValue={10} step={5} min={0} max={50} />
+  </Field>
+  <Field label="Scale (step 0.1)">
+    <NumberStepper defaultValue={1} step={0.1} min={0.1} max={3} />
+  </Field>
+  <Field label="Ratio (step 0.25)">
+    <NumberStepper defaultValue={1.5} step={0.25} min={0} max={4} />
+  </Field>
 </div>
 ```
 

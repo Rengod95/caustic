@@ -2,11 +2,19 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'change-detail',
-  intent: 'List the changes in one revision: modified, added or deleted, on which layer or property, with the old and new values.',
+  intent:
+    'List the changes in one revision: modified, added or deleted, on which layer or property, with the old and new values.',
   roles: ['display.change'],
   alsoFits: ['agent.plan', 'collection.list'],
   placement: ['end', 'card', 'transcript', 'page'],
-  keywords: ['changelog', 'revision diff', 'version history', 'audit log', 'before after', 'what changed'],
+  keywords: [
+    'changelog',
+    'revision diff',
+    'version history',
+    'audit log',
+    'before after',
+    'what changed',
+  ],
   pairs: ['timeline', 'activity-tree', 'token-diff'],
   consider: [
     { id: 'token-diff', when: 'the change is a flat before and after list of token values' },
@@ -16,9 +24,7 @@ export const entry: CatalogEntryInput = defineEntry({
     'Values read as machine text; colour values can carry a small swatch so a change is seen at a glance.',
   ],
   category: 'inspector',
-  pointer: [
-    'read-only',
-  ],
+  pointer: ['read-only'],
   a11y: {
     labelRequired: false,
     notes: [
@@ -28,7 +34,8 @@ export const entry: CatalogEntryInput = defineEntry({
     ],
   },
   parts: {
-    ChangeDetailItem: 'One change: a label line and a values line. Give it an aria-label that states the whole change.',
+    ChangeDetailItem:
+      'One change: a label line and a values line. Give it an aria-label that states the whole change.',
   },
   props: {
     'aria-label': 'Accessible name of the list.',
@@ -44,7 +51,9 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     kind: 'Kind of change: modified, added, deleted.',
-    variant: 'Emphasis of the kind tags, in their kind colour: soft (default), solid, outline (border ring, no fill) or ghost (text only).',
-    radius: 'Corner radius of the list; none is its own (the list has no fill, so it shows only with an elevation).',
+    variant:
+      'Emphasis of the kind tags, in their kind colour: soft (default), solid, outline (border ring, no fill) or ghost (text only).',
+    radius:
+      'Corner radius of the list; none is its own (the list has no fill, so it shows only with an elevation).',
   },
 });

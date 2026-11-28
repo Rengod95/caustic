@@ -14,14 +14,38 @@ const Answers = (props: P) => (
 // ---- layout card
 const Plans = (props: P) => (
   <ChoiceGroup layout="card" aria-label="Plan" defaultValue="pro" {...props}>
-    <ChoiceGroupItem value="starter" title="Starter" description="1 editor, 3 projects" price="$0" priceUnit=" / month" />
-    <ChoiceGroupItem value="pro" title="Pro" description="Unlimited projects" price="$24" priceUnit=" / month" />
-    <ChoiceGroupItem value="team" title="Team" description="Roles & audit log" price="$64" priceUnit=" / month" />
+    <ChoiceGroupItem
+      value="starter"
+      title="Starter"
+      description="1 editor, 3 projects"
+      price="$0"
+      priceUnit=" / month"
+    />
+    <ChoiceGroupItem
+      value="pro"
+      title="Pro"
+      description="Unlimited projects"
+      price="$24"
+      priceUnit=" / month"
+    />
+    <ChoiceGroupItem
+      value="team"
+      title="Team"
+      description="Roles & audit log"
+      price="$64"
+      priceUnit=" / month"
+    />
   </ChoiceGroup>
 );
 
 const Targets = (props: P) => (
-  <ChoiceGroup layout="card" type="multiple" aria-label="Export targets" defaultValue={['react', 'tokens']} {...props}>
+  <ChoiceGroup
+    layout="card"
+    type="multiple"
+    aria-label="Export targets"
+    defaultValue={['react', 'tokens']}
+    {...props}
+  >
     <ChoiceGroupItem value="react" title="React" description="Components + Tailwind" />
     <ChoiceGroupItem value="swiftui" title="SwiftUI" description="Views + asset catalog" />
     <ChoiceGroupItem value="tokens" title="Tokens" description="DTCG JSON" />
@@ -32,10 +56,14 @@ export const fixture: Fixture = defineFixture({
   id: 'choice-group',
   // Cases: the default layout is answer (the expiry question in a 400px column, nothing chosen unless defaultValue says so);
   // layout card shows the plans, or the export targets for type="multiple".
-  render: props => {
+  render: (props) => {
     const p: P = props;
     if (p.layout === 'card') return p.type === 'multiple' ? <Targets {...p} /> : <Plans {...p} />;
-    return <div className="w-400"><Answers {...p} /></div>;
+    return (
+      <div className="w-400">
+        <Answers {...p} />
+      </div>
+    );
   },
   examples: {
     // The agent's question with two answers, the first chosen.

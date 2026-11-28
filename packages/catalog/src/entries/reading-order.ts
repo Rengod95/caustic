@@ -2,15 +2,22 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'reading-order',
-  intent: 'Show and reorder the order a screen reader reads the elements of a frame, flagging items read out of visual order.',
+  intent:
+    'Show and reorder the order a screen reader reads the elements of a frame, flagging items read out of visual order.',
   roles: ['collection.list'],
   alsoFits: ['feedback.inline', 'property.editor'],
   placement: ['end', 'inspector', 'card'],
-  keywords: ['accessibility', 'a11y', 'tab order', 'focus order', 'screen reader', 'dom order', 'reorder'],
-  pairs: ['policy-findings', 'badge'],
-  consider: [
-    { id: 'list', when: 'reordering a list that is not about reading order' },
+  keywords: [
+    'accessibility',
+    'a11y',
+    'tab order',
+    'focus order',
+    'screen reader',
+    'dom order',
+    'reorder',
   ],
+  pairs: ['policy-findings', 'badge'],
+  consider: [{ id: 'list', when: 'reordering a list that is not about reading order' }],
   guidance: [
     'It reports the new order; you store it and recompute which items read out of visual order.',
   ],
@@ -38,23 +45,29 @@ export const entry: CatalogEntryInput = defineEntry({
     ],
   },
   props: {
-    variant: 'Row emphasis, set on the list: ghost = no fill until hover (default); soft = muted rows; outline = a 1px border edge; solid = raised control rows with the control edge.',
+    variant:
+      'Row emphasis, set on the list: ghost = no fill until hover (default); soft = muted rows; outline = a 1px border edge; solid = raised control rows with the control edge.',
     radius: 'Row radius; unset keeps md.',
     size: 'Steps the row height and type: xs control-sm / ui-xs, sm control-md / ui-dense, md menu-item 30 / ui-dense, lg control-xl / ui.',
     order: 'Controlled order: the item ids from first to last.',
     defaultOrder: 'Uncontrolled initial order. Defaults to the order of the children.',
     'aria-label': 'Accessible name of the list.',
-    itemId: 'ReadingOrderItem prop. Stable identity (order array, announcements); rendered as data-item-id.',
+    itemId:
+      'ReadingOrderItem prop. Stable identity (order array, announcements); rendered as data-item-id.',
     children: 'ReadingOrderItem prop. Element description.',
-    warning: 'ReadingOrderItem prop. The element reads out of visual order: the index and badge use the warning tint.',
+    warning:
+      'ReadingOrderItem prop. The element reads out of visual order: the index and badge use the warning tint.',
     note: 'ReadingOrderItem prop. Badge text on a warning row.',
-    dragging: 'ReadingOrderItem prop. State hook for fixtures and tests: renders the picked-up look. Normally set internally.',
+    dragging:
+      'ReadingOrderItem prop. State hook for fixtures and tests: renders the picked-up look. Normally set internally.',
   },
   events: {
-    onReorder: 'an item is dropped at a new position (pointer drop or keyboard drop). from and to are zero-based; order is the full new order. Not called for a drop in place or a cancel.',
+    onReorder:
+      'an item is dropped at a new position (pointer drop or keyboard drop). from and to are zero-based; order is the full new order. Not called for a drop in place or a cancel.',
   },
   variants: {
-    variant: 'Row emphasis, set on the list: ghost = no fill until hover (default); soft = muted rows; outline = a 1px border edge; solid = raised control rows with the control edge.',
+    variant:
+      'Row emphasis, set on the list: ghost = no fill until hover (default); soft = muted rows; outline = a 1px border edge; solid = raised control rows with the control edge.',
     radius: 'Row radius; unset keeps md.',
   },
 });

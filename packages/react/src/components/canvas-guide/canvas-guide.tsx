@@ -24,7 +24,16 @@ export interface CanvasGuideProps extends Omit<ComponentProps<'div'>, 'children'
 
 /** A guide, measurement or snap mark drawn over the canvas. Decorative; the measured value is also in the inspector. */
 export function CanvasGuide({
-  kind = 'smart', orientation = 'horizontal', rect, variant, radius, size, children, className, style, ...props
+  kind = 'smart',
+  orientation = 'horizontal',
+  rect,
+  variant,
+  radius,
+  size,
+  children,
+  className,
+  style,
+  ...props
 }: CanvasGuideProps): JSX.Element {
   return (
     <div
@@ -36,7 +45,11 @@ export function CanvasGuide({
       style={overlayRectStyle(rect, style)}
       {...props}
     >
-      {kind === 'measure' && children !== null && children !== undefined &&<b data-slot="canvas-guide-label" className={canvasGuideLabelVariants()}>{children}</b>}
+      {kind === 'measure' && children !== null && children !== undefined && (
+        <b data-slot="canvas-guide-label" className={canvasGuideLabelVariants()}>
+          {children}
+        </b>
+      )}
     </div>
   );
 }

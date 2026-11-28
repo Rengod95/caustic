@@ -85,11 +85,36 @@ Prefix and suffix:
 ```tsx
 <div className="grid w-240 gap-6">
   <NumberField variant="solid" aria-label="Width" defaultValue={320} suffix="px" />
-  <NumberField variant="solid" aria-label="Opacity" defaultValue={64} min={0} max={100} suffix="%" />
+  <NumberField
+    variant="solid"
+    aria-label="Opacity"
+    defaultValue={64}
+    min={0}
+    max={100}
+    suffix="%"
+  />
   <NumberField variant="solid" aria-label="Price" defaultValue={12} prefix="$" />
-  <NumberField variant="solid" aria-label="Fill" defaultValue={80} prefix={<Droplet />} suffix="%" />
-  <NumberField variant="solid" aria-label="Rotation" label={<RotateCw />} defaultValue={0} suffix="°" />
-  <NumberField variant="solid" aria-label="Gap" label={<SquareDashed />} defaultValue={12} suffix="px" />
+  <NumberField
+    variant="solid"
+    aria-label="Fill"
+    defaultValue={80}
+    prefix={<Droplet />}
+    suffix="%"
+  />
+  <NumberField
+    variant="solid"
+    aria-label="Rotation"
+    label={<RotateCw />}
+    defaultValue={0}
+    suffix="°"
+  />
+  <NumberField
+    variant="solid"
+    aria-label="Gap"
+    label={<SquareDashed />}
+    defaultValue={12}
+    suffix="px"
+  />
 </div>
 ```
 
@@ -106,8 +131,11 @@ States:
     <NumberField label="LH" defaultValue={1.5} suffix={<X />} aria-label="Line height" />
   </div>
   <div className="flex items-center gap-6 text-caption text-text-secondary">
-    <Avatar name="Mina Kang" size="xs" />Radius is being edited by Mina in another window.
-    <Button variant="ghost" size="xs" className="ml-auto">Retry</Button>
+    <Avatar name="Mina Kang" size="xs" />
+    Radius is being edited by Mina in another window.
+    <Button variant="ghost" size="xs" className="ml-auto">
+      Retry
+    </Button>
   </div>
   <span className="text-caption text-danger-text">Height can’t be negative.</span>
 </>

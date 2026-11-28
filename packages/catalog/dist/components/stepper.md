@@ -77,8 +77,14 @@ const horizontal = [
 
 const vertical = [
   { label: 'Connect a provider', description: 'Provider connected.' },
-  { label: 'Pick a starting theme', description: 'Choose from 128 themes or generate one from a prompt.' },
-  { label: 'Describe your first screen', description: 'The agent drafts it; you review every change.' },
+  {
+    label: 'Pick a starting theme',
+    description: 'Choose from 128 themes or generate one from a prompt.',
+  },
+  {
+    label: 'Describe your first screen',
+    description: 'The agent drafts it; you review every change.',
+  },
 ];
 
 <>
@@ -99,16 +105,33 @@ const horizontal = [
 
 const vertical = [
   { label: 'Connect a provider', description: 'Provider connected.' },
-  { label: 'Pick a starting theme', description: 'Choose from 128 themes or generate one from a prompt.' },
-  { label: 'Describe your first screen', description: 'The agent drafts it; you review every change.' },
+  {
+    label: 'Pick a starting theme',
+    description: 'Choose from 128 themes or generate one from a prompt.',
+  },
+  {
+    label: 'Describe your first screen',
+    description: 'The agent drafts it; you review every change.',
+  },
 ];
 
 const sizes = ['xs', 'sm', 'md', 'lg'] as const;
 
 <div className="grid gap-24">
-  {sizes.map(size => <Stepper key={size} size={size} value={3} steps={horizontal} />)}
+  {sizes.map((size) => (
+    <Stepper key={size} size={size} value={3} steps={horizontal} />
+  ))}
   <div className="flex flex-wrap items-start gap-32">
-    {sizes.map(size => <Stepper key={size} size={size} orientation="vertical" value={2} steps={vertical.slice(0, 2)} className="w-240" />)}
+    {sizes.map((size) => (
+      <Stepper
+        key={size}
+        size={size}
+        orientation="vertical"
+        value={2}
+        steps={vertical.slice(0, 2)}
+        className="w-240"
+      />
+    ))}
   </div>
 </div>
 ```

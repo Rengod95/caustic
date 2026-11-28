@@ -11,7 +11,10 @@ import { run } from './run.ts';
 /** The catalog file the CLI reads: CAUSTIC_CATALOG, else the one @caustic/catalog ships. */
 export function catalogFile(): string | undefined {
   try {
-    return process.env.CAUSTIC_CATALOG ?? createRequire(import.meta.url).resolve('@caustic/catalog/catalog.json');
+    return (
+      process.env.CAUSTIC_CATALOG ??
+      createRequire(import.meta.url).resolve('@caustic/catalog/catalog.json')
+    );
   } catch {
     return undefined;
   }
@@ -24,7 +27,9 @@ type Found = { version: string; path: string; source: 'node_modules' | 'workspac
 function readJson(file: string): Record<string, unknown> | undefined {
   try {
     const v: unknown = JSON.parse(readFileSync(file, 'utf8'));
-    return typeof v === 'object' && v !== null && !Array.isArray(v) ? Object.fromEntries(Object.entries(v)) : undefined;
+    return typeof v === 'object' && v !== null && !Array.isArray(v)
+      ? Object.fromEntries(Object.entries(v))
+      : undefined;
   } catch {
     return undefined;
   }
@@ -43,9 +48,17 @@ function* ancestors(start: string): Generator<string> {
 
 function findPackage(name: string, cwd: string): Found | undefined {
   for (const dir of ancestors(cwd)) {
-    for (const [base, source] of [[join(dir, 'node_modules/@caustic', name), 'node_modules'], [join(dir, 'packages', name), 'workspace']] as const) {
+    for (const [base, source] of [
+      [join(dir, 'node_modules/@caustic', name), 'node_modules'],
+      [join(dir, 'packages', name), 'workspace'],
+    ] as const) {
       const version = versionOf(join(base, 'package.json'));
-      if (version && (source === 'node_modules' || readJson(join(base, 'package.json'))?.name === `@caustic/${name}`)) return { version, path: base, source };
+      if (
+        version &&
+        (source === 'node_modules' ||
+          readJson(join(base, 'package.json'))?.name === `@caustic/${name}`)
+      )
+        return { version, path: base, source };
     }
   }
   return undefined;
@@ -103,10 +116,27 @@ const SKILL_DIRS = ['.claude/skills/caustic', '.agents/skills/caustic', '.cursor
 export type Info = {
   cwd: string;
   cli: { version: string | undefined };
-  packages: Record<string, { installed: string; declared?: string; source: string; path: string } | null>;
-  catalog: { version: string; generatedFrom: string; components: number; roles: number; recipes: number; digest: string; path: string | undefined };
+  packages: Record<
+    string,
+    { installed: string; declared?: string; source: string; path: string } | null
+  >;
+  catalog: {
+    version: string;
+    generatedFrom: string;
+    components: number;
+    roles: number;
+    recipes: number;
+    digest: string;
+    path: string | undefined;
+  };
   tokens: { designVersion: string; name: string; package: string | null; semanticTokens: number };
-  skill: { path: string; version: string | null; digest: string; bundledDigest: string | null; upToDate: boolean | null } | null;
+  skill: {
+    path: string;
+    version: string | null;
+    digest: string;
+    bundledDigest: string | null;
+    upToDate: boolean | null;
+  } | null;
 };
 
 export function collectInfo(catalog: Catalog, catalogPath: string | undefined, cwd: string): Info {
@@ -114,20 +144,35 @@ export function collectInfo(catalog: Catalog, catalogPath: string | undefined, c
   for (const name of PACKAGES) {
     const found = findPackage(name, cwd);
     const range = declared(name, cwd);
-    packages[`@caustic/${name}`] = found ? { installed: found.version, ...(range ? { declared: range } : {}), source: found.source, path: relative(cwd, found.path) || '.' } : null;
+    packages[`@caustic/${name}`] = found
+      ? {
+          installed: found.version,
+          ...(range ? { declared: range } : {}),
+          source: found.source,
+          path: relative(cwd, found.path) || '.',
+        }
+      : null;
   }
   let skill: Info['skill'] = null;
   for (const dir of ancestors(cwd)) {
-    const hit = SKILL_DIRS.map(d => join(dir, d)).find(d => existsSync(join(d, 'SKILL.md')));
+    const hit = SKILL_DIRS.map((d) => join(dir, d)).find((d) => existsSync(join(d, 'SKILL.md')));
     if (!hit) continue;
     const bundled = bundledSkill();
     const digest = folderDigest(hit);
     const bundledDigest = bundled ? folderDigest(bundled) : null;
-    skill = { path: relative(cwd, hit) || '.', version: skillVersion(hit) ?? null, digest, bundledDigest, upToDate: bundledDigest === null ? null : bundledDigest === digest };
+    skill = {
+      path: relative(cwd, hit) || '.',
+      version: skillVersion(hit) ?? null,
+      digest,
+      bundledDigest,
+      upToDate: bundledDigest === null ? null : bundledDigest === digest,
+    };
     break;
   }
   const here = dirname(fileURLToPath(import.meta.url));
-  const cliPkg = [...ancestors(here)].map(d => join(d, 'package.json')).find(f => readJson(f)?.name === '@caustic/cli');
+  const cliPkg = [...ancestors(here)]
+    .map((d) => join(d, 'package.json'))
+    .find((f) => readJson(f)?.name === '@caustic/cli');
   return {
     cwd,
     cli: { version: cliPkg ? versionOf(cliPkg) : undefined },
@@ -138,20 +183,43 @@ export function collectInfo(catalog: Catalog, catalogPath: string | undefined, c
       components: Object.keys(catalog.components).length,
       roles: Object.keys(catalog.roles).length,
       recipes: Object.keys(catalog.recipes).length,
-      digest: catalogPath && existsSync(catalogPath) ? `sha256:${sha256(readFileSync(catalogPath))}` : 'unknown',
+      digest:
+        catalogPath && existsSync(catalogPath)
+          ? `sha256:${sha256(readFileSync(catalogPath))}`
+          : 'unknown',
       path: catalogPath,
     },
-    tokens: { designVersion: catalog.semantic?.version ?? 'unknown', name: catalog.semantic?.name ?? 'unknown', package: packages['@caustic/tokens']?.installed ?? null, semanticTokens: Object.keys(catalog.semantic?.tokens ?? {}).length },
+    tokens: {
+      designVersion: catalog.semantic?.version ?? 'unknown',
+      name: catalog.semantic?.name ?? 'unknown',
+      package: packages['@caustic/tokens']?.installed ?? null,
+      semanticTokens: Object.keys(catalog.semantic?.tokens ?? {}).length,
+    },
     skill,
   };
 }
 
 export function infoLines(i: Info): string[] {
   const lines = [`caustic ${i.cli.version ?? '(unknown version)'} in ${i.cwd}`, '', 'packages:'];
-  for (const [name, p] of Object.entries(i.packages)) lines.push(`  ${name.padEnd(17)} ${p ? `${p.installed}${p.declared ? ` (declared ${p.declared})` : ''}, ${p.source} ${p.path}` : 'not installed'}`);
-  lines.push('', `catalog: ${i.catalog.version}, ${i.catalog.components} components, ${i.catalog.roles} roles, ${i.catalog.recipes} recipes`, `  built from ${i.catalog.generatedFrom}`, `  digest ${i.catalog.digest.slice(0, 19)}`);
-  lines.push('', `tokens: ${i.tokens.name} ${i.tokens.designVersion}, ${i.tokens.semanticTokens} semantic tokens${i.tokens.package ? `, package ${i.tokens.package}` : ', package not installed'}`);
-  if (i.skill) lines.push('', `skill: ${i.skill.path}, ${i.skill.version ? `version ${i.skill.version}, ` : ''}digest sha256:${i.skill.digest.slice(0, 12)}${i.skill.upToDate === null ? '' : i.skill.upToDate ? ', matches the skill this CLI ships' : `, differs from the skill this CLI ships (${run('init --force')} updates it)`}`);
+  for (const [name, p] of Object.entries(i.packages))
+    lines.push(
+      `  ${name.padEnd(17)} ${p ? `${p.installed}${p.declared ? ` (declared ${p.declared})` : ''}, ${p.source} ${p.path}` : 'not installed'}`,
+    );
+  lines.push(
+    '',
+    `catalog: ${i.catalog.version}, ${i.catalog.components} components, ${i.catalog.roles} roles, ${i.catalog.recipes} recipes`,
+    `  built from ${i.catalog.generatedFrom}`,
+    `  digest ${i.catalog.digest.slice(0, 19)}`,
+  );
+  lines.push(
+    '',
+    `tokens: ${i.tokens.name} ${i.tokens.designVersion}, ${i.tokens.semanticTokens} semantic tokens${i.tokens.package ? `, package ${i.tokens.package}` : ', package not installed'}`,
+  );
+  if (i.skill)
+    lines.push(
+      '',
+      `skill: ${i.skill.path}, ${i.skill.version ? `version ${i.skill.version}, ` : ''}digest sha256:${i.skill.digest.slice(0, 12)}${i.skill.upToDate === null ? '' : i.skill.upToDate ? ', matches the skill this CLI ships' : `, differs from the skill this CLI ships (${run('init --force')} updates it)`}`,
+    );
   else lines.push('', `skill: not installed (${run('init')} installs it)`);
   lines.push('', `next: ${run('find "<need>"')}; ${run('list --tree')}`);
   return lines;

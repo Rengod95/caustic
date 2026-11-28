@@ -7,7 +7,7 @@ const axes: FontAxis[] = [
 ];
 export const fixture: Fixture = defineFixture({
   id: 'font-options',
-  render: props => <FontOptions cssFamily="Newsreader, serif" axes={axes} {...props} />,
+  render: (props) => <FontOptions cssFamily="Newsreader, serif" axes={axes} {...props} />,
   examples: {
     'variable-axes-and-opentype': () => <FontOptions cssFamily="Newsreader, serif" axes={axes} />,
   },

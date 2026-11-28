@@ -6,7 +6,10 @@ export type Json = Record<string, unknown>;
  * Calls `work` for each item in turn: the call for an item starts once the call for the item before has settled, so
  * effects on a shared page keep their order. Resolves to the results in item order; the first failure rejects.
  */
-export async function mapInSequence<T, R>(items: readonly T[], work: (item: T) => Promise<R>): Promise<R[]> {
+export async function mapInSequence<T, R>(
+  items: readonly T[],
+  work: (item: T) => Promise<R>,
+): Promise<R[]> {
   const results: R[] = [];
   await items.reduce(async (previous, item) => {
     await previous;
@@ -21,7 +24,9 @@ export function isRecord(value: unknown): value is Json {
 
 /** The string items of an array; anything else gives []. */
 export function stringArray(value: unknown): string[] {
-  return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === 'string')
+    : [];
 }
 
 /** The first line of an error's message, for a compact report. */

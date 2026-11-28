@@ -2,7 +2,8 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'angle-dial',
-  intent: 'Set a direction or rotation by dragging a needle around a small dial, next to an angle field.',
+  intent:
+    'Set a direction or rotation by dragging a needle around a small dial, next to an angle field.',
   roles: ['input.number', 'property.editor'],
   placement: ['inspector', 'inline'],
   keywords: ['rotation knob', 'angle picker', 'direction', 'knob', 'gradient angle', 'degrees'],
@@ -40,7 +41,8 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   props: {
     label: 'aria-label of the slider (e.g. "Angle"). Required; no built-in default.',
-    valueText: 'aria-valuetext (e.g. d => d + " degrees"). Without it the dial has no aria-valuetext.',
+    valueText:
+      'aria-valuetext (e.g. d => d + " degrees"). Without it the dial has no aria-valuetext.',
     value: 'Controlled angle in degrees, 0–359.',
     defaultValue: 'Uncontrolled initial angle.',
     step: 'Arrow step in degrees; Shift and PageUp / PageDown use 15 steps.',
@@ -54,7 +56,8 @@ export const entry: CatalogEntryInput = defineEntry({
     onValueCommit: 'the pointer is released or a key step ends',
   },
   variants: {
-    variant: 'The face: soft = neutral.well with the 1px border.default ring (with a tone, the tint of that tone); solid = an opaque surface (surface.base, or the tone soft); outline = a 1px tone border, no fill; ghost = no face, the needle alone.',
+    variant:
+      'The face: soft = neutral.well with the 1px border.default ring (with a tone, the tint of that tone); solid = an opaque surface (surface.base, or the tone soft); outline = a 1px tone border, no fill; ghost = no face, the needle alone.',
     radius: 'Face radius; default full (the circle).',
   },
 });

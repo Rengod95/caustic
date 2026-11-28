@@ -1,7 +1,14 @@
 'use client';
 import { Check, CircleAlert, Info, TriangleAlert, X } from '../../icons/index.ts';
 import {
-  useEffect, useLayoutEffect, useRef, useSyncExternalStore, type ComponentProps, type KeyboardEvent, type PointerEvent, type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useSyncExternalStore,
+  type ComponentProps,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
   type JSX,
 } from 'react';
 import { useFlip } from '../../hooks/use-flip.ts';
@@ -9,7 +16,13 @@ import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
-import { toastMain, toastMark, toastVariants, toastViewport, type ToastTone } from './toast.variants.ts';
+import {
+  toastMain,
+  toastMark,
+  toastVariants,
+  toastViewport,
+  type ToastTone,
+} from './toast.variants.ts';
 import { getServerSnapshot, getSnapshot, subscribe, toast } from './toast.store.ts';
 import { DismissTimer } from './toast.timer.ts';
 
@@ -61,15 +74,39 @@ export function toastDuration(tone: ToastTone, hasAction: boolean): number {
 
 /** Transient confirmation on a raised panel. Rises in (gentle), auto-dismisses, pauses while the pointer moves over it or focus is inside. A failure (tone danger) stays until dismissed. */
 export function Toast({
-  tone, variant, radius, shadow, size, iconAlign, title, description, actionLabel, action, dismissLabel, statusLabel, duration: durationProp, inline = false, onAction, onDismiss, className, onKeyDown, onPointerMove, onPointerLeave, ...props
+  tone,
+  variant,
+  radius,
+  shadow,
+  size,
+  iconAlign,
+  title,
+  description,
+  actionLabel,
+  action,
+  dismissLabel,
+  statusLabel,
+  duration: durationProp,
+  inline = false,
+  onAction,
+  onDismiss,
+  className,
+  onKeyDown,
+  onPointerMove,
+  onPointerLeave,
+  ...props
 }: ToastProps): JSX.Element {
   const t = tone ?? 'success';
   const z = size ?? 'md';
-  const hasAction = (actionLabel !== null && actionLabel !== undefined) || (action !== null && action !== undefined);
+  const hasAction =
+    (actionLabel !== null && actionLabel !== undefined) ||
+    (action !== null && action !== undefined);
   const duration = durationProp ?? toastDuration(t, hasAction);
   // The countdown calls the latest onDismiss; a parent that re-renders with a new function does not restart it.
   const dismissRef = useRef(onDismiss);
-  useLayoutEffect(() => { dismissRef.current = onDismiss; });
+  useLayoutEffect(() => {
+    dismissRef.current = onDismiss;
+  });
   const timer = useRef<DismissTimer | null>(null);
   // Whether the pointer or focus holds the countdown. A countdown that starts while it is held stays paused until release.
   const holdRef = useRef(false);
@@ -79,7 +116,10 @@ export function Toast({
     const clock = new DismissTimer(duration, () => dismissRef.current?.());
     timer.current = clock;
     if (!holdRef.current) clock.start();
-    return () => { clock.stop(); timer.current = null; };
+    return () => {
+      clock.stop();
+      timer.current = null;
+    };
   }, [armed, duration]);
   // Pointer movement over the toast or focus inside pauses the countdown; leaving resumes it with the time that was left.
   // Only real movement counts: a toast that appears under a resting pointer gets a pointerenter (and Chrome may send a
@@ -87,7 +127,8 @@ export function Toast({
   // pointer did not move.
   const setHold = (on: boolean) => {
     holdRef.current = on;
-    if (on) timer.current?.pause(); else timer.current?.start();
+    if (on) timer.current?.pause();
+    else timer.current?.start();
   };
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(e);
@@ -95,26 +136,97 @@ export function Toast({
   };
   return (
     <div
-      role={t === 'danger' ? 'alert' : 'status'} tabIndex={-1} data-slot="toast" data-tone={t}
-      className={cn(toastVariants({ variant, tone: t, action: hasAction || (dismissLabel !== null && dismissLabel !== undefined), size: z, radius, shadow }), className)}
-      onPointerMove={(e: PointerEvent<HTMLDivElement>) => { onPointerMove?.(e); if (e.movementX !== 0 || e.movementY !== 0) setHold(true); }}
-      onPointerLeave={(e: PointerEvent<HTMLDivElement>) => { onPointerLeave?.(e); setHold(false); }}
-      onFocus={() => setHold(true)} onBlur={() => setHold(false)}
-      onKeyDown={handleKeyDown} {...props}
+      role={t === 'danger' ? 'alert' : 'status'}
+      tabIndex={-1}
+      data-slot="toast"
+      data-tone={t}
+      className={cn(
+        toastVariants({
+          variant,
+          tone: t,
+          action: hasAction || (dismissLabel !== null && dismissLabel !== undefined),
+          size: z,
+          radius,
+          shadow,
+        }),
+        className,
+      )}
+      onPointerMove={(e: PointerEvent<HTMLDivElement>) => {
+        onPointerMove?.(e);
+        if (e.movementX !== 0 || e.movementY !== 0) setHold(true);
+      }}
+      onPointerLeave={(e: PointerEvent<HTMLDivElement>) => {
+        onPointerLeave?.(e);
+        setHold(false);
+      }}
+      onFocus={() => setHold(true)}
+      onBlur={() => setHold(false)}
+      onKeyDown={handleKeyDown}
+      {...props}
     >
       <div data-slot="toast-main" className={toastMain({ size: z })}>
-        {t === 'neutral'
-          ? null
-          : <span data-slot="toast-icon" aria-hidden="true" className={toastMark({ tone: t, align: iconAlign ?? 'start', size: z })}>{glyph[t]}</span>}
-        <div data-slot="toast-title" className={cn(t === 'neutral' ? 'col-span-full' : 'col-start-2', z === 'lg' ? 'text-body font-medium' : z === 'xs' ? 'text-small font-medium' : 'text-body font-medium', 'text-text')}>{statusLabel !== null && statusLabel !== undefined && <span className="sr-only">{statusLabel}: </span>}{title}</div>
-        {description !== null && description !== undefined && <div data-slot="toast-description" className={cn(t === 'neutral' ? 'col-span-full' : 'col-start-2', 'text-small font-normal', t === 'danger' ? 'text-danger-text' : 'text-text-secondary')}>{description}</div>}
+        {t === 'neutral' ? null : (
+          <span
+            data-slot="toast-icon"
+            aria-hidden="true"
+            className={toastMark({ tone: t, align: iconAlign ?? 'start', size: z })}
+          >
+            {glyph[t]}
+          </span>
+        )}
+        <div
+          data-slot="toast-title"
+          className={cn(
+            t === 'neutral' ? 'col-span-full' : 'col-start-2',
+            z === 'lg'
+              ? 'text-body font-medium'
+              : z === 'xs'
+                ? 'text-small font-medium'
+                : 'text-body font-medium',
+            'text-text',
+          )}
+        >
+          {statusLabel !== null && statusLabel !== undefined && (
+            <span className="sr-only">{statusLabel}: </span>
+          )}
+          {title}
+        </div>
+        {description !== null && description !== undefined && (
+          <div
+            data-slot="toast-description"
+            className={cn(
+              t === 'neutral' ? 'col-span-full' : 'col-start-2',
+              'text-small font-normal',
+              t === 'danger' ? 'text-danger-text' : 'text-text-secondary',
+            )}
+          >
+            {description}
+          </div>
+        )}
       </div>
-      {action !== null && action !== undefined && <div data-slot="toast-action" className="flex flex-none items-center">{action}</div>}
-      {(action === null || action === undefined) && actionLabel !== null && actionLabel !== undefined && (
-        <Button data-slot="toast-action" size="xs" variant="ghost" onClick={() => onAction?.()}>{actionLabel}</Button>
+      {action !== null && action !== undefined && (
+        <div data-slot="toast-action" className="flex flex-none items-center">
+          {action}
+        </div>
       )}
+      {(action === null || action === undefined) &&
+        actionLabel !== null &&
+        actionLabel !== undefined && (
+          <Button data-slot="toast-action" size="xs" variant="ghost" onClick={() => onAction?.()}>
+            {actionLabel}
+          </Button>
+        )}
       {dismissLabel !== null && dismissLabel !== undefined && (
-        <IconButton data-slot="toast-close" size="xs" variant="ghost" label={dismissLabel} className={hasAction ? '-ms-4' : undefined} onClick={() => onDismiss?.()}><X /></IconButton>
+        <IconButton
+          data-slot="toast-close"
+          size="xs"
+          variant="ghost"
+          label={dismissLabel}
+          className={hasAction ? '-ms-4' : undefined}
+          onClick={() => onDismiss?.()}
+        >
+          <X />
+        </IconButton>
       )}
     </div>
   );
@@ -132,7 +244,16 @@ export interface ToasterProps extends ToastViewportProps {
 
 /** The fixed region that stacks toasts at the bottom end: a polite live region named by `label`. */
 export function ToastViewport({ label, className, ...props }: ToastViewportProps): JSX.Element {
-  return <div role="region" aria-label={label} aria-live="polite" data-slot="toast-viewport" className={cn(toastViewport(), className)} {...props} />;
+  return (
+    <div
+      role="region"
+      aria-label={label}
+      aria-live="polite"
+      data-slot="toast-viewport"
+      className={cn(toastViewport(), className)}
+      {...props}
+    />
+  );
 }
 
 /** Mount once near the app root; toast() feeds it. Newest at the bottom, at most `max` open; a new or removed toast slides the others to their new place (useFlip). */
@@ -141,9 +262,9 @@ export function Toaster({ max = 3, ...props }: ToasterProps): JSX.Element {
   const region = useRef<HTMLDivElement>(null);
   // Over the limit: close the oldest open toast that is not a failure (a failure stays until it is dismissed).
   useEffect(() => {
-    const open = items.filter(i => i.open);
+    const open = items.filter((i) => i.open);
     if (open.length <= max) return;
-    const oldest = open.find(i => i.tone !== 'danger');
+    const oldest = open.find((i) => i.tone !== 'danger');
     if (oldest) toast.dismiss(oldest.id);
   }, [items, max]);
   // A closing toast stays in its place until its exit has played: it is left out, so its exit translate is not read as movement.
@@ -151,7 +272,13 @@ export function Toaster({ max = 3, ...props }: ToasterProps): JSX.Element {
   return (
     <ToastViewport ref={region} {...props}>
       {items.map(({ id, open, ...item }) => (
-        <Toast key={id} data-toast-id={id} data-state={open ? 'open' : 'closed'} {...item} onDismiss={() => toast.dismiss(id)} />
+        <Toast
+          key={id}
+          data-toast-id={id}
+          data-state={open ? 'open' : 'closed'}
+          {...item}
+          onDismiss={() => toast.dismiss(id)}
+        />
       ))}
     </ToastViewport>
   );

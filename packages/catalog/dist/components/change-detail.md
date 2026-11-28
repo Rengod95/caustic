@@ -54,10 +54,18 @@ On `ChangeDetailItem`:
 Change detail:
 
 ```tsx
-const Changes = ({ kind, ...props }: Partial<ChangeDetailProps> & Pick<Partial<ChangeDetailItemProps>, 'kind'>) => (
+const Changes = ({
+  kind,
+  ...props
+}: Partial<ChangeDetailProps> & Pick<Partial<ChangeDetailItemProps>, 'kind'>) => (
   <ChangeDetail aria-label="Changes in this revision" {...props}>
     <ChangeDetailItem
-      {...defined({ kind })} path="Pro › fill" from="2B1D14" fromSwatch="#2b1d14" to="accent/solid" toSwatch="var(--cs-color-surface-inverse)"
+      {...defined({ kind })}
+      path="Pro › fill"
+      from="2B1D14"
+      fromSwatch="#2b1d14"
+      to="accent/solid"
+      toSwatch="var(--cs-color-surface-inverse)"
     />
     <ChangeDetailItem path="Cards › radius" from="12" to="20" />
     <ChangeDetailItem kind="add" path="Pro › Badge" to="Popular" />

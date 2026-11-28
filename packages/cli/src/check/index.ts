@@ -11,52 +11,107 @@ import { findStyles, loadTheme, type Theme } from './theme.ts';
 import { defined } from './text.ts';
 import { run as npx } from '../run.ts';
 
-export type CheckOptions = { rules?: string[]; json?: boolean; github?: boolean; advisory?: boolean; listRules?: boolean; cwd: string };
+export type CheckOptions = {
+  rules?: string[];
+  json?: boolean;
+  github?: boolean;
+  advisory?: boolean;
+  listRules?: boolean;
+  cwd: string;
+};
 
-export type Finding = { rule: RuleId; severity: Severity; file: string; line: number; column: number; snippet: string; message: string; fix: string; docs: string };
-export type CheckSummary = { files: number; errors: number; warnings: number; advisory: number; suppressed: number };
+export type Finding = {
+  rule: RuleId;
+  severity: Severity;
+  file: string;
+  line: number;
+  column: number;
+  snippet: string;
+  message: string;
+  fix: string;
+  docs: string;
+};
+export type CheckSummary = {
+  files: number;
+  errors: number;
+  warnings: number;
+  advisory: number;
+  suppressed: number;
+};
 
 export { rules } from './rules.ts';
 
 const EXTENSIONS = /\.(tsx|jsx|ts|js|mjs|cjs|mts|cts)$/;
-const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', '.git', '.next', 'out', 'coverage', '.turbo', '.vercel']);
+const SKIP_DIRS = new Set([
+  'node_modules',
+  'dist',
+  'build',
+  '.git',
+  '.next',
+  'out',
+  'coverage',
+  '.turbo',
+  '.vercel',
+]);
 
 export class InputError extends Error {}
 
 /** The message of a caught value. A throw that is not an Error has no message, so its string form is shown. */
 const errorMessage = (e: unknown): string => (e instanceof Error ? e.message : String(e));
 const escapeRegExp = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const isStringArray = (v: unknown): v is string[] => Array.isArray(v) && v.every(x => typeof x === 'string');
+const isStringArray = (v: unknown): v is string[] =>
+  Array.isArray(v) && v.every((x) => typeof x === 'string');
 const plural = (n: number, w: string): string => `${n} ${w}${n === 1 ? '' : 's'}`;
 /** Escapes a GitHub annotation message: %, CR and LF. */
-const escapeAnnotation = (s: string): string => s.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+const escapeAnnotation = (s: string): string =>
+  s.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
 
-export async function check(files: string[], opts: CheckOptions, catalog: Catalog): Promise<number> {
+export async function check(
+  files: string[],
+  opts: CheckOptions,
+  catalog: Catalog,
+): Promise<number> {
   if (opts.listRules) return listRules(opts.json);
   try {
     const result = await run(files, opts, catalog);
     emit(result.findings, result.summary, opts);
     return result.summary.errors > 0 ? 1 : 0;
   } catch (e) {
-    if (e instanceof InputError) { process.stderr.write(`caustic check: ${e.message}\n`); return 2; }
+    if (e instanceof InputError) {
+      process.stderr.write(`caustic check: ${e.message}\n`);
+      return 2;
+    }
     throw e;
   }
 }
 
 /** The analysis without output, for tests and other callers. Throws InputError for exit-2 conditions. */
-export async function run(files: string[], opts: CheckOptions, catalog: Catalog): Promise<{ findings: Finding[]; summary: CheckSummary }> {
-  if (!catalog || typeof catalog.components !== 'object' || !Object.keys(catalog.components).length) throw new InputError('the catalog has no components (run `pnpm catalog`).');
+export async function run(
+  files: string[],
+  opts: CheckOptions,
+  catalog: Catalog,
+): Promise<{ findings: Finding[]; summary: CheckSummary }> {
+  if (!catalog || typeof catalog.components !== 'object' || !Object.keys(catalog.components).length)
+    throw new InputError('the catalog has no components (run `pnpm catalog`).');
   const selected = selectRules(opts.rules);
   const config = readConfig(opts.cwd);
   for (const r of config.ignoreRules) if (isRuleId(r)) selected.delete(r);
-  if (!files.length) throw new InputError(`no files given. Usage: ${npx('check <files or directories…>')}`);
+  if (!files.length)
+    throw new InputError(`no files given. Usage: ${npx('check <files or directories…>')}`);
 
-  const paths = collect(files, opts.cwd).filter(f => !config.ignore(relPath(opts.cwd, f)));
+  const paths = collect(files, opts.cwd).filter((f) => !config.ignore(relPath(opts.cwd, f)));
   let theme: Theme | undefined;
   if (selected.has('token-unknown-class')) {
     const styles = findStyles(opts.cwd);
-    if (!styles) throw new InputError('cannot find @caustic/react/styles.css to compile classes against (install @caustic/react, or pass --rules without token-unknown-class).');
-    try { theme = await loadTheme(styles); } catch (e) { throw new InputError(`cannot compile the Caustic theme from ${styles}: ${errorMessage(e)}`); }
+    if (!styles)
+      throw new InputError(
+        'cannot find @caustic/react/styles.css to compile classes against (install @caustic/react, or pass --rules without token-unknown-class).',
+      );
+    try {
+      theme = await loadTheme(styles);
+    } catch (e) {
+      throw new InputError(`cannot compile the Caustic theme from ${styles}: ${errorMessage(e)}`);
+    }
   }
 
   const idx = indexCatalog(catalog);
@@ -65,37 +120,68 @@ export async function run(files: string[], opts: CheckOptions, catalog: Catalog)
   let suppressed = 0;
   for (const file of paths) {
     let text: string;
-    try { text = readFileSync(file, 'utf8'); } catch (e) { throw new InputError(`cannot read ${file}: ${errorMessage(e)}`); }
+    try {
+      text = readFileSync(file, 'utf8');
+    } catch (e) {
+      throw new InputError(`cannot read ${file}: ${errorMessage(e)}`);
+    }
     const rel = relPath(opts.cwd, file);
     const lines = text.split('\n');
     for (const f of analyzeFile(file, text, idx, theme, selected, copied)) {
       const s = suppression(lines, f);
-      if (s === 'ok') { suppressed++; continue; }
-      const extra = s === 'no-reason' ? ' (the caustic-disable-next-line above has no reason, so it does not apply: add ": why")' : '';
+      if (s === 'ok') {
+        suppressed++;
+        continue;
+      }
+      const extra =
+        s === 'no-reason'
+          ? ' (the caustic-disable-next-line above has no reason, so it does not apply: add ": why")'
+          : '';
       findings.push({ ...f, message: f.message + extra, file: rel, docs: docsFor(f.rule) });
     }
   }
   findings.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line || a.column - b.column);
-  const count = (s: Severity) => findings.filter(f => f.severity === s).length;
-  const summary: CheckSummary = { files: paths.length, errors: count('error'), warnings: count('warning'), advisory: count('advisory'), suppressed };
-  return { findings: opts.advisory ? findings : findings.filter(f => f.severity !== 'advisory'), summary };
+  const count = (s: Severity) => findings.filter((f) => f.severity === s).length;
+  const summary: CheckSummary = {
+    files: paths.length,
+    errors: count('error'),
+    warnings: count('warning'),
+    advisory: count('advisory'),
+    suppressed,
+  };
+  return {
+    findings: opts.advisory ? findings : findings.filter((f) => f.severity !== 'advisory'),
+    summary,
+  };
 }
 
 /** Components copied by `caustic add` are imported from `<alias>/components/<id>` or a relative path ending in `<dir>/components/<id>`; they count as Caustic imports. */
 function copiedModules(cwd: string): RegExp | undefined {
   let config;
-  try { config = readCausticJson(cwd); } catch { return undefined; }
+  try {
+    config = readCausticJson(cwd);
+  } catch {
+    return undefined;
+  }
   const tail = `components/[a-z0-9-]+(?:/index)?$`;
-  const parts = [`(?:\\.{1,2}/)+(?:[^'"]*/)?${escapeRegExp(config.dir.split('/').pop() ?? config.dir)}/${tail}`];
+  const parts = [
+    `(?:\\.{1,2}/)+(?:[^'"]*/)?${escapeRegExp(config.dir.split('/').pop() ?? config.dir)}/${tail}`,
+  ];
   if (config.alias) parts.push(`${escapeRegExp(config.alias)}/${tail}`);
   return new RegExp(`^(?:${parts.join('|')})`);
 }
 
 function selectRules(list: string[] | undefined): Set<RuleId> {
-  const ids = (list ?? []).flatMap(r => r.split(',')).map(r => r.trim()).filter(Boolean);
+  const ids = (list ?? [])
+    .flatMap((r) => r.split(','))
+    .map((r) => r.trim())
+    .filter(Boolean);
   if (!ids.length) return new Set(ruleIds);
-  const unknown = ids.filter(r => !isRuleId(r));
-  if (unknown.length) throw new InputError(`unknown rule ${unknown.join(', ')}. Run \`${npx('check --list-rules')}\`.`);
+  const unknown = ids.filter((r) => !isRuleId(r));
+  if (unknown.length)
+    throw new InputError(
+      `unknown rule ${unknown.join(', ')}. Run \`${npx('check --list-rules')}\`.`,
+    );
   return new Set(ids.filter(isRuleId));
 }
 
@@ -105,8 +191,10 @@ function collect(inputs: string[], cwd: string): string[] {
   const out = new Set<string>();
   const walk = (dir: string) => {
     for (const ent of readdirSync(dir, { withFileTypes: true })) {
-      if (ent.isDirectory()) { if (!SKIP_DIRS.has(ent.name) && !ent.name.startsWith('.')) walk(join(dir, ent.name)); }
-      else if (EXTENSIONS.test(ent.name) && !/\.d\.[mc]?ts$/.test(ent.name)) out.add(join(dir, ent.name));
+      if (ent.isDirectory()) {
+        if (!SKIP_DIRS.has(ent.name) && !ent.name.startsWith('.')) walk(join(dir, ent.name));
+      } else if (EXTENSIONS.test(ent.name) && !/\.d\.[mc]?ts$/.test(ent.name))
+        out.add(join(dir, ent.name));
     }
   };
   for (const input of inputs) {
@@ -124,17 +212,23 @@ function readConfig(cwd: string): { ignoreRules: string[]; ignore: (rel: string)
   const file = join(cwd, '.caustic', 'config.json');
   if (!existsSync(file)) return { ignoreRules: [], ignore: () => false };
   let cfg: { ignoreRules?: unknown; ignoreFiles?: unknown };
-  try { cfg = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { throw new InputError(`.caustic/config.json is not valid JSON: ${errorMessage(e)}`); }
+  try {
+    cfg = JSON.parse(readFileSync(file, 'utf8'));
+  } catch (e) {
+    throw new InputError(`.caustic/config.json is not valid JSON: ${errorMessage(e)}`);
+  }
   const strings = (v: unknown, key: string): string[] => {
     if (v === undefined) return [];
-    if (!isStringArray(v)) throw new InputError(`.caustic/config.json: ${key} must be an array of strings.`);
+    if (!isStringArray(v))
+      throw new InputError(`.caustic/config.json: ${key} must be an array of strings.`);
     return v;
   };
   const ignoreRules = strings(cfg.ignoreRules, 'ignoreRules');
-  const unknown = ignoreRules.filter(r => !isRuleId(r));
-  if (unknown.length) throw new InputError(`.caustic/config.json: unknown rule ${unknown.join(', ')}.`);
+  const unknown = ignoreRules.filter((r) => !isRuleId(r));
+  if (unknown.length)
+    throw new InputError(`.caustic/config.json: unknown rule ${unknown.join(', ')}.`);
   const globs = strings(cfg.ignoreFiles, 'ignoreFiles').map(globToRegExp);
-  return { ignoreRules, ignore: rel => globs.some(g => g.test(rel)) };
+  return { ignoreRules, ignore: (rel) => globs.some((g) => g.test(rel)) };
 }
 
 /** Minimal glob: ** any path, * any name part, ? one character; a pattern without a slash matches a name anywhere. */
@@ -157,7 +251,8 @@ export function globToRegExp(glob: string): RegExp {
 
 // ---- suppression: // caustic-disable-next-line rule-a, rule-b: reason ----
 
-const DISABLE = /caustic-disable-next-line\s+([a-z0-9-]+(?:\s*,\s*[a-z0-9-]+)*)\s*(?::\s*(.*?))?\s*(?:\*\/\s*\}?)?\s*$/;
+const DISABLE =
+  /caustic-disable-next-line\s+([a-z0-9-]+(?:\s*,\s*[a-z0-9-]+)*)\s*(?::\s*(.*?))?\s*(?:\*\/\s*\}?)?\s*$/;
 
 function suppression(lines: string[], f: RawFinding): 'ok' | 'no-reason' | 'none' {
   // The comment sits on the line above the finding; other comment lines in between are skipped.
@@ -165,7 +260,9 @@ function suppression(lines: string[], f: RawFinding): 'ok' | 'no-reason' | 'none
     const line = defined(lines[i], 'a source line above a finding');
     const m = line.match(DISABLE);
     if (m) {
-      const listed = defined(m[1], 'rule list of a suppression comment').split(',').map(s => s.trim());
+      const listed = defined(m[1], 'rule list of a suppression comment')
+        .split(',')
+        .map((s) => s.trim());
       if (!listed.includes(f.rule)) continue;
       return m[2] && m[2].trim() ? 'ok' : 'no-reason';
     }
@@ -183,30 +280,48 @@ function emit(findings: Finding[], summary: CheckSummary, opts: CheckOptions) {
   }
   if (opts.github) {
     const level = { error: 'error', warning: 'warning', advisory: 'notice' } as const;
-    for (const f of findings) process.stdout.write(`::${level[f.severity]} file=${f.file},line=${f.line},col=${f.column}::${escapeAnnotation(`[${f.rule}] ${f.message} ${f.fix}`)}\n`);
+    for (const f of findings)
+      process.stdout.write(
+        `::${level[f.severity]} file=${f.file},line=${f.line},col=${f.column}::${escapeAnnotation(`[${f.rule}] ${f.message} ${f.fix}`)}\n`,
+      );
   }
   const out: string[] = [];
   let file = '';
   for (const f of findings) {
-    if (f.file !== file) { if (file) out.push(''); out.push(f.file); file = f.file; }
+    if (f.file !== file) {
+      if (file) out.push('');
+      out.push(f.file);
+      file = f.file;
+    }
     const tag = f.severity === 'error' ? '' : ` (${f.severity})`;
     out.push(`  line ${f.line}: [${f.rule}]${tag} ${f.snippet}`);
     out.push(`    ${f.message}`);
     out.push(`    → ${f.fix}`);
   }
   if (findings.length) out.push('');
-  const adv = opts.advisory ? `, ${summary.advisory} advisory` : summary.advisory ? `, ${summary.advisory} advisory hidden (--advisory)` : '';
+  const adv = opts.advisory
+    ? `, ${summary.advisory} advisory`
+    : summary.advisory
+      ? `, ${summary.advisory} advisory hidden (--advisory)`
+      : '';
   const sup = summary.suppressed ? `, ${summary.suppressed} suppressed` : '';
-  out.push(`${plural(summary.errors, 'error')}, ${plural(summary.warnings, 'warning')}${adv}${sup} in ${plural(summary.files, 'file')}`);
+  out.push(
+    `${plural(summary.errors, 'error')}, ${plural(summary.warnings, 'warning')}${adv}${sup} in ${plural(summary.files, 'file')}`,
+  );
   process.stderr.write(out.join('\n') + '\n');
 }
 
 function listRules(json: boolean | undefined): number {
   if (json) {
-    process.stdout.write(JSON.stringify({ rules: rules.map(r => ({ ...r, docs: docsFor(r.id) })) }, null, 2) + '\n');
+    process.stdout.write(
+      JSON.stringify({ rules: rules.map((r) => ({ ...r, docs: docsFor(r.id) })) }, null, 2) + '\n',
+    );
     return 0;
   }
-  const w = Math.max(...rules.map(r => r.id.length));
-  process.stdout.write(rules.map(r => `${r.id.padEnd(w)}  ${r.severity.padEnd(8)}  ${r.description}`).join('\n') + '\n');
+  const w = Math.max(...rules.map((r) => r.id.length));
+  process.stdout.write(
+    rules.map((r) => `${r.id.padEnd(w)}  ${r.severity.padEnd(8)}  ${r.description}`).join('\n') +
+      '\n',
+  );
   return 0;
 }

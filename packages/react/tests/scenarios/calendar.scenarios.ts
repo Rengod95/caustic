@@ -12,9 +12,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onMonthChange',
-        args: [
-          '2026-11',
-        ],
+        args: ['2026-11'],
       },
     ],
   },
@@ -29,9 +27,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onMonthChange',
-        args: [
-          '2026-09',
-        ],
+        args: ['2026-09'],
       },
     ],
   },
@@ -50,9 +46,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onMonthChange',
-        args: [
-          '2026-11',
-        ],
+        args: ['2026-11'],
       },
     ],
   },
@@ -70,9 +64,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          '2026-10-01',
-        ],
+        args: ['2026-10-01'],
       },
     ],
   },
@@ -90,9 +82,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          '2026-10-01',
-        ],
+        args: ['2026-10-01'],
       },
     ],
   },

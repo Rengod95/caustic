@@ -25,7 +25,12 @@ export const alignmentPadVariants: VariantFn<AlignmentPadVariantAxes> = cva(
         ghost: 'bg-transparent',
       },
       radius: blockRadiusClass,
-      size: { xs: 'size-48 gap-px p-4', sm: 'size-64 gap-2 p-4', md: 'size-pad-box-md gap-2 p-6', lg: 'size-pad-box gap-2 p-6' },
+      size: {
+        xs: 'size-48 gap-px p-4',
+        sm: 'size-64 gap-2 p-4',
+        md: 'size-pad-box-md gap-2 p-6',
+        lg: 'size-pad-box gap-2 p-6',
+      },
     },
     defaultVariants: { variant: 'soft', radius: 'md', size: 'lg' },
   },
@@ -45,17 +50,31 @@ type AlignmentPadMarkVariantAxes = { checked?: boolean; orientation?: 'row' | 'c
 // Off: a dot (neutral graphic); hovering an off cell previews the selection on the dot (owner 2026-10-27, A): the neutral
 // graphic step (text.secondary, as the ink bars have no graphic step). On: three bars along the flow in the ink solid; the
 // centre bar is the mark, the other two are its pseudo-elements.
-export const alignmentPadMark: VariantFn<AlignmentPadMarkVariantAxes> = cva('relative block transition-colors duration-quick ease-standard', {
-  variants: {
-    checked: {
-      false: 'size-4 rounded-full bg-text-tertiary group-hover:bg-text group-aria-disabled/pad:bg-border-subtle',
-      true: 'rounded-xs bg-surface-inverse before:absolute before:rounded-xs before:bg-surface-inverse after:absolute after:rounded-xs after:bg-surface-inverse group-aria-disabled/pad:bg-text-disabled group-aria-disabled/pad:before:bg-text-disabled group-aria-disabled/pad:after:bg-text-disabled',
+export const alignmentPadMark: VariantFn<AlignmentPadMarkVariantAxes> = cva(
+  'relative block transition-colors duration-quick ease-standard',
+  {
+    variants: {
+      checked: {
+        false:
+          'size-4 rounded-full bg-text-tertiary group-hover:bg-text group-aria-disabled/pad:bg-border-subtle',
+        true: 'rounded-xs bg-surface-inverse before:absolute before:rounded-xs before:bg-surface-inverse after:absolute after:rounded-xs after:bg-surface-inverse group-aria-disabled/pad:bg-text-disabled group-aria-disabled/pad:before:bg-text-disabled group-aria-disabled/pad:after:bg-text-disabled',
+      },
+      orientation: { row: '', column: '' },
     },
-    orientation: { row: '', column: '' },
+    compoundVariants: [
+      {
+        checked: true,
+        orientation: 'row',
+        className:
+          'h-12 w-2 before:-left-4 before:h-12 before:w-2 after:-right-4 after:h-12 after:w-2',
+      },
+      {
+        checked: true,
+        orientation: 'column',
+        className:
+          'h-2 w-12 before:-top-4 before:h-2 before:w-12 after:-bottom-4 after:h-2 after:w-12',
+      },
+    ],
+    defaultVariants: { checked: false, orientation: 'row' },
   },
-  compoundVariants: [
-    { checked: true, orientation: 'row', className: 'h-12 w-2 before:-left-4 before:h-12 before:w-2 after:-right-4 after:h-12 after:w-2' },
-    { checked: true, orientation: 'column', className: 'h-2 w-12 before:-top-4 before:h-2 before:w-12 after:-bottom-4 after:h-2 after:w-12' },
-  ],
-  defaultVariants: { checked: false, orientation: 'row' },
-});
+);

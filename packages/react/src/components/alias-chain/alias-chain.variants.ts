@@ -8,19 +8,26 @@ import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 const GAP_AUTO = 'gap-6';
 
 /** The chain: a wrapping line. Its own gap is fixed at 6px (between a chip and the next segment, and between wrapped lines); the gap prop only spaces an arrow from its chip. */
-export const aliasChainVariants: StaticVariantFn = cva('m-0 flex list-none flex-wrap items-center gap-6 p-0');
+export const aliasChainVariants: StaticVariantFn = cva(
+  'm-0 flex list-none flex-wrap items-center gap-6 p-0',
+);
 
 type AliasChainItemVariantAxes = { gap?: Gap };
 
 /** A chip with the arrow that leads into it (every item but the first), so a wrapped line starts with its arrow and the arrow never dangles at a line end. The arrow lives inside the li: an ol holds only list items. */
-export const aliasChainItemVariants: VariantFn<AliasChainItemVariantAxes> = cva('inline-flex items-center', {
-  variants: { gap: gapClass },
-  defaultVariants: { gap: 'auto' },
-  compoundVariants: [{ gap: 'auto', className: GAP_AUTO }],
-});
+export const aliasChainItemVariants: VariantFn<AliasChainItemVariantAxes> = cva(
+  'inline-flex items-center',
+  {
+    variants: { gap: gapClass },
+    defaultVariants: { gap: 'auto' },
+    compoundVariants: [{ gap: 'auto', className: GAP_AUTO }],
+  },
+);
 
 /** The arrow: a box as tall as the chip so the icon centre is the chip centre; tertiary like the other separators. */
-export const aliasChainArrowVariants: StaticVariantFn = cva('inline-flex flex-none items-center justify-center text-text-tertiary');
+export const aliasChainArrowVariants: StaticVariantFn = cva(
+  'inline-flex flex-none items-center justify-center text-text-tertiary',
+);
 
 /** The resolved chip: one step stronger edge, primary text, medium weight. */
 export const aliasChainResolvedClass = 'font-medium [--chip-edge:var(--cs-color-border-strong)]';

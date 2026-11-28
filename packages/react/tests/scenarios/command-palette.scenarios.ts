@@ -20,9 +20,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onSelect',
-        args: [
-          'new-frame',
-        ],
+        args: ['new-frame'],
       },
     ],
   },
@@ -41,9 +39,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onOpenChange',
-        args: [
-          false,
-        ],
+        args: [false],
       },
     ],
   },

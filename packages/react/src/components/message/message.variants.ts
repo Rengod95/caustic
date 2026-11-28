@@ -36,13 +36,18 @@ type MessageBodyVariantAxes = { streaming?: boolean };
  *  the text colour, never blinking and gone when the turn is done. */
 export const messageBodyVariants: VariantFn<MessageBodyVariantAxes> = cva('grid gap-8', {
   variants: {
-    streaming: { true: '[&>p:last-of-type]:after:ml-2 [&>p:last-of-type]:after:inline-block [&>p:last-of-type]:after:h-16 [&>p:last-of-type]:after:w-2 [&>p:last-of-type]:after:translate-y-2 [&>p:last-of-type]:after:rounded-full [&>p:last-of-type]:after:bg-current [&>p:last-of-type]:after:content-[""]', false: '' },
+    streaming: {
+      true: '[&>p:last-of-type]:after:ml-2 [&>p:last-of-type]:after:inline-block [&>p:last-of-type]:after:h-16 [&>p:last-of-type]:after:w-2 [&>p:last-of-type]:after:translate-y-2 [&>p:last-of-type]:after:rounded-full [&>p:last-of-type]:after:bg-current [&>p:last-of-type]:after:content-[""]',
+      false: '',
+    },
   },
   defaultVariants: { streaming: false },
 });
 
 /** The DotOrb box in the meta row: 12 px wide, one text line high, so the orb sits on the first line. */
-export const messageOrbVariants: StaticVariantFn = cva('inline-flex h-lh w-12 flex-none items-center justify-center');
+export const messageOrbVariants: StaticVariantFn = cva(
+  'inline-flex h-lh w-12 flex-none items-center justify-center',
+);
 
 /**
  * The copy and retry cluster at the end of the meta row: hidden until the message is hovered or holds

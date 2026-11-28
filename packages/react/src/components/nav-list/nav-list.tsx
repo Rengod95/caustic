@@ -1,15 +1,45 @@
 'use client';
 import { Check, ChevronRight, IconEmphasisProvider, Plus } from '../../icons/index.ts';
-import { cloneElement, createContext, isValidElement, useCallback, useContext, useId, useMemo, type ButtonHTMLAttributes, type ComponentProps, type MouseEvent, type ReactNode, type Ref, type RefCallback, type JSX } from 'react';
+import {
+  cloneElement,
+  createContext,
+  isValidElement,
+  useCallback,
+  useContext,
+  useId,
+  useMemo,
+  type ButtonHTMLAttributes,
+  type ComponentProps,
+  type MouseEvent,
+  type ReactNode,
+  type Ref,
+  type RefCallback,
+  type JSX,
+} from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import type { BlockRadius, Gap, Variant } from '../../lib/common-props.ts';
 import type { OptionRowSize } from '../menu/menu.variants.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
-  navListCheck, navListChevron, navListCount, navListDot, navListGroup, navListHeading,
-  navListHeadingAction, navListIcon, navListFrameVariants, navListLabel, navListLeading, navListLink,
-  navListMeta, navListOrb, navListStatus, navListSub, navListSubLink, navListVariants,
+  navListCheck,
+  navListChevron,
+  navListCount,
+  navListDot,
+  navListGroup,
+  navListHeading,
+  navListHeadingAction,
+  navListIcon,
+  navListFrameVariants,
+  navListLabel,
+  navListLeading,
+  navListLink,
+  navListMeta,
+  navListOrb,
+  navListStatus,
+  navListSub,
+  navListSubLink,
+  navListVariants,
 } from './nav-list.variants.ts';
 
 /** What a column holds: sidebar navigation (default), a project's canvas pages, or agent sessions. */
@@ -20,7 +50,10 @@ export type NavListStatus = 'running' | 'review' | 'failed' | 'done';
 
 /** The landmark's kind, variant, size and gap, read by its parts. */
 const NavContext = createContext<{
-  kind?: NavListKind | undefined; variant?: Variant | undefined; size?: OptionRowSize | undefined; gap?: Gap | undefined;
+  kind?: NavListKind | undefined;
+  variant?: Variant | undefined;
+  size?: OptionRowSize | undefined;
+  gap?: Gap | undefined;
 }>({});
 
 /** Nesting depth of the list an entry sits in: 1 = a top-level item, 2 = a sub-item, 3 = a sub-item of a sub-item (the last level). */
@@ -32,7 +65,12 @@ const DepthContext = createContext(1);
  */
 function NavReveal({ open, children }: { open: boolean; children: ReactNode }) {
   return (
-    <div className="reveal" data-state={open ? 'open' : 'closed'} inert={!open || undefined} aria-hidden={!open || undefined}>
+    <div
+      className="reveal"
+      data-state={open ? 'open' : 'closed'}
+      inert={!open || undefined}
+      aria-hidden={!open || undefined}
+    >
       <div>{children}</div>
     </div>
   );
@@ -52,7 +90,10 @@ export interface NavListGroupProps extends Omit<ComponentProps<'ul'>, 'children'
   children?: ReactNode;
 }
 
-export interface NavListItemProps extends Omit<ComponentProps<'a'>, 'children' | 'ref' | 'onClick' | 'onSelect' | 'href'> {
+export interface NavListItemProps extends Omit<
+  ComponentProps<'a'>,
+  'children' | 'ref' | 'onClick' | 'onSelect' | 'href'
+> {
   /** Item text. */
   children?: ReactNode;
   /** Leading glyph (sized to the icon column). */
@@ -108,7 +149,10 @@ const isClickHandler = (v: unknown): v is ClickHandler => typeof v === 'function
  * Hands the root element to the caller's ref. A callback ref receives it and its cleanup is returned; an object ref takes it
  * as its current.
  */
-function attachRef(ref: Ref<HTMLElement> | undefined, node: HTMLElement | null): ReturnType<RefCallback<HTMLElement>> {
+function attachRef(
+  ref: Ref<HTMLElement> | undefined,
+  node: HTMLElement | null,
+): ReturnType<RefCallback<HTMLElement>> {
   if (typeof ref === 'function') return ref(node);
   if (ref) ref.current = node;
   return undefined;
@@ -132,12 +176,21 @@ function buttonAttrs(attrs: LinkAttrs): ButtonHTMLAttributes<HTMLElement> {
 }
 
 /** asChild: merge the link props onto the child element; the child's own props win except className and handlers, which combine. */
-function mergeChild(own: Record<string, unknown>, child: Record<string, unknown>): Record<string, unknown> {
+function mergeChild(
+  own: Record<string, unknown>,
+  child: Record<string, unknown>,
+): Record<string, unknown> {
   const merged: Record<string, unknown> = { ...own, ...child };
-  merged.className = cn(typeof own.className === 'string' ? own.className : undefined, typeof child.className === 'string' ? child.className : undefined);
+  merged.className = cn(
+    typeof own.className === 'string' ? own.className : undefined,
+    typeof child.className === 'string' ? child.className : undefined,
+  );
   const a = isClickHandler(own.onClick) ? own.onClick : undefined;
   const b = isClickHandler(child.onClick) ? child.onClick : undefined;
-  merged.onClick = (e: MouseEvent<HTMLElement>) => { b?.(e); a?.(e); };
+  merged.onClick = (e: MouseEvent<HTMLElement>) => {
+    b?.(e);
+    a?.(e);
+  };
   return merged;
 }
 
@@ -158,41 +211,87 @@ export interface NavListProps extends ComponentProps<'nav'> {
   gap?: Gap;
 }
 
-const STATUS_WORD: Record<NavListStatus, string> = { running: 'Running', review: 'Needs review', failed: 'Failed', done: 'Done' };
+const STATUS_WORD: Record<NavListStatus, string> = {
+  running: 'Running',
+  review: 'Needs review',
+  failed: 'Failed',
+  done: 'Done',
+};
 
 /**
  * Sidebar navigation landmark. Compose with NavListGroup and NavListItem.
  */
-export function NavList({ kind = 'navigation', as = 'nav', variant, radius, size, gap, className, ref, ...props }: NavListProps): JSX.Element {
+export function NavList({
+  kind = 'navigation',
+  as = 'nav',
+  variant,
+  radius,
+  size,
+  gap,
+  className,
+  ref,
+  ...props
+}: NavListProps): JSX.Element {
   const classes = cn(navListVariants({ kind, size }), navListFrameVariants({ radius }), className);
   const navCtx = useMemo(() => ({ kind, variant, size, gap }), [kind, variant, size, gap]);
   // Stable while the caller's ref is, so a callback ref is not called again on every render.
   const divRef = useCallback((node: HTMLElement | null) => attachRef(ref, node), [ref]);
   return (
     <NavContext.Provider value={navCtx}>
-      {as === 'div'
-        ? <div data-slot="nav-list" data-kind={kind} role="group" className={classes} {...props} ref={divRef} />
-        : <nav data-slot="nav-list" data-kind={kind} className={classes} {...props} ref={ref} />}
+      {as === 'div' ? (
+        <div
+          data-slot="nav-list"
+          data-kind={kind}
+          role="group"
+          className={classes}
+          {...props}
+          ref={divRef}
+        />
+      ) : (
+        <nav data-slot="nav-list" data-kind={kind} className={classes} {...props} ref={ref} />
+      )}
     </NavContext.Provider>
   );
 }
 
 /** A run of items, with an optional heading that labels it. */
-export function NavListGroup({ heading, headingAction, addLabel, onAdd, className, children, ...props }: NavListGroupProps): JSX.Element {
+export function NavListGroup({
+  heading,
+  headingAction,
+  addLabel,
+  onAdd,
+  className,
+  children,
+  ...props
+}: NavListGroupProps): JSX.Element {
   const headingId = useId();
   const { kind, gap } = useContext(NavContext);
-  const action = headingAction ?? (addLabel !== null && addLabel !== undefined
-    ? <IconButton data-slot="nav-list-add" size="xs" label={addLabel} onClick={onAdd}><Plus /></IconButton>
-    : null);
+  const action =
+    headingAction ??
+    (addLabel !== null && addLabel !== undefined ? (
+      <IconButton data-slot="nav-list-add" size="xs" label={addLabel} onClick={onAdd}>
+        <Plus />
+      </IconButton>
+    ) : null);
   return (
     <>
       {heading !== null && heading !== undefined && (
         <div data-slot="nav-list-heading" id={headingId} className={navListHeading({ kind })}>
           {heading}
-          {action !== null && action !== undefined && <div data-slot="nav-list-heading-action" className={navListHeadingAction({ kind })}>{action}</div>}
+          {action !== null && action !== undefined && (
+            <div data-slot="nav-list-heading-action" className={navListHeadingAction({ kind })}>
+              {action}
+            </div>
+          )}
         </div>
       )}
-      <ul data-slot="nav-list-group" role="list" aria-labelledby={heading !== null && heading !== undefined ? headingId : undefined} className={cn(navListGroup({ kind, gap }), className)} {...props}>
+      <ul
+        data-slot="nav-list-group"
+        role="list"
+        aria-labelledby={heading !== null && heading !== undefined ? headingId : undefined}
+        className={cn(navListGroup({ kind, gap }), className)}
+        {...props}
+      >
         {children}
       </ul>
     </>
@@ -200,13 +299,34 @@ export function NavListGroup({ heading, headingAction, addLabel, onAdd, classNam
 }
 
 export function NavListItem({
-  icon, leading, status, statusLabels, meta, count, hot = false, current = false, href, sub, expanded, defaultExpanded = false, onExpandedChange, asChild = false,
-  onClick, onSelect, className, children, ...props
+  icon,
+  leading,
+  status,
+  statusLabels,
+  meta,
+  count,
+  hot = false,
+  current = false,
+  href,
+  sub,
+  expanded,
+  defaultExpanded = false,
+  onExpandedChange,
+  asChild = false,
+  onClick,
+  onSelect,
+  className,
+  children,
+  ...props
 }: NavListItemProps): JSX.Element {
   const subId = useId();
   const { kind, variant, size } = useContext(NavContext);
   const disclosure = sub !== null && sub !== undefined;
-  const [open, setOpen] = useControllableState({ value: expanded, defaultValue: defaultExpanded, onChange: onExpandedChange });
+  const [open, setOpen] = useControllableState({
+    value: expanded,
+    defaultValue: defaultExpanded,
+    onChange: onExpandedChange,
+  });
   const handleClick = (e: MouseEvent<HTMLElement>) => {
     onClick?.(e);
     onSelect?.(e);
@@ -225,35 +345,93 @@ export function NavListItem({
   if (status !== null && status !== undefined) {
     lead = (
       <span data-slot="nav-list-status" aria-hidden="true" className={navListStatus({ status })}>
-        {status === 'running' && <span data-slot="nav-list-orb" className={navListOrb({ status })} />}
-        {(status === 'review' || status === 'failed') && <span data-slot="nav-list-dot" className={navListDot()} />}
+        {status === 'running' && (
+          <span data-slot="nav-list-orb" className={navListOrb({ status })} />
+        )}
+        {(status === 'review' || status === 'failed') && (
+          <span data-slot="nav-list-dot" className={navListDot()} />
+        )}
         {status === 'done' && <Check data-slot="nav-list-check" className={navListCheck()} />}
       </span>
     );
-  } else if (icon !== null && icon !== undefined) lead = <span data-slot="nav-list-icon" aria-hidden="true" className={navListIcon({ kind, size })}><IconEmphasisProvider value={current ? 'selected' : undefined}>{icon}</IconEmphasisProvider></span>;
-  else if (leading !== null && leading !== undefined) lead = <span data-slot="nav-list-leading" className={navListLeading()}>{leading}</span>;
+  } else if (icon !== null && icon !== undefined)
+    lead = (
+      <span data-slot="nav-list-icon" aria-hidden="true" className={navListIcon({ kind, size })}>
+        <IconEmphasisProvider value={current ? 'selected' : undefined}>{icon}</IconEmphasisProvider>
+      </span>
+    );
+  else if (leading !== null && leading !== undefined)
+    lead = (
+      <span data-slot="nav-list-leading" className={navListLeading()}>
+        {leading}
+      </span>
+    );
   const inner = (
     <>
       {lead}
       <span data-slot="nav-list-label" className={navListLabel({ status })}>
-        {status !== null && status !== undefined && <span className="sr-only">{statusLabels?.[status] ?? STATUS_WORD[status]}: </span>}{children}
+        {status !== null && status !== undefined && (
+          <span className="sr-only">{statusLabels?.[status] ?? STATUS_WORD[status]}: </span>
+        )}
+        {children}
       </span>
-      {meta !== null && meta !== undefined && <span data-slot="nav-list-meta" className={navListMeta()}><IconEmphasisProvider value="muted">{meta}</IconEmphasisProvider></span>}
-      {count !== null && count !== undefined && <span data-slot="nav-list-count" data-hot={hot || undefined} className={navListCount({ hot, kind, variant })}>{count}</span>}
-      {disclosure && <ChevronRight data-slot="nav-list-chevron" data-expanded={open} aria-hidden="true" className={navListChevron()} />}
+      {meta !== null && meta !== undefined && (
+        <span data-slot="nav-list-meta" className={navListMeta()}>
+          <IconEmphasisProvider value="muted">{meta}</IconEmphasisProvider>
+        </span>
+      )}
+      {count !== null && count !== undefined && (
+        <span
+          data-slot="nav-list-count"
+          data-hot={hot || undefined}
+          className={navListCount({ hot, kind, variant })}
+        >
+          {count}
+        </span>
+      )}
+      {disclosure && (
+        <ChevronRight
+          data-slot="nav-list-chevron"
+          data-expanded={open}
+          aria-hidden="true"
+          className={navListChevron()}
+        />
+      )}
     </>
   );
   let link: ReactNode;
-  if (asChild && isValidElement<Record<string, unknown>>(children)) link = cloneElement(children, mergeChild({ ...common, 'data-slot': 'nav-list-link' }, children.props));
-  else if (href !== null && href !== undefined) link = <a data-slot="nav-list-link" href={href} {...common}>{inner}</a>;
-  else link = <button type="button" data-slot="nav-list-link" {...buttonAttrs(common)}>{inner}</button>;
+  if (asChild && isValidElement<Record<string, unknown>>(children))
+    link = cloneElement(
+      children,
+      mergeChild({ ...common, 'data-slot': 'nav-list-link' }, children.props),
+    );
+  else if (href !== null && href !== undefined)
+    link = (
+      <a data-slot="nav-list-link" href={href} {...common}>
+        {inner}
+      </a>
+    );
+  else
+    link = (
+      <button type="button" data-slot="nav-list-link" {...buttonAttrs(common)}>
+        {inner}
+      </button>
+    );
   return (
     <li data-slot="nav-list-item" className="grid">
       {link}
       {disclosure && (
         <NavReveal open={open}>
           <DepthContext.Provider value={2}>
-            <ul data-slot="nav-list-sub" data-depth={2} id={subId} role="list" className={navListSub({ depth: 2 })}>{sub}</ul>
+            <ul
+              data-slot="nav-list-sub"
+              data-depth={2}
+              id={subId}
+              role="list"
+              className={navListSub({ depth: 2 })}
+            >
+              {sub}
+            </ul>
           </DepthContext.Provider>
         </NavReveal>
       )}
@@ -266,13 +444,27 @@ export function NavListItem({
  * `sub` is a disclosure for its own children; nesting stops at level 3.
  */
 export function NavListSubItem({
-  current = false, href, asChild = false, onClick, sub, expanded, defaultExpanded = false, onExpandedChange, className, children, ...props
+  current = false,
+  href,
+  asChild = false,
+  onClick,
+  sub,
+  expanded,
+  defaultExpanded = false,
+  onExpandedChange,
+  className,
+  children,
+  ...props
 }: NavListSubItemProps): JSX.Element {
   const { size } = useContext(NavContext);
   const depth = useContext(DepthContext);
   const subId = useId();
   const disclosure = sub !== null && sub !== undefined && depth < MAX_DEPTH;
-  const [open, setOpen] = useControllableState({ value: expanded, defaultValue: defaultExpanded, onChange: onExpandedChange });
+  const [open, setOpen] = useControllableState({
+    value: expanded,
+    defaultValue: defaultExpanded,
+    onChange: onExpandedChange,
+  });
   const handleClick = (e: MouseEvent<HTMLElement>) => {
     onClick?.(e);
     if (disclosure && !e.defaultPrevented) setOpen(!open);
@@ -288,21 +480,52 @@ export function NavListSubItem({
   };
   const inner = (
     <>
-      <span data-slot="nav-list-sub-label" className={navListLabel()}>{children}</span>
-      {disclosure && <ChevronRight data-slot="nav-list-chevron" data-expanded={open} aria-hidden="true" className={navListChevron()} />}
+      <span data-slot="nav-list-sub-label" className={navListLabel()}>
+        {children}
+      </span>
+      {disclosure && (
+        <ChevronRight
+          data-slot="nav-list-chevron"
+          data-expanded={open}
+          aria-hidden="true"
+          className={navListChevron()}
+        />
+      )}
     </>
   );
   let link: ReactNode;
-  if (asChild && isValidElement<Record<string, unknown>>(children)) link = cloneElement(children, mergeChild({ ...common, 'data-slot': 'nav-list-sub-link' }, children.props));
-  else if (href !== null && href !== undefined) link = <a data-slot="nav-list-sub-link" href={href} {...common}>{inner}</a>;
-  else link = <button type="button" data-slot="nav-list-sub-link" {...buttonAttrs(common)}>{inner}</button>;
+  if (asChild && isValidElement<Record<string, unknown>>(children))
+    link = cloneElement(
+      children,
+      mergeChild({ ...common, 'data-slot': 'nav-list-sub-link' }, children.props),
+    );
+  else if (href !== null && href !== undefined)
+    link = (
+      <a data-slot="nav-list-sub-link" href={href} {...common}>
+        {inner}
+      </a>
+    );
+  else
+    link = (
+      <button type="button" data-slot="nav-list-sub-link" {...buttonAttrs(common)}>
+        {inner}
+      </button>
+    );
   return (
     <li data-slot="nav-list-sub-item" className="grid">
       {link}
       {disclosure && (
         <NavReveal open={open}>
           <DepthContext.Provider value={depth + 1}>
-            <ul data-slot="nav-list-sub" data-depth={depth + 1} id={subId} role="list" className={navListSub({ depth: 3 })}>{sub}</ul>
+            <ul
+              data-slot="nav-list-sub"
+              data-depth={depth + 1}
+              id={subId}
+              role="list"
+              className={navListSub({ depth: 3 })}
+            >
+              {sub}
+            </ul>
           </DepthContext.Provider>
         </NavReveal>
       )}

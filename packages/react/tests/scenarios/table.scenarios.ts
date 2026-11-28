@@ -138,9 +138,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onPageChange',
-        args: [
-          2,
-        ],
+        args: [2],
       },
     ],
   },

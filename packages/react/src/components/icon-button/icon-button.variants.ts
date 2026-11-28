@@ -1,6 +1,18 @@
 import { cva } from 'class-variance-authority';
-import { categoryEdgeClass, categoryFaceClass, categoryInkClass, categorySolidClass, categoryOnSolidClass } from '../../lib/category.ts';
-import { radiusClass, subtleEdgeClass, type Tone, type Variant, type Radius } from '../../lib/common-props.ts';
+import {
+  categoryEdgeClass,
+  categoryFaceClass,
+  categoryInkClass,
+  categorySolidClass,
+  categoryOnSolidClass,
+} from '../../lib/category.ts';
+import {
+  radiusClass,
+  subtleEdgeClass,
+  type Tone,
+  type Variant,
+  type Radius,
+} from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
 // The variant is the emphasis and the tone its status colour (lib/common-props). ghost neutral is the quiet
@@ -8,7 +20,8 @@ import type { VariantFn } from '../../lib/cva-types.ts';
 // fill-pressed overlays: a filled face takes them as a background image over its colour, a transparent
 // face as its colour. A toggle that is on inverts (selected utility: ink fill, paper icon, no edge); disabled drops the
 // inversion and the tone (disabled is a colour, not opacity).
-const OVERLAY = 'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))] active:bg-[image:linear-gradient(var(--cs-color-fill-pressed),var(--cs-color-fill-pressed))]';
+const OVERLAY =
+  'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))] active:bg-[image:linear-gradient(var(--cs-color-fill-pressed),var(--cs-color-fill-pressed))]';
 const QUIET = 'hover:bg-fill-hover active:bg-fill-pressed';
 
 type IconButtonVariantAxes = { tone?: Tone; variant?: Variant; size?: 'xs' | 'sm' | 'md' | 'lg' };
@@ -47,15 +60,51 @@ export const iconButtonVariants: VariantFn<IconButtonVariantAxes> = cva(
       // category fill with its on colour. Status tones map onto hues: success green, warning yellow, danger coral, info blue.
       // Neutral soft and subtle use the block face (surface-muted, text-secondary); neutral solid stays the ink action above.
       // outline and ghost sit on the plain surface, so they keep the status text colour (the 900 ink would not read on dark).
-      { variant: 'solid', tone: 'success', className: `${categorySolidClass.green} ${categoryOnSolidClass.green}` },
-      { variant: 'solid', tone: 'warning', className: `${categorySolidClass.yellow} ${categoryOnSolidClass.yellow}` },
-      { variant: 'solid', tone: 'danger', className: `${categorySolidClass.coral} ${categoryOnSolidClass.coral}` },
-      { variant: 'solid', tone: 'info', className: `${categorySolidClass.blue} ${categoryOnSolidClass.blue}` },
-      { variant: ['soft', 'subtle'], tone: 'neutral', className: `${categoryFaceClass.block} ${categoryInkClass.block}` },
-      { variant: ['soft', 'subtle'], tone: 'success', className: `${categoryFaceClass.green} ${categoryInkClass.green}` },
-      { variant: ['soft', 'subtle'], tone: 'warning', className: `${categoryFaceClass.yellow} ${categoryInkClass.yellow}` },
-      { variant: ['soft', 'subtle'], tone: 'danger', className: `${categoryFaceClass.coral} ${categoryInkClass.coral}` },
-      { variant: ['soft', 'subtle'], tone: 'info', className: `${categoryFaceClass.blue} ${categoryInkClass.blue}` },
+      {
+        variant: 'solid',
+        tone: 'success',
+        className: `${categorySolidClass.green} ${categoryOnSolidClass.green}`,
+      },
+      {
+        variant: 'solid',
+        tone: 'warning',
+        className: `${categorySolidClass.yellow} ${categoryOnSolidClass.yellow}`,
+      },
+      {
+        variant: 'solid',
+        tone: 'danger',
+        className: `${categorySolidClass.coral} ${categoryOnSolidClass.coral}`,
+      },
+      {
+        variant: 'solid',
+        tone: 'info',
+        className: `${categorySolidClass.blue} ${categoryOnSolidClass.blue}`,
+      },
+      {
+        variant: ['soft', 'subtle'],
+        tone: 'neutral',
+        className: `${categoryFaceClass.block} ${categoryInkClass.block}`,
+      },
+      {
+        variant: ['soft', 'subtle'],
+        tone: 'success',
+        className: `${categoryFaceClass.green} ${categoryInkClass.green}`,
+      },
+      {
+        variant: ['soft', 'subtle'],
+        tone: 'warning',
+        className: `${categoryFaceClass.yellow} ${categoryInkClass.yellow}`,
+      },
+      {
+        variant: ['soft', 'subtle'],
+        tone: 'danger',
+        className: `${categoryFaceClass.coral} ${categoryInkClass.coral}`,
+      },
+      {
+        variant: ['soft', 'subtle'],
+        tone: 'info',
+        className: `${categoryFaceClass.blue} ${categoryInkClass.blue}`,
+      },
       // subtle adds the edge: neutral the border, a tone its hue mark at 40%
       { variant: 'subtle', tone: 'neutral', className: subtleEdgeClass.neutral },
       { variant: 'subtle', tone: 'success', className: categoryEdgeClass.green },
@@ -63,10 +112,30 @@ export const iconButtonVariants: VariantFn<IconButtonVariantAxes> = cva(
       { variant: 'subtle', tone: 'danger', className: categoryEdgeClass.coral },
       { variant: 'subtle', tone: 'info', className: categoryEdgeClass.blue },
       // outline × tone
-      { variant: 'outline', tone: 'success', className: 'text-success-text hover:text-success-text shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
-      { variant: 'outline', tone: 'warning', className: 'text-warning-text hover:text-warning-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
-      { variant: 'outline', tone: 'danger', className: 'text-danger-text hover:text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
-      { variant: 'outline', tone: 'info', className: 'text-info-text hover:text-info-text shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
+      {
+        variant: 'outline',
+        tone: 'success',
+        className:
+          'text-success-text hover:text-success-text shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]',
+      },
+      {
+        variant: 'outline',
+        tone: 'warning',
+        className:
+          'text-warning-text hover:text-warning-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]',
+      },
+      {
+        variant: 'outline',
+        tone: 'danger',
+        className:
+          'text-danger-text hover:text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]',
+      },
+      {
+        variant: 'outline',
+        tone: 'info',
+        className:
+          'text-info-text hover:text-info-text shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]',
+      },
       // ghost × tone
       { variant: 'ghost', tone: 'success', className: 'text-success-text hover:text-success-text' },
       { variant: 'ghost', tone: 'warning', className: 'text-warning-text hover:text-warning-text' },
@@ -79,15 +148,18 @@ export const iconButtonVariants: VariantFn<IconButtonVariantAxes> = cva(
 
 type IconButtonIconVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; variant?: Variant };
 
-export const iconButtonIconVariants: VariantFn<IconButtonIconVariantAxes> = cva('inline-grid place-items-center [&_svg]:size-full', {
-  variants: {
-    size: { xs: 'size-icon-sm', sm: 'size-icon-md', md: 'size-icon-md', lg: 'size-icon-lg' },
-    variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
+export const iconButtonIconVariants: VariantFn<IconButtonIconVariantAxes> = cva(
+  'inline-grid place-items-center [&_svg]:size-full',
+  {
+    variants: {
+      size: { xs: 'size-icon-sm', sm: 'size-icon-md', md: 'size-icon-md', lg: 'size-icon-lg' },
+      variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
+    },
+    // The send arrow: solid at sm (the composer and textarea send button).
+    compoundVariants: [{ variant: 'solid', size: 'sm', className: 'size-icon-send' }],
+    defaultVariants: { size: 'md', variant: 'ghost' },
   },
-  // The send arrow: solid at sm (the composer and textarea send button).
-  compoundVariants: [{ variant: 'solid', size: 'sm', className: 'size-icon-send' }],
-  defaultVariants: { size: 'md', variant: 'ghost' },
-});
+);
 
 type IconButtonToggleVariantAxes = { variant?: Variant };
 
@@ -95,7 +167,15 @@ type IconButtonToggleVariantAxes = { variant?: Variant };
  *  a two-state control and not as a plain action. Hover still takes
  *  fill-hover (or the tone text), on still inverts (selected), disabled drops the well. */
 export const iconButtonToggleVariants: VariantFn<IconButtonToggleVariantAxes> = cva('', {
-  variants: { variant: { solid: '', subtle: '', soft: '', outline: '', ghost: 'bg-bg-sunken disabled:bg-transparent' } },
+  variants: {
+    variant: {
+      solid: '',
+      subtle: '',
+      soft: '',
+      outline: '',
+      ghost: 'bg-bg-sunken disabled:bg-transparent',
+    },
+  },
   defaultVariants: { variant: 'ghost' },
 });
 

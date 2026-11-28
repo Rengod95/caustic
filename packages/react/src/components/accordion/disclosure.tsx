@@ -30,17 +30,45 @@ export interface DisclosureProps {
  * Use it for "advanced" fields, a group of rows or a thinking block that the person can fold.
  */
 export function Disclosure({
-  title, count, icon, open, defaultOpen, onOpenChange, size = 'sm', radius = 'sm', disabled, children, className,
+  title,
+  count,
+  icon,
+  open,
+  defaultOpen,
+  onOpenChange,
+  size = 'sm',
+  radius = 'sm',
+  disabled,
+  children,
+  className,
 }: DisclosureProps): JSX.Element {
   const controlled = open === undefined ? undefined : open ? 'item' : '';
   return (
     <Accordion
-      type="single" collapsible variant="ghost" size={size} radius={radius} disabled={disabled ?? false} className={className}
-      {...(controlled !== undefined ? { value: controlled } : { defaultValue: defaultOpen ? 'item' : '' })}
-      onValueChange={next => onOpenChange?.(next === 'item')}
+      type="single"
+      collapsible
+      variant="ghost"
+      size={size}
+      radius={radius}
+      disabled={disabled ?? false}
+      className={className}
+      {...(controlled !== undefined
+        ? { value: controlled }
+        : { defaultValue: defaultOpen ? 'item' : '' })}
+      onValueChange={(next) => onOpenChange?.(next === 'item')}
     >
       <AccordionItem value="item">
-        <AccordionTrigger chevron="start" icon={icon} accessory={count !== null && count !== undefined ?<span className="text-text-tertiary tabular-nums">{count}</span> : undefined}>{title}</AccordionTrigger>
+        <AccordionTrigger
+          chevron="start"
+          icon={icon}
+          accessory={
+            count !== null && count !== undefined ? (
+              <span className="text-text-tertiary tabular-nums">{count}</span>
+            ) : undefined
+          }
+        >
+          {title}
+        </AccordionTrigger>
         <AccordionContent>{children}</AccordionContent>
       </AccordionItem>
     </Accordion>

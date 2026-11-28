@@ -52,12 +52,7 @@
   },
   "fontMono": {
     "$comment": "font-mono (the monospace family) only for real code.",
-    "allow": [
-      "code-diff",
-      "copy-line",
-      "message",
-      "tool-call"
-    ]
+    "allow": ["code-diff", "copy-line", "message", "tool-call"]
   },
   "floating": {
     "calendar": true,
@@ -82,36 +77,24 @@
   "agent": {
     "activity-tree": true,
     "avatar": {
-      "kind": [
-        "agent"
-      ]
+      "kind": ["agent"]
     },
     "canvas-comment": {
-      "author": [
-        "agent"
-      ]
+      "author": ["agent"]
     },
     "chip": {
-      "live": [
-        "true"
-      ]
+      "live": ["true"]
     },
     "combobox": {
-      "shimmer": [
-        "true"
-      ]
+      "shimmer": ["true"]
     },
     "layer-tree": true,
     "nav-list": {
-      "status": [
-        "running"
-      ]
+      "status": ["running"]
     },
     "policy-findings": true,
     "timeline": {
-      "cva": [
-        "timelineDotVariants"
-      ]
+      "cva": ["timelineDotVariants"]
     },
     "agent-request": true
   },
@@ -131,18 +114,7 @@
     "tool-call",
     "otp-input"
   ],
-  "field": [
-    "composer",
-    "input",
-    "number-field",
-    "number-stepper",
-    "tag-input",
-    "textarea"
-  ],
+  "field": ["composer", "input", "number-field", "number-stepper", "tag-input", "textarea"],
   "frost": {},
-  "gradient": [
-    "app-tile",
-    "card",
-    "well-card"
-  ]
+  "gradient": ["app-tile", "card", "well-card"]
 }

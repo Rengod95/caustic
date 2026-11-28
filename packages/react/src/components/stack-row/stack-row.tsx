@@ -5,7 +5,13 @@ import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow, Size, Variant } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
-  stackRowActionsVariants, stackRowControlVariants, stackRowLeadVariants, stackRowLabelVariants, stackRowMetaVariants, stackRowTitleVariants, stackRowVariants,
+  stackRowActionsVariants,
+  stackRowControlVariants,
+  stackRowLeadVariants,
+  stackRowLabelVariants,
+  stackRowMetaVariants,
+  stackRowTitleVariants,
+  stackRowVariants,
 } from './stack-row.variants.ts';
 
 export interface StackRowProps extends Omit<ComponentProps<'div'>, 'title' | 'hidden'> {
@@ -60,9 +66,33 @@ export interface StackRowProps extends Omit<ComponentProps<'div'>, 'title' | 'hi
 
 /** One line of a paint or effect stack: leading swatch or icon, name and detail, optional compact field, visibility and remove. */
 export function StackRow({
-  actions = 'hover', lead = 'swatch', leading, title, meta, control, hidden = false, actionLabel, disabled = false,
-  hideLabel, showLabel, removeLabel, moveUpLabel, moveDownLabel, onMoveUp, onMoveDown, moveUpDisabled = false, moveDownDisabled = false, readOnly = false,
-  onHiddenChange, onRemove, variant, radius, shadow, size, className, ...props
+  actions = 'hover',
+  lead = 'swatch',
+  leading,
+  title,
+  meta,
+  control,
+  hidden = false,
+  actionLabel,
+  disabled = false,
+  hideLabel,
+  showLabel,
+  removeLabel,
+  moveUpLabel,
+  moveDownLabel,
+  onMoveUp,
+  onMoveDown,
+  moveUpDisabled = false,
+  moveDownDisabled = false,
+  readOnly = false,
+  onHiddenChange,
+  onRemove,
+  variant,
+  radius,
+  shadow,
+  size,
+  className,
+  ...props
 }: StackRowProps): JSX.Element {
   const suffix = actionLabel ? ` ${actionLabel}` : '';
   const busy = { 'aria-busy': readOnly || undefined, 'data-readonly': readOnly || undefined };
@@ -75,46 +105,104 @@ export function StackRow({
       data-state={hidden ? 'hidden' : undefined}
       aria-busy={readOnly || undefined}
       data-readonly={readOnly || undefined}
-      className={cn(stackRowVariants({ variant, size, radius: radius ?? null, shadow: shadow ?? null, pressable }), className)}
+      className={cn(
+        stackRowVariants({
+          variant,
+          size,
+          radius: radius ?? null,
+          shadow: shadow ?? null,
+          pressable,
+        }),
+        className,
+      )}
       {...props}
     >
       {lead === 'icon' ? (
-        <span data-slot="stack-row-icon" aria-hidden className={stackRowLeadVariants({ lead })}>{leading}</span>
+        <span data-slot="stack-row-icon" aria-hidden className={stackRowLeadVariants({ lead })}>
+          {leading}
+        </span>
       ) : leading !== undefined && leading !== null ? (
-        <span data-slot="stack-row-leading" className={stackRowLeadVariants({ lead })}>{leading}</span>
-      ) : <span aria-hidden />}
+        <span data-slot="stack-row-leading" className={stackRowLeadVariants({ lead })}>
+          {leading}
+        </span>
+      ) : (
+        <span aria-hidden />
+      )}
       <span data-slot="stack-row-label" className={stackRowLabelVariants({ size })}>
-        <span data-slot="stack-row-title" className={stackRowTitleVariants({ size })}>{title}</span>
-        {meta !== undefined && meta !== null ? <span data-slot="stack-row-meta" className={stackRowMetaVariants()}>{meta}</span> : null}
+        <span data-slot="stack-row-title" className={stackRowTitleVariants({ size })}>
+          {title}
+        </span>
+        {meta !== undefined && meta !== null ? (
+          <span data-slot="stack-row-meta" className={stackRowMetaVariants()}>
+            {meta}
+          </span>
+        ) : null}
       </span>
-      {control !== undefined && control !== null ? <span data-slot="stack-row-control" className={stackRowControlVariants({ size })}>{control}</span> : <span aria-hidden />}
-      <span data-slot="stack-row-actions" className={cn(stackRowActionsVariants({ actions, pinned: hidden }))}>
+      {control !== undefined && control !== null ? (
+        <span data-slot="stack-row-control" className={stackRowControlVariants({ size })}>
+          {control}
+        </span>
+      ) : (
+        <span aria-hidden />
+      )}
+      <span
+        data-slot="stack-row-actions"
+        className={cn(stackRowActionsVariants({ actions, pinned: hidden }))}
+      >
         {onMoveUp ? (
           <IconButton
-            data-slot="stack-row-move-up" size="xs" disabled={disabled} label={`${moveUpLabel ?? ''}${suffix}`}
-            aria-disabled={moveUpDisabled || undefined} className="aria-disabled:pointer-events-none aria-disabled:text-text-disabled" {...busy}
-            onClick={() => { if (!moveUpDisabled && !readOnly) onMoveUp(); }}
+            data-slot="stack-row-move-up"
+            size="xs"
+            disabled={disabled}
+            label={`${moveUpLabel ?? ''}${suffix}`}
+            aria-disabled={moveUpDisabled || undefined}
+            className="aria-disabled:pointer-events-none aria-disabled:text-text-disabled"
+            {...busy}
+            onClick={() => {
+              if (!moveUpDisabled && !readOnly) onMoveUp();
+            }}
           >
             <ChevronUp />
           </IconButton>
         ) : null}
         {onMoveDown ? (
           <IconButton
-            data-slot="stack-row-move-down" size="xs" disabled={disabled} label={`${moveDownLabel ?? ''}${suffix}`}
-            aria-disabled={moveDownDisabled || undefined} className="aria-disabled:pointer-events-none aria-disabled:text-text-disabled" {...busy}
-            onClick={() => { if (!moveDownDisabled && !readOnly) onMoveDown(); }}
+            data-slot="stack-row-move-down"
+            size="xs"
+            disabled={disabled}
+            label={`${moveDownLabel ?? ''}${suffix}`}
+            aria-disabled={moveDownDisabled || undefined}
+            className="aria-disabled:pointer-events-none aria-disabled:text-text-disabled"
+            {...busy}
+            onClick={() => {
+              if (!moveDownDisabled && !readOnly) onMoveDown();
+            }}
           >
             <ChevronDown />
           </IconButton>
         ) : null}
         <IconButton
-          data-slot="stack-row-visibility" size="xs" disabled={disabled} {...busy}
+          data-slot="stack-row-visibility"
+          size="xs"
+          disabled={disabled}
+          {...busy}
           label={`${hidden ? showLabel : hideLabel}${suffix}`}
-          onClick={() => { if (!readOnly) onHiddenChange?.(!hidden); }}
+          onClick={() => {
+            if (!readOnly) onHiddenChange?.(!hidden);
+          }}
         >
           {hidden ? <EyeOff /> : <Eye />}
         </IconButton>
-        <IconButton data-slot="stack-row-remove" size="xs" disabled={disabled} {...busy} label={`${removeLabel}${suffix}`} onClick={() => { if (!readOnly) onRemove?.(); }}>
+        <IconButton
+          data-slot="stack-row-remove"
+          size="xs"
+          disabled={disabled}
+          {...busy}
+          label={`${removeLabel}${suffix}`}
+          onClick={() => {
+            if (!readOnly) onRemove?.();
+          }}
+        >
           <Minus />
         </IconButton>
       </span>

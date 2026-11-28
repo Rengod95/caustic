@@ -3,7 +3,7 @@ import { RadioGroup, RadioGroupItem } from './radio-group.tsx';
 
 export const fixture: Fixture = defineFixture({
   id: 'radio-group',
-  render: props => (
+  render: (props) => (
     <RadioGroup aria-label="Sizing" defaultValue="fixed" {...props}>
       <RadioGroupItem value="hug">Hug</RadioGroupItem>
       <RadioGroupItem value="fill">Fill</RadioGroupItem>

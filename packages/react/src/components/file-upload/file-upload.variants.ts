@@ -55,12 +55,17 @@ export const fileItemVariants: VariantFn<FileItemVariantAxes> = cva(
 type FileItemIconVariantAxes = { status?: 'done' | 'uploading' | 'warning' | 'error' };
 
 /** The 32px file-type tile: neutral.track / secondary; a failed file danger.soft / danger.text, a warning warning.soft / warning.text (owner 2026-10-27, proposal C). */
-export const fileItemIconVariants: VariantFn<FileItemIconVariantAxes> = cva('grid size-control-lg place-items-center rounded-sm [&_svg]:size-icon-sm', {
-  variants: {
-    status: {
-      done: 'bg-fill-pressed text-text-secondary', uploading: 'bg-fill-pressed text-text-secondary',
-      warning: 'bg-warning-wash text-warning-text', error: 'bg-danger-wash text-danger-text',
+export const fileItemIconVariants: VariantFn<FileItemIconVariantAxes> = cva(
+  'grid size-control-lg place-items-center rounded-sm [&_svg]:size-icon-sm',
+  {
+    variants: {
+      status: {
+        done: 'bg-fill-pressed text-text-secondary',
+        uploading: 'bg-fill-pressed text-text-secondary',
+        warning: 'bg-warning-wash text-warning-text',
+        error: 'bg-danger-wash text-danger-text',
+      },
     },
+    defaultVariants: { status: 'done' },
   },
-  defaultVariants: { status: 'done' },
-});
+);

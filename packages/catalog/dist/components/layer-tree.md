@@ -94,93 +94,48 @@ The default value is marked with *.
 - The agent mark is decorative; the layer description says the agent edited it.
 - Focus ring on the focused row is the standard inset focus ring; roving tabindex keeps the tree to one tab stop.
 
-## Examples
-
-Layer tree:
-
-```tsx
-const noun = (names: string[]) => {
-  const [only] = names;
-  return names.length === 1 && only !== undefined ? only : `${names.length} layers`;
-};
-
-const announce = (e: LayerTreeAnnouncement) => {
-  switch (e.type) {
-    case 'selected': return e.names.length === 1 ? `Selected ${e.names[0]}` : `${noun(e.names)} selected`;
-    case 'expanded': return `Expanded ${noun(e.names)}`;
-    case 'collapsed': return `Collapsed ${noun(e.names)}`;
-    case 'hid': return `Hid ${noun(e.names)}`;
-    case 'showed': return `Showed ${noun(e.names)}`;
-    case 'locked': return `Locked ${noun(e.names)}`;
-    case 'unlocked': return `Unlocked ${noun(e.names)}`;
-    case 'moved': return e.position === 'inside' ? `Moved ${noun(e.names)} into ${e.target}` : `Moved ${noun(e.names)} ${e.position} ${e.target}`;
-    case 'cancelled': return 'Move cancelled';
-    default: throw new Error(`Unhandled layer announcement: ${JSON.stringify(e)}`);
-  }
-};
-
-const labels = {
-  announce,
-  visibilityLabel: (name: string, hidden: boolean) => `${hidden ? 'Show' : 'Hide'} ${name}`,
-  lockLabel: (name: string, locked: boolean) => `${locked ? 'Unlock' : 'Lock'} ${name}`,
-  stateLabels: { hidden: 'hidden', locked: 'locked', agent: 'edited by the agent' },
-};
-
-const ghostAt = cssVars({ '--ghost-x': '150px', '--ghost-y': '44px' });
-
-<>
-  <Input variant="soft" size="xs" prefix={<Search aria-hidden className="size-icon-sm" />} placeholder="Filter layers" aria-label="Filter layers" />
-  <LayerTree {...labels} aria-label="Layers" dragLabel="Badge" dragIcon={<Component />} style={ghostAt}>
-    <LayerTreeItem itemId="frame" depth={0} icon={<Frame />} label="Pricing / Desktop" expandable open />
-    <LayerTreeItem itemId="cards" depth={1} icon={<Rows3 />} label="Cards" expandable open caption="auto, 12" />
-    <LayerTreeItem itemId="starter" depth={2} icon={<Square />} label="Starter" expandable drop="before" />
-    <LayerTreeItem itemId="pro" depth={2} icon={<Square />} label="Pro" expandable open drop="inside" />
-    <LayerTreeItem itemId="button-primary" depth={3} icon={<Component />} label="Button / Primary" tag="Instance" selected />
-    <LayerTreeItem itemId="price" depth={3} icon={<Type />} label="Price" selected secondary />
-    <LayerTreeItem itemId="team" depth={2} icon={<Square />} label="Team" expandable agent />
-    <LayerTreeItem itemId="background" depth={1} icon={<Image />} label="Background photo" invisible locked end={<><EyeOff /><Lock /></>} />
-  </LayerTree>
-</>
-```
+## Example
 
 Layers:
 
 ```tsx
-const noun = (names: string[]) => {
-  const [only] = names;
-  return names.length === 1 && only !== undefined ? only : `${names.length} layers`;
-};
-
-const announce = (e: LayerTreeAnnouncement) => {
-  switch (e.type) {
-    case 'selected': return e.names.length === 1 ? `Selected ${e.names[0]}` : `${noun(e.names)} selected`;
-    case 'expanded': return `Expanded ${noun(e.names)}`;
-    case 'collapsed': return `Collapsed ${noun(e.names)}`;
-    case 'hid': return `Hid ${noun(e.names)}`;
-    case 'showed': return `Showed ${noun(e.names)}`;
-    case 'locked': return `Locked ${noun(e.names)}`;
-    case 'unlocked': return `Unlocked ${noun(e.names)}`;
-    case 'moved': return e.position === 'inside' ? `Moved ${noun(e.names)} into ${e.target}` : `Moved ${noun(e.names)} ${e.position} ${e.target}`;
-    case 'cancelled': return 'Move cancelled';
-    default: throw new Error(`Unhandled layer announcement: ${JSON.stringify(e)}`);
-  }
-};
-
-const labels = {
-  announce,
-  visibilityLabel: (name: string, hidden: boolean) => `${hidden ? 'Show' : 'Hide'} ${name}`,
-  lockLabel: (name: string, locked: boolean) => `${locked ? 'Unlock' : 'Lock'} ${name}`,
-  stateLabels: { hidden: 'hidden', locked: 'locked', agent: 'edited by the agent' },
-};
-
 <LayerTree {...labels} aria-label="Layers">
-  <LayerTreeItem itemId="frame" depth={0} icon={<Frame />} label="Pricing / Desktop" expandable open />
-  <LayerTreeItem itemId="cards" depth={1} icon={<LayoutGrid />} label="Cards" expandable open caption="auto, 12" />
+  <LayerTreeItem
+    itemId="frame"
+    depth={0}
+    icon={<Frame />}
+    label="Pricing / Desktop"
+    expandable
+    open
+  />
+  <LayerTreeItem
+    itemId="cards"
+    depth={1}
+    icon={<LayoutGrid />}
+    label="Cards"
+    expandable
+    open
+    caption="auto, 12"
+  />
   <LayerTreeItem itemId="starter" depth={2} icon={<Square />} label="Starter" expandable />
   <LayerTreeItem itemId="pro" depth={2} icon={<Square />} label="Pro" expandable open />
-  <LayerTreeItem itemId="button-primary" depth={3} icon={<Component />} label="Button / Primary" selected end={<Eye />} />
+  <LayerTreeItem
+    itemId="button-primary"
+    depth={3}
+    icon={<Component />}
+    label="Button / Primary"
+    selected
+    end={<Eye />}
+  />
   <LayerTreeItem itemId="team" depth={2} icon={<Square />} label="Team" expandable agent />
-  <LayerTreeItem itemId="header" depth={1} icon={<Component />} label="Header" component end={<Lock className="text-text-disabled" />} />
+  <LayerTreeItem
+    itemId="header"
+    depth={1}
+    icon={<Component />}
+    label="Header"
+    component
+    end={<Lock className="text-text-disabled" />}
+  />
 </LayerTree>
 ```
 

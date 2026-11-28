@@ -1,30 +1,65 @@
 'use client';
 import * as R from '@radix-ui/react-radio-group';
 import {
-  createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX,
+  createContext,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent,
+  type ReactNode,
+  type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useIndicator } from '../../hooks/use-indicator.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
-import { segmentedControlVariants, segmentedItemVariants, segmentedThumbVariants } from './segmented-control.variants.ts';
+import {
+  segmentedControlVariants,
+  segmentedItemVariants,
+  segmentedThumbVariants,
+} from './segmented-control.variants.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 
 type Orientation = 'horizontal' | 'vertical';
 /** The segment has no xl step. */
 type SegmentSize = Exclude<Size, 'xl'>;
 
-interface Ctx { variant: Variant; radius: BlockRadius | undefined; size: SegmentSize; orientation: Orientation }
-const SegCtx = createContext<Ctx>({ variant: 'solid', radius: undefined, size: 'md', orientation: 'horizontal' });
+interface Ctx {
+  variant: Variant;
+  radius: BlockRadius | undefined;
+  size: SegmentSize;
+  orientation: Orientation;
+}
+const SegCtx = createContext<Ctx>({
+  variant: 'solid',
+  radius: undefined,
+  size: 'md',
+  orientation: 'horizontal',
+});
 
 /** The snappy duration in ms (--cs-duration-snappy, read from the stylesheet; 210 when none defines it). */
 function snappyMs(): number {
-  const raw = getComputedStyle(document.documentElement).getPropertyValue('--cs-duration-snappy').trim();
+  const raw = getComputedStyle(document.documentElement)
+    .getPropertyValue('--cs-duration-snappy')
+    .trim();
   const value = Number.parseFloat(raw);
-  return Number.isFinite(value) ? (raw.endsWith('ms') ? value : raw.endsWith('s') ? value * 1000 : value) : 210;
+  return Number.isFinite(value)
+    ? raw.endsWith('ms')
+      ? value
+      : raw.endsWith('s')
+        ? value * 1000
+        : value
+    : 210;
 }
 
-export interface SegmentedControlProps extends Omit<ComponentProps<typeof R.Root>, 'value' | 'defaultValue' | 'onValueChange' | 'orientation' | 'dir'> {
+export interface SegmentedControlProps extends Omit<
+  ComponentProps<typeof R.Root>,
+  'value' | 'defaultValue' | 'onValueChange' | 'orientation' | 'dir'
+> {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
@@ -39,10 +74,24 @@ export interface SegmentedControlProps extends Omit<ComponentProps<typeof R.Root
 
 /** A radio group drawn as a segmented track. Compose with SegmentedControlItem. */
 export function SegmentedControl({
-  value, defaultValue = '', onValueChange, onKeyDown, size = 'md', variant = 'solid', radius,
-  orientation = 'horizontal', disabled = false, className, children, ...props
+  value,
+  defaultValue = '',
+  onValueChange,
+  onKeyDown,
+  size = 'md',
+  variant = 'solid',
+  radius,
+  orientation = 'horizontal',
+  disabled = false,
+  className,
+  children,
+  ...props
 }: SegmentedControlProps): JSX.Element {
-  const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
+  const [current, setCurrent] = useControllableState({
+    value,
+    defaultValue,
+    onChange: onValueChange,
+  });
   const ref = useRef<HTMLDivElement>(null);
   // The checked segment's box. The thumb is drawn there once measured; null until then, so nothing slides in on mount.
   const box = useIndicator(ref, '[role="radio"]', '[role="radio"][data-state="checked"]', current);
@@ -57,7 +106,7 @@ export function SegmentedControl({
     handled.current = current;
     if (!pointer.current) return;
     pointer.current = false;
-    setMoves(n => n + 1);
+    setMoves((n) => n + 1);
   }, [current]);
   // Each pointer move re-arms the guard: the thumb is done after its translate transition, or after snappy + 50 ms.
   useEffect(() => {
@@ -71,32 +120,65 @@ export function SegmentedControl({
     if (disabled) return;
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
     if (!step && e.key !== 'Home' && e.key !== 'End') return;
-    const items = [...(ref.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]:not(:disabled)') ?? [])];
+    const items = [
+      ...(ref.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]:not(:disabled)') ?? []),
+    ];
     if (!items.length) return;
-    const i = items.findIndex(el => el === document.activeElement);
-    const next = e.key === 'Home' ? items[0] : e.key === 'End' ? items[items.length - 1] : items[(i + (step ?? 0) + items.length) % items.length];
+    const i = items.findIndex((el) => el === document.activeElement);
+    const next =
+      e.key === 'Home'
+        ? items[0]
+        : e.key === 'End'
+          ? items[items.length - 1]
+          : items[(i + (step ?? 0) + items.length) % items.length];
     e.preventDefault();
     next?.focus();
     if (next?.dataset.value !== undefined) setCurrent(next.dataset.value);
   };
-  const segCtx = useMemo<Ctx>(() => ({ variant, radius, size, orientation }), [variant, radius, size, orientation]);
+  const segCtx = useMemo<Ctx>(
+    () => ({ variant, radius, size, orientation }),
+    [variant, radius, size, orientation],
+  );
   return (
     <SegCtx.Provider value={segCtx}>
       <R.Root
-        ref={ref} onKeyDown={handleKeyDown}
-        onPointerDownCapture={() => { pointer.current = true; }} onKeyDownCapture={() => { pointer.current = false; }}
-        data-slot="segmented-control" data-size={size} data-variant={variant}
+        ref={ref}
+        onKeyDown={handleKeyDown}
+        onPointerDownCapture={() => {
+          pointer.current = true;
+        }}
+        onKeyDownCapture={() => {
+          pointer.current = false;
+        }}
+        data-slot="segmented-control"
+        data-size={size}
+        data-variant={variant}
         data-moving={moves ? '' : undefined}
-        value={current} onValueChange={setCurrent} orientation={orientation} disabled={disabled}
-        className={cn(segmentedControlVariants({ variant, size, orientation, radius: radius ?? null }), 'relative group/seg', className)}
+        value={current}
+        onValueChange={setCurrent}
+        orientation={orientation}
+        disabled={disabled}
+        className={cn(
+          segmentedControlVariants({ variant, size, orientation, radius: radius ?? null }),
+          'relative group/seg',
+          className,
+        )}
         {...props}
       >
         {box && (
           <span
             aria-hidden
-            onTransitionEnd={e => { if (e.target === e.currentTarget && e.propertyName === 'translate') setMoves(0); }}
+            onTransitionEnd={(e) => {
+              if (e.target === e.currentTarget && e.propertyName === 'translate') setMoves(0);
+            }}
             className={segmentedThumbVariants({ variant })}
-            style={cssVars({ '--thumb-x': `${box.x}px`, '--thumb-y': `${box.y}px`, '--thumb-w': `${box.w}px`, '--thumb-h': `${box.h}px`, '--thumb-r': box.r })}
+            style={cssVars({
+              '--thumb-x': `${box.x}px`,
+              '--thumb-y': `${box.y}px`,
+              '--thumb-w': `${box.w}px`,
+              '--thumb-h': `${box.h}px`,
+              '--thumb-r': box.r,
+            })}
           />
         )}
         {children}
@@ -113,19 +195,54 @@ export interface SegmentedControlItemProps extends Omit<ComponentProps<typeof R.
   children?: ReactNode;
 }
 
-export function SegmentedControlItem({ icon, count, className, children, ...props }: SegmentedControlItemProps): JSX.Element {
+export function SegmentedControlItem({
+  icon,
+  count,
+  className,
+  children,
+  ...props
+}: SegmentedControlItemProps): JSX.Element {
   const ctx = useContext(SegCtx);
   // An icon-only segment (an icon and no children) takes the compact inline padding.
-  const compact = icon !== null && icon !== undefined && (children === null || children === undefined);
+  const compact =
+    icon !== null && icon !== undefined && (children === null || children === undefined);
   return (
     <R.Item
-      data-slot="segmented-control-item" data-value={props.value}
-      className={cn(segmentedItemVariants({ variant: ctx.variant, size: ctx.size, orientation: ctx.orientation, radius: ctx.radius ?? null }), compact && 'px-8', className)}
+      data-slot="segmented-control-item"
+      data-value={props.value}
+      className={cn(
+        segmentedItemVariants({
+          variant: ctx.variant,
+          size: ctx.size,
+          orientation: ctx.orientation,
+          radius: ctx.radius ?? null,
+        }),
+        compact && 'px-8',
+        className,
+      )}
       {...props}
     >
-      {icon !== null && icon !== undefined && <span data-slot="segmented-control-icon" aria-hidden className={cn('inline-grid place-items-center', ctx.orientation === 'vertical' ? 'size-icon-sm' : 'size-icon-md')}>{icon}</span>}
+      {icon !== null && icon !== undefined && (
+        <span
+          data-slot="segmented-control-icon"
+          aria-hidden
+          className={cn(
+            'inline-grid place-items-center',
+            ctx.orientation === 'vertical' ? 'size-icon-sm' : 'size-icon-md',
+          )}
+        >
+          {icon}
+        </span>
+      )}
       {children}
-      {count !== null && count !== undefined && <span data-slot="segmented-control-count" className="ml-auto text-caption font-normal text-text-tertiary">{count}</span>}
+      {count !== null && count !== undefined && (
+        <span
+          data-slot="segmented-control-count"
+          className="ml-auto text-caption font-normal text-text-tertiary"
+        >
+          {count}
+        </span>
+      )}
     </R.Item>
   );
 }

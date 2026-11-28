@@ -15,9 +15,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onCopy',
-        args: [
-          'npm run dev -- --host 192.168.0.12',
-        ],
+        args: ['npm run dev -- --host 192.168.0.12'],
       },
       {
         slot: 'button',

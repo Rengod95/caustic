@@ -71,9 +71,29 @@ Inspector select:
 
 ```tsx
 <div className="grid w-192 gap-8">
-  <PickerTrigger variant="soft" trailing={<PickerTriggerChevron kind="dropdown" />} aria-label="Horizontal constraint, Left and right" leading={<MoveHorizontal />}>Left & right</PickerTrigger>
-  <PickerTrigger variant="soft" trailing={<PickerTriggerChevron kind="dropdown" />} aria-label="Vertical constraint, Top" leading={<MoveVertical />}>Top</PickerTrigger>
-  <PickerTrigger variant="soft" trailing={<PickerTriggerChevron kind="dropdown" />} aria-label="Distribution, Packed">Packed</PickerTrigger>
+  <PickerTrigger
+    variant="soft"
+    trailing={<PickerTriggerChevron kind="dropdown" />}
+    aria-label="Horizontal constraint, Left and right"
+    leading={<MoveHorizontal />}
+  >
+    Left & right
+  </PickerTrigger>
+  <PickerTrigger
+    variant="soft"
+    trailing={<PickerTriggerChevron kind="dropdown" />}
+    aria-label="Vertical constraint, Top"
+    leading={<MoveVertical />}
+  >
+    Top
+  </PickerTrigger>
+  <PickerTrigger
+    variant="soft"
+    trailing={<PickerTriggerChevron kind="dropdown" />}
+    aria-label="Distribution, Packed"
+  >
+    Packed
+  </PickerTrigger>
 </div>
 ```
 

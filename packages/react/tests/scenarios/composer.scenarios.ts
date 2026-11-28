@@ -19,9 +19,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onSubmit',
-        args: [
-          'Add saved cards',
-        ],
+        args: ['Add saved cards'],
       },
     ],
   },
@@ -83,9 +81,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onSubmit',
-        args: [
-          'Add saved cards',
-        ],
+        args: ['Add saved cards'],
       },
     ],
   },

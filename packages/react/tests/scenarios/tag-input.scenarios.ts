@@ -4,9 +4,7 @@ export const scenarios = [
   {
     name: 'Enter adds a tag',
     props: {
-      defaultValue: [
-        'pricing',
-      ],
+      defaultValue: ['pricing'],
     },
     steps: [
       {
@@ -25,12 +23,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          [
-            'pricing',
-            'checkout',
-          ],
-        ],
+        args: [['pricing', 'checkout']],
       },
       {
         focused: 'control',
@@ -52,21 +45,14 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          [
-            'dark mode',
-          ],
-        ],
+        args: [['dark mode']],
       },
     ],
   },
   {
     name: 'Backspace on empty removes the last tag',
     props: {
-      defaultValue: [
-        'pricing',
-        'checkout',
-      ],
+      defaultValue: ['pricing', 'checkout'],
     },
     steps: [
       {
@@ -81,20 +67,14 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          [
-            'pricing',
-          ],
-        ],
+        args: [['pricing']],
       },
     ],
   },
   {
     name: 'duplicates are ignored',
     props: {
-      defaultValue: [
-        'pricing',
-      ],
+      defaultValue: ['pricing'],
     },
     steps: [
       {

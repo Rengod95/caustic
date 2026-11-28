@@ -1,23 +1,51 @@
 'use client';
 import { Minus } from '../../icons/index.ts';
-import { useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
+import {
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent,
+  type ReactNode,
+  type JSX,
+} from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { NumberField } from '../number-field/number-field.tsx';
 import type { Size } from '../../lib/common-props.ts';
-import { gridTracksFieldBox, gridTracksFieldInput, gridTracksFooter, gridTracksHeading, gridTracksIndex, gridTracksList, gridTracksRow, gridTracksUnit, gridTracksUnitItem, gridTracksVariants } from './grid-tracks.variants.ts';
+import {
+  gridTracksFieldBox,
+  gridTracksFieldInput,
+  gridTracksFooter,
+  gridTracksHeading,
+  gridTracksIndex,
+  gridTracksList,
+  gridTracksRow,
+  gridTracksUnit,
+  gridTracksUnitItem,
+  gridTracksVariants,
+} from './grid-tracks.variants.ts';
 
 export type TrackUnit = 'fr' | 'px' | 'auto';
-export interface Track { size: number | null; unit: TrackUnit }
+export interface Track {
+  size: number | null;
+  unit: TrackUnit;
+}
 /** An array of tracks. The optional `unit` marker only exposes the literal union to the type check; arrays never carry it. */
 export type TrackList = Track[];
 
 const UNITS: TrackUnit[] = ['fr', 'px', 'auto'];
-const DEFAULT_TRACKS: Track[] = [{ size: 1, unit: 'fr' }, { size: 240, unit: 'px' }, { size: null, unit: 'auto' }];
+const DEFAULT_TRACKS: Track[] = [
+  { size: 1, unit: 'fr' },
+  { size: 240, unit: 'px' },
+  { size: null, unit: 'auto' },
+];
 
 /** Row keys of the track list: one number per track, kept while that track stays in the list. `next` is the next unused number. */
-interface RowKeys { ids: number[]; next: number }
+interface RowKeys {
+  ids: number[];
+  next: number;
+}
 
 /**
  * Brings the row keys to the track count. Tracks cut from the end lose their keys; tracks that were added get new ones.
@@ -55,28 +83,62 @@ export interface GridTracksProps extends Omit<ComponentProps<'div'>, 'onChange' 
 
 /** Columns (or rows) of a grid layout: index, size, unit switch and remove button per track, plus add. */
 export function GridTracks({
-  tracks, defaultTracks = DEFAULT_TRACKS, onTracksChange, heading, footer, trackLabel, unitLabel, removeLabel, autoLabel, disabled = false,
-  size: sizeProp, className, ...props
+  tracks,
+  defaultTracks = DEFAULT_TRACKS,
+  onTracksChange,
+  heading,
+  footer,
+  trackLabel,
+  unitLabel,
+  removeLabel,
+  autoLabel,
+  disabled = false,
+  size: sizeProp,
+  className,
+  ...props
 }: GridTracksProps): JSX.Element {
   const size: Exclude<Size, 'xl'> = sizeProp ?? 'md';
-  const [list, setList] = useControllableState<Track[]>({ value: tracks, defaultValue: defaultTracks, onChange: onTracksChange });
-  const [rowKeys, setRowKeys] = useState<RowKeys>(() => fitRowKeys({ ids: [], next: 0 }, list.length));
+  const [list, setList] = useControllableState<Track[]>({
+    value: tracks,
+    defaultValue: defaultTracks,
+    onChange: onTracksChange,
+  });
+  const [rowKeys, setRowKeys] = useState<RowKeys>(() =>
+    fitRowKeys({ ids: [], next: 0 }, list.length),
+  );
   // A track the caller adds (footer) arrives as a longer list: fit the keys during render, so the new row has its key at once.
   const keys = fitRowKeys(rowKeys, list.length);
   if (keys !== rowKeys) setRowKeys(keys);
   const update = (i: number, next: Track) => setList(list.map((t, at) => (at === i ? next : t)));
-  const chooseUnit = (i: number, unit: TrackUnit) => update(i, { unit, size: unit === 'auto' ? null : (list[i]?.size ?? (unit === 'fr' ? 1 : 240)) });
+  const chooseUnit = (i: number, unit: TrackUnit) =>
+    update(i, {
+      unit,
+      size: unit === 'auto' ? null : (list[i]?.size ?? (unit === 'fr' ? 1 : 240)),
+    });
   const removeTrack = (i: number) => {
-    setRowKeys(prev => ({ ids: prev.ids.filter((_, at) => at !== i), next: prev.next }));
+    setRowKeys((prev) => ({ ids: prev.ids.filter((_, at) => at !== i), next: prev.next }));
     setList(list.filter((_, at) => at !== i));
   };
   return (
-    <div data-slot="grid-tracks" role="group" aria-label="Grid tracks" aria-disabled={disabled || undefined} className={cn(gridTracksVariants({ size }), className)} {...props}>
-      {heading !== null && heading !== undefined && <div data-slot="grid-tracks-heading" className={gridTracksHeading()}>{heading}</div>}
+    <div
+      data-slot="grid-tracks"
+      role="group"
+      aria-label="Grid tracks"
+      aria-disabled={disabled || undefined}
+      className={cn(gridTracksVariants({ size }), className)}
+      {...props}
+    >
+      {heading !== null && heading !== undefined && (
+        <div data-slot="grid-tracks-heading" className={gridTracksHeading()}>
+          {heading}
+        </div>
+      )}
       <div data-slot="grid-tracks-list" className={gridTracksList({ size })}>
         {list.map((track, i) => (
           <div key={keys.ids[i]} data-slot="grid-tracks-row" className={gridTracksRow({ size })}>
-            <span data-slot="grid-tracks-index" aria-hidden className={gridTracksIndex({ size })}>{i + 1}</span>
+            <span data-slot="grid-tracks-index" aria-hidden className={gridTracksIndex({ size })}>
+              {i + 1}
+            </span>
             <div data-slot="grid-tracks-field" className="min-w-0 flex-1">
               <NumberField
                 aria-label={trackLabel(i + 1)}
@@ -88,26 +150,62 @@ export function GridTracks({
                 readOnly={track.unit === 'auto'}
                 disabled={disabled}
                 min={0}
-                onValueChange={value => update(i, { ...track, size: value })}
+                onValueChange={(value) => update(i, { ...track, size: value })}
               />
             </div>
-            <UnitSwitch label={unitLabel(i + 1)} autoLabel={autoLabel} unit={track.unit} disabled={disabled} size={size} onChoose={unit => chooseUnit(i, unit)} />
-            <IconButton data-slot="grid-tracks-remove" size={size === 'lg' ? 'sm' : 'xs'} label={removeLabel(i + 1)} disabled={disabled} onClick={() => removeTrack(i)}>
+            <UnitSwitch
+              label={unitLabel(i + 1)}
+              autoLabel={autoLabel}
+              unit={track.unit}
+              disabled={disabled}
+              size={size}
+              onChoose={(unit) => chooseUnit(i, unit)}
+            />
+            <IconButton
+              data-slot="grid-tracks-remove"
+              size={size === 'lg' ? 'sm' : 'xs'}
+              label={removeLabel(i + 1)}
+              disabled={disabled}
+              onClick={() => removeTrack(i)}
+            >
               <Minus />
             </IconButton>
           </div>
         ))}
       </div>
-      {footer !== null && footer !== undefined && <div data-slot="grid-tracks-footer" className={gridTracksFooter()}>{footer}</div>}
+      {footer !== null && footer !== undefined && (
+        <div data-slot="grid-tracks-footer" className={gridTracksFooter()}>
+          {footer}
+        </div>
+      )}
     </div>
   );
 }
 
-function UnitSwitch({ label, autoLabel, unit, disabled, size, onChoose }: { label: string; autoLabel: string; unit: TrackUnit; disabled: boolean; size: Exclude<Size, 'xl'> | undefined; onChoose: (unit: TrackUnit) => void }) {
+function UnitSwitch({
+  label,
+  autoLabel,
+  unit,
+  disabled,
+  size,
+  onChoose,
+}: {
+  label: string;
+  autoLabel: string;
+  unit: TrackUnit;
+  disabled: boolean;
+  size: Exclude<Size, 'xl'> | undefined;
+  onChoose: (unit: TrackUnit) => void;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   // Radio group keys: Right / Down next, Left / Up previous, wrapping.
   const key = (e: KeyboardEvent<HTMLDivElement>) => {
-    const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+    const step =
+      e.key === 'ArrowRight' || e.key === 'ArrowDown'
+        ? 1
+        : e.key === 'ArrowLeft' || e.key === 'ArrowUp'
+          ? -1
+          : 0;
     if (!step || disabled) return;
     e.preventDefault();
     const at = UNITS.indexOf(unit);
@@ -117,8 +215,15 @@ function UnitSwitch({ label, autoLabel, unit, disabled, size, onChoose }: { labe
     if (target !== undefined) onChoose(target);
   };
   return (
-    <div ref={ref} data-slot="grid-tracks-unit" role="radiogroup" aria-label={label} className={gridTracksUnit({ size })} onKeyDown={key}>
-      {UNITS.map(u => (
+    <div
+      ref={ref}
+      data-slot="grid-tracks-unit"
+      role="radiogroup"
+      aria-label={label}
+      className={gridTracksUnit({ size })}
+      onKeyDown={key}
+    >
+      {UNITS.map((u) => (
         <button
           key={u}
           type="button"

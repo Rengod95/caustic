@@ -35,7 +35,7 @@ export const entry: CatalogEntryInput = defineEntry({
   a11y: {
     labelRequired: true,
     notes: [
-      'Follows the WAI-ARIA window splitter pattern: a focusable separator whose aria-valuenow is the controlled size, with aria-valuemin / aria-valuemax and aria-controls pointing at the panel. Studio needs no collapse-on-Enter on the handle; collapse is the panel\'s job.',
+      "Follows the WAI-ARIA window splitter pattern: a focusable separator whose aria-valuenow is the controlled size, with aria-valuemin / aria-valuemax and aria-controls pointing at the panel. Studio needs no collapse-on-Enter on the handle; collapse is the panel's job.",
       'Dragging has two non-drag alternatives (WCAG 2.5.7): the arrow, Home and End keys, and double-click reset.',
       'The hit strip is 8px thick, below the 24px target. The keyboard alternative and the fact that the strip is a long edge target are the argument for the exception; see the open question.',
       'aria-valuetext is emitted only when the app supplies formatValueText (so any unit text is translated by the app); otherwise aria-valuenow alone carries the value and the component owns no built-in text.',
@@ -49,18 +49,24 @@ export const entry: CatalogEntryInput = defineEntry({
     step: 'Arrow-key step in px.',
     largeStep: 'Step in px when Shift is held with an arrow key.',
     resetValue: 'Size to return to on double-click. When omitted, double-click does nothing.',
-    reverse: 'The panel grows toward the handle instead of away from it, so the direction flips: for a right-hand panel (handle on its left edge) dragging or pressing left grows it. Vertical: ArrowLeft / drag left grows. Horizontal: ArrowUp / drag up grows.',
-    label: 'Accessible name (aria-label), for example "Navigation panel width". Required, and supplied by the app so it can be translated.',
-    formatValueText: 'Builds aria-valuetext from the size (for example the size followed by a translated unit). When not supplied, no aria-valuetext is emitted and aria-valuenow alone describes the value; the component owns no built-in text.',
+    reverse:
+      'The panel grows toward the handle instead of away from it, so the direction flips: for a right-hand panel (handle on its left edge) dragging or pressing left grows it. Vertical: ArrowLeft / drag left grows. Horizontal: ArrowUp / drag up grows.',
+    label:
+      'Accessible name (aria-label), for example "Navigation panel width". Required, and supplied by the app so it can be translated.',
+    formatValueText:
+      'Builds aria-valuetext from the size (for example the size followed by a translated unit). When not supplied, no aria-valuetext is emitted and aria-valuenow alone describes the value; the component owns no built-in text.',
     controls: 'id of the panel being resized (aria-controls).',
     disabled: 'Not focusable, no pointer or key response, aria-disabled="true".',
   },
   events: {
-    onValueChange: 'a drag step, an arrow / Home / End key or a double-click changes the size. The payload is the new clamped, rounded size in px. It is not fired when the size does not change.',
+    onValueChange:
+      'a drag step, an arrow / Home / End key or a double-click changes the size. The payload is the new clamped, rounded size in px. It is not fired when the size does not change.',
     onResizeStart: 'a pointer drag begins; the payload is the size at that moment',
-    onResizeEnd: 'a pointer drag ends or is cancelled; the payload is the final size (the start size when cancelled)',
+    onResizeEnd:
+      'a pointer drag ends or is cancelled; the payload is the final size (the start size when cancelled)',
   },
   variants: {
-    orientation: 'Orientation of the bar itself (the aria-orientation value). vertical: a vertical bar that resizes a width. horizontal: a horizontal bar that resizes a height.',
+    orientation:
+      'Orientation of the bar itself (the aria-orientation value). vertical: a vertical bar that resizes a width. horizontal: a horizontal bar that resizes a height.',
   },
 });

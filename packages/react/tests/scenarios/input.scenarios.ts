@@ -16,9 +16,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          'Lagoon',
-        ],
+        args: ['Lagoon'],
       },
       {
         focused: 'control',
@@ -58,9 +56,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          'orbit',
-        ],
+        args: ['orbit'],
       },
       {
         focused: 'control',

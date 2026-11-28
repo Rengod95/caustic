@@ -1,11 +1,31 @@
 'use client';
-import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown } from '../../icons/index.ts';
-import type { ComponentProps, CSSProperties, KeyboardEvent, MouseEvent, ReactNode, JSX } from 'react';
+import {
+  ArrowDown,
+  ArrowUp,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsUpDown,
+} from '../../icons/index.ts';
+import type {
+  ComponentProps,
+  CSSProperties,
+  KeyboardEvent,
+  MouseEvent,
+  ReactNode,
+  JSX,
+} from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { Checkbox } from '../checkbox/checkbox.tsx';
 import type { BlockRadius } from '../../lib/common-props.ts';
-import { tableCellVariants, tableHeadingVariants, tableRowVariants, tableVariants, type TableSize, type TableVariant } from './table.variants.ts';
+import {
+  tableCellVariants,
+  tableHeadingVariants,
+  tableRowVariants,
+  tableVariants,
+  type TableSize,
+  type TableVariant,
+} from './table.variants.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 
 export interface TableColumn {
@@ -18,7 +38,10 @@ export interface TableColumn {
   width?: number;
 }
 export type TableRow = { id: string } & Record<string, unknown>;
-export interface TableSort { key: string; direction: 'ascending' | 'descending' }
+export interface TableSort {
+  key: string;
+  direction: 'ascending' | 'descending';
+}
 
 export interface TableProps extends Omit<ComponentProps<'div'>, 'children'> {
   columns: TableColumn[];
@@ -63,11 +86,14 @@ export interface TableProps extends Omit<ComponentProps<'div'>, 'children'> {
   size?: TableSize;
 }
 
-const pageButton = 'inline-flex h-control-lg min-w-control-lg items-center justify-center gap-4 rounded-sm px-8 text-body tabular-nums text-text-secondary outline-none transition-control press hover:bg-fill-hover hover:text-text focus-visible:shadow-focus [&_svg]:size-icon-sm';
+const pageButton =
+  'inline-flex h-control-lg min-w-control-lg items-center justify-center gap-4 rounded-sm px-8 text-body tabular-nums text-text-secondary outline-none transition-control press hover:bg-fill-hover hover:text-text focus-visible:shadow-focus [&_svg]:size-icon-sm';
 /** The current page is a raised thumb: surface-raised fill and a 1px border edge; focus keeps the edge. */
-const pageCurrent = 'bg-surface-raised font-semibold text-text shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]';
+const pageCurrent =
+  'bg-surface-raised font-semibold text-text shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]';
 const noSelectedKeys: string[] = [];
-const colWidth = (w?: number): CSSProperties | undefined => (w === null || w === undefined ? undefined : cssVars({ '--col-w': `${w}px` }));
+const colWidth = (w?: number): CSSProperties | undefined =>
+  w === null || w === undefined ? undefined : cssVars({ '--col-w': `${w}px` });
 
 /**
  * Text of a cell value. Primitives read as String() gives them, null and undefined as nothing. A Date keeps its own
@@ -77,7 +103,13 @@ const colWidth = (w?: number): CSSProperties | undefined => (w === null || w ===
 function cellText(value: unknown): string {
   if (value === null || value === undefined) return '';
   if (typeof value === 'string') return value;
-  if (typeof value === 'number' || typeof value === 'boolean' || typeof value === 'bigint' || typeof value === 'symbol') return String(value);
+  if (
+    typeof value === 'number' ||
+    typeof value === 'boolean' ||
+    typeof value === 'bigint' ||
+    typeof value === 'symbol'
+  )
+    return String(value);
   if (value instanceof Date) return value.toString();
   try {
     return JSON.stringify(value) ?? '';
@@ -88,35 +120,86 @@ function cellText(value: unknown): string {
 
 /** Data table: toolbar, row selection, sortable columns, row actions and a footer with summary and pager. */
 export function Table({
-  columns, rows, renderCell, rowLabel, rowActions, toolbar, selectable = false, selectionMode = 'none', onRowActivate, dividers = true, selectedKeys, defaultSelectedKeys = noSelectedKeys, onSelectedKeysChange,
-  sort, onSortChange, summary, page, pageCount, onPageChange, pagerLabel = 'Pagination', maxHeight, variant, radius, size, className, ...props
+  columns,
+  rows,
+  renderCell,
+  rowLabel,
+  rowActions,
+  toolbar,
+  selectable = false,
+  selectionMode = 'none',
+  onRowActivate,
+  dividers = true,
+  selectedKeys,
+  defaultSelectedKeys = noSelectedKeys,
+  onSelectedKeysChange,
+  sort,
+  onSortChange,
+  summary,
+  page,
+  pageCount,
+  onPageChange,
+  pagerLabel = 'Pagination',
+  maxHeight,
+  variant,
+  radius,
+  size,
+  className,
+  ...props
 }: TableProps): JSX.Element {
-  const [selected, setSelected] = useControllableState<string[]>({ value: selectedKeys, defaultValue: defaultSelectedKeys, onChange: onSelectedKeysChange });
-  const allOn = rows.length > 0 && rows.every(r => selected.includes(r.id));
-  const someOn = rows.some(r => selected.includes(r.id));
-  const nameOf = (row: TableRow) => rowLabel?.(row) ?? cellText(row[columns[0]?.key ?? 'id'] ?? row.id);
-  const toggleRow = (id: string) => setSelected(selected.includes(id) ? selected.filter(k => k !== id) : [...selected, id]);
+  const [selected, setSelected] = useControllableState<string[]>({
+    value: selectedKeys,
+    defaultValue: defaultSelectedKeys,
+    onChange: onSelectedKeysChange,
+  });
+  const allOn = rows.length > 0 && rows.every((r) => selected.includes(r.id));
+  const someOn = rows.some((r) => selected.includes(r.id));
+  const nameOf = (row: TableRow) =>
+    rowLabel?.(row) ?? cellText(row[columns[0]?.key ?? 'id'] ?? row.id);
+  const toggleRow = (id: string) =>
+    setSelected(selected.includes(id) ? selected.filter((k) => k !== id) : [...selected, id]);
   const single = selectionMode === 'single';
   const pickable = single || onRowActivate !== undefined;
   // Roving tab stop of pickable rows: the chosen row, else the first.
-  const stopId = rows.find(r => selected.includes(r.id))?.id ?? rows[0]?.id;
+  const stopId = rows.find((r) => selected.includes(r.id))?.id ?? rows[0]?.id;
   const activate = (row: TableRow) => {
     if (single) setSelected([row.id]);
     onRowActivate?.(row);
   };
   const rowClick = (row: TableRow) => (e: MouseEvent<HTMLTableRowElement>) => {
-    if (e.target instanceof Element && e.target.closest('button, a, input, [role="checkbox"]')) return;
+    if (e.target instanceof Element && e.target.closest('button, a, input, [role="checkbox"]'))
+      return;
     activate(row);
   };
   const rowKey = (row: TableRow) => (e: KeyboardEvent<HTMLTableRowElement>) => {
     if (e.target !== e.currentTarget) return;
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(row); return; }
-    const to = e.key === 'ArrowDown' ? e.currentTarget.nextElementSibling : e.key === 'ArrowUp' ? e.currentTarget.previousElementSibling
-      : e.key === 'Home' ? e.currentTarget.parentElement?.firstElementChild : e.key === 'End' ? e.currentTarget.parentElement?.lastElementChild : null;
-    if (to instanceof HTMLElement) { e.preventDefault(); to.focus(); }
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      activate(row);
+      return;
+    }
+    const to =
+      e.key === 'ArrowDown'
+        ? e.currentTarget.nextElementSibling
+        : e.key === 'ArrowUp'
+          ? e.currentTarget.previousElementSibling
+          : e.key === 'Home'
+            ? e.currentTarget.parentElement?.firstElementChild
+            : e.key === 'End'
+              ? e.currentTarget.parentElement?.lastElementChild
+              : null;
+    if (to instanceof HTMLElement) {
+      e.preventDefault();
+      to.focus();
+    }
   };
-  const pager = page !== null && page !== undefined && pageCount !== null && pageCount !== undefined;
-  const footerSummary = summary ?? (selectable ? `${rows.filter(r => selected.includes(r.id)).length} of ${rows.length} selected` : null);
+  const pager =
+    page !== null && page !== undefined && pageCount !== null && pageCount !== undefined;
+  const footerSummary =
+    summary ??
+    (selectable
+      ? `${rows.filter((r) => selected.includes(r.id)).length} of ${rows.length} selected`
+      : null);
   const hasFooter = (footerSummary !== null && footerSummary !== undefined) || pager;
   const sizeOf = size ?? 'md';
   const heading = tableHeadingVariants({ variant, size: sizeOf, dividers });
@@ -129,69 +212,142 @@ export function Table({
       className={cn(tableVariants({ variant, radius }), className)}
       {...props}
     >
-      {toolbar !== null && toolbar !== undefined && <div data-slot="table-toolbar" className="flex flex-wrap items-center gap-8 border-b border-border-subtle px-12 py-10">{toolbar}</div>}
+      {toolbar !== null && toolbar !== undefined && (
+        <div
+          data-slot="table-toolbar"
+          className="flex flex-wrap items-center gap-8 border-b border-border-subtle px-12 py-10"
+        >
+          {toolbar}
+        </div>
+      )}
       <div
         data-slot="table-scroll"
-        style={maxHeight === null || maxHeight === undefined ? undefined : cssVars({ '--table-max-h': `${maxHeight}px` })}
-        className={cn('overflow-x-auto', maxHeight !== null && maxHeight !== undefined && 'max-h-(--table-max-h) overflow-y-auto')}
+        style={
+          maxHeight === null || maxHeight === undefined
+            ? undefined
+            : cssVars({ '--table-max-h': `${maxHeight}px` })
+        }
+        className={cn(
+          'overflow-x-auto',
+          maxHeight !== null && maxHeight !== undefined && 'max-h-(--table-max-h) overflow-y-auto',
+        )}
       >
-        <table data-slot="table-grid" className="w-full min-w-table-min-w border-collapse text-body">
+        <table
+          data-slot="table-grid"
+          className="w-full min-w-table-min-w border-collapse text-body"
+        >
           <thead data-slot="table-head">
             <tr>
               {selectable && (
-                <th data-slot="table-heading" scope="col" className={cn(heading, 'w-table-select-w text-start')}>
+                <th
+                  data-slot="table-heading"
+                  scope="col"
+                  className={cn(heading, 'w-table-select-w text-start')}
+                >
                   <Checkbox
-                    data-slot="table-head-check" aria-label="Select all"
+                    data-slot="table-head-check"
+                    aria-label="Select all"
                     checked={allOn ? true : someOn ? 'indeterminate' : false}
-                    onCheckedChange={next => setSelected(next === true ? rows.map(r => r.id) : [])}
+                    onCheckedChange={(next) =>
+                      setSelected(next === true ? rows.map((r) => r.id) : [])
+                    }
                   />
                 </th>
               )}
-              {columns.map(col => {
+              {columns.map((col) => {
                 const active = sort?.key === col.key ? sort.direction : undefined;
-                const Glyph = active === 'ascending' ? ArrowUp : active === 'descending' ? ArrowDown : ChevronsUpDown;
+                const Glyph =
+                  active === 'ascending'
+                    ? ArrowUp
+                    : active === 'descending'
+                      ? ArrowDown
+                      : ChevronsUpDown;
                 return (
                   <th
-                    key={col.key} data-slot="table-heading" scope="col" aria-sort={active}
+                    key={col.key}
+                    data-slot="table-heading"
+                    scope="col"
+                    aria-sort={active}
                     style={colWidth(col.width)}
-                    className={cn(heading, col.align === 'end' ? 'text-end' : 'text-start', col.width !== null && col.width !== undefined && 'w-[var(--col-w)]')}
+                    className={cn(
+                      heading,
+                      col.align === 'end' ? 'text-end' : 'text-start',
+                      col.width !== null && col.width !== undefined && 'w-[var(--col-w)]',
+                    )}
                   >
                     {col.sortable ? (
                       <button
-                        type="button" data-slot="table-sort"
+                        type="button"
+                        data-slot="table-sort"
                         className="inline-flex items-center gap-4 rounded-xs text-inherit outline-none transition-control press hover:text-text focus-visible:shadow-focus [&_svg]:size-icon-sm [&_svg]:shrink-0"
-                        onClick={() => onSortChange?.({ key: col.key, direction: active === 'ascending' ? 'descending' : 'ascending' })}
+                        onClick={() =>
+                          onSortChange?.({
+                            key: col.key,
+                            direction: active === 'ascending' ? 'descending' : 'ascending',
+                          })
+                        }
                       >
-                        {col.header}<Glyph aria-hidden />
+                        {col.header}
+                        <Glyph aria-hidden />
                       </button>
-                    ) : col.header}
+                    ) : (
+                      col.header
+                    )}
                   </th>
                 );
               })}
-              {rowActions && <th data-slot="table-heading" scope="col" className={cn(heading, 'w-40')}><span className="sr-only">Actions</span></th>}
+              {rowActions && (
+                <th data-slot="table-heading" scope="col" className={cn(heading, 'w-40')}>
+                  <span className="sr-only">Actions</span>
+                </th>
+              )}
             </tr>
           </thead>
           <tbody data-slot="table-body">
-            {rows.map(row => {
+            {rows.map((row) => {
               const on = selected.includes(row.id);
               return (
                 <tr
-                  key={row.id} data-slot="table-row" aria-selected={selectable || single ? on : undefined}
+                  key={row.id}
+                  data-slot="table-row"
+                  aria-selected={selectable || single ? on : undefined}
                   tabIndex={pickable ? (row.id === stopId ? 0 : -1) : undefined}
-                  onClick={pickable ? rowClick(row) : undefined} onKeyDown={pickable ? rowKey(row) : undefined}
-                  className={tableRowVariants({ size: sizeOf, selection: single ? 'single' : 'multiple', dividers, pickable })}
+                  onClick={pickable ? rowClick(row) : undefined}
+                  onKeyDown={pickable ? rowKey(row) : undefined}
+                  className={tableRowVariants({
+                    size: sizeOf,
+                    selection: single ? 'single' : 'multiple',
+                    dividers,
+                    pickable,
+                  })}
                 >
                   {selectable && (
                     <td data-slot="table-cell" className={cell}>
-                      <Checkbox data-slot="table-row-check" aria-label={`Select ${nameOf(row)}`} checked={on} onCheckedChange={() => toggleRow(row.id)} />
+                      <Checkbox
+                        data-slot="table-row-check"
+                        aria-label={`Select ${nameOf(row)}`}
+                        checked={on}
+                        onCheckedChange={() => toggleRow(row.id)}
+                      />
                     </td>
                   )}
-                  {columns.map(col => (
-                    <td key={col.key} data-slot="table-cell" className={cn(cell, col.align === 'end' ? 'text-end tabular-nums' : 'text-start')}>
+                  {columns.map((col) => (
+                    <td
+                      key={col.key}
+                      data-slot="table-cell"
+                      className={cn(
+                        cell,
+                        col.align === 'end' ? 'text-end tabular-nums' : 'text-start',
+                      )}
+                    >
                       {renderCell ? renderCell(row, col) : cellText(row[col.key])}
                     </td>
                   ))}
-                  {rowActions && <td data-slot="table-cell" className={cell}>{rowActions(row)}</td>}
+                  {rowActions && (
+                    <td data-slot="table-cell" className={cell}>
+                      {rowActions(row)}
+                    </td>
+                  )}
                 </tr>
               );
             })}
@@ -199,18 +355,51 @@ export function Table({
         </table>
       </div>
       {hasFooter && (
-        <div data-slot="table-footer" className="flex flex-wrap items-center justify-between gap-8 border-t border-border-subtle px-12 py-8 text-small font-normal text-text-tertiary">
-          {footerSummary !== null && footerSummary !== undefined ? <span data-slot="table-summary">{footerSummary}</span> : <span />}
+        <div
+          data-slot="table-footer"
+          className="flex flex-wrap items-center justify-between gap-8 border-t border-border-subtle px-12 py-8 text-small font-normal text-text-tertiary"
+        >
+          {footerSummary !== null && footerSummary !== undefined ? (
+            <span data-slot="table-summary">{footerSummary}</span>
+          ) : (
+            <span />
+          )}
           {pager && (
-            <nav data-slot="table-pager" aria-label={pagerLabel} className="flex flex-wrap items-center gap-4">
-              <button type="button" data-slot="table-page-prev" aria-label="Previous page" className={pageButton} onClick={() => onPageChange?.(Math.max(1, page - 1))}><ChevronLeft aria-hidden /></button>
-              {Array.from({ length: pageCount }, (_, i) => i + 1).map(n => (
+            <nav
+              data-slot="table-pager"
+              aria-label={pagerLabel}
+              className="flex flex-wrap items-center gap-4"
+            >
+              <button
+                type="button"
+                data-slot="table-page-prev"
+                aria-label="Previous page"
+                className={pageButton}
+                onClick={() => onPageChange?.(Math.max(1, page - 1))}
+              >
+                <ChevronLeft aria-hidden />
+              </button>
+              {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => (
                 <button
-                  key={n} type="button" data-slot="table-page" aria-current={n === page ? 'page' : undefined}
-                  className={cn(pageButton, n === page && pageCurrent)} onClick={() => onPageChange?.(n)}
-                >{n}</button>
+                  key={n}
+                  type="button"
+                  data-slot="table-page"
+                  aria-current={n === page ? 'page' : undefined}
+                  className={cn(pageButton, n === page && pageCurrent)}
+                  onClick={() => onPageChange?.(n)}
+                >
+                  {n}
+                </button>
               ))}
-              <button type="button" data-slot="table-page-next" aria-label="Next page" className={pageButton} onClick={() => onPageChange?.(Math.min(pageCount, page + 1))}><ChevronRight aria-hidden /></button>
+              <button
+                type="button"
+                data-slot="table-page-next"
+                aria-label="Next page"
+                className={pageButton}
+                onClick={() => onPageChange?.(Math.min(pageCount, page + 1))}
+              >
+                <ChevronRight aria-hidden />
+              </button>
             </nav>
           )}
         </div>

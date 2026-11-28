@@ -16,7 +16,9 @@ export const thinkingGlyphVariants: StaticVariantFn = cva(
   'relative inline-grid size-icon-sm shrink-0 place-items-center text-text-tertiary [&_svg]:size-icon-sm',
 );
 
-export const thinkingVerbVariants: StaticVariantFn = cva('shrink-0 font-medium text-text-secondary');
+export const thinkingVerbVariants: StaticVariantFn = cva(
+  'shrink-0 font-medium text-text-secondary',
+);
 export const thinkingPreviewVariants: StaticVariantFn = cva('min-w-0 truncate text-text-tertiary');
 
 /** The thought: the rule's centre lines up with the glyph column (6px in), the text starts where the verb does (20px). */

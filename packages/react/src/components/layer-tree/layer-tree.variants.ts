@@ -7,13 +7,20 @@ type LayerTreeVariantAxes = { indent?: 'sm' | 'md' | 'lg' };
 /** The tree: a grid with a 4px row gap (owner 2026-10-27: 1px was too tight; filled rows now read apart). Relative, because
  *  the drag ghost is positioned inside it. Container-level props live here: indent (the depth step of every row). Row-level
  *  state (selected, hidden, locked, agent, component) is carried by the rows. */
-export const layerTreeVariants: VariantFn<LayerTreeVariantAxes> = cva('relative grid gap-4 font-ui text-body text-text', {
-  variants: {
-    // The depth step of the nested rows: sm 10px, md 14px (the tree-indent token, own), lg 18px.
-    indent: { sm: '[--cs-size-tree-indent:calc(var(--spacing)*10)]', md: '', lg: '[--cs-size-tree-indent:calc(var(--spacing)*18)]' },
+export const layerTreeVariants: VariantFn<LayerTreeVariantAxes> = cva(
+  'relative grid gap-4 font-ui text-body text-text',
+  {
+    variants: {
+      // The depth step of the nested rows: sm 10px, md 14px (the tree-indent token, own), lg 18px.
+      indent: {
+        sm: '[--cs-size-tree-indent:calc(var(--spacing)*10)]',
+        md: '',
+        lg: '[--cs-size-tree-indent:calc(var(--spacing)*18)]',
+      },
+    },
+    defaultVariants: { indent: 'md' },
   },
-  defaultVariants: { indent: 'md' },
-});
+);
 
 type LayerTreeRowRadiusVariantAxes = { radius?: BlockRadius };
 
@@ -25,7 +32,11 @@ export const layerTreeRowRadiusVariants: VariantFn<LayerTreeRowRadiusVariantAxes
   defaultVariants: { radius: 'sm' },
 });
 
-type LayerTreeRowVariantAxes = { variant?: Variant; size?: 'xs' | 'sm' | 'md' | 'lg'; enter?: boolean };
+type LayerTreeRowVariantAxes = {
+  variant?: Variant;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  enter?: boolean;
+};
 
 /**
  * One layer row. 28px, 6px inline padding; the depth indent is a margin on the twisty (--depth x tree indent).
@@ -59,10 +70,24 @@ export const layerTreeRowVariants: VariantFn<LayerTreeRowVariantAxes> = cva(
     },
     compoundVariants: [
       // The drop-inside row is always in the ink accent: solid = ink fill; subtle = muted fill with a 1px border edge; soft = muted fill with a dashed outline; outline = a 1.5px ink edge; ghost = the muted fill.
-      { variant: 'solid', className: 'data-[drop=inside]:bg-surface-inverse data-[drop=inside]:text-text-inverse' },
-      { variant: 'subtle', className: 'data-[drop=inside]:bg-surface-muted data-[drop=inside]:inset-ring data-[drop=inside]:inset-ring-border' },
-      { variant: 'soft', className: 'data-[drop=inside]:bg-surface-muted data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-border-strong' },
-      { variant: 'outline', className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-surface-inverse)]' },
+      {
+        variant: 'solid',
+        className: 'data-[drop=inside]:bg-surface-inverse data-[drop=inside]:text-text-inverse',
+      },
+      {
+        variant: 'subtle',
+        className:
+          'data-[drop=inside]:bg-surface-muted data-[drop=inside]:inset-ring data-[drop=inside]:inset-ring-border',
+      },
+      {
+        variant: 'soft',
+        className:
+          'data-[drop=inside]:bg-surface-muted data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-border-strong',
+      },
+      {
+        variant: 'outline',
+        className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-surface-inverse)]',
+      },
       { variant: 'ghost', className: 'data-[drop=inside]:bg-surface-muted' },
     ],
     defaultVariants: { variant: 'soft', size: 'md' },
@@ -115,10 +140,14 @@ export const layerTreeCheckVariants: StaticVariantFn = cva(
 );
 
 // Tabular figures: a caption can carry a size or count ("auto, 12"), which should not shift from row to row.
-export const layerTreeCaptionVariants: StaticVariantFn = cva('text-caption font-medium tabular-nums text-text-tertiary');
+export const layerTreeCaptionVariants: StaticVariantFn = cva(
+  'text-caption font-medium tabular-nums text-text-tertiary',
+);
 
 /** Agent mark: a 6px spinning spectrum dot. */
-export const layerTreeMarkVariants: StaticVariantFn = cva('size-6 flex-none rounded-full spectrum-fill');
+export const layerTreeMarkVariants: StaticVariantFn = cva(
+  'size-6 flex-none rounded-full spectrum-fill',
+);
 
 type LayerTreeToggleVariantAxes = { kind?: 'visibility' | 'lock' };
 
@@ -144,24 +173,23 @@ export const layerTreeToggleVariants: VariantFn<LayerTreeToggleVariantAxes> = cv
   },
 );
 
-export const layerTreeVisibilityVariants = (): string => layerTreeToggleVariants({ kind: 'visibility' });
+export const layerTreeVisibilityVariants = (): string =>
+  layerTreeToggleVariants({ kind: 'visibility' });
 export const layerTreeLockVariants = (): string => layerTreeToggleVariants({ kind: 'lock' });
 
 /**
  * Drop line before / after a row: 2px along the edge from the text start, with an 8px ring dot at its start.
  * accent.solid, because canvas.selection is readOnly for the canvas. It fades in (opacity only) when it appears.
  */
-export const layerTreeDropVariants: StaticVariantFn = cva(
-  [
-    // Centred in the 3px row gap: half the gap plus half the 2px line above the row edge.
-    // The enter offsets reset to rest: they inherit from a popover's enter modifiers, and the fade is opacity only.
-    'animate-enter [--cs-enter-x:0] [--cs-enter-y:0] [--cs-enter-scale:1] pointer-events-none absolute right-6 -top-[calc(var(--spacing)*2.5)] h-2 rounded-xs',
-    'left-[calc(var(--spacing)*6+var(--depth)*var(--cs-size-tree-indent))]',
-    'before:absolute before:-left-4 before:-top-4 before:size-8 before:rounded-full before:bg-surface before:content-[""]',
-    'data-[drop=after]:-bottom-[calc(var(--spacing)*2.5)] data-[drop=after]:top-auto',
-    'bg-surface-inverse before:shadow-[inset_0_0_0_2px_var(--cs-color-surface-inverse)]',
-  ],
-);
+export const layerTreeDropVariants: StaticVariantFn = cva([
+  // Centred in the 3px row gap: half the gap plus half the 2px line above the row edge.
+  // The enter offsets reset to rest: they inherit from a popover's enter modifiers, and the fade is opacity only.
+  'animate-enter [--cs-enter-x:0] [--cs-enter-y:0] [--cs-enter-scale:1] pointer-events-none absolute right-6 -top-[calc(var(--spacing)*2.5)] h-2 rounded-xs',
+  'left-[calc(var(--spacing)*6+var(--depth)*var(--cs-size-tree-indent))]',
+  'before:absolute before:-left-4 before:-top-4 before:size-8 before:rounded-full before:bg-surface before:content-[""]',
+  'data-[drop=after]:-bottom-[calc(var(--spacing)*2.5)] data-[drop=after]:top-auto',
+  'bg-surface-inverse before:shadow-[inset_0_0_0_2px_var(--cs-color-surface-inverse)]',
+]);
 
 type LayerTreeGhostVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -169,9 +197,18 @@ type LayerTreeGhostVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 export const layerTreeGhostVariants: VariantFn<LayerTreeGhostVariantAxes> = cva(
   'glass glass-thick glass-shadow-4 pointer-events-none absolute left-(--ghost-x) top-(--ghost-y) z-10 flex items-center gap-6 rounded-sm px-10 text-text',
   {
-    variants: { size: { xs: 'h-control-sm text-caption', sm: 'h-tree-row-sm text-small font-medium', md: 'h-control-md text-body', lg: 'h-control-lg text-body' } },
+    variants: {
+      size: {
+        xs: 'h-control-sm text-caption',
+        sm: 'h-tree-row-sm text-small font-medium',
+        md: 'h-control-md text-body',
+        lg: 'h-control-lg text-body',
+      },
+    },
     defaultVariants: { size: 'md' },
   },
 );
 
-export const layerTreeGhostIconVariants: StaticVariantFn = cva('inline-flex size-icon-sm flex-none items-center justify-center [&_svg]:size-full');
+export const layerTreeGhostIconVariants: StaticVariantFn = cva(
+  'inline-flex size-icon-sm flex-none items-center justify-center [&_svg]:size-full',
+);

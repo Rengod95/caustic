@@ -10,7 +10,9 @@ import { Menu, MenuGroup, MenuHeading, MenuItem, MenuSeparator } from './menu.ts
 const recorder = (value: unknown) => {
   if (typeof value !== 'function') return undefined;
   const record = value;
-  return (event: unknown) => { record(event); };
+  return (event: unknown) => {
+    record(event);
+  };
 };
 
 export const fixture: Fixture = defineFixture({
@@ -20,29 +22,76 @@ export const fixture: Fixture = defineFixture({
     <Menu aria-label="Themes" {...menu} inline defaultOpen>
       <MenuGroup>
         <MenuHeading>Themes</MenuHeading>
-        <MenuItem selected={selected === true} danger={danger === true} disabled={disabled === true} {...defined({ onSelect: recorder(onSelect) })}icon={<Check />} end="default">Lagoon</MenuItem>
+        <MenuItem
+          selected={selected === true}
+          danger={danger === true}
+          disabled={disabled === true}
+          {...defined({ onSelect: recorder(onSelect) })}
+          icon={<Check />}
+          end="default"
+        >
+          Lagoon
+        </MenuItem>
         <MenuItem icon={<Moon />}>Lagoon Dark</MenuItem>
-        <MenuItem icon={<Palette />} end={<><Kbd>⌘</Kbd><Kbd>3</Kbd></>}>Orbit Brand</MenuItem>
+        <MenuItem
+          icon={<Palette />}
+          end={
+            <>
+              <Kbd>⌘</Kbd>
+              <Kbd>3</Kbd>
+            </>
+          }
+        >
+          Orbit Brand
+        </MenuItem>
       </MenuGroup>
       <MenuSeparator />
       <MenuItem icon={<WandSparkles />}>Generate from prompt…</MenuItem>
-      <MenuItem danger icon={<Trash2 />}>Delete theme</MenuItem>
+      <MenuItem danger icon={<Trash2 />}>
+        Delete theme
+      </MenuItem>
     </Menu>
   )),
   examples: {
     'select-and-menu': () => (
       <>
-        <PickerTrigger open aria-haspopup="menu" trailing={<PickerTriggerChevron />} leading={<Badge token size="sm" swatch="var(--cs-color-category-blue)">lagoon</Badge>}>Theme</PickerTrigger>
+        <PickerTrigger
+          open
+          aria-haspopup="menu"
+          trailing={<PickerTriggerChevron />}
+          leading={
+            <Badge token size="sm" swatch="var(--cs-color-category-blue)">
+              lagoon
+            </Badge>
+          }
+        >
+          Theme
+        </PickerTrigger>
         <Menu aria-label="Themes" inline defaultOpen>
           <MenuGroup>
             <MenuHeading>Themes</MenuHeading>
-            <MenuItem selected icon={<Check />} end="default">Lagoon</MenuItem>
+            <MenuItem selected icon={<Check />} end="default">
+              Lagoon
+            </MenuItem>
             <MenuItem icon={<Moon />}>Lagoon Dark</MenuItem>
-            <MenuItem data-highlighted="" icon={<Palette />} end={<><Kbd>⌘</Kbd><Kbd>3</Kbd></>}>Orbit Brand</MenuItem>
+            <MenuItem
+              data-highlighted=""
+              icon={<Palette />}
+              end={
+                <>
+                  <Kbd>⌘</Kbd>
+                  <Kbd>3</Kbd>
+                </>
+              }
+            >
+              Orbit Brand
+            </MenuItem>
           </MenuGroup>
           <MenuSeparator />
           <MenuItem icon={<WandSparkles />}>Generate from prompt…</MenuItem>
-          <MenuItem danger icon={<Trash2 />}>Delete theme</MenuItem>
+          <MenuItem danger icon={<Trash2 />}>
+            Delete theme
+          </MenuItem>
         </Menu>
       </>
     ),

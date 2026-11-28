@@ -67,10 +67,26 @@ File upload:
 
 ```tsx
 const rows: Record<FileUploadItem['status'], FileUploadItem> = {
-  uploading: { id: 'u1', name: 'hero-photo.avif', status: 'uploading', progress: 64, description: '2.6 of 4.1 MB, 4s left' },
+  uploading: {
+    id: 'u1',
+    name: 'hero-photo.avif',
+    status: 'uploading',
+    progress: 64,
+    description: '2.6 of 4.1 MB, 4s left',
+  },
   done: { id: 'd1', name: 'brand-guidelines.pdf', status: 'done', description: '1.2 MB, Uploaded' },
-  warning: { id: 'w1', name: 'pitch-deck.pdf', status: 'warning', description: 'Uploaded, 2 fonts were replaced.' },
-  error: { id: 'e1', name: 'export-final-final.fig', status: 'error', description: '72 MB is over the 50 MB limit.' },
+  warning: {
+    id: 'w1',
+    name: 'pitch-deck.pdf',
+    status: 'warning',
+    description: 'Uploaded, 2 fonts were replaced.',
+  },
+  error: {
+    id: 'e1',
+    name: 'export-final-final.fig',
+    status: 'error',
+    description: '72 MB is over the 50 MB limit.',
+  },
 };
 
 const hint = 'PNG, SVG, PDF or Figma file, up to 50 MB';

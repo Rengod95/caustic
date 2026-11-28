@@ -1,5 +1,12 @@
 import { cva } from 'class-variance-authority';
-import { radiusClass, shadowClass, subtleEdgeClass, type Tone, type Radius, type Shadow } from '../../lib/common-props.ts';
+import {
+  radiusClass,
+  shadowClass,
+  subtleEdgeClass,
+  type Tone,
+  type Radius,
+  type Shadow,
+} from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type ToastVariantAxes = {
@@ -47,9 +54,21 @@ export const toastVariants: VariantFn<ToastVariantAxes> = cva(
       { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
       { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
       { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
-      { variant: 'subtle', tone: 'neutral', className: `bg-surface-muted ${subtleEdgeClass.neutral}` },
-      { variant: 'subtle', tone: 'success', className: `bg-success-wash ${subtleEdgeClass.success}` },
-      { variant: 'subtle', tone: 'warning', className: `bg-warning-wash ${subtleEdgeClass.warning}` },
+      {
+        variant: 'subtle',
+        tone: 'neutral',
+        className: `bg-surface-muted ${subtleEdgeClass.neutral}`,
+      },
+      {
+        variant: 'subtle',
+        tone: 'success',
+        className: `bg-success-wash ${subtleEdgeClass.success}`,
+      },
+      {
+        variant: 'subtle',
+        tone: 'warning',
+        className: `bg-warning-wash ${subtleEdgeClass.warning}`,
+      },
       { variant: 'subtle', tone: 'danger', className: `bg-danger-wash ${subtleEdgeClass.danger}` },
       { variant: 'subtle', tone: 'info', className: `bg-info-wash ${subtleEdgeClass.info}` },
       { variant: 'outline', tone: 'neutral', className: 'inset-ring inset-ring-border' },
@@ -66,26 +85,46 @@ export const toastVariants: VariantFn<ToastVariantAxes> = cva(
       { size: 'lg', action: false, className: 'pe-14' },
       { size: 'lg', action: true, className: 'pe-10' },
     ],
-    defaultVariants: { variant: 'solid', tone: 'neutral', action: false, size: 'md', radius: 'md', shadow: 'md' },
+    defaultVariants: {
+      variant: 'solid',
+      tone: 'neutral',
+      action: false,
+      size: 'md',
+      radius: 'md',
+      shadow: 'md',
+    },
   },
 );
 
 type ToastMainVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /** The text block: a mark column and the title/detail column, 8px apart (10 at lg). */
-export const toastMain: VariantFn<ToastMainVariantAxes> = cva('grid min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)] items-start break-keep wrap-anywhere', {
-  variants: {
-    size: { xs: 'gap-x-8', sm: 'gap-x-8', md: 'gap-x-8', lg: 'gap-x-10' },
+export const toastMain: VariantFn<ToastMainVariantAxes> = cva(
+  'grid min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)] items-start break-keep wrap-anywhere',
+  {
+    variants: {
+      size: { xs: 'gap-x-8', sm: 'gap-x-8', md: 'gap-x-8', lg: 'gap-x-10' },
+    },
+    defaultVariants: { size: 'md' },
   },
-  defaultVariants: { size: 'md' },
-});
+);
 
-type ToastMarkVariantAxes = { tone?: Tone; align?: 'start' | 'center'; size?: 'xs' | 'sm' | 'md' | 'lg' };
+type ToastMarkVariantAxes = {
+  tone?: Tone;
+  align?: 'start' | 'center';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+};
 
 /** The status mark: a bare glyph in the status text colour (no fill), in a box as tall as the title line (align start) or as the whole text block (align center). neutral has no mark. */
 export const toastMark: VariantFn<ToastMarkVariantAxes> = cva('grid flex-none place-items-center', {
   variants: {
-    tone: { neutral: '', success: 'text-success-text', warning: 'text-warning-text', danger: 'text-danger-text', info: 'text-info-text' },
+    tone: {
+      neutral: '',
+      success: 'text-success-text',
+      warning: 'text-warning-text',
+      danger: 'text-danger-text',
+      info: 'text-info-text',
+    },
     // start: the box is the first text line, so the glyph centres on the title. center: the box spans the whole text block (title and detail) and the glyph centres on it.
     align: { start: '', center: 'row-span-2 self-center' },
     size: {

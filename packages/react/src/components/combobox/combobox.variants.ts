@@ -12,17 +12,20 @@ type ComboboxVariantAxes = { mode?: 'inline' | 'popup'; size?: 'xs' | 'sm' | 'md
  * inline mode: the Input, 6px, then the listbox. popup mode rendered in place: the trigger, then the panel 14px below
  * (font picker; the gap steps with the size: xs 8, sm 12). Floating, the root holds only the trigger.
  */
-export const comboboxVariants: VariantFn<ComboboxVariantAxes> = cva('grid min-w-0 gap-6 outline-none', {
-  variants: {
-    mode: { inline: '', popup: 'gap-14' },
-    size: { xs: '', sm: '', md: '', lg: '' },
+export const comboboxVariants: VariantFn<ComboboxVariantAxes> = cva(
+  'grid min-w-0 gap-6 outline-none',
+  {
+    variants: {
+      mode: { inline: '', popup: 'gap-14' },
+      size: { xs: '', sm: '', md: '', lg: '' },
+    },
+    compoundVariants: [
+      { mode: 'popup', size: 'xs', className: 'gap-8' },
+      { mode: 'popup', size: 'sm', className: 'gap-12' },
+    ],
+    defaultVariants: { mode: 'inline', size: 'md' },
   },
-  compoundVariants: [
-    { mode: 'popup', size: 'xs', className: 'gap-8' },
-    { mode: 'popup', size: 'sm', className: 'gap-12' },
-  ],
-  defaultVariants: { mode: 'inline', size: 'md' },
-});
+);
 
 type ComboboxListboxVariantAxes = { mode?: 'inline' | 'popup'; grouped?: boolean };
 
@@ -66,7 +69,9 @@ export const comboboxLeadingVariants: StaticVariantFn = cva(
 );
 
 /** Label and description on one baseline (owner 2026-10-28, model menu): the label keeps its width, the description truncates first. */
-export const comboboxTextVariants: StaticVariantFn = cva('flex min-w-0 flex-1 items-baseline gap-8');
+export const comboboxTextVariants: StaticVariantFn = cva(
+  'flex min-w-0 flex-1 items-baseline gap-8',
+);
 
 export const comboboxLabelVariants: StaticVariantFn = cva('max-w-full shrink-0 truncate');
 
@@ -78,10 +83,13 @@ export const comboboxDescriptionVariants: StaticVariantFn = cva(
 type ComboboxCheckVariantAxes = { end?: boolean };
 
 /** Trailing check of the chosen option (secondary); it takes the end position when there is no meta. */
-export const comboboxCheckVariants: VariantFn<ComboboxCheckVariantAxes> = cva('inline-flex shrink-0 items-center text-text-secondary group-data-[disabled]:text-text-disabled [&_svg]:size-icon-sm', {
-  variants: { end: { true: 'ml-auto', false: '' } },
-  defaultVariants: { end: true },
-});
+export const comboboxCheckVariants: VariantFn<ComboboxCheckVariantAxes> = cva(
+  'inline-flex shrink-0 items-center text-text-secondary group-data-[disabled]:text-text-disabled [&_svg]:size-icon-sm',
+  {
+    variants: { end: { true: 'ml-auto', false: '' } },
+    defaultVariants: { end: true },
+  },
+);
 
 /** Right-aligned type or hint (color, dimension). Tertiary; secondary on the chosen option, and never on a disabled one. */
 export const comboboxMetaVariants: StaticVariantFn = cva(
@@ -93,10 +101,13 @@ export const comboboxBadgeVariants: StaticVariantFn = cva('inline-flex shrink-0 
 
 type ComboboxEmptyVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
-export const comboboxEmptyVariants: VariantFn<ComboboxEmptyVariantAxes> = cva('flex items-center text-body text-text-tertiary', {
-  variants: { size: optionRowSize },
-  defaultVariants: { size: 'md' },
-});
+export const comboboxEmptyVariants: VariantFn<ComboboxEmptyVariantAxes> = cva(
+  'flex items-center text-body text-text-tertiary',
+  {
+    variants: { size: optionRowSize },
+    defaultVariants: { size: 'md' },
+  },
+);
 
 type ComboboxPanelVariantAxes = { inline?: boolean };
 
@@ -105,14 +116,21 @@ type ComboboxPanelVariantAxes = { inline?: boolean };
  * and the footer. A column flex, so the search and listbox margins add up. The panel is as wide as the trigger. In place it centres in its column and shrinks with it; floating it scrolls within
  * the available height.
  */
-export const comboboxPanelVariants: VariantFn<ComboboxPanelVariantAxes> = cva('flex min-w-0 flex-col', {
-  variants: {
-    // The panel is as wide as the trigger. In place there is no Radix trigger variable: it follows the width of the combobox, which is the trigger's.
-    // In place the panel enters once it mounted (it is conditionally mounted, so it has no exit).
-    inline: { true: 'w-full animate-enter enter-scale origin-top', false: 'z-60 w-[var(--radix-popover-trigger-width)] max-h-(--radix-popover-content-available-height) overflow-y-auto' },
+export const comboboxPanelVariants: VariantFn<ComboboxPanelVariantAxes> = cva(
+  'flex min-w-0 flex-col',
+  {
+    variants: {
+      // The panel is as wide as the trigger. In place there is no Radix trigger variable: it follows the width of the combobox, which is the trigger's.
+      // In place the panel enters once it mounted (it is conditionally mounted, so it has no exit).
+      inline: {
+        true: 'w-full animate-enter enter-scale origin-top',
+        false:
+          'z-60 w-[var(--radix-popover-trigger-width)] max-h-(--radix-popover-content-available-height) overflow-y-auto',
+      },
+    },
+    defaultVariants: { inline: false },
   },
-  defaultVariants: { inline: false },
-});
+);
 
 /** The search Input wrapper, 4px above the list. */
 export const comboboxSearchVariants: StaticVariantFn = cva('mb-4 text-body');
@@ -126,13 +144,16 @@ type ComboboxRowVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
  * A footer action row (model menu "Connect provider…"): the option box in tertiary text. It is a Tab stop, so focus
  * draws the ring.
  */
-export const comboboxRowVariants: VariantFn<ComboboxRowVariantAxes> = cva([
-  'flex w-full min-w-0 cursor-pointer items-center rounded-sm text-left text-body text-text-tertiary outline-none',
-  'hover:bg-fill-hover focus-visible:bg-fill-hover focus-visible:shadow-focus transition-control press',
-], {
-  variants: { size: optionRowSize },
-  defaultVariants: { size: 'md' },
-});
+export const comboboxRowVariants: VariantFn<ComboboxRowVariantAxes> = cva(
+  [
+    'flex w-full min-w-0 cursor-pointer items-center rounded-sm text-left text-body text-text-tertiary outline-none',
+    'hover:bg-fill-hover focus-visible:bg-fill-hover focus-visible:shadow-focus transition-control press',
+  ],
+  {
+    variants: { size: optionRowSize },
+    defaultVariants: { size: 'md' },
+  },
+);
 
 type ComboboxRowLabelVariantAxes = { shimmer?: boolean };
 
@@ -140,10 +161,13 @@ type ComboboxRowLabelVariantAxes = { shimmer?: boolean };
  * The row label. shimmer (owner 2026-10-28, model menu): the shimmer sweeps the tertiary label, so the row reads as an
  * action waiting to happen rather than a disabled option (flags.agent shimmer=true). Reduced motion stops the sweep.
  */
-export const comboboxRowLabelVariants: VariantFn<ComboboxRowLabelVariantAxes> = cva('min-w-0 truncate', {
-  variants: { shimmer: { true: 'shimmer', false: '' } },
-  defaultVariants: { shimmer: false },
-});
+export const comboboxRowLabelVariants: VariantFn<ComboboxRowLabelVariantAxes> = cva(
+  'min-w-0 truncate',
+  {
+    variants: { shimmer: { true: 'shimmer', false: '' } },
+    defaultVariants: { shimmer: false },
+  },
+);
 
 /**
  * 18px tile with one centred capital or a 12px glyph, on the track fill with a secondary glyph. Disabled fill and text on a

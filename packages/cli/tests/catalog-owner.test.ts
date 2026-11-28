@@ -5,7 +5,9 @@ import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import type { Catalog } from '@caustic/catalog';
 
-const catalog: Catalog = JSON.parse(readFileSync(new URL('../../catalog/dist/catalog.json', import.meta.url), 'utf8'));
+const catalog: Catalog = JSON.parse(
+  readFileSync(new URL('../../catalog/dist/catalog.json', import.meta.url), 'utf8'),
+);
 const component = (id: string) => {
   const c = catalog.components[id];
   assert.ok(c, `catalog has ${id}`);
@@ -33,7 +35,10 @@ void describe('catalog owner', () => {
   void it('names an existing part export for every non-root owner', () => {
     for (const c of Object.values(catalog.components)) {
       for (const item of [...Object.values(c.events), ...Object.values(c.variants)]) {
-        assert.ok(item.owner === 'root' || c.exports.includes(item.owner), `${c.id}: owner ${item.owner}`);
+        assert.ok(
+          item.owner === 'root' || c.exports.includes(item.owner),
+          `${c.id}: owner ${item.owner}`,
+        );
       }
     }
   });

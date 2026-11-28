@@ -2,7 +2,8 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'popover',
-  intent: 'A floating panel anchored to an element, with an optional title and close button: compact controls on press.',
+  intent:
+    'A floating panel anchored to an element, with an optional title and close button: compact controls on press.',
   roles: ['overlay.anchored'],
   alsoFits: ['property.editor'],
   placement: ['overlay', 'toolbar', 'inspector'],
@@ -24,9 +25,7 @@ export const entry: CatalogEntryInput = defineEntry({
     Escape: 'close and return focus to the anchor',
     Tab: 'focus moves into the panel on open (the first control, else the panel), through the content, and closes when it leaves the panel (not trapped)',
   },
-  pointer: [
-    'pressing the anchor toggles the panel; pressing outside closes it',
-  ],
+  pointer: ['pressing the anchor toggles the panel; pressing outside closes it'],
   a11y: {
     labelRequired: true,
     notes: [
@@ -35,7 +34,8 @@ export const entry: CatalogEntryInput = defineEntry({
     ],
   },
   props: {
-    variant: 'Panel emphasis. solid (default) = raised fill with the shadow; subtle = the tone wash with a 1px inside edge in the tone; soft = the tone wash (the arrow follows); outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating panel is never see-through).',
+    variant:
+      'Panel emphasis. solid (default) = raised fill with the shadow; subtle = the tone wash with a 1px inside edge in the tone; soft = the tone wash (the arrow follows); outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating panel is never see-through).',
     radius: 'Corner radius of the panel.',
     shadow: 'Elevation of the panel. Default md; a ghost panel defaults to none.',
     size: 'Width and inset. xs: 240 wide, 10px padding, small type. sm: 240 wide, 14px padding. md: 280 wide, 14px padding. lg: 320 wide, 20px padding. Maximum width is 100% of the container.',
@@ -44,17 +44,20 @@ export const entry: CatalogEntryInput = defineEntry({
     anchor: 'The element the panel hangs from (rendered with asChild).',
     side: 'Side of the anchor. Flips when there is no room; the arrow follows.',
     align: 'Alignment against the anchor.',
-    title: 'Header title: a semibold heading that names the panel (aria-labelledby), with the close button at its end.',
+    title:
+      'Header title: a semibold heading that names the panel (aria-labelledby), with the close button at its end.',
     showClose: 'Close button at the end of the header (click and inline panels).',
     closeLabel: 'aria-label of the close button; the button renders only when it is given.',
     arrow: 'Show the pointer arrow. Off by default: a panel floats clear of its anchor.',
-    inline: 'Render the surface in place, open, in normal flow directly after the anchor (10px below it when the parent is a stack), without portal or positioning.',
+    inline:
+      'Render the surface in place, open, in normal flow directly after the anchor (10px below it when the parent is a stack), without portal or positioning.',
   },
   events: {
     onOpenChange: 'the anchor opens it; Escape or an outside press closes it',
   },
   variants: {
-    variant: 'Panel emphasis. solid (default) = raised fill with the shadow (a hued tone adds a 1px rim in its edge colour); subtle = the tone wash with a 1px inside edge in the tone (neutral: border); soft = the tone wash (the arrow follows); outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating panel is never see-through).',
+    variant:
+      'Panel emphasis. solid (default) = raised fill with the shadow (a hued tone adds a 1px rim in its edge colour); subtle = the tone wash with a 1px inside edge in the tone (neutral: border); soft = the tone wash (the arrow follows); outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating panel is never see-through).',
     radius: 'Corner radius of the panel. Default md (14).',
     shadow: 'Elevation of the panel. Default md; none = flat. A ghost panel defaults to none.',
   },

@@ -8,7 +8,13 @@ import { defined } from '../../lib/defined.ts';
 import { ToneScopeContext } from '../../lib/tone-scope.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
-  dialogBodyVariants, dialogDescriptionVariants, dialogFooterVariants, dialogHeaderVariants, dialogTitleVariants, dialogVariants, type EdgePad,
+  dialogBodyVariants,
+  dialogDescriptionVariants,
+  dialogFooterVariants,
+  dialogHeaderVariants,
+  dialogTitleVariants,
+  dialogVariants,
+  type EdgePad,
 } from './dialog.variants.ts';
 
 type DialogPlacement = 'center' | 'right' | 'left' | 'bottom';
@@ -33,7 +39,14 @@ interface DialogContextValue {
   closeLabel: string | undefined;
 }
 const DialogContext = createContext<DialogContextValue>({
-  placement: 'center', frame: 'compact', size: 'md', pad: undefined, dividers: false, icon: null, showClose: false, closeLabel: undefined,
+  placement: 'center',
+  frame: 'compact',
+  size: 'md',
+  pad: undefined,
+  dividers: false,
+  icon: null,
+  showClose: false,
+  closeLabel: undefined,
 });
 
 export interface DialogProps extends Omit<ComponentProps<typeof D.Content>, 'children' | 'title'> {
@@ -79,7 +92,8 @@ export interface DialogProps extends Omit<ComponentProps<typeof D.Content>, 'chi
 }
 
 /** The scrim: a fade with the content (enter gentle, exit quick). Radix keeps it mounted until the exit has run. */
-const overlayClass = 'fixed inset-0 z-60 bg-scrim data-[state=open]:animate-enter-dialog data-[state=closed]:animate-exit';
+const overlayClass =
+  'fixed inset-0 z-60 bg-scrim data-[state=open]:animate-enter-dialog data-[state=closed]:animate-exit';
 
 /**
  * Opaque raised dialog, centred. Without title it is the compact stack you compose with DialogHeader/Title/Description/Footer.
@@ -97,45 +111,107 @@ const keep = (e: Event) => e.preventDefault();
 
 /** The shared surface behind Dialog (centre) and Sheet (right, left, bottom). Not part of the public API: use Dialog or Sheet. */
 export function DialogSurface({
-  open, defaultOpen, onOpenChange, modal = true, placement = 'center', trigger, size, padding, radius, shadow,
-  dividers = false, title, description, icon, footer, inline = false, showClose = false, closeLabel, className, children,
-  onOpenAutoFocus, onFocusOutside, onInteractOutside, onPointerDownOutside, ...props
+  open,
+  defaultOpen,
+  onOpenChange,
+  modal = true,
+  placement = 'center',
+  trigger,
+  size,
+  padding,
+  radius,
+  shadow,
+  dividers = false,
+  title,
+  description,
+  icon,
+  footer,
+  inline = false,
+  showClose = false,
+  closeLabel,
+  className,
+  children,
+  onOpenAutoFocus,
+  onFocusOutside,
+  onInteractOutside,
+  onPointerDownOutside,
+  ...props
 }: DialogSurfaceProps): JSX.Element {
-  const frame: Frame = placement !== 'center' || (title !== null && title !== undefined) ? 'sectioned' : 'compact';
+  const frame: Frame =
+    placement !== 'center' || (title !== null && title !== undefined) ? 'sectioned' : 'compact';
   const edge = placement !== 'center';
   const pad: EdgePad | undefined = edge
-    ? (padding !== null && padding !== undefined ? edgePadStep[padding] : sizePad[size ?? 'md'])
-    : (padding !== null && padding !== undefined ? (frame === 'compact' ? compactPadStep[padding] : edgePadStep[padding]) : undefined);
-  const ctx = useMemo<DialogContextValue>(() => ({ placement, frame, size: size ?? 'md', pad, dividers, icon, showClose, closeLabel }), [placement, frame, size, pad, dividers, icon, showClose, closeLabel]);
+    ? padding !== null && padding !== undefined
+      ? edgePadStep[padding]
+      : sizePad[size ?? 'md']
+    : padding !== null && padding !== undefined
+      ? frame === 'compact'
+        ? compactPadStep[padding]
+        : edgePadStep[padding]
+      : undefined;
+  const ctx = useMemo<DialogContextValue>(
+    () => ({ placement, frame, size: size ?? 'md', pad, dividers, icon, showClose, closeLabel }),
+    [placement, frame, size, pad, dividers, icon, showClose, closeLabel],
+  );
   // An inline dialog is part of the page: it does not steal focus on mount and does not close when focus or pointer
   // moves elsewhere. Escape and close controls still close it.
   const Close = D.Close;
 
   const surface = {
-    'data-placement': placement, 'data-size': size ?? 'md',
-    ...(title !== null && title !== undefined && (description === null || description === undefined) ? { 'aria-describedby': undefined } : {}),
+    'data-placement': placement,
+    'data-size': size ?? 'md',
+    ...(title !== null && title !== undefined && (description === null || description === undefined)
+      ? { 'aria-describedby': undefined }
+      : {}),
     className: cn(
-      dialogVariants({ placement, frame, size, radius, shadow, pad: frame === 'compact' ? pad : undefined }),
-      placement === 'center' && (inline ? 'relative' : 'fixed left-1/2 top-1/2 z-60 w-[calc(100%-var(--cs-space-32))] max-h-[calc(100%-var(--cs-space-32))] -translate-x-1/2 -translate-y-1/2'),
+      dialogVariants({
+        placement,
+        frame,
+        size,
+        radius,
+        shadow,
+        pad: frame === 'compact' ? pad : undefined,
+      }),
+      placement === 'center' &&
+        (inline
+          ? 'relative'
+          : 'fixed left-1/2 top-1/2 z-60 w-[calc(100%-var(--cs-space-32))] max-h-[calc(100%-var(--cs-space-32))] -translate-x-1/2 -translate-y-1/2'),
       edge && (inline ? 'absolute' : 'fixed'),
-      (placement === 'right' || placement === 'left') && (inline ? 'w-[56%]' : 'w-sheet-md max-w-[calc(100%-var(--cs-space-20))]'),
+      (placement === 'right' || placement === 'left') &&
+        (inline ? 'w-[56%]' : 'w-sheet-md max-w-[calc(100%-var(--cs-space-20))]'),
       className,
     ),
     ...props,
   };
   const content = (
     <DialogContext value={ctx}>
-      {placement === 'bottom' && <span data-slot="dialog-grabber" aria-hidden className="mx-auto mt-6 h-4 w-grabber-w shrink-0 rounded-xs bg-fill-pressed" />}
+      {placement === 'bottom' && (
+        <span
+          data-slot="dialog-grabber"
+          aria-hidden
+          className="mx-auto mt-6 h-4 w-grabber-w shrink-0 rounded-xs bg-fill-pressed"
+        />
+      )}
       {title !== null && title !== undefined && (
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
-          {description !== null && description !== undefined && <DialogDescription>{description}</DialogDescription>}
+          {description !== null && description !== undefined && (
+            <DialogDescription>{description}</DialogDescription>
+          )}
         </DialogHeader>
       )}
-      {title !== null && title !== undefined && children !== null && children !== undefined ? <DialogBody>{children}</DialogBody> : children}
+      {title !== null && title !== undefined && children !== null && children !== undefined ? (
+        <DialogBody>{children}</DialogBody>
+      ) : (
+        children
+      )}
       {footer !== null && footer !== undefined && <DialogFooter>{footer}</DialogFooter>}
       {frame === 'compact' && showClose && (
-        <Close data-slot="dialog-close" {...(closeLabel !== undefined ? { 'aria-label': closeLabel } : {})} className="absolute right-10 top-10 inline-grid size-control-md place-items-center rounded-sm text-text-secondary outline-none transition-control press-sm hover:bg-fill-hover hover:text-text focus-visible:shadow-focus [&_svg]:size-icon-md">
+        <Close
+          data-slot="dialog-close"
+          {...(closeLabel !== undefined ? { 'aria-label': closeLabel } : {})}
+          className="absolute right-10 top-10 inline-grid size-control-md place-items-center rounded-sm text-text-secondary outline-none transition-control press-sm hover:bg-fill-hover hover:text-text focus-visible:shadow-focus [&_svg]:size-icon-md"
+        >
           <X />
         </Close>
       )}
@@ -157,9 +233,18 @@ export function DialogSurface({
     </D.Content>
   );
   return (
-    <D.Root {...defined({ open, defaultOpen: defaultOpen ?? (inline && open === undefined ? true : undefined), onOpenChange })} modal={inline ? false : modal}>
+    <D.Root
+      {...defined({
+        open,
+        defaultOpen: defaultOpen ?? (inline && open === undefined ? true : undefined),
+        onOpenChange,
+      })}
+      modal={inline ? false : modal}
+    >
       {trigger !== null && trigger !== undefined && <D.Trigger asChild>{trigger}</D.Trigger>}
-      {inline ? body : (
+      {inline ? (
+        body
+      ) : (
         <D.Portal>
           <D.Overlay data-slot="dialog-overlay" className={overlayClass} />
           {body}
@@ -178,16 +263,55 @@ export function DialogClose(props: ComponentProps<typeof D.Close>): JSX.Element 
  * Title and description. Compact frame: a 4px stack. Sectioned frame: the header band, holding the icon tile, the
  * heading (its children) and the close button.
  */
-export function DialogHeader({ className, children, ...props }: ComponentProps<'div'>): JSX.Element {
+export function DialogHeader({
+  className,
+  children,
+  ...props
+}: ComponentProps<'div'>): JSX.Element {
   const ctx = use(DialogContext);
-  if (ctx.frame === 'compact') return <div data-slot="dialog-header" className={cn('grid gap-4', className)} {...props}>{children}</div>;
+  if (ctx.frame === 'compact')
+    return (
+      <div data-slot="dialog-header" className={cn('grid gap-4', className)} {...props}>
+        {children}
+      </div>
+    );
   return (
-    <div data-slot="dialog-header" className={cn(dialogHeaderVariants({ placement: ctx.placement, dividers: ctx.dividers, size: ctx.size, pad: ctx.pad }), className)} {...props}>
-      {ctx.icon !== null && ctx.icon !== undefined && <span data-slot="dialog-icon" aria-hidden className={'inline-grid size-control-xl shrink-0 place-items-center rounded-md bg-surface-muted text-text-secondary [&_svg]:size-icon-lg'}>{ctx.icon}</span>}
-      <div data-slot="dialog-heading" className="grid min-w-0 flex-1 gap-4">{children}</div>
+    <div
+      data-slot="dialog-header"
+      className={cn(
+        dialogHeaderVariants({
+          placement: ctx.placement,
+          dividers: ctx.dividers,
+          size: ctx.size,
+          pad: ctx.pad,
+        }),
+        className,
+      )}
+      {...props}
+    >
+      {ctx.icon !== null && ctx.icon !== undefined && (
+        <span
+          data-slot="dialog-icon"
+          aria-hidden
+          className={
+            'inline-grid size-control-xl shrink-0 place-items-center rounded-md bg-surface-muted text-text-secondary [&_svg]:size-icon-lg'
+          }
+        >
+          {ctx.icon}
+        </span>
+      )}
+      <div data-slot="dialog-heading" className="grid min-w-0 flex-1 gap-4">
+        {children}
+      </div>
       {ctx.showClose && (
         <DialogClose asChild>
-          <IconButton data-slot="dialog-close" label={ctx.closeLabel ?? ''} size={ctx.placement === 'center' || ctx.size === 'lg' ? 'sm' : 'xs'}><X /></IconButton>
+          <IconButton
+            data-slot="dialog-close"
+            label={ctx.closeLabel ?? ''}
+            size={ctx.placement === 'center' || ctx.size === 'lg' ? 'sm' : 'xs'}
+          >
+            <X />
+          </IconButton>
         </DialogClose>
       )}
     </div>
@@ -196,22 +320,73 @@ export function DialogHeader({ className, children, ...props }: ComponentProps<'
 
 export function DialogTitle({ className, ...props }: ComponentProps<typeof D.Title>): JSX.Element {
   const ctx = use(DialogContext);
-  return <D.Title data-slot="dialog-title" className={cn(dialogTitleVariants({ placement: ctx.placement, frame: ctx.frame, size: ctx.size }), className)} {...props} />;
+  return (
+    <D.Title
+      data-slot="dialog-title"
+      className={cn(
+        dialogTitleVariants({ placement: ctx.placement, frame: ctx.frame, size: ctx.size }),
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
-export function DialogDescription({ className, ...props }: ComponentProps<typeof D.Description>): JSX.Element {
+export function DialogDescription({
+  className,
+  ...props
+}: ComponentProps<typeof D.Description>): JSX.Element {
   const ctx = use(DialogContext);
-  return <D.Description data-slot="dialog-description" className={cn(dialogDescriptionVariants({ placement: ctx.placement, frame: ctx.frame }), className)} {...props} />;
+  return (
+    <D.Description
+      data-slot="dialog-description"
+      className={cn(
+        dialogDescriptionVariants({ placement: ctx.placement, frame: ctx.frame }),
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 /** Scrolling body between the header and the footer. */
 export function DialogBody({ className, ...props }: ComponentProps<'div'>): JSX.Element {
   const ctx = use(DialogContext);
-  return <div data-slot="dialog-body" className={cn(dialogBodyVariants({ placement: ctx.placement, frame: ctx.frame, dividers: ctx.dividers, size: ctx.size, pad: ctx.pad }), className)} {...props} />;
+  return (
+    <div
+      data-slot="dialog-body"
+      className={cn(
+        dialogBodyVariants({
+          placement: ctx.placement,
+          frame: ctx.frame,
+          dividers: ctx.dividers,
+          size: ctx.size,
+          pad: ctx.pad,
+        }),
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 /** Actions, end-aligned with an 8px gap. A flex-1 empty element keeps one secondary action on the start edge. */
 export function DialogFooter({ className, ...props }: ComponentProps<'div'>): JSX.Element {
   const ctx = use(DialogContext);
-  return <div data-slot="dialog-footer" className={cn(dialogFooterVariants({ placement: ctx.placement, frame: ctx.frame, dividers: ctx.dividers, size: ctx.size, pad: ctx.pad }), className)} {...props} />;
+  return (
+    <div
+      data-slot="dialog-footer"
+      className={cn(
+        dialogFooterVariants({
+          placement: ctx.placement,
+          frame: ctx.frame,
+          dividers: ctx.dividers,
+          size: ctx.size,
+          pad: ctx.pad,
+        }),
+        className,
+      )}
+      {...props}
+    />
+  );
 }

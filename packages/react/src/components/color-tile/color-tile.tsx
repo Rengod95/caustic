@@ -4,7 +4,12 @@ import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size } from '../../lib/common-props.ts';
 import { parseHex } from '../../lib/color-math.ts';
 import {
-  colorTileAuditVariants, colorTileFooterVariants, colorTileMarkVariants, colorTileNameVariants, colorTileValueVariants, colorTileVariants,
+  colorTileAuditVariants,
+  colorTileFooterVariants,
+  colorTileMarkVariants,
+  colorTileNameVariants,
+  colorTileValueVariants,
+  colorTileVariants,
 } from './color-tile.variants.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 
@@ -32,7 +37,10 @@ export interface ColorTileProps extends Omit<ComponentProps<'div'>, 'children' |
   radius?: BlockRadius | undefined;
 }
 
-const channel = (v: number) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+const channel = (v: number) => {
+  const s = v / 255;
+  return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+};
 
 /** Light or dark text for a hex background: the one with the higher contrast ratio. Other CSS colors fall back to light. */
 function onColorFor(color: string): string {
@@ -43,22 +51,57 @@ function onColorFor(color: string): string {
 }
 
 /** Read-only color token card: the color fills the tile, the name, value and contrast audit overlay it in a serif display face. */
-export function ColorTile({ name, color, onColor, value, audit, size, radius, className, style, ...props }: ColorTileProps): JSX.Element {
-  const vars = { ...style, ...cssVars({ '--tile-bg': color, '--tile-fg': onColor ?? onColorFor(color) }) };
+export function ColorTile({
+  name,
+  color,
+  onColor,
+  value,
+  audit,
+  size,
+  radius,
+  className,
+  style,
+  ...props
+}: ColorTileProps): JSX.Element {
+  const vars = {
+    ...style,
+    ...cssVars({ '--tile-bg': color, '--tile-fg': onColor ?? onColorFor(color) }),
+  };
   return (
-    <div role="group" aria-label={name} data-slot="color-tile" data-size={size ?? 'md'} className={cn(colorTileVariants({ size, radius }), className)} style={vars} {...props}>
-      <b data-slot="color-tile-name" className={colorTileNameVariants({ size })}>{name}</b>
+    <div
+      role="group"
+      aria-label={name}
+      data-slot="color-tile"
+      data-size={size ?? 'md'}
+      className={cn(colorTileVariants({ size, radius }), className)}
+      style={vars}
+      {...props}
+    >
+      <b data-slot="color-tile-name" className={colorTileNameVariants({ size })}>
+        {name}
+      </b>
       <div data-slot="color-tile-footer" className={colorTileFooterVariants()}>
-        <span data-slot="color-tile-value" className={colorTileValueVariants()}>{value}</span>
+        <span data-slot="color-tile-value" className={colorTileValueVariants()}>
+          {value}
+        </span>
         <div data-slot="color-tile-audit" className={colorTileAuditVariants()}>
-          {audit.map(a => {
+          {audit.map((a) => {
             const result = a.pass ? 'pass' : 'fail';
             return (
-              <span key={a.against} data-slot="color-tile-audit-item" className="inline-flex items-baseline gap-4">
+              <span
+                key={a.against}
+                data-slot="color-tile-audit-item"
+                className="inline-flex items-baseline gap-4"
+              >
                 <span>{a.against}</span>
-                <span data-slot="color-tile-mark" data-result={result} className={colorTileMarkVariants({ result })}>
+                <span
+                  data-slot="color-tile-mark"
+                  data-result={result}
+                  className={colorTileMarkVariants({ result })}
+                >
                   {/* The glyph is decorative: the hidden word carries the result. */}
-                  <span aria-hidden="true">{a.pass ? '✓' : '✗'}</span> {a.ratio.toFixed(1)}<span className="sr-only"> {a.pass ? 'passes' : 'fails'}</span>
+                  <span aria-hidden="true">{a.pass ? '✓' : '✗'}</span> {a.ratio.toFixed(1)}
+                  <span className="sr-only"> {a.pass ? 'passes' : 'fails'}</span>
                 </span>
               </span>
             );

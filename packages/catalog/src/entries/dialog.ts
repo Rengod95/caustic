@@ -9,7 +9,10 @@ export const entry: CatalogEntryInput = defineEntry({
   keywords: ['modal', 'confirm', 'alert dialog', 'prompt', 'popup', 'lightbox'],
   pairs: ['button', 'field', 'input', 'tag-input', 'token-diff'],
   consider: [
-    { id: 'sheet', when: 'the task belongs at the right, left or bottom edge with the page still in view' },
+    {
+      id: 'sheet',
+      when: 'the task belongs at the right, left or bottom edge with the page still in view',
+    },
     { id: 'popover', when: 'a few compact controls belong next to the element that opened them' },
     { id: 'alert', when: 'the message needs no decision and can stay on the page' },
   ],
@@ -42,29 +45,36 @@ export const entry: CatalogEntryInput = defineEntry({
     DialogTitle: 'Accessible name of the dialog.',
   },
   props: {
-    padding: 'Inset of the surface (compact frame: sm 10, md 12, lg 16) or of its header, body and footer bands (sectioned frame: sm 12, md 16, lg 20).',
+    padding:
+      'Inset of the surface (compact frame: sm 10, md 12, lg 16) or of its header, body and footer bands (sectioned frame: sm 12, md 16, lg 20).',
     radius: 'Corner radius. Unset = lg.',
     shadow: 'Height shadow of the surface.',
     size: 'The width step. Compact xs 280 (popover-md) with the compact inset and an 8px gap, sm 320 (xs pads 10px); sectioned xs 320, sm 380 (modal-sm, the alert width); md 480, lg 640 for both.',
-    dividers: 'Hairlines (border.subtle) under the header and above the footer of the sectioned frame. Off by default: the bands are separated by space only. On, the body takes its full top padding (16px). No effect on the compact frame.',
+    dividers:
+      'Hairlines (border.subtle) under the header and above the footer of the sectioned frame. Off by default: the bands are separated by space only. On, the body takes its full top padding (16px). No effect on the compact frame.',
     open: 'Controlled open state.',
     defaultOpen: 'Uncontrolled initial state. Inline defaults to open.',
     modal: 'Trap focus and hide the page from assistive tech.',
     trigger: 'Element that opens the dialog (rendered with asChild).',
-    title: 'Header title. Given, the dialog renders the sectioned frame: DialogHeader (icon tile, title, description, close), DialogBody around the children and DialogFooter around footer.',
+    title:
+      'Header title. Given, the dialog renders the sectioned frame: DialogHeader (icon tile, title, description, close), DialogBody around the children and DialogFooter around footer.',
     description: 'Header supporting text (with title).',
     icon: 'Icon shown in the muted (surface-muted) tile before the title.',
     footer: 'Footer content (buttons, an optional flex-1 spacer), rendered in DialogFooter.',
     children: 'Body content with title; the parts of a custom layout without it.',
     inline: 'Render in place, open, without portal or overlay (docs, examples, embedded flows).',
-    showClose: 'Close button (top-right in the compact frame, at the end of the header in the sectioned frame).',
-    closeLabel: 'aria-label of the close button (e.g. "Close"). Required whenever showClose is true; no built-in default. Optional in the type only because it is unused when showClose is false.',
+    showClose:
+      'Close button (top-right in the compact frame, at the end of the header in the sectioned frame).',
+    closeLabel:
+      'aria-label of the close button (e.g. "Close"). Required whenever showClose is true; no built-in default. Optional in the type only because it is unused when showClose is false.',
   },
   events: {
     onOpenChange: 'Escape, a close control, a DialogClose button or an outside press closes it',
   },
   variants: {
-    radius: 'Corner radius of every corner. Unset = lg. Another key rounds every corner with that token.',
-    shadow: 'Height shadow of the surface; none removes it. The surface is always the opaque surface-raised fill.',
+    radius:
+      'Corner radius of every corner. Unset = lg. Another key rounds every corner with that token.',
+    shadow:
+      'Height shadow of the surface; none removes it. The surface is always the opaque surface-raised fill.',
   },
 });

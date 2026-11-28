@@ -1,8 +1,12 @@
 {
   "name": "@caustic/catalog",
   "version": "0.1.0",
-  "type": "module",
   "description": "Routing catalog of the Caustic components for agents: roles, intent, placement and the derived API.",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
   "exports": {
     ".": "./src/index.ts",
     "./catalog.json": "./dist/catalog.json",
@@ -33,9 +37,6 @@
     },
     "access": "public"
   },
-  "files": [
-    "dist"
-  ],
   "scripts": {
     "catalog": "tsx src/build.ts",
     "catalog:check": "tsx src/build.ts --check",
@@ -48,6 +49,5 @@
   },
   "devDependencies": {
     "typescript": "5.9.3"
-  },
-  "license": "MIT"
+  }
 }

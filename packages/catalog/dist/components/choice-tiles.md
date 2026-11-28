@@ -77,8 +77,14 @@ Choice tiles fill:
 
 ```tsx
 const formats: [string, string, string][] = [
-  ['svg', 'SVG', 'vector'], ['png', 'PNG', '2×'], ['jpg', 'JPG', 'quality'], ['webp', 'WebP', 'quality'],
-  ['pdf', 'PDF', 'print'], ['fig', 'FIG', 'selection'], ['jsx', 'JSX', 'React'], ['tokens', 'Tokens', 'DTCG'],
+  ['svg', 'SVG', 'vector'],
+  ['png', 'PNG', '2×'],
+  ['jpg', 'JPG', 'quality'],
+  ['webp', 'WebP', 'quality'],
+  ['pdf', 'PDF', 'print'],
+  ['fig', 'FIG', 'selection'],
+  ['jsx', 'JSX', 'React'],
+  ['tokens', 'Tokens', 'DTCG'],
 ];
 
 const sources = [
@@ -91,13 +97,17 @@ const sources = [
 
 const FormatTiles = (props: P) => (
   <ChoiceTiles aria-label="Export format" defaultValue="png" {...props}>
-    {formats.map(([id, label, caption]) => <ChoiceTilesItem key={id} value={id} title={label} description={caption} />)}
+    {formats.map(([id, label, caption]) => (
+      <ChoiceTilesItem key={id} value={id} title={label} description={caption} />
+    ))}
   </ChoiceTiles>
 );
 
 const SourceTiles = (props: P) => (
   <ChoiceTiles aria-label="Import source" defaultValue="file" columns="5" {...props}>
-    {sources.map(s => <ChoiceTilesItem key={s.id} value={s.id} title={s.label} icon={s.icon} />)}
+    {sources.map((s) => (
+      <ChoiceTilesItem key={s.id} value={s.id} title={s.label} icon={s.icon} />
+    ))}
   </ChoiceTiles>
 );
 

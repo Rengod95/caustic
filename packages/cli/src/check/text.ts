@@ -15,7 +15,11 @@ export function distance(a: string, b: string): number {
     prev[0] = i;
     for (let j = 1; j <= b.length; j++) {
       const tmp = defined(prev[j], 'edit distance row');
-      prev[j] = Math.min(tmp + 1, defined(prev[j - 1], 'edit distance row') + 1, last + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev[j] = Math.min(
+        tmp + 1,
+        defined(prev[j - 1], 'edit distance row') + 1,
+        last + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
       last = tmp;
     }
   }
@@ -27,16 +31,16 @@ export function closest(word: string, names: Iterable<string>, n = 1): string[] 
   const max = Math.max(2, Math.ceil(word.length / 2));
   const lower = word.toLowerCase();
   return [...new Set(names)]
-    .map(name => {
+    .map((name) => {
       const other = name.toLowerCase();
       const d = distance(lower, other);
       // A name that contains the word (primary → text-primary) counts as near, for words long enough to mean something.
       return { name, d: lower.length >= 4 && other.includes(lower) ? Math.min(d, 1) : d };
     })
-    .filter(x => x.d <= max)
+    .filter((x) => x.d <= max)
     .toSorted((a, b) => a.d - b.d || a.name.length - b.name.length || a.name.localeCompare(b.name))
     .slice(0, n)
-    .map(x => x.name);
+    .map((x) => x.name);
 }
 
 export const oneLine = (s: string, max = 100): string => {

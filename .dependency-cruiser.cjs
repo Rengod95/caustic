@@ -46,7 +46,10 @@ module.exports = {
     {
       name: 'nothing-imports-gateway-cli-docs',
       severity: 'error',
-      from: { path: '^(packages/(?!(gateway|cli)/)|apps/docs/src/)', pathNot: '^packages/react/tests/' },
+      from: {
+        path: '^(packages/(?!(gateway|cli)/)|apps/docs/src/)',
+        pathNot: '^packages/react/tests/',
+      },
       to: { path: '^packages/(gateway|cli)/' },
     },
     {

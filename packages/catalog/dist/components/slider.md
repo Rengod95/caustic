@@ -101,13 +101,43 @@ const rgbHue = 'linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)';
 
 <div className="grid gap-12">
   <Slider label="Opacity" field defaultValue={72} unit="%" />
-  <Slider label="Hue" field defaultValue={28} max={360} unit="°" variant="gradient" gradient={rgbHue} thumbColor="hsl(28 100% 50%)" />
-  <Slider label="Alpha" field defaultValue={85} unit="%" variant="alpha" gradient="linear-gradient(90deg,transparent,#e2763f)" />
+  <Slider
+    label="Hue"
+    field
+    defaultValue={28}
+    max={360}
+    unit="°"
+    variant="gradient"
+    gradient={rgbHue}
+    thumbColor="hsl(28 100% 50%)"
+  />
+  <Slider
+    label="Alpha"
+    field
+    defaultValue={85}
+    unit="%"
+    variant="alpha"
+    gradient="linear-gradient(90deg,transparent,#e2763f)"
+  />
   <Slider label="Blur" field defaultValue={24} unit="px" variant="ruler" />
   <div className="text-caption font-semibold leading-18 text-text-tertiary">Sizes</div>
-  <div className="flex"><Slider aria-label="Small" size="sm" defaultValue={30} /></div>
-  <div className="flex"><Slider aria-label="Medium" defaultValue={50} /></div>
-  <div className="flex"><Slider aria-label="Large hue" size="lg" variant="gradient" max={360} defaultValue={205} gradient={rgbHue} thumbColor="hsl(205 100% 50%)" /></div>
+  <div className="flex">
+    <Slider aria-label="Small" size="sm" defaultValue={30} />
+  </div>
+  <div className="flex">
+    <Slider aria-label="Medium" defaultValue={50} />
+  </div>
+  <div className="flex">
+    <Slider
+      aria-label="Large hue"
+      size="lg"
+      variant="gradient"
+      max={360}
+      defaultValue={205}
+      gradient={rgbHue}
+      thumbColor="hsl(205 100% 50%)"
+    />
+  </div>
 </div>
 ```
 
@@ -117,10 +147,19 @@ Step slider variants:
 const levels = ['Low', 'Medium', 'High', 'Max'];
 
 <>
-  <Slider label="Reasoning effort" levels={levels} endLabels={['Faster', 'Deeper']} defaultValue={2} />
+  <Slider
+    label="Reasoning effort"
+    levels={levels}
+    endLabels={['Faster', 'Deeper']}
+    defaultValue={2}
+  />
   <div className="flex">
     <SegmentedControl aria-label="Quality" defaultValue="3">
-      {['1', '2', '3', '4', '5'].map(q => <SegmentedControlItem key={q} value={q}>{q}</SegmentedControlItem>)}
+      {['1', '2', '3', '4', '5'].map((q) => (
+        <SegmentedControlItem key={q} value={q}>
+          {q}
+        </SegmentedControlItem>
+      ))}
     </SegmentedControl>
   </div>
   <div className="flex items-center justify-between">

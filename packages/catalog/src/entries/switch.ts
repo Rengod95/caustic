@@ -17,14 +17,10 @@ export const entry: CatalogEntryInput = defineEntry({
     Space: 'toggle',
     Enter: 'toggle',
   },
-  pointer: [
-    'the capsule thumb widens to the press width (48 / 32px) while held',
-  ],
+  pointer: ['the capsule thumb widens to the press width (48 / 32px) while held'],
   a11y: {
     labelRequired: true,
-    notes: [
-      'Label it with aria-label or a visible label element.',
-    ],
+    notes: ['Label it with aria-label or a visible label element.'],
   },
   props: {
     tone: 'Colour of the on state.',
@@ -39,6 +35,7 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     tone: 'Colour family of the on state (track and thumb). neutral is ink, the default; the status tones colour the on state only.',
-    variant: 'solid = tone solid track when on; the thumb is the same light control thumb on every status tone (neutral: surface-inverse track, text-inverse thumb, so the ink track inverts in both themes); subtle = off: a darker track with a border-strong edge, on: tone wash track with a tone solid thumb and no edge; outline = transparent track with a border-strong edge, tone edge when on, tone solid thumb.',
+    variant:
+      'solid = tone solid track when on; the thumb is the same light control thumb on every status tone (neutral: surface-inverse track, text-inverse thumb, so the ink track inverts in both themes); subtle = off: a darker track with a border-strong edge, on: tone wash track with a tone solid thumb and no edge; outline = transparent track with a border-strong edge, tone edge when on, tone solid thumb.',
   },
 });

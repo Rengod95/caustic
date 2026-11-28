@@ -16,12 +16,22 @@ const fixture = join(repo, 'packages/cli/tests/check/fixtures');
 let client: Client;
 before(async () => {
   client = new Client({ name: 'test', version: '0.0.0' });
-  await client.connect(new StdioClientTransport({ command: process.execPath, args: ['--import', 'tsx', bin, 'mcp'], cwd: repo, stderr: 'ignore' }));
+  await client.connect(
+    new StdioClientTransport({
+      command: process.execPath,
+      args: ['--import', 'tsx', bin, 'mcp'],
+      cwd: repo,
+      stderr: 'ignore',
+    }),
+  );
 });
-after(async () => { await client.close(); });
+after(async () => {
+  await client.close();
+});
 
 type Json = Record<string, unknown>;
-const isRecord = (v: unknown): v is Json => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isRecord = (v: unknown): v is Json =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
 
 /** Narrowing helpers for parsed tool results: a wrong shape fails the test with the value that came back. */
 function record(v: unknown): Json {
@@ -43,7 +53,10 @@ function num(v: unknown): number {
 const field = (v: unknown, key: string): unknown => record(v)[key];
 
 /** Calls a tool. A tool error comes back as `isError` with its message in `body`; a result is parsed into `data`. */
-async function call(name: string, args: Json): Promise<{ isError: boolean; body: string; data: unknown }> {
+async function call(
+  name: string,
+  args: Json,
+): Promise<{ isError: boolean; body: string; data: unknown }> {
   const r = await client.callTool({ name, arguments: args });
   const first = Array.isArray(r.content) ? r.content[0] : undefined;
   const body = first && first.type === 'text' ? first.text : '';
@@ -55,11 +68,19 @@ async function call(name: string, args: Json): Promise<{ isError: boolean; body:
 void describe('caustic mcp', () => {
   void it('lists the tools', async () => {
     const { tools } = await client.listTools();
-    assert.deepEqual(tools.map(t => t.name).toSorted(),['check', 'component_info', 'find_components', 'list_components', 'plan', 'prompt', 'tokens']);
+    assert.deepEqual(tools.map((t) => t.name).toSorted(), [
+      'check',
+      'component_info',
+      'find_components',
+      'list_components',
+      'plan',
+      'prompt',
+      'tokens',
+    ]);
   });
   void it('lists and finds components', async () => {
     const all = await call('list_components', {});
-    assert.ok(list(all.data).some(c => isRecord(c) && c.id === 'button'));
+    assert.ok(list(all.data).some((c) => isRecord(c) && c.id === 'button'));
     const found = await call('find_components', { need: 'pick one of a few modes', limit: 3 });
     assert.equal(list(field(found.data, 'results')).length, 3);
   });
@@ -77,7 +98,11 @@ void describe('caustic mcp', () => {
     const names = await call('tokens', { group: 'radius' });
     assert.ok(list(field(names.data, 'names')).length > 0);
     const values = await call('tokens', { values: true, group: 'text', theme: 'dark' });
-    assert.ok(Object.values(record(field(values.data, 'tokens'))).every(t => isRecord(t) && Boolean(t.dark)));
+    assert.ok(
+      Object.values(record(field(values.data, 'tokens'))).every(
+        (t) => isRecord(t) && Boolean(t.dark),
+      ),
+    );
     const plan = await call('plan', { requirement: 'an analytics dashboard with filters' });
     assert.equal(field(field(plan.data, 'recipe'), 'id'), 'analytics-dashboard');
   });
@@ -92,12 +117,20 @@ void describe('caustic mcp', () => {
 void describe('caustic mcp without the MCP SDK', () => {
   void it('exits 2 and says how to run the server, on one line', () => {
     const register = join(here, 'support/no-mcp-sdk.register.mjs');
-    const r = spawnSync(process.execPath, ['--import', 'tsx', '--import', register, bin, 'mcp'], { encoding: 'utf8', cwd: repo });
+    const r = spawnSync(process.execPath, ['--import', 'tsx', '--import', register, bin, 'mcp'], {
+      encoding: 'utf8',
+      cwd: repo,
+    });
     assert.equal(r.status, 2, r.stderr);
     assert.equal(r.stdout, '');
     const lines = r.stderr.trim().split('\n');
     assert.equal(lines.length, 1, r.stderr);
     assert.match(lines[0] ?? '', /^npx @caustic\/cli mcp needs @modelcontextprotocol\/sdk/);
-    assert.ok((lines[0] ?? '').endsWith('Run it with: npx -y -p @caustic/cli -p @modelcontextprotocol/sdk@1.32.2 caustic mcp'), lines[0]);
+    assert.ok(
+      (lines[0] ?? '').endsWith(
+        'Run it with: npx -y -p @caustic/cli -p @modelcontextprotocol/sdk@1.32.2 caustic mcp',
+      ),
+      lines[0],
+    );
   });
 });

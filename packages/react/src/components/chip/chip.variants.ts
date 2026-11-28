@@ -19,7 +19,8 @@ import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 // Disabled is a colour, not opacity: the tone drops out. Disabled rules come after the rest of each variant.
 
 // Neutral on: the ink inversion. The count inherits the on text colour.
-const inverted = 'aria-pressed:not-disabled:bg-surface-inverse aria-pressed:not-disabled:text-text-inverse aria-pressed:not-disabled:shadow-none aria-pressed:not-disabled:outline-transparent aria-pressed:not-disabled:[&_[data-slot=chip-count]]:text-inherit aria-pressed:not-disabled:focus-visible:shadow-focus';
+const inverted =
+  'aria-pressed:not-disabled:bg-surface-inverse aria-pressed:not-disabled:text-text-inverse aria-pressed:not-disabled:shadow-none aria-pressed:not-disabled:outline-transparent aria-pressed:not-disabled:[&_[data-slot=chip-count]]:text-inherit aria-pressed:not-disabled:focus-visible:shadow-focus';
 
 type ChipVariantAxes = {
   variant?: 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'dashed' | 'surface';
@@ -38,13 +39,18 @@ export const chipVariants: VariantFn<ChipVariantAxes> = cva(
   {
     variants: {
       variant: {
-        subtle: 'bg-surface-muted text-text disabled:bg-surface-muted disabled:text-text-disabled disabled:shadow-none disabled:inset-ring-transparent',
+        subtle:
+          'bg-surface-muted text-text disabled:bg-surface-muted disabled:text-text-disabled disabled:shadow-none disabled:inset-ring-transparent',
         soft: 'bg-surface-muted text-text disabled:bg-surface-muted disabled:text-text-disabled disabled:shadow-none disabled:inset-ring-transparent',
-        outline: 'bg-transparent text-text shadow-edge focus-visible:shadow-[inset_0_0_0_1px_var(--color-border),var(--cs-focus)] disabled:bg-transparent disabled:shadow-[inset_0_0_0_1px_var(--color-border-subtle)]',
-        solid: 'bg-surface-inverse text-text-inverse aria-pressed:not-disabled:bg-[linear-gradient(var(--color-fill-hover),var(--color-fill-hover))] disabled:bg-surface-muted disabled:text-text-disabled disabled:shadow-none disabled:inset-ring-transparent [&_[data-slot=chip-count]]:text-inherit',
+        outline:
+          'bg-transparent text-text shadow-edge focus-visible:shadow-[inset_0_0_0_1px_var(--color-border),var(--cs-focus)] disabled:bg-transparent disabled:shadow-[inset_0_0_0_1px_var(--color-border-subtle)]',
+        solid:
+          'bg-surface-inverse text-text-inverse aria-pressed:not-disabled:bg-[linear-gradient(var(--color-fill-hover),var(--color-fill-hover))] disabled:bg-surface-muted disabled:text-text-disabled disabled:shadow-none disabled:inset-ring-transparent [&_[data-slot=chip-count]]:text-inherit',
         ghost: 'bg-transparent text-text disabled:bg-transparent disabled:shadow-none',
-        dashed: 'bg-transparent text-text-tertiary outline outline-1 outline-dashed outline-border-strong -outline-offset-1 disabled:bg-transparent disabled:outline-border-subtle',
-        surface: 'bg-surface text-text shadow-edge focus-visible:shadow-[inset_0_0_0_1px_var(--color-border),var(--cs-focus)] disabled:bg-surface-muted disabled:shadow-none',
+        dashed:
+          'bg-transparent text-text-tertiary outline outline-1 outline-dashed outline-border-strong -outline-offset-1 disabled:bg-transparent disabled:outline-border-subtle',
+        surface:
+          'bg-surface text-text shadow-edge focus-visible:shadow-[inset_0_0_0_1px_var(--color-border),var(--cs-focus)] disabled:bg-surface-muted disabled:shadow-none',
       },
       // category: its classes come from chipCategoryClass (chip.tsx adds them after this), so the variant itself has none.
       tone: { neutral: '', success: '', warning: '', danger: '', info: '', category: '' },
@@ -65,29 +71,93 @@ export const chipVariants: VariantFn<ChipVariantAxes> = cva(
     },
     compoundVariants: [
       // Neutral: subtle, soft, outline, dashed and ghost invert on; surface inverts in every tone (below).
-      { variant: ['subtle', 'soft', 'outline', 'dashed', 'ghost'], tone: 'neutral', className: inverted },
+      {
+        variant: ['subtle', 'soft', 'outline', 'dashed', 'ghost'],
+        tone: 'neutral',
+        className: inverted,
+      },
       { variant: 'surface', className: inverted },
 
       // subtle × tone: the soft wash (surface-muted when neutral) with the tone's 1px inside edge at rest. The edge is inset
       // ring, which shadow-none does not clear, so a neutral subtle chip drops it on (inverted) and pressed states itself.
       // A hued subtle chip keeps its edge when on: the check marks the on state.
-      { variant: 'subtle', tone: 'neutral', className: `${subtleEdgeClass.neutral} aria-pressed:not-disabled:inset-ring-transparent` },
-      { variant: 'subtle', tone: 'success', className: `bg-success-wash text-success-text ${subtleEdgeClass.success}` },
-      { variant: 'subtle', tone: 'warning', className: `bg-warning-wash text-warning-text ${subtleEdgeClass.warning}` },
-      { variant: 'subtle', tone: 'danger', className: `bg-danger-wash text-danger-text ${subtleEdgeClass.danger}` },
-      { variant: 'subtle', tone: 'info', className: `bg-info-wash text-info-text ${subtleEdgeClass.info}` },
+      {
+        variant: 'subtle',
+        tone: 'neutral',
+        className: `${subtleEdgeClass.neutral} aria-pressed:not-disabled:inset-ring-transparent`,
+      },
+      {
+        variant: 'subtle',
+        tone: 'success',
+        className: `bg-success-wash text-success-text ${subtleEdgeClass.success}`,
+      },
+      {
+        variant: 'subtle',
+        tone: 'warning',
+        className: `bg-warning-wash text-warning-text ${subtleEdgeClass.warning}`,
+      },
+      {
+        variant: 'subtle',
+        tone: 'danger',
+        className: `bg-danger-wash text-danger-text ${subtleEdgeClass.danger}`,
+      },
+      {
+        variant: 'subtle',
+        tone: 'info',
+        className: `bg-info-wash text-info-text ${subtleEdgeClass.info}`,
+      },
 
       // soft × tone: the wash; on adds the tone's 1px edge.
-      { variant: 'soft', tone: 'success', className: 'bg-success-wash text-success-text aria-pressed:not-disabled:shadow-[inset_0_0_0_1px_var(--color-success-edge)] aria-pressed:not-disabled:focus-visible:shadow-[inset_0_0_0_1px_var(--color-success-edge),var(--cs-focus)]' },
-      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash text-warning-text aria-pressed:not-disabled:shadow-[inset_0_0_0_1px_var(--color-warning-edge)] aria-pressed:not-disabled:focus-visible:shadow-[inset_0_0_0_1px_var(--color-warning-edge),var(--cs-focus)]' },
-      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash text-danger-text aria-pressed:not-disabled:shadow-[inset_0_0_0_1px_var(--color-danger-edge)] aria-pressed:not-disabled:focus-visible:shadow-[inset_0_0_0_1px_var(--color-danger-edge),var(--cs-focus)]' },
-      { variant: 'soft', tone: 'info', className: 'bg-info-wash text-info-text aria-pressed:not-disabled:shadow-[inset_0_0_0_1px_var(--color-info-edge)] aria-pressed:not-disabled:focus-visible:shadow-[inset_0_0_0_1px_var(--color-info-edge),var(--cs-focus)]' },
+      {
+        variant: 'soft',
+        tone: 'success',
+        className:
+          'bg-success-wash text-success-text aria-pressed:not-disabled:shadow-[inset_0_0_0_1px_var(--color-success-edge)] aria-pressed:not-disabled:focus-visible:shadow-[inset_0_0_0_1px_var(--color-success-edge),var(--cs-focus)]',
+      },
+      {
+        variant: 'soft',
+        tone: 'warning',
+        className:
+          'bg-warning-wash text-warning-text aria-pressed:not-disabled:shadow-[inset_0_0_0_1px_var(--color-warning-edge)] aria-pressed:not-disabled:focus-visible:shadow-[inset_0_0_0_1px_var(--color-warning-edge),var(--cs-focus)]',
+      },
+      {
+        variant: 'soft',
+        tone: 'danger',
+        className:
+          'bg-danger-wash text-danger-text aria-pressed:not-disabled:shadow-[inset_0_0_0_1px_var(--color-danger-edge)] aria-pressed:not-disabled:focus-visible:shadow-[inset_0_0_0_1px_var(--color-danger-edge),var(--cs-focus)]',
+      },
+      {
+        variant: 'soft',
+        tone: 'info',
+        className:
+          'bg-info-wash text-info-text aria-pressed:not-disabled:shadow-[inset_0_0_0_1px_var(--color-info-edge)] aria-pressed:not-disabled:focus-visible:shadow-[inset_0_0_0_1px_var(--color-info-edge),var(--cs-focus)]',
+      },
 
       // outline × tone: the tone's edge at rest; on takes the wash and a 1.5px mark edge.
-      { variant: 'outline', tone: 'success', className: 'text-success-text shadow-[inset_0_0_0_1px_var(--color-success-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--color-success-edge),var(--cs-focus)] aria-pressed:not-disabled:bg-success-wash aria-pressed:not-disabled:shadow-[inset_0_0_0_1.5px_var(--color-success)] aria-pressed:not-disabled:focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-success),var(--cs-focus)]' },
-      { variant: 'outline', tone: 'warning', className: 'text-warning-text shadow-[inset_0_0_0_1px_var(--color-warning-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--color-warning-edge),var(--cs-focus)] aria-pressed:not-disabled:bg-warning-wash aria-pressed:not-disabled:shadow-[inset_0_0_0_1.5px_var(--color-warning)] aria-pressed:not-disabled:focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-warning),var(--cs-focus)]' },
-      { variant: 'outline', tone: 'danger', className: 'text-danger-text shadow-[inset_0_0_0_1px_var(--color-danger-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--color-danger-edge),var(--cs-focus)] aria-pressed:not-disabled:bg-danger-wash aria-pressed:not-disabled:shadow-[inset_0_0_0_1.5px_var(--color-danger)] aria-pressed:not-disabled:focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-danger),var(--cs-focus)]' },
-      { variant: 'outline', tone: 'info', className: 'text-info-text shadow-[inset_0_0_0_1px_var(--color-info-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--color-info-edge),var(--cs-focus)] aria-pressed:not-disabled:bg-info-wash aria-pressed:not-disabled:shadow-[inset_0_0_0_1.5px_var(--color-info)] aria-pressed:not-disabled:focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-info),var(--cs-focus)]' },
+      {
+        variant: 'outline',
+        tone: 'success',
+        className:
+          'text-success-text shadow-[inset_0_0_0_1px_var(--color-success-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--color-success-edge),var(--cs-focus)] aria-pressed:not-disabled:bg-success-wash aria-pressed:not-disabled:shadow-[inset_0_0_0_1.5px_var(--color-success)] aria-pressed:not-disabled:focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-success),var(--cs-focus)]',
+      },
+      {
+        variant: 'outline',
+        tone: 'warning',
+        className:
+          'text-warning-text shadow-[inset_0_0_0_1px_var(--color-warning-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--color-warning-edge),var(--cs-focus)] aria-pressed:not-disabled:bg-warning-wash aria-pressed:not-disabled:shadow-[inset_0_0_0_1.5px_var(--color-warning)] aria-pressed:not-disabled:focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-warning),var(--cs-focus)]',
+      },
+      {
+        variant: 'outline',
+        tone: 'danger',
+        className:
+          'text-danger-text shadow-[inset_0_0_0_1px_var(--color-danger-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--color-danger-edge),var(--cs-focus)] aria-pressed:not-disabled:bg-danger-wash aria-pressed:not-disabled:shadow-[inset_0_0_0_1.5px_var(--color-danger)] aria-pressed:not-disabled:focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-danger),var(--cs-focus)]',
+      },
+      {
+        variant: 'outline',
+        tone: 'info',
+        className:
+          'text-info-text shadow-[inset_0_0_0_1px_var(--color-info-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--color-info-edge),var(--cs-focus)] aria-pressed:not-disabled:bg-info-wash aria-pressed:not-disabled:shadow-[inset_0_0_0_1.5px_var(--color-info)] aria-pressed:not-disabled:focus-visible:shadow-[inset_0_0_0_1.5px_var(--color-info),var(--cs-focus)]',
+      },
 
       // solid × tone: the status solid with its on text. The on state reads through the pressed layer (base solid).
       { variant: 'solid', tone: 'success', className: 'bg-success-solid text-success-on' },
@@ -96,16 +166,52 @@ export const chipVariants: VariantFn<ChipVariantAxes> = cva(
       { variant: 'solid', tone: 'info', className: 'bg-info-solid text-info-on' },
 
       // ghost × tone: the tone's text; on takes the wash.
-      { variant: 'ghost', tone: 'success', className: 'text-success-text aria-pressed:not-disabled:bg-success-wash' },
-      { variant: 'ghost', tone: 'warning', className: 'text-warning-text aria-pressed:not-disabled:bg-warning-wash' },
-      { variant: 'ghost', tone: 'danger', className: 'text-danger-text aria-pressed:not-disabled:bg-danger-wash' },
-      { variant: 'ghost', tone: 'info', className: 'text-info-text aria-pressed:not-disabled:bg-info-wash' },
+      {
+        variant: 'ghost',
+        tone: 'success',
+        className: 'text-success-text aria-pressed:not-disabled:bg-success-wash',
+      },
+      {
+        variant: 'ghost',
+        tone: 'warning',
+        className: 'text-warning-text aria-pressed:not-disabled:bg-warning-wash',
+      },
+      {
+        variant: 'ghost',
+        tone: 'danger',
+        className: 'text-danger-text aria-pressed:not-disabled:bg-danger-wash',
+      },
+      {
+        variant: 'ghost',
+        tone: 'info',
+        className: 'text-info-text aria-pressed:not-disabled:bg-info-wash',
+      },
 
       // dashed × tone: dashes in the tone's edge; on takes the wash and the mark dashes.
-      { variant: 'dashed', tone: 'success', className: 'text-success-text outline-success-edge aria-pressed:not-disabled:bg-success-wash aria-pressed:not-disabled:outline-success' },
-      { variant: 'dashed', tone: 'warning', className: 'text-warning-text outline-warning-edge aria-pressed:not-disabled:bg-warning-wash aria-pressed:not-disabled:outline-warning' },
-      { variant: 'dashed', tone: 'danger', className: 'text-danger-text outline-danger-edge aria-pressed:not-disabled:bg-danger-wash aria-pressed:not-disabled:outline-danger' },
-      { variant: 'dashed', tone: 'info', className: 'text-info-text outline-info-edge aria-pressed:not-disabled:bg-info-wash aria-pressed:not-disabled:outline-info' },
+      {
+        variant: 'dashed',
+        tone: 'success',
+        className:
+          'text-success-text outline-success-edge aria-pressed:not-disabled:bg-success-wash aria-pressed:not-disabled:outline-success',
+      },
+      {
+        variant: 'dashed',
+        tone: 'warning',
+        className:
+          'text-warning-text outline-warning-edge aria-pressed:not-disabled:bg-warning-wash aria-pressed:not-disabled:outline-warning',
+      },
+      {
+        variant: 'dashed',
+        tone: 'danger',
+        className:
+          'text-danger-text outline-danger-edge aria-pressed:not-disabled:bg-danger-wash aria-pressed:not-disabled:outline-danger',
+      },
+      {
+        variant: 'dashed',
+        tone: 'info',
+        className:
+          'text-info-text outline-info-edge aria-pressed:not-disabled:bg-info-wash aria-pressed:not-disabled:outline-info',
+      },
 
       // surface × tone: the surface stays neutral; only the text takes the tone (on inverts, above).
       { variant: 'surface', tone: 'success', className: 'text-success-text' },
@@ -115,7 +221,11 @@ export const chipVariants: VariantFn<ChipVariantAxes> = cva(
 
       // Hover and press exist only on interactive chips (buttons). The layers are background images, so an on chip keeps
       // its ink or wash under them.
-      { interactive: true, className: 'hover:bg-[linear-gradient(var(--color-fill-hover),var(--color-fill-hover))] active:bg-[linear-gradient(var(--color-fill-pressed),var(--color-fill-pressed))]' },
+      {
+        interactive: true,
+        className:
+          'hover:bg-[linear-gradient(var(--color-fill-hover),var(--color-fill-hover))] active:bg-[linear-gradient(var(--color-fill-pressed),var(--color-fill-pressed))]',
+      },
       { interactive: true, variant: 'dashed', tone: 'neutral', className: 'hover:text-text' },
 
       // Removable: the × target (chipRemoveVariants) sits 2px (xs, sm) or 4px (md, lg) from the end.
@@ -124,21 +234,36 @@ export const chipVariants: VariantFn<ChipVariantAxes> = cva(
       { removable: true, size: 'md', className: 'pe-4' },
       { removable: true, size: 'lg', className: 'pe-6' },
     ],
-    defaultVariants: { variant: 'soft', tone: 'neutral', size: 'sm', removable: false, token: false, interactive: false },
+    defaultVariants: {
+      variant: 'soft',
+      tone: 'neutral',
+      size: 'sm',
+      removable: false,
+      token: false,
+      interactive: false,
+    },
   },
 );
 
 // Icon boxes per size: 12 / 12 / 14 / 16, centred in the control height (the chip is items-center with a fixed height,
 // so the icon centre and the text centre meet). The token icon dims with the label.
-const iconSize = { xs: 'size-icon-xs', sm: 'size-icon-xs', md: 'size-icon-sm', lg: 'size-icon-md' } as const;
+const iconSize = {
+  xs: 'size-icon-xs',
+  sm: 'size-icon-xs',
+  md: 'size-icon-sm',
+  lg: 'size-icon-md',
+} as const;
 const dimmedIcon = 'text-text-tertiary in-disabled:text-text-disabled';
 
 type ChipIconVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; token?: boolean };
 
-export const chipIconVariants: VariantFn<ChipIconVariantAxes> = cva('inline-flex shrink-0 items-center justify-center [&_svg]:size-full', {
-  variants: { size: iconSize, token: { true: dimmedIcon, false: '' } },
-  defaultVariants: { size: 'sm', token: false },
-});
+export const chipIconVariants: VariantFn<ChipIconVariantAxes> = cva(
+  'inline-flex shrink-0 items-center justify-center [&_svg]:size-full',
+  {
+    variants: { size: iconSize, token: { true: dimmedIcon, false: '' } },
+    defaultVariants: { size: 'sm', token: false },
+  },
+);
 
 type ChipLabelVariantAxes = { live?: boolean };
 
@@ -154,10 +279,13 @@ export const chipLabelVariants: VariantFn<ChipLabelVariantAxes> = cva('', {
 type ChipCheckVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /** Leading check of an on toggle chip: sized like the icon, in the chip's own text colour (currentColor). */
-export const chipCheckVariants: VariantFn<ChipCheckVariantAxes> = cva('inline-flex shrink-0 items-center justify-center animate-pop [&_svg]:size-full', {
-  variants: { size: iconSize },
-  defaultVariants: { size: 'sm' },
-});
+export const chipCheckVariants: VariantFn<ChipCheckVariantAxes> = cva(
+  'inline-flex shrink-0 items-center justify-center animate-pop [&_svg]:size-full',
+  {
+    variants: { size: iconSize },
+    defaultVariants: { size: 'sm' },
+  },
+);
 
 type ChipRemoveVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; token?: boolean };
 
@@ -176,7 +304,12 @@ export const chipRemoveVariants: VariantFn<ChipRemoveVariantAxes> = cva(
   ],
   {
     variants: {
-      size: { xs: 'size-16 [&_svg]:size-10', sm: 'size-20 [&_svg]:size-icon-xs', md: 'size-20 [&_svg]:size-icon-xs', lg: 'size-24 [&_svg]:size-icon-sm' },
+      size: {
+        xs: 'size-16 [&_svg]:size-10',
+        sm: 'size-20 [&_svg]:size-icon-xs',
+        md: 'size-20 [&_svg]:size-icon-xs',
+        lg: 'size-24 [&_svg]:size-icon-sm',
+      },
       token: { true: 'rounded-xs', false: 'rounded-full' },
     },
     defaultVariants: { size: 'sm', token: false },
@@ -184,26 +317,117 @@ export const chipRemoveVariants: VariantFn<ChipRemoveVariantAxes> = cva(
 );
 
 /** Trailing count: the tertiary text colour, 2px more room after the label. On an ink chip it inherits the on colour. */
-export const chipCountVariants: StaticVariantFn = cva('ms-2 tabular-nums text-text-tertiary in-disabled:text-text-disabled');
+export const chipCountVariants: StaticVariantFn = cva(
+  'ms-2 tabular-nums text-text-tertiary in-disabled:text-text-disabled',
+);
 
 /** The emphasis values of a chip (the same set as the variant axis). */
-export type ChipCategoryVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'dashed' | 'surface';
+export type ChipCategoryVariant =
+  | 'solid'
+  | 'subtle'
+  | 'soft'
+  | 'outline'
+  | 'ghost'
+  | 'dashed'
+  | 'surface';
 
 /**
  * Per hue, the classes a category chip adds beyond categoryTagClass. Each on class carries the aria-pressed prefix written
  * out, so Tailwind generates it. dashEdge = the dashed edge (the mark at 40%), dashOn = the dashes when on, onFace = the wash
  * when on, onInk = the hue ink when on (surface), onRing = the mark ring when on (outline), onEdge = the 40% edge when on (soft).
  */
-const HUE_CLASSES: Record<CategoryHue, { dashEdge: string; dashOn: string; onFace: string; onInk: string; onRing: string; onEdge: string }> = {
-  green: { dashEdge: 'outline-category-green/40', dashOn: 'aria-pressed:not-disabled:outline-category-green', onFace: 'aria-pressed:not-disabled:bg-category-green-face', onInk: 'aria-pressed:not-disabled:text-category-green-ink', onRing: 'aria-pressed:not-disabled:inset-ring-category-green', onEdge: 'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-green/40' },
-  yellow: { dashEdge: 'outline-category-yellow/40', dashOn: 'aria-pressed:not-disabled:outline-category-yellow', onFace: 'aria-pressed:not-disabled:bg-category-yellow-face', onInk: 'aria-pressed:not-disabled:text-category-yellow-ink', onRing: 'aria-pressed:not-disabled:inset-ring-category-yellow', onEdge: 'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-yellow/40' },
-  coral: { dashEdge: 'outline-category-coral/40', dashOn: 'aria-pressed:not-disabled:outline-category-coral', onFace: 'aria-pressed:not-disabled:bg-category-coral-face', onInk: 'aria-pressed:not-disabled:text-category-coral-ink', onRing: 'aria-pressed:not-disabled:inset-ring-category-coral', onEdge: 'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-coral/40' },
-  blue: { dashEdge: 'outline-category-blue/40', dashOn: 'aria-pressed:not-disabled:outline-category-blue', onFace: 'aria-pressed:not-disabled:bg-category-blue-face', onInk: 'aria-pressed:not-disabled:text-category-blue-ink', onRing: 'aria-pressed:not-disabled:inset-ring-category-blue', onEdge: 'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-blue/40' },
-  purple: { dashEdge: 'outline-category-purple/40', dashOn: 'aria-pressed:not-disabled:outline-category-purple', onFace: 'aria-pressed:not-disabled:bg-category-purple-face', onInk: 'aria-pressed:not-disabled:text-category-purple-ink', onRing: 'aria-pressed:not-disabled:inset-ring-category-purple', onEdge: 'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-purple/40' },
-  cobalt: { dashEdge: 'outline-category-cobalt/40', dashOn: 'aria-pressed:not-disabled:outline-category-cobalt', onFace: 'aria-pressed:not-disabled:bg-category-cobalt-face', onInk: 'aria-pressed:not-disabled:text-category-cobalt-ink', onRing: 'aria-pressed:not-disabled:inset-ring-category-cobalt', onEdge: 'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-cobalt/40' },
-  teal: { dashEdge: 'outline-category-teal/40', dashOn: 'aria-pressed:not-disabled:outline-category-teal', onFace: 'aria-pressed:not-disabled:bg-category-teal-face', onInk: 'aria-pressed:not-disabled:text-category-teal-ink', onRing: 'aria-pressed:not-disabled:inset-ring-category-teal', onEdge: 'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-teal/40' },
-  orange: { dashEdge: 'outline-category-orange/40', dashOn: 'aria-pressed:not-disabled:outline-category-orange', onFace: 'aria-pressed:not-disabled:bg-category-orange-face', onInk: 'aria-pressed:not-disabled:text-category-orange-ink', onRing: 'aria-pressed:not-disabled:inset-ring-category-orange', onEdge: 'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-orange/40' },
-  pink: { dashEdge: 'outline-category-pink/40', dashOn: 'aria-pressed:not-disabled:outline-category-pink', onFace: 'aria-pressed:not-disabled:bg-category-pink-face', onInk: 'aria-pressed:not-disabled:text-category-pink-ink', onRing: 'aria-pressed:not-disabled:inset-ring-category-pink', onEdge: 'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-pink/40' },
+const HUE_CLASSES: Record<
+  CategoryHue,
+  {
+    dashEdge: string;
+    dashOn: string;
+    onFace: string;
+    onInk: string;
+    onRing: string;
+    onEdge: string;
+  }
+> = {
+  green: {
+    dashEdge: 'outline-category-green/40',
+    dashOn: 'aria-pressed:not-disabled:outline-category-green',
+    onFace: 'aria-pressed:not-disabled:bg-category-green-face',
+    onInk: 'aria-pressed:not-disabled:text-category-green-ink',
+    onRing: 'aria-pressed:not-disabled:inset-ring-category-green',
+    onEdge:
+      'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-green/40',
+  },
+  yellow: {
+    dashEdge: 'outline-category-yellow/40',
+    dashOn: 'aria-pressed:not-disabled:outline-category-yellow',
+    onFace: 'aria-pressed:not-disabled:bg-category-yellow-face',
+    onInk: 'aria-pressed:not-disabled:text-category-yellow-ink',
+    onRing: 'aria-pressed:not-disabled:inset-ring-category-yellow',
+    onEdge:
+      'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-yellow/40',
+  },
+  coral: {
+    dashEdge: 'outline-category-coral/40',
+    dashOn: 'aria-pressed:not-disabled:outline-category-coral',
+    onFace: 'aria-pressed:not-disabled:bg-category-coral-face',
+    onInk: 'aria-pressed:not-disabled:text-category-coral-ink',
+    onRing: 'aria-pressed:not-disabled:inset-ring-category-coral',
+    onEdge:
+      'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-coral/40',
+  },
+  blue: {
+    dashEdge: 'outline-category-blue/40',
+    dashOn: 'aria-pressed:not-disabled:outline-category-blue',
+    onFace: 'aria-pressed:not-disabled:bg-category-blue-face',
+    onInk: 'aria-pressed:not-disabled:text-category-blue-ink',
+    onRing: 'aria-pressed:not-disabled:inset-ring-category-blue',
+    onEdge:
+      'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-blue/40',
+  },
+  purple: {
+    dashEdge: 'outline-category-purple/40',
+    dashOn: 'aria-pressed:not-disabled:outline-category-purple',
+    onFace: 'aria-pressed:not-disabled:bg-category-purple-face',
+    onInk: 'aria-pressed:not-disabled:text-category-purple-ink',
+    onRing: 'aria-pressed:not-disabled:inset-ring-category-purple',
+    onEdge:
+      'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-purple/40',
+  },
+  cobalt: {
+    dashEdge: 'outline-category-cobalt/40',
+    dashOn: 'aria-pressed:not-disabled:outline-category-cobalt',
+    onFace: 'aria-pressed:not-disabled:bg-category-cobalt-face',
+    onInk: 'aria-pressed:not-disabled:text-category-cobalt-ink',
+    onRing: 'aria-pressed:not-disabled:inset-ring-category-cobalt',
+    onEdge:
+      'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-cobalt/40',
+  },
+  teal: {
+    dashEdge: 'outline-category-teal/40',
+    dashOn: 'aria-pressed:not-disabled:outline-category-teal',
+    onFace: 'aria-pressed:not-disabled:bg-category-teal-face',
+    onInk: 'aria-pressed:not-disabled:text-category-teal-ink',
+    onRing: 'aria-pressed:not-disabled:inset-ring-category-teal',
+    onEdge:
+      'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-teal/40',
+  },
+  orange: {
+    dashEdge: 'outline-category-orange/40',
+    dashOn: 'aria-pressed:not-disabled:outline-category-orange',
+    onFace: 'aria-pressed:not-disabled:bg-category-orange-face',
+    onInk: 'aria-pressed:not-disabled:text-category-orange-ink',
+    onRing: 'aria-pressed:not-disabled:inset-ring-category-orange',
+    onEdge:
+      'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-orange/40',
+  },
+  pink: {
+    dashEdge: 'outline-category-pink/40',
+    dashOn: 'aria-pressed:not-disabled:outline-category-pink',
+    onFace: 'aria-pressed:not-disabled:bg-category-pink-face',
+    onInk: 'aria-pressed:not-disabled:text-category-pink-ink',
+    onRing: 'aria-pressed:not-disabled:inset-ring-category-pink',
+    onEdge:
+      'aria-pressed:not-disabled:inset-ring aria-pressed:not-disabled:inset-ring-category-pink/40',
+  },
 };
 
 /** The on ring of an outline category chip is 1.5px, like the hued outline on (the same width, in the mark). */

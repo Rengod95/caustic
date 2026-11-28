@@ -1,5 +1,12 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { blockRadiusClass, shadowFlatClass, subtleEdgeClass, type Size, type BlockRadius, type Shadow } from '../../lib/common-props.ts';
+import {
+  blockRadiusClass,
+  shadowFlatClass,
+  subtleEdgeClass,
+  type Size,
+  type BlockRadius,
+  type Shadow,
+} from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 /** Card size: the common scale (xs, sm, md, lg). */
@@ -10,8 +17,10 @@ export type CardVariant = 'surface' | 'solid' | 'subtle' | 'soft' | 'outline' | 
 
 /** Solid card: the text parts take the on-colour set on the root (--card-on). Nested controls keep their own colours. */
 const SOLID_PARTS = [
-  '[&_[data-slot=card-title]]:text-(--card-on)', '[&_[data-slot=card-description]]:text-(--card-on)',
-  '[&_[data-slot=card-body]]:text-(--card-on)', '[&_[data-slot=card-meta]]:text-(--card-on)',
+  '[&_[data-slot=card-title]]:text-(--card-on)',
+  '[&_[data-slot=card-description]]:text-(--card-on)',
+  '[&_[data-slot=card-body]]:text-(--card-on)',
+  '[&_[data-slot=card-meta]]:text-(--card-on)',
 ].join(' ');
 
 type CardVariantAxes = {
@@ -35,9 +44,7 @@ type CardVariantAxes = {
  * - ghost: transparent, no edge.
  */
 export const cardVariants: VariantFn<CardVariantAxes> = cva(
-  [
-    'group/card relative flex min-w-0 flex-col font-ui text-text',
-  ],
+  ['group/card relative flex min-w-0 flex-col font-ui text-text'],
   {
     variants: {
       size: {
@@ -64,7 +71,14 @@ export const cardVariants: VariantFn<CardVariantAxes> = cva(
       // surface: the 1px inside line is the resting edge; an explicit shadow replaces the line
       { variant: 'surface', shadow: 'none', class: 'shadow-edge' },
     ],
-    defaultVariants: { size: 'md', variant: 'surface', radius: 'md', shadow: 'none', flush: false, divided: false },
+    defaultVariants: {
+      size: 'md',
+      variant: 'surface',
+      radius: 'md',
+      shadow: 'none',
+      flush: false,
+      divided: false,
+    },
   },
 );
 
@@ -92,22 +106,25 @@ type CardFooterVariantAxes = { footer?: 'start' | 'end' | 'divided' | 'block' };
  * footer bleeds to the card edge with a negative margin equal to the inset of the card size less the 1px edge, so its
  * hairline stops at the inside line and never crosses it.
  */
-export const cardFooterVariants: VariantFn<CardFooterVariantAxes> = cva('flex flex-wrap items-center gap-8', {
-  variants: {
-    footer: {
-      start: 'mt-4',
-      end: 'mt-4 justify-end',
-      divided: [
-        'mt-8 -mx-[calc(var(--spacing-inset-regular-x)-1px)] -mb-[calc(var(--spacing-inset-regular-y)-1px)] border-t border-border-subtle px-inset-regular-x py-12',
-        'group-data-[size=xs]/card:-mx-card-bleed-xs group-data-[size=xs]/card:-mb-card-bleed-xs group-data-[size=xs]/card:px-8',
-        'group-data-[size=sm]/card:-mx-[calc(var(--spacing-inset-compact-x)-1px)] group-data-[size=sm]/card:-mb-[calc(var(--spacing-inset-compact-y)-1px)] group-data-[size=sm]/card:px-inset-compact-x',
-        'group-data-[size=lg]/card:-mx-card-bleed-lg group-data-[size=lg]/card:-mb-card-bleed-lg group-data-[size=lg]/card:px-20',
-      ],
-      block: 'mt-4 [&>*]:flex-1',
+export const cardFooterVariants: VariantFn<CardFooterVariantAxes> = cva(
+  'flex flex-wrap items-center gap-8',
+  {
+    variants: {
+      footer: {
+        start: 'mt-4',
+        end: 'mt-4 justify-end',
+        divided: [
+          'mt-8 -mx-[calc(var(--spacing-inset-regular-x)-1px)] -mb-[calc(var(--spacing-inset-regular-y)-1px)] border-t border-border-subtle px-inset-regular-x py-12',
+          'group-data-[size=xs]/card:-mx-card-bleed-xs group-data-[size=xs]/card:-mb-card-bleed-xs group-data-[size=xs]/card:px-8',
+          'group-data-[size=sm]/card:-mx-[calc(var(--spacing-inset-compact-x)-1px)] group-data-[size=sm]/card:-mb-[calc(var(--spacing-inset-compact-y)-1px)] group-data-[size=sm]/card:px-inset-compact-x',
+          'group-data-[size=lg]/card:-mx-card-bleed-lg group-data-[size=lg]/card:-mb-card-bleed-lg group-data-[size=lg]/card:px-20',
+        ],
+        block: 'mt-4 [&>*]:flex-1',
+      },
     },
+    defaultVariants: { footer: 'start' },
   },
-  defaultVariants: { footer: 'start' },
-});
+);
 
 export type CardHeaderVariantProps = VariantProps<typeof cardHeaderVariants>;
 export type CardFooterVariantProps = VariantProps<typeof cardFooterVariants>;

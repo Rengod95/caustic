@@ -19,9 +19,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          'prototype',
-        ],
+        args: ['prototype'],
       },
     ],
   },

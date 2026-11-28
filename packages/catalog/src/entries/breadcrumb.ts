@@ -21,9 +21,7 @@ export const entry: CatalogEntryInput = defineEntry({
     Tab: 'moves through the links and the ellipsis control',
     Enter: 'follows the focused link',
   },
-  pointer: [
-    'hover on an ancestor link fills it with neutral.hover and raises the text to primary',
-  ],
+  pointer: ['hover on an ancestor link fills it with neutral.hover and raises the text to primary'],
   a11y: {
     labelRequired: true,
     notes: [
@@ -40,7 +38,8 @@ export const entry: CatalogEntryInput = defineEntry({
     size: 'Type, gap and padding: xs ui-xs (2px 4px), sm ui-sm (2px 5px), md ui (3px 6px, own), lg ui-lg (4px 8px).',
   },
   variants: {
-    variant: 'The face of the whole row (the nav): ghost = no face (own); soft = a muted surface; outline = a 1px border; solid = a raised bar (surface, hairline and a small shadow). The row gets 2px padding when it has a face.',
+    variant:
+      'The face of the whole row (the nav): ghost = no face (own); soft = a muted surface; outline = a 1px border; solid = a raised bar (surface, hairline and a small shadow). The row gets 2px padding when it has a face.',
     radius: 'Item and current-page corner radius; default sm. The row corners sit one step up.',
   },
 });

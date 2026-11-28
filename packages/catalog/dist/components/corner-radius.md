@@ -33,14 +33,15 @@ The default value is marked with *.
 - `defaultIndependent`: `boolean`, default `false`. Uncontrolled initial state. Defaults to false.
 - `defaultValue`: `CornerRadiusValue`, default `{"radius":16,"smoothing":60,"corners":{"tl":16,"tr":16,"bl":4,"br":16}}`. Uncontrolled initial value. Defaults to radius 16, smoothing 60, and corners tl 16, tr 16, bl 4, br 16.
 - `describedBy`: `Partial<Record<CornerRadiusField, string>>`. The id of the error or hint text the host app sets for each field. Sets aria-describedby on the field input.
-- `disabled`: `boolean | Partial<Record<'radius' | 'smoothing' | 'independent' | 'tl' | 'tr' | 'bl' | 'br', boolean>>`, default `false`. true disables every control; a record disables the named fields.
+- `disabled`: `| boolean
+    | Partial<Record<'radius' | 'smoothing' | 'independent' | 'tl' | 'tr' | 'bl' | 'br', boolean>>`, default `false`. true disables every control; a record disables the named fields.
 - `independent`: `boolean`. Controlled independent-corners state.
 - `invalid`: `CornerRadiusFieldFlags`. Fields the host app marks invalid, for example after a rejected commit or for a bound value that needs an explicit local edit. Sets aria-invalid="true", data-invalid and the danger edge on that field only. Its draft and value stay. Separate from a rejection the component tracks itself when onFieldCommit returns false.
 - `labels`: `CornerRadiusLabels`, required. Every accessible name and the mixed text. Required, with no built-in English text. Keys: radius, smoothing, topLeft, topRight, bottomLeft and bottomRight label the fields. independent labels the toggle. mixed is the placeholder for mixed values.
 - `limits`: `Partial<Record<CornerRadiusDraftField, CornerRadiusLimit>>`. Min, max and step for each field, keyed by field name: radius, smoothing, tl, tr, bl, br. Radius and corner fields default to a minimum of 0. Smoothing defaults to 0 to 100. A typed value outside the range reports a range error in release mode and is clamped in live mode.
-- `mixed`: `Partial<Record<'radius' | 'smoothing' | 'independent' | 'tl' | 'tr' | 'bl' | 'br', boolean>>`. Fields whose selection values differ; each shows labels.mixed instead of a value. Text fields show it as the placeholder, and the toggle sets aria-pressed to "mixed". It never shows the first value instead.
+- `mixed`: `| Partial<Record<'radius' | 'smoothing' | 'independent' | 'tl' | 'tr' | 'bl' | 'br', boolean>>`. Fields whose selection values differ; each shows labels.mixed instead of a value. Text fields show it as the placeholder, and the toggle sets aria-pressed to "mixed". It never shows the first value instead.
 - `preview`: `boolean`, default `false`. Shows the preview stage above the fields.
-- `readOnly`: `Partial<Record<'radius' | 'smoothing' | 'independent' | 'tl' | 'tr' | 'bl' | 'br', boolean>>`. Fields being written or held by another window.
+- `readOnly`: `| Partial<Record<'radius' | 'smoothing' | 'independent' | 'tl' | 'tr' | 'bl' | 'br', boolean>>`. Fields being written or held by another window.
 - `unit`: `string | null`, default `px`. Suffix of the radius and corner fields. Defaults to "px". Pass null for none.
 - `value`: `CornerRadiusValue`. Controlled value. radius is the all-corners value; corners holds the four individual values.
 

@@ -33,13 +33,68 @@ The default value is marked with *.
 - `commitMode`: `'live' | 'release'`, default `live`. live (default): typed values are clamped on commit, and a scrub commits at every step. release: a typed value stays a reported draft and is never clamped or dropped, and a scrub commits once, on release. This applies to every numeric field of this part.
 - `defaultValue`: `AutoLayoutValue`, default `{"flow":"row","align":"middle-left","gap":8,"distribution":"packed","wrap":false,"paddingMode":"axes","padding":{"top":12,"right":16,"bottom":12,"left":16},"clip":true,"tracks":[{"size":1,"unit":"fr"},{"size":240,"unit":"px"},{"size":null,"unit":"auto"}]}`. Initial layout when uncontrolled. It defaults to a row aligned middle-left, with a gap of 8, packed distribution, no wrap, axes padding (12 vertical, 16 horizontal), clip on, and tracks 1fr, 240px and auto.
 - `describedBy`: `Partial<Record<AutoLayoutField, string>>`. Id of the error or hint text for each field, set by your code (aria-describedby on the field input).
-- `disabled`: `boolean | Partial<Record<'flow' | 'align' | 'gap' | 'columnGap' | 'rowGap' | 'distribution' | 'wrap' | 'paddingMode' | 'paddingTop' | 'paddingRight' | 'paddingBottom' | 'paddingLeft' | 'clip' | 'tracks', boolean>>`, default `false`. true disables every control, for example for a selection that is not a container. A record disables the named fields. The keys paddingTop to paddingLeft also name the fields of the all and axes modes. Axes edits top and bottom, or left and right, together.
+- `disabled`: `| boolean
+    | Partial<
+        Record<
+          | 'flow'
+          | 'align'
+          | 'gap'
+          | 'columnGap'
+          | 'rowGap'
+          | 'distribution'
+          | 'wrap'
+          | 'paddingMode'
+          | 'paddingTop'
+          | 'paddingRight'
+          | 'paddingBottom'
+          | 'paddingLeft'
+          | 'clip'
+          | 'tracks',
+          boolean
+        >
+      >`, default `false`. true disables every control, for example for a selection that is not a container. A record disables the named fields. The keys paddingTop to paddingLeft also name the fields of the all and axes modes. Axes edits top and bottom, or left and right, together.
 - `invalid`: `AutoLayoutFieldFlags`. Fields your code marks invalid, for example a bound value that the user must set on purpose. Sets aria-invalid="true", data-invalid and the danger edge on that field only. Its draft and value stay. This is separate from the rejections the part tracks itself through onFieldCommit returning false.
 - `labels`: `AutoLayoutLabels`, required. Every text and accessible name of this part and of the parts it composes: AlignmentPad (pad, padCells), and GridTracks (tracksHeading, addTrack, and the three index functions). The library ships no English defaults. Example values used in the docs: Free, Horizontal, Vertical, Grid; Alignment; Gap; Packed, Space between; Wrap; Padding; All, Axes, Sides; Horizontal padding, Vertical padding; Clip content; Grid tracks; Add column; Track N; Mixed.
 - `limits`: `Partial<Record<AutoLayoutDraftField, AutoLayoutLimit>>`. Range and step for each field, set by your code. For example, the gap field has a minimum of 0. A typed value outside the range is a draft error in release mode, and it is clamped in live mode.
-- `mixed`: `Partial<Record<'flow' | 'align' | 'gap' | 'columnGap' | 'rowGap' | 'distribution' | 'wrap' | 'paddingMode' | 'paddingTop' | 'paddingRight' | 'paddingBottom' | 'paddingLeft' | 'clip' | 'tracks', boolean>>`. Fields whose selected values differ. Each one shows labels.mixed instead of a value: text fields show it as a placeholder, toggles get aria-pressed "mixed", and selects show it as their value. A mixed field never shows a substituted first value. With a mixed paddingMode, the padding fields are mixed too.
+- `mixed`: `| Partial<
+        Record<
+          | 'flow'
+          | 'align'
+          | 'gap'
+          | 'columnGap'
+          | 'rowGap'
+          | 'distribution'
+          | 'wrap'
+          | 'paddingMode'
+          | 'paddingTop'
+          | 'paddingRight'
+          | 'paddingBottom'
+          | 'paddingLeft'
+          | 'clip'
+          | 'tracks',
+          boolean
+        >
+      >`. Fields whose selected values differ. Each one shows labels.mixed instead of a value: text fields show it as a placeholder, toggles get aria-pressed "mixed", and selects show it as their value. A mixed field never shows a substituted first value. With a mixed paddingMode, the padding fields are mixed too.
 - `preview`: `boolean`, default `false`. Shows a live preview above the tracks. Off by default. Docs and onboarding use it.
-- `readOnly`: `Partial<Record<'flow' | 'align' | 'gap' | 'columnGap' | 'rowGap' | 'distribution' | 'wrap' | 'paddingMode' | 'paddingTop' | 'paddingRight' | 'paddingBottom' | 'paddingLeft' | 'clip' | 'tracks', boolean>>`. Fields being written or held by another window.
+- `readOnly`: `| Partial<
+        Record<
+          | 'flow'
+          | 'align'
+          | 'gap'
+          | 'columnGap'
+          | 'rowGap'
+          | 'distribution'
+          | 'wrap'
+          | 'paddingMode'
+          | 'paddingTop'
+          | 'paddingRight'
+          | 'paddingBottom'
+          | 'paddingLeft'
+          | 'clip'
+          | 'tracks',
+          boolean
+        >
+      >`. Fields being written or held by another window.
 - `value`: `AutoLayoutValue`. Controlled layout. When flow is grid, and columnGap and rowGap are both present, they replace the single gap field with two fields: Column gap and Row gap. align is an AlignmentPad value, such as "middle-left". Padding always has four sides. The padding mode only decides how the fields edit it.
 
 ## Events
@@ -80,9 +135,15 @@ const labels: AutoLayoutLabels = {
   flow: { free: 'Free', row: 'Horizontal', column: 'Vertical', grid: 'Grid' },
   pad: 'Alignment',
   padCells: {
-    'top-left': 'Top left', 'top-center': 'Top center', 'top-right': 'Top right',
-    'middle-left': 'Middle left', 'middle-center': 'Middle center', 'middle-right': 'Middle right',
-    'bottom-left': 'Bottom left', 'bottom-center': 'Bottom center', 'bottom-right': 'Bottom right',
+    'top-left': 'Top left',
+    'top-center': 'Top center',
+    'top-right': 'Top right',
+    'middle-left': 'Middle left',
+    'middle-center': 'Middle center',
+    'middle-right': 'Middle right',
+    'bottom-left': 'Bottom left',
+    'bottom-center': 'Bottom center',
+    'bottom-right': 'Bottom right',
   },
   gap: 'Gap',
   distribution: 'Distribution',
@@ -101,9 +162,9 @@ const labels: AutoLayoutLabels = {
   clip: 'Clip content',
   tracksHeading: 'Grid tracks',
   addTrack: 'Add column',
-  track: n => `Track ${n}`,
-  trackUnit: n => `Track ${n} unit`,
-  trackRemove: n => `Remove track ${n}`,
+  track: (n) => `Track ${n}`,
+  trackUnit: (n) => `Track ${n} unit`,
+  trackRemove: (n) => `Remove track ${n}`,
   trackAuto: 'Auto',
   mixed: 'Mixed',
 };

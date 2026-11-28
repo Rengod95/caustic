@@ -7,8 +7,8 @@
   "files": [
     {
       "path": "lib/cva-types.ts",
-      "content": "// The class-variance-authority types that variant files name. The component gate only lets a component import local lib\n// files, so the variant files take their cva function types from here instead of the package's /types subpath.\nimport type { ClassProp } from 'class-variance-authority/types';\n\n/**\n * The call signature of a cva function whose variant axes are `P`. Every axis is optional and may be null or undefined,\n * and the class and className escape hatches are always accepted.\n */\nexport type VariantFn<P> = (props?: { [K in keyof P]?: P[K] | null | undefined } & ClassProp) => string;\n\n/** The call signature of a cva function with no variant axes. */\nexport type StaticVariantFn = (props?: ClassProp) => string;\n",
-      "sha256": "13730c867d71474250b7faa8725ce95ab94c3fd7424915ee7b24d41be89292de"
+      "content": "// The class-variance-authority types that variant files name. The component gate only lets a component import local lib\n// files, so the variant files take their cva function types from here instead of the package's /types subpath.\nimport type { ClassProp } from 'class-variance-authority/types';\n\n/**\n * The call signature of a cva function whose variant axes are `P`. Every axis is optional and may be null or undefined,\n * and the class and className escape hatches are always accepted.\n */\nexport type VariantFn<P> = (\n  props?: { [K in keyof P]?: P[K] | null | undefined } & ClassProp,\n) => string;\n\n/** The call signature of a cva function with no variant axes. */\nexport type StaticVariantFn = (props?: ClassProp) => string;\n",
+      "sha256": "0a1b02807fdedce5fa4f8f11e9a9996917424d0d257ecbbcdb3b81002cbdece3"
     }
   ],
   "dependencies": {

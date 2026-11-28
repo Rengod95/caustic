@@ -1,5 +1,12 @@
 import { cva } from 'class-variance-authority';
-import { gapClass, radiusClass, subtleEdgeClass, type Radius, type Gap, type Variant } from '../../lib/common-props.ts';
+import {
+  gapClass,
+  radiusClass,
+  subtleEdgeClass,
+  type Radius,
+  type Gap,
+  type Variant,
+} from '../../lib/common-props.ts';
 import { optionRowSize } from '../menu/menu.variants.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
@@ -7,7 +14,10 @@ import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 // lg 44. The landmark publishes the row's inline padding, gap and icon width per size (--nav-pad, --nav-gap, --nav-icon), so
 // a nested list indents to the parent label and its guide sits under the parent icon at every size.
 
-type NavListVariantAxes = { kind?: 'navigation' | 'pages' | 'sessions'; size?: 'xs' | 'sm' | 'md' | 'lg' };
+type NavListVariantAxes = {
+  kind?: 'navigation' | 'pages' | 'sessions';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+};
 
 /**
  * The landmark. kind names what the column holds and sets the row metrics of its parts (read from context): navigation
@@ -43,16 +53,21 @@ type NavListHeadingVariantAxes = { kind?: 'navigation' | 'pages' | 'sessions' };
  * rows read as sitting one step inside the heading. pages (was page-list): the small "Pages" title row,
  * 11px / 600 tertiary, no padding, the add button at the end with an 8px gap.
  */
-export const navListHeading: VariantFn<NavListHeadingVariantAxes> = cva('flex items-center justify-between', {
-  variants: {
-    kind: {
-      navigation: 'pb-4 pt-12 ps-[calc(var(--nav-pad)-2px)] pe-[var(--nav-pad)] font-ui text-caption font-medium uppercase text-text-tertiary',
-      pages: 'gap-8 text-caption font-semibold text-text-tertiary',
-      sessions: 'pb-4 pt-12 ps-[calc(var(--nav-pad)-2px)] pe-[var(--nav-pad)] font-ui text-caption font-medium uppercase text-text-tertiary',
+export const navListHeading: VariantFn<NavListHeadingVariantAxes> = cva(
+  'flex items-center justify-between',
+  {
+    variants: {
+      kind: {
+        navigation:
+          'pb-4 pt-12 ps-[calc(var(--nav-pad)-2px)] pe-[var(--nav-pad)] font-ui text-caption font-medium uppercase text-text-tertiary',
+        pages: 'gap-8 text-caption font-semibold text-text-tertiary',
+        sessions:
+          'pb-4 pt-12 ps-[calc(var(--nav-pad)-2px)] pe-[var(--nav-pad)] font-ui text-caption font-medium uppercase text-text-tertiary',
+      },
     },
+    defaultVariants: { kind: 'navigation' },
   },
-  defaultVariants: { kind: 'navigation' },
-});
+);
 
 type NavListHeadingActionVariantAxes = { kind?: 'navigation' | 'pages' | 'sessions' };
 
@@ -62,16 +77,19 @@ type NavListHeadingActionVariantAxes = { kind?: 'navigation' | 'pages' | 'sessio
  * (control-sm − icon-sm) / 2, so the glyph's end edge lands on the item column; the hit area is unchanged.
  * pages keeps page-list's header: the button box ends on the column edge.
  */
-export const navListHeadingAction: VariantFn<NavListHeadingActionVariantAxes> = cva('flex items-center', {
-  variants: {
-    kind: {
-      navigation: '-me-[calc((var(--cs-control-sm)-var(--cs-icon-sm))/2)]',
-      pages: '',
-      sessions: '-me-[calc((var(--cs-control-sm)-var(--cs-icon-sm))/2)]',
+export const navListHeadingAction: VariantFn<NavListHeadingActionVariantAxes> = cva(
+  'flex items-center',
+  {
+    variants: {
+      kind: {
+        navigation: '-me-[calc((var(--cs-control-sm)-var(--cs-icon-sm))/2)]',
+        pages: '',
+        sessions: '-me-[calc((var(--cs-control-sm)-var(--cs-icon-sm))/2)]',
+      },
     },
+    defaultVariants: { kind: 'navigation' },
   },
-  defaultVariants: { kind: 'navigation' },
-});
+);
 
 type NavListGroupVariantAxes = { kind?: 'navigation' | 'pages' | 'sessions'; gap?: Gap };
 
@@ -110,7 +128,8 @@ export const navListLink: VariantFn<NavListLinkVariantAxes> = cva(
   {
     variants: {
       kind: {
-        navigation: 'rounded-md text-text-secondary hover:text-text transition-control [&_svg]:shrink-0',
+        navigation:
+          'rounded-md text-text-secondary hover:text-text transition-control [&_svg]:shrink-0',
         pages: 'rounded-sm text-text transition-control',
         sessions: 'rounded-md text-text transition-control',
       },
@@ -140,18 +159,21 @@ type NavListIconVariantAxes = {
 };
 
 /** Leading glyph: 14 (xs), 16 (sm, md), 20 (lg) in the row colour. pages: the 14px file icon in text-tertiary at every size. */
-export const navListIcon: VariantFn<NavListIconVariantAxes> = cva('inline-grid shrink-0 place-items-center [&_svg]:size-full', {
-  variants: {
-    kind: { navigation: '', pages: 'size-icon-sm text-text-tertiary', sessions: '' },
-    size: { xs: '', sm: '', md: '', lg: '' },
+export const navListIcon: VariantFn<NavListIconVariantAxes> = cva(
+  'inline-grid shrink-0 place-items-center [&_svg]:size-full',
+  {
+    variants: {
+      kind: { navigation: '', pages: 'size-icon-sm text-text-tertiary', sessions: '' },
+      size: { xs: '', sm: '', md: '', lg: '' },
+    },
+    compoundVariants: [
+      { kind: ['navigation', 'sessions'], size: 'xs', className: 'size-icon-sm' },
+      { kind: ['navigation', 'sessions'], size: ['sm', 'md'], className: 'size-icon-md' },
+      { kind: ['navigation', 'sessions'], size: 'lg', className: 'size-icon-lg' },
+    ],
+    defaultVariants: { kind: 'navigation', size: 'md' },
   },
-  compoundVariants: [
-    { kind: ['navigation', 'sessions'], size: 'xs', className: 'size-icon-sm' },
-    { kind: ['navigation', 'sessions'], size: ['sm', 'md'], className: 'size-icon-md' },
-    { kind: ['navigation', 'sessions'], size: 'lg', className: 'size-icon-lg' },
-  ],
-  defaultVariants: { kind: 'navigation', size: 'md' },
-});
+);
 
 /** Any leading node (an avatar, a custom mark): centred, never shrinks, sized by its content. */
 export const navListLeading: StaticVariantFn = cva('inline-grid shrink-0 place-items-center');
@@ -169,16 +191,26 @@ export const navListMeta: StaticVariantFn = cva('shrink-0 text-caption text-text
 type NavListStatusVariantAxes = { status?: 'running' | 'review' | 'failed' | 'done' };
 
 /** Status column (was session-list): a 16px box; colour carries the status (the small dot is a graphic mark, filled in the status colour). */
-export const navListStatus: VariantFn<NavListStatusVariantAxes> = cva('grid size-icon-md shrink-0 place-items-center', {
-  variants: {
-    status: { running: 'text-text-tertiary', review: 'text-info', failed: 'text-danger', done: 'text-text-tertiary' },
+export const navListStatus: VariantFn<NavListStatusVariantAxes> = cva(
+  'grid size-icon-md shrink-0 place-items-center',
+  {
+    variants: {
+      status: {
+        running: 'text-text-tertiary',
+        review: 'text-info',
+        failed: 'text-danger',
+        done: 'text-text-tertiary',
+      },
+    },
   },
-});
+);
 
 type NavListOrbVariantAxes = { status?: 'running' | 'review' | 'failed' | 'done' };
 
 /** The spectrum orb exists only while the agent works on the row (status running). */
-export const navListOrb: VariantFn<NavListOrbVariantAxes> = cva('', { variants: { status: { running: 'orb orb-sm', review: '', failed: '', done: '' } } });
+export const navListOrb: VariantFn<NavListOrbVariantAxes> = cva('', {
+  variants: { status: { running: 'orb orb-sm', review: '', failed: '', done: '' } },
+});
 
 export const navListDot: StaticVariantFn = cva('size-radio-dot rounded-full bg-current');
 
@@ -201,7 +233,10 @@ type NavListCountVariantAxes = {
  */
 export const navListCount: VariantFn<NavListCountVariantAxes> = cva('ms-auto shrink-0 font-ui', {
   variants: {
-    hot: { true: 'grid h-control-compact-xs min-w-control-compact-xs place-items-center rounded-full px-6 font-semibold', false: '' },
+    hot: {
+      true: 'grid h-control-compact-xs min-w-control-compact-xs place-items-center rounded-full px-6 font-semibold',
+      false: '',
+    },
     kind: {
       navigation: 'text-caption tabular-nums',
       pages: 'text-caption',
@@ -212,7 +247,8 @@ export const navListCount: VariantFn<NavListCountVariantAxes> = cva('ms-auto shr
   compoundVariants: [
     { hot: false, kind: ['navigation', 'sessions'], className: 'text-text-tertiary' },
     {
-      hot: false, kind: 'pages',
+      hot: false,
+      kind: 'pages',
       className: [
         'font-normal text-text-tertiary opacity-0 transition-control',
         'group-hover:opacity-100 group-focus-visible:opacity-100 group-aria-[current=page]:opacity-100 [@media(hover:none)]:opacity-100',
@@ -220,7 +256,11 @@ export const navListCount: VariantFn<NavListCountVariantAxes> = cva('ms-auto shr
     },
     // The hot count is in ink: the landmark has one look, so no status colour is set here.
     { hot: true, variant: 'solid', className: 'bg-surface-inverse text-text-inverse' },
-    { hot: true, variant: 'subtle', className: ['bg-surface-muted text-text', subtleEdgeClass.neutral] },
+    {
+      hot: true,
+      variant: 'subtle',
+      className: ['bg-surface-muted text-text', subtleEdgeClass.neutral],
+    },
     { hot: true, variant: 'soft', className: 'bg-surface-muted text-text' },
     { hot: true, variant: 'outline', className: ['text-text-secondary', subtleEdgeClass.neutral] },
     { hot: true, variant: 'ghost', className: 'text-text-secondary' },
@@ -271,7 +311,12 @@ export const navListSubLink: VariantFn<NavListSubLinkVariantAxes> = cva(
   ],
   {
     variants: {
-      size: { xs: 'h-control-sm text-caption', sm: 'h-control-md text-small font-medium', md: 'h-menu-item text-body', lg: 'h-control-lg text-body' },
+      size: {
+        xs: 'h-control-sm text-caption',
+        sm: 'h-control-md text-small font-medium',
+        md: 'h-menu-item text-body',
+        lg: 'h-control-lg text-body',
+      },
       // The row begins at its list's start padding (right of the guides); one tree indent inside it the text lands under the
       // parent label on level 2 and one tree indent further on level 3.
       depth: { 2: 'ps-tree-indent', 3: 'ps-tree-indent' },

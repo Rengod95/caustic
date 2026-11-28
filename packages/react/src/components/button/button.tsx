@@ -9,7 +9,8 @@ import { scopedTone, useToneScope } from '../../lib/tone-scope.ts';
 import { buttonFrameVariants, buttonVariants } from './button.variants.ts';
 
 /** Narrows a scope tone (1.0 union) to a 2.0 tone; accent and agent read as neutral. */
-const tone2 = (t: Tone | undefined): Tone | undefined => TONES.find(x => x === t) ?? (t === undefined ? undefined : 'neutral');
+const tone2 = (t: Tone | undefined): Tone | undefined =>
+  TONES.find((x) => x === t) ?? (t === undefined ? undefined : 'neutral');
 
 export interface ButtonProps extends Omit<ComponentProps<'button'>, 'children'> {
   /** Status colour. Emphasis is the variant: solid neutral is the ink (primary) button. */
@@ -32,8 +33,20 @@ export interface ButtonProps extends Omit<ComponentProps<'button'>, 'children'> 
 }
 
 export function Button({
-  tone: toneProp, variant: variantProp, radius, size, fieldHeight = false, loading = false, disabled = false, asChild = false, iconStart, iconEnd, className,
-  children, onClick, ...props
+  tone: toneProp,
+  variant: variantProp,
+  radius,
+  size,
+  fieldHeight = false,
+  loading = false,
+  disabled = false,
+  asChild = false,
+  iconStart,
+  iconEnd,
+  className,
+  children,
+  onClick,
+  ...props
 }: ButtonProps): JSX.Element {
   // Inside a coloured container (Alert) a button without its own tone takes the container's tone (lib/tone-scope.ts).
   const scoped = scopedTone(useToneScope(), toneProp, variantProp, 'soft');
@@ -50,17 +63,32 @@ export function Button({
       aria-busy={loading || undefined}
       disabled={asChild ? undefined : disabled}
       aria-disabled={asChild && inert ? true : undefined}
-      className={cn(buttonVariants({ tone, variant, size, fieldHeight }), buttonFrameVariants({ radius }), className)}
+      className={cn(
+        buttonVariants({ tone, variant, size, fieldHeight }),
+        buttonFrameVariants({ radius }),
+        className,
+      )}
       onClick={inert ? undefined : onClick}
       {...props}
     >
       {loading ? (
-        <span data-slot="button-spinner" className="inline-flex animate-enter [animation-duration:var(--cs-duration-quick)]"><LoaderCircle className="animate-spinner" aria-hidden /></span>
+        <span
+          data-slot="button-spinner"
+          className="inline-flex animate-enter [animation-duration:var(--cs-duration-quick)]"
+        >
+          <LoaderCircle className="animate-spinner" aria-hidden />
+        </span>
       ) : iconStart ? (
-        <span data-slot="button-icon" aria-hidden className="inline-flex">{iconStart}</span>
+        <span data-slot="button-icon" aria-hidden className="inline-flex">
+          {iconStart}
+        </span>
       ) : null}
       <Slottable>{children}</Slottable>
-      {iconEnd ? <span data-slot="button-icon" aria-hidden className="inline-flex">{iconEnd}</span> : null}
+      {iconEnd ? (
+        <span data-slot="button-icon" aria-hidden className="inline-flex">
+          {iconEnd}
+        </span>
+      ) : null}
     </Comp>
   );
 }

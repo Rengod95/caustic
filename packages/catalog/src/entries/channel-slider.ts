@@ -2,10 +2,21 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'channel-slider',
-  intent: 'Edit a colour channel by channel in OKLCH, HSL or hex, each track painting the real range of its channel.',
+  intent:
+    'Edit a colour channel by channel in OKLCH, HSL or hex, each track painting the real range of its channel.',
   roles: ['input.color', 'property.editor'],
   placement: ['inspector', 'end', 'form'],
-  keywords: ['color sliders', 'oklch', 'lch', 'hsl', 'color channels', 'lightness', 'chroma', 'hue', 'token color'],
+  keywords: [
+    'color sliders',
+    'oklch',
+    'lch',
+    'hsl',
+    'color channels',
+    'lightness',
+    'chroma',
+    'hue',
+    'token color',
+  ],
   pairs: ['color-well', 'input', 'alias-chain'],
   consider: [
     { id: 'color-picker', when: 'picking a paint visually on a plane with page swatches' },
@@ -45,10 +56,12 @@ export const entry: CatalogEntryInput = defineEntry({
     disabled: 'Disables all rows.',
   },
   events: {
-    onValueChange: 'any channel changes by slider or field, or a hex is committed; HSL and hex edits are converted to OKLCH',
+    onValueChange:
+      'any channel changes by slider or field, or a hex is committed; HSL and hex edits are converted to OKLCH',
     onSpaceChange: 'a space is chosen in the switch',
   },
   variants: {
-    variant: 'Variant of the space switch (SegmentedControl variant): solid (default, the raised segment), soft, outline or ghost.',
+    variant:
+      'Variant of the space switch (SegmentedControl variant): solid (default, the raised segment), soft, outline or ghost.',
   },
 });

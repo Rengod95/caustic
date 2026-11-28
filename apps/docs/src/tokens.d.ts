@@ -1,7 +1,14 @@
 // Typed view of packages/tokens/dist/tokens.mjs (the build output has no declarations).
 declare module '@caustic/tokens/tokens' {
   type Rgba = { hex: string; alpha: number };
-  type Role = [family: 'ui' | 'mono', size: number, lineHeight: number, weight: number, tracking: number, transform?: string];
+  type Role = [
+    family: 'ui' | 'mono',
+    size: number,
+    lineHeight: number,
+    weight: number,
+    tracking: number,
+    transform?: string,
+  ];
   interface Tokens {
     meta: { name: string; version: string; prefix: string };
     gray: Record<string, number>;
@@ -29,7 +36,14 @@ declare module '@caustic/tokens/tokens' {
     font: Record<string, string>;
     elevation: { light: Record<string, string>; dark: Record<string, string> };
     blur: Record<string, number>;
-    motion: { duration: Record<string, number>; easing: Record<string, string>; spring: Record<string, { stiffness: number; damping: number }>; scale: Record<string, number>; shift: Record<string, number>; stagger: { step: number; max: number } };
+    motion: {
+      duration: Record<string, number>;
+      easing: Record<string, string>;
+      spring: Record<string, { stiffness: number; damping: number }>;
+      scale: Record<string, number>;
+      shift: Record<string, number>;
+      stagger: { step: number; max: number };
+    };
     studio: Record<string, number>;
     z: Record<string, number>;
     breakpoint: Record<string, number>;
@@ -40,7 +54,18 @@ declare module '@caustic/tokens/tokens' {
 }
 
 declare module '@caustic/tokens/contrast' {
-  interface ContrastResult { theme: 'light' | 'dark'; fg: string; bg: string; min: number; ratio: number; pass: boolean; warn: boolean; note: string; sweep: boolean; worstHue: number | null }
+  interface ContrastResult {
+    theme: 'light' | 'dark';
+    fg: string;
+    bg: string;
+    min: number;
+    ratio: number;
+    pass: boolean;
+    warn: boolean;
+    note: string;
+    sweep: boolean;
+    worstHue: number | null;
+  }
   const contrast: { version: string; hueSweep: number[]; results: ContrastResult[] };
   export default contrast;
 }

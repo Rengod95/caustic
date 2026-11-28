@@ -26,7 +26,9 @@ export const gradientStripFrameVariants: VariantFn<GradientStripFrameVariantAxes
   defaultVariants: { stripRadius: 'sm' },
 });
 
-type GradientStripBarVariantAxes = { barVariant?: 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' };
+type GradientStripBarVariantAxes = {
+  barVariant?: 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
+};
 
 /**
  * The ramp over a checkerboard. The variant is the emphasis of its edge: outline is the 1px swatch.edge hairline (today);
@@ -52,13 +54,11 @@ export const gradientStripBarVariants: VariantFn<GradientStripBarVariantAxes> = 
   },
 );
 
-export const gradientStripStopVariants: StaticVariantFn = cva(
-  [
-    'group absolute top-full left-(--stop-pos) h-auto w-stop-handle pt-20 pb-4 -translate-x-1/2 -translate-y-6 cursor-grab touch-none rounded-sm outline-none',
-    // The swatch covers three sides of the stop box, so the focus ring is drawn on the swatch (below).
-    'active:cursor-grabbing focus-visible:shadow-none',
-  ],
-);
+export const gradientStripStopVariants: StaticVariantFn = cva([
+  'group absolute top-full left-(--stop-pos) h-auto w-stop-handle pt-20 pb-4 -translate-x-1/2 -translate-y-6 cursor-grab touch-none rounded-sm outline-none',
+  // The swatch covers three sides of the stop box, so the focus ring is drawn on the swatch (below).
+  'active:cursor-grabbing focus-visible:shadow-none',
+]);
 
 export const gradientStripStemVariants: StaticVariantFn = cva(
   'pointer-events-none absolute top-0 left-1/2 h-8 w-2 -translate-x-1/2 bg-control-thumb shadow-[0_0_0_0.5px_var(--cs-color-swatch-edge)] in-data-[disabled]:bg-border-subtle',
@@ -67,10 +67,8 @@ export const gradientStripStemVariants: StaticVariantFn = cva(
 // The swatch is the batch thumb (owner 2026-10-27): no white ring, a swatch.edge hairline and the stronger thumb shadow
 // (thumb + thumb-sm). The selected stop has no mark of its own (owner 2026-10-27): the editor's stop row shows it.
 // Focus draws the focus ring.
-export const gradientStripSwatchVariants: StaticVariantFn = cva(
-  [
-    'pointer-events-none absolute top-6 left-0 size-stop-handle rounded-sm bg-(--stop-color)',
-    'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),var(--cs-elevation-thumb),var(--cs-elevation-thumb-sm)]',
-    'group-focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),var(--cs-focus)]',
-  ],
-);
+export const gradientStripSwatchVariants: StaticVariantFn = cva([
+  'pointer-events-none absolute top-6 left-0 size-stop-handle rounded-sm bg-(--stop-color)',
+  'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),var(--cs-elevation-thumb),var(--cs-elevation-thumb-sm)]',
+  'group-focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),var(--cs-focus)]',
+]);

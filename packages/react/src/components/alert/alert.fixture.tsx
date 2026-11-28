@@ -9,7 +9,7 @@ import { Alert } from './alert.tsx';
 
 export const fixture: Fixture = defineFixture({
   id: 'alert',
-  render: props => (
+  render: (props) => (
     <div className="w-384">
       <Alert dismissLabel="Dismiss" {...props}>
         <b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 to 1.
@@ -21,30 +21,50 @@ export const fixture: Fixture = defineFixture({
     'alert-tones': () => (
       <>
         <Alert tone="info">Theme changes apply to all 3 themes.</Alert>
-        <Alert tone="success"><b>Published v2.4.</b> 42 pairs still meet AA.</Alert>
-        <Alert tone="warning"><b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 to 1.</Alert>
-        <Alert tone="danger"><b>Export failed.</b> The token file could not be written.</Alert>
+        <Alert tone="success">
+          <b>Published v2.4.</b> 42 pairs still meet AA.
+        </Alert>
+        <Alert tone="warning">
+          <b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 to 1.
+        </Alert>
+        <Alert tone="danger">
+          <b>Export failed.</b> The token file could not be written.
+        </Alert>
       </>
     ),
     // A notice: a bold lead-in, one sentence, an info button after it, actions and a dismiss. Alert covers what a separate notice card did.
     'alert-notice': () => (
       <>
         <Alert tone="info" dismissible dismissLabel="Dismiss" actions={[{ label: 'Open review' }]}>
-          <b>2 plugins are waiting for review.</b> They do not run until you approve them.
-          {' '}<IconButton size="xs" variant="ghost" label="Why do they wait?"><Info aria-hidden /></IconButton>
+          <b>2 plugins are waiting for review.</b> They do not run until you approve them.{' '}
+          <IconButton size="xs" variant="ghost" label="Why do they wait?">
+            <Info aria-hidden />
+          </IconButton>
         </Alert>
-        <Alert tone="warning" actions={[{ label: 'Try again' }, { label: 'Start in safe mode', primary: true }]}>
-          <b>The app failed to start 3 times.</b> Start in safe mode to turn plugins off and find the cause.
+        <Alert
+          tone="warning"
+          actions={[{ label: 'Try again' }, { label: 'Start in safe mode', primary: true }]}
+        >
+          <b>The app failed to start 3 times.</b> Start in safe mode to turn plugins off and find
+          the cause.
         </Alert>
       </>
     ),
     // ghost: no fill and no edge, the status on the icon and the text. A result or problem line, with an optional retry action.
     'alert-ghost': () => (
       <>
-        <Alert variant="ghost" tone="success">Saved to 3 devices.</Alert>
-        <Alert variant="ghost" tone="danger" actions={[{ label: 'Retry' }]}>Could not reach the computer.</Alert>
-        <Alert variant="ghost" tone="warning" size="sm">Key expires in 3 days.</Alert>
-        <Alert variant="ghost" tone="neutral" size="xs">Nothing to review yet.</Alert>
+        <Alert variant="ghost" tone="success">
+          Saved to 3 devices.
+        </Alert>
+        <Alert variant="ghost" tone="danger" actions={[{ label: 'Retry' }]}>
+          Could not reach the computer.
+        </Alert>
+        <Alert variant="ghost" tone="warning" size="sm">
+          Key expires in 3 days.
+        </Alert>
+        <Alert variant="ghost" tone="neutral" size="xs">
+          Nothing to review yet.
+        </Alert>
       </>
     ),
     // Dismiss sits at the right, vertically centred on the whole alert, in every variant and size, with or without actions.
@@ -53,19 +73,37 @@ export const fixture: Fixture = defineFixture({
         <Alert tone="info" dismissible dismissLabel="Dismiss" actions={[{ label: 'Learn more' }]}>
           <b>New:</b> themes can now inherit from another theme.
         </Alert>
-        <Alert tone="warning" variant="soft" dismissible dismissLabel="Dismiss" actions={[{ label: 'Compare plans' }, { label: 'Upgrade', primary: true }]}>
+        <Alert
+          tone="warning"
+          variant="soft"
+          dismissible
+          dismissLabel="Dismiss"
+          actions={[{ label: 'Compare plans' }, { label: 'Upgrade', primary: true }]}
+        >
           Your trial ends in 3 days. Projects stay read-only after that.
         </Alert>
-        <Alert tone="success" variant="subtle" size="sm" dismissible dismissLabel="Dismiss">Published v2.4 to orbit-pay.caustic.app.</Alert>
-        <Alert tone="danger" variant="ghost" size="xs" dismissible dismissLabel="Dismiss">Anthropic is not responding.</Alert>
+        <Alert tone="success" variant="subtle" size="sm" dismissible dismissLabel="Dismiss">
+          Published v2.4 to orbit-pay.caustic.app.
+        </Alert>
+        <Alert tone="danger" variant="ghost" size="xs" dismissible dismissLabel="Dismiss">
+          Anthropic is not responding.
+        </Alert>
         <Alert tone="info" dismissible dismissLabel="Dismiss">
-          <b>Themes can inherit.</b> A child theme overrides only the tokens it sets; everything else follows its parent, so a change to the parent reaches every child at once.
+          <b>Themes can inherit.</b> A child theme overrides only the tokens it sets; everything
+          else follows its parent, so a change to the parent reaches every child at once.
         </Alert>
       </>
     ),
     feedback: () => (
       <>
-        <Alert tone="warning" action={<Button variant="ghost" size="xs">Fix</Button>}>
+        <Alert
+          tone="warning"
+          action={
+            <Button variant="ghost" size="xs">
+              Fix
+            </Button>
+          }
+        >
           <b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 to 1.
         </Alert>
         <Alert tone="info">Theme changes apply to all 3 themes.</Alert>

@@ -17,20 +17,38 @@ export interface SolarIconOptions {
  * Wraps one Solar glyph pair in the caustic Icon API: Linear for muted and default, Bold for selected.
  * Pass Linear twice when the Bold form boxes the glyph (hamburger-menu bold is a filled square).
  */
-export function solarIcon(Linear: SolarGlyph, Bold: SolarGlyph, name: string, options: SolarIconOptions = {}): Icon {
+export function solarIcon(
+  Linear: SolarGlyph,
+  Bold: SolarGlyph,
+  name: string,
+  options: SolarIconOptions = {},
+): Icon {
   const C = forwardRef<SVGSVGElement, Parameters<Icon>[0]>(function SolarIcon(
-    { size = 24, strokeWidth: _strokeWidth, absoluteStrokeWidth: _absolute, emphasis, style, ...props },
+    {
+      size = 24,
+      strokeWidth: _strokeWidth,
+      absoluteStrokeWidth: _absolute,
+      emphasis,
+      style,
+      ...props
+    },
     ref,
   ) {
     const selected = useIconEmphasis(emphasis) === 'selected';
     const Glyph = selected ? Bold : Linear;
-    const labelled = (props['aria-label'] !== null && props['aria-label'] !== undefined) || (props['aria-labelledby'] !== null && props['aria-labelledby'] !== undefined);
+    const labelled =
+      (props['aria-label'] !== null && props['aria-label'] !== undefined) ||
+      (props['aria-labelledby'] !== null && props['aria-labelledby'] !== undefined);
     // Solar draws at width = height = 1em. font-size carries `size`, so a sizing class (size-16) still wins over it, as with lucide.
     return (
       <Glyph
         ref={ref}
         strokeWidth={STROKE}
-        style={{ fontSize: typeof size === 'number' ? `${size}px` : size, ...(options.mirrored ? { transform: 'scaleX(-1)' } : {}), ...style }}
+        style={{
+          fontSize: typeof size === 'number' ? `${size}px` : size,
+          ...(options.mirrored ? { transform: 'scaleX(-1)' } : {}),
+          ...style,
+        }}
         data-icon={name}
         data-icon-set="solar"
         aria-hidden={labelled ? undefined : true}

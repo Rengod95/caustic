@@ -52,19 +52,32 @@ Empty state:
 ```tsx
 <>
   <EmptyState
-    variant="dashed" icon={<FolderOpen />} title="No projects yet"
+    variant="dashed"
+    icon={<FolderOpen />}
+    title="No projects yet"
     description="Projects hold your frames, themes and agent sessions. Start from a theme or describe a screen."
-    actions={(
+    actions={
       <>
-        <Button size="sm" iconStart={<Plus />}>New project</Button>
-        <Button variant="outline" size="sm" iconStart={<WandSparkles />}>Describe a screen</Button>
+        <Button size="sm" iconStart={<Plus />}>
+          New project
+        </Button>
+        <Button variant="outline" size="sm" iconStart={<WandSparkles />}>
+          Describe a screen
+        </Button>
       </>
-    )}
+    }
   />
   <EmptyState
-    size="sm" variant="dashed" icon={<SearchX />} title="No tokens match “brnd”"
+    size="sm"
+    variant="dashed"
+    icon={<SearchX />}
+    title="No tokens match “brnd”"
     description="Check the spelling or clear the filter."
-    actions={<Button variant="outline" size="xs">Clear filter</Button>}
+    actions={
+      <Button variant="outline" size="xs">
+        Clear filter
+      </Button>
+    }
   />
 </>
 ```
@@ -73,7 +86,14 @@ Empty state media:
 
 ```tsx
 <EmptyState
-  variant="dashed" media={<><Frame /><Shapes /><FileImage /></>}
+  variant="dashed"
+  media={
+    <>
+      <Frame />
+      <Shapes />
+      <FileImage />
+    </>
+  }
   title="No frames on this page"
   description="Add a frame, import a design, or start from a template."
   actions={[

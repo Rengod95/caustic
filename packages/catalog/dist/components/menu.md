@@ -84,17 +84,43 @@ Select and menu:
 
 ```tsx
 <>
-  <PickerTrigger open aria-haspopup="menu" trailing={<PickerTriggerChevron />} leading={<Badge token size="sm" swatch="var(--cs-color-category-blue)">lagoon</Badge>}>Theme</PickerTrigger>
+  <PickerTrigger
+    open
+    aria-haspopup="menu"
+    trailing={<PickerTriggerChevron />}
+    leading={
+      <Badge token size="sm" swatch="var(--cs-color-category-blue)">
+        lagoon
+      </Badge>
+    }
+  >
+    Theme
+  </PickerTrigger>
   <Menu aria-label="Themes" inline defaultOpen>
     <MenuGroup>
       <MenuHeading>Themes</MenuHeading>
-      <MenuItem selected icon={<Check />} end="default">Lagoon</MenuItem>
+      <MenuItem selected icon={<Check />} end="default">
+        Lagoon
+      </MenuItem>
       <MenuItem icon={<Moon />}>Lagoon Dark</MenuItem>
-      <MenuItem data-highlighted="" icon={<Palette />} end={<><Kbd>⌘</Kbd><Kbd>3</Kbd></>}>Orbit Brand</MenuItem>
+      <MenuItem
+        data-highlighted=""
+        icon={<Palette />}
+        end={
+          <>
+            <Kbd>⌘</Kbd>
+            <Kbd>3</Kbd>
+          </>
+        }
+      >
+        Orbit Brand
+      </MenuItem>
     </MenuGroup>
     <MenuSeparator />
     <MenuItem icon={<WandSparkles />}>Generate from prompt…</MenuItem>
-    <MenuItem danger icon={<Trash2 />}>Delete theme</MenuItem>
+    <MenuItem danger icon={<Trash2 />}>
+      Delete theme
+    </MenuItem>
   </Menu>
 </>
 ```

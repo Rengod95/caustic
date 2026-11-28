@@ -1,10 +1,25 @@
 'use client';
 import { ChevronRight, Ellipsis } from '../../icons/index.ts';
-import { Children, createContext, isValidElement, useContext, useMemo, type ComponentProps, type ReactNode, type JSX } from 'react';
+import {
+  Children,
+  createContext,
+  isValidElement,
+  useContext,
+  useMemo,
+  type ComponentProps,
+  type ReactNode,
+  type JSX,
+} from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { IconButton, type IconButtonProps } from '../icon-button/icon-button.tsx';
-import { breadcrumbCurrent, breadcrumbIcon, breadcrumbItem, breadcrumbSeparator, breadcrumbVariants } from './breadcrumb.variants.ts';
+import {
+  breadcrumbCurrent,
+  breadcrumbIcon,
+  breadcrumbItem,
+  breadcrumbSeparator,
+  breadcrumbVariants,
+} from './breadcrumb.variants.ts';
 
 type TrailProps = { radius?: BlockRadius | undefined; size?: Exclude<Size, 'xl'> | undefined };
 const TrailCtx = createContext<TrailProps>({});
@@ -29,8 +44,12 @@ export interface BreadcrumbProps extends Omit<ComponentProps<'nav'>, 'aria-label
  */
 function trailKeys(entries: ReactNode[]): { key: string; entry: ReactNode }[] {
   const seen = new Map<string, number>();
-  return entries.map(entry => {
-    const base = isValidElement(entry) ? (entry.key ?? '') : typeof entry === 'string' || typeof entry === 'number' ? String(entry) : '';
+  return entries.map((entry) => {
+    const base = isValidElement(entry)
+      ? (entry.key ?? '')
+      : typeof entry === 'string' || typeof entry === 'number'
+        ? String(entry)
+        : '';
     const occurrence = seen.get(base) ?? 0;
     seen.set(base, occurrence + 1);
     return { key: `${base}#${occurrence}`, entry };
@@ -38,22 +57,45 @@ function trailKeys(entries: ReactNode[]): { key: string; entry: ReactNode }[] {
 }
 
 /** Where the current page sits in a hierarchy. Separators are inserted between entries. */
-export function Breadcrumb({ 'aria-label': ariaLabel, variant, radius, size, className, children, ...props }: BreadcrumbProps): JSX.Element {
+export function Breadcrumb({
+  'aria-label': ariaLabel,
+  variant,
+  radius,
+  size,
+  className,
+  children,
+  ...props
+}: BreadcrumbProps): JSX.Element {
   const entries = Children.toArray(children);
   const keyed = trailKeys(entries);
   const trail = useMemo<TrailProps>(() => ({ radius, size }), [radius, size]);
   return (
     <TrailCtx.Provider value={trail}>
-      <nav data-slot="breadcrumb" aria-label={ariaLabel} className={cn(breadcrumbVariants({ variant, size, radius }), className)} {...props}>
+      <nav
+        data-slot="breadcrumb"
+        aria-label={ariaLabel}
+        className={cn(breadcrumbVariants({ variant, size, radius }), className)}
+        {...props}
+      >
         <ol data-slot="breadcrumb-list" className="contents">
           {keyed.map(({ key, entry }, i) => {
             const next = entries[i + 1];
             // The ancestor right before the current page is the likeliest way back: it reads one step stronger (data-parent).
             const parent = isValidElement(next) && next.type === BreadcrumbCurrent;
             return (
-              <li key={key} className="group/crumb contents" data-parent={parent ? true : undefined}>
+              <li
+                key={key}
+                className="group/crumb contents"
+                data-parent={parent ? true : undefined}
+              >
                 {i > 0 && (
-                  <span data-slot="breadcrumb-separator" aria-hidden="true" className={breadcrumbSeparator()}><ChevronRight /></span>
+                  <span
+                    data-slot="breadcrumb-separator"
+                    aria-hidden="true"
+                    className={breadcrumbSeparator()}
+                  >
+                    <ChevronRight />
+                  </span>
                 )}
                 {entry}
               </li>
@@ -71,24 +113,44 @@ export interface BreadcrumbItemProps extends ComponentProps<'a'> {
 }
 
 /** An ancestor link in tertiary text; the parent of the current page in secondary text. */
-export function BreadcrumbItem({ icon, className, children, ...props }: BreadcrumbItemProps): JSX.Element {
+export function BreadcrumbItem({
+  icon,
+  className,
+  children,
+  ...props
+}: BreadcrumbItemProps): JSX.Element {
   const { size, radius } = useContext(TrailCtx);
   return (
-    <a data-slot="breadcrumb-item" className={cn(breadcrumbItem({ size, radius }), className)} {...props}>
-      {icon !== null && icon !== undefined && <span data-slot="breadcrumb-icon" aria-hidden="true" className={breadcrumbIcon()}>{icon}</span>}
+    <a
+      data-slot="breadcrumb-item"
+      className={cn(breadcrumbItem({ size, radius }), className)}
+      {...props}
+    >
+      {icon !== null && icon !== undefined && (
+        <span data-slot="breadcrumb-icon" aria-hidden="true" className={breadcrumbIcon()}>
+          {icon}
+        </span>
+      )}
       {children}
     </a>
   );
 }
 
-export interface BreadcrumbEllipsisProps extends Omit<IconButtonProps, 'children' | 'size' | 'tone'> {
+export interface BreadcrumbEllipsisProps extends Omit<
+  IconButtonProps,
+  'children' | 'size' | 'tone'
+> {
   /** Accessible name that says how many entries are hidden, for example "Show 3 more". */
   label: string;
 }
 
 /** Collapsed middle path. Revealing the hidden entries is the consumer's job. */
 export function BreadcrumbEllipsis({ label, ...props }: BreadcrumbEllipsisProps): JSX.Element {
-  return <IconButton data-slot="breadcrumb-ellipsis" size="xs" label={label} {...props}><Ellipsis /></IconButton>;
+  return (
+    <IconButton data-slot="breadcrumb-ellipsis" size="xs" label={label} {...props}>
+      <Ellipsis />
+    </IconButton>
+  );
 }
 
 export type BreadcrumbCurrentProps = ComponentProps<'span'>;
@@ -96,5 +158,12 @@ export type BreadcrumbCurrentProps = ComponentProps<'span'>;
 /** The current page: primary text, not a link. */
 export function BreadcrumbCurrent({ className, ...props }: BreadcrumbCurrentProps): JSX.Element {
   const { radius, size } = useContext(TrailCtx);
-  return <span data-slot="breadcrumb-current" aria-current="page" className={cn(breadcrumbCurrent({ size, radius }), className)} {...props} />;
+  return (
+    <span
+      data-slot="breadcrumb-current"
+      aria-current="page"
+      className={cn(breadcrumbCurrent({ size, radius }), className)}
+      {...props}
+    />
+  );
 }

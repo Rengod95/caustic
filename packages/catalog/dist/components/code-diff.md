@@ -84,17 +84,40 @@ Realization review:
 ```tsx
 const lines = (kind?: CodeDiffKind, syntax?: CodeDiffSyntax) => (
   <>
-    <CodeDiffLine number={12} {...defined({ kind })}><T {...defined({ syntax })}>export function</T> PricingCard({'{ plan }'}) {'{'}</CodeDiffLine>
-    <CodeDiffLine number={13} kind="remove">{'  '}<T syntax="keyword">return</T> &lt;Card <T syntax="property">radius</T>=<T syntax="string">"lg"</T> <T syntax="property">padding</T>=<T syntax="string">"6"</T>&gt;</CodeDiffLine>
-    <CodeDiffLine number={14} kind="remove">{'    '}&lt;Price <T syntax="property">size</T>=<T syntax="string">"md"</T> /&gt;</CodeDiffLine>
-    <CodeDiffLine number={13} kind="add">{'  '}<T syntax="keyword">return</T> &lt;Card <T syntax="property">radius</T>=<T syntax="string">"card"</T> <T syntax="property">padding</T>=<T syntax="string">"card"</T>&gt;</CodeDiffLine>
-    <CodeDiffLine number={14} kind="add">{'    '}&lt;Price <T syntax="property">size</T>=<T syntax="string">"lg"</T> <T syntax="property">badge</T>={'{plan.badge}'} /&gt;</CodeDiffLine>
-    <CodeDiffLine number={15} kind="add">{'    '}<T syntax="comment">{'{/* agent: tokens bound, no literals */}'}</T></CodeDiffLine>
-    <CodeDiffLine number={16}>{'    '}&lt;Features <T syntax="property">items</T>={'{plan.features}'} /&gt;</CodeDiffLine>
+    <CodeDiffLine number={12} {...defined({ kind })}>
+      <T {...defined({ syntax })}>export function</T> PricingCard({'{ plan }'}) {'{'}
+    </CodeDiffLine>
+    <CodeDiffLine number={13} kind="remove">
+      {'  '}
+      <T syntax="keyword">return</T> &lt;Card <T syntax="property">radius</T>=
+      <T syntax="string">"lg"</T> <T syntax="property">padding</T>=<T syntax="string">"6"</T>&gt;
+    </CodeDiffLine>
+    <CodeDiffLine number={14} kind="remove">
+      {'    '}&lt;Price <T syntax="property">size</T>=<T syntax="string">"md"</T> /&gt;
+    </CodeDiffLine>
+    <CodeDiffLine number={13} kind="add">
+      {'  '}
+      <T syntax="keyword">return</T> &lt;Card <T syntax="property">radius</T>=
+      <T syntax="string">"card"</T> <T syntax="property">padding</T>=<T syntax="string">"card"</T>
+      &gt;
+    </CodeDiffLine>
+    <CodeDiffLine number={14} kind="add">
+      {'    '}&lt;Price <T syntax="property">size</T>=<T syntax="string">"lg"</T>{' '}
+      <T syntax="property">badge</T>={'{plan.badge}'} /&gt;
+    </CodeDiffLine>
+    <CodeDiffLine number={15} kind="add">
+      {'    '}
+      <T syntax="comment">{'{/* agent: tokens bound, no literals */}'}</T>
+    </CodeDiffLine>
+    <CodeDiffLine number={16}>
+      {'    '}&lt;Features <T syntax="property">items</T>={'{plan.features}'} /&gt;
+    </CodeDiffLine>
   </>
 );
 
-<CodeDiff aria-label="Changes to PricingCard.tsx" filename="PricingCard.tsx">{lines()}</CodeDiff>
+<CodeDiff aria-label="Changes to PricingCard.tsx" filename="PricingCard.tsx">
+  {lines()}
+</CodeDiff>
 ```
 
 ## Related

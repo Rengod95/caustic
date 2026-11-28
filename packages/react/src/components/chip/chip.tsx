@@ -7,7 +7,13 @@ import { radiusClass, type Radius, type Tone } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { categoryKey, type CategoryIndex, type CategoryKind } from '../../lib/category.ts';
 import {
-  chipCategoryClass, chipCheckVariants, chipCountVariants, chipIconVariants, chipLabelVariants, chipRemoveVariants, chipVariants,
+  chipCategoryClass,
+  chipCheckVariants,
+  chipCountVariants,
+  chipIconVariants,
+  chipLabelVariants,
+  chipRemoveVariants,
+  chipVariants,
 } from './chip.variants.ts';
 
 /** The emphasis: solid, subtle, soft, outline and ghost are the common values; dashed (add-new) and surface (token form) are the chip's own. */
@@ -53,11 +59,31 @@ function toSize(size: ChipSize | undefined): ChipSize {
 
 /** The one chip: filter, quick option, toggle or removable reference. A button only when interactive. */
 export function Chip({
-  variant, tone, category, radius, size, icon, dot = false, live = false, count, pressed, defaultPressed,
-  onPressedChange, onRemove, removeLabel = 'Remove', className, children, onClick, ...props
+  variant,
+  tone,
+  category,
+  radius,
+  size,
+  icon,
+  dot = false,
+  live = false,
+  count,
+  pressed,
+  defaultPressed,
+  onPressedChange,
+  onRemove,
+  removeLabel = 'Remove',
+  className,
+  children,
+  onClick,
+  ...props
 }: ChipProps): JSX.Element {
   const toggle = pressed !== undefined || defaultPressed !== undefined;
-  const [on, setOn] = useControllableState({ value: pressed, defaultValue: defaultPressed ?? false, onChange: onPressedChange });
+  const [on, setOn] = useControllableState({
+    value: pressed,
+    defaultValue: defaultPressed ?? false,
+    onChange: onPressedChange,
+  });
   // A chip is a toggle OR removable, never both: a toggle chip ignores onRemove (a button cannot contain the × button).
   const removable = onRemove !== undefined && !toggle;
   const interactive = toggle || onClick !== undefined;
@@ -75,16 +101,38 @@ export function Chip({
   const content = (
     <>
       {/* The on state is carried by aria-pressed and this check, never by the fill alone. */}
-      {toggle && on ? <span data-slot="chip-check" aria-hidden className={chipCheckVariants({ size: sz })}><Check aria-hidden /></span> : null}
-      {icon ? <span data-slot="chip-icon" aria-hidden className={chipIconVariants({ size: sz, token })}>{icon}</span> : null}
-      {dot ? (
-        <span data-slot="chip-dot" aria-hidden className="inline-flex size-icon-xs shrink-0 items-center justify-center">
-          {/* A running item moves: the live orb. Otherwise the still mark. */}
-          {live ? <DotOrb state="working" tone="current" kind="progress" size={12} /> : <DotOrb state="listening" tone="current" kind="mark" size={12} live={false} />}
+      {toggle && on ? (
+        <span data-slot="chip-check" aria-hidden className={chipCheckVariants({ size: sz })}>
+          <Check aria-hidden />
         </span>
       ) : null}
-      <span data-slot="chip-label" className={chipLabelVariants({ live })}>{children}</span>
-      {count !== undefined && count !== null ? <span data-slot="chip-count" className={chipCountVariants()}>{count}</span> : null}
+      {icon ? (
+        <span data-slot="chip-icon" aria-hidden className={chipIconVariants({ size: sz, token })}>
+          {icon}
+        </span>
+      ) : null}
+      {dot ? (
+        <span
+          data-slot="chip-dot"
+          aria-hidden
+          className="inline-flex size-icon-xs shrink-0 items-center justify-center"
+        >
+          {/* A running item moves: the live orb. Otherwise the still mark. */}
+          {live ? (
+            <DotOrb state="working" tone="current" kind="progress" size={12} />
+          ) : (
+            <DotOrb state="listening" tone="current" kind="mark" size={12} live={false} />
+          )}
+        </span>
+      ) : null}
+      <span data-slot="chip-label" className={chipLabelVariants({ live })}>
+        {children}
+      </span>
+      {count !== undefined && count !== null ? (
+        <span data-slot="chip-count" className={chipCountVariants()}>
+          {count}
+        </span>
+      ) : null}
       {removable ? (
         <button
           type="button"
@@ -107,7 +155,12 @@ export function Chip({
     'data-size': sz,
     'data-live': live || undefined,
     'aria-busy': live || undefined,
-    className: cn(chipVariants({ variant: emphasis, tone: colour, size: sz, removable, token, interactive }), hueClass, radiusClass[corner], className),
+    className: cn(
+      chipVariants({ variant: emphasis, tone: colour, size: sz, removable, token, interactive }),
+      hueClass,
+      radiusClass[corner],
+      className,
+    ),
   };
 
   if (interactive) {
@@ -117,7 +170,10 @@ export function Chip({
         data-slot="chip"
         {...common}
         aria-pressed={toggle ? on : undefined}
-        onClick={(e: MouseEvent<HTMLButtonElement>) => { onClick?.(e); if (toggle) setOn(!on); }}
+        onClick={(e: MouseEvent<HTMLButtonElement>) => {
+          onClick?.(e);
+          if (toggle) setOn(!on);
+        }}
         {...props}
       >
         {content}

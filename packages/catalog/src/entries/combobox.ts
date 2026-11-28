@@ -2,11 +2,20 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'combobox',
-  intent: 'Choose from a long list by typing to filter it, inline in a form or from a compact trigger.',
+  intent:
+    'Choose from a long list by typing to filter it, inline in a form or from a compact trigger.',
   roles: ['input.pick'],
   alsoFits: ['input.text', 'property.editor'],
   placement: ['form', 'inspector', 'toolbar', 'overlay'],
-  keywords: ['autocomplete', 'typeahead', 'searchable select', 'autosuggest', 'font picker', 'model picker', 'filter list'],
+  keywords: [
+    'autocomplete',
+    'typeahead',
+    'searchable select',
+    'autosuggest',
+    'font picker',
+    'model picker',
+    'filter list',
+  ],
   pairs: ['field', 'picker-trigger', 'badge', 'popover'],
   consider: [
     { id: 'select', when: 'there are about seven options or fewer and typing adds nothing' },
@@ -20,12 +29,14 @@ export const entry: CatalogEntryInput = defineEntry({
   category: 'form',
   keyboard: {
     'a–z': 'types into the search input and filters the list',
-    ArrowDown: 'inline: open the list if closed; highlight the next option (wraps). popup trigger: open the panel. DOM focus stays on the input; aria-activedescendant follows',
+    ArrowDown:
+      'inline: open the list if closed; highlight the next option (wraps). popup trigger: open the panel. DOM focus stays on the input; aria-activedescendant follows',
     ArrowUp: 'highlight the previous option',
     Home: 'inline: caret to start. popup: highlight the first option',
     End: 'popup: highlight the last option',
     Enter: 'choose the highlighted option',
-    Escape: 'inline: close the list; a second Escape clears the text. popup: close the panel and return focus to the trigger',
+    Escape:
+      'inline: close the list; a second Escape clears the text. popup: close the panel and return focus to the trigger',
     Tab: 'inline: close the list and move on; popup: move from the search to the footer rows',
   },
   pointer: [
@@ -48,8 +59,10 @@ export const entry: CatalogEntryInput = defineEntry({
     ],
   },
   props: {
-    variant: 'Face of the field, the same set and the same look as Input and Select: the search Input (inline) or the trigger (popup).',
-    radius: 'Corner of the field (the inline search Input or the popup trigger; both take it) and of the floating listbox or panel.',
+    variant:
+      'Face of the field, the same set and the same look as Input and Select: the search Input (inline) or the trigger (popup).',
+    radius:
+      'Corner of the field (the inline search Input or the popup trigger; both take it) and of the floating listbox or panel.',
     shadow: 'Elevation of the floating listbox or panel. Not the field, which is flat.',
     size: 'Forwarded to the field: the Input (xs 32, sm 36, md 40, lg 44) or the trigger (the same heights). popup mode in place: also the trigger-to-panel gap (xs 8, sm 12, md and lg 14). The rows keep the menu item size.',
     mode: 'inline: the search Input is the field and the listbox drops under it. popup: a trigger opens a panel (search, listbox, footer).',
@@ -60,26 +73,36 @@ export const entry: CatalogEntryInput = defineEntry({
     open: 'Controlled list (inline) or panel (popup) visibility. inline: defaults to open while the input is focused and the text is not empty.',
     defaultOpen: 'Uncontrolled initial visibility.',
     options: 'Data-driven options; or pass ComboboxOption children. They come before the groups.',
-    groups: 'Options under headings, a separator between groups. A group declared without options keeps its heading while the search is empty (a provider that is not connected).',
-    renderOption: 'Draws the text part of an option (font picker: the name in its face and a meta line). The leading, meta, badge and check stay the component’s.',
+    groups:
+      'Options under headings, a separator between groups. A group declared without options keeps its heading while the search is empty (a provider that is not connected).',
+    renderOption:
+      'Draws the text part of an option (font picker: the name in its face and a meta line). The leading, meta, badge and check stay the component’s.',
     footer: 'popup mode: ComboboxRow elements after the listbox (model menu "Connect provider…").',
-    trigger: 'popup mode: the trigger element (wrapped by a Radix Popover trigger). Unset = the default trigger; null = no trigger (in place: the panel alone, always open).',
-    triggerContent: 'popup mode: content of the default trigger, from the chosen option (undefined when none or mixed). Defaults to its label (the mixedLabel while mixed).',
-    triggerLabel: 'popup mode: accessible name of the default trigger from the chosen label or the mixed label (f => f ? `Font: ${f}` : "Font"). Unset: aria-label, else the visible value.',
+    trigger:
+      'popup mode: the trigger element (wrapped by a Radix Popover trigger). Unset = the default trigger; null = no trigger (in place: the panel alone, always open).',
+    triggerContent:
+      'popup mode: content of the default trigger, from the chosen option (undefined when none or mixed). Defaults to its label (the mixedLabel while mixed).',
+    triggerLabel:
+      'popup mode: accessible name of the default trigger from the chosen label or the mixed label (f => f ? `Font: ${f}` : "Font"). Unset: aria-label, else the visible value.',
     searchLabel: 'popup mode: aria-label of the search field; defaults to aria-label.',
     popupLabel: 'popup mode: aria-label of the panel (dialog); defaults to aria-label.',
-    mixedLabel: 'Text shown while mixed; also passed to triggerLabel. Required whenever mixed can be true; no built-in default.',
+    mixedLabel:
+      'Text shown while mixed; also passed to triggerLabel. Required whenever mixed can be true; no built-in default.',
     disabled: 'Disables the field (the Input, or the trigger: the panel cannot open).',
     filter: 'Defaults to a case-insensitive substring match of the label or a text description.',
     emptyMessage: 'Shown when nothing matches.',
-    listLabel: 'aria-label of the listbox (e.g. "Search results"). Defaults to the aria-label prop (the field name); there is no built-in English fallback.',
-    resultsLabel: 'Builds the polite announcement while the list is open (e.g. n => `${n} results`). Required for a screen reader to hear the count; when omitted the region stays empty. No built-in default.',
+    listLabel:
+      'aria-label of the listbox (e.g. "Search results"). Defaults to the aria-label prop (the field name); there is no built-in English fallback.',
+    resultsLabel:
+      'Builds the polite announcement while the list is open (e.g. n => `${n} results`). Required for a screen reader to hear the count; when omitted the region stays empty. No built-in default.',
     selected: 'Marks the first option as chosen while no value is set.',
     leading: 'ComboboxRow prop. The tile or icon before the row label.',
-    shimmer: 'ComboboxRow prop. The agent shimmer sweeps the label (an action that starts an agent flow).',
+    shimmer:
+      'ComboboxRow prop. The agent shimmer sweeps the label (an action that starts an agent flow).',
   },
   events: {
-    onValueChange: 'an option is chosen; inline mode: the input text becomes its label; popup mode: the panel closes and focus returns to the trigger',
+    onValueChange:
+      'an option is chosen; inline mode: the input text becomes its label; popup mode: the panel closes and focus returns to the trigger',
     onInputValueChange: 'the user types',
     onOpenChange: 'the list or panel opens, or Escape, a choice or an outside press closes it',
     onSelect: 'a ComboboxRow is activated (ComboboxRow prop); the panel stays open',

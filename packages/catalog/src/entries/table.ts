@@ -11,9 +11,7 @@ export const entry: CatalogEntryInput = defineEntry({
     { id: 'list', when: 'the items read better as rows without columns' },
     { id: 'list-description', when: 'the facts all describe one object' },
   ],
-  guidance: [
-    'Numeric columns align to the end with tabular numerals.',
-  ],
+  guidance: ['Numeric columns align to the end with tabular numerals.'],
   category: 'data',
   keyboard: {
     Tab: 'moves through sort buttons, checkboxes, row actions and page buttons in DOM order',
@@ -37,15 +35,23 @@ export const entry: CatalogEntryInput = defineEntry({
     ],
   },
   props: {
-    columns: '{ key: string; header: ReactNode; align?: "start" | "end"; sortable?: boolean; width?: number }. align "end" is for numeric columns (tabular numerals).',
+    columns:
+      '{ key: string; header: ReactNode; align?: "start" | "end"; sortable?: boolean; width?: number }. align "end" is for numeric columns (tabular numerals).',
     rows: 'Records keyed by column key; each has an `id: string` used as the row key.',
-    renderCell: 'Custom cell content (member cell with avatar, status badge). Defaults to String(row[column.key]).',
-    rowLabel: 'Accessible name for the row checkbox ("Select Mina"). Defaults to the first column value.',
-    rowActions: 'Adds a trailing 40px column with an empty header; render an IconButton xs with aria-label "Row actions".',
-    toolbar: 'Content of the toolbar row (search field, filter and primary buttons; use a flexible spacer to push actions to the end).',
-    selectionMode: 'single: one row is chosen by click, Enter or Space; no checkbox column. The chosen row (aria-selected) takes the same fill.selected overlay as a multi-select row, with its first and last cells rounded. Uses selectedKeys / defaultSelectedKeys / onSelectedKeysChange with at most one key.',
-    onRowActivate: 'A row is activated by click, Enter or Space (a click on a button, link or input inside the row is ignored). With selectionMode single the row is chosen first. Rows are focusable with a roving tab stop (the chosen row, else the first) and arrow keys, Home and End move between them.',
-    dividers: 'false drops the hairlines between rows and under the header; the row hover fill moves to the cells and rounds (md) at the row ends, so the table sits on the page without lines. Default true keeps the hairlines.',
+    renderCell:
+      'Custom cell content (member cell with avatar, status badge). Defaults to String(row[column.key]).',
+    rowLabel:
+      'Accessible name for the row checkbox ("Select Mina"). Defaults to the first column value.',
+    rowActions:
+      'Adds a trailing 40px column with an empty header; render an IconButton xs with aria-label "Row actions".',
+    toolbar:
+      'Content of the toolbar row (search field, filter and primary buttons; use a flexible spacer to push actions to the end).',
+    selectionMode:
+      'single: one row is chosen by click, Enter or Space; no checkbox column. The chosen row (aria-selected) takes the same fill.selected overlay as a multi-select row, with its first and last cells rounded. Uses selectedKeys / defaultSelectedKeys / onSelectedKeysChange with at most one key.',
+    onRowActivate:
+      'A row is activated by click, Enter or Space (a click on a button, link or input inside the row is ignored). With selectionMode single the row is chosen first. Rows are focusable with a roving tab stop (the chosen row, else the first) and arrow keys, Home and End move between them.',
+    dividers:
+      'false drops the hairlines between rows and under the header; the row hover fill moves to the cells and rounds (md) at the row ends, so the table sits on the page without lines. Default true keeps the hairlines.',
     selectable: 'Adds the checkbox column and aria-selected on rows.',
     selectedKeys: 'Controlled selection.',
     defaultSelectedKeys: 'Uncontrolled initial selection.',
@@ -53,19 +59,23 @@ export const entry: CatalogEntryInput = defineEntry({
     summary: 'Footer summary; defaults to "<n> of <total> selected" when selectable.',
     page: 'Current page (1-based); enables the pager together with pageCount.',
     pageCount: 'Total pages.',
-    maxHeight: 'Caps the scroll area height in px; the body scrolls under the sticky header. Unset, the table grows with its rows (the header is sticky either way).',
+    maxHeight:
+      'Caps the scroll area height in px; the body scrolls under the sticky header. Unset, the table grows with its rows (the header is sticky either way).',
     variant: 'Container look (see variants).',
     radius: 'Container corner by radius token.',
     size: 'Row height and type: sm 28 (small text), md 32 (row-md, body text, default), lg 36 (body, medium weight), xl 40 (body, medium weight, 16px side padding). Header cells take the same height as the rows.',
   },
   events: {
-    onSelectedKeysChange: 'a row checkbox or select-all is toggled; select-all from mixed selects every row',
+    onSelectedKeysChange:
+      'a row checkbox or select-all is toggled; select-all from mixed selects every row',
     onRowActivate: 'a row is clicked or activated from the keyboard',
-    onSortChange: 'a sort button is activated; an unsorted or descending column becomes ascending, an ascending one descending',
+    onSortChange:
+      'a sort button is activated; an unsorted or descending column becomes ascending, an ascending one descending',
     onPageChange: 'a page button, previous or next is activated',
   },
   variants: {
-    variant: 'Container face and matching header. outline = surface fill + 1px inset edge (border-subtle), raised header set off by a line (the default). subtle = bg-sunken fill + 1px inset edge, muted header with a line. soft = bg-sunken fill, no edge, header a darker tint of the fill, no line. ghost = no fill, no edge, header with no fill and a hairline only, so the grid sits on the page. A table is a layout component and has no tone.',
+    variant:
+      'Container face and matching header. outline = surface fill + 1px inset edge (border-subtle), raised header set off by a line (the default). subtle = bg-sunken fill + 1px inset edge, muted header with a line. soft = bg-sunken fill, no edge, header a darker tint of the fill, no line. ghost = no fill, no edge, header with no fill and a hairline only, so the grid sits on the page. A table is a layout component and has no tone.',
     radius: 'Container corner by radius token. md is the card corner.',
   },
 });

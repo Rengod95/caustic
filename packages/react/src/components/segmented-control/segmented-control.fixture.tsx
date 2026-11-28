@@ -5,11 +5,17 @@ import { SegmentedControl, SegmentedControlItem } from './segmented-control.tsx'
 
 export const fixture: Fixture = defineFixture({
   id: 'segmented-control',
-  render: props => (
+  render: (props) => (
     <SegmentedControl aria-label="View" defaultValue="prototype" {...props}>
-      <SegmentedControlItem value="design" aria-label="Design" icon={<Palette />}>Design</SegmentedControlItem>
-      <SegmentedControlItem value="prototype" aria-label="Prototype">Prototype</SegmentedControlItem>
-      <SegmentedControlItem value="code" aria-label="Code" count="14">Code</SegmentedControlItem>
+      <SegmentedControlItem value="design" aria-label="Design" icon={<Palette />}>
+        Design
+      </SegmentedControlItem>
+      <SegmentedControlItem value="prototype" aria-label="Prototype">
+        Prototype
+      </SegmentedControlItem>
+      <SegmentedControlItem value="code" aria-label="Code" count="14">
+        Code
+      </SegmentedControlItem>
     </SegmentedControl>
   ),
   examples: {
@@ -32,13 +38,23 @@ export const fixture: Fixture = defineFixture({
         </SegmentedControl>
         <Tabs defaultValue="tokens">
           <TabsList aria-label="Library">
-            <TabsTrigger value="tokens" count="128">Tokens</TabsTrigger>
-            <TabsTrigger value="components" count="42">Components</TabsTrigger>
+            <TabsTrigger value="tokens" count="128">
+              Tokens
+            </TabsTrigger>
+            <TabsTrigger value="components" count="42">
+              Components
+            </TabsTrigger>
             <TabsTrigger value="assets">Assets</TabsTrigger>
           </TabsList>
-          <TabsContent value="tokens" className="sr-only">Tokens</TabsContent>
-          <TabsContent value="components" className="sr-only">Components</TabsContent>
-          <TabsContent value="assets" className="sr-only">Assets</TabsContent>
+          <TabsContent value="tokens" className="sr-only">
+            Tokens
+          </TabsContent>
+          <TabsContent value="components" className="sr-only">
+            Components
+          </TabsContent>
+          <TabsContent value="assets" className="sr-only">
+            Assets
+          </TabsContent>
         </Tabs>
       </>
     ),

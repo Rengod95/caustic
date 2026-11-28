@@ -17,12 +17,32 @@ export interface SkeletonProps extends Omit<ComponentProps<'div'>, 'children'> {
 const len = (v: number | string) => (typeof v === 'number' ? `${v}px` : v);
 
 /** Decorative loading placeholder; the surrounding region carries aria-busy. */
-export function Skeleton({ width = '100%', height, radius, className, style, ...props }: SkeletonProps): JSX.Element {
+export function Skeleton({
+  width = '100%',
+  height,
+  radius,
+  className,
+  style,
+  ...props
+}: SkeletonProps): JSX.Element {
   return (
     <div
-      data-slot="skeleton" data-radius={radius ?? 'full'} aria-hidden="true"
-      className={cn(skeletonVariants({ radius }), height !== undefined && 'h-(--skeleton-h)', className)}
-      style={{ ...cssVars({ '--skeleton-w': len(width), ...(height !== undefined ? { '--skeleton-h': len(height) } : {}) }), ...style }} {...props}
+      data-slot="skeleton"
+      data-radius={radius ?? 'full'}
+      aria-hidden="true"
+      className={cn(
+        skeletonVariants({ radius }),
+        height !== undefined && 'h-(--skeleton-h)',
+        className,
+      )}
+      style={{
+        ...cssVars({
+          '--skeleton-w': len(width),
+          ...(height !== undefined ? { '--skeleton-h': len(height) } : {}),
+        }),
+        ...style,
+      }}
+      {...props}
     />
   );
 }

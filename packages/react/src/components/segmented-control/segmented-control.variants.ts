@@ -1,5 +1,10 @@
 import { cva } from 'class-variance-authority';
-import { blockRadiusClass, subtleEdgeClass, type BlockRadius, type Variant } from '../../lib/common-props.ts';
+import {
+  blockRadiusClass,
+  subtleEdgeClass,
+  type BlockRadius,
+  type Variant,
+} from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
 type SegmentedControlVariantAxes = {
@@ -81,10 +86,18 @@ export const segmentedItemVariants: VariantFn<SegmentedItemVariantAxes> = cva(
         md: 'h-segment-md px-10 text-body rounded-sm',
         lg: 'h-segment-lg px-12 text-body rounded-sm',
       },
-      orientation: { horizontal: 'justify-center [&_svg]:size-icon-md', vertical: 'justify-start [&_svg]:size-icon-sm' },
+      orientation: {
+        horizontal: 'justify-center [&_svg]:size-icon-md',
+        vertical: 'justify-start [&_svg]:size-icon-sm',
+      },
       // Segments follow only the extreme (none); other values keep the concentric segment radius.
       radius: {
-        none: 'rounded-none', xs: '', sm: '', md: '', lg: '', xl: '',
+        none: 'rounded-none',
+        xs: '',
+        sm: '',
+        md: '',
+        lg: '',
+        xl: '',
       },
     },
     defaultVariants: { variant: 'solid', size: 'md', orientation: 'horizontal' },

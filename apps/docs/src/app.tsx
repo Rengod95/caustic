@@ -12,13 +12,42 @@ import { components } from './data.ts';
 export function App(): JSX.Element {
   const route = useRoute();
   useEffect(() => {
-    const titles: Record<string, string> = { agents: 'For agents', install: 'Install', principles: 'Principles', 'design-language': 'Design language', changelog: 'Changelog' };
-    document.title = route.page === 'component' ? `${components[route.id]?.name ?? route.id} - Caustic docs` : route.page === 'foundation' ? `${route.slug} - Caustic docs` : titles[route.page] ? `${titles[route.page]} - Caustic docs` : 'Caustic docs';
+    const titles: Record<string, string> = {
+      agents: 'For agents',
+      install: 'Install',
+      principles: 'Principles',
+      'design-language': 'Design language',
+      changelog: 'Changelog',
+    };
+    document.title =
+      route.page === 'component'
+        ? `${components[route.id]?.name ?? route.id} - Caustic docs`
+        : route.page === 'foundation'
+          ? `${route.slug} - Caustic docs`
+          : titles[route.page]
+            ? `${titles[route.page]} - Caustic docs`
+            : 'Caustic docs';
   }, [route]);
   return (
     <SettingsProvider>
       <Shell route={route}>
-        {route.page === 'home' ? <Home /> : route.page === 'install' ? <InstallPage /> : route.page === 'principles' ? <PrinciplesPage /> : route.page === 'design-language' ? <DesignLanguagePage /> : route.page === 'changelog' ? <ChangelogPage /> : route.page === 'agents' ? <AgentsPage /> : route.page === 'foundation' ? <FoundationPage slug={route.slug} /> : <ComponentPage key={route.id} id={route.id} />}
+        {route.page === 'home' ? (
+          <Home />
+        ) : route.page === 'install' ? (
+          <InstallPage />
+        ) : route.page === 'principles' ? (
+          <PrinciplesPage />
+        ) : route.page === 'design-language' ? (
+          <DesignLanguagePage />
+        ) : route.page === 'changelog' ? (
+          <ChangelogPage />
+        ) : route.page === 'agents' ? (
+          <AgentsPage />
+        ) : route.page === 'foundation' ? (
+          <FoundationPage slug={route.slug} />
+        ) : (
+          <ComponentPage key={route.id} id={route.id} />
+        )}
       </Shell>
     </SettingsProvider>
   );

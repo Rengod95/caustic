@@ -49,11 +49,18 @@ The default value is marked with *.
 Color tiles:
 
 ```tsx
-const linear = (c: number) => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+const linear = (c: number) => {
+  const s = c / 255;
+  return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+};
 
 const lum = ([r, g, b]: Rgb) => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
 
-const contrast = (a: Rgb, b: Rgb) => { const la = lum(a); const lb = lum(b); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05); };
+const contrast = (a: Rgb, b: Rgb) => {
+  const la = lum(a);
+  const lb = lum(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+};
 
 const channel = (hex: string, i: number) => parseInt(hex.slice(i, i + 2), 16);
 
@@ -63,7 +70,18 @@ const tile = (name: string, hex: string) => {
   const c = rgb(hex);
   const w = contrast(c, [255, 255, 255]);
   const k = contrast(c, [0, 0, 0]);
-  return <ColorTile key={name} name={name} color={hex} value={hex} audit={[{ against: 'White', ratio: w, pass: w >= 4.5 }, { against: 'Black', ratio: k, pass: k >= 4.5 }]} />;
+  return (
+    <ColorTile
+      key={name}
+      name={name}
+      color={hex}
+      value={hex}
+      audit={[
+        { against: 'White', ratio: w, pass: w >= 4.5 },
+        { against: 'Black', ratio: k, pass: k >= 4.5 },
+      ]}
+    />
+  );
 };
 
 <div className="grid grid-cols-[repeat(auto-fill,minmax(calc(var(--spacing)*176),1fr))] justify-items-start gap-8">

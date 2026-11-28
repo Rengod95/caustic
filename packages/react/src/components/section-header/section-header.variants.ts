@@ -12,26 +12,37 @@ export const sectionHeaderVariants: VariantFn<SectionHeaderVariantAxes> = cva('f
 });
 
 /** The kicker: always muted (text-tertiary), uppercase caption type. */
-export const sectionHeaderEyebrow: StaticVariantFn = cva('font-ui text-caption font-medium uppercase text-text-tertiary');
+export const sectionHeaderEyebrow: StaticVariantFn = cva(
+  'font-ui text-caption font-medium uppercase text-text-tertiary',
+);
 
 type SectionHeaderTitleVariantAxes = { size?: 'sm' | 'md' | 'lg' };
 
-export const sectionHeaderTitle: VariantFn<SectionHeaderTitleVariantAxes> = cva('font-ui text-text text-balance', {
-  variants: { size: { sm: 'text-title-sm', md: 'text-title', lg: 'text-title-lg' } },
-  defaultVariants: { size: 'sm' },
-});
+export const sectionHeaderTitle: VariantFn<SectionHeaderTitleVariantAxes> = cva(
+  'font-ui text-text text-balance',
+  {
+    variants: { size: { sm: 'text-title-sm', md: 'text-title', lg: 'text-title-lg' } },
+    defaultVariants: { size: 'sm' },
+  },
+);
 
 type SectionHeaderDescriptionVariantAxes = { size?: 'sm' | 'md' | 'lg' };
 
-export const sectionHeaderDescription: VariantFn<SectionHeaderDescriptionVariantAxes> = cva('max-w-[60ch] font-ui text-text-secondary', {
-  variants: { size: { sm: 'text-body', md: 'text-body', lg: 'text-prose' } },
-  defaultVariants: { size: 'sm' },
-});
+export const sectionHeaderDescription: VariantFn<SectionHeaderDescriptionVariantAxes> = cva(
+  'max-w-[60ch] font-ui text-text-secondary',
+  {
+    variants: { size: { sm: 'text-body', md: 'text-body', lg: 'text-prose' } },
+    defaultVariants: { size: 'sm' },
+  },
+);
 
 type SectionHeaderCountVariantAxes = { size?: 'sm' | 'md' | 'lg' };
 
 /** The count after the title: regular weight, text-tertiary, one step below the title on the same baseline. */
-export const sectionHeaderCount: VariantFn<SectionHeaderCountVariantAxes> = cva('flex-none font-ui font-normal text-text-tertiary', {
-  variants: { size: { sm: 'text-body', md: 'text-body', lg: 'text-prose' } },
-  defaultVariants: { size: 'sm' },
-});
+export const sectionHeaderCount: VariantFn<SectionHeaderCountVariantAxes> = cva(
+  'flex-none font-ui font-normal text-text-tertiary',
+  {
+    variants: { size: { sm: 'text-body', md: 'text-body', lg: 'text-prose' } },
+    defaultVariants: { size: 'sm' },
+  },
+);

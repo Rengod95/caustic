@@ -17,9 +17,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onCollapsedChange',
-        args: [
-          true,
-        ],
+        args: [true],
       },
       {
         slot: 'root',
@@ -52,9 +50,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onCollapsedChange',
-        args: [
-          true,
-        ],
+        args: [true],
       },
     ],
   },
@@ -78,9 +74,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onCollapsedChange',
-        args: [
-          true,
-        ],
+        args: [true],
       },
     ],
   },
@@ -105,9 +99,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onCollapsedChange',
-        args: [
-          true,
-        ],
+        args: [true],
       },
     ],
   },
@@ -226,9 +218,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onWidthChange',
-        args: [
-          360,
-        ],
+        args: [360],
       },
     ],
   },
@@ -256,9 +246,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onWidthChange',
-        args: [
-          280,
-        ],
+        args: [280],
       },
     ],
   },
@@ -284,9 +272,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onWidthChange',
-        args: [
-          480,
-        ],
+        args: [480],
       },
       {
         slot: 'handle',

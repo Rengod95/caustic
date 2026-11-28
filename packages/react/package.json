@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "description": "Caustic React components: agent-friendly, token-driven UI built on Tailwind CSS 4.",
   "license": "MIT",
+  "files": [
+    "dist",
+    "ICONS-NOTICE.md"
+  ],
   "type": "module",
   "sideEffects": [
     "*.css",
@@ -16,7 +20,6 @@
     "./orbs": "./src/icons/dot-orb.tsx"
   },
   "publishConfig": {
-    "access": "public",
     "exports": {
       ".": {
         "types": "./dist/index.d.ts",
@@ -33,20 +36,13 @@
       },
       "./ICONS-NOTICE.md": "./ICONS-NOTICE.md",
       "./package.json": "./package.json"
-    }
+    },
+    "access": "public"
   },
-  "files": [
-    "dist",
-    "ICONS-NOTICE.md"
-  ],
   "scripts": {
     "build": "node scripts/build.mjs",
     "prepack": "node scripts/build.mjs",
     "prepublishOnly": "node -e \"if(!String(process.env.npm_config_user_agent||'').startsWith('pnpm/')){console.error('Publish with pnpm (pnpm publish or pnpm release); npm ships src exports and workspace: ranges.');process.exit(1)}\""
-  },
-  "peerDependencies": {
-    "react": "^19",
-    "react-dom": "^19"
   },
   "dependencies": {
     "@caustic/tokens": "workspace:^",
@@ -70,5 +66,9 @@
   "devDependencies": {
     "@types/node": "26.6.3",
     "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
   }
 }

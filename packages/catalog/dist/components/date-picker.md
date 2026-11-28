@@ -81,7 +81,9 @@ Range calendar:
 const range = { from: '2026-10-08', to: '2026-10-14' };
 
 <div className="grid w-full max-w-300 gap-16">
-  <Field label="Publish window"><DatePicker inline defaultOpen today="2026-10-01" defaultValue={range} /></Field>
+  <Field label="Publish window">
+    <DatePicker inline defaultOpen today="2026-10-01" defaultValue={range} />
+  </Field>
 </div>
 ```
 

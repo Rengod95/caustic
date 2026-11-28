@@ -3,12 +3,20 @@ import { defineRecipe, type RecipeInput } from '../schema.ts';
 export const recipe: RecipeInput = defineRecipe({
   id: 'design-editor',
   title: 'Design editor',
-  intent: 'A canvas design tool: titlebar, pages and layers, the canvas with its marks and floating tools, and an inspector.',
+  intent:
+    'A canvas design tool: titlebar, pages and layers, the canvas with its marks and floating tools, and an inspector.',
   regions: [
     {
       placement: 'titlebar',
-      purpose: 'File name and sync state, undo and redo, the editor mode switch, collaborators and Share.',
-      roles: ['navigation.global', 'choice.single', 'display.identity', 'action.primary', 'overlay.hint'],
+      purpose:
+        'File name and sync state, undo and redo, the editor mode switch, collaborators and Share.',
+      roles: [
+        'navigation.global',
+        'choice.single',
+        'display.identity',
+        'action.primary',
+        'overlay.hint',
+      ],
       suggested: ['badge', 'tooltip', 'icon-button', 'segmented-control', 'avatar', 'button'],
     },
     {
@@ -21,19 +29,36 @@ export const recipe: RecipeInput = defineRecipe({
       placement: 'canvas',
       purpose: 'Rulers, frame labels, the selection, guides and comments.',
       roles: ['canvas.surface', 'canvas.annotation'],
-      suggested: ['canvas-ruler', 'frame-label', 'canvas-selection', 'canvas-guide', 'canvas-comment'],
+      suggested: [
+        'canvas-ruler',
+        'frame-label',
+        'canvas-selection',
+        'canvas-guide',
+        'canvas-comment',
+      ],
     },
     {
       placement: 'overlay',
-      purpose: 'Floating tools over the canvas: the tool bar, selection actions, key hints and zoom.',
+      purpose:
+        'Floating tools over the canvas: the tool bar, selection actions, key hints and zoom.',
       roles: ['canvas.control', 'action.group'],
       suggested: ['floating-bar', 'button', 'kbd', 'number-stepper'],
     },
     {
       placement: 'inspector',
-      purpose: 'Properties of the selection in sections: frame, auto layout, fill, radius, effects, layer and export.',
+      purpose:
+        'Properties of the selection in sections: frame, auto layout, fill, radius, effects, layer and export.',
       roles: ['property.panel', 'property.editor', 'action.group'],
-      suggested: ['side-panel', 'button-group', 'position-size', 'auto-layout', 'property-stack', 'corner-radius', 'slider', 'number-field'],
+      suggested: [
+        'side-panel',
+        'button-group',
+        'position-size',
+        'auto-layout',
+        'property-stack',
+        'corner-radius',
+        'slider',
+        'number-field',
+      ],
     },
   ],
   notes: [

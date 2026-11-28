@@ -58,12 +58,7 @@ export const scenarios = [
   {
     name: 'ArrowRight nudges handle',
     props: {
-      defaultBezier: [
-        0.2,
-        0.8,
-        0.2,
-        1,
-      ],
+      defaultBezier: [0.2, 0.8, 0.2, 1],
     },
     steps: [
       {

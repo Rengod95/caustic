@@ -1,5 +1,15 @@
 'use client';
-import { Children, cloneElement, createContext, isValidElement, useContext, useMemo, type ComponentProps, type ReactNode, type JSX } from 'react';
+import {
+  Children,
+  cloneElement,
+  createContext,
+  isValidElement,
+  useContext,
+  useMemo,
+  type ComponentProps,
+  type ReactNode,
+  type JSX,
+} from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
@@ -30,12 +40,19 @@ export interface ButtonGroupProps extends ComponentProps<'div'> {
  * Inset track holding a row of plain actions (IconButtons or Buttons). It keeps no state: each item runs its own
  * action. For a row of toggles use ToggleGroup; for one choice among modes use SegmentedControl.
  */
-export function ButtonGroup({ variant, radius, size, className, children, ...props }: ButtonGroupProps): JSX.Element {
+export function ButtonGroup({
+  variant,
+  radius,
+  size,
+  className,
+  children,
+  ...props
+}: ButtonGroupProps): JSX.Element {
   const step = size ?? 'md';
   const groupCtx = useMemo(() => ({ size: step }), [step]);
   // Items take the group slot and, unless they set their own, the group size. Wrapped items (a Tooltip around an
   // IconButton) keep their own size and still get the track's hover through the direct-child rule.
-  const items = Children.map(children, child => {
+  const items = Children.map(children, (child) => {
     if (!isValidElement<ComponentProps<typeof IconButton>>(child)) return child;
     if (child.type !== IconButton && child.type !== Button) return child;
     return cloneElement(child, { ...itemSlot, size: child.props.size ?? step });
@@ -57,7 +74,17 @@ export function ButtonGroup({ variant, radius, size, className, children, ...pro
 export type ButtonGroupSeparatorProps = ComponentProps<'span'>;
 
 /** Vertical hairline between two runs of actions (left, center, right | top, middle, bottom). */
-export function ButtonGroupSeparator({ className, ...props }: ButtonGroupSeparatorProps): JSX.Element {
+export function ButtonGroupSeparator({
+  className,
+  ...props
+}: ButtonGroupSeparatorProps): JSX.Element {
   const { size } = useContext(GroupCtx);
-  return <span data-slot="button-group-separator" aria-hidden className={cn(buttonGroupSeparatorVariants({ size }), className)} {...props} />;
+  return (
+    <span
+      data-slot="button-group-separator"
+      aria-hidden
+      className={cn(buttonGroupSeparatorVariants({ size }), className)}
+      {...props}
+    />
+  );
 }

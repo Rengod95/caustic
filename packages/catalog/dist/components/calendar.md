@@ -90,7 +90,12 @@ The default value is marked with *.
 Month year picker:
 
 ```tsx
-<Calendar today="2026-10-01" defaultMonth="2026-10" defaultValue={{ from: '2026-10-08', to: '2026-10-14' }} defaultMonthPickerOpen />
+<Calendar
+  today="2026-10-01"
+  defaultMonth="2026-10"
+  defaultValue={{ from: '2026-10-08', to: '2026-10-14' }}
+  defaultMonthPickerOpen
+/>
 ```
 
 ## Related

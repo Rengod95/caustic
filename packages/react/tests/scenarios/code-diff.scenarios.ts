@@ -15,9 +15,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onDecide',
-        args: [
-          'accepted',
-        ],
+        args: ['accepted'],
       },
     ],
   },
@@ -35,9 +33,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onDecide',
-        args: [
-          'rejected',
-        ],
+        args: ['rejected'],
       },
     ],
   },

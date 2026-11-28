@@ -50,9 +50,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          'first',
-        ],
+        args: ['first'],
       },
       {
         slot: 'trigger',
@@ -81,9 +79,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          'second',
-        ],
+        args: ['second'],
       },
     ],
   },
@@ -106,9 +102,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          'first',
-        ],
+        args: ['first'],
       },
     ],
   },
@@ -127,11 +121,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          [
-            'first',
-          ],
-        ],
+        args: [['first']],
       },
       {
         slot: 'trigger',
@@ -145,9 +135,7 @@ export const scenarios = [
     name: 'click toggles a choice off',
     props: {
       selectionMode: 'multiple',
-      defaultValue: [
-        'first',
-      ],
+      defaultValue: ['first'],
     },
     steps: [
       {
@@ -158,9 +146,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          [],
-        ],
+        args: [[]],
       },
       {
         slot: 'trigger',
@@ -201,12 +187,7 @@ export const scenarios = [
             id: 'lagoon',
             from: 0,
             to: 1,
-            order: [
-              'lagoon-dark',
-              'lagoon',
-              'orbit-brand',
-              'high-contrast',
-            ],
+            order: ['lagoon-dark', 'lagoon', 'orbit-brand', 'high-contrast'],
           },
         ],
         calls: 1,
@@ -307,9 +288,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onOpenChange',
-        args: [
-          true,
-        ],
+        args: [true],
       },
       {
         slot: 'body',
@@ -338,9 +317,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onOpenChange',
-        args: [
-          false,
-        ],
+        args: [false],
       },
     ],
   },

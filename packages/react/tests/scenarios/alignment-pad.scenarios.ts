@@ -15,9 +15,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          'top-left',
-        ],
+        args: ['top-left'],
       },
       {
         slot: 'cell',
@@ -45,9 +43,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          'top-center',
-        ],
+        args: ['top-center'],
       },
     ],
   },

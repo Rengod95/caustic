@@ -325,20 +325,60 @@ export const iconSet: IconSetName = 'solar';
 export * from '../custom.tsx';
 export * from '../gaps.tsx';
 
-export const AlignCenterHorizontal: Icon = solarIcon(SoAlignHorizontalCenter, SoAlignHorizontalCenterBold, 'AlignCenterHorizontal');
-export const AlignCenterVertical: Icon = solarIcon(SoAlignVerticalCenter, SoAlignVerticalCenterBold, 'AlignCenterVertical');
-export const AlignEndHorizontal: Icon = solarIcon(SoAlignBottom, SoAlignBottomBold, 'AlignEndHorizontal');
+export const AlignCenterHorizontal: Icon = solarIcon(
+  SoAlignHorizontalCenter,
+  SoAlignHorizontalCenterBold,
+  'AlignCenterHorizontal',
+);
+export const AlignCenterVertical: Icon = solarIcon(
+  SoAlignVerticalCenter,
+  SoAlignVerticalCenterBold,
+  'AlignCenterVertical',
+);
+export const AlignEndHorizontal: Icon = solarIcon(
+  SoAlignBottom,
+  SoAlignBottomBold,
+  'AlignEndHorizontal',
+);
 export const AlignEndVertical: Icon = solarIcon(SoAlignRight, SoAlignRightBold, 'AlignEndVertical');
-export const AlignHorizontalDistributeCenter: Icon = solarIcon(SoAlignHorizontalSpacing, SoAlignHorizontalSpacingBold, 'AlignHorizontalDistributeCenter');
-export const AlignStartHorizontal: Icon = solarIcon(SoAlignTop, SoAlignTopBold, 'AlignStartHorizontal');
-export const AlignStartVertical: Icon = solarIcon(SoAlignLeft, SoAlignLeftBold, 'AlignStartVertical');
-export const AlignVerticalDistributeCenter: Icon = solarIcon(SoAlignVerticalSpacing, SoAlignVerticalSpacingBold, 'AlignVerticalDistributeCenter');
+export const AlignHorizontalDistributeCenter: Icon = solarIcon(
+  SoAlignHorizontalSpacing,
+  SoAlignHorizontalSpacingBold,
+  'AlignHorizontalDistributeCenter',
+);
+export const AlignStartHorizontal: Icon = solarIcon(
+  SoAlignTop,
+  SoAlignTopBold,
+  'AlignStartHorizontal',
+);
+export const AlignStartVertical: Icon = solarIcon(
+  SoAlignLeft,
+  SoAlignLeftBold,
+  'AlignStartVertical',
+);
+export const AlignVerticalDistributeCenter: Icon = solarIcon(
+  SoAlignVerticalSpacing,
+  SoAlignVerticalSpacingBold,
+  'AlignVerticalDistributeCenter',
+);
 export const Archive: Icon = solarIcon(SoArchive, SoArchiveBold, 'Archive');
 export const ArrowDown: Icon = solarIcon(SoArrowDown, SoArrowDownBold, 'ArrowDown');
-export const ArrowDownRight: Icon = solarIcon(SoArrowRightDown, SoArrowRightDownBold, 'ArrowDownRight');
-export const ArrowDownToLine: Icon = solarIcon(SoArrowDownToLine, SoArrowDownToLineBold, 'ArrowDownToLine');
+export const ArrowDownRight: Icon = solarIcon(
+  SoArrowRightDown,
+  SoArrowRightDownBold,
+  'ArrowDownRight',
+);
+export const ArrowDownToLine: Icon = solarIcon(
+  SoArrowDownToLine,
+  SoArrowDownToLineBold,
+  'ArrowDownToLine',
+);
 export const ArrowRight: Icon = solarIcon(SoArrowRight, SoArrowRightBold, 'ArrowRight');
-export const ArrowRightToLine: Icon = solarIcon(SoArrowRightToLine, SoArrowRightToLineBold, 'ArrowRightToLine');
+export const ArrowRightToLine: Icon = solarIcon(
+  SoArrowRightToLine,
+  SoArrowRightToLineBold,
+  'ArrowRightToLine',
+);
 export const ArrowUp: Icon = solarIcon(SoArrowUp, SoArrowUpBold, 'ArrowUp');
 export const ArrowUpRight: Icon = solarIcon(SoArrowRightUp, SoArrowRightUpBold, 'ArrowUpRight');
 export const ArrowUpToLine: Icon = solarIcon(SoArrowUpToLine, SoArrowUpToLineBold, 'ArrowUpToLine');
@@ -354,7 +394,11 @@ export const ChevronDown: Icon = solarIcon(SoAltArrowDown, SoAltArrowDownBold, '
 export const ChevronLeft: Icon = solarIcon(SoAltArrowLeft, SoAltArrowLeftBold, 'ChevronLeft');
 export const ChevronRight: Icon = solarIcon(SoAltArrowRight, SoAltArrowRightBold, 'ChevronRight');
 export const ChevronUp: Icon = solarIcon(SoAltArrowUp, SoAltArrowUpBold, 'ChevronUp');
-export const ChevronsUpDown: Icon = solarIcon(SoChevronsUpDown, SoChevronsUpDownBold, 'ChevronsUpDown');
+export const ChevronsUpDown: Icon = solarIcon(
+  SoChevronsUpDown,
+  SoChevronsUpDownBold,
+  'ChevronsUpDown',
+);
 export const CircleAlert: Icon = solarIcon(SoDangerCircle, SoDangerCircleBold, 'CircleAlert');
 export const CircleCheck: Icon = solarIcon(SoCheckCircle, SoCheckCircleBold, 'CircleCheck');
 export const CircleDot: Icon = solarIcon(SoCircleDot, SoCircleDotBold, 'CircleDot');
@@ -367,7 +411,11 @@ export const Command: Icon = solarIcon(SoCommand, SoCommandBold, 'Command');
 export const Compass: Icon = solarIcon(SoCompass, SoCompassBold, 'Compass');
 export const Copy: Icon = solarIcon(SoCopy, SoCopyBold, 'Copy');
 export const Crop: Icon = solarIcon(SoCrop, SoCropBold, 'Crop');
-export const Download: Icon = solarIcon(SoDownloadMinimalistic, SoDownloadMinimalisticBold, 'Download');
+export const Download: Icon = solarIcon(
+  SoDownloadMinimalistic,
+  SoDownloadMinimalisticBold,
+  'Download',
+);
 export const Droplet: Icon = solarIcon(SoWaterdrop, SoWaterdropBold, 'Droplet');
 export const Ellipsis: Icon = solarIcon(SoMenuDots, SoMenuDotsBold, 'Ellipsis');
 export const Eye: Icon = solarIcon(SoEye, SoEyeBold, 'Eye');
@@ -382,7 +430,11 @@ export const FileX: Icon = solarIcon(SoFileRemove, SoFileRemoveBold, 'FileX');
 export const Filter: Icon = solarIcon(SoFilter, SoFilterBold, 'Filter');
 export const Flag: Icon = solarIcon(SoFlag, SoFlagBold, 'Flag');
 export const FlaskConical: Icon = solarIcon(SoTestTube, SoTestTubeBold, 'FlaskConical');
-export const FlipHorizontal2: Icon = solarIcon(SoFlipHorizontal, SoFlipHorizontalBold, 'FlipHorizontal2');
+export const FlipHorizontal2: Icon = solarIcon(
+  SoFlipHorizontal,
+  SoFlipHorizontalBold,
+  'FlipHorizontal2',
+);
 export const FlipVertical2: Icon = solarIcon(SoFlipVertical, SoFlipVerticalBold, 'FlipVertical2');
 export const FoldVertical: Icon = solarIcon(SoChevronsDownUp, SoChevronsDownUpBold, 'FoldVertical');
 export const Folder: Icon = solarIcon(SoFolder, SoFolderBold, 'Folder');
@@ -405,8 +457,16 @@ export const KeyRound: Icon = solarIcon(SoKey, SoKeyBold, 'KeyRound');
 export const Laptop: Icon = solarIcon(SoLaptop, SoLaptopBold, 'Laptop');
 export const Layers: Icon = solarIcon(SoLayers, SoLayersBold, 'Layers');
 export const LayoutGrid: Icon = solarIcon(SoWidget, SoWidgetBold, 'LayoutGrid');
-export const LayoutPanelLeft: Icon = solarIcon(SoPanelsTopLeft, SoPanelsTopLeftBold, 'LayoutPanelLeft');
-export const LayoutTemplate: Icon = solarIcon(SoLayoutFreeform, SoLayoutFreeformBold, 'LayoutTemplate');
+export const LayoutPanelLeft: Icon = solarIcon(
+  SoPanelsTopLeft,
+  SoPanelsTopLeftBold,
+  'LayoutPanelLeft',
+);
+export const LayoutTemplate: Icon = solarIcon(
+  SoLayoutFreeform,
+  SoLayoutFreeformBold,
+  'LayoutTemplate',
+);
 export const Lightbulb: Icon = solarIcon(SoLightbulb, SoLightbulbBold, 'Lightbulb');
 export const Link: Icon = solarIcon(SoLink, SoLinkBold, 'Link');
 export const Link2: Icon = solarIcon(SoLinkMinimalistic, SoLinkMinimalisticBold, 'Link2');
@@ -419,7 +479,11 @@ export const Maximize: Icon = solarIcon(SoFullScreen, SoFullScreenBold, 'Maximiz
 export const Maximize2: Icon = solarIcon(SoMaximize, SoMaximizeBold, 'Maximize2');
 export const Menu: Icon = solarIcon(SoHamburgerMenu, SoHamburgerMenu, 'Menu');
 export const MessageCircle: Icon = solarIcon(SoChatRound, SoChatRoundBold, 'MessageCircle');
-export const MessageCircleQuestion: Icon = solarIcon(SoChatRoundQuestionMark, SoChatRoundQuestionMarkBold, 'MessageCircleQuestion');
+export const MessageCircleQuestion: Icon = solarIcon(
+  SoChatRoundQuestionMark,
+  SoChatRoundQuestionMarkBold,
+  'MessageCircleQuestion',
+);
 export const MessageSquare: Icon = solarIcon(SoChatSquare, SoChatSquareBold, 'MessageSquare');
 export const Minimize2: Icon = solarIcon(SoMinimize, SoMinimizeBold, 'Minimize2');
 export const Minus: Icon = solarIcon(SoMinus, SoMinusBold, 'Minus');
@@ -427,7 +491,11 @@ export const Monitor: Icon = solarIcon(SoMonitor, SoMonitorBold, 'Monitor');
 export const Moon: Icon = solarIcon(SoMoon, SoMoonBold, 'Moon');
 export const MousePointer2: Icon = solarIcon(SoCursor, SoCursorBold, 'MousePointer2');
 export const Move: Icon = solarIcon(SoMove, SoMoveBold, 'Move');
-export const MoveHorizontal: Icon = solarIcon(SoMoveHorizontal, SoMoveHorizontalBold, 'MoveHorizontal');
+export const MoveHorizontal: Icon = solarIcon(
+  SoMoveHorizontal,
+  SoMoveHorizontalBold,
+  'MoveHorizontal',
+);
 export const MoveVertical: Icon = solarIcon(SoMoveVertical, SoMoveVerticalBold, 'MoveVertical');
 export const Package: Icon = solarIcon(SoBox, SoBoxBold, 'Package');
 export const PaintBucket: Icon = solarIcon(SoPaintRoller, SoPaintRollerBold, 'PaintBucket');
@@ -463,7 +531,11 @@ export const Sparkles: Icon = solarIcon(SoStars, SoStarsBold, 'Sparkles');
 export const Square: Icon = solarIcon(SoStop, SoStopBold, 'Square');
 export const SquareDashed: Icon = solarIcon(SoSquareDashed, SoSquareDashedBold, 'SquareDashed');
 export const SquarePen: Icon = solarIcon(SoPenNewSquare, SoPenNewSquareBold, 'SquarePen');
-export const SquareStack: Icon = solarIcon(SoLayersMinimalistic, SoLayersMinimalisticBold, 'SquareStack');
+export const SquareStack: Icon = solarIcon(
+  SoLayersMinimalistic,
+  SoLayersMinimalisticBold,
+  'SquareStack',
+);
 export const Stop: Icon = solarIcon(SoStop, SoStopBold, 'Stop');
 export const Strikethrough: Icon = solarIcon(SoTextCross, SoTextCrossBold, 'Strikethrough');
 export const Sun: Icon = solarIcon(SoSun, SoSunBold, 'Sun');
@@ -472,7 +544,11 @@ export const Tablet: Icon = solarIcon(SoTablet, SoTabletBold, 'Tablet');
 export const Target: Icon = solarIcon(SoTarget, SoTargetBold, 'Target');
 export const Terminal: Icon = solarIcon(SoProgramming, SoProgrammingBold, 'Terminal');
 export const Trash2: Icon = solarIcon(SoTrashBinTrash, SoTrashBinTrashBold, 'Trash2');
-export const TriangleAlert: Icon = solarIcon(SoDangerTriangle, SoDangerTriangleBold, 'TriangleAlert');
+export const TriangleAlert: Icon = solarIcon(
+  SoDangerTriangle,
+  SoDangerTriangleBold,
+  'TriangleAlert',
+);
 export const Tv: Icon = solarIcon(SoTv, SoTvBold, 'Tv');
 export const Underline: Icon = solarIcon(SoTextUnderline, SoTextUnderlineBold, 'Underline');
 export const Undo2: Icon = solarIcon(SoUndoLeft, SoUndoLeftBold, 'Undo2');

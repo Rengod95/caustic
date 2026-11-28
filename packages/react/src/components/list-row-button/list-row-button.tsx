@@ -6,7 +6,10 @@ import { cn } from '../../lib/cn.ts';
 import type { BlockRadius } from '../../lib/common-props.ts';
 import type { OptionRowSize } from '../menu/menu.variants.ts';
 import {
-  listRowButtonVariants, listRowIconVariants, listRowPartVariants, type ListRowButtonVariant,
+  listRowButtonVariants,
+  listRowIconVariants,
+  listRowPartVariants,
+  type ListRowButtonVariant,
 } from './list-row-button.variants.ts';
 
 export interface ListRowButtonProps extends Omit<ComponentProps<'button'>, 'children' | 'value'> {
@@ -35,8 +38,21 @@ export interface ListRowButtonProps extends Omit<ComponentProps<'button'>, 'chil
 }
 
 export function ListRowButton({
-  icon, children, meta, value, chevron = false, selected = false, danger = false, variant = 'ghost', size = 'xs', radius = 'sm',
-  type = 'button', disabled = false, asChild = false, className, ...props
+  icon,
+  children,
+  meta,
+  value,
+  chevron = false,
+  selected = false,
+  danger = false,
+  variant = 'ghost',
+  size = 'xs',
+  radius = 'sm',
+  type = 'button',
+  disabled = false,
+  asChild = false,
+  className,
+  ...props
 }: ListRowButtonProps): JSX.Element {
   const Comp = asChild ? Slot : 'button';
   return (
@@ -54,11 +70,44 @@ export function ListRowButton({
       className={cn(listRowButtonVariants({ danger, variant, size, radius }), className)}
       {...props}
     >
-      {icon ? <span data-slot="list-row-button-icon" aria-hidden className={listRowIconVariants({ danger })}>{icon}</span> : null}
-      {asChild ? <Slottable>{children}</Slottable> : <span data-slot="list-row-button-title" className={meta ? listRowPartVariants.title : listRowPartVariants.titleFill}>{children}</span>}
-      {meta ? <span data-slot="list-row-button-meta" className={listRowPartVariants.meta}>{meta}</span> : null}
-      {value ? <span data-slot="list-row-button-value" className={listRowPartVariants.value}>{value}</span> : null}
-      {chevron ? <span data-slot="list-row-button-chevron" aria-hidden className={listRowPartVariants.chevron}><ChevronRight aria-hidden /></span> : null}
+      {icon ? (
+        <span
+          data-slot="list-row-button-icon"
+          aria-hidden
+          className={listRowIconVariants({ danger })}
+        >
+          {icon}
+        </span>
+      ) : null}
+      {asChild ? (
+        <Slottable>{children}</Slottable>
+      ) : (
+        <span
+          data-slot="list-row-button-title"
+          className={meta ? listRowPartVariants.title : listRowPartVariants.titleFill}
+        >
+          {children}
+        </span>
+      )}
+      {meta ? (
+        <span data-slot="list-row-button-meta" className={listRowPartVariants.meta}>
+          {meta}
+        </span>
+      ) : null}
+      {value ? (
+        <span data-slot="list-row-button-value" className={listRowPartVariants.value}>
+          {value}
+        </span>
+      ) : null}
+      {chevron ? (
+        <span
+          data-slot="list-row-button-chevron"
+          aria-hidden
+          className={listRowPartVariants.chevron}
+        >
+          <ChevronRight aria-hidden />
+        </span>
+      ) : null}
     </Comp>
   );
 }

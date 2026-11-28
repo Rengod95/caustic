@@ -2,14 +2,13 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'toast',
-  intent: 'A short confirmation or error that floats in at the bottom end of the screen and leaves on its own.',
+  intent:
+    'A short confirmation or error that floats in at the bottom end of the screen and leaves on its own.',
   roles: ['feedback.transient'],
   placement: ['overlay'],
   keywords: ['snackbar', 'notification', 'flash message', 'notice', 'popup message'],
   pairs: ['button'],
-  consider: [
-    { id: 'alert', when: 'the message must stay until the situation changes' },
-  ],
+  consider: [{ id: 'alert', when: 'the message must stay until the situation changes' }],
   guidance: [
     'Mount one Toaster, then call toast({ tone, variant, title, description, actionLabel }) from anywhere.',
     'One title, one line of detail and at most one action.',
@@ -34,7 +33,8 @@ export const entry: CatalogEntryInput = defineEntry({
     ],
   },
   props: {
-    variant: 'Look of the panel: solid (raised, default), subtle (wash plus edge), soft (wash), outline (raised plus rim).',
+    variant:
+      'Look of the panel: solid (raised, default), subtle (wash plus edge), soft (wash), outline (raised plus rim).',
     tone: 'Status glyph colour. Danger also sets the detail to danger-text and the role to alert. neutral shows plain text with no glyph.',
     radius: 'Corner of the panel by radius token.',
     shadow: 'Height shadow of the floating panel.',
@@ -42,23 +42,32 @@ export const entry: CatalogEntryInput = defineEntry({
     title: 'What happened.',
     description: 'One line of detail.',
     actionLabel: 'Label of the action button (ghost xs Button, calls onAction); omit for none.',
-    action: 'A custom action element in the action slot in place of the actionLabel button (a link, an outline Button); before the close button. Also lengthens the default duration to 8000ms.',
-    iconAlign: 'Vertical alignment of the leading glyph. start centres it on the first text line (the title); center centres it on the whole text block (title and detail). Same as start without a description; neutral has no glyph.',
-    dismissLabel: 'aria-label of an optional trailing close button (IconButton xs) for pointer users; omit for none (the default: Escape and the timer still dismiss). Clicking it calls onDismiss.',
-    duration: 'Milliseconds before auto-dismiss; 0 keeps it until dismissed. Default by tone: 4000, or 8000 for warning and for a toast with an action; danger never auto-dismisses. Paused while the pointer moves over it or focus is inside; a toast that appears under a resting pointer keeps counting.',
-    statusLabel: 'Hidden status word read before the title, e.g. "Failed". Use it with tone="danger".',
+    action:
+      'A custom action element in the action slot in place of the actionLabel button (a link, an outline Button); before the close button. Also lengthens the default duration to 8000ms.',
+    iconAlign:
+      'Vertical alignment of the leading glyph. start centres it on the first text line (the title); center centres it on the whole text block (title and detail). Same as start without a description; neutral has no glyph.',
+    dismissLabel:
+      'aria-label of an optional trailing close button (IconButton xs) for pointer users; omit for none (the default: Escape and the timer still dismiss). Clicking it calls onDismiss.',
+    duration:
+      'Milliseconds before auto-dismiss; 0 keeps it until dismissed. Default by tone: 4000, or 8000 for warning and for a toast with an action; danger never auto-dismisses. Paused while the pointer moves over it or focus is inside; a toast that appears under a resting pointer keeps counting.',
+    statusLabel:
+      'Hidden status word read before the title, e.g. "Failed". Use it with tone="danger".',
     inline: 'Render in place (no Toaster, no fixed positioning, no auto-dismiss).',
-    label: 'ToastViewport / Toaster prop: aria-label of the region (e.g. "Notifications"). No built-in default.',
+    label:
+      'ToastViewport / Toaster prop: aria-label of the region (e.g. "Notifications"). No built-in default.',
     max: 'Toaster prop: most open toasts at once; a newer one closes the oldest one that is not danger.',
   },
   events: {
     onAction: 'the action button is activated',
-    onDismiss: 'the duration elapses, Escape is pressed on a focused toast, or the close button is clicked',
+    onDismiss:
+      'the duration elapses, Escape is pressed on a focused toast, or the close button is clicked',
   },
   variants: {
-    variant: 'Look of the panel. solid = the raised surface (default); subtle = the tone wash with a 1px inside edge in the tone (neutral: border); soft = the tone wash; outline = the raised surface with a 1px rim in the tone edge (neutral: border). No ghost: a floating panel is never see-through.',
+    variant:
+      'Look of the panel. solid = the raised surface (default); subtle = the tone wash with a 1px inside edge in the tone (neutral: border); soft = the tone wash; outline = the raised surface with a 1px rim in the tone edge (neutral: border). No ghost: a floating panel is never see-through.',
     tone: 'success = something finished; info = neutral news; warning = finished with a caveat; danger = a failure (role alert, never auto-dismisses); neutral = plain text, no glyph. Tone colours the glyph (and the detail on danger), and the wash or rim of the subtle, soft and outline variants.',
     radius: 'Corner of the panel. md (14) is the default.',
-    shadow: 'Height shadow of the floating panel: md (default) for a toast; lg for a larger panel; none is flat.',
+    shadow:
+      'Height shadow of the floating panel: md (default) for a toast; lg for a larger panel; none is flat.',
   },
 });

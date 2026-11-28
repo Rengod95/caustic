@@ -13,7 +13,10 @@ import { useLayoutEffect, useRef, useState, type FocusEvent } from 'react';
  */
 type FieldHandler<E> = { bivarianceHack(event: E): void }['bivarianceHack'];
 
-export interface FieldContractOptions<Change extends { field: string }, Field extends string = string> {
+export interface FieldContractOptions<
+  Change extends { field: string },
+  Field extends string = string,
+> {
   invalid?: Partial<Record<string, boolean>> | undefined;
   describedBy?: Partial<Record<string, string>> | undefined;
   onFieldFocus?: FieldHandler<{ field: Field; index?: number }> | undefined;
@@ -22,7 +25,10 @@ export interface FieldContractOptions<Change extends { field: string }, Field ex
 }
 
 const plain = (key: string) => key.split(':')[0] ?? key;
-const indexOf = (key: string) => { const i = key.split(':')[1]; return i === undefined ? undefined : Number(i); };
+const indexOf = (key: string) => {
+  const i = key.split(':')[1];
+  return i === undefined ? undefined : Number(i);
+};
 function fromRecord<T>(rec: Partial<Record<string, T>> | undefined, key: string): T | undefined {
   return rec?.[key] ?? rec?.[plain(key)];
 }
@@ -92,22 +98,35 @@ export function useFieldContract<Change extends { field: string }, Field extends
   const [dirty, setDirty] = useState<Record<string, boolean>>({});
   const live = useRef<FieldLive>({ rejected: {}, dirty: {}, just: {}, focused: {} });
   const opts = useRef<FieldContractOptions<Change>>(options);
-  useLayoutEffect(() => { opts.current = options; });
+  useLayoutEffect(() => {
+    opts.current = options;
+  });
 
-  const markRejected = (key: string, on: boolean) => { live.current.rejected[key] = on; setRejected(r => (r[key] === on || (!on && !r[key]) ? r : { ...r, [key]: on })); };
-  const markDirty = (key: string, on: boolean) => { live.current.dirty[key] = on; setDirty(d => (d[key] === on || (!on && !d[key]) ? d : { ...d, [key]: on })); };
+  const markRejected = (key: string, on: boolean) => {
+    live.current.rejected[key] = on;
+    setRejected((r) => (r[key] === on || (!on && !r[key]) ? r : { ...r, [key]: on }));
+  };
+  const markDirty = (key: string, on: boolean) => {
+    live.current.dirty[key] = on;
+    setDirty((d) => (d[key] === on || (!on && !d[key]) ? d : { ...d, [key]: on }));
+  };
 
   const api = {
     /** True while the owner marked the field invalid or a commit of it was rejected. */
     isInvalid: (key: string) => fromRecord(options.invalid, key) === true || rejected[key] === true,
     /** The dirty state right now (refs), for a blur report that runs after the commit. */
-    dirtyNow: (key: string) => live.current.dirty[key] === true || live.current.rejected[key] === true,
+    dirtyNow: (key: string) =>
+      live.current.dirty[key] === true || live.current.rejected[key] === true,
     isDirty: (key: string) => dirty[key] === true || rejected[key] === true,
     describedBy: (key: string) => fromRecord(options.describedBy, key),
     /** Raises onFieldCommit for one field. Returns true when it was accepted; `apply` runs only then (the part own state and onValueChange). */
     commit: (key: string, change: Change, apply?: () => void): boolean => {
       const result = opts.current.onFieldCommit?.(change);
-      if (result === false) { live.current.just[key] = true; markRejected(key, true); return false; }
+      if (result === false) {
+        live.current.just[key] = true;
+        markRejected(key, true);
+        return false;
+      }
       live.current.just[key] = false;
       markRejected(key, false);
       apply?.();
@@ -121,15 +140,23 @@ export function useFieldContract<Change extends { field: string }, Field extends
     },
     focus: (key: string, scrub = false) => {
       // One report per focus session: a focus forwarded from the slot wrapper reaches the input as well.
-      if (!scrub) { if (live.current.focused[key]) return; live.current.focused[key] = true; }
+      if (!scrub) {
+        if (live.current.focused[key]) return;
+        live.current.focused[key] = true;
+      }
       const index = indexOf(key);
-      opts.current.onFieldFocus?.({ field: plain(key), ...(index === undefined ? {} : { index }) }); },
+      opts.current.onFieldFocus?.({ field: plain(key), ...(index === undefined ? {} : { index }) });
+    },
     blur: (key: string) => {
       live.current.focused[key] = false;
       // The commit of the same blur runs after this handler, so the state is read one microtask later.
       queueMicrotask(() => {
         const index = indexOf(key);
-        opts.current.onFieldBlur?.({ field: plain(key), ...(index === undefined ? {} : { index }), dirty: live.current.dirty[key] === true || live.current.rejected[key] === true });
+        opts.current.onFieldBlur?.({
+          field: plain(key),
+          ...(index === undefined ? {} : { index }),
+          dirty: live.current.dirty[key] === true || live.current.rejected[key] === true,
+        });
       });
     },
     /** Attributes for any element of a field (an input, a toggle, a select). */
@@ -145,16 +172,26 @@ export function useFieldContract<Change extends { field: string }, Field extends
       'data-invalid': api.isInvalid(key) || undefined,
       'data-dirty': api.isDirty(key) || undefined,
       tabIndex: -1,
-      onFocus: (e: FocusEvent<HTMLElement>) => { if (report || e.target === e.currentTarget) api.focus(key); },
-      onBlur: (e: FocusEvent<HTMLElement>) => { if (report || e.target === e.currentTarget) api.blur(key); },
+      onFocus: (e: FocusEvent<HTMLElement>) => {
+        if (report || e.target === e.currentTarget) api.focus(key);
+      },
+      onBlur: (e: FocusEvent<HTMLElement>) => {
+        if (report || e.target === e.currentTarget) api.blur(key);
+      },
     }),
     /** Props to spread onto a NumberField (or any input based field): the invalid state, attributes and focus, blur and scrub hooks. */
     inputProps: (key: string, inert = false) => ({
       ...api.attrs(key),
       invalid: api.isInvalid(key),
-      onFocus: () => { if (!inert) api.focus(key); },
-      onBlur: () => { if (!inert) api.blur(key); },
-      onScrubStart: () => { if (!inert) api.focus(key, true); },
+      onFocus: () => {
+        if (!inert) api.focus(key);
+      },
+      onBlur: () => {
+        if (!inert) api.blur(key);
+      },
+      onScrubStart: () => {
+        if (!inert) api.focus(key, true);
+      },
     }),
   };
   return api;

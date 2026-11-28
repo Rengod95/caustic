@@ -13,12 +13,33 @@ export const fixture: Fixture = defineFixture({
   id: 'stack-row',
   render: ({ lead, leading: _leading, ...props }) => (
     <StackRow
-      hideLabel="Hide" showLabel="Show" removeLabel="Remove" moveUpLabel="Move up" moveDownLabel="Move down"
+      hideLabel="Hide"
+      showLabel="Show"
+      removeLabel="Remove"
+      moveUpLabel="Move up"
+      moveDownLabel="Move down"
       title="Linear"
       meta="2 stops"
       lead={lead === 'icon' ? 'icon' : 'swatch'}
-      leading={lead === 'icon' ? <SquareStack /> : <ColorWell size="sm" color="linear-gradient(90deg, #e2763f, #5f4994)" />}
-      control={lead === 'icon' ? undefined : <NumberField aria-label="Opacity" suffix="%" variant="outline" size={fieldSizeOf(props.size)} defaultValue={100} containerClassName={fieldWidth[fieldSizeOf(props.size)]} />}
+      leading={
+        lead === 'icon' ? (
+          <SquareStack />
+        ) : (
+          <ColorWell size="sm" color="linear-gradient(90deg, #e2763f, #5f4994)" />
+        )
+      }
+      control={
+        lead === 'icon' ? undefined : (
+          <NumberField
+            aria-label="Opacity"
+            suffix="%"
+            variant="outline"
+            size={fieldSizeOf(props.size)}
+            defaultValue={100}
+            containerClassName={fieldWidth[fieldSizeOf(props.size)]}
+          />
+        )
+      }
       {...props}
     />
   ),

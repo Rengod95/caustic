@@ -2,7 +2,8 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'scroll-area',
-  intent: 'A scroll container with a thin themed scrollbar and an optional edge fade, keeping native scrolling.',
+  intent:
+    'A scroll container with a thin themed scrollbar and an optional edge fade, keeping native scrolling.',
   roles: ['layout.container'],
   placement: ['start', 'end', 'inspector', 'card', 'transcript'],
   keywords: ['scrollbar', 'overflow', 'scroll view', 'scroll container', 'scrollable'],
@@ -41,9 +42,11 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   props: {
     orientation: 'Which axes scroll. The others are overflow hidden.',
-    scrollbar: 'Scrollbar visibility: hover shows the thumb on pointer, focus and scroll; always keeps it visible for dense reference panes.',
+    scrollbar:
+      'Scrollbar visibility: hover shows the thumb on pointer, focus and scroll; always keeps it visible for dense reference panes.',
     fade: 'Fade the content out at the edges where more content continues (mask on the viewport, so it works on any surface colour).',
-    label: 'Accessible name for the scrolling region. When given, the viewport is role="region" with this aria-label while it overflows. Supplied by the app so it can be translated. Provide it whenever the area is a primary reading surface (chat, layer tree, token list).',
+    label:
+      'Accessible name for the scrolling region. When given, the viewport is role="region" with this aria-label while it overflows. Supplied by the app so it can be translated. Provide it whenever the area is a primary reading surface (chat, layer tree, token list).',
     viewportRef: 'Ref to the scrolling element, for scroll-to-bottom and measuring.',
     children: 'Scrolled content.',
   },
@@ -51,6 +54,7 @@ export const entry: CatalogEntryInput = defineEntry({
     onScroll: 'the viewport scrolls (native scroll event, unthrottled)',
   },
   variants: {
-    orientation: 'Which axes scroll; the others are overflow hidden. vertical for lists, trees, logs and chat; horizontal for one row of tokens or chips; both only for a grid that scrolls on two axes.',
+    orientation:
+      'Which axes scroll; the others are overflow hidden. vertical for lists, trees, logs and chat; horizontal for one row of tokens or chips; both only for a grid that scrolls on two axes.',
   },
 });

@@ -28,7 +28,10 @@ export default defineConfig({
   preview: { port: 5181, allowedHosts: true },
   optimizeDeps: {
     // Scan every fixture up front so lazy component pages never trigger a mid-session dependency reload.
-    entries: [resolve(here, 'index.html'), resolve(repo, 'packages/react/src/components/*/*.fixture.tsx')],
+    entries: [
+      resolve(here, 'index.html'),
+      resolve(repo, 'packages/react/src/components/*/*.fixture.tsx'),
+    ],
   },
   build: { outDir: resolve(repo, 'dist-docs'), emptyOutDir: true, chunkSizeWarningLimit: 4000 },
 });

@@ -29,7 +29,11 @@ export const canvasRulerVariants: VariantFn<CanvasRulerVariantAxes> = cva(
     },
     compoundVariants: [
       { orientation: 'horizontal', size: 'xs', class: 'left-16 h-16' },
-      { orientation: 'horizontal', size: 'sm', class: 'left-control-compact-xs h-control-compact-xs' },
+      {
+        orientation: 'horizontal',
+        size: 'sm',
+        class: 'left-control-compact-xs h-control-compact-xs',
+      },
       { orientation: 'horizontal', size: 'lg', class: 'left-control-sm h-control-sm' },
       { orientation: 'vertical', size: 'xs', class: 'top-16 w-16' },
       { orientation: 'vertical', size: 'sm', class: 'top-control-compact-xs w-control-compact-xs' },
@@ -65,21 +69,34 @@ type CanvasRulerBandVariantAxes = {
  * Selection range: the canvas marquee tint bounded by two lines in currentColor (info, the selection colour).
  * variant: soft = tint + lines (default), outline = lines only, ghost = tint only, solid = 2px lines.
  */
-export const canvasRulerBandVariants: VariantFn<CanvasRulerBandVariantAxes> = cva('absolute bg-canvas-marquee text-info', {
-  variants: {
-    orientation: {
-      horizontal: 'inset-y-0 left-(--at) w-(--size) shadow-[inset_1px_0_currentColor,inset_-1px_0_currentColor]',
-      vertical: 'inset-x-0 top-(--at) h-(--size) shadow-[inset_0_1px_currentColor,inset_0_-1px_currentColor]',
-      corner: 'hidden',
+export const canvasRulerBandVariants: VariantFn<CanvasRulerBandVariantAxes> = cva(
+  'absolute bg-canvas-marquee text-info',
+  {
+    variants: {
+      orientation: {
+        horizontal:
+          'inset-y-0 left-(--at) w-(--size) shadow-[inset_1px_0_currentColor,inset_-1px_0_currentColor]',
+        vertical:
+          'inset-x-0 top-(--at) h-(--size) shadow-[inset_0_1px_currentColor,inset_0_-1px_currentColor]',
+        corner: 'hidden',
+      },
+      variant: { soft: '', outline: 'bg-transparent', ghost: 'shadow-none', solid: '' },
     },
-    variant: { soft: '', outline: 'bg-transparent', ghost: 'shadow-none', solid: '' },
+    compoundVariants: [
+      {
+        orientation: 'horizontal',
+        variant: 'solid',
+        class: 'shadow-[inset_2px_0_currentColor,inset_-2px_0_currentColor]',
+      },
+      {
+        orientation: 'vertical',
+        variant: 'solid',
+        class: 'shadow-[inset_0_2px_currentColor,inset_0_-2px_currentColor]',
+      },
+    ],
+    defaultVariants: { orientation: 'horizontal', variant: 'soft' },
   },
-  compoundVariants: [
-    { orientation: 'horizontal', variant: 'solid', class: 'shadow-[inset_2px_0_currentColor,inset_-2px_0_currentColor]' },
-    { orientation: 'vertical', variant: 'solid', class: 'shadow-[inset_0_2px_currentColor,inset_0_-2px_currentColor]' },
-  ],
-  defaultVariants: { orientation: 'horizontal', variant: 'soft' },
-});
+);
 
 type CanvasRulerBandLabelVariantAxes = {
   orientation?: 'horizontal' | 'vertical' | 'corner';
@@ -90,21 +107,23 @@ type CanvasRulerBandLabelVariantAxes = {
  * Range end values (owner B): the selection's start and end in the info text colour (text-info-text), set just outside each
  * end on the strip fill so the regular numbers under them drop out. Vertical labels read bottom-to-top like the marks.
  */
-export const canvasRulerBandLabelVariants: VariantFn<CanvasRulerBandLabelVariantAxes> =
-  cva('absolute bg-surface-raised tabular-nums text-code-sm whitespace-nowrap text-info-text', {
-  variants: {
-    orientation: {
-      horizontal: 'top-2 px-2',
-      vertical: 'left-2 rotate-180 py-2 [writing-mode:vertical-rl]',
-      corner: 'hidden',
+export const canvasRulerBandLabelVariants: VariantFn<CanvasRulerBandLabelVariantAxes> = cva(
+  'absolute bg-surface-raised tabular-nums text-code-sm whitespace-nowrap text-info-text',
+  {
+    variants: {
+      orientation: {
+        horizontal: 'top-2 px-2',
+        vertical: 'left-2 rotate-180 py-2 [writing-mode:vertical-rl]',
+        corner: 'hidden',
+      },
+      edge: { start: '', end: '' },
     },
-    edge: { start: '', end: '' },
+    compoundVariants: [
+      { orientation: 'horizontal', edge: 'start', class: 'right-full' },
+      { orientation: 'horizontal', edge: 'end', class: 'left-full' },
+      { orientation: 'vertical', edge: 'start', class: 'bottom-full' },
+      { orientation: 'vertical', edge: 'end', class: 'top-full' },
+    ],
+    defaultVariants: { orientation: 'horizontal', edge: 'start' },
   },
-  compoundVariants: [
-    { orientation: 'horizontal', edge: 'start', class: 'right-full' },
-    { orientation: 'horizontal', edge: 'end', class: 'left-full' },
-    { orientation: 'vertical', edge: 'start', class: 'bottom-full' },
-    { orientation: 'vertical', edge: 'end', class: 'top-full' },
-  ],
-  defaultVariants: { orientation: 'horizontal', edge: 'start' },
-});
+);

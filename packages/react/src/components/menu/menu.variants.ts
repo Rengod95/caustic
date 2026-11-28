@@ -13,28 +13,25 @@ const raised = 'bg-surface-raised [--cs-focus-offset:var(--color-surface-raised)
  * shadow (Menu passes shadow none). radius replaces the md corner; shadow picks the elevation. Each axis value is one
  * class, so no two classes set the same property.
  */
-const menuSurfaceCva = cva(
-  'relative min-w-menu-min p-4 text-body text-text outline-none',
-  {
-    variants: {
-      // css plays the CSS enter and exit keyframes. none leaves the motion to the component (Menu and Select use motion/react).
-      enter: {
-        css: 'data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side',
-        none: '',
-      },
-      variant: {
-        solid: raised,
-        subtle: `bg-surface-muted [--cs-focus-offset:var(--color-surface-muted)] ${subtleEdgeClass.neutral}`,
-        soft: 'bg-surface-muted [--cs-focus-offset:var(--color-surface-muted)]',
-        outline: `${raised} outline outline-1 -outline-offset-1 outline-border`,
-        ghost: raised,
-      },
-      radius: blockRadiusClass,
-      shadow: shadowClass,
+const menuSurfaceCva = cva('relative min-w-menu-min p-4 text-body text-text outline-none', {
+  variants: {
+    // css plays the CSS enter and exit keyframes. none leaves the motion to the component (Menu and Select use motion/react).
+    enter: {
+      css: 'data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side',
+      none: '',
     },
-    defaultVariants: { enter: 'css', variant: 'solid', radius: 'md', shadow: 'md' },
+    variant: {
+      solid: raised,
+      subtle: `bg-surface-muted [--cs-focus-offset:var(--color-surface-muted)] ${subtleEdgeClass.neutral}`,
+      soft: 'bg-surface-muted [--cs-focus-offset:var(--color-surface-muted)]',
+      outline: `${raised} outline outline-1 -outline-offset-1 outline-border`,
+      ghost: raised,
+    },
+    radius: blockRadiusClass,
+    shadow: shadowClass,
   },
-);
+  defaultVariants: { enter: 'css', variant: 'solid', radius: 'md', shadow: 'md' },
+});
 
 export interface MenuSurfaceProps {
   variant?: Variant | undefined;
@@ -46,7 +43,12 @@ export interface MenuSurfaceProps {
 
 /** Classes for the floating surface. */
 export function menuSurfaceVariants(props: MenuSurfaceProps = {}): string {
-  return menuSurfaceCva({ enter: props.enter, variant: props.variant, radius: props.radius, shadow: props.shadow });
+  return menuSurfaceCva({
+    enter: props.enter,
+    variant: props.variant,
+    radius: props.radius,
+    shadow: props.shadow,
+  });
 }
 
 type MenuHeadingVariantAxes = { caps?: boolean; size?: 'xs' | 'sm' | 'md' | 'lg' };
@@ -57,14 +59,17 @@ type MenuHeadingVariantAxes = { caps?: boolean; size?: 'xs' | 'sm' | 'md' | 'lg'
  * heading, so the groups read at a glance; caps false is the earlier sentence-case label role, kept as the default for the
  * importers that have not moved yet (Select).
  */
-export const menuHeadingVariants: VariantFn<MenuHeadingVariantAxes> = cva('mb-2 mt-4 py-6 text-text-tertiary', {
-  variants: {
-    caps: { false: 'text-caption font-medium', true: 'text-caption font-medium uppercase' },
-    // The heading starts where the item label starts (the item's inline padding, optionRowSize).
-    size: { xs: 'px-8', sm: 'px-10', md: 'px-12', lg: 'px-12' },
+export const menuHeadingVariants: VariantFn<MenuHeadingVariantAxes> = cva(
+  'mb-2 mt-4 py-6 text-text-tertiary',
+  {
+    variants: {
+      caps: { false: 'text-caption font-medium', true: 'text-caption font-medium uppercase' },
+      // The heading starts where the item label starts (the item's inline padding, optionRowSize).
+      size: { xs: 'px-8', sm: 'px-10', md: 'px-12', lg: 'px-12' },
+    },
+    defaultVariants: { caps: false, size: 'xs' },
   },
-  defaultVariants: { caps: false, size: 'xs' },
-});
+);
 
 /**
  * The option row scale, shared by every row that lists choices in a floating surface: Menu items, Select options,
@@ -89,25 +94,28 @@ type MenuItemVariantAxes = { danger?: boolean; size?: 'xs' | 'sm' | 'md' | 'lg' 
  * under the pointer and the highlight. The selected item takes fill-selected and keeps its text colours;
  * the trailing check marks the choice. Disabled is colour: a disabled selected item is surface-muted with disabled text.
  */
-export const menuItemVariants: VariantFn<MenuItemVariantAxes> = cva([
-  // Item corner sm (8): concentric inside the md (14) surface with its 4px padding.
-  'flex w-full min-w-0 cursor-pointer items-center rounded-sm text-left text-body outline-none transition-control',
-  'hover:bg-fill-hover data-[highlighted]:bg-fill-hover',
-  // No focus ring on items: focus follows the pointer, and the highlight fill already marks the active
-  // item for keyboard users, so the ring is suppressed. Select options inherit this.
-  'focus-visible:bg-fill-hover focus-visible:shadow-none',
-  'data-[danger]:hover:bg-danger-wash data-[danger]:data-[highlighted]:bg-danger-wash data-[danger]:focus-visible:bg-danger-wash',
-  'data-[selected]:not-data-[disabled]:bg-fill-selected data-[selected]:not-data-[disabled]:hover:bg-fill-selected data-[selected]:not-data-[disabled]:data-[highlighted]:bg-fill-selected',
-  'data-[disabled]:pointer-events-none data-[disabled]:text-text-disabled data-[disabled]:data-[selected]:bg-surface-muted',
-], {
-  variants: {
-    // A destructive item colours its label and its icon (menuIconVariants) in the danger text colour.
-    danger: { true: 'text-danger-text', false: 'text-text' },
-    /** The option row scale (optionRowSize): xs 32, sm 36, md 40, lg 44. */
-    size: optionRowSize,
+export const menuItemVariants: VariantFn<MenuItemVariantAxes> = cva(
+  [
+    // Item corner sm (8): concentric inside the md (14) surface with its 4px padding.
+    'flex w-full min-w-0 cursor-pointer items-center rounded-sm text-left text-body outline-none transition-control',
+    'hover:bg-fill-hover data-[highlighted]:bg-fill-hover',
+    // No focus ring on items: focus follows the pointer, and the highlight fill already marks the active
+    // item for keyboard users, so the ring is suppressed. Select options inherit this.
+    'focus-visible:bg-fill-hover focus-visible:shadow-none',
+    'data-[danger]:hover:bg-danger-wash data-[danger]:data-[highlighted]:bg-danger-wash data-[danger]:focus-visible:bg-danger-wash',
+    'data-[selected]:not-data-[disabled]:bg-fill-selected data-[selected]:not-data-[disabled]:hover:bg-fill-selected data-[selected]:not-data-[disabled]:data-[highlighted]:bg-fill-selected',
+    'data-[disabled]:pointer-events-none data-[disabled]:text-text-disabled data-[disabled]:data-[selected]:bg-surface-muted',
+  ],
+  {
+    variants: {
+      // A destructive item colours its label and its icon (menuIconVariants) in the danger text colour.
+      danger: { true: 'text-danger-text', false: 'text-text' },
+      /** The option row scale (optionRowSize): xs 32, sm 36, md 40, lg 44. */
+      size: optionRowSize,
+    },
+    defaultVariants: { danger: false, size: 'xs' },
   },
-  defaultVariants: { danger: false, size: 'xs' },
-});
+);
 
 type MenuIconVariantAxes = { danger?: boolean };
 
@@ -127,8 +135,9 @@ export const menuIconVariants: VariantFn<MenuIconVariantAxes> = cva(
 );
 
 /** Trailing meta text, shortcut chord or check, pushed to the end. Tertiary (the selected item keeps it); disabled colour. */
-export const menuEndVariants: StaticVariantFn = cva('ml-auto flex shrink-0 items-center gap-4 text-text-tertiary group-data-[disabled]:text-text-disabled');
+export const menuEndVariants: StaticVariantFn = cva(
+  'ml-auto flex shrink-0 items-center gap-4 text-text-tertiary group-data-[disabled]:text-text-disabled',
+);
 
 /** A 1px rule. The list gap (4px) spaces it from the rows, so it has no vertical margin of its own. */
 export const menuSeparatorVariants: StaticVariantFn = cva('mx-8 h-px shrink-0 bg-border-subtle');
-

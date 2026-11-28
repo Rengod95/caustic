@@ -2,7 +2,8 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'section-header',
-  intent: 'Open a page, section or grouped list with a title, one sentence of description and one action.',
+  intent:
+    'Open a page, section or grouped list with a title, one sentence of description and one action.',
   roles: ['layout.structure'],
   placement: ['page', 'card', 'form', 'inspector', 'end'],
   keywords: ['page header', 'section title', 'heading', 'list header', 'eyebrow', 'title row'],

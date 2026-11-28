@@ -1,6 +1,17 @@
 'use client';
 import {
-  AlignCenter, AlignJustify, AlignLeft, AlignRight, ArrowDownToLine, ArrowUpToLine, Baseline, FoldVertical, Info, SlidersHorizontal, Space, Type,
+  AlignCenter,
+  AlignJustify,
+  AlignLeft,
+  AlignRight,
+  ArrowDownToLine,
+  ArrowUpToLine,
+  Baseline,
+  FoldVertical,
+  Info,
+  SlidersHorizontal,
+  Space,
+  Type,
 } from '../../icons/index.ts';
 import { useRef, useState, type ComponentProps, type KeyboardEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
@@ -13,7 +24,11 @@ import { NumberField, type NumberFieldDraft } from '../number-field/number-field
 import { Select, SelectOption } from '../select/select.tsx';
 import { SegmentedControl, SegmentedControlItem } from '../segmented-control/segmented-control.tsx';
 import {
-  textPropertiesNoticeIconVariants, textPropertiesNoticeVariants, textPropertiesRowVariants, textPropertiesTwoColumnVariants, textPropertiesVariants,
+  textPropertiesNoticeIconVariants,
+  textPropertiesNoticeVariants,
+  textPropertiesRowVariants,
+  textPropertiesTwoColumnVariants,
+  textPropertiesVariants,
 } from './text-properties.variants.ts';
 
 export type TextAlign = 'left' | 'center' | 'right' | 'justify';
@@ -35,16 +50,31 @@ export interface TextPropertiesValue {
   case: TextCase;
 }
 
-export type TextPropertiesField = 'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case';
+export type TextPropertiesField =
+  | 'weight'
+  | 'size'
+  | 'lineHeight'
+  | 'letterSpacing'
+  | 'italic'
+  | 'align'
+  | 'valign'
+  | 'resize'
+  | 'case';
 export type TextPropertiesFieldFlags = Partial<Record<TextPropertiesField, boolean>>;
 export type TextPropertiesDraftField = 'size' | 'lineHeight' | 'letterSpacing';
-export interface TextPropertiesDraft extends NumberFieldDraft { field: TextPropertiesDraftField }
+export interface TextPropertiesDraft extends NumberFieldDraft {
+  field: TextPropertiesDraftField;
+}
 type TextPropertiesChange =
   | { field: TextPropertiesDraftField; value: number | null }
   | { field: 'weight'; value: string }
   | { field: 'italic'; value: boolean }
   | { field: 'align' | 'valign' | 'resize' | 'case'; value: string };
-interface TextPropertiesLimit { min?: number | undefined; max?: number | undefined; step?: number | undefined }
+interface TextPropertiesLimit {
+  min?: number | undefined;
+  max?: number | undefined;
+  step?: number | undefined;
+}
 export interface TextPropertiesLabels {
   /** aria-label of the weight select. */
   weight: string;
@@ -70,7 +100,10 @@ export interface TextPropertiesLabels {
   mixed: string;
 }
 
-export interface TextPropertiesProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
+export interface TextPropertiesProps extends Omit<
+  ComponentProps<'div'>,
+  'defaultValue' | 'onChange'
+> {
   /** Section emphasis: ghost (default, no fill), soft (sunken), outline (hairline) or solid (raised). */
   variant?: Exclude<Variant, 'subtle'> | undefined;
   /** Corner of the section: none (default), xs, sm, md, lg or xl. */
@@ -84,13 +117,59 @@ export interface TextPropertiesProps extends Omit<ComponentProps<'div'>, 'defaul
   /** Look of the style-runs notice: warning (default) or neutral. */
   noticeStatus?: 'warning' | 'neutral' | undefined;
   /** true disables every control; a record disables the named fields (the Details button follows true only). */
-  disabled?: boolean | Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>> | undefined;
+  disabled?:
+    | boolean
+    | Partial<
+        Record<
+          | 'weight'
+          | 'size'
+          | 'lineHeight'
+          | 'letterSpacing'
+          | 'italic'
+          | 'align'
+          | 'valign'
+          | 'resize'
+          | 'case',
+          boolean
+        >
+      >
+    | undefined;
   /** live (default): each change commits as it happens. release: the NumberField value model and one commit per gesture. */
   commitMode?: 'live' | 'release' | undefined;
   /** Fields whose selection values differ; each shows labels.mixed instead of a value. */
-  mixed?: Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>> | undefined;
+  mixed?:
+    | Partial<
+        Record<
+          | 'weight'
+          | 'size'
+          | 'lineHeight'
+          | 'letterSpacing'
+          | 'italic'
+          | 'align'
+          | 'valign'
+          | 'resize'
+          | 'case',
+          boolean
+        >
+      >
+    | undefined;
   /** Fields being written or held by another window. */
-  readOnly?: Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>> | undefined;
+  readOnly?:
+    | Partial<
+        Record<
+          | 'weight'
+          | 'size'
+          | 'lineHeight'
+          | 'letterSpacing'
+          | 'italic'
+          | 'align'
+          | 'valign'
+          | 'resize'
+          | 'case',
+          boolean
+        >
+      >
+    | undefined;
   /** Every text and accessible name; no English default. */
   labels: TextPropertiesLabels;
   onValueChange?: ((value: TextPropertiesValue) => void) | undefined;
@@ -108,7 +187,9 @@ export interface TextPropertiesProps extends Omit<ComponentProps<'div'>, 'defaul
   /** Per-field range and step. */
   limits?: Partial<Record<TextPropertiesDraftField, TextPropertiesLimit>> | undefined;
   /** Unit of line height and letter spacing. */
-  units?: { lineHeight?: 'percent' | 'px' | undefined; letterSpacing?: 'percent' | 'px' | undefined } | undefined;
+  units?:
+    | { lineHeight?: 'percent' | 'px' | undefined; letterSpacing?: 'percent' | 'px' | undefined }
+    | undefined;
   /** A blank draft commits null (automatic) for these fields. */
   clearable?: Partial<Record<'lineHeight' | 'letterSpacing', boolean>> | undefined;
   /** Weight as a Select over these options. */
@@ -121,28 +202,88 @@ export interface TextPropertiesProps extends Omit<ComponentProps<'div'>, 'defaul
   onFieldCommit?: ((change: TextPropertiesChange) => boolean | void) | undefined;
 }
 
-const DEFAULT_TEXT: TextPropertiesValue = { weight: 'Semibold', size: 28, lineHeight: 120, letterSpacing: -2, align: 'left', valign: 'middle', resize: 'fixed', case: 'none' };
+const DEFAULT_TEXT: TextPropertiesValue = {
+  weight: 'Semibold',
+  size: 28,
+  lineHeight: 120,
+  letterSpacing: -2,
+  align: 'left',
+  valign: 'middle',
+  resize: 'fixed',
+  case: 'none',
+};
 const ALIGNS = ['left', 'center', 'right', 'justify'] as const;
 const VALIGNS = ['top', 'middle', 'bottom'] as const;
 const RESIZES = ['fixed', 'auto-h', 'auto-w', 'truncate'] as const;
 const CASES = ['none', 'upper', 'lower', 'title'] as const;
-const alignIcons = { left: <AlignLeft />, center: <AlignCenter />, right: <AlignRight />, justify: <AlignJustify /> } as const;
-const valignIcons = { top: <ArrowUpToLine />, middle: <FoldVertical />, bottom: <ArrowDownToLine /> } as const;
+const alignIcons = {
+  left: <AlignLeft />,
+  center: <AlignCenter />,
+  right: <AlignRight />,
+  justify: <AlignJustify />,
+} as const;
+const valignIcons = {
+  top: <ArrowUpToLine />,
+  middle: <FoldVertical />,
+  bottom: <ArrowDownToLine />,
+} as const;
 
-const flagged = (flags: boolean | TextPropertiesFieldFlags | undefined, field: TextPropertiesField) => flags === true || (typeof flags === 'object' && flags[field] === true);
+const flagged = (
+  flags: boolean | TextPropertiesFieldFlags | undefined,
+  field: TextPropertiesField,
+) => flags === true || (typeof flags === 'object' && flags[field] === true);
 /** The option a control reports, narrowed from its string; undefined for text that is not one of the options. */
-const optionOf = <T extends string>(options: readonly T[], text: string): T | undefined => options.find(option => option === text);
+const optionOf = <T extends string>(options: readonly T[], text: string): T | undefined =>
+  options.find((option) => option === text);
 /** Attributes of a control whose field is being written elsewhere. */
 const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } as const;
 
 /** The text section of the inspector: weight, size, spacing, alignment, resize, case and Details. */
 export function TextProperties({
-  value, defaultValue = DEFAULT_TEXT, styleRuns = 1, noticeStatus = 'warning', disabled = false, commitMode = 'live', mixed, readOnly, labels,
-  onValueChange, onWeightClick, onDetailsClick, onDraftChange, onPreviewChange, invalid, describedBy, limits, units, clearable, weightOptions, showDetails = true, onFieldFocus, onFieldBlur, onFieldCommit, variant, radius, size, className, children, ...props
+  value,
+  defaultValue = DEFAULT_TEXT,
+  styleRuns = 1,
+  noticeStatus = 'warning',
+  disabled = false,
+  commitMode = 'live',
+  mixed,
+  readOnly,
+  labels,
+  onValueChange,
+  onWeightClick,
+  onDetailsClick,
+  onDraftChange,
+  onPreviewChange,
+  invalid,
+  describedBy,
+  limits,
+  units,
+  clearable,
+  weightOptions,
+  showDetails = true,
+  onFieldFocus,
+  onFieldBlur,
+  onFieldCommit,
+  variant,
+  radius,
+  size,
+  className,
+  children,
+  ...props
 }: TextPropertiesProps): JSX.Element {
-  const contract = useFieldContract<TextPropertiesChange, TextPropertiesField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
+  const contract = useFieldContract<TextPropertiesChange, TextPropertiesField>({
+    invalid,
+    describedBy,
+    onFieldFocus,
+    onFieldBlur,
+    onFieldCommit,
+  });
   const typed = useRef<Record<string, string>>({});
-  const [v, setV] = useControllableState<TextPropertiesValue>({ value, defaultValue, onChange: onValueChange });
+  const [v, setV] = useControllableState<TextPropertiesValue>({
+    value,
+    defaultValue,
+    onChange: onValueChange,
+  });
   const [previewing, setPreviewing] = useState<TextPropertiesValue | null>(null);
   const shown = previewing ?? v;
   const patch = (p: Partial<TextPropertiesValue>) => setV({ ...v, ...p });
@@ -150,51 +291,107 @@ export function TextProperties({
   const isMixed = (f: TextPropertiesField) => flagged(mixed, f);
   const isDisabled = (f: TextPropertiesField) => flagged(disabled, f);
   /** The slot wrapper of a field being written elsewhere carries the busy state as well. */
-  const wrap = (f: TextPropertiesField) => ({ ...contract.wrapAttrs(f), ...(isReadOnly(f) ? { 'aria-busy': true as const, 'data-readonly': true as const } : {}) });
-  const guard = (f: 'align' | 'valign' | 'resize' | 'case', set: (next: string) => void) => (next: string) => { if (!isReadOnly(f)) contract.commit(f, { field: f, value: next }, () => set(next)); };
+  const wrap = (f: TextPropertiesField) => ({
+    ...contract.wrapAttrs(f),
+    ...(isReadOnly(f) ? { 'aria-busy': true as const, 'data-readonly': true as const } : {}),
+  });
+  const guard =
+    (f: 'align' | 'valign' | 'resize' | 'case', set: (next: string) => void) => (next: string) => {
+      if (!isReadOnly(f)) contract.commit(f, { field: f, value: next }, () => set(next));
+    };
   /** Attributes and focus reporting of a discrete control. */
-  const disc = (f: TextPropertiesField) => ({ ...contract.attrs(f), onFocus: () => { if (!isReadOnly(f) && !isDisabled(f)) contract.focus(f); }, onBlur: () => { if (!isReadOnly(f) && !isDisabled(f)) contract.blur(f); } });
+  const disc = (f: TextPropertiesField) => ({
+    ...contract.attrs(f),
+    onFocus: () => {
+      if (!isReadOnly(f) && !isDisabled(f)) contract.focus(f);
+    },
+    onBlur: () => {
+      if (!isReadOnly(f) && !isDisabled(f)) contract.blur(f);
+    },
+  });
   /** The props every numeric field shares: value model, mixed, readOnly and the draft report. */
   const field = (name: TextPropertiesDraftField) => {
     const auto = name !== 'size' && shown[name] === null;
     const canClear = name !== 'size' && clearable?.[name] === true;
-    const blank = () => { if (canClear && typed.current[name] === '' && v[name] !== null) contract.commit(name, { field: name, value: null }, () => patch({ [name]: null })); };
+    const blank = () => {
+      if (canClear && typed.current[name] === '' && v[name] !== null)
+        contract.commit(name, { field: name, value: null }, () => patch({ [name]: null }));
+    };
     return {
-    value: isMixed(name) || auto ? null : (shown[name] ?? null),
-    placeholder: isMixed(name) ? labels.mixed : (labels.auto ?? labels.mixed),
-    disabled: isDisabled(name),
-    readOnly: isReadOnly(name),
-    commitMode,
-    ...(name === 'size' ? { min: 1 } : {}),
-    ...limits?.[name],
-    ...contract.inputProps(name, isReadOnly(name) || isDisabled(name)),
-    onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) blank(); },
-    onBlur: () => { blank(); if (!isReadOnly(name) && !isDisabled(name)) contract.blur(name); },
-    onValueChange: (n: number) => { contract.commit(name, { field: name, value: n }, () => patch({ [name]: n })); },
-    onDraftChange: (d: NumberFieldDraft) => { typed.current[name] = d.text.trim(); contract.draft(name, d); onDraftChange?.({ ...d, field: name }); },
-    onPreviewChange: (n: number | null) => { const next = n === null ? null : { ...v, [name]: n }; setPreviewing(next); onPreviewChange?.(next); },
+      value: isMixed(name) || auto ? null : (shown[name] ?? null),
+      placeholder: isMixed(name) ? labels.mixed : (labels.auto ?? labels.mixed),
+      disabled: isDisabled(name),
+      readOnly: isReadOnly(name),
+      commitMode,
+      ...(name === 'size' ? { min: 1 } : {}),
+      ...limits?.[name],
+      ...contract.inputProps(name, isReadOnly(name) || isDisabled(name)),
+      onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === 'Enter' && !e.nativeEvent.isComposing) blank();
+      },
+      onBlur: () => {
+        blank();
+        if (!isReadOnly(name) && !isDisabled(name)) contract.blur(name);
+      },
+      onValueChange: (n: number) => {
+        contract.commit(name, { field: name, value: n }, () => patch({ [name]: n }));
+      },
+      onDraftChange: (d: NumberFieldDraft) => {
+        typed.current[name] = d.text.trim();
+        contract.draft(name, d);
+        onDraftChange?.({ ...d, field: name });
+      },
+      onPreviewChange: (n: number | null) => {
+        const next = n === null ? null : { ...v, [name]: n };
+        setPreviewing(next);
+        onPreviewChange?.(next);
+      },
     };
   };
   const unit = (name: 'lineHeight' | 'letterSpacing') => (units?.[name] === 'px' ? 'px' : '%');
   const weightMixed = isMixed('weight');
 
   return (
-    <div data-slot="text-properties" className={cn(textPropertiesVariants({ variant, size, radius }), className)} {...props}>
+    <div
+      data-slot="text-properties"
+      className={cn(textPropertiesVariants({ variant, size, radius }), className)}
+      {...props}
+    >
       <div data-slot="text-properties-type-row" className={textPropertiesTwoColumnVariants()}>
         {weightOptions ? (
           <Select
-            data-slot="text-properties-weight" aria-label={labels.weight} disabled={isDisabled('weight')} data-mixed={weightMixed || undefined}
-            value={weightMixed ? '' : v.weight} placeholder={labels.mixed}
-            onValueChange={next => { if (!isReadOnly('weight')) contract.commit('weight', { field: 'weight', value: next }, () => patch({ weight: next })); }}
+            data-slot="text-properties-weight"
+            aria-label={labels.weight}
+            disabled={isDisabled('weight')}
+            data-mixed={weightMixed || undefined}
+            value={weightMixed ? '' : v.weight}
+            placeholder={labels.mixed}
+            onValueChange={(next) => {
+              if (!isReadOnly('weight'))
+                contract.commit('weight', { field: 'weight', value: next }, () =>
+                  patch({ weight: next }),
+                );
+            }}
             {...disc('weight')}
             {...(isReadOnly('weight') ? busy : {})}
           >
-            {weightOptions.map(option => <SelectOption key={option.value} value={option.value}>{option.label}</SelectOption>)}
+            {weightOptions.map((option) => (
+              <SelectOption key={option.value} value={option.value}>
+                {option.label}
+              </SelectOption>
+            ))}
           </Select>
         ) : (
           <PickerTrigger
-            variant="soft" trailing={<PickerTriggerChevron kind="dropdown" />} data-slot="text-properties-weight" aria-label={labels.weight} disabled={isDisabled('weight')} data-mixed={weightMixed || undefined}
-            onClick={() => { if (!isReadOnly('weight')) onWeightClick?.(); }}
+            variant="soft"
+            trailing={<PickerTriggerChevron kind="dropdown" />}
+            data-slot="text-properties-weight"
+            aria-label={labels.weight}
+            disabled={isDisabled('weight')}
+            data-mixed={weightMixed || undefined}
+            onClick={() => {
+              if (!isReadOnly('weight')) onWeightClick?.();
+            }}
             {...contract.attrs('weight')}
             {...(isReadOnly('weight') ? busy : {})}
           >
@@ -207,66 +404,166 @@ export function TextProperties({
       </div>
       <div data-slot="text-properties-spacing-row" className={textPropertiesTwoColumnVariants()}>
         <span data-slot="text-properties-line-height" className="min-w-0" {...wrap('lineHeight')}>
-          <NumberField key={shown.lineHeight === null ? 'auto' : 'value'} label={<Baseline />} suffix={unit('lineHeight')} aria-label={labels.lineHeight} {...field('lineHeight')} />
+          <NumberField
+            key={shown.lineHeight === null ? 'auto' : 'value'}
+            label={<Baseline />}
+            suffix={unit('lineHeight')}
+            aria-label={labels.lineHeight}
+            {...field('lineHeight')}
+          />
         </span>
-        <span data-slot="text-properties-letter-spacing" className="min-w-0" {...wrap('letterSpacing')}>
-          <NumberField key={shown.letterSpacing === null ? 'auto' : 'value'} label={<Space />} suffix={unit('letterSpacing')} aria-label={labels.letterSpacing} {...field('letterSpacing')} />
+        <span
+          data-slot="text-properties-letter-spacing"
+          className="min-w-0"
+          {...wrap('letterSpacing')}
+        >
+          <NumberField
+            key={shown.letterSpacing === null ? 'auto' : 'value'}
+            label={<Space />}
+            suffix={unit('letterSpacing')}
+            aria-label={labels.letterSpacing}
+            {...field('letterSpacing')}
+          />
         </span>
       </div>
       <div data-slot="text-properties-align-row" className={textPropertiesRowVariants()}>
         <SegmentedControl
-          data-slot="text-properties-align" size="xs" aria-label={labels.alignGroup} disabled={isDisabled('align')}
-          value={isMixed('align') ? '' : v.align} onValueChange={guard('align', align => { const next = optionOf(ALIGNS, align); if (next !== undefined) patch({ align: next }); })}
+          data-slot="text-properties-align"
+          size="xs"
+          aria-label={labels.alignGroup}
+          disabled={isDisabled('align')}
+          value={isMixed('align') ? '' : v.align}
+          onValueChange={guard('align', (align) => {
+            const next = optionOf(ALIGNS, align);
+            if (next !== undefined) patch({ align: next });
+          })}
           {...disc('align')}
           {...(isReadOnly('align') ? busy : {})}
         >
-          {ALIGNS.map(a => <SegmentedControlItem key={a} value={a} aria-label={labels.align[a]} icon={alignIcons[a]} />)}
+          {ALIGNS.map((a) => (
+            <SegmentedControlItem
+              key={a}
+              value={a}
+              aria-label={labels.align[a]}
+              icon={alignIcons[a]}
+            />
+          ))}
         </SegmentedControl>
         <SegmentedControl
-          data-slot="text-properties-valign" size="xs" aria-label={labels.valignGroup} disabled={isDisabled('valign')}
-          value={isMixed('valign') ? '' : v.valign} onValueChange={guard('valign', valign => { const next = optionOf(VALIGNS, valign); if (next !== undefined) patch({ valign: next }); })}
+          data-slot="text-properties-valign"
+          size="xs"
+          aria-label={labels.valignGroup}
+          disabled={isDisabled('valign')}
+          value={isMixed('valign') ? '' : v.valign}
+          onValueChange={guard('valign', (valign) => {
+            const next = optionOf(VALIGNS, valign);
+            if (next !== undefined) patch({ valign: next });
+          })}
           {...disc('valign')}
           {...(isReadOnly('valign') ? busy : {})}
         >
-          {VALIGNS.map(a => <SegmentedControlItem key={a} value={a} aria-label={labels.valign[a]} icon={valignIcons[a]} />)}
+          {VALIGNS.map((a) => (
+            <SegmentedControlItem
+              key={a}
+              value={a}
+              aria-label={labels.valign[a]}
+              icon={valignIcons[a]}
+            />
+          ))}
         </SegmentedControl>
       </div>
       <div data-slot="text-properties-resize-row" className={textPropertiesRowVariants()}>
         <SegmentedControl
-          data-slot="text-properties-resize" size="xs" aria-label={labels.resizeGroup} disabled={isDisabled('resize')}
-          value={isMixed('resize') ? '' : v.resize} onValueChange={guard('resize', resize => { const next = optionOf(RESIZES, resize); if (next !== undefined) patch({ resize: next }); })}
+          data-slot="text-properties-resize"
+          size="xs"
+          aria-label={labels.resizeGroup}
+          disabled={isDisabled('resize')}
+          value={isMixed('resize') ? '' : v.resize}
+          onValueChange={guard('resize', (resize) => {
+            const next = optionOf(RESIZES, resize);
+            if (next !== undefined) patch({ resize: next });
+          })}
           {...disc('resize')}
           {...(isReadOnly('resize') ? busy : {})}
         >
-          {RESIZES.map(r => <SegmentedControlItem key={r} value={r}>{labels.resize[r]}</SegmentedControlItem>)}
+          {RESIZES.map((r) => (
+            <SegmentedControlItem key={r} value={r}>
+              {labels.resize[r]}
+            </SegmentedControlItem>
+          ))}
         </SegmentedControl>
       </div>
       <div data-slot="text-properties-case-row" className={textPropertiesRowVariants()}>
         <SegmentedControl
-          data-slot="text-properties-case" size="xs" aria-label={labels.caseGroup} disabled={isDisabled('case')}
-          value={isMixed('case') ? '' : v.case} onValueChange={guard('case', c => { const next = optionOf(CASES, c); if (next !== undefined) patch({ case: next }); })}
+          data-slot="text-properties-case"
+          size="xs"
+          aria-label={labels.caseGroup}
+          disabled={isDisabled('case')}
+          value={isMixed('case') ? '' : v.case}
+          onValueChange={guard('case', (c) => {
+            const next = optionOf(CASES, c);
+            if (next !== undefined) patch({ case: next });
+          })}
           {...disc('case')}
           {...(isReadOnly('case') ? busy : {})}
         >
-          {CASES.map(c => <SegmentedControlItem key={c} value={c} aria-label={labels.case[c]}>{labels.caseSamples[c]}</SegmentedControlItem>)}
+          {CASES.map((c) => (
+            <SegmentedControlItem key={c} value={c} aria-label={labels.case[c]}>
+              {labels.caseSamples[c]}
+            </SegmentedControlItem>
+          ))}
         </SegmentedControl>
-        {showDetails && <Button data-slot="text-properties-details" variant="ghost" size="xs" aria-haspopup="dialog" disabled={disabled === true} iconStart={<SlidersHorizontal aria-hidden />} onClick={() => onDetailsClick?.()}>{labels.details}</Button>}
+        {showDetails && (
+          <Button
+            data-slot="text-properties-details"
+            variant="ghost"
+            size="xs"
+            aria-haspopup="dialog"
+            disabled={disabled === true}
+            iconStart={<SlidersHorizontal aria-hidden />}
+            onClick={() => onDetailsClick?.()}
+          >
+            {labels.details}
+          </Button>
+        )}
       </div>
       {v.italic !== undefined && labels.italic !== undefined && (
         <div data-slot="text-properties-italic-row" className={textPropertiesRowVariants()}>
           <Button
-            data-slot="text-properties-italic" variant="outline" size="xs" aria-pressed={isMixed('italic') ? 'mixed' : v.italic} disabled={isDisabled('italic')}
-            onClick={() => { if (!isReadOnly('italic')) contract.commit('italic', { field: 'italic', value: !v.italic }, () => patch({ italic: !v.italic })); }}
-            {...disc('italic')} {...(isReadOnly('italic') ? busy : {})}
+            data-slot="text-properties-italic"
+            variant="outline"
+            size="xs"
+            aria-pressed={isMixed('italic') ? 'mixed' : v.italic}
+            disabled={isDisabled('italic')}
+            onClick={() => {
+              if (!isReadOnly('italic'))
+                contract.commit('italic', { field: 'italic', value: !v.italic }, () =>
+                  patch({ italic: !v.italic }),
+                );
+            }}
+            {...disc('italic')}
+            {...(isReadOnly('italic') ? busy : {})}
           >
             {labels.italic}
           </Button>
         </div>
       )}
       {styleRuns > 1 ? (
-        <div data-slot="text-properties-notice" role="note" className={textPropertiesNoticeVariants({ status: noticeStatus })}>
-          <span data-slot="text-properties-notice-icon" aria-hidden className={textPropertiesNoticeIconVariants({ status: noticeStatus })}><Info /></span>
-          <span data-slot="text-properties-notice-text" className="leading-4">{labels.notice(styleRuns)}</span>
+        <div
+          data-slot="text-properties-notice"
+          role="note"
+          className={textPropertiesNoticeVariants({ status: noticeStatus })}
+        >
+          <span
+            data-slot="text-properties-notice-icon"
+            aria-hidden
+            className={textPropertiesNoticeIconVariants({ status: noticeStatus })}
+          >
+            <Info />
+          </span>
+          <span data-slot="text-properties-notice-text" className="leading-4">
+            {labels.notice(styleRuns)}
+          </span>
         </div>
       ) : null}
       {children}

@@ -1,5 +1,12 @@
 import { cva } from 'class-variance-authority';
-import { blockRadiusClass, gapClass, shadowFlatClass, type BlockRadius, type Gap, type Shadow } from '../../lib/common-props.ts';
+import {
+  blockRadiusClass,
+  gapClass,
+  shadowFlatClass,
+  type BlockRadius,
+  type Gap,
+  type Shadow,
+} from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
 // Foundation 2.0 (D8). Axes: variant (flush, separated, or a card emphasis solid / subtle / soft / outline / ghost),
@@ -31,7 +38,11 @@ export const accordionVariants: VariantFn<AccordionVariantAxes> = cva('grid w-fu
     variant: { flush: '', separated: '', solid: '', subtle: '', soft: '', outline: '', ghost: '' },
     gap: gapClass,
   },
-  compoundVariants: CARD_VARIANTS.map(variant => ({ variant, gap: 'auto' as const, className: 'gap-gap-sm' })),
+  compoundVariants: CARD_VARIANTS.map((variant) => ({
+    variant,
+    gap: 'auto' as const,
+    className: 'gap-gap-sm',
+  })),
   defaultVariants: { variant: 'flush', gap: 'auto' },
 });
 
@@ -46,26 +57,33 @@ type AccordionItemVariantAxes = {
  * (only without an elevation). Each card emphasis takes its own face and text (see the faces above). The card carries no
  * rounding of its own here: the radius comes from the item prop (md on cards, none on flush rows, unless set).
  */
-export const accordionItemVariants: VariantFn<AccordionItemVariantAxes> = cva('transition-control', {
-  variants: {
-    variant: {
-      flush: 'border-b border-border-subtle text-text',
-      separated: 'bg-surface text-text',
-      solid: `${SOLID} [&_[data-slot=accordion-trigger]]:text-current [&_[data-slot=accordion-content]]:text-current [&_[data-slot=accordion-icon]]:text-current [&_[data-slot=accordion-chevron]]:text-current`,
-      subtle: SUBTLE,
-      soft: SOFT,
-      outline: OUTLINE,
-      ghost: GHOST,
+export const accordionItemVariants: VariantFn<AccordionItemVariantAxes> = cva(
+  'transition-control',
+  {
+    variants: {
+      variant: {
+        flush: 'border-b border-border-subtle text-text',
+        separated: 'bg-surface text-text',
+        solid: `${SOLID} [&_[data-slot=accordion-trigger]]:text-current [&_[data-slot=accordion-content]]:text-current [&_[data-slot=accordion-icon]]:text-current [&_[data-slot=accordion-chevron]]:text-current`,
+        subtle: SUBTLE,
+        soft: SOFT,
+        outline: OUTLINE,
+        ghost: GHOST,
+      },
+      radius: blockRadiusClass,
+      // An elevation replaces the separated hairline (both are box-shadow), so the edge only applies with shadow none.
+      shadow: shadowFlatClass,
     },
-    radius: blockRadiusClass,
-    // An elevation replaces the separated hairline (both are box-shadow), so the edge only applies with shadow none.
-    shadow: shadowFlatClass,
+    compoundVariants: [
+      {
+        variant: 'separated',
+        shadow: 'none',
+        className: 'shadow-edge data-[state=open]:shadow-[0_0_0_1px_var(--cs-color-border)]',
+      },
+    ],
+    defaultVariants: { variant: 'flush', shadow: 'none' },
   },
-  compoundVariants: [
-    { variant: 'separated', shadow: 'none', className: 'shadow-edge data-[state=open]:shadow-[0_0_0_1px_var(--cs-color-border)]' },
-  ],
-  defaultVariants: { variant: 'flush', shadow: 'none' },
-});
+);
 
 type AccordionTriggerVariantAxes = {
   size?: 'xs' | 'sm' | 'md' | 'lg';
@@ -132,17 +150,20 @@ type AccordionContentVariantAxes = {
 
 /** The body. Its height animates in the motion Collapse (accordion.tsx), so the padding sits here, inside the animated
  *  box, and the card inset lives here too (moved off the item with the trigger's). */
-export const accordionContentVariants: VariantFn<AccordionContentVariantAxes> = cva('max-w-[64ch] pb-14 text-body text-text-secondary', {
-  variants: {
-    variant: {
-      flush: 'px-2',
-      separated: 'px-inset-regular-x',
-      solid: 'px-inset-regular-x',
-      subtle: 'px-inset-regular-x',
-      soft: 'px-inset-regular-x',
-      outline: 'px-inset-regular-x',
-      ghost: 'px-inset-regular-x',
+export const accordionContentVariants: VariantFn<AccordionContentVariantAxes> = cva(
+  'max-w-[64ch] pb-14 text-body text-text-secondary',
+  {
+    variants: {
+      variant: {
+        flush: 'px-2',
+        separated: 'px-inset-regular-x',
+        solid: 'px-inset-regular-x',
+        subtle: 'px-inset-regular-x',
+        soft: 'px-inset-regular-x',
+        outline: 'px-inset-regular-x',
+        ghost: 'px-inset-regular-x',
+      },
     },
+    defaultVariants: { variant: 'flush' },
   },
-  defaultVariants: { variant: 'flush' },
-});
+);

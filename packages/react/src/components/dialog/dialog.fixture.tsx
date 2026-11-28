@@ -4,33 +4,73 @@ import { Button } from '../button/button.tsx';
 import { Field } from '../field/field.tsx';
 import { SegmentedControl, SegmentedControlItem } from '../segmented-control/segmented-control.tsx';
 import { TagInput } from '../tag-input/tag-input.tsx';
-import { Dialog, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle, type DialogProps } from './dialog.tsx';
+import {
+  Dialog,
+  DialogClose,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  type DialogProps,
+} from './dialog.tsx';
 
 // Sectioned centre case: a fixed-width scrim band (the widest surface plus the 16px overlay padding), so case widths do
 // not depend on the harness wrapper. The band carries the overlay slot so the scrim can be measured.
-const caseOverlay = 'relative grid w-[calc(var(--cs-size-dialog-lg)+var(--cs-space-32))] place-items-center bg-scrim p-16';
+const caseOverlay =
+  'relative grid w-[calc(var(--cs-size-dialog-lg)+var(--cs-space-32))] place-items-center bg-scrim p-16';
 // Former Modal examples: a scrim stage.
-const stage = 'relative grid w-full place-items-center overflow-hidden rounded-md bg-scrim px-16 py-28';
+const stage =
+  'relative grid w-full place-items-center overflow-hidden rounded-md bg-scrim px-16 py-28';
 
 export const fixture: Fixture = defineFixture({
   id: 'dialog',
   // Two renders by frame: the title prop (the sectioned centre) and the compact parts-only dialog (the default case).
   render: (props: Partial<DialogProps>) => {
-    if (props.title !== undefined && props.title !== null) return (
-      <div data-slot="dialog-overlay" className={caseOverlay}>
-        <Dialog
-          inline defaultOpen closeLabel="Close" icon={<Trash2 />} description="The URL stays the same."
-          footer={<><DialogClose asChild><Button variant="outline" size="sm">Cancel</Button></DialogClose><DialogClose asChild><Button tone="danger" size="sm">Delete</Button></DialogClose></>}
-          {...props}
-        >
-          <p className="text-body text-text-secondary">Orbit Pay</p>
-        </Dialog>
-      </div>
-    );
+    if (props.title !== undefined && props.title !== null)
+      return (
+        <div data-slot="dialog-overlay" className={caseOverlay}>
+          <Dialog
+            inline
+            defaultOpen
+            closeLabel="Close"
+            icon={<Trash2 />}
+            description="The URL stays the same."
+            footer={
+              <>
+                <DialogClose asChild>
+                  <Button variant="outline" size="sm">
+                    Cancel
+                  </Button>
+                </DialogClose>
+                <DialogClose asChild>
+                  <Button tone="danger" size="sm">
+                    Delete
+                  </Button>
+                </DialogClose>
+              </>
+            }
+            {...props}
+          >
+            <p className="text-body text-text-secondary">Orbit Pay</p>
+          </Dialog>
+        </div>
+      );
     return (
       <Dialog inline defaultOpen closeLabel="Close" {...props}>
-        <DialogHeader><DialogTitle>Detach from component?</DialogTitle><DialogDescription>This layer stops receiving updates from Button / Primary.</DialogDescription></DialogHeader>
-        <DialogFooter><DialogClose asChild><Button variant="ghost" size="sm">Cancel</Button></DialogClose><Button size="sm">Detach</Button></DialogFooter>
+        <DialogHeader>
+          <DialogTitle>Detach from component?</DialogTitle>
+          <DialogDescription>
+            This layer stops receiving updates from Button / Primary.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="ghost" size="sm">
+              Cancel
+            </Button>
+          </DialogClose>
+          <Button size="sm">Detach</Button>
+        </DialogFooter>
       </Dialog>
     );
   },
@@ -39,8 +79,18 @@ export const fixture: Fixture = defineFixture({
       <div className="grid place-items-center gap-12 rounded-md bg-bg-sunken p-16">
         <Dialog inline defaultOpen size="sm">
           <DialogTitle>Detach from component?</DialogTitle>
-          <DialogDescription>This layer stops receiving updates from Button / Primary. You can reattach it from the history panel.</DialogDescription>
-          <DialogFooter><DialogClose asChild><Button variant="ghost" size="sm">Cancel</Button></DialogClose><Button size="sm">Detach</Button></DialogFooter>
+          <DialogDescription>
+            This layer stops receiving updates from Button / Primary. You can reattach it from the
+            history panel.
+          </DialogDescription>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="ghost" size="sm">
+                Cancel
+              </Button>
+            </DialogClose>
+            <Button size="sm">Detach</Button>
+          </DialogFooter>
         </Dialog>
       </div>
     ),
@@ -49,12 +99,21 @@ export const fixture: Fixture = defineFixture({
       <>
         <div className={stage}>
           <Dialog
-            inline defaultOpen title="Invite people" description="They join Orbit Pay as editors." showClose closeLabel="Close"
+            inline
+            defaultOpen
+            title="Invite people"
+            description="They join Orbit Pay as editors."
+            showClose
+            closeLabel="Close"
             footer={
               <>
-                <Button variant="ghost" size="sm" iconStart={<Link />}>Copy link</Button>
+                <Button variant="ghost" size="sm" iconStart={<Link />}>
+                  Copy link
+                </Button>
                 <span className="flex-1" />
-                <Button variant="outline" size="sm">Cancel</Button>
+                <Button variant="outline" size="sm">
+                  Cancel
+                </Button>
                 <Button size="sm">Send invites</Button>
               </>
             }
@@ -73,8 +132,12 @@ export const fixture: Fixture = defineFixture({
           </Dialog>
         </div>
         <div className="flex flex-wrap items-center gap-8">
-          <Button variant="outline" size="sm" iconStart={<Maximize2 />}>Open modal</Button>
-          <Button variant="outline" size="sm">Open alert dialog</Button>
+          <Button variant="outline" size="sm" iconStart={<Maximize2 />}>
+            Open modal
+          </Button>
+          <Button variant="outline" size="sm">
+            Open alert dialog
+          </Button>
         </div>
       </>
     ),
@@ -82,19 +145,44 @@ export const fixture: Fixture = defineFixture({
     'modal-alert-dialog': () => (
       <div className={stage}>
         <Dialog
-          inline defaultOpen role="alertdialog" size="sm" icon={<Trash2 />}
+          inline
+          defaultOpen
+          role="alertdialog"
+          size="sm"
+          icon={<Trash2 />}
           title="Delete “Lagoon Dark”?"
           description="14 tokens and 3 bindings are removed. You can restore it from history for 30 days."
-          footer={<><DialogClose asChild><Button variant="outline" size="sm">Keep theme</Button></DialogClose><DialogClose asChild><Button tone="danger" size="sm">Delete theme</Button></DialogClose></>}
+          footer={
+            <>
+              <DialogClose asChild>
+                <Button variant="outline" size="sm">
+                  Keep theme
+                </Button>
+              </DialogClose>
+              <DialogClose asChild>
+                <Button tone="danger" size="sm">
+                  Delete theme
+                </Button>
+              </DialogClose>
+            </>
+          }
         />
       </div>
     ),
     // padding steps the inset: compact 10 / 12 / 16, sectioned 12 / 16 / 20.
     padding: () => (
       <div className="grid gap-12 rounded-md bg-bg-sunken p-16">
-        {(['sm', 'md', 'lg'] as const).map(padding => (
-          <Dialog key={padding} inline defaultOpen padding={padding} size="sm" title={`Padding ${padding}`} description="The inset of the header, body and footer."
-            footer={<Button size="sm">Apply</Button>}>
+        {(['sm', 'md', 'lg'] as const).map((padding) => (
+          <Dialog
+            key={padding}
+            inline
+            defaultOpen
+            padding={padding}
+            size="sm"
+            title={`Padding ${padding}`}
+            description="The inset of the header, body and footer."
+            footer={<Button size="sm">Apply</Button>}
+          >
             <p className="text-body text-text-secondary">Orbit Pay</p>
           </Dialog>
         ))}

@@ -1,5 +1,11 @@
 import { cva } from 'class-variance-authority';
-import { radiusClass, shadowClass, subtleEdgeClass, type Radius, type Shadow } from '../../lib/common-props.ts';
+import {
+  radiusClass,
+  shadowClass,
+  subtleEdgeClass,
+  type Radius,
+  type Shadow,
+} from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
 /** Density of the header and footer. */
@@ -57,27 +63,48 @@ type SidePanelHeaderVariantAxes = { dividers?: boolean; size?: 'xs' | 'sm' | 'md
  * Header row. size steps its height and the title (md = control-2xl 48 / title-sm, the former default). The component passes
  * dividers only once the body has scrolled, so the hairline never doubles a first row's own line at rest.
  */
-export const sidePanelHeaderVariants: VariantFn<SidePanelHeaderVariantAxes> = cva('group/side-panel-header flex flex-none items-center gap-8 border-b px-inset-regular-x transition-colors duration-quick ease-standard', {
-  variants: {
-    dividers: { true: 'border-border-subtle', false: 'border-transparent' },
-    size: { xs: 'min-h-control-lg py-4', sm: 'min-h-control-xl py-6', md: 'min-h-control-2xl py-8', lg: 'min-h-control-2xl py-10' },
+export const sidePanelHeaderVariants: VariantFn<SidePanelHeaderVariantAxes> = cva(
+  'group/side-panel-header flex flex-none items-center gap-8 border-b px-inset-regular-x transition-colors duration-quick ease-standard',
+  {
+    variants: {
+      dividers: { true: 'border-border-subtle', false: 'border-transparent' },
+      size: {
+        xs: 'min-h-control-lg py-4',
+        sm: 'min-h-control-xl py-6',
+        md: 'min-h-control-2xl py-8',
+        lg: 'min-h-control-2xl py-10',
+      },
+    },
+    defaultVariants: { dividers: true, size: 'md' },
   },
-  defaultVariants: { dividers: true, size: 'md' },
-});
+);
 
 type SidePanelTitleVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
-export const sidePanelTitleVariants: VariantFn<SidePanelTitleVariantAxes> = cva('min-w-0 flex-1 truncate font-ui text-text', {
-  variants: { size: { xs: 'text-body font-medium', sm: 'text-body font-medium', md: 'text-title-sm', lg: 'text-title-sm' } },
-  defaultVariants: { size: 'md' },
-});
+export const sidePanelTitleVariants: VariantFn<SidePanelTitleVariantAxes> = cva(
+  'min-w-0 flex-1 truncate font-ui text-text',
+  {
+    variants: {
+      size: {
+        xs: 'text-body font-medium',
+        sm: 'text-body font-medium',
+        md: 'text-title-sm',
+        lg: 'text-title-sm',
+      },
+    },
+    defaultVariants: { size: 'md' },
+  },
+);
 
 type SidePanelFooterVariantAxes = { dividers?: boolean; size?: 'xs' | 'sm' | 'md' | 'lg' };
 
-export const sidePanelFooterVariants: VariantFn<SidePanelFooterVariantAxes> = cva('flex flex-none items-center gap-8 border-t px-inset-regular-x', {
-  variants: {
-    dividers: { true: 'border-border-subtle', false: 'border-transparent' },
-    size: { xs: 'py-6', sm: 'py-8', md: 'py-12', lg: 'py-14' },
+export const sidePanelFooterVariants: VariantFn<SidePanelFooterVariantAxes> = cva(
+  'flex flex-none items-center gap-8 border-t px-inset-regular-x',
+  {
+    variants: {
+      dividers: { true: 'border-border-subtle', false: 'border-transparent' },
+      size: { xs: 'py-6', sm: 'py-8', md: 'py-12', lg: 'py-14' },
+    },
+    defaultVariants: { dividers: true, size: 'md' },
   },
-  defaultVariants: { dividers: true, size: 'md' },
-});
+);

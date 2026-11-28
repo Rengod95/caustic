@@ -48,7 +48,12 @@ export const toggleGroupItem: VariantFn<ToggleGroupItemVariantAxes> = cva(
   {
     variants: {
       // Icon targets at 28px and under press with press-sm, larger ones with press (both 0.98).
-      size: { xs: 'size-control-sm press-sm', sm: 'size-control-md press-sm', md: 'size-control-lg press', lg: 'size-control-xl press' },
+      size: {
+        xs: 'size-control-sm press-sm',
+        sm: 'size-control-md press-sm',
+        md: 'size-control-lg press',
+        lg: 'size-control-xl press',
+      },
     },
     defaultVariants: { size: 'md' },
   },

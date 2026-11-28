@@ -1,7 +1,17 @@
 'use client';
 import { Check } from '../../icons/index.ts';
 import {
-  createContext, useContext, useEffect, useMemo, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type ReactNode, type JSX,
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+  type CSSProperties,
+  type KeyboardEvent,
+  type ReactNode,
+  type JSX,
 } from 'react';
 import { DotOrb, type DotOrbSize, type DotOrbTone } from '../../icons/dot-orb.tsx';
 import { cn } from '../../lib/cn.ts';
@@ -9,11 +19,32 @@ import type { BlockRadius, Gap, Size, Variant } from '../../lib/common-props.ts'
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
 import {
-  timelineBodyVariants, timelineCheckVariants, timelineDetailVariants, timelineDotVariants,
-  timelineIconVariants, timelineItemVariants, timelineListVariants, timelineMarkerBodyVariants, timelineMarkerItemVariants, timelineMarkerSpineVariants,
-  timelineMarkerTimeVariants, timelineMarkerVariants, timelineNodeVariants, timelineQuoteVariants, timelineRowDetailVariants,
-  timelineRowListVariants, timelineRowNodeVariants, timelineRowSpineVariants, timelineRowTimeVariants, timelineRowTitleVariants,
-  timelineRowVariants, timelineSpineVariants, timelineStrongVariants, timelineTimeVariants, timelineTitleVariants, timelineVariants,
+  timelineBodyVariants,
+  timelineCheckVariants,
+  timelineDetailVariants,
+  timelineDotVariants,
+  timelineIconVariants,
+  timelineItemVariants,
+  timelineListVariants,
+  timelineMarkerBodyVariants,
+  timelineMarkerItemVariants,
+  timelineMarkerSpineVariants,
+  timelineMarkerTimeVariants,
+  timelineMarkerVariants,
+  timelineNodeVariants,
+  timelineQuoteVariants,
+  timelineRowDetailVariants,
+  timelineRowListVariants,
+  timelineRowNodeVariants,
+  timelineRowSpineVariants,
+  timelineRowTimeVariants,
+  timelineRowTitleVariants,
+  timelineRowVariants,
+  timelineSpineVariants,
+  timelineStrongVariants,
+  timelineTimeVariants,
+  timelineTitleVariants,
+  timelineVariants,
 } from './timeline.variants.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 
@@ -21,7 +52,14 @@ import { cssVars } from '../../lib/css-vars.ts';
 type TimelineSize = Exclude<Size, 'xl'>;
 
 /** The space between entries in px, by gap token. */
-const GAP_PX: Record<Exclude<Gap, 'auto'>, number> = { none: 0, xs: 4, sm: 8, md: 12, lg: 16, xl: 24 };
+const GAP_PX: Record<Exclude<Gap, 'auto'>, number> = {
+  none: 0,
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
+};
 /** The unset itemGap of each layout, by size: node entries and feed entries step with the size; rows keep a 2px gap. */
 const NODE_GAP: Record<TimelineSize, number> = { xs: 10, sm: 12, md: 14, lg: 16 };
 const MARKER_GAP: Record<TimelineSize, number> = { xs: 12, sm: 14, md: 16, lg: 20 };
@@ -38,7 +76,12 @@ interface Ctx {
   /** False until the list has painted once: entries mounted before that do not rise in. */
   settled: { readonly current: boolean };
 }
-const TimelineContext = createContext<Ctx>({ single: false, value: '', select: () => {}, settled: { current: true } });
+const TimelineContext = createContext<Ctx>({
+  single: false,
+  value: '',
+  select: () => {},
+  settled: { current: true },
+});
 
 export interface TimelineProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
   /** Accessible name of the list. */
@@ -62,25 +105,47 @@ export interface TimelineProps extends Omit<ComponentProps<'div'>, 'defaultValue
 
 /** A history timeline, newest first: checkpoints, revisions or an activity feed on one spine. Compose with TimelineItem. */
 export function Timeline({
-  'aria-label': ariaLabel, selectionMode = 'none', value, defaultValue = '', onValueChange, variant, radius, itemGap, size, className, children, ...props
+  'aria-label': ariaLabel,
+  selectionMode = 'none',
+  value,
+  defaultValue = '',
+  onValueChange,
+  variant,
+  radius,
+  itemGap,
+  size,
+  className,
+  children,
+  ...props
 }: TimelineProps): JSX.Element {
   const single = selectionMode === 'single';
-  const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
+  const [current, setCurrent] = useControllableState({
+    value,
+    defaultValue,
+    onChange: onValueChange,
+  });
   const listRef = useRef<HTMLOListElement>(null);
   const settled = useRef(false);
-  useEffect(() => { settled.current = true; }, []);
+  useEffect(() => {
+    settled.current = true;
+  }, []);
   // Entries that appear or disappear slide their neighbours. Entries without an itemId are not tracked.
   useFlip(listRef, '[data-slot="timeline-item"][data-item-id]:not([data-item-id=""])', 'itemId');
   // Selection follows focus: arrows and Home/End choose the entry they move to.
   const onKeyDown = (e: KeyboardEvent<HTMLOListElement>) => {
     const items = [...(listRef.current?.querySelectorAll<HTMLElement>('[role="option"]') ?? [])];
     if (!items.length) return;
-    const i = items.findIndex(el => el === document.activeElement);
-    const next = e.key === 'ArrowDown' ? items[(i + 1) % items.length]
-      : e.key === 'ArrowUp' ? items[(i - 1 + items.length) % items.length]
-      : e.key === 'Home' ? items[0]
-      : e.key === 'End' ? items[items.length - 1]
-      : undefined;
+    const i = items.findIndex((el) => el === document.activeElement);
+    const next =
+      e.key === 'ArrowDown'
+        ? items[(i + 1) % items.length]
+        : e.key === 'ArrowUp'
+          ? items[(i - 1 + items.length) % items.length]
+          : e.key === 'Home'
+            ? items[0]
+            : e.key === 'End'
+              ? items[items.length - 1]
+              : undefined;
     if (!next) return;
     e.preventDefault();
     next.focus();
@@ -92,11 +157,28 @@ export function Timeline({
   );
   return (
     <TimelineContext.Provider value={ctxValue}>
-      <div data-slot="timeline" data-selection-mode={selectionMode} className={cn(timelineVariants({ radius }), className)} {...props}>
+      <div
+        data-slot="timeline"
+        data-selection-mode={selectionMode}
+        className={cn(timelineVariants({ radius }), className)}
+        {...props}
+      >
         <ol
-          ref={listRef} role={single ? 'listbox' : undefined} aria-label={ariaLabel} data-slot="timeline-list"
-          style={single ? gapVar(itemGap === null || itemGap === undefined || itemGap === 'auto' ? ROW_GAP : GAP_PX[itemGap]) : undefined}
-          className={cn(timelineListVariants(), single && timelineRowListVariants())} onKeyDown={single ? onKeyDown : undefined}
+          ref={listRef}
+          role={single ? 'listbox' : undefined}
+          aria-label={ariaLabel}
+          data-slot="timeline-list"
+          style={
+            single
+              ? gapVar(
+                  itemGap === null || itemGap === undefined || itemGap === 'auto'
+                    ? ROW_GAP
+                    : GAP_PX[itemGap],
+                )
+              : undefined
+          }
+          className={cn(timelineListVariants(), single && timelineRowListVariants())}
+          onKeyDown={single ? onKeyDown : undefined}
         >
           {children}
         </ol>
@@ -138,38 +220,99 @@ function orbToneOf(onFill: boolean): DotOrbTone {
 export function TimelineItem(props: TimelineItemProps): JSX.Element {
   const ctx = useContext(TimelineContext);
   if (ctx.single) return <RowItem {...props} />;
-  if (props.marker !== null && props.marker !== undefined || props.icon !== null && props.icon !== undefined) return <MarkerItem {...props} />;
+  if (
+    (props.marker !== null && props.marker !== undefined) ||
+    (props.icon !== null && props.icon !== undefined)
+  )
+    return <MarkerItem {...props} />;
   return <NodeItem {...props} />;
 }
 
 /** Node layout: node dot, title and detail, trailing time. */
 function NodeItem({
-  itemId, marker: _marker, icon: _icon, title, detail, quote, time, dateTime, running = false, selected: selectedProp, children, className, ...props
+  itemId,
+  marker: _marker,
+  icon: _icon,
+  title,
+  detail,
+  quote,
+  time,
+  dateTime,
+  running = false,
+  selected: selectedProp,
+  children,
+  className,
+  ...props
 }: TimelineItemProps) {
   const ctx = useContext(TimelineContext);
   const variant = ctx.variant ?? 'outline';
   const size = ctx.size ?? 'md';
-  const selected = selectedProp ?? (itemId !== null && itemId !== undefined && ctx.value === itemId);
+  const selected =
+    selectedProp ?? (itemId !== null && itemId !== undefined && ctx.value === itemId);
   const onFill = selected && variant === 'solid';
   // The selected dot is 14 on the medium node and the large node; the rest stay 12 (DotOrb sizes 12, 14, 20).
   const dotSize: DotOrbSize = size === 'lg' || (selected && size === 'md') ? 14 : 12;
   const [rise] = useState(() => ctx.settled.current);
   return (
-    <li data-slot="timeline-item" data-layout="node" data-item-id={itemId} aria-current={selected ? 'true' : undefined} style={gapVar(ctx.itemGap === null || ctx.itemGap === undefined || ctx.itemGap === 'auto' ? NODE_GAP[size] : GAP_PX[ctx.itemGap])} className={cn(timelineItemVariants({ size, rise }), className)} {...props}>
-      <span data-slot="timeline-spine" aria-hidden="true" className={cn(timelineSpineVariants({ size }))} />
-      <span data-slot="timeline-node" aria-hidden="true" className={cn(timelineNodeVariants({ selected, variant, size }))}>
+    <li
+      data-slot="timeline-item"
+      data-layout="node"
+      data-item-id={itemId}
+      aria-current={selected ? 'true' : undefined}
+      style={gapVar(
+        ctx.itemGap === null || ctx.itemGap === undefined || ctx.itemGap === 'auto'
+          ? NODE_GAP[size]
+          : GAP_PX[ctx.itemGap],
+      )}
+      className={cn(timelineItemVariants({ size, rise }), className)}
+      {...props}
+    >
+      <span
+        data-slot="timeline-spine"
+        aria-hidden="true"
+        className={cn(timelineSpineVariants({ size }))}
+      />
+      <span
+        data-slot="timeline-node"
+        aria-hidden="true"
+        className={cn(timelineNodeVariants({ selected, variant, size }))}
+      >
         <span data-slot="timeline-dot" className={cn(timelineDotVariants({ onFill }))}>
-          <DotOrb state={running ? 'working' : 'listening'} tone={orbToneOf(onFill)} kind="progress" size={dotSize} live={running} />
+          <DotOrb
+            state={running ? 'working' : 'listening'}
+            tone={orbToneOf(onFill)}
+            kind="progress"
+            size={dotSize}
+            live={running}
+          />
         </span>
       </span>
       <div data-slot="timeline-body" className={cn(timelineBodyVariants())}>
-        {title !== null && title !== undefined && <b data-slot="timeline-title" className={cn(timelineTitleVariants({ size }))}>{title}</b>}
-        {detail !== null && detail !== undefined && <span data-slot="timeline-detail" className={cn(timelineDetailVariants({ size }))}>{detail}</span>}
+        {title !== null && title !== undefined && (
+          <b data-slot="timeline-title" className={cn(timelineTitleVariants({ size }))}>
+            {title}
+          </b>
+        )}
+        {detail !== null && detail !== undefined && (
+          <span data-slot="timeline-detail" className={cn(timelineDetailVariants({ size }))}>
+            {detail}
+          </span>
+        )}
         {children}
-        {quote !== null && quote !== undefined && <div data-slot="timeline-quote" className={cn(timelineQuoteVariants())}>{quote}</div>}
+        {quote !== null && quote !== undefined && (
+          <div data-slot="timeline-quote" className={cn(timelineQuoteVariants())}>
+            {quote}
+          </div>
+        )}
       </div>
       {time !== null && time !== undefined && (
-        <time data-slot="timeline-time" dateTime={dateTime} className={cn(timelineTimeVariants({ size }))}>{time}</time>
+        <time
+          data-slot="timeline-time"
+          dateTime={dateTime}
+          className={cn(timelineTimeVariants({ size }))}
+        >
+          {time}
+        </time>
       )}
     </li>
   );
@@ -177,8 +320,21 @@ function NodeItem({
 
 /** Row layout (was RevisionHistory): an option of the single-choice listbox; the chosen entry inverts and shows the check. */
 function RowItem({
-  itemId = '', marker: _marker, icon: _icon, title, detail, quote, time, dateTime, running = false,
-  selected: selectedProp, children, className, onClick, onKeyDown, ...props
+  itemId = '',
+  marker: _marker,
+  icon: _icon,
+  title,
+  detail,
+  quote,
+  time,
+  dateTime,
+  running = false,
+  selected: selectedProp,
+  children,
+  className,
+  onClick,
+  onKeyDown,
+  ...props
 }: TimelineItemProps) {
   const ctx = useContext(TimelineContext);
   const variant = ctx.variant ?? 'solid';
@@ -188,54 +344,158 @@ function RowItem({
   const [rise] = useState(() => ctx.settled.current);
   return (
     <li
-      role="option" tabIndex={chosen || !ctx.value ? 0 : -1} aria-selected={chosen} data-slot="timeline-item" data-layout="row" data-item-id={itemId}
+      role="option"
+      tabIndex={chosen || !ctx.value ? 0 : -1}
+      aria-selected={chosen}
+      data-slot="timeline-item"
+      data-layout="row"
+      data-item-id={itemId}
       className={cn(timelineRowVariants({ variant, size, rise }), className)}
-      onClick={e => { onClick?.(e); if (!e.defaultPrevented) ctx.select(itemId); }}
-      onKeyDown={e => { onKeyDown?.(e); if (!e.defaultPrevented && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ctx.select(itemId); } }}
+      onClick={(e) => {
+        onClick?.(e);
+        if (!e.defaultPrevented) ctx.select(itemId);
+      }}
+      onKeyDown={(e) => {
+        onKeyDown?.(e);
+        if (!e.defaultPrevented && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          ctx.select(itemId);
+        }
+      }}
       {...props}
     >
-      <span data-slot="timeline-spine" aria-hidden="true" className={cn(timelineRowSpineVariants())} />
+      <span
+        data-slot="timeline-spine"
+        aria-hidden="true"
+        className={cn(timelineRowSpineVariants())}
+      />
       <span data-slot="timeline-node" aria-hidden="true" className={cn(timelineRowNodeVariants())}>
         <span data-slot="timeline-dot" className={cn(timelineDotVariants())}>
-          <DotOrb state={running ? 'working' : 'listening'} tone={chosen ? 'current' : 'ink'} kind="progress" size={12} live={running} />
+          <DotOrb
+            state={running ? 'working' : 'listening'}
+            tone={chosen ? 'current' : 'ink'}
+            kind="progress"
+            size={12}
+            live={running}
+          />
         </span>
       </span>
       <div data-slot="timeline-body" className="grid min-w-0">
-        {title !== null && title !== undefined && <b data-slot="timeline-title" className={cn(timelineRowTitleVariants({ size }))}>{title}</b>}
-        {detail !== null && detail !== undefined && <span data-slot="timeline-detail" className={cn(timelineRowDetailVariants({ size }))}>{detail}</span>}
+        {title !== null && title !== undefined && (
+          <b data-slot="timeline-title" className={cn(timelineRowTitleVariants({ size }))}>
+            {title}
+          </b>
+        )}
+        {detail !== null && detail !== undefined && (
+          <span data-slot="timeline-detail" className={cn(timelineRowDetailVariants({ size }))}>
+            {detail}
+          </span>
+        )}
         {children}
-        {quote !== null && quote !== undefined && <div data-slot="timeline-quote" className={cn(timelineQuoteVariants())}>{quote}</div>}
+        {quote !== null && quote !== undefined && (
+          <div data-slot="timeline-quote" className={cn(timelineQuoteVariants())}>
+            {quote}
+          </div>
+        )}
       </div>
-      {time !== null && time !== undefined ? <time data-slot="timeline-time" dateTime={dateTime} className={cn(timelineRowTimeVariants({ size }))}>{time}</time> : <span />}
-      <span data-slot="timeline-check" aria-hidden="true" className={cn(timelineCheckVariants())}>{chosen && <Check />}</span>
+      {time !== null && time !== undefined ? (
+        <time
+          data-slot="timeline-time"
+          dateTime={dateTime}
+          className={cn(timelineRowTimeVariants({ size }))}
+        >
+          {time}
+        </time>
+      ) : (
+        <span />
+      )}
+      <span data-slot="timeline-check" aria-hidden="true" className={cn(timelineCheckVariants())}>
+        {chosen && <Check />}
+      </span>
     </li>
   );
 }
 
 /** Marker layout (was ListActivity): an Avatar or an icon disc, the sentence, an optional quote and the time under it. */
 function MarkerItem({
-  itemId, marker, icon, title, detail, quote, time, dateTime, running: _running,
-  selected: selectedProp, children, className, ...props
+  itemId,
+  marker,
+  icon,
+  title,
+  detail,
+  quote,
+  time,
+  dateTime,
+  running: _running,
+  selected: selectedProp,
+  children,
+  className,
+  ...props
 }: TimelineItemProps) {
   const ctx = useContext(TimelineContext);
   const variant = ctx.variant ?? 'soft';
   const size = ctx.size ?? 'md';
-  const selected = selectedProp ?? (itemId !== null && itemId !== undefined && ctx.value === itemId);
+  const selected =
+    selectedProp ?? (itemId !== null && itemId !== undefined && ctx.value === itemId);
   const [rise] = useState(() => ctx.settled.current);
   return (
-    <li data-slot="timeline-item" data-layout="marker" data-item-id={itemId} aria-current={selected ? 'true' : undefined} style={gapVar(ctx.itemGap === null || ctx.itemGap === undefined || ctx.itemGap === 'auto' ? MARKER_GAP[size] : GAP_PX[ctx.itemGap])} className={cn(timelineMarkerItemVariants({ size, rise }), className)} {...props}>
-      <span data-slot="timeline-spine" aria-hidden="true" className={cn(timelineMarkerSpineVariants({ size }))} />
+    <li
+      data-slot="timeline-item"
+      data-layout="marker"
+      data-item-id={itemId}
+      aria-current={selected ? 'true' : undefined}
+      style={gapVar(
+        ctx.itemGap === null || ctx.itemGap === undefined || ctx.itemGap === 'auto'
+          ? MARKER_GAP[size]
+          : GAP_PX[ctx.itemGap],
+      )}
+      className={cn(timelineMarkerItemVariants({ size, rise }), className)}
+      {...props}
+    >
+      <span
+        data-slot="timeline-spine"
+        aria-hidden="true"
+        className={cn(timelineMarkerSpineVariants({ size }))}
+      />
       <span data-slot="timeline-marker" className={cn(timelineMarkerVariants({ size }))}>
-        {marker !== null && marker !== undefined ? marker : (
-          <span data-slot="timeline-icon" aria-hidden="true" className={cn(timelineIconVariants({ variant, size }))}>{icon}</span>
+        {marker !== null && marker !== undefined ? (
+          marker
+        ) : (
+          <span
+            data-slot="timeline-icon"
+            aria-hidden="true"
+            className={cn(timelineIconVariants({ variant, size }))}
+          >
+            {icon}
+          </span>
         )}
       </span>
       <div data-slot="timeline-body" className={cn(timelineMarkerBodyVariants({ size }))}>
-        {title !== null && title !== undefined && <b data-slot="timeline-title" className={cn(timelineTitleVariants({ size }))}>{title}</b>}
-        {detail !== null && detail !== undefined && <span data-slot="timeline-detail" className={cn(timelineDetailVariants({ size }))}>{detail}</span>}
+        {title !== null && title !== undefined && (
+          <b data-slot="timeline-title" className={cn(timelineTitleVariants({ size }))}>
+            {title}
+          </b>
+        )}
+        {detail !== null && detail !== undefined && (
+          <span data-slot="timeline-detail" className={cn(timelineDetailVariants({ size }))}>
+            {detail}
+          </span>
+        )}
         {children}
-        {quote !== null && quote !== undefined && <div data-slot="timeline-quote" className={cn(timelineQuoteVariants())}>{quote}</div>}
-        {time !== null && time !== undefined && <time data-slot="timeline-time" dateTime={dateTime} className={cn(timelineMarkerTimeVariants())}>{time}</time>}
+        {quote !== null && quote !== undefined && (
+          <div data-slot="timeline-quote" className={cn(timelineQuoteVariants())}>
+            {quote}
+          </div>
+        )}
+        {time !== null && time !== undefined && (
+          <time
+            data-slot="timeline-time"
+            dateTime={dateTime}
+            className={cn(timelineMarkerTimeVariants())}
+          >
+            {time}
+          </time>
+        )}
       </div>
     </li>
   );
@@ -243,5 +503,11 @@ function MarkerItem({
 
 /** The actor or the object inside a feed sentence. */
 export function TimelineStrong({ className, ...props }: ComponentProps<'strong'>): JSX.Element {
-  return <strong data-slot="timeline-strong" className={cn(timelineStrongVariants(), className)} {...props} />;
+  return (
+    <strong
+      data-slot="timeline-strong"
+      className={cn(timelineStrongVariants(), className)}
+      {...props}
+    />
+  );
 }

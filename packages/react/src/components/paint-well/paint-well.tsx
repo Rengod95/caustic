@@ -13,9 +13,19 @@ import { hexInputClass, useHexInput } from '../../hooks/use-hex-input.ts';
 import { Input } from '../input/input.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { NumberField } from '../number-field/number-field.tsx';
-import { paintWellAlphaVariants, paintWellMessageVariants, paintWellSwatchVariants, paintWellRowVariants, paintWellTokenVariants, paintWellVariants } from './paint-well.variants.ts';
+import {
+  paintWellAlphaVariants,
+  paintWellMessageVariants,
+  paintWellSwatchVariants,
+  paintWellRowVariants,
+  paintWellTokenVariants,
+  paintWellVariants,
+} from './paint-well.variants.ts';
 
-export interface PaintValue { hex: string; alpha: number }
+export interface PaintValue {
+  hex: string;
+  alpha: number;
+}
 
 /** Every accessible name and the mixed text of the row; no built-in English. */
 export interface PaintWellLabels {
@@ -33,7 +43,11 @@ export interface PaintWellLabels {
 
 export type PaintWellField = 'hex' | 'alpha' | 'well' | 'detach';
 type PaintWellChange = { field: 'hex'; value: string } | { field: 'alpha'; value: number };
-interface PaintWellLimit { min?: number | undefined; max?: number | undefined; step?: number | undefined }
+interface PaintWellLimit {
+  min?: number | undefined;
+  max?: number | undefined;
+  step?: number | undefined;
+}
 
 /** What the owner is told about the text of the hex or alpha field. */
 export interface PaintWellDraft {
@@ -102,20 +116,81 @@ const validHex = (v: string) => /^[0-9a-fA-F]+$/.test(v) && [3, 4, 6, 8].include
 
 /** One solid paint in a row: color well, hex digits and alpha. Bound to a token, hex and alpha become one token chip row with Detach inside. */
 export function PaintWell({
-  value, defaultValue = fallback, token, tokenColor, labels, mixed = false, invalid: invalidProp = false, describedBy, anchor = 'row', detachable = true, tokenLabel, limits, message, disabled = false, commitMode = 'live', readOnly,
-  invalidMessage, onDraftChange, onPreviewChange, onValueChange, onWellClick, onDetach, onFieldFocus, onFieldBlur, onFieldCommit,
-  variant, radius, size, className, ...allProps
+  value,
+  defaultValue = fallback,
+  token,
+  tokenColor,
+  labels,
+  mixed = false,
+  invalid: invalidProp = false,
+  describedBy,
+  anchor = 'row',
+  detachable = true,
+  tokenLabel,
+  limits,
+  message,
+  disabled = false,
+  commitMode = 'live',
+  readOnly,
+  invalidMessage,
+  onDraftChange,
+  onPreviewChange,
+  onValueChange,
+  onWellClick,
+  onDetach,
+  onFieldFocus,
+  onFieldBlur,
+  onFieldCommit,
+  variant,
+  radius,
+  size,
+  className,
+  ...allProps
 }: PaintWellProps): React.JSX.Element {
-  const invalid = invalidProp === true || (typeof invalidProp === 'object' && invalidProp.hex === true);
-  const contract = useFieldContract<PaintWellChange, PaintWellField>({ invalid: typeof invalidProp === 'object' ? invalidProp : undefined, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
+  const invalid =
+    invalidProp === true || (typeof invalidProp === 'object' && invalidProp.hex === true);
+  const contract = useFieldContract<PaintWellChange, PaintWellField>({
+    invalid: typeof invalidProp === 'object' ? invalidProp : undefined,
+    describedBy,
+    onFieldFocus,
+    onFieldBlur,
+    onFieldCommit,
+  });
   // As a Popover anchor the Radix trigger props belong to the well button, not to the row. The Popover also merges a data-state,
   // which the annotation names so that it is taken out of the row props.
-  const { ref: anchorRef, onClick: anchorClick, onKeyDown: anchorKeyDown, onPointerDown: anchorPointerDown, id: anchorId, 'aria-expanded': anchorExpanded, 'aria-haspopup': anchorHaspopup, 'aria-controls': anchorControls, 'data-state': anchorState, ...rest }: typeof allProps & { 'data-state'?: unknown } = allProps;
+  const {
+    ref: anchorRef,
+    onClick: anchorClick,
+    onKeyDown: anchorKeyDown,
+    onPointerDown: anchorPointerDown,
+    id: anchorId,
+    'aria-expanded': anchorExpanded,
+    'aria-haspopup': anchorHaspopup,
+    'aria-controls': anchorControls,
+    'data-state': anchorState,
+    ...rest
+  }: typeof allProps & { 'data-state'?: unknown } = allProps;
   // The well is a button, so the trigger's click is typed for any HTMLElement rather than the row's div.
   const wellClick: React.MouseEventHandler<HTMLElement> | undefined = anchorClick;
   const props = anchor === 'well' ? rest : allProps;
-  const wellProps = anchor === 'well' ? { ref: anchorRef, id: anchorId, onKeyDown: anchorKeyDown, onPointerDown: anchorPointerDown, 'aria-expanded': anchorExpanded, 'aria-haspopup': anchorHaspopup, 'aria-controls': anchorControls, 'data-state': anchorState } : {};
-  const [paint, setPaint] = useControllableState<PaintValue>({ value, defaultValue, onChange: v => onValueChange?.(v) });
+  const wellProps =
+    anchor === 'well'
+      ? {
+          ref: anchorRef,
+          id: anchorId,
+          onKeyDown: anchorKeyDown,
+          onPointerDown: anchorPointerDown,
+          'aria-expanded': anchorExpanded,
+          'aria-haspopup': anchorHaspopup,
+          'aria-controls': anchorControls,
+          'data-state': anchorState,
+        }
+      : {};
+  const [paint, setPaint] = useControllableState<PaintValue>({
+    value,
+    defaultValue,
+    onChange: (v) => onValueChange?.(v),
+  });
   const messageId = useId();
   // The last usable hex, kept while the draft is invalid. It is set during render (not in an effect), so this render already shows it.
   const [lastValid, setLastValid] = useState(fallback.hex);
@@ -123,65 +198,125 @@ export function PaintWell({
   const shownHex = validHex(paint.hex) ? paint.hex : lastValid;
   if (shownHex !== lastValid) setLastValid(shownHex);
   const bound = token !== null && token !== undefined;
-  const isMixed = (k: 'hex' | 'alpha' | 'well') => (typeof mixed === 'object' ? mixed[k] === true : mixed);
-  const isDisabled = (k: PaintWellField) => (typeof disabled === 'object' ? disabled[k] === true : disabled);
+  const isMixed = (k: 'hex' | 'alpha' | 'well') =>
+    typeof mixed === 'object' ? mixed[k] === true : mixed;
+  const isDisabled = (k: PaintWellField) =>
+    typeof disabled === 'object' ? disabled[k] === true : disabled;
   const isReadOnly = (k: PaintWellField) => readOnly?.[k] === true;
   const wellMixed = isMixed('well');
   const solid = `#${shownHex}`;
   const translucent = !bound && !wellMixed && paint.alpha < 100;
-  const wellColor = bound ? tokenColor : translucent ? `color-mix(in oklab, ${solid} ${paint.alpha}%, transparent)` : solid;
+  const wellColor = bound
+    ? tokenColor
+    : translucent
+      ? `color-mix(in oklab, ${solid} ${paint.alpha}%, transparent)`
+      : solid;
   const hexBad = invalid || contract.isInvalid('hex');
-  const draftInvalid = commitMode === 'release' && hexInvalid && invalidMessage !== null && invalidMessage !== undefined && invalidMessage !== false;
+  const draftInvalid =
+    commitMode === 'release' &&
+    hexInvalid &&
+    invalidMessage !== null &&
+    invalidMessage !== undefined &&
+    invalidMessage !== false;
   const ownerInvalid = hexBad && message !== null && message !== undefined && message !== false;
   const shownMessage = ownerInvalid ? message : draftInvalid ? invalidMessage : null;
   const hasMessage = shownMessage !== null && shownMessage !== undefined;
   const wellInert = isDisabled('well') || isReadOnly('well');
   const hexField = useHexInput({
-    value: paint.hex, mixed: isMixed('hex'), invalid: hexBad, disabled: isDisabled('hex'), readOnly: isReadOnly('hex'), commitMode,
-    onDraftChange: d => {
+    value: paint.hex,
+    mixed: isMixed('hex'),
+    invalid: hexBad,
+    disabled: isDisabled('hex'),
+    readOnly: isReadOnly('hex'),
+    commitMode,
+    onDraftChange: (d) => {
       contract.draft('hex', d);
       setHexInvalid(d.error !== null);
-      onDraftChange?.({ field: 'hex', text: d.text, value: d.value, error: d.error, dirty: d.dirty });
+      onDraftChange?.({
+        field: 'hex',
+        text: d.text,
+        value: d.value,
+        error: d.error,
+        dirty: d.dirty,
+      });
     },
-    onValueChange: hex => { contract.commit('hex', { field: 'hex', value: hex }, () => setPaint({ ...paint, hex })); },
+    onValueChange: (hex) => {
+      contract.commit('hex', { field: 'hex', value: hex }, () => setPaint({ ...paint, hex }));
+    },
   });
   return (
     <div
-      data-slot="paint-well" data-bound={bound || undefined} data-mixed={isMixed('hex') || isMixed('alpha') || wellMixed || undefined}
-      data-invalid={hexBad || contract.isInvalid('alpha') || (commitMode === 'release' && hexInvalid) || undefined} className={cn(paintWellVariants({ variant, radius }), className)} {...props}
+      data-slot="paint-well"
+      data-bound={bound || undefined}
+      data-mixed={isMixed('hex') || isMixed('alpha') || wellMixed || undefined}
+      data-invalid={
+        hexBad ||
+        contract.isInvalid('alpha') ||
+        (commitMode === 'release' && hexInvalid) ||
+        undefined
+      }
+      className={cn(paintWellVariants({ variant, radius }), className)}
+      {...props}
     >
       <div data-slot="paint-well-row" className={paintWellRowVariants({ size })}>
         <div
-          data-slot="paint-well-well" aria-busy={isReadOnly('well') || undefined} data-disabled={isDisabled('well') || undefined} data-readonly={isReadOnly('well') || undefined}
+          data-slot="paint-well-well"
+          aria-busy={isReadOnly('well') || undefined}
+          data-disabled={isDisabled('well') || undefined}
+          data-readonly={isReadOnly('well') || undefined}
           {...contract.wrapAttrs('well')}
           className="flex data-[disabled]:pointer-events-none"
         >
           <ColorWell
-            aria-label={labels.well} className={paintWellSwatchVariants({ size })}
-            aria-disabled={isDisabled('well') || undefined} aria-busy={isReadOnly('well') || undefined}
+            aria-label={labels.well}
+            className={paintWellSwatchVariants({ size })}
+            aria-disabled={isDisabled('well') || undefined}
+            aria-busy={isReadOnly('well') || undefined}
             color={wellMixed ? null : wellColor}
             {...wellProps}
-            onClick={(e: React.MouseEvent<HTMLButtonElement>) => { if (!wellInert) { wellClick?.(e); onWellClick?.(); } }}
+            onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
+              if (!wellInert) {
+                wellClick?.(e);
+                onWellClick?.();
+              }
+            }}
           />
         </div>
         {bound ? (
           <div
-            data-slot="paint-well-token" role="group" aria-label={labels.hex} aria-describedby={hasMessage ? messageId : contract.describedBy('hex')}
-            aria-busy={isReadOnly('hex') || undefined} data-readonly={isReadOnly('hex') || undefined} data-disabled={isDisabled('hex') || undefined}
+            data-slot="paint-well-token"
+            role="group"
+            aria-label={labels.hex}
+            aria-describedby={hasMessage ? messageId : contract.describedBy('hex')}
+            aria-busy={isReadOnly('hex') || undefined}
+            data-readonly={isReadOnly('hex') || undefined}
+            data-disabled={isDisabled('hex') || undefined}
             className={paintWellTokenVariants()}
           >
             <Badge
-              variant="ghost" size={size === 'xs' ? 'xs' : size === 'sm' ? 'sm' : 'md'} icon={<Link2 />}
+              variant="ghost"
+              size={size === 'xs' ? 'xs' : size === 'sm' ? 'sm' : 'md'}
+              icon={<Link2 />}
               className="min-w-0 shrink text-text [&_[data-slot=badge-icon]]:text-text [&_[data-slot=badge-label]]:truncate"
             >
               {tokenLabel ?? token}
             </Badge>
             {detachable ? (
-              <div data-slot="paint-well-detach" aria-busy={isReadOnly('detach') || undefined} data-readonly={isReadOnly('detach') || undefined} className="ml-auto inline-flex shrink-0">
+              <div
+                data-slot="paint-well-detach"
+                aria-busy={isReadOnly('detach') || undefined}
+                data-readonly={isReadOnly('detach') || undefined}
+                className="ml-auto inline-flex shrink-0"
+              >
                 <IconButton
-                  label={labels.detach} size={size === 'lg' ? 'sm' : 'xs'} disabled={isDisabled('detach')}
-                  aria-busy={isReadOnly('detach') || undefined} data-readonly={isReadOnly('detach') || undefined}
-                  onClick={() => { if (!isReadOnly('detach')) onDetach?.(); }}
+                  label={labels.detach}
+                  size={size === 'lg' ? 'sm' : 'xs'}
+                  disabled={isDisabled('detach')}
+                  aria-busy={isReadOnly('detach') || undefined}
+                  data-readonly={isReadOnly('detach') || undefined}
+                  onClick={() => {
+                    if (!isReadOnly('detach')) onDetach?.();
+                  }}
                 >
                   <Unlink />
                 </IconButton>
@@ -190,35 +325,89 @@ export function PaintWell({
           </div>
         ) : (
           <>
-          <div data-slot="paint-well-hex" aria-busy={isReadOnly('hex') || undefined} data-readonly={isReadOnly('hex') || undefined} {...contract.wrapAttrs('hex')} className="min-w-0">
-            <Input
-              aria-label={labels.hex} {...defined({ size })} variant="outline" prefix="#" className={hexInputClass} invalid={hexField.invalid}
-              disabled={isDisabled('hex')}
-              placeholder={isMixed('hex') ? labels.mixed : undefined}
-              aria-describedby={hasMessage ? messageId : contract.describedBy('hex')}
-              data-field="hex" data-dirty={contract.isDirty('hex') || undefined}
-              {...hexField.inputProps}
-              onFocus={() => { if (!isReadOnly('hex') && !isDisabled('hex')) contract.focus('hex'); }}
-              onBlur={() => { hexField.inputProps.onBlur(); if (!isReadOnly('hex') && !isDisabled('hex')) contract.blur('hex'); }}
-            />
-          </div>
-          <div data-slot="paint-well-alpha" aria-busy={isReadOnly('alpha') || undefined} data-readonly={isReadOnly('alpha') || undefined} {...contract.wrapAttrs('alpha')} className={paintWellAlphaVariants({ size })}>
-            <NumberField
-              aria-label={labels.alpha} size={size} variant="outline" suffix="%" min={0} max={100} placeholder={labels.mixed}
-              disabled={isDisabled('alpha')} readOnly={isReadOnly('alpha')} commitMode={commitMode}
-              {...limits?.alpha}
-              {...contract.inputProps('alpha', isReadOnly('alpha') || isDisabled('alpha'))}
-              aria-describedby={contract.describedBy('alpha')}
-              invalid={contract.isInvalid('alpha') || (typeof invalidProp === 'object' && invalidProp.alpha === true)}
-              value={isMixed('alpha') ? null : paint.alpha} onValueChange={alpha => { contract.commit('alpha', { field: 'alpha', value: alpha }, () => setPaint({ ...paint, alpha })); }}
-              onDraftChange={d => { contract.draft('alpha', d); onDraftChange?.({ field: 'alpha', text: d.text, value: d.value, error: d.error, dirty: d.dirty }); }}
-              onPreviewChange={v => onPreviewChange?.(v === null ? null : { hex: paint.hex, alpha: v })}
-            />
-          </div>
+            <div
+              data-slot="paint-well-hex"
+              aria-busy={isReadOnly('hex') || undefined}
+              data-readonly={isReadOnly('hex') || undefined}
+              {...contract.wrapAttrs('hex')}
+              className="min-w-0"
+            >
+              <Input
+                aria-label={labels.hex}
+                {...defined({ size })}
+                variant="outline"
+                prefix="#"
+                className={hexInputClass}
+                invalid={hexField.invalid}
+                disabled={isDisabled('hex')}
+                placeholder={isMixed('hex') ? labels.mixed : undefined}
+                aria-describedby={hasMessage ? messageId : contract.describedBy('hex')}
+                data-field="hex"
+                data-dirty={contract.isDirty('hex') || undefined}
+                {...hexField.inputProps}
+                onFocus={() => {
+                  if (!isReadOnly('hex') && !isDisabled('hex')) contract.focus('hex');
+                }}
+                onBlur={() => {
+                  hexField.inputProps.onBlur();
+                  if (!isReadOnly('hex') && !isDisabled('hex')) contract.blur('hex');
+                }}
+              />
+            </div>
+            <div
+              data-slot="paint-well-alpha"
+              aria-busy={isReadOnly('alpha') || undefined}
+              data-readonly={isReadOnly('alpha') || undefined}
+              {...contract.wrapAttrs('alpha')}
+              className={paintWellAlphaVariants({ size })}
+            >
+              <NumberField
+                aria-label={labels.alpha}
+                size={size}
+                variant="outline"
+                suffix="%"
+                min={0}
+                max={100}
+                placeholder={labels.mixed}
+                disabled={isDisabled('alpha')}
+                readOnly={isReadOnly('alpha')}
+                commitMode={commitMode}
+                {...limits?.alpha}
+                {...contract.inputProps('alpha', isReadOnly('alpha') || isDisabled('alpha'))}
+                aria-describedby={contract.describedBy('alpha')}
+                invalid={
+                  contract.isInvalid('alpha') ||
+                  (typeof invalidProp === 'object' && invalidProp.alpha === true)
+                }
+                value={isMixed('alpha') ? null : paint.alpha}
+                onValueChange={(alpha) => {
+                  contract.commit('alpha', { field: 'alpha', value: alpha }, () =>
+                    setPaint({ ...paint, alpha }),
+                  );
+                }}
+                onDraftChange={(d) => {
+                  contract.draft('alpha', d);
+                  onDraftChange?.({
+                    field: 'alpha',
+                    text: d.text,
+                    value: d.value,
+                    error: d.error,
+                    dirty: d.dirty,
+                  });
+                }}
+                onPreviewChange={(v) =>
+                  onPreviewChange?.(v === null ? null : { hex: paint.hex, alpha: v })
+                }
+              />
+            </div>
           </>
         )}
       </div>
-      {hasMessage ? <span data-slot="paint-well-message" id={messageId} className={paintWellMessageVariants()}>{shownMessage}</span> : null}
+      {hasMessage ? (
+        <span data-slot="paint-well-message" id={messageId} className={paintWellMessageVariants()}>
+          {shownMessage}
+        </span>
+      ) : null}
     </div>
   );
 }

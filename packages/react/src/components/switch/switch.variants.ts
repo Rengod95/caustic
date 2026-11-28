@@ -23,28 +23,39 @@ export const switchVariants: VariantFn<SwitchVariantAxes> = cva(
   {
     variants: {
       tone: {
-        neutral: '[--tone-solid:var(--cs-color-surface-inverse)] [--thumb-on:var(--cs-color-text-inverse)] [--tone-soft:var(--cs-color-surface-muted)] [--tone-edge:var(--cs-color-border-strong)]',
-        success: '[--tone-solid:var(--cs-color-success-solid)] [--thumb-on:var(--cs-color-control-thumb)] [--tone-soft:var(--cs-color-success-wash)] [--tone-edge:var(--cs-color-success-edge)]',
-        warning: '[--tone-solid:var(--cs-color-warning-solid)] [--thumb-on:var(--cs-color-control-thumb)] [--tone-soft:var(--cs-color-warning-wash)] [--tone-edge:var(--cs-color-warning-edge)]',
-        danger: '[--tone-solid:var(--cs-color-danger-solid)] [--thumb-on:var(--cs-color-control-thumb)] [--tone-soft:var(--cs-color-danger-wash)] [--tone-edge:var(--cs-color-danger-edge)]',
+        neutral:
+          '[--tone-solid:var(--cs-color-surface-inverse)] [--thumb-on:var(--cs-color-text-inverse)] [--tone-soft:var(--cs-color-surface-muted)] [--tone-edge:var(--cs-color-border-strong)]',
+        success:
+          '[--tone-solid:var(--cs-color-success-solid)] [--thumb-on:var(--cs-color-control-thumb)] [--tone-soft:var(--cs-color-success-wash)] [--tone-edge:var(--cs-color-success-edge)]',
+        warning:
+          '[--tone-solid:var(--cs-color-warning-solid)] [--thumb-on:var(--cs-color-control-thumb)] [--tone-soft:var(--cs-color-warning-wash)] [--tone-edge:var(--cs-color-warning-edge)]',
+        danger:
+          '[--tone-solid:var(--cs-color-danger-solid)] [--thumb-on:var(--cs-color-control-thumb)] [--tone-soft:var(--cs-color-danger-wash)] [--tone-edge:var(--cs-color-danger-edge)]',
         info: '[--tone-solid:var(--cs-color-info-solid)] [--thumb-on:var(--cs-color-control-thumb)] [--tone-soft:var(--cs-color-info-wash)] [--tone-edge:var(--cs-color-info-edge)]',
       },
       variant: {
         solid: 'data-[state=checked]:bg-(--tone-solid)',
-        subtle: 'bg-track-off inset-ring inset-ring-border-strong data-[state=checked]:bg-(--tone-soft) data-[state=checked]:inset-ring-0 disabled:inset-ring-0',
-        outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] data-[state=checked]:bg-transparent data-[state=checked]:shadow-[inset_0_0_0_1px_var(--tone-edge)]',
+        subtle:
+          'bg-track-off inset-ring inset-ring-border-strong data-[state=checked]:bg-(--tone-soft) data-[state=checked]:inset-ring-0 disabled:inset-ring-0',
+        outline:
+          'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] data-[state=checked]:bg-transparent data-[state=checked]:shadow-[inset_0_0_0_1px_var(--tone-edge)]',
       },
       // Four tracks: xs 28 × 16, sm 34 × 20, md 40 × 24 (default), lg 48 × 28. Capsule thumb inset 2px.
       size: {
-        xs: 'h-switch-xs-h w-switch-xs-w', sm: 'h-switch-sm-h w-switch-sm-w',
-        md: 'h-switch-md-h w-switch-md-w', lg: 'h-switch-lg-h w-switch-lg-w',
+        xs: 'h-switch-xs-h w-switch-xs-w',
+        sm: 'h-switch-sm-h w-switch-sm-w',
+        md: 'h-switch-md-h w-switch-md-w',
+        lg: 'h-switch-lg-h w-switch-lg-w',
       },
     },
     defaultVariants: { tone: 'neutral', variant: 'solid', size: 'md' },
   },
 );
 
-type SwitchThumbVariantAxes = { variant?: 'solid' | 'subtle' | 'outline'; size?: 'xs' | 'sm' | 'md' | 'lg' };
+type SwitchThumbVariantAxes = {
+  variant?: 'solid' | 'subtle' | 'outline';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+};
 
 // The thumb is a capsule, wider than tall: 24 × 20 at md, 20 × 16 at sm, inset 2px. It travels 12px when on at md,
 // and while held it widens to 30px toward the centre (a static :active width).

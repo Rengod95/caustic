@@ -34,7 +34,8 @@ export const tagInputVariants: VariantFn<TagInputVariantAxes> = cva(
     variants: {
       variant: {
         outline: fieldFaceVarClass.outline,
-        subtle: 'bg-(--field-fill) inset-ring inset-ring-(color:--field-edge) focus-within:shadow-focus',
+        subtle:
+          'bg-(--field-fill) inset-ring inset-ring-(color:--field-edge) focus-within:shadow-focus',
         soft: fieldFaceVarClass.soft,
       },
       // The block padding of sm and md is a token (tag-input-pad-*), so the row fits the 36 / 40 field height.

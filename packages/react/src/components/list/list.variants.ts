@@ -6,10 +6,14 @@ import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 export const listGroupVariants: StaticVariantFn = cva('grid w-full gap-6');
 
 /** Caption above a list, outside the surface. */
-export const listGroupHeadingVariants: StaticVariantFn = cva('px-14 font-ui text-caption font-medium uppercase text-text-tertiary');
+export const listGroupHeadingVariants: StaticVariantFn = cva(
+  'px-14 font-ui text-caption font-medium uppercase text-text-tertiary',
+);
 
 /** Note below a list, outside the surface. */
-export const listGroupFooterVariants: StaticVariantFn = cva('px-14 pb-2 font-ui text-small text-text-tertiary');
+export const listGroupFooterVariants: StaticVariantFn = cva(
+  'px-14 pb-2 font-ui text-small text-text-tertiary',
+);
 
 type ListVariantAxes = {
   variant?: 'subtle' | 'soft' | 'outline' | 'ghost' | 'grouped' | 'opaque';
@@ -45,7 +49,8 @@ export const listVariants: VariantFn<ListVariantAxes> = cva(
         opaque: 'overflow-hidden',
         subtle: `bg-surface-muted shadow-none [--list-edge:transparent] ${subtleEdgeClass.neutral}`,
         soft: 'bg-surface-muted shadow-none [--list-edge:transparent]',
-        outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)] [--list-edge:transparent]',
+        outline:
+          'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)] [--list-edge:transparent]',
         ghost: 'bg-transparent shadow-none [--list-edge:transparent]',
       },
       radius: radiusClass,
@@ -58,7 +63,13 @@ type ListDividersVariantAxes = { dividers?: boolean };
 
 /** dividers={false}: no separator between rows (the top-edge pseudo-element, or the opaque border-top) and each row takes lg corners so its hover fill reads as a pill. */
 export const listDividersVariants: VariantFn<ListDividersVariantAxes> = cva('', {
-  variants: { dividers: { true: '', false: '[&_[data-slot=list-row]]:rounded-md [&_[data-slot=list-row]]:border-t-0 [&_[data-slot=list-row]]:before:hidden' } },
+  variants: {
+    dividers: {
+      true: '',
+      false:
+        '[&_[data-slot=list-row]]:rounded-md [&_[data-slot=list-row]]:border-t-0 [&_[data-slot=list-row]]:before:hidden',
+    },
+  },
   defaultVariants: { dividers: true },
 });
 
@@ -66,7 +77,9 @@ type ListOpaqueVariantAxes = { rowSize?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /** The opaque surface steps its type with the list size (md = ui-dense, the former AppendList). */
 export const listOpaqueVariants: VariantFn<ListOpaqueVariantAxes> = cva('', {
-  variants: { rowSize: { xs: 'text-caption', sm: 'text-small font-medium', md: 'text-body', lg: 'text-body' } },
+  variants: {
+    rowSize: { xs: 'text-caption', sm: 'text-small font-medium', md: 'text-body', lg: 'text-body' },
+  },
   defaultVariants: { rowSize: 'md' },
 });
 
@@ -81,28 +94,36 @@ type ListHeadingVariantAxes = {
  *  sides (its fill would cover the inset hairline) and inherits the top corners. opaque: the collection title row (the
  *  former AppendList heading), semibold primary, no hairline (the first row draws its own top edge). band (headingBand,
  *  default off): the heading sits on a bg.inset strip so it reads apart from the first row. */
-export const listHeadingVariants: VariantFn<ListHeadingVariantAxes> = cva('flex items-center justify-between font-ui', {
-  variants: {
-    surface: {
-      grouped: [
-        'sticky top-0 z-10 rounded-t-[inherit] bg-inherit px-14 pb-8 pt-12 text-caption font-medium uppercase text-text-tertiary',
-        'shadow-[inset_0_-1px_0_var(--cs-color-border-subtle),inset_0_1px_0_var(--list-edge,transparent),inset_1px_0_0_var(--list-edge,transparent),inset_-1px_0_0_var(--list-edge,transparent)]',
-      ],
-      opaque: 'px-12 font-semibold text-text',
+export const listHeadingVariants: VariantFn<ListHeadingVariantAxes> = cva(
+  'flex items-center justify-between font-ui',
+  {
+    variants: {
+      surface: {
+        grouped: [
+          'sticky top-0 z-10 rounded-t-[inherit] bg-inherit px-14 pb-8 pt-12 text-caption font-medium uppercase text-text-tertiary',
+          'shadow-[inset_0_-1px_0_var(--cs-color-border-subtle),inset_0_1px_0_var(--list-edge,transparent),inset_1px_0_0_var(--list-edge,transparent),inset_-1px_0_0_var(--list-edge,transparent)]',
+        ],
+        opaque: 'px-12 font-semibold text-text',
+      },
+      rowSize: { xs: '', sm: '', md: '', lg: '' },
+      band: { true: 'rounded-t-[inherit] bg-bg-sunken', false: '' },
     },
-    rowSize: { xs: '', sm: '', md: '', lg: '' },
-    band: { true: 'rounded-t-[inherit] bg-bg-sunken', false: '' },
+    compoundVariants: [
+      { surface: 'opaque', rowSize: 'xs', className: 'py-6 text-caption' },
+      { surface: 'opaque', rowSize: 'sm', className: 'py-8 text-small font-medium' },
+      { surface: 'opaque', rowSize: 'md', className: 'py-10 text-body' },
+      { surface: 'opaque', rowSize: 'lg', className: 'py-12 text-body' },
+      // The opaque band's fill would cover the inset hairline: it redraws the edge on its top and sides.
+      {
+        surface: 'opaque',
+        band: true,
+        className:
+          'shadow-[inset_0_1px_0_var(--list-edge,transparent),inset_1px_0_0_var(--list-edge,transparent),inset_-1px_0_0_var(--list-edge,transparent)]',
+      },
+    ],
+    defaultVariants: { surface: 'grouped', rowSize: 'md', band: false },
   },
-  compoundVariants: [
-    { surface: 'opaque', rowSize: 'xs', className: 'py-6 text-caption' },
-    { surface: 'opaque', rowSize: 'sm', className: 'py-8 text-small font-medium' },
-    { surface: 'opaque', rowSize: 'md', className: 'py-10 text-body' },
-    { surface: 'opaque', rowSize: 'lg', className: 'py-12 text-body' },
-    // The opaque band's fill would cover the inset hairline: it redraws the edge on its top and sides.
-    { surface: 'opaque', band: true, className: 'shadow-[inset_0_1px_0_var(--list-edge,transparent),inset_1px_0_0_var(--list-edge,transparent),inset_-1px_0_0_var(--list-edge,transparent)]' },
-  ],
-  defaultVariants: { surface: 'grouped', rowSize: 'md', band: false },
-});
+);
 
 /** The heading text; truncates so a long title never pushes the end content out. */
 export const listHeadingTitleVariants: StaticVariantFn = cva('min-w-0 truncate');
@@ -187,10 +208,20 @@ export const listRowVariants: VariantFn<ListRowVariantAxes> = cva(
 type ListRowBoxVariantAxes = { rowSize?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /** The row box: flex, 12 gap, 14 / 8 padding, minimum height by size. On the li, or on the sliding body of a swipe row. */
-export const listRowBoxVariants: VariantFn<ListRowBoxVariantAxes> = cva('flex items-center gap-12 px-14 py-8', {
-  variants: { rowSize: { xs: 'min-h-row-xl', sm: 'min-h-control-2xl', md: 'min-h-list-row', lg: 'min-h-64' } },
-  defaultVariants: { rowSize: 'md' },
-});
+export const listRowBoxVariants: VariantFn<ListRowBoxVariantAxes> = cva(
+  'flex items-center gap-12 px-14 py-8',
+  {
+    variants: {
+      rowSize: {
+        xs: 'min-h-row-xl',
+        sm: 'min-h-control-2xl',
+        md: 'min-h-list-row',
+        lg: 'min-h-64',
+      },
+    },
+    defaultVariants: { rowSize: 'md' },
+  },
+);
 
 /**
  * The sliding body of a swipe row (rowActions swipe, the former ListActions): opaque so the tray is hidden behind it,
@@ -208,7 +239,12 @@ export const listOpaqueRowVariants: VariantFn<ListOpaqueRowVariantAxes> = cva(
   'relative grid grid-cols-[auto_1fr_auto] items-center gap-8 border-t border-border-subtle px-12 text-text transition-[background-color] duration-quick ease-standard hover:bg-fill-hover data-[state=closed]:pointer-events-none',
   {
     variants: {
-      rowSize: { xs: 'py-4 text-caption', sm: 'py-4 text-small font-medium', md: 'py-6 text-body', lg: 'py-8 text-body' },
+      rowSize: {
+        xs: 'py-4 text-caption',
+        sm: 'py-4 text-small font-medium',
+        md: 'py-6 text-body',
+        lg: 'py-8 text-body',
+      },
       enter: { true: '', false: '' },
     },
     defaultVariants: { rowSize: 'md', enter: false },
@@ -216,14 +252,18 @@ export const listOpaqueRowVariants: VariantFn<ListOpaqueRowVariantAxes> = cva(
 );
 
 /** Opaque row glyph: 14px, decorative, tertiary text colour. */
-export const listGlyphVariants: StaticVariantFn = cva('inline-flex size-icon-sm flex-none items-center justify-center text-text-tertiary [&_svg]:size-full');
+export const listGlyphVariants: StaticVariantFn = cva(
+  'inline-flex size-icon-sm flex-none items-center justify-center text-text-tertiary [&_svg]:size-full',
+);
 
 /** Opaque row text: the name followed by the muted detail on one line. */
 export const listInlineTextVariants: StaticVariantFn = cva('min-w-0 truncate');
 export const listInlineDescriptionVariants: StaticVariantFn = cva('text-text-tertiary');
 export const listInlineEndVariants: StaticVariantFn = cva('inline-flex items-center');
 
-type ListLeadVariantAxes = { lead?: 'none' | 'tile' | 'avatar' | 'thumb' | 'check' | 'grip' | 'grip-index' };
+type ListLeadVariantAxes = {
+  lead?: 'none' | 'tile' | 'avatar' | 'thumb' | 'check' | 'grip' | 'grip-index';
+};
 
 /** Leading width per kind, for a row outside a List (inside one, the list's widest leading wins). */
 export const listLeadVariants: VariantFn<ListLeadVariantAxes> = cva('', {
@@ -256,8 +296,11 @@ export const listTileVariants: VariantFn<ListTileVariantAxes> = cva(
   {
     variants: {
       tint: {
-        coral: 'bg-category-coral text-category-coral-ink', iris: 'bg-category-blue text-category-blue-ink', mint: 'bg-category-green text-category-green-ink',
-        amber: 'bg-category-yellow text-category-yellow-ink', slate: 'bg-text-tertiary text-text-inverse',
+        coral: 'bg-category-coral text-category-coral-ink',
+        iris: 'bg-category-blue text-category-blue-ink',
+        mint: 'bg-category-green text-category-green-ink',
+        amber: 'bg-category-yellow text-category-yellow-ink',
+        slate: 'bg-text-tertiary text-text-inverse',
       },
     },
     defaultVariants: { tint: 'iris' },
@@ -278,24 +321,36 @@ type ListTitleVariantAxes = { off?: boolean };
 
 /** Title > value > meta: the title is ui-md medium, the value and the end cluster drop to ui-sm. A disabled
  *  choice drops to disabled.text. */
-export const listTitleVariants: VariantFn<ListTitleVariantAxes> = cva('truncate text-body font-medium', {
-  variants: { off: { true: 'text-text-disabled', false: 'text-text' } },
-  defaultVariants: { off: false },
-});
+export const listTitleVariants: VariantFn<ListTitleVariantAxes> = cva(
+  'truncate text-body font-medium',
+  {
+    variants: { off: { true: 'text-text-disabled', false: 'text-text' } },
+    defaultVariants: { off: false },
+  },
+);
 
 type ListDescriptionVariantAxes = { off?: boolean };
 
-export const listDescriptionVariants: VariantFn<ListDescriptionVariantAxes> = cva('truncate text-small font-normal', {
-  variants: { off: { true: 'text-text-disabled', false: 'text-text-tertiary' } },
-  defaultVariants: { off: false },
-});
+export const listDescriptionVariants: VariantFn<ListDescriptionVariantAxes> = cva(
+  'truncate text-small font-normal',
+  {
+    variants: { off: { true: 'text-text-disabled', false: 'text-text-tertiary' } },
+    defaultVariants: { off: false },
+  },
+);
 
-export const listValueVariants: StaticVariantFn = cva('whitespace-nowrap text-small font-medium text-text-tertiary');
+export const listValueVariants: StaticVariantFn = cva(
+  'whitespace-nowrap text-small font-medium text-text-tertiary',
+);
 
 /** Trailing cluster; relative so it paints above the stretched trigger. */
-export const listEndVariants: StaticVariantFn = cva('relative flex flex-none items-center gap-6 whitespace-nowrap text-small font-medium text-text-tertiary');
+export const listEndVariants: StaticVariantFn = cva(
+  'relative flex flex-none items-center gap-6 whitespace-nowrap text-small font-medium text-text-tertiary',
+);
 
-export const listChevronVariants: StaticVariantFn = cva('size-icon-md flex-none text-text-tertiary');
+export const listChevronVariants: StaticVariantFn = cva(
+  'size-icon-md flex-none text-text-tertiary',
+);
 
 type ListIndicatorVariantAxes = { shape?: 'box' | 'radio' };
 
@@ -357,7 +412,9 @@ export const listActionVariants: StaticVariantFn = cva(
   'relative grid w-list-badge-w flex-none cursor-pointer place-content-center place-items-center gap-2 border-0 bg-surface-inverse font-ui text-caption font-semibold text-text-inverse outline-none after:pointer-events-none after:absolute after:inset-0 hover:after:bg-fill-hover active:after:bg-fill-pressed focus-visible:shadow-focus',
 );
 
-export const listActionIconVariants: StaticVariantFn = cva('inline-flex size-icon-md shrink-0 items-center justify-center [&_svg]:size-icon-md');
+export const listActionIconVariants: StaticVariantFn = cva(
+  'inline-flex size-icon-md shrink-0 items-center justify-center [&_svg]:size-icon-md',
+);
 export const listActionLabelVariants: StaticVariantFn = cva('');
 
 /** Hover tools (rowActions hover): faded in on row hover or focus within; always visible without hover (touch). Above the

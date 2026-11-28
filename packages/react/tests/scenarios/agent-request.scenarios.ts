@@ -12,9 +12,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onAction',
-        args: [
-          'build',
-        ],
+        args: ['build'],
       },
     ],
   },
@@ -30,9 +28,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onAction',
-        args: [
-          'edit',
-        ],
+        args: ['edit'],
       },
     ],
   },
@@ -51,9 +47,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onAction',
-        args: [
-          'approve',
-        ],
+        args: ['approve'],
       },
     ],
   },
@@ -71,9 +65,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onAction',
-        args: [
-          'reject',
-        ],
+        args: ['reject'],
       },
     ],
   },
@@ -107,9 +99,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onAction',
-        args: [
-          'deny',
-        ],
+        args: ['deny'],
       },
     ],
   },
@@ -128,9 +118,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onAction',
-        args: [
-          'always',
-        ],
+        args: ['always'],
       },
     ],
   },
@@ -149,9 +137,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onAction',
-        args: [
-          'once',
-        ],
+        args: ['once'],
       },
     ],
   },
@@ -169,9 +155,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onAction',
-        args: [
-          'deny',
-        ],
+        args: ['deny'],
       },
     ],
   },
@@ -190,9 +174,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onAction',
-        args: [
-          'answer',
-        ],
+        args: ['answer'],
       },
     ],
   },

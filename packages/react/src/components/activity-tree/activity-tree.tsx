@@ -1,13 +1,32 @@
 'use client';
-import { CallArrow, ChevronDown, Circle, CircleAlert, CircleCheck, CircleHelp, Minus } from '../../icons/index.ts';
+import {
+  CallArrow,
+  ChevronDown,
+  Circle,
+  CircleAlert,
+  CircleCheck,
+  CircleHelp,
+  Minus,
+} from '../../icons/index.ts';
 import { useRef, useState, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { DotOrb } from '../../icons/dot-orb.tsx';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { cn } from '../../lib/cn.ts';
 import { type BlockRadius, type Gap, type Size } from '../../lib/common-props.ts';
 import {
-  activityCallGlyphVariants, activityCallVariants, activityChevronVariants, activityLabelVariants, activityListVariants, activityMetaVariants, activityNameVariants, activityOrbVariants,
-  activityStepGlyphVariants, activityStepVariants, activityToggleVariants, activityTreeVariants, type ActivityVariant,
+  activityCallGlyphVariants,
+  activityCallVariants,
+  activityChevronVariants,
+  activityLabelVariants,
+  activityListVariants,
+  activityMetaVariants,
+  activityNameVariants,
+  activityOrbVariants,
+  activityStepGlyphVariants,
+  activityStepVariants,
+  activityToggleVariants,
+  activityTreeVariants,
+  type ActivityVariant,
 } from './activity-tree.variants.ts';
 
 /** The row sizes: the tree has no xl step. */
@@ -65,7 +84,7 @@ export interface ActivityTreeProps extends Omit<ComponentProps<'div'>, 'children
 /** The step each node belongs to: the last step at or before it, or undefined before the first step. */
 function owningSteps(nodes: readonly ActivityNode[]): (ActivityNode | undefined)[] {
   let owner: ActivityNode | undefined;
-  return nodes.map(n => {
+  return nodes.map((n) => {
     if (n.kind === 'step') owner = n;
     return owner;
   });
@@ -73,34 +92,66 @@ function owningSteps(nodes: readonly ActivityNode[]): (ActivityNode | undefined)
 
 /** The plan as a tree with tool calls attached to the step that made them. Read-only. */
 export function ActivityTree({
-  nodes, worker, failedLabel = 'Failed', pendingLabel = 'Pending', skippedLabel = 'Skipped', gap, variant, radius, size, bare = false, className, 'aria-label': ariaLabel = 'Agent activity', ...props
+  nodes,
+  worker,
+  failedLabel = 'Failed',
+  pendingLabel = 'Pending',
+  skippedLabel = 'Skipped',
+  gap,
+  variant,
+  radius,
+  size,
+  bare = false,
+  className,
+  'aria-label': ariaLabel = 'Agent activity',
+  ...props
 }: ActivityTreeProps): JSX.Element {
-  const busy = nodes.some(n => n.kind === 'step' && n.status === 'active');
+  const busy = nodes.some((n) => n.kind === 'step' && n.status === 'active');
   const listRef = useRef<HTMLUListElement>(null);
   // Rows of the first paint stay still; a row or the worker line that appears later rises in.
-  const [firstPaint] = useState(() => new Set(nodes.map(n => n.id)));
+  const [firstPaint] = useState(() => new Set(nodes.map((n) => n.id)));
   const [workerAtMount] = useState(() => worker !== null && worker !== undefined);
   // A row that appears or disappears slides the rows around it.
   useFlip(listRef, '[data-node-id]', 'nodeId');
   // Steps the reader folded (or that start folded); a collapsible step is open unless it is here.
-  const [folded, setFolded] = useState(() => new Set(nodes.filter(n => n.kind === 'step' && n.collapsible && n.defaultOpen === false).map(n => n.id)));
+  const [folded, setFolded] = useState(
+    () =>
+      new Set(
+        nodes
+          .filter((n) => n.kind === 'step' && n.collapsible && n.defaultOpen === false)
+          .map((n) => n.id),
+      ),
+  );
   const toggle = (n: ActivityNode) => {
     const open = folded.has(n.id);
-    setFolded(prev => { const next = new Set(prev); if (open) next.delete(n.id); else next.add(n.id); return next; });
+    setFolded((prev) => {
+      const next = new Set(prev);
+      if (open) next.delete(n.id);
+      else next.add(n.id);
+      return next;
+    });
     n.onOpenChange?.(open);
   };
   // Calls follow the step they belong to; an unassigned call matches no step and stays visible.
   const owners = owningSteps(nodes);
   return (
     <div
-      data-slot="activity-tree" aria-label={ariaLabel} aria-busy={busy || undefined}
+      data-slot="activity-tree"
+      aria-label={ariaLabel}
+      aria-busy={busy || undefined}
       className={cn(activityTreeVariants({ variant: bare ? 'ghost' : variant, radius }), className)}
       {...props}
     >
-      <ul ref={listRef} data-slot="activity-tree-list" role="list" className={activityListVariants({ gap })}>
+      <ul
+        ref={listRef}
+        data-slot="activity-tree-list"
+        role="list"
+        className={activityListVariants({ gap })}
+      >
         {nodes.map((n, i) => {
           const owner = owners[i];
-          if (n.kind !== 'step' && !n.unassigned && owner?.collapsible && folded.has(owner.id)) return null;
+          if (n.kind !== 'step' && !n.unassigned && owner?.collapsible && folded.has(owner.id))
+            return null;
           const rise = !firstPaint.has(n.id);
           if (n.kind === 'step') {
             const status = n.status ?? 'done';
@@ -108,34 +159,150 @@ export function ActivityTree({
             const failed = status === 'failed';
             const quiet = status === 'pending' || status === 'skipped';
             const open = !folded.has(n.id);
-            const word = failed ? failedLabel : status === 'pending' ? pendingLabel : status === 'skipped' ? skippedLabel : undefined;
-            const label = <span data-slot="activity-tree-label" className={activityLabelVariants({ status })}>{word && <span className="sr-only">{word}: </span>}{n.label}</span>;
+            const word = failed
+              ? failedLabel
+              : status === 'pending'
+                ? pendingLabel
+                : status === 'skipped'
+                  ? skippedLabel
+                  : undefined;
+            const label = (
+              <span data-slot="activity-tree-label" className={activityLabelVariants({ status })}>
+                {word && <span className="sr-only">{word}: </span>}
+                {n.label}
+              </span>
+            );
             return (
-              <li key={n.id} data-node-id={n.id} data-slot="activity-tree-step" data-status={status} className={activityStepVariants({ size, rise })}>
-                {active
-                  ? <span data-slot="activity-tree-orb" aria-hidden className={activityOrbVariants()}><DotOrb state="working" tone="ink" kind="progress" size={12} /></span>
-                  : <span data-slot="activity-tree-step-glyph" aria-hidden className={activityStepGlyphVariants({ state: failed ? 'failed' : quiet ? 'quiet' : 'done' })}>{failed ? <CircleAlert /> : status === 'pending' ? <Circle /> : status === 'skipped' ? <Minus /> : <CircleCheck />}</span>}
-                {n.collapsible
-                  ? <button type="button" data-slot="activity-tree-toggle" aria-expanded={open} className={activityToggleVariants()} onClick={() => toggle(n)}>{label}<ChevronDown aria-hidden className={activityChevronVariants({ open })} /></button>
-                  : label}
-                {n.meta !== null && n.meta !== undefined && <span data-slot="activity-tree-meta" className={cn(activityMetaVariants({ size }), failed && 'text-danger-text')}>{n.meta}</span>}
+              <li
+                key={n.id}
+                data-node-id={n.id}
+                data-slot="activity-tree-step"
+                data-status={status}
+                className={activityStepVariants({ size, rise })}
+              >
+                {active ? (
+                  <span data-slot="activity-tree-orb" aria-hidden className={activityOrbVariants()}>
+                    <DotOrb state="working" tone="ink" kind="progress" size={12} />
+                  </span>
+                ) : (
+                  <span
+                    data-slot="activity-tree-step-glyph"
+                    aria-hidden
+                    className={activityStepGlyphVariants({
+                      state: failed ? 'failed' : quiet ? 'quiet' : 'done',
+                    })}
+                  >
+                    {failed ? (
+                      <CircleAlert />
+                    ) : status === 'pending' ? (
+                      <Circle />
+                    ) : status === 'skipped' ? (
+                      <Minus />
+                    ) : (
+                      <CircleCheck />
+                    )}
+                  </span>
+                )}
+                {n.collapsible ? (
+                  <button
+                    type="button"
+                    data-slot="activity-tree-toggle"
+                    aria-expanded={open}
+                    className={activityToggleVariants()}
+                    onClick={() => toggle(n)}
+                  >
+                    {label}
+                    <ChevronDown aria-hidden className={activityChevronVariants({ open })} />
+                  </button>
+                ) : (
+                  label
+                )}
+                {n.meta !== null && n.meta !== undefined && (
+                  <span
+                    data-slot="activity-tree-meta"
+                    className={cn(activityMetaVariants({ size }), failed && 'text-danger-text')}
+                  >
+                    {n.meta}
+                  </span>
+                )}
               </li>
             );
           }
-          const glyph = <span data-slot="activity-tree-call-glyph" aria-hidden className={cn(activityCallGlyphVariants({ failed: n.failed }))}>{n.failed ? <CircleAlert /> : n.unassigned ? <CircleHelp /> : <CallArrow />}</span>;
-          const name = <span data-slot="activity-tree-name" className={activityNameVariants({ size })}><span className="sr-only">{n.failed ? `Tool call ${failedLabel.toLowerCase()}` : 'Tool call'}: </span>{n.label}</span>;
-          const meta = n.meta !== null && n.meta !== undefined && <span data-slot="activity-tree-meta" className={cn(activityMetaVariants({ size }), n.failed && 'text-danger-text')}>{n.meta}</span>;
+          const glyph = (
+            <span
+              data-slot="activity-tree-call-glyph"
+              aria-hidden
+              className={cn(activityCallGlyphVariants({ failed: n.failed }))}
+            >
+              {n.failed ? <CircleAlert /> : n.unassigned ? <CircleHelp /> : <CallArrow />}
+            </span>
+          );
+          const name = (
+            <span data-slot="activity-tree-name" className={activityNameVariants({ size })}>
+              <span className="sr-only">
+                {n.failed ? `Tool call ${failedLabel.toLowerCase()}` : 'Tool call'}:{' '}
+              </span>
+              {n.label}
+            </span>
+          );
+          const meta = n.meta !== null && n.meta !== undefined && (
+            <span
+              data-slot="activity-tree-meta"
+              className={cn(activityMetaVariants({ size }), n.failed && 'text-danger-text')}
+            >
+              {n.meta}
+            </span>
+          );
           // An unassigned call is the same row as any call, in run order (owner 2026-10-27); only its slot and glyph differ.
-          return n.unassigned
-            ? <li key={n.id} data-node-id={n.id} data-slot="activity-tree-unassigned" data-depth={n.depth ?? 1} className={activityCallVariants({ size, rise, depth: n.depth ?? 1 })}>{glyph}{name}{meta}</li>
-            : <li key={n.id} data-node-id={n.id} data-slot="activity-tree-call" data-depth={n.depth ?? 1} className={activityCallVariants({ size, rise, depth: n.depth ?? 1 })}>{glyph}{name}{meta}</li>;
+          return n.unassigned ? (
+            <li
+              key={n.id}
+              data-node-id={n.id}
+              data-slot="activity-tree-unassigned"
+              data-depth={n.depth ?? 1}
+              className={activityCallVariants({ size, rise, depth: n.depth ?? 1 })}
+            >
+              {glyph}
+              {name}
+              {meta}
+            </li>
+          ) : (
+            <li
+              key={n.id}
+              data-node-id={n.id}
+              data-slot="activity-tree-call"
+              data-depth={n.depth ?? 1}
+              className={activityCallVariants({ size, rise, depth: n.depth ?? 1 })}
+            >
+              {glyph}
+              {name}
+              {meta}
+            </li>
+          );
         })}
       </ul>
       {worker && (
-        <div data-slot="activity-tree-worker" className={cn('flex items-center gap-8 rounded-md bg-bg-sunken px-10 py-8 text-small font-normal text-text', !workerAtMount && 'animate-rise')}>
-          <span data-slot="activity-tree-worker-orb" aria-hidden className="inline-flex flex-none"><DotOrb state="working" tone="ink" kind="progress" size={12} live={busy} /></span>
-          <b data-slot="activity-tree-worker-name" className="font-medium">{worker.name}</b>
-          {worker.meta !== null && worker.meta !== undefined && <span data-slot="activity-tree-worker-meta" className={cn('ml-auto', activityMetaVariants())}>{worker.meta}</span>}
+        <div
+          data-slot="activity-tree-worker"
+          className={cn(
+            'flex items-center gap-8 rounded-md bg-bg-sunken px-10 py-8 text-small font-normal text-text',
+            !workerAtMount && 'animate-rise',
+          )}
+        >
+          <span data-slot="activity-tree-worker-orb" aria-hidden className="inline-flex flex-none">
+            <DotOrb state="working" tone="ink" kind="progress" size={12} live={busy} />
+          </span>
+          <b data-slot="activity-tree-worker-name" className="font-medium">
+            {worker.name}
+          </b>
+          {worker.meta !== null && worker.meta !== undefined && (
+            <span
+              data-slot="activity-tree-worker-meta"
+              className={cn('ml-auto', activityMetaVariants())}
+            >
+              {worker.meta}
+            </span>
+          )}
         </div>
       )}
     </div>

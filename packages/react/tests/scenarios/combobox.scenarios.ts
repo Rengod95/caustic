@@ -129,9 +129,7 @@ export const scenarios = [
       },
       {
         event: 'onOpenChange',
-        args: [
-          false,
-        ],
+        args: [false],
       },
     ],
   },
@@ -153,9 +151,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onOpenChange',
-        args: [
-          false,
-        ],
+        args: [false],
       },
       {
         focused: 'trigger',

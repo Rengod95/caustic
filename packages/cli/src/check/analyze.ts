@@ -2,7 +2,14 @@
 // rules over className strings, style objects, @caustic/react imports and the JSX that uses them.
 import ts from 'typescript';
 import type { Catalog, CatalogComponent, CatalogPart, CatalogProp } from '@caustic/catalog';
-import { arbitraryValue, literalsIn, LENGTH_PROPS, looksLikeUtility, NON_COLOR_PROPS, splitVariants } from './classes.ts';
+import {
+  arbitraryValue,
+  literalsIn,
+  LENGTH_PROPS,
+  looksLikeUtility,
+  NON_COLOR_PROPS,
+  splitVariants,
+} from './classes.ts';
 import { htmlAttributes, isPassThrough } from './html.ts';
 import type { RuleId, Severity } from './rules.ts';
 import { ruleById } from './rules.ts';
@@ -10,14 +17,35 @@ import { closest, defined, oneLine } from './text.ts';
 import type { Theme } from './theme.ts';
 import { run } from '../run.ts';
 
-export type RawFinding = { rule: RuleId; severity: Severity; line: number; column: number; snippet: string; message: string; fix: string };
+export type RawFinding = {
+  rule: RuleId;
+  severity: Severity;
+  line: number;
+  column: number;
+  snippet: string;
+  message: string;
+  fix: string;
+};
 
 const PACKAGE = '@caustic/react';
 // Where a literal length replaces a token (type, line height, tracking, radius, shadow): an error, not a layout warning.
-const TOKENISED_ROOT = /^-?(text|leading|tracking|rounded(-[a-z]{1,2})?|shadow|inset-shadow|drop-shadow|text-shadow)$/;
-const TOKENISED_PROPERTY = /^(font-size|line-height|letter-spacing|border(-[a-z]+)*-radius|box-shadow|text-shadow)$/;
-const TOKENISED_STYLE = /^(fontSize|lineHeight|letterSpacing|border(\w*)Radius|boxShadow|textShadow)$/;
-const CLASS_FNS = new Set(['cn', 'clsx', 'cx', 'classnames', 'classNames', 'twMerge', 'twJoin', 'cva', 'tv']);
+const TOKENISED_ROOT =
+  /^-?(text|leading|tracking|rounded(-[a-z]{1,2})?|shadow|inset-shadow|drop-shadow|text-shadow)$/;
+const TOKENISED_PROPERTY =
+  /^(font-size|line-height|letter-spacing|border(-[a-z]+)*-radius|box-shadow|text-shadow)$/;
+const TOKENISED_STYLE =
+  /^(fontSize|lineHeight|letterSpacing|border(\w*)Radius|boxShadow|textShadow)$/;
+const CLASS_FNS = new Set([
+  'cn',
+  'clsx',
+  'cx',
+  'classnames',
+  'classNames',
+  'twMerge',
+  'twJoin',
+  'cva',
+  'tv',
+]);
 // Exports of @caustic/react that are not components (utilities and hooks); the catalog lists components only.
 const NON_COMPONENT_EXPORTS = new Set(['cn', 'useControllableState', 'useScrub', 'scrubValue']);
 
@@ -25,31 +53,63 @@ const NON_COMPONENT_EXPORTS = new Set(['cn', 'useControllableState', 'useScrub',
 const MOTION_STYLE_TIME = /^(transition|animation)(Duration|Delay)?$/;
 const MOTION_STYLE_CURVE = /^(transition|animation)TimingFunction$/;
 const MOTION_STYLE_NUMERIC = /^(transition|animation)(Duration|Delay)$/;
-const MOTION_TOKEN_FIX = 'Use a duration token (duration-quick, swift, base, gentle, slow, or the pair ease-spring duration-spring) and an easing token (ease-standard, ease-out, ease-in-out, ease-drawer). In style, reference var(--cs-duration-base) or var(--cs-ease-standard).';
-const OVERSHOOT_FIX = 'Nothing passes its target. Only a directly manipulated input (a slider thumb) may overshoot, through ease-spring-soft. Elsewhere use ease-standard, ease-out or ease-in-out, or the pair ease-spring duration-spring for a spring.';
+const MOTION_TOKEN_FIX =
+  'Use a duration token (duration-quick, swift, base, gentle, slow, or the pair ease-spring duration-spring) and an easing token (ease-standard, ease-out, ease-in-out, ease-drawer). In style, reference var(--cs-duration-base) or var(--cs-ease-standard).';
+const OVERSHOOT_FIX =
+  'Nothing passes its target. Only a directly manipulated input (a slider thumb) may overshoot, through ease-spring-soft. Elsewhere use ease-standard, ease-out or ease-in-out, or the pair ease-spring duration-spring for a spring.';
 /** Literal times and easing curves in a CSS value, ignoring var() references. */
 function motionOf(value: string): { times: string[]; curves: string[]; overshoot: string[] } {
   const v = value.replace(/var\([^)]*\)/g, ' ').replace(/_/g, ' ');
-  const times = [...v.matchAll(/(^|[^\w.#-])(\d*\.?\d+)(ms|s)\b/g)].filter(m => Number(m[2]) !== 0).map(m => `${m[2]}${m[3]}`);
+  const times = [...v.matchAll(/(^|[^\w.#-])(\d*\.?\d+)(ms|s)\b/g)]
+    .filter((m) => Number(m[2]) !== 0)
+    .map((m) => `${m[2]}${m[3]}`);
   const curves: string[] = [];
   const overshoot: string[] = [];
   for (const m of v.matchAll(/cubic-bezier\(([^)]*)\)/g)) {
-    const nums = (m[1] ?? '').split(/[\s,]+/).filter(Boolean).map(Number);
+    const nums = (m[1] ?? '')
+      .split(/[\s,]+/)
+      .filter(Boolean)
+      .map(Number);
     const y = [nums[1], nums[3]].filter((n): n is number => n !== undefined && !Number.isNaN(n));
-    (y.some(n => n > 1 || n < 0) ? overshoot : curves).push(m[0].replace(/\s+/g, ' '));
+    (y.some((n) => n > 1 || n < 0) ? overshoot : curves).push(m[0].replace(/\s+/g, ' '));
   }
   for (const m of v.matchAll(/linear\(([^)]*)\)/g)) {
-    const stops = (m[1] ?? '').split(',').map(x => Number(x.trim().split(/\s+/)[0]));
-    if (stops.some(n => !Number.isNaN(n) && (n > 1 || n < 0))) overshoot.push('linear(…)');
+    const stops = (m[1] ?? '').split(',').map((x) => Number(x.trim().split(/\s+/)[0]));
+    if (stops.some((n) => !Number.isNaN(n) && (n > 1 || n < 0))) overshoot.push('linear(…)');
   }
   return { times, curves, overshoot };
 }
 
 // ---- accessibility helpers ----
 // Elements with no interactive role of their own: an onClick here needs a role and a tabIndex (or a real control).
-const STATIC_TAGS = new Set(['div', 'span', 'p', 'li', 'ul', 'ol', 'section', 'article', 'header', 'footer', 'main', 'aside', 'td', 'th', 'tr', 'dd', 'dt', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
+const STATIC_TAGS = new Set([
+  'div',
+  'span',
+  'p',
+  'li',
+  'ul',
+  'ol',
+  'section',
+  'article',
+  'header',
+  'footer',
+  'main',
+  'aside',
+  'td',
+  'th',
+  'tr',
+  'dd',
+  'dt',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+]);
 // Icon libraries: a child imported from one of these carries no text of its own.
-const ICON_MODULE = /(^|[/@-])(icons?|lucide-react|heroicons|phosphor-react|react-icons)(\/|$)|@phosphor-icons|@tabler\/icons|@radix-ui\/react-icons/;
+const ICON_MODULE =
+  /(^|[/@-])(icons?|lucide-react|heroicons|phosphor-react|react-icons)(\/|$)|@phosphor-icons|@tabler\/icons|@radix-ui\/react-icons/;
 const NAME_ATTR = /^(aria-label|aria-labelledby|title|label)$/;
 
 const isTrue = (a: ts.JsxAttribute | undefined): boolean => {
@@ -62,11 +122,17 @@ const isTrue = (a: ts.JsxAttribute | undefined): boolean => {
 const numberOf = (a: ts.JsxAttribute | undefined): number | undefined => {
   const i = a?.initializer;
   if (!i) return undefined;
-  if (ts.isStringLiteral(i)) return i.text.trim() !== '' && !Number.isNaN(Number(i.text)) ? Number(i.text) : undefined;
+  if (ts.isStringLiteral(i))
+    return i.text.trim() !== '' && !Number.isNaN(Number(i.text)) ? Number(i.text) : undefined;
   if (!ts.isJsxExpression(i) || !i.expression) return undefined;
   const e = i.expression;
   if (ts.isNumericLiteral(e)) return Number(e.text);
-  if (ts.isPrefixUnaryExpression(e) && e.operator === ts.SyntaxKind.MinusToken && ts.isNumericLiteral(e.operand)) return -Number(e.operand.text);
+  if (
+    ts.isPrefixUnaryExpression(e) &&
+    e.operator === ts.SyntaxKind.MinusToken &&
+    ts.isNumericLiteral(e.operand)
+  )
+    return -Number(e.operand.text);
   return undefined;
 };
 /** An inline handler that only stops propagation or the default action: a wrapper, not a control. */
@@ -80,7 +146,11 @@ const isGuardHandler = (a: ts.JsxAttribute): boolean => {
     if (!only || !ts.isExpressionStatement(only)) return false;
     body = only.expression;
   }
-  return ts.isCallExpression(body) && ts.isPropertyAccessExpression(body.expression) && /^(stopPropagation|preventDefault)$/.test(body.expression.name.text);
+  return (
+    ts.isCallExpression(body) &&
+    ts.isPropertyAccessExpression(body.expression) &&
+    /^(stopPropagation|preventDefault)$/.test(body.expression.name.text)
+  );
 };
 
 // ---- catalog index ----
@@ -98,7 +168,8 @@ export function indexCatalog(catalog: Catalog): CatalogIndex {
   const byName = new Map<string, CatalogComponent>();
   for (const comp of Object.values(catalog.components)) {
     byName.set(comp.name, comp);
-    for (const e of [comp.name, ...(comp.exports ?? [])]) if (!byExport.has(e)) byExport.set(e, comp);
+    for (const e of [comp.name, ...(comp.exports ?? [])])
+      if (!byExport.has(e)) byExport.set(e, comp);
     for (const p of comp.parts ?? []) partByExport.set(p.name, p);
   }
   return { byExport, partByExport, byName, allExports: new Set(byExport.keys()) };
@@ -106,24 +177,53 @@ export function indexCatalog(catalog: Catalog): CatalogIndex {
 
 // Raw elements a Caustic component covers, by component name (looked up in the catalog before suggesting).
 const INPUT_TYPES: Record<string, string[]> = {
-  checkbox: ['Checkbox'], radio: ['RadioGroup'], range: ['Slider'], number: ['NumberField', 'Input'],
-  text: ['Input'], email: ['Input'], search: ['Input'], password: ['Input'], url: ['Input'], tel: ['Input'],
+  checkbox: ['Checkbox'],
+  radio: ['RadioGroup'],
+  range: ['Slider'],
+  number: ['NumberField', 'Input'],
+  text: ['Input'],
+  email: ['Input'],
+  search: ['Input'],
+  password: ['Input'],
+  url: ['Input'],
+  tel: ['Input'],
 };
 const RAW_TAGS: Record<string, string[]> = {
-  button: ['Button', 'IconButton'], select: ['Select'], textarea: ['Textarea'], dialog: ['Dialog'], progress: ['Progress'], meter: ['Progress'],
+  button: ['Button', 'IconButton'],
+  select: ['Select'],
+  textarea: ['Textarea'],
+  dialog: ['Dialog'],
+  progress: ['Progress'],
+  meter: ['Progress'],
 };
-const RAW_ROLES: Record<string, string[]> = { tab: ['Tabs'], switch: ['Switch'], dialog: ['Dialog'], menu: ['Menu'], tooltip: ['Tooltip'] };
+const RAW_ROLES: Record<string, string[]> = {
+  tab: ['Tabs'],
+  switch: ['Switch'],
+  dialog: ['Dialog'],
+  menu: ['Menu'],
+  tooltip: ['Tooltip'],
+};
 
 // Deprecation marks on a catalog prop: `deprecated: true` for the prop, and deprecated values either as
 // `deprecatedValues: string[]` or as `deprecated: string[]`; `replacement` / `replacements[value]` name the current form.
-type Deprecatable = CatalogProp & { deprecated?: boolean | string[]; deprecatedValues?: string[]; replacement?: string; replacements?: Record<string, string> };
+type Deprecatable = CatalogProp & {
+  deprecated?: boolean | string[];
+  deprecatedValues?: string[];
+  replacement?: string;
+  replacements?: Record<string, string>;
+};
 const deprecatedValues = (def: Deprecatable | undefined) =>
-  new Set([...(def?.deprecatedValues ?? []), ...(Array.isArray(def?.deprecated) ? def.deprecated : [])]);
+  new Set([
+    ...(def?.deprecatedValues ?? []),
+    ...(Array.isArray(def?.deprecated) ? def.deprecated : []),
+  ]);
 /** The current form: an explicit `replacement`, else the "Deprecated: use …" sentence of the description. */
-const replacementOf = (def: Deprecatable) => def.replacement ?? def.description?.match(/^deprecated[:.]?\s*use\s+([^.]+)/i)?.[1]?.trim();
+const replacementOf = (def: Deprecatable) =>
+  def.replacement ?? def.description?.match(/^deprecated[:.]?\s*use\s+([^.]+)/i)?.[1]?.trim();
 
 type Opening = ts.JsxOpeningElement | ts.JsxSelfClosingElement;
-const isIntrinsic = (tag: ts.JsxTagNameExpression) => ts.isIdentifier(tag) && /^[a-z]/.test(tag.text);
+const isIntrinsic = (tag: ts.JsxTagNameExpression) =>
+  ts.isIdentifier(tag) && /^[a-z]/.test(tag.text);
 const elementOf = (o: Opening): ts.Node => (ts.isJsxOpeningElement(o) ? o.parent : o);
 const attrsOf = (o: Opening) => o.attributes.properties;
 /** The first line of a source text. */
@@ -144,9 +244,12 @@ const stringValues = (a: ts.JsxAttribute): { value: string; node: ts.Node }[] =>
   if (!ts.isJsxExpression(init) || !init.expression) return [];
   const out: { value: string; node: ts.Node }[] = [];
   const v = (e: ts.Expression) => {
-    if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e)) out.push({ value: e.text, node: e });
-    else if (ts.isConditionalExpression(e)) { v(e.whenTrue); v(e.whenFalse); }
-    else if (ts.isParenthesizedExpression(e)) v(e.expression);
+    if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e))
+      out.push({ value: e.text, node: e });
+    else if (ts.isConditionalExpression(e)) {
+      v(e.whenTrue);
+      v(e.whenFalse);
+    } else if (ts.isParenthesizedExpression(e)) v(e.expression);
   };
   v(init.expression);
   return out;
@@ -155,14 +258,48 @@ type Step = 'yes' | 'unknown' | 'nested' | 'skip';
 type Ctx = 'yes' | 'no' | 'unknown';
 
 /** `copied` matches the module specifiers of components copied into the app by `caustic add` (see check/index.ts). */
-export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, theme: Theme | undefined, enabled: Set<RuleId>, copied?: RegExp): RawFinding[] {
-  const kind = /\.[jt]sx$/.test(fileName) ? ts.ScriptKind.TSX : /\.jsx?$|\.[mc]js$/.test(fileName) ? ts.ScriptKind.JSX : ts.ScriptKind.TS;
-  const sf = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true, kind === ts.ScriptKind.JSX ? ts.ScriptKind.TSX : kind);
+export function analyzeFile(
+  fileName: string,
+  text: string,
+  idx: CatalogIndex,
+  theme: Theme | undefined,
+  enabled: Set<RuleId>,
+  copied?: RegExp,
+): RawFinding[] {
+  const kind = /\.[jt]sx$/.test(fileName)
+    ? ts.ScriptKind.TSX
+    : /\.jsx?$|\.[mc]js$/.test(fileName)
+      ? ts.ScriptKind.JSX
+      : ts.ScriptKind.TS;
+  const sf = ts.createSourceFile(
+    fileName,
+    text,
+    ts.ScriptTarget.Latest,
+    true,
+    kind === ts.ScriptKind.JSX ? ts.ScriptKind.TSX : kind,
+  );
   const findings: RawFinding[] = [];
-  const pos = (p: number) => { const lc = sf.getLineAndCharacterOfPosition(p); return { line: lc.line + 1, column: lc.character + 1 }; };
-  const report = (rule: RuleId, at: number, snippet: string, message: string, fix: string, severity?: Severity) => {
+  const pos = (p: number) => {
+    const lc = sf.getLineAndCharacterOfPosition(p);
+    return { line: lc.line + 1, column: lc.character + 1 };
+  };
+  const report = (
+    rule: RuleId,
+    at: number,
+    snippet: string,
+    message: string,
+    fix: string,
+    severity?: Severity,
+  ) => {
     if (!enabled.has(rule)) return;
-    findings.push({ rule, severity: severity ?? defined(ruleById.get(rule), 'a known rule id').severity, ...pos(at), snippet: oneLine(snippet), message, fix });
+    findings.push({
+      rule,
+      severity: severity ?? defined(ruleById.get(rule), 'a known rule id').severity,
+      ...pos(at),
+      snippet: oneLine(snippet),
+      message,
+      fix,
+    });
   };
 
   // ---- imports from @caustic/react ----
@@ -171,15 +308,31 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
   let usesCaustic = false;
   const iconLocals = new Set<string>(); // local names imported from an icon library
   for (const st of sf.statements) {
-    if (ts.isImportDeclaration(st) && ts.isStringLiteral(st.moduleSpecifier) && ICON_MODULE.test(st.moduleSpecifier.text) && st.importClause && !st.importClause.isTypeOnly) {
+    if (
+      ts.isImportDeclaration(st) &&
+      ts.isStringLiteral(st.moduleSpecifier) &&
+      ICON_MODULE.test(st.moduleSpecifier.text) &&
+      st.importClause &&
+      !st.importClause.isTypeOnly
+    ) {
       const ic = st.importClause;
       if (ic.name) iconLocals.add(ic.name.text);
-      if (ic.namedBindings && ts.isNamedImports(ic.namedBindings)) for (const el of ic.namedBindings.elements) if (!el.isTypeOnly) iconLocals.add(el.name.text);
+      if (ic.namedBindings && ts.isNamedImports(ic.namedBindings))
+        for (const el of ic.namedBindings.elements)
+          if (!el.isTypeOnly) iconLocals.add(el.name.text);
     }
-    if (!ts.isImportDeclaration(st) || !ts.isStringLiteral(st.moduleSpecifier) || st.moduleSpecifier.text !== PACKAGE && !copied?.test(st.moduleSpecifier.text)) continue;
+    if (
+      !ts.isImportDeclaration(st) ||
+      !ts.isStringLiteral(st.moduleSpecifier) ||
+      (st.moduleSpecifier.text !== PACKAGE && !copied?.test(st.moduleSpecifier.text))
+    )
+      continue;
     const clause = st.importClause;
     if (!clause || clause.isTypeOnly) continue;
-    if (clause.namedBindings && ts.isNamespaceImport(clause.namedBindings)) { namespaces.add(clause.namedBindings.name.text); usesCaustic = true; }
+    if (clause.namedBindings && ts.isNamespaceImport(clause.namedBindings)) {
+      namespaces.add(clause.namedBindings.name.text);
+      usesCaustic = true;
+    }
     if (clause.namedBindings && ts.isNamedImports(clause.namedBindings)) {
       for (const el of clause.namedBindings.elements) {
         if (el.isTypeOnly) continue;
@@ -188,9 +341,18 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
         locals.set(el.name.text, imported);
         if (idx.allExports.has(imported) || NON_COMPONENT_EXPORTS.has(imported)) continue;
         const near = closest(imported, idx.allExports, 3);
-        const fix = near.length ? `Did you mean ${near.join(', ')}? Run \`${run('find "<need>"')}\` to pick a component.` : `Run \`${run('list')}\` or \`${run('find "<need>"')}\` to pick a component that exists.`;
+        const fix = near.length
+          ? `Did you mean ${near.join(', ')}? Run \`${run('find "<need>"')}\` to pick a component.`
+          : `Run \`${run('list')}\` or \`${run('find "<need>"')}\` to pick a component that exists.`;
         // Lower-case names may be utilities (cardVariants …) the catalog does not list: advisory only.
-        report('component-unknown', el.getStart(), el.getText(), `"${imported}" is not exported by @caustic/react.`, fix, /^[A-Z]/.test(imported) ? undefined : 'advisory');
+        report(
+          'component-unknown',
+          el.getStart(),
+          el.getText(),
+          `"${imported}" is not exported by @caustic/react.`,
+          fix,
+          /^[A-Z]/.test(imported) ? undefined : 'advisory',
+        );
       }
     }
   }
@@ -198,7 +360,8 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
   const resolveTag = (tag: ts.JsxTagNameExpression): string | undefined => {
     if (ts.isIdentifier(tag)) return locals.get(tag.text);
     if (ts.isPropertyAccessExpression(tag) && ts.isIdentifier(tag.expression)) {
-      const left = tag.expression.text, right = tag.name.text;
+      const left = tag.expression.text,
+        right = tag.name.text;
       if (namespaces.has(left)) return right;
       const base = locals.get(left);
       if (base && idx.allExports.has(base + right)) return base + right; // Card.Header → CardHeader
@@ -215,9 +378,13 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
     if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.initializer) {
       let init: ts.Node = n.initializer;
       while (ts.isCallExpression(init) && init.arguments[0]) init = init.arguments[0]; // memo(forwardRef(fn))
-      if (ts.isArrowFunction(init) || ts.isFunctionExpression(init)) localFns.set(n.name.text, init);
+      if (ts.isArrowFunction(init) || ts.isFunctionExpression(init))
+        localFns.set(n.name.text, init);
     }
-    if ((ts.isJsxOpeningElement(n) || ts.isJsxSelfClosingElement(n)) && ts.isIdentifier(n.tagName)) {
+    if (
+      (ts.isJsxOpeningElement(n) || ts.isJsxSelfClosingElement(n)) &&
+      ts.isIdentifier(n.tagName)
+    ) {
       const list = usagesOf.get(n.tagName.text) ?? [];
       list.push(elementOf(n));
       usagesOf.set(n.tagName.text, list);
@@ -230,7 +397,13 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
     let found = false;
     const v = (n: ts.Node) => {
       if (found) return;
-      if ((ts.isJsxOpeningElement(n) || ts.isJsxSelfClosingElement(n)) && match(resolveTag(n.tagName))) { found = true; return; }
+      if (
+        (ts.isJsxOpeningElement(n) || ts.isJsxSelfClosingElement(n)) &&
+        match(resolveTag(n.tagName))
+      ) {
+        found = true;
+        return;
+      }
       ts.forEachChild(n, v);
     };
     v(fn);
@@ -243,8 +416,16 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
    * 'yes' when a matching ancestor exists; 'no' when the tree is complete and has none; 'unknown' when the tree leaves
    * the file (an exported component returning it at its root, a variable, an imported wrapper component).
    */
-  const contextOf = (start: ts.Node, test: (o: Opening) => Step, entryNested: Ctx, depth = 0, nestedIn = false, seen = new Set<string>()): Ctx => {
-    let unknown = false, nested = nestedIn;
+  const contextOf = (
+    start: ts.Node,
+    test: (o: Opening) => Step,
+    entryNested: Ctx,
+    depth = 0,
+    nestedIn = false,
+    seen = new Set<string>(),
+  ): Ctx => {
+    let unknown = false,
+      nested = nestedIn;
     let prev: ts.Node = start;
     for (let n: ts.Node | undefined = start.parent; n; prev = n, n = n.parent) {
       let o: Opening | undefined;
@@ -264,11 +445,12 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
         const uses: ts.Node[] = seen.has(name) ? [] : (usagesOf.get(name) ?? []);
         if (!uses.length || depth >= 3) return nested ? entryNested : 'unknown';
         const next = new Set(seen).add(name);
-        const results = uses.map(u => contextOf(u, test, entryNested, depth + 1, nested, next));
+        const results = uses.map((u) => contextOf(u, test, entryNested, depth + 1, nested, next));
         if (results.includes('yes')) return 'yes';
-        return results.every(r => r === 'no') ? 'no' : 'unknown';
+        return results.every((r) => r === 'no') ? 'no' : 'unknown';
       }
-      if (ts.isVariableDeclaration(n) || ts.isSourceFile(n) || ts.isClassDeclaration(n)) return 'unknown';
+      if (ts.isVariableDeclaration(n) || ts.isSourceFile(n) || ts.isClassDeclaration(n))
+        return 'unknown';
     }
     return 'unknown';
   };
@@ -278,17 +460,19 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
    * in between may compose the part on purpose (MessageCode in AgentRequestProse), so it makes the answer 'unknown';
    * plain elements and fragments are transparent.
    */
-  const parentTest = (comp: CatalogComponent, allowed: Set<string>) => (o: Opening): Step => {
-    const tag = o.tagName;
-    if (isIntrinsic(tag)) return 'nested';
-    const exp = resolveTag(tag);
-    if (exp) return allowed.has(exp) ? 'yes' : 'unknown';
-    const name = tagText(tag);
-    if (name === 'Fragment' || name === 'React.Fragment') return 'skip';
-    const local = ts.isIdentifier(tag) ? localFns.get(tag.text) : undefined;
-    if (local) return rendersMatching(local, e => !!e && allowed.has(e)) ? 'yes' : 'nested';
-    return 'unknown'; // a component from another file may render the parent
-  };
+  const parentTest =
+    (comp: CatalogComponent, allowed: Set<string>) =>
+    (o: Opening): Step => {
+      const tag = o.tagName;
+      if (isIntrinsic(tag)) return 'nested';
+      const exp = resolveTag(tag);
+      if (exp) return allowed.has(exp) ? 'yes' : 'unknown';
+      const name = tagText(tag);
+      if (name === 'Fragment' || name === 'React.Fragment') return 'skip';
+      const local = ts.isIdentifier(tag) ? localFns.get(tag.text) : undefined;
+      if (local) return rendersMatching(local, (e) => !!e && allowed.has(e)) ? 'yes' : 'nested';
+      return 'unknown'; // a component from another file may render the parent
+    };
 
   // ---- class strings ----
   const seenStrings = new Set<ts.Node>();
@@ -296,22 +480,61 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
    * token-literal: a literal colour is an error. A literal length is a warning (page layout widths and grid tracks are
    * legitimate in a consumer's screen), except where tokens cover it: type, radius and shadow stay errors.
    */
-  const reportLiterals = (lits: string[], tokenised: boolean, at: number, snippet: string, lead: string, fix: string) => {
-    const lengths = lits.filter(l => /\d(px|rem)$/.test(l));
-    const colours = lits.filter(l => !lengths.includes(l));
-    if (colours.length) report('token-literal', at, snippet, `${lead} the colour ${colours.join(', ')}.`, fix);
-    if (lengths.length) report('token-literal', at, snippet, `${lead} ${lengths.join(', ')}${tokenised ? ' where a token exists' : ''}.`, fix, tokenised ? 'error' : 'warning');
+  const reportLiterals = (
+    lits: string[],
+    tokenised: boolean,
+    at: number,
+    snippet: string,
+    lead: string,
+    fix: string,
+  ) => {
+    const lengths = lits.filter((l) => /\d(px|rem)$/.test(l));
+    const colours = lits.filter((l) => !lengths.includes(l));
+    if (colours.length)
+      report('token-literal', at, snippet, `${lead} the colour ${colours.join(', ')}.`, fix);
+    if (lengths.length)
+      report(
+        'token-literal',
+        at,
+        snippet,
+        `${lead} ${lengths.join(', ')}${tokenised ? ' where a token exists' : ''}.`,
+        fix,
+        tokenised ? 'error' : 'warning',
+      );
   };
   const reportMotion = (at: number, snippet: string, subject: string, value: string) => {
     const m = motionOf(value);
     const lits = [...m.times, ...m.curves];
-    if (lits.length) report('motion-literal', at, snippet, `${subject} hard-codes ${lits.join(', ')}.`, MOTION_TOKEN_FIX);
-    if (m.overshoot.length) report('motion-overshoot', at, snippet, `${subject} uses an easing that overshoots its target (${m.overshoot.join(', ')}).`, OVERSHOOT_FIX);
+    if (lits.length)
+      report(
+        'motion-literal',
+        at,
+        snippet,
+        `${subject} hard-codes ${lits.join(', ')}.`,
+        MOTION_TOKEN_FIX,
+      );
+    if (m.overshoot.length)
+      report(
+        'motion-overshoot',
+        at,
+        snippet,
+        `${subject} uses an easing that overshoots its target (${m.overshoot.join(', ')}).`,
+        OVERSHOOT_FIX,
+      );
   };
-  const checkMotionClass = (cls: string, utility: string, arb: { value: string; property?: string } | undefined, at: number) => {
+  const checkMotionClass = (
+    cls: string,
+    utility: string,
+    arb: { value: string; property?: string } | undefined,
+    at: number,
+  ) => {
     if (!arb) return;
     const root = arb.property ? undefined : utility.slice(0, utility.indexOf('-['));
-    if (arb.property ? /^(transition|animation)(-duration|-delay|-timing-function)?$/.test(arb.property) : ['duration', 'delay', 'ease', 'animate'].includes(root ?? '')) {
+    if (
+      arb.property
+        ? /^(transition|animation)(-duration|-delay|-timing-function)?$/.test(arb.property)
+        : ['duration', 'delay', 'ease', 'animate'].includes(root ?? '')
+    ) {
       reportMotion(at, cls, `"${cls}"`, arb.value);
     }
   };
@@ -319,33 +542,72 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
     if (!cls || cls.length > 200) return;
     const { variants, utility } = splitVariants(cls);
     if (variants.includes('dark')) {
-      report('token-dark-variant', at, cls, `"${cls}" uses the dark: variant.`, `Drop the dark: variant${variants.length > 1 || utility ? ` and keep "${[...variants.filter(v => v !== 'dark'), utility].join(':')}"` : ''}; the semantic tokens switch with the theme.`);
+      report(
+        'token-dark-variant',
+        at,
+        cls,
+        `"${cls}" uses the dark: variant.`,
+        `Drop the dark: variant${variants.length > 1 || utility ? ` and keep "${[...variants.filter((v) => v !== 'dark'), utility].join(':')}"` : ''}; the semantic tokens switch with the theme.`,
+      );
     }
     const arb = arbitraryValue(utility);
-    if (arb && !(arb.property?.startsWith('--'))) {
+    if (arb && !arb.property?.startsWith('--')) {
       const root = utility.slice(0, utility.indexOf('-['));
-      const textual = ['content', 'font', 'grid-areas', 'animate', 'transition'].includes(root) || (arb.property && /^(content|font-family|grid-template-areas|grid-area|transition-property|will-change)$/.test(arb.property));
+      const textual =
+        ['content', 'font', 'grid-areas', 'animate', 'transition'].includes(root) ||
+        (arb.property &&
+          /^(content|font-family|grid-template-areas|grid-area|transition-property|will-change)$/.test(
+            arb.property,
+          ));
       const lits = literalsIn(arb.value, { namedColors: !textual });
-      const tokenised = arb.property ? TOKENISED_PROPERTY.test(arb.property) : TOKENISED_ROOT.test(root);
-      reportLiterals(lits, tokenised, at, cls, `"${cls}" hard-codes`,
-        'Use a token utility (bg-surface, text-small font-medium, rounded-md, shadow-2 …) or var(--cs-*) inside the brackets. Only the hairlines 0.5px, 1px, 1.5px and 2px may be literal.');
+      const tokenised = arb.property
+        ? TOKENISED_PROPERTY.test(arb.property)
+        : TOKENISED_ROOT.test(root);
+      reportLiterals(
+        lits,
+        tokenised,
+        at,
+        cls,
+        `"${cls}" hard-codes`,
+        'Use a token utility (bg-surface, text-small font-medium, rounded-md, shadow-2 …) or var(--cs-*) inside the brackets. Only the hairlines 0.5px, 1px, 1.5px and 2px may be literal.',
+      );
     }
     checkMotionClass(cls, utility, arb, at);
     const timing = utility.match(/^(duration|delay)-(\d+)$/);
-    if (timing) report('token-literal', at, cls, `"${cls}" hard-codes ${timing[2]}ms.`,
-      'use duration-quick (120), swift (180), base (220), gentle (280), slow (400) or a spring pair (ease-spring duration-spring)', 'warning');
+    if (timing)
+      report(
+        'token-literal',
+        at,
+        cls,
+        `"${cls}" hard-codes ${timing[2]}ms.`,
+        'use duration-quick (120), swift (180), base (220), gentle (280), slow (400) or a spring pair (ease-spring duration-spring)',
+        'warning',
+      );
     if (theme && enabled.has('token-unknown-class') && looksLikeUtility(cls, theme.vocabulary)) {
       const v = theme.verdict(cls);
       if (v) {
         const near = theme.suggest(cls);
         if (v.kind === 'variant') {
-          report('token-unknown-class', at, cls, `"${cls}": the Caustic theme has no ${v.variant ? `"${v.variant}:"` : 'such'} variant.`,
-            (near.length ? `Nearest variants: ${near.join(', ')}. ` : '') + (/^(sm|md|lg|xl|\d?xl|min|max)(-|$)/.test(v.variant ?? '')
-              ? 'The theme has no viewport breakpoints; size with container queries (@container on a parent, then @min-[30rem]:) or the component props.'
-              : 'Use a variant the theme defines (hover:, focus-visible:, data-[state=open]:, aria-selected:, group-hover: …).'));
+          report(
+            'token-unknown-class',
+            at,
+            cls,
+            `"${cls}": the Caustic theme has no ${v.variant ? `"${v.variant}:"` : 'such'} variant.`,
+            (near.length ? `Nearest variants: ${near.join(', ')}. ` : '') +
+              (/^(sm|md|lg|xl|\d?xl|min|max)(-|$)/.test(v.variant ?? '')
+                ? 'The theme has no viewport breakpoints; size with container queries (@container on a parent, then @min-[30rem]:) or the component props.'
+                : 'Use a variant the theme defines (hover:, focus-visible:, data-[state=open]:, aria-selected:, group-hover: …).'),
+          );
         } else {
-          report('token-unknown-class', at, cls, `"${cls}" is not a utility of the Caustic theme.`,
-            near.length ? `Nearest token utilities: ${near.join(', ')}.` : `Run \`${run('tokens')}\` for the token utilities.`);
+          report(
+            'token-unknown-class',
+            at,
+            cls,
+            `"${cls}" is not a utility of the Caustic theme.`,
+            near.length
+              ? `Nearest token utilities: ${near.join(', ')}.`
+              : `Run \`${run('tokens')}\` for the token utilities.`,
+          );
         }
       }
     }
@@ -374,39 +636,71 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
         const last = i === e.templateSpans.length - 1;
         tokensOf(span.literal.text, span.literal.getStart() + 1, false, last);
       });
-    } else if (ts.isJsxExpression(e) || ts.isParenthesizedExpression(e) || ts.isAsExpression(e) || ts.isSatisfiesExpression(e) || ts.isNonNullExpression(e)) {
+    } else if (
+      ts.isJsxExpression(e) ||
+      ts.isParenthesizedExpression(e) ||
+      ts.isAsExpression(e) ||
+      ts.isSatisfiesExpression(e) ||
+      ts.isNonNullExpression(e)
+    ) {
       visitClassExpr(e.expression, inFn);
     } else if (ts.isConditionalExpression(e)) {
-      visitClassExpr(e.whenTrue, inFn); visitClassExpr(e.whenFalse, inFn);
+      visitClassExpr(e.whenTrue, inFn);
+      visitClassExpr(e.whenFalse, inFn);
     } else if (ts.isBinaryExpression(e)) {
       const op = e.operatorToken.kind;
       if (op === ts.SyntaxKind.AmpersandAmpersandToken) visitClassExpr(e.right, inFn);
-      else if (op === ts.SyntaxKind.BarBarToken || op === ts.SyntaxKind.QuestionQuestionToken || op === ts.SyntaxKind.PlusToken) { visitClassExpr(e.left, inFn); visitClassExpr(e.right, inFn); }
+      else if (
+        op === ts.SyntaxKind.BarBarToken ||
+        op === ts.SyntaxKind.QuestionQuestionToken ||
+        op === ts.SyntaxKind.PlusToken
+      ) {
+        visitClassExpr(e.left, inFn);
+        visitClassExpr(e.right, inFn);
+      }
     } else if (ts.isArrayLiteralExpression(e)) {
-      e.elements.forEach(x => visitClassExpr(x, inFn));
-    } else if (ts.isCallExpression(e) && ts.isIdentifier(e.expression) && CLASS_FNS.has(e.expression.text)) {
+      e.elements.forEach((x) => visitClassExpr(x, inFn));
+    } else if (
+      ts.isCallExpression(e) &&
+      ts.isIdentifier(e.expression) &&
+      CLASS_FNS.has(e.expression.text)
+    ) {
       visitClassCall(e, e.expression.text);
     } else if (ts.isObjectLiteralExpression(e) && inFn) {
       // cn({ 'bg-x': cond }): the keys are classes.
-      for (const p of e.properties) if (ts.isPropertyAssignment(p) && (ts.isStringLiteral(p.name) || ts.isNoSubstitutionTemplateLiteral(p.name))) visitClassExpr(p.name, inFn);
+      for (const p of e.properties)
+        if (
+          ts.isPropertyAssignment(p) &&
+          (ts.isStringLiteral(p.name) || ts.isNoSubstitutionTemplateLiteral(p.name))
+        )
+          visitClassExpr(p.name, inFn);
     }
   };
   const visitClassCall = (call: ts.CallExpression, fn: string) => {
     if (fn === 'cva' || fn === 'tv') {
       visitClassExpr(call.arguments[0], true);
       const cfg = call.arguments[1];
-      if (cfg && ts.isObjectLiteralExpression(cfg)) for (const p of cfg.properties) {
-        if (!ts.isPropertyAssignment(p)) continue;
-        const key = p.name.getText(sf);
-        if (key === 'variants' && ts.isObjectLiteralExpression(p.initializer)) {
-          for (const ax of p.initializer.properties) if (ts.isPropertyAssignment(ax) && ts.isObjectLiteralExpression(ax.initializer))
-            for (const v of ax.initializer.properties) if (ts.isPropertyAssignment(v)) visitClassExpr(v.initializer, true);
+      if (cfg && ts.isObjectLiteralExpression(cfg))
+        for (const p of cfg.properties) {
+          if (!ts.isPropertyAssignment(p)) continue;
+          const key = p.name.getText(sf);
+          if (key === 'variants' && ts.isObjectLiteralExpression(p.initializer)) {
+            for (const ax of p.initializer.properties)
+              if (ts.isPropertyAssignment(ax) && ts.isObjectLiteralExpression(ax.initializer))
+                for (const v of ax.initializer.properties)
+                  if (ts.isPropertyAssignment(v)) visitClassExpr(v.initializer, true);
+          }
+          if (key === 'compoundVariants' && ts.isArrayLiteralExpression(p.initializer)) {
+            for (const el of p.initializer.elements)
+              if (ts.isObjectLiteralExpression(el))
+                for (const q of el.properties)
+                  if (
+                    ts.isPropertyAssignment(q) &&
+                    ['className', 'class'].includes(q.name.getText(sf))
+                  )
+                    visitClassExpr(q.initializer, true);
+          }
         }
-        if (key === 'compoundVariants' && ts.isArrayLiteralExpression(p.initializer)) {
-          for (const el of p.initializer.elements) if (ts.isObjectLiteralExpression(el))
-            for (const q of el.properties) if (ts.isPropertyAssignment(q) && ['className', 'class'].includes(q.name.getText(sf))) visitClassExpr(q.initializer, true);
-        }
-      }
       return;
     }
     for (const a of call.arguments) visitClassExpr(a, true);
@@ -420,30 +714,59 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
       if (!key || key.startsWith('--')) continue; // custom properties carry runtime data: allowed
       const v = p.initializer;
       if (MOTION_STYLE_TIME.test(key) || MOTION_STYLE_CURVE.test(key)) {
-        if (ts.isStringLiteral(v) || ts.isNoSubstitutionTemplateLiteral(v)) reportMotion(p.getStart(), p.getText(sf), `Inline style ${key}`, v.text);
-        else if (MOTION_STYLE_NUMERIC.test(key) && ts.isNumericLiteral(v) && Number(v.text) !== 0) report('motion-literal', p.getStart(), p.getText(sf), `Inline style ${key} hard-codes ${v.text}ms.`, MOTION_TOKEN_FIX);
+        if (ts.isStringLiteral(v) || ts.isNoSubstitutionTemplateLiteral(v))
+          reportMotion(p.getStart(), p.getText(sf), `Inline style ${key}`, v.text);
+        else if (MOTION_STYLE_NUMERIC.test(key) && ts.isNumericLiteral(v) && Number(v.text) !== 0)
+          report(
+            'motion-literal',
+            p.getStart(),
+            p.getText(sf),
+            `Inline style ${key} hard-codes ${v.text}ms.`,
+            MOTION_TOKEN_FIX,
+          );
         continue;
       }
       let lits: string[] = [];
-      if (ts.isStringLiteral(v) || ts.isNoSubstitutionTemplateLiteral(v)) lits = literalsIn(v.text, { namedColors: !NON_COLOR_PROPS.has(key) });
-      else if (ts.isTemplateExpression(v)) lits = [v.head.text, ...v.templateSpans.map(s => s.literal.text)].flatMap(t => literalsIn(t, { namedColors: false }));
+      if (ts.isStringLiteral(v) || ts.isNoSubstitutionTemplateLiteral(v))
+        lits = literalsIn(v.text, { namedColors: !NON_COLOR_PROPS.has(key) });
+      else if (ts.isTemplateExpression(v))
+        lits = [v.head.text, ...v.templateSpans.map((s) => s.literal.text)].flatMap((t) =>
+          literalsIn(t, { namedColors: false }),
+        );
       else if (LENGTH_PROPS.has(key)) {
-        const num = ts.isNumericLiteral(v) ? Number(v.text) : ts.isPrefixUnaryExpression(v) && v.operator === ts.SyntaxKind.MinusToken && ts.isNumericLiteral(v.operand) ? -Number(v.operand.text) : undefined;
-        if (num !== undefined && num !== 0 && ![0.5, 1, 1.5, 2].includes(Math.abs(num))) lits = [`${num}px`];
+        const num = ts.isNumericLiteral(v)
+          ? Number(v.text)
+          : ts.isPrefixUnaryExpression(v) &&
+              v.operator === ts.SyntaxKind.MinusToken &&
+              ts.isNumericLiteral(v.operand)
+            ? -Number(v.operand.text)
+            : undefined;
+        if (num !== undefined && num !== 0 && ![0.5, 1, 1.5, 2].includes(Math.abs(num)))
+          lits = [`${num}px`];
       }
-      reportLiterals(lits, TOKENISED_STYLE.test(key), p.getStart(), p.getText(sf), `Inline style ${key} hard-codes`,
-        'Use a token utility in className. Inline style may only set CSS custom properties (style={{ "--x": value }}) read back by a utility such as bg-(--x).');
+      reportLiterals(
+        lits,
+        TOKENISED_STYLE.test(key),
+        p.getStart(),
+        p.getText(sf),
+        `Inline style ${key} hard-codes`,
+        'Use a token utility in className. Inline style may only set CSS custom properties (style={{ "--x": value }}) read back by a utility such as bg-(--x).',
+      );
     }
   };
 
   // ---- JSX elements ----
-  const attrNamed = (o: Opening, name: string) => attrsOf(o).find((a): a is ts.JsxAttribute => ts.isJsxAttribute(a) && a.name.getText(sf) === name);
+  const attrNamed = (o: Opening, name: string) =>
+    attrsOf(o).find(
+      (a): a is ts.JsxAttribute => ts.isJsxAttribute(a) && a.name.getText(sf) === name,
+    );
   const hasText = (n: ts.Node): boolean => {
     if (ts.isJsxText(n)) return n.text.trim().length > 0;
     if (ts.isJsxExpression(n)) {
       const e = n.expression;
       if (!e) return false;
-      if (ts.isJsxElement(e) || ts.isJsxSelfClosingElement(e) || ts.isJsxFragment(e)) return hasText(e);
+      if (ts.isJsxElement(e) || ts.isJsxSelfClosingElement(e) || ts.isJsxFragment(e))
+        return hasText(e);
       return true; // {label}, {t('save')}, {cond ? a : b}: assume text
     }
     if (ts.isJsxElement(n) || ts.isJsxFragment(n)) return n.children.some(hasText);
@@ -456,7 +779,10 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
     const exp = resolveTag(tag);
     if (exp) return fieldComp && idx.byExport.get(exp) === fieldComp ? 'yes' : 'nested';
     const local = ts.isIdentifier(tag) ? localFns.get(tag.text) : undefined;
-    if (local) return rendersMatching(local, e => !!e && !!fieldComp && idx.byExport.get(e) === fieldComp) ? 'yes' : 'nested';
+    if (local)
+      return rendersMatching(local, (e) => !!e && !!fieldComp && idx.byExport.get(e) === fieldComp)
+        ? 'yes'
+        : 'nested';
     return tagText(tag).endsWith('Fragment') ? 'skip' : 'unknown';
   };
 
@@ -465,40 +791,78 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
     const perExport = comp.exportProps?.[exp];
     const props: Record<string, CatalogProp> = perExport ?? comp.props ?? {};
     const part = idx.partByExport.get(exp);
-    const hasSpread = attrsOf(o).some(a => ts.isJsxSpreadAttribute(a));
+    const hasSpread = attrsOf(o).some((a) => ts.isJsxSpreadAttribute(a));
 
     // prop-unknown / prop-invalid-value
     if (Object.keys(props).length) {
       const el = part?.el ?? comp.el;
       const html = htmlAttributes(el);
-      const known = new Set([...Object.keys(props), ...Object.keys(comp.events ?? {}), ...(perExport ? [] : [...Object.entries(comp.variants ?? {}).filter(([, v]) => v.owner === 'root').map(([k]) => k), ...(comp.sizes ? ['size'] : [])])]);
+      const known = new Set([
+        ...Object.keys(props),
+        ...Object.keys(comp.events ?? {}),
+        ...(perExport
+          ? []
+          : [
+              ...Object.entries(comp.variants ?? {})
+                .filter(([, v]) => v.owner === 'root')
+                .map(([k]) => k),
+              ...(comp.sizes ? ['size'] : []),
+            ]),
+      ]);
       for (const a of attrsOf(o)) {
         if (!ts.isJsxAttribute(a) || ts.isJsxNamespacedName(a.name)) continue;
         const name = a.name.text;
         if (!known.has(name) && !isPassThrough(name) && !html.has(name)) {
           const near = closest(name, known, 1);
-          report('prop-unknown', a.getStart(), a.getText(sf), `<${tagText(o.tagName)}> has no prop "${name}".`,
-            (near.length ? `Did you mean ${near[0]}? ` : '') + `See \`${run(`show ${comp.id} --depth api`)}\` for its props.`);
+          report(
+            'prop-unknown',
+            a.getStart(),
+            a.getText(sf),
+            `<${tagText(o.tagName)}> has no prop "${name}".`,
+            (near.length ? `Did you mean ${near[0]}? ` : '') +
+              `See \`${run(`show ${comp.id} --depth api`)}\` for its props.`,
+          );
           continue;
         }
         const def: Deprecatable | undefined = props[name];
         if (def?.deprecated === true) {
-          report('prop-deprecated', a.getStart(), a.getText(sf), `<${tagText(o.tagName)}> ${name} is deprecated.`,
-            `${replacementOf(def) ? `Use ${replacementOf(def)}. ` : ''}See \`${run(`show ${comp.id} --depth api`)}\` for the current name.`);
+          report(
+            'prop-deprecated',
+            a.getStart(),
+            a.getText(sf),
+            `<${tagText(o.tagName)}> ${name} is deprecated.`,
+            `${replacementOf(def) ? `Use ${replacementOf(def)}. ` : ''}See \`${run(`show ${comp.id} --depth api`)}\` for the current name.`,
+          );
         }
         const oldValues = deprecatedValues(def);
         const values = def?.values;
         for (const { value, node } of stringValues(a)) {
           if (oldValues.has(value)) {
             const use = def?.replacements?.[value];
-            report('prop-deprecated', node.getStart(), a.getText(sf), `${name}="${value}" is a deprecated value of <${tagText(o.tagName)}> ${name}.`,
-              `${use ? `Use ${use}. ` : ''}Current values: ${(values ?? []).filter(v => !oldValues.has(v)).map(x => `"${x}"`).join(', ')}.`);
+            report(
+              'prop-deprecated',
+              node.getStart(),
+              a.getText(sf),
+              `${name}="${value}" is a deprecated value of <${tagText(o.tagName)}> ${name}.`,
+              `${use ? `Use ${use}. ` : ''}Current values: ${(values ?? [])
+                .filter((v) => !oldValues.has(v))
+                .map((x) => `"${x}"`)
+                .join(', ')}.`,
+            );
             continue;
           }
           if (!values?.length || values.includes(value)) continue;
           const near = closest(value, values, 1);
-          report('prop-invalid-value', node.getStart(), a.getText(sf), `${name}="${value}" is not a value of <${tagText(o.tagName)}> ${name}.`,
-            `${near.length ? `Use ${name}="${near[0]}". ` : ''}Values: ${values.filter(v => !oldValues.has(v)).map(x => `"${x}"`).join(', ')}.`);
+          report(
+            'prop-invalid-value',
+            node.getStart(),
+            a.getText(sf),
+            `${name}="${value}" is not a value of <${tagText(o.tagName)}> ${name}.`,
+            `${near.length ? `Use ${name}="${near[0]}". ` : ''}Values: ${values
+              .filter((v) => !oldValues.has(v))
+              .map((x) => `"${x}"`)
+              .join(', ')}.`,
+          );
         }
       }
     }
@@ -507,29 +871,50 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
     if (exp === comp.name && comp.a11y?.labelRequired && !hasSpread) {
       // A labelling prop of any spelling counts (label, title, inputLabel, uploadLabel, labels={…}, question, legend …),
       // and an id may be the target of <label htmlFor>.
-      const labelled = attrsOf(o).some(a => ts.isJsxAttribute(a) && /label|title|legend|question|heading|^id$/i.test(a.name.getText(sf)));
+      const labelled = attrsOf(o).some(
+        (a) =>
+          ts.isJsxAttribute(a) &&
+          /label|title|legend|question|heading|^id$/i.test(a.name.getText(sf)),
+      );
       const hasTextChild = ts.isJsxOpeningElement(o) && o.parent.children.some(hasText);
       if (!labelled && !hasTextChild && contextOf(elementOf(o), labelTest, 'no') === 'no') {
-        report('prop-missing-label', o.getStart(), o.getText(sf), `<${tagText(o.tagName)}> has no accessible name.`,
-          'Add aria-label (or label / aria-labelledby), visible text, or wrap it in <Field label="…">.');
+        report(
+          'prop-missing-label',
+          o.getStart(),
+          o.getText(sf),
+          `<${tagText(o.tagName)}> has no accessible name.`,
+          'Add aria-label (or label / aria-labelledby), visible text, or wrap it in <Field label="…">.',
+        );
       }
     }
 
     // compose-outside-parent
     if (part?.parent) {
-      const allowed = new Set([comp.name, ...(comp.exports ?? []).filter(e => /^[A-Z]/.test(e))]);
+      const allowed = new Set([comp.name, ...(comp.exports ?? []).filter((e) => /^[A-Z]/.test(e))]);
       allowed.delete(exp);
-      const importsParent = [...locals.values()].some(e => allowed.has(e)) || namespaces.size > 0;
-      const ctx = contextOf(elementOf(o), parentTest(comp, allowed), importsParent ? 'no' : 'unknown');
+      const importsParent = [...locals.values()].some((e) => allowed.has(e)) || namespaces.size > 0;
+      const ctx = contextOf(
+        elementOf(o),
+        parentTest(comp, allowed),
+        importsParent ? 'no' : 'unknown',
+      );
       if (ctx !== 'yes') {
-        report('compose-outside-parent', o.getStart(), firstLine(o.getText(sf)),
-          ctx === 'no' ? `<${exp}> is rendered outside <${comp.name}>.` : `<${exp}> has no <${comp.name}> around it in this file; it may be composed in another file or by another component.`,
-          `Render it inside <${comp.name}>${part.parent !== comp.name ? ` (in <${part.parent}>)` : ''}. See \`${run(`show ${comp.id}`)}\` for the parts.`, ctx === 'no' ? undefined : 'advisory');
+        report(
+          'compose-outside-parent',
+          o.getStart(),
+          firstLine(o.getText(sf)),
+          ctx === 'no'
+            ? `<${exp}> is rendered outside <${comp.name}>.`
+            : `<${exp}> has no <${comp.name}> around it in this file; it may be composed in another file or by another component.`,
+          `Render it inside <${comp.name}>${part.parent !== comp.name ? ` (in <${part.parent}>)` : ''}. See \`${run(`show ${comp.id}`)}\` for the parts.`,
+          ctx === 'no' ? undefined : 'advisory',
+        );
       }
     }
   };
 
-  const suggestNames = (names: string[]) => names.map(n => idx.byName.get(n)).filter((c): c is CatalogComponent => !!c);
+  const suggestNames = (names: string[]) =>
+    names.map((n) => idx.byName.get(n)).filter((c): c is CatalogComponent => !!c);
   const checkRaw = (o: Opening) => {
     if (!usesCaustic || !ts.isIdentifier(o.tagName)) return;
     const tag = o.tagName.text;
@@ -543,12 +928,21 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
     } else names = RAW_TAGS[tag];
     const role = attrNamed(o, 'role');
     const roleValue = role ? stringValues(role)[0]?.value : undefined;
-    if (!names && roleValue && RAW_ROLES[roleValue]) { names = RAW_ROLES[roleValue]; what = `<${tag} role="${roleValue}">`; }
+    if (!names && roleValue && RAW_ROLES[roleValue]) {
+      names = RAW_ROLES[roleValue];
+      what = `<${tag} role="${roleValue}">`;
+    }
     if (!names) return;
     const comps = suggestNames(names);
     if (!comps.length) return;
-    const list = comps.map(c => `${c.name} (\`${run(`show ${c.id}`)}\`)`).join(' or ');
-    report('compose-reinvented', o.getStart(), firstLine(o.getText(sf)), `Raw ${what} in a file that uses Caustic.`, `Use ${list}; it carries the tokens, states and accessibility.`);
+    const list = comps.map((c) => `${c.name} (\`${run(`show ${c.id}`)}\`)`).join(' or ');
+    report(
+      'compose-reinvented',
+      o.getStart(),
+      firstLine(o.getText(sf)),
+      `Raw ${what} in a file that uses Caustic.`,
+      `Use ${list}; it carries the tokens, states and accessibility.`,
+    );
   };
 
   // ---- accessibility ----
@@ -556,39 +950,83 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
     if (ts.isJsxText(c)) return c.text.trim() === '';
     const o = ts.isJsxElement(c) ? c.openingElement : ts.isJsxSelfClosingElement(c) ? c : undefined;
     if (!o) return false;
-    if (attrsOf(o).some(a => ts.isJsxSpreadAttribute(a) || ts.isJsxAttribute(a) && NAME_ATTR.test(a.name.getText(sf)))) return false;
+    if (
+      attrsOf(o).some(
+        (a) =>
+          ts.isJsxSpreadAttribute(a) ||
+          (ts.isJsxAttribute(a) && NAME_ATTR.test(a.name.getText(sf))),
+      )
+    )
+      return false;
     if (ts.isJsxElement(c) && c.children.some(hasText)) return false;
-    return ts.isIdentifier(o.tagName) ? (iconLocals.has(o.tagName.text) || o.tagName.text === 'svg') : false;
+    return ts.isIdentifier(o.tagName)
+      ? iconLocals.has(o.tagName.text) || o.tagName.text === 'svg'
+      : false;
   };
   const checkA11y = (o: Opening) => {
     const tag = ts.isIdentifier(o.tagName) ? o.tagName.text : undefined;
     const intrinsic = isIntrinsic(o.tagName);
-    const spread = attrsOf(o).some(a => ts.isJsxSpreadAttribute(a));
+    const spread = attrsOf(o).some((a) => ts.isJsxSpreadAttribute(a));
     const tabIndex = attrNamed(o, 'tabIndex');
     const tabValue = numberOf(tabIndex);
 
     if (tabIndex && tabValue !== undefined && tabValue > 0) {
-      report('a11y-tabindex-positive', tabIndex.getStart(), tabIndex.getText(sf), `tabIndex=${tabValue} overrides the natural focus order.`,
-        'Use tabIndex={0} to make an element focusable in document order, or tabIndex={-1} for focus set from code; reorder the markup to change the order.');
+      report(
+        'a11y-tabindex-positive',
+        tabIndex.getStart(),
+        tabIndex.getText(sf),
+        `tabIndex=${tabValue} overrides the natural focus order.`,
+        'Use tabIndex={0} to make an element focusable in document order, or tabIndex={-1} for focus set from code; reorder the markup to change the order.',
+      );
     }
 
     const roleAttr = attrNamed(o, 'role');
     const role = roleAttr ? stringValues(roleAttr)[0]?.value : undefined;
-    if (intrinsic && tag === 'img' && !attrNamed(o, 'alt') && !spread && role !== 'presentation' && role !== 'none') {
-      report('a11y-img-alt', o.getStart(), firstLine(o.getText(sf)), '<img> has no alt attribute.',
-        'Add alt="…" describing the image, or alt="" when it is decorative.');
+    if (
+      intrinsic &&
+      tag === 'img' &&
+      !attrNamed(o, 'alt') &&
+      !spread &&
+      role !== 'presentation' &&
+      role !== 'none'
+    ) {
+      report(
+        'a11y-img-alt',
+        o.getStart(),
+        firstLine(o.getText(sf)),
+        '<img> has no alt attribute.',
+        'Add alt="…" describing the image, or alt="" when it is decorative.',
+      );
     }
 
     const onClick = attrNamed(o, 'onClick');
     // An <a> without href takes no focus, so it counts as a plain element too.
-    const isStatic = tag !== undefined && (STATIC_TAGS.has(tag) || tag === 'a' && !attrNamed(o, 'href'));
-    if (intrinsic && tag && isStatic && onClick && !spread && role !== 'presentation' && role !== 'none' && !isTrue(attrNamed(o, 'aria-hidden')) && !isGuardHandler(onClick) && !attrNamed(o, 'onKeyDown') && !attrNamed(o, 'onKeyUp')) {
+    const isStatic =
+      tag !== undefined && (STATIC_TAGS.has(tag) || (tag === 'a' && !attrNamed(o, 'href')));
+    if (
+      intrinsic &&
+      tag &&
+      isStatic &&
+      onClick &&
+      !spread &&
+      role !== 'presentation' &&
+      role !== 'none' &&
+      !isTrue(attrNamed(o, 'aria-hidden')) &&
+      !isGuardHandler(onClick) &&
+      !attrNamed(o, 'onKeyDown') &&
+      !attrNamed(o, 'onKeyUp')
+    ) {
       const missing = [!roleAttr ? 'role' : '', !tabIndex ? 'tabIndex' : ''].filter(Boolean);
       const message = missing.length
         ? `<${tag}> handles clicks but has no ${missing.join(' and ')}, so keyboard users cannot reach it.`
         : `<${tag}> handles clicks but has no onKeyDown handler, so keyboard users cannot activate it.`;
-      report('a11y-click-on-static', onClick.getStart(), firstLine(o.getText(sf)), message,
-        'Use a Button (or a link with href) for the action. If it must stay a plain element, add role="button", tabIndex={0} and an onKeyDown handler for Enter and Space.');
+      report(
+        'a11y-click-on-static',
+        onClick.getStart(),
+        firstLine(o.getText(sf)),
+        message,
+        'Use a Button (or a link with href) for the action. If it must stay a plain element, add role="button", tabIndex={0} and an onKeyDown handler for Enter and Space.',
+      );
     }
 
     const hidden = attrNamed(o, 'aria-hidden');
@@ -597,22 +1035,42 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
       const comp = exp ? idx.byExport.get(exp) : undefined;
       const el = intrinsic ? tag : comp && exp === comp.name ? comp.el : undefined;
       const type = attrNamed(o, 'type');
-      const focusable = tabValue !== undefined && tabValue >= 0
-        || el === 'button' || el === 'select' || el === 'textarea' || el === 'summary'
-        || el === 'a' && !!attrNamed(o, 'href')
-        || el === 'input' && !(type && stringValues(type)[0]?.value === 'hidden');
+      const focusable =
+        (tabValue !== undefined && tabValue >= 0) ||
+        el === 'button' ||
+        el === 'select' ||
+        el === 'textarea' ||
+        el === 'summary' ||
+        (el === 'a' && !!attrNamed(o, 'href')) ||
+        (el === 'input' && !(type && stringValues(type)[0]?.value === 'hidden'));
       if (focusable && hidden) {
-        report('a11y-aria-hidden-focusable', hidden.getStart(), firstLine(o.getText(sf)), `<${tagText(o.tagName)}> is focusable but has aria-hidden.`,
-          'Remove aria-hidden, or take the element out of the tab order as well (tabIndex={-1} and disabled, or render it only when visible).');
+        report(
+          'a11y-aria-hidden-focusable',
+          hidden.getStart(),
+          firstLine(o.getText(sf)),
+          `<${tagText(o.tagName)}> is focusable but has aria-hidden.`,
+          'Remove aria-hidden, or take the element out of the tab order as well (tabIndex={-1} and disabled, or render it only when visible).',
+        );
       }
     }
 
     // prop-missing-label for a raw button whose only content is an icon (Button and IconButton are covered through the catalog).
-    if (intrinsic && tag === 'button' && ts.isJsxOpeningElement(o) && !spread && !attrsOf(o).some(a => ts.isJsxAttribute(a) && NAME_ATTR.test(a.name.getText(sf)))) {
-      const kids = o.parent.children.filter(c => !(ts.isJsxText(c) && c.text.trim() === ''));
+    if (
+      intrinsic &&
+      tag === 'button' &&
+      ts.isJsxOpeningElement(o) &&
+      !spread &&
+      !attrsOf(o).some((a) => ts.isJsxAttribute(a) && NAME_ATTR.test(a.name.getText(sf)))
+    ) {
+      const kids = o.parent.children.filter((c) => !(ts.isJsxText(c) && c.text.trim() === ''));
       if (kids.length && kids.every(isIconChild)) {
-        report('prop-missing-label', o.getStart(), firstLine(o.getText(sf)), `<${tagText(o.tagName)}> contains only an icon and has no accessible name.`,
-          'Add aria-label="…" (or title), or use <IconButton label="…">.');
+        report(
+          'prop-missing-label',
+          o.getStart(),
+          firstLine(o.getText(sf)),
+          `<${tagText(o.tagName)}> contains only an icon and has no accessible name.`,
+          'Add aria-label="…" (or title), or use <IconButton label="…">.',
+        );
       }
     }
   };
@@ -621,10 +1079,19 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
   const visit = (n: ts.Node) => {
     if (ts.isJsxAttribute(n) && ts.isIdentifier(n.name)) {
       const name = n.name.text;
-      if (/^(className|class)$|ClassName$/.test(name) && n.initializer) visitClassExpr(n.initializer, false);
-      if (name === 'style' && n.initializer && ts.isJsxExpression(n.initializer) && n.initializer.expression && ts.isObjectLiteralExpression(n.initializer.expression)) checkStyle(n.initializer.expression);
+      if (/^(className|class)$|ClassName$/.test(name) && n.initializer)
+        visitClassExpr(n.initializer, false);
+      if (
+        name === 'style' &&
+        n.initializer &&
+        ts.isJsxExpression(n.initializer) &&
+        n.initializer.expression &&
+        ts.isObjectLiteralExpression(n.initializer.expression)
+      )
+        checkStyle(n.initializer.expression);
     }
-    if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && CLASS_FNS.has(n.expression.text)) visitClassCall(n, n.expression.text);
+    if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && CLASS_FNS.has(n.expression.text))
+      visitClassCall(n, n.expression.text);
     if (ts.isJsxOpeningElement(n) || ts.isJsxSelfClosingElement(n)) {
       checkA11y(n);
       if (isIntrinsic(n.tagName)) checkRaw(n);

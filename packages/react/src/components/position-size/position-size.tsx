@@ -1,5 +1,16 @@
 'use client';
-import { ChevronDown, FlipHorizontal2, FlipVertical2, Link, Maximize2, Minimize2, MoveHorizontal, MoveVertical, RotateCw, SlidersHorizontal } from '../../icons/index.ts';
+import {
+  ChevronDown,
+  FlipHorizontal2,
+  FlipVertical2,
+  Link,
+  Maximize2,
+  Minimize2,
+  MoveHorizontal,
+  MoveVertical,
+  RotateCw,
+  SlidersHorizontal,
+} from '../../icons/index.ts';
 import { useState, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -9,7 +20,13 @@ import { IconButton } from '../icon-button/icon-button.tsx';
 import { Menu, MenuItem } from '../menu/menu.tsx';
 import { NumberField, type NumberFieldDraft } from '../number-field/number-field.tsx';
 import { Select, SelectOption } from '../select/select.tsx';
-import { positionSizeFlip, positionSizeMode, positionSizeRow, positionSizeTurnRow, positionSizeVariants } from './position-size.variants.ts';
+import {
+  positionSizeFlip,
+  positionSizeMode,
+  positionSizeRow,
+  positionSizeTurnRow,
+  positionSizeVariants,
+} from './position-size.variants.ts';
 
 export interface Geometry {
   x: number | null;
@@ -20,15 +37,32 @@ export interface Geometry {
 }
 export type SizingMode = 'fixed' | 'hug' | 'fill';
 export type SizeAxis = 'width' | 'height';
-export type PositionSizeField = 'x' | 'y' | 'width' | 'height' | 'rotation' | 'widthMode' | 'heightMode' | 'lockRatio' | 'flipX' | 'flipY' | 'constraints';
+export type PositionSizeField =
+  | 'x'
+  | 'y'
+  | 'width'
+  | 'height'
+  | 'rotation'
+  | 'widthMode'
+  | 'heightMode'
+  | 'lockRatio'
+  | 'flipX'
+  | 'flipY'
+  | 'constraints';
 export type PositionSizeFieldFlags = Partial<Record<PositionSizeField, boolean>>;
 type PositionSizeDraftField = 'x' | 'y' | 'width' | 'height' | 'rotation';
-export interface PositionSizeDraft extends NumberFieldDraft { field: PositionSizeDraftField }
+export interface PositionSizeDraft extends NumberFieldDraft {
+  field: PositionSizeDraftField;
+}
 type PositionSizeChange =
   | { field: PositionSizeDraftField; value: number }
   | { field: 'widthMode' | 'heightMode'; value: SizingMode }
   | { field: 'lockRatio' | 'flipX' | 'flipY'; value: boolean };
-interface PositionSizeLimit { min?: number | undefined; max?: number | undefined; step?: number | undefined }
+interface PositionSizeLimit {
+  min?: number | undefined;
+  max?: number | undefined;
+  step?: number | undefined;
+}
 export interface PositionSizeLabels {
   x: string;
   y: string;
@@ -51,7 +85,10 @@ export interface PositionSizeLabels {
   mixed: string;
 }
 
-export interface PositionSizeProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
+export interface PositionSizeProps extends Omit<
+  ComponentProps<'div'>,
+  'defaultValue' | 'onChange'
+> {
   /** Controlled geometry. null shows the mixed label in that field. */
   value?: Geometry | undefined;
   /** Uncontrolled initial geometry. */
@@ -105,24 +142,81 @@ export interface PositionSizeProps extends Omit<ComponentProps<'div'>, 'defaultV
 
 const EMPTY: Geometry = { x: null, y: null, width: null, height: null, rotation: null };
 
-const flagged = (flags: boolean | PositionSizeFieldFlags | undefined, field: PositionSizeField) => flags === true || (typeof flags === 'object' && flags[field] === true);
+const flagged = (flags: boolean | PositionSizeFieldFlags | undefined, field: PositionSizeField) =>
+  flags === true || (typeof flags === 'object' && flags[field] === true);
 /** Attributes of a toggle or button whose field is being written elsewhere. */
 const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } as const;
 const allSizingModes: readonly SizingMode[] = ['fixed', 'hug', 'fill'];
-const isSizingMode = (v: string): v is SizingMode => allSizingModes.some(mode => mode === v);
+const isSizingMode = (v: string): v is SizingMode => allSizingModes.some((mode) => mode === v);
 
 /** Geometry block of the inspector: X Y and rotation, W H with sizing modes and aspect lock, then flips and constraints. */
 export function PositionSize({
-  value, defaultValue = EMPTY, onValueChange, widthMode = 'fixed', heightMode = 'fixed', onModeChange, onModeOpen,
-  lockRatio, onLockChange, flipX, flipY, onFlipChange, onConstraintsClick, disabled = false, commitMode = 'live', mixed, readOnly, labels,
-  onDraftChange, onPreviewChange, invalid, describedBy, limits, sizingModes, modeControl = 'pill', derivedReadOnly = true, onFieldFocus, onFieldBlur, onFieldCommit,
-  className, children, ...props
+  value,
+  defaultValue = EMPTY,
+  onValueChange,
+  widthMode = 'fixed',
+  heightMode = 'fixed',
+  onModeChange,
+  onModeOpen,
+  lockRatio,
+  onLockChange,
+  flipX,
+  flipY,
+  onFlipChange,
+  onConstraintsClick,
+  disabled = false,
+  commitMode = 'live',
+  mixed,
+  readOnly,
+  labels,
+  onDraftChange,
+  onPreviewChange,
+  invalid,
+  describedBy,
+  limits,
+  sizingModes,
+  modeControl = 'pill',
+  derivedReadOnly = true,
+  onFieldFocus,
+  onFieldBlur,
+  onFieldCommit,
+  className,
+  children,
+  ...props
 }: PositionSizeProps): JSX.Element {
-  const contract = useFieldContract<PositionSizeChange, PositionSizeField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
-  const [geo, setGeo] = useControllableState<Geometry>({ value, defaultValue, onChange: onValueChange });
-  const [lock, setLock] = useControllableState<boolean | null>({ value: lockRatio, defaultValue: false, onChange: on => { if (on !== null) onLockChange?.(on); } });
-  const [fx, setFx] = useControllableState<boolean | null>({ value: flipX, defaultValue: false, onChange: on => { if (on !== null) onFlipChange?.({ axis: 'x', on }); } });
-  const [fy, setFy] = useControllableState<boolean | null>({ value: flipY, defaultValue: false, onChange: on => { if (on !== null) onFlipChange?.({ axis: 'y', on }); } });
+  const contract = useFieldContract<PositionSizeChange, PositionSizeField>({
+    invalid,
+    describedBy,
+    onFieldFocus,
+    onFieldBlur,
+    onFieldCommit,
+  });
+  const [geo, setGeo] = useControllableState<Geometry>({
+    value,
+    defaultValue,
+    onChange: onValueChange,
+  });
+  const [lock, setLock] = useControllableState<boolean | null>({
+    value: lockRatio,
+    defaultValue: false,
+    onChange: (on) => {
+      if (on !== null) onLockChange?.(on);
+    },
+  });
+  const [fx, setFx] = useControllableState<boolean | null>({
+    value: flipX,
+    defaultValue: false,
+    onChange: (on) => {
+      if (on !== null) onFlipChange?.({ axis: 'x', on });
+    },
+  });
+  const [fy, setFy] = useControllableState<boolean | null>({
+    value: flipY,
+    defaultValue: false,
+    onChange: (on) => {
+      if (on !== null) onFlipChange?.({ axis: 'y', on });
+    },
+  });
   const [previewing, setPreviewing] = useState<Geometry | null>(null);
   const shown = previewing ?? geo;
 
@@ -143,19 +237,31 @@ export function PositionSize({
     commitMode,
     ...limits?.[key],
     ...contract.inputProps(key, flagged(readOnly, key) || flagged(disabled, key)),
-    onValueChange: (n: number) => { contract.commit(key, { field: key, value: n }, () => setGeo(build(key, n))); },
-    onDraftChange: (d: NumberFieldDraft) => { contract.draft(key, d); onDraftChange?.({ ...d, field: key }); },
-    onPreviewChange: (n: number | null) => { const next = n === null ? null : build(key, n); setPreviewing(next); onPreviewChange?.(next); },
+    onValueChange: (n: number) => {
+      contract.commit(key, { field: key, value: n }, () => setGeo(build(key, n)));
+    },
+    onDraftChange: (d: NumberFieldDraft) => {
+      contract.draft(key, d);
+      onDraftChange?.({ ...d, field: key });
+    },
+    onPreviewChange: (n: number | null) => {
+      const next = n === null ? null : build(key, n);
+      setPreviewing(next);
+      onPreviewChange?.(next);
+    },
   });
 
   const mode = (axis: SizeAxis, m: SizingMode | null): ReactNode => {
     const key = axis === 'width' ? 'widthMode' : 'heightMode';
     const isMixed = m === null || flagged(mixed, key);
-    const offers = (x: SizingMode) => x === m || (sizingModes?.[axis] ?? ['fixed', 'hug', 'fill']).includes(x);
+    const offers = (x: SizingMode) =>
+      x === m || (sizingModes?.[axis] ?? ['fixed', 'hug', 'fill']).includes(x);
     if (modeControl === 'select') return undefined;
     if (m === 'fixed' && !isMixed) return undefined;
     const fixedIcon = axis === 'width' ? <MoveHorizontal /> : <MoveVertical />;
-    const pick = (next: SizingMode) => () => { contract.commit(key, { field: key, value: next }, () => onModeChange?.({ axis, mode: next })); };
+    const pick = (next: SizingMode) => () => {
+      contract.commit(key, { field: key, value: next }, () => onModeChange?.({ axis, mode: next }));
+    };
     const sizing = axis === 'width' ? labels.widthSizing : labels.heightSizing;
     const isReadOnly = flagged(readOnly, key);
     const shownMode = isMixed ? 'mixed' : m === 'fill' ? 'fill' : 'hug';
@@ -168,21 +274,47 @@ export function PositionSize({
         aria-haspopup="menu"
         disabled={flagged(disabled, key)}
         className={positionSizeMode({ mode: shownMode })}
-        onClick={() => { if (!isReadOnly) onModeOpen?.(axis); }}
+        onClick={() => {
+          if (!isReadOnly) onModeOpen?.(axis);
+        }}
         {...(isReadOnly ? busy : {})}
       >
-        {shownMode === 'fill' ? <Maximize2 data-slot="position-size-mode-icon" aria-hidden className="size-icon-xs" /> : null}
-        {shownMode === 'hug' ? <Minimize2 data-slot="position-size-mode-icon" aria-hidden className="size-icon-xs" /> : null}
+        {shownMode === 'fill' ? (
+          <Maximize2 data-slot="position-size-mode-icon" aria-hidden className="size-icon-xs" />
+        ) : null}
+        {shownMode === 'hug' ? (
+          <Minimize2 data-slot="position-size-mode-icon" aria-hidden className="size-icon-xs" />
+        ) : null}
         {isMixed || m === null ? labels.mixed : labels.mode[m]}
-        <ChevronDown data-slot="position-size-mode-chevron" aria-hidden className="size-chevron-xs" />
+        <ChevronDown
+          data-slot="position-size-mode-chevron"
+          aria-hidden
+          className="size-chevron-xs"
+        />
       </button>
     );
     if (isReadOnly) return pill;
     return (
       <Menu trigger={pill} aria-label={labels[axis]} align="end">
-        {offers('fixed') && <MenuItem icon={fixedIcon} end={<span className="tabular-nums">{geo[axis]}</span>} onSelect={pick('fixed')}>{labels.mode.fixed}</MenuItem>}
-        {offers('hug') && <MenuItem icon={<Minimize2 />} onSelect={pick('hug')}>{labels.mode.hug}</MenuItem>}
-        {offers('fill') && <MenuItem icon={<Maximize2 />} onSelect={pick('fill')}>{labels.mode.fill}</MenuItem>}
+        {offers('fixed') && (
+          <MenuItem
+            icon={fixedIcon}
+            end={<span className="tabular-nums">{geo[axis]}</span>}
+            onSelect={pick('fixed')}
+          >
+            {labels.mode.fixed}
+          </MenuItem>
+        )}
+        {offers('hug') && (
+          <MenuItem icon={<Minimize2 />} onSelect={pick('hug')}>
+            {labels.mode.hug}
+          </MenuItem>
+        )}
+        {offers('fill') && (
+          <MenuItem icon={<Maximize2 />} onSelect={pick('fill')}>
+            {labels.mode.fill}
+          </MenuItem>
+        )}
       </Menu>
     );
   };
@@ -194,7 +326,7 @@ export function PositionSize({
     const isMixed = m === null || flagged(mixed, key);
     const sizing = axis === 'width' ? labels.widthSizing : labels.heightSizing;
     const allowed = sizingModes?.[axis] ?? ['fixed', 'hug', 'fill'];
-    const options = allSizingModes.filter(x => x === m || allowed.includes(x));
+    const options = allSizingModes.filter((x) => x === m || allowed.includes(x));
     const isReadOnly = flagged(readOnly, key);
     return (
       <Select
@@ -204,44 +336,136 @@ export function PositionSize({
         value={isMixed || m === null ? '' : m}
         placeholder={labels.mixed}
         disabled={flagged(disabled, key) || options.length < 2}
-        onValueChange={next => { if (!isReadOnly && isSizingMode(next)) contract.commit(key, { field: key, value: next }, () => onModeChange?.({ axis, mode: next })); }}
+        onValueChange={(next) => {
+          if (!isReadOnly && isSizingMode(next))
+            contract.commit(key, { field: key, value: next }, () =>
+              onModeChange?.({ axis, mode: next }),
+            );
+        }}
         {...contract.attrs(key)}
         {...(isReadOnly ? busy : {})}
       >
-        {options.map(option => <SelectOption key={option} value={option}>{labels.mode[option]}</SelectOption>)}
+        {options.map((option) => (
+          <SelectOption key={option} value={option}>
+            {labels.mode[option]}
+          </SelectOption>
+        ))}
       </Select>
     );
   };
 
   const toggle = (name: 'lockRatio' | 'flipX' | 'flipY', state: boolean | null) => ({
     ...contract.attrs(name),
-    onFocus: () => { if (!flagged(readOnly, name) && !flagged(disabled, name)) contract.focus(name); },
-    onBlur: () => { if (!flagged(readOnly, name) && !flagged(disabled, name)) contract.blur(name); },
+    onFocus: () => {
+      if (!flagged(readOnly, name) && !flagged(disabled, name)) contract.focus(name);
+    },
+    onBlur: () => {
+      if (!flagged(readOnly, name) && !flagged(disabled, name)) contract.blur(name);
+    },
     pressed: state === true,
     disabled: flagged(disabled, name),
     ...(flagged(mixed, name) || state === null ? { 'aria-pressed': 'mixed' as const } : {}),
     ...(flagged(readOnly, name) ? busy : {}),
   });
   /** The slot wrapper of a field being written elsewhere carries the busy state as well. */
-  const wrap = (name: PositionSizeDraftField) => ({ ...contract.wrapAttrs(name), ...(flagged(readOnly, name) ? { 'aria-busy': true as const, 'data-readonly': true as const } : {}) });
-  const guard = (name: 'lockRatio' | 'flipX' | 'flipY', set: (on: boolean) => void) => (on: boolean) => { if (!flagged(readOnly, name)) contract.commit(name, { field: name, value: on }, () => set(on)); };
+  const wrap = (name: PositionSizeDraftField) => ({
+    ...contract.wrapAttrs(name),
+    ...(flagged(readOnly, name)
+      ? { 'aria-busy': true as const, 'data-readonly': true as const }
+      : {}),
+  });
+  const guard =
+    (name: 'lockRatio' | 'flipX' | 'flipY', set: (on: boolean) => void) => (on: boolean) => {
+      if (!flagged(readOnly, name))
+        contract.commit(name, { field: name, value: on }, () => set(on));
+    };
 
   return (
-    <div data-slot="position-size" aria-disabled={disabled === true || undefined} className={cn(positionSizeVariants(), className)} {...props}>
+    <div
+      data-slot="position-size"
+      aria-disabled={disabled === true || undefined}
+      className={cn(positionSizeVariants(), className)}
+      {...props}
+    >
       <div data-slot="position-size-position" className={positionSizeRow({ row: 'position' })}>
-        <div data-slot="position-size-x" className="min-w-0" {...wrap('x')}><NumberField aria-label={labels.x} label={labels.xShort} {...field('x')} /></div>
-        <div data-slot="position-size-y" className="min-w-0" {...wrap('y')}><NumberField aria-label={labels.y} label={labels.yShort} {...field('y')} /></div>
-        <div data-slot="position-size-rotation" className="min-w-0" {...wrap('rotation')}><NumberField aria-label={labels.rotation} label={<RotateCw />} suffix="°" {...field('rotation')} /></div>
+        <div data-slot="position-size-x" className="min-w-0" {...wrap('x')}>
+          <NumberField aria-label={labels.x} label={labels.xShort} {...field('x')} />
+        </div>
+        <div data-slot="position-size-y" className="min-w-0" {...wrap('y')}>
+          <NumberField aria-label={labels.y} label={labels.yShort} {...field('y')} />
+        </div>
+        <div data-slot="position-size-rotation" className="min-w-0" {...wrap('rotation')}>
+          <NumberField
+            aria-label={labels.rotation}
+            label={<RotateCw />}
+            suffix="°"
+            {...field('rotation')}
+          />
+        </div>
       </div>
       <div data-slot="position-size-size" className={positionSizeRow({ row: 'size' })}>
-        <div data-slot="position-size-width" className={modeControl === 'select' ? 'grid min-w-0 gap-4' : 'min-w-0'} {...wrap('width')}><NumberField aria-label={labels.width} label={labels.widthShort} suffix={mode('width', widthMode)} {...field('width', derivedReadOnly && (widthMode === 'hug' || widthMode === 'fill'))} />{modeSelect('width', widthMode)}</div>
-        <div data-slot="position-size-height" className={modeControl === 'select' ? 'grid min-w-0 gap-4' : 'min-w-0'} {...wrap('height')}><NumberField aria-label={labels.height} label={labels.heightShort} suffix={mode('height', heightMode)} {...field('height', derivedReadOnly && (heightMode === 'hug' || heightMode === 'fill'))} />{modeSelect('height', heightMode)}</div>
-        <IconButton data-slot="position-size-lock" label={labels.lockRatio} size="xs" onPressedChange={guard('lockRatio', setLock)} {...toggle('lockRatio', lock)}><Link /></IconButton>
+        <div
+          data-slot="position-size-width"
+          className={modeControl === 'select' ? 'grid min-w-0 gap-4' : 'min-w-0'}
+          {...wrap('width')}
+        >
+          <NumberField
+            aria-label={labels.width}
+            label={labels.widthShort}
+            suffix={mode('width', widthMode)}
+            {...field('width', derivedReadOnly && (widthMode === 'hug' || widthMode === 'fill'))}
+          />
+          {modeSelect('width', widthMode)}
+        </div>
+        <div
+          data-slot="position-size-height"
+          className={modeControl === 'select' ? 'grid min-w-0 gap-4' : 'min-w-0'}
+          {...wrap('height')}
+        >
+          <NumberField
+            aria-label={labels.height}
+            label={labels.heightShort}
+            suffix={mode('height', heightMode)}
+            {...field('height', derivedReadOnly && (heightMode === 'hug' || heightMode === 'fill'))}
+          />
+          {modeSelect('height', heightMode)}
+        </div>
+        <IconButton
+          data-slot="position-size-lock"
+          label={labels.lockRatio}
+          size="xs"
+          onPressedChange={guard('lockRatio', setLock)}
+          {...toggle('lockRatio', lock)}
+        >
+          <Link />
+        </IconButton>
       </div>
       <div data-slot="position-size-turn" className={positionSizeTurnRow()}>
         <div data-slot="position-size-flip" className="flex items-center gap-4">
-          <Chip data-slot="position-size-flip-x" variant="ghost" size="sm" aria-label={labels.flipX} icon={<FlipHorizontal2 />} className={positionSizeFlip()} onPressedChange={guard('flipX', setFx)} {...toggle('flipX', fx)}>{labels.flipXShort}</Chip>
-          <Chip data-slot="position-size-flip-y" variant="ghost" size="sm" aria-label={labels.flipY} icon={<FlipVertical2 />} className={positionSizeFlip()} onPressedChange={guard('flipY', setFy)} {...toggle('flipY', fy)}>{labels.flipYShort}</Chip>
+          <Chip
+            data-slot="position-size-flip-x"
+            variant="ghost"
+            size="sm"
+            aria-label={labels.flipX}
+            icon={<FlipHorizontal2 />}
+            className={positionSizeFlip()}
+            onPressedChange={guard('flipX', setFx)}
+            {...toggle('flipX', fx)}
+          >
+            {labels.flipXShort}
+          </Chip>
+          <Chip
+            data-slot="position-size-flip-y"
+            variant="ghost"
+            size="sm"
+            aria-label={labels.flipY}
+            icon={<FlipVertical2 />}
+            className={positionSizeFlip()}
+            onPressedChange={guard('flipY', setFy)}
+            {...toggle('flipY', fy)}
+          >
+            {labels.flipYShort}
+          </Chip>
         </div>
         <IconButton
           data-slot="position-size-constraints"
@@ -249,7 +473,9 @@ export function PositionSize({
           label={labels.constraints}
           disabled={flagged(disabled, 'constraints')}
           data-mixed={flagged(mixed, 'constraints') || undefined}
-          onClick={() => { if (!flagged(readOnly, 'constraints')) onConstraintsClick?.(); }}
+          onClick={() => {
+            if (!flagged(readOnly, 'constraints')) onConstraintsClick?.();
+          }}
           {...(flagged(readOnly, 'constraints') ? busy : {})}
         >
           <SlidersHorizontal />

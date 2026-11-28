@@ -2,7 +2,8 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'nav-list',
-  intent: 'A sidebar column of nav items, canvas pages or agent sessions, with groups, counts and nesting.',
+  intent:
+    'A sidebar column of nav items, canvas pages or agent sessions, with groups, counts and nesting.',
   roles: ['navigation.local', 'navigation.global'],
   alsoFits: ['collection.tree', 'agent.plan'],
   placement: ['start'],
@@ -20,7 +21,8 @@ export const entry: CatalogEntryInput = defineEntry({
   category: 'list',
   keyboard: {
     Tab: 'moves through the links and disclosure buttons in DOM order; nested links are skipped while collapsed',
-    'Enter / Space': 'activates the focused item: a link navigates, a disclosure toggles its children',
+    'Enter / Space':
+      'activates the focused item: a link navigates, a disclosure toggles its children',
   },
   pointer: [
     'hovering an item fills it with fill-hover and darkens its text',
@@ -44,7 +46,8 @@ export const entry: CatalogEntryInput = defineEntry({
     NavListItem: 'One entry of the list; carries the current state and can hold nested entries.',
   },
   props: {
-    statusLabels: 'NavListItem: the hidden status words read before the label (defaults Running, Needs review, Failed, Done); pass them to translate.',
+    statusLabels:
+      'NavListItem: the hidden status words read before the label (defaults Running, Needs review, Failed, Done); pass them to translate.',
     'aria-label': 'Accessible name of the landmark ("Workspace").',
     kind: 'What the column holds; sets the corner, the colour and the count rule (see variants).',
     as: 'Root element: a nav landmark, or a div with role group for a column that is not site navigation (a session list).',
@@ -54,15 +57,18 @@ export const entry: CatalogEntryInput = defineEntry({
     size: 'Row scale (optionRowSize): rows 32, 36, 40, 44; inline padding 8, 8, 12, 12 with gap 8, 8, 10, 10; text small (medium), body, body, body (medium); icons 14, 16, 16, 20. Nested links keep 24, 28, 30, 32.',
     heading: 'NavListGroup prop. Section heading text.',
     headingAction: 'NavListGroup prop. One IconButton xs at the end of the heading.',
-    addLabel: 'NavListGroup prop. Shortcut for the add action: renders an IconButton xs with a plus glyph and this aria-label as the heading action (ignored when headingAction is set). No built-in default.',
+    addLabel:
+      'NavListGroup prop. Shortcut for the add action: renders an IconButton xs with a plus glyph and this aria-label as the heading action (ignored when headingAction is set). No built-in default.',
     icon: 'NavListItem prop. Leading glyph.',
     leading: 'NavListItem prop. Any leading node, unsized; used when there is no icon or status.',
-    status: 'NavListItem prop. Session status: running = 12px spectrum orb (the agent is working, label medium); review = info dot (needs a person); failed = danger dot; done = check. Replaces the icon; a visually hidden word ("Running: ") starts the label.',
+    status:
+      'NavListItem prop. Session status: running = 12px spectrum orb (the agent is working, label medium); review = info dot (needs a person); failed = danger dot; done = check. Replaces the icon; a visually hidden word ("Running: ") starts the label.',
     meta: 'NavListItem prop. Trailing text before the count (session time or status word).',
     count: 'NavListItem prop. Count at the end.',
     hot: 'NavListItem prop. Renders the count as a pill in the landmark tone and variant.',
     sub: 'NavListItem and NavListSubItem prop. Nested NavListSubItem entries; makes the entry a disclosure. Three levels at most: on a third-level sub-item it is ignored (not rendered, no disclosure), and a development build logs a console.warn naming the depth.',
-    current: 'NavListItem prop. Marks the current page: aria-current="page" and the raised surface (the segment thumb).',
+    current:
+      'NavListItem prop. Marks the current page: aria-current="page" and the raised surface (the segment thumb).',
     href: 'NavListItem prop. Link target; without it the item renders a button.',
     expanded: 'NavListItem / NavListSubItem prop (entries with children). Controlled disclosure.',
     defaultExpanded: 'NavListItem / NavListSubItem prop. Uncontrolled initial disclosure.',
@@ -70,13 +76,17 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   events: {
     onClick: 'an item is activated (NavListItem prop)',
-    onSelect: 'an item is activated by pointer, Enter or Space (NavListItem prop; for rows that switch a view in place, such as pages and sessions)',
+    onSelect:
+      'an item is activated by pointer, Enter or Space (NavListItem prop; for rows that switch a view in place, such as pages and sessions)',
     onAdd: 'the add button of a group is activated (NavListGroup prop, with addLabel)',
-    onExpandedChange: 'a disclosure item or sub-item is activated; the argument is the new expanded state (NavListItem / NavListSubItem prop)',
+    onExpandedChange:
+      'a disclosure item or sub-item is activated; the argument is the new expanded state (NavListItem / NavListSubItem prop)',
   },
   variants: {
-    variant: 'Emphasis of the hot counts (strongest first). solid (default) = the tone solid pill with the on text (neutral: surface-inverse, ink); subtle = soft pill with a 1px inside tone edge (neutral: border); soft = wash pill with the tone text; outline = 1px tone edge; ghost = the tone text alone.',
-    radius: 'Corner radius of the landmark (BlockRadius2). Unset = none: the items sit on the sidebar; the links keep their own radius.',
+    variant:
+      'Emphasis of the hot counts (strongest first). solid (default) = the tone solid pill with the on text (neutral: surface-inverse, ink); subtle = soft pill with a 1px inside tone edge (neutral: border); soft = wash pill with the tone text; outline = 1px tone edge; ghost = the tone text alone.',
+    radius:
+      'Corner radius of the landmark (BlockRadius2). Unset = none: the items sit on the sidebar; the links keep their own radius.',
     gap: 'Space between the items of a run. auto keeps the default spacing (2px; 1px on sessions); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',
     kind: 'What the column holds; sets the corner, the colour and the count rule. navigation = sidebar items in text-secondary (default). pages (was page-list) = md-small radius page rows in text, a small title row with the add button, the count on hover only. sessions (was session-list) = md radius session rows in text, 1px apart, with the status column.',
   },

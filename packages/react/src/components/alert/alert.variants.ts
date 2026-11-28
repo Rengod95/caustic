@@ -65,10 +65,14 @@ export const alertVariants: VariantFn<AlertVariantAxes> = cva(
       },
     },
     compoundVariants: [
-      ...TONES.map(tone => ({ variant: 'soft' as const, tone, className: SOFT[tone] })),
-      ...TONES.map(tone => ({ variant: 'subtle' as const, tone, className: `${SOFT[tone]} ${subtleEdgeClass[tone]}` })),
-      ...TONES.map(tone => ({ variant: 'outline' as const, tone, className: EDGE_ALL[tone] })),
-      ...TONES.map(tone => ({ variant: 'ghost' as const, tone, className: GHOST[tone] })),
+      ...TONES.map((tone) => ({ variant: 'soft' as const, tone, className: SOFT[tone] })),
+      ...TONES.map((tone) => ({
+        variant: 'subtle' as const,
+        tone,
+        className: `${SOFT[tone]} ${subtleEdgeClass[tone]}`,
+      })),
+      ...TONES.map((tone) => ({ variant: 'outline' as const, tone, className: EDGE_ALL[tone] })),
+      ...TONES.map((tone) => ({ variant: 'ghost' as const, tone, className: GHOST[tone] })),
     ],
     defaultVariants: { variant: 'outline', tone: 'info', trailing: false, both: false, size: 'md' },
   },
@@ -83,22 +87,30 @@ type AlertIconVariantAxes = {
 /** The status icon: the status mark colour on outline and ghost; on soft it takes the -text ink with the message. */
 // The icon box carries a zero-width space (alert.tsx) so it has a text baseline: it joins the row's baseline alignment and
 // sits centred on the first line of the message.
-export const alertIcon: VariantFn<AlertIconVariantAxes> = cva('inline-flex flex-none items-center justify-center', {
-  variants: {
-    variant: { outline: '', subtle: 'text-current', soft: 'text-current', ghost: '' },
-    tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-    // The box is one text line high (h-lh) so its zero-width text and the glyph share the first line's centre.
-    size: { xs: 'h-lh w-icon-sm [&_svg]:size-icon-sm', sm: 'h-lh w-icon-md [&_svg]:size-icon-md', md: 'h-lh w-icon-md [&_svg]:size-icon-md', lg: 'h-lh w-icon-lg [&_svg]:size-icon-lg' },
+export const alertIcon: VariantFn<AlertIconVariantAxes> = cva(
+  'inline-flex flex-none items-center justify-center',
+  {
+    variants: {
+      variant: { outline: '', subtle: 'text-current', soft: 'text-current', ghost: '' },
+      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
+      // The box is one text line high (h-lh) so its zero-width text and the glyph share the first line's centre.
+      size: {
+        xs: 'h-lh w-icon-sm [&_svg]:size-icon-sm',
+        sm: 'h-lh w-icon-md [&_svg]:size-icon-md',
+        md: 'h-lh w-icon-md [&_svg]:size-icon-md',
+        lg: 'h-lh w-icon-lg [&_svg]:size-icon-lg',
+      },
+    },
+    compoundVariants: [
+      { variant: ['outline', 'ghost'], tone: 'neutral', className: 'text-text-tertiary' },
+      { variant: ['outline', 'ghost'], tone: 'success', className: 'text-success' },
+      { variant: ['outline', 'ghost'], tone: 'warning', className: 'text-warning' },
+      { variant: ['outline', 'ghost'], tone: 'danger', className: 'text-danger' },
+      { variant: ['outline', 'ghost'], tone: 'info', className: 'text-info' },
+    ],
+    defaultVariants: { variant: 'outline', tone: 'info', size: 'md' },
   },
-  compoundVariants: [
-    { variant: ['outline', 'ghost'], tone: 'neutral', className: 'text-text-tertiary' },
-    { variant: ['outline', 'ghost'], tone: 'success', className: 'text-success' },
-    { variant: ['outline', 'ghost'], tone: 'warning', className: 'text-warning' },
-    { variant: ['outline', 'ghost'], tone: 'danger', className: 'text-danger' },
-    { variant: ['outline', 'ghost'], tone: 'info', className: 'text-info' },
-  ],
-  defaultVariants: { variant: 'outline', tone: 'info', size: 'md' },
-});
+);
 
 /** The message: a <b> lead-in is semibold. */
 export const alertBody = '[&_b]:font-semibold';

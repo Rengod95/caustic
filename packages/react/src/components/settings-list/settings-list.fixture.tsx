@@ -11,11 +11,11 @@ const LAYOUTS = ['inline', 'stacked'] as const;
 
 /** The candidate equal to value, else the fallback. Narrows the untyped harness props without a cast. */
 const pick = <T extends string>(value: unknown, candidates: readonly T[], fallback: T): T =>
-  candidates.find(candidate => candidate === value) ?? fallback;
+  candidates.find((candidate) => candidate === value) ?? fallback;
 
 export const fixture: Fixture = defineFixture({
   id: 'settings-list',
-  render: props => {
+  render: (props) => {
     const disabled = props.disabled === true;
     const layout = pick(props.layout, LAYOUTS, 'inline');
     // The list has no xl size; the shared list does.
@@ -26,7 +26,11 @@ export const fixture: Fixture = defineFixture({
       <SettingsList
         title="General"
         description="Window, theme and motion for this app."
-        end={<Button variant="ghost" size="sm">Reset</Button>}
+        end={
+          <Button variant="ghost" size="sm">
+            Reset
+          </Button>
+        }
         variant={pick(props.variant, VARIANTS, 'outline')}
         radius={pick(props.radius, BLOCK_RADII, 'md')}
         gap={pick(props.gap, GAPS, 'auto')}
@@ -38,16 +42,31 @@ export const fixture: Fixture = defineFixture({
           description="Closing the window leaves the app in the menu bar."
           disabled={disabled}
         >
-          <Switch aria-labelledby="settings-list-tray" size="sm" defaultChecked disabled={disabled} />
+          <Switch
+            aria-labelledby="settings-list-tray"
+            size="sm"
+            defaultChecked
+            disabled={disabled}
+          />
         </SettingsRow>
         <SettingsRow
           label="Theme"
           labelId="settings-list-theme"
-          badges={<Badge size="xs" variant="outline">Default</Badge>}
+          badges={
+            <Badge size="xs" variant="outline">
+              Default
+            </Badge>
+          }
           layout={layout}
           disabled={disabled}
         >
-          <Select aria-labelledby="settings-list-theme" size="xs" defaultValue="system" disabled={disabled} className={wide}>
+          <Select
+            aria-labelledby="settings-list-theme"
+            size="xs"
+            defaultValue="system"
+            disabled={disabled}
+            className={wide}
+          >
             <SelectOption value="system">System</SelectOption>
             <SelectOption value="light">Light</SelectOption>
             <SelectOption value="dark">Dark</SelectOption>
@@ -72,11 +91,17 @@ export const fixture: Fixture = defineFixture({
           label="Sandbox"
           labelId="settings-list-sandbox"
           disabled={disabled}
-          notes={(
-            <SettingsNote actions={<Button size="xs" variant="soft">Restart now</Button>}>
+          notes={
+            <SettingsNote
+              actions={
+                <Button size="xs" variant="soft">
+                  Restart now
+                </Button>
+              }
+            >
               Changes apply after the app restarts.
             </SettingsNote>
-          )}
+          }
         >
           <Switch aria-labelledby="settings-list-sandbox" size="sm" disabled={disabled} />
         </SettingsRow>

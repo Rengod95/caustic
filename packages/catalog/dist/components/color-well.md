@@ -60,8 +60,19 @@ Color well states:
 
 ```tsx
 <div className="flex items-center gap-12 p-4">
-  <ColorWell aria-label="Fill 40 percent" color="color-mix(in oklab, #5f4994 40%, transparent)" />
-  {['#e2763f', '#5f4994', '#2b8a6e'].map((c, i) => <ColorWell key={c} aria-label={`Choice ${c}`} color={c} selected={i === 1} onClick={() => {}} />)}
+  <ColorWell
+    aria-label="Fill 40 percent"
+    color="color-mix(in oklab, #5f4994 40%, transparent)"
+  />
+  {['#e2763f', '#5f4994', '#2b8a6e'].map((c, i) => (
+    <ColorWell
+      key={c}
+      aria-label={`Choice ${c}`}
+      color={c}
+      selected={i === 1}
+      onClick={() => {}}
+    />
+  ))}
 </div>
 ```
 

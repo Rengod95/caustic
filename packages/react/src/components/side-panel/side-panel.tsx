@@ -1,5 +1,14 @@
 'use client';
-import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
+import {
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent,
+  type ReactNode,
+  type JSX,
+} from 'react';
 import { PanelLeft, PanelRight } from '../../icons/index.ts';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -8,7 +17,12 @@ import { IconButton } from '../icon-button/icon-button.tsx';
 import { ResizeHandle } from '../resize-handle/resize-handle.tsx';
 import { ScrollArea } from '../scroll-area/scroll-area.tsx';
 import {
-  sidePanelFooterVariants, sidePanelHeaderVariants, sidePanelTitleVariants, sidePanelVariants, sidePanelWidthClass, type SidePanelSize,
+  sidePanelFooterVariants,
+  sidePanelHeaderVariants,
+  sidePanelTitleVariants,
+  sidePanelVariants,
+  sidePanelWidthClass,
+  type SidePanelSize,
 } from './side-panel.variants.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 
@@ -16,7 +30,10 @@ import { cssVars } from '../../lib/css-vars.ts';
 const DEFAULT_WIDTH = 352;
 const BOUNDS = { min: 240, max: 480 };
 
-export interface SidePanelProps extends Omit<ComponentProps<'aside'>, 'title' | 'children' | 'style'> {
+export interface SidePanelProps extends Omit<
+  ComponentProps<'aside'>,
+  'title' | 'children' | 'style'
+> {
   /** Accessible name of the landmark, supplied by the app so it can be translated. */
   label: string;
   /** Region the panel sits in: start (the left column of the stage) or end (the right column). Default start. */
@@ -71,21 +88,55 @@ export interface SidePanelProps extends Omit<ComponentProps<'aside'>, 'title' | 
 }
 
 /** Two key names are the same key: single characters ignore case, named keys (Escape, ArrowUp) compare exactly. */
-const same = (a: string, b: string) => (a.length === 1 && b.length === 1 ? a.toLowerCase() === b.toLowerCase() : a === b);
+const same = (a: string, b: string) =>
+  a.length === 1 && b.length === 1 ? a.toLowerCase() === b.toLowerCase() : a === b;
 
 /** True when a KeyboardEvent matches a "Mod+Mod+Key" combination exactly. */
 function matchesShortcut(e: KeyboardEvent, shortcut: string) {
   const parts = shortcut.split('+');
   const key = parts.pop() ?? '';
-  const mods = new Set(parts.map(m => m.toLowerCase()));
-  return e.altKey === mods.has('alt') && e.ctrlKey === mods.has('ctrl') && e.metaKey === mods.has('meta') && e.shiftKey === mods.has('shift') && same(e.key, key);
+  const mods = new Set(parts.map((m) => m.toLowerCase()));
+  return (
+    e.altKey === mods.has('alt') &&
+    e.ctrlKey === mods.has('ctrl') &&
+    e.metaKey === mods.has('meta') &&
+    e.shiftKey === mods.has('shift') &&
+    same(e.key, key)
+  );
 }
 
 /** Frame of a studio side region: labelled landmark, header, scrolling body, optional footer, resize and collapse. Holds no content logic. */
 export function SidePanel({
-  label, placement, variant: variantProp, attached = false, radius, shadow, size, width, defaultWidth, resizable = false, resizeLabel, formatWidthText,
-  collapsed, defaultCollapsed = false, collapsible = true, collapseLabel, shortcut, title, header, actions, footer, dividers = true, scrollLabel,
-  onCollapsedChange, onWidthChange, id, className, children, onKeyDown, ...props
+  label,
+  placement,
+  variant: variantProp,
+  attached = false,
+  radius,
+  shadow,
+  size,
+  width,
+  defaultWidth,
+  resizable = false,
+  resizeLabel,
+  formatWidthText,
+  collapsed,
+  defaultCollapsed = false,
+  collapsible = true,
+  collapseLabel,
+  shortcut,
+  title,
+  header,
+  actions,
+  footer,
+  dividers = true,
+  scrollLabel,
+  onCollapsedChange,
+  onWidthChange,
+  id,
+  className,
+  children,
+  onKeyDown,
+  ...props
 }: SidePanelProps): JSX.Element {
   const generated = useId();
   const panelId = id ?? generated;
@@ -97,17 +148,31 @@ export function SidePanel({
   const [scrolled, setScrolled] = useState(false);
   // A drag, or a key step on the handle, is direct manipulation: the width follows at once (no transition).
   const [resizing, setResizing] = useState(false);
-  const [isCollapsed, setCollapsed] = useControllableState({ value: collapsed, defaultValue: defaultCollapsed, onChange: onCollapsedChange });
-  const [raw, setWidth] = useControllableState({ value: width, defaultValue: defaultWidth ?? DEFAULT_WIDTH, onChange: onWidthChange });
+  const [isCollapsed, setCollapsed] = useControllableState({
+    value: collapsed,
+    defaultValue: defaultCollapsed,
+    onChange: onCollapsedChange,
+  });
+  const [raw, setWidth] = useControllableState({
+    value: width,
+    defaultValue: defaultWidth ?? DEFAULT_WIDTH,
+    onChange: onWidthChange,
+  });
   const current = Math.round(Math.min(BOUNDS.max, Math.max(BOUNDS.min, raw)));
 
   // Collapsing makes the content inert; hand focus to the external toggle (or the body) before it is lost.
   useLayoutEffect(() => {
     const panel = ref.current;
     if (!isCollapsed || !panel || !panel.contains(document.activeElement)) return;
-    const toggle = Array.from(document.querySelectorAll<HTMLElement>('[aria-controls]')).find(el => !panel.contains(el) && el.getAttribute('aria-controls')?.split(' ').includes(panelId));
+    const toggle = Array.from(document.querySelectorAll<HTMLElement>('[aria-controls]')).find(
+      (el) => !panel.contains(el) && el.getAttribute('aria-controls')?.split(' ').includes(panelId),
+    );
     if (toggle) toggle.focus();
-    else if (document.activeElement instanceof HTMLElement || document.activeElement instanceof SVGElement) document.activeElement.blur();
+    else if (
+      document.activeElement instanceof HTMLElement ||
+      document.activeElement instanceof SVGElement
+    )
+      document.activeElement.blur();
   }, [isCollapsed, panelId]);
 
   const handleKeyDown = (e: KeyboardEvent<HTMLElement>) => {
@@ -119,7 +184,8 @@ export function SidePanel({
 
   // The width token supplies the default until the panel is resized or given a custom width.
   const customWidth = current !== DEFAULT_WIDTH ? `${current}px` : undefined;
-  const hasHeader = (title !== null && title !== undefined) || (header !== null && header !== undefined);
+  const hasHeader =
+    (title !== null && title !== undefined) || (header !== null && header !== undefined);
 
   return (
     <aside
@@ -136,7 +202,11 @@ export function SidePanel({
       style={cssVars(customWidth === undefined ? {} : { '--side-panel-w': customWidth })}
       className={cn(
         sidePanelVariants({
-          placement: edge, variant, attached, radius: radius ?? null, shadow: shadow ?? (attached ? 'none' : 'md'),
+          placement: edge,
+          variant,
+          attached,
+          radius: radius ?? null,
+          shadow: shadow ?? (attached ? 'none' : 'md'),
         }),
         sidePanelWidthClass,
         // The handle sits half outside the panel: lift the panel so the neighbouring stage does not cover the outer half.
@@ -147,11 +217,27 @@ export function SidePanel({
       onKeyDown={handleKeyDown}
       {...props}
     >
-      <div data-slot="side-panel-header" data-scrolled={scrolled || undefined} className={sidePanelHeaderVariants({ dividers: dividers && scrolled, size })}>
-        {header !== null && header !== undefined && <div data-slot="side-panel-header-content" className="min-w-0 flex-1">{header}</div>}
-        {(header === null || header === undefined) && title !== null && title !== undefined && <h2 data-slot="side-panel-title" className={sidePanelTitleVariants({ size })}>{title}</h2>}
+      <div
+        data-slot="side-panel-header"
+        data-scrolled={scrolled || undefined}
+        className={sidePanelHeaderVariants({ dividers: dividers && scrolled, size })}
+      >
+        {header !== null && header !== undefined && (
+          <div data-slot="side-panel-header-content" className="min-w-0 flex-1">
+            {header}
+          </div>
+        )}
+        {(header === null || header === undefined) && title !== null && title !== undefined && (
+          <h2 data-slot="side-panel-title" className={sidePanelTitleVariants({ size })}>
+            {title}
+          </h2>
+        )}
         {!hasHeader && <span aria-hidden className="flex-1" />}
-        {actions !== null && actions !== undefined && <div data-slot="side-panel-actions" className="flex flex-none items-center gap-2">{actions}</div>}
+        {actions !== null && actions !== undefined && (
+          <div data-slot="side-panel-actions" className="flex flex-none items-center gap-2">
+            {actions}
+          </div>
+        )}
         {collapsible && collapseLabel !== undefined && (
           <IconButton
             data-slot="side-panel-collapse"
@@ -165,8 +251,22 @@ export function SidePanel({
           </IconButton>
         )}
       </div>
-      <ScrollArea data-slot="side-panel-body" label={scrollLabel} onScroll={e => setScrolled(e.currentTarget.scrollTop > 0)} className={cn('flex-1 rounded-t-none', footer !== null && footer !== undefined && 'rounded-b-none')}>{children}</ScrollArea>
-      {footer !== null && footer !== undefined && <div data-slot="side-panel-footer" className={sidePanelFooterVariants({ dividers, size })}>{footer}</div>}
+      <ScrollArea
+        data-slot="side-panel-body"
+        label={scrollLabel}
+        onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 0)}
+        className={cn(
+          'flex-1 rounded-t-none',
+          footer !== null && footer !== undefined && 'rounded-b-none',
+        )}
+      >
+        {children}
+      </ScrollArea>
+      {footer !== null && footer !== undefined && (
+        <div data-slot="side-panel-footer" className={sidePanelFooterVariants({ dividers, size })}>
+          {footer}
+        </div>
+      )}
       {resizable && resizeLabel !== undefined && (
         <ResizeHandle
           data-slot="side-panel-handle"

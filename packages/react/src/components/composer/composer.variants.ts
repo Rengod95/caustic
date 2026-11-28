@@ -30,7 +30,9 @@ export const composerNoticeVariants: StaticVariantFn = cva(
 );
 
 /** The footer row: 6px at the start (the attach glyph lines up with the text at 12), 8px at the end and below. */
-export const composerFooterVariants: StaticVariantFn = cva('flex items-center justify-between gap-8 pb-8 pl-6 pr-8');
+export const composerFooterVariants: StaticVariantFn = cva(
+  'flex items-center justify-between gap-8 pb-8 pl-6 pr-8',
+);
 export const composerActionsVariants: StaticVariantFn = cva('flex shrink-0 items-center gap-2');
 /** The end of the footer: two groups 12px apart (the chip group, then the stop and send group). */
 export const composerControlsVariants: StaticVariantFn = cva('flex min-w-0 items-center gap-12');

@@ -28,7 +28,14 @@ export interface KindGlyphProps extends Omit<ComponentProps<'svg'>, 'children'> 
 }
 
 /** A plugin kind as a small line glyph: 1px strokes in currentColor, round caps and joins. */
-export function KindGlyph({ kind, size, colored = true, title, className, ...props }: KindGlyphProps): JSX.Element {
+export function KindGlyph({
+  kind,
+  size,
+  colored = true,
+  title,
+  className,
+  ...props
+}: KindGlyphProps): JSX.Element {
   const labelled = title !== undefined;
   return (
     <svg
@@ -44,10 +51,14 @@ export function KindGlyph({ kind, size, colored = true, title, className, ...pro
       aria-hidden={labelled ? undefined : true}
       data-slot="kind-glyph"
       data-kind={kind}
-      className={cn(kindGlyphVariants({ size }), colored && categoryMarkClass[categoryKey(kind)], className)}
+      className={cn(
+        kindGlyphVariants({ size }),
+        colored && categoryMarkClass[categoryKey(kind)],
+        className,
+      )}
       {...props}
     >
-      {KIND_PATHS[kind].map(d => (
+      {KIND_PATHS[kind].map((d) => (
         <path key={d} d={d} vectorEffect="non-scaling-stroke" />
       ))}
     </svg>

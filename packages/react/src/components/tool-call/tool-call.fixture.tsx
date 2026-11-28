@@ -6,9 +6,17 @@ const long = 'a'.repeat(160);
 
 export const fixture: Fixture = defineFixture({
   id: 'tool-call',
-  render: props => (
+  render: (props) => (
     <div className="w-480 max-w-full">
-      <ToolCall icon={<Terminal />} verb="Run" target="pnpm test:check" targetKind="command" meta="exit 0, 4.2s" defaultOpen {...props}>
+      <ToolCall
+        icon={<Terminal />}
+        verb="Run"
+        target="pnpm test:check"
+        targetKind="command"
+        meta="exit 0, 4.2s"
+        defaultOpen
+        {...props}
+      >
         <ToolCallOutput>{'ok  tokens:check\nok  catalog:check\n14 passed'}</ToolCallOutput>
       </ToolCall>
     </div>
@@ -16,14 +24,53 @@ export const fixture: Fixture = defineFixture({
   examples: {
     states: () => (
       <div className="grid w-480 max-w-full gap-2">
-        <ToolCall icon={<FileText />} verb="Read" target="packages/react/src/components/composer/composer.tsx" targetKind="path" />
-        <ToolCall icon={<SquarePen />} verb="Edit" target="tokens.mjs" targetKind="path" meta="+12 -3">
+        <ToolCall
+          icon={<FileText />}
+          verb="Read"
+          target="packages/react/src/components/composer/composer.tsx"
+          targetKind="path"
+        />
+        <ToolCall
+          icon={<SquarePen />}
+          verb="Edit"
+          target="tokens.mjs"
+          targetKind="path"
+          meta="+12 -3"
+        >
           <ToolCallOutput>{'- radius: 12\n+ radius: 14'}</ToolCallOutput>
         </ToolCall>
-        <ToolCall icon={<Terminal />} verb="Run" target="pnpm build" targetKind="command" status="running" statusLabel="12s" />
-        <ToolCall icon={<Globe />} verb="Fetch" target="docs.example.com" status="waiting" statusLabel="Waiting" />
-        <ToolCall icon={<Terminal />} verb="Run" target="rm -rf dist" targetKind="command" status="blocked" statusLabel="Denied" />
-        <ToolCall icon={<Terminal />} verb="Run" target="pnpm test" targetKind="command" status="failed" statusLabel="Failed" defaultOpen>
+        <ToolCall
+          icon={<Terminal />}
+          verb="Run"
+          target="pnpm build"
+          targetKind="command"
+          status="running"
+          statusLabel="12s"
+        />
+        <ToolCall
+          icon={<Globe />}
+          verb="Fetch"
+          target="docs.example.com"
+          status="waiting"
+          statusLabel="Waiting"
+        />
+        <ToolCall
+          icon={<Terminal />}
+          verb="Run"
+          target="rm -rf dist"
+          targetKind="command"
+          status="blocked"
+          statusLabel="Denied"
+        />
+        <ToolCall
+          icon={<Terminal />}
+          verb="Run"
+          target="pnpm test"
+          targetKind="command"
+          status="failed"
+          statusLabel="Failed"
+          defaultOpen
+        >
           <ToolCallOutput failed>{'FAIL  composer.test\nExpected 84, received 96'}</ToolCallOutput>
         </ToolCall>
       </div>
@@ -39,10 +86,25 @@ export const fixture: Fixture = defineFixture({
     ),
     overflow: () => (
       <div className="grid w-320 max-w-full gap-2">
-        <ToolCall icon={<Terminal />} verb="Run" target={`pnpm ${long}`} targetKind="command" meta="exit 1, 4.2s and a long meta text" status="failed" statusLabel="Failed" defaultOpen>
+        <ToolCall
+          icon={<Terminal />}
+          verb="Run"
+          target={`pnpm ${long}`}
+          targetKind="command"
+          meta="exit 1, 4.2s and a long meta text"
+          status="failed"
+          statusLabel="Failed"
+          defaultOpen
+        >
           <ToolCallOutput failed>{`error: ${long}\n${long}`}</ToolCallOutput>
         </ToolCall>
-        <ToolCall icon={<FileText />} verb="Read" target={`/Users/someone/${long}/file.ts`} targetKind="path" defaultOpen>
+        <ToolCall
+          icon={<FileText />}
+          verb="Read"
+          target={`/Users/someone/${long}/file.ts`}
+          targetKind="path"
+          defaultOpen
+        >
           <ToolCallOutput>{long}</ToolCallOutput>
         </ToolCall>
       </div>

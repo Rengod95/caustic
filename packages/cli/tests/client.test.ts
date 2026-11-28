@@ -14,8 +14,20 @@ const bin = join(dirname(fileURLToPath(import.meta.url)), '../src/bin.ts');
 const repo = join(dirname(fileURLToPath(import.meta.url)), '../../..');
 const tmp = () => mkdtempSync(join(tmpdir(), 'caustic-client-'));
 /** Arguments of the MCP entry: the MCP SDK is an optional peer, so both packages are named. */
-const MCP_ARGS = ['-y', '-p', '@caustic/cli', '-p', '@modelcontextprotocol/sdk@1.32.2', 'caustic', 'mcp'];
-const run = (cwd: string, ...args: string[]) => spawnSync(process.execPath, ['--import', 'tsx', bin, ...args, '--cwd', cwd], { encoding: 'utf8', cwd: repo });
+const MCP_ARGS = [
+  '-y',
+  '-p',
+  '@caustic/cli',
+  '-p',
+  '@modelcontextprotocol/sdk@1.32.2',
+  'caustic',
+  'mcp',
+];
+const run = (cwd: string, ...args: string[]) =>
+  spawnSync(process.execPath, ['--import', 'tsx', bin, ...args, '--cwd', cwd], {
+    encoding: 'utf8',
+    cwd: repo,
+  });
 
 void describe('init --client', () => {
   void it('creates the file with the block, caustic.json and the agent header', () => {
@@ -25,7 +37,14 @@ void describe('init --client', () => {
     const text = readFileSync(join(dir, 'AGENTS.md'), 'utf8');
     assert.match(text, /^<!-- caustic:begin/);
     assert.match(text, /Do not guess names/);
-    for (const c of ['npx @caustic/cli prompt', 'npx @caustic/cli info', 'npx @caustic/cli find', 'npx @caustic/cli check', 'npx @caustic/cli docs llms']) assert.ok(text.includes(c), c);
+    for (const c of [
+      'npx @caustic/cli prompt',
+      'npx @caustic/cli info',
+      'npx @caustic/cli find',
+      'npx @caustic/cli check',
+      'npx @caustic/cli docs llms',
+    ])
+      assert.ok(text.includes(c), c);
     assert.ok(existsSync(join(dir, 'caustic.json')));
   });
   void it('links the bundled docs when @caustic/catalog is installed in the app', () => {
@@ -35,7 +54,8 @@ void describe('init --client', () => {
     assert.equal(run(dir, 'init', '--client', 'agents', '--no-skill').status, 0);
     const text = readFileSync(join(dir, 'AGENTS.md'), 'utf8');
     const base = 'node_modules/@caustic/catalog/dist';
-    for (const f of ['guide.md#choosing', 'tokens.md', 'DESIGN.md', 'guide.md#checking']) assert.ok(text.includes(`(${base}/${f})`), f);
+    for (const f of ['guide.md#choosing', 'tokens.md', 'DESIGN.md', 'guide.md#checking'])
+      assert.ok(text.includes(`(${base}/${f})`), f);
     assert.ok(text.includes(`The full index is \`${base}/llms.txt\``), 'index line');
     assert.ok(text.includes(`\`${base}/components/<id>.md\``), 'component files');
     assert.ok(!text.includes('docs guide'), 'no command where a link works');
@@ -46,7 +66,15 @@ void describe('init --client', () => {
     const text = readFileSync(join(dir, 'AGENTS.md'), 'utf8');
     assert.ok(!text.includes('node_modules/'), 'no path into node_modules');
     assert.ok(!/\]\([^)]*\.md/.test(text), 'no markdown link to a doc file');
-    for (const c of ['`npx @caustic/cli docs guide`', '`npx @caustic/cli docs tokens`', '`npx @caustic/cli docs design`', 'The full index is `npx @caustic/cli docs llms`', '`npx @caustic/cli show <id> --depth full`', '`npx @caustic/cli prompt <id>`']) assert.ok(text.includes(c), c);
+    for (const c of [
+      '`npx @caustic/cli docs guide`',
+      '`npx @caustic/cli docs tokens`',
+      '`npx @caustic/cli docs design`',
+      'The full index is `npx @caustic/cli docs llms`',
+      '`npx @caustic/cli show <id> --depth full`',
+      '`npx @caustic/cli prompt <id>`',
+    ])
+      assert.ok(text.includes(c), c);
   });
   void it('is idempotent and keeps what the user wrote outside the markers', () => {
     const dir = tmp();
@@ -69,7 +97,10 @@ void describe('init --client', () => {
     assert.ok(!next.includes('stale'));
   });
   void it('refuses damaged markers instead of overwriting', () => {
-    assert.throws(() => applyBlock(`a\n<!-- caustic:begin\nuser text\n`, causticBlock(), 'agents'), /incomplete/);
+    assert.throws(
+      () => applyBlock(`a\n<!-- caustic:begin\nuser text\n`, causticBlock(), 'agents'),
+      /incomplete/,
+    );
   });
   void it('writes the cursor rule with front matter', () => {
     const dir = tmp();
@@ -102,12 +133,19 @@ void describe('init --client', () => {
     assert.ok(existsSync(join(dir, 'AGENTS.md')));
   });
   void it('writes the caustic MCP entry to .mcp.json (claude) and .cursor/mcp.json (cursor)', () => {
-    const cases: Array<[string, string]> = [['claude', '.mcp.json'], ['cursor', '.cursor/mcp.json']];
+    const cases: Array<[string, string]> = [
+      ['claude', '.mcp.json'],
+      ['cursor', '.cursor/mcp.json'],
+    ];
     for (const [client, file] of cases) {
       const dir = tmp();
       assert.equal(run(dir, 'init', '--client', client, '--no-skill').status, 0);
       const text = readFileSync(join(dir, file), 'utf8');
-      assert.equal(text, `${JSON.stringify({ mcpServers: { caustic: { command: 'npx', args: MCP_ARGS } } }, null, 2)}\n`, client);
+      assert.equal(
+        text,
+        `${JSON.stringify({ mcpServers: { caustic: { command: 'npx', args: MCP_ARGS } } }, null, 2)}\n`,
+        client,
+      );
     }
   });
   void it('writes no MCP file for agents', () => {
@@ -118,15 +156,27 @@ void describe('init --client', () => {
   });
   void it('merges into an existing MCP file: other keys and servers stay, only mcpServers.caustic is replaced', () => {
     const dir = tmp();
-    writeFileSync(join(dir, '.mcp.json'), `${JSON.stringify({ mcpServers: { other: { command: 'other', args: ['serve'] }, caustic: { command: 'old' } }, theme: 'dark' }, null, 4)}\n`);
+    writeFileSync(
+      join(dir, '.mcp.json'),
+      `${JSON.stringify({ mcpServers: { other: { command: 'other', args: ['serve'] }, caustic: { command: 'old' } }, theme: 'dark' }, null, 4)}\n`,
+    );
     assert.equal(run(dir, 'init', '--client', 'claude', '--no-skill').status, 0);
     const text = readFileSync(join(dir, '.mcp.json'), 'utf8');
     const doc: unknown = JSON.parse(text);
-    assert.deepEqual(doc, { mcpServers: { other: { command: 'other', args: ['serve'] }, caustic: { command: 'npx', args: MCP_ARGS } }, theme: 'dark' });
+    assert.deepEqual(doc, {
+      mcpServers: {
+        other: { command: 'other', args: ['serve'] },
+        caustic: { command: 'npx', args: MCP_ARGS },
+      },
+      theme: 'dark',
+    });
     assert.equal(text, `${JSON.stringify(doc, null, 2)}\n`);
   });
   void it('leaves an MCP file that is not valid JSON untouched, names it, and writes no instruction file', () => {
-    const cases: Array<[string, string, string]> = [['claude', '.mcp.json', 'CLAUDE.md'], ['cursor', '.cursor/mcp.json', '.cursor/rules/caustic.mdc']];
+    const cases: Array<[string, string, string]> = [
+      ['claude', '.mcp.json', 'CLAUDE.md'],
+      ['cursor', '.cursor/mcp.json', '.cursor/rules/caustic.mdc'],
+    ];
     for (const [client, file, instruction] of cases) {
       const dir = tmp();
       mkdirSync(dirname(join(dir, file)), { recursive: true });
@@ -145,7 +195,8 @@ void describe('init --client', () => {
     const r = run(dir, 'init', '--client', 'claude');
     assert.equal(r.status, 1, r.stderr);
     assert.ok(r.stderr.includes('.mcp.json'), r.stderr);
-    for (const f of ['caustic.json', 'CLAUDE.md', '.claude/skills/caustic']) assert.ok(!existsSync(join(dir, f)), f);
+    for (const f of ['caustic.json', 'CLAUDE.md', '.claude/skills/caustic'])
+      assert.ok(!existsSync(join(dir, f)), f);
     assert.equal(readFileSync(join(dir, '.mcp.json'), 'utf8'), '{ "mcpServers": ');
   });
   void it('--dry-run shows the MCP change and writes no MCP file', () => {
@@ -170,14 +221,24 @@ void describe('init --client', () => {
 void describe('MCP SDK version', () => {
   void it('the version npx installs for caustic mcp is the peer version @caustic/cli declares', () => {
     const pkg: unknown = JSON.parse(readFileSync(join(repo, 'packages/cli/package.json'), 'utf8'));
-    const peers = typeof pkg === 'object' && pkg !== null && 'peerDependencies' in pkg ? pkg.peerDependencies : undefined;
-    const peer = typeof peers === 'object' && peers !== null && '@modelcontextprotocol/sdk' in peers ? peers['@modelcontextprotocol/sdk'] : undefined;
+    const peers =
+      typeof pkg === 'object' && pkg !== null && 'peerDependencies' in pkg
+        ? pkg.peerDependencies
+        : undefined;
+    const peer =
+      typeof peers === 'object' && peers !== null && '@modelcontextprotocol/sdk' in peers
+        ? peers['@modelcontextprotocol/sdk']
+        : undefined;
     assert.equal(peer, MCP_SDK_VERSION);
   });
   void it('the commands block names the package, so the commands run without the bin on PATH', () => {
     for (const mode of ['files', 'commands'] as const) {
       const block = causticBlock(mode);
-      assert.doesNotMatch(block, /(^|[\s`])caustic (prompt|info|find|plan|check|docs|show) /m, mode);
+      assert.doesNotMatch(
+        block,
+        /(^|[\s`])caustic (prompt|info|find|plan|check|docs|show) /m,
+        mode,
+      );
       assert.match(block, /npx @caustic\/cli prompt/);
     }
   });

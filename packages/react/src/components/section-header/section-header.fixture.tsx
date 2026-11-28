@@ -6,7 +6,7 @@ import { SectionHeader, SectionHeaderLink } from './section-header.tsx';
 
 export const fixture: Fixture = defineFixture({
   id: 'section-header',
-  render: props => (
+  render: (props) => (
     <SectionHeader
       eyebrow="Recommended"
       title="Start from a theme"
@@ -20,15 +20,28 @@ export const fixture: Fixture = defineFixture({
     sizes: () => (
       <div className="grid w-full gap-28">
         <SectionHeader
-          size="lg" title="Projects" headingLevel={1} description="Everything your team is designing, newest first."
-          action={<Button size="sm" iconStart={<Plus />}>New project</Button>}
+          size="lg"
+          title="Projects"
+          headingLevel={1}
+          description="Everything your team is designing, newest first."
+          action={
+            <Button size="sm" iconStart={<Plus />}>
+              New project
+            </Button>
+          }
         />
         <SectionHeader
-          size="md" eyebrow="Recommended" title="Start from a theme" description="Prebuilt themes pass AA in light and dark."
+          size="md"
+          eyebrow="Recommended"
+          title="Start from a theme"
+          description="Prebuilt themes pass AA in light and dark."
           action={<SectionHeaderLink href="#">See all</SectionHeaderLink>}
         />
         <SectionHeader
-          divided title="Recent sessions" headingLevel={3} description="Agent work from the last 7 days."
+          divided
+          title="Recent sessions"
+          headingLevel={3}
+          description="Agent work from the last 7 days."
           action={
             <SegmentedControl size="xs" aria-label="Sessions" defaultValue="all">
               <SegmentedControlItem value="all">All</SegmentedControlItem>

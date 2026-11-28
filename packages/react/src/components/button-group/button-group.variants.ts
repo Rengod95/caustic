@@ -2,7 +2,10 @@ import { cva } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
-type ButtonGroupVariantAxes = { variant?: 'solid' | 'soft' | 'outline' | 'ghost'; radius?: BlockRadius };
+type ButtonGroupVariantAxes = {
+  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
+  radius?: BlockRadius;
+};
 
 // Common props (lib/common-props.ts). Each axis' default is the group's own look and adds no class:
 //   variant  the track: soft = the own neutral.track; solid = an opaque surface (surface.base); outline = a 1px border,
@@ -37,7 +40,10 @@ type ButtonGroupSeparatorVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /** Vertical hairline between two runs of actions: the divider role (PROPOSAL E15). Its height follows the items.
  *  6px each side (owner 2026-10-27, A, from align-bar) so the two groups read apart. */
-export const buttonGroupSeparatorVariants: VariantFn<ButtonGroupSeparatorVariantAxes> = cva('mx-6 my-4 w-px self-center bg-border', {
-  variants: { size: { xs: 'h-16', sm: 'h-20', md: 'h-24', lg: 'h-32' } },
-  defaultVariants: { size: 'md' },
-});
+export const buttonGroupSeparatorVariants: VariantFn<ButtonGroupSeparatorVariantAxes> = cva(
+  'mx-6 my-4 w-px self-center bg-border',
+  {
+    variants: { size: { xs: 'h-16', sm: 'h-20', md: 'h-24', lg: 'h-32' } },
+    defaultVariants: { size: 'md' },
+  },
+);

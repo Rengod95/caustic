@@ -64,21 +64,53 @@ The default value is marked with *.
 App tile slots:
 
 ```tsx
-const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*220)),1fr))] items-start gap-12';
-
-const menuFor = (name: string) => (
-  <Menu size="sm" align="end" aria-label={`More actions for ${name}`} trigger={<IconButton size="xs" variant="ghost" label={`More actions for ${name}`}><Ellipsis aria-hidden /></IconButton>}>
-    <MenuItem icon={<Settings aria-hidden />}>Manage</MenuItem>
-    <MenuItem icon={<MessageSquare aria-hidden />}>Ask to change</MenuItem>
-  </Menu>
-);
-
 <div className={grid}>
-  <AppTile icon={<FileText aria-hidden />} title="Notes" description="Write and search notes next to the conversation, kept in your project folder." trailing={menuFor('Notes')} />
-  <AppTile icon={<Calendar aria-hidden />} title="Calendar" description="See today's events and add one without leaving the chat." trailing={menuFor('Calendar')} meta={<Badge tone="info" dot>New</Badge>} />
-  <AppTile icon={<Globe aria-hidden />} title="Warehouse" description="Run read-only queries. The connection needs a new key." meta={<Badge tone="warning" dot>Needs attention</Badge>} trailing={menuFor('Warehouse')} />
-  <AppTile icon={<Settings aria-hidden />} title="Build watcher" description="Switched off. Turn it on in Manage." muted meta="Off" trailing={menuFor('Build watcher')} />
-  <AppTile icon={<Globe aria-hidden />} title="Status page" description="A badge in the trailing slot instead of a menu." trailing={<Badge tone="success" dot>Live</Badge>} />
+  <AppTile
+    icon={<FileText aria-hidden />}
+    title="Notes"
+    description="Write and search notes next to the conversation, kept in your project folder."
+    trailing={menuFor('Notes')}
+  />
+  <AppTile
+    icon={<Calendar aria-hidden />}
+    title="Calendar"
+    description="See today's events and add one without leaving the chat."
+    trailing={menuFor('Calendar')}
+    meta={
+      <Badge tone="info" dot>
+        New
+      </Badge>
+    }
+  />
+  <AppTile
+    icon={<Globe aria-hidden />}
+    title="Warehouse"
+    description="Run read-only queries. The connection needs a new key."
+    meta={
+      <Badge tone="warning" dot>
+        Needs attention
+      </Badge>
+    }
+    trailing={menuFor('Warehouse')}
+  />
+  <AppTile
+    icon={<Settings aria-hidden />}
+    title="Build watcher"
+    description="Switched off. Turn it on in Manage."
+    muted
+    meta="Off"
+    trailing={menuFor('Build watcher')}
+  />
+  <AppTile
+    icon={<Globe aria-hidden />}
+    title="Status page"
+    description="A badge in the trailing slot instead of a menu."
+    trailing={
+      <Badge tone="success" dot>
+        Live
+      </Badge>
+    }
+  />
 </div>
 ```
 
@@ -86,14 +118,28 @@ App tile menu:
 
 ```tsx
 const menuFor = (name: string) => (
-  <Menu size="sm" align="end" aria-label={`More actions for ${name}`} trigger={<IconButton size="xs" variant="ghost" label={`More actions for ${name}`}><Ellipsis aria-hidden /></IconButton>}>
+  <Menu
+    size="sm"
+    align="end"
+    aria-label={`More actions for ${name}`}
+    trigger={
+      <IconButton size="xs" variant="ghost" label={`More actions for ${name}`}>
+        <Ellipsis aria-hidden />
+      </IconButton>
+    }
+  >
     <MenuItem icon={<Settings aria-hidden />}>Manage</MenuItem>
     <MenuItem icon={<MessageSquare aria-hidden />}>Ask to change</MenuItem>
   </Menu>
 );
 
 <div className="w-240">
-  <AppTile icon={<FileText aria-hidden />} title="Notes" description="The Menu in the trailing slot opens from its own button; the tile does not open it." trailing={menuFor('Notes')} />
+  <AppTile
+    icon={<FileText aria-hidden />}
+    title="Notes"
+    description="The Menu in the trailing slot opens from its own button; the tile does not open it."
+    trailing={menuFor('Notes')}
+  />
 </div>
 ```
 

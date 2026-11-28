@@ -1,21 +1,26 @@
 {
   "name": "@caustic/cli",
   "version": "0.1.0",
-  "type": "module",
   "description": "caustic: query the Caustic component catalog (list, find, show, roles, recipes, tokens) and check code against it.",
+  "license": "MIT",
   "bin": {
     "caustic": "./dist/bin.js"
-  },
-  "exports": {
-    "./registry-item": "./src/registry/item.ts"
   },
   "files": [
     "dist",
     "skills",
     "README.md"
   ],
-  "engines": {
-    "node": ">=20"
+  "type": "module",
+  "exports": {
+    "./registry-item": "./src/registry/item.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      "./registry-item": "./dist/registry/item.js",
+      "./package.json": "./package.json"
+    },
+    "access": "public"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -43,12 +48,7 @@
       "optional": true
     }
   },
-  "license": "MIT",
-  "publishConfig": {
-    "access": "public",
-    "exports": {
-      "./registry-item": "./dist/registry/item.js",
-      "./package.json": "./package.json"
-    }
+  "engines": {
+    "node": ">=20"
   }
 }

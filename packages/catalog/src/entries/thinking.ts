@@ -2,7 +2,8 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'thinking',
-  intent: 'Show the agent reasoning as one quiet line that opens into the thought, with a moving orb and a shimmering word while the agent is still thinking.',
+  intent:
+    'Show the agent reasoning as one quiet line that opens into the thought, with a moving orb and a shimmering word while the agent is still thinking.',
   roles: ['agent.conversation', 'feedback.progress'],
   alsoFits: ['layout.container'],
   placement: ['transcript'],
@@ -12,17 +13,13 @@ export const entry: CatalogEntryInput = defineEntry({
     { id: 'tool-call', when: 'the agent is running a tool rather than reasoning' },
     { id: 'accordion', when: 'the collapsible text is ordinary content, not agent reasoning' },
   ],
-  guidance: [
-    'Switch to status="done" as soon as the thought ends, so nothing finished moves.',
-  ],
+  guidance: ['Switch to status="done" as soon as the thought ends, so nothing finished moves.'],
   category: 'agent',
   keyboard: {
     Enter: 'toggles the thought',
     Space: 'toggles the thought',
   },
-  pointer: [
-    'pressing the head toggles the thought',
-  ],
+  pointer: ['pressing the head toggles the thought'],
   a11y: {
     labelRequired: false,
     notes: [

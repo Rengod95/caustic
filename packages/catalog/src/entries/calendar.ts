@@ -2,14 +2,25 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'calendar',
-  intent: 'Pick a date or a date range on a month grid that is shown open, with quick-pick shortcuts.',
+  intent:
+    'Pick a date or a date range on a month grid that is shown open, with quick-pick shortcuts.',
   roles: ['input.date'],
   alsoFits: ['overlay.anchored'],
   placement: ['overlay', 'form', 'inspector'],
-  keywords: ['month view', 'day picker', 'date grid', 'range picker', 'datepicker panel', 'schedule'],
+  keywords: [
+    'month view',
+    'day picker',
+    'date grid',
+    'range picker',
+    'datepicker panel',
+    'schedule',
+  ],
   pairs: ['date-picker', 'popover', 'chip'],
   consider: [
-    { id: 'date-picker', when: 'the date belongs in a form field that opens the calendar on demand' },
+    {
+      id: 'date-picker',
+      when: 'the date belongs in a form field that opens the calendar on demand',
+    },
   ],
   guidance: [
     'Dates and months are ISO strings (YYYY-MM-DD, YYYY-MM); convert Date objects before passing them in.',
@@ -30,7 +41,8 @@ export const entry: CatalogEntryInput = defineEntry({
     Enter: 'select the focused day',
     Space: 'select the focused day',
     'Enter / Space on the title': 'open the month/year picker with focus on the shown month',
-    'ArrowUp / ArrowDown in the picker': 'previous / next month or year, applied at once (the grid follows)',
+    'ArrowUp / ArrowDown in the picker':
+      'previous / next month or year, applied at once (the grid follows)',
     'Home / End in the picker': 'first / last month or year',
     'PageUp / PageDown in the picker': 'five months or years back / forward',
     'Tab in the picker': 'move between the month and year columns',
@@ -56,26 +68,33 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   props: {
     mode: 'One date or a start–end range.',
-    value: 'Controlled selection: an ISO date in single mode, { from, to } in range mode (to is missing while the end is not yet chosen).',
+    value:
+      'Controlled selection: an ISO date in single mode, { from, to } in range mode (to is missing while the end is not yet chosen).',
     defaultValue: 'Uncontrolled initial selection.',
     month: 'Controlled shown month, YYYY-MM.',
     defaultMonth: 'Initial shown month; defaults to the month of the selection, else of today.',
     today: 'Override of “today” (ISO date). Defaults to the current date.',
-    yearRange: 'First and last year in the month/year picker. Default: today’s year − 100 to today’s year + 20; the shown year is always included.',
+    yearRange:
+      'First and last year in the month/year picker. Default: today’s year − 100 to today’s year + 20; the shown year is always included.',
     defaultMonthPickerOpen: 'Open the month/year picker on mount, for docs and tests.',
-    shortcuts: 'true = Today, Next 7 days (today through today + 6), This month (first to last day). false hides the footer.',
+    shortcuts:
+      'true = Today, Next 7 days (today through today + 6), This month (first to last day). false hides the footer.',
     variant: 'Panel emphasis (solid = thick glass).',
     radius: 'Panel radius. Unset keeps 2xl.',
     shadow: 'Panel elevation. Unset keeps 4.',
     size: 'Day cell height and type: xs 28 / ui-sm, sm 32 / ui-sm, md 36 / ui, lg 40 / ui-lg.',
-    inline: 'Render in place, without portal or positioning (the calendar is itself the panel, so this only matters inside DatePicker).',
+    inline:
+      'Render in place, without portal or positioning (the calendar is itself the panel, so this only matters inside DatePicker).',
   },
   events: {
-    onValueChange: 'a day or shortcut changes the selection (range mode: after each of the two presses)',
-    onMonthChange: 'previous, next, a month key or the month/year picker changes the shown month (YYYY-MM)',
+    onValueChange:
+      'a day or shortcut changes the selection (range mode: after each of the two presses)',
+    onMonthChange:
+      'previous, next, a month key or the month/year picker changes the shown month (YYYY-MM)',
   },
   variants: {
-    variant: 'The panel: solid = thick glass with elevation 4; soft = the tint (neutral.tint or the tone tint); outline = no fill and a 1px tone border; ghost = no panel and no elevation (inline in a host surface).',
+    variant:
+      'The panel: solid = thick glass with elevation 4; soft = the tint (neutral.tint or the tone tint); outline = no fill and a 1px tone border; ghost = no panel and no elevation (inline in a host surface).',
     radius: 'Panel radius; default 2xl.',
     shadow: 'Panel elevation; default 4 (the floating glass).',
   },

@@ -56,10 +56,19 @@ export const separatorVariants: VariantFn<SeparatorVariantAxes> = cva('shrink-0'
     { orientation: 'vertical', spacing: 'lg', className: 'mx-16' },
     { orientation: 'vertical', spacing: 'xl', className: 'mx-24' },
   ],
-  defaultVariants: { orientation: 'horizontal', labeled: false, variant: 'solid', size: 'md', spacing: 'none' },
+  defaultVariants: {
+    orientation: 'horizontal',
+    labeled: false,
+    variant: 'solid',
+    size: 'md',
+    spacing: 'none',
+  },
 });
 
-type SeparatorLineVariantAxes = { variant?: 'solid' | 'soft' | 'outline'; size?: 'xs' | 'sm' | 'md' | 'lg' };
+type SeparatorLineVariantAxes = {
+  variant?: 'solid' | 'soft' | 'outline';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+};
 
 /** The two flexible lines either side of a label: the same colour and thickness as a plain rule. */
 export const separatorLineVariants: VariantFn<SeparatorLineVariantAxes> = cva('flex-1', {
@@ -72,4 +81,6 @@ export const separatorLineVariants: VariantFn<SeparatorLineVariantAxes> = cva('f
 
 /** The label reads as a section heading (owner 2026-10-28, proposal A): uppercase with the caption tracking, like a
  *  SectionHeader eyebrow; the size keeps its type step and the root's text.tertiary. */
-export const separatorLabelVariants: StaticVariantFn = cva('uppercase tracking-[var(--cs-text-caption-tracking)]');
+export const separatorLabelVariants: StaticVariantFn = cva(
+  'uppercase tracking-[var(--cs-text-caption-tracking)]',
+);

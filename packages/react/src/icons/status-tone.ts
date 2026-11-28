@@ -7,25 +7,83 @@ export type StatusTone = 'neutral' | 'success' | 'warning' | 'danger' | 'info';
 
 /** A status word the map knows. */
 export type StatusWord =
-  | 'success' | 'ready' | 'connected' | 'confirmed' | 'valid' | 'on' | 'ok' | 'done' | 'passed' | 'warning'
-  | 'expiring' | 'needs-key' | 'noKey' | 'noModels' | 'pending' | 'degraded' | 'danger' | 'error' | 'failed'
-  | 'rejected' | 'expired' | 'missing' | 'missingKey' | 'unavailable' | 'info' | 'running' | 'syncing' | 'checking'
-  | 'neutral' | 'unchecked' | 'off' | 'orphaned' | 'idle' | 'unknown';
+  | 'success'
+  | 'ready'
+  | 'connected'
+  | 'confirmed'
+  | 'valid'
+  | 'on'
+  | 'ok'
+  | 'done'
+  | 'passed'
+  | 'warning'
+  | 'expiring'
+  | 'needs-key'
+  | 'noKey'
+  | 'noModels'
+  | 'pending'
+  | 'degraded'
+  | 'danger'
+  | 'error'
+  | 'failed'
+  | 'rejected'
+  | 'expired'
+  | 'missing'
+  | 'missingKey'
+  | 'unavailable'
+  | 'info'
+  | 'running'
+  | 'syncing'
+  | 'checking'
+  | 'neutral'
+  | 'unchecked'
+  | 'off'
+  | 'orphaned'
+  | 'idle'
+  | 'unknown';
 
 /** The tone of each known status word. */
 export const toneMap: Readonly<Record<StatusWord, StatusTone>> = {
   // success
-  success: 'success', ready: 'success', connected: 'success', confirmed: 'success', valid: 'success', on: 'success', ok: 'success', done: 'success', passed: 'success',
+  success: 'success',
+  ready: 'success',
+  connected: 'success',
+  confirmed: 'success',
+  valid: 'success',
+  on: 'success',
+  ok: 'success',
+  done: 'success',
+  passed: 'success',
   // warning
-  warning: 'warning', expiring: 'warning', 'needs-key': 'warning', noKey: 'warning', noModels: 'warning', pending: 'warning', degraded: 'warning',
+  warning: 'warning',
+  expiring: 'warning',
+  'needs-key': 'warning',
+  noKey: 'warning',
+  noModels: 'warning',
+  pending: 'warning',
+  degraded: 'warning',
   // danger
-  danger: 'danger', error: 'danger', failed: 'danger', rejected: 'danger', expired: 'danger', missing: 'danger', missingKey: 'danger', unavailable: 'danger',
+  danger: 'danger',
+  error: 'danger',
+  failed: 'danger',
+  rejected: 'danger',
+  expired: 'danger',
+  missing: 'danger',
+  missingKey: 'danger',
+  unavailable: 'danger',
   // info
-  info: 'info', running: 'info', syncing: 'info', checking: 'info',
+  info: 'info',
+  running: 'info',
+  syncing: 'info',
+  checking: 'info',
   // neutral
-  neutral: 'neutral', unchecked: 'neutral', off: 'neutral', orphaned: 'neutral', idle: 'neutral', unknown: 'neutral',
+  neutral: 'neutral',
+  unchecked: 'neutral',
+  off: 'neutral',
+  orphaned: 'neutral',
+  idle: 'neutral',
+  unknown: 'neutral',
 };
-
 
 /** Narrows any string to a known status word. */
 export function isStatusWord(word: string): word is StatusWord {

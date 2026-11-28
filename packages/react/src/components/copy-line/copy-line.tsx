@@ -5,7 +5,11 @@ import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Radius } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
-  codeBlockFrameVariants, codeBlockTextVariants, copyLineText, copyLineVariants, type CopyLineVariant,
+  codeBlockFrameVariants,
+  codeBlockTextVariants,
+  copyLineText,
+  copyLineVariants,
+  type CopyLineVariant,
 } from './copy-line.variants.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 
@@ -25,13 +29,21 @@ function useCopied(text: string, onCopy: ((text: string) => void) | undefined) {
   const [copies, setCopies] = useState(0);
   useEffect(() => {
     if (copies === 0) return undefined;
-    const timer = window.setTimeout(() => { setCopies(0); }, COPIED_MS);
-    return () => { window.clearTimeout(timer); };
+    const timer = window.setTimeout(() => {
+      setCopies(0);
+    }, COPIED_MS);
+    return () => {
+      window.clearTimeout(timer);
+    };
   }, [copies]);
   const copy = () => {
     onCopy?.(text);
-    try { void globalThis.navigator?.clipboard?.writeText(text)?.catch(() => {}); } catch { /* clipboard unavailable */ }
-    setCopies(n => n + 1);
+    try {
+      void globalThis.navigator?.clipboard?.writeText(text)?.catch(() => {});
+    } catch {
+      /* clipboard unavailable */
+    }
+    setCopies((n) => n + 1);
   };
   return { copied: copies > 0, copy };
 }
@@ -55,7 +67,15 @@ export interface CopyLineProps extends Omit<ComponentProps<'div'>, 'children' | 
 
 /** One line of copyable text: a sunken well with mono text and a copy button at the end. */
 export function CopyLine({
-  text, onCopy, copyLabel = 'Copy', copiedLabel = 'Copied', size = 'md', variant = 'soft', radius = 'md', className, ...props
+  text,
+  onCopy,
+  copyLabel = 'Copy',
+  copiedLabel = 'Copied',
+  size = 'md',
+  variant = 'soft',
+  radius = 'md',
+  className,
+  ...props
 }: CopyLineProps): JSX.Element {
   const { copied, copy } = useCopied(text, onCopy);
   return (
@@ -66,11 +86,21 @@ export function CopyLine({
       className={cn(copyLineVariants({ size, variant, radius }), className)}
       {...props}
     >
-      <code data-slot="copy-line-text" tabIndex={0} className={copyLineText({ size })}>{text}</code>
-      <IconButton data-slot="copy-line-button" size="xs" variant="ghost" label={copied ? copiedLabel : copyLabel} onClick={copy}>
+      <code data-slot="copy-line-text" tabIndex={0} className={copyLineText({ size })}>
+        {text}
+      </code>
+      <IconButton
+        data-slot="copy-line-button"
+        size="xs"
+        variant="ghost"
+        label={copied ? copiedLabel : copyLabel}
+        onClick={copy}
+      >
         {copied ? <Check /> : <Copy />}
       </IconButton>
-      <span data-slot="copy-line-status" role="status" className="sr-only">{copied ? copiedLabel : ''}</span>
+      <span data-slot="copy-line-status" role="status" className="sr-only">
+        {copied ? copiedLabel : ''}
+      </span>
     </div>
   );
 }
@@ -100,8 +130,18 @@ export interface CodeBlockProps extends Omit<ComponentProps<'div'>, 'children' |
 
 /** Several lines of copyable code in the same well, with a maximum height and the copy button floating at the top right. */
 export function CodeBlock({
-  text, onCopy, copyLabel = 'Copy', copiedLabel = 'Copied', size = 'md', variant = 'soft', radius = 'md',
-  wrap = false, maxHeight = 240, 'aria-label': ariaLabel = 'Code', className, ...props
+  text,
+  onCopy,
+  copyLabel = 'Copy',
+  copiedLabel = 'Copied',
+  size = 'md',
+  variant = 'soft',
+  radius = 'md',
+  wrap = false,
+  maxHeight = 240,
+  'aria-label': ariaLabel = 'Code',
+  className,
+  ...props
 }: CodeBlockProps): JSX.Element {
   const { copied, copy } = useCopied(text, onCopy);
   return (
@@ -132,7 +172,9 @@ export function CodeBlock({
       >
         {copied ? <Check /> : <Copy />}
       </IconButton>
-      <span data-slot="copy-line-status" role="status" className="sr-only">{copied ? copiedLabel : ''}</span>
+      <span data-slot="copy-line-status" role="status" className="sr-only">
+        {copied ? copiedLabel : ''}
+      </span>
     </div>
   );
 }

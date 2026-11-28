@@ -2,11 +2,20 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'composer',
-  intent: 'The box where a person writes to the agent: attachments inside the box above the text, attach, footer chips (model, effort) and send or stop.',
+  intent:
+    'The box where a person writes to the agent: attachments inside the box above the text, attach, footer chips (model, effort) and send or stop.',
   roles: ['agent.conversation', 'input.text'],
   alsoFits: ['action.primary'],
   placement: ['end', 'transcript', 'overlay', 'stage'],
-  keywords: ['prompt box', 'chat input', 'ask bar', 'message input', 'prompt field', 'omnibox', 'chat box'],
+  keywords: [
+    'prompt box',
+    'chat input',
+    'ask bar',
+    'message input',
+    'prompt field',
+    'omnibox',
+    'chat box',
+  ],
   pairs: ['message', 'menu', 'popover', 'context-analytics', 'chip'],
   consider: [
     { id: 'textarea', when: 'the text is a plain multi-line form field with no agent around it' },
@@ -23,9 +32,7 @@ export const entry: CatalogEntryInput = defineEntry({
     'Shift+Enter': 'insert a line break',
     Tab: 'moves focus through the controls in the footer',
   },
-  pointer: [
-    'pressing empty space in the box focuses the text with the caret at the end',
-  ],
+  pointer: ['pressing empty space in the box focuses the text with the caret at the end'],
   a11y: {
     labelRequired: true,
     notes: [
@@ -45,10 +52,12 @@ export const entry: CatalogEntryInput = defineEntry({
     stopLabel: 'aria-label of the stop control; required with running.',
     attachLabel: 'aria-label of the attach button; required with onAttach.',
     running: 'The agent is working: the stop control shows left of send. Send stays usable.',
-    stopping: 'The stop was pressed and the agent has not stopped: the stop control is a spinner and off.',
+    stopping:
+      'The stop was pressed and the agent has not stopped: the stop control is a spinner and off.',
     disabled: 'Turns the box off: disabled fill and edge, elevation kept, controls off.',
     sendDisabled: 'Disables send and Enter only.',
-    context: 'Image thumbnails (ComposerImage) and file chips (Chip size sm) inside the box, above the text.',
+    context:
+      'Image thumbnails (ComposerImage) and file chips (Chip size sm) inside the box, above the text.',
     notice: 'A band above the box with the reason the box is closed.',
     actions: 'Footer chips at the start, after the attach button.',
     controls: 'Footer chips at the end (group A), before the stop and send group.',
@@ -56,7 +65,8 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   events: {
     onValueChange: 'the text changes',
-    onSubmit: 'Enter (without Shift, not while composing an IME) or send is pressed with non-blank text; the text is passed trimmed',
+    onSubmit:
+      'Enter (without Shift, not while composing an IME) or send is pressed with non-blank text; the text is passed trimmed',
     onStop: 'the stop control is pressed',
     onAttach: 'the attach button is pressed',
   },

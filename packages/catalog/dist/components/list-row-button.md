@@ -73,9 +73,15 @@ List row button:
 ```tsx
 <div className="grid w-full max-w-[calc(var(--spacing)*320)] gap-4">
   <ListRowButton icon={<Folder />}>Files</ListRowButton>
-  <ListRowButton icon={<Package />} meta="12 packages" chevron>Dependencies</ListRowButton>
-  <ListRowButton icon={<FileText />} value="v2.1">Changelog</ListRowButton>
-  <ListRowButton icon={<Settings />} selected chevron>Plugins</ListRowButton>
+  <ListRowButton icon={<Package />} meta="12 packages" chevron>
+    Dependencies
+  </ListRowButton>
+  <ListRowButton icon={<FileText />} value="v2.1">
+    Changelog
+  </ListRowButton>
+  <ListRowButton icon={<Settings />} selected chevron>
+    Plugins
+  </ListRowButton>
 </div>
 ```
 
@@ -83,8 +89,12 @@ List row button danger:
 
 ```tsx
 <div className="grid w-full max-w-[calc(var(--spacing)*320)] gap-4">
-  <ListRowButton danger icon={<Trash2 />}>Delete workspace</ListRowButton>
-  <ListRowButton danger variant="soft" icon={<Trash2 />}>Remove members</ListRowButton>
+  <ListRowButton danger icon={<Trash2 />}>
+    Delete workspace
+  </ListRowButton>
+  <ListRowButton danger variant="soft" icon={<Trash2 />}>
+    Remove members
+  </ListRowButton>
 </div>
 ```
 

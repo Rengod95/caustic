@@ -1,20 +1,11 @@
 {
   "$comment": "Colour language gate rules CL1-CL7 (FOUNDATION.md, colour language). A component id in 'migrated' makes CL2-CL6 blocking for it; an id in 'slotOnlyBlocking' makes CL1 blocking for it. '*' means every component. Add a batch's ids when that batch is migrated. CL7 (slot contrast pairs) is foundation-wide and blocks only when 'contrastBlocking' is true. All 158 components were migrated on 2026-10-25, so CL1-CL6 block everywhere ('*').",
-  "migrated": [
-    "*"
-  ],
-  "slotOnlyBlocking": [
-    "*"
-  ],
+  "migrated": ["*"],
+  "slotOnlyBlocking": ["*"],
   "contrastBlocking": false,
   "literalColorAllow": {
     "$comment": "colourMath: component code that computes colours (hsl()/oklch() ramps, color-mix of user paint). contentFixtures: fixtures whose literal colours are user content (swatches, themes, images, artwork), not UI chrome.",
-    "colourMath": [
-      "channel-slider",
-      "color-picker",
-      "color-tile",
-      "paint-well"
-    ],
+    "colourMath": ["channel-slider", "color-picker", "color-tile", "paint-well"],
     "contentFixtures": [
       "badge",
       "card",
@@ -41,50 +32,37 @@
   "designOverContrast": {
     "$comment": "Owner-approved design over contrast: axe colour-contrast on these slots is a G3 warning, not blocking. component id -> data-slot names + reason.",
     "menu": {
-      "slots": [
-        "menu-end"
-      ],
+      "slots": ["menu-end"],
       "reason": "Selected rows keep tertiary meta text on the neutral selected fill as designed (owner, 2026-10-25: design over gate); dark mode measures below 4.5:1."
     },
     "combobox": {
-      "slots": [
-        "combobox-meta",
-        "combobox-description"
-      ],
+      "slots": ["combobox-meta", "combobox-description"],
       "reason": "Selected rows keep tertiary meta text on the neutral selected fill as designed (owner, 2026-10-25: design over gate); dark mode measures below 4.5:1."
     },
     "stack-row": {
-      "slots": [
-        "stack-row-title",
-        "stack-row-label",
-        "stack-row-meta",
-        "stack-row-icon"
-      ],
+      "slots": ["stack-row-title", "stack-row-label", "stack-row-meta", "stack-row-icon"],
       "reason": "A hidden layer row takes the disabled colour, which measures below 4.5:1; owner, 2026-10-25: design over gate."
     },
     "radio-group": {
-      "slots": [
-        "radio-group-label"
-      ],
+      "slots": ["radio-group-label"],
       "reason": "A disabled option's label takes disabled.text; WCAG 1.4.3 exempts inactive controls. Owner, 2026-10-25: design over gate."
     },
     "plan": {
-      "slots": [
-        "stepper-label"
-      ],
+      "slots": ["stepper-label"],
       "reason": "Done steps are dimmed one step past tertiary (text.placeholder) as the owner asked (2026-10-28: \"한단계 더 흐리게\"); dark agent soft measures below 4.5:1."
     },
     "property-stack": {
-      "slots": [
-        "stack-row-title",
-        "stack-row-label",
-        "stack-row-meta",
-        "stack-row-icon"
-      ],
+      "slots": ["stack-row-title", "stack-row-label", "stack-row-meta", "stack-row-icon"],
       "reason": "Hidden paint layers are StackRow hidden rows (disabled colour); owner, 2026-10-25: design over gate."
     },
-    "chip": {"slots":["chip-label"],"reason":"Status chips keep their tone text on the soft hover and pressed fills; light success, danger and info text measure 4.0–4.4:1 there, which tokens accept as design-over-contrast warnings."},
-    "color-tile": {"slots":["color-tile-mark"],"reason":"The audit mark keeps success/danger text on neutral.track; light success.text measures under 4.5:1 there, a token-level design-over-contrast warning."},
+    "chip": {
+      "slots": ["chip-label"],
+      "reason": "Status chips keep their tone text on the soft hover and pressed fills; light success, danger and info text measure 4.0–4.4:1 there, which tokens accept as design-over-contrast warnings."
+    },
+    "color-tile": {
+      "slots": ["color-tile-mark"],
+      "reason": "The audit mark keeps success/danger text on neutral.track; light success.text measures under 4.5:1 there, a token-level design-over-contrast warning."
+    },
     "choice-group": {
       "slots": [
         "choice-group-title",

@@ -2,19 +2,26 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'tag-input',
-  intent: 'Enter a list of short free values as removable tags, such as keywords or email addresses.',
+  intent:
+    'Enter a list of short free values as removable tags, such as keywords or email addresses.',
   roles: ['input.text', 'choice.multi'],
   alsoFits: ['input.pick'],
   placement: ['form', 'inspector', 'overlay'],
-  keywords: ['tags', 'token input', 'chips input', 'multi-value', 'recipients', 'labels', 'keywords field'],
+  keywords: [
+    'tags',
+    'token input',
+    'chips input',
+    'multi-value',
+    'recipients',
+    'labels',
+    'keywords field',
+  ],
   pairs: ['field', 'chip', 'button'],
   consider: [
     { id: 'combobox', when: 'values come from a fixed list rather than free text' },
     { id: 'badge', when: 'the tags are only shown, not edited' },
   ],
-  guidance: [
-    'Say in the Field hint what the tags are used for.',
-  ],
+  guidance: ['Say in the Field hint what the tags are used for.'],
   category: 'form',
   keyboard: {
     Enter: 'commit the trimmed text as a tag; ignored when empty or a duplicate',
@@ -40,8 +47,10 @@ export const entry: CatalogEntryInput = defineEntry({
     placeholder: 'Placeholder of the control; shown only while it is empty (text-placeholder).',
     delimiters: 'Keys that commit the typed text as a tag.',
     allowDuplicates: 'When false, adding an existing tag is ignored.',
-    invalid: 'Danger edge (danger-edge); also taken from an enclosing Field with an error. Dropped while disabled.',
-    disabled: 'Disables the control and the remove buttons; disabled face, edge and text. The tags take text-disabled and a border-subtle edge, the remove glyph included.',
+    invalid:
+      'Danger edge (danger-edge); also taken from an enclosing Field with an error. Dropped while disabled.',
+    disabled:
+      'Disables the control and the remove buttons; disabled face, edge and text. The tags take text-disabled and a border-subtle edge, the remove glyph included.',
     variant: 'Field face (see variants).',
     radius: 'Field corner by radius token.',
     gap: 'Space between the tags (see variants).',
@@ -51,8 +60,10 @@ export const entry: CatalogEntryInput = defineEntry({
     onValueChange: 'a tag is added or removed',
   },
   variants: {
-    variant: 'The field face. outline (default) = surface face and a 1px border edge; subtle = the soft face plus a 1px inside border; soft = the surface-muted face, no edge. Focus is a fill change in every variant (outline turns bg-sunken, subtle and soft surface-raised).',
-    radius: 'Field corner by radius token. The field is one input, so full is a pill; the tags sit one step under it.',
+    variant:
+      'The field face. outline (default) = surface face and a 1px border edge; subtle = the soft face plus a 1px inside border; soft = the surface-muted face, no edge. Focus is a fill change in every variant (outline turns bg-sunken, subtle and soft surface-raised).',
+    radius:
+      'Field corner by radius token. The field is one input, so full is a pill; the tags sit one step under it.',
     gap: 'Space between the tags. auto is 4 (gap-xs); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',
   },
 });

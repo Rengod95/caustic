@@ -2,14 +2,26 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'message',
-  intent: 'One turn of the agent conversation: the person in a bubble, the agent in prose with a meta row to copy or retry.',
+  intent:
+    'One turn of the agent conversation: the person in a bubble, the agent in prose with a meta row to copy or retry.',
   roles: ['agent.conversation'],
   alsoFits: ['display.identity'],
   placement: ['transcript', 'end'],
-  keywords: ['chat bubble', 'reply', 'turn', 'chat message', 'response', 'assistant message', 'transcript'],
+  keywords: [
+    'chat bubble',
+    'reply',
+    'turn',
+    'chat message',
+    'response',
+    'assistant message',
+    'transcript',
+  ],
   pairs: ['thinking', 'tool-call', 'composer', 'agent-request'],
   consider: [
-    { id: 'canvas-comment', when: 'the remark belongs to a spot on the canvas rather than the conversation' },
+    {
+      id: 'canvas-comment',
+      when: 'the remark belongs to a spot on the canvas rather than the conversation',
+    },
     { id: 'timeline', when: 'the turns are a feed of who did what, not a conversation' },
   ],
   guidance: [
@@ -17,9 +29,7 @@ export const entry: CatalogEntryInput = defineEntry({
     'Write inline code in agent prose with MessageCode so it takes the mono voice.',
   ],
   category: 'agent',
-  pointer: [
-    'copy and retry are plain IconButtons; copy does not toggle a checkmark.',
-  ],
+  pointer: ['copy and retry are plain IconButtons; copy does not toggle a checkmark.'],
   a11y: {
     labelRequired: false,
     notes: [
@@ -32,12 +42,15 @@ export const entry: CatalogEntryInput = defineEntry({
     variant: 'Look of the bubble: solid, soft, outline or subtle (soft plus a border edge).',
     radius: 'Corner radius token of the bubble.',
     size: 'Inset and type: sm 6 / 10 body; md 8 / 12 body; lg 10 / 14 prose.',
-    streaming: 'The message is still being written: aria-busy while true so partial text is not announced; the body carries data-streaming and a writing cursor (a 2px bar after the last paragraph, in the text colour, never blinking) that goes when the turn is done. The mark moves only while streaming.',
+    streaming:
+      'The message is still being written: aria-busy while true so partial text is not announced; the body carries data-streaming and a writing cursor (a 2px bar after the last paragraph, in the text colour, never blinking) that goes when the turn is done. The mark moves only while streaming.',
     meta: 'Summary text of the meta row; the row (and its mark) renders when this or an action handler is given.',
     onCopy: 'Shows the copy IconButton.',
     onRetry: 'Shows the retry IconButton.',
-    copyLabel: 'aria-label of the copy button (e.g. "Copy"). Required whenever onCopy is given; no built-in default.',
-    retryLabel: 'aria-label of the retry button (e.g. "Retry"). Required whenever onRetry is given; no built-in default.',
+    copyLabel:
+      'aria-label of the copy button (e.g. "Copy"). Required whenever onCopy is given; no built-in default.',
+    retryLabel:
+      'aria-label of the retry button (e.g. "Retry"). Required whenever onRetry is given; no built-in default.',
     children: 'The text: paragraphs (<p>), inline text and <code>.',
   },
   events: {
@@ -45,7 +58,8 @@ export const entry: CatalogEntryInput = defineEntry({
     onRetry: 'the retry IconButton is activated',
   },
   variants: {
-    variant: 'The shared look of the bubble. soft (default) = fill-pressed face, no edge; subtle = the soft face plus a 1px border edge; outline = no face and a 1px border-strong edge; solid = the ink face (surface-inverse) with text-inverse. ghost is not offered.',
+    variant:
+      'The shared look of the bubble. soft (default) = fill-pressed face, no edge; subtle = the soft face plus a 1px border edge; outline = no face and a 1px border-strong edge; solid = the ink face (surface-inverse) with text-inverse. ghost is not offered.',
     radius: 'Corner radius of the bubble. A container radius: full is not offered.',
   },
 });

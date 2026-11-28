@@ -28,29 +28,58 @@ export type CausticConfig = {
 
 export class ConfigError extends Error {}
 
-const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
 
 export function readConfig(cwd: string): CausticConfig {
   const path = join(cwd, CONFIG_FILE);
-  if (!existsSync(path)) throw new ConfigError(`${CONFIG_FILE} not found in ${cwd}. Run \`${run('init')}\` in the app root first.`);
+  if (!existsSync(path))
+    throw new ConfigError(
+      `${CONFIG_FILE} not found in ${cwd}. Run \`${run('init')}\` in the app root first.`,
+    );
   let text: string;
-  try { text = readFileSync(path, 'utf8'); } catch (e) { throw new ConfigError(`${CONFIG_FILE} cannot be read: ${e instanceof Error ? e.message : String(e)}`); }
+  try {
+    text = readFileSync(path, 'utf8');
+  } catch (e) {
+    throw new ConfigError(
+      `${CONFIG_FILE} cannot be read: ${e instanceof Error ? e.message : String(e)}`,
+    );
+  }
   let raw: unknown;
-  try { raw = JSON.parse(text); } catch { throw new ConfigError(`${CONFIG_FILE} is not valid JSON`); }
-  if (!isRecord(raw) || raw.formatVersion !== 1) throw new ConfigError(`${CONFIG_FILE} has an unsupported formatVersion`);
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    throw new ConfigError(`${CONFIG_FILE} is not valid JSON`);
+  }
+  if (!isRecord(raw) || raw.formatVersion !== 1)
+    throw new ConfigError(`${CONFIG_FILE} has an unsupported formatVersion`);
   const { registry, dir, alias, css, installed } = raw;
-  if (typeof registry !== 'string' || typeof dir !== 'string' || typeof alias !== 'string' || typeof css !== 'string' || !isRecord(installed)) {
+  if (
+    typeof registry !== 'string' ||
+    typeof dir !== 'string' ||
+    typeof alias !== 'string' ||
+    typeof css !== 'string' ||
+    !isRecord(installed)
+  ) {
     throw new ConfigError(`${CONFIG_FILE} needs registry, dir, alias, css and installed`);
   }
   const record: Record<string, InstalledItem> = {};
   for (const [id, v] of Object.entries(installed)) {
-    if (!isRecord(v) || typeof v.version !== 'string' || !isRecord(v.files)) throw new ConfigError(`${CONFIG_FILE}: installed.${id} is malformed`);
-    record[id] = { version: v.version, files: Object.fromEntries(Object.entries(v.files).filter((e): e is [string, string] => typeof e[1] === 'string')) };
+    if (!isRecord(v) || typeof v.version !== 'string' || !isRecord(v.files))
+      throw new ConfigError(`${CONFIG_FILE}: installed.${id} is malformed`);
+    record[id] = {
+      version: v.version,
+      files: Object.fromEntries(
+        Object.entries(v.files).filter((e): e is [string, string] => typeof e[1] === 'string'),
+      ),
+    };
   }
   return { formatVersion: 1, registry, dir, alias, css, installed: record };
 }
 
 export function writeConfig(cwd: string, config: CausticConfig): void {
-  const installed = Object.fromEntries(Object.entries(config.installed).toSorted(([a], [b]) => a.localeCompare(b)));
+  const installed = Object.fromEntries(
+    Object.entries(config.installed).toSorted(([a], [b]) => a.localeCompare(b)),
+  );
   writeFileSync(join(cwd, CONFIG_FILE), `${JSON.stringify({ ...config, installed }, null, 2)}\n`);
 }

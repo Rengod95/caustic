@@ -1,26 +1,61 @@
 'use client';
 import * as T from '@radix-ui/react-tabs';
-import { createContext, useContext, useEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode, type JSX } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+  type ReactNode,
+  type JSX,
+} from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Radius, Gap } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useIndicator } from '../../hooks/use-indicator.ts';
 import {
-  tabsCountVariants, tabsIndicatorVariants, tabsListVariants, tabsThumbVariants, tabsTriggerVariants, tabsRootClass, type TabsSize, type TabsVariant,
+  tabsCountVariants,
+  tabsIndicatorVariants,
+  tabsListVariants,
+  tabsThumbVariants,
+  tabsTriggerVariants,
+  tabsRootClass,
+  type TabsSize,
+  type TabsVariant,
 } from './tabs.variants.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 
-interface Ctx { disabled: boolean; gap?: Gap | undefined; variant?: TabsVariant | undefined; radius?: Radius | undefined; size?: TabsSize | undefined; value?: string | undefined }
+interface Ctx {
+  disabled: boolean;
+  gap?: Gap | undefined;
+  variant?: TabsVariant | undefined;
+  radius?: Radius | undefined;
+  size?: TabsSize | undefined;
+  value?: string | undefined;
+}
 const TabsCtx = createContext<Ctx>({ disabled: false });
 
 /** The snappy duration in ms (--cs-duration-snappy, read from the stylesheet; 210 when none defines it). */
 function snappyMs(): number {
-  const raw = getComputedStyle(document.documentElement).getPropertyValue('--cs-duration-snappy').trim();
+  const raw = getComputedStyle(document.documentElement)
+    .getPropertyValue('--cs-duration-snappy')
+    .trim();
   const value = Number.parseFloat(raw);
-  return Number.isFinite(value) ? (raw.endsWith('ms') ? value : raw.endsWith('s') ? value * 1000 : value) : 210;
+  return Number.isFinite(value)
+    ? raw.endsWith('ms')
+      ? value
+      : raw.endsWith('s')
+        ? value * 1000
+        : value
+    : 210;
 }
 
-export interface TabsProps extends Omit<ComponentProps<typeof T.Root>, 'value' | 'defaultValue' | 'onValueChange' | 'dir'> {
+export interface TabsProps extends Omit<
+  ComponentProps<typeof T.Root>,
+  'value' | 'defaultValue' | 'onValueChange' | 'dir'
+> {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
@@ -37,18 +72,47 @@ export interface TabsProps extends Omit<ComponentProps<typeof T.Root>, 'value' |
 }
 
 /** Underlined text tabs (or pill tabs, see variant). Compose with TabsList, TabsTrigger and TabsContent. */
-export function Tabs({ value, defaultValue = '', onValueChange, disabled = false, variant, radius, size, gap, className, ...props }: TabsProps): JSX.Element {
-  const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
+export function Tabs({
+  value,
+  defaultValue = '',
+  onValueChange,
+  disabled = false,
+  variant,
+  radius,
+  size,
+  gap,
+  className,
+  ...props
+}: TabsProps): JSX.Element {
+  const [current, setCurrent] = useControllableState({
+    value,
+    defaultValue,
+    onChange: onValueChange,
+  });
   const look = variant ?? 'underline';
-  const ctx = useMemo<Ctx>(() => ({ disabled, gap, variant: look, radius, size, value: current }), [disabled, gap, look, radius, size, current]);
+  const ctx = useMemo<Ctx>(
+    () => ({ disabled, gap, variant: look, radius, size, value: current }),
+    [disabled, gap, look, radius, size, current],
+  );
   return (
     <TabsCtx.Provider value={ctx}>
-      <T.Root data-slot="tabs" data-variant={look} value={current} onValueChange={setCurrent} className={cn(tabsRootClass, className)} {...props} />
+      <T.Root
+        data-slot="tabs"
+        data-variant={look}
+        value={current}
+        onValueChange={setCurrent}
+        className={cn(tabsRootClass, className)}
+        {...props}
+      />
     </TabsCtx.Provider>
   );
 }
 
-export function TabsList({ className, children, ...props }: ComponentProps<typeof T.List>): JSX.Element {
+export function TabsList({
+  className,
+  children,
+  ...props
+}: ComponentProps<typeof T.List>): JSX.Element {
   const ctx = useContext(TabsCtx);
   const ref = useRef<HTMLDivElement>(null);
   const variant = ctx.variant ?? 'underline';
@@ -65,7 +129,7 @@ export function TabsList({ className, children, ...props }: ComponentProps<typeo
     setSeen({ value: ctx.value, variant });
     if (picked) {
       setPicked(false);
-      if (variant !== 'ghost') setMoves(n => n + 1);
+      if (variant !== 'ghost') setMoves((n) => n + 1);
     }
   }
   // Each pointer move re-arms the guard: the thumb is done after its translate transition, or after snappy + 50 ms.
@@ -77,16 +141,27 @@ export function TabsList({ className, children, ...props }: ComponentProps<typeo
   return (
     <T.List
       ref={ref}
-      onPointerDownCapture={() => setPicked(true)} onKeyDownCapture={() => setPicked(false)}
-      data-slot="tabs-list" data-moving={moves ? '' : undefined}
-      className={cn(tabsListVariants({ variant, gap: ctx.gap ?? 'auto' }), className)} {...props}
+      onPointerDownCapture={() => setPicked(true)}
+      onKeyDownCapture={() => setPicked(false)}
+      data-slot="tabs-list"
+      data-moving={moves ? '' : undefined}
+      className={cn(tabsListVariants({ variant, gap: ctx.gap ?? 'auto' }), className)}
+      {...props}
     >
       {box && variant !== 'ghost' && (
         <span
           aria-hidden
-          onTransitionEnd={e => { if (e.target === e.currentTarget && e.propertyName === 'translate') setMoves(0); }}
+          onTransitionEnd={(e) => {
+            if (e.target === e.currentTarget && e.propertyName === 'translate') setMoves(0);
+          }}
           className={tabsThumbVariants({ look: variant })}
-          style={cssVars({ '--thumb-x': `${box.x}px`, '--thumb-y': `${box.y}px`, '--thumb-w': `${box.w}px`, '--thumb-h': `${box.h}px`, '--thumb-r': box.r })}
+          style={cssVars({
+            '--thumb-x': `${box.x}px`,
+            '--thumb-y': `${box.y}px`,
+            '--thumb-w': `${box.w}px`,
+            '--thumb-h': `${box.h}px`,
+            '--thumb-r': box.r,
+          })}
         />
       )}
       {children}
@@ -99,22 +174,53 @@ export interface TabsTriggerProps extends ComponentProps<typeof T.Trigger> {
   count?: ReactNode;
 }
 
-export function TabsTrigger({ count, disabled, className, children, ...props }: TabsTriggerProps): JSX.Element {
+export function TabsTrigger({
+  count,
+  disabled,
+  className,
+  children,
+  ...props
+}: TabsTriggerProps): JSX.Element {
   const ctx = useContext(TabsCtx);
   const variant = ctx.variant ?? 'underline';
   return (
     <T.Trigger
-      data-slot="tabs-trigger" disabled={disabled || ctx.disabled}
-      className={cn(tabsTriggerVariants({ variant, size: ctx.size, radius: variant === 'underline' ? 'none' : ctx.radius }), className)}
+      data-slot="tabs-trigger"
+      disabled={disabled || ctx.disabled}
+      className={cn(
+        tabsTriggerVariants({
+          variant,
+          size: ctx.size,
+          radius: variant === 'underline' ? 'none' : ctx.radius,
+        }),
+        className,
+      )}
       {...props}
     >
       {children}
-      {count !== null && count !== undefined && <span data-slot="tabs-count" className={tabsCountVariants()}>{count}</span>}
-      <span data-slot="tabs-indicator" aria-hidden="true" className={tabsIndicatorVariants({ variant })} />
+      {count !== null && count !== undefined && (
+        <span data-slot="tabs-count" className={tabsCountVariants()}>
+          {count}
+        </span>
+      )}
+      <span
+        data-slot="tabs-indicator"
+        aria-hidden="true"
+        className={tabsIndicatorVariants({ variant })}
+      />
     </T.Trigger>
   );
 }
 
-export function TabsContent({ className, ...props }: ComponentProps<typeof T.Content>): JSX.Element {
-  return <T.Content data-slot="tabs-panel" className={cn('animate-rise outline-none focus-visible:shadow-focus', className)} {...props} />;
+export function TabsContent({
+  className,
+  ...props
+}: ComponentProps<typeof T.Content>): JSX.Element {
+  return (
+    <T.Content
+      data-slot="tabs-panel"
+      className={cn('animate-rise outline-none focus-visible:shadow-focus', className)}
+      {...props}
+    />
+  );
 }

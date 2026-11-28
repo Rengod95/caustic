@@ -73,7 +73,9 @@ Reading order:
 <ReadingOrder aria-label="Screen reader order">
   <ReadingOrderItem itemId="plan">Plan name, Pro</ReadingOrderItem>
   <ReadingOrderItem itemId="price">Price, $24 / month</ReadingOrderItem>
-  <ReadingOrderItem itemId="badge" warning note="Reads after price">Popular badge</ReadingOrderItem>
+  <ReadingOrderItem itemId="badge" warning note="Reads after price">
+    Popular badge
+  </ReadingOrderItem>
   <ReadingOrderItem itemId="features">Feature list, 3 items</ReadingOrderItem>
   <ReadingOrderItem itemId="cta">Upgrade to Pro</ReadingOrderItem>
 </ReadingOrder>

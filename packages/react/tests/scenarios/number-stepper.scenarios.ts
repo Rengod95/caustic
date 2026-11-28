@@ -15,9 +15,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          9,
-        ],
+        args: [9],
       },
     ],
   },
@@ -36,9 +34,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          0.3,
-        ],
+        args: [0.3],
       },
     ],
   },
@@ -57,9 +53,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          15,
-        ],
+        args: [15],
       },
     ],
   },
@@ -79,9 +73,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          10,
-        ],
+        args: [10],
       },
     ],
   },
@@ -99,9 +91,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          7,
-        ],
+        args: [7],
       },
     ],
   },
@@ -123,9 +113,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          9,
-        ],
+        args: [9],
       },
       {
         slot: 'root',
@@ -161,9 +149,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onValueChange',
-        args: [
-          12,
-        ],
+        args: [12],
       },
     ],
   },

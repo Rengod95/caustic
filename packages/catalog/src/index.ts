@@ -14,7 +14,17 @@ export function catalogPath(): string {
 }
 
 /** The top-level keys a catalog has, as the build writes them. The nested shape is what catalog:check verifies. */
-const catalogKeys = ['version', 'generatedFrom', 'roles', 'placements', 'components', 'recipes', 'tokens', 'semantic', 'guide'] as const;
+const catalogKeys = [
+  'version',
+  'generatedFrom',
+  'roles',
+  'placements',
+  'components',
+  'recipes',
+  'tokens',
+  'semantic',
+  'guide',
+] as const;
 
 /** True when a parsed value has every top-level key of a catalog. */
 function isCatalog(value: unknown): value is Catalog {
@@ -29,5 +39,22 @@ export function loadCatalog(path: string = catalogPath()): Catalog {
   if (!isCatalog(parsed)) throw new Error(`${path} is not a catalog: a top-level key is missing`);
   return parsed;
 }
-export { promptFor, componentPrompt, recipePrompt, type Prompt, type PromptOptions, type SourceFile } from './prompt.ts';
-export { componentMd, roleMd, recipeMd, guideMd, tokensMd, llmsTxt, llmsFullTxt, markdownFiles, AGENT_HEADER } from './markdown.ts';
+export {
+  promptFor,
+  componentPrompt,
+  recipePrompt,
+  type Prompt,
+  type PromptOptions,
+  type SourceFile,
+} from './prompt.ts';
+export {
+  componentMd,
+  roleMd,
+  recipeMd,
+  guideMd,
+  tokensMd,
+  llmsTxt,
+  llmsFullTxt,
+  markdownFiles,
+  AGENT_HEADER,
+} from './markdown.ts';

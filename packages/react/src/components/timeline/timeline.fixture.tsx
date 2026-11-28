@@ -2,7 +2,13 @@ import { UploadCloud, UserPlus } from '../../icons/index.ts';
 import { defined } from '../../lib/defined.ts';
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Avatar } from '../avatar/avatar.tsx';
-import { Timeline, TimelineItem, TimelineStrong as S, type TimelineItemProps, type TimelineProps } from './timeline.tsx';
+import {
+  Timeline,
+  TimelineItem,
+  TimelineStrong as S,
+  type TimelineItemProps,
+  type TimelineProps,
+} from './timeline.tsx';
 
 type First = Pick<Partial<TimelineItemProps>, 'selected' | 'running'>;
 
@@ -12,7 +18,12 @@ const flag = (value: unknown) => (typeof value === 'boolean' ? value : undefined
 /** Checkpoints (was CheckpointTimeline): node layout. The first entry runs unless a case says otherwise. */
 const checkpoints = ({ selected, running = true }: First = {}) => (
   <>
-    <TimelineItem {...defined({ selected, running })} title="Caustic: spacing and radius" detail="6 tokens, 3 layers" time="now" />
+    <TimelineItem
+      {...defined({ selected, running })}
+      title="Caustic: spacing and radius"
+      detail="6 tokens, 3 layers"
+      time="now"
+    />
     <TimelineItem selected title="Mina: Pro card copy" detail="2 layers" time="2m" />
     <TimelineItem title="Caustic: contrast fixes" detail="2 tokens" time="14m" />
     <TimelineItem title="Published v2.3" detail="orbit-pay.caustic.app" time="1h" />
@@ -22,9 +33,25 @@ const checkpoints = ({ selected, running = true }: First = {}) => (
 /** Revisions (was RevisionHistory): single choice. */
 const Revisions = ({ selected, running, ...props }: Partial<TimelineProps> & First) => (
   <Timeline aria-label="Revisions" selectionMode="single" defaultValue="pro-card-copy" {...props}>
-    <TimelineItem itemId="spacing-radius" {...defined({ selected, running })} title="Caustic: spacing and radius" detail="6 tokens, 3 layers" time="2:41" />
-    <TimelineItem itemId="pro-card-copy" title="Mina: Pro card copy" detail="2 layers" time="2:36" />
-    <TimelineItem itemId="contrast-fixes" title="Caustic: contrast fixes" detail="2 tokens" time="2:12" />
+    <TimelineItem
+      itemId="spacing-radius"
+      {...defined({ selected, running })}
+      title="Caustic: spacing and radius"
+      detail="6 tokens, 3 layers"
+      time="2:41"
+    />
+    <TimelineItem
+      itemId="pro-card-copy"
+      title="Mina: Pro card copy"
+      detail="2 layers"
+      time="2:36"
+    />
+    <TimelineItem
+      itemId="contrast-fixes"
+      title="Caustic: contrast fixes"
+      detail="2 tokens"
+      time="2:12"
+    />
     <TimelineItem itemId="v2-3" title="Published v2.3" detail="orbit-pay.caustic.app" time="1:20" />
     <TimelineItem itemId="figma-import" title="Imported from Figma" detail="14 frames" time="Mon" />
   </Timeline>
@@ -36,7 +63,11 @@ const Feed = (props: Partial<TimelineProps>) => (
     <TimelineItem marker={<Avatar kind="agent" name="Caustic" size="md" />} time="2 minutes ago">
       <S>Caustic</S> applied 6 token changes to <S>Pricing / Desktop</S>
     </TimelineItem>
-    <TimelineItem marker={<Avatar name="Mina" color="coral" size="md" />} quote="Total should be bold, not the label." time="14 minutes ago">
+    <TimelineItem
+      marker={<Avatar name="Mina" color="coral" size="md" />}
+      quote="Total should be bold, not the label."
+      time="14 minutes ago"
+    >
       <S>Mina</S> commented on <S>Pro card</S>
     </TimelineItem>
     <TimelineItem icon={<UploadCloud />} time="1 hour ago">
@@ -50,18 +81,28 @@ const Feed = (props: Partial<TimelineProps>) => (
 
 export const fixture: Fixture = defineFixture({
   id: 'timeline',
-  frame: children => <div className="w-800">{children}</div>,
+  frame: (children) => <div className="w-800">{children}</div>,
   // Cases: the checkpoints by default; selectionMode="single" renders the revisions; any marker value renders the activity
   // feed. Item-level props (selected, running) reach the FIRST entry.
   render: ({ selectionMode, marker, selected, running, ...props }) => {
     const first: First = defined({ selected: flag(selected), running: flag(running) });
     if (selectionMode === 'single') return <Revisions {...props} {...first} />;
     if (marker !== undefined && marker !== null) return <Feed {...props} />;
-    return <Timeline aria-label="Project history" {...props}>{checkpoints(first)}</Timeline>;
+    return (
+      <Timeline aria-label="Project history" {...props}>
+        {checkpoints(first)}
+      </Timeline>
+    );
   },
   examples: {
-    'checkpoint-timeline-timeline': () => <Timeline aria-label="Project history">{checkpoints()}</Timeline>,
+    'checkpoint-timeline-timeline': () => (
+      <Timeline aria-label="Project history">{checkpoints()}</Timeline>
+    ),
     'revision-history-revisions': () => <Revisions />,
-    'list-activity-activity-feed': () => <div className="mx-auto w-full max-w-[calc(var(--spacing)*480)]"><Feed /></div>,
+    'list-activity-activity-feed': () => (
+      <div className="mx-auto w-full max-w-[calc(var(--spacing)*480)]">
+        <Feed />
+      </div>
+    ),
   },
 });

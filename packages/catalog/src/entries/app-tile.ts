@@ -2,14 +2,26 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'app-tile',
-  intent: 'A tile card for one app, plugin or link: glyph, name, two-line description. Free trailing slot (put a Menu there) and meta slot.',
+  intent:
+    'A tile card for one app, plugin or link: glyph, name, two-line description. Free trailing slot (put a Menu there) and meta slot.',
   roles: ['navigation.local'],
   alsoFits: ['collection.list', 'display.status'],
   placement: ['page', 'stage'],
-  keywords: ['app tile', 'plugin tile', 'link card', 'clickable card', 'launcher', 'app grid', 'home grid'],
+  keywords: [
+    'app tile',
+    'plugin tile',
+    'link card',
+    'clickable card',
+    'launcher',
+    'app grid',
+    'home grid',
+  ],
   pairs: ['badge', 'menu', 'icon-button'],
   consider: [
-    { id: 'card', when: 'the card carries more content than a glyph, a name and two lines, or is not a target' },
+    {
+      id: 'card',
+      when: 'the card carries more content than a glyph, a name and two lines, or is not a target',
+    },
     { id: 'choice-group', when: 'pressing the tile selects it among options instead of leaving' },
   ],
   guidance: [
@@ -39,9 +51,11 @@ export const entry: CatalogEntryInput = defineEntry({
     title: 'The name, one line.',
     description: 'The description, two lines then clamped.',
     muted: 'Dims the glyph and the name (an app that is off).',
-    trailing: 'Free content at the top right beside the tile (slot trailing): a Menu that owns its open state, a mark or a Badge.',
+    trailing:
+      'Free content at the top right beside the tile (slot trailing): a Menu that owns its open state, a mark or a Badge.',
     meta: 'Free content on its own line under the description (slot meta).',
-    asChild: 'Renders the tile as its single child (for example an a with href); the tile content is placed inside it.',
+    asChild:
+      'Renders the tile as its single child (for example an a with href); the tile content is placed inside it.',
     onClick: 'Activates the tile.',
   },
   events: {

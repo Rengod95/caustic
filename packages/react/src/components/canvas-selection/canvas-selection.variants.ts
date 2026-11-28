@@ -19,36 +19,46 @@ type CanvasSelectionVariantAxes = {
  * canvas.marquee tint (marquee and draw default), solid = a 2px line, ghost = no line (handles only, or the tint only).
  * CanvasSelection picks the variant default per mode. Only handles take the pointer.
  */
-export const canvasSelectionVariants: VariantFn<CanvasSelectionVariantAxes> =
-  cva('pointer-events-none absolute top-(--rect-t) left-(--rect-l) z-10 h-(--rect-h) w-(--rect-w) rounded-xs', {
-  variants: {
-    mode: {
-      select: 'text-info outline-[1.5px] outline-offset-0 outline-current outline-solid',
-      hover: 'text-canvas-hover shadow-[0_0_0_1.5px_currentColor]',
-      marquee: 'rounded-none bg-canvas-marquee text-info outline-1 -outline-offset-1 outline-current outline-dashed',
-      draw: 'rounded-xs border-[1.5px] border-dashed border-current bg-canvas-marquee text-info',
+export const canvasSelectionVariants: VariantFn<CanvasSelectionVariantAxes> = cva(
+  'pointer-events-none absolute top-(--rect-t) left-(--rect-l) z-10 h-(--rect-h) w-(--rect-w) rounded-xs',
+  {
+    variants: {
+      mode: {
+        select: 'text-info outline-[1.5px] outline-offset-0 outline-current outline-solid',
+        hover: 'text-canvas-hover shadow-[0_0_0_1.5px_currentColor]',
+        marquee:
+          'rounded-none bg-canvas-marquee text-info outline-1 -outline-offset-1 outline-current outline-dashed',
+        draw: 'rounded-xs border-[1.5px] border-dashed border-current bg-canvas-marquee text-info',
+      },
+      variant: {
+        outline: 'bg-transparent',
+        soft: 'bg-canvas-marquee',
+        solid: '',
+        ghost: 'border-transparent shadow-none outline-0',
+      },
+      radius: radiusClass,
+      size: sizeNoneClass,
     },
-    variant: { outline: 'bg-transparent', soft: 'bg-canvas-marquee', solid: '', ghost: 'border-transparent shadow-none outline-0' },
-    radius: radiusClass,
-    size: sizeNoneClass,
+    compoundVariants: [
+      { mode: 'select', variant: 'solid', class: 'outline-2' },
+      { mode: 'hover', variant: 'solid', class: 'shadow-[0_0_0_2px_currentColor]' },
+      { mode: 'marquee', variant: 'solid', class: 'outline-2 -outline-offset-2' },
+      { mode: 'draw', variant: 'solid', class: 'border-2' },
+    ],
+    defaultVariants: { mode: 'select', variant: 'outline', size: 'md' },
   },
-  compoundVariants: [
-    { mode: 'select', variant: 'solid', class: 'outline-2' },
-    { mode: 'hover', variant: 'solid', class: 'shadow-[0_0_0_2px_currentColor]' },
-    { mode: 'marquee', variant: 'solid', class: 'outline-2 -outline-offset-2' },
-    { mode: 'draw', variant: 'solid', class: 'border-2' },
-  ],
-  defaultVariants: { mode: 'select', variant: 'outline', size: 'md' },
-});
+);
 
 type CanvasSelectionHandleVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /** A 7px square resize handle, centered on its corner or edge midpoint. Other sizes scale it about its centre. */
-export const canvasSelectionHandleVariants: VariantFn<CanvasSelectionHandleVariantAxes> =
-  cva('pointer-events-auto absolute size-canvas-handle rounded-xs border-[1.5px] border-current bg-canvas-handle', {
-  variants: { size: { xs: 'scale-70', sm: 'scale-85', md: '', lg: 'scale-130' } },
-  defaultVariants: { size: 'md' },
-});
+export const canvasSelectionHandleVariants: VariantFn<CanvasSelectionHandleVariantAxes> = cva(
+  'pointer-events-auto absolute size-canvas-handle rounded-xs border-[1.5px] border-current bg-canvas-handle',
+  {
+    variants: { size: { xs: 'scale-70', sm: 'scale-85', md: '', lg: 'scale-130' } },
+    defaultVariants: { size: 'md' },
+  },
+);
 
 export type CanvasSelectionHandle = 'tl' | 'tm' | 'tr' | 'ml' | 'mr' | 'bl' | 'bm' | 'br';
 
@@ -87,21 +97,24 @@ type CanvasSelectionLabelVariantAxes = {
  * figures. The chip axes are prefixed (chip*) so they stay apart from the root axes; CanvasSelectionLabel maps its
  * variant / radius / size props onto them, and CanvasSelection passes its size.
  */
-export const canvasSelectionLabelVariants: VariantFn<CanvasSelectionLabelVariantAxes> = cva('absolute -bottom-24 left-1/2 inline-flex -translate-x-1/2 items-center whitespace-nowrap rounded-full tabular-nums', {
-  variants: {
-    chipVariant: {
-      solid: 'bg-info-solid text-info-on',
-      soft: 'bg-surface-muted text-text',
-      outline: 'bg-transparent text-text shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
-      ghost: 'bg-transparent text-text',
+export const canvasSelectionLabelVariants: VariantFn<CanvasSelectionLabelVariantAxes> = cva(
+  'absolute -bottom-24 left-1/2 inline-flex -translate-x-1/2 items-center whitespace-nowrap rounded-full tabular-nums',
+  {
+    variants: {
+      chipVariant: {
+        solid: 'bg-info-solid text-info-on',
+        soft: 'bg-surface-muted text-text',
+        outline: 'bg-transparent text-text shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
+        ghost: 'bg-transparent text-text',
+      },
+      chipRadius: radiusClass,
+      chipSize: {
+        xs: 'h-14 px-4 text-code-sm',
+        sm: 'h-16 px-6 text-code-sm',
+        md: 'h-control-compact-xs px-6 text-code-sm',
+        lg: 'h-control-compact-sm px-8 text-code-sm',
+      },
     },
-    chipRadius: radiusClass,
-    chipSize: {
-      xs: 'h-14 px-4 text-code-sm',
-      sm: 'h-16 px-6 text-code-sm',
-      md: 'h-control-compact-xs px-6 text-code-sm',
-      lg: 'h-control-compact-sm px-8 text-code-sm',
-    },
+    defaultVariants: { chipVariant: 'solid', chipRadius: 'full', chipSize: 'md' },
   },
-  defaultVariants: { chipVariant: 'solid', chipRadius: 'full', chipSize: 'md' },
-});
+);

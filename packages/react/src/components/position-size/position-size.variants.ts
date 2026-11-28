@@ -8,10 +8,13 @@ type PositionSizeRowVariantAxes = { row?: 'position' | 'size' };
 
 // Rows (owner 2026-10-28): X, Y and rotation share the first row in three equal columns (X and Y need no half width);
 // W and H keep two columns and the lock; the flips and the constraints button sit below, at the two ends.
-export const positionSizeRow: VariantFn<PositionSizeRowVariantAxes> = cva('grid items-center gap-6', {
-  variants: { row: { position: 'grid-cols-3', size: 'grid-cols-[1fr_1fr_auto]' } },
-  defaultVariants: { row: 'position' },
-});
+export const positionSizeRow: VariantFn<PositionSizeRowVariantAxes> = cva(
+  'grid items-center gap-6',
+  {
+    variants: { row: { position: 'grid-cols-3', size: 'grid-cols-[1fr_1fr_auto]' } },
+    defaultVariants: { row: 'position' },
+  },
+);
 
 /** Row 3: the flips at the start, the constraints button at the end. */
 export const positionSizeTurnRow: StaticVariantFn = cva('flex items-center justify-between gap-6');

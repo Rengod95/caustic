@@ -2,7 +2,13 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseIndex, parseItem, RegistryFormatError, type RegistryIndex, type RegistryItem } from './item.ts';
+import {
+  parseIndex,
+  parseItem,
+  RegistryFormatError,
+  type RegistryIndex,
+  type RegistryItem,
+} from './item.ts';
 
 export class RegistryUnavailableError extends Error {}
 
@@ -17,7 +23,13 @@ async function readJson(location: string, name: string): Promise<unknown> {
   if (/^https?:\/\//.test(location)) {
     const url = `${location.replace(/\/$/, '')}/${name}`;
     let res: Response;
-    try { res = await fetch(url); } catch (e) { throw new RegistryUnavailableError(`cannot reach ${url}: ${e instanceof Error ? e.message : String(e)}`); }
+    try {
+      res = await fetch(url);
+    } catch (e) {
+      throw new RegistryUnavailableError(
+        `cannot reach ${url}: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
     if (!res.ok) throw new RegistryUnavailableError(`${url} answered ${res.status}`);
     text = await res.text();
   } else {
@@ -26,7 +38,11 @@ async function readJson(location: string, name: string): Promise<unknown> {
     if (!existsSync(path)) throw new RegistryUnavailableError(`${path} does not exist`);
     text = readFileSync(path, 'utf8');
   }
-  try { return JSON.parse(text); } catch { throw new RegistryFormatError(`${name} in ${location} is not valid JSON`); }
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new RegistryFormatError(`${name} in ${location} is not valid JSON`);
+  }
 }
 
 export function openRegistry(location: string): RegistrySource {
@@ -34,7 +50,12 @@ export function openRegistry(location: string): RegistrySource {
   let index: RegistryIndex | undefined;
   return {
     location,
-    async index() { return (index ??= parseIndex(await readJson(location, 'index.json'), `${location}/index.json`)); },
+    async index() {
+      return (index ??= parseIndex(
+        await readJson(location, 'index.json'),
+        `${location}/index.json`,
+      ));
+    },
     async item(id) {
       const hit = cache.get(id);
       if (hit) return hit;

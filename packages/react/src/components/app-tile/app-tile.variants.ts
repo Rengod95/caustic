@@ -3,8 +3,10 @@ import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // App tile: the plugin tile of a launcher grid. One tile is one target; the trailing slot (a Menu, a badge) sits beside it, not inside it.
 // The face is the card surface with the 1px inside line (shadow-edge); hover and press lay the fill overlays over it.
-const OVERLAY_HOVER = 'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]';
-const OVERLAY_PRESSED = 'active:bg-[image:linear-gradient(var(--cs-color-fill-pressed),var(--cs-color-fill-pressed))]';
+const OVERLAY_HOVER =
+  'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]';
+const OVERLAY_PRESSED =
+  'active:bg-[image:linear-gradient(var(--cs-color-fill-pressed),var(--cs-color-fill-pressed))]';
 
 /** The wrapper: positions the trailing slot over the tile. */
 export const appTileRoot = 'relative min-w-0 font-ui';
@@ -23,27 +25,32 @@ export const appTileHead = 'flex min-w-0 items-center gap-12';
 type AppTileGlyphVariantAxes = { muted?: boolean };
 
 /** The glyph box: a 36px rounded square, the glyph 18px centred in it. A muted tile dims the ink. */
-export const appTileGlyph: VariantFn<AppTileGlyphVariantAxes> =
-  cva('inline-flex size-card-tile flex-none items-center justify-center rounded-md bg-surface-muted [&_svg]:size-card-glyph', {
-  variants: { muted: { true: 'text-text-tertiary', false: 'text-text' } },
-  defaultVariants: { muted: false },
-});
+export const appTileGlyph: VariantFn<AppTileGlyphVariantAxes> = cva(
+  'inline-flex size-card-tile flex-none items-center justify-center rounded-md bg-surface-muted [&_svg]:size-card-glyph',
+  {
+    variants: { muted: { true: 'text-text-tertiary', false: 'text-text' } },
+    defaultVariants: { muted: false },
+  },
+);
 
 /** The trailing slot: free content at the top right, as high as the glyph box (36) so an xs control sits on the glyph row's centre. Outside the tile target; the box passes clicks through, its children take them. */
-export const appTileTrailing = 'pointer-events-none absolute right-12 top-16 flex h-card-tile items-center gap-8 [&>*]:pointer-events-auto';
+export const appTileTrailing =
+  'pointer-events-none absolute right-12 top-16 flex h-card-tile items-center gap-8 [&>*]:pointer-events-auto';
 
 /** Title and description: a tight 2px stack (CardHeading's gap), well apart from the glyph row above. */
 export const appTileText = 'grid min-w-0 gap-2';
 
 type AppTileTitleVariantAxes = { muted?: boolean };
 
-export const appTileTitle: VariantFn<AppTileTitleVariantAxes> = cva('block truncate font-ui text-title-sm', {
-  variants: { muted: { true: 'text-text-secondary', false: 'text-text' } },
-  defaultVariants: { muted: false },
-});
+export const appTileTitle: VariantFn<AppTileTitleVariantAxes> = cva(
+  'block truncate font-ui text-title-sm',
+  {
+    variants: { muted: { true: 'text-text-secondary', false: 'text-text' } },
+    defaultVariants: { muted: false },
+  },
+);
 
 export const appTileDescription = 'line-clamp-2 font-ui text-body text-text-secondary';
 
 /** The meta slot: a free line under the description, tertiary small text. */
 export const appTileMeta = 'flex min-w-0 items-center gap-6 font-ui text-small text-text-tertiary';
-

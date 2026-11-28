@@ -10,15 +10,25 @@ import { Input } from '../input/input.tsx';
 import { SegmentedControl, SegmentedControlItem } from '../segmented-control/segmented-control.tsx';
 import { Slider } from '../slider/slider.tsx';
 import {
-  channelSliderChannelVariants, channelSliderReadoutVariants, channelSliderVariants, channelSliderWellVariants,
+  channelSliderChannelVariants,
+  channelSliderReadoutVariants,
+  channelSliderVariants,
+  channelSliderWellVariants,
 } from './channel-slider.variants.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 
-export interface OklchValue { l: number; c: number; h: number }
+export interface OklchValue {
+  l: number;
+  c: number;
+  h: number;
+}
 /** The rows the editor shows: OKLCH channels, HSL channels, or one hex field. The value is OKLCH in every space. */
 type ChannelSpace = 'oklch' | 'hsl' | 'hex';
 
-export interface ChannelSliderProps extends Omit<ComponentProps<'div'>, 'onChange' | 'defaultValue'> {
+export interface ChannelSliderProps extends Omit<
+  ComponentProps<'div'>,
+  'onChange' | 'defaultValue'
+> {
   /** Controlled color: l 0–1, c 0–0.37, h 0–360. */
   value?: OklchValue;
   defaultValue?: OklchValue;
@@ -47,12 +57,14 @@ const MAX_C = 0.37;
 const FIELD = { size: 'xs' } as const;
 const SPACES: ChannelSpace[] = ['oklch', 'hsl', 'hex'];
 const SPACE_LABEL: Record<ChannelSpace, string> = { oklch: 'OKLCH', hsl: 'HSL', hex: 'HEX' };
-const isChannelSpace = (s: string): s is ChannelSpace => s === 'oklch' || s === 'hsl' || s === 'hex';
+const isChannelSpace = (s: string): s is ChannelSpace =>
+  s === 'oklch' || s === 'hsl' || s === 'hex';
 
 const color = (l: number, c: number, h: number) => `oklch(${l} ${c} ${h})`;
 const hsl = (h: number, s: number, l: number) => `hsl(${h} ${s}% ${l}%)`;
 /** A linear-gradient across one channel, the other two held fixed. */
-const ramp = (at: (t: number) => string, n = 8) => `linear-gradient(90deg, ${Array.from({ length: n + 1 }, (_, i) => at(i / n)).join(', ')})`;
+const ramp = (at: (t: number) => string, n = 8) =>
+  `linear-gradient(90deg, ${Array.from({ length: n + 1 }, (_, i) => at(i / n)).join(', ')})`;
 const round = (v: number, d: number) => Math.round(v * 10 ** d) / 10 ** d;
 
 // OKLCH <-> sRGB (OKLab matrices). Out-of-gamut colours clamp to the sRGB cube; the HSL and hex rows show that clamp.
@@ -60,7 +72,8 @@ const toLinear = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055
 const toGamma = (v: number) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
 const ch = (v: number) => Math.round(clamp(toGamma(v), 0, 1) * 255);
 function oklchToRgb({ l: L, c, h }: OklchValue): Rgb {
-  const a = c * Math.cos((h * Math.PI) / 180), b = c * Math.sin((h * Math.PI) / 180);
+  const a = c * Math.cos((h * Math.PI) / 180),
+    b = c * Math.sin((h * Math.PI) / 180);
   const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
   const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
   const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
@@ -71,7 +84,9 @@ function oklchToRgb({ l: L, c, h }: OklchValue): Rgb {
   };
 }
 function rgbToOklch({ r, g, b }: Rgb): OklchValue {
-  const R = toLinear(r / 255), G = toLinear(g / 255), B = toLinear(b / 255);
+  const R = toLinear(r / 255),
+    G = toLinear(g / 255),
+    B = toLinear(b / 255);
   const l = Math.cbrt(0.4122214708 * R + 0.5363325363 * G + 0.0514459929 * B);
   const m = Math.cbrt(0.2119034982 * R + 0.6806995451 * G + 0.1073969566 * B);
   const s = Math.cbrt(0.0883024619 * R + 0.2817188376 * G + 0.6299787005 * B);
@@ -79,59 +94,146 @@ function rgbToOklch({ r, g, b }: Rgb): OklchValue {
   const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
   const Bb = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
   const c = Math.hypot(A, Bb);
-  return { l: round(L, 4), c: round(c, 4), h: c < 1e-4 ? 0 : round(((Math.atan2(Bb, A) * 180) / Math.PI + 360) % 360, 2) };
+  return {
+    l: round(L, 4),
+    c: round(c, 4),
+    h: c < 1e-4 ? 0 : round(((Math.atan2(Bb, A) * 180) / Math.PI + 360) % 360, 2),
+  };
 }
 function rgbToHsl({ r, g, b }: Rgb) {
   const [R, G, B] = [r / 255, g / 255, b / 255];
-  const max = Math.max(R, G, B), min = Math.min(R, G, B), d = max - min, l = (max + min) / 2;
+  const max = Math.max(R, G, B),
+    min = Math.min(R, G, B),
+    d = max - min,
+    l = (max + min) / 2;
   const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
-  const h = d === 0 ? 0 : max === R ? 60 * (((G - B) / d) % 6) : max === G ? 60 * ((B - R) / d + 2) : 60 * ((R - G) / d + 4);
+  const h =
+    d === 0
+      ? 0
+      : max === R
+        ? 60 * (((G - B) / d) % 6)
+        : max === G
+          ? 60 * ((B - R) / d + 2)
+          : 60 * ((R - G) / d + 4);
   return { h: Math.round((h + 360) % 360), s: Math.round(s * 100), l: Math.round(l * 100) };
 }
 function hslToRgb(h: number, s: number, l: number): Rgb {
-  const S = s / 100, L = l / 100, a = S * Math.min(L, 1 - L);
-  const f = (n: number) => { const k = (n + h / 30) % 12; return Math.round((L - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))) * 255); };
+  const S = s / 100,
+    L = l / 100,
+    a = S * Math.min(L, 1 - L);
+  const f = (n: number) => {
+    const k = (n + h / 30) % 12;
+    return Math.round((L - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))) * 255);
+  };
   return { r: f(0), g: f(8), b: f(4) };
 }
 
 /** Token value editor for one color: swatch, readout, a color-space switch and the rows of that space (OKLCH or HSL channels, or a hex field). */
 export function ChannelSlider({
-  value, defaultValue = DEFAULT, onValueChange, space, defaultSpace = 'oklch', onSpaceChange, spaces = SPACES, spaceLabel = 'Color space', note, disabled = false,
-  variant, size, className, ...props
+  value,
+  defaultValue = DEFAULT,
+  onValueChange,
+  space,
+  defaultSpace = 'oklch',
+  onSpaceChange,
+  spaces = SPACES,
+  spaceLabel = 'Color space',
+  note,
+  disabled = false,
+  variant,
+  size,
+  className,
+  ...props
 }: ChannelSliderProps): JSX.Element {
-  const [v, setV] = useControllableState<OklchValue>({ value, defaultValue, onChange: onValueChange });
-  const [mode, setMode] = useControllableState<ChannelSpace>({ value: space, defaultValue: defaultSpace, onChange: onSpaceChange });
+  const [v, setV] = useControllableState<OklchValue>({
+    value,
+    defaultValue,
+    onChange: onValueChange,
+  });
+  const [mode, setMode] = useControllableState<ChannelSpace>({
+    value: space,
+    defaultValue: defaultSpace,
+    onChange: onSpaceChange,
+  });
   const swatch = color(round(v.l, 2), round(v.c, 2), Math.round(v.h));
   const rgb = oklchToRgb(v);
   const hex = rgbToHex(rgb);
-  const hexField = useHexInput({ value: hex, disabled, onValueChange: h => { const p = parseHex(h); if (p) setV(rgbToOklch(p)); } });
+  const hexField = useHexInput({
+    value: hex,
+    disabled,
+    onValueChange: (h) => {
+      const p = parseHex(h);
+      if (p) setV(rgbToOklch(p));
+    },
+  });
   const x = rgbToHsl(rgb);
   const vars = cssVars({ '--c': swatch });
   // The readout names each channel (tertiary letter, primary value): values to read, not a CSS string.
-  const readout: [string, string][] = mode === 'hsl'
-    ? [['H', `${Math.round(x.h)}°`], ['S', `${Math.round(x.s)}%`], ['L', `${Math.round(x.l)}%`]]
-    : mode === 'hex' ? [['#', hex]]
-      : [['L', `${round(v.l, 2)}`], ['C', `${round(v.c, 2)}`], ['H', `${Math.round(v.h)}°`]];
+  const readout: [string, string][] =
+    mode === 'hsl'
+      ? [
+          ['H', `${Math.round(x.h)}°`],
+          ['S', `${Math.round(x.s)}%`],
+          ['L', `${Math.round(x.l)}%`],
+        ]
+      : mode === 'hex'
+        ? [['#', hex]]
+        : [
+            ['L', `${round(v.l, 2)}`],
+            ['C', `${round(v.c, 2)}`],
+            ['H', `${Math.round(v.h)}°`],
+          ];
   const fromHsl = (h: number, s: number, l: number) => setV(rgbToOklch(hslToRgb(h, s, l)));
   return (
-    <div data-slot="channel-slider" data-space={mode} className={cn(channelSliderVariants({ variant, size }), className)} {...props}>
+    <div
+      data-slot="channel-slider"
+      data-space={mode}
+      className={cn(channelSliderVariants({ variant, size }), className)}
+      {...props}
+    >
       <div data-slot="channel-slider-header" className="flex items-center justify-between gap-8">
         <span className="flex min-w-0 items-center gap-10">
-          <span data-slot="channel-slider-well" aria-hidden style={vars} className={cn(channelSliderWellVariants({ size }))} />
-          <span data-slot="channel-slider-readout" aria-live="polite" className={cn(channelSliderReadoutVariants({ size }))}>
+          <span
+            data-slot="channel-slider-well"
+            aria-hidden
+            style={vars}
+            className={cn(channelSliderWellVariants({ size }))}
+          />
+          <span
+            data-slot="channel-slider-readout"
+            aria-live="polite"
+            className={cn(channelSliderReadoutVariants({ size }))}
+          >
             {readout.map(([k, val]) => (
-              <span key={k} data-slot="channel-slider-channel" className="inline-flex items-baseline gap-4">
-                <span className={channelSliderChannelVariants()}>{k}</span>{val}
+              <span
+                key={k}
+                data-slot="channel-slider-channel"
+                className="inline-flex items-baseline gap-4"
+              >
+                <span className={channelSliderChannelVariants()}>{k}</span>
+                {val}
               </span>
             ))}
           </span>
         </span>
         {spaces.length > 1 && (
           <SegmentedControl
-            data-slot="channel-slider-mode" aria-label={spaceLabel} size="xs" {...defined({ variant })} disabled={disabled}
-            value={mode} onValueChange={s => { if (isChannelSpace(s)) setMode(s); }} className="shrink-0"
+            data-slot="channel-slider-mode"
+            aria-label={spaceLabel}
+            size="xs"
+            {...defined({ variant })}
+            disabled={disabled}
+            value={mode}
+            onValueChange={(s) => {
+              if (isChannelSpace(s)) setMode(s);
+            }}
+            className="shrink-0"
           >
-            {spaces.map(s => <SegmentedControlItem key={s} value={s}>{SPACE_LABEL[s]}</SegmentedControlItem>)}
+            {spaces.map((s) => (
+              <SegmentedControlItem key={s} value={s}>
+                {SPACE_LABEL[s]}
+              </SegmentedControlItem>
+            ))}
           </SegmentedControl>
         )}
       </div>
@@ -139,51 +241,122 @@ export function ChannelSlider({
         {mode === 'oklch' && (
           <>
             <Slider
-              field={FIELD} label="L" aria-label="Lightness" unit="%" variant="gradient" {...defined({ size })} disabled={disabled} thumbColor={swatch}
-              gradient={ramp(t => color(t, v.c, v.h))}
-              value={round(v.l * 100, 2)} min={0} max={100} onValueChange={n => setV({ ...v, l: n / 100 })}
+              field={FIELD}
+              label="L"
+              aria-label="Lightness"
+              unit="%"
+              variant="gradient"
+              {...defined({ size })}
+              disabled={disabled}
+              thumbColor={swatch}
+              gradient={ramp((t) => color(t, v.c, v.h))}
+              value={round(v.l * 100, 2)}
+              min={0}
+              max={100}
+              onValueChange={(n) => setV({ ...v, l: n / 100 })}
             />
             <Slider
-              field={FIELD} label="C" aria-label="Chroma" variant="gradient" {...defined({ size })} disabled={disabled} thumbColor={swatch}
-              gradient={ramp(t => color(v.l, round(t * MAX_C, 4), v.h))}
-              value={round(v.c * 100, 2)} min={0} max={MAX_C * 100} fieldScale={100} onValueChange={n => setV({ ...v, c: n / 100 })}
+              field={FIELD}
+              label="C"
+              aria-label="Chroma"
+              variant="gradient"
+              {...defined({ size })}
+              disabled={disabled}
+              thumbColor={swatch}
+              gradient={ramp((t) => color(v.l, round(t * MAX_C, 4), v.h))}
+              value={round(v.c * 100, 2)}
+              min={0}
+              max={MAX_C * 100}
+              fieldScale={100}
+              onValueChange={(n) => setV({ ...v, c: n / 100 })}
             />
             <Slider
-              field={FIELD} label="H" aria-label="Hue" unit="°" variant="gradient" {...defined({ size })} disabled={disabled} thumbColor={swatch}
-              gradient={ramp(t => color(v.l, v.c, t * 360), 12)}
-              value={round(v.h, 2)} min={0} max={360} onValueChange={n => setV({ ...v, h: n })}
+              field={FIELD}
+              label="H"
+              aria-label="Hue"
+              unit="°"
+              variant="gradient"
+              {...defined({ size })}
+              disabled={disabled}
+              thumbColor={swatch}
+              gradient={ramp((t) => color(v.l, v.c, t * 360), 12)}
+              value={round(v.h, 2)}
+              min={0}
+              max={360}
+              onValueChange={(n) => setV({ ...v, h: n })}
             />
           </>
         )}
         {mode === 'hsl' && (
           <>
             <Slider
-              field={FIELD} label="H" aria-label="Hue" unit="°" variant="gradient" {...defined({ size })} disabled={disabled} thumbColor={swatch}
-              gradient={ramp(t => hsl(Math.round(t * 360), x.s, x.l), 12)}
-              value={x.h} min={0} max={360} onValueChange={n => fromHsl(n, x.s, x.l)}
+              field={FIELD}
+              label="H"
+              aria-label="Hue"
+              unit="°"
+              variant="gradient"
+              {...defined({ size })}
+              disabled={disabled}
+              thumbColor={swatch}
+              gradient={ramp((t) => hsl(Math.round(t * 360), x.s, x.l), 12)}
+              value={x.h}
+              min={0}
+              max={360}
+              onValueChange={(n) => fromHsl(n, x.s, x.l)}
             />
             <Slider
-              field={FIELD} label="S" aria-label="Saturation" unit="%" variant="gradient" {...defined({ size })} disabled={disabled} thumbColor={swatch}
-              gradient={ramp(t => hsl(x.h, Math.round(t * 100), x.l))}
-              value={x.s} min={0} max={100} onValueChange={n => fromHsl(x.h, n, x.l)}
+              field={FIELD}
+              label="S"
+              aria-label="Saturation"
+              unit="%"
+              variant="gradient"
+              {...defined({ size })}
+              disabled={disabled}
+              thumbColor={swatch}
+              gradient={ramp((t) => hsl(x.h, Math.round(t * 100), x.l))}
+              value={x.s}
+              min={0}
+              max={100}
+              onValueChange={(n) => fromHsl(x.h, n, x.l)}
             />
             <Slider
-              field={FIELD} label="L" aria-label="Lightness" unit="%" variant="gradient" {...defined({ size })} disabled={disabled} thumbColor={swatch}
-              gradient={ramp(t => hsl(x.h, x.s, Math.round(t * 100)))}
-              value={x.l} min={0} max={100} onValueChange={n => fromHsl(x.h, x.s, n)}
+              field={FIELD}
+              label="L"
+              aria-label="Lightness"
+              unit="%"
+              variant="gradient"
+              {...defined({ size })}
+              disabled={disabled}
+              thumbColor={swatch}
+              gradient={ramp((t) => hsl(x.h, x.s, Math.round(t * 100)))}
+              value={x.l}
+              min={0}
+              max={100}
+              onValueChange={(n) => fromHsl(x.h, x.s, n)}
             />
           </>
         )}
         {mode === 'hex' && (
           <div data-slot="channel-slider-hex" className="flex items-center gap-10">
             <Input
-              aria-label="Hex" prefix="#" size="xs" variant="soft" disabled={disabled} containerClassName="min-w-0 flex-1" className={hexInputClass}
-              invalid={hexField.invalid} {...hexField.inputProps}
+              aria-label="Hex"
+              prefix="#"
+              size="xs"
+              variant="soft"
+              disabled={disabled}
+              containerClassName="min-w-0 flex-1"
+              className={hexInputClass}
+              invalid={hexField.invalid}
+              {...hexField.inputProps}
             />
           </div>
         )}
       </div>
-      {note !== null && note !== undefined && <p data-slot="channel-slider-note" className="m-0 text-caption text-text-tertiary">{note}</p>}
+      {note !== null && note !== undefined && (
+        <p data-slot="channel-slider-note" className="m-0 text-caption text-text-tertiary">
+          {note}
+        </p>
+      )}
     </div>
   );
 }

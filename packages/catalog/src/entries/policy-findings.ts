@@ -2,15 +2,23 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'policy-findings',
-  intent: 'The result of a policy or lint check: counts of errors, warnings and passes, then one row per finding with its action.',
+  intent:
+    'The result of a policy or lint check: counts of errors, warnings and passes, then one row per finding with its action.',
   roles: ['feedback.findings'],
   alsoFits: ['agent.suggestion', 'collection.list', 'feedback.inline'],
   placement: ['end', 'page', 'card', 'transcript'],
-  keywords: ['lint', 'audit', 'design linter', 'violations', 'rule check', 'issues', 'problems', 'validation report'],
-  pairs: ['alert', 'chip'],
-  consider: [
-    { id: 'alert', when: 'there is a single message rather than a list of findings' },
+  keywords: [
+    'lint',
+    'audit',
+    'design linter',
+    'violations',
+    'rule check',
+    'issues',
+    'problems',
+    'validation report',
   ],
+  pairs: ['alert', 'chip'],
+  consider: [{ id: 'alert', when: 'there is a single message rather than a list of findings' }],
   guidance: [
     'Give the Fix action only to findings an agent can repair; the rest get a quiet Show or Migrate.',
     'List violations first and passes last.',
@@ -43,6 +51,7 @@ export const entry: CatalogEntryInput = defineEntry({
     action: 'PolicyFindingsItem prop. A small soft Button (xs) at the end, centred.',
   },
   variants: {
-    severity: 'Row prop (PolicyFindingsItem). Finding severity: the colour of the severity line (danger, warning, success solid) and the hidden word.',
+    severity:
+      'Row prop (PolicyFindingsItem). Finding severity: the colour of the severity line (danger, warning, success solid) and the hidden word.',
   },
 });

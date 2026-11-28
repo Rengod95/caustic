@@ -5,15 +5,7 @@
 
 import type { CSSProperties } from 'react';
 
-export {
-  AnimatePresence,
-  
-  MotionConfig,
-  motion,
-  
-  useIsPresent,
-  
-} from 'motion/react';
+export { AnimatePresence, MotionConfig, motion, useIsPresent } from 'motion/react';
 
 /** Cubic-bezier control points [x1, y1, x2, y2] */
 export type Bezier = readonly [number, number, number, number];

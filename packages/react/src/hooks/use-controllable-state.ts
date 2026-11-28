@@ -20,17 +20,26 @@ function isUpdater<T>(next: T | ((prev: T) => T)): next is (prev: T) => T {
  * - controlled when `value` is not undefined; `onChange` reports every requested change
  * - uncontrolled otherwise, starting from `defaultValue`
  */
-export function useControllableState<T>({ value, defaultValue, onChange }: ControllableStateOptions<T>): readonly [T, ControllableSetter<T>] {
+export function useControllableState<T>({
+  value,
+  defaultValue,
+  onChange,
+}: ControllableStateOptions<T>): readonly [T, ControllableSetter<T>] {
   const [inner, setInner] = useState<T>(defaultValue);
   const controlled = value !== undefined;
   const current = value !== undefined ? value : inner;
   const ref = useRef(current);
-  useLayoutEffect(() => { ref.current = current; });
-  const set = useCallback((next: T | ((prev: T) => T)) => {
-    const resolved = isUpdater(next) ? next(ref.current) : next;
-    if (Object.is(resolved, ref.current)) return;
-    if (!controlled) setInner(resolved);
-    onChange?.(resolved);
-  }, [controlled, onChange]);
+  useLayoutEffect(() => {
+    ref.current = current;
+  });
+  const set = useCallback(
+    (next: T | ((prev: T) => T)) => {
+      const resolved = isUpdater(next) ? next(ref.current) : next;
+      if (Object.is(resolved, ref.current)) return;
+      if (!controlled) setInner(resolved);
+      onChange?.(resolved);
+    },
+    [controlled, onChange],
+  );
   return [current, set] as const;
 }

@@ -12,9 +12,7 @@ export const fixture: Fixture = defineFixture({
   id: 'pagination',
   render: (props: Partial<PaginationProps>) => <CaseNav {...props} />,
   examples: {
-    pagination: () => (
-      <Pagination pageCount={12} value={2} />
-    ),
+    pagination: () => <Pagination pageCount={12} value={2} />,
     'pagination-icon-steps': () => (
       <>
         <Pagination aria-label="Pagination, text steps" pageCount={12} value={2} />

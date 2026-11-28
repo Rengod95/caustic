@@ -34,7 +34,11 @@ The default value is marked with *.
 - `disabled`: `boolean | EasingCurveFieldFlags`, default `false`. true disables the handles and the field; a record disables the named parts.
 - `invalid`: `EasingCurveFieldFlags`. Fields the host app marks invalid, for example after a rejected commit or for a bound value that needs an explicit local edit. Sets aria-invalid="true", data-invalid and the danger edge on that field only. Its draft and value stay. Separate from a rejection the component tracks itself when onFieldCommit returns false.
 - `labels`: `EasingCurveLabels`, required. Every accessible name and the mixed text. Required, with no built-in English text. Example values: "Easing curve", "Easing handle 1", "Easing handle 2", "Duration", "Mixed". handleValueText(x, y) gives text such as "x 0.2, y 0.8".
-- `limits`: `{ duration?: { min?: number | undefined; max?: number | undefined; step?: number | undefined } | undefined }`. Min, max and step for the duration field, passed to its NumberField. A min replaces the built-in minimum of 0. A typed value outside the range reports a range error in release mode and is clamped in live mode.
+- `limits`: `| {
+        duration?:
+          | { min?: number | undefined; max?: number | undefined; step?: number | undefined }
+          | undefined;
+      }`. Min, max and step for the duration field, passed to its NumberField. A min replaces the built-in minimum of 0. A typed value outside the range reports a range error in release mode and is clamped in live mode.
 - `mixed`: `EasingCurveFieldFlags`. Fields whose selection values differ. Each shows labels.mixed in place of a value and never shows the first value instead. A mixed bezier draws no handles and no curve. Dragging on the graph creates one curve for the whole selection.
 - `readOnly`: `EasingCurveFieldFlags`. Parts being written or held by another window.
 - `value`: `EasingValue`. Controlled easing and duration in ms.
@@ -74,7 +78,12 @@ const labels: EasingCurveLabels = {
   handle1: 'Easing handle 1',
   handle2: 'Easing handle 2',
   handleValueText: (x, y) => `x ${x}, y ${y}`,
-  bezierFields: ['Control point 1 x', 'Control point 1 y', 'Control point 2 x', 'Control point 2 y'],
+  bezierFields: [
+    'Control point 1 x',
+    'Control point 1 y',
+    'Control point 2 x',
+    'Control point 2 y',
+  ],
   duration: 'Duration',
   mixed: 'Mixed',
 };

@@ -27,13 +27,12 @@ type ResizeHandleLineVariantAxes = { disabled?: boolean; orientation?: 'vertical
 // focus / drag the solid one, so aiming and dragging read apart. A disabled handle draws no line: disabled is the absence of
 // the affordance, not a faded one.
 export const resizeHandleLineVariants: VariantFn<ResizeHandleLineVariantAxes> = cva(
-  [
-    'flex-none rounded-full transition-colors duration-quick ease-standard',
-  ],
+  ['flex-none rounded-full transition-colors duration-quick ease-standard'],
   {
     variants: {
       disabled: {
-        false: 'group-hover/resize-handle:bg-border group-focus-visible/resize-handle:bg-surface-inverse group-active/resize-handle:bg-surface-inverse',
+        false:
+          'group-hover/resize-handle:bg-border group-focus-visible/resize-handle:bg-surface-inverse group-active/resize-handle:bg-surface-inverse',
         true: 'bg-transparent',
       },
       orientation: { vertical: 'h-full w-2', horizontal: 'h-2 w-full' },

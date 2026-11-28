@@ -1,5 +1,14 @@
 import { cva } from 'class-variance-authority';
-import { gapClass, radiusClass, sizeNoneClass, subtleEdgeClass, type Variant, type Radius, type Gap, type Size } from '../../lib/common-props.ts';
+import {
+  gapClass,
+  radiusClass,
+  sizeNoneClass,
+  subtleEdgeClass,
+  type Variant,
+  type Radius,
+  type Gap,
+  type Size,
+} from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // Settings list. A section is a header over a surface; the surface holds rows (label on the left, control on the right)
@@ -19,55 +28,89 @@ export type SettingsSize = 'xs' | 'sm' | 'md' | 'lg';
 export type SettingsNoteStatus = 'neutral' | 'success' | 'warning' | 'danger' | 'info';
 
 /** The fill-hover overlay as a background image (card.variants.ts OVERLAY_HOVER): the surface colour stays under it. */
-const OVERLAY_HOVER = 'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]';
-const OVERLAY_FOCUS = 'focus-within:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]';
+const OVERLAY_HOVER =
+  'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]';
+const OVERLAY_FOCUS =
+  'focus-within:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]';
 
 /** Root of a section: the header and the surface, separated by 8. The page sets the space between sections (gap), not a margin. */
-export const settingsListSectionVariants: StaticVariantFn = cva('grid min-w-0 gap-8 font-ui text-text');
+export const settingsListSectionVariants: StaticVariantFn = cva(
+  'grid min-w-0 gap-8 font-ui text-text',
+);
 
 /** Header: the title row over the description. */
 export const settingsListHeaderVariants: StaticVariantFn = cva('grid min-w-0 gap-2');
 
 /** Title row: at least 28 high, the title takes the free width and the end action sits at the right. */
-export const settingsListTitleRowVariants: StaticVariantFn = cva('flex min-h-28 min-w-0 items-center gap-8');
+export const settingsListTitleRowVariants: StaticVariantFn = cva(
+  'flex min-h-28 min-w-0 items-center gap-8',
+);
 
-export const settingsListTitleVariants: StaticVariantFn = cva('m-0 min-w-0 flex-1 font-ui text-title-sm text-text');
+export const settingsListTitleVariants: StaticVariantFn = cva(
+  'm-0 min-w-0 flex-1 font-ui text-title-sm text-text',
+);
 
 export const settingsListEndVariants: StaticVariantFn = cva('ms-auto flex flex-none items-center');
 
-export const settingsListDescriptionVariants: StaticVariantFn = cva('m-0 min-w-0 font-ui text-body text-text-tertiary');
+export const settingsListDescriptionVariants: StaticVariantFn = cva(
+  'm-0 min-w-0 font-ui text-body text-text-tertiary',
+);
 
-type SettingsListSurfaceVariantAxes = { variant?: Variant; radius?: Radius; gap?: Gap; size?: Size };
+type SettingsListSurfaceVariantAxes = {
+  variant?: Variant;
+  radius?: Radius;
+  gap?: Gap;
+  size?: Size;
+};
 
 /**
  * The surface (rows container). Its face and edge come from variant, as ListDescription's faces do; the radius
  * clips the rows and the hover band; the gap sets the dividers or the space between the rows. Children that are not rows
  * (a list, an empty state, a note) take the row inset of the size, so they line up with the row text.
  */
-export const settingsListSurfaceVariants: VariantFn<SettingsListSurfaceVariantAxes> = cva('grid min-w-0 w-full overflow-hidden font-ui text-text', {
-  variants: {
-    variant: {
-      solid: 'bg-surface',
-      subtle: `bg-surface-muted ${subtleEdgeClass.neutral}`,
-      soft: 'bg-surface-muted',
-      outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
-      ghost: 'bg-transparent',
+export const settingsListSurfaceVariants: VariantFn<SettingsListSurfaceVariantAxes> = cva(
+  'grid min-w-0 w-full overflow-hidden font-ui text-text',
+  {
+    variants: {
+      variant: {
+        solid: 'bg-surface',
+        subtle: `bg-surface-muted ${subtleEdgeClass.neutral}`,
+        soft: 'bg-surface-muted',
+        outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+        ghost: 'bg-transparent',
+      },
+      radius: radiusClass,
+      gap: gapClass,
+      size: sizeNoneClass,
     },
-    radius: radiusClass,
-    gap: gapClass,
-    size: sizeNoneClass,
+    compoundVariants: [
+      // gap: auto keeps the rows flush and divides them with the hairline; a token replaces the dividers with space
+      { gap: 'auto', className: '[&>*+*]:border-t [&>*+*]:border-border-subtle' },
+      // children that are not rows take the row inline inset (xs 12, 4; sm 12, 6; md 16, 8; lg 16, 8)
+      {
+        size: 'xs',
+        className:
+          '[&>:not([data-slot=settings-list-row])]:px-12 [&>:not([data-slot=settings-list-row])]:py-4',
+      },
+      {
+        size: 'sm',
+        className:
+          '[&>:not([data-slot=settings-list-row])]:px-12 [&>:not([data-slot=settings-list-row])]:py-6',
+      },
+      {
+        size: 'md',
+        className:
+          '[&>:not([data-slot=settings-list-row])]:px-16 [&>:not([data-slot=settings-list-row])]:py-8',
+      },
+      {
+        size: 'lg',
+        className:
+          '[&>:not([data-slot=settings-list-row])]:px-16 [&>:not([data-slot=settings-list-row])]:py-8',
+      },
+    ],
+    defaultVariants: { variant: 'outline', radius: 'md', gap: 'auto', size: 'md' },
   },
-  compoundVariants: [
-    // gap: auto keeps the rows flush and divides them with the hairline; a token replaces the dividers with space
-    { gap: 'auto', className: '[&>*+*]:border-t [&>*+*]:border-border-subtle' },
-    // children that are not rows take the row inline inset (xs 12, 4; sm 12, 6; md 16, 8; lg 16, 8)
-    { size: 'xs', className: '[&>:not([data-slot=settings-list-row])]:px-12 [&>:not([data-slot=settings-list-row])]:py-4' },
-    { size: 'sm', className: '[&>:not([data-slot=settings-list-row])]:px-12 [&>:not([data-slot=settings-list-row])]:py-6' },
-    { size: 'md', className: '[&>:not([data-slot=settings-list-row])]:px-16 [&>:not([data-slot=settings-list-row])]:py-8' },
-    { size: 'lg', className: '[&>:not([data-slot=settings-list-row])]:px-16 [&>:not([data-slot=settings-list-row])]:py-8' },
-  ],
-  defaultVariants: { variant: 'outline', radius: 'md', gap: 'auto', size: 'md' },
-});
+);
 
 type SettingsRowVariantAxes = {
   size?: 'xs' | 'sm' | 'md' | 'lg';
@@ -80,30 +123,32 @@ type SettingsRowVariantAxes = {
  * vertical inset 4, 6, 8, 8, or 8, 10, 12, 12 when stacked. The hover and focus-within overlay is off on a disabled
  * row (interactive false).
  */
-export const settingsRowVariants: VariantFn<SettingsRowVariantAxes> =
-  cva('group/settings-list-row grid min-w-0 gap-8 font-ui text-text transition-colors duration-quick ease-standard', {
-  variants: {
-    size: {
-      xs: 'min-h-control-lg px-12',
-      sm: 'min-h-field-sm px-12',
-      md: 'min-h-field-lg px-16',
-      lg: 'min-h-control-2xl px-16',
+export const settingsRowVariants: VariantFn<SettingsRowVariantAxes> = cva(
+  'group/settings-list-row grid min-w-0 gap-8 font-ui text-text transition-colors duration-quick ease-standard',
+  {
+    variants: {
+      size: {
+        xs: 'min-h-control-lg px-12',
+        sm: 'min-h-field-sm px-12',
+        md: 'min-h-field-lg px-16',
+        lg: 'min-h-control-2xl px-16',
+      },
+      layout: { inline: '', stacked: '' },
+      interactive: { true: `${OVERLAY_HOVER} ${OVERLAY_FOCUS}`, false: '' },
     },
-    layout: { inline: '', stacked: '' },
-    interactive: { true: `${OVERLAY_HOVER} ${OVERLAY_FOCUS}`, false: '' },
+    compoundVariants: [
+      { layout: 'inline', size: 'xs', className: 'py-4' },
+      { layout: 'inline', size: 'sm', className: 'py-6' },
+      { layout: 'inline', size: 'md', className: 'py-8' },
+      { layout: 'inline', size: 'lg', className: 'py-8' },
+      { layout: 'stacked', size: 'xs', className: 'py-8' },
+      { layout: 'stacked', size: 'sm', className: 'py-10' },
+      { layout: 'stacked', size: 'md', className: 'py-12' },
+      { layout: 'stacked', size: 'lg', className: 'py-12' },
+    ],
+    defaultVariants: { size: 'md', layout: 'inline', interactive: true },
   },
-  compoundVariants: [
-    { layout: 'inline', size: 'xs', className: 'py-4' },
-    { layout: 'inline', size: 'sm', className: 'py-6' },
-    { layout: 'inline', size: 'md', className: 'py-8' },
-    { layout: 'inline', size: 'lg', className: 'py-8' },
-    { layout: 'stacked', size: 'xs', className: 'py-8' },
-    { layout: 'stacked', size: 'sm', className: 'py-10' },
-    { layout: 'stacked', size: 'md', className: 'py-12' },
-    { layout: 'stacked', size: 'lg', className: 'py-12' },
-  ],
-  defaultVariants: { size: 'md', layout: 'inline', interactive: true },
-});
+);
 
 type SettingsRowMainVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -111,49 +156,66 @@ type SettingsRowMainVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
  * The top line: label block and control. Its minimum height is the row's inner height (row minimum minus the vertical inset),
  * so a 28 to 32 high control centres on the one-line label. The gap is 12, 16, 24, 24.
  */
-export const settingsRowMainVariants: VariantFn<SettingsRowMainVariantAxes> = cva('flex min-w-0 items-center', {
-  variants: {
-    size: {
-      xs: 'min-h-24 gap-12',
-      sm: 'min-h-24 gap-16',
-      md: 'min-h-28 gap-24',
-      lg: 'min-h-32 gap-24',
+export const settingsRowMainVariants: VariantFn<SettingsRowMainVariantAxes> = cva(
+  'flex min-w-0 items-center',
+  {
+    variants: {
+      size: {
+        xs: 'min-h-24 gap-12',
+        sm: 'min-h-24 gap-16',
+        md: 'min-h-28 gap-24',
+        lg: 'min-h-32 gap-24',
+      },
     },
+    defaultVariants: { size: 'md' },
   },
-  defaultVariants: { size: 'md' },
-});
+);
 
 /** The label block: the label line and, under it, the description. */
-export const settingsRowLabelVariants: StaticVariantFn = cva('flex min-w-0 flex-1 flex-col justify-center gap-2');
+export const settingsRowLabelVariants: StaticVariantFn = cva(
+  'flex min-w-0 flex-1 flex-col justify-center gap-2',
+);
 
 /** The label line: label and info, then badges, with a 6px gap between items. */
-export const settingsRowLineVariants: StaticVariantFn = cva('flex min-w-0 flex-wrap items-center gap-x-6');
+export const settingsRowLineVariants: StaticVariantFn = cva(
+  'flex min-w-0 flex-wrap items-center gap-x-6',
+);
 
 /** The label and its info mark, as one pair (4px apart). */
-export const settingsRowLabelGroupVariants: StaticVariantFn = cva('inline-flex min-w-0 items-center gap-4');
+export const settingsRowLabelGroupVariants: StaticVariantFn = cva(
+  'inline-flex min-w-0 items-center gap-4',
+);
 
 type SettingsRowLabelTextVariantAxes = { disabled?: boolean };
 
-export const settingsRowLabelTextVariants: VariantFn<SettingsRowLabelTextVariantAxes> = cva('min-w-0 font-medium text-body', {
-  variants: {
-    disabled: { true: 'text-text-disabled', false: 'text-text' },
+export const settingsRowLabelTextVariants: VariantFn<SettingsRowLabelTextVariantAxes> = cva(
+  'min-w-0 font-medium text-body',
+  {
+    variants: {
+      disabled: { true: 'text-text-disabled', false: 'text-text' },
+    },
+    defaultVariants: { disabled: false },
   },
-  defaultVariants: { disabled: false },
-});
+);
 
 export const settingsRowInfoVariants: StaticVariantFn = cva('inline-flex items-center');
 
-export const settingsRowBadgesVariants: StaticVariantFn = cva('inline-flex min-w-0 flex-wrap items-center gap-6');
+export const settingsRowBadgesVariants: StaticVariantFn = cva(
+  'inline-flex min-w-0 flex-wrap items-center gap-6',
+);
 
 type SettingsRowDescriptionVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; disabled?: boolean };
 
-export const settingsRowDescriptionVariants: VariantFn<SettingsRowDescriptionVariantAxes> = cva('min-w-0', {
-  variants: {
-    size: { xs: 'text-small', sm: 'text-body', md: 'text-body', lg: 'text-body' },
-    disabled: { true: 'text-text-disabled', false: 'text-text-tertiary' },
+export const settingsRowDescriptionVariants: VariantFn<SettingsRowDescriptionVariantAxes> = cva(
+  'min-w-0',
+  {
+    variants: {
+      size: { xs: 'text-small', sm: 'text-body', md: 'text-body', lg: 'text-body' },
+      disabled: { true: 'text-text-disabled', false: 'text-text-tertiary' },
+    },
+    defaultVariants: { size: 'md', disabled: false },
   },
-  defaultVariants: { size: 'md', disabled: false },
-});
+);
 
 /** The end group of the top line: lead, then control (inline). */
 export const settingsRowEndVariants: StaticVariantFn = cva('flex flex-none items-center gap-8');
@@ -180,23 +242,31 @@ export const settingsNoteVariants: StaticVariantFn = cva('grid min-w-0 gap-6 fon
  * The icon and the text share a line: items-start, the icon box is one line high (h-lh) so the glyph centres on the first
  * line. The text is 13 / 18 secondary; only the icon takes the status colour.
  */
-export const settingsNoteTextVariants: StaticVariantFn = cva('flex min-w-0 items-start gap-6 text-body');
+export const settingsNoteTextVariants: StaticVariantFn = cva(
+  'flex min-w-0 items-start gap-6 text-body',
+);
 
-type SettingsNoteIconVariantAxes = { status?: 'neutral' | 'success' | 'warning' | 'danger' | 'info' };
+type SettingsNoteIconVariantAxes = {
+  status?: 'neutral' | 'success' | 'warning' | 'danger' | 'info';
+};
 
-export const settingsNoteIconVariants: VariantFn<SettingsNoteIconVariantAxes> =
-  cva('inline-flex h-lh w-icon-sm flex-none items-center justify-center [&_svg]:size-icon-sm', {
-  variants: {
-    status: {
-      neutral: 'text-text-tertiary',
-      success: 'text-success-text',
-      warning: 'text-warning-text',
-      danger: 'text-danger-text',
-      info: 'text-info-text',
+export const settingsNoteIconVariants: VariantFn<SettingsNoteIconVariantAxes> = cva(
+  'inline-flex h-lh w-icon-sm flex-none items-center justify-center [&_svg]:size-icon-sm',
+  {
+    variants: {
+      status: {
+        neutral: 'text-text-tertiary',
+        success: 'text-success-text',
+        warning: 'text-warning-text',
+        danger: 'text-danger-text',
+        info: 'text-info-text',
+      },
     },
+    defaultVariants: { status: 'warning' },
   },
-  defaultVariants: { status: 'warning' },
-});
+);
 
 /** The actions line: indented to the text start (icon 14 + gap 6). */
-export const settingsNoteActionVariants: StaticVariantFn = cva('flex flex-wrap items-center gap-8 ps-20');
+export const settingsNoteActionVariants: StaticVariantFn = cva(
+  'flex flex-wrap items-center gap-8 ps-20',
+);

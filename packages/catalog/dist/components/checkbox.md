@@ -73,11 +73,17 @@ const variants = ['solid', 'subtle', 'soft', 'outline', 'ghost'] as const;
 
 <div className="grid w-fit grid-cols-[auto_repeat(5,auto)] items-center gap-x-24 gap-y-12">
   <span />
-  {tones.map(t => <span key={t} className="text-caption text-text-tertiary">{t}</span>)}
-  {variants.map(v => (
+  {tones.map((t) => (
+    <span key={t} className="text-caption text-text-tertiary">
+      {t}
+    </span>
+  ))}
+  {variants.map((v) => (
     <div key={v} className="contents">
       <span className="text-caption text-text-tertiary">{v}</span>
-      {tones.map(t => <Checkbox key={t} variant={v} tone={t} defaultChecked aria-label={`${v} ${t}`} />)}
+      {tones.map((t) => (
+        <Checkbox key={t} variant={v} tone={t} defaultChecked aria-label={`${v} ${t}`} />
+      ))}
     </div>
   ))}
 </div>

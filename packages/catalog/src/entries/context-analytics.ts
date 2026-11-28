@@ -2,15 +2,21 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'context-analytics',
-  intent: 'Show how much of the model context window a session uses, per round and by what fills it.',
+  intent:
+    'Show how much of the model context window a session uses, per round and by what fills it.',
   roles: ['display.metric', 'display.data'],
   alsoFits: ['agent.plan'],
   placement: ['end', 'overlay', 'page', 'card'],
-  keywords: ['token usage', 'context window', 'token budget', 'usage chart', 'quota', 'context breakdown'],
-  pairs: ['composer', 'popover', 'card'],
-  consider: [
-    { id: 'progress', when: 'a single bar of how full the window is will do' },
+  keywords: [
+    'token usage',
+    'context window',
+    'token budget',
+    'usage chart',
+    'quota',
+    'context breakdown',
   ],
+  pairs: ['composer', 'popover', 'card'],
+  consider: [{ id: 'progress', when: 'a single bar of how full the window is will do' }],
   guidance: [
     'It has no surface of its own; place it in a Card, a popover or a panel section.',
     'The chart always has 12 round columns; pad earlier sessions with empty rounds.',
@@ -40,18 +46,25 @@ export const entry: CatalogEntryInput = defineEntry({
     ContextAnalyticsSegment: 'One share of the context, coloured by its series.',
   },
   props: {
-    variant: 'The round columns. solid = ink; subtle = the track with a 1px border edge; soft (default) = the track; outline = a 1px border hairline, no fill; ghost = no column, only the output share. The selected ring replaces the hairline.',
+    variant:
+      'The round columns. solid = ink; subtle = the track with a 1px border edge; soft (default) = the track; outline = a 1px border hairline, no fill; ghost = no column, only the output share. The selected ring replaces the hairline.',
     radius: 'Corner radius of the round columns (the output share inherits it). Default sm.',
     size: 'Rounds height and composition bar: xs 48 / 6px, sm 64 / 8px, md 80 (size-rounds-h) / 10px, lg 80 / 12px (the scale has no taller rounds step). Type and legend stay.',
-    rounds: 'Per round: share of the window used (0–100) and the part of it that was output (0–100 of the window; drawn as a share of the column). Fixed 12 columns; missing rounds render as the 4% stub.',
+    rounds:
+      'Per round: share of the window used (0–100) and the part of it that was output (0–100 of the window; drawn as a share of the column). Fixed 12 columns; missing rounds render as the 4% stub.',
     selectedRound: 'Index of the selected round (ring). Controlled.',
     defaultSelectedRound: 'Uncontrolled initial selection.',
-    segments: 'Composition, in percent of the window. A trailing Free segment is added automatically.',
-    series: 'Segment / legend item series colour (fixture convention: applied to the first segment and legend item).',
-    selected: 'Round prop (fixture convention: applied to the first round). A 2px ring in ink (surface.inverse) outside a 1px surface gap; the column fill is data and does not invert. Focus keeps its own ring on the cell.',
+    segments:
+      'Composition, in percent of the window. A trailing Free segment is added automatically.',
+    series:
+      'Segment / legend item series colour (fixture convention: applied to the first segment and legend item).',
+    selected:
+      'Round prop (fixture convention: applied to the first round). A 2px ring in ink (surface.inverse) outside a 1px surface gap; the column fill is data and does not invert. Focus keeps its own ring on the cell.',
     summary: 'Left summary text.',
-    roundsLabel: 'aria-label of the rounds group. Pass the translated name; the English default is kept for existing callers.',
-    roundLabel: 'aria-label of one selectable round from its 1-based number and share. Default: (n, p) => `Round ${n}, ${p}% of window`.',
+    roundsLabel:
+      'aria-label of the rounds group. Pass the translated name; the English default is kept for existing callers.',
+    roundLabel:
+      'aria-label of one selectable round from its 1-based number and share. Default: (n, p) => `Round ${n}, ${p}% of window`.',
     freeLabel: 'Label of the trailing Free segment (legend and composition name).',
     share: 'Right summary text.',
   },
@@ -59,6 +72,7 @@ export const entry: CatalogEntryInput = defineEntry({
     onSelectedRoundChange: 'a round column is chosen by pointer or keyboard',
   },
   variants: {
-    radius: 'Corner radius of the round columns (BlockRadius2: a container takes no full). The output share inherits it. Default sm, so the squircle corner reads.',
+    radius:
+      'Corner radius of the round columns (BlockRadius2: a container takes no full). The output share inherits it. Default sm, so the squircle corner reads.',
   },
 });

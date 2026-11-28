@@ -119,13 +119,37 @@ Grouped list:
 <ListGroup className="mx-auto max-w-440">
   <ListGroupHeading>Workspace</ListGroupHeading>
   <List rowSize="sm">
-    <ListRow icon={<User />} tint="mint" title="Account" description="mina@example.com" navigates href="#" />
-    <ListRow icon={<Bell />} tint="mint" title="Notifications" value="Mentions only" navigates href="#" />
     <ListRow
-      icon={<WandSparkles />} tint="amber" title="Agent edits shared components" description="Asks before changing instances"
+      icon={<User />}
+      tint="mint"
+      title="Account"
+      description="mina@example.com"
+      navigates
+      href="#"
+    />
+    <ListRow
+      icon={<Bell />}
+      tint="mint"
+      title="Notifications"
+      value="Mentions only"
+      navigates
+      href="#"
+    />
+    <ListRow
+      icon={<WandSparkles />}
+      tint="amber"
+      title="Agent edits shared components"
+      description="Asks before changing instances"
       end={<Switch size="sm" defaultChecked aria-label="Agent edits shared components" />}
     />
-    <ListRow icon={<KeyRound />} tint="slate" title="Providers" value="2 connected" navigates href="#" />
+    <ListRow
+      icon={<KeyRound />}
+      tint="slate"
+      title="Providers"
+      value="2 connected"
+      navigates
+      href="#"
+    />
   </List>
   <ListGroupFooter>The agent never publishes without your approval.</ListGroupFooter>
   <List rowSize="sm" className="mt-12" aria-label="Danger zone">
@@ -139,17 +163,39 @@ Avatar list:
 ```tsx
 <List heading="Members" headingEnd="4" className="mx-auto max-w-480">
   <ListRow
-    leading={<Avatar name="Mina Kang" color="coral" size="lg" presence />} title="Mina Kang" description="mina@example.com, editing Pricing"
-    end={<Badge variant="outline" radius="xs">Admin</Badge>}
+    leading={<Avatar name="Mina Kang" color="coral" size="lg" presence />}
+    title="Mina Kang"
+    description="mina@example.com, editing Pricing"
+    end={
+      <Badge variant="outline" radius="xs">
+        Admin
+      </Badge>
+    }
   />
   <ListRow
-    leading={<Avatar name="Jun Seo" color="iris" size="lg" />} title="Jun Seo" description="Invited 2 days ago"
-    end={<Button variant="ghost" size="xs">Resend</Button>}
+    leading={<Avatar name="Jun Seo" color="iris" size="lg" />}
+    title="Jun Seo"
+    description="Invited 2 days ago"
+    end={
+      <Button variant="ghost" size="xs">
+        Resend
+      </Button>
+    }
   />
-  <ListRow leading={<Avatar name="Assistant" kind="agent" size="lg" />} title="Assistant" description="Agent, working on Team card" />
   <ListRow
-    leading={<Avatar name="Dahee Han" color="mint" size="lg" />} title="Dahee Han" description="Viewer"
-    end={<IconButton size="xs" label="Member actions"><Ellipsis /></IconButton>}
+    leading={<Avatar name="Assistant" kind="agent" size="lg" />}
+    title="Assistant"
+    description="Agent, working on Team card"
+  />
+  <ListRow
+    leading={<Avatar name="Dahee Han" color="mint" size="lg" />}
+    title="Dahee Han"
+    description="Viewer"
+    end={
+      <IconButton size="xs" label="Member actions">
+        <Ellipsis />
+      </IconButton>
+    }
   />
 </List>
 ```

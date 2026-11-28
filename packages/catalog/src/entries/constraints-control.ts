@@ -2,7 +2,8 @@ import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
 export const entry: CatalogEntryInput = defineEntry({
   id: 'constraints-control',
-  intent: 'Pin a frame to its parent with a box of pins and two matching selects, plus a note on what resizing will do.',
+  intent:
+    'Pin a frame to its parent with a box of pins and two matching selects, plus a note on what resizing will do.',
   roles: ['property.editor'],
   alsoFits: ['choice.single'],
   placement: ['inspector'],
@@ -37,21 +38,27 @@ export const entry: CatalogEntryInput = defineEntry({
     ],
   },
   props: {
-    variant: 'The box emphasis. soft (default) = the sunken neutral.well with the border.subtle hairline; outline = surface.base with a border.default hairline; solid = surface.raised, no edge; ghost = no fill or edge. Disabled is disabled.fill in every variant.',
+    variant:
+      'The box emphasis. soft (default) = the sunken neutral.well with the border.subtle hairline; outline = surface.base with a border.default hairline; solid = surface.raised, no edge; ghost = no fill or edge. Disabled is disabled.fill in every variant.',
     radius: 'Box corner radius token. Default lg.',
     size: 'Stroke of the four edge pins: xs 2px, sm 3px, md 4px, lg 5px (their length and the 24px hit area stay). The box stays size-pad-box; the center pins stay 2px.',
     value: 'Controlled constraints.',
-    defaultValue: 'Uncontrolled initial constraints. The default is Scale on both axes (no pin on), so the plain render shows every pin off.',
+    defaultValue:
+      'Uncontrolled initial constraints. The default is Scale on both axes (no pin on), so the plain render shows every pin off.',
     note: 'Footnote under the selects.',
-    disabled: 'true disables pins and selects (a frame with no parent); a record disables one axis (its pins and its select).',
-    mixed: 'Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed "mixed", selects as the select value) and never a substituted first value. A mixed axis shows its pins with aria-pressed "mixed" and its select with the mixed label; value may also hold null for that axis.',
-    labels: 'Every text and accessible name; no English default. group is the aria-label of the group, pins the six pin names, horizontal and vertical the aria-labels of the two selects, the options the select texts (Left, Right, Left & right, Center, Scale and Top, Bottom, Top & bottom, Center, Scale), mixed the mixed select text.',
+    disabled:
+      'true disables pins and selects (a frame with no parent); a record disables one axis (its pins and its select).',
+    mixed:
+      'Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed "mixed", selects as the select value) and never a substituted first value. A mixed axis shows its pins with aria-pressed "mixed" and its select with the mixed label; value may also hold null for that axis.',
+    labels:
+      'Every text and accessible name; no English default. group is the aria-label of the group, pins the six pin names, horizontal and vertical the aria-labels of the two selects, the options the select texts (Left, Right, Left & right, Center, Scale and Top, Bottom, Top & bottom, Center, Scale), mixed the mixed select text.',
   },
   events: {
     onValueChange: 'a pin is toggled or a select picks a constraint',
   },
   variants: {
-    variant: 'The box emphasis. soft (default) = the sunken neutral.well with the border.subtle hairline; outline = surface.base with a border.default hairline; solid = surface.raised, no edge; ghost = no fill or edge. Disabled is disabled.fill in every variant.',
+    variant:
+      'The box emphasis. soft (default) = the sunken neutral.well with the border.subtle hairline; outline = surface.base with a border.default hairline; solid = surface.raised, no edge; ghost = no fill or edge. Disabled is disabled.fill in every variant.',
     radius: 'Box corner radius token. Default lg.',
   },
 });

@@ -67,11 +67,17 @@ async function perform(page: Page, id: string, step: Step): Promise<void> {
 }
 
 /** Checks one expectation and returns the problems it finds (none when it holds). */
-async function check(page: Page, id: string, ex: Expectation, events: RecordedEvent[]): Promise<string[]> {
+async function check(
+  page: Page,
+  id: string,
+  ex: Expectation,
+  events: RecordedEvent[],
+): Promise<string[]> {
   const problems: string[] = [];
   if (ex.event) {
-    const calls = events.filter(event => event.name === ex.event);
-    if (ex.calls !== undefined && calls.length !== ex.calls) problems.push(`${ex.event} was called ${calls.length} times, expected ${ex.calls}`);
+    const calls = events.filter((event) => event.name === ex.event);
+    if (ex.calls !== undefined && calls.length !== ex.calls)
+      problems.push(`${ex.event} was called ${calls.length} times, expected ${ex.calls}`);
     if (ex.args) {
       const got = JSON.stringify(calls.at(-1)?.args.slice(0, ex.args.length));
       const want = JSON.stringify(ex.args);
@@ -80,15 +86,21 @@ async function check(page: Page, id: string, ex: Expectation, events: RecordedEv
   }
   const attrProblems = await mapInSequence(Object.entries(ex.attr ?? {}), async ([name, value]) => {
     const got = await (await locateSlot(page, id, ex.slot ?? 'root')).getAttribute(name);
-    return got !== value ? [`[${name}] on slot ${ex.slot ?? 'root'} is ${got}, expected ${value}`] : [];
+    return got !== value
+      ? [`[${name}] on slot ${ex.slot ?? 'root'} is ${got}, expected ${value}`]
+      : [];
   });
   problems.push(...attrProblems.flat());
   if (ex.focused) {
-    const focused = await (await locateSlot(page, id, ex.focused)).evaluate(el => el === document.activeElement || el.contains(document.activeElement));
+    const focused = await (
+      await locateSlot(page, id, ex.focused)
+    ).evaluate((el) => el === document.activeElement || el.contains(document.activeElement));
     if (!focused) problems.push(`focus is not on slot ${ex.focused}`);
   }
-  if (ex.visible && !(await (await locateSlot(page, id, ex.visible)).isVisible())) problems.push(`slot ${ex.visible} is not visible`);
-  if (ex.hidden && (await (await locateSlot(page, id, ex.hidden)).isVisible())) problems.push(`slot ${ex.hidden} is still visible`);
+  if (ex.visible && !(await (await locateSlot(page, id, ex.visible)).isVisible()))
+    problems.push(`slot ${ex.visible} is not visible`);
+  if (ex.hidden && (await (await locateSlot(page, id, ex.hidden)).isVisible()))
+    problems.push(`slot ${ex.hidden} is still visible`);
   return problems;
 }
 
@@ -96,11 +108,13 @@ async function check(page: Page, id: string, ex: Expectation, events: RecordedEv
 async function runScenario(page: Page, id: string, scenario: Scenario): Promise<string[]> {
   try {
     await renderFixture(page, id, { props: scenario.props });
-    await mapInSequence(scenario.steps, step => perform(page, id, step));
+    await mapInSequence(scenario.steps, (step) => perform(page, id, step));
     await page.waitForTimeout(50);
     const events = await page.evaluate(() => window.harnessEvents);
     const problems: string[] = [];
-    const expectationProblems = await mapInSequence(scenario.expect, ex => check(page, id, ex, events));
+    const expectationProblems = await mapInSequence(scenario.expect, (ex) =>
+      check(page, id, ex, events),
+    );
     problems.push(...expectationProblems.flat());
     return problems;
   } catch (error) {
@@ -109,18 +123,30 @@ async function runScenario(page: Page, id: string, scenario: Scenario): Promise<
 }
 
 function isScenarioList(value: unknown): value is Scenario[] {
-  return Array.isArray(value) && value.every(item => isRecord(item) && typeof item.name === 'string' && Array.isArray(item.steps) && Array.isArray(item.expect));
+  return (
+    Array.isArray(value) &&
+    value.every(
+      (item) =>
+        isRecord(item) &&
+        typeof item.name === 'string' &&
+        Array.isArray(item.steps) &&
+        Array.isArray(item.expect),
+    )
+  );
 }
 
 async function loadScenarios(id: string): Promise<Scenario[]> {
   const mod: unknown = await import(pathToFileURL(join(scenariosDir, `${id}.scenarios.ts`)).href);
   const list = isRecord(mod) ? mod.scenarios : undefined;
-  if (!isScenarioList(list)) throw new Error(`${id}.scenarios.ts must export a Scenario[] named scenarios`);
+  if (!isScenarioList(list))
+    throw new Error(`${id}.scenarios.ts must export a Scenario[] named scenarios`);
   return list;
 }
 
 // Loaded up front so the test names exist before the browser starts.
-const suites = await Promise.all(scenarioIds().map(async id => ({ id, scenarios: await loadScenarios(id) })));
+const suites = await Promise.all(
+  scenarioIds().map(async (id) => ({ id, scenarios: await loadScenarios(id) })),
+);
 
 void describe('behaviour scenarios', () => {
   let harness: Harness | undefined;

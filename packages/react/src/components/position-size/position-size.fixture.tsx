@@ -1,4 +1,12 @@
-import { AlignCenterVertical, AlignEndVertical, AlignStartVertical, Check, Minimize2, MoveHorizontal, Plus } from '../../icons/index.ts';
+import {
+  AlignCenterVertical,
+  AlignEndVertical,
+  AlignStartVertical,
+  Check,
+  Minimize2,
+  MoveHorizontal,
+  Plus,
+} from '../../icons/index.ts';
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ButtonGroup } from '../button-group/button-group.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
@@ -24,37 +32,59 @@ const labels: PositionSizeLabels = {
   flipYShort: 'V',
   constraints: 'Constraints',
   mode: { fixed: 'Fixed', hug: 'Hug', fill: 'Fill' },
-  widthSizing: mode => `Width sizing: ${mode === 'fill' ? 'Fill' : mode === 'hug' ? 'Hug' : 'Fixed'}`,
-  heightSizing: mode => `Height sizing: ${mode === 'fill' ? 'Fill' : mode === 'hug' ? 'Hug' : 'Fixed'}`,
+  widthSizing: (mode) =>
+    `Width sizing: ${mode === 'fill' ? 'Fill' : mode === 'hug' ? 'Hug' : 'Fixed'}`,
+  heightSizing: (mode) =>
+    `Height sizing: ${mode === 'fill' ? 'Fill' : mode === 'hug' ? 'Hug' : 'Fixed'}`,
   mixed: 'Mixed',
 };
 
 export const fixture: Fixture = defineFixture({
   id: 'position-size',
-  render: props => (
+  render: (props) => (
     <div className="w-272">
       <PositionSize defaultValue={value} labels={labels} {...props} />
     </div>
   ),
   examples: {
     'position-and-size': () => (
-      <div role="region" aria-label="Inspector" className="w-full overflow-clip rounded-md bg-surface text-text shadow-md">
+      <div
+        role="region"
+        aria-label="Inspector"
+        className="w-full overflow-clip rounded-md bg-surface text-text shadow-md"
+      >
         <section className="grid content-start gap-8 border-b border-border-subtle p-12">
           <div className="flex items-center justify-between text-caption font-medium text-text-tertiary uppercase">
             <span>Frame</span>
             <ButtonGroup size="sm" aria-label="Align">
-              <IconButton label="Align left"><AlignStartVertical /></IconButton>
-              <IconButton label="Align center"><AlignCenterVertical /></IconButton>
-              <IconButton label="Align right"><AlignEndVertical /></IconButton>
+              <IconButton label="Align left">
+                <AlignStartVertical />
+              </IconButton>
+              <IconButton label="Align center">
+                <AlignCenterVertical />
+              </IconButton>
+              <IconButton label="Align right">
+                <AlignEndVertical />
+              </IconButton>
             </ButtonGroup>
           </div>
-          <PositionSize defaultValue={value} labels={labels} widthMode="fill" heightMode="hug" lockRatio />
+          <PositionSize
+            defaultValue={value}
+            labels={labels}
+            widthMode="fill"
+            heightMode="hug"
+            lockRatio
+          />
         </section>
         <section className="grid content-start gap-8 p-12">
           <Menu inline aria-label="Width sizing" className="min-w-0 glass-shadow-md">
-            <MenuItem icon={<MoveHorizontal />} end={<span className="tabular-nums">640</span>}>Fixed width</MenuItem>
+            <MenuItem icon={<MoveHorizontal />} end={<span className="tabular-nums">640</span>}>
+              Fixed width
+            </MenuItem>
             <MenuItem icon={<Minimize2 />}>Hug contents</MenuItem>
-            <MenuItem selected icon={<Check />}>Fill container</MenuItem>
+            <MenuItem selected icon={<Check />}>
+              Fill container
+            </MenuItem>
             <MenuSeparator />
             <MenuItem icon={<Plus />}>Add min width…</MenuItem>
           </Menu>

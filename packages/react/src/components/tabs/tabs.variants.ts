@@ -14,29 +14,33 @@ export type TabsSize = Extract<Size, 'sm' | 'md' | 'lg'>;
 // The root sets the --tab-* slots of the selected tab: bar (the underline and the sliding thumb), soft (pill fill), text and
 // edge (the subtle pill's 1px inside edge). Ink only: the bar is surface.inverse, the pill fill surface.muted, the text text,
 // the edge border. Tabs carry no status colour.
-export const tabsRootClass = 'flex flex-col [--tab-bar:var(--cs-color-surface-inverse)] [--tab-soft:var(--cs-color-surface-muted)] [--tab-text:var(--cs-color-text)] [--tab-edge:var(--cs-color-border)]';
+export const tabsRootClass =
+  'flex flex-col [--tab-bar:var(--cs-color-surface-inverse)] [--tab-soft:var(--cs-color-surface-muted)] [--tab-text:var(--cs-color-text)] [--tab-edge:var(--cs-color-border)]';
 
 type TabsListVariantAxes = { variant?: 'subtle' | 'soft' | 'ghost' | 'underline'; gap?: Gap };
 
 // relative: the sliding thumb is drawn in the list, under the triggers. group/tabs-list: the moving state (data-moving).
-export const tabsListVariants: VariantFn<TabsListVariantAxes> = cva('relative group/tabs-list flex', {
-  variants: {
-    variant: {
-      // The track line is a half-pixel hairline: one device pixel on a 2x screen, so it reads thinner than the 2px bar.
-      underline: 'border-b-[0.5px] border-border-subtle',
-      subtle: '',
-      soft: '',
-      ghost: '',
+export const tabsListVariants: VariantFn<TabsListVariantAxes> = cva(
+  'relative group/tabs-list flex',
+  {
+    variants: {
+      variant: {
+        // The track line is a half-pixel hairline: one device pixel on a 2x screen, so it reads thinner than the 2px bar.
+        underline: 'border-b-[0.5px] border-border-subtle',
+        subtle: '',
+        soft: '',
+        ghost: '',
+      },
+      // Space between triggers (D8 gap axis). auto: 20 on underline, 4 between pills.
+      gap: gapClass,
     },
-    // Space between triggers (D8 gap axis). auto: 20 on underline, 4 between pills.
-    gap: gapClass,
+    compoundVariants: [
+      { gap: 'auto', variant: 'underline', className: 'gap-20' },
+      { gap: 'auto', variant: ['subtle', 'soft', 'ghost'], className: 'gap-4' },
+    ],
+    defaultVariants: { variant: 'underline', gap: 'auto' },
   },
-  compoundVariants: [
-    { gap: 'auto', variant: 'underline', className: 'gap-20' },
-    { gap: 'auto', variant: ['subtle', 'soft', 'ghost'], className: 'gap-4' },
-  ],
-  defaultVariants: { variant: 'underline', gap: 'auto' },
-});
+);
 
 type TabsTriggerVariantAxes = {
   variant?: 'subtle' | 'soft' | 'ghost' | 'underline';
@@ -58,7 +62,8 @@ export const tabsTriggerVariants: VariantFn<TabsTriggerVariantAxes> = cva(
       variant: {
         underline: '',
         // The edge is an inset ring on the selected pill; while the list moves, the thumb paints the pill and its edge.
-        subtle: 'px-12 hover:bg-fill-hover data-[state=active]:bg-(--tab-soft) data-[state=active]:text-(--tab-text) data-[state=active]:inset-ring data-[state=active]:inset-ring-(color:--tab-edge) disabled:data-[state=active]:bg-surface-muted group-data-[moving]/tabs-list:transition-none group-data-[moving]/tabs-list:data-[state=active]:not-disabled:bg-transparent group-data-[moving]/tabs-list:data-[state=active]:not-disabled:inset-ring-transparent',
+        subtle:
+          'px-12 hover:bg-fill-hover data-[state=active]:bg-(--tab-soft) data-[state=active]:text-(--tab-text) data-[state=active]:inset-ring data-[state=active]:inset-ring-(color:--tab-edge) disabled:data-[state=active]:bg-surface-muted group-data-[moving]/tabs-list:transition-none group-data-[moving]/tabs-list:data-[state=active]:not-disabled:bg-transparent group-data-[moving]/tabs-list:data-[state=active]:not-disabled:inset-ring-transparent',
         soft: 'px-12 hover:bg-fill-hover data-[state=active]:bg-(--tab-soft) data-[state=active]:text-(--tab-text) disabled:data-[state=active]:bg-surface-muted group-data-[moving]/tabs-list:transition-none group-data-[moving]/tabs-list:data-[state=active]:not-disabled:bg-transparent',
         ghost: 'px-12 hover:bg-fill-hover data-[state=active]:text-(--tab-text)',
       },
@@ -112,14 +117,23 @@ export const tabsThumbVariants: VariantFn<TabsThumbVariantAxes> = cva(
   {
     variants: {
       look: {
-        underline: '-bottom-[0.5px] left-0 h-2 w-(--thumb-w) translate-x-(--thumb-x) rounded-xs bg-(--tab-bar) group-has-[[role=tab][data-state=active]:disabled]/tabs-list:bg-text-disabled',
+        underline:
+          '-bottom-[0.5px] left-0 h-2 w-(--thumb-w) translate-x-(--thumb-x) rounded-xs bg-(--tab-bar) group-has-[[role=tab][data-state=active]:disabled]/tabs-list:bg-text-disabled',
         subtle: '',
         soft: '',
       },
     },
     compoundVariants: [
-      { look: 'subtle', className: 'top-0 left-0 h-(--thumb-h) w-(--thumb-w) translate-x-(--thumb-x) translate-y-(--thumb-y) rounded-(--thumb-r) bg-(--tab-soft) inset-ring inset-ring-(color:--tab-edge) group-has-[[role=tab][data-state=active]:disabled]/tabs-list:bg-surface-muted group-has-[[role=tab][data-state=active]:disabled]/tabs-list:shadow-none' },
-      { look: 'soft', className: 'top-0 left-0 h-(--thumb-h) w-(--thumb-w) translate-x-(--thumb-x) translate-y-(--thumb-y) rounded-(--thumb-r) bg-(--tab-soft) group-has-[[role=tab][data-state=active]:disabled]/tabs-list:bg-surface-muted group-has-[[role=tab][data-state=active]:disabled]/tabs-list:shadow-none' },
+      {
+        look: 'subtle',
+        className:
+          'top-0 left-0 h-(--thumb-h) w-(--thumb-w) translate-x-(--thumb-x) translate-y-(--thumb-y) rounded-(--thumb-r) bg-(--tab-soft) inset-ring inset-ring-(color:--tab-edge) group-has-[[role=tab][data-state=active]:disabled]/tabs-list:bg-surface-muted group-has-[[role=tab][data-state=active]:disabled]/tabs-list:shadow-none',
+      },
+      {
+        look: 'soft',
+        className:
+          'top-0 left-0 h-(--thumb-h) w-(--thumb-w) translate-x-(--thumb-x) translate-y-(--thumb-y) rounded-(--thumb-r) bg-(--tab-soft) group-has-[[role=tab][data-state=active]:disabled]/tabs-list:bg-surface-muted group-has-[[role=tab][data-state=active]:disabled]/tabs-list:shadow-none',
+      },
     ],
   },
 );

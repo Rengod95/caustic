@@ -1,4 +1,12 @@
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type Dispatch, type SetStateAction } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type Dispatch,
+  type SetStateAction,
+} from 'react';
 import { useControllableState } from './use-controllable-state.ts';
 
 /** empty: blank text on a field that is not mixed; syntax: the text does not parse; range: parsed but rejected by `check` (release only). */
@@ -69,10 +77,26 @@ export interface CommittedValueResult<T> {
  * A blank draft on a mixed field keeps the mixed value. While readOnly or disabled the field raises no event.
  */
 export function useCommittedValue<T>(options: CommittedValueOptions<T>): CommittedValueResult<T> {
-  const { parse, format, sanitize, check, normalize, commitMode = 'live', mixed = false, readOnly = false, disabled = false, invalid = false, onDraftChange } = options;
+  const {
+    parse,
+    format,
+    sanitize,
+    check,
+    normalize,
+    commitMode = 'live',
+    mixed = false,
+    readOnly = false,
+    disabled = false,
+    invalid = false,
+    onDraftChange,
+  } = options;
   const release = commitMode === 'release';
   const [current, setCurrent] = useControllableState<T | null>({
-    value: options.value, defaultValue: options.defaultValue ?? null, onChange: v => { if (v !== null) options.onValueChange?.(v); },
+    value: options.value,
+    defaultValue: options.defaultValue ?? null,
+    onChange: (v) => {
+      if (v !== null) options.onValueChange?.(v);
+    },
   });
   const show = (v: T | null) => (v === null ? '' : format(v));
   const [draft, setDraft] = useState(() => show(current));
@@ -80,12 +104,22 @@ export function useCommittedValue<T>(options: CommittedValueOptions<T>): Committ
   const editing = useRef(false);
   // The render reads this copy, since a ref is not read during render. Both change only in setEditing.
   const [editingNow, setEditingNow] = useState(false);
-  const setEditing = (on: boolean) => { editing.current = on; setEditingNow(on); };
+  const setEditing = (on: boolean) => {
+    editing.current = on;
+    setEditingNow(on);
+  };
   const committedText = mixed ? '' : show(current);
   // The draft follows the value. The effect reads the latest format through a ref, so only a value change runs it.
   const formatRef = useRef(format);
-  useLayoutEffect(() => { formatRef.current = format; });
-  useEffect(() => { if (!editing.current) { setDraft(current === null ? '' : formatRef.current(current)); setError(null); } }, [current]);
+  useLayoutEffect(() => {
+    formatRef.current = format;
+  });
+  useEffect(() => {
+    if (!editing.current) {
+      setDraft(current === null ? '' : formatRef.current(current));
+      setError(null);
+    }
+  }, [current]);
 
   /** Reads text the way the commit does. A blank draft on a mixed field keeps the mixed value and is not an error. */
   const read = (raw: string): { value: T | null; error: CommittedValueError | null } => {
@@ -99,21 +133,46 @@ export function useCommittedValue<T>(options: CommittedValueOptions<T>): Committ
   const inert = disabled || readOnly;
 
   /** Ends the edit and reports the clean state. */
-  const clear = () => { setEditing(false); setError(null); onDraftChange?.({ text: committedText, value: mixed ? null : current, error: null, dirty: false }); };
+  const clear = () => {
+    setEditing(false);
+    setError(null);
+    onDraftChange?.({
+      text: committedText,
+      value: mixed ? null : current,
+      error: null,
+      dirty: false,
+    });
+  };
   /** A discrete commit (a step, a button): sets the value and its text and ends the edit. */
-  const commitValue = (v: T) => { setCurrent(v); setDraft(format(v)); clear(); };
+  const commitValue = (v: T) => {
+    setCurrent(v);
+    setDraft(format(v));
+    clear();
+  };
   const commit = (raw: string = draft) => {
     const { value: parsed, error: err } = read(raw);
     if (release) {
-      if (parsed !== null && err === null) { setCurrent(parsed); setDraft(format(parsed)); clear(); }
-      else if (mixed && raw.trim() === '') { setDraft(''); clear(); }
-      else setError(err); // the draft stays
+      if (parsed !== null && err === null) {
+        setCurrent(parsed);
+        setDraft(format(parsed));
+        clear();
+      } else if (mixed && raw.trim() === '') {
+        setDraft('');
+        clear();
+      } else setError(err); // the draft stays
       return;
     }
-    if (parsed !== null) { const v = normalize ? normalize(parsed) : parsed; setCurrent(v); setDraft(format(v)); } else setDraft(show(current));
+    if (parsed !== null) {
+      const v = normalize ? normalize(parsed) : parsed;
+      setCurrent(v);
+      setDraft(format(v));
+    } else setDraft(show(current));
     clear();
   };
-  const revert = () => { setDraft(show(current)); clear(); };
+  const revert = () => {
+    setDraft(show(current));
+    clear();
+  };
   const change = (raw: string) => {
     if (inert) return;
     setEditing(true);
@@ -130,16 +189,34 @@ export function useCommittedValue<T>(options: CommittedValueOptions<T>): Committ
     if (e.key === 'Escape') revert();
   };
   /** Blur commits an edit, except a release draft that is already invalid (it stays). */
-  const blur = () => { if (editing.current && !inert) { if (release && error !== null) return; commit(draft); } };
+  const blur = () => {
+    if (editing.current && !inert) {
+      if (release && error !== null) return;
+      commit(draft);
+    }
+  };
 
   return {
-    current, setCurrent, draft, setDraft, error, release, inert,
+    current,
+    setCurrent,
+    draft,
+    setDraft,
+    error,
+    release,
+    inert,
     /** True while the text is an invalid draft or `invalid` is set. */
     invalid: invalid || error !== null,
     /** True while an edit differs from the committed value (data-dirty). */
     dirty: editingNow && dirtyText(draft),
     /** The text to show: blank while mixed and not edited (the placeholder shows the mixed label). */
     text: mixed && !editingNow ? '' : draft,
-    read, commit, commitValue, revert, change, keyDown, blur, clear,
+    read,
+    commit,
+    commitValue,
+    revert,
+    change,
+    keyDown,
+    blur,
+    clear,
   };
 }

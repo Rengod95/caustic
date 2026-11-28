@@ -106,9 +106,7 @@ export const scenarios = [
     expect: [
       {
         event: 'onIndependentChange',
-        args: [
-          true,
-        ],
+        args: [true],
       },
     ],
   },

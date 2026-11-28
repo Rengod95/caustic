@@ -1,7 +1,15 @@
 'use client';
 import { ChevronDown, Link2, Plus, Unlink } from '../../icons/index.ts';
 import {
-  cloneElement, createContext, Fragment, isValidElement, type ComponentProps, type MouseEvent, type ReactNode, useContext, useMemo,
+  cloneElement,
+  createContext,
+  Fragment,
+  isValidElement,
+  type ComponentProps,
+  type MouseEvent,
+  type ReactNode,
+  useContext,
+  useMemo,
   type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
@@ -10,18 +18,38 @@ import { IconButton } from '../icon-button/icon-button.tsx';
 import { Select, SelectHeading, SelectOption } from '../select/select.tsx';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import {
-  inspectorBindingsActionVariants, inspectorBindingsAddVariants, inspectorBindingsContextVariants, inspectorBindingsFrameVariants, inspectorBindingsGlyphVariants,
-  inspectorBindingsNameVariants, inspectorBindingsPropertyIconVariants, inspectorBindingsPropertyVariants, inspectorBindingsRowVariants, inspectorBindingsSelectorVariants,
-  inspectorBindingsSwatchVariants, inspectorBindingsVariants, type InspectorBindingsVariantProps,
+  inspectorBindingsActionVariants,
+  inspectorBindingsAddVariants,
+  inspectorBindingsContextVariants,
+  inspectorBindingsFrameVariants,
+  inspectorBindingsGlyphVariants,
+  inspectorBindingsNameVariants,
+  inspectorBindingsPropertyIconVariants,
+  inspectorBindingsPropertyVariants,
+  inspectorBindingsRowVariants,
+  inspectorBindingsSelectorVariants,
+  inspectorBindingsSwatchVariants,
+  inspectorBindingsVariants,
+  type InspectorBindingsVariantProps,
 } from './inspector-bindings.variants.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 
 /** The stack's common props, read by its rows. */
-interface BindingsStyle { variant?: Variant | undefined; radius?: BlockRadius | undefined; size?: Exclude<Size, 'xl'> | undefined }
+interface BindingsStyle {
+  variant?: Variant | undefined;
+  radius?: BlockRadius | undefined;
+  size?: Exclude<Size, 'xl'> | undefined;
+}
 const BindingsContext = createContext<BindingsStyle>({});
 
-interface BindingOption { value: string; label: ReactNode; disabled?: boolean | undefined; group?: string | undefined }
-export interface InspectorBindingsRowProps extends Omit<ComponentProps<'div'>, 'property'>, InspectorBindingsVariantProps {
+interface BindingOption {
+  value: string;
+  label: ReactNode;
+  disabled?: boolean | undefined;
+  group?: string | undefined;
+}
+export interface InspectorBindingsRowProps
+  extends Omit<ComponentProps<'div'>, 'property'>, InspectorBindingsVariantProps {
   /** Property label ("Fill"). */
   property: ReactNode;
   /** Glyph of the property. */
@@ -85,7 +113,7 @@ export interface InspectorBindingsProps extends ComponentProps<'div'> {
  */
 function factKeys(facts: ReactNode[]): { key: string; fact: ReactNode }[] {
   const seen = new Map<string, number>();
-  return facts.map(fact => {
+  return facts.map((fact) => {
     const text = typeof fact === 'string' || typeof fact === 'number' ? String(fact) : '';
     const occurrence = seen.get(text) ?? 0;
     seen.set(text, occurrence + 1);
@@ -95,14 +123,35 @@ function factKeys(facts: ReactNode[]): { key: string; fact: ReactNode }[] {
 
 /** The stack of binding rows, ending with a dashed row to bind another property. */
 export function InspectorBindings({
-  addLabel, addDisabled = false, onAdd, variant, radius, size, className, children, ...props
+  addLabel,
+  addDisabled = false,
+  onAdd,
+  variant,
+  radius,
+  size,
+  className,
+  children,
+  ...props
 }: InspectorBindingsProps): JSX.Element {
   const style = useMemo(() => ({ variant, radius, size }), [variant, radius, size]);
   return (
     <BindingsContext.Provider value={style}>
-      <div data-slot="inspector-bindings" className={cn(inspectorBindingsVariants(), className)} {...props}>
+      <div
+        data-slot="inspector-bindings"
+        className={cn(inspectorBindingsVariants(), className)}
+        {...props}
+      >
         {children}
-        <button type="button" data-slot="inspector-bindings-add" disabled={addDisabled} className={cn(inspectorBindingsAddVariants({ size }), inspectorBindingsFrameVariants({ radius }))} onClick={onAdd}>
+        <button
+          type="button"
+          data-slot="inspector-bindings-add"
+          disabled={addDisabled}
+          className={cn(
+            inspectorBindingsAddVariants({ size }),
+            inspectorBindingsFrameVariants({ radius }),
+          )}
+          onClick={onAdd}
+        >
           <Plus aria-hidden />
           {addLabel}
         </button>
@@ -113,8 +162,29 @@ export function InspectorBindings({
 
 /** One bound property: its token in a selector, a context line, and Unbind (or a count when the selection is mixed). */
 export function InspectorBindingsRow({
-  binding, property, icon, token, selectorLabel, selectorAsChild = false, disabled = false, readOnly = false, mixedLabel, swatch, context, count, unbindLabel, onUnbind, onPick,
-  options, value, placeholder, onValueChange, unbindDisabled = false, className, children, ...props
+  binding,
+  property,
+  icon,
+  token,
+  selectorLabel,
+  selectorAsChild = false,
+  disabled = false,
+  readOnly = false,
+  mixedLabel,
+  swatch,
+  context,
+  count,
+  unbindLabel,
+  onUnbind,
+  onPick,
+  options,
+  value,
+  placeholder,
+  onValueChange,
+  unbindDisabled = false,
+  className,
+  children,
+  ...props
 }: InspectorBindingsRowProps): JSX.Element {
   const { variant, radius, size } = useContext(BindingsContext);
   const mixed = binding === 'mixed';
@@ -133,68 +203,143 @@ export function InspectorBindingsRow({
   const nameText = mixed && mixedLabel ? mixedLabel : undefined;
   const selectorBody = (label: ReactNode) => (
     <>
-      <Link2 data-slot="inspector-bindings-link" aria-hidden className={cn(inspectorBindingsGlyphVariants(glyph))} />
+      <Link2
+        data-slot="inspector-bindings-link"
+        aria-hidden
+        className={cn(inspectorBindingsGlyphVariants(glyph))}
+      />
       {swatch !== null && swatch !== undefined && (
         <span
-          data-slot="inspector-bindings-swatch" aria-hidden className={inspectorBindingsSwatchVariants()}
+          data-slot="inspector-bindings-swatch"
+          aria-hidden
+          className={inspectorBindingsSwatchVariants()}
           style={color ? cssVars({ '--swatch': color }) : undefined}
         >
           {color ? null : swatch}
         </span>
       )}
-      <span data-slot="inspector-bindings-name" className={inspectorBindingsNameVariants()}>{nameText ?? label}</span>
-      <ChevronDown data-slot="inspector-bindings-chevron" aria-hidden className={cn('ms-auto', inspectorBindingsGlyphVariants(glyph))} />
+      <span data-slot="inspector-bindings-name" className={inspectorBindingsNameVariants()}>
+        {nameText ?? label}
+      </span>
+      <ChevronDown
+        data-slot="inspector-bindings-chevron"
+        aria-hidden
+        className={cn('ms-auto', inspectorBindingsGlyphVariants(glyph))}
+      />
     </>
   );
   // The Select leading slot: the link glyph and the swatch, as the selector draws them.
-  const leadingSlot = { leading: (
-    <>
-      <Link2 data-slot="inspector-bindings-link" aria-hidden className={cn(inspectorBindingsGlyphVariants(glyph))} />
-      {swatch !== null && swatch !== undefined && (
-        <span data-slot="inspector-bindings-swatch" aria-hidden className={inspectorBindingsSwatchVariants()} style={color ? cssVars({ '--swatch': color }) : undefined}>{color ? null : swatch}</span>
-      )}
-    </>
-  ) };
+  const leadingSlot = {
+    leading: (
+      <>
+        <Link2
+          data-slot="inspector-bindings-link"
+          aria-hidden
+          className={cn(inspectorBindingsGlyphVariants(glyph))}
+        />
+        {swatch !== null && swatch !== undefined && (
+          <span
+            data-slot="inspector-bindings-swatch"
+            aria-hidden
+            className={inspectorBindingsSwatchVariants()}
+            style={color ? cssVars({ '--swatch': color }) : undefined}
+          >
+            {color ? null : swatch}
+          </span>
+        )}
+      </>
+    ),
+  };
   return (
     <div
-      data-slot="inspector-bindings-row" role="group" data-binding={binding ?? 'bound'}
-      aria-label={name} aria-busy={readOnly || undefined} data-readonly={readOnly || undefined}
-      className={cn(inspectorBindingsRowVariants({ size }), inspectorBindingsFrameVariants({ radius }), className)} {...props}
+      data-slot="inspector-bindings-row"
+      role="group"
+      data-binding={binding ?? 'bound'}
+      aria-label={name}
+      aria-busy={readOnly || undefined}
+      data-readonly={readOnly || undefined}
+      className={cn(
+        inspectorBindingsRowVariants({ size }),
+        inspectorBindingsFrameVariants({ radius }),
+        className,
+      )}
+      {...props}
     >
       <span data-slot="inspector-bindings-property" className={inspectorBindingsPropertyVariants()}>
-        {icon !== null && icon !== undefined && <span aria-hidden className={inspectorBindingsPropertyIconVariants()}>{icon}</span>}
+        {icon !== null && icon !== undefined && (
+          <span aria-hidden className={inspectorBindingsPropertyIconVariants()}>
+            {icon}
+          </span>
+        )}
         {property}
       </span>
-      <span data-slot="inspector-bindings-action" className={inspectorBindingsActionVariants({ reveal: !mixed })}>
-        {mixed
-          ? <Badge tone="warning" role={mixedLabel ? 'img' : undefined} aria-label={mixedLabel}>{count}</Badge>
-          : <IconButton size="xs" label={unbindLabel} disabled={disabled || unbindDisabled} onClick={readOnly ? undefined : onUnbind}><Unlink /></IconButton>}
+      <span
+        data-slot="inspector-bindings-action"
+        className={inspectorBindingsActionVariants({ reveal: !mixed })}
+      >
+        {mixed ? (
+          <Badge tone="warning" role={mixedLabel ? 'img' : undefined} aria-label={mixedLabel}>
+            {count}
+          </Badge>
+        ) : (
+          <IconButton
+            size="xs"
+            label={unbindLabel}
+            disabled={disabled || unbindDisabled}
+            onClick={readOnly ? undefined : onUnbind}
+          >
+            <Unlink />
+          </IconButton>
+        )}
       </span>
       {options !== undefined ? (
         <Select
-          {...selectorProps} aria-disabled={undefined} aria-busy={undefined}
-          value={mixed || value === undefined ? '' : value} placeholder={mixed && mixedLabel ? mixedLabel : placeholder}
+          {...selectorProps}
+          aria-disabled={undefined}
+          aria-busy={undefined}
+          value={mixed || value === undefined ? '' : value}
+          placeholder={mixed && mixedLabel ? mixedLabel : placeholder}
           disabled={disabled || readOnly}
-          onValueChange={next => { if (!inert) onValueChange?.(next); }}
+          onValueChange={(next) => {
+            if (!inert) onValueChange?.(next);
+          }}
           {...leadingSlot}
         >
           {options.map((option, i) => (
             <Fragment key={option.value}>
-              {option.group !== undefined && option.group !== options[i - 1]?.group && <SelectHeading>{option.group}</SelectHeading>}
-              <SelectOption value={option.value} {...(option.disabled !== undefined ? { disabled: option.disabled } : {})}>{option.label}</SelectOption>
+              {option.group !== undefined && option.group !== options[i - 1]?.group && (
+                <SelectHeading>{option.group}</SelectHeading>
+              )}
+              <SelectOption
+                value={option.value}
+                {...(option.disabled !== undefined ? { disabled: option.disabled } : {})}
+              >
+                {option.label}
+              </SelectOption>
             </Fragment>
           ))}
         </Select>
-      ) : selectorAsChild && isValidElement<ComponentProps<'button'>>(children)
-        ? cloneElement(children, selectorProps, selectorBody(children.props.children ?? token))
-        : (
-          <button type="button" aria-haspopup="dialog" {...selectorProps} data-slot="inspector-bindings-selector" onClick={inert ? undefined : onPick}>
-            {selectorBody(token)}
-          </button>
-        )}
+      ) : selectorAsChild && isValidElement<ComponentProps<'button'>>(children) ? (
+        cloneElement(children, selectorProps, selectorBody(children.props.children ?? token))
+      ) : (
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          {...selectorProps}
+          data-slot="inspector-bindings-selector"
+          onClick={inert ? undefined : onPick}
+        >
+          {selectorBody(token)}
+        </button>
+      )}
       {context !== null && context !== undefined && context.length > 0 && (
-        <div data-slot="inspector-bindings-context" className={inspectorBindingsContextVariants({ binding: rowBinding })}>
-          {factKeys(context).map(({ key, fact }) => <span key={key}>{fact}</span>)}
+        <div
+          data-slot="inspector-bindings-context"
+          className={inspectorBindingsContextVariants({ binding: rowBinding })}
+        >
+          {factKeys(context).map(({ key, fact }) => (
+            <span key={key}>{fact}</span>
+          ))}
         </div>
       )}
     </div>

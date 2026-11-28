@@ -1,7 +1,22 @@
 'use client';
-import { useCallback, useEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type Ref, type UIEvent, type JSX } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent,
+  type ReactNode,
+  type Ref,
+  type UIEvent,
+  type JSX,
+} from 'react';
 import { cn } from '../../lib/cn.ts';
-import { scrollAreaContentVariants, scrollAreaVariants, scrollAreaViewportVariants } from './scroll-area.variants.ts';
+import {
+  scrollAreaContentVariants,
+  scrollAreaVariants,
+  scrollAreaViewportVariants,
+} from './scroll-area.variants.ts';
 
 export interface ScrollAreaProps extends Omit<ComponentProps<'div'>, 'onScroll' | 'children'> {
   /** Which axes scroll. The others are overflow hidden. */
@@ -19,15 +34,28 @@ export interface ScrollAreaProps extends Omit<ComponentProps<'div'>, 'onScroll' 
   children?: ReactNode;
 }
 
-interface Overflow { yStart: boolean; yEnd: boolean; xStart: boolean; xEnd: boolean; scrollable: boolean }
-const NONE: Overflow = { yStart: false, yEnd: false, xStart: false, xEnd: false, scrollable: false };
+interface Overflow {
+  yStart: boolean;
+  yEnd: boolean;
+  xStart: boolean;
+  xEnd: boolean;
+  scrollable: boolean;
+}
+const NONE: Overflow = {
+  yStart: false,
+  yEnd: false,
+  xStart: false,
+  xEnd: false,
+  scrollable: false,
+};
 const EDGE = 1;
 const SCROLLING_MS = 800;
 /** Share of the viewport a Page key moves, matching the native step. */
 const PAGE_RATIO = 0.875;
 
 function measure(el: HTMLElement, orientation: 'vertical' | 'horizontal' | 'both'): Overflow {
-  const y = orientation !== 'horizontal', x = orientation !== 'vertical';
+  const y = orientation !== 'horizontal',
+    x = orientation !== 'vertical';
   const yOver = y && el.scrollHeight > el.clientHeight + EDGE;
   const xOver = x && el.scrollWidth > el.clientWidth + EDGE;
   return {
@@ -39,7 +67,12 @@ function measure(el: HTMLElement, orientation: 'vertical' | 'horizontal' | 'both
   };
 }
 
-const same = (a: Overflow, b: Overflow) => a.yStart === b.yStart && a.yEnd === b.yEnd && a.xStart === b.xStart && a.xEnd === b.xEnd && a.scrollable === b.scrollable;
+const same = (a: Overflow, b: Overflow) =>
+  a.yStart === b.yStart &&
+  a.yEnd === b.yEnd &&
+  a.xStart === b.xStart &&
+  a.xEnd === b.xEnd &&
+  a.scrollable === b.scrollable;
 
 function setRef<T>(ref: Ref<T> | undefined, node: T | null) {
   if (typeof ref === 'function') ref(node);
@@ -48,7 +81,15 @@ function setRef<T>(ref: Ref<T> | undefined, node: T | null) {
 
 /** A native scroller with a token-styled thin scrollbar, optional edge fade and overflow state attributes. */
 export function ScrollArea({
-  orientation = 'vertical', scrollbar, fade = false, label, viewportRef, onScroll, className, children, ...props
+  orientation = 'vertical',
+  scrollbar,
+  fade = false,
+  label,
+  viewportRef,
+  onScroll,
+  className,
+  children,
+  ...props
 }: ScrollAreaProps): JSX.Element {
   const [overflow, setOverflow] = useState<Overflow>(NONE);
   const [scrolling, setScrolling] = useState(false);
@@ -57,12 +98,19 @@ export function ScrollArea({
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const update = useCallback(() => {
-    const el = viewport.current; if (!el) return;
+    const el = viewport.current;
+    if (!el) return;
     const next = measure(el, orientation);
-    setOverflow(prev => (same(prev, next) ? prev : next));
+    setOverflow((prev) => (same(prev, next) ? prev : next));
   }, [orientation]);
 
-  const attach = useCallback((node: HTMLDivElement | null) => { viewport.current = node; setRef(viewportRef, node); }, [viewportRef]);
+  const attach = useCallback(
+    (node: HTMLDivElement | null) => {
+      viewport.current = node;
+      setRef(viewportRef, node);
+    },
+    [viewportRef],
+  );
 
   useEffect(() => {
     update();
@@ -86,23 +134,47 @@ export function ScrollArea({
   // Chromium animates native keyboard scrolling whatever scroll-behavior says. The jump keys are applied directly so the
   // viewport (and its overflow attributes) settle at once; arrows and wheel stay native.
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.defaultPrevented || e.target !== e.currentTarget || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (
+      e.defaultPrevented ||
+      e.target !== e.currentTarget ||
+      e.altKey ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.shiftKey
+    )
+      return;
     const el = e.currentTarget;
     const horizontal = orientation === 'horizontal';
     const size = horizontal ? el.clientWidth : el.clientHeight;
     const max = (horizontal ? el.scrollWidth : el.scrollHeight) - size;
     const at = horizontal ? el.scrollLeft : el.scrollTop;
-    const to = e.key === 'Home' ? 0 : e.key === 'End' ? max : e.key === 'PageDown' ? at + size * PAGE_RATIO : e.key === 'PageUp' ? at - size * PAGE_RATIO : null;
+    const to =
+      e.key === 'Home'
+        ? 0
+        : e.key === 'End'
+          ? max
+          : e.key === 'PageDown'
+            ? at + size * PAGE_RATIO
+            : e.key === 'PageUp'
+              ? at - size * PAGE_RATIO
+              : null;
     if (to === null) return;
     e.preventDefault();
     const next = Math.min(max, Math.max(0, to));
-    if (horizontal) el.scrollLeft = next; else el.scrollTop = next;
+    if (horizontal) el.scrollLeft = next;
+    else el.scrollTop = next;
   };
 
-  const showY = orientation !== 'horizontal', showX = orientation !== 'vertical';
+  const showY = orientation !== 'horizontal',
+    showX = orientation !== 'vertical';
 
   return (
-    <div data-slot="scroll-area" data-scrollbar={scrollbar ?? 'hover'} className={cn('group/scroll-area', scrollAreaVariants({ scrollbar }), className)} {...props}>
+    <div
+      data-slot="scroll-area"
+      data-scrollbar={scrollbar ?? 'hover'}
+      className={cn('group/scroll-area', scrollAreaVariants({ scrollbar }), className)}
+      {...props}
+    >
       <div
         ref={attach}
         data-slot="scroll-area-viewport"
@@ -118,7 +190,13 @@ export function ScrollArea({
         onScroll={handleScroll}
         onKeyDown={handleKeyDown}
       >
-        <div ref={content} data-slot="scroll-area-content" className={scrollAreaContentVariants({ orientation })}>{children}</div>
+        <div
+          ref={content}
+          data-slot="scroll-area-content"
+          className={scrollAreaContentVariants({ orientation })}
+        >
+          {children}
+        </div>
       </div>
     </div>
   );
