@@ -15,6 +15,8 @@
 | 게이트 상태 | `gated.json` 120개, `locks.json` 121개 가운데 26개가 지운 컴포넌트다. 살아 있는 컴포넌트 12개는 게이트 기록이 없다. 마지막 기록은 11-17이라 검토로 바뀐 컴포넌트는 모두 다시 게이트해야 한다. `baselines/`에 지운 컴포넌트 폴더가 3개 남아 있다. |
 | 카탈로그 | `catalog:check`가 실패한다. caption, copy-line, list-row-button, screen-header, settings-list, shimmer-text 6개에 항목이 없다. |
 | CI | `verify.yml` 하나뿐이고 수동 실행이다. 개인 dotfiles 비밀 값이 있어야 돈다. lefthook도 개인 도구(`ws check`)에 기댄다. |
+| 외부 강제 의존 | 저장소 밖의 개인 환경이 없으면 기본 명령이 돌지 않는다. justfile이 `~/.config/ws/ws.just`를 import하고 `ws check`, `ws help`, `secrets`를 부른다. `scripts/guard.sh`는 dotfiles에서 복사한 것으로 systemd user scope와 `ws-dev.slice`를 전제한다(macOS와 Windows에는 없다). `just verify`도 guard.sh를 거친다. lefthook pre-commit은 `ws check`를 부른다. CI `verify.yml`은 `DOTFILES_TOKEN`으로 비공개 dotfiles 저장소를 내려받는다. `.env.example`의 주석은 `just secret-add`와 `ws-check-ignore` 표식에 기댄다. `.mise.toml`은 도구 버전을 고정하지만 mise 설치를 요구한다. CLAUDE.md는 `just verify-merge`처럼 개인 작업 흐름을 적는다. |
+| 코드 안의 벤더 언급 | react 소스 14개 파일의 주석과 fixture가 Fresnel을 근거로 적는다(composer, settings-list, stepper, copy-line 등). spec 8개도 같다. |
 | 중복 코드 | radius 맵이 51개 파일에 있고 내용은 14가지로 갈린다. shadow 맵은 32곳, 입력칸 면 정의는 8곳(input, number-field, select, combobox, picker-trigger, textarea, tag-input, number-stepper)에 따로 있다. |
 | 원칙 위반 잔여 | tone 축이 남은 컴포넌트가 55개다. 상태 컴포넌트를 빼면 약 45개가 원칙 10에 어긋난다. 코드가 아닌 곳에 `font-mono`를 쓰는 컴포넌트가 19개다. |
 | 문서 | 루트 md 10개 가운데 7개(PLAN 4개, PROPOSAL 2개, COMPONENT-GROUPS)는 지난 계획과 기록이다. 원칙 문서가 따로 없고, 검토에서 정한 원칙 18개와 컴포넌트 성격 분류는 저장소 어디에도 적혀 있지 않다. FOUNDATION.md는 "초안"이고 모션 시간, radius 척도, tone 정의가 지금 코드와 다르다. 숫자 "116"이 justfile, CONTRIBUTING, 문서 앱 agents 페이지에 남아 있다(실제 106). |
@@ -35,7 +37,8 @@
   - radius 어휘를 하나로 정한다. 지금은 토큰 7단계(none~full)와 컴포넌트 prop 11단계(2xs~4xl)가 함께 있다.
   - mono 글꼴은 코드에만 쓴다고 적는다.
 - CONTRIBUTING.md의 구현 규칙을 원칙과 맞추고, 숫자를 고친다.
-- 끝 상태: 원칙, 디자인 언어, 구현 규칙이 세 문서로 나뉘고 서로 모순이 없다.
+- 저장소에 들어가는 문서는 모두 영어로 쓴다(11-28 결정). 지금 PRINCIPLES.md와 FOUNDATION.md가 한국어이므로 영어로 옮긴다. CONTRIBUTING.md, CLAUDE.md, `skills/caustic/`, 카탈로그 항목, `docs/research/`는 이미 영어다. 이 계획 문서(PLAN-release.md)는 오너 작업 문서라 한국어로 두고, 6단계에서 저장소 밖으로 옮기거나 지운다.
+- 끝 상태: 원칙, 디자인 언어, 구현 규칙이 영어 문서 세 개로 나뉘고 서로 모순이 없다.
 
 ### 2단계: 남은 컴포넌트에 원칙 적용
 
@@ -86,6 +89,15 @@
 
 ### 4단계: 저장소 정리
 
+- 외부 강제 의존을 끊는다. 저장소를 받은 사람이 Node와 pnpm만으로 설치, 검사, 시험, 문서 사이트를 돌릴 수 있어야 한다.
+  - 공개 명령의 정본은 `package.json` scripts로 둔다. justfile은 남기더라도 pnpm scripts를 부르는 얇은 별칭만 두고, `ws.just` import는 `import?`로 없어도 도는지 확인한다. `ws check`, `secrets`, `ws on`은 공개 명령에서 뺀다.
+  - `scripts/guard.sh`는 저장소에서 뺀다. 메모리 상한이 필요한 개인 기기에서는 저장소 밖(dotfiles)에서 감싸 부른다.
+  - lefthook은 gitleaks와 lint, format 같은 저장소 안 도구만 부른다. `ws check`는 뺀다.
+  - CI는 dotfiles를 내려받지 않고, 공개 action과 `pnpm install`만으로 돈다. `DOTFILES_TOKEN`을 쓰지 않는다.
+  - `.env.example`은 저장소 코드가 읽는 변수만 영어 주석으로 적는다. `ws-check-ignore` 표식과 `just secret-add` 안내는 뺀다.
+  - `.mise.toml`은 선택 사항으로 두고, Node와 pnpm 버전은 `package.json`의 `engines`, `packageManager`가 정본이다.
+  - CLAUDE.md와 `skills/caustic/`은 라이브러리를 쓰는 에이전트용 내용만 남긴다. 개인 작업 흐름(verify-merge, 기기 규칙)은 저장소 밖 개인 설정으로 옮긴다.
+- 코드 주석, fixture, 카탈로그에서 Fresnel을 근거로 적은 곳을 범용 설명으로 바꾼다. fixture 예시 값(명령, 경로)도 특정 제품 이름을 쓰지 않는다.
 - 검사 개편으로 쓰지 않게 된 `gated.json`, `locks.json`, `baselines/`, 게이트 기록 도구를 지운다(오너 확인 뒤).
 - 카탈로그 항목이 없는 6개에 항목을 쓰고 `catalog:check`를 통과시킨다.
 - `fresnel-ds`를 `main`에 합치고, 원격 브랜치 15개 가운데 합쳐진 것을 지운다.
@@ -108,6 +120,7 @@
 - COMPONENT-GROUPS.md는 검토 기록이므로 `docs/history/review-2026-11.md`로 옮기고, 결정만 PRINCIPLES.md에 남긴다.
 - 문서 앱에 원칙, 디자인 언어, 설치, 변경 기록 페이지를 더하고, agents 페이지의 숫자를 카탈로그에서 읽게 바꾼다.
 - `skills/caustic/` 참조 문서를 원칙과 새 prop에 맞춘다.
+- PLAN-release.md도 루트에서 뺀다. 저장소에는 영어 문서만 남는다.
 - 끝 상태: 루트에는 README, CONTRIBUTING, PRINCIPLES, FOUNDATION, CHANGELOG, LICENSE, CLAUDE.md만 남는다.
 
 ### 7단계: 1.0 릴리즈와 Fresnel 연결
