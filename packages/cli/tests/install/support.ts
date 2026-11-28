@@ -105,8 +105,9 @@ createRoot(document.getElementById('root')!).render(render());
 
 export const classesOf = (html: string): string[] => [...new Set([...html.matchAll(/class="([^"]*)"/g)].flatMap(m => (m[1] ?? '').split(/\s+/)).filter(Boolean))];
 
+const escape = (c: string): string => c.replace(/[^a-zA-Z0-9_-]/g, ch => `\\${ch}`);
+
 /** The utility classes of rendered markup that the built CSS lacks (the token-backed families only). */
 export function missingClasses(html: string, css: string): string[] {
-  const escape = (c: string) => c.replace(/[^a-zA-Z0-9_-]/g, ch => `\\${ch}`);
   return classesOf(html).filter(c => /^(bg|text|h|w|px|py|p|gap|rounded|border|shadow|size)-/.test(c) && !css.includes(`.${escape(c)}`));
 }

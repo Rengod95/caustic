@@ -50,6 +50,6 @@ export function readConfig(cwd: string): CausticConfig {
 }
 
 export function writeConfig(cwd: string, config: CausticConfig): void {
-  const installed = Object.fromEntries(Object.entries(config.installed).sort(([a], [b]) => a.localeCompare(b)));
+  const installed = Object.fromEntries(Object.entries(config.installed).toSorted(([a], [b]) => a.localeCompare(b)));
   writeFileSync(join(cwd, CONFIG_FILE), `${JSON.stringify({ ...config, installed }, null, 2)}\n`);
 }

@@ -65,7 +65,8 @@ usage
                                             write (or refresh) the Caustic block in CLAUDE.md, AGENTS.md or .cursor/rules/caustic.mdc;
                                             only the text between the caustic markers is ever replaced; --dry-run prints the diff.
                                             claude and cursor also set mcpServers.caustic in .mcp.json or .cursor/mcp.json; other servers stay
-  caustic add <id…> [--force] [--install]   copy components (and what they use) from the registry into the app
+  caustic add <id…> [--force] [--install] [--registry location]
+                                            copy components (and what they use) from the registry into the app
   caustic diff [id…]                        show how the app's copies differ from the registry
   caustic update [id…] [--force] [--dry-run] [--install]
                                             bring copies up to date; files you edited are not overwritten without --force
@@ -76,15 +77,20 @@ exit: 0 ok, 1 bad usage or unknown id, 2 catalog or input unreadable`;
 
 // ---- catalog ----
 
+/** The two fields every command reads first. The rest of catalog.json is the generated file, taken as written. */
+function isCatalog(v: unknown): v is Catalog {
+  return typeof v === 'object' && v !== null && 'components' in v && 'roles' in v && Boolean(v.components) && Boolean(v.roles);
+}
+
 export function loadCatalog(): Catalog {
   let path = process.env.CAUSTIC_CATALOG;
   try {
     path ??= createRequire(import.meta.url).resolve('@caustic/catalog/catalog.json');
-    const catalog = JSON.parse(readFileSync(path, 'utf8')) as Catalog;
-    if (!catalog.components || !catalog.roles) throw new Error('not a Caustic catalog');
+    const catalog: unknown = JSON.parse(readFileSync(path, 'utf8'));
+    if (!isCatalog(catalog)) throw new Error('not a Caustic catalog');
     return catalog;
   } catch (e) {
-    throw new CatalogError(`catalog unreadable${path ? ` (${path})` : ''}: ${(e as Error).message}. In the Caustic repo run \`pnpm catalog\`; otherwise reinstall @caustic/cli.`);
+    throw new CatalogError(`catalog unreadable${path ? ` (${path})` : ''}: ${e instanceof Error ? e.message : String(e)}. In the Caustic repo run \`pnpm catalog\`; otherwise reinstall @caustic/cli.`);
   }
 }
 
@@ -96,6 +102,8 @@ const pad = (s: string, n: number) => s.padEnd(n);
 const width = (xs: string[]) => Math.max(0, ...xs.map(x => x.length));
 const valueList = (values: string[], dflt?: unknown) => values.map(v => (v === dflt ? `${v}*` : v)).join(' | ');
 const fmtDefault = (v: unknown) => (typeof v === 'string' ? v : JSON.stringify(v));
+/** Orders `Object.entries` pairs by key in code-unit order, the order `Array#sort()` gives strings. */
+const byKey = ([a]: [string, unknown], [b]: [string, unknown]): number => (a < b ? -1 : a > b ? 1 : 0);
 
 export function component(catalog: Catalog, idOrName: string): CatalogComponent {
   const byId = catalog.components[idOrName];
@@ -112,7 +120,7 @@ function roleFilter(catalog: Catalog, role: string): (r: string) => boolean {
   const roles = Object.keys(catalog.roles);
   if (roles.includes(role)) return r => r === role;
   if (roles.some(r => r.startsWith(`${role}.`))) return r => r.startsWith(`${role}.`);
-  const families = [...new Set(roles.map(r => r.split('.')[0]!))];
+  const families = [...new Set(roles.map(r => r.split('.')[0] ?? r))];
   throw new UsageError(`unknown role "${role}"`, closest(role, [...families, ...roles]));
 }
 
@@ -131,7 +139,7 @@ function status(catalog: Catalog, asJson: boolean) {
     version: catalog.version,
     generatedFrom: catalog.generatedFrom,
     components: comps.length,
-    categories: [...new Set(comps.map(c => c.category))].sort(),
+    categories: [...new Set(comps.map(c => c.category))].toSorted(),
     roles: Object.keys(catalog.roles).length,
     recipes: Object.keys(catalog.recipes).length,
     tokens: Object.fromEntries(Object.entries(catalog.tokens).map(([g, names]) => [g, names.length])),
@@ -139,7 +147,7 @@ function status(catalog: Catalog, asJson: boolean) {
   };
   if (asJson) return json(data);
   const w = width(NEXT.map(n => n[0]));
-  out([
+  return out([
     `Caustic catalog ${data.version}, ${data.components} components, ${data.roles} roles, ${data.recipes} recipes, ${data.categories.length} categories`,
     `import { … } from '@caustic/react'   (${data.generatedFrom})`,
     '',
@@ -150,13 +158,15 @@ function status(catalog: Catalog, asJson: boolean) {
 
 function list(catalog: Catalog, p: Parsed, asJson: boolean) {
   let comps = Object.values(catalog.components);
-  const categories = [...new Set(comps.map(c => c.category))].sort();
-  const category = str(p.flags.category) && oneOf('category', str(p.flags.category)!, categories);
-  const placement = str(p.flags.placement) && oneOf('placement', str(p.flags.placement)!, Object.keys(catalog.placements));
+  const categories = [...new Set(comps.map(c => c.category))].toSorted();
+  const categoryArg = str(p.flags.category);
+  const category = categoryArg && oneOf('category', categoryArg, categories);
+  const placementArg = str(p.flags.placement);
+  const placement = placementArg && oneOf('placement', placementArg, Object.keys(catalog.placements));
   const roleArg = str(p.flags.role);
   const roleOk = roleArg ? roleFilter(catalog, roleArg) : undefined;
   if (category) comps = comps.filter(c => c.category === category);
-  if (placement) comps = comps.filter(c => c.placement.includes(placement as never));
+  if (placement) comps = comps.filter(c => c.placement.some(where => where === placement));
   // A role filter keeps primary members first, then the ones that also fit (marked ~).
   const also = new Set<string>();
   if (roleOk) {
@@ -175,13 +185,13 @@ function list(catalog: Catalog, p: Parsed, asJson: boolean) {
     }
     if (asJson) return json({ filters: filters || null, count: comps.length, tree });
     const lines = [`${comps.length} components${filters ? ` (${filters})` : ''}, by category → role`];
-    for (const cat of Object.keys(tree).sort()) {
-      const roles = tree[cat]!;
+    for (const [cat, roles] of Object.entries(tree).toSorted(byKey)) {
       lines.push('', `${cat} (${Object.values(roles).flat().length})`);
-      for (const role of Object.keys(roles).sort()) {
+      for (const [role, ids] of Object.entries(roles).toSorted(byKey)) {
         lines.push(`  ${role}`);
-        for (const id of roles[role]!) {
-          const c = catalog.components[id]!;
+        for (const id of ids) {
+          const c = catalog.components[id];
+          if (!c) throw new Error(`the tree lists "${id}", which is not in the catalog`);
           lines.push(`    ${also.has(id) ? '~' : '-'} ${c.id} (${c.name}): ${c.intent}`);
         }
       }
@@ -195,7 +205,7 @@ function list(catalog: Catalog, p: Parsed, asJson: boolean) {
   const wId = width(comps.map(c => c.id));
   const wName = width(comps.map(c => c.name));
   const wRole = width(comps.map(c => c.roles.join(',')));
-  out([
+  return out([
     `${comps.length} components${filters ? ` (${filters})` : ''}${also.size ? '; ~ = also fits the role' : ''}`,
     ...comps.map(c => `${also.has(c.id) ? '~' : ' '} ${pad(c.id, wId)}  ${pad(c.name, wName)}  ${pad(c.roles.join(','), wRole)}  ${c.intent}`),
     'next: caustic show <id> --depth api; caustic list --tree',
@@ -207,7 +217,8 @@ function findCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
   if (!query) throw new UsageError('find needs a need in words: caustic find "pick one of a few modes"');
   const roleArg = str(p.flags.role);
   if (roleArg) roleFilter(catalog, roleArg);
-  const placement = str(p.flags.placement) && oneOf('placement', str(p.flags.placement)!, Object.keys(catalog.placements));
+  const placementArg = str(p.flags.placement);
+  const placement = placementArg && oneOf('placement', placementArg, Object.keys(catalog.placements));
   const limitArg = str(p.flags.limit);
   const limit = limitArg ? Number(limitArg) : 8;
   if (!Number.isInteger(limit) || limit < 1) throw new UsageError(`--limit must be a positive integer, got "${limitArg}"`);
@@ -225,7 +236,7 @@ function findCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
     for (const a of r.alsoConsider) lines.push(`  - ${a.id}: ${a.when} (from ${a.from})`);
   }
   lines.push(`next: caustic show ${r.results.slice(0, 2).map(x => x.id).join(' ')} --depth api`);
-  out(lines);
+  return out(lines);
 }
 
 /** The bundled docs, next to catalog.json in @caustic/catalog. Keys are the names `caustic docs` takes. */
@@ -335,20 +346,22 @@ function showText(c: CatalogComponent, depth: Depth): string[] {
 
 function show(catalog: Catalog, p: Parsed, asJson: boolean) {
   if (!p.positionals.length) throw new UsageError('show needs at least one id: caustic show button tabs --depth api');
-  const depth = (str(p.flags.depth) ?? 'brief') as Depth;
-  if (!DEPTHS.includes(depth)) throw new UsageError(`--depth must be brief, api or full, got "${depth}"`, closest(depth, DEPTHS));
+  const depthArg = str(p.flags.depth) ?? 'brief';
+  const depth = DEPTHS.find((d): d is Depth => d === depthArg);
+  if (!depth) throw new UsageError(`--depth must be brief, api or full, got "${depthArg}"`, closest(depthArg, DEPTHS));
   const comps = p.positionals.map(id => component(catalog, id));
-  if (asJson) return json(comps.length === 1 ? showData(comps[0]!, depth) : comps.map(c => showData(c, depth)));
+  const [first] = comps;
+  if (asJson) return json(comps.length === 1 && first ? showData(first, depth) : comps.map(c => showData(c, depth)));
   const blocks = comps.map(c => showText(c, depth).join('\n'));
   const next = depth === 'brief' ? `next: caustic show ${comps.map(c => c.id).join(' ')} --depth api` : depth === 'api' ? `next: --depth full for example code, guidance and alternatives` : `next: caustic check <file> after writing the code`;
-  out([blocks.join('\n\n---\n\n'), next]);
+  return out([blocks.join('\n\n---\n\n'), next]);
 }
 
 function rolesCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
   const comps = Object.values(catalog.components);
   const arg = p.positionals[0];
   if (!arg) {
-    const data = Object.entries(catalog.roles).map(([role, r]) => ({ role, description: r.description, components: r.components, alsoFits: comps.filter(c => c.alsoFits.includes(role as never)).map(c => c.id) }));
+    const data = Object.entries(catalog.roles).map(([role, r]) => ({ role, description: r.description, components: r.components, alsoFits: comps.filter(c => c.alsoFits.some(x => x === role)).map(c => c.id) }));
     if (asJson) return json(data);
     const w = width(data.map(d => d.role));
     return out([
@@ -363,8 +376,8 @@ function rolesCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
     role,
     description: r.description,
     components: r.components.map(id => ({ id, name: catalog.components[id]?.name ?? id, intent: catalog.components[id]?.intent ?? '' })),
-    alsoFits: comps.filter(c => c.alsoFits.includes(role as never)).map(c => ({ id: c.id, name: c.name, intent: c.intent })),
-    recipes: Object.values(catalog.recipes).filter(rc => rc.regions.some(g => g.roles.includes(role as never))).map(rc => rc.id),
+    alsoFits: comps.filter(c => c.alsoFits.some(x => x === role)).map(c => ({ id: c.id, name: c.name, intent: c.intent })),
+    recipes: Object.values(catalog.recipes).filter(rc => rc.regions.some(g => g.roles.some(x => x === role))).map(rc => rc.id),
   }));
   if (asJson) return json(picked.length === 1 ? data[0] : data);
   const lines: string[] = [];
@@ -376,7 +389,7 @@ function rolesCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
     lines.push('');
   }
   lines.push('next: caustic show <id> --depth api');
-  out(lines);
+  return out(lines);
 }
 
 function recipeText(r: Omit<Recipe, 'reference'>): string[] {
@@ -400,7 +413,7 @@ function recipesCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
   const r = catalog.recipes[arg];
   if (!r) throw new UsageError(`unknown recipe "${arg}"`, closest(arg, Object.keys(catalog.recipes)));
   if (asJson) return json(r);
-  out([...recipeText(r), `next: caustic show ${[...new Set(r.regions.flatMap(g => g.suggested))].slice(0, 4).join(' ') || '<id>'}`]);
+  return out([...recipeText(r), `next: caustic show ${[...new Set(r.regions.flatMap(g => g.suggested))].slice(0, 4).join(' ') || '<id>'}`]);
 }
 
 function tokensCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
@@ -416,9 +429,10 @@ function tokensCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
     ]);
   }
   const group = oneOf('token group', arg, Object.keys(catalog.tokens));
-  const names = catalog.tokens[group]!;
+  const names = catalog.tokens[group];
+  if (!names) throw new Error(`token group "${group}" is listed in the catalog but has no names`);
   if (asJson) return json({ group, use: TOKEN_USE[group] ?? '', names });
-  out([`${group} (${names.length}): ${TOKEN_USE[group] ?? ''}`, names.join('  ')]);
+  return out([`${group} (${names.length}): ${TOKEN_USE[group] ?? ''}`, names.join('  ')]);
 }
 
 async function checkCmd(catalog: Catalog, p: Parsed, asJson: boolean): Promise<number> {
@@ -462,7 +476,10 @@ async function init(p: Parsed, asJson: boolean) {
     const r = writeClient(cwd, client, { dryRun: true });
     if (asJson) return json({ dryRun: true, ...r });
     const files = [r, ...(r.mcp ? [r.mcp] : [])];
-    return out(files.flatMap(f => [f.changed ? `would ${f.created ? 'create' : 'update'} ${f.file}:` : `${f.file} is already up to date`, ...(f.diff ? [f.diff] : [])]));
+    return out(files.flatMap(f => {
+      const head = f.changed ? `would ${f.created ? 'create' : 'update'} ${f.file}:` : `${f.file} is already up to date`;
+      return f.diff ? [head, f.diff] : [head];
+    }));
   }
   // Check the client files before anything is written. A damaged file (bad JSON, broken markers) then leaves the project
   // untouched: no skill, no caustic.json, no instruction file.
@@ -483,7 +500,7 @@ async function init(p: Parsed, asJson: boolean) {
   const { dir, alias, css, registry } = project.config;
   const written = client ? writeClient(cwd, client) : undefined;
   if (asJson) return json({ installed: skill ? target : undefined, file: project.path, config: project.config, ...(written ? { client: written } : {}) });
-  out([
+  return out([
     ...(written ? clientFileLines(written) : []),
     ...(skill ? [`installed the caustic skill in ${relative('.', target)}`] : []),
     `wrote caustic.json (folder ${dir}, ${alias ? `alias ${alias}` : 'relative imports'}, css ${css}, registry ${registry})`,

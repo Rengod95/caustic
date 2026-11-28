@@ -4,7 +4,7 @@
 import ts from 'typescript';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
-import { Collector } from '../report.ts';
+import type { Collector } from '../report.ts';
 import { componentsDir, root, tokensDist } from '../paths.ts';
 import { tokenIndex } from '../tokens.ts';
 import { unknownClasses } from '../tw.ts';
@@ -13,6 +13,7 @@ import { colorLanguage, loadColorConfig } from './color-language.ts';
 const LITERAL_COLOR = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb|color-mix)\(/;
 const BASE_IMPORTS = new Set(['react', 'react/jsx-runtime', 'class-variance-authority', 'motion/react']);
 const MIDDLE_DOT = '·';
+const relOf = (file: string): string => relative(root, file).replace(/\\/g, '/');
 
 // ── Scope data (principles.json) ─────────────────────────────────────────────────────────────
 
@@ -278,7 +279,7 @@ function staticObject(e0: ts.Expression, ctx: Ctx, seen: Set<string>): { obj: ts
 
 // ── Source scan (classes, literal colours, inline styles, imports, slots) ────────────────────
 
-const COMPARE = [ts.SyntaxKind.EqualsEqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsEqualsToken, ts.SyntaxKind.EqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsToken];
+const COMPARE = new Set([ts.SyntaxKind.EqualsEqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsEqualsToken, ts.SyntaxKind.EqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsToken]);
 
 /** One file, read for the rules: where its class strings, literal colours, inline styles, imports and slots are. */
 export function scanSource(rel: string, text: string): Scan {
@@ -291,7 +292,7 @@ export function scanSource(rel: string, text: string): Scan {
       // Arguments of another call (variants({ size: 'md' })) and comparison operands ((tone ?? 'neutral') === 'neutral')
       // are values that pick classes, not classes.
       if (m !== n && ts.isCallExpression(m) && !(ts.isIdentifier(m.expression) && m.expression.text === 'cn')) return;
-      if (ts.isBinaryExpression(m) && COMPARE.includes(m.operatorToken.kind)) return;
+      if (ts.isBinaryExpression(m) && COMPARE.has(m.operatorToken.kind)) return;
       if (ts.isStringLiteral(m) || ts.isNoSubstitutionTemplateLiteral(m)) {
         // Object keys are names, except in cn({ 'class': condition }).
         if (ts.isPropertyAssignment(m.parent) && m.parent.name === m && context !== 'cn') return;
@@ -490,7 +491,7 @@ export function principleHits(id: string, rel: string, text: string, p: Principl
     if (/^text-(voice|voice-sm|thought)$/.test(util) && !u.literal.split(/\s+/).includes('font-voice')) hits.push({ check: 'P4 voices', where: u.where, message: `"${u.cls}" needs font-voice in the same class list.` });
     if (/^text-(mono|mono-sm)$/.test(util) && !u.literal.split(/\s+/).includes('font-mono')) hits.push({ check: 'P4 voices', where: u.where, message: `"${u.cls}" needs font-mono in the same class list.` });
     if (util === 'font-voice' && agent === undefined) hits.push({ check: 'P4 voices', where: u.where, message: 'font-voice outside an agent component. Agent prose only.', blocking: false });
-    if (/^animate-/.test(util) && loopingUtilities().has(util) && util !== 'animate-spinner' && !looping && agent === undefined) hits.push({ check: 'P8 motion', where: u.where, message: `"${u.cls}" loops forever; only agent components and the components in principles.json motionLoop may.`, fix: 'Use a run-once animation (enter, exit, rise, pop), or list the component in principles.json motionLoop.' });
+    if (util.startsWith('animate-') && loopingUtilities().has(util) && util !== 'animate-spinner' && !looping && agent === undefined) hits.push({ check: 'P8 motion', where: u.where, message: `"${u.cls}" loops forever; only agent components and the components in principles.json motionLoop may.`, fix: 'Use a run-once animation (enter, exit, rise, pop), or list the component in principles.json motionLoop.' });
   }
   return hits;
 }
@@ -549,12 +550,11 @@ export async function g2(c: Collector, id: string): Promise<void> {
   if (!existsSync(main)) { c.fail({ gate: 'G2', check: 'files', message: `Missing components/${id}/${id}.tsx.` }); return; }
   const t = await tokenIndex();
   const p = loadPrinciples();
-  const relOf = (file: string) => relative(root, file).replace(/\\/g, '/');
   const colourMath = loadColorConfig().literalColorAllow.colourMath.includes(id);
 
   const uses: ClassUse[] = [];
   const slots: { value: string; where: string }[] = [];
-  for (const f of names.filter(f => !f.includes('.fixture.'))) {
+  for (const f of names.filter(name => !name.includes('.fixture.'))) {
     const file = join(dir, f); const rel = relOf(file);
     if (f.endsWith('.css')) { c.fail({ gate: 'G2', check: 'no-css-files', where: rel, message: 'Components style with Tailwind utilities only; no component CSS files.' }); continue; }
     const text = readFileSync(file, 'utf8');
@@ -620,7 +620,7 @@ export async function g2(c: Collector, id: string): Promise<void> {
   colorLanguage(c, id);
 
   // Per file: tone and middle-dot read every source file (fixtures included); the other rules skip fixtures.
-  for (const f of names.filter(f => /\.tsx?$/.test(f))) {
+  for (const f of names.filter(name => /\.tsx?$/.test(name))) {
     const file = join(dir, f); const rel = relOf(file); const text = readFileSync(file, 'utf8');
     emit(c, [...toneHits(id, rel, text, p), ...middleDotHits(rel, text)]);
     if (!f.includes('.fixture.')) emit(c, [...shadowPropHits(id, rel, text, p), ...fontMonoHits(id, rel, text, p), ...principleHits(id, rel, text, p)]);

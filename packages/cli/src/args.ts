@@ -11,7 +11,8 @@ export function parseArgs(argv: string[], bools: readonly string[], values: read
   const positionals: string[] = [];
   const flags: Record<string, string | true> = {};
   for (let i = 0; i < argv.length; i++) {
-    const arg = argv[i]!;
+    const arg = argv[i];
+    if (arg === undefined) throw new Error(`parseArgs: no argument at index ${i}`);
     if (arg === '--') { positionals.push(...argv.slice(i + 1)); break; }
     if (arg === '-h') { flags.help = true; continue; }
     if (!arg.startsWith('--') || arg === '--') { positionals.push(arg); continue; }
@@ -33,18 +34,25 @@ export function parseArgs(argv: string[], bools: readonly string[], values: read
 
 export const str = (v: string | true | undefined): string | undefined => (typeof v === 'string' ? v : undefined);
 
+/** The cell at `j` of an edit-distance row. Every index in range has a cell, so a missing one is a bug. */
+function cellAt(row: readonly number[], j: number): number {
+  const v = row[j];
+  if (v === undefined) throw new Error(`edit-distance row has no cell ${j}`);
+  return v;
+}
+
 function distance(a: string, b: string): number {
   const prev = Array.from({ length: b.length + 1 }, (_, j) => j);
   for (let i = 1; i <= a.length; i++) {
-    let diag = prev[0]!;
+    let diag = cellAt(prev, 0);
     prev[0] = i;
     for (let j = 1; j <= b.length; j++) {
-      const up = prev[j]!;
-      prev[j] = Math.min(up + 1, prev[j - 1]! + 1, diag + (a[i - 1] === b[j - 1] ? 0 : 1));
+      const up = cellAt(prev, j);
+      prev[j] = Math.min(up + 1, cellAt(prev, j - 1) + 1, diag + (a[i - 1] === b[j - 1] ? 0 : 1));
       diag = up;
     }
   }
-  return prev[b.length]!;
+  return cellAt(prev, b.length);
 }
 
 /** Up to `limit` candidates close to `input`: substring and word overlap first, then edit distance. */
@@ -61,7 +69,7 @@ export function closest(input: string, candidates: readonly string[], limit = 5)
   });
   return scored
     .filter(s => s.score < 0.5 || s.d <= 2)
-    .sort((a, b) => a.score - b.score || a.c.localeCompare(b.c))
+    .toSorted((a, b) => a.score - b.score || a.c.localeCompare(b.c))
     .slice(0, limit)
     .map(s => s.c);
 }

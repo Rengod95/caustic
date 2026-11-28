@@ -35,14 +35,21 @@ export interface ColorConfig {
 export interface RuleHit { rule: RuleId; where: string; message: string; actual?: string; expected?: string; fix?: string }
 export interface Source { rel: string; text: string; fixture: boolean }
 
+/** A capture group that the pattern always fills. A missing one means the pattern itself is wrong, so the run stops. */
+function group(m: readonly string[], i: number): string {
+  const text = m[i];
+  if (text === undefined) throw new Error(`color-language: capture group ${i} is missing`);
+  return text;
+}
+
 const configPath = join(dirname(fileURLToPath(import.meta.url)), '../color-language.json');
 export function loadColorConfig(path: string = configPath): ColorConfig {
   const raw = JSON.parse(readFileSync(path, 'utf8'));
   return {
     migrated: raw.migrated ?? [], slotOnlyBlocking: raw.slotOnlyBlocking ?? [], contrastBlocking: !!raw.contrastBlocking,
     literalColorAllow: { colourMath: raw.literalColorAllow?.colourMath ?? [], contentFixtures: raw.literalColorAllow?.contentFixtures ?? [] },
-    designOverContrast: Object.fromEntries(Object.entries(raw.designOverContrast ?? {}).filter(([k]) => !k.startsWith('$'))) as ColorConfig['designOverContrast'],
-    designAllow: Object.fromEntries(Object.entries(raw.designAllow ?? {}).filter(([k]) => !k.startsWith('$'))) as ColorConfig['designAllow'],
+    designOverContrast: Object.fromEntries(Object.entries<ColorConfig['designOverContrast'][string]>(raw.designOverContrast ?? {}).filter(([k]) => !k.startsWith('$'))),
+    designAllow: Object.fromEntries(Object.entries<Record<string, string>>(raw.designAllow ?? {}).filter(([k]) => !k.startsWith('$'))),
   };
 }
 const listed = (list: string[], id: string) => list.includes('*') || list.includes(id);
@@ -79,7 +86,7 @@ export function knownColors(): Set<string> {
   if (themeColors) return themeColors;
   themeColors = new Set();
   const f = join(tokensDist, 'theme.css');
-  if (existsSync(f)) for (const m of readFileSync(f, 'utf8').matchAll(/--color-([a-z0-9-]+)\s*:/g)) themeColors.add(m[1]!);
+  if (existsSync(f)) for (const m of readFileSync(f, 'utf8').matchAll(/--color-([a-z0-9-]+)\s*:/g)) themeColors.add(group(m, 1));
   return themeColors;
 }
 const isColorName = (n: string, known: Set<string>) => n === 'transparent' || known.has(n) || SLOT_RE.test(n) || NEUTRAL_RE.test(n) || RAMP_RE.test(n) || n in LEGACY;
@@ -88,9 +95,9 @@ interface Ref { name: string; raw: string }
 /** Colour references in one utility: theme colour classes (bg-danger-wash) and token variables (var(--cs-color-x), (--cs-x)). */
 export function colorRefs(util: string, known: Set<string>): Ref[] {
   const out: Ref[] = [];
-  for (const m of util.matchAll(/--(?:cs-color-|cs-|color-)([a-z0-9-]+)/g)) out.push({ name: m[1]!, raw: m[0] });
+  for (const m of util.matchAll(/--(?:cs-color-|cs-|color-)([a-z0-9-]+)/g)) out.push({ name: group(m, 1), raw: m[0] });
   const p = util.match(COLOR_PROP);
-  if (p && !/^[[(]/.test(p[2]!)) { const name = p[2]!.replace(/\/[\d.]+$/, ''); if (isColorName(name, known)) out.push({ name, raw: util }); }
+  if (p && !/^[[(]/.test(group(p, 2))) { const name = group(p, 2).replace(/\/[\d.]+$/, ''); if (isColorName(name, known)) out.push({ name, raw: util }); }
   return out;
 }
 
@@ -103,7 +110,9 @@ export function splitClass(cls: string): { variants: string[]; util: string } {
     if (ch === ':' && depth === 0) { parts.push(cur); cur = ''; } else cur += ch;
   }
   parts.push(cur);
-  return { variants: parts, util: parts.pop()!.replace(/^!|!$/g, '') };
+  const last = parts.pop();
+  if (last === undefined) throw new Error(`color-language: no class part in "${cls}"`);
+  return { variants: parts, util: last.replace(/^!|!$/g, '') };
 }
 
 type Kind = 'hover' | 'pressed' | 'selected' | 'focus' | 'disabled' | 'invalid' | 'other';
@@ -121,7 +130,7 @@ function variantKinds(v: string): Kind[] {
 /** States implied by code around a class string: `disabled && '…'`, `invalid ? '…' : …`, cva `selected: { true: '…' }`. */
 function contextKinds(text: string): Kind[] {
   const k: Kind[] = [];
-  if (/=false$/.test(text)) return k;
+  if (text.endsWith('=false')) return k;
   if (/disabled/i.test(text)) k.push('disabled');
   if (/invalid|error/i.test(text)) k.push('invalid');
   if (/selected|checked|pressed|\bactive|isActive|current/i.test(text)) k.push('selected');
@@ -133,6 +142,12 @@ interface Occ { cls: string; util: string; variants: string[]; kinds: Set<Kind>;
 const COMPARISON = new Set([ts.SyntaxKind.EqualsEqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsEqualsToken, ts.SyntaxKind.EqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsToken]);
 const isStr = (n: ts.Node): n is ts.StringLiteral | ts.NoSubstitutionTemplateLiteral => ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n);
 const callName = (n: ts.Node) => ts.isCallExpression(n) && ts.isIdentifier(n.expression) ? n.expression.text : null;
+
+const skip = (m: ts.Node, inCn: boolean) =>
+  (ts.isPropertyAssignment(m.parent) && m.parent.name === m && !inCn)
+  || (ts.isBinaryExpression(m.parent) && COMPARISON.has(m.parent.operatorToken.kind))
+  || ts.isCaseClause(m.parent) || ts.isLiteralTypeNode(m.parent) || ts.isImportDeclaration(m.parent) || ts.isExportDeclaration(m.parent)
+  || ts.isElementAccessExpression(m.parent);
 
 /** Every class-like string in a source with its states and the class groups (units) it belongs to. */
 function occurrences(src: Source): Occ[] {
@@ -151,11 +166,6 @@ function occurrences(src: Source): Occ[] {
     }
     return texts;
   };
-  const skip = (m: ts.Node, inCn: boolean) =>
-    (ts.isPropertyAssignment(m.parent) && m.parent.name === m && !inCn)
-    || (ts.isBinaryExpression(m.parent) && COMPARISON.has(m.parent.operatorToken.kind))
-    || ts.isCaseClause(m.parent) || ts.isLiteralTypeNode(m.parent) || ts.isImportDeclaration(m.parent) || ts.isExportDeclaration(m.parent)
-    || ts.isElementAccessExpression(m.parent);
   const collect = (n: ts.Node, units: string[], extra: string[] = [], inCn = false) => {
     const visit = (m: ts.Node) => {
       if (isStr(m) && !done.has(m)) {
@@ -223,10 +233,10 @@ function emphasis(name: string): { e: Emph; tone: string } | null {
   if (/^neutral-(track|well)$/.test(name) || /^(surface|bg|control|material)-/.test(name)) return { e: 'surface', tone: 'neutral' };
   const m = name.match(SLOT_RE);
   if (m) {
-    const slot = m[2]!;
-    if (slot === 'tint') return { e: 'tint', tone: m[1]! };
-    if (slot.startsWith('soft') || slot === 'wash') return { e: 'soft', tone: m[1]! };
-    if (slot.startsWith('solid')) return { e: 'solid', tone: m[1]! };
+    const tone = group(m, 1), slot = group(m, 2);
+    if (slot === 'tint') return { e: 'tint', tone };
+    if (slot.startsWith('soft') || slot === 'wash') return { e: 'soft', tone };
+    if (slot.startsWith('solid')) return { e: 'solid', tone };
   }
   return null;
 }
@@ -240,7 +250,7 @@ const ALLOWED: Record<Emph, Emph[]> = {
   surface: ['surface', 'interaction'],
 };
 const bgName = (util: string, known: Set<string>) => {
-  if (!/^bg-/.test(util)) return null;
+  if (!util.startsWith('bg-')) return null;
   const r = colorRefs(util, known)[0];
   return r ? r.name : (util === 'bg-transparent' ? 'transparent' : null);
 };
@@ -250,7 +260,7 @@ const hasFocusToken = (util: string) => /(^|[^a-z])focus/.test(util.replace(/^-/
 function edgeProp(util: string, known: Set<string>): string | null {
   if (/^(shadow|ring|inset-shadow|inset-ring)(-|$)/.test(util) || /^focus-(ring|field)$/.test(util)) return 'box-shadow';
   if (/^border(-[xytrblse])?-/.test(util) && colorRefs(util, known).length) return 'border-color';
-  if (/^outline-/.test(util) && colorRefs(util, known).length) return 'outline-color';
+  if (util.startsWith('outline-') && colorRefs(util, known).length) return 'outline-color';
   return null;
 }
 
@@ -380,7 +390,7 @@ function block(css: string, selector: string): string | null {
   }
   return null;
 }
-const decls = (b: string | null) => new Map([...(b ?? '').matchAll(/(--[a-z0-9-]+)\s*:\s*([^;{}]+);/g)].map(m => [m[1]!, m[2]!.trim()] as [string, string]));
+const decls = (b: string | null) => new Map([...(b ?? '').matchAll(/(--[a-z0-9-]+)\s*:\s*([^;{}]+);/g)].map((m): [string, string] => [group(m, 1), group(m, 2).trim()]));
 function resolve(v: string, vars: Map<string, string>, depth = 0): string {
   if (depth > 12) return v;
   return v.replace(/var\((--[a-z0-9-]+)\s*(?:,\s*([^()]*))?\)/g, (_, name: string, fb?: string) => {
@@ -390,27 +400,33 @@ function resolve(v: string, vars: Map<string, string>, depth = 0): string {
 const num = (s: string) => s.endsWith('%') ? parseFloat(s) / 100 : parseFloat(s);
 const toGamma = (x: number) => x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055;
 const toLinear = (x: number) => x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+const toChannel = (x: number) => toGamma(Math.min(1, Math.max(0, x)));
 export function parseColor(v: string): RGBA | null {
   const s = v.trim();
   const ok = s.match(/^oklch\(\s*([\d.]+%?)\s+([\d.]+%?)\s+([\d.]+)(?:deg)?\s*(?:\/\s*([\d.]+%?))?\s*\)$/);
   if (ok) {
-    const L = num(ok[1]!), C = ok[2]!.endsWith('%') ? num(ok[2]!) * 0.4 : num(ok[2]!), h = (parseFloat(ok[3]!) * Math.PI) / 180;
+    const lightness = group(ok, 1), chroma = group(ok, 2), hue = group(ok, 3);
+    const L = num(lightness), C = chroma.endsWith('%') ? num(chroma) * 0.4 : num(chroma), h = (parseFloat(hue) * Math.PI) / 180;
     const a = C * Math.cos(h), b = C * Math.sin(h);
     const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, q = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
-    const lin = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * q, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * q, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * q];
-    const [r, g, bl] = lin.map(x => toGamma(Math.min(1, Math.max(0, x)))) as [number, number, number];
+    const r = toChannel(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * q);
+    const g = toChannel(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * q);
+    const bl = toChannel(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * q);
     return [r, g, bl, ok[4] ? num(ok[4]) : 1];
   }
   const hex = s.match(/^#([0-9a-f]{3,8})$/i);
   if (hex) {
-    let h = hex[1]!; if (h.length <= 4) h = [...h].map(x => x + x).join('');
+    let h = group(hex, 1); if (h.length <= 4) h = h.split('').map(x => x + x).join('');
     const n = (i: number) => parseInt(h.slice(i, i + 2), 16) / 255;
     return [n(0), n(2), n(4), h.length === 8 ? n(6) : 1];
   }
   return null;
 }
 /** Gamma-space source-over, as browsers composite. */
-const over = (fg: RGBA, bg: RGBA): RGBA => [0, 1, 2].map(i => fg[i]! * fg[3] + bg[i]! * (1 - fg[3])).concat(1) as RGBA;
+const over = (fg: RGBA, bg: RGBA): RGBA => {
+  const alpha = fg[3];
+  return [fg[0] * alpha + bg[0] * (1 - alpha), fg[1] * alpha + bg[1] * (1 - alpha), fg[2] * alpha + bg[2] * (1 - alpha), 1];
+};
 const lum = (c: RGBA) => 0.2126 * toLinear(c[0]) + 0.7152 * toLinear(c[1]) + 0.0722 * toLinear(c[2]);
 export const contrast = (a: RGBA, b: RGBA): number => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 

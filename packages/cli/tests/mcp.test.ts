@@ -55,7 +55,7 @@ async function call(name: string, args: Json): Promise<{ isError: boolean; body:
 describe('caustic mcp', () => {
   it('lists the tools', async () => {
     const { tools } = await client.listTools();
-    assert.deepEqual(tools.map(t => t.name).sort(), ['check', 'component_info', 'find_components', 'list_components', 'plan', 'prompt', 'tokens']);
+    assert.deepEqual(tools.map(t => t.name).toSorted(),['check', 'component_info', 'find_components', 'list_components', 'plan', 'prompt', 'tokens']);
   });
   it('lists and finds components', async () => {
     const all = await call('list_components', {});

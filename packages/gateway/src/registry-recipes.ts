@@ -15,7 +15,7 @@ export function recipeItems(componentIds: ReadonlySet<string>, version: string):
   const catalog: Catalog = JSON.parse(readFileSync(join(root, 'packages/catalog/dist/catalog.json'), 'utf8'));
   return Object.values(catalog.recipes).map(r => {
     const content = unlink(recipeMd(catalog, r.id));
-    const used = [...new Set(r.regions.flatMap(g => g.suggested))].filter(id => componentIds.has(id)).sort();
+    const used = [...new Set(r.regions.flatMap(g => g.suggested))].filter(id => componentIds.has(id)).toSorted();
     return {
       formatVersion: FORMAT_VERSION,
       id: `recipe-${r.id}`,

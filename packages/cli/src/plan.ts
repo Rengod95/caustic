@@ -46,7 +46,7 @@ function scoreRecipes(catalog: Catalog, query: string): { id: string; title: str
   return fields
     .map(f => ({ id: f.r.id, title: f.r.title, intent: f.r.intent, score: Math.round(q.reduce((s, w) => s + (f.head.has(w) ? 4 : f.intent.has(w) ? 2 : f.body.has(w) ? 1 : 0) * (idf.get(w) ?? 0), 0) * 10) / 10 }))
     .filter(r => r.score > 0)
-    .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+    .toSorted((a, b) => b.score - a.score || a.id.localeCompare(b.id));
 }
 
 /** The role a component plays in a region: the first of its roles the region asks for, else its primary role. */

@@ -20,7 +20,7 @@ interface Row { id: string; f: Finding }
 const allIds = (): string[] => readdirSync(componentsDir, { withFileTypes: true })
   .filter(d => d.isDirectory() && existsSync(join(componentsDir, d.name, `${d.name}.tsx`)))
   .map(d => d.name)
-  .sort();
+  .toSorted();
 
 const errorText = (e: unknown) => (e instanceof Error ? e.stack ?? e.message : String(e)).slice(0, 800);
 
@@ -36,24 +36,26 @@ if (g2Run) {
     g2Principles(pc);
     rows.push(...pc.findings.map(f => ({ id: 'principles', f })));
   }
-  for (const id of ids) {
+  // One after another: g2 compiles Tailwind, which is cached after the first run (parallel runs would compile it several times).
+  const runOne = async (id: string): Promise<void> => {
     const c = new Collector(id);
     await g2(c, id).catch((e: unknown) => c.fail({ gate: 'G2', check: 'crash', message: errorText(e) }));
     rows.push(...c.findings.map(f => ({ id, f })));
-  }
+  };
+  await ids.reduce<Promise<void>>((prev, id) => prev.then(() => runOne(id)), Promise.resolve());
 }
 
 const shown = rows.filter(r => !rule || r.f.check === rule);
 const g2Blocking = shown.filter(r => r.id !== 'foundation' && r.f.blocking);
 const blockingComponents = new Set(g2Blocking.map(r => r.id)).size;
-const checks = [...new Set(shown.map(r => r.f.check))].sort();
+const checks = [...new Set(shown.map(r => r.f.check))].toSorted();
 const summary = checks.map(check => {
   const rs = shown.filter(r => r.f.check === check);
   return {
     check,
     blocking: rs.filter(r => r.f.blocking).length,
     warnings: rs.filter(r => !r.f.blocking).length,
-    components: [...new Set(rs.filter(r => r.f.blocking).map(r => r.id))].sort(),
+    components: [...new Set(rs.filter(r => r.f.blocking).map(r => r.id))].toSorted(),
   };
 });
 
@@ -73,7 +75,7 @@ if (json) {
     lines.push(`== ${s.check}  ${s.blocking} blocking, ${s.warnings} warnings, ${s.components.length} components`);
     const fix = rs.find(r => r.f.fix)?.f.fix;
     if (fix) lines.push(`   fix: ${fix}`);
-    const byId = [...new Set(rs.map(r => r.id))].sort();
+    const byId = [...new Set(rs.map(r => r.id))].toSorted();
     for (const id of byId) for (const r of rs.filter(x => x.id === id)) {
       lines.push(`  ${r.id.padEnd(22)} ${r.f.where ?? ''}  ${r.f.blocking ? '' : '[warning] '}${r.f.message}`);
     }

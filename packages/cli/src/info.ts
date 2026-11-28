@@ -73,7 +73,7 @@ const sha256 = (data: string | Buffer) => createHash('sha256').update(data).dige
 export function folderDigest(dir: string): string {
   const hash = createHash('sha256');
   const walk = (d: string) => {
-    for (const name of readdirSync(d).sort()) {
+    for (const name of readdirSync(d).toSorted()) {
       const full = join(d, name);
       if (statSync(full).isDirectory()) walk(full);
       else hash.update(relative(dir, full)).update('\0').update(readFileSync(full)).update('\0');

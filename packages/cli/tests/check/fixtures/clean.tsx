@@ -20,8 +20,9 @@ function SettingRow({ title, detail }: { title: string; detail: string }) {
 
 export function Clean({ dense }: { dense?: boolean }) {
   const [role, setRole] = useState('editor');
+  const style: React.CSSProperties & Record<`--${string}`, string> = { '--swatch': 'var(--cs-color-surface-inverse)' };
   return (
-    <div className={cn('grid gap-16 p-16', dense && 'gap-8')} style={{ '--swatch': 'var(--cs-color-surface-inverse)' } as React.CSSProperties}>
+    <div className={cn('grid gap-16 p-16', dense && 'gap-8')} style={style}>
       <Card variant="surface" size="md">
         <CardHeader>
           <CardTitle>Workspace</CardTitle>

@@ -26,7 +26,7 @@ function readRegistryItem(file: string): SourceFile[] | undefined {
 /** The files of a component folder, without fixtures and tests. */
 function readFolder(dir: string, label: string): SourceFile[] | undefined {
   if (!existsSync(dir)) return undefined;
-  const names = readdirSync(dir).filter(n => /\.(tsx?|css)$/.test(n) && !/\.(fixture|test)\./.test(n)).sort();
+  const names = readdirSync(dir).filter(n => /\.(tsx?|css)$/.test(n) && !/\.(fixture|test)\./.test(n)).toSorted();
   return names.length ? names.map(n => ({ path: `${label}/${n}`, content: readFileSync(join(dir, n), 'utf8') })) : undefined;
 }
 
@@ -56,12 +56,12 @@ function readInstalled(id: string, cwd: string): SourceFile[] | undefined {
   if (!config) return undefined;
   const recorded = Object.keys(config.installed[id]?.files ?? {}).filter(f => TEXT_FILE.test(f) && !/\.(fixture|test)\./.test(f));
   const files = recorded.length ? recorded : (readdirSafe(join(cwd, config.dir, 'components', id)).map(n => `components/${id}/${n}`));
-  const found = files.filter(f => existsSync(join(cwd, config.dir, f))).sort().map(f => ({ path: toPosix(join(config.dir, f)), content: readFileSync(join(cwd, config.dir, f), 'utf8') }));
+  const found = files.filter(f => existsSync(join(cwd, config.dir, f))).toSorted().map(f => ({ path: toPosix(join(config.dir, f)), content: readFileSync(join(cwd, config.dir, f), 'utf8') }));
   return found.length ? found : undefined;
 }
 
 const toPosix = (p: string) => p.split('\\').join('/');
-const readdirSafe = (dir: string): string[] => (existsSync(dir) ? readdirSync(dir).filter(n => TEXT_FILE.test(n) && !/\.(fixture|test)\./.test(n)).sort() : []);
+const readdirSafe = (dir: string): string[] => (existsSync(dir) ? readdirSync(dir).filter(n => TEXT_FILE.test(n) && !/\.(fixture|test)\./.test(n)).toSorted() : []);
 
 /** The component folder of the source that ships with the package: the repository checkout this CLI runs from, or an
  *  installed @caustic/react that includes src/. */
