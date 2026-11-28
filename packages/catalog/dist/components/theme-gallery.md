@@ -87,7 +87,7 @@ const Gallery = ({ checked, ...props }: Partial<ThemeGalleryProps> & { checked?:
       <ThemeGalleryItem
         key={themeId} themeId={themeId} name={name} description={description}
         preview={{ background, surface, accent, ink, muted, radius }}
-        {...(i === 0 && checked !== undefined ? ({ checked } as Partial<ThemeGalleryItemProps>) : {})}
+        {...(i === 0 && checked !== undefined ? { checked } : {})}
       />
     ))}
   </ThemeGallery>

@@ -65,7 +65,7 @@ function Usage(props: WellCardProps) {
         <div className="grid gap-4"><span className="font-ui text-stat tabular-nums text-text">3,912 <small className="text-body font-medium leading-[inherit] tracking-normal text-text-tertiary">rounds</small></span></div>
         <div className="flex h-44 items-end gap-4" aria-hidden>
           {bars.map((h, i) => (
-            <i key={h + '-' + i} style={{ ['--h' as string]: `${h}%` }} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'} />
+            <i key={h} style={cssVars({ '--h': `${h}%` })} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'} />
           ))}
         </div>
       </WellCardPanel>
@@ -100,7 +100,7 @@ function Usage(props: WellCardProps) {
         <div className="grid gap-4"><span className="font-ui text-stat tabular-nums text-text">3,912 <small className="text-body font-medium leading-[inherit] tracking-normal text-text-tertiary">rounds</small></span></div>
         <div className="flex h-44 items-end gap-4" aria-hidden>
           {bars.map((h, i) => (
-            <i key={h + '-' + i} style={{ ['--h' as string]: `${h}%` }} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'} />
+            <i key={h} style={cssVars({ '--h': `${h}%` })} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'} />
           ))}
         </div>
       </WellCardPanel>
