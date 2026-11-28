@@ -17,8 +17,11 @@ export const END = '<!-- caustic:end -->';
 const FILES: Record<Client, string> = { claude: 'CLAUDE.md', agents: 'AGENTS.md', cursor: '.cursor/rules/caustic.mdc' };
 const CURSOR_FRONT = '---\ndescription: Build UI with the Caustic component library\nalwaysApply: true\n---\n';
 const DOCS = 'node_modules/@caustic/catalog/dist';
+/** The arguments that run `caustic mcp`. The MCP SDK is an optional peer of @caustic/cli, so both packages are named. */
+const MCP_ARGS = ['-y', '-p', '@caustic/cli', '-p', '@modelcontextprotocol/sdk', 'caustic', 'mcp'];
+export const MCP_RUN = `npx ${MCP_ARGS.join(' ')}`;
 /** The `caustic mcp` stdio server as an MCP config entry. */
-const MCP_SERVER: { command: string; args: string[] } = { command: 'npx', args: ['caustic', 'mcp'] };
+const MCP_SERVER: { command: string; args: string[] } = { command: 'npx', args: MCP_ARGS };
 /** Where a client reads its MCP servers. AGENTS.md has no standard MCP config, so `agents` gets none. */
 const MCP_FILES: Partial<Record<Client, string>> = { claude: '.mcp.json', cursor: '.cursor/mcp.json' };
 
@@ -60,7 +63,7 @@ export function causticBlock(links: BlockLinks = 'files'): string {
     '- `caustic info`: installed versions, catalog digest, tokens and skill. Run it first.',
     '- `caustic find "<need>"`: route a need in words to fitting components.',
     '- `caustic plan "<requirement>"`: a screen composition with components, install commands and prompts.',
-    '- `caustic mcp`: the same lookups as a local MCP server on stdio (`npx caustic mcp`).',
+    `- \`caustic mcp\`: the same lookups as a local MCP server on stdio (\`${MCP_RUN}\`).`,
     '- `caustic check <files>`: check code against the tokens and the component API.',
     '- `caustic docs <guide|tokens|design|llms|llms-full>`: a bundled doc as plain text.',
     '',

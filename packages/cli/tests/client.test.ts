@@ -13,6 +13,8 @@ import { applyBlock, causticBlock, END } from '../src/client.ts';
 const bin = join(dirname(fileURLToPath(import.meta.url)), '../src/bin.ts');
 const repo = join(dirname(fileURLToPath(import.meta.url)), '../../..');
 const tmp = () => mkdtempSync(join(tmpdir(), 'caustic-client-'));
+/** Arguments of the MCP entry: the MCP SDK is an optional peer, so both packages are named. */
+const MCP_ARGS = ['-y', '-p', '@caustic/cli', '-p', '@modelcontextprotocol/sdk', 'caustic', 'mcp'];
 const run = (cwd: string, ...args: string[]) => spawnSync(process.execPath, ['--import', 'tsx', bin, ...args, '--cwd', cwd], { encoding: 'utf8', cwd: repo });
 
 describe('init --client', () => {
@@ -105,7 +107,7 @@ describe('init --client', () => {
       const dir = tmp();
       assert.equal(run(dir, 'init', '--client', client, '--no-skill').status, 0);
       const text = readFileSync(join(dir, file), 'utf8');
-      assert.equal(text, `${JSON.stringify({ mcpServers: { caustic: { command: 'npx', args: ['caustic', 'mcp'] } } }, null, 2)}\n`, client);
+      assert.equal(text, `${JSON.stringify({ mcpServers: { caustic: { command: 'npx', args: MCP_ARGS } } }, null, 2)}\n`, client);
     }
   });
   it('writes no MCP file for agents', () => {
@@ -120,7 +122,7 @@ describe('init --client', () => {
     assert.equal(run(dir, 'init', '--client', 'claude', '--no-skill').status, 0);
     const text = readFileSync(join(dir, '.mcp.json'), 'utf8');
     const doc: unknown = JSON.parse(text);
-    assert.deepEqual(doc, { mcpServers: { other: { command: 'other', args: ['serve'] }, caustic: { command: 'npx', args: ['caustic', 'mcp'] } }, theme: 'dark' });
+    assert.deepEqual(doc, { mcpServers: { other: { command: 'other', args: ['serve'] }, caustic: { command: 'npx', args: MCP_ARGS } }, theme: 'dark' });
     assert.equal(text, `${JSON.stringify(doc, null, 2)}\n`);
   });
   it('leaves an MCP file that is not valid JSON untouched, names it, and writes no instruction file', () => {

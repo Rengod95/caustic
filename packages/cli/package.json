@@ -21,18 +21,22 @@
   },
   "dependencies": {
     "@caustic/catalog": "workspace:*",
-    "@modelcontextprotocol/sdk": "1.32.2",
     "@tailwindcss/node": "4.3.3",
     "typescript": "5.9.3"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@types/node": "26.6.3"
   },
   "peerDependencies": {
-    "@caustic/react": "workspace:^"
+    "@caustic/react": "workspace:^",
+    "@modelcontextprotocol/sdk": "1.32.2"
   },
   "peerDependenciesMeta": {
     "@caustic/react": {
+      "optional": true
+    },
+    "@modelcontextprotocol/sdk": {
       "optional": true
     }
   },

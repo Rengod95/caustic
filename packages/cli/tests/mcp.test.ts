@@ -1,13 +1,15 @@
 // `caustic mcp`: the stdio server answers list, find, info, prompt, tokens, check and plan.
 //   pnpm -s test:check
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { after, before, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 
-const repo = join(dirname(fileURLToPath(import.meta.url)), '../../..');
+const here = dirname(fileURLToPath(import.meta.url));
+const repo = join(here, '../../..');
 const bin = join(repo, 'packages/cli/src/bin.ts');
 const fixture = join(repo, 'packages/cli/tests/check/fixtures');
 
@@ -84,5 +86,18 @@ describe('caustic mcp', () => {
     assert.ok(num(field(field(r.data, 'summary'), 'files')) > 0);
     assert.ok(Array.isArray(field(r.data, 'findings')));
     assert.equal((await call('check', { files: [] })).isError, true);
+  });
+});
+
+describe('caustic mcp without the MCP SDK', () => {
+  it('exits 2 and says how to run the server, on one line', () => {
+    const register = join(here, 'support/no-mcp-sdk.register.mjs');
+    const r = spawnSync(process.execPath, ['--import', 'tsx', '--import', register, bin, 'mcp'], { encoding: 'utf8', cwd: repo });
+    assert.equal(r.status, 2, r.stderr);
+    assert.equal(r.stdout, '');
+    const lines = r.stderr.trim().split('\n');
+    assert.equal(lines.length, 1, r.stderr);
+    assert.match(lines[0] ?? '', /caustic mcp needs @modelcontextprotocol\/sdk/);
+    assert.ok((lines[0] ?? '').endsWith('Run it with: npx -y -p @caustic/cli -p @modelcontextprotocol/sdk caustic mcp'), lines[0]);
   });
 });

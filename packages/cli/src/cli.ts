@@ -10,7 +10,7 @@ import { find } from './find.ts';
 import { catalogFile, collectInfo, infoLines } from './info.ts';
 import { promptCommand } from './prompt.ts';
 import { planFor, planLines } from './plan.ts';
-import { parseClient, writeClient, type ClientResult } from './client.ts';
+import { MCP_RUN, parseClient, writeClient, type ClientResult } from './client.ts';
 import { valuesCommand } from './values.ts';
 import { INIT_FLAGS, REGISTRY_COMMANDS, initProject, registryCommand } from './registry/commands.ts';
 
@@ -483,6 +483,23 @@ async function init(p: Parsed, asJson: boolean) {
   ]);
 }
 
+type StartMcp = (catalog: Catalog, cwd: string) => Promise<void>;
+
+/** `caustic mcp` serves on stdio. The MCP SDK is an optional peer of @caustic/cli, so when it is missing the command says
+ *  how to run it and exits 2; any other failure to load the server is rethrown. */
+async function mcpCommand(catalog: Catalog): Promise<number> {
+  let startMcp: StartMcp;
+  try {
+    ({ startMcp } = await import('./mcp.ts'));
+  } catch (e) {
+    if (!(e instanceof Error && e.message.includes('@modelcontextprotocol/sdk'))) throw e;
+    console.error(`caustic mcp needs @modelcontextprotocol/sdk, which is not installed. Run it with: ${MCP_RUN}`);
+    return 2;
+  }
+  await startMcp(catalog, process.cwd());
+  return 0;
+}
+
 const COMMANDS: Record<string, { bools: string[]; values: string[] }> = {
   list: { bools: ['tree'], values: ['role', 'category', 'placement'] },
   find: { bools: [], values: ['role', 'placement', 'limit'] },
@@ -527,7 +544,7 @@ export async function main(argv: string[]): Promise<number> {
       case 'recipes': recipesCmd(catalog, p, asJson); return 0;
       case 'tokens': if (p.flags.values) valuesCommand(catalog, p, asJson); else tokensCmd(catalog, p, asJson); return 0;
       case 'prompt': promptCommand(catalog, p, asJson); return 0;
-      case 'mcp': { const { startMcp } = await import('./mcp.ts'); await startMcp(catalog, process.cwd()); return 0; }
+      case 'mcp': return await mcpCommand(catalog);
       case 'plan': { const plan = planFor(catalog, p.positionals.join(' ')); if (asJson) json(plan); else out(planLines(plan)); return 0; }
       case 'info': { const info = collectInfo(catalog, catalogFile(), process.cwd()); if (asJson) json(info); else out(infoLines(info)); return 0; }
       case 'check': return await checkCmd(catalog, p, asJson);
