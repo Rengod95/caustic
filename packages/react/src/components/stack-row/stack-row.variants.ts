@@ -1,8 +1,9 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
 // Common props (owner 2026-10-26). variant is the row emphasis: ghost = no fill until hover (today); soft = the muted
-// row; outline = a 1px border edge; solid = a raised control row with the control edge. No tone (layout row). radius / shadow shape the row (null when unset keeps md and flat). size steps the row height (field-
-// compact sm / md / lg; control-lg at xs) and the label type (md = 36px / ui-sm, today).
+// row; outline = a 1px border edge; solid = a raised control row with the control edge. radius / shadow shape the row
+// (null when unset keeps md and flat). size steps the row height (field-compact sm / md / lg; control-lg at xs) and the
+// label type (md = 36px / ui-sm, today).
 export const stackRowVariants = cva(
   'animate-rise transition-control group/stack-row grid grid-cols-[auto_1fr_auto_auto] items-center gap-6 rounded-sm pl-4 pr-2 font-ui',
   {

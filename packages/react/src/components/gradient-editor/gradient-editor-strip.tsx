@@ -10,7 +10,7 @@ import {
 
 export interface GradientStop { position: number; color: string }
 
-export interface GradientEditorStripProps extends Omit<ComponentProps<'div'>, 'onChange' | 'children'>, CommonProps {
+export interface GradientEditorStripProps extends Omit<ComponentProps<'div'>, 'onChange' | 'children'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
   /** aria-label of the stop handle index (1-based). Required; no built-in default. */
   stopLabel: (index: number) => string;
   /** Color stops: position 0-100 (whole percent) and a CSS color. */
@@ -26,7 +26,7 @@ export interface GradientEditorStripProps extends Omit<ComponentProps<'div'>, 'o
  * GradientEditor.Strip: the color-stop track of a gradient; press the bar to add a stop, drag a handle to move it.
  * GradientEditor renders it under the preview; it also works on its own.
  */
-export function GradientEditorStrip({ tone, variant, radius, shadow, size, stopLabel, stops, selected, disabled = false, onStopsChange, onSelectedChange, className, style, ...props }: GradientEditorStripProps) {
+export function GradientEditorStrip({ variant, radius, size, stopLabel, stops, selected, disabled = false, onStopsChange, onSelectedChange, className, style, ...props }: GradientEditorStripProps) {
   const [current, setCurrent] = useControllableState<number | undefined>({ value: selected, defaultValue: undefined, onChange: i => { if (i !== undefined) onSelectedChange?.(i); } });
   const rootRef = useRef<HTMLDivElement>(null);
   const drag = useRef<number | null>(null);
@@ -83,9 +83,9 @@ export function GradientEditorStrip({ tone, variant, radius, shadow, size, stopL
     <div
       ref={rootRef} role="group" aria-label="Gradient stops" data-slot="gradient-editor-strip" data-disabled={disabled || undefined}
       onPointerDown={addAt}
-      className={cn(gradientStripVariants({ barSize: size }), gradientStripFrameVariants({ stripRadius: radius, stripShadow: shadow }), className)} style={{ ...style, '--gradient': ramp } as CSSProperties} {...props}
+      className={cn(gradientStripVariants({ barSize: size }), gradientStripFrameVariants({ stripRadius: radius }), className)} style={{ ...style, '--gradient': ramp } as CSSProperties} {...props}
     >
-      <div data-slot="gradient-editor-strip-bar" aria-hidden className={gradientStripBarVariants({ barTone: tone, barVariant: variant })} />
+      <div data-slot="gradient-editor-strip-bar" aria-hidden className={gradientStripBarVariants({ barVariant: variant })} />
       {ordered.map(({ stop, index }) => (
         <button
           key={index} type="button" role="slider" data-slot="gradient-editor-strip-stop" data-selected={current === index || undefined}

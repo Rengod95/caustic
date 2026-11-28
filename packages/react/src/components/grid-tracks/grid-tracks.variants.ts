@@ -34,7 +34,8 @@ export const gridTracksFieldBox = cva('', {
   variants: { size: { xs: 'h-control-sm px-6 rounded-sm', sm: 'h-control-md px-8 rounded-sm', md: 'h-control-lg px-10 rounded-sm', lg: 'h-control-xl px-10 rounded-md' } },
   defaultVariants: { size: 'md' },
 });
-export const gridTracksFieldInput = cva('', {
+// Tabular figures, so track sizes line up from row to row (1 and 10 share a width).
+export const gridTracksFieldInput = cva('tabular-nums', {
   variants: { size: { xs: 'text-caption!', sm: 'text-small!', md: 'text-body!', lg: 'text-prose!' } },
   defaultVariants: { size: 'md' },
 });

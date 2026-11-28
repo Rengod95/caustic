@@ -3,9 +3,8 @@ import { cva } from 'class-variance-authority';
 /**
  * A titled stack is a padded section with a hairline under it (none on the last one). Common props (owner
  * 2026-10-26), unset = today: variant ghost (default) is the bare section; solid puts it on surface.raised, soft on
- * surface.muted, outline draws a 1px border edge. No tone (layout). radius
- * and shadow shape that panel. size sets the section rhythm itself: xs 8 / 6 · sm 10 / 8 · lg 16 / 12 (padding / gap);
- * md (default) is 12 / 8.
+ * surface.muted, outline draws a 1px border edge. radius and shadow shape that panel. size sets the section rhythm
+ * itself: xs 8 / 6, sm 10 / 8, lg 16 / 12 (padding / gap); md (default) is 12 / 8.
  */
 export const propertyStackVariants = cva('grid content-start gap-8 border-b border-border-subtle bg-inherit p-12 last:border-b-0', {
   variants: {
