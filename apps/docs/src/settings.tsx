@@ -4,10 +4,13 @@ import { SegmentedControl, SegmentedControlItem, Switch } from '@caustic/react';
 // Global display controls: theme and density. They write to <html> so every
 // component (and the foundation pages) reacts through tokens, never through props.
 export type Theme = 'light' | 'dark';
+export function isTheme(v: unknown): v is Theme { return v === 'light' || v === 'dark'; }
 export interface Settings { theme: Theme; compact: boolean }
 interface Ctx extends Settings { set: (patch: Partial<Settings>) => void }
 
 const KEY = 'caustic-docs-settings';
+
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
 function initial(): Settings {
   const base: Settings = {
@@ -17,8 +20,11 @@ function initial(): Settings {
   try {
     const raw = window.localStorage.getItem(KEY);
     if (raw) {
-      const { theme, compact } = JSON.parse(raw) as Partial<Settings>;
-      return { theme: theme ?? base.theme, compact: compact ?? base.compact };
+      const stored: unknown = JSON.parse(raw);
+      if (isRecord(stored)) {
+        const { theme, compact } = stored;
+        return { theme: isTheme(theme) ? theme : base.theme, compact: typeof compact === 'boolean' ? compact : base.compact };
+      }
     }
   } catch { /* storage unavailable: defaults */ }
   return base;
@@ -53,7 +59,7 @@ export function Controls({ stacked = false }: { stacked?: boolean }): JSX.Elemen
     <div className={stacked ? 'grid gap-12' : 'flex items-center gap-16'}>
       <div className={row}>
         <span className={label}>Theme</span>
-        <SegmentedControl size="xs" aria-label="Theme" value={theme} onValueChange={v => set({ theme: v as Theme })}>
+        <SegmentedControl size="xs" aria-label="Theme" value={theme} onValueChange={v => { if (isTheme(v)) set({ theme: v }); }}>
           <SegmentedControlItem value="light">Light</SegmentedControlItem>
           <SegmentedControlItem value="dark">Dark</SegmentedControlItem>
         </SegmentedControl>

@@ -19,7 +19,7 @@ export function catalogMarkdown(distDir: string): Plugin {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const url = (req.url ?? '/').split('?')[0] ?? '/';
-        const wantsMarkdown = /text\/markdown/.test(String(req.headers.accept ?? ''));
+        const wantsMarkdown = /text\/markdown/.test(req.headers.accept ?? '');
         let path: string | undefined;
         if (FILES.test(url)) path = url.slice(1);
         else if (wantsMarkdown && FOLDER.test(url)) path = `${url.slice(1)}.md`;

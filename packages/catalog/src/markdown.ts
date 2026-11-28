@@ -5,6 +5,8 @@ import type { Catalog, CatalogComponent, CatalogProp, SemanticValue } from './sc
 
 const link = (label: string, path: string) => `[${label}](${path})`;
 const code = (s: string) => `\`${s}\``;
+/** A value list, with `*` on the default value. */
+const fmtValues = (values: string[], dflt?: string): string => values.map(v => (v === dflt ? `${v}*` : v)).join(', ');
 /** The part exports that own some of the items, in first-seen order ('root' is not a part). */
 const owners = (items: { owner: string }[]): string[] => [...new Set(items.map(i => i.owner))].filter(o => o !== 'root');
 /** Root lines first, then one `On <Part>:` block per owning part. */
@@ -124,9 +126,8 @@ export function componentMd(catalog: Catalog, c: CatalogComponent, maxExamples: 
   const variantKeys = new Set([...Object.entries(c.variants).filter(([, v]) => v.owner === 'root').map(([k]) => k), ...(c.sizes ? ['size'] : [])]);
   if (Object.keys(c.variants).length || c.sizes) {
     L.push('## Variants', '', 'The default value is marked with *.', '');
-    const fmt = (values: string[], dflt?: string) => values.map(v => (v === dflt ? `${v}*` : v)).join(', ');
-    const variantLine = ([k, v]: [string, CatalogComponent['variants'][string]]) => `- ${code(k)}: ${fmt(v.values, v.default)}.${v.description ? ` ${oneLine(v.description)}` : ''}`;
-    L.push(...grouped(Object.entries(c.variants), variantLine, c.sizes && !c.variants.size ? [`- ${code('size')}: ${fmt(c.sizes.values, c.sizes.default)}.`] : []));
+    const variantLine = ([k, v]: [string, CatalogComponent['variants'][string]]) => `- ${code(k)}: ${fmtValues(v.values, v.default)}.${v.description ? ` ${oneLine(v.description)}` : ''}`;
+    L.push(...grouped(Object.entries(c.variants), variantLine, c.sizes && !c.variants.size ? [`- ${code('size')}: ${fmtValues(c.sizes.values, c.sizes.default)}.`] : []));
     L.push('');
   }
 
@@ -182,8 +183,8 @@ export function roleMd(catalog: Catalog, role: string): string {
   const r = catalog.roles[role];
   if (!r) throw new Error(`unknown role ${role}`);
   const comps = Object.values(catalog.components);
-  const also = comps.filter(c => c.alsoFits.includes(role as never));
-  const recipes = Object.values(catalog.recipes).filter(rc => rc.regions.some(g => g.roles.includes(role as never)));
+  const also = comps.filter(c => c.alsoFits.some(f => f === role));
+  const recipes = Object.values(catalog.recipes).filter(rc => rc.regions.some(g => g.roles.some(f => f === role)));
   const L = [`# ${role}`, '', `> ${r.description}`, ''];
   L.push('## Components', '', ...(r.components.length ? r.components.map(id => `- ${link(catalog.components[id]?.name ?? id, `../components/${id}.md`)}: ${catalog.components[id]?.intent ?? ''}`) : ['- None has this as its main role.']), '');
   if (also.length) L.push('## Also fits', '', ...also.map(c => `- ${link(c.name, `../components/${c.id}.md`)}: ${c.intent}`), '');
@@ -251,14 +252,14 @@ export function llmsTxt(catalog: Catalog): string {
 
 /** Every file in one text: the header, the guide, the tokens, the roles, the recipes and every component. */
 export function llmsFullTxt(catalog: Catalog, files: Map<string, string>): string {
-  const pick = (dir: string) => [...files].filter(([path]) => path.startsWith(`${dir}/`)).sort(([a], [b]) => a.localeCompare(b)).map(([, text]) => text);
+  const pick = (dir: string) => [...files].filter(([path]) => path.startsWith(`${dir}/`)).toSorted(([a], [b]) => a.localeCompare(b)).map(([, text]) => text);
   const parts = [
     indexTop(catalog).join('\n'),
     guideMd(catalog),
     tokensMd(catalog),
     ...pick('recipes'),
     ...pick('roles'),
-    ...Object.values(catalog.components).sort((a, b) => a.id.localeCompare(b.id)).map(c => componentMd(catalog, c, 1)),
+    ...Object.values(catalog.components).toSorted((a, b) => a.id.localeCompare(b.id)).map(c => componentMd(catalog, c, 1)),
   ];
   return `${parts.map(p => p.trimEnd()).join('\n\n---\n\n')}\n`;
 }

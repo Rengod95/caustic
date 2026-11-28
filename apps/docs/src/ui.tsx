@@ -1,13 +1,10 @@
-import { Component, type ErrorInfo, type ReactNode, type JSX } from 'react';
+import { Component, isValidElement, type ReactNode, type JSX } from 'react';
 import { Badge, SectionHeader } from '@caustic/react';
 
 /** Catches a failing live example so one broken specimen never blanks the page. */
 export class Boundary extends Component<{ label: string; children: ReactNode }, { error: Error | null }> {
-  override state = { error: null as Error | null };
+  override state: { error: Error | null } = { error: null };
   static getDerivedStateFromError(error: Error): { error: Error } { return { error }; }
-  override componentDidCatch(error: Error, info: ErrorInfo): void {
-    console.error(`[docs] ${this.props.label} failed to render:`, error.message, info.componentStack?.split('\n')[1] ?? '');
-  }
   override render(): ReactNode {
     if (this.state.error) {
       return (
@@ -65,11 +62,18 @@ export function Chip({ children }: { children: ReactNode }): JSX.Element {
   return <Badge radius="xs" className="font-mono">{children}</Badge>;
 }
 
+/** A bullet's key: its text, or the React key of an element item. Items with neither get no key. */
+function bulletKey(item: ReactNode): string | undefined {
+  if (typeof item === 'string' || typeof item === 'number') return String(item);
+  if (isValidElement(item) && item.key !== null) return item.key;
+  return undefined;
+}
+
 export function Bullets({ items }: { items: ReactNode[] }): JSX.Element {
   return (
     <ul className="m-0 grid list-none gap-8 p-0">
-      {items.map((t, i) => (
-        <li key={i} className="relative max-w-[70ch] pl-16 font-ui text-body text-text-secondary before:absolute before:left-4 before:top-8 before:size-5 before:rounded-full before:bg-text-tertiary">{t}</li>
+      {items.map(t => (
+        <li key={bulletKey(t)} className="relative max-w-[70ch] pl-16 font-ui text-body text-text-secondary before:absolute before:left-4 before:top-8 before:size-5 before:rounded-full before:bg-text-tertiary">{t}</li>
       ))}
     </ul>
   );

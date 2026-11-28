@@ -49,7 +49,7 @@ export const catalog: Catalog = raw;
 
 export const components: Record<string, CatalogComponent> = catalog.components;
 
-const entries = Object.values(components).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+const entries = Object.values(components).toSorted((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 export const componentIds: string[] = entries.map(e => e.id);
 export const categoryNames: string[] = [...new Set(entries.map(e => e.category))];
 
@@ -110,6 +110,6 @@ const sourceLoaders = import.meta.glob<string>('../../../packages/react/src/comp
 /** The files of one component without fixtures and tests, paths as `src/components/<id>/<file>`. */
 export async function loadSource(id: string): Promise<SourceFile[]> {
   const prefix = `../../../packages/react/src/components/${id}/`;
-  const names = Object.keys(sourceLoaders).filter(k => k.startsWith(prefix) && !/\.(fixture|test)\./.test(k)).sort();
+  const names = Object.keys(sourceLoaders).filter(k => k.startsWith(prefix) && !/\.(fixture|test)\./.test(k)).toSorted();
   return Promise.all(names.map(async k => ({ path: `src/components/${id}/${k.slice(prefix.length)}`, content: await sourceLoaders[k]?.() ?? '' })));
 }

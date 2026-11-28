@@ -19,9 +19,11 @@ function section(lines: string[], title: RegExp): string[] | undefined {
   return out;
 }
 
+/** The cells of one markdown table row, trimmed. */
+const cells = (l: string) => l.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(c => c.trim());
+
 /** A markdown table as bullets: `- **first column**: second column`. */
 function tableToBullets(rows: string[]): string[] {
-  const cells = (l: string) => l.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(c => c.trim());
   return rows.filter(l => l.trim().startsWith('|')).slice(2).map(l => {
     const [a = '', ...rest] = cells(l);
     return `- **${a}**: ${rest.join(' ')}`;
