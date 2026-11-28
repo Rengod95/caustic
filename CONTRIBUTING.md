@@ -44,7 +44,7 @@ The registries are generated; do not edit them. Run `pnpm registry` after adding
   - A composite (card, composer, date picker, property editors and the like) has one default design and no `variant` axis. Do not fold several designs into one component.
   - `tone` only on the status components alert, toast, badge, progress, empty-state, loading-indicator, agent-request, avatar, and kbd, and on the controls button, icon-button, chip, checkbox, switch, slider, and radio-group. A status that belongs to one row is a prop of that row, not a tone on the container.
   - `shadow` only on floating components (dialog, popover, menu, toast, floating-bar, date-picker, sheet, tooltip, canvas-comment, and the popups of select, combobox and color-picker) and on card and surface components (side-panel, card, well-card, choice-tiles, theme-gallery, property-stack, stack-row, calendar, agent-request, and accordion). Controls, editors, and canvas markers have no shadow prop.
-  - `radius` takes the radius token names only: `none`, `xs`, `sm`, `md`, `lg`, `xl`, `full`. Do not add the 1.0 names (`2xs`, `2xl`, `3xl`, `4xl`) to new code. `full` is for single-piece components.
+  - `radius` takes the radius token names only: `none`, `xs`, `sm`, `md`, `lg`, `xl`, `full`. Do not use `2xs`, `2xl`, `3xl` or `4xl`. `full` is for single-piece components.
   - `variant` changes the look only. Placement, padding and elevation are separate props.
   - Lists, timelines and steppers take a `gap` prop.
 - **Styling:**

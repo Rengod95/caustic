@@ -192,4 +192,4 @@ Role/placement routing + `consider` + `find` ranking is richer than any peer's s
 10. **Eval harness** (fixed briefs, run agent with/without context, score by `caustic check` + component coverage + visual diff). Effort L. Value high for deciding between options, but no external standard exists. Cheap first cut: 20 briefs x `check` error count.
 11. **Housekeeping**: fix stale "116 components" in `apps/docs/src/pages/agents.tsx` (catalog says 100); serve `catalog.json`/`llms.txt` from the docs site and add `<link rel="alternate" type="text/markdown">` / `describedby`.
 
-Suggested order for Fresnel: 2 (S-M) and 3 (S) first, then 1 (M) and 5 (S), then 4. Items 6, 8, 10 only when the first set is in use.
+Suggested order: 2 (S-M) and 3 (S) first, then 1 (M) and 5 (S), then 4. Items 6, 8, 10 only when the first set is in use.

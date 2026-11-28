@@ -50,7 +50,7 @@ export function Home() {
         </div>
       </Section>
 
-      <Section id="principles" title="Principles" description="Nine policies for the foundation and the components. Components cite the ones that apply to them.">
+      <Section id="principles" title="Principles" description={<>Nine policies for the foundation and the components. Components cite the ones that apply to them. The full guidance is in <a href={hrefFor.principles} className="text-text underline underline-offset-2">Principles</a> and <a href={hrefFor.designLanguage} className="text-text underline underline-offset-2">Design language</a>.</>}>
         <div className={grid}>
           {Object.entries(policies).map(([id, p]) => (
             <Card key={id} size="sm">

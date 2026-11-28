@@ -19,12 +19,12 @@ Many components are compounds: a root plus named parts exported next to it, alwa
 
 - Render a part only inside its parent (directly or through your own wrappers). A `TabsTrigger` outside `TabsList`, or
   a `DialogFooter` outside `Dialog`, is an error (`compose-outside-parent`).
-- Props of a part go on the part: `<CardTitle titleSize="sm">`, not `<Card titleSize="sm">`.
+- Props of a part go on the part: `<CardTitle as="h2">`, not `<Card as="h2">`.
 - Required parts are marked; optional parts can be left out. Order follows the examples (`--depth full`).
-- Some components take data instead of parts (`Table` takes `columns`, `rows`, `renderCell`; `Plan` takes `steps`).
+- Some components take data instead of parts (`Table` takes `columns`, `rows`, `renderCell`; `Stepper` takes `steps`).
   Use whichever the API offers; do not rebuild a data component from parts it does not export.
-- Built-from (`uses`, shown at `--depth full`): `HexInput` is a `NumberField`, `Sheet` is a `Dialog` at an edge, `ColorPicker` composes
-  sliders and inputs. Configure the composite rather than rebuilding it from its pieces.
+- Built-from (`uses`, shown at `--depth full`): `CornerRadius` is a `NumberField` with icon buttons, `Sheet` is a `Dialog` at an edge, `ColorPicker` composes
+  sliders, number fields and a segmented control. Configure the composite rather than rebuilding it from its pieces.
 
 ## The app frame
 
@@ -46,23 +46,26 @@ height, normally `h-dvh`) and five regions:
 - Canvas marks (`CanvasSelection`, `CanvasGuide`, `FrameLabel`, `CanvasComment`) are positioned in
   canvas coordinates with a `rect` prop and live inside the stage. Floating controls go in the overlay layer.
 
-## The five common props
+## The style props
 
-Every component accepts the same five styling props with the same meaning, so you rarely need classes for emphasis:
+Five props are shared across components and mean the same thing wherever they appear. A component takes an axis only
+when that axis changes its look, so check `show --depth api` for the axes this component has, their values and defaults.
 
 | Prop | Values | Meaning |
 |---|---|---|
-| `tone` | `neutral` `success` `warning` `danger` `info` | status colour only; only status components and a few controls (button, chip, checkbox, switch, slider, radio-group) have it |
-| `variant` | `solid` `subtle` `soft` `outline` `ghost` (some components add their own named variants) | emphasis: solid fill, soft tint with a 1px edge (subtle), soft tint, outline edge, or no fill until hover |
+| `variant` | `solid` `subtle` `soft` `outline` `ghost` (some components add their own named values) | emphasis: solid fill, faint fill with a 1px edge (subtle), faint fill, outline edge, or no fill until hover. Components with a single design have no `variant` |
+| `size` | `xs` `sm` `md` `lg` (a few add `xl`) | control scale: height, padding, type and icon step together |
 | `radius` | `none` `xs` `sm` `md` `lg` `xl` `full` | corner radius of the root; the value is the token name (`md` is `rounded-md`). `full` is for single-piece components only: containers take no `full` |
-| `shadow` | `none` `sm` `md` `lg` | elevation of the root, by token; only floating and card components have it |
-| `size` | `xs` `sm` `md` `lg` `xl` | control scale: height, padding, type and icon step together |
+| `tone` | `neutral` `success` `warning` `danger` `info` | status colour only. Only these components have it: alert, toast, badge, progress, empty-state, loading-indicator, agent-request, avatar, kbd, button, icon-button, chip, checkbox, switch, slider, radio-group. Anywhere else, pass the status of one row through that row's own prop |
+| `shadow` | `none` `sm` `md` `lg` | elevation of the root. Only floating components (dialog, popover, menu, toast, floating-bar, date-picker, sheet, canvas-comment, the popups of color-picker and combobox) and card-like surfaces (side-panel, card, well-card, choice-tiles, theme-gallery, property-stack, stack-row, calendar, agent-request, accordion) have it. Controls, editors and canvas marks take none |
 
 - Unset means the component's own default; `show --depth api` states the default and what each value changes.
 - Prefer these props to classes. `<Button tone="danger">` keeps contrast and states; a class does not.
-- `tone="agent"` is for agent things only (see [tokens.md](tokens.md#materials-and-their-policy)).
+- The default `Button` is ink, with no tone. Emphasis comes from `variant`, not from colour.
 - `status` colours (`success`, `warning`, `danger`, `info`) mean status, never decoration.
 - `radius` should stay concentric: never a larger radius inside a smaller container.
+- If `caustic check` reports `prop-unknown` for `tone` or `shadow`, the component does not have that axis. Do not add it
+  with classes; use a component that has it, or a status component next to it.
 
 ## Controlled and uncontrolled state
 
@@ -85,5 +88,5 @@ Stateful components follow one pattern:
 - `show --depth api` says when a component needs a label (`a11y.labelRequired`). Give it `aria-label`,
   `aria-labelledby` or its `label` prop; `caustic check` reports a missing one (`prop-missing-label`).
 - Icon-only controls always need a label: `<IconButton label="Undo"><Undo2 /></IconButton>`.
-- Text props such as `skipLabel`, `closeLabel`, `sendLabel` exist so the app can translate them; pass real words.
+- Text props such as `closeLabel` and `sendLabel` exist so the app can translate them; pass real words.
 - Keyboard behaviour is built in and listed under `keyboard` (`--depth full`). Do not add your own key handlers for it.

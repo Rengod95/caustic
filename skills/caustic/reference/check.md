@@ -17,9 +17,9 @@ Human output goes to stderr: a header per file, then one line per finding and it
 ```
 src/screens/editor.tsx
   line 42: [token-literal] className="bg-[#0a84ff]"
-    → use a semantic colour utility, for example bg-accent-solid
+    → Use a token utility (bg-surface, text-small font-medium, rounded-md, shadow-2 …) or var(--cs-*) inside the brackets
   line 57: [prop-invalid-value] <Button size="huge">
-    → size is one of xs, sm, md, lg
+    → Values: "xs", "sm", "md", "lg"
 2 errors, 0 warnings
 ```
 
@@ -62,7 +62,7 @@ Severity: `error`.
 bypasses the tokens, so the screen drifts from the system and breaks in the other theme.
 
 **Fix.** Use the token utility for the same job: `bg-danger-solid`, `p-6` or `p-8`, `text-text-secondary`,
-`text-ui-sm`, `shadow-3`. `caustic tokens <group>` lists what exists. If no token fits, use the nearest one rather than a
+`text-small`, `shadow-md`. `caustic tokens <group>` lists what exists. If no token fits, use the nearest one rather than a
 literal.
 
 <a id="token-literal"></a>
@@ -85,7 +85,7 @@ properties are allowed. A numeric `duration-200` or `delay-150` is a warning: us
 Layout lengths are warnings because a screen's own widths and tracks are legitimate; still prefer a size token
 (`w-(--cs-size-…)`, `max-w-…`) when one fits.
 
-**Why.** Literals do not follow the theme, the accent hue or density, and they skip the contrast guarantees the tokens
+**Why.** Literals do not follow the theme or density, and they skip the contrast guarantees the tokens
 carry.
 
 **Fix.** Replace the literal with a utility, or reference a token in the arbitrary value:
@@ -104,7 +104,7 @@ Severity: `error`.
 **Why.** Every Caustic colour token has a light and a dark value. A `dark:` override fights the tokens and usually
 breaks contrast in one theme.
 
-**Fix.** Delete the `dark:` class and use the semantic token that already adapts (`bg-surface-base`,
+**Fix.** Delete the `dark:` class and use the semantic token that already adapts (`bg-surface`,
 `text-text-secondary`). To force a theme, set `data-theme` on `<html>`.
 
 <a id="component-unknown"></a>
@@ -132,8 +132,7 @@ the root.
 
 **Why.** Unknown props are dropped or end up on the DOM; the intended effect does not happen.
 
-**Fix.** Check `caustic show <id> --depth api`. Emphasis usually maps to the common props `tone`, `variant`, `size`,
-`radius`, `shadow`. Part props belong on the part (`<CardTitle titleSize="sm">`).
+**Fix.** Check `caustic show <id> --depth api`. Emphasis usually maps to the style props `variant`, `size`, `radius`, and where the component has them `tone`, `shadow`. Part props belong on the part (`<CardTitle titleSize="sm">`).
 
 <a id="prop-invalid-value"></a>
 ## prop-invalid-value
@@ -145,7 +144,7 @@ Severity: `error`.
 
 **Why.** The component has no style for it and falls back silently.
 
-**Fix.** Use one of the values the finding lists. Common mappings: primary → the default (`tone="neutral"`, solid);
+**Fix.** Use one of the values the finding lists. Common mappings: primary → the default Button (ink, solid);
 secondary → `variant="outline"`; subtle → `variant="ghost"`; destructive → `tone="danger"`.
 
 <a id="prop-deprecated"></a>

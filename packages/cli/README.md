@@ -8,8 +8,8 @@ It reads the catalog shipped in `@caustic/catalog` (`catalog.json`), so it works
 
 ```sh
 npm i -D @caustic/cli        # or: pnpm add -D @caustic/cli
-npx @caustic/cli              # status and the next commands to run
-npx @caustic/cli init         # install the agent skill into .claude/skills/caustic
+npx @caustic/cli                   # status and the next commands to run
+npx @caustic/cli init              # install the agent skill into .claude/skills/caustic
 ```
 
 Node 20 or newer. `caustic check` reads the theme from your installed `@caustic/react` (an optional peer

@@ -38,7 +38,7 @@ Caustic's information is split across the sources below. Read them from the top,
 - **The code is the source of truth.** The catalog and CLI output are generated from the component source and its catalog entry. The tables in this document are a guide. The exact props and values of a single component are defined by `caustic show` and the source. If they differ from this document, follow them.
 - **`caustic show` cannot find a component with no catalog entry.** In that case, read its source folder and its documentation page.
 - **Do not guess.** Confirm prop names, values, and token names in the sources above before you use them. If a name sounds plausible but is not in the source, it does not exist.
-- Install the package from npm. Components are also distributed through Caustic's own registry with `caustic add`, `caustic diff`, and `caustic update`; shadcn is not used. Styles come from the consumer's Tailwind 4 setup, which reads the package's `dist` output. The root README carries the installation guide.
+- Install the package from npm. Components are also distributed through Caustic's own registry with `caustic add`, `caustic diff`, and `caustic update`. Styles come from the consumer's Tailwind 4 setup, which reads the package's `dist` output. The root README carries the installation guide.
 
 ## 2. Component classification
 
@@ -81,7 +81,7 @@ One question tells the two tiers apart: "Can you picture, from the name alone, t
 
 ### 2.3 All components
 
-There are 105 components in `packages/react/src/components`. A component's id is its folder name. Use it as is in `caustic show <id>` and in the documentation address `#/c/<id>`.
+Every component lives in `packages/react/src/components`. A component's id is its folder name. Use it as is in `caustic show <id>` and in the documentation address `#/c/<id>`.
 
 | Category | Primitive | Composite |
 |---|---|---|
@@ -441,7 +441,7 @@ Do not put a card inside a card. If the whole screen is built only from `card` a
 
 ## 4. Style axes
 
-Style axes are props that choose a component's appearance. The same name has the same meaning in every component. The numeric values that each value points to are in the "Style props specification (decision D8)" section of FOUNDATION.md.
+Style axes are props that choose a component's appearance. The same name has the same meaning in every component. The numeric values that each value points to are in the "Style props specification" section of FOUNDATION.md.
 
 ### 4.1 What each axis means
 
