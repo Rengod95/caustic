@@ -35,9 +35,13 @@ export default defineEntry({
       'Content is a region labelled by its trigger.',
     ],
   },
+  parts: {
+    AccordionItem: 'One section: wraps a trigger and its content, keyed by the item value.',
+    AccordionTrigger: 'Header button with a trailing chevron; toggles the section and its aria-expanded state.',
+  },
   props: {
     chevron: 'AccordionTrigger prop. end = trailing chevron-down that turns 180 degrees; start = a chevron-right before the label that turns 90 degrees (the Disclosure look).',
-    title: 'Disclosure prop. The header text. Disclosure is one bare folding section: a ghost Accordion with a single item, the chevron before the title and a count after it (an export of the accordion folder).',
+    title: 'Disclosure prop. The header text. Disclosure is one bare folding section: a ghost Accordion with a single item, the chevron before the title and a count after it.',
     count: 'Disclosure prop. A count or short value after the title, tertiary plain text (not a badge).',
     open: 'Disclosure prop. Controlled open state; defaultOpen is the uncontrolled start and onOpenChange(open) the change. Disclosure also takes icon, size (xs sm md lg, default sm), tone, radius (default sm), disabled and children (the folded content, with the Collapse motion).',
     type: 'single keeps at most one item open; multiple allows any number.',
@@ -59,6 +63,6 @@ export default defineEntry({
     variant: 'flush = hairline rows; separated = one card per item on the surface with a hairline edge. solid, subtle, soft, outline and ghost (the common emphasis values, strongest first) = cards with the separated geometry: solid = the tone solid face with its on text (neutral is ink); subtle = the soft face plus a 1px inside tone edge; soft = the tone wash; outline = no face, a 1px tone edge; ghost = no face or edge, tone text only.',
     radius: 'Item corner radius (BlockRadius2: items are containers, so no full). Cards default to md; flush rows are none unless set.',
     shadow: 'Item elevation (2.0 height shadows). Default none: the hairline is the only depth cue. An elevation replaces the separated hairline (both are box-shadow).',
-    gap: 'Space between items (D8). auto keeps today’s spacing: 8 between cards, none between flush rows. A token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',
+    gap: 'Space between items. auto gives 8 between cards and none between flush rows. A token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',
   },
 });

@@ -47,14 +47,14 @@ export default defineEntry({
     disabled: 'Disables the dial.',
     variant: 'Face emphasis.',
     radius: 'Face radius. Unset keeps full.',
-    size: 'Dial 24 · 28 · 32 · 40 with an 8 · 8 · 10 · 14px needle.',
+    size: 'Dial sizes 24, 28, 32 and 40, with needles of 8, 8, 10 and 14px in the same order.',
   },
   events: {
     onValueChange: 'a drag or key changes the angle; the payload is an integer in 0–359',
     onValueCommit: 'the pointer is released or a key step ends',
   },
   variants: {
-    variant: 'The face: soft = neutral.well with the 1px border.default ring (own; in a tone, its tint); solid = an opaque surface (surface.base, or the tone soft); outline = a 1px tone border, no fill; ghost = no face, the needle alone.',
+    variant: 'The face: soft = neutral.well with the 1px border.default ring (with a tone, the tint of that tone); solid = an opaque surface (surface.base, or the tone soft); outline = a 1px tone border, no fill; ghost = no face, the needle alone.',
     radius: 'Face radius; default full (the circle).',
   },
 });

@@ -37,15 +37,15 @@ export default defineEntry({
   props: {
     variant: 'Track emphasis.',
     radius: 'Track radius. Unset keeps lg.',
-    size: 'Size of the items that set none of their own (IconButton and Button: 24 · 28 · 32 · 40) and the separator height (16 · 20 · 24 · 32).',
+    size: 'Size of the items that set none of their own (IconButton and Button: 24, 28, 32, 40) and the separator height (16, 20, 24, 32).',
     'aria-label': 'Names the group ("Align", "Edit").',
     children: 'IconButton and Button elements, with ButtonGroupSeparator between runs.',
   },
   events: {
-    onClick: 'an item is pressed (the click bubbles from the item to the group; the item handler is the consumer action)',
+    onClick: 'an item is pressed (the click bubbles from the item to the group; put the action in the item handler)',
   },
   variants: {
-    variant: 'The track: soft = neutral.track (own); solid = an opaque surface (surface.base); outline = a 1px border and no fill; ghost = no track. The items keep their own variant (ghost by default for IconButton).',
+    variant: 'The track: soft = neutral.track; solid = an opaque surface (surface.base); outline = a 1px border and no fill; ghost = no track. The items keep their own variant (ghost by default for IconButton).',
     radius: 'Track radius; default lg (the items keep md, concentric with the 2px padding).',
   },
 });

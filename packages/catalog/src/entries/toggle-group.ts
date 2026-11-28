@@ -32,9 +32,12 @@ export default defineEntry({
     labelRequired: true,
     notes: [
       'Root needs aria-label (e.g. "Text style"); every icon item needs aria-label.',
-      'multiple: items are buttons with aria-pressed. single: Radix gives items role="radio" with aria-checked; the specimen uses a radiogroup root, the Radix root stays role="group".',
+      'multiple: items are buttons with aria-pressed. single: items have role="radio" with aria-checked, and the root stays role="group".',
       'Roving tabindex: one tab stop for the whole group.',
     ],
+  },
+  parts: {
+    ToggleGroupItem: 'One icon toggle; give it a name with label or aria-label.',
   },
   props: {
     type: 'single keeps exactly one item on (never deselects); multiple lets any combination be on.',
@@ -52,7 +55,7 @@ export default defineEntry({
     onValueChange: 'an item is toggled (single: only when the selection changes to another item)',
   },
   variants: {
-    variant: 'Track: soft = inset fill with a border.subtle hairline (the specimen; was appearance filled); outline = transparent with a border.default hairline (was appearance outline); solid = neutral.track fill, no edge; ghost = no fill, no edge.',
-    radius: 'Track corner; xl is the own radius (the items keep md, track minus padding).',
+    variant: 'Track: soft = inset fill with a border.subtle hairline (the default); outline = transparent with a border.default hairline; solid = neutral.track fill, no edge; ghost = no fill, no edge.',
+    radius: 'Track corner; xl is the built-in radius (the items keep md, track minus padding).',
   },
 });

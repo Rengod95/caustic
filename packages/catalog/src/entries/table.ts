@@ -65,7 +65,7 @@ export default defineEntry({
     onPageChange: 'a page button, previous or next is activated',
   },
   variants: {
-    variant: 'Container face and matching header. outline = surface fill + 1px inset edge (border-subtle), raised header set off by a line (the specimen). subtle = bg-sunken fill + 1px inset edge, muted header with a line. soft = bg-sunken fill, no edge, header a darker tint of the fill, no line. ghost = no fill, no edge, header with no fill and a hairline only, so the grid sits on the page. A table is a layout component and has no tone.',
+    variant: 'Container face and matching header. outline = surface fill + 1px inset edge (border-subtle), raised header set off by a line (the default). subtle = bg-sunken fill + 1px inset edge, muted header with a line. soft = bg-sunken fill, no edge, header a darker tint of the fill, no line. ghost = no fill, no edge, header with no fill and a hairline only, so the grid sits on the page. A table is a layout component and has no tone.',
     radius: 'Container corner by radius token. md is the card corner.',
   },
 });

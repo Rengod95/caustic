@@ -28,7 +28,7 @@ export default defineEntry({
     labelRequired: true,
     notes: [
       'The actions are in the tab order even while faded out; they become fully visible on focus (focus-within), so keyboard users never meet an invisible control.',
-      'A hidden layer\'s name, detail and icon take disabled.text, which measures below 4.5:1 by design (owner, 2026-10-25: design over gate; waived in gateway designOverContrast). The row and its actions stay operable.',
+      'A hidden layer\'s name, detail and icon take disabled.text, which measures below 4.5:1 by design. The row and its actions stay operable.',
     ],
   },
   props: {
@@ -41,7 +41,7 @@ export default defineEntry({
     removeLabel: 'aria-label stem of the remove action (e.g. "Remove"); the suffix is appended. Required; no built-in default.',
     moveUpLabel: 'aria-label stem of the move-up action. Required whenever onMoveUp is given; no built-in default.',
     moveDownLabel: 'aria-label stem of the move-down action. Required whenever onMoveDown is given; no built-in default.',
-    onMoveUp: 'Shows a chevron-up IconButton xs before the visibility action (always in the tab order, visible with the other actions). Omit for the specimen look.',
+    onMoveUp: 'Shows a chevron-up IconButton xs before the visibility action (always in the tab order, visible with the other actions). Omit to hide it.',
     onMoveDown: 'Shows a chevron-down IconButton xs after the move-up action.',
     moveUpDisabled: 'The row is the first one: the move-up action is disabled (aria-disabled), not removed, so the actions do not shift.',
     moveDownDisabled: 'The row is the last one: the move-down action is disabled.',

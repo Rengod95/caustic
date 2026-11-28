@@ -31,7 +31,7 @@ export default defineEntry({
     notes: [
       'The × is a real button named "Remove <label>"; its icon is aria-hidden.',
       'Toggle chips expose aria-pressed; the on state is carried by aria-pressed and the leading check, not by fill alone.',
-      'Specimen targets are 20px (xs) to 32px (lg) high, and the xs × is 16px, below the 24px default; minHit is lowered to 16 to match.',
+      'Targets are 20px (xs) to 32px (lg) high, and the xs × is 16px, below the 24px default; minHit is lowered to 16 to match.',
     ],
   },
   props: {

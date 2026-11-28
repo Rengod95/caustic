@@ -24,7 +24,7 @@ export default defineEntry({
       'Status is carried by the text, never by colour alone.',
       'A tinted fill with its matching text token keeps 4.5:1 in both themes.',
       'The swatch is decorative (aria-hidden): the token name is the text. A swatch-only badge must sit next to text that names the token.',
-      'A graded result is in the text: "5.1 : 1" for a pass, "3.4 : 1 · large text" for a large-only pass, "2.9 : 1 · fails" for a failure; the tint is redundant. The lead pairs the tone solid with its on colour.',
+      'A graded result is in the text: "5.1 : 1" for a pass, "3.4 : 1, large text" for a large-only pass, "2.9 : 1, fails" for a failure; the tint is redundant. The lead pairs the tone solid with its on colour.',
     ],
   },
   props: {

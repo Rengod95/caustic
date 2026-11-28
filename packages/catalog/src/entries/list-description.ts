@@ -35,7 +35,7 @@ export default defineEntry({
   props: {
     variant: 'Surface emphasis.',
     radius: 'Surface radius; unset keeps md.',
-    size: 'Whole-row size: minimum height 32 · 36 · 44 · 52, inline padding 12 · 12 · 14 · 16, the padding above and below the separator 4 · 6 · 8 · 12 and type small (medium) · body · body · body (medium). The separator spacing grows with the row. Mono values keep mono.',
+    size: 'Whole-row size. Minimum height 32, 36, 44, 52. Inline padding 12, 12, 14, 16. Padding above and below the separator 4, 6, 8, 12. Type small (medium), body, body, body (medium). The separator spacing grows with the row. Mono values keep mono.',
     copyValue: 'ListDescriptionRow prop. Text to copy; adds the action column with a copy IconButton xs (aria-label "Copy <term>").',
     term: 'ListDescriptionRow prop. The label.',
     children: 'ListDescriptionRow prop. The value content.',
@@ -47,8 +47,8 @@ export default defineEntry({
     onCopy: 'the copy button is activated; the argument is copyValue. The component also writes it to the clipboard when the API is available (ListDescriptionRow prop)',
   },
   variants: {
-    variant: 'Surface emphasis, strongest first (D8 2-1). outline (default) = the List surface: surface fill with a border-subtle hairline; subtle = soft face with a 1px inside border; soft = soft face (surface-muted), no edge; solid = surface, no edge; ghost = no fill or edge (the row dividers stay). The component has no tone.',
-    radius: 'Corner radius of the surface (BlockRadius2: a container takes no full corner, D8). Unset keeps md, as List.',
-    termWidth: 'Width of the term column (one-off axis, not in the D8 table yet; owner to confirm the name). auto = 140 (size-list-term); sm 96, md 128, lg 160, built from space tokens. Below 480px the term still sits on its own line.',
+    variant: 'Surface emphasis, strongest first. outline (default) = the List surface: surface fill with a border-subtle hairline; subtle = soft face with a 1px inside border; soft = soft face (surface-muted), no edge; solid = surface, no edge; ghost = no fill or edge (the row dividers stay). The component has no tone.',
+    radius: 'Corner radius of the surface. A container takes no full corner. Unset keeps md, as List.',
+    termWidth: 'Width of the term column. auto = 140 (size-list-term); sm 96, md 128, lg 160, built from space tokens. Below 480px the term still sits on its own line.',
   },
 });

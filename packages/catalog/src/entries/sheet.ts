@@ -29,7 +29,7 @@ export default defineEntry({
   a11y: {
     labelRequired: true,
     notes: [
-      'Title is always rendered. The grabber is decorative; it is not a drag handle in this version.',
+      'Title is always rendered. The grabber is decorative and does not drag.',
       'Focus returns to the trigger on close.',
     ],
   },
@@ -49,7 +49,7 @@ export default defineEntry({
     closeLabel: 'aria-label of the close button.',
     footer: 'Footer content, usually buttons.',
     children: 'Body content.',
-    inline: 'Render the surface open, in place, without portal or overlay, positioned absolutely inside the nearest positioned ancestor (right: 56% of it wide). For docs and specimens.',
+    inline: 'Render the surface open, in place, without portal or overlay, positioned absolutely inside the nearest positioned ancestor (right: 56% of it wide).',
   },
   events: {
     onOpenChange: 'Escape, the close control, the overlay or a footer action closes it',

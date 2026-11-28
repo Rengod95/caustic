@@ -34,7 +34,7 @@ export default defineEntry({
   props: {
     variant: 'Button emphasis (Pagination passes it to every button). ghost (default) = no fill until hover; soft = neutral.track; outline = a 1px border; solid = ink. The current page keeps the thumb; disabled drops to bare disabled text.',
     radius: 'Corner radius of every button by radius token. Default md. The root is a bare row.',
-    size: 'Button height, minimum width and type: xs 22 / ui-xs · sm 24 / ui-sm · md 28 / ui · lg 36 / ui-md.',
+    size: 'Button height, minimum width and type: xs 22 / ui-xs, sm 24 / ui-sm, md 28 / ui, lg 36 / ui-md.',
     value: 'Controlled current page, 1-based.',
     defaultValue: 'Uncontrolled initial page.',
     pageCount: 'Total pages.',
@@ -47,6 +47,6 @@ export default defineEntry({
   variants: {
     variant: 'Button emphasis (Pagination passes it to every button). ghost (default) = no fill until hover; soft = neutral.track; outline = a 1px border; solid = ink. The current page keeps the thumb; disabled drops to bare disabled text.',
     radius: 'Corner radius of every button by radius token. Default md. The root is a bare row.',
-    stepLabel: 'Prev and Next (owner 2026-10-28, proposal A as an option): text = chevron and word; icon = the chevron alone in a square button the height of the page buttons. The aria-labels stay.',
+    stepLabel: 'Prev and Next. text = chevron and word; icon = the chevron alone in a square button the height of the page buttons. The aria-labels stay.',
   },
 });

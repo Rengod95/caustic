@@ -38,7 +38,7 @@ export default defineEntry({
     variant: 'Panel emphasis. solid (default) = raised fill with the shadow; subtle = the tone wash with a 1px inside edge in the tone; soft = the tone wash (the arrow follows); outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating panel is never see-through).',
     radius: 'Corner radius of the panel.',
     shadow: 'Elevation of the panel. Default md; a ghost panel defaults to none.',
-    size: 'Width and inset: xs 240 with 10px padding and small type · sm 240 with 14px padding · md 280 with 14px padding · lg 320 with 20px padding. Max 100% of the container.',
+    size: 'Width and inset. xs: 240 wide, 10px padding, small type. sm: 240 wide, 14px padding. md: 280 wide, 14px padding. lg: 320 wide, 20px padding. Maximum width is 100% of the container.',
     open: 'Controlled open state.',
     defaultOpen: 'Uncontrolled initial state.',
     anchor: 'The element the panel hangs from (rendered with asChild).',
@@ -48,7 +48,7 @@ export default defineEntry({
     showClose: 'Close button at the end of the header (click and inline panels).',
     closeLabel: 'aria-label of the close button; the button renders only when it is given.',
     arrow: 'Show the pointer arrow. Off by default: a panel floats clear of its anchor.',
-    inline: 'Render the surface in place, open, in normal flow directly after the anchor (10px below it when the parent is a stack), without portal or positioning. For docs and specimens.',
+    inline: 'Render the surface in place, open, in normal flow directly after the anchor (10px below it when the parent is a stack), without portal or positioning.',
   },
   events: {
     onOpenChange: 'the anchor opens it; Escape or an outside press closes it',

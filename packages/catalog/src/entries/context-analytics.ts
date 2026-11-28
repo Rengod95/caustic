@@ -36,6 +36,9 @@ export default defineEntry({
       'Data marks use the category family only (category-blue for the output share and the scene series, fill.pressed for the column and Free); no status tone is used for data, and no accent.',
     ],
   },
+  parts: {
+    ContextAnalyticsSegment: 'One share of the context, coloured by its series.',
+  },
   props: {
     variant: 'The round columns. solid = ink; subtle = the track with a 1px border edge; soft (default) = the track; outline = a 1px border hairline, no fill; ghost = no column, only the output share. The selected ring replaces the hairline.',
     radius: 'Corner radius of the round columns (the output share inherits it). Default sm.',

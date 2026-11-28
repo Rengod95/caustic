@@ -38,12 +38,15 @@ export default defineEntry({
       'Under selection tint the chosen face is a tone wash with a 1px edge, not an inversion: aria-checked and the indicator carry the state.',
     ],
   },
+  parts: {
+    ChoiceGroupItem: 'One option. Reads as a radio in single selection and as a checkbox in multiple selection.',
+  },
   props: {
     type: 'single = a radiogroup (one value); multiple = a group of checkboxes (a list of values).',
     value: 'Controlled value: a string (single) or a list (multiple). On ChoiceGroupItem: the identity of the option.',
     defaultValue: 'Uncontrolled initial value(s).',
     disabled: 'Disables every item (on ChoiceGroupItem: that item). Disabled is a colour, not opacity.',
-    columns: 'Equal columns; auto = the layout\'s own (answer 1, card auto-fit). Not a D8 axis yet: it stays a plain prop until the D8 table takes it.',
+    columns: 'Equal columns; auto = the layout\'s own (answer 1, card auto-fit).',
     selection: 'How the chosen item is marked: invert (ink face, paper text) or tint (a tone wash and a stronger edge, text unchanged). See the selection variant.',
     question: 'Labels the group (aria-labelledby) and renders above the items in the voice serif.',
     children: 'ChoiceGroupItem items.',
@@ -58,10 +61,10 @@ export default defineEntry({
   },
   variants: {
     layout: 'The item layout: answer (the default: rows of an indicator, a label and a hint under a question) or card (whole-card options with a title, description and price). Equal tiles are the separate ChoiceTiles component.',
-    variant: 'The item face (D8 2-1). outline (default): no face, a 1px border edge. subtle: the soft face plus a 1px inside edge (border). soft: the surface-muted face, no edge. solid: the raised face (neutral). ghost: no face and no edge until hover. Every variant inverts when chosen. Hover is the fill-hover overlay.',
+    variant: 'The item face. outline (default): no face, a 1px border edge. subtle: the soft face plus a 1px inside edge (border). soft: the surface-muted face, no edge. solid: the raised face (neutral). ghost: no face and no edge until hover. Every variant inverts when chosen. Hover is the fill-hover overlay.',
     radius: 'Corner radius of every item by radius token (composite: no full).',
     size: 'card: padding and title, xs 8px / ui-sm, sm 10px / ui-dense, md 14px / ui-md, lg 20px / title-sm. answer: padding and type, xs 6px / caption, sm 8px / small, md 10px / body, lg 12px / body.',
-    gap: 'Space between items (D8). auto keeps the gap of the layout (card 10, answer 6); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',
+    gap: 'Space between items. auto keeps the gap of the layout (card 10, answer 6); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',
     selection: 'How the chosen item is marked. invert (default): an ink face with paper text, and the indicator inverts with it. tint: no inversion; the chosen item takes the tone wash (neutral: fill-selected) with its text unchanged and a 1px inside edge one step stronger than the resting edge (neutral: border-strong; a tone: its edge). A neutral indicator is an ink disc with a paper dot. Disabled items drop the marking under both values.',
   },
 });

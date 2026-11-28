@@ -12,7 +12,7 @@ export default defineEntry({
     { id: 'button-group', when: 'a few attached buttons belong inline with other content' },
   ],
   guidance: [
-    'lg suits the main tool capsule, md the canvas option toggles, sm a contextual bar above a selection.',
+    'Use lg for the main tool capsule, md for canvas option toggles, and sm for a contextual bar above a selection.',
     'Use orientation="vertical" for a dock along the canvas edge; keep the zoom NumberStepper in horizontal bars.',
   ],
   category: 'canvas',
@@ -42,10 +42,10 @@ export default defineEntry({
   },
   props: {
     label: 'Accessible name of the toolbar, rendered as aria-label ("Canvas tools").',
-    variant: 'Common prop. Emphasis of the capsule (see variants).',
-    radius: 'Common prop. Corner radius of the capsule.',
-    shadow: 'Common prop. Elevation of the capsule. Unset is md, or none for a ghost.',
-    size: 'Common prop. Item size 34, 30, 28, 24 (lg, md, sm, xs); capsule padding 4 (2 at xs); icon 16, 14, 14, 12.',
+    variant: 'Emphasis of the capsule (see variants).',
+    radius: 'Corner radius of the capsule.',
+    shadow: 'Elevation of the capsule. Unset is md, or none for a ghost.',
+    size: 'Item size 34, 30, 28, 24 (lg, md, sm, xs); capsule padding 4 (2 at xs); icon 16, 14, 14, 12.',
     orientation: 'Layout axis, arrow-key axis and aria-orientation of the toolbar; groups and the separator follow it.',
     pressed: 'FloatingBarItem prop. A toggle that is on (Show grid): aria-pressed, inverted to ink (surface-inverse, text-inverse).',
     active: 'FloatingBarItem prop. The current tool (Move): aria-pressed, fill-selected with primary text. A location, not a selection. A tool is active or not; a toggle is pressed or not.',
@@ -60,9 +60,9 @@ export default defineEntry({
     onPressedChange: 'FloatingBarItem prop: a toggle item is activated; the argument is the new on state',
   },
   variants: {
-    variant: 'Emphasis of the capsule, strongest first (D8). solid = raised fill (surface-raised) with the height shadow, the default. subtle = the soft face (surface-muted) with a 1px inside edge (border). soft = the soft face. outline = raised fill with a 1px edge (border). ghost = transparent with no shadow, so the items float on the canvas. A toolbar ghost draws no raised fill, unlike the popover ghost, because its items must float.',
-    radius: 'Corner radius of the capsule (BlockRadius2; a bar is a container, so no full). md is the 14px toolbar corner, the default. The items keep their own corner (10).',
-    shadow: 'Elevation of the capsule (D8, floating; FOUNDATION 깊이). Unset is md; a ghost bar is none unless a shadow is set.',
-    orientation: 'Main axis of the capsule (D8 orientation). horizontal = a row (the specimen). vertical = a column for a tool dock: items, groups and separators stack top to bottom and the arrow keys follow the axis.',
+    variant: 'Emphasis of the capsule, strongest first. solid = raised fill (surface-raised) with the height shadow, the default. subtle = the soft face (surface-muted) with a 1px inside edge (border). soft = the soft face. outline = raised fill with a 1px edge (border). ghost = transparent with no shadow, so the items float on the canvas. A toolbar ghost draws no raised fill, unlike the popover ghost, because its items must float.',
+    radius: 'Corner radius of the capsule. A bar is a container, so full is not offered. md is the 14px toolbar corner, the default. The items keep their own corner (10).',
+    shadow: 'Elevation of the capsule. Unset is md; a ghost bar is none unless a shadow is set.',
+    orientation: 'Main axis of the capsule. horizontal = a row (the default). vertical = a column for a tool dock: items, groups and separators stack top to bottom and the arrow keys follow the axis.',
   },
 });
