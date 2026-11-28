@@ -51,7 +51,7 @@ async function launchBrowser(): Promise<Browser> {
 
 export async function startHarness(): Promise<Harness> {
   // Per process: parallel test files must not share one optimiser cache.
-  const cacheDir = mkdtempSync(join(tmpdir(), 'fresnel-react-vite-'));
+  const cacheDir = mkdtempSync(join(tmpdir(), 'caustic-react-vite-'));
   const server = await createServer({
     configFile: false,
     root: harnessDir,

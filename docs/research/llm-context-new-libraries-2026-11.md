@@ -131,7 +131,7 @@ N13. **Agent-readiness scoring of the docs site** (AFDocs, Mintlify and Fern sco
 N14. **Tools return commands, not source** (Untitled, shadcn.io `get_install_command`): the MCP never writes files, and the agent runs the CLI.
 N15. **Generation as a service** (21st `generate` / `iterate_generation`, shadcn/studio /cui, Acebuilder). The library generates UI, and the agent consumes it.
 
-Patterns not worth copying for Caustic: variants per language and styling (Caustic is TS + Tailwind 4 only), license-gated hosted MCPs, registry health ranking, hosted generation (N15), and Open-in-X links (N2), because Fresnel is a local desktop app and such links send project context to third parties.
+Patterns not worth copying for Caustic: variants per language and styling (Caustic is TS + Tailwind 4 only), license-gated hosted MCPs, registry health ranking, hosted generation (N15), and Open-in-X links (N2), because such links send project context to third parties.
 
 ## 4. What this means for Caustic (merged with the first file's options)
 
@@ -141,7 +141,7 @@ Numbers 1-11 refer to the first file. New options start at 12.
 
 ### New options
 12. **`caustic prompt <id|recipe> [--target claude|codex|generic]`**: an integration prompt in the Aceternity shape, adapted to an npm package instead of copied source. Sections: Goal; Import (`@caustic/react`, peer setup); Use (API slice from `show --depth api`, one example, `pairs` and `consider`); Rules (tokens only, composition rules from the spec, "token classes are the design, do not substitute literals"); Check (run `caustic check <files>`, no console errors, light and dark, reduced motion, list every deviation and why). For a recipe it emits regions, roles and suggested components. Add a "Copy prompt" button on the docs component pages that calls the same generator. Effort S (data already exists; it is a template over `show`). Value high: it works with agents that have no shell or MCP, and it makes the agent report deviations. Follows N1.
-13. **`caustic plan "<brief>"`, also as MCP tool `caustic_plan`**: a free-text brief becomes a recipe match, regions by placement, the components per region from `find` with their `consider` alternatives, imports, and the token groups to use, all in one call. Effort M (it combines existing find + recipes; ranking needs tests). Value high for Fresnel screens. Follows N6 (shadcn.io `plan_page`) and ADS `ads_plan`.
+13. **`caustic plan "<brief>"`, also as MCP tool `caustic_plan`**: a free-text brief becomes a recipe match, regions by placement, the components per region from `find` with their `consider` alternatives, imports, and the token groups to use, all in one call. Effort M (it combines existing find + recipes; ranking needs tests). Value high for agent-built screens. Follows N6 (shadcn.io `plan_page`) and ADS `ads_plan`.
 14. **Markdown delivery upgrades, folded into options 2 and 11**: serve `.md` twins and answer `Accept: text/markdown` on the docs site. Put a short hidden-but-accessible llms.txt directive on every page. Keep llms.txt under 50k and split it as Chakra and HeroUI do. Add a `## Optional` section. Gate the docs site with `npx afdocs` in the docs build (not in the Caustic gate). Effort S on top of option 2. Value medium-high. Follows N3, N13.
 15. **Skill freshness and discovery, folded into options 3 and 5**: publish `/.well-known/agent-skills/index.json` (schema 0.2.0, `digest: sha256`) from the docs site. Have `caustic info` / `doctor` compare the digest of the installed `.claude/skills/caustic` against the CLI's bundled copy and print "skill out of date, run `caustic init`". Effort S. Value medium (version skew between skill and catalog is a real risk once both evolve). Follows N4, NVIDIA `/doctor`.
 16. **Setup writer, which strengthens option 5**: `caustic init --client claude|codex|cursor` writes the skill, an AGENTS.md / CLAUDE.md block (the Cult UI-style rules in Caustic terms: never rebuild a component that exists, run `find` before writing UI, `check` before finishing, tokens only), and the MCP config once option 1 exists. It also has `--check` / `--dry-run` like `antd setup`. Effort S. Value medium-high. Follows N10.
@@ -170,7 +170,7 @@ Numbers 1-11 refer to the first file. New options start at 12.
 | 13 | 10: eval harness (add a metric: deviations reported by the prompt vs `check` errors) | L | high for decisions | start with 20 briefs |
 | 14 | 7, 8, 9, 22 | S-L | low now | unchanged from the first file |
 
-Suggested order: ranks 1-4 together (all S, mostly generated from catalog.json, no new data), then 5 and 6 together (the MCP exposes plan and prompt), then 7 and 8. Do not adopt N2 (Open-in-X links) or N15 (hosted generation) for Fresnel.
+Suggested order: ranks 1-4 together (all S, mostly generated from catalog.json, no new data), then 5 and 6 together (the MCP exposes plan and prompt), then 7 and 8. Do not adopt N2 (Open-in-X links) or N15 (hosted generation).
 
 ## 5. Gaps in this research
 - I could not read the exact text of 21st's "Copy prompt" (it requires an account) or React Bits' "Copy configured code".
