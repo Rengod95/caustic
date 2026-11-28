@@ -1,6 +1,6 @@
-import { defineRecipe } from '../schema.ts';
+import { defineRecipe, type RecipeInput } from '../schema.ts';
 
-export default defineRecipe({
+const recipe: RecipeInput = defineRecipe({
   id: 'design-editor',
   title: 'Design editor',
   intent: 'A canvas design tool: titlebar, pages and layers, the canvas with its marks and floating tools, and an inspector.',
@@ -43,3 +43,4 @@ export default defineRecipe({
     'One primary action in the titlebar (Share); the rest of the chrome stays neutral.',
   ],
 });
+export default recipe;

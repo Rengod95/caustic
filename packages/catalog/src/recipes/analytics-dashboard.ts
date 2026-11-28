@@ -1,6 +1,6 @@
-import { defineRecipe } from '../schema.ts';
+import { defineRecipe, type RecipeInput } from '../schema.ts';
 
-export default defineRecipe({
+const recipe: RecipeInput = defineRecipe({
   id: 'analytics-dashboard',
   title: 'Analytics dashboard',
   intent: 'An admin analytics page: filters, headline metrics, charts, a sortable account table and an activity feed.',
@@ -55,3 +55,4 @@ export default defineRecipe({
     'Show loading with Skeleton in the final layout, not a spinner over the page.',
   ],
 });
+export default recipe;

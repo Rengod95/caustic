@@ -95,7 +95,7 @@ export function componentChecks(c: CatalogComponent): string[] {
   return out;
 }
 
-export function componentMd(catalog: Catalog, c: CatalogComponent, maxExamples = MAX_EXAMPLES): string {
+export function componentMd(catalog: Catalog, c: CatalogComponent, maxExamples: number = MAX_EXAMPLES): string {
   const L: string[] = [`# ${c.name}`, '', `> ${c.intent}`, ''];
   L.push(`- Import: ${code(c.import)}`);
   L.push(`- Copy the source instead: ${code(`caustic add ${c.id}`)}`);

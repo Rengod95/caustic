@@ -1,6 +1,6 @@
-import { defineRecipe } from '../schema.ts';
+import { defineRecipe, type RecipeInput } from '../schema.ts';
 
-export default defineRecipe({
+const recipe: RecipeInput = defineRecipe({
   id: 'theme-editor',
   title: 'Theme and token editor',
   intent: 'Pick a theme, inspect how tokens resolve, edit colours and bindings, and review the change.',
@@ -35,3 +35,4 @@ export default defineRecipe({
     'ColorPicker is the popover a ColorWell opens; reach for the well first, not an inline picker.',
   ],
 });
+export default recipe;
