@@ -1,15 +1,15 @@
 ---
 name: caustic
-version: 1.1.0
+version: 1.2.0
 description: "Use when building or editing UI with the Caustic design system (@caustic/react): app screens, agent sessions, design editors, dashboards, settings, forms, or design mockups. Finds the right Caustic components for each region with the `caustic` CLI, expands their API only as needed, styles with Caustic tokens, and checks the result with `caustic check`. Not for UI that does not use Caustic."
 ---
 
-Caustic is a React component library and token set for agent-first design tools: calm neutral chrome, one accent,
-solid floating layers, and a spectrum of light that only ever means "the agent". This skill gets you from a brief to a
+Caustic is a React component library and token set for agent-first design tools: calm neutral chrome, ink first,
+solid floating layers, and a light effect that only ever means "the agent". This skill gets you from a brief to a
 screen built from the right Caustic components, without reading the whole library.
 
 You never need the Caustic source. Everything you need comes from the `caustic` CLI (package `@caustic/cli`; run it as
-`npx caustic` when it is not on PATH) and the references next to this file.
+`npx @caustic/cli` when it is not on PATH) and the references next to this file.
 
 ## When to use it
 
@@ -46,7 +46,7 @@ Read a reference only when the step below sends you to it.
    → [reference/tokens.md](reference/tokens.md)
 5. **Check.** `caustic check <files…>`. Fix every error; read each warning and fix it or say why it stays. Each
    finding names its rule and a fix. → [reference/check.md](reference/check.md)
-6. **Critique.** One short pass against the Caustic principles: hierarchy, density, one accent, depth, agent light,
+6. **Critique.** One short pass against the Caustic principles: hierarchy, density, ink first, depth, agent light,
    focus. Fix what it finds, then run `caustic check` again. → [reference/critique.md](reference/critique.md)
 
 Keep the loop small: route and expand only what the current region needs, and check before you critique.
@@ -66,7 +66,8 @@ Keep the loop small: route and expand only what the current region needs, and ch
 | `caustic tokens --values [group]` | Semantic colors with light and dark values and where to use each | [tokens](reference/tokens.md) |
 | `caustic prompt <id\|recipe>` | A ready prompt: install paths, fit rules, what not to change, checks and the source | this file |
 | `caustic plan "<requirement>" [--json]` | A screen composition: matched recipe, regions with components and roles, install commands, prompts to run | this file |
-| `caustic mcp` | The same lookups as a local MCP server on stdio (list, find, info, prompt, tokens, check, plan) | this file |
+| `npx -y -p @caustic/cli -p @modelcontextprotocol/sdk caustic mcp` | The same lookups as a local MCP server on stdio (list, find, info, prompt, tokens, check, plan) | this file |
+| `caustic add <id…> \| recipe-<id>`, `caustic diff`, `caustic update` | Copy components (or a whole screen recipe) from the registry into the app, compare your copies, bring them up to date. Needs `caustic.json` from `caustic init` | this file |
 | `caustic init --client claude\|agents\|cursor [--dry-run]` | Writes a marked Caustic block into CLAUDE.md, AGENTS.md or `.cursor/rules/caustic.mdc` | this file |
 | `caustic check <files…> [--json] [--rules a,b]` | Static check of your code against tokens and component APIs | [check](reference/check.md) |
 
@@ -99,7 +100,7 @@ Some layouts are where every generator lands. They are defaults to question, not
 - A grid of same-size cards with an icon, a heading and a line of text as the page structure.
 - A big number with a small label as the hero of every section (a big number belongs where it really matters).
 - A modal for a task that needs neither interruption nor protected focus; prefer inline or a side panel.
-- An accent fill on several buttons in one region.
+- A solid fill on several buttons in one region.
 
 If the brief asks for one of these, build it and keep it. If it does not, pick deliberately.
 

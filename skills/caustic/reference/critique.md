@@ -9,7 +9,7 @@ For each question, note one line: pass, or what you changed. Do not score.
 ## 1. Hierarchy
 
 - Can you name the one thing each region is for, and is it the most visible thing there?
-- Type does the ranking: one title per region (`text-title-*`), body in `text-ui` or `text-body`, support text in
+- Type does the ranking: one title per region (`text-title-sm`, `text-title`, `text-title-lg`), body in `text-body`, support text in
   `text-text-secondary`, meta in `text-text-tertiary`. Emphasis comes from weight and size, not colour.
 - Headers carry their own weight. A small label above every heading, or numbered sections, is a default to drop
   unless the sequence matters.
@@ -23,27 +23,29 @@ For each question, note one line: pass, or what you changed. Do not score.
 - No container without a reason. A section with a `SectionHeader` and plain content often reads better than the same
   content wrapped in a card. Never a card inside a card.
 
-## 3. One accent
+## 3. Ink first, one primary action
 
-- Count accent fills per region. More than one confirming accent action is a finding.
+- Count solid fills per region. More than one confirming action is a finding.
 - Primary actions are ink (the default `Button`); secondary is `variant="outline"`, quiet is `variant="ghost"`.
-- The accent is also selection, focus, links and toggles. If an accent fill is decoration, remove it.
-- Status colours (success, warning, danger, info) appear only where they mean status.
+- Emphasis is ink, not a hue. If a colour fill is decoration, remove it.
+- Status colours (success, warning, danger, info) appear only where they mean status, and `tone` is used only on the
+  components that have it (see [composition.md](composition.md#the-style-props)).
 
 ## 4. Depth
 
-- Resting things (cards, lists, inputs, sections) are solid with one 1px hairline, no shadow.
+- Resting things (cards, lists, inputs, sections) are solid with one 1px edge line (`shadow-edge`), no elevation.
 - Floating things (toolbars, popovers, menus, toasts, sheets, floating panels) are solid with one elevation shadow.
-- No surface has both a hairline and a shadow. No translucency, no `backdrop-blur`, no glow.
+- No surface has both an edge line and a shadow. No translucency, no `backdrop-blur`, no glow.
+- A `shadow` prop is set only on components that have one; a control or an editor never floats.
 - Corners are concentric: an inner radius is never larger than its container's.
 
 ## 5. Agent light
 
-- The spectrum, the orb, the shimmer, `tone="agent"` and agent colours appear only where the agent is present,
-  working, or left provenance. Find each one and name the agent fact it marks; remove any that marks nothing.
-- The agent has a voice: its prose is in the serif (`Message`, `Thinking` handle this). Interface text and people
-  stay in the sans; machine values in mono.
-- On the canvas the human selection is accent with square handles; do not reuse it for marks the agent draws.
+- The agent light (`agent-rim`, the orb, the shimmer, the spectrum utilities) appears only where the agent is present,
+  working, or waiting. Find each one and name the agent fact it marks; remove any that marks nothing.
+- Everything readable is one sans family (`Message` and `Thinking` set agent replies in the `prose` style). Mono is
+  only for real code: a diff, a copy line, inline code, a command line.
+- On the canvas the human selection has square handles; do not reuse it for marks the agent draws.
 - Approvals and questions from the agent use `agent.request` components in the flow, not a generic modal.
 
 ## 6. Focus and access
@@ -52,7 +54,7 @@ For each question, note one line: pass, or what you changed. Do not score.
   draw their own focus; custom focusable elements use `focus-ring` or, for a text field box, `focus-field`.
 - Every icon-only control and every unnamed list, tree or slider has a label.
 - Text is never below 11px; pointer targets are at least 24 × 24.
-- Motion has a job: feedback is quick, movement springs, only agent signatures loop, and reduced motion stops them.
+- Motion has a job: feedback is quick, movement springs, only the agent mark and loading indicators loop, and reduced motion stops them.
 
 ## 7. Coverage
 
