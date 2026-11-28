@@ -1,5 +1,5 @@
 import { FileText, Frame, ShieldCheck } from '../../icons/index.ts';
-import { defineFixture, without } from '../../lib/fixture.ts';
+import { defineFixture } from '../../lib/fixture.ts';
 import { Chip } from '../chip/chip.tsx';
 import { Composer, ComposerChip, ComposerImage } from './composer.tsx';
 
@@ -27,7 +27,7 @@ export default defineFixture({
   id: 'composer',
   render: props => (
     <div className="w-600 max-w-full">
-      <Composer {...labels} context={context} actions={actions} controls={controls} defaultValue={text} onAttach={noop} {...without(props, 'onRemove')} />
+      <Composer {...labels} context={context} actions={actions} controls={controls} defaultValue={text} onAttach={noop} {...props} />
     </div>
   ),
   examples: {

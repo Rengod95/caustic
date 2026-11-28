@@ -817,11 +817,11 @@ function deriveComponent(id: string, entry: CatalogEntry, api: Map<string, Expor
   // export last so that it wins.
   const isEvent = (p: RawProp) => p.payload !== undefined && /^on[A-Z]/.test(p.name);
   const eventNote = (p: RawProp) => noteOf(entry.events, p.name);
-  const events: Record<string, { payload: string; when: string }> = {};
-  for (const [, { props: raw }] of [...api.entries()].sort(([a], [b]) => Number(a === name) - Number(b === name))) {
+  const events: Record<string, { payload: string; when: string; owner: string }> = {};
+  for (const [exp, { props: raw }] of [...api.entries()].sort(([a], [b]) => Number(a === name) - Number(b === name))) {
     for (const p of raw) {
       if (!isEvent(p) || (p.html && eventNote(p) === undefined)) continue;
-      events[p.name] = { payload: p.payload ?? '', when: eventNote(p) ?? '' };
+      events[p.name] = { payload: p.payload ?? '', when: eventNote(p) ?? '', owner: exp === name ? 'root' : exp };
     }
   }
 
@@ -858,9 +858,27 @@ function deriveComponent(id: string, entry: CatalogEntry, api: Map<string, Expor
     [...new Set([...axes.keys(), ...allAxes.keys()])].filter(axis => axis !== 'size').flatMap((axis): [string, CatalogComponent['variants'][string]][] => {
       const a = axisOf(axis);
       const note = noteOf(entry.variants, axis);
-      return a ? [[axis, { ...a, ...(note !== undefined ? { description: note } : {}) }]] : [];
+      return a ? [[axis, { ...a, ...(note !== undefined ? { description: note } : {}), owner: 'root' }]] : [];
     }),
   );
+  // An axis only a part applies (its own cva and a literal-union prop): listed with that part as owner. A name the root
+  // already has stays the root's.
+  for (const [exp, a] of api) {
+    if (exp === name) continue;
+    for (const [axis, spec] of a.axes) {
+      if (axis === 'size' || Object.hasOwn(variants, axis)) continue;
+      const prop = a.props.find(p => p.name === axis && !p.html);
+      if (!prop?.values?.length) continue;
+      const d = prop.defaultValue !== undefined ? prop.defaultValue : spec.default;
+      const note = noteOf(entry.variants, axis);
+      variants[axis] = {
+        values: prop.values,
+        ...(typeof d === 'string' || typeof d === 'number' || typeof d === 'boolean' ? { default: String(d) } : {}),
+        ...(note !== undefined ? { description: note } : {}),
+        owner: exp,
+      };
+    }
+  }
   const size = [...axes.keys(), ...allAxes.keys()].includes('size') ? axisOf('size') : undefined;
   const el = slots.find(s => s.slot === 'root')?.el ?? slots[0]?.el ?? 'any';
   const importNames = [name, ...parts.map(p => p.name)];

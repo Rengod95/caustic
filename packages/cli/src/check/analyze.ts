@@ -383,7 +383,7 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
     if (Object.keys(props).length) {
       const el = (part as (CatalogPart & { el?: string }) | undefined)?.el ?? (comp as CatalogComponent & { el?: string }).el;
       const html = htmlAttributes(el);
-      const known = new Set([...Object.keys(props), ...Object.keys(comp.events ?? {}), ...(perExport ? [] : [...Object.keys(comp.variants ?? {}), ...(comp.sizes ? ['size'] : [])])]);
+      const known = new Set([...Object.keys(props), ...Object.keys(comp.events ?? {}), ...(perExport ? [] : [...Object.entries(comp.variants ?? {}).filter(([, v]) => v.owner === 'root').map(([k]) => k), ...(comp.sizes ? ['size'] : [])])]);
       for (const a of attrsOf(o)) {
         if (!ts.isJsxAttribute(a) || ts.isJsxNamespacedName(a.name)) continue;
         const name = a.name.text;

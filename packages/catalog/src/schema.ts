@@ -72,12 +72,14 @@ export type CatalogComponent = Omit<CatalogEntry, 'parts' | 'props' | 'events' |
   /** Every prop each component export accepts, read from its Props type (HTML and React props left out), keyed by
    *  export name. Description comes from the entry note, default from the destructuring default or cva default. */
   exportProps: Record<string, Record<string, CatalogProp>>;
-  variants: Record<string, { values: string[]; default?: string; description?: string }>;
+  /** `owner`: 'root' when the main export takes the axis, else the part export whose props and cva declare it. */
+  variants: Record<string, { values: string[]; default?: string; description?: string; owner: string }>;
   sizes?: { values: string[]; default?: string };
   parts: CatalogPart[];
   /** Every data-slot found in the component's source files, in source order. */
   slots: CatalogSlot[];
-  events: Record<string, { payload: string; when: string }>;
+  /** `owner`: 'root' when the main export declares the event, else the part export that does. */
+  events: Record<string, { payload: string; when: string; owner: string }>;
   keyboard: Record<string, string>;
   pointer: string[];
   a11y: { labelRequired: boolean; notes: string[] };

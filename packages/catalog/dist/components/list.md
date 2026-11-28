@@ -33,6 +33,9 @@ The default value is marked with *.
 - `dividers`: true*, false.
 - `reorder`: true, false*.
 
+On `ListRow`:
+- `tint`: coral, iris*, mint, amber, slate.
+
 ## Props of `List`
 
 - `announce`: `((event: ListReorderAnnouncement) => string) | ((event: ListReorderAnnouncement) => string)`. List prop, required when reorderable. Builds the text of the polite live region from { type: "picked" | "moved" | "dropped" | "cancelled"; title; position; size } (position is 1-based; for "cancelled" the original position). No built-in default.
@@ -57,12 +60,16 @@ The default value is marked with *.
 
 ## Events
 
-- `onAction({ id: string; })`: a row action is activated (ListRow prop); a swipe row closes afterwards
 - `onClick(MouseEvent<HTMLDivElement, MouseEvent>)`: the row trigger is activated by pointer, Enter or Space (ListRow prop)
-- `onOpenChange(boolean)`: swipe actions: the row opens or closes by swipe, tap, Escape, outside press or focus entering the tray (ListRow prop)
-- `onAdd(MouseEvent<HTMLButtonElement, MouseEvent>)`: the add row is activated (ListAddRow prop)
 - `onReorder(ListReorderEvent)`: a row is dropped at a new position, by pointer or keyboard (List prop). from and to are zero-based; order is the full new order. Not called for a drop in place or a cancel.
 - `onValueChange(string | string[])`: the selection changes (List prop): single mode reports the chosen value, multiple mode the full new array in row order
+
+On `ListRow`:
+- `onAction({ id: string; })`: a row action is activated (ListRow prop); a swipe row closes afterwards
+- `onOpenChange(boolean)`: swipe actions: the row opens or closes by swipe, tap, Escape, outside press or focus entering the tray (ListRow prop)
+
+On `ListAddRow`:
+- `onAdd(MouseEvent<HTMLButtonElement, MouseEvent>)`: the add row is activated (ListAddRow prop)
 
 ## Parts
 

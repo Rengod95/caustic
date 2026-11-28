@@ -36,6 +36,7 @@ The default value is marked with *.
 
 ## Events
 
+On `BreadcrumbEllipsis`:
 - `onPressedChange(boolean)`: 
 
 ## Parts

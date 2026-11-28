@@ -21,6 +21,13 @@
 - Use [alert](alert.md) instead when there is a single message rather than a list of findings.
 - If nothing here fits your situation, see [When no component fits](../guide.md#when-no-component-fits) and do not force this component in.
 
+## Variants
+
+The default value is marked with *.
+
+On `PolicyFindingsItem`:
+- `severity`: warning, error*, pass. Row prop (PolicyFindingsItem). Finding severity: the colour of the severity line (danger, warning, success solid) and the hidden word.
+
 ## Props of `PolicyFindings`
 
 - `aria-label`: `string`. PolicyFindingsList prop. Accessible name of the findings list.

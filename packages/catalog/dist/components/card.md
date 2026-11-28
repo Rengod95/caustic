@@ -34,6 +34,12 @@ The default value is marked with *.
 - `divided`: true, false*.
 - `size`: xs, sm, md*, lg.
 
+On `CardHeader`:
+- `headerAlign`: center, start*.
+
+On `CardFooter`:
+- `footer`: start*, end, block, divided.
+
 ## Props of `Card`
 
 - `children`: `ReactNode`. Parts: header, body, footer, or any other section.

@@ -16,7 +16,7 @@ export interface Fixture {
 
 export const defineFixture = (f: Fixture) => f;
 
-/** The props without the given keys: the harness injects a recorder for every event of the catalog entry, including events of parts, which the root must not receive. */
+/** The props without the given keys, for a fixture that leaves one of the harness-injected props unset. */
 export function without(props: Record<string, unknown>, ...keys: string[]): Record<string, unknown> {
   return Object.fromEntries(Object.entries(props).filter(([key]) => !keys.includes(key)));
 }

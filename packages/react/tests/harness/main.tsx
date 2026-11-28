@@ -47,9 +47,8 @@ function catalogDefaults(id: string): Json {
   if (isRecord(entry.variants)) {
     for (const [axis, spec] of Object.entries(entry.variants)) {
       if (!isRecord(spec) || spec.default === undefined || spec.default === 'true' || spec.default === 'false') continue;
-      // A compound axis name (barSize, chipVariant) belongs to a part of the component, not to its root: on the root it
-      // would reach the DOM as an unknown attribute. The root's own axes are single words (size, variant, radius, stepGap is a documented prop).
-      if (/[A-Z]/.test(axis) && !(isRecord(entry.props) && axis in entry.props)) continue;
+      // An axis a part owns would reach the DOM as an unknown attribute on the root.
+      if (spec.owner !== 'root') continue;
       props[axis] = spec.default;
     }
   }
@@ -59,7 +58,8 @@ function catalogDefaults(id: string): Json {
 
 function catalogEvents(id: string): string[] {
   const events = catalogEntry(id).events;
-  return isRecord(events) ? Object.keys(events) : [];
+  // An event a part owns must not reach the root.
+  return isRecord(events) ? Object.entries(events).filter(([, spec]) => isRecord(spec) && spec.owner === 'root').map(([name]) => name) : [];
 }
 
 // Event objects keep only their type; everything else goes through JSON, so recorded payloads compare as plain data.

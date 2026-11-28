@@ -32,6 +32,12 @@ The default value is marked with *.
 - `gap`: none, xs, sm, md, lg, xl, auto*. Space between the rows. auto keeps them flush with a 1px border-subtle divider between them. A token adds that space and drops the dividers: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
 - `size`: xs, sm, md*, lg.
 
+On `SettingsRow`:
+- `layout`: inline*, stacked. Row layout. inline (default): label block on the left, control on the right, for short controls such as a switch, select or number field. stacked: control full width under the label, for paths, lists, tables and code.
+
+On `SettingsNote`:
+- `status`: neutral, success, warning*, danger, info.
+
 ## Props of `SettingsList`
 
 - `children`: `ReactNode`. SettingsList: SettingsRow, SettingsNote or any node (a list, an empty state). SettingsRow: the control. SettingsNote: the note text.

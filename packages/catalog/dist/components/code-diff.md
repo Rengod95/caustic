@@ -27,6 +27,12 @@ The default value is marked with *.
 - `radius`: none, xs, sm, md*, lg, xl. Card corner radius (BlockRadius2: a container takes no full). Default md.
 - `size`: xs, sm, md*, lg.
 
+On `CodeDiffLine`:
+- `kind`: add, context*, remove. CodeDiffLine kind. add = success wash with a + sign; remove = danger wash with a − sign.
+
+On `CodeDiffToken`:
+- `syntax`: string, property, keyword*, comment. CodeDiffToken kind.
+
 ## Props of `CodeDiff`
 
 - `actions`: `boolean`, default `true`. CodeDiff: show Reject and Accept in the header. CodeDiffHunk: show them in the hunk header.
@@ -38,10 +44,14 @@ The default value is marked with *.
 
 ## Events
 
-- `onDecide("accepted" | "rejected")`: a hunk Reject or Accept is activated
-- `onComment()`: the add-comment button of a line is activated
 - `onAccept(MouseEvent<HTMLButtonElement, MouseEvent>)`: Accept is activated
 - `onReject(MouseEvent<HTMLButtonElement, MouseEvent>)`: Reject is activated
+
+On `CodeDiffHunk`:
+- `onDecide("accepted" | "rejected")`: a hunk Reject or Accept is activated
+
+On `CodeDiffLine`:
+- `onComment()`: the add-comment button of a line is activated
 
 ## Parts
 

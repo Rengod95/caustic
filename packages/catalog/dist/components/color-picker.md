@@ -55,10 +55,14 @@ The default value is marked with *.
 - `onFieldCommit(ColorPickerChange)`: Exactly one field commits: a valid Enter or blur, the release of a scrub, an arrow step, or a discrete choice. Raised before onValueChange. The handler may return false to reject. The part then keeps the draft, marks that field invalid until the next edit, Escape, or a new value prop, shows the value prop again for a discrete control, and does not raise onValueChange.
 - `onFieldFocus({ field: "hex" | "alphaField" | "hsvH" | "hsvS" | "hsvV"; })`: Focus enters a field, or a scrub or drag starts on its label (NumberField onScrubStart). Your code takes the reservation for that field here. Not raised while the field is reserved or disabled.
 - `onModeChange(PickerMode)`: a header tab is chosen
-- `onOpenChange(boolean)`: 
 - `onPaintTypeChange(PaintType)`: a paint type is chosen
 - `onPreviewChange(ColorValue | null)`: Only with commitMode "release": a drag is in progress, and the value previews without a commit. The payload is null when the drag ends or Escape cancels it. onValueChange follows once on release. Applies to plane, hue, and alpha drags and the eyedropper pick.
 - `onValueChange(ColorValue)`: the plane, a slider, the hex field, the alpha field, a swatch or the eyedropper changes the color
+
+On `ColorPickerPopover`:
+- `onOpenChange(boolean)`: 
+
+On `ColorPickerPlane`:
 - `onValueCommit(PlaneValue)`: 
 
 ## Parts
