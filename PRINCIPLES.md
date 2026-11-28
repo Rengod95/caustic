@@ -687,7 +687,7 @@ From here on, these rules apply to people and agents who create or change Causti
 - Reason: Following the rules alone does not make a design good.
 - Check: Render components from the same family side by side on one screen.
 
-**B23. A mixed value is `null` with a placeholder, and a value owned elsewhere is `readOnly`.** A single-value control (input, number-field, number-stepper, select, combobox) shows a value that differs across a multi-selection as `value={null}` with a placeholder such as "Mixed", and a value that another part of the system owns with `readOnly`; it has no `mixed` or `reserved` prop. A composite editor with several fields (auto-layout, color-picker, position-size and the other inspectors) takes two per-field maps, `mixed` and `readOnly`, and passes them down to its field controls as `null` with a placeholder and as `readOnly`.
+**B23. A mixed value is `null` with a placeholder, and a value owned elsewhere is `readOnly`.** A single-value control (input, number-field, number-stepper, select, combobox, slider, color-well) accepts `null` as its value and shows a value that differs across a multi-selection as `value={null}` with a placeholder such as "Mixed", and a value that another part of the system owns with `readOnly`; it has no `mixed` or `reserved` prop. A composite editor with several fields (auto-layout, color-picker, position-size and the other inspectors) takes two per-field maps, `mixed` and `readOnly`, and passes them down to its field controls as `null` with a placeholder and as `readOnly`.
 - Reason: Each extra prop is a second way to show the same state, and every component would spell it differently.
 - Check: Run `grep -lE "^\s*reserved\??:" packages/react/src/components/*/*.tsx` and confirm that nothing is listed, and confirm that no single-value control declares a `mixed` prop.
 
@@ -727,7 +727,7 @@ Ask these questions before handing off a component. If the answer is no, return 
 | Are the centers of icons and text aligned? Are siblings spaced with `gap`? | B17, B18 |
 | Does motion use tokens and stop under reduced motion? | B20 |
 | Is there a second screen where it will be used? Does it look right next to components from the same family? | B21, B22 |
-| Does a mixed value use `null` with a placeholder, and a value owned elsewhere use `readOnly`, with no `mixed` or `reserved` prop? | B23 |
+| Does a single-value control show a mixed value as `null` with a placeholder and an owned value as `readOnly`, with no `mixed` or `reserved` prop, and does a multi-field editor use per-field `mixed` and `readOnly` maps? | B23 |
 | Are units and prefixes slots of the field rather than separate components? | B24 |
 | Are icon-like marks graphics in `icons/`, not components with variants? | B25 |
 | Does click-to-open content use a popover, and does hover-to-read help use a tooltip? | B26 |
