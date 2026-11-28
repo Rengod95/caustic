@@ -30,7 +30,7 @@
 
 다른 단계가 모두 이 문서를 기준으로 삼으므로 먼저 한다.
 
-- `PRINCIPLES.md`를 새로 쓴다. 컴포넌트 성격 분류 6가지(그래픽, 레이아웃, 입력, 상태, 오버레이, 디자인 단위)와 성격마다 가질 수 있는 축, 검토에서 정한 원칙 18개를 담는다. 원칙마다 근거가 된 검토 사례를 한 줄씩 붙인다.
+- `PRINCIPLES.md`를 새로 쓴다(11-28 완료). 쓰는 쪽(에이전트) 관점의 찾는 법, 기능 분류 7개와 영역 묶음 3개, 상황에서 컴포넌트로 가는 3단계 탐색(의도 10개, 상황 102개), 스타일 축, 디자인 확인, 조립과 변형, 만드는 규칙 B1~B22를 담는다. 특정 앱이나 벤더를 근거로 삼지 않는다.
 - FOUNDATION.md를 "디자인 언어" 확정본으로 고친다.
   - tone을 공용 prop에서 빼고, 상태 컴포넌트 전용 prop으로 다시 정의한다.
   - 모션 시간을 `tokens.mjs`(120/180/220/280/400)에 맞춘다. slider처럼 탄성을 쓰는 예외를 허용할지 정하고, 허용하면 `ease-spring-soft` 같은 토큰으로 만든다.
@@ -177,6 +177,7 @@
 
 ## 4. 진행 방식
 
+- 순서: 1단계, 코드 품질 도구와 검사 개편, 2단계, 3단계, 4단계, 5단계와 6단계(병렬), 7단계. 에이전트 컨텍스트 트랙은 2단계부터 함께 간다.
 - 1단계는 메인 세션이 쓰고 오너 검토를 받는다.
 - 2, 3단계는 컴포넌트 묶음별 트랙으로 병렬 진행하고, 지금처럼 검토표로 확인받는다.
 - 검사 개편 전의 게이트와 spec 승인, 4단계의 병합, CI는 오너가 돌리거나 요청할 때만 한다.
@@ -184,7 +185,7 @@
 
 ## 5. 최종 산출물
 
-배포 방식은 3절의 권장안(결정 1: npm 배포, 결정 2: 쓰는 쪽이 Tailwind 4로 컴파일)을 기준으로 적었다. 결정이 바뀌면 "패키지" 표의 배포 열과 `@caustic/react`의 CSS 항목만 바뀐다.
+3절의 결정(npm 배포와 자체 레지스트리, 쓰는 쪽이 Tailwind 4로 컴파일)을 기준으로 적었다.
 
 ### 5.1 패키지
 
@@ -193,7 +194,7 @@
 | `@caustic/tokens` | 공개 | 앱 | `dist/caustic.css`(CSS 변수), `dist/theme.css`(Tailwind 4 `@theme`), `dist/fonts.css`와 글꼴, `dist/tokens.mjs`와 `.d.ts`, `dist/tokens.{core,light,dark}.json`(DTCG 형태, 의미 토큰과 설명 포함) |
 | `@caustic/react` | 공개 | 앱 | `dist/index.js`와 `.d.ts`(ESM), `dist/icons`, `styles.css`(`@source`가 `dist`를 읽음), `ICONS-NOTICE.md`. 픽스처는 싣지 않는다. |
 | `@caustic/catalog` | 공개 | 에이전트, CLI | `dist/catalog.json`, `dist/llms.txt`, `dist/llms-full.txt`, `dist/components/<id>.md`, `dist/roles/<role>.md`, `dist/recipes/<id>.md`, `dist/DESIGN.md`, `dist/tokens.md`, 타입이 있는 조회 API |
-| `@caustic/cli` | 공개 | 에이전트, 개발자 | `caustic` 명령: `find`, `show`, `roles`, `recipes`, `tokens --values`, `check`, `prompt`, `plan`, `info`, `init --client`, `mcp`(로컬 MCP 서버). 에이전트 스킬 `skills/caustic`을 함께 싣는다. |
+| `@caustic/cli` | 공개 | 에이전트, 개발자 | `caustic` 명령: `find`, `show`, `roles`, `recipes`, `tokens --values`, `check`, `prompt`, `plan`, `info`, `init`(`caustic.json`과 `--client` 설정), `add`, `diff`, `update`(레지스트리), `mcp`(로컬 MCP 서버). 에이전트 스킬 `skills/caustic`을 함께 싣는다. |
 | `@caustic/gateway` | 비공개 | 저장소 안 | 검사 도구(G0 기반, G2 정적 소스, 릴리즈 시각 보고서), 레지스트리 항목 JSON 생성 |
 
 - MCP 서버는 따로 패키지를 만들지 않고 `caustic mcp`로 띄운다. 설정은 `caustic init --client`가 써 준다.
@@ -208,6 +209,7 @@
 | `llms-full.txt` | 위 전부를 한 파일로. 컨텍스트가 넉넉한 에이전트용 |
 | `DESIGN.md` | 디자인 언어 요약(토큰 값, 쓰는 곳, 하지 말 것) |
 | `caustic find/show/plan/prompt` | 상황에서 컴포넌트로, 컴포넌트에서 설치와 응용 프롬프트로 |
+| `/registry/<id>.json`, `caustic add` | 컴포넌트 소스를 앱에 복사해 직접 고쳐 쓰는 길 |
 | `caustic check` | 만든 화면이 규칙을 지켰는지 검사 |
 | `caustic mcp` | 위 기능을 MCP 도구로 |
 | `skills/caustic` | 위 순서대로 일하게 하는 스킬 |
@@ -216,7 +218,8 @@
 
 - 컴포넌트 페이지: 지금 구성(Playground, Variants & sizes, Examples, Anatomy, Keyboard, For agents)에 "Copy prompt" 단추와 `.md` 링크를 더한다.
 - 새 페이지: 시작하기(설치, 설정, Tailwind 연결), 원칙(PRINCIPLES), 디자인 언어(FOUNDATION), 에이전트(llms.txt, MCP, 스킬 안내), 변경 기록.
-- 정적 사이트로 배포하고, 같은 주소에서 `llms.txt`와 `components/<id>.md`를 내준다.
+- 정적 사이트로 배포하고, 같은 주소에서 `llms.txt`, `components/<id>.md`, 레지스트리 `/registry/<id>.json`을 내준다.
+- 컴포넌트 페이지마다 두 설치 방법(npm import, `caustic add <id>`)을 함께 보여 준다.
 
 ### 5.4 디렉터리
 
@@ -230,7 +233,7 @@ caustic/
 ├── LICENSE
 ├── AGENTS.md              # 이 저장소에서 일하는 에이전트용(CLAUDE.md는 이 파일을 가리킴)
 ├── .changeset/
-├── .github/workflows/     # PR 검사(typecheck, tokens, catalog, 시험), 릴리즈, 문서 배포
+├── .github/workflows/     # PR 검사(typecheck, lint, G0, G2, 시험, catalog, 설치 시험), 릴리즈, 문서와 레지스트리 배포
 ├── apps/
 │   └── docs/              # 문서 사이트
 ├── packages/
@@ -251,9 +254,9 @@ caustic/
 │   │   ├── src/entries/, recipes/, roles.ts, schema.ts, build.ts
 │   │   └── dist/
 │   ├── cli/               # 공개
-│   │   ├── src/           # find, show, check, prompt, plan, info, init, mcp
+│   │   ├── src/           # find, show, check, prompt, plan, info, init, add, diff, update, mcp
 │   │   └── tests/
-│   └── gateway/           # 비공개: 검사 도구
+│   └── gateway/           # 비공개: 검사 도구, 레지스트리 항목 빌드
 ├── skills/
 │   └── caustic/           # SKILL.md, reference/*.md
 ├── docs/
@@ -262,5 +265,5 @@ caustic/
 └── scripts/
 ```
 
-- 루트에서 없어지는 것: `PLAN.md`, `PLAN-agent-catalog.md`, `PLAN-color-language-phase2.md`, `PLAN-motion.md`, `PROPOSAL-color-language.md`, `PROPOSAL-visual-cleanup.md`(지움, git 기록에 남음), `COMPONENT-GROUPS.md`(`docs/history/`로 옮김). 이 계획 문서도 릴리즈가 끝나면 `docs/history/`로 옮긴다.
-- 개인 도구에 기대는 `lefthook.yml`의 `ws check`, justfile의 `ws` import는 기여자가 없어도 돌도록 선택 항목으로 바꾼다.
+- 루트에서 없어지는 것: `PLAN.md`, `PLAN-agent-catalog.md`, `PLAN-color-language-phase2.md`, `PLAN-motion.md`, `PROPOSAL-color-language.md`, `PROPOSAL-visual-cleanup.md`(지움, git 기록에 남음), `COMPONENT-GROUPS.md`(`docs/history/`로 옮김). 이 계획 문서(한국어)는 저장소 밖으로 옮긴다. `docs/history/`에는 영어 기록만 둔다.
+- 개인 도구(`ws`, `guard.sh`, dotfiles 비밀)에 기대는 곳은 4단계에서 모두 뺀다. 저장소 안에는 Node와 pnpm만으로 도는 명령만 남는다.
