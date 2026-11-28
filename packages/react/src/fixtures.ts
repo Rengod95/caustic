@@ -56,11 +56,11 @@ import kbd from './components/kbd/kbd.fixture.tsx';
 import layerTree from './components/layer-tree/layer-tree.fixture.tsx';
 import list from './components/list/list.fixture.tsx';
 import listDescription from './components/list-description/list-description.fixture.tsx';
-import navList from './components/nav-list/nav-list.fixture.tsx';
 import listRowButton from './components/list-row-button/list-row-button.fixture.tsx';
 import loadingIndicator from './components/loading-indicator/loading-indicator.fixture.tsx';
 import menu from './components/menu/menu.fixture.tsx';
 import message from './components/message/message.fixture.tsx';
+import navList from './components/nav-list/nav-list.fixture.tsx';
 import numberField from './components/number-field/number-field.fixture.tsx';
 import numberStepper from './components/number-stepper/number-stepper.fixture.tsx';
 import otpInput from './components/otp-input/otp-input.fixture.tsx';
@@ -75,7 +75,6 @@ import propertyStack from './components/property-stack/property-stack.fixture.ts
 import radioGroup from './components/radio-group/radio-group.fixture.tsx';
 import readingOrder from './components/reading-order/reading-order.fixture.tsx';
 import resizeHandle from './components/resize-handle/resize-handle.fixture.tsx';
-import screenHeader from './components/screen-header/screen-header.fixture.tsx';
 import scrollArea from './components/scroll-area/scroll-area.fixture.tsx';
 import sectionHeader from './components/section-header/section-header.fixture.tsx';
 import segmentedControl from './components/segmented-control/segmented-control.fixture.tsx';
@@ -164,11 +163,11 @@ export const fixtures: Record<string, Fixture> = {
   'layer-tree': layerTree,
   'list': list,
   'list-description': listDescription,
-  'nav-list': navList,
   'list-row-button': listRowButton,
   'loading-indicator': loadingIndicator,
   'menu': menu,
   'message': message,
+  'nav-list': navList,
   'number-field': numberField,
   'number-stepper': numberStepper,
   'otp-input': otpInput,
@@ -183,7 +182,6 @@ export const fixtures: Record<string, Fixture> = {
   'radio-group': radioGroup,
   'reading-order': readingOrder,
   'resize-handle': resizeHandle,
-  'screen-header': screenHeader,
   'scroll-area': scrollArea,
   'section-header': sectionHeader,
   'segmented-control': segmentedControl,
