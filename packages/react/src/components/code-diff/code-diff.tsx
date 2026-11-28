@@ -101,7 +101,7 @@ export function CodeDiff({
   const [overflows, setOverflows] = useState(false);
   useEffect(() => {
     const el = body.current;
-    if (!el) return;
+    if (!el) return undefined;
     const measure = () => setOverflows(el.scrollWidth > el.clientWidth);
     measure();
     const ro = new ResizeObserver(measure);
@@ -177,7 +177,7 @@ export function CodeDiffHunk({ header, decision = 'pending', onDecide, actions =
 export function CodeDiffComment({ author, className, children, ...props }: CodeDiffCommentProps): JSX.Element {
   return (
     <span data-slot="code-diff-comment" role="note" className={cn(codeDiffComment(), className)} {...props}>
-      {author != null && <b data-slot="code-diff-comment-author" className={codeDiffCommentAuthor()}>{author}</b>}
+      {author !== null && author !== undefined && <b data-slot="code-diff-comment-author" className={codeDiffCommentAuthor()}>{author}</b>}
       {children}
     </span>
   );

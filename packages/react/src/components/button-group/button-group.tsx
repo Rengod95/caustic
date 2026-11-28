@@ -1,5 +1,5 @@
 'use client';
-import { Children, cloneElement, createContext, isValidElement, useContext, type ComponentProps, type ReactNode, type JSX } from 'react';
+import { Children, cloneElement, createContext, isValidElement, useContext, useMemo, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
@@ -32,6 +32,7 @@ export interface ButtonGroupProps extends ComponentProps<'div'> {
  */
 export function ButtonGroup({ variant, radius, size, className, children, ...props }: ButtonGroupProps): JSX.Element {
   const step = size ?? 'md';
+  const groupCtx = useMemo(() => ({ size: step }), [step]);
   // Items take the group slot and, unless they set their own, the group size. Wrapped items (a Tooltip around an
   // IconButton) keep their own size and still get the track's hover through the direct-child rule.
   const items = Children.map(children, child => {
@@ -40,7 +41,7 @@ export function ButtonGroup({ variant, radius, size, className, children, ...pro
     return cloneElement(child, { ...itemSlot, size: child.props.size ?? step });
   });
   return (
-    <GroupCtx.Provider value={{ size: step }}>
+    <GroupCtx.Provider value={groupCtx}>
       <div
         data-slot="button-group"
         role="group"

@@ -130,6 +130,8 @@ const alignIcons = { left: <AlignLeft />, center: <AlignCenter />, right: <Align
 const valignIcons = { top: <ArrowUpToLine />, middle: <FoldVertical />, bottom: <ArrowDownToLine /> } as const;
 
 const flagged = (flags: boolean | TextPropertiesFieldFlags | undefined, field: TextPropertiesField) => flags === true || (typeof flags === 'object' && flags[field] === true);
+/** The option a control reports, narrowed from its string; undefined for text that is not one of the options. */
+const optionOf = <T extends string>(options: readonly T[], text: string): T | undefined => options.find(option => option === text);
 /** Attributes of a control whose field is being written elsewhere. */
 const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } as const;
 
@@ -214,7 +216,7 @@ export function TextProperties({
       <div data-slot="text-properties-align-row" className={textPropertiesRowVariants()}>
         <SegmentedControl
           data-slot="text-properties-align" size="xs" aria-label={labels.alignGroup} disabled={isDisabled('align')}
-          value={isMixed('align') ? '' : v.align} onValueChange={guard('align', align => patch({ align: align as TextAlign }))}
+          value={isMixed('align') ? '' : v.align} onValueChange={guard('align', align => { const next = optionOf(ALIGNS, align); if (next !== undefined) patch({ align: next }); })}
           {...disc('align')}
           {...(isReadOnly('align') ? busy : {})}
         >
@@ -222,7 +224,7 @@ export function TextProperties({
         </SegmentedControl>
         <SegmentedControl
           data-slot="text-properties-valign" size="xs" aria-label={labels.valignGroup} disabled={isDisabled('valign')}
-          value={isMixed('valign') ? '' : v.valign} onValueChange={guard('valign', valign => patch({ valign: valign as TextVAlign }))}
+          value={isMixed('valign') ? '' : v.valign} onValueChange={guard('valign', valign => { const next = optionOf(VALIGNS, valign); if (next !== undefined) patch({ valign: next }); })}
           {...disc('valign')}
           {...(isReadOnly('valign') ? busy : {})}
         >
@@ -232,7 +234,7 @@ export function TextProperties({
       <div data-slot="text-properties-resize-row" className={textPropertiesRowVariants()}>
         <SegmentedControl
           data-slot="text-properties-resize" size="xs" aria-label={labels.resizeGroup} disabled={isDisabled('resize')}
-          value={isMixed('resize') ? '' : v.resize} onValueChange={guard('resize', resize => patch({ resize: resize as TextResize }))}
+          value={isMixed('resize') ? '' : v.resize} onValueChange={guard('resize', resize => { const next = optionOf(RESIZES, resize); if (next !== undefined) patch({ resize: next }); })}
           {...disc('resize')}
           {...(isReadOnly('resize') ? busy : {})}
         >
@@ -242,7 +244,7 @@ export function TextProperties({
       <div data-slot="text-properties-case-row" className={textPropertiesRowVariants()}>
         <SegmentedControl
           data-slot="text-properties-case" size="xs" aria-label={labels.caseGroup} disabled={isDisabled('case')}
-          value={isMixed('case') ? '' : v.case} onValueChange={guard('case', c => patch({ case: c as TextCase }))}
+          value={isMixed('case') ? '' : v.case} onValueChange={guard('case', c => { const next = optionOf(CASES, c); if (next !== undefined) patch({ case: next }); })}
           {...disc('case')}
           {...(isReadOnly('case') ? busy : {})}
         >

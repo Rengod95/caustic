@@ -29,7 +29,7 @@ export function usePresence<T>(items: readonly T[], keyOf: (item: T) => string):
     if (gone.current.has(key)) return;
     gone.current.add(key);
     rerender();
-  }, []);
+  }, [gone, rerender]);
 
   useLayoutEffect(() => {
     shown.current = entries;
@@ -39,7 +39,7 @@ export function usePresence<T>(items: readonly T[], keyOf: (item: T) => string):
 
   const leaving = entries.filter(e => !e.present).map(e => e.key).join('\n');
   useLayoutEffect(() => {
-    if (!leaving) return;
+    if (!leaving) return undefined;
     const raw = getComputedStyle(document.documentElement).getPropertyValue('--cs-duration-slow').trim();
     const value = Number.parseFloat(raw);
     const wait = Number.isFinite(value) ? (raw.endsWith('ms') ? value : raw.endsWith('s') ? value * 1000 : value) : 400;

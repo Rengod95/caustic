@@ -1,6 +1,6 @@
 'use client';
 import { Check, CircleAlert, TriangleAlert } from '../../icons/index.ts';
-import { useId, type ComponentProps, type ReactNode, type JSX } from 'react';
+import { useId, useMemo, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Variant } from '../../lib/common-props.ts';
 import { FieldContext } from './field-context.ts';
@@ -62,9 +62,14 @@ export function Field({
   const messageId = error ? `${id}-error` : showWarning ? `${id}-warning` : showSuccess ? `${id}-success` : hint ? `${id}-hint` : undefined;
   const required = necessity === 'required';
   const optional = necessity === 'optional';
-  const wire = { describedBy: multiControl ? undefined : messageId, invalid: !!error, disabled, required, variant, size };
+  const describedBy = multiControl ? undefined : messageId;
+  const invalid = !!error;
+  const contextValue = useMemo(
+    () => (multiControl ? { describedBy, invalid, disabled, required, variant, size } : { id, describedBy, invalid, disabled, required, variant, size }),
+    [multiControl, id, describedBy, invalid, disabled, required, variant, size],
+  );
   return (
-    <FieldContext.Provider value={multiControl ? wire : { id, ...wire }}>
+    <FieldContext.Provider value={contextValue}>
       <div
         data-slot="field"
         role={multiControl ? 'group' : undefined}
@@ -92,7 +97,7 @@ export function Field({
         ) : showSuccess ? (
           <span data-slot="field-success" id={`${id}-success`} className={cn(message, 'text-success-text')}><span data-slot="field-icon" aria-hidden className={icon}><Check /></span>{success}</span>
         ) : hint ? (
-          <span data-slot="field-hint" id={`${id}-hint`} className={cn(fieldHintVariants())}>{hintIcon != null && <span data-slot="field-icon" aria-hidden className={icon}>{hintIcon}</span>}{hint}</span>
+          <span data-slot="field-hint" id={`${id}-hint`} className={cn(fieldHintVariants())}>{hintIcon !== null && hintIcon !== undefined && <span data-slot="field-icon" aria-hidden className={icon}>{hintIcon}</span>}{hint}</span>
         ) : null}
       </div>
     </FieldContext.Provider>

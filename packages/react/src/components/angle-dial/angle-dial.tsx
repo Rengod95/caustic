@@ -1,5 +1,5 @@
 'use client';
-import { useRef, type ComponentProps, type KeyboardEvent, type PointerEvent, type JSX } from 'react';
+import { useLayoutEffect, useRef, type ComponentProps, type KeyboardEvent, type PointerEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -33,7 +33,8 @@ export function AngleDial({
   onKeyUp, ...props
 }: AngleDialProps): JSX.Element {
   const [current, setCurrent] = useControllableState<number>({ value, defaultValue, onChange: onValueChange });
-  const latest = useRef(current); latest.current = current;
+  const latest = useRef(current);
+  useLayoutEffect(() => { latest.current = current; });
   const dragging = useRef(false);
   const set = (n: number) => { const next = wrap(n); latest.current = next; setCurrent(next); };
   const fromPointer = (e: PointerEvent<HTMLSpanElement>) => {

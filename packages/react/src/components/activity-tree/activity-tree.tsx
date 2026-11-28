@@ -62,6 +62,15 @@ export interface ActivityTreeProps extends Omit<ComponentProps<'div'>, 'children
   size?: RowSize;
 }
 
+/** The step each node belongs to: the last step at or before it, or undefined before the first step. */
+function owningSteps(nodes: readonly ActivityNode[]): (ActivityNode | undefined)[] {
+  let owner: ActivityNode | undefined;
+  return nodes.map(n => {
+    if (n.kind === 'step') owner = n;
+    return owner;
+  });
+}
+
 /** The plan as a tree with tool calls attached to the step that made them. Read-only. */
 export function ActivityTree({
   nodes, worker, failedLabel = 'Failed', pendingLabel = 'Pending', skippedLabel = 'Skipped', gap, variant, radius, size, bare = false, className, 'aria-label': ariaLabel = 'Agent activity', ...props
@@ -70,7 +79,7 @@ export function ActivityTree({
   const listRef = useRef<HTMLUListElement>(null);
   // Rows of the first paint stay still; a row or the worker line that appears later rises in.
   const [firstPaint] = useState(() => new Set(nodes.map(n => n.id)));
-  const [workerAtMount] = useState(() => worker != null);
+  const [workerAtMount] = useState(() => worker !== null && worker !== undefined);
   // A row that appears or disappears slides the rows around it.
   useFlip(listRef, '[data-node-id]', 'nodeId');
   // Steps the reader folded (or that start folded); a collapsible step is open unless it is here.
@@ -81,7 +90,7 @@ export function ActivityTree({
     n.onOpenChange?.(open);
   };
   // Calls follow the step they belong to; an unassigned call matches no step and stays visible.
-  let owner: ActivityNode | undefined;
+  const owners = owningSteps(nodes);
   return (
     <div
       data-slot="activity-tree" aria-label={ariaLabel} aria-busy={busy || undefined}
@@ -89,9 +98,9 @@ export function ActivityTree({
       {...props}
     >
       <ul ref={listRef} data-slot="activity-tree-list" role="list" className={activityListVariants({ gap })}>
-        {nodes.map(n => {
-          if (n.kind === 'step') owner = n;
-          else if (!n.unassigned && owner?.collapsible && folded.has(owner.id)) return null;
+        {nodes.map((n, i) => {
+          const owner = owners[i];
+          if (n.kind !== 'step' && !n.unassigned && owner?.collapsible && folded.has(owner.id)) return null;
           const rise = !firstPaint.has(n.id);
           if (n.kind === 'step') {
             const status = n.status ?? 'done';
@@ -109,13 +118,13 @@ export function ActivityTree({
                 {n.collapsible
                   ? <button type="button" data-slot="activity-tree-toggle" aria-expanded={open} className={activityToggleVariants()} onClick={() => toggle(n)}>{label}<ChevronDown aria-hidden className={activityChevronVariants({ open })} /></button>
                   : label}
-                {n.meta != null && <span data-slot="activity-tree-meta" className={cn(activityMetaVariants({ size }), failed && 'text-danger-text')}>{n.meta}</span>}
+                {n.meta !== null && n.meta !== undefined && <span data-slot="activity-tree-meta" className={cn(activityMetaVariants({ size }), failed && 'text-danger-text')}>{n.meta}</span>}
               </li>
             );
           }
           const glyph = <span data-slot="activity-tree-call-glyph" aria-hidden className={cn(activityCallGlyphVariants({ failed: n.failed }))}>{n.failed ? <CircleAlert /> : n.unassigned ? <CircleHelp /> : <CallArrow />}</span>;
           const name = <span data-slot="activity-tree-name" className={activityNameVariants({ size })}><span className="sr-only">{n.failed ? `Tool call ${failedLabel.toLowerCase()}` : 'Tool call'}: </span>{n.label}</span>;
-          const meta = n.meta != null && <span data-slot="activity-tree-meta" className={cn(activityMetaVariants({ size }), n.failed && 'text-danger-text')}>{n.meta}</span>;
+          const meta = n.meta !== null && n.meta !== undefined && <span data-slot="activity-tree-meta" className={cn(activityMetaVariants({ size }), n.failed && 'text-danger-text')}>{n.meta}</span>;
           // An unassigned call is the same row as any call, in run order (owner 2026-10-27); only its slot and glyph differ.
           return n.unassigned
             ? <li key={n.id} data-node-id={n.id} data-slot="activity-tree-unassigned" data-depth={n.depth ?? 1} className={activityCallVariants({ size, rise, depth: n.depth ?? 1 })}>{glyph}{name}{meta}</li>
@@ -126,7 +135,7 @@ export function ActivityTree({
         <div data-slot="activity-tree-worker" className={cn('flex items-center gap-8 rounded-md bg-bg-sunken px-10 py-8 text-small font-normal text-text', !workerAtMount && 'animate-rise')}>
           <span data-slot="activity-tree-worker-orb" aria-hidden className="inline-flex flex-none"><DotOrb state="working" tone="ink" kind="progress" size={12} live={busy} /></span>
           <b data-slot="activity-tree-worker-name" className="font-medium">{worker.name}</b>
-          {worker.meta != null && <span data-slot="activity-tree-worker-meta" className={cn('ml-auto', activityMetaVariants())}>{worker.meta}</span>}
+          {worker.meta !== null && worker.meta !== undefined && <span data-slot="activity-tree-worker-meta" className={cn('ml-auto', activityMetaVariants())}>{worker.meta}</span>}
         </div>
       )}
     </div>

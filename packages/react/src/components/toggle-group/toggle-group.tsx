@@ -1,6 +1,6 @@
 'use client';
 import * as G from '@radix-ui/react-toggle-group';
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode, type JSX } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
@@ -66,7 +66,7 @@ export function ToggleGroup({
   }, [current, single]);
   // Each pointer move re-arms the guard: the thumb is done after its translate transition, or after snappy + 50 ms.
   useEffect(() => {
-    if (!moves) return;
+    if (!moves) return undefined;
     const timer = window.setTimeout(() => setMoves(0), snappyMs() + 50);
     return () => window.clearTimeout(timer);
   }, [moves]);
@@ -85,12 +85,13 @@ export function ToggleGroup({
       style={cssVars({ '--thumb-x': `${box.x}px`, '--thumb-y': `${box.y}px`, '--thumb-w': `${box.w}px`, '--thumb-h': `${box.h}px`, '--thumb-r': box.r })}
     />
   );
-  const items = <ItemCtx.Provider value={{ size, current }}>{thumb}{children}</ItemCtx.Provider>;
+  const itemCtx = useMemo(() => ({ size, current }), [size, current]);
+  const items = <ItemCtx.Provider value={itemCtx}>{thumb}{children}</ItemCtx.Provider>;
   if (single) {
     // Radix lets the on item turn off (value ''); a single group keeps one item on.
-    return <G.Root data-slot="toggle-group" role="group" type="single" value={current as string} onValueChange={(v: string) => { if (v !== '') setCurrent(v); }} {...common}>{items}</G.Root>;
+    return <G.Root data-slot="toggle-group" role="group" type="single" value={typeof current === 'string' ? current : ''} onValueChange={(v: string) => { if (v !== '') setCurrent(v); }} {...common}>{items}</G.Root>;
   }
-  return <G.Root data-slot="toggle-group" role="group" type="multiple" value={current as string[]} onValueChange={(v: string[]) => setCurrent(v)} {...common}>{items}</G.Root>;
+  return <G.Root data-slot="toggle-group" role="group" type="multiple" value={Array.isArray(current) ? current : []} onValueChange={(v: string[]) => setCurrent(v)} {...common}>{items}</G.Root>;
 }
 
 export interface ToggleGroupItemProps extends ComponentProps<typeof G.Item> {
@@ -113,7 +114,7 @@ export function ToggleGroupItem({ icon, label, value, className, children, ...pr
       className={cn(toggleGroupItem({ size: look.size }), className)}
       {...props}
     >
-      {icon != null && <span data-slot="toggle-group-icon" aria-hidden className="inline-grid size-icon-sm place-items-center [&_svg]:size-icon-sm">{icon}</span>}
+      {icon !== null && icon !== undefined && <span data-slot="toggle-group-icon" aria-hidden className="inline-grid size-icon-sm place-items-center [&_svg]:size-icon-sm">{icon}</span>}
       {children}
     </G.Item>
   );

@@ -52,10 +52,12 @@ export interface FileUploadProps extends Omit<ComponentProps<'div'>, 'children' 
 
 const IMAGE = /\.(png|jpe?g|gif|avif|webp|svg|heic|bmp)$/i;
 const rowIcon = (f: FileUploadItem) => f.icon ?? (f.status === 'error' ? <FileX /> : IMAGE.test(f.name) ? <Image /> : <FileText />);
+/** The default `files`: one list shared by every render, so the default is not rebuilt each time. */
+const NO_FILES: FileUploadItem[] = [];
 
 /** Dashed dropzone plus the file list. The host app uploads and feeds the rows back through `files`. */
 export function FileUpload({
-  files = [], label = 'Drop files or', browseLabel = 'browse', hint, accept, multiple = true, disabled = false, dragOver, uploadLabel = 'Upload files',
+  files = NO_FILES, label = 'Drop files or', browseLabel = 'browse', hint, accept, multiple = true, disabled = false, dragOver, uploadLabel = 'Upload files',
   onFilesSelected, onRemove, gap, className, ref, ...props
 }: FileUploadProps): JSX.Element {
   const picker = useRef<HTMLInputElement>(null);
@@ -78,7 +80,7 @@ export function FileUpload({
   };
   const open = () => { if (!disabled) picker.current?.click(); };
   const keyDown = (e: KeyboardEvent<HTMLDivElement>) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(); } };
-  const drag = (e: DragEvent<HTMLDivElement>, on: boolean) => { if (disabled) return; e.preventDefault(); if (on || !e.currentTarget.contains(e.relatedTarget as Node | null)) setDragging(on); };
+  const drag = (e: DragEvent<HTMLDivElement>, on: boolean) => { if (disabled) return; e.preventDefault(); if (on || !(e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget))) setDragging(on); };
   const drop = (e: DragEvent<HTMLDivElement>) => { if (disabled) return; e.preventDefault(); setDragging(false); report(e.dataTransfer.files); };
   const change = (e: ChangeEvent<HTMLInputElement>) => { report(e.target.files); e.target.value = ''; };
   return (
@@ -101,7 +103,7 @@ export function FileUpload({
       >
         <span data-slot="file-upload-dropzone-icon" aria-hidden className={dropzoneIconVariants()}><Upload /></span>
         <b data-slot="file-upload-dropzone-label" className="text-body font-medium text-text">{label}{' '}<u data-slot="file-upload-dropzone-browse" className="text-text underline decoration-border-strong underline-offset-2 group-hover:decoration-text">{browseLabel}</u></b>
-        {hint != null && <span data-slot="file-upload-dropzone-hint" className="text-small font-normal text-text-tertiary">{hint}</span>}
+        {hint !== null && hint !== undefined && <span data-slot="file-upload-dropzone-hint" className="text-small font-normal text-text-tertiary">{hint}</span>}
         <input ref={picker} type="file" hidden accept={accept} multiple={multiple} disabled={disabled} onChange={change} onClick={e => e.stopPropagation()} />
       </div>
       {entries.length > 0 && (
@@ -118,7 +120,7 @@ export function FileUpload({
                 {f.status === 'uploading' && (f.progress === undefined
                   ? <LoadingIndicator data-slot="file-upload-item-progress" label={`Uploading ${f.name}`} />
                   : <Progress data-slot="file-upload-item-progress" value={f.progress} aria-label={`Uploading ${f.name}`} />)}
-                {f.description != null && <span data-slot="file-upload-item-meta" className={cn('text-caption', f.status === 'error' ? 'text-danger-text' : f.status === 'warning' ? 'text-warning-text' : 'text-text-tertiary')}>{f.description}</span>}
+                {f.description !== null && f.description !== undefined && <span data-slot="file-upload-item-meta" className={cn('text-caption', f.status === 'error' ? 'text-danger-text' : f.status === 'warning' ? 'text-warning-text' : 'text-text-tertiary')}>{f.description}</span>}
               </div>
               {f.status === 'uploading' ? (
                 <IconButton data-slot="file-upload-item-action" label="Cancel upload" size="xs" onClick={() => onRemove?.(f.id)}><X /></IconButton>

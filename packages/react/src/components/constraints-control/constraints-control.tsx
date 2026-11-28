@@ -31,11 +31,17 @@ export interface ConstraintsControlLabels {
 }
 
 /** Toggle one edge pin of an axis: edges combine, the center pin is exclusive with them. A mixed axis starts from scale. */
-function toggleEdge<T extends string>(current: T | null, start: string, end: string, both: string, edge: 'start' | 'end'): T {
+function toggleEdge<T extends string>(current: T | null, start: T, end: T, both: T, scale: T, edge: 'start' | 'end'): T {
   const has = { start: current === start || current === both, end: current === end || current === both };
   has[edge] = !has[edge];
-  return (has.start && has.end ? both : has.start ? start : has.end ? end : 'scale') as T;
+  return has.start && has.end ? both : has.start ? start : has.end ? end : scale;
 }
+
+const DEFAULT_CONSTRAINTS: Constraints = { horizontal: 'scale', vertical: 'scale' };
+const HORIZONTAL_CONSTRAINTS: readonly HorizontalConstraint[] = ['left', 'right', 'left-right', 'center', 'scale'];
+const VERTICAL_CONSTRAINTS: readonly VerticalConstraint[] = ['top', 'bottom', 'top-bottom', 'center', 'scale'];
+const isHorizontalConstraint = (key: string): key is HorizontalConstraint => HORIZONTAL_CONSTRAINTS.some(c => c === key);
+const isVerticalConstraint = (key: string): key is VerticalConstraint => VERTICAL_CONSTRAINTS.some(c => c === key);
 
 const flagged = (flags: boolean | ConstraintsAxisFlags | undefined, axis: ConstraintsAxis) => flags === true || (typeof flags === 'object' && flags[axis] === true);
 /** Attributes of a control whose axis is being written elsewhere. */
@@ -71,7 +77,7 @@ export interface ConstraintsControlProps extends Omit<ComponentProps<'div'>, 'de
 
 /** Pins a frame to its parent: six pins in a 96px box plus two selects that name the same choice. */
 export function ConstraintsControl({
-  value, defaultValue = { horizontal: 'scale', vertical: 'scale' }, onValueChange, note, disabled = false, mixed, readOnly, labels,
+  value, defaultValue = DEFAULT_CONSTRAINTS, onValueChange, note, disabled = false, mixed, readOnly, labels,
   variant, radius, size, className, ...props
 }: ConstraintsControlProps): JSX.Element {
   const [current, setCurrent] = useControllableState<Constraints>({ value, defaultValue, onChange: onValueChange });
@@ -79,15 +85,15 @@ export function ConstraintsControl({
   const hMixed = h === null || flagged(mixed, 'horizontal');
   const vMixed = v === null || flagged(mixed, 'vertical');
   const pins: { pin: 'top' | 'bottom' | 'left' | 'right' | 'center-x' | 'center-y'; label: string; axis: ConstraintsAxis; on: boolean; next: Constraints }[] = [
-    { pin: 'top', label: labels.pins.top, axis: 'vertical', on: v === 'top' || v === 'top-bottom', next: { horizontal: h, vertical: toggleEdge(v, 'top', 'bottom', 'top-bottom', 'start') } },
-    { pin: 'bottom', label: labels.pins.bottom, axis: 'vertical', on: v === 'bottom' || v === 'top-bottom', next: { horizontal: h, vertical: toggleEdge(v, 'top', 'bottom', 'top-bottom', 'end') } },
-    { pin: 'left', label: labels.pins.left, axis: 'horizontal', on: h === 'left' || h === 'left-right', next: { horizontal: toggleEdge(h, 'left', 'right', 'left-right', 'start'), vertical: v } },
-    { pin: 'right', label: labels.pins.right, axis: 'horizontal', on: h === 'right' || h === 'left-right', next: { horizontal: toggleEdge(h, 'left', 'right', 'left-right', 'end'), vertical: v } },
+    { pin: 'top', label: labels.pins.top, axis: 'vertical', on: v === 'top' || v === 'top-bottom', next: { horizontal: h, vertical: toggleEdge<VerticalConstraint>(v, 'top', 'bottom', 'top-bottom', 'scale', 'start') } },
+    { pin: 'bottom', label: labels.pins.bottom, axis: 'vertical', on: v === 'bottom' || v === 'top-bottom', next: { horizontal: h, vertical: toggleEdge<VerticalConstraint>(v, 'top', 'bottom', 'top-bottom', 'scale', 'end') } },
+    { pin: 'left', label: labels.pins.left, axis: 'horizontal', on: h === 'left' || h === 'left-right', next: { horizontal: toggleEdge<HorizontalConstraint>(h, 'left', 'right', 'left-right', 'scale', 'start'), vertical: v } },
+    { pin: 'right', label: labels.pins.right, axis: 'horizontal', on: h === 'right' || h === 'left-right', next: { horizontal: toggleEdge<HorizontalConstraint>(h, 'left', 'right', 'left-right', 'scale', 'end'), vertical: v } },
     { pin: 'center-x', label: labels.pins.centerX, axis: 'horizontal', on: h === 'center', next: { horizontal: h === 'center' ? 'scale' : 'center', vertical: v } },
     { pin: 'center-y', label: labels.pins.centerY, axis: 'vertical', on: v === 'center', next: { horizontal: h, vertical: v === 'center' ? 'scale' : 'center' } },
   ];
-  const hOptions = Object.entries(labels.horizontalOptions) as [HorizontalConstraint, string][];
-  const vOptions = Object.entries(labels.verticalOptions) as [VerticalConstraint, string][];
+  const hOptions = Object.entries(labels.horizontalOptions).flatMap(([key, name]) => (isHorizontalConstraint(key) ? [[key, name] as const] : []));
+  const vOptions = Object.entries(labels.verticalOptions).flatMap(([key, name]) => (isVerticalConstraint(key) ? [[key, name] as const] : []));
   return (
     <div data-slot="constraints-control" role="group" aria-label={labels.group} aria-disabled={disabled === true || undefined} className={cn(constraintsControlVariants(), className)} {...props}>
       <div
@@ -122,7 +128,7 @@ export function ConstraintsControl({
           slot="vertical" label={labels.vertical} icon={<MoveVertical className={constraintsGlyphVariants()} />} options={vOptions} value={v} mixed={vMixed} mixedLabel={labels.mixed}
           disabled={flagged(disabled, 'vertical')} readOnly={flagged(readOnly, 'vertical')} onPick={x => setCurrent({ horizontal: h, vertical: x })}
         />
-        {note != null && <p data-slot="constraints-control-note" className={constraintsNoteVariants()}>{note}</p>}
+        {note !== null && note !== undefined && <p data-slot="constraints-control-note" className={constraintsNoteVariants()}>{note}</p>}
       </div>
     </div>
   );
@@ -132,7 +138,7 @@ interface ConstraintSelectProps<T extends string> {
   slot: ConstraintsAxis;
   label: string;
   icon: ReactNode;
-  options: [T, string][];
+  options: readonly (readonly [T, string])[];
   value: T | null;
   mixed: boolean;
   mixedLabel: string;

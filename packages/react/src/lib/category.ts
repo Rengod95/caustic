@@ -74,5 +74,6 @@ export function categoryTagClass(variant: 'solid' | 'subtle' | 'soft' | 'outline
     case 'soft': return `${categoryFaceClass[key]} ${categoryInkClass[key]}`;
     case 'outline': return `bg-transparent ${categoryInkClass[key]} ${categoryEdgeClass[key]}`;
     case 'ghost': return `bg-transparent ${categoryInkClass[key]}`;
+    default: return '';
   }
 }

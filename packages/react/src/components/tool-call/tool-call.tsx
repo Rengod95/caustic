@@ -55,6 +55,7 @@ function StatusIcon({ status, draw }: { status: ToolCallStatus; draw: boolean })
     case 'done': return <DrawnCheck draw={draw} className="size-icon-sm" />;
     case 'failed': return <StopMark blocked={false} />;
     case 'blocked': return <StopMark blocked />;
+    default: return null;
   }
 }
 
@@ -78,16 +79,16 @@ export function ToolCall({
   const detailId = useId();
   // The check draws and a failed or blocked icon pops only on the render where the status changes, not when a finished row is drawn again.
   const changed = useChangedSinceMount(status);
-  const hasDetail = children != null;
+  const hasDetail = children !== null && children !== undefined;
   const shown = hasDetail && isOpen;
   const label = [verb, target, statusLabel].filter(part => part !== undefined && part !== '').join(', ');
   const row = (
     <>
-      {icon != null && <span data-slot="tool-call-icon" aria-hidden className={toolCallIconVariants()}>{icon}</span>}
+      {icon !== null && icon !== undefined && <span data-slot="tool-call-icon" aria-hidden className={toolCallIconVariants()}>{icon}</span>}
       <span data-slot="tool-call-verb" className={toolCallVerbVariants()}>{verb}</span>
       <span data-slot="tool-call-target" className={toolCallTargetVariants()}>
         {target !== undefined && target !== '' && <Target kind={targetKind} text={target} />}
-        {meta != null && <span data-slot="tool-call-meta" className={toolCallMetaVariants()}>{meta}</span>}
+        {meta !== null && meta !== undefined && <span data-slot="tool-call-meta" className={toolCallMetaVariants()}>{meta}</span>}
       </span>
       <span data-slot="tool-call-end" className={toolCallEndVariants()}>
         <span data-slot="tool-call-status" data-status={status} aria-hidden className={cn(toolCallStatusVariants({ status }), changed && (status === 'failed' || status === 'blocked') && 'animate-pop')}>

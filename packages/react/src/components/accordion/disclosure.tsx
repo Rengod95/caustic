@@ -40,7 +40,7 @@ export function Disclosure({
       onValueChange={next => onOpenChange?.(next === 'item')}
     >
       <AccordionItem value="item">
-        <AccordionTrigger chevron="start" icon={icon} accessory={count != null ? <span className="text-text-tertiary tabular-nums">{count}</span> : undefined}>{title}</AccordionTrigger>
+        <AccordionTrigger chevron="start" icon={icon} accessory={count !== null && count !== undefined ?<span className="text-text-tertiary tabular-nums">{count}</span> : undefined}>{title}</AccordionTrigger>
         <AccordionContent>{children}</AccordionContent>
       </AccordionItem>
     </Accordion>

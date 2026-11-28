@@ -1,6 +1,6 @@
 'use client';
 import * as T from '@radix-ui/react-tabs';
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode, type JSX } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Radius, Gap } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -40,8 +40,9 @@ export interface TabsProps extends Omit<ComponentProps<typeof T.Root>, 'value' |
 export function Tabs({ value, defaultValue = '', onValueChange, disabled = false, variant, radius, size, gap, className, ...props }: TabsProps): JSX.Element {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const look = variant ?? 'underline';
+  const ctx = useMemo<Ctx>(() => ({ disabled, gap, variant: look, radius, size, value: current }), [disabled, gap, look, radius, size, current]);
   return (
-    <TabsCtx.Provider value={{ disabled, gap, variant: look, radius, size, value: current }}>
+    <TabsCtx.Provider value={ctx}>
       <T.Root data-slot="tabs" data-variant={look} value={current} onValueChange={setCurrent} className={cn(tabsRootClass, className)} {...props} />
     </TabsCtx.Provider>
   );
@@ -64,7 +65,7 @@ export function TabsList({ className, children, ...props }: ComponentProps<typeo
   }, [ctx.value, variant]);
   // Each pointer move re-arms the guard: the thumb is done after its translate transition, or after snappy + 50 ms.
   useEffect(() => {
-    if (!moves) return;
+    if (!moves) return undefined;
     const timer = window.setTimeout(() => setMoves(0), snappyMs() + 50);
     return () => window.clearTimeout(timer);
   }, [moves]);
@@ -103,7 +104,7 @@ export function TabsTrigger({ count, disabled, className, children, ...props }: 
       {...props}
     >
       {children}
-      {count != null && <span data-slot="tabs-count" className={tabsCountVariants()}>{count}</span>}
+      {count !== null && count !== undefined && <span data-slot="tabs-count" className={tabsCountVariants()}>{count}</span>}
       <span data-slot="tabs-indicator" aria-hidden="true" className={tabsIndicatorVariants({ variant })} />
     </T.Trigger>
   );

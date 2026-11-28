@@ -1,6 +1,6 @@
 'use client';
 import { Check } from '../../icons/index.ts';
-import { createContext, useContext, useId, useRef, type ComponentProps, type KeyboardEvent, type JSX } from 'react';
+import { createContext, useContext, useId, useMemo, useRef, type ComponentProps, type KeyboardEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -39,6 +39,7 @@ export function ThemeGallery({
 }: ThemeGalleryProps): JSX.Element {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
+  const galleryCtx = useMemo(() => ({ value: current, select: setCurrent, variant, radius, shadow }), [current, setCurrent, variant, radius, shadow]);
   // Arrow keys and Home/End select synchronously and move focus, so selection never lags behind roving focus.
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(e);
@@ -54,7 +55,7 @@ export function ThemeGallery({
     if (next?.dataset.value !== undefined) setCurrent(next.dataset.value);
   };
   return (
-    <GalleryCtx.Provider value={{ value: current, select: setCurrent, variant, radius, shadow }}>
+    <GalleryCtx.Provider value={galleryCtx}>
       <div ref={ref} role="radiogroup" data-slot="theme-gallery" className={cn(themeGalleryVariants({ size }), className)} onKeyDown={handleKeyDown} {...props} />
     </GalleryCtx.Provider>
   );
@@ -91,7 +92,7 @@ export function ThemeGalleryItem({ themeId, name, description, preview, checked,
   return (
     <button
       type="button" role="radio" data-slot="theme-gallery-item" data-value={themeId} data-state={selected ? 'checked' : 'unchecked'}
-      aria-checked={selected} aria-labelledby={nameId} aria-describedby={description != null ? captionId : undefined} tabIndex={selected || !ctx?.value ? 0 : -1} disabled={disabled}
+      aria-checked={selected} aria-labelledby={nameId} aria-describedby={description !== null && description !== undefined ? captionId : undefined} tabIndex={selected || !ctx?.value ? 0 : -1} disabled={disabled}
       className={cn(themeGalleryItemVariants({ variant: ctx?.variant, radius: ctx?.radius, shadow: ctx?.shadow }), className)} style={cssVars({ '--m-bg': preview.background, '--m-surf': preview.surface, '--m-acc': preview.accent, '--m-ink': preview.ink, '--m-muted': preview.muted, '--m-r': preview.radius })}
       onClick={e => { onClick?.(e); if (!e.defaultPrevented) ctx?.select(themeId); }}
       {...props}
@@ -116,7 +117,7 @@ export function ThemeGalleryItem({ themeId, name, description, preview, checked,
       <div data-slot="theme-gallery-meta" className={themeGalleryMetaVariants()}>
         <div className="grid min-w-0 flex-1">
           <b id={nameId} data-slot="theme-gallery-name" className={themeGalleryNameVariants()}>{name}</b>
-          {description != null && <span id={captionId} data-slot="theme-gallery-caption" className={themeGalleryCaptionVariants()}>{description}</span>}
+          {description !== null && description !== undefined && <span id={captionId} data-slot="theme-gallery-caption" className={themeGalleryCaptionVariants()}>{description}</span>}
         </div>
         <span data-slot="theme-gallery-swatches" aria-hidden="true" className={themeGallerySwatchesVariants()}>
           <i data-slot="theme-gallery-swatch" className={cn(themeGallerySwatchVariants(), 'bg-(--m-acc)')} />

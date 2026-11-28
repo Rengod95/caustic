@@ -11,7 +11,7 @@ export const isHex = (v: string): boolean => /^[0-9a-fA-F]+$/.test(v) && [3, 4, 
 export function parseHex(hex: string): (Rgb & { a: number }) | null {
   const v = hex.replace(/^#/, '');
   if (!isHex(v)) return null;
-  const full = v.length <= 4 ? [...v].map(c => c + c).join('') : v;
+  const full = v.length <= 4 ? v.split('').map(c => c + c).join('') : v;
   const n = (i: number) => parseInt(full.slice(i, i + 2), 16);
   return { r: n(0), g: n(2), b: n(4), a: full.length === 8 ? Math.round((n(6) / 255) * 100) : 100 };
 }

@@ -37,7 +37,7 @@ export function FrameLabel({
       data-slot="frame-label"
       data-kind={kind}
       data-state={selected ? 'selected' : undefined}
-      className={cn(frameLabelVariants({ kind, variant, radius, size }), padding != null && frameLabelPaddingClass[padding], kind === 'artboard' && selected && 'text-info', className)}
+      className={cn(frameLabelVariants({ kind, variant, radius, size }), padding !== null && padding !== undefined && frameLabelPaddingClass[padding], kind === 'artboard' && selected && 'text-info', className)}
       style={overlayRectStyle(rect, style)}
       {...props}
     >
@@ -46,7 +46,7 @@ export function FrameLabel({
       </span>
       {/* A long name ends in an ellipsis at popover-sm; the size stays visible (owner B); the full name is the layer name. */}
       <span data-slot="frame-label-name" className="max-w-popover-sm min-w-0 truncate">{name}</span>
-      {dimensions != null && <span data-slot="frame-label-size" className={frameLabelSizeVariants({ kind })}>{dimensions}</span>}
+      {dimensions !== null && dimensions !== undefined && <span data-slot="frame-label-size" className={frameLabelSizeVariants({ kind })}>{dimensions}</span>}
     </div>
   );
 }

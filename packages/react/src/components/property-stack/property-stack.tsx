@@ -135,6 +135,8 @@ export interface PropertyStackProps extends Omit<ComponentProps<'section'>, 'tit
 
 const flagged = (flags: boolean | Record<string, boolean> | undefined, id: string) => flags === true || (typeof flags === 'object' && flags[id] === true);
 const say = (label: PropertyStackActionLabel, name: string) => (typeof label === 'function' ? label(name) : name ? `${label} ${name}` : label);
+/** The default item list: one shared empty array, so an omitted `items` does not make a new one on every render. */
+const NO_ITEMS: PropertyItem[] = [];
 
 /** The open inline editor under its row. It is mounted only while open and rises once when a pointer opens it. */
 function InlineDetail({ id, label, instant, children }: { id: string; label?: string | undefined; instant: boolean; children: ReactNode }) {
@@ -148,7 +150,7 @@ function InlineDetail({ id, label, instant, children }: { id: string; label?: st
 
 /** A titled stack of inspector properties (paint layers or effects) built from StackRows, or the bare list when untitled. */
 export function PropertyStack({
-  kind = 'paint', title, items = [], mixed = false, disabled = false, commitMode = 'live', readOnly, labels, selected, detail,
+  kind = 'paint', title, items = NO_ITEMS, mixed = false, disabled = false, commitMode = 'live', readOnly, labels, selected, detail,
   onAdd, onStylesClick, onItemChange, onRemove, onItemOpen, onSelect, onReplaceAll,
   onMove, onDraftChange, onPreviewChange, invalid, describedBy, limits, addDisabled = false, detailMode = 'popover', openItem, defaultOpenItem = null, onOpenItemChange, summaryNote, onFieldFocus, onFieldBlur, onFieldCommit,
   variant, radius, shadow, size, className, ...props
@@ -170,8 +172,7 @@ export function PropertyStack({
   // Rows present at first render stay still; a row added later rises, and a removed one plays its exit (usePresence) before it
   // goes. The rows below an added, removed or moved row slide to their place (useFlip). A keyboard open of an effect detail is
   // instant: the keyboard sets `keys` for its commit.
-  const initial = useRef<Set<string> | null>(null);
-  if (initial.current === null) initial.current = new Set(items.map(item => item.id));
+  const [initial] = useState<ReadonlySet<string>>(() => new Set(items.map(item => item.id)));
   const { entries: stackRows, exited } = usePresence(items, item => item.id);
   const listRef = useRef<HTMLDivElement>(null);
   const [keys, setKeys] = useState(false);
@@ -189,13 +190,15 @@ export function PropertyStack({
         const opacityKey = `opacity:${item.id}`;
         const bad = invalid?.[item.id] === true || contract.isInvalid(opacityKey);
         const body = item.detail ?? detail?.(item);
-        const opened = present && open === item.id && body != null;
+        const hasBody = body !== null && body !== undefined;
+        const opened = present && open === item.id && hasBody;
         const current = selected === item.id || (effect && opened);
         // An effect row opens its editor when pressed; a paint layer opens it from the swatch.
-        const choose = () => { onSelect?.(item.id); if (effect && body != null && !off) setOpen(opened ? null : item.id); };
-        const interactive = onSelect != null || (effect && body != null);
+        const choose = () => { onSelect?.(item.id); if (effect && hasBody && !off) setOpen(opened ? null : item.id); };
+        const interactive = (onSelect !== null && onSelect !== undefined) || (effect && hasBody);
         const press = () => { if (!off && !held) onItemOpen?.(item.id); };
-        const well = effect ? item.icon : item.icon != null ? (
+        const hasIcon = item.icon !== null && item.icon !== undefined;
+        const well = effect ? item.icon : hasIcon ? (
           <IconButton size="xs" label={`${name || 'Paint'} color`} onClick={press}>{item.icon}</IconButton>
         ) : (
           <ColorWell
@@ -217,7 +220,7 @@ export function PropertyStack({
               onMoveUp: () => onMove({ id: item.id, direction: 'up' }), onMoveDown: () => onMove({ id: item.id, direction: 'down' }),
               moveUpDisabled: index === 0, moveDownDisabled: index === items.length - 1,
             } : {})}
-            leading={!effect && body != null && mode === 'popover' ? (
+            leading={!effect && hasBody && mode === 'popover' ? (
               <Popover
                 open={opened} onOpenChange={next => { if (!off && !held) setOpen(next ? item.id : null); }} side="left" align="center" aria-label={item.detailLabel}
                 anchor={well}
@@ -227,7 +230,7 @@ export function PropertyStack({
                 </div>
                 {body}
               </Popover>
-            ) : !effect && body != null && mode === 'inline' ? (
+            ) : !effect && hasBody && mode === 'inline' ? (
               <span className="contents" onClickCapture={() => { if (!off && !held) setOpen(opened ? null : item.id); }}>{well}</span>
             ) : well}
             control={!effect && item.opacity !== undefined ? (
@@ -247,14 +250,14 @@ export function PropertyStack({
             onHiddenChange={hidden => { contract.commit(`visibility:${item.id}`, { field: 'visibility', id: item.id, value: hidden }, () => onItemChange?.({ id: item.id, hidden })); }}
             onRemove={() => onRemove?.(item.id)}
             aria-current={current || undefined}
-            onClick={(e: MouseEvent<HTMLDivElement>) => { if (!(e.target as HTMLElement).closest('button, input')) choose(); }}
-            className={cn(interactive && 'outline-none focus-visible:shadow-focus', current && propertyStackRowSelectedVariants(), propertyStackRowMotionVariants({ enter: initial.current?.has(item.id) !== true, leaving: !present }))}
+            onClick={(e: MouseEvent<HTMLDivElement>) => { if (!(e.target instanceof Element && e.target.closest('button, input') !== null)) choose(); }}
+            className={cn(interactive && 'outline-none focus-visible:shadow-focus', current && propertyStackRowSelectedVariants(), propertyStackRowMotionVariants({ enter: !initial.has(item.id), leaving: !present }))}
             {...(interactive ? {
               tabIndex: 0,
               onKeyDown: (e: KeyboardEvent<HTMLDivElement>) => {
                 if (e.target !== e.currentTarget || (e.key !== 'Enter' && e.key !== ' ')) return;
                 e.preventDefault();
-                if (effect && body != null) setKeys(true);
+                if (effect && hasBody) setKeys(true);
                 choose();
               },
             } : {})}
@@ -280,7 +283,7 @@ export function PropertyStack({
         </span>
         <Button data-slot="property-stack-replace" variant="ghost" size="xs" disabled={disabled === true} {...busy} onClick={() => { if (!all) onReplaceAll?.(); }}>{labels.replaceAll}</Button>
       </div>
-      {summaryNote != null && <p data-slot="property-stack-note" className="m-0 text-caption text-text-tertiary">{summaryNote}</p>}
+      {summaryNote !== null && summaryNote !== undefined && <p data-slot="property-stack-note" className="m-0 text-caption text-text-tertiary">{summaryNote}</p>}
     </>
   ) : null;
 
@@ -298,10 +301,10 @@ export function PropertyStack({
     >
       <div data-slot="property-stack-header" className="flex items-center justify-between text-caption font-semibold text-text-secondary">
         <span data-slot="property-stack-title" id={titleId} className={propertyStackTitleVariants()}>{title}</span>
-        {mixed || (onStylesClick == null && labels.add == null) ? null : (
+        {mixed || ((onStylesClick === null || onStylesClick === undefined) && (labels.add === null || labels.add === undefined)) ? null : (
           <span data-slot="property-stack-actions" className="flex items-center gap-2">
             {onStylesClick && <IconButton data-slot="property-stack-styles" size="xs" label={labels.styles ?? ''} disabled={disabled === true} {...busy} onClick={() => { if (!all) onStylesClick(); }}><Grid2x2 /></IconButton>}
-            {labels.add != null && <IconButton data-slot="property-stack-add" size="xs" label={labels.add} disabled={disabled === true || addDisabled} {...busy} onClick={() => { if (!all) onAdd?.(); }}><Plus /></IconButton>}
+            {labels.add !== null && labels.add !== undefined && <IconButton data-slot="property-stack-add" size="xs" label={labels.add} disabled={disabled === true || addDisabled} {...busy} onClick={() => { if (!all) onAdd?.(); }}><Plus /></IconButton>}
           </span>
         )}
       </div>

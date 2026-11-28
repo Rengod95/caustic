@@ -24,7 +24,7 @@ const COPIED_MS = 1500;
 function useCopied(text: string, onCopy: ((text: string) => void) | undefined) {
   const [copies, setCopies] = useState(0);
   useEffect(() => {
-    if (copies === 0) return;
+    if (copies === 0) return undefined;
     const timer = window.setTimeout(() => { setCopies(0); }, COPIED_MS);
     return () => { window.clearTimeout(timer); };
   }, [copies]);

@@ -27,7 +27,7 @@ export function AliasChain({ items, size = 'md', gap, className, ...props }: Ali
       {items.map((name, i) => {
         const last = i === items.length - 1;
         return (
-          <li key={`${i}:${name}`} data-slot={last ? 'alias-chain-resolved' : 'alias-chain-item'} aria-current={last ? 'true' : undefined} className={aliasChainItemVariants({ gap })}>
+          <li key={name} data-slot={last ? 'alias-chain-resolved' : 'alias-chain-item'} aria-current={last ? 'true' : undefined} className={aliasChainItemVariants({ gap })}>
             {i === 0 ? null : <span data-slot="alias-chain-arrow" aria-hidden className={aliasChainArrowVariants()}><ArrowRight size={ARROW_PX[size]} /></span>}
             <Badge token size={size} data-slot="alias-chain-name" className={cn(aliasChainChipPadding[size], last && aliasChainResolvedClass)}>{name}</Badge>
           </li>

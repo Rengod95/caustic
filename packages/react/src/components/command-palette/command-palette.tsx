@@ -51,11 +51,11 @@ export interface CommandPaletteProps extends Omit<ComponentProps<'div'>, 'childr
 export function matchesShortcut(e: Pick<KeyboardEvent, 'key' | 'metaKey' | 'ctrlKey' | 'shiftKey' | 'altKey'>, chord: string): boolean {
   const parts = chord.toLowerCase().split('+').map(p => p.trim());
   const key = parts[parts.length - 1];
-  const mods = parts.slice(0, -1);
+  const mods = new Set(parts.slice(0, -1));
   return e.key.toLowerCase() === key
-    && (e.metaKey || e.ctrlKey) === mods.includes('mod')
-    && e.shiftKey === mods.includes('shift')
-    && e.altKey === mods.includes('alt');
+    && (e.metaKey || e.ctrlKey) === mods.has('mod')
+    && e.shiftKey === mods.has('shift')
+    && e.altKey === mods.has('alt');
 }
 
 /** A command palette: a Dialog holding an inline Combobox. A global chord opens it; Enter runs the highlighted command. */
@@ -65,7 +65,7 @@ export function CommandPalette({
   const [isOpen, setOpen] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen ?? inline, onChange: onOpenChange });
 
   useEffect(() => {
-    if (shortcut === undefined) return;
+    if (shortcut === undefined) return undefined;
     const onKey = (e: KeyboardEvent) => {
       if (!matchesShortcut(e, shortcut)) return;
       e.preventDefault();
@@ -78,8 +78,8 @@ export function CommandPalette({
   const comboGroups: ComboboxGroupData[] = groups.map(g => ({
     label: g.label,
     options: g.items.map(i => ({
-      value: i.value, label: i.label, ...(i.description != null ? { description: i.description } : {}),
-      ...(i.icon != null ? { leading: i.icon } : {}),
+      value: i.value, label: i.label, ...(i.description !== null && i.description !== undefined ? { description: i.description } : {}),
+      ...(i.icon !== null && i.icon !== undefined ? { leading: i.icon } : {}),
       ...(i.shortcut !== undefined ? { meta: <Kbd size="xs">{i.shortcut}</Kbd> } : {}),
       ...(i.disabled ? { disabled: true } : {}),
     })),

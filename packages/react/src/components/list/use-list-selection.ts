@@ -47,10 +47,13 @@ export interface UseListSelectionResult extends ListSelection {
   };
 }
 
-const toArray = (v: string | null | string[] | undefined): string[] => (v == null ? [] : Array.isArray(v) ? v : [v]);
+const toArray = (v: string | null | string[] | undefined): string[] => (v === null || v === undefined ? [] : Array.isArray(v) ? v : [v]);
 
 /** The focusable choice of each row: a ListRow trigger, or a custom row that is itself the choice. */
 const CHOICE = '[data-item-value]:not([data-disabled]) [data-slot=list-trigger]:not(:disabled), [role=radio][data-item-value]:not(:disabled)';
+
+/** The arrow keys of a single selection: down and right move forward, up and left move back. */
+const ARROW_STEP = new Map<string, number>([['ArrowDown', 1], ['ArrowRight', 1], ['ArrowUp', -1], ['ArrowLeft', -1]]);
 
 /**
  * Headless single or multiple selection for a List (the former ListSelection). List calls it for its selectionMode props;
@@ -63,7 +66,12 @@ export function useListSelection({
   const [selected, setSelected] = useControllableState<string[]>({
     value: value === undefined ? undefined : toArray(value),
     defaultValue: toArray(defaultValue),
-    onChange: next => onValueChange?.(mode === 'multiple' ? next : (next[0] as string)),
+    onChange: next => {
+      if (mode === 'multiple') { onValueChange?.(next); return; }
+      // Single mode always reports one value: select sets [value].
+      const [first] = next;
+      if (first !== undefined) onValueChange?.(first);
+    },
   });
 
   const select = (v: string) => {
@@ -73,26 +81,27 @@ export function useListSelection({
       return;
     }
     const on = selected.includes(v);
-    const order = Array.from(rootRef.current?.querySelectorAll<HTMLElement>('[data-item-value]') ?? []).map(r => r.dataset.itemValue!);
+    const order = Array.from(rootRef.current?.querySelectorAll<HTMLElement>('[data-item-value]') ?? []).flatMap(r => { const id = r.dataset.itemValue; return id === undefined ? [] : [id]; });
     const next = on ? selected.filter(s => s !== v) : [...selected, v];
     setSelected(order.length ? order.filter(o => next.includes(o)).concat(next.filter(n => !order.includes(n))) : next);
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
     if (e.defaultPrevented || mode !== 'single') return;
-    const keys: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
     const choices = Array.from(e.currentTarget.querySelectorAll<HTMLElement>(CHOICE));
-    const at = choices.indexOf(document.activeElement as HTMLElement);
+    const at = choices.findIndex(c => c === document.activeElement);
     if (at < 0) return;
     let to = -1;
-    if (e.key in keys) to = (at + keys[e.key]! + choices.length) % choices.length;
+    const step = ARROW_STEP.get(e.key);
+    if (step !== undefined) to = (at + step + choices.length) % choices.length;
     else if (e.key === 'Home') to = 0;
     else if (e.key === 'End') to = choices.length - 1;
-    if (to < 0 || !choices[to]) return;
+    const target = choices[to];
+    if (to < 0 || target === undefined) return;
     e.preventDefault();
-    choices[to]!.focus();
-    const v = choices[to]!.closest<HTMLElement>('[data-item-value]')?.dataset.itemValue;
-    if (v != null) select(v);
+    target.focus();
+    const v = target.closest<HTMLElement>('[data-item-value]')?.dataset.itemValue;
+    if (v !== undefined) select(v);
   };
 
   const state: ListSelection = {

@@ -60,7 +60,7 @@ export function DatePicker({
 }: DatePickerProps): JSX.Element {
   const field = useFieldContext();
   const size = sizeProp ?? field?.size;
-  const [val, setVal] = useControllableState<DateValue | null>({ value, defaultValue: defaultValue ?? null, onChange: v => { if (v != null) onValueChange?.(v); } });
+  const [val, setVal] = useControllableState<DateValue | null>({ value, defaultValue: defaultValue ?? null, onChange: v => { if (v !== null && v !== undefined) onValueChange?.(v); } });
   const [isOpen, setOpen] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen ?? false, onChange: onOpenChange });
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -74,15 +74,15 @@ export function DatePicker({
     setVal(v);
     if (complete(v)) { setOpen(false); if (inline) triggerRef.current?.focus(); }
   };
-  const range = val != null && typeof val !== 'string' ? val : null;
+  const range = val !== null && val !== undefined && typeof val !== 'string' ? val : null;
   const single = typeof val === 'string' ? val : null;
-  const days = range?.to != null && range.to !== range.from ? Math.round((parseIso(range.to).getTime() - parseIso(range.from).getTime()) / 86_400_000) + 1 : null;
-  const length = days != null && formatRangeLength ? formatRangeLength(days) : null;
+  const days = range?.to !== null && range?.to !== undefined && range.to !== range.from ? Math.round((parseIso(range.to).getTime() - parseIso(range.from).getTime()) / 86_400_000) + 1 : null;
+  const length = days !== null && days !== undefined && formatRangeLength ? formatRangeLength(days) : null;
 
   const trigger = (
     <PickerTrigger
       ref={triggerRef} data-slot="date-picker-trigger" {...defined({ variant, radius, size, placeholder })} leading={<CalendarIcon />}
-      trailing={<>{text && length != null ? <span data-slot="date-picker-length" className={datePickerLengthVariants()}>{length}</span> : null}<PickerTriggerChevron kind="dropdown" /></>}
+      trailing={<>{text && length !== null && length !== undefined ? <span data-slot="date-picker-length" className={datePickerLengthVariants()}>{length}</span> : null}<PickerTriggerChevron kind="dropdown" /></>}
       open={isOpen} {...defined({ invalid: invalid ?? field?.invalid, disabled: disabled ?? field?.disabled, id: field?.id })}
       aria-haspopup="dialog" {...defined({ 'aria-describedby': field?.describedBy })}
       {...defined({ 'aria-labelledby': field ? `${field.id}-label ${field.id}` : undefined })}

@@ -55,9 +55,9 @@ const LADDER: Pick<ButtonProps, 'tone' | 'variant'>[] = [{ tone: 'neutral', vari
 const BUTTON_SIZE: Record<EmptyStateSize, EmptyStateSize> = { xs: 'xs', sm: 'xs', md: 'sm', lg: 'md' };
 
 const isActionList = (a: EmptyStateProps['actions']): a is EmptyStateActions =>
-  Array.isArray(a) && a.length > 0 && a.every(x => x != null && typeof x === 'object' && !isValidElement(x) && 'label' in x);
+  Array.isArray(a) && a.length > 0 && a.every(x => x !== null && x !== undefined && typeof x === 'object' && !isValidElement(x) && 'label' in x);
 
-const shown = (n: ReactNode) => n != null && n !== false;
+const shown = (n: ReactNode) => n !== null && n !== undefined && n !== false;
 
 /** Fills a region that has no content yet, or no results: a mark (icon or media), title, reason and one to three next actions. */
 export function EmptyState({
@@ -68,7 +68,7 @@ export function EmptyState({
   const markNode = shown(media)
     ? <div data-slot="empty-state-media" className={emptyStateMedia({ size })}>{media}</div>
     : m === 'icon'
-      ? (icon != null ? <span data-slot="empty-state-icon" aria-hidden="true" className={cn(emptyStateIcon({ size, tone }))}>{icon}</span> : null)
+      ? (icon !== null && icon !== undefined ? <span data-slot="empty-state-icon" aria-hidden="true" className={cn(emptyStateIcon({ size, tone }))}>{icon}</span> : null)
       : shown(m)
         ? <div data-slot="empty-state-media" className={emptyStateMedia({ size })}>{m}</div>
         : null;
@@ -80,13 +80,13 @@ export function EmptyState({
       {markNode}
       <div data-slot="empty-state-text" className={emptyStateText({ size })}>
         <b data-slot="empty-state-title" className={emptyStateTitle({ size })}>{title}</b>
-        {description != null && <p data-slot="empty-state-description" className={emptyStateDescription()}>{description}</p>}
+        {description !== null && description !== undefined && <p data-slot="empty-state-description" className={emptyStateDescription()}>{description}</p>}
       </div>
-      {actions != null && (
+      {actions !== null && actions !== undefined && (
         <div data-slot="empty-state-actions" data-count={list?.length} className={emptyStateActions()}>
-          {list
-            ? list.map(({ label, icon: glyph, ...a }, i) => <Button key={i} size={BUTTON_SIZE[size ?? 'md']} {...LADDER[i]} {...a} iconStart={glyph}>{label}</Button>)
-            : (actions as ReactNode)}
+          {isActionList(actions)
+            ? actions.slice(0, 3).map(({ label, icon: glyph, ...a }, i) => <Button key={i} size={BUTTON_SIZE[size ?? 'md']} {...LADDER[i]} {...a} iconStart={glyph}>{label}</Button>)
+            : actions}
         </div>
       )}
     </div>

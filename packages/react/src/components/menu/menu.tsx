@@ -1,6 +1,6 @@
 'use client';
 import * as DM from '@radix-ui/react-dropdown-menu';
-import { createContext, useCallback, useContext, useId, useState, type ComponentProps, type ReactNode, type JSX } from 'react';
+import { createContext, useCallback, useContext, useId, useMemo, useState, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
@@ -85,11 +85,14 @@ export function Menu({
   // A ghost menu sits flat: unless a shadow is given, the elevation drops with the variant. motion/react animates the surface, so its CSS enter is off.
   const surface = menuSurfaceVariants({ variant, radius, shadow: shadow ?? (variant === 'ghost' ? 'none' : undefined), enter: 'none' });
 
+  const floatingContext = useMemo<MenuContextValue>(() => ({ inline: false, close: () => {}, size, reduced }), [size, reduced]);
+  const inlineContext = useMemo<MenuContextValue>(() => ({ inline: true, close, size, reduced }), [close, size, reduced]);
+
   if (!inline) {
     return (
-      <MenuContext.Provider value={{ inline: false, close: () => {}, size, reduced }}>
+      <MenuContext.Provider value={floatingContext}>
         <DM.Root open={isOpen} onOpenChange={setOpen}>
-          {trigger != null && <DM.Trigger asChild>{trigger}</DM.Trigger>}
+          {trigger !== null && trigger !== undefined && <DM.Trigger asChild>{trigger}</DM.Trigger>}
           {/* The portal and the content stay mounted while the exit plays. AnimatePresence removes the content when the exit ends. */}
           <DM.Portal forceMount>
             <AnimatePresence>
@@ -108,7 +111,7 @@ export function Menu({
   }
 
   return (
-    <MenuContext.Provider value={{ inline: true, close, size, reduced }}>
+    <MenuContext.Provider value={inlineContext}>
       <AnimatePresence>
         {isOpen && (
           <InlineSurface
@@ -143,9 +146,9 @@ export function MenuItem({
   };
   const body = (
     <>
-      {icon != null && <span data-slot="menu-icon" aria-hidden="true" className={menuIconVariants({ danger })}>{icon}</span>}
+      {icon !== null && icon !== undefined && <span data-slot="menu-icon" aria-hidden="true" className={menuIconVariants({ danger })}>{icon}</span>}
       <span data-slot="menu-label" className="min-w-0 truncate">{children}</span>
-      {end != null && <span data-slot="menu-end" className={menuEndVariants()}>{end}</span>}
+      {end !== null && end !== undefined && <span data-slot="menu-end" className={menuEndVariants()}>{end}</span>}
     </>
   );
 
@@ -161,15 +164,16 @@ export function MenuItem({
       </DM.Item>
     );
   }
+  const { onFocus, onBlur, onPointerMove, ...inlineProps } = props;
   return (
     <motion.button
       type="button" role={role} data-slot="menu-item" {...defined({ variants: itemMotion, style: motionStyle(style) })} tabIndex={-1}
       aria-disabled={disabled || undefined}
       data-disabled={disabled ? '' : undefined}
       data-highlighted={highlighted ? '' : undefined}
-      onFocus={e => { setHighlighted(true); props.onFocus?.(e); }}
-      onBlur={e => { setHighlighted(false); props.onBlur?.(e); }}
-      onPointerMove={e => { if (!disabled && document.activeElement !== e.currentTarget) e.currentTarget.focus(); props.onPointerMove?.(e); }}
+      onFocus={e => { setHighlighted(true); onFocus?.(e); }}
+      onBlur={e => { setHighlighted(false); onBlur?.(e); }}
+      onPointerMove={e => { if (!disabled && document.activeElement !== e.currentTarget) e.currentTarget.focus(); onPointerMove?.(e); }}
       onClick={e => {
         onClick?.(e);
         if (disabled || e.defaultPrevented) return;
@@ -178,7 +182,7 @@ export function MenuItem({
         if (!ev.defaultPrevented) ctx.close();
       }}
       {...shared}
-      {...defined(props)}
+      {...defined(inlineProps)}
     >
       {body}
     </motion.button>

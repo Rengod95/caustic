@@ -26,13 +26,20 @@ const GLYPH = /([⌘⇧⌥⌃⎋↵⏎⌫⌦⇥←→↑↓])/u;
  */
 function withGlyphs(child: ReactNode): ReactNode {
   if (typeof child !== 'string') return child;
-  return child.split(GLYPH).filter(part => part !== '').map((part, i) => (
+  // A run is keyed by its offset in the text: unique, and it stays with its text rather than with its place in the list.
+  const runs: { key: number; part: string }[] = [];
+  let offset = 0;
+  for (const part of child.split(GLYPH)) {
+    if (part !== '') runs.push({ key: offset, part });
+    offset += part.length;
+  }
+  return runs.map(({ key, part }) => (
     // ⌘ is not in the UI font: the fallback font draws it about 1px off the cap centre and differently per platform, so it is the Command icon (as big as the text, centred like any icon). The symbol stays in the text for screen readers.
     part === '⌘'
-      ? <span key={i} data-slot="kbd-glyph" className="inline-flex"><Command aria-hidden /><span className="sr-only">⌘</span></span>
+      ? <span key={key} data-slot="kbd-glyph" className="inline-flex"><Command aria-hidden /><span className="sr-only">⌘</span></span>
       : GLYPH.test(part)
-      ? <span key={i} data-slot="kbd-glyph" className="inline-block leading-none [text-box:trim-both_cap_alphabetic]">{part}</span>
-      : <span key={i} data-slot="kbd-text" className="inline-block [text-box:trim-both_cap_alphabetic]">{part}</span>
+      ? <span key={key} data-slot="kbd-glyph" className="inline-block leading-none [text-box:trim-both_cap_alphabetic]">{part}</span>
+      : <span key={key} data-slot="kbd-text" className="inline-block [text-box:trim-both_cap_alphabetic]">{part}</span>
   ));
 }
 

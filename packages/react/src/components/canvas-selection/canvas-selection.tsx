@@ -82,7 +82,7 @@ export function CanvasSelection({
       {select && rotate && (
         <span data-slot="canvas-selection-rotate" className={cn(canvasSelectionRotateVariants({ size }))} onPointerDown={event => onHandlePointerDown?.({ handle: 'rotate', event })} />
       )}
-      {mode !== 'hover' && (children ?? (label != null && <CanvasSelectionLabel {...defined({ size })}>{label}</CanvasSelectionLabel>))}
+      {mode !== 'hover' && (children ?? (label !== null && label !== undefined && <CanvasSelectionLabel {...defined({ size })}>{label}</CanvasSelectionLabel>))}
     </div>
   );
 }

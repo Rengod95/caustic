@@ -1,5 +1,5 @@
-import type { FocusEvent, KeyboardEvent, Dispatch, SetStateAction } from 'react';
-import { useCommittedValue, type CommittedValueDraft, type CommittedValueError, type CommittedValueResult } from './use-committed-value.ts';
+import type { FocusEvent, KeyboardEvent } from 'react';
+import { useCommittedValue, type CommittedValueDraft, type CommittedValueResult } from './use-committed-value.ts';
 
 /** The value-model props every numeric field (NumberField, NumberStepper) takes. */
 export interface NumericFieldOptions {

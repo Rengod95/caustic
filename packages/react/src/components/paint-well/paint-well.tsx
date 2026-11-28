@@ -1,6 +1,6 @@
 'use client';
 import { Link2, Unlink } from '../../icons/index.ts';
-import { useId, useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { useId, useState, type ComponentProps, type ReactNode } from 'react';
 import type * as React from 'react';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
@@ -114,22 +114,24 @@ export function PaintWell({
   const wellProps = anchor === 'well' ? { ref: anchorRef, id: anchorId, onKeyDown: anchorKeyDown, onPointerDown: anchorPointerDown, 'aria-expanded': anchorExpanded, 'aria-haspopup': anchorHaspopup, 'aria-controls': anchorControls, 'data-state': anchorState } : {};
   const [paint, setPaint] = useControllableState<PaintValue>({ value, defaultValue, onChange: v => onValueChange?.(v) });
   const messageId = useId();
-  const lastValid = useRef(fallback.hex);
+  // The last usable hex, kept while the draft is invalid. It is set during render (not in an effect), so this render already shows it.
+  const [lastValid, setLastValid] = useState(fallback.hex);
   const [hexInvalid, setHexInvalid] = useState(false);
-  if (validHex(paint.hex)) lastValid.current = paint.hex;
-  const bound = token != null;
+  const shownHex = validHex(paint.hex) ? paint.hex : lastValid;
+  if (shownHex !== lastValid) setLastValid(shownHex);
+  const bound = token !== null && token !== undefined;
   const isMixed = (k: 'hex' | 'alpha' | 'well') => (typeof mixed === 'object' ? mixed[k] === true : mixed);
   const isDisabled = (k: PaintWellField) => (typeof disabled === 'object' ? disabled[k] === true : disabled);
   const isReadOnly = (k: PaintWellField) => readOnly?.[k] === true;
   const wellMixed = isMixed('well');
-  const solid = `#${lastValid.current}`;
+  const solid = `#${shownHex}`;
   const translucent = !bound && !wellMixed && paint.alpha < 100;
   const wellColor = bound ? tokenColor : translucent ? `color-mix(in oklab, ${solid} ${paint.alpha}%, transparent)` : solid;
   const hexBad = invalid || contract.isInvalid('hex');
-  const draftInvalid = commitMode === 'release' && hexInvalid && invalidMessage != null && invalidMessage !== false;
-  const ownerInvalid = hexBad && message != null && message !== false;
+  const draftInvalid = commitMode === 'release' && hexInvalid && invalidMessage !== null && invalidMessage !== undefined && invalidMessage !== false;
+  const ownerInvalid = hexBad && message !== null && message !== undefined && message !== false;
   const shownMessage = ownerInvalid ? message : draftInvalid ? invalidMessage : null;
-  const hasMessage = shownMessage != null;
+  const hasMessage = shownMessage !== null && shownMessage !== undefined;
   const wellInert = isDisabled('well') || isReadOnly('well');
   const hexField = useHexInput({
     value: paint.hex, mixed: isMixed('hex'), invalid: hexBad, disabled: isDisabled('hex'), readOnly: isReadOnly('hex'), commitMode,

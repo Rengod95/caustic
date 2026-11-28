@@ -5,10 +5,11 @@ export interface DismissClock {
   clearTimeout(id: unknown): void;
 }
 
+// The page clock hands out numeric ids, so the system clock narrows the opaque id to a number before it clears.
 const system: DismissClock = {
   now: () => performance.now(),
-  setTimeout: (run, ms) => setTimeout(run, ms),
-  clearTimeout: id => clearTimeout(id as ReturnType<typeof setTimeout>),
+  setTimeout: (run, ms) => window.setTimeout(run, ms),
+  clearTimeout: id => { if (typeof id === 'number') window.clearTimeout(id); },
 };
 
 /**

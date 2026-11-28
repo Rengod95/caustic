@@ -62,7 +62,7 @@ export function ListDescription({ variant, radius, size, termWidth, flush = fals
 export function ListDescriptionRow({ term, code = false, copyValue, onCopy, className, children, ...props }: ListDescriptionRowProps): JSX.Element {
   const size = useContext(SizeContext);
   const copy = () => {
-    if (copyValue == null) return;
+    if (copyValue === null || copyValue === undefined) return;
     onCopy?.(copyValue);
     try { void globalThis.navigator?.clipboard?.writeText(copyValue)?.catch(() => {}); } catch { /* clipboard unavailable */ }
   };
@@ -71,7 +71,7 @@ export function ListDescriptionRow({ term, code = false, copyValue, onCopy, clas
       <dt data-slot="list-description-term" className={listDescriptionTerm()}>{term}</dt>
       <dd data-slot="list-description-value" data-code={code || undefined} className={listDescriptionValue({ code })}>
         <span data-slot="list-description-value-text" className={listDescriptionValueText()}>{children}</span>
-        {copyValue != null && (
+        {copyValue !== null && copyValue !== undefined && (
           <div data-slot="list-description-action" role="none" className={listDescriptionAction()}>
             <IconButton size="xs" label={typeof term === 'string' ? `Copy ${term}` : 'Copy'} onClick={copy}><Copy /></IconButton>
           </div>

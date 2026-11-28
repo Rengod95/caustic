@@ -1,6 +1,6 @@
 'use client';
 import { Check } from '../../icons/index.ts';
-import { createContext, useContext, useId, useRef, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
+import { createContext, useCallback, useContext, useId, useMemo, useRef, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Gap, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -71,10 +71,10 @@ export function ChoiceGroup({
   const [current, setCurrent] = useControllableState<string | string[]>({ value, defaultValue: defaultValue ?? (type === 'single' ? '' : []), onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
   const questionId = useId();
-  const select = (v: string) => {
+  const select = useCallback((v: string) => {
     if (type === 'single') setCurrent(v);
     else { const list = Array.isArray(current) ? current : []; setCurrent(list.includes(v) ? list.filter(x => x !== v) : [...list, v]); }
-  };
+  }, [type, current, setCurrent]);
   // Single: arrow keys choose the item they move to, so the selection never lags behind roving focus. Multiple: every
   // checkbox is its own tab stop and Space toggles it.
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -91,15 +91,19 @@ export function ChoiceGroup({
     if (next?.dataset.value !== undefined) setCurrent(next.dataset.value);
   };
   const cols = columns ?? 'auto';
-  const named = question != null && props['aria-label'] == null && props['aria-labelledby'] == null;
+  const named = question !== null && question !== undefined && (props['aria-label'] === null || props['aria-label'] === undefined) && (props['aria-labelledby'] === null || props['aria-labelledby'] === undefined);
+  const group = useMemo(
+    () => ({ layout: resolved, type, value: current, select, disabled, variant, radius, size, selection }),
+    [resolved, type, current, select, disabled, variant, radius, size, selection],
+  );
   return (
-    <GroupCtx.Provider value={{ layout: resolved, type, value: current, select, disabled, variant, radius, size, selection }}>
+    <GroupCtx.Provider value={group}>
       <div
         ref={ref} role={type === 'single' ? 'radiogroup' : 'group'} aria-disabled={disabled || undefined} aria-labelledby={named ? questionId : undefined}
         data-slot="choice-group" data-layout={resolved} data-type={type} data-columns={cols}
         className={cn(choiceGroupVariants({ layout: resolved, columns: cols, gap }), className)} onKeyDown={handleKeyDown} {...props}
       >
-        {question != null && <span id={questionId} data-slot="choice-group-question" className={choiceGroupQuestionVariants()}>{question}</span>}
+        {question !== null && question !== undefined && <span id={questionId} data-slot="choice-group-question" className={choiceGroupQuestionVariants()}>{question}</span>}
         {children}
       </div>
     </GroupCtx.Provider>
@@ -142,19 +146,19 @@ export function ChoiceGroupItem({
         className={cn(choiceGroupCardVariants({ variant: ctx.variant, size: ctx.size, radius: ctx.radius, selection: ctx.selection }), className)}
         onClick={choose} {...props}
       >
-        <b data-slot="choice-group-title" className={cn(choiceGroupCardTitleVariants({ size: ctx.size, selection: ctx.selection }), icon != null && 'flex items-center gap-8')}>
-          {icon != null && <span data-slot="choice-group-icon" aria-hidden="true" className={choiceGroupIconVariants()}>{icon}</span>}
+        <b data-slot="choice-group-title" className={cn(choiceGroupCardTitleVariants({ size: ctx.size, selection: ctx.selection }), icon !== null && icon !== undefined && 'flex items-center gap-8')}>
+          {icon !== null && icon !== undefined && <span data-slot="choice-group-icon" aria-hidden="true" className={choiceGroupIconVariants()}>{icon}</span>}
           {title}
         </b>
         <span aria-hidden data-slot="choice-group-indicator" className={choiceGroupCardIndicatorVariants({ selection: ctx.selection })}>
           <span data-slot="choice-group-indicator-dot" className="size-radio-dot rounded-full bg-current opacity-0 group-data-[state=checked]/choice:opacity-100 group-data-[state=checked]/choice:animate-pop group-data-[type=checkbox]/choice:hidden" />
           <Check className="hidden opacity-0 group-data-[type=checkbox]/choice:block group-data-[state=checked]/choice:opacity-100 group-data-[state=checked]/choice:animate-pop" />
         </span>
-        {description != null && <span data-slot="choice-group-description" className={choiceGroupCardDescriptionVariants({ size: ctx.size, selection: ctx.selection })}>{description}</span>}
-        {price != null && (
+        {description !== null && description !== undefined && <span data-slot="choice-group-description" className={choiceGroupCardDescriptionVariants({ size: ctx.size, selection: ctx.selection })}>{description}</span>}
+        {price !== null && price !== undefined && (
           <span data-slot="choice-group-price" className={choiceGroupPriceVariants({ selection: ctx.selection })}>
             {price}
-            {priceUnit != null && <small data-slot="choice-group-price-unit" className={choiceGroupPriceUnitVariants({ selection: ctx.selection })}>{priceUnit}</small>}
+            {priceUnit !== null && priceUnit !== undefined && <small data-slot="choice-group-price-unit" className={choiceGroupPriceUnitVariants({ selection: ctx.selection })}>{priceUnit}</small>}
           </span>
         )}
       </button>
@@ -172,7 +176,7 @@ export function ChoiceGroupItem({
       </span>
       <span data-slot="choice-group-title" className="block">
         {title}
-        {description != null && <span data-slot="choice-group-description" className={choiceGroupAnswerDescriptionVariants({ size: ctx.size, selection: ctx.selection })}>{description}</span>}
+        {description !== null && description !== undefined && <span data-slot="choice-group-description" className={choiceGroupAnswerDescriptionVariants({ size: ctx.size, selection: ctx.selection })}>{description}</span>}
       </span>
     </button>
   );

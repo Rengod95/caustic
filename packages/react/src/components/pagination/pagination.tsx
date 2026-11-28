@@ -27,14 +27,18 @@ export interface PaginationProps extends Omit<ComponentProps<'nav'>, 'defaultVal
   stepLabel?: 'text' | 'icon';
 }
 
+/** A page button, or a gap that stands for the skipped run after the page `gapAfter`. */
+type PageSlot = number | { gapAfter: number };
+
 /** Always the first and last page, the current page and its siblings; any skipped run becomes one gap. */
-function pageWindow(current: number, count: number, siblings: number): (number | 'gap')[] {
+function pageWindow(current: number, count: number, siblings: number): PageSlot[] {
   const keep = new Set<number>([1, count]);
   for (let p = current - siblings; p <= current + siblings; p++) if (p >= 1 && p <= count) keep.add(p);
-  const sorted = [...keep].sort((a, b) => a - b);
-  const out: (number | 'gap')[] = [];
+  const sorted = [...keep].toSorted((a, b) => a - b);
+  const out: PageSlot[] = [];
   sorted.forEach((p, i) => {
-    if (i > 0 && p - sorted[i - 1]! > 1) out.push('gap');
+    const prev = sorted[i - 1];
+    if (prev !== undefined && p - prev > 1) out.push({ gapAfter: prev });
     out.push(p);
   });
   return out;
@@ -57,16 +61,16 @@ export function Pagination({
       <button type="button" data-slot="pagination-prev" aria-label="Previous page" disabled={page <= 1} className={step} onClick={() => go(page - 1)}>
         <ChevronLeft className="size-icon-sm" aria-hidden />{words && 'Prev'}
       </button>
-      {pageWindow(page, count, siblingCount).map((p, i) => p === 'gap' ? (
-        <span key={`gap-${i}`} data-slot="pagination-gap" aria-hidden="true" className={paginationGap()}>…</span>
-      ) : (
+      {pageWindow(page, count, siblingCount).map(slot => typeof slot === 'number' ? (
         <button
-          key={p} type="button" data-slot="pagination-page" className={button}
-          aria-current={p === page ? 'page' : undefined} aria-label={p === page ? undefined : `Page ${p}`}
-          onClick={() => go(p)}
+          key={slot} type="button" data-slot="pagination-page" className={button}
+          aria-current={slot === page ? 'page' : undefined} aria-label={slot === page ? undefined : `Page ${slot}`}
+          onClick={() => go(slot)}
         >
-          {p}
+          {slot}
         </button>
+      ) : (
+        <span key={`gap-${slot.gapAfter}`} data-slot="pagination-gap" aria-hidden="true" className={paginationGap()}>…</span>
       ))}
       <button type="button" data-slot="pagination-next" aria-label="Next page" disabled={page >= count} className={step} onClick={() => go(page + 1)}>
         {words && 'Next'}<ChevronRight className="size-icon-sm" aria-hidden />

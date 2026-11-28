@@ -85,6 +85,12 @@ export interface UseListReorderResult extends ListReorder {
 
 const HANDLE = '[data-slot="list-handle"]';
 
+/** The nearest ancestor that scrolls vertically, or null. */
+const scrollParent = (el: HTMLElement | null): HTMLElement | null => {
+  for (let n = el?.parentElement; n; n = n.parentElement) { const o = getComputedStyle(n).overflowY; if (o === 'auto' || o === 'scroll') return n; }
+  return null;
+};
+
 /**
  * Headless reorder for a List (the former ListReorder): pointer drag (the row lifts, follows the pointer while the rows it
  * passes slide aside to open its slot, and glides into place, reduced-motion aware) and keyboard pick-up from the handle with
@@ -152,15 +158,17 @@ export function useListReorder({
   };
   const step = (id: string, dir: 1 | -1) => {
     const list = preview ?? shown;
+    const blocked = (i: number) => { const x = list[i]; return x !== undefined && isDisabled(x); };
     let t = list.indexOf(id) + dir;
-    while (t >= 0 && t < list.length && isDisabled(list[t]!)) t += dir;
+    while (t >= 0 && t < list.length && blocked(t)) t += dir;
     if (t < 0 || t >= list.length) return;
     moveTo(id, t);
   };
   const edge = (id: string, dir: 1 | -1) => {
     const list = preview ?? shown;
     const free = list.map((x, i) => (x === id || !isDisabled(x) ? i : -1)).filter(i => i >= 0);
-    moveTo(id, dir === 1 ? free[free.length - 1]! : free[0]!);
+    const target = dir === 1 ? free[free.length - 1] : free[0];
+    if (target !== undefined) moveTo(id, target);
   };
   const handleKey = (e: KeyboardEvent<HTMLElement>, id: string) => {
     if (pickedRef.current?.id === id) {
@@ -202,15 +210,11 @@ export function useListReorder({
     sp: HTMLElement | null; inside: boolean; dy: number; to: number;
   } | null>(null);
   const rowsInOrder = () => Array.from(rootRef.current?.querySelectorAll<HTMLElement>('[data-item-value]') ?? []);
-  const scrollParent = (el: HTMLElement | null) => {
-    for (let n = el?.parentElement; n; n = n.parentElement) { const o = getComputedStyle(n).overflowY; if (o === 'auto' || o === 'scroll') return n; }
-    return null;
-  };
   const startPointer = (e: PointerEvent<HTMLElement>, id: string) => {
     if (!enabled || e.button !== 0 || isDisabled(id) || pickedRef.current || settle) return;
-    const t = e.target as HTMLElement;
-    const onHandle = !!t.closest(HANDLE);
-    if (!onHandle && (e.pointerType === 'touch' || t.closest('button, a, input, select, textarea, [role="switch"]'))) return;
+    const t = e.target instanceof Element ? e.target : null;
+    const onHandle = !!t?.closest(HANDLE);
+    if (!onHandle && (e.pointerType === 'touch' || t?.closest('button, a, input, select, textarea, [role="switch"]'))) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     const sp = scrollParent(rootRef.current);
     pointer.current = {
@@ -220,22 +224,26 @@ export function useListReorder({
   };
   const movePointer = (e: PointerEvent<HTMLElement>) => {
     const p = pointer.current; if (!p || p.pid !== e.pointerId) return;
+    const root = rootRef.current; if (!root) return;
     if (!p.active) {
       if (Math.hypot(e.clientX - p.x, e.clientY - p.y) < 4) return;
       // Measure the resting layout once: every row centre, and the held row's height (the slot the others open).
       const rows = rowsInOrder();
       const at = rows.findIndex(r => r.dataset.itemValue === p.id);
-      if (at < 0) return;
+      const row = rows[at];
+      if (row === undefined) return;
       p.active = true; p.from = at; p.to = at;
       p.centers = rows.map(r => { const b = r.getBoundingClientRect(); return b.top + b.height / 2; });
-      p.h = rows[at]!.getBoundingClientRect().height;
+      p.h = row.getBoundingClientRect().height;
     }
-    const box = rootRef.current!.getBoundingClientRect();
+    const box = root.getBoundingClientRect();
     p.inside = e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom;
     const scrolled = (p.sp?.scrollTop ?? 0) - p.scroll0;
     p.dy = e.clientY - p.y + scrolled;
     // The target slot: how many other rows the held row's centre has passed (resting centres, scroll-corrected).
-    const centre = p.centers[p.from]! + p.dy - scrolled;
+    const fromCentre = p.centers[p.from];
+    if (fromCentre === undefined) throw new Error(`useListReorder: no measured centre for the held row at ${p.from}`);
+    const centre = fromCentre + p.dy - scrolled;
     let to = 0;
     p.centers.forEach((c, i) => { if (i !== p.from && centre > c - scrolled) to += 1; });
     p.to = p.inside ? to : p.from;
@@ -268,12 +276,12 @@ export function useListReorder({
   // it was drawn into its slot, and the rows that slid aside into theirs, with the same duration and curve. A hand transform
   // here would also be measured by useFlip, so it is gone. data-settling only has to hold for the release commit itself.
   useEffect(() => {
-    if (!settle) return;
+    if (!settle) return undefined;
     const frame = requestAnimationFrame(() => setSettle(false));
     return () => cancelAnimationFrame(frame);
   }, [settle]);
   useEffect(() => {
-    if (!keyboardCommit) return;
+    if (!keyboardCommit) return undefined;
     const frame = requestAnimationFrame(() => setKeyboardCommit(false));
     return () => cancelAnimationFrame(frame);
   }, [keyboardCommit]);

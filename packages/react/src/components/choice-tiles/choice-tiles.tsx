@@ -1,6 +1,6 @@
 'use client';
 import { Check } from '../../icons/index.ts';
-import { createContext, useContext, useRef, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
+import { createContext, useCallback, useContext, useMemo, useRef, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Gap, Shadow, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -62,10 +62,10 @@ export function ChoiceTiles({
 }: ChoiceTilesProps): JSX.Element {
   const [current, setCurrent] = useControllableState<string | string[]>({ value, defaultValue: defaultValue ?? (type === 'single' ? '' : []), onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
-  const select = (v: string) => {
+  const select = useCallback((v: string) => {
     if (type === 'single') setCurrent(v);
     else { const list = Array.isArray(current) ? current : []; setCurrent(list.includes(v) ? list.filter(x => x !== v) : [...list, v]); }
-  };
+  }, [type, current, setCurrent]);
   // Single: arrow keys choose the tile they move to, so the selection never lags behind roving focus. Multiple: every
   // checkbox is its own tab stop and Space toggles it.
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -81,8 +81,9 @@ export function ChoiceTiles({
     next?.focus();
     if (next?.dataset.value !== undefined) setCurrent(next.dataset.value);
   };
+  const tiles = useMemo(() => ({ type, value: current, select, disabled, check, variant, radius, shadow, size, selection }), [type, current, select, disabled, check, variant, radius, shadow, size, selection]);
   return (
-    <TilesCtx.Provider value={{ type, value: current, select, disabled, check, variant, radius, shadow, size, selection }}>
+    <TilesCtx.Provider value={tiles}>
       <div
         ref={ref} role={type === 'single' ? 'radiogroup' : 'group'} aria-disabled={disabled || undefined}
         data-slot="choice-tiles" data-type={type} data-columns={columns}
@@ -117,12 +118,12 @@ export function ChoiceTilesItem({ value, title, description, icon, disabled, cla
     <button
       type="button" data-slot="choice-tiles-item" data-value={value} disabled={off} tabIndex={tabIndex}
       role={multiple ? 'checkbox' : 'radio'} aria-checked={checked} data-state={checked ? 'checked' : 'unchecked'}
-      className={cn(choiceTilesItemVariants({ glyph: icon != null, variant: ctx.variant, radius: ctx.radius, shadow: ctx.shadow, size: ctx.size, selection: ctx.selection }), className)}
+      className={cn(choiceTilesItemVariants({ glyph: icon !== null && icon !== undefined, variant: ctx.variant, radius: ctx.radius, shadow: ctx.shadow, size: ctx.size, selection: ctx.selection }), className)}
       onClick={choose} {...props}
     >
-      {icon != null && <span data-slot="choice-tiles-icon" aria-hidden="true" className={choiceTilesIconVariants()}>{icon}</span>}
+      {icon !== null && icon !== undefined && <span data-slot="choice-tiles-icon" aria-hidden="true" className={choiceTilesIconVariants()}>{icon}</span>}
       <span data-slot="choice-tiles-title">{title}</span>
-      {description != null && <span data-slot="choice-tiles-description" className={choiceTilesDescriptionVariants({ selection: ctx.selection })}>{description}</span>}
+      {description !== null && description !== undefined && <span data-slot="choice-tiles-description" className={choiceTilesDescriptionVariants({ selection: ctx.selection })}>{description}</span>}
       {/* Under invert the inversion marks an enabled choice; a disabled tile drops it, so the check is its mark. */}
       {checked && (off || ctx.check) && <span data-slot="choice-tiles-check" aria-hidden="true" className={choiceTilesCheckVariants()}><Check /></span>}
     </button>

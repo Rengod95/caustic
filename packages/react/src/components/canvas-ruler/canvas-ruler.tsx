@@ -41,8 +41,8 @@ export function CanvasRuler({ orientation = 'horizontal', marks, band, variant, 
           className={cn(canvasRulerBandVariants({ orientation: o, variant }))}
           style={cssVars({ '--at': `${band.start}px`, '--size': `${band.size}px` })}
         >
-          {band.startLabel != null && <span data-slot="canvas-ruler-band-label" data-edge="start" className={canvasRulerBandLabelVariants({ orientation: o, edge: 'start' })}>{band.startLabel}</span>}
-          {band.endLabel != null && <span data-slot="canvas-ruler-band-label" data-edge="end" className={canvasRulerBandLabelVariants({ orientation: o, edge: 'end' })}>{band.endLabel}</span>}
+          {band.startLabel !== null && band.startLabel !== undefined && <span data-slot="canvas-ruler-band-label" data-edge="start" className={canvasRulerBandLabelVariants({ orientation: o, edge: 'start' })}>{band.startLabel}</span>}
+          {band.endLabel !== null && band.endLabel !== undefined && <span data-slot="canvas-ruler-band-label" data-edge="end" className={canvasRulerBandLabelVariants({ orientation: o, edge: 'end' })}>{band.endLabel}</span>}
         </span>
       )}
     </div>

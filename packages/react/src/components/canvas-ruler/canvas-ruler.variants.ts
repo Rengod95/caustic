@@ -14,7 +14,7 @@ type CanvasRulerVariantAxes = {
  * corner block with it.
  */
 export const canvasRulerVariants: VariantFn<CanvasRulerVariantAxes> = cva(
-  'pointer-events-none absolute overflow-hidden bg-surface-raised tabular-nums text-code-sm text-text-tertiary backdrop-blur-ultrathin',
+  'pointer-events-none absolute overflow-hidden bg-surface-raised tabular-nums text-code-sm text-text-tertiary',
   {
     variants: {
       orientation: {

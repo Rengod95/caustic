@@ -34,7 +34,7 @@ export interface BadgeProps extends ComponentProps<'span'> {
   children?: ReactNode;
 }
 
-const present = (n: ReactNode) => n != null && n !== false;
+const present = (n: ReactNode) => n !== null && n !== undefined && n !== false;
 
 /** Small read-only status or count label, token name (token, swatch) or graded result (lead). Use Chip for removable tokens and Kbd for keys. */
 export function Badge({

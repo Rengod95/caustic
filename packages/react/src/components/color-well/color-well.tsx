@@ -1,5 +1,5 @@
 'use client';
-import { cloneElement, isValidElement, type ComponentProps, type KeyboardEvent, type ReactElement, type ReactNode, type JSX } from 'react';
+import { cloneElement, isValidElement, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { radiusClass, type Radius, type Size, type Variant } from '../../lib/common-props.ts';
 import { colorWellPaintVariants, colorWellVariants } from './color-well.variants.ts';
@@ -28,7 +28,7 @@ export function ColorWell({
   size, variant, radius, color, selected = false, asChild = false, className, style, children, onClick, ...props
 }: ColorWellProps): JSX.Element {
   const mixed = color === null;
-  const interactive = asChild || onClick != null;
+  const interactive = asChild || (onClick !== null && onClick !== undefined);
   const vars = { ...style, ...cssVars(color ? { '--well-color': color } : {}) };
   const inner: ReactNode = <span data-slot="color-well-paint" aria-hidden className={colorWellPaintVariants({ mixed, edge: variant })} />;
   const className2 = cn(
@@ -36,9 +36,9 @@ export function ColorWell({
     radius && radiusClass[radius], className,
   );
   const state = { 'data-size': size ?? 'md', 'data-selected': selected || undefined, 'data-mixed': mixed || undefined };
-  if (asChild && isValidElement(children)) {
-    const child = children as ReactElement<Record<string, unknown>>;
-    return cloneElement(child, { ...props, ...state, 'data-slot': 'color-well', className: cn(className2, child.props.className as string | undefined), style: vars }, inner);
+  if (asChild && isValidElement<Record<string, unknown>>(children)) {
+    const childClass = children.props.className;
+    return cloneElement(children, { ...props, ...state, 'data-slot': 'color-well', className: cn(className2, typeof childClass === 'string' ? childClass : undefined), style: vars }, inner);
   }
   const press = onClick
     ? {

@@ -1,7 +1,7 @@
 'use client';
 import * as R from '@radix-ui/react-radio-group';
 import {
-  createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX,
+  createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -57,7 +57,7 @@ export function SegmentedControl({
   }, [current]);
   // Each pointer move re-arms the guard: the thumb is done after its translate transition, or after snappy + 50 ms.
   useEffect(() => {
-    if (!moves) return;
+    if (!moves) return undefined;
     const timer = window.setTimeout(() => setMoves(0), snappyMs() + 50);
     return () => window.clearTimeout(timer);
   }, [moves]);
@@ -75,8 +75,9 @@ export function SegmentedControl({
     next?.focus();
     if (next?.dataset.value !== undefined) setCurrent(next.dataset.value);
   };
+  const segCtx = useMemo<Ctx>(() => ({ variant, radius, size, orientation }), [variant, radius, size, orientation]);
   return (
-    <SegCtx.Provider value={{ variant, radius, size, orientation }}>
+    <SegCtx.Provider value={segCtx}>
       <R.Root
         ref={ref} onKeyDown={handleKeyDown}
         onPointerDownCapture={() => { pointer.current = true; }} onKeyDownCapture={() => { pointer.current = false; }}
@@ -111,16 +112,16 @@ export interface SegmentedControlItemProps extends Omit<ComponentProps<typeof R.
 export function SegmentedControlItem({ icon, count, className, children, ...props }: SegmentedControlItemProps): JSX.Element {
   const ctx = useContext(SegCtx);
   // An icon-only segment (an icon and no children) takes the compact inline padding.
-  const compact = icon != null && children == null;
+  const compact = icon !== null && icon !== undefined && (children === null || children === undefined);
   return (
     <R.Item
       data-slot="segmented-control-item" data-value={props.value}
       className={cn(segmentedItemVariants({ variant: ctx.variant, size: ctx.size, orientation: ctx.orientation, radius: ctx.radius ?? null }), compact && 'px-8', className)}
       {...props}
     >
-      {icon != null && <span data-slot="segmented-control-icon" aria-hidden className={cn('inline-grid place-items-center', ctx.orientation === 'vertical' ? 'size-icon-sm' : 'size-icon-md')}>{icon}</span>}
+      {icon !== null && icon !== undefined && <span data-slot="segmented-control-icon" aria-hidden className={cn('inline-grid place-items-center', ctx.orientation === 'vertical' ? 'size-icon-sm' : 'size-icon-md')}>{icon}</span>}
       {children}
-      {count != null && <span data-slot="segmented-control-count" className="ml-auto text-caption font-normal text-text-tertiary">{count}</span>}
+      {count !== null && count !== undefined && <span data-slot="segmented-control-count" className="ml-auto text-caption font-normal text-text-tertiary">{count}</span>}
     </R.Item>
   );
 }

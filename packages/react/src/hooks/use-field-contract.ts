@@ -1,4 +1,4 @@
-import { useRef, useState, type FocusEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type FocusEvent } from 'react';
 
 /**
  * The K2e field contract shared by the composite inspector parts (spec: number-field usage). It owns the rejection, invalid, dirty
@@ -15,8 +15,18 @@ export interface FieldContractOptions<Change extends { field: string }, Field ex
   onFieldCommit?: ((change: Change) => boolean | void) | undefined;
 }
 
-const plain = (key: string) => key.split(':')[0]!;
+const plain = (key: string) => key.split(':')[0] ?? key;
 const indexOf = (key: string) => { const i = key.split(':')[1]; return i === undefined ? undefined : Number(i); };
+function fromRecord<T>(rec: Partial<Record<string, T>> | undefined, key: string): T | undefined {
+  return rec?.[key] ?? rec?.[plain(key)];
+}
+/** The marks the handlers read without a render: rejected, dirty, just rejected and focused, per field key. */
+interface FieldLive {
+  rejected: Record<string, boolean>;
+  dirty: Record<string, boolean>;
+  just: Record<string, boolean>;
+  focused: Record<string, boolean>;
+}
 
 /** The data attributes every element of a field carries. */
 export interface FieldAttrs {
@@ -74,12 +84,12 @@ export function useFieldContract<Change extends { field: string }, Field extends
 ): FieldContractResult<Change> {
   const [rejected, setRejected] = useState<Record<string, boolean>>({});
   const [dirty, setDirty] = useState<Record<string, boolean>>({});
-  const live = useRef({ rejected: {} as Record<string, boolean>, dirty: {} as Record<string, boolean>, just: {} as Record<string, boolean>, focused: {} as Record<string, boolean> });
-  const opts = useRef(options); opts.current = options;
+  const live = useRef<FieldLive>({ rejected: {}, dirty: {}, just: {}, focused: {} });
+  const opts = useRef(options);
+  useLayoutEffect(() => { opts.current = options; });
 
   const markRejected = (key: string, on: boolean) => { live.current.rejected[key] = on; setRejected(r => (r[key] === on || (!on && !r[key]) ? r : { ...r, [key]: on })); };
   const markDirty = (key: string, on: boolean) => { live.current.dirty[key] = on; setDirty(d => (d[key] === on || (!on && !d[key]) ? d : { ...d, [key]: on })); };
-  const fromRecord = <T,>(rec: Partial<Record<string, T>> | undefined, key: string): T | undefined => rec?.[key] ?? rec?.[plain(key)];
 
   const api = {
     /** True while the owner marked the field invalid or a commit of it was rejected. */
@@ -106,12 +116,14 @@ export function useFieldContract<Change extends { field: string }, Field extends
     focus: (key: string, scrub = false) => {
       // One report per focus session: a focus forwarded from the slot wrapper reaches the input as well.
       if (!scrub) { if (live.current.focused[key]) return; live.current.focused[key] = true; }
-      opts.current.onFieldFocus?.({ field: plain(key) as Field, ...(indexOf(key) === undefined ? {} : { index: indexOf(key)! }) }); },
+      const index = indexOf(key);
+      opts.current.onFieldFocus?.({ field: plain(key) as Field, ...(index === undefined ? {} : { index }) }); },
     blur: (key: string) => {
       live.current.focused[key] = false;
       // The commit of the same blur runs after this handler, so the state is read one microtask later.
       queueMicrotask(() => {
-        opts.current.onFieldBlur?.({ field: plain(key) as Field, ...(indexOf(key) === undefined ? {} : { index: indexOf(key)! }), dirty: live.current.dirty[key] === true || live.current.rejected[key] === true });
+        const index = indexOf(key);
+        opts.current.onFieldBlur?.({ field: plain(key) as Field, ...(index === undefined ? {} : { index }), dirty: live.current.dirty[key] === true || live.current.rejected[key] === true });
       });
     },
     /** Attributes for any element of a field (an input, a toggle, a select). */

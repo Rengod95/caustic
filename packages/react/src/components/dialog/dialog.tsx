@@ -1,7 +1,7 @@
 'use client';
 import * as D from '@radix-ui/react-dialog';
 import { X } from '../../icons/index.ts';
-import { createContext, use, type ComponentProps, type ReactNode, type JSX } from 'react';
+import { createContext, use, useMemo, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
@@ -93,26 +93,27 @@ export interface DialogSurfaceProps extends DialogProps {
   placement?: DialogPlacement;
 }
 
+const keep = (e: Event) => e.preventDefault();
+
 /** The shared surface behind Dialog (centre) and Sheet (right, left, bottom). Not part of the public API: use Dialog or Sheet. */
 export function DialogSurface({
   open, defaultOpen, onOpenChange, modal = true, placement = 'center', trigger, size, padding, radius, shadow,
   dividers = false, title, description, icon, footer, inline = false, showClose = false, closeLabel, className, children,
   onOpenAutoFocus, onFocusOutside, onInteractOutside, onPointerDownOutside, ...props
 }: DialogSurfaceProps): JSX.Element {
-  const frame: Frame = placement !== 'center' || title != null ? 'sectioned' : 'compact';
+  const frame: Frame = placement !== 'center' || (title !== null && title !== undefined) ? 'sectioned' : 'compact';
   const edge = placement !== 'center';
   const pad: EdgePad | undefined = edge
-    ? (padding != null ? edgePadStep[padding] : sizePad[size ?? 'md'])
-    : (padding != null ? (frame === 'compact' ? compactPadStep[padding] : edgePadStep[padding]) : undefined);
-  const ctx: DialogContextValue = { placement, frame, size: size ?? 'md', pad, dividers, icon, showClose, closeLabel };
+    ? (padding !== null && padding !== undefined ? edgePadStep[padding] : sizePad[size ?? 'md'])
+    : (padding !== null && padding !== undefined ? (frame === 'compact' ? compactPadStep[padding] : edgePadStep[padding]) : undefined);
+  const ctx = useMemo<DialogContextValue>(() => ({ placement, frame, size: size ?? 'md', pad, dividers, icon, showClose, closeLabel }), [placement, frame, size, pad, dividers, icon, showClose, closeLabel]);
   // An inline dialog is part of the page: it does not steal focus on mount and does not close when focus or pointer
   // moves elsewhere. Escape and close controls still close it.
-  const keep = (e: Event) => e.preventDefault();
   const Close = D.Close;
 
   const surface = {
     'data-placement': placement, 'data-size': size ?? 'md',
-    ...(title != null && description == null ? { 'aria-describedby': undefined } : {}),
+    ...(title !== null && title !== undefined && (description === null || description === undefined) ? { 'aria-describedby': undefined } : {}),
     className: cn(
       dialogVariants({ placement, frame, size, radius, shadow, pad: frame === 'compact' ? pad : undefined }),
       placement === 'center' && (inline ? 'relative' : 'fixed left-1/2 top-1/2 z-60 w-[calc(100%-var(--cs-space-32))] max-h-[calc(100%-var(--cs-space-32))] -translate-x-1/2 -translate-y-1/2'),
@@ -125,14 +126,14 @@ export function DialogSurface({
   const content = (
     <DialogContext value={ctx}>
       {placement === 'bottom' && <span data-slot="dialog-grabber" aria-hidden className="mx-auto mt-6 h-4 w-grabber-w shrink-0 rounded-xs bg-fill-pressed" />}
-      {title != null && (
+      {title !== null && title !== undefined && (
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
-          {description != null && <DialogDescription>{description}</DialogDescription>}
+          {description !== null && description !== undefined && <DialogDescription>{description}</DialogDescription>}
         </DialogHeader>
       )}
-      {title != null && children != null ? <DialogBody>{children}</DialogBody> : children}
-      {footer != null && <DialogFooter>{footer}</DialogFooter>}
+      {title !== null && title !== undefined && children !== null && children !== undefined ? <DialogBody>{children}</DialogBody> : children}
+      {footer !== null && footer !== undefined && <DialogFooter>{footer}</DialogFooter>}
       {frame === 'compact' && showClose && (
         <Close data-slot="dialog-close" {...(closeLabel !== undefined ? { 'aria-label': closeLabel } : {})} className="absolute right-10 top-10 inline-grid size-control-md place-items-center rounded-sm text-text-secondary outline-none transition-control press-sm hover:bg-fill-hover hover:text-text focus-visible:shadow-focus [&_svg]:size-icon-md">
           <X />
@@ -157,7 +158,7 @@ export function DialogSurface({
   );
   return (
     <D.Root {...defined({ open, defaultOpen: defaultOpen ?? (inline && open === undefined ? true : undefined), onOpenChange })} modal={inline ? false : modal}>
-      {trigger != null && <D.Trigger asChild>{trigger}</D.Trigger>}
+      {trigger !== null && trigger !== undefined && <D.Trigger asChild>{trigger}</D.Trigger>}
       {inline ? body : (
         <D.Portal>
           <D.Overlay data-slot="dialog-overlay" className={overlayClass} />
@@ -182,7 +183,7 @@ export function DialogHeader({ className, children, ...props }: ComponentProps<'
   if (ctx.frame === 'compact') return <div data-slot="dialog-header" className={cn('grid gap-4', className)} {...props}>{children}</div>;
   return (
     <div data-slot="dialog-header" className={cn(dialogHeaderVariants({ placement: ctx.placement, dividers: ctx.dividers, size: ctx.size, pad: ctx.pad }), className)} {...props}>
-      {ctx.icon != null && <span data-slot="dialog-icon" aria-hidden className={'inline-grid size-control-xl shrink-0 place-items-center rounded-md bg-surface-muted text-text-secondary [&_svg]:size-icon-lg'}>{ctx.icon}</span>}
+      {ctx.icon !== null && ctx.icon !== undefined && <span data-slot="dialog-icon" aria-hidden className={'inline-grid size-control-xl shrink-0 place-items-center rounded-md bg-surface-muted text-text-secondary [&_svg]:size-icon-lg'}>{ctx.icon}</span>}
       <div data-slot="dialog-heading" className="grid min-w-0 flex-1 gap-4">{children}</div>
       {ctx.showClose && (
         <DialogClose asChild>

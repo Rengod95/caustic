@@ -49,9 +49,9 @@ export function Input({
       aria-disabled={isDisabled || undefined}
       className={cn(inputVariants({ variant, size, addons }), containerClassName)}
       // A press focuses the control; an add-on may hold its own control (a Copy button), which keeps its press.
-      onMouseDown={e => { if (e.target !== ref.current && !(addons && (e.target as HTMLElement).closest('button,a,input,select,textarea,[role=button]'))) { e.preventDefault(); ref.current?.focus(); } }}
+      onMouseDown={e => { if (e.target !== ref.current && !(addons && e.target instanceof Element && e.target.closest('button,a,input,select,textarea,[role=button]'))) { e.preventDefault(); ref.current?.focus(); } }}
     >
-      {prefix != null && <span data-slot="input-prefix" className={addons ? cn(inputAddonVariants({ side: 'start', size })) : inputPrefixVariants({ variant })}>{addons ? prefix : <IconEmphasisProvider value="muted">{prefix}</IconEmphasisProvider>}</span>}
+      {prefix !== null && prefix !== undefined && <span data-slot="input-prefix" className={addons ? cn(inputAddonVariants({ side: 'start', size })) : inputPrefixVariants({ variant })}>{addons ? prefix : <IconEmphasisProvider value="muted">{prefix}</IconEmphasisProvider>}</span>}
       <input
         ref={ref}
         data-slot="input-control"
@@ -66,7 +66,7 @@ export function Input({
         onChange={e => { onChange?.(e); onValueChange?.(e.target.value); }}
         {...props}
       />
-      {suffix != null && <span data-slot="input-suffix" className={addons ? cn(inputAddonVariants({ side: 'end', size })) : inputSuffixClass}>{suffix}</span>}
+      {suffix !== null && suffix !== undefined && <span data-slot="input-suffix" className={addons ? cn(inputAddonVariants({ side: 'end', size })) : inputSuffixClass}>{suffix}</span>}
     </div>
   );
 }

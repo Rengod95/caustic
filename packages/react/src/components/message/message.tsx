@@ -45,12 +45,12 @@ export function Message({
 }: MessageProps): JSX.Element {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
-    if (!copied) return;
+    if (!copied) return undefined;
     const timer = window.setTimeout(() => setCopied(false), COPIED_FOR_MS);
     return () => window.clearTimeout(timer);
   }, [copied]);
   const busy = streaming ? true : undefined;
-  const hasMeta = meta != null || onCopy !== undefined || onRetry !== undefined;
+  const hasMeta = (meta !== null && meta !== undefined) || onCopy !== undefined || onRetry !== undefined;
   return (
     <div data-slot="message" data-variant={variant ?? 'soft'} aria-busy={busy} className={cn('group/message', messageVariants({ variant, radius, size }), className)} {...props}>
       <div data-slot="message-body" data-streaming={streaming || undefined} className={messageBodyVariants({ streaming })}>{children}</div>
@@ -60,7 +60,7 @@ export function Message({
           <span data-slot="message-orb" aria-hidden className={messageOrbVariants()}>
             <DotOrb state="working" tone={variant === 'solid' ? 'current' : 'ink'} kind="progress" size={12} live={streaming} />
           </span>
-          {meta != null && <span data-slot="message-summary">{meta}</span>}
+          {meta !== null && meta !== undefined && <span data-slot="message-summary">{meta}</span>}
           {(onCopy !== undefined || onRetry !== undefined) && (
             <span data-slot="message-actions" className={messageActionsVariants()}>
               {onCopy !== undefined && (

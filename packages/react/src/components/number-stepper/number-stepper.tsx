@@ -53,7 +53,7 @@ export function NumberStepper({
   const isDisabled = disabled ?? field?.disabled ?? false;
   const { cv, current, stepBy, inputProps } = useNumericField({
     value, defaultValue, onValueChange, onDraftChange, parse, formatValue, step, min, max, commitMode,
-    mixed: value === null && props.placeholder != null, readOnly,
+    mixed: value === null && props.placeholder !== null && props.placeholder !== undefined, readOnly,
     disabled: isDisabled, invalid: invalid ?? field?.invalid ?? false, startFromMin: true, onKeyDown, onBlur,
   });
   const button = numberStepperButtonVariants({ size });

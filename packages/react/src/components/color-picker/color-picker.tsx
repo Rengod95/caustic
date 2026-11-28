@@ -1,7 +1,7 @@
 'use client';
 import * as P from '@radix-ui/react-popover';
 import { ChevronDown, Image as ImageIcon, Pipette, Plus, X } from '../../icons/index.ts';
-import { useEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type RefObject, type SyntheticEvent, type JSX } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type KeyboardEvent, type ReactNode, type RefObject, type SyntheticEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 import { blockRadiusClass, shadowClass, type BlockRadius, type Shadow, type Size, type Variant } from '../../lib/common-props.ts';
@@ -139,7 +139,10 @@ const hueStops = [0, 60, 120, 180, 240, 300, 360];
 const hueRamp = `linear-gradient(90deg, ${hueStops.map(h => `hsl(${h} 100% 50%)`).join(', ')})`;
 const DIALOG_SECTIONS: ColorPickerSection[] = ['types', 'plane', 'hue', 'alpha', 'eyedropper', 'fields', 'swatches'];
 const EMBEDDED_SECTIONS: ColorPickerSection[] = ['plane', 'hue', 'alpha', 'fields'];
-const gestureKeys = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'];
+const gestureKeys = new Set(['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown']);
+const NO_SWATCHES: SwatchItem[] = [];
+/** The EyeDropper API is read from the window, which never changes, so nothing subscribes. */
+const subscribeNothing = () => () => undefined;
 
 const flagged = (flags: boolean | ColorPickerFieldFlags | undefined, field: ColorPickerField) => flags === true || (typeof flags === 'object' && flags[field] === true);
 /** Attributes of a control whose part is being written elsewhere. */
@@ -163,7 +166,7 @@ function useMixedValueText(ref: RefObject<HTMLElement | null>, mixed: boolean, t
  * ColorPickerSwatches); `sections` decides which parts render.
  */
 export function ColorPicker({
-  value, defaultValue = fallback, paintType, swatches = [], mode, disabled = false, commitMode = 'live', mixed, readOnly, labels,
+  value, defaultValue = fallback, paintType, swatches = NO_SWATCHES, mode, disabled = false, commitMode = 'live', mixed, readOnly, labels,
   onValueChange, onPaintTypeChange, onModeChange, onDraftChange, onPreviewChange, onClose, embedded = false, sections, invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit,
   variant, radius, shadow, size, className, onKeyDown, ...props
 }: ColorPickerProps): JSX.Element {
@@ -173,13 +176,13 @@ export function ColorPicker({
   const [type, setType] = useControllableState<PaintType | undefined>({ value: paintType, defaultValue: undefined, onChange: t => { if (t) onPaintTypeChange?.(t); } });
   const [tab, setTab] = useControllableState<PickerMode>({ value: mode, defaultValue: 'custom', onChange: onModeChange });
   const [added, setAdded] = useState<SwatchItem[]>([]);
-  const [canPick, setCanPick] = useState(true);
+  // The server and the first hydrating render treat the eyedropper as available, as the state did before the mount check.
+  const canPick = useSyncExternalStore(subscribeNothing, () => 'EyeDropper' in window, () => true);
   const [previewing, setPreviewing] = useState<ColorValue | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const typesRef = useRef<HTMLDivElement>(null);
   const hueRef = useRef<HTMLDivElement>(null);
   const alphaRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { setCanPick('EyeDropper' in window); }, []);
 
   const release = commitMode === 'release';
   /** A null value is a mixed selection: the plane, hex and alpha show no value. */
@@ -195,7 +198,7 @@ export function ColorPicker({
   const block = (f: ColorPickerField) => (isReadOnly(f)
     ? {
         onPointerDownCapture: (e: SyntheticEvent) => e.stopPropagation(),
-        onKeyDownCapture: (e: KeyboardEvent) => { if (gestureKeys.includes(e.key)) e.stopPropagation(); },
+        onKeyDownCapture: (e: KeyboardEvent) => { if (gestureKeys.has(e.key)) e.stopPropagation(); },
       }
     : {});
 
@@ -394,10 +397,10 @@ export function ColorPicker({
                   ['hsvH', labels.hsv.h, labels.hsv.hShort, shown.h, 360, '°', (n: number) => ({ ...color, h: n })],
                   ['hsvS', labels.hsv.s, labels.hsv.sShort, shown.s * 100, 100, '%', (n: number) => ({ ...color, s: n / 100 })],
                   ['hsvV', labels.hsv.v, labels.hsv.vShort, shown.v * 100, 100, '%', (n: number) => ({ ...color, v: n / 100 })],
-                ] as const).map(([key, name, letter, current, max, unit, build]) => (
+                ] as const).map(([key, name, letter, shownValue, max, unit, build]) => (
                   <div key={key} className="min-w-0" {...contract.wrapAttrs(key)}>
                     <NumberField
-                      aria-label={name} label={letter} suffix={unit} min={0} max={max} value={wholeMixed ? null : Math.round(current)} placeholder={labels.mixed}
+                      aria-label={name} label={letter} suffix={unit} min={0} max={max} value={wholeMixed ? null : Math.round(shownValue)} placeholder={labels.mixed}
                       disabled={isDisabled('plane')} readOnly={isReadOnly('plane')} commitMode={commitMode}
                       {...contract.inputProps(key, isReadOnly('plane') || isDisabled('plane'))}
                       onValueChange={n => { commitTo(key, { field: key, value: n }, build(n)); }}

@@ -29,11 +29,13 @@ export interface SectionHeaderProps extends Omit<ComponentProps<'div'>, 'title'>
   size?: SectionHeaderSize;
 }
 
+const headingTags = { 1: 'h1', 2: 'h2', 3: 'h3', 4: 'h4', 5: 'h5', 6: 'h6' } as const;
+
 /** Title, one-sentence description and one action that open a page, section or grouped list. */
 export function SectionHeader({
   size, title, headingLevel = 2, eyebrow, count, info, description, action, divided = false, className, ...props
 }: SectionHeaderProps): JSX.Element {
-  const Heading = `h${headingLevel}` as 'h2';
+  const Heading = headingTags[headingLevel];
   return (
     <div
       data-slot="section-header" data-size={size ?? 'sm'} data-divided={divided || undefined}
@@ -41,16 +43,16 @@ export function SectionHeader({
       {...props}
     >
       <div data-slot="section-header-text" className="flex min-w-0 flex-1 flex-col gap-4">
-        {eyebrow != null && <span data-slot="section-header-eyebrow" className={sectionHeaderEyebrow()}>{eyebrow}</span>}
+        {eyebrow !== null && eyebrow !== undefined && <span data-slot="section-header-eyebrow" className={sectionHeaderEyebrow()}>{eyebrow}</span>}
         <div data-slot="section-header-row" className="flex flex-wrap items-baseline gap-x-12 gap-y-4">
           <div data-slot="section-header-heading" className="flex min-w-section-text-min flex-1 items-baseline gap-x-6">
             <Heading data-slot="section-header-title" className={cn(sectionHeaderTitle({ size }), 'min-w-0')}>{title}</Heading>
-            {count != null && <span data-slot="section-header-count" className={sectionHeaderCount({ size })}>{count}</span>}
-            {info != null && <span data-slot="section-header-info" className="inline-flex flex-none items-center self-center">{info}</span>}
+            {count !== null && count !== undefined && <span data-slot="section-header-count" className={sectionHeaderCount({ size })}>{count}</span>}
+            {info !== null && info !== undefined && <span data-slot="section-header-info" className="inline-flex flex-none items-center self-center">{info}</span>}
           </div>
-          {action != null && <div data-slot="section-header-action" className="flex flex-none items-center">{action}</div>}
+          {action !== null && action !== undefined && <div data-slot="section-header-action" className="flex flex-none items-center">{action}</div>}
         </div>
-        {description != null && <span data-slot="section-header-description" className={sectionHeaderDescription({ size })}>{description}</span>}
+        {description !== null && description !== undefined && <span data-slot="section-header-description" className={sectionHeaderDescription({ size })}>{description}</span>}
       </div>
     </div>
   );

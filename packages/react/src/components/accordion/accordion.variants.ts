@@ -91,7 +91,7 @@ export const accordionTriggerVariants: VariantFn<AccordionTriggerVariantAxes> = 
       variant: {
         flush: 'px-2 hover:bg-fill-hover',
         separated: `${CARD_HEAD} hover:bg-fill-hover`,
-        solid: `${CARD_HEAD}`,
+        solid: CARD_HEAD,
         subtle: `${CARD_HEAD} hover:bg-fill-hover`,
         soft: `${CARD_HEAD} hover:bg-fill-hover`,
         outline: `${CARD_HEAD} hover:bg-fill-hover`,

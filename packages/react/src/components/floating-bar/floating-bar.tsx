@@ -48,8 +48,8 @@ export function FloatingBar({
 
   const handleFocus = (e: FocusEvent<HTMLDivElement>) => {
     onFocus?.(e);
-    const t = e.target as HTMLElement;
-    if (t.matches(FOCUSABLE)) { stop.current = t; sync(); }
+    const t = e.target;
+    if (t instanceof HTMLElement && t.matches(FOCUSABLE)) { stop.current = t; sync(); }
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -59,7 +59,8 @@ export function FloatingBar({
     const prev = orientation === 'vertical' ? 'ArrowUp' : 'ArrowLeft';
     if (![next, prev, 'Home', 'End'].includes(e.key)) return;
     const items = Array.from(e.currentTarget.querySelectorAll<HTMLElement>(FOCUSABLE));
-    const at = items.indexOf(document.activeElement as HTMLElement);
+    const active = document.activeElement;
+    const at = items.findIndex(item => item === active);
     if (at < 0) return;
     e.preventDefault();
     const to = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (at + (e.key === next ? 1 : -1) + items.length) % items.length;
@@ -135,9 +136,9 @@ export function FloatingBarItem({
       onClick={(e: MouseEvent<HTMLButtonElement>) => { onClick?.(e); if (toggle) setOn(!on); }}
       {...props}
     >
-      {icon != null && <span data-slot="floating-bar-icon" aria-hidden className={floatingBarIconVariants({ size })}><IconEmphasisProvider value={marked ? 'selected' : undefined}>{icon}</IconEmphasisProvider></span>}
-      {shortcut != null && <span data-slot="floating-bar-shortcut" aria-hidden className={floatingBarShortcutVariants({ disabled })}>{shortcut}</span>}
-      {badge != null && <span data-slot="floating-bar-badge" aria-hidden className={floatingBarBadgeVariants()}>{badge}</span>}
+      {icon !== null && icon !== undefined && <span data-slot="floating-bar-icon" aria-hidden className={floatingBarIconVariants({ size })}><IconEmphasisProvider value={marked ? 'selected' : undefined}>{icon}</IconEmphasisProvider></span>}
+      {shortcut !== null && shortcut !== undefined && <span data-slot="floating-bar-shortcut" aria-hidden className={floatingBarShortcutVariants({ disabled })}>{shortcut}</span>}
+      {badge !== null && badge !== undefined && <span data-slot="floating-bar-badge" aria-hidden className={floatingBarBadgeVariants()}>{badge}</span>}
     </button>
   );
 }

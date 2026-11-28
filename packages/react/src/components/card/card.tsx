@@ -1,6 +1,6 @@
 'use client';
 
-import type { ComponentProps, ReactNode, JSX } from 'react';
+import { createElement, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow } from '../../lib/common-props.ts';
 import {
@@ -51,7 +51,7 @@ export function CardHeader({ headerAlign, badge, className, children, ...props }
   return (
     <div data-slot="card-header" data-align={align} className={cn(cardHeaderVariants({ headerAlign: align }), className)} {...props}>
       {children}
-      {badge != null && <span data-slot="card-badge" className="flex flex-none items-center">{badge}</span>}
+      {badge !== null && badge !== undefined && <span data-slot="card-badge" className="flex flex-none items-center">{badge}</span>}
     </div>
   );
 }
@@ -75,8 +75,7 @@ export interface CardTitleProps extends ComponentProps<'span'> {
 
 /** Card title: title-sm, in the header or the body. */
 export function CardTitle({ as, className, ...props }: CardTitleProps): JSX.Element {
-  const Tag = (as ?? 'span') as 'span';
-  return <Tag data-slot="card-title" className={cn(cardTitleVariants(), className)} {...props} />;
+  return createElement(as ?? 'span', { 'data-slot': 'card-title', className: cn(cardTitleVariants(), className), ...props });
 }
 
 /** One sentence under the title. */
@@ -118,7 +117,7 @@ export interface CardMetaProps extends ComponentProps<'span'> {
 /** Tertiary 12px line with an optional 14px icon. Valid in a footer or a header. */
 export function CardMeta({ href, className, ...props }: CardMetaProps): JSX.Element {
   const cls = cn('inline-flex items-center gap-6 font-ui text-small font-normal text-text-tertiary [&_svg]:size-icon-sm', className);
-  if (href != null) return <a data-slot="card-meta" href={href} className={cn(cls, 'outline-none focus-visible:shadow-focus')} {...(props as ComponentProps<'a'>)} />;
+  if (href !== null && href !== undefined) return createElement('a', { 'data-slot': 'card-meta', href, className: cn(cls, 'outline-none focus-visible:shadow-focus'), ...props });
   return <span data-slot="card-meta" className={cls} {...props} />;
 }
 

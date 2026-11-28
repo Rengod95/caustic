@@ -15,7 +15,7 @@ function ms(raw: string): number {
 /** The layout position (offsets, so transforms and running animations do not count) in document coordinates. */
 function place(node: HTMLElement): { x: number; y: number } {
   let x = 0, y = 0;
-  for (let n: HTMLElement | null = node; n; n = n.offsetParent as HTMLElement | null) { x += n.offsetLeft; y += n.offsetTop; }
+  for (let n: HTMLElement | null = node; n; n = n.offsetParent instanceof HTMLElement ? n.offsetParent : null) { x += n.offsetLeft; y += n.offsetTop; }
   return { x, y };
 }
 

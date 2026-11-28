@@ -8,7 +8,7 @@ import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContract } from '../../hooks/use-field-contract.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { Button } from '../button/button.tsx';
-import { AlignmentPad, isAlignmentPosition, type AlignmentCellLabels, type AlignmentPosition } from '../alignment-pad/alignment-pad.tsx';
+import { AlignmentPad, isAlignmentPosition, type AlignmentCellLabels } from '../alignment-pad/alignment-pad.tsx';
 import { GridTracks, type TrackList } from '../grid-tracks/grid-tracks.tsx';
 import { PickerTrigger, PickerTriggerChevron } from '../picker-trigger/picker-trigger.tsx';
 import { NumberField, type NumberFieldDraft } from '../number-field/number-field.tsx';
@@ -88,7 +88,9 @@ export const defaultAutoLayout: AutoLayoutValue = {
 const FLOWS: readonly LayoutFlow[] = ['free', 'row', 'column', 'grid'];
 const PADDING_MODES: readonly PaddingMode[] = ['all', 'axes', 'sides'];
 const DISTRIBUTIONS: readonly LayoutDistribution[] = ['packed', 'space-between'];
-const FREE_POSITIONS = [['14px', '10px'], ['70px', '40px'], ['130px', '20px']] as const;
+const FREE_ITEMS = [
+  { height: 'a', x: '14px', y: '10px' }, { height: 'b', x: '70px', y: '40px' }, { height: 'c', x: '130px', y: '20px' },
+] as const;
 const isLayoutFlow = (v: string): v is LayoutFlow => FLOWS.some(flow => flow === v);
 const isPaddingMode = (v: string): v is PaddingMode => PADDING_MODES.some(mode => mode === v);
 
@@ -168,9 +170,9 @@ export function AutoLayout({
 
   const modeMixed = isMixed('paddingMode');
   /** The props of one numeric padding field. A field that edits several sides is flagged when any of them is. */
-  const padField = (names: AutoLayoutField[], sides: (keyof Padding)[], draft: 'paddingTop' | 'paddingRight' | 'paddingBottom' | 'paddingLeft') => ({
+  const padField = (names: AutoLayoutField[], sides: [keyof Padding, ...(keyof Padding)[]], draft: 'paddingTop' | 'paddingRight' | 'paddingBottom' | 'paddingLeft') => ({
     min: 0,
-    value: modeMixed || anyFlagged(mixed, names) ? null : shown.padding[sides[0]!],
+    value: modeMixed || anyFlagged(mixed, names) ? null : shown.padding[sides[0]],
     placeholder: labels.mixed,
     disabled: anyFlagged(disabled, names),
     readOnly: anyFlagged(readOnly, names),
@@ -306,12 +308,12 @@ export function AutoLayout({
             className={autoLayoutPreview({ flow: shown.flow, justify, align })}
             style={cssVars({ '--gap': `${shown.gap}px` })}
           >
-            {(['a', 'b', 'c'] as const).map((height, i) => (
+            {FREE_ITEMS.map(({ height, x, y }) => (
               <span
                 key={height}
                 data-slot="auto-layout-preview-item"
                 className={autoLayoutPreviewItem({ height, free: shown.flow === 'free' })}
-                style={cssVars({ '--x': FREE_POSITIONS[i]![0], '--y': FREE_POSITIONS[i]![1] })}
+                style={cssVars({ '--x': x, '--y': y })}
               />
             ))}
           </div>
@@ -376,7 +378,7 @@ function LayoutChoice<T extends string>({ label, options, value, mixed, mixedLab
     const active = document.activeElement;
     const at = items.findIndex(item => item === active);
     const next = at < 0 ? (e.key === 'ArrowDown' ? 0 : items.length - 1) : (at + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
-    items[next]!.focus();
+    items[next]?.focus();
   };
   return (
     <div className="relative" {...extra} onBlur={e => { blur(e); extra?.onBlur?.(); }} onKeyDown={key} {...(readOnly ? { 'aria-busy': true, 'data-readonly': true } : {})}>

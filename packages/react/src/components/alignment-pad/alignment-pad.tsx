@@ -17,6 +17,9 @@ const POSITIONS: AlignmentPosition[] = [
   'top-left', 'top-center', 'top-right', 'middle-left', 'middle-center', 'middle-right', 'bottom-left', 'bottom-center', 'bottom-right',
 ];
 
+/** Arrow key to the step it moves the focus by: column, row. */
+const KEY_STEPS: Record<string, readonly [number, number]> = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
+
 /** Narrows a string (an auto-layout align value) to a position of the pad. */
 export const isAlignmentPosition = (value: string): value is AlignmentPosition => POSITIONS.some(p => p === value);
 
@@ -53,15 +56,17 @@ export function AlignmentPad({
   const move = (e: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(e);
     if (disabled || e.defaultPrevented) return;
-    const delta = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key];
+    const delta = KEY_STEPS[e.key];
     if (!delta) return;
     e.preventDefault();
+    const [dx, dy] = delta;
     const at = current === null ? 0 : Math.max(0, POSITIONS.indexOf(current));
-    const col = Math.min(2, Math.max(0, (at % 3) + delta[0]!));
-    const row = Math.min(2, Math.max(0, Math.floor(at / 3) + delta[1]!));
+    const col = Math.min(2, Math.max(0, (at % 3) + dx));
+    const row = Math.min(2, Math.max(0, Math.floor(at / 3) + dy));
     const next = row * 3 + col;
     cells.current[next]?.focus();
-    setCurrent(POSITIONS[next]!);
+    const position = POSITIONS[next];
+    if (position !== undefined) setCurrent(position);
   };
   return (
     <div

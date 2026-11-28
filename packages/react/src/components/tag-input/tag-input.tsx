@@ -98,7 +98,7 @@ export function TagInput({
       data-disabled={isDisabled || undefined}
       data-size={size ?? 'md'}
       className={cn(tagInputVariants({ variant, size, radius, gap }), containerClassName)}
-      onMouseDown={e => { if (e.target !== control.current && !(e.target as HTMLElement).closest('button')) { e.preventDefault(); control.current?.focus(); } }}
+      onMouseDown={e => { if (e.target !== control.current && !(e.target instanceof Element && e.target.closest('button'))) { e.preventDefault(); control.current?.focus(); } }}
     >
       {/* Tags are Chips on the tag scale (sm) with the remove button. Radius sm, one step under the token chip, so they sit concentric in the field. */}
       {entries.map(({ key, item, present }) => (
