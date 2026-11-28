@@ -17,8 +17,8 @@ export const composerInputVariants = cva(
   'block max-h-240 min-h-48 w-full resize-none border-0 bg-transparent px-12 pt-12 pb-0 text-body text-text outline-none [field-sizing:content] placeholder:text-text-tertiary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
 );
 
-/** The context row above the box (attachments, chips): 6px between chips; the box is 6px below it. */
-export const composerContextVariants = cva('flex flex-wrap gap-6');
+/** The context row above the box (image thumbnails and file chips, centred on one line): 6px between them; the box is 6px below it. */
+export const composerContextVariants = cva('flex flex-wrap items-center gap-6');
 
 /** A notice above the box: a sunken band, 56px at least, the text one medium body line. */
 export const composerNoticeVariants = cva('flex min-h-56 items-center gap-12 rounded-lg bg-bg-sunken px-16 py-12 text-body font-medium text-text');
@@ -26,7 +26,17 @@ export const composerNoticeVariants = cva('flex min-h-56 items-center gap-12 rou
 /** The footer row: 6px at the start (the attach glyph lines up with the text at 12), 8px at the end and below. */
 export const composerFooterVariants = cva('flex items-center justify-between gap-8 pb-8 pl-6 pr-8');
 export const composerActionsVariants = cva('flex shrink-0 items-center gap-2');
-export const composerControlsVariants = cva('flex min-w-0 items-center gap-4');
+/** The end of the footer: two groups 12px apart (the chip group, then the stop and send group). */
+export const composerControlsVariants = cva('flex min-w-0 items-center gap-12');
+/** Group A: the reasoning-level and model chips, 4px apart. */
+export const composerChipsVariants = cva('flex min-w-0 items-center gap-4');
+/** Group B: stop and send, 6px apart (one step wider than the chips). */
+export const composerSubmitVariants = cva('flex shrink-0 items-center gap-6');
+
+/** An image attachment above the box: a 56px rounded thumbnail (object-cover) with the remove button on its corner. */
+export const composerImageVariants = cva('group/image relative inline-block size-56 shrink-0 overflow-hidden rounded-md bg-surface-muted shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]');
+export const composerImageImgVariants = cva('size-full object-cover');
+export const composerImageRemoveVariants = cva('absolute end-4 top-4 inline-grid size-20 place-items-center rounded-full bg-surface-inverse text-text-inverse outline-none transition-control hover:opacity-80 focus-visible:shadow-focus [&_svg]:size-icon-xs');
 
 /** The chips of the footer (a ghost sm Button): 13px normal weight tertiary, 8px sides, 14px glyphs, hover only fills. */
 export const composerChipVariants = cva('min-w-0 gap-4 px-8 font-normal text-text-tertiary hover:text-text-secondary [&_svg]:size-icon-sm [&_svg]:shrink-0');

@@ -13,7 +13,7 @@ export default defineEntry({
     { id: 'progress', when: 'the work is not an agent tool, just a running task' },
   ],
   guidance: [
-    'Put the elapsed time in statusLabel while running; there is no percentage.',
+    'Put the elapsed time in statusLabel while running. Each status has its own bare icon (spinner, clock, check, stop bars), no chip.',
     'Put the result (a diff, ToolCallOutput, the failure detail) in children to make the row open.',
   ],
 });

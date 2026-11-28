@@ -1,12 +1,12 @@
 'use client';
-import { ArrowUp, LoaderCircle, Plus } from '../../icons/index.ts';
+import { ArrowUp, LoaderCircle, Plus, X } from '../../icons/index.ts';
 import { useRef, type ComponentProps, type FormEvent, type KeyboardEvent, type MouseEvent, type ReactNode, type Ref } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { Button, type ButtonProps } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
-  composerActionsVariants, composerChipVariants, composerContextVariants, composerControlsVariants, composerFooterVariants, composerInputVariants, composerNoticeVariants,
+  composerActionsVariants, composerChipsVariants, composerChipVariants, composerImageImgVariants, composerImageRemoveVariants, composerImageVariants, composerSubmitVariants, composerContextVariants, composerControlsVariants, composerFooterVariants, composerInputVariants, composerNoticeVariants,
   composerVariants,
 } from './composer.variants.ts';
 
@@ -35,13 +35,13 @@ export interface ComposerProps extends Omit<ComponentProps<'form'>, 'onSubmit' |
   disabled?: boolean;
   /** Disables send and Enter only. */
   sendDisabled?: boolean | undefined;
-  /** Chips above the box (attachments, one-shot picks). */
+  /** Above the box: ComposerImage thumbnails for images, Chip (size sm) for other files and one-shot picks. */
   context?: ReactNode;
   /** A band above the box, for the reason the box is closed (the conversation ended, someone else is driving). */
   notice?: ReactNode;
   /** The footer at the start, after the attach button: ComposerChip controls. */
   actions?: ReactNode;
-  /** The footer at the end, before stop and send: ComposerChip controls such as permission, model and effort. */
+  /** The footer at the end, group A before the stop and send group: ComposerChip controls such as model and reasoning level. */
   controls?: ReactNode;
   onValueChange?: (value: string) => void;
   /** Called with the trimmed text. */
@@ -107,13 +107,15 @@ export function Composer({
             {actions}
           </div>
           <div data-slot="composer-controls" className={composerControlsVariants()}>
-            {controls}
+            {controls != null && <div data-slot="composer-chips" className={composerChipsVariants()}>{controls}</div>}
+            <div data-slot="composer-submit" className={composerSubmitVariants()}>
             {running && (
               <IconButton data-slot="composer-stop" type="button" variant="solid" radius="full" size="sm" label={stopLabel ?? ''} aria-busy={stopping || undefined} disabled={disabled || stopping} onClick={() => onStop?.()}>
                 {stopping ? <LoaderCircle className="animate-spinner" /> : <span aria-hidden className="block size-stop-glyph rounded-xs bg-current" />}
               </IconButton>
             )}
             <IconButton data-slot="composer-send" type="submit" variant="solid" radius="full" size="sm" label={sendLabel} disabled={disabled || sendDisabled || text.trim() === ''}><ArrowUp /></IconButton>
+            </div>
           </div>
         </div>
       </div>
@@ -126,4 +128,27 @@ export type ComposerChipProps = Omit<ButtonProps, 'variant' | 'size' | 'tone'>;
 /** A control in the composer footer (permission mode, model, effort): a quiet 28px text button. */
 export function ComposerChip({ className, ...props }: ComposerChipProps) {
   return <Button data-slot="composer-chip" variant="ghost" size="sm" className={cn(composerChipVariants(), className)} {...props} />;
+}
+
+export interface ComposerImageProps extends Omit<ComponentProps<'span'>, 'children'> {
+  /** The image source (a URL or data URI). */
+  src: string;
+  /** What the image shows; the remove button's label includes it. */
+  alt: string;
+  /** Shows the remove button on the corner. */
+  onRemove?: (event: MouseEvent<HTMLButtonElement>) => void;
+  /** aria-label of the remove button; the alt is appended. */
+  removeLabel?: string;
+}
+
+/** An image attachment of the composer: a rounded thumbnail with the remove button, in the context row. Other files stay a Chip. */
+export function ComposerImage({ src, alt, onRemove, removeLabel = 'Remove', className, ...props }: ComposerImageProps) {
+  return (
+    <span data-slot="composer-image" className={cn(composerImageVariants(), className)} {...props}>
+      <img src={src} alt={alt} className={composerImageImgVariants()} />
+      {onRemove !== undefined && (
+        <button type="button" data-slot="composer-image-remove" aria-label={`${removeLabel} ${alt}`} className={composerImageRemoveVariants()} onClick={onRemove}><X aria-hidden /></button>
+      )}
+    </span>
+  );
 }

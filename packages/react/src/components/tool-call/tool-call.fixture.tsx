@@ -2,6 +2,8 @@ import { FileText, Globe, SquarePen, Terminal } from '../../icons/index.ts';
 import { defineFixture } from '../../lib/fixture.ts';
 import { ToolCall, ToolCallOutput } from './tool-call.tsx';
 
+const long = 'a'.repeat(160);
+
 export default defineFixture({
   id: 'tool-call',
   render: props => (
@@ -23,6 +25,25 @@ export default defineFixture({
         <ToolCall icon={<Terminal />} verb="Run" target="rm -rf dist" targetKind="command" status="blocked" statusLabel="Denied" />
         <ToolCall icon={<Terminal />} verb="Run" target="pnpm test" targetKind="command" status="failed" statusLabel="Failed" defaultOpen>
           <ToolCallOutput failed>{'FAIL  composer.test\nExpected 84, received 96'}</ToolCallOutput>
+        </ToolCall>
+      </div>
+    ),
+    statuses: () => (
+      <div className="grid w-480 max-w-full gap-2">
+        <ToolCall icon={<Terminal />} verb="Run" target="running, no label" status="running" />
+        <ToolCall icon={<Terminal />} verb="Run" target="waiting, no label" status="waiting" />
+        <ToolCall icon={<Terminal />} verb="Run" target="done" status="done" />
+        <ToolCall icon={<Terminal />} verb="Run" target="failed, no label" status="failed" />
+        <ToolCall icon={<Terminal />} verb="Run" target="blocked, no label" status="blocked" />
+      </div>
+    ),
+    overflow: () => (
+      <div className="grid w-320 max-w-full gap-2">
+        <ToolCall icon={<Terminal />} verb="Run" target={`pnpm ${long}`} targetKind="command" meta="exit 1, 4.2s and a long meta text" status="failed" statusLabel="Failed" defaultOpen>
+          <ToolCallOutput failed>{`error: ${long}\n${long}`}</ToolCallOutput>
+        </ToolCall>
+        <ToolCall icon={<FileText />} verb="Read" target={`/Users/someone/${long}/file.ts`} targetKind="path" defaultOpen>
+          <ToolCallOutput>{long}</ToolCallOutput>
         </ToolCall>
       </div>
     ),

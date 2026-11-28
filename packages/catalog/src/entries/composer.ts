@@ -14,6 +14,7 @@ export default defineEntry({
   ],
   guidance: [
     'The footer chips are ComposerChip; wrap each with your own Menu or Popover for the model, effort or permission choice.',
+    'Images go in context as ComposerImage thumbnails, other files as Chip size sm. Footer: chips (model, level), then stop and send.',
     'A controlled composer is not cleared on submit; clear the value yourself in onSubmit.',
   ],
 });
