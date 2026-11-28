@@ -272,7 +272,8 @@ function showText(c: CatalogComponent, depth: Depth): string[] {
   if (keys.length) lines.push('keyboard:', ...keys.map(([k, v]) => `  ${k}: ${v}`));
   if (c.a11y.notes.length) lines.push('a11y notes:', ...c.a11y.notes.map(n => `  - ${n}`));
   if (parts.length) lines.push('anatomy:', ...parts.map(p => `  ${p.name} [${p.slot}${p.required ? '' : ', optional'}]: ${p.description}`));
-  if (c.uses.length || c.usedBy.length) lines.push(`uses: ${c.uses.join(', ') || '-'}, used by: ${c.usedBy.join(', ') || '-'}`);
+  const links = [c.uses.length ? `uses: ${c.uses.join(', ')}` : '', c.usedBy.length ? `used by: ${c.usedBy.join(', ')}` : ''].filter(Boolean);
+  if (links.length) lines.push(links.join(', '));
   if (c.pairs.length) lines.push(`pairs with: ${c.pairs.join(', ')}`);
   if (c.consider.length) lines.push('also consider:', ...c.consider.map(k => `  - ${k.id}: ${k.when}`));
   if (c.guidance.length) lines.push('guidance:', ...c.guidance.map(g => `  - ${g}`));
