@@ -2209,7 +2209,8 @@
             "sm",
             "md",
             "lg",
-            "xl"
+            "xl",
+            "full"
           ],
           "default": "md",
           "description": "Root corner (a composite takes BlockRadius2; full is for single-piece components only). Unset keeps the kind's own: proposal md, review lg, permission and question md, record md."
@@ -3051,8 +3052,8 @@
           ]
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-          "default": "lg",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "default": "md",
           "required": false,
           "description": "Well radius. Unset keeps lg.",
           "values": [
@@ -3062,11 +3063,7 @@
             "md",
             "lg",
             "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "full"
           ]
         },
         "size": {
@@ -3161,8 +3158,8 @@
             ]
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-            "default": "lg",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "default": "md",
             "required": false,
             "description": "Well radius. Unset keeps lg.",
             "values": [
@@ -3172,11 +3169,7 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "size": {
@@ -3235,18 +3228,14 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
-          "default": "lg",
+          "default": "md",
           "description": "Well radius; default lg."
         },
         "checked": {
@@ -3397,7 +3386,7 @@
           "description": "aria-label of the slider (e.g. \"Angle\"). Required; no built-in default."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
           "default": "full",
           "required": false,
           "description": "Face radius. Unset keeps full.",
@@ -3408,11 +3397,7 @@
             "md",
             "lg",
             "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "full"
           ]
         },
         "size": {
@@ -3486,7 +3471,7 @@
             "description": ""
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
             "default": "full",
             "required": false,
             "description": "Face radius. Unset keeps full.",
@@ -3497,11 +3482,7 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "size": {
@@ -3560,15 +3541,11 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
           "default": "full",
@@ -4033,10 +4010,10 @@
           "required": false,
           "description": "Shows the live preview above the tracks (docs and onboarding; the studio inspector omits it)."
         },
-        "reserved": {
+        "readOnly": {
           "type": "Partial<Record<'flow' | 'align' | 'gap' | 'columnGap' | 'rowGap' | 'distribution' | 'wrap' | 'paddingMode' | 'paddingTop' | 'paddingRight' | 'paddingBottom' | 'paddingLeft' | 'clip' | 'tracks', boolean>>",
           "required": false,
-          "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
+          "description": "Fields being written or held by another window."
         },
         "size": {
           "type": "'xs' | 'sm' | 'md' | 'lg'",
@@ -4140,10 +4117,10 @@
             "required": false,
             "description": "Shows the live preview above the tracks (docs and onboarding; the studio inspector omits it)."
           },
-          "reserved": {
+          "readOnly": {
             "type": "Partial<Record<'flow' | 'align' | 'gap' | 'columnGap' | 'rowGap' | 'distribution' | 'wrap' | 'paddingMode' | 'paddingTop' | 'paddingRight' | 'paddingBottom' | 'paddingLeft' | 'clip' | 'tracks', boolean>>",
             "required": false,
-            "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
+            "description": "Fields being written or held by another window."
           },
           "size": {
             "type": "'xs' | 'sm' | 'md' | 'lg'",
@@ -4819,7 +4796,7 @@
       "exports": [
         "Badge",
         "badgeLeadVariants",
-        "badgeMonoVariants",
+        "badgeTokenVariants",
         "badgeVariants"
       ],
       "el": "span",
@@ -4850,12 +4827,6 @@
           "default": false,
           "required": false,
           "description": "Leading grade badge: \"AA\", \"AAA\", \"UI\". Sets the contrast shape: radius sm unless given, 4px start / 8px end padding, 6px gap. The tone is the result: success pass, warning large text only, danger fail."
-        },
-        "mono": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "Token name form (was TokenChip): mono type and text.primary; soft = bg-sunken well with a border edge (status tones: their wash and edge); subtle = the same as soft; outline = edge only; solid = tone solid with on text (neutral: ink); ghost = text only. Radius sm unless given. The label truncates from the start at 150px. Sizes: xs 18, sm 20, md 24, lg 28."
         },
         "radius": {
           "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
@@ -4888,6 +4859,12 @@
           "type": "ReactNode",
           "required": false,
           "description": "Leading colour square: a CSS colour string (set as --swatch) or a node rendered inside it."
+        },
+        "token": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "Token name form: the label sits on the sunken well (or the tone wash) with an edge; the label truncates from the start."
         },
         "tone": {
           "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'category'",
@@ -4946,12 +4923,6 @@
             "required": false,
             "description": "Leading grade badge: \"AA\", \"AAA\", \"UI\". Sets the contrast shape: radius sm unless given, 4px start / 8px end padding, 6px gap. The tone is the result: success pass, warning large text only, danger fail."
           },
-          "mono": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "Token name form (was TokenChip): mono type and text.primary; soft = bg-sunken well with a border edge (status tones: their wash and edge); subtle = the same as soft; outline = edge only; solid = tone solid with on text (neutral: ink); ghost = text only. Radius sm unless given. The label truncates from the start at 150px. Sizes: xs 18, sm 20, md 24, lg 28."
-          },
           "radius": {
             "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
             "default": "full",
@@ -4983,6 +4954,12 @@
             "type": "ReactNode",
             "required": false,
             "description": "Leading colour square: a CSS colour string (set as --swatch) or a node rendered inside it."
+          },
+          "token": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Token name form: the label sits on the sunken well (or the tone wash) with an edge; the label truncates from the start."
           },
           "tone": {
             "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'category'",
@@ -5057,7 +5034,7 @@
           ],
           "default": "false"
         },
-        "mono": {
+        "token": {
           "values": [
             "false",
             "true"
@@ -5162,7 +5139,7 @@
         {
           "id": "token-chip-long-path",
           "title": "Token chip long path",
-          "code": "<div className=\"flex flex-col items-start gap-8\">\n  <Badge mono size=\"md\" swatch=\"oklch(0.62 0.16 250)\">color.semantic.accent.interactive.solid</Badge>\n  <Badge mono size=\"md\" swatch=\"oklch(1 0 0)\">color.surface.paper</Badge>\n  <Badge mono swatch=\"oklch(0.98 0.01 90)\">color.semantic.surface.paper.raised</Badge>\n</div>"
+          "code": "<div className=\"flex flex-col items-start gap-8\">\n  <Badge token size=\"md\" swatch=\"oklch(0.62 0.16 250)\">color.semantic.accent.interactive.solid</Badge>\n  <Badge token size=\"md\" swatch=\"oklch(1 0 0)\">color.surface.paper</Badge>\n  <Badge token swatch=\"oklch(0.98 0.01 90)\">color.semantic.surface.paper.raised</Badge>\n</div>"
         },
         {
           "id": "contrast-chip-results",
@@ -5238,7 +5215,7 @@
           "description": "The trail: BreadcrumbItem, BreadcrumbEllipsis and one BreadcrumbCurrent."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
           "default": "sm",
           "required": false,
           "description": "Item, current-page and row radius. Unset keeps sm.",
@@ -5249,11 +5226,7 @@
             "md",
             "lg",
             "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "full"
           ]
         },
         "size": {
@@ -5294,7 +5267,7 @@
             "description": "The trail: BreadcrumbItem, BreadcrumbEllipsis and one BreadcrumbCurrent."
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
             "default": "sm",
             "required": false,
             "description": "Item, current-page and row radius. Unset keeps sm.",
@@ -5305,11 +5278,7 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "size": {
@@ -5415,15 +5384,11 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
           "default": "sm",
@@ -5989,8 +5954,8 @@
           "description": "IconButton and Button elements, with ButtonGroupSeparator between runs."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-          "default": "lg",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "default": "md",
           "required": false,
           "description": "Track radius. Unset keeps lg.",
           "values": [
@@ -6000,11 +5965,7 @@
             "md",
             "lg",
             "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "full"
           ]
         },
         "size": {
@@ -6045,8 +6006,8 @@
             "description": "IconButton and Button elements, with ButtonGroupSeparator between runs."
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-            "default": "lg",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "default": "md",
             "required": false,
             "description": "Track radius. Unset keeps lg.",
             "values": [
@@ -6056,11 +6017,7 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "size": {
@@ -6104,18 +6061,14 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
-          "default": "lg",
+          "default": "md",
           "description": "Track radius; default lg (the items keep md, concentric with the 2px padding)."
         }
       },
@@ -6138,12 +6091,6 @@
         }
       ],
       "slots": [
-        {
-          "slot": "item",
-          "dataSlot": "button-group-item",
-          "el": "any",
-          "optional": true
-        },
         {
           "slot": "root",
           "dataSlot": "button-group",
@@ -6279,8 +6226,8 @@
           "description": "Controlled shown month, YYYY-MM."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-          "default": "2xl",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "default": "md",
           "required": false,
           "description": "Panel radius. Unset keeps 2xl.",
           "values": [
@@ -6290,25 +6237,19 @@
             "md",
             "lg",
             "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "full"
           ]
         },
         "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "default": "4",
+          "type": "'none' | 'sm' | 'md' | 'lg'",
+          "default": "lg",
           "required": false,
           "description": "Panel elevation. Unset keeps 4.",
           "values": [
             "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
+            "sm",
+            "md",
+            "lg"
           ]
         },
         "shortcuts": {
@@ -6405,8 +6346,8 @@
             "description": ""
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-            "default": "2xl",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "default": "md",
             "required": false,
             "description": "Panel radius. Unset keeps 2xl.",
             "values": [
@@ -6416,25 +6357,19 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "shadow": {
-            "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-            "default": "4",
+            "type": "'none' | 'sm' | 'md' | 'lg'",
+            "default": "lg",
             "required": false,
             "description": "Panel elevation. Unset keeps 4.",
             "values": [
               "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
+              "sm",
+              "md",
+              "lg"
             ]
           },
           "shortcuts": {
@@ -6498,30 +6433,24 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
-          "default": "2xl",
+          "default": "md",
           "description": "Panel radius; default 2xl."
         },
         "shadow": {
           "values": [
             "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
+            "sm",
+            "md",
+            "lg"
           ],
-          "default": "4",
+          "default": "lg",
           "description": "Panel elevation; default 4 (the floating glass)."
         }
       },
@@ -6809,8 +6738,7 @@
           "description": "The thread is open: the bubble shows beside the pin. Controlled with onOpenChange; clicking the pin toggles it."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-          "default": "2xl",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
           "required": false,
           "description": "Corner radius token; 2xl keeps the 14px (toolbar) radius; the tail corner stays xs on the pin, square on the bubble.",
           "values": [
@@ -6820,11 +6748,7 @@
             "md",
             "lg",
             "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "full"
           ]
         },
         "rect": {
@@ -6833,17 +6757,15 @@
           "description": "Position in px from the canvas host origin ({ left, top }). The specimen places pins by percent of the frame width; the host converts. Applied as CSS custom properties. On CanvasCommentBubble: a place relative to the root instead of beside the pin."
         },
         "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "default": "3",
+          "type": "'none' | 'sm' | 'md' | 'lg'",
+          "default": "md",
           "required": false,
           "description": "Elevation under the pin ring. On CanvasCommentBubble: the bubble elevation.",
           "values": [
             "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
+            "sm",
+            "md",
+            "lg"
           ]
         },
         "size": {
@@ -6931,8 +6853,7 @@
             "description": "The thread is open: the bubble shows beside the pin. Controlled with onOpenChange; clicking the pin toggles it."
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-            "default": "2xl",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
             "required": false,
             "description": "Corner radius token; 2xl keeps the 14px (toolbar) radius; the tail corner stays xs on the pin, square on the bubble.",
             "values": [
@@ -6942,11 +6863,7 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "rect": {
@@ -6955,17 +6872,15 @@
             "description": "Position in px from the canvas host origin ({ left, top }). The specimen places pins by percent of the frame width; the host converts. Applied as CSS custom properties. On CanvasCommentBubble: a place relative to the root instead of beside the pin."
           },
           "shadow": {
-            "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-            "default": "3",
+            "type": "'none' | 'sm' | 'md' | 'lg'",
+            "default": "md",
             "required": false,
             "description": "Elevation under the pin ring. On CanvasCommentBubble: the bubble elevation.",
             "values": [
               "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
+              "sm",
+              "md",
+              "lg"
             ]
           },
           "size": {
@@ -7005,8 +6920,7 @@
             "description": "A custom bubble part (CanvasCommentBubble with its own variant, tone or rect), shown in place of the default bubble when open. On CanvasCommentBubble: the message."
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-            "default": "2xl",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
             "required": false,
             "description": "Corner radius token; 2xl keeps the 14px (toolbar) radius; the tail corner stays xs on the pin, square on the bubble.",
             "values": [
@@ -7016,11 +6930,7 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "rect": {
@@ -7029,17 +6939,15 @@
             "description": "Position in px from the canvas host origin ({ left, top }). The specimen places pins by percent of the frame width; the host converts. Applied as CSS custom properties. On CanvasCommentBubble: a place relative to the root instead of beside the pin."
           },
           "shadow": {
-            "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-            "default": "3",
+            "type": "'none' | 'sm' | 'md' | 'lg'",
+            "default": "md",
             "required": false,
             "description": "Elevation under the pin ring. On CanvasCommentBubble: the bubble elevation.",
             "values": [
               "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
+              "sm",
+              "md",
+              "lg"
             ]
           },
           "size": {
@@ -7097,31 +7005,12 @@
         "shadow": {
           "values": [
             "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "3",
-          "description": "Elevation under the ring. Default 3; none leaves only the ring. On CanvasCommentBubble: the material shadow on solid (default 3), added elevation on the other surfaces."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "2xs",
-            "xs",
             "sm",
             "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
+            "lg"
           ],
-          "default": "2xl",
-          "description": "Corner radius token. 2xl (the default) keeps the pin's own 14px (toolbar) radius, which has no step on the radius scale; any other value replaces the three round corners while the tail corner stays xs (none flattens it too). On CanvasCommentBubble the same, with the tail corner square."
+          "default": "md",
+          "description": "Elevation under the ring. Default 3; none leaves only the ring. On CanvasCommentBubble: the material shadow on solid (default 3), added elevation on the other surfaces."
         },
         "surface": {
           "values": [
@@ -7135,13 +7024,11 @@
         "elevation": {
           "values": [
             "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
+            "sm",
+            "md",
+            "lg"
           ],
-          "default": "3"
+          "default": "md"
         },
         "bubbleSize": {
           "values": [
@@ -7331,7 +7218,7 @@
           ]
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
           "default": "full",
           "required": false,
           "description": "Line box radius. Unset keeps full (round ends).",
@@ -7342,11 +7229,7 @@
             "md",
             "lg",
             "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "full"
           ]
         },
         "rect": {
@@ -7409,7 +7292,7 @@
             ]
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
             "default": "full",
             "required": false,
             "description": "Line box radius. Unset keeps full (round ends).",
@@ -7420,11 +7303,7 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "rect": {
@@ -7490,15 +7369,11 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
           "default": "full",
@@ -7616,7 +7491,7 @@
           ]
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
           "default": "none",
           "required": false,
           "description": "Root corner radius (radius token). Unset keeps its own radius.",
@@ -7627,11 +7502,7 @@
             "md",
             "lg",
             "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "full"
           ]
         },
         "size": {
@@ -7683,7 +7554,7 @@
             ]
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
             "default": "none",
             "required": false,
             "description": "Root corner radius (radius token). Unset keeps its own radius.",
@@ -7694,11 +7565,7 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "size": {
@@ -7740,15 +7607,11 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
           "default": "none",
@@ -7777,7 +7640,8 @@
           "xs",
           "sm",
           "md",
-          "lg"
+          "lg",
+          "xl"
         ],
         "default": "md"
       },
@@ -7916,7 +7780,6 @@
         },
         "radius": {
           "type": "Radius | number",
-          "default": "2xs",
           "required": false,
           "description": "Corner radius of the box by radius token (2xs keeps each mode its own: marquee square, the others 2xs). A number is the deprecated px form of objectRadius. On CanvasSelectionLabel: the chip radius (default full)."
         },
@@ -8009,7 +7872,6 @@
           },
           "radius": {
             "type": "Radius | number",
-            "default": "2xs",
             "required": false,
             "description": "Corner radius of the box by radius token (2xs keeps each mode its own: marquee square, the others 2xs). A number is the deprecated px form of objectRadius. On CanvasSelectionLabel: the chip radius (default full)."
           },
@@ -8051,8 +7913,7 @@
         },
         "CanvasSelectionLabel": {
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-            "default": "2xs",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
             "required": false,
             "description": "Corner radius of the box by radius token (2xs keeps each mode its own: marquee square, the others 2xs). A number is the deprecated px form of objectRadius. On CanvasSelectionLabel: the chip radius (default full).",
             "values": [
@@ -8062,11 +7923,7 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "size": {
@@ -8119,18 +7976,14 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
-          "default": "2xs",
+          "default": "none",
           "description": "Root corner radius by radius token; 2xs (the default) keeps each mode its own corners (marquee square, the others 2xs)."
         },
         "chipVariant": {
@@ -8145,15 +7998,11 @@
         "chipRadius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
           "default": "full"
@@ -8173,7 +8022,8 @@
           "xs",
           "sm",
           "md",
-          "lg"
+          "lg",
+          "xl"
         ],
         "default": "md"
       },
@@ -8742,7 +8592,8 @@
             "sm",
             "md",
             "lg",
-            "xl"
+            "xl",
+            "full"
           ],
           "default": "md",
           "description": "Root corner radius by radius token. md (14) is the card default (FOUNDATION: cards use radius-md). Cards take no full corner."
@@ -8986,7 +8837,7 @@
         {
           "id": "card-surface-surface-card",
           "title": "Card surface surface card",
-          "code": "function Meter({ label, value, pct }: { label: string; value: string; pct: number }) {\n  return (\n    <div className=\"grid gap-6\">\n      <div className=\"flex justify-between text-small font-normal leading-19\"><span className=\"text-text-secondary\">{label}</span><b className=\"font-semibold tabular-nums text-text\">{value}</b></div>\n      <Progress value={pct} aria-label={label} />\n    </div>\n  );\n}\n\n<div className=\"grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14\">\n  <Card>\n    <CardHeader>\n      <CardHeading><CardTitle>Team plan</CardTitle><CardDescription>Billed yearly, renews Mar 2027</CardDescription></CardHeading>\n      <CardTrailing><IconButton size=\"sm\" label=\"More\"><Ellipsis /></IconButton></CardTrailing>\n    </CardHeader>\n    <CardBody>\n      <Meter label=\"Seats\" value=\"8 / 10\" pct={80} />\n      <Meter label=\"Agent rounds\" value=\"3,912 / 5,000\" pct={78} />\n    </CardBody>\n    <CardFooter footer=\"divided\">\n      <CardMeta>Resets Nov 1</CardMeta>\n      <CardSpacer />\n      <Button variant=\"ghost\" size=\"sm\">Manage</Button>\n      <Button size=\"sm\">Upgrade</Button>\n    </CardFooter>\n  </Card>\n  <Card>\n    <CardHeader headerAlign=\"center\">\n      <CardIcon><GitBranch /></CardIcon>\n      <CardHeading><CardTitle>Lagoon Dark</CardTitle><CardDescription>Inherits Lagoon, 14 overrides</CardDescription></CardHeading>\n      <CardTrailing><Badge tone=\"success\" icon={<Check />}>AA</Badge></CardTrailing>\n    </CardHeader>\n    <CardBody>\n      <div className=\"flex gap-6\">\n        <Badge mono size=\"md\" swatch=\"var(--cs-color-surface-inverse)\">surface-inverse</Badge>\n        <Badge mono size=\"md\" swatch=\"var(--cs-color-surface)\">surface</Badge>\n        <Badge mono size=\"md\">+12</Badge>\n      </div>\n    </CardBody>\n  </Card>\n</div>"
+          "code": "function Meter({ label, value, pct }: { label: string; value: string; pct: number }) {\n  return (\n    <div className=\"grid gap-6\">\n      <div className=\"flex justify-between text-small font-normal leading-19\"><span className=\"text-text-secondary\">{label}</span><b className=\"font-semibold tabular-nums text-text\">{value}</b></div>\n      <Progress value={pct} aria-label={label} />\n    </div>\n  );\n}\n\n<div className=\"grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14\">\n  <Card>\n    <CardHeader>\n      <CardHeading><CardTitle>Team plan</CardTitle><CardDescription>Billed yearly, renews Mar 2027</CardDescription></CardHeading>\n      <CardTrailing><IconButton size=\"sm\" label=\"More\"><Ellipsis /></IconButton></CardTrailing>\n    </CardHeader>\n    <CardBody>\n      <Meter label=\"Seats\" value=\"8 / 10\" pct={80} />\n      <Meter label=\"Agent rounds\" value=\"3,912 / 5,000\" pct={78} />\n    </CardBody>\n    <CardFooter footer=\"divided\">\n      <CardMeta>Resets Nov 1</CardMeta>\n      <CardSpacer />\n      <Button variant=\"ghost\" size=\"sm\">Manage</Button>\n      <Button size=\"sm\">Upgrade</Button>\n    </CardFooter>\n  </Card>\n  <Card>\n    <CardHeader headerAlign=\"center\">\n      <CardIcon><GitBranch /></CardIcon>\n      <CardHeading><CardTitle>Lagoon Dark</CardTitle><CardDescription>Inherits Lagoon, 14 overrides</CardDescription></CardHeading>\n      <CardTrailing><Badge tone=\"success\" icon={<Check />}>AA</Badge></CardTrailing>\n    </CardHeader>\n    <CardBody>\n      <div className=\"flex gap-6\">\n        <Badge token size=\"md\" swatch=\"var(--cs-color-surface-inverse)\">surface-inverse</Badge>\n        <Badge token size=\"md\" swatch=\"var(--cs-color-surface)\">surface</Badge>\n        <Badge token size=\"md\">+12</Badge>\n      </div>\n    </CardBody>\n  </Card>\n</div>"
         },
         {
           "id": "card-glass-glass-card",
@@ -9062,7 +8913,7 @@
           "description": "Accessible name of the list."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "none",
           "required": false,
           "description": "Root corner radius (radius token). Unset keeps its own radius.",
@@ -9072,12 +8923,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "xl"
           ]
         },
         "size": {
@@ -9113,7 +8959,7 @@
             "description": "Accessible name of the list."
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "none",
             "required": false,
             "description": "Root corner radius (radius token). Unset keeps its own radius.",
@@ -9123,12 +8969,7 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "xl"
             ]
           },
           "size": {
@@ -9209,15 +9050,11 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
           "default": "none",
@@ -9577,7 +9414,8 @@
           "xs",
           "sm",
           "md",
-          "lg"
+          "lg",
+          "xl"
         ],
         "default": "md"
       },
@@ -11402,7 +11240,8 @@
           "xs",
           "sm",
           "md",
-          "lg"
+          "lg",
+          "xl"
         ],
         "default": "md"
       },
@@ -12204,8 +12043,8 @@
           ]
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-          "default": "2xl",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "default": "md",
           "required": false,
           "description": "Corner radius token of the dialog. Default 2xl.",
           "values": [
@@ -12215,17 +12054,13 @@
             "md",
             "lg",
             "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "full"
           ]
         },
-        "reserved": {
+        "readOnly": {
           "type": "Partial<Record<'plane' | 'hue' | 'alpha' | 'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV' | 'paintType' | 'mode' | 'eyedropper' | 'swatches', boolean>>",
           "required": false,
-          "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
+          "description": "Parts being written or held by another window."
         },
         "sections": {
           "type": "ColorPickerSection[]",
@@ -12233,17 +12068,15 @@
           "description": "K2e: which blocks render. Default for the dialog: all but hsv; default when embedded: plane, hue, alpha, fields. hsv adds three NumberFields H, S and V (0 to 360, 0 to 100, 0 to 100) under the hex row (labels.hsv). Order is fixed."
         },
         "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "default": "4",
+          "type": "'none' | 'sm' | 'md' | 'lg'",
+          "default": "lg",
           "required": false,
           "description": "Elevation: on the solid material it sets the material shadow (glass-shadow), on the other variants the elevation shadow. Default 4 (the dialog); none flattens it.",
           "values": [
             "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
+            "sm",
+            "md",
+            "lg"
           ]
         },
         "size": {
@@ -12399,8 +12232,8 @@
             ]
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-            "default": "2xl",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "default": "md",
             "required": false,
             "description": "Corner radius token of the dialog. Default 2xl.",
             "values": [
@@ -12410,17 +12243,13 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
-          "reserved": {
+          "readOnly": {
             "type": "Partial<Record<'plane' | 'hue' | 'alpha' | 'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV' | 'paintType' | 'mode' | 'eyedropper' | 'swatches', boolean>>",
             "required": false,
-            "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
+            "description": "Parts being written or held by another window."
           },
           "sections": {
             "type": "ColorPickerSection[]",
@@ -12428,17 +12257,15 @@
             "description": "K2e: which blocks render. Default for the dialog: all but hsv; default when embedded: plane, hue, alpha, fields. hsv adds three NumberFields H, S and V (0 to 360, 0 to 100, 0 to 100) under the hex row (labels.hsv). Order is fixed."
           },
           "shadow": {
-            "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-            "default": "4",
+            "type": "'none' | 'sm' | 'md' | 'lg'",
+            "default": "lg",
             "required": false,
             "description": "Elevation: on the solid material it sets the material shadow (glass-shadow), on the other variants the elevation shadow. Default 4 (the dialog); none flattens it.",
             "values": [
               "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
+              "sm",
+              "md",
+              "lg"
             ]
           },
           "size": {
@@ -12622,8 +12449,8 @@
             ]
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-            "default": "2xl",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "default": "md",
             "required": false,
             "description": "Corner radius token of the dialog. Default 2xl.",
             "values": [
@@ -12633,17 +12460,13 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
-          "reserved": {
+          "readOnly": {
             "type": "Partial<Record<'plane' | 'hue' | 'alpha' | 'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV' | 'paintType' | 'mode' | 'eyedropper' | 'swatches', boolean>>",
             "required": false,
-            "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
+            "description": "Parts being written or held by another window."
           },
           "sections": {
             "type": "ColorPickerSection[]",
@@ -12651,17 +12474,15 @@
             "description": "K2e: which blocks render. Default for the dialog: all but hsv; default when embedded: plane, hue, alpha, fields. hsv adds three NumberFields H, S and V (0 to 360, 0 to 100, 0 to 100) under the hex row (labels.hsv). Order is fixed."
           },
           "shadow": {
-            "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-            "default": "4",
+            "type": "'none' | 'sm' | 'md' | 'lg'",
+            "default": "lg",
             "required": false,
             "description": "Elevation: on the solid material it sets the material shadow (glass-shadow), on the other variants the elevation shadow. Default 4 (the dialog); none flattens it.",
             "values": [
               "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
+              "sm",
+              "md",
+              "lg"
             ]
           },
           "side": {
@@ -12750,8 +12571,8 @@
             "description": "ColorPickerPlane prop. CSS colour at the current value, painted inside the thumb (--plane-picked)."
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-            "default": "2xl",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "default": "md",
             "required": false,
             "description": "Corner radius token of the dialog. Default 2xl.",
             "values": [
@@ -12761,11 +12582,7 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "size": {
@@ -12827,8 +12644,8 @@
             "description": ""
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-            "default": "2xl",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "default": "md",
             "required": false,
             "description": "Corner radius token of the dialog. Default 2xl.",
             "values": [
@@ -12838,11 +12655,7 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "size": {
@@ -12886,6 +12699,19 @@
           ],
           "default": "outline"
         },
+        "radius": {
+          "values": [
+            "none",
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "full"
+          ],
+          "default": "md",
+          "description": "Corner radius token of the dialog. Default 2xl."
+        },
         "thumbSize": {
           "values": [
             "xs",
@@ -12916,15 +12742,11 @@
         "swatchRadius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
           "default": "sm"
@@ -12949,31 +12771,12 @@
         "shadow": {
           "values": [
             "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "4",
-          "description": "Elevation: on the solid material it sets the material shadow (glass-shadow), on the other variants the elevation shadow. Default 4 (the dialog); none flattens it."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "2xs",
-            "xs",
             "sm",
             "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
+            "lg"
           ],
-          "default": "2xl",
-          "description": "Corner radius token of the dialog. Default 2xl."
+          "default": "lg",
+          "description": "Elevation: on the solid material it sets the material shadow (glass-shadow), on the other variants the elevation shadow. Default 4 (the dialog); none flattens it."
         },
         "kind": {
           "values": [
@@ -13014,7 +12817,8 @@
           "xs",
           "sm",
           "md",
-          "lg"
+          "lg",
+          "xl"
         ],
         "default": "md"
       },
@@ -13066,13 +12870,6 @@
           "dataSlot": "color-picker-swatch",
           "el": "button",
           "parent": "swatches",
-          "optional": true
-        },
-        {
-          "slot": "swatch-check",
-          "dataSlot": "color-picker-swatch-check",
-          "el": "span",
-          "parent": "swatch",
           "optional": true
         },
         {
@@ -13657,18 +13454,12 @@
           "description": "Render the child (a popover trigger) with swatch styling."
         },
         "color": {
-          "type": "string",
+          "type": "string | null",
           "required": false,
           "description": "CSS color or gradient to paint, e.g. \"#e2763f\", \"linear-gradient(90deg, #e2763f, #5f4994)\" or \"var(--cs-color-surface-inverse)\". Set as the --cs-well-color custom property."
         },
-        "mixed": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "A multi-selection with differing paints: no color, a 135° hatch of neutral.selected stripes (3px on, 3px off)."
-        },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
           "required": false,
           "description": "Corner radius token. md (the default) keeps the size radius (xs xs, sm sm, md md, lg lg); any other value wins.",
           "values": [
@@ -13678,11 +13469,7 @@
             "md",
             "lg",
             "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "full"
           ]
         },
         "selected": {
@@ -13724,18 +13511,12 @@
             "description": "Render the child (a popover trigger) with swatch styling."
           },
           "color": {
-            "type": "string",
+            "type": "string | null",
             "required": false,
             "description": "CSS color or gradient to paint, e.g. \"#e2763f\", \"linear-gradient(90deg, #e2763f, #5f4994)\" or \"var(--cs-color-surface-inverse)\". Set as the --cs-well-color custom property."
           },
-          "mixed": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "A multi-selection with differing paints: no color, a 135° hatch of neutral.selected stripes (3px on, 3px off)."
-          },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
             "required": false,
             "description": "Corner radius token. md (the default) keeps the size radius (xs xs, sm sm, md md, lg lg); any other value wins.",
             "values": [
@@ -13745,11 +13526,7 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "selected": {
@@ -14006,12 +13783,6 @@
           "required": false,
           "description": "aria-label of the listbox (e.g. \"Search results\"). Defaults to the aria-label prop (the field name); there is no built-in English fallback."
         },
-        "mixed": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "popup mode: the selection holds several values: the trigger shows mixedLabel, no option is chosen. Choosing commits one value."
-        },
         "mixedLabel": {
           "type": "string",
           "required": false,
@@ -14114,7 +13885,7 @@
           "description": "popup mode: accessible name of the default trigger from the chosen label or the mixed label (f => f ? `Font: ${f}` : \"Font\"). Unset: aria-label, else the visible value."
         },
         "value": {
-          "type": "string",
+          "type": "string | null",
           "required": false,
           "description": "Controlled chosen option value."
         },
@@ -14197,12 +13968,6 @@
             "type": "string",
             "required": false,
             "description": "aria-label of the listbox (e.g. \"Search results\"). Defaults to the aria-label prop (the field name); there is no built-in English fallback."
-          },
-          "mixed": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "popup mode: the selection holds several values: the trigger shows mixedLabel, no option is chosen. Choosing commits one value."
           },
           "mixedLabel": {
             "type": "string",
@@ -14321,7 +14086,7 @@
             "description": "popup mode: accessible name of the default trigger from the chosen label or the mixed label (f => f ? `Font: ${f}` : \"Font\"). Unset: aria-label, else the visible value."
           },
           "value": {
-            "type": "string",
+            "type": "string | null",
             "required": false,
             "description": "Controlled chosen option value."
           },
@@ -14701,7 +14466,7 @@
         {
           "id": "font-picker-open",
           "title": "Font picker open",
-          "code": "const face = (family: string) => ({ '--face': family }) as CSSProperties;\n\nconst FONTS: Record<string, { css: string; meta: string; italic?: boolean }> = {\n  Newsreader: { css: 'Newsreader, serif', meta: 'Variable · opsz wght' },\n  Geist: { css: 'Geist, sans-serif', meta: 'Variable · wght' },\n  'Pretendard Variable': { css: \"'Pretendard Variable', sans-serif\", meta: 'Pretendard · 9 weights' },\n  'Tiempos Text': { css: 'Georgia, serif', meta: 'Previewing with Georgia', italic: true },\n};\n\nconst fonts: ComboboxOptionData[] = [\n  { value: 'Newsreader', label: 'Newsreader' },\n  { value: 'Geist', label: 'Geist', badge: <Badge radius=\"xs\">Project</Badge> },\n  { value: 'Pretendard Variable', label: 'Pretendard Variable' },\n  { value: 'Tiempos Text', label: 'Tiempos Text', badge: <Badge tone=\"warning\" icon={<TriangleAlert />}>Missing</Badge> },\n];\n\nconst fontRow = (o: ComboboxOptionData) => {\n  const f = FONTS[o.value];\n  return (\n    <span className=\"block min-w-0 py-6\">\n      <span data-italic={f?.italic || undefined} className=\"block truncate text-title font-normal text-text [font-family:var(--face)] data-[italic]:italic\" style={face(f?.css ?? '')}>{o.label}</span>\n      <span className=\"block text-caption text-text-tertiary\">{f?.meta}</span>\n    </span>\n  );\n};\n\nconst fontTrigger = (o: ComboboxOptionData | undefined, { mixed }: { mixed: boolean }) => {\n  const f = o ? FONTS[o.value] : undefined;\n  return (\n    <span className=\"flex min-w-0 items-center gap-8\">\n      <span aria-hidden=\"true\" data-italic={f?.italic || undefined} className=\"w-control-compact-sm shrink-0 text-center text-title-sm font-normal [font-family:var(--face)] data-[italic]:italic\" style={face(f?.css ?? '')}>Aa</span>\n      <span data-mixed={mixed || undefined} className=\"min-w-0 truncate text-body font-medium data-[mixed]:italic data-[mixed]:text-text-secondary\">{mixed ? 'Mixed' : o?.label}</span>\n    </span>\n  );\n};\n\nconst fontPicker = {\n  mode: 'popup', variant: 'soft', radius: 'md', 'aria-label': 'Font', triggerLabel: (f: string | undefined) => (f ? `Font: ${f}` : 'Font'),\n  searchLabel: 'Search fonts', placeholder: 'Search fonts', listLabel: 'Fonts', popupLabel: 'Font list', emptyMessage: 'No matching fonts',\n  options: fonts, renderOption: fontRow, triggerContent: fontTrigger,\n} as const;\n\n<ComboboxInPlace.Provider value><div className=\"w-popover-md\"><Combobox {...fontPicker} defaultOpen defaultValue=\"Newsreader\" /></div></ComboboxInPlace.Provider>"
+          "code": "const face = (family: string) => ({ '--face': family }) as CSSProperties;\n\nconst FONTS: Record<string, { css: string; meta: string; italic?: boolean }> = {\n  Newsreader: { css: 'Newsreader, serif', meta: 'Variable, opsz wght' },\n  Geist: { css: 'Geist, sans-serif', meta: 'Variable, wght' },\n  'Pretendard Variable': { css: \"'Pretendard Variable', sans-serif\", meta: 'Pretendard, 9 weights' },\n  'Tiempos Text': { css: 'Georgia, serif', meta: 'Previewing with Georgia', italic: true },\n};\n\nconst fonts: ComboboxOptionData[] = [\n  { value: 'Newsreader', label: 'Newsreader' },\n  { value: 'Geist', label: 'Geist', badge: <Badge radius=\"xs\">Project</Badge> },\n  { value: 'Pretendard Variable', label: 'Pretendard Variable' },\n  { value: 'Tiempos Text', label: 'Tiempos Text', badge: <Badge tone=\"warning\" icon={<TriangleAlert />}>Missing</Badge> },\n];\n\nconst fontRow = (o: ComboboxOptionData) => {\n  const f = FONTS[o.value];\n  return (\n    <span className=\"block min-w-0 py-6\">\n      <span data-italic={f?.italic || undefined} className=\"block truncate text-title font-normal text-text [font-family:var(--face)] data-[italic]:italic\" style={face(f?.css ?? '')}>{o.label}</span>\n      <span className=\"block text-caption text-text-tertiary\">{f?.meta}</span>\n    </span>\n  );\n};\n\nconst fontTrigger = (o: ComboboxOptionData | undefined, { mixed }: { mixed: boolean }) => {\n  const f = o ? FONTS[o.value] : undefined;\n  return (\n    <span className=\"flex min-w-0 items-center gap-8\">\n      <span aria-hidden=\"true\" data-italic={f?.italic || undefined} className=\"w-control-compact-sm shrink-0 text-center text-title-sm font-normal [font-family:var(--face)] data-[italic]:italic\" style={face(f?.css ?? '')}>Aa</span>\n      <span data-mixed={mixed || undefined} className=\"min-w-0 truncate text-body font-medium data-[mixed]:italic data-[mixed]:text-text-secondary\">{mixed ? 'Mixed' : o?.label}</span>\n    </span>\n  );\n};\n\nconst fontPicker = {\n  mode: 'popup', variant: 'soft', radius: 'md', 'aria-label': 'Font', triggerLabel: (f: string | undefined) => (f ? `Font: ${f}` : 'Font'),\n  searchLabel: 'Search fonts', placeholder: 'Search fonts', listLabel: 'Fonts', popupLabel: 'Font list', emptyMessage: 'No matching fonts',\n  options: fonts, renderOption: fontRow, triggerContent: fontTrigger,\n} as const;\n\n<ComboboxInPlace.Provider value><div className=\"w-popover-md\"><Combobox {...fontPicker} defaultOpen defaultValue=\"Newsreader\" /></div></ComboboxInPlace.Provider>"
         },
         {
           "id": "model-menu",
@@ -15540,8 +15305,8 @@
           "description": "Footnote under the selects."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-          "default": "lg",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "default": "md",
           "required": false,
           "description": "Box corner radius token. Default lg.",
           "values": [
@@ -15551,17 +15316,13 @@
             "md",
             "lg",
             "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "full"
           ]
         },
-        "reserved": {
+        "readOnly": {
           "type": "ConstraintsAxisFlags",
           "required": false,
-          "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
+          "description": "Axes being written or held by another window."
         },
         "size": {
           "type": "'xs' | 'sm' | 'md' | 'lg'",
@@ -15627,8 +15388,8 @@
             "description": ""
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-            "default": "lg",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "default": "md",
             "required": false,
             "description": "Box corner radius token. Default lg.",
             "values": [
@@ -15638,17 +15399,13 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
-          "reserved": {
+          "readOnly": {
             "type": "ConstraintsAxisFlags",
             "required": false,
-            "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
+            "description": "Axes being written or held by another window."
           },
           "size": {
             "type": "'xs' | 'sm' | 'md' | 'lg'",
@@ -15695,18 +15452,14 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
-          "default": "lg",
+          "default": "md",
           "description": "Box corner radius token. Default lg."
         },
         "pin": {
@@ -15725,7 +15478,8 @@
             "xs",
             "sm",
             "md",
-            "lg"
+            "lg",
+            "xl"
           ],
           "default": "md"
         }
@@ -15735,7 +15489,8 @@
           "xs",
           "sm",
           "md",
-          "lg"
+          "lg",
+          "xl"
         ],
         "default": "md"
       },
@@ -16191,7 +15946,8 @@
             "sm",
             "md",
             "lg",
-            "xl"
+            "xl",
+            "full"
           ],
           "default": "sm",
           "description": "Corner radius of the round columns (BlockRadius2: a container takes no full). The output share inherits it. Default sm, so the squircle corner reads."
@@ -16877,10 +16633,10 @@
           "required": false,
           "description": "Shows the preview stage above the fields."
         },
-        "reserved": {
+        "readOnly": {
           "type": "Partial<Record<'radius' | 'smoothing' | 'independent' | 'tl' | 'tr' | 'bl' | 'br', boolean>>",
           "required": false,
-          "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
+          "description": "Fields being written or held by another window."
         },
         "size": {
           "type": "'xs' | 'sm' | 'md' | 'lg'",
@@ -17012,10 +16768,10 @@
             "required": false,
             "description": "Shows the preview stage above the fields."
           },
-          "reserved": {
+          "readOnly": {
             "type": "Partial<Record<'radius' | 'smoothing' | 'independent' | 'tl' | 'tr' | 'bl' | 'br', boolean>>",
             "required": false,
-            "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
+            "description": "Fields being written or held by another window."
           },
           "size": {
             "type": "'xs' | 'sm' | 'md' | 'lg'",
@@ -17313,7 +17069,6 @@
         },
         "radius": {
           "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
-          "default": "xl",
           "required": false,
           "description": "Common prop. Forwarded to the PickerTrigger: corner radius of the trigger. Unset = xl.",
           "values": [
@@ -17327,17 +17082,14 @@
           ]
         },
         "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "default": "none",
+          "type": "'none' | 'sm' | 'md' | 'lg'",
           "required": false,
           "description": "Elevation of the calendar panel, the floating popup (elevation token). Unset keeps the Calendar own elevation (4).",
           "values": [
             "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
+            "sm",
+            "md",
+            "lg"
           ]
         },
         "shortcuts": {
@@ -17369,7 +17121,6 @@
         },
         "variant": {
           "type": "'solid' | 'soft' | 'outline' | 'ghost'",
-          "default": "outline",
           "required": false,
           "description": "Common prop. Forwarded to the PickerTrigger. outline = today: the field look (translucent fill, border.default hairline). solid, soft and ghost as PickerTrigger defines them.",
           "values": [
@@ -17451,7 +17202,6 @@
           },
           "radius": {
             "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
-            "default": "xl",
             "required": false,
             "description": "Common prop. Forwarded to the PickerTrigger: corner radius of the trigger. Unset = xl.",
             "values": [
@@ -17465,17 +17215,14 @@
             ]
           },
           "shadow": {
-            "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-            "default": "none",
+            "type": "'none' | 'sm' | 'md' | 'lg'",
             "required": false,
             "description": "Elevation of the calendar panel, the floating popup (elevation token). Unset keeps the Calendar own elevation (4).",
             "values": [
               "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
+              "sm",
+              "md",
+              "lg"
             ]
           },
           "shortcuts": {
@@ -17507,7 +17254,6 @@
           },
           "variant": {
             "type": "'solid' | 'soft' | 'outline' | 'ghost'",
-            "default": "outline",
             "required": false,
             "description": "Common prop. Forwarded to the PickerTrigger. outline = today: the field look (translucent fill, border.default hairline). solid, soft and ghost as PickerTrigger defines them.",
             "values": [
@@ -17519,46 +17265,7 @@
           }
         }
       },
-      "variants": {
-        "variant": {
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "outline",
-          "description": "Forwarded to the PickerTrigger. outline = today: the field look (translucent fill, border.default hairline). solid, soft and ghost as PickerTrigger defines them."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ],
-          "default": "xl",
-          "description": "Forwarded to the PickerTrigger: corner radius of the trigger. Unset = xl."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none"
-        }
-      },
+      "variants": {},
       "sizes": {
         "values": [
           "xs",
@@ -18378,10 +18085,10 @@
           "required": false,
           "description": "Fields whose selection values differ; each shows labels.mixed in place of a value and never a substituted first value. A mixed bezier draws no handles and no curve; dragging on the graph creates one curve for the whole selection."
         },
-        "reserved": {
+        "readOnly": {
           "type": "EasingCurveFieldFlags",
           "required": false,
-          "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
+          "description": "Parts being written or held by another window."
         },
         "size": {
           "type": "'xs' | 'sm' | 'md' | 'lg'",
@@ -18484,10 +18191,10 @@
             "required": false,
             "description": ""
           },
-          "reserved": {
+          "readOnly": {
             "type": "EasingCurveFieldFlags",
             "required": false,
-            "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
+            "description": "Parts being written or held by another window."
           },
           "size": {
             "type": "'xs' | 'sm' | 'md' | 'lg'",
@@ -18882,7 +18589,8 @@
             "sm",
             "md",
             "lg",
-            "xl"
+            "xl",
+            "full"
           ],
           "default": "md",
           "description": "Corner radius of the region (the dashed outline, when set, follows it). A container takes a block radius; full is not offered. Unset = md."
@@ -20364,12 +20072,6 @@
       "variants": {
         "radius": {
           "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
             "full"
           ],
           "default": "lg",
@@ -20543,7 +20245,7 @@
           ]
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
           "default": "none",
           "required": false,
           "description": "Common prop. Corner radius of the label box (visible on the tag variants). Unset = none.",
@@ -20554,11 +20256,7 @@
             "md",
             "lg",
             "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "full"
           ]
         },
         "rect": {
@@ -20632,7 +20330,7 @@
             ]
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
             "default": "none",
             "required": false,
             "description": "Common prop. Corner radius of the label box (visible on the tag variants). Unset = none.",
@@ -20643,11 +20341,7 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "rect": {
@@ -20709,15 +20403,11 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
           "default": "none",
@@ -20884,16 +20574,16 @@
           "required": false,
           "description": "Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed \"mixed\", selects as the select value) and never a substituted first value. mixed.stops means the selected layers have different stop lists: the stop list shows one mixed row with labels.mixed and the preview is the hatch of a mixed ColorWell until the owner replaces it."
         },
+        "readOnly": {
+          "type": "Partial<Record<'type' | 'start' | 'end' | 'angle' | 'stopPosition' | 'stopColor' | 'stops' | 'startX' | 'startY' | 'endX' | 'endY', boolean>>",
+          "required": false,
+          "description": "Fields being written or held by another window."
+        },
         "reorderStops": {
           "type": "boolean",
           "default": true,
           "required": false,
           "description": "K2e: true re-sorts the stops by position after an edit (the specimen). false keeps their order and clamps a stop position between its neighbors, which is how Axiom edits (the stop index is the identity of the stop)."
-        },
-        "reserved": {
-          "type": "Partial<Record<'type' | 'start' | 'end' | 'angle' | 'stopPosition' | 'stopColor' | 'stops' | 'startX' | 'startY' | 'endX' | 'endY', boolean>>",
-          "required": false,
-          "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
         },
         "selected": {
           "type": "number",
@@ -21026,16 +20716,16 @@
             "required": false,
             "description": ""
           },
+          "readOnly": {
+            "type": "Partial<Record<'type' | 'start' | 'end' | 'angle' | 'stopPosition' | 'stopColor' | 'stops' | 'startX' | 'startY' | 'endX' | 'endY', boolean>>",
+            "required": false,
+            "description": "Fields being written or held by another window."
+          },
           "reorderStops": {
             "type": "boolean",
             "default": true,
             "required": false,
             "description": "K2e: true re-sorts the stops by position after an edit (the specimen). false keeps their order and clamps a stop position between its neighbors, which is how Axiom edits (the stop index is the identity of the stop)."
-          },
-          "reserved": {
-            "type": "Partial<Record<'type' | 'start' | 'end' | 'angle' | 'stopPosition' | 'stopColor' | 'stops' | 'startX' | 'startY' | 'endX' | 'endY', boolean>>",
-            "required": false,
-            "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
           },
           "selected": {
             "type": "number",
@@ -21096,9 +20786,9 @@
             "description": "GradientEditorStrip prop (a part event, listed here so the harness does not inject it on the root): a stop is added by pressing the bar, or moved by drag or key."
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
             "required": false,
-            "description": "",
+            "description": "Corner radius of the strip; the bar follows it. Unset keeps sm.",
             "values": [
               "none",
               "xs",
@@ -21106,11 +20796,7 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "selected": {
@@ -21166,15 +20852,11 @@
         "stripRadius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
           "default": "sm"
@@ -22287,7 +21969,7 @@
       ],
       "guidance": [
         "Put the label, hint and error in a Field around it; the input itself shows one danger edge only.",
-        "For a hex colour use prefix=\"#\" (or a swatch) with mono uppercase digits; the useHexField hook holds the draft and commit."
+        "For a hex colour use prefix=\"#\" (or a swatch) with uppercase digits; the useHexInput hook holds the draft and commit."
       ],
       "import": "import { Input } from '@caustic/react';",
       "exports": [
@@ -22349,7 +22031,7 @@
           "description": "Trailing content."
         },
         "value": {
-          "type": "string | number | readonly string[]",
+          "type": "string | number | readonly string[] | null",
           "required": false,
           "description": "Controlled value (native)."
         },
@@ -22411,6 +22093,11 @@
             "type": "ReactNode",
             "required": false,
             "description": "Trailing content."
+          },
+          "value": {
+            "type": "string | number | readonly string[] | null",
+            "required": false,
+            "description": "Controlled value (native)."
           },
           "variant": {
             "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
@@ -22538,12 +22225,12 @@
         {
           "id": "input-variants",
           "title": "Input variants",
-          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Email\"><Input type=\"email\" defaultValue=\"mina@example.com\" prefix={<Mail className=\"size-icon-sm\" />} /></Field>\n  <Field label=\"Custom domain\"><Input addons prefix=\"https://\" suffix=\".co\" defaultValue=\"design-team\" /></Field>\n  <Field label=\"Password\" success=\"Strong · 10 characters\">\n    <Input type=\"password\" defaultValue=\"lagoon-205\" prefix={<Lock className=\"size-icon-sm\" />} suffix={<IconButton label=\"Show password\" size=\"xs\"><Eye /></IconButton>} />\n  </Field>\n  <Field label=\"Search\">\n    <Input defaultValue=\"button\" prefix={<Search className=\"size-icon-sm\" />} suffix={<><IconButton label=\"Clear\" size=\"xs\"><CircleX /></IconButton><Kbd>⌘K</Kbd></>} />\n  </Field>\n  <div className=\"grid grid-cols-[auto_1fr] items-end gap-16\">\n    <Field label=\"Seats\"><NumberStepper defaultValue={8} /></Field>\n    <Field label=\"Budget\"><Input defaultValue=\"2,400\" prefix=\"$\" suffix=\"/ month\" /></Field>\n  </div>\n  <div className=\"grid gap-16\">\n    <Field label=\"Read-only\"><Input readOnly defaultValue=\"ws_8f2a91\" aria-label=\"Workspace ID\" suffix={<IconButton label=\"Copy\" size=\"xs\"><Copy /></IconButton>} /></Field>\n    <Field label=\"Disabled\"><Input disabled defaultValue=\"Locked by admin\" aria-label=\"Disabled field\" /></Field>\n  </div>\n</div>"
+          "code": "const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';\n\n<div className={col}>\n  <Field label=\"Email\"><Input type=\"email\" defaultValue=\"mina@example.com\" prefix={<Mail className=\"size-icon-sm\" />} /></Field>\n  <Field label=\"Custom domain\"><Input addons prefix=\"https://\" suffix=\".co\" defaultValue=\"design-team\" /></Field>\n  <Field label=\"Password\" success=\"Strong, 10 characters\">\n    <Input type=\"password\" defaultValue=\"lagoon-205\" prefix={<Lock className=\"size-icon-sm\" />} suffix={<IconButton label=\"Show password\" size=\"xs\"><Eye /></IconButton>} />\n  </Field>\n  <Field label=\"Search\">\n    <Input defaultValue=\"button\" prefix={<Search className=\"size-icon-sm\" />} suffix={<><IconButton label=\"Clear\" size=\"xs\"><CircleX /></IconButton><Kbd>⌘K</Kbd></>} />\n  </Field>\n  <div className=\"grid grid-cols-[auto_1fr] items-end gap-16\">\n    <Field label=\"Seats\"><NumberStepper defaultValue={8} /></Field>\n    <Field label=\"Budget\"><Input defaultValue=\"2,400\" prefix=\"$\" suffix=\"/ month\" /></Field>\n  </div>\n  <div className=\"grid gap-16\">\n    <Field label=\"Read-only\"><Input readOnly defaultValue=\"ws_8f2a91\" aria-label=\"Workspace ID\" suffix={<IconButton label=\"Copy\" size=\"xs\"><Copy /></IconButton>} /></Field>\n    <Field label=\"Disabled\"><Input disabled defaultValue=\"Locked by admin\" aria-label=\"Disabled field\" /></Field>\n  </div>\n</div>"
         },
         {
           "id": "hex-fields",
           "title": "Hex fields",
-          "code": "function HexField({ prefix, defaultValue, ...rest }: { prefix: 'hash' | 'swatch'; defaultValue: string; 'aria-label': string; invalid?: boolean; disabled?: boolean }) {\n  const hex = useHexField({ defaultValue, invalid: rest.invalid, disabled: rest.disabled });\n  const lead = prefix === 'hash' ? '#' : <span aria-hidden className=\"size-icon-md rounded-sm shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]\" style={{ background: `#${defaultValue}` }} />;\n  return <Input prefix={lead} className={hexFieldClass} invalid={hex.invalid} {...rest} {...hex.inputProps} />;\n}\n\n<div className=\"grid w-240 gap-6\">\n  <HexField prefix=\"hash\" defaultValue=\"E2763F\" aria-label=\"Fill\" />\n  <HexField prefix=\"swatch\" defaultValue=\"5F4994\" aria-label=\"Stroke\" />\n  <HexField prefix=\"hash\" defaultValue=\"E2763\" invalid aria-label=\"Border\" />\n  <HexField prefix=\"hash\" defaultValue=\"5F4994\" disabled aria-label=\"Disabled\" />\n</div>"
+          "code": "function HexField({ prefix, defaultValue, ...rest }: { prefix: 'hash' | 'swatch'; defaultValue: string; 'aria-label': string; invalid?: boolean; disabled?: boolean }) {\n  const hex = useHexInput({ defaultValue, invalid: rest.invalid, disabled: rest.disabled });\n  const lead = prefix === 'hash' ? '#' : <span aria-hidden className=\"size-icon-md rounded-sm shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]\" style={{ background: `#${defaultValue}` }} />;\n  return <Input prefix={lead} className={hexInputClass} invalid={hex.invalid} {...rest} {...hex.inputProps} />;\n}\n\n<div className=\"grid w-240 gap-6\">\n  <HexField prefix=\"hash\" defaultValue=\"E2763F\" aria-label=\"Fill\" />\n  <HexField prefix=\"swatch\" defaultValue=\"5F4994\" aria-label=\"Stroke\" />\n  <HexField prefix=\"hash\" defaultValue=\"E2763\" invalid aria-label=\"Border\" />\n  <HexField prefix=\"hash\" defaultValue=\"5F4994\" disabled aria-label=\"Disabled\" />\n</div>"
         },
         {
           "id": "inspector-fields",
@@ -22622,8 +22309,8 @@
           "description": "InspectorBindingsRow prop. Property label (\"Fill\")."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-          "default": "lg",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "default": "md",
           "required": false,
           "description": "Card radius (radius token) of the rows and the add row; unset keeps lg.",
           "values": [
@@ -22633,11 +22320,7 @@
             "md",
             "lg",
             "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "full"
           ]
         },
         "size": {
@@ -22684,8 +22367,8 @@
             "description": "The add row is activated."
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-            "default": "lg",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "default": "md",
             "required": false,
             "description": "Card radius (radius token) of the rows and the add row; unset keeps lg.",
             "values": [
@@ -22695,11 +22378,7 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "size": {
@@ -22799,11 +22478,11 @@
             "required": true,
             "description": "InspectorBindingsRow prop. Property label (\"Fill\")."
           },
-          "reserved": {
+          "readOnly": {
             "type": "boolean",
             "default": false,
             "required": false,
-            "description": "InspectorBindingsRow prop. The property is being written or held by another window: the selector and Unbind are inert with aria-busy=\"true\" and data-reserved on the row; the row stays readable."
+            "description": "The property is held by another window: selector and Unbind are inert, the row stays readable."
           },
           "selectorAsChild": {
             "type": "boolean",
@@ -22848,18 +22527,14 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
-          "default": "lg",
+          "default": "md",
           "description": "Corner radius token of the cards (common prop): the stack is frameless, so every row and the add row take it. Unset keeps lg."
         },
         "reveal": {
@@ -23397,8 +23072,8 @@
           "description": "Builds the aria-label of the lock toggle from the layer name and its current state (locked = the layer is locked now, so the action is \"Unlock\"). Required whenever onLockChange is given; no built-in default."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-          "default": "md",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "default": "sm",
           "required": false,
           "description": "Row radius (radius token); unset keeps md.",
           "values": [
@@ -23408,11 +23083,7 @@
             "md",
             "lg",
             "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "full"
           ]
         },
         "size": {
@@ -23539,8 +23210,8 @@
             "description": ""
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-            "default": "md",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "default": "sm",
             "required": false,
             "description": "Row radius (radius token); unset keeps md.",
             "values": [
@@ -23550,11 +23221,7 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "size": {
@@ -23705,18 +23372,14 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
-          "default": "md",
+          "default": "sm",
           "description": "Corner radius token (common prop). The tree is frameless, so the rows take it (hover, selection and drop shapes). Unset keeps md."
         },
         "variant": {
@@ -25132,7 +24795,7 @@
         }
       ],
       "guidance": [
-        "Use mono for IDs and other machine values; copyValue adds the copy button on hover."
+        "Use code for IDs and other machine values; copyValue adds the copy button on hover."
       ],
       "import": "import { ListDescription, ListDescriptionRow } from '@caustic/react';",
       "exports": [
@@ -25285,16 +24948,16 @@
             "required": true,
             "description": "ListDescriptionRow prop. The value content."
           },
+          "code": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Set the value with tabular digits at the code size (ids, hashes, counts)."
+          },
           "copyValue": {
             "type": "string",
             "required": false,
             "description": "ListDescriptionRow prop. Text to copy; adds the action column with a copy IconButton xs (aria-label \"Copy <term>\")."
-          },
-          "mono": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "ListDescriptionRow prop. Set the value in the mono voice (ids, hashes, paths)."
           },
           "onCopy": {
             "type": "(value: string) => void",
@@ -25350,7 +25013,7 @@
           "default": "md",
           "description": "Corner radius of the surface (BlockRadius2: a container takes no full corner, D8). Unset keeps md, as List."
         },
-        "mono": {
+        "code": {
           "values": [
             "true",
             "false"
@@ -25454,7 +25117,7 @@
         {
           "id": "description-list",
           "title": "Description list",
-          "code": "const theme = <Badge mono size=\"md\" swatch=\"var(--cs-accent-6)\">Lagoon</Badge>;\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing)*480)] py-[1em] text-body\">\n  <ListDescription>\n    <ListDescriptionRow term=\"Workspace ID\" mono copyValue=\"ws_8f2a91c4\">ws_8f2a91c4</ListDescriptionRow>\n    <ListDescriptionRow term=\"Plan\">Team, billed yearly</ListDescriptionRow>\n    <ListDescriptionRow term=\"Default theme\">{theme}</ListDescriptionRow>\n    <ListDescriptionRow term=\"Created\">Mar 14, 2026 by Mina Kang</ListDescriptionRow>\n  </ListDescription>\n</div>"
+          "code": "const theme = <Badge token size=\"md\" swatch=\"var(--cs-accent-6)\">Lagoon</Badge>;\n\n<div className=\"mx-auto w-full max-w-[calc(var(--spacing)*480)] py-[1em] text-body\">\n  <ListDescription>\n    <ListDescriptionRow term=\"Workspace ID\" code copyValue=\"ws_8f2a91c4\">ws_8f2a91c4</ListDescriptionRow>\n    <ListDescriptionRow term=\"Plan\">Team, billed yearly</ListDescriptionRow>\n    <ListDescriptionRow term=\"Default theme\">{theme}</ListDescriptionRow>\n    <ListDescriptionRow term=\"Created\">Mar 14, 2026 by Mina Kang</ListDescriptionRow>\n  </ListDescription>\n</div>"
         }
       ]
     },
@@ -26541,7 +26204,7 @@
         {
           "id": "select-and-menu",
           "title": "Select and menu",
-          "code": "<>\n  <PickerTrigger open aria-haspopup=\"menu\" trailing={<PickerTriggerChevron />} leading={<Badge mono size=\"sm\" swatch=\"var(--cs-color-category-blue)\">lagoon</Badge>}>Theme</PickerTrigger>\n  <Menu aria-label=\"Themes\" inline defaultOpen>\n    <MenuGroup>\n      <MenuHeading>Themes</MenuHeading>\n      <MenuItem selected icon={<Check />} end=\"default\">Lagoon</MenuItem>\n      <MenuItem icon={<Moon />}>Lagoon Dark</MenuItem>\n      <MenuItem data-highlighted=\"\" icon={<Palette />} end={<><Kbd>⌘</Kbd><Kbd>3</Kbd></>}>Orbit Brand</MenuItem>\n    </MenuGroup>\n    <MenuSeparator />\n    <MenuItem icon={<WandSparkles />}>Generate from prompt…</MenuItem>\n    <MenuItem danger icon={<Trash2 />}>Delete theme</MenuItem>\n  </Menu>\n</>"
+          "code": "<>\n  <PickerTrigger open aria-haspopup=\"menu\" trailing={<PickerTriggerChevron />} leading={<Badge token size=\"sm\" swatch=\"var(--cs-color-category-blue)\">lagoon</Badge>}>Theme</PickerTrigger>\n  <Menu aria-label=\"Themes\" inline defaultOpen>\n    <MenuGroup>\n      <MenuHeading>Themes</MenuHeading>\n      <MenuItem selected icon={<Check />} end=\"default\">Lagoon</MenuItem>\n      <MenuItem icon={<Moon />}>Lagoon Dark</MenuItem>\n      <MenuItem data-highlighted=\"\" icon={<Palette />} end={<><Kbd>⌘</Kbd><Kbd>3</Kbd></>}>Orbit Brand</MenuItem>\n    </MenuGroup>\n    <MenuSeparator />\n    <MenuItem icon={<WandSparkles />}>Generate from prompt…</MenuItem>\n    <MenuItem danger icon={<Trash2 />}>Delete theme</MenuItem>\n  </Menu>\n</>"
         }
       ]
     },
@@ -26757,7 +26420,8 @@
             "sm",
             "md",
             "lg",
-            "xl"
+            "xl",
+            "full"
           ],
           "default": "md",
           "description": "Corner radius of the bubble. A block radius: full is not offered."
@@ -28044,7 +27708,6 @@
         "font-options",
         "gradient-editor",
         "grid-tracks",
-        "number-stepper",
         "paint-well",
         "position-size",
         "property-stack",
@@ -28431,8 +28094,7 @@
       },
       "uses": [
         "field",
-        "input",
-        "number-field"
+        "input"
       ],
       "usedBy": [],
       "examples": [
@@ -28811,7 +28473,7 @@
         {
           "id": "otp-input",
           "title": "Otp input",
-          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] justify-items-start gap-16\">\n  <Field multiControl label=\"Verification code\" hint={<>Sent to name@example.com.<a href=\"#\" className=\"text-text\">Resend in 0:42</a></>}>\n    <OtpInput defaultValue=\"42\" separatorAfter={3} />\n  </Field>\n</div>"
+          "code": "<div className=\"grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] justify-items-start gap-16\">\n  <Field multiControl label=\"Verification code\" hint={<>Sent to name@example.com.{' '}<a href=\"#\" className=\"text-text\">Resend in 0:42</a></>}>\n    <OtpInput defaultValue=\"42\" separatorAfter={3} />\n  </Field>\n</div>"
         }
       ]
     },
@@ -28870,8 +28532,8 @@
           "description": "Total pages."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-          "default": "md",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "default": "sm",
           "required": false,
           "description": "Corner radius of every button by radius token. Default md. The root is a bare row.",
           "values": [
@@ -28881,11 +28543,7 @@
             "md",
             "lg",
             "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "full"
           ]
         },
         "siblingCount": {
@@ -28953,8 +28611,8 @@
             "description": "Total pages."
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-            "default": "md",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "default": "sm",
             "required": false,
             "description": "Corner radius of every button by radius token. Default md. The root is a bare row.",
             "values": [
@@ -28964,11 +28622,7 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "siblingCount": {
@@ -29032,18 +28686,14 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
-          "default": "md",
+          "default": "sm",
           "description": "Corner radius of every button by radius token. Default md. The root is a bare row."
         },
         "stepLabel": {
@@ -29265,7 +28915,7 @@
           "description": "Differing paints in the selection: true marks the well, hex and alpha; a record marks only the named parts (differing hex with the same alpha)."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "none",
           "required": false,
           "description": "Corner radius of the row panel by radius token. Default none (a bare row).",
@@ -29275,18 +28925,13 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "xl"
           ]
         },
-        "reserved": {
+        "readOnly": {
           "type": "Partial<Record<PaintWellField, boolean>>",
           "required": false,
-          "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
+          "description": "Fields that are being written or held by another window: read-only, aria-busy, no event."
         },
         "size": {
           "type": "'xs' | 'sm' | 'md' | 'lg'",
@@ -29450,7 +29095,7 @@
             "description": ""
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "none",
             "required": false,
             "description": "Corner radius of the row panel by radius token. Default none (a bare row).",
@@ -29460,18 +29105,13 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "xl"
             ]
           },
-          "reserved": {
+          "readOnly": {
             "type": "Partial<Record<PaintWellField, boolean>>",
             "required": false,
-            "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
+            "description": "Fields that are being written or held by another window: read-only, aria-busy, no event."
           },
           "size": {
             "type": "'xs' | 'sm' | 'md' | 'lg'",
@@ -29533,15 +29173,11 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
           "default": "none",
@@ -30907,10 +30543,10 @@
             "pill"
           ]
         },
-        "reserved": {
+        "readOnly": {
           "type": "PositionSizeFieldFlags",
           "required": false,
-          "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
+          "description": "Fields being written or held by another window."
         },
         "sizingModes": {
           "type": "Partial<Record<SizeAxis, SizingMode[]>>",
@@ -31079,10 +30715,10 @@
             "required": false,
             "description": ""
           },
-          "reserved": {
+          "readOnly": {
             "type": "PositionSizeFieldFlags",
             "required": false,
-            "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
+            "description": "Fields being written or held by another window."
           },
           "sizingModes": {
             "type": "Partial<Record<SizeAxis, SizingMode[]>>",
@@ -31324,7 +30960,7 @@
         {
           "id": "position-and-size",
           "title": "Position and size",
-          "code": "const value = { x: 360, y: 96, width: 640, height: 420, rotation: 0 };\n\nconst labels: PositionSizeLabels = {\n  x: 'X',\n  y: 'Y',\n  width: 'Width',\n  height: 'Height',\n  rotation: 'Rotation',\n  xShort: 'X',\n  yShort: 'Y',\n  widthShort: 'W',\n  heightShort: 'H',\n  lockRatio: 'Lock aspect ratio',\n  flipX: 'Flip horizontal',\n  flipY: 'Flip vertical',\n  flipXShort: 'H',\n  flipYShort: 'V',\n  constraints: 'Constraints',\n  mode: { fixed: 'Fixed', hug: 'Hug', fill: 'Fill' },\n  widthSizing: mode => `Width sizing: ${mode === 'fill' ? 'Fill' : mode === 'hug' ? 'Hug' : 'Fixed'}`,\n  heightSizing: mode => `Height sizing: ${mode === 'fill' ? 'Fill' : mode === 'hug' ? 'Hug' : 'Fixed'}`,\n  mixed: 'Mixed',\n};\n\n<div role=\"region\" aria-label=\"Inspector\" className=\"w-full overflow-clip rounded-md bg-surface text-text shadow-3\">\n  <section className=\"grid content-start gap-8 border-b border-border-subtle p-12\">\n    <div className=\"flex items-center justify-between text-caption font-medium text-text-tertiary uppercase\">\n      <span>Frame</span>\n      <ButtonGroup size=\"sm\" aria-label=\"Align\">\n        <IconButton label=\"Align left\"><AlignStartVertical /></IconButton>\n        <IconButton label=\"Align center\"><AlignCenterVertical /></IconButton>\n        <IconButton label=\"Align right\"><AlignEndVertical /></IconButton>\n      </ButtonGroup>\n    </div>\n    <PositionSize defaultValue={value} labels={labels} widthMode=\"fill\" heightMode=\"hug\" lockRatio />\n  </section>\n  <section className=\"grid content-start gap-8 p-12\">\n    <Menu inline aria-label=\"Width sizing\" className=\"min-w-0 glass-shadow-3\">\n      <MenuItem icon={<MoveHorizontal />} end={<span className=\"tabular-nums\">640</span>}>Fixed width</MenuItem>\n      <MenuItem icon={<Minimize2 />}>Hug contents</MenuItem>\n      <MenuItem selected icon={<Check />}>Fill container</MenuItem>\n      <MenuSeparator />\n      <MenuItem icon={<Plus />}>Add min width…</MenuItem>\n    </Menu>\n  </section>\n</div>"
+          "code": "const value = { x: 360, y: 96, width: 640, height: 420, rotation: 0 };\n\nconst labels: PositionSizeLabels = {\n  x: 'X',\n  y: 'Y',\n  width: 'Width',\n  height: 'Height',\n  rotation: 'Rotation',\n  xShort: 'X',\n  yShort: 'Y',\n  widthShort: 'W',\n  heightShort: 'H',\n  lockRatio: 'Lock aspect ratio',\n  flipX: 'Flip horizontal',\n  flipY: 'Flip vertical',\n  flipXShort: 'H',\n  flipYShort: 'V',\n  constraints: 'Constraints',\n  mode: { fixed: 'Fixed', hug: 'Hug', fill: 'Fill' },\n  widthSizing: mode => `Width sizing: ${mode === 'fill' ? 'Fill' : mode === 'hug' ? 'Hug' : 'Fixed'}`,\n  heightSizing: mode => `Height sizing: ${mode === 'fill' ? 'Fill' : mode === 'hug' ? 'Hug' : 'Fixed'}`,\n  mixed: 'Mixed',\n};\n\n<div role=\"region\" aria-label=\"Inspector\" className=\"w-full overflow-clip rounded-md bg-surface text-text shadow-md\">\n  <section className=\"grid content-start gap-8 border-b border-border-subtle p-12\">\n    <div className=\"flex items-center justify-between text-caption font-medium text-text-tertiary uppercase\">\n      <span>Frame</span>\n      <ButtonGroup size=\"sm\" aria-label=\"Align\">\n        <IconButton label=\"Align left\"><AlignStartVertical /></IconButton>\n        <IconButton label=\"Align center\"><AlignCenterVertical /></IconButton>\n        <IconButton label=\"Align right\"><AlignEndVertical /></IconButton>\n      </ButtonGroup>\n    </div>\n    <PositionSize defaultValue={value} labels={labels} widthMode=\"fill\" heightMode=\"hug\" lockRatio />\n  </section>\n  <section className=\"grid content-start gap-8 p-12\">\n    <Menu inline aria-label=\"Width sizing\" className=\"min-w-0 glass-shadow-md\">\n      <MenuItem icon={<MoveHorizontal />} end={<span className=\"tabular-nums\">640</span>}>Fixed width</MenuItem>\n      <MenuItem icon={<Minimize2 />}>Hug contents</MenuItem>\n      <MenuItem selected icon={<Check />}>Fill container</MenuItem>\n      <MenuSeparator />\n      <MenuItem icon={<Plus />}>Add min width…</MenuItem>\n    </Menu>\n  </section>\n</div>"
         }
       ]
     },
@@ -31807,7 +31443,7 @@
           "description": "K2e: controlled id of the item whose detail is open; null closes all. The owner vetoes a close by not updating it (an invalid draft inside the editor)."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "none",
           "required": false,
           "description": "Common prop. Corner radius of the root. Default none.",
@@ -31817,18 +31453,13 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "xl"
           ]
         },
-        "reserved": {
+        "readOnly": {
           "type": "boolean | Record<string, boolean>",
           "required": false,
-          "description": "true reserves the whole stack (add, styles and every row, aria-busy on the root); a record keyed by item id reserves that row: its actions and opacity field are inert with aria-busy=\"true\" and data-reserved, the row stays readable and selecting it for editing still works."
+          "description": "true reserves the whole stack; a record keyed by item id reserves that row."
         },
         "selected": {
           "type": "string",
@@ -31836,17 +31467,15 @@
           "description": "Id of the item being edited (shown in an editor below the list): that row gets aria-current=\"true\" and the selected inversion. Unset: no row is marked (an open effect detail marks its row too)."
         },
         "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
+          "type": "'none' | 'sm' | 'md' | 'lg'",
           "default": "none",
           "required": false,
           "description": "Common prop. Elevation of the root. Default none.",
           "values": [
             "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
+            "sm",
+            "md",
+            "lg"
           ]
         },
         "size": {
@@ -32045,7 +31674,7 @@
             "description": "K2e: controlled id of the item whose detail is open; null closes all. The owner vetoes a close by not updating it (an invalid draft inside the editor)."
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "none",
             "required": false,
             "description": "Common prop. Corner radius of the root. Default none.",
@@ -32055,18 +31684,13 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "xl"
             ]
           },
-          "reserved": {
+          "readOnly": {
             "type": "boolean | Record<string, boolean>",
             "required": false,
-            "description": "true reserves the whole stack (add, styles and every row, aria-busy on the root); a record keyed by item id reserves that row: its actions and opacity field are inert with aria-busy=\"true\" and data-reserved, the row stays readable and selecting it for editing still works."
+            "description": "true reserves the whole stack; a record keyed by item id reserves that row."
           },
           "selected": {
             "type": "string",
@@ -32074,17 +31698,15 @@
             "description": "Id of the item being edited (shown in an editor below the list): that row gets aria-current=\"true\" and the selected inversion. Unset: no row is marked (an open effect detail marks its row too)."
           },
           "shadow": {
-            "type": "'none' | '1' | '2' | '3' | '4' | '5'",
+            "type": "'none' | 'sm' | 'md' | 'lg'",
             "default": "none",
             "required": false,
             "description": "Common prop. Elevation of the root. Default none.",
             "values": [
               "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
+              "sm",
+              "md",
+              "lg"
             ]
           },
           "size": {
@@ -32137,15 +31759,11 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
           "default": "none",
@@ -32154,11 +31772,9 @@
         "shadow": {
           "values": [
             "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
+            "sm",
+            "md",
+            "lg"
           ],
           "default": "none",
           "description": "Elevation of the root. Default none."
@@ -32197,7 +31813,8 @@
           "xs",
           "sm",
           "md",
-          "lg"
+          "lg",
+          "xl"
         ],
         "default": "md"
       },
@@ -32383,7 +32000,7 @@
         {
           "id": "fill-stack",
           "title": "Fill stack",
-          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', label: '2B1D14', meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\nconst panel = (children: ReactNode) => (\n  <div role=\"region\" aria-label=\"Inspector\" className=\"w-full overflow-clip rounded-md bg-surface text-text shadow-3\">{children}</div>\n);\n\npanel(\n  <>\n    <PropertyStack title=\"Fill\" labels={labels} items={items} onStylesClick={() => {}} />\n    <PropertyStack title=\"Fill (3 selected)\" labels={labels} mixed />\n  </>,\n)"
+          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', label: '2B1D14', meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\nconst panel = (children: ReactNode) => (\n  <div role=\"region\" aria-label=\"Inspector\" className=\"w-full overflow-clip rounded-md bg-surface text-text shadow-md\">{children}</div>\n);\n\npanel(\n  <>\n    <PropertyStack title=\"Fill\" labels={labels} items={items} onStylesClick={() => {}} />\n    <PropertyStack title=\"Fill (3 selected)\" labels={labels} mixed />\n  </>,\n)"
         },
         {
           "id": "row-sizes",
@@ -32398,7 +32015,7 @@
         {
           "id": "effect-section",
           "title": "Effect section",
-          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', label: '2B1D14', meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\nconst effects: PropertyItem[] = [\n  { id: 'shadow', icon: <SquareStack />, label: 'Drop shadow', meta: '24 px' },\n  { id: 'blur', icon: <Droplet />, label: 'Background blur', meta: 'hidden', hidden: true },\n];\n\nconst effectLabels: PropertyStackLabels = {\n  list: 'Effects', hide: n => `Hide ${n}`, show: n => `Show ${n}`, remove: n => `Remove ${n}`, moveUp: n => `Move ${n} up`, moveDown: n => `Move ${n} down`,\n};\n\nconst shadowEditor = (\n  <div className=\"grid grid-cols-2 gap-8\">\n    <NumberField variant=\"solid\" aria-label=\"Shadow X\" label=\"X\" defaultValue={0} suffix=\"px\" />\n    <NumberField variant=\"solid\" aria-label=\"Shadow Y\" label=\"Y\" defaultValue={8} suffix=\"px\" />\n    <NumberField variant=\"solid\" aria-label=\"Shadow blur\" label=\"Blur\" defaultValue={24} min={0} suffix=\"px\" />\n    <NumberField variant=\"solid\" aria-label=\"Shadow spread\" label=\"Spread\" defaultValue={0} suffix=\"px\" />\n  </div>\n);\n\nconst panel = (children: ReactNode) => (\n  <div role=\"region\" aria-label=\"Inspector\" className=\"w-full overflow-clip rounded-md bg-surface text-text shadow-3\">{children}</div>\n);\n\npanel(\n  <PropertyStack\n    kind=\"effect\" title=\"Effects\" items={effects} labels={{ ...effectLabels, add: 'Add effect' }} defaultOpenItem=\"shadow\"\n    detail={item => (item.id === 'shadow' ? shadowEditor : null)}\n  />,\n)"
+          "code": "const items: PropertyItem[] = [\n  { id: 'linear', color: 'linear-gradient(90deg, #e2763f, #5f4994)', label: 'Linear', meta: '2 stops', opacity: 100 },\n  { id: 'token', color: 'var(--cs-color-surface-inverse)', label: 'accent/solid', meta: 'token', opacity: 100 },\n  { id: 'hidden', color: '#2b1d1480', label: '2B1D14', meta: 'hidden', opacity: 50, hidden: true },\n];\n\nconst labels: PropertyStackLabels = {\n  list: 'Fill layers', styles: 'Styles', add: 'Add fill', mixedPaints: 'Mixed paints', replaceAll: 'Replace all',\n  hide: 'Hide', show: 'Show', remove: 'Remove', moveUp: 'Move up', moveDown: 'Move down', opacity: 'Opacity', mixed: 'Mixed',\n};\n\nconst effects: PropertyItem[] = [\n  { id: 'shadow', icon: <SquareStack />, label: 'Drop shadow', meta: '24 px' },\n  { id: 'blur', icon: <Droplet />, label: 'Background blur', meta: 'hidden', hidden: true },\n];\n\nconst effectLabels: PropertyStackLabels = {\n  list: 'Effects', hide: n => `Hide ${n}`, show: n => `Show ${n}`, remove: n => `Remove ${n}`, moveUp: n => `Move ${n} up`, moveDown: n => `Move ${n} down`,\n};\n\nconst shadowEditor = (\n  <div className=\"grid grid-cols-2 gap-8\">\n    <NumberField variant=\"solid\" aria-label=\"Shadow X\" label=\"X\" defaultValue={0} suffix=\"px\" />\n    <NumberField variant=\"solid\" aria-label=\"Shadow Y\" label=\"Y\" defaultValue={8} suffix=\"px\" />\n    <NumberField variant=\"solid\" aria-label=\"Shadow blur\" label=\"Blur\" defaultValue={24} min={0} suffix=\"px\" />\n    <NumberField variant=\"solid\" aria-label=\"Shadow spread\" label=\"Spread\" defaultValue={0} suffix=\"px\" />\n  </div>\n);\n\nconst panel = (children: ReactNode) => (\n  <div role=\"region\" aria-label=\"Inspector\" className=\"w-full overflow-clip rounded-md bg-surface text-text shadow-md\">{children}</div>\n);\n\npanel(\n  <PropertyStack\n    kind=\"effect\" title=\"Effects\" items={effects} labels={{ ...effectLabels, add: 'Add effect' }} defaultOpenItem=\"shadow\"\n    detail={item => (item.id === 'shadow' ? shadowEditor : null)}\n  />,\n)"
         }
       ]
     },
@@ -32865,8 +32482,8 @@
           "description": "Controlled order: the item ids from first to last."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-          "default": "md",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "default": "sm",
           "required": false,
           "description": "Row radius; unset keeps md.",
           "values": [
@@ -32875,12 +32492,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "xl"
           ]
         },
         "size": {
@@ -32931,8 +32543,8 @@
             "description": "Controlled order: the item ids from first to last."
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-            "default": "md",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+            "default": "sm",
             "required": false,
             "description": "Row radius; unset keeps md.",
             "values": [
@@ -32941,12 +32553,7 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "xl"
             ]
           },
           "size": {
@@ -33018,18 +32625,14 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
-          "default": "md",
+          "default": "sm",
           "description": "Row radius; unset keeps md."
         }
       },
@@ -34036,7 +33639,7 @@
         }
       ],
       "guidance": [
-        "The default radius fits both a mode switch (Ask · Plan · Build) and a view switch.",
+        "The default radius fits both a mode switch (Ask, Plan, Build) and a view switch.",
         "Icon-only segments (an icon with no label) each need an aria-label."
       ],
       "import": "import { SegmentedControl, SegmentedControlItem } from '@caustic/react';",
@@ -34543,7 +34146,7 @@
           ]
         },
         "value": {
-          "type": "string",
+          "type": "string | null",
           "required": false,
           "description": "Controlled value."
         },
@@ -34642,7 +34245,7 @@
             ]
           },
           "value": {
-            "type": "string",
+            "type": "string | null",
             "required": false,
             "description": "Controlled value."
           },
@@ -35060,7 +34663,8 @@
           "xs",
           "sm",
           "md",
-          "lg"
+          "lg",
+          "xl"
         ],
         "default": "md"
       },
@@ -35478,7 +35082,8 @@
             "sm",
             "md",
             "lg",
-            "xl"
+            "xl",
+            "full"
           ],
           "default": "md",
           "description": "Corner radius of the surface (a container takes no full corner). Unset keeps md, the List corner."
@@ -35534,7 +35139,8 @@
           "xs",
           "sm",
           "md",
-          "lg"
+          "lg",
+          "xl"
         ],
         "default": "md"
       },
@@ -36688,7 +36294,8 @@
             "sm",
             "md",
             "lg",
-            "xl"
+            "xl",
+            "full"
           ],
           "default": "none",
           "description": "Corner radius. Default md when floating and none when attached. A value sets every corner to that radius token."
@@ -36830,12 +36437,12 @@
         {
           "id": "floating",
           "title": "Floating",
-          "code": "const rowNames = ['Header', 'Navigation', 'Footer'];\n\nfunction Rows({ label }: { label: string }) {\n  return (\n    <div className=\"grid py-4\">\n      {rowNames.map(r => <div key={r} className=\"px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary\">{label} · {r}</div>)}\n    </div>\n  );\n}\n\nfunction Pair({ attached }: { attached: boolean }) {\n  return (\n    <div className={`flex h-[480px] w-full justify-between bg-bg ${attached ? 'p-0' : 'p-10'}`}>\n      <SidePanel label=\"Layers\" title=\"Layers\" attached={attached} resizable resizeLabel=\"Panel width\" collapseLabel=\"Hide layers panel\">\n        <Rows label=\"Layers\" />\n      </SidePanel>\n      <SidePanel label=\"Inspector\" title=\"Inspector\" attached={attached} placement=\"end\" defaultWidth={272} collapseLabel=\"Hide inspector panel\">\n        <Rows label=\"Inspector\" />\n      </SidePanel>\n    </div>\n  );\n}\n\n<Pair attached={false} />"
+          "code": "const rowNames = ['Header', 'Navigation', 'Footer'];\n\nfunction Rows({ label }: { label: string }) {\n  return (\n    <div className=\"grid py-4\">\n      {rowNames.map(r => <div key={r} className=\"px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary\">{label}: {r}</div>)}\n    </div>\n  );\n}\n\nfunction Pair({ attached }: { attached: boolean }) {\n  return (\n    <div className={`flex h-[480px] w-full justify-between bg-bg ${attached ? 'p-0' : 'p-10'}`}>\n      <SidePanel label=\"Layers\" title=\"Layers\" attached={attached} resizable resizeLabel=\"Panel width\" collapseLabel=\"Hide layers panel\">\n        <Rows label=\"Layers\" />\n      </SidePanel>\n      <SidePanel label=\"Inspector\" title=\"Inspector\" attached={attached} placement=\"end\" defaultWidth={272} collapseLabel=\"Hide inspector panel\">\n        <Rows label=\"Inspector\" />\n      </SidePanel>\n    </div>\n  );\n}\n\n<Pair attached={false} />"
         },
         {
           "id": "attached",
           "title": "Attached",
-          "code": "const rowNames = ['Header', 'Navigation', 'Footer'];\n\nfunction Rows({ label }: { label: string }) {\n  return (\n    <div className=\"grid py-4\">\n      {rowNames.map(r => <div key={r} className=\"px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary\">{label} · {r}</div>)}\n    </div>\n  );\n}\n\nfunction Pair({ attached }: { attached: boolean }) {\n  return (\n    <div className={`flex h-[480px] w-full justify-between bg-bg ${attached ? 'p-0' : 'p-10'}`}>\n      <SidePanel label=\"Layers\" title=\"Layers\" attached={attached} resizable resizeLabel=\"Panel width\" collapseLabel=\"Hide layers panel\">\n        <Rows label=\"Layers\" />\n      </SidePanel>\n      <SidePanel label=\"Inspector\" title=\"Inspector\" attached={attached} placement=\"end\" defaultWidth={272} collapseLabel=\"Hide inspector panel\">\n        <Rows label=\"Inspector\" />\n      </SidePanel>\n    </div>\n  );\n}\n\n<Pair attached />"
+          "code": "const rowNames = ['Header', 'Navigation', 'Footer'];\n\nfunction Rows({ label }: { label: string }) {\n  return (\n    <div className=\"grid py-4\">\n      {rowNames.map(r => <div key={r} className=\"px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary\">{label}: {r}</div>)}\n    </div>\n  );\n}\n\nfunction Pair({ attached }: { attached: boolean }) {\n  return (\n    <div className={`flex h-[480px] w-full justify-between bg-bg ${attached ? 'p-0' : 'p-10'}`}>\n      <SidePanel label=\"Layers\" title=\"Layers\" attached={attached} resizable resizeLabel=\"Panel width\" collapseLabel=\"Hide layers panel\">\n        <Rows label=\"Layers\" />\n      </SidePanel>\n      <SidePanel label=\"Inspector\" title=\"Inspector\" attached={attached} placement=\"end\" defaultWidth={272} collapseLabel=\"Hide inspector panel\">\n        <Rows label=\"Inspector\" />\n      </SidePanel>\n    </div>\n  );\n}\n\n<Pair attached />"
         }
       ]
     },
@@ -37131,12 +36738,6 @@
           "required": false,
           "description": "Lower bound."
         },
-        "mixed": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "The selection has several values: the thumb rests at the minimum with aria-valuetext set to mixedLabel and data-mixed, and the field is mixed. No value is invented; moving the slider or committing the field sets one for the whole selection."
-        },
         "mixedLabel": {
           "type": "string",
           "required": false,
@@ -37161,11 +36762,11 @@
             "xl"
           ]
         },
-        "reserved": {
+        "readOnly": {
           "type": "boolean",
           "default": false,
           "required": false,
-          "description": "A write is in flight or another window holds the value: the slider is inert (aria-disabled, data-reserved) and the field is reserved (read-only, aria-busy); the label stays."
+          "description": "A write is in flight or another window holds the value: the slider is inert and the field readOnly."
         },
         "size": {
           "type": "'xs' | 'sm' | 'md' | 'lg'",
@@ -37209,7 +36810,7 @@
           "description": "Unit suffix in the field (%, °, px)."
         },
         "value": {
-          "type": "number",
+          "type": "number | null",
           "required": false,
           "description": "Controlled value (with levels: the level index)."
         },
@@ -37311,12 +36912,6 @@
             "required": false,
             "description": "Lower bound."
           },
-          "mixed": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "The selection has several values: the thumb rests at the minimum with aria-valuetext set to mixedLabel and data-mixed, and the field is mixed. No value is invented; moving the slider or committing the field sets one for the whole selection."
-          },
           "mixedLabel": {
             "type": "string",
             "required": false,
@@ -37366,11 +36961,11 @@
               "xl"
             ]
           },
-          "reserved": {
+          "readOnly": {
             "type": "boolean",
             "default": false,
             "required": false,
-            "description": "A write is in flight or another window holds the value: the slider is inert (aria-disabled, data-reserved) and the field is reserved (read-only, aria-busy); the label stays."
+            "description": "A write is in flight or another window holds the value: the slider is inert and the field readOnly."
           },
           "size": {
             "type": "'xs' | 'sm' | 'md' | 'lg'",
@@ -37414,7 +37009,7 @@
             "description": "Unit suffix in the field (%, °, px)."
           },
           "value": {
-            "type": "number",
+            "type": "number | null",
             "required": false,
             "description": "Controlled value (with levels: the level index)."
           },
@@ -37845,8 +37440,8 @@
           "description": "aria-label stem of the move-up action. Required whenever onMoveUp is given; no built-in default."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-          "default": "md",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "default": "sm",
           "required": false,
           "description": "Row radius; unset keeps md.",
           "values": [
@@ -37855,37 +37450,30 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "xl"
           ]
+        },
+        "readOnly": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "The row is being written or held elsewhere: every action is inert and aria-busy."
         },
         "removeLabel": {
           "type": "string",
           "required": true,
           "description": "aria-label stem of the remove action (e.g. \"Remove\"); the suffix is appended. Required; no built-in default."
         },
-        "reserved": {
-          "type": "boolean",
-          "default": false,
-          "required": false,
-          "description": "The row is being written or held elsewhere: every action is inert with aria-busy=\"true\" and data-reserved; the row stays readable."
-        },
         "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
+          "type": "'none' | 'sm' | 'md' | 'lg'",
           "default": "none",
           "required": false,
           "description": "Row elevation; unset is flat.",
           "values": [
             "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
+            "sm",
+            "md",
+            "lg"
           ]
         },
         "showLabel": {
@@ -38025,8 +37613,8 @@
             "description": ""
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-            "default": "md",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+            "default": "sm",
             "required": false,
             "description": "Row radius; unset keeps md.",
             "values": [
@@ -38035,37 +37623,30 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "xl"
             ]
+          },
+          "readOnly": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "The row is being written or held elsewhere: every action is inert and aria-busy."
           },
           "removeLabel": {
             "type": "string",
             "required": true,
             "description": "aria-label stem of the remove action (e.g. \"Remove\"); the suffix is appended. Required; no built-in default."
           },
-          "reserved": {
-            "type": "boolean",
-            "default": false,
-            "required": false,
-            "description": "The row is being written or held elsewhere: every action is inert with aria-busy=\"true\" and data-reserved; the row stays readable."
-          },
           "shadow": {
-            "type": "'none' | '1' | '2' | '3' | '4' | '5'",
+            "type": "'none' | 'sm' | 'md' | 'lg'",
             "default": "none",
             "required": false,
             "description": "Row elevation; unset is flat.",
             "values": [
               "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
+              "sm",
+              "md",
+              "lg"
             ]
           },
           "showLabel": {
@@ -38118,28 +37699,22 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
-          "default": "md",
+          "default": "sm",
           "description": "Row radius; unset keeps md."
         },
         "shadow": {
           "values": [
             "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
+            "sm",
+            "md",
+            "lg"
           ],
           "default": "none",
           "description": "Row elevation; unset is flat."
@@ -38867,7 +38442,7 @@
           "description": "Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed \"mixed\", selects as the select value) and never a substituted first value."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "none",
           "required": false,
           "description": "Container corner by radius token.",
@@ -38877,18 +38452,13 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "xl"
           ]
         },
-        "reserved": {
+        "readOnly": {
           "type": "StrokeEditorFlags",
           "required": false,
-          "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
+          "description": "Fields being written or held elsewhere: read-only, aria-busy, no event."
         },
         "size": {
           "type": "'xs' | 'sm' | 'md' | 'lg'",
@@ -39004,7 +38574,7 @@
             "description": ""
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "none",
             "required": false,
             "description": "Container corner by radius token.",
@@ -39014,18 +38584,13 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "xl"
             ]
           },
-          "reserved": {
+          "readOnly": {
             "type": "StrokeEditorFlags",
             "required": false,
-            "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
+            "description": "Fields being written or held elsewhere: read-only, aria-busy, no event."
           },
           "size": {
             "type": "'xs' | 'sm' | 'md' | 'lg'",
@@ -39072,15 +38637,11 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
           "default": "none",
@@ -40306,7 +39867,7 @@
         {
           "id": "sticky-header",
           "title": "Sticky header",
-          "code": "const columns: TableColumn[] = [\n  { key: 'member', header: 'Member', sortable: true },\n  { key: 'role', header: 'Role' },\n  { key: 'status', header: 'Status' },\n  { key: 'edits', header: 'Edits', align: 'end', sortable: true },\n];\n\nconst rows: TableRow[] = [\n  { id: 'mina', member: 'Mina Kang', email: 'mina@orbit.co', role: 'Admin', status: 'Active', edits: '1,284' },\n  { id: 'jun', member: 'Jun Seo', email: 'jun@orbit.co', role: 'Editor', status: 'Invited', edits: '0' },\n  { id: 'caustic', member: 'Caustic', email: 'Agent · Claude', role: 'Agent', status: 'Working', edits: '3,912' },\n  { id: 'dahee', member: 'Dahee Han', email: 'dahee@orbit.co', role: 'Viewer', status: 'Suspended', edits: '56' },\n];\n\nconst longRows: TableRow[] = Array.from({ length: 3 }, (_, i) => rows.map(r => ({ ...r, id: `${r.id}-${i}` }))).flat();\n\nconst avatarOf = (id: string): ReactNode => {\n  id = id.replace(/-\\d+$/, '');\n  const name = String(rows.find(r => r.id === id)?.member);\n  if (id === 'caustic') return <Avatar name={name} kind=\"agent\" />;\n  return <Avatar name={name} color={id === 'mina' ? 'coral' : id === 'jun' ? 'iris' : 'mint'} />;\n};\n\nconst status = (value: string): ReactNode => {\n  if (value === 'Active') return <Badge tone=\"success\" dot>Active</Badge>;\n  if (value === 'Invited') return <Badge tone=\"info\" dot>Invited</Badge>;\n  if (value === 'Working') return <Badge tone=\"neutral\" dot>Working</Badge>;\n  return <Badge tone=\"neutral\" dot>Suspended</Badge>;\n};\n\nconst renderCell = (row: TableRow, column: TableColumn): ReactNode => {\n  if (column.key === 'member') {\n    return (\n      <div className=\"flex items-center gap-10\">\n        {avatarOf(row.id)}\n        <div>\n          <b className=\"block font-medium\">{String(row.member)}</b>\n          <span className=\"text-small font-normal text-text-tertiary [[aria-selected=true]_&]:text-text-secondary\">{String(row.email)}</span>\n        </div>\n      </div>\n    );\n  }\n  if (column.key === 'status') return status(String(row.status));\n  return String(row[column.key]);\n};\n\nconst rowActions = () => <IconButton label=\"Row actions\" size=\"xs\"><Ellipsis /></IconButton>;\n\n<Table\n  columns={columns} rows={longRows} renderCell={renderCell} rowActions={rowActions} maxHeight={280}\n  summary={`${longRows.length} members`}\n/>"
+          "code": "const columns: TableColumn[] = [\n  { key: 'member', header: 'Member', sortable: true },\n  { key: 'role', header: 'Role' },\n  { key: 'status', header: 'Status' },\n  { key: 'edits', header: 'Edits', align: 'end', sortable: true },\n];\n\nconst rows: TableRow[] = [\n  { id: 'mina', member: 'Mina Kang', email: 'mina@orbit.co', role: 'Admin', status: 'Active', edits: '1,284' },\n  { id: 'jun', member: 'Jun Seo', email: 'jun@orbit.co', role: 'Editor', status: 'Invited', edits: '0' },\n  { id: 'caustic', member: 'Caustic', email: 'agent@example.com', role: 'Agent', status: 'Working', edits: '3,912' },\n  { id: 'dahee', member: 'Dahee Han', email: 'dahee@orbit.co', role: 'Viewer', status: 'Suspended', edits: '56' },\n];\n\nconst longRows: TableRow[] = Array.from({ length: 3 }, (_, i) => rows.map(r => ({ ...r, id: `${r.id}-${i}` }))).flat();\n\nconst avatarOf = (id: string): ReactNode => {\n  id = id.replace(/-\\d+$/, '');\n  const name = String(rows.find(r => r.id === id)?.member);\n  if (id === 'caustic') return <Avatar name={name} kind=\"agent\" />;\n  return <Avatar name={name} color={id === 'mina' ? 'coral' : id === 'jun' ? 'iris' : 'mint'} />;\n};\n\nconst status = (value: string): ReactNode => {\n  if (value === 'Active') return <Badge tone=\"success\" dot>Active</Badge>;\n  if (value === 'Invited') return <Badge tone=\"info\" dot>Invited</Badge>;\n  if (value === 'Working') return <Badge tone=\"neutral\" dot>Working</Badge>;\n  return <Badge tone=\"neutral\" dot>Suspended</Badge>;\n};\n\nconst renderCell = (row: TableRow, column: TableColumn): ReactNode => {\n  if (column.key === 'member') {\n    return (\n      <div className=\"flex items-center gap-10\">\n        {avatarOf(row.id)}\n        <div>\n          <b className=\"block font-medium\">{String(row.member)}</b>\n          <span className=\"text-small font-normal text-text-tertiary [[aria-selected=true]_&]:text-text-secondary\">{String(row.email)}</span>\n        </div>\n      </div>\n    );\n  }\n  if (column.key === 'status') return status(String(row.status));\n  return String(row[column.key]);\n};\n\nconst rowActions = () => <IconButton label=\"Row actions\" size=\"xs\"><Ellipsis /></IconButton>;\n\n<Table\n  columns={columns} rows={longRows} renderCell={renderCell} rowActions={rowActions} maxHeight={280}\n  summary={`${longRows.length} members`}\n/>"
         }
       ]
     },
@@ -41211,7 +40772,7 @@
           ]
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "none",
           "required": false,
           "description": "Container corner by radius token.",
@@ -41221,18 +40782,13 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "xl"
           ]
         },
-        "reserved": {
+        "readOnly": {
           "type": "Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>>",
           "required": false,
-          "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
+          "description": "Fields being written or held by another window."
         },
         "showDetails": {
           "type": "boolean",
@@ -41387,10 +40943,10 @@
           "onWeightClick": {
             "type": "(() => void)",
             "required": false,
-            "description": "The weight select was pressed (not raised while weight is reserved)."
+            "description": "The weight select was pressed (not raised while weight is readOnly)."
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "none",
             "required": false,
             "description": "Container corner by radius token.",
@@ -41400,18 +40956,13 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "xl"
             ]
           },
-          "reserved": {
+          "readOnly": {
             "type": "Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>>",
             "required": false,
-            "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
+            "description": "Fields being written or held by another window."
           },
           "showDetails": {
             "type": "boolean",
@@ -41480,15 +41031,11 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
           "default": "none",
@@ -41719,6 +41266,11 @@
           "id": "text-properties",
           "title": "Text properties",
           "code": "const labels: TextPropertiesLabels = {\n  weight: 'Font weight',\n  size: 'Size',\n  lineHeight: 'Line height',\n  letterSpacing: 'Letter spacing',\n  align: { left: 'Align left', center: 'Align center', right: 'Align right', justify: 'Justify' },\n  alignGroup: 'Text alignment',\n  valign: { top: 'Top', middle: 'Middle', bottom: 'Bottom' },\n  valignGroup: 'Vertical alignment',\n  resize: { fixed: 'Fixed', 'auto-h': 'Auto H', 'auto-w': 'Auto W', truncate: 'Truncate' },\n  resizeGroup: 'Text resizing',\n  case: { none: 'As typed', upper: 'Uppercase', lower: 'Lowercase', title: 'Title case' },\n  caseSamples: { none: 'Aa', upper: 'AA', lower: 'aa', title: 'Ab' },\n  caseGroup: 'Letter case',\n  details: 'Details',\n  notice: styleRuns => `This text has ${styleRuns} style runs. Changes apply to the whole layer.`,\n  mixed: 'Mixed',\n};\n\n<TextProperties styleRuns={3} labels={labels} />"
+        },
+        {
+          "id": "notice-neutral",
+          "title": "Notice neutral",
+          "code": "const labels: TextPropertiesLabels = {\n  weight: 'Font weight',\n  size: 'Size',\n  lineHeight: 'Line height',\n  letterSpacing: 'Letter spacing',\n  align: { left: 'Align left', center: 'Align center', right: 'Align right', justify: 'Justify' },\n  alignGroup: 'Text alignment',\n  valign: { top: 'Top', middle: 'Middle', bottom: 'Bottom' },\n  valignGroup: 'Vertical alignment',\n  resize: { fixed: 'Fixed', 'auto-h': 'Auto H', 'auto-w': 'Auto W', truncate: 'Truncate' },\n  resizeGroup: 'Text resizing',\n  case: { none: 'As typed', upper: 'Uppercase', lower: 'Lowercase', title: 'Title case' },\n  caseSamples: { none: 'Aa', upper: 'AA', lower: 'aa', title: 'Ab' },\n  caseGroup: 'Letter case',\n  details: 'Details',\n  notice: styleRuns => `This text has ${styleRuns} style runs. Changes apply to the whole layer.`,\n  mixed: 'Mixed',\n};\n\n<TextProperties styleRuns={3} noticeStatus=\"neutral\" labels={labels} />"
         }
       ]
     },
@@ -42038,8 +41590,8 @@
           "description": "Uncontrolled initial selection."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-          "default": "2xl",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "default": "md",
           "required": false,
           "description": "Card corner by radius token.",
           "values": [
@@ -42048,26 +41600,19 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "xl"
           ]
         },
         "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
+          "type": "'none' | 'sm' | 'md' | 'lg'",
           "default": "none",
           "required": false,
           "description": "Card elevation by elevation token.",
           "values": [
             "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
+            "sm",
+            "md",
+            "lg"
           ]
         },
         "size": {
@@ -42114,8 +41659,8 @@
             "description": "Called when a different theme is picked. It previews; the consumer applies."
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
-            "default": "2xl",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+            "default": "md",
             "required": false,
             "description": "Card corner by radius token.",
             "values": [
@@ -42124,26 +41669,19 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "xl"
             ]
           },
           "shadow": {
-            "type": "'none' | '1' | '2' | '3' | '4' | '5'",
+            "type": "'none' | 'sm' | 'md' | 'lg'",
             "default": "none",
             "required": false,
             "description": "Card elevation by elevation token.",
             "values": [
               "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
+              "sm",
+              "md",
+              "lg"
             ]
           },
           "size": {
@@ -42218,28 +41756,22 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
-          "default": "2xl",
+          "default": "md",
           "description": "Card corner; 2xl is the own radius."
         },
         "shadow": {
           "values": [
             "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
+            "sm",
+            "md",
+            "lg"
           ],
           "default": "none",
           "description": "Card elevation at rest; none is the specimen (the hairline is the one depth cue); hover still raises the shadow to elevation 3."
@@ -42962,7 +42494,8 @@
             "sm",
             "md",
             "lg",
-            "xl"
+            "xl",
+            "full"
           ],
           "default": "none",
           "description": "Corner radius of the frame. A composite, so it never takes full. Shows only with a frame; the rows keep sm."
@@ -43133,12 +42666,12 @@
         {
           "id": "checkpoint-timeline-timeline",
           "title": "Checkpoint timeline timeline",
-          "code": "const checkpoints = ({ selected, running = true }: First = {}) => (\n  <>\n    <TimelineItem selected={selected} running={running} title=\"Caustic · spacing and radius\" detail=\"6 tokens · 3 layers\" time=\"now\" />\n    <TimelineItem selected title=\"Mina · Pro card copy\" detail=\"2 layers\" time=\"2m\" />\n    <TimelineItem title=\"Caustic · contrast fixes\" detail=\"2 tokens\" time=\"14m\" />\n    <TimelineItem title=\"Published v2.3\" detail=\"orbit-pay.caustic.app\" time=\"1h\" />\n  </>\n);\n\n<Timeline aria-label=\"Project history\">{checkpoints()}</Timeline>"
+          "code": "const checkpoints = ({ selected, running = true }: First = {}) => (\n  <>\n    <TimelineItem selected={selected} running={running} title=\"Caustic: spacing and radius\" detail=\"6 tokens, 3 layers\" time=\"now\" />\n    <TimelineItem selected title=\"Mina: Pro card copy\" detail=\"2 layers\" time=\"2m\" />\n    <TimelineItem title=\"Caustic: contrast fixes\" detail=\"2 tokens\" time=\"14m\" />\n    <TimelineItem title=\"Published v2.3\" detail=\"orbit-pay.caustic.app\" time=\"1h\" />\n  </>\n);\n\n<Timeline aria-label=\"Project history\">{checkpoints()}</Timeline>"
         },
         {
           "id": "revision-history-revisions",
           "title": "Revision history revisions",
-          "code": "const Revisions = ({ selected, running, ...props }: Partial<TimelineProps> & First) => (\n  <Timeline aria-label=\"Revisions\" selectionMode=\"single\" defaultValue=\"pro-card-copy\" {...props}>\n    <TimelineItem itemId=\"spacing-radius\" selected={selected} running={running} title=\"Caustic · spacing and radius\" detail=\"6 tokens · 3 layers\" time=\"2:41\" />\n    <TimelineItem itemId=\"pro-card-copy\" title=\"Mina · Pro card copy\" detail=\"2 layers\" time=\"2:36\" />\n    <TimelineItem itemId=\"contrast-fixes\" title=\"Caustic · contrast fixes\" detail=\"2 tokens\" time=\"2:12\" />\n    <TimelineItem itemId=\"v2-3\" title=\"Published v2.3\" detail=\"orbit-pay.caustic.app\" time=\"1:20\" />\n    <TimelineItem itemId=\"figma-import\" title=\"Imported from Figma\" detail=\"14 frames\" time=\"Mon\" />\n  </Timeline>\n);\n\n<Revisions />"
+          "code": "const Revisions = ({ selected, running, ...props }: Partial<TimelineProps> & First) => (\n  <Timeline aria-label=\"Revisions\" selectionMode=\"single\" defaultValue=\"pro-card-copy\" {...props}>\n    <TimelineItem itemId=\"spacing-radius\" selected={selected} running={running} title=\"Caustic: spacing and radius\" detail=\"6 tokens, 3 layers\" time=\"2:41\" />\n    <TimelineItem itemId=\"pro-card-copy\" title=\"Mina: Pro card copy\" detail=\"2 layers\" time=\"2:36\" />\n    <TimelineItem itemId=\"contrast-fixes\" title=\"Caustic: contrast fixes\" detail=\"2 tokens\" time=\"2:12\" />\n    <TimelineItem itemId=\"v2-3\" title=\"Published v2.3\" detail=\"orbit-pay.caustic.app\" time=\"1:20\" />\n    <TimelineItem itemId=\"figma-import\" title=\"Imported from Figma\" detail=\"14 frames\" time=\"Mon\" />\n  </Timeline>\n);\n\n<Revisions />"
         },
         {
           "id": "list-activity-activity-feed",
@@ -43666,7 +43199,7 @@
         {
           "id": "toasts",
           "title": "Toasts",
-          "code": "<>\n  <Toast inline title=\"Published v2.4\" description=\"orbit-pay.caustic.app\" actionLabel=\"Open\" />\n  <Toast inline tone=\"neutral\" title=\"Dark variant ready\" description=\"14 tokens derived · 0 contrast issues\" actionLabel=\"Review\" />\n  <Button variant=\"outline\" size=\"sm\" iconStart={<Bell />} className=\"w-full\">Show a toast</Button>\n</>"
+          "code": "<>\n  <Toast inline title=\"Published v2.4\" description=\"orbit-pay.caustic.app\" actionLabel=\"Open\" />\n  <Toast inline tone=\"neutral\" title=\"Dark variant ready\" description=\"14 tokens derived, 0 contrast issues\" actionLabel=\"Review\" />\n  <Button variant=\"outline\" size=\"sm\" iconStart={<Bell />} className=\"w-full\">Show a toast</Button>\n</>"
         }
       ]
     },
@@ -44077,7 +43610,7 @@
       "el": "div",
       "props": {
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
           "default": "xs",
           "required": false,
           "description": "Value corner by radius token.",
@@ -44088,11 +43621,7 @@
             "md",
             "lg",
             "xl",
-            "full",
-            "2xs",
-            "2xl",
-            "3xl",
-            "4xl"
+            "full"
           ]
         },
         "rows": {
@@ -44128,7 +43657,7 @@
       "exportProps": {
         "TokenDiff": {
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | '2xs' | '2xl' | '3xl' | '4xl'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
             "default": "xs",
             "required": false,
             "description": "Value corner by radius token.",
@@ -44139,11 +43668,7 @@
               "md",
               "lg",
               "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
+              "full"
             ]
           },
           "rows": {
@@ -44198,15 +43723,11 @@
         "radius": {
           "values": [
             "none",
-            "2xs",
             "xs",
             "sm",
             "md",
             "lg",
             "xl",
-            "2xl",
-            "3xl",
-            "4xl",
             "full"
           ],
           "default": "xs",
@@ -45193,7 +44714,7 @@
         },
         "radius": {
           "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-          "default": "lg",
+          "default": "md",
           "required": false,
           "description": "Shell corner radius (radius token).",
           "values": [
@@ -45245,7 +44766,7 @@
         "WellCard": {
           "radius": {
             "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-            "default": "lg",
+            "default": "md",
             "required": false,
             "description": "Shell corner radius (radius token).",
             "values": [
@@ -45323,7 +44844,7 @@
             "lg",
             "xl"
           ],
-          "default": "lg",
+          "default": "md",
           "description": "Shell corner radius by radius token. The panel radius follows (shell radius less the bezel, never below 0)."
         },
         "shadow": {
@@ -46475,6 +45996,7 @@
       "orb-dot",
       "shimmer",
       "transition-control",
+      "transition-thumb",
       "press",
       "press-sm",
       "enter-scale",

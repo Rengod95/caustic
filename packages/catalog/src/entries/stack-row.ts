@@ -45,7 +45,6 @@ export default defineEntry({
     onMoveDown: 'Shows a chevron-down IconButton xs after the move-up action.',
     moveUpDisabled: 'The row is the first one: the move-up action is disabled (aria-disabled), not removed, so the actions do not shift.',
     moveDownDisabled: 'The row is the last one: the move-down action is disabled.',
-    reserved: 'The row is being written or held elsewhere: every action is inert with aria-busy="true" and data-reserved; the row stays readable.',
     actions: 'When the actions are visible.',
     lead: 'Kind of the leading element.',
     leading: 'lead swatch: a ColorWell sm. lead icon: the icon drawn inside the tile.',

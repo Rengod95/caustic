@@ -42,7 +42,6 @@ export default defineEntry({
     disabled: 'true disables every control; a record disables the named fields.',
     commitMode: 'live (default): the behavior before K2d. release: the NumberField value model for every numeric field of this part, and one commit per continuous gesture. The weight, dash, gap and side fields and the color paint well follow the release contract.',
     mixed: 'Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed "mixed", selects as the select value) and never a substituted first value.',
-    reserved: 'Fields that are being written or held by another window: read-only, aria-busy="true", data-reserved, focus and draft kept, no event while reserved.',
     labels: 'Every text and accessible name of the part and of the PaintWell it composes (color); no English default. The specimen values: "Stroke color", "Stroke hex", "Opacity", Weight, In, Center, Out, "Stroke details", Dash, Gap, Butt cap, Round cap, Arrow cap, "Independent stroke widths", "Independent widths", Top, Left, Right, Bottom and the letters T, L, R, B.',
   },
   events: {

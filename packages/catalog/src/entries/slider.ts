@@ -64,8 +64,6 @@ export default defineEntry({
     field: 'Adds a NumberField after the slider, synced to the value (was SliderField). An object passes NumberField props (className, size, invalid…) through; value, bounds and the value model below come from the Slider.',
     unit: 'Unit suffix in the field (%, °, px).',
     fieldScale: 'The field shows value / fieldScale (e.g. 100 shows 17 as 0.17 for OKLCH chroma).',
-    reserved: 'A write is in flight or another window holds the value: the slider is inert (aria-disabled, data-reserved) and the field is reserved (read-only, aria-busy); the label stays.',
-    mixed: 'The selection has several values: the thumb rests at the minimum with aria-valuetext set to mixedLabel and data-mixed, and the field is mixed. No value is invented; moving the slider or committing the field sets one for the whole selection.',
     mixedLabel: 'Placeholder of the field and aria-valuetext of the thumb while mixed. Required whenever mixed can be true; no built-in default.',
     commitMode: 'live (default): every slider move raises onValueChange. release: a drag raises onPreviewChange while it moves and onValueChange once on release (a keyboard step or a click on the track commits at once); the field follows the NumberField release contract (invalid text stays a draft).',
     levels: 'Discrete mode (was StepSlider): names of the levels, e.g. ["Low","Medium","High","Max"]. The value is the level index; the track snaps to it, draws one mark per level and the header shows the current name. dots and bars use the names too; without levels they step min..max by step.',

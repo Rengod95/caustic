@@ -46,7 +46,6 @@ export default defineEntry({
     mixed: 'Show the mixed summary instead of the rows (multi-selection with differing paints).',
     disabled: 'true disables every control; a record keyed by item id disables that item actions.',
     commitMode: 'live (default): the behavior before K2d. release: the NumberField value model for every numeric field of this part, and one commit per continuous gesture. The opacity field of a paint layer is the only numeric field; its commit is onItemChange.',
-    reserved: 'true reserves the whole stack (add, styles and every row, aria-busy on the root); a record keyed by item id reserves that row: its actions and opacity field are inert with aria-busy="true" and data-reserved, the row stays readable and selecting it for editing still works.',
     labels: 'Every accessible name and text; no English default. list names the row list ("Fill layers", "Effects"). The row action labels are a stem the row name is appended to ("Hide" → "Hide Linear") or a builder (n => "Hide " + n). styles and add the header buttons ("Styles", "Add fill"; add is drawn while set), mixedPaints and replaceAll the mixed summary, opacity the aria-label of the paint opacity field, mixed the mixed opacity placeholder, detailClose the popover close button.',
     invalid: 'K2e: item ids whose opacity field the owner marks invalid (aria-invalid, data-invalid, danger edge). Keyed by item id like reserved.',
     describedBy: 'K2e: item id to the id of the owner error text (aria-describedby on that opacity input).',

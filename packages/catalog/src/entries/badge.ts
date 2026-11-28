@@ -36,7 +36,6 @@ export default defineEntry({
     icon: 'Leading icon.',
     dot: 'Leading status mark: a 1.5px ring in the tone colour (the on colour on a solid badge).',
     swatch: 'Leading colour square: a CSS colour string (set as --swatch) or a node rendered inside it.',
-    mono: 'Token name form (was TokenChip): mono type and text.primary; soft = bg-sunken well with a border edge (status tones: their wash and edge); subtle = the same as soft; outline = edge only; solid = tone solid with on text (neutral: ink); ghost = text only. Radius sm unless given. The label truncates from the start at 150px. Sizes: xs 18, sm 20, md 24, lg 28.',
     lead: 'Leading grade badge: "AA", "AAA", "UI". Sets the contrast shape: radius sm unless given, 4px start / 8px end padding, 6px gap. The tone is the result: success pass, warning large text only, danger fail.',
     children: 'Label.',
   },

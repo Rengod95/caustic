@@ -36,7 +36,6 @@ export default defineEntry({
     variant: 'Surface emphasis.',
     radius: 'Surface radius; unset keeps md.',
     size: 'Whole-row size: minimum height 32 · 36 · 44 · 52, inline padding 12 · 12 · 14 · 16, the padding above and below the separator 4 · 6 · 8 · 12 and type small (medium) · body · body · body (medium). The separator spacing grows with the row. Mono values keep mono.',
-    mono: 'ListDescriptionRow prop. Set the value in the mono voice (ids, hashes, paths).',
     copyValue: 'ListDescriptionRow prop. Text to copy; adds the action column with a copy IconButton xs (aria-label "Copy <term>").',
     term: 'ListDescriptionRow prop. The label.',
     children: 'ListDescriptionRow prop. The value content.',

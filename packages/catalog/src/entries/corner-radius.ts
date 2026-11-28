@@ -45,7 +45,6 @@ export default defineEntry({
     disabled: 'true disables every control; a record disables the named fields.',
     commitMode: 'live (default): the behavior before K2d. release: the NumberField value model for every numeric field of this part, and one commit per continuous gesture.',
     mixed: 'Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed "mixed", selects as the select value) and never a substituted first value.',
-    reserved: 'Fields that are being written or held by another window: read-only, aria-busy="true", data-reserved, focus and draft kept, no event while reserved.',
     labels: 'Every accessible name and the mixed text; no English default. The aria-labels of the six fields and the toggle are radius, smoothing, independent, topLeft, topRight, bottomLeft and bottomRight; mixed is the mixed placeholder.',
   },
   events: {

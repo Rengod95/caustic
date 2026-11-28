@@ -40,7 +40,6 @@ export default defineEntry({
     disabled: 'true disables the handles and the field; a record disables the named parts.',
     commitMode: 'live (default): every move is a commit. release: the NumberField value model for the duration, and one commit per continuous gesture. A handle drag previews while it moves and commits on release; keyboard nudges commit per key press.',
     mixed: 'Fields whose selection values differ; each shows labels.mixed in place of a value and never a substituted first value. A mixed bezier draws no handles and no curve; dragging on the graph creates one curve for the whole selection.',
-    reserved: 'Fields that are being written or held by another window: read-only, aria-busy="true", data-reserved, focus and draft kept, no event while reserved.',
     labels: 'Every accessible name and the mixed text; no English default. The specimen values: "Easing curve", "Easing handle 1", "Easing handle 2", "x 0.2, y 0.8" through handleValueText, Duration, Mixed.',
   },
   events: {

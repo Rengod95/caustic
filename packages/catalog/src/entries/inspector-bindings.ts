@@ -43,7 +43,6 @@ export default defineEntry({
     selectorLabel: 'InspectorBindingsRow prop. aria-label of the selector, replacing the built-in "property, token" pattern (e.g. "Fill, color/accent/solid"). Required; no built-in pattern.',
     selectorAsChild: 'InspectorBindingsRow prop. Render the single child (for example a Select trigger with role combobox) with the selector styling instead of the built-in button, like PickerTrigger asChild. Then onPick is not used: the child owns opening. K2e: the child is a trigger-like element (a Popover trigger, a plain button) whose own children are replaced by the selector body; it must not be a Select, because a Select children are its options and would be replaced. For one combobox per property use options.',
     disabled: 'InspectorBindingsRow prop. Disables the selector and Unbind of the row.',
-    reserved: 'InspectorBindingsRow prop. The property is being written or held by another window: the selector and Unbind are inert with aria-busy="true" and data-reserved on the row; the row stays readable.',
     addDisabled: 'Disables the add row.',
     mixedLabel: 'InspectorBindingsRow prop. Text of the Mixed tokens name and the mixed badge aria-label on a mixed row. Required whenever binding can be mixed; no built-in default.',
     binding: 'InspectorBindingsRow prop. Binding state.',

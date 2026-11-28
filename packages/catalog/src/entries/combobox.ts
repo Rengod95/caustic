@@ -68,7 +68,6 @@ export default defineEntry({
     triggerLabel: 'popup mode: accessible name of the default trigger from the chosen label or the mixed label (f => f ? `Font: ${f}` : "Font"). Unset: aria-label, else the visible value.',
     searchLabel: 'popup mode: aria-label of the search field; defaults to aria-label.',
     popupLabel: 'popup mode: aria-label of the panel (dialog); defaults to aria-label.',
-    mixed: 'popup mode: the selection holds several values: the trigger shows mixedLabel, no option is chosen. Choosing commits one value.',
     mixedLabel: 'Text shown while mixed; also passed to triggerLabel. Required whenever mixed can be true; no built-in default.',
     disabled: 'Disables the field (the Input, or the trigger: the panel cannot open).',
     filter: 'Defaults to a case-insensitive substring match of the label or a text description.',

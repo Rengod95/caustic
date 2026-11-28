@@ -53,7 +53,6 @@ export default defineEntry({
   },
   variants: {
     variant: 'Fill of a human pin. solid (default) = the author identity colour (identity.coral with identity.on-coral); soft = neutral.track with text.primary; outline = surface.base with text.primary (the ring is the edge); ghost = no fill, only the ring. The agent pin stays ink with the orb in every variant. On CanvasCommentBubble: the surface (solid = thick floating material; outline = surface.base with a border.default inset hairline, flat; soft = neutral.track, flat; ghost = none).',
-    radius: 'Corner radius token. 2xl (the default) keeps the pin\'s own 14px (toolbar) radius, which has no step on the radius scale; any other value replaces the three round corners while the tail corner stays xs (none flattens it too). On CanvasCommentBubble the same, with the tail corner square.',
     shadow: 'Elevation under the ring. Default 3; none leaves only the ring. On CanvasCommentBubble: the material shadow on solid (default 3), added elevation on the other surfaces.',
     author: 'human = coral pin with initials; agent = ink pin with the orb.',
   },

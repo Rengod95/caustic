@@ -46,7 +46,6 @@ export default defineEntry({
     disabled: 'true disables every control (a non-container selection); a record disables the named fields. paddingTop to paddingLeft also name the fields of the all and axes modes (axes edits top and bottom, or left and right, together).',
     commitMode: 'live (default): the behavior before K2d. release: the NumberField value model for every numeric field of this part, and one commit per continuous gesture.',
     mixed: 'Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed "mixed", selects as the select value) and never a substituted first value. With a mixed paddingMode the padding fields are mixed too.',
-    reserved: 'Fields that are being written or held by another window: read-only, aria-busy="true", data-reserved, focus and draft kept, no event while reserved.',
     labels: 'Every text and accessible name of the part and of the parts it composes (AlignmentPad: pad, padCells; GridTracks: tracksHeading, addTrack and the three index functions); no English default. The specimen values: Free, Horizontal, Vertical, Grid; Alignment; Gap; Packed, Space between; Wrap; Padding; All, Axes, Sides; Horizontal padding, Vertical padding; Clip content; Grid tracks; Add column; Track N; Mixed.',
   },
   events: {

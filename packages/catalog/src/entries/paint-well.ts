@@ -49,7 +49,6 @@ export default defineEntry({
     message: 'Error text for an invalid row.',
     disabled: 'true disables the row; a record disables the named parts. Disabled is colour, not opacity: the well keeps the user paint and takes the disabled.border edge (ColorWell aria-disabled), the hex and alpha fields take disabled.fill and disabled.text.',
     commitMode: 'live (default): the behavior before K2d. release: the NumberField value model for every numeric field of this part, and one commit per continuous gesture. The hex field keeps an invalid draft and reports it; the alpha field follows NumberField.',
-    reserved: 'Fields that are being written or held by another window: read-only, aria-busy="true", data-reserved, focus and draft kept, no event while reserved.',
     invalidMessage: 'Message shown under the row (the existing message slot, danger.text, aria-describedby of the hex input) while the hex draft is invalid in commitMode release. message stays the owner message for invalid set from outside; invalidMessage is owned by the draft condition so the owner does not have to track it.',
   },
   events: {

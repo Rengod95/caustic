@@ -61,8 +61,4 @@ export default defineEntry({
     onValueChange: 'the selection changes (range: after each of the two presses; the panel closes after the end is chosen)',
     onOpenChange: 'the trigger opens it; Escape, a completed choice or an outside press closes it',
   },
-  variants: {
-    variant: 'Forwarded to the PickerTrigger. outline = today: the field look (translucent fill, border.default hairline). solid, soft and ghost as PickerTrigger defines them.',
-    radius: 'Forwarded to the PickerTrigger: corner radius of the trigger. Unset = xl.',
-  },
 });

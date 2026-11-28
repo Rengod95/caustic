@@ -45,7 +45,6 @@ export default defineEntry({
     note: 'Footnote under the selects.',
     disabled: 'true disables pins and selects (a frame with no parent); a record disables one axis (its pins and its select).',
     mixed: 'Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed "mixed", selects as the select value) and never a substituted first value. A mixed axis shows its pins with aria-pressed "mixed" and its select with the mixed label; value may also hold null for that axis.',
-    reserved: 'Fields that are being written or held by another window: read-only, aria-busy="true", data-reserved, focus and draft kept, no event while reserved.',
     labels: 'Every text and accessible name; no English default. group is the aria-label of the group, pins the six pin names, horizontal and vertical the aria-labels of the two selects, the options the select texts (Left, Right, Left & right, Center, Scale and Top, Bottom, Top & bottom, Center, Scale), mixed the mixed select text.',
   },
   events: {

@@ -50,7 +50,6 @@ export default defineEntry({
     disabled: 'true disables every control (a locked or mixed-type selection); a record disables the named fields only.',
     commitMode: 'live (default): the behavior before K2d. release: the NumberField value model for every numeric field of this part, and one commit per continuous gesture.',
     mixed: 'Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed "mixed", selects as the select value) and never a substituted first value. A null in value is the same as mixed for that number.',
-    reserved: 'Fields that are being written or held by another window: read-only, aria-busy="true", data-reserved, focus and draft kept, no event while reserved.',
     labels: 'Every text and accessible name of the part; no English default. x, y, width, height, rotation are the aria-labels; xShort, yShort, widthShort, heightShort the scrub letters ("X", "Y", "W", "H"); flipXShort and flipYShort the chip text ("H", "V"); mode the pill text; widthSizing and heightSizing the aria-label of a pill (e.g. "Width sizing: Fill"); mixed the mixed placeholder.',
   },
   events: {
