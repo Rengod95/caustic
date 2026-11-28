@@ -1,4 +1,5 @@
 import type { ReactNode, JSX } from 'react';
+import { Fragment } from 'react';
 import { Badge, Table, type TableColumn, type TableRow } from '@caustic/react';
 import { catalog, categoryNames, componentIds } from '../data.ts';
 import { Bullets, Mono, Page, PageHeader, Section } from '../ui.tsx';
@@ -100,9 +101,9 @@ pnpm add -D @caustic/cli
 npx @caustic/cli        # status and the next commands
 npx @caustic/cli init   # install the skill and write caustic.json`}</Code>
         <Bullets items={[
-          <>The skill lives in <Mono>skills/caustic/</Mono>: a short <Mono>SKILL.md</Mono> with the workflow and the command map, and references the agent loads only when a step needs them (routing, composition, tokens, check rules, critique, recipes).</>,
-          <><Mono>npx @caustic/cli init</Mono> copies that folder into <Mono>.claude/skills/caustic/</Mono> (pass <Mono>--dir</Mono> for another agent's skills folder). <Mono>npx @caustic/cli init --client claude</Mono> (or <Mono>agents</Mono>, <Mono>cursor</Mono>) also writes the Caustic block into <Mono>CLAUDE.md</Mono>, <Mono>AGENTS.md</Mono> or a Cursor rule. <Mono>@caustic/react</Mono> ships an <Mono>AGENTS.md</Mono> that points agents to the skill and the CLI.</>,
-          <>For tools that read plain text, this site serves <a href="/llms.txt"><Mono>/llms.txt</Mono></a> (index and agent guide), <a href="/llms-full.txt"><Mono>/llms-full.txt</Mono></a> (everything in one file), <a href="/guide.md"><Mono>/guide.md</Mono></a>, <a href="/tokens.md"><Mono>/tokens.md</Mono></a>, <a href="/DESIGN.md"><Mono>/DESIGN.md</Mono></a> and one file per component, role and recipe (<Mono>/components/&lt;id&gt;.md</Mono>). A request with <Mono>Accept: text/markdown</Mono> to <Mono>/components/&lt;id&gt;</Mono> gets the markdown when the server supports it; a static copy has only the <Mono>.md</Mono> URLs. The same files are in <Mono>@caustic/catalog</Mono>, and the data is in <Mono>catalog.json</Mono>.</>,
+          <Fragment key="skill">The skill lives in <Mono>skills/caustic/</Mono>: a short <Mono>SKILL.md</Mono> with the workflow and the command map, and references the agent loads only when a step needs them (routing, composition, tokens, check rules, critique, recipes).</Fragment>,
+          <Fragment key="init"><Mono>npx @caustic/cli init</Mono> copies that folder into <Mono>.claude/skills/caustic/</Mono> (pass <Mono>--dir</Mono> for another agent's skills folder). <Mono>npx @caustic/cli init --client claude</Mono> (or <Mono>agents</Mono>, <Mono>cursor</Mono>) also writes the Caustic block into <Mono>CLAUDE.md</Mono>, <Mono>AGENTS.md</Mono> or a Cursor rule. <Mono>@caustic/react</Mono> ships an <Mono>AGENTS.md</Mono> that points agents to the skill and the CLI.</Fragment>,
+          <Fragment key="plain-text">For tools that read plain text, this site serves <a href="/llms.txt"><Mono>/llms.txt</Mono></a> (index and agent guide), <a href="/llms-full.txt"><Mono>/llms-full.txt</Mono></a> (everything in one file), <a href="/guide.md"><Mono>/guide.md</Mono></a>, <a href="/tokens.md"><Mono>/tokens.md</Mono></a>, <a href="/DESIGN.md"><Mono>/DESIGN.md</Mono></a> and one file per component, role and recipe (<Mono>/components/&lt;id&gt;.md</Mono>). A request with <Mono>Accept: text/markdown</Mono> to <Mono>/components/&lt;id&gt;</Mono> gets the markdown when the server supports it; a static copy has only the <Mono>.md</Mono> URLs. The same files are in <Mono>@caustic/catalog</Mono>, and the data is in <Mono>catalog.json</Mono>.</Fragment>,
         ]} />
       </Section>
 
