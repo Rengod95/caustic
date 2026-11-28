@@ -5,7 +5,8 @@ import { createHash } from 'node:crypto';
 
 export const FORMAT_VERSION = 1;
 
-export type ItemKind = 'component' | 'lib' | 'tokens';
+export type ItemKind = 'component' | 'lib' | 'tokens' | 'recipe';
+const isKind = (v: unknown): v is ItemKind => v === 'component' || v === 'lib' || v === 'tokens' || v === 'recipe';
 
 export type RegistryFile = {
   /** Target path relative to the app's Caustic folder (`dir` in caustic.json). Imports between files use this layout. */
@@ -76,7 +77,7 @@ export function parseItem(raw: unknown, what = 'registry item'): RegistryItem {
   checkVersion(raw, what);
   const { id, kind, title, version, files, dependencies, registryDependencies } = raw;
   if (typeof id !== 'string' || !id) return fail(what, 'missing id');
-  if (kind !== 'component' && kind !== 'lib' && kind !== 'tokens') return fail(what, `unknown kind ${String(kind)}`);
+  if (!isKind(kind)) return fail(what, `unknown kind ${String(kind)}`);
   if (typeof title !== 'string' || typeof version !== 'string') return fail(what, 'missing title or version');
   if (!Array.isArray(files) || !files.length) return fail(what, 'no files');
   if (!isStringArray(registryDependencies)) return fail(what, 'registryDependencies must be a list of ids');
@@ -97,7 +98,7 @@ export function parseIndex(raw: unknown, what = 'registry index'): RegistryIndex
   if (typeof raw.version !== 'string' || !Array.isArray(raw.items)) return fail(what, 'missing version or items');
   const items = raw.items.map((e): RegistryIndexEntry => {
     if (!isRecord(e) || typeof e.id !== 'string' || typeof e.title !== 'string') return fail(what, 'an entry needs id and title');
-    if (e.kind !== 'component' && e.kind !== 'lib' && e.kind !== 'tokens') return fail(what, `unknown kind ${String(e.kind)}`);
+    if (!isKind(e.kind)) return fail(what, `unknown kind ${String(e.kind)}`);
     if (!isStringArray(e.registryDependencies) || !isStringArray(e.files)) return fail(what, `entry ${e.id} is malformed`);
     return { id: e.id, kind: e.kind, title: e.title, files: e.files, registryDependencies: e.registryDependencies, dependencies: stringRecord(e.dependencies, what) };
   });

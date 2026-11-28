@@ -1885,6 +1885,206 @@
       ]
     },
     {
+      "id": "recipe-agent-session",
+      "kind": "recipe",
+      "title": "Agent session (screen recipe)",
+      "files": [
+        "recipes/agent-session.md"
+      ],
+      "dependencies": {},
+      "registryDependencies": [
+        "activity-tree",
+        "agent-request",
+        "button",
+        "change-detail",
+        "chip",
+        "choice-group",
+        "code-diff",
+        "combobox",
+        "composer",
+        "context-analytics",
+        "icon-button",
+        "menu",
+        "message",
+        "nav-list",
+        "policy-findings",
+        "scroll-area",
+        "side-panel",
+        "thinking",
+        "timeline",
+        "tool-call"
+      ]
+    },
+    {
+      "id": "recipe-analytics-dashboard",
+      "kind": "recipe",
+      "title": "Analytics dashboard (screen recipe)",
+      "files": [
+        "recipes/analytics-dashboard.md"
+      ],
+      "dependencies": {},
+      "registryDependencies": [
+        "alert",
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "chip",
+        "combobox",
+        "date-picker",
+        "empty-state",
+        "icon-button",
+        "input",
+        "menu",
+        "pagination",
+        "progress",
+        "section-header",
+        "segmented-control",
+        "select",
+        "skeleton",
+        "table",
+        "tag-input",
+        "timeline"
+      ]
+    },
+    {
+      "id": "recipe-canvas-review",
+      "kind": "recipe",
+      "title": "Canvas review (screen recipe)",
+      "files": [
+        "recipes/canvas-review.md"
+      ],
+      "dependencies": {},
+      "registryDependencies": [
+        "agent-request",
+        "canvas-comment",
+        "canvas-selection",
+        "change-detail",
+        "floating-bar",
+        "frame-label",
+        "number-stepper",
+        "policy-findings",
+        "reading-order",
+        "segmented-control",
+        "side-panel",
+        "token-diff",
+        "tooltip"
+      ]
+    },
+    {
+      "id": "recipe-design-editor",
+      "kind": "recipe",
+      "title": "Design editor (screen recipe)",
+      "files": [
+        "recipes/design-editor.md"
+      ],
+      "dependencies": {},
+      "registryDependencies": [
+        "auto-layout",
+        "avatar",
+        "badge",
+        "button",
+        "button-group",
+        "canvas-comment",
+        "canvas-guide",
+        "canvas-ruler",
+        "canvas-selection",
+        "corner-radius",
+        "floating-bar",
+        "frame-label",
+        "icon-button",
+        "input",
+        "kbd",
+        "layer-tree",
+        "nav-list",
+        "number-field",
+        "number-stepper",
+        "position-size",
+        "property-stack",
+        "section-header",
+        "segmented-control",
+        "side-panel",
+        "slider",
+        "tabs",
+        "tooltip"
+      ]
+    },
+    {
+      "id": "recipe-design-to-code",
+      "kind": "recipe",
+      "title": "Design to code (screen recipe)",
+      "files": [
+        "recipes/design-to-code.md"
+      ],
+      "dependencies": {},
+      "registryDependencies": [
+        "agent-request",
+        "code-diff",
+        "frame-label",
+        "message",
+        "side-panel",
+        "thinking",
+        "tool-call"
+      ]
+    },
+    {
+      "id": "recipe-theme-editor",
+      "kind": "recipe",
+      "title": "Theme and token editor (screen recipe)",
+      "files": [
+        "recipes/theme-editor.md"
+      ],
+      "dependencies": {},
+      "registryDependencies": [
+        "alias-chain",
+        "button",
+        "color-picker",
+        "color-tile",
+        "color-well",
+        "dialog",
+        "input",
+        "inspector-bindings",
+        "side-panel",
+        "tabs",
+        "theme-gallery",
+        "token-diff"
+      ]
+    },
+    {
+      "id": "recipe-workspace-settings",
+      "kind": "recipe",
+      "title": "Workspace settings (screen recipe)",
+      "files": [
+        "recipes/workspace-settings.md"
+      ],
+      "dependencies": {},
+      "registryDependencies": [
+        "alert",
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "checkbox",
+        "dialog",
+        "field",
+        "file-upload",
+        "icon-button",
+        "input",
+        "list-description",
+        "menu",
+        "nav-list",
+        "progress",
+        "radio-group",
+        "section-header",
+        "select",
+        "switch",
+        "table",
+        "tag-input",
+        "toast",
+        "toggle-group"
+      ]
+    },
+    {
       "id": "resize-handle",
       "kind": "component",
       "title": "resize-handle",
