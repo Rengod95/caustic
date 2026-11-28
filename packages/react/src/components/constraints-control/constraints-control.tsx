@@ -39,7 +39,7 @@ function toggleEdge<T extends string>(current: T | null, start: string, end: str
 
 const flagged = (flags: boolean | ConstraintsAxisFlags | undefined, axis: ConstraintsAxis) => flags === true || (typeof flags === 'object' && flags[axis] === true);
 /** Attributes of a control whose axis is being written elsewhere. */
-const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-reserved': true } as const;
+const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } as const;
 
 /**
  * Common props (lib/common-props.ts): variant = the box (default soft: the sunken well with the subtle hairline), size = the
@@ -64,14 +64,14 @@ export interface ConstraintsControlProps extends Omit<ComponentProps<'div'>, 'de
   /** Axes whose selection values differ: pins are aria-pressed "mixed" and the select shows labels.mixed. */
   mixed?: ConstraintsAxisFlags | undefined;
   /** Axes being written or held by another window. */
-  reserved?: ConstraintsAxisFlags | undefined;
+  readOnly?: ConstraintsAxisFlags | undefined;
   /** Every text and accessible name; no English default. */
   labels: ConstraintsControlLabels;
 }
 
 /** Pins a frame to its parent: six pins in a 96px box plus two selects that name the same choice. */
 export function ConstraintsControl({
-  value, defaultValue = { horizontal: 'scale', vertical: 'scale' }, onValueChange, note, disabled = false, mixed, reserved, labels,
+  value, defaultValue = { horizontal: 'scale', vertical: 'scale' }, onValueChange, note, disabled = false, mixed, readOnly, labels,
   variant, radius, size, className, ...props
 }: ConstraintsControlProps) {
   const [current, setCurrent] = useControllableState<Constraints>({ value, defaultValue, onChange: onValueChange });
@@ -96,7 +96,7 @@ export function ConstraintsControl({
       >
         <span data-slot="constraints-control-frame" aria-hidden className={constraintsFrameVariants()} />
         {pins.map(p => {
-          const isReserved = flagged(reserved, p.axis);
+          const isReadOnly = flagged(readOnly, p.axis);
           return (
             <button
               key={p.pin}
@@ -107,8 +107,8 @@ export function ConstraintsControl({
               aria-pressed={(p.axis === 'horizontal' ? hMixed : vMixed) ? 'mixed' : p.on}
               disabled={flagged(disabled, p.axis)}
               className={constraintsPinVariants({ pin: p.pin, stroke: size })}
-              onClick={() => { if (!isReserved) setCurrent(p.next); }}
-              {...(isReserved ? busy : {})}
+              onClick={() => { if (!isReadOnly) setCurrent(p.next); }}
+              {...(isReadOnly ? busy : {})}
             />
           );
         })}
@@ -116,11 +116,11 @@ export function ConstraintsControl({
       <div data-slot="constraints-control-column" className={constraintsColumnVariants()}>
         <ConstraintSelect
           slot="horizontal" label={labels.horizontal} icon={<MoveHorizontal className={constraintsGlyphVariants()} />} options={hOptions} value={h} mixed={hMixed} mixedLabel={labels.mixed}
-          disabled={flagged(disabled, 'horizontal')} reserved={flagged(reserved, 'horizontal')} onPick={x => setCurrent({ horizontal: x, vertical: v })}
+          disabled={flagged(disabled, 'horizontal')} readOnly={flagged(readOnly, 'horizontal')} onPick={x => setCurrent({ horizontal: x, vertical: v })}
         />
         <ConstraintSelect
           slot="vertical" label={labels.vertical} icon={<MoveVertical className={constraintsGlyphVariants()} />} options={vOptions} value={v} mixed={vMixed} mixedLabel={labels.mixed}
-          disabled={flagged(disabled, 'vertical')} reserved={flagged(reserved, 'vertical')} onPick={x => setCurrent({ horizontal: h, vertical: x })}
+          disabled={flagged(disabled, 'vertical')} readOnly={flagged(readOnly, 'vertical')} onPick={x => setCurrent({ horizontal: h, vertical: x })}
         />
         {note != null && <p data-slot="constraints-control-note" className={constraintsNoteVariants()}>{note}</p>}
       </div>
@@ -137,16 +137,16 @@ interface ConstraintSelectProps<T extends string> {
   mixed: boolean;
   mixedLabel: string;
   disabled: boolean;
-  reserved: boolean;
+  readOnly: boolean;
   onPick: (value: T) => void;
 }
 
 /** A soft (inspector) PickerTrigger with a small in-place listbox. */
-function ConstraintSelect<T extends string>({ slot, label, icon, options, value, mixed, mixedLabel, disabled, reserved, onPick }: ConstraintSelectProps<T>) {
+function ConstraintSelect<T extends string>({ slot, label, icon, options, value, mixed, mixedLabel, disabled, readOnly, onPick }: ConstraintSelectProps<T>) {
   const [open, setOpen] = useState(false);
   const listId = useId();
   const text = mixed ? mixedLabel : options.find(([v]) => v === value)?.[1] ?? '';
-  const isOpen = open && !reserved;
+  const isOpen = open && !readOnly;
   // The list stays mounted while it exits (data-state closed, inert), then leaves the DOM.
   const presence = usePresence(isOpen ? [listId] : [], id => id);
   const list = presence.entries[0];
@@ -161,12 +161,12 @@ function ConstraintSelect<T extends string>({ slot, label, icon, options, value,
     const at = items.findIndex(el => el === document.activeElement);
     items[at < 0 ? (step > 0 ? 0 : items.length - 1) : (at + step + items.length) % items.length]?.focus();
   };
-  const shell = { className: 'relative', onBlur: blur, onKeyDown: key, ...(reserved ? busy : {}) };
+  const shell = { className: 'relative', onBlur: blur, onKeyDown: key, ...(readOnly ? busy : {}) };
   const body = (
     <>
       <PickerTrigger
         variant="soft" trailing={<PickerTriggerChevron kind="dropdown" />} aria-label={`${label}, ${text}`} aria-controls={isOpen ? listId : undefined} leading={icon} open={isOpen} disabled={disabled}
-        onClick={() => { if (!reserved) setOpen(o => !o); }}
+        onClick={() => { if (!readOnly) setOpen(o => !o); }}
       >
         {text}
       </PickerTrigger>

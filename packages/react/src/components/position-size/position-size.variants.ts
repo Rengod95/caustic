@@ -24,7 +24,7 @@ export const positionSizeMode = cva(
     'focus-visible:shadow-focus',
     '[&_svg]:text-text-tertiary disabled:[&_svg]:text-text-disabled',
     'disabled:pointer-events-none disabled:bg-surface-muted disabled:text-text-disabled',
-    'data-[reserved]:cursor-default',
+    'data-[readonly]:cursor-default',
   ],
   {
     variants: {

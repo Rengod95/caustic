@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority';
 import { radiusClass, type Size } from '../../lib/common-props.ts';
 import { fieldHeightClass } from '../../lib/field-face.ts';
 
-/** Field sizes: xs 32 · sm 36 · md 40 · lg 44, the scale of Input and Select. The field family has no xl. */
+/** Field sizes: xs 32, sm 36, md 40, lg 44, the scale of Input and Select. The field family has no xl. */
 export type PickerTriggerSize = Exclude<Size, 'xl'>;
 
 /**

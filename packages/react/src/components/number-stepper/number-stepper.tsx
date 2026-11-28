@@ -12,9 +12,9 @@ import { numberStepperButtonVariants, numberStepperControlVariants, numberSteppe
 export interface NumberStepperProps extends Omit<ComponentProps<'input'>, 'value' | 'defaultValue' | 'onChange' | 'prefix' | 'size' | 'disabled' | 'min' | 'max' | 'step'> {
   /** Field emphasis: outline (default, the form field), subtle, soft, solid or ghost. */
   variant?: Variant | undefined;
-  /** Field height 32 · 36 · 40 · 44 (xs · sm · md · lg), the field family. Default md. */
+  /** Field height 32, 36, 40, 44 (xs, sm, md, lg), the field family. Default md. */
   size?: FieldSize | undefined;
-  /** The number, or null for no value: the field is empty and shows `placeholder` (a selection whose values differ shows its own text there). */
+  /** The number, or null for no value. null with a `placeholder` is a selection whose values differ (shown as the placeholder, a blank edit keeps it); null without a placeholder is an empty field, so a blank edit is the empty error. */
   value?: number | null | undefined;
   defaultValue?: number | null | undefined;
   /** The commit: a button or arrow step, or a committed edit. */
@@ -53,7 +53,7 @@ export function NumberStepper({
   const isDisabled = disabled ?? field?.disabled ?? false;
   const { cv, current, stepBy, inputProps } = useNumericField({
     value, defaultValue, onValueChange, onDraftChange, parse, formatValue, step, min, max, commitMode,
-    mixed: value === null, reserved: readOnly,
+    mixed: value === null && props.placeholder != null, readOnly,
     disabled: isDisabled, invalid: invalid ?? field?.invalid ?? false, startFromMin: true, onKeyDown, onBlur,
   });
   const button = numberStepperButtonVariants({ size });

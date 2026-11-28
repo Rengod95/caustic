@@ -20,9 +20,9 @@ export type NumberFieldContainerProps = HTMLAttributes<HTMLElement> & { [key: `d
 export interface NumberFieldProps extends Omit<ComponentProps<'input'>, 'value' | 'defaultValue' | 'onChange' | 'prefix' | 'size' | 'disabled'> {
   /** Field emphasis: soft (default, the sunken well), subtle, solid, outline or ghost. */
   variant?: NumberFieldVariant | undefined;
-  /** Field height 32 · 36 · 40 · 44 (xs · sm · md · lg), the field family. Default md. */
+  /** Field height 32, 36, 40, 44 (xs, sm, md, lg), the field family. Default md. */
   size?: FieldSize | undefined;
-  /** The number, or null for no value: the field is empty and shows `placeholder` (a selection whose values differ shows its own text there). */
+  /** The number, or null for no value. null with a `placeholder` is a selection whose values differ (shown as the placeholder, a blank edit keeps it); null without a placeholder is an empty field, so a blank edit is the empty error. */
   value?: number | null | undefined;
   defaultValue?: number | null | undefined;
   /** The commit: a step, a scrub (live: every step, release: once on release) or a committed edit. */
@@ -69,7 +69,7 @@ export function NumberField({
   const size = sizeProp ?? field?.size;
   const isDisabled = disabled ?? field?.disabled ?? false;
   const { cv, current, format, inputProps } = useNumericField({
-    value, defaultValue, onValueChange, onDraftChange, parse, formatValue, step, min, max, commitMode, mixed: value === null, reserved: readOnly,
+    value, defaultValue, onValueChange, onDraftChange, parse, formatValue, step, min, max, commitMode, mixed: value === null && props.placeholder != null, readOnly,
     disabled: isDisabled, invalid: invalid ?? field?.invalid ?? false, onKeyDown, onBlur,
   });
   const [preview, setPreview] = useState<number | null>(null);

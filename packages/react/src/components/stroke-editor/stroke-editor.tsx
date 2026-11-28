@@ -112,7 +112,7 @@ export interface StrokeEditorProps extends Omit<ComponentProps<'div'>, 'defaultV
   /** Fields whose selection values differ; each shows labels.mixed instead of a value. */
   mixed?: StrokeEditorFlags | undefined;
   /** Fields being written or held elsewhere: read-only, aria-busy, no event. */
-  reserved?: StrokeEditorFlags | undefined;
+  readOnly?: StrokeEditorFlags | undefined;
   labels: StrokeEditorLabels;
   onDraftChange?: ((draft: StrokeEditorDraft) => void) | undefined;
   /** release mode: a gesture is in progress with the previewed stroke; null when it ends or is cancelled. */
@@ -137,7 +137,7 @@ const DEFAULT_STROKE: StrokeValue = {
 };
 
 const flagged = (flags: boolean | StrokeEditorFlags | undefined, field: StrokeEditorField) => flags === true || (typeof flags === 'object' && flags[field] === true);
-const busy = (on: boolean) => (on ? { 'aria-busy': true as const, 'data-reserved': true as const } : {});
+const busy = (on: boolean) => (on ? { 'aria-busy': true as const, 'data-readonly': true as const } : {});
 
 /** The independent sides grid, mounted while the switch is on. It takes the enter decision once, at mount: a group that appears after
  *  the first paint rises, one present at the first paint does not. */
@@ -148,7 +148,7 @@ function SidesGroup({ enter, ...props }: ComponentProps<'div'> & { enter: boolea
 
 /** Edits a stroke: paint, weight, position, dash, cap and independent side widths. */
 export function StrokeEditor({
-  value, defaultValue = DEFAULT_STROKE, disabled = false, commitMode = 'live', mixed, reserved, labels, onDraftChange, onPreviewChange, onValueChange, onDetailsClick,
+  value, defaultValue = DEFAULT_STROKE, disabled = false, commitMode = 'live', mixed, readOnly, labels, onDraftChange, onPreviewChange, onValueChange, onDetailsClick,
   invalid, describedBy, limits, onFieldFocus, onFieldBlur, onFieldCommit, variant, radius, size, className, children, ...props
 }: StrokeEditorProps) {
   const contract = useFieldContract<StrokeChange, StrokeEditorField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
@@ -167,9 +167,9 @@ export function StrokeEditor({
   const preview1 = (next: StrokeValue | null) => { setPreviewing(next); onPreviewChange?.(next); };
 
   const isOff = (k: StrokeEditorField) => flagged(disabled, k);
-  const isHeld = (k: StrokeEditorField) => flagged(reserved, k);
+  const isHeld = (k: StrokeEditorField) => flagged(readOnly, k);
   const isMixed = (k: StrokeEditorField) => flagged(mixed, k);
-  /** A discrete field: reserved ones ignore the choice, the others commit through onFieldCommit first. */
+  /** A discrete field: readOnly ones ignore the choice, the others commit through onFieldCommit first. */
   const choose = <T extends string | boolean,>(k: 'position' | 'cap' | 'join' | 'independent', set: (v: T) => void) => (v: T) => { if (!isHeld(k)) contract.commit(k, { field: k, value: v } as StrokeChange, () => set(v)); };
   const disc = (k: StrokeEditorField) => ({ ...contract.attrs(k), onFocus: () => { if (!isHeld(k) && !isOff(k)) contract.focus(k); }, onBlur: () => { if (!isHeld(k) && !isOff(k)) contract.blur(k); } });
   const wrapField = (k: StrokeEditorField) => ({ ...busy(isHeld(k)), ...contract.wrapAttrs(k) });
@@ -230,7 +230,7 @@ export function StrokeEditor({
         <div data-slot="stroke-editor-paint" {...busy(colorHeld)} data-field="color" data-invalid={contract.isInvalid('color') || undefined}>
           <PaintWell
             labels={labels.color} disabled={isOff('color')} commitMode={commitMode} mixed={isMixed('color')}
-            reserved={colorHeld ? { hex: true, alpha: true, well: true, detach: true } : undefined}
+            readOnly={colorHeld ? { hex: true, alpha: true, well: true, detach: true } : undefined}
             value={stroke.color} onValueChange={color => { contract.commit('color', { field: 'color', value: color }, () => patch({ color })); }}
             invalid={contract.isInvalid('color') ? { hex: true } : undefined}
             onFieldFocus={() => contract.focus('color')} onFieldBlur={() => contract.blur('color')}

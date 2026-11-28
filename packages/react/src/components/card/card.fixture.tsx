@@ -245,9 +245,9 @@ export default defineFixture({
           </CardHeader>
           <CardBody>
             <div className="flex gap-6">
-              <Badge mono size="md" swatch="var(--cs-color-surface-inverse)">surface-inverse</Badge>
-              <Badge mono size="md" swatch="var(--cs-color-surface)">surface</Badge>
-              <Badge mono size="md">+12</Badge>
+              <Badge token size="md" swatch="var(--cs-color-surface-inverse)">surface-inverse</Badge>
+              <Badge token size="md" swatch="var(--cs-color-surface)">surface</Badge>
+              <Badge token size="md">+12</Badge>
             </div>
           </CardBody>
         </Card>

@@ -27,7 +27,7 @@ export interface AlertProps extends ComponentProps<'div'> {
    * on the icon and text only. Subtle and soft put soft buttons inside.
    */
   variant?: 'outline' | 'subtle' | 'soft' | 'ghost' | undefined;
-  /** Height, padding, type and icon: xs 32 · sm 40 · md 44 (default) · lg 48. */
+  /** Height, padding, type and icon: xs 32, sm 40, md 44 (default), lg 48. */
   size?: 'xs' | 'sm' | 'md' | 'lg' | undefined;
   /** Replaces the default tone icon. */
   icon?: ReactNode | undefined;

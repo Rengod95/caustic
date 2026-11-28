@@ -31,7 +31,7 @@ export const selectCheckVariants = cva('ml-auto inline-flex shrink-0 items-cente
  * Hover changes nothing but ghost (fill-hover), as in Input. Focus and an open
  * list keep the face and its edge and add the focus ring.
  * Invalid is the danger edge. Disabled is a colour (surface-muted fill, disabled text, subtle edge), not opacity.
- * size keeps the field heights: xs 32 · sm 36 · md 40 (default) · lg 44.
+ * size keeps the field heights: xs 32, sm 36, md 40 (default), lg 44.
  */
 export const selectTriggerVariants = cva([
   'group flex w-full min-w-0 cursor-pointer items-center gap-8 rounded-md text-left text-text outline-none transition-control',

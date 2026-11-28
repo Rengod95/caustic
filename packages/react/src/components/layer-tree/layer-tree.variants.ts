@@ -129,7 +129,7 @@ export const layerTreeLockVariants = () => layerTreeToggleVariants({ kind: 'lock
 
 /**
  * Drop line before / after a row: 2px along the edge from the text start, with an 8px ring dot at its start.
- * accent.solid, because canvas.selection is reserved for the canvas. It fades in (opacity only) when it appears.
+ * accent.solid, because canvas.selection is readOnly for the canvas. It fades in (opacity only) when it appears.
  */
 export const layerTreeDropVariants = cva(
   [

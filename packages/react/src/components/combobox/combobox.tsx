@@ -57,7 +57,7 @@ export interface ComboboxProps
   extends Omit<InputProps, 'value' | 'defaultValue' | 'onChange' | 'onValueChange' | 'children' | 'size' | 'prefix' | 'suffix' | 'variant' | 'radius' | 'shadow' | 'width'> {
   /** Face of the field, as Input and Select: outline (default, edge on the surface), solid (raised face with the edge), subtle (soft face with a 1px edge), soft (filled face), ghost (no face until hover). Unset inside a Field = the Field's variant. */
   variant?: ComboboxVariant | undefined;
-  /** Field height 32 · 36 · 40 · 44 (xs · sm · md · lg). Default md; unset inside a Field = the Field's size. */
+  /** Field height 32, 36, 40, 44 (xs, sm, md, lg). Default md; unset inside a Field = the Field's size. */
   size?: FieldSize | undefined;
   /** Corner of the field (the search Input or the popup trigger) and of the floating listbox or panel: md (default) through xl, or none, xs, sm. */
   radius?: BlockRadius | undefined;
@@ -65,8 +65,8 @@ export interface ComboboxProps
   shadow?: Shadow | undefined;
   /** inline: the search Input is the field. popup: a PickerTrigger opens a panel with the search inside. */
   mode?: 'inline' | 'popup';
-  /** Controlled chosen option value. */
-  value?: string;
+  /** Controlled chosen option value. null = a selection whose values differ (popup mode): the trigger shows mixedLabel and no option is chosen. */
+  value?: string | null;
   defaultValue?: string;
   /** Controlled text of the search input. */
   inputValue?: string;
@@ -92,8 +92,7 @@ export interface ComboboxProps
   searchLabel?: string | undefined;
   /** popup mode: aria-label of the panel; defaults to aria-label. */
   popupLabel?: string | undefined;
-  /** popup mode: the selection holds several values; the trigger shows mixedLabel and no option is chosen. */
-  mixed?: boolean | undefined;
+  /** popup mode: text of the trigger while value is null. */
   mixedLabel?: string | undefined;
   /** Defaults to a case-insensitive substring match of the label (and a text description). */
   filter?: (label: string, query: string) => boolean;
@@ -157,7 +156,7 @@ function highlight(label: string, query: string) {
 /** Chooses from a long list by typing. A search Input filters a thick-glass listbox, in place of the field (inline) or in a panel a trigger opens (popup). */
 export function Combobox({
   mode = 'inline', value, defaultValue, inputValue, defaultInputValue, open, defaultOpen, options, groups, renderOption, footer, trigger, triggerContent, triggerLabel,
-  searchLabel, popupLabel, mixed = false, mixedLabel, filter, emptyMessage, listLabel, resultsLabel, selected,
+  searchLabel, popupLabel, mixedLabel, filter, emptyMessage, listLabel, resultsLabel, selected,
   onValueChange, onInputValueChange, onOpenChange, variant: variantProp, radius, shadow, size: sizeProp, disabled, placeholder, className, children, onKeyDown, onFocus, onBlur,
   'aria-label': ariaLabel, ...props
 }: ComboboxProps) {
@@ -167,7 +166,8 @@ export function Combobox({
   const field = useFieldContext();
   const variant = variantProp ?? field?.variant;
   const size = sizeProp ?? field?.size;
-  const [val, setVal] = useControllableState<string>({ value, defaultValue: defaultValue ?? '', onChange: onValueChange });
+  const [val, setVal] = useControllableState<string>({ value: value === null ? '' : value, defaultValue: defaultValue ?? '', onChange: onValueChange });
+  const mixed = value === null;
   const [text, setText] = useControllableState<string>({ value: inputValue, defaultValue: defaultInputValue ?? '', onChange: onInputValueChange });
   // inline mode: null = automatic (open while the input is focused and has text; always while it has text when in place).
   const [manual, setManual] = useState<boolean | null>(defaultOpen ?? null);
@@ -280,7 +280,7 @@ export function Combobox({
   const listNode = (
     <div
       id={listId} role="listbox" aria-label={listLabel ?? ariaLabel} data-slot="combobox-listbox"
-      className={cn(!popup && menuSurfaceVariants({ radius }), comboboxListboxVariants({ mode, grouped }))}
+      className={cn(!popup && menuSurfaceVariants({ radius, shadow: 'none' }), comboboxListboxVariants({ mode, grouped }))}
     >
       {matches.length === 0 && emptyMessage != null
         ? <div role="option" aria-disabled="true" aria-selected="false" data-slot="combobox-empty" className={comboboxEmptyVariants({ size: size ?? 'md' })}>{emptyMessage}</div>

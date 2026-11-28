@@ -45,7 +45,7 @@ export const paintWellAlphaVariants = cva('', {
  * Bound (owner 2026-10-28, proposal A): the hex and alpha columns become one token chip row, not a field, so a bound
  * paint does not look editable: the accent chip look (accent.soft fill, a 1px accent.border edge, md radius like the
  * fields), the Badge (link icon and the token path, in the parent family) and Detach inside at its end. Disabled is
- * colour; reserved keeps the look and sets aria-busy.
+ * colour; readOnly keeps the look and sets aria-busy.
  */
 export const paintWellTokenVariants = cva([
   'col-span-2 flex h-full min-w-0 items-center gap-4 rounded-md bg-surface-muted pl-4 pr-2 inset-ring inset-ring-border',

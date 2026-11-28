@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority';
 import { fieldFaceClass, fieldHeightClass, fieldInvalidClass, fieldPadXClass } from '../../lib/field-face.ts';
 
 /**
- * The field family: the box is 32 · 36 · 40 · 44 (xs · sm · md · lg), md by default. The field
+ * The field family: the box is 32, 36, 40, 44 (xs, sm, md, lg), md by default. The field
  * takes that height, and the corner is md (the field corner, as Input). The stepper (NumberStepper) is its own component on the same family.
  *
  * Emphasis (variant), as Input:

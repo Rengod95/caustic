@@ -32,7 +32,7 @@ export interface CommittedValueOptions<T> {
   /** live (default): an unusable draft is reverted on commit. release: it stays, is marked invalid and reported. */
   commitMode?: 'live' | 'release' | undefined;
   mixed?: boolean | undefined;
-  reserved?: boolean | undefined;
+  readOnly?: boolean | undefined;
   disabled?: boolean | undefined;
   invalid?: boolean | undefined;
   onDraftChange?: ((draft: CommittedValueDraft<T>) => void) | undefined;
@@ -42,10 +42,10 @@ export interface CommittedValueOptions<T> {
  * Headless draft / commit model shared by the value fields (NumberField and its presets; Slider's field may adopt it).
  * The text is a draft while it is edited. Enter or blur commits it; Escape reverts it. In live mode an unusable draft
  * is reverted silently; in release mode it stays, marks the field invalid and is reported through onDraftChange.
- * A blank draft on a mixed field keeps the mixed value. While reserved or disabled the field raises no event.
+ * A blank draft on a mixed field keeps the mixed value. While readOnly or disabled the field raises no event.
  */
 export function useCommittedValue<T>(options: CommittedValueOptions<T>) {
-  const { parse, format, sanitize, check, normalize, commitMode = 'live', mixed = false, reserved = false, disabled = false, invalid = false, onDraftChange } = options;
+  const { parse, format, sanitize, check, normalize, commitMode = 'live', mixed = false, readOnly = false, disabled = false, invalid = false, onDraftChange } = options;
   const release = commitMode === 'release';
   const [current, setCurrent] = useControllableState<T | null>({
     value: options.value, defaultValue: options.defaultValue ?? null, onChange: v => { if (v !== null) options.onValueChange?.(v); },
@@ -66,7 +66,7 @@ export function useCommittedValue<T>(options: CommittedValueOptions<T>) {
     return { value: v, error: null };
   };
   const dirtyText = (text: string) => text !== committedText && !(mixed && text.trim() === '');
-  const inert = disabled || reserved;
+  const inert = disabled || readOnly;
 
   /** Ends the edit and reports the clean state. */
   const clear = () => { editing.current = false; setError(null); onDraftChange?.({ text: committedText, value: mixed ? null : current, error: null, dirty: false }); };
@@ -93,7 +93,7 @@ export function useCommittedValue<T>(options: CommittedValueOptions<T>) {
     setError(release ? r.error : null);
     onDraftChange?.({ text, value: r.value, error: r.error, dirty: dirtyText(text) });
   };
-  /** Enter commits, Escape reverts; nothing while reserved or disabled. */
+  /** Enter commits, Escape reverts; nothing while readOnly or disabled. */
   const keyDown = (e: KeyboardEvent<HTMLElement>) => {
     if (inert) return;
     if (e.key === 'Enter') commit(draft);

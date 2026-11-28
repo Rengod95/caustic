@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority';
 import type { Size } from '../../lib/common-props.ts';
 import { fieldDisabledClass, fieldFaceClass, fieldHeightClass, fieldInvalidClass, fieldPadXClass } from '../../lib/field-face.ts';
 
-/** Field sizes (height 32 · 36 · 40 · 44). The field family has no xl. */
+/** Field sizes (height 32, 36, 40, 44). The field family has no xl. */
 export type FieldSize = Exclude<Size, 'xl'>;
 
 

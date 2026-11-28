@@ -93,7 +93,7 @@ export interface PropertyStackProps extends Omit<ComponentProps<'section'>, 'tit
   /** live (default): the behavior before K2d. release: NumberField value model for the opacity fields. */
   commitMode?: 'live' | 'release' | undefined;
   /** true reserves the whole stack; a record keyed by item id reserves that row. */
-  reserved?: boolean | Record<string, boolean> | undefined;
+  readOnly?: boolean | Record<string, boolean> | undefined;
   labels: PropertyStackLabels;
   /** Id of the item being edited: that row is marked aria-current and drawn selected (ink inversion). */
   selected?: string | undefined;
@@ -148,7 +148,7 @@ function InlineDetail({ id, label, instant, children }: { id: string; label?: st
 
 /** A titled stack of inspector properties (paint layers or effects) built from StackRows, or the bare list when untitled. */
 export function PropertyStack({
-  kind = 'paint', title, items = [], mixed = false, disabled = false, commitMode = 'live', reserved, labels, selected, detail,
+  kind = 'paint', title, items = [], mixed = false, disabled = false, commitMode = 'live', readOnly, labels, selected, detail,
   onAdd, onStylesClick, onItemChange, onRemove, onItemOpen, onSelect, onReplaceAll,
   onMove, onDraftChange, onPreviewChange, invalid, describedBy, limits, addDisabled = false, detailMode = 'popover', openItem, defaultOpenItem = null, onOpenItemChange, summaryNote, onFieldFocus, onFieldBlur, onFieldCommit,
   variant, radius, shadow, size, className, ...props
@@ -159,8 +159,8 @@ export function PropertyStack({
   const bare = title === undefined || title === null;
   const effect = kind === 'effect';
   const mode = effect ? 'inline' : detailMode;
-  const all = reserved === true;
-  const busy = { 'aria-busy': all || undefined, 'data-reserved': all || undefined };
+  const all = readOnly === true;
+  const busy = { 'aria-busy': all || undefined, 'data-readonly': all || undefined };
   // A bare stack has no box to style: variant and size go to the rows (StackRow owns the row look).
   const rowLook = bare ? { variant, size } : {};
   // The opacity field must not be taller than its row, or the grid track grows past the row height and the lead, label and
@@ -185,7 +185,7 @@ export function PropertyStack({
         const index = present ? items.indexOf(item) : -1;
         const name = item.name ?? (typeof item.label === 'string' ? item.label : '');
         const off = flagged(disabled, item.id);
-        const held = flagged(reserved, item.id);
+        const held = flagged(readOnly, item.id);
         const opacityKey = `opacity:${item.id}`;
         const bad = invalid?.[item.id] === true || contract.isInvalid(opacityKey);
         const body = item.detail ?? detail?.(item);
@@ -210,7 +210,7 @@ export function PropertyStack({
             onAnimationEnd={e => { if (!present && e.target === e.currentTarget) exited(key); }}
             data-invalid={bad || undefined} data-field={effect ? undefined : 'opacity'}
             lead={effect ? 'icon' : 'swatch'} actions={effect ? 'always' : 'hover'}
-            title={item.label} meta={item.meta} hidden={item.hidden} disabled={off} reserved={held}
+            title={item.label} meta={item.meta} hidden={item.hidden} disabled={off} readOnly={held}
             hideLabel={say(labels.hide, name)} showLabel={say(labels.show, name)} removeLabel={say(labels.remove, name)}
             {...(onMove ? {
               moveUpLabel: say(labels.moveUp, name), moveDownLabel: say(labels.moveDown, name),

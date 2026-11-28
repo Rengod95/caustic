@@ -104,7 +104,7 @@ export interface ColorPickerProps extends Omit<ComponentProps<'div'>, 'defaultVa
   /** Parts whose selection values differ; each shows labels.mixed instead of a value. */
   mixed?: Partial<Record<'plane' | 'hue' | 'alpha' | 'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV' | 'paintType' | 'mode' | 'eyedropper' | 'swatches', boolean>> | undefined;
   /** Parts being written or held by another window. */
-  reserved?: Partial<Record<'plane' | 'hue' | 'alpha' | 'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV' | 'paintType' | 'mode' | 'eyedropper' | 'swatches', boolean>> | undefined;
+  readOnly?: Partial<Record<'plane' | 'hue' | 'alpha' | 'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV' | 'paintType' | 'mode' | 'eyedropper' | 'swatches', boolean>> | undefined;
   /** Every text and accessible name; no English default. */
   labels: ColorPickerLabels;
   onValueChange?: ((value: ColorValue) => void) | undefined;
@@ -140,7 +140,7 @@ const gestureKeys = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 
 
 const flagged = (flags: boolean | ColorPickerFieldFlags | undefined, field: ColorPickerField) => flags === true || (typeof flags === 'object' && flags[field] === true);
 /** Attributes of a control whose part is being written elsewhere. */
-const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-reserved': true } as const;
+const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } as const;
 
 interface EyeDropperApi { new (): { open: () => Promise<{ sRGBHex: string }> } }
 
@@ -159,7 +159,7 @@ function useMixedValueText(ref: RefObject<HTMLElement | null>, mixed: boolean, t
  * ColorPickerSwatches); `sections` decides which parts render.
  */
 export function ColorPicker({
-  value, defaultValue = fallback, paintType, swatches = [], mode, disabled = false, commitMode = 'live', mixed, reserved, labels,
+  value, defaultValue = fallback, paintType, swatches = [], mode, disabled = false, commitMode = 'live', mixed, readOnly, labels,
   onValueChange, onPaintTypeChange, onModeChange, onDraftChange, onPreviewChange, onClose, embedded = false, sections, invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit,
   variant, radius, shadow, size, className, onKeyDown, ...props
 }: ColorPickerProps) {
@@ -183,12 +183,12 @@ export function ColorPicker({
   const color = current ?? defaultValue;
   const shown = previewing ?? color;
   const isMixed = (f: ColorPickerField) => flagged(mixed, f) || (wholeMixed && (f === 'plane' || f === 'hex' || f === 'alpha'));
-  const isReserved = (f: ColorPickerField) => flagged(reserved, f);
+  const isReadOnly = (f: ColorPickerField) => flagged(readOnly, f);
   const isDisabled = (f: ColorPickerField) => flagged(disabled, f);
   /** The slot wrapper of a part being written elsewhere carries the busy state as well. */
-  const wrap = (f: ColorPickerField) => (isReserved(f) ? { 'aria-busy': true as const, 'data-reserved': true as const } : {});
-  /** A reserved gesture control never receives the pointer or the keys that move it. */
-  const block = (f: ColorPickerField) => (isReserved(f)
+  const wrap = (f: ColorPickerField) => (isReadOnly(f) ? { 'aria-busy': true as const, 'data-readonly': true as const } : {});
+  /** A readOnly gesture control never receives the pointer or the keys that move it. */
+  const block = (f: ColorPickerField) => (isReadOnly(f)
     ? {
         onPointerDownCapture: (e: SyntheticEvent) => e.stopPropagation(),
         onKeyDownCapture: (e: KeyboardEvent) => { if (gestureKeys.includes(e.key)) e.stopPropagation(); },
@@ -207,30 +207,30 @@ export function ColorPicker({
   const change = (field: 'plane' | 'hue' | 'alpha', next: ColorValue): ColorPickerChange => (field === 'plane' ? { field, value: { s: next.s, v: next.v } } : { field, value: field === 'hue' ? next.h : next.a });
   const commitTo = (key: string, c: ColorPickerChange, next: ColorValue) => { contract.commit(key, c, () => setCurrent(next)); };
   const step = (field: 'plane' | 'hue' | 'alpha', next: ColorValue) => {
-    if (isReserved(field)) return;
+    if (isReadOnly(field)) return;
     if (release) { setPreviewing(next); onPreviewChange?.(next); } else commitTo(field, change(field, next), next);
   };
   /** The end of a drag: one commit in release mode. */
   const finish = (field: 'plane' | 'hue' | 'alpha', next: ColorValue) => {
-    if (isReserved(field) || !release) return;
+    if (isReadOnly(field) || !release) return;
     setPreviewing(null);
     commitTo(field, change(field, next), next);
     onPreviewChange?.(null);
   };
 
   const setHex = (digits: string) => {
-    if (isReserved('hex')) return;
+    if (isReadOnly('hex')) return;
     const rgb = parseHex(digits);
     if (!rgb) return;
     const hsv = rgbToHsv(rgb);
     commitTo('hex', { field: 'hex', value: digits.toUpperCase() }, { h: hsv.s === 0 || hsv.v === 0 ? color.h : hsv.h, s: hsv.s, v: hsv.v, a: digits.length === 8 ? rgb.a / 100 : color.a });
   };
   const hexField = useHexInput({
-    value: hex, mixed: isMixed('hex'), invalid: contract.isInvalid('hex'), disabled: isDisabled('hex'), reserved: isReserved('hex'), commitMode, onValueChange: setHex,
+    value: hex, mixed: isMixed('hex'), invalid: contract.isInvalid('hex'), disabled: isDisabled('hex'), readOnly: isReadOnly('hex'), commitMode, onValueChange: setHex,
     onDraftChange: d => { contract.draft('hex', d); onDraftChange?.({ field: 'hex', text: d.text, value: d.value, error: d.error, dirty: d.dirty }); },
   });
   const pickSwatch = (id: string) => {
-    if (isReserved('swatches')) return;
+    if (isReadOnly('swatches')) return;
     const item = items.find(i => i.id === id);
     const rgb = item ? resolveCssColor(item.color, rootRef.current) : null;
     if (!rgb) return;
@@ -238,18 +238,18 @@ export function ColorPicker({
     commitTo('swatches', { field: 'swatches', value: id }, { h: hsv.s === 0 || hsv.v === 0 ? color.h : hsv.h, s: hsv.s, v: hsv.v, a: rgb.a / 100 });
   };
   const eyedrop = async () => {
-    if (isReserved('eyedropper')) return;
+    if (isReadOnly('eyedropper')) return;
     const Api = (window as unknown as { EyeDropper?: EyeDropperApi }).EyeDropper;
     if (!Api) return;
     try {
       const rgb = parseHex((await new Api().open()).sRGBHex.slice(1));
-      if (!rgb || isReserved('eyedropper')) return;
+      if (!rgb || isReadOnly('eyedropper')) return;
       const hsv = rgbToHsv(rgb);
       setCurrent({ h: hsv.s === 0 || hsv.v === 0 ? color.h : hsv.h, s: hsv.s, v: hsv.v, a: color.a });
     } catch { /* cancelled */ }
   };
   const typeKeys = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (isDisabled('paintType') || isReserved('paintType')) return;
+    if (isDisabled('paintType') || isReadOnly('paintType')) return;
     const delta = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
     if (!delta) return;
     const nodes = [...(typesRef.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]') ?? [])];
@@ -286,8 +286,8 @@ export function ColorPicker({
         <div data-slot="color-picker-tabs" className="inline-flex" {...wrap('mode')}>
           <SegmentedControl
             aria-label={labels.tabsGroup} size="xs" value={isMixed('mode') ? '' : tab} disabled={isDisabled('mode')}
-            onValueChange={v => { if (!isReserved('mode')) setTab(v as PickerMode); }}
-            {...(isReserved('mode') ? busy : {})}
+            onValueChange={v => { if (!isReadOnly('mode')) setTab(v as PickerMode); }}
+            {...(isReadOnly('mode') ? busy : {})}
           >
             <SegmentedControlItem value="custom">{labels.tabs.custom}</SegmentedControlItem>
             <SegmentedControlItem value="tokens">{labels.tabs.tokens}</SegmentedControlItem>
@@ -309,9 +309,9 @@ export function ColorPicker({
                 key={t} type="button" role="radio" data-slot="color-picker-type" data-type={t}
                 aria-checked={!typeMixed && type === t} aria-label={labels.types[t]} tabIndex={t === tabbable ? 0 : -1}
                 disabled={isDisabled('paintType')}
-                onClick={() => { if (!isReserved('paintType')) contract.commit('paintType', { field: 'paintType', value: t }, () => setType(t)); }}
+                onClick={() => { if (!isReadOnly('paintType')) contract.commit('paintType', { field: 'paintType', value: t }, () => setType(t)); }}
                 className={colorPickerTypeVariants()}
-                {...(isReserved('paintType') ? busy : {})}
+                {...(isReadOnly('paintType') ? busy : {})}
               >
                 {t === 'image' ? <ImageIcon aria-hidden /> : <span data-slot="color-picker-glyph" aria-hidden className={colorPickerGlyphVariants({ kind: t })} />}
               </button>
@@ -334,7 +334,7 @@ export function ColorPicker({
               {withDropper && <div data-slot="color-picker-eyedropper" className="inline-flex" {...wrap('eyedropper')}>
                 <IconButton
                   label={labels.eyedropper} size="sm" disabled={!canPick || isDisabled('eyedropper')} data-mixed={isMixed('eyedropper') || undefined}
-                  onClick={eyedrop} {...(isReserved('eyedropper') ? busy : {})}
+                  onClick={eyedrop} {...(isReadOnly('eyedropper') ? busy : {})}
                 >
                   <Pipette />
                 </IconButton>
@@ -369,15 +369,15 @@ export function ColorPicker({
                   placeholder={isMixed('hex') ? labels.mixed : undefined}
                   aria-describedby={contract.describedBy('hex')} data-field="hex" data-dirty={contract.isDirty('hex') || undefined}
                   {...hexField.inputProps}
-                  onFocus={() => { if (!isReserved('hex') && !isDisabled('hex')) contract.focus('hex'); }}
-                  onBlur={() => { hexField.inputProps.onBlur(); if (!isReserved('hex') && !isDisabled('hex')) contract.blur('hex'); }}
+                  onFocus={() => { if (!isReadOnly('hex') && !isDisabled('hex')) contract.focus('hex'); }}
+                  onBlur={() => { hexField.inputProps.onBlur(); if (!isReadOnly('hex') && !isDisabled('hex')) contract.blur('hex'); }}
                 />
               </div>
               <div data-slot="color-picker-alpha-field" className="w-picker-alpha-w" {...wrap('alpha')} {...contract.wrapAttrs('alphaField')}>
                 <NumberField
                   aria-label={labels.alphaField} suffix="%" min={0} max={100} value={isMixed('alpha') ? null : alphaPct} placeholder={labels.mixed}
-                  disabled={isDisabled('alpha')} readOnly={isReserved('alpha')} commitMode={commitMode}
-                  {...contract.inputProps('alphaField', isReserved('alpha') || isDisabled('alpha'))}
+                  disabled={isDisabled('alpha')} readOnly={isReadOnly('alpha')} commitMode={commitMode}
+                  {...contract.inputProps('alphaField', isReadOnly('alpha') || isDisabled('alpha'))}
                   onValueChange={a => { commitTo('alphaField', { field: 'alphaField', value: a }, { ...color, a: a / 100 }); }}
                   onDraftChange={d => { contract.draft('alphaField', d); onDraftChange?.({ field: 'alphaField', text: d.text, value: d.value, error: d.error, dirty: d.dirty }); }}
                   onPreviewChange={a => { const next = a === null ? null : { ...color, a: a / 100 }; setPreviewing(next); onPreviewChange?.(next); }}
@@ -394,8 +394,8 @@ export function ColorPicker({
                   <div key={key} className="min-w-0" {...contract.wrapAttrs(key)}>
                     <NumberField
                       aria-label={name} label={letter} suffix={unit} min={0} max={max} value={wholeMixed ? null : Math.round(current)} placeholder={labels.mixed}
-                      disabled={isDisabled('plane')} readOnly={isReserved('plane')} commitMode={commitMode}
-                      {...contract.inputProps(key, isReserved('plane') || isDisabled('plane'))}
+                      disabled={isDisabled('plane')} readOnly={isReadOnly('plane')} commitMode={commitMode}
+                      {...contract.inputProps(key, isReadOnly('plane') || isDisabled('plane'))}
                       onValueChange={n => { commitTo(key, { field: key, value: n }, build(n)); }}
                       onDraftChange={d => { contract.draft(key, d); onDraftChange?.({ field: key, text: d.text, value: d.value, error: d.error, dirty: d.dirty }); }}
                       onPreviewChange={n => { const next = n === null ? null : build(n); setPreviewing(next); onPreviewChange?.(next); }}
@@ -411,8 +411,8 @@ export function ColorPicker({
               <div data-slot="color-picker-add" className="inline-flex">
                 <IconButton
                   label={labels.addSwatch} size="xs" disabled={isDisabled('swatches')}
-                  onClick={() => { if (!isReserved('swatches')) setAdded(a => [...a, { id: `added-${a.length + 1}`, color: opaque, label: opaque }]); }}
-                  {...(isReserved('swatches') ? busy : {})}
+                  onClick={() => { if (!isReadOnly('swatches')) setAdded(a => [...a, { id: `added-${a.length + 1}`, color: opaque, label: opaque }]); }}
+                  {...(isReadOnly('swatches') ? busy : {})}
                 >
                   <Plus />
                 </IconButton>

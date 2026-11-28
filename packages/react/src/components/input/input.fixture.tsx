@@ -35,7 +35,7 @@ export default defineFixture({
       <div className={col}>
         <Field label="Email"><Input type="email" defaultValue="mina@example.com" prefix={<Mail className="size-icon-sm" />} /></Field>
         <Field label="Custom domain"><Input addons prefix="https://" suffix=".co" defaultValue="design-team" /></Field>
-        <Field label="Password" success="Strong · 10 characters">
+        <Field label="Password" success="Strong, 10 characters">
           <Input type="password" defaultValue="lagoon-205" prefix={<Lock className="size-icon-sm" />} suffix={<IconButton label="Show password" size="xs"><Eye /></IconButton>} />
         </Field>
         <Field label="Search">

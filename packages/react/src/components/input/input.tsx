@@ -8,8 +8,10 @@ import { IconEmphasisProvider } from '../../icons/index.ts';
 /** Field emphasis (2.0): outline (default), solid (raised face with the edge), subtle (soft with a 1px edge), soft, or ghost (no face until hover). Inside a Field the Field's variant is the default. */
 export type InputVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
 
-export interface InputProps extends Omit<ComponentProps<'input'>, 'size' | 'prefix'> {
-  /** Field height 32 · 36 · 40 · 44 (xs · sm · md · lg). */
+export interface InputProps extends Omit<ComponentProps<'input'>, 'size' | 'prefix' | 'value'> {
+  /** The text. null is a mixed or empty value: the field is blank and shows its placeholder. */
+  value?: string | number | readonly string[] | null | undefined;
+  /** Field height 32, 36, 40, 44 (xs, sm, md, lg). */
   size?: FieldSize;
   /** Field emphasis: outline (default), solid, subtle, soft, or ghost. Unset inside a Field = the Field's variant. */
   variant?: InputVariant;
@@ -26,7 +28,7 @@ export interface InputProps extends Omit<ComponentProps<'input'>, 'size' | 'pref
   containerClassName?: string;
 }
 
-export function Input({ size: sizeProp, variant: variantProp, prefix, suffix, addons = false, invalid, disabled, readOnly, id, onChange, onValueChange, className, containerClassName, ...props }: InputProps) {
+export function Input({ size: sizeProp, variant: variantProp, prefix, suffix, addons = false, invalid, disabled, readOnly, id, value, onChange, onValueChange, className, containerClassName, ...props }: InputProps) {
   const field = useFieldContext();
   const variant = variantProp ?? field?.variant;
   const size = sizeProp ?? field?.size;
@@ -56,6 +58,7 @@ export function Input({ size: sizeProp, variant: variantProp, prefix, suffix, ad
         aria-required={field?.required || undefined}
         disabled={isDisabled}
         readOnly={readOnly}
+        {...(value === undefined ? {} : { value: value ?? '' })}
         className={cn('h-full w-full min-w-0 flex-1 border-0 bg-transparent px-2 text-text outline-none placeholder:text-text-tertiary in-data-[readonly]:not-disabled:text-text-secondary disabled:text-text-disabled disabled:placeholder:text-text-disabled', addons && 'px-12', className)}
         onChange={e => { onChange?.(e); onValueChange?.(e.target.value); }}
         {...props}

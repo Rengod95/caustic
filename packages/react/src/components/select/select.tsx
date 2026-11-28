@@ -15,7 +15,7 @@ import { useFieldContext } from '../field/field-context.ts';
 import { PickerTrigger, PickerTriggerChevron } from '../picker-trigger/picker-trigger.tsx';
 import { selectCheckVariants, selectOptionVariants, selectTriggerVariants } from './select.variants.ts';
 
-/** The field-family sizes: trigger heights xs 32 · sm 36 · md 40 · lg 44 (the control xl is not a field size). */
+/** The field-family sizes: trigger heights xs 32, sm 36, md 40, lg 44 (the control xl is not a field size). */
 type SelectSize = Exclude<Size, 'xl'>;
 type SelectVariant = Variant;
 interface SelectContextValue { inline: boolean; value: string; choose: (value: string) => void; size: SelectSize | undefined; reduced: boolean }
@@ -34,9 +34,10 @@ export interface SelectOptionProps extends Omit<ComponentProps<'div'>, 'children
 export interface SelectProps extends Omit<ComponentProps<'button'>, 'value' | 'defaultValue' | 'onChange' | 'placeholder' | 'name' | 'children'> {
   /** Field face, as in Input: outline (default), solid, subtle, soft or ghost. Unset inside a Field = the Field's variant. */
   variant?: SelectVariant | undefined;
-  /** Trigger height: xs 32 · sm 36 · md 40 (default) · lg 44. */
+  /** Trigger height: xs 32, sm 36, md 40 (default), lg 44. */
   size?: SelectSize | undefined;
-  value?: string;
+  /** The chosen option value. null = no selection: the trigger shows the placeholder. */
+  value?: string | null;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   open?: boolean;
@@ -104,7 +105,7 @@ function InlineListbox({ children, ...props }: Omit<ComponentProps<'div'>, 'onDr
 
 /** Chooses one value from a short list. The listbox is the Menu surface with role="option" items. */
 export function Select({ value, defaultValue, onValueChange, open, defaultOpen, onOpenChange, placeholder, disabled, invalid, name, inline = false, selected: _selected, listboxClassName, variant, size: sizeProp, className, children, ...props }: SelectProps) {
-  const [val, setVal] = useControllableState<string>({ value, defaultValue: defaultValue ?? '', onChange: onValueChange });
+  const [val, setVal] = useControllableState<string>({ value: value === null ? '' : value, defaultValue: defaultValue ?? '', onChange: onValueChange });
   const [isOpen, setOpen] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen ?? false, onChange: onOpenChange });
   const reduced = useMotionReduced();
   const triggerRef = useRef<HTMLButtonElement>(null);

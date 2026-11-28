@@ -78,7 +78,7 @@ export interface PositionSizeProps extends Omit<ComponentProps<'div'>, 'defaultV
   /** Fields whose selection values differ; each shows labels.mixed instead of a value. */
   mixed?: PositionSizeFieldFlags | undefined;
   /** Fields being written or held by another window. */
-  reserved?: PositionSizeFieldFlags | undefined;
+  readOnly?: PositionSizeFieldFlags | undefined;
   /** Every text and accessible name; no English default. */
   labels: PositionSizeLabels;
   /** A numeric field text changed. */
@@ -107,12 +107,12 @@ const EMPTY: Geometry = { x: null, y: null, width: null, height: null, rotation:
 
 const flagged = (flags: boolean | PositionSizeFieldFlags | undefined, field: PositionSizeField) => flags === true || (typeof flags === 'object' && flags[field] === true);
 /** Attributes of a toggle or button whose field is being written elsewhere. */
-const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-reserved': true } as const;
+const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } as const;
 
 /** Geometry block of the inspector: X Y and rotation, W H with sizing modes and aspect lock, then flips and constraints. */
 export function PositionSize({
   value, defaultValue = EMPTY, onValueChange, widthMode = 'fixed', heightMode = 'fixed', onModeChange, onModeOpen,
-  lockRatio, onLockChange, flipX, flipY, onFlipChange, onConstraintsClick, disabled = false, commitMode = 'live', mixed, reserved, labels,
+  lockRatio, onLockChange, flipX, flipY, onFlipChange, onConstraintsClick, disabled = false, commitMode = 'live', mixed, readOnly, labels,
   onDraftChange, onPreviewChange, invalid, describedBy, limits, sizingModes, modeControl = 'pill', derivedReadOnly = true, onFieldFocus, onFieldBlur, onFieldCommit,
   className, children, ...props
 }: PositionSizeProps) {
@@ -133,14 +133,14 @@ export function PositionSize({
     }
     return next;
   };
-  const field = (key: PositionSizeDraftField, readOnly = false) => ({
+  const field = (key: PositionSizeDraftField, fixed = false) => ({
     value: geo[key] === null || flagged(mixed, key) ? null : shown[key],
     placeholder: labels.mixed,
     disabled: flagged(disabled, key),
-    readOnly: readOnly || flagged(reserved, key),
+    readOnly: fixed || flagged(readOnly, key),
     commitMode,
     ...limits?.[key],
-    ...contract.inputProps(key, flagged(reserved, key) || flagged(disabled, key)),
+    ...contract.inputProps(key, flagged(readOnly, key) || flagged(disabled, key)),
     onValueChange: (n: number) => { contract.commit(key, { field: key, value: n }, () => setGeo(build(key, n))); },
     onDraftChange: (d: NumberFieldDraft) => { contract.draft(key, d); onDraftChange?.({ ...d, field: key }); },
     onPreviewChange: (n: number | null) => { const next = n === null ? null : build(key, n); setPreviewing(next); onPreviewChange?.(next); },
@@ -155,7 +155,7 @@ export function PositionSize({
     const fixedIcon = axis === 'width' ? <MoveHorizontal /> : <MoveVertical />;
     const pick = (next: SizingMode) => () => { contract.commit(key, { field: key, value: next }, () => onModeChange?.({ axis, mode: next })); };
     const sizing = axis === 'width' ? labels.widthSizing : labels.heightSizing;
-    const isReserved = flagged(reserved, key);
+    const isReadOnly = flagged(readOnly, key);
     const shownMode = isMixed ? 'mixed' : m === 'fill' ? 'fill' : 'hug';
     const pill = (
       <button
@@ -166,8 +166,8 @@ export function PositionSize({
         aria-haspopup="menu"
         disabled={flagged(disabled, key)}
         className={positionSizeMode({ mode: shownMode })}
-        onClick={() => { if (!isReserved) onModeOpen?.(axis); }}
-        {...(isReserved ? busy : {})}
+        onClick={() => { if (!isReadOnly) onModeOpen?.(axis); }}
+        {...(isReadOnly ? busy : {})}
       >
         {shownMode === 'fill' ? <Maximize2 data-slot="position-size-mode-icon" aria-hidden className="size-icon-xs" /> : null}
         {shownMode === 'hug' ? <Minimize2 data-slot="position-size-mode-icon" aria-hidden className="size-icon-xs" /> : null}
@@ -175,7 +175,7 @@ export function PositionSize({
         <ChevronDown data-slot="position-size-mode-chevron" aria-hidden className="size-chevron-xs" />
       </button>
     );
-    if (isReserved) return pill;
+    if (isReadOnly) return pill;
     return (
       <Menu trigger={pill} aria-label={labels[axis]} align="end">
         {offers('fixed') && <MenuItem icon={fixedIcon} end={<span className="tabular-nums">{geo[axis]}</span>} onSelect={pick('fixed')}>{labels.mode.fixed}</MenuItem>}
@@ -193,7 +193,7 @@ export function PositionSize({
     const sizing = axis === 'width' ? labels.widthSizing : labels.heightSizing;
     const allowed = sizingModes?.[axis] ?? ['fixed', 'hug', 'fill'];
     const options = (['fixed', 'hug', 'fill'] as SizingMode[]).filter(x => x === m || allowed.includes(x));
-    const isReserved = flagged(reserved, key);
+    const isReadOnly = flagged(readOnly, key);
     return (
       <Select
         data-slot="position-size-mode"
@@ -202,9 +202,9 @@ export function PositionSize({
         value={isMixed || m === null ? '' : m}
         placeholder={labels.mixed}
         disabled={flagged(disabled, key) || options.length < 2}
-        onValueChange={next => { if (!isReserved) contract.commit(key, { field: key, value: next as SizingMode }, () => onModeChange?.({ axis, mode: next as SizingMode })); }}
+        onValueChange={next => { if (!isReadOnly) contract.commit(key, { field: key, value: next as SizingMode }, () => onModeChange?.({ axis, mode: next as SizingMode })); }}
         {...contract.attrs(key)}
-        {...(isReserved ? busy : {})}
+        {...(isReadOnly ? busy : {})}
       >
         {options.map(option => <SelectOption key={option} value={option}>{labels.mode[option]}</SelectOption>)}
       </Select>
@@ -213,16 +213,16 @@ export function PositionSize({
 
   const toggle = (name: 'lockRatio' | 'flipX' | 'flipY', state: boolean | null) => ({
     ...contract.attrs(name),
-    onFocus: () => { if (!flagged(reserved, name) && !flagged(disabled, name)) contract.focus(name); },
-    onBlur: () => { if (!flagged(reserved, name) && !flagged(disabled, name)) contract.blur(name); },
+    onFocus: () => { if (!flagged(readOnly, name) && !flagged(disabled, name)) contract.focus(name); },
+    onBlur: () => { if (!flagged(readOnly, name) && !flagged(disabled, name)) contract.blur(name); },
     pressed: state === true,
     disabled: flagged(disabled, name),
     ...(flagged(mixed, name) || state === null ? { 'aria-pressed': 'mixed' as const } : {}),
-    ...(flagged(reserved, name) ? busy : {}),
+    ...(flagged(readOnly, name) ? busy : {}),
   });
   /** The slot wrapper of a field being written elsewhere carries the busy state as well. */
-  const wrap = (name: PositionSizeDraftField) => ({ ...contract.wrapAttrs(name), ...(flagged(reserved, name) ? { 'aria-busy': true as const, 'data-reserved': true as const } : {}) });
-  const guard = (name: 'lockRatio' | 'flipX' | 'flipY', set: (on: boolean) => void) => (on: boolean) => { if (!flagged(reserved, name)) contract.commit(name, { field: name, value: on }, () => set(on)); };
+  const wrap = (name: PositionSizeDraftField) => ({ ...contract.wrapAttrs(name), ...(flagged(readOnly, name) ? { 'aria-busy': true as const, 'data-readonly': true as const } : {}) });
+  const guard = (name: 'lockRatio' | 'flipX' | 'flipY', set: (on: boolean) => void) => (on: boolean) => { if (!flagged(readOnly, name)) contract.commit(name, { field: name, value: on }, () => set(on)); };
 
   return (
     <div data-slot="position-size" aria-disabled={disabled === true || undefined} className={cn(positionSizeVariants(), className)} {...props}>
@@ -247,8 +247,8 @@ export function PositionSize({
           label={labels.constraints}
           disabled={flagged(disabled, 'constraints')}
           data-mixed={flagged(mixed, 'constraints') || undefined}
-          onClick={() => { if (!flagged(reserved, 'constraints')) onConstraintsClick?.(); }}
-          {...(flagged(reserved, 'constraints') ? busy : {})}
+          onClick={() => { if (!flagged(readOnly, 'constraints')) onConstraintsClick?.(); }}
+          {...(flagged(readOnly, 'constraints') ? busy : {})}
         >
           <SlidersHorizontal />
         </IconButton>

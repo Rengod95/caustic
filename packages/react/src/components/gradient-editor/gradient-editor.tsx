@@ -98,7 +98,7 @@ export interface GradientEditorProps extends Omit<ComponentProps<'div'>, 'defaul
   /** Fields whose selection values differ; each shows labels.mixed instead of a value. */
   mixed?: Partial<Record<'type' | 'start' | 'end' | 'angle' | 'stopPosition' | 'stopColor' | 'stops' | 'startX' | 'startY' | 'endX' | 'endY', boolean>> | undefined;
   /** Fields being written or held by another window. */
-  reserved?: Partial<Record<'type' | 'start' | 'end' | 'angle' | 'stopPosition' | 'stopColor' | 'stops' | 'startX' | 'startY' | 'endX' | 'endY', boolean>> | undefined;
+  readOnly?: Partial<Record<'type' | 'start' | 'end' | 'angle' | 'stopPosition' | 'stopColor' | 'stops' | 'startX' | 'startY' | 'endX' | 'endY', boolean>> | undefined;
   /** Every text and accessible name; no English default. */
   labels: GradientEditorLabels;
   onValueChange?: ((value: GradientEditorValue) => void) | undefined;
@@ -138,7 +138,7 @@ const hatch = 'repeating-linear-gradient(135deg, var(--cs-color-fill-selected) 0
 
 const flagged = (flags: boolean | GradientEditorFieldFlags | undefined, field: GradientEditorField) => flags === true || (typeof flags === 'object' && flags[field] === true);
 /** Attributes of a control whose field is being written elsewhere. */
-const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-reserved': true } as const;
+const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } as const;
 
 interface StopHexFieldProps {
   variant: Exclude<Variant, 'subtle'>;
@@ -147,7 +147,7 @@ interface StopHexFieldProps {
   color: string;
   mixed: boolean;
   disabled: boolean;
-  reserved: boolean;
+  readOnly: boolean;
   invalid: boolean;
   dirty: boolean;
   describedBy: string | undefined;
@@ -159,9 +159,9 @@ interface StopHexFieldProps {
 }
 
 /** The colour of a stop: its hex digits behind a "#", or the bound token's path (read-only) when the colour is a token. */
-function StopHexField({ variant, label, placeholder, color, mixed, disabled, reserved, invalid, dirty, describedBy, commitMode, onFocus, onBlur, onValueChange, onDraftChange }: StopHexFieldProps) {
+function StopHexField({ variant, label, placeholder, color, mixed, disabled, readOnly, invalid, dirty, describedBy, commitMode, onFocus, onBlur, onValueChange, onDraftChange }: StopHexFieldProps) {
   const bound = !isHexColor(color);
-  const field = useHexInput({ value: bound ? undefined : color.slice(1).toUpperCase(), mixed, invalid, disabled, reserved, commitMode, onValueChange, onDraftChange });
+  const field = useHexInput({ value: bound ? undefined : color.slice(1).toUpperCase(), mixed, invalid, disabled, readOnly, commitMode, onValueChange, onDraftChange });
   if (bound) return <Input aria-label={label} variant={variant} size="xs" prefix={<Link2 />} readOnly disabled={disabled} value={color} data-field="stopColor" aria-describedby={describedBy} onFocus={onFocus} onBlur={onBlur} />;
   return (
     <Input
@@ -204,7 +204,7 @@ function stopIdsFor(prev: StopKeys, stops: GradientStopData[], mint: () => numbe
  * The strip is its part GradientEditor.Strip (also exported as GradientEditorStrip).
  */
 export function GradientEditor({
-  value, defaultValue = defaultGradient, selected, defaultSelected = 1, disabled = false, commitMode = 'live', mixed, reserved, labels,
+  value, defaultValue = defaultGradient, selected, defaultSelected = 1, disabled = false, commitMode = 'live', mixed, readOnly, labels,
   onValueChange, onSelectedChange, onDraftChange, onPreviewChange, invalid, describedBy, limits, showTypeSwitch = true, reorderStops = true, onFieldFocus, onFieldBlur, onFieldCommit,
   variant = 'outline', size, className, children, ...props
 }: GradientEditorProps) {
@@ -241,23 +241,23 @@ export function GradientEditor({
   const rowsRef = useRef<HTMLDivElement>(null);
   useFlip(rowsRef, '[data-slot="gradient-editor-row"]', 'stopId');
   const { entries: stopRows, exited } = usePresence(stops.map((stop, index) => ({ id: ids[index]!, stop, index })), r => String(r.id));
-  const isReserved = (f: GradientEditorField) => flagged(reserved, f);
+  const isReadOnly = (f: GradientEditorField) => flagged(readOnly, f);
   const isMixed = (f: GradientEditorField) => flagged(mixed, f);
   const isDisabled = (f: GradientEditorField) => flagged(disabled, f);
   /** The slot wrapper of a field being written elsewhere carries the busy state as well. */
-  const wrap = (f: GradientEditorField) => (isReserved(f) ? { 'aria-busy': true as const, 'data-reserved': true as const } : {});
-  /** The wrapper of a typed or chosen field: the reserved state plus the field contract attributes. */
+  const wrap = (f: GradientEditorField) => (isReadOnly(f) ? { 'aria-busy': true as const, 'data-readonly': true as const } : {});
+  /** The wrapper of a typed or chosen field: the readOnly state plus the field contract attributes. */
   const fwrap = (f: GradientEditorField, key: string = f) => ({ ...wrap(f), ...contract.wrapAttrs(key) });
   const fkey = (name: string, index?: number) => (index === undefined ? name : `${name}:${index}`);
   const neighbors = (i: number) => (reorderStops ? {} : { min: stops[i - 1]?.position ?? 0, max: stops[i + 1]?.position ?? 100 });
-  /** A reserved gesture control never receives the pointer or the keys that move it. */
-  const block = (f: GradientEditorField) => (isReserved(f)
+  /** A readOnly gesture control never receives the pointer or the keys that move it. */
+  const block = (f: GradientEditorField) => (isReadOnly(f)
     ? {
         onPointerDownCapture: (e: SyntheticEvent) => e.stopPropagation(),
         onKeyDownCapture: (e: KeyboardEvent) => { if (gestureKeys.includes(e.key)) e.stopPropagation(); },
       }
     : {});
-  const inert = (f: GradientEditorField) => isDisabled(f) || isReserved(f);
+  const inert = (f: GradientEditorField) => isDisabled(f) || isReadOnly(f);
 
   const angle = axisAngle(start, end, box);
   const angleInt = wrapAngle(angle);
@@ -380,12 +380,12 @@ export function GradientEditor({
   };
   const pointWith = (key: 'start' | 'end', axis: 'x' | 'y', v: number): GradientEditorValue => ({ ...shown, [key]: { ...(key === 'start' ? start : end), [axis]: clamp(v, 0, 100) } });
 
-  /** The props every numeric field shares: value model, mixed, reserved and the draft report. */
+  /** The props every numeric field shares: value model, mixed, readOnly and the draft report. */
   const numeric = (name: GradientEditorField, draft: GradientEditorDraft['field'], index?: number) => ({
-    placeholder: labels.mixed, disabled: isDisabled(name), readOnly: isReserved(name), commitMode,
+    placeholder: labels.mixed, disabled: isDisabled(name), readOnly: isReadOnly(name), commitMode,
     ...(draft === 'stopPosition' && index !== undefined ? neighbors(index) : {}),
     ...(draft in { angle: 1, stopPosition: 1, startX: 1, startY: 1, endX: 1, endY: 1 } ? limits?.[draft as 'angle'] : {}),
-    ...contract.inputProps(fkey(name, index), isReserved(name) || isDisabled(name)),
+    ...contract.inputProps(fkey(name, index), isReadOnly(name) || isDisabled(name)),
     onDraftChange: (d: NumberFieldDraft) => { contract.draft(fkey(name, index), d); onDraftChange?.({ ...d, field: draft, ...(index === undefined ? {} : { index }) }); },
   });
 
@@ -393,7 +393,7 @@ export function GradientEditor({
   const stripBlock = (e: SyntheticEvent) => {
     stripDown.current = true;
     const onStop = (e.target as HTMLElement).closest('[data-slot="gradient-editor-strip-stop"]') !== null;
-    if (isReserved('stopPosition') || (!onStop && inert('stops'))) e.stopPropagation();
+    if (isReadOnly('stopPosition') || (!onStop && inert('stops'))) e.stopPropagation();
   };
   const stripUp = () => { stripDown.current = false; finish(); };
   const stripStops = (next: GradientStopData[]) => {
@@ -432,7 +432,7 @@ export function GradientEditor({
             aria-valuetext={startMixed ? labels.mixed : labels.handleValueText(Math.round(start.x), Math.round(start.y))}
             onPointerDown={handleDown('start')} onPointerMove={handleMove('start')} onPointerUp={handleUp} onPointerCancel={handleCancel} onKeyDown={handleKey('start')}
             data-on-stop={startOnStop || undefined} className={gradientHandleVariants({ end: false, mixed: startMixed })} style={vars(start)}
-            {...(isReserved('start') ? busy : {})}
+            {...(isReadOnly('start') ? busy : {})}
           />
           <button
             type="button" role="slider" data-slot="gradient-editor-handle-end" data-disabled={isDisabled('end') || undefined} data-mixed={endMixed || undefined}
@@ -440,7 +440,7 @@ export function GradientEditor({
             aria-valuetext={endMixed ? labels.mixed : labels.handleValueText(Math.round(end.x), Math.round(end.y))}
             onPointerDown={handleDown('end')} onPointerMove={handleMove('end')} onPointerUp={handleUp} onPointerCancel={handleCancel} onKeyDown={handleKey('end')}
             data-on-stop={endOnStop || undefined} className={gradientHandleVariants({ end: true, mixed: endMixed })} style={vars(end)}
-            {...(isReserved('end') ? busy : {})}
+            {...(isReadOnly('end') ? busy : {})}
           />
           <span
             data-slot="gradient-editor-readout" aria-hidden className={gradientReadoutVariants()}
@@ -452,7 +452,7 @@ export function GradientEditor({
         <GradientEditorStrip
           data-mixed={stopsMixed || undefined} className={gradientStripSlotVariants()} {...wrap('stopPosition')}
           onPointerDownCapture={stripBlock} onPointerUp={stripUp} onPointerCancel={stripUp}
-          onKeyDownCapture={e => { if (isReserved('stopPosition') && gestureKeys.includes(e.key)) e.stopPropagation(); }}
+          onKeyDownCapture={e => { if (isReadOnly('stopPosition') && gestureKeys.includes(e.key)) e.stopPropagation(); }}
           stopLabel={labels.stop} stops={stopsMixed ? [] : stops} selected={sel} disabled={isDisabled('stopPosition')}
           onStopsChange={stripStops} onSelectedChange={select}
         />
@@ -461,10 +461,10 @@ export function GradientEditor({
             <div data-slot="gradient-editor-type" className="inline-flex" {...fwrap('type')}>
               <SegmentedControl
                 aria-label={labels.typesGroup} size="xs" value={isMixed('type') ? '' : type} disabled={isDisabled('type')}
-                onValueChange={t => { if (!isReserved('type')) commit({ ...shown, type: t as GradientEditorType }, 'type', { field: 'type', value: t as GradientEditorType }); }}
+                onValueChange={t => { if (!isReadOnly('type')) commit({ ...shown, type: t as GradientEditorType }, 'type', { field: 'type', value: t as GradientEditorType }); }}
                 onFocus={() => { if (!inert('type')) contract.focus('type'); }}
                 onBlur={() => { if (!inert('type')) contract.blur('type'); }}
-                {...(isReserved('type') ? busy : {})}
+                {...(isReadOnly('type') ? busy : {})}
               >
                 {types.map(t => <SegmentedControlItem key={t} value={t}>{labels.types[t]}</SegmentedControlItem>)}
                 {labels.types.diamond !== undefined && type === 'diamond' ? <SegmentedControlItem value="diamond">{labels.types.diamond}</SegmentedControlItem> : null}
@@ -490,7 +490,7 @@ export function GradientEditor({
             <div data-slot="gradient-editor-rotate" className="inline-flex" {...wrap('angle')}>
               <IconButton
                 label={labels.rotate} size="xs" disabled={isDisabled('angle')}
-                onClick={() => { if (!isReserved('angle')) commit(rotated(angleInt + 90), 'angle', { field: 'angle', value: wrapAngle(angleInt + 90) }); }} {...(isReserved('angle') ? busy : {})}
+                onClick={() => { if (!isReadOnly('angle')) commit(rotated(angleInt + 90), 'angle', { field: 'angle', value: wrapAngle(angleInt + 90) }); }} {...(isReadOnly('angle') ? busy : {})}
               >
                 <RotateCw />
               </IconButton>
@@ -498,7 +498,7 @@ export function GradientEditor({
             <div data-slot="gradient-editor-flip" className="inline-flex" {...wrap('start')}>
               <IconButton
                 label={labels.flip} size="xs" disabled={isDisabled('start') || isDisabled('end')}
-                onClick={() => { if (!isReserved('start') && !isReserved('end')) commit({ ...shown, start: end, end: start }, 'start', { field: 'start', value: end }); }} {...(isReserved('start') || isReserved('end') ? busy : {})}
+                onClick={() => { if (!isReadOnly('start') && !isReadOnly('end')) commit({ ...shown, start: end, end: start }, 'start', { field: 'start', value: end }); }} {...(isReadOnly('start') || isReadOnly('end') ? busy : {})}
               >
                 <FlipHorizontal2 />
               </IconButton>
@@ -510,7 +510,7 @@ export function GradientEditor({
         <div data-slot="gradient-editor-stops-head" className="flex items-center justify-between gap-8 pb-4">
           <span data-slot="gradient-editor-stops-title" className={gradientSectionTitleVariants()}>{labels.stops}</span>
           <div data-slot="gradient-editor-add" className="inline-flex" {...wrap('stops')}>
-            <IconButton label={labels.add} size="xs" disabled={isDisabled('stops')} onClick={addStop} {...(isReserved('stops') ? busy : {})}><Plus /></IconButton>
+            <IconButton label={labels.add} size="xs" disabled={isDisabled('stops')} onClick={addStop} {...(isReadOnly('stops') ? busy : {})}><Plus /></IconButton>
           </div>
         </div>
         <div ref={rowsRef} data-slot="gradient-editor-rows" className="grid gap-4" {...wrap('stops')}>
@@ -542,7 +542,7 @@ export function GradientEditor({
               </div>
               <div data-slot="gradient-editor-row-hex" className="min-w-0" {...fwrap('stopColor', fkey('stopColor', i))}>
                 <StopHexField
-                  variant={variant} label={labels.color} placeholder={isMixed('stopColor') ? labels.mixed : undefined} disabled={isDisabled('stopColor')} reserved={isReserved('stopColor')} commitMode={commitMode}
+                  variant={variant} label={labels.color} placeholder={isMixed('stopColor') ? labels.mixed : undefined} disabled={isDisabled('stopColor')} readOnly={isReadOnly('stopColor')} commitMode={commitMode}
                   mixed={isMixed('stopColor')} invalid={contract.isInvalid(fkey('stopColor', i))} describedBy={contract.describedBy(fkey('stopColor', i))}
                   dirty={contract.isDirty(fkey('stopColor', i))}
                   onFocus={() => { select(i); if (!inert('stopColor')) contract.focus(fkey('stopColor', i)); }}
@@ -555,7 +555,7 @@ export function GradientEditor({
               <div data-slot="gradient-editor-row-remove" className="inline-flex" {...wrap('stops')}>
                 <IconButton
                   label={labels.remove} size="xs" disabled={isDisabled('stops') || stops.length <= 2}
-                  onClick={e => { e.stopPropagation(); removeStop(i); }} {...(isReserved('stops') ? busy : {})}
+                  onClick={e => { e.stopPropagation(); removeStop(i); }} {...(isReadOnly('stops') ? busy : {})}
                 >
                   <Minus />
                 </IconButton>

@@ -11,7 +11,7 @@ import {
   tagInputVariants, type TagInputVariant,
 } from './tag-input.variants.ts';
 
-/** The field sizes of the field family: height 32 · 36 · 40 · 44. */
+/** The field sizes of the field family: height 32, 36, 40, 44. */
 export type TagInputSize = 'xs' | 'sm' | 'md' | 'lg';
 
 export interface TagInputProps extends Omit<ComponentProps<'input'>, 'value' | 'defaultValue' | 'onChange' | 'size' | 'type'> {
@@ -34,7 +34,7 @@ export interface TagInputProps extends Omit<ComponentProps<'input'>, 'value' | '
   radius?: Radius;
   /** Space between the tags: auto (4) or a gap token. */
   gap?: Gap;
-  /** Field height: xs 32 · sm 36 · md 40 (default) · lg 44. */
+  /** Field height: xs 32, sm 36, md 40 (default), lg 44. */
   size?: TagInputSize;
 }
 

@@ -31,7 +31,7 @@ export interface HexInputOptions {
   /** Differing values in a selection: the field is blank (the caller shows its own placeholder). */
   mixed?: boolean | undefined;
   /** Another window holds the value: read-only, no commit. */
-  reserved?: boolean | undefined;
+  readOnly?: boolean | undefined;
   disabled?: boolean | undefined;
   invalid?: boolean | undefined;
   /** live (default): an invalid text is reverted on Enter or blur. release: it stays, is marked invalid and reported. */
@@ -49,14 +49,14 @@ export function useHexInput(o: HexInputOptions) {
     value: o.value, defaultValue: o.defaultValue ?? '', onValueChange: o.onValueChange,
     onDraftChange: onDraftChange && (d => onDraftChange({ ...d, error: d.error === 'range' ? null : d.error })),
     parse: parseHexDigits, format: String, sanitize: sanitizeHexDigits,
-    commitMode: o.commitMode, mixed: o.mixed ?? false, reserved: o.reserved ?? false, disabled: o.disabled ?? false, invalid: o.invalid ?? false,
+    commitMode: o.commitMode, mixed: o.mixed ?? false, readOnly: o.readOnly ?? false, disabled: o.disabled ?? false, invalid: o.invalid ?? false,
   });
   return {
     invalid: cv.invalid,
     dirty: cv.dirty,
     inputProps: {
       value: cv.text,
-      readOnly: o.reserved ?? false,
+      readOnly: o.readOnly ?? false,
       spellCheck: false,
       autoComplete: 'off',
       onChange: (e: ChangeEvent<HTMLInputElement>) => cv.change(e.target.value),

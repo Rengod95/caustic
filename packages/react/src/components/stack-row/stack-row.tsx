@@ -53,7 +53,7 @@ export interface StackRowProps extends Omit<ComponentProps<'div'>, 'title' | 'hi
   /** The row is the last one: move-down is disabled. */
   moveDownDisabled?: boolean | undefined;
   /** The row is being written or held elsewhere: every action is inert and aria-busy. */
-  reserved?: boolean | undefined;
+  readOnly?: boolean | undefined;
   onHiddenChange?: (hidden: boolean) => void;
   onRemove?: () => void;
 }
@@ -61,20 +61,20 @@ export interface StackRowProps extends Omit<ComponentProps<'div'>, 'title' | 'hi
 /** One line of a paint or effect stack: leading swatch or icon, name and detail, optional compact field, visibility and remove. */
 export function StackRow({
   actions = 'hover', lead = 'swatch', leading, title, meta, control, hidden = false, actionLabel, disabled = false,
-  hideLabel, showLabel, removeLabel, moveUpLabel, moveDownLabel, onMoveUp, onMoveDown, moveUpDisabled = false, moveDownDisabled = false, reserved = false,
+  hideLabel, showLabel, removeLabel, moveUpLabel, moveDownLabel, onMoveUp, onMoveDown, moveUpDisabled = false, moveDownDisabled = false, readOnly = false,
   onHiddenChange, onRemove, variant, radius, shadow, size, className, ...props
 }: StackRowProps) {
   const suffix = actionLabel ? ` ${actionLabel}` : '';
-  const busy = { 'aria-busy': reserved || undefined, 'data-reserved': reserved || undefined };
-  const pressable = props.onClick !== undefined && !disabled && !reserved;
+  const busy = { 'aria-busy': readOnly || undefined, 'data-readonly': readOnly || undefined };
+  const pressable = props.onClick !== undefined && !disabled && !readOnly;
   return (
     <div
       data-slot="stack-row"
       data-lead={lead}
       data-actions={actions}
       data-state={hidden ? 'hidden' : undefined}
-      aria-busy={reserved || undefined}
-      data-reserved={reserved || undefined}
+      aria-busy={readOnly || undefined}
+      data-readonly={readOnly || undefined}
       className={cn(stackRowVariants({ variant, size, radius: radius ?? null, shadow: shadow ?? null, pressable }), className)}
       {...props}
     >
@@ -93,7 +93,7 @@ export function StackRow({
           <IconButton
             data-slot="stack-row-move-up" size="xs" disabled={disabled} label={`${moveUpLabel ?? ''}${suffix}`}
             aria-disabled={moveUpDisabled || undefined} className="aria-disabled:pointer-events-none aria-disabled:text-text-disabled" {...busy}
-            onClick={() => { if (!moveUpDisabled && !reserved) onMoveUp(); }}
+            onClick={() => { if (!moveUpDisabled && !readOnly) onMoveUp(); }}
           >
             <ChevronUp />
           </IconButton>
@@ -102,7 +102,7 @@ export function StackRow({
           <IconButton
             data-slot="stack-row-move-down" size="xs" disabled={disabled} label={`${moveDownLabel ?? ''}${suffix}`}
             aria-disabled={moveDownDisabled || undefined} className="aria-disabled:pointer-events-none aria-disabled:text-text-disabled" {...busy}
-            onClick={() => { if (!moveDownDisabled && !reserved) onMoveDown(); }}
+            onClick={() => { if (!moveDownDisabled && !readOnly) onMoveDown(); }}
           >
             <ChevronDown />
           </IconButton>
@@ -110,11 +110,11 @@ export function StackRow({
         <IconButton
           data-slot="stack-row-visibility" size="xs" disabled={disabled} {...busy}
           label={`${hidden ? showLabel : hideLabel}${suffix}`}
-          onClick={() => { if (!reserved) onHiddenChange?.(!hidden); }}
+          onClick={() => { if (!readOnly) onHiddenChange?.(!hidden); }}
         >
           {hidden ? <EyeOff /> : <Eye />}
         </IconButton>
-        <IconButton data-slot="stack-row-remove" size="xs" disabled={disabled} {...busy} label={`${removeLabel}${suffix}`} onClick={() => { if (!reserved) onRemove?.(); }}>
+        <IconButton data-slot="stack-row-remove" size="xs" disabled={disabled} {...busy} label={`${removeLabel}${suffix}`} onClick={() => { if (!readOnly) onRemove?.(); }}>
           <Minus />
         </IconButton>
       </span>

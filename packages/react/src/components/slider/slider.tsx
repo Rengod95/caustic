@@ -30,7 +30,8 @@ export interface SliderProps extends Omit<ComponentProps<typeof S.Root>, 'value'
   radius?: BlockRadius;
   /** Row height and bar: xs, sm, md (default) or lg. */
   size?: Exclude<Size, 'xl'>;
-  value?: number;
+  /** null = a selection whose values differ: the thumb rests at min and the mixed look shows (mixedLabel). */
+  value?: number | null;
   defaultValue?: number;
   onValueChange?: (value: number) => void;
   onValueCommit?: (value: number) => void;
@@ -50,11 +51,9 @@ export interface SliderProps extends Omit<ComponentProps<typeof S.Root>, 'value'
   unit?: ReactNode;
   /** The field shows value / fieldScale (100 shows 17 as 0.17). */
   fieldScale?: number | undefined;
-  /** A write is in flight or another window holds the value: the slider is inert and the field reserved. */
-  reserved?: boolean | undefined;
-  /** The selection has several values: the thumb rests at min with aria-valuetext mixedLabel and the field is mixed. */
-  mixed?: boolean | undefined;
-  /** Placeholder and aria-valuetext while mixed. Required whenever mixed can be true; no built-in default. */
+  /** A write is in flight or another window holds the value: the slider is inert and the field readOnly. */
+  readOnly?: boolean | undefined;
+  /** Placeholder and aria-valuetext while mixed. Required whenever value can be null; no built-in default. */
   mixedLabel?: string | undefined;
   /** live (default): every move is a commit. release: a drag previews and commits once on release. */
   commitMode?: 'live' | 'release' | undefined;
@@ -81,16 +80,17 @@ const FILL: readonly SliderVariant[] = ['solid', 'soft', 'outline', 'ghost'];
  */
 export function Slider({
   value, defaultValue, onValueChange, onValueCommit, min = 0, max = 100, step = 1, variant = 'solid', tone, radius, size,
-  gradient, thumbColor, disabled = false, label, field, unit, fieldScale = 1, reserved = false, mixed = false, mixedLabel, commitMode = 'live',
+  gradient, thumbColor, disabled = false, label, field, unit, fieldScale = 1, readOnly = false, mixedLabel, commitMode = 'live',
   onDraftChange, onPreviewChange, levels, endLabels, onClick, className, style, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, ...props
 }: SliderProps) {
-  const [current, setCurrent] = useControllableState<number>({ value, defaultValue: defaultValue ?? (levels ? 0 : min), onChange: onValueChange });
+  const mixed = value === null;
+  const [current, setCurrent] = useControllableState<number>({ value: value === null ? min : value, defaultValue: defaultValue ?? (levels ? 0 : min), onChange: onValueChange });
   const [preview, setPreview] = useState<number | null>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const fill = FILL.includes(variant);
   const vars = { ...style, ...(gradient ? { '--track': gradient } : {}), ...(thumbColor ? { '--swatch': thumbColor } : {}) } as CSSProperties;
   const name = ariaLabel ?? (typeof label === 'string' ? label : undefined);
-  const inert = disabled || reserved;
+  const inert = disabled || readOnly;
 
   // ── Discrete: levels track, dots, bars ──────────────────────────────────────────────────────────────────────────
   if (levels !== undefined || variant === 'dots' || variant === 'bars') {
@@ -169,7 +169,7 @@ export function Slider({
         <div
           ref={stripRef} role="slider" data-slot="slider-control" tabIndex={disabled ? undefined : 0}
           aria-label={name} aria-labelledby={ariaLabelledBy} aria-valuemin={0} aria-valuemax={n - 1} aria-valuenow={cur} aria-valuetext={levelName(cur)}
-          aria-disabled={disabled || undefined} aria-busy={reserved || undefined}
+          aria-disabled={disabled || undefined} aria-busy={readOnly || undefined}
           className={sliderControlVariants({ size })}
           onKeyDown={onKey}
           onPointerDown={e => { if (inert) return; e.currentTarget.setPointerCapture(e.pointerId); fromPointer(e); }}
@@ -199,7 +199,7 @@ export function Slider({
   const control = (
     <S.Root
       data-slot={row ? 'slider-control' : 'slider'} data-appearance={fill ? 'default' : variant} data-variant={variant} data-size={size ?? 'md'}
-      data-mixed={mixed || undefined} data-reserved={reserved || undefined} aria-disabled={reserved || undefined}
+      data-mixed={mixed || undefined} data-readonly={readOnly || undefined} aria-disabled={readOnly || undefined}
       value={[mixed ? min : preview ?? current]} min={min} max={max} step={step} disabled={disabled}
       onValueChange={([v = min]) => { if (inert) return; if (release) { setPreview(v); onPreviewChange?.(v); } else setCurrent(v); }}
       onValueCommit={([v = min]) => {
@@ -229,7 +229,7 @@ export function Slider({
   const fieldProps = typeof field === 'object' ? field : {};
   return (
     <div
-      data-slot="slider" data-variant={variant} data-size={size ?? 'md'} aria-busy={reserved || undefined}
+      data-slot="slider" data-variant={variant} data-size={size ?? 'md'} aria-busy={readOnly || undefined}
       className={cn(sliderRowVariants({ size }), className)} style={vars} onClick={onClick} {...(props as ComponentProps<'div'>)}
     >
       {label != null && <span data-slot="slider-label" className={sliderLabelVariants({ size })}>{label}</span>}
@@ -237,7 +237,7 @@ export function Slider({
       {field && (
         <div data-slot="slider-field" className={sliderFieldVariants()}>
           <NumberField
-            aria-label={name} {...fieldProps} suffix={unit} disabled={disabled} readOnly={reserved} locked={false} placeholder={mixedLabel} commitMode={commitMode}
+            aria-label={name} {...fieldProps} suffix={unit} disabled={disabled} readOnly={readOnly} locked={false} placeholder={mixedLabel} commitMode={commitMode}
             value={mixed ? null : round(current / fieldScale)} onValueChange={v => setCurrent(clamp(round(v * fieldScale), min, max))}
             onDraftChange={d => onDraftChange?.({ ...d, value: d.value === null ? null : round(d.value * fieldScale) })}
             min={min / fieldScale} max={max / fieldScale} step={step / fieldScale}

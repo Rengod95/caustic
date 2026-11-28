@@ -18,7 +18,7 @@ export const stackRowVariants = cva(
       radius: radiusClass,
       shadow: shadowFlatClass,
       size: { xs: 'h-control-lg', sm: 'h-field-compact-sm', md: 'h-field-compact-md', lg: 'h-field-compact-lg' },
-      // A row that acts as one target (it has an onClick, and is not disabled or reserved) presses like a control.
+      // A row that acts as one target (it has an onClick, and is not disabled or readOnly) presses like a control.
       pressable: { true: 'press', false: '' },
     },
     defaultVariants: { variant: 'ghost', radius: 'sm', shadow: 'none', size: 'md' },

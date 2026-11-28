@@ -11,7 +11,7 @@ export interface PickerTriggerProps extends Omit<ComponentProps<'button'>, 'plac
   variant?: Exclude<Variant, 'subtle'> | 'bare';
   /** Corner radius. Unset keeps the field corner (md). */
   radius?: Radius;
-  /** Field height: xs 32 · sm 36 · md 40 (default) · lg 44. */
+  /** Field height: xs 32, sm 36, md 40 (default), lg 44. */
   size?: PickerTriggerSize;
   /** Slot before the value: any icon or chip. The box is one text line high and centres its content. */
   leading?: ReactNode;
