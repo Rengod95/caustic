@@ -1,6 +1,7 @@
 'use client';
 import type { Icon as SolarGlyph } from '@solar-icons/react/lib/types';
 import { forwardRef } from 'react';
+import { defined } from '../../lib/defined.ts';
 import { useIconEmphasis } from './emphasis.tsx';
 import type { Icon } from './types.ts';
 
@@ -34,7 +35,7 @@ export function solarIcon(Linear: SolarGlyph, Bold: SolarGlyph, name: string, op
         data-icon-set="solar"
         aria-hidden={labelled ? undefined : true}
         focusable="false"
-        {...props}
+        {...defined(props)}
       />
     );
   });
