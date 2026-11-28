@@ -16,8 +16,8 @@ import { INIT_FLAGS, REGISTRY_COMMANDS, initProject, registryCommand } from './r
 
 class CatalogError extends Error {}
 
-const DEPTHS = ['brief', 'api', 'full'] as const;
-type Depth = (typeof DEPTHS)[number];
+export const DEPTHS = ['brief', 'api', 'full'] as const;
+export type Depth = (typeof DEPTHS)[number];
 
 /** How an author spells each token group in a className. */
 const TOKEN_USE: Record<string, string> = {
@@ -55,6 +55,7 @@ usage
   caustic tokens [group] [--values [--theme light|dark]]   --values: semantic colors with light and dark values
   caustic prompt <id|recipe> [--no-source] [--registry dir]   one prompt that installs and fits a component or a screen
   caustic plan "<requirement>"              a screen composition: recipe, components with roles, install commands, prompts
+  caustic mcp                               run the local MCP server on stdio (list, find, info, prompt, tokens, check, plan)
   caustic info                              installed versions, catalog digest, tokens and skill
   caustic check <files…> [--rules a,b] [--github] [--advisory] [--list-rules]
   caustic init [--dir path] [--force] [--no-skill] [--target dir] [--alias a] [--css file] [--registry url]
@@ -94,7 +95,7 @@ const width = (xs: string[]) => Math.max(0, ...xs.map(x => x.length));
 const valueList = (values: string[], dflt?: unknown) => values.map(v => (v === dflt ? `${v}*` : v)).join(' | ');
 const fmtDefault = (v: unknown) => (typeof v === 'string' ? v : JSON.stringify(v));
 
-function component(catalog: Catalog, idOrName: string): CatalogComponent {
+export function component(catalog: Catalog, idOrName: string): CatalogComponent {
   const byId = catalog.components[idOrName];
   if (byId) return byId;
   const lower = idOrName.toLowerCase();
@@ -225,7 +226,7 @@ function findCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
   out(lines);
 }
 
-function showData(c: CatalogComponent, depth: Depth) {
+export function showData(c: CatalogComponent, depth: Depth) {
   const brief = { id: c.id, name: c.name, category: c.category, intent: c.intent, roles: c.roles, alsoFits: c.alsoFits, placement: c.placement, import: c.import, parts: c.parts.map(p => ({ name: p.name, slot: p.slot, el: p.el, ...(p.parent ? { parent: p.parent } : {}) })) };
   if (depth === 'brief') return brief;
   const api = { ...brief, exports: c.exports, exportProps: c.exportProps, props: Object.fromEntries(Object.entries(c.props).map(([k, v]) => [k, { type: v.type, ...(v.default !== undefined ? { default: v.default } : {}), required: v.required, ...(v.values ? { values: v.values } : {}), ...(v.deprecated ? { deprecated: true } : {}) }])), variants: Object.fromEntries(Object.entries(c.variants).map(([k, v]) => [k, { values: v.values, default: v.default }])), ...(c.sizes ? { sizes: c.sizes } : {}), events: c.events, a11y: { labelRequired: c.a11y.labelRequired }, flags: c.flags };
@@ -466,6 +467,7 @@ const COMMANDS: Record<string, { bools: string[]; values: string[] }> = {
   tokens: { bools: ['values'], values: ['theme'] },
   prompt: { bools: ['no-source'], values: ['registry'] },
   plan: { bools: [], values: [] },
+  mcp: { bools: [], values: [] },
   info: { bools: [], values: [] },
   check: { bools: ['github', 'advisory', 'list-rules'], values: ['rules'] },
   init: { bools: ['force', 'dry-run', ...INIT_FLAGS.bools], values: ['dir', 'client', ...INIT_FLAGS.values] },
@@ -498,6 +500,7 @@ export async function main(argv: string[]): Promise<number> {
       case 'recipes': recipesCmd(catalog, p, asJson); return 0;
       case 'tokens': if (p.flags.values) valuesCommand(catalog, p, asJson); else tokensCmd(catalog, p, asJson); return 0;
       case 'prompt': promptCommand(catalog, p, asJson); return 0;
+      case 'mcp': { const { startMcp } = await import('./mcp.ts'); await startMcp(catalog, process.cwd()); return 0; }
       case 'plan': { const plan = planFor(catalog, p.positionals.join(' ')); if (asJson) json(plan); else out(planLines(plan)); return 0; }
       case 'info': { const info = collectInfo(catalog, catalogFile(), process.cwd()); if (asJson) json(info); else out(infoLines(info)); return 0; }
       case 'check': return await checkCmd(catalog, p, asJson);

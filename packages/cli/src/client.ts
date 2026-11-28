@@ -37,6 +37,7 @@ export function causticBlock(llmsPath: string = `${DOCS}/llms.txt`): string {
     '- `caustic info`: installed versions, catalog digest, tokens and skill. Run it first.',
     '- `caustic find "<need>"`: route a need in words to fitting components.',
     '- `caustic plan "<requirement>"`: a screen composition with components, install commands and prompts.',
+    '- `caustic mcp`: the same lookups as a local MCP server on stdio (`npx caustic mcp`).',
     '- `caustic check <files>`: check code against the tokens and the component API.',
     '',
     `The full index is \`${llmsPath}\`; every component has its own file under \`${base}/components/\`.`,
