@@ -66,7 +66,7 @@ The registries are generated; do not edit them. Run `pnpm registry` after adding
   - Use `useControllableState` for value, open and checked props: `value` / `defaultValue` / `onValueChange`, and the same pattern for `open` and `checked`.
   - Radix primitives (`@radix-ui/react-*`) and `motion/react` are the allowed external imports.
   - Icons come from the caustic icon adapter, `import { Check } from '../../icons/index.ts'` (public path `@caustic/react/icons`). The orb marks (`DotOrb`, `ProgressOrb`) are not in the adapter: a component imports them from `'../../icons/dot-orb.tsx'` (public path `@caustic/react/orbs`), because they need the `thinking-orbs` package and the registry ships them as their own item, `icons-orbs`. Solar is the only set and is reached only through the adapter; never import `@solar-icons/react` or `lucide-react` in a component. Names follow lucide; a name Solar lacks is drawn in `icons/gaps.tsx`. Solar is CC BY 4.0, see `packages/react/ICONS-NOTICE.md`.
-  - The only runtime dependencies are `@radix-ui/react-*`, `class-variance-authority`, `tailwind-merge` and `@solar-icons/react` (the adapter's source). `lucide-react` stays only for the docs app.
+  - The only runtime dependencies are `@caustic/tokens`, `@radix-ui/react-*`, `class-variance-authority`, `tailwind-merge`, `motion`, `@solar-icons/react` (the adapter's source) and `thinking-orbs` (the orb marks). `lucide-react` stays only for the docs app.
 - **Imports:** a component may import from `lib/`, `hooks/`, `icons/`, `effects/`, its own directory, other component directories, Radix, `motion/react`, `react` and `class-variance-authority`. Nothing else. The catalog reads `uses` from these imports.
 - **SSR:** do not touch `window` or `document` during render.
 
