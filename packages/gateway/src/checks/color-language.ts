@@ -57,7 +57,7 @@ export function isBlocking(cfg: ColorConfig, rule: RuleId, id: string) {
 // Names are matched by pattern (--cs-{tone}-{slot}, with or without the color- prefix), so the rules
 // work before and after the token build emits the new slots.
 const TONES = 'accent|neutral|success|warning|danger|info|agent|ink';
-const SLOT_RE = new RegExp(`^(${TONES})-(tint|soft|soft-hover|soft-pressed|border|border-strong|graphic|solid|solid-hover|text|on|on-muted)$`);
+const SLOT_RE = new RegExp(`^(${TONES})-(tint|soft|soft-hover|soft-pressed|wash|edge|border|border-strong|graphic|solid|solid-hover|text|on|on-muted)$`);
 const NEUTRAL_RE = /^neutral-(hover|pressed|selected|selected-hover|track|well)$/;
 const RAMP_RE = /^(?:(?:neutral|accent|success|warning|danger|info|agent(?:-\d)?|extra-\d|canvas-guide|mint|amber|coral|iris)-(?:light|dark)-\d{1,2}|(?:neutral|accent|mint|amber|coral|iris|white|black)-\d{1,3})$/;
 /** Legacy name → the slot that replaces it (§3 old → new). Same-name aliases (danger-soft, accent-tint…) are slots, not legacy.
@@ -225,7 +225,7 @@ function emphasis(name: string): { e: Emph; tone: string } | null {
   if (m) {
     const slot = m[2]!;
     if (slot === 'tint') return { e: 'tint', tone: m[1]! };
-    if (slot.startsWith('soft')) return { e: 'soft', tone: m[1]! };
+    if (slot.startsWith('soft') || slot === 'wash') return { e: 'soft', tone: m[1]! };
     if (slot.startsWith('solid')) return { e: 'solid', tone: m[1]! };
   }
   return null;
@@ -421,13 +421,13 @@ export function slotContrast(css: string): { hits: RuleHit[]; checked: number } 
   const hits: RuleHit[] = []; let checked = 0, newSlots = 0;
   for (const [theme, vars] of [['light', light], ['dark', dark]] as const) {
     const color = (name: string) => { for (const v of [`--cs-color-${name}`, `--cs-${name}`]) { const raw = vars.get(v); if (raw !== undefined) { const c = parseColor(resolve(raw, vars)); if (c) return c; } } return null; };
-    const surface = color('surface-base'); if (!surface) continue;
+    const surface = color('surface') ?? color('surface-base'); if (!surface) continue;
     const flat = (c: RGBA) => over(c, surface);
     for (const tone of CONTRAST_TONES) {
-      if (color(`${tone}-graphic`) || color(`${tone}-soft-hover`)) newSlots++;
+      if (color(`${tone}-wash`) || color(`${tone}-graphic`) || color(`${tone}-soft-hover`)) newSlots++;
       const pairs: [string, string, number][] = [
-        [`${tone}-text`, `${tone}-soft`, 4.5], [`${tone}-text`, `${tone}-soft-hover`, 4.5], [`${tone}-text`, `${tone}-soft-pressed`, 4.5], [`${tone}-text`, 'surface-base', 4.5],
-        [`${tone}-on`, `${tone}-solid`, tone === 'accent' || tone === 'danger' ? 4.5 : 3], [`${tone}-graphic`, 'surface-base', 3],
+        [`${tone}-text`, `${tone}-wash`, 4.5], [`${tone}-text`, `${tone}-soft`, 4.5], [`${tone}-text`, `${tone}-soft-hover`, 4.5], [`${tone}-text`, `${tone}-soft-pressed`, 4.5], [`${tone}-text`, 'surface', 4.5],
+        [`${tone}-on`, `${tone}-solid`, tone === 'accent' || tone === 'danger' ? 4.5 : 3], [`${tone}-graphic`, 'surface', 3],
       ];
       for (const [fgN, bgN, min] of pairs) {
         const fg = color(fgN), bgRaw = color(bgN); if (!fg || !bgRaw) continue;

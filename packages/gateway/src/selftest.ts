@@ -12,11 +12,11 @@ import { fontMonoHits, literalColorHits, middleDotHits, principleHits, shadowPro
 
 // ── Colour language rule cases ──
 const cfg: ColorConfig = { migrated: [], slotOnlyBlocking: [], contrastBlocking: false, literalColorAllow: { colourMath: ['color-picker'], contentFixtures: ['theme-gallery'] }, designOverContrast: {}, designAllow: {} };
-const known = new Set(['danger-soft', 'danger-solid', 'danger-text', 'danger-on', 'ink-solid', 'ink-hover', 'ink-on', 'fill-hover', 'fill-pressed', 'fill-selected', 'accent-soft', 'accent-fill', 'surface-base', 'text-primary', 'text-disabled', 'focus-ring', 'border-default']);
+const known = new Set(['danger-soft', 'danger-solid', 'danger-text', 'danger-on', 'ink-solid', 'ink-hover', 'ink-on', 'fill-hover', 'fill-pressed', 'fill-selected', 'accent-soft', 'accent-fill', 'surface-base', 'surface-inverse', 'surface-muted', 'danger-wash', 'danger-edge', 'text-primary', 'text-disabled', 'focus-ring', 'border-default']);
 const v = (body: string): Source[] => [{ rel: 'x/x.variants.ts', text: `import { cva } from 'class-variance-authority';\n${body}\n`, fixture: false }];
 const fx = (body: string): Source[] => [{ rel: 'x/x.fixture.tsx', text: body, fixture: true }];
 interface RuleCase { rule: RuleId; name: string; id?: string; src?: Source[]; css?: string; hit: boolean }
-const css = (text: string, on: string, soft: string, graphic: string) => `:root {\n  --cs-color-surface: oklch(1 0 0);\n  --cs-danger-text: ${text};\n  --cs-danger-soft: oklch(0.935 0.034 25);\n  --cs-danger-soft-hover: ${soft};\n  --cs-danger-solid: oklch(0.54 0.13 25);\n  --cs-danger-on: ${on};\n  --cs-danger-graphic: ${graphic};\n}\n`;
+const css = (text: string, on: string, soft: string, graphic: string) => `:root {\n  --cs-color-surface: oklch(1 0 0);\n  --cs-danger-text: ${text};\n  --cs-danger-wash: ${soft};\n  --cs-danger-solid: oklch(0.54 0.13 25);\n  --cs-danger-on: ${on};\n  --cs-danger-graphic: ${graphic};\n}\n`;
 const ruleCases: RuleCase[] = [
   { rule: 'CL1', hit: false, name: 'slot tokens only', src: v("export const x = cva('bg-danger-wash text-danger-text hover:bg-danger-wash shadow-[inset_0_0_0_1px_var(--cs-danger-border)]');") },
   { rule: 'CL1', hit: true, name: 'legacy alias material-rim', src: v("export const x = cva('bg-transparent hover:bg-material-rim');") },
