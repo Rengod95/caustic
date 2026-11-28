@@ -2,11 +2,11 @@ import { defined } from '../../lib/defined.ts';
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ReadingOrder, ReadingOrderItem, type ReadingOrderProps } from './reading-order.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'reading-order',
-  render: props => {
+  render: (props: Partial<ReadingOrderProps> & { warning?: boolean; dragging?: boolean }) => {
     // Item-level state props apply to the first item.
-    const { warning, dragging, ...rest } = props as Partial<ReadingOrderProps> & { warning?: boolean; dragging?: boolean };
+    const { warning, dragging, ...rest } = props;
     return (
       <ReadingOrder aria-label="Screen reader order" {...rest}>
         <ReadingOrderItem itemId="plan" {...defined({ warning, note: warning ? 'Reads after price' : undefined, dragging })}>Plan name, Pro</ReadingOrderItem>
@@ -30,4 +30,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

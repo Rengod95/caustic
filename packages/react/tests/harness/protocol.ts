@@ -29,15 +29,15 @@ export interface AxeApi {
 declare global {
   interface Window {
     /** Replaces the render in #root with the fixture's default case, or with one of its examples. */
-    __renderFixture: (id: string, options?: RenderOptions) => Promise<void>;
+    harnessRenderFixture: (id: string, options?: RenderOptions) => Promise<void>;
     /** Example keys of a fixture. */
-    __examples: (id: string) => Promise<string[]>;
+    harnessExamples: (id: string) => Promise<string[]>;
     /** Event calls since the last render. */
-    __EVENTS__: RecordedEvent[];
+    harnessEvents: RecordedEvent[];
     /** Props merged over the catalog defaults on every render of the page (set through newPage). */
-    __PROPS__?: Record<string, unknown>;
-    __READY__?: boolean;
-    __ERROR__?: string;
+    harnessProps?: Record<string, unknown>;
+    harnessReady?: boolean;
+    harnessError?: string;
     axe?: AxeApi;
   }
 }

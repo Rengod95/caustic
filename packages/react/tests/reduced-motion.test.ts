@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { renderFixture, startHarness, type Harness } from './support/browser.ts';
 import { fixtureIds } from './support/ids.ts';
 
-describe('reduced motion', () => {
+void describe('reduced motion', () => {
   let harness: Harness | undefined;
 
   before(async () => {
@@ -17,7 +17,7 @@ describe('reduced motion', () => {
   });
 
   for (const id of fixtureIds()) {
-    test(`${id}: no animation keeps running under reduced motion`, async () => {
+    void test(`${id}: no animation keeps running under reduced motion`, async () => {
       if (!harness) throw new Error('harness is not started');
       // A fresh page per component: animations left by one render must not count against the next.
       const page = await harness.newPage({ theme: 'light', freeze: false, reducedMotion: true });

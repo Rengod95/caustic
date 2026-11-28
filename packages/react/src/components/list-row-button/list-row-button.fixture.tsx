@@ -2,7 +2,7 @@ import { FileText, Folder, Package, Settings, Trash2 } from '../../icons/index.t
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ListRowButton } from './list-row-button.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'list-row-button',
   // Every spec axis and boolean prop passes through, so the Playground drives the row (danger, variant, size, radius, selected, disabled).
   render: props => (
@@ -25,4 +25,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

@@ -76,13 +76,13 @@ export const usedBy: Record<string, string[]> = Object.fromEntries(entries.map(e
 
 // ───────────────────────── Fixtures (lazy)
 
-const loaders = import.meta.glob<{ default: Fixture }>('../../../packages/react/src/components/*/*.fixture.tsx');
+const loaders = import.meta.glob<{ fixture: Fixture }>('../../../packages/react/src/components/*/*.fixture.tsx');
 const cache = new Map<string, Promise<Fixture | undefined>>();
 export function loadFixture(id: string): Promise<Fixture | undefined> {
   let p = cache.get(id);
   if (!p) {
     const load = loaders[`../../../packages/react/src/components/${id}/${id}.fixture.tsx`];
-    p = load ? load().then(m => m.default) : Promise.resolve(undefined);
+    p = load ? load().then(m => m.fixture) : Promise.resolve(undefined);
     cache.set(id, p);
   }
   return p;

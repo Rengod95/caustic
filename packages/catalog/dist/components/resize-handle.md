@@ -80,7 +80,7 @@ Edges:
 
 ```tsx
 const toFormatter = (f: Props['formatValueText']): ResizeHandleProps['formatValueText'] =>
-  typeof f === 'string' ? (new Function(`return (${f})`)() as (v: number) => string) : f;
+  typeof f === 'string' ? (value: number) => f.replaceAll('{value}', String(value)) : f;
 
 function Stage({ frameClass, ...p }: Props & { frameClass?: string }) {
   const horizontal = p.orientation === 'horizontal';

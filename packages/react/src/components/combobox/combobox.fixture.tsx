@@ -70,11 +70,12 @@ const models = (sonnet: string): ComboboxGroupData[] => [
   },
   { label: 'Provider B, not connected', options: [] },
 ];
-const connect = (shimmer = true, onSelect?: never) => (
-  <ComboboxRow shimmer={shimmer} {...defined({ onSelect })} leading={<ComboboxTile><Plus /></ComboboxTile>}>Connect provider…</ComboboxRow>
+// The harness hands onSelect over in the render props; the row takes it as a spread, like the other harness props.
+const connect = (shimmer = true, extra: Record<string, unknown> = {}) => (
+  <ComboboxRow shimmer={shimmer} {...defined(extra)} leading={<ComboboxTile><Plus /></ComboboxTile>}>Connect provider…</ComboboxRow>
 );
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'combobox',
   // inline mode (default): the list is always in place. Cases (inline = false) show the specimen text “acc”; scenario
   // instances start empty unless they set defaultInputValue. Item-level props apply to the first option.
@@ -97,13 +98,13 @@ const fixture: Fixture = defineFixture({
           },
           { label: 'Provider B, not connected', options: [] },
         ]}
-        footer={connect(shimmer === true, onSelect as never)}
+        footer={connect(shimmer === true, { onSelect })}
         {...props}
       />
     </div></ComboboxInPlace.Provider>
   ) : (
     <ComboboxInPlace.Provider value><div className="w-320">
-      <Combobox aria-label="Search tokens" resultsLabel={resultsLabel} options={tokens} {...props} defaultInputValue={(defaultInputValue as string | undefined) ?? 'acc'} />
+      <Combobox aria-label="Search tokens" resultsLabel={resultsLabel} options={tokens} {...props} defaultInputValue={typeof defaultInputValue === 'string' ? defaultInputValue : 'acc'} />
     </div></ComboboxInPlace.Provider>
   )),
   examples: {
@@ -150,4 +151,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

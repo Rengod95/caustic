@@ -17,7 +17,7 @@ const rows = (first: Partial<InspectorBindingsRowProps> = {}) => (
   </>
 );
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'inspector-bindings',
   render: withParts((props: Partial<InspectorBindingsProps> & Partial<Pick<InspectorBindingsRowProps, 'binding' | 'onUnbind' | 'onPick' | 'disabled' | 'readOnly' | 'options' | 'value' | 'placeholder' | 'onValueChange' | 'unbindDisabled'>>) => {
     // Row-level props (binding, disabled, readOnly, onUnbind, onPick) apply to the first row; the rest go to the stack.
@@ -33,4 +33,3 @@ const fixture: Fixture = defineFixture({
     'foundation-bindings': () => <InspectorBindings addLabel="Bind a property">{rows()}</InspectorBindings>,
   },
 });
-export default fixture;

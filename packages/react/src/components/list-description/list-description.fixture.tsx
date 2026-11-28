@@ -5,7 +5,7 @@ import { ListDescription, ListDescriptionRow, type ListDescriptionProps, type Li
 
 const theme = <Badge token size="md" swatch="var(--cs-color-category-teal)">Lagoon</Badge>;
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'list-description',
   render: (raw: ListDescriptionProps & Partial<Pick<ListDescriptionRowProps, 'code' | 'copyValue' | 'onCopy' | 'term'>>) => {
     const { code, copyValue, onCopy, term: _term, ...rest } = raw;
@@ -31,4 +31,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

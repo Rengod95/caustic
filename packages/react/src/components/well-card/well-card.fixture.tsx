@@ -4,6 +4,7 @@ import { Badge } from '../badge/badge.tsx';
 import { Button } from '../button/button.tsx';
 import { CardMeta, CardSpacer, CardTitle, CardTrailing } from '../card/card.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
+import { cssVars } from '../../lib/css-vars.ts';
 import { WellCard, WellCardFooter, WellCardHeader, WellCardPanel, type WellCardProps } from './well-card.tsx';
 
 const gridTwo = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*320)),1fr))] items-start gap-14';
@@ -22,7 +23,7 @@ function Usage(props: WellCardProps) {
         <div className="grid gap-4"><span className="font-ui text-stat tabular-nums text-text">3,912 <small className="text-body font-medium leading-[inherit] tracking-normal text-text-tertiary">rounds</small></span></div>
         <div className="flex h-44 items-end gap-4" aria-hidden>
           {bars.map((h, i) => (
-            <i key={h + '-' + i} style={{ ['--h' as string]: `${h}%` }} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'} />
+            <i key={h} style={cssVars({ '--h': `${h}%` })} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'} />
           ))}
         </div>
       </WellCardPanel>
@@ -35,10 +36,10 @@ function Usage(props: WellCardProps) {
   );
 }
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'well-card',
   frame: children => <div className="w-320 max-w-full">{children}</div>,
-  render: props => <Usage {...(props as WellCardProps)} />,
+  render: props => <Usage {...props} />,
   examples: {
     // The three variants: the shell and the panel take opposite faces.
     'well-card-variants': () => (
@@ -81,4 +82,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

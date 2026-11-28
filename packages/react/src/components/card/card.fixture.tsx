@@ -3,6 +3,7 @@ import {
 } from '../../icons/index.ts';
 import type { ReactNode } from 'react';
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 import { Avatar } from '../avatar/avatar.tsx';
 import { Badge } from '../badge/badge.tsx';
 import { Button } from '../button/button.tsx';
@@ -46,7 +47,7 @@ function Meter({ label, value, pct }: { label: string; value: string; pct: numbe
 
 // ---- ported from card-glass: the stage art is a runtime value; it enters through a custom property.
 const stage = 'radial-gradient(circle at 18% 22%, oklch(.78 .13 205 / .9), transparent 42%), radial-gradient(circle at 82% 30%, oklch(.82 .12 80 / .85), transparent 40%), radial-gradient(circle at 55% 95%, oklch(.7 .14 158 / .7), transparent 45%), var(--cs-color-bg)';
-const stageStyle = { ['--stage' as string]: stage };
+const stageStyle = cssVars({ '--stage': stage });
 
 // ---- ported from card-outline
 const axes = [
@@ -77,10 +78,10 @@ function CaseCard(props: CaseProps) {
   );
 }
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'card',
   frame: children => <div className="w-320 max-w-full bg-surface">{children}</div>,
-  render: props => <CaseCard {...(props as CaseProps)} />,
+  render: (props: CaseProps) => <CaseCard {...props} />,
   examples: {
     'header-variations': () => (
       <div className={grid}>
@@ -164,7 +165,7 @@ const fixture: Fixture = defineFixture({
           <CardBody className="-mx-[calc(var(--spacing-inset-regular-x)-1px)] gap-0">
             {rows.map(r => (
               <div key={r.id} className="relative flex min-h-64 items-center gap-12 px-14 py-8 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-74 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle">
-                <span className="h-36 w-48 flex-none rounded-sm shadow-edge [background:var(--thumb)]" style={{ ['--thumb' as string]: r.thumb }} />
+                <span className="h-36 w-48 flex-none rounded-sm shadow-edge [background:var(--thumb)]" style={cssVars({ '--thumb': r.thumb })} />
                 <span className="grid min-w-0 flex-1 gap-px"><b className="truncate font-ui text-body font-medium text-text">{r.title}</b><span className="truncate text-small font-normal text-text-tertiary">{r.meta}</span></span>
                 <ChevronRight className="size-icon-lg flex-none text-text-tertiary" aria-hidden />
               </div>
@@ -307,4 +308,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

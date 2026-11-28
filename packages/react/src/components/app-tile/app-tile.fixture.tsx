@@ -3,7 +3,7 @@ import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Badge } from '../badge/badge.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { Menu, MenuItem } from '../menu/menu.tsx';
-import { AppTile, type AppTileProps } from './app-tile.tsx';
+import { AppTile } from './app-tile.tsx';
 
 const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*220)),1fr))] items-start gap-12';
 
@@ -15,14 +15,14 @@ const menuFor = (name: string) => (
   </Menu>
 );
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'app-tile',
   render: props => (
     <div className="w-240">
       <AppTile
         icon={<FileText aria-hidden />} title="Notes" description="Write and search notes next to the conversation, kept in your project folder."
         trailing={menuFor('Notes')}
-        {...(props as Partial<AppTileProps>)}
+        {...props}
       />
     </div>
   ),
@@ -60,4 +60,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

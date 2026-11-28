@@ -3,7 +3,7 @@ import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ButtonGroup } from '../button-group/button-group.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { Menu, MenuItem, MenuSeparator } from '../menu/menu.tsx';
-import { PositionSize, type PositionSizeLabels, type PositionSizeProps } from './position-size.tsx';
+import { PositionSize, type PositionSizeLabels } from './position-size.tsx';
 
 const value = { x: 360, y: 96, width: 640, height: 420, rotation: 0 };
 
@@ -29,11 +29,11 @@ const labels: PositionSizeLabels = {
   mixed: 'Mixed',
 };
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'position-size',
   render: props => (
     <div className="w-272">
-      <PositionSize defaultValue={value} labels={labels} {...(props as Partial<PositionSizeProps>)} />
+      <PositionSize defaultValue={value} labels={labels} {...props} />
     </div>
   ),
   examples: {
@@ -63,4 +63,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

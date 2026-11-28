@@ -23,7 +23,7 @@ const controls = (
   </>
 );
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'composer',
   render: props => (
     <div className="w-600 max-w-full">
@@ -46,4 +46,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

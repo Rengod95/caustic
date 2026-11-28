@@ -159,7 +159,7 @@ Body content:
     <CardBody className="-mx-[calc(var(--spacing-inset-regular-x)-1px)] gap-0">
       {rows.map(r => (
         <div key={r.id} className="relative flex min-h-64 items-center gap-12 px-14 py-8 [&+&]:before:absolute [&+&]:before:inset-x-0 [&+&]:before:left-74 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border-subtle">
-          <span className="h-36 w-48 flex-none rounded-sm shadow-edge [background:var(--thumb)]" style={{ ['--thumb' as string]: r.thumb }} />
+          <span className="h-36 w-48 flex-none rounded-sm shadow-edge [background:var(--thumb)]" style={cssVars({ '--thumb': r.thumb })} />
           <span className="grid min-w-0 flex-1 gap-px"><b className="truncate font-ui text-body font-medium text-text">{r.title}</b><span className="truncate text-small font-normal text-text-tertiary">{r.meta}</span></span>
           <ChevronRight className="size-icon-lg flex-none text-text-tertiary" aria-hidden />
         </div>

@@ -46,10 +46,10 @@ function Cases(raw: Partial<NavListProps> & Partial<ItemCaseProps> & Pick<NavLis
   }
 }
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'nav-list',
   frame,
-  render: withParts(raw => <Cases {...(raw as Parameters<typeof Cases>[0])} />),
+  render: withParts(raw => <Cases {...raw} />),
   examples: {
     'navigation-list': () => (
       <div className="mx-auto w-full max-w-[calc(var(--spacing)*260)]">
@@ -131,4 +131,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

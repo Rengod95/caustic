@@ -4455,14 +4455,15 @@ The default value is marked with *.
 Color tiles:
 
 ```tsx
-const lum = ([r, g, b]: number[]) => {
-  const f = (c: number) => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
-  return 0.2126 * f(r!) + 0.7152 * f(g!) + 0.0722 * f(b!);
-};
+const linear = (c: number) => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
 
-const contrast = (a: number[], b: number[]) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi! + 0.05) / (lo! + 0.05); };
+const lum = ([r, g, b]: Rgb) => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
 
-const rgb = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+const contrast = (a: Rgb, b: Rgb) => { const la = lum(a); const lb = lum(b); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05); };
+
+const channel = (hex: string, i: number) => parseInt(hex.slice(i, i + 2), 16);
+
+const rgb = (hex: string): Rgb => [channel(hex, 1), channel(hex, 3), channel(hex, 5)];
 
 const tile = (name: string, hex: string) => {
   const c = rgb(hex);
@@ -6851,7 +6852,10 @@ The default value is marked with *.
 Layer tree:
 
 ```tsx
-const noun = (names: string[]) => (names.length === 1 ? names[0]! : `${names.length} layers`);
+const noun = (names: string[]) => {
+  const [only] = names;
+  return names.length === 1 && only !== undefined ? only : `${names.length} layers`;
+};
 
 const announce = (e: LayerTreeAnnouncement) => {
   switch (e.type) {
@@ -6864,6 +6868,7 @@ const announce = (e: LayerTreeAnnouncement) => {
     case 'unlocked': return `Unlocked ${noun(e.names)}`;
     case 'moved': return e.position === 'inside' ? `Moved ${noun(e.names)} into ${e.target}` : `Moved ${noun(e.names)} ${e.position} ${e.target}`;
     case 'cancelled': return 'Move cancelled';
+    default: throw new Error(`Unhandled layer announcement: ${JSON.stringify(e)}`);
   }
 };
 
@@ -9043,7 +9048,7 @@ Edges:
 
 ```tsx
 const toFormatter = (f: Props['formatValueText']): ResizeHandleProps['formatValueText'] =>
-  typeof f === 'string' ? (new Function(`return (${f})`)() as (v: number) => string) : f;
+  typeof f === 'string' ? (value: number) => f.replaceAll('{value}', String(value)) : f;
 
 function Stage({ frameClass, ...p }: Props & { frameClass?: string }) {
   const horizontal = p.orientation === 'horizontal';
@@ -11145,7 +11150,7 @@ const Gallery = ({ checked, ...props }: Partial<ThemeGalleryProps> & { checked?:
       <ThemeGalleryItem
         key={themeId} themeId={themeId} name={name} description={description}
         preview={{ background, surface, accent, ink, muted, radius }}
-        {...(i === 0 && checked !== undefined ? ({ checked } as Partial<ThemeGalleryItemProps>) : {})}
+        {...(i === 0 && checked !== undefined ? { checked } : {})}
       />
     ))}
   </ThemeGallery>
@@ -11864,7 +11869,7 @@ function Usage(props: WellCardProps) {
         <div className="grid gap-4"><span className="font-ui text-stat tabular-nums text-text">3,912 <small className="text-body font-medium leading-[inherit] tracking-normal text-text-tertiary">rounds</small></span></div>
         <div className="flex h-44 items-end gap-4" aria-hidden>
           {bars.map((h, i) => (
-            <i key={h + '-' + i} style={{ ['--h' as string]: `${h}%` }} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'} />
+            <i key={h} style={cssVars({ '--h': `${h}%` })} className={i === 6 ? 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-category-blue' : 'h-(--h) flex-1 rounded-t-xs rounded-b-[2px] bg-fill-pressed'} />
           ))}
         </div>
       </WellCardPanel>

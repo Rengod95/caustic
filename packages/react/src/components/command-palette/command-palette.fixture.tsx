@@ -19,9 +19,8 @@ const groups: CommandPaletteGroup[] = [
   },
 ];
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'command-palette',
   render: props => <CommandPalette inline label="Command palette" placeholder="Type a command" groups={groups} emptyMessage="No commands found" {...props} />,
   examples: {},
 });
-export default fixture;

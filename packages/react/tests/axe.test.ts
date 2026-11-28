@@ -10,7 +10,7 @@ import type { Page } from 'playwright';
 import { exampleKeys, renderFixture, startHarness, type Harness } from './support/browser.ts';
 import { fixtureIds } from './support/ids.ts';
 import { axeKnownPath, colourLanguagePath } from './support/paths.ts';
-import { errorLine, isRecord, stringArray } from './support/values.ts';
+import { errorLine, isRecord, mapInSequence, stringArray } from './support/values.ts';
 
 const THEMES = ['light', 'dark'] as const;
 type Theme = (typeof THEMES)[number];
@@ -61,19 +61,22 @@ async function withTimeout<T>(ms: number, what: string, work: () => Promise<T>):
   }
 }
 
+/** Runs in the page: the fractional opacities of the elements under body, joined into one string. */
+function fractionalOpacities(): string {
+  return [...document.querySelectorAll('body *')].map(el => getComputedStyle(el).opacity).filter(value => value !== '1' && value !== '0').join(',');
+}
+
+/** One step of settle: waits 40 ms, samples again, and goes on until three samples in a row match or 40 steps have passed. */
+async function settleFrom(page: Page, previous: string, steady: number, frame: number): Promise<void> {
+  if (frame >= 40 || steady >= 3) return;
+  await new Promise(resolve => setTimeout(resolve, 40));
+  const current = await page.evaluate(fractionalOpacities);
+  await settleFrom(page, current, current === previous ? steady + 1 : 0, frame + 1);
+}
+
 /** Waits until the fractional opacities on the page stop changing: a surface that is still fading in has a text colour axe would measure half-way. */
 async function settle(page: Page): Promise<void> {
-  await page.evaluate(async () => {
-    const signature = () => [...document.querySelectorAll('body *')].map(el => getComputedStyle(el).opacity).filter(value => value !== '1' && value !== '0').join(',');
-    let previous = signature();
-    let steady = 0;
-    for (let frame = 0; frame < 40 && steady < 3; frame += 1) {
-      await new Promise(resolve => setTimeout(resolve, 40));
-      const current = signature();
-      steady = current === previous ? steady + 1 : 0;
-      previous = current;
-    }
-  });
+  await settleFrom(page, await page.evaluate(fractionalOpacities), 0, 0);
 }
 
 /** Runs axe on the render in #root and returns the violated rules with their first selectors and slots. */
@@ -114,6 +117,19 @@ function rowFor(id: string, theme: Theme, where: string, violation: PageViolatio
   return { id, theme, where, rule: violation.rule, status, target: first?.target ?? '' };
 }
 
+/** Renders one case of a fixture on the page and scans it. A case that fails or hangs becomes one error row. */
+async function scanCase(page: Page, id: string, theme: Theme, where: string, waived: string[]): Promise<Row[]> {
+  try {
+    const violations = await withTimeout(RENDER_LIMIT_MS, `render and scan of ${where}`, async () => {
+      await renderFixture(page, id, { ex: where === 'default' ? undefined : where });
+      return scan(page);
+    });
+    return violations.map(violation => rowFor(id, theme, where, violation, waived));
+  } catch (error) {
+    return [errorRow(id, theme, where, error)];
+  }
+}
+
 function errorRow(id: string, theme: Theme, where: string, error: unknown): Row {
   return { id, theme, where, rule: 'render-error', status: 'error', target: errorLine(error) };
 }
@@ -140,7 +156,7 @@ function printTable(rows: Row[]): void {
   for (const cells of body) console.log(line(cells));
 }
 
-describe('axe', () => {
+void describe('axe', () => {
   let harness: Harness | undefined;
   const collected: Row[] = [];
   // One sweep per theme, shared by the tests of that theme: the first test of a theme runs it.
@@ -156,15 +172,8 @@ describe('axe', () => {
   });
 
   async function runSweep(theme: Theme): Promise<Row[]> {
-    const rows: Row[] = [];
     // One fixture that hangs or crashes its page must cost only its own rows: the sweep of the theme is shared by every test of it.
-    for (const id of fixtureIds()) {
-      try {
-        rows.push(...(await sweepFixture(id, theme)));
-      } catch (error) {
-        rows.push(errorRow(id, theme, 'sweep', error));
-      }
-    }
+    const rows = (await mapInSequence(fixtureIds(), id => sweepFixture(id, theme).catch((error: unknown) => [errorRow(id, theme, 'sweep', error)]))).flat();
     collected.push(...rows);
     return rows;
   }
@@ -189,17 +198,8 @@ describe('axe', () => {
       } catch (error) {
         return [errorRow(id, theme, 'examples', error)];
       }
-      for (const where of ['default', ...examples]) {
-        try {
-          const violations = await withTimeout(RENDER_LIMIT_MS, `render and scan of ${where}`, async () => {
-            await renderFixture(page, id, { ex: where === 'default' ? undefined : where });
-            return scan(page);
-          });
-          for (const violation of violations) rows.push(rowFor(id, theme, where, violation, waived));
-        } catch (error) {
-          rows.push(errorRow(id, theme, where, error));
-        }
-      }
+      const cases = await mapInSequence(['default', ...examples], where => scanCase(page, id, theme, where, waived));
+      rows.push(...cases.flat());
       for (const text of new Set(warnings)) rows.push({ id, theme, where: 'console', rule: 'react-warning', status: 'blocking', target: text });
     } finally {
       await page.close();
@@ -217,7 +217,7 @@ describe('axe', () => {
 
   for (const id of fixtureIds()) {
     for (const theme of THEMES) {
-      test(`${id} [${theme}] has no blocking axe violation`, async () => {
+      void test(`${id} [${theme}] has no blocking axe violation`, async () => {
         const blocking = (await sweepOf(theme)).filter(row => row.id === id && (row.status === 'blocking' || row.status === 'error'));
         assert.equal(blocking.length, 0, blocking.map(row => `${row.where} ${row.rule} ${row.status}: ${row.target}`).join('\n'));
       });

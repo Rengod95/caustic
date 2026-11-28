@@ -1,6 +1,6 @@
 import type { Scenario } from '../scenario-types.ts';
 
-export default [
+export const scenarios = [
   {
     name: 'invalid angle is marked',
     props: {

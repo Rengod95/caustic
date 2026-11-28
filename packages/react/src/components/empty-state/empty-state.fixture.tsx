@@ -3,16 +3,16 @@ import {
 } from '../../icons/index.ts';
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Button } from '../button/button.tsx';
-import { EmptyState, type EmptyStateProps } from './empty-state.tsx';
+import { EmptyState } from './empty-state.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'empty-state',
   render: props => (
     <EmptyState
       icon={<FolderOpen />} title="No projects yet"
       description="Projects hold your frames, themes and agent sessions. Start from a theme or describe a screen."
       actions={<Button size="sm">New project</Button>}
-      {...(props as Partial<EmptyStateProps>)}
+      {...props}
     />
   ),
   examples: {
@@ -90,4 +90,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

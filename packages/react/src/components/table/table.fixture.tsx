@@ -72,7 +72,7 @@ function Case(props: Record<string, unknown>) {
   return <Table columns={columns} rows={rows} renderCell={renderCell} rowActions={rowActions} toolbar={toolbar} page={2} pageCount={2} pagerLabel={`Pagination ${id}`} {...props} />;
 }
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'table',
   // No selection and no sort by default. The current page is 2 so the first page button is a
   // plain one; the "selected" state (page 1) shows the current-page style.
@@ -94,4 +94,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

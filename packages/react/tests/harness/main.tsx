@@ -1,8 +1,7 @@
 /// <reference types="vite/client" />
-// Test harness for the component fixtures. Playwright drives it through window.__renderFixture, which replaces the
+// Test harness for the component fixtures. Playwright drives it through window.harnessRenderFixture, which replaces the
 // render in #root. The URL sets the theme (?theme=light|dark), the freeze switch (?freeze=0 lets animations run) and,
 // for a quick look in a browser, one fixture (?c=<id>, optionally &ex=<example key>).
-import './harness.css';
 import { createRoot, type Root } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import type { ReactNode } from 'react';
@@ -17,15 +16,15 @@ const theme = query.get('theme');
 if (theme) document.documentElement.dataset.theme = theme;
 if (query.get('density') === 'compact') document.documentElement.dataset.density = 'compact';
 if (query.get('freeze') !== '0') document.body.classList.add('freeze');
-window.__EVENTS__ = [];
+window.harnessEvents = [];
 
 // Each fixture loads on its own: other components may be mid-edit by parallel authors.
-const fixtureLoaders = import.meta.glob<{ default: Fixture }>('../../src/components/*/*.fixture.tsx');
+const fixtureLoaders = import.meta.glob<{ fixture: Fixture }>('../../src/components/*/*.fixture.tsx');
 
 async function loadFixture(id: string): Promise<Fixture> {
   const load = fixtureLoaders[`../../src/components/${id}/${id}.fixture.tsx`];
   if (!load) throw new Error(`No fixture for "${id}"`);
-  return (await load()).default;
+  return (await load()).fixture;
 }
 
 const isRecord = (value: unknown): value is Json => typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -72,20 +71,20 @@ function serialize(value: unknown): unknown {
   try {
     return JSON.parse(JSON.stringify(value));
   } catch {
-    return String(value);
+    return Object.prototype.toString.call(value);
   }
 }
 
-/** One recorder per event prop of the component or of its parts; each call lands in window.__EVENTS__. */
+/** One recorder per event prop of the component or of its parts; each call lands in window.harnessEvents. */
 function recorders(id: string, owner: 'root' | 'parts'): Record<string, (...args: unknown[]) => void> {
   return Object.fromEntries(catalogEvents(id, owner).map(name => [name, (...args: unknown[]) => {
     const event: RecordedEvent = { name, args: args.map(serialize) };
-    window.__EVENTS__.push(event);
+    window.harnessEvents.push(event);
   }]));
 }
 
 function defaultCase(id: string, fixture: Fixture, props: Json): ReactNode {
-  const merged: Json = { ...recorders(id, 'root'), ...catalogDefaults(id), ...(window.__PROPS__ ?? {}), ...props };
+  const merged: Json = { ...recorders(id, 'root'), ...catalogDefaults(id), ...window.harnessProps, ...props };
   const frame = fixture.frame ?? ((node: ReactNode) => node);
   return <div className="cases"><div className="case" data-case="default">{frame(fixture.render(merged, recorders(id, 'parts')))}</div></div>;
 }
@@ -112,29 +111,30 @@ async function renderFixture(id: string, options: RenderOptions = {}): Promise<v
   const root = document.getElementById('root');
   if (!root) throw new Error('#root is missing from index.html');
   mounted?.unmount();
-  window.__EVENTS__ = [];
+  window.harnessEvents = [];
   // React reports an error that no boundary catches (often thrown in a ref or effect during commit) as a window error
   // event; a render that fails that way must fail here, not show up later as a missing slot.
-  window.__ERROR__ = undefined;
+  window.harnessError = undefined;
   const host = document.createElement('div');
   root.replaceChildren(host);
   const next = createRoot(host);
   mounted = next;
   flushSync(() => next.render(content));
   await settle();
-  if (window.__ERROR__ !== undefined) throw new Error(`render of "${id}" failed: ${window.__ERROR__}`);
+  const failure = window.harnessError;
+  if (failure !== undefined) throw new Error(`render of "${id}" failed: ${String(failure)}`);
 }
 
-window.__renderFixture = renderFixture;
-window.__examples = async id => Object.keys((await loadFixture(id)).examples);
+window.harnessRenderFixture = renderFixture;
+window.harnessExamples = async id => Object.keys((await loadFixture(id)).examples);
 
-addEventListener('error', event => { window.__ERROR__ = event.message; });
+addEventListener('error', event => { window.harnessError = event.message; });
 
 try {
   const id = query.get('c');
   if (id) await renderFixture(id, { ex: query.get('ex') ?? undefined });
 } catch (error) {
-  window.__ERROR__ = error instanceof Error ? error.message : String(error);
+  window.harnessError = error instanceof Error ? error.message : String(error);
 }
 await settle();
-window.__READY__ = true;
+window.harnessReady = true;

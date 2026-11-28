@@ -1,7 +1,7 @@
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { RadioGroup, RadioGroupItem } from './radio-group.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'radio-group',
   render: props => (
     <RadioGroup aria-label="Sizing" defaultValue="fixed" {...props}>
@@ -12,4 +12,3 @@ const fixture: Fixture = defineFixture({
   ),
   examples: {},
 });
-export default fixture;

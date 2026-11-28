@@ -4,9 +4,9 @@ import { ResizeHandle, type ResizeHandleProps } from './resize-handle.tsx';
 
 type Props = Partial<Omit<ResizeHandleProps, 'formatValueText'>> & { formatValueText?: string | ResizeHandleProps['formatValueText'] };
 
-/** Scenario props are JSON, so a function prop arrives as source text. */
+/** Scenario props are JSON, so a function prop arrives as a template where `{value}` stands for the number. */
 const toFormatter = (f: Props['formatValueText']): ResizeHandleProps['formatValueText'] =>
-  typeof f === 'string' ? (new Function(`return (${f})`)() as (v: number) => string) : f;
+  typeof f === 'string' ? (value: number) => f.replaceAll('{value}', String(value)) : f;
 
 /** The panel edge follows the handle value, so a drag visibly resizes the panel. */
 function Stage({ frameClass, ...p }: Props & { frameClass?: string }) {
@@ -42,9 +42,9 @@ function Stage({ frameClass, ...p }: Props & { frameClass?: string }) {
   );
 }
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'resize-handle',
-  render: props => <Stage {...(props as Props)} />,
+  render: props => <Stage {...props} />,
   examples: {
     edges: () => (
       <div className="flex flex-wrap items-start gap-24">
@@ -54,4 +54,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

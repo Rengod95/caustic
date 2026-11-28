@@ -1,6 +1,6 @@
 import type { Scenario } from '../scenario-types.ts';
 
-export default [
+export const scenarios = [
   {
     name: 'ArrowRight grows by step',
     props: {
@@ -404,7 +404,7 @@ export default [
       min: 240,
       max: 480,
       label: 'Panel width',
-      formatValueText: '(value) => `${value} wide`',
+      formatValueText: '{value} wide',
     },
     steps: [
       {

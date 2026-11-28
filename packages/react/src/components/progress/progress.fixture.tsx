@@ -1,7 +1,7 @@
 import { defineFixture, without, type Fixture } from '../../lib/fixture.ts';
 import { Progress } from './progress.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'progress',
   // A meter's tone follows its reading unless tone is set. The harness fills the catalog default (neutral) on every render,
   // which is not a choice, so a neutral tone on a meter is left unset here.
@@ -34,4 +34,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

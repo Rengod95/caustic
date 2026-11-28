@@ -7,7 +7,7 @@ export const specimenRows: TokenDiffRow[] = [
   { name: 'radius.control', from: '8', to: '10' },
 ];
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'token-diff',
   render: props => <div className="w-400"><TokenDiff rows={specimenRows} {...props} /></div>,
   examples: {
@@ -25,4 +25,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

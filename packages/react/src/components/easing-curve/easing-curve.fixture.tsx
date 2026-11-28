@@ -1,5 +1,5 @@
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
-import { EasingCurve, type EasingCurveLabels, type EasingCurveProps } from './easing-curve.tsx';
+import { EasingCurve, type EasingCurveLabels } from './easing-curve.tsx';
 
 const labels: EasingCurveLabels = {
   graph: 'Easing curve',
@@ -11,11 +11,10 @@ const labels: EasingCurveLabels = {
   mixed: 'Mixed',
 };
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'easing-curve',
-  render: props => <EasingCurve labels={labels} {...(props as Partial<EasingCurveProps>)} />,
+  render: props => <EasingCurve labels={labels} {...props} />,
   examples: {
     'easing-curve': () => <EasingCurve defaultBezier={[0.2, 0.8, 0.2, 1]} labels={labels} />,
   },
 });
-export default fixture;

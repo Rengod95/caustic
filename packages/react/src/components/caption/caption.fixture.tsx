@@ -3,7 +3,7 @@ import { Caption } from './caption.tsx';
 
 const DEFAULT_TEXT = 'Changes apply to every open window. Restart the app to load a new setting, and the list refreshes on its own after each sync.';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'caption',
   render: props => <Caption {...props}>{DEFAULT_TEXT}</Caption>,
   examples: {
@@ -17,4 +17,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

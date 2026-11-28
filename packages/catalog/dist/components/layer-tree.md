@@ -99,7 +99,10 @@ The default value is marked with *.
 Layer tree:
 
 ```tsx
-const noun = (names: string[]) => (names.length === 1 ? names[0]! : `${names.length} layers`);
+const noun = (names: string[]) => {
+  const [only] = names;
+  return names.length === 1 && only !== undefined ? only : `${names.length} layers`;
+};
 
 const announce = (e: LayerTreeAnnouncement) => {
   switch (e.type) {
@@ -112,6 +115,7 @@ const announce = (e: LayerTreeAnnouncement) => {
     case 'unlocked': return `Unlocked ${noun(e.names)}`;
     case 'moved': return e.position === 'inside' ? `Moved ${noun(e.names)} into ${e.target}` : `Moved ${noun(e.names)} ${e.position} ${e.target}`;
     case 'cancelled': return 'Move cancelled';
+    default: throw new Error(`Unhandled layer announcement: ${JSON.stringify(e)}`);
   }
 };
 
@@ -142,7 +146,10 @@ const ghostAt = cssVars({ '--ghost-x': '150px', '--ghost-y': '44px' });
 Layers:
 
 ```tsx
-const noun = (names: string[]) => (names.length === 1 ? names[0]! : `${names.length} layers`);
+const noun = (names: string[]) => {
+  const [only] = names;
+  return names.length === 1 && only !== undefined ? only : `${names.length} layers`;
+};
 
 const announce = (e: LayerTreeAnnouncement) => {
   switch (e.type) {
@@ -155,6 +162,7 @@ const announce = (e: LayerTreeAnnouncement) => {
     case 'unlocked': return `Unlocked ${noun(e.names)}`;
     case 'moved': return e.position === 'inside' ? `Moved ${noun(e.names)} into ${e.target}` : `Moved ${noun(e.names)} ${e.position} ${e.target}`;
     case 'cancelled': return 'Move cancelled';
+    default: throw new Error(`Unhandled layer announcement: ${JSON.stringify(e)}`);
   }
 };
 

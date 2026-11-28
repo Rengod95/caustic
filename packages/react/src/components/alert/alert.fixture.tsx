@@ -5,13 +5,13 @@ import { IconButton } from '../icon-button/icon-button.tsx';
 import { LoadingIndicator } from '../loading-indicator/loading-indicator.tsx';
 import { Progress } from '../progress/progress.tsx';
 import { Skeleton } from '../skeleton/skeleton.tsx';
-import { Alert, type AlertProps } from './alert.tsx';
+import { Alert } from './alert.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'alert',
   render: props => (
     <div className="w-384">
-      <Alert dismissLabel="Dismiss" {...(props as Partial<AlertProps>)}>
+      <Alert dismissLabel="Dismiss" {...props}>
         <b>2 tokens fail AA in dark.</b> text/tertiary on surface is 3.9 to 1.
       </Alert>
     </div>
@@ -85,4 +85,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

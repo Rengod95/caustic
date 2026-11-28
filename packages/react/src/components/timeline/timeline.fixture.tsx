@@ -6,6 +6,9 @@ import { Timeline, TimelineItem, TimelineStrong as S, type TimelineItemProps, ty
 
 type First = Pick<Partial<TimelineItemProps>, 'selected' | 'running'>;
 
+/** A flag the harness injected: the boolean itself, or nothing. */
+const flag = (value: unknown) => (typeof value === 'boolean' ? value : undefined);
+
 /** Checkpoints (was CheckpointTimeline): node layout. The first entry runs unless a case says otherwise. */
 const checkpoints = ({ selected, running = true }: First = {}) => (
   <>
@@ -45,16 +48,16 @@ const Feed = (props: Partial<TimelineProps>) => (
   </Timeline>
 );
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'timeline',
   frame: children => <div className="w-800">{children}</div>,
   // Cases: the checkpoints by default; selectionMode="single" renders the revisions; any marker value renders the activity
   // feed. Item-level props (selected, running) reach the FIRST entry.
   render: ({ selectionMode, marker, selected, running, ...props }) => {
-    const first = { selected, running } as First;
-    if (selectionMode === 'single') return <Revisions {...(props as Partial<TimelineProps>)} {...first} />;
-    if (marker != null) return <Feed {...(props as Partial<TimelineProps>)} />;
-    return <Timeline aria-label="Project history" {...(props as Partial<TimelineProps>)}>{checkpoints(first)}</Timeline>;
+    const first: First = defined({ selected: flag(selected), running: flag(running) });
+    if (selectionMode === 'single') return <Revisions {...props} {...first} />;
+    if (marker !== undefined && marker !== null) return <Feed {...props} />;
+    return <Timeline aria-label="Project history" {...props}>{checkpoints(first)}</Timeline>;
   },
   examples: {
     'checkpoint-timeline-timeline': () => <Timeline aria-label="Project history">{checkpoints()}</Timeline>,
@@ -62,4 +65,3 @@ const fixture: Fixture = defineFixture({
     'list-activity-activity-feed': () => <div className="mx-auto w-full max-w-[calc(var(--spacing)*480)]"><Feed /></div>,
   },
 });
-export default fixture;

@@ -2,7 +2,7 @@ import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Field } from '../field/field.tsx';
 import { TagInput } from './tag-input.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'tag-input',
   // Wide enough that the centre of the container is the control, not a tag.
   render: props => <div className="w-dialog-md"><TagInput aria-label="Keywords" placeholder="Add keyword" {...props} /></div>,
@@ -16,4 +16,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

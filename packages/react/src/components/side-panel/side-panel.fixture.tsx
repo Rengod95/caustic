@@ -42,10 +42,9 @@ function Pair({ attached }: { attached: boolean }) {
   );
 }
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'side-panel',
-  render: props => {
-    const p = props as Props;
+  render: (p: Props) => {
     return (
       <Frame {...defined({ placement: p.placement })} attached={p.attached === true}>
         <SidePanel
@@ -68,4 +67,3 @@ const fixture: Fixture = defineFixture({
     attached: () => <Pair attached />,
   },
 });
-export default fixture;

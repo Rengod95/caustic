@@ -9,7 +9,7 @@ import type { Locator, Page } from 'playwright';
 import { renderFixture, startHarness, type Harness } from './support/browser.ts';
 import { scenarioIds } from './support/ids.ts';
 import { scenariosDir } from './support/paths.ts';
-import { errorLine, isRecord } from './support/values.ts';
+import { errorLine, isRecord, mapInSequence } from './support/values.ts';
 import type { Expectation, Scenario, Step } from './scenario-types.ts';
 import type { RecordedEvent } from './harness/protocol.ts';
 
@@ -78,10 +78,11 @@ async function check(page: Page, id: string, ex: Expectation, events: RecordedEv
       if (got !== want) problems.push(`${ex.event} payload differs: expected ${want}, got ${got}`);
     }
   }
-  for (const [name, value] of Object.entries(ex.attr ?? {})) {
+  const attrProblems = await mapInSequence(Object.entries(ex.attr ?? {}), async ([name, value]) => {
     const got = await (await locateSlot(page, id, ex.slot ?? 'root')).getAttribute(name);
-    if (got !== value) problems.push(`[${name}] on slot ${ex.slot ?? 'root'} is ${got}, expected ${value}`);
-  }
+    return got !== value ? [`[${name}] on slot ${ex.slot ?? 'root'} is ${got}, expected ${value}`] : [];
+  });
+  problems.push(...attrProblems.flat());
   if (ex.focused) {
     const focused = await (await locateSlot(page, id, ex.focused)).evaluate(el => el === document.activeElement || el.contains(document.activeElement));
     if (!focused) problems.push(`focus is not on slot ${ex.focused}`);
@@ -95,11 +96,12 @@ async function check(page: Page, id: string, ex: Expectation, events: RecordedEv
 async function runScenario(page: Page, id: string, scenario: Scenario): Promise<string[]> {
   try {
     await renderFixture(page, id, { props: scenario.props });
-    for (const step of scenario.steps) await perform(page, id, step);
+    await mapInSequence(scenario.steps, step => perform(page, id, step));
     await page.waitForTimeout(50);
-    const events = await page.evaluate(() => window.__EVENTS__);
+    const events = await page.evaluate(() => window.harnessEvents);
     const problems: string[] = [];
-    for (const ex of scenario.expect) problems.push(...(await check(page, id, ex, events)));
+    const expectationProblems = await mapInSequence(scenario.expect, ex => check(page, id, ex, events));
+    problems.push(...expectationProblems.flat());
     return problems;
   } catch (error) {
     return [`scenario could not run: ${errorLine(error)}`];
@@ -112,15 +114,15 @@ function isScenarioList(value: unknown): value is Scenario[] {
 
 async function loadScenarios(id: string): Promise<Scenario[]> {
   const mod: unknown = await import(pathToFileURL(join(scenariosDir, `${id}.scenarios.ts`)).href);
-  const list = isRecord(mod) ? mod.default : undefined;
-  if (!isScenarioList(list)) throw new Error(`${id}.scenarios.ts must default-export a Scenario[]`);
+  const list = isRecord(mod) ? mod.scenarios : undefined;
+  if (!isScenarioList(list)) throw new Error(`${id}.scenarios.ts must export a Scenario[] named scenarios`);
   return list;
 }
 
 // Loaded up front so the test names exist before the browser starts.
 const suites = await Promise.all(scenarioIds().map(async id => ({ id, scenarios: await loadScenarios(id) })));
 
-describe('behaviour scenarios', () => {
+void describe('behaviour scenarios', () => {
   let harness: Harness | undefined;
   let active: { id: string; page: Page } | undefined;
 
@@ -144,7 +146,7 @@ describe('behaviour scenarios', () => {
 
   for (const { id, scenarios } of suites) {
     for (const scenario of scenarios) {
-      test(`${id}: ${scenario.name}`, async () => {
+      void test(`${id}: ${scenario.name}`, async () => {
         const page = await pageFor(id);
         const problems = await runScenario(page, id, scenario);
         assert.equal(problems.length, 0, problems.join('\n'));

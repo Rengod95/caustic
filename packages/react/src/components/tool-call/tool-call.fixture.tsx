@@ -4,7 +4,7 @@ import { ToolCall, ToolCallOutput } from './tool-call.tsx';
 
 const long = 'a'.repeat(160);
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'tool-call',
   render: props => (
     <div className="w-480 max-w-full">
@@ -49,4 +49,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

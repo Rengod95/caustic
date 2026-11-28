@@ -5,12 +5,19 @@ import { Chip } from './chip.tsx';
 
 const noop = () => {};
 
-const fixture: Fixture = defineFixture({
+/** The harness's recorder for an event prop: forwards the event it gets, or nothing when the harness injects no function. */
+const recorder = (value: unknown) => {
+  if (typeof value !== 'function') return undefined;
+  const record = value;
+  return (event: unknown) => { record(event); };
+};
+
+export const fixture: Fixture = defineFixture({
   id: 'chip',
   // A case chip is not interactive unless a toggle prop says so (the harness injects onClick for
   // every event), and carries a remove button so the remove slot can be measured.
   render: ({ onClick: _onClick, onRemove, ...props }) => (
-    <Chip icon={<Paperclip />} onRemove={typeof onRemove === 'function' ? (onRemove as () => void) : noop} {...props}>Button.tsx</Chip>
+    <Chip icon={<Paperclip />} onRemove={recorder(onRemove) ?? noop} {...props}>Button.tsx</Chip>
   ),
   examples: {
     'chips-and-segmented': () => (
@@ -56,4 +63,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

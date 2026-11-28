@@ -1,18 +1,26 @@
 import { Check, Moon, Palette, Trash2, WandSparkles } from '../../icons/index.ts';
+import { defined } from '../../lib/defined.ts';
 import { defineFixture, withParts, type Fixture } from '../../lib/fixture.ts';
 import { Badge } from '../badge/badge.tsx';
 import { Kbd } from '../kbd/kbd.tsx';
 import { PickerTrigger, PickerTriggerChevron } from '../picker-trigger/picker-trigger.tsx';
 import { Menu, MenuGroup, MenuHeading, MenuItem, MenuSeparator } from './menu.tsx';
 
-const fixture: Fixture = defineFixture({
+/** The harness's recorder for an event prop: forwards the event it gets, or nothing when the harness injects no function. */
+const recorder = (value: unknown) => {
+  if (typeof value !== 'function') return undefined;
+  const record = value;
+  return (event: unknown) => { record(event); };
+};
+
+export const fixture: Fixture = defineFixture({
   id: 'menu',
   // Item-level props (selected, danger, disabled, onSelect) apply to the first MenuItem.
   render: withParts(({ selected, danger, disabled, onSelect, icon: _i, end: _e, ...menu }) => (
     <Menu aria-label="Themes" {...menu} inline defaultOpen>
       <MenuGroup>
         <MenuHeading>Themes</MenuHeading>
-        <MenuItem selected={selected === true} danger={danger === true} disabled={disabled === true} onSelect={onSelect as (e: Event) => void} icon={<Check />} end="default">Lagoon</MenuItem>
+        <MenuItem selected={selected === true} danger={danger === true} disabled={disabled === true} {...defined({ onSelect: recorder(onSelect) })}icon={<Check />} end="default">Lagoon</MenuItem>
         <MenuItem icon={<Moon />}>Lagoon Dark</MenuItem>
         <MenuItem icon={<Palette />} end={<><Kbd>⌘</Kbd><Kbd>3</Kbd></>}>Orbit Brand</MenuItem>
       </MenuGroup>
@@ -40,4 +48,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

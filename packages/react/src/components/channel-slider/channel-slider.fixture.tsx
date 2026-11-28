@@ -1,7 +1,7 @@
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ChannelSlider } from './channel-slider.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'channel-slider',
   render: props => <div className="w-384"><ChannelSlider note="Each track paints the real color range of its channel." {...props} /></div>,
   examples: {
@@ -17,4 +17,3 @@ const fixture: Fixture = defineFixture({
     'hex-space': () => <div className="w-384"><ChannelSlider defaultSpace="hex" defaultValue={{ l: 0.66, c: 0.17, h: 42 }} /></div>,
   },
 });
-export default fixture;

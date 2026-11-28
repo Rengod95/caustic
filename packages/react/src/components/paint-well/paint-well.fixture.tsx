@@ -4,7 +4,7 @@ import { PaintWell, type PaintWellLabels } from './paint-well.tsx';
 const labels: PaintWellLabels = { well: 'Fill color', hex: 'Fill hex', alpha: 'Fill opacity', detach: 'Detach', mixed: 'Mixed' };
 const hint = 'Use 3, 4, 6 or 8 hex digits.';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'paint-well',
   render: props => <div className="w-280 max-w-full"><PaintWell labels={labels} message={hint} invalidMessage={hint} {...props} /></div>,
   examples: {
@@ -19,4 +19,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

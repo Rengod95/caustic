@@ -87,13 +87,25 @@ export async function startHarness(): Promise<Harness> {
           await page.addInitScript({ content: 'globalThis.__name = (f) => f;' });
           if (options.props) {
             const props = options.props;
-            await page.addInitScript(value => { window.__PROPS__ = value; }, props);
+            await page.addInitScript(value => { window.harnessProps = value; }, props);
           }
           const params = new URLSearchParams({ theme: options.theme ?? 'light', freeze: options.freeze === false ? '0' : '1' });
+          // Tests must not depend on the internet: answer every request to a foreign origin (the web font sheets, which axe also
+          // fetches itself) with an empty stylesheet, so no network error reaches the console and the console-error rule stays as strict as before.
+          const origin = new URL(url).origin;
+          await page.route(
+            target => target.protocol.startsWith('http') && target.origin !== origin,
+            route => route.fulfill({
+              status: 200,
+              contentType: 'text/css',
+              headers: { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true' },
+              body: '/* offline stand-in */',
+            }),
+          );
           // 'commit': the external font sheets can hold up 'load'; the harness says when it is ready.
           await page.goto(`${url}/?${params}`, { waitUntil: 'commit' });
-          await page.waitForFunction(() => window.__READY__ === true || window.__ERROR__ !== undefined, undefined, { timeout: 60_000 });
-          const error = await page.evaluate(() => window.__ERROR__);
+          await page.waitForFunction(() => window.harnessReady === true || window.harnessError !== undefined, undefined, { timeout: 60_000 });
+          const error = await page.evaluate(() => window.harnessError);
           if (error !== undefined) throw new Error(`Harness failed to boot: ${error}`);
           return page;
         } catch (error) {
@@ -115,11 +127,11 @@ export async function startHarness(): Promise<Harness> {
 /** Renders a fixture in the page (its default case, or one example) and waits until it is painted. */
 export async function renderFixture(page: Page, id: string, options: RenderOptions = {}): Promise<void> {
   await page.evaluate(async ([fixtureId, renderOptions]) => {
-    await window.__renderFixture(fixtureId, renderOptions);
+    await window.harnessRenderFixture(fixtureId, renderOptions);
   }, [id, options] as const);
 }
 
 /** The example keys of a fixture. */
 export function exampleKeys(page: Page, id: string): Promise<string[]> {
-  return page.evaluate(fixtureId => window.__examples(fixtureId), id);
+  return page.evaluate(fixtureId => window.harnessExamples(fixtureId), id);
 }

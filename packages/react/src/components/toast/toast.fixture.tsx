@@ -14,9 +14,9 @@ function CaseRegion(props: Partial<ToastProps>) {
   );
 }
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'toast',
-  render: props => <CaseRegion {...(props as Partial<ToastProps>)} />,
+  render: props => <CaseRegion {...props} />,
   examples: {
     // A failure: danger glyph and text on the raised panel, no auto-dismiss.
     'toast-failed': () => <Toast inline tone="danger" statusLabel="Failed" title="Publish failed" description="orbit-pay.caustic.app is unreachable" actionLabel="Retry" />,
@@ -65,4 +65,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

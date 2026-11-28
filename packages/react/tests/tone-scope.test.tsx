@@ -20,7 +20,7 @@ function tones(html: string, slot: string): string[] {
   });
 }
 
-test('scopedTone resolves tone and variant', () => {
+void test('scopedTone resolves tone and variant', () => {
   assert.deepEqual(scopedTone(null, undefined, 'solid', 'soft'), { tone: undefined, variant: 'solid' });
   assert.deepEqual(scopedTone({ tone: 'danger', variant: 'soft' }, undefined, undefined, 'soft'), { tone: 'danger', variant: 'soft' });
   assert.deepEqual(scopedTone({ tone: 'danger', variant: 'soft' }, undefined, 'solid', 'soft'), { tone: 'danger', variant: 'solid' });
@@ -28,7 +28,7 @@ test('scopedTone resolves tone and variant', () => {
   assert.deepEqual(scopedTone({ tone: 'warning', variant: 'solid' }, undefined, 'ghost', 'soft'), { tone: 'neutral', variant: 'outline' });
 });
 
-test('buttons in an alert action take the alert tone', () => {
+void test('buttons in an alert action take the alert tone', () => {
   const html = renderToStaticMarkup(
     <Alert tone="danger" action={<><IconButton label="Detail">i</IconButton><Button size="xs" variant="solid">Re-register key</Button><Button size="xs">Later</Button></>}>Key does not match.</Alert>,
   );
@@ -36,7 +36,7 @@ test('buttons in an alert action take the alert tone', () => {
   assert.deepEqual(tones(html, 'icon-button'), ['danger/ghost']);
 });
 
-test('an explicit tone wins and the dismiss takes the tone', () => {
+void test('an explicit tone wins and the dismiss takes the tone', () => {
   const html = renderToStaticMarkup(
     <Alert tone="warning" dismissible dismissLabel="Dismiss" action={<Button size="xs" tone="neutral" variant="outline">Open</Button>}>Settings file changed.</Alert>,
   );
@@ -44,7 +44,7 @@ test('an explicit tone wins and the dismiss takes the tone', () => {
   assert.deepEqual(tones(html, 'alert-dismiss'), ['warning/ghost']);
 });
 
-test('outside an alert nothing changes', () => {
+void test('outside an alert nothing changes', () => {
   const html = renderToStaticMarkup(<><Button>Save</Button><IconButton label="More">m</IconButton></>);
   assert.deepEqual(tones(html, 'button'), ['neutral/solid']);
   assert.deepEqual(tones(html, 'icon-button'), ['neutral/ghost']);

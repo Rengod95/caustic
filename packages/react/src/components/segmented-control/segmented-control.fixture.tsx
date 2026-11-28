@@ -3,7 +3,7 @@ import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../tabs/tabs.tsx';
 import { SegmentedControl, SegmentedControlItem } from './segmented-control.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'segmented-control',
   render: props => (
     <SegmentedControl aria-label="View" defaultValue="prototype" {...props}>
@@ -44,4 +44,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

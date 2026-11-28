@@ -2,7 +2,7 @@ import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Thinking } from '../thinking/thinking.tsx';
 import { Message, MessageCode } from './message.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'message',
   render: props => {
     return (
@@ -26,4 +26,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

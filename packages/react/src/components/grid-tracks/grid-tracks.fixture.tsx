@@ -22,9 +22,9 @@ function Sample(props: Partial<GridTracksProps>) {
   );
 }
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'grid-tracks',
-  render: props => <Sample {...(props as Partial<GridTracksProps>)} />,
+  render: props => <Sample {...props} />,
   examples: {
     // Each size steps the row and field height (24 / 28 / 32 / 40), the type, the insets and the gaps.
     'grid-tracks-sizes': () => (
@@ -34,4 +34,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

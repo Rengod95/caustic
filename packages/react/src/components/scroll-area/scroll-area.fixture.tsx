@@ -24,11 +24,10 @@ function Frame(props: ScrollAreaProps) {
   );
 }
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'scroll-area',
-  render: props => <Frame {...(props as ScrollAreaProps)} />,
+  render: props => <Frame {...props} />,
   examples: {
     vertical: () => <Frame scrollbar="always" fade label="Layers" />,
   },
 });
-export default fixture;

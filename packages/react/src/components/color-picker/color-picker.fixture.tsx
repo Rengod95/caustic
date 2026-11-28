@@ -26,7 +26,7 @@ const labels: ColorPickerLabels = {
   mixed: 'Mixed',
 };
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'color-picker',
   render: props => <ColorPicker value={orange} swatches={specimenSwatches} labels={labels} {...props} />,
   examples: {
@@ -48,4 +48,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

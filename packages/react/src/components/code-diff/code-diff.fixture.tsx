@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { defined } from '../../lib/defined.ts';
 import { defineFixture, withParts, type Fixture } from '../../lib/fixture.ts';
 import { CodeDiff, CodeDiffComment, CodeDiffHunk, CodeDiffLine, CodeDiffToken as T, type CodeDiffDecision, type CodeDiffKind, type CodeDiffSyntax } from './code-diff.tsx';
@@ -14,20 +15,23 @@ const lines = (kind?: CodeDiffKind, syntax?: CodeDiffSyntax) => (
   </>
 );
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'code-diff',
   // Line and token props (kind, syntax) apply to the first line / token.
   // Hunk review: a decision (or a hunk header) renders the lines as one hunk with a comment after the first added line; onComment and onDecide go to the first line and the hunk.
-  render: withParts(({ kind, syntax, number: _n, decision, header, onDecide, onComment, ...props }) => (
+  render: withParts(({ kind, syntax, number: _n, decision, header, onDecide, onComment, ...props }: {
+    kind?: CodeDiffKind; syntax?: CodeDiffSyntax; decision?: CodeDiffDecision; header?: ReactNode;
+    onDecide?: (decision: 'accepted' | 'rejected') => void; onComment?: () => void;
+  } & Record<string, unknown>) => (
     <CodeDiff aria-label="Changes to PricingCard.tsx" filename="PricingCard.tsx" added={3} removed={2} {...props}>
       {decision !== undefined || header !== undefined
         ? (
           <CodeDiffHunk
-            header={typeof header === 'string' ? header : '@@ -12,5 +12,6 @@ PricingCard'} decision={(decision as CodeDiffDecision | undefined) ?? 'pending'}
-            {...defined({ onDecide: onDecide as ((d: 'accepted' | 'rejected') => void) | undefined })}
+            header={typeof header === 'string' ? header : '@@ -12,5 +12,6 @@ PricingCard'} decision={decision ?? 'pending'}
+            {...defined({ onDecide })}
           >
             <CodeDiffLine
-              number={12} commentLabel="Comment on line 12" {...defined({ onComment: onComment as (() => void) | undefined })}
+              number={12} commentLabel="Comment on line 12" {...defined({ onComment })}
             >
               <T syntax="keyword">export function</T> PricingCard({'{ plan }'}) {'{'}
             </CodeDiffLine>
@@ -35,7 +39,7 @@ const fixture: Fixture = defineFixture({
             <CodeDiffLine number={13} kind="add">{'  '}<T syntax="keyword">return</T> &lt;Card <T syntax="property">radius</T>=<T syntax="string">"card"</T>&gt;</CodeDiffLine>
           </CodeDiffHunk>
         )
-        : lines(kind as CodeDiffKind | undefined, syntax as CodeDiffSyntax | undefined)}
+        : lines(kind, syntax)}
     </CodeDiff>
   )),
   examples: {
@@ -44,4 +48,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;
