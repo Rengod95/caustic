@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { House, Menu, Palette, Search, Terminal, X } from 'lucide-react';
-import { IconButton, Input, ListNavigation, ListNavigationGroup, ListNavigationItem } from '@caustic/react';
+import { IconButton, Input, NavList, NavListGroup, NavListItem } from '@caustic/react';
 import { componentGroups, foundationPages, specs, componentIds } from './data.ts';
 import { hrefFor, type Route } from './router.ts';
 import { Controls } from './settings.tsx';
@@ -18,29 +18,29 @@ function Nav({ route, query }: { route: Route; query: string }) {
     .filter(g => g.items.length > 0), [q]);
   const showFoundation = !q || 'foundation color typography space radius elevation motion icons'.includes(q);
   return (
-    <ListNavigation aria-label="Documentation">
+    <NavList aria-label="Documentation">
       {!q ? (
-        <ListNavigationGroup>
-          <ListNavigationItem icon={<House />} href={hrefFor.home} current={isCurrent(route, 'home')}>Introduction</ListNavigationItem>
-          <ListNavigationItem icon={<Terminal />} href={hrefFor.agents} current={isCurrent(route, 'agents')}>For agents</ListNavigationItem>
-        </ListNavigationGroup>
+        <NavListGroup>
+          <NavListItem icon={<House />} href={hrefFor.home} current={isCurrent(route, 'home')}>Introduction</NavListItem>
+          <NavListItem icon={<Terminal />} href={hrefFor.agents} current={isCurrent(route, 'agents')}>For agents</NavListItem>
+        </NavListGroup>
       ) : null}
       {showFoundation ? (
-        <ListNavigationGroup heading="Foundation">
+        <NavListGroup heading="Foundation">
           {foundationPages.map(p => (
-            <ListNavigationItem key={p.slug} icon={<Palette />} href={hrefFor.foundation(p.slug)} current={isCurrent(route, `f:${p.slug}`)}>{p.title}</ListNavigationItem>
+            <NavListItem key={p.slug} icon={<Palette />} href={hrefFor.foundation(p.slug)} current={isCurrent(route, `f:${p.slug}`)}>{p.title}</NavListItem>
           ))}
-        </ListNavigationGroup>
+        </NavListGroup>
       ) : null}
       {groups.map(g => (
-        <ListNavigationGroup key={g.title} heading={g.title}>
+        <NavListGroup key={g.title} heading={g.title}>
           {g.items.map(s => (
-            <ListNavigationItem key={s.id} href={hrefFor.component(s.id)} current={isCurrent(route, `c:${s.id}`)}>{s.name}</ListNavigationItem>
+            <NavListItem key={s.id} href={hrefFor.component(s.id)} current={isCurrent(route, `c:${s.id}`)}>{s.name}</NavListItem>
           ))}
-        </ListNavigationGroup>
+        </NavListGroup>
       ))}
       {q && groups.length === 0 && !showFoundation ? <p className="m-0 px-8 font-ui text-body text-text-tertiary">No component matches “{query}”.</p> : null}
-    </ListNavigation>
+    </NavList>
   );
 }
 

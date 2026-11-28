@@ -1,16 +1,16 @@
 import { cva } from 'class-variance-authority';
-import type { Radius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { Radius2, Shadow2, Variant2 } from '../../lib/common-props.ts';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
 
 // The raised fill and its focus gap: a focus ring inside the panel gets the panel colour, not the page colour.
 const raised = 'bg-surface-raised [--cs-focus-offset:var(--color-surface-raised)]';
 
 /**
- * The floating surface: a raised solid fill with one shadow (FOUNDATION 깊이). Select, Combobox and DatePicker import it:
- * edit the anatomy here only. variant solid (default) is the raised fill; soft fills with the tone's wash (neutral:
- * surface-muted); outline draws a 1px rim in the tone's edge colour (neutral: border); ghost is the raised fill without
- * shadow (Menu passes shadow none). A hued solid or ghost surface draws the same rim. radius replaces the md corner; shadow
- * picks the elevation. Each axis value is one class, so no two classes set the same property.
+ * The floating surface: a raised solid fill with one shadow, the elevation step. Select, Combobox and DatePicker import it:
+ * edit the anatomy here only. variant solid (default) is the raised fill; soft fills with surface-muted; subtle is the
+ * soft fill with a 1px inside edge; outline draws a 1px rim in the border colour; ghost is the raised fill without
+ * shadow (Menu passes shadow none). radius replaces the md corner; shadow picks the elevation. Each axis value is one
+ * class, so no two classes set the same property.
  */
 const menuSurfaceCva = cva(
   'relative min-w-menu-min p-4 text-body text-text outline-none',
@@ -21,42 +21,21 @@ const menuSurfaceCva = cva(
         css: 'data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side',
         none: '',
       },
-      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-      variant: { solid: raised, subtle: '', soft: '', outline: raised, ghost: raised },
+      variant: {
+        solid: raised,
+        subtle: `bg-surface-muted [--cs-focus-offset:var(--color-surface-muted)] ${subtleEdgeClass.neutral}`,
+        soft: 'bg-surface-muted [--cs-focus-offset:var(--color-surface-muted)]',
+        outline: `${raised} outline outline-1 -outline-offset-1 outline-border`,
+        ghost: raised,
+      },
       radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
       shadow: { none: 'shadow-none', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
     },
-    compoundVariants: [
-      { variant: 'solid', tone: 'success', className: 'outline outline-1 -outline-offset-1 outline-success-edge' },
-      { variant: 'solid', tone: 'warning', className: 'outline outline-1 -outline-offset-1 outline-warning-edge' },
-      { variant: 'solid', tone: 'danger', className: 'outline outline-1 -outline-offset-1 outline-danger-edge' },
-      { variant: 'solid', tone: 'info', className: 'outline outline-1 -outline-offset-1 outline-info-edge' },
-      { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted [--cs-focus-offset:var(--color-surface-muted)]' },
-      { variant: 'soft', tone: 'success', className: 'bg-success-wash [--cs-focus-offset:var(--color-success-wash)]' },
-      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash [--cs-focus-offset:var(--color-warning-wash)]' },
-      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash [--cs-focus-offset:var(--color-danger-wash)]' },
-      { variant: 'soft', tone: 'info', className: 'bg-info-wash [--cs-focus-offset:var(--color-info-wash)]' },
-      { variant: 'subtle', tone: 'neutral', className: `bg-surface-muted [--cs-focus-offset:var(--color-surface-muted)] ${subtleEdgeClass.neutral}` },
-      { variant: 'subtle', tone: 'success', className: `bg-success-wash [--cs-focus-offset:var(--color-success-wash)] ${subtleEdgeClass.success}` },
-      { variant: 'subtle', tone: 'warning', className: `bg-warning-wash [--cs-focus-offset:var(--color-warning-wash)] ${subtleEdgeClass.warning}` },
-      { variant: 'subtle', tone: 'danger', className: `bg-danger-wash [--cs-focus-offset:var(--color-danger-wash)] ${subtleEdgeClass.danger}` },
-      { variant: 'subtle', tone: 'info', className: `bg-info-wash [--cs-focus-offset:var(--color-info-wash)] ${subtleEdgeClass.info}` },
-      { variant: 'outline', tone: 'neutral', className: 'outline outline-1 -outline-offset-1 outline-border' },
-      { variant: 'outline', tone: 'success', className: 'outline outline-1 -outline-offset-1 outline-success-edge' },
-      { variant: 'outline', tone: 'warning', className: 'outline outline-1 -outline-offset-1 outline-warning-edge' },
-      { variant: 'outline', tone: 'danger', className: 'outline outline-1 -outline-offset-1 outline-danger-edge' },
-      { variant: 'outline', tone: 'info', className: 'outline outline-1 -outline-offset-1 outline-info-edge' },
-      { variant: 'ghost', tone: 'success', className: 'outline outline-1 -outline-offset-1 outline-success-edge' },
-      { variant: 'ghost', tone: 'warning', className: 'outline outline-1 -outline-offset-1 outline-warning-edge' },
-      { variant: 'ghost', tone: 'danger', className: 'outline outline-1 -outline-offset-1 outline-danger-edge' },
-      { variant: 'ghost', tone: 'info', className: 'outline outline-1 -outline-offset-1 outline-info-edge' },
-    ],
-    defaultVariants: { enter: 'css', tone: 'neutral', variant: 'solid', radius: 'md', shadow: 'md' },
+    defaultVariants: { enter: 'css', variant: 'solid', radius: 'md', shadow: 'md' },
   },
 );
 
 export interface MenuSurfaceProps {
-  tone?: Tone2;
   variant?: Variant2;
   radius?: Radius2;
   shadow?: Shadow2;
@@ -66,12 +45,12 @@ export interface MenuSurfaceProps {
 
 /** Classes for the floating surface. */
 export function menuSurfaceVariants(props: MenuSurfaceProps = {}): string {
-  return menuSurfaceCva({ enter: props.enter, tone: props.tone, variant: props.variant, radius: props.radius, shadow: props.shadow });
+  return menuSurfaceCva({ enter: props.enter, variant: props.variant, radius: props.radius, shadow: props.shadow });
 }
 
 /**
  * Group heading: non-interactive label. The 3px / 1px margins bring the block to the specimen height (28px) while the
- * padding stays 5px. caps (owner 2026-10-28; Menu and the Combobox groups) is the uppercase tracked caption, as the List
+ * padding stays 5px. caps (Menu and the Combobox groups) is the uppercase tracked caption, as the List
  * heading, so the groups read at a glance; caps false is the earlier sentence-case label role, kept as the default for the
  * importers that have not moved yet (Select).
  */
@@ -85,11 +64,11 @@ export const menuHeadingVariants = cva('mb-2 mt-4 py-6 text-text-tertiary', {
 });
 
 /**
- * The option row scale (D8), shared by every row that lists choices in a floating surface: Menu items, Select options,
+ * The option row scale, shared by every row that lists choices in a floating surface: Menu items, Select options,
  * Combobox options and rows. The same size name is the same row everywhere:
- *   xs 32 (row-md) · sm 36 (row-lg) · md 40 (row-xl) · lg 44 (row-2xl); inline padding 8 / 10 / 12 / 12, gap 8 / 8 / 10 / 10,
+ *   xs 32 (row-md), sm 36 (row-lg), md 40 (row-xl), lg 44 (row-2xl); inline padding 8 / 10 / 12 / 12, gap 8 / 8 / 10 / 10,
  *   body text, 16px icons centred on the row (items-center on a single-line row; a two-line row grows from min-height).
- * There is no 28px row (owner 2026-11-25: too thin).
+ * There is no 28px row: it reads too thin.
  */
 export const optionRowSize = {
   xs: 'min-h-row-md gap-8 px-8',
@@ -101,46 +80,42 @@ export type OptionRowSize = keyof typeof optionRowSize;
 
 /**
  * One action or choice. The item corner is sm, concentric inside the md surface. Rows are 4px apart, the same as the
- * surface padding (owner 2026-11-12). Hover and the keyboard highlight share fill-hover; a destructive item uses danger-wash
- * under the pointer and the highlight (owner 2026-10-28, A). The selected item takes fill-selected and keeps its text colours;
+ * surface padding. Hover and the keyboard highlight share fill-hover; a destructive item uses danger-wash
+ * under the pointer and the highlight. The selected item takes fill-selected and keeps its text colours;
  * the trailing check marks the choice. Disabled is colour: a disabled selected item is surface-muted with disabled text.
  */
 export const menuItemVariants = cva([
-  // Item corner sm (8): concentric inside the md (14) surface with its 4px padding (P5).
+  // Item corner sm (8): concentric inside the md (14) surface with its 4px padding.
   'flex w-full min-w-0 cursor-pointer items-center rounded-sm text-left text-body outline-none transition-control',
   'hover:bg-fill-hover data-[highlighted]:bg-fill-hover',
-  // No focus ring on items (owner 2026-10-28): focus follows the pointer, and the highlight fill already marks the active
+  // No focus ring on items: focus follows the pointer, and the highlight fill already marks the active
   // item for keyboard users, so the ring is suppressed. Select options inherit this.
   'focus-visible:bg-fill-hover focus-visible:shadow-none',
-  'data-[tone=danger]:hover:bg-danger-wash data-[tone=danger]:data-[highlighted]:bg-danger-wash data-[tone=danger]:focus-visible:bg-danger-wash',
+  'data-[danger]:hover:bg-danger-wash data-[danger]:data-[highlighted]:bg-danger-wash data-[danger]:focus-visible:bg-danger-wash',
   'data-[selected]:not-data-[disabled]:bg-fill-selected data-[selected]:not-data-[disabled]:hover:bg-fill-selected data-[selected]:not-data-[disabled]:data-[highlighted]:bg-fill-selected',
   'data-[disabled]:pointer-events-none data-[disabled]:text-text-disabled data-[disabled]:data-[selected]:bg-surface-muted',
 ], {
   variants: {
-    // The item tone colours its label (and its icon, menuIconVariants).
-    tone: {
-      neutral: 'text-text', success: 'text-success-text', warning: 'text-warning-text', danger: 'text-danger-text', info: 'text-info-text',
-    },
-    /** The option row scale (optionRowSize): xs 32 · sm 36 · md 40 · lg 44. */
+    // A destructive item colours its label and its icon (menuIconVariants) in the danger text colour.
+    danger: { true: 'text-danger-text', false: 'text-text' },
+    /** The option row scale (optionRowSize): xs 32, sm 36, md 40, lg 44. */
     size: optionRowSize,
   },
-  defaultVariants: { tone: 'neutral', size: 'xs' },
+  defaultVariants: { danger: false, size: 'xs' },
 });
 
 /**
- * Leading icon / swatch: 16px, tertiary; the item tone's text colour on a toned item (danger for destructive items); primary
- * on the selected item (it reads at full strength on the selected fill). Disabled is colour and the tone drops: the group-data
- * rules (0,2,0) beat the tone class, and the stacked disabled + selected rule (0,3,0) beats the selected one whatever their CSS order.
+ * Leading icon / swatch: 16px, tertiary; the danger text colour on a destructive item; primary
+ * on the selected item (it reads at full strength on the selected fill). Disabled is colour and the danger colour drops: the group-data
+ * rules (0,2,0) beat the danger class, and the stacked disabled + selected rule (0,3,0) beats the selected one whatever their CSS order.
  */
 export const menuIconVariants = cva(
   'inline-flex shrink-0 items-center [&_svg]:size-icon-md group-data-[selected]:text-text group-data-[disabled]:text-text-disabled group-data-[disabled]:group-data-[selected]:text-text-disabled',
   {
     variants: {
-      tone: {
-        neutral: 'text-text-tertiary', success: 'text-success-text', warning: 'text-warning-text', danger: 'text-danger-text', info: 'text-info-text',
-      },
+      danger: { true: 'text-danger-text', false: 'text-text-tertiary' },
     },
-    defaultVariants: { tone: 'neutral' },
+    defaultVariants: { danger: false },
   },
 );
 

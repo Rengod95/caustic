@@ -3,11 +3,11 @@ import * as A from '@radix-ui/react-accordion';
 import { ChevronDown, ChevronRight } from '../../icons/index.ts';
 import { createContext, useContext, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Gap2, Shadow2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Gap2, Shadow2, Size2, Variant2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { Collapse } from '../../lib/motion-presets.tsx';
 import {
-  accordionContentVariants, accordionGlyphVariants, accordionHeaderVariants, accordionItemVariants, accordionTriggerVariants, accordionVariants,
+  accordionContentVariants, accordionGlyphClass, accordionHeaderVariants, accordionItemVariants, accordionTriggerVariants, accordionVariants,
 } from './accordion.variants.ts';
 
 /** flush = hairline rows; separated = one card per item; solid, subtle, soft, outline, ghost = cards in that emphasis. */
@@ -17,7 +17,6 @@ export type AccordionSize = Exclude<Size2, 'xl'>;
 
 interface AccordionLook {
   variant: AccordionVariant;
-  tone?: Tone2 | undefined;
   size?: AccordionSize | undefined;
   radius?: BlockRadius2 | undefined;
   shadow?: Shadow2 | undefined;
@@ -37,13 +36,11 @@ function toOpenList(value: string | string[] | undefined): string[] {
 export interface AccordionProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'dir' | 'onChange'> {
   /** flush = hairline rows (default); separated = one card per item; solid, subtle, soft, outline, ghost = cards in that emphasis. */
   variant?: AccordionVariant;
-  /** Status colour family: the card face and text in a card emphasis; the icon and chevron on flush and separated. */
-  tone?: Tone2;
   /** Item corner radius. Unset: none on flush rows, md on cards. */
   radius?: BlockRadius2;
   /** Item elevation. Unset keeps none. */
   shadow?: Shadow2;
-  /** Header row height and type: xs 28 · sm 32 · md 44 (default) · lg 48 with larger type. */
+  /** Header row height and type: xs 28, sm 32, md 44 (default), lg 48 with larger type. */
   size?: AccordionSize;
   /** Space between the items: auto (8 on cards, none on flush rows) or a gap token. */
   gap?: Gap2;
@@ -61,14 +58,14 @@ export interface AccordionProps extends Omit<ComponentProps<'div'>, 'defaultValu
 }
 
 /** Collapsible sections: flush hairline rows or cards. Compose with AccordionItem, AccordionTrigger and AccordionContent. */
-export function Accordion({ type = 'single', variant, tone, radius, shadow, size, gap, value, defaultValue, onValueChange, collapsible = true, disabled = false, className, children, ...props }: AccordionProps) {
+export function Accordion({ type = 'single', variant, radius, shadow, size, gap, value, defaultValue, onValueChange, collapsible = true, disabled = false, className, children, ...props }: AccordionProps) {
   const v = variant ?? 'flush';
   const [open, setOpen] = useControllableState<string[]>({
     value: value === undefined ? undefined : toOpenList(value),
     defaultValue: toOpenList(defaultValue),
     onChange: next => onValueChange?.(type === 'multiple' ? next : (next[0] ?? '')),
   });
-  const look: AccordionLook = { variant: v, tone, size, radius, shadow, open };
+  const look: AccordionLook = { variant: v, size, radius, shadow, open };
   const root = cn(accordionVariants({ variant: v, gap }), className);
   return (
     <LookCtx.Provider value={look}>
@@ -90,13 +87,13 @@ export function Accordion({ type = 'single', variant, tone, radius, shadow, size
 export interface AccordionItemProps extends ComponentProps<typeof A.Item> {}
 
 export function AccordionItem({ value, className, ...props }: AccordionItemProps) {
-  const { variant, tone, radius, shadow, open } = useContext(LookCtx);
+  const { variant, radius, shadow, open } = useContext(LookCtx);
   const isOpen = open.includes(value);
   return (
     <ItemCtx.Provider value={{ open: isOpen }}>
       <A.Item
         value={value} data-slot="accordion-item"
-        className={cn(accordionItemVariants({ variant, tone, radius: radius ?? (variant === 'flush' ? 'none' : 'md'), shadow }), className)}
+        className={cn(accordionItemVariants({ variant, radius: radius ?? (variant === 'flush' ? 'none' : 'md'), shadow }), className)}
         {...props}
       />
     </ItemCtx.Provider>
@@ -113,18 +110,18 @@ export interface AccordionTriggerProps extends ComponentProps<typeof A.Trigger> 
 }
 
 export function AccordionTrigger({ icon, accessory, chevron = 'end', className, children, ...props }: AccordionTriggerProps) {
-  const { tone, size, variant } = useContext(LookCtx);
+  const { size, variant } = useContext(LookCtx);
   return (
     <A.Header className={accordionHeaderVariants({ variant })}>
       <A.Trigger
         data-slot="accordion-trigger"
-        className={cn(accordionTriggerVariants({ size, variant }), (tone ?? 'neutral') === 'neutral' && variant !== 'solid' && 'hover:[&_[data-slot=accordion-chevron]]:text-text-secondary', className)}
+        className={cn(accordionTriggerVariants({ size, variant }), variant !== 'solid' && 'hover:[&_[data-slot=accordion-chevron]]:text-text-secondary', className)}
         {...props}
       >
-        {chevron === 'start' ? <ChevronRight data-slot="accordion-chevron" aria-hidden className={cn('size-icon-md transition-[rotate] duration-base ease-out group-data-[state=open]:rotate-90', accordionGlyphVariants({ tone }))} /> : null}
-        {icon ? <span data-slot="accordion-icon" aria-hidden className={cn('inline-flex size-icon-sm [&_svg]:size-full', accordionGlyphVariants({ tone }))}>{icon}</span> : null}
+        {chevron === 'start' ? <ChevronRight data-slot="accordion-chevron" aria-hidden className={cn('size-icon-md transition-[rotate] duration-base ease-out group-data-[state=open]:rotate-90', accordionGlyphClass)} /> : null}
+        {icon ? <span data-slot="accordion-icon" aria-hidden className={cn('inline-flex size-icon-sm [&_svg]:size-full', accordionGlyphClass)}>{icon}</span> : null}
         {children}
-        {/* A Badge accessory drops its fill and tone with the disabled trigger: every badge takes the disabled fill and text,
+        {/* A Badge accessory drops its fill and colour with the disabled trigger: every badge takes the disabled fill and text,
             and an outline badge keeps no fill and takes the disabled border. */}
         {accessory ? (
           <span
@@ -136,7 +133,7 @@ export function AccordionTrigger({ icon, accessory, chevron = 'end', className, 
             )}
           >{accessory}</span>
         ) : null}
-        {chevron === 'end' ? <ChevronDown data-slot="accordion-chevron" aria-hidden className={cn('ms-auto size-icon-md transition-[rotate] duration-base ease-out group-data-[state=open]:rotate-180', accordionGlyphVariants({ tone }))} /> : null}
+        {chevron === 'end' ? <ChevronDown data-slot="accordion-chevron" aria-hidden className={cn('ms-auto size-icon-md transition-[rotate] duration-base ease-out group-data-[state=open]:rotate-180', accordionGlyphClass)} /> : null}
       </A.Trigger>
     </A.Header>
   );

@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 
-// The Fresnel chat input (apps/desktop/src/views/composer.tsx): a raised box, 20px corner (Fresnel 2xl + 4), elevation 3, the
-// resting 1px edge kept under the focus ring (focus adds the ring only). The text starts 48px high and grows with its content up
+// The chat input: a raised box with a 20px corner and elevation 3, the resting 1px edge kept under the focus ring (focus adds
+// the ring only). The text starts 48px high and grows with its content up
 // to 240px (about eleven lines), then scrolls inside. The footer is one 36px row under the text: attach and the left chips at
 // the start, the right chips, stop and send at the end. A disabled box takes the disabled fill and edge and keeps its elevation.
 export const composerVariants = cva([

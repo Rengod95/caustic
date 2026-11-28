@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 
-// Layout and typography only: no band, tone or radius. size steps the title (sm title-sm 15, md title 17, lg title-lg 21),
+// Layout and typography only: no band or radius. size steps the title (sm title-sm 15, md title 17, lg title-lg 21),
 // the count and the description. divided draws the divider token (shadow-divider) under the header and keeps 12px below it.
 
 export const sectionHeaderVariants = cva('flex w-full', {

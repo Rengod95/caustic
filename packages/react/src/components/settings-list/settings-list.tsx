@@ -2,16 +2,16 @@
 import { createContext, useContext, useId, type ComponentProps, type ReactNode } from 'react';
 import { CircleCheck, Info, TriangleAlert } from '../../icons/index.ts';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Gap2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Gap2, Variant2 } from '../../lib/common-props.ts';
 import {
   settingsListDescriptionVariants, settingsListEndVariants, settingsListHeaderVariants, settingsListSectionVariants, settingsListSurfaceVariants,
   settingsListTitleRowVariants, settingsListTitleVariants, settingsNoteActionVariants, settingsNoteIconVariants, settingsNoteTextVariants,
   settingsNoteVariants, settingsRowBadgesVariants, settingsRowControlVariants, settingsRowDescriptionVariants, settingsRowEndVariants,
   settingsRowInfoVariants, settingsRowLabelGroupVariants, settingsRowLabelTextVariants, settingsRowLabelVariants, settingsRowLeadVariants,
-  settingsRowLineVariants, settingsRowMainVariants, settingsRowNotesVariants, settingsRowVariants, type SettingsNoteTone, type SettingsSize,
+  settingsRowLineVariants, settingsRowMainVariants, settingsRowNotesVariants, settingsRowVariants, type SettingsNoteStatus, type SettingsSize,
 } from './settings-list.variants.ts';
 
-export type { SettingsNoteTone, SettingsSize } from './settings-list.variants.ts';
+export type { SettingsNoteStatus, SettingsSize } from './settings-list.variants.ts';
 
 /** A node that renders something: not null, undefined or false. */
 const present = (node: ReactNode): boolean => node !== undefined && node !== null && node !== false;
@@ -30,8 +30,6 @@ export interface SettingsListProps extends Omit<ComponentProps<'section'>, 'titl
   end?: ReactNode;
   /** aria-label of the section when there is no title. */
   label?: string;
-  /** Status colour of the face or the edge; neutral (default) is ink. */
-  tone?: Tone2;
   /** Surface emphasis: outline (default), solid, subtle, soft or ghost. */
   variant?: Variant2;
   /** Corner radius of the surface; md by default. */
@@ -46,10 +44,10 @@ export interface SettingsListProps extends Omit<ComponentProps<'section'>, 'titl
 
 /**
  * A settings section: a header (title, description, end action) over a surface that holds the rows and notes.
- * The surface draws the face and edge of its variant and tone.
+ * The surface draws the face and edge of its variant.
  */
 export function SettingsList({
-  title, headingLevel = 2, description, end, label, tone, variant, radius, gap, size, className, children, ...props
+  title, headingLevel = 2, description, end, label, variant, radius, gap, size, className, children, ...props
 }: SettingsListProps): ReactNode {
   const titleId = useId();
   const hasTitle = present(title);
@@ -85,7 +83,7 @@ export function SettingsList({
       ) : null}
       <div
         data-slot="settings-list-surface"
-        className={settingsListSurfaceVariants({ tone, variant, radius, gap, size: rowSize })}
+        className={settingsListSurfaceVariants({ variant, radius, gap, size: rowSize })}
       >
         <SettingsSizeContext.Provider value={rowSize}>{children}</SettingsSizeContext.Provider>
       </div>
@@ -179,14 +177,14 @@ export function SettingsRow({
 
 export interface SettingsNoteProps extends Omit<ComponentProps<'div'>, 'children' | 'role'> {
   /** Status of the note: the icon takes its colour; the text stays secondary. warning (default) and danger use the triangle. */
-  tone?: SettingsNoteTone;
+  status?: SettingsNoteStatus;
   /** The note text. */
   children: ReactNode;
   /** Actions under the text, indented to its start (Button xs). */
   actions?: ReactNode;
 }
 
-const noteIcon: Record<SettingsNoteTone, ReactNode> = {
+const noteIcon: Record<SettingsNoteStatus, ReactNode> = {
   neutral: <Info />,
   info: <Info />,
   success: <CircleCheck />,
@@ -198,12 +196,12 @@ const noteIcon: Record<SettingsNoteTone, ReactNode> = {
  * A status note under a row, for a warning or an error about that row. Its size follows the row's type; it has no size or
  * variant axis, so it does not shift off the row text.
  */
-export function SettingsNote({ tone = 'warning', children, actions, className, ...props }: SettingsNoteProps): ReactNode {
+export function SettingsNote({ status = 'warning', children, actions, className, ...props }: SettingsNoteProps): ReactNode {
   return (
     <div {...props} role="note" data-slot="settings-note" className={cn(settingsNoteVariants(), className)}>
       <div className={settingsNoteTextVariants()}>
-        <span data-slot="settings-note-icon" aria-hidden="true" className={settingsNoteIconVariants({ tone })}>
-          {noteIcon[tone]}
+        <span data-slot="settings-note-icon" aria-hidden="true" className={settingsNoteIconVariants({ status })}>
+          {noteIcon[status]}
         </span>
         <span className="min-w-0 text-text-secondary">{children}</span>
       </div>

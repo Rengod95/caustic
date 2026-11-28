@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['property.panel', 'agent.conversation'],
   placement: ['start', 'end'],
   keywords: ['sidebar', 'dock', 'pane', 'inspector panel', 'drawer', 'aside'],
-  pairs: ['list-navigation', 'layer-tree', 'scroll-area', 'tabs'],
+  pairs: ['nav-list', 'layer-tree', 'scroll-area', 'tabs'],
   consider: [
     { id: 'sheet', when: 'the panel opens over the page for a short task and then closes' },
   ],

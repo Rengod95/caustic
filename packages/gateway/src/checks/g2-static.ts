@@ -227,7 +227,7 @@ function checkProps(c: Collector, spec: ComponentSpec, main: string) {
   const param = sig?.getParameters()[0];
   if (!param) { c.fail({ gate: 'G2', check: 'props', message: `${exportName} takes no props.` }); return; }
   const propsType = checker.getTypeOfSymbolAtLocation(param, sf);
-  // Compound components: a spec prop may live on a part (ListNavigationItem, CardTitle…) instead of the root.
+  // Compound components: a spec prop may live on a part (NavListItem, CardTitle…) instead of the root.
   const partProps = checker.getExportsOfModule(sym!)
     .filter(e => e.name !== exportName && e.name.startsWith(exportName))
     .map(e => checker.getTypeOfSymbolAtLocation(e, sf).getCallSignatures()[0]?.getParameters()[0])

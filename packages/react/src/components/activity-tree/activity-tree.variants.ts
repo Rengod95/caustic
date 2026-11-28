@@ -3,7 +3,7 @@ import { gap2Class, radius2Class, subtleEdgeClass, type Variant2 } from '../../l
 
 // Foundation 2.0 (D8). The box is a list container: variant boxes the tree (ghost = bare, the default; soft = the soft fill;
 // subtle = the soft fill plus a 1px edge; outline = a 1px edge). solid is not offered: the rows keep their own text colours,
-// and a tree box is a tint or an edge, never a solid face. The tree has no tone. radius is the box corner (BlockRadius2, md
+// and a tree box is a tint or an edge, never a solid face. radius is the box corner (BlockRadius2, md
 // by default). The status marks are DotOrb (D6), not colour.
 export const activityTreeVariants = cva('grid gap-14', {
   variants: {
@@ -54,8 +54,8 @@ export const activityCallVariants = cva('grid grid-cols-[var(--cs-size-check)_1f
   },
   defaultVariants: { rise: true, size: 'md', depth: 1 },
 });
-/** Call name (mono) and the end text step with the row size. */
-export const activityNameVariants = cva('font-mono text-text-secondary', {
+/** Call name and the end text step with the row size. The name keeps the family of its parent. */
+export const activityNameVariants = cva('text-text-secondary', {
   variants: { size: { xs: 'text-code-sm', sm: 'text-code-sm', md: 'text-code-sm', lg: 'text-code' } },
   defaultVariants: { size: 'md' },
 });

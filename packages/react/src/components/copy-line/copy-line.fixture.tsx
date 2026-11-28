@@ -1,7 +1,7 @@
 import { defineFixture } from '../../lib/fixture.ts';
 import { CodeBlock, type CodeBlockProps, CopyLine } from './copy-line.tsx';
 
-const COMMAND = 'bun run fresnel connect --host 192.168.0.12';
+const COMMAND = 'npm run dev -- --host 192.168.0.12';
 
 const CONFIG = `{
   "host": "192.168.0.12",

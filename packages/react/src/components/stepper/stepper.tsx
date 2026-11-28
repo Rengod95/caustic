@@ -2,7 +2,7 @@
 import { Check, Minus, X } from '../../icons/index.ts';
 import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Gap2, Size2, Tone2 } from '../../lib/common-props.ts';
+import type { Gap2, Size2 } from '../../lib/common-props.ts';
 import { Particles } from './live-mark.tsx';
 import {
   stepperCompactHideClass, stepperCountClass, stepperDescription, stepperGroove, stepperHeadClass, stepperHeaderClass, stepperItem,
@@ -34,8 +34,6 @@ export interface StepperProps extends Omit<ComponentProps<'div'>, 'title' | 'chi
   steps: StepperStep[];
   /** A row of equal columns, or a column with the rail down the start edge. */
   orientation?: 'horizontal' | 'vertical';
-  /** Colour family of the live light: the busy glint and the default particles. neutral is ink. */
-  tone?: Tone2;
   /** Rail, marks, spacing and type of the steps: xs, sm, md (default), lg. */
   size?: StepperSize;
   /** The space between steps: none, xs 4, sm 8, md 12, lg 16, xl 24. auto (unset) keeps the size's own: a column steps 12 to 24 apart by size, a row has none. */
@@ -112,9 +110,8 @@ export function StepperCount({ className, ...props }: ComponentProps<'span'>) {
 }
 
 /** Progress through a sequence of steps: a groove rail over (or beside) the step names. Read-only unless onStepClick is set. */
-export function Stepper({ value = 0, steps, orientation, title, countLabel, statusLabels, children, onStepClick, live, tone: toneProp, size = 'md', stepGap = 'auto', className, ...props }: StepperProps) {
+export function Stepper({ value = 0, steps, orientation, title, countLabel, statusLabels, children, onStepClick, live, size = 'md', stepGap = 'auto', className, ...props }: StepperProps) {
   const titleId = useId();
-  const tone = toneProp ?? 'neutral';
   const o = orientation === 'vertical' ? 'vertical' : 'horizontal';
   const vertical = o === 'vertical';
   const rows = steps.map((step, i): { step: StepperStep; i: number; s: Internal } => ({
@@ -152,7 +149,7 @@ export function Stepper({ value = 0, steps, orientation, title, countLabel, stat
       data-size={size}
       role={header ? 'group' : undefined}
       aria-labelledby={title != null && children == null ? titleId : undefined}
-      className={cn(stepperVariants({ tone, size, stepGap }), className)}
+      className={cn(stepperVariants({ size, stepGap }), className)}
       {...props}
     >
       {header || null}

@@ -2,11 +2,11 @@ import { cva } from 'class-variance-authority';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
 
 // Foundation 2.0 (D8). The round columns take variant (solid = ink, subtle = the track with a 1px edge, soft = the track
-// (default), outline = a hairline, ghost = no column) and radius (BlockRadius2, sm by default). tone colours the share figure
-// only. The series colours are category tokens: data, never the tone. The selected round is ringed in ink (surface-inverse).
+// (default), outline = a hairline, ghost = no column) and radius (BlockRadius2, sm by default). The share figure is text.
+// The series colours are category tokens: data. The selected round is ringed in ink (surface-inverse).
 export const contextAnalyticsVariants = cva('m-0 grid gap-14 font-ui');
 
-/** 12 columns, 4px gap, aligned to the bottom; 80px high at md (48 · 64 · 80 · 80). */
+/** 12 columns, 4px gap, aligned to the bottom; 80px high at md (48, 64, 80, 80). */
 export const contextAnalyticsRounds = cva('grid grid-cols-12 items-end gap-4', {
   variants: { roundsSize: { xs: 'h-48', sm: 'h-64', md: 'h-rounds-h', lg: 'h-rounds-h' } },
   defaultVariants: { roundsSize: 'md' },
@@ -40,16 +40,9 @@ export const contextAnalyticsSummary = cva('flex items-center justify-between te
 
 export const contextAnalyticsSummaryRound = cva('text-text-tertiary');
 
-export const contextAnalyticsSummaryShare = cva('tabular-nums', {
-  variants: {
-    shareTone: {
-      neutral: 'text-text', success: 'text-success-text', warning: 'text-warning-text', danger: 'text-danger-text', info: 'text-info-text',
-    },
-  },
-  defaultVariants: { shareTone: 'neutral' },
-});
+export const contextAnalyticsSummaryShare = cva('tabular-nums text-text');
 
-/** Stacked bar: 2px gap, fully rounded, clipped; 10px at md (6 · 8 · 10 · 12). */
+/** Stacked bar: 2px gap, fully rounded, clipped; 10px at md (6, 8, 10, 12). */
 export const contextAnalyticsComposition = cva('flex gap-2 overflow-hidden rounded-full', {
   variants: { barSize: { xs: 'h-6', sm: 'h-8', md: 'h-10', lg: 'h-12' } },
   defaultVariants: { barSize: 'md' },

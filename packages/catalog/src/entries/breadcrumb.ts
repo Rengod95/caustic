@@ -10,7 +10,7 @@ export default defineEntry({
   pairs: ['tabs', 'section-header', 'icon-button'],
   consider: [
     { id: 'tabs', when: 'the user moves between siblings rather than up the hierarchy' },
-    { id: 'list-navigation', when: 'a side column lists the places to go' },
+    { id: 'nav-list', when: 'a side column lists the places to go' },
   ],
   guidance: [
     'Compose the trail from items, an ellipsis and the current page; the separators are added for you.',

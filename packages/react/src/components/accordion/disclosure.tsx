@@ -1,6 +1,6 @@
 'use client';
 import type { ReactNode } from 'react';
-import type { BlockRadius2, Size2, Tone2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Size2 } from '../../lib/common-props.ts';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './accordion.tsx';
 
 export interface DisclosureProps {
@@ -15,10 +15,8 @@ export interface DisclosureProps {
   /** Uncontrolled initial open state. */
   defaultOpen?: boolean | undefined;
   onOpenChange?: ((open: boolean) => void) | undefined;
-  /** Header row height and type: xs 28 · sm 32 (default) · md 44 · lg 48 with larger type. */
+  /** Header row height and type: xs 28, sm 32 (default), md 44, lg 48 with larger type. */
   size?: Exclude<Size2, 'xl'> | undefined;
-  /** Status colour of the icon and chevron. */
-  tone?: Tone2 | undefined;
   /** Corner radius of the header hover fill. Default sm. */
   radius?: BlockRadius2 | undefined;
   disabled?: boolean | undefined;
@@ -31,12 +29,11 @@ export interface DisclosureProps {
  * One bare folding section: a ghost Accordion with a single item, the chevron before the title and a count after it.
  * Use it for "advanced" fields, a group of rows or a thinking block that the person can fold.
  */
-export function Disclosure({ title, count, icon, open, defaultOpen, onOpenChange, size = 'sm', tone, radius = 'sm', disabled, children, className }: DisclosureProps) {
+export function Disclosure({ title, count, icon, open, defaultOpen, onOpenChange, size = 'sm', radius = 'sm', disabled, children, className }: DisclosureProps) {
   const controlled = open === undefined ? undefined : open ? 'item' : '';
   return (
     <Accordion
       type="single" collapsible variant="ghost" size={size} radius={radius} disabled={disabled ?? false} className={className}
-      {...(tone !== undefined ? { tone } : {})}
       {...(controlled !== undefined ? { value: controlled } : { defaultValue: defaultOpen ? 'item' : '' })}
       onValueChange={next => onOpenChange?.(next === 'item')}
     >

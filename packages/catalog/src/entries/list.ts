@@ -9,7 +9,7 @@ export default defineEntry({
   keywords: ['grouped list', 'inset list', 'table view', 'rows', 'settings list', 'reorderable'],
   pairs: ['section-header', 'switch', 'avatar', 'badge', 'icon-button', 'button'],
   consider: [
-    { id: 'list-navigation', when: 'the rows move between pages in a sidebar' },
+    { id: 'nav-list', when: 'the rows move between pages in a sidebar' },
     { id: 'table', when: 'the items have several columns to compare or sort' },
     { id: 'select', when: 'a long choice set should stay closed until opened' },
     { id: 'menu', when: 'the list floats over the page as actions' },

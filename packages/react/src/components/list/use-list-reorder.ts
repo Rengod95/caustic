@@ -98,7 +98,7 @@ export function useListReorder({
   const [stored, setOrder] = useControllableState<string[]>({ value: order, defaultValue: defaultOrder ?? ids });
   const resolve = (o: string[]) => [...o.filter(id => ids.includes(id)), ...ids.filter(id => !o.includes(id))];
 
-  // Keyboard pick up works on a live preview. Pointer drag (owner 2026-10-28) lifts the row, which follows the pointer while
+  // Keyboard pick up works on a live preview. Pointer drag lifts the row, which follows the pointer while
   // the rows it passes slide aside to open its slot; on release it glides into its slot through useFlip (List).
   const [preview, setPreview] = useState<string[] | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
