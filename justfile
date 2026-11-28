@@ -59,7 +59,7 @@ codegen:
 gate *ids:
     pnpm gate {{ids}}
 
-# 전체 게이트, 병렬 샤드(116개 전부, 무겁다. 평소에는 just gate <id…>)
+# Full gate, parallel shards (all 106, heavy; normally use just gate <id...>)
 [group('local')]
 gate-all:
     pnpm gate:all

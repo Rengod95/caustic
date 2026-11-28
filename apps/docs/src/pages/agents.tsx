@@ -33,7 +33,7 @@ const renderCommand = (row: TableRow, column: TableColumn): ReactNode =>
   column.key === 'command' ? <Mono>{String(row.command)}</Mono> : <span className="text-text-secondary">{String(row.gives)}</span>;
 
 const session = `$ caustic
-Caustic catalog 1.0.0 · 116 components · 46 roles · 7 recipes · 11 categories
+Caustic catalog 1.0.0 · 106 components · 46 roles · 7 recipes · 11 categories
 next:
   caustic list --tree               the whole component set by category and role
   caustic find "<need>"             route a need to fitting components
