@@ -16,7 +16,7 @@ import { wordingProblems, wordingSelfCheck } from './wording.ts';
 import { designMd } from './design-md.ts';
 import { extractGuide } from './guide.ts';
 import { markdownFiles } from './markdown.ts';
-import { placements, roles, type Placement, type Role } from './roles.ts';
+import { placements, roles } from './roles.ts';
 import { CatalogEntry, Recipe, type Catalog, type CatalogSemantic, type CatalogComponent, type CatalogPart, type CatalogProp, type CatalogSlot } from './schema.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -45,9 +45,25 @@ const PrinciplesFile = z.object({ agent: z.record(z.string(), z.unknown()), floa
 type PrinciplesFile = z.infer<typeof PrinciplesFile>;
 
 /** Folder names under components/, in name order. */
-const folders = readdirSync(componentsDir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort();
+const folders = readdirSync(componentsDir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).toSorted();
 const hasIndex = (id: string) => existsSync(join(componentsDir, id, 'index.ts'));
-const tsFiles = (dir: string) => (existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.ts')).sort() : []);
+const tsFiles = (dir: string) => (existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.ts')).toSorted() : []);
+
+// Helpers hoisted to module scope.
+const isExported = (n: ts.Node) => ts.canHaveModifiers(n) && (ts.getModifiers(n) ?? []).some(m => m.kind === ts.SyntaxKind.ExportKeyword);
+const keyText = (name: ts.PropertyName) => (ts.isIdentifier(name) || ts.isStringLiteral(name) || ts.isNumericLiteral(name) ? name.text : undefined);
+const isNullish = (n: ts.Node): n is ts.BinaryExpression => ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken;
+const isEvent = (p: RawProp) => p.payload !== undefined && /^on[A-Z]/.test(p.name);
+const uniq = (xs: string[]) => [...new Set(xs)];
+const byNumber = (a: number, b: number) => a - b;
+const rank = (order: string[] | undefined, v: string) => {
+  const i = order?.indexOf(v) ?? -1;
+  return i < 0 ? Number.MAX_SAFE_INTEGER : i;
+};
+  const jsxTagName = (n: ts.Node): string | undefined => {
+    const el = ts.isJsxElement(n) ? n.openingElement : ts.isJsxSelfClosingElement(n) ? n : undefined;
+    return el !== undefined && ts.isIdentifier(el.tagName) ? el.tagName.text : undefined;
+  };
 
 async function loadNamed(file: string, name: string): Promise<unknown> {
   const mod: unknown = await import(pathToFileURL(file).href);
@@ -56,13 +72,24 @@ async function loadNamed(file: string, name: string): Promise<unknown> {
 
 async function loadAuthored<T extends { id: string }>(dir: string, schema: z.ZodType<T>, kind: string): Promise<Map<string, T>> {
   const out = new Map<string, T>();
-  for (const file of tsFiles(dir)) {
+  const files = tsFiles(dir);
+  const loaded = await Promise.all(files.map(async file => {
+    try {
+      return { value: await loadNamed(join(dir, file), kind) };
+    } catch (e) {
+      return { error: e };
+    }
+  }));
+  for (const [i, file] of files.entries()) {
     const path = join(dir, file);
     const fileId = file.slice(0, -3);
+    const result = loaded[i];
     try {
-      const parsed = schema.safeParse(await loadNamed(path, kind));
+      if (result === undefined) continue;
+      if ('error' in result) throw result.error;
+      const parsed = schema.safeParse(result.value);
       if (!parsed.success) {
-        problems.invalid.push(`${kind} ${rel(path)}: ${parsed.error.issues.map(i => `${i.path.join('.') || '(root)'}: ${i.message}`).join('; ')}`);
+        problems.invalid.push(`${kind} ${rel(path)}: ${parsed.error.issues.map(issue => `${issue.path.join('.') || '(root)'}: ${issue.message}`).join('; ')}`);
         continue;
       }
       problems.invalid.push(...wordingProblems(`${kind} ${parsed.data.id}`, parsed.data));
@@ -83,7 +110,7 @@ const sourceFile = (file: string) => ts.createSourceFile(file, readFileSync(file
 const sourceFilesOf = (id: string): string[] =>
   readdirSync(join(componentsDir, id))
     .filter(f => /\.tsx?$/.test(f) && !f.endsWith('.fixture.tsx'))
-    .sort()
+    .toSorted()
     .map(f => join(componentsDir, id, f));
 
 /** Value exports (not types) of a component's index.ts, in source order. */
@@ -91,7 +118,6 @@ function valueExports(file: string): string[] {
   if (!existsSync(file)) return [];
   const sf = sourceFile(file);
   const out: string[] = [];
-  const isExported = (n: ts.Node) => ts.canHaveModifiers(n) && (ts.getModifiers(n) ?? []).some(m => m.kind === ts.SyntaxKind.ExportKeyword);
   for (const st of sf.statements) {
     if (ts.isExportDeclaration(st)) {
       if (st.isTypeOnly || !st.exportClause || !ts.isNamedExports(st.exportClause)) continue;
@@ -152,7 +178,6 @@ function fixtureExamples(file: string): Map<string, string[]> {
     return sf.statements.filter(st => used.has(st));
   };
   const resolve = (e: ts.Expression | undefined): ts.Expression | undefined => (e && ts.isIdentifier(e) ? consts.get(e.text) : e);
-  const keyText = (name: ts.PropertyName) => (ts.isIdentifier(name) || ts.isStringLiteral(name) || ts.isNumericLiteral(name) ? name.text : undefined);
   const candidates = (fn: ts.Node | undefined): string[] => {
     if (!fn || !(ts.isArrowFunction(fn) || ts.isFunctionExpression(fn) || ts.isMethodDeclaration(fn)) || !fn.body) return [];
     let body: ts.Node = fn.body;
@@ -303,7 +328,6 @@ function destructuringDefaults(decl: ts.Node, tc: ts.TypeChecker, depth = 0): Ma
   }
   if (!fn.body) return out;
   // 2. `name ?? literal` in the body.
-  const isNullish = (n: ts.Node): n is ts.BinaryExpression => ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken;
   const fallbacks = new Map<string, Literal[] | null>(); // local name -> values seen (null: one was not a literal)
   const spreads: ts.JsxOpeningLikeElement[] = [];
   const visit = (n: ts.Node): void => {
@@ -417,12 +441,8 @@ function literalOrder(node: ts.TypeNode | undefined, tc: ts.TypeChecker, depth =
 /** `values` in source order: by the declared union when it can be read, else by the cva axis the prop carries, else as the
  *  checker gave them. A value the order does not list keeps its place after the listed ones. */
 function inSourceOrder(values: string[], declared: string[] | undefined, axis: string[] | undefined): string[] {
-  const rank = (order: string[] | undefined, v: string) => {
-    const i = order?.indexOf(v) ?? -1;
-    return i < 0 ? Number.MAX_SAFE_INTEGER : i;
-  };
   const order = declared && values.every(v => declared.includes(v)) ? declared : axis;
-  return order ? [...values].sort((a, b) => rank(order, a) - rank(order, b)) : values;
+  return order ? [...values].toSorted((a, b) => rank(order, a) - rank(order, b)) : values;
 }
 
 /** What the checker reads from one component export: its props, the cva axes it applies itself, and its TSDoc. */
@@ -448,7 +468,7 @@ function readExportProps(program: ts.Program, ids: string[]): Map<string, Map<st
       const param = tc.getTypeOfSymbolAtLocation(sym, decl).getCallSignatures()[0]?.parameters[0];
       if (!param) continue;
       const defaults = destructuringDefaults(decl, tc);
-      const cvaAxes = axesOfExport(decl, tc);
+      const declAxes = axesOfExport(decl, tc);
       const props: RawProp[] = [];
       for (const p of tc.getTypeOfSymbolAtLocation(param, decl).getProperties()) {
         const declared = tc.getTypeOfSymbolAtLocation(p, decl);
@@ -468,13 +488,12 @@ function readExportProps(program: ts.Program, ids: string[]): Map<string, Map<st
           doc: ts.displayPartsToString(p.getDocumentationComment(tc)).trim(),
           deprecated: p.getJsDocTags(tc).some(tag => tag.name === 'deprecated'),
           html,
-          ...(strings.length === members.length ? { values: inSourceOrder(strings, literalOrder(typeNodeOf(p), tc), cvaAxes.get(p.name)?.values) } : {}),
+          ...(strings.length === members.length ? { values: inSourceOrder(strings, literalOrder(typeNodeOf(p), tc), declAxes.get(p.name)?.values) } : {}),
           ...(signature ? { payload: firstParam ? text(tc.getTypeOfSymbolAtLocation(firstParam, decl)) : '' } : {}),
           ...(def !== undefined ? { defaultValue: def } : {}),
         });
       }
-      props.sort((a, b) => a.name.localeCompare(b.name));
-      byExport.set(exp.name, { props, axes: cvaAxes, doc: ts.displayPartsToString(sym.getDocumentationComment(tc)).trim() });
+      byExport.set(exp.name, { props: props.toSorted((a, b) => a.name.localeCompare(b.name)), axes: declAxes, doc: ts.displayPartsToString(sym.getDocumentationComment(tc)).trim() });
     }
     out.set(id, byExport);
   }
@@ -595,7 +614,7 @@ function ownCvaConfigs(decl: ts.Node, tc: ts.TypeChecker, depth = 0): ts.ObjectL
     ts.forEachChild(n, visit);
   };
   visit(fn.body);
-  const own = found.sort((a, b) => Number(b.name === primary) - Number(a.name === primary)).map(f => f.config);
+  const own = found.toSorted((a, b) => Number(b.name === primary) - Number(a.name === primary)).map(f => f.config);
   return [...own, ...inherited.filter(c => !own.includes(c))];
 }
 
@@ -748,7 +767,7 @@ function usesOf(id: string, files: string[], known: Set<string>): string[] {
       if (dep && dep !== id && known.has(dep)) out.add(dep);
     }
   }
-  return [...out].sort();
+  return [...out].toSorted();
 }
 
 // ---- derivation ----
@@ -767,12 +786,8 @@ function nestingParents(id: string, exports: string[]): Map<string, string> {
   const known = new Set(exports);
   for (const f of readdirSync(dir).filter(n => n.endsWith('.tsx'))) {
     const sf = sourceFile(join(dir, f));
-    const tagOf = (n: ts.Node): string | undefined => {
-      const el = ts.isJsxElement(n) ? n.openingElement : ts.isJsxSelfClosingElement(n) ? n : undefined;
-      return el !== undefined && ts.isIdentifier(el.tagName) ? el.tagName.text : undefined;
-    };
     const visit = (n: ts.Node, ancestor: string | undefined) => {
-      const tag = tagOf(n);
+      const tag = jsxTagName(n);
       let next = ancestor;
       if (tag !== undefined && known.has(tag)) {
         if (ancestor !== undefined && ancestor !== tag) {
@@ -788,7 +803,7 @@ function nestingParents(id: string, exports: string[]): Map<string, string> {
   }
   const out = new Map<string, string>();
   for (const [tag, m] of counts) {
-    const best = [...m].sort((a, b) => b[1] - a[1])[0];
+    const best = [...m].toSorted((a, b) => b[1] - a[1])[0];
     if (best !== undefined) out.set(tag, best[0]);
   }
   return out;
@@ -873,10 +888,9 @@ function deriveComponent(id: string, entry: CatalogEntry, api: Map<string, Expor
 
   // Events: the on* functions that are custom props, and the HTML handlers the entry documents. Parts first, the main
   // export last so that it wins.
-  const isEvent = (p: RawProp) => p.payload !== undefined && /^on[A-Z]/.test(p.name);
   const eventNote = (p: RawProp) => noteOf(entry.events, p.name);
   const events: Record<string, { payload: string; when: string; owner: string }> = {};
-  for (const [exp, { props: raw }] of [...api.entries()].sort(([a], [b]) => Number(a === name) - Number(b === name))) {
+  for (const [exp, { props: raw }] of [...api.entries()].toSorted(([a], [b]) => Number(a === name) - Number(b === name))) {
     for (const p of raw) {
       if (!isEvent(p) || (p.html && eventNote(p) === undefined)) continue;
       // The main export wins; among parts the first export that declares the event owns it.
@@ -890,29 +904,29 @@ function deriveComponent(id: string, entry: CatalogEntry, api: Map<string, Expor
   const mainApi = api.get(name);
   const main = mainApi?.props ?? [];
   const axes = mainApi?.axes ?? new Map<string, Axis>();
-  const rootDefault = (name: string): Literal | undefined => (axes.has(name) ? axes.get(name)?.default : sharedDefaults.get(name));
+  const rootDefault = (axis: string): Literal | undefined => (axes.has(axis) ? axes.get(axis)?.default : sharedDefaults.get(axis));
   const props = recordOf(
     main.filter(p => !isEvent(p) && (!p.html || noteOf(entry.props, p.name) !== undefined)).map(p => propEntry(p, noteOf(entry.props, p.name), rootDefault)),
   );
   // Every export's custom props (events included), as the code declares them.
   const exportProps = recordOf(
-    [...api].map(([exp, a]): [string, Record<string, CatalogProp>] => [exp, recordOf(a.props.filter(p => !p.html).map(p => propEntry(p, noteOf(entry.props, p.name), name => a.axes.get(name)?.default)))]),
+    [...api].map(([exp, a]): [string, Record<string, CatalogProp>] => [exp, recordOf(a.props.filter(p => !p.html).map(p => propEntry(p, noteOf(entry.props, p.name), axis => a.axes.get(axis)?.default)))]),
   );
 
   // A variant is an axis the main export accepts as a prop. Its values are the prop's literal union (else the cva keys), its
   // default is the component's own destructuring default, else what the cva it applies itself declares (a cva that declares
   // none leaves it unset). A component that applies no cva with the axis (a context hands the prop on to its parts) takes the
   // default its folder's configs all agree on; a split decision (badge radius: full, and sm on the token form) leaves it unset.
-  const stringDefault = (name: string): string | undefined => {
-    const own = main.find(p => p.name === name)?.defaultValue;
-    const d = own !== undefined ? own : rootDefault(name);
+  const stringDefault = (axis: string): string | undefined => {
+    const own = main.find(p => p.name === axis)?.defaultValue;
+    const d = own !== undefined ? own : rootDefault(axis);
     return typeof d === 'string' || typeof d === 'number' || typeof d === 'boolean' ? String(d) : undefined;
   };
-  const axisOf = (name: string): { values: string[]; default?: string } | undefined => {
-    const prop = main.find(p => p.name === name && !p.html);
-    const values = prop?.values ?? (axes.get(name) ?? allAxes.get(name))?.values ?? [];
+  const axisOf = (axis: string): { values: string[]; default?: string } | undefined => {
+    const prop = main.find(p => p.name === axis && !p.html);
+    const values = prop?.values ?? (axes.get(axis) ?? allAxes.get(axis))?.values ?? [];
     if (!prop || values.length === 0) return undefined;
-    const d = stringDefault(name);
+    const d = stringDefault(axis);
     return { values, ...(d !== undefined ? { default: d } : {}) };
   };
   const variants = recordOf(
@@ -947,7 +961,9 @@ function deriveComponent(id: string, entry: CatalogEntry, api: Map<string, Expor
   const examples = [...code].map(([key, candidates]) => {
     const src = candidates.find(c => c.split('\n').length < EXAMPLE_MAX_LINES);
     const title = key.replace(/[-_]+/g, ' ');
-    return { id: key, title: title.charAt(0).toUpperCase() + title.slice(1), ...(src ? { code: src } : {}) };
+    const example: { id: string; title: string; code?: string } = { id: key, title: title.charAt(0).toUpperCase() + title.slice(1) };
+    if (src) example.code = src;
+    return example;
   });
   return {
     id,
@@ -992,13 +1008,11 @@ function deriveTokens(): Record<string, string[]> {
   const allow = Allowlist.parse(readJsonFile(join(tokensDist, 'allowlist.json')));
   const theme = css.slice(css.indexOf('@theme'), css.indexOf('\n}', css.indexOf('@theme')));
   const ns = (prefix: string) => [...theme.matchAll(new RegExp(`^\\s*--${prefix}-([a-z0-9][a-z0-9-]*?)(?:--[a-z-]+)?:`, 'gm'))].map(m => m[1] ?? '');
-  const uniq = (xs: string[]) => [...new Set(xs)];
   const utilities = [...css.matchAll(/^@utility ([a-z][a-z0-9-]*(?:-\*)?) \{/gm)].map(m => m[1] ?? '');
-  const byNumber = (a: number, b: number) => a - b;
   return {
     color: uniq(ns('color')),
     size: uniq(ns('spacing')),
-    spacing: [...allow.spacingSteps].sort(byNumber).map(String),
+    spacing: [...allow.spacingSteps].toSorted(byNumber).map(String),
     radius: uniq(ns('radius')),
     shadow: uniq(ns('shadow')),
     text: uniq(ns('text')),
@@ -1084,7 +1098,7 @@ async function build() {
   const extracted = extractGuide(readFileSync(principlesDoc, 'utf8'));
   problems.invalid.push(...extracted.problems);
   const guide = extracted.guide;
-  const ids = [...entries.keys()].filter(id => folders.includes(id) && hasIndex(id)).sort();
+  const ids = [...entries.keys()].filter(id => folders.includes(id) && hasIndex(id)).toSorted();
   const program = makeProgram(ids.flatMap(id => [join(componentsDir, id, 'index.ts'), ...sourceFilesOf(id)]).filter(existsSync));
   const apis = readExportProps(program, ids);
   const components: Record<string, CatalogComponent> = {};
@@ -1097,15 +1111,15 @@ async function build() {
     problems.invalid.push(...wordingProblems(`component ${c.id}`, { props: c.props, exportProps: c.exportProps, events: c.events, parts: c.parts, slots: c.slots, variants: c.variants }));
   }
   for (const c of Object.values(components)) for (const dep of c.uses) components[dep]?.usedBy.push(c.id);
-  for (const c of Object.values(components)) c.usedBy.sort();
+  for (const c of Object.values(components)) c.usedBy = c.usedBy.toSorted();
 
   const roleIndex: Catalog['roles'] = {};
   for (const [role, description] of Object.entries(roles)) {
-    roleIndex[role] = { description, components: Object.values(components).filter(c => c.roles.includes(role as Role)).map(c => c.id) };
+    roleIndex[role] = { description, components: Object.values(components).filter(c => c.roles.some(r => r === role)).map(c => c.id) };
   }
   const placementIndex: Catalog['placements'] = {};
   for (const [p, description] of Object.entries(placements)) {
-    placementIndex[p] = { description, components: Object.values(components).filter(c => c.placement.includes(p as Placement)).map(c => c.id) };
+    placementIndex[p] = { description, components: Object.values(components).filter(c => c.placement.some(x => x === p)).map(c => c.id) };
   }
 
   const pkg = Version.parse(readJsonFile(join(pkgDir, 'package.json')));
@@ -1118,7 +1132,7 @@ async function build() {
     placements: placementIndex,
     components,
     // `reference` is a repo-internal path: validated above, never shipped.
-    recipes: Object.fromEntries([...recipes].sort(([a], [b]) => a.localeCompare(b)).map(([id, { reference: _reference, ...r }]): [string, Omit<Recipe, 'reference'>] => [id, r])),
+    recipes: Object.fromEntries([...recipes].toSorted(([a], [b]) => a.localeCompare(b)).map(([id, { reference: _reference, ...r }]): [string, Omit<Recipe, 'reference'>] => [id, r])),
     tokens: deriveTokens(),
     semantic: deriveSemantic(tokensSource),
     guide,
