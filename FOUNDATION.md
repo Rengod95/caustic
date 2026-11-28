@@ -92,7 +92,7 @@ The build blocks only the pairs that must pass, and reports the rest.
 | `text-disabled` | No threshold | Not measured |
 
 - Measure alpha tokens after they are composited over the actual background.
-- Step 1 moves this table into `contrastRules`. Warnings do not stop the build.
+- This table lives in `contrastRules` in `packages/tokens/src/tokens.mjs`. Warnings do not stop the build.
 
 ## Typography
 
@@ -145,7 +145,7 @@ The build blocks only the pairs that must pass, and reports the rest.
 
 - **Goal: one vocabulary, which is the token name.** A component's `radius` prop accepts only `none`, `xs`, `sm`, `md`, `lg`, `xl`, and `full`. Do not add new values.
 - **The vocabulary is currently split in two.** The 1.0 shared prop (`RADII` in `lib/common-props.ts`) accepts `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, and `4xl`, and `radiusClass` maps each to a token name when drawing (for example, `md` becomes `rounded-sm`, and `4xl` becomes `rounded-xl`). The same name points to different sizes in the tokens and in the prop. The 2.0 shared set (`RADII_2`, `radius2Class`) already uses the token names. Component files that still use 1.0 names such as `2xs`, `3xl`, and `4xl` remain in 28 components.
-- **Migration.** Moving each component to `RADII_2` and removing the 1.0 names belongs to steps 2 and 3 of PLAN-release.md. When moving a component, check which token its 1.0 name's actual size maps to. Confirm in the step 4 gate that screens do not change.
+- **Migration.** Moving each component to `RADII_2` and removing the 1.0 names belongs to steps 2 and 3 of PLAN-release.md. When moving a component, check which token its 1.0 name's actual size maps to. Confirm by comparing docs site screenshots before and after that the screens do not change.
 - `full` is accepted only by single-piece components (buttons, icon buttons, badges, chips, inputs, skeletons). Containers that hold several items and composite components do not accept it.
 
 **Squircle (decision D3).** Corner smoothing is a core visual principle.
@@ -190,6 +190,7 @@ The only effect that represents an agent is the glow beam on the chat input. Els
 - **Where the same rule applies.** The bottom edge of a running tool chip and the line below the header while a conversation loads also use the same light.
 - **Where the values live.** The 11 glow colors and the intensity values are not semantic tokens. They are values inside the effect component. The light theme layers with multiply blending, and the dark theme with additive blending.
 - **Implementation.** No Caustic component draws this effect yet. When building it as a component, follow the shape and states in this section.
+
 ## Alignment and spacing rhythm
 
 - **Don't align by line height.** When you place an icon or component on the same line as text, make the icon box height equal to the line height of the adjacent text (for an icon next to `body` 13/18 text, use an 18px box and center the icon in it). If the text can wrap onto several lines, align the icon to the first line (`items-start` with a line-height box). Don't use `items-center` on a multi-line group. Center single-line text inside a control with a fixed height, and make sure the line height doesn't push the control's height out. When text of different sizes shares one line, align it on the baseline; when an icon is mixed in, align it to the first-line box instead.
@@ -220,7 +221,7 @@ The source of truth for values is `motion` in `tokens.mjs`. Components use only 
 **Springs.** Use springs to move position, size, and scale; use curves for color and opacity. Mass is 1, and damping ratio ζ is 1. That is critical damping, so nothing overshoots. `snappy` (stiffness 700), `spring` (380), and `bounce` (300) all have ζ 1. Only the name of `bounce` remains; it doesn't bounce.
 
 **Rules.**
-- On press, scale down by only 2% (`scale.press` 0.98). On hover, don't change size or position; that change is imperceptible. When an element appears, start at 0.96 and move 4px.
+- On press, scale down by only 2% (`scale.press` 0.98). On hover, don't change size or position: the element does not lift. When an element appears, start at 0.96 and move 4px.
 - Stagger list items in sequence at 40ms intervals, for up to 8 items.
 - Motion must have a job. Don't repeat it as decoration. Repeating motion is allowed only for agents and loading indicators.
 - With `prefers-reduced-motion`, stop both repeating motion and transitions.
@@ -263,11 +264,11 @@ This is the style props specification for components. The spec's `variants` and 
 | Axis | Values | Basis |
 |---|---|---|
 | `size` | `xs` `sm` `md` `lg` `xl` | Controls follow the `control-*` heights (20, 24, 28, 32, 40), and rows follow the `row-*` heights. The default is `md` |
-| `tone` | `neutral` `success` `warning` `danger` `info` | Shows state colors only. **Components that report state (alert, toast, badge, progress, empty-state, and so on) have it.** Layout, editor, list, and card components don't. A state that belongs to one row (severity, warning, error) is a row prop, not the container's `tone`. `agent` and `accent` do not exist. Show emphasis with `variant="solid"` and `neutral` (ink). Among controls, only `button`, `icon-button`, `chip`, `checkbox`, `switch`, `slider`, and `radio-group` keep `tone` |
+| `tone` | `neutral` `success` `warning` `danger` `info` | Shows state colors only. **Only these components have it:** the status components alert, toast, badge, progress, empty-state, loading-indicator, agent-request (a composite), avatar, and kbd, and the controls button, icon-button, chip, checkbox, switch, slider, and radio-group. Everything else has none, including layout, editor, list, and card components, and the `skeleton` and `shimmer-text` components. A state that belongs to one row (severity, warning, error) is a row prop, not the container's `tone`. `agent` and `accent` do not exist. Show emphasis with `variant="solid"` and `neutral` (ink). |
 | `variant` | `solid` `subtle` `soft` `outline` `ghost` | The five common values. Primitives with a surface (buttons, inputs, select boxes, badges, chips, and so on) support all five. Composite components take no `variant` and use one default design. A variant sets only the appearance. Structural choices such as position, padding, and elevation shadow are separate props, not variants. A component that has `soft` also has `subtle` (see 2-1 below). A value specific to one component is kept apart: record its reason in the spec's `description` (for example, tabs `underline`) |
 | `radius` | `none` `xs` `sm` `md` `lg` `xl` `full` | Same as the radius token names (see the radius section above). Add it only to components that have a reason to change their corners. `full` applies only to single-piece components (buttons, icon buttons, badges, chips, inputs, skeletons). Containers that hold several items, and composite components, don't accept `full` |
 | `gap` | `auto` `none` `xs` `sm` `md` `lg` `xl` | Components that arrange several items (radio groups, tabs, lists, choice groups, and list-like components such as tag input) must have it. `auto` is the component's default spacing, matched to its size and direction. The other values are semantic spacing tokens (0, 4, 8, 12, 16, 24). Don't add it where spacing would break the shape, such as a stepper rail whose items are joined by a line |
-| `shadow` | `none` `sm` `md` `lg` | Same as the elevation shadows in the "Depth" table. **Add it only to floating components (popover, menu, dialog, sheet, toast, floating-bar).** A shadow that belongs to a row or part applies to that part |
+| `shadow` | `none` `sm` `md` `lg` | Same as the elevation shadows in the "Depth" table. **Add it only to floating components (dialog, popover, menu, toast, floating-bar, date-picker, side-panel, canvas-comment, and popups) and to card and surface components (card, well-card, choice-tiles, theme-gallery, property-stack, stack-row, calendar, agent-request, and accordion).** Controls, editors, and canvas markers have no shadow prop. A shadow that belongs to a row or part applies to that part |
 
 **2-1. `subtle` and `soft` (decided 2026-11-25).** The five values are ordered from strongest to weakest emphasis: `solid`, `subtle`, `soft`, `outline`, `ghost`.
 

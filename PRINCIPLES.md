@@ -81,7 +81,7 @@ One question tells the two tiers apart: "Can you picture, from the name alone, t
 
 ### 2.3 All components
 
-There are 106 components in `packages/react/src/components`. A component's id is its folder name. Use it as is in `caustic show <id>` and in the documentation address `#/c/<id>`.
+There are 105 components in `packages/react/src/components`. A component's id is its folder name. Use it as is in `caustic show <id>` and in the documentation address `#/c/<id>`.
 
 | Category | Primitive | Composite |
 |---|---|---|
@@ -97,7 +97,7 @@ There are 106 components in `packages/react/src/components`. A component's id is
 | Design editing: tokens and checks | | `color-tile`, `alias-chain`, `token-diff`, `change-detail`, `policy-findings`, `reading-order` |
 | Canvas | | `canvas-selection`, `canvas-guide`, `canvas-ruler`, `canvas-comment`, `frame-label`, `layer-tree` |
 
-There are 55 primitives and 51 composites. Icons and the status dot (`DotOrb`) are not components. Import them from `@caustic/react/icons`.
+There are 55 primitives and 50 composites. Icons and the status dot (`DotOrb`) are not components. Import them from `@caustic/react/icons`.
 
 ## 3. Choosing a component
 
@@ -115,7 +115,7 @@ Narrow it down in three steps. First, choose the broad branch of work you need (
 
 You can also get the same candidate sets from the CLI. `caustic find "<task>"` takes a task described in words and returns candidates ranked by fit. `caustic roles <role>` shows both the components that hold that role and the components that also fit it. If the table below and the CLI differ, follow the CLI.
 
-#### Step 1: Intent
+#### Step 1: intent
 
 | Intent | Where to look | Role (`caustic roles <role>`) | Decision table |
 |---|---|---|---|
@@ -132,7 +132,7 @@ You can also get the same candidate sets from the CLI. `caustic find "<task>"` t
 
 If one screen element falls under two intents, first check what the user does with it. If pressing it runs something, it is a command. If it leaves a value behind, it is a choice or an input. If it changes the visible content, it is navigation.
 
-#### Step 2: Situations and candidate sets
+#### Step 2: situations and candidate sets
 
 **A. Let the user run a command**
 
@@ -225,7 +225,7 @@ If one screen element falls under two intents, first check what the user does wi
 |---|---|---|
 | Between major areas of the app | `nav-list`, `side-panel`, `tabs`, `command-palette` | How many destinations are there? Is it always visible in a side column? Can the user skip with a shortcut? |
 | Between sibling views within one area | `tabs`, `segmented-control`, `nav-list`, `accordion` | Does the whole panel change, or only the view? Are several sections kept open together? |
-| Moving up and down the tier | `breadcrumb`, `list-row-button`, `nav-list` | Does it climb back several levels, or go back only one? Is it a row that leads down into the tier? |
+| Moving up and down the tiers | `breadcrumb`, `list-row-button`, `nav-list` | Does it climb back several levels, or go back only one? Is it a row that leads down into the tier? |
 | Page through long results | `pagination`, `scroll-area`, `table` | Do page numbers have meaning? Is reading continuously better? |
 | Steps in a fixed order | `stepper`, `tabs`, `timeline`, `progress` | Does the user move only in order, or move freely? Is it a record of past work? |
 | A card or row that leads to another screen | `app-tile`, `list-row-button`, `list`, `card` | Is the whole item one target to press? Does it contain other controls? |
@@ -288,7 +288,7 @@ For anything the agent says, plans, asks about, or executes, check the component
 | Manipulation tools on the canvas | `floating-bar`, `number-stepper`, `icon-button`, `toggle-group` | Is it a floating frame? Is it a zoom ratio? Does it select one tool? |
 | Layer structure | `layer-tree`, `list`, `nav-list` | Is it a tier of canvas objects? Are hiding, locking, or reordering needed? |
 
-#### Step 3: Pick one
+#### Step 3: pick one
 
 - If two or more candidates remain, check the decision table in section 3.3. For a branch without a decision table, expand the candidates with `caustic show <id…> --depth full` and read `consider` and `guidance`.
 - If the candidate set includes a general primitive and a composite built for that situation, check the composite first (section 3.1, item 4).
@@ -301,7 +301,7 @@ Your situation does not have to match a row exactly. Find the closest row, then 
 | Question | Outcome depending on the answer |
 |---|---|
 | What remains after pressing it? | If nothing remains, it is a command. If a value remains, it is a choice or an input. If the visible content changes, it is navigation. |
-| How many are there? | If there are few, show them all. If there are many, collapse them or let the user search. For choices, the boundary is about five to seven. |
+| How many are there? | If there are few, show them all. If there are many, collapse them or let the user search. For choices, the boundaries are about five and about seven. |
 | Must it always be visible? | If it must always be visible, use a component placed in that spot. If it is needed only sometimes, use an overlay or a collapsing component. |
 | When does it take effect? | If it takes effect immediately, use a switch or toggle family. If it takes effect on save, use a form control. |
 | How long does it remain? | If it stays until the situation changes, use an in-place notification. If it disappears on its own, use a transient notification. |
@@ -314,7 +314,8 @@ Your situation does not have to match a row exactly. Find the closest row, then 
 | Does a component for that situation already exist? | If one exists, do not assemble primitives. Run `caustic find` once more to search. |
 
 If no candidate remains after you answer these questions, go to section 6.4.
-### 3.3 Easily Confused Groups
+
+### 3.3 Easily confused groups
 
 This table is for splitting the last remaining candidates after you narrow them down to a candidate set in section 3.2. Each row is the component to look at first in that situation. The `consider` entry in the catalog records the same judgment for each component.
 
@@ -406,7 +407,7 @@ Use only one loading signal per area. Do not make up a number when the amount is
 |---|---|
 | Move between several sibling panels under one heading | `tabs` |
 | List several destinations in a side column | `nav-list` |
-| Move up one tier | `breadcrumb` |
+| Move up the tiers | `breadcrumb` |
 | Page through long results | `pagination` |
 | Show steps in a fixed order | `stepper`. For a record of events that already happened, use `timeline`. |
 
@@ -438,11 +439,11 @@ Use only one loading signal per area. Do not make up a number when the amount is
 
 Do not put a card inside a card. If the whole screen is built only from `card` and `button`, check again whether `table`, `list`, `section-header`, or `side-panel` fits any area better.
 
-## 4. Style Axes
+## 4. Style axes
 
-Style axes are props that choose a component's appearance. The same name has the same meaning in every component. The numeric values that each value points to are in the "Style props spec" section of FOUNDATION.md.
+Style axes are props that choose a component's appearance. The same name has the same meaning in every component. The numeric values that each value points to are in the "Style props specification (decision D8)" section of FOUNDATION.md.
 
-### 4.1 What Each Axis Means
+### 4.1 What each axis means
 
 | Axis | Meaning | Shared values |
 |---|---|---|
@@ -465,16 +466,16 @@ The five `variant` values are listed in order of emphasis, strongest first.
 
 Axes that choose structure have their own names: `placement` (position), `orientation` (direction), `layout` (inner arrangement), `kind` (type of content), `status` (progress state). `caustic show <id> --depth api` lists the axes and values a component actually accepts, along with its defaults.
 
-### 4.2 Which Axes Each Component Has
+### 4.2 Which axes each component has
 
 | Axis | Single primitive | Container primitive | Composite |
 |---|---|---|---|
 | `variant` | If it has a surface, it accepts all five shared values. | It accepts the shared values that are drawn differently in that component. A look that exists only in that component gets a named value of its own (for example, `underline` on `tabs`). | Do not provide it. Use the single default design. |
 | `size` | Accepts it. | Accepts it if row height or density changes. | Only a composite whose density really varies accepts it. |
 | `radius` | If it has a surface, accepts it. Also accepts `full`. | Accepts it, but not `full`. | Uses the value the design sets. Only a composite with a reason to change it accepts it. |
-| `tone` | Primitives that announce status (the feedback category and `badge`) accept it. | Primitives that announce status (`alert`, `toast`, `empty-state`) accept it. | Do not provide it. Pass the status of a single row through that row's prop. |
+| `tone` | Accepts it only if it is a status component (`badge`, `avatar`, `kbd`, `progress`, `loading-indicator`) or a control (`button`, `icon-button`, `chip`, `checkbox`, `switch`, `slider`). | Accepts it only if it is a status component (`alert`, `toast`, `empty-state`) or the control `radio-group`. | Do not provide it, except `agent-request`, a composite that reports status and keeps `tone`. Pass the status of a single row through that row's prop. |
 | `gap` | Not applicable | Accepts it if it lays out items. | Accepts it if it lays out items. |
-| `shadow` | Does not accept it. | Only floating components accept it. | Only floating components accept it. |
+| `shadow` | Does not accept it. | Accepts it on the floating `dialog`, `popover`, `menu`, `toast`, `floating-bar`, and `side-panel`, on popups, and on the surface `choice-tiles` and `accordion`. | Accepts it on the floating `date-picker` and `canvas-comment`, and on the surface `card`, `well-card`, `theme-gallery`, `property-stack`, `stack-row`, `calendar`, and `agent-request`. |
 
 - **Primitives support the shared value set.** Primitives with a surface, such as buttons, inputs, selects, badges, and chips, accept all five `variant` values. Only values that cannot be drawn differently in that component are left out. Primitives without a surface (`separator`, `skeleton`, `caption`, `shimmer-text`) have no `variant`, or only the values that look different.
 - **A composite has one default design.** Do not try to pick a `variant` on composites such as `card`, `well-card`, `composer`, or the property editor. If it must look different, compose it by the method in section 6, or drop down to primitives and build it by hand.
@@ -488,9 +489,9 @@ Axes that choose structure have their own names: `placement` (position), `orient
 - Do not convey state by color alone. Also state it with text or an icon.
 - An input shows focus as a change across the whole field. Other controls show an outer ring when they have keyboard focus. Elements you build yourself also use the same approach (`focus-ring`, `focus-field`).
 
-## 5. Checking the Design
+## 5. Checking the design
 
-### 5.1 Where to Look
+### 5.1 Where to look
 
 The component page on the documentation site (`#/c/<id>`) renders each component for real. In the repository, start it with `pnpm docs:dev`.
 
@@ -505,7 +506,7 @@ The component page on the documentation site (`#/c/<id>`) renders each component
 
 If you cannot start the site, read the example code and guidance from `caustic show <id> --depth full`. See the actual token values on the documentation site's `#/foundation/<group>` pages (`color`, `typography`, `space`, `radius`, `sizes`, `elevation`, `motion`, and so on).
 
-### 5.2 What to Check on Your Screen
+### 5.2 What to check on your screen
 
 After you draw the screen, zoom in and check the following.
 
@@ -541,9 +542,10 @@ After you write code, run `caustic check <files…>`. Fix every error. Read each
 | `compose-reinvented` | A component that already exists but was rebuilt by hand |
 
 Exit code 0 means pass. Exit code 1 means there is something to fix. Exit code 2 is an environment problem: the catalog or input could not be read. The check reads only code. Check alignment and spacing by eye, as section 5.2 describes.
-## 6. Composition and Variants
 
-### 6.1 Parts and Slots
+## 6. Composition and variants
+
+### 6.1 Parts and slots
 
 - **Place parts inside their parent.** A part's name starts with its parent's name (`Card` and `CardHeader`, `Tabs` and `TabsList`). Pass each part its own props.
 - **Put content in slots.** Pass other Caustic components to slot props such as `leading`, `trailing`, and `footer`. For a menu in a card corner, pass `trailing={<Menu … />}`; `Menu` manages its open state.
@@ -560,7 +562,7 @@ Caustic does not provide layout-only components such as `Box` or `Stack`. Build 
 - For inner padding, use `pad-card`, `pad-panel`, or `pad-page`.
 - Components that handle structure are `section-header`, `separator`, `scroll-area`, `side-panel`, and `resize-handle`. `caustic recipes` shows how regions are arranged for each kind of screen.
 
-### 6.3 Adapting a Component
+### 6.3 Adapting a component
 
 Start with the least invasive option.
 
@@ -569,7 +571,7 @@ Start with the least invasive option.
 3. **Apply class names only for outer placement.** Use `className` on a component only to control how it is positioned: width, outer placement, or grid placement. Use token utilities only.
 4. **Do not override the inner shape.** Overriding color, padding, typography step, or radius with classes breaks state, contrast, and size steps. If the shape you need is not on an axis, go to section 6.4.
 
-### 6.4 When No Component Fits
+### 6.4 When no component fits
 
 | Situation | What to do |
 |---|---|
@@ -581,11 +583,11 @@ Start with the least invasive option.
 
 Building something small from scratch is better than using a component against its intended meaning. Conversely, do not hand-build a component that already exists.
 
-## 7. Rules for Building
+## 7. Rules for building
 
 From here on, these rules apply to people and agents who create or change Caustic components. Each rule states its reason and how to check it. CONTRIBUTING.md sets the code format and procedure. If a rule and a component's code disagree, change the code to match the rule.
 
-### 7.1 Tiers and Axes
+### 7.1 Tiers and axes
 
 **B1. Decide the tier first.** Use the questions in section 2.2 to decide whether the new component is a primitive or a composite. Then, from the table in section 4.2, keep only the axes that tier has.
 - Reason: Without a fixed tier, axes get attached mechanically, and consumers cannot tell how far they may change the component.
@@ -610,7 +612,7 @@ From here on, these rules apply to people and agents who create or change Causti
 
 **B6. State signals stay the same even when `variant` and `tone` differ.**
 - Reason: On, selected, and error are signals people read. If a signal changes whenever the surface changes, people must relearn it.
-- Check: Place state examples side by side for each `variant`, and compare the shapes of the handle, the check mark, and the selection outline.
+- Check: Place state examples side by side for each `variant`, and compare the shapes of the thumb, the check mark, and the selection outline.
 
 **B7. Different behaviors call for different components.** If a single flag splits the behavior, split the component into two. If two components are nearly identical, merge them.
 - Reason: When one component handles two behaviors, its props become conditional on each other, and the documentation becomes hard to explain.
@@ -631,9 +633,9 @@ From here on, these rules apply to people and agents who create or change Causti
 - Reason: When a name does not match what the component does, people and agents choose it wrongly.
 - Check: Read the one-sentence `intent` in the catalog next to the name. If they do not match, rename the component.
 
-**B11. `tone` carries only the meaning of a state.** Components that announce state, namely the feedback classes and `badge`, have it. Layout, list, card, and editor components do not. Among controls, only `button`, `icon-button`, `chip`, `checkbox`, `switch`, `slider`, and `radio-group` also have it.
+**B11. `tone` carries only the meaning of a state.** Only these components have `tone`: the status components `alert`, `toast`, `badge`, `progress`, `empty-state`, `loading-indicator`, `agent-request`, `avatar`, and `kbd`, and the controls `button`, `icon-button`, `chip`, `checkbox`, `switch`, `slider`, and `radio-group`. Layout, list, card, and editor components do not have it, and neither do `skeleton` and `shimmer-text`.
 - Reason: If state colors are used for decoration, color stops being a signal.
-- Check: Run `grep -lE "^\s*tone\??:" packages/react/src/components/*/*.tsx` to list components that have `tone`, then check that each one belongs to the feedback classes or `badge`.
+- Check: Run `grep -lE "^\s*tone\??:" packages/react/src/components/*/*.tsx` to list components that have `tone`, then check that each one is on the list above.
 
 **B12. Separate row props from container props.** A state that belongs to one row (severity, warning, upload progress) is a row prop.
 - Reason: If consumers cannot tell which element a prop applies to, they have to guess.
@@ -645,11 +647,11 @@ From here on, these rules apply to people and agents who create or change Causti
 - Example: `app-tile` only opens the `trailing` slot, and the `Menu` placed there manages its own open state.
 - Check: Run `grep -n "<button" packages/react/src/components/*/*.tsx` to find buttons drawn directly. Check whether any container has `open` or `onOpenChange`.
 
-**B14. Only floating components have `shadow`.** If a shadow belongs to a single part, apply it to that part.
+**B14. Only floating and surface components have `shadow`.** Floating components are `dialog`, `popover`, `menu`, `toast`, `floating-bar`, `date-picker`, `side-panel`, `canvas-comment`, and popups. Surface components are `card`, `well-card`, `choice-tiles`, `theme-gallery`, `property-stack`, `stack-row`, `calendar`, `agent-request`, and `accordion`. Controls, editors, and canvas markers have no `shadow` prop. If a shadow belongs to a single part, apply it to that part.
 - Reason: Depth is shown in one way only. A surface that sits on the page gets a 1px line; a floating surface gets an elevation shadow.
-- Check: Run `grep -lE "shadow\??:" packages/react/src/components/*/*.tsx` and compare the results with the overlay classes.
+- Check: Run `grep -lE "shadow\??:" packages/react/src/components/*/*.tsx` and compare the results with the two lists above.
 
-### 7.3 Text, Icons, and Spacing
+### 7.3 Text, icons, and spacing
 
 **B15. Use monospace fonts only for code.** Numeric cells, names, and values inherit the parent font. If digits must line up, use `tabular-nums`.
 - Reason: Monospace text signals code and machine output.
@@ -675,7 +677,7 @@ From here on, these rules apply to people and agents who create or change Causti
 - Reason: Looping decorative motion draws attention away, and when durations and curves vary, the screen does not read as one product.
 - Check: Confirm that duration and easing come from tokens, and that the motion turns off when reduced motion is enabled.
 
-### 7.4 Scope and Quality
+### 7.4 Scope and quality
 
 **B21. The library holds only parts that will be reused.** A part used on only one screen of one product belongs in that product's code. Structural primitives (`separator`, `scroll-area`, `resize-handle`) take only structural props.
 - Reason: If the library includes a part used in only one place, the library becomes a copy of that one product.
