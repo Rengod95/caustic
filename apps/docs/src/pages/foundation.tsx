@@ -509,7 +509,7 @@ function IconsPage() {
 // ───────────────────────── Page switch
 
 const bodies: Record<string, { lead: string; view: () => ReactNode }> = {
-  color: { lead: 'Five chromatic ramps and a neutral scale, generated from one lightness and chroma curve.', view: ColorPage },
+  color: { lead: 'A gray scale and nine hues, written as OKLCH values. Components read semantic tokens, not these steps.', view: ColorPage },
   semantic: { lead: 'Role-named colors for light and dark, side by side.', view: SemanticPage },
   contrast: { lead: 'Contrast is a build gate: if any rule fails, the tokens do not build.', view: ContrastPage },
   typography: { lead: 'A 13px interface, a serif voice for the agent, and mono for machine values.', view: TypographyPage },

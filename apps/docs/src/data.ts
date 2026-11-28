@@ -87,7 +87,7 @@ export function loadFixture(id: string): Promise<Fixture | undefined> {
 }
 
 export const foundationPages = [
-  { slug: 'color', title: 'Color ramps' },
+  { slug: 'color', title: 'Color primitives' },
   { slug: 'semantic', title: 'Semantic colors' },
   { slug: 'contrast', title: 'Contrast' },
   { slug: 'typography', title: 'Typography' },

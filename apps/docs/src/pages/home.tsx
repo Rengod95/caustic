@@ -37,7 +37,7 @@ export function Home() {
         <div className={grid}>
           <Card>
             <CardHeader><CardHeading><CardTitle>One source of values</CardTitle></CardHeading></CardHeader>
-            <CardBody><CardDescription>Color ramps, semantic roles per theme, type, space, radius, elevation and motion are generated once and read as Tailwind utilities. Components never use literal colors.</CardDescription></CardBody>
+            <CardBody><CardDescription>Color primitives, semantic roles per theme, type, space, radius, elevation and motion are generated once and read as Tailwind utilities. Components never use literal colors.</CardDescription></CardBody>
           </Card>
           <Card>
             <CardHeader><CardHeading><CardTitle>One catalog entry per component</CardTitle></CardHeading></CardHeader>
