@@ -322,7 +322,7 @@ const depth = m => ({
 });
 export const elevation = { light: depth('light'), dark: depth('dark') };
 
-// control: the light frost under buttons, tooltips, list rows and fields.
+// Backdrop blur radii, shipped for consumers. Caustic components use opaque surfaces and none of these.
 export const blur = { control: 12, ultrathin: 14, thin: 20, regular: 24, thick: 36, overlay: 40 };
 
 export const motion = {

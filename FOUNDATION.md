@@ -186,7 +186,7 @@ Five more tokens belong to application shells and are not values of the `radius`
 - Fields: `field-xs` 32, `-sm` 36, `-md` 40, `-lg` 44. Under `data-density="desktop"` fields take the control scale (24, 28, 32, 40).
 - Compact variants: `control-compact-*` and `field-compact-*` are the heights under `data-density="compact"`.
 - List rows: `row-sm` 28, `row-md` 32, `row-lg` 36, `row-xl` 40, `row-2xl` 44. Table rows use `row-md`.
-- Minimum pointer target: `hit-min` 24.
+- Minimum pointer target: 24, used as `min-h-hit`, `min-w-hit` or `size-hit` (the token `--cs-hit-min` ships as `--spacing-hit`).
 - Settings rows: height 44, side padding 16, 40 between sections.
 
 ## Depth
