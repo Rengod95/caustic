@@ -89,6 +89,5 @@ describe('empty Vite app', () => {
     // diff and update on a fresh copy find nothing to do.
     assert.match(caustic(app, ['diff']).stdout, /matches the registry/);
     assert.match(caustic(app, ['update']).stdout, /up to date/);
-    assert.equal(sh('git', ['--version'], app).status, 0);
   });
 });

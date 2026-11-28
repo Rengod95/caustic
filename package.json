@@ -21,6 +21,7 @@
     "test": "tsx --test packages/react/tests/*.test.ts packages/react/tests/*.test.tsx packages/cli/tests/check/check.test.ts",
     "test:check": "tsx --test packages/cli/tests/check/check.test.ts packages/cli/tests/registry/registry.test.ts",
     "test:install": "tsx --test packages/cli/tests/install/vite.test.ts",
+    "test:install:next": "CAUSTIC_INSTALL_NEXT=1 tsx --test packages/cli/tests/install/next.test.ts",
     "lint": "oxlint -c .oxlintrc.json packages apps",
     "lint:strict": "oxlint --deny-warnings -c .oxlintrc.json packages apps",
     "fmt": "oxfmt -c .oxfmtrc.json .",
