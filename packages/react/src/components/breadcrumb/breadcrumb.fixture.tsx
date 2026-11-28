@@ -5,7 +5,7 @@ import { Breadcrumb, BreadcrumbCurrent, BreadcrumbEllipsis, BreadcrumbItem, type
 export default defineFixture({
   id: 'breadcrumb',
   render: props => (
-    <Breadcrumb aria-label="Breadcrumb" {...(without(props, 'onPressedChange') as Partial<BreadcrumbProps>)}>
+    <Breadcrumb aria-label="Breadcrumb" {...without(props, 'onPressedChange')}>
       <BreadcrumbItem href="#" icon={<House />}>Home</BreadcrumbItem>
       <BreadcrumbItem href="#">Pricing refresh</BreadcrumbItem>
       <BreadcrumbItem href="#">Pages</BreadcrumbItem>

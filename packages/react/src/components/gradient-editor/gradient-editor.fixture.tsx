@@ -33,7 +33,7 @@ const labels: GradientEditorLabels = {
 
 export default defineFixture({
   id: 'gradient-editor',
-  render: props => <GradientEditor defaultSelected={1} labels={labels} {...(without(props, 'onStopsChange') as Partial<GradientEditorProps>)} />,
+  render: props => <GradientEditor defaultSelected={1} labels={labels} {...without(props, 'onStopsChange')} />,
   examples: {
     'gradient-editor': () => <GradientEditor defaultSelected={1} labels={labels} />,
     // The removed GradientStrip, now a part used on its own (its old fixture render).

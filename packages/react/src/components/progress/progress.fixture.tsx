@@ -1,13 +1,13 @@
-import { defineFixture } from '../../lib/fixture.ts';
-import { Progress, type ProgressProps } from './progress.tsx';
+import { defineFixture, without } from '../../lib/fixture.ts';
+import { Progress } from './progress.tsx';
 
 export default defineFixture({
   id: 'progress',
   // A meter's tone follows its reading unless tone is set. The harness fills the catalog default (neutral) on every render,
   // which is not a choice, so a neutral tone on a meter is left unset here.
   render: props => {
-    const { tone, ...rest } = props as Partial<ProgressProps>;
-    return <div className="w-240"><Progress aria-label="Upload" value={64} {...rest} {...(rest.kind === 'meter' && tone === 'neutral' ? {} : { tone })} /></div>;
+    const leaveUnset = props.kind === 'meter' && props.tone === 'neutral';
+    return <div className="w-240"><Progress aria-label="Upload" value={64} {...(leaveUnset ? without(props, 'tone') : props)} /></div>;
   },
   examples: {
     'progress-ring': () => (

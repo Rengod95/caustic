@@ -28,7 +28,7 @@ const labels: ColorPickerLabels = {
 
 export default defineFixture({
   id: 'color-picker',
-  render: props => <ColorPicker value={orange} swatches={specimenSwatches} labels={labels} {...(without(props, 'onOpenChange', 'onValueCommit') as Partial<ColorPickerProps>)} />,
+  render: props => <ColorPicker value={orange} swatches={specimenSwatches} labels={labels} {...without(props, 'onOpenChange', 'onValueCommit')} />,
   examples: {
     'picker-popover': () => (
       <div className="canvas-grid grid place-items-center rounded-md px-14 py-20 [background-size:var(--cs-space-16)_var(--cs-space-16)]">
