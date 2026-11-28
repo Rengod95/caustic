@@ -1240,7 +1240,6 @@
         "icons/lib/types.ts",
         "icons/sets/solar.ts",
         "icons/status-tone.ts",
-        "icons/status-tone.ts-E",
         "icons/ICONS-NOTICE.md"
       ],
       "dependencies": {

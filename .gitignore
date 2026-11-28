@@ -7,3 +7,6 @@ packages/catalog/dist/lib/
 packages/cli/dist/
 packages/cli/skills/
 packages/react/dist/
+
+# Backups left by BSD sed -i -E
+*-E
