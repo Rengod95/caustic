@@ -42,7 +42,7 @@
 - tone 정리: 상태 컴포넌트(alert, toast, badge, progress, empty-state 등)만 남기고 약 45개에서 지운다. 행 단위 상태는 행 prop으로 옮긴다.
 - mono 정리: 코드가 아닌 19곳을 부모 글꼴로 바꾼다.
 - shadow 정리: 떠 있지 않은 컴포넌트에서 shadow prop을 지운다.
-- 남은 검토 항목을 마무리한다: accordion, screen-header, settings-list와 list-navigation 이름, number-stepper의 reserved·mixed, paint-well·color-well의 tone, radius, shadow.
+- 남은 검토 항목을 마무리한다: accordion, screen-header, settings-list와 list-navigation 이름, number-stepper의 reserved와 mixed, paint-well과 color-well의 tone, radius, shadow.
 - 끝 상태: 모든 컴포넌트가 PRINCIPLES.md 점검표를 통과한다. 점검표는 grep으로 확인할 수 있는 항목(tone, font-mono, shadow)을 스크립트로 만든다.
 
 ### 3단계: 중복 코드 정리
