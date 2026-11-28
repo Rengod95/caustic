@@ -31,8 +31,8 @@ async function add(app: string, ...ids: string[]): Promise<{ items: string[] }> 
   return JSON.parse(await addOutput(app, ids, true));
 }
 
-describe('recipe registry items', () => {
-  it('exist for every catalog recipe and parse', () => {
+void describe('recipe registry items', () => {
+  void it('exist for every catalog recipe and parse', () => {
     const index = parseIndex(JSON.parse(readFileSync(join(builtRegistry, 'index.json'), 'utf8')));
     for (const id of Object.keys(catalog.recipes)) {
       const entry = index.items.find(i => i.id === `recipe-${id}`);
@@ -43,7 +43,7 @@ describe('recipe registry items', () => {
       assert.deepEqual(new Set(item.registryDependencies), suggested);
     }
   });
-  it('caustic add recipe-<id> installs the recipe and its components', async () => {
+  void it('caustic add recipe-<id> installs the recipe and its components', async () => {
     const app = mkdtempSync(join(tmpdir(), 'caustic-recipe-'));
     try {
       writeFileSync(join(app, 'package.json'), '{}');
@@ -55,7 +55,7 @@ describe('recipe registry items', () => {
       assert.ok(existsSync(join(app, 'caustic/components/message/message.tsx')));
     } finally { rmSync(app, { recursive: true, force: true }); }
   });
-  it('after a recipe, names where its notes went and the prompt command, and prints no component import', async () => {
+  void it('after a recipe, names where its notes went and the prompt command, and prints no component import', async () => {
     const app = mkdtempSync(join(tmpdir(), 'caustic-recipe-hint-'));
     try {
       writeFileSync(join(app, 'package.json'), '{}');
@@ -67,7 +67,7 @@ describe('recipe registry items', () => {
       assert.doesNotMatch(text, /components\/recipe-/);
     } finally { rmSync(app, { recursive: true, force: true }); }
   });
-  it('after a component, still prints the import line', async () => {
+  void it('after a component, still prints the import line', async () => {
     const app = mkdtempSync(join(tmpdir(), 'caustic-component-hint-'));
     try {
       writeFileSync(join(app, 'package.json'), '{}');

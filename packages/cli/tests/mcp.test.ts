@@ -52,18 +52,18 @@ async function call(name: string, args: Json): Promise<{ isError: boolean; body:
   return { isError, body, data };
 }
 
-describe('caustic mcp', () => {
-  it('lists the tools', async () => {
+void describe('caustic mcp', () => {
+  void it('lists the tools', async () => {
     const { tools } = await client.listTools();
     assert.deepEqual(tools.map(t => t.name).toSorted(),['check', 'component_info', 'find_components', 'list_components', 'plan', 'prompt', 'tokens']);
   });
-  it('lists and finds components', async () => {
+  void it('lists and finds components', async () => {
     const all = await call('list_components', {});
     assert.ok(list(all.data).some(c => isRecord(c) && c.id === 'button'));
     const found = await call('find_components', { need: 'pick one of a few modes', limit: 3 });
     assert.equal(list(field(found.data, 'results')).length, 3);
   });
-  it('returns component info and reports unknown ids as tool errors', async () => {
+  void it('returns component info and reports unknown ids as tool errors', async () => {
     const info = await call('component_info', { id: 'button', depth: 'api' });
     assert.equal(field(info.data, 'id'), 'button');
     assert.ok(field(info.data, 'props'));
@@ -71,7 +71,7 @@ describe('caustic mcp', () => {
     assert.equal(bad.isError, true);
     assert.match(text(bad.body), /unknown component/);
   });
-  it('builds a prompt, tokens, a plan', async () => {
+  void it('builds a prompt, tokens, a plan', async () => {
     const prompt = await call('prompt', { id: 'agent-session' });
     assert.equal(field(prompt.data, 'kind'), 'recipe');
     const names = await call('tokens', { group: 'radius' });
@@ -81,7 +81,7 @@ describe('caustic mcp', () => {
     const plan = await call('plan', { requirement: 'an analytics dashboard with filters' });
     assert.equal(field(field(plan.data, 'recipe'), 'id'), 'analytics-dashboard');
   });
-  it('checks files', async () => {
+  void it('checks files', async () => {
     const r = await call('check', { files: [fixture], rules: ['token-unknown-class'] });
     assert.ok(num(field(field(r.data, 'summary'), 'files')) > 0);
     assert.ok(Array.isArray(field(r.data, 'findings')));
@@ -89,8 +89,8 @@ describe('caustic mcp', () => {
   });
 });
 
-describe('caustic mcp without the MCP SDK', () => {
-  it('exits 2 and says how to run the server, on one line', () => {
+void describe('caustic mcp without the MCP SDK', () => {
+  void it('exits 2 and says how to run the server, on one line', () => {
     const register = join(here, 'support/no-mcp-sdk.register.mjs');
     const r = spawnSync(process.execPath, ['--import', 'tsx', '--import', register, bin, 'mcp'], { encoding: 'utf8', cwd: repo });
     assert.equal(r.status, 2, r.stderr);

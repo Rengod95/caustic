@@ -21,13 +21,13 @@ async function findings(file: string, extra: { rules?: string[]; advisory?: bool
 }
 const pick = (fs: Finding[], rule: string) => fs.filter(f => f.rule === rule).map(f => `${f.line}:${f.snippet}`);
 
-describe('caustic check', () => {
-  it('reports nothing on a clean file', async () => {
+void describe('caustic check', () => {
+  void it('reports nothing on a clean file', async () => {
     const fs = await findings('clean.tsx');
     assert.deepEqual(fs.map(f => `${f.rule} ${f.line} ${f.snippet}`), []);
   });
 
-  it('token-unknown-class: utilities the theme does not produce, not plain class names', async () => {
+  void it('token-unknown-class: utilities the theme does not produce, not plain class names', async () => {
     const fs = await findings('token-unknown-class.tsx');
     assert.deepEqual(pick(fs, 'token-unknown-class'), [
       '5:bg-red-500', '5:text-inverse', '6:text-sm', '6:leading-tight', '7:md:p-16', '8:bg-surfase-muted',
@@ -42,7 +42,7 @@ describe('caustic check', () => {
     assert.equal(tp.docs, 'skills/caustic/reference/check.md#token-unknown-class');
   });
 
-  it('token-literal: colours are errors; lengths are warnings except on type, radius and shadow', async () => {
+  void it('token-literal: colours are errors; lengths are warnings except on type, radius and shadow', async () => {
     const fs = await findings('token-literal.tsx');
     assert.deepEqual(fs.filter(f => f.rule === 'token-literal').map(f => `${f.line}:${f.severity}:${f.snippet}`), [
       '5:error:bg-[#ff0000]', '5:warning:w-[37px]', '5:error:shadow-[0_1px_2px_rgba(0,0,0,0.2)]',
@@ -52,26 +52,26 @@ describe('caustic check', () => {
     ]);
   });
 
-  it('token-literal: numeric durations and delays are warnings that name the tokens', async () => {
+  void it('token-literal: numeric durations and delays are warnings that name the tokens', async () => {
     const fs = await findings('token-duration.tsx', { rules: ['token-literal'] });
     assert.deepEqual(fs.map(f => `${f.line}:${f.severity}:${f.snippet}`), ['4:warning:duration-200', '4:warning:hover:delay-150']);
     assert.equal(fs[0].message, '"duration-200" hard-codes 200ms.');
     assert.match(fs[0].fix, /duration-quick \(100\), swift \(150\), base \(200\), gentle \(250\), slow \(400\)/);
   });
 
-  it('token-dark-variant', async () => {
+  void it('token-dark-variant', async () => {
     const fs = await findings('token-dark-variant.tsx');
     assert.deepEqual(pick(fs, 'token-dark-variant'), ['4:dark:bg-surface-raised', '4:hover:dark:text-text']);
     assert.equal(fs.length, 2);
   });
 
-  it('component-unknown: named imports the catalog does not export', async () => {
+  void it('component-unknown: named imports the catalog does not export', async () => {
     const fs = await findings('component-unknown.tsx');
     assert.deepEqual(pick(fs, 'component-unknown'), ['1:Buton', '1:FancyCard']);
     assert.match(fs[0].fix, /Button/);
   });
 
-  it('prop-unknown: through aliases and Compound.Part, HTML and pass-through attributes allowed', async () => {
+  void it('prop-unknown: through aliases and Compound.Part, HTML and pass-through attributes allowed', async () => {
     const fs = await findings('prop-unknown.tsx');
     assert.deepEqual(pick(fs, 'prop-unknown'), ['5:colour="red"', '6:bogus="1"', '8:tonne="accent"']);
     const tonne = fs.find(f => f.snippet.startsWith('tonne'));
@@ -79,7 +79,7 @@ describe('caustic check', () => {
     assert.match(tonne.fix, /Did you mean tone/);
   });
 
-  it('prop-invalid-value: string literals (and both branches of a conditional) outside the values', async () => {
+  void it('prop-invalid-value: string literals (and both branches of a conditional) outside the values', async () => {
     const fs = await findings('prop-invalid-value.tsx');
     assert.deepEqual(fs.filter(f => f.rule === 'prop-invalid-value').map(f => f.message.split(' is ')[0]), ['size="huge"', 'variant="solidd"', 'variant="loud"']);
     const solidd = fs.find(f => f.message.startsWith('variant="solidd"'));
@@ -89,25 +89,25 @@ describe('caustic check', () => {
 
   // Phase 5 (2026-11-26) removed every deprecated prop, so the catalog has none and prop-deprecated cannot fire.
   // A removed 1.0 prop (Input appearance) is now an unknown prop. Restore the advisory test when a prop is deprecated again.
-  it('prop-deprecated: a removed 1.0 prop is reported as unknown', async () => {
+  void it('prop-deprecated: a removed 1.0 prop is reported as unknown', async () => {
     const fs = await findings('prop-deprecated.tsx');
     assert.deepEqual(fs.map(f => `${f.rule}:${f.severity}:${f.line}`), ['prop-unknown:error:4']);
   });
 
-  it('prop-missing-label: warning, labelled through props, text, <Field> and <label>', async () => {
+  void it('prop-missing-label: warning, labelled through props, text, <Field> and <label>', async () => {
     const fs = await findings('prop-missing-label.tsx');
     assert.deepEqual(pick(fs, 'prop-missing-label'), ['11:<IconButton>', '12:<Switch />']);
     assert.ok(fs.every(f => f.severity === 'warning'));
   });
 
-  it('compose-outside-parent: error in a complete tree, advisory when the parent may be elsewhere', async () => {
+  void it('compose-outside-parent: error in a complete tree, advisory when the parent may be elsewhere', async () => {
     const fs = await findings('compose-outside-parent.tsx');
     assert.deepEqual(fs.filter(f => f.rule === 'compose-outside-parent').map(f => `${f.line}:${f.severity}`), ['10:error', '15:error', '22:advisory']);
     const hidden = await findings('compose-outside-parent.tsx', { advisory: false });
     assert.equal(hidden.length, 2);
   });
 
-  it('compose-reinvented: raw controls in a file that uses Caustic, with real components to use', async () => {
+  void it('compose-reinvented: raw controls in a file that uses Caustic, with real components to use', async () => {
     const fs = await findings('compose-reinvented.tsx');
     assert.deepEqual(fs.map(f => f.line), [6, 7, 8, 10, 11]);
     assert.ok(fs.every(f => f.rule === 'compose-reinvented' && f.severity === 'warning'));
@@ -116,20 +116,20 @@ describe('caustic check', () => {
     assert.deepEqual(await findings('no-caustic.tsx'), []);
   });
 
-  it('suppression needs a reason and the matching rule', async () => {
+  void it('suppression needs a reason and the matching rule', async () => {
     const r = await run([join(fixtures, 'suppression.tsx')], { cwd: fixtures }, catalog);
     assert.deepEqual(r.findings.map(f => `${f.line}:${f.snippet}`), ['9:w-[391px]', '11:w-[392px]']);
     assert.match(r.findings[0].message, /no reason/);
     assert.equal(r.summary.suppressed, 1);
   });
 
-  it('--rules runs a subset; an unknown rule is an input error', async () => {
+  void it('--rules runs a subset; an unknown rule is an input error', async () => {
     const fs = await findings('token-literal.tsx', { rules: ['token-dark-variant'] });
     assert.equal(fs.length, 0);
     await assert.rejects(run([join(fixtures, 'clean.tsx')], { cwd: fixtures, rules: ['nope'] }, catalog), /unknown rule nope/);
   });
 
-  it('.caustic/config.json ignoreRules and ignoreFiles', async () => {
+  void it('.caustic/config.json ignoreRules and ignoreFiles', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'caustic-check-'));
     try {
       mkdirSync(join(dir, '.caustic'));
@@ -144,20 +144,20 @@ describe('caustic check', () => {
     } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 
-  it('every rule has its section in skills/caustic/reference/check.md', () => {
+  void it('every rule has its section in skills/caustic/reference/check.md', () => {
     const doc = readFileSync(join(here, '../../../../skills/caustic/reference/check.md'), 'utf8');
     const marked: string[] = [...doc.matchAll(/<!-- rule:([a-z-]+) -->/g)].map(m => m[1] ?? '');
     assert.deepEqual(marked.toSorted(), rules.map(r => r.id).toSorted());
     for (const r of rules) assert.ok(doc.includes(`<a id="${r.id}"></a>`), r.id);
   });
 
-  it('globs', () => {
+  void it('globs', () => {
     assert.ok(globToRegExp('src/legacy/**').test('src/legacy/x/y.tsx'));
     assert.ok(globToRegExp('*.stories.tsx').test('src/a/b.stories.tsx'));
     assert.ok(!globToRegExp('src/*.tsx').test('src/a/b.tsx'));
   });
 
-  it('exit codes and output streams', async () => {
+  void it('exit codes and output streams', async () => {
     const cli = join(here, 'cli.ts');
     const exec = (...args: string[]) => spawnSync(process.execPath, ['--import', 'tsx', cli, ...args], { cwd: fixtures, encoding: 'utf8' });
     const bad = exec('token-literal.tsx');
@@ -180,13 +180,11 @@ describe('caustic check', () => {
     assert.equal(JSON.parse(list.stdout).rules.length, 10);
   });
 
-  it('check() returns the exit code', async () => {
-    const write = process.stderr.write;
-    process.stderr.write = () => true;
-    try {
-      assert.equal(await check([join(fixtures, 'clean.tsx')], { cwd: fixtures }, catalog), 0);
-      assert.equal(await check([join(fixtures, 'token-literal.tsx')], { cwd: fixtures }, catalog), 1);
-      assert.equal(await check([], { cwd: fixtures }, catalog), 2);
-    } finally { process.stderr.write = write; }
+  void it('check() returns the exit code', async t => {
+    // Silence the findings; the mock is restored when the test ends.
+    t.mock.method(process.stderr, 'write', () => true);
+    assert.equal(await check([join(fixtures, 'clean.tsx')], { cwd: fixtures }, catalog), 0);
+    assert.equal(await check([join(fixtures, 'token-literal.tsx')], { cwd: fixtures }, catalog), 1);
+    assert.equal(await check([], { cwd: fixtures }, catalog), 2);
   });
 });

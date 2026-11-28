@@ -17,21 +17,21 @@ const dist = join(here, '../../catalog/dist');
 const catalog = testCatalog();
 const run = (...args: string[]) => spawnSync(process.execPath, ['--import', 'tsx', bin, ...args], { encoding: 'utf8', cwd: join(here, '../../..') });
 
-describe('generated markdown', () => {
-  it('has a file per component, role and recipe, and the indexes', () => {
+void describe('generated markdown', () => {
+  void it('has a file per component, role and recipe, and the indexes', () => {
     for (const id of Object.keys(catalog.components)) assert.ok(existsSync(join(dist, 'components', `${id}.md`)), id);
     for (const r of Object.keys(catalog.roles)) assert.ok(existsSync(join(dist, 'roles', `${r}.md`)), r);
     for (const r of Object.keys(catalog.recipes)) assert.ok(existsSync(join(dist, 'recipes', `${r}.md`)), r);
     for (const f of ['llms.txt', 'llms-full.txt', 'guide.md', 'tokens.md', 'DESIGN.md']) assert.ok(existsSync(join(dist, f)), f);
   });
-  it('llms.txt starts with the agent header and links each component file', () => {
+  void it('llms.txt starts with the agent header and links each component file', () => {
     const txt = readFileSync(join(dist, 'llms.txt'), 'utf8');
     assert.match(txt, /## For agents/);
     assert.match(txt, /Do not guess names/);
     assert.match(txt, /\(components\/button\.md\)/);
     assert.match(txt, /caustic check/);
   });
-  it('DESIGN.md has front matter and the sections in order', () => {
+  void it('DESIGN.md has front matter and the sections in order', () => {
     const md = readFileSync(join(dist, 'DESIGN.md'), 'utf8');
     assert.ok(md.startsWith('---\nversion: alpha\nname: Caustic'));
     const order = ['## Overview', '## Colors', '## Typography', '## Layout', '## Elevation & Depth', '## Shapes', '## Motion & Micro-interaction', '## Components', "## Do's and Don'ts"];
@@ -40,8 +40,8 @@ describe('generated markdown', () => {
   });
 });
 
-describe('caustic prompt', () => {
-  it('names both install paths, the rules and the checks', () => {
+void describe('caustic prompt', () => {
+  void it('names both install paths, the rules and the checks', () => {
     const p = promptFor(catalog, 'button');
     assert.equal(p?.kind, 'component');
     assert.match(p?.text ?? '', /npm install @caustic\/react/);
@@ -50,12 +50,12 @@ describe('caustic prompt', () => {
     assert.match(p?.text ?? '', /## Check before you finish/);
     assert.match(p?.text ?? '', /source is not included/);
   });
-  it('includes the source files when given', () => {
+  void it('includes the source files when given', () => {
     const p = promptFor(catalog, 'button', { source: [{ path: 'src/components/button/button.tsx', content: 'export const x = `a`;' }] });
     assert.match(p?.text ?? '', /### src\/components\/button\/button\.tsx/);
     assert.match(p?.text ?? '', /export const x/);
   });
-  it('builds a recipe prompt and the CLI prints it', () => {
+  void it('builds a recipe prompt and the CLI prints it', () => {
     const r = run('prompt', 'agent-session');
     assert.equal(r.status, 0, r.stderr);
     assert.match(r.stdout, /## Layout/);
@@ -64,8 +64,8 @@ describe('caustic prompt', () => {
   });
 });
 
-describe('generated text', () => {
-  it('never tells the reader to run the bare bin name through npx, which fetches an unrelated package; it names @caustic/cli', () => {
+void describe('generated text', () => {
+  void it('never tells the reader to run the bare bin name through npx, which fetches an unrelated package; it names @caustic/cli', () => {
     const bareBinCommand = ['npx', 'caustic'].join(' ');
     const texts = [
       promptFor(catalog, 'button')?.text ?? '',
@@ -82,15 +82,15 @@ describe('generated text', () => {
   });
 });
 
-describe('caustic docs', () => {
-  it('prints each bundled doc as it is in @caustic/catalog', () => {
+void describe('caustic docs', () => {
+  void it('prints each bundled doc as it is in @caustic/catalog', () => {
     for (const [name, file] of [['guide', 'guide.md'], ['tokens', 'tokens.md'], ['design', 'DESIGN.md'], ['llms', 'llms.txt'], ['llms-full', 'llms-full.txt']]) {
       const r = run('docs', name);
       assert.equal(r.status, 0, r.stderr);
       assert.equal(r.stdout, readFileSync(join(dist, file), 'utf8'), name);
     }
   });
-  it('rejects a missing name and an unknown one, with the names it takes', () => {
+  void it('rejects a missing name and an unknown one, with the names it takes', () => {
     const none = run('docs');
     assert.equal(none.status, 1);
     assert.match(none.stderr, /guide\|tokens\|design\|llms\|llms-full/);
@@ -100,8 +100,8 @@ describe('caustic docs', () => {
   });
 });
 
-describe('caustic info and tokens --values', () => {
-  it('info --json reports packages, catalog digest and tokens', () => {
+void describe('caustic info and tokens --values', () => {
+  void it('info --json reports packages, catalog digest and tokens', () => {
     const r = run('info', '--json');
     assert.equal(r.status, 0, r.stderr);
     const info = JSON.parse(r.stdout);
@@ -110,7 +110,7 @@ describe('caustic info and tokens --values', () => {
     assert.ok('@caustic/react' in info.packages);
     assert.ok(info.tokens.semanticTokens > 50);
   });
-  it('tokens --values lists light and dark values with the use', () => {
+  void it('tokens --values lists light and dark values with the use', () => {
     const r = run('tokens', '--values', 'text', '--json');
     assert.equal(r.status, 0, r.stderr);
     const out = JSON.parse(r.stdout);

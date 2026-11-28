@@ -39,8 +39,8 @@ function verify(app: string) {
   return html;
 }
 
-describe('empty Vite app', () => {
-  it('installs @caustic/react from packed tarballs', () => {
+void describe('empty Vite app', () => {
+  void it('installs @caustic/react from packed tarballs', () => {
     const app = tempApp('npm');
     dirs.push(app);
     const packs = tempApp('packs');
@@ -64,7 +64,7 @@ describe('empty Vite app', () => {
     verify(app);
   });
 
-  it('installs components with caustic add from the local registry', () => {
+  void it('installs components with caustic add from the local registry', () => {
     const app = tempApp('registry');
     dirs.push(app);
     scaffoldVite(app, { alias: true });

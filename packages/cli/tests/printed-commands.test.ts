@@ -13,7 +13,7 @@ function printed(args: string[]): string {
   return `${r.stdout}${r.stderr}`;
 }
 
-test('printed hints never start a command with the bare bin name', () => {
+void test('printed hints never start a command with the bare bin name', () => {
   const runs = [[], ['help'], ['list'], ['find', 'pick one of a few modes'], ['show', 'button'], ['show', 'nope-component'], ['roles'], ['recipes'], ['tokens'], ['plan', 'a settings screen'], ['check']];
   for (const args of runs) {
     const text = printed(args);

@@ -45,8 +45,8 @@ function built(app: string): { html: string; css: string } {
   return { html, css };
 }
 
-describe('empty Next.js app', { skip: !enabled }, () => {
-  it('installs components with caustic add and builds', () => {
+void describe('empty Next.js app', { skip: !enabled }, () => {
+  void it('installs components with caustic add and builds', () => {
     const app = tempApp('next');
     dirs.push(app);
     scaffold(app);

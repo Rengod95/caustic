@@ -18,8 +18,8 @@ const tmp = () => mkdtempSync(join(tmpdir(), 'caustic-prompt-'));
 const config = (dir: string, installed: Record<string, unknown>) =>
   writeFileSync(join(dir, 'caustic.json'), JSON.stringify({ formatVersion: 1, registry: 'x', dir: 'src/caustic', alias: '', css: 'src/index.css', installed }));
 
-describe('readComponentSource', () => {
-  it('reads the installed copy first, at the path caustic.json gives', () => {
+void describe('readComponentSource', () => {
+  void it('reads the installed copy first, at the path caustic.json gives', () => {
     const app = tmp();
     mkdirSync(join(app, 'src/caustic/components/button'), { recursive: true });
     writeFileSync(join(app, 'src/caustic/components/button/button.tsx'), '// edited in the app\n');
@@ -29,13 +29,13 @@ describe('readComponentSource', () => {
     assert.equal(files?.[0]?.path, 'src/caustic/components/button/button.tsx');
     assert.match(files?.[0]?.content ?? '', /edited in the app/);
   });
-  it('falls back to the source that ships with the package', () => {
+  void it('falls back to the source that ships with the package', () => {
     const app = tmp();
     const files = readComponentSource('button', app);
     assert.ok(files?.some(f => f.path === 'src/components/button/button.tsx'));
     assert.ok(files?.every(f => !/\.fixture\./.test(f.path)));
   });
-  it('then reads a registry folder given with --registry', () => {
+  void it('then reads a registry folder given with --registry', () => {
     const app = tmp();
     const reg = join(app, 'reg');
     mkdirSync(reg);
@@ -45,20 +45,20 @@ describe('readComponentSource', () => {
     assert.deepEqual(files, [{ path: 'components/zz/zz.tsx', content: 'export const zz = 1;' }]);
     assert.ok(readComponentSource('zz-only-in-registry', app, `file://${reg}`));
   });
-  it('returns undefined when nothing has the component', () => {
+  void it('returns undefined when nothing has the component', () => {
     assert.equal(readComponentSource('zz-nothing', tmp()), undefined);
   });
-  it('reports a caustic.json that is not valid JSON, naming the file, instead of skipping it', () => {
+  void it('reports a caustic.json that is not valid JSON, naming the file, instead of skipping it', () => {
     const app = tmp();
     writeFileSync(join(app, 'caustic.json'), '{ "formatVersion": ');
     assert.throws(() => readComponentSource('button', app), /caustic\.json is not valid JSON/);
   });
-  it('reports a caustic.json that exists but cannot be read, naming the file', () => {
+  void it('reports a caustic.json that exists but cannot be read, naming the file', () => {
     const app = tmp();
     mkdirSync(join(app, 'caustic.json'));
     assert.throws(() => readComponentSource('button', app), /caustic\.json cannot be read/);
   });
-  it('prints the error and exits 1 from the prompt command', () => {
+  void it('prints the error and exits 1 from the prompt command', () => {
     const app = tmp();
     writeFileSync(join(app, 'caustic.json'), '{ "formatVersion": ');
     // The app folder is outside the repo, so tsx is run from the repo's node_modules, with the app as the working directory.

@@ -12,25 +12,25 @@ const component = (id: string) => {
   return c;
 };
 
-describe('catalog owner', () => {
-  it('assigns a part event to the part export', () => {
+void describe('catalog owner', () => {
+  void it('assigns a part event to the part export', () => {
     assert.equal(component('accordion').events.onOpenChange?.owner, 'Disclosure');
     assert.equal(component('composer').events.onRemove?.owner, 'ComposerImage');
     assert.equal(component('gradient-editor').events.onStopsChange?.owner, 'GradientEditorStrip');
   });
 
-  it('assigns a root event and a root axis to root', () => {
+  void it('assigns a root event and a root axis to root', () => {
     assert.equal(component('accordion').events.onValueChange?.owner, 'root');
     assert.equal(component('accordion').variants.variant?.owner, 'root');
     assert.equal(component('button').events.onClick?.owner, 'root');
   });
 
-  it('assigns a cva axis only a part applies to that part', () => {
+  void it('assigns a cva axis only a part applies to that part', () => {
     assert.equal(component('card').variants.headerAlign?.owner, 'CardHeader');
     assert.equal(component('code-diff').variants.syntax?.owner, 'CodeDiffToken');
   });
 
-  it('names an existing part export for every non-root owner', () => {
+  void it('names an existing part export for every non-root owner', () => {
     for (const c of Object.values(catalog.components)) {
       for (const item of [...Object.values(c.events), ...Object.values(c.variants)]) {
         assert.ok(item.owner === 'root' || c.exports.includes(item.owner), `${c.id}: owner ${item.owner}`);

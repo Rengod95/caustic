@@ -57,29 +57,29 @@ async function run(argv: string[]): Promise<{ code: number; out: string }> {
 
 const read = (...p: string[]) => readFileSync(join(...p), 'utf8');
 
-describe('rewriteImports', () => {
-  it('keeps same-folder imports relative and drops .ts endings', () => {
+void describe('rewriteImports', () => {
+  void it('keeps same-folder imports relative and drops .ts endings', () => {
     assert.equal(rewriteImports("import { a } from './button.variants.ts';", 'components/button/button.tsx', '@/c'), "import { a } from './button.variants';");
   });
-  it('uses the alias for imports into another folder', () => {
+  void it('uses the alias for imports into another folder', () => {
     assert.equal(rewriteImports("import { cn } from '../../lib/cn.ts';\nexport * from \"../icon-button/index.ts\";", 'components/button/button.tsx', '@/caustic'),
       "import { cn } from '@/caustic/lib/cn';\nexport * from \"@/caustic/components/icon-button/index\";");
   });
-  it('falls back to relative paths without an alias', () => {
+  void it('falls back to relative paths without an alias', () => {
     assert.equal(rewriteImports("import { cn } from '../../lib/cn.ts';", 'components/button/button.tsx', ''), "import { cn } from '../../lib/cn';");
   });
-  it('keeps json and css endings and handles side-effect and dynamic imports', () => {
+  void it('keeps json and css endings and handles side-effect and dynamic imports', () => {
     assert.equal(rewriteImports("import s from '../tokens/tw-merge.json' with { type: 'json' };\nimport './x.ts';\nconst m = import('../hooks/use.ts');", 'lib/cn.ts', ''),
       "import s from '../tokens/tw-merge.json' with { type: 'json' };\nimport './x';\nconst m = import('../hooks/use');");
   });
-  it('leaves package imports alone', () => {
+  void it('leaves package imports alone', () => {
     const src = "import { cva } from 'class-variance-authority';";
     assert.equal(rewriteImports(src, 'components/button/button.tsx', '@/c'), src);
   });
 });
 
-describe('unifiedDiff', () => {
-  it('is empty for equal text and marks changed lines otherwise', () => {
+void describe('unifiedDiff', () => {
+  void it('is empty for equal text and marks changed lines otherwise', () => {
     assert.equal(unifiedDiff('a\nb', 'a\nb', 'x', 'y'), '');
     const d = unifiedDiff('a\nb\nc', 'a\nB\nc', 'x', 'y');
     assert.match(d, /^--- x\n\+\+\+ y\n@@/);
@@ -87,8 +87,8 @@ describe('unifiedDiff', () => {
   });
 });
 
-describe('registry items', () => {
-  it('rejects a file whose sha256 does not match and an unknown format version', () => {
+void describe('registry items', () => {
+  void it('rejects a file whose sha256 does not match and an unknown format version', () => {
     const good = item('a', { 'lib/a.ts': 'export const a = 1;\n' });
     assert.equal(parseItem(JSON.parse(JSON.stringify(good))).id, 'a');
     assert.throws(() => parseItem({ ...good, files: [{ ...good.files[0], content: 'changed' }] }), RegistryFormatError);
@@ -96,7 +96,7 @@ describe('registry items', () => {
   });
 });
 
-describe('init, add, diff, update (synthetic registry)', () => {
+void describe('init, add, diff, update (synthetic registry)', () => {
   const regDir = tmp();
   const app = tmp();
   const v1 = [
@@ -109,7 +109,7 @@ describe('init, add, diff, update (synthetic registry)', () => {
   mkdirSync(join(app, 'src'));
   writeFileSync(join(app, 'tsconfig.json'), '{ "compilerOptions": { "paths": { "@/*": ["./src/*"] } } }');
 
-  it('init detects the folder, the alias and writes caustic.json', async () => {
+  void it('init detects the folder, the alias and writes caustic.json', async () => {
     await run(['init', '--cwd', app, '--registry', regDir]);
     const config = JSON.parse(read(app, 'caustic.json'));
     assert.equal(config.dir, 'src/caustic');
@@ -118,7 +118,7 @@ describe('init, add, diff, update (synthetic registry)', () => {
     assert.deepEqual(config.installed, {});
   });
 
-  it('add copies the item and its registry dependencies, rewrites imports and lists the npm packages', async () => {
+  void it('add copies the item and its registry dependencies, rewrites imports and lists the npm packages', async () => {
     const r = await run(['add', 'thing', '--cwd', app, '--json']);
     assert.equal(r.code, 0);
     const result = JSON.parse(r.out);
@@ -133,18 +133,18 @@ describe('init, add, diff, update (synthetic registry)', () => {
     assert.equal(config.installed.thing.files['components/thing/thing.tsx'], sha256(read(app, 'src/caustic/components/thing/thing.tsx')));
   });
 
-  it('add skips installed items and refuses to overwrite an unknown file that differs', async () => {
+  void it('add skips installed items and refuses to overwrite an unknown file that differs', async () => {
     const again = JSON.parse((await run(['add', 'thing', '--cwd', app, '--json'])).out);
     assert.deepEqual(again.skipped, ['thing']);
     await assert.rejects(run(['add', 'nope', '--cwd', app]), /unknown registry item "nope"/);
   });
 
-  it('exit code 2 when the registry cannot be read', async () => {
+  void it('exit code 2 when the registry cannot be read', async () => {
     const r = await run(['add', 'thing', '--cwd', app, '--registry', join(app, 'missing')]);
     assert.equal(r.code, 2);
   });
 
-  it('diff is empty while nothing changed, update keeps local edits and refuses conflicts without --force', async () => {
+  void it('diff is empty while nothing changed, update keeps local edits and refuses conflicts without --force', async () => {
     assert.match((await run(['diff', '--cwd', app])).out, /matches the registry/);
     const thing = join(app, 'src/caustic/components/thing/thing.tsx');
     writeFileSync(thing, `${read(thing)}// local note\n`);
@@ -169,18 +169,18 @@ describe('init, add, diff, update (synthetic registry)', () => {
     assert.equal(JSON.parse(read(app, 'caustic.json')).installed.thing.version, '1.1.0');
   });
 
-  it('--dry-run writes nothing', async () => {
+  void it('--dry-run writes nothing', async () => {
     writeRegistry(regDir, [item('lib-util', { 'lib/util.ts': 'export const util = 3;\n' }, [], '1.2.0'), item('thing', { 'components/thing/thing.tsx': 'x\n' }, [], '1.2.0'), item('styles', { 'styles.css': '@import "tailwindcss";\n' })]);
     const r = await run(['update', 'lib-util', '--dry-run', '--cwd', app]);
     assert.match(r.out, /would update/);
     assert.match(read(app, 'src/caustic/lib/util.ts'), /util = 2/);
   });
 
-  it('cleans up', () => { rmSync(regDir, { recursive: true, force: true }); rmSync(app, { recursive: true, force: true }); });
+  void it('cleans up', () => { rmSync(regDir, { recursive: true, force: true }); rmSync(app, { recursive: true, force: true }); });
 });
 
-describe('add from the built registry', () => {
-  it('copies composer with its dependencies into an app without an alias', { skip: !existsSync(join(builtRegistry, 'index.json')) }, async () => {
+void describe('add from the built registry', () => {
+  void it('copies composer with its dependencies into an app without an alias', { skip: !existsSync(join(builtRegistry, 'index.json')) }, async () => {
     const app = tmp();
     try {
       writeFileSync(join(app, 'package.json'), '{}');
