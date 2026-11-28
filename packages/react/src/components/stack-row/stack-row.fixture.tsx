@@ -4,10 +4,10 @@ import { ColorWell } from '../color-well/color-well.tsx';
 import { NumberField } from '../number-field/number-field.tsx';
 import { StackRow } from './stack-row.tsx';
 
-/** The NumberField size that matches each row height (32 · 32 · 36 · 40). */
-/** The field column width steps with the field size (the same 64 · 68 · 72 as the PaintWell alpha column). */
+/** The field column width steps with the field size (64 · 68 · 72 as the PaintWell alpha column). */
 const fieldWidth = { xs: 'w-64', sm: 'w-68', md: 'w-72' } as const;
-const fieldSizeOf = (size: unknown) => (size === 'xs' || size === 'sm' ? 'xs' : size === 'lg' ? 'md' : 'sm');
+/** The NumberField size whose type fits each row; the column sets the height one step below the row (24 · 24 · 28 · 32). */
+const fieldSizeOf = (size: unknown) => (size === 'lg' ? 'sm' : 'xs');
 
 export default defineFixture({
   id: 'stack-row',

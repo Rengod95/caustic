@@ -114,7 +114,7 @@ export default defineSpec({
     'Use variant outline for a secondary card that must not look like a surface, ghost for a bare group with no edge, and soft for a tinted note.',
     'Pick subtle over soft when the tinted face needs a boundary: on a grey or tinted surface, or next to other soft faces.',
     'Set shadow only for a card that floats above the page. A shadow replaces the resting line, so a card never has both.',
-    'For one metric use CardStat, which renders on Card. For a status mark use the DotOrb icon (@caustic/react/icons).',
+    'For one metric put the number in a Card or WellCard body. For a status mark use the DotOrb icon (@caustic/react/icons).',
     'Use size sm or xs only in dense lists. The root spaces the sections, so do not add margins between header, body and footer.',
   ],
 });

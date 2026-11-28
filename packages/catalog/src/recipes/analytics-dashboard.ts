@@ -27,7 +27,7 @@ export default defineRecipe({
       placement: 'page',
       purpose: 'A row of headline metrics, each with its change and a short trend.',
       roles: ['display.metric'],
-      suggested: ['card-stat'],
+      suggested: ['card'],
     },
     {
       placement: 'card',

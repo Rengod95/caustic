@@ -12,7 +12,7 @@ import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useRovingItems } from '../../hooks/use-roving-items.ts';
 import { menuHeadingVariants, menuItemVariants, menuSeparatorVariants, menuSurfaceVariants } from '../menu/menu.variants.ts';
 import { useFieldContext } from '../field/field-context.ts';
-import { PickerTrigger } from '../picker-trigger/picker-trigger.tsx';
+import { PickerTrigger, PickerTriggerChevron } from '../picker-trigger/picker-trigger.tsx';
 import { selectCheckVariants, selectOptionVariants, selectTriggerVariants } from './select.variants.ts';
 
 /** The field-family sizes: trigger heights xs 32 · sm 36 · md 40 · lg 44 (the control xl is not a field size). */
@@ -125,7 +125,7 @@ export function Select({ value, defaultValue, onValueChange, open, defaultOpen, 
         <RS.Root {...defined({ disabled, name })} value={val} onValueChange={setVal} open={isOpen} onOpenChange={setOpen}>
           <RS.Trigger asChild>
             <PickerTrigger
-              data-slot="select-trigger" variant="bare" indicator="select" invalid={invalid} disabled={disabled}
+              data-slot="select-trigger" variant="bare" trailing={<PickerTriggerChevron />} invalid={invalid} disabled={disabled}
               className={cn(trigger, '[&[data-placeholder]_[data-slot=picker-trigger-value]]:text-text-tertiary', className)}
               {...props}
             >
@@ -156,7 +156,7 @@ export function Select({ value, defaultValue, onValueChange, open, defaultOpen, 
   return (
     <SelectContext.Provider value={{ inline: true, value: val, choose, size, reduced }}>
       <PickerTrigger
-        ref={triggerRef} data-slot="select-trigger" variant="bare" role="combobox" indicator="select" open={isOpen} invalid={invalid} disabled={disabled}
+        ref={triggerRef} data-slot="select-trigger" variant="bare" role="combobox" trailing={<PickerTriggerChevron />} open={isOpen} invalid={invalid} disabled={disabled}
         aria-haspopup="listbox" aria-controls={isOpen ? listId : undefined} placeholder={placeholder}
         onClick={() => setOpen(!isOpen)}
         className={cn(trigger, className)}

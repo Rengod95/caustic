@@ -9,7 +9,7 @@ import { usePresence } from '../../hooks/use-presence.ts';
 import { Button } from '../button/button.tsx';
 import { AlignmentPad, type AlignmentCellLabels, type AlignmentPosition } from '../alignment-pad/alignment-pad.tsx';
 import { GridTracks, type TrackList } from '../grid-tracks/grid-tracks.tsx';
-import { PickerTrigger } from '../picker-trigger/picker-trigger.tsx';
+import { PickerTrigger, PickerTriggerChevron } from '../picker-trigger/picker-trigger.tsx';
 import { NumberField, type NumberFieldDraft } from '../number-field/number-field.tsx';
 import { SegmentedControl, SegmentedControlItem } from '../segmented-control/segmented-control.tsx';
 import { Switch } from '../switch/switch.tsx';
@@ -376,7 +376,7 @@ function LayoutChoice<T extends string>({ label, options, value, mixed, mixedLab
   return (
     <div className="relative" {...extra} onBlur={e => { blur(e); (extra as { onBlur?: () => void } | undefined)?.onBlur?.(); }} onKeyDown={key} {...(reserved ? { 'aria-busy': true, 'data-reserved': true } : {})}>
       <PickerTrigger
-        variant="soft" indicator="dropdown" aria-label={`${label}, ${text}`} aria-controls={isOpen ? listId : undefined} open={isOpen} disabled={disabled}
+        variant="soft" trailing={<PickerTriggerChevron kind="dropdown" />} aria-label={`${label}, ${text}`} aria-controls={isOpen ? listId : undefined} open={isOpen} disabled={disabled}
         data-mixed={mixed || undefined}
         onClick={() => { if (!reserved) setOpen(o => !o); }}
         {...(reserved ? busy : {})}

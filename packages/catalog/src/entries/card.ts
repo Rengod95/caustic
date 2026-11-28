@@ -7,12 +7,11 @@ export default defineEntry({
   alsoFits: ['display.metric', 'agent.request'],
   placement: ['page', 'stage', 'end', 'start', 'card'],
   keywords: ['tile', 'panel', 'box', 'surface', 'feature card'],
-  pairs: ['card-stat', 'button', 'badge', 'avatar', 'section-header', 'list'],
+  pairs: ['button', 'badge', 'avatar', 'section-header', 'list'],
   consider: [
     { id: 'app-tile', when: 'the whole card is one link or one action' },
     { id: 'choice-group', when: 'the cards are options of a set that the user picks from' },
     { id: 'well-card', when: 'one figure or short list should sit in a sunken double bezel' },
-    { id: 'card-stat', when: 'the card shows one KPI with a delta and a sparkline' },
   ],
   guidance: [
     'Card is static; its header, body and footer parts are shared by WellCard.',

@@ -9,7 +9,7 @@ import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { Calendar, type CalendarProps, type CalendarShortcut } from '../calendar/calendar.tsx';
 import { useFieldContext } from '../field/field-context.ts';
-import { PickerTrigger } from '../picker-trigger/picker-trigger.tsx';
+import { PickerTrigger, PickerTriggerChevron } from '../picker-trigger/picker-trigger.tsx';
 import { datePickerLengthVariants, datePickerVariants } from './date-picker.variants.ts';
 
 const defaultRangeLength = (days: number) => `${days} ${days === 1 ? 'day' : 'days'}`;
@@ -80,8 +80,8 @@ export function DatePicker({
 
   const trigger = (
     <PickerTrigger
-      ref={triggerRef} data-slot="date-picker-trigger" variant={variant} radius={radius} size={size} indicator="dropdown" leading={<CalendarIcon />} placeholder={placeholder}
-      trailing={text && length != null ? <span data-slot="date-picker-length" className={datePickerLengthVariants()}>{length}</span> : undefined}
+      ref={triggerRef} data-slot="date-picker-trigger" variant={variant} radius={radius} size={size} leading={<CalendarIcon />} placeholder={placeholder}
+      trailing={<>{text && length != null ? <span data-slot="date-picker-length" className={datePickerLengthVariants()}>{length}</span> : null}<PickerTriggerChevron kind="dropdown" /></>}
       open={isOpen} invalid={invalid ?? field?.invalid} disabled={disabled ?? field?.disabled} id={field?.id}
       aria-haspopup="dialog" aria-describedby={field?.describedBy}
       aria-labelledby={field ? `${field.id}-label ${field.id}` : undefined}

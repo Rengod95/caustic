@@ -126,7 +126,6 @@
     "display.metric": {
       "description": "Show a number that matters, with its trend or context.",
       "components": [
-        "card-stat",
         "context-analytics",
         "progress"
       ]
@@ -425,7 +424,6 @@
         "agent-request",
         "auto-layout",
         "card",
-        "card-stat",
         "change-detail",
         "channel-slider",
         "code-diff",
@@ -669,7 +667,6 @@
         "button",
         "button-group",
         "card",
-        "card-stat",
         "change-detail",
         "checkbox",
         "chip",
@@ -709,7 +706,6 @@
         "breadcrumb",
         "button",
         "card",
-        "card-stat",
         "change-detail",
         "choice-group",
         "color-tile",
@@ -5303,7 +5299,6 @@
         "alert",
         "button-group",
         "card",
-        "card-stat",
         "code-diff",
         "composer",
         "dialog",
@@ -7728,7 +7723,6 @@
         "feature card"
       ],
       "pairs": [
-        "card-stat",
         "button",
         "badge",
         "avatar",
@@ -7747,10 +7741,6 @@
         {
           "id": "well-card",
           "when": "one figure or short list should sit in a sunken double bezel"
-        },
-        {
-          "id": "card-stat",
-          "when": "the card shows one KPI with a delta and a sparkline"
         }
       ],
       "guidance": [
@@ -8159,7 +8149,6 @@
       ],
       "usedBy": [
         "agent-request",
-        "card-stat",
         "well-card"
       ],
       "examples": [
@@ -8197,380 +8186,6 @@
           "id": "card-spotlight-spotlight-card",
           "title": "Spotlight card",
           "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14';\n\n<div className={grid}>\n  <Card>\n    <CardHeader><CardIcon><Layers /></CardIcon></CardHeader>\n    <CardBody><CardTitle className=\"leading-[inherit]\">Layers</CardTitle><p>Tree with drop hints, instances and agent marks.</p></CardBody>\n  </Card>\n  <Card>\n    <CardHeader><CardIcon><SwatchBook /></CardIcon></CardHeader>\n    <CardBody><CardTitle className=\"leading-[inherit]\">Tokens</CardTitle><p>Bindings, graph and theme gallery.</p></CardBody>\n  </Card>\n  <Card>\n    <CardHeader><CardIcon><History /></CardIcon></CardHeader>\n    <CardBody><CardTitle className=\"leading-[inherit]\">History</CardTitle><p>Revisions, diffs and visual compare.</p></CardBody>\n  </Card>\n</div>"
-        }
-      ]
-    },
-    "card-stat": {
-      "id": "card-stat",
-      "name": "CardStat",
-      "category": "card",
-      "status": "ready",
-      "intent": "Show one KPI: a label, a large value, a coloured change with a note and an optional row of slim bars with the last one highlighted.",
-      "roles": [
-        "display.metric"
-      ],
-      "alsoFits": [],
-      "placement": [
-        "page",
-        "end",
-        "card"
-      ],
-      "keywords": [
-        "kpi",
-        "stat",
-        "metric tile",
-        "scorecard",
-        "number card",
-        "sparkline"
-      ],
-      "pairs": [
-        "card",
-        "section-header",
-        "table"
-      ],
-      "consider": [
-        {
-          "id": "card",
-          "when": "the number needs a chart, a list or more content around it"
-        },
-        {
-          "id": "progress",
-          "when": "the number is completion toward a known total"
-        }
-      ],
-      "guidance": [
-        "tone is the meaning, not the direction: fewer errors is a good drop."
-      ],
-      "import": "import { CardStat } from '@caustic/react';",
-      "exports": [
-        "CardStat",
-        "cardStatVariants",
-        "cardStatShapeVariants",
-        "cardStatDeltaVariants",
-        "cardStatBarsVariants",
-        "cardStatBarVariants",
-        "cardStatOnVariants",
-        "cardStatDeltaInkVariants",
-        "cardStatArrowVariants"
-      ],
-      "el": "div",
-      "props": {
-        "label": {
-          "type": "ReactNode",
-          "required": true,
-          "description": "Metric name. May start with a DotOrb (state working, tone ink, size 12) in an 18px box."
-        },
-        "value": {
-          "type": "ReactNode",
-          "required": true,
-          "description": "The figure."
-        },
-        "unit": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "Unit after the figure."
-        },
-        "delta": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "Change, e.g. \"12.4%\" or \"3 fixed\"."
-        },
-        "deltaDirection": {
-          "type": "'up' | 'down'",
-          "default": "up",
-          "required": false,
-          "description": "Arrow: arrow-up-right or arrow-down-right.",
-          "values": [
-            "up",
-            "down"
-          ]
-        },
-        "deltaNote": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "Comparison basis."
-        },
-        "trend": {
-          "type": "number[]",
-          "required": false,
-          "description": "Bar values, higher is higher, one bar each in time order, scaled to the largest value. The last bar is the highlighted one."
-        },
-        "trendLabel": {
-          "type": "string",
-          "required": false,
-          "description": "Accessible label of the bars (\"Views trend, rising\")."
-        },
-        "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info'",
-          "default": "success",
-          "required": false,
-          "description": "Colour of the change only. The card face and the bars stay neutral.",
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ]
-        },
-        "variant": {
-          "type": "'surface' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
-          "default": "surface",
-          "required": false,
-          "description": "surface (default) = the resting frame with the shadow-edge hairline; solid = ink, text and bars in the on colour; subtle = soft face with a 1px edge; soft = soft face; outline = 1px edge; ghost = no face, no edge.",
-          "values": [
-            "surface",
-            "solid",
-            "subtle",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
-        "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-          "default": "md",
-          "required": false,
-          "description": "Corner radius of the card (radius token).",
-          "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | 'sm' | 'md' | 'lg'",
-          "default": "none",
-          "required": false,
-          "description": "Height shadow for a floating KPI. none is flat.",
-          "values": [
-            "none",
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
-        "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
-          "default": "md",
-          "required": false,
-          "description": "Card inset and gap steps (via Card); the bars step in height (40, 44, 48, 56).",
-          "values": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
-        "children": {
-          "type": "ReactNode",
-          "required": false,
-          "description": "Extra sections, e.g. a divided CardFooter."
-        }
-      },
-      "exportProps": {
-        "CardStat": {
-          "children": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "Extra sections, e.g. a divided CardFooter."
-          },
-          "delta": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "Change, e.g. \"12.4%\" or \"3 fixed\"."
-          },
-          "deltaDirection": {
-            "type": "\"up\" | \"down\"",
-            "default": "up",
-            "required": false,
-            "description": "Arrow: arrow-up-right or arrow-down-right.",
-            "values": [
-              "up",
-              "down"
-            ]
-          },
-          "deltaNote": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "Comparison basis."
-          },
-          "label": {
-            "type": "ReactNode",
-            "required": true,
-            "description": "Metric name. May start with a DotOrb (state working, tone ink, size 12) in an 18px box."
-          },
-          "radius": {
-            "type": "BlockRadius2",
-            "default": "md",
-            "required": false,
-            "description": "Corner radius of the card (radius token).",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl"
-            ]
-          },
-          "shadow": {
-            "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "none",
-            "required": false,
-            "description": "Height shadow for a floating KPI. none is flat.",
-            "values": [
-              "none",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "size": {
-            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "md",
-            "required": false,
-            "description": "Card inset and gap steps (via Card); the bars step in height (40, 44, 48, 56).",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
-            "default": "success",
-            "required": false,
-            "description": "Colour of the change only. The card face and the bars stay neutral.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info"
-            ]
-          },
-          "trend": {
-            "type": "number[]",
-            "required": false,
-            "description": "Bar values, higher is higher, one bar each in time order, scaled to the largest value. The last bar is the highlighted one."
-          },
-          "trendLabel": {
-            "type": "string",
-            "required": false,
-            "description": "Accessible label of the bars (\"Views trend, rising\")."
-          },
-          "unit": {
-            "type": "ReactNode",
-            "required": false,
-            "description": "Unit after the figure."
-          },
-          "value": {
-            "type": "ReactNode",
-            "required": true,
-            "description": "The figure."
-          },
-          "variant": {
-            "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\" | \"surface\"",
-            "default": "surface",
-            "required": false,
-            "description": "surface (default) = the resting frame with the shadow-edge hairline; solid = ink, text and bars in the on colour; subtle = soft face with a 1px edge; soft = soft face; outline = 1px edge; ghost = no face, no edge.",
-            "values": [
-              "solid",
-              "subtle",
-              "soft",
-              "outline",
-              "ghost",
-              "surface"
-            ]
-          }
-        }
-      },
-      "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "success",
-            "warning",
-            "danger",
-            "info"
-          ],
-          "default": "success",
-          "description": "Colour of the change only: the delta takes the tone text step (neutral text-secondary). The bars stay neutral. The face is never tinted by the tone. Replaces the 1.0 deltaTone axis."
-        },
-        "variant": {
-          "values": [
-            "surface",
-            "solid",
-            "subtle",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "surface",
-          "description": "surface (default) is the resting card frame: opaque surface with the shadow-edge hairline and no elevation; it stays a component value only because it is the resting frame. solid = ink with every text part and the sparkline in the on colour; subtle = the soft face with a 1px edge; soft = the soft face; outline = a 1px edge, no fill; ghost = no face, no edge."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ],
-          "default": "md",
-          "description": "Corner radius of the card (radius token). Cards take md; containers take no full radius."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "sm",
-            "md",
-            "lg"
-          ],
-          "default": "none",
-          "description": "Height shadow for a KPI that floats above the page. none is flat: the resting card keeps its hairline."
-        }
-      },
-      "sizes": {
-        "values": [
-          "xs",
-          "sm",
-          "md",
-          "lg"
-        ],
-        "default": "md"
-      },
-      "parts": [],
-      "events": {},
-      "keyboard": {},
-      "a11y": {
-        "labelRequired": false,
-        "notes": [
-          "The bars are role=img and needs trendLabel; the delta text carries the meaning, not the colour.",
-          "Colour means good or bad, the arrow means direction; the text states both (\"3 fixed\", \"18% over budget pace\")."
-        ]
-      },
-      "flags": {
-        "agent": false,
-        "floating": false,
-        "field": false
-      },
-      "uses": [
-        "button",
-        "card"
-      ],
-      "usedBy": [],
-      "examples": [
-        {
-          "id": "stat-card",
-          "title": "Stat card",
-          "code": "const grid = 'grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] items-start gap-14';\n\n<div className={grid}>\n  <CardStat\n    label=\"Published views\" value=\"48,210\" delta=\"12.4%\" deltaNote=\"vs last week\"\n    trend={[6, 8, 7, 12, 11, 16, 14, 20, 19, 25, 27]} trendLabel=\"Views trend, rising\"\n  />\n  <CardStat label=\"Contrast issues\" value=\"0\" unit=\"of 96\" delta=\"3 fixed\" deltaDirection=\"down\" deltaNote=\"today\" />\n  <CardStat\n    label={<><span className=\"inline-flex h-18 items-center\"><DotOrb state=\"working\" tone=\"ink\" kind=\"progress\" size={12} /></span>Agent rounds</>}\n    value=\"3,912\" tone=\"danger\" delta=\"18%\" deltaNote=\"over budget pace\"\n  >\n    <CardFooter footer=\"divided\">\n      <CardMeta>Limit 5,000</CardMeta>\n      <CardSpacer />\n      <Button variant=\"ghost\" size=\"xs\">Set limit</Button>\n    </CardFooter>\n  </CardStat>\n</div>"
         }
       ]
     },
@@ -14644,14 +14259,9 @@
       "pairs": [
         "composer",
         "popover",
-        "card",
-        "card-stat"
+        "card"
       ],
       "consider": [
-        {
-          "id": "card-stat",
-          "when": "one usage number with a trend is enough"
-        },
         {
           "id": "progress",
           "when": "a single bar of how full the window is will do"
@@ -24104,7 +23714,7 @@
         {
           "id": "select-and-menu",
           "title": "Select & menu",
-          "code": "<>\n  <PickerTrigger open aria-haspopup=\"menu\" leading={<Badge mono size=\"sm\" swatch=\"var(--cs-color-category-blue)\">lagoon</Badge>}>Theme</PickerTrigger>\n  <Menu aria-label=\"Themes\" inline defaultOpen>\n    <MenuGroup>\n      <MenuHeading>Themes</MenuHeading>\n      <MenuItem selected icon={<Check />} end=\"default\">Lagoon</MenuItem>\n      <MenuItem icon={<Moon />}>Lagoon Dark</MenuItem>\n      <MenuItem data-highlighted=\"\" icon={<Palette />} end={<><Kbd>⌘</Kbd><Kbd>3</Kbd></>}>Orbit Brand</MenuItem>\n    </MenuGroup>\n    <MenuSeparator />\n    <MenuItem icon={<WandSparkles />}>Generate from prompt…</MenuItem>\n    <MenuItem tone=\"danger\" icon={<Trash2 />}>Delete theme</MenuItem>\n  </Menu>\n</>"
+          "code": "<>\n  <PickerTrigger open aria-haspopup=\"menu\" trailing={<PickerTriggerChevron />} leading={<Badge mono size=\"sm\" swatch=\"var(--cs-color-category-blue)\">lagoon</Badge>}>Theme</PickerTrigger>\n  <Menu aria-label=\"Themes\" inline defaultOpen>\n    <MenuGroup>\n      <MenuHeading>Themes</MenuHeading>\n      <MenuItem selected icon={<Check />} end=\"default\">Lagoon</MenuItem>\n      <MenuItem icon={<Moon />}>Lagoon Dark</MenuItem>\n      <MenuItem data-highlighted=\"\" icon={<Palette />} end={<><Kbd>⌘</Kbd><Kbd>3</Kbd></>}>Orbit Brand</MenuItem>\n    </MenuGroup>\n    <MenuSeparator />\n    <MenuItem icon={<WandSparkles />}>Generate from prompt…</MenuItem>\n    <MenuItem tone=\"danger\" icon={<Trash2 />}>Delete theme</MenuItem>\n  </Menu>\n</>"
         }
       ]
     },
@@ -26504,9 +26114,10 @@
         "It has no popup logic: pass aria-haspopup, aria-expanded and the open handler, or use asChild under a trigger.",
         "variant=\"soft\" is the sunken well of an inspector row; the other variants are the form field look."
       ],
-      "import": "import { PickerTrigger } from '@caustic/react';",
+      "import": "import { PickerTrigger, PickerTriggerChevron } from '@caustic/react';",
       "exports": [
         "PickerTrigger",
+        "PickerTriggerChevron",
         "pickerTriggerVariants"
       ],
       "el": "button",
@@ -26551,20 +26162,15 @@
             "lg"
           ]
         },
-        "indicator": {
-          "type": "'select' | 'dropdown'",
-          "default": "select",
-          "required": false,
-          "description": "select = chevrons-up-down, dropdown = chevron-down.",
-          "values": [
-            "select",
-            "dropdown"
-          ]
-        },
         "leading": {
           "type": "ReactNode",
           "required": false,
-          "description": "Content before the value."
+          "description": "Slot before the value: any icon or chip. The box is one text line high and centres its content."
+        },
+        "trailing": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Slot after the value: any icon, a quiet detail, or both. There is no built-in chevron; pass <PickerTriggerChevron kind=\"select | dropdown\" /> for the usual chevron."
         },
         "placeholder": {
           "type": "ReactNode",
@@ -26607,16 +26213,6 @@
             "required": false,
             "description": "Render the child element (a Radix Trigger) with trigger styling."
           },
-          "indicator": {
-            "type": "\"select\" | \"dropdown\"",
-            "default": "select",
-            "required": false,
-            "description": "select = chevrons-up-down, dropdown = chevron-down.",
-            "values": [
-              "select",
-              "dropdown"
-            ]
-          },
           "invalid": {
             "type": "boolean",
             "required": false,
@@ -26625,7 +26221,7 @@
           "leading": {
             "type": "ReactNode",
             "required": false,
-            "description": "Content before the value."
+            "description": "Slot before the value: any icon or chip. The box is one text line high and centres its content."
           },
           "open": {
             "type": "boolean",
@@ -26666,9 +26262,9 @@
             ]
           },
           "trailing": {
-            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
+            "type": "ReactNode",
             "required": false,
-            "description": ""
+            "description": "Slot after the value: any icon, a quiet detail, or both. There is no built-in chevron; pass <PickerTriggerChevron kind=\"select | dropdown\" /> for the usual chevron."
           },
           "variant": {
             "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\" | \"bare\"",
@@ -26681,6 +26277,17 @@
               "outline",
               "ghost",
               "bare"
+            ]
+          }
+        },
+        "PickerTriggerChevron": {
+          "kind": {
+            "type": "\"select\" | \"dropdown\"",
+            "required": false,
+            "description": "",
+            "values": [
+              "select",
+              "dropdown"
             ]
           }
         }
@@ -26720,7 +26327,15 @@
         ],
         "default": "md"
       },
-      "parts": [],
+      "parts": [
+        {
+          "name": "PickerTriggerChevron",
+          "slot": "",
+          "el": "",
+          "required": false,
+          "description": ""
+        }
+      ],
       "events": {
         "onClick": {
           "payload": "React.MouseEvent<HTMLButtonElement>",
@@ -26735,7 +26350,7 @@
         "labelRequired": true,
         "notes": [
           "Wrap in Field so the label, hint and error are wired (aria-labelledby / aria-describedby).",
-          "The trailing indicator and a leading icon are aria-hidden.",
+          "The trailing slot and a leading icon are aria-hidden.",
           "The focus ring is the standard one (--cs-focus) on the box, as Input and Textarea, with the edge the box rests on."
         ]
       },
@@ -26758,7 +26373,7 @@
         {
           "id": "inspector-select",
           "title": "Inspector appearance",
-          "code": "<div className=\"grid w-192 gap-8\">\n  <PickerTrigger variant=\"soft\" indicator=\"dropdown\" aria-label=\"Horizontal constraint, Left and right\" leading={<MoveHorizontal />}>Left & right</PickerTrigger>\n  <PickerTrigger variant=\"soft\" indicator=\"dropdown\" aria-label=\"Vertical constraint, Top\" leading={<MoveVertical />}>Top</PickerTrigger>\n  <PickerTrigger variant=\"soft\" indicator=\"dropdown\" aria-label=\"Distribution, Packed\">Packed</PickerTrigger>\n</div>"
+          "code": "<div className=\"grid w-192 gap-8\">\n  <PickerTrigger variant=\"soft\" trailing={<PickerTriggerChevron kind=\"dropdown\" />} aria-label=\"Horizontal constraint, Left and right\" leading={<MoveHorizontal />}>Left & right</PickerTrigger>\n  <PickerTrigger variant=\"soft\" trailing={<PickerTriggerChevron kind=\"dropdown\" />} aria-label=\"Vertical constraint, Top\" leading={<MoveVertical />}>Top</PickerTrigger>\n  <PickerTrigger variant=\"soft\" trailing={<PickerTriggerChevron kind=\"dropdown\" />} aria-label=\"Distribution, Packed\">Packed</PickerTrigger>\n</div>"
         }
       ]
     },
@@ -27903,8 +27518,7 @@
       "pairs": [
         "button",
         "file-upload",
-        "alert",
-        "card-stat"
+        "alert"
       ],
       "consider": [
         {
@@ -33102,7 +32716,7 @@
         "control": {
           "type": "ReactNode",
           "required": false,
-          "description": "Compact field in the third column: an Input or NumberField with variant outline, field size xs for xs and sm rows, sm for md, md for lg. The column stretches it to the row height."
+          "description": "Compact field in the third column: an Input or NumberField with variant outline, field size xs for the xs, sm and md rows, sm for the lg row. The column sets its height one step below the row (24, 24, 28, 32) and centres it."
         },
         "hidden": {
           "type": "boolean",
@@ -33131,7 +32745,7 @@
           "control": {
             "type": "ReactNode",
             "required": false,
-            "description": "Compact field in the third column: an Input or NumberField with variant outline, field size xs for xs and sm rows, sm for md, md for lg. The column stretches it to the row height."
+            "description": "Compact field in the third column: an Input or NumberField with variant outline, field size xs for the xs, sm and md rows, sm for the lg row. The column sets its height one step below the row (24, 24, 28, 32) and centres it."
           },
           "disabled": {
             "type": "boolean",
@@ -39399,10 +39013,6 @@
         {
           "id": "card",
           "when": "the content is general and needs no sunken panel"
-        },
-        {
-          "id": "card-stat",
-          "when": "the panel is one KPI with a delta and a sparkline"
         }
       ],
       "guidance": [
@@ -39595,7 +39205,7 @@
           "el": "div",
           "parent": "WellCard",
           "required": true,
-          "description": "Row on the shell, centred, padding the same on every side (4 / 6 / 8 / 12 by size). Holds a CardTitle (flexible, text-secondary; 12, 13, 15, 17 by size; semibold at xs and sm, medium at md and lg; md and lg use a tight 18 / 20 line so the first line sits close to the top padding) and optionally a CardMeta, CardTrailing or Badge."
+          "description": "Row on the shell, text centred, padding 4 / 6 / 8 / 12 by size on the sides and below and half of that above (2 / 3 / 4 / 6). Holds a CardTitle (centred, text-secondary; 12, 13, 15, 17 by size; semibold at xs and sm, medium at md and lg; md and lg use a tight 18 / 20 line so the first line sits close to the top padding) and optionally a CardMeta or Badge beside it, and a CardTrailing at the end edge."
         },
         {
           "name": "WellCardPanel",
@@ -39611,7 +39221,7 @@
           "el": "div",
           "parent": "WellCard",
           "required": false,
-          "description": "Row on the shell, wraps, items centred, 8px gap, the same padding as the header. Holds CardMeta lines and a CardSpacer."
+          "description": "Row on the shell, wraps, content centred, 8px gap, padding as the header but half of it below instead of above. Holds CardMeta lines; a CardSpacer is hidden."
         }
       ],
       "events": {},
@@ -39804,7 +39414,7 @@
             "display.metric"
           ],
           "suggested": [
-            "card-stat"
+            "card"
           ]
         },
         {

@@ -10,7 +10,6 @@ export default defineEntry({
   pairs: ['card', 'badge', 'icon-button', 'progress'],
   consider: [
     { id: 'card', when: 'the content is general and needs no sunken panel' },
-    { id: 'card-stat', when: 'the panel is one KPI with a delta and a sparkline' },
   ],
   guidance: [
     'Title and meta go in WellCardHeader, the content in one WellCardPanel, notes in WellCardFooter.',

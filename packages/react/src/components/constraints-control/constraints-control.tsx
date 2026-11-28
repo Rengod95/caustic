@@ -5,7 +5,7 @@ import { cn } from '../../lib/cn.ts';
 import { radiusClass, shadowClass, type CommonProps } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
-import { PickerTrigger } from '../picker-trigger/picker-trigger.tsx';
+import { PickerTrigger, PickerTriggerChevron } from '../picker-trigger/picker-trigger.tsx';
 import {
   constraintsBoxVariants, constraintsColumnVariants, constraintsControlVariants, constraintsFrameVariants, constraintsGlyphVariants, constraintsListboxVariants,
   constraintsNoteVariants, constraintsOptionVariants, constraintsPinVariants,
@@ -160,7 +160,7 @@ function ConstraintSelect<T extends string>({ slot, label, icon, options, value,
   const body = (
     <>
       <PickerTrigger
-        variant="soft" indicator="dropdown" aria-label={`${label}, ${text}`} aria-controls={isOpen ? listId : undefined} leading={icon} open={isOpen} disabled={disabled}
+        variant="soft" trailing={<PickerTriggerChevron kind="dropdown" />} aria-label={`${label}, ${text}`} aria-controls={isOpen ? listId : undefined} leading={icon} open={isOpen} disabled={disabled}
         onClick={() => { if (!reserved) setOpen(o => !o); }}
       >
         {text}

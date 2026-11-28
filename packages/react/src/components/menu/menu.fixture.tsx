@@ -3,7 +3,7 @@ import type { Tone2 } from '../../lib/common-props.ts';
 import { defineFixture } from '../../lib/fixture.ts';
 import { Badge } from '../badge/badge.tsx';
 import { Kbd } from '../kbd/kbd.tsx';
-import { PickerTrigger } from '../picker-trigger/picker-trigger.tsx';
+import { PickerTrigger, PickerTriggerChevron } from '../picker-trigger/picker-trigger.tsx';
 import { Menu, MenuGroup, MenuHeading, MenuItem, MenuSeparator } from './menu.tsx';
 
 export default defineFixture({
@@ -25,7 +25,7 @@ export default defineFixture({
   examples: {
     'select-and-menu': () => (
       <>
-        <PickerTrigger open aria-haspopup="menu" leading={<Badge mono size="sm" swatch="var(--cs-color-category-blue)">lagoon</Badge>}>Theme</PickerTrigger>
+        <PickerTrigger open aria-haspopup="menu" trailing={<PickerTriggerChevron />} leading={<Badge mono size="sm" swatch="var(--cs-color-category-blue)">lagoon</Badge>}>Theme</PickerTrigger>
         <Menu aria-label="Themes" inline defaultOpen>
           <MenuGroup>
             <MenuHeading>Themes</MenuHeading>

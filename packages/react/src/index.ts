@@ -27,7 +27,6 @@ export * from './components/canvas-ruler/index.ts';
 export * from './components/canvas-selection/index.ts';
 export * from './components/caption/index.ts';
 export * from './components/card/index.ts';
-export * from './components/card-stat/index.ts';
 export * from './components/change-detail/index.ts';
 export * from './components/channel-slider/index.ts';
 export * from './components/checkbox/index.ts';

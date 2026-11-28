@@ -6,7 +6,7 @@ export default defineEntry({
   roles: ['feedback.progress', 'display.metric'],
   placement: ['inline', 'toolbar', 'card', 'page', 'transcript'],
   keywords: ['progress bar', 'gauge', 'meter', 'budget bar', 'quota', 'usage meter', 'limit', 'ring progress'],
-  pairs: ['button', 'file-upload', 'alert', 'card-stat'],
+  pairs: ['button', 'file-upload', 'alert'],
   consider: [
     { id: 'loading-indicator', when: 'the amount is unknown' },
     { id: 'stepper', when: 'the progress is a sequence of named steps' },

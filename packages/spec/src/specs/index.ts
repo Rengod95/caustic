@@ -21,7 +21,6 @@ import canvasRuler from './canvas-ruler.spec.ts';
 import canvasSelection from './canvas-selection.spec.ts';
 import caption from './caption.spec.ts';
 import card from './card.spec.ts';
-import cardStat from './card-stat.spec.ts';
 import changeDetail from './change-detail.spec.ts';
 import channelSlider from './channel-slider.spec.ts';
 import checkbox from './checkbox.spec.ts';
@@ -130,7 +129,6 @@ export const registry: Record<string, SpecInput> = {
   'canvas-selection': canvasSelection,
   'caption': caption,
   'card': card,
-  'card-stat': cardStat,
   'change-detail': changeDetail,
   'channel-slider': channelSlider,
   'checkbox': checkbox,

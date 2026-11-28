@@ -17,7 +17,7 @@ export const fontOptionsSampleVariants = cva(
   'text-center text-stat pb-[0.5px] text-text text-balance [font-family:var(--face)] [font-variation-settings:var(--fvs)]',
 );
 
-export const fontOptionsAxesVariants = cva('flex flex-col gap-4');
+export const fontOptionsAxesVariants = cva('flex flex-col gap-12');
 
 // 44px tag column (otp-w), the ruler, the 56px field.
 export const fontOptionsAxisVariants = cva('grid h-control-lg grid-cols-[var(--cs-control-compact-2xl)_1fr_var(--cs-size-axis-field-w)] items-center gap-8');
