@@ -3,7 +3,7 @@
 > Open a page, section or grouped list with a title, one sentence of description and one action.
 
 - Import: `import { SectionHeader, SectionHeaderLink } from '@caustic/react';`
-- Copy the source instead: `caustic add section-header`
+- Copy the source instead: `npx @caustic/cli add section-header`
 - Id: `section-header`, category structure
 - Roles: `layout.structure`
 - Placement: page, card, form, inspector, end
@@ -75,5 +75,5 @@ Sizes:
 ## What to check
 
 - Place each part inside its parent: `SectionHeaderLink` in `SectionHeader`.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

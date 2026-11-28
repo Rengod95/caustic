@@ -3,7 +3,7 @@
 > A tile card for one app, plugin or link: glyph, name, two-line description. Free trailing slot (put a Menu there) and meta slot.
 
 - Import: `import { AppTile } from '@caustic/react';`
-- Copy the source instead: `caustic add app-tile`
+- Copy the source instead: `npx @caustic/cli add app-tile`
 - Id: `app-tile`, category card
 - Roles: `navigation.local`, also fits `collection.list`, `display.status`
 - Placement: page, stage
@@ -97,11 +97,11 @@ const menuFor = (name: string) => (
 </div>
 ```
 
-More examples: App tile link; App tile plain. Read them with `caustic show app-tile --depth full`.
+More examples: App tile link; App tile plain. Read them with `npx @caustic/cli show app-tile --depth full`.
 
 ## What to check
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

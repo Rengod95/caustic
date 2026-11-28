@@ -3,7 +3,7 @@
 > One turn of the agent conversation: the person in a bubble, the agent in prose with a meta row to copy or retry.
 
 - Import: `import { Message, MessageCode } from '@caustic/react';`
-- Copy the source instead: `caustic add message`
+- Copy the source instead: `npx @caustic/cli add message`
 - Id: `message`, category agent
 - Roles: `agent.conversation`, also fits `display.identity`
 - Placement: transcript, end
@@ -77,5 +77,5 @@ Built from [icon-button](icon-button.md).
 ## What to check
 
 - Place each part inside its parent: `MessageCode` in `Message`.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

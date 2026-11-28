@@ -2,7 +2,7 @@
 
 > Review a design change on the canvas: before and after, comments, where the agent worked, and the findings.
 
-Recipe id: `canvas-review`. Get a prompt for it with `caustic prompt canvas-review`.
+Recipe id: `canvas-review`. Get a prompt for it with `npx @caustic/cli prompt canvas-review`.
 
 ## Regions
 

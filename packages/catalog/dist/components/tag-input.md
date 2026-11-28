@@ -3,7 +3,7 @@
 > Enter a list of short free values as removable tags, such as keywords or email addresses.
 
 - Import: `import { TagInput } from '@caustic/react';`
-- Copy the source instead: `caustic add tag-input`
+- Copy the source instead: `npx @caustic/cli add tag-input`
 - Id: `tag-input`, category form
 - Roles: `input.text`, `choice.multi`, also fits `input.pick`
 - Placement: form, inspector, overlay
@@ -84,5 +84,5 @@ Built from [chip](chip.md), [field](field.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It owns its focus look: do not add a focus ring around it.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

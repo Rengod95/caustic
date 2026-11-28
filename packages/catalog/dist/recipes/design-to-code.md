@@ -2,7 +2,7 @@
 
 > An agent turns a frame into code: its phases, the rendered result against the design, and the code it wrote.
 
-Recipe id: `design-to-code`. Get a prompt for it with `caustic prompt design-to-code`.
+Recipe id: `design-to-code`. Get a prompt for it with `npx @caustic/cli prompt design-to-code`.
 
 ## Regions
 

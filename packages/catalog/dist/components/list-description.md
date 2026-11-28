@@ -3,7 +3,7 @@
 > Show facts about one object as label and value pairs, with an optional copy button.
 
 - Import: `import { ListDescription, ListDescriptionRow } from '@caustic/react';`
-- Copy the source instead: `caustic add list-description`
+- Copy the source instead: `npx @caustic/cli add list-description`
 - Id: `list-description`, category list
 - Roles: `display.data`, also fits `property.panel`
 - Placement: card, end, inspector, page
@@ -84,5 +84,5 @@ Built from [icon-button](icon-button.md).
 
 - Place each part inside its parent: `ListDescriptionRow` in `ListDescription`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

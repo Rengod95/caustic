@@ -6,12 +6,12 @@
 
 Read this before you write code with Caustic.
 
-1. **Read in this order.** This index first. Then `components/<id>.md` for every candidate you consider, and `recipes/<id>.md` when you build a whole screen. Run `caustic info` once at the start of a session for the installed versions.
-2. **Do not guess names.** A component, prop, variant value or token that is not written in these files does not exist. Look it up with `caustic find "<need>"`, `caustic show <id> --depth api` and `caustic tokens`.
+1. **Read in this order.** This index first. Then `components/<id>.md` for every candidate you consider, and `recipes/<id>.md` when you build a whole screen. Run `npx @caustic/cli info` once at the start of a session for the installed versions.
+2. **Do not guess names.** A component, prop, variant value or token that is not written in these files does not exist. Look it up with `npx @caustic/cli find "<need>"`, `npx @caustic/cli show <id> --depth api` and `npx @caustic/cli tokens`.
 3. **Describe the need as a task, not as a widget name**, then compare the candidates. Each component file has a "When not to use" list. If one line describes your situation, switch to that component.
 4. **Do not force a component into a place it does not fit.** If nothing fits, compose existing components or build the smallest part from tokens. See [Choosing](guide.md#choosing).
 5. **Style with token utilities only.** No literal colors or lengths and no `dark:` variant. The values are in [tokens.md](tokens.md) and [DESIGN.md](DESIGN.md).
-6. **Check your work.** Run `caustic check <files>` and fix every error. Then check alignment, spacing, states and both themes by eye against [Checking](guide.md#checking).
+6. **Check your work.** Run `npx @caustic/cli check <files>` and fix every error. Then check alignment, spacing, states and both themes by eye against [Checking](guide.md#checking).
 
 ## Guide and design
 
@@ -22,12 +22,12 @@ Read this before you write code with Caustic.
 
 ## Commands
 
-- `caustic find "<need>"`: route a need to fitting components. `caustic list --tree` shows the whole set.
-- `caustic show <id> --depth api`: props, variants and events. `--depth full` adds example code.
-- `caustic prompt <id|recipe>`: a ready prompt that installs and fits a component or a screen.
-- `caustic tokens [group]`: token utilities. `caustic tokens --values`: semantic colors with values.
-- `caustic check <files>`: check code against the tokens and the component API.
-- `caustic info`: installed versions, catalog digest and skill.
+- `npx @caustic/cli find "<need>"`: route a need to fitting components. `npx @caustic/cli list --tree` shows the whole set.
+- `npx @caustic/cli show <id> --depth api`: props, variants and events. `--depth full` adds example code.
+- `npx @caustic/cli prompt <id|recipe>`: a ready prompt that installs and fits a component or a screen.
+- `npx @caustic/cli tokens [group]`: token utilities. `npx @caustic/cli tokens --values`: semantic colors with values.
+- `npx @caustic/cli check <files>`: check code against the tokens and the component API.
+- `npx @caustic/cli info`: installed versions, catalog digest and skill.
 Every command takes `--json`.
 
 ## Components by role

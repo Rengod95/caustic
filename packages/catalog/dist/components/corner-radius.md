@@ -3,7 +3,7 @@
 > Edit the corner radius of a shape: one value, corner smoothing, and four independent corners behind a toggle.
 
 - Import: `import { CornerRadius } from '@caustic/react';`
-- Copy the source instead: `caustic add corner-radius`
+- Copy the source instead: `npx @caustic/cli add corner-radius`
 - Id: `corner-radius`, category inspector
 - Roles: `property.editor`, `input.number`
 - Placement: inspector
@@ -97,5 +97,5 @@ Built from [icon-button](icon-button.md), [number-field](number-field.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

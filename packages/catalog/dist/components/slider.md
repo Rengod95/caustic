@@ -3,7 +3,7 @@
 > Set a number on a range by dragging, or step through a few named levels.
 
 - Import: `import { Slider } from '@caustic/react';`
-- Copy the source instead: `caustic add slider`
+- Copy the source instead: `npx @caustic/cli add slider`
 - Id: `slider`, category form
 - Roles: `input.number`, `property.editor`, also fits `input.color`, `choice.single`
 - Placement: inspector, form, toolbar, overlay
@@ -139,5 +139,5 @@ Used by [channel-slider](channel-slider.md), [color-picker](color-picker.md), [f
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

@@ -3,7 +3,7 @@
 > Run one action with a text label, from the main submit of a form to quiet commands in a row.
 
 - Import: `import { Button } from '@caustic/react';`
-- Copy the source instead: `caustic add button`
+- Copy the source instead: `npx @caustic/cli add button`
 - Id: `button`, category primitive
 - Roles: `action.primary`, `action.secondary`, also fits `agent.request`, `action.group`
 - Placement: form, overlay, toolbar, card, page
@@ -103,5 +103,5 @@ Used by [agent-request](agent-request.md), [alert](alert.md), [auto-layout](auto
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

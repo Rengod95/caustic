@@ -3,7 +3,7 @@
 > A row of icon toggles that keep state: several on at once, like formatting, or one of a few, like alignment.
 
 - Import: `import { ToggleGroup, ToggleGroupItem } from '@caustic/react';`
-- Copy the source instead: `caustic add toggle-group`
+- Copy the source instead: `npx @caustic/cli add toggle-group`
 - Id: `toggle-group`, category form
 - Roles: `choice.multi`, `choice.single`, also fits `property.editor`, `action.group`
 - Placement: toolbar, inspector, overlay
@@ -95,5 +95,5 @@ Built from [tooltip](tooltip.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `ToggleGroupItem` in `ToggleGroup`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

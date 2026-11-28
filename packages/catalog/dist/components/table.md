@@ -3,7 +3,7 @@
 > A data table with sortable columns, row selection, row actions, a toolbar and a pager.
 
 - Import: `import { Table } from '@caustic/react';`
-- Copy the source instead: `caustic add table`
+- Copy the source instead: `npx @caustic/cli add table`
 - Id: `table`, category data
 - Roles: `display.data`, `collection.list`
 - Placement: page, stage
@@ -152,5 +152,5 @@ Built from [checkbox](checkbox.md).
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

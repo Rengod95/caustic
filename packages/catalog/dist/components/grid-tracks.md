@@ -3,7 +3,7 @@
 > Edit the columns or rows of a grid layout: one row per track with a size and unit (fr, px, Auto), plus remove and a footer slot for an add Button.
 
 - Import: `import { GridTracks } from '@caustic/react';`
-- Copy the source instead: `caustic add grid-tracks`
+- Copy the source instead: `npx @caustic/cli add grid-tracks`
 - Id: `grid-tracks`, category inspector
 - Roles: `property.editor`, `collection.list`
 - Placement: inspector
@@ -93,5 +93,5 @@ Used by [auto-layout](auto-layout.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

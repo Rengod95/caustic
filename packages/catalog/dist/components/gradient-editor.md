@@ -3,7 +3,7 @@
 > Edit a gradient on its preview: drag handles and stops, switch linear, radial or angular, set the angle, tune each stop.
 
 - Import: `import { GradientEditor, GradientEditorStrip } from '@caustic/react';`
-- Copy the source instead: `caustic add gradient-editor`
+- Copy the source instead: `npx @caustic/cli add gradient-editor`
 - Id: `gradient-editor`, category inspector
 - Roles: `input.color`, `property.editor`
 - Placement: inspector, overlay, end
@@ -170,5 +170,5 @@ Built from [angle-dial](angle-dial.md), [color-well](color-well.md), [icon-butto
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

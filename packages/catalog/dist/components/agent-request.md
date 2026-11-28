@@ -3,7 +3,7 @@
 > Let the agent ask the person to decide inline: build a proposed plan, review a batch of changes, or allow an action.
 
 - Import: `import { AgentRequest, AgentRequestCount, AgentRequestProse, AgentRequestSummary } from '@caustic/react';`
-- Copy the source instead: `caustic add agent-request`
+- Copy the source instead: `npx @caustic/cli add agent-request`
 - Id: `agent-request`, category agent
 - Roles: `agent.request`, also fits `feedback.inline`, `overlay.anchored`, `display.data`
 - Placement: transcript, end, overlay
@@ -129,7 +129,7 @@ const Review = (props: Record<string, unknown>) => (
 <Review />
 ```
 
-More examples: Permission request permission request. Read them with `caustic show agent-request --depth full`.
+More examples: Permission request permission request. Read them with `npx @caustic/cli show agent-request --depth full`.
 
 ## Related
 
@@ -138,5 +138,5 @@ Built from [badge](badge.md), [button](button.md), [card](card.md).
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

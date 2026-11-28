@@ -3,7 +3,7 @@
 > One or two sentences of description under a section title or beside a control, muted for hints and meta.
 
 - Import: `import { Caption } from '@caustic/react';`
-- Copy the source instead: `caustic add caption`
+- Copy the source instead: `npx @caustic/cli add caption`
 - Id: `caption`, category primitive
 - Roles: `layout.form`, `layout.structure`, also fits `feedback.inline`
 - Placement: form, page, card, inspector, inline
@@ -52,5 +52,5 @@ Captions:
 
 ## What to check
 
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

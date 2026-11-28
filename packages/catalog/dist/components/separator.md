@@ -3,7 +3,7 @@
 > A thin rule that divides rows, toolbar groups or inline items, optionally with a centred label.
 
 - Import: `import { Separator } from '@caustic/react';`
-- Copy the source instead: `caustic add separator`
+- Copy the source instead: `npx @caustic/cli add separator`
 - Id: `separator`, category structure
 - Roles: `layout.structure`
 - Placement: inline, toolbar, card, form, page
@@ -69,5 +69,5 @@ Separator and spinner:
 
 ## What to check
 
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

@@ -137,4 +137,4 @@
 | `canvas-marquee` | `#0094ce24` | `#0094ce24` | Fill of the drag-selection rectangle on a design canvas. |
 | `canvas-artboard` | `#fdfdfd` | `#fdfdfd` | Fill of an artboard or frame on a design canvas. Paper in both themes. |
 
-The other token groups (size, spacing, radius, shadow, text, font, motion) are listed by `caustic tokens`.
+The other token groups (size, spacing, radius, shadow, text, font, motion) are listed by `npx @caustic/cli tokens`.

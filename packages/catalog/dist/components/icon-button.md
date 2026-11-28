@@ -3,7 +3,7 @@
 > Run one action, or flip one option on and off, from an icon alone in toolbars, headers and rows.
 
 - Import: `import { IconButton } from '@caustic/react';`
-- Copy the source instead: `caustic add icon-button`
+- Copy the source instead: `npx @caustic/cli add icon-button`
 - Id: `icon-button`, category primitive
 - Roles: `action.icon`, also fits `choice.toggle`, `canvas.control`, `action.secondary`
 - Placement: toolbar, card, inspector, titlebar, overlay
@@ -93,7 +93,7 @@ Icon toggle states:
 </div>
 ```
 
-More examples: Info help; Kind glyph buttons. Read them with `caustic show icon-button --depth full`.
+More examples: Info help; Kind glyph buttons. Read them with `npx @caustic/cli show icon-button --depth full`.
 
 ## Related
 
@@ -103,5 +103,5 @@ Used by [alert](alert.md), [breadcrumb](breadcrumb.md), [button-group](button-gr
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

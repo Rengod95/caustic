@@ -25,12 +25,12 @@ export const AGENT_HEADER: string[] = [
   '',
   'Read this before you write code with Caustic.',
   '',
-  `1. **Read in this order.** This index first. Then ${code('components/<id>.md')} for every candidate you consider, and ${code('recipes/<id>.md')} when you build a whole screen. Run ${code('caustic info')} once at the start of a session for the installed versions.`,
-  `2. **Do not guess names.** A component, prop, variant value or token that is not written in these files does not exist. Look it up with ${code('caustic find "<need>"')}, ${code('caustic show <id> --depth api')} and ${code('caustic tokens')}.`,
+  `1. **Read in this order.** This index first. Then ${code('components/<id>.md')} for every candidate you consider, and ${code('recipes/<id>.md')} when you build a whole screen. Run ${code('npx @caustic/cli info')} once at the start of a session for the installed versions.`,
+  `2. **Do not guess names.** A component, prop, variant value or token that is not written in these files does not exist. Look it up with ${code('npx @caustic/cli find "<need>"')}, ${code('npx @caustic/cli show <id> --depth api')} and ${code('npx @caustic/cli tokens')}.`,
   `3. **Describe the need as a task, not as a widget name**, then compare the candidates. Each component file has a "When not to use" list. If one line describes your situation, switch to that component.`,
   `4. **Do not force a component into a place it does not fit.** If nothing fits, compose existing components or build the smallest part from tokens. See ${link('Choosing', 'guide.md#choosing')}.`,
   `5. **Style with token utilities only.** No literal colors or lengths and no ${code('dark:')} variant. The values are in ${link('tokens.md', 'tokens.md')} and ${link('DESIGN.md', 'DESIGN.md')}.`,
-  `6. **Check your work.** Run ${code('caustic check <files>')} and fix every error. Then check alignment, spacing, states and both themes by eye against ${link('Checking', 'guide.md#checking')}.`,
+  `6. **Check your work.** Run ${code('npx @caustic/cli check <files>')} and fix every error. Then check alignment, spacing, states and both themes by eye against ${link('Checking', 'guide.md#checking')}.`,
 ];
 
 // ---- guide, tokens ----
@@ -68,7 +68,7 @@ export function tokensMd(catalog: Catalog): string {
     for (const [name, t] of members) lines.push(`| ${code(name)} | ${cell(t.light)} | ${cell(t.dark)} | ${t.use.replace(/\|/g, '\\|')} |`);
     lines.push('');
   }
-  lines.push('The other token groups (size, spacing, radius, shadow, text, font, motion) are listed by `caustic tokens`.', '');
+  lines.push('The other token groups (size, spacing, radius, shadow, text, font, motion) are listed by `npx @caustic/cli tokens`.', '');
   return lines.join('\n');
 }
 
@@ -93,14 +93,14 @@ export function componentChecks(c: CatalogComponent): string[] {
   if (c.flags.field) out.push('It owns its focus look: do not add a focus ring around it.');
   const deprecated = Object.entries(c.props).filter(([, p]) => p.deprecated).map(([k]) => k);
   if (deprecated.length) out.push(`Do not use the deprecated props ${deprecated.map(code).join(', ')}.`);
-  out.push(`Run ${code(`caustic check <file>`)} after you write the code and fix every error.`);
+  out.push(`Run ${code(`npx @caustic/cli check <file>`)} after you write the code and fix every error.`);
   return out;
 }
 
 export function componentMd(catalog: Catalog, c: CatalogComponent, maxExamples: number = MAX_EXAMPLES): string {
   const L: string[] = [`# ${c.name}`, '', `> ${c.intent}`, ''];
   L.push(`- Import: ${code(c.import)}`);
-  L.push(`- Copy the source instead: ${code(`caustic add ${c.id}`)}`);
+  L.push(`- Copy the source instead: ${code(`npx @caustic/cli add ${c.id}`)}`);
   L.push(`- Id: ${code(c.id)}, category ${c.category}`);
   L.push(`- Roles: ${c.roles.map(code).join(', ')}${c.alsoFits.length ? `, also fits ${c.alsoFits.map(code).join(', ')}` : ''}`);
   L.push(`- Placement: ${c.placement.join(', ')}`);
@@ -167,7 +167,7 @@ export function componentMd(catalog: Catalog, c: CatalogComponent, maxExamples: 
     L.push(examples.length > 1 ? '## Examples' : '## Example', '');
     for (const ex of examples.slice(0, maxExamples)) L.push(`${ex.title}:`, '', '```tsx', ex.code ?? '', '```', '');
     const rest = c.examples.slice(maxExamples);
-    if (rest.length) L.push(`More examples: ${rest.map(e => e.title).join('; ')}. Read them with ${code(`caustic show ${c.id} --depth full`)}.`, '');
+    if (rest.length) L.push(`More examples: ${rest.map(e => e.title).join('; ')}. Read them with ${code(`npx @caustic/cli show ${c.id} --depth full`)}.`, '');
   }
 
   const links = [c.uses.length ? `Built from ${c.uses.map(id => link(id, `${id}.md`)).join(', ')}.` : '', c.usedBy.length ? `Used by ${c.usedBy.map(id => link(id, `${id}.md`)).join(', ')}.` : ''].filter(Boolean);
@@ -196,7 +196,7 @@ export function roleMd(catalog: Catalog, role: string): string {
 export function recipeMd(catalog: Catalog, id: string): string {
   const r = catalog.recipes[id];
   if (!r) throw new Error(`unknown recipe ${id}`);
-  const L = [`# ${r.title}`, '', `> ${r.intent}`, '', `Recipe id: ${code(id)}. Get a prompt for it with ${code(`caustic prompt ${id}`)}.`, '', '## Regions', ''];
+  const L = [`# ${r.title}`, '', `> ${r.intent}`, '', `Recipe id: ${code(id)}. Get a prompt for it with ${code(`npx @caustic/cli prompt ${id}`)}.`, '', '## Regions', ''];
   for (const g of r.regions) {
     L.push(`### ${g.placement}`, '', g.purpose, '', `- Roles: ${g.roles.map(code).join(', ')}`);
     const suggested = g.suggested.filter(s => catalog.components[s]);
@@ -230,12 +230,12 @@ export function llmsTxt(catalog: Catalog): string {
     `- ${link('Tokens', 'tokens.md')}: every semantic color with its light and dark value and where to use it.`,
     `- ${link('Everything in one file', 'llms-full.txt')}: all of the files below, for an agent with a large context.`, '');
   L.push('## Commands', '',
-    `- ${code('caustic find "<need>"')}: route a need to fitting components. ${code('caustic list --tree')} shows the whole set.`,
-    `- ${code('caustic show <id> --depth api')}: props, variants and events. ${code('--depth full')} adds example code.`,
-    `- ${code('caustic prompt <id|recipe>')}: a ready prompt that installs and fits a component or a screen.`,
-    `- ${code('caustic tokens [group]')}: token utilities. ${code('caustic tokens --values')}: semantic colors with values.`,
-    `- ${code('caustic check <files>')}: check code against the tokens and the component API.`,
-    `- ${code('caustic info')}: installed versions, catalog digest and skill.`,
+    `- ${code('npx @caustic/cli find "<need>"')}: route a need to fitting components. ${code('npx @caustic/cli list --tree')} shows the whole set.`,
+    `- ${code('npx @caustic/cli show <id> --depth api')}: props, variants and events. ${code('--depth full')} adds example code.`,
+    `- ${code('npx @caustic/cli prompt <id|recipe>')}: a ready prompt that installs and fits a component or a screen.`,
+    `- ${code('npx @caustic/cli tokens [group]')}: token utilities. ${code('npx @caustic/cli tokens --values')}: semantic colors with values.`,
+    `- ${code('npx @caustic/cli check <files>')}: check code against the tokens and the component API.`,
+    `- ${code('npx @caustic/cli info')}: installed versions, catalog digest and skill.`,
     'Every command takes `--json`.', '');
   L.push('## Components by role', '');
   for (const [role, { description }] of Object.entries(catalog.roles)) {

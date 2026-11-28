@@ -3,7 +3,7 @@
 > Show progress through a sequence of steps, such as a wizard or onboarding.
 
 - Import: `import { Stepper, StepperCount, StepperHeader, StepperTitle } from '@caustic/react';`
-- Copy the source instead: `caustic add stepper`
+- Copy the source instead: `npx @caustic/cli add stepper`
 - Id: `stepper`, category navigation
 - Roles: `navigation.steps`, also fits `feedback.progress`
 - Placement: page, overlay, card, transcript, end
@@ -113,10 +113,10 @@ const sizes = ['xs', 'sm', 'md', 'lg'] as const;
 </div>
 ```
 
-More examples: Stepper gap. Read them with `caustic show stepper --depth full`.
+More examples: Stepper gap. Read them with `npx @caustic/cli show stepper --depth full`.
 
 ## What to check
 
 - Place each part inside its parent: `StepperCount` in `StepperHeader`, `StepperTitle` in `StepperHeader`.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

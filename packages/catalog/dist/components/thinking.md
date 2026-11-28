@@ -3,7 +3,7 @@
 > Show the agent reasoning as one quiet line that opens into the thought, with a moving orb and a shimmering word while the agent is still thinking.
 
 - Import: `import { Thinking } from '@caustic/react';`
-- Copy the source instead: `caustic add thinking`
+- Copy the source instead: `npx @caustic/cli add thinking`
 - Id: `thinking`, category agent
 - Roles: `agent.conversation`, `feedback.progress`, also fits `layout.container`
 - Placement: transcript
@@ -64,5 +64,5 @@ const thought = 'Dark surfaces need a lighter accent step to hold contrast.\nMov
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

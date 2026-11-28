@@ -187,7 +187,7 @@ export function designMd(catalog: Catalog, t: TokensSource): { text: string; pro
     '',
     '## Components',
     '',
-    `${Object.keys(catalog.components).length} components in two tiers. A primitive is a part for any screen: choose its look with ${inline('variant')}, ${inline('size')} and ${inline('radius')}. A composite has its layout fixed for one situation: use it as it is and fill it through props and slots. Components own their keyboard behavior, focus and accessible names. To choose among them, describe the need as a task and run ${inline('caustic find "<need>"')}, then read the component file. Only the status components and a few controls take a ${inline('tone')}. Only floating components and cards take a ${inline('shadow')}.`,
+    `${Object.keys(catalog.components).length} components in two tiers. A primitive is a part for any screen: choose its look with ${inline('variant')}, ${inline('size')} and ${inline('radius')}. A composite has its layout fixed for one situation: use it as it is and fill it through props and slots. Components own their keyboard behavior, focus and accessible names. To choose among them, describe the need as a task and run ${inline('npx @caustic/cli find "<need>"')}, then read the component file. Only the status components and a few controls take a ${inline('tone')}. Only floating components and cards take a ${inline('shadow')}.`,
     '',
     "## Do's and Don'ts",
     '',

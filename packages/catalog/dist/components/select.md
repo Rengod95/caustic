@@ -3,7 +3,7 @@
 > Choose one value from a short list, about seven options or fewer, from a field that opens a listbox.
 
 - Import: `import { Select, SelectOption, SelectGroup, SelectHeading, SelectSeparator } from '@caustic/react';`
-- Copy the source instead: `caustic add select`
+- Copy the source instead: `npx @caustic/cli add select`
 - Id: `select`, category form
 - Roles: `input.pick`, also fits `property.editor`, `choice.single`
 - Placement: form, inspector, toolbar, overlay
@@ -119,5 +119,5 @@ Used by [combobox](combobox.md), [inspector-bindings](inspector-bindings.md), [p
 - Place each part inside its parent: `SelectOption` in `SelectGroup`, `SelectHeading` in `SelectGroup`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

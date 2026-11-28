@@ -3,7 +3,7 @@
 > Show and reorder the order a screen reader reads the elements of a frame, flagging items read out of visual order.
 
 - Import: `import { ReadingOrder, ReadingOrderItem } from '@caustic/react';`
-- Copy the source instead: `caustic add reading-order`
+- Copy the source instead: `npx @caustic/cli add reading-order`
 - Id: `reading-order`, category inspector
 - Roles: `collection.list`, also fits `feedback.inline`, `property.editor`
 - Placement: end, inspector, card
@@ -88,5 +88,5 @@ Built from [badge](badge.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `ReadingOrderItem` in `ReadingOrder`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

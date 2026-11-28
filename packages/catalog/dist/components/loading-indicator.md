@@ -3,7 +3,7 @@
 > Show that work is running when the amount is unknown: a bar with a sliding fill, or a small ring.
 
 - Import: `import { LoadingIndicator } from '@caustic/react';`
-- Copy the source instead: `caustic add loading-indicator`
+- Copy the source instead: `npx @caustic/cli add loading-indicator`
 - Id: `loading-indicator`, category data
 - Roles: `feedback.progress`
 - Placement: inline, toolbar, card, page, transcript
@@ -56,5 +56,5 @@ Used by [file-upload](file-upload.md).
 
 ## What to check
 
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

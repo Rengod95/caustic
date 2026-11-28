@@ -3,7 +3,7 @@
 > Rows in a rounded container for settings, people, media or collections, with selection, reorder and row actions.
 
 - Import: `import { List, ListRow, ListGroup, ListGroupHeading, ListGroupFooter, ListAddRow, ListRowIndicator, ListRowHandle, ListRowTray } from '@caustic/react';`
-- Copy the source instead: `caustic add list`
+- Copy the source instead: `npx @caustic/cli add list`
 - Id: `list`, category list
 - Roles: `collection.list`, also fits `choice.single`, `choice.multi`, `property.panel`, `navigation.local`
 - Placement: page, end, start, inspector, form
@@ -154,7 +154,7 @@ Avatar list:
 </List>
 ```
 
-More examples: Media list; Section header in a list; List selection selection list; List selection radio indicator; List reorder reorderable list; List actions row actions; Append list; Append list heading band. Read them with `caustic show list --depth full`.
+More examples: Media list; Section header in a list; List selection selection list; List selection radio indicator; List reorder reorderable list; List actions row actions; Append list; Append list heading band. Read them with `npx @caustic/cli show list --depth full`.
 
 ## Related
 
@@ -164,5 +164,5 @@ Built from [icon-button](icon-button.md).
 
 - Place each part inside its parent: `ListRow` in `List`, `ListGroupHeading` in `ListGroup`, `ListGroupFooter` in `ListGroup`, `ListAddRow` in `List`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

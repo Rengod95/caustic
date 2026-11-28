@@ -3,7 +3,7 @@
 > Pick exactly one option from a short list that stays visible, as plain form radios.
 
 - Import: `import { RadioGroup, RadioGroupItem } from '@caustic/react';`
-- Copy the source instead: `caustic add radio-group`
+- Copy the source instead: `npx @caustic/cli add radio-group`
 - Id: `radio-group`, category form
 - Roles: `choice.single`, also fits `property.editor`, `agent.request`
 - Placement: form, overlay, inspector, card
@@ -63,5 +63,5 @@ The default value is marked with *.
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `RadioGroupItem` in `RadioGroup`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

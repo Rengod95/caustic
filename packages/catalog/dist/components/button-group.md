@@ -3,7 +3,7 @@
 > Keep a row of related plain actions together on a small inset track, like the align bar of an inspector.
 
 - Import: `import { ButtonGroup, ButtonGroupSeparator } from '@caustic/react';`
-- Copy the source instead: `caustic add button-group`
+- Copy the source instead: `npx @caustic/cli add button-group`
 - Id: `button-group`, category primitive
 - Roles: `action.group`, also fits `property.editor`, `canvas.control`
 - Placement: inspector, toolbar, card, overlay
@@ -97,5 +97,5 @@ Built from [button](button.md), [icon-button](icon-button.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `ButtonGroupSeparator` in `ButtonGroup`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

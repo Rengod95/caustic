@@ -3,7 +3,7 @@
 > Tune a font's variable axes, with a live sample set in the current face.
 
 - Import: `import { FontOptions } from '@caustic/react';`
-- Copy the source instead: `caustic add font-options`
+- Copy the source instead: `npx @caustic/cli add font-options`
 - Id: `font-options`, category inspector
 - Roles: `property.editor`
 - Placement: inspector, overlay
@@ -74,5 +74,5 @@ Built from [number-field](number-field.md), [slider](slider.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

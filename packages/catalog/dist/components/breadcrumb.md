@@ -3,7 +3,7 @@
 > Show where the current page sits in a hierarchy, with links back up to its ancestors.
 
 - Import: `import { Breadcrumb, BreadcrumbItem, BreadcrumbEllipsis, BreadcrumbCurrent } from '@caustic/react';`
-- Copy the source instead: `caustic add breadcrumb`
+- Copy the source instead: `npx @caustic/cli add breadcrumb`
 - Id: `breadcrumb`, category navigation
 - Roles: `navigation.local`, also fits `navigation.global`
 - Placement: titlebar, page, toolbar, start
@@ -90,5 +90,5 @@ Built from [icon-button](icon-button.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `BreadcrumbItem` in `Breadcrumb`, `BreadcrumbEllipsis` in `Breadcrumb`, `BreadcrumbCurrent` in `Breadcrumb`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

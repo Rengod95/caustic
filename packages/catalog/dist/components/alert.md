@@ -3,7 +3,7 @@
 > A message about the current context that stays on the page, inline in a card, panel or form.
 
 - Import: `import { Alert } from '@caustic/react';`
-- Copy the source instead: `caustic add alert`
+- Copy the source instead: `npx @caustic/cli add alert`
 - Id: `alert`, category structure
 - Roles: `feedback.inline`, also fits `display.status`, `agent.request`
 - Placement: page, card, form, inspector
@@ -83,7 +83,7 @@ Alert notice:
 </>
 ```
 
-More examples: Alert ghost; Alert dismissible; Feedback. Read them with `caustic show alert --depth full`.
+More examples: Alert ghost; Alert dismissible; Feedback. Read them with `npx @caustic/cli show alert --depth full`.
 
 ## Related
 
@@ -92,5 +92,5 @@ Built from [button](button.md), [icon-button](icon-button.md).
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

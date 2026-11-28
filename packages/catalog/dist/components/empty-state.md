@@ -3,7 +3,7 @@
 > What a region shows when it has nothing yet or no results: why it is empty and what to do next.
 
 - Import: `import { EmptyState } from '@caustic/react';`
-- Copy the source instead: `caustic add empty-state`
+- Copy the source instead: `npx @caustic/cli add empty-state`
 - Id: `empty-state`, category structure
 - Roles: `feedback.empty`, also fits `agent.request`, `canvas.surface`
 - Placement: stage, page, card, start, canvas
@@ -84,7 +84,7 @@ Empty state media:
 />
 ```
 
-More examples: Canvas empty empty canvas; Canvas empty empty canvas media; Empty state mixed. Read them with `caustic show empty-state --depth full`.
+More examples: Canvas empty empty canvas; Canvas empty empty canvas media; Empty state mixed. Read them with `npx @caustic/cli show empty-state --depth full`.
 
 ## Related
 
@@ -92,5 +92,5 @@ Built from [button](button.md).
 
 ## What to check
 
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

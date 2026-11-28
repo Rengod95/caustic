@@ -3,7 +3,7 @@
 > List the changes in one revision: modified, added or deleted, on which layer or property, with the old and new values.
 
 - Import: `import { ChangeDetail, ChangeDetailItem } from '@caustic/react';`
-- Copy the source instead: `caustic add change-detail`
+- Copy the source instead: `npx @caustic/cli add change-detail`
 - Id: `change-detail`, category inspector
 - Roles: `display.change`, also fits `agent.plan`, `collection.list`
 - Placement: end, card, transcript, page
@@ -71,5 +71,5 @@ const Changes = ({ kind, ...props }: Partial<ChangeDetailProps> & Pick<Partial<C
 ## What to check
 
 - Place each part inside its parent: `ChangeDetailItem` in `ChangeDetail`.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

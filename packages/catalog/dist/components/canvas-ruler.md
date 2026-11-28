@@ -3,7 +3,7 @@
 > The measuring strips along the top and left of the canvas, with the range of the current selection.
 
 - Import: `import { CanvasRuler } from '@caustic/react';`
-- Copy the source instead: `caustic add canvas-ruler`
+- Copy the source instead: `npx @caustic/cli add canvas-ruler`
 - Id: `canvas-ruler`, category canvas
 - Roles: `canvas.annotation`, also fits `canvas.control`
 - Placement: canvas, stage
@@ -40,5 +40,5 @@ The default value is marked with *.
 ## What to check
 
 - It floats: use one elevation shadow and no extra edge line.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

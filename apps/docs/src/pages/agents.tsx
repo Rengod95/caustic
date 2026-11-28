@@ -22,20 +22,20 @@ const commandColumns: TableColumn[] = [
 
 const commandRows: TableRow[] = [
   { id: 'status', command: 'caustic', gives: 'Status: catalog version, component count, roles and the next commands. Changes nothing.' },
-  { id: 'list', command: 'caustic list --tree', gives: 'Every component by category and role, one line each, so nothing stays invisible.' },
-  { id: 'find', command: 'caustic find "<need>"', gives: 'Components ranked for a need in plain words, plus siblings to also consider.' },
-  { id: 'show', command: 'caustic show <ids> --depth brief|api|full', gives: 'Progressive detail: intent and fit, then props and parts, then examples with code.' },
-  { id: 'roles', command: 'caustic roles [role]', gives: 'The role taxonomy, or the components that serve one role.' },
-  { id: 'recipes', command: 'caustic recipes [id]', gives: 'Screen recipes: regions, roles and the components that usually fill them.' },
-  { id: 'tokens', command: 'caustic tokens [group]', gives: 'The token utilities you may use, by group.' },
-  { id: 'prompt', command: 'caustic prompt <id|recipe>', gives: 'One prompt that installs and fits a component or a screen: both install paths, fit rules, what not to change, checks and the source.' },
-  { id: 'info', command: 'caustic info', gives: 'Installed Caustic packages and versions, catalog digest, tokens version and skill. Run it before writing code.' },
-  { id: 'values', command: 'caustic tokens --values', gives: 'Semantic colors with light and dark values and where to use each.' },
-  { id: 'plan', command: 'caustic plan "<requirement>"', gives: 'A screen composition for a requirement: the matching recipe, regions with components and roles, install commands and prompts.' },
-  { id: 'mcp', command: 'npx -y -p @caustic/cli -p @modelcontextprotocol/sdk@1.32.2 caustic mcp', gives: 'A local MCP server on stdio with the same lookups: list, find, info, prompt, tokens, check and plan.' },
-  { id: 'client', command: 'caustic init --client claude|agents|cursor', gives: 'Writes a marked Caustic block into CLAUDE.md, AGENTS.md or .cursor/rules/caustic.mdc, with the MCP setup. Run it again to refresh the block.' },
-  { id: 'add', command: 'caustic add <ids>', gives: 'Copies components, or a whole screen with add recipe-<id>, from the registry into the app, with what they depend on.' },
-  { id: 'check', command: 'caustic check <files>', gives: 'Static check against the tokens and the component APIs. Exit 0 clean, 1 errors to fix, 2 could not read the input.' },
+  { id: 'list', command: 'npx @caustic/cli list --tree', gives: 'Every component by category and role, one line each, so nothing stays invisible.' },
+  { id: 'find', command: 'npx @caustic/cli find "<need>"', gives: 'Components ranked for a need in plain words, plus siblings to also consider.' },
+  { id: 'show', command: 'npx @caustic/cli show <ids> --depth brief|api|full', gives: 'Progressive detail: intent and fit, then props and parts, then examples with code.' },
+  { id: 'roles', command: 'npx @caustic/cli roles [role]', gives: 'The role taxonomy, or the components that serve one role.' },
+  { id: 'recipes', command: 'npx @caustic/cli recipes [id]', gives: 'Screen recipes: regions, roles and the components that usually fill them.' },
+  { id: 'tokens', command: 'npx @caustic/cli tokens [group]', gives: 'The token utilities you may use, by group.' },
+  { id: 'prompt', command: 'npx @caustic/cli prompt <id|recipe>', gives: 'One prompt that installs and fits a component or a screen: both install paths, fit rules, what not to change, checks and the source.' },
+  { id: 'info', command: 'npx @caustic/cli info', gives: 'Installed Caustic packages and versions, catalog digest, tokens version and skill. Run it before writing code.' },
+  { id: 'values', command: 'npx @caustic/cli tokens --values', gives: 'Semantic colors with light and dark values and where to use each.' },
+  { id: 'plan', command: 'npx @caustic/cli plan "<requirement>"', gives: 'A screen composition for a requirement: the matching recipe, regions with components and roles, install commands and prompts.' },
+  { id: 'mcp', command: 'npx -y -p @caustic/cli -p @modelcontextprotocol/sdk@1.32.2 npx @caustic/cli mcp', gives: 'A local MCP server on stdio with the same lookups: list, find, info, prompt, tokens, check and plan.' },
+  { id: 'client', command: 'npx @caustic/cli init --client claude|agents|cursor', gives: 'Writes a marked Caustic block into CLAUDE.md, AGENTS.md or .cursor/rules/caustic.mdc, with the MCP setup. Run it again to refresh the block.' },
+  { id: 'add', command: 'npx @caustic/cli add <ids>', gives: 'Copies components, or a whole screen with add recipe-<id>, from the registry into the app, with what they depend on.' },
+  { id: 'check', command: 'npx @caustic/cli check <files>', gives: 'Static check against the tokens and the component APIs. Exit 0 clean, 1 errors to fix, 2 could not read the input.' },
 ];
 
 const renderCommand = (row: TableRow, column: TableColumn): ReactNode =>
@@ -45,19 +45,22 @@ const recipeId = 'design-editor';
 const recipe = catalog.recipes[recipeId];
 const recipeLines = recipe ? [`${recipe.title} (${recipeId})`, ...recipe.regions.map(region => `  ${region.placement}: ${region.purpose}`)] : [];
 
-const session = `$ caustic
+const session = `$ npx @caustic/cli
 Caustic catalog ${catalog.version}, ${componentIds.length} components, ${Object.keys(catalog.roles).length} roles, ${Object.keys(catalog.recipes).length} recipes, ${categoryNames.length} categories
 next:
-  caustic list --tree               the whole component set by category and role
-  caustic find "<need>"             route a need to fitting components
-  caustic show <id…> --depth api    props, variants, events (full: + example code)
-  caustic roles | recipes | tokens  the role taxonomy, screen layouts, token utilities
-  caustic check <files…>            check code against the tokens and the component API
+  npx @caustic/cli list --tree               the whole component set by category and role
+  npx @caustic/cli find "<need>"             route a need to fitting components
+  npx @caustic/cli show <id…> --depth api    props, variants, events (full: + example code)
+  npx @caustic/cli roles | recipes | tokens  the role taxonomy, screen layouts, token utilities
+  npx @caustic/cli prompt <id|recipe>        a ready prompt that installs and fits a component or a screen
+  npx @caustic/cli plan "<requirement>"      a screen composition: recipe, components, install, prompts
+  npx @caustic/cli info                      installed versions, catalog digest, tokens and skill
+  npx @caustic/cli check <files…>            check code against the tokens and the component API
 
-$ caustic recipes ${recipeId}
+$ npx @caustic/cli recipes ${recipeId}
 ${recipeLines.join('\n')}
 
-$ caustic find "mode switch in the titlebar" --limit 2
+$ npx @caustic/cli find "mode switch in the titlebar" --limit 2
 find "mode switch in the titlebar"
  1. segmented-control  SegmentedControl, choice.single (+navigation.local, input.pick)
       Switch between two to five short, mutually exclusive views or modes in place.
@@ -66,12 +69,12 @@ find "mode switch in the titlebar"
 also consider:
   - tabs: the choice swaps a whole panel of content under it (from segmented-control)
   - select: there are more than five options or the labels are long (from segmented-control)
-next: caustic show segmented-control switch --depth api
+next: npx @caustic/cli show segmented-control switch --depth api
 
-$ caustic show segmented-control layer-tree side-panel --depth api
+$ npx @caustic/cli show segmented-control layer-tree side-panel --depth api
 …props, parts, events, keyboard and label requirements…
 
-$ caustic check src/editor.tsx
+$ npx @caustic/cli check src/editor.tsx
 src/editor.tsx
   line 42: [token-literal] className="bg-[#0a84ff]"
     → use a semantic colour utility, for example bg-surface-inverse
@@ -79,10 +82,10 @@ src/editor.tsx
 
 const workflow: { name: string; text: ReactNode }[] = [
   { name: 'Shape', text: 'Split the screen into regions, or start from a recipe.' },
-  { name: 'Route', text: <>For each region, <Mono>caustic find</Mono> the need, or scan <Mono>caustic list --tree</Mono>.</> },
-  { name: 'Expand', text: <><Mono>caustic show &lt;ids&gt; --depth api</Mono>; <Mono>full</Mono> only for what it builds with.</> },
+  { name: 'Route', text: <>For each region, <Mono>npx @caustic/cli find</Mono> the need, or scan <Mono>npx @caustic/cli list --tree</Mono>.</> },
+  { name: 'Expand', text: <><Mono>npx @caustic/cli show &lt;ids&gt; --depth api</Mono>; <Mono>full</Mono> only for what it builds with.</> },
   { name: 'Build', text: 'Compose parts inside their parents and style with token utilities.' },
-  { name: 'Check', text: <><Mono>caustic check</Mono> and fix every error.</> },
+  { name: 'Check', text: <><Mono>npx @caustic/cli check</Mono> and fix every error.</> },
   { name: 'Critique', text: 'One pass against the principles: hierarchy, density, emphasis in ink, depth, focus.' },
 ];
 

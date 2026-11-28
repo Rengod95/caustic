@@ -3,7 +3,7 @@
 > Show something the system did in a chat transcript as one quiet line with a muted icon and at most one action.
 
 - Import: `import { SystemRow } from '@caustic/react';`
-- Copy the source instead: `caustic add system-row`
+- Copy the source instead: `npx @caustic/cli add system-row`
 - Id: `system-row`, category agent
 - Roles: `agent.conversation`
 - Placement: transcript
@@ -40,5 +40,5 @@ Built from [button](button.md).
 
 ## What to check
 
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

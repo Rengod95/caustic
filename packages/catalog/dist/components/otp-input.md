@@ -3,7 +3,7 @@
 > Enter a short verification code one character per cell; pasting fills every cell.
 
 - Import: `import { OtpInput } from '@caustic/react';`
-- Copy the source instead: `caustic add otp-input`
+- Copy the source instead: `npx @caustic/cli add otp-input`
 - Id: `otp-input`, category form
 - Roles: `input.text`
 - Placement: form, overlay, page
@@ -88,5 +88,5 @@ Built from [field](field.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

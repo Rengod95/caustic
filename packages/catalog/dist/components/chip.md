@@ -3,7 +3,7 @@
 > A compact token for a filter, a quick option, a toggle or a removable reference to a frame or file.
 
 - Import: `import { Chip } from '@caustic/react';`
-- Copy the source instead: `caustic add chip`
+- Copy the source instead: `npx @caustic/cli add chip`
 - Id: `chip`, category primitive
 - Roles: `choice.multi`, `display.status`, also fits `choice.toggle`, `action.secondary`, `agent.request`
 - Placement: inline, toolbar, transcript, form, card
@@ -118,5 +118,5 @@ Used by [calendar](calendar.md), [policy-findings](policy-findings.md), [positio
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

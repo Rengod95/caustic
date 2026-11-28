@@ -317,7 +317,7 @@ export function ComponentPage({ id }: { id: string }): JSX.Element {
 
       <Section id="agents" title="For agents" description="When to use it, which variant fits which situation, and what to use instead. Injected into agent context.">
         <CopyPrompt id={id} />
-        <p className="m-0 max-w-[70ch] font-ui text-body text-text-secondary">Install it with <Mono>{entry.import}</Mono> or copy the source with <Mono>{`caustic add ${id}`}</Mono>. The prompt holds both paths, the rules for fitting it in, what not to change, the checks and the source.</p>
+        <p className="m-0 max-w-[70ch] font-ui text-body text-text-secondary">Install it with <Mono>{entry.import}</Mono> or copy the source with <Mono>{`npx @caustic/cli add ${id}`}</Mono>. The prompt holds both paths, the rules for fitting it in, what not to change, the checks and the source.</p>
         {entry.guidance.length > 0 ? <Bullets items={entry.guidance} /> : <p className="m-0 font-ui text-body text-text-tertiary">No guidance written yet.</p>}
         {details.map(p => <p key={p} className="m-0 max-w-[70ch] font-ui text-body text-text-secondary">{p}</p>)}
         {entry.keywords.length > 0 ? (

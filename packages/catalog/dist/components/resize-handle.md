@@ -3,7 +3,7 @@
 > A draggable, keyboard-operable divider that sets the size of the panel next to it.
 
 - Import: `import { ResizeHandle } from '@caustic/react';`
-- Copy the source instead: `caustic add resize-handle`
+- Copy the source instead: `npx @caustic/cli add resize-handle`
 - Id: `resize-handle`, category structure
 - Roles: `layout.structure`
 - Placement: start, end, stage
@@ -129,5 +129,5 @@ Used by [side-panel](side-panel.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

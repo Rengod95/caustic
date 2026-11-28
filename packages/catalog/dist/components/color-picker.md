@@ -3,7 +3,7 @@
 > Pick one paint in a popover: a saturation and brightness plane, hue and alpha, eyedropper, hex fields and page swatches.
 
 - Import: `import { ColorPicker, ColorPickerPopover, ColorPickerPlane, ColorPickerSwatches } from '@caustic/react';`
-- Copy the source instead: `caustic add color-picker`
+- Copy the source instead: `npx @caustic/cli add color-picker`
 - Id: `color-picker`, category inspector
 - Roles: `input.color`, `overlay.anchored`, also fits `property.editor`
 - Placement: overlay, inspector
@@ -153,7 +153,7 @@ const labels: ColorPickerLabels = {
 </div>
 ```
 
-More examples: Swatch strip part. Read them with `caustic show color-picker --depth full`.
+More examples: Swatch strip part. Read them with `npx @caustic/cli show color-picker --depth full`.
 
 ## Related
 
@@ -164,5 +164,5 @@ Built from [icon-button](icon-button.md), [input](input.md), [number-field](numb
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

@@ -3,7 +3,7 @@
 > Text the person copies in one go: a command, a URL or a key name on one line, or a block of code.
 
 - Import: `import { CopyLine, CodeBlock } from '@caustic/react';`
-- Copy the source instead: `caustic add copy-line`
+- Copy the source instead: `npx @caustic/cli add copy-line`
 - Id: `copy-line`, category form
 - Roles: `display.code`, also fits `display.data`
 - Placement: form, card, transcript, inline
@@ -65,5 +65,5 @@ Built from [icon-button](icon-button.md).
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

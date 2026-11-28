@@ -3,7 +3,7 @@
 > The rects a person puts on the canvas: selection with handles, hover ring, marquee and shape being drawn.
 
 - Import: `import { CanvasSelection, CanvasSelectionLabel } from '@caustic/react';`
-- Copy the source instead: `caustic add canvas-selection`
+- Copy the source instead: `npx @caustic/cli add canvas-selection`
 - Id: `canvas-selection`, category canvas
 - Roles: `canvas.annotation`, also fits `canvas.control`
 - Placement: canvas
@@ -116,5 +116,5 @@ const at = (x: number, y: number) => cssVars({ '--x': `${x}px`, '--y': `${y}px` 
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

@@ -3,7 +3,7 @@
 > A short confirmation or error that floats in at the bottom end of the screen and leaves on its own.
 
 - Import: `import { Toast, Toaster, ToastViewport } from '@caustic/react';`
-- Copy the source instead: `caustic add toast`
+- Copy the source instead: `npx @caustic/cli add toast`
 - Id: `toast`, category overlay
 - Roles: `feedback.transient`
 - Placement: overlay
@@ -89,7 +89,7 @@ Toast tones:
 </>
 ```
 
-More examples: Toast variants; Toast icon align; Toast action; Toast dismiss; Toasts. Read them with `caustic show toast --depth full`.
+More examples: Toast variants; Toast icon align; Toast action; Toast dismiss; Toasts. Read them with `npx @caustic/cli show toast --depth full`.
 
 ## Related
 
@@ -99,5 +99,5 @@ Built from [button](button.md), [icon-button](icon-button.md).
 
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

@@ -3,7 +3,7 @@
 > A newest-first history on one spine: checkpoints, a revision to pick, or a feed of who did what.
 
 - Import: `import { Timeline, TimelineItem, TimelineStrong } from '@caustic/react';`
-- Copy the source instead: `caustic add timeline`
+- Copy the source instead: `npx @caustic/cli add timeline`
 - Id: `timeline`, category agent
 - Roles: `agent.plan`, `display.change`, also fits `collection.list`, `choice.single`
 - Placement: end, start, page, card
@@ -102,12 +102,12 @@ const Revisions = ({ selected, running, ...props }: Partial<TimelineProps> & Fir
 <Revisions />
 ```
 
-More examples: List activity activity feed. Read them with `caustic show timeline --depth full`.
+More examples: List activity activity feed. Read them with `npx @caustic/cli show timeline --depth full`.
 
 ## What to check
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `TimelineItem` in `Timeline`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

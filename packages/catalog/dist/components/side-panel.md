@@ -3,7 +3,7 @@
 > The frame of a side region: a header, a scrolling body and a footer, with resize and collapse.
 
 - Import: `import { SidePanel } from '@caustic/react';`
-- Copy the source instead: `caustic add side-panel`
+- Copy the source instead: `npx @caustic/cli add side-panel`
 - Id: `side-panel`, category structure
 - Roles: `layout.container`, `navigation.global`, also fits `property.panel`, `agent.conversation`
 - Placement: start, end
@@ -149,5 +149,5 @@ Built from [icon-button](icon-button.md), [resize-handle](resize-handle.md), [sc
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

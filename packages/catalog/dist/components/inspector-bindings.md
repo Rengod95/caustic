@@ -3,7 +3,7 @@
 > Show and edit which design tokens the selected properties are bound to, with unbind, a mixed state and a bind row.
 
 - Import: `import { InspectorBindings, InspectorBindingsRow } from '@caustic/react';`
-- Copy the source instead: `caustic add inspector-bindings`
+- Copy the source instead: `npx @caustic/cli add inspector-bindings`
 - Id: `inspector-bindings`, category inspector
 - Roles: `property.editor`, `collection.list`, also fits `display.data`
 - Placement: inspector, end
@@ -91,5 +91,5 @@ Built from [badge](badge.md), [icon-button](icon-button.md), [select](select.md)
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

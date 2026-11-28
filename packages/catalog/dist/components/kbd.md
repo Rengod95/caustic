@@ -3,7 +3,7 @@
 > Show a keyboard key or shortcut chord inline with text, menus or tooltips.
 
 - Import: `import { Kbd } from '@caustic/react';`
-- Copy the source instead: `caustic add kbd`
+- Copy the source instead: `npx @caustic/cli add kbd`
 - Id: `kbd`, category primitive
 - Roles: `display.status`
 - Placement: inline, overlay, toolbar
@@ -58,5 +58,5 @@ Used by [command-palette](command-palette.md), [tooltip](tooltip.md).
 
 ## What to check
 
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

@@ -3,7 +3,7 @@
 > A compact before and after list of token changes: the name, the old value and the new value.
 
 - Import: `import { TokenDiff } from '@caustic/react';`
-- Copy the source instead: `caustic add token-diff`
+- Copy the source instead: `npx @caustic/cli add token-diff`
 - Id: `token-diff`, category data
 - Roles: `display.change`, `display.token`, also fits `display.code`, `agent.request`
 - Placement: overlay, transcript, card, inspector
@@ -64,5 +64,5 @@ export const specimenRows: TokenDiffRow[] = [
 
 ## What to check
 
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

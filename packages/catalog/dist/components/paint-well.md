@@ -3,7 +3,7 @@
 > One solid paint in a row: a color swatch, its hex digits and alpha, with token-bound, mixed and invalid looks.
 
 - Import: `import { PaintWell } from '@caustic/react';`
-- Copy the source instead: `caustic add paint-well`
+- Copy the source instead: `npx @caustic/cli add paint-well`
 - Id: `paint-well`, category inspector
 - Roles: `input.color`, `property.editor`
 - Placement: inspector
@@ -103,5 +103,5 @@ Used by [stroke-editor](stroke-editor.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

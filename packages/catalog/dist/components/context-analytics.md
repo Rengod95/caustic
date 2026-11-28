@@ -3,7 +3,7 @@
 > Show how much of the model context window a session uses, per round and by what fills it.
 
 - Import: `import { ContextAnalytics, ContextAnalyticsRound, ContextAnalyticsSegment } from '@caustic/react';`
-- Copy the source instead: `caustic add context-analytics`
+- Copy the source instead: `npx @caustic/cli add context-analytics`
 - Id: `context-analytics`, category agent
 - Roles: `display.metric`, `display.data`, also fits `agent.plan`
 - Placement: end, overlay, page, card
@@ -104,5 +104,5 @@ const segments = (series: ContextAnalyticsSeries = 'scene') => [
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

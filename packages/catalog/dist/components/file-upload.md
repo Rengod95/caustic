@@ -3,7 +3,7 @@
 > Collect files through a drop zone and list each one with its upload progress, completion or failure.
 
 - Import: `import { FileUpload } from '@caustic/react';`
-- Copy the source instead: `caustic add file-upload`
+- Copy the source instead: `npx @caustic/cli add file-upload`
 - Id: `file-upload`, category form
 - Roles: `input.file`, also fits `feedback.progress`, `collection.list`
 - Placement: form, overlay, page, end
@@ -88,5 +88,5 @@ Built from [button](button.md), [icon-button](icon-button.md), [loading-indicato
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

@@ -3,7 +3,7 @@
 > A field-looking button that shows the current value and opens a picker, menu or popover.
 
 - Import: `import { PickerTrigger, PickerTriggerChevron } from '@caustic/react';`
-- Copy the source instead: `caustic add picker-trigger`
+- Copy the source instead: `npx @caustic/cli add picker-trigger`
 - Id: `picker-trigger`, category form
 - Roles: `input.pick`, also fits `property.editor`, `overlay.anchored`
 - Placement: inspector, form, toolbar
@@ -86,5 +86,5 @@ Used by [auto-layout](auto-layout.md), [combobox](combobox.md), [constraints-con
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `PickerTriggerChevron` in `PickerTrigger`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

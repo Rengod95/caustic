@@ -3,7 +3,7 @@
 > One tool the agent ran, shown in the transcript as a single quiet line: running, waiting, done, failed or blocked, opening to its result.
 
 - Import: `import { ToolCall, ToolCallOutput } from '@caustic/react';`
-- Copy the source instead: `caustic add tool-call`
+- Copy the source instead: `npx @caustic/cli add tool-call`
 - Id: `tool-call`, category agent
 - Roles: `agent.conversation`, `feedback.progress`, also fits `display.code`, `display.status`
 - Placement: transcript, end
@@ -92,11 +92,11 @@ Statuses:
 </div>
 ```
 
-More examples: Overflow. Read them with `caustic show tool-call --depth full`.
+More examples: Overflow. Read them with `npx @caustic/cli show tool-call --depth full`.
 
 ## What to check
 
 - Place each part inside its parent: `ToolCallOutput` in `ToolCall`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

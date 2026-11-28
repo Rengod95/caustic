@@ -3,7 +3,7 @@
 > Ask for a decision, a short input or a form on top of the page, centred.
 
 - Import: `import { Dialog, DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@caustic/react';`
-- Copy the source instead: `caustic add dialog`
+- Copy the source instead: `npx @caustic/cli add dialog`
 - Id: `dialog`, category overlay
 - Roles: `overlay.modal`, also fits `agent.request`
 - Placement: overlay
@@ -141,7 +141,7 @@ const stage = 'relative grid w-full place-items-center overflow-hidden rounded-m
 </>
 ```
 
-More examples: Modal alert dialog; Padding. Read them with `caustic show dialog --depth full`.
+More examples: Modal alert dialog; Padding. Read them with `npx @caustic/cli show dialog --depth full`.
 
 ## Related
 
@@ -154,5 +154,5 @@ Used by [command-palette](command-palette.md), [sheet](sheet.md).
 - Place each part inside its parent: `DialogClose` in `Dialog`, `DialogDescription` in `DialogHeader`, `DialogFooter` in `Dialog`, `DialogHeader` in `Dialog`, `DialogTitle` in `DialogHeader`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

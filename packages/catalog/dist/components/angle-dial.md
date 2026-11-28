@@ -3,7 +3,7 @@
 > Set a direction or rotation by dragging a needle around a small dial, next to an angle field.
 
 - Import: `import { AngleDial } from '@caustic/react';`
-- Copy the source instead: `caustic add angle-dial`
+- Copy the source instead: `npx @caustic/cli add angle-dial`
 - Id: `angle-dial`, category inspector
 - Roles: `input.number`, `property.editor`
 - Placement: inspector, inline
@@ -74,5 +74,5 @@ Used by [gradient-editor](gradient-editor.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

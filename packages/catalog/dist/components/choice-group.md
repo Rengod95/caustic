@@ -3,7 +3,7 @@
 > Pick one or several options from a short set shown at once as answer rows (the default) or cards with room to explain.
 
 - Import: `import { ChoiceGroup, ChoiceGroupItem } from '@caustic/react';`
-- Copy the source instead: `caustic add choice-group`
+- Copy the source instead: `npx @caustic/cli add choice-group`
 - Id: `choice-group`, category form
 - Roles: `choice.single`, `choice.multi`, also fits `agent.request`, `input.pick`
 - Placement: form, page, overlay, transcript
@@ -120,5 +120,5 @@ const Targets = (props: P) => (
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `ChoiceGroupItem` in `ChoiceGroup`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

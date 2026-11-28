@@ -3,7 +3,7 @@
 > Let a person review code the agent wrote as a unified diff with line numbers and Accept or Reject.
 
 - Import: `import { CodeDiff, CodeDiffComment, CodeDiffHunk, CodeDiffLine, CodeDiffToken } from '@caustic/react';`
-- Copy the source instead: `caustic add code-diff`
+- Copy the source instead: `npx @caustic/cli add code-diff`
 - Id: `code-diff`, category agent
 - Roles: `display.change`, `display.code`, also fits `agent.request`
 - Placement: transcript, end, stage, overlay
@@ -106,5 +106,5 @@ Built from [button](button.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `CodeDiffComment` in `CodeDiffHunk`, `CodeDiffHunk` in `CodeDiff`, `CodeDiffLine` in `CodeDiffHunk`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

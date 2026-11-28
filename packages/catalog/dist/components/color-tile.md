@@ -3,7 +3,7 @@
 > Show a colour token as a swatch with its value and its contrast against white and black.
 
 - Import: `import { ColorTile } from '@caustic/react';`
-- Copy the source instead: `caustic add color-tile`
+- Copy the source instead: `npx @caustic/cli add color-tile`
 - Id: `color-tile`, category data
 - Roles: `display.token`, also fits `display.status`, `display.data`
 - Placement: page, card, inspector
@@ -76,5 +76,5 @@ const tile = (name: string, hex: string) => {
 ## What to check
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

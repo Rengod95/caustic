@@ -3,7 +3,7 @@
 > Choose from a long list by typing to filter it, inline in a form or from a compact trigger.
 
 - Import: `import { Combobox, ComboboxOption, ComboboxRow, ComboboxTile } from '@caustic/react';`
-- Copy the source instead: `caustic add combobox`
+- Copy the source instead: `npx @caustic/cli add combobox`
 - Id: `combobox`, category form
 - Roles: `input.pick`, also fits `input.text`, `property.editor`
 - Placement: form, inspector, toolbar, overlay
@@ -157,7 +157,7 @@ const tokens = [
 </div>
 ```
 
-More examples: Font picker open; Model menu. Read them with `caustic show combobox --depth full`.
+More examples: Font picker open; Model menu. Read them with `npx @caustic/cli show combobox --depth full`.
 
 ## Related
 
@@ -170,5 +170,5 @@ Used by [command-palette](command-palette.md).
 - Place each part inside its parent: `ComboboxTile` in `ComboboxRow`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

@@ -29,7 +29,7 @@ void describe('generated markdown', () => {
     assert.match(txt, /## For agents/);
     assert.match(txt, /Do not guess names/);
     assert.match(txt, /\(components\/button\.md\)/);
-    assert.match(txt, /caustic check/);
+    assert.match(txt, /npx @caustic\/cli check/);
   });
   void it('DESIGN.md has front matter and the sections in order', () => {
     const md = readFileSync(join(dist, 'DESIGN.md'), 'utf8');
@@ -45,7 +45,7 @@ void describe('caustic prompt', () => {
     const p = promptFor(catalog, 'button');
     assert.equal(p?.kind, 'component');
     assert.match(p?.text ?? '', /npm install @caustic\/react/);
-    assert.match(p?.text ?? '', /caustic add button/);
+    assert.match(p?.text ?? '', /npx @caustic\/cli add button/);
     assert.match(p?.text ?? '', /## Do not change/);
     assert.match(p?.text ?? '', /## Check before you finish/);
     assert.match(p?.text ?? '', /source is not included/);

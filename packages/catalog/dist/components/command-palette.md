@@ -3,7 +3,7 @@
 > Let the person run any command or jump anywhere by typing, from a global shortcut, with commands in groups and their shortcuts shown.
 
 - Import: `import { CommandPalette } from '@caustic/react';`
-- Copy the source instead: `caustic add command-palette`
+- Copy the source instead: `npx @caustic/cli add command-palette`
 - Id: `command-palette`, category overlay
 - Roles: `overlay.modal`, also fits `input.pick`, `navigation.global`
 - Placement: overlay, page
@@ -66,5 +66,5 @@ Built from [combobox](combobox.md), [dialog](dialog.md), [kbd](kbd.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

@@ -3,7 +3,7 @@
 > Wrap a form control with its label, hint, error or success message, required mark and character count.
 
 - Import: `import { Field } from '@caustic/react';`
-- Copy the source instead: `caustic add field`
+- Copy the source instead: `npx @caustic/cli add field`
 - Id: `field`, category form
 - Roles: `layout.form`, also fits `feedback.inline`, `property.editor`
 - Placement: form, overlay, inspector, card
@@ -100,7 +100,7 @@ const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-cont
 </div>
 ```
 
-More examples: Sizes. Read them with `caustic show field --depth full`.
+More examples: Sizes. Read them with `npx @caustic/cli show field --depth full`.
 
 ## Related
 
@@ -108,5 +108,5 @@ Used by [combobox](combobox.md), [date-picker](date-picker.md), [input](input.md
 
 ## What to check
 
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

@@ -3,7 +3,7 @@
 > Edit a colour channel by channel in OKLCH, HSL or hex, each track painting the real range of its channel.
 
 - Import: `import { ChannelSlider } from '@caustic/react';`
-- Copy the source instead: `caustic add channel-slider`
+- Copy the source instead: `npx @caustic/cli add channel-slider`
 - Id: `channel-slider`, category inspector
 - Roles: `input.color`, `property.editor`
 - Placement: inspector, end, form
@@ -79,7 +79,7 @@ Hsl space:
 <div className="w-384"><ChannelSlider defaultSpace="hsl" defaultValue={{ l: 0.66, c: 0.17, h: 42 }} /></div>
 ```
 
-More examples: Hex space. Read them with `caustic show channel-slider --depth full`.
+More examples: Hex space. Read them with `npx @caustic/cli show channel-slider --depth full`.
 
 ## Related
 
@@ -89,5 +89,5 @@ Built from [input](input.md), [segmented-control](segmented-control.md), [slider
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

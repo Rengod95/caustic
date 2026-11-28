@@ -3,7 +3,7 @@
 > The box where a person writes to the agent: attachments inside the box above the text, attach, footer chips (model, effort) and send or stop.
 
 - Import: `import { Composer, ComposerChip, ComposerImage } from '@caustic/react';`
-- Copy the source instead: `caustic add composer`
+- Copy the source instead: `npx @caustic/cli add composer`
 - Id: `composer`, category agent
 - Roles: `agent.conversation`, `input.text`, also fits `action.primary`
 - Placement: end, transcript, overlay, stage
@@ -152,5 +152,5 @@ Built from [button](button.md), [icon-button](icon-button.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It owns its focus look: do not add a focus ring around it.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

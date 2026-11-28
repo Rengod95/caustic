@@ -3,7 +3,7 @@
 > One line of a paint or effect stack: a swatch or icon, a name and detail, an optional opacity field, show and remove.
 
 - Import: `import { StackRow } from '@caustic/react';`
-- Copy the source instead: `caustic add stack-row`
+- Copy the source instead: `npx @caustic/cli add stack-row`
 - Id: `stack-row`, category inspector
 - Roles: `collection.list`, `property.editor`
 - Placement: inspector, card
@@ -82,5 +82,5 @@ Used by [property-stack](property-stack.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

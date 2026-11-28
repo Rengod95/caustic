@@ -3,7 +3,7 @@
 > The result of a policy or lint check: counts of errors, warnings and passes, then one row per finding with its action.
 
 - Import: `import { PolicyFindings, PolicyFindingsSummary, PolicyFindingsList, PolicyFindingsItem } from '@caustic/react';`
-- Copy the source instead: `caustic add policy-findings`
+- Copy the source instead: `npx @caustic/cli add policy-findings`
 - Id: `policy-findings`, category inspector
 - Roles: `feedback.findings`, also fits `agent.suggestion`, `collection.list`, `feedback.inline`
 - Placement: end, page, card, transcript
@@ -123,5 +123,5 @@ Built from [chip](chip.md).
 
 - Place each part inside its parent: `PolicyFindingsSummary` in `PolicyFindings`, `PolicyFindingsList` in `PolicyFindings`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

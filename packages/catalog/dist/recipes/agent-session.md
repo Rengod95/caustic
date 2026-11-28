@@ -2,7 +2,7 @@
 
 > A coding or design session with an agent: past sessions, the live transcript and a review pane for what changed.
 
-Recipe id: `agent-session`. Get a prompt for it with `caustic prompt agent-session`.
+Recipe id: `agent-session`. Get a prompt for it with `npx @caustic/cli prompt agent-session`.
 
 ## Regions
 

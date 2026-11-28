@@ -3,7 +3,7 @@
 > Show who someone is with an identity colour and initials, or mark the agent with its spectrum core.
 
 - Import: `import { Avatar } from '@caustic/react';`
-- Copy the source instead: `caustic add avatar`
+- Copy the source instead: `npx @caustic/cli add avatar`
 - Id: `avatar`, category primitive
 - Roles: `display.identity`, also fits `agent.presence`, `display.status`
 - Placement: card, transcript, titlebar, inline, canvas
@@ -38,5 +38,5 @@ The default value is marked with *.
 
 ## What to check
 
-- Run `caustic check <file>` after you write the code and fix every error.
+- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
