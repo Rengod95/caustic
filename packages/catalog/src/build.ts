@@ -389,7 +389,8 @@ function readExportProps(program: ts.Program, ids: string[]): Map<string, Map<st
       const defaults = destructuringDefaults(decl, tc);
       const props: RawProp[] = [];
       for (const p of tc.getTypeOfSymbolAtLocation(param, decl).getProperties()) {
-        const type = tc.getNonNullableType(tc.getTypeOfSymbolAtLocation(p, decl));
+        const declared = tc.getTypeOfSymbolAtLocation(p, decl);
+        const type = tc.getNonNullableType(declared);
         const members = type.isUnion() ? type.types : [type];
         const strings = members.flatMap(m => (m.isStringLiteral() ? [m.value] : []));
         const signature = type.getCallSignatures()[0];
@@ -399,7 +400,8 @@ function readExportProps(program: ts.Program, ids: string[]): Map<string, Map<st
         props.push({
           name: p.name,
           // A prop the component declares keeps the type as written (ReactNode, not its expansion); HTML props use the checker.
-          type: (html ? undefined : declaredTypeText(p)) ?? text(type),
+          // An alias keeps its name here: removing null and undefined from the alias would expand it into its members.
+          type: (html ? undefined : declaredTypeText(p)) ?? (declared.aliasSymbol ? text(declared).replace(/\s*\|\s*undefined$/, '') : text(type)),
           required: !(p.flags & ts.SymbolFlags.Optional),
           doc: ts.displayPartsToString(p.getDocumentationComment(tc)).trim(),
           deprecated: p.getJsDocTags(tc).some(tag => tag.name === 'deprecated'),
