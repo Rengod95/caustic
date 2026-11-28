@@ -39,9 +39,9 @@
 
 ### 2단계: 남은 컴포넌트에 원칙 적용
 
-- tone 정리: 상태 컴포넌트(alert, toast, badge, progress, empty-state 등)만 남기고 약 45개에서 지운다. 행 단위 상태는 행 prop으로 옮긴다.
-- mono 정리: 코드가 아닌 19곳을 부모 글꼴로 바꾼다.
-- shadow 정리: 떠 있지 않은 컴포넌트에서 shadow prop을 지운다.
+- tone 정리(11-28 결정): 디자인 편집, 캔버스, 목록과 내비게이션, 입력칸, 그리고 calendar, popover, context-analytics에서 지운다. 행 단위 상태는 행 prop으로 옮긴다. 컨트롤(button, icon-button, chip, checkbox, switch, slider, radio-group, segmented-control, toggle-group)과 loading-indicator, agent-request, avatar, kbd는 tone을 남긴다.
+- mono 정리: 코드가 아닌 곳의 `font-mono`(고정폭 글꼴 패밀리)를 부모 글꼴로 바꾼다. 숫자 자리를 맞추려고 쓴 곳은 `tabular-nums`로 바꾼다.
+- shadow 정리(11-28 결정): 카드류와 surface류(card, well-card, choice-tiles, theme-gallery, property-stack, stack-row, calendar, agent-request, accordion)는 shadow prop을 남긴다. 컨트롤과 편집기, 캔버스 표식에서만 지운다.
 - 남은 검토 항목을 마무리한다: accordion, screen-header, settings-list와 list-navigation 이름, number-stepper의 reserved와 mixed, paint-well과 color-well의 tone, radius, shadow.
 - 끝 상태: 모든 컴포넌트가 PRINCIPLES.md 점검표를 통과한다. 점검표는 grep으로 확인할 수 있는 항목(tone, font-mono, shadow)을 스크립트로 만든다.
 
