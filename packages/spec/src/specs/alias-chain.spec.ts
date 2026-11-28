@@ -11,7 +11,7 @@ export default defineSpec({
   slots: [
     { name: 'root', el: 'ol', role: 'list', description: 'The chain. Flex, wrapping, centered, fixed 6px gap between segments and wrapped lines. Needs an accessible name (aria-label, for example "Alias chain for button/bg").' },
     { name: 'item', el: 'li', parent: 'root', description: 'One name with the arrow that leads into it (the first has none), so a wrapped line starts with its arrow: inline-flex, centered, same gap as the chain.' },
-    { name: 'name', el: 'span', parent: 'item', description: 'The chip: a Badge in its mono form (sunken well, 1px border edge, mono text, sm radius). Its height and type follow size.' },
+    { name: 'name', el: 'span', parent: 'item', description: 'The chip: a Badge in its mono form (sunken well, 1px border edge, mono text, sm radius). Its height and type follow size, and its inline padding is symmetric and the same as the Badge chip at that size (6 / 8 / 10 / 12; height 20 / 24 / 28 / 32), because the chip carries no icon.' },
     { name: 'arrow', el: 'span', parent: 'item', description: 'Connector before a chip (not the first), inside its list item: the ArrowRight icon, 12px (14 at md, 16 at lg), text.tertiary, centred on the chip. Decorative (aria-hidden).' },
     { name: 'resolved', el: 'li', parent: 'root', description: 'The last chip, the primitive the chain resolves to: the same Badge with medium weight and a border.strong edge. aria-current="true".' },
   ],

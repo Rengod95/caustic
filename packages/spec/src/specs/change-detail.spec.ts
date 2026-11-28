@@ -10,7 +10,7 @@ export default defineSpec({
   role: 'list',
   slots: [
     { name: 'root', el: 'ul', role: 'list', description: 'The changes. Needs an accessible name (aria-label, for example "Changes in this revision").' },
-    { name: 'item', el: 'li', parent: 'root', description: 'One change. Grid of auto / 1fr, 4px row gap and 8px column gap, 8px block padding, 1px subtle top border (not on the first row). aria-label states the whole change ("Modified Pro fill, from 2B1D14 to accent/solid").' },
+    { name: 'item', el: 'li', parent: 'root', description: 'One change. Grid of auto / 1fr, 6px row gap (the gap above the values line) and 8px column gap, 8px block padding, 1px subtle top border (not on the first row). aria-label states the whole change ("Modified Pro fill, from 2B1D14 to accent/solid").' },
     { name: 'kind', el: 'span', parent: 'item', description: 'Change tag: "MOD", "ADD" or "DEL". 18px, a fixed 40px wide (the label centres, so every path starts on the same line), xs radius, micro text (11px semibold), the status wash with its 1px status edge and status text (round 4, owner 2026-11-28: colours were washed out), aligned to the start.' },
     { name: 'path', el: 'span', parent: 'item', description: 'Where: "Pro › fill", "Cards › radius", "Pro › Badge". Mono, primary text.' },
     { name: 'values', el: 'span', parent: 'item', description: 'Second line (second column): flex, wrapping, centered, 6px gap, mono. Holds the old value, the arrow and the new value.' },
@@ -38,7 +38,7 @@ export default defineSpec({
     toSwatch: { type: 'ReactNode', description: 'ChangeDetailItem prop. Swatch element before the new value.' },
   },
   styles: [
-    { slot: 'item', expect: { padY: 8, gap: 4 }, note: 'Column gap is 8px; 1px border.subtle on the top edge except the first row.' },
+    { slot: 'item', expect: { padY: 8, gap: 6 }, note: 'Column gap is 8px; 1px border.subtle on the top edge except the first row.' },
     { slot: 'kind', expect: { bg: 'info-wash', fg: 'info.text', radius: 'xs', height: 'control-compact-xs', padX: 6, text: 'caption' }, note: 'Fixed width 40px: the tag column is even, the paths start on one line. The soft tag also draws its 1px status edge (info-edge, success-edge, danger-edge).' },
     { slot: 'kind', when: { kind: 'add' }, expect: { bg: 'success-wash', fg: 'success.text' } },
     { slot: 'kind', when: { kind: 'del' }, expect: { bg: 'danger-wash', fg: 'danger.text' } },

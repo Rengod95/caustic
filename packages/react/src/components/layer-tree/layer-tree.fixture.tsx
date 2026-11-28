@@ -35,7 +35,7 @@ export default defineFixture({
     // Item-level state props apply to the first row; the last row is hidden and locked.
     const { selected, secondary, invisible, locked, component, drop, ...rest } = props as Partial<LayerTreeProps> & StateProps;
     return (
-      <LayerTree {...labels} aria-label="Layers" defaultValue={['price', 'button-primary']} dragLabel="Badge" dragIcon={<Component />} {...rest}>
+      <LayerTree {...labels} aria-label="Layers" defaultValue={['price', 'button-primary']} dragIcon={<Component />} style={rest.dragLabel != null ? ghostAt : undefined} {...rest}>
         <LayerTreeItem itemId="frame" depth={0} icon={<Frame />} label="Pricing / Desktop" expandable open selected={selected} secondary={secondary} invisible={invisible} locked={locked} component={component} drop={drop} />
         <LayerTreeItem itemId="cards" depth={1} icon={<Rows3 />} label="Cards" expandable open caption="auto, 12" />
         <LayerTreeItem itemId="starter" depth={2} icon={<Square />} label="Starter" expandable />

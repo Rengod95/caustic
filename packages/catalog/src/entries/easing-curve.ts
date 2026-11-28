@@ -2,7 +2,7 @@ import { defineEntry } from '../schema.ts';
 
 export default defineEntry({
   id: 'easing-curve',
-  intent: 'Edit a cubic-bezier easing by dragging handles on a graph, with the duration in one field below it.',
+  intent: 'Edit a cubic-bezier easing by dragging handles on a graph, with the four cubic-bezier control point fields and the duration below it.',
   roles: ['property.editor'],
   alsoFits: ['display.data', 'input.number'],
   placement: ['inspector', 'overlay', 'end'],

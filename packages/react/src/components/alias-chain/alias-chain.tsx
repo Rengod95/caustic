@@ -4,7 +4,7 @@ import { cn } from '../../lib/cn.ts';
 import type { Gap2 } from '../../lib/common-props.ts';
 import { ArrowRight } from '../../icons/index.ts';
 import { Badge } from '../badge/badge.tsx';
-import { aliasChainArrowVariants, aliasChainItemVariants, aliasChainResolvedClass, aliasChainVariants } from './alias-chain.variants.ts';
+import { aliasChainArrowVariants, aliasChainChipPadding, aliasChainItemVariants, aliasChainResolvedClass, aliasChainVariants } from './alias-chain.variants.ts';
 
 export interface AliasChainProps extends Omit<ComponentProps<'ol'>, 'children'> {
   /** Names from the starting token to the resolved one (at least one). */
@@ -29,7 +29,7 @@ export function AliasChain({ items, size = 'md', gap, className, ...props }: Ali
         return (
           <li key={`${i}:${name}`} data-slot={last ? 'alias-chain-resolved' : 'alias-chain-item'} aria-current={last ? 'true' : undefined} className={aliasChainItemVariants({ gap })}>
             {i === 0 ? null : <span data-slot="alias-chain-arrow" aria-hidden className={aliasChainArrowVariants()}><ArrowRight size={ARROW_PX[size]} /></span>}
-            <Badge mono size={size} data-slot="alias-chain-name" className={last ? aliasChainResolvedClass : undefined}>{name}</Badge>
+            <Badge mono size={size} data-slot="alias-chain-name" className={cn(aliasChainChipPadding[size], last && aliasChainResolvedClass)}>{name}</Badge>
           </li>
         );
       })}

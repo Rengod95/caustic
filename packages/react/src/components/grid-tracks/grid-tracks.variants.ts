@@ -1,18 +1,43 @@
 import { cva } from 'class-variance-authority';
 
 // Disabled is a colour, not opacity: the fields and buttons draw their own disabled colours; the quiet labels take disabled text.
-export const gridTracksVariants = cva('group/grid-tracks grid gap-12 font-ui');
+export const gridTracksVariants = cva('group/grid-tracks grid font-ui', {
+  variants: { size: { xs: 'gap-8', sm: 'gap-8', md: 'gap-12', lg: 'gap-12' } },
+  defaultVariants: { size: 'md' },
+});
+
+/** The rows' stack: the gap between rows steps with the size (2 / 4 / 4 / 6). */
+export const gridTracksList = cva('grid', {
+  variants: { size: { xs: 'gap-2', sm: 'gap-4', md: 'gap-4', lg: 'gap-6' } },
+  defaultVariants: { size: 'md' },
+});
 
 export const gridTracksHeading = cva('text-caption font-semibold text-text-tertiary group-aria-disabled/grid-tracks:text-text-disabled');
 
-/** One track row: as tall as the NumberField beside the switch (32px); lg rows are 40px. */
-export const gridTracksRow = cva('animate-rise flex items-center gap-6', {
-  variants: { size: { xs: 'h-control-lg', sm: 'h-control-lg', md: 'h-control-lg', lg: 'h-control-xl' } },
+/** One track row: as tall as the field and the unit switch beside it (xs 24, sm 28, md 32, lg 40); the gap between its parts steps 4 / 4 / 6 / 8. */
+export const gridTracksRow = cva('animate-rise flex items-center', {
+  variants: { size: { xs: 'h-control-sm gap-4', sm: 'h-control-md gap-4', md: 'h-control-lg gap-6', lg: 'h-control-xl gap-6' } },
   defaultVariants: { size: 'md' },
 });
 
 // Left-aligned in its 16px column (owner 2026-10-27: keep the numbers flush left, not centred), inherits the font (no mono), tabular so 1 and 10 share a start.
-export const gridTracksIndex = cva('w-16 shrink-0 text-left text-caption tabular-nums text-text-tertiary group-aria-disabled/grid-tracks:text-text-disabled');
+export const gridTracksIndex = cva('shrink-0 text-left tabular-nums text-text-tertiary group-aria-disabled/grid-tracks:text-text-disabled', {
+  variants: { size: { xs: 'w-12 text-caption', sm: 'w-14 text-caption', md: 'w-16 text-caption', lg: 'w-14 text-small' } },
+  defaultVariants: { size: 'md' },
+});
+
+/**
+ * The size field (a NumberField): the same height as the row, so it is a compact inspector field (24 / 28 / 32 / 40), with the
+ * inset (6 / 8 / 10 / 12) and the type (caption / small / body / prose) of its size. The overrides sit on the field box and its input.
+ */
+export const gridTracksFieldBox = cva('', {
+  variants: { size: { xs: 'h-control-sm px-6 rounded-sm', sm: 'h-control-md px-8 rounded-sm', md: 'h-control-lg px-10 rounded-sm', lg: 'h-control-xl px-10 rounded-md' } },
+  defaultVariants: { size: 'md' },
+});
+export const gridTracksFieldInput = cva('', {
+  variants: { size: { xs: 'text-caption!', sm: 'text-small!', md: 'text-body!', lg: 'text-prose!' } },
+  defaultVariants: { size: 'md' },
+});
 
 // A 32px track (md) so the switch lines up with the NumberField beside it; item radius = track radius - 2px inset (P5).
 // The three units share one column width (owner 2026-10-27): equal grid columns, at least the item minimum below, so
@@ -41,10 +66,10 @@ export const gridTracksUnitItem = cva(
   {
     variants: {
       size: {
-        xs: 'h-control-xs min-w-28 rounded-xs text-caption font-semibold',
+        xs: 'h-control-xs min-w-28 rounded-xs px-6 text-caption font-semibold',
         sm: 'h-control-sm min-w-32 rounded-sm text-caption',
-        md: 'h-control-md min-w-40 rounded-sm text-caption',
-        lg: 'h-control-lg min-w-48 rounded-sm px-10 text-small font-medium',
+        md: 'h-control-md min-w-40 rounded-sm text-small',
+        lg: 'h-control-lg min-w-32 rounded-sm px-6 text-body',
       },
     },
     defaultVariants: { size: 'md' },

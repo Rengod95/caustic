@@ -23,6 +23,11 @@ export const easingCurveHandleVariants = cva(
   'cursor-grab fill-control-thumb stroke-surface-inverse outline-none focus-visible:stroke-focus-ring focus-visible:shadow-focus active:cursor-grabbing aria-disabled:cursor-default',
 );
 
+/** The four control point fields (x1, y1, x2, y2) in one row under the graph: equal columns, 6px apart. The scrub label is the point's name. */
+export const easingCurveBezierVariants = cva('grid grid-cols-4 gap-6');
+export const easingCurveBezierFieldVariants = cva('w-full gap-2 px-6');
+export const easingCurveBezierInputVariants = cva('text-small');
+
 /** The duration field takes the full width under the graph. */
 export const easingCurveFieldVariants = cva('flex min-w-0');
 
