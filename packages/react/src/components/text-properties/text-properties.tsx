@@ -90,11 +90,11 @@ export interface TextPropertiesProps extends Omit<ComponentProps<'div'>, 'defaul
   /** Fields whose selection values differ; each shows labels.mixed instead of a value. */
   mixed?: Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>> | undefined;
   /** Fields being written or held by another window. */
-  reserved?: Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>> | undefined;
+  readOnly?: Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>> | undefined;
   /** Every text and accessible name; no English default. */
   labels: TextPropertiesLabels;
   onValueChange?: ((value: TextPropertiesValue) => void) | undefined;
-  /** The weight select was pressed (not raised while weight is reserved). */
+  /** The weight select was pressed (not raised while weight is readOnly). */
   onWeightClick?: (() => void) | undefined;
   onDetailsClick?: (() => void) | undefined;
   /** A numeric field text changed. */
@@ -131,11 +131,11 @@ const valignIcons = { top: <ArrowUpToLine />, middle: <FoldVertical />, bottom: 
 
 const flagged = (flags: boolean | TextPropertiesFieldFlags | undefined, field: TextPropertiesField) => flags === true || (typeof flags === 'object' && flags[field] === true);
 /** Attributes of a control whose field is being written elsewhere. */
-const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-reserved': true } as const;
+const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } as const;
 
 /** The text section of the inspector: weight, size, spacing, alignment, resize, case and Details. */
 export function TextProperties({
-  value, defaultValue = DEFAULT_TEXT, styleRuns = 1, noticeStatus = 'warning', disabled = false, commitMode = 'live', mixed, reserved, labels,
+  value, defaultValue = DEFAULT_TEXT, styleRuns = 1, noticeStatus = 'warning', disabled = false, commitMode = 'live', mixed, readOnly, labels,
   onValueChange, onWeightClick, onDetailsClick, onDraftChange, onPreviewChange, invalid, describedBy, limits, units, clearable, weightOptions, showDetails = true, onFieldFocus, onFieldBlur, onFieldCommit, variant, radius, size, className, children, ...props
 }: TextPropertiesProps) {
   const contract = useFieldContract<TextPropertiesChange, TextPropertiesField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
@@ -144,15 +144,15 @@ export function TextProperties({
   const [previewing, setPreviewing] = useState<TextPropertiesValue | null>(null);
   const shown = previewing ?? v;
   const patch = (p: Partial<TextPropertiesValue>) => setV({ ...v, ...p });
-  const isReserved = (f: TextPropertiesField) => flagged(reserved, f);
+  const isReadOnly = (f: TextPropertiesField) => flagged(readOnly, f);
   const isMixed = (f: TextPropertiesField) => flagged(mixed, f);
   const isDisabled = (f: TextPropertiesField) => flagged(disabled, f);
   /** The slot wrapper of a field being written elsewhere carries the busy state as well. */
-  const wrap = (f: TextPropertiesField) => ({ ...contract.wrapAttrs(f), ...(isReserved(f) ? { 'aria-busy': true as const, 'data-reserved': true as const } : {}) });
-  const guard = (f: 'align' | 'valign' | 'resize' | 'case', set: (next: string) => void) => (next: string) => { if (!isReserved(f)) contract.commit(f, { field: f, value: next }, () => set(next)); };
+  const wrap = (f: TextPropertiesField) => ({ ...contract.wrapAttrs(f), ...(isReadOnly(f) ? { 'aria-busy': true as const, 'data-readonly': true as const } : {}) });
+  const guard = (f: 'align' | 'valign' | 'resize' | 'case', set: (next: string) => void) => (next: string) => { if (!isReadOnly(f)) contract.commit(f, { field: f, value: next }, () => set(next)); };
   /** Attributes and focus reporting of a discrete control. */
-  const disc = (f: TextPropertiesField) => ({ ...contract.attrs(f), onFocus: () => { if (!isReserved(f) && !isDisabled(f)) contract.focus(f); }, onBlur: () => { if (!isReserved(f) && !isDisabled(f)) contract.blur(f); } });
-  /** The props every numeric field shares: value model, mixed, reserved and the draft report. */
+  const disc = (f: TextPropertiesField) => ({ ...contract.attrs(f), onFocus: () => { if (!isReadOnly(f) && !isDisabled(f)) contract.focus(f); }, onBlur: () => { if (!isReadOnly(f) && !isDisabled(f)) contract.blur(f); } });
+  /** The props every numeric field shares: value model, mixed, readOnly and the draft report. */
   const field = (name: TextPropertiesDraftField) => {
     const auto = name !== 'size' && shown[name] === null;
     const canClear = name !== 'size' && clearable?.[name] === true;
@@ -161,13 +161,13 @@ export function TextProperties({
     value: isMixed(name) || auto ? null : (shown[name] ?? null),
     placeholder: isMixed(name) ? labels.mixed : (labels.auto ?? labels.mixed),
     disabled: isDisabled(name),
-    readOnly: isReserved(name),
+    readOnly: isReadOnly(name),
     commitMode,
     ...(name === 'size' ? { min: 1 } : {}),
     ...limits?.[name],
-    ...contract.inputProps(name, isReserved(name) || isDisabled(name)),
+    ...contract.inputProps(name, isReadOnly(name) || isDisabled(name)),
     onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) blank(); },
-    onBlur: () => { blank(); if (!isReserved(name) && !isDisabled(name)) contract.blur(name); },
+    onBlur: () => { blank(); if (!isReadOnly(name) && !isDisabled(name)) contract.blur(name); },
     onValueChange: (n: number) => { contract.commit(name, { field: name, value: n }, () => patch({ [name]: n })); },
     onDraftChange: (d: NumberFieldDraft) => { typed.current[name] = d.text.trim(); contract.draft(name, d); onDraftChange?.({ ...d, field: name }); },
     onPreviewChange: (n: number | null) => { const next = n === null ? null : { ...v, [name]: n }; setPreviewing(next); onPreviewChange?.(next); },
@@ -183,18 +183,18 @@ export function TextProperties({
           <Select
             data-slot="text-properties-weight" aria-label={labels.weight} disabled={isDisabled('weight')} data-mixed={weightMixed || undefined}
             value={weightMixed ? '' : v.weight} placeholder={labels.mixed}
-            onValueChange={next => { if (!isReserved('weight')) contract.commit('weight', { field: 'weight', value: next }, () => patch({ weight: next })); }}
+            onValueChange={next => { if (!isReadOnly('weight')) contract.commit('weight', { field: 'weight', value: next }, () => patch({ weight: next })); }}
             {...disc('weight')}
-            {...(isReserved('weight') ? busy : {})}
+            {...(isReadOnly('weight') ? busy : {})}
           >
             {weightOptions.map(option => <SelectOption key={option.value} value={option.value}>{option.label}</SelectOption>)}
           </Select>
         ) : (
           <PickerTrigger
             variant="soft" trailing={<PickerTriggerChevron kind="dropdown" />} data-slot="text-properties-weight" aria-label={labels.weight} disabled={isDisabled('weight')} data-mixed={weightMixed || undefined}
-            onClick={() => { if (!isReserved('weight')) onWeightClick?.(); }}
+            onClick={() => { if (!isReadOnly('weight')) onWeightClick?.(); }}
             {...contract.attrs('weight')}
-            {...(isReserved('weight') ? busy : {})}
+            {...(isReadOnly('weight') ? busy : {})}
           >
             {weightMixed ? labels.mixed : v.weight}
           </PickerTrigger>
@@ -216,7 +216,7 @@ export function TextProperties({
           data-slot="text-properties-align" size="xs" aria-label={labels.alignGroup} disabled={isDisabled('align')}
           value={isMixed('align') ? '' : v.align} onValueChange={guard('align', align => patch({ align: align as TextAlign }))}
           {...disc('align')}
-          {...(isReserved('align') ? busy : {})}
+          {...(isReadOnly('align') ? busy : {})}
         >
           {ALIGNS.map(a => <SegmentedControlItem key={a} value={a} aria-label={labels.align[a]} icon={alignIcons[a]} />)}
         </SegmentedControl>
@@ -224,7 +224,7 @@ export function TextProperties({
           data-slot="text-properties-valign" size="xs" aria-label={labels.valignGroup} disabled={isDisabled('valign')}
           value={isMixed('valign') ? '' : v.valign} onValueChange={guard('valign', valign => patch({ valign: valign as TextVAlign }))}
           {...disc('valign')}
-          {...(isReserved('valign') ? busy : {})}
+          {...(isReadOnly('valign') ? busy : {})}
         >
           {VALIGNS.map(a => <SegmentedControlItem key={a} value={a} aria-label={labels.valign[a]} icon={valignIcons[a]} />)}
         </SegmentedControl>
@@ -234,7 +234,7 @@ export function TextProperties({
           data-slot="text-properties-resize" size="xs" aria-label={labels.resizeGroup} disabled={isDisabled('resize')}
           value={isMixed('resize') ? '' : v.resize} onValueChange={guard('resize', resize => patch({ resize: resize as TextResize }))}
           {...disc('resize')}
-          {...(isReserved('resize') ? busy : {})}
+          {...(isReadOnly('resize') ? busy : {})}
         >
           {RESIZES.map(r => <SegmentedControlItem key={r} value={r}>{labels.resize[r]}</SegmentedControlItem>)}
         </SegmentedControl>
@@ -244,7 +244,7 @@ export function TextProperties({
           data-slot="text-properties-case" size="xs" aria-label={labels.caseGroup} disabled={isDisabled('case')}
           value={isMixed('case') ? '' : v.case} onValueChange={guard('case', c => patch({ case: c as TextCase }))}
           {...disc('case')}
-          {...(isReserved('case') ? busy : {})}
+          {...(isReadOnly('case') ? busy : {})}
         >
           {CASES.map(c => <SegmentedControlItem key={c} value={c} aria-label={labels.case[c]}>{labels.caseSamples[c]}</SegmentedControlItem>)}
         </SegmentedControl>
@@ -254,8 +254,8 @@ export function TextProperties({
         <div data-slot="text-properties-italic-row" className={textPropertiesRowVariants()}>
           <Button
             data-slot="text-properties-italic" variant="outline" size="xs" aria-pressed={isMixed('italic') ? 'mixed' : v.italic} disabled={isDisabled('italic')}
-            onClick={() => { if (!isReserved('italic')) contract.commit('italic', { field: 'italic', value: !v.italic }, () => patch({ italic: !v.italic })); }}
-            {...disc('italic')} {...(isReserved('italic') ? busy : {})}
+            onClick={() => { if (!isReadOnly('italic')) contract.commit('italic', { field: 'italic', value: !v.italic }, () => patch({ italic: !v.italic })); }}
+            {...disc('italic')} {...(isReadOnly('italic') ? busy : {})}
           >
             {labels.italic}
           </Button>

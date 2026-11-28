@@ -19,7 +19,7 @@ export interface AliasChainProps extends Omit<ComponentProps<'ol'>, 'children'> 
 
 const ARROW_PX = { xs: 12, sm: 12, md: 14, lg: 16 } as const;
 
-/** Shows how a token resolves: the names it passes through as token chips (the mono Badge) joined by an arrow,
+/** Shows how a token resolves: the names it passes through as token chips (the token Badge) joined by an arrow,
  *  ending on the primitive (a stronger edge, medium weight). Read-only. */
 export function AliasChain({ items, size = 'md', gap, className, ...props }: AliasChainProps) {
   return (
@@ -29,7 +29,7 @@ export function AliasChain({ items, size = 'md', gap, className, ...props }: Ali
         return (
           <li key={`${i}:${name}`} data-slot={last ? 'alias-chain-resolved' : 'alias-chain-item'} aria-current={last ? 'true' : undefined} className={aliasChainItemVariants({ gap })}>
             {i === 0 ? null : <span data-slot="alias-chain-arrow" aria-hidden className={aliasChainArrowVariants()}><ArrowRight size={ARROW_PX[size]} /></span>}
-            <Badge mono size={size} data-slot="alias-chain-name" className={cn(aliasChainChipPadding[size], last && aliasChainResolvedClass)}>{name}</Badge>
+            <Badge token size={size} data-slot="alias-chain-name" className={cn(aliasChainChipPadding[size], last && aliasChainResolvedClass)}>{name}</Badge>
           </li>
         );
       })}

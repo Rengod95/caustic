@@ -5,7 +5,7 @@ import type { Radius, Size, Tone, Variant } from '../../lib/common-props.ts';
 import { DotOrb } from '../../icons/dot-orb.tsx';
 import { categoryKey, categoryTagClass, type CategoryIndex, type CategoryKind } from '../../lib/category.ts';
 import {
-  badgeCategoryMonoClass, badgeIconVariants, badgeLeadVariants, badgeMonoLabelClass, badgeMonoVariants, badgeSwatchVariants, badgeVariants,
+  badgeCategoryTokenClass, badgeIconVariants, badgeLeadVariants, badgeTokenLabelClass, badgeTokenVariants, badgeSwatchVariants, badgeVariants,
 } from './badge.variants.ts';
 
 export interface BadgeProps extends ComponentProps<'span'> {
@@ -19,14 +19,14 @@ export interface BadgeProps extends ComponentProps<'span'> {
   radius?: Radius;
   /** Height and type: xs 18, sm 20 (default), md 24, lg 28. */
   size?: Exclude<Size, 'xl'>;
-  /** Leading icon (with mono: the token kind icon, 12px tertiary). */
+  /** Leading icon (with token: the token kind icon, 12px tertiary). */
   icon?: ReactNode;
   /** Leading status mark: a 1.5px ring in the tone colour (the on colour on a solid badge). Never a solid disc. */
   dot?: boolean;
   /** Leading colour square: a CSS colour string, or an element rendered inside it. Ringed in border. */
   swatch?: ReactNode;
   /** Token name form: the label sits on the sunken well (or the tone wash) with an edge; the label truncates from the start. */
-  mono?: boolean;
+  token?: boolean;
   /** Leading grade ("AA"): the tone solid with its on colour, inverted on a solid badge. Gives the contrast shape. */
   lead?: ReactNode;
   /** Label or count. */
@@ -35,40 +35,40 @@ export interface BadgeProps extends ComponentProps<'span'> {
 
 const present = (n: ReactNode) => n != null && n !== false;
 
-/** Small read-only status or count label, token name (mono, swatch) or graded result (lead). Use Chip for removable tokens and Kbd for keys. */
+/** Small read-only status or count label, token name (token, swatch) or graded result (lead). Use Chip for removable tokens and Kbd for keys. */
 export function Badge({
-  tone: toneProp, variant: variantProp, radius: radiusProp, category, size, icon, dot = false, swatch, mono = false, lead, className, children, ...props
+  tone: toneProp, variant: variantProp, radius: radiusProp, category, size, icon, dot = false, swatch, token = false, lead, className, children, ...props
 }: BadgeProps) {
   const tone: Tone | 'category' = toneProp ?? 'neutral';
   const variant: Variant = variantProp ?? 'soft';
   const sz = size ?? 'xs';
   const hasLead = present(lead);
-  // The mono and lead forms keep their own sm corner unless a radius is given.
-  const radius: Radius | undefined = radiusProp ?? (mono || hasLead ? 'sm' : undefined);
+  // The token and lead forms keep their own sm corner unless a radius is given.
+  const radius: Radius | undefined = radiusProp ?? (token || hasLead ? 'sm' : undefined);
   // Category: the hue of the index or kind (blue when unset). block is the neutral kind, so it takes the neutral classes.
   const key = tone === 'category' ? categoryKey(category) : undefined;
-  const hueClass = key !== undefined && key !== 'block' ? (mono ? badgeCategoryMonoClass[key] : categoryTagClass(variant, key)) : '';
+  const hueClass = key !== undefined && key !== 'block' ? (token ? badgeCategoryTokenClass[key] : categoryTagClass(variant, key)) : '';
   const colour: Tone | 'category' = tone === 'category' && hueClass === '' ? 'neutral' : tone;
-  const root = mono
-    ? badgeMonoVariants({ tone: colour, variant, radius: radius ?? 'sm', size: sz })
+  const root = token
+    ? badgeTokenVariants({ tone: colour, variant, radius: radius ?? 'sm', size: sz })
     : badgeVariants({ tone: colour, variant, radius, size: sz, lead: hasLead });
   const color = typeof swatch === 'string' ? swatch : undefined;
   return (
-    <span data-slot="badge" data-tone={tone} data-category={key} data-variant={variant} data-mono={mono || undefined} className={cn(root, hueClass, className)} {...props}>
+    <span data-slot="badge" data-tone={tone} data-category={key} data-variant={variant} data-token={token || undefined} className={cn(root, hueClass, className)} {...props}>
       {present(swatch) ? (
         <span data-slot="badge-swatch" aria-hidden className={badgeSwatchVariants({ size: sz })} style={color ? ({ '--swatch': color } as CSSProperties) : undefined}>
           {color ? null : swatch}
         </span>
       ) : null}
-      {icon ? <span data-slot="badge-icon" aria-hidden className={badgeIconVariants({ size: sz, mono })}>{icon}</span> : null}
+      {icon ? <span data-slot="badge-icon" aria-hidden className={badgeIconVariants({ size: sz, token })}>{icon}</span> : null}
       {/* The status mark is the still DotOrb in the badge text colour, so it follows tone and variant. */}
       {dot ? <span data-slot="badge-dot" aria-hidden className="inline-flex size-icon-xs shrink-0 items-center justify-center"><DotOrb state="listening" tone="current" kind="mark" size={12} live={false} /></span> : null}
       {/* The lead pill is neutral for a category badge: the grade reads as ink, and the hue stays on the root. */}
       {hasLead ? <span data-slot="badge-lead" className={badgeLeadVariants({ tone: tone === 'category' ? 'neutral' : tone, on: variant, size: sz })}>{lead}</span> : null}
-      {mono && present(children) ? (
+      {token && present(children) ? (
         // A long path truncates from the front so the useful end (".solid") stays visible: the label runs rtl (ellipsis at
         // the start) and the text sits in an ltr isolate so the dots keep their order. title carries the full path.
-        <span data-slot="badge-label" title={typeof children === 'string' ? children : undefined} className={badgeMonoLabelClass}>
+        <span data-slot="badge-label" title={typeof children === 'string' ? children : undefined} className={badgeTokenLabelClass}>
           <bdi dir="ltr">{children}</bdi>
         </span>
       ) : hasLead && present(children) ? (

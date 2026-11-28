@@ -5,8 +5,8 @@ import type { CategoryHue } from '../../lib/category.ts';
 // Badge (2.0). tone is the colour family, variant the emphasis. Neutral is ink: its solid is surface-inverse with
 // text-inverse, its soft is fill-pressed with text-secondary. A status tone takes its own wash (soft), solid, edge
 // (outline) and text. Colour is set per tone and variant in compounds, so no two colour classes meet on one element.
-// tone category has no compounds of its own: Badge adds the category classes (categoryTagClass, or the mono slots of
-// badgeCategoryMonoClass) after these, so the neutral and status compounds never apply to a category badge.
+// tone category has no compounds of its own: Badge adds the category classes (categoryTagClass, or the token slots of
+// badgeCategoryTokenClass) after these, so the neutral and status compounds never apply to a category badge.
 // radius: full (pill) by default; xs is the square tag. size is the tag scale shared with Chip: height 20 / 24 / 28 / 32,
 // text caption / small / body / body, padding 6 / 8 / 10 / 12, icon 12 / 12 / 14 / 16. Default xs (a badge sits beside text).
 // lead adds its padding in compounds, so ps/pe never stack with px.
@@ -65,41 +65,41 @@ export const badgeVariants = cva(
 
 export type BadgeVariantProps = VariantProps<typeof badgeVariants>;
 
-/** Leading icon: 12px (14px at lg). In the mono form it is the token kind icon: 12px at every size, text.tertiary. */
+/** Leading icon: 12px (14px at lg). In the token form it is the token kind icon: 12px at every size, text.tertiary. */
 export const badgeIconVariants = cva('inline-flex shrink-0 items-center justify-center [&_svg]:size-full', {
   variants: {
     size: { xs: 'size-icon-xs', sm: 'size-icon-xs', md: 'size-icon-sm', lg: 'size-icon-md' },
-    mono: { false: '', true: 'text-text-tertiary' },
+    token: { false: '', true: 'text-text-tertiary' },
   },
-  compoundVariants: [{ mono: true, size: ['md', 'lg'], className: 'size-icon-xs' }],
-  defaultVariants: { size: 'xs', mono: false },
+  compoundVariants: [{ token: true, size: ['md', 'lg'], className: 'size-icon-xs' }],
+  defaultVariants: { size: 'xs', token: false },
 });
 
 // The token form's soft already draws its tone edge, so subtle is the same face.
-const MONO_SOFT = 'bg-(--tone-fill) text-text shadow-[inset_0_0_0_1px_var(--tone-edge)]';
+const MONO_SOFT = 'bg-(--tone-fill) text-text shadow-[inset_0_0_0_1px_var(--chip-edge)]';
 
 /**
- * The token name form (the mono prop): names a design token. The root is the token name in the UI font, with the sm corner
+ * The token name form (the token prop): names a design token. The root is the token name in the UI font, with the sm corner
  * (Badge passes it unless a radius is given), 4px start / 8px end padding at md. tone sets the --tone-* slots: neutral is
  * the sunken well with the border edge; each status tone takes its wash and its edge (neutral solid = ink).
  * variant: soft = fill + edge (default); subtle = the same as soft (the edge is already drawn); outline = edge only; solid = tone solid with on text; ghost = text only.
  */
-export const badgeMonoVariants = cva(
+export const badgeTokenVariants = cva(
   'inline-flex shrink-0 items-center gap-6 whitespace-nowrap',
   {
     variants: {
       tone: {
-        neutral: '[--tone-fill:var(--cs-color-bg-sunken)] [--tone-edge:var(--cs-color-border)] [--tone-solid:var(--cs-color-surface-inverse)] [--tone-on:var(--cs-color-text-inverse)]',
-        success: '[--tone-fill:var(--cs-color-success-wash)] [--tone-edge:var(--cs-color-success-edge)] [--tone-solid:var(--cs-color-success-solid)] [--tone-on:var(--cs-color-success-on)]',
-        warning: '[--tone-fill:var(--cs-color-warning-wash)] [--tone-edge:var(--cs-color-warning-edge)] [--tone-solid:var(--cs-color-warning-solid)] [--tone-on:var(--cs-color-warning-on)]',
-        danger: '[--tone-fill:var(--cs-color-danger-wash)] [--tone-edge:var(--cs-color-danger-edge)] [--tone-solid:var(--cs-color-danger-solid)] [--tone-on:var(--cs-color-danger-on)]',
-        info: '[--tone-fill:var(--cs-color-info-wash)] [--tone-edge:var(--cs-color-info-edge)] [--tone-solid:var(--cs-color-info-solid)] [--tone-on:var(--cs-color-info-on)]',
+        neutral: '[--tone-fill:var(--cs-color-bg-sunken)] [--chip-edge:var(--cs-color-border)] [--tone-solid:var(--cs-color-surface-inverse)] [--tone-on:var(--cs-color-text-inverse)]',
+        success: '[--tone-fill:var(--cs-color-success-wash)] [--chip-edge:var(--cs-color-success-edge)] [--tone-solid:var(--cs-color-success-solid)] [--tone-on:var(--cs-color-success-on)]',
+        warning: '[--tone-fill:var(--cs-color-warning-wash)] [--chip-edge:var(--cs-color-warning-edge)] [--tone-solid:var(--cs-color-warning-solid)] [--tone-on:var(--cs-color-warning-on)]',
+        danger: '[--tone-fill:var(--cs-color-danger-wash)] [--chip-edge:var(--cs-color-danger-edge)] [--tone-solid:var(--cs-color-danger-solid)] [--tone-on:var(--cs-color-danger-on)]',
+        info: '[--tone-fill:var(--cs-color-info-wash)] [--chip-edge:var(--cs-color-info-edge)] [--tone-solid:var(--cs-color-info-solid)] [--tone-on:var(--cs-color-info-on)]',
         category: '',
       },
       variant: {
         subtle: MONO_SOFT,
         soft: MONO_SOFT,
-        outline: 'bg-transparent text-text shadow-[inset_0_0_0_1px_var(--tone-edge)]',
+        outline: 'bg-transparent text-text shadow-[inset_0_0_0_1px_var(--chip-edge)]',
         solid: 'bg-(--tone-solid) text-(--tone-on)',
         ghost: 'bg-transparent text-text',
       },
@@ -118,19 +118,19 @@ export const badgeMonoVariants = cva(
 );
 
 /**
- * The --tone-* slots of a category hue for the mono form: the hue's face, its mark at 40% as the edge, the mark as the solid,
- * and the ink on the solid. Badge adds the class beside the mono variant, which reads the slots (no colour class of its own).
+ * The --tone-* slots of a category hue for the token form: the hue's face, its mark at 40% as the edge, the mark as the solid,
+ * and the ink on the solid. Badge adds the class beside the token variant, which reads the slots (no colour class of its own).
  */
-export const badgeCategoryMonoClass: Record<CategoryHue, string> = {
-  green: '[--tone-fill:var(--cs-color-category-green-face)] [--tone-edge:color-mix(in_oklab,var(--cs-color-category-green)_40%,transparent)] [--tone-solid:var(--cs-color-category-green)] [--tone-on:var(--cs-color-category-green-ink)]',
-  yellow: '[--tone-fill:var(--cs-color-category-yellow-face)] [--tone-edge:color-mix(in_oklab,var(--cs-color-category-yellow)_40%,transparent)] [--tone-solid:var(--cs-color-category-yellow)] [--tone-on:var(--cs-color-category-yellow-ink)]',
-  coral: '[--tone-fill:var(--cs-color-category-coral-face)] [--tone-edge:color-mix(in_oklab,var(--cs-color-category-coral)_40%,transparent)] [--tone-solid:var(--cs-color-category-coral)] [--tone-on:var(--cs-color-category-coral-ink)]',
-  blue: '[--tone-fill:var(--cs-color-category-blue-face)] [--tone-edge:color-mix(in_oklab,var(--cs-color-category-blue)_40%,transparent)] [--tone-solid:var(--cs-color-category-blue)] [--tone-on:var(--cs-color-category-blue-ink)]',
-  purple: '[--tone-fill:var(--cs-color-category-purple-face)] [--tone-edge:color-mix(in_oklab,var(--cs-color-category-purple)_40%,transparent)] [--tone-solid:var(--cs-color-category-purple)] [--tone-on:var(--cs-color-category-purple-ink)]',
-  cobalt: '[--tone-fill:var(--cs-color-category-cobalt-face)] [--tone-edge:color-mix(in_oklab,var(--cs-color-category-cobalt)_40%,transparent)] [--tone-solid:var(--cs-color-category-cobalt)] [--tone-on:var(--cs-color-category-cobalt-ink)]',
-  teal: '[--tone-fill:var(--cs-color-category-teal-face)] [--tone-edge:color-mix(in_oklab,var(--cs-color-category-teal)_40%,transparent)] [--tone-solid:var(--cs-color-category-teal)] [--tone-on:var(--cs-color-category-teal-ink)]',
-  orange: '[--tone-fill:var(--cs-color-category-orange-face)] [--tone-edge:color-mix(in_oklab,var(--cs-color-category-orange)_40%,transparent)] [--tone-solid:var(--cs-color-category-orange)] [--tone-on:var(--cs-color-category-orange-ink)]',
-  pink: '[--tone-fill:var(--cs-color-category-pink-face)] [--tone-edge:color-mix(in_oklab,var(--cs-color-category-pink)_40%,transparent)] [--tone-solid:var(--cs-color-category-pink)] [--tone-on:var(--cs-color-category-pink-ink)]',
+export const badgeCategoryTokenClass: Record<CategoryHue, string> = {
+  green: '[--tone-fill:var(--cs-color-category-green-face)] [--chip-edge:color-mix(in_oklab,var(--cs-color-category-green)_40%,transparent)] [--tone-solid:var(--cs-color-category-green)] [--tone-on:var(--cs-color-category-green-ink)]',
+  yellow: '[--tone-fill:var(--cs-color-category-yellow-face)] [--chip-edge:color-mix(in_oklab,var(--cs-color-category-yellow)_40%,transparent)] [--tone-solid:var(--cs-color-category-yellow)] [--tone-on:var(--cs-color-category-yellow-ink)]',
+  coral: '[--tone-fill:var(--cs-color-category-coral-face)] [--chip-edge:color-mix(in_oklab,var(--cs-color-category-coral)_40%,transparent)] [--tone-solid:var(--cs-color-category-coral)] [--tone-on:var(--cs-color-category-coral-ink)]',
+  blue: '[--tone-fill:var(--cs-color-category-blue-face)] [--chip-edge:color-mix(in_oklab,var(--cs-color-category-blue)_40%,transparent)] [--tone-solid:var(--cs-color-category-blue)] [--tone-on:var(--cs-color-category-blue-ink)]',
+  purple: '[--tone-fill:var(--cs-color-category-purple-face)] [--chip-edge:color-mix(in_oklab,var(--cs-color-category-purple)_40%,transparent)] [--tone-solid:var(--cs-color-category-purple)] [--tone-on:var(--cs-color-category-purple-ink)]',
+  cobalt: '[--tone-fill:var(--cs-color-category-cobalt-face)] [--chip-edge:color-mix(in_oklab,var(--cs-color-category-cobalt)_40%,transparent)] [--tone-solid:var(--cs-color-category-cobalt)] [--tone-on:var(--cs-color-category-cobalt-ink)]',
+  teal: '[--tone-fill:var(--cs-color-category-teal-face)] [--chip-edge:color-mix(in_oklab,var(--cs-color-category-teal)_40%,transparent)] [--tone-solid:var(--cs-color-category-teal)] [--tone-on:var(--cs-color-category-teal-ink)]',
+  orange: '[--tone-fill:var(--cs-color-category-orange-face)] [--chip-edge:color-mix(in_oklab,var(--cs-color-category-orange)_40%,transparent)] [--tone-solid:var(--cs-color-category-orange)] [--tone-on:var(--cs-color-category-orange-ink)]',
+  pink: '[--tone-fill:var(--cs-color-category-pink-face)] [--chip-edge:color-mix(in_oklab,var(--cs-color-category-pink)_40%,transparent)] [--tone-solid:var(--cs-color-category-pink)] [--tone-on:var(--cs-color-category-pink-ink)]',
 };
 
 /** The colour swatch: 12 / 14 / 16 / 20px, xs radius. The ring is border (not a swatch edge): white and paper swatches vanished on the sunken well. The fill is --swatch, set by Badge. */
@@ -142,8 +142,8 @@ export const badgeSwatchVariants = cva(
   },
 );
 
-/** The mono label truncates from the front (rtl box, ellipsis at the start), capped at size-graph-node-w (150px). */
-export const badgeMonoLabelClass = 'min-w-0 max-w-(--cs-size-graph-node-w) overflow-hidden text-ellipsis whitespace-nowrap [direction:rtl]';
+/** The token label truncates from the front (rtl box, ellipsis at the start), capped at size-graph-node-w (150px). */
+export const badgeTokenLabelClass = 'min-w-0 max-w-(--cs-size-graph-node-w) overflow-hidden text-ellipsis whitespace-nowrap [direction:rtl]';
 
 /**
  * The lead badge: the tone's solid with its on colour, no edge, so the grade reads as a badge and not

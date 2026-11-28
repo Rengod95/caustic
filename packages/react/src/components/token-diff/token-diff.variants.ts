@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 import { radiusClass } from '../../lib/common-props.ts';
 
-// size steps the type and the row gap (md, the specimen size). The token names and the raw values set their own monospace.
+// size steps the type and the row gap (md, the specimen size). The token names set their own monospace; the raw values inherit the parent family.
 export const tokenDiffVariants = cva('grid grid-cols-[1fr_auto_auto_auto] items-center gap-y-4', {
   variants: {
     size: { xs: 'gap-y-2 text-code-sm', sm: 'text-code-sm', md: 'text-code', lg: 'gap-y-6 text-title-lg' },
@@ -26,9 +26,9 @@ export const tokenDiffLeaderVariants = cva(
 
 // The old and new values. variant: soft = the diff fills and texts (the specimen); solid = danger.solid / success.solid with
 // their on colours; outline = the diff texts in a 1px danger / success border; ghost = the diff texts alone.
-// radius sets the corner of both values (xs, the own). Both values are raw values, so they take the monospace family.
+// radius sets the corner of both values (xs, the own). Both values inherit the parent family and align digits with tabular-nums.
 
-export const tokenDiffFromVariants = cva('ml-8 rounded-xs px-4 line-through font-mono', {
+export const tokenDiffFromVariants = cva('ml-8 rounded-xs px-4 line-through tabular-nums', {
   variants: {
     variant: { soft: '', solid: '', outline: '', ghost: '' },
     radius: radiusClass,
@@ -42,7 +42,7 @@ export const tokenDiffFromVariants = cva('ml-8 rounded-xs px-4 line-through font
   defaultVariants: { variant: 'soft', radius: 'xs' },
 });
 export const tokenDiffArrowVariants = cva('ml-8 text-text-tertiary');
-export const tokenDiffToVariants = cva('ml-8 rounded-xs px-4 no-underline font-mono', {
+export const tokenDiffToVariants = cva('ml-8 rounded-xs px-4 no-underline tabular-nums', {
   variants: {
     variant: { soft: '', solid: '', outline: '', ghost: '' },
     radius: radiusClass,

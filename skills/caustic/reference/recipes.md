@@ -21,9 +21,9 @@ dashboard, workspace settings, a canvas review and a theme editor.
 Design editor (design-editor)
 A canvas design tool: titlebar, pages and layers, the canvas with its marks and floating tools, and an inspector.
   titlebar: File name and sync state, undo and redo, the editor mode switch, collaborators and Share.
-      roles: navigation.global, choice.single, display.identity, action.primary, overlay.hint · suggested: badge, tooltip, …
+      roles: navigation.global, choice.single, display.identity, action.primary, overlay.hint; suggested: badge, tooltip, …
   start: Pages and the layer tree, with a filter field, in a tabbed side panel.
-      roles: navigation.local, collection.tree, input.text · suggested: side-panel, tabs, nav-list, …
+      roles: navigation.local, collection.tree, input.text; suggested: side-panel, tabs, nav-list, …
   …
   notes:
   - The app owns the frame: a titlebar band, SidePanel for the start and end regions, a stage and an overlay layer, laid out with plain grid or flex.
@@ -52,9 +52,9 @@ A canvas design tool: titlebar, pages and layers, the canvas with its marks and 
 Write the regions yourself, one line each, before you route anything:
 
 ```
-stage   · the transcript of one review session · agent.conversation, display.code
-end     · findings to accept or dismiss         · feedback.inline, agent.request
-overlay · the approval prompt                   · agent.request
+stage   | the transcript of one review session | agent.conversation, display.code
+end     | findings to accept or dismiss | feedback.inline, agent.request
+overlay | the approval prompt | agent.request
 ```
 
 Then route each line as in [routing.md](routing.md). A short region list keeps the screen honest: every component

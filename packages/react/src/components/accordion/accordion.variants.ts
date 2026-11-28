@@ -14,9 +14,8 @@ const SOFT = 'bg-surface-muted text-text';
 const OUTLINE = 'bg-transparent text-text inset-ring inset-ring-border';
 const GHOST = 'bg-transparent text-text';
 
-/** The card header: a 1px transparent border (bg-clip-padding keeps the fill inside the card's edge) and a padding of
- *  inset-regular-x less that 1px, so the border and the padding together equal the card content's inset-regular-x. */
-const CARD_HEAD = 'rounded-[inherit] border border-transparent bg-clip-padding px-[calc(var(--spacing-inset-regular-x)_-_var(--spacing))] focus-visible:rounded-[inherit]';
+/** The card header: the same inset as the card content (inset-regular-x), so the header text and the body start on one line. */
+const CARD_HEAD = 'rounded-[inherit] px-inset-regular-x focus-visible:rounded-[inherit]';
 
 const CARD_VARIANTS = ['separated', 'solid', 'subtle', 'soft', 'outline', 'ghost'] as const;
 
@@ -57,10 +56,8 @@ export const accordionItemVariants = cva('transition-control', {
 });
 
 /** Header row; size steps its height and type. Hover fills the row with fill-hover (an overlay; the solid card has none) and
- *  lifts the chevron to text-secondary (not on solid). On a card the row carries the card inset (CARD_HEAD): a 1px transparent
- *  border and a padding that adds up to inset-regular-x, with the padding-box clip, so the fill runs edge to edge inside the
- *  card's 1px edge and the header text starts on the same line as the content. The corners come from the item through the
- *  header; the trigger drops its bottom border while the item is open so the fill meets the content. */
+ *  lifts the chevron to text-secondary (not on solid). On a card the row carries the card inset (CARD_HEAD), so the header text
+ *  starts on the same line as the content. The corners come from the item through the header. */
 export const accordionTriggerVariants = cva(
   [
     'group flex w-full cursor-pointer items-center gap-10 rounded-sm text-start font-ui',
@@ -76,12 +73,12 @@ export const accordionTriggerVariants = cva(
       },
       variant: {
         flush: 'px-2 hover:bg-fill-hover',
-        separated: `${CARD_HEAD} data-[state=open]:border-b-0 hover:bg-fill-hover`,
-        solid: `${CARD_HEAD} data-[state=open]:border-b-0`,
-        subtle: `${CARD_HEAD} data-[state=open]:border-b-0 hover:bg-fill-hover`,
-        soft: `${CARD_HEAD} data-[state=open]:border-b-0 hover:bg-fill-hover`,
-        outline: `${CARD_HEAD} data-[state=open]:border-b-0 hover:bg-fill-hover`,
-        ghost: `${CARD_HEAD} data-[state=open]:border-b-0 hover:bg-fill-hover`,
+        separated: `${CARD_HEAD} hover:bg-fill-hover`,
+        solid: `${CARD_HEAD}`,
+        subtle: `${CARD_HEAD} hover:bg-fill-hover`,
+        soft: `${CARD_HEAD} hover:bg-fill-hover`,
+        outline: `${CARD_HEAD} hover:bg-fill-hover`,
+        ghost: `${CARD_HEAD} hover:bg-fill-hover`,
       },
     },
     defaultVariants: { size: 'md', variant: 'flush' },

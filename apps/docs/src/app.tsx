@@ -11,7 +11,7 @@ import { specs } from './data.ts';
 export function App() {
   const route = useRoute();
   useEffect(() => {
-    document.title = route.page === 'component' ? `${specs[route.id]?.name ?? route.id} · Caustic docs` : route.page === 'foundation' ? `${route.slug} · Caustic docs` : route.page === 'agents' ? 'For agents · Caustic docs' : 'Caustic docs';
+    document.title = route.page === 'component' ? `${specs[route.id]?.name ?? route.id} - Caustic docs` : route.page === 'foundation' ? `${route.slug} - Caustic docs` : route.page === 'agents' ? 'For agents - Caustic docs' : 'Caustic docs';
   }, [route]);
   return (
     <SettingsProvider>

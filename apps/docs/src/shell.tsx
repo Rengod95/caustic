@@ -64,7 +64,7 @@ export function Shell({ route, children }: { route: Route; children: ReactNode }
         <a href={hrefFor.home} className="flex items-center gap-8 text-title-sm text-text no-underline">
           <span aria-hidden className="size-16 rounded-full bg-surface-inverse shadow-[inset_0_0_0_3px_var(--cs-color-surface)]" />
           Caustic
-          <span className="font-ui text-small font-medium text-text-tertiary max-[520px]:hidden">docs · {componentIds.length} components</span>
+          <span className="font-ui text-small font-medium text-text-tertiary max-[520px]:hidden">docs, {componentIds.length} components</span>
         </a>
         <div className="ml-auto flex items-center gap-16 max-[1099px]:hidden"><Controls /></div>
       </header>
@@ -85,7 +85,7 @@ export function Shell({ route, children }: { route: Route; children: ReactNode }
           <Input aria-label="Search components" placeholder="Search components" prefix={<Search />} value={query} onValueChange={setQuery} />
           <div className="grid gap-12 min-[1100px]:hidden"><Controls stacked /></div>
           <Nav route={route} query={query} />
-          <p className="m-0 px-8 font-ui text-small text-text-tertiary">{Object.keys(specs).length} components · spec-first, gated</p>
+          <p className="m-0 px-8 font-ui text-small text-text-tertiary">{Object.keys(specs).length} components, spec-first, gated</p>
         </aside>
         <main className="min-w-0">{children}</main>
       </div>

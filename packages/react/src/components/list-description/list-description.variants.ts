@@ -65,8 +65,8 @@ export const listDescriptionRow = cva(
 export const listDescriptionTerm = cva('m-0 font-ui text-text-tertiary max-[480px]:col-span-full');
 
 export const listDescriptionValue = cva('m-0 flex min-w-0 items-center gap-12 text-text col-span-2', {
-  variants: { mono: { true: 'text-code tabular-nums', false: 'font-ui' } },
-  defaultVariants: { mono: false },
+  variants: { code: { true: 'text-code tabular-nums', false: 'font-ui' } },
+  defaultVariants: { code: false },
 });
 
 export const listDescriptionValueText = cva('block min-w-0 flex-1 truncate');

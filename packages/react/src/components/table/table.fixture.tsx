@@ -18,7 +18,7 @@ const columns: TableColumn[] = [
 const rows: TableRow[] = [
   { id: 'mina', member: 'Mina Kang', email: 'mina@orbit.co', role: 'Admin', status: 'Active', edits: '1,284' },
   { id: 'jun', member: 'Jun Seo', email: 'jun@orbit.co', role: 'Editor', status: 'Invited', edits: '0' },
-  { id: 'caustic', member: 'Caustic', email: 'Agent · Claude', role: 'Agent', status: 'Working', edits: '3,912' },
+  { id: 'caustic', member: 'Caustic', email: 'agent@example.com', role: 'Agent', status: 'Working', edits: '3,912' },
   { id: 'dahee', member: 'Dahee Han', email: 'dahee@orbit.co', role: 'Viewer', status: 'Suspended', edits: '56' },
 ];
 

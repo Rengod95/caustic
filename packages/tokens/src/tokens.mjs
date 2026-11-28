@@ -85,7 +85,7 @@ export const tones = { accent: 'accent', neutral: 'neutral', success: 'success',
 // The 1.0 alias table: replaced by `legacy` below; kept empty for consumers that read it.
 export const aliases = {};
 
-/* ── 2.0 colour (FOUNDATION.md, Fresnel docs/review/design-system/base.md) ─────────────────────────────
+/* ── 2.0 colour (FOUNDATION.md) ─────────────────────────────
    Primitives are theme-free OKLCH values named in 50/100 steps, lighter first. Semantic tokens point at one primitive
    per theme. Alpha primitives are written in place: black-aN is gray-900/0.0N, white-aN is white/0.0N, black-a50 is black/0.5.
    The 1.0 ramps above stay emitted until phase 5 (docs and fixtures still read them); no semantic token reads them. */
@@ -162,7 +162,7 @@ export const semantic = {
   'canvas-marquee': both('blue-400/0.14'), 'canvas-artboard': both('gray-50'),
 };
 
-/* ── 1.0 names, kept until Fresnel and the components move (phase 5 removes them) ──
+/* ── 1.0 names, kept until the components move (phase 5 removes them) ──
    old name → '=<2.0 token>' or [light spec, dark spec]. A 1.0 name whose CSS variable is the same as a 2.0 token
    (text.secondary and text-secondary are both --cs-color-text-secondary) is not listed: the 2.0 token is that variable. */
 const tone10 = (tone, to) => ({
@@ -393,7 +393,7 @@ export const elevation = { light: depth('light'), dark: depth('dark') };
 export const blur = { control: 12, ultrathin: 14, thin: 20, regular: 24, thick: 36, overlay: 40 };
 
 export const motion = {
-  // UI durations (ms). Loops below them keep their names. Crystal motion (Fresnel dz, owner 2026-11-11): quick to start,
+  // UI durations (ms). Loops below them keep their names. Crystal motion (owner 2026-11-11): quick to start,
   // settling softly, never overshooting. Exits run at about 60% of their enter (quick 120 for swift 180, swift 180 for
   // gentle 280).
   duration: { instant: 0, quick: 120, swift: 180, base: 220, gentle: 280, slow: 400,

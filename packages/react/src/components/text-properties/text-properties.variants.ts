@@ -3,7 +3,7 @@ import { radiusClass } from '../../lib/common-props.ts';
 
 // variant is the section container: ghost = none (the specimen, the inspector panel draws it); soft = neutral.well fill;
 // outline = border.subtle hairline; solid = surface.raised fill; the three containers pad 12px. size steps the row gap;
-// the composed controls stay xs. The style-runs notice (textPropertiesNoticeVariants) is warning by default; its `status` prop sets a neutral look instead.
+// the composed controls stay xs. The style-runs notice (textPropertiesNoticeVariants) is warning by default; its `noticeStatus` prop sets a neutral look instead.
 export const textPropertiesVariants = cva('flex min-w-0 flex-col gap-8 font-ui', {
   variants: {
     variant: {

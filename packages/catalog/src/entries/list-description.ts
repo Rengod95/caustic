@@ -12,6 +12,6 @@ export default defineEntry({
     { id: 'table', when: 'there are many facts or several objects to compare' },
   ],
   guidance: [
-    'Use mono for IDs and other machine values; copyValue adds the copy button on hover.',
+    'Use code for IDs and other machine values; copyValue adds the copy button on hover.',
   ],
 });

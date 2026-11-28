@@ -1,5 +1,5 @@
 // The one mapping from status words to a tone. Apps import this instead of keeping their own copies
-// (Fresnel had seven: DOT, STATUS_DOT, DOT_BG, TONE_CLASS ...). A word is a state name an app already uses;
+// (apps tend to keep several parallel dot and tone-class tables). A word is a state name an app already uses;
 // the tone is one of the five status tones.
 
 /** The five status tones. neutral is the quiet ink orb. */
