@@ -404,6 +404,7 @@ export const motion = {
     'in-out': 'cubic-bezier(0.77, 0, 0.175, 1)', // on-screen moves
     drawer: 'cubic-bezier(0.32, 0.72, 0, 1)',    // sheets and side panels
     in: 'cubic-bezier(0.4, 0, 1, 1)',            // exit (short, so the slow start does not read as lag)
+    'spring-soft': 'cubic-bezier(0.34, 1.9, 0.64, 1)', // soft overshoot (about 15%), only for directly manipulated inputs (slider thumb)
     linear: 'linear',
   },
   // Springs move things (position, size, scale); colour and opacity use curves. Mass 1; damping is the ratio ζ. Every

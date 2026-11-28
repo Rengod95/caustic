@@ -218,6 +218,8 @@ hover, pressed, selected는 아래 면 위에 겹치는 반투명 층(`fill-hove
 
 **곡선.** `standard`(색, 크기, 화면에 남는 변화), `out`(나타남), `in-out`(화면 안에서의 이동), `drawer`(시트와 옆 패널), `in`(사라짐), `linear`. 스프링은 `ease-spring`과 `duration-spring`을 짝으로 쓴다.
 
+The only overshooting curve is the `ease-spring-soft` easing token, reserved for directly manipulated inputs (the slider thumb).
+
 **스프링.** 위치, 크기, 배율을 움직일 때 쓰고 색과 불투명도는 곡선을 쓴다. 질량은 1이고 감쇠비 ζ는 1이다. 곧 임계 감쇠이고 넘치지 않는다. `snappy`(강성 700), `spring`(380), `bounce`(300) 셋 모두 ζ 1이다. `bounce`는 이름만 남았고 튀지 않는다.
 
 **규칙.**

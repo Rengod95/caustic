@@ -415,6 +415,7 @@
   --ease-in-out: var(--cs-ease-in-out);
   --ease-drawer: var(--cs-ease-drawer);
   --ease-in: var(--cs-ease-in);
+  --ease-spring-soft: var(--cs-ease-spring-soft);
   --ease-linear: var(--cs-ease-linear);
   --ease-snappy: var(--cs-ease-snappy);
   --ease-spring: var(--cs-ease-spring);
