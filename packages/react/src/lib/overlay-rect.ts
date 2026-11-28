@@ -15,10 +15,10 @@ const keys = { left: '--rect-l', top: '--rect-t', right: '--rect-r', bottom: '--
 /** Maps a rect to custom properties (--rect-l/t/r/b/w/h) that utilities such as left-(--rect-l) read back. Merge with any caller style. */
 export function overlayRectStyle(rect: OverlayRect | undefined, style?: CSSProperties): CSSProperties | undefined {
   if (!rect) return style;
-  const out: Record<string, string | number | undefined> = {};
+  const out: Record<`--${string}`, string> = {};
   for (const k of Object.keys(keys) as (keyof typeof keys)[]) {
     const v = rect[k];
     if (v !== undefined) out[keys[k]] = `${v}px`;
   }
-  return { ...out, ...style } as CSSProperties;
+  return { ...out, ...style };
 }

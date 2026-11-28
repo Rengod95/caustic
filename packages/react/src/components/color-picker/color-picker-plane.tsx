@@ -1,10 +1,11 @@
 'use client';
-import { useRef, type ComponentProps, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
+import { useRef, type ComponentProps, type KeyboardEvent, type PointerEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { clamp, round } from '../../lib/color-math.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { colorPickerPlaneThumbVariants, colorPickerPlaneVariants } from './color-picker-plane.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 export interface PlaneValue { s: number; v: number }
 
@@ -86,11 +87,13 @@ export function ColorPickerPlane({ label, valueText, value, defaultValue = { s: 
   };
   const vars = {
     ...style,
-    '--plane-color': `hsl(${Math.round(hue * 100) / 100} 100% 50%)`,
-    '--plane-x': `${current.s * 100}%`,
-    '--plane-y': `${(1 - current.v) * 100}%`,
-    ...(pickedColor ? { '--plane-picked': pickedColor } : {}),
-  } as CSSProperties;
+    ...cssVars({
+      '--plane-color': `hsl(${Math.round(hue * 100) / 100} 100% 50%)`,
+      '--plane-x': `${current.s * 100}%`,
+      '--plane-y': `${(1 - current.v) * 100}%`,
+      ...(pickedColor ? { '--plane-picked': pickedColor } : {}),
+    }),
+  };
   return (
     <div
       data-slot="color-picker-plane" data-disabled={disabled || undefined}

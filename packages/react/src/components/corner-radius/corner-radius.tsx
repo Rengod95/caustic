@@ -1,6 +1,6 @@
 'use client';
 import { Link2, Spline, Unlink } from '../../icons/index.ts';
-import { useState, type ComponentProps, type CSSProperties } from 'react';
+import { useState, type ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Size } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -8,6 +8,7 @@ import { useFieldContract } from '../../hooks/use-field-contract.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { NumberField, type NumberFieldDraft } from '../number-field/number-field.tsx';
 import { cornerRadiusCorners, cornerRadiusFields, cornerRadiusGlyph, cornerRadiusShape, cornerRadiusStage, cornerRadiusVariants } from './corner-radius.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 export interface CornerValues { tl: number; tr: number; bl: number; br: number }
 export interface CornerRadiusValue { radius: number; smoothing: number; corners: CornerValues }
@@ -121,7 +122,7 @@ export function CornerRadius({
     <div data-slot="corner-radius" data-disabled={disabled === true || undefined} className={cn(cornerRadiusVariants({ size }), className)} {...props}>
       {preview && (
         <div data-slot="corner-radius-stage" className={cornerRadiusStage()}>
-          <div data-slot="corner-radius-shape" aria-hidden data-editing={editing ?? undefined} className={cn(cornerRadiusShape())} style={{ '--r': radius, '--shape': shape } as CSSProperties} />
+          <div data-slot="corner-radius-shape" aria-hidden data-editing={editing ?? undefined} className={cn(cornerRadiusShape())} style={cssVars({ '--r': radius, '--shape': shape })} />
         </div>
       )}
       <div data-slot="corner-radius-fields" className={cornerRadiusFields({ smoothing: withSmoothing })}>

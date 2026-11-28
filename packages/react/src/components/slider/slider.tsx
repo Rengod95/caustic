@@ -1,7 +1,7 @@
 'use client';
 import * as S from '@radix-ui/react-slider';
 import { ChevronDown } from '../../icons/index.ts';
-import { useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
+import { useRef, useState, type ComponentProps, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import type { BlockRadius, Size, Tone, Variant } from '../../lib/common-props.ts';
@@ -11,6 +11,7 @@ import {
   sliderGlyphVariants, sliderHeaderLabelVariants, sliderKnob, sliderLabelVariants, sliderLevelsRange, sliderLevelsVariants, sliderMarkVariants,
   sliderBubble, sliderFace, sliderRange, sliderRowVariants, sliderStepVariants, sliderTextVariants, sliderThumb, sliderToneVars, sliderTrack, sliderValueVariants, sliderVariants,
 } from './slider.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 type Track = 'gradient' | 'alpha' | 'ruler';
 type Form = 'dots' | 'bars';
@@ -88,7 +89,7 @@ export function Slider({
   const [preview, setPreview] = useState<number | null>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const fill = FILL.includes(variant);
-  const vars = { ...style, ...(gradient ? { '--track': gradient } : {}), ...(thumbColor ? { '--swatch': thumbColor } : {}) } as CSSProperties;
+  const vars = { ...style, ...cssVars({ ...(gradient ? { '--track': gradient } : {}), ...(thumbColor ? { '--swatch': thumbColor } : {}) }) };
   const name = ariaLabel ?? (typeof label === 'string' ? label : undefined);
   const inert = disabled || readOnly;
 
@@ -176,7 +177,7 @@ export function Slider({
           onPointerMove={e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) fromPointer(e); }}
         >
           <div data-slot="slider-track" data-disabled={off} className={sliderTrack({ variant: bar, tone, size, radius: radius ?? null })}>
-            <i data-slot="slider-range" data-disabled={off} className={cn(sliderRange({ tone }), sliderLevelsRange())} style={{ '--fill': `${amount}%` } as CSSProperties} />
+            <i data-slot="slider-range" data-disabled={off} className={cn(sliderRange({ tone }), sliderLevelsRange())} style={cssVars({ '--fill': `${amount}%` })} />
           </div>
           <div data-slot="slider-marks" className="pointer-events-none absolute inset-0 flex items-center justify-between">
             {Array.from({ length: n }, (_, j) => (

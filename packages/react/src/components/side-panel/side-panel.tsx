@@ -1,5 +1,5 @@
 'use client';
-import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import { PanelLeft, PanelRight } from '../../icons/index.ts';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -10,6 +10,7 @@ import { ScrollArea } from '../scroll-area/scroll-area.tsx';
 import {
   sidePanelFooterVariants, sidePanelHeaderVariants, sidePanelTitleVariants, sidePanelVariants, sidePanelWidthClass, type SidePanelSize,
 } from './side-panel.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 /** Default width in px (the Foundation shell metric studio.pane-w) and the range the panel can be resized or set to. */
 const DEFAULT_WIDTH = 352;
@@ -129,7 +130,7 @@ export function SidePanel({
       data-resizing={resizing || undefined}
       aria-label={label}
       inert={isCollapsed}
-      style={{ '--side-panel-w': customWidth } as CSSProperties}
+      style={cssVars(customWidth === undefined ? {} : { '--side-panel-w': customWidth })}
       className={cn(
         sidePanelVariants({
           placement: edge, variant, attached, radius: radius ?? null, shadow: shadow ?? (attached ? 'none' : 'md'),

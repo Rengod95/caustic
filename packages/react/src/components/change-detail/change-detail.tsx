@@ -1,12 +1,13 @@
 'use client';
 import { ArrowRight } from '../../icons/index.ts';
-import { createContext, useContext, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
+import { createContext, useContext, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import {
   changeDetailArrowVariants, changeDetailFromVariants, changeDetailItemVariants, changeDetailKindVariants, changeDetailPathVariants,
   changeDetailShapeVariants, changeDetailSwatchVariants, changeDetailToVariants, changeDetailValuesVariants, changeDetailVariants,
 } from './change-detail.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 /** variant / size of the list, read by every item. */
 const ChangeDetailContext = createContext<{ variant?: Exclude<Variant, 'subtle'>; size?: Exclude<Size, 'xl'> }>({});
@@ -48,7 +49,7 @@ export interface ChangeDetailItemProps extends Omit<ComponentProps<'li'>, 'child
 }
 
 const swatch = (value: ReactNode) => (typeof value === 'string'
-  ? <span data-slot="change-detail-swatch" aria-hidden="true" className={changeDetailSwatchVariants()} style={{ '--swatch': value } as CSSProperties} />
+  ? <span data-slot="change-detail-swatch" aria-hidden="true" className={changeDetailSwatchVariants()} style={cssVars({ '--swatch': value })} />
   : value);
 
 const text = (node: ReactNode) => (typeof node === 'string' || typeof node === 'number' ? String(node) : null);

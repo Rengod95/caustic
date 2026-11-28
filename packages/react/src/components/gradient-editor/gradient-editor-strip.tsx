@@ -1,5 +1,5 @@
 'use client';
-import { useRef, type ComponentProps, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
+import { useRef, type ComponentProps, type KeyboardEvent, type PointerEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { clamp } from '../../lib/color-math.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -7,6 +7,7 @@ import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import {
   gradientStripBarVariants, gradientStripFrameVariants, gradientStripStemVariants, gradientStripStopVariants, gradientStripSwatchVariants, gradientStripVariants,
 } from './gradient-editor-strip.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 export interface GradientStop { position: number; color: string }
 
@@ -89,7 +90,7 @@ export function GradientEditorStrip({ variant, radius, size, stopLabel, stops, s
     <div
       ref={rootRef} role="group" aria-label="Gradient stops" data-slot="gradient-editor-strip" data-disabled={disabled || undefined}
       onPointerDown={addAt}
-      className={cn(gradientStripVariants({ barSize: size }), gradientStripFrameVariants({ stripRadius: radius }), className)} style={{ ...style, '--gradient': ramp } as CSSProperties} {...props}
+      className={cn(gradientStripVariants({ barSize: size }), gradientStripFrameVariants({ stripRadius: radius }), className)} style={{ ...style, ...cssVars({ '--gradient': ramp }) }} {...props}
     >
       <div data-slot="gradient-editor-strip-bar" aria-hidden className={gradientStripBarVariants({ barVariant: variant })} />
       {ordered.map(({ stop, index }) => (
@@ -99,7 +100,7 @@ export function GradientEditorStrip({ variant, radius, size, stopLabel, stops, s
           aria-label={stopLabel(index + 1)} aria-valuemin={0} aria-valuemax={100} aria-valuenow={stop.position} aria-valuetext={`${stop.position} %, ${stop.color}`}
           onPointerDown={stopDown(index)} onPointerMove={stopMove(index)} onPointerUp={stopUp} onPointerCancel={stopUp}
           onKeyDown={stopKey(index)} onFocus={() => { if (current !== index) setCurrent(index); }}
-          className={gradientStripStopVariants()} style={{ '--stop-pos': `${stop.position}%`, '--stop-color': stop.color } as CSSProperties}
+          className={gradientStripStopVariants()} style={cssVars({ '--stop-pos': `${stop.position}%`, '--stop-color': stop.color })}
         >
           <span data-slot="gradient-editor-strip-stem" aria-hidden className={gradientStripStemVariants()} />
           <span data-slot="gradient-editor-strip-swatch" aria-hidden className={gradientStripSwatchVariants()} />

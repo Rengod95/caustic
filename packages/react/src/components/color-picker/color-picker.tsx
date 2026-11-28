@@ -1,8 +1,9 @@
 'use client';
 import * as P from '@radix-ui/react-popover';
 import { ChevronDown, Image as ImageIcon, Pipette, Plus, X } from '../../icons/index.ts';
-import { useEffect, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type ReactNode, type RefObject, type SyntheticEvent } from 'react';
+import { useEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type RefObject, type SyntheticEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 import { radiusClass, shadowClass, type Radius, type Shadow, type Size, type Variant } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { cssColor, hsvToHex, parseHex, rgbToHsv } from '../../lib/color-math.ts';
@@ -143,8 +144,6 @@ const gestureKeys = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 
 const flagged = (flags: boolean | ColorPickerFieldFlags | undefined, field: ColorPickerField) => flags === true || (typeof flags === 'object' && flags[field] === true);
 /** Attributes of a control whose part is being written elsewhere. */
 const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } as const;
-/** A style object with custom properties: CSSProperties has no `--*` keys, so the record is typed by its pattern. */
-const cssVars = (vars: Record<`--${string}`, string>): CSSProperties => vars;
 
 interface EyeDropperApi { new (): { open: () => Promise<{ sRGBHex: string }> } }
 const isEyeDropperApi = (v: unknown): v is EyeDropperApi => typeof v === 'function';

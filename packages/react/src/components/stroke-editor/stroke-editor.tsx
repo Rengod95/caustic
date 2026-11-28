@@ -1,6 +1,6 @@
 'use client';
 import { ArrowRight, ArrowRightToLine, Circle, CircleDot, CornerUpRight, Menu, Minus, Octagon, SlidersHorizontal, Square } from '../../icons/index.ts';
-import { useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -16,6 +16,7 @@ import {
   strokeEditorLineVariants, strokeEditorPreviewLineVariants, strokeEditorPreviewVariants, strokeEditorSideVariants, strokeEditorSidesVariants,
   strokeEditorVariants, strokeEditorWeightRowVariants, strokeEditorWidthsVariants,
 } from './stroke-editor.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 export type StrokePosition = 'inside' | 'center' | 'outside';
 export type StrokeCap = 'butt' | 'round' | 'square' | 'arrow' | 'arrow-filled';
@@ -207,11 +208,11 @@ export function StrokeEditor({
 
   const lineDash = pattern ? (pattern[0] ?? 0) : stroke.dash;
   const linePeriod = pattern ? (pattern[0] ?? 0) + (pattern[1] ?? pattern[0] ?? 0) : stroke.dash + stroke.gap;
-  const previewVars = { ['--dash' as string]: `${lineDash}px`, ['--period' as string]: `${linePeriod}px` } as CSSProperties;
-  const boxVars = {
-    ['--l' as string]: `${stroke.sides.left}px`, ['--t' as string]: `${stroke.sides.top}px`,
-    ['--rn' as string]: `${-stroke.sides.right}px`, ['--bn' as string]: `${-stroke.sides.bottom}px`,
-  } as CSSProperties;
+  const previewVars = cssVars({ '--dash': `${lineDash}px`, '--period': `${linePeriod}px` });
+  const boxVars = cssVars({
+    '--l': `${stroke.sides.left}px`, '--t': `${stroke.sides.top}px`,
+    '--rn': `${-stroke.sides.right}px`, '--bn': `${-stroke.sides.bottom}px`,
+  });
 
   const sideField = (k: keyof StrokeSides, letter: 't' | 'l' | 'r' | 'b') => (
     <span data-slot="stroke-editor-side" className={strokeEditorSideVariants({ side: letter })} {...wrapField(k)}>

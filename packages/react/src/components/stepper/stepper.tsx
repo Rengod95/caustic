@@ -1,6 +1,6 @@
 'use client';
 import { Check, Minus, X } from '../../icons/index.ts';
-import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Gap, Size } from '../../lib/common-props.ts';
 import { Particles } from './live-mark.tsx';
@@ -8,6 +8,7 @@ import {
   stepperCompactHideClass, stepperCountClass, stepperDescription, stepperGroove, stepperHeadClass, stepperHeaderClass, stepperItem,
   stepperLabel, stepperMajor, stepperMark, stepperPressClass, stepperRail, stepperSteps, stepperTextClass, stepperVariants,
 } from './stepper.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 /** Status of one step. Unset falls back to the value index (before value done, at value now, after it todo). */
 export type StepperStatus = 'done' | 'now' | 'todo' | 'failed' | 'skipped';
@@ -177,7 +178,7 @@ export function Stepper({ value = 0, steps, orientation, title, countLabel, stat
                     data-slot="stepper-groove"
                     className={stepperGroove({ orientation: o, light: groove, skipped: s === 'skipped' })}
                     // The glint runs toward the next step: each groove starts later by its place along the run.
-                    style={{ '--at': at, ...(busy ? { '--delay': `${(p * 0.9 - 1.6).toFixed(3)}s` } : {}) } as CSSProperties}
+                    style={cssVars({ '--at': at, ...(busy ? { '--delay': `${(p * 0.9 - 1.6).toFixed(3)}s` } : {}) })}
                   />
                 );
               })}

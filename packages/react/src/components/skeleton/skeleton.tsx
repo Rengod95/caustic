@@ -1,8 +1,9 @@
 'use client';
-import type { ComponentProps, CSSProperties } from 'react';
+import type { ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius } from '../../lib/common-props.ts';
 import { skeletonVariants } from './skeleton.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 export interface SkeletonProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** Corner radius; unset = full (a text line). Use md for tiles. */
@@ -21,7 +22,7 @@ export function Skeleton({ width = '100%', height, radius, className, style, ...
     <div
       data-slot="skeleton" data-radius={radius ?? 'full'} aria-hidden="true"
       className={cn(skeletonVariants({ radius }), height !== undefined && 'h-(--skeleton-h)', className)}
-      style={{ '--skeleton-w': len(width), ...(height !== undefined ? { '--skeleton-h': len(height) } : {}), ...style } as CSSProperties} {...props}
+      style={{ ...cssVars({ '--skeleton-w': len(width), ...(height !== undefined ? { '--skeleton-h': len(height) } : {}) }), ...style }} {...props}
     />
   );
 }

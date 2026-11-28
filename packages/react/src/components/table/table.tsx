@@ -6,6 +6,7 @@ import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { Checkbox } from '../checkbox/checkbox.tsx';
 import type { BlockRadius } from '../../lib/common-props.ts';
 import { tableCellVariants, tableHeadingVariants, tableRowVariants, tableVariants, type TableSize, type TableVariant } from './table.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 export interface TableColumn {
   key: string;
@@ -101,7 +102,7 @@ export function Table({
   const sizeOf = size ?? 'md';
   const heading = tableHeadingVariants({ variant, size: sizeOf, dividers });
   const cell = tableCellVariants({ size: sizeOf });
-  const colWidth = (w?: number): CSSProperties | undefined => (w == null ? undefined : { '--col-w': `${w}px` } as CSSProperties);
+  const colWidth = (w?: number): CSSProperties | undefined => (w == null ? undefined : cssVars({ '--col-w': `${w}px` }));
 
   return (
     <div
@@ -113,7 +114,7 @@ export function Table({
       {toolbar != null && <div data-slot="table-toolbar" className="flex flex-wrap items-center gap-8 border-b border-border-subtle px-12 py-10">{toolbar}</div>}
       <div
         data-slot="table-scroll"
-        style={maxHeight == null ? undefined : { '--table-max-h': `${maxHeight}px` } as CSSProperties}
+        style={maxHeight == null ? undefined : cssVars({ '--table-max-h': `${maxHeight}px` })}
         className={cn('overflow-x-auto', maxHeight != null && 'max-h-(--table-max-h) overflow-y-auto')}
       >
         <table data-slot="table-grid" className="w-full min-w-table-min-w border-collapse text-body">

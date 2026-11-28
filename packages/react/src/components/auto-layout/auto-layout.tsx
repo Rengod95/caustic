@@ -1,7 +1,8 @@
 'use client';
 import { ArrowDown, ArrowRight, Check, LayoutGrid, Move, MoveHorizontal, MoveVertical, Plus, Space } from '../../icons/index.ts';
-import { useId, useState, type ComponentProps, type CSSProperties, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useState, type ComponentProps, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 import type { Size } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContract } from '../../hooks/use-field-contract.ts';
@@ -97,8 +98,6 @@ const anyFlagged = (flags: boolean | AutoLayoutFieldFlags | undefined, fields: A
 const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } as const;
 /** Attributes of a switch that shows a mixed selection: a pressed-state button, since a switch has no mixed state. */
 const mixedSwitch = { role: 'button', 'aria-pressed': 'mixed', 'aria-checked': undefined } as const;
-/** A style object with custom properties: CSSProperties has no `--*` keys, so the record is typed by its pattern. */
-const cssVars = (vars: Record<`--${string}`, string>): CSSProperties => vars;
 
 /** The bare block (no face of its own); size steps its spacing. */
 export interface AutoLayoutProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {

@@ -1,10 +1,10 @@
-import type { CSSProperties } from 'react';
 import { defineFixture } from '../../lib/fixture.ts';
 import { FrameLabel } from '../frame-label/frame-label.tsx';
 import { CanvasComment, type CanvasCommentProps } from './canvas-comment.tsx';
+import { cssVars } from '../../lib/css-vars.ts';
 
 // The specimen places pins by percent of the frame width; the host converts to px. The sheet stands in for an artboard.
-const at = (v: Record<string, string>) => v as CSSProperties;
+const at = cssVars;
 
 export default defineFixture({
   id: 'canvas-comment',

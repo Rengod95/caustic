@@ -1,11 +1,12 @@
 'use client';
-import type { ComponentProps, CSSProperties } from 'react';
+import type { ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size } from '../../lib/common-props.ts';
 import { parseHex } from '../../lib/color-math.ts';
 import {
   colorTileAuditVariants, colorTileFooterVariants, colorTileMarkVariants, colorTileNameVariants, colorTileValueVariants, colorTileVariants,
 } from './color-tile.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 export interface ColorTileAudit {
   /** Label of the background tested against ("White"). */
@@ -43,7 +44,7 @@ export function onColorFor(color: string): string {
 
 /** Read-only color token card: the color fills the tile, the name, value and contrast audit overlay it in a serif display face. */
 export function ColorTile({ name, color, onColor, value, audit, size, radius, className, style, ...props }: ColorTileProps) {
-  const vars = { ...style, '--tile-bg': color, '--tile-fg': onColor ?? onColorFor(color) } as CSSProperties;
+  const vars = { ...style, ...cssVars({ '--tile-bg': color, '--tile-fg': onColor ?? onColorFor(color) }) };
   return (
     <div role="group" aria-label={name} data-slot="color-tile" data-size={size ?? 'md'} className={cn(colorTileVariants({ size, radius }), className)} style={vars} {...props}>
       <b data-slot="color-tile-name" className={colorTileNameVariants({ size })}>{name}</b>

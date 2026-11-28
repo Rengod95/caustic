@@ -13,6 +13,7 @@ import {
   timelineRowListVariants, timelineRowNodeVariants, timelineRowSpineVariants, timelineRowTimeVariants, timelineRowTitleVariants,
   timelineRowVariants, timelineSpineVariants, timelineStrongVariants, timelineTimeVariants, timelineTitleVariants, timelineVariants,
 } from './timeline.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 /** The timeline sizes: the four steps of the timeline scale (xl is not drawn). */
 type TimelineSize = Exclude<Size, 'xl'>;
@@ -23,7 +24,7 @@ const GAP_PX: Record<Exclude<Gap, 'auto'>, number> = { none: 0, xs: 4, sm: 8, md
 const NODE_GAP: Record<TimelineSize, number> = { xs: 10, sm: 12, md: 14, lg: 16 };
 const MARKER_GAP: Record<TimelineSize, number> = { xs: 12, sm: 14, md: 16, lg: 20 };
 const ROW_GAP = 2;
-const gapVar = (px: number): CSSProperties => ({ '--timeline-gap': `${px}px` } as CSSProperties);
+const gapVar = (px: number): CSSProperties => cssVars({ '--timeline-gap': `${px}px` });
 
 interface Ctx {
   itemGap?: Gap | undefined;

@@ -1,7 +1,8 @@
 'use client';
 import { ChevronRight, FlipHorizontal2, Link2, Minus, Plus, RotateCw } from '../../icons/index.ts';
-import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type PointerEvent, type SyntheticEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type PointerEvent, type SyntheticEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 import type { Size, Variant } from '../../lib/common-props.ts';
 import { clamp } from '../../lib/color-math.ts';
 import {
@@ -141,8 +142,6 @@ const hatch = 'repeating-linear-gradient(135deg, var(--cs-color-fill-selected) 0
 const flagged = (flags: boolean | GradientEditorFieldFlags | undefined, field: GradientEditorField) => flags === true || (typeof flags === 'object' && flags[field] === true);
 /** Attributes of a control whose field is being written elsewhere. */
 const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } as const;
-/** A style object with custom properties: CSSProperties has no `--*` keys, so the record is typed by its pattern. */
-const cssVars = (vars: Record<`--${string}`, string>): CSSProperties => vars;
 
 interface StopHexFieldProps {
   variant: Exclude<Variant, 'subtle'>;
