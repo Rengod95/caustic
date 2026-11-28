@@ -62,7 +62,7 @@ export * from './components/kbd/index.ts';
 export * from './components/layer-tree/index.ts';
 export * from './components/list/index.ts';
 export * from './components/list-description/index.ts';
-export * from './components/list-navigation/index.ts';
+export * from './components/nav-list/index.ts';
 export * from './components/list-row-button/index.ts';
 export * from './components/loading-indicator/index.ts';
 export * from './components/menu/index.ts';

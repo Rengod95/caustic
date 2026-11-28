@@ -15,7 +15,7 @@ export default defineRecipe({
       placement: 'start',
       purpose: 'Pages and the layer tree, with a filter field, in a tabbed side panel.',
       roles: ['navigation.local', 'collection.tree', 'input.text'],
-      suggested: ['side-panel', 'tabs', 'list-navigation', 'input', 'layer-tree', 'section-header'],
+      suggested: ['side-panel', 'tabs', 'nav-list', 'input', 'layer-tree', 'section-header'],
     },
     {
       placement: 'canvas',

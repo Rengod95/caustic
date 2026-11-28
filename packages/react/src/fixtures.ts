@@ -56,7 +56,7 @@ import kbd from './components/kbd/kbd.fixture.tsx';
 import layerTree from './components/layer-tree/layer-tree.fixture.tsx';
 import list from './components/list/list.fixture.tsx';
 import listDescription from './components/list-description/list-description.fixture.tsx';
-import listNavigation from './components/list-navigation/list-navigation.fixture.tsx';
+import navList from './components/nav-list/nav-list.fixture.tsx';
 import listRowButton from './components/list-row-button/list-row-button.fixture.tsx';
 import loadingIndicator from './components/loading-indicator/loading-indicator.fixture.tsx';
 import menu from './components/menu/menu.fixture.tsx';
@@ -164,7 +164,7 @@ export const fixtures: Record<string, Fixture> = {
   'layer-tree': layerTree,
   'list': list,
   'list-description': listDescription,
-  'list-navigation': listNavigation,
+  'nav-list': navList,
   'list-row-button': listRowButton,
   'loading-indicator': loadingIndicator,
   'menu': menu,
