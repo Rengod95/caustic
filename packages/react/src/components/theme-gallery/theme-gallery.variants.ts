@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { radiusClass, shadowFlatClass } from '../../lib/common-props.ts';
+import { blockRadiusClass, shadowFlatClass } from '../../lib/common-props.ts';
 
 // variant, radius and shadow are set on ThemeGallery and reach every card; size steps the grid gap. The check on the
 // checked card and the selection outline are always the ink (selection.fill): the preview is the content and cannot invert.
@@ -34,7 +34,7 @@ export const themeGalleryItemVariants = cva([
       ghost: 'bg-transparent shadow-none',
     },
     // The card keeps its own md corner and its hairline unless the consumer sets them.
-    radius: radiusClass,
+    radius: blockRadiusClass,
     shadow: shadowFlatClass,
   },
   defaultVariants: { variant: 'outline', radius: 'md', shadow: 'none' },

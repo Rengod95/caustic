@@ -43,7 +43,7 @@ export interface DatePickerProps extends Omit<ComponentProps<'div'>, 'defaultVal
   onValueChange?: (value: DateValue) => void;
   onOpenChange?: (open: boolean) => void;
   /** Emphasis of the trigger (PickerTrigger variant); outline is the field look. */
-  variant?: Exclude<Variant, 'subtle'> | undefined;
+  variant?: Variant | undefined;
   /** Elevation of the calendar panel (the floating popup); unset keeps the panel's own elevation. */
   shadow?: Shadow | undefined;
   /** Corner radius of the trigger; unset keeps the field corner (md). */

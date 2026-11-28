@@ -1,9 +1,10 @@
 'use client';
-import { useRef, type ComponentProps, type CSSProperties, type KeyboardEvent } from 'react';
+import { useRef, type ComponentProps, type KeyboardEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { colorPickerSwatchDotVariants, colorPickerSwatchVariants, colorPickerSwatchesVariants } from './color-picker-swatches.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 export interface SwatchItem {
   id: string;
@@ -56,7 +57,7 @@ export function ColorPickerSwatches({ items, value, defaultValue = '', onValueCh
     <div
       ref={ref} role="radiogroup" data-slot="color-picker-swatches" onKeyDown={keyDown}
       className={cn(colorPickerSwatchesVariants({ swatchVariant: variant, swatchGap: size }), className)}
-      style={{ ...style, '--swatch-cols': `repeat(${columns}, minmax(0, 1fr))` } as CSSProperties}
+      style={{ ...style, ...cssVars({ '--swatch-cols': `repeat(${columns}, minmax(0, 1fr))` }) }}
       {...props}
     >
       {items.map(item => {
@@ -67,7 +68,7 @@ export function ColorPickerSwatches({ items, value, defaultValue = '', onValueCh
             aria-checked={checked} aria-label={item.label} tabIndex={item.id === tabbable ? 0 : -1}
             onClick={() => setCurrent(item.id)}
             className={colorPickerSwatchVariants({ swatchVariant: variant, swatchRadius: radius })}
-            style={{ '--swatch': item.color } as CSSProperties}
+            style={cssVars({ '--swatch': item.color })}
           >
             {item.token ? <span data-slot="color-picker-swatch-dot" aria-hidden className={colorPickerSwatchDotVariants()} /> : null}
           </button>

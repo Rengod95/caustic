@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps, CSSProperties, ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Tone, Variant } from '../../lib/common-props.ts';
 import { DotOrb } from '../../icons/dot-orb.tsx';
@@ -7,6 +7,7 @@ import { categoryKey, categoryTagClass, type CategoryIndex, type CategoryKind } 
 import {
   badgeCategoryTokenClass, badgeIconVariants, badgeLeadVariants, badgeTokenLabelClass, badgeTokenVariants, badgeSwatchVariants, badgeVariants,
 } from './badge.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 export interface BadgeProps extends ComponentProps<'span'> {
   /** Colour family. neutral is ink; the status tones carry their own wash, solid, edge and text. category takes one of the nine category hues, chosen with category, for a plugin kind or group; never for a status. */
@@ -56,7 +57,7 @@ export function Badge({
   return (
     <span data-slot="badge" data-tone={tone} data-category={key} data-variant={variant} data-token={token || undefined} className={cn(root, hueClass, className)} {...props}>
       {present(swatch) ? (
-        <span data-slot="badge-swatch" aria-hidden className={badgeSwatchVariants({ size: sz })} style={color ? ({ '--swatch': color } as CSSProperties) : undefined}>
+        <span data-slot="badge-swatch" aria-hidden className={badgeSwatchVariants({ size: sz })} style={color ? cssVars({ '--swatch': color }) : undefined}>
           {color ? null : swatch}
         </span>
       ) : null}

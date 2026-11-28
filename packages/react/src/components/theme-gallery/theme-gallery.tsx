@@ -1,6 +1,6 @@
 'use client';
 import { Check } from '../../icons/index.ts';
-import { createContext, useContext, useId, useRef, type ComponentProps, type CSSProperties, type KeyboardEvent } from 'react';
+import { createContext, useContext, useId, useRef, type ComponentProps, type KeyboardEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -10,6 +10,7 @@ import {
   themeGalleryPanelLineVariants, themeGalleryPanelVariants, themeGalleryPreviewVariants, themeGallerySidebarItemVariants,
   themeGallerySidebarVariants, themeGallerySwatchesVariants, themeGallerySwatchVariants, themeGalleryVariants,
 } from './theme-gallery.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 /** The card emphasis: outline (the hairline, default), solid, soft or ghost. */
 type CardVariant = Exclude<Variant, 'subtle'>;
@@ -89,7 +90,7 @@ export function ThemeGalleryItem({ themeId, name, description, preview, checked,
     <button
       type="button" role="radio" data-slot="theme-gallery-item" data-value={themeId} data-state={selected ? 'checked' : 'unchecked'}
       aria-checked={selected} aria-labelledby={nameId} aria-describedby={description != null ? captionId : undefined} tabIndex={selected || !ctx?.value ? 0 : -1} disabled={disabled}
-      className={cn(themeGalleryItemVariants({ variant: ctx?.variant, radius: ctx?.radius, shadow: ctx?.shadow }), className)} style={{ '--m-bg': preview.background, '--m-surf': preview.surface, '--m-acc': preview.accent, '--m-ink': preview.ink, '--m-muted': preview.muted, '--m-r': preview.radius } as CSSProperties}
+      className={cn(themeGalleryItemVariants({ variant: ctx?.variant, radius: ctx?.radius, shadow: ctx?.shadow }), className)} style={cssVars({ '--m-bg': preview.background, '--m-surf': preview.surface, '--m-acc': preview.accent, '--m-ink': preview.ink, '--m-muted': preview.muted, '--m-r': preview.radius })}
       onClick={e => { onClick?.(e); if (!e.defaultPrevented) ctx?.select(themeId); }}
       {...props}
     >

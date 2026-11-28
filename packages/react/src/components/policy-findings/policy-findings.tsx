@@ -8,6 +8,7 @@ import {
   policyFindingsActionVariants, policyFindingsBodyVariants, policyFindingsFindingVariants, policyFindingsListVariants, policyFindingsLocationVariants,
   policyFindingsSeverityVariants, policyFindingsSummaryVariants, policyFindingsTitleVariants, policyFindingsVariants, type PolicyFindingsVariantProps,
 } from './policy-findings.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 const SizeContext = createContext<Exclude<Size, 'xl'>>('md');
 
@@ -65,7 +66,7 @@ export function PolicyFindingsList({ size = 'md', className, children, ...props 
     <SizeContext.Provider value={size}>
       <ul data-slot="policy-findings-list" role="list" className={cn(policyFindingsListVariants(), className)} {...props}>
         {Children.map(children, (child, i) => (isValidElement<{ style?: CSSProperties }>(child)
-          ? cloneElement(child, { style: { '--cs-stagger-index': i, ...child.props.style } as CSSProperties })
+          ? cloneElement(child, { style: { ...cssVars({ '--cs-stagger-index': i }), ...child.props.style } })
           : child))}
       </ul>
     </SizeContext.Provider>

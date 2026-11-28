@@ -1,10 +1,11 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { blockRadiusClass } from '../../lib/common-props.ts';
 
 // variant is the track: soft = inset fill + border-subtle hairline; outline = transparent + border hairline; solid = fill-pressed
 // track, no edge; ghost = no fill, no edge. The track is inset, not floating: no shadow axis.
 // relative and group: a single group draws its sliding thumb in the track (toggleGroupThumb), under the items.
 export const toggleGroupVariants = cva(
-  'relative group/toggle-group inline-flex gap-2 rounded-md p-4',
+  'relative group/toggle-group inline-flex gap-2 p-4',
   {
     variants: {
       variant: {
@@ -14,10 +15,9 @@ export const toggleGroupVariants = cva(
         ghost: 'bg-transparent',
       },
       orientation: { horizontal: 'flex-row', vertical: 'flex-col' },
-      // The default key keeps the component's own corner (''); every other key sets that token (written out so Tailwind, which scans ./components only, generates them).
-      radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: '' },
+      radius: blockRadiusClass,
     },
-    defaultVariants: { variant: 'soft', orientation: 'horizontal', radius: 'xl' },
+    defaultVariants: { variant: 'soft', orientation: 'horizontal', radius: 'md' },
   },
 );
 

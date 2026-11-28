@@ -2,7 +2,7 @@
 import { Check, ChevronRight, GripVertical, Plus } from '../../icons/index.ts';
 import {
   Children, cloneElement, createContext, isValidElement, useContext, useEffect, useId, useLayoutEffect, useRef, useState,
-  type ComponentProps, type CSSProperties, type KeyboardEvent, type MouseEvent, type MouseEventHandler, type PointerEvent,
+  type ComponentProps, type KeyboardEvent, type MouseEvent, type MouseEventHandler, type PointerEvent,
   type ReactElement, type ReactNode, type Ref,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
@@ -23,6 +23,7 @@ import {
 import { useListReorder, type ListReorder, type ListReorderAnnouncement, type ListReorderEvent } from './use-list-reorder.ts';
 import { useListSelection, type ListSelection, type ListSelectionIndicator, type ListSelectionMode } from './use-list-selection.ts';
 import { useRowActions, type ListRowAction, type ListRowActionsMode, type RowActions } from './use-row-actions.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 type Surface = 'grouped' | 'opaque';
 /** Row sizes: xs, sm, md, lg (the list has no xl). */
@@ -414,7 +415,7 @@ export function ListRow({
   }
 
   const y = moving ? moving.offset(itemValue!) : 0;
-  const rowStyle = y !== 0 ? ({ ...style, '--li-y': `${y}px` } as CSSProperties) : style;
+  const rowStyle = y !== 0 ? ({ ...style, ...cssVars({ '--li-y': `${y}px` }) }) : style;
   const leadWrap = kind === 'thumb' || kind === 'avatar' || kind === 'tile' || (kind === 'check' && ownIndicator);
   const content = (
     <>

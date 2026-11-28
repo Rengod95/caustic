@@ -8,8 +8,8 @@ import { paginationButton, paginationGap, paginationStepVariants, paginationVari
 
 /** variant, radius and size style every page button (the root is a bare row). */
 export interface PaginationProps extends Omit<ComponentProps<'nav'>, 'defaultValue' | 'onChange'> {
-  /** Emphasis of every page button: ghost (default), soft, outline or solid. */
-  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Emphasis of every page button: ghost (default), soft, subtle, outline or solid. */
+  variant?: Variant | undefined;
   /** Corner radius of every page button. Unset keeps sm. */
   radius?: Radius | undefined;
   /** Page button height step: xs, sm, md (default) and lg. */

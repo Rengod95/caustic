@@ -1,5 +1,4 @@
 import { Component, Ellipsis, LayoutPanelLeft, WandSparkles } from '../../icons/index.ts';
-import type { CSSProperties } from 'react';
 import { defineFixture } from '../../lib/fixture.ts';
 import { Button } from '../button/index.ts';
 import { Kbd } from '../kbd/index.ts';
@@ -10,10 +9,11 @@ import { formatPercent, parsePercent } from '../number-stepper/percent-format.ts
 import { FloatingBar, FloatingBarItem, FloatingBarSeparator } from '../floating-bar/index.ts';
 import { FrameLabel } from '../frame-label/index.ts';
 import { CanvasSelection, type CanvasSelectionProps } from './canvas-selection.tsx';
+import { cssVars } from '../../lib/css-vars.ts';
 
 const marksH = Array.from({ length: 9 }, (_, i) => ({ at: 80 + i * 100, label: String(i * 100) }));
 const marksV = Array.from({ length: 4 }, (_, i) => ({ at: 60 + i * 100, label: String(i * 100) }));
-const at = (x: number, y: number) => ({ '--x': `${x}px`, '--y': `${y}px` }) as CSSProperties;
+const at = (x: number, y: number) => cssVars({ '--x': `${x}px`, '--y': `${y}px` });
 
 export default defineFixture({
   id: 'canvas-selection',

@@ -1,9 +1,10 @@
 'use client';
-import { useRef, type ComponentProps, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
+import { useRef, type ComponentProps, type KeyboardEvent, type PointerEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { angleDialHubVariants, angleDialNeedleVariants, angleDialTickVariants, angleDialVariants } from './angle-dial.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 /** Common props: variant and radius style the face, size sets the dial and the needle. */
 export interface AngleDialProps extends Omit<ComponentProps<'span'>, 'defaultValue' | 'onChange' | 'children' | 'aria-label'> {
@@ -79,7 +80,7 @@ export function AngleDial({ label, valueText, value, defaultValue = 0, step = 1,
       data-slot="angle-dial" role="slider" tabIndex={disabled ? -1 : 0} data-disabled={disabled || undefined}
       aria-label={label} aria-valuemin={0} aria-valuemax={359} aria-valuenow={current} aria-valuetext={valueText?.(current)} aria-disabled={disabled || undefined}
       onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={keyDown} onKeyUp={keyUp}
-      className={cn(angleDialVariants({ variant, radius, size }), className)} style={{ ...style, '--dial-angle': `${current}deg` } as CSSProperties}
+      className={cn(angleDialVariants({ variant, radius, size }), className)} style={{ ...style, ...cssVars({ '--dial-angle': `${current}deg` }) }}
       {...props}
     >
       {([0, 90, 180, 270] as const).map(at => <span key={at} data-slot="angle-dial-tick" aria-hidden className={angleDialTickVariants({ at })} />)}

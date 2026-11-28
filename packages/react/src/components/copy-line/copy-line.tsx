@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState, type ComponentProps, type CSSProperties } from 'react';
+import { useEffect, useState, type ComponentProps } from 'react';
 import { Check, Copy } from '../../icons/index.ts';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Radius } from '../../lib/common-props.ts';
@@ -7,6 +7,7 @@ import { IconButton } from '../icon-button/icon-button.tsx';
 import {
   codeBlockFrameVariants, codeBlockTextVariants, copyLineText, copyLineVariants, type CopyLineVariant,
 } from './copy-line.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 export type { CopyLineVariant } from './copy-line.variants.ts';
 
@@ -116,7 +117,7 @@ export function CodeBlock({
         role="region"
         aria-label={ariaLabel}
         tabIndex={0}
-        style={{ '--copy-line-max-h': `${maxHeight}px` } as CSSProperties}
+        style={cssVars({ '--copy-line-max-h': `${maxHeight}px` })}
         className={codeBlockTextVariants({ size, wrap })}
       >
         <code>{text}</code>

@@ -1,7 +1,7 @@
 'use client';
 import { useRef, type ComponentProps, type KeyboardEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Size, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { alignmentPadCell, alignmentPadMark, alignmentPadVariants } from './alignment-pad.variants.ts';
 
@@ -25,7 +25,7 @@ export interface AlignmentPadProps extends Omit<ComponentProps<'div'>, 'defaultV
   /** soft (default) = the neutral well with its hairline; solid = an opaque surface; outline = the edge only; ghost = no well. */
   variant?: Exclude<Variant, 'subtle'> | undefined;
   /** Corner of the well. Unset keeps md. */
-  radius?: Radius | undefined;
+  radius?: BlockRadius | undefined;
   /** Pad box: lg (default, 96px), md 72, sm 64, xs 48. */
   size?: Exclude<Size, 'xl'> | undefined;
   /** aria-label of the group ("Alignment"). Required; no built-in default. */

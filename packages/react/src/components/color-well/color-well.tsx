@@ -1,8 +1,9 @@
 'use client';
-import { cloneElement, isValidElement, type ComponentProps, type CSSProperties, type KeyboardEvent, type ReactElement, type ReactNode } from 'react';
+import { cloneElement, isValidElement, type ComponentProps, type KeyboardEvent, type ReactElement, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { radiusClass, type Radius, type Size, type Variant } from '../../lib/common-props.ts';
 import { colorWellPaintVariants, colorWellVariants } from './color-well.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 /**
  * Common props this swatch supports (lib/common-props.ts): variant = the swatch edge (default outline: the 1px hairline;
@@ -26,7 +27,7 @@ export interface ColorWellProps extends Omit<ComponentProps<'span'>, 'color'> {
 export function ColorWell({ size, variant, radius, color, selected = false, asChild = false, className, style, children, onClick, ...props }: ColorWellProps) {
   const mixed = color === null;
   const interactive = asChild || onClick != null;
-  const vars = { ...style, ...(color ? { '--well-color': color } : {}) } as CSSProperties;
+  const vars = { ...style, ...cssVars(color ? { '--well-color': color } : {}) };
   const inner: ReactNode = <span data-slot="color-well-paint" aria-hidden className={colorWellPaintVariants({ mixed, edge: variant })} />;
   const className2 = cn(
     colorWellVariants({ size, interactive }),

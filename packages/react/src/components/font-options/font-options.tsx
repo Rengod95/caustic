@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps, CSSProperties, ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -8,6 +8,7 @@ import { Slider } from '../slider/slider.tsx';
 import {
   fontOptionsAxesVariants, fontOptionsAxisTagVariants, fontOptionsAxisVariants, fontOptionsSampleVariants, fontOptionsStageVariants, fontOptionsVariants,
 } from './font-options.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 export interface FontAxis { tag: string; label: string; min: number; max: number }
 export interface FontOptionsValue { axes: Record<string, number> }
@@ -37,10 +38,10 @@ export function FontOptions({
   const axisValue = (a: FontAxis) => current.axes[a.tag] ?? a.min;
   const setAxis = (tag: string, v: number) => setCurrent({ ...current, axes: { ...current.axes, [tag]: v } });
 
-  const vars = {
-    ['--face' as string]: cssFamily ?? 'inherit',
-    ['--fvs' as string]: axes.map(a => `"${a.tag}" ${axisValue(a)}`).join(', ') || 'normal',
-  } as CSSProperties;
+  const vars = cssVars({
+    '--face': cssFamily ?? 'inherit',
+    '--fvs': axes.map(a => `"${a.tag}" ${axisValue(a)}`).join(', ') || 'normal',
+  });
 
   return (
     <div data-slot="font-options" className={cn(fontOptionsVariants(), className)} {...props}>

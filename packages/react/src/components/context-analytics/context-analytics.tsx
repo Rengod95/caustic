@@ -1,5 +1,5 @@
 'use client';
-import { createContext, useContext, type ComponentProps, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { createContext, useContext, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { type BlockRadius, type Size, type Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -8,6 +8,7 @@ import {
   contextAnalyticsRound, contextAnalyticsRoundButton, contextAnalyticsRoundOut, contextAnalyticsRounds, contextAnalyticsSegment,
   contextAnalyticsSummary, contextAnalyticsSummaryRound, contextAnalyticsSummaryShare, contextAnalyticsVariants,
 } from './context-analytics.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 /** The series of a composition part (its chart colour). */
 export type ContextAnalyticsSeries = 'scene' | 'tokens' | 'transcript' | 'tools' | 'free';
@@ -52,7 +53,7 @@ export function ContextAnalyticsRound({ total, out, selected = false, className,
       data-slot="context-analytics-round" data-selected={selected ? '' : undefined}
       className={cn(contextAnalyticsRound({ column: variant, radius, selected }), className)}
       {...props}
-      style={{ '--ca-h': `${Math.max(4, total)}%`, '--ca-out': `${total ? (out / total) * 100 : 0}%` } as CSSProperties}
+      style={cssVars({ '--ca-h': `${Math.max(4, total)}%`, '--ca-out': `${total ? (out / total) * 100 : 0}%` })}
     >
       <b data-slot="context-analytics-round-out" className={contextAnalyticsRoundOut()} />
     </i>
@@ -67,7 +68,7 @@ export interface ContextAnalyticsSegmentProps extends Omit<ComponentProps<'i'>, 
 }
 
 export function ContextAnalyticsSegment({ series = 'scene', value = 0, className, ...props }: ContextAnalyticsSegmentProps) {
-  return <i data-slot="context-analytics-segment" data-series={series} className={cn(contextAnalyticsSegment({ series }), className)} {...props} style={{ '--ca-w': `${value}%` } as CSSProperties} />;
+  return <i data-slot="context-analytics-segment" data-series={series} className={cn(contextAnalyticsSegment({ series }), className)} {...props} style={cssVars({ '--ca-w': `${value}%` })} />;
 }
 
 /**

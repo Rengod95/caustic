@@ -2,11 +2,11 @@
 import { ChevronRight, Ellipsis } from '../../icons/index.ts';
 import { Children, createContext, isValidElement, useContext, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Size, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { IconButton, type IconButtonProps } from '../icon-button/icon-button.tsx';
 import { breadcrumbCurrent, breadcrumbIcon, breadcrumbItem, breadcrumbSeparator, breadcrumbVariants } from './breadcrumb.variants.ts';
 
-type TrailProps = { radius?: Radius | undefined; size?: Exclude<Size, 'xl'> | undefined };
+type TrailProps = { radius?: BlockRadius | undefined; size?: Exclude<Size, 'xl'> | undefined };
 const TrailCtx = createContext<TrailProps>({});
 
 /** Common props: variant styles the whole row (ghost = bare, default), radius the item corners (the row takes one step more), size type and padding. */
@@ -16,7 +16,7 @@ export interface BreadcrumbProps extends Omit<ComponentProps<'nav'>, 'aria-label
   /** The face of the whole row: ghost (default) = no face; soft = a muted surface; outline = a 1px border; solid = a raised bar. */
   variant?: Exclude<Variant, 'subtle'> | undefined;
   /** Corner of the items. Unset keeps sm for the items and md for the row. */
-  radius?: Radius | undefined;
+  radius?: BlockRadius | undefined;
   /** Type and padding. Unset keeps md. */
   size?: Exclude<Size, 'xl'> | undefined;
   /** The trail: BreadcrumbItem, BreadcrumbEllipsis and one BreadcrumbCurrent. */

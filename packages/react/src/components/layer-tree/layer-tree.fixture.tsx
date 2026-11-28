@@ -1,8 +1,8 @@
 import { Component, Frame, Image, LayoutGrid, Eye, EyeOff, Lock, Rows3, Search, Square, Type } from '../../icons/index.ts';
-import type { CSSProperties } from 'react';
 import { defineFixture } from '../../lib/fixture.ts';
 import { Input } from '../input/input.tsx';
 import { LayerTree, LayerTreeItem, type LayerDropPosition, type LayerTreeAnnouncement, type LayerTreeProps } from './layer-tree.tsx';
+import { cssVars } from '../../lib/css-vars.ts';
 
 type StateProps = { selected?: boolean; secondary?: boolean; invisible?: boolean; locked?: boolean; component?: boolean; drop?: LayerDropPosition };
 
@@ -27,7 +27,7 @@ const labels = {
   stateLabels: { hidden: 'hidden', locked: 'locked', agent: 'edited by the agent' },
 };
 
-const ghostAt = { '--ghost-x': '150px', '--ghost-y': '44px' } as CSSProperties;
+const ghostAt = cssVars({ '--ghost-x': '150px', '--ghost-y': '44px' });
 
 export default defineFixture({
   id: 'layer-tree',

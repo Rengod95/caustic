@@ -1,6 +1,6 @@
 'use client';
 import { ChevronDown, Link2, Plus, Unlink } from '../../icons/index.ts';
-import { cloneElement, createContext, Fragment, isValidElement, type ComponentProps, type CSSProperties, type MouseEvent, type ReactElement, type ReactNode, useContext } from 'react';
+import { cloneElement, createContext, Fragment, isValidElement, type ComponentProps, type MouseEvent, type ReactElement, type ReactNode, useContext } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { Badge } from '../badge/badge.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
@@ -11,9 +11,10 @@ import {
   inspectorBindingsNameVariants, inspectorBindingsPropertyIconVariants, inspectorBindingsPropertyVariants, inspectorBindingsRowVariants, inspectorBindingsSelectorVariants,
   inspectorBindingsSwatchVariants, inspectorBindingsVariants, type InspectorBindingsVariantProps,
 } from './inspector-bindings.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 /** The stack's common props, read by its rows. */
-interface BindingsStyle { variant?: Exclude<Variant, 'subtle'> | undefined; radius?: Radius | undefined; size?: Exclude<Size, 'xl'> | undefined }
+interface BindingsStyle { variant?: Variant | undefined; radius?: Radius | undefined; size?: Exclude<Size, 'xl'> | undefined }
 const BindingsContext = createContext<BindingsStyle>({});
 
 export interface BindingOption { value: string; label: ReactNode; disabled?: boolean | undefined; group?: string | undefined }
@@ -61,8 +62,8 @@ export interface InspectorBindingsRowProps extends Omit<ComponentProps<'div'>, '
 }
 
 export interface InspectorBindingsProps extends ComponentProps<'div'> {
-  /** Emphasis of the bound-token selectors: soft (default), solid, outline or ghost. */
-  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Emphasis of the bound-token selectors: soft (default), solid, subtle, outline or ghost. */
+  variant?: Variant | undefined;
   /** Corner radius of the cards: every row and the add row. Unset keeps md. */
   radius?: Radius | undefined;
   /** Row height and type step: xs, sm, md (default) and lg. */
@@ -116,7 +117,7 @@ export function InspectorBindingsRow({
       {swatch != null && (
         <span
           data-slot="inspector-bindings-swatch" aria-hidden className={inspectorBindingsSwatchVariants()}
-          style={color ? ({ '--swatch': color } as CSSProperties) : undefined}
+          style={color ? cssVars({ '--swatch': color }) : undefined}
         >
           {color ? null : swatch}
         </span>
@@ -150,7 +151,7 @@ export function InspectorBindingsRow({
             <>
               <Link2 data-slot="inspector-bindings-link" aria-hidden className={cn(inspectorBindingsGlyphVariants(glyph))} />
               {swatch != null && (
-                <span data-slot="inspector-bindings-swatch" aria-hidden className={inspectorBindingsSwatchVariants()} style={color ? ({ '--swatch': color } as CSSProperties) : undefined}>{color ? null : swatch}</span>
+                <span data-slot="inspector-bindings-swatch" aria-hidden className={inspectorBindingsSwatchVariants()} style={color ? cssVars({ '--swatch': color }) : undefined}>{color ? null : swatch}</span>
               )}
             </>
           ) } as object)}

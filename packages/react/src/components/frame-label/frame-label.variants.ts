@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { radiusClass } from '../../lib/common-props.ts';
+import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 
 /** Name and size of a frame, written above it. Artboard labels are canvas.label with a diamond (canvas.selection when selected); frame labels are quieter. */
 export const frameLabelVariants = cva('pointer-events-none absolute top-(--rect-t) left-(--rect-l) flex items-center text-caption font-medium whitespace-nowrap transition-colors duration-quick ease-standard', {
@@ -8,10 +8,11 @@ export const frameLabelVariants = cva('pointer-events-none absolute top-(--rect-
       artboard: 'gap-6 text-text-tertiary',
       frame: 'gap-6 text-text-tertiary',
     },
-    // Common props (lib/common-props.ts). Ghost is the plain label: text only, no fill or edge. The other variants turn the
+    // Common props (lib/common-props.ts). Ghost is the plain label: text only, no fill or edge. Subtle is soft plus a 1px border edge. The other variants turn the
     // label into a tag in the neutral colour (fill or edge, 4px inline padding); its marker and size take the label colour.
     variant: {
       solid: 'bg-surface-inverse px-4 text-text-inverse *:text-current',
+      subtle: `bg-fill-pressed px-4 text-text-secondary *:text-current ${subtleEdgeClass.neutral}`,
       soft: 'bg-fill-pressed px-4 text-text-secondary *:text-current',
       outline: 'px-4 text-text-secondary shadow-[inset_0_0_0_1px_var(--cs-color-border)] *:text-current',
       ghost: '',

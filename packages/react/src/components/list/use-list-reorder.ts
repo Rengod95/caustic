@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type RefObject } from 'react';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 export interface ListReorderEvent { id: string; from: number; to: number; order: string[] }
 
@@ -300,7 +301,7 @@ export function useListReorder({
       const held = drag?.id === id;
       return {
         'data-item-value': id, 'data-dragging': held || picked === id || undefined, 'data-follow': held || undefined,
-        style: y !== 0 ? ({ '--li-y': `${y}px` } as CSSProperties) : undefined,
+        style: y !== 0 ? cssVars({ '--li-y': `${y}px` }) : undefined,
         onPointerDown: e => startPointer(e, id), onPointerMove: movePointer, onPointerUp: endPointer, onPointerCancel: cancelPointer,
       };
     },

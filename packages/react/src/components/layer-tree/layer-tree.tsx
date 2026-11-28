@@ -2,7 +2,7 @@
 import { Check, ChevronRight, Eye, EyeOff, Lock, LockOpen } from '../../icons/index.ts';
 import {
   Children, createContext, isValidElement, useContext, useId, useLayoutEffect, useRef, useState,
-  type ComponentProps, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactElement, type ReactNode, type RefObject,
+  type ComponentProps, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactElement, type ReactNode, type RefObject,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -13,6 +13,7 @@ import {
   layerTreeIconVariants, layerTreeLabelVariants, layerTreeMarkVariants, layerTreeRowRadiusVariants, layerTreeRowVariants, layerTreeTagVariants, layerTreeLockVariants,
   layerTreeTwistyVariants, layerTreeVisibilityVariants, layerTreeVariants,
 } from './layer-tree.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 export type LayerDropPosition = 'before' | 'after' | 'inside';
 export interface LayerTreeMoveEvent { ids: string[]; targetId: string; position: LayerDropPosition }
@@ -67,8 +68,8 @@ export interface LayerTreeItemProps extends Omit<ComponentProps<'div'>, 'childre
  * component, agent, tag, caption, end and drop.
  */
 export interface LayerTreeProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'value' | 'children'> {
-  /** Emphasis of the drop-inside row: soft (default), solid, outline or ghost. */
-  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Emphasis of the drop-inside row: soft (default), solid, subtle, outline or ghost. */
+  variant?: Variant | undefined;
   /** Corner radius of the rows (hover, selection and drop shapes). Unset keeps sm. */
   radius?: Radius | undefined;
   /** Row height and type step: xs, sm, md (default) and lg. */
@@ -128,7 +129,7 @@ interface Ctx {
   lockLabel: LayerTreeProps['lockLabel'];
   stateLabels: LayerTreeProps['stateLabels'];
   /** Common props the rows read: drop emphasis, row size and radius. */
-  variant: Exclude<Variant, 'subtle'> | undefined;
+  variant: Variant | undefined;
   size: Exclude<Size, 'xl'> | undefined;
   radius: Radius | undefined;
   /** False until the tree's first commit: rows that mount later are new and rise. */
@@ -465,7 +466,7 @@ export function LayerTree({
 
   const ghostLabel = dragLabel ?? drag?.label;
   const ghostIcon = drag ? drag.icon : dragIcon;
-  const rootStyle = drag ? ({ ...style, '--ghost-x': `${drag.x}px`, '--ghost-y': `${drag.y}px` } as CSSProperties) : style;
+  const rootStyle = drag ? ({ ...style, ...cssVars({ '--ghost-x': `${drag.x}px`, '--ghost-y': `${drag.y}px` }) }) : style;
 
   return (
     <TreeContext.Provider value={ctx}>
@@ -514,7 +515,7 @@ export function LayerTreeItem({
       tabIndex={ctx.tabId === itemId ? 0 : -1}
       data-selected={isSelected || undefined} data-primary={isPrimary || undefined} data-secondary={isSecondary || undefined}
       data-hidden={invisible || undefined} data-locked={locked || undefined} data-component={component || undefined} data-drop={dropPos}
-      style={{ ...style, '--depth': depth } as CSSProperties}
+      style={{ ...style, ...cssVars({ '--depth': depth }) }}
       className={cn(layerTreeRowVariants({ variant: ctx.variant, size: ctx.size, enter: rise }), layerTreeRowRadiusVariants({ radius: ctx.radius }), className)}
       onFocus={e => { if (e.target === e.currentTarget) ctx.setFocus(itemId); }}
       onClick={e => ctx.click(e, itemId)}
