@@ -87,6 +87,28 @@
 - 1.0.0으로 버전을 매기고 태그를 단다.
 - Fresnel 소스 교체는 별도 계획으로 진행한다. 이 계획에서는 submodule을 새 태그로 올렸을 때 Fresnel 빌드가 깨지는 곳의 목록만 만든다.
 
+### 에이전트 컨텍스트 트랙 (2단계부터 병렬)
+
+코딩 에이전트가 Caustic을 찾고, 고르고, 확인하고, 응용할 수 있게 만든다. 근거는 [docs/research/llm-context-2026-11.md](docs/research/llm-context-2026-11.md)(기존 라이브러리)와 [docs/research/llm-context-new-libraries-2026-11.md](docs/research/llm-context-new-libraries-2026-11.md)(최신 라이브러리)다.
+
+지금 Caustic에는 catalog.json과 llms.txt, `caustic find/show/check/init`, 에이전트 스킬, 구조화된 스펙이 있다. 용도로 컴포넌트를 고르는 기능(roles, consider, 순위 매긴 find)과 `check`는 조사한 라이브러리보다 앞서 있다. 빠진 것은 전달 경로(컴포넌트별 마크다운, MCP, 설정 명령)와 토큰 값, 생성 품질 측정이다.
+
+| 순서 | 할 일 | 따르는 사례 | 노력 |
+|---|---|---|---|
+| A1 | 카탈로그에서 컴포넌트별 `.md`와 `llms-full.txt`, 용도별 묶음을 만든다. 문서 사이트가 같은 파일을 내주고, `Accept: text/markdown` 요청에 마크다운을 돌려준다. llms.txt 머리에 "에이전트에게" 안내(먼저 읽을 것, 이름을 추측하지 말 것, 언제 쓰지 말 것)를 넣는다. | llmstxt.org, MUI, Mantine, HeroUI, Chakra | S~M |
+| A2 | `caustic prompt <id\|recipe>`: 설치 경로, 프로젝트에 맞추는 규칙, 바꾸면 안 되는 것, 점검 목록, 소스를 담은 통합 프롬프트를 만든다. 문서 페이지의 "Copy prompt" 단추도 같은 생성기를 쓴다. | Aceternity, React Bits | S |
+| A3 | `caustic info --json`(또는 `doctor`): 설치된 버전, 토큰, 스킬 버전과 digest를 알려 주고, 스킬이 코드를 쓰기 전에 먼저 부른다. | shadcn `info`, Agent Skills Discovery | S |
+| A4 | `caustic init --client claude\|agents\|cursor`: AGENTS.md나 CLAUDE.md 블록과 MCP 설정을 프로젝트에 써 준다. | Ant `setup --client`, HeroUI, Figma rules | S |
+| A5 | 카탈로그와 CLI 위에 얇은 로컬 MCP 서버를 올린다: 목록, 검색, 컴포넌트 정보, 예시, 토큰, check, prompt, plan. | MUI, Chakra, Primer, Ant, Nuxt UI | M |
+| A6 | `caustic plan "<요구 문장>"`: recipe와 find를 묶어 화면 구성안을 돌려준다. | shadcn.io `plan_page`, 21st | M |
+| A7 | 토큰을 W3C DTCG 형식으로 값과 함께 내보내고, 사양을 따르는 `DESIGN.md`를 쓴다. | Ant `design.md`, Google DESIGN.md | M |
+| A8 | `check`에 모션과 접근성 규칙을 더한다. 스펙의 시험 시나리오로 실제 화면 접근성 검사를 돌린다. | Atlassian, Storybook, Animate UI | L |
+| A9 | 평가 묶음: 요구 문장 20개쯤으로 에이전트가 만든 화면을 `check`로 채점해, 컨텍스트를 바꿀 때마다 비교한다. | 공개 사례 없음 | L |
+
+- A1~A4는 새 데이터 없이 catalog.json에서 만들 수 있어 한 묶음으로 진행한다. A5는 그 위에 올린다.
+- 원칙 문서(PRINCIPLES.md)의 "고르는 법"과 "확인하는 법"을 A1의 마크다운과 A2의 프롬프트가 그대로 싣는다. 그래서 1단계 재작성이 끝난 뒤 시작한다.
+- Open in v0/ChatGPT 같은 외부 생성 링크는 두지 않는다. 프로젝트 맥락이 외부 서비스로 나가기 때문이다.
+
 ## 3. 오너가 정할 것
 
 1. **배포 방식.**
