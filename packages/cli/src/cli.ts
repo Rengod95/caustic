@@ -57,6 +57,7 @@ usage
   caustic plan "<requirement>"              a screen composition: recipe, components with roles, install commands, prompts
   caustic mcp                               run the local MCP server on stdio (list, find, info, prompt, tokens, check, plan)
   caustic info                              installed versions, catalog digest, tokens and skill
+  caustic docs <guide|tokens|design|llms|llms-full>   a bundled doc as plain text (the same text the Caustic block points to)
   caustic check <files…> [--rules a,b] [--github] [--advisory] [--list-rules]
   caustic init [--dir path] [--force] [--no-skill] [--target dir] [--alias a] [--css file] [--registry url]
                                             install the caustic skill (default .claude/skills/caustic) and write caustic.json
@@ -225,6 +226,23 @@ function findCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
   }
   lines.push(`next: caustic show ${r.results.slice(0, 2).map(x => x.id).join(' ')} --depth api`);
   out(lines);
+}
+
+/** The bundled docs, next to catalog.json in @caustic/catalog. Keys are the names `caustic docs` takes. */
+const DOC_FILES: Record<string, string> = { guide: 'guide.md', tokens: 'tokens.md', design: 'DESIGN.md', llms: 'llms.txt', 'llms-full': 'llms-full.txt' };
+
+function docs(p: Parsed, asJson: boolean) {
+  const names = Object.keys(DOC_FILES);
+  const name = p.positionals[0];
+  if (!name) throw new UsageError(`docs needs a name: caustic docs <${names.join('|')}>`, names);
+  const file = DOC_FILES[name];
+  if (!file) throw new UsageError(`unknown doc "${name}"; use one of ${names.join(', ')}`, closest(name, names));
+  const catalogJson = catalogFile();
+  const path = catalogJson ? join(dirname(catalogJson), file) : undefined;
+  if (!path || !existsSync(path)) throw new CatalogError(`${file} is missing from the installed @caustic/catalog; reinstall @caustic/cli`);
+  const text = readFileSync(path, 'utf8');
+  if (asJson) json({ name, file, text });
+  else process.stdout.write(text);
 }
 
 export function showData(c: CatalogComponent, depth: Depth) {
@@ -475,6 +493,7 @@ const COMMANDS: Record<string, { bools: string[]; values: string[] }> = {
   prompt: { bools: ['no-source'], values: ['registry'] },
   plan: { bools: [], values: [] },
   mcp: { bools: [], values: [] },
+  docs: { bools: [], values: [] },
   info: { bools: [], values: [] },
   check: { bools: ['github', 'advisory', 'list-rules'], values: ['rules'] },
   init: { bools: ['force', 'dry-run', ...INIT_FLAGS.bools], values: ['dir', 'client', ...INIT_FLAGS.values] },
@@ -497,6 +516,7 @@ export async function main(argv: string[]): Promise<number> {
     if (p.flags.help || name === 'help') { out([HELP]); return 0; }
     if (name === 'init') { await init(p, asJson); return 0; }
     if (name === 'add' || name === 'diff' || name === 'update') return await registryCommand(name, p);
+    if (name === 'docs') { docs(p, asJson); return 0; }
     const catalog = loadCatalog();
     switch (name) {
       case '': if (p.positionals.length) throw new UsageError(`unexpected "${p.positionals[0]}"`); status(catalog, asJson); return 0;

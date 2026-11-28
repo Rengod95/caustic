@@ -23,8 +23,28 @@ describe('init --client', () => {
     const text = readFileSync(join(dir, 'AGENTS.md'), 'utf8');
     assert.match(text, /^<!-- caustic:begin/);
     assert.match(text, /Do not guess names/);
-    for (const c of ['caustic prompt', 'caustic info', 'caustic find', 'caustic check', 'llms.txt']) assert.ok(text.includes(c), c);
+    for (const c of ['caustic prompt', 'caustic info', 'caustic find', 'caustic check', 'caustic docs llms']) assert.ok(text.includes(c), c);
     assert.ok(existsSync(join(dir, 'caustic.json')));
+  });
+  it('links the bundled docs when @caustic/catalog is installed in the app', () => {
+    const dir = tmp();
+    mkdirSync(join(dir, 'node_modules/@caustic/catalog/dist'), { recursive: true });
+    writeFileSync(join(dir, 'node_modules/@caustic/catalog/dist/llms.txt'), 'index\n');
+    assert.equal(run(dir, 'init', '--client', 'agents', '--no-skill').status, 0);
+    const text = readFileSync(join(dir, 'AGENTS.md'), 'utf8');
+    const base = 'node_modules/@caustic/catalog/dist';
+    for (const f of ['guide.md#choosing', 'tokens.md', 'DESIGN.md', 'guide.md#checking']) assert.ok(text.includes(`(${base}/${f})`), f);
+    assert.ok(text.includes(`The full index is \`${base}/llms.txt\``), 'index line');
+    assert.ok(text.includes(`\`${base}/components/<id>.md\``), 'component files');
+    assert.ok(!text.includes('caustic docs guide'), 'no command where a link works');
+  });
+  it('names the CLI commands instead of links when @caustic/catalog is not installed', () => {
+    const dir = tmp();
+    assert.equal(run(dir, 'init', '--client', 'agents', '--no-skill').status, 0);
+    const text = readFileSync(join(dir, 'AGENTS.md'), 'utf8');
+    assert.ok(!text.includes('node_modules/'), 'no path into node_modules');
+    assert.ok(!/\]\([^)]*\.md/.test(text), 'no markdown link to a doc file');
+    for (const c of ['`caustic docs guide`', '`caustic docs tokens`', '`caustic docs design`', 'The full index is `caustic docs llms`', '`caustic show <id> --depth full`', '`caustic prompt <id>`']) assert.ok(text.includes(c), c);
   });
   it('is idempotent and keeps what the user wrote outside the markers', () => {
     const dir = tmp();

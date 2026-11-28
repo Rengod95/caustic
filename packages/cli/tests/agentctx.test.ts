@@ -62,6 +62,24 @@ describe('caustic prompt', () => {
   });
 });
 
+describe('caustic docs', () => {
+  it('prints each bundled doc as it is in @caustic/catalog', () => {
+    for (const [name, file] of [['guide', 'guide.md'], ['tokens', 'tokens.md'], ['design', 'DESIGN.md'], ['llms', 'llms.txt'], ['llms-full', 'llms-full.txt']]) {
+      const r = run('docs', name);
+      assert.equal(r.status, 0, r.stderr);
+      assert.equal(r.stdout, readFileSync(join(dist, file), 'utf8'), name);
+    }
+  });
+  it('rejects a missing name and an unknown one, with the names it takes', () => {
+    const none = run('docs');
+    assert.equal(none.status, 1);
+    assert.match(none.stderr, /guide\|tokens\|design\|llms\|llms-full/);
+    const unknown = run('docs', 'gude');
+    assert.equal(unknown.status, 1);
+    assert.match(unknown.stderr, /closest: guide/);
+  });
+});
+
 describe('caustic info and tokens --values', () => {
   it('info --json reports packages, catalog digest and tokens', () => {
     const r = run('info', '--json');
