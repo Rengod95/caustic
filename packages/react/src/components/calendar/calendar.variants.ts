@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { radiusClass, shadowClass } from '../../lib/common-props.ts';
+import { blockRadiusClass, shadowClass } from '../../lib/common-props.ts';
 
 /**
  * Floating thick-glass panel. The glass utility gives its days' focus gap the panel material, not surface.base.
@@ -19,7 +19,7 @@ export const calendarVariants = cva('relative grid w-calendar max-w-full gap-8 p
       outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
       ghost: 'bg-transparent shadow-none',
     },
-    radius: radiusClass,
+    radius: blockRadiusClass,
     shadow: {
       none: `${shadowClass.none} [--cs-shadow:none]`,
       sm: `glass-shadow-sm ${shadowClass.sm}`,

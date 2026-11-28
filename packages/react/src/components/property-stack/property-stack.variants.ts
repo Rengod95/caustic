@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { radiusClass, shadowFlatClass, sizeNoneClass } from '../../lib/common-props.ts';
+import { blockRadiusClass, shadowFlatClass, sizeNoneClass } from '../../lib/common-props.ts';
 
 /**
  * A titled stack is a padded section with a hairline under it (none on the last one). Common props (owner
@@ -10,7 +10,7 @@ import { radiusClass, shadowFlatClass, sizeNoneClass } from '../../lib/common-pr
 export const propertyStackVariants = cva('grid content-start gap-8 border-b border-border-subtle bg-inherit p-12 last:border-b-0', {
   variants: {
     variant: { solid: 'bg-surface-raised', soft: 'bg-surface-muted', outline: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]', ghost: '' },
-    radius: radiusClass,
+    radius: blockRadiusClass,
     shadow: shadowFlatClass,
     size: { xs: 'gap-6 p-8', sm: 'gap-8 p-10', md: '', lg: 'gap-12 p-16' },
   },
@@ -23,7 +23,7 @@ export const propertyStackVariants = cva('grid content-start gap-8 border-b bord
  */
 export const propertyStackBareVariants = cva('', {
   variants: {
-    radius: radiusClass,
+    radius: blockRadiusClass,
     shadow: shadowFlatClass,
   },
   defaultVariants: { radius: 'none', shadow: 'none' },

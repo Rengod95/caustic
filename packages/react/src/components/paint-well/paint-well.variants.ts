@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { radiusClass } from '../../lib/common-props.ts';
+import { blockRadiusClass } from '../../lib/common-props.ts';
 
 /**
  * The paint row and its message: a bare column (variant ghost, the default). Common props this row supports: solid, soft
@@ -14,7 +14,7 @@ export const paintWellVariants = cva('flex min-w-0 flex-col gap-8', {
       outline: 'p-6 inset-ring inset-ring-border',
       ghost: '',
     },
-    radius: radiusClass,
+    radius: blockRadiusClass,
   },
   defaultVariants: { variant: 'ghost', radius: 'none' },
 });

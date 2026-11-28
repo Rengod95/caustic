@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { radiusClass } from '../../lib/common-props.ts';
+import { blockRadiusClass } from '../../lib/common-props.ts';
 
 // Common props (lib/common-props.ts). Each axis' default is the group's own look and adds no class:
 //   variant  the track: soft = the own neutral.track; solid = an opaque surface (surface.base); outline = a 1px border,
@@ -24,7 +24,7 @@ export const buttonGroupVariants = cva(
         outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
         ghost: 'bg-transparent shadow-none',
       },
-      radius: radiusClass,
+      radius: blockRadiusClass,
     },
     defaultVariants: { variant: 'soft', radius: 'md' },
   },
