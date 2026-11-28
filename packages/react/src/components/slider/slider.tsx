@@ -148,7 +148,9 @@ export function Slider({
     // could not sit on the first and last marks.
     const bar: SliderVariant = fill ? variant : 'solid';
     const fromPointer = (e: PointerEvent<HTMLDivElement>) => {
-      const r = stripRef.current!.getBoundingClientRect();
+      const strip = stripRef.current;
+      if (!strip) return;
+      const r = strip.getBoundingClientRect();
       choose(Math.round(clamp((e.clientX - r.left) / r.width, 0, 1) * (n - 1)));
     };
     const onKey = (e: KeyboardEvent<HTMLDivElement>) => {

@@ -18,9 +18,9 @@ export interface ButtonProps extends Omit<ComponentProps<'button'>, 'children'> 
   variant?: Variant2;
   /** Corner radius; unset keeps the size radius (xs sm, the others md). */
   radius?: Radius2;
-  /** Control height 24 · 28 · 32 · 40. */
+  /** Control height 24, 28, 32 or 40. */
   size?: 'xs' | 'sm' | 'md' | 'lg';
-  /** Takes the height of the Input of the same size name (32 · 36 · 40 · 44) for a button beside a field; off keeps the control height. */
+  /** Takes the height of the Input of the same size name (32, 36, 40, 44) for a button beside a field; off keeps the control height. */
   fieldHeight?: boolean;
   /** Shows a spinner, sets aria-busy and blocks activation. */
   loading?: boolean;

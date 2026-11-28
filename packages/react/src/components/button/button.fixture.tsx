@@ -1,4 +1,4 @@
-// Gateway fixture: how the harness renders cases and the documented examples.
+// Fixture: how the harness renders the cases and the documented examples.
 import { ChevronDown, Plus, Share, Trash2 } from '../../icons/index.ts';
 import { defineFixture } from '../../lib/fixture.ts';
 import { Button } from './button.tsx';

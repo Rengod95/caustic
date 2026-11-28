@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { radius2Class, type Radius2, type Tone2 } from '../../lib/common-props.ts';
 
-// Key cap (FOUNDATION 2.0, D8). A key does not float, so it has no elevation shadow: its depth is the 1px bottom lip.
+// Key cap. A key does not float, so it has no elevation shadow: its depth is the 1px bottom lip.
 //   solid    neutral = ink (surface-inverse, text-inverse); a status tone = its solid fill with its on text
 //   subtle   the soft face plus a 1px inside edge in the tone (neutral: border)
 //   soft     neutral = surface-muted with tertiary text; a status tone = its wash with its text
@@ -10,7 +10,7 @@ import { radius2Class, type Radius2, type Tone2 } from '../../lib/common-props.t
 //   ghost    text only
 // size is the tag scale (20 / 24 / 28 / 32, xs default); the text steps 11 / 12 / 13 / 15 and an svg icon is the same
 // px as the text (11 / 12 / 13 / 15), so an icon is about the cap height of the letters beside it and never larger. radius is a token, sm by default; full is allowed because a key
-// is one piece. The glyphs of a chord sit a little apart (owner 2026-10-27, B): the caption tracking step (0.06em) on
+// is one piece. The glyphs of a chord sit a little apart: the caption tracking step (0.06em) on
 // every size. The status tones are literal class names so Tailwind sees them.
 export const kbdVariants = cva('inline-flex items-center justify-center gap-2 font-ui font-medium tracking-[var(--cs-text-caption-tracking)] text-text-tertiary [&_svg]:shrink-0', {
   variants: {

@@ -17,7 +17,7 @@ export interface SwitchProps extends Omit<ComponentProps<'button'>, 'onChange' |
   onCheckedChange?: (checked: boolean) => void;
 }
 
-/** iOS 26 proportions: 64 × 28 track and a 40 × 24 capsule thumb that widens while pressed. */
+/** Track sizes xs to lg (md is 40 × 24) with a capsule thumb that widens while pressed. */
 export function Switch({ checked, defaultChecked = false, onCheckedChange, tone, variant, size, disabled, className, onClick, ...props }: SwitchProps) {
   const [on, setOn] = useControllableState({ value: checked, defaultValue: defaultChecked, onChange: onCheckedChange });
   const state = on ? 'checked' : 'unchecked';

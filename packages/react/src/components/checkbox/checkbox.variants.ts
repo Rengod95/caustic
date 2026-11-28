@@ -6,7 +6,7 @@ import { cva } from 'class-variance-authority';
 const SUBTLE_EDGE_OFF = 'enabled:aria-invalid:inset-ring-0 disabled:data-[state=checked]:inset-ring-0 disabled:data-[state=indeterminate]:inset-ring-0';
 
 /**
- * The box: 20px by default (size lg; owner 2026-10-27 asked for 1–2px over the 18px md, which stays size-check): surface with a border-strong ring; checked and mixed fill it with
+ * The box: 20px by default (size lg; md is 18px): surface with a border-strong ring; checked and mixed fill it with
  * surface-inverse (ink) and the mark in text-inverse (tone neutral, variant solid). Other tones and variants change only the checked / mixed look:
  * solid = tone solid fill, subtle = soft plus a 1px tone edge (neutral: border), soft = tone wash fill with tone text mark, outline = a 1.5px tone edge with the mark in tone text,
  * ghost = the mark alone. Invalid draws the danger edge together with the focus ring in every checked state; disabled is a

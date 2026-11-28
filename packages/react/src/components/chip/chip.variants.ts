@@ -38,7 +38,7 @@ export const chipVariants = cva(
       },
       // category: its classes come from chipCategoryClass (chip.tsx adds them after this), so the variant itself has none.
       tone: { neutral: '', success: '', warning: '', danger: '', info: '', category: '' },
-      // The tag scale (D8, shared with Badge): height control-xs…lg 20 / 24 / 28 / 32, text caption / small / body / body,
+      // The tag scale, shared with Badge: height control-xs…lg 20 / 24 / 28 / 32, text caption / small / body / body,
       // inline padding 6 / 8 / 10 / 12, gap 4 / 4 / 6 / 6. Icon boxes: chipIconVariants.
       size: {
         xs: 'h-control-xs gap-4 px-6 text-caption font-medium',
@@ -119,22 +119,22 @@ export const chipVariants = cva(
 );
 
 // Icon boxes per size: 12 / 12 / 14 / 16, centred in the control height (the chip is items-center with a fixed height,
-// so the icon centre and the text centre meet). The token icon dims with the label; so does the icon of a mono chip.
+// so the icon centre and the text centre meet). The token icon dims with the label.
 const iconSize = { xs: 'size-icon-xs', sm: 'size-icon-xs', md: 'size-icon-sm', lg: 'size-icon-md' } as const;
 const dimmedIcon = 'text-text-tertiary in-disabled:text-text-disabled';
 
 export const chipIconVariants = cva('inline-flex shrink-0 items-center justify-center [&_svg]:size-full', {
-  variants: { size: iconSize, token: { true: dimmedIcon, false: '' }, mono: { true: dimmedIcon, false: '' } },
-  defaultVariants: { size: 'sm', token: false, mono: false },
+  variants: { size: iconSize, token: { true: dimmedIcon, false: '' } },
+  defaultVariants: { size: 'sm', token: false },
 });
 
 /**
- * The label span. mono sets a token or file name in the mono face (the tag-scale size stays). live shimmers the label while
- * the item runs: the shimmer utility sweeps a gradient through the text, and the global reduced-motion rule keeps it still.
+ * The label span. live shimmers the label while the item runs: the shimmer utility sweeps a gradient through the text, and
+ * the global reduced-motion rule keeps it still.
  */
 export const chipLabelVariants = cva('', {
-  variants: { mono: { true: 'font-mono', false: '' }, live: { true: 'shimmer', false: '' } },
-  defaultVariants: { mono: false, live: false },
+  variants: { live: { true: 'shimmer', false: '' } },
+  defaultVariants: { live: false },
 });
 
 /** Leading check of an on toggle chip: sized like the icon, in the chip's own text colour (currentColor). */

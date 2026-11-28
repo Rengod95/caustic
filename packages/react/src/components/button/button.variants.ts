@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
 
-// Foundation 2.0 (FOUNDATION "상태", "정책"): emphasis is ink, so neutral solid (surface-inverse, text-inverse) is the primary
+// Emphasis is ink, so neutral solid (surface-inverse, text-inverse) is the primary
 // button. Hover and pressed are a translucent overlay (fill-hover, fill-pressed) over the face, never a separate colour:
 // a filled face takes it as a background image on top of its colour, a transparent face takes it as its colour. Status
 // tones are tone-solid / tone-on (solid), tone-wash + tone-text (soft), tone-wash + tone-text + tone edge (subtle), tone-edge + tone-text (outline), tone-text (ghost).

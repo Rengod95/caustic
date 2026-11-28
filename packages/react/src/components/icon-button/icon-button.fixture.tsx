@@ -21,8 +21,7 @@ export default defineFixture({
         </Tooltip>
       </div>
     ),
-    // The former IconToggle (it had no example of its own): toggles at their default size sm (28px; owner 2026-10-28) off
-    // (on the neutral well) and on (inverted), and a disabled pair. Inspector rows pass size="xs".
+    // Toggles at their default size sm (28px): off (on the neutral well) and on (inverted), and a disabled pair. Inspector rows pass size="xs".
     'icon-toggle-states': () => (
       <div className="flex items-center gap-12">
         <IconButton label="Lock aspect ratio" pressed={false}><Link /></IconButton>
@@ -33,7 +32,7 @@ export default defineFixture({
         <IconButton label="Lock aspect ratio" pressed disabled><Link /></IconButton>
       </div>
     ),
-    // The former InfoTip: an info IconButton beside a label. The Tooltip opens on hover and on keyboard focus and describes the button.
+    // An info IconButton beside a label. The Tooltip opens on hover and on keyboard focus and describes the button.
     'info-help': () => (
       <div className="grid justify-items-start gap-12 text-body text-text">
         <span className="inline-flex items-center gap-4">
@@ -44,7 +43,7 @@ export default defineFixture({
         </span>
       </div>
     ),
-    // The former KindTile: the kind glyph on a soft or solid face; the tone picks the colour.
+    // The kind glyph on a soft or solid face; the tone picks the colour.
     'kind-glyph-buttons': () => (
       <div className="grid gap-12">
         <div className="flex items-center gap-8">

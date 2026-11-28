@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { gap2Class } from '../../lib/common-props.ts';
 
-// Foundation 2.0 (FOUNDATION 색, 상태, 정책 1). The checked circle carries the emphasis, and its "on" colour is ink: the
+// The checked circle carries the emphasis, and its "on" colour is ink: the
 // neutral tone is surface-inverse with text-inverse as the dot. Status tones take only their own colours. Common props,
 // set on the group and read by every item:
 //   solid   (default) checked = ink (neutral) or the tone solid fill, the dot in the matching on colour; no edge
@@ -17,7 +17,7 @@ export const radioGroupVariants = cva('flex', {
   variants: {
     orientation: { horizontal: 'flex-row flex-wrap items-center', vertical: 'flex-col' },
     size: { xs: '', sm: '', md: '', lg: '' },
-    // Space between items (D8 gap axis). auto keeps the gap of the size and orientation below.
+    // Space between items. auto keeps the gap of the size and orientation below.
     gap: gap2Class,
   },
   compoundVariants: [
@@ -96,7 +96,7 @@ export const radioLabelVariants = cva('inline-flex text-text has-disabled:text-t
   defaultVariants: { size: 'md', multiline: false },
 });
 
-/** The name of an item with a description: the chosen one takes weight (with the dot, DP-44). */
+/** The name of an item with a description: the chosen one takes weight. */
 export const radioNameVariants = cva('', {
   variants: { checked: { true: 'font-medium', false: '' } },
   defaultVariants: { checked: false },
