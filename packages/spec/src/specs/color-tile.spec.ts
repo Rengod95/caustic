@@ -9,7 +9,7 @@ export default defineSpec({
   description: 'Round 4 (owner 2026-11-28): the color is the background of the whole tile and the text overlays it like an image card, in a serif display style. The text colour is light or dark, chosen from the color (onColor overrides it). Read-only; the tile does not choose colors. It has one design: no tone, variant or shadow.',
   role: 'group',
   slots: [
-    { name: 'root', el: 'div', role: 'group', description: 'The tile: flex column, space between, overflow hidden, the full tile painted from --tile-bg, text from --tile-fg, a 1px inset swatch.edge hairline, lg radius by default. Height and padding step with size (96 / 10, 128 / 12, 160 / 14, 208 / 16). aria-label = the token name.' },
+    { name: 'root', el: 'div', role: 'group', description: 'The tile: flex column, space between, overflow hidden, the full tile painted from --tile-bg, text from --tile-fg, a 1px inset swatch.edge hairline, lg radius by default. The tile is portrait at every size (aspect ratio 3:4, taller than wide); width and padding step with size (104 / 10, 136 / 12, 176 / 14, 224 / 16) and the height follows. aria-label = the token name.' },
     { name: 'name', el: 'b', parent: 'root', description: 'Token name ("brand/600") at the top: the serif face (font-serif), medium weight, balanced wrap. title-sm at xs, title at sm, title-lg at md, stat at lg.' },
     { name: 'footer', el: 'div', parent: 'root', description: 'Bottom row: flex, wrapping, space between, items on one baseline, 12px column gap.' },
     { name: 'value', el: 'span', parent: 'footer', description: 'The color value as written ("#B4532A"): serif italic, body size, tabular figures.' },
@@ -24,7 +24,7 @@ export default defineSpec({
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
   props: {
     radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'lg', description: 'Corner of the tile.' },
-    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Height, padding and name type: xs 96px / 10px, title-sm; sm 128px / 12px, title; md 160px / 14px, title-lg; lg 208px / 16px, stat.' },
+    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Width, padding and name type: xs 104px / 10px, title-sm; sm 136px / 12px, title; md 176px / 14px, title-lg; lg 224px / 16px, stat. The aspect ratio is fixed at 3:4 (portrait), so the height is 4/3 of the width.' },
     name: { type: 'string', required: true, description: 'Token name.' },
     color: { type: 'string', required: true, description: 'CSS color of the whole tile (a hex or a token var); set as --tile-bg.' },
     onColor: { type: 'string', description: 'Text color on the tile; set as --tile-fg. Unset: white or black, whichever contrasts more with a hex color (white for any other CSS color).' },
@@ -32,10 +32,10 @@ export default defineSpec({
     audit: { type: '{ against: string; ratio: number; pass: boolean }[]', required: true, description: 'Contrast results: against = label ("White"), ratio, pass = ratio >= 4.5.' },
   },
   styles: [
-    { slot: 'root', expect: { radius: 'md', height: 'tile-h', edge: 'swatch.edge' }, note: 'Fill and text colour come from --tile-bg / --tile-fg. Height 160px at md (h-160).' },
-    { slot: 'root', when: { size: 'lg' }, expect: { height: 208, padX: 16, padY: 16 } },
-    { slot: 'root', when: { size: 'sm' }, expect: { height: 128 } },
-    { slot: 'root', when: { size: 'xs' }, expect: { height: 96, padX: 10, padY: 10 } },
+    { slot: 'root', expect: { radius: 'md', width: 176, edge: 'swatch.edge' }, note: 'Fill and text colour come from --tile-bg / --tile-fg. Width 176px at md, aspect ratio 3:4 (height 235px).' },
+    { slot: 'root', when: { size: 'lg' }, expect: { width: 224, padX: 16, padY: 16 } },
+    { slot: 'root', when: { size: 'sm' }, expect: { width: 136 } },
+    { slot: 'root', when: { size: 'xs' }, expect: { width: 104, padX: 10, padY: 10 } },
     { slot: 'name', expect: { text: 'title-lg', weight: 500 }, note: 'Serif face: font-serif (a system serif stack with Newsreader and a Korean Myeongjo fallback).' },
     { slot: 'name', when: { size: 'lg' }, expect: { text: 'stat' } },
     { slot: 'value', expect: { text: 'body' } },
@@ -57,7 +57,7 @@ export default defineSpec({
   usage: [
     'Round 4 (owner 2026-11-28): the color fills the tile and the text overlays it, in the serif face (font token serif). Removed: tone, variant, shadow, the "Aa" sample and the boxed body.',
     'Fixture render(props): name "brand/600", color "#B4532A", value "#B4532A", audit White 4.99 (pass) and Black 4.21 (fail), rendered as "White ✓ 5.0" and "Black ✗ 4.2" (toFixed(1)); the text colour is chosen from the color.',
-    'Example frame: a two-column grid (1fr 1fr, 8px gap) of four tiles: brand/600 #B4532A, brand/200 #F7D0A1, ink/900 #191C20, sky/400 #56A6D9, each with its White and Black audit.',
+    'Example frame: an auto-fill grid (columns at least 176px, 8px gap, tiles at their own width) of four portrait tiles: brand/600 #B4532A, brand/200 #F7D0A1, ink/900 #191C20, sky/400 #56A6D9, each with its White and Black audit.',
     'The tile colors and hex values are runtime data (the one place a literal color enters the page); pass them through custom properties, never class names.',
   ],
 });

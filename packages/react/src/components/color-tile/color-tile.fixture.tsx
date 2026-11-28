@@ -18,7 +18,7 @@ const tile = (name: string, hex: string) => {
 export default defineFixture({
   id: 'color-tile',
   render: ({ result, ...props }) => (
-    <div className="w-208 max-w-full">
+    <div className="w-240 max-w-full">
       <ColorTile
         name="brand/600" color="#B4532A" value="#B4532A"
         audit={result === 'fail'
@@ -30,7 +30,7 @@ export default defineFixture({
   ),
   examples: {
     'color-tiles': () => (
-      <div className="grid grid-cols-2 gap-8">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(calc(var(--spacing)*176),1fr))] justify-items-start gap-8">
         {tile('brand/600', '#B4532A')}
         {tile('brand/200', '#F7D0A1')}
         {tile('ink/900', '#191C20')}

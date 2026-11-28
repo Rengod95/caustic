@@ -9331,7 +9331,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Swatch and readout: xs 32 md radius / ui-xs, sm 36 md radius / ui-sm, md 40 lg radius / ui-md (default), lg 48 lg radius / ui-lg. The slider rows and the switch keep their own size.",
+          "description": "Swatch and readout: xs 32 md radius / ui-xs, sm 36 md radius / ui-sm, md 40 lg radius / ui-md (default), lg 48 lg radius / ui-lg. The slider rows take the same size (gradient track and thumb: xs 16px thumb, sm and md 20px, lg 24px; the thumb is always a circle, width equal to height); the space switch stays xs.",
           "values": [
             "xs",
             "sm",
@@ -9441,7 +9441,7 @@
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Swatch and readout: xs 32 md radius / ui-xs, sm 36 md radius / ui-sm, md 40 lg radius / ui-md (default), lg 48 lg radius / ui-lg. The slider rows and the switch keep their own size.",
+            "description": "Swatch and readout: xs 32 md radius / ui-xs, sm 36 md radius / ui-sm, md 40 lg radius / ui-md (default), lg 48 lg radius / ui-lg. The slider rows take the same size (gradient track and thumb: xs 16px thumb, sm and md 20px, lg 24px; the thumb is always a circle, width equal to height); the space switch stays xs.",
             "values": [
               "xs",
               "sm",
@@ -12803,7 +12803,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Height, padding and name type: xs 96px / 10px, title-sm; sm 128px / 12px, title; md 160px / 14px, title-lg; lg 208px / 16px, stat.",
+          "description": "Width, padding and name type: xs 104px / 10px, title-sm; sm 136px / 12px, title; md 176px / 14px, title-lg; lg 224px / 16px, stat. The aspect ratio is fixed at 3:4 (portrait), so the height is 4/3 of the width.",
           "values": [
             "xs",
             "sm",
@@ -12877,7 +12877,7 @@
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Height, padding and name type: xs 96px / 10px, title-sm; sm 128px / 12px, title; md 160px / 14px, title-lg; lg 208px / 16px, stat.",
+            "description": "Width, padding and name type: xs 104px / 10px, title-sm; sm 136px / 12px, title; md 176px / 14px, title-lg; lg 224px / 16px, stat. The aspect ratio is fixed at 3:4 (portrait), so the height is 4/3 of the width.",
             "values": [
               "xs",
               "sm",
@@ -12944,7 +12944,7 @@
         {
           "id": "color-tiles",
           "title": "Color token tiles",
-          "code": "const lum = ([r, g, b]: number[]) => {\n  const f = (c: number) => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };\n  return 0.2126 * f(r!) + 0.7152 * f(g!) + 0.0722 * f(b!);\n};\n\nconst contrast = (a: number[], b: number[]) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi! + 0.05) / (lo! + 0.05); };\n\nconst rgb = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));\n\nconst tile = (name: string, hex: string) => {\n  const c = rgb(hex);\n  const w = contrast(c, [255, 255, 255]);\n  const k = contrast(c, [0, 0, 0]);\n  return <ColorTile key={name} name={name} color={hex} value={hex} audit={[{ against: 'White', ratio: w, pass: w >= 4.5 }, { against: 'Black', ratio: k, pass: k >= 4.5 }]} />;\n};\n\n<div className=\"grid grid-cols-2 gap-8\">\n  {tile('brand/600', '#B4532A')}\n  {tile('brand/200', '#F7D0A1')}\n  {tile('ink/900', '#191C20')}\n  {tile('sky/400', '#56A6D9')}\n</div>"
+          "code": "const lum = ([r, g, b]: number[]) => {\n  const f = (c: number) => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };\n  return 0.2126 * f(r!) + 0.7152 * f(g!) + 0.0722 * f(b!);\n};\n\nconst contrast = (a: number[], b: number[]) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi! + 0.05) / (lo! + 0.05); };\n\nconst rgb = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));\n\nconst tile = (name: string, hex: string) => {\n  const c = rgb(hex);\n  const w = contrast(c, [255, 255, 255]);\n  const k = contrast(c, [0, 0, 0]);\n  return <ColorTile key={name} name={name} color={hex} value={hex} audit={[{ against: 'White', ratio: w, pass: w >= 4.5 }, { against: 'Black', ratio: k, pass: k >= 4.5 }]} />;\n};\n\n<div className=\"grid grid-cols-[repeat(auto-fill,minmax(calc(var(--spacing)*176),1fr))] justify-items-start gap-8\">\n  {tile('brand/600', '#B4532A')}\n  {tile('brand/200', '#F7D0A1')}\n  {tile('ink/900', '#191C20')}\n  {tile('sky/400', '#56A6D9')}\n</div>"
         }
       ]
     },
@@ -33826,7 +33826,7 @@
         "control": {
           "type": "ReactNode",
           "required": false,
-          "description": "Compact field in the third column."
+          "description": "Compact field in the third column: an Input or NumberField with variant outline, field size xs for xs and sm rows, sm for md, md for lg. The column stretches it to the row height."
         },
         "hidden": {
           "type": "boolean",
@@ -33855,7 +33855,7 @@
           "control": {
             "type": "ReactNode",
             "required": false,
-            "description": "Compact field in the third column."
+            "description": "Compact field in the third column: an Input or NumberField with variant outline, field size xs for xs and sm rows, sm for md, md for lg. The column stretches it to the row height."
           },
           "disabled": {
             "type": "boolean",

@@ -14,7 +14,13 @@ import { cva, type VariantProps } from 'class-variance-authority';
 // dots and bars are the two compact discrete forms. Those forms reuse the track and range below; the classes for their
 // own parts follow at the end of this file.
 export const sliderVariants = cva(
-  'group relative flex min-w-0 flex-1 touch-none select-none items-center data-[disabled]:pointer-events-none',
+  [
+    'group relative flex min-w-0 flex-1 touch-none select-none items-center data-[disabled]:pointer-events-none',
+    // The thumb and the range follow the pointer with a short ease (fleet-ui lags its thumb about 300ms; 120ms here keeps the value honest).
+    '[&>span[style*=left]]:transition-[left] [&>span[style*=left]]:duration-quick [&>span[style*=left]]:ease-out',
+    '[&_[data-slot=slider-range]]:transition-[right] [&_[data-slot=slider-range]]:duration-quick [&_[data-slot=slider-range]]:ease-out',
+    'motion-reduce:[&>span[style*=left]]:transition-none motion-reduce:[&_[data-slot=slider-range]]:transition-none',
+  ],
   {
     variants: {
       variant: { solid: '', soft: '', outline: '', ghost: '', gradient: '', alpha: '', ruler: 'h-slider-ruler-h', dots: '', bars: '' },
@@ -105,12 +111,12 @@ export const sliderKnob = cva('absolute -top-5 left-1/2 size-12 -translate-x-1/2
  * its thumb is the line itself.
  */
 export const sliderThumb = cva(
-  ['group/thumb relative block rounded-full outline-none before:absolute before:-inset-6 before:content-[""]'],
+  ['group/thumb relative block shrink-0 rounded-full outline-none before:absolute before:-inset-6 before:content-[""]'],
   {
     variants: {
       variant: {
         solid: '', soft: '', outline: '', ghost: '',
-        gradient: 'size-20', alpha: 'size-20',
+        gradient: '', alpha: '',
         ruler: 'h-slider-ruler-h w-2 rounded-xs transition-control focus-visible:shadow-focus data-[disabled]:bg-text-disabled',
         dots: '',
         bars: '',
@@ -119,7 +125,9 @@ export const sliderThumb = cva(
       size: { xs: 'size-10', sm: 'size-12', md: 'size-16', lg: 'size-20' },
     },
     compoundVariants: [
-      { variant: ['gradient', 'alpha'], size: ['xs', 'sm', 'md', 'lg'], className: 'size-20' },
+      { variant: ['gradient', 'alpha'], size: 'xs', className: 'size-16' },
+      { variant: ['gradient', 'alpha'], size: ['sm', 'md'], className: 'size-20' },
+      { variant: ['gradient', 'alpha'], size: 'lg', className: 'size-24' },
       { variant: 'ruler', size: ['xs', 'sm', 'md', 'lg'], className: 'h-slider-ruler-h w-2' },
       { variant: 'ruler', tone: 'neutral', className: 'bg-surface-inverse' },
       { variant: 'ruler', tone: 'success', className: 'bg-success-solid' },
@@ -132,15 +140,16 @@ export const sliderThumb = cva(
 );
 
 /**
- * The thumb face: a clean white disc with the thumb shadow. It grows 10 % on hover and 25 % while the slider is pressed
- * (the spring easing, no motion under prefers-reduced-motion) and takes the focus ring on keyboard focus. gradient and
- * alpha paint the colour at the value into it (--swatch).
+ * The thumb face: a clean white disc with the thumb shadow. Motion follows the fleet-ui slider (observed 2026-11-28): no
+ * hover change; pressing grows the disc to 1.5 with a soft overshoot (a spring peak about 15 % past the travel, settling in about 280ms) and
+ * releasing returns to 1 at once (120ms, ease out). The takes-the-ring focus is kept. No motion under prefers-reduced-motion.
+ * gradient and alpha paint the colour at the value into it (--swatch).
  */
 export const sliderFace = cva(
   [
     'pointer-events-none absolute inset-0 rounded-full shadow-thumb',
-    'transition-[scale,box-shadow] duration-[var(--cs-duration-spring)] ease-[var(--cs-ease-spring)] motion-reduce:transition-none',
-    'group-hover/thumb:scale-110 group-active:scale-125 group-focus-visible/thumb:shadow-focus',
+    'transition-[scale,box-shadow] duration-quick ease-out motion-reduce:transition-none',
+    'group-active:scale-150 group-active:duration-gentle group-active:ease-[cubic-bezier(0.34,1.9,0.64,1)] group-focus-visible/thumb:shadow-focus',
   ],
   {
     variants: {
@@ -157,7 +166,7 @@ export const sliderFace = cva(
 
 /** The value bubble above the thumb: ink pill with the current value, shown while the slider is pressed or the thumb has keyboard focus. */
 export const sliderBubble = cva([
-  'pointer-events-none absolute bottom-full left-1/2 mb-8 grid h-20 min-w-28 -translate-x-1/2 translate-y-4 scale-90 place-items-center whitespace-nowrap rounded-sm bg-surface-inverse px-6',
+  'pointer-events-none absolute bottom-full left-1/2 mb-12 grid h-20 min-w-28 -translate-x-1/2 translate-y-4 scale-90 place-items-center whitespace-nowrap rounded-sm bg-surface-inverse px-6',
   'text-caption font-medium tabular-nums text-text-inverse opacity-0 shadow-thumb-sm',
   'transition-[opacity,translate,scale] duration-[var(--cs-duration-quick)] ease-[var(--cs-ease-spring)] motion-reduce:transition-none',
   'group-active:translate-y-0 group-active:scale-100 group-active:opacity-100 group-focus-visible/thumb:translate-y-0 group-focus-visible/thumb:scale-100 group-focus-visible/thumb:opacity-100',

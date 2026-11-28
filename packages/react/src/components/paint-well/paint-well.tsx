@@ -12,7 +12,7 @@ import { hexFieldClass, useHexField } from '../../hooks/use-hex-field.ts';
 import { Input } from '../input/input.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { NumberField } from '../number-field/number-field.tsx';
-import { paintWellMessageVariants, paintWellRowVariants, paintWellTokenVariants, paintWellVariants } from './paint-well.variants.ts';
+import { paintWellAlphaVariants, paintWellMessageVariants, paintWellSwatchVariants, paintWellRowVariants, paintWellTokenVariants, paintWellVariants } from './paint-well.variants.ts';
 
 export interface PaintValue { hex: string; alpha: number }
 
@@ -91,8 +91,6 @@ export interface PaintWellProps extends Omit<ComponentProps<'div'>, 'defaultValu
 }
 
 const fallback: PaintValue = { hex: 'E2763F', alpha: 100 };
-/** The swatch at each row size: 16 · 20 · 20 · 24, inside the field height (32 · 36 · 40 · 44) like the 16px icon of an Input prefix. lg adds size-icon-xl. */
-const wellSize = { xs: 'xs', sm: 'sm', md: 'sm', lg: 'sm' } as const;
 const validHex = (v: string) => /^[0-9a-fA-F]+$/.test(v) && [3, 4, 6, 8].includes(v.length);
 
 /** One solid paint in a row: color well, hex digits and alpha. Bound to a token, hex and alpha become one token chip row with Detach inside. */
@@ -147,7 +145,7 @@ export function PaintWell({
           className="flex data-[disabled]:pointer-events-none"
         >
           <ColorWell
-            aria-label={labels.well} size={wellSize[size ?? 'md']} className={size === 'lg' ? 'size-icon-xl' : undefined}
+            aria-label={labels.well} className={paintWellSwatchVariants({ size })}
             aria-disabled={isDisabled('well') || undefined} aria-busy={isReserved('well') || undefined}
             color={wellMixed ? undefined : wellColor}
             mixed={wellMixed}
@@ -192,7 +190,7 @@ export function PaintWell({
               onBlur={() => { hexField.inputProps.onBlur(); if (!isReserved('hex') && !isDisabled('hex')) contract.blur('hex'); }}
             />
           </div>
-          <div data-slot="paint-well-alpha" aria-busy={isReserved('alpha') || undefined} data-reserved={isReserved('alpha') || undefined} {...contract.wrapAttrs('alpha')} className="w-72">
+          <div data-slot="paint-well-alpha" aria-busy={isReserved('alpha') || undefined} data-reserved={isReserved('alpha') || undefined} {...contract.wrapAttrs('alpha')} className={paintWellAlphaVariants({ size })}>
             <NumberField
               aria-label={labels.alpha} size={size} variant="outline" suffix="%" min={0} max={100} placeholder={labels.mixed}
               disabled={isDisabled('alpha')} readOnly={isReserved('alpha')} commitMode={commitMode}

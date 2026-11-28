@@ -39,8 +39,24 @@ export const paintWellVariants = cva('flex min-w-0 flex-col gap-8', {
 });
 
 /** Well, hex and alpha (or Detach) in one row; the row is the height of the Input at that size (xs 32 · sm 36 · md 40 · lg 44) and the gap steps with it (8 · 8 · 10 · 12). */
-export const paintWellRowVariants = cva('grid grid-cols-[auto_1fr_calc(var(--spacing)*72)] items-center', {
+export const paintWellRowVariants = cva('grid grid-cols-[auto_1fr_auto] items-center', {
   variants: { size: { xs: 'h-field-xs gap-8', sm: 'h-field-sm gap-8', md: 'h-field-md gap-10', lg: 'h-field-lg gap-12' } },
+  defaultVariants: { size: 'md' },
+});
+
+/**
+ * The swatch beside the fields: the field height minus a 4px inset on each side (24 · 28 · 32 · 36 for the 32 · 36 · 40 · 44
+ * fields), always a square, sm radius. It sits flush with the field's top and bottom edge lines (the inset keeps it a touch
+ * lighter than the field so it does not read as a second, bigger control). Round 5 (owner 2026-11-28).
+ */
+export const paintWellSwatchVariants = cva('shrink-0 rounded-sm', {
+  variants: { size: { xs: 'size-24', sm: 'size-28', md: 'size-32', lg: 'size-36' } },
+  defaultVariants: { size: 'md' },
+});
+
+/** The alpha column steps with the field: 64 · 68 · 72 · 80 (room for "100" and the % suffix at each type step). */
+export const paintWellAlphaVariants = cva('', {
+  variants: { size: { xs: 'w-64', sm: 'w-68', md: 'w-72', lg: 'w-80' } },
   defaultVariants: { size: 'md' },
 });
 
