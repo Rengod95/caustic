@@ -487,11 +487,11 @@
 
 /* Caustic utilities: materials, agent signature, focus policy */
 @utility glass {
-  /* Solid floating surface (name kept for spec compatibility): flat fill + one elevation shadow. No blur, no hairline, no specular. */
+  /* Solid floating surface (the name is historical): flat fill + one elevation shadow. No blur, no hairline, no specular. */
   position: relative;
   background: var(--cs-material, var(--cs-color-surface-raised));
   box-shadow: var(--cs-shadow, var(--cs-elevation-3));
-  /* Focus gaps and avatar rings inside take the material, not surface.base (F9). */
+  /* Focus gaps and avatar rings inside take the material, not the page surface. */
   --cs-focus-offset: var(--cs-material, var(--cs-color-surface-raised));
 }
 @utility glass-ultrathin { --cs-material: var(--cs-color-surface); }
@@ -507,7 +507,7 @@
     mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
     animation: cs-spin var(--cs-duration-agent) linear infinite; }
 }
-/* A selected item (owner 2026-10-26, proposal B): the ink fill with paper text, no edge. Descendants invert with it:
+/* A selected item: the ink fill with paper text, no edge. Descendants invert with it:
    text roles, the ink pair (a check box or tick inside reads paper on ink) and the strong border are re-pointed,
    in both the --cs-color-* and the Tailwind --color-* names. Muted text is an opaque mix of paper into ink. */
 @utility selected {
@@ -551,7 +551,7 @@
 /* Motion presets. Scale and translate are their own properties in Tailwind 4, so a transition list names them (or uses
    transition-control). press only moves when the user allows motion: the media query, or an app that sets
    data-motion="reduce" on the root for its own setting. Reduced motion is otherwise global (base.css). Nothing scales or
-   moves on hover (no lift, owner 2026-11-11).  */
+   moves on hover (no lift).  */
 /* Colour and opacity change on quick/out; scale and translate (press release) settle on the spring, so a release
    eases back instead of snapping. press and press-sm take the press-in itself on swift/out (the transition of the state
    being entered applies). The lists follow the property order. */

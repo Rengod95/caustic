@@ -15,7 +15,7 @@ function Nav({ route, query }: { route: Route; query: string }) {
   const groups = useMemo(() => componentGroups
     .map(g => ({ ...g, items: q ? g.items.filter(s => s.name.toLowerCase().includes(q) || s.id.includes(q)) : g.items }))
     .filter(g => g.items.length > 0), [q]);
-  const showFoundation = !q || 'foundation color typography space radius elevation motion icons'.includes(q);
+  const showFoundation = !q || 'foundation color semantic contrast typography space radius sizes elevation surfaces motion icons'.includes(q);
   return (
     <NavList aria-label="Documentation">
       {!q ? (

@@ -55,10 +55,12 @@ The large gaps between 200 and 300, and between 600 and 700, are intentional. No
 | 400 | Fill that carries white text, and state marks in the light theme |
 | 500 | Text on light backgrounds |
 | 600 | Edge in the dark theme |
-| 700 | Ink on surfaces |
 | 800 | Wash in the dark theme |
+| 900 | Ink on surfaces |
 
-State colors have all nine steps: green 150°, yellow 88°, coral 33°, blue 235°. Colors used only for categories have just the steps they need: purple 288° (100, 300, 500, 700), cobalt 260° (100, 300, 500, 700), teal 210° (100, 300, 500, 700), orange 58° (100, 300, 500, 700), and pink 345° (100, 200, 300, 500, 700).
+State colors have all nine steps: green 150°, yellow 88°, coral 33°, blue 235°. Colors used only for categories have just the steps they need: purple 288° (100, 300, 500, 900), cobalt 260° (100, 300, 500, 900), teal 210° (100, 300, 500, 900), orange 58° (100, 300, 500, 900), and pink 345° (100, 200, 300, 500, 900).
+
+In green, yellow, and blue, the dark wash (800, L .27) and the ink (900, L .26) are close in lightness but differ in role and chroma: the wash is a background, and the ink is text on a face, so never use one for the other.
 
 ### Semantic tokens
 

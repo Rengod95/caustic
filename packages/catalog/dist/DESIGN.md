@@ -130,25 +130,25 @@ colors:
     focus-ring: "#f7f7f7"
     success: "#25d367"
     success-text: "#45e77a"
-    success-wash: "#04270f"
+    success-wash: "#0c2e16"
     success-edge: "#005e28"
     success-solid: "#25d367"
     success-on: "#002d0f"
     warning: "#d9aa17"
     warning-text: "#f8c20d"
-    warning-wash: "#291d00"
+    warning-wash: "#312504"
     warning-edge: "#614900"
     warning-solid: "#d9aa17"
     warning-on: "#2f2200"
     danger: "#ec4e2f"
     danger-text: "#fe6749"
-    danger-wash: "#2f0501"
+    danger-wash: "#42170e"
     danger-edge: "#8c1f07"
     danger-solid: "#d73817"
     danger-on: "#fdfdfd"
     info: "#1cb8fc"
     info-text: "#4bc1fd"
-    info-wash: "#052231"
+    info-wash: "#0c2a39"
     info-edge: "#135372"
     info-solid: "#1cb8fc"
     info-on: "#00283b"
@@ -400,25 +400,25 @@ Every color is a semantic token with a light and a dark value (Caustic 0.1.0). C
 |---|---|---|---|
 | `success` | `#00a149` | `#25d367` | Mark for success: a completed action, an added line, an enabled state. Draws dots, icons and chart marks, never body text. |
 | `success-text` | `#027835` | `#45e77a` | Text and icon ink for success on `bg`, `surface` or the success wash. |
-| `success-wash` | `#dcf7e1` | `#04270f` | Pale fill behind success content: an alert, a badge or a diff line. |
+| `success-wash` | `#dcf7e1` | `#0c2e16` | Pale fill behind success content: an alert, a badge or a diff line. |
 | `success-edge` | `#7bee98` | `#005e28` | Border of a success alert, badge or field. |
 | `success-solid` | `#25d367` | `#25d367` | Strong fill of a success button or badge. Pair the label with `success-on`. |
 | `success-on` | `#002d0f` | `#002d0f` | Label and icon color on `success-solid`. |
 | `warning` | `#ad8604` | `#d9aa17` | Mark for warning: something that needs attention before it goes wrong. Draws dots, icons and chart marks, never body text. |
 | `warning-text` | `#826404` | `#f8c20d` | Text and icon ink for warning on `bg`, `surface` or the warning wash. |
-| `warning-wash` | `#fbedcd` | `#291d00` | Pale fill behind warning content: an alert, a badge or a diff line. |
+| `warning-wash` | `#fbedcd` | `#312504` | Pale fill behind warning content: an alert, a badge or a diff line. |
 | `warning-edge` | `#fdca3a` | `#614900` | Border of a warning alert, badge or field. |
 | `warning-solid` | `#d9aa17` | `#d9aa17` | Strong fill of a warning button or badge. Pair the label with `warning-on`. |
 | `warning-on` | `#2f2200` | `#2f2200` | Label and icon color on `warning-solid`. |
 | `danger` | `#d73817` | `#ec4e2f` | Mark for danger: an error, a failure, a removed line or a destructive action. Draws dots, icons and chart marks, never body text. |
 | `danger-text` | `#c52f0f` | `#fe6749` | Text and icon ink for danger on `bg`, `surface` or the danger wash. |
-| `danger-wash` | `#ffe9e4` | `#2f0501` | Pale fill behind danger content: an alert, a badge or a diff line. |
+| `danger-wash` | `#ffe9e4` | `#42170e` | Pale fill behind danger content: an alert, a badge or a diff line. |
 | `danger-edge` | `#ffa28d` | `#8c1f07` | Border of a danger alert, badge or field. |
 | `danger-solid` | `#d73817` | `#d73817` | Strong fill of a danger button or badge. Pair the label with `danger-on`. |
 | `danger-on` | `#fdfdfd` | `#fdfdfd` | Label and icon color on `danger-solid`. |
 | `info` | `#0094ce` | `#1cb8fc` | Mark for info: neutral information and guidance. Draws dots, icons and chart marks, never body text. |
 | `info-text` | `#016f9b` | `#4bc1fd` | Text and icon ink for info on `bg`, `surface` or the info wash. |
-| `info-wash` | `#dff2fd` | `#052231` | Pale fill behind info content: an alert, a badge or a diff line. |
+| `info-wash` | `#dff2fd` | `#0c2a39` | Pale fill behind info content: an alert, a badge or a diff line. |
 | `info-edge` | `#9edafe` | `#135372` | Border of a info alert, badge or field. |
 | `info-solid` | `#1cb8fc` | `#1cb8fc` | Strong fill of a info button or badge. Pair the label with `info-on`. |
 | `info-on` | `#00283b` | `#00283b` | Label and icon color on `info-solid`. |

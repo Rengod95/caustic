@@ -3,7 +3,7 @@ import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Badge } from '../badge/badge.tsx';
 import { ListDescription, ListDescriptionRow, type ListDescriptionProps, type ListDescriptionRowProps } from './list-description.tsx';
 
-const theme = <Badge token size="md" swatch="var(--cs-accent-6)">Lagoon</Badge>;
+const theme = <Badge token size="md" swatch="var(--cs-color-category-teal)">Lagoon</Badge>;
 
 const fixture: Fixture = defineFixture({
   id: 'list-description',

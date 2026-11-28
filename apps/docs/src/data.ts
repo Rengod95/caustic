@@ -86,8 +86,8 @@ export function loadFixture(id: string): Promise<Fixture | undefined> {
   return p;
 }
 
-export const foundationPages: readonly [{ readonly slug: "color"; readonly title: "Color ramps" }, { readonly slug: "semantic"; readonly title: "Semantic colors" }, { readonly slug: "contrast"; readonly title: "Contrast" }, { readonly slug: "typography"; readonly title: "Typography" }, { readonly slug: "space"; readonly title: "Space" }, { readonly slug: "radius"; readonly title: "Radius" }, { readonly slug: "sizes"; readonly title: "Sizes" }, { readonly slug: "elevation"; readonly title: "Elevation" }, { readonly slug: "materials"; readonly title: "Materials" }, { readonly slug: "motion"; readonly title: "Motion" }, { readonly slug: "icons"; readonly title: "Icons" }] = [
-  { slug: 'color', title: 'Color ramps' },
+export const foundationPages = [
+  { slug: 'color', title: 'Color primitives' },
   { slug: 'semantic', title: 'Semantic colors' },
   { slug: 'contrast', title: 'Contrast' },
   { slug: 'typography', title: 'Typography' },
@@ -95,7 +95,7 @@ export const foundationPages: readonly [{ readonly slug: "color"; readonly title
   { slug: 'radius', title: 'Radius' },
   { slug: 'sizes', title: 'Sizes' },
   { slug: 'elevation', title: 'Elevation' },
-  { slug: 'materials', title: 'Materials' },
+  { slug: 'surfaces', title: 'Surfaces' },
   { slug: 'motion', title: 'Motion' },
   { slug: 'icons', title: 'Icons' },
 ] as const;

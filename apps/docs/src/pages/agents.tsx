@@ -82,7 +82,7 @@ const workflow: { name: string; text: ReactNode }[] = [
   { name: 'Expand', text: <><Mono>caustic show &lt;ids&gt; --depth api</Mono>; <Mono>full</Mono> only for what it builds with.</> },
   { name: 'Build', text: 'Compose parts inside their parents and style with token utilities.' },
   { name: 'Check', text: <><Mono>caustic check</Mono> and fix every error.</> },
-  { name: 'Critique', text: 'One pass against the principles: hierarchy, density, one accent, depth, agent light, focus.' },
+  { name: 'Critique', text: 'One pass against the principles: hierarchy, density, emphasis in ink, depth, focus.' },
 ];
 
 export function AgentsPage(): JSX.Element {
