@@ -18,7 +18,7 @@ export const activityTreeVariants = cva('grid gap-14', {
   defaultVariants: { variant: 'ghost', radius: 'md' },
 });
 
-/** The row list. gap: auto (unset) keeps the rows flush, as before; a token sets the space between rows (D8 gap axis). */
+/** The row list. gap: auto (unset) keeps the rows flush; a token sets the space between rows. */
 export const activityListVariants = cva('m-0 grid list-none p-0', {
   variants: { gap: gapClass },
   defaultVariants: { gap: 'auto' },

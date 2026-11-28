@@ -8,7 +8,7 @@ export type SidePanelSize = 'xs' | 'sm' | 'md' | 'lg';
 export const sidePanelWidthClass = '[--side-panel-w:var(--cs-studio-pane-w)]';
 
 /**
- * The root surface (FOUNDATION elevation, colour). Two looks and two structural props; none of the structure is a variant.
+ * The root surface (elevation, colour). Two looks and two structural props; none of the structure is a variant.
  *   variant solid   the plain surface fill (bg-surface)
  *   variant subtle  the same fill with a 1px inside edge (border)
  *   attached        false (default): the panel floats inset from the stage, radius md and shadow md. true: the panel is flush

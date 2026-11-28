@@ -30,7 +30,7 @@ export interface AutoLayoutValue {
   paddingMode: PaddingMode;
   padding: Padding;
   clip: boolean;
-  /** K2e: with flow grid and both present, Column gap and Row gap replace the single gap field. */
+  /** With flow grid and both present, Column gap and Row gap replace the single gap field. */
   columnGap?: number | undefined;
   rowGap?: number | undefined;
   tracks: TrackList;
@@ -45,7 +45,7 @@ export type AutoLayoutChange =
   | { field: 'paddingTop' | 'paddingRight' | 'paddingBottom' | 'paddingLeft'; value: number; sides: (keyof Padding)[] }
   | { field: 'flow' | 'align' | 'distribution' | 'paddingMode'; value: string }
   | { field: 'wrap' | 'clip'; value: boolean }
-  /** unit is a marker that only exposes the literal union to the spec prop check; it is never set. */
+  /** unit is a marker that only exposes the literal union to the type check; it is never set. */
   | { field: 'tracks'; value: { size: number | null; unit: 'fr' | 'px' | 'auto' }[]; unit?: 'fr' | 'px' | 'auto' };
 export interface AutoLayoutLimit { min?: number | undefined; max?: number | undefined; step?: number | undefined }
 export interface AutoLayoutLabels {
@@ -112,7 +112,7 @@ export interface AutoLayoutProps extends Omit<ComponentProps<'div'>, 'defaultVal
   preview?: boolean | undefined;
   /** true disables every control; a record disables the named fields. */
   disabled?: boolean | Partial<Record<'flow' | 'align' | 'gap' | 'columnGap' | 'rowGap' | 'distribution' | 'wrap' | 'paddingMode' | 'paddingTop' | 'paddingRight' | 'paddingBottom' | 'paddingLeft' | 'clip' | 'tracks', boolean>> | undefined;
-  /** live (default): the behavior before K2d. release: the NumberField value model and one commit per gesture. */
+  /** live (default): each change commits as it happens. release: the NumberField value model and one commit per gesture. */
   commitMode?: 'live' | 'release' | undefined;
   /** Fields whose selection values differ; each shows labels.mixed instead of a value. */
   mixed?: Partial<Record<'flow' | 'align' | 'gap' | 'columnGap' | 'rowGap' | 'distribution' | 'wrap' | 'paddingMode' | 'paddingTop' | 'paddingRight' | 'paddingBottom' | 'paddingLeft' | 'clip' | 'tracks', boolean>> | undefined;
@@ -124,15 +124,15 @@ export interface AutoLayoutProps extends Omit<ComponentProps<'div'>, 'defaultVal
   onDraftChange?: ((draft: AutoLayoutDraft) => void) | undefined;
   /** release mode: a scrub is in progress with the value being previewed; null when it ends or is cancelled. */
   onPreviewChange?: ((value: AutoLayoutValue | null) => void) | undefined;
-  /** K2e: fields the owner marks invalid. */
+  /** Fields the owner marks invalid. */
   invalid?: AutoLayoutFieldFlags | undefined;
-  /** K2e: id of the owner error text per field. */
+  /** Id of the owner error text per field. */
   describedBy?: Partial<Record<AutoLayoutField, string>> | undefined;
-  /** K2e: per-field range and step. */
+  /** Per-field range and step. */
   limits?: Partial<Record<AutoLayoutDraftField, AutoLayoutLimit>> | undefined;
   onFieldFocus?: ((event: { field: AutoLayoutField }) => void) | undefined;
   onFieldBlur?: ((event: { field: AutoLayoutField; dirty: boolean }) => void) | undefined;
-  /** K2e: one field commits; return false to reject. */
+  /** One field commits; return false to reject the change. */
   onFieldCommit?: ((change: AutoLayoutChange) => boolean | void) | undefined;
 }
 

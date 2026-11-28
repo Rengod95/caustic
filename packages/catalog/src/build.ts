@@ -11,7 +11,7 @@ import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import ts from 'typescript';
 import { z } from 'zod';
-import { wordingProblems } from './wording.ts';
+import { wordingProblems, wordingSelfCheck } from './wording.ts';
 import { placements, roles, type Placement, type Role } from './roles.ts';
 import { CatalogEntry, Recipe, type Catalog, type CatalogComponent, type CatalogPart, type CatalogProp, type CatalogSlot } from './schema.ts';
 
@@ -389,7 +389,8 @@ function readExportProps(program: ts.Program, ids: string[]): Map<string, Map<st
       const defaults = destructuringDefaults(decl, tc);
       const props: RawProp[] = [];
       for (const p of tc.getTypeOfSymbolAtLocation(param, decl).getProperties()) {
-        const type = tc.getNonNullableType(tc.getTypeOfSymbolAtLocation(p, decl));
+        const declared = tc.getTypeOfSymbolAtLocation(p, decl);
+        const type = tc.getNonNullableType(declared);
         const members = type.isUnion() ? type.types : [type];
         const strings = members.flatMap(m => (m.isStringLiteral() ? [m.value] : []));
         const signature = type.getCallSignatures()[0];
@@ -399,7 +400,8 @@ function readExportProps(program: ts.Program, ids: string[]): Map<string, Map<st
         props.push({
           name: p.name,
           // A prop the component declares keeps the type as written (ReactNode, not its expansion); HTML props use the checker.
-          type: (html ? undefined : declaredTypeText(p)) ?? text(type),
+          // An alias keeps its name here: removing null and undefined from the alias would expand it into its members.
+          type: (html ? undefined : declaredTypeText(p)) ?? (declared.aliasSymbol ? text(declared).replace(/\s*\|\s*undefined$/, '') : text(type)),
           required: !(p.flags & ts.SymbolFlags.Optional),
           doc: ts.displayPartsToString(p.getDocumentationComment(tc)).trim(),
           deprecated: p.getJsDocTags(tc).some(tag => tag.name === 'deprecated'),
@@ -925,6 +927,7 @@ function deriveTokens(): Record<string, string[]> {
 // ---- assembly ----
 
 async function build() {
+  problems.invalid.push(...wordingSelfCheck());
   const entries = await loadAuthored<CatalogEntry>(join(here, 'entries'), CatalogEntry, 'entry');
   const recipes = await loadAuthored<Recipe>(join(here, 'recipes'), Recipe, 'recipe');
   // A component folder is known when it has an index.ts or an entry.
@@ -955,6 +958,10 @@ async function build() {
   for (const id of ids) {
     const entry = entries.get(id);
     if (entry) components[id] = deriveComponent(id, entry, apis.get(id) ?? new Map<string, ExportApi>(), known, principles, program);
+  }
+  // Descriptions taken from TSDoc reach catalog.json as well, so the same rules check every generated string of a component.
+  for (const c of Object.values(components)) {
+    problems.invalid.push(...wordingProblems(`component ${c.id}`, { props: c.props, exportProps: c.exportProps, events: c.events, parts: c.parts, slots: c.slots, variants: c.variants }));
   }
   for (const c of Object.values(components)) for (const dep of c.uses) components[dep]?.usedBy.push(c.id);
   for (const c of Object.values(components)) c.usedBy.sort();

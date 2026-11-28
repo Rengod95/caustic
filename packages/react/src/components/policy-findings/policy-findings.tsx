@@ -43,7 +43,7 @@ const SEVERITY = {
   pass: { word: 'Pass', Glyph: Check },
 } as const;
 
-/** The result of the foundation policy check, as a bare column. Put a PolicyFindingsSummary and a PolicyFindingsList inside, or use either one alone. */
+/** The result of the policy check, as a bare column. Put a PolicyFindingsSummary and a PolicyFindingsList inside, or use either one alone. */
 export function PolicyFindings({ className, ...props }: PolicyFindingsProps) {
   return <div data-slot="policy-findings" className={cn(policyFindingsVariants(), className)} {...props} />;
 }

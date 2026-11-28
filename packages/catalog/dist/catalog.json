@@ -2438,7 +2438,7 @@
           "description": "AlertAction = { label: ReactNode; onClick?: () => void; href?: string; primary?: boolean }. One or two actions the alert draws in its tone (Button xs): primary = tone solid (e.g. Upgrade), the others tone soft (e.g. Learn more). href renders a link."
         },
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "The message."
         },
@@ -3867,7 +3867,7 @@
       "el": "div",
       "props": {
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "Extra rows from your code, added at the end of the controls column and spaced by the same gap. For example: alignment details, direction, include stroke, reverse order, line gap, a details popover trigger, size limits, points, arcs, or a transform matrix. They sit outside the field contract, so the field props and events do not apply to them. Nothing extra renders by default."
         },
@@ -4065,7 +4065,7 @@
           "onFieldCommit": {
             "type": "((change: AutoLayoutChange) => boolean | void)",
             "required": false,
-            "description": "K2e: one field commits; return false to reject."
+            "description": "One field commits; return false to reject the change."
           },
           "onFieldFocus": {
             "type": "((event: { field: AutoLayoutField }) => void)",
@@ -6947,7 +6947,7 @@
           "slot": "bubble",
           "el": "div",
           "required": true,
-          "description": "The bubble part (formerly CommentBubble): a thick-glass speech bubble with the author on its own line and the message under it."
+          "description": "The bubble part: a thick-glass speech bubble with the author on its own line and the message under it."
         }
       ],
       "slots": [
@@ -7883,7 +7883,7 @@
           "slot": "label",
           "el": "span",
           "required": true,
-          "description": "The size chip (formerly CanvasSizeLabel): a pill under the rect reporting its size, e.g. \"180 × 44\". CanvasSelection draws it from `label`; render it as a child only for a chip with its own variant or radius. Decorative."
+          "description": "The size chip: a pill under the rect reporting its size, e.g. \"180 × 44\". CanvasSelection draws it from `label`; render it as a child only for a chip with its own variant or radius. Decorative."
         }
       ],
       "slots": [
@@ -8029,7 +8029,7 @@
           ]
         },
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "The text: one or two sentences."
         },
@@ -8226,7 +8226,7 @@
       "el": "div",
       "props": {
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "Parts: header, body, footer, or any other section."
         },
@@ -10162,7 +10162,7 @@
       "el": "div",
       "props": {
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "ChoiceGroupItem items."
         },
@@ -10718,7 +10718,7 @@
           "description": "Corner check on the chosen tile. false: the inversion alone marks the choice. A chosen disabled tile shows it either way."
         },
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "ChoiceTilesItem tiles."
         },
@@ -12004,7 +12004,7 @@
           "onFieldCommit": {
             "type": "((change: ColorPickerChange) => boolean | void)",
             "required": false,
-            "description": "K2e: one field commits; return false to reject."
+            "description": "One field commits; return false to reject the change."
           },
           "onFieldFocus": {
             "type": "((event: { field: 'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV' }) => void)",
@@ -12220,7 +12220,7 @@
           "onFieldCommit": {
             "type": "((change: ColorPickerChange) => boolean | void)",
             "required": false,
-            "description": "K2e: one field commits; return false to reject."
+            "description": "One field commits; return false to reject the change."
           },
           "onFieldFocus": {
             "type": "((event: { field: 'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV' }) => void)",
@@ -14690,7 +14690,7 @@
             "description": "Render the child element (e.g. a link) with button styling."
           },
           "children": {
-            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+            "type": "ReactNode",
             "required": false,
             "description": ""
           },
@@ -14701,12 +14701,12 @@
             "description": "Takes the height of the Input of the same size name (32, 36, 40, 44) for a button beside a field; off keeps the control height."
           },
           "iconEnd": {
-            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+            "type": "ReactNode",
             "required": false,
             "description": ""
           },
           "iconStart": {
-            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+            "type": "ReactNode",
             "required": false,
             "description": ""
           },
@@ -16235,7 +16235,7 @@
       "el": "div",
       "props": {
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "Extra rows from the host app, appended after the corner grid and spaced by the same gap. Examples: polygon points, star inner radius, arcs, a details popover trigger, size limits, a transform matrix. They sit outside every field contract and render nothing by default."
         },
@@ -16429,7 +16429,7 @@
           "onFieldCommit": {
             "type": "((change: CornerRadiusChange) => boolean | void)",
             "required": false,
-            "description": "K2e: one field commits; return false to reject."
+            "description": "One field commits; return false to reject the change."
           },
           "onFieldFocus": {
             "type": "((event: { field: CornerRadiusField }) => void)",
@@ -17853,7 +17853,7 @@
           "onFieldCommit": {
             "type": "((change: EasingCurveChange) => boolean | void)",
             "required": false,
-            "description": "K2e: one field commits; return false to reject."
+            "description": "One field commits; return false to reject the change."
           },
           "onFieldFocus": {
             "type": "((event: { field: EasingCurveField }) => void)",
@@ -20199,7 +20199,7 @@
       "el": "div",
       "props": {
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "Extra rows your code adds at the end of the stops column, after Start & end, spaced by the same gap. Examples: a details popover trigger, size limits, points, arcs, or a transform matrix. They are not covered by the field events, and they render nothing by default."
         },
@@ -20427,7 +20427,7 @@
           "onFieldCommit": {
             "type": "((change: GradientChange) => boolean | void)",
             "required": false,
-            "description": "K2e: one field commits; return false to reject."
+            "description": "One field commits; return false to reject the change."
           },
           "onFieldFocus": {
             "type": "((event: { field: GradientEditorField; index?: number }) => void)",
@@ -22172,7 +22172,7 @@
           "onValueChange": {
             "type": "((value: string) => void)",
             "required": false,
-            "description": "K2e: an option was chosen."
+            "description": "An option was chosen."
           },
           "options": {
             "type": "BindingOption[]",
@@ -22449,7 +22449,7 @@
       "el": "kbd",
       "props": {
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "Key label, e.g. ⌘K."
         },
@@ -24427,7 +24427,7 @@
           "description": "Accessible name of the list when it needs one."
         },
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "ListDescriptionRow prop. The value content."
         },
@@ -28493,7 +28493,7 @@
         "limits": {
           "type": "{ alpha?: PaintWellLimit | undefined }",
           "required": false,
-          "description": "K2e: range and step of the alpha field."
+          "description": "Range and step of the alpha field."
         },
         "message": {
           "type": "ReactNode",
@@ -28637,7 +28637,7 @@
           "limits": {
             "type": "{ alpha?: PaintWellLimit | undefined }",
             "required": false,
-            "description": "K2e: range and step of the alpha field."
+            "description": "Range and step of the alpha field."
           },
           "message": {
             "type": "ReactNode",
@@ -28668,7 +28668,7 @@
           "onFieldCommit": {
             "type": "((change: PaintWellChange) => boolean | void)",
             "required": false,
-            "description": "K2e: one field commits; return false to reject."
+            "description": "One field commits; return false to reject the change."
           },
           "onFieldFocus": {
             "type": "((event: { field: PaintWellField }) => void)",
@@ -28982,7 +28982,7 @@
           "description": "Render the child element (a Radix Trigger) with trigger styling."
         },
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "The value text."
         },
@@ -30033,7 +30033,7 @@
       "el": "div",
       "props": {
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "Extra rows from the host app, appended after the last row (flips and constraints) and spaced by the same gap. Examples: size limits, a constraints popover, a details popover trigger, a transform matrix. They sit outside every field contract and render nothing by default."
         },
@@ -30280,7 +30280,7 @@
           "onFieldCommit": {
             "type": "((change: PositionSizeChange) => boolean | void)",
             "required": false,
-            "description": "K2e: one field commits; return false to reject."
+            "description": "One field commits; return false to reject the change."
           },
           "onFieldFocus": {
             "type": "((event: { field: PositionSizeField }) => void)",
@@ -31206,7 +31206,7 @@
           "onFieldCommit": {
             "type": "((change: PropertyStackChange) => boolean | void)",
             "required": false,
-            "description": "K2e: one item field commits, before onItemChange; return false to reject."
+            "description": "One item field commits, before onItemChange; return false to reject."
           },
           "onFieldFocus": {
             "type": "((event: { field: 'opacity'; id: string }) => void)",
@@ -32019,7 +32019,7 @@
           "description": "Accessible name of the list."
         },
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "ReadingOrderItem prop. Element description."
         },
@@ -33207,7 +33207,7 @@
           "description": ""
         },
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "The segments (item elements with a value)."
         },
@@ -34894,7 +34894,7 @@
           "description": ""
         },
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "Body content."
         },
@@ -34915,7 +34915,7 @@
           "description": "When `true`, a `'pointerdown'` event outside of the layered element will\nwait for the interaction's click event before dispatching, allowing\nthird-party code to stop propagation of later events and cancel dismissal."
         },
         "description": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "Header supporting text."
         },
@@ -34926,7 +34926,7 @@
           "description": "Hairlines under the header and above the footer (off by default: the bands are separated by space)."
         },
         "footer": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "Footer content, usually buttons."
         },
@@ -35016,7 +35016,7 @@
           "description": "Header title."
         },
         "trigger": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "Element that opens the sheet (rendered with asChild)."
         }
@@ -35029,7 +35029,7 @@
             "description": ""
           },
           "children": {
-            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+            "type": "ReactNode",
             "required": false,
             "description": "Body content."
           },
@@ -35050,7 +35050,7 @@
             "description": "When `true`, a `'pointerdown'` event outside of the layered element will\nwait for the interaction's click event before dispatching, allowing\nthird-party code to stop propagation of later events and cancel dismissal."
           },
           "description": {
-            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+            "type": "ReactNode",
             "required": false,
             "description": "Header supporting text."
           },
@@ -35061,7 +35061,7 @@
             "description": "Hairlines under the header and above the footer (off by default: the bands are separated by space)."
           },
           "footer": {
-            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+            "type": "ReactNode",
             "required": false,
             "description": "Footer content, usually buttons."
           },
@@ -35186,7 +35186,7 @@
             "description": "Header title."
           },
           "trigger": {
-            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+            "type": "ReactNode",
             "required": false,
             "description": "Element that opens the sheet (rendered with asChild)."
           }
@@ -37893,7 +37893,7 @@
       "el": "div",
       "props": {
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "Extra rows your code adds after the independent widths block, for example stroke geometry rows. They are spaced by the same gap, are not covered by the field events, and render nothing by default."
         },
@@ -38094,7 +38094,7 @@
           "onFieldCommit": {
             "type": "((change: StrokeChange) => boolean | void)",
             "required": false,
-            "description": "K2e: one field commits; return false to reject."
+            "description": "One field commits; return false to reject the change."
           },
           "onFieldFocus": {
             "type": "((event: { field: StrokeEditorField }) => void)",
@@ -38727,7 +38727,7 @@
           "description": "Label of the single action. Unset renders no action."
         },
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "The one line of text."
         },
@@ -39451,7 +39451,7 @@
           "description": ""
         },
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "A list of triggers and optional panels."
         },
@@ -40224,7 +40224,7 @@
       "el": "div",
       "props": {
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "Extra rows your code adds after the case row, for example a typography details popover, variable font, or OpenType controls. They are spaced by the same gap, are not covered by the field events, and render nothing by default."
         },
@@ -40461,7 +40461,7 @@
           "onFieldCommit": {
             "type": "((change: TextPropertiesChange) => boolean | void)",
             "required": false,
-            "description": "K2e: one field commits; return false to reject."
+            "description": "One field commits; return false to reject the change."
           },
           "onFieldFocus": {
             "type": "((event: { field: TextPropertiesField }) => void)",
@@ -41753,7 +41753,7 @@
           "description": "Accessible name of the list (\"Project history\", \"Revisions\", \"Activity\")."
         },
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "TimelineItem prop. The sentence of a feed entry; wrap the actor and the object in TimelineStrong."
         },
@@ -44189,7 +44189,7 @@
       "el": "div",
       "props": {
         "children": {
-          "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode>",
+          "type": "ReactNode",
           "required": false,
           "description": "WellCardHeader, WellCardPanel and WellCardFooter."
         },

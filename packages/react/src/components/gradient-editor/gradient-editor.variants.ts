@@ -17,7 +17,7 @@ export const gradientEditorVariants = cva(
 // the hanging stop handles to the controls (owner 2026-10-27: clearer sections).
 export const gradientCanvasVariants = cva('flex min-w-0 flex-col');
 
-/** The strip in the editor: 10px under the preview (the 4px wrapper margin plus the strip's own 6px top margin, as before the merge). */
+/** The strip in the editor: 10px under the preview (the 4px wrapper margin plus the strip's own 6px top margin). */
 export const gradientStripSlotVariants = cva('mt-10');
 
 export const gradientPreviewVariants = cva([

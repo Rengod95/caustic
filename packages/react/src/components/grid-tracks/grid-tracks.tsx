@@ -10,7 +10,7 @@ import { gridTracksFieldBox, gridTracksFieldInput, gridTracksFooter, gridTracksH
 
 export type TrackUnit = 'fr' | 'px' | 'auto';
 export interface Track { size: number | null; unit: TrackUnit }
-/** An array of tracks. The optional `unit` marker only exposes the literal union to the spec prop check; arrays never carry it. */
+/** An array of tracks. The optional `unit` marker only exposes the literal union to the type check; arrays never carry it. */
 export type TrackList = Track[];
 
 const UNITS: TrackUnit[] = ['fr', 'px', 'auto'];

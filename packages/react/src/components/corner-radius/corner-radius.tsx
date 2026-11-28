@@ -46,7 +46,7 @@ export interface CornerRadiusProps extends Omit<ComponentProps<'div'>, 'defaultV
   preview?: boolean | undefined;
   /** true disables every control; a record disables the named fields. */
   disabled?: boolean | Partial<Record<'radius' | 'smoothing' | 'independent' | 'tl' | 'tr' | 'bl' | 'br', boolean>> | undefined;
-  /** live (default): the behavior before K2d. release: the NumberField value model and one commit per gesture. */
+  /** live (default): each change commits as it happens. release: the NumberField value model and one commit per gesture. */
   commitMode?: 'live' | 'release' | undefined;
   /** Fields whose selection values differ; each shows labels.mixed instead of a value. */
   mixed?: Partial<Record<'radius' | 'smoothing' | 'independent' | 'tl' | 'tr' | 'bl' | 'br', boolean>> | undefined;
@@ -58,15 +58,15 @@ export interface CornerRadiusProps extends Omit<ComponentProps<'div'>, 'defaultV
   onDraftChange?: ((draft: CornerRadiusDraft) => void) | undefined;
   /** release mode: a scrub is in progress with the value being previewed; null when it ends or is cancelled. */
   onPreviewChange?: ((value: CornerRadiusValue | null) => void) | undefined;
-  /** K2e: fields the owner marks invalid. */
+  /** Fields the owner marks invalid. */
   invalid?: CornerRadiusFieldFlags | undefined;
-  /** K2e: id of the owner error text per field. */
+  /** Id of the owner error text per field. */
   describedBy?: Partial<Record<CornerRadiusField, string>> | undefined;
-  /** K2e: per-field range and step. */
+  /** Per-field range and step. */
   limits?: Partial<Record<CornerRadiusDraftField, CornerRadiusLimit>> | undefined;
   onFieldFocus?: ((event: { field: CornerRadiusField }) => void) | undefined;
   onFieldBlur?: ((event: { field: CornerRadiusField; dirty: boolean }) => void) | undefined;
-  /** K2e: one field commits; return false to reject. */
+  /** One field commits; return false to reject the change. */
   onFieldCommit?: ((change: CornerRadiusChange) => boolean | void) | undefined;
   /** false drops the smoothing field and the smoothing of the preview, for shapes that only have a radius. Default true. */
   smoothing?: boolean | undefined;

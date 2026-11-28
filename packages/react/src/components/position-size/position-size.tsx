@@ -73,7 +73,7 @@ export interface PositionSizeProps extends Omit<ComponentProps<'div'>, 'defaultV
   onConstraintsClick?: (() => void) | undefined;
   /** true disables every control; a record disables the named fields. */
   disabled?: boolean | PositionSizeFieldFlags | undefined;
-  /** live (default): the behavior before K2d. release: the NumberField value model and one commit per gesture. */
+  /** live (default): each change commits as it happens. release: the NumberField value model and one commit per gesture. */
   commitMode?: 'live' | 'release' | undefined;
   /** Fields whose selection values differ; each shows labels.mixed instead of a value. */
   mixed?: PositionSizeFieldFlags | undefined;
@@ -85,21 +85,21 @@ export interface PositionSizeProps extends Omit<ComponentProps<'div'>, 'defaultV
   onDraftChange?: ((draft: PositionSizeDraft) => void) | undefined;
   /** release mode: a scrub is in progress with the value being previewed; null when it ends or is cancelled. */
   onPreviewChange?: ((value: Geometry | null) => void) | undefined;
-  /** K2e: fields the owner marks invalid. */
+  /** Fields the owner marks invalid. */
   invalid?: PositionSizeFieldFlags | undefined;
-  /** K2e: id of the owner error text per field. */
+  /** Id of the owner error text per field. */
   describedBy?: Partial<Record<PositionSizeField, string>> | undefined;
-  /** K2e: per-field range and step. */
+  /** Per-field range and step. */
   limits?: Partial<Record<PositionSizeDraftField, PositionSizeLimit>> | undefined;
-  /** K2e: the sizing modes offered per axis (the current mode is always listed). */
+  /** The sizing modes offered per axis (the current mode is always listed). */
   sizingModes?: Partial<Record<SizeAxis, SizingMode[]>> | undefined;
-  /** K2e: pill (default) or a Select under the field. */
+  /** Pill (default) or a Select under the field. */
   modeControl?: 'pill' | 'select' | undefined;
-  /** K2e: hug and fill make the number read-only (default). */
+  /** Hug and fill make the number read-only (default). */
   derivedReadOnly?: boolean | undefined;
   onFieldFocus?: ((event: { field: PositionSizeField }) => void) | undefined;
   onFieldBlur?: ((event: { field: PositionSizeField; dirty: boolean }) => void) | undefined;
-  /** K2e: one field commits; return false to reject. */
+  /** One field commits; return false to reject the change. */
   onFieldCommit?: ((change: PositionSizeChange) => boolean | void) | undefined;
 }
 
@@ -187,7 +187,7 @@ export function PositionSize({
     );
   };
 
-  /** K2e: the sizing mode as a Select under the field (role combobox), always rendered. */
+  /** The sizing mode as a Select under the field (role combobox), always rendered. */
   const modeSelect = (axis: SizeAxis, m: SizingMode | null): ReactNode => {
     if (modeControl !== 'select') return null;
     const key = axis === 'width' ? 'widthMode' : 'heightMode';

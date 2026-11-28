@@ -69,7 +69,7 @@ export interface ColorPickerLabels {
   alphaField: string;
   swatchesTitle: string;
   addSwatch: string;
-  /** K2e: names of the H, S and V fields (aria-label and visible letter); required with the hsv section. */
+  /** Names of the H, S and V fields (aria-label and visible letter); required with the hsv section. */
   hsv?: { h: string; s: string; v: string; hShort: string; sShort: string; vShort: string } | undefined;
   mixed: string;
 }
@@ -100,7 +100,7 @@ export interface ColorPickerProps extends Omit<ComponentProps<'div'>, 'defaultVa
   mode?: PickerMode | undefined;
   /** true disables every control; a record disables the named parts. */
   disabled?: boolean | Partial<Record<'plane' | 'hue' | 'alpha' | 'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV' | 'paintType' | 'mode' | 'eyedropper' | 'swatches', boolean>> | undefined;
-  /** live (default): the behavior before K2d. release: the NumberField value model and one commit per gesture. */
+  /** live (default): each change commits as it happens. release: the NumberField value model and one commit per gesture. */
   commitMode?: 'live' | 'release' | undefined;
   /** Parts whose selection values differ; each shows labels.mixed instead of a value. */
   mixed?: Partial<Record<'plane' | 'hue' | 'alpha' | 'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV' | 'paintType' | 'mode' | 'eyedropper' | 'swatches', boolean>> | undefined;
@@ -117,17 +117,17 @@ export interface ColorPickerProps extends Omit<ComponentProps<'div'>, 'defaultVa
   onPreviewChange?: ((value: ColorValue | null) => void) | undefined;
   /** The close button is pressed, or Escape. */
   onClose?: (() => void) | undefined;
-  /** K2e: render in the flow of an owner surface instead of as a floating dialog. */
+  /** Render in the flow of an owner surface instead of as a floating dialog. */
   embedded?: boolean | undefined;
-  /** K2e: which blocks render. */
+  /** Which blocks render. */
   sections?: ColorPickerSection[] | undefined;
-  /** K2e: fields the owner marks invalid. */
+  /** Fields the owner marks invalid. */
   invalid?: Partial<Record<'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV', boolean>> | undefined;
-  /** K2e: id of the owner error text per field. */
+  /** Id of the owner error text per field. */
   describedBy?: Partial<Record<'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV', string>> | undefined;
   onFieldFocus?: ((event: { field: 'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV' }) => void) | undefined;
   onFieldBlur?: ((event: { field: 'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV'; dirty: boolean }) => void) | undefined;
-  /** K2e: one field commits; return false to reject. */
+  /** One field commits; return false to reject the change. */
   onFieldCommit?: ((change: ColorPickerChange) => boolean | void) | undefined;
 }
 

@@ -10,7 +10,7 @@ export type AlignmentPosition =
   | 'middle-left' | 'middle-center' | 'middle-right'
   | 'bottom-left' | 'bottom-center' | 'bottom-right';
 
-/** One aria-label per position. The optional `position` marker only exposes the literal union to the spec prop check; label maps never carry it. */
+/** One aria-label per position. The optional `position` marker only exposes the literal union to the type check; label maps never carry it. */
 export type AlignmentCellLabels = Record<AlignmentPosition, string> & { position?: AlignmentPosition };
 
 const POSITIONS: AlignmentPosition[] = [
