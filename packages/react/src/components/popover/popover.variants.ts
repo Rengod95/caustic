@@ -39,10 +39,10 @@ const popoverCva = cva(
 );
 
 export interface PopoverSurfaceProps {
-  size?: PopoverSize;
-  variant?: Variant;
-  radius?: BlockRadius;
-  shadow?: Shadow;
+  size?: PopoverSize | undefined;
+  variant?: Variant | undefined;
+  radius?: BlockRadius | undefined;
+  shadow?: Shadow | undefined;
 }
 
 /** Classes for the anchored panel. */

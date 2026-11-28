@@ -36,9 +36,9 @@ const menuSurfaceCva = cva(
 );
 
 export interface MenuSurfaceProps {
-  variant?: Variant;
-  radius?: BlockRadius;
-  shadow?: Shadow;
+  variant?: Variant | undefined;
+  radius?: BlockRadius | undefined;
+  shadow?: Shadow | undefined;
   /** css (default) plays the CSS enter and exit. none when the component animates the surface itself. */
   enter?: 'css' | 'none';
 }
