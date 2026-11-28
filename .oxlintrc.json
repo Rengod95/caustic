@@ -1,0 +1,55 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "node", "react"],
+  "categories": {
+    "correctness": "warn",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
+  "options": {
+    "typeAware": true,
+    "reportUnusedDisableDirectives": "warn"
+  },
+  "env": { "es2024": true, "browser": true },
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/dist-docs/**",
+    "**/node_modules/**",
+    "**/coverage/**",
+    "packages/gateway/reports/**",
+    "packages/gateway/.harness-cache/**",
+    "packages/catalog/dist/**",
+    "packages/spec/src/generated/**"
+  ],
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "eqeqeq": "warn",
+    "no-var": "warn",
+    "prefer-const": "warn",
+    "no-console": "warn",
+    "no-eval": "warn",
+    "typescript/no-explicit-any": "warn",
+    "typescript/no-non-null-assertion": "warn",
+    "typescript/no-non-null-asserted-optional-chain": "warn",
+    "typescript/ban-ts-comment": ["warn", { "ts-expect-error": true, "ts-ignore": true, "ts-nocheck": true, "ts-check": false }],
+    "typescript/consistent-type-assertions": ["warn", { "assertionStyle": "never" }],
+    "typescript/no-unsafe-type-assertion": "warn",
+    "typescript/consistent-type-imports": ["warn", { "fixStyle": "inline-type-imports" }],
+    "typescript/no-floating-promises": "warn",
+    "import/no-cycle": "warn",
+    "import/no-self-import": "warn",
+    "import/no-duplicates": "warn",
+    "import/no-default-export": "warn",
+    "unicorn/prefer-node-protocol": "warn"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.config.{ts,mjs,js,cjs}", "**/vite.config.ts"],
+      "rules": { "import/no-default-export": "off" }
+    },
+    {
+      "files": ["scripts/**", "packages/cli/src/bin.ts", "packages/*/src/build.*", "packages/*/src/cli.ts", "packages/gateway/**", "**/*.test.ts"],
+      "rules": { "no-console": "off" }
+    }
+  ]
+}

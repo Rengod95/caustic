@@ -44,7 +44,7 @@ The registries are generated; do not edit them. Run `pnpm registry` after adding
 - **Props.** Keep only the axes the component's layer carries (PRINCIPLES section 4.2). In short:
   - A primitive with a face (button, input, select, badge, chip and the like) supports the whole shared `variant` set: `solid`, `subtle`, `soft`, `outline`, `ghost`. Leave a value out only when it cannot be drawn differently on that component, and say why in the spec.
   - A composite (card, composer, date picker, property editors and the like) has one default design and no `variant` axis. Do not fold several designs into one component.
-  - `tone` only on components that report status (the feedback components and `badge`). A status that belongs to one row is a prop of that row, not a tone on the container. Whether controls keep a `tone` for a danger look is undecided (PLAN-release.md, decision 3).
+  - `tone` only on components that report status (the feedback components and `badge`). A status that belongs to one row is a prop of that row, not a tone on the container. Controls other than button, icon-button, chip, checkbox, switch, slider and radio-group have no `tone`; invalid is a state, not a tone.
   - `shadow` only on components that float (popover, menu, dialog, sheet, toast, floating-bar).
   - `radius` takes the radius token names only: `none`, `xs`, `sm`, `md`, `lg`, `xl`, `full`. Do not add the 1.0 names (`2xs`, `2xl`, `3xl`, `4xl`) to new code. `full` is for single-piece components.
   - `variant` changes the look only. Placement, padding and elevation are separate props.
@@ -62,7 +62,7 @@ The registries are generated; do not edit them. Run `pnpm registry` after adding
   - Use `font-mono` only where the component shows code. Everything else inherits the parent font.
   - Never put a middle dot in rendered text as a separator. Join pieces with layout (gap) or with a slot such as `trailing`.
   - Put an icon next to text in a box as tall as the text's line height (PRINCIPLES B17 and section 5.2). Do not centre an icon on a multi-line block.
-  - Motion lengths and curves come from the motion tokens (`duration-quick`, `duration-swift`, `duration-base`, `duration-gentle`, `duration-slow`; `ease-out`, `ease-in-out`, and `ease-spring` with `duration-spring`). Nothing overshoots its target. Whether overshoot is allowed at all is undecided (PLAN-release.md, decision 4).
+  - Motion lengths and curves come from the motion tokens (`duration-quick`, `duration-swift`, `duration-base`, `duration-gentle`, `duration-slow`; `ease-out`, `ease-in-out`, and `ease-spring` with `duration-spring`). Nothing overshoots its target. The only exception is directly manipulated inputs (`slider`, `switch`), through the `ease-spring-soft` token.
 - **Materials:** FOUNDATION says surfaces are opaque and depth is one mark: `shadow-edge` for a surface that sits, one height shadow for a surface that floats. Do not add new uses of `glass`, `glass-thin`, `glass-thick`, `frost`, `agent-rim`, `agent-glow` or `spectrum-*`. `focus-ring` and `focus-field` stay. The policies below still constrain whatever uses remain.
 - **Behavior:**
   - Use `useControllableState` for value, open and checked props: `value` / `defaultValue` / `onValueChange`, and the same pattern for `open` and `checked`.
@@ -194,9 +194,9 @@ Each command lists files that need a reason or a fix. A hit on a component that 
 
 ## When checks run
 
-The gate is slow (the full set takes over ten minutes), so it does not run on every change.
+The gate is slow (the full set takes over ten minutes), so it does not run on every change. Node and pnpm versions come from `package.json` (`engines`, `packageManager`); `just` and `mise` are optional conveniences.
 
-- **While working:** `just verify` (no gate) and `just gate <id>` for the specs you changed.
-- **Right before merging a PR, and only then:** `just verify-merge`, run by the main session or the owner. Subagents never run it, nor `pnpm gate:all`.
-- **CI** is manual and runs the same thing: `gh workflow run verify --ref <branch>`.
-- Run on the Mac when it is available.
+- **While working:** `pnpm typecheck`, `pnpm tokens:check`, `pnpm catalog:check`, `pnpm test:check`, and `pnpm gate <id>` for the specs you changed.
+- **Code quality:** `pnpm lint` (oxlint), `pnpm fmt:check` (oxfmt), `pnpm knip` (unused code), `pnpm depcruise` (package boundaries). They report warnings only for now.
+- **Right before merging a PR, and only then:** `pnpm gate:all`, run by the maintainer.
+- **CI** runs on every pull request: install, `typecheck`, `tokens:check`, `catalog:check`, `test:check` and `lint`.
