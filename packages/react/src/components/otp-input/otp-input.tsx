@@ -63,14 +63,14 @@ export function OtpInput({
 
   // Motion. A character that lands pops its cell (a short overshoot); a code that turns invalid shakes the row, cell by
   // cell with a small stagger, so it reads as a wave. Neither plays on first paint or under reduced motion.
-  // settled is a ref, not state: nothing renders from it, and it flips after the first effects have run.
-  const settled = useRef(false);
+  // Both refs start from the first render's values, so the first effect pass (and StrictMode's second one) sees no change
+  // and plays nothing: only a later growth of the code, or isInvalid turning from false to true, animates.
   const shown = useRef(code.length);
   const wasInvalid = useRef(isInvalid);
   useEffect(() => {
     const before = shown.current;
     shown.current = code.length;
-    if (!settled.current || !motionOk()) return;
+    if (!motionOk()) return;
     for (let i = before; i < code.length; i++) {
       cells.current[i]?.animate(
         [{ transform: 'scale(0.9)' }, { transform: 'scale(1.05)', offset: 0.55 }, { transform: 'scale(1)' }],
@@ -81,7 +81,7 @@ export function OtpInput({
   useEffect(() => {
     const was = wasInvalid.current;
     wasInvalid.current = isInvalid;
-    if (!settled.current || was || !isInvalid || !motionOk()) return;
+    if (was || !isInvalid || !motionOk()) return;
     cells.current.forEach((cell, i) => {
       cell?.parentElement?.animate(
         [{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)', offset: 0.2 }, { transform: 'translateX(3px)', offset: 0.45 }, { transform: 'translateX(-2px)', offset: 0.7 }, { transform: 'translateX(0)' }],
@@ -89,7 +89,6 @@ export function OtpInput({
       );
     });
   }, [isInvalid]);
-  useEffect(() => { settled.current = true; }, []);
 
   // Codes are kept compact: a character always lands in the first empty cell at or before the one pressed.
   const write = (i: number, ch: string) => {
