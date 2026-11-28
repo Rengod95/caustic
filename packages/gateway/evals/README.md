@@ -91,3 +91,5 @@ Prints the per-brief and total deltas. Exit 0 when the total did not drop by mor
 ## Tests
 
 `pnpm -s test:check` includes `tests/eval.test.ts`. It validates the briefs, scores `fixtures/sample-run` (one clean answer, one with deliberate violations, one with a missing component and a warning) and asserts the numbers, and checks the exit codes of compare. Changing a check rule or the formula changes these numbers on purpose; update the test with it.
+
+The sample answers are linted with the rest of the repository (`fixtures/tsconfig.json` lets lint resolve their imports) but left out of the root typecheck, so a deliberate mistake such as an unknown prop stays in for the eval to score. A deliberate mistake that lint rejects (an `as` cast, a `console` call) needs a lint exception on that line with the reason.

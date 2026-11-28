@@ -17,7 +17,6 @@
   },
   "publishConfig": {
     "exports": {
-      "./registry-item": "./dist/registry/item.js",
       "./package.json": "./package.json"
     },
     "access": "public"
