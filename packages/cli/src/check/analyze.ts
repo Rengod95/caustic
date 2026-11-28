@@ -107,6 +107,17 @@ const STATIC_TAGS = new Set([
   'h5',
   'h6',
 ]);
+// Items of composite widgets (listbox, menu, tablist, tree, grid): the container owns focus and keys (roving tabIndex or aria-activedescendant).
+const COMPOSITE_ITEM_ROLES = new Set([
+  'option',
+  'menuitem',
+  'menuitemcheckbox',
+  'menuitemradio',
+  'tab',
+  'treeitem',
+  'gridcell',
+  'row',
+]);
 // Icon libraries: a child imported from one of these carries no text of its own.
 const ICON_MODULE =
   /(^|[/@-])(icons?|lucide-react|heroicons|phosphor-react|react-icons)(\/|$)|@phosphor-icons|@tabler\/icons|@radix-ui\/react-icons/;
@@ -1011,6 +1022,7 @@ export function analyzeFile(
       !spread &&
       role !== 'presentation' &&
       role !== 'none' &&
+      !(role !== undefined && COMPOSITE_ITEM_ROLES.has(role)) &&
       !isTrue(attrNamed(o, 'aria-hidden')) &&
       !isGuardHandler(onClick) &&
       !attrNamed(o, 'onKeyDown') &&
