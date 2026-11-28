@@ -122,8 +122,8 @@ export interface GradientEditorProps extends Omit<ComponentProps<'div'>, 'defaul
   onFieldBlur?: ((event: { field: GradientEditorField; index?: number; dirty: boolean }) => void) | undefined;
   /** K2e: one field commits; return false to reject. */
   onFieldCommit?: ((change: GradientChange) => boolean | void) | undefined;
-  /** Face of every field inside the editor (the angle, the stop positions and colors, the start and end): solid, soft, outline (default) or ghost, the Input faces. */
-  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Face of every field inside the editor (the angle, the stop positions and colors, the start and end): solid, subtle, soft, outline (default) or ghost, the Input faces. */
+  variant?: Variant | undefined;
   /** Gap between the canvas and the stop list: xs 8, sm 12, md 16, lg 20; the controls keep their size. */
   size?: Exclude<Size, 'xl'> | undefined;
 }
@@ -144,7 +144,7 @@ const flagged = (flags: boolean | GradientEditorFieldFlags | undefined, field: G
 const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } as const;
 
 interface StopHexFieldProps {
-  variant: Exclude<Variant, 'subtle'>;
+  variant: Variant;
   label: string;
   placeholder: string | undefined;
   color: string;

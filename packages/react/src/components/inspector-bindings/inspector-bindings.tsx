@@ -14,7 +14,7 @@ import {
 import { cssVars } from '../../lib/css-vars.ts';
 
 /** The stack's common props, read by its rows. */
-interface BindingsStyle { variant?: Exclude<Variant, 'subtle'> | undefined; radius?: Radius | undefined; size?: Exclude<Size, 'xl'> | undefined }
+interface BindingsStyle { variant?: Variant | undefined; radius?: Radius | undefined; size?: Exclude<Size, 'xl'> | undefined }
 const BindingsContext = createContext<BindingsStyle>({});
 
 export interface BindingOption { value: string; label: ReactNode; disabled?: boolean | undefined; group?: string | undefined }
@@ -62,8 +62,8 @@ export interface InspectorBindingsRowProps extends Omit<ComponentProps<'div'>, '
 }
 
 export interface InspectorBindingsProps extends ComponentProps<'div'> {
-  /** Emphasis of the bound-token selectors: soft (default), solid, outline or ghost. */
-  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Emphasis of the bound-token selectors: soft (default), solid, subtle, outline or ghost. */
+  variant?: Variant | undefined;
   /** Corner radius of the cards: every row and the add row. Unset keeps md. */
   radius?: Radius | undefined;
   /** Row height and type step: xs, sm, md (default) and lg. */

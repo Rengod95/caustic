@@ -68,8 +68,8 @@ export interface LayerTreeItemProps extends Omit<ComponentProps<'div'>, 'childre
  * component, agent, tag, caption, end and drop.
  */
 export interface LayerTreeProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'value' | 'children'> {
-  /** Emphasis of the drop-inside row: soft (default), solid, outline or ghost. */
-  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Emphasis of the drop-inside row: soft (default), solid, subtle, outline or ghost. */
+  variant?: Variant | undefined;
   /** Corner radius of the rows (hover, selection and drop shapes). Unset keeps sm. */
   radius?: Radius | undefined;
   /** Row height and type step: xs, sm, md (default) and lg. */
@@ -129,7 +129,7 @@ interface Ctx {
   lockLabel: LayerTreeProps['lockLabel'];
   stateLabels: LayerTreeProps['stateLabels'];
   /** Common props the rows read: drop emphasis, row size and radius. */
-  variant: Exclude<Variant, 'subtle'> | undefined;
+  variant: Variant | undefined;
   size: Exclude<Size, 'xl'> | undefined;
   radius: Radius | undefined;
   /** False until the tree's first commit: rows that mount later are new and rise. */

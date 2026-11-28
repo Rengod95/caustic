@@ -12,8 +12,8 @@ import { cssVars } from '../../lib/css-vars.ts';
 export interface GradientStop { position: number; color: string }
 
 export interface GradientEditorStripProps extends Omit<ComponentProps<'div'>, 'onChange' | 'children'> {
-  /** Emphasis of the bar edge: outline (default), solid, soft or ghost. */
-  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Emphasis of the bar edge: outline (default), solid, subtle, soft or ghost. */
+  variant?: Variant | undefined;
   /** Corner radius of the strip; the bar follows it. Unset keeps sm. */
   radius?: Radius | undefined;
   /** Bar height step: xs, sm, md (default) and lg. */

@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radiusClass } from '../../lib/common-props.ts';
+import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 
 /** The stack of binding rows and the add row. */
 export const inspectorBindingsVariants = cva('grid gap-8 font-ui');
@@ -61,6 +61,7 @@ export const inspectorBindingsSelectorVariants = cva(
     variants: {
       variant: {
         solid: 'bg-surface-inverse text-text-inverse',
+        subtle: `bg-surface-muted ${subtleEdgeClass.neutral}`,
         soft: 'bg-surface-muted',
         outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
         ghost: 'bg-transparent',
@@ -75,6 +76,7 @@ export const inspectorBindingsSelectorVariants = cva(
     },
     compoundVariants: [
       // mixed (last, so it wins over the variant cells)
+      { variant: 'subtle', binding: 'mixed', className: 'inset-ring-0' },
       { binding: 'mixed', className: 'bg-warning-wash text-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge),var(--cs-focus)]' },
     ],
     defaultVariants: { variant: 'soft', binding: 'bound', size: 'md' },
@@ -85,7 +87,7 @@ export type InspectorBindingsVariantProps = Pick<VariantProps<typeof inspectorBi
 /** Link glyph and chevron: 12px in primary text (inverse text on a solid selector); warning text on a mixed row. */
 export const inspectorBindingsGlyphVariants = cva('size-icon-xs flex-none stroke-[1.75]', {
   variants: {
-    variant: { solid: 'text-text-inverse', soft: 'text-text', outline: 'text-text', ghost: 'text-text' },
+    variant: { solid: 'text-text-inverse', subtle: 'text-text', soft: 'text-text', outline: 'text-text', ghost: 'text-text' },
     binding: { bound: '', mixed: '' },
   },
   compoundVariants: [

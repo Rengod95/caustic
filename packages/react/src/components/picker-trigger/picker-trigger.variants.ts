@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { radiusClass, type Size } from '../../lib/common-props.ts';
+import { radiusClass, subtleEdgeClass, type Size } from '../../lib/common-props.ts';
 import { fieldHeightClass } from '../../lib/field-face.ts';
 
 /** Field sizes: xs 32, sm 36, md 40, lg 44, the scale of Input and Select. The field family has no xl. */
@@ -12,7 +12,7 @@ export type PickerTriggerSize = Exclude<Size, 'xl'>;
  * (data-state=open) gets the same ring while the popup is open. Hover steps a neutral edge to border.strong. Invalid is the
  * danger edge, and disabled is a colour (surface.muted fill, disabled text, subtle edge), not opacity.
  * variant: outline (default) and solid are the field face with the border edge; soft is the sunken well of an
- * inspector row, no edge; ghost has no face or edge until hover; bare has neither (a wrapper brings the look).
+ * inspector row, no edge; subtle is soft with a 1px border edge; ghost has no face or edge until hover; bare has neither (a wrapper brings the look).
  */
 export const pickerTriggerVariants = cva([
   // group: the dropdown chevron turns on data-state=open.
@@ -22,10 +22,12 @@ export const pickerTriggerVariants = cva([
   // Disabled is a colour, not opacity: fill, text and edge from the disabled axis; the glyphs follow.
   'disabled:pointer-events-none disabled:bg-surface-muted disabled:text-text-disabled disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
   'disabled:[&_[data-slot^=picker-trigger-]]:text-text-disabled',
+  // The subtle edge (inset-ring) paints above these shadows, so invalid and disabled clear it.
+  'data-[invalid]:inset-ring-0 disabled:inset-ring-0',
 ], {
   variants: {
     // bare: no face and no edge of its own; a wrapper that brings the field look (Select) takes it.
-    variant: { solid: '', outline: '', soft: '', ghost: '', bare: '' },
+    variant: { solid: '', outline: '', subtle: subtleEdgeClass.neutral, soft: '', ghost: '', bare: '' },
     size: {
       xs: `${fieldHeightClass.xs} px-8 text-small font-medium`, sm: `${fieldHeightClass.sm} px-10 text-body`, md: `${fieldHeightClass.md} px-12 text-body`, lg: `${fieldHeightClass.lg} px-14 text-body font-medium`,
     },
@@ -35,16 +37,16 @@ export const pickerTriggerVariants = cva([
   compoundVariants: [
     // outline and solid: focus and open keep the edge (hover too, when focused or open) and add the ring; the fill stays.
     { variant: ['solid', 'outline'], className: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] hover:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] data-[state=open]:hover:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]' },
-    // soft: the inspector well. The glyph rules are (0,2,1)+ and beat the leading span's own 16px tertiary icon.
+    // soft and subtle: the inspector well. The glyph rules are (0,2,1)+ and beat the leading span's own 16px tertiary icon.
     {
-      variant: 'soft',
+      variant: ['soft', 'subtle'],
       className: [
         'gap-6 font-normal shadow-none hover:bg-fill-hover focus-visible:shadow-focus data-[state=open]:shadow-focus disabled:shadow-none',
         '[&_[data-slot=picker-trigger-leading]]:text-text [&_[data-slot=picker-trigger-trailing]]:ml-2 [&_[data-slot=picker-trigger-chevron]]:text-text',
         '[&_[data-slot=picker-trigger-leading]_svg]:size-icon-sm',
       ],
     },
-    { variant: 'soft', className: 'bg-bg-sunken' },
+    { variant: ['soft', 'subtle'], className: 'bg-bg-sunken' },
     { variant: 'ghost', className: 'bg-transparent shadow-none hover:bg-fill-hover focus-visible:shadow-focus data-[state=open]:shadow-focus' },
   ],
   defaultVariants: { variant: 'outline', size: 'md' },

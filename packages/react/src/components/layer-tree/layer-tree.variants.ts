@@ -40,7 +40,7 @@ export const layerTreeRowVariants = cva(
   ],
   {
     variants: {
-      variant: { solid: '', soft: '', outline: '', ghost: '' },
+      variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
       size: {
         xs: 'h-control-sm text-caption',
         sm: 'h-26 text-small font-medium',
@@ -51,8 +51,9 @@ export const layerTreeRowVariants = cva(
       enter: { true: 'animate-rise', false: '' },
     },
     compoundVariants: [
-      // The drop-inside row is always in the ink accent: solid = ink fill; soft = muted fill with a dashed outline; outline = a 1.5px ink edge; ghost = the muted fill.
+      // The drop-inside row is always in the ink accent: solid = ink fill; subtle = muted fill with a 1px border edge; soft = muted fill with a dashed outline; outline = a 1.5px ink edge; ghost = the muted fill.
       { variant: 'solid', className: 'data-[drop=inside]:bg-surface-inverse data-[drop=inside]:text-text-inverse' },
+      { variant: 'subtle', className: 'data-[drop=inside]:bg-surface-muted data-[drop=inside]:inset-ring data-[drop=inside]:inset-ring-border' },
       { variant: 'soft', className: 'data-[drop=inside]:bg-surface-muted data-[drop=inside]:outline-1 data-[drop=inside]:outline-dashed data-[drop=inside]:-outline-offset-1 data-[drop=inside]:outline-border-strong' },
       { variant: 'outline', className: 'data-[drop=inside]:shadow-[inset_0_0_0_1.5px_var(--cs-color-surface-inverse)]' },
       { variant: 'ghost', className: 'data-[drop=inside]:bg-surface-muted' },
