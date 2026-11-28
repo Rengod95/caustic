@@ -97,7 +97,7 @@ const themeOf = i => Object.fromEntries(Object.entries(semantic).map(([k, pair])
 
 export const themes = { light: themeOf(0), dark: themeOf(1) };
 
-/* ── Contrast (FOUNDATION.md, decision D7: loose) ─────────────────
+/* ── Contrast (FOUNDATION.md, Contrast) ─────────────────
    [foreground, background, minimum, note, level?]. Only the core text and the labels on fills fail the build; every
    other pair is reported ('warn'). text-disabled is not measured. A background may be "<token>@<token>". */
 const tone4 = ['success', 'warning', 'danger', 'info'];
@@ -107,7 +107,7 @@ export const contrastRules = [
   ['text-inverse', 'surface-inverse', 4.5, 'label on the ink fill (primary button)'],
   ...tone4.map(t => [`${t}-on`, `${t}-solid`, 4.5, 'label on a status fill']),
 
-  // Round 12: pairs the axe sweep measures are hard rules. Tertiary text reads on every surface, the muted fill and the
+  // Pairs the axe sweep measures are hard rules. Tertiary text reads on every surface, the muted fill and the
   // pressed and selected layers; the selected layer over the raised surface is the one place it is too faint (dark), so
   // there the row uses secondary text.
   ...['bg', 'surface', 'surface-raised', 'surface-muted', 'fill-pressed@bg', 'fill-pressed@surface', 'fill-selected@surface'].map(bg => ['text-tertiary', bg, 4.5, 'meta text']),
@@ -136,7 +136,7 @@ export const contrastRules = [
 ];
 
 /* ── Dimension & effect scales ───────────────────────────────────── */
-// Space 2.0 (FOUNDATION.md): names are pixels (p-12 is 12px). 2px steps to 16, 4px to 48, then 8px or more. Tailwind's
+// Space (FOUNDATION.md): names are pixels (p-12 is 12px). 2px steps to 16, 4px to 48, then 8px or more. Tailwind's
 // --spacing is 1px, so a numeric utility (w-260, top-6) is that many pixels; the gateway allows only these steps for
 // padding, margin and gap.
 export const space = Object.fromEntries([0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64, 80, 96].map(n => [n, n]));
@@ -148,7 +148,7 @@ export const stroke = { hair: 0.5, 1: 1, '1_5': 1.5, 2: 2 };
 // Container insets: compact for nested lists and inline cards, regular for cards, dialogs and panels.
 export const inset = { compact: [12, 12], regular: [16, 16] };
 
-// Radius 2.0: integers, scaled by --cs-corner-scale at render time (squircle, decision D3).
+// Radius: integers, scaled by --cs-corner-scale at render time (squircle corners).
 export const radius = { none: 0, xs: 4, sm: 8, md: 14, lg: 20, xl: 24, full: 999 };
 
 export const size = {
@@ -161,7 +161,7 @@ export const size = {
   // Fixed component geometry. Every dimension a component uses is a token.
   component: {
     check: 18, 'radio-dot': 7, 'progress-h': 6, presence: 8,
-    // Switch 2.0 (owner 2026-11-25): four distinct tracks, each a capsule thumb inset 2px. Travel = track − 4 − thumb width;
+    // Switch: four distinct tracks, each a capsule thumb inset 2px. Travel = track − 4 − thumb width;
     // pressed, the thumb widens and the on thumb moves back by the same amount (press-travel = track − 4 − press).
     'switch-xs-w': 28, 'switch-xs-h': 16, 'switch-xs-thumb': 12, 'switch-xs-thumb-w': 16, 'switch-xs-travel': 8, 'switch-xs-press': 20, 'switch-xs-press-travel': 4,
     'switch-sm-w': 34, 'switch-sm-h': 20, 'switch-sm-thumb': 16, 'switch-sm-thumb-w': 20, 'switch-sm-travel': 10, 'switch-sm-press': 24, 'switch-sm-press-travel': 6,
@@ -194,7 +194,7 @@ export const size = {
     'chip-icon': 13, 'spinner-lg': 28, 'control-inline': 26, 'tab-h': 34,
     'textarea-min': 92, 'otp-w': 44, 'otp-h': 52,
     // slider-field-w: the Slider row's number column, just wide enough for the italic "Mixed" placeholder with a % unit
-    // (owner 2026-10-28: 58px clipped it).
+    // (58px clipped it).
     'slider-ruler-h': 30, 'slider-label-w': 52, 'slider-field-w': 64,
     'menu-item': 30, 'menu-min': 220, 'listbox-max': 220,
     'popover-sm': 240, 'popover-md': 280, 'popover-arrow': 12,
@@ -211,12 +211,12 @@ export const size = {
     'pad-box-md': 72,
   },
   'hit-min': 24,
-  // List rows (2.0): table rows are row-md.
-  // 2xl 44: the lg option row (menu, select, combobox; owner 2026-11-25).
+  // List rows: table rows are row-md.
+  // 2xl 44: the lg option row (menu, select, combobox).
   row: { sm: 28, md: 32, lg: 36, xl: 40, '2xl': 44 },
 };
 
-// Desktop density (data-density="desktop", 2026-11-11): one height scale for every control in a row. Fields
+// Desktop density (data-density="desktop"): one height scale for every control in a row. Fields
 // (input, select trigger, number stepper, tag input) take the control scale, so the same size name is the same
 // height in every component: xs 24 · sm 28 · md 32 · lg 40. The small switch, segmented track and tag input
 // row follow so they fit that scale (sm switch 32 × 18, sm segmented 28 outer, sm tag input 28 outer).
@@ -228,15 +228,15 @@ export const densityDesktop = {
   },
 };
 
-// Hangul (DP-11): Geist has no Hangul, so Korean takes the next face in the stack: SUIT Variable (owner decision O3, and
-// owner 2026-10-29: self-hosted, not a Google font). caustic ships it (fonts/suit, SIL OFL 1.1) with an @font-face in
+// Hangul: Geist has no Hangul, so Korean takes the next face in the stack: SUIT Variable, self-hosted rather than a
+// Google font. caustic ships it (fonts/suit, SIL OFL 1.1) with an @font-face in
 // @caustic/tokens/fonts.css limited to Hangul and CJK punctuation, so Latin and digits stay Geist. It is variable 100–900,
 // so 400/500/600/700 are real weights on every machine; a system face (Noto Sans CJK on Linux, Malgun Gothic on Windows)
 // has only Regular and Bold, where 500 renders as 400 and 600 as 700. Apple SD Gothic Neo and Malgun Gothic are the
 // fallbacks for a page that does not load fonts.css.
 export const font = {
   ui: '"Geist", "SUIT Variable", "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
-  // 2.0 has one sans for everything people read; voice stays as a name for the reserve components and reads the sans.
+  // There is one sans for everything people read; voice stays as a name for the reserve components and reads the sans.
   voice: '"Geist", "SUIT Variable", "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
   // serif: display text over imagery (ColorTile). System serifs only, no web font: Korean falls to a Myeongjo face.
   serif: '"Newsreader", "Noto Serif KR", "Iowan Old Style", "Palatino Linotype", Palatino, "AppleMyungjo", "Nanum Myeongjo", Georgia, "Times New Roman", serif',
@@ -255,7 +255,7 @@ export const fontFaces = [
     unicodeRange: 'U+1100-11FF, U+3000-303F, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF, U+FF00-FFEF' },
 ];
 
-// Type 2.0: two groups, eleven styles. [family, size, lineHeight, weight, tracking(em)]. Sizes are odd and 2px apart
+// Type: two groups, eleven styles. [family, size, lineHeight, weight, tracking(em)]. Sizes are odd and 2px apart
 // (12 is the one even size); line heights are even. Weight variants use font-medium / font-semibold.
 export const type = {
   caption: ['ui', 11, 16, 400, 0.01],
@@ -271,7 +271,7 @@ export const type = {
   code: ['mono', 13, 20, 400, 0],
 };
 
-// Korean tracking (DP-11). The `type` tracking is tuned for Geist; Hangul at those values reads loose (CJK faces carry wide
+// Korean tracking. The `type` tracking is tuned for Geist; Hangul at those values reads loose (CJK faces carry wide
 // side bearings) and the uppercase spread of `caption` means nothing to Hangul. Under [lang|="ko"] every ui and voice role
 // takes the step for its size instead; mono roles keep their grid. Emitted as a lang block in caustic.tokens.css that
 // re-points --cs-text-<role>-tracking and the Tailwind --text-<role>--letter-spacing, so text-<role> utilities follow it.
@@ -279,8 +279,8 @@ export const type = {
 export const hangul = {
   lang: 'ko',
   // [from size px, tracking em]: the first row whose size the role reaches
-  // SUIT is spaced tighter than Noto/Source Han, so these sit one step milder than the first (Noto) pass (owner 2026-10-29).
-  // 2.0: one value for the normal group (FOUNDATION.md); code keeps its grid.
+  // SUIT is spaced tighter than Noto/Source Han, so these sit one step milder than they would for Noto.
+  // One value for the normal group (FOUNDATION.md); code keeps its grid.
   tracking: [[0, -0.01]],
   // roles that do not follow the size rule
   except: {},
@@ -289,8 +289,8 @@ export const hangul = {
   heavier: { from: 18, weights: { 600: 700 } },
 };
 
-// Depth (FOUNDATION.md): one cue per element. shadow-edge … shadow-lg are the 2.0 names; the 1.0 names (1–5, card, lift,
-// well, agent, artboard) read the nearest 2.0 value until the components move. thumb* are component geometry and stay.
+// Depth (FOUNDATION.md): one cue per element. shadow-edge … shadow-lg are the shadow names; the numbered and named
+// elevations (1–5, card, lift, well, agent, artboard) read the nearest of them. thumb* are component geometry.
 const shadow2 = {
   light: {
     sm: '0 1px 2px oklch(0 0 0 / 0.05), 0 4px 12px -6px oklch(0 0 0 / 0.12)',
@@ -326,7 +326,7 @@ export const elevation = { light: depth('light'), dark: depth('dark') };
 export const blur = { control: 12, ultrathin: 14, thin: 20, regular: 24, thick: 36, overlay: 40 };
 
 export const motion = {
-  // UI durations (ms). Loops below them keep their names. Crystal motion (owner 2026-11-11): quick to start,
+  // UI durations (ms). Loops below them keep their names. Motion is quick to start,
   // settling softly, never overshooting. Exits run at about 60% of their enter (quick 120 for swift 180, swift 180 for
   // gentle 280).
   duration: { instant: 0, quick: 120, swift: 180, base: 220, gentle: 280, slow: 400,

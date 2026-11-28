@@ -946,7 +946,7 @@
   --cs-size-tag-input-pad-md: 4px;
 }
 
-/* Korean tracking (tokens.mjs hangul, DP-11). Attribute selectors, so only the elements that carry lang declare these:
+/* Korean tracking (tokens.mjs hangul). Attribute selectors, so only the elements that carry lang declare these:
    the Korean block on a ko root or subtree, the Latin block on any other lang subtree (an en island inside a ko page).
    Both the --cs- tracking and its Tailwind twin are re-declared, because a custom property inherits its resolved value. */
 :where([lang|="ko"]) {
@@ -1010,7 +1010,7 @@
   --text-display--font-weight: 600;
 }
 
-/* Surface-relative opaque fills: a surface re-points the interaction fills (and their aliases and the Tailwind
+/* Surface-relative opaque fills: a surface re-points the interaction fills (and the Tailwind
    --color-* twins) at the composite over itself. Static surface classes only; zero specificity. */
 :where([class~="bg-bg"]) {
   --cs-color-fill-hover: var(--cs-color-fill-hover--on-bg);

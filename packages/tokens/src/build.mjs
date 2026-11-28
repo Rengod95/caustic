@@ -136,8 +136,8 @@ for (const theme of MODES) {
       worst = Math.min(worst, ratio(fgRgb, bgRgb));
     }
     GAMUT = 'map';
-    // level 'warn': a design-over-contrast pair the owner chose; reported, never failing. 'warn:<mode>[,<mode>]' waives
-    // only those modes (an authored text step is the owner's colour only in the modes it is authored for).
+    // level 'warn': a design-over-contrast pair; reported, never failing. 'warn:<mode>[,<mode>]' waives
+    // only those modes.
     const warn = level === 'warn' || (typeof level === 'string' && level.startsWith('warn:') && level.slice(5).split(',').includes(theme));
     const pass = worst >= min;
     if (!pass && !warn) failures++;
@@ -237,8 +237,8 @@ const themeBlock = theme => {
   out.push('  /* opaque interaction fills over each surface (see FILLS) */');
   for (const f of FILLS) for (const u of Object.keys(UNDER)) out.push(`  --${onVar(f, u)}: ${opaqueOver(theme, f, u)};`);
   for (const [k, s] of Object.entries(T.elevation[theme])) out.push(v(`elevation-${k}`, s));
-  // A focused text field keeps its resting border.default hairline; the fill change (neutral.well on a white field,
-  // surface.base on a grey one) is the focus cue (owner 2026-10-28, field/input proposal 2: no black 1.5px edge).
+  // A focused text field keeps its resting border hairline; the fill change (a well on a white field, the surface
+  // on a grey one) is the focus cue, with no heavy edge.
   out.push(v('focus-field', `inset 0 0 0 1px var(--${P}-color-border)`));
   out.push(v('focus', `0 0 0 1px var(--${P}-color-surface), 0 0 0 3px var(--${P}-color-focus-ring)`));
   return out.join('\n');
@@ -329,7 +329,7 @@ ${Object.entries(T.densityDesktop.field).map(([k, px]) => v(`field-${k}`, `${px}
 ${Object.entries(T.densityDesktop.component).map(([k, px]) => v(`size-${k}`, `${px}px`)).join('\n')}
 }
 
-/* Korean tracking (tokens.mjs hangul, DP-11). Attribute selectors, so only the elements that carry lang declare these:
+/* Korean tracking (tokens.mjs hangul). Attribute selectors, so only the elements that carry lang declare these:
    the Korean block on a ko root or subtree, the Latin block on any other lang subtree (an en island inside a ko page).
    Both the --cs- tracking and its Tailwind twin are re-declared, because a custom property inherits its resolved value. */
 :where([lang|="${T.hangul.lang}"]) {
@@ -341,7 +341,7 @@ ${trackingDecls(([, , , , tr]) => tr)}
 ${weightDecls(([, , , w]) => w)}
 }
 
-/* Surface-relative opaque fills: a surface re-points the interaction fills (and their aliases and the Tailwind
+/* Surface-relative opaque fills: a surface re-points the interaction fills (and the Tailwind
    --color-* twins) at the composite over itself. Static surface classes only; zero specificity. */
 ${SURFACE_RULE}
 `;
@@ -480,7 +480,7 @@ function tailwindTheme() {
   add('animate-collapse-close', `cs-collapse-close var(--${P}-duration-swift) var(--${P}-ease-standard) forwards`);
   add('animate-rise', `cs-rise var(--${P}-duration-swift) var(--${P}-ease-out) backwards`);
   add('animate-pop', `cs-pop var(--${P}-duration-snappy) var(--${P}-ease-snappy) backwards`);
-  // Live step (Stepper, 2026-11-13, round 2): a glint that runs along the grooves (each groove with its own
+  // Live step (Stepper): a glint that runs along the grooves (each groove with its own
   // delay), and the particles of the default live mark (breathe, orbit). Loops: only where the spec sets flags.motionLoop.
   add('animate-glint', `cs-glint var(--${P}-duration-orb) var(--${P}-ease-in-out) infinite`);
   add('animate-breathe', `cs-breathe var(--${P}-duration-orb) var(--${P}-ease-in-out) infinite`);
@@ -502,11 +502,11 @@ function tailwindTheme() {
   L.push('}', '');
   L.push(`/* Caustic utilities: materials, agent signature, focus policy */
 @utility glass {
-  /* Solid floating surface (name kept for spec compatibility): flat fill + one elevation shadow. No blur, no hairline, no specular. */
+  /* Solid floating surface (the name is historical): flat fill + one elevation shadow. No blur, no hairline, no specular. */
   position: relative;
   background: var(--${P}-material, var(--${P}-color-surface-raised));
   box-shadow: var(--${P}-shadow, var(--${P}-elevation-3));
-  /* Focus gaps and avatar rings inside take the material, not surface.base (F9). */
+  /* Focus gaps and avatar rings inside take the material, not the page surface. */
   --${P}-focus-offset: var(--${P}-material, var(--${P}-color-surface-raised));
 }
 @utility glass-ultrathin { --${P}-material: var(--${P}-color-surface); }
@@ -522,7 +522,7 @@ function tailwindTheme() {
     mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
     animation: cs-spin var(--${P}-duration-agent) linear infinite; }
 }
-/* A selected item (owner 2026-10-26, proposal B): the ink fill with paper text, no edge. Descendants invert with it:
+/* A selected item: the ink fill with paper text, no edge. Descendants invert with it:
    text roles, the ink pair (a check box or tick inside reads paper on ink) and the strong border are re-pointed,
    in both the --${P}-color-* and the Tailwind --color-* names. Muted text is an opaque mix of paper into ink. */
 @utility selected {
@@ -555,7 +555,7 @@ ${fillDecls('surface-inverse').join('\n')}
 /* Motion presets. Scale and translate are their own properties in Tailwind 4, so a transition list names them (or uses
    transition-control). press only moves when the user allows motion: the media query, or an app that sets
    data-motion="reduce" on the root for its own setting. Reduced motion is otherwise global (base.css). Nothing scales or
-   moves on hover (no lift, owner 2026-11-11).  */
+   moves on hover (no lift).  */
 /* Colour and opacity change on quick/out; scale and translate (press release) settle on the spring, so a release
    eases back instead of snapping. press and press-sm take the press-in itself on swift/out (the transition of the state
    being entered applies). The lists follow the property order. */
