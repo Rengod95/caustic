@@ -116,7 +116,7 @@ export interface GradientEditorProps extends Omit<ComponentProps<'div'>, 'defaul
   limits?: Partial<Record<'angle' | 'stopPosition' | 'startX' | 'startY' | 'endX' | 'endY', GradientEditorLimit>> | undefined;
   /** False hides the type switch. */
   showTypeSwitch?: boolean | undefined;
-  /** True paints the stops sorted; false clamps a stop position between its neighbors. */
+  /** True lets a stop move past its neighbors and keeps the stops sorted; false clamps a stop position between its neighbors. */
   reorderStops?: boolean | undefined;
   onFieldFocus?: ((event: { field: GradientEditorField; index?: number }) => void) | undefined;
   onFieldBlur?: ((event: { field: GradientEditorField; index?: number; dirty: boolean }) => void) | undefined;

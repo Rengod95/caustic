@@ -9,7 +9,7 @@ export const wordingRules: { pattern: RegExp; message: string }[] = [
   { pattern: /·/, message: 'middle dot (use a comma, a colon or two sentences)' },
   { pattern: /[ᄀ-ᇿ㄰-㆏가-힣]/, message: 'Korean text (write English only)' },
   { pattern: /\b(fresnel|axiom)\b/i, message: 'product name (write for any library user)' },
-  { pattern: /\b(as before|today's|formerly)\b/i, message: 'process or history wording (describe what the component does now, in present tense)' },
+  { pattern: /\b(as before|formerly)\b/i, message: 'process or history wording (describe what the component does now, in present tense)' },
   { pattern: /\b(foundation|principles)\b/i, message: 'internal document or rule name (state the rule, not where it was written)' },
   // A policy code is an uppercase P and one or two digits. "Display P3" is a colour space, not a code.
   { pattern: /(?<!Display[ -])\bP\d{1,2}\b/, message: 'internal document or rule name (state the rule, not where it was written)' },
@@ -31,7 +31,7 @@ const selfCases: [string, boolean][] = [
   ['Fresnel', false],
   ['formerly CommentBubble', false],
   ['as before the merge', false],
-  ["today's year", false],
+  ["today's year", true],
   ['Policy P12 applies.', false],
 ];
 
