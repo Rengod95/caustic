@@ -22,7 +22,7 @@
 
 ## 2. 단계
 
-단계마다 끝 상태를 적었다. 게이트(`pnpm gate*`), `spec:approve`, CI는 계획 안에서도 오너가 직접 돌린다.
+단계마다 끝 상태를 적었다. 게이트(`pnpm gate*`), `spec:approve`, CI는 검사 개편이 끝나기 전까지 오너가 직접 돌린다.
 
 ### 1단계: 원칙과 디자인 언어를 글로 고정
 
@@ -43,7 +43,7 @@
 - mono 정리: 코드가 아닌 곳의 `font-mono`(고정폭 글꼴 패밀리)를 부모 글꼴로 바꾼다. 숫자 자리를 맞추려고 쓴 곳은 `tabular-nums`로 바꾼다.
 - shadow 정리(11-28 결정): 카드류와 surface류(card, well-card, choice-tiles, theme-gallery, property-stack, stack-row, calendar, agent-request, accordion)는 shadow prop을 남긴다. 컨트롤과 편집기, 캔버스 표식에서만 지운다.
 - 남은 검토 항목을 마무리한다: accordion, screen-header, settings-list와 list-navigation 이름, number-stepper의 reserved와 mixed, paint-well과 color-well의 tone, radius, shadow.
-- 끝 상태: 모든 컴포넌트가 PRINCIPLES.md 점검표를 통과한다. 점검표는 grep으로 확인할 수 있는 항목(tone, font-mono, shadow)을 스크립트로 만든다.
+- 끝 상태: 모든 컴포넌트가 PRINCIPLES.md 점검표를 통과한다. 확인은 "3단계 앞: 검사 개편"에서 만든 G2 원칙 규칙으로 한다.
 
 ### 3단계 앞: 코드 품질 도구
 
@@ -56,6 +56,24 @@
 - 공통 패키지는 따로 만들지 않는다. `lib/`와 `hooks/`(약 1,800줄)는 React 컴포넌트만 쓴다. 패키지 사이에 겹치는 유틸리티도 거의 없다. tokens 빌드의 oklch 계산은 빌드 때만 돌고, react의 `color-math`는 색 선택기용 hex와 hsv 변환이라 서로 겹치지 않는다. 그래서 `@caustic/react`의 하위 경로(`@caustic/react/hooks`, `@caustic/react/utils`)로 내보내기만 한다. 두 패키지 이상이 같은 함수를 쓰게 되면 그때 나눈다.
 - 끝 상태: lint, format, knip, 경계 검사가 PR 검사에 들어가고 경고가 0이다.
 
+### 3단계 앞: 검사 개편
+
+지금 게이트는 컴포넌트마다 G0~G6 일곱 단계를 돈다. 검토 1~8차를 지나며 보니, 실제로 쓸모 있던 것은 토큰과 파운데이션 검사, 정적 소스 검사, 접근성 검사였다. 컴포넌트 스펙의 구조와 스타일, 시각 비교는 코드를 한 번 더 적은 것이라 고칠 때마다 다시 맞추는 일만 늘었다. 2단계 전에 검사를 다음처럼 바꾼다.
+
+| 지금 | 바뀐 뒤 |
+|---|---|
+| G0 기반 | 그대로 두고 키운다. 토큰 빌드 재현, 대비 하한, 테마 범위, 토큰 이름, 시맨틱 참조, 문서 동기화. 저장소에 한 번 돈다. |
+| G1 스펙 | 컴포넌트 스펙을 메타데이터로 줄인다. intent, guidance, 역할, 배치, 접근성 요구처럼 카탈로그와 llms.txt를 만드는 값만 남긴다. 구조, size, 스타일, 토큰 참조는 지운다. props 목록은 TS 타입에서 뽑는다. 승인 잠금(`locks.json`, `spec:approve`)은 없앤다. |
+| G2 정적 소스 | 키운다. 지금 검사(임의 값, 인라인 스타일, 리터럴 색, 토큰 밖 클래스, 간격 척도, 모션과 z 토큰, 색 언어 CL1~CL6)에 원칙 점검표를 더한다: tone은 상태 컴포넌트와 정한 컨트롤에만, shadow는 떠 있는 것과 카드류, surface류에만, 코드가 아닌 곳의 `font-mono` 금지, "·" 구분자 금지. G5의 정적 정책도 여기로 합친다. 옮길 수 있는 규칙은 oxlint 사용자 규칙으로 만든다. |
+| G3 렌더 | 계산된 스타일 비교는 G2와 겹치므로 지운다. axe 접근성과 키보드 동작 시나리오, 동작 줄이기 검사(G5 런타임)만 남겨 일반 단위 시험으로 옮긴다. |
+| G4 시각 비교 | 막는 검사에서 뺀다. 기준 이미지(`baselines/`)와 `gated.json`을 지운다. 릴리즈 직전에 문서 사이트 화면을 찍어 이전 릴리즈와의 차이를 보고서로만 받는다. |
+| G5 정책 | 정적 정책은 G2로, 런타임 정책은 G3의 단위 시험으로 나눠 옮긴다. |
+| G6 패키징 | 컴포넌트마다 돌지 않는다. 5단계에서 패키지 단위 검사(의존성 허용 목록, export, SSR 렌더, publint, attw)로 옮긴다. |
+
+- 순서: G2 원칙 규칙을 먼저 만든다. 2단계에서 이 규칙이 실패하는 곳을 고쳐 나가면, 2단계의 끝 상태를 사람이 세지 않고 검사로 확인할 수 있다.
+- 바뀐 검사는 모두 PR마다 돌 수 있을 만큼 가볍게 만든다. 전체를 따로 수동으로 돌리는 검사는 릴리즈 직전 시각 보고서 하나만 남는다.
+- 끝 상태: `pnpm check`(이름은 정한다) 하나가 G0, G2, 단위 시험을 돌고, 컴포넌트 단위 게이트와 승인 잠금이 없다.
+
 ### 3단계: 중복 코드 정리
 
 2단계에서 tone과 shadow가 빠진 뒤에 해야 공용 맵이 단순해진다.
@@ -64,15 +82,14 @@
 - 입력칸 면(solid, outline, soft, subtle, ghost와 크기)을 `lib/field-face.ts` 하나로 모으고 8개 입력 컴포넌트가 함께 쓴다.
 - number-field 안의 훅을 `hooks/`로 옮긴다. `use-hex-field`는 쓰임에 맞는 이름으로 바꾼다.
 - 지운 컴포넌트 이름이 남은 곳(icon-button 스펙의 kind-tile 등)을 정리한다.
-- 끝 상태: 같은 맵 정의가 두 곳 이상에 없고, 화면 결과는 바뀌지 않는다. 바뀌지 않았다는 것은 4단계에서 게이트로 확인한다.
+- 끝 상태: 같은 맵 정의가 두 곳 이상에 없고, 화면 결과는 바뀌지 않는다. 바뀌지 않았다는 것은 문서 사이트 화면을 고치기 전과 뒤로 찍어 비교해 확인한다.
 
-### 4단계: 저장소 정리와 게이트 갱신
+### 4단계: 저장소 정리
 
-- `gated.json`, `locks.json`, `baselines/`에서 지운 컴포넌트 26개를 뺀다(오너 작업).
+- 검사 개편으로 쓰지 않게 된 `gated.json`, `locks.json`, `baselines/`, 게이트 기록 도구를 지운다(오너 확인 뒤).
 - 카탈로그 항목이 없는 6개에 항목을 쓰고 `catalog:check`를 통과시킨다.
-- 오너가 전체 게이트(`pnpm gate:all`)와 `spec:approve`를 돌려, 106개 컴포넌트의 기준 상태를 새로 기록한다.
 - `fresnel-ds`를 `main`에 합치고, 원격 브랜치 15개 가운데 합쳐진 것을 지운다.
-- 끝 상태: `main`이 최신이고 게이트 기록이 실제 컴포넌트와 1:1로 맞는다.
+- 끝 상태: `main`이 최신이고, 저장소에 지운 컴포넌트와 쓰지 않는 검사 기록이 남아 있지 않다.
 
 ### 5단계: 패키징
 
@@ -81,7 +98,7 @@
 - `lucide-react`를 devDependencies로 옮긴다. `react`, `react-dom`은 peer로 둔다.
 - Fresnel의 TS 7 설정(`exactOptionalPropertyTypes`, `isolatedDeclarations`)으로 Caustic을 검사해 통과시킨다. Caustic도 같은 설정으로 올린다.
 - LICENSE, 루트 README(설치, 쓰는 법, 패키지 구성), CHANGELOG를 쓰고 changesets를 들인다.
-- CI를 개인 도구 없이 돌게 바꾼다: PR마다 typecheck, tokens:check, catalog:check, 시험. 전체 게이트는 지금처럼 수동으로 둔다.
+- CI를 개인 도구 없이 돌게 바꾼다: PR마다 typecheck, lint, 개편한 검사(G0, G2, 단위 시험), catalog:check. 수동으로 남는 것은 릴리즈 직전 시각 보고서뿐이다.
 - 문서 사이트를 정적 배포한다.
 - 끝 상태: 빈 프로젝트에서 패키지를 설치해 README대로 컴포넌트 하나를 그릴 수 있다.
 
@@ -133,7 +150,7 @@
 5. **이름.** settings-list, list-navigation, screen-header의 존폐와 이름을 정한다.
 6. **배포 모델.**
    - 권장: 완전한 라이브러리(npm 패키지)를 기본으로 하고, 화면 구성(recipes)과 바꿔 써야 하는 복합 컴포넌트만 shadcn 호환 레지스트리로 함께 낸다. 레지스트리 항목은 `@caustic/react`를 의존성으로 두고, 앱 쪽에 조립 코드만 복사한다.
-   - 근거: 컴포넌트 106개 가운데 54개가 다른 컴포넌트를 import한다(icon-button 38곳, button 32곳, field 19곳). 복사해 쓰면 의존 트리를 통째로 가져가고, 이후 고친 것이 앱에 흘러가지 않는다. Fresnel이 11-17 커밋에 고정돼 검토 8차까지의 수정을 받지 못한 것이 같은 문제다. 또 스펙, 게이트, `caustic check`가 정본 소스를 기준으로 하므로 복사본은 검사 밖으로 벗어난다.
+   - 근거: 컴포넌트 106개 가운데 54개가 다른 컴포넌트를 import한다(icon-button 38곳, button 32곳, field 19곳). 복사해 쓰면 의존 트리를 통째로 가져가고, 이후 고친 것이 앱에 흘러가지 않는다. Fresnel이 11-17 커밋에 고정돼 검토 8차까지의 수정을 받지 못한 것이 같은 문제다. 또 카탈로그, 정적 검사, `caustic check`가 정본 소스를 기준으로 하므로 복사본은 검사 밖으로 벗어난다.
    - 다른 길 1: shadcn처럼 전부 복사해 쓰게 한다. 에이전트가 소스를 직접 고치기 쉽지만, 업데이트와 검사가 끊긴다.
    - 다른 길 2: 라이브러리만 낸다. 가장 단순하지만, 화면 구성 예를 앱에 바로 넣는 경로가 없다.
 
@@ -141,7 +158,7 @@
 
 - 1단계는 메인 세션이 쓰고 오너 검토를 받는다.
 - 2, 3단계는 컴포넌트 묶음별 트랙으로 병렬 진행하고, 지금처럼 검토표로 확인받는다.
-- 4단계의 게이트, spec 승인, 병합, CI는 오너가 돌리거나 요청할 때만 한다.
+- 검사 개편 전의 게이트와 spec 승인, 4단계의 병합, CI는 오너가 돌리거나 요청할 때만 한다.
 - 5, 6단계는 파일이 겹치지 않으므로 병렬로 진행할 수 있다.
 
 ## 5. 최종 산출물
@@ -156,8 +173,8 @@
 | `@caustic/react` | 공개 | 앱 | `dist/index.js`와 `.d.ts`(ESM), `dist/icons`, `styles.css`(`@source`가 `dist`를 읽음), `ICONS-NOTICE.md`. 픽스처는 싣지 않는다. |
 | `@caustic/catalog` | 공개 | 에이전트, CLI | `dist/catalog.json`, `dist/llms.txt`, `dist/llms-full.txt`, `dist/components/<id>.md`, `dist/roles/<role>.md`, `dist/recipes/<id>.md`, `dist/DESIGN.md`, `dist/tokens.md`, 타입이 있는 조회 API |
 | `@caustic/cli` | 공개 | 에이전트, 개발자 | `caustic` 명령: `find`, `show`, `roles`, `recipes`, `tokens --values`, `check`, `prompt`, `plan`, `info`, `init --client`, `mcp`(로컬 MCP 서버). 에이전트 스킬 `skills/caustic`을 함께 싣는다. |
-| `@caustic/spec` | 비공개 | 저장소 안 | 컴포넌트 스펙 106개, `gated.json`, `locks.json`. 카탈로그와 게이트가 읽는다. |
-| `@caustic/gateway` | 비공개 | 저장소 안 | 게이트(시각 비교, 접근성, 스펙 잠금), 레지스트리 생성 |
+| `@caustic/spec` | 비공개 | 저장소 안 | 컴포넌트 메타데이터 106개(intent, guidance, 역할, 배치, 접근성 요구). 카탈로그와 llms.txt가 읽는다. |
+| `@caustic/gateway` | 비공개 | 저장소 안 | 검사 도구(G0 기반, G2 정적 소스, 릴리즈 시각 보고서), 레지스트리 생성 |
 
 - MCP 서버는 따로 패키지를 만들지 않고 `caustic mcp`로 띄운다. 설정은 `caustic init --client`가 써 준다.
 - 버전은 changesets로 관리하고, 패키지마다 `CHANGELOG.md`를 둔다. 네 공개 패키지는 같은 버전으로 함께 올린다.
@@ -189,7 +206,7 @@ caustic/
 ├── PRINCIPLES.md          # 쓰는 원칙과 만드는 원칙
 ├── FOUNDATION.md          # 디자인 언어(토큰의 뜻과 값)
 ├── DESIGN.md              # 생성: 토큰 값과 디자인 요약(Google DESIGN.md 사양)
-├── CONTRIBUTING.md        # 구현 규칙, 검사, 게이트
+├── CONTRIBUTING.md        # 구현 규칙, 검사
 ├── LICENSE
 ├── AGENTS.md              # 이 저장소에서 일하는 에이전트용(CLAUDE.md는 이 파일을 가리킴)
 ├── .changeset/
@@ -216,9 +233,8 @@ caustic/
 │   ├── cli/               # 공개
 │   │   ├── src/           # find, show, check, prompt, plan, info, init, mcp
 │   │   └── tests/
-│   ├── spec/              # 비공개: specs/<id>.spec.ts, gated.json, locks.json
-│   └── gateway/           # 비공개: 게이트 도구
-├── baselines/             # 게이트 기준 이미지(살아 있는 컴포넌트만)
+│   ├── spec/              # 비공개: specs/<id>.spec.ts(메타데이터만)
+│   └── gateway/           # 비공개: 검사 도구
 ├── skills/
 │   └── caustic/           # SKILL.md, reference/*.md
 ├── docs/
