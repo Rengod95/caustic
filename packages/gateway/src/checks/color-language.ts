@@ -308,7 +308,8 @@ export function checkComponent(id: string, sources: Source[], cfg: ColorConfig, 
         hit({ rule: 'CL3', where: o.where, actual: o.cls, expected: `tone ${from.tone}`, message: `${state} changes the tone from ${from.tone} to ${to.tone}.`, fix: 'The tone never changes with state; use the same tone\'s soft-pressed / solid-hover slot.' });
     }
     // CL5 · invalid edge is danger border-strong and coexists with focus
-    const inv = list.filter(o => o.kinds.has('invalid') && !o.kinds.has('focus') && edgeProp(o.util, known));
+    // inset-ring-0 only clears the subtle edge so the invalid edge can show; it draws nothing and erases no focus ring.
+    const inv = list.filter(o => o.kinds.has('invalid') && !o.kinds.has('focus') && edgeProp(o.util, known) && o.util !== 'inset-ring-0');
     const foc = list.filter(o => o.kinds.has('focus') && !o.kinds.has('invalid') && edgeProp(o.util, known) && hasFocusToken(o.util));
     const both = list.filter(o => o.kinds.has('invalid') && o.kinds.has('focus') && edgeProp(o.util, known));
     for (const o of both) {
@@ -322,8 +323,8 @@ export function checkComponent(id: string, sources: Source[], cfg: ColorConfig, 
     }
     for (const o of [...inv, ...both]) {
       const refs = colorRefs(o.util, known).filter(r => !/^focus|^elevation/.test(r.name));
-      if (refs.length && !refs.some(r => r.name === 'danger-border-strong'))
-        hit({ rule: 'CL5', where: o.where, actual: o.cls, expected: 'danger-border-strong', message: `Invalid edge uses ${refs.map(r => r.name).join(', ')}.`, fix: 'Invalid is the danger subtle border (step 7): --cs-danger-border-strong.' });
+      if (refs.length && !refs.some(r => r.name === 'danger-edge' || r.name === 'danger-border-strong'))
+        hit({ rule: 'CL5', where: o.where, actual: o.cls, expected: 'danger-edge', message: `Invalid edge uses ${refs.map(r => r.name).join(', ')}.`, fix: 'Invalid is the danger edge: --cs-color-danger-edge (danger-border-strong is accepted from the earlier slot names).' });
     }
   }
 
