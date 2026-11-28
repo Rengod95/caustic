@@ -23,8 +23,7 @@ export default defineSpec({
     { name: 'remove', el: 'any', parent: 'actions', description: 'IconButton xs (minus), aria-label "Remove".' },
   ],
   variants: {
-    tone: { values: ['neutral', 'accent', 'success', 'warning', 'danger', 'info', 'agent'], default: 'neutral', description: 'Colour family of a soft / outline row (neutral by default). A hidden layer still takes the disabled colour.' },
-    variant: { values: ['solid', 'soft', 'outline', 'ghost'], default: 'ghost', description: 'Row emphasis: ghost = no fill until hover (default); soft = the tone soft row; outline = a 1px tone border edge; solid = a raised control row with the control edge.' },
+    variant: { values: ['solid', 'soft', 'outline', 'ghost'], default: 'ghost', description: 'Row emphasis: ghost = no fill until hover (default); soft = the muted row; outline = a 1px border edge; solid = a raised control row with the control edge.' },
     radius: { values: ['none', '2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', 'full'], default: 'md', description: 'Row radius; unset keeps md.' },
     shadow: { values: ['none', '1', '2', '3', '4', '5'], default: 'none', description: 'Row elevation; unset is flat.' },
     lead: { values: ['swatch', 'icon'], default: 'swatch', description: 'swatch = a ColorWell sm before the label (paints); icon = a 20px icon tile (effects).' },
@@ -37,8 +36,7 @@ export default defineSpec({
     hidden: { props: { hidden: true } },
   },
   props: {
-    tone: { type: "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'", default: 'neutral', description: 'Colour family of a soft / outline row (neutral by default). A hidden layer still takes the disabled colour.' },
-    variant: { type: "'solid' | 'soft' | 'outline' | 'ghost'", default: 'ghost', description: 'Row emphasis: ghost = no fill until hover (default); soft = the tone soft row; outline = a 1px tone border edge; solid = a raised control row with the control edge.' },
+    variant: { type: "'solid' | 'soft' | 'outline' | 'ghost'", default: 'ghost', description: 'Row emphasis: ghost = no fill until hover (default); soft = the muted row; outline = a 1px border edge; solid = a raised control row with the control edge.' },
     radius: { type: "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'", default: 'md', description: 'Row radius; unset keeps md.' },
     shadow: { type: "'none' | '1' | '2' | '3' | '4' | '5'", default: 'none', description: 'Row elevation; unset is flat.' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Row height and label type: xs control-lg / ui-xs, sm field-compact-sm / ui-sm, md field-compact-md 36 / ui-sm (default), lg field-compact-lg / ui-md.' },
@@ -78,7 +76,7 @@ export default defineSpec({
     { slot: 'title', expect: { fg: 'text', text: 'small', weight: 400 } },
     { slot: 'meta', expect: { fg: 'text.tertiary', text: 'caption' } },
     { slot: 'actions', expect: { gap: 0 } },
-    { slot: 'root', when: { variant: 'soft', tone: 'accent' }, expect: { bg: 'surface-muted' } },
+    { slot: 'root', when: { variant: 'soft' }, expect: { bg: 'surface-muted' } },
     { slot: 'root', when: { variant: 'solid' }, expect: { bg: 'surface-raised', edge: 'border' } },
     { slot: 'root', when: { radius: 'lg' }, expect: { radius: 'md' } },
     { slot: 'root', when: { shadow: '1' }, expect: { shadow: '1' } },

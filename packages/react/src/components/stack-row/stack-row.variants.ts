@@ -1,18 +1,16 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
-// Common props (owner 2026-10-26). variant is the row emphasis: ghost = no fill until hover (today); soft = the tone soft
-// row; outline = a 1px tone border edge; solid = a raised control row with the control edge. tone colours the soft /
-// outline row. radius / shadow shape the row (null when unset keeps md and flat). size steps the row height (field-
+// Common props (owner 2026-10-26). variant is the row emphasis: ghost = no fill until hover (today); soft = the muted
+// row; outline = a 1px border edge; solid = a raised control row with the control edge. No tone (layout row). radius / shadow shape the row (null when unset keeps md and flat). size steps the row height (field-
 // compact sm / md / lg; control-lg at xs) and the label type (md = 36px / ui-sm, today).
 export const stackRowVariants = cva(
   'animate-rise transition-control group/stack-row grid grid-cols-[auto_1fr_auto_auto] items-center gap-6 rounded-sm pl-4 pr-2 font-ui',
   {
     variants: {
-      tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       variant: {
         solid: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:bg-surface-raised',
-        soft: '',
-        outline: 'hover:bg-fill-hover',
+        soft: 'bg-surface-muted hover:bg-surface-muted',
+        outline: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:bg-fill-hover',
         ghost: 'hover:bg-fill-hover',
       },
       radius: {
@@ -24,23 +22,7 @@ export const stackRowVariants = cva(
       // A row that acts as one target (it has an onClick, and is not disabled or reserved) presses like a control.
       pressable: { true: 'press', false: '' },
     },
-    compoundVariants: [
-      { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted hover:bg-surface-muted' },
-      { variant: 'soft', tone: 'accent', className: 'bg-surface-muted hover:bg-surface-muted' },
-      { variant: 'soft', tone: 'success', className: 'bg-success-wash hover:bg-success-wash' },
-      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash hover:bg-warning-wash' },
-      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash hover:bg-danger-wash' },
-      { variant: 'soft', tone: 'info', className: 'bg-info-wash hover:bg-info-wash' },
-      { variant: 'soft', tone: 'agent', className: 'bg-surface-muted hover:bg-surface-muted' },
-      { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-      { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-      { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
-      { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
-      { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
-      { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
-      { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    ],
-    defaultVariants: { tone: 'neutral', variant: 'ghost', radius: 'md', shadow: 'none', size: 'md' },
+    defaultVariants: { variant: 'ghost', radius: 'md', shadow: 'none', size: 'md' },
   },
 );
 

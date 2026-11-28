@@ -27871,26 +27871,11 @@
             "effect"
           ]
         },
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
-          "required": false,
-          "description": "Common prop. Titled: the section (title, edge or fill). Untitled: forwarded to every StackRow.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
         "variant": {
           "type": "'solid' | 'soft' | 'outline' | 'ghost'",
           "default": "ghost",
           "required": false,
-          "description": "Common prop. Titled: the section emphasis (ghost bare, solid raised, soft tone soft, outline tone edge). Untitled: forwarded to every StackRow.",
+          "description": "Common prop. Titled: the section emphasis (ghost bare, solid raised, soft muted, outline border edge). Untitled: forwarded to every StackRow.",
           "values": [
             "solid",
             "soft",
@@ -28269,26 +28254,11 @@
             "required": false,
             "description": "Section title (\"Fill\", \"Fill (3 selected)\", \"Effects\"). No built-in default (K2d). Omitted: the bare list without section, header or add button."
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Common prop. Titled: the section (title, edge or fill). Untitled: forwarded to every StackRow.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
-          },
           "variant": {
             "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
             "default": "ghost",
             "required": false,
-            "description": "Common prop. Titled: the section emphasis (ghost bare, solid raised, soft tone soft, outline tone edge). Untitled: forwarded to every StackRow.",
+            "description": "Common prop. Titled: the section emphasis (ghost bare, solid raised, soft muted, outline border edge). Untitled: forwarded to every StackRow.",
             "values": [
               "solid",
               "soft",
@@ -28299,19 +28269,6 @@
         }
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Titled: the colour family of the section in the non-default emphasis: the title (ghost), the edge (solid, outline) or the fill (soft). Untitled: forwarded to every StackRow (see stack-row)."
-        },
         "variant": {
           "values": [
             "solid",
@@ -28320,7 +28277,7 @@
             "ghost"
           ],
           "default": "ghost",
-          "description": "Titled: ghost (default) = the bare section (a hue colours the title); solid = on surface.raised (a hue adds its border 6 edge); soft = on the tone soft 3; outline = the tone border 6 edge. Untitled: forwarded to every StackRow (ghost = no fill until hover, soft = the tone soft row, outline = a 1px tone edge, solid = a raised control row)."
+          "description": "Titled: ghost (default) = the bare section; solid = on surface.raised; soft = on surface.muted; outline = a 1px border edge. Untitled: forwarded to every StackRow (ghost = no fill until hover, soft = the muted row, outline = a 1px border edge, solid = a raised control row)."
         },
         "radius": {
           "values": [
@@ -32553,26 +32510,11 @@
       ],
       "el": "div",
       "props": {
-        "tone": {
-          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
-          "default": "neutral",
-          "required": false,
-          "description": "Colour family of a soft / outline row (neutral by default). A hidden layer still takes the disabled colour.",
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ]
-        },
         "variant": {
           "type": "'solid' | 'soft' | 'outline' | 'ghost'",
           "default": "ghost",
           "required": false,
-          "description": "Row emphasis: ghost = no fill until hover (default); soft = the tone soft row; outline = a 1px tone border edge; solid = a raised control row with the control edge.",
+          "description": "Row emphasis: ghost = no fill until hover (default); soft = the muted row; outline = a 1px border edge; solid = a raised control row with the control edge.",
           "values": [
             "solid",
             "soft",
@@ -32891,26 +32833,11 @@
             "required": true,
             "description": "Row name."
           },
-          "tone": {
-            "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\" | \"agent\"",
-            "default": "neutral",
-            "required": false,
-            "description": "Colour family of a soft / outline row (neutral by default). A hidden layer still takes the disabled colour.",
-            "values": [
-              "neutral",
-              "success",
-              "warning",
-              "danger",
-              "info",
-              "accent",
-              "agent"
-            ]
-          },
           "variant": {
             "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
             "default": "ghost",
             "required": false,
-            "description": "Row emphasis: ghost = no fill until hover (default); soft = the tone soft row; outline = a 1px tone border edge; solid = a raised control row with the control edge.",
+            "description": "Row emphasis: ghost = no fill until hover (default); soft = the muted row; outline = a 1px border edge; solid = a raised control row with the control edge.",
             "values": [
               "solid",
               "soft",
@@ -32921,19 +32848,6 @@
         }
       },
       "variants": {
-        "tone": {
-          "values": [
-            "neutral",
-            "accent",
-            "success",
-            "warning",
-            "danger",
-            "info",
-            "agent"
-          ],
-          "default": "neutral",
-          "description": "Colour family of a soft / outline row (neutral by default). A hidden layer still takes the disabled colour."
-        },
         "variant": {
           "values": [
             "solid",
@@ -32942,7 +32856,7 @@
             "ghost"
           ],
           "default": "ghost",
-          "description": "Row emphasis: ghost = no fill until hover (default); soft = the tone soft row; outline = a 1px tone border edge; solid = a raised control row with the control edge."
+          "description": "Row emphasis: ghost = no fill until hover (default); soft = the muted row; outline = a 1px border edge; solid = a raised control row with the control edge."
         },
         "radius": {
           "values": [

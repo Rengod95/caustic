@@ -2,54 +2,24 @@ import { cva } from 'class-variance-authority';
 
 /**
  * A titled stack is a padded section with a hairline under it (none on the last one). Common props (owner
- * 2026-10-26), unset = today: variant ghost (default) is the bare section (a hue colours the title); solid puts it on
- * surface.raised (a hue adds its border 6 edge), soft on the tone's soft 3, outline draws the tone's border 6 edge. radius
+ * 2026-10-26), unset = today: variant ghost (default) is the bare section; solid puts it on surface.raised, soft on
+ * surface.muted, outline draws a 1px border edge. No tone (layout). radius
  * and shadow shape that panel. size sets the section rhythm itself: xs 8 / 6 · sm 10 / 8 · lg 16 / 12 (padding / gap);
  * md (default) is 12 / 8.
  */
 export const propertyStackVariants = cva('grid content-start gap-8 border-b border-border-subtle bg-inherit p-12 last:border-b-0', {
   variants: {
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-    variant: { solid: '', soft: '', outline: '', ghost: '' },
+    variant: { solid: 'bg-surface-raised', soft: 'bg-surface-muted', outline: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]', ghost: '' },
     radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
     shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     size: { xs: 'gap-6 p-8', sm: 'gap-8 p-10', md: '', lg: 'gap-12 p-16' },
   },
-  compoundVariants: [
-    { variant: 'solid', tone: 'neutral', className: 'bg-surface-raised' },
-    { variant: 'solid', tone: 'accent', className: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'solid', tone: 'success', className: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
-    { variant: 'solid', tone: 'warning', className: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
-    { variant: 'solid', tone: 'danger', className: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
-    { variant: 'solid', tone: 'info', className: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
-    { variant: 'solid', tone: 'agent', className: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted' },
-    { variant: 'soft', tone: 'accent', className: 'bg-surface-muted' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
-    { variant: 'soft', tone: 'agent', className: 'bg-surface-muted' },
-    { variant: 'outline', tone: 'neutral', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
-    { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
-    { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
-    { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
-    { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { variant: 'ghost', tone: 'accent', className: '[&_[data-slot=property-stack-title]]:text-text' },
-    { variant: 'ghost', tone: 'success', className: '[&_[data-slot=property-stack-title]]:text-success-text' },
-    { variant: 'ghost', tone: 'warning', className: '[&_[data-slot=property-stack-title]]:text-warning-text' },
-    { variant: 'ghost', tone: 'danger', className: '[&_[data-slot=property-stack-title]]:text-danger-text' },
-    { variant: 'ghost', tone: 'info', className: '[&_[data-slot=property-stack-title]]:text-info-text' },
-    { variant: 'ghost', tone: 'agent', className: '[&_[data-slot=property-stack-title]]:text-text-secondary' },
-  ],
-  defaultVariants: { tone: 'neutral', variant: 'ghost', radius: 'none', shadow: 'none', size: 'md' },
+  defaultVariants: { variant: 'ghost', radius: 'none', shadow: 'none', size: 'md' },
 });
 
 /**
  * An untitled stack is the bare list (the former EffectsStack): no section and no box of its own. radius and shadow style
- * the root (unset: none); tone, variant and size are forwarded to every StackRow (see the component).
+ * the root (unset: none); variant and size are forwarded to every StackRow (see the component).
  */
 export const propertyStackBareVariants = cva('', {
   variants: {
@@ -79,7 +49,7 @@ export const propertyStackListVariants = cva('', {
 });
 
 /** The section title in the inspector caption style (owner 2026-10-28): uppercase caption type
- *  with the caption tracking, text.tertiary, at every size; a ghost hued stack colours it with the tone text. */
+ *  with the caption tracking, text.tertiary, at every size. */
 export const propertyStackTitleVariants = cva('text-caption font-medium uppercase text-text-tertiary');
 
 /** The item being edited (aria-current): the selected inversion (ink fill, paper text; the utility re-points the text

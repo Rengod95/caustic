@@ -8,7 +8,7 @@ import {
   stackRowActionsVariants, stackRowControlVariants, stackRowLeadVariants, stackRowLabelVariants, stackRowMetaVariants, stackRowTitleVariants, stackRowVariants,
 } from './stack-row.variants.ts';
 
-export interface StackRowProps extends Omit<ComponentProps<'div'>, 'title' | 'hidden'>, CommonProps {
+export interface StackRowProps extends Omit<ComponentProps<'div'>, 'title' | 'hidden'>, Omit<CommonProps, 'tone'> {
   /** When the actions are visible. */
   actions?: 'hover' | 'always';
   /** Kind of the leading element. */
@@ -54,7 +54,7 @@ export interface StackRowProps extends Omit<ComponentProps<'div'>, 'title' | 'hi
 export function StackRow({
   actions = 'hover', lead = 'swatch', leading, title, meta, control, hidden = false, actionLabel, disabled = false,
   hideLabel, showLabel, removeLabel, moveUpLabel, moveDownLabel, onMoveUp, onMoveDown, moveUpDisabled = false, moveDownDisabled = false, reserved = false,
-  onHiddenChange, onRemove, tone, variant, radius, shadow, size, className, ...props
+  onHiddenChange, onRemove, variant, radius, shadow, size, className, ...props
 }: StackRowProps) {
   const suffix = actionLabel ? ` ${actionLabel}` : '';
   const busy = { 'aria-busy': reserved || undefined, 'data-reserved': reserved || undefined };
@@ -67,7 +67,7 @@ export function StackRow({
       data-state={hidden ? 'hidden' : undefined}
       aria-busy={reserved || undefined}
       data-reserved={reserved || undefined}
-      className={cn(stackRowVariants({ tone, variant, size, radius: radius ?? null, shadow: shadow ?? null, pressable }), className)}
+      className={cn(stackRowVariants({ variant, size, radius: radius ?? null, shadow: shadow ?? null, pressable }), className)}
       {...props}
     >
       {lead === 'icon' ? (

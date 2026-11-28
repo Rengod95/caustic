@@ -71,7 +71,7 @@ export interface PropertyStackLabels {
 export interface PropertyStackDraft extends NumberFieldDraft { field: 'opacity'; id: string }
 export type PropertyStackChange = { field: 'opacity'; id: string; value: number } | { field: 'visibility'; id: string; value: boolean };
 
-export interface PropertyStackProps extends Omit<ComponentProps<'section'>, 'title' | 'children' | 'onSelect'>, CommonProps {
+export interface PropertyStackProps extends Omit<ComponentProps<'section'>, 'title' | 'children' | 'onSelect'>, Omit<CommonProps, 'tone'> {
   /** paint: swatch lead, opacity field, actions on hover, rows 8px apart. effect: icon lead, no field, actions always, rows 4px apart. */
   kind?: PropertyStackKind | undefined;
   /** Section title ("Fill", "Fill · 3 selected"). Omitted: the bare list without a section or header. */
@@ -143,7 +143,7 @@ export function PropertyStack({
   kind = 'paint', title, items = [], mixed = false, disabled = false, commitMode = 'live', reserved, labels, selected, detail,
   onAdd, onStylesClick, onItemChange, onRemove, onItemOpen, onSelect, onReplaceAll,
   onMove, onDraftChange, onPreviewChange, invalid, describedBy, limits, addDisabled = false, detailMode = 'popover', openItem, defaultOpenItem = null, onOpenItemChange, summaryNote, onFieldFocus, onFieldBlur, onFieldCommit,
-  tone, variant, radius, shadow, size, className, ...props
+  variant, radius, shadow, size, className, ...props
 }: PropertyStackProps) {
   const contract = useFieldContract<PropertyStackChange>({ onFieldCommit });
   const [open, setOpen] = useControllableState<string | null>({ value: openItem, defaultValue: defaultOpenItem, onChange: onOpenItemChange });
@@ -153,8 +153,8 @@ export function PropertyStack({
   const mode = effect ? 'inline' : detailMode;
   const all = reserved === true;
   const busy = { 'aria-busy': all || undefined, 'data-reserved': all || undefined };
-  // A bare stack has no box to style: tone, variant and size go to the rows (StackRow owns the row look).
-  const rowLook = bare ? { tone, variant, size } : {};
+  // A bare stack has no box to style: variant and size go to the rows (StackRow owns the row look).
+  const rowLook = bare ? { variant, size } : {};
   // The opacity field must not be taller than its row, or the grid track grows past the row height and the lead, label and
   // actions sit below the row centre. A row is 32 / 32 / 36 / 40 high at xs / sm / md / lg, so the field steps down one
   // size (32 / 32 / 36 / 40).
@@ -286,7 +286,7 @@ export function PropertyStack({
   return (
     <section
       data-slot="property-stack" data-kind={kind} role="group" aria-labelledby={titleId}
-      className={cn(propertyStackVariants({ tone, variant, radius, shadow, size }), className)} {...busy} {...props}
+      className={cn(propertyStackVariants({ variant, radius, shadow, size }), className)} {...busy} {...props}
     >
       <div data-slot="property-stack-header" className="flex items-center justify-between text-caption font-semibold text-text-secondary">
         <span data-slot="property-stack-title" id={titleId} className={propertyStackTitleVariants()}>{title}</span>
