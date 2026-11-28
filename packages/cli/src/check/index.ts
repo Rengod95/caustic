@@ -6,6 +6,7 @@ import { join, relative, resolve } from 'node:path';
 import type { Catalog } from '@caustic/catalog';
 import { analyzeFile, indexCatalog, type RawFinding } from './analyze.ts';
 import { docsFor, ruleById, ruleIds, rules, type RuleId, type Severity } from './rules.ts';
+import { readConfig as readCausticJson } from '../registry/config.ts';
 import { findStyles, loadTheme, type Theme } from './theme.ts';
 
 export type CheckOptions = { rules?: string[]; json?: boolean; github?: boolean; advisory?: boolean; listRules?: boolean; cwd: string };
@@ -49,6 +50,7 @@ export async function run(files: string[], opts: CheckOptions, catalog: Catalog)
   }
 
   const idx = indexCatalog(catalog);
+  const copied = copiedModules(opts.cwd);
   const findings: Finding[] = [];
   let suppressed = 0;
   for (const file of paths) {
@@ -56,7 +58,7 @@ export async function run(files: string[], opts: CheckOptions, catalog: Catalog)
     try { text = readFileSync(file, 'utf8'); } catch (e) { throw new InputError(`cannot read ${file}: ${(e as Error).message}`); }
     const rel = relPath(opts.cwd, file);
     const lines = text.split('\n');
-    for (const f of analyzeFile(file, text, idx, theme, selected)) {
+    for (const f of analyzeFile(file, text, idx, theme, selected, copied)) {
       const s = suppression(lines, f);
       if (s === 'ok') { suppressed++; continue; }
       const extra = s === 'no-reason' ? ' (the caustic-disable-next-line above has no reason, so it does not apply: add ": why")' : '';
@@ -67,6 +69,17 @@ export async function run(files: string[], opts: CheckOptions, catalog: Catalog)
   const count = (s: Severity) => findings.filter(f => f.severity === s).length;
   const summary: CheckSummary = { files: paths.length, errors: count('error'), warnings: count('warning'), advisory: count('advisory'), suppressed };
   return { findings: opts.advisory ? findings : findings.filter(f => f.severity !== 'advisory'), summary };
+}
+
+/** Components copied by `caustic add` are imported from `<alias>/components/<id>` or a relative path ending in `<dir>/components/<id>`; they count as Caustic imports. */
+function copiedModules(cwd: string): RegExp | undefined {
+  let config;
+  try { config = readCausticJson(cwd); } catch { return undefined; }
+  const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const tail = `components/[a-z0-9-]+(?:/index)?$`;
+  const parts = [`(?:\\.{1,2}/)+(?:[^'"]*/)?${escape(config.dir.split('/').pop() ?? config.dir)}/${tail}`];
+  if (config.alias) parts.push(`${escape(config.alias)}/${tail}`);
+  return new RegExp(`^(?:${parts.join('|')})`);
 }
 
 function selectRules(list: string[] | undefined): Set<RuleId> {

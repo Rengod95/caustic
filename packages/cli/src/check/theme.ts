@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readConfig } from '../registry/config.ts';
 import { closest, distance } from './text.ts';
 import { PALETTE, splitVariants, utilityRoot } from './classes.ts';
 
@@ -33,6 +34,11 @@ export function findStyles(cwd: string): string | undefined {
     const p = req.resolve('@caustic/react/styles.css');
     if (existsSync(p)) return p;
   } catch { /* not installed in the consumer */ }
+  // Components copied by `caustic add`: the stylesheet entry sits in the Caustic folder named by caustic.json.
+  try {
+    const copied = join(cwd, readConfig(cwd).dir, 'styles.css');
+    if (existsSync(copied)) return copied;
+  } catch { /* no caustic.json */ }
   const here = dirname(fileURLToPath(import.meta.url));
   const local = join(here, '../../../react/src/styles.css');
   return existsSync(local) ? local : undefined;
