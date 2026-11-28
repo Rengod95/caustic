@@ -53,7 +53,7 @@
 - knip으로 쓰이지 않는 export, 파일, 의존성을 찾는다. dependency-cruiser로 패키지 경계를 지킨다(react가 spec이나 gateway를 import하지 않음 등).
 - TypeScript는 Fresnel과 같은 설정(`exactOptionalPropertyTypes`, `isolatedDeclarations`, `verbatimModuleSyntax`)으로 올린다. `isolatedDeclarations`는 5단계의 `.d.ts` 생성을 빠르게 한다.
 - turbo는 5단계에서 패키지 빌드가 생길 때 들인다. tokens에서 react, catalog, cli로 이어지는 빌드 순서와 캐시가 그때 필요해진다. 지금은 빌드가 없어 얻는 것이 적다.
-- 공통 패키지는 따로 만들지 않는다. `lib/`와 `hooks/`(약 1,800줄)는 React 컴포넌트만 쓰므로 `@caustic/react`의 하위 경로(`@caustic/react/hooks`, `@caustic/react/utils`)로 내보낸다. 예외는 색 계산이다. tokens 빌드, react의 `color-math`, gateway의 `color-scan`, cli의 `check`가 각자 색 변환과 대비 계산을 가지고 있다. 이것만 순수 함수 패키지 `@caustic/color`로 모은다.
+- 공통 패키지는 따로 만들지 않는다. `lib/`와 `hooks/`(약 1,800줄)는 React 컴포넌트만 쓴다. 패키지 사이에 겹치는 유틸리티도 거의 없다. tokens 빌드의 oklch 계산은 빌드 때만 돌고, react의 `color-math`는 색 선택기용 hex와 hsv 변환이라 서로 겹치지 않는다. 그래서 `@caustic/react`의 하위 경로(`@caustic/react/hooks`, `@caustic/react/utils`)로 내보내기만 한다. 두 패키지 이상이 같은 함수를 쓰게 되면 그때 나눈다.
 - 끝 상태: lint, format, knip, 경계 검사가 PR 검사에 들어가고 경고가 0이다.
 
 ### 3단계: 중복 코드 정리
