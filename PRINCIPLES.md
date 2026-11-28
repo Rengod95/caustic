@@ -687,9 +687,9 @@ From here on, these rules apply to people and agents who create or change Causti
 - Reason: Following the rules alone does not make a design good.
 - Check: Render components from the same family side by side on one screen.
 
-**B23. A mixed value is `null` with a placeholder, and a value owned elsewhere is `readOnly`.** When a value differs across a multi-selection, pass `value={null}` with a placeholder such as "Mixed". When another part of the system owns the value, pass `readOnly`. Components do not add `mixed` or `reserved` props.
+**B23. A mixed value is `null` with a placeholder, and a value owned elsewhere is `readOnly`.** A single-value control (input, number-field, number-stepper, select, combobox) shows a value that differs across a multi-selection as `value={null}` with a placeholder such as "Mixed", and a value that another part of the system owns with `readOnly`; it has no `mixed` or `reserved` prop. A composite editor with several fields (auto-layout, color-picker, position-size and the other inspectors) takes two per-field maps, `mixed` and `readOnly`, and passes them down to its field controls as `null` with a placeholder and as `readOnly`.
 - Reason: Each extra prop is a second way to show the same state, and every component would spell it differently.
-- Check: Run `grep -lE "^\s*(mixed|reserved)\??:" packages/react/src/components/*/*.tsx` and confirm that nothing is listed.
+- Check: Run `grep -lE "^\s*reserved\??:" packages/react/src/components/*/*.tsx` and confirm that nothing is listed, and confirm that no single-value control declares a `mixed` prop.
 
 **B24. Units and prefixes are slots of the field, not separate components.** A unit such as a currency or percent sign is set with the `prefix` or `suffix` slot of `number-field` or `input`. Do not create a component for a unit.
 - Reason: A unit changes what the field shows at its edge, not how the field behaves, so a separate component would repeat the field's states and props.
