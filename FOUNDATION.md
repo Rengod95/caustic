@@ -4,7 +4,7 @@ Caustic is a general-purpose UI component library built with React, Tailwind 4, 
 
 The system is small on purpose: solid surfaces, ink first, and no translucent materials. The values for color, shadow, spacing, radius, text style, and motion live in `tokens.mjs`.
 
-This document does not cover the distribution method or the CSS delivery method. The package is distributed through npm and Caustic's own registry (`caustic add`, `caustic diff`, `caustic update`), and styles come from the consumer's Tailwind 4 setup reading the package's `dist` output.
+This document does not cover the distribution method or the CSS delivery method. The package is distributed through npm and Caustic's own registry (`npx @caustic/cli add`, `npx @caustic/cli diff`, `npx @caustic/cli update`), and styles come from the consumer's Tailwind 4 setup reading the package's `dist` output.
 
 ## Files
 

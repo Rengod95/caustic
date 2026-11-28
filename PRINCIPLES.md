@@ -24,21 +24,21 @@ Caustic's information is split across the sources below. Read them from the top,
 | Order | Source | What it tells you | How to open it |
 |---|---|---|---|
 | 1 | Index `llms.txt` | A list with one line per component, grouped by role. It is small enough to paste into a prompt as is. | `@caustic/catalog/llms.txt` |
-| 2 | Find | Describe a need in words, and it returns matching components ranked by fit, along with sibling components to look at together. | `caustic find "<need>"`, `caustic list --tree`, `caustic roles [role]` |
-| 3 | Component details | `brief` shows usage and parts, `api` shows props, style axis values, events, and whether a label is required, and `full` shows keyboard behavior, example code, and guidance. | `caustic show <id…> --depth brief\|api\|full` |
-| 4 | Screen layout recipes | A layout scheme for each kind of screen. It divides the screen into regions and lists the components commonly placed in each region. | `caustic recipes [id]` |
+| 2 | Find | Describe a need in words, and it returns matching components ranked by fit, along with sibling components to look at together. | `npx @caustic/cli find "<need>"`, `npx @caustic/cli list --tree`, `npx @caustic/cli roles [role]` |
+| 3 | Component details | `brief` shows usage and parts, `api` shows props, style axis values, events, and whether a label is required, and `full` shows keyboard behavior, example code, and guidance. | `npx @caustic/cli show <id…> --depth brief\|api\|full` |
+| 4 | Screen layout recipes | A layout scheme for each kind of screen. It divides the screen into regions and lists the components commonly placed in each region. | `npx @caustic/cli recipes [id]` |
 | 5 | Documentation page | Shows each component as it renders. The page layout is described in section 5.1. | `#/c/<id>` on the documentation site |
-| 6 | Tokens | Lists the utility names you can use, grouped by set. FOUNDATION.md defines their values and meanings. | `caustic tokens [group]` |
-| 7 | Check | Checks whether your code follows the token and component contracts. | `caustic check <file…>` |
+| 6 | Tokens | Lists the utility names you can use, grouped by set. FOUNDATION.md defines their values and meanings. | `npx @caustic/cli tokens [group]` |
+| 7 | Check | Checks whether your code follows the token and component contracts. | `npx @caustic/cli check <file…>` |
 | 8 | Source | The source of truth for component contracts: the component's types, cva axes, `data-slot` names and fixture, from which the catalog is generated. | `packages/react/src/components/<id>/` |
 
-- **To get the whole workflow at once, use the skill.** `caustic init` installs the `caustic` skill in your project. The skill guides you through six steps: dividing the screen, finding, viewing details, creating, checking, and reviewing.
+- **To get the whole workflow at once, use the skill.** `npx @caustic/cli init` installs the `caustic` skill in your project. The skill guides you through six steps: dividing the screen, finding, viewing details, creating, checking, and reviewing.
 - **Run `caustic` once when you start a session.** It prints the catalog version, the number of components, and the next command to use. Exit code 2 means the catalog could not be read. In that case, do not guess the API. Report it as an environment problem.
 - **Every command accepts `--json`.** Use it when a program reads the output. The full data is in `@caustic/catalog/catalog.json`.
-- **The code is the source of truth.** The catalog and CLI output are generated from the component source and its catalog entry. The tables in this document are a guide. The exact props and values of a single component are defined by `caustic show` and the source. If they differ from this document, follow them.
-- **`caustic show` cannot find a component with no catalog entry.** In that case, read its source folder and its documentation page.
+- **The code is the source of truth.** The catalog and CLI output are generated from the component source and its catalog entry. The tables in this document are a guide. The exact props and values of a single component are defined by `npx @caustic/cli show` and the source. If they differ from this document, follow them.
+- **`npx @caustic/cli show` cannot find a component with no catalog entry.** In that case, read its source folder and its documentation page.
 - **Do not guess.** Confirm prop names, values, and token names in the sources above before you use them. If a name sounds plausible but is not in the source, it does not exist.
-- Install the package from npm. Components are also distributed through Caustic's own registry with `caustic add`, `caustic diff`, and `caustic update`. Styles come from the consumer's Tailwind 4 setup, which reads the package's `dist` output. The root README carries the installation guide.
+- Install the package from npm. Components are also distributed through Caustic's own registry with `npx @caustic/cli add`, `npx @caustic/cli diff`, and `npx @caustic/cli update`. Styles come from the consumer's Tailwind 4 setup, which reads the package's `dist` output. The root README carries the installation guide.
 
 ## 2. Component classification
 
@@ -48,7 +48,7 @@ Components are divided by two criteria. A functional category asks "what job doe
 
 The categories follow the seven branches that general-purpose UI libraries have in common. Components used only in certain kinds of products are kept apart in three domain groups.
 
-| Category | What it does | Role family (`caustic list --role`) |
+| Category | What it does | Role family (`npx @caustic/cli list --role`) |
 |---|---|---|
 | Action | Pressing it runs a command. | `action` |
 | Input and selection | A person enters or picks a value. | `input`, `choice` |
@@ -63,7 +63,7 @@ The categories follow the seven branches that general-purpose UI libraries have 
 
 - Each component belongs to one category. When it also fits other tasks, the catalog's `alsoFits` field says so.
 - Any component that floats counts as an overlay, whatever its content. The exception is `toast`. It floats, but notifying is its purpose, so it goes under feedback.
-- `caustic list --category` accepts the categories that catalog entries keep for record-keeping (`primitive`, `form`, `data`, `card`, `overlay`, `list`, `structure`, `navigation`, `inspector`, `canvas`, `agent`). They do not map one-to-one onto this table, so when narrowing by task, use `--role`.
+- `npx @caustic/cli list --category` accepts the categories that catalog entries keep for record-keeping (`primitive`, `form`, `data`, `card`, `overlay`, `list`, `structure`, `navigation`, `inspector`, `canvas`, `agent`). They do not map one-to-one onto this table, so when narrowing by task, use `--role`.
 
 ### 2.2 Tiers
 
@@ -81,7 +81,7 @@ One question tells the two tiers apart: "Can you picture, from the name alone, t
 
 ### 2.3 All components
 
-Every component lives in `packages/react/src/components`. A component's id is its folder name. Use it as is in `caustic show <id>` and in the documentation address `#/c/<id>`.
+Every component lives in `packages/react/src/components`. A component's id is its folder name. Use it as is in `npx @caustic/cli show <id>` and in the documentation address `#/c/<id>`.
 
 | Category | Primitive | Composite |
 |---|---|---|
@@ -103,7 +103,7 @@ There are 55 primitives and 50 composites. Icons and the status dot (`DotOrb`) a
 
 ### 3.1 Selection order
 
-1. **Describe the need as a task, not as a widget name.** A task such as "choose one of three views" finds better matches than "pill-shaped button." Pass the task to `caustic find "<task>"` as written.
+1. **Describe the need as a task, not as a widget name.** A task such as "choose one of three views" finds better matches than "pill-shaped button." Pass the task to `npx @caustic/cli find "<task>"` as written.
 2. **Match the task first, then the placement.** Components that do the same task can still belong in different places. In a form, `select` fits. In a toolbar, `segmented-control` fits.
 3. **Read every `when` in `consider`.** If a line describes your situation, switch to that component. If none does, use the one you picked first. `consider` is not a prohibition. It is a note asking you to compare the options.
 4. **Consider tailored components before general ones.** If a composite was built for your situation, do not assemble primitives by hand. For check results, use `policy-findings` rather than building rows with `list`.
@@ -111,13 +111,13 @@ There are 55 primitives and 50 composites. Icons and the status dot (`DotOrb`) a
 
 ### 3.2 From situation to component
 
-Narrow it down in three steps. First, choose the broad branch of work you need (the intent). Next, find the closest situation in that branch's table. Then pick one component from that row's candidate set, using its deciding signal. A candidate set is a scope to examine, not an answer. Put the components in the set side by side with `caustic show <id…>`, read their `when` entries in `consider`, and then decide.
+Narrow it down in three steps. First, choose the broad branch of work you need (the intent). Next, find the closest situation in that branch's table. Then pick one component from that row's candidate set, using its deciding signal. A candidate set is a scope to examine, not an answer. Put the components in the set side by side with `npx @caustic/cli show <id…>`, read their `when` entries in `consider`, and then decide.
 
-You can also get the same candidate sets from the CLI. `caustic find "<task>"` takes a task described in words and returns candidates ranked by fit. `caustic roles <role>` shows both the components that hold that role and the components that also fit it. If the table below and the CLI differ, follow the CLI.
+You can also get the same candidate sets from the CLI. `npx @caustic/cli find "<task>"` takes a task described in words and returns candidates ranked by fit. `npx @caustic/cli roles <role>` shows both the components that hold that role and the components that also fit it. If the table below and the CLI differ, follow the CLI.
 
 #### Step 1: intent
 
-| Intent | Where to look | Role (`caustic roles <role>`) | Decision table |
+| Intent | Where to look | Role (`npx @caustic/cli roles <role>`) | Decision table |
 |---|---|---|---|
 | Let the user run a command | A | `action.primary`, `action.secondary`, `action.icon`, `action.group` | section 3.3, Command |
 | Let the user choose among several options | B | `choice.single`, `choice.multi`, `choice.toggle`, `input.pick` | section 3.3, Choice |
@@ -290,9 +290,9 @@ For anything the agent says, plans, asks about, or executes, check the component
 
 #### Step 3: pick one
 
-- If two or more candidates remain, check the decision table in section 3.3. For a branch without a decision table, expand the candidates with `caustic show <id…> --depth full` and read `consider` and `guidance`.
+- If two or more candidates remain, check the decision table in section 3.3. For a branch without a decision table, expand the candidates with `npx @caustic/cli show <id…> --depth full` and read `consider` and `guidance`.
 - If the candidate set includes a general primitive and a composite built for that situation, check the composite first (section 3.1, item 4).
-- After you decide, check where the component goes. Run `caustic list --placement <placement>` to confirm that it is a component commonly placed there.
+- After you decide, check where the component goes. Run `npx @caustic/cli list --placement <placement>` to confirm that it is a component commonly placed there.
 
 #### Applying this to situations not in the tables
 
@@ -311,7 +311,7 @@ Your situation does not have to match a row exactly. Find the closest row, then 
 | Is the amount known? | If known, use a progress indicator. If unknown, use a spinner or a placeholder. |
 | What is the scope? | The place to attach notifications and labels depends on whether the scope is one field, one item, an area, or the whole screen. |
 | Who made the content? | If the agent made it or is asking about it, check the agent branch first. |
-| Does a component for that situation already exist? | If one exists, do not assemble primitives. Run `caustic find` once more to search. |
+| Does a component for that situation already exist? | If one exists, do not assemble primitives. Run `npx @caustic/cli find` once more to search. |
 
 If no candidate remains after you answer these questions, go to section 6.4.
 
@@ -464,7 +464,7 @@ The five `variant` values are listed in order of emphasis, strongest first.
 | `outline` | Draws only a border, with no surface. | A secondary action next to a primary action |
 | `ghost` | Has no surface or border until hovered. | A quiet action in a toolbar or inside a row |
 
-Axes that choose structure have their own names: `placement` (position), `orientation` (direction), `layout` (inner arrangement), `kind` (type of content), `status` (progress state). `caustic show <id> --depth api` lists the axes and values a component actually accepts, along with its defaults.
+Axes that choose structure have their own names: `placement` (position), `orientation` (direction), `layout` (inner arrangement), `kind` (type of content), `status` (progress state). `npx @caustic/cli show <id> --depth api` lists the axes and values a component actually accepts, along with its defaults.
 
 ### 4.2 Which axes each component has
 
@@ -479,7 +479,7 @@ Axes that choose structure have their own names: `placement` (position), `orient
 
 - **Primitives support the shared value set.** Primitives with a surface, such as buttons, inputs, selects, badges, and chips, accept all five `variant` values. Only values that cannot be drawn differently in that component are left out. Primitives without a surface (`separator`, `skeleton`, `caption`, `shimmer-text`) have no `variant`, or only the values that look different.
 - **A composite has one default design.** Do not try to pick a `variant` on composites such as `card`, `composer`, or the property editor. `well-card` and `message` are the named exception in B3. If it must look different, compose it by the method in section 6, or drop down to primitives and build it by hand.
-- **`tone` on controls.** Only `button`, `icon-button`, `chip`, `checkbox`, `switch`, `slider`, and `radio-group` accept `tone` among controls, for example a button for a destructive action. Follow the values that `caustic show` displays.
+- **`tone` on controls.** Only `button`, `icon-button`, `chip`, `checkbox`, `switch`, `slider`, and `radio-group` accept `tone` among controls, for example a button for a destructive action. Follow the values that `npx @caustic/cli show` displays.
 
 ### 4.3 States
 
@@ -504,7 +504,7 @@ The component page on the documentation site (`#/c/<id>`) renders each component
 | Keyboard | Pairs keys with their actions. | When you want to check whether key handling already exists before adding your own |
 | For agents | Text that says when to use the component and which values fit which situations. | Read it before choosing |
 
-If you cannot start the site, read the example code and guidance from `caustic show <id> --depth full`. See the actual token values on the documentation site's `#/foundation/<group>` pages (`color`, `typography`, `space`, `radius`, `sizes`, `elevation`, `motion`, and so on).
+If you cannot start the site, read the example code and guidance from `npx @caustic/cli show <id> --depth full`. See the actual token values on the documentation site's `#/foundation/<group>` pages (`color`, `typography`, `space`, `radius`, `sizes`, `elevation`, `motion`, and so on).
 
 ### 5.2 What to check on your screen
 
@@ -528,7 +528,7 @@ After you draw the screen, zoom in and check the following.
 
 ### 5.3 `caustic check`
 
-After you write code, run `caustic check <files…>`. Fix every error. Read each warning, and either fix it or state why you keep it. Every problem reported comes with its rule name and a way to fix it.
+After you write code, run `npx @caustic/cli check <files…>`. Fix every error. Read each warning, and either fix it or state why you keep it. Every problem reported comes with its rule name and a way to fix it.
 
 | Rule | What it catches |
 |---|---|
@@ -550,7 +550,7 @@ Exit code 0 means pass. Exit code 1 means there is something to fix. Exit code 2
 - **Place parts inside their parent.** A part's name starts with its parent's name (`Card` and `CardHeader`, `Tabs` and `TabsList`). Pass each part its own props.
 - **Put content in slots.** Pass other Caustic components to slot props such as `leading`, `trailing`, and `footer`. For a menu in a card corner, pass `trailing={<Menu … />}`; `Menu` manages its open state.
 - **Let the component that owns a behavior handle it.** Use `Button` for buttons and `Menu` for menus. Do not draw a `<button>` directly inside a container.
-- **Do not reassemble what is already assembled.** Parts listed under `uses` in `caustic show --depth full` are already built into that component.
+- **Do not reassemble what is already assembled.** Parts listed under `uses` in `npx @caustic/cli show --depth full` are already built into that component.
 - **Pass state in one way only.** Use `value`, `defaultValue`, and `onValueChange` for values; `open`, `defaultOpen`, and `onOpenChange` for open state; and `checked`, `defaultChecked`, and `onCheckedChange` for checked state. Do not use a controlled prop and its default-value prop on the same instance.
 - **Give icon-only controls a label.** Keyboard behavior is built into the component, so do not add the same key handling again.
 
@@ -558,9 +558,9 @@ Exit code 0 means pass. Exit code 1 means there is something to fix. Exit code 2
 
 Caustic does not provide layout-only components such as `Box` or `Stack`. Build layout directly with flex and grid utilities.
 
-- Use semantic spacing tokens for gaps: `gap-xs` for an icon and its text, `gap-sm` for items within one line, `gap-md` for a group inside a card, `gap-lg` for cards and blocks, `gap-xl` for sections, and `gap-2xl` for large areas of a screen. Check utility names with `caustic tokens spacing`.
+- Use semantic spacing tokens for gaps: `gap-xs` for an icon and its text, `gap-sm` for items within one line, `gap-md` for a group inside a card, `gap-lg` for cards and blocks, `gap-xl` for sections, and `gap-2xl` for large areas of a screen. Check utility names with `npx @caustic/cli tokens spacing`.
 - For inner padding, use `pad-card`, `pad-panel`, or `pad-page`.
-- Components that handle structure are `section-header`, `separator`, `scroll-area`, `side-panel`, and `resize-handle`. `caustic recipes` shows how regions are arranged for each kind of screen.
+- Components that handle structure are `section-header`, `separator`, `scroll-area`, `side-panel`, and `resize-handle`. `npx @caustic/cli recipes` shows how regions are arranged for each kind of screen.
 
 ### 6.3 Adapting a component
 
@@ -591,7 +591,7 @@ From here on, these rules apply to people and agents who create or change Causti
 
 **B1. Decide the tier first.** Use the questions in section 2.2 to decide whether the new component is a primitive or a composite. Then, from the table in section 4.2, keep only the axes that tier has.
 - Reason: Without a fixed tier, axes get attached mechanically, and consumers cannot tell how far they may change the component.
-- Check: Confirm that the component's cva `variants` (and `caustic show <id> --depth api`) match the table in section 4.2.
+- Check: Confirm that the component's cva `variants` (and `npx @caustic/cli show <id> --depth api`) match the table in section 4.2.
 
 **B2. Primitives with a surface support the shared `variant` set.** Implement all of `solid`, `subtle`, `soft`, `outline`, and `ghost`. If you leave a value out, record in the catalog entry's note for the `variant` axis why the component cannot draw it differently. If you include `soft`, include `subtle` too.
 - Reason: Primitives appear on any screen, and each screen needs different emphasis, so the same value set must work everywhere.

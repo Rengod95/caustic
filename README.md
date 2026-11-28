@@ -1,6 +1,6 @@
 # Caustic
 
-Caustic is a React component library for product UI, built on Tailwind CSS 4 and a small set of design tokens. It ships 100+ components in two forms: an npm package you import, and a registry whose sources `caustic add` copies into your app so you can edit them. A catalog and a command line help people and coding agents find the right component and check the result.
+Caustic is a React component library for product UI, built on Tailwind CSS 4 and a small set of design tokens. It ships 100+ components in two forms: an npm package you import, and a registry whose sources `npx @caustic/cli add` copies into your app so you can edit them. A catalog and a command line help people and coding agents find the right component and check the result.
 
 ## Requirements
 

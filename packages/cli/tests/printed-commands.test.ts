@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
@@ -19,5 +20,15 @@ void test('printed hints never start a command with the bare bin name', () => {
     const text = printed(args);
     assert.ok(text.length > 0, `no output for ${args.join(' ')}`);
     assert.doesNotMatch(text, BARE, `bare command in the output of "${args.join(' ')}"`);
+  }
+});
+
+void test('the shipped guide and llms files never give a bare command', () => {
+  // Headings name a command (`#### \`caustic check\``) and the MCP line runs the bin through npx -p; both are fine.
+  const dist = new URL('../../catalog/dist/', import.meta.url);
+  for (const name of ['guide.md', 'llms.txt', 'llms-full.txt', 'DESIGN.md', 'tokens.md']) {
+    const lines = readFileSync(new URL(name, dist), 'utf8').split('\n');
+    const bare = lines.filter(line => !line.startsWith('#') && !line.includes('npx -y -p') && BARE.test(line));
+    assert.deepEqual(bare, [], `bare command in catalog/dist/${name}`);
   }
 });
