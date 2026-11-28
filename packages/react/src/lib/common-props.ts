@@ -13,6 +13,8 @@ export type Radius = (typeof RADII)[number];
 
 /** Containers and composites take no full corner: full is for single-piece components only. */
 export type BlockRadius = Exclude<Radius, 'full'>;
+/** The radius token names a container takes (RADII without full). */
+export const BLOCK_RADII = ['none', 'xs', 'sm', 'md', 'lg', 'xl'] as const satisfies readonly BlockRadius[];
 
 /** Height shadows. Floating and card components only. */
 export const SHADOWS = ['none', 'sm', 'md', 'lg'] as const;
