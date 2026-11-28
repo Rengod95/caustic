@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 // Foundation 2.0. One look: the rest fill is fill-pressed with a quiet fill-hover band that passes slowly over it (never
 // the hover or selected interaction states, just their translucent layers). Under reduced motion the band stops and the
@@ -14,7 +15,7 @@ export const skeletonVariants = cva(
   ],
   {
     variants: {
-      radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
+      radius: radiusClass,
     },
     defaultVariants: { radius: 'full' },
   },

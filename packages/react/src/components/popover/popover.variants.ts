@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
-import type { Radius2, Shadow2, Variant2 } from '../../lib/common-props.ts';
-import { subtleEdgeClass } from '../../lib/common-props.ts';
+import type { Radius, Shadow, Variant } from '../../lib/common-props.ts';
+import { radiusClass, shadowClass, subtleEdgeClass } from '../../lib/common-props.ts';
 
 /** Panel width and inset: xs 240 with 10px padding and small type, sm 240, md 280 with 16px padding, lg 320 (dialog-sm). */
 export type PopoverSize = 'xs' | 'sm' | 'md' | 'lg';
@@ -31,8 +31,8 @@ const popoverCva = cva(
         outline: `${raised} outline outline-1 -outline-offset-1 outline-border`,
         ghost: raised,
       },
-      radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
-      shadow: { none: 'shadow-none', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
+      radius: radiusClass,
+      shadow: shadowClass,
     },
     defaultVariants: { size: 'md', variant: 'solid', radius: 'md', shadow: 'md' },
   },
@@ -40,9 +40,9 @@ const popoverCva = cva(
 
 export interface PopoverSurfaceProps {
   size?: PopoverSize;
-  variant?: Variant2;
-  radius?: Radius2;
-  shadow?: Shadow2;
+  variant?: Variant;
+  radius?: Radius;
+  shadow?: Shadow;
 }
 
 /** Classes for the anchored panel. */

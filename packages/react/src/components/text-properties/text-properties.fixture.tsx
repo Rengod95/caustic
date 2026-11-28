@@ -25,5 +25,6 @@ export default defineFixture({
   render: props => <TextProperties labels={labels} {...(props as Partial<TextPropertiesProps>)} />,
   examples: {
     'text-properties': () => <TextProperties styleRuns={3} labels={labels} />,
+    'notice-neutral': () => <TextProperties styleRuns={3} noticeStatus="neutral" labels={labels} />,
   },
 });

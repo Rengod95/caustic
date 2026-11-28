@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 // GradientEditor.Strip. The part's common props map onto axes with their own names (barSize, stripRadius, barVariant)
 // so they do not shadow the GradientEditor root axes.
@@ -15,8 +16,7 @@ export const gradientStripVariants = cva(
 /** Common radius (lib/common-props) of the strip; the bar follows the radius. */
 export const gradientStripFrameVariants = cva('', {
   variants: {
-    // Common radius (lib/common-props): the default key is the component's own look (no class).
-    stripRadius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: '', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
+    stripRadius: radiusClass,
   },
   defaultVariants: { stripRadius: 'sm' },
 });

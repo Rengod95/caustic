@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 /** Name and size of a frame, written above it. Artboard labels are canvas.label with a diamond (canvas.selection when selected); frame labels are quieter. */
 export const frameLabelVariants = cva('pointer-events-none absolute top-(--rect-t) left-(--rect-l) flex items-center text-caption font-medium whitespace-nowrap transition-colors duration-quick ease-standard', {
@@ -15,7 +16,7 @@ export const frameLabelVariants = cva('pointer-events-none absolute top-(--rect-
       outline: 'px-4 text-text-secondary shadow-[inset_0_0_0_1px_var(--cs-color-border)] *:text-current',
       ghost: '',
     },
-    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
+    radius: radiusClass,
     // The type steps; md is the canvas label (ui-xs).
     size: { xs: 'text-caption font-semibold', sm: 'text-caption', md: '', lg: 'text-small font-medium' },
   },

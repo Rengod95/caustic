@@ -1,18 +1,18 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 /** The stack of binding rows and the add row. */
 export const inspectorBindingsVariants = cva('grid gap-8 font-ui');
 
 /**
  * Common radius (lib/common-props). The stack is frameless, so it applies to its cards: every row and the add row
- * (InspectorBindings passes it down). Unset keeps the lg radius.
+ * (InspectorBindings passes it down). Unset keeps md, the cards' own corner.
  */
 export const inspectorBindingsFrameVariants = cva('', {
   variants: {
-    // Common radius (lib/common-props): the default key is the component's own look (no class).
-    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: '', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
+    radius: radiusClass,
   },
-  defaultVariants: { radius: 'lg' },
+  defaultVariants: { radius: 'md' },
 });
 
 /**

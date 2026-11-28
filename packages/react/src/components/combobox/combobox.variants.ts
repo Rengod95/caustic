@@ -4,7 +4,7 @@ import { cva } from 'class-variance-authority';
 /**
  * The stack. The field the user sees takes variant and size: the search Input in inline mode, the PickerTrigger in
  * popup mode. The floating surface (the listbox in inline mode, the panel in popup mode) takes radius, and the popup panel
- * also takes shadow; nothing else changes its look. The field family sizes (32 · 36 · 40 · 44) and the option row sizes (32 · 36 · 40 · 44)
+ * also takes shadow; nothing else changes its look. The field family sizes (32, 36, 40, 44) and the option row sizes (32, 36, 40, 44)
  * are the same names, so a row lines up with its field.
  * inline mode: the Input, 6px, then the listbox. popup mode rendered in place: the trigger, then the panel 14px below
  * (font picker; the gap steps with the size: xs 8, sm 12). Floating, the root holds only the trigger.

@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentProps, CSSProperties } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Size2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Size } from '../../lib/common-props.ts';
 import { parseHex } from '../../lib/color-math.ts';
 import {
   colorTileAuditVariants, colorTileFooterVariants, colorTileMarkVariants, colorTileNameVariants, colorTileValueVariants, colorTileVariants,
@@ -26,9 +26,9 @@ export interface ColorTileProps extends Omit<ComponentProps<'div'>, 'children' |
   value: string;
   audit: ColorTileAudit[];
   /** Width and type: xs, sm, md (default), lg. The tile is always portrait, 3:4 (taller than wide). */
-  size?: Exclude<Size2, 'xl'> | undefined;
+  size?: Exclude<Size, 'xl'> | undefined;
   /** Corner of the tile. Default lg. */
-  radius?: BlockRadius2 | undefined;
+  radius?: BlockRadius | undefined;
 }
 
 const channel = (v: number) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };

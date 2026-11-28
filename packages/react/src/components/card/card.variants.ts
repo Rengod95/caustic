@@ -1,8 +1,8 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { subtleEdgeClass, type Size } from '../../lib/common-props.ts';
+import { radiusClass, shadowFlatClass, subtleEdgeClass, type Size } from '../../lib/common-props.ts';
 
 /** Card size: the common scale (xs, sm, md, lg). */
-export type CardSize = Size;
+export type CardSize = Exclude<Size, 'xl'>;
 
 /** The emphasis of the card root, the resting card first. */
 export type CardVariant = 'surface' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
@@ -44,8 +44,8 @@ export const cardVariants = cva(
         outline: `bg-transparent transition-[box-shadow] duration-quick ease-out ${subtleEdgeClass.neutral} hover:inset-ring-border-strong`,
         ghost: 'bg-transparent',
       },
-      radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' },
-      shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
+      radius: radiusClass,
+      shadow: shadowFlatClass,
       // flush: no gap and only the 1px edge as padding; the rows run to the line and the card clips them (a list card). divided: a hairline between direct children.
       flush: { true: 'gap-0! overflow-hidden p-px!', false: '' },
       divided: { true: '[&>*+*]:border-t [&>*+*]:border-border-subtle', false: '' },

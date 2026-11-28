@@ -1,12 +1,12 @@
 'use client';
 import type { ComponentProps, CSSProperties } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius2 } from '../../lib/common-props.ts';
+import type { Radius } from '../../lib/common-props.ts';
 import { skeletonVariants } from './skeleton.variants.ts';
 
 export interface SkeletonProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** Corner radius; unset = full (a text line). Use md for tiles. */
-  radius?: Radius2;
+  radius?: Radius;
   /** Pixels or any CSS length such as "70%". */
   width?: number | string;
   /** Pixels or any CSS length. Without it the block is a 10px line. */

@@ -2,7 +2,7 @@
 import { Check, Minus, X } from '../../icons/index.ts';
 import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Gap2, Size2 } from '../../lib/common-props.ts';
+import type { Gap, Size } from '../../lib/common-props.ts';
 import { Particles } from './live-mark.tsx';
 import {
   stepperCompactHideClass, stepperCountClass, stepperDescription, stepperGroove, stepperHeadClass, stepperHeaderClass, stepperItem,
@@ -26,7 +26,7 @@ export interface StepperStep {
 }
 
 /** Size of the steps: the rail, marks, spacing and the type of the names all step together (xs, sm, md, lg). */
-export type StepperSize = Exclude<Size2, 'xl'>;
+export type StepperSize = Exclude<Size, 'xl'>;
 
 export interface StepperProps extends Omit<ComponentProps<'div'>, 'title' | 'children'> {
   /** Current step, 1-based, for steps without a status. Earlier steps are done, later ones upcoming. 0 = none started. */
@@ -37,7 +37,7 @@ export interface StepperProps extends Omit<ComponentProps<'div'>, 'title' | 'chi
   /** Rail, marks, spacing and type of the steps: xs, sm, md (default), lg. */
   size?: StepperSize;
   /** The space between steps: none, xs 4, sm 8, md 12, lg 16, xl 24. auto (unset) keeps the size's own: a column steps 12 to 24 apart by size, a row has none. */
-  stepGap?: Gap2;
+  stepGap?: Gap;
   /** Heading of the steps; renders StepperHeader with StepperTitle (and StepperCount when countLabel is set). */
   title?: ReactNode;
   /** Text of the count, e.g. (d, t) => `${d} of ${t}`. */

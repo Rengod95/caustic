@@ -1,9 +1,9 @@
 import { cva } from 'class-variance-authority';
-import { gap2Class, radius2Class, subtleEdgeClass, type Variant2 } from '../../lib/common-props.ts';
+import { gapClass, radiusClass, subtleEdgeClass, type Variant } from '../../lib/common-props.ts';
 
 // Foundation 2.0 (D8). The box is a list container: variant boxes the tree (ghost = bare, the default; soft = the soft fill;
 // subtle = the soft fill plus a 1px edge; outline = a 1px edge). solid is not offered: the rows keep their own text colours,
-// and a tree box is a tint or an edge, never a solid face. radius is the box corner (BlockRadius2, md
+// and a tree box is a tint or an edge, never a solid face. radius is the box corner (BlockRadius, md
 // by default). The status marks are DotOrb (D6), not colour.
 export const activityTreeVariants = cva('grid gap-14', {
   variants: {
@@ -13,14 +13,14 @@ export const activityTreeVariants = cva('grid gap-14', {
       outline: 'p-12 bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
       ghost: '',
     },
-    radius: radius2Class,
+    radius: radiusClass,
   },
   defaultVariants: { variant: 'ghost', radius: 'md' },
 });
 
 /** The row list. gap: auto (unset) keeps the rows flush, as before; a token sets the space between rows (D8 gap axis). */
 export const activityListVariants = cva('m-0 grid list-none p-0', {
-  variants: { gap: gap2Class },
+  variants: { gap: gapClass },
   defaultVariants: { gap: 'auto' },
 });
 
@@ -88,4 +88,4 @@ export const activityCallGlyphVariants = cva('grid size-icon-md place-items-cent
 });
 
 /** The emphasis values this tree offers: the 2.0 set without solid. */
-export type ActivityVariant = Exclude<Variant2, 'solid'>;
+export type ActivityVariant = Exclude<Variant, 'solid'>;

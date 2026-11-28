@@ -50,7 +50,7 @@ export interface CornerRadiusProps extends Omit<ComponentProps<'div'>, 'defaultV
   /** Fields whose selection values differ; each shows labels.mixed instead of a value. */
   mixed?: Partial<Record<'radius' | 'smoothing' | 'independent' | 'tl' | 'tr' | 'bl' | 'br', boolean>> | undefined;
   /** Fields being written or held by another window. */
-  reserved?: Partial<Record<'radius' | 'smoothing' | 'independent' | 'tl' | 'tr' | 'bl' | 'br', boolean>> | undefined;
+  readOnly?: Partial<Record<'radius' | 'smoothing' | 'independent' | 'tl' | 'tr' | 'bl' | 'br', boolean>> | undefined;
   /** Every accessible name and the mixed text; no English default. */
   labels: CornerRadiusLabels;
   /** A numeric field text changed. */
@@ -72,7 +72,7 @@ export interface CornerRadiusProps extends Omit<ComponentProps<'div'>, 'defaultV
   /** Unit suffix of the radius fields. Default px; a unit-less radius passes null. */
   unit?: string | null | undefined;
   /** Stack gap step (xs 8, sm 12, md 14, lg 16); the fields keep their control size. */
-  size?: Size | undefined;
+  size?: Exclude<Size, 'xl'> | undefined;
 }
 
 const flagged = (flags: boolean | CornerRadiusFieldFlags | undefined, field: CornerRadiusField) => flags === true || (typeof flags === 'object' && flags[field] === true);
@@ -80,7 +80,7 @@ const flagged = (flags: boolean | CornerRadiusFieldFlags | undefined, field: Cor
 /** Corner radius of a shape: one value, smoothing and four independent corners. */
 export function CornerRadius({
   value, defaultValue = DEFAULT_VALUE, onValueChange, independent, defaultIndependent = false, onIndependentChange, preview = false, disabled = false,
-  commitMode = 'live', mixed, reserved, labels, onDraftChange, onPreviewChange, invalid, describedBy, limits, onFieldFocus, onFieldBlur, onFieldCommit,
+  commitMode = 'live', mixed, readOnly, labels, onDraftChange, onPreviewChange, invalid, describedBy, limits, onFieldFocus, onFieldBlur, onFieldCommit,
   smoothing: withSmoothing = true, unit = 'px', size, className, children, ...props
 }: CornerRadiusProps) {
   const contract = useFieldContract<CornerRadiusChange, CornerRadiusField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
@@ -101,21 +101,21 @@ export function CornerRadius({
   /** The props every numeric field shares: value model, mixed label, read-only and the draft report. */
   const field = (name: CornerRadiusDraftField, build: (n: number) => CornerRadiusValue) => ({
     disabled: flagged(disabled, name),
-    readOnly: flagged(reserved, name),
+    readOnly: flagged(readOnly, name),
     placeholder: labels.mixed,
     commitMode,
     ...limits?.[name],
-    ...contract.inputProps(name, flagged(reserved, name) || flagged(disabled, name)),
+    ...contract.inputProps(name, flagged(readOnly, name) || flagged(disabled, name)),
     onDraftChange: (d: NumberFieldDraft) => { contract.draft(name, d); onDraftChange?.({ ...d, field: name }); },
     onPreviewChange: (n: number | null) => { const next = n === null ? null : build(n); setPreviewing(next); onPreviewChange?.(next); },
     onValueChange: (n: number) => { contract.commit(name, { field: name, value: n }, () => setV(build(n))); },
   });
   /** The slot wrapper of a field being written elsewhere carries the busy state as well. */
-  const wrap = (name: CornerRadiusDraftField) => ({ ...contract.wrapAttrs(name), ...(flagged(reserved, name) ? { 'aria-busy': true as const, 'data-reserved': true as const } : {}) });
+  const wrap = (name: CornerRadiusDraftField) => ({ ...contract.wrapAttrs(name), ...(flagged(readOnly, name) ? { 'aria-busy': true as const, 'data-readonly': true as const } : {}) });
   const corners: { key: keyof CornerValues; label: string }[] = [
     { key: 'tl', label: labels.topLeft }, { key: 'tr', label: labels.topRight }, { key: 'bl', label: labels.bottomLeft }, { key: 'br', label: labels.bottomRight },
   ];
-  const indReserved = flagged(reserved, 'independent');
+  const indReadOnly = flagged(readOnly, 'independent');
   const indMixed = flagged(mixed, 'independent');
   return (
     <div data-slot="corner-radius" data-disabled={disabled === true || undefined} className={cn(cornerRadiusVariants({ size }), className)} {...props}>
@@ -151,13 +151,13 @@ export function CornerRadius({
           label={labels.independent}
           size="md"
           pressed={ind}
-          onPressedChange={p => { if (!indReserved) contract.commit('independent', { field: 'independent', value: p }, () => setInd(p)); }}
+          onPressedChange={p => { if (!indReadOnly) contract.commit('independent', { field: 'independent', value: p }, () => setInd(p)); }}
           disabled={flagged(disabled, 'independent')}
           {...contract.attrs('independent')}
-          onFocus={() => { if (!indReserved && !flagged(disabled, 'independent')) contract.focus('independent'); }}
-          onBlur={() => { if (!indReserved && !flagged(disabled, 'independent')) contract.blur('independent'); }}
+          onFocus={() => { if (!indReadOnly && !flagged(disabled, 'independent')) contract.focus('independent'); }}
+          onBlur={() => { if (!indReadOnly && !flagged(disabled, 'independent')) contract.blur('independent'); }}
           {...(indMixed ? { 'aria-pressed': 'mixed' as const } : {})}
-          {...(indReserved ? { 'aria-busy': true, 'aria-readonly': true, 'data-reserved': true } : {})}
+          {...(indReadOnly ? { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } : {})}
         >
           {ind ? <Unlink /> : <Link2 />}
         </IconButton>

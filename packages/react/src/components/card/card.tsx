@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Shadow2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow } from '../../lib/common-props.ts';
 import {
   cardFooterVariants, cardHeaderVariants, cardIconVariants, cardReadingVariants, cardTitleVariants, cardVariants,
   type CardFooterVariantProps, type CardHeaderVariantProps, type CardSize, type CardVariant,
@@ -10,9 +10,9 @@ export interface CardProps extends ComponentProps<'div'> {
   /** Emphasis: surface (default, the resting card), solid, subtle, soft, outline or ghost. */
   variant?: CardVariant;
   /** Corner radius: none, xs, sm, md (default), lg or xl. */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Elevation: none (default), sm, md or lg. */
-  shadow?: Shadow2;
+  shadow?: Shadow;
   /** Inset and gap: xs, sm, md (default) or lg. Parts (divided footer) read it from data-size. */
   size?: CardSize;
   /** No inset and no gap: rows or media run to the card edge and the card clips them inside the 1px line (a list card). */

@@ -2,12 +2,18 @@
 import { ChevronLeft, ChevronRight } from '../../icons/index.ts';
 import type { ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { paginationButton, paginationGap, paginationStepVariants, paginationVariants } from './pagination.variants.ts';
 
 /** variant, radius and size style every page button (the root is a bare row). */
-export interface PaginationProps extends Omit<ComponentProps<'nav'>, 'defaultValue' | 'onChange'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
+export interface PaginationProps extends Omit<ComponentProps<'nav'>, 'defaultValue' | 'onChange'> {
+  /** Emphasis of every page button: ghost (default), soft, outline or solid. */
+  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Corner radius of every page button. Unset keeps sm. */
+  radius?: Radius | undefined;
+  /** Page button height step: xs, sm, md (default) and lg. */
+  size?: Exclude<Size, 'xl'> | undefined;
   /** Controlled current page, 1-based. */
   value?: number;
   /** Uncontrolled initial page. */

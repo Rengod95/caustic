@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
 
-// Progress on foundation 2.0 (FOUNDATION 색·깊이, D8): a known amount only (busy work with no amount is LoadingIndicator; the former
+// Progress on foundation 2.0 (FOUNDATION colour and elevation, D8): a known amount only (busy work with no amount is LoadingIndicator; the former
 // Meter is kind="meter"). layout is the inner shape: bar (horizontal track) or ring. tone is the status colour of the fill; neutral is the ink (surface-inverse), so ordinary progress is ink and
 // only finished, at-risk and failed work takes a status colour. variant is the track: solid = fill-pressed with a 1px
 // border-subtle edge on a bar (shadow-edge, the resting depth cue); subtle = the soft track plus a 1px inside edge in the tone (border for neutral); soft = the tone wash (surface-muted for neutral);

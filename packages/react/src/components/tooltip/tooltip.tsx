@@ -2,7 +2,7 @@
 import * as T from '@radix-ui/react-tooltip';
 import type { ComponentProps, ReactElement, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Size2 } from '../../lib/common-props.ts';
+import type { Size } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { Kbd } from '../kbd/kbd.tsx';
 import { tooltipArrow, tooltipVariants } from './tooltip.variants.ts';
@@ -28,7 +28,7 @@ export interface TooltipProps extends Omit<ComponentProps<typeof T.Content>, 'co
   /** Render the bubble in place without a portal (docs, previews). */
   inline?: boolean;
   /** Height and type of the bubble: xs and sm 24, md 28, lg 32. */
-  size?: Exclude<Size2, 'xl'>;
+  size?: Exclude<Size, 'xl'>;
   /** The trigger element. */
   children: ReactElement;
 }

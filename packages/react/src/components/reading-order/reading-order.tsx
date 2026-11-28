@@ -5,7 +5,7 @@ import {
   type ComponentProps, type KeyboardEvent, type PointerEvent, type ReactElement, type ReactNode,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { Badge } from '../badge/badge.tsx';
@@ -18,7 +18,7 @@ export interface ReadingOrderEvent { id: string; from: number; to: number; order
 type Drop = { id: string; edge: 'above' | 'below' };
 
 interface Ctx {
-  common: Pick<CommonProps, 'variant' | 'radius' | 'size'>;
+  common: Pick<ReadingOrderProps, 'variant' | 'radius' | 'size'>;
   shown: string[];
   host: string | undefined;
   picked: string | null;
@@ -50,7 +50,13 @@ export interface ReadingOrderItemProps extends Omit<ComponentProps<'li'>, 'child
 }
 
 /** variant, radius and size apply to every row: see readingOrderRowVariants. A warning is a row prop, not a list prop. */
-export interface ReadingOrderProps extends Omit<ComponentProps<'ol'>, 'defaultValue'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
+export interface ReadingOrderProps extends Omit<ComponentProps<'ol'>, 'defaultValue'> {
+  /** Emphasis of every row: ghost (default), soft, outline or solid. */
+  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Corner of every row. A row takes no full corner. */
+  radius?: BlockRadius | undefined;
+  /** Height and type of every row: xs, sm, md (default) or lg. */
+  size?: Exclude<Size, 'xl'> | undefined;
   /** Controlled order: the item ids from first to last. */
   order?: string[];
   /** Uncontrolled initial order. Defaults to the order of the children. */

@@ -1,10 +1,10 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { gap2Class } from '../../lib/common-props.ts';
+import { gapClass } from '../../lib/common-props.ts';
 
 // FileUpload has no tone, variant, radius or shadow: the dropzone is always the ghost look and a row's status is a row
 // prop (FileUploadItem.status). gap spaces the dropzone from the list.
 export const fileUploadVariants = cva('grid min-w-0', {
-  variants: { gap: gap2Class },
+  variants: { gap: gapClass },
   compoundVariants: [{ gap: 'auto', className: 'gap-16' }],
   defaultVariants: { gap: 'auto' },
 });

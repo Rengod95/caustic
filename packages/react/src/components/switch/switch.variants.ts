@@ -40,8 +40,8 @@ export const switchVariants = cva(
 // and while held it widens to 30px toward the centre (a static :active width).
 export const switchThumb = cva(
   [
-    // Movement, width and colour share the snappy spring, which is critically damped (no overshoot).
-    'block rounded-full bg-control-thumb transition-[translate,width,background-color] duration-snappy ease-snappy',
+    // transition-thumb: movement and width take the snappy spring (no overshoot); the colour keeps the quick ease-out.
+    'block rounded-full bg-control-thumb transition-thumb',
     'shadow-md',
   ],
   {

@@ -39,7 +39,7 @@ export interface EasingCurveProps extends Omit<ComponentProps<'div'>, 'defaultVa
   /** Parts whose selection values differ; each shows labels.mixed instead of a value. */
   mixed?: EasingCurveFieldFlags | undefined;
   /** Parts being written or held by another window. */
-  reserved?: EasingCurveFieldFlags | undefined;
+  readOnly?: EasingCurveFieldFlags | undefined;
   /** Every accessible name and the mixed text; no English default. */
   labels: EasingCurveLabels;
   onValueChange?: ((value: EasingValue) => void) | undefined;
@@ -58,7 +58,7 @@ export interface EasingCurveProps extends Omit<ComponentProps<'div'>, 'defaultVa
   /** K2e: one field commits; return false to reject. */
   onFieldCommit?: ((change: EasingCurveChange) => boolean | void) | undefined;
   /** Stack gap step (xs 8, sm 12, md 14, lg 16); the graph and the field keep their size. */
-  size?: Size | undefined;
+  size?: Exclude<Size, 'xl'> | undefined;
 }
 
 const POINT_LABELS = ['x1', 'y1', 'x2', 'y2'] as const;
@@ -68,11 +68,11 @@ const X = (v: number) => v * 100;
 const Y = (v: number) => 100 - v * 100;
 const flagged = (flags: boolean | EasingCurveFieldFlags | undefined, field: EasingCurveField) => flags === true || (typeof flags === 'object' && flags[field] === true);
 /** Attributes of a control whose part is being written elsewhere. */
-const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-reserved': true } as const;
+const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } as const;
 
 /** A cubic-bezier easing edited by dragging two handles on the curve graph, and its duration in one field below. */
 export function EasingCurve({
-  value, defaultValue, defaultBezier, disabled = false, commitMode = 'live', mixed, reserved, labels,
+  value, defaultValue, defaultBezier, disabled = false, commitMode = 'live', mixed, readOnly, labels,
   onValueChange, onDraftChange, onPreviewChange, invalid, describedBy, limits, onFieldFocus, onFieldBlur, onFieldCommit,
   size, className, ...props
 }: EasingCurveProps) {
@@ -87,10 +87,10 @@ export function EasingCurve({
   const svgRef = useRef<SVGSVGElement>(null);
   const drag = useRef<number | null>(null);
   const bezierMixed = flagged(mixed, 'bezier');
-  const bezierReserved = flagged(reserved, 'bezier');
+  const bezierReadOnly = flagged(readOnly, 'bezier');
   const bezierOff = flagged(disabled, 'bezier');
-  const bezierInert = bezierOff || bezierReserved;
-  const durationReserved = flagged(reserved, 'duration');
+  const bezierInert = bezierOff || bezierReadOnly;
+  const durationReadOnly = flagged(readOnly, 'duration');
 
   const commitBezier = (next: Bezier) => {
     contract.commit('bezier', { field: 'bezier', value: next }, () => {
@@ -149,7 +149,7 @@ export function EasingCurve({
       onFocus={() => { if (!bezierInert) contract.focus('bezier'); }}
       onBlur={() => { if (!bezierInert) contract.blur('bezier'); }}
       onPointerDown={e => { if (bezierInert) return; e.preventDefault(); drag.current = i; svgRef.current?.setPointerCapture(e.pointerId); (e.currentTarget as SVGCircleElement).focus(); }}
-      {...(bezierReserved ? busy : {})}
+      {...(bezierReadOnly ? busy : {})}
     />
   );
 
@@ -179,25 +179,25 @@ export function EasingCurve({
           {!bezierMixed && handle(1)}
         </svg>
       </div>
-      <div data-slot="easing-curve-bezier" className={easingCurveBezierVariants()} {...contract.wrapAttrs('bezier', true)} {...(bezierReserved ? busy : {})}>
+      <div data-slot="easing-curve-bezier" className={easingCurveBezierVariants()} {...contract.wrapAttrs('bezier', true)} {...(bezierReadOnly ? busy : {})}>
         {POINT_LABELS.map((name, k) => (
           <NumberField
             key={name} size="xs" label={name} aria-label={labels.bezierFields[k]} step={0.01}
             {...(k % 2 === 0 ? { min: 0, max: 1 } : { min: -0.4, max: 1.4 })}
             containerClassName={easingCurveBezierFieldVariants()} className={easingCurveBezierInputVariants()}
             value={bezierMixed ? null : b[k]!} placeholder={labels.mixed} invalid={contract.isInvalid('bezier')}
-            disabled={bezierOff} readOnly={bezierReserved} data-field="bezier"
+            disabled={bezierOff} readOnly={bezierReadOnly} data-field="bezier"
             formatValue={n => String(round(n, 3))}
             onValueChange={v => { const i = k >> 1; const base = bezierMixed ? current.bezier : b; commitBezier(nextBezier(i, k % 2 === 0 ? v : base[i * 2]!, k % 2 === 0 ? base[i * 2 + 1]! : v, current.bezier)); }}
           />
         ))}
       </div>
-      <div data-slot="easing-curve-duration" className={easingCurveFieldVariants()} {...contract.wrapAttrs('duration')} {...(durationReserved ? { 'aria-busy': true as const, 'data-reserved': true as const } : {})}>
+      <div data-slot="easing-curve-duration" className={easingCurveFieldVariants()} {...contract.wrapAttrs('duration')} {...(durationReadOnly ? { 'aria-busy': true as const, 'data-readonly': true as const } : {})}>
         <NumberField
           size="xs" aria-label={labels.duration} suffix="ms" min={0} containerClassName="w-full" value={flagged(mixed, 'duration') ? null : current.duration}
-          disabled={flagged(disabled, 'duration')} readOnly={durationReserved} placeholder={labels.mixed} commitMode={commitMode}
+          disabled={flagged(disabled, 'duration')} readOnly={durationReadOnly} placeholder={labels.mixed} commitMode={commitMode}
           {...limits?.duration}
-          {...contract.inputProps('duration', durationReserved || flagged(disabled, 'duration'))}
+          {...contract.inputProps('duration', durationReadOnly || flagged(disabled, 'duration'))}
           onValueChange={v => { contract.commit('duration', { field: 'duration', value: v }, () => setCurrent({ ...current, duration: v })); }}
           onDraftChange={d => { contract.draft('duration', d); onDraftChange?.({ ...d, field: 'duration' }); }}
           onPreviewChange={n => showPreview(n === null ? null : { ...current, duration: n })}

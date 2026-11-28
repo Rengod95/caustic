@@ -1,8 +1,8 @@
 import { cva } from 'class-variance-authority';
-import type { Size2 } from '../../lib/common-props.ts';
+import type { Size } from '../../lib/common-props.ts';
 
 /** The field sizes: the gap and the label type step. The control inside keeps its own height. */
-export type FieldSize = Exclude<Size2, 'xl'>;
+export type FieldSize = Exclude<Size, 'xl'>;
 
 // Gap per size: xs 4, sm 6, md 6 (the root gap), lg 8. The control inside keeps its own size.
 export const fieldVariants = cva('grid min-w-0 gap-6', {

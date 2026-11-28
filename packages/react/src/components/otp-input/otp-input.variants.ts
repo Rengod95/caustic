@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 /**
  * Each cell is its own field box: the native input draws the fill, edge and focus ring. OtpInput draws no shadow of its own.
@@ -28,7 +29,7 @@ export const otpCellVariants = cva([
       solid: '[--otp-edge:inset_0_0_0_1.5px_var(--cs-color-border-strong)] data-[invalid]:[--otp-edge:inset_0_0_0_1.5px_var(--cs-color-danger-edge)]',
       ghost: 'bg-transparent [--otp-edge:inset_0_-1px_0_var(--cs-color-border)] data-[invalid]:[--otp-edge:inset_0_-2px_0_var(--cs-color-danger-edge)]',
     },
-    radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
+    radius: radiusClass,
     size: {
       xs: 'h-40 w-32 text-code', sm: 'h-48 w-40 text-code-sm', md: 'h-otp-h w-otp-w text-title-lg', lg: 'h-64 w-48 text-title-lg',
     },

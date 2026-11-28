@@ -2,7 +2,7 @@
 import { Check, CircleAlert, TriangleAlert } from '../../icons/index.ts';
 import { useId, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Variant2 } from '../../lib/common-props.ts';
+import type { Variant } from '../../lib/common-props.ts';
 import { FieldContext } from './field-context.ts';
 import { fieldHintVariants, fieldIconVariants, fieldLabelVariants, fieldMessageVariants, fieldVariants, type FieldSize } from './field.variants.ts';
 
@@ -28,7 +28,7 @@ interface FieldBaseProps extends Omit<ComponentProps<'div'>, 'children'> {
   controlId?: string;
   children?: ReactNode;
   /** Face of the control inside the field: solid, subtle, soft, outline or ghost. An Input, Textarea, Select or NumberField without its own variant takes it; the hint and messages do not change. Unset = each control's own default. */
-  variant?: Variant2 | undefined;
+  variant?: Variant | undefined;
   /** Size of the whole field: the gap and label type (xs and sm use the caption label, md and lg the body label) and the control inside (an Input, Textarea, Select, NumberField... without its own size takes it). Unset = each control keeps its default size. */
   size?: FieldSize | undefined;
 }

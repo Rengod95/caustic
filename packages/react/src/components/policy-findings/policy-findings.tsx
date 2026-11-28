@@ -9,7 +9,7 @@ import {
   policyFindingsSeverityVariants, policyFindingsSummaryVariants, policyFindingsTitleVariants, policyFindingsVariants, type PolicyFindingsVariantProps,
 } from './policy-findings.variants.ts';
 
-const SizeContext = createContext<Size>('md');
+const SizeContext = createContext<Exclude<Size, 'xl'>>('md');
 
 /** The bare column that holds the parts: the root is only layout, so a summary and a list can be placed in it together or each on its own. */
 export type PolicyFindingsProps = ComponentProps<'div'>;
@@ -21,7 +21,7 @@ export interface PolicyFindingsSummaryProps extends Omit<ComponentProps<'div'>, 
 
 export interface PolicyFindingsListProps extends ComponentProps<'ul'> {
   /** Type and block padding of the finding rows: xs, sm, md (default), lg. */
-  size?: Size | undefined;
+  size?: Exclude<Size, 'xl'> | undefined;
   /** PolicyFindingsItem rows: violations first, passes last. */
   children?: ReactNode;
 }

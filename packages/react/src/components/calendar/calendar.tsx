@@ -2,7 +2,7 @@
 import { ChevronDown, ChevronLeft, ChevronRight } from '../../icons/index.ts';
 import { useEffect, useId, useRef, useState, type ComponentProps, type KeyboardEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { Radius, Shadow, Size, Variant } from '../../lib/common-props.ts';
 import {
   addDays, addMonths, daysInMonth, firstOfMonth, formatLongDate, formatMonthTitle, lastOfMonth, monthOf, normalizeRange,
   shiftMonth, todayIso, weekday, weekdayNames, type DateRange, type DateValue,
@@ -19,7 +19,15 @@ import {
 export interface CalendarShortcut { label: string; value: DateValue }
 
 /** Common props: variant, radius and shadow style the panel; size sets the day cells. */
-export interface CalendarProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, Pick<CommonProps, 'variant' | 'radius' | 'shadow' | 'size'> {
+export interface CalendarProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
+  /** The panel: solid (default) = thick glass; soft = the muted fill; outline = a 1px border; ghost = no panel (inline in a host surface). */
+  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Corner of the panel. Unset keeps md. */
+  radius?: Radius | undefined;
+  /** Elevation of the panel. Unset keeps lg. */
+  shadow?: Shadow | undefined;
+  /** Day cell size: xs 28, sm 32, md 36 (default), lg 40. */
+  size?: Exclude<Size, 'xl'> | undefined;
   /** One date or a start–end range. */
   mode?: 'single' | 'range';
   /** Controlled selection: an ISO date in single mode, { from, to } in range mode. */

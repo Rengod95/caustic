@@ -3,21 +3,21 @@ import { Check, Copy, RotateCcw } from '../../icons/index.ts';
 import { useEffect, useState, type ComponentProps, type ReactNode } from 'react';
 import { DotOrb } from '../../icons/dot-orb.tsx';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Size2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { messageActionsVariants, messageBodyVariants, messageOrbVariants, messageVariants } from './message.variants.ts';
 
 /** Message steps sm, md (default) and lg. */
-type MessageSize = Extract<Size2, 'sm' | 'md' | 'lg'>;
+type MessageSize = Extract<Size, 'sm' | 'md' | 'lg'>;
 
 /** The four looks of a bubble. */
-type MessageVariant = Extract<Variant2, 'solid' | 'soft' | 'outline' | 'subtle'>;
+type MessageVariant = Extract<Variant, 'solid' | 'soft' | 'outline' | 'subtle'>;
 
 export interface MessageProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** Look of the bubble: solid, soft (default), outline or subtle (soft plus a border edge). */
   variant?: MessageVariant;
   /** Corner radius of the bubble. Default md. */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Type and inset of the bubble. */
   size?: MessageSize;
   /** The message is still being written this message: aria-busy while true, and the mark moves. */

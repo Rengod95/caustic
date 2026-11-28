@@ -1,15 +1,16 @@
 import { cva } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 // Common props (lib/common-props.ts). Each axis' default is the group's own look and adds no class:
 //   variant  the track: soft = the own neutral.track; solid = an opaque surface (surface.base); outline = a 1px border,
 //            no fill; ghost = no track.
-//   radius   the track (lg); size steps the items that set no size of their own (IconButton / Button
-//            xs 24 · sm 28 · md 32 · lg 40) and the separator. The track padding is fixed (2px).
+//   radius   the track (md, the own look); size steps the items that set no size of their own (IconButton / Button
+//            xs 24, sm 28, md 32, lg 40) and the separator. The track padding is fixed (2px).
 // A ghost item hovers as a raised shape lifted off the track (control.raised + the control edge; owner 2026-10-27, B,
 // from align-bar): neutral.hover sits too close to the track fill to read.
 export const buttonGroupVariants = cva(
   [
-    'inline-flex items-stretch gap-px rounded-md bg-fill-pressed p-2 font-ui',
+    'inline-flex items-stretch gap-px bg-fill-pressed p-2 font-ui',
     // Items nest in the track: md = the track radius minus its padding (Buttons alone are one step rounder).
     '*:data-[slot=button-group-item]:rounded-sm',
     '*:data-[variant=ghost]:hover:bg-surface-raised *:data-[variant=ghost]:hover:text-text',
@@ -23,12 +24,9 @@ export const buttonGroupVariants = cva(
         outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
         ghost: 'bg-transparent shadow-none',
       },
-      radius: {
-        none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: '',
-        xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
-      },
+      radius: radiusClass,
     },
-    defaultVariants: { variant: 'soft', radius: 'lg' },
+    defaultVariants: { variant: 'soft', radius: 'md' },
   },
 );
 

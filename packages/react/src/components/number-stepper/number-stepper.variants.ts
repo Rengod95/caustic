@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { fieldDisabledClass, fieldFaceVarClass, fieldHeightClass, fieldInvalidClass } from '../../lib/field-face.ts';
 
 // The form quantity field (− value +).
 // The field family (stepper, tag-input, textarea): variant picks the face, and the --field-* slots hold its edge and fill.
@@ -13,19 +14,19 @@ export const numberStepperVariants = cva(
     'inline-flex items-stretch overflow-hidden rounded-md text-body transition-control',
     '[--field-edge:var(--cs-color-border)] [--field-fill:var(--cs-color-fill-pressed)] [--field-raised:var(--cs-color-surface-raised)] [--field-raised-edge:var(--cs-color-border)]',
     // The invalid edge is for an enabled field: disabled drops it, so a disabled invalid field shows the disabled edge.
-    'data-[invalid]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]',
-    'data-[disabled]:pointer-events-none data-[disabled]:bg-surface-muted data-[disabled]:text-text-disabled data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+    fieldInvalidClass,
+    fieldDisabledClass,
   ],
   {
     variants: {
       variant: {
-        outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--field-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--field-edge),var(--cs-focus)]',
+        outline: fieldFaceVarClass.outline,
         subtle: 'bg-(--field-fill) shadow-[inset_0_0_0_1px_var(--field-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--field-edge),var(--cs-focus)]',
-        soft: 'bg-(--field-fill) focus-within:shadow-focus',
+        soft: fieldFaceVarClass.soft,
         solid: 'bg-(--field-raised) shadow-[inset_0_0_0_1px_var(--field-raised-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--field-raised-edge),var(--cs-focus)]',
-        ghost: 'bg-transparent focus-within:shadow-focus',
+        ghost: fieldFaceVarClass.ghost,
       },
-      size: { xs: 'h-field-xs', sm: 'h-field-sm', md: 'h-field-md', lg: 'h-field-lg' },
+      size: fieldHeightClass,
     },
     // No variant default here: unset is outline, resolved in number-stepper.tsx (NumberField's default is soft).
     defaultVariants: { size: 'md' },

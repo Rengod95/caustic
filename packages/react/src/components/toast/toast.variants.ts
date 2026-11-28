@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
-import { subtleEdgeClass, type Tone2 } from '../../lib/common-props.ts';
+import { radiusClass, shadowClass, subtleEdgeClass, type Tone } from '../../lib/common-props.ts';
 
-// Toast on foundation 2.0 (FOUNDATION 깊이, D8). A toast floats, so it takes one height shadow and no edge: an opaque
+// Toast on foundation 2.0 (FOUNDATION elevation, D8). A toast floats, so it takes one height shadow and no edge: an opaque
 // surface-raised panel (shadow-md by default, shadow-lg for a larger one). tone colours only the status glyph, in the
 // status -text token; neutral is plain text with no glyph. The one surface has no tone fill.
 // Enter (gentle, ease-out) rises 8px in from the starting style; exit (swift, shorter) drops 4px when Toaster sets
@@ -28,8 +28,8 @@ export const toastVariants = cva(
         md: 'min-h-48 gap-8 py-8 ps-12 text-body',
         lg: 'min-h-64 gap-10 py-10 ps-14 text-body font-medium',
       },
-      radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
-      shadow: { none: 'shadow-none', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
+      radius: radiusClass,
+      shadow: shadowClass,
     },
     compoundVariants: [
       { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted' },
@@ -93,4 +93,4 @@ export const toastViewport = cva(
 );
 
 /** Toast tone: the 2.0 status tones (neutral is plain text, no glyph). success is the default. */
-export type ToastTone = Tone2;
+export type ToastTone = Tone;

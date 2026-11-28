@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { radiusClass, shadowFlatClass } from '../../lib/common-props.ts';
 
 // variant, radius and shadow are set on ThemeGallery and reach every card; size steps the grid gap. The check on the
 // checked card and the selection outline are always the ink (selection.fill): the preview is the content and cannot invert.
@@ -32,11 +33,11 @@ export const themeGalleryItemVariants = cva([
       soft: 'bg-bg-sunken shadow-none',
       ghost: 'bg-transparent shadow-none',
     },
-      // The default key keeps the component's own corner and shadow (''); every other key sets that token (the radiusClass / shadowClass names of common-props.ts, written out so Tailwind, which scans ./components only, generates them).
-      radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': '', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-      shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
+    // The card keeps its own md corner and its hairline unless the consumer sets them.
+    radius: radiusClass,
+    shadow: shadowFlatClass,
   },
-  defaultVariants: { variant: 'outline', radius: '2xl', shadow: 'none' },
+  defaultVariants: { variant: 'outline', radius: 'md', shadow: 'none' },
 });
 
 export const themeGalleryPreviewVariants = cva(

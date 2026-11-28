@@ -1,8 +1,9 @@
 import { cva } from 'class-variance-authority';
-import { radius2Class, type Size2 } from '../../lib/common-props.ts';
+import { radiusClass, type Size } from '../../lib/common-props.ts';
+import { fieldHeightClass } from '../../lib/field-face.ts';
 
-/** Field sizes: xs 32 · sm 36 · md 40 · lg 44, the scale of Input and Select. The field family has no xl. */
-export type PickerTriggerSize = Exclude<Size2, 'xl'>;
+/** Field sizes: xs 32, sm 36, md 40, lg 44, the scale of Input and Select. The field family has no xl. */
+export type PickerTriggerSize = Exclude<Size, 'xl'>;
 
 /**
  * The field-looking button that opens a picker. The whole box is the button, and it takes the field family's look: the
@@ -26,10 +27,10 @@ export const pickerTriggerVariants = cva([
     // bare: no face and no edge of its own; a wrapper that brings the field look (Select) takes it.
     variant: { solid: '', outline: '', soft: '', ghost: '', bare: '' },
     size: {
-      xs: 'h-field-xs px-8 text-small font-medium', sm: 'h-field-sm px-10 text-body', md: 'h-field-md px-12 text-body', lg: 'h-field-lg px-14 text-body font-medium',
+      xs: `${fieldHeightClass.xs} px-8 text-small font-medium`, sm: `${fieldHeightClass.sm} px-10 text-body`, md: `${fieldHeightClass.md} px-12 text-body`, lg: `${fieldHeightClass.lg} px-14 text-body font-medium`,
     },
     // After size, so an explicit radius wins over the field corner.
-    radius: radius2Class,
+    radius: radiusClass,
   },
   compoundVariants: [
     // outline and solid: focus and open keep the edge (hover too, when focused or open) and add the ring; the fill stays.

@@ -3,7 +3,7 @@ import * as A from '@radix-ui/react-accordion';
 import { ChevronDown, ChevronRight } from '../../icons/index.ts';
 import { createContext, useContext, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Gap2, Shadow2, Size2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Gap, Shadow, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { Collapse } from '../../lib/motion-presets.tsx';
 import {
@@ -11,15 +11,15 @@ import {
 } from './accordion.variants.ts';
 
 /** flush = hairline rows; separated = one card per item; solid, subtle, soft, outline, ghost = cards in that emphasis. */
-export type AccordionVariant = 'flush' | 'separated' | Variant2;
+export type AccordionVariant = 'flush' | 'separated' | Variant;
 /** Header row sizes: xs 28, sm 32, md 44, lg 48 with larger type. */
-export type AccordionSize = Exclude<Size2, 'xl'>;
+export type AccordionSize = Exclude<Size, 'xl'>;
 
 interface AccordionLook {
   variant: AccordionVariant;
   size?: AccordionSize | undefined;
-  radius?: BlockRadius2 | undefined;
-  shadow?: Shadow2 | undefined;
+  radius?: BlockRadius | undefined;
+  shadow?: Shadow | undefined;
   /** Open item values. The accordion keeps them (controlled or not) so each item and body knows its own state. */
   open: string[];
 }
@@ -37,13 +37,13 @@ export interface AccordionProps extends Omit<ComponentProps<'div'>, 'defaultValu
   /** flush = hairline rows (default); separated = one card per item; solid, subtle, soft, outline, ghost = cards in that emphasis. */
   variant?: AccordionVariant;
   /** Item corner radius. Unset: none on flush rows, md on cards. */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Item elevation. Unset keeps none. */
-  shadow?: Shadow2;
+  shadow?: Shadow;
   /** Header row height and type: xs 28, sm 32, md 44 (default), lg 48 with larger type. */
   size?: AccordionSize;
   /** Space between the items: auto (8 on cards, none on flush rows) or a gap token. */
-  gap?: Gap2;
+  gap?: Gap;
   /** single keeps at most one item open; multiple allows any number. */
   type?: 'single' | 'multiple';
   /** Controlled open item value(s): string for single, string[] for multiple. */

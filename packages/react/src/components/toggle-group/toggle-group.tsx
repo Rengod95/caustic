@@ -2,7 +2,7 @@
 import * as G from '@radix-ui/react-toggle-group';
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Size2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useIndicator } from '../../hooks/use-indicator.ts';
@@ -10,9 +10,9 @@ import { Tooltip } from '../tooltip/tooltip.tsx';
 import { toggleGroupItem, toggleGroupThumb, toggleGroupVariants } from './toggle-group.variants.ts';
 
 /** The track variants: the 2.0 emphasis values the track draws (subtle is not a track). */
-type ToggleVariant = Exclude<Variant2, 'subtle'>;
+type ToggleVariant = Exclude<Variant, 'subtle'>;
 /** Control heights of the items: 2.0 sizes without xl. */
-export type ToggleGroupSize = Exclude<Size2, 'xl'>;
+export type ToggleGroupSize = Exclude<Size, 'xl'>;
 
 const ItemCtx = createContext<{ size?: ToggleGroupSize | undefined; current?: string | string[] | undefined }>({});
 
@@ -27,7 +27,7 @@ type Common = Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'dir'> &
   /** Track: soft (default, inset fill with a hairline), outline, solid or ghost. */
   variant?: ToggleVariant | undefined;
   /** Track corner. Default: the component's own corner. */
-  radius?: BlockRadius2 | undefined;
+  radius?: BlockRadius | undefined;
   /** Control height of the items: xs, sm, md (default) or lg. */
   size?: ToggleGroupSize | undefined;
 };

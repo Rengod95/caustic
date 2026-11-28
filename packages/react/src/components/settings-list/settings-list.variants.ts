@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { gap2Class, subtleEdgeClass, type BlockRadius2 } from '../../lib/common-props.ts';
+import { gapClass, radiusClass, sizeNoneClass, subtleEdgeClass } from '../../lib/common-props.ts';
 
 // Settings list. A section is a header over a surface; the surface holds rows (label on the left, control on the right)
 // and notes. Axes on the list:
@@ -20,11 +20,6 @@ export type SettingsNoteStatus = 'neutral' | 'success' | 'warning' | 'danger' | 
 /** The fill-hover overlay as a background image (card.variants.ts OVERLAY_HOVER): the surface colour stays under it. */
 const OVERLAY_HOVER = 'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]';
 const OVERLAY_FOCUS = 'focus-within:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]';
-
-/** The radius of a block (BlockRadius2). Containers take no full corner. */
-const blockRadiusClass: Record<BlockRadius2, string> = {
-  none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl',
-};
 
 /** Root of a section: the header and the surface, separated by 8. The page sets the space between sections (gap), not a margin. */
 export const settingsListSectionVariants = cva('grid min-w-0 gap-8 font-ui text-text');
@@ -55,9 +50,9 @@ export const settingsListSurfaceVariants = cva('grid min-w-0 w-full overflow-hid
       outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
       ghost: 'bg-transparent',
     },
-    radius: blockRadiusClass,
-    gap: gap2Class,
-    size: { xs: '', sm: '', md: '', lg: '' },
+    radius: radiusClass,
+    gap: gapClass,
+    size: sizeNoneClass,
   },
   compoundVariants: [
     // gap: auto keeps the rows flush and divides them with the hairline; a token replaces the dividers with space

@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { radiusClass, sizeNoneClass } from '../../lib/common-props.ts';
 
 /**
  * Measuring strip: thick-material fill over the canvas, a hairline on the inner edge and drawn ticks (5px every 10,
@@ -16,8 +17,8 @@ export const canvasRulerVariants = cva(
           'top-control-xs bottom-0 left-0 z-10 w-control-xs border-r border-border bg-no-repeat [background-image:repeating-linear-gradient(180deg,var(--cs-color-border-strong)_0_1px,transparent_1px_calc(var(--spacing)*10)),repeating-linear-gradient(180deg,var(--cs-color-text-tertiary)_0_1px,transparent_1px_calc(var(--spacing)*100))] [background-position:100%_0,100%_0] [background-size:5px_100%,9px_100%]',
         corner: 'top-0 left-0 z-20 size-control-xs border-r border-b border-border',
       },
-      radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-      size: { xs: '', sm: '', md: '', lg: '' },
+      radius: radiusClass,
+      size: sizeNoneClass,
     },
     compoundVariants: [
       { orientation: 'horizontal', size: 'xs', class: 'left-16 h-16' },

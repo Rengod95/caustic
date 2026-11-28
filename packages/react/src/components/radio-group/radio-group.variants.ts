@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { gap2Class } from '../../lib/common-props.ts';
+import { gapClass } from '../../lib/common-props.ts';
 
 // The checked circle carries the emphasis, and its "on" colour is ink: the
 // neutral tone is surface-inverse with text-inverse as the dot. Status tones take only their own colours. Common props,
@@ -18,7 +18,7 @@ export const radioGroupVariants = cva('flex', {
     orientation: { horizontal: 'flex-row flex-wrap items-center', vertical: 'flex-col' },
     size: { xs: '', sm: '', md: '', lg: '' },
     // Space between items. auto keeps the gap of the size and orientation below.
-    gap: gap2Class,
+    gap: gapClass,
   },
   compoundVariants: [
     { gap: 'auto', orientation: 'horizontal', size: 'xs', className: 'gap-8' },

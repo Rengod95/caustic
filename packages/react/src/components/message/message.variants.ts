@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { subtleEdgeClass } from '../../lib/common-props.ts';
+import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 
 // One turn: a single bubble. There is no author or colour style: who is speaking is the parent's business (alignment, a name row),
 // not a style of the bubble. variant is the look: soft (default) = fill-pressed face, no edge; subtle = soft plus
@@ -13,9 +13,7 @@ export const messageVariants = cva('grid animate-rise gap-8', {
       subtle: `bg-fill-pressed text-text ${subtleEdgeClass.neutral}`,
       outline: 'bg-transparent text-text shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]',
     },
-    radius: {
-      none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl',
-    },
+    radius: radiusClass,
     size: {
       sm: 'px-10 py-6 text-body',
       md: 'px-12 py-8 text-body',

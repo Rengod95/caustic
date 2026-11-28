@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { subtleEdgeClass } from '../../lib/common-props.ts';
+import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 
 /** Outer wrapper: stacks an outside heading, lists and a footer note. */
 export const listGroupVariants = cva('grid w-full gap-6');
@@ -42,7 +42,7 @@ export const listVariants = cva(
         outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)] [--list-edge:transparent]',
         ghost: 'bg-transparent shadow-none [--list-edge:transparent]',
       },
-      radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
+      radius: radiusClass,
     },
     defaultVariants: { variant: 'grouped', radius: 'md' },
   },

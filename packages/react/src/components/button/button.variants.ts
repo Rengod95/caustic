@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { subtleEdgeClass } from '../../lib/common-props.ts';
+import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 
 // Emphasis is ink, so neutral solid (surface-inverse, text-inverse) is the primary
 // button. Hover and pressed are a translucent overlay (fill-hover, fill-pressed) over the face, never a separate colour:
@@ -74,10 +74,10 @@ export const buttonVariants = cva(
   },
 );
 
-/** Radius (2.0 names), applied after the button classes so an explicit value wins. No default: unset keeps the size radius. */
+/** Radius token, applied after the button classes so an explicit value wins. No default: unset keeps the size radius. */
 export const buttonFrameVariants = cva('', {
   variants: {
-    radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
+    radius: radiusClass,
   },
 });
 

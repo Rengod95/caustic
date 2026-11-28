@@ -8,9 +8,9 @@ type First = Pick<Partial<TimelineItemProps>, 'selected' | 'running'>;
 /** Checkpoints (was CheckpointTimeline): node layout. The first entry runs unless a case says otherwise. */
 const checkpoints = ({ selected, running = true }: First = {}) => (
   <>
-    <TimelineItem selected={selected} running={running} title="Caustic · spacing and radius" detail="6 tokens · 3 layers" time="now" />
-    <TimelineItem selected title="Mina · Pro card copy" detail="2 layers" time="2m" />
-    <TimelineItem title="Caustic · contrast fixes" detail="2 tokens" time="14m" />
+    <TimelineItem selected={selected} running={running} title="Caustic: spacing and radius" detail="6 tokens, 3 layers" time="now" />
+    <TimelineItem selected title="Mina: Pro card copy" detail="2 layers" time="2m" />
+    <TimelineItem title="Caustic: contrast fixes" detail="2 tokens" time="14m" />
     <TimelineItem title="Published v2.3" detail="orbit-pay.caustic.app" time="1h" />
   </>
 );
@@ -18,9 +18,9 @@ const checkpoints = ({ selected, running = true }: First = {}) => (
 /** Revisions (was RevisionHistory): single choice. */
 const Revisions = ({ selected, running, ...props }: Partial<TimelineProps> & First) => (
   <Timeline aria-label="Revisions" selectionMode="single" defaultValue="pro-card-copy" {...props}>
-    <TimelineItem itemId="spacing-radius" selected={selected} running={running} title="Caustic · spacing and radius" detail="6 tokens · 3 layers" time="2:41" />
-    <TimelineItem itemId="pro-card-copy" title="Mina · Pro card copy" detail="2 layers" time="2:36" />
-    <TimelineItem itemId="contrast-fixes" title="Caustic · contrast fixes" detail="2 tokens" time="2:12" />
+    <TimelineItem itemId="spacing-radius" selected={selected} running={running} title="Caustic: spacing and radius" detail="6 tokens, 3 layers" time="2:41" />
+    <TimelineItem itemId="pro-card-copy" title="Mina: Pro card copy" detail="2 layers" time="2:36" />
+    <TimelineItem itemId="contrast-fixes" title="Caustic: contrast fixes" detail="2 tokens" time="2:12" />
     <TimelineItem itemId="v2-3" title="Published v2.3" detail="orbit-pay.caustic.app" time="1:20" />
     <TimelineItem itemId="figma-import" title="Imported from Figma" detail="14 frames" time="Mon" />
   </Timeline>

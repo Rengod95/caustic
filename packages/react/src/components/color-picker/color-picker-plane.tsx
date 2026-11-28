@@ -1,7 +1,7 @@
 'use client';
 import { useRef, type ComponentProps, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { radiusClass, type CommonProps } from '../../lib/common-props.ts';
+import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { clamp, round } from '../../lib/color-math.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { colorPickerPlaneThumbVariants, colorPickerPlaneVariants } from './color-picker-plane.variants.ts';
@@ -10,9 +10,15 @@ export interface PlaneValue { s: number; v: number }
 
 /**
  * Common props this part supports (lib/common-props.ts): variant = the frame (default outline: 1px inset edge), size = the
- * thumb (xs 12, sm 14, md 16, lg 20; the plane stays 150 high), radius = corners (default xl).
+ * thumb (xs 12, sm 14, md 16, lg 20; the plane stays 150 high), radius = corners (default md).
  */
-export interface ColorPickerPlaneProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
+export interface ColorPickerPlaneProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
+  /** Frame around the paint: outline (default, a 1px inset edge), solid (2px edge), soft (3px mat) or ghost (none). */
+  variant?: Exclude<Variant, 'subtle'>;
+  /** Corner radius, by radius token (default md). */
+  radius?: Radius;
+  /** Thumb size: xs, sm, md (default) or lg. */
+  size?: Exclude<Size, 'xl'>;
   /** aria-label of the thumb ("Saturation and brightness"). Required; no built-in default. */
   label: string;
   /** aria-valuetext from the rounded percentages. Without it the thumb has no aria-valuetext. */
@@ -89,7 +95,7 @@ export function ColorPickerPlane({ label, valueText, value, defaultValue = { s: 
     <div
       data-slot="color-picker-plane" data-disabled={disabled || undefined}
       onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
-      className={cn(colorPickerPlaneVariants({ frame: variant }), radius && radius !== 'xl' && radiusClass[radius], className)}
+      className={cn(colorPickerPlaneVariants({ frame: variant, radius }), className)}
       style={vars} {...props}
     >
       <span

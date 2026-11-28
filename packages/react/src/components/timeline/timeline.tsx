@@ -3,7 +3,7 @@ import { Check } from '../../icons/index.ts';
 import { createContext, useContext, useEffect, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { DotOrb, type DotOrbSize, type DotOrbTone } from '../../icons/dot-orb.tsx';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Gap2, Size2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Gap, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
 import {
@@ -15,10 +15,10 @@ import {
 } from './timeline.variants.ts';
 
 /** The timeline sizes: the four steps of the timeline scale (xl is not drawn). */
-type TimelineSize = Exclude<Size2, 'xl'>;
+type TimelineSize = Exclude<Size, 'xl'>;
 
 /** The space between entries in px, by gap token. */
-const GAP_PX: Record<Exclude<Gap2, 'auto'>, number> = { none: 0, xs: 4, sm: 8, md: 12, lg: 16, xl: 24 };
+const GAP_PX: Record<Exclude<Gap, 'auto'>, number> = { none: 0, xs: 4, sm: 8, md: 12, lg: 16, xl: 24 };
 /** The unset itemGap of each layout, by size: node entries and feed entries step with the size; rows keep a 2px gap. */
 const NODE_GAP: Record<TimelineSize, number> = { xs: 10, sm: 12, md: 14, lg: 16 };
 const MARKER_GAP: Record<TimelineSize, number> = { xs: 12, sm: 14, md: 16, lg: 20 };
@@ -26,8 +26,8 @@ const ROW_GAP = 2;
 const gapVar = (px: number): CSSProperties => ({ '--timeline-gap': `${px}px` } as CSSProperties);
 
 interface Ctx {
-  itemGap?: Gap2 | undefined;
-  variant?: Variant2 | undefined;
+  itemGap?: Gap | undefined;
+  variant?: Variant | undefined;
   size?: TimelineSize | undefined;
   single: boolean;
   value: string;
@@ -48,11 +48,11 @@ export interface TimelineProps extends Omit<ComponentProps<'div'>, 'defaultValue
   /** A different entry is chosen (selectionMode="single"). */
   onValueChange?: (id: string) => void;
   /** Emphasis of the selected mark, the same look in every layout: solid, subtle, soft, outline or ghost. In selectionMode="single" it is the look of the chosen row. */
-  variant?: Variant2;
+  variant?: Variant;
   /** Corner radius of the frame. Unset there is no frame: the spine is the structure. */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Space between entries: a gap token (none 0, xs 4, sm 8, md 12, lg 16, xl 24). auto (default) follows the layout and size. The spine bridges it. */
-  itemGap?: Gap2;
+  itemGap?: Gap;
   /** Size of every entry. */
   size?: TimelineSize;
 }
@@ -105,7 +105,7 @@ export interface TimelineItemProps extends Omit<ComponentProps<'li'>, 'title'> {
   marker?: ReactNode;
   /** Glyph for an icon disc in the marker column (system events); use instead of marker. */
   icon?: ReactNode;
-  /** Title ("Caustic · spacing and radius"). */
+  /** Title, for example "Caustic: spacing and radius". */
   title?: ReactNode;
   /** One-line summary. */
   detail?: ReactNode;

@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 // --stroke-ink is the ink of the dash preview and the side-width box (text tertiary).
 // variant is the section container: ghost = none (the specimen, the inspector panel draws it); soft = neutral.well fill;
@@ -15,8 +16,7 @@ export const strokeEditorVariants = cva('flex min-w-0 flex-col gap-12 font-ui [-
       solid: 'bg-surface-raised p-12',
     },
     size: { xs: 'gap-8', sm: 'gap-10', md: '', lg: 'gap-16' },
-      // The default key keeps the component's own corner (''); every other key sets that token (the radiusClass names of common-props.ts, written out so Tailwind, which scans ./components only, generates them).
-      radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
+    radius: radiusClass,
   },
   defaultVariants: { variant: 'ghost', size: 'md', radius: 'none' },
 });

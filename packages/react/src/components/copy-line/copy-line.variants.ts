@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { radius2Class, subtleEdgeClass, type BlockRadius2, type Variant2 } from '../../lib/common-props.ts';
+import { blockRadiusClass, radiusClass, subtleEdgeClass, type BlockRadius, type Variant } from '../../lib/common-props.ts';
 
 // The copy well is a single piece of sunken or surface fill with mono text and a copy IconButton xs
 // (24px) at the end. CopyLine is one line (field family heights 32, 36, 40 and 44); CodeBlock is several lines in the same
@@ -8,10 +8,10 @@ import { radius2Class, subtleEdgeClass, type BlockRadius2, type Variant2 } from 
 //   soft     the sunken well (bg-sunken), no edge; the default
 //   outline  the surface with a 1px inside border
 //   ghost    no face and no edge
-// radius: CopyLine takes Radius2 (a single piece, so full is a pill); CodeBlock takes the block set.
+// radius: CopyLine takes Radius (a single piece, so full is a pill); CodeBlock takes the block set.
 
 /** The well emphasis. solid is left out: an ink well would hide the mono text. */
-export type CopyLineVariant = Exclude<Variant2, 'solid'>;
+export type CopyLineVariant = Exclude<Variant, 'solid'>;
 
 /** The well face per variant. subtle and outline add the neutral edge below. */
 const wellFace: Record<CopyLineVariant, string> = {
@@ -19,11 +19,6 @@ const wellFace: Record<CopyLineVariant, string> = {
   soft: 'bg-bg-sunken',
   outline: 'bg-surface',
   ghost: 'bg-transparent',
-};
-
-/** The radius of a CodeBlock well (no full corner: a block). */
-const blockRadiusClass: Record<BlockRadius2, string> = {
-  none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl',
 };
 
 /** CopyLine well: min height by field size, 12 inline padding at the start and at the end (the copy button sits inside). */
@@ -36,7 +31,7 @@ export const copyLineVariants = cva('flex min-w-0 items-center gap-8 font-ui tex
       lg: 'min-h-field-lg ps-12 pe-12',
     },
     variant: wellFace,
-    radius: radius2Class,
+    radius: radiusClass,
   },
   compoundVariants: [
     { variant: ['subtle', 'outline'], className: subtleEdgeClass.neutral },

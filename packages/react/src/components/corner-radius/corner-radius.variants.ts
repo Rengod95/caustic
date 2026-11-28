@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 
 // Disabled is a colour, not opacity: the fields draw their own disabled colours; the corner glyphs take disabled text.
-// size steps the stack gap (8 · 12 · 14 · 16); the fields keep their own control size. The part has one design: no tone,
+// size steps the stack gap (8, 12, 14 and 16 px); the fields keep their own control size. The part has one design: no tone,
 // variant, radius or shadow (the preview shape is the one ink outline).
 export const cornerRadiusVariants = cva('group/corner-radius grid gap-14 font-ui', {
   variants: { size: { xs: 'gap-8', sm: 'gap-12', md: '', lg: 'gap-16' } },

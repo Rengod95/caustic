@@ -1,8 +1,8 @@
 import { cva } from 'class-variance-authority';
-import { subtleEdgeClass } from '../../lib/common-props.ts';
+import { fieldFaceClass, fieldHeightClass, fieldInvalidClass, fieldPadXClass } from '../../lib/field-face.ts';
 
 /**
- * The field family: the box is 32 · 36 · 40 · 44 (xs · sm · md · lg), md by default. The field
+ * The field family: the box is 32, 36, 40, 44 (xs, sm, md, lg), md by default. The field
  * takes that height, and the corner is md (the field corner, as Input). The stepper (NumberStepper) is its own component on the same family.
  *
  * Emphasis (variant), as Input:
@@ -33,7 +33,7 @@ const fieldType = {
 export const numberFieldVariants = cva([
   'relative flex min-w-0 items-center gap-6 rounded-md transition-control',
   hoverOverlay,
-  'data-[invalid]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]',
+  fieldInvalidClass,
   'data-[locked]:pointer-events-none data-[locked]:bg-bg-sunken data-[scrubbing]:bg-[image:linear-gradient(var(--cs-color-fill-pressed),var(--cs-color-fill-pressed))]',
   'data-[disabled]:pointer-events-none data-[disabled]:bg-surface-muted data-[disabled]:text-text-disabled',
 ], {
@@ -41,15 +41,15 @@ export const numberFieldVariants = cva([
     // The faces are the Input's (round 4): solid surface-raised, subtle and soft surface-muted, outline surface.
     // solid, subtle and outline keep their border edge under focus and add the ring.
     variant: {
-      solid: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]',
-      subtle: `bg-surface-muted focus-within:shadow-focus ${subtleEdgeClass.neutral}`,
-      soft: 'bg-surface-muted focus-within:shadow-focus',
-      outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]',
-      ghost: 'bg-transparent focus-within:shadow-focus',
+      solid: fieldFaceClass.solid,
+      subtle: fieldFaceClass.subtle,
+      soft: fieldFaceClass.soft,
+      outline: fieldFaceClass.outline,
+      ghost: fieldFaceClass.ghost,
     },
     // The horizontal inset is the Input's at each size (10 / 10 / 12 / 14), on the box, so the label, prefix, value and suffix
     // sit inside it; the control keeps the same 2px as Input; the label and the affixes carry none.
-    size: { xs: 'h-field-xs px-10', sm: 'h-field-sm px-10', md: 'h-field-md px-12', lg: 'h-field-lg px-14' },
+    size: { xs: `${fieldHeightClass.xs} ${fieldPadXClass.xs}`, sm: `${fieldHeightClass.sm} ${fieldPadXClass.sm}`, md: `${fieldHeightClass.md} ${fieldPadXClass.md}`, lg: `${fieldHeightClass.lg} ${fieldPadXClass.lg}` },
   },
   defaultVariants: { variant: 'soft', size: 'md' },
 });

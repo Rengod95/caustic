@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { sizeNoneClass } from '../../lib/common-props.ts';
 
 // A layout primitive: it always stretches to its container (horizontal = the full width, vertical = the full height of the
 // flex or grid row it sits in). The look axes are only the line strength and thickness; there is no tone, radius or shadow.
@@ -18,7 +19,7 @@ export const separatorVariants = cva('shrink-0', {
       false: '',
     },
     variant: { solid: '', soft: '', outline: '' },
-    size: { xs: '', sm: '', md: '', lg: '' },
+    size: sizeNoneClass,
     spacing: { none: '', xs: '', sm: '', md: '', lg: '', xl: '' },
   },
   compoundVariants: [

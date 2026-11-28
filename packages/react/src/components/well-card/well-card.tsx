@@ -1,15 +1,15 @@
 import type { ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Shadow2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow } from '../../lib/common-props.ts';
 import { wellCardFooterVariants, wellCardHeaderVariants, wellCardPanelVariants, wellCardVariants, type WellCardSize, type WellCardVariant } from './well-card.variants.ts';
 
 export interface WellCardProps extends ComponentProps<'div'> {
   /** The two surfaces: surface (default, the shell is the surface and the panel sunken), soft (the shell sunken and the panel the surface) or outline (an edge on the shell, the panel sunken). */
   variant?: WellCardVariant;
   /** Corner radius of the shell: none, xs, sm, md (default), lg or xl. The panel radius follows it (shell radius less the bezel). */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Elevation: none (default, the shell keeps its line), sm, md or lg. */
-  shadow?: Shadow2;
+  shadow?: Shadow;
   /** Bezel, paddings and type together: xs, sm, md (default), lg. */
   size?: WellCardSize;
 }

@@ -1,13 +1,13 @@
 'use client';
 import type { ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Tone2 } from '../../lib/common-props.ts';
+import type { Tone } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { switchThumb, switchVariants } from './switch.variants.ts';
 
 export interface SwitchProps extends Omit<ComponentProps<'button'>, 'onChange' | 'value' | 'defaultValue'> {
   /** Colour of the on state. neutral is ink, the default; the status tones colour the on state only. */
-  tone?: Tone2;
+  tone?: Tone;
   /** Look of the track: solid (default), subtle (a darker bordered off track, a tone wash when on) or outline. */
   variant?: 'solid' | 'subtle' | 'outline';
   /** Track size: xs and sm take the small track, md (default) and lg the medium one. */

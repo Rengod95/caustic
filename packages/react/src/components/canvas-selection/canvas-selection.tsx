@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentProps, CSSProperties, PointerEvent, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps, Radius } from '../../lib/common-props.ts';
+import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { overlayRectStyle, type OverlayRect } from '../../lib/overlay-rect.ts';
 import {
   canvasSelectionHandlePosition, canvasSelectionHandleVariants, canvasSelectionLabelVariants, canvasSelectionRotateVariants, canvasSelectionVariants,
@@ -14,7 +14,7 @@ export type CanvasSelectionMode = 'select' | 'hover' | 'marquee' | 'draw';
 const ALL: CanvasSelectionHandle[] = ['tl', 'tm', 'tr', 'ml', 'mr', 'bl', 'bm', 'br'];
 const CORNERS: CanvasSelectionHandle[] = ['tl', 'tr', 'bl', 'br'];
 
-export interface CanvasSelectionProps extends Omit<ComponentProps<'div'>, 'children'>, Omit<CommonProps, 'radius' | 'tone' | 'shadow'> {
+export interface CanvasSelectionProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** select = outline, handles, label; hover = ring only; marquee = dashed selection rectangle; draw = dashed ghost of a shape being created. */
   mode?: CanvasSelectionMode;
   /** Which resize handles (select only): all eight, the four corners, or none (a locked object). */
@@ -25,8 +25,12 @@ export interface CanvasSelectionProps extends Omit<ComponentProps<'div'>, 'child
   label?: ReactNode;
   /** A custom label part (a CanvasSelectionLabel with its own variant), drawn in place of the label chip. */
   children?: ReactNode;
+  /** Emphasis of the box: outline (select and hover, default), soft (marquee and draw, default), solid (2px line) or ghost (no line). */
+  variant?: Exclude<Variant, 'subtle'>;
+  /** Handle, rotate and chip size: xs, sm, md (default) or lg. */
+  size?: Exclude<Size, 'xl'>;
   /**
-   * Corner radius of the box, by radius token (default 2xs: each mode's own corners, square for marquee).
+   * Corner radius of the box, by radius token (default: each mode's own corners, square for marquee).
    * A number is the deprecated px form: use objectRadius.
    */
   radius?: Radius | number;
@@ -81,7 +85,14 @@ export function CanvasSelection({
   );
 }
 
-export interface CanvasSelectionLabelProps extends ComponentProps<'span'>, Omit<CommonProps, 'tone' | 'shadow'> {}
+export interface CanvasSelectionLabelProps extends ComponentProps<'span'> {
+  /** Chip emphasis: solid (default), soft, outline or ghost. */
+  variant?: Exclude<Variant, 'subtle'>;
+  /** Chip corner radius, by radius token (default full, a pill). */
+  radius?: Radius;
+  /** Chip height and padding: xs, sm, md (default) or lg. */
+  size?: Exclude<Size, 'xl'>;
+}
 
 /**
  * The size chip (formerly CanvasSizeLabel): a pill under the rect reporting its size, e.g. "180 × 44". CanvasSelection

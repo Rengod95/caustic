@@ -1,10 +1,11 @@
 import { cva } from 'class-variance-authority';
+import { sizeNoneClass } from '../../lib/common-props.ts';
 
 /** Vertical stack, 12px gap. size steps the swatch and the readout; variant goes to the space switch (SegmentedControl). */
 export const channelSliderVariants = cva('grid gap-12', {
   variants: {
     variant: { solid: '', soft: '', outline: '', ghost: '' },
-    size: { xs: '', sm: '', md: '', lg: '' },
+    size: sizeNoneClass,
   },
   defaultVariants: { variant: 'solid', size: 'md' },
 });

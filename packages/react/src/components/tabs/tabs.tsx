@@ -2,14 +2,14 @@
 import * as T from '@radix-ui/react-tabs';
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Radius2, Gap2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Radius, Gap } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useIndicator } from '../../hooks/use-indicator.ts';
 import {
   tabsCountVariants, tabsIndicatorVariants, tabsListVariants, tabsThumbVariants, tabsTriggerVariants, tabsRootClass, type TabsSize, type TabsVariant,
 } from './tabs.variants.ts';
 
-interface Ctx { disabled: boolean; gap?: Gap2 | undefined; variant?: TabsVariant | undefined; radius?: Radius2 | undefined; size?: TabsSize | undefined; value?: string | undefined }
+interface Ctx { disabled: boolean; gap?: Gap | undefined; variant?: TabsVariant | undefined; radius?: Radius | undefined; size?: TabsSize | undefined; value?: string | undefined }
 const TabsCtx = createContext<Ctx>({ disabled: false });
 
 /** The snappy duration in ms (--cs-duration-snappy, read from the stylesheet; 210 when none defines it). */
@@ -28,11 +28,11 @@ export interface TabsProps extends Omit<ComponentProps<typeof T.Root>, 'value' |
   /** underline (default): text tabs on a hairline with a 2px bar under the selected one; subtle: the selected pill on a tint with a 1px edge; soft: the selected pill on a tint; ghost: the selected pill with no fill. */
   variant?: TabsVariant;
   /** Pill corner by radius token. Underline tabs draw none. */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Trigger height and type: sm 28, md 34 (default), lg 40. */
   size?: TabsSize;
   /** Space between triggers: auto (underline 20, pills 4) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24. */
-  gap?: Gap2;
+  gap?: Gap;
 }
 
 /** Underlined text tabs (or pill tabs, see variant). Compose with TabsList, TabsTrigger and TabsContent. */

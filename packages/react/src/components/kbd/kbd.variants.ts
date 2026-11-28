@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radius2Class, type Radius2, type Tone2 } from '../../lib/common-props.ts';
+import { radiusClass } from '../../lib/common-props.ts';
 
 // Key cap. A key does not float, so it has no elevation shadow: its depth is the 1px bottom lip.
 //   solid    neutral = ink (surface-inverse, text-inverse); a status tone = its solid fill with its on text
@@ -28,7 +28,7 @@ export const kbdVariants = cva('inline-flex items-center justify-center gap-2 fo
       md: 'h-control-md min-w-control-md px-10 text-body [&_svg]:size-13',
       lg: 'h-control-lg min-w-control-lg px-12 text-prose [&_svg]:size-15',
     },
-    radius: radius2Class,
+    radius: radiusClass,
   },
   compoundVariants: [
     { variant: 'solid', tone: 'success', className: 'bg-success-solid text-success-on' },

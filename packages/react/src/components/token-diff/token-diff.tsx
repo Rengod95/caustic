@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { tokenDiffArrowVariants, tokenDiffFromVariants, tokenDiffKeyVariants, tokenDiffLeaderVariants, tokenDiffToVariants, tokenDiffVariants } from './token-diff.variants.ts';
 
 export interface TokenDiffRow {
@@ -10,7 +10,10 @@ export interface TokenDiffRow {
   to: string;
 }
 
-export interface TokenDiffProps extends Omit<ComponentProps<'div'>, 'children'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
+export interface TokenDiffProps extends Omit<ComponentProps<'div'>, 'children'> {
+  variant?: Exclude<Variant, 'subtle'>;
+  radius?: Radius;
+  size?: Exclude<Size, 'xl'>;
   rows: TokenDiffRow[];
 }
 

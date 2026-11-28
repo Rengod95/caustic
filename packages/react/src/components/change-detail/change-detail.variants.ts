@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 /** The list. variant and size are set here and reach every item (variant: the kind tags; size: type and row height). */
 export const changeDetailVariants = cva('m-0 grid list-none p-0', {
@@ -12,7 +13,7 @@ export const changeDetailVariants = cva('m-0 grid list-none p-0', {
 /** Explicit radius of the list, applied after it so an explicit value wins. */
 export const changeDetailShapeVariants = cva('', {
   variants: {
-    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
+    radius: radiusClass,
   },
   defaultVariants: { radius: 'none' },
 });
@@ -63,8 +64,8 @@ export const changeDetailValuesVariants = cva('col-start-2 flex flex-wrap items-
   defaultVariants: { size: 'md' },
 });
 /** The old value: the danger wash with its edge, status text, struck through. The new value: the success wash with its edge, status text.
- *  Both are raw values, so they take the monospace family. */
-export const changeDetailFromVariants = cva('inline-flex items-center gap-4 rounded-xs bg-danger-wash px-6 py-px font-mono font-medium text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]');
-export const changeDetailToVariants = cva('inline-flex items-center gap-4 rounded-xs bg-success-wash px-6 py-px font-mono font-medium text-success-text no-underline shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]');
+ *  Both are raw values; they inherit the parent family and align digits with tabular-nums. */
+export const changeDetailFromVariants = cva('inline-flex items-center gap-4 rounded-xs bg-danger-wash px-6 py-px tabular-nums font-medium text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]');
+export const changeDetailToVariants = cva('inline-flex items-center gap-4 rounded-xs bg-success-wash px-6 py-px tabular-nums font-medium text-success-text no-underline shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]');
 export const changeDetailArrowVariants = cva('inline-flex size-icon-sm shrink-0 text-text-secondary [&_svg]:size-full');
 export const changeDetailSwatchVariants = cva('size-10 shrink-0 rounded-xs bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]');

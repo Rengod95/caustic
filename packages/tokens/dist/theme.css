@@ -533,6 +533,13 @@
   transition-duration: var(--cs-duration-quick), var(--cs-duration-quick), var(--cs-duration-quick), var(--cs-duration-quick), var(--cs-duration-quick), var(--cs-duration-quick), var(--cs-duration-quick), var(--cs-duration-quick), var(--cs-duration-quick), var(--cs-duration-spring), var(--cs-duration-spring);
   transition-timing-function: var(--cs-ease-out), var(--cs-ease-out), var(--cs-ease-out), var(--cs-ease-out), var(--cs-ease-out), var(--cs-ease-out), var(--cs-ease-out), var(--cs-ease-out), var(--cs-ease-out), var(--cs-ease-spring), var(--cs-ease-spring);
 }
+/* A switch thumb: travel and the press widening take the snappy spring (critically damped, no overshoot); its colour
+   changes on quick/out like every other control colour. */
+@utility transition-thumb {
+  transition-property: translate, width, background-color;
+  transition-duration: var(--cs-duration-snappy), var(--cs-duration-snappy), var(--cs-duration-quick);
+  transition-timing-function: var(--cs-ease-snappy), var(--cs-ease-snappy), var(--cs-ease-out);
+}
 @utility press {
   @media (prefers-reduced-motion: no-preference) {
     :root:not([data-motion="reduce"]) &:active:not(:disabled, [aria-disabled="true"], [data-disabled], :has(:is(button, a, input, [role="button"]):active)) { scale: var(--cs-scale-press); }

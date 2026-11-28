@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { subtleEdgeClass, type BlockRadius2, type Shadow2, type Tone2 } from '../../lib/common-props.ts';
+import { radiusClass, shadowFlatClass, subtleEdgeClass, type Tone } from '../../lib/common-props.ts';
 
 // AgentRequest. One component, four kinds: proposal (a plan not applied yet), review (a floating
 // panel), permission and question (resting cards in the transcript), and the one-line record every kind collapses to once
@@ -7,16 +7,12 @@ import { subtleEdgeClass, type BlockRadius2, type Shadow2, type Tone2 } from '..
 // floating review panel carries a height shadow and no hairline. A status tone colours only the edge, the tile and the
 // soft faces. The working mark is a still DotOrb (in the component).
 
-const RADIUS: Record<BlockRadius2, string> = {
-  none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl',
-};
-const SHADOW: Record<Shadow2, string> = { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' };
 /** The soft face per tone (neutral is the grey face, surface-muted). */
-const SOFT: Record<Tone2, string> = {
+const SOFT: Record<Tone, string> = {
   neutral: 'bg-surface-muted', success: 'bg-success-wash', warning: 'bg-warning-wash', danger: 'bg-danger-wash', info: 'bg-info-wash',
 };
 /** The outline edge per tone: 1px, neutral is border-strong (as the Button outline), a status tone its edge. */
-const OUTLINE: Record<Tone2, string> = {
+const OUTLINE: Record<Tone, string> = {
   neutral: 'inset-ring inset-ring-border-strong', success: subtleEdgeClass.success, warning: subtleEdgeClass.warning,
   danger: subtleEdgeClass.danger, info: subtleEdgeClass.info,
 };
@@ -31,8 +27,8 @@ export const agentRequestProposalVariants = cva('relative block gap-0 overflow-h
   variants: {
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     variant: { solid: 'bg-surface', subtle: '', soft: '', outline: 'bg-transparent', ghost: 'bg-transparent' },
-    radius: RADIUS,
-    shadow: SHADOW,
+    radius: radiusClass,
+    shadow: shadowFlatClass,
     size: { xs: '', sm: '', md: '', lg: '' },
   },
   compoundVariants: [
@@ -70,8 +66,8 @@ export const agentRequestReviewVariants = cva('grid rounded-lg text-text', {
   variants: {
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     variant: { solid: 'bg-surface-raised', subtle: '', soft: '', outline: 'bg-surface-raised', ghost: 'bg-surface-raised' },
-    radius: RADIUS,
-    shadow: SHADOW,
+    radius: radiusClass,
+    shadow: shadowFlatClass,
     size: {
       xs: 'gap-8 p-10', sm: 'gap-10 px-inset-compact-x py-inset-compact-y', md: 'gap-12 px-inset-regular-x py-inset-regular-y', lg: 'gap-16 p-20',
     },
@@ -111,8 +107,8 @@ export const agentRequestCardVariants = cva('grid min-w-0 max-w-full gap-0 text-
     status: { pending: 'bg-surface', answered: 'bg-surface-raised', allowed: 'bg-surface-raised', denied: 'bg-surface-raised' },
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     variant: { solid: '', subtle: '', soft: '', outline: 'bg-transparent', ghost: 'bg-transparent' },
-    radius: RADIUS,
-    shadow: SHADOW,
+    radius: radiusClass,
+    shadow: shadowFlatClass,
     size: { xs: 'gap-6 p-8', sm: 'gap-8 p-10', md: 'gap-10 px-inset-compact-x py-inset-compact-y', lg: 'gap-12 p-16' },
   },
   compoundVariants: [

@@ -1,7 +1,7 @@
 'use client';
 import { createContext, useContext, useEffect, useRef, type ComponentProps, type FocusEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Shadow2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { IconEmphasisProvider } from '../../icons/index.ts';
 import {
@@ -20,11 +20,11 @@ export interface FloatingBarProps extends Omit<ComponentProps<'div'>, 'aria-labe
   /** Item size 34, 30, 28, 24 (lg, md, sm, xs); capsule padding 4 (2 at xs); icon 16, 14, 14, 12. */
   size?: FloatingBarSize | undefined;
   /** solid (default) = raised fill with the height shadow; subtle = soft face with a 1px inside edge; soft = soft face; outline = raised fill with a 1px edge; ghost = transparent, no shadow. */
-  variant?: Variant2 | undefined;
+  variant?: Variant | undefined;
   /** Corner radius of the capsule; the items keep their own corner. Default md, the 14px toolbar corner. */
-  radius?: BlockRadius2 | undefined;
+  radius?: BlockRadius | undefined;
   /** Elevation of the capsule. Default md; a ghost capsule defaults to none. */
-  shadow?: Shadow2 | undefined;
+  shadow?: Shadow | undefined;
   /** Layout axis, arrow-key axis and aria-orientation. */
   orientation?: 'horizontal' | 'vertical' | undefined;
   children: ReactNode;
