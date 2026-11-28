@@ -18,8 +18,7 @@
     "**/coverage/**",
     "packages/gateway/reports/**",
     "packages/gateway/.harness-cache/**",
-    "packages/catalog/dist/**",
-    "packages/spec/src/generated/**"
+    "packages/catalog/dist/**"
   ],
   "rules": {
     "react/react-in-jsx-scope": "off",

@@ -334,7 +334,7 @@ function MaterialsPage() {
       <Section id="blur" title="Blur (retired)">
         <div className="flex flex-wrap gap-6">{Object.entries(T.blur).map(([k, px]) => <Chip key={k}>blur-{k} · {px}px</Chip>)}</div>
         <Bullets items={[
-          'The blur scale is kept only so existing specs resolve. No component uses it.',
+          'The blur scale is kept for compatibility. No component uses it.',
           <>The <Mono>frost</Mono> utility was removed. Controls are solid.</>,
           'One depth cue per surface: a hairline for things that rest, a shadow for things that float. Never both.',
         ]} />

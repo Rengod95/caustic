@@ -20,10 +20,10 @@ module.exports = {
     },
     {
       name: 'react-not-upward',
-      comment: 'react must not import catalog, gateway, cli or spec.',
+      comment: 'react must not import catalog, gateway or cli.',
       severity: 'error',
       from: { path: '^packages/react/', pathNot: '^packages/react/tests/' },
-      to: { path: '^packages/(catalog|gateway|cli|spec)/' },
+      to: { path: '^packages/(catalog|gateway|cli)/' },
     },
     {
       name: 'catalog-reads-react-only-in-build',

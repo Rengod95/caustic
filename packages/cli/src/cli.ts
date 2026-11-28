@@ -31,7 +31,7 @@ const NEXT = [
   ['caustic find "<need>"', 'route a need to fitting components'],
   ['caustic show <id…> --depth api', 'props, variants, events (full: + example code)'],
   ['caustic roles | recipes | tokens', 'the role taxonomy, screen layouts, token utilities'],
-  ['caustic check <files…>', 'check code against the tokens and the component specs'],
+  ['caustic check <files…>', 'check code against the tokens and the component API'],
 ] as const;
 
 const HELP = `caustic: the Caustic component catalog for agents

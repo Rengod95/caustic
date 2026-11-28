@@ -4,7 +4,6 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@caustic/spec": "workspace:*",
     "@caustic/react": "workspace:*",
     "@caustic/tokens": "workspace:*"
   }

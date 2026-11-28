@@ -11,7 +11,7 @@ import { unknownClasses } from '../tw.ts';
 import { colorLanguage } from './color-language.ts';
 
 const LITERAL_COLOR = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb|color-mix)\(/;
-const BASE_IMPORTS = new Set(['react', 'react/jsx-runtime', 'class-variance-authority']);
+const BASE_IMPORTS = new Set(['react', 'react/jsx-runtime', 'class-variance-authority', 'motion/react']);
 const MIDDLE_DOT = '·';
 
 // ── Scope data (principles.json) ─────────────────────────────────────────────────────────────
@@ -140,7 +140,7 @@ function partAttributes(sf: ts.SourceFile, id: string, name: string): { node: ts
 
 /** Imports the static rules allow: local and adapter paths, react and cva, any Radix primitive, and sibling component folders. */
 function importAllowed(m: string, id: string): boolean {
-  if (m.startsWith('./') || m.startsWith('../../lib/') || m.startsWith('../../hooks/') || m.startsWith('../../icons/')) return true;
+  if (m.startsWith('./') || m.startsWith('../../lib/') || m.startsWith('../../hooks/') || m.startsWith('../../icons/') || m.startsWith('../../effects/')) return true;
   if (BASE_IMPORTS.has(m) || m.startsWith('@radix-ui/react-')) return true;
   const sibling = /^\.\.\/([^./][^/]*)\//.exec(m)?.[1];
   if (sibling === undefined || sibling === id || m.includes('.fixture')) return false;
