@@ -47,9 +47,9 @@ export const activityCallVariants = cva('grid grid-cols-[var(--cs-size-check)_1f
     rise: { true: 'animate-rise', false: '' },
     size: ROW_SIZE,
     depth: {
-      1: 'pl-tree-pad-1',
-      2: 'pl-tree-pad-2',
-      3: 'pl-tree-pad-3',
+      1: 'pl-[calc(var(--cs-size-check)+var(--spacing)*6)]',
+      2: 'pl-[calc(var(--cs-size-check)+var(--spacing)*12)]',
+      3: 'pl-[calc(var(--cs-size-check)+var(--spacing)*18)]',
     },
   },
   defaultVariants: { rise: true, size: 'md', depth: 1 },

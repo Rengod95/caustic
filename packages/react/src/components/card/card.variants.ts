@@ -83,9 +83,9 @@ export const cardFooterVariants = cva('flex flex-wrap items-center gap-8', {
       end: 'mt-4 justify-end',
       divided: [
         'mt-8 -mx-[calc(var(--spacing-inset-regular-x)-1px)] -mb-[calc(var(--spacing-inset-regular-y)-1px)] border-t border-border-subtle px-inset-regular-x py-12',
-        'group-data-[size=xs]/card:-mx-card-bleed-xs group-data-[size=xs]/card:-mb-card-bleed-xs group-data-[size=xs]/card:px-8',
+        'group-data-[size=xs]/card:-mx-[calc(var(--spacing)*8-1px)] group-data-[size=xs]/card:-mb-[calc(var(--spacing)*8-1px)] group-data-[size=xs]/card:px-8',
         'group-data-[size=sm]/card:-mx-[calc(var(--spacing-inset-compact-x)-1px)] group-data-[size=sm]/card:-mb-[calc(var(--spacing-inset-compact-y)-1px)] group-data-[size=sm]/card:px-inset-compact-x',
-        'group-data-[size=lg]/card:-mx-card-bleed-lg group-data-[size=lg]/card:-mb-card-bleed-lg group-data-[size=lg]/card:px-20',
+        'group-data-[size=lg]/card:-mx-[calc(var(--spacing)*20-1px)] group-data-[size=lg]/card:-mb-[calc(var(--spacing)*20-1px)] group-data-[size=lg]/card:px-20',
       ],
       block: 'mt-4 [&>*]:flex-1',
     },
