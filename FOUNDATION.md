@@ -1,10 +1,12 @@
-# Caustic 기반 2.0 (초안)
+# Caustic 디자인 언어
 
-Caustic은 데스크톱 에이전트 런타임 Fresnel의 디자인 시스템이다. 2.0은 1.0 기반을 대신한다. 1.0은 유리 재질과 살아 있는 강조 색상을 쓰는 디자인 스튜디오를 전제로 했다. 2.0은 Fresnel이 실제로 그리는 화면에서 출발해 더 작은 체계를 만든다.
+Caustic은 데스크톱 에이전트 런타임 Fresnel의 디자인 시스템이다. 이 문서는 값의 정의(색, 글, 간격, 모서리, 깊이, 모션)와 컴포넌트 prop 규격을 담은 디자인 언어다. 컴포넌트를 둘지 말지, 어떤 축을 가질지는 [PRINCIPLES.md](PRINCIPLES.md)가, 코드를 쓰는 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)가 정한다. 세 문서가 서로 다르면 이 순서로 맞춘다: 토큰(`tokens.mjs`), 이 문서, PRINCIPLES, CONTRIBUTING.
 
-**상태.** 이 문서는 브랜치 `fresnel-ds`의 정책이다. 1단계에서 색과 그림자를 2.0 값으로 바꿨다(`tokens.mjs`의 `primitives`, `semantic`, `legacy`, `elevation`). 1.0 색 이름 198개는 2.0 토큰을 가리키는 별칭으로 남고, 5단계에서 지운다. 2단계에서 간격, 모서리, 글 스타일을 2.0 척도로 바꾸고 컴포넌트와 문서의 클래스 이름을 한꺼번에 옮겼다. Tailwind `--spacing`은 1px이므로 숫자 유틸리티는 곧 px 값이다. 컴포넌트 속성 값(`radius="2xl"` 같은 이름)과 컨트롤·입력 높이 척도는 3단계에서 컴포넌트를 다시 만들 때 바꾼다. 계획과 결정, 옛 이름과 새 이름의 대응은 Fresnel 저장소의 `docs/review/design-system/`에 있다(`base.md`, `caustic-plan.md`, `base-mapping.md`, `shared-components.md`).
+Fresnel이 실제로 그리는 화면에서 출발해 1.0의 유리 재질과 살아 있는 강조 색상을 걷어 내고 더 작은 체계를 만들었다. 1.0 색은 모두 Fresnel 기준 색으로 바뀌었고, Lagoon 강조색과 에이전트 색 스펙트럼도 없다.
 
-**1.0 색은 남기지 않는다.** 1.0의 색은 모두 Fresnel 기준 색으로 바뀐다. Lagoon 강조색과 에이전트 색 스펙트럼도 없앤다.
+**상태.** 색, 그림자, 간격, 모서리, 글 스타일, 모션의 값은 `tokens.mjs`에서 2.0으로 확정되어 있다. 아직 남은 일은 두 가지다. 첫째, 컴포넌트 prop을 이 문서의 규격으로 옮기는 일이다(`tone` 정리, `radius` 어휘 통일, `shadow` 정리, mono 정리). 릴리즈 계획 [PLAN-release.md](PLAN-release.md)의 2, 3단계가 맡는다. 둘째, 오너 결정을 기다리는 항목이다. 이 문서에서 `[결정 필요: <번호>]`로 표시했고, 번호는 PLAN-release.md 3절의 결정 번호다. 계획과 결정, 옛 이름과 새 이름의 대응은 Fresnel 저장소의 `docs/review/design-system/`에 있다(`base.md`, `caustic-plan.md`, `base-mapping.md`, `shared-components.md`).
+
+배포 방식과 CSS 전달 방식(패키지 빌드, 미리 컴파일한 CSS)은 이 문서가 다루지 않는다. `[결정 필요: 1, 2]`
 
 ## 파일
 
@@ -74,7 +76,7 @@ Caustic은 데스크톱 에이전트 런타임 Fresnel의 디자인 시스템이
 - 분류 색은 점, 타일, 칩을 그린다. 분류 점 옆의 이름은 분류 색이 아니라 `text`로 쓴다.
 - 에이전트를 나타내는 색 묶음은 두지 않는다. 에이전트는 아래 "에이전트 효과"의 빛줄기로만 나타낸다.
 
-1.0에서 빠지는 것: `material-*`와 `*-translucent`(반투명 면이 없다), 면마다 둔 `--on-*` 변형 49개(상태 층이 대신한다), `accent-*`·`ink-*`·`selection-*`(강조는 잉크다), Lagoon 강조색, 에이전트 색 스펙트럼, `identity-*`와 `chart-*`(분류 9색이 대신한다), 캔버스와 미디어 묶음(Fresnel에는 디자인 캔버스가 없다). `diff-*`는 success와 danger의 글·바탕 토큰으로 옮긴다.
+1.0에서 빠지는 것: `material-*`와 `*-translucent`(반투명 면이 없다), 면마다 둔 `--on-*` 변형 49개(상태 층이 대신한다), `accent-*`, `ink-*`, `selection-*`(강조는 잉크다), Lagoon 강조색, 에이전트 색 스펙트럼, `identity-*`와 `chart-*`(분류 9색이 대신한다), 캔버스와 미디어 묶음(Fresnel에는 디자인 캔버스가 없다). `diff-*`는 success와 danger의 글과 바탕 토큰으로 옮긴다.
 
 ## 대비
 
@@ -85,7 +87,7 @@ Caustic은 데스크톱 에이전트 런타임 Fresnel의 디자인 시스템이
 | `text`, `text-secondary`를 `bg`, `surface` 위에 | 4.5 : 1 | 빌드 실패 |
 | `-solid` 채움 위의 `-on` 글 | 4.5 : 1 | 빌드 실패 |
 | `text-tertiary`, 상태 `-text`, 분류 `-ink` | 4.5 : 1 권장 | 보고서 경고 |
-| 상태·분류 표지 | 3 : 1 권장 | 보고서 경고 |
+| 상태와 분류 표지 | 3 : 1 권장 | 보고서 경고 |
 | 문법 강조 색 | 4.5 : 1 권장 | 보고서 경고 |
 | `text-disabled` | 기준 없음 | 재지 않는다 |
 
@@ -94,7 +96,7 @@ Caustic은 데스크톱 에이전트 런타임 Fresnel의 디자인 시스템이
 
 ## 글자
 
-**글꼴.** 사람이 읽는 글은 모두 산세리프 하나로 쓴다. Geist가 먼저이고, 한글은 SUIT Variable이 받는다(`@caustic/tokens/fonts.css`에서 직접 싣는다). 코드와 기계 값은 Geist Mono로 쓴다. 1.0의 세리프 에이전트 목소리(Newsreader)는 없앤다. 에이전트 답은 `prose`로 산세리프에서 쓴다.
+**글꼴.** 사람이 읽는 글은 모두 산세리프 하나로 쓴다. Geist가 먼저이고, 한글은 SUIT Variable이 받는다(`@caustic/tokens/fonts.css`에서 직접 싣는다). 코드에만 Geist Mono를 쓴다. 코드가 아닌 숫자, 이름, 값 칸은 부모 글꼴을 따른다(PRINCIPLES 규칙 12). 1.0의 세리프 에이전트 목소리(Newsreader)는 없앤다. 에이전트 답은 `prose`로 산세리프에서 쓴다.
 
 **스타일.** 두 묶음, 열한 개다. 굵기는 400, 500, 600 세 가지다.
 
@@ -139,7 +141,12 @@ Caustic은 데스크톱 에이전트 런타임 Fresnel의 디자인 시스템이
 
 **선 굵기.** 0.5, 1, 1.5, 2px는 선 굵기로만 쓴다(머리카락 선, 안쪽 선, 아이콘 획). 간격으로 쓰지 않는다. 아이콘 획은 1이다.
 
-**모서리.** `radius-xs` 4, `radius-sm` 8, `radius-md` 14, `radius-lg` 20, `radius-xl` 24, `radius-full`. 카드는 `radius-md`를 쓴다.
+**모서리.** 토큰은 일곱 개다: `radius-none` 0, `radius-xs` 4, `radius-sm` 8, `radius-md` 14, `radius-lg` 20, `radius-xl` 24, `radius-full`. 카드는 `radius-md`를 쓴다.
+
+- **목표: 어휘는 하나, 곧 토큰 이름이다.** 컴포넌트의 `radius` prop은 `none`, `xs`, `sm`, `md`, `lg`, `xl`, `full`만 받는다. 새 값은 더하지 않는다.
+- **지금은 어휘가 둘이다.** 1.0 공용 prop(`lib/common-props.ts`의 `RADII`)은 `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl`을 받아 `radiusClass`로 토큰 이름까지 낮춰 그린다(예: `md`는 `rounded-sm`, `4xl`은 `rounded-xl`). 같은 이름이 토큰과 prop에서 다른 크기를 가리킨다. 2.0 공용 집합(`RADII_2`, `radius2Class`)은 이미 토큰 이름과 같다. 아직 `2xs`, `3xl`, `4xl` 같은 1.0 이름을 적은 컴포넌트 파일이 28개 컴포넌트에 남아 있다.
+- **이행.** 컴포넌트마다 `RADII_2`로 옮기고 1.0 이름을 지우는 일은 PLAN-release.md 2, 3단계의 몫이다. 옮길 때 1.0 이름의 실제 크기가 어느 토큰으로 가는지 컴포넌트마다 확인한다. 화면이 바뀌지 않는 것은 4단계 게이트에서 확인한다.
+- `full`은 한 덩어리로 된 단일형 컴포넌트(단추, 아이콘 단추, 배지, 칩, 입력란, 뼈대)만 받는다. 여러 항목을 담는 컨테이너와 복합 컴포넌트는 받지 않는다.
 
 **Squircle(결정 D3).** 모서리 부드러움(corner smoothing)은 핵심 시각 원칙이다.
 - 둥근 요소는 모두 모서리 토큰과 `corner-shape: squircle`로 그린다. 임의 반경은 없고 G2가 막는다.
@@ -164,7 +171,7 @@ Caustic은 데스크톱 에이전트 런타임 Fresnel의 디자인 시스템이
 | `shadow-outline` | 1px 바깥 선(선택) |
 | `shadow-divider` | 머리 띠 아래 선 |
 | `shadow-focus` | 키보드 포커스 |
-| `shadow-sm` | 조금 띄워야 하는 카드 |
+| `shadow-sm` | 조금 띄우는 요소 |
 | `shadow-md` | 메뉴, 팝오버, 떠 있는 막대 |
 | `shadow-lg` | 대화상자, 시트 |
 
@@ -191,7 +198,34 @@ hover, pressed, selected는 아래 면 위에 겹치는 반투명 층(`fill-hove
 
 ## 움직임
 
-1.0과 같다. 길이: quick 120, base 200, gentle 320, slow 480, shimmer 2200(ms). 곡선: standard, out, in, spring(`linear()`), linear. 즉각 반응은 quick과 ease-out, 위치 변화는 spring을 쓴다. `prefers-reduced-motion`이면 반복과 전환을 모두 멈춘다. 1.0의 agent 길이(4800)와 "에이전트 표지만 반복한다"는 규칙은 빛줄기 컴포넌트 안으로 옮긴다.
+값의 원본은 `tokens.mjs`의 `motion`이다. 컴포넌트는 이 토큰만 쓴다.
+
+**길이(ms).** 화면 전환과 반응에 쓰는 여섯 단계와, 반복 움직임에 쓰는 이름이다.
+
+| 토큰 | 값 | 쓰는 곳 |
+|---|---|---|
+| `instant` | 0 | 움직임 없음 |
+| `quick` | 120 | 즉각 반응(호버, 누름), 사라질 때 |
+| `swift` | 180 | 짧은 전환, 작은 요소의 나타남 |
+| `base` | 220 | 보통 전환 |
+| `gentle` | 280 | 넓은 영역이나 큰 요소의 전환 |
+| `slow` | 400 | 가장 느린 전환 |
+| `spin` 700, `indeterminate` 1400, `orb` 1600, `shimmer` 2200, `slide` 2400, `scan` 2600, `agent` 4800 | | 반복 움직임 |
+
+- 사라지는 움직임은 나타나는 움직임의 60% 안팎이다(`swift` 180이면 `quick` 120, `gentle` 280이면 `swift` 180).
+- 1.0의 길이(quick 120, base 200, gentle 320, slow 480)는 쓰지 않는다.
+- `agent` 길이(4800)와 "에이전트 표지만 반복한다"는 규칙은 빛줄기 컴포넌트 안으로 옮긴다.
+
+**곡선.** `standard`(색, 크기, 화면에 남는 변화), `out`(나타남), `in-out`(화면 안에서의 이동), `drawer`(시트와 옆 패널), `in`(사라짐), `linear`. 스프링은 `ease-spring`과 `duration-spring`을 짝으로 쓴다.
+
+**스프링.** 위치, 크기, 배율을 움직일 때 쓰고 색과 불투명도는 곡선을 쓴다. 질량은 1이고 감쇠비 ζ는 1이다. 곧 임계 감쇠이고 넘치지 않는다. `snappy`(강성 700), `spring`(380), `bounce`(300) 셋 모두 ζ 1이다. `bounce`는 이름만 남았고 튀지 않는다.
+
+**규칙.**
+- 누르면 2%만 작아진다(`scale.press` 0.98). 올려도 크기나 위치가 바뀌지 않는다(들리지 않는다). 나타날 때는 0.96에서 시작하고 4px 이동한다.
+- 목록의 차례 나타남은 40ms 간격으로 최대 8개까지다.
+- 움직임에는 할 일이 있다. 장식으로 반복하지 않는다. 반복은 에이전트와 로딩 표시에만 허용된다.
+- `prefers-reduced-motion`이면 반복과 전환을 모두 멈춘다.
+- **넘침은 없다.** 현재 규칙은 "어떤 움직임도 목표를 넘지 않는다"이다. 예외로 `slider`가 있다. 눌렀을 때 엄지가 1.5배까지 커지며 "스프링 정점이 이동 거리를 15% 넘는" 부드러운 넘침을 쓴다고 `slider.variants.ts`에 적혀 있고, `ease-spring`을 쓴다. 이것이 규칙과 어긋난다. 넘침을 디자인 언어로 받아들일지는 오너가 정한다. `[결정 필요: 4]` 받아들이면 `bounce`를 실제로 넘치게 고치거나 `ease-spring-soft` 같은 토큰을 따로 만들고, 받아들이지 않으면 `slider`의 곡선을 임계 감쇠 스프링으로 바꾼다.
 
 ## 쌓임 순서
 
@@ -207,32 +241,34 @@ hover, pressed, selected는 아래 면 위에 겹치는 반투명 층(`fill-hove
 
 ## 컴포넌트
 
-**묶음(결정 D4).** Fresnel이 쓰는 컴포넌트는 `active` 묶음이다. 나머지는 지우지 않고 `reserve` 묶음으로 둔다. reserve 컴포넌트는 스펙을 그대로 두고, 문서 사이트와 카탈로그에서 따로 묶이며, 에이전트 기본 맥락에서 빠지고, G4를 건너뛴다. Fresnel이 쓰기 시작하면 `active`로 옮기고 그때 2.0 토큰으로 다시 만든다. 목록은 `COMPONENT-GROUPS.md`에 있다(active 62개, reserve 70개).
+**묶음(결정 D4).** Fresnel이 쓰는 컴포넌트는 `active` 묶음이다. 나머지는 `reserve` 묶음으로 둔다. reserve 컴포넌트는 스펙을 그대로 두고, 문서 사이트와 카탈로그에서 따로 묶이며, 에이전트 기본 맥락에서 빠지고, G4를 건너뛴다. Fresnel이 쓰기 시작하면 `active`로 옮긴다. 목록은 `COMPONENT-GROUPS.md`에 있고 개수는 검토마다 바뀌므로 거기서 센다.
 
-**2.0 컴포넌트 결정**(Fresnel `shared-components.md` 10절):
-- `Alert`가 유일한 인라인 알림이다. 기본 변형은 보통 면에 상태 `-edge` 테두리, `text` 잉크, 상태 아이콘이다. 하위 변형 `soft`는 `-wash`로 채우고 `-text` 잉크를 쓰며, 안의 단추도 soft 단추다. `Toast`는 떠올랐다 사라지는 알림에만 쓴다.
-- 지표 값은 `Stat` 하나로 그린다. 카드 틀은 선택이고 `aside`, `chart` 자리를 둔다. 라벨은 `body`에 `text-tertiary`다. 값은 틀이 없으면 `title-lg`, 카드 안이면 `stat`이고 둘 다 semibold다. 라벨과 값 사이는 4, 값과 aside·chart 사이는 8이다. 카드는 사방 16 여백, `radius-md`, `shadow-edge`다.
+**컴포넌트의 성격.** 컴포넌트는 그래픽, 레이아웃, 입력 컨트롤, 상태 또는 피드백, 오버레이, 디자인 단위 여섯 가지 성격 가운데 하나이고, 성격마다 가질 수 있는 축이 다르다. 판단 순서와 현재 분류는 PRINCIPLES.md 2절에 있다.
+
+**컴포넌트 결정**(Fresnel `shared-components.md` 10절을 검토 결과로 고쳤다):
+- `Alert`가 유일한 인라인 알림이다. 기본 변형은 보통 면에 상태 `-edge` 테두리, `text` 잉크, 상태 아이콘이다. 하위 변형 `soft`는 `-wash`로 채우고 `-text` 잉크를 쓰며, 안의 단추도 soft 단추다. 굵은 첫 문장, 안내 단추, 동작과 닫기 단추도 `Alert`가 가진다. `Toast`는 떠올랐다 사라지는 알림에만 쓴다.
+- 지표 값은 전용 컴포넌트를 두지 않는다. `Card`나 `WellCard` 본문에 둔다. 라벨은 `body`에 `text-tertiary`, 값은 `stat` 스타일이다.
 - 칩은 `xs` 20, `sm` 24 두 크기다.
-- 상태 점은 모두 `DotOrb`로 그린다. 꽉 찬 상태 점은 없다.
+- 상태 점은 모두 `DotOrb`로 그린다. `DotOrb`는 컴포넌트가 아니라 아이콘이고 `@caustic/react/icons`에서 import한다. 꽉 찬 상태 점은 없다.
 - 제목과 라벨 옆의 개수는 글자로 쓴다. 개수 배지 컴포넌트는 두지 않는다.
 - 설명은 `text-secondary`, 메타는 `text-tertiary`로 쓴다. 목록 제목은 medium(500)이다.
 
 ## Style props 규격 (결정 D8)
 
-모든 active 컴포넌트는 아래 규격으로 style props를 둔다. 스펙의 `variants`와 `sizes`가 기준이고, 문서 사이트의 Playground는 스펙을 그대로 읽어 모든 축을 조작하게 한다.
+컴포넌트의 style props 규격이다. 스펙의 `variants`와 `sizes`가 기준이고, 문서 사이트의 Playground는 스펙을 그대로 읽어 모든 축을 조작하게 한다. 어떤 컴포넌트가 어떤 축을 가질 수 있는지는 PRINCIPLES.md 2절이 정하고, 이 절은 축의 이름과 값을 정한다.
 
-**1. 축은 모양이 실제로 바뀔 때만 둔다.** 화면에서 차이가 없는 축은 그 컴포넌트에 두지 않는다. 1.0처럼 모든 컴포넌트에 공통 축을 기계적으로 붙이지 않는다.
+**1. 축은 모양이 실제로 바뀔 때만 둔다.** 화면에서 차이가 없는 축은 그 컴포넌트에 두지 않는다. 1.0처럼 모든 컴포넌트에 공통 축을 기계적으로 붙이지 않는다(PRINCIPLES 규칙 2, 6). 컴포넌트가 가진 성격에 맞지 않는 축도 두지 않는다.
 
 **2. 공통 축은 이름과 값을 고정한다.** 공통 축을 두는 컴포넌트는 아래 값 가운데 일부만 쓸 수 있고, 새 값을 더하지 않는다.
 
 | 축 | 값 | 기준 |
 |---|---|---|
 | `size` | `xs` `sm` `md` `lg` `xl` | 컨트롤은 `control-*` 높이(20, 24, 28, 32, 40), 행은 `row-*` 높이를 따른다. 기본값은 `md`다 |
-| `tone` | `neutral` `success` `warning` `danger` `info` | 상태 색만 나타낸다. `agent`, `accent`는 없다. 강조는 `variant="solid"`와 `neutral`(잉크)로 나타낸다 |
-| `variant` | `solid` `subtle` `soft` `outline` `ghost` | 공통 다섯 값이다. `soft`를 두는 컴포넌트는 `subtle`도 둔다(아래 2-1). 컴포넌트 고유 값은 스펙의 `description`에 이유를 적고 따로 둔다(예: tabs `underline`, input `sunken`, card `dashed`) |
-| `radius` | `none` `xs` `sm` `md` `lg` `xl` `full` | 모서리 토큰 이름과 같다. 모서리를 바꿀 이유가 있는 컴포넌트에만 둔다. `full`은 한 덩어리로 된 단일형 컴포넌트(단추, 아이콘 단추, 배지, 칩, 입력란, 뼈대)만 받는다. 여러 항목을 담는 컨테이너와 복합 컴포넌트(대화상자, 메뉴, 팝오버, 목록, 표, 탭, 토스트, 세그먼트 컨트롤, 스테퍼, 알림)는 `full`을 받지 않는다 |
-| `gap` | `auto` `none` `xs` `sm` `md` `lg` `xl` | 항목을 여러 개 나열하는 컴포넌트(라디오 묶음, 탭, 목록, 선택 묶음, 태그 입력, 아코디언처럼 목록 성격인 것)는 반드시 둔다. `auto`는 크기와 방향에 맞춘 컴포넌트 기본 간격이고, 나머지는 의미 간격 토큰(0, 4, 8, 12, 16, 24)이다. 항목이 선으로 이어지는 스테퍼 레일처럼 간격이 모양을 깨는 곳에는 두지 않는다 |
-| `shadow` | `none` `sm` `md` `lg` | "깊이" 표의 높이 그림자와 같다. 떠 있는 컴포넌트(카드, popover, menu, dialog, toast, floating-bar)에만 둔다 |
+| `tone` | `neutral` `success` `warning` `danger` `info` | 상태 색만 나타낸다. **상태 또는 피드백 컴포넌트(alert, toast, badge, progress, empty-state 등)만 가진다.** 컨트롤, 레이아웃, 편집기, 목록, 선택기, 카드는 가지지 않는다. 행 하나에 속한 상태(심각도, 경고, 오류)는 컨테이너 `tone`이 아니라 행 prop이다. `agent`, `accent`는 없다. 강조는 `variant="solid"`와 `neutral`(잉크)로 나타낸다. 단추, 칩, 체크박스, 스위치, 슬라이더 같은 컨트롤에 위험 표시용 `tone`을 남길지는 `[결정 필요: 3]`이다 |
+| `variant` | `solid` `subtle` `soft` `outline` `ghost` | 공통 다섯 값이다. 모양만 정한다. 위치, 여백, 높이 그림자 같은 구조 선택은 variant가 아니라 별도 prop이다. `soft`를 두는 컴포넌트는 `subtle`도 둔다(아래 2-1). 컴포넌트 고유 값은 스펙의 `description`에 이유를 적고 따로 둔다(예: tabs `underline`, card `surface`) |
+| `radius` | `none` `xs` `sm` `md` `lg` `xl` `full` | 모서리 토큰 이름과 같다(위 모서리 절). 모서리를 바꿀 이유가 있는 컴포넌트에만 둔다. `full`은 한 덩어리로 된 단일형 컴포넌트(단추, 아이콘 단추, 배지, 칩, 입력란, 뼈대)만 받는다. 여러 항목을 담는 컨테이너와 복합 컴포넌트는 `full`을 받지 않는다 |
+| `gap` | `auto` `none` `xs` `sm` `md` `lg` `xl` | 항목을 여러 개 나열하는 컴포넌트(라디오 묶음, 탭, 목록, 선택 묶음, 태그 입력처럼 목록 성격인 것)는 반드시 둔다. `auto`는 크기와 방향에 맞춘 컴포넌트 기본 간격이고, 나머지는 의미 간격 토큰(0, 4, 8, 12, 16, 24)이다. 항목이 선으로 이어지는 스테퍼 레일처럼 간격이 모양을 깨는 곳에는 두지 않는다 |
+| `shadow` | `none` `sm` `md` `lg` | "깊이" 표의 높이 그림자와 같다. **떠 있는 컴포넌트(popover, menu, dialog, sheet, toast, floating-bar)에만 둔다.** 행이나 부품에 속한 그림자는 그 부분에 적용한다 |
 
 **2-1. `subtle`과 `soft`(2026-11-25 결정).** 다섯 값은 강조가 센 순서로 `solid`, `subtle`, `soft`, `outline`, `ghost`다.
 
@@ -243,6 +279,8 @@ hover, pressed, selected는 아래 면 위에 겹치는 반투명 층(`fill-hove
 | `soft` | 톤의 옅은 면(`<tone>-wash`, neutral은 컴포넌트가 정한 회색 면) | 없음 | `<tone>-text` |
 | `outline` | 없음 | 1px 톤 테두리 | `<tone>-text` |
 | `ghost` | 없음(올리면 `fill-hover`) | 없음 | `<tone>-text` |
+
+`tone`이 없는 컴포넌트는 neutral로만 그린다.
 
 - `subtle`은 컴포넌트의 `soft` 면을 그대로 쓰고 테두리만 더한다. 트랙(진행 막대, 스위치, 세그먼트 컨트롤)처럼 `soft`가 칠하는 곳이 면이 아니면, `soft`가 칠하는 그 자리에 테두리를 더한다.
 - 테두리는 `inset-ring`(`subtleEdgeClass`)으로 그린다. 크기를 바꾸지 않고, 떠 있는 컴포넌트의 높이 그림자와 함께 쓸 수 있다.
@@ -255,11 +293,13 @@ hover, pressed, selected는 아래 면 위에 겹치는 반투명 층(`fill-hove
 | `placement` | 화면이나 기준 요소에 대한 위치 | dialog center/right/bottom, side-panel start/end |
 | `orientation` | 배치 방향 | horizontal/vertical |
 | `kind` | 내용의 종류 | code-diff add/remove, agent-request proposal/review |
-| `status` | 진행 상태 | pending/answered, idle/working |
+| `status` | 진행 상태 | pending/answered, idle/working. 행 하나의 상태는 행 prop으로 둔다(예: file-upload 줄의 `status`) |
 | `author` | 말한 쪽 | user/agent/system |
-| `layout` | 안쪽 배치 모양 | alert inline/page, choice-group answer/card |
+| `layout` | 안쪽 배치 모양 | choice-group answer/card |
 
 이 표에 없는 축이 필요하면 먼저 이 표에 더한다. 같은 뜻을 다른 이름으로 두지 않는다.
+
+**4. 다른 축과 뜻이 겹치는 축은 합친다.** 진행 정도에 따른 단계 색은 `tone`으로, chip `shape`는 `radius`로, side-panel `side`는 `placement`로, choice-group `appearance`는 `layout`으로 합친다. accent가 없어지면서 뜻이 사라진 `eyebrowStyle`, `iconTone`, `selectedFill`과 자식 내용으로 알 수 있는 segmented-control `content`는 지운다.
 
 **5. 같은 계열은 크기 척도를 하나로 쓴다.** 같은 크기 이름은 계열 안 어디서나 같은 높이, 여백, 글, 아이콘이다.
 
@@ -267,7 +307,7 @@ hover, pressed, selected는 아래 면 위에 겹치는 반투명 층(`fill-hove
 |---|---|---|---|---|---|---|
 | 컨트롤 | 단추, 아이콘 단추 | 24 | 28 | 32 | 40 | md |
 | 입력란 | 입력란, 여러 줄 입력, select 트리거, combobox | 32 | 36 | 40 | 44 | md |
-| 선택지 행 | menu 항목, select 선택지, combobox 선택지와 행 | 32 | 36 | 40 | 44 | menu xs, select·combobox는 트리거와 같은 이름 |
+| 선택지 행 | menu 항목, select 선택지, combobox 선택지와 행 | 32 | 36 | 40 | 44 | menu xs, select와 combobox는 트리거와 같은 이름 |
 | 태그 | 칩, 배지 | 20 | 24 | 28 | 32 | 칩 sm, 배지 xs |
 | 표 행 | 표 | `sm` 28 | `md` 32 | `lg` 36 | `xl` 40 | md |
 | 스위치 트랙 | 스위치 | 28×16 | 34×20 | 40×24 | 48×28 | md |
@@ -275,19 +315,18 @@ hover, pressed, selected는 아래 면 위에 겹치는 반투명 층(`fill-hove
 - 선택지 행: 좌우 여백 8, 10, 12, 12, 아이콘과 글 사이 8, 8, 10, 10, 글은 `body`, 아이콘 16. 28px 행은 두지 않는다. select와 combobox는 트리거와 선택지 행이 같은 이름이면 같은 높이다. 항목 모서리는 `sm`이고 `md` 패널 안에서 동심이다.
 - 태그: 좌우 여백 6, 8, 10, 12, 글 `caption`, `small`, `body`, `body`, 아이콘 12, 12, 14, 16. 지우기(×) 단추는 칩 글 색(variant와 tone)을 따른다. 평소 64%, 누르거나 올리면 100%와 같은 색 12% 바탕이다.
 - 표 칸: 행 높이는 최소 높이이고, 위아래 여백 4, 6, 8, 10으로 모든 크기에서 20px 내용 상자를 남긴다. 두 줄 칸도 위아래 여백이 같다.
+- 글과 아이콘은 모든 크기에서 비례한다. 아이콘이 글보다 커지지 않는다(PRINCIPLES 규칙 17).
 
-**6. 아이콘과 글을 한 줄에 둘 때(구속).** 모든 컴포넌트가 지킨다.
+**6. 아이콘과 글을 한 줄에 둘 때(구속).** 모든 컴포넌트가 지킨다. 같은 내용을 위 "정렬과 간격 리듬"과 PRINCIPLES 4절이 정한다.
 - 아이콘 상자는 정사각형이고 `inline-flex items-center justify-center`로 글리프를 가운데 둔다.
 - 높이가 정해진 컨트롤(단추, 칩, 배지, 입력란, 선택지 행)은 `items-center`로 아이콘 중심과 글 중심을 맞추고, 줄 높이가 컨트롤 높이를 밀어내지 않게 한다.
 - 글이 여러 줄이 될 수 있으면 `items-start`로 두고 아이콘 상자 높이를 첫 줄의 줄 높이와 같게 해서 첫 줄에 맞춘다. 여러 줄 묶음에 `items-center`를 쓰지 않는다.
 - 크기가 다른 글을 한 줄에 둘 때는 `items-baseline`으로 기준선을 맞춘다. 아이콘이 섞이면 기준선 대신 첫 줄 상자에 맞춘다.
 - 같은 종류의 줄은 시작선, 기준선, 끝선이 서로 맞는다(예: 메뉴 제목은 항목 글이 시작하는 자리에서 시작한다).
 
-**4. 다른 축과 뜻이 겹치는 축은 합친다.** meter `level`과 card-stat `deltaTone`은 `tone`으로, chip `shape`는 `radius`로, side-panel `side`는 `placement`로, choice-group `appearance`는 `layout`으로 합친다. accent가 없어지면서 뜻이 사라진 `eyebrowStyle`, `iconTone`, `selectedFill`과 자식 내용으로 알 수 있는 segmented-control `content`는 지운다.
-
 ## 브라우저 기준
 
-OKLCH, `color-mix()`, `linear()` 곡선: Chrome·Edge 113 이상, Safari 17 이상, Firefox 128 이상. squircle 모서리는 Chromium 139 이상이 필요하고, 그 밖에서는 위에 적은 대로 원호로 그린다.
+OKLCH, `color-mix()`, `linear()` 곡선: Chrome과 Edge 113 이상, Safari 17 이상, Firefox 128 이상. squircle 모서리는 Chromium 139 이상이 필요하고, 그 밖에서는 위에 적은 대로 원호로 그린다.
 
 ## 2.0에서 다루지 않는 것
 

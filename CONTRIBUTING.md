@@ -8,6 +8,8 @@ This guide is written for agents (and people) adding or fixing components. The d
 
 Implementation follows these sources; it never leads them. The gateway (`pnpm gate`) is how that is enforced.
 
+Two documents say what the sources mean. [FOUNDATION.md](FOUNDATION.md) is the design language: the values and the shared prop vocabulary. [PRINCIPLES.md](PRINCIPLES.md) says what a component is allowed to have: its kind, the 18 rules and the review checklist. Read the kind table (section 2) and the rules before writing a component, and run the checklist (section 6) before you hand it back. If this guide, FOUNDATION and PRINCIPLES disagree, stop and report it; do not pick one.
+
 ## Roles
 
 | Role | Can change | Must not change |
@@ -39,17 +41,27 @@ The registries are generated; do not edit them. Run `pnpm registry` after adding
 
 - **React 19.** `ref` is a regular prop; no `forwardRef`. Extend `ComponentProps<'el'>` (omit conflicting keys) and spread `...props` last onto the root.
 - **Slots.** Every spec slot is rendered with `data-slot`. The root carries `data-slot="<id>"`, and other slots carry `data-slot="<id>-<slot>"`. Expose variant state as `data-*` attributes where the spec names them, for example `data-tone` or `data-state`.
+- **Props.** Keep only the axes the component's kind owns (PRINCIPLES section 2). In short:
+  - `tone` only on status and feedback components. A status that belongs to one row is a prop of that row, not a tone on the container. Controls that need a danger look wait for the owner's decision (PLAN-release.md, decision 3).
+  - `shadow` only on components that float (popover, menu, dialog, sheet, toast, floating-bar).
+  - `radius` takes the radius token names only: `none`, `xs`, `sm`, `md`, `lg`, `xl`, `full`. Do not add the 1.0 names (`2xs`, `2xl`, `3xl`, `4xl`) to new code. `full` is for single-piece components.
+  - `variant` changes the look only. Placement, padding and elevation are separate props.
+  - Lists, timelines and steppers take a `gap` prop.
 - **Styling:**
   - Use Tailwind classes in cva only, and merge them with `cn()` from `lib/cn.ts`.
   - Write class strings as static literals. G2 rejects template-built class names.
-  - Use token utilities only, for example `bg-surface-base`, `h-control-lg`, `rounded-xl`, `text-ui-dense`, `shadow-1`, `duration-fast`.
+  - Use token utilities only, for example `bg-surface`, `h-control-lg`, `rounded-md`, `text-body`, `shadow-md`, `duration-quick`. The names come from `packages/tokens/src/tokens.mjs`.
   - The theme resets every Tailwind namespace, so `bg-red-500` or `p-7` does not compile. G2 flags them.
   - Arbitrary values may reference `var(--cs-*)`. The only literal lengths allowed are the hairlines 0.5px, 1px, 1.5px and 2px. Never use a literal color, `!important`, inline styles or CSS files.
   - Box dimensions (padding, margin, gap, width, height, min/max) must be a scale step or a named size token. A `calc(var(--spacing)*N)` box dimension is rejected; positions (top/left/translate) may derive from it. If no token fits, report a token request instead of working around it.
   - Inline `style` may only set CSS custom properties (runtime data such as a swatch color or a drag offset), read back by a utility like `bg-(--swatch)`.
   - Theming is automatic through the semantic tokens. Never use the `dark:` variant.
   - Alpha modifiers (`/50`) are not allowed; use the alpha tokens instead.
-- **Materials:** use `glass`, `glass-thin`, `glass-thick`, `frost`, `agent-rim`, `agent-glow`, `orb`, `shimmer`, `spectrum-*`, `focus-ring` and `focus-field` as utilities. Their use is constrained by the policies below.
+  - Use `font-mono` only where the component shows code. Everything else inherits the parent font.
+  - Never put a middle dot in rendered text as a separator. Join pieces with layout (gap) or with a slot such as `trailing`.
+  - Put an icon next to text in a box as tall as the text's line height (PRINCIPLES section 4). Do not centre an icon on a multi-line block.
+  - Motion lengths and curves come from the motion tokens (`duration-quick`, `duration-swift`, `duration-base`, `duration-gentle`, `duration-slow`; `ease-out`, `ease-in-out`, and `ease-spring` with `duration-spring`). Nothing overshoots its target unless the owner has decided otherwise (FOUNDATION, motion).
+- **Materials:** FOUNDATION says surfaces are opaque and depth is one mark: `shadow-edge` for a surface that sits, one height shadow for a surface that floats. Do not add new uses of `glass`, `glass-thin`, `glass-thick`, `frost`, `agent-rim`, `agent-glow` or `spectrum-*`. `focus-ring` and `focus-field` stay. The policies below still constrain whatever uses remain.
 - **Behavior:**
   - Use `useControllableState` for value, open and checked props: `value` / `defaultValue` / `onValueChange`, and the same pattern for `open` and `checked`.
   - Radix is allowed only for what the spec lists in `composition.radix`.
@@ -65,7 +77,7 @@ The registries are generated; do not edit them. Run `pnpm registry` after adding
 | P1 | Glass only on things that float (spec `flags.floating`). Inline surfaces are opaque. |
 | P2 | Spectrum light (`agent-rim`, `orb`, `shimmer`, `spectrum-*`) means the agent. Use it only where `flags.agent` allows. |
 | P3 | Buttons are flat: no gradients, sheen or bevel. At most one accent fill per view. |
-| P4 | Two voices: `font-ui` for interface, `font-mono` for machine output. |
+| P4 | Two voices: `font-ui` for interface, `font-mono` for code. The gate checks that a mono text size comes with `font-mono`; it does not yet reject `font-mono` on non-code text. PRINCIPLES rule 12 does, and stage 2 of PLAN-release.md adds the script. |
 | P5 | Concentric corners: inner radius = outer radius − inset. |
 | P6 | Every text/background pair passes the contrast gate. |
 | P7 | Human and agent are distinguishable on canvas. |
@@ -127,7 +139,7 @@ A full pass records the component in `packages/spec/gated.json`. Never edit that
 
 Baselines are now recorded from the React render (`source: "react"` in each `baselines/<id>/<example>.json`); the HTML specimens were the reference until every component matched them. To change a component's look on purpose: change the spec, get it approved, then re-record with `pnpm baseline:react <id>` (main session only).
 
-`pnpm gate:all` runs the whole gate in parallel shards (all 116 components; heavy, so day to day gate the ids you changed with `just gate <id…>`). `pnpm docs:dev` serves the docs app (apps/docs, port 5180); `pnpm docs:build` builds it.
+`pnpm gate:all` runs the whole gate in parallel shards (all 106 components; heavy, so day to day gate the ids you changed with `just gate <id…>`). `pnpm docs:dev` serves the docs app (apps/docs, port 5180); `pnpm docs:build` builds it.
 
 After changing the gateway, run `pnpm gate:selftest`. It applies known-bad mutations to Button and fails if any one slips through.
 
@@ -159,6 +171,23 @@ component or change what it is for, update `packages/catalog/src/entries/<id>.ts
 
 Agent-facing docs are written for an agent that has never seen this repo: no internal paths it cannot reach, no
 history, no gates. Internal docs may reference anything.
+
+## Review checklist
+
+Before you hand a component back, answer the checklist in PRINCIPLES.md section 6 (twenty questions, each tied to a rule). The checks that `grep` can answer are:
+
+```sh
+# tone prop (rule 10)
+grep -lE "^\s*tone\??:" packages/react/src/components/*/*.tsx
+# shadow prop (rule 11)
+grep -lE "shadow\??:" packages/react/src/components/*/*.tsx
+# font-mono outside code (rule 12)
+grep -l "font-mono" packages/react/src/components/*/*.ts packages/react/src/components/*/*.tsx | grep -v fixture
+# middle dot as a separator in rendered text (rule 9)
+grep -rn "$(printf '\302\267')" packages/react/src/components --include=*.tsx | grep -v fixture | grep -vE "^\S+:[0-9]+:\s*(//|\*|/\*)"
+```
+
+Each command lists files that need a reason or a fix. A hit on a status component, a floating component or a code component is fine.
 
 ## When checks run
 
