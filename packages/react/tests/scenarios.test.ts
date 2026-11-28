@@ -112,8 +112,8 @@ function isScenarioList(value: unknown): value is Scenario[] {
 
 async function loadScenarios(id: string): Promise<Scenario[]> {
   const mod: unknown = await import(pathToFileURL(join(scenariosDir, `${id}.scenarios.ts`)).href);
-  const list = isRecord(mod) ? mod.default : undefined;
-  if (!isScenarioList(list)) throw new Error(`${id}.scenarios.ts must default-export a Scenario[]`);
+  const list = isRecord(mod) ? mod.scenarios : undefined;
+  if (!isScenarioList(list)) throw new Error(`${id}.scenarios.ts must export a Scenario[] named scenarios`);
   return list;
 }
 

@@ -22,7 +22,7 @@ function Sample(props: Partial<GridTracksProps>) {
   );
 }
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'grid-tracks',
   render: props => <Sample {...(props as Partial<GridTracksProps>)} />,
   examples: {
@@ -34,4 +34,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

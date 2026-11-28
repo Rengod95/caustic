@@ -6,7 +6,7 @@ import { FloatingBar, FloatingBarGroup, FloatingBarItem, FloatingBarSeparator, t
 
 const stage = 'canvas-grid flex flex-col items-center gap-14 rounded-md py-28 [background-size:var(--cs-space-16)_var(--cs-space-16)]';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'floating-bar',
   render: props => {
     const { size, label, orientation, variant, radius, shadow, children: _children, ...item } = props as Partial<FloatingBarProps> & FloatingBarItemProps;
@@ -88,4 +88,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

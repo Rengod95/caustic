@@ -1,6 +1,6 @@
 import type { Scenario } from '../scenario-types.ts';
 
-export default [
+export const scenarios = [
   {
     name: 'nothing checked: the first item is the Tab stop',
     props: {

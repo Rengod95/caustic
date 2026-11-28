@@ -15,7 +15,7 @@ const marksH = Array.from({ length: 9 }, (_, i) => ({ at: 80 + i * 100, label: S
 const marksV = Array.from({ length: 4 }, (_, i) => ({ at: 60 + i * 100, label: String(i * 100) }));
 const at = (x: number, y: number) => cssVars({ '--x': `${x}px`, '--y': `${y}px` });
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'canvas-selection',
   // The canvas host positions the overlay; the frame stands in for it.
   frame: children => <div className="relative h-128 w-256 overflow-hidden rounded-md bg-bg-sunken">{children}</div>,
@@ -65,4 +65,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

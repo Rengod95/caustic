@@ -4,7 +4,7 @@ import { Avatar } from '../avatar/avatar.tsx';
 import { Button } from '../button/button.tsx';
 import { NumberField } from './number-field.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'number-field',
   // Nothing before or after the number by default; prefix and suffix are slots, so a unit, a percent or an icon is the caller's choice.
   render: props => <div className="w-200"><NumberField aria-label="X" label="X" defaultValue={360} {...props} /></div>,
@@ -39,4 +39,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

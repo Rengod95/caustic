@@ -27,7 +27,7 @@ const Gallery = ({ checked, ...props }: Partial<ThemeGalleryProps> & { checked?:
   </ThemeGallery>
 );
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'theme-gallery',
   frame: children => <div className="w-800">{children}</div>,
   render: props => <Gallery {...(props as Partial<ThemeGalleryProps>)} />,
@@ -48,4 +48,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

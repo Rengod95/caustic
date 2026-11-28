@@ -6,7 +6,7 @@ import { Badge } from './badge.tsx';
 
 const noop = () => {};
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'badge',
   render: props => <Badge icon={<Check />} {...props}>Passed</Badge>,
   examples: {
@@ -59,4 +59,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

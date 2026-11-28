@@ -28,7 +28,7 @@ const Targets = (props: P) => (
   </ChoiceGroup>
 );
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'choice-group',
   // Cases: the default layout is answer (the expiry question in a 400px column, nothing chosen unless defaultValue says so);
   // layout card shows the plans, or the export targets for type="multiple".
@@ -52,4 +52,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

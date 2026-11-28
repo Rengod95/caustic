@@ -3,7 +3,7 @@ import { Thinking } from './thinking.tsx';
 
 const thought = 'Dark surfaces need a lighter accent step to hold contrast.\nMoving accent/solid from 600 to 400 keeps the hue and passes on surface.';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'thinking',
   render: props => (
     <div className="w-420 max-w-full">
@@ -21,4 +21,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

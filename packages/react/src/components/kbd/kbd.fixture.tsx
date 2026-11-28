@@ -4,7 +4,7 @@ import { Kbd } from './kbd.tsx';
 
 const sizes = ['xs', 'sm', 'md', 'lg'] as const;
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'kbd',
   render: props => <Kbd {...props}>⌘K</Kbd>,
   examples: {
@@ -24,4 +24,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

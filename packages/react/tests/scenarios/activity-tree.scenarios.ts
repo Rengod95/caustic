@@ -1,6 +1,6 @@
 import type { Scenario } from '../scenario-types.ts';
 
-export default [
+export const scenarios = [
   {
     name: 'a collapsible step folds its calls',
     props: {

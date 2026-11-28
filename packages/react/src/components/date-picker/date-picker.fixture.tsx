@@ -5,7 +5,7 @@ import { DatePicker } from './date-picker.tsx';
 const range = { from: '2026-10-08', to: '2026-10-14' };
 
 // Cases render the closed picker so the trigger can be clicked; inline cases and the example render the open panel.
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'date-picker',
   render: ({ inline, ...props }) => (
     <div className="w-300"><Field label="Publish window"><DatePicker today="2026-10-01" defaultValue={range} {...props} inline={Boolean(inline)} /></Field></div>
@@ -18,4 +18,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

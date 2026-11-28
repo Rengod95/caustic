@@ -22,7 +22,7 @@ const findings = (severity?: PolicyFindingsItemProps['severity']) => (
   </>
 );
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'policy-findings',
   render: props => {
     // Item-level props (severity) apply to the first finding; size applies to the list.
@@ -50,4 +50,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

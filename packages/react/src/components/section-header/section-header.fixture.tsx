@@ -4,7 +4,7 @@ import { Button } from '../button/button.tsx';
 import { SegmentedControl, SegmentedControlItem } from '../segmented-control/segmented-control.tsx';
 import { SectionHeader, SectionHeaderLink, type SectionHeaderProps } from './section-header.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'section-header',
   render: props => (
     <SectionHeader
@@ -40,4 +40,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

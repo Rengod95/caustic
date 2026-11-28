@@ -7,9 +7,8 @@ const cellLabels: AlignmentPadProps['cellLabels'] = {
   'bottom-left': 'Bottom left', 'bottom-center': 'Bottom center', 'bottom-right': 'Bottom right',
 };
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'alignment-pad',
   render: props => <AlignmentPad label="Alignment" cellLabels={cellLabels} {...(props as Partial<AlignmentPadProps>)} />,
   examples: {},
 });
-export default fixture;

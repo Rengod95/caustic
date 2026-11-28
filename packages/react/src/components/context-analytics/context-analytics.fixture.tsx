@@ -14,7 +14,7 @@ const segments = (series: ContextAnalyticsSeries = 'scene') => [
   { label: 'Tools', value: 10, series: 'tools' as const },
 ];
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'context-analytics',
   // Round / segment props (selected, series) apply to the first round, segment and legend item.
   render: ({ selected, series, ...props }) => (
@@ -41,4 +41,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

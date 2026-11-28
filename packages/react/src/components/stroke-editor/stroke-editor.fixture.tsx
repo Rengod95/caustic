@@ -19,11 +19,10 @@ const labels: StrokeEditorLabels = {
   mixed: 'Mixed',
 };
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'stroke-editor',
   render: props => <StrokeEditor labels={labels} {...props} />,
   examples: {
     stroke: () => <StrokeEditor labels={labels} />,
   },
 });
-export default fixture;

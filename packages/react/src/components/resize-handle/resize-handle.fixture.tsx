@@ -42,7 +42,7 @@ function Stage({ frameClass, ...p }: Props & { frameClass?: string }) {
   );
 }
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'resize-handle',
   render: props => <Stage {...(props as Props)} />,
   examples: {
@@ -54,4 +54,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

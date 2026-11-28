@@ -4,7 +4,7 @@ import { Button } from '../button/button.tsx';
 import { NumberField } from '../number-field/number-field.tsx';
 import { Popover, PopoverDescription } from './popover.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'popover',
   render: props => (
     <div className="grid justify-items-start gap-10">
@@ -35,4 +35,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

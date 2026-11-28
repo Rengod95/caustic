@@ -1,7 +1,7 @@
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './tabs.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'tabs',
   render: props => (
     <Tabs defaultValue="components" {...props}>
@@ -17,4 +17,3 @@ const fixture: Fixture = defineFixture({
   ),
   examples: {},
 });
-export default fixture;

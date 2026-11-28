@@ -2,7 +2,7 @@ import { defined } from '../../lib/defined.ts';
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ReadingOrder, ReadingOrderItem, type ReadingOrderProps } from './reading-order.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'reading-order',
   render: props => {
     // Item-level state props apply to the first item.
@@ -30,4 +30,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

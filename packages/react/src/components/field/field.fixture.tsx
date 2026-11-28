@@ -9,7 +9,7 @@ import { Field } from './field.tsx';
 // The specimen's form column: 440px wide (dialog-md minus control-xl).
 const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'field',
   render: props => <Field label="Project name" hint="Shown in the share link and the browser tab." {...props}><Input defaultValue="Quarterly plan" /></Field>,
   examples: {
@@ -62,4 +62,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

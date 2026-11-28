@@ -11,7 +11,7 @@ const CONFIG = `{
   "theme": "system"
 }`;
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'copy-line',
   render: props => {
     const { wrap, maxHeight, ...shared } = props as Partial<CodeBlockProps>;
@@ -24,4 +24,3 @@ const fixture: Fixture = defineFixture({
   },
   examples: {},
 });
-export default fixture;

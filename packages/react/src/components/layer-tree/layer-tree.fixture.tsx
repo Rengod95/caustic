@@ -30,7 +30,7 @@ const labels = {
 
 const ghostAt = cssVars({ '--ghost-x': '150px', '--ghost-y': '44px' });
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'layer-tree',
   render: props => {
     // Item-level state props apply to the first row; the last row is hidden and locked.
@@ -81,4 +81,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

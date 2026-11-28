@@ -14,7 +14,7 @@ function CaseRegion(props: Partial<ToastProps>) {
   );
 }
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'toast',
   render: props => <CaseRegion {...(props as Partial<ToastProps>)} />,
   examples: {
@@ -65,4 +65,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

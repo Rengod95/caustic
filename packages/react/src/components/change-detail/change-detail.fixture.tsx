@@ -13,7 +13,7 @@ const Changes = ({ kind, ...props }: Partial<ChangeDetailProps> & Pick<Partial<C
   </ChangeDetail>
 );
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'change-detail',
   frame: children => <div className="w-800">{children}</div>,
   render: props => <Changes {...(props as Partial<ChangeDetailProps>)} />,
@@ -21,4 +21,3 @@ const fixture: Fixture = defineFixture({
     'change-detail': () => <Changes />,
   },
 });
-export default fixture;

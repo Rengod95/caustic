@@ -74,7 +74,7 @@ const connect = (shimmer = true, onSelect?: never) => (
   <ComboboxRow shimmer={shimmer} {...defined({ onSelect })} leading={<ComboboxTile><Plus /></ComboboxTile>}>Connect provider…</ComboboxRow>
 );
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'combobox',
   // inline mode (default): the list is always in place. Cases (inline = false) show the specimen text “acc”; scenario
   // instances start empty unless they set defaultInputValue. Item-level props apply to the first option.
@@ -150,4 +150,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

@@ -4,7 +4,7 @@ import { Badge } from '../badge/badge.tsx';
 import { Disclosure } from './disclosure.tsx';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './accordion.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'accordion',
   render: props => (
     <div className="w-384">
@@ -66,4 +66,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

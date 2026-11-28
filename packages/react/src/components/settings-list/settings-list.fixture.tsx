@@ -13,7 +13,7 @@ const LAYOUTS = ['inline', 'stacked'] as const;
 const pick = <T extends string>(value: unknown, candidates: readonly T[], fallback: T): T =>
   candidates.find(candidate => candidate === value) ?? fallback;
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'settings-list',
   render: props => {
     const disabled = props.disabled === true;
@@ -85,4 +85,3 @@ const fixture: Fixture = defineFixture({
   },
   examples: {},
 });
-export default fixture;

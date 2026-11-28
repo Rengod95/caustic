@@ -7,7 +7,7 @@ import { Progress } from '../progress/progress.tsx';
 import { Skeleton } from '../skeleton/skeleton.tsx';
 import { Alert, type AlertProps } from './alert.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'alert',
   render: props => (
     <div className="w-384">
@@ -85,4 +85,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

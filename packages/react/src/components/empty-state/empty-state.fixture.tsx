@@ -5,7 +5,7 @@ import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Button } from '../button/button.tsx';
 import { EmptyState, type EmptyStateProps } from './empty-state.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'empty-state',
   render: props => (
     <EmptyState
@@ -90,4 +90,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

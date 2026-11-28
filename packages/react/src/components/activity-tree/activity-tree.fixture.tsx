@@ -19,7 +19,7 @@ const failedNodes: ActivityNode[] = [
 ];
 const worker = { name: 'Worker: canvas-editor', meta: 'round 4' };
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'activity-tree',
   render: props => <div className="w-400"><ActivityTree nodes={nodes} worker={worker} {...props} /></div>,
   examples: {
@@ -27,4 +27,3 @@ const fixture: Fixture = defineFixture({
     'activity-tree-failed': () => <ActivityTree nodes={failedNodes} worker={worker} />,
   },
 });
-export default fixture;

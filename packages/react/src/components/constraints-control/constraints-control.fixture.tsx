@@ -19,7 +19,7 @@ const labels: ConstraintsControlLabels = {
   mixed: 'Mixed',
 };
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'constraints-control',
   render: props => (
     <div className="w-272">
@@ -58,4 +58,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

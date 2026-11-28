@@ -40,7 +40,7 @@ const panel = (children: ReactNode) => (
   <div role="region" aria-label="Inspector" className="w-full overflow-clip rounded-md bg-surface text-text shadow-md">{children}</div>
 );
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'property-stack',
   // kind paint renders the Fill section; kind effect renders the bare effect list (no title), as the two stacks did.
   render: props => (props.kind === 'effect'
@@ -69,4 +69,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

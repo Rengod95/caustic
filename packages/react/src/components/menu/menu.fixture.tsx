@@ -5,7 +5,7 @@ import { Kbd } from '../kbd/kbd.tsx';
 import { PickerTrigger, PickerTriggerChevron } from '../picker-trigger/picker-trigger.tsx';
 import { Menu, MenuGroup, MenuHeading, MenuItem, MenuSeparator } from './menu.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'menu',
   // Item-level props (selected, danger, disabled, onSelect) apply to the first MenuItem.
   render: withParts(({ selected, danger, disabled, onSelect, icon: _i, end: _e, ...menu }) => (
@@ -40,4 +40,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

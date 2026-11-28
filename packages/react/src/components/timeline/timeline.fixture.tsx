@@ -45,7 +45,7 @@ const Feed = (props: Partial<TimelineProps>) => (
   </Timeline>
 );
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'timeline',
   frame: children => <div className="w-800">{children}</div>,
   // Cases: the checkpoints by default; selectionMode="single" renders the revisions; any marker value renders the activity
@@ -62,4 +62,3 @@ const fixture: Fixture = defineFixture({
     'list-activity-activity-feed': () => <div className="mx-auto w-full max-w-[calc(var(--spacing)*480)]"><Feed /></div>,
   },
 });
-export default fixture;

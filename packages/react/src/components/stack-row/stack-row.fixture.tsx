@@ -9,7 +9,7 @@ const fieldWidth = { xs: 'w-64', sm: 'w-68', md: 'w-72' } as const;
 /** The NumberField size whose type fits each row; the column sets the height one step below the row (24, 24, 28, 32). */
 const fieldSizeOf = (size: unknown) => (size === 'lg' ? 'sm' : 'xs');
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'stack-row',
   render: ({ lead, leading, ...props }) => (
     <StackRow
@@ -24,4 +24,3 @@ const fixture: Fixture = defineFixture({
   ),
   examples: {},
 });
-export default fixture;

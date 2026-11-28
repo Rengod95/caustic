@@ -20,12 +20,12 @@ if (query.get('freeze') !== '0') document.body.classList.add('freeze');
 window.__EVENTS__ = [];
 
 // Each fixture loads on its own: other components may be mid-edit by parallel authors.
-const fixtureLoaders = import.meta.glob<{ default: Fixture }>('../../src/components/*/*.fixture.tsx');
+const fixtureLoaders = import.meta.glob<{ fixture: Fixture }>('../../src/components/*/*.fixture.tsx');
 
 async function loadFixture(id: string): Promise<Fixture> {
   const load = fixtureLoaders[`../../src/components/${id}/${id}.fixture.tsx`];
   if (!load) throw new Error(`No fixture for "${id}"`);
-  return (await load()).default;
+  return (await load()).fixture;
 }
 
 const isRecord = (value: unknown): value is Json => typeof value === 'object' && value !== null && !Array.isArray(value);

@@ -29,7 +29,7 @@ const labels: PositionSizeLabels = {
   mixed: 'Mixed',
 };
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'position-size',
   render: props => (
     <div className="w-272">
@@ -63,4 +63,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

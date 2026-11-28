@@ -30,7 +30,7 @@ const SourceTiles = (props: P) => (
   </ChoiceTiles>
 );
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'choice-tiles',
   // Cases: the export formats in a 400px column.
   render: props => <div className="w-400 max-w-full"><FormatTiles {...(props as P)} /></div>,
@@ -48,4 +48,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

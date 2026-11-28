@@ -51,7 +51,7 @@ const Permission = (props: Record<string, unknown>) => (
   <AgentRequest kind="permission" title="Edit the shared Button component?" subtitle="12 instances in 4 frames will change. You can undo this from history." {...props} />
 );
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'agent-request',
   // Cases: kind picks the content; any status other than pending renders the one-line record of that request.
   render: ({ kind, status, ...props }) => {
@@ -84,4 +84,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

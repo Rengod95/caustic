@@ -5,7 +5,7 @@ import { Chip } from './chip.tsx';
 
 const noop = () => {};
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'chip',
   // A case chip is not interactive unless a toggle prop says so (the harness injects onClick for
   // every event), and carries a remove button so the remove slot can be measured.
@@ -56,4 +56,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

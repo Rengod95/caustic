@@ -6,7 +6,7 @@ import { cssVars } from '../../lib/css-vars.ts';
 // The specimen places pins by percent of the frame width; the host converts to px. The sheet stands in for an artboard.
 const at = cssVars;
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'canvas-comment',
   // The canvas host positions the comment; the frame stands in for it.
   render: props => (
@@ -28,4 +28,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

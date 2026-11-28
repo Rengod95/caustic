@@ -2,7 +2,7 @@ import { Undo2 } from '../../icons/index.ts';
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Tooltip } from './tooltip.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'tooltip',
   // Cases render the bubble open so anatomy and styles can be measured; behavior scenarios
   // (delayDuration 0) start from the props they set.
@@ -15,4 +15,3 @@ const fixture: Fixture = defineFixture({
   ),
   examples: {},
 });
-export default fixture;

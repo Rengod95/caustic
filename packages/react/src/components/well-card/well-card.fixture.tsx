@@ -35,7 +35,7 @@ function Usage(props: WellCardProps) {
   );
 }
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'well-card',
   frame: children => <div className="w-320 max-w-full">{children}</div>,
   render: props => <Usage {...(props as WellCardProps)} />,
@@ -81,4 +81,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

@@ -15,7 +15,7 @@ const menuFor = (name: string) => (
   </Menu>
 );
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'app-tile',
   render: props => (
     <div className="w-240">
@@ -60,4 +60,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

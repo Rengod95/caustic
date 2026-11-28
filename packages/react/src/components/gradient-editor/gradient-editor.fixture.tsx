@@ -31,7 +31,7 @@ const labels: GradientEditorLabels = {
   mixed: 'Mixed',
 };
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'gradient-editor',
   render: props => <GradientEditor defaultSelected={1} labels={labels} {...props} />,
   examples: {
@@ -49,4 +49,3 @@ const fixture: Fixture = defineFixture({
   },
   frame: children => <div className="w-800">{children}</div>,
 });
-export default fixture;

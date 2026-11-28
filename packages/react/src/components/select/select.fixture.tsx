@@ -14,7 +14,7 @@ const options = (selected: boolean) => (
   </>
 );
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'select',
   // Item-level props apply to the first option. The closed (portal) select is followed by an open inline
   // listbox so every slot is present; in inline cases the single inline select carries the props.
@@ -39,4 +39,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

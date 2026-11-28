@@ -2,7 +2,7 @@ import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import type { OverlayRect } from '../../lib/overlay-rect.ts';
 import { CanvasGuide, type CanvasGuideProps } from './canvas-guide.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'canvas-guide',
   // The canvas host positions the guides; the frame stands in for it.
   frame: children => <div className="relative h-160 w-256 overflow-hidden rounded-md bg-bg-sunken">{children}</div>,
@@ -17,4 +17,3 @@ const fixture: Fixture = defineFixture({
   },
   examples: {},
 });
-export default fixture;

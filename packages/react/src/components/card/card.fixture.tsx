@@ -77,7 +77,7 @@ function CaseCard(props: CaseProps) {
   );
 }
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'card',
   frame: children => <div className="w-320 max-w-full bg-surface">{children}</div>,
   render: props => <CaseCard {...(props as CaseProps)} />,
@@ -307,4 +307,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

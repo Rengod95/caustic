@@ -20,7 +20,7 @@ const labels: TextPropertiesLabels = {
   mixed: 'Mixed',
 };
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'text-properties',
   render: props => <TextProperties labels={labels} {...(props as Partial<TextPropertiesProps>)} />,
   examples: {
@@ -28,4 +28,3 @@ const fixture: Fixture = defineFixture({
     'notice-neutral': () => <TextProperties styleRuns={3} noticeStatus="neutral" labels={labels} />,
   },
 });
-export default fixture;

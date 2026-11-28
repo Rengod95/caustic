@@ -3,7 +3,7 @@ import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Tooltip } from '../tooltip/tooltip.tsx';
 import { IconButton } from './icon-button.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'icon-button',
   render: props => <IconButton label="Undo" {...props}><Undo2 /></IconButton>,
   examples: {
@@ -56,4 +56,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

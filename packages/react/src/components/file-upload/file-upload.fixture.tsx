@@ -9,7 +9,7 @@ const rows: Record<FileUploadItem['status'], FileUploadItem> = {
 };
 const hint = 'PNG, SVG, PDF or Figma file, up to 50 MB';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'file-upload',
   render: props => {
     // `status` is the row-status axis: the generated cases render one row of that status.
@@ -24,4 +24,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

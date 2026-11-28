@@ -20,7 +20,7 @@ const AlignSample = (props: Partial<ButtonGroupProps>) => (
   </ButtonGroup>
 );
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'button-group',
   render: props => <AlignSample {...(props as Partial<ButtonGroupProps>)} />,
   examples: {
@@ -38,4 +38,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

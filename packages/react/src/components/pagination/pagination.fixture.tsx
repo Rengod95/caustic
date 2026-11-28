@@ -8,7 +8,7 @@ function CaseNav(props: Partial<PaginationProps>) {
   return <Pagination aria-label={label} pageCount={12} defaultValue={2} {...props} />;
 }
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'pagination',
   render: props => <CaseNav {...(props as Partial<PaginationProps>)} />,
   examples: {
@@ -23,4 +23,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

@@ -60,7 +60,7 @@ type Props = Record<string, unknown> & {
   onClick?: ListRowProps['onClick']; onAction?: ListRowProps['onAction']; onOpenChange?: ListRowProps['onOpenChange']; onAdd?: () => void;
 };
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'list',
   render: withParts(props => {
     const {
@@ -267,4 +267,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

@@ -6,7 +6,7 @@ import { Switch } from './switch.tsx';
 
 const Row = ({ children }: { children: ReactNode }) => <div className="flex min-h-28 items-center gap-10">{children}</div>;
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'switch',
   render: props => <Switch aria-label="Snap to pixel grid" {...props} />,
   examples: {
@@ -26,4 +26,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

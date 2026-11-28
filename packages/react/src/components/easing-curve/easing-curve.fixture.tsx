@@ -11,11 +11,10 @@ const labels: EasingCurveLabels = {
   mixed: 'Mixed',
 };
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'easing-curve',
   render: props => <EasingCurve labels={labels} {...(props as Partial<EasingCurveProps>)} />,
   examples: {
     'easing-curve': () => <EasingCurve defaultBezier={[0.2, 0.8, 0.2, 1]} labels={labels} />,
   },
 });
-export default fixture;

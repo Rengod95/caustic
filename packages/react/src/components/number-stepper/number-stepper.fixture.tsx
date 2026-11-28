@@ -5,7 +5,7 @@ import { formatPercent, parsePercent } from './percent-format.ts';
 import { Grid3x3, Magnet } from '../../icons/index.ts';
 import { NumberStepper } from './number-stepper.tsx';
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'number-stepper',
   render: props => <NumberStepper aria-label="Seats" defaultValue={8} {...props} />,
   examples: {
@@ -47,4 +47,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

@@ -14,7 +14,7 @@ const vertical = [
 ];
 const sizes = ['xs', 'sm', 'md', 'lg'] as const;
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'stepper',
   render: props => {
     const p = props as Partial<StepperProps>;
@@ -46,4 +46,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;

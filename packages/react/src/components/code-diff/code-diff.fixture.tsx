@@ -14,7 +14,7 @@ const lines = (kind?: CodeDiffKind, syntax?: CodeDiffSyntax) => (
   </>
 );
 
-const fixture: Fixture = defineFixture({
+export const fixture: Fixture = defineFixture({
   id: 'code-diff',
   // Line and token props (kind, syntax) apply to the first line / token.
   // Hunk review: a decision (or a hunk header) renders the lines as one hunk with a comment after the first added line; onComment and onDecide go to the first line and the hunk.
@@ -44,4 +44,3 @@ const fixture: Fixture = defineFixture({
     ),
   },
 });
-export default fixture;
