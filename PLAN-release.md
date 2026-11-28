@@ -42,10 +42,11 @@
 
 ### 2단계: 남은 컴포넌트에 원칙 적용
 
-- tone 정리(11-28 결정): 디자인 편집, 캔버스, 목록과 내비게이션, 입력칸, 그리고 calendar, popover, context-analytics에서 지운다. 행 단위 상태는 행 prop으로 옮긴다. 컨트롤(button, icon-button, chip, checkbox, switch, slider, radio-group, segmented-control, toggle-group)과 loading-indicator, agent-request, avatar, kbd는 tone을 남긴다.
+- tone 정리(11-28 결정): 디자인 편집, 캔버스, 목록과 내비게이션, 입력칸, 그리고 calendar, popover, context-analytics에서 지운다. 행 단위 상태는 행 prop으로 옮긴다. segmented-control, toggle-group에서도 지운다. button, icon-button, chip, checkbox, switch, slider, radio-group과 loading-indicator, agent-request, avatar, kbd는 tone을 남긴다(결정 3).
 - mono 정리: 코드가 아닌 곳의 `font-mono`(고정폭 글꼴 패밀리)를 부모 글꼴로 바꾼다. 숫자 자리를 맞추려고 쓴 곳은 `tabular-nums`로 바꾼다.
 - shadow 정리(11-28 결정): 카드류와 surface류(card, well-card, choice-tiles, theme-gallery, property-stack, stack-row, calendar, agent-request, accordion)는 shadow prop을 남긴다. 컨트롤과 편집기, 캔버스 표식에서만 지운다.
-- 남은 검토 항목을 마무리한다: accordion, screen-header, settings-list와 list-navigation 이름, number-stepper의 reserved와 mixed, paint-well과 color-well의 tone, radius, shadow.
+- 이름과 존폐(결정 5): screen-header를 지운다. list-navigation을 nav-list로 바꾼다. settings-list는 정하지 않았다.
+- 남은 검토 항목을 마무리한다: accordion, number-stepper의 reserved와 mixed, paint-well과 color-well의 tone, radius, shadow.
 - 끝 상태: 모든 컴포넌트가 PRINCIPLES.md 점검표를 통과한다. 확인은 "3단계 앞: 검사 개편"에서 만든 G2 원칙 규칙으로 한다.
 
 ### 3단계 앞: 코드 품질 도구
@@ -155,12 +156,12 @@
 1. **배포 방식.**
    - 권장: npm(또는 GitHub Packages)으로 빌드 결과를 배포하고, Fresnel은 submodule 대신 버전으로 받는다.
    - 다른 길: 지금처럼 submodule로 소스를 받고, 태그만 매긴다.
-2. **CSS.**
+2. **CSS.** 결정(11-28): 쓰는 쪽이 Tailwind 4로 컴파일하고, `@source`가 `dist`를 읽게 한다.
    - 권장: 지금처럼 쓰는 쪽이 Tailwind 4로 컴파일하되, `@source`가 `dist`를 읽게 한다. Fresnel도 Tailwind 4를 쓰므로 바뀌는 것이 적다.
    - 다른 길: 미리 컴파일한 CSS를 함께 배포한다. Tailwind 없이도 쓸 수 있지만 크기가 커진다.
-3. **tone 범위.** 원칙 10을 그대로 적용하면 button, chip, checkbox, switch, slider 같은 컨트롤에서도 tone이 빠진다. danger 버튼처럼 꼭 필요한 경우를 남길지 정한다.
-4. **탄성 모션.** slider의 스프링 같은 넘침을 디자인 언어로 받아들일지 정한다.
-5. **이름.** settings-list, list-navigation, screen-header의 존폐와 이름을 정한다.
+3. **tone 범위.** 결정(11-28): 상태 컴포넌트와 button, icon-button, chip, checkbox, switch, slider, radio-group은 tone을 남긴다. segmented-control, toggle-group을 포함한 나머지에서는 지운다.
+4. **탄성 모션.** 결정(11-28): 받아들인다. `ease-spring-soft` 같은 이징 토큰을 만들고, 직접 조작하는 입력(slider, switch 등)에만 쓴다.
+5. **이름.** 결정(11-28): screen-header는 지운다. list-navigation은 nav-list로 바꾼다. settings-list는 아직 정하지 않았다(지금 쓰는 곳이 없다).
 6. **배포 모델.**
    - 권장: 완전한 라이브러리(npm 패키지)를 기본으로 하고, 화면 구성(recipes)과 바꿔 써야 하는 복합 컴포넌트만 shadcn 호환 레지스트리로 함께 낸다. 레지스트리 항목은 `@caustic/react`를 의존성으로 두고, 앱 쪽에 조립 코드만 복사한다.
    - 근거: 컴포넌트 106개 가운데 54개가 다른 컴포넌트를 import한다(icon-button 38곳, button 32곳, field 19곳). 복사해 쓰면 의존 트리를 통째로 가져가고, 이후 고친 것이 앱에 흘러가지 않는다. Fresnel이 11-17 커밋에 고정돼 검토 8차까지의 수정을 받지 못한 것이 같은 문제다. 또 카탈로그, 정적 검사, `caustic check`가 정본 소스를 기준으로 하므로 복사본은 검사 밖으로 벗어난다.
