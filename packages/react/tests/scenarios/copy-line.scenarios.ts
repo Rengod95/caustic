@@ -4,7 +4,7 @@ export default [
   {
     name: 'copy reports the text',
     props: {
-      text: 'bun run fresnel connect --host 192.168.0.12',
+      text: 'npm run dev -- --host 192.168.0.12',
     },
     steps: [
       {
@@ -16,7 +16,7 @@ export default [
       {
         event: 'onCopy',
         args: [
-          'bun run fresnel connect --host 192.168.0.12',
+          'npm run dev -- --host 192.168.0.12',
         ],
       },
       {
