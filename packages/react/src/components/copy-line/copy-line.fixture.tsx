@@ -1,3 +1,4 @@
+import { defined } from '../../lib/defined.ts';
 import { defineFixture } from '../../lib/fixture.ts';
 import { CodeBlock, type CodeBlockProps, CopyLine } from './copy-line.tsx';
 
@@ -17,7 +18,7 @@ export default defineFixture({
     return (
       <div className="grid w-full gap-12">
         <CopyLine {...shared} text={COMMAND} />
-        <CodeBlock {...shared} text={CONFIG} wrap={wrap} maxHeight={maxHeight} />
+        <CodeBlock {...shared} text={CONFIG} {...defined({ wrap, maxHeight })} />
       </div>
     );
   },
