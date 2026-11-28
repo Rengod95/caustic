@@ -1,8 +1,8 @@
 import { defineFixture } from '../../lib/fixture.ts';
 import { Button } from '../button/button.tsx';
-import { PolicyFindings, PolicyFindingsItem, type PolicyFindingsItemProps, type PolicyFindingsProps } from './policy-findings.tsx';
+import { PolicyFindings, PolicyFindingsItem, PolicyFindingsList, PolicyFindingsSummary, type PolicyFindingsItemProps, type PolicyFindingsListProps } from './policy-findings.tsx';
 
-const summary = { errors: 1, warnings: 2, passes: 38 };
+const counts = { errors: 1, warnings: 2, passes: 38 };
 
 const findings = (severity?: PolicyFindingsItemProps['severity']) => (
   <>
@@ -25,12 +25,28 @@ const findings = (severity?: PolicyFindingsItemProps['severity']) => (
 export default defineFixture({
   id: 'policy-findings',
   render: props => {
-    // Item-level props (severity) apply to the first finding.
-    const { severity, ...rest } = props as Partial<PolicyFindingsProps> & Pick<PolicyFindingsItemProps, 'severity'>;
-    return <PolicyFindings summary={summary} aria-label="Policy findings" {...rest}>{findings(severity)}</PolicyFindings>;
+    // Item-level props (severity) apply to the first finding; size applies to the list.
+    const { severity, ...rest } = props as Partial<PolicyFindingsListProps> & Pick<PolicyFindingsItemProps, 'severity'>;
+    return (
+      <PolicyFindings>
+        <PolicyFindingsSummary counts={counts} />
+        <PolicyFindingsList aria-label="Policy findings" {...rest}>{findings(severity)}</PolicyFindingsList>
+      </PolicyFindings>
+    );
   },
   frame: children => <div className="w-440">{children}</div>,
   examples: {
-    'policy-findings': () => <PolicyFindings summary={summary} aria-label="Policy findings">{findings()}</PolicyFindings>,
+    'policy-findings': () => (
+      <PolicyFindings>
+        <PolicyFindingsSummary counts={counts} />
+        <PolicyFindingsList aria-label="Policy findings">{findings()}</PolicyFindingsList>
+      </PolicyFindings>
+    ),
+    'policy-findings-parts': () => (
+      <div className="grid gap-24">
+        <PolicyFindingsSummary counts={counts} />
+        <PolicyFindingsList aria-label="Findings without the summary">{findings()}</PolicyFindingsList>
+      </div>
+    ),
   },
 });

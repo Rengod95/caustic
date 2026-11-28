@@ -11,13 +11,17 @@ import {
 
 const SizeContext = createContext<Size>('md');
 
-export interface PolicyFindingsProps extends Omit<ComponentProps<'div'>, 'children'> {
+/** The bare column that holds the parts: the root is only layout, so a summary and a list can be placed in it together or each on its own. */
+export type PolicyFindingsProps = ComponentProps<'div'>;
+
+export interface PolicyFindingsSummaryProps extends Omit<ComponentProps<'div'>, 'children'> {
+  /** Counts shown in the summary chips. */
+  counts: { errors: number; warnings: number; passes: number };
+}
+
+export interface PolicyFindingsListProps extends ComponentProps<'ul'> {
   /** Type and block padding of the finding rows: xs, sm, md (default), lg. */
   size?: Size | undefined;
-  /** Counts shown in the summary chips. */
-  summary: { errors: number; warnings: number; passes: number };
-  /** Accessible name of the findings list. */
-  'aria-label'?: string;
   /** PolicyFindingsItem rows: violations first, passes last. */
   children?: ReactNode;
 }
@@ -38,24 +42,33 @@ const SEVERITY = {
   pass: { word: 'Pass', Glyph: Check },
 } as const;
 
-/** The result of the foundation policy check: a summary of the counts, then one row per finding with one action. */
-export function PolicyFindings({ summary, 'aria-label': ariaLabel, size = 'md', className, children, ...props }: PolicyFindingsProps) {
-  const { errors, warnings, passes } = summary;
+/** The result of the foundation policy check, as a bare column. Put a PolicyFindingsSummary and a PolicyFindingsList inside, or use either one alone. */
+export function PolicyFindings({ className, ...props }: PolicyFindingsProps) {
+  return <div data-slot="policy-findings" className={cn(policyFindingsVariants(), className)} {...props} />;
+}
+
+/** The counts of errors, warnings and passes as three chips. */
+export function PolicyFindingsSummary({ counts, className, ...props }: PolicyFindingsSummaryProps) {
+  const { errors, warnings, passes } = counts;
   return (
-    <div data-slot="policy-findings" className={cn(policyFindingsVariants(), className)} {...props}>
-      <div data-slot="policy-findings-summary" role="group" aria-label="Summary" className={policyFindingsSummaryVariants()}>
-        <Chip tone="danger" size="sm">{errors} {errors === 1 ? 'error' : 'errors'}</Chip>
-        <Chip tone="warning" size="sm">{warnings} {warnings === 1 ? 'warning' : 'warnings'}</Chip>
-        <Chip tone="success" size="sm">{passes} pass</Chip>
-      </div>
-      <SizeContext.Provider value={size}>
-        <ul data-slot="policy-findings-list" role="list" aria-label={ariaLabel} className={policyFindingsListVariants()}>
-          {Children.map(children, (child, i) => (isValidElement<{ style?: CSSProperties }>(child)
-            ? cloneElement(child, { style: { '--cs-stagger-index': i, ...child.props.style } as CSSProperties })
-            : child))}
-        </ul>
-      </SizeContext.Provider>
+    <div data-slot="policy-findings-summary" role="group" aria-label="Summary" className={cn(policyFindingsSummaryVariants(), className)} {...props}>
+      <Chip tone="danger" size="sm">{errors} {errors === 1 ? 'error' : 'errors'}</Chip>
+      <Chip tone="warning" size="sm">{warnings} {warnings === 1 ? 'warning' : 'warnings'}</Chip>
+      <Chip tone="success" size="sm">{passes} pass</Chip>
     </div>
+  );
+}
+
+/** The findings, one PolicyFindingsItem per row. Size steps every row; the rows enter with a stagger by their index. */
+export function PolicyFindingsList({ size = 'md', className, children, ...props }: PolicyFindingsListProps) {
+  return (
+    <SizeContext.Provider value={size}>
+      <ul data-slot="policy-findings-list" role="list" className={cn(policyFindingsListVariants(), className)} {...props}>
+        {Children.map(children, (child, i) => (isValidElement<{ style?: CSSProperties }>(child)
+          ? cloneElement(child, { style: { '--cs-stagger-index': i, ...child.props.style } as CSSProperties })
+          : child))}
+      </ul>
+    </SizeContext.Provider>
   );
 }
 

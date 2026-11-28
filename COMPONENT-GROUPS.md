@@ -167,8 +167,8 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - `breadcrumb`: `shadow`와 `tone`을 지웠다. `variant`가 현재 쪽만이 아니라 줄 전체(nav)의 면을 정한다. 기본은 `ghost`이고, `solid`는 면, 테두리, 작은 그림자를 가진 띄운 막대다. 그림자는 이 변형의 일부이고 prop이 아니다.
 - `button-group`: `tone`, `density`, `shadow`를 지웠다. 트랙 안쪽 여백은 2px로 고정했다.
 - `frame-label`: `padding` prop(`none`, `xs`, `sm`, `md`, `lg`)을 더했다.
-- `pagination`: `tone`, `shadow`를 지웠다. `compact`는 내용 너비의 촘촘한 형태로 바꿨다(작은 요약 글자, `xs` 화살표, 2px 간격).
-- `policy-findings`: 패널 면이 없는 `ghost`만 남기고 `variant`, `radius`, `shadow`, `tone`을 지웠다. 심각도(`severity`)는 행(`PolicyFindingsItem`) prop이다.
+- `pagination`: `tone`, `shadow`를 지웠다. `compact` 형태를 지웠다.
+- `policy-findings`: 패널 면이 없는 `ghost`만 남기고 `variant`, `radius`, `shadow`, `tone`을 지웠다. 심각도(`severity`)는 행(`PolicyFindingsItem`) prop이다. 요약(`PolicyFindingsSummary`)과 목록(`PolicyFindingsList`)을 따로 쓸 수 있게 나눴다(모양은 그대로).
 - `position-size`: 꾸밈 prop(`tone`, `variant`, `radius`, `shadow`, `size`)을 모두 지우고 기본 디자인 하나만 둔다.
 - `resize-handle`: 배치와 동작 prop만 남기고 `tone`, `variant`, `radius`, `shadow`, `size`를 지웠다. 선은 호버에서 테두리색, 포커스와 끌기에서 잉크색 하나다.
 - `separator`: 항상 컨테이너 크기만큼 늘어난다(가로선은 전체 너비, 세로선은 줄 높이). `spacing` prop(`none`, `xs`, `sm`, `md`, `lg`, `xl`)으로 선 양옆 여백을 정한다. `tone`, `radius`, `shadow`를 지웠고 `variant`는 선 세기(`solid`, `soft`, `outline`)만 남겼다.
