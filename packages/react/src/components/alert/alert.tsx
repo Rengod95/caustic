@@ -54,7 +54,8 @@ const defaultIcon: Record<Tone, ReactNode> = { neutral: <Info />, info: <Info />
  * Keys for the actions, taken from their content: the label text, href and emphasis. An action whose content repeats an
  * earlier one gets the next occurrence number, so every key is unique and none is an array position.
  */
-function actionKeys(actions: AlertAction[]): { key: string; action: AlertAction }[] {
+function actionKeys(actions: AlertAction[] | undefined): { key: string; action: AlertAction }[] {
+  if (actions === undefined) return [];
   const seen = new Map<string, number>();
   return actions.map(action => {
     const content = JSON.stringify([typeof action.label === 'string' ? action.label : '', action.href ?? '', action.primary === true]);
@@ -88,7 +89,7 @@ export function Alert({
       <div data-slot="alert-body" className={alertBody}>{children}</div>
       {hasAction && (
         <div data-slot="alert-action" className="flex flex-none items-center gap-6">
-          {actionKeys(actions ?? []).map(({ key, action: a }) => {
+          {actionKeys(actions).map(({ key, action: a }) => {
             // Tone-matched: primary = tone solid, the rest tone soft.
             const tv = { tone: t, variant: a.primary ? 'solid' as const : 'soft' as const };
             return a.href !== null && a.href !== undefined
@@ -100,7 +101,7 @@ export function Alert({
       )}
       {/* label is required by IconButton's type; when the consumer omits dismissLabel it is the empty string, so no name text is drawn (no English fallback). */}
       {dismissible && (
-        <span data-slot="alert-dismiss-box" className={alertDismiss}><IconButton data-slot="alert-dismiss" size="xs" label={dismissLabel ?? ''} onClick={() => onDismiss?.()}><X /></IconButton></span>
+        <span data-slot="alert-dismiss-box" className={alertDismiss}><IconButton data-slot="alert-dismiss" size="xs" label={typeof dismissLabel === 'string' ? dismissLabel : ''} onClick={() => onDismiss?.()}><X /></IconButton></span>
       )}
       </ToneScopeContext>
     </div>
