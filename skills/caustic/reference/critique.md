@@ -41,8 +41,10 @@ For each question, note one line: pass, or what you changed. Do not score.
 
 ## 5. Agent light
 
-- The agent light (`agent-rim`, the orb, the shimmer, the spectrum utilities) appears only where the agent is present,
-  working, or waiting. Find each one and name the agent fact it marks; remove any that marks nothing.
+- The agent light is the glow beam on the chat input (its bottom edge, only while a turn runs or waits), the bottom
+  edge of a running tool chip and the line under a loading header. Find every light, orb, shimmer or spectrum utility
+  (`agent-rim`, `orb`, `shimmer`, `spectrum-fill`, `spectrum-line`) in the screen and name the agent fact it marks;
+  remove any that marks nothing, and any agent mark made from colour, shadow or motion of your own.
 - Everything readable is one sans family (`Message` and `Thinking` set agent replies in the `prose` style). Mono is
   only for real code: a diff, a copy line, inline code, a command line.
 - On the canvas the human selection has square handles; do not reuse it for marks the agent draws.
