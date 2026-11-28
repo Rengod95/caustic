@@ -1,4 +1,5 @@
 import { Archive, Bell, Component, Copy, Diamond, Download, Ellipsis, Flag, Frame, KeyRound, Trash2, User, WandSparkles } from '../../icons/index.ts';
+import { defined } from '../../lib/defined.ts';
 import { defineFixture, withParts } from '../../lib/fixture.ts';
 import { Avatar } from '../avatar/avatar.tsx';
 import { Badge } from '../badge/badge.tsx';
@@ -89,7 +90,7 @@ export default defineFixture({
     if (reorderable) {
       return (
         <List {...labels} heading="Theme priority" numbered {...rest} reorderable onReorder={onReorder as never}>
-          <ListRow itemValue="lagoon" title="Lagoon" description="Default" dragging={dragging} />
+          <ListRow itemValue="lagoon" title="Lagoon" description="Default" {...defined({ dragging })} />
           <ListRow itemValue="lagoon-dark" title="Lagoon Dark" description="Inherits Lagoon" />
           <ListRow itemValue="orbit-brand" title="Orbit Brand" description="Imported" />
           <ListRow itemValue="high-contrast" title="High contrast" description="Draft" end={<Badge>Draft</Badge>} />
@@ -102,10 +103,10 @@ export default defineFixture({
           {rowActions === 'swipe' ? (
             <ListRow
               leading={<Avatar name="Mina Kang" color="coral" size="lg" />} title="Mina commented" description="Total should be bold, not the label." end="2m"
-              actions={tray()} defaultOpen={defaultOpen} onAction={onAction} onOpenChange={onOpenChange}
+              actions={tray()} {...defined({ defaultOpen, onAction, onOpenChange })}
             />
           ) : (
-            <ListRow title="tokens.css" description="112 lines" actions={tools} onAction={onAction} />
+            <ListRow title="tokens.css" description="112 lines" actions={tools} {...defined({ onAction })} />
           )}
         </List>
       );
@@ -114,7 +115,7 @@ export default defineFixture({
       return (
         <List heading="Variant axes" headingEnd={options} {...rest}>
           {axes}
-          <ListAddRow onAdd={onAdd}>Add axis</ListAddRow>
+          <ListAddRow {...defined({ onAdd })}>Add axis</ListAddRow>
         </List>
       );
     }
@@ -123,7 +124,7 @@ export default defineFixture({
         <ListGroupHeading>Settings</ListGroupHeading>
         <List heading="Workspace" headingEnd="3" {...rest}>
           <ListRow
-            icon={<User />} tint={tint} title="Account" description="mina@example.com" value="Mentions only"
+            icon={<User />} {...defined({ tint })} title="Account" description="mina@example.com" value="Mentions only"
             end="2m" navigates onClick={onClick ?? (() => {})}
           />
           <ListRow thumb={<ThumbA />} duration="0:12" title="Checkout prototype" description="Recording, Jun, 1h ago" />

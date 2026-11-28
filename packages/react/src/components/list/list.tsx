@@ -6,6 +6,7 @@ import {
   type ReactElement, type ReactNode, type Ref,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
+import { defined } from '../../lib/defined.ts';
 import type { BlockRadius, Size } from '../../lib/common-props.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { playRowPresence } from '../../lib/motion-presets.tsx';
@@ -182,7 +183,7 @@ export function List(props: ListProps) {
     if (!e.present && id != null && !controlled.includes(id)) controlled.splice(Math.min(i, controlled.length), 0, id);
   });
 
-  const ownSelection = useListSelection({ mode: selectionMode, indicator, value, defaultValue, onValueChange, disabled });
+  const ownSelection = useListSelection(defined({ mode: selectionMode, indicator, value, defaultValue, onValueChange, disabled }));
   const selection = selectionProp ?? (selectionMode !== 'none' ? ownSelection : null);
   const ownReorder = useListReorder({
     items, order: controlled, defaultOrder, onReorder, numbered, enabled: reorderable,
