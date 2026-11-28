@@ -4,12 +4,12 @@ declare module '@caustic/tokens/tokens' {
   type Role = [family: 'ui' | 'voice' | 'mono', size: number, lineHeight: number, weight: number, tracking: number, transform?: string];
   interface Tokens {
     meta: { name: string; version: string; prefix: string };
-    hueSteps: number[];
-    hues: Record<string, { name: string; hue: number; live?: boolean; role: string }>;
-    neutral: { name: string; hue: number };
+    gray: Record<string, number>;
+    /** hue name → [hue angle, step → [lightness, chroma]] */
+    hues: Record<string, [number, Record<string, [number, number]>]>;
     themes: { light: Record<string, string>; dark: Record<string, string> };
     resolved: { light: Record<string, Rgba>; dark: Record<string, Rgba> };
-    primitiveHex: Record<string, Record<string, string>>;
+    primitiveHex: Record<string, string>;
     space: Record<string, number>;
     inset: Record<string, [number, number]>;
     radius: Record<string, number>;

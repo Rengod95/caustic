@@ -22,31 +22,59 @@ function Swatch({ color, className = 'h-32 w-full' }: { color: string; className
   );
 }
 
-// ───────────────────────── Color ramps
+// ───────────────────────── Color primitives
 
-function ColorPage() {
-  const steps = T.hueSteps;
-  const ramp = (key: string, name: string, role: string, live: boolean, stepList: (string | number)[]) => (
-    <div key={key} className="grid gap-8">
-      <div className="flex flex-wrap items-baseline gap-8"><h3 className="m-0 font-ui text-title-sm">{name}</h3><span className="font-ui text-body text-text-tertiary">{role}</span>{live ? <Badge variant="solid">follows the hue slider</Badge> : null}</div>
-      <div className="grid grid-cols-6 gap-6 min-[900px]:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
-        {stepList.map(s => (
-          <div key={s} className="grid min-w-0 gap-4">
-            <span aria-hidden className="block h-48 rounded-md shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]" style={{ background: `var(--cs-${key}-${s})` }} />
-            <span className="font-mono text-code-sm text-text">{s}</span>
-            <span className="truncate font-mono text-code-sm text-text-tertiary">{T.primitiveHex[key]?.[String(s)]}</span>
-          </div>
-        ))}
-      </div>
+/** What each hue step is for (FOUNDATION.md, Color). */
+const stepRole: Record<string, string> = {
+  50: 'Pale wash in the light theme',
+  100: 'Face, and edge in the light theme',
+  200: 'Text on dark backgrounds',
+  300: 'Marks: dots, icons, charts',
+  400: 'Fill that carries white text, and state marks in the light theme',
+  500: 'Text on light backgrounds',
+  600: 'Edge in the dark theme',
+  800: 'Wash in the dark theme',
+  900: 'Ink on surfaces',
+};
+const stepGrid = 'grid grid-cols-[repeat(auto-fill,minmax(calc(var(--spacing)*64),1fr))] gap-8';
+
+/** One row of swatches: the primitive steps of a gray scale or a hue, read from the token source. */
+function StepRow({ name, steps }: { name: string; steps: string[] }) {
+  return (
+    <div className={stepGrid}>
+      {steps.map(s => (
+        <div key={s} className="grid min-w-0 gap-4">
+          <Swatch color={`var(--cs-${name}-${s})`} className="h-48 w-full" />
+          <span className="font-mono text-code-sm text-text">{s}</span>
+          <span className="truncate font-mono text-code-sm text-text-tertiary">{T.primitiveHex[`${name}-${s}`]}</span>
+        </div>
+      ))}
     </div>
   );
+}
+
+function ColorPage() {
+  const grayText = Object.keys(T.gray);
   return (
     <>
-      <Section id="ramps" title="Ramps" description="Six ramps of 11 steps each, 1 (lightest) to 11 (darkest). The five chromatic ramps share one lightness and chroma curve, so changing the accent hue keeps contrast. Hex values are the defaults (accent at hue 205).">
+      <Section id="gray" title="Gray" description="Neutral steps in OKLCH lightness with chroma 0. The lighter the shade, the smaller the number. The gaps between steps are intentional: a step exists only when a role needs it.">
+        <StepRow name="gray" steps={grayText} />
+      </Section>
+      <Section id="hues" title="Hues" description="Each step number plays the same role in every hue. State hues have the full set of steps. Category hues have only the steps they need.">
         <div className="grid gap-24">
-          {Object.entries(T.hues).map(([key, h]) => ramp(key, h.name, `${h.role}, hue ${h.hue}`, Boolean(h.live), steps))}
-          {ramp('neutral', T.neutral.name, 'Surfaces, text and borders, true neutral, chroma 0', false, Object.keys(T.primitiveHex.neutral ?? {}))}
+          {Object.entries(T.hues).map(([name, [hue, steps]]) => (
+            <div key={name} className="grid gap-8">
+              <div className="flex flex-wrap items-baseline gap-8">
+                <h3 className="m-0 font-ui text-title-sm capitalize">{name}</h3>
+                <span className="font-ui text-body text-text-tertiary">hue {hue}°</span>
+              </div>
+              <StepRow name={name} steps={Object.keys(steps)} />
+            </div>
+          ))}
         </div>
+      </Section>
+      <Section id="step-roles" title="Step roles">
+        <Bullets items={Object.entries(stepRole).map(([step, role]) => <><Mono>{step}</Mono> {role}</>)} />
       </Section>
       <Section id="spectrum" title="Agent spectrum" description="Three stops that only mark agent presence, work or provenance (P2). Never decoration.">
         <div className="grid gap-8">
@@ -58,8 +86,8 @@ function ColorPage() {
       </Section>
       <Section title="Usage">
         <Bullets items={[
-          <>Components read semantic tokens (<Mono>bg-surface</Mono>), never ramp steps.</>,
-          'Mint, Amber, Coral and Iris mean status. Do not use them as decoration.',
+          <>Components read semantic tokens (<Mono>bg-surface</Mono>), never primitive steps.</>,
+          'State hues (green, yellow, coral, blue) show state only. Category hues show category only. Do not use either as decoration.',
         ]} />
       </Section>
     </>
@@ -89,7 +117,7 @@ function SemanticPage() {
   };
   return (
     <>
-      <p className="m-0 max-w-[66ch] font-ui text-prose text-text-secondary">{names.length} roles. Each one points at a ramp step per theme; light and dark are shown side by side regardless of the global theme.</p>
+      <p className="m-0 max-w-[66ch] font-ui text-prose text-text-secondary">{names.length} roles. Each one points at a primitive per theme; light and dark are shown side by side regardless of the global theme.</p>
       {groups.map(([group, list]) => (
         <Section key={group} id={group} title={group}>
           <div className="grid gap-8">
