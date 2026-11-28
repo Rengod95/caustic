@@ -1,15 +1,15 @@
 'use client';
 import { cloneElement, isValidElement, type ComponentProps, type CSSProperties, type KeyboardEvent, type ReactElement, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { radiusClass, shadowClass, type CommonProps } from '../../lib/common-props.ts';
+import { radiusClass, type CommonProps } from '../../lib/common-props.ts';
 import { colorWellPaintVariants, colorWellVariants } from './color-well.variants.ts';
 
 /**
- * Common props (lib/common-props.ts): variant = the swatch edge (default outline: the 1px hairline; solid 2px, soft a 3px
- * mat, ghost none), tone = the edge colour (default neutral = swatch.edge), size = 16 · 20 · 32 · 40 (default md),
- * radius = corners (default md; sm at size sm), shadow = elevation (default none). The paint never changes.
+ * Common props this swatch supports (lib/common-props.ts): variant = the swatch edge (default outline: the 1px hairline;
+ * solid 2px, soft a 3px mat, ghost none), size = 16, 20, 32, 40 (default md), radius = corners (default md: the size
+ * sets its own corner). The paint never changes.
  */
-export interface ColorWellProps extends Omit<ComponentProps<'span'>, 'color'>, CommonProps {
+export interface ColorWellProps extends Omit<ComponentProps<'span'>, 'color'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
   /** CSS color or gradient to paint, drawn over a checkerboard so a translucent paint reads. Runtime data, set as a custom property. */
   color?: string | undefined;
   /** Multi-selection with differing paints: a hatch instead of a color. */
@@ -21,13 +21,13 @@ export interface ColorWellProps extends Omit<ComponentProps<'span'>, 'color'>, C
 }
 
 /** The swatch of a paint: flat color, gradient or alpha over a checkerboard. A button when it has an onClick (or asChild). */
-export function ColorWell({ size, tone, variant, radius, shadow, color, mixed = false, selected = false, asChild = false, className, style, children, onClick, ...props }: ColorWellProps) {
+export function ColorWell({ size, variant, radius, color, mixed = false, selected = false, asChild = false, className, style, children, onClick, ...props }: ColorWellProps) {
   const interactive = asChild || onClick != null;
   const vars = { ...style, ...(color ? { '--well-color': color } : {}) } as CSSProperties;
-  const inner: ReactNode = <span data-slot="color-well-paint" aria-hidden className={colorWellPaintVariants({ mixed, edge: variant, edgeTone: tone })} />;
+  const inner: ReactNode = <span data-slot="color-well-paint" aria-hidden className={colorWellPaintVariants({ mixed, edge: variant })} />;
   const className2 = cn(
     colorWellVariants({ size, interactive }),
-    radius && radius !== 'md' && radiusClass[radius], shadow && shadow !== 'none' && shadowClass[shadow], className,
+    radius && radius !== 'md' && radiusClass[radius], className,
   );
   const state = { 'data-size': size ?? 'md', 'data-selected': selected || undefined, 'data-mixed': mixed || undefined };
   if (asChild && isValidElement(children)) {

@@ -53,17 +53,18 @@ export const changeDetailKindVariants = cva('inline-grid w-40 place-items-center
 });
 export type ChangeDetailKindProps = VariantProps<typeof changeDetailKindVariants>;
 
-/** Machine values are mono; size steps the mono role (xs mono-micro, sm mono-sm, md mono-md, lg mono-lg). */
+/** The layer path takes the parent family; size steps its type (xs, sm and md at code-sm, lg at title-lg). */
 export const changeDetailPathVariants = cva('font-normal text-text', {
-  variants: { size: { xs: 'font-mono text-code-sm', sm: 'font-mono text-code-sm', md: 'font-mono text-code-sm', lg: 'font-mono text-title-lg' } },
+  variants: { size: { xs: 'text-code-sm', sm: 'text-code-sm', md: 'text-code-sm', lg: 'text-title-lg' } },
   defaultVariants: { size: 'md' },
 });
 export const changeDetailValuesVariants = cva('col-start-2 flex flex-wrap items-center gap-6 font-normal', {
-  variants: { size: { xs: 'font-mono text-code-sm', sm: 'font-mono text-code-sm', md: 'font-mono text-code-sm', lg: 'font-mono text-title-lg' } },
+  variants: { size: { xs: 'text-code-sm', sm: 'text-code-sm', md: 'text-code-sm', lg: 'text-title-lg' } },
   defaultVariants: { size: 'md' },
 });
-/** The old value: the danger wash with its edge, status text, struck through. The new value: the success wash with its edge, status text. */
-export const changeDetailFromVariants = cva('inline-flex items-center gap-4 rounded-xs bg-danger-wash px-6 py-px font-medium text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]');
-export const changeDetailToVariants = cva('inline-flex items-center gap-4 rounded-xs bg-success-wash px-6 py-px font-medium text-success-text no-underline shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]');
+/** The old value: the danger wash with its edge, status text, struck through. The new value: the success wash with its edge, status text.
+ *  Both are raw values, so they take the monospace family. */
+export const changeDetailFromVariants = cva('inline-flex items-center gap-4 rounded-xs bg-danger-wash px-6 py-px font-mono font-medium text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]');
+export const changeDetailToVariants = cva('inline-flex items-center gap-4 rounded-xs bg-success-wash px-6 py-px font-mono font-medium text-success-text no-underline shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]');
 export const changeDetailArrowVariants = cva('inline-flex size-icon-sm shrink-0 text-text-secondary [&_svg]:size-full');
 export const changeDetailSwatchVariants = cva('size-10 shrink-0 rounded-xs bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]');

@@ -4,16 +4,15 @@ import { cva, type VariantProps } from 'class-variance-authority';
 export const inspectorBindingsVariants = cva('grid gap-8 font-ui');
 
 /**
- * Common radius / shadow (lib/common-props). The stack is frameless, so they apply to its cards: every row and the add
- * row (InspectorBindings passes them down). Unset keeps the lg radius and no elevation.
+ * Common radius (lib/common-props). The stack is frameless, so it applies to its cards: every row and the add row
+ * (InspectorBindings passes it down). Unset keeps the lg radius.
  */
 export const inspectorBindingsFrameVariants = cva('', {
   variants: {
-    // Common radius / shadow (lib/common-props): the default key is the component's own look (no class).
+    // Common radius (lib/common-props): the default key is the component's own look (no class).
     radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: '', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-    shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
-  defaultVariants: { radius: 'lg', shadow: 'none' },
+  defaultVariants: { radius: 'lg' },
 });
 
 /**
@@ -48,10 +47,10 @@ export const inspectorBindingsActionVariants = cva('flex items-center justify-se
 });
 
 /**
- * The bound token as a button across the full row. The variant is its emphasis and the tone its colour family
- * (lib/common-props): soft accent (default) is the accent soft selector with primary text in the inherited font; solid = solid 9 fill
- * with the tone on text (neutral: ink); outline = border 6 edge, no fill; ghost = no fill or edge.
- * Mixed overrides the tone and the variant: warning soft with the warning border-strong edge (the compounds below run last).
+ * The bound token as a button across the full row. The variant is its emphasis (lib/common-props): soft (default) is the
+ * muted surface with the text in the inherited font; solid is the inverse fill with inverse text; outline is a border edge
+ * with no fill; ghost has no fill or edge. Mixed overrides the variant: warning soft with a warning edge (its compound
+ * runs last).
  */
 export const inspectorBindingsSelectorVariants = cva(
   [
@@ -60,7 +59,6 @@ export const inspectorBindingsSelectorVariants = cva(
   ],
   {
     variants: {
-      tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
       variant: {
         solid: 'bg-surface-inverse text-text-inverse',
         soft: 'bg-surface-muted',
@@ -76,56 +74,24 @@ export const inspectorBindingsSelectorVariants = cva(
       },
     },
     compoundVariants: [
-      // solid × tone
-      { variant: 'solid', tone: 'accent', className: 'bg-surface-inverse text-text-inverse' },
-      { variant: 'solid', tone: 'success', className: 'bg-success-solid text-success-on' },
-      { variant: 'solid', tone: 'warning', className: 'bg-warning-solid text-warning-on' },
-      { variant: 'solid', tone: 'danger', className: 'bg-danger-solid text-danger-on' },
-      { variant: 'solid', tone: 'info', className: 'bg-info-solid text-info-on' },
-      { variant: 'solid', tone: 'agent', className: 'bg-surface-inverse text-text-inverse' },
-      // soft × tone
-      { variant: 'soft', tone: 'accent', className: 'bg-surface-muted' },
-      { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
-      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
-      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
-      { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
-      { variant: 'soft', tone: 'agent', className: 'bg-surface-muted' },
-      // outline × tone
-      { variant: 'outline', tone: 'accent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-      { variant: 'outline', tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
-      { variant: 'outline', tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
-      { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
-      { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
-      { variant: 'outline', tone: 'agent', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-      // mixed (last, so it wins over the tone and variant cells)
+      // mixed (last, so it wins over the variant cells)
       { binding: 'mixed', className: 'bg-warning-wash text-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge),var(--cs-focus)]' },
     ],
-    defaultVariants: { tone: 'accent', variant: 'soft', binding: 'bound', size: 'md' },
+    defaultVariants: { variant: 'soft', binding: 'bound', size: 'md' },
   },
 );
 export type InspectorBindingsVariantProps = Pick<VariantProps<typeof inspectorBindingsSelectorVariants>, 'binding'>;
 
-/** Link glyph and chevron: 12px in the tone text (on text on a solid selector); warning text on a mixed row. */
+/** Link glyph and chevron: 12px in primary text (inverse text on a solid selector); warning text on a mixed row. */
 export const inspectorBindingsGlyphVariants = cva('size-icon-xs flex-none stroke-[1.75]', {
   variants: {
-    tone: {
-      neutral: 'text-text-secondary', accent: 'text-text', success: 'text-success-text', warning: 'text-warning-text',
-      danger: 'text-danger-text', info: 'text-info-text', agent: 'text-text-secondary',
-    },
-    variant: { solid: '', soft: '', outline: '', ghost: '' },
+    variant: { solid: 'text-text-inverse', soft: 'text-text', outline: 'text-text', ghost: 'text-text' },
     binding: { bound: '', mixed: '' },
   },
   compoundVariants: [
-    { variant: 'solid', tone: 'neutral', className: 'text-text-inverse' },
-    { variant: 'solid', tone: 'accent', className: 'text-text-inverse' },
-    { variant: 'solid', tone: 'success', className: 'text-success-on' },
-    { variant: 'solid', tone: 'warning', className: 'text-warning-on' },
-    { variant: 'solid', tone: 'danger', className: 'text-danger-on' },
-    { variant: 'solid', tone: 'info', className: 'text-info-on' },
-    { variant: 'solid', tone: 'agent', className: 'text-text-inverse' },
     { binding: 'mixed', className: 'text-warning-text' },
   ],
-  defaultVariants: { tone: 'accent', variant: 'soft', binding: 'bound' },
+  defaultVariants: { variant: 'soft', binding: 'bound' },
 });
 
 /** Token color: an 18px square with a 1px inset ring; the fill is the --swatch custom property. */

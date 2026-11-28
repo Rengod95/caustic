@@ -44,7 +44,7 @@ export interface PaintWellDraft {
   dirty: boolean;
 }
 
-export interface PaintWellProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, CommonProps {
+export interface PaintWellProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
   /** Controlled paint: hex digits without # and alpha 0-100. */
   value?: PaintValue | undefined;
   /** Uncontrolled initial paint. */
@@ -97,7 +97,7 @@ const validHex = (v: string) => /^[0-9a-fA-F]+$/.test(v) && [3, 4, 6, 8].include
 export function PaintWell({
   value, defaultValue = fallback, token, tokenColor, labels, mixed = false, invalid: invalidProp = false, describedBy, anchor = 'row', detachable = true, tokenLabel, limits, message, disabled = false, commitMode = 'live', reserved,
   invalidMessage, onDraftChange, onPreviewChange, onValueChange, onWellClick, onDetach, onFieldFocus, onFieldBlur, onFieldCommit,
-  tone, variant, radius, shadow, size, className, ...allProps
+  variant, radius, size, className, ...allProps
 }: PaintWellProps) {
   const invalid = invalidProp === true || (typeof invalidProp === 'object' && invalidProp.hex === true);
   const contract = useFieldContract<PaintWellChange, PaintWellField>({ invalid: typeof invalidProp === 'object' ? invalidProp : undefined, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
@@ -136,7 +136,7 @@ export function PaintWell({
   return (
     <div
       data-slot="paint-well" data-bound={bound || undefined} data-mixed={isMixed('hex') || isMixed('alpha') || wellMixed || undefined}
-      data-invalid={hexBad || contract.isInvalid('alpha') || (commitMode === 'release' && hexInvalid) || undefined} className={cn(paintWellVariants({ tone, variant, radius, shadow }), className)} {...props}
+      data-invalid={hexBad || contract.isInvalid('alpha') || (commitMode === 'release' && hexInvalid) || undefined} className={cn(paintWellVariants({ variant, radius }), className)} {...props}
     >
       <div data-slot="paint-well-row" className={paintWellRowVariants({ size })}>
         <div

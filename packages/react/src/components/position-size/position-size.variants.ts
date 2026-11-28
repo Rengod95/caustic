@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 
-/** The geometry block: one default design, a bare column of rows 8px apart. It takes no styling props. */
-export const positionSizeVariants = cva('grid gap-8 font-ui');
+/** The geometry block: one default design, a bare column of rows 8px apart. Digits are tabular, so the readouts line up. It takes no styling props. */
+export const positionSizeVariants = cva('grid gap-8 font-ui tabular-nums');
 
 // Rows (owner 2026-10-28): X, Y and rotation share the first row in three equal columns (X and Y need no half width);
 // W and H keep two columns and the lock; the flips and the constraints button sit below, at the two ends.

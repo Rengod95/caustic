@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
-// FontOptions has no tone, variant, shadow or size: a column of the sample stage and the axis rows,
+// FontOptions has no variant or size: a column of the sample stage and the axis rows,
 // 16px apart. radius shapes the stage.
 export const fontOptionsVariants = cva('flex min-w-0 flex-col gap-16 font-ui');
 
@@ -19,9 +19,9 @@ export const fontOptionsSampleVariants = cva(
 
 export const fontOptionsAxesVariants = cva('flex flex-col gap-12');
 
-// 44px tag column (otp-w), the ruler, the 56px field.
-export const fontOptionsAxisVariants = cva('grid h-control-lg grid-cols-[var(--cs-control-compact-2xl)_1fr_var(--cs-size-axis-field-w)] items-center gap-8');
+// 44px tag column (otp-w), the ruler, the 56px field. Tabular figures on the row, so the axis values line up from row to row.
+export const fontOptionsAxisVariants = cva('grid h-control-lg grid-cols-[var(--cs-control-compact-2xl)_1fr_var(--cs-size-axis-field-w)] items-center gap-8 tabular-nums');
 
-export const fontOptionsAxisTagVariants = cva('font-mono text-code-sm text-text-secondary');
+export const fontOptionsAxisTagVariants = cva('text-code-sm text-text-secondary');
 
 export type FontOptionsVariantProps = VariantProps<typeof fontOptionsVariants>;

@@ -52,7 +52,7 @@ export default defineFixture({
         </section>
         <section className="grid content-start gap-8 p-12">
           <Menu inline aria-label="Width sizing" className="min-w-0 glass-shadow-3">
-            <MenuItem icon={<MoveHorizontal />} end={<span className="font-mono">640</span>}>Fixed width</MenuItem>
+            <MenuItem icon={<MoveHorizontal />} end={<span className="tabular-nums">640</span>}>Fixed width</MenuItem>
             <MenuItem icon={<Minimize2 />}>Hug contents</MenuItem>
             <MenuItem selected icon={<Check />}>Fill container</MenuItem>
             <MenuSeparator />

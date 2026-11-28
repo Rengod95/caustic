@@ -17,8 +17,8 @@ const POSITIONS: AlignmentPosition[] = [
   'top-left', 'top-center', 'top-right', 'middle-left', 'middle-center', 'middle-right', 'bottom-left', 'bottom-center', 'bottom-right',
 ];
 
-/** Common props: variant / radius / shadow style the well, tone the well and the selected bars, size the pad box. */
-export interface AlignmentPadProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'dir'>, CommonProps {
+/** Common props: variant and radius style the well, size sets the pad box. */
+export interface AlignmentPadProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'dir'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
   /** aria-label of the group ("Alignment"). Required; no built-in default. */
   label: string;
   /** aria-label of each cell ("Top left" ...). Required; no built-in default. */
@@ -35,7 +35,7 @@ export interface AlignmentPadProps extends Omit<ComponentProps<'div'>, 'defaultV
 
 /** 3×3 radio grid that picks where children sit inside an auto-layout frame. */
 export function AlignmentPad({
-  label, cellLabels, value, defaultValue = 'middle-left', onValueChange, orientation = 'row', disabled = false, tone, variant, radius, shadow, size, className, onKeyDown, ...props
+  label, cellLabels, value, defaultValue = 'middle-left', onValueChange, orientation = 'row', disabled = false, variant, radius, size, className, onKeyDown, ...props
 }: AlignmentPadProps) {
   const [current, setCurrent] = useControllableState<AlignmentPosition>({ value, defaultValue, onChange: onValueChange });
   const cells = useRef<(HTMLButtonElement | null)[]>([]);
@@ -59,7 +59,7 @@ export function AlignmentPad({
       aria-label={label}
       aria-disabled={disabled || undefined}
       data-orientation={orientation}
-      className={cn(alignmentPadVariants({ tone, variant, radius, shadow, size }), className)}
+      className={cn(alignmentPadVariants({ variant, radius, size }), className)}
       onKeyDown={move}
       {...props}
     >
@@ -80,7 +80,7 @@ export function AlignmentPad({
             className={alignmentPadCell()}
             onClick={() => setCurrent(position)}
           >
-            <span data-slot="alignment-pad-mark" aria-hidden className={cn(alignmentPadMark({ checked, orientation, tone }))} />
+            <span data-slot="alignment-pad-mark" aria-hidden className={cn(alignmentPadMark({ checked, orientation }))} />
           </button>
         );
       })}

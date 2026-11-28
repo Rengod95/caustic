@@ -1,10 +1,9 @@
 import { cva } from 'class-variance-authority';
 
-// Common props (lib/common-props.ts): variant = the surface (solid, the default dialog, is the thick floating material;
-// embedded pickers default to ghost: no surface), shadow = the material elevation (glass-shadow; ColorPicker adds
-// shadowClass for the non-glass variants), size = the body padding and gaps (body variants below; the width stays
-// size-color-picker-w), tone = the paint-type glyphs at rest (type variants below); radius is applied by ColorPicker
-// with radiusClass after these classes.
+// Common props this popup supports (lib/common-props.ts): variant = the surface (solid, the default dialog, is the thick
+// floating material; embedded pickers default to ghost: no surface), shadow = the material elevation (glass-shadow;
+// ColorPicker adds shadowClass for the non-glass variants), size = the body padding and gaps (body variants below; the
+// width stays size-color-picker-w); radius is applied by ColorPicker with radiusClass after these classes.
 // The motion is the popover's (ColorPickerPopover is a Radix content that passes its state and origin to this root); a
 // picker that is not a Radix content has no data-state and does not animate.
 export const colorPickerVariants = cva('relative grid max-w-full text-body text-text outline-none origin-(--radix-popover-content-transform-origin) data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side', {
@@ -16,15 +15,14 @@ export const colorPickerVariants = cva('relative grid max-w-full text-body text-
     variant: {
       solid: 'glass glass-thick',
       soft: 'bg-fill-pressed',
-      outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
+      outline: 'bg-surface inset-ring inset-ring-border',
       ghost: '',
     },
     shadow: { none: '[--cs-shadow:none]', '1': 'glass-shadow-1', '2': 'glass-shadow-2', '3': 'glass-shadow-3', '4': 'glass-shadow-4', '5': 'glass-shadow-5' },
     size: { xs: '', sm: '', md: '', lg: '' },
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     radius: { none: '', '2xs': '', xs: '', sm: '', md: '', lg: '', xl: '', '2xl': '', '3xl': '', '4xl': '', full: '' },
   },
-  defaultVariants: { embedded: false, variant: 'solid', shadow: '4', size: 'md', tone: 'neutral', radius: '2xl' },
+  defaultVariants: { embedded: false, variant: 'solid', shadow: '4', size: 'md', radius: '2xl' },
 });
 
 export const colorPickerHeaderVariants = cva('flex items-center gap-4 px-8 pt-8');
@@ -33,29 +31,18 @@ export const colorPickerHeaderVariants = cva('flex items-center gap-4 px-8 pt-8'
 // rest: they inherit from a Radix popover's enter modifiers, and this fade is opacity only.
 export const colorPickerTypesVariants = cva(['flex gap-2 px-8 pt-8', 'animate-enter [--cs-enter-x:0] [--cs-enter-y:0] [--cs-enter-scale:1]']);
 
-export const colorPickerTypeVariants = cva(
-  [
-    'grid size-control-md shrink-0 cursor-pointer place-items-center rounded-sm outline-none',
-    'transition-control press-sm',
-    'hover:bg-fill-hover hover:text-text focus-visible:shadow-focus',
-    // Checked inverts (selected utility: ink fill, paper glyph, no edge); disabled drops the inversion to disabled colour.
-    'aria-checked:not-disabled:selected aria-checked:not-disabled:hover:bg-surface-inverse',
-    'disabled:cursor-default disabled:text-text-disabled disabled:hover:bg-transparent disabled:aria-checked:bg-surface-muted',
-    '[&_svg]:size-icon-sm',
-  ],
-  {
-    // The rest glyph colour by the picker tone (neutral = tertiary); hover and checked are the same in every tone.
-    variants: {
-      typeTone: {
-        neutral: 'text-text-tertiary', accent: 'text-text', success: 'text-success-text', warning: 'text-warning-text',
-        danger: 'text-danger-text', info: 'text-info-text', agent: 'text-text-secondary',
-      },
-    },
-    defaultVariants: { typeTone: 'neutral' },
-  },
-);
+// The rest glyph is the neutral graphic step (tertiary); hover and checked set their own colours in every paint type.
+export const colorPickerTypeVariants = cva([
+  'grid size-control-md shrink-0 cursor-pointer place-items-center rounded-sm text-text-tertiary outline-none',
+  'transition-control press-sm',
+  'hover:bg-fill-hover hover:text-text focus-visible:shadow-focus',
+  // Checked inverts (selected utility: ink fill, paper glyph, no edge); disabled drops the inversion to disabled colour.
+  'aria-checked:not-disabled:selected aria-checked:not-disabled:hover:bg-surface-inverse',
+  'disabled:cursor-default disabled:text-text-disabled disabled:hover:bg-transparent disabled:aria-checked:bg-surface-muted',
+  '[&_svg]:size-icon-sm',
+]);
 
-export const colorPickerGlyphVariants = cva('block size-icon-sm rounded-xs shadow-[inset_0_0_0_1.5px_currentColor]', {
+export const colorPickerGlyphVariants = cva('block size-icon-sm rounded-xs inset-ring-[1.5px] inset-ring-current', {
   variants: {
     kind: {
       solid: 'bg-current',
@@ -91,7 +78,7 @@ export const colorPickerSlidersVariants = cva('grid items-center gap-8', {
 export const colorPickerTracksVariants = cva('grid min-w-0 gap-10');
 
 export const colorPickerPreviewVariants = cva(
-  'checker relative block size-color-preview shrink-0 overflow-hidden rounded-sm shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]',
+  'checker relative block size-color-preview shrink-0 overflow-hidden rounded-sm inset-ring inset-ring-swatch-edge',
 );
 
 export const colorPickerFieldsVariants = cva(

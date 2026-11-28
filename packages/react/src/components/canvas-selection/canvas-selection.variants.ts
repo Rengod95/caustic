@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 /**
  * One positioned rect over the canvas, drawn in currentColor: canvas.selection (select, marquee, draw) or canvas.hover
- * (hover) for the accent tone, the tone's graphic slot otherwise; the handles, rotate ring and stem take the same colour.
+ * (hover); the handles, rotate ring and stem take the same colour.
  * mode select = a 1.5px outline hugging the object; hover = a 1.5px ring; marquee = the translucent canvas.marquee tint
  * with a dashed 1px edge inside the rect and square corners (a proposal, not yet a selection outline: owner A); draw =
  * the tint with a dashed 1.5px border and the 2xs radius (the ghost of a shape being created).
@@ -18,10 +18,8 @@ export const canvasSelectionVariants = cva('pointer-events-none absolute top-(--
       marquee: 'rounded-none bg-canvas-marquee text-info outline-1 -outline-offset-1 outline-current outline-dashed',
       draw: 'rounded-xs border-[1.5px] border-dashed border-current bg-canvas-marquee text-info',
     },
-    tone: { neutral: 'text-text-tertiary', accent: '', success: 'text-success', warning: 'text-warning', danger: 'text-danger', info: 'text-info', agent: 'text-text-tertiary' },
     variant: { outline: 'bg-transparent', soft: 'bg-canvas-marquee', solid: '', ghost: 'border-transparent shadow-none outline-0' },
     radius: { none: 'rounded-none', '2xs': '', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-    shadow: { 'none': '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     size: { xs: '', sm: '', md: '', lg: '' },
   },
   compoundVariants: [
@@ -30,7 +28,7 @@ export const canvasSelectionVariants = cva('pointer-events-none absolute top-(--
     { mode: 'marquee', variant: 'solid', class: 'outline-2 -outline-offset-2' },
     { mode: 'draw', variant: 'solid', class: 'border-2' },
   ],
-  defaultVariants: { mode: 'select', tone: 'accent', variant: 'outline', radius: '2xs', shadow: 'none', size: 'md' },
+  defaultVariants: { mode: 'select', variant: 'outline', radius: '2xs', size: 'md' },
 });
 
 export type CanvasSelectionVariantProps = VariantProps<typeof canvasSelectionVariants>;
@@ -65,53 +63,26 @@ export const canvasSelectionRotateVariants = cva(
 );
 
 /**
- * CanvasSelectionLabel, the size chip (formerly CanvasSizeLabel), centered 24px below the bottom edge. At its defaults
- * (accent tone, solid) the canvas.selection fill with canvas.selection-on mono text, 18px high, full radius (a pill,
- * owner 2026-10-27). The chip axes are prefixed (chip*) so they stay apart from the root axes; CanvasSelectionLabel maps
- * its tone / variant / radius / shadow / size props onto them, and CanvasSelection passes its own tone and size.
+ * CanvasSelectionLabel, the size chip (formerly CanvasSizeLabel), centered 24px below the bottom edge. At its default
+ * (solid) the chip is the info fill with info-on text, 18px high, full radius (a pill, owner 2026-10-27), with tabular
+ * figures. The chip axes are prefixed (chip*) so they stay apart from the root axes; CanvasSelectionLabel maps its
+ * variant / radius / size props onto them, and CanvasSelection passes its size.
  */
-export const canvasSelectionLabelVariants = cva('absolute -bottom-24 left-1/2 inline-flex -translate-x-1/2 items-center whitespace-nowrap rounded-full font-mono', {
+export const canvasSelectionLabelVariants = cva('absolute -bottom-24 left-1/2 inline-flex -translate-x-1/2 items-center whitespace-nowrap rounded-full tabular-nums', {
   variants: {
-    chipTone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-    chipVariant: { solid: '', soft: '', outline: '', ghost: '' },
+    chipVariant: {
+      solid: 'bg-info text-info-on',
+      soft: 'bg-surface-muted text-text',
+      outline: 'bg-transparent text-text shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
+      ghost: 'bg-transparent text-text',
+    },
     chipRadius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: '' },
-    chipShadow: { 'none': '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     chipSize: {
-      xs: 'h-14 px-4 font-mono text-code-sm',
-      sm: 'h-16 px-6 font-mono text-code-sm',
-      md: 'h-control-compact-xs px-6 font-mono text-code-sm',
-      lg: 'h-control-compact-sm px-8 font-mono text-code-sm',
+      xs: 'h-14 px-4 text-code-sm',
+      sm: 'h-16 px-6 text-code-sm',
+      md: 'h-control-compact-xs px-6 text-code-sm',
+      lg: 'h-control-compact-sm px-8 text-code-sm',
     },
   },
-  compoundVariants: [
-    { chipTone: 'accent', chipVariant: 'solid', class: 'bg-info text-info-on' },
-    { chipTone: 'neutral', chipVariant: 'solid', class: 'bg-text-secondary text-text-inverse' },
-    { chipTone: 'success', chipVariant: 'solid', class: 'bg-success-solid text-success-on' },
-    { chipTone: 'warning', chipVariant: 'solid', class: 'bg-warning-solid text-warning-on' },
-    { chipTone: 'danger', chipVariant: 'solid', class: 'bg-danger-solid text-danger-on' },
-    { chipTone: 'info', chipVariant: 'solid', class: 'bg-info-solid text-info-on' },
-    { chipTone: 'agent', chipVariant: 'solid', class: 'bg-surface-inverse text-text-inverse' },
-    { chipTone: 'neutral', chipVariant: 'soft', class: 'bg-surface-muted text-text' },
-    { chipTone: 'accent', chipVariant: 'soft', class: 'bg-surface-muted text-text' },
-    { chipTone: 'success', chipVariant: 'soft', class: 'bg-success-wash text-success-text' },
-    { chipTone: 'warning', chipVariant: 'soft', class: 'bg-warning-wash text-warning-text' },
-    { chipTone: 'danger', chipVariant: 'soft', class: 'bg-danger-wash text-danger-text' },
-    { chipTone: 'info', chipVariant: 'soft', class: 'bg-info-wash text-info-text' },
-    { chipTone: 'agent', chipVariant: 'soft', class: 'bg-surface-muted text-text-secondary' },
-    { chipTone: 'neutral', chipVariant: 'outline', class: 'bg-transparent text-text shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { chipTone: 'accent', chipVariant: 'outline', class: 'bg-transparent text-text shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { chipTone: 'success', chipVariant: 'outline', class: 'bg-transparent text-success-text shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },
-    { chipTone: 'warning', chipVariant: 'outline', class: 'bg-transparent text-warning-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]' },
-    { chipTone: 'danger', chipVariant: 'outline', class: 'bg-transparent text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
-    { chipTone: 'info', chipVariant: 'outline', class: 'bg-transparent text-info-text shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
-    { chipTone: 'agent', chipVariant: 'outline', class: 'bg-transparent text-text-secondary shadow-[inset_0_0_0_1px_var(--cs-color-border)]' },
-    { chipTone: 'neutral', chipVariant: 'ghost', class: 'bg-transparent text-text' },
-    { chipTone: 'accent', chipVariant: 'ghost', class: 'bg-transparent text-text' },
-    { chipTone: 'success', chipVariant: 'ghost', class: 'bg-transparent text-success-text' },
-    { chipTone: 'warning', chipVariant: 'ghost', class: 'bg-transparent text-warning-text' },
-    { chipTone: 'danger', chipVariant: 'ghost', class: 'bg-transparent text-danger-text' },
-    { chipTone: 'info', chipVariant: 'ghost', class: 'bg-transparent text-info-text' },
-    { chipTone: 'agent', chipVariant: 'ghost', class: 'bg-transparent text-text-secondary' },
-  ],
-  defaultVariants: { chipTone: 'accent', chipVariant: 'solid', chipRadius: 'full', chipShadow: 'none', chipSize: 'md' },
+  defaultVariants: { chipVariant: 'solid', chipRadius: 'full', chipSize: 'md' },
 });
