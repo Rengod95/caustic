@@ -169,11 +169,12 @@ vocabulary and will outlive it.
 Severity: `warning`.
 
 **Catches** a component that needs an accessible name and has none: an icon-only button, a slider, a list or tree
-without `aria-label`, `aria-labelledby`, `label`, `title` or visible text.
+without `aria-label`, `aria-labelledby`, `label`, `title` or visible text. A raw `<button>` whose only content is an
+icon (an `svg` or a component imported from an icon package) counts too.
 
 **Why.** Screen readers announce it as an unnamed control; keyboard users cannot tell controls apart.
 
-**Fix.** Add the name the component asks for (`show --depth api` → `a11y`): `<IconButton label="Undo">`,
+**Fix.** Add the name the component asks for (`show --depth api` → `a11y`): `<IconButton label="Undo">`, `aria-label` on a raw button,
 `<Slider aria-label="Opacity">`, or `aria-labelledby` pointing at a visible heading.
 
 <a id="compose-outside-parent"></a>
@@ -206,3 +207,97 @@ has, and drifts from the rest of the screen.
 **Fix.** Use the named component: `Button` or `IconButton`, `Input`, `Checkbox`, `Switch`, `Select`, `Textarea`,
 `Dialog`, `Tabs`. When the raw element is right (a native file input wrapped by your own logic, a form `<button>` in
 a non-Caustic area), suppress the line with a reason.
+
+<a id="motion-literal"></a>
+## motion-literal
+<!-- rule:motion-literal -->
+
+Severity: `warning`.
+
+**Catches** a hard-coded duration, delay or cubic-bezier curve where a motion token exists: `duration-[300ms]`,
+`delay-[0.2s]`, `ease-[cubic-bezier(0.4,0,0.2,1)]`, `animate-[spin_1s_linear_infinite]`, `[transition:opacity_200ms]`,
+and an inline style such as `style={{ transition: 'opacity 200ms ease-out', animationDuration: 400 }}`. References
+(`duration-[var(--cs-duration-base)]`), zero values and token utilities pass. A plain numeric `duration-200` is reported
+by `token-literal`.
+
+**Why.** Literal timings do not move with the motion scale, so the screen feels different from the components around
+it. Reduced motion already stops every animation and transition globally, so it does not need its own check.
+
+**Fix.** Use `duration-quick`, `swift`, `base`, `gentle` or `slow`, and `ease-standard`, `ease-out`, `ease-in-out` or
+`ease-drawer`; a spring is the pair `ease-spring duration-spring`. In `style`, use `var(--cs-duration-base)` and
+`var(--cs-ease-standard)`.
+
+<a id="motion-overshoot"></a>
+## motion-overshoot
+<!-- rule:motion-overshoot -->
+
+Severity: `warning`.
+
+**Catches** an easing that passes its target and settles back: a `cubic-bezier()` whose y values go above 1 or below
+0, or a `linear()` with a stop above 1, in an arbitrary class (`ease-[cubic-bezier(0.34,1.56,0.64,1)]`) or an inline
+style (`transitionTimingFunction`).
+
+**Why.** Nothing in the system passes its target. The one allowed overshoot is a directly manipulated input (a slider
+thumb), and it goes through the `ease-spring-soft` token so it stays the same everywhere.
+
+**Fix.** Use `ease-spring-soft` on a directly manipulated input. Everywhere else use `ease-standard`, `ease-out` or
+`ease-in-out`, or the pair `ease-spring duration-spring` for a spring.
+
+<a id="a11y-click-on-static"></a>
+## a11y-click-on-static
+<!-- rule:a11y-click-on-static -->
+
+Severity: `warning`.
+
+**Catches** an `onClick` on a plain element (`div`, `span`, `li`, `p`, `section`, headings, table cells) that lacks a
+`role` or a `tabIndex`. Elements with `role="presentation"` or `role="none"`, `aria-hidden`, a spread of props, an `onKeyDown` or `onKeyUp` handler on the same element, or a
+handler that only calls `stopPropagation()` or `preventDefault()` pass.
+
+**Why.** Keyboard and screen reader users cannot reach or activate a click target that is not focusable and has no
+role.
+
+**Fix.** Use a `Button` (or a link). If the element must stay plain, add `role="button"`, `tabIndex={0}` and an
+`onKeyDown` handler for Enter and Space.
+
+<a id="a11y-tabindex-positive"></a>
+## a11y-tabindex-positive
+<!-- rule:a11y-tabindex-positive -->
+
+Severity: `warning`.
+
+**Catches** a `tabIndex` above 0 (`tabIndex={3}`, `tabIndex="1"`) on any element or component.
+
+**Why.** A positive tabIndex pulls the element ahead of everything else in the page, so the focus order no longer
+follows the reading order.
+
+**Fix.** Use `tabIndex={0}` to make an element focusable in document order, `tabIndex={-1}` for focus set from code,
+and reorder the markup to change the order.
+
+<a id="a11y-img-alt"></a>
+## a11y-img-alt
+<!-- rule:a11y-img-alt -->
+
+Severity: `error`.
+
+**Catches** an `<img>` with no `alt` attribute. A spread of props and `role="presentation"` pass.
+
+**Why.** Without `alt` a screen reader reads the file name. The attribute is always required; an empty one is the
+way to mark a decorative image.
+
+**Fix.** Add `alt="…"` that says what the image shows, or `alt=""` when it is decorative.
+
+<a id="a11y-aria-hidden-focusable"></a>
+## a11y-aria-hidden-focusable
+<!-- rule:a11y-aria-hidden-focusable -->
+
+Severity: `error`.
+
+**Catches** `aria-hidden` (bare, `"true"` or `{true}`) on an element that can take focus: a `button`, `a[href]`,
+`input` (except `type="hidden"`), `select`, `textarea`, an element with `tabIndex` 0 or more, or a Caustic component
+that renders one of these. `tabIndex={-1}` and `disabled` pass.
+
+**Why.** Keyboard focus lands on an element that assistive technology skips, so the user is in a place no one
+announces.
+
+**Fix.** Remove `aria-hidden`, or take the element out of the tab order as well (`tabIndex={-1}` and `disabled`, or
+render it only while it is visible).

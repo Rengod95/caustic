@@ -1,0 +1,16 @@
+export function Bad({ go }: { go: () => void }) {
+  return (
+    <div>
+      <div onClick={go}>Open</div>
+      <span role="button" onClick={go}>Open</span>
+      <li tabIndex={0} onClick={go}>Open</li>
+      <div role="button" tabIndex={0} onClick={go} onKeyDown={go}>Open</div>
+      <div role="presentation" onClick={e => e.stopPropagation()}>wrapper</div>
+      <div onClick={e => { e.stopPropagation(); }}>guard</div>
+      <div aria-hidden onClick={go} />
+      <button type="button" onClick={go}>Open</button>
+      <div onKeyDown={go}>container</div>
+      <div onClick={go} onKeyDown={go}>keyboard path handled elsewhere</div>
+    </div>
+  );
+}

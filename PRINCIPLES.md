@@ -540,6 +540,8 @@ After you write code, run `npx @caustic/cli check <files…>`. Fix every error. 
 | `prop-missing-label` | A component that needs a label but has none |
 | `compose-outside-parent` | A part placed outside its parent |
 | `compose-reinvented` | A component that already exists but was rebuilt by hand |
+| `motion-literal`, `motion-overshoot` | A hard-coded duration or curve, an easing that overshoots outside `ease-spring-soft` |
+| `a11y-click-on-static`, `a11y-tabindex-positive`, `a11y-img-alt`, `a11y-aria-hidden-focusable` | A click handler on a plain element, a tabIndex above 0, an image without `alt`, `aria-hidden` on a focusable element |
 
 Exit code 0 means pass. Exit code 1 means there is something to fix. Exit code 2 is an environment problem: the catalog or input could not be read. The check reads only code. Check alignment and spacing by eye, as section 5.2 describes.
 

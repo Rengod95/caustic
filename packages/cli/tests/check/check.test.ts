@@ -100,6 +100,53 @@ void describe('caustic check', () => {
     assert.ok(fs.every(f => f.severity === 'warning'));
   });
 
+  void it('prop-missing-label: a raw button with only an icon, named through aria-label, title or text otherwise', async () => {
+    const fs = await findings('prop-missing-label-icon.tsx', { rules: ['prop-missing-label'] });
+    assert.deepEqual(fs.map(f => `${f.line}:${f.snippet}`), ['7:<button type="button" onClick={go}>', '8:<button type="button">', '9:<Button>']);
+    assert.match(fs[0].message, /only an icon/);
+  });
+
+  void it('motion-literal: arbitrary durations, delays and curves and inline styles; tokens and var() pass', async () => {
+    const fs = await findings('motion-literal.tsx', { rules: ['motion-literal'] });
+    assert.deepEqual(fs.map(f => `${f.line}:${f.severity}:${f.snippet}`), [
+      '5:warning:duration-[300ms]', '5:warning:delay-[0.2s]', '5:warning:ease-[cubic-bezier(0.4,0,0.2,1)]',
+      '5:warning:animate-[spin_1s_linear_infinite]', '5:warning:[transition:opacity_200ms]',
+      "6:warning:transition: 'opacity 200ms ease-out'", '6:warning:animationDuration: 400',
+    ]);
+    assert.equal(fs[0].message, '"duration-[300ms]" hard-codes 300ms.');
+    assert.match(fs[0].fix, /var\(--cs-duration-base\)/);
+  });
+
+  void it('motion-overshoot: curves above 1 or below 0 outside ease-spring-soft', async () => {
+    const fs = await findings('motion-overshoot.tsx', { rules: ['motion-overshoot'] });
+    assert.deepEqual(fs.map(f => `${f.line}:${f.snippet}`), [
+      '5:ease-[cubic-bezier(0.34,1.56,0.64,1)]', "6:transitionTimingFunction: 'cubic-bezier(0.5, -0.4, 0.5, 1.4)'", '7:ease-[linear(0,0.6,1.08,1)]',
+    ]);
+    assert.match(fs[0].fix, /ease-spring-soft/);
+  });
+
+  void it('a11y-click-on-static: onClick on a plain element without role and tabIndex', async () => {
+    const fs = await findings('a11y-click-on-static.tsx', { rules: ['a11y-click-on-static'] });
+    assert.deepEqual(fs.map(f => `${f.line}:${f.snippet}`), ['4:<div onClick={go}>', '5:<span role="button" onClick={go}>', '6:<li tabIndex={0} onClick={go}>']);
+    assert.match(fs[0].message, /no role and tabIndex/);
+    assert.match(fs[1].message, /no tabIndex/);
+  });
+
+  void it('a11y-tabindex-positive: numbers above 0, on elements and components', async () => {
+    const fs = await findings('a11y-tabindex-positive.tsx', { rules: ['a11y-tabindex-positive'] });
+    assert.deepEqual(fs.map(f => `${f.line}:${f.snippet}`), ['6:tabIndex={3}', '7:tabIndex={1}', '8:tabIndex="2"']);
+  });
+
+  void it('a11y-img-alt: error for a missing alt; alt="", role=presentation and spread pass', async () => {
+    const fs = await findings('a11y-img-alt.tsx', { rules: ['a11y-img-alt'] });
+    assert.deepEqual(fs.map(f => `${f.line}:${f.severity}`), ['4:error']);
+  });
+
+  void it('a11y-aria-hidden-focusable: error on controls and focusable elements, not on tabIndex -1 or disabled', async () => {
+    const fs = await findings('a11y-aria-hidden-focusable.tsx', { rules: ['a11y-aria-hidden-focusable'] });
+    assert.deepEqual(fs.map(f => `${f.line}:${f.severity}`), ['6:error', '7:error', '8:error', '9:error']);
+  });
+
   void it('compose-outside-parent: error in a complete tree, advisory when the parent may be elsewhere', async () => {
     const fs = await findings('compose-outside-parent.tsx');
     assert.deepEqual(fs.filter(f => f.rule === 'compose-outside-parent').map(f => `${f.line}:${f.severity}`), ['10:error', '15:error', '22:advisory']);
@@ -146,7 +193,7 @@ void describe('caustic check', () => {
 
   void it('every rule has its section in skills/caustic/reference/check.md', () => {
     const doc = readFileSync(join(here, '../../../../skills/caustic/reference/check.md'), 'utf8');
-    const marked: string[] = [...doc.matchAll(/<!-- rule:([a-z-]+) -->/g)].map(m => m[1] ?? '');
+    const marked: string[] = [...doc.matchAll(/<!-- rule:([a-z0-9-]+) -->/g)].map(m => m[1] ?? '');
     assert.deepEqual(marked.toSorted(), rules.map(r => r.id).toSorted());
     for (const r of rules) assert.ok(doc.includes(`<a id="${r.id}"></a>`), r.id);
   });
@@ -177,7 +224,7 @@ void describe('caustic check', () => {
     assert.equal(exec('missing.tsx').status, 2);
     const list = exec('--list-rules', '--json');
     assert.equal(list.status, 0);
-    assert.equal(JSON.parse(list.stdout).rules.length, 10);
+    assert.equal(JSON.parse(list.stdout).rules.length, 16);
   });
 
   void it('check() returns the exit code', async t => {

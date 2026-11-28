@@ -21,6 +21,68 @@ const CLASS_FNS = new Set(['cn', 'clsx', 'cx', 'classnames', 'classNames', 'twMe
 // Exports of @caustic/react that are not components (utilities and hooks); the catalog lists components only.
 const NON_COMPONENT_EXPORTS = new Set(['cn', 'useControllableState', 'useScrub', 'scrubValue']);
 
+// ---- motion helpers ----
+const MOTION_STYLE_TIME = /^(transition|animation)(Duration|Delay)?$/;
+const MOTION_STYLE_CURVE = /^(transition|animation)TimingFunction$/;
+const MOTION_STYLE_NUMERIC = /^(transition|animation)(Duration|Delay)$/;
+const MOTION_TOKEN_FIX = 'Use a duration token (duration-quick, swift, base, gentle, slow, or the pair ease-spring duration-spring) and an easing token (ease-standard, ease-out, ease-in-out, ease-drawer). In style, reference var(--cs-duration-base) or var(--cs-ease-standard).';
+const OVERSHOOT_FIX = 'Nothing passes its target. Only a directly manipulated input (a slider thumb) may overshoot, through ease-spring-soft. Elsewhere use ease-standard, ease-out or ease-in-out, or the pair ease-spring duration-spring for a spring.';
+/** Literal times and easing curves in a CSS value, ignoring var() references. */
+function motionOf(value: string): { times: string[]; curves: string[]; overshoot: string[] } {
+  const v = value.replace(/var\([^)]*\)/g, ' ').replace(/_/g, ' ');
+  const times = [...v.matchAll(/(^|[^\w.#-])(\d*\.?\d+)(ms|s)\b/g)].filter(m => Number(m[2]) !== 0).map(m => `${m[2]}${m[3]}`);
+  const curves: string[] = [];
+  const overshoot: string[] = [];
+  for (const m of v.matchAll(/cubic-bezier\(([^)]*)\)/g)) {
+    const nums = (m[1] ?? '').split(/[\s,]+/).filter(Boolean).map(Number);
+    const y = [nums[1], nums[3]].filter((n): n is number => n !== undefined && !Number.isNaN(n));
+    (y.some(n => n > 1 || n < 0) ? overshoot : curves).push(m[0].replace(/\s+/g, ' '));
+  }
+  for (const m of v.matchAll(/linear\(([^)]*)\)/g)) {
+    const stops = (m[1] ?? '').split(',').map(x => Number(x.trim().split(/\s+/)[0]));
+    if (stops.some(n => !Number.isNaN(n) && (n > 1 || n < 0))) overshoot.push('linear(…)');
+  }
+  return { times, curves, overshoot };
+}
+
+// ---- accessibility helpers ----
+// Elements with no interactive role of their own: an onClick here needs a role and a tabIndex (or a real control).
+const STATIC_TAGS = new Set(['div', 'span', 'p', 'li', 'ul', 'ol', 'section', 'article', 'header', 'footer', 'main', 'aside', 'td', 'th', 'tr', 'dd', 'dt', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
+// Icon libraries: a child imported from one of these carries no text of its own.
+const ICON_MODULE = /(^|[/@-])(icons?|lucide-react|heroicons|phosphor-react|react-icons)(\/|$)|@phosphor-icons|@tabler\/icons|@radix-ui\/react-icons/;
+const NAME_ATTR = /^(aria-label|aria-labelledby|title|label)$/;
+
+const isTrue = (a: ts.JsxAttribute | undefined): boolean => {
+  if (!a) return false;
+  const i = a.initializer;
+  if (!i) return true;
+  if (ts.isStringLiteral(i)) return i.text === 'true';
+  return ts.isJsxExpression(i) && i.expression?.kind === ts.SyntaxKind.TrueKeyword;
+};
+const numberOf = (a: ts.JsxAttribute | undefined): number | undefined => {
+  const i = a?.initializer;
+  if (!i) return undefined;
+  if (ts.isStringLiteral(i)) return i.text.trim() !== '' && !Number.isNaN(Number(i.text)) ? Number(i.text) : undefined;
+  if (!ts.isJsxExpression(i) || !i.expression) return undefined;
+  const e = i.expression;
+  if (ts.isNumericLiteral(e)) return Number(e.text);
+  if (ts.isPrefixUnaryExpression(e) && e.operator === ts.SyntaxKind.MinusToken && ts.isNumericLiteral(e.operand)) return -Number(e.operand.text);
+  return undefined;
+};
+/** An inline handler that only stops propagation or the default action: a wrapper, not a control. */
+const isGuardHandler = (a: ts.JsxAttribute): boolean => {
+  const init = a.initializer;
+  const e = init && ts.isJsxExpression(init) ? init.expression : undefined;
+  if (!e || !(ts.isArrowFunction(e) || ts.isFunctionExpression(e))) return false;
+  let body: ts.Node = e.body;
+  if (ts.isBlock(body)) {
+    const only = body.statements.length === 1 ? body.statements[0] : undefined;
+    if (!only || !ts.isExpressionStatement(only)) return false;
+    body = only.expression;
+  }
+  return ts.isCallExpression(body) && ts.isPropertyAccessExpression(body.expression) && /^(stopPropagation|preventDefault)$/.test(body.expression.name.text);
+};
+
 // ---- catalog index ----
 
 export type CatalogIndex = {
@@ -107,7 +169,13 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
   const locals = new Map<string, string>(); // local name → export name
   const namespaces = new Set<string>();
   let usesCaustic = false;
+  const iconLocals = new Set<string>(); // local names imported from an icon library
   for (const st of sf.statements) {
+    if (ts.isImportDeclaration(st) && ts.isStringLiteral(st.moduleSpecifier) && ICON_MODULE.test(st.moduleSpecifier.text) && st.importClause && !st.importClause.isTypeOnly) {
+      const ic = st.importClause;
+      if (ic.name) iconLocals.add(ic.name.text);
+      if (ic.namedBindings && ts.isNamedImports(ic.namedBindings)) for (const el of ic.namedBindings.elements) if (!el.isTypeOnly) iconLocals.add(el.name.text);
+    }
     if (!ts.isImportDeclaration(st) || !ts.isStringLiteral(st.moduleSpecifier) || st.moduleSpecifier.text !== PACKAGE && !copied?.test(st.moduleSpecifier.text)) continue;
     const clause = st.importClause;
     if (!clause || clause.isTypeOnly) continue;
@@ -234,6 +302,19 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
     if (colours.length) report('token-literal', at, snippet, `${lead} the colour ${colours.join(', ')}.`, fix);
     if (lengths.length) report('token-literal', at, snippet, `${lead} ${lengths.join(', ')}${tokenised ? ' where a token exists' : ''}.`, fix, tokenised ? 'error' : 'warning');
   };
+  const reportMotion = (at: number, snippet: string, subject: string, value: string) => {
+    const m = motionOf(value);
+    const lits = [...m.times, ...m.curves];
+    if (lits.length) report('motion-literal', at, snippet, `${subject} hard-codes ${lits.join(', ')}.`, MOTION_TOKEN_FIX);
+    if (m.overshoot.length) report('motion-overshoot', at, snippet, `${subject} uses an easing that overshoots its target (${m.overshoot.join(', ')}).`, OVERSHOOT_FIX);
+  };
+  const checkMotionClass = (cls: string, utility: string, arb: { value: string; property?: string } | undefined, at: number) => {
+    if (!arb) return;
+    const root = arb.property ? undefined : utility.slice(0, utility.indexOf('-['));
+    if (arb.property ? /^(transition|animation)(-duration|-delay|-timing-function)?$/.test(arb.property) : ['duration', 'delay', 'ease', 'animate'].includes(root ?? '')) {
+      reportMotion(at, cls, `"${cls}"`, arb.value);
+    }
+  };
   const checkClassToken = (cls: string, at: number) => {
     if (!cls || cls.length > 200) return;
     const { variants, utility } = splitVariants(cls);
@@ -249,6 +330,7 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
       reportLiterals(lits, tokenised, at, cls, `"${cls}" hard-codes`,
         'Use a token utility (bg-surface, text-small font-medium, rounded-md, shadow-2 …) or var(--cs-*) inside the brackets. Only the hairlines 0.5px, 1px, 1.5px and 2px may be literal.');
     }
+    checkMotionClass(cls, utility, arb, at);
     const timing = utility.match(/^(duration|delay)-(\d+)$/);
     if (timing) report('token-literal', at, cls, `"${cls}" hard-codes ${timing[2]}ms.`,
       'use duration-quick (100), swift (150), base (200), gentle (250), slow (400) or a spring pair (ease-spring duration-spring)', 'warning');
@@ -337,6 +419,11 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
       const key = ts.isIdentifier(p.name) || ts.isStringLiteral(p.name) ? p.name.text : undefined;
       if (!key || key.startsWith('--')) continue; // custom properties carry runtime data: allowed
       const v = p.initializer;
+      if (MOTION_STYLE_TIME.test(key) || MOTION_STYLE_CURVE.test(key)) {
+        if (ts.isStringLiteral(v) || ts.isNoSubstitutionTemplateLiteral(v)) reportMotion(p.getStart(), p.getText(sf), `Inline style ${key}`, v.text);
+        else if (MOTION_STYLE_NUMERIC.test(key) && ts.isNumericLiteral(v) && Number(v.text) !== 0) report('motion-literal', p.getStart(), p.getText(sf), `Inline style ${key} hard-codes ${v.text}ms.`, MOTION_TOKEN_FIX);
+        continue;
+      }
       let lits: string[] = [];
       if (ts.isStringLiteral(v) || ts.isNoSubstitutionTemplateLiteral(v)) lits = literalsIn(v.text, { namedColors: !NON_COLOR_PROPS.has(key) });
       else if (ts.isTemplateExpression(v)) lits = [v.head.text, ...v.templateSpans.map(s => s.literal.text)].flatMap(t => literalsIn(t, { namedColors: false }));
@@ -464,6 +551,69 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
     report('compose-reinvented', o.getStart(), firstLine(o.getText(sf)), `Raw ${what} in a file that uses Caustic.`, `Use ${list}; it carries the tokens, states and accessibility.`);
   };
 
+  // ---- accessibility ----
+  const isIconChild = (c: ts.Node): boolean => {
+    if (ts.isJsxText(c)) return c.text.trim() === '';
+    const o = ts.isJsxElement(c) ? c.openingElement : ts.isJsxSelfClosingElement(c) ? c : undefined;
+    if (!o) return false;
+    if (attrsOf(o).some(a => ts.isJsxSpreadAttribute(a) || ts.isJsxAttribute(a) && NAME_ATTR.test(a.name.getText(sf)))) return false;
+    if (ts.isJsxElement(c) && c.children.some(hasText)) return false;
+    return ts.isIdentifier(o.tagName) ? (iconLocals.has(o.tagName.text) || o.tagName.text === 'svg') : false;
+  };
+  const checkA11y = (o: Opening) => {
+    const tag = ts.isIdentifier(o.tagName) ? o.tagName.text : undefined;
+    const intrinsic = isIntrinsic(o.tagName);
+    const spread = attrsOf(o).some(a => ts.isJsxSpreadAttribute(a));
+    const tabIndex = attrNamed(o, 'tabIndex');
+    const tabValue = numberOf(tabIndex);
+
+    if (tabIndex && tabValue !== undefined && tabValue > 0) {
+      report('a11y-tabindex-positive', tabIndex.getStart(), tabIndex.getText(sf), `tabIndex=${tabValue} overrides the natural focus order.`,
+        'Use tabIndex={0} to make an element focusable in document order, or tabIndex={-1} for focus set from code; reorder the markup to change the order.');
+    }
+
+    const roleAttr = attrNamed(o, 'role');
+    const role = roleAttr ? stringValues(roleAttr)[0]?.value : undefined;
+    if (intrinsic && tag === 'img' && !attrNamed(o, 'alt') && !spread && role !== 'presentation' && role !== 'none') {
+      report('a11y-img-alt', o.getStart(), firstLine(o.getText(sf)), '<img> has no alt attribute.',
+        'Add alt="…" describing the image, or alt="" when it is decorative.');
+    }
+
+    const onClick = attrNamed(o, 'onClick');
+    if (intrinsic && tag && STATIC_TAGS.has(tag) && onClick && !spread && role !== 'presentation' && role !== 'none' && !isTrue(attrNamed(o, 'aria-hidden')) && !isGuardHandler(onClick) && !attrNamed(o, 'onKeyDown') && !attrNamed(o, 'onKeyUp')) {
+      const missing = [!roleAttr ? 'role' : '', !tabIndex ? 'tabIndex' : ''].filter(Boolean);
+      if (missing.length) {
+        report('a11y-click-on-static', onClick.getStart(), firstLine(o.getText(sf)), `<${tag}> handles clicks but has no ${missing.join(' and ')}, so keyboard users cannot reach it.`,
+          'Use a Button (or a link) for the action. If it must stay a plain element, add role="button", tabIndex={0} and an onKeyDown handler for Enter and Space.');
+      }
+    }
+
+    const hidden = attrNamed(o, 'aria-hidden');
+    if (isTrue(hidden) && !spread && tabValue !== -1 && !attrNamed(o, 'disabled')) {
+      const exp = intrinsic ? undefined : resolveTag(o.tagName);
+      const comp = exp ? idx.byExport.get(exp) : undefined;
+      const el = intrinsic ? tag : comp && exp === comp.name ? comp.el : undefined;
+      const type = attrNamed(o, 'type');
+      const focusable = tabValue !== undefined && tabValue >= 0
+        || el === 'button' || el === 'select' || el === 'textarea' || el === 'summary'
+        || el === 'a' && !!attrNamed(o, 'href')
+        || el === 'input' && !(type && stringValues(type)[0]?.value === 'hidden');
+      if (focusable && hidden) {
+        report('a11y-aria-hidden-focusable', hidden.getStart(), firstLine(o.getText(sf)), `<${tagText(o.tagName)}> is focusable but has aria-hidden.`,
+          'Remove aria-hidden, or take the element out of the tab order as well (tabIndex={-1} and disabled, or render it only when visible).');
+      }
+    }
+
+    // prop-missing-label for a raw button whose only content is an icon (Button and IconButton are covered through the catalog).
+    if (intrinsic && tag === 'button' && ts.isJsxOpeningElement(o) && !spread && !attrsOf(o).some(a => ts.isJsxAttribute(a) && NAME_ATTR.test(a.name.getText(sf)))) {
+      const kids = o.parent.children.filter(c => !(ts.isJsxText(c) && c.text.trim() === ''));
+      if (kids.length && kids.every(isIconChild)) {
+        report('prop-missing-label', o.getStart(), firstLine(o.getText(sf)), `<${tagText(o.tagName)}> contains only an icon and has no accessible name.`,
+          'Add aria-label="…" (or title), or use <IconButton label="…">.');
+      }
+    }
+  };
+
   // ---- walk ----
   const visit = (n: ts.Node) => {
     if (ts.isJsxAttribute(n) && ts.isIdentifier(n.name)) {
@@ -473,6 +623,7 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
     }
     if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && CLASS_FNS.has(n.expression.text)) visitClassCall(n, n.expression.text);
     if (ts.isJsxOpeningElement(n) || ts.isJsxSelfClosingElement(n)) {
+      checkA11y(n);
       if (isIntrinsic(n.tagName)) checkRaw(n);
       else {
         const exp = resolveTag(n.tagName);
