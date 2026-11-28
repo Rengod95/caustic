@@ -2,7 +2,7 @@
 
 Caustic is a general-purpose UI component library built with React, Tailwind 4, and Radix. This document is the design language. It defines values (color, typography, spacing, radius, depth, and motion) and the component prop specifications. [PRINCIPLES.md](PRINCIPLES.md) defines how to find, choose, and compose components and the rules for building them, and [CONTRIBUTING.md](CONTRIBUTING.md) defines the procedure for writing code. If the three documents conflict, resolve them in this order: the tokens (`tokens.mjs`), this document, PRINCIPLES, CONTRIBUTING.
 
-The system is small on purpose: solid surfaces, ink first, one accent, and no translucent materials. The values for color, shadow, spacing, radius, text style, and motion live in `tokens.mjs`.
+The system is small on purpose: solid surfaces, ink first, and no translucent materials. The values for color, shadow, spacing, radius, text style, and motion live in `tokens.mjs`.
 
 This document does not cover the distribution method or the CSS delivery method. The package is distributed through npm and Caustic's own registry (`caustic add`, `caustic diff`, `caustic update`), and styles come from the consumer's Tailwind 4 setup reading the package's `dist` output.
 
