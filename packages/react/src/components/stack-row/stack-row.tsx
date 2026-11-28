@@ -5,7 +5,7 @@ import { cn } from '../../lib/cn.ts';
 import type { CommonProps } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
-  stackRowActionsVariants, stackRowLeadVariants, stackRowLabelVariants, stackRowMetaVariants, stackRowTitleVariants, stackRowVariants,
+  stackRowActionsVariants, stackRowControlVariants, stackRowLeadVariants, stackRowLabelVariants, stackRowMetaVariants, stackRowTitleVariants, stackRowVariants,
 } from './stack-row.variants.ts';
 
 export interface StackRowProps extends Omit<ComponentProps<'div'>, 'title' | 'hidden'>, CommonProps {
@@ -19,7 +19,7 @@ export interface StackRowProps extends Omit<ComponentProps<'div'>, 'title' | 'hi
   title: ReactNode;
   /** Quiet detail after the title. */
   meta?: ReactNode;
-  /** Compact field in the third column. */
+  /** Compact field in the third column: an Input or NumberField with variant outline (the Input face). The slot stretches the field to the row height, so pass the field size that matches the row: xs and sm rows xs, md row sm, lg row md. */
   control?: ReactNode;
   /** The layer is hidden: name, detail and icon take the disabled colour, and the visibility action shows eye-off. */
   hidden?: boolean | undefined;
@@ -79,7 +79,7 @@ export function StackRow({
         <span data-slot="stack-row-title" className={stackRowTitleVariants({ size })}>{title}</span>
         {meta !== undefined && meta !== null ? <span data-slot="stack-row-meta" className={stackRowMetaVariants()}>{meta}</span> : null}
       </span>
-      {control !== undefined && control !== null ? <span data-slot="stack-row-control" className="inline-flex">{control}</span> : <span aria-hidden />}
+      {control !== undefined && control !== null ? <span data-slot="stack-row-control" className={stackRowControlVariants()}>{control}</span> : <span aria-hidden />}
       <span data-slot="stack-row-actions" className={cn(stackRowActionsVariants({ actions, pinned: hidden }))}>
         {onMoveUp ? (
           <IconButton

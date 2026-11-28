@@ -24,7 +24,7 @@ export default defineSpec({
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
   props: {
     variant: { type: "'solid' | 'soft' | 'outline' | 'ghost'", default: 'solid', description: 'Space switch variant.' },
-    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Swatch and readout: xs 32 md radius / ui-xs, sm 36 md radius / ui-sm, md 40 lg radius / ui-md (default), lg 48 lg radius / ui-lg. The slider rows and the switch keep their own size.' },
+    size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Swatch and readout: xs 32 md radius / ui-xs, sm 36 md radius / ui-sm, md 40 lg radius / ui-md (default), lg 48 lg radius / ui-lg. The slider rows take the same size (gradient track and thumb: xs 16px thumb, sm and md 20px, lg 24px; the thumb is always a circle, width equal to height); the space switch stays xs.' },
     value: { type: '{ l: number; c: number; h: number }', description: 'Controlled color: l 0–1, c 0–0.37, h 0–360.' },
     defaultValue: { type: '{ l: number; c: number; h: number }', description: 'Uncontrolled initial color.' },
     space: { type: "'oklch' | 'hsl' | 'hex'", description: 'Controlled color space of the rows.' },
@@ -75,7 +75,7 @@ export default defineSpec({
   usage: [
     'Row scales: L 0–100 (%), C 0–37 shown as 0.00–0.37 (fieldScale 100, no unit), H 0–360 (°).',
     'Each track is a linear-gradient built from about a dozen oklch() stops across the channel range; the thumb shows the current color.',
-    'Round 4 (owner 2026-11-28): the rows share the new Slider design (a coloured thumb that grows on hover and press, a value bubble while dragging, the spring motion); tone, radius and shadow are removed. Rows use Slider with label, field (xs) and variant="gradient". The space switch is SegmentedControl xs (owner 2026-10-27, proposal B: the OKLCH badge looked like a control but could not be changed). HSL rows paint hsl() ramps; the hex row is an Input with prefix "#". The value stays OKLCH: HSL and hex edits go through sRGB (clamped to the sRGB cube), so a colour outside sRGB moves into it when edited there.',
+    'Round 4 (owner 2026-11-28): the rows share the new Slider design (a coloured round thumb that grows only while pressed, a value bubble while dragging, the spring motion); tone, radius and shadow are removed. Rows use Slider with label, field (xs) and variant="gradient". The space switch is SegmentedControl xs (owner 2026-10-27, proposal B: the OKLCH badge looked like a control but could not be changed). HSL rows paint hsl() ramps; the hex row is an Input with prefix "#". The value stays OKLCH: HSL and hex edits go through sRGB (clamped to the sRGB cube), so a colour outside sRGB moves into it when edited there.',
     'Examples hsl-space and hex-space show the other two spaces (React baselines, no specimen).',
     'Example default: oklch(0.66 0.17 42).',
   ],

@@ -6,7 +6,7 @@ const hint = 'Use 3, 4, 6 or 8 hex digits.';
 
 export default defineFixture({
   id: 'paint-well',
-  render: props => <div className="w-280"><PaintWell labels={labels} message={hint} invalidMessage={hint} {...props} /></div>,
+  render: props => <div className="w-280 max-w-full"><PaintWell labels={labels} message={hint} invalidMessage={hint} {...props} /></div>,
   examples: {
     'paint-well-control': () => (
       <div className="flex flex-col gap-8">

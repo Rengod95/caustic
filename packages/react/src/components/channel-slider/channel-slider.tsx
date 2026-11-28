@@ -132,17 +132,17 @@ export function ChannelSlider({
         {mode === 'oklch' && (
           <>
             <Slider
-              field={FIELD} label="L" aria-label="Lightness" unit="%" variant="gradient" disabled={disabled} thumbColor={swatch}
+              field={FIELD} label="L" aria-label="Lightness" unit="%" variant="gradient" size={size} disabled={disabled} thumbColor={swatch}
               gradient={ramp(t => color(t, v.c, v.h))}
               value={round(v.l * 100, 2)} min={0} max={100} onValueChange={n => setV({ ...v, l: n / 100 })}
             />
             <Slider
-              field={FIELD} label="C" aria-label="Chroma" variant="gradient" disabled={disabled} thumbColor={swatch}
+              field={FIELD} label="C" aria-label="Chroma" variant="gradient" size={size} disabled={disabled} thumbColor={swatch}
               gradient={ramp(t => color(v.l, round(t * MAX_C, 4), v.h))}
               value={round(v.c * 100, 2)} min={0} max={MAX_C * 100} fieldScale={100} onValueChange={n => setV({ ...v, c: n / 100 })}
             />
             <Slider
-              field={FIELD} label="H" aria-label="Hue" unit="°" variant="gradient" disabled={disabled} thumbColor={swatch}
+              field={FIELD} label="H" aria-label="Hue" unit="°" variant="gradient" size={size} disabled={disabled} thumbColor={swatch}
               gradient={ramp(t => color(v.l, v.c, t * 360), 12)}
               value={round(v.h, 2)} min={0} max={360} onValueChange={n => setV({ ...v, h: n })}
             />
@@ -151,17 +151,17 @@ export function ChannelSlider({
         {mode === 'hsl' && (
           <>
             <Slider
-              field={FIELD} label="H" aria-label="Hue" unit="°" variant="gradient" disabled={disabled} thumbColor={swatch}
+              field={FIELD} label="H" aria-label="Hue" unit="°" variant="gradient" size={size} disabled={disabled} thumbColor={swatch}
               gradient={ramp(t => hsl(Math.round(t * 360), x.s, x.l), 12)}
               value={x.h} min={0} max={360} onValueChange={n => fromHsl(n, x.s, x.l)}
             />
             <Slider
-              field={FIELD} label="S" aria-label="Saturation" unit="%" variant="gradient" disabled={disabled} thumbColor={swatch}
+              field={FIELD} label="S" aria-label="Saturation" unit="%" variant="gradient" size={size} disabled={disabled} thumbColor={swatch}
               gradient={ramp(t => hsl(x.h, Math.round(t * 100), x.l))}
               value={x.s} min={0} max={100} onValueChange={n => fromHsl(x.h, n, x.l)}
             />
             <Slider
-              field={FIELD} label="L" aria-label="Lightness" unit="%" variant="gradient" disabled={disabled} thumbColor={swatch}
+              field={FIELD} label="L" aria-label="Lightness" unit="%" variant="gradient" size={size} disabled={disabled} thumbColor={swatch}
               gradient={ramp(t => hsl(x.h, x.s, Math.round(t * 100)))}
               value={x.l} min={0} max={100} onValueChange={n => fromHsl(x.h, x.s, n)}
             />

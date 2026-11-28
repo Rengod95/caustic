@@ -71,6 +71,9 @@ export const stackRowTitleVariants = cva('truncate font-normal text-text group-d
 // Tabular figures so values like "24 px" do not shift from row to row (owner 2026-10-28, C).
 export const stackRowMetaVariants = cva('shrink-0 text-caption tabular-nums text-text-tertiary group-data-[state=hidden]/stack-row:text-text-disabled');
 
+/** The field column: the field fills the row height, the same size and the same Input face as the fields it sits beside (round 5, owner 2026-11-28). */
+export const stackRowControlVariants = cva('inline-flex h-full items-center [&_[data-slot=input]]:h-full [&_[data-slot=number-field]]:h-full');
+
 // A hidden layer pins the actions (pinned: always visible), so it can be shown again. A touch screen has no hover, so on a
 // coarse pointer the actions are always shown (owner 2026-10-28, B).
 export const stackRowActionsVariants = cva('flex transition-control', {

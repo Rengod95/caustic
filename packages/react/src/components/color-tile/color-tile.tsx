@@ -25,7 +25,7 @@ export interface ColorTileProps extends Omit<ComponentProps<'div'>, 'children' |
   /** Value text, as written ("#B4532A"). */
   value: string;
   audit: ColorTileAudit[];
-  /** Height and type: xs, sm, md (default), lg. */
+  /** Width and type: xs, sm, md (default), lg. The tile is always portrait, 3:4 (taller than wide). */
   size?: Exclude<Size2, 'xl'> | undefined;
   /** Corner of the tile. Default lg. */
   radius?: BlockRadius2 | undefined;

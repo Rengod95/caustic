@@ -15,7 +15,7 @@ export default defineSpec({
     { name: 'label', el: 'span', parent: 'root', description: 'Flex row, 6px gap, items on the baseline, truncates (min-width 0, nowrap): the title and the meta.' },
     { name: 'title', el: 'span', parent: 'label', description: 'Name, 12px, primary ("Linear", "Drop shadow"). Mono 11.5px for token and hex names.' },
     { name: 'meta', el: 'span', parent: 'label', required: false, description: 'Detail, 11.5px, tertiary, tabular figures so values line up from row to row ("2 stops", "token", "hidden", "24 px").' },
-    { name: 'control', el: 'any', parent: 'root', required: false, description: 'Compact NumberField (58px, unit %, aria-label "Opacity"). Effects rows leave the column empty.' },
+    { name: 'control', el: 'any', parent: 'root', required: false, description: 'Compact NumberField with variant outline (the Input face; 64 · 68 · 72px at the xs, sm and md field size, unit %, aria-label "Opacity"). The slot stretches the field to the row height (32, 32, 36, 40) so it matches the row field size: xs and sm rows use field size xs, md sm, lg md. Effects rows leave the column empty.' },
     { name: 'actions', el: 'span', parent: 'root', description: 'Flex row of xs IconButtons: visibility (eye / eye-off) and remove (minus). Hidden (opacity 0) until the row is hovered or has focus inside, with a quick fade; always shown with actions="always", always while the layer is hidden, and always on a coarse (touch) pointer, which has no hover.' },
     { name: 'move-up', el: 'any', parent: 'actions', required: false, description: 'IconButton xs (chevron-up), only with onMoveUp, before the visibility action. aria-disabled (disabled colour) on the first row.' },
     { name: 'move-down', el: 'any', parent: 'actions', required: false, description: 'IconButton xs (chevron-down), only with onMoveDown, after move-up. aria-disabled (disabled colour) on the last row.' },
@@ -57,7 +57,7 @@ export default defineSpec({
     leading: { type: 'ReactNode', description: 'lead swatch: a ColorWell sm. lead icon: the icon drawn inside the tile.' },
     title: { type: 'ReactNode', required: true, description: 'Row name.' },
     meta: { type: 'ReactNode', description: 'Quiet detail after the title.' },
-    control: { type: 'ReactNode', description: 'Compact field in the third column.' },
+    control: { type: 'ReactNode', description: 'Compact field in the third column: an Input or NumberField with variant outline, field size xs for xs and sm rows, sm for md, md for lg. The column stretches it to the row height.' },
     hidden: { type: 'boolean', default: false, description: 'The layer is hidden: name, detail and icon take disabled.text, the paint swatch steps back to 64 %, and the visibility action shows eye-off ("Show").' },
   },
   events: {
@@ -104,7 +104,7 @@ export default defineSpec({
   usage: [
     'K2d: the action names are props and optional move up / down actions exist for PropertyStack reordering; without onMoveUp and onMoveDown the row renders exactly as the specimen. The fixture passes "Hide", "Show" and "Remove".',
     'No example of its own: the property-stack examples (kind paint and kind effect) contain it.',
-    'Fixture contract: render(props) renders title "Linear", meta "2 stops", a ColorWell sm with the specimen gradient and a 58px opacity NumberField (100 %); the hidden state passes hidden. The icon form (lead "icon", leading icon square-stack) is used by property-stack kind effect (title "Drop shadow", meta "24 px", actions "always").',
+    'Fixture contract: render(props) renders title "Linear", meta "2 stops", a ColorWell sm with the specimen gradient and an outline opacity NumberField (100 %) at the matching row field size; the hidden state passes hidden. The icon form (lead "icon", leading icon square-stack) is used by property-stack kind effect (title "Drop shadow", meta "24 px", actions "always").',
     'Specimen: in a hidden row the actions are forced opaque (inline style) and the eye icon becomes eye-off; the stack row of an effect keeps actions visible too (actions="always").',
     'The row has a hover fill but no selected fill; the effect being edited is shown by the editor below it, not by the row.',
     'Specimen: the 4px start padding vs 2px end padding is deliberate (swatch near the edge, IconButton hit area balanced).',
