@@ -21,7 +21,6 @@ export default defineConfig({
       { find: /^@caustic\/react\/orbs$/, replacement: pkg('react/src/icons/dot-orb.tsx') },
       { find: /^@caustic\/tokens\/tokens$/, replacement: pkg('tokens/dist/tokens.mjs') },
       { find: /^@caustic\/tokens\/contrast$/, replacement: pkg('tokens/dist/contrast.json') },
-      { find: /^lucide-react$/, replacement: pkg('react/node_modules/lucide-react') },
     ],
   },
   // allowedHosts: temporary tunnels (cloudflared) for remote review.
