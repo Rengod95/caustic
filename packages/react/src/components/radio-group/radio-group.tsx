@@ -43,11 +43,14 @@ export function RadioGroup({
   // One Tab stop (WAI-ARIA radio group): the checked enabled item, or the first enabled item
   // while nothing is checked. Read from the DOM after every render so it follows items being added, removed or disabled.
   const [stop, setStop] = useState<string | null | undefined>(undefined);
-  useLayoutEffect(() => {
+  // The DOM can change without this group's props changing (the parent swaps items), so the check runs after every commit.
+  // measure sets the stop only when it differs, so the render it causes finds nothing to change.
+  const measure = () => {
     const items = [...(ref.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]:not(:disabled)') ?? [])];
     const next = (items.find(el => el.dataset.value === current) ?? items[0])?.dataset.value ?? null;
     if (next !== stop) setStop(next);
-  });
+  };
+  useLayoutEffect(() => { measure(); });
   // Arrow keys move selection between items (roving tabindex).
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const keys = orientation === 'horizontal' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown'];

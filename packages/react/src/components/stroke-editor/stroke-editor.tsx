@@ -1,6 +1,6 @@
 'use client';
 import { ArrowRight, ArrowRightToLine, Circle, CircleDot, CornerUpRight, Menu, Minus, Octagon, SlidersHorizontal, Square } from '../../icons/index.ts';
-import { useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type JSX } from 'react';
+import { useRef, useState, type ComponentProps, type KeyboardEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -171,12 +171,13 @@ export function StrokeEditor({
   const [patternText, setPatternText] = useState<string | null>(null);
   const [patternError, setPatternError] = useState<'empty' | 'syntax' | 'range' | null>(null);
   const typedPattern = useRef('');
-  // False until the first commit: the sides group that mounts later is an appearance, not part of the first paint.
-  const [settled, setSettled] = useState(false);
-  useLayoutEffect(() => { setSettled(true); }, []);
   const [committed, setStroke] = useControllableState<StrokeValue>({ value, defaultValue, onChange: onValueChange });
   const [previewing, setPreviewing] = useState<StrokeValue | null>(null);
   const stroke = previewing ?? committed;
+  // True from the first paint for as long as the switch stays on. The sides group drawn at the first paint does not rise; a
+  // group that appears later does.
+  const [firstPaint, setFirstPaint] = useState(stroke.independent);
+  if (firstPaint && !stroke.independent) setFirstPaint(false);
   const patch = (p: Partial<StrokeValue>) => setStroke({ ...committed, ...p });
   const side = (k: keyof StrokeSides, v: number) => patch({ sides: { ...committed.sides, [k]: v } });
   const toggleIndependent = (on: boolean) => patch(on ? { independent: true, sides: { top: committed.weight, right: committed.weight, bottom: committed.weight, left: committed.weight } } : { independent: false });
@@ -380,7 +381,7 @@ export function StrokeEditor({
           />
         </div>
         {stroke.independent ? (
-          <SidesGroup data-slot="stroke-editor-sides" role="group" aria-label={labels.sidesGroup} enter={settled}>
+          <SidesGroup data-slot="stroke-editor-sides" role="group" aria-label={labels.sidesGroup} enter={!firstPaint}>
             {sideField('top', 't')}
             {sideField('left', 'l')}
             <span data-slot="stroke-editor-box" aria-hidden className={strokeEditorBoxVariants()} style={boxVars} />

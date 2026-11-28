@@ -1,6 +1,6 @@
 'use client';
 import * as T from '@radix-ui/react-tabs';
-import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode, type JSX } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Radius, Gap } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -56,13 +56,18 @@ export function TabsList({ className, children, ...props }: ComponentProps<typeo
   const box = useIndicator(ref, '[role="tab"]', '[role="tab"][data-state="active"]', ctx.value);
   // A pointer press flags the next selection as a pointer move, which slides the thumb (data-moving on the list). A keyboard
   // press clears the flag. Ghost tabs have no fill to slide, so they never move.
-  const pointer = useRef(false);
+  const [picked, setPicked] = useState(false);
   const [moves, setMoves] = useState(0);
-  useLayoutEffect(() => {
-    if (!pointer.current) return;
-    pointer.current = false;
-    if (variant !== 'ghost') setMoves(n => n + 1);
-  }, [ctx.value, variant]);
+  // The selection and the look the last render drew. A change of either while a press is waiting counts as the pointer move,
+  // in the render where it happens (the press and this copy are state, so no effect is needed).
+  const [seen, setSeen] = useState({ value: ctx.value, variant });
+  if (seen.value !== ctx.value || seen.variant !== variant) {
+    setSeen({ value: ctx.value, variant });
+    if (picked) {
+      setPicked(false);
+      if (variant !== 'ghost') setMoves(n => n + 1);
+    }
+  }
   // Each pointer move re-arms the guard: the thumb is done after its translate transition, or after snappy + 50 ms.
   useEffect(() => {
     if (!moves) return undefined;
@@ -72,7 +77,7 @@ export function TabsList({ className, children, ...props }: ComponentProps<typeo
   return (
     <T.List
       ref={ref}
-      onPointerDownCapture={() => { pointer.current = true; }} onKeyDownCapture={() => { pointer.current = false; }}
+      onPointerDownCapture={() => setPicked(true)} onKeyDownCapture={() => setPicked(false)}
       data-slot="tabs-list" data-moving={moves ? '' : undefined}
       className={cn(tabsListVariants({ variant, gap: ctx.gap ?? 'auto' }), className)} {...props}
     >
