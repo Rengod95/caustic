@@ -10,7 +10,7 @@ import { find } from './find.ts';
 import { catalogFile, collectInfo, infoLines } from './info.ts';
 import { promptCommand } from './prompt.ts';
 import { planFor, planLines } from './plan.ts';
-import { parseClient, writeClient } from './client.ts';
+import { parseClient, writeClient, type ClientResult } from './client.ts';
 import { valuesCommand } from './values.ts';
 import { INIT_FLAGS, REGISTRY_COMMANDS, initProject, registryCommand } from './registry/commands.ts';
 
@@ -62,7 +62,8 @@ usage
                                             install the caustic skill (default .claude/skills/caustic) and write caustic.json
   caustic init --client claude|agents|cursor [--dry-run]
                                             write (or refresh) the Caustic block in CLAUDE.md, AGENTS.md or .cursor/rules/caustic.mdc;
-                                            only the text between the caustic markers is ever replaced; --dry-run prints the diff
+                                            only the text between the caustic markers is ever replaced; --dry-run prints the diff.
+                                            claude and cursor also set mcpServers.caustic in .mcp.json or .cursor/mcp.json; other servers stay
   caustic add <id…> [--force] [--install]   copy components (and what they use) from the registry into the app
   caustic diff [id…]                        show how the app's copies differ from the registry
   caustic update [id…] [--force] [--dry-run] [--install]
@@ -424,6 +425,11 @@ function skillSource(): string {
   }
 }
 
+/** One status line per file a client write touched: the instruction file and, for claude and cursor, the MCP config. */
+function clientFileLines(r: ClientResult): string[] {
+  return [r, ...(r.mcp ? [r.mcp] : [])].map(f => `${f.changed ? (f.created ? 'created' : 'updated') : 'already up to date:'} ${f.file}`);
+}
+
 async function init(p: Parsed, asJson: boolean) {
   const clientArg = str(p.flags.client);
   const client = clientArg ? parseClient(clientArg) : undefined;
@@ -432,13 +438,14 @@ async function init(p: Parsed, asJson: boolean) {
   if (client && p.flags['dry-run']) {
     const r = writeClient(cwd, client, { dryRun: true });
     if (asJson) return json({ dryRun: true, ...r });
-    return out([r.changed ? `would ${r.created ? 'create' : 'update'} ${r.file}:` : `${r.file} is already up to date`, ...(r.diff ? [r.diff] : [])]);
+    const files = [r, ...(r.mcp ? [r.mcp] : [])];
+    return out(files.flatMap(f => [f.changed ? `would ${f.created ? 'create' : 'update'} ${f.file}:` : `${f.file} is already up to date`, ...(f.diff ? [f.diff] : [])]));
   }
   // With --client, an existing caustic.json (and skill) is kept so the command can be run again to refresh the block.
   if (client && existsSync(join(cwd, 'caustic.json')) && !p.flags.force) {
     const r = writeClient(cwd, client);
     if (asJson) return json({ kept: ['caustic.json'], ...r });
-    return out([`${r.changed ? (r.created ? 'created' : 'updated') : 'already up to date:'} ${r.file}`, 'caustic.json already exists and was kept (pass --force to rewrite it)']);
+    return out([...clientFileLines(r), 'caustic.json already exists and was kept (pass --force to rewrite it)']);
   }
   const target = resolve(str(p.flags.dir) ?? '.claude/skills/caustic');
   const skill = !p.flags['no-skill'];
@@ -451,7 +458,7 @@ async function init(p: Parsed, asJson: boolean) {
   const written = client ? writeClient(cwd, client) : undefined;
   if (asJson) return json({ installed: skill ? target : undefined, file: project.path, config: project.config, ...(written ? { client: written } : {}) });
   out([
-    ...(written ? [`${written.changed ? (written.created ? 'created' : 'updated') : 'already up to date:'} ${written.file}`] : []),
+    ...(written ? clientFileLines(written) : []),
     ...(skill ? [`installed the caustic skill in ${relative('.', target)}`] : []),
     `wrote caustic.json (folder ${dir}, ${alias ? `alias ${alias}` : 'relative imports'}, css ${css}, registry ${registry})`,
     'next: caustic add <id…>   (copy components into the app)   or   caustic   (status and the commands to run)',

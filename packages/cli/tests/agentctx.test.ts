@@ -57,6 +57,7 @@ describe('caustic prompt', () => {
     const r = run('prompt', 'agent-session');
     assert.equal(r.status, 0, r.stderr);
     assert.match(r.stdout, /## Layout/);
+    assert.match(r.stdout, /npx caustic add recipe-agent-session\n/);
     assert.equal(run('prompt', 'nope').status, 1);
   });
 });

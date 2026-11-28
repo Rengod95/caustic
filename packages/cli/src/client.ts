@@ -1,6 +1,7 @@
 // `caustic init --client claude|agents|cursor`: writes a Caustic block into the file a coding agent reads first
 // (CLAUDE.md, AGENTS.md or .cursor/rules/caustic.mdc). The block sits between two marker comments, so running the command
-// again replaces only that block and never touches anything the user wrote outside it.
+// again replaces only that block and never touches anything the user wrote outside it. claude and cursor also get the
+// `caustic mcp` server in their MCP config (.mcp.json, .cursor/mcp.json): only `mcpServers.caustic` is replaced there.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { AGENT_HEADER } from '@caustic/catalog';
@@ -16,6 +17,10 @@ export const END = '<!-- caustic:end -->';
 const FILES: Record<Client, string> = { claude: 'CLAUDE.md', agents: 'AGENTS.md', cursor: '.cursor/rules/caustic.mdc' };
 const CURSOR_FRONT = '---\ndescription: Build UI with the Caustic component library\nalwaysApply: true\n---\n';
 const DOCS = 'node_modules/@caustic/catalog/dist';
+/** The `caustic mcp` stdio server as an MCP config entry. */
+const MCP_SERVER: { command: string; args: string[] } = { command: 'npx', args: ['caustic', 'mcp'] };
+/** Where a client reads its MCP servers. AGENTS.md has no standard MCP config, so `agents` gets none. */
+const MCP_FILES: Partial<Record<Client, string>> = { claude: '.mcp.json', cursor: '.cursor/mcp.json' };
 
 export function parseClient(value: string): Client {
   const hit = CLIENTS.find(c => c === value);
@@ -55,20 +60,66 @@ export function applyBlock(existing: string | undefined, block: string, client: 
   return `${existing.slice(0, b)}${block}${existing.slice(e + END.length)}`;
 }
 
-export type ClientResult = { client: Client; file: string; changed: boolean; created: boolean; diff: string };
+/** One file a client write touches: its text before (undefined when it does not exist) and after. */
+type Edit = { file: string; existing: string | undefined; next: string };
+type FileChange = { file: string; changed: boolean; created: boolean; diff: string };
+export type ClientResult = FileChange & { client: Client; mcp?: FileChange };
 
-/** Writes (or with `dryRun` only describes) the block for one client. Idempotent. */
+const readOptional = (abs: string): string | undefined => (existsSync(abs) ? readFileSync(abs, 'utf8') : undefined);
+
+function describeEdit(e: Edit): FileChange {
+  return {
+    file: e.file,
+    changed: e.existing !== e.next,
+    created: e.existing === undefined,
+    diff: unifiedDiff(e.existing ?? '', e.next, e.existing === undefined ? '/dev/null' : e.file, e.file),
+  };
+}
+
+function saveEdit(cwd: string, e: Edit): void {
+  if (e.existing === e.next) return;
+  const abs = join(cwd, e.file);
+  mkdirSync(dirname(abs), { recursive: true });
+  writeFileSync(abs, e.next);
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/** The MCP config with `mcpServers.caustic` set; every other key and server is kept. Throws when the file is not a JSON object. */
+function mergeMcpServer(existing: string | undefined, file: string): string {
+  let root: Record<string, unknown> = {};
+  if (existing !== undefined && existing.trim() !== '') {
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(existing);
+    } catch {
+      throw new UsageError(`${file} is not valid JSON; it was left untouched. Fix or remove it, then run the command again`);
+    }
+    if (!isRecord(parsed)) throw new UsageError(`${file} must hold a JSON object; it was left untouched`);
+    root = parsed;
+  }
+  const servers = root.mcpServers ?? {};
+  if (!isRecord(servers)) throw new UsageError(`mcpServers in ${file} must be a JSON object; it was left untouched`);
+  return `${JSON.stringify({ ...root, mcpServers: { ...servers, caustic: MCP_SERVER } }, null, 2)}\n`;
+}
+
+function mcpEdit(cwd: string, file: string): Edit {
+  const existing = readOptional(join(cwd, file));
+  return { file, existing, next: mergeMcpServer(existing, file) };
+}
+
+/** Writes (or with `dryRun` only describes) the block for one client and, where the client has one, its MCP entry. Idempotent. */
 export function writeClient(cwd: string, client: Client, opts: { dryRun?: boolean } = {}): ClientResult {
   const file = FILES[client];
-  const abs = join(cwd, file);
-  const existing = existsSync(abs) ? readFileSync(abs, 'utf8') : undefined;
+  const existing = readOptional(join(cwd, file));
   const installed = existsSync(join(cwd, DOCS, 'llms.txt'));
-  const next = applyBlock(existing, causticBlock(installed ? `${DOCS}/llms.txt` : undefined), client);
-  const diff = unifiedDiff(existing ?? '', next, existing === undefined ? '/dev/null' : file, file);
-  const changed = existing !== next;
-  if (changed && !opts.dryRun) {
-    mkdirSync(dirname(abs), { recursive: true });
-    writeFileSync(abs, next);
+  const instruction: Edit = { file, existing, next: applyBlock(existing, causticBlock(installed ? `${DOCS}/llms.txt` : undefined), client) };
+  // Both files are planned before either is written, so a damaged MCP file leaves the instruction file untouched too.
+  const mcpFile = MCP_FILES[client];
+  const mcp = mcpFile === undefined ? undefined : mcpEdit(cwd, mcpFile);
+  if (!opts.dryRun) {
+    saveEdit(cwd, instruction);
+    if (mcp) saveEdit(cwd, mcp);
   }
-  return { client, file, changed, created: existing === undefined, diff };
+  return { client, ...describeEdit(instruction), ...(mcp ? { mcp: describeEdit(mcp) } : {}) };
 }
