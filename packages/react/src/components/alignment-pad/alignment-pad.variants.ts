@@ -11,7 +11,7 @@ export const alignmentPadVariants = cva(
   {
     variants: {
       variant: {
-        solid: 'bg-surface inset-ring inset-ring-border-subtle',
+        solid: 'bg-surface-muted inset-ring inset-ring-border-subtle',
         soft: 'inset-ring inset-ring-border-subtle',
         outline: 'bg-transparent inset-ring inset-ring-border',
         ghost: 'bg-transparent',
@@ -41,7 +41,7 @@ export const alignmentPadCell = cva([
 export const alignmentPadMark = cva('relative block transition-colors duration-quick ease-standard', {
   variants: {
     checked: {
-      false: 'size-4 rounded-full bg-text-tertiary group-hover:bg-text-secondary group-aria-disabled/pad:bg-border-subtle',
+      false: 'size-4 rounded-full bg-text-tertiary group-hover:bg-text group-aria-disabled/pad:bg-border-subtle',
       true: 'rounded-xs bg-surface-inverse before:absolute before:rounded-xs before:bg-surface-inverse after:absolute after:rounded-xs after:bg-surface-inverse group-aria-disabled/pad:bg-text-disabled group-aria-disabled/pad:before:bg-text-disabled group-aria-disabled/pad:after:bg-text-disabled',
     },
     orientation: { row: '', column: '' },

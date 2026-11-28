@@ -6,7 +6,7 @@ import { cva } from 'class-variance-authority';
 // hairline swatches on a neutral.well tray (6px padding); ghost = bare colour, the hairline only under the pointer.
 // Selection is the check alone in every variant, no ring (owner 2026-10-28). size steps the gap; radius sets the swatch
 // corner. The strip (tray) carries no elevation.
-export const colorPickerSwatchesVariants = cva('grid grid-cols-(--swatch-cols) gap-6 [--dot-solid:var(--cs-color-text-secondary)]', {
+export const colorPickerSwatchesVariants = cva('grid grid-cols-(--swatch-cols) gap-6 [--dot-solid:var(--cs-color-surface-inverse)]', {
   variants: {
     swatchVariant: { outline: '', solid: '', soft: 'rounded-sm bg-bg-sunken p-6', ghost: '' },
     swatchGap: { xs: 'gap-4', sm: 'gap-4', md: '', lg: 'gap-8' },

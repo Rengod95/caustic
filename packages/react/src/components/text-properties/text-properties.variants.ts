@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 // variant is the section container: ghost = none (the specimen, the inspector panel draws it); soft = neutral.well fill;
 // outline = border.subtle hairline; solid = surface.raised fill; the three containers pad 12px. size steps the row gap;
-// the composed controls stay xs. The style-runs notice (textPropertiesNoticeVariants) is a muted surface with text ink.
+// the composed controls stay xs. The style-runs notice (textPropertiesNoticeVariants) is warning by default; its `status` prop sets a neutral look instead.
 export const textPropertiesVariants = cva('flex min-w-0 flex-col gap-8 font-ui', {
   variants: {
     variant: {
@@ -22,8 +22,14 @@ export const textPropertiesTwoColumnVariants = cva('grid grid-cols-2 gap-6');
 
 export const textPropertiesRowVariants = cva('flex items-center justify-between gap-8');
 
-export const textPropertiesNoticeVariants = cva('grid grid-cols-[auto_1fr] gap-8 rounded-md bg-surface-muted px-10 py-8 text-caption text-text');
+export const textPropertiesNoticeVariants = cva('grid grid-cols-[auto_1fr] gap-8 rounded-md px-10 py-8 text-caption text-text', {
+  variants: { status: { warning: 'bg-warning-wash', neutral: 'bg-surface-muted' } },
+  defaultVariants: { status: 'warning' },
+});
 
-export const textPropertiesNoticeIconVariants = cva('mt-2 inline-flex size-icon-sm text-text [&_svg]:size-full');
+export const textPropertiesNoticeIconVariants = cva('mt-2 inline-flex size-icon-sm [&_svg]:size-full', {
+  variants: { status: { warning: 'text-warning-text', neutral: 'text-text' } },
+  defaultVariants: { status: 'warning' },
+});
 
 export type TextPropertiesVariantProps = VariantProps<typeof textPropertiesVariants>;

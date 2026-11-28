@@ -75,6 +75,8 @@ export interface TextPropertiesProps extends Omit<ComponentProps<'div'>, 'defaul
   defaultValue?: TextPropertiesValue | undefined;
   /** Number of style runs in the layer; the notice is shown when it is greater than 1. */
   styleRuns?: number | undefined;
+  /** Look of the style-runs notice: warning (default) or neutral. */
+  noticeStatus?: 'warning' | 'neutral' | undefined;
   /** true disables every control; a record disables the named fields (the Details button follows true only). */
   disabled?: boolean | Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>> | undefined;
   /** live (default): the behavior before K2d. release: the NumberField value model and one commit per gesture. */
@@ -127,7 +129,7 @@ const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-reserved': true }
 
 /** The text section of the inspector: weight, size, spacing, alignment, resize, case and Details. */
 export function TextProperties({
-  value, defaultValue = DEFAULT_TEXT, styleRuns = 1, disabled = false, commitMode = 'live', mixed, reserved, labels,
+  value, defaultValue = DEFAULT_TEXT, styleRuns = 1, noticeStatus = 'warning', disabled = false, commitMode = 'live', mixed, reserved, labels,
   onValueChange, onWeightClick, onDetailsClick, onDraftChange, onPreviewChange, invalid, describedBy, limits, units, clearable, weightOptions, showDetails = true, onFieldFocus, onFieldBlur, onFieldCommit, variant, radius, size, className, children, ...props
 }: TextPropertiesProps) {
   const contract = useFieldContract<TextPropertiesChange, TextPropertiesField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
@@ -254,8 +256,8 @@ export function TextProperties({
         </div>
       )}
       {styleRuns > 1 ? (
-        <div data-slot="text-properties-notice" role="note" className={textPropertiesNoticeVariants()}>
-          <span data-slot="text-properties-notice-icon" aria-hidden className={textPropertiesNoticeIconVariants()}><Info /></span>
+        <div data-slot="text-properties-notice" role="note" className={textPropertiesNoticeVariants({ status: noticeStatus })}>
+          <span data-slot="text-properties-notice-icon" aria-hidden className={textPropertiesNoticeIconVariants({ status: noticeStatus })}><Info /></span>
           <span data-slot="text-properties-notice-text" className="leading-4">{labels.notice(styleRuns)}</span>
         </div>
       ) : null}

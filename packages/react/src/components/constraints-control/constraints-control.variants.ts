@@ -31,7 +31,7 @@ export const constraintsFrameVariants = cva(
 // read as on. Hover steps to text-secondary; focus adds the ring. Disabled drops the on colour.
 export const constraintsPinVariants = cva(
   [
-    'absolute cursor-pointer rounded-xs bg-border-strong outline-none transition-control before:absolute hover:bg-text-secondary focus-visible:shadow-focus aria-pressed:bg-text-secondary aria-pressed:hover:bg-text-secondary',
+    'absolute cursor-pointer rounded-xs bg-border-strong outline-none transition-control before:absolute hover:bg-text-secondary focus-visible:shadow-focus aria-pressed:bg-surface-inverse aria-pressed:hover:bg-surface-inverse',
     'disabled:pointer-events-none disabled:bg-border-subtle disabled:aria-pressed:bg-text-disabled',
   ],
   {

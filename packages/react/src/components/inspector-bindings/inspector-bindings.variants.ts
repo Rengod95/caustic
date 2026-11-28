@@ -82,10 +82,10 @@ export const inspectorBindingsSelectorVariants = cva(
 );
 export type InspectorBindingsVariantProps = Pick<VariantProps<typeof inspectorBindingsSelectorVariants>, 'binding'>;
 
-/** Link glyph and chevron: 12px in secondary text (inverse text on a solid selector); warning text on a mixed row. */
+/** Link glyph and chevron: 12px in primary text (inverse text on a solid selector); warning text on a mixed row. */
 export const inspectorBindingsGlyphVariants = cva('size-icon-xs flex-none stroke-[1.75]', {
   variants: {
-    variant: { solid: 'text-text-inverse', soft: 'text-text-secondary', outline: 'text-text-secondary', ghost: 'text-text-secondary' },
+    variant: { solid: 'text-text-inverse', soft: 'text-text', outline: 'text-text', ghost: 'text-text' },
     binding: { bound: '', mixed: '' },
   },
   compoundVariants: [
