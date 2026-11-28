@@ -1,4 +1,4 @@
-// Caustic icons: one import path for every glyph. The set is Solar (owner 2026-10-30): Linear for muted and default, Bold for selected.
+// Caustic icons: one import path for every glyph. The set is Solar: Linear for muted and default, Bold for selected.
 //
 //   import { Check, Search } from '@caustic/react/icons'      (inside packages/react: '../../icons/index.ts')
 //
@@ -10,10 +10,10 @@ export { IconEmphasisProvider, useIconEmphasis, type IconEmphasisProviderProps }
 export { customIcon } from './lib/custom.tsx';
 export * from './sets/solar.ts';
 
-// Animated and kind marks (moved from components/effects, owner 2026-11-27): the dot orb (status and working mark), the
-// self-drawing check and the plugin kind glyph. All are icons, not components.
+// Status and kind marks: the status tone map, the self-drawing check and the plugin kind glyph. All are icons, not components.
+// The animated dot orb (DotOrb, ProgressOrb) is not in this barrel. It has its own subpath, @caustic/react/orbs, so that
+// importing an icon does not pull in the orb animation package.
 export { toneMap, statusToneOf, isStatusWord, type StatusTone, type StatusWord } from './status-tone.ts';
-export { DotOrb, ProgressOrb, type DotOrbProps, type DotOrbTone, type DotOrbSize } from './dot-orb.tsx';
 export type { AttentionLiveKind } from '../effects/attention-budget.ts';
 export { DrawnCheck } from './drawn-check.tsx';
 export { KindGlyph, type KindGlyphProps } from './kind-glyph.tsx';

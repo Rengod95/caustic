@@ -18,6 +18,7 @@ export default defineConfig({
       { find: /^@caustic\/react$/, replacement: pkg('react/src/index.ts') },
       { find: /^@caustic\/react\/styles\.css$/, replacement: pkg('react/src/styles.css') },
       { find: /^@caustic\/react\/icons$/, replacement: pkg('react/src/icons/index.ts') },
+      { find: /^@caustic\/react\/orbs$/, replacement: pkg('react/src/icons/dot-orb.tsx') },
       { find: /^@caustic\/tokens\/tokens$/, replacement: pkg('tokens/dist/tokens.mjs') },
       { find: /^@caustic\/tokens\/contrast$/, replacement: pkg('tokens/dist/contrast.json') },
       { find: /^lucide-react$/, replacement: pkg('react/node_modules/lucide-react') },
