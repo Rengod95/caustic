@@ -1,21 +1,32 @@
 // Typed view of packages/tokens/dist/tokens.mjs (the build output has no declarations).
 declare module '@caustic/tokens/tokens' {
   type Rgba = { hex: string; alpha: number };
-  type Role = [family: 'ui' | 'voice' | 'mono', size: number, lineHeight: number, weight: number, tracking: number, transform?: string];
+  type Role = [family: 'ui' | 'mono', size: number, lineHeight: number, weight: number, tracking: number, transform?: string];
   interface Tokens {
     meta: { name: string; version: string; prefix: string };
     gray: Record<string, number>;
     /** hue name → [hue angle, step → [lightness, chroma]] */
     hues: Record<string, [number, Record<string, [number, number]>]>;
+    /** Semantic group id → heading, in display order. */
+    semanticGroups: Record<string, string>;
+    /** Semantic token → its group id. */
+    semanticGroupOf: Record<string, string>;
+    /** Semantic token → what it is for. */
+    semanticUse: Record<string, string>;
     themes: { light: Record<string, string>; dark: Record<string, string> };
     resolved: { light: Record<string, Rgba>; dark: Record<string, Rgba> };
     primitiveHex: Record<string, string>;
     space: Record<string, number>;
+    /** Semantic gaps and paddings: name → px. */
+    spaceSemantic: Record<string, number>;
+    /** Line widths in px (never spacing). */
+    stroke: Record<string, number>;
+    hangul: { lang: string; tracking: [number, number][] };
     inset: Record<string, [number, number]>;
     radius: Record<string, number>;
     size: Record<string, Record<string, number>>;
     type: Record<string, Role>;
-    font: Record<'ui' | 'voice' | 'mono', string>;
+    font: Record<string, string>;
     elevation: { light: Record<string, string>; dark: Record<string, string> };
     blur: Record<string, number>;
     motion: { duration: Record<string, number>; easing: Record<string, string>; spring: Record<string, { stiffness: number; damping: number }>; scale: Record<string, number>; shift: Record<string, number>; stagger: { step: number; max: number } };
@@ -29,7 +40,7 @@ declare module '@caustic/tokens/tokens' {
 }
 
 declare module '@caustic/tokens/contrast' {
-  interface ContrastResult { theme: 'light' | 'dark'; fg: string; bg: string; min: number; ratio: number; pass: boolean; note: string; sweep: boolean; worstHue: number | null }
+  interface ContrastResult { theme: 'light' | 'dark'; fg: string; bg: string; min: number; ratio: number; pass: boolean; warn: boolean; note: string; sweep: boolean; worstHue: number | null }
   const contrast: { version: string; hueSweep: number[]; results: ContrastResult[] };
   export default contrast;
 }

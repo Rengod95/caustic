@@ -95,7 +95,7 @@ export const foundationPages = [
   { slug: 'radius', title: 'Radius' },
   { slug: 'sizes', title: 'Sizes' },
   { slug: 'elevation', title: 'Elevation' },
-  { slug: 'materials', title: 'Materials' },
+  { slug: 'surfaces', title: 'Surfaces' },
   { slug: 'motion', title: 'Motion' },
   { slug: 'icons', title: 'Icons' },
 ] as const;

@@ -1,10 +1,26 @@
+import foundationSource from '../../../../FOUNDATION.md?raw';
 import { Badge, Card, CardBody, CardDescription, CardHeader, CardHeading, CardTitle, SectionHeader } from '@caustic/react';
 import { componentGroups, componentIds, foundationPages } from '../data.ts';
-import { policies } from '../policies.ts';
 import { hrefFor } from '../router.ts';
 import { Page, PageHeader, Section } from '../ui.tsx';
 
 const grid = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] gap-14';
+
+/** The numbered rules under "Policy" in FOUNDATION.md, so the home page and the Design language page share one text. */
+function parsePolicies(source: string): { title: string; rule: string }[] {
+  const start = source.indexOf('\n## Policy');
+  if (start === -1) return [];
+  const rest = source.slice(start + 1).split('\n').slice(1);
+  const end = rest.findIndex(line => line.startsWith('## '));
+  const lines = end === -1 ? rest : rest.slice(0, end);
+  return lines.flatMap(line => {
+    const m = /^\d+\.\s+\*\*(.+?)\.?\*\*\s*(.*)$/.exec(line);
+    // A sentence that points at another part of that document ("the table above") does not read on its own here.
+    const rule = (m?.[2] ?? '').replace(/`/g, '').split(/(?<=\.)\s+/).filter(sentence => !/\babove\b/.test(sentence)).join(' ');
+    return m ? [{ title: (m[1] ?? '').replace(/`/g, ''), rule }] : [];
+  });
+}
+const policies = parsePolicies(foundationSource);
 
 /** One headline number with its label. */
 function Stat({ label, value, unit }: { label: string; value: string; unit?: string }) {
@@ -22,14 +38,14 @@ export function Home() {
   return (
     <Page>
       <PageHeader
-        eyebrow={<Badge>Agent-first</Badge>}
+        eyebrow={<Badge>React, Tailwind 4, Radix</Badge>}
         title="Caustic"
-        lead="A design system for builders where the agent works next to you. Floating layers are solid, light means agent, ink comes first and the accent appears once. Every component here is documented from its catalog entry: intent, props, anatomy, keyboard and a live specimen."
+        lead="A component library with one small design language: solid surfaces, emphasis carried by ink, and color only through tokens. People and coding agents build with it. Every component here is documented from its catalog entry: intent, props, anatomy, keyboard and a live specimen."
       />
 
       <div className={grid}>
         <Stat label="Components" value={String(componentIds.length)} />
-        <Stat label="Principles" value={String(Object.keys(policies).length)} />
+        <Stat label="Policies" value={String(policies.length)} />
         <Stat label="Foundation pages" value={String(foundationPages.length)} />
       </div>
 
@@ -50,11 +66,11 @@ export function Home() {
         </div>
       </Section>
 
-      <Section id="principles" title="Principles" description={<>Nine policies for the foundation and the components. Components cite the ones that apply to them. The full guidance is in <a href={hrefFor.principles} className="text-text underline underline-offset-2">Principles</a> and <a href={hrefFor.designLanguage} className="text-text underline underline-offset-2">Design language</a>.</>}>
+      <Section id="principles" title="Policies" description={<>The rules the design language follows. The rules for building components are in <a href={hrefFor.principles} className="text-text underline underline-offset-2">Principles</a>, and the values are in <a href={hrefFor.designLanguage} className="text-text underline underline-offset-2">Design language</a>.</>}>
         <div className={grid}>
-          {Object.entries(policies).map(([id, p]) => (
-            <Card key={id} size="sm">
-              <CardHeader headerAlign="center"><Badge radius="xs">{id}</Badge><CardTitle>{p.title}</CardTitle></CardHeader>
+          {policies.map(p => (
+            <Card key={p.title} size="sm">
+              <CardHeader><CardTitle>{p.title}</CardTitle></CardHeader>
               <CardBody><CardDescription>{p.rule}</CardDescription></CardBody>
             </Card>
           ))}

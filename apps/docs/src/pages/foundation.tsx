@@ -45,7 +45,7 @@ function StepRow({ name, steps }: { name: string; steps: string[] }) {
       {steps.map(s => (
         <div key={s} className="grid min-w-0 gap-4">
           <Swatch color={`var(--cs-${name}-${s})`} className="h-48 w-full" />
-          <span className="font-mono text-code-sm text-text">{s}</span>
+          <span className="text-code-sm text-text tabular-nums">{s}</span>
           <span className="truncate font-mono text-code-sm text-text-tertiary">{T.primitiveHex[`${name}-${s}`]}</span>
         </div>
       ))}
@@ -76,18 +76,11 @@ function ColorPage() {
       <Section id="step-roles" title="Step roles">
         <Bullets items={Object.entries(stepRole).map(([step, role]) => <><Mono>{step}</Mono> {role}</>)} />
       </Section>
-      <Section id="spectrum" title="Agent spectrum" description="Three stops that only mark agent presence, work or provenance (P2). Never decoration.">
-        <div className="grid gap-8">
-          <div aria-hidden className="h-40 rounded-md" style={{ background: 'var(--cs-spectrum-linear)' }} />
-          <div className="grid grid-cols-3 gap-8">
-            {[1, 2, 3].map(i => <div key={i} className="grid gap-4"><Swatch color={`var(--cs-spectrum-${i})`} className="h-32 w-full" /><span className="font-mono text-code-sm text-text-tertiary">--cs-spectrum-{i}</span></div>)}
-          </div>
-        </div>
-      </Section>
       <Section title="Usage">
         <Bullets items={[
           <>Components read semantic tokens (<Mono>bg-surface</Mono>), never primitive steps.</>,
           'State hues (green, yellow, coral, blue) show state only. Category hues show category only. Do not use either as decoration.',
+          'Agents have no color of their own. Do not mark an agent with a hue.',
         ]} />
       </Section>
     </>
@@ -99,11 +92,9 @@ function ColorPage() {
 function SemanticPage() {
   const light = T.themes.light;
   const names = Object.keys(light);
-  const groups = useMemo(() => {
-    const out: Record<string, string[]> = {};
-    for (const n of names) (out[n.split('.')[0]!] ??= []).push(n);
-    return Object.entries(out);
-  }, [names]);
+  const groups = Object.entries(T.semanticGroups)
+    .map(([id, title]) => ({ id, title, list: names.filter(n => T.semanticGroupOf[n] === id) }))
+    .filter(g => g.list.length > 0);
   const cell = (theme: 'light' | 'dark', name: string) => {
     const c = T.resolved[theme][name];
     const ref = T.themes[theme][name];
@@ -118,12 +109,12 @@ function SemanticPage() {
   return (
     <>
       <p className="m-0 max-w-[66ch] font-ui text-prose text-text-secondary">{names.length} roles. Each one points at a primitive per theme; light and dark are shown side by side regardless of the global theme.</p>
-      {groups.map(([group, list]) => (
-        <Section key={group} id={group} title={group}>
+      {groups.map(({ id, title, list }) => (
+        <Section key={id} id={id} title={title}>
           <div className="grid gap-8">
             {list.map(n => (
               <div key={n} className={`${card} grid items-start gap-12 min-[700px]:grid-cols-[minmax(8rem,12rem)_1fr_1fr]`}>
-                <Mono>{n}</Mono>
+                <div className="grid gap-4"><Mono>{n}</Mono>{T.semanticUse[n] ? <span className="font-ui text-small text-text-tertiary">{T.semanticUse[n]}</span> : null}</div>
                 <div className="grid grid-cols-2 gap-12 min-[700px]:col-span-2">{cell('light', n)}{cell('dark', n)}</div>
               </div>
             ))}
@@ -150,7 +141,8 @@ function ContrastPage() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [page, setPage] = useState(1);
   const all = contrast.results;
-  const failing = all.filter(r => !r.pass).length;
+  const failing = all.filter(r => !r.pass && !r.warn).length;
+  const warning = all.filter(r => !r.pass && r.warn).length;
   const rows = useMemo<TableRow[]>(() => all.filter(r => r.theme === theme).map((r, i) => ({ id: `${theme}-${i}`, ...r })), [all, theme]);
   const pageCount = Math.max(1, Math.ceil(rows.length / PAGE));
   const slice = rows.slice((page - 1) * PAGE, page * PAGE);
@@ -165,24 +157,28 @@ function ContrastPage() {
       }
       case 'min': return `${r.min}:1`;
       case 'ratio': return `${r.ratio.toFixed(2)}:1`;
-      case 'result': return r.pass ? <Badge tone="success" dot>Pass</Badge> : <Badge tone="danger" dot>Fail</Badge>;
-      default: return <span className="text-text-secondary">{r.note}{r.sweep ? `, worst hue ${r.worstHue}°` : ''}</span>;
+      case 'result': return r.pass ? <Badge tone="success" dot>Pass</Badge> : r.warn ? <Badge tone="warning" dot>Warning</Badge> : <Badge tone="danger" dot>Fail</Badge>;
+      default: return <span className="text-text-secondary">{r.note}</span>;
     }
   };
   return (
     <>
-      <Section id="rules" title="Rules" description={`${all.length} checks across both themes; ${failing === 0 ? 'every one passes' : `${failing} fail`}. Pairs marked with a hue are checked across a ${contrast.hueSweep.length}-step sweep of the accent hue and report the worst case.`}>
+      <Section id="rules" title="Rules" description={`${all.length} checks across both themes; ${failing === 0 ? 'none fails' : `${failing} fail`}${warning > 0 ? `, ${warning} miss a minimum and are reported as warnings` : ''}. A failing rule stops the token build. A warning is reported and does not.`}>
         <div className="flex flex-wrap items-center gap-12">
           <SegmentedControl aria-label="Theme" value={theme} onValueChange={v => { setTheme(v as 'light' | 'dark'); setPage(1); }}>
             <SegmentedControlItem value="light">Light</SegmentedControlItem>
             <SegmentedControlItem value="dark">Dark</SegmentedControlItem>
           </SegmentedControl>
-          <Badge tone={failing === 0 ? 'success' : 'danger'} dot>{failing === 0 ? 'All pass' : `${failing} failing`}</Badge>
+          <Badge tone={failing === 0 ? 'success' : 'danger'} dot>{failing === 0 ? 'No failures' : `${failing} failing`}</Badge>
         </div>
         <Table aria-label={`Contrast rules, ${theme}`} columns={contrastColumns} rows={slice} renderCell={renderCell} page={page} pageCount={pageCount} onPageChange={setPage} pagerLabel="Contrast pages" summary={`${rows.length} rules in ${theme}`} />
       </Section>
       <Section title="Thresholds">
-        <Bullets items={['Body text 7:1 (AAA). Secondary and meta text 4.5:1 (AA).', 'Control borders, focus rings and selection 3:1.', 'A new color pairing needs a rule in tokens.mjs before it ships (P6).']} />
+        <Bullets items={[
+          'Text and labels on fills need 4.5:1: primary, secondary and tertiary text, the label on the primary button and on a status fill, and code on a diff line.',
+          'Status marks, category marks and the focus ring are measured at 3:1 and reported as warnings.',
+          'A new color pairing needs a rule in tokens.mjs before it ships. Components use color only through tokens.',
+        ]} />
       </Section>
     </>
   );
@@ -190,39 +186,51 @@ function ContrastPage() {
 
 // ───────────────────────── Typography
 
-const samples = { ui: 'Design with the agent beside you', voice: 'I tried a calmer layout first, then tightened the spacing.', mono: '--cs-color-surface-inverse' } as const;
+const samples = { ui: 'Sphinx of black quartz, judge my vow', mono: '--cs-color-surface-inverse' } as const;
+const roleGroups = [{ title: 'General', family: 'ui' }, { title: 'Code', family: 'mono' }] as const;
 
 function TypographyPage() {
+  const roles = Object.entries(T.type);
+  const ko = T.hangul.tracking[0]?.[1];
   return (
     <>
-      <Section id="families" title="Families" description="UI for people, voice for the agent’s prose, mono for machine values (P4).">
+      <Section id="families" title="Families" description="One sans-serif for everything people read. A monospace face only for code.">
         <div className={grid}>
-          {(Object.keys(T.font) as ('ui' | 'voice' | 'mono')[]).map(k => (
+          {(['ui', 'mono'] as const).map(k => (
             <div key={k} className={`${card} grid gap-4`}>
               <span className="font-ui text-body font-medium">font-{k}</span>
               <span className="text-title-sm" style={{ fontFamily: `var(--cs-font-${k})` }}>Aa Gg 한글 123</span>
-              <span className="truncate font-mono text-code-sm text-text-tertiary">{T.font[k].split(',')[0]}</span>
+              <span className="truncate font-mono text-code-sm text-text-tertiary">{T.font[k]?.split(',')[0]}</span>
             </div>
           ))}
         </div>
       </Section>
-      <Section id="roles" title="Roles" description={`${Object.keys(T.type).length} roles. Use text-<role> as a utility; it sets size, line height, weight and tracking together.`}>
-        <div className="grid gap-8">
-          {Object.entries(T.type).map(([role, [family, size, lh, weight, tracking, transform]]) => (
-            <div key={role} className={`${card} grid items-center gap-8 min-[900px]:grid-cols-[13rem_minmax(0,1fr)]`}>
-              <div className="grid gap-2">
-                <Mono>text-{role}</Mono>
-                <span className="font-mono text-code-sm text-text-tertiary">{family}, {size}/{lh}, weight {weight}, {tracking}em{transform ? `, ${transform}` : ''}</span>
-              </div>
-              <div className="min-w-0 break-words text-text" style={{ font: `var(--cs-text-${role})`, letterSpacing: `var(--cs-text-${role}-tracking)`, textTransform: transform === 'uppercase' ? 'uppercase' : undefined, fontStyle: transform === 'italic' ? 'italic' : undefined }}>
-                {samples[family]}
-              </div>
+      {roleGroups.map(({ title, family }) => {
+        const list = roles.filter(([, r]) => r[0] === family);
+        return (
+          <Section key={family} id={family === 'ui' ? 'roles' : 'code'} title={title} description={family === 'ui' ? `${roles.length} roles in two groups. Use text-<role> as a utility; it sets size, line height, weight and tracking together.` : 'Monospace roles for code blocks, command lines and paths. Numbers and names that are not code inherit the parent family; use tabular-nums to line digits up.'}>
+            <div className="grid gap-8">
+              {list.map(([role, [fam, size, lh, weight, tracking]]) => (
+                <div key={role} className={`${card} grid items-center gap-8 min-[900px]:grid-cols-[13rem_minmax(0,1fr)]`}>
+                  <div className="grid gap-2">
+                    <Mono>text-{role}</Mono>
+                    <span className="text-code-sm text-text-tertiary tabular-nums">{size}/{lh}, weight {weight}, tracking {tracking}em</span>
+                  </div>
+                  <div className="min-w-0 break-words text-text" style={{ font: `var(--cs-text-${role})`, letterSpacing: `var(--cs-text-${role}-tracking)` }}>
+                    {samples[fam]}
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      </Section>
+          </Section>
+        );
+      })}
       <Section title="Usage">
-        <Bullets items={['Functional text never goes below 11px.', 'font-voice only on agent prose slots; text-prose* and text-prose require it.', 'Korean headings tighten tracking to at most −0.01em.']} />
+        <Bullets items={[
+          'Weights are 400, 500 and 600. Set a heavier weight with font-medium or font-semibold, not with a separate role.',
+          'Functional text never goes below 11px.',
+          ko === undefined ? 'Korean text keeps word-break: keep-all.' : `Korean text keeps word-break: keep-all and uses one tracking value for the general group (${ko}em).`,
+        ]} />
       </Section>
     </>
   );
@@ -230,25 +238,46 @@ function TypographyPage() {
 
 // ───────────────────────── Space, radius, sizes
 
+const specRow = 'grid grid-cols-[8rem_3.5rem_1fr] items-center gap-12 max-[520px]:grid-cols-[9rem_3rem_1fr]';
+
 function SpacePage() {
   const entries = Object.entries(T.space).sort((a, b) => a[1] - b[1]);
+  const semantic = Object.entries(T.spaceSemantic);
   return (
-    <Section id="scale" title="Scale" description="A 4px base. Fractions exist for hairline and optical adjustments; prefer whole steps.">
-      <div className="grid gap-6">
-        {entries.map(([k, px]) => (
-          <div key={k} className="grid grid-cols-[6rem_3.5rem_1fr] items-center gap-12 max-[520px]:grid-cols-[4.5rem_3rem_1fr]">
-            <Mono>space-{k}</Mono>
-            <span className="font-mono text-code-sm text-text-tertiary">{px}px</span>
-            <span aria-hidden className="h-12 max-w-full rounded-xs bg-border-strong" style={{ width: Math.max(px, 1) }} />
-          </div>
-        ))}
-      </div>
-      <div className={grid}>
-        {Object.entries(T.inset).map(([k, [x, y]]) => (
-          <div key={k} className={card}><Mono>inset-{k}</Mono><p className="m-0 font-ui text-body text-text-secondary">{x}px horizontal, {y}px vertical</p></div>
-        ))}
-      </div>
-    </Section>
+    <>
+      <Section id="scale" title="Scale" description="The name is the pixel value: p-12 is 12px. Steps are 2px up to 16, 4px up to 48 and larger above. A value that is not on the scale has no class, so a mismatch shows up at once.">
+        <div className="grid gap-6">
+          {entries.map(([k, px]) => (
+            <div key={k} className={specRow}>
+              <Mono>p-{k}</Mono>
+              <span className="text-code-sm text-text-tertiary tabular-nums">{px}px</span>
+              <span aria-hidden className="h-12 max-w-full rounded-xs bg-border-strong" style={{ width: Math.max(px, 1) }} />
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section id="semantic" title="Semantic spacing" description="Names for the gap between things and the padding inside them. Prefer these over a raw step when the role fits.">
+        <div className="grid gap-6">
+          {semantic.map(([k, px]) => (
+            <div key={k} className={specRow}>
+              <Mono>{k}</Mono>
+              <span className="text-code-sm text-text-tertiary tabular-nums">{px}px</span>
+              <span aria-hidden className="h-12 max-w-full rounded-xs bg-border-strong" style={{ width: Math.max(px, 1) }} />
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section id="insets" title="Container insets" description="Compact for nested lists and inline cards. Regular for cards, dialogs and panels.">
+        <div className={grid}>
+          {Object.entries(T.inset).map(([k, [x, y]]) => (
+            <div key={k} className={card}><Mono>inset-{k}</Mono><p className="m-0 font-ui text-body text-text-secondary tabular-nums">{x}px horizontal, {y}px vertical</p></div>
+          ))}
+        </div>
+      </Section>
+      <Section id="lines" title="Line widths" description="Hairlines, inset lines and icon strokes only. Never use them as spacing.">
+        <div className="flex flex-wrap gap-6">{Object.entries(T.stroke).sort((a, b) => a[1] - b[1]).map(([k, px]) => <Chip key={k}>{px}px</Chip>)}</div>
+      </Section>
+    </>
   );
 }
 
@@ -258,15 +287,15 @@ function RadiusPage() {
   const tile = (name: string, px: number, varName: string) => (
     <div key={name} className="grid justify-items-start gap-6">
       <span aria-hidden className="size-72 bg-fill-selected" style={{ borderRadius: `var(${varName})`, cornerShape: px === 999 ? undefined : 'squircle' } as CSSProperties} />
-      <Mono>{name}</Mono><span className="font-mono text-code-sm text-text-tertiary">{px === 999 ? 'full' : `${px}px`}</span>
+      <Mono>{name}</Mono><span className="text-code-sm text-text-tertiary tabular-nums">{px === 999 ? 'full' : `${px}px`}</span>
     </div>
   );
   return (
     <>
-      <Section id="scale" title="Scale" description="Concentric corners (P5): an inner radius never exceeds its parent radius minus the parent padding. Where the browser supports CSS corner-shape (Chromium 139+), corners are squircles and the radii are scaled 1.2x so they do not look smaller; the values shown are the nominal radii.">
+      <Section id="scale" title="Scale" description="Cards use md. A corner inside another never exceeds the parent radius minus the parent padding. Where the browser supports CSS corner-shape (Chromium 139+), corners are squircles and the radius is multiplied by 1.2 so they do not look smaller. Elsewhere the multiplier is 0.684. The values shown are the nominal radii.">
         <div className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-16">{scale.map(([k, px]) => tile(`rounded-${k}`, px, `--cs-radius-${k}`))}</div>
       </Section>
-      <Section id="shell" title="Studio shell" description="Named radii for the app shell.">
+      <Section id="shell" title="Shell radii" description="Named radii for the window, panel, toolbar and toast shells. Each is a fixed integer drawn like the scale above.">
         <div className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-16">{studio.map(([k, px]) => tile(k.replace('-radius', ''), px, `--cs-studio-${k}`))}</div>
       </Section>
     </>
@@ -275,7 +304,8 @@ function RadiusPage() {
 
 function SizesPage() {
   const { compact } = useSettings();
-  const groups = (['control', 'field'] as const).map(g => ({ g, keys: Object.keys(T.size[g] ?? {}) }));
+  const sz = (name: string) => T.size[name] ?? {};
+  const groups = (['control', 'field'] as const).map(g => ({ g, keys: Object.keys(sz(g)) }));
   const comp = Object.entries(T.size.component ?? {});
   const [q, setQ] = useState('');
   const shown = comp.filter(([k]) => k.includes(q.toLowerCase()));
@@ -288,7 +318,7 @@ function SizesPage() {
               <span className="font-ui text-body font-medium">{g}</span>
               {keys.map(k => (
                 <div key={k} className="grid grid-cols-[4.5rem_1fr] items-center gap-12">
-                  <span className="font-mono text-code-sm text-text-secondary">{g}-{k}<br /><span className="text-text-tertiary">{T.size[g]![k]} / {T.size[`${g}-compact`]![k]}</span></span>
+                  <span className="text-code-sm text-text-secondary tabular-nums">{g}-{k}<br /><span className="text-text-tertiary">{sz(g)[k]} / {sz(`${g}-compact`)[k]}</span></span>
                   <span aria-hidden className="block rounded-sm bg-fill-pressed shadow-[inset_0_0_0_1px_var(--cs-color-border)]" style={{ height: `var(--cs-${g}-${k})` }} />
                 </div>
               ))}
@@ -297,75 +327,97 @@ function SizesPage() {
         </div>
         <p className="m-0 font-ui text-small text-text-tertiary">Values shown as regular / compact.</p>
       </Section>
+      <Section id="rows" title="Row heights" description="List rows and table rows. A table row is row-md.">
+        <div className="flex flex-wrap items-end gap-20">
+          {Object.entries(sz('row')).map(([k, px]) => (
+            <div key={k} className="grid justify-items-center gap-6"><span aria-hidden className="w-48 rounded-sm bg-fill-pressed shadow-[inset_0_0_0_1px_var(--cs-color-border)]" style={{ height: px }} /><Mono>row-{k}</Mono><span className="text-code-sm text-text-tertiary tabular-nums">{px}px</span></div>
+          ))}
+        </div>
+      </Section>
       <Section id="icon" title="Icons">
         <div className="flex flex-wrap items-end gap-20">
-          {Object.entries(T.size.icon ?? {}).map(([k, px]) => (
-            <div key={k} className="grid justify-items-center gap-6"><span aria-hidden className="rounded-xs bg-text" style={{ width: px, height: px }} /><Mono>icon-{k}</Mono><span className="font-mono text-code-sm text-text-tertiary">{px}px</span></div>
+          {Object.entries(sz('icon')).map(([k, px]) => (
+            <div key={k} className="grid justify-items-center gap-6"><span aria-hidden className="rounded-xs bg-text" style={{ width: px, height: px }} /><Mono>icon-{k}</Mono><span className="text-code-sm text-text-tertiary tabular-nums">{px}px</span></div>
           ))}
         </div>
       </Section>
       <Section id="component" title="Component dimensions" description={`${comp.length} named sizes components read as utilities (h-switch-md-h, w-dialog-md…).`}>
         <div className="max-w-288"><Input aria-label="Filter sizes" placeholder="Filter, e.g. switch" value={q} onValueChange={setQ} /></div>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-x-16 gap-y-4">
-          {shown.map(([k, px]) => <div key={k} className="flex items-baseline justify-between gap-8 border-b border-border-subtle py-4"><Mono>{k}</Mono><span className="font-mono text-code-sm text-text-tertiary">{px}px</span></div>)}
+          {shown.map(([k, px]) => <div key={k} className="flex items-baseline justify-between gap-8 border-b border-border-subtle py-4"><Mono>{k}</Mono><span className="text-code-sm text-text-tertiary tabular-nums">{px}px</span></div>)}
         </div>
       </Section>
     </>
   );
 }
 
-// ───────────────────────── Elevation & materials
+// ───────────────────────── Elevation & surfaces
+
+/** What each documented shadow is for (FOUNDATION.md, Depth). */
+const shadowUse: Record<string, string> = {
+  edge: '1px inset line in place of a border (cards)',
+  'edge-strong': 'Emphasized inset line',
+  outline: '1px outer line (selection)',
+  divider: 'Line below a header band',
+  sm: 'Elements raised slightly',
+  md: 'Menus, popovers, floating bars',
+  lg: 'Dialogs, sheets',
+};
 
 function ElevationPage() {
   const { theme } = useSettings();
-  const levels = Object.keys(T.elevation.light);
+  const levels = Object.keys(shadowUse).filter(k => k in T.elevation.light);
+  const named = Object.keys(T.elevation.light).filter(k => !(k in shadowUse));
   return (
     <>
-      <Section id="levels" title="Levels" description={`A short contact shadow plus a wide diffuse one. Strings below are the ${theme} values; switch the theme in the top bar to compare.`}>
+      <Section id="levels" title="Levels" description={`Strings below are the ${theme} values; switch the theme in the top bar to compare. Resting elements use shadow-edge. Floating elements use one elevation shadow. Never both on one element.`}>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-20 rounded-lg bg-bg-sunken p-20">
           {levels.map(k => (
             <div key={k} className="grid gap-8">
               <div className="grid h-80 place-items-center rounded-md bg-surface font-mono text-code text-text-secondary" style={{ boxShadow: `var(--cs-elevation-${k})` }}>shadow-{k}</div>
+              <span className="font-ui text-small text-text-secondary">{shadowUse[k]}</span>
               <span className="break-words font-mono text-code-sm text-text-tertiary">{T.elevation[theme][k]}</span>
             </div>
           ))}
         </div>
       </Section>
+      <Section id="other" title="Other names">
+        <div className="flex flex-wrap gap-6">{named.map(k => <Chip key={k}>shadow-{k}</Chip>)}</div>
+        <Bullets items={[
+          'Keyboard focus uses shadow-focus. Fields show their own focus with focus-field.',
+          'The numbered and named shadows read the nearest level. thumb, thumb-sm and thumb-swatch are component geometry.',
+        ]} />
+      </Section>
     </>
   );
 }
 
-function MaterialsPage() {
+function SurfacesPage() {
   const tiles = [
-    { name: 'glass-ultrathin', cls: 'glass glass-ultrathin', blur: T.blur.ultrathin },
-    { name: 'glass-thin', cls: 'glass glass-thin', blur: T.blur.thin },
-    { name: 'glass', cls: 'glass', blur: T.blur.regular },
-    { name: 'glass-thick', cls: 'glass glass-thick', blur: T.blur.thick },
+    { name: 'bg-sunken', cls: 'bg-bg-sunken', note: 'Wells, code blocks, tracks' },
+    { name: 'bg', cls: 'bg-bg', note: 'Page background' },
+    { name: 'surface', cls: 'bg-surface', note: 'Cards, panels, fields' },
+    { name: 'surface-raised', cls: 'bg-surface-raised', note: 'Floating surfaces' },
+    { name: 'surface-muted', cls: 'bg-surface-muted', note: 'Pale fill for a quiet control' },
+    { name: 'surface-inverse', cls: 'bg-surface-inverse text-text-inverse', note: 'Deep fill, the primary button' },
   ];
   return (
     <>
-      <Section id="glass" title="Floating surfaces" description="Anything that floats (menus, popovers, toolbars, dialogs) is a solid fill with one elevation shadow. No blur, no translucency, no rim. The glass* class names are kept as aliases.">
-        <div className="canvas-grid relative isolate overflow-hidden rounded-lg p-20">
-          <span aria-hidden className="absolute left-[8%] top-48 size-112 rounded-full bg-surface-inverse" />
-          <span aria-hidden className="absolute left-[34%] top-80 size-96 rounded-full bg-success-solid" />
-          <span aria-hidden className="absolute left-[58%] top-48 size-112 rounded-full bg-warning-solid" />
-          <span aria-hidden className="absolute left-[80%] top-80 size-96 rounded-full bg-danger-solid" />
-          <div className="relative grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-12 pt-40">
-            {tiles.map(t => (
-              <div key={t.name} className={`${t.cls} grid h-128 content-end gap-2 rounded-md p-12`}>
-                <span className="font-ui text-body font-medium text-text">{t.name}</span>
-                <span className="font-mono text-code-sm text-text-secondary">solid</span>
-              </div>
-            ))}
-          </div>
+      <Section id="depths" title="Depths and fills" description="Four surface depths, from bg-sunken up to surface-raised, and two fills. Every surface is opaque.">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,10rem),1fr))] gap-12">
+          {tiles.map(t => (
+            <div key={t.name} className={`${t.cls} grid h-96 content-end gap-2 rounded-md p-12 shadow-[inset_0_0_0_1px_var(--cs-color-border)]`}>
+              <span className="font-ui text-body font-medium">{t.name}</span>
+              <span className="font-ui text-small opacity-80">{t.note}</span>
+            </div>
+          ))}
         </div>
       </Section>
-      <Section id="blur" title="Blur (retired)">
-        <div className="flex flex-wrap gap-6">{Object.entries(T.blur).map(([k, px]) => <Chip key={k}>blur-{k}, {px}px</Chip>)}</div>
+      <Section id="rules" title="Rules">
         <Bullets items={[
-          'The blur scale is kept for compatibility. No component uses it.',
-          <>The <Mono>frost</Mono> utility was removed. Controls are solid.</>,
-          'One depth cue per surface: a hairline for things that rest, a shadow for things that float. Never both.',
+          'No translucent surfaces and no backdrop blur. A floating surface is a solid fill with one elevation shadow.',
+          'A resting surface shows depth with a 1px edge. A floating surface shows it with a shadow. Never both.',
+          'Hover, pressed and selected states are translucent layers (fill-hover, fill-pressed, fill-selected) laid over the surface below. There is no per-surface variant.',
         ]} />
       </Section>
     </>
@@ -377,6 +429,23 @@ function MaterialsPage() {
 const demoDurations = ['quick', 'swift', 'base', 'gentle', 'slow'] as const;
 const demoEasings = ['standard', 'out', 'in-out', 'drawer', 'snappy', 'spring', 'bounce'] as const;
 // A spring has no curve in the source (the build turns it into linear()); its label says how it is set.
+const durationUse: Record<string, string> = {
+  instant: 'No motion',
+  quick: 'Immediate response (hover, press), and exit',
+  swift: 'Short transitions, small elements appearing',
+  base: 'Standard transitions',
+  gentle: 'Large areas or large elements',
+  slow: 'The slowest transition',
+};
+const easingUse: Record<string, string> = {
+  standard: 'Color, size and changes that stay on screen',
+  out: 'Appearance',
+  'in-out': 'Movement within the screen',
+  drawer: 'Sheets and side panels',
+  in: 'Disappearance',
+  'spring-soft': 'Soft overshoot, only on directly manipulated inputs such as the slider thumb',
+  linear: 'Constant rate',
+};
 const easeLabel = (k: string) => {
   const s = T.motion.spring[k];
   return s ? `spring, stiffness ${s.stiffness}, ζ ${s.damping}` : (T.motion.easing[k] ?? '').slice(0, 40);
@@ -391,18 +460,22 @@ function MotionPage() {
     left: on ? 'calc(100% - 2.25rem)' : '0.25rem',
     transition: reduced ? 'none' : `left var(--cs-duration-${dur}) var(--cs-ease-${ease})`,
   };
-  const maxFinite = 400; // the largest non-loop duration (duration-slow)
+  const maxFinite = T.motion.duration.slow ?? 1; // the largest non-loop duration
   return (
     <>
       <Section id="demo" title="Try it" description="Pick a duration and an easing, then play. With reduced motion on, the dot jumps instead of travelling.">
-        <div className={`${card} grid gap-16`}>
-          <div className="flex flex-wrap items-center gap-16">
-            <SegmentedControl aria-label="Duration" size="xs" value={dur} onValueChange={v => setDur(v as typeof dur)}>
-              {demoDurations.map(d => <SegmentedControlItem key={d} value={d}>{d}</SegmentedControlItem>)}
-            </SegmentedControl>
-            <SegmentedControl aria-label="Easing" size="xs" value={ease} onValueChange={v => setEase(v as typeof ease)}>
-              {demoEasings.map(d => <SegmentedControlItem key={d} value={d}>{d}</SegmentedControlItem>)}
-            </SegmentedControl>
+        <div className={`${card} grid grid-cols-[minmax(0,1fr)] gap-16`}>
+          <div className="flex min-w-0 flex-wrap items-center gap-16">
+            <div className="max-w-full overflow-x-auto">
+              <SegmentedControl aria-label="Duration" size="xs" value={dur} onValueChange={v => setDur(v as typeof dur)}>
+                {demoDurations.map(d => <SegmentedControlItem key={d} value={d}>{d}</SegmentedControlItem>)}
+              </SegmentedControl>
+            </div>
+            <div className="max-w-full overflow-x-auto">
+              <SegmentedControl aria-label="Easing" size="xs" value={ease} onValueChange={v => setEase(v as typeof ease)}>
+                {demoEasings.map(d => <SegmentedControlItem key={d} value={d}>{d}</SegmentedControlItem>)}
+              </SegmentedControl>
+            </div>
             <Button variant="outline" size="sm" onClick={() => setOn(o => !o)}>Play</Button>
           </div>
           <div className="relative h-40 rounded-md bg-bg-sunken">
@@ -411,23 +484,30 @@ function MotionPage() {
           <p className="m-0 font-mono text-code-sm text-text-tertiary">{T.motion.duration[dur]}ms, {easeLabel(ease)}{reduced ? ', reduced motion: no transition' : ''}</p>
         </div>
       </Section>
-      <Section id="durations" title="Durations" description="Feedback is fast, position changes use the spring, loops belong to the agent (P8).">
-        <div className="grid gap-6">
+      <Section id="durations" title="Durations" description="Six steps for transitions and responses, then names for repeating motion. An exit runs at about 60% of its enter.">
+        <div className="grid gap-12">
           {Object.entries(T.motion.duration).map(([k, ms]) => (
-            <div key={k} className="grid grid-cols-[6rem_4rem_1fr] items-center gap-12">
-              <Mono>duration-{k}</Mono><span className="font-mono text-code-sm text-text-tertiary">{ms}ms</span>
-              <span aria-hidden className="block h-8 rounded-full bg-surface-inverse" style={{ width: `${Math.min(100, (ms / maxFinite) * 100)}%`, minWidth: 2 }} />
+            <div key={k} className="grid grid-cols-[9rem_4rem_1fr] items-start gap-12 max-[520px]:grid-cols-[7rem_3.5rem_1fr]">
+              <Mono>duration-{k}</Mono><span className="text-code-sm text-text-tertiary tabular-nums">{ms}ms</span>
+              <span className="grid min-w-0 gap-4">
+                <span aria-hidden className="block h-8 rounded-full bg-surface-inverse" style={{ width: `${Math.min(100, (ms / maxFinite) * 100)}%`, minWidth: 2 }} />
+                {durationUse[k] ? <span className="font-ui text-small text-text-tertiary">{durationUse[k]}</span> : null}
+              </span>
             </div>
           ))}
         </div>
       </Section>
       <Section id="easings" title="Easings">
         <div className="grid gap-6">
-          {Object.entries(T.motion.easing).map(([k, v]) => <div key={k} className="grid items-baseline gap-x-12 min-[700px]:grid-cols-[6rem_1fr]"><Mono>ease-{k}</Mono><span className="break-all font-mono text-code-sm text-text-tertiary">{v.length > 90 ? `${v.slice(0, 90)}…` : v}</span></div>)}
+          {Object.entries(T.motion.easing).map(([k, v]) => <div key={k} className="grid items-baseline gap-x-12 min-[700px]:grid-cols-[8rem_1fr]"><Mono>ease-{k}</Mono><span className="grid gap-2">{easingUse[k] ? <span className="font-ui text-small text-text-secondary">{easingUse[k]}</span> : null}<span className="break-all font-mono text-code-sm text-text-tertiary">{v.length > 90 ? `${v.slice(0, 90)}…` : v}</span></span></div>)}
         </div>
-        <Bullets items={['Reduced motion stops all animation and transition: the base layer zeroes durations.', 'Infinite animation is reserved for the agent signature and spinners (flags.agent, flags.motionLoop).']} />
+        <Bullets items={[
+          'Under prefers-reduced-motion, or with data-motion="reduce" on the root, all animation and transition stop.',
+          'Repeating motion is for the agent mark and loading indicators only. Do not repeat it as decoration.',
+          'Nothing passes its target, except directly manipulated inputs through ease-spring-soft.',
+        ]} />
       </Section>
-      <Section id="springs" title="Springs" description="Move only: position, size and scale. Each spring is a curve plus a settle time, so ease-<name> and duration-<name> always pair.">
+      <Section id="springs" title="Springs" description="Springs move position, size and scale. Colors and opacity use curves. Each spring is a curve plus a settle time, so ease-<name> and duration-<name> always pair. Every spring has mass 1 and damping ratio 1, so none overshoots. bounce keeps its name and does not bounce.">
         <div className="grid gap-6">
           {Object.entries(T.motion.spring).map(([k, s]) => (
             <div key={k} className="grid items-baseline gap-x-12 min-[700px]:grid-cols-[6rem_1fr]">
@@ -436,15 +516,15 @@ function MotionPage() {
           ))}
         </div>
       </Section>
-      <Section id="scale" title="Scale, shift and stagger" description="Press and enter scales, offsets in px, and the delay between list items.">
+      <Section id="scale" title="Scale, shift and stagger" description="Press scales an element down by 2%. Hover never changes size or position. An element that appears starts at the enter scale and moves by the enter shift. List items stagger in sequence.">
         <div className="grid gap-6">
           {Object.entries(T.motion.scale).map(([k, n]) => (
-            <div key={k} className="grid items-baseline gap-x-12 min-[700px]:grid-cols-[6rem_1fr]"><Mono>scale-{k}</Mono><span className="font-mono text-code-sm text-text-tertiary">{n}</span></div>
+            <div key={k} className="grid items-baseline gap-x-12 min-[700px]:grid-cols-[6rem_1fr]"><Mono>scale-{k}</Mono><span className="text-code-sm text-text-tertiary tabular-nums">{n}</span></div>
           ))}
           {Object.entries(T.motion.shift).map(([k, px]) => (
-            <div key={k} className="grid items-baseline gap-x-12 min-[700px]:grid-cols-[6rem_1fr]"><Mono>shift-{k}</Mono><span className="font-mono text-code-sm text-text-tertiary">{px}px</span></div>
+            <div key={k} className="grid items-baseline gap-x-12 min-[700px]:grid-cols-[6rem_1fr]"><Mono>shift-{k}</Mono><span className="text-code-sm text-text-tertiary tabular-nums">{px}px</span></div>
           ))}
-          <div className="grid items-baseline gap-x-12 min-[700px]:grid-cols-[6rem_1fr]"><Mono>stagger</Mono><span className="font-mono text-code-sm text-text-tertiary">{T.motion.stagger.step}ms per item, at most {T.motion.stagger.max} items</span></div>
+          <div className="grid items-baseline gap-x-12 min-[700px]:grid-cols-[6rem_1fr]"><Mono>stagger</Mono><span className="text-code-sm text-text-tertiary tabular-nums">{T.motion.stagger.step}ms per item, at most {T.motion.stagger.max} items</span></div>
         </div>
       </Section>
     </>
@@ -511,13 +591,13 @@ function IconsPage() {
 const bodies: Record<string, { lead: string; view: () => ReactNode }> = {
   color: { lead: 'A gray scale and nine hues, written as OKLCH values. Components read semantic tokens, not these steps.', view: ColorPage },
   semantic: { lead: 'Role-named colors for light and dark, side by side.', view: SemanticPage },
-  contrast: { lead: 'Contrast is a build gate: if any rule fails, the tokens do not build.', view: ContrastPage },
-  typography: { lead: 'A 13px interface, a serif voice for the agent, and mono for machine values.', view: TypographyPage },
-  space: { lead: 'A 4px scale and two container insets.', view: SpacePage },
-  radius: { lead: 'Concentric corners from xs to full, plus the studio shell radii.', view: RadiusPage },
+  contrast: { lead: 'Contrast is a build gate. A rule that misses its minimum stops the token build; a warning does not.', view: ContrastPage },
+  typography: { lead: 'A 13px interface in one sans-serif, with a monospace face only for code.', view: TypographyPage },
+  space: { lead: 'A scale named in pixels, semantic gaps and paddings, and line widths.', view: SpacePage },
+  radius: { lead: 'Seven radius tokens with squircle corners, plus the shell radii.', view: RadiusPage },
   sizes: { lead: 'Control, field, icon and component dimensions in two densities.', view: SizesPage },
-  elevation: { lead: 'Five levels plus named shadows for cards, thumbs and artboards.', view: ElevationPage },
-  materials: { lead: 'Solid floating surfaces. The old glass classes remain as aliases.', view: MaterialsPage },
+  elevation: { lead: 'Inset lines for resting elements and three elevation shadows for floating ones.', view: ElevationPage },
+  surfaces: { lead: 'Four opaque depths and two fills. Depth comes from one cue per element.', view: SurfacesPage },
   icons: { lead: 'Animated and custom icons: the agent orbs, the drawn check and the plugin kind marks.', view: IconsPage },
   motion: { lead: 'Durations, curves and springs, with a demo that honors reduced motion.', view: MotionPage },
 };
