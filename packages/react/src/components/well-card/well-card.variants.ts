@@ -49,15 +49,16 @@ export const wellCardVariants = cva(
 );
 
 /**
- * Shell header: a row on the shell, its items vertically centred (align, not justify) at every size. The padding is the same on the sides and
- * below (xs 4, sm 6, md 8, lg 12); the top is half of that (xs 2, sm 3, md 4, lg 6), so the title does not float far
- * below the shell edge while the gap to the panel stays. The title is one step lighter (text-secondary) and steps with the size (xs 12, sm 13, md 15, lg 17).
+ * Shell header: a row on the shell, its items vertically centred (align, not justify) at every size. Side padding xs 4,
+ * sm 6, md 8, lg 12; top 4 / 5 / 6 / 8 and bottom 6 / 8 / 10 / 14, so the title sits near the shell edge with room to
+ * breathe. The title is one step lighter (text-secondary), medium at xs and sm and regular at md and lg, and steps with the
+ * size (xs 12, sm 13, md 15, lg 17).
  */
 export const wellCardHeaderVariants = cva([
-  'flex items-center gap-12 px-8 pb-8 pt-4 [&_[data-slot=card-title]]:min-w-0 [&_[data-slot=card-title]]:flex-1 [&_[data-slot=card-title]]:text-text-secondary [&_[data-slot=card-title]]:font-medium [&_[data-slot=card-title]]:leading-18!',
-  'group-data-[size=xs]/well:px-4 group-data-[size=xs]/well:pb-4 group-data-[size=xs]/well:pt-2 group-data-[size=xs]/well:gap-8 group-data-[size=xs]/well:[&_[data-slot=card-title]]:text-small group-data-[size=xs]/well:[&_[data-slot=card-title]]:font-semibold',
-  'group-data-[size=sm]/well:px-6 group-data-[size=sm]/well:pb-6 group-data-[size=sm]/well:pt-3 group-data-[size=sm]/well:gap-8 group-data-[size=sm]/well:[&_[data-slot=card-title]]:text-body group-data-[size=sm]/well:[&_[data-slot=card-title]]:font-semibold',
-  'group-data-[size=lg]/well:px-12 group-data-[size=lg]/well:pb-12 group-data-[size=lg]/well:pt-6 group-data-[size=lg]/well:[&_[data-slot=card-title]]:text-title group-data-[size=lg]/well:[&_[data-slot=card-title]]:leading-20!',
+  'flex items-center gap-12 px-8 pb-10 pt-6 [&_[data-slot=card-title]]:min-w-0 [&_[data-slot=card-title]]:flex-1 [&_[data-slot=card-title]]:text-text-secondary [&_[data-slot=card-title]]:font-normal [&_[data-slot=card-title]]:leading-18!',
+  'group-data-[size=xs]/well:px-4 group-data-[size=xs]/well:pb-6 group-data-[size=xs]/well:pt-4 group-data-[size=xs]/well:gap-8 group-data-[size=xs]/well:[&_[data-slot=card-title]]:text-small group-data-[size=xs]/well:[&_[data-slot=card-title]]:font-medium',
+  'group-data-[size=sm]/well:px-6 group-data-[size=sm]/well:pb-8 group-data-[size=sm]/well:pt-5 group-data-[size=sm]/well:gap-8 group-data-[size=sm]/well:[&_[data-slot=card-title]]:text-body group-data-[size=sm]/well:[&_[data-slot=card-title]]:font-medium',
+  'group-data-[size=lg]/well:px-12 group-data-[size=lg]/well:pb-14 group-data-[size=lg]/well:pt-8 group-data-[size=lg]/well:[&_[data-slot=card-title]]:text-title group-data-[size=lg]/well:[&_[data-slot=card-title]]:leading-20!',
 ]);
 
 /**
