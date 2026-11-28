@@ -1,0 +1,83 @@
+// `caustic prompt`, `caustic info`, `caustic tokens --values` and the generated markdown, against the generated catalog.
+//   pnpm -s test:check
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { describe, it } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { promptFor } from '../../catalog/src/prompt.ts';
+import { testCatalog } from './check/cli.ts';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const bin = join(here, '../src/bin.ts');
+const dist = join(here, '../../catalog/dist');
+const catalog = testCatalog();
+const run = (...args: string[]) => spawnSync(process.execPath, ['--import', 'tsx', bin, ...args], { encoding: 'utf8', cwd: join(here, '../../..') });
+
+describe('generated markdown', () => {
+  it('has a file per component, role and recipe, and the indexes', () => {
+    for (const id of Object.keys(catalog.components)) assert.ok(existsSync(join(dist, 'components', `${id}.md`)), id);
+    for (const r of Object.keys(catalog.roles)) assert.ok(existsSync(join(dist, 'roles', `${r}.md`)), r);
+    for (const r of Object.keys(catalog.recipes)) assert.ok(existsSync(join(dist, 'recipes', `${r}.md`)), r);
+    for (const f of ['llms.txt', 'llms-full.txt', 'guide.md', 'tokens.md', 'DESIGN.md']) assert.ok(existsSync(join(dist, f)), f);
+  });
+  it('llms.txt starts with the agent header and links each component file', () => {
+    const txt = readFileSync(join(dist, 'llms.txt'), 'utf8');
+    assert.match(txt, /## For agents/);
+    assert.match(txt, /Do not guess names/);
+    assert.match(txt, /\(components\/button\.md\)/);
+    assert.match(txt, /caustic check/);
+  });
+  it('DESIGN.md has front matter and the sections in order', () => {
+    const md = readFileSync(join(dist, 'DESIGN.md'), 'utf8');
+    assert.ok(md.startsWith('---\nversion: alpha\nname: Caustic'));
+    const order = ['## Overview', '## Colors', '## Typography', '## Layout', '## Elevation & Depth', '## Shapes', '## Motion & Micro-interaction', '## Components', "## Do's and Don'ts"];
+    const at = order.map(h => md.indexOf(h));
+    assert.ok(at.every((n, i) => n > 0 && (i === 0 || n > (at[i - 1] ?? 0))), at.join(','));
+  });
+});
+
+describe('caustic prompt', () => {
+  it('names both install paths, the rules and the checks', () => {
+    const p = promptFor(catalog, 'button');
+    assert.equal(p?.kind, 'component');
+    assert.match(p?.text ?? '', /npm install @caustic\/react/);
+    assert.match(p?.text ?? '', /caustic add button/);
+    assert.match(p?.text ?? '', /## Do not change/);
+    assert.match(p?.text ?? '', /## Check before you finish/);
+    assert.match(p?.text ?? '', /source is not included/);
+  });
+  it('includes the source files when given', () => {
+    const p = promptFor(catalog, 'button', { source: [{ path: 'src/components/button/button.tsx', content: 'export const x = `a`;' }] });
+    assert.match(p?.text ?? '', /### src\/components\/button\/button\.tsx/);
+    assert.match(p?.text ?? '', /export const x/);
+  });
+  it('builds a recipe prompt and the CLI prints it', () => {
+    const r = run('prompt', 'agent-session');
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /## Layout/);
+    assert.equal(run('prompt', 'nope').status, 1);
+  });
+});
+
+describe('caustic info and tokens --values', () => {
+  it('info --json reports packages, catalog digest and tokens', () => {
+    const r = run('info', '--json');
+    assert.equal(r.status, 0, r.stderr);
+    const info = JSON.parse(r.stdout);
+    assert.match(info.catalog.digest, /^sha256:[0-9a-f]{64}$/);
+    assert.equal(info.catalog.components, Object.keys(catalog.components).length);
+    assert.ok('@caustic/react' in info.packages);
+    assert.ok(info.tokens.semanticTokens > 50);
+  });
+  it('tokens --values lists light and dark values with the use', () => {
+    const r = run('tokens', '--values', 'text', '--json');
+    assert.equal(r.status, 0, r.stderr);
+    const out = JSON.parse(r.stdout);
+    assert.match(out.tokens.text.light.css, /^#[0-9a-f]{6}/);
+    assert.ok(out.tokens.text.dark.css);
+    assert.ok(out.tokens.text.use.length > 10);
+    assert.equal(run('tokens', '--values', 'nonsense').status, 1);
+  });
+});
