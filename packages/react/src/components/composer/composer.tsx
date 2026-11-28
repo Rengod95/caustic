@@ -35,7 +35,7 @@ export interface ComposerProps extends Omit<ComponentProps<'form'>, 'onSubmit' |
   disabled?: boolean;
   /** Disables send and Enter only. */
   sendDisabled?: boolean | undefined;
-  /** Above the box: ComposerImage thumbnails for images, Chip (size sm) for other files and one-shot picks. */
+  /** Inside the box, above the text: ComposerImage thumbnails for images, Chip (size sm) for other files and one-shot picks. Nothing renders without it. */
   context?: ReactNode;
   /** A band above the box, for the reason the box is closed (the conversation ended, someone else is driving). */
   notice?: ReactNode;
@@ -94,8 +94,8 @@ export function Composer({
   return (
     <form data-slot="composer" data-disabled={disabled || undefined} data-running={running || undefined} className={cn('grid min-w-0 gap-6', className)} onSubmit={handleSubmit} onMouseDown={handleMouseDown} {...props}>
       {notice != null && <div data-slot="composer-notice" role="status" className={composerNoticeVariants()}>{notice}</div>}
-      {context != null && <div data-slot="composer-context" inert={disabled || undefined} className={composerContextVariants()}>{context}</div>}
       <div data-slot="composer-box" data-disabled={disabled || undefined} className={composerVariants()}>
+        {context != null && <div data-slot="composer-context" inert={disabled || undefined} className={composerContextVariants()}>{context}</div>}
         <textarea
           ref={setInput} data-slot="composer-input" aria-label={inputLabel} rows={1} placeholder={placeholder}
           value={text} disabled={disabled} className={composerInputVariants()}
@@ -141,7 +141,7 @@ export interface ComposerImageProps extends Omit<ComponentProps<'span'>, 'childr
   removeLabel?: string;
 }
 
-/** An image attachment of the composer: a rounded thumbnail with the remove button, in the context row. Other files stay a Chip. */
+/** An image attachment of the composer: a rounded thumbnail with the remove button, in the context row inside the box. Other files stay a Chip. */
 export function ComposerImage({ src, alt, onRemove, removeLabel = 'Remove', className, ...props }: ComposerImageProps) {
   return (
     <span data-slot="composer-image" className={cn(composerImageVariants(), className)} {...props}>

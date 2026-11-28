@@ -1,6 +1,6 @@
 # Caustic components
 
-> 101 React components for agent-native design tools, imported from '@caustic/react'.
+> 100 React components for agent-native design tools, imported from '@caustic/react'.
 
 Use the `caustic` CLI (package @caustic/cli) for detail instead of guessing:
 - `caustic find "<need>"` routes a need to fitting components; `caustic list --tree` shows the whole set.
@@ -203,7 +203,6 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 ## agent.conversation: The exchange with an agent: messages, the composer, thinking, tool calls.
 
-- Composer (composer): The box where a person writes to the agent, with context chips above, attach, footer chips (permission, model, effort) and send or stop.
 - Message (message): One turn of the agent conversation: the person in a bubble, the agent in prose with a meta row to copy or retry.
 - SystemRow (system-row): Show something the system did in a chat transcript as one quiet line with a muted icon and at most one action.
 - Thinking (thinking): Show the agent reasoning as one quiet line that opens into the thought, with a moving orb and a shimmering word while the agent is still thinking.

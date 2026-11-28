@@ -14,11 +14,11 @@ export const composerVariants = cva([
 
 /** The text: 12px start and end, 12px above and none below (the footer owns the space under it), 13px body. */
 export const composerInputVariants = cva(
-  'block max-h-240 min-h-48 w-full resize-none border-0 bg-transparent px-12 pt-12 pb-0 text-body text-text outline-none [field-sizing:content] placeholder:text-text-tertiary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
+  'block max-h-240 min-h-48 w-full resize-none border-0 bg-transparent px-12 pt-12 pb-0 [[data-slot=composer-context]+&]:pt-8 text-body text-text outline-none [field-sizing:content] placeholder:text-text-tertiary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
 );
 
-/** The context row above the box (image thumbnails and file chips, centred on one line): 6px between them; the box is 6px below it. */
-export const composerContextVariants = cva('flex flex-wrap items-center gap-6');
+/** The attachment row at the top inside the box (image thumbnails and file chips, centred): 12px start, end and top like the text, 6px between them. The text below it drops its top padding to 8px. */
+export const composerContextVariants = cva('flex flex-wrap items-center gap-6 px-12 pt-12');
 
 /** A notice above the box: a sunken band, 56px at least, the text one medium body line. */
 export const composerNoticeVariants = cva('flex min-h-56 items-center gap-12 rounded-lg bg-bg-sunken px-16 py-12 text-body font-medium text-text');
