@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { gapClass } from '../../lib/common-props.ts';
+import { blockRadiusClass, gapClass, shadowFlatClass } from '../../lib/common-props.ts';
 
 // Foundation 2.0 (D8). Axes: variant (flush, separated, or a card emphasis solid / subtle / soft / outline / ghost),
 // radius (BlockRadius: items are containers, no full), shadow (floating only, a card may lift), size
@@ -45,9 +45,9 @@ export const accordionItemVariants = cva('transition-control', {
       outline: OUTLINE,
       ghost: GHOST,
     },
-    radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' },
+    radius: blockRadiusClass,
     // An elevation replaces the separated hairline (both are box-shadow), so the edge only applies with shadow none.
-    shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
+    shadow: shadowFlatClass,
   },
   compoundVariants: [
     { variant: 'separated', shadow: 'none', className: 'shadow-edge data-[state=open]:shadow-[0_0_0_1px_var(--cs-color-border)]' },

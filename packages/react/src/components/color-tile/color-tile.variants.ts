@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { blockRadiusClass } from '../../lib/common-props.ts';
 
 // The colour is the whole tile; the text overlays it like an image card (owner 2026-11-28). The paint never changes:
 // --tile-bg is the colour, --tile-fg the text colour (light or dark, chosen from the colour). size steps the width (the tile
@@ -9,7 +10,7 @@ export const colorTileVariants = cva(
   {
     variants: {
       size: { xs: 'w-104 gap-8 p-10', sm: 'w-136 gap-10 p-12', md: 'w-176 gap-12 p-14', lg: 'w-224 gap-16 p-16' },
-      radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' },
+      radius: blockRadiusClass,
     },
     defaultVariants: { size: 'md', radius: 'lg' },
   },

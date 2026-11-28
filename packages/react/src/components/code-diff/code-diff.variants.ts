@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { blockRadiusClass } from '../../lib/common-props.ts';
 
 // The card: clipped, code voice. variant is the card emphasis and has two values: outline (the default) is the surface with
 // a 1px inset border-subtle edge; ghost has neither fill nor edge. The card takes no status colour of its own. radius is the
@@ -11,7 +12,7 @@ export const codeDiffVariants = cva('m-0 max-w-full min-w-0 overflow-hidden font
       ghost: 'bg-transparent [--code-diff-edge:transparent]',
     },
     size: { xs: 'font-mono text-code-sm', sm: 'font-mono text-code-sm', md: 'font-mono text-code', lg: 'font-mono text-code' },
-    radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' },
+    radius: blockRadiusClass,
   },
   defaultVariants: { variant: 'outline', size: 'md', radius: 'md' },
 });

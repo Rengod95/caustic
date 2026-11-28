@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { radiusClass, subtleEdgeClass, type BlockRadius, type Variant } from '../../lib/common-props.ts';
+import { blockRadiusClass, radiusClass, subtleEdgeClass, type BlockRadius, type Variant } from '../../lib/common-props.ts';
 
 // The copy well is a single piece of sunken or surface fill with mono text and a copy IconButton xs
 // (24px) at the end. CopyLine is one line (field family heights 32, 36, 40 and 44); CodeBlock is several lines in the same
@@ -19,11 +19,6 @@ const wellFace: Record<CopyLineVariant, string> = {
   soft: 'bg-bg-sunken',
   outline: 'bg-surface',
   ghost: 'bg-transparent',
-};
-
-/** The radius of a CodeBlock well (no full corner: a block). */
-const blockRadiusClass: Record<BlockRadius, string> = {
-  none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl',
 };
 
 /** CopyLine well: min height by field size, 12 inline padding at the start and at the end (the copy button sits inside). */

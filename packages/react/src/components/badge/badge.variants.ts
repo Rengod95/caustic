@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { subtleEdgeClass } from '../../lib/common-props.ts';
+import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 import type { CategoryHue } from '../../lib/category.ts';
 
 // Badge (2.0). tone is the colour family, variant the emphasis. Neutral is ink: its solid is surface-inverse with
@@ -16,9 +16,7 @@ export const badgeVariants = cva(
     variants: {
       tone: { neutral: '', success: '', warning: '', danger: '', info: '', category: '' },
       variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
-      radius: {
-        none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full',
-      },
+      radius: radiusClass,
       size: {
         xs: 'h-control-xs text-caption',
         sm: 'h-control-sm text-small',
@@ -109,9 +107,7 @@ export const badgeTokenVariants = cva(
         md: 'h-control-md pl-4 pr-10 text-code-sm',
         lg: 'h-control-lg pl-6 pr-12 text-code',
       },
-      radius: {
-        none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full',
-      },
+      radius: radiusClass,
     },
     defaultVariants: { tone: 'neutral', variant: 'soft', radius: 'sm', size: 'xs' },
   },

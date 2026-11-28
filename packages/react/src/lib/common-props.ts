@@ -34,6 +34,11 @@ export const radiusClass: Record<Radius, string> = {
   none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full',
 };
 
+/** The radius of a container or composite: the token names without full. */
+export const blockRadiusClass: Record<BlockRadius, string> = {
+  none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl',
+};
+
 /** Explicit elevation; `none` removes the component's own shadow. */
 export const shadowClass: Record<Shadow, string> = {
   none: 'shadow-none', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg',
