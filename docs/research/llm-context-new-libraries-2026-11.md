@@ -149,7 +149,7 @@ Numbers 1-11 refer to the first file. New options start at 12.
 18. **DESIGN.md that follows the Google Labs spec, a concrete form of option 4**: generate it from `@caustic/tokens` (YAML front matter: colors light/dark, typography, rounded, spacing, motion) plus hand-written prose sections in the spec order (Overview, Colors ... Do's and Don'ts, holding the agent-light / one-accent rules). Lint it with the spec's rules in `catalog:check`, ship it in `@caustic/catalog` and expose `caustic design [section]`. Effort M. Value medium-high. Follows N12. The DTCG export from option 4 can reuse the same source.
 19. **Preview media in catalog.json**: `preview{light,dark}` PNG per component and recipe, captured from the docs site with Playwright, with paths in the catalog and an MCP `caustic_show(..., include:["preview"])` returning image content. Multimodal agents and the critique step can compare their output to the reference. Effort M (screenshot pipeline + size budget: link the files, do not embed). Value medium. Follows N8.
 20. **llms.txt behaviour directives, which extend option 2**: add a short "Notes for agents" block. It says: ids come from `caustic find` and must not be guessed; Caustic is consumed as a package, not copied; deprecated props are reported by `check`; when no component fits, ask before building a new one (the routing default "question" from the skill). Effort S. Value medium. Follows N9.
-21. **Search aliases**: add `aliases` (synonyms that other libraries use, e.g. "sheet" or "drawer" for Caustic's side panel, plus Korean terms if Fresnel prompts are Korean) to the hand-written catalog entries and to `find` ranking. Embeddings are not worth it for 100 components. Effort S. Value medium-low. Follows N7.
+21. **Search aliases**: add `aliases` (synonyms that other libraries use, e.g. "sheet" or "drawer" for Caustic's side panel, plus terms in other languages if prompts are not in English) to the hand-written catalog entries and to `find` ranking. Embeddings are not worth it for 100 components. Effort S. Value medium-low. Follows N7.
 22. **Split the skill only by task, later**: keep one skill now (progressive references already). When the reference files grow past what one SKILL.md should route, split into `caustic-build`, `caustic-review` (critique + check) and `caustic-migrate` (with option 9). Effort S each. Value low now. Follows N5.
 
 ### Merged ranking (first file + this file)
@@ -159,7 +159,7 @@ Numbers 1-11 refer to the first file. New options start at 12.
 | 2 | 12: `caustic prompt` + docs "Copy prompt" | S | high | cheapest way to carry spec rules + check step into any agent session |
 | 3 | 3 + 15: `caustic info/doctor` with skill digest | S | med-high | prevents version-skewed advice |
 | 4 | 5 + 16: `init --client` writes skill, AGENTS.md / CLAUDE.md block, MCP config | S | med-high | every 2026 kit ships a setup writer |
-| 5 | 1: MCP server (include `caustic_plan`, `caustic_prompt`, `include` filters, metadata-only search) | M | high | needed for no-shell hosts, including the Fresnel runtime |
+| 5 | 1: MCP server (include `caustic_plan`, `caustic_prompt`, `include` filters, metadata-only search) | M | high | needed for no-shell hosts, including embedded agent hosts |
 | 6 | 13: `caustic plan "<brief>"` | M | high | recipes + find already exist; the closest thing to page planning |
 | 7 | 4 + 18: DESIGN.md per spec + DTCG + token values | M | med-high | design direction as data; lintable |
 | 8 | 17: motion levels + `check` motion rules | S-M | medium | follows D7 "agent light"; Caustic already has motion tokens |
@@ -170,7 +170,7 @@ Numbers 1-11 refer to the first file. New options start at 12.
 | 13 | 10: eval harness (add a metric: deviations reported by the prompt vs `check` errors) | L | high for decisions | start with 20 briefs |
 | 14 | 7, 8, 9, 22 | S-L | low now | unchanged from the first file |
 
-Suggested order: ranks 1-4 in one stage (all S, mostly generated from catalog.json, no new data), then 5 and 6 together (the MCP exposes plan and prompt), then 7 and 8. Do not adopt N2 (Open-in-X links) or N15 (hosted generation) for Fresnel.
+Suggested order: ranks 1-4 together (all S, mostly generated from catalog.json, no new data), then 5 and 6 together (the MCP exposes plan and prompt), then 7 and 8. Do not adopt N2 (Open-in-X links) or N15 (hosted generation) for Fresnel.
 
 ## 5. Gaps in this research
 - I could not read the exact text of 21st's "Copy prompt" (it requires an account) or React Bits' "Copy configured code".

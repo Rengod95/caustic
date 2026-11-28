@@ -2,9 +2,7 @@
 
 Caustic is a general-purpose UI component library built with React, Tailwind 4, and Radix. This document is the design language. It defines values (color, typography, spacing, radius, depth, and motion) and the component prop specifications. [PRINCIPLES.md](PRINCIPLES.md) defines how to find, choose, and compose components and the rules for building them, and [CONTRIBUTING.md](CONTRIBUTING.md) defines the procedure for writing code. If the three documents conflict, resolve them in this order: the tokens (`tokens.mjs`), this document, PRINCIPLES, CONTRIBUTING.
 
-2.0 removes the glass material and the vivid accent colors of 1.0 and builds a smaller system. Every 1.0 color has been mapped to its 2.0 reference color. The Lagoon accent color and the agent color spectrum are gone.
-
-**Status.** The values for color, shadow, spacing, radius, text style, and motion are finalized at 2.0 in `tokens.mjs`. One task remains: move the component props to the specification in this document (tidy `tone`, unify the `radius` vocabulary, tidy `shadow`, tidy mono). Steps 2 and 3 of the release plan, [PLAN-release.md](PLAN-release.md), handle this.
+The system is small on purpose: solid surfaces, ink first, one accent, and no translucent materials. The values for color, shadow, spacing, radius, text style, and motion live in `tokens.mjs`.
 
 This document does not cover the distribution method or the CSS delivery method. The package is distributed through npm and Caustic's own registry (`caustic add`, `caustic diff`, `caustic update`), and styles come from the consumer's Tailwind 4 setup reading the package's `dist` output.
 
@@ -27,7 +25,7 @@ Do not edit `dist/` by hand.
 We do not define a component token layer. A value used by only one component (a switch thumb, the inner padding of a segment) stays inside that component.
 
 Naming rules:
-- Every variable is named `--cs-<category>-<name>`. Keep the prefix `--cs-` as is (decision D2).
+- Every variable is named `--cs-<category>-<name>`. Keep the prefix `--cs-` as is.
 - Give each value one name. There are two exceptions. `border-*` and `fill-*` use the same 5, 8, and 12% alphas for different roles. `focus-ring` uses the text ink.
 
 ## Color
@@ -76,7 +74,7 @@ State colors have all nine steps: green 150°, yellow 88°, coral 33°, blue 235
 - Category colors draw dots, tiles, and chips. A name beside a category dot is set in `text`, not in the category color.
 - We do not define a color group for agents. Agents are shown only by the glow beam described in "Agent effect" below.
 
-Dropped from 1.0: `material-*` and `*-translucent` (there are no translucent surfaces); the 49 `--on-*` variants defined for each surface (state layers replace them); `accent-*`, `ink-*`, `selection-*` (emphasis is ink); the Lagoon accent color; the agent color spectrum; `identity-*` and `chart-*` (the nine category colors replace them); and the canvas and media group (2.0 tokens do not cover design canvases). `diff-*` moves to the text and background tokens of success and danger.
+There are no translucent surfaces, no per-surface `--on-*` variants (state layers replace them), no accent or selection groups (emphasis is ink), and no chart or identity groups (the nine category colors serve them). Diff colors use the text and background tokens of success and danger.
 
 ## Contrast
 
@@ -96,7 +94,7 @@ The build blocks only the pairs that must pass, and reports the rest.
 
 ## Typography
 
-**Typeface.** Set all human-readable text in one sans-serif. Geist comes first, and SUIT Variable handles Hangul (loaded directly from `@caustic/tokens/fonts.css`). Use Geist Mono only for code. Numbers, names, and value cells that are not code inherit the parent typeface (PRINCIPLES B15). The serif agent voice of 1.0 (Newsreader) is removed. Set agent replies in the sans-serif `prose` style.
+**Typeface.** Set all human-readable text in one sans-serif. Geist comes first, and SUIT Variable handles Hangul (loaded directly from `@caustic/tokens/fonts.css`). Use Geist Mono only for code. Numbers, names, and value cells that are not code inherit the parent typeface (PRINCIPLES B15). Set agent replies in the sans-serif `prose` style.
 
 **Styles.** There are two groups and eleven styles. Weights come in three values: 400, 500, and 600.
 
@@ -147,7 +145,7 @@ The build blocks only the pairs that must pass, and reports the rest.
 - **Shared maps.** `RADII`, `radiusClass` and `blockRadiusClass` in `lib/common-props.ts` define the values and their classes; each value draws the token of its own name (`md` draws `rounded-md`). A container or composite uses `BlockRadius` and `blockRadiusClass`. A component writes its own map only for a value that really draws something else, as a spread over the shared one. The exception is a concentric map, where an inner part's corner is derived from the outer radius (the items of `segmented-control`, the rows of `breadcrumb`); it maps each outer value to the inner token and stays separate.
 - `full` is accepted only by single-piece components (buttons, icon buttons, badges, chips, inputs, skeletons). Containers that hold several items and composite components do not accept it.
 
-**Squircle (decision D3).** Corner smoothing is a core visual principle.
+**Squircle.** Corner smoothing is a core visual principle.
 - Draw every rounded element with a radius token and `corner-shape: squircle`. Arbitrary radii are not allowed, and G2 blocks them.
 - Write tokens as integers and multiply by `--cs-corner-scale` when drawing. Where `corner-shape` is supported (Chromium 139 or later, Electron), the scale is 1.2. Where it is not, the scale is 0.684. 0.684 is the arc closest to a squircle, and shadows, hairlines, and focus rings still line up with it.
 - Reference images are captured in Chromium, so the squircle shape is the reference.
@@ -174,7 +172,7 @@ The build blocks only the pairs that must pass, and reports the rest.
 | `shadow-md` | Menus, popovers, floating bars |
 | `shadow-lg` | Dialogs, sheets |
 
-Values differ by theme, and they are written as `oklch(0 0 0 / a)` without relative color syntax. Remove `shadow-glow-agent` from 1.0.
+Values differ by theme, and they are written as `oklch(0 0 0 / a)` without relative color syntax.
 
 ## States
 
@@ -212,8 +210,7 @@ The source of truth for values is `motion` in `tokens.mjs`. Components use only 
 | `spin` 700, `indeterminate` 1400, `orb` 1600, `shimmer` 2200, `slide` 2400, `scan` 2600, `agent` 4800 | | Repeating motion |
 
 - Exit motion runs at about 60% of enter motion (for example, `swift` 180 pairs with `quick` 120, and `gentle` 280 pairs with `swift` 180).
-- Don't use the 1.0 durations (quick 120, base 200, gentle 320, slow 480).
-- Move the `agent` duration (4800) and the rule "only the agent mark repeats" into the light-beam component.
+- The `agent` duration (4800) belongs to the light-beam component, and only the agent mark repeats.
 
 **Curves.** `standard` (color, size, and changes that stay on screen), `out` (appearance), `in-out` (movement within the screen), `drawer` (sheets and side panels), `in` (disappearance), `spring-soft` (soft overshoot, see the rules below), `linear`. Use `ease-spring` and `duration-spring` as a pair for springs.
 
@@ -233,7 +230,7 @@ The source of truth for values is `motion` in `tokens.mjs`. Components use only 
 
 ## Stacking order
 
-Same as 1.0. z-index: canvas 0, canvas-overlay 10, chrome 20, sticky 30, popover 40, dialog 60, toast 80, tooltip 90, palette 100.
+z-index: canvas 0, canvas-overlay 10, chrome 20, sticky 30, popover 40, dialog 60, toast 80, tooltip 90, palette 100.
 
 ## Policy
 
@@ -241,7 +238,7 @@ Same as 1.0. z-index: canvas 0, canvas-overlay 10, chrome 20, sticky 30, popover
 2. **State colors show only state, and category colors show only category.**
 3. **Agents appear only as a light beam.** Don't use light or repeating motion as decoration.
 4. **Use color only through tokens.** Don't write color values directly in components. Check contrast as the "Contrast" table above specifies.
-5. **Input fields show their own focus.** Same as 1.0. A focused input changes its fill. Buttons and other controls show a 2px outer ring only on keyboard focus.
+5. **Input fields show their own focus.** A focused input changes its fill. Buttons and other controls show a 2px outer ring only on keyboard focus.
 
 ## Components
 
@@ -255,11 +252,11 @@ Same as 1.0. z-index: canvas 0, canvas-overlay 10, chrome 20, sticky 30, popover
 - Write counts beside titles and labels as text. Don't create a count badge component.
 - Use `text-secondary` for descriptions and `text-tertiary` for metadata. List titles are medium (500).
 
-## Style props specification (decision D8)
+## Style props specification
 
 This is the style props specification for components. Each component's cva configuration (the `variants` and `sizes` in the catalog) is the reference. The Playground on the documentation site reads `catalog.json` and lets you manipulate every axis of the root component. Section 4.2 of PRINCIPLES.md decides which axes each component has; this section defines the names and values of the axes.
 
-**1. Add an axis only when the shape actually changes.** Don't add an axis that makes no visible difference on screen. Don't attach common axes mechanically to every component, as 1.0 did (PRINCIPLES B4, B8). Don't add an axis that the component's tier doesn't have.
+**1. Add an axis only when the shape actually changes.** Don't add an axis that makes no visible difference on screen. Don't attach common axes mechanically to every component (PRINCIPLES B4, B8). Don't add an axis that the component's tier doesn't have.
 
 **2. Fix the names and values of common axes.** A component that has a common axis uses only the values below and adds no new ones. A value may be removed only when that component cannot render it differently.
 
@@ -330,7 +327,7 @@ If you need an axis that isn't in this table, add it to this table first. Don't 
 
 OKLCH, `color-mix()`, and `linear()` curves need Chrome and Edge 113 or later, Safari 17 or later, or Firefox 128 or later. Squircle corners need Chromium 139 or later; elsewhere, draw them as circular arcs, as noted above.
 
-## Not covered in 2.0
+## Not covered
 
 - Terminal colors (`ansi-*`) and extended syntax highlighting.
 - High-contrast theme. The checker already accepts a third item in `themes`.
