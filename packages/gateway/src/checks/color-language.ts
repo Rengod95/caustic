@@ -1,4 +1,4 @@
-// Colour language rules (PROPOSAL-color-language.md §7).
+// Colour language rules (FOUNDATION.md (colour language)).
 //   CL1 slot-only            components read slot, axis and family tokens; no legacy aliases, no ramps
 //   CL2 disabled-colour      disabled is colour (disabled-* slots), never opacity
 //   CL3 emphasis-steady      hover / pressed / selected stay inside the rest emphasis, and the tone stays

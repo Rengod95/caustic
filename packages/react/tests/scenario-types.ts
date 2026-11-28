@@ -1,0 +1,45 @@
+// Shape of a behaviour scenario (tests/scenarios/<id>.scenarios.ts). The scenario test performs the steps in the browser
+// and then checks the expectations.
+
+/** One user action on a slot (or on the keyboard, for press and type). */
+export interface Step {
+  do: 'click' | 'press' | 'type' | 'focus' | 'hover' | 'drag' | 'blur';
+  /** Slot name; 'root' or omitted means the component root. */
+  slot?: string;
+  /** Which match of the slot, when several render. Default 0. */
+  nth?: number;
+  /** Key for press, e.g. 'Enter' or 'Control+A'. */
+  key?: string;
+  /** Text for type. */
+  text?: string;
+  /** Pointer offset for drag, in CSS pixels. */
+  by?: { x: number; y: number };
+}
+
+/** One check after the steps have run. Fields combine: every given field is checked. */
+export interface Expectation {
+  /** Name of an event prop (onClick, onOpenChange…). */
+  event?: string;
+  /** Payload of the last call, compared as JSON over the first args.length arguments. */
+  args?: unknown[];
+  /** Exact number of calls of the event. */
+  calls?: number;
+  /** Slot the attr checks read. Default root. */
+  slot?: string;
+  /** Attributes of the slot; null means the attribute must be absent. */
+  attr?: Record<string, string | null>;
+  /** Slot that must hold focus (or contain the focused element). */
+  focused?: string;
+  /** Slot that must be visible. */
+  visible?: string;
+  /** Slot that must not be visible. */
+  hidden?: string;
+}
+
+export interface Scenario {
+  name: string;
+  /** Props merged over the catalog defaults for this scenario's render. */
+  props?: Record<string, unknown>;
+  steps: Step[];
+  expect: Expectation[];
+}

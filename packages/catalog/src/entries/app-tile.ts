@@ -16,4 +16,35 @@ export default defineEntry({
     'Put actions in a Menu in the trailing slot; the Menu owns its open state. Nothing interactive goes inside the tile target.',
     'Put marks and status in the trailing and meta slots, and say the state in text as well as colour.',
   ],
+  category: 'card',
+  keyboard: {
+    Tab: 'the tile and a Menu trigger in trailing are two separate tab stops',
+    Enter: 'activates the focused tile or opens the focused Menu trigger',
+    Space: 'activates the focused tile or opens the focused Menu trigger',
+    Escape: 'closes an open Menu',
+  },
+  pointer: [
+    'clicking the tile calls onClick',
+    'a Menu in trailing opens from its own trigger without calling onClick',
+  ],
+  a11y: {
+    labelRequired: true,
+    notes: [
+      'The tile is a button whose name is its title and description. A Menu in trailing is a separate sibling with its own labelled trigger, so no interactive element is nested.',
+      'Focus draws the focus ring on the face and on a trigger in trailing; the ring is never the only state cue. Whatever the caller puts in trailing or meta must carry its state in text as well as colour.',
+    ],
+  },
+  props: {
+    icon: 'The glyph: an icon, a monogram or an image, centred in the 36px box.',
+    title: 'The name, one line.',
+    description: 'The description, two lines then clamped.',
+    muted: 'Dims the glyph and the name (an app that is off).',
+    trailing: 'Free content at the top right beside the tile (slot trailing): a Menu that owns its open state, a mark or a Badge.',
+    meta: 'Free content on its own line under the description (slot meta).',
+    asChild: 'Renders the tile as its single child (for example an a with href); the tile content is placed inside it.',
+    onClick: 'Activates the tile.',
+  },
+  events: {
+    onClick: 'the tile is activated by pointer, Enter or Space',
+  },
 });

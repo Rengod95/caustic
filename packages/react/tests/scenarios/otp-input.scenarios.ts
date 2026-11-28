@@ -1,0 +1,105 @@
+import type { Scenario } from '../scenario-types.ts';
+
+export default [
+  {
+    name: 'typing fills and advances',
+    steps: [
+      {
+        do: 'focus',
+        slot: 'cell',
+      },
+      {
+        do: 'type',
+        text: '42',
+      },
+    ],
+    expect: [
+      {
+        event: 'onValueChange',
+        args: [
+          '42',
+        ],
+      },
+    ],
+  },
+  {
+    name: 'complete code fires onComplete',
+    props: {
+      length: 3,
+    },
+    steps: [
+      {
+        do: 'focus',
+        slot: 'cell',
+      },
+      {
+        do: 'type',
+        text: '123',
+      },
+    ],
+    expect: [
+      {
+        event: 'onComplete',
+        args: [
+          '123',
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Backspace on an empty cell steps back and clears',
+    steps: [
+      {
+        do: 'focus',
+        slot: 'cell',
+      },
+      {
+        do: 'type',
+        text: '42',
+      },
+      {
+        do: 'press',
+        key: 'Backspace',
+      },
+    ],
+    expect: [
+      {
+        event: 'onValueChange',
+        args: [
+          '4',
+        ],
+      },
+    ],
+  },
+  {
+    name: 'the first empty cell carries the caret mark',
+    steps: [],
+    expect: [
+      {
+        slot: 'cell',
+        attr: {
+          'data-current': 'true',
+        },
+      },
+    ],
+  },
+  {
+    name: 'non-digits are rejected',
+    steps: [
+      {
+        do: 'focus',
+        slot: 'cell',
+      },
+      {
+        do: 'type',
+        text: 'a',
+      },
+    ],
+    expect: [
+      {
+        event: 'onValueChange',
+        calls: 0,
+      },
+    ],
+  },
+] satisfies Scenario[];

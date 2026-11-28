@@ -1,5 +1,5 @@
 {
-  "$comment": "Colour language gate rules CL1-CL7 (PROPOSAL-color-language.md section 7). A component id in 'migrated' makes CL2-CL6 blocking for it; an id in 'slotOnlyBlocking' makes CL1 blocking for it. '*' means every component. Add a batch's ids when that batch is migrated. CL7 (slot contrast pairs) is foundation-wide and blocks only when 'contrastBlocking' is true. All 158 components were migrated on 2026-10-25, so CL1-CL6 block everywhere ('*').",
+  "$comment": "Colour language gate rules CL1-CL7 (FOUNDATION.md, colour language). A component id in 'migrated' makes CL2-CL6 blocking for it; an id in 'slotOnlyBlocking' makes CL1 blocking for it. '*' means every component. Add a batch's ids when that batch is migrated. CL7 (slot contrast pairs) is foundation-wide and blocks only when 'contrastBlocking' is true. All 158 components were migrated on 2026-10-25, so CL1-CL6 block everywhere ('*').",
   "migrated": [
     "*"
   ],
@@ -59,13 +59,13 @@
         "stack-row-meta",
         "stack-row-icon"
       ],
-      "reason": "A hidden layer row takes the disabled colour (PROPOSAL A9), which measures below 4.5:1; owner, 2026-10-25: design over gate."
+      "reason": "A hidden layer row takes the disabled colour, which measures below 4.5:1; owner, 2026-10-25: design over gate."
     },
     "radio-group": {
       "slots": [
         "radio-group-label"
       ],
-      "reason": "A disabled option's label takes disabled.text (PROPOSAL §2: disabled is a colour, the tone drops out); WCAG 1.4.3 exempts inactive controls. Owner, 2026-10-25: design over gate."
+      "reason": "A disabled option's label takes disabled.text; WCAG 1.4.3 exempts inactive controls. Owner, 2026-10-25: design over gate."
     },
     "plan": {
       "slots": [
@@ -80,7 +80,7 @@
         "stack-row-meta",
         "stack-row-icon"
       ],
-      "reason": "Hidden paint layers are StackRow hidden rows (PROPOSAL A9, disabled colour); owner, 2026-10-25: design over gate."
+      "reason": "Hidden paint layers are StackRow hidden rows (disabled colour); owner, 2026-10-25: design over gate."
     },
     "chip": {"slots":["chip-label"],"reason":"Status chips keep their tone text on the soft hover and pressed fills; light success, danger and info text measure 4.0–4.4:1 there, which tokens accept as design-over-contrast warnings."},
     "color-tile": {"slots":["color-tile-mark"],"reason":"The audit mark keeps success/danger text on neutral.track; light success.text measures under 4.5:1 there, a token-level design-over-contrast warning."},

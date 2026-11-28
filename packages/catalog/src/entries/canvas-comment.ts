@@ -15,4 +15,45 @@ export default defineEntry({
   guidance: [
     'Set author="agent" for agent comments so the two authors read apart on the canvas.',
   ],
+  category: 'canvas',
+  keyboard: {
+    Enter: 'toggle the thread',
+    Space: 'toggle the thread',
+  },
+  pointer: [
+    'click on the pin toggles the thread',
+  ],
+  a11y: {
+    labelRequired: true,
+    notes: [
+      'The author is carried by the label text and by color: an agent pin is named "Comment by Caustic" (not just the orb).',
+      'The initials and orb are decorative.',
+      'P7: the coral pin and the ink-with-orb pin distinguish human from agent without reading the label.',
+      'In the product the bubble is the visible part of the thread dialog opened from the pin; this spec is the visual only. Author and message are text; no color alone.',
+    ],
+  },
+  props: {
+    variant: 'Fill of a human pin (see variants). On CanvasCommentBubble: the bubble surface.',
+    radius: 'Corner radius token; 2xl keeps the 14px (toolbar) radius; the tail corner stays xs on the pin, square on the bubble.',
+    shadow: 'Elevation under the pin ring. On CanvasCommentBubble: the bubble elevation.',
+    size: 'Pin size: xs 20px, sm 24px, md 28px (control-md), lg 32px; initials micro (lg: ui-sm). The agent orb stays 10px. It also steps the default bubble: padding and type xs 6 × 4 / micro, sm 8 × 6 / caption, md 10 × 8 / footnote, lg 12 × 10 / ui; the author line is micro (lg ui-sm) with 2px (xs, sm) or 4px (md, lg) below it.',
+    author: 'Who wrote the thread.',
+    initials: 'Initials for the human pin (two letters).',
+    label: 'Accessible name of the pin, rendered as aria-label ("Comment by Mina Kim"). Defaults to "Comment by {authorName}" ("Comment by Caustic" for an agent pin).',
+    rect: 'Position in px from the canvas host origin ({ left, top }). The specimen places pins by percent of the frame width; the host converts. Applied as CSS custom properties. On CanvasCommentBubble: a place relative to the root instead of beside the pin.',
+    open: 'The thread is open: the bubble shows beside the pin. Controlled with onOpenChange; clicking the pin toggles it.',
+    defaultOpen: 'Uncontrolled initial open state.',
+    authorName: 'Author name, on its own line in the bubble.',
+    body: 'The message in the bubble. Without body or children the pin has no bubble.',
+    children: 'A custom bubble part (CanvasCommentBubble with its own variant, tone or rect), shown in place of the default bubble when open. On CanvasCommentBubble: the message.',
+  },
+  events: {
+    onClick: 'the pin is activated; then the thread toggles unless the handler calls preventDefault',
+    onOpenChange: 'the pin toggles the thread',
+  },
+  variants: {
+    variant: 'Fill of a human pin. solid (default) = the author identity colour (identity.coral with identity.on-coral); soft = neutral.track with text.primary; outline = surface.base with text.primary (the ring is the edge); ghost = no fill, only the ring. The agent pin stays ink with the orb in every variant. On CanvasCommentBubble: the surface (solid = thick floating material; outline = surface.base with a border.default inset hairline, flat; soft = neutral.track, flat; ghost = none).',
+    shadow: 'Elevation under the ring. Default 3; none leaves only the ring. On CanvasCommentBubble: the material shadow on solid (default 3), added elevation on the other surfaces.',
+    author: 'human = coral pin with initials; agent = ink pin with the orb.',
+  },
 });

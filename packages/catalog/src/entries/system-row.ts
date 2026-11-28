@@ -14,4 +14,20 @@ export default defineEntry({
   guidance: [
     'Keep it to one line; the detail belongs in what the single action opens.',
   ],
+  category: 'agent',
+  a11y: {
+    labelRequired: false,
+    notes: [
+      'The line is plain text in reading order; the icon is decorative and never the only carrier of the meaning.',
+    ],
+  },
+  props: {
+    icon: 'The glyph before the text (an icon element); drawn muted.',
+    children: 'The one line of text.',
+    actionLabel: 'Label of the single action. Unset renders no action.',
+    onAction: 'Called when the action is pressed.',
+  },
+  events: {
+    onAction: 'The action is pressed.',
+  },
 });

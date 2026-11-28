@@ -14,4 +14,24 @@ export default defineEntry({
   guidance: [
     'Render three: a horizontal strip, a vertical strip and the corner block where they meet.',
   ],
+  category: 'canvas',
+  a11y: {
+    labelRequired: false,
+    notes: [
+      'Decorative: the rulers are drawn for sighted pointer users and are aria-hidden. Exact positions and sizes are available in the inspector.',
+    ],
+  },
+  props: {
+    orientation: 'Which strip.',
+    variant: 'Selection band emphasis.',
+    radius: 'Root corner radius (radius token). Unset keeps its own radius.',
+    size: 'Strip thickness: xs 16, sm 18 (control-compact-xs), md 20 (control-xs), lg 24 (control-sm). The strips start past a corner block of the same size, so render all three rulers with one size.',
+    marks: 'Labels and their positions along the strip, in px from its start. Ticks are drawn by the strip itself: a 5px tick every 10px and a 9px tick every 100px.',
+    band: 'Selection range in px along the strip. startLabel / endLabel are the selection\'s start and end values in canvas units (the host computes them, e.g. "258" and "438"); each renders a band-label.',
+  },
+  variants: {
+    orientation: 'Which strip.',
+    variant: 'Band emphasis: soft = tint + end lines (default); outline = lines only; ghost = tint only; solid = 2px lines.',
+    radius: 'Corner radius of the strip; none (its own) draws square ends.',
+  },
 });

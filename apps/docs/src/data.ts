@@ -1,23 +1,77 @@
 /// <reference types="vite/client" />
-// Everything the docs read: component specs, fixtures (lazy), gate status and the navigation model.
-import { loadSpecs } from '@caustic/spec/all';
-import { policies, type ComponentSpec } from '@caustic/spec';
+// Everything the docs read: the routing catalog (components, categories, usage), fixtures (lazy) and the navigation model.
+// The catalog is the generated packages/catalog/dist/catalog.json, read here as plain data.
+import catalogJson from '../../../packages/catalog/dist/catalog.json';
+import type { Catalog, CatalogComponent, CatalogProp, CatalogSlot } from '../../../packages/catalog/src/schema.ts';
 import type { Fixture } from '../../../packages/react/src/lib/fixture.ts';
-import gated from '../../../packages/spec/gated.json';
-import locks from '../../../packages/spec/locks.json';
-import { specimenGroup } from './specimen-groups.ts';
 
-export { policies };
-export type Spec = ComponentSpec;
+export type { Catalog, CatalogComponent, CatalogProp, CatalogSlot };
+type CatalogEvent = CatalogComponent['events'][string];
+type CatalogExample = CatalogComponent['examples'][number];
 
-export const specs: Record<string, Spec> = loadSpecs();
-export const componentIds = Object.keys(specs).sort();
+// ───────────────────────── Shape check
+// A light structural check of the fields the docs read. The catalog build (catalog:check) guarantees the rest.
 
-const gatedMap = gated as Record<string, { specHash: string; at: string }>;
-const lockMap = locks as Record<string, string>;
-export const isGated = (id: string) => id in gatedMap;
-export const lockHash = (id: string) => lockMap[id];
-export const gatedCount = componentIds.filter(isGated).length;
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isStrings = (v: unknown): v is string[] => Array.isArray(v) && v.every(x => typeof x === 'string');
+const isProp = (v: unknown): v is CatalogProp =>
+  isRecord(v) && typeof v.type === 'string' && typeof v.required === 'boolean' && typeof v.description === 'string'
+  && (v.values === undefined || isStrings(v.values)) && (v.deprecated === undefined || typeof v.deprecated === 'boolean');
+const isSlot = (v: unknown): v is CatalogSlot =>
+  isRecord(v) && typeof v.slot === 'string' && typeof v.dataSlot === 'string' && typeof v.el === 'string'
+  && typeof v.optional === 'boolean' && (v.parent === undefined || typeof v.parent === 'string');
+const isEvent = (v: unknown): v is CatalogEvent => isRecord(v) && typeof v.payload === 'string' && typeof v.when === 'string';
+const isExample = (v: unknown): v is CatalogExample =>
+  isRecord(v) && typeof v.id === 'string' && typeof v.title === 'string' && (v.code === undefined || typeof v.code === 'string');
+const isEntry = (v: unknown): v is CatalogComponent =>
+  isRecord(v) && typeof v.id === 'string' && typeof v.name === 'string' && typeof v.category === 'string'
+  && typeof v.intent === 'string' && typeof v.el === 'string'
+  && isStrings(v.guidance) && isStrings(v.keywords) && isStrings(v.pointer) && isStrings(v.usedBy)
+  && isRecord(v.props) && Object.values(v.props).every(isProp)
+  && isRecord(v.events) && Object.values(v.events).every(isEvent)
+  && isRecord(v.keyboard) && Object.values(v.keyboard).every(k => typeof k === 'string')
+  && isRecord(v.a11y) && typeof v.a11y.labelRequired === 'boolean' && isStrings(v.a11y.notes)
+  && Array.isArray(v.slots) && v.slots.every(isSlot)
+  && Array.isArray(v.examples) && v.examples.every(isExample);
+
+function isCatalog(v: unknown): v is Catalog {
+  return isRecord(v) && typeof v.version === 'string'
+    && isRecord(v.roles) && isRecord(v.placements) && isRecord(v.recipes) && isRecord(v.tokens)
+    && isRecord(v.components) && Object.values(v.components).every(isEntry);
+}
+
+const raw: unknown = catalogJson;
+if (!isCatalog(raw)) throw new Error('packages/catalog/dist/catalog.json does not match the catalog shape. Rebuild it with the catalog build.');
+export const catalog: Catalog = raw;
+
+// ───────────────────────── Components
+
+export const components = catalog.components;
+
+const entries = Object.values(components).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+export const componentIds = entries.map(e => e.id);
+export const categoryNames = [...new Set(entries.map(e => e.category))];
+
+export const categoryGroup: Record<string, string> = {
+  primitive: 'Components', form: 'Forms', overlay: 'Overlays', navigation: 'Navigation', data: 'Data & feedback',
+  card: 'Cards', list: 'Lists', agent: 'Agent', canvas: 'Canvas', inspector: 'Inspector', structure: 'Structure & tokens',
+};
+export const groupOrder = ['Components', 'Cards', 'Lists', 'Forms', 'Overlays', 'Navigation', 'Data & feedback', 'Agent', 'Canvas', 'Inspector', 'Structure & tokens'];
+
+/** Nav group of a component: its catalog category. */
+export function groupOf(entry: CatalogComponent): string {
+  return categoryGroup[entry.category] ?? 'Components';
+}
+
+export const componentGroups = groupOrder.map(title => ({
+  title,
+  items: entries.filter(e => groupOf(e) === title),
+})).filter(g => g.items.length > 0);
+
+/** Reverse composition: which components render this one (each entry's usedBy). */
+export const usedBy: Record<string, string[]> = Object.fromEntries(entries.map(e => [e.id, e.usedBy]));
+
+// ───────────────────────── Fixtures (lazy)
 
 const loaders = import.meta.glob<{ default: Fixture }>('../../../packages/react/src/components/*/*.fixture.tsx');
 const cache = new Map<string, Promise<Fixture | undefined>>();
@@ -30,27 +84,6 @@ export function loadFixture(id: string): Promise<Fixture | undefined> {
   }
   return p;
 }
-
-export const categoryGroup: Record<string, string> = {
-  primitive: 'Components', form: 'Forms', overlay: 'Overlays', navigation: 'Navigation', data: 'Data & feedback',
-  card: 'Cards', list: 'Lists', agent: 'Agent', canvas: 'Canvas', inspector: 'Inspector', structure: 'Structure & tokens',
-};
-export const groupOrder = ['Components', 'Cards', 'Lists', 'Forms', 'Overlays', 'Navigation', 'Data & feedback', 'Agent', 'Canvas', 'Inspector', 'Structure & tokens'];
-
-/** Nav group: the specimen page of the first example when it is registered, otherwise the category. */
-export function groupOf(spec: Spec): string {
-  const slug = spec.examples[0]?.doc.split('#')[0];
-  return (slug && specimenGroup[slug]) || categoryGroup[spec.category] || 'Components';
-}
-
-export const componentGroups = groupOrder.map(title => ({
-  title,
-  items: componentIds.filter(id => groupOf(specs[id]!) === title).map(id => specs[id]!),
-})).filter(g => g.items.length > 0);
-
-/** Reverse composition: which components render this one. */
-export const usedBy: Record<string, string[]> = {};
-for (const id of componentIds) for (const u of specs[id]!.composition.uses) (usedBy[u] ??= []).push(id);
 
 export const foundationPages = [
   { slug: 'color', title: 'Color ramps' },

@@ -15,4 +15,29 @@ export default defineEntry({
   guidance: [
     'Switch to status="done" as soon as the thought ends, so nothing finished moves.',
   ],
+  category: 'agent',
+  keyboard: {
+    Enter: 'toggles the thought',
+    Space: 'toggles the thought',
+  },
+  pointer: [
+    'pressing the head toggles the thought',
+  ],
+  a11y: {
+    labelRequired: false,
+    notes: [
+      'The head is a disclosure button; a closed body is inert and aria-hidden.',
+      'The orb and chevron are aria-hidden; the word is the name.',
+    ],
+  },
+  props: {
+    open: 'Controlled open state.',
+    defaultOpen: 'Uncontrolled initial state.',
+    status: 'thinking moves the orb and shimmers the word.',
+    label: 'The word of the head.',
+    children: 'The thought text. Without it the line cannot be opened.',
+  },
+  events: {
+    onOpenChange: 'the head is pressed',
+  },
 });

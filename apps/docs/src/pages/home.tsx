@@ -1,5 +1,6 @@
 import { Badge, Card, CardBody, CardDescription, CardHeader, CardHeading, CardTitle, SectionHeader } from '@caustic/react';
-import { componentGroups, componentIds, foundationPages, gatedCount, policies } from '../data.ts';
+import { componentGroups, componentIds, foundationPages } from '../data.ts';
+import { policies } from '../policies.ts';
 import { hrefFor } from '../router.ts';
 import { Page, PageHeader, Section } from '../ui.tsx';
 
@@ -23,12 +24,11 @@ export function Home() {
       <PageHeader
         eyebrow={<Badge>Agent-first</Badge>}
         title="Caustic"
-        lead="A design system for builders where the agent works next to you. Floating layers are solid, light means agent, ink comes first and the accent appears once. Every component here is spec-first: a contract, a gate and a live specimen."
+        lead="A design system for builders where the agent works next to you. Floating layers are solid, light means agent, ink comes first and the accent appears once. Every component here is documented from its catalog entry: intent, props, anatomy, keyboard and a live specimen."
       />
 
       <div className={grid}>
         <Stat label="Components" value={String(componentIds.length)} />
-        <Stat label="Gated" value={String(gatedCount)} unit={`of ${componentIds.length}`} />
         <Stat label="Principles" value={String(Object.keys(policies).length)} />
         <Stat label="Foundation pages" value={String(foundationPages.length)} />
       </div>
@@ -40,17 +40,17 @@ export function Home() {
             <CardBody><CardDescription>Color ramps, semantic roles per theme, type, space, radius, elevation and motion are generated once and read as Tailwind utilities. Components never use literal colors.</CardDescription></CardBody>
           </Card>
           <Card>
-            <CardHeader><CardHeading><CardTitle>Contracts as data</CardTitle></CardHeading></CardHeader>
-            <CardBody><CardDescription>Each component has a zod spec: slots, variants, props, states, expected styles, keyboard map and scenarios. The docs on every page below are generated from it.</CardDescription></CardBody>
+            <CardHeader><CardHeading><CardTitle>One catalog entry per component</CardTitle></CardHeading></CardHeader>
+            <CardBody><CardDescription>Props, events, slots and defaults are read from the source. Intent, guidance and keyboard notes are written once beside them. The docs on every page below come from the entry.</CardDescription></CardBody>
           </Card>
           <Card>
-            <CardHeader><CardHeading><CardTitle>A gate before approval</CardTitle></CardHeading></CardHeader>
-            <CardBody><CardDescription>Rendered styles, behavior, accessibility and the approved specimens are checked in Chromium. A passing component is locked by its spec hash.</CardDescription></CardBody>
+            <CardHeader><CardHeading><CardTitle>A check against the code</CardTitle></CardHeading></CardHeader>
+            <CardBody><CardDescription>catalog:check fails when a note names a prop, event or variant axis that the code no longer has, so the docs cannot drift behind the code.</CardDescription></CardBody>
           </Card>
         </div>
       </Section>
 
-      <Section id="principles" title="Principles" description="Nine policies the gateway enforces. Components cite the ones that apply to them.">
+      <Section id="principles" title="Principles" description="Nine policies for the foundation and the components. Components cite the ones that apply to them.">
         <div className={grid}>
           {Object.entries(policies).map(([id, p]) => (
             <Card key={id} size="sm">
@@ -61,7 +61,7 @@ export function Home() {
         </div>
       </Section>
 
-      <Section id="browse" title="Browse" description="Components grouped like the specimen site.">
+      <Section id="browse" title="Browse" description="Components grouped by category.">
         <div className={grid}>
           <Card size="sm">
             <SectionHeader size="sm" title="Foundation" description={`${foundationPages.length} pages`} />

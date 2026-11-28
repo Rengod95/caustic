@@ -1,0 +1,125 @@
+// The harness for the React tests: one Vite dev server over tests/harness and one Chrome. Each test file starts its own
+// pair, because node:test runs every file in its own process; the startup cost is accepted for isolation.
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { chromium, type Browser, type Page } from 'playwright';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+import { createServer } from 'vite';
+import type { RenderOptions } from '../harness/protocol.ts';
+import { harnessDir, repoRoot } from './paths.ts';
+import { errorLine } from './values.ts';
+
+export interface PageOptions {
+  /** Value of data-theme on <html>. Default light. */
+  theme?: 'light' | 'dark';
+  /** Turns the freeze class (no animations or transitions) on or off. Default on. */
+  freeze?: boolean;
+  /** Emulates prefers-reduced-motion: reduce. Default off. */
+  reducedMotion?: boolean;
+  /** Props merged over the catalog defaults on every render of this page. */
+  props?: Record<string, unknown>;
+  /** Viewport width in CSS pixels. Default 1440. */
+  width?: number;
+}
+
+export interface Harness {
+  readonly url: string;
+  readonly browser: Browser;
+  /** A new page on the harness, booted and ready to render. Close it when done. */
+  newPage(options?: PageOptions): Promise<Page>;
+  close(): Promise<void>;
+}
+
+// Dependencies the harness loads up front, so the first render does not trigger a dependency re-optimise.
+const OPTIMIZE_INCLUDE = [
+  'react', 'react-dom/client', 'class-variance-authority', 'tailwind-merge', '@solar-icons/react', '@radix-ui/react-slot', '@radix-ui/react-dialog',
+  '@radix-ui/react-accordion', '@radix-ui/react-dropdown-menu', '@radix-ui/react-popover', '@radix-ui/react-radio-group',
+  '@radix-ui/react-select', '@radix-ui/react-slider', '@radix-ui/react-alert-dialog', '@radix-ui/react-tabs', '@radix-ui/react-toggle-group', '@radix-ui/react-tooltip',
+];
+
+async function launchBrowser(): Promise<Browser> {
+  try {
+    return await chromium.launch({ channel: 'chrome' });
+  } catch (error) {
+    // No installed Chrome: use Playwright's bundled Chromium. The reason goes to stderr so the run says what it used.
+    process.stderr.write(`[harness] Chrome unavailable (${errorLine(error)}), using the bundled Chromium\n`);
+    return chromium.launch();
+  }
+}
+
+export async function startHarness(): Promise<Harness> {
+  // Per process: parallel test files must not share one optimiser cache.
+  const cacheDir = mkdtempSync(join(tmpdir(), 'fresnel-react-vite-'));
+  const server = await createServer({
+    configFile: false,
+    root: harnessDir,
+    logLevel: 'error',
+    cacheDir,
+    plugins: [react(), tailwindcss()],
+    // No HMR and no watching: a run must see one stable snapshot of the sources while other authors edit them.
+    server: { port: 0, strictPort: false, hmr: false, watch: null, fs: { allow: [repoRoot] } },
+    optimizeDeps: { include: OPTIMIZE_INCLUDE },
+  });
+  const closeServer = async () => {
+    await server.close();
+    rmSync(cacheDir, { recursive: true, force: true });
+  };
+
+  try {
+    await server.listen();
+    const local = server.resolvedUrls?.local[0];
+    if (!local) throw new Error('Vite reported no local URL');
+    const url = local.replace(/\/$/, '');
+    const browser = await launchBrowser();
+
+    return {
+      url,
+      browser,
+      async newPage(options: PageOptions = {}): Promise<Page> {
+        const page = await browser.newPage({
+          viewport: { width: options.width ?? 1440, height: 1000 },
+          reducedMotion: options.reducedMotion ? 'reduce' : 'no-preference',
+        });
+        try {
+          // tsx wraps functions with __name(); the functions passed to page.evaluate run in the page, so the helper must exist there.
+          await page.addInitScript({ content: 'globalThis.__name = (f) => f;' });
+          if (options.props) {
+            const props = options.props;
+            await page.addInitScript(value => { window.__PROPS__ = value; }, props);
+          }
+          const params = new URLSearchParams({ theme: options.theme ?? 'light', freeze: options.freeze === false ? '0' : '1' });
+          // 'commit': the external font sheets can hold up 'load'; the harness says when it is ready.
+          await page.goto(`${url}/?${params}`, { waitUntil: 'commit' });
+          await page.waitForFunction(() => window.__READY__ === true || window.__ERROR__ !== undefined, undefined, { timeout: 60_000 });
+          const error = await page.evaluate(() => window.__ERROR__);
+          if (error !== undefined) throw new Error(`Harness failed to boot: ${error}`);
+          return page;
+        } catch (error) {
+          await page.close();
+          throw error;
+        }
+      },
+      async close() {
+        await browser.close();
+        await closeServer();
+      },
+    };
+  } catch (error) {
+    await closeServer();
+    throw error;
+  }
+}
+
+/** Renders a fixture in the page (its default case, or one example) and waits until it is painted. */
+export async function renderFixture(page: Page, id: string, options: RenderOptions = {}): Promise<void> {
+  await page.evaluate(async ([fixtureId, renderOptions]) => {
+    await window.__renderFixture(fixtureId, renderOptions);
+  }, [id, options] as const);
+}
+
+/** The example keys of a fixture. */
+export function exampleKeys(page: Page, id: string): Promise<string[]> {
+  return page.evaluate(fixtureId => window.__examples(fixtureId), id);
+}

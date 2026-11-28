@@ -1,0 +1,154 @@
+// Behaviour scenarios from tests/scenarios/<id>.scenarios.ts. Each scenario renders its fixture with the scenario's props,
+// performs the steps in the browser and then checks the expectations: event calls and payloads, attributes, focus and visibility.
+// One page is reused for the scenarios of one component.
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { after, before, describe, test } from 'node:test';
+import assert from 'node:assert/strict';
+import type { Locator, Page } from 'playwright';
+import { renderFixture, startHarness, type Harness } from './support/browser.ts';
+import { scenarioIds } from './support/ids.ts';
+import { scenariosDir } from './support/paths.ts';
+import { errorLine, isRecord } from './support/values.ts';
+import type { Expectation, Scenario, Step } from './scenario-types.ts';
+import type { RecordedEvent } from './harness/protocol.ts';
+
+const CASE = '[data-case="default"]';
+
+function slotSelector(id: string, slot: string): string {
+  return `[data-slot="${slot === 'root' ? id : `${id}-${slot}`}"]`;
+}
+
+/** The slot inside the case. Portal content (dialogs, popovers, menus) renders outside the case, so fall back to the whole body. */
+async function locateSlot(page: Page, id: string, slot: string, nth = 0): Promise<Locator> {
+  const selector = slotSelector(id, slot);
+  const inCase = page.locator(`${CASE} ${selector}`);
+  return (await inCase.count()) > 0 ? inCase.nth(nth) : page.locator(selector).nth(nth);
+}
+
+async function perform(page: Page, id: string, step: Step): Promise<void> {
+  const slot = step.slot ?? 'root';
+  const nth = step.nth ?? 0;
+  switch (step.do) {
+    case 'click':
+      await (await locateSlot(page, id, slot, nth)).click({ force: true, timeout: 2000 });
+      return;
+    case 'focus':
+      await (await locateSlot(page, id, slot, nth)).focus();
+      return;
+    case 'blur':
+      await (await locateSlot(page, id, slot, nth)).blur();
+      return;
+    case 'hover':
+      await (await locateSlot(page, id, slot, nth)).hover({ force: true });
+      return;
+    case 'press':
+      if (!step.key) throw new Error('press step without a key');
+      // The specs say Control+A for select-all; macOS needs Meta. Same as Control on Linux.
+      await page.keyboard.press(step.key.replace(/^Control\+/, 'ControlOrMeta+'));
+      return;
+    case 'type':
+      await page.keyboard.type(step.text ?? '');
+      return;
+    case 'drag': {
+      const box = await (await locateSlot(page, id, slot, nth)).boundingBox();
+      if (!box) throw new Error(`slot ${slot} has no box to drag`);
+      const x = box.x + box.width / 2;
+      const y = box.y + box.height / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + (step.by?.x ?? 0), y + (step.by?.y ?? 0), { steps: 8 });
+      await page.mouse.up();
+      return;
+    }
+    default:
+      throw new Error(`unknown step "${String(step.do)}"`);
+  }
+}
+
+/** Checks one expectation and returns the problems it finds (none when it holds). */
+async function check(page: Page, id: string, ex: Expectation, events: RecordedEvent[]): Promise<string[]> {
+  const problems: string[] = [];
+  if (ex.event) {
+    const calls = events.filter(event => event.name === ex.event);
+    if (ex.calls !== undefined && calls.length !== ex.calls) problems.push(`${ex.event} was called ${calls.length} times, expected ${ex.calls}`);
+    if (ex.args) {
+      const got = JSON.stringify(calls.at(-1)?.args.slice(0, ex.args.length));
+      const want = JSON.stringify(ex.args);
+      if (got !== want) problems.push(`${ex.event} payload differs: expected ${want}, got ${got}`);
+    }
+  }
+  for (const [name, value] of Object.entries(ex.attr ?? {})) {
+    const got = await (await locateSlot(page, id, ex.slot ?? 'root')).getAttribute(name);
+    if (got !== value) problems.push(`[${name}] on slot ${ex.slot ?? 'root'} is ${got}, expected ${value}`);
+  }
+  if (ex.focused) {
+    const focused = await (await locateSlot(page, id, ex.focused)).evaluate(el => el === document.activeElement || el.contains(document.activeElement));
+    if (!focused) problems.push(`focus is not on slot ${ex.focused}`);
+  }
+  if (ex.visible && !(await (await locateSlot(page, id, ex.visible)).isVisible())) problems.push(`slot ${ex.visible} is not visible`);
+  if (ex.hidden && (await (await locateSlot(page, id, ex.hidden)).isVisible())) problems.push(`slot ${ex.hidden} is still visible`);
+  return problems;
+}
+
+/** Renders, performs the steps and checks the expectations. Returns the problems; an empty list means the scenario holds. */
+async function runScenario(page: Page, id: string, scenario: Scenario): Promise<string[]> {
+  try {
+    await renderFixture(page, id, { props: scenario.props });
+    for (const step of scenario.steps) await perform(page, id, step);
+    await page.waitForTimeout(50);
+    const events = await page.evaluate(() => window.__EVENTS__);
+    const problems: string[] = [];
+    for (const ex of scenario.expect) problems.push(...(await check(page, id, ex, events)));
+    return problems;
+  } catch (error) {
+    return [`scenario could not run: ${errorLine(error)}`];
+  }
+}
+
+function isScenarioList(value: unknown): value is Scenario[] {
+  return Array.isArray(value) && value.every(item => isRecord(item) && typeof item.name === 'string' && Array.isArray(item.steps) && Array.isArray(item.expect));
+}
+
+async function loadScenarios(id: string): Promise<Scenario[]> {
+  const mod: unknown = await import(pathToFileURL(join(scenariosDir, `${id}.scenarios.ts`)).href);
+  const list = isRecord(mod) ? mod.default : undefined;
+  if (!isScenarioList(list)) throw new Error(`${id}.scenarios.ts must default-export a Scenario[]`);
+  return list;
+}
+
+// Loaded up front so the test names exist before the browser starts.
+const suites = await Promise.all(scenarioIds().map(async id => ({ id, scenarios: await loadScenarios(id) })));
+
+describe('behaviour scenarios', () => {
+  let harness: Harness | undefined;
+  let active: { id: string; page: Page } | undefined;
+
+  before(async () => {
+    harness = await startHarness();
+  });
+
+  after(async () => {
+    if (active) await active.page.close();
+    await harness?.close();
+  });
+
+  /** A fresh page for every scenario: state left by one scenario (an open picker, a focused field) must not reach the next one. */
+  async function pageFor(id: string): Promise<Page> {
+    if (!harness) throw new Error('harness is not started');
+    if (active) await active.page.close();
+    const page = await harness.newPage({ theme: 'light' });
+    active = { id, page };
+    return page;
+  }
+
+  for (const { id, scenarios } of suites) {
+    for (const scenario of scenarios) {
+      test(`${id}: ${scenario.name}`, async () => {
+        const page = await pageFor(id);
+        const problems = await runScenario(page, id, scenario);
+        assert.equal(problems.length, 0, problems.join('\n'));
+      });
+    }
+  }
+});

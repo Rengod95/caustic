@@ -16,4 +16,33 @@ export default defineEntry({
     'List violations first and passes last.',
     'PolicyFindingsSummary and PolicyFindingsList are separate parts: render only the counts, only the list, or both inside PolicyFindings.',
   ],
+  category: 'inspector',
+  keyboard: {
+    Tab: 'moves through the action buttons in row order (rows are not focusable)',
+    'Enter / Space': 'activates the action',
+  },
+  pointer: [
+    'Fix asks the agent to repair the finding; Show selects and reveals it; Migrate replaces a deprecated token; each is the consumer\'s handler on the action button',
+  ],
+  a11y: {
+    labelRequired: false,
+    notes: [
+      'A list of findings; the severity is a visually hidden word before the title, so the line colour is redundant ("Error: Literal color in a component").',
+      'The summary chips state the number in text ("1 error"); their tint is redundant.',
+      'Each action button needs a name that includes its target when several look alike: aria-label "Fix: Literal color in a component".',
+      'The chip text keeps 4.5:1 on its soft fill in both themes. The severity line is decorative (the hidden word carries it).',
+    ],
+  },
+  props: {
+    size: 'PolicyFindingsList prop. Finding rows: block padding and type xs 6 / ui-xs · sm 8 / ui-sm · md 10 / ui-dense · lg 12 / ui; the title steps ui-xs / ui-strong / ui-md / ui-lg and the location ui-xs / ui-xs / footnote / footnote.',
+    counts: 'PolicyFindingsSummary prop. Counts shown in the summary chips.',
+    'aria-label': 'PolicyFindingsList prop. Accessible name of the findings list.',
+    severity: 'PolicyFindingsItem prop. Severity.',
+    title: 'PolicyFindingsItem prop. Finding title.',
+    location: 'PolicyFindingsItem prop. Where it applies.',
+    action: 'PolicyFindingsItem prop. A small soft Button (xs) at the end, centred.',
+  },
+  variants: {
+    severity: 'Row prop (PolicyFindingsItem). Finding severity: the colour of the severity line (danger, warning, success solid) and the hidden word.',
+  },
 });
