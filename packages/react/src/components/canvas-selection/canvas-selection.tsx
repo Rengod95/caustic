@@ -14,7 +14,7 @@ export type CanvasSelectionMode = 'select' | 'hover' | 'marquee' | 'draw';
 const ALL: CanvasSelectionHandle[] = ['tl', 'tm', 'tr', 'ml', 'mr', 'bl', 'bm', 'br'];
 const CORNERS: CanvasSelectionHandle[] = ['tl', 'tr', 'bl', 'br'];
 
-export interface CanvasSelectionProps extends Omit<ComponentProps<'div'>, 'children'>, Omit<CommonProps, 'radius'> {
+export interface CanvasSelectionProps extends Omit<ComponentProps<'div'>, 'children'>, Omit<CommonProps, 'radius' | 'tone' | 'shadow'> {
   /** select = outline, handles, label; hover = ring only; marquee = dashed selection rectangle; draw = dashed ghost of a shape being created. */
   mode?: CanvasSelectionMode;
   /** Which resize handles (select only): all eight, the four corners, or none (a locked object). */
@@ -45,7 +45,7 @@ export interface CanvasSelectionProps extends Omit<ComponentProps<'div'>, 'child
  * by default, never spectrum, so a person's selection stays distinct from any other mark. Drawn for pointer use: aria-hidden.
  */
 export function CanvasSelection({
-  mode = 'select', handles = 'all', rotate = false, label, children, tone, variant, radius, objectRadius, shadow, size, rect, dragging = false, onHandlePointerDown, className, style, ...props
+  mode = 'select', handles = 'all', rotate = false, label, children, variant, radius, objectRadius, size, rect, dragging = false, onHandlePointerDown, className, style, ...props
 }: CanvasSelectionProps) {
   const select = mode === 'select';
   const shown = select ? (handles === 'all' ? ALL : handles === 'corners' ? CORNERS : []) : [];
@@ -60,7 +60,7 @@ export function CanvasSelection({
       data-slot="canvas-selection"
       data-mode={mode}
       data-state={dragging ? 'dragging' : undefined}
-      className={cn(canvasSelectionVariants({ mode, tone, variant: look, radius: token, shadow, size }), px !== undefined && 'rounded-(--obj-r)', className)}
+      className={cn(canvasSelectionVariants({ mode, variant: look, radius: token, size }), px !== undefined && 'rounded-(--obj-r)', className)}
       style={overlayRectStyle(rect, { ...vars, ...style })}
       {...props}
     >
@@ -76,23 +76,23 @@ export function CanvasSelection({
       {select && rotate && (
         <span data-slot="canvas-selection-rotate" className={cn(canvasSelectionRotateVariants({ size }))} onPointerDown={event => onHandlePointerDown?.({ handle: 'rotate', event })} />
       )}
-      {mode !== 'hover' && (children ?? (label != null && <CanvasSelectionLabel tone={tone} size={size}>{label}</CanvasSelectionLabel>))}
+      {mode !== 'hover' && (children ?? (label != null && <CanvasSelectionLabel size={size}>{label}</CanvasSelectionLabel>))}
     </div>
   );
 }
 
-export interface CanvasSelectionLabelProps extends ComponentProps<'span'>, CommonProps {}
+export interface CanvasSelectionLabelProps extends ComponentProps<'span'>, Omit<CommonProps, 'tone' | 'shadow'> {}
 
 /**
  * The size chip (formerly CanvasSizeLabel): a pill under the rect reporting its size, e.g. "180 × 44". CanvasSelection
- * draws it from `label`; render it as a child only for a chip with its own variant, radius or shadow. Decorative.
+ * draws it from `label`; render it as a child only for a chip with its own variant or radius. Decorative.
  */
-export function CanvasSelectionLabel({ tone, variant, radius, shadow, size, className, ...props }: CanvasSelectionLabelProps) {
+export function CanvasSelectionLabel({ variant, radius, size, className, ...props }: CanvasSelectionLabelProps) {
   return (
     <span
       aria-hidden
       data-slot="canvas-selection-label"
-      className={cn(canvasSelectionLabelVariants({ chipTone: tone, chipVariant: variant, chipRadius: radius, chipShadow: shadow, chipSize: size }), className)}
+      className={cn(canvasSelectionLabelVariants({ chipVariant: variant, chipRadius: radius, chipSize: size }), className)}
       {...props}
     />
   );

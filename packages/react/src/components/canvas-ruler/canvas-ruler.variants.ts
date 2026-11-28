@@ -6,7 +6,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
  * corner block with it.
  */
 export const canvasRulerVariants = cva(
-  'pointer-events-none absolute overflow-hidden bg-surface-raised font-mono text-code-sm text-text-tertiary backdrop-blur-ultrathin',
+  'pointer-events-none absolute overflow-hidden bg-surface-raised tabular-nums text-code-sm text-text-tertiary backdrop-blur-ultrathin',
   {
     variants: {
       orientation: {
@@ -17,7 +17,6 @@ export const canvasRulerVariants = cva(
         corner: 'top-0 left-0 z-20 size-control-xs border-r border-b border-border',
       },
       radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-      shadow: { 'none': '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
       size: { xs: '', sm: '', md: '', lg: '' },
     },
     compoundVariants: [
@@ -31,7 +30,7 @@ export const canvasRulerVariants = cva(
       { orientation: 'corner', size: 'sm', class: 'size-control-compact-xs' },
       { orientation: 'corner', size: 'lg', class: 'size-control-sm' },
     ],
-    defaultVariants: { orientation: 'horizontal', radius: 'none', shadow: 'none', size: 'md' },
+    defaultVariants: { orientation: 'horizontal', radius: 'none', size: 'md' },
   },
 );
 
@@ -50,9 +49,8 @@ export const canvasRulerMarkVariants = cva('absolute', {
 });
 
 /**
- * Selection range: the canvas marquee tint bounded by two lines in currentColor (canvas.selection for the accent tone,
- * the tone's graphic slot otherwise). variant: soft = tint + lines (default), outline = lines only, ghost = tint only,
- * solid = 2px lines.
+ * Selection range: the canvas marquee tint bounded by two lines in currentColor (info, the selection colour).
+ * variant: soft = tint + lines (default), outline = lines only, ghost = tint only, solid = 2px lines.
  */
 export const canvasRulerBandVariants = cva('absolute bg-canvas-marquee text-info', {
   variants: {
@@ -61,21 +59,20 @@ export const canvasRulerBandVariants = cva('absolute bg-canvas-marquee text-info
       vertical: 'inset-x-0 top-(--at) h-(--size) shadow-[inset_0_1px_currentColor,inset_0_-1px_currentColor]',
       corner: 'hidden',
     },
-      tone: { neutral: 'text-text-tertiary', accent: '', success: 'text-success', warning: 'text-warning', danger: 'text-danger', info: 'text-info', agent: 'text-text-tertiary' },
     variant: { soft: '', outline: 'bg-transparent', ghost: 'shadow-none', solid: '' },
   },
   compoundVariants: [
     { orientation: 'horizontal', variant: 'solid', class: 'shadow-[inset_2px_0_currentColor,inset_-2px_0_currentColor]' },
     { orientation: 'vertical', variant: 'solid', class: 'shadow-[inset_0_2px_currentColor,inset_0_-2px_currentColor]' },
   ],
-  defaultVariants: { orientation: 'horizontal', tone: 'accent', variant: 'soft' },
+  defaultVariants: { orientation: 'horizontal', variant: 'soft' },
 });
 
 /**
  * Range end values (owner B): the selection's start and end in the band colour (currentColor), set just outside each
  * end on the strip fill so the regular numbers under them drop out. Vertical labels read bottom-to-top like the marks.
  */
-export const canvasRulerBandLabelVariants = cva('absolute bg-surface-raised font-mono text-code-sm whitespace-nowrap text-current', {
+export const canvasRulerBandLabelVariants = cva('absolute bg-surface-raised tabular-nums text-code-sm whitespace-nowrap text-current', {
   variants: {
     orientation: {
       horizontal: 'top-2 px-2',

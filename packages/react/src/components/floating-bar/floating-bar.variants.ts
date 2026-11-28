@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { radius2Class, shadow2Class, subtleEdgeClass, type Size2 } from '../../lib/common-props.ts';
 
 // The toolbar is one opaque capsule (FOUNDATION 깊이: no glass, no translucent fill). Each variant value is one class set,
-// so no two classes set the same property. The capsule has no status tone.
+// so no two classes set the same property. The capsule has no status colour.
 //   solid   (default) raised fill (surface-raised) with the height shadow.
 //   subtle  soft face (surface-muted) with a 1px inside edge (border); the face needs a boundary.
 //   soft    soft face (surface-muted).
@@ -90,7 +90,7 @@ export const floatingBarIconVariants = cva('inline-flex items-center justify-cen
 
 // The shortcut hint shows only on demand (owner 2026-10-27, A): hover or keyboard focus on its item. It stays in the aria-label.
 export const floatingBarShortcutVariants = cva(
-  'pointer-events-none absolute right-3 bottom-2 font-mono text-code-sm transition-control opacity-0 group-hover/item:opacity-100 group-focus-visible/item:opacity-100',
+  'pointer-events-none absolute right-3 bottom-2 text-code-sm transition-control opacity-0 group-hover/item:opacity-100 group-focus-visible/item:opacity-100',
   {
     variants: { disabled: { true: 'text-text-disabled', false: 'text-text-tertiary' } },
     defaultVariants: { disabled: false },

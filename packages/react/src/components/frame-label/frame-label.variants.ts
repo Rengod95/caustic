@@ -7,45 +7,19 @@ export const frameLabelVariants = cva('pointer-events-none absolute top-(--rect-
       artboard: 'gap-6 text-text-tertiary',
       frame: 'gap-6 text-text-tertiary',
     },
-    // Common props (lib/common-props.ts). Ghost is today's label: text only, no fill or edge. The other variants turn the
-    // label into a tag (fill or edge, 4px inline padding) and its marker and size take the label colour.
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-    variant: { solid: '', soft: '', outline: '', ghost: '' },
+    // Common props (lib/common-props.ts). Ghost is the plain label: text only, no fill or edge. The other variants turn the
+    // label into a tag in the neutral colour (fill or edge, 4px inline padding); its marker and size take the label colour.
+    variant: {
+      solid: 'bg-surface-inverse px-4 text-text-inverse *:text-current',
+      soft: 'bg-fill-pressed px-4 text-text-secondary *:text-current',
+      outline: 'px-4 text-text-secondary shadow-[inset_0_0_0_1px_var(--cs-color-border)] *:text-current',
+      ghost: '',
+    },
     radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-    shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
     // The type steps; md is the canvas label (ui-xs).
     size: { xs: 'text-caption font-semibold', sm: 'text-caption', md: '', lg: 'text-small font-medium' },
   },
-  compoundVariants: [
-    { variant: 'solid', tone: 'neutral', className: 'bg-surface-inverse px-4 text-text-inverse *:text-current' },
-    { variant: 'solid', tone: 'accent', className: 'bg-surface-inverse px-4 text-text-inverse *:text-current' },
-    { variant: 'solid', tone: 'success', className: 'bg-success-solid px-4 text-success-on *:text-current' },
-    { variant: 'solid', tone: 'warning', className: 'bg-warning-solid px-4 text-warning-on *:text-current' },
-    { variant: 'solid', tone: 'danger', className: 'bg-danger-solid px-4 text-danger-on *:text-current' },
-    { variant: 'solid', tone: 'info', className: 'bg-info-solid px-4 text-info-on *:text-current' },
-    { variant: 'solid', tone: 'agent', className: 'bg-surface-inverse px-4 text-text-inverse *:text-current' },
-    { variant: 'soft', tone: 'neutral', className: 'bg-fill-pressed px-4 text-text-secondary *:text-current' },
-    { variant: 'soft', tone: 'accent', className: 'bg-surface-muted px-4 text-text *:text-current' },
-    { variant: 'soft', tone: 'success', className: 'bg-success-wash px-4 text-success-text *:text-current' },
-    { variant: 'soft', tone: 'warning', className: 'bg-warning-wash px-4 text-warning-text *:text-current' },
-    { variant: 'soft', tone: 'danger', className: 'bg-danger-wash px-4 text-danger-text *:text-current' },
-    { variant: 'soft', tone: 'info', className: 'bg-info-wash px-4 text-info-text *:text-current' },
-    { variant: 'soft', tone: 'agent', className: 'bg-surface-muted px-4 text-text-secondary *:text-current' },
-    { variant: 'outline', tone: 'neutral', className: 'px-4 text-text-secondary shadow-[inset_0_0_0_1px_var(--cs-color-border)] *:text-current' },
-    { variant: 'outline', tone: 'accent', className: 'px-4 text-text shadow-[inset_0_0_0_1px_var(--cs-color-border)] *:text-current' },
-    { variant: 'outline', tone: 'success', className: 'px-4 text-success-text shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)] *:text-current' },
-    { variant: 'outline', tone: 'warning', className: 'px-4 text-warning-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)] *:text-current' },
-    { variant: 'outline', tone: 'danger', className: 'px-4 text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] *:text-current' },
-    { variant: 'outline', tone: 'info', className: 'px-4 text-info-text shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)] *:text-current' },
-    { variant: 'outline', tone: 'agent', className: 'px-4 text-text-secondary shadow-[inset_0_0_0_1px_var(--cs-color-border)] *:text-current' },
-    { variant: 'ghost', tone: 'accent', className: 'text-text *:text-current' },
-    { variant: 'ghost', tone: 'success', className: 'text-success-text *:text-current' },
-    { variant: 'ghost', tone: 'warning', className: 'text-warning-text *:text-current' },
-    { variant: 'ghost', tone: 'danger', className: 'text-danger-text *:text-current' },
-    { variant: 'ghost', tone: 'info', className: 'text-info-text *:text-current' },
-    { variant: 'ghost', tone: 'agent', className: 'text-text-secondary *:text-current' },
-  ],
-  defaultVariants: { kind: 'artboard', tone: 'neutral', variant: 'ghost', radius: 'none', shadow: 'none', size: 'md' },
+  defaultVariants: { kind: 'artboard', variant: 'ghost', radius: 'none', size: 'md' },
 });
 
 /** Padding of the label box by step (inline and block); unset keeps the own padding (none on ghost, 4px inline on a tag). Applied after the variant so it wins. */
@@ -65,12 +39,12 @@ export const frameLabelMarkerVariants = cva('relative inline-flex shrink-0', {
   defaultVariants: { kind: 'artboard' },
 });
 
-/** The dimensions: mono and quiet on an artboard, the same type as the name on a frame. */
+/** The dimensions: quiet text with tabular figures, so the numbers line up. An artboard sets them in the small code size; a frame sets them in the name's type. */
 export const frameLabelSizeVariants = cva('', {
   variants: {
     kind: {
-      artboard: 'shrink-0 font-mono text-code-sm text-text-tertiary',
-      frame: 'shrink-0 text-text-tertiary',
+      artboard: 'shrink-0 tabular-nums text-code-sm text-text-tertiary',
+      frame: 'shrink-0 tabular-nums text-text-tertiary',
     },
   },
   defaultVariants: { kind: 'artboard' },

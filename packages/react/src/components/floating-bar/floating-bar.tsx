@@ -96,7 +96,7 @@ export function FloatingBarGroup({ className, ...props }: FloatingBarGroupProps)
 }
 
 export interface FloatingBarItemProps extends Omit<ComponentProps<'button'>, 'children'> {
-  /** Icon (@caustic/react/icons). Drawn with emphasis "selected" (a bolder stroke) while the item is active or pressed. */
+  /** Icon from the package icons entry point. Drawn with emphasis "selected" (a bolder stroke) while the item is active or pressed. */
   icon?: ReactNode | undefined;
   /** One-letter shortcut hint. */
   shortcut?: string | undefined;

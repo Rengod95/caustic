@@ -23,7 +23,7 @@ export default defineFixture({
           label="Comment by Mina Kim" initials="MK" open authorName="Mina" body="Total should be bold, not the label."
           className="absolute top-(--rect-t) left-(--rect-l)" style={at({ '--rect-l': '60%', '--rect-t': '46px' })}
         />
-        <CanvasComment label="Comment by Caustic" author="agent" className="absolute top-(--rect-t) left-(--rect-l)" style={at({ '--rect-l': '28%', '--rect-t': '80px' })} />
+        <CanvasComment label="Comment by agent" author="agent" className="absolute top-(--rect-t) left-(--rect-l)" style={at({ '--rect-l': '28%', '--rect-t': '80px' })} />
       </div>
     ),
   },
