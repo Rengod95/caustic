@@ -49,9 +49,9 @@ export default [
     ],
   },
   {
-    name: 'reserved picker is busy',
+    name: 'readOnly picker is busy',
     props: {
-      reserved: {
+      readOnly: {
         plane: true,
       },
     },

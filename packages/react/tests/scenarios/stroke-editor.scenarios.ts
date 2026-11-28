@@ -39,9 +39,9 @@ export default [
     ],
   },
   {
-    name: 'reserved weight is busy',
+    name: 'readOnly weight is busy',
     props: {
-      reserved: {
+      readOnly: {
         weight: true,
       },
     },

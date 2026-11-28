@@ -124,7 +124,7 @@ export function Select({ value, defaultValue, onValueChange, open, defaultOpen, 
         <RS.Root {...defined({ disabled, name })} value={val} onValueChange={setVal} open={isOpen} onOpenChange={setOpen}>
           <RS.Trigger asChild>
             <PickerTrigger
-              data-slot="select-trigger" variant="bare" trailing={<PickerTriggerChevron />} invalid={invalid} disabled={disabled}
+              id={field?.id} data-slot="select-trigger" variant="bare" trailing={<PickerTriggerChevron />} invalid={invalid} disabled={disabled}
               className={cn(trigger, '[&[data-placeholder]_[data-slot=picker-trigger-value]]:text-text-tertiary', className)}
               {...props}
             >
@@ -155,7 +155,7 @@ export function Select({ value, defaultValue, onValueChange, open, defaultOpen, 
   return (
     <SelectContext.Provider value={{ inline: true, value: val, choose, size, reduced }}>
       <PickerTrigger
-        ref={triggerRef} data-slot="select-trigger" variant="bare" role="combobox" trailing={<PickerTriggerChevron />} open={isOpen} invalid={invalid} disabled={disabled}
+        ref={triggerRef} id={field?.id} data-slot="select-trigger" variant="bare" role="combobox" trailing={<PickerTriggerChevron />} open={isOpen} invalid={invalid} disabled={disabled}
         aria-haspopup="listbox" aria-controls={isOpen ? listId : undefined} placeholder={placeholder}
         onClick={() => setOpen(!isOpen)}
         className={cn(trigger, className)}

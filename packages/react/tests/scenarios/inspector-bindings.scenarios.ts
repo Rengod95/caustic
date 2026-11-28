@@ -43,9 +43,9 @@ export default [
     ],
   },
   {
-    name: 'reserved row is busy',
+    name: 'readOnly row is busy',
     props: {
-      reserved: true,
+      readOnly: true,
     },
     steps: [],
     expect: [

@@ -194,11 +194,11 @@ export default [
     ],
   },
   {
-    name: 'row reserved ignores keys',
+    name: 'row readOnly ignores keys',
     props: {
       label: 'Opacity',
       field: true,
-      reserved: true,
+      readOnly: true,
       defaultValue: 50,
     },
     steps: [

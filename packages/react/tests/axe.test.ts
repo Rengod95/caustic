@@ -46,8 +46,39 @@ function waivedSlots(id: string): string[] {
   return isRecord(entry) ? stringArray(entry.slots) : [];
 }
 
+const RENDER_LIMIT_MS = 45_000;
+
+/** Rejects when the work takes longer than the limit, so a hung page ends as an error row instead of stalling the sweep. */
+async function withTimeout<T>(ms: number, what: string, work: () => Promise<T>): Promise<T> {
+  let timer: NodeJS.Timeout | undefined;
+  const limit = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${what} took longer than ${ms} ms`)), ms);
+  });
+  try {
+    return await Promise.race([work(), limit]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** Waits until the fractional opacities on the page stop changing: a surface that is still fading in has a text colour axe would measure half-way. */
+async function settle(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    const signature = () => [...document.querySelectorAll('body *')].map(el => getComputedStyle(el).opacity).filter(value => value !== '1' && value !== '0').join(',');
+    let previous = signature();
+    let steady = 0;
+    for (let frame = 0; frame < 40 && steady < 3; frame += 1) {
+      await new Promise(resolve => setTimeout(resolve, 40));
+      const current = signature();
+      steady = current === previous ? steady + 1 : 0;
+      previous = current;
+    }
+  });
+}
+
 /** Runs axe on the render in #root and returns the violated rules with their first selectors and slots. */
 async function scan(page: Page): Promise<PageViolation[]> {
+  await settle(page);
   return page.evaluate(async () => {
     const axe = window.axe;
     if (!axe) throw new Error('axe-core is not loaded');
@@ -87,6 +118,13 @@ function errorRow(id: string, theme: Theme, where: string, error: unknown): Row 
   return { id, theme, where, rule: 'render-error', status: 'error', target: errorLine(error) };
 }
 
+/** One line per warning: the boilerplate advice after the first sentence is dropped so the offending prop name stays in view. */
+function compactWarning(text: string): string {
+  const line = (text.split('\n')[0] ?? '').replace(/ If you intentionally want it to appear.*$/, '');
+  const arg = text.split('\n')[1] ?? '';
+  return arg === '' ? line : `${line} ${arg}`;
+}
+
 function printTable(rows: Row[]): void {
   if (rows.length === 0) {
     console.log('axe: no violations');
@@ -119,7 +157,14 @@ describe('axe', () => {
 
   async function runSweep(theme: Theme): Promise<Row[]> {
     const rows: Row[] = [];
-    for (const id of fixtureIds()) rows.push(...(await sweepFixture(id, theme)));
+    // One fixture that hangs or crashes its page must cost only its own rows: the sweep of the theme is shared by every test of it.
+    for (const id of fixtureIds()) {
+      try {
+        rows.push(...(await sweepFixture(id, theme)));
+      } catch (error) {
+        rows.push(errorRow(id, theme, 'sweep', error));
+      }
+    }
     collected.push(...rows);
     return rows;
   }
@@ -127,12 +172,13 @@ describe('axe', () => {
   /** The default case and every example of one fixture, on a fresh page: state from one component must not reach the next. */
   async function sweepFixture(id: string, theme: Theme): Promise<Row[]> {
     if (!harness) throw new Error('harness is not started');
-    const page = await harness.newPage({ theme });
+    // Reduced motion: enter animations (menus, popovers) jump to their end state, so axe never measures a half-faded surface.
+    const page = await harness.newPage({ theme, reducedMotion: true });
     const rows: Row[] = [];
     // React reports unknown DOM props and event handlers as console errors: a render that logs one is a failure (rule react-warning).
     const warnings: string[] = [];
     page.on('console', message => {
-      if (message.type() === 'error' || message.type() === 'warning') warnings.push(message.text().split('\n')[0] ?? '');
+      if (message.type() === 'error' || message.type() === 'warning') warnings.push(compactWarning(message.text()));
     });
     try {
       await page.addScriptTag({ path: AXE_PATH });
@@ -145,8 +191,11 @@ describe('axe', () => {
       }
       for (const where of ['default', ...examples]) {
         try {
-          await renderFixture(page, id, { ex: where === 'default' ? undefined : where });
-          for (const violation of await scan(page)) rows.push(rowFor(id, theme, where, violation, waived));
+          const violations = await withTimeout(RENDER_LIMIT_MS, `render and scan of ${where}`, async () => {
+            await renderFixture(page, id, { ex: where === 'default' ? undefined : where });
+            return scan(page);
+          });
+          for (const violation of violations) rows.push(rowFor(id, theme, where, violation, waived));
         } catch (error) {
           rows.push(errorRow(id, theme, where, error));
         }

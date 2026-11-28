@@ -1,6 +1,6 @@
 import { Monitor, Palette, Smartphone, Tablet } from '../../icons/index.ts';
 import { defineFixture } from '../../lib/fixture.ts';
-import { Tabs, TabsList, TabsTrigger } from '../tabs/tabs.tsx';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../tabs/tabs.tsx';
 import { SegmentedControl, SegmentedControlItem } from './segmented-control.tsx';
 
 export default defineFixture({
@@ -36,6 +36,9 @@ export default defineFixture({
             <TabsTrigger value="components" count="42">Components</TabsTrigger>
             <TabsTrigger value="assets">Assets</TabsTrigger>
           </TabsList>
+          <TabsContent value="tokens" className="sr-only">Tokens</TabsContent>
+          <TabsContent value="components" className="sr-only">Components</TabsContent>
+          <TabsContent value="assets" className="sr-only">Assets</TabsContent>
         </Tabs>
       </>
     ),
