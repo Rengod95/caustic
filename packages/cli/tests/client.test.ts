@@ -1,4 +1,5 @@
-// `caustic init --client`: the marked block, idempotence, user content outside the markers, --dry-run.
+// `caustic init --client`: the marked block, idempotence, user content outside the markers, --dry-run, and the MCP entry
+// (new file, merge, invalid JSON left untouched).
 //   pnpm -s test:check
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -77,5 +78,60 @@ describe('init --client', () => {
     assert.equal(r.status, 0, r.stderr);
     assert.equal(readFileSync(join(dir, 'caustic.json'), 'utf8'), before);
     assert.ok(existsSync(join(dir, 'AGENTS.md')));
+  });
+  it('writes the caustic MCP entry to .mcp.json (claude) and .cursor/mcp.json (cursor)', () => {
+    const cases: Array<[string, string]> = [['claude', '.mcp.json'], ['cursor', '.cursor/mcp.json']];
+    for (const [client, file] of cases) {
+      const dir = tmp();
+      assert.equal(run(dir, 'init', '--client', client, '--no-skill').status, 0);
+      const text = readFileSync(join(dir, file), 'utf8');
+      assert.equal(text, `${JSON.stringify({ mcpServers: { caustic: { command: 'npx', args: ['caustic', 'mcp'] } } }, null, 2)}\n`, client);
+    }
+  });
+  it('writes no MCP file for agents', () => {
+    const dir = tmp();
+    assert.equal(run(dir, 'init', '--client', 'agents', '--no-skill').status, 0);
+    assert.ok(!existsSync(join(dir, '.mcp.json')));
+    assert.ok(!existsSync(join(dir, '.cursor/mcp.json')));
+  });
+  it('merges into an existing MCP file: other keys and servers stay, only mcpServers.caustic is replaced', () => {
+    const dir = tmp();
+    writeFileSync(join(dir, '.mcp.json'), `${JSON.stringify({ mcpServers: { other: { command: 'other', args: ['serve'] }, caustic: { command: 'old' } }, theme: 'dark' }, null, 4)}\n`);
+    assert.equal(run(dir, 'init', '--client', 'claude', '--no-skill').status, 0);
+    const text = readFileSync(join(dir, '.mcp.json'), 'utf8');
+    const doc: unknown = JSON.parse(text);
+    assert.deepEqual(doc, { mcpServers: { other: { command: 'other', args: ['serve'] }, caustic: { command: 'npx', args: ['caustic', 'mcp'] } }, theme: 'dark' });
+    assert.equal(text, `${JSON.stringify(doc, null, 2)}\n`);
+  });
+  it('leaves an MCP file that is not valid JSON untouched, names it, and writes no instruction file', () => {
+    const cases: Array<[string, string, string]> = [['claude', '.mcp.json', 'CLAUDE.md'], ['cursor', '.cursor/mcp.json', '.cursor/rules/caustic.mdc']];
+    for (const [client, file, instruction] of cases) {
+      const dir = tmp();
+      mkdirSync(dirname(join(dir, file)), { recursive: true });
+      writeFileSync(join(dir, file), '{ "mcpServers": ');
+      const r = run(dir, 'init', '--client', client, '--no-skill');
+      assert.equal(r.status, 1, r.stderr);
+      assert.match(r.stderr, /not valid JSON/);
+      assert.ok(r.stderr.includes(file), r.stderr);
+      assert.equal(readFileSync(join(dir, file), 'utf8'), '{ "mcpServers": ');
+      assert.ok(!existsSync(join(dir, instruction)), instruction);
+    }
+  });
+  it('--dry-run shows the MCP change and writes no MCP file', () => {
+    const dir = tmp();
+    const r = run(dir, 'init', '--client', 'claude', '--dry-run');
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /would create \.mcp\.json:/);
+    assert.match(r.stdout, /\+\s+"caustic": \{/);
+    assert.ok(!existsSync(join(dir, '.mcp.json')));
+  });
+  it('is idempotent for the MCP file', () => {
+    const dir = tmp();
+    assert.equal(run(dir, 'init', '--client', 'cursor', '--no-skill').status, 0);
+    const first = readFileSync(join(dir, '.cursor/mcp.json'), 'utf8');
+    const again = run(dir, 'init', '--client', 'cursor', '--no-skill');
+    assert.equal(again.status, 0, again.stderr);
+    assert.equal(readFileSync(join(dir, '.cursor/mcp.json'), 'utf8'), first);
+    assert.match(again.stdout, /already up to date: \.cursor\/mcp\.json/);
   });
 });
