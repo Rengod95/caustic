@@ -175,8 +175,8 @@ function ContrastPage() {
       </Section>
       <Section title="Thresholds">
         <Bullets items={[
-          'Text and labels on fills need 4.5:1: primary, secondary and tertiary text, the label on the primary button and on a status fill, and code on a diff line.',
-          'Status marks, category marks and the focus ring are measured at 3:1 and reported as warnings.',
+          'Only the core text and the labels on fills fail the build: primary, secondary and tertiary text on the surfaces they are used on, the label on the primary button and on a status fill, and code on a diff line, each at 4.5:1.',
+          'Every other pair is measured and reported as a warning without failing the build: status text on its wash and on surfaces, syntax colors on the code surface, text on sunken and selected rows, ink on category faces (4.5:1), and status marks, category marks and the focus ring (3:1).',
           'A new color pairing needs a rule in tokens.mjs before it ships. Components use color only through tokens.',
         ]} />
       </Section>
