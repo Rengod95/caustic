@@ -144,8 +144,7 @@ export const PRESETS: Readonly<Record<PresetName, Variants>> = {
   },
 };
 
-/** Reduced: opacity only, short */
-// Reduced motion: the states stay, so presence and exit still work, but each change is instant.
+/** Reduced motion: the states stay, so presence and exit still work, but each change is instant. */
 const REDUCED: Variants = {
   hidden: { opacity: 0 },
   shown: { opacity: 1, transition: { duration: 0 } },
@@ -156,7 +155,7 @@ export function variantsOf(name: PresetName, reduced: boolean): Variants {
   return reduced ? REDUCED : PRESETS[name];
 }
 
-/** Floating surface (menu, listbox): PRESETS.pop for the surface itself, and its items follow in a short stagger (see `surfaceItemVariantsOf`). Reduced: opacity only, no stagger */
+/** Floating surface (menu, listbox): PRESETS.pop for the surface itself, and its items follow in a short stagger (see `surfaceItemVariantsOf`). Reduced: instant, no stagger */
 export function surfaceVariantsOf(reduced: boolean): Variants {
   if (reduced) return REDUCED;
   return {
