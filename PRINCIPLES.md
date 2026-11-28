@@ -470,15 +470,15 @@ Axes that choose structure have their own names: `placement` (position), `orient
 
 | Axis | Single primitive | Container primitive | Composite |
 |---|---|---|---|
-| `variant` | If it has a surface, it accepts all five shared values. | It accepts the shared values that are drawn differently in that component. A look that exists only in that component gets a named value of its own (for example, `underline` on `tabs`). | Do not provide it. Use the single default design. |
+| `variant` | If it has a surface, it accepts all five shared values. | It accepts the shared values that are drawn differently in that component. A look that exists only in that component gets a named value of its own (for example, `underline` on `tabs`). | Do not provide it, except on `well-card` and `message`, whose designs differ only in the surface face of their container (see B3). Use the single default design otherwise. |
 | `size` | Accepts it. | Accepts it if row height or density changes. | Only a composite whose density really varies accepts it. |
 | `radius` | If it has a surface, accepts it. Also accepts `full`. | Accepts it, but not `full`. | Uses the value the design sets. Only a composite with a reason to change it accepts it. |
 | `tone` | Accepts it only if it is a status component (`badge`, `avatar`, `kbd`, `progress`, `loading-indicator`) or a control (`button`, `icon-button`, `chip`, `checkbox`, `switch`, `slider`). | Accepts it only if it is a status component (`alert`, `toast`, `empty-state`) or the control `radio-group`. | Do not provide it, except `agent-request`, a composite that reports status and keeps `tone`. Pass the status of a single row through that row's prop. |
 | `gap` | Not applicable | Accepts it if it lays out items. | Accepts it if it lays out items. |
-| `shadow` | Does not accept it. | Accepts it on the floating `dialog`, `popover`, `menu`, `toast`, `floating-bar`, `sheet`, and `tooltip`, on the popups of `select`, `combobox` and `color-picker`, and on the surface `side-panel`, `choice-tiles` and `accordion`. | Accepts it on the floating `date-picker` and `canvas-comment`, and on the surface `card`, `well-card`, `theme-gallery`, `property-stack`, `stack-row`, `calendar`, and `agent-request`. |
+| `shadow` | Does not accept it. | May accept it on the floating `dialog`, `popover`, `menu`, `toast`, `floating-bar`, `sheet`, and `tooltip`, on the popups of `select`, `combobox` and `color-picker`, and on the surface `side-panel`, `choice-tiles` and `accordion`. A listed component without a `shadow` prop uses its fixed elevation. | May accept it on the floating `date-picker` and `canvas-comment`, and on the surface `card`, `well-card`, `theme-gallery`, `property-stack`, `stack-row`, `calendar`, and `agent-request`. A listed component without a `shadow` prop uses its fixed elevation. |
 
 - **Primitives support the shared value set.** Primitives with a surface, such as buttons, inputs, selects, badges, and chips, accept all five `variant` values. Only values that cannot be drawn differently in that component are left out. Primitives without a surface (`separator`, `skeleton`, `caption`, `shimmer-text`) have no `variant`, or only the values that look different.
-- **A composite has one default design.** Do not try to pick a `variant` on composites such as `card`, `well-card`, `composer`, or the property editor. If it must look different, compose it by the method in section 6, or drop down to primitives and build it by hand.
+- **A composite has one default design.** Do not try to pick a `variant` on composites such as `card`, `composer`, or the property editor. `well-card` and `message` are the named exception in B3. If it must look different, compose it by the method in section 6, or drop down to primitives and build it by hand.
 - **`tone` on controls.** Only `button`, `icon-button`, `chip`, `checkbox`, `switch`, `slider`, and `radio-group` accept `tone` among controls, for example a button for a destructive action. Follow the values that `caustic show` displays.
 
 ### 4.3 States
@@ -597,7 +597,7 @@ From here on, these rules apply to people and agents who create or change Causti
 - Reason: Primitives appear on any screen, and each screen needs different emphasis, so the same value set must work everywhere.
 - Check: On the documentation page under Variants & sizes, confirm that all five values render.
 
-**B3. A composite has one default design.** Choose one reference design and implement it as is. Do not fold several different designs into `variant`, and do not expose styling props that change only part of the spacing or typography steps. If two separately designed looks are needed, keep them as named values and record the reason in the spec.
+**B3. A composite has one default design.** Choose one reference design and implement it as is. Do not fold several different designs into `variant`, and do not expose styling props that change only part of the spacing or typography steps. If two separately designed looks are needed, keep them as named values and record the reason in the spec. The one exception is `well-card` and `message`. Their designs differ only in the surface face of their container, so they take a `variant` axis: `well-card` takes `surface`, `soft`, and `outline`, and `message` takes `solid`, `soft`, `subtle`, and `outline`. Everything else about their layout stays one design.
 - Reason: In a composite, layout, text, and spacing depend on one another. Opening an axis creates combinations nobody designed, and those combinations usually break.
 - Check: Count the values on the shape axis in the spec's `variants`. If there are several, confirm that each value has a designed example.
 
@@ -647,9 +647,9 @@ From here on, these rules apply to people and agents who create or change Causti
 - Example: `app-tile` only opens the `trailing` slot, and the `Menu` placed there manages its own open state.
 - Check: Run `grep -n "<button" packages/react/src/components/*/*.tsx` to find buttons drawn directly. Check whether any container has `open` or `onOpenChange`.
 
-**B14. Only floating and surface components have `shadow`.** Floating components are `dialog`, `popover`, `menu`, `toast`, `floating-bar`, `date-picker`, `sheet`, `tooltip`, `canvas-comment`, and the popups of `select`, `combobox` and `color-picker`. Surface components are `side-panel` (an attached panel that may be raised above the content), `card`, `well-card`, `choice-tiles`, `theme-gallery`, `property-stack`, `stack-row`, `calendar`, `agent-request`, and `accordion`. Controls, editors, and canvas markers have no `shadow` prop. If a shadow belongs to a single part, apply it to that part.
+**B14. Only the listed floating and surface components may take a `shadow` prop.** The floating components that may take one are `dialog`, `popover`, `menu`, `toast`, `floating-bar`, `date-picker`, `sheet`, `tooltip`, `canvas-comment`, and the popups of `select`, `combobox` and `color-picker`. The surface components that may take one are `side-panel` (an attached panel that may be raised above the content), `card`, `well-card`, `choice-tiles`, `theme-gallery`, `property-stack`, `stack-row`, `calendar`, `agent-request`, and `accordion`. A listed component without a `shadow` prop, such as `sheet`, `tooltip`, or the `select` popup today, uses its fixed elevation. Controls, editors, and canvas markers have no `shadow` prop. If a shadow belongs to a single part, apply it to that part.
 - Reason: Depth is shown in one way only. A surface that sits on the page gets a 1px line; a floating surface gets an elevation shadow.
-- Check: Run `grep -lE "shadow\??:" packages/react/src/components/*/*.tsx` and compare the results with the two lists above.
+- Check: Run `grep -lE "shadow\??:" packages/react/src/components/*/*.tsx` and confirm that every match is on one of the two lists above.
 
 ### 7.3 Text, icons, and spacing
 
@@ -703,9 +703,9 @@ From here on, these rules apply to people and agents who create or change Causti
 - Reason: A popover stays open until the user dismisses it, and a tooltip disappears when the pointer moves away, so one component cannot serve both without a flag that splits its behavior (B7).
 - Check: Run `grep -lE "onMouseEnter|onPointerEnter" packages/react/src/components/*/*.tsx | grep -i popover` and confirm that the output is empty.
 
-**B27. A selected state is a 2px ink outline offset by 2px, not an inverted fill.** Draw the selected state as a 2px outline with a 2px offset from the edge. Do not invert the fill to show selection.
-- Reason: An inverted fill takes a different color in each variant, so the selected signal stops matching across them (see B6).
-- Check: Run `grep -nE "selected" packages/react/src/components/*/*.variants.ts` and confirm that each selected style draws an outline with a 2px offset and does not swap the fill.
+**B27. A swatch shows its selection with a 2px ink outline offset by 2px, and never covers or inverts its color.** Swatch-like items are the items whose fill is the content: `color-well`, `color-tile`, the swatches of `color-picker`, and the tiles of `theme-gallery`. When one is selected, draw a 2px ink outline set 2px off its edge. Other components, such as a selected calendar day, a segmented control, a menu item, or a list row, keep their own selected styles.
+- Reason: The fill of a swatch is the color the user is choosing, so a selection that covers or inverts it changes the color the user sees.
+- Check: Run `grep -nE "outline-offset|ring-offset" packages/react/src/components/{color-well,color-tile,color-picker,theme-gallery}/*.variants.ts` and confirm that each selected style sets a 2px outline with a 2px offset and does not invert the fill.
 
 ### 7.5 Checklist
 
@@ -714,7 +714,7 @@ Ask these questions before handing off a component. If the answer is no, return 
 | Question | Rule |
 |---|---|
 | Is the tier set, and does it have only that tier's axes? | B1 |
-| If it is a primitive, does it support the shared `variant` set? If it is a composite, does it have one default design? | B2, B3 |
+| If it is a primitive, does it support the shared `variant` set? If it is a composite, does it have one default design, apart from the `variant` exception for `well-card` and `message`? | B2, B3 |
 | Does each value on an axis look visibly different? Do text and icons change together at each size? | B4, B16 |
 | Is no structural choice mixed into `variant`? | B5 |
 | Do state signals stay the same when `variant` and `tone` change? | B6 |
@@ -731,5 +731,5 @@ Ask these questions before handing off a component. If the answer is no, return 
 | Are units and prefixes slots of the field rather than separate components? | B24 |
 | Are icon-like marks graphics in `icons/`, not components with variants? | B25 |
 | Does click-to-open content use a popover, and does hover-to-read help use a tooltip? | B26 |
-| Is the selected state a 2px ink outline with a 2px offset, not an inverted fill? | B27 |
+| Do swatch-like items show selection with a 2px ink outline offset 2px, without covering or inverting their color? | B27 |
 | Are the catalog entries (`intent`, `roles`, `consider`) filled in? | CONTRIBUTING.md |
