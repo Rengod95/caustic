@@ -18,12 +18,12 @@ export default defineEntry({
   ],
   category: 'agent',
   pointer: [
-    'copy and retry are plain IconButtons; copy does not toggle a checkmark in the specimen',
+    'copy and retry are plain IconButtons; copy does not toggle a checkmark.',
   ],
   a11y: {
     labelRequired: false,
     notes: [
-      'The copy and retry buttons are named by the copyLabel and retryLabel props; there is no built-in English name. The fixture and the example pass "Copy" and "Retry".',
+      'The copy and retry buttons are named by the copyLabel and retryLabel props; there is no built-in name. The example passes "Copy" and "Retry".',
       'The transcript container is the live region (role="log"); a streaming message sets aria-busy so only the finished text is announced, not every token.',
       'The DotOrb is aria-hidden; the summary text states who and the work done.',
     ],
@@ -46,6 +46,6 @@ export default defineEntry({
   },
   variants: {
     variant: 'The shared look of the bubble. soft (default) = fill-pressed face, no edge; subtle = the soft face plus a 1px border edge; outline = no face and a 1px border-strong edge; solid = the ink face (surface-inverse) with text-inverse. ghost is not offered.',
-    radius: 'Corner radius of the bubble. A block radius: full is not offered.',
+    radius: 'Corner radius of the bubble. A container radius: full is not offered.',
   },
 });

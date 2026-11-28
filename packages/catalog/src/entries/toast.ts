@@ -20,7 +20,7 @@ export default defineEntry({
     Tab: 'reaches the action and close buttons in DOM order',
   },
   pointer: [
-    'moving the pointer over the toast, or focus inside it, pauses the auto-dismiss timer; a toast that appears under a resting pointer keeps counting (it would otherwise stay forever under a pointer that never moves)',
+    'moving the pointer over the toast, or focus inside it, pauses the auto-dismiss timer; a toast that appears under a resting pointer keeps counting down',
     'leaving resumes the countdown with the time that was left',
     'clicking the action calls onAction',
     'clicking the close button (when dismissLabel is set) calls onDismiss',
@@ -30,7 +30,7 @@ export default defineEntry({
     notes: [
       'The Toaster region is a polite live region named by its label prop (examples: "Notifications"); each toast is role="status". Never move focus to a toast.',
       'Auto-dismiss pauses while the pointer moves over the toast and on focus-within; a toast with an action gets the longer default (8000ms).',
-      'Text is text and text-secondary over surface-raised; the glyph uses the status -text token.',
+      'The title uses text and the detail uses text-secondary (danger-text on a danger toast), both over surface-raised. The glyph uses the status -text token.',
     ],
   },
   props: {

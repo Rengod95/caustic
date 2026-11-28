@@ -26,7 +26,7 @@ export default defineEntry({
     Escape: 'close without changing the value and return focus to the trigger',
   },
   pointer: [
-    'the list opens from the trigger side with a short fade and a 4% scale (transform-origin follows the placement), the options in place; closing is a shorter fade; reduced motion is opacity only',
+    'the list opens from the trigger side with a short fade and a 4% scale; its transform origin follows the placement. Closing is a shorter fade. With reduced motion, only the opacity changes',
     'pressing the trigger toggles the list',
     'hovering an option highlights it',
     'pressing an option chooses it and closes the list',
@@ -40,9 +40,14 @@ export default defineEntry({
       'The chosen option is marked by aria-selected, the selected fill and the trailing check together.',
     ],
   },
+  parts: {
+    SelectGroup: 'Optional group of options under a heading.',
+    SelectHeading: 'Heading of an option group.',
+    SelectSeparator: 'Thin line between groups of options.',
+  },
   props: {
-    variant: 'Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge at all (the same fill as Input soft; it is here because the variant set shared with Input has it), for a select on a grey panel. The faces are those of Input, state for state: the same fill and edge for the same variant. The listbox is the same Menu surface in every variant.',
-    size: 'Steps the trigger (xs field-xs 32, sm field-sm 36, md field-md 40, lg field-lg 44) and the option rows on the same name (option row scale xs 32, sm 36, md 40, lg 44, the same as Menu and Combobox), so trigger and rows are the same height. Under data-density="desktop" the fields take the control scale (xs 24 · sm 28 · md 32 · lg 40), the same heights as Button.',
+    variant: 'Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge at all, the same fill as Input soft, for a select on a grey panel. The faces match Input state for state: the same fill and edge for the same variant. The listbox is the same Menu surface in every variant.',
+    size: 'Steps the trigger (xs field-xs 32, sm field-sm 36, md field-md 40, lg field-lg 44) and the option rows (xs 32, sm 36, md 40, lg 44, the same as Menu and Combobox), so trigger and rows are the same height. Under data-density="desktop" the fields take the control scale (xs 24, sm 28, md 32, lg 40), the same heights as Button.',
     value: 'Controlled value.',
     defaultValue: 'Uncontrolled initial value.',
     open: 'Controlled open state.',
@@ -51,7 +56,7 @@ export default defineEntry({
     disabled: 'Disables the trigger.',
     invalid: 'Danger trigger edge; also taken from an enclosing Field with an error.',
     name: 'Form field name for the hidden native select.',
-    inline: 'Render the listbox in place, directly after the trigger, without portal or positioning. For docs and specimens.',
+    inline: 'Render the listbox in place, directly after the trigger, without portal or positioning.',
     selected: 'SelectOption prop used by fixtures: the first option is the chosen one.',
   },
   events: {
@@ -59,6 +64,6 @@ export default defineEntry({
     onOpenChange: 'the trigger opens it, or Escape, a choice or an outside press closes it',
   },
   variants: {
-    variant: 'Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge at all (the same fill as Input soft; it is here because the variant set shared with Input has it), for a select on a grey panel. The faces are those of Input, state for state: the same fill and edge for the same variant. The listbox is the same Menu surface in every variant.',
+    variant: 'Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge at all, the same fill as Input soft, for a select on a grey panel. The faces match Input state for state: the same fill and edge for the same variant. The listbox is the same Menu surface in every variant.',
   },
 });

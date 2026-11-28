@@ -31,12 +31,12 @@ export default defineEntry({
       'Status is text or a glyph, never colour alone: check for done, the working DotOrb plus the medium label for active, the word "running", the help glyph plus the word "Unassigned".',
       'The tree is not a live region by itself; the transcript announces progress. aria-busy is set while a step is active.',
       'A collapsible step exposes aria-expanded on its toggle button; pending and skipped are an empty circle or a minus plus a hidden word (pendingLabel, skippedLabel), never colour alone.',
-      'Reduced motion stops the DotOrb and the row rise (the global rule).',
+      'Reduced motion stops the DotOrb and the row rise.',
     ],
   },
   props: {
     bare: 'Drops the box whatever variant says (the ghost look), for use inside a well or panel that already draws one.',
-    nodes: 'In order: { id; kind: "step" | "call"; label: ReactNode (step text or call "name · argument"); meta?: ReactNode; status?: "done" | "active" | "failed" | "pending" | "skipped" (steps); collapsible?: boolean, defaultOpen?: boolean (default true), onOpenChange?: (open: boolean) => void (steps: fold the calls that follow); running?: boolean (calls); failed?: boolean (calls); unassigned?: boolean (calls) }. Calls follow the step they belong to; an unassigned call sits in run order with the others.',
+    nodes: 'In order: { id; kind: "step" | "call"; label: ReactNode (step text, or call "name: argument"); meta?: ReactNode; status?: "done" | "active" | "failed" | "pending" | "skipped" (steps); collapsible?: boolean, defaultOpen?: boolean (default true), onOpenChange?: (open: boolean) => void (steps: fold the calls that follow); running?: boolean (calls); failed?: boolean (calls); unassigned?: boolean (calls) }. Calls follow the step they belong to; an unassigned call sits in run order with the others.',
     pendingLabel: 'Visually hidden status word before a pending step.',
     skippedLabel: 'Visually hidden status word before a skipped step.',
     failedLabel: 'Visually hidden status word before a failed step or call.',
@@ -50,6 +50,6 @@ export default defineEntry({
   variants: {
     variant: 'ghost (default) = the bare tree, no box. soft = the surface.muted fill, 12px padding. subtle = the soft face plus a 1px inside border; use it when the box needs its edge. outline = no fill, a 1px border edge. The rows keep their own text colours. The tree has no tone. solid is not offered: a tree box is a tint or an edge, never a solid face.',
     radius: 'Box corner radius (BlockRadius2: a container takes no full). Default md. It shows on a boxed variant; a bare tree has no box.',
-    gap: 'Space between the rows (D8). auto keeps the rows flush, as before; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24. Calls under a step are rows too.',
+    gap: 'Space between the rows. auto keeps the rows flush; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24. Calls under a step are rows too.',
   },
 });

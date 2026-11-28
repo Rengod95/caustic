@@ -31,6 +31,11 @@ export default defineEntry({
       'Triggers are 28px or taller, so the target meets the minimum at every size.',
     ],
   },
+  parts: {
+    TabsList: 'Row of triggers; give it an aria-label when a page has more than one tab list.',
+    TabsTrigger: 'One tab; selecting it shows its panel.',
+    TabsContent: 'Panel shown while its tab is selected.',
+  },
   props: {
     gap: 'Space between triggers: auto or a gap token.',
     value: 'Controlled value.',
@@ -45,8 +50,8 @@ export default defineEntry({
     onValueChange: 'a tab is activated by click or arrow key',
   },
   variants: {
-    gap: 'Space between triggers (D8). auto: 20 on underline, 4 between pills; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',
-    variant: 'underline is component-specific: text tabs on a hairline with a 2px bar under the selected one (the specimen). subtle = the selected pill on surface.muted plus a 1px inside edge (border). soft = the selected pill on surface.muted. ghost = the selected pill with no fill. Pills hover fill.hover.',
-    radius: 'Pill corner: sm (8) is the own corner of a pill. Underline tabs draw none.',
+    gap: 'Space between triggers. auto: 20 on underline, 4 between pills; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',
+    variant: 'underline (the default): text tabs on a hairline, with a 2px bar under the selected one. subtle = the selected pill on surface.muted plus a 1px inside edge (border). soft = the selected pill on surface.muted. ghost = the selected pill with no fill. Pills show fill.hover on hover.',
+    radius: 'Pill corner: sm (8) is the built-in corner of a pill. Underline tabs draw none.',
   },
 });

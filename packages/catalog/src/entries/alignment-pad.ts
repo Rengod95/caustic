@@ -39,7 +39,7 @@ export default defineEntry({
     label: 'aria-label of the group (e.g. "Alignment"). Required; no built-in default.',
     cellLabels: 'aria-label of each cell (e.g. "Top left"). Required; no built-in default.',
     value: 'Controlled position.',
-    defaultValue: 'Uncontrolled initial position. Specimen: middle-left (cell 4 of 9).',
+    defaultValue: 'Uncontrolled initial position. Example: middle-left (cell 4 of 9).',
     orientation: 'Glyph direction.',
     disabled: 'Disables the pad (a free-position frame has no alignment).',
     variant: 'Well emphasis.',

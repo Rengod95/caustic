@@ -26,10 +26,10 @@ export default defineEntry({
   a11y: {
     labelRequired: true,
     notes: [
-      'The author is carried by the label text and by color: an agent pin is named "Comment by Caustic" (not just the orb).',
+      'The author is carried by the label text and by color: an agent pin is named "Comment by agent" by default (not just the orb).',
       'The initials and orb are decorative.',
-      'P7: the coral pin and the ink-with-orb pin distinguish human from agent without reading the label.',
-      'In the product the bubble is the visible part of the thread dialog opened from the pin; this spec is the visual only. Author and message are text; no color alone.',
+      'The coral pin and the ink-with-orb pin distinguish human from agent without reading the label.',
+      'The bubble can be the visible part of a thread dialog that your app opens from the pin. The component draws the visual only. Author and message are text; no color alone.',
     ],
   },
   props: {
@@ -39,8 +39,8 @@ export default defineEntry({
     size: 'Pin size: xs 20px, sm 24px, md 28px (control-md), lg 32px; initials micro (lg: ui-sm). The agent orb stays 10px. It also steps the default bubble: padding and type xs 6 × 4 / micro, sm 8 × 6 / caption, md 10 × 8 / footnote, lg 12 × 10 / ui; the author line is micro (lg ui-sm) with 2px (xs, sm) or 4px (md, lg) below it.',
     author: 'Who wrote the thread.',
     initials: 'Initials for the human pin (two letters).',
-    label: 'Accessible name of the pin, rendered as aria-label ("Comment by Mina Kim"). Defaults to "Comment by {authorName}" ("Comment by Caustic" for an agent pin).',
-    rect: 'Position in px from the canvas host origin ({ left, top }). The specimen places pins by percent of the frame width; the host converts. Applied as CSS custom properties. On CanvasCommentBubble: a place relative to the root instead of beside the pin.',
+    label: 'Accessible name of the pin, rendered as aria-label ("Comment by Mina Kim"). Defaults to "Comment by {authorName}", or "Comment by agent" for an agent pin without a name.',
+    rect: 'Position in px from the canvas host origin ({ left, top }). Convert percentages of the frame width to px in your code. Applied as CSS custom properties. On CanvasCommentBubble: a place relative to the root instead of beside the pin.',
     open: 'The thread is open: the bubble shows beside the pin. Controlled with onOpenChange; clicking the pin toggles it.',
     defaultOpen: 'Uncontrolled initial open state.',
     authorName: 'Author name, on its own line in the bubble.',

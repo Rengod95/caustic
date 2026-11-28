@@ -39,7 +39,7 @@ export default defineEntry({
     children: 'The message.',
     actions: 'AlertAction = { label: ReactNode; onClick?: () => void; href?: string; primary?: boolean }. One or two actions the alert draws in its tone (Button xs): primary = tone solid (e.g. Upgrade), the others tone soft (e.g. Learn more). href renders a link.',
     action: 'Free action content (e.g. a Button xs), rendered after actions. The alert provides a tone scope (ToneScopeContext): a Button or IconButton without tone takes the alert tone. Popover, Menu and Dialog content opened from it reset the scope.',
-    dismissible: 'Shows the dismiss button. The alert does not hide itself; the owner removes it in onDismiss.',
+    dismissible: 'Shows the dismiss button. The alert does not hide itself; your code removes it in onDismiss.',
     dismissLabel: 'aria-label of the dismiss button (e.g. "Dismiss"). Required whenever dismissible is true; no built-in default. Optional in the type only because it is unused when dismissible is false.',
   },
   events: {
@@ -47,6 +47,6 @@ export default defineEntry({
   },
   variants: {
     tone: 'Status. Sets the edge (-edge), the icon colour, and on soft the wash fill and -text ink. neutral uses border-strong, text-tertiary and surface-muted.',
-    variant: 'outline (default, the D6 default look) = the surface fill with a 1px status -edge border, text ink and the status icon; subtle = the status -wash fill with -text ink and a 1px status -edge (neutral: border), with soft buttons inside; soft = the status -wash fill with -text ink and no edge, and the buttons inside are soft buttons. Named outline because the default is a bordered surface; the common solid and ghost values are not offered.',
+    variant: 'outline (the default) = the surface fill with a 1px status -edge border, text ink and the status icon; subtle = the status -wash fill with -text ink and a 1px status -edge (neutral: border), with soft buttons inside; soft = the status -wash fill with -text ink and no edge, and the buttons inside are soft buttons. The default is a bordered surface. Solid and ghost values are not offered.',
   },
 });

@@ -35,7 +35,7 @@ export default defineEntry({
     cssFamily: 'font-family of the sample (data), e.g. "Newsreader, serif".',
     axes: 'Variable axes of the font. label names the axis for assistive tech ("Weight", "Optical size").',
     value: 'Controlled axis values.',
-    defaultValue: 'Uncontrolled initial value: the specimen axes.',
+    defaultValue: 'Uncontrolled initial value. Defaults to wght 600 and opsz 36.',
     disabled: 'Disables the controls: the sliders, the axis fields (NumberField disabled: disabled fill and text, not the locked look). Colour, not opacity.',
   },
   events: {

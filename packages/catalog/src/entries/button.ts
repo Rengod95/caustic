@@ -37,7 +37,7 @@ export default defineEntry({
     tone: 'Status colour. Unset inside a coloured container (Alert, or any ToneScopeContext): the container tone, variant soft unless set. An explicit tone always wins.',
     variant: 'Emphasis.',
     radius: 'Corner radius. Unset keeps the size radius (xs sm, the others md).',
-    size: 'Control height 24 · 28 · 32 · 40.',
+    size: 'Control height: 24, 28, 32, 40.',
     fieldHeight: 'Opt-in: the button takes the height of the Input of the same size name (xs 32, sm 36, md 40, lg 44 = field-xs, field-sm, field-md, field-lg; under data-density="desktop" the fields are the control heights, so it changes nothing) so a button beside a field lines up without stepping size. Off keeps the control heights above.',
     loading: 'Shows a spinner, sets aria-busy and blocks activation.',
     disabled: 'Native disabled.',

@@ -27,7 +27,7 @@ export default defineEntry({
     notes: [
       'Added and removed lines are told apart by the sign column text (+ / −), not by the wash alone; added and removed lines carry a visually hidden "added" / "removed" prefix for screen readers.',
       'Line numbers and the sign are not selectable (user-select none) so copied code is clean.',
-      'Contrast (P6): text on the added and removed washes passes 7:1 (foundation rule). Syntax colours (syntax-*) and the sign colours (success-text, danger-text, semibold) on both washes are in the foundation sweep at 4.5:1.',
+      'Text on the added and removed washes passes 7:1. Syntax colours (syntax-*) and the sign colours (success-text, danger-text, semibold) pass 4.5:1 on both washes.',
       'The body is a pre; when it scrolls horizontally it is focusable (tabindex 0) with role="region" and the figure label.',
     ],
   },
