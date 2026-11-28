@@ -14200,7 +14200,7 @@
         {
           "id": "font-picker-open",
           "title": "Font picker open",
-          "code": "const face = (family: string) => cssVars({ '--face': family });\n\nconst FONTS: Record<string, { css: string; meta: string; italic?: boolean }> = {\n  Newsreader: { css: 'Newsreader, serif', meta: 'Variable, opsz wght' },\n  Geist: { css: 'Geist, sans-serif', meta: 'Variable, wght' },\n  'Pretendard Variable': { css: \"'Pretendard Variable', sans-serif\", meta: 'Pretendard, 9 weights' },\n  'Tiempos Text': { css: 'Georgia, serif', meta: 'Previewing with Georgia', italic: true },\n};\n\nconst fonts: ComboboxOptionData[] = [\n  { value: 'Newsreader', label: 'Newsreader' },\n  { value: 'Geist', label: 'Geist', badge: <Badge radius=\"xs\">Project</Badge> },\n  { value: 'Pretendard Variable', label: 'Pretendard Variable' },\n  { value: 'Tiempos Text', label: 'Tiempos Text', badge: <Badge tone=\"warning\" icon={<TriangleAlert />}>Missing</Badge> },\n];\n\nconst fontRow = (o: ComboboxOptionData) => {\n  const f = FONTS[o.value];\n  return (\n    <span className=\"block min-w-0 py-6\">\n      <span data-italic={f?.italic || undefined} className=\"block truncate text-title font-normal text-text [font-family:var(--face)] data-[italic]:italic\" style={face(f?.css ?? '')}>{o.label}</span>\n      <span className=\"block text-caption text-text-tertiary\">{f?.meta}</span>\n    </span>\n  );\n};\n\nconst fontTrigger = (o: ComboboxOptionData | undefined, { mixed }: { mixed: boolean }) => {\n  const f = o ? FONTS[o.value] : undefined;\n  return (\n    <span className=\"flex min-w-0 items-center gap-8\">\n      <span aria-hidden=\"true\" data-italic={f?.italic || undefined} className=\"w-control-compact-sm shrink-0 text-center text-title-sm font-normal [font-family:var(--face)] data-[italic]:italic\" style={face(f?.css ?? '')}>Aa</span>\n      <span data-mixed={mixed || undefined} className=\"min-w-0 truncate text-body font-medium data-[mixed]:italic data-[mixed]:text-text-secondary\">{mixed ? 'Mixed' : o?.label}</span>\n    </span>\n  );\n};\n\nconst fontPicker = {\n  mode: 'popup', variant: 'soft', radius: 'md', 'aria-label': 'Font', triggerLabel: (f: string | undefined) => (f ? `Font: ${f}` : 'Font'),\n  searchLabel: 'Search fonts', placeholder: 'Search fonts', listLabel: 'Fonts', popupLabel: 'Font list', emptyMessage: 'No matching fonts',\n  options: fonts, renderOption: fontRow, triggerContent: fontTrigger,\n} as const;\n\n<ComboboxInPlace.Provider value><div className=\"w-popover-md\"><Combobox {...fontPicker} defaultOpen defaultValue=\"Newsreader\" /></div></ComboboxInPlace.Provider>"
+          "code": "const face = (family: string) => cssVars({ '--face': family });\n\nconst FONTS: Record<string, { css: string; meta: string; italic?: boolean }> = {\n  Newsreader: { css: 'Newsreader, serif', meta: 'Variable, opsz wght' },\n  Geist: { css: 'Geist, sans-serif', meta: 'Variable, wght' },\n  'Pretendard Variable': { css: \"'Pretendard Variable', sans-serif\", meta: 'Pretendard, 9 weights' },\n  'Tiempos Text': { css: 'Georgia, serif', meta: 'Previewing with Georgia', italic: true },\n};\n\nconst fonts: ComboboxOptionData[] = [\n  { value: 'Newsreader', label: 'Newsreader' },\n  { value: 'Geist', label: 'Geist', badge: <Badge radius=\"xs\">Project</Badge> },\n  { value: 'Pretendard Variable', label: 'Pretendard Variable' },\n  { value: 'Tiempos Text', label: 'Tiempos Text', badge: <Badge tone=\"warning\" icon={<TriangleAlert />}>Missing</Badge> },\n];\n\nconst fontRow = (o: ComboboxOptionData) => {\n  const f = FONTS[o.value];\n  return (\n    <span className=\"block min-w-0 py-6\">\n      <span data-italic={f?.italic || undefined} className=\"block truncate text-title font-normal text-text [font-family:var(--face)] data-[italic]:italic\" style={face(f?.css ?? '')}>{o.label}</span>\n      <span className=\"block text-caption text-text-tertiary group-data-[selected]:text-text-secondary\">{f?.meta}</span>\n    </span>\n  );\n};\n\nconst fontTrigger = (o: ComboboxOptionData | undefined, { mixed }: { mixed: boolean }) => {\n  const f = o ? FONTS[o.value] : undefined;\n  return (\n    <span className=\"flex min-w-0 items-center gap-8\">\n      <span aria-hidden=\"true\" data-italic={f?.italic || undefined} className=\"w-control-compact-sm shrink-0 text-center text-title-sm font-normal [font-family:var(--face)] data-[italic]:italic\" style={face(f?.css ?? '')}>Aa</span>\n      <span data-mixed={mixed || undefined} className=\"min-w-0 truncate text-body font-medium data-[mixed]:italic data-[mixed]:text-text-secondary\">{mixed ? 'Mixed' : o?.label}</span>\n    </span>\n  );\n};\n\nconst fontPicker = {\n  mode: 'popup', variant: 'soft', radius: 'md', 'aria-label': 'Font', triggerLabel: (f: string | undefined) => (f ? `Font: ${f}` : 'Font'),\n  searchLabel: 'Search fonts', placeholder: 'Search fonts', listLabel: 'Fonts', popupLabel: 'Font list', emptyMessage: 'No matching fonts',\n  options: fonts, renderOption: fontRow, triggerContent: fontTrigger,\n} as const;\n\n<ComboboxInPlace.Provider value><div className=\"w-popover-md\"><Combobox {...fontPicker} defaultOpen defaultValue=\"Newsreader\" /></div></ComboboxInPlace.Provider>"
         },
         {
           "id": "model-menu",
@@ -45710,14 +45710,14 @@
         "group": "text",
         "use": "Metadata, placeholders and hints. Use as `text-text-tertiary`.",
         "light": {
-          "hex": "#696969",
+          "hex": "#636363",
           "alpha": 1,
-          "css": "#696969"
+          "css": "#636363"
         },
         "dark": {
-          "hex": "#8c8c8c",
+          "hex": "#989898",
           "alpha": 1,
-          "css": "#8c8c8c"
+          "css": "#989898"
         }
       },
       "text-disabled": {
@@ -45962,14 +45962,14 @@
         "group": "status",
         "use": "Label and icon color on `success-solid`.",
         "light": {
-          "hex": "#054a20",
+          "hex": "#002d0f",
           "alpha": 1,
-          "css": "#054a20"
+          "css": "#002d0f"
         },
         "dark": {
-          "hex": "#054a20",
+          "hex": "#002d0f",
           "alpha": 1,
-          "css": "#054a20"
+          "css": "#002d0f"
         }
       },
       "warning": {
@@ -46046,14 +46046,14 @@
         "group": "status",
         "use": "Label and icon color on `warning-solid`.",
         "light": {
-          "hex": "#4d3a02",
+          "hex": "#2f2200",
           "alpha": 1,
-          "css": "#4d3a02"
+          "css": "#2f2200"
         },
         "dark": {
-          "hex": "#4d3a02",
+          "hex": "#2f2200",
           "alpha": 1,
-          "css": "#4d3a02"
+          "css": "#2f2200"
         }
       },
       "danger": {
@@ -46214,14 +46214,14 @@
         "group": "status",
         "use": "Label and icon color on `info-solid`.",
         "light": {
-          "hex": "#04435e",
+          "hex": "#00283b",
           "alpha": 1,
-          "css": "#04435e"
+          "css": "#00283b"
         },
         "dark": {
-          "hex": "#04435e",
+          "hex": "#00283b",
           "alpha": 1,
-          "css": "#04435e"
+          "css": "#00283b"
         }
       },
       "category-green": {
@@ -46270,14 +46270,14 @@
         "group": "category",
         "use": "Ink on `category-green-face`.",
         "light": {
-          "hex": "#054a20",
+          "hex": "#002d0f",
           "alpha": 1,
-          "css": "#054a20"
+          "css": "#002d0f"
         },
         "dark": {
-          "hex": "#054a20",
+          "hex": "#002d0f",
           "alpha": 1,
-          "css": "#054a20"
+          "css": "#002d0f"
         }
       },
       "category-yellow": {
@@ -46326,14 +46326,14 @@
         "group": "category",
         "use": "Ink on `category-yellow-face`.",
         "light": {
-          "hex": "#4d3a02",
+          "hex": "#2f2200",
           "alpha": 1,
-          "css": "#4d3a02"
+          "css": "#2f2200"
         },
         "dark": {
-          "hex": "#4d3a02",
+          "hex": "#2f2200",
           "alpha": 1,
-          "css": "#4d3a02"
+          "css": "#2f2200"
         }
       },
       "category-coral": {
@@ -46382,14 +46382,14 @@
         "group": "category",
         "use": "Ink on `category-coral-face`.",
         "light": {
-          "hex": "#721503",
+          "hex": "#380400",
           "alpha": 1,
-          "css": "#721503"
+          "css": "#380400"
         },
         "dark": {
-          "hex": "#721503",
+          "hex": "#380400",
           "alpha": 1,
-          "css": "#721503"
+          "css": "#380400"
         }
       },
       "category-blue": {
@@ -46438,14 +46438,14 @@
         "group": "category",
         "use": "Ink on `category-blue-face`.",
         "light": {
-          "hex": "#04435e",
+          "hex": "#00283b",
           "alpha": 1,
-          "css": "#04435e"
+          "css": "#00283b"
         },
         "dark": {
-          "hex": "#04435e",
+          "hex": "#00283b",
           "alpha": 1,
-          "css": "#04435e"
+          "css": "#00283b"
         }
       },
       "category-purple": {
@@ -46494,14 +46494,14 @@
         "group": "category",
         "use": "Ink on `category-purple-face`.",
         "light": {
-          "hex": "#3d2b7c",
+          "hex": "#260c5d",
           "alpha": 1,
-          "css": "#3d2b7c"
+          "css": "#260c5d"
         },
         "dark": {
-          "hex": "#3d2b7c",
+          "hex": "#260c5d",
           "alpha": 1,
-          "css": "#3d2b7c"
+          "css": "#260c5d"
         }
       },
       "category-cobalt": {
@@ -46550,14 +46550,14 @@
         "group": "category",
         "use": "Ink on `category-cobalt-face`.",
         "light": {
-          "hex": "#0b3880",
+          "hex": "#001f56",
           "alpha": 1,
-          "css": "#0b3880"
+          "css": "#001f56"
         },
         "dark": {
-          "hex": "#0b3880",
+          "hex": "#001f56",
           "alpha": 1,
-          "css": "#0b3880"
+          "css": "#001f56"
         }
       },
       "category-teal": {
@@ -46606,14 +46606,14 @@
         "group": "category",
         "use": "Ink on `category-teal-face`.",
         "light": {
-          "hex": "#05454e",
+          "hex": "#002a30",
           "alpha": 1,
-          "css": "#05454e"
+          "css": "#002a30"
         },
         "dark": {
-          "hex": "#05454e",
+          "hex": "#002a30",
           "alpha": 1,
-          "css": "#05454e"
+          "css": "#002a30"
         }
       },
       "category-orange": {
@@ -46662,14 +46662,14 @@
         "group": "category",
         "use": "Ink on `category-orange-face`.",
         "light": {
-          "hex": "#5d3003",
+          "hex": "#3a1b00",
           "alpha": 1,
-          "css": "#5d3003"
+          "css": "#3a1b00"
         },
         "dark": {
-          "hex": "#5d3003",
+          "hex": "#3a1b00",
           "alpha": 1,
-          "css": "#5d3003"
+          "css": "#3a1b00"
         }
       },
       "category-pink": {
@@ -46718,14 +46718,14 @@
         "group": "category",
         "use": "Ink on `category-pink-face`.",
         "light": {
-          "hex": "#68154c",
+          "hex": "#450030",
           "alpha": 1,
-          "css": "#68154c"
+          "css": "#450030"
         },
         "dark": {
-          "hex": "#68154c",
+          "hex": "#450030",
           "alpha": 1,
-          "css": "#68154c"
+          "css": "#450030"
         }
       },
       "syntax-keyword": {
@@ -46737,9 +46737,9 @@
           "css": "#b82989"
         },
         "dark": {
-          "hex": "#e253ae",
+          "hex": "#fb72c6",
           "alpha": 1,
-          "css": "#e253ae"
+          "css": "#fb72c6"
         }
       },
       "syntax-string": {
@@ -46816,14 +46816,14 @@
         "group": "syntax",
         "use": "Comments in code.",
         "light": {
-          "hex": "#696969",
+          "hex": "#636363",
           "alpha": 1,
-          "css": "#696969"
+          "css": "#636363"
         },
         "dark": {
-          "hex": "#8c8c8c",
+          "hex": "#989898",
           "alpha": 1,
-          "css": "#8c8c8c"
+          "css": "#989898"
         }
       },
       "media-on": {
@@ -46928,14 +46928,14 @@
         "group": "fixed",
         "use": "Label color on a canvas smart guide. Fixed in both themes.",
         "light": {
-          "hex": "#fdfdfd",
+          "hex": "#450030",
           "alpha": 1,
-          "css": "#fdfdfd"
+          "css": "#450030"
         },
         "dark": {
-          "hex": "#fdfdfd",
+          "hex": "#450030",
           "alpha": 1,
-          "css": "#fdfdfd"
+          "css": "#450030"
         }
       },
       "canvas-hover": {

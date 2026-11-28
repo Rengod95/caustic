@@ -91,20 +91,20 @@ export const aliases = {};
    Primitives are theme-free OKLCH values named in 50/100 steps, lighter first. Semantic tokens point at one primitive
    per theme. Alpha primitives are written in place: black-aN is gray-900/0.0N, white-aN is white/0.0N, black-a50 is black/0.5.
    The 1.0 ramps above stay emitted until phase 5 (docs and fixtures still read them); no semantic token reads them. */
-export const gray = { 50: .995, 100: .975, 200: .945, 300: .72, 400: .64, 500: .52, 600: .46, 700: .29, 750: .225, 800: .18, 900: .13, 950: .09 };
+export const gray = { 50: .995, 100: .975, 200: .945, 300: .72, 350: .68, 400: .64, 500: .52, 550: .5, 600: .46, 700: .29, 750: .225, 800: .18, 900: .13, 950: .09 };
 export const alphaSteps = [5, 8, 12, 24, 50];
 // Hue steps: 50 light wash, 100 face and light edge, 200 text on dark, 300 mark, 400 white-text fill and light status mark,
 // 500 text on light, 600 dark edge, 700 ink on a face, 800 dark wash. A category-only hue has only the steps it needs.
 export const hues = {
-  green: [150, { 50: [.95, .04], 100: [.86, .16], 200: [.82, .2], 300: [.76, .2], 400: [.62, .18], 500: [.5, .137], 600: [.42, .116], 700: [.36, .096], 800: [.27, .06] }],
-  yellow: [88, { 50: [.95, .045], 100: [.86, .16], 200: [.84, .17], 300: [.76, .151], 400: [.64, .13], 500: [.52, .105], 600: [.42, .087], 700: [.36, .072], 800: [.27, .05] }],
-  coral: [33, { 50: [.95, .025], 100: [.8, .116], 200: [.7, .19], 300: [.64, .2], 400: [.58, .2], 500: [.54, .19], 600: [.42, .148], 700: [.36, .129], 800: [.27, .07] }],
-  blue: [235, { 50: [.95, .025], 100: [.86, .079], 200: [.77, .135], 300: [.74, .152], 400: [.63, .15], 500: [.51, .108], 600: [.42, .08], 700: [.36, .074], 800: [.27, .045] }],
-  purple: [288, { 100: [.78, .115], 300: [.64, .199], 500: [.53, .142], 700: [.36, .13] }],
-  cobalt: [260, { 100: [.78, .109], 300: [.64, .1875], 500: [.52, .2], 700: [.36, .13] }],
-  teal: [210, { 100: [.86, .124], 300: [.76, .128], 500: [.51, .086], 700: [.36, .06] }],
-  orange: [58, { 100: [.86, .089], 300: [.75, .174], 500: [.52, .12], 700: [.36, .084] }],
-  pink: [345, { 100: [.82, .128], 300: [.66, .2], 500: [.54, .2], 700: [.36, .13] }],
+  green: [150, { 50: [.95, .04], 100: [.86, .16], 200: [.82, .2], 300: [.76, .2], 400: [.62, .18], 500: [.5, .137], 600: [.42, .116], 700: [.26, .096], 800: [.27, .06] }],
+  yellow: [88, { 50: [.95, .045], 100: [.86, .16], 200: [.84, .17], 300: [.76, .151], 400: [.64, .13], 500: [.52, .105], 600: [.42, .087], 700: [.26, .072], 800: [.27, .05] }],
+  coral: [33, { 50: [.95, .025], 100: [.8, .116], 200: [.7, .19], 300: [.64, .2], 400: [.58, .2], 500: [.54, .19], 600: [.42, .148], 700: [.22, .129], 800: [.27, .07] }],
+  blue: [235, { 50: [.95, .025], 100: [.86, .079], 200: [.77, .135], 300: [.74, .152], 400: [.63, .15], 500: [.51, .108], 600: [.42, .08], 700: [.26, .074], 800: [.27, .045] }],
+  purple: [288, { 100: [.78, .115], 300: [.64, .199], 500: [.53, .142], 700: [.26, .13] }],
+  cobalt: [260, { 100: [.78, .109], 300: [.64, .1875], 500: [.52, .2], 700: [.26, .13] }],
+  teal: [210, { 100: [.86, .124], 300: [.76, .128], 500: [.51, .086], 700: [.26, .06] }],
+  orange: [58, { 100: [.86, .089], 300: [.75, .174], 500: [.52, .12], 700: [.26, .084] }],
+  pink: [345, { 100: [.82, .128], 200: [.74, .19], 300: [.66, .2], 500: [.54, .2], 700: [.26, .13] }],
 };
 /** name → [L, C, h] for every 2.0 primitive (gray-*, <hue>-*) */
 export const primitives = {
@@ -126,7 +126,8 @@ export const semantic = {
   scrim: ['gray-900/0.24', 'black/0.5'],
   text: ['gray-900', 'gray-100'],
   'text-secondary': ['gray-600', 'gray-300'],
-  'text-tertiary': ['gray-500', 'gray-400'],
+  // 550 and 350 sit just inside the 500 and 400 steps so tertiary text keeps 4.5 : 1 on surface-muted and on the pressed and selected fills.
+  'text-tertiary': ['gray-550', 'gray-350'],
   'text-disabled': ['gray-400', 'gray-500'],
   'text-inverse': ['gray-50', 'gray-900'],
   // Secondary text and a faint fill on an inverse surface (a solid message, a selected solid row): alpha lives here, not in classes.
@@ -155,18 +156,18 @@ export const semantic = {
     [`category-${h}-edge`, both(`${h}-300/0.4`)],
     [`category-${h}-ink`, both(`${h}-700`)],
   ])),
-  'syntax-keyword': ['pink-500', 'pink-300'],
+  'syntax-keyword': ['pink-500', 'pink-200'],
   'syntax-string': ['green-500', 'green-200'],
   'syntax-property': ['blue-500', 'blue-200'],
   'syntax-number': ['orange-500', 'orange-300'],
   'syntax-function': ['cobalt-500', 'cobalt-300'],
   'syntax-type': ['teal-500', 'teal-300'],
-  'syntax-comment': ['gray-500', 'gray-400'],
+  'syntax-comment': ['gray-550', 'gray-350'],
   // Fixed colours for media, swatches and the design canvas (reserve tools). They do not follow the theme on purpose:
   // text on a photo stays white, a swatch keeps a black hairline, an artboard is paper. Promoted from the 1.0 names in phase 5.
   'media-on': both('white/1'), 'media-on-muted': both('white/0.82'), 'media-scrim': both('black/0.55'), 'media-shade': both('black/1'),
   'swatch-edge': both('black/0.1'), 'control-thumb': both('gray-50'),
-  'canvas-handle': both('gray-50'), 'canvas-guide-on': both('gray-50'), 'canvas-hover': both('blue-400/0.6'),
+  'canvas-handle': both('gray-50'), 'canvas-guide-on': both('pink-700'), 'canvas-hover': both('blue-400/0.6'),
   'canvas-marquee': both('blue-400/0.14'), 'canvas-artboard': both('gray-50'),
 };
 
@@ -202,7 +203,17 @@ export const contrastRules = [
   ['text-inverse', 'surface-inverse', 4.5, 'label on the ink fill (primary button)'],
   ...tone4.map(t => [`${t}-on`, `${t}-solid`, 4.5, 'label on a status fill']),
 
-  ...['bg', 'surface', 'bg-sunken'].map(bg => ['text-tertiary', bg, 4.5, 'meta text', 'warn']),
+  // Round 12: pairs the axe sweep measures are hard rules. Tertiary text reads on every surface, the muted fill and the
+  // pressed and selected layers; the selected layer over the raised surface is the one place it is too faint (dark), so
+  // there the row uses secondary text.
+  ...['bg', 'surface', 'surface-raised', 'surface-muted', 'fill-pressed@bg', 'fill-pressed@surface', 'fill-selected@surface'].map(bg => ['text-tertiary', bg, 4.5, 'meta text']),
+  ['text-secondary', 'fill-selected@surface-raised', 4.5, 'secondary text on a selected row over a raised surface'],
+  ...['success-wash', 'danger-wash'].flatMap(w => [['syntax-comment', w, 4.5, 'comment on a diff line'], ['syntax-keyword', w, 4.5, 'keyword on a diff line']]),
+  ...categoryHues.map(h => [`category-${h}-ink`, `category-${h}`, 4.5, 'initials on a category mark (avatar)']),
+  ['canvas-guide-on', 'category-pink', 4.5, 'label on a canvas smart guide'],
+  ['info-on', 'info-solid', 4.5, 'label on the info fill (canvas selection label)'],
+  ['info-text', 'surface', 4.5, 'info text on the strip (canvas ruler band label)'],
+  ['info-text', 'surface-raised', 4.5, 'info text on the raised strip (canvas ruler band label)'],
   ['text', 'bg-sunken', 4.5, 'text on a sunken area', 'warn'],
   ['text-secondary', 'bg-sunken', 4.5, 'secondary text on a sunken area', 'warn'],
   ['text', 'fill-selected@surface', 4.5, 'selected row', 'warn'],
