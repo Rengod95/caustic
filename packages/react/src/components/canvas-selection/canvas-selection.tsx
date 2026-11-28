@@ -1,6 +1,7 @@
 'use client';
 import type { ComponentProps, PointerEvent, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
+import { defined } from '../../lib/defined.ts';
 import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { overlayRectStyle, type OverlayRect } from '../../lib/overlay-rect.ts';
 import {
@@ -81,7 +82,7 @@ export function CanvasSelection({
       {select && rotate && (
         <span data-slot="canvas-selection-rotate" className={cn(canvasSelectionRotateVariants({ size }))} onPointerDown={event => onHandlePointerDown?.({ handle: 'rotate', event })} />
       )}
-      {mode !== 'hover' && (children ?? (label != null && <CanvasSelectionLabel size={size}>{label}</CanvasSelectionLabel>))}
+      {mode !== 'hover' && (children ?? (label != null && <CanvasSelectionLabel {...defined({ size })}>{label}</CanvasSelectionLabel>))}
     </div>
   );
 }

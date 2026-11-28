@@ -2,6 +2,7 @@
 import { ArrowRight } from '../../icons/index.ts';
 import { createContext, useContext, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
+import { defined } from '../../lib/defined.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import {
   changeDetailArrowVariants, changeDetailFromVariants, changeDetailItemVariants, changeDetailKindVariants, changeDetailPathVariants,
@@ -23,7 +24,7 @@ export interface ChangeDetailProps extends ComponentProps<'ul'> {
 /** The changes of one revision: kind, layer path and old / new values. Machine output, read-only. */
 export function ChangeDetail({ variant, radius, size, className, ...props }: ChangeDetailProps) {
   return (
-    <ChangeDetailContext.Provider value={{ variant, size }}>
+    <ChangeDetailContext.Provider value={defined({ variant, size })}>
       <ul data-slot="change-detail" className={cn(changeDetailVariants({ variant, size }), changeDetailShapeVariants({ radius }), className)} {...props} />
     </ChangeDetailContext.Provider>
   );

@@ -8,7 +8,7 @@ const noop = () => {};
 
 export default defineFixture({
   id: 'badge',
-  render: ({ dot, ...props }) => <Badge icon={<Check />} dot={dot as boolean | undefined} {...props}>Passed</Badge>,
+  render: props => <Badge icon={<Check />} {...props}>Passed</Badge>,
   examples: {
     'badges-chips-keys': () => (
       <>

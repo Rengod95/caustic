@@ -3,6 +3,7 @@ import type { ComponentProps, MouseEvent, ReactNode } from 'react';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { cn } from '../../lib/cn.ts';
+import { defined } from '../../lib/defined.ts';
 import { blockRadiusClass, shadowClass, type BlockRadius, type Shadow, type Size, type Variant } from '../../lib/common-props.ts';
 import { overlayRectStyle, type OverlayRect } from '../../lib/overlay-rect.ts';
 import {
@@ -81,7 +82,7 @@ export function CanvasComment({
       </button>
       {bubbles.entries.map(({ item, present }) => (
         <CanvasCommentBubble
-          key="bubble" authorName={item.authorName} size={item.size} data-state={present ? 'open' : 'closed'} aria-hidden={present ? undefined : true} inert={!present}
+          key="bubble" {...defined({ authorName: item.authorName })} size={item.size} data-state={present ? 'open' : 'closed'} aria-hidden={present ? undefined : true} inert={!present}
           onAnimationEnd={e => { if (e.target === e.currentTarget) bubbles.exited('bubble'); }}
         >{item.body}</CanvasCommentBubble>
       ))}
