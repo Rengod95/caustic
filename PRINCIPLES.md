@@ -677,7 +677,7 @@ From here on, these rules apply to people and agents who create or change Causti
 - Reason: Looping decorative motion draws attention away, and when durations and curves vary, the screen does not read as one product.
 - Check: Confirm that duration and easing come from tokens, and that the motion turns off when reduced motion is enabled.
 
-### 7.4 Scope and quality
+### 7.4 Scope, quality, and details
 
 **B21. The library holds only parts that will be reused.** A part used on only one screen of one product belongs in that product's code. Structural primitives (`separator`, `scroll-area`, `resize-handle`) take only structural props.
 - Reason: If the library includes a part used in only one place, the library becomes a copy of that one product.
@@ -686,6 +686,26 @@ From here on, these rules apply to people and agents who create or change Causti
 **B22. Design quality is built on purpose.** Keep forms simple, measure spacing before setting it, and give interactive components a brief response to lift, press, and value changes. Match the surface, height, and typography step of other components in the same family (chips match badges, and value fields match input fields).
 - Reason: Following the rules alone does not make a design good.
 - Check: Render components from the same family side by side on one screen.
+
+**B23. A mixed value is `null` with a placeholder, and a value owned elsewhere is `readOnly`.** When a value differs across a multi-selection, pass `value={null}` with a placeholder such as "Mixed". When another part of the system owns the value, pass `readOnly`. Components do not add `mixed` or `reserved` props.
+- Reason: Each extra prop is a second way to show the same state, and every component would spell it differently.
+- Check: Run `grep -lE "^\s*(mixed|reserved)\??:" packages/react/src/components/*/*.tsx` and confirm that nothing is listed.
+
+**B24. Units and prefixes are slots of the field, not separate components.** A unit such as a currency or percent sign is set with the `prefix` or `suffix` slot of `number-field` or `input`. Do not create a component for a unit.
+- Reason: A unit changes what the field shows at its edge, not how the field behaves, so a separate component would repeat the field's states and props.
+- Check: Run `ls packages/react/src/components | grep -iE "unit|prefix|suffix|currency|percent"` and confirm that nothing is listed.
+
+**B25. Icon-like marks live in `icons/` as graphics, not as components with variants.** Status dots, orbs, and glyphs are drawn as graphics in `icons/`. Do not wrap them in a component that has variants.
+- Reason: A mark that is a component gets its own sizes and colors, and it drifts away from the icon sizes that B16 and B17 align with text.
+- Check: Run `ls packages/react/src/components | grep -iE "dot|orb|glyph"` and confirm that nothing is listed.
+
+**B26. Click-to-open content is a popover, and hover-to-read help is a tooltip.** Content that opens when the user clicks is a popover. Help that is read by hovering is a tooltip. A popover never opens on hover.
+- Reason: A popover stays open until the user dismisses it, and a tooltip disappears when the pointer moves away, so one component cannot serve both without a flag that splits its behavior (B7).
+- Check: Run `grep -lE "onMouseEnter|onPointerEnter" packages/react/src/components/*/*.tsx | grep -i popover` and confirm that the output is empty.
+
+**B27. A selected state is a 2px ink outline offset by 2px, not an inverted fill.** Draw the selected state as a 2px outline with a 2px offset from the edge. Do not invert the fill to show selection.
+- Reason: An inverted fill takes a different color in each variant, so the selected signal stops matching across them (see B6).
+- Check: Run `grep -nE "selected" packages/react/src/components/*/*.variants.ts` and confirm that each selected style draws an outline with a 2px offset and does not swap the fill.
 
 ### 7.5 Checklist
 
@@ -707,4 +727,9 @@ Ask these questions before handing off a component. If the answer is no, return 
 | Are the centers of icons and text aligned? Are siblings spaced with `gap`? | B17, B18 |
 | Does motion use tokens and stop under reduced motion? | B20 |
 | Is there a second screen where it will be used? Does it look right next to components from the same family? | B21, B22 |
+| Does a mixed value use `null` with a placeholder, and a value owned elsewhere use `readOnly`, with no `mixed` or `reserved` prop? | B23 |
+| Are units and prefixes slots of the field rather than separate components? | B24 |
+| Are icon-like marks graphics in `icons/`, not components with variants? | B25 |
+| Does click-to-open content use a popover, and does hover-to-read help use a tooltip? | B26 |
+| Is the selected state a 2px ink outline with a 2px offset, not an inverted fill? | B27 |
 | Are the catalog entries (`intent`, `roles`, `consider`) filled in? | CONTRIBUTING.md |
