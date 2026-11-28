@@ -7,8 +7,8 @@
   "files": [
     {
       "path": "lib/defined.ts",
-      "content": "type Defined<T> = { [K in keyof T]?: Exclude<T[K], undefined> };\n\n/**\n * Drops keys whose value is undefined, so the result can be spread onto props that forbid an explicit `undefined`\n * (exactOptionalPropertyTypes). Third-party components such as Radix roots treat an absent key and `undefined` alike.\n */\nexport function defined<T extends Record<string, unknown>>(props: T): Defined<T> {\n  const out: Record<string, unknown> = {};\n  for (const key of Object.keys(props)) if (props[key] !== undefined) out[key] = props[key];\n  return out as Defined<T>;\n}\n",
-      "sha256": "fcc35cbd516467901349ee6b75ffe73c747b2230a1c37b4af2cb5004d9b32505"
+      "content": "type Defined<T> = { [K in keyof T]?: Exclude<T[K], undefined> };\n\n/**\n * Drops keys whose value is undefined, so the result can be spread onto props that forbid an explicit `undefined`\n * (exactOptionalPropertyTypes). Third-party components such as Radix roots treat an absent key and `undefined` alike.\n */\n/** Narrows a value to its non-undefined part. */\nfunction isDefined<V>(value: V): value is Exclude<V, undefined> {\n  return value !== undefined;\n}\n\nexport function defined<T extends Record<string, unknown>>(props: T): Defined<T> {\n  const out: Defined<T> = {};\n  for (const key in props) {\n    const value = props[key];\n    if (Object.hasOwn(props, key) && isDefined(value)) out[key] = value;\n  }\n  return out;\n}\n",
+      "sha256": "540f2a39041b8c512a00b02fc236b90f66adfef9e0307b67e132da48f5ec4277"
     }
   ],
   "dependencies": {},

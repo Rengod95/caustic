@@ -1924,6 +1924,7 @@
       "registryDependencies": [
         "lib-cn",
         "lib-common-props",
+        "lib-css-vars",
         "lib-cva-types"
       ]
     },
