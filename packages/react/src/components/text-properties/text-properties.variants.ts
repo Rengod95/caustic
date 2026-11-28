@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radiusClass } from '../../lib/common-props.ts';
+import { blockRadiusClass } from '../../lib/common-props.ts';
 
 // variant is the section container: ghost = none (the specimen, the inspector panel draws it); soft = neutral.well fill;
 // outline = border.subtle hairline; solid = surface.raised fill; the three containers pad 12px. size steps the row gap;
@@ -14,7 +14,7 @@ export const textPropertiesVariants = cva('flex min-w-0 flex-col gap-8 font-ui',
     },
     size: { xs: 'gap-4', sm: 'gap-6', md: '', lg: 'gap-12' },
     // The section has no corner of its own, so the default none (square) renders as before.
-    radius: radiusClass,
+    radius: blockRadiusClass,
   },
   defaultVariants: { variant: 'ghost', size: 'md', radius: 'none' },
 });

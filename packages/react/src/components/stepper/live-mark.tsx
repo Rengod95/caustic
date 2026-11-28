@@ -1,6 +1,6 @@
 'use client';
-import type { CSSProperties } from 'react';
 import { cn } from '../../lib/cn.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 // The default live mark of the steps: six 2px particles on two counter-turning orbits inside a 14px drawing,
 // breathing out of phase; still unless moving. The drawing scales to --stepper-live / 14 (the stepper sizes).
@@ -22,7 +22,7 @@ export function Particles({ moving }: { moving: boolean }) {
       {[0, 1].map(ring => (
         <span key={ring} className={cn(orbitClass, moving && orbitBusyClass, ring === 1 && orbitReverseClass)}>
           {PARTICLES.filter(p => p.ring === ring).map((p, k) => (
-            <span key={k} className={cn(particleClass, moving && particleBusyClass)} style={{ '--x': `${p.x}px`, '--y': `${p.y}px`, '--delay': `${p.delay}s` } as CSSProperties} />
+            <span key={k} className={cn(particleClass, moving && particleBusyClass)} style={cssVars({ '--x': `${p.x}px`, '--y': `${p.y}px`, '--delay': `${p.delay}s` })} />
           ))}
         </span>
       ))}

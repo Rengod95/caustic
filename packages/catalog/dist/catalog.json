@@ -3056,7 +3056,7 @@
           ]
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "md",
           "required": false,
           "description": "Well radius. Unset keeps lg.",
@@ -3066,8 +3066,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ]
         },
         "size": {
@@ -3162,7 +3161,7 @@
             ]
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "md",
             "required": false,
             "description": "Well radius. Unset keeps lg.",
@@ -3172,8 +3171,7 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full"
+              "xl"
             ]
           },
           "size": {
@@ -3236,8 +3234,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ],
           "default": "md",
           "description": "Well radius; default lg."
@@ -4507,13 +4504,17 @@
           "description": "Presence dot."
         },
         "radius": {
-          "type": "'none' | 'md' | 'full'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
           "default": "full",
           "required": false,
           "description": "Corner shape. Unset keeps full.",
           "values": [
             "none",
+            "xs",
+            "sm",
             "md",
+            "lg",
+            "xl",
             "full"
           ]
         },
@@ -4594,13 +4595,17 @@
             "description": "Presence dot."
           },
           "radius": {
-            "type": "'none' | 'md' | 'full'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
             "default": "full",
             "required": false,
             "description": "Corner shape. Unset keeps full.",
             "values": [
               "none",
+              "xs",
+              "sm",
               "md",
+              "lg",
+              "xl",
               "full"
             ]
           },
@@ -4689,9 +4694,13 @@
         },
         "radius": {
           "values": [
-            "full",
+            "none",
+            "xs",
+            "sm",
             "md",
-            "none"
+            "lg",
+            "xl",
+            "full"
           ],
           "default": "full",
           "description": "Corner shape: full (circle, default), md (rounded square) or none (square). The agent core follows it."
@@ -5219,7 +5228,7 @@
           "description": "The trail: BreadcrumbItem, BreadcrumbEllipsis and one BreadcrumbCurrent."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "sm",
           "required": false,
           "description": "Item, current-page and row radius. Unset keeps sm.",
@@ -5229,8 +5238,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ]
         },
         "size": {
@@ -5271,7 +5279,7 @@
             "description": "The trail: BreadcrumbItem, BreadcrumbEllipsis and one BreadcrumbCurrent."
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "sm",
             "required": false,
             "description": "Item, current-page and row radius. Unset keeps sm.",
@@ -5281,8 +5289,7 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full"
+              "xl"
             ]
           },
           "size": {
@@ -5392,8 +5399,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ],
           "default": "sm",
           "description": "Item and current-page corner radius; default sm. The row corners sit one step up."
@@ -5961,7 +5967,7 @@
           "description": "IconButton and Button elements, with ButtonGroupSeparator between runs."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "md",
           "required": false,
           "description": "Track radius. Unset keeps lg.",
@@ -5971,8 +5977,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ]
         },
         "size": {
@@ -6013,7 +6018,7 @@
             "description": "IconButton and Button elements, with ButtonGroupSeparator between runs."
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "md",
             "required": false,
             "description": "Track radius. Unset keeps lg.",
@@ -6023,8 +6028,7 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full"
+              "xl"
             ]
           },
           "size": {
@@ -6072,8 +6076,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ],
           "default": "md",
           "description": "Track radius; default lg (the items keep md, concentric with the 2px padding)."
@@ -6234,7 +6237,7 @@
           "description": "Controlled shown month, YYYY-MM."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "md",
           "required": false,
           "description": "Panel radius. Unset keeps 2xl.",
@@ -6244,8 +6247,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ]
         },
         "shadow": {
@@ -6354,7 +6356,7 @@
             "description": ""
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "md",
             "required": false,
             "description": "Panel radius. Unset keeps 2xl.",
@@ -6364,8 +6366,7 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full"
+              "xl"
             ]
           },
           "shadow": {
@@ -6445,8 +6446,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ],
           "default": "md",
           "description": "Panel radius; default 2xl."
@@ -7152,7 +7152,7 @@
         {
           "id": "comments-and-frame-labels",
           "title": "Comments and frame labels",
-          "code": "const at = (v: Record<string, string>) => v as CSSProperties;\n\n<div className=\"relative block h-150 overflow-hidden rounded-md bg-bg-sunken\">\n  <FrameLabel kind=\"frame\" name=\"Checkout / iOS\" dimensions=\"390 × 844\" rect={{ left: 16, top: 12 }} />\n  <div className=\"absolute top-32 right-16 bottom-16 left-16 rounded-sm bg-canvas-artboard shadow-[0_0_0_1px_var(--cs-color-border-subtle)]\" />\n  <CanvasComment\n    label=\"Comment by Mina Kim\" initials=\"MK\" open authorName=\"Mina\" body=\"Total should be bold, not the label.\"\n    className=\"absolute top-(--rect-t) left-(--rect-l)\" style={at({ '--rect-l': '60%', '--rect-t': '46px' })}\n  />\n  <CanvasComment label=\"Comment by agent\" author=\"agent\" className=\"absolute top-(--rect-t) left-(--rect-l)\" style={at({ '--rect-l': '28%', '--rect-t': '80px' })} />\n</div>"
+          "code": "const at = cssVars;\n\n<div className=\"relative block h-150 overflow-hidden rounded-md bg-bg-sunken\">\n  <FrameLabel kind=\"frame\" name=\"Checkout / iOS\" dimensions=\"390 × 844\" rect={{ left: 16, top: 12 }} />\n  <div className=\"absolute top-32 right-16 bottom-16 left-16 rounded-sm bg-canvas-artboard shadow-[0_0_0_1px_var(--cs-color-border-subtle)]\" />\n  <CanvasComment\n    label=\"Comment by Mina Kim\" initials=\"MK\" open authorName=\"Mina\" body=\"Total should be bold, not the label.\"\n    className=\"absolute top-(--rect-t) left-(--rect-l)\" style={at({ '--rect-l': '60%', '--rect-t': '46px' })}\n  />\n  <CanvasComment label=\"Comment by agent\" author=\"agent\" className=\"absolute top-(--rect-t) left-(--rect-l)\" style={at({ '--rect-l': '28%', '--rect-t': '80px' })} />\n</div>"
         }
       ]
     },
@@ -8110,7 +8110,7 @@
         {
           "id": "overlay-set",
           "title": "Overlay set",
-          "code": "const marksH = Array.from({ length: 9 }, (_, i) => ({ at: 80 + i * 100, label: String(i * 100) }));\n\nconst marksV = Array.from({ length: 4 }, (_, i) => ({ at: 60 + i * 100, label: String(i * 100) }));\n\nconst at = (x: number, y: number) => ({ '--x': `${x}px`, '--y': `${y}px` }) as CSSProperties;\n\n<div className=\"canvas-grid relative h-420 w-848 overflow-hidden rounded-md\">\n  <CanvasRuler orientation=\"corner\" />\n  <CanvasRuler orientation=\"horizontal\" marks={marksH} band={{ start: 338, size: 180, startLabel: '258', endLabel: '438' }} />\n  <CanvasRuler orientation=\"vertical\" marks={marksV} band={{ start: 168, size: 44, startLabel: '108', endLabel: '152' }} />\n  <CanvasGuide kind=\"user\" orientation=\"vertical\" rect={{ left: 600, top: 20, bottom: 0 }} />\n  <FrameLabel kind=\"artboard\" name=\"Checkout / Desktop\" dimensions=\"960 × 600\" rect={{ left: 100, top: 46 }} />\n  {/* The artboard sheet is user content: a plain box with the artboard fill and shadow. */}\n  <div className=\"absolute rounded-xs bg-canvas-artboard shadow-artboard\" style={{ left: 100, top: 64, width: 560, height: 300 }} />\n  <CanvasSelection mode=\"hover\" objectRadius={14} rect={{ left: 128, top: 168, width: 210, height: 150 }} />\n  <CanvasSelection handles=\"all\" rotate label=\"180 × 44\" rect={{ left: 338, top: 168, width: 180, height: 44 }} />\n  <CanvasGuide kind=\"smart\" orientation=\"horizontal\" rect={{ left: 128, top: 168, width: 400 }} />\n  <CanvasGuide kind=\"snap\" rect={{ left: 338, top: 168 }} />\n  <CanvasGuide kind=\"snap\" rect={{ left: 128, top: 168 }} />\n  <CanvasGuide kind=\"measure\" orientation=\"horizontal\" rect={{ left: 518, top: 190, width: 142 }}>142</CanvasGuide>\n  <CanvasGuide kind=\"measure\" orientation=\"vertical\" rect={{ left: 428, top: 64, height: 104 }}>104</CanvasGuide>\n  <div className=\"absolute top-(--y) left-(--x) z-10\" style={at(452, 112)}>\n    <FloatingBar label=\"Selection actions\" size=\"sm\">\n      <Button variant=\"outline\" radius=\"full\" size=\"xs\" iconStart={<WandSparkles />} className=\"mr-2\">Ask agent</Button>\n      <FloatingBarSeparator />\n      <FloatingBarItem aria-label=\"Create component\" icon={<Component />} />\n      <FloatingBarItem aria-label=\"Auto layout\" icon={<LayoutPanelLeft />} />\n      <FloatingBarItem aria-label=\"More\" icon={<Ellipsis />} />\n    </FloatingBar>\n  </div>\n  <CanvasSelection mode=\"marquee\" rect={{ left: 700, top: 250, width: 120, height: 90 }} />\n  <CanvasSelection mode=\"draw\" label=\"150 × 96\" rect={{ left: 720, top: 84, width: 150, height: 96 }} />\n  <div className=\"absolute top-34 right-14 z-20\">\n    <NumberStepper variant=\"solid\" size=\"xs\" defaultValue={100} min={10} max={800} step={10} parse={parsePercent} formatValue={formatPercent} aria-label=\"Zoom\" decrementLabel=\"Zoom out\" incrementLabel=\"Zoom in\" />\n  </div>\n  <div className=\"pointer-events-none absolute inset-x-0 bottom-14 z-20 flex justify-center\">\n    <div className=\"flex h-control-md items-center gap-12 rounded-md bg-surface-raised px-10 text-small whitespace-nowrap text-text-secondary shadow-md\">\n      {[['⇧', 'constrain'], ['⌥', 'from center'], ['esc', 'cancel']].map(([key, label]) => (\n        <span key={key} className=\"inline-flex items-center gap-4\"><Kbd>{key}</Kbd>{label}</span>\n      ))}\n    </div>\n  </div>\n</div>"
+          "code": "const marksH = Array.from({ length: 9 }, (_, i) => ({ at: 80 + i * 100, label: String(i * 100) }));\n\nconst marksV = Array.from({ length: 4 }, (_, i) => ({ at: 60 + i * 100, label: String(i * 100) }));\n\nconst at = (x: number, y: number) => cssVars({ '--x': `${x}px`, '--y': `${y}px` });\n\n<div className=\"canvas-grid relative h-420 w-848 overflow-hidden rounded-md\">\n  <CanvasRuler orientation=\"corner\" />\n  <CanvasRuler orientation=\"horizontal\" marks={marksH} band={{ start: 338, size: 180, startLabel: '258', endLabel: '438' }} />\n  <CanvasRuler orientation=\"vertical\" marks={marksV} band={{ start: 168, size: 44, startLabel: '108', endLabel: '152' }} />\n  <CanvasGuide kind=\"user\" orientation=\"vertical\" rect={{ left: 600, top: 20, bottom: 0 }} />\n  <FrameLabel kind=\"artboard\" name=\"Checkout / Desktop\" dimensions=\"960 × 600\" rect={{ left: 100, top: 46 }} />\n  {/* The artboard sheet is user content: a plain box with the artboard fill and shadow. */}\n  <div className=\"absolute rounded-xs bg-canvas-artboard shadow-artboard\" style={{ left: 100, top: 64, width: 560, height: 300 }} />\n  <CanvasSelection mode=\"hover\" objectRadius={14} rect={{ left: 128, top: 168, width: 210, height: 150 }} />\n  <CanvasSelection handles=\"all\" rotate label=\"180 × 44\" rect={{ left: 338, top: 168, width: 180, height: 44 }} />\n  <CanvasGuide kind=\"smart\" orientation=\"horizontal\" rect={{ left: 128, top: 168, width: 400 }} />\n  <CanvasGuide kind=\"snap\" rect={{ left: 338, top: 168 }} />\n  <CanvasGuide kind=\"snap\" rect={{ left: 128, top: 168 }} />\n  <CanvasGuide kind=\"measure\" orientation=\"horizontal\" rect={{ left: 518, top: 190, width: 142 }}>142</CanvasGuide>\n  <CanvasGuide kind=\"measure\" orientation=\"vertical\" rect={{ left: 428, top: 64, height: 104 }}>104</CanvasGuide>\n  <div className=\"absolute top-(--y) left-(--x) z-10\" style={at(452, 112)}>\n    <FloatingBar label=\"Selection actions\" size=\"sm\">\n      <Button variant=\"outline\" radius=\"full\" size=\"xs\" iconStart={<WandSparkles />} className=\"mr-2\">Ask agent</Button>\n      <FloatingBarSeparator />\n      <FloatingBarItem aria-label=\"Create component\" icon={<Component />} />\n      <FloatingBarItem aria-label=\"Auto layout\" icon={<LayoutPanelLeft />} />\n      <FloatingBarItem aria-label=\"More\" icon={<Ellipsis />} />\n    </FloatingBar>\n  </div>\n  <CanvasSelection mode=\"marquee\" rect={{ left: 700, top: 250, width: 120, height: 90 }} />\n  <CanvasSelection mode=\"draw\" label=\"150 × 96\" rect={{ left: 720, top: 84, width: 150, height: 96 }} />\n  <div className=\"absolute top-34 right-14 z-20\">\n    <NumberStepper variant=\"solid\" size=\"xs\" defaultValue={100} min={10} max={800} step={10} parse={parsePercent} formatValue={formatPercent} aria-label=\"Zoom\" decrementLabel=\"Zoom out\" incrementLabel=\"Zoom in\" />\n  </div>\n  <div className=\"pointer-events-none absolute inset-x-0 bottom-14 z-20 flex justify-center\">\n    <div className=\"flex h-control-md items-center gap-12 rounded-md bg-surface-raised px-10 text-small whitespace-nowrap text-text-secondary shadow-md\">\n      {[['⇧', 'constrain'], ['⌥', 'from center'], ['esc', 'cancel']].map(([key, label]) => (\n        <span key={key} className=\"inline-flex items-center gap-4\"><Kbd>{key}</Kbd>{label}</span>\n      ))}\n    </div>\n  </div>\n</div>"
         }
       ]
     },
@@ -8600,8 +8600,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ],
           "default": "md",
           "description": "Root corner radius by radius token. md (14) is the card default (FOUNDATION: cards use radius-md). Cards take no full corner."
@@ -14486,12 +14485,12 @@
         {
           "id": "select-and-combobox",
           "title": "Select and combobox",
-          "code": "const swatch = (color: string) => <span data-slot=\"combobox-swatch\" className=\"inline-flex size-icon-md shrink-0 rounded-full bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]\" style={{ '--swatch': `var(--cs-color-${color})` } as CSSProperties} />;\n\nconst resultsLabel = (n: number) => `${n} results`;\n\nconst tokens = [\n  { value: 'color/accent/solid', label: 'color/accent/solid', meta: 'color', leading: swatch('surface-inverse') },\n  { value: 'color/accent/soft', label: 'color/accent/soft', meta: 'color', leading: swatch('fill-selected') },\n  { value: 'color/accent/text', label: 'color/accent/text', meta: 'color', leading: swatch('text') },\n  { value: 'space/accent-gap', label: 'space/accent-gap', meta: 'dimension', leading: <Ruler /> },\n];\n\n<div className=\"grid w-full max-w-440 gap-16\">\n  <Field label=\"Role\">\n    <Select aria-label=\"Role\" defaultValue=\"editor\">\n      <SelectOption value=\"editor\">Editor</SelectOption>\n      <SelectOption value=\"viewer\">Viewer</SelectOption>\n      <SelectOption value=\"admin\">Admin</SelectOption>\n    </Select>\n  </Field>\n  <Field label=\"Country\">\n    <Select aria-label=\"Country\" placeholder=\"Select a country\">\n      <SelectOption value=\"kr\">South Korea</SelectOption>\n      <SelectOption value=\"us\">United States</SelectOption>\n    </Select>\n  </Field>\n  <Field label=\"Bind to token\" className=\"max-w-320\">\n    <ComboboxInPlace.Provider value><Combobox aria-label=\"Search tokens\" resultsLabel={resultsLabel} defaultInputValue=\"acc\" selected options={tokens} /></ComboboxInPlace.Provider>\n  </Field>\n</div>"
+          "code": "const swatch = (color: string) => <span data-slot=\"combobox-swatch\" className=\"inline-flex size-icon-md shrink-0 rounded-full bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]\" style={cssVars({ '--swatch': `var(--cs-color-${color})` })} />;\n\nconst resultsLabel = (n: number) => `${n} results`;\n\nconst tokens = [\n  { value: 'color/accent/solid', label: 'color/accent/solid', meta: 'color', leading: swatch('surface-inverse') },\n  { value: 'color/accent/soft', label: 'color/accent/soft', meta: 'color', leading: swatch('fill-selected') },\n  { value: 'color/accent/text', label: 'color/accent/text', meta: 'color', leading: swatch('text') },\n  { value: 'space/accent-gap', label: 'space/accent-gap', meta: 'dimension', leading: <Ruler /> },\n];\n\n<div className=\"grid w-full max-w-440 gap-16\">\n  <Field label=\"Role\">\n    <Select aria-label=\"Role\" defaultValue=\"editor\">\n      <SelectOption value=\"editor\">Editor</SelectOption>\n      <SelectOption value=\"viewer\">Viewer</SelectOption>\n      <SelectOption value=\"admin\">Admin</SelectOption>\n    </Select>\n  </Field>\n  <Field label=\"Country\">\n    <Select aria-label=\"Country\" placeholder=\"Select a country\">\n      <SelectOption value=\"kr\">South Korea</SelectOption>\n      <SelectOption value=\"us\">United States</SelectOption>\n    </Select>\n  </Field>\n  <Field label=\"Bind to token\" className=\"max-w-320\">\n    <ComboboxInPlace.Provider value><Combobox aria-label=\"Search tokens\" resultsLabel={resultsLabel} defaultInputValue=\"acc\" selected options={tokens} /></ComboboxInPlace.Provider>\n  </Field>\n</div>"
         },
         {
           "id": "font-picker-open",
           "title": "Font picker open",
-          "code": "const face = (family: string) => ({ '--face': family }) as CSSProperties;\n\nconst FONTS: Record<string, { css: string; meta: string; italic?: boolean }> = {\n  Newsreader: { css: 'Newsreader, serif', meta: 'Variable, opsz wght' },\n  Geist: { css: 'Geist, sans-serif', meta: 'Variable, wght' },\n  'Pretendard Variable': { css: \"'Pretendard Variable', sans-serif\", meta: 'Pretendard, 9 weights' },\n  'Tiempos Text': { css: 'Georgia, serif', meta: 'Previewing with Georgia', italic: true },\n};\n\nconst fonts: ComboboxOptionData[] = [\n  { value: 'Newsreader', label: 'Newsreader' },\n  { value: 'Geist', label: 'Geist', badge: <Badge radius=\"xs\">Project</Badge> },\n  { value: 'Pretendard Variable', label: 'Pretendard Variable' },\n  { value: 'Tiempos Text', label: 'Tiempos Text', badge: <Badge tone=\"warning\" icon={<TriangleAlert />}>Missing</Badge> },\n];\n\nconst fontRow = (o: ComboboxOptionData) => {\n  const f = FONTS[o.value];\n  return (\n    <span className=\"block min-w-0 py-6\">\n      <span data-italic={f?.italic || undefined} className=\"block truncate text-title font-normal text-text [font-family:var(--face)] data-[italic]:italic\" style={face(f?.css ?? '')}>{o.label}</span>\n      <span className=\"block text-caption text-text-tertiary\">{f?.meta}</span>\n    </span>\n  );\n};\n\nconst fontTrigger = (o: ComboboxOptionData | undefined, { mixed }: { mixed: boolean }) => {\n  const f = o ? FONTS[o.value] : undefined;\n  return (\n    <span className=\"flex min-w-0 items-center gap-8\">\n      <span aria-hidden=\"true\" data-italic={f?.italic || undefined} className=\"w-control-compact-sm shrink-0 text-center text-title-sm font-normal [font-family:var(--face)] data-[italic]:italic\" style={face(f?.css ?? '')}>Aa</span>\n      <span data-mixed={mixed || undefined} className=\"min-w-0 truncate text-body font-medium data-[mixed]:italic data-[mixed]:text-text-secondary\">{mixed ? 'Mixed' : o?.label}</span>\n    </span>\n  );\n};\n\nconst fontPicker = {\n  mode: 'popup', variant: 'soft', radius: 'md', 'aria-label': 'Font', triggerLabel: (f: string | undefined) => (f ? `Font: ${f}` : 'Font'),\n  searchLabel: 'Search fonts', placeholder: 'Search fonts', listLabel: 'Fonts', popupLabel: 'Font list', emptyMessage: 'No matching fonts',\n  options: fonts, renderOption: fontRow, triggerContent: fontTrigger,\n} as const;\n\n<ComboboxInPlace.Provider value><div className=\"w-popover-md\"><Combobox {...fontPicker} defaultOpen defaultValue=\"Newsreader\" /></div></ComboboxInPlace.Provider>"
+          "code": "const face = (family: string) => cssVars({ '--face': family });\n\nconst FONTS: Record<string, { css: string; meta: string; italic?: boolean }> = {\n  Newsreader: { css: 'Newsreader, serif', meta: 'Variable, opsz wght' },\n  Geist: { css: 'Geist, sans-serif', meta: 'Variable, wght' },\n  'Pretendard Variable': { css: \"'Pretendard Variable', sans-serif\", meta: 'Pretendard, 9 weights' },\n  'Tiempos Text': { css: 'Georgia, serif', meta: 'Previewing with Georgia', italic: true },\n};\n\nconst fonts: ComboboxOptionData[] = [\n  { value: 'Newsreader', label: 'Newsreader' },\n  { value: 'Geist', label: 'Geist', badge: <Badge radius=\"xs\">Project</Badge> },\n  { value: 'Pretendard Variable', label: 'Pretendard Variable' },\n  { value: 'Tiempos Text', label: 'Tiempos Text', badge: <Badge tone=\"warning\" icon={<TriangleAlert />}>Missing</Badge> },\n];\n\nconst fontRow = (o: ComboboxOptionData) => {\n  const f = FONTS[o.value];\n  return (\n    <span className=\"block min-w-0 py-6\">\n      <span data-italic={f?.italic || undefined} className=\"block truncate text-title font-normal text-text [font-family:var(--face)] data-[italic]:italic\" style={face(f?.css ?? '')}>{o.label}</span>\n      <span className=\"block text-caption text-text-tertiary\">{f?.meta}</span>\n    </span>\n  );\n};\n\nconst fontTrigger = (o: ComboboxOptionData | undefined, { mixed }: { mixed: boolean }) => {\n  const f = o ? FONTS[o.value] : undefined;\n  return (\n    <span className=\"flex min-w-0 items-center gap-8\">\n      <span aria-hidden=\"true\" data-italic={f?.italic || undefined} className=\"w-control-compact-sm shrink-0 text-center text-title-sm font-normal [font-family:var(--face)] data-[italic]:italic\" style={face(f?.css ?? '')}>Aa</span>\n      <span data-mixed={mixed || undefined} className=\"min-w-0 truncate text-body font-medium data-[mixed]:italic data-[mixed]:text-text-secondary\">{mixed ? 'Mixed' : o?.label}</span>\n    </span>\n  );\n};\n\nconst fontPicker = {\n  mode: 'popup', variant: 'soft', radius: 'md', 'aria-label': 'Font', triggerLabel: (f: string | undefined) => (f ? `Font: ${f}` : 'Font'),\n  searchLabel: 'Search fonts', placeholder: 'Search fonts', listLabel: 'Fonts', popupLabel: 'Font list', emptyMessage: 'No matching fonts',\n  options: fonts, renderOption: fontRow, triggerContent: fontTrigger,\n} as const;\n\n<ComboboxInPlace.Provider value><div className=\"w-popover-md\"><Combobox {...fontPicker} defaultOpen defaultValue=\"Newsreader\" /></div></ComboboxInPlace.Provider>"
         },
         {
           "id": "model-menu",
@@ -17145,11 +17144,12 @@
           "description": "Controlled value: ISO date (single) or { from, to } (range)."
         },
         "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "required": false,
           "description": "Common prop. Forwarded to the PickerTrigger. outline = today: the field look (translucent fill, border.default hairline). solid, soft and ghost as PickerTrigger defines them.",
           "values": [
             "solid",
+            "subtle",
             "soft",
             "outline",
             "ghost"
@@ -17278,11 +17278,12 @@
             "description": "Controlled value: ISO date (single) or { from, to } (range)."
           },
           "variant": {
-            "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+            "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
             "required": false,
             "description": "Common prop. Forwarded to the PickerTrigger. outline = today: the field look (translucent fill, border.default hairline). solid, soft and ghost as PickerTrigger defines them.",
             "values": [
               "solid",
+              "subtle",
               "soft",
               "outline",
               "ghost"
@@ -20316,12 +20317,13 @@
           ]
         },
         "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "ghost",
           "required": false,
           "description": "Common prop. ghost = today: text only. solid = tone solid fill with on text; soft = tone soft fill with tone text; outline = 1px tone border edge. The three tag variants add 4px inline padding and the marker and size take the label colour.",
           "values": [
             "solid",
+            "subtle",
             "soft",
             "outline",
             "ghost"
@@ -20401,12 +20403,13 @@
             ]
           },
           "variant": {
-            "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+            "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
             "default": "ghost",
             "required": false,
             "description": "Common prop. ghost = today: text only. solid = tone solid fill with on text; soft = tone soft fill with tone text; outline = 1px tone border edge. The three tag variants add 4px inline padding and the marker and size take the label colour.",
             "values": [
               "solid",
+              "subtle",
               "soft",
               "outline",
               "ghost"
@@ -20426,6 +20429,7 @@
         "variant": {
           "values": [
             "solid",
+            "subtle",
             "soft",
             "outline",
             "ghost"
@@ -20647,12 +20651,13 @@
           "description": "Controlled gradient. start and end are percentages of the preview box; stops are position 0–100 and a CSS color."
         },
         "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "outline",
           "required": false,
           "description": "Face of every inner field (see variants): the Input faces, the same for NumberField and Input.",
           "values": [
             "solid",
+            "subtle",
             "soft",
             "outline",
             "ghost"
@@ -20789,12 +20794,13 @@
             "description": "Controlled gradient. start and end are percentages of the preview box; stops are position 0–100 and a CSS color."
           },
           "variant": {
-            "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+            "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
             "default": "outline",
             "required": false,
             "description": "Face of every inner field (see variants): the Input faces, the same for NumberField and Input.",
             "values": [
               "solid",
+              "subtle",
               "soft",
               "outline",
               "ghost"
@@ -20860,11 +20866,12 @@
             "description": "GradientEditorStrip prop. Colour stops: position 0–100 (whole percent) and a CSS colour. The editor passes its stops (none while mixed)."
           },
           "variant": {
-            "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+            "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
             "required": false,
             "description": "Face of every inner field (see variants): the Input faces, the same for NumberField and Input.",
             "values": [
               "solid",
+              "subtle",
               "soft",
               "outline",
               "ghost"
@@ -20897,6 +20904,7 @@
         "barVariant": {
           "values": [
             "solid",
+            "subtle",
             "soft",
             "outline",
             "ghost"
@@ -22369,12 +22377,13 @@
           ]
         },
         "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "soft",
           "required": false,
           "description": "Emphasis of the bound selectors.",
           "values": [
             "solid",
+            "subtle",
             "soft",
             "outline",
             "ghost"
@@ -22427,12 +22436,13 @@
             ]
           },
           "variant": {
-            "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+            "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
             "default": "soft",
             "required": false,
             "description": "Emphasis of the bound selectors.",
             "values": [
               "solid",
+              "subtle",
               "soft",
               "outline",
               "ghost"
@@ -22580,6 +22590,7 @@
         "variant": {
           "values": [
             "solid",
+            "subtle",
             "soft",
             "outline",
             "ghost"
@@ -23142,12 +23153,13 @@
           "description": "Controlled selection: the ids of the selected layers. Every selected row shows the check; the last id is the primary selection (it reads text.primary; the others text.secondary)."
         },
         "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "soft",
           "required": false,
           "description": "Emphasis of the drop-inside row.",
           "values": [
             "solid",
+            "subtle",
             "soft",
             "outline",
             "ghost"
@@ -23280,12 +23292,13 @@
             "description": "Controlled selection: the ids of the selected layers. Every selected row shows the check; the last id is the primary selection (it reads text.primary; the others text.secondary)."
           },
           "variant": {
-            "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+            "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
             "default": "soft",
             "required": false,
             "description": "Emphasis of the drop-inside row.",
             "values": [
               "solid",
+              "subtle",
               "soft",
               "outline",
               "ghost"
@@ -23418,6 +23431,7 @@
         "variant": {
           "values": [
             "solid",
+            "subtle",
             "soft",
             "outline",
             "ghost"
@@ -23658,7 +23672,7 @@
         {
           "id": "layer-tree",
           "title": "Layer tree",
-          "code": "const noun = (names: string[]) => (names.length === 1 ? names[0]! : `${names.length} layers`);\n\nconst announce = (e: LayerTreeAnnouncement) => {\n  switch (e.type) {\n    case 'selected': return e.names.length === 1 ? `Selected ${e.names[0]}` : `${noun(e.names)} selected`;\n    case 'expanded': return `Expanded ${noun(e.names)}`;\n    case 'collapsed': return `Collapsed ${noun(e.names)}`;\n    case 'hid': return `Hid ${noun(e.names)}`;\n    case 'showed': return `Showed ${noun(e.names)}`;\n    case 'locked': return `Locked ${noun(e.names)}`;\n    case 'unlocked': return `Unlocked ${noun(e.names)}`;\n    case 'moved': return e.position === 'inside' ? `Moved ${noun(e.names)} into ${e.target}` : `Moved ${noun(e.names)} ${e.position} ${e.target}`;\n    case 'cancelled': return 'Move cancelled';\n  }\n};\n\nconst labels = {\n  announce,\n  visibilityLabel: (name: string, hidden: boolean) => `${hidden ? 'Show' : 'Hide'} ${name}`,\n  lockLabel: (name: string, locked: boolean) => `${locked ? 'Unlock' : 'Lock'} ${name}`,\n  stateLabels: { hidden: 'hidden', locked: 'locked', agent: 'edited by the agent' },\n};\n\nconst ghostAt = { '--ghost-x': '150px', '--ghost-y': '44px' } as CSSProperties;\n\n<>\n  <Input variant=\"soft\" size=\"xs\" prefix={<Search aria-hidden className=\"size-icon-sm\" />} placeholder=\"Filter layers\" aria-label=\"Filter layers\" />\n  <LayerTree {...labels} aria-label=\"Layers\" dragLabel=\"Badge\" dragIcon={<Component />} style={ghostAt}>\n    <LayerTreeItem itemId=\"frame\" depth={0} icon={<Frame />} label=\"Pricing / Desktop\" expandable open />\n    <LayerTreeItem itemId=\"cards\" depth={1} icon={<Rows3 />} label=\"Cards\" expandable open caption=\"auto, 12\" />\n    <LayerTreeItem itemId=\"starter\" depth={2} icon={<Square />} label=\"Starter\" expandable drop=\"before\" />\n    <LayerTreeItem itemId=\"pro\" depth={2} icon={<Square />} label=\"Pro\" expandable open drop=\"inside\" />\n    <LayerTreeItem itemId=\"button-primary\" depth={3} icon={<Component />} label=\"Button / Primary\" tag=\"Instance\" selected />\n    <LayerTreeItem itemId=\"price\" depth={3} icon={<Type />} label=\"Price\" selected secondary />\n    <LayerTreeItem itemId=\"team\" depth={2} icon={<Square />} label=\"Team\" expandable agent />\n    <LayerTreeItem itemId=\"background\" depth={1} icon={<Image />} label=\"Background photo\" invisible locked end={<><EyeOff /><Lock /></>} />\n  </LayerTree>\n</>"
+          "code": "const noun = (names: string[]) => (names.length === 1 ? names[0]! : `${names.length} layers`);\n\nconst announce = (e: LayerTreeAnnouncement) => {\n  switch (e.type) {\n    case 'selected': return e.names.length === 1 ? `Selected ${e.names[0]}` : `${noun(e.names)} selected`;\n    case 'expanded': return `Expanded ${noun(e.names)}`;\n    case 'collapsed': return `Collapsed ${noun(e.names)}`;\n    case 'hid': return `Hid ${noun(e.names)}`;\n    case 'showed': return `Showed ${noun(e.names)}`;\n    case 'locked': return `Locked ${noun(e.names)}`;\n    case 'unlocked': return `Unlocked ${noun(e.names)}`;\n    case 'moved': return e.position === 'inside' ? `Moved ${noun(e.names)} into ${e.target}` : `Moved ${noun(e.names)} ${e.position} ${e.target}`;\n    case 'cancelled': return 'Move cancelled';\n  }\n};\n\nconst labels = {\n  announce,\n  visibilityLabel: (name: string, hidden: boolean) => `${hidden ? 'Show' : 'Hide'} ${name}`,\n  lockLabel: (name: string, locked: boolean) => `${locked ? 'Unlock' : 'Lock'} ${name}`,\n  stateLabels: { hidden: 'hidden', locked: 'locked', agent: 'edited by the agent' },\n};\n\nconst ghostAt = cssVars({ '--ghost-x': '150px', '--ghost-y': '44px' });\n\n<>\n  <Input variant=\"soft\" size=\"xs\" prefix={<Search aria-hidden className=\"size-icon-sm\" />} placeholder=\"Filter layers\" aria-label=\"Filter layers\" />\n  <LayerTree {...labels} aria-label=\"Layers\" dragLabel=\"Badge\" dragIcon={<Component />} style={ghostAt}>\n    <LayerTreeItem itemId=\"frame\" depth={0} icon={<Frame />} label=\"Pricing / Desktop\" expandable open />\n    <LayerTreeItem itemId=\"cards\" depth={1} icon={<Rows3 />} label=\"Cards\" expandable open caption=\"auto, 12\" />\n    <LayerTreeItem itemId=\"starter\" depth={2} icon={<Square />} label=\"Starter\" expandable drop=\"before\" />\n    <LayerTreeItem itemId=\"pro\" depth={2} icon={<Square />} label=\"Pro\" expandable open drop=\"inside\" />\n    <LayerTreeItem itemId=\"button-primary\" depth={3} icon={<Component />} label=\"Button / Primary\" tag=\"Instance\" selected />\n    <LayerTreeItem itemId=\"price\" depth={3} icon={<Type />} label=\"Price\" selected secondary />\n    <LayerTreeItem itemId=\"team\" depth={2} icon={<Square />} label=\"Team\" expandable agent />\n    <LayerTreeItem itemId=\"background\" depth={1} icon={<Image />} label=\"Background photo\" invisible locked end={<><EyeOff /><Lock /></>} />\n  </LayerTree>\n</>"
         },
         {
           "id": "layers",
@@ -28627,12 +28641,13 @@
           "description": "Controlled current page, 1-based."
         },
         "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "ghost",
           "required": false,
           "description": "Button emphasis (Pagination passes it to every button). ghost (default) = no fill until hover; soft = neutral.track; outline = a 1px border; solid = ink. The current page keeps the thumb; disabled drops to bare disabled text.",
           "values": [
             "solid",
+            "subtle",
             "soft",
             "outline",
             "ghost"
@@ -28706,12 +28721,13 @@
             "description": "Controlled current page, 1-based."
           },
           "variant": {
-            "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+            "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
             "default": "ghost",
             "required": false,
             "description": "Button emphasis (Pagination passes it to every button). ghost (default) = no fill until hover; soft = neutral.track; outline = a 1px border; solid = ink. The current page keeps the thumb; disabled drops to bare disabled text.",
             "values": [
               "solid",
+              "subtle",
               "soft",
               "outline",
               "ghost"
@@ -28723,6 +28739,7 @@
         "variant": {
           "values": [
             "solid",
+            "subtle",
             "soft",
             "outline",
             "ghost"
@@ -29224,8 +29241,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ],
           "default": "none",
           "description": "Corner radius of the row panel by radius token. Default none (a bare row)."
@@ -29496,12 +29512,13 @@
           "description": "Slot after the value: any icon, a quiet detail, or both. There is no built-in chevron; pass <PickerTriggerChevron kind=\"select | dropdown\" /> for the usual chevron."
         },
         "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost' | 'bare'",
+          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'bare'",
           "default": "outline",
           "required": false,
           "description": "bare = no face or edge of its own (Select and Combobox bring the field look of Input). Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
           "values": [
             "solid",
+            "subtle",
             "soft",
             "outline",
             "ghost",
@@ -29570,12 +29587,13 @@
             "description": "Slot after the value: any icon, a quiet detail, or both. There is no built-in chevron; pass <PickerTriggerChevron kind=\"select | dropdown\" /> for the usual chevron."
           },
           "variant": {
-            "type": "'solid' | 'soft' | 'outline' | 'ghost' | 'bare'",
+            "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'bare'",
             "default": "outline",
             "required": false,
             "description": "bare = no face or edge of its own (Select and Combobox bring the field look of Input). Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance (was InspectorSelect): neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
             "values": [
               "solid",
+              "subtle",
               "soft",
               "outline",
               "ghost",
@@ -29601,6 +29619,7 @@
           "values": [
             "solid",
             "outline",
+            "subtle",
             "soft",
             "ghost",
             "bare"
@@ -31814,8 +31833,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ],
           "default": "none",
           "description": "Corner radius of the root by radius token (the section, or the bare list root; rows keep their own md radius). Default none."
@@ -32681,8 +32699,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ],
           "default": "sm",
           "description": "Row radius; unset keeps md."
@@ -36809,7 +36826,6 @@
         },
         "radius": {
           "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-          "default": "xs",
           "required": false,
           "description": "Track corner (bars: the button corner). xs (the default) keeps the own corner; another value sets it.",
           "values": [
@@ -37008,7 +37024,6 @@
           },
           "radius": {
             "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-            "default": "xs",
             "required": false,
             "description": "Track corner (bars: the button corner). xs (the default) keeps the own corner; another value sets it.",
             "values": [
@@ -37127,7 +37142,7 @@
             "lg",
             "xl"
           ],
-          "default": "xs",
+          "default": "none",
           "description": "Track corner (the bars button corner for bars). xs (the default) keeps the own corner (xs bar, sm gradient / alpha, lg at lg, none ruler, md bars); another value sets it."
         },
         "level": {
@@ -37762,8 +37777,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ],
           "default": "sm",
           "description": "Row radius; unset keeps md."
@@ -38702,8 +38716,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ],
           "default": "none",
           "description": "Container corner; none is the own (no container)."
@@ -41099,8 +41112,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ],
           "default": "none",
           "description": "Container corner; none is the own (no container)."
@@ -41824,8 +41836,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ],
           "default": "md",
           "description": "Card corner; 2xl is the own radius."
@@ -43354,7 +43365,7 @@
         },
         "radius": {
           "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-          "default": "xl",
+          "default": "md",
           "required": false,
           "description": "Track corner by radius token.",
           "values": [
@@ -43440,7 +43451,7 @@
           },
           "radius": {
             "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-            "default": "xl",
+            "default": "md",
             "required": false,
             "description": "Track corner by radius token.",
             "values": [
@@ -43542,7 +43553,7 @@
             "lg",
             "xl"
           ],
-          "default": "xl",
+          "default": "md",
           "description": "Track corner; xl is the own radius (the items keep md, track minus padding)."
         }
       },

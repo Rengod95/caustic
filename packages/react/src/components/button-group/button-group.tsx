@@ -1,7 +1,7 @@
 'use client';
 import { Children, cloneElement, createContext, isValidElement, useContext, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Size, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { buttonGroupSeparatorVariants, buttonGroupVariants } from './button-group.variants.ts';
@@ -17,7 +17,7 @@ export interface ButtonGroupProps extends ComponentProps<'div'> {
   /** The track: soft (default, the neutral track), solid (an opaque surface), outline (a 1px border) or ghost (no track). */
   variant?: Exclude<Variant, 'subtle'> | undefined;
   /** Corner of the track. Unset keeps md. */
-  radius?: Radius | undefined;
+  radius?: BlockRadius | undefined;
   /** Steps the items that set no size of their own, and the separator. Unset keeps md. */
   size?: GroupSize | undefined;
   /** Names the group (aria-label), e.g. "Align". */

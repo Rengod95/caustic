@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps, CSSProperties, PointerEvent, ReactNode } from 'react';
+import type { ComponentProps, PointerEvent, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { overlayRectStyle, type OverlayRect } from '../../lib/overlay-rect.ts';
@@ -7,6 +7,7 @@ import {
   canvasSelectionHandlePosition, canvasSelectionHandleVariants, canvasSelectionLabelVariants, canvasSelectionRotateVariants, canvasSelectionVariants,
   type CanvasSelectionHandle,
 } from './canvas-selection.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 export type CanvasSelectionHandleName = CanvasSelectionHandle | 'rotate';
 export type CanvasSelectionMode = 'select' | 'hover' | 'marquee' | 'draw';
@@ -55,7 +56,7 @@ export function CanvasSelection({
   const shown = select ? (handles === 'all' ? ALL : handles === 'corners' ? CORNERS : []) : [];
   const px = objectRadius ?? (typeof radius === 'number' ? radius : undefined);
   const token = typeof radius === 'string' ? radius : undefined;
-  const vars = px !== undefined ? ({ '--obj-r': `${px}px` } as CSSProperties) : undefined;
+  const vars = px !== undefined ? cssVars({ '--obj-r': `${px}px` }) : undefined;
   // The dragged rectangles are tinted by default (soft); the selection and hover ring are the line only (outline).
   const look = variant ?? (mode === 'marquee' || mode === 'draw' ? 'soft' : 'outline');
   return (

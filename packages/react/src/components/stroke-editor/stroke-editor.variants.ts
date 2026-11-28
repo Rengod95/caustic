@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radiusClass } from '../../lib/common-props.ts';
+import { blockRadiusClass } from '../../lib/common-props.ts';
 
 // --stroke-ink is the ink of the dash preview and the side-width box (text tertiary).
 // variant is the section container: ghost = none (the specimen, the inspector panel draws it); soft = neutral.well fill;
@@ -16,7 +16,7 @@ export const strokeEditorVariants = cva('flex min-w-0 flex-col gap-12 font-ui [-
       solid: 'bg-surface-raised p-12',
     },
     size: { xs: 'gap-8', sm: 'gap-10', md: '', lg: 'gap-16' },
-    radius: radiusClass,
+    radius: blockRadiusClass,
   },
   defaultVariants: { variant: 'ghost', size: 'md', radius: 'none' },
 });

@@ -1,11 +1,12 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 // Common props (lib/common-props.ts); each axis' default is the avatar's own look and adds no class:
 //   variant / tone  solid with tone neutral = the identity colour (own: color picks the hue). Any other tone, or the soft /
 //                   outline / ghost variants, replace the identity fill: solid = tone solid with on initials, soft = tone soft,
 //                   outline = a 1px tone border on no fill, ghost = the initials alone in the tone text.
-//   radius   full (the circle, own), md (a rounded square) or none (a square).
-export const avatarVariants = cva('relative inline-grid shrink-0 select-none place-items-center rounded-full font-ui', {
+//   radius   full (the circle, the default), a token for a rounded square, none for a square.
+export const avatarVariants = cva('relative inline-grid shrink-0 select-none place-items-center font-ui', {
   variants: {
     kind: { person: '', agent: 'bg-surface' },
     // Identity family: each hue's solid 9 per mode with its own on colour for the initials.
@@ -19,7 +20,7 @@ export const avatarVariants = cva('relative inline-grid shrink-0 select-none pla
     size: { xs: 'size-avatar-xs text-caption font-semibold', sm: 'size-avatar-sm text-caption font-semibold', md: 'size-avatar-md text-small font-medium', lg: 'size-avatar-lg text-body font-medium' },
     variant: { solid: '', soft: '', outline: '', ghost: '' },
     tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
-    radius: { full: '', md: 'rounded-md', none: 'rounded-none' },
+    radius: radiusClass,
   },
   compoundVariants: [
     // The agent kind keeps surface.base over the identity colour (color sorts after kind).

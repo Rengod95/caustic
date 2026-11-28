@@ -7,8 +7,8 @@ import type { Radius, Variant } from '../../lib/common-props.ts';
 import { pickerTriggerVariants, type PickerTriggerSize } from './picker-trigger.variants.ts';
 
 export interface PickerTriggerProps extends Omit<ComponentProps<'button'>, 'placeholder'> {
-  /** outline (default) and solid: the field face with an edge; soft: the sunken well of an inspector row; ghost: no face until hover; bare: no face or edge (Select brings the field look). */
-  variant?: Exclude<Variant, 'subtle'> | 'bare';
+  /** outline (default) and solid: the field face with an edge; soft: the sunken well of an inspector row; subtle: soft with a border edge; ghost: no face until hover; bare: no face or edge (Select brings the field look). */
+  variant?: Variant | 'bare';
   /** Corner radius. Unset keeps the field corner (md). */
   radius?: Radius;
   /** Field height: xs 32, sm 36, md 40 (default), lg 44. */

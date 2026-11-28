@@ -2,7 +2,7 @@
 import { ChevronDown, ChevronLeft, ChevronRight } from '../../icons/index.ts';
 import { useEffect, useId, useRef, useState, type ComponentProps, type KeyboardEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Shadow, Size, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow, Size, Variant } from '../../lib/common-props.ts';
 import {
   addDays, addMonths, daysInMonth, firstOfMonth, formatLongDate, formatMonthTitle, lastOfMonth, monthOf, normalizeRange,
   shiftMonth, todayIso, weekday, weekdayNames, type DateRange, type DateValue,
@@ -23,7 +23,7 @@ export interface CalendarProps extends Omit<ComponentProps<'div'>, 'defaultValue
   /** The panel: solid (default) = thick glass; soft = the muted fill; outline = a 1px border; ghost = no panel (inline in a host surface). */
   variant?: Exclude<Variant, 'subtle'> | undefined;
   /** Corner of the panel. Unset keeps md. */
-  radius?: Radius | undefined;
+  radius?: BlockRadius | undefined;
   /** Elevation of the panel. Unset keeps lg. */
   shadow?: Shadow | undefined;
   /** Day cell size: xs 28, sm 32, md 36 (default), lg 40. */

@@ -1,6 +1,6 @@
 'use client';
 import * as T from '@radix-ui/react-tabs';
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Radius, Gap } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -8,6 +8,7 @@ import { useIndicator } from '../../hooks/use-indicator.ts';
 import {
   tabsCountVariants, tabsIndicatorVariants, tabsListVariants, tabsThumbVariants, tabsTriggerVariants, tabsRootClass, type TabsSize, type TabsVariant,
 } from './tabs.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 interface Ctx { disabled: boolean; gap?: Gap | undefined; variant?: TabsVariant | undefined; radius?: Radius | undefined; size?: TabsSize | undefined; value?: string | undefined }
 const TabsCtx = createContext<Ctx>({ disabled: false });
@@ -79,7 +80,7 @@ export function TabsList({ className, children, ...props }: ComponentProps<typeo
           aria-hidden
           onTransitionEnd={e => { if (e.target === e.currentTarget && e.propertyName === 'translate') setMoves(0); }}
           className={tabsThumbVariants({ look: variant })}
-          style={{ '--thumb-x': `${box.x}px`, '--thumb-y': `${box.y}px`, '--thumb-w': `${box.w}px`, '--thumb-h': `${box.h}px`, '--thumb-r': box.r } as CSSProperties}
+          style={cssVars({ '--thumb-x': `${box.x}px`, '--thumb-y': `${box.y}px`, '--thumb-w': `${box.w}px`, '--thumb-h': `${box.h}px`, '--thumb-r': box.r })}
         />
       )}
       {children}

@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { radiusClass } from '../../lib/common-props.ts';
+import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 
 export const paginationVariants = cva('flex flex-wrap items-center gap-4 font-ui');
 
@@ -7,7 +7,7 @@ export const paginationVariants = cva('flex flex-wrap items-center gap-4 font-ui
  * Prev, Next and page-number buttons share one flat control look. The current page is the segment thumb (PROPOSAL §4 B2):
  * the raised control fill and the control edge, control-raised-hover under the pointer; focus keeps the edge. Disabled is colour.
  * Common props (Pagination passes them to every button), unset = today:
- *   variant ghost (default) no fill until hover; soft neutral.track; outline a 1px border; solid ink.
+ *   variant ghost (default) no fill until hover; soft neutral.track; subtle soft plus a 1px border edge; outline a 1px border; solid ink.
  *   The current page keeps the
  *   thumb in every variant: its aria-current rules are (0,2,0) and win. size: xs 22, sm 24, md 28, lg 36.
  */
@@ -25,6 +25,7 @@ export const paginationButton = cva([
       // Hover stays inside each emphasis: neutral.hover on ghost, outline and the neutral track; a filled hue steps its own slot.
     variant: {
       solid: 'bg-surface-inverse text-text-inverse hover:bg-surface-inverse hover:text-text-inverse',
+      subtle: `bg-fill-pressed hover:bg-fill-hover ${subtleEdgeClass.neutral}`,
       soft: 'bg-fill-pressed hover:bg-fill-hover',
       outline: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:bg-fill-hover',
       ghost: 'hover:bg-fill-hover',

@@ -1,8 +1,9 @@
 'use client';
-import type { ComponentProps, CSSProperties } from 'react';
+import type { ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { canvasRulerBandLabelVariants, canvasRulerBandVariants, canvasRulerMarkVariants, canvasRulerVariants } from './canvas-ruler.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 export interface CanvasRulerProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** Which strip: the top ruler, the left ruler or the corner block between them. */
@@ -30,7 +31,7 @@ export function CanvasRuler({ orientation = 'horizontal', marks, band, variant, 
     <div aria-hidden data-slot="canvas-ruler" data-orientation={o} className={cn(canvasRulerVariants({ orientation: o, radius, size }), className)} {...props}>
       {strip &&
         marks?.map(m => (
-          <span key={m.at} data-slot="canvas-ruler-mark" className={canvasRulerMarkVariants({ orientation: o })} style={{ '--at': `${m.at}px` } as CSSProperties}>
+          <span key={m.at} data-slot="canvas-ruler-mark" className={canvasRulerMarkVariants({ orientation: o })} style={cssVars({ '--at': `${m.at}px` })}>
             {m.label}
           </span>
         ))}
@@ -38,7 +39,7 @@ export function CanvasRuler({ orientation = 'horizontal', marks, band, variant, 
         <span
           data-slot="canvas-ruler-band"
           className={cn(canvasRulerBandVariants({ orientation: o, variant }))}
-          style={{ '--at': `${band.start}px`, '--size': `${band.size}px` } as CSSProperties}
+          style={cssVars({ '--at': `${band.start}px`, '--size': `${band.size}px` })}
         >
           {band.startLabel != null && <span data-slot="canvas-ruler-band-label" data-edge="start" className={canvasRulerBandLabelVariants({ orientation: o, edge: 'start' })}>{band.startLabel}</span>}
           {band.endLabel != null && <span data-slot="canvas-ruler-band-label" data-edge="end" className={canvasRulerBandLabelVariants({ orientation: o, edge: 'end' })}>{band.endLabel}</span>}

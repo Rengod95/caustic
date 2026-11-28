@@ -32,9 +32,9 @@ material). When this file and the CLI disagree, the CLI wins.
 | Charts | `bg-chart-1` … `bg-chart-6` (also `fill-` / `stroke-`) | series colours for charts you draw yourself |
 | Type | `font-ui`, `font-voice`, `font-mono`; `text-ui`, `text-ui-sm`, `text-ui-strong`, `text-body`, `text-title-1`…`4`, `text-display`, `text-mono`, `text-voice` | `text-*` sets size, line height and tracking together |
 | Space | `p-*`, `gap-*`, `m-*` on the 4px scale (`1` = 4px; half steps such as `1.5`, `2.5`) | container insets: `px-inset-regular-x` `py-inset-regular-y`, `px-inset-compact-x` `py-inset-compact-y` |
-| Size | `h-control-{2xs…xl}`, `h-field-{sm,md,lg}`, `size-icon-{xs…xl}` | match the control scale rather than fixed heights |
-| Radius | `rounded-{xs,sm,md,lg,xl,2xl,3xl,4xl,5xl,full}` | inner radius = outer radius − inset; never larger inside smaller |
-| Elevation | `shadow-1` … `shadow-5` | floating things only (below) |
+| Size | `h-control-{xs…2xl}`, `h-field-{sm,md,lg}`, `size-icon-{xs…xl}` | match the control scale rather than fixed heights |
+| Radius | `rounded-{xs,sm,md,lg,xl,full}` (`rounded-none` for square) | inner radius = outer radius − inset; never larger inside smaller |
+| Elevation | `shadow-{sm,md,lg}` (`shadow-none` removes it) | floating things only (below) |
 | Motion | `duration-{quick,swift,base,gentle,slow}`, `ease-{standard,out,in-out,drawer}`, springs `ease-{snappy,spring,bounce} duration-{snappy,spring,bounce}` | see Motion below |
 
 Three voices: `font-ui` for interface and people, `font-voice` (a serif) for agent prose, `font-mono` for machine
@@ -84,6 +84,8 @@ Durations are named. A number (`duration-200`, `delay-150`) hard-codes a time an
 - **Presets.**
   - `transition-control`: the one transition list for interactive controls (colour, fill, border, shadow, opacity,
     scale, translate at `quick` and `out`). Use it instead of `transition-all` or a hand-written list.
+  - `transition-thumb`: the transition list for a switch thumb (translate and width on the snappy spring, background
+    colour at `quick`).
   - `press` and `press-sm` (scale 0.98 on `:active`). Hover never moves or scales a control: change its colour or
     shadow instead.
   - `animate-enter` and `animate-exit`, with `enter-scale` (from 0.96) and `enter-from-side` (reads `data-side`),

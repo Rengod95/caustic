@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { blockRadiusClass } from '../../lib/common-props.ts';
 
 // Common props. variant is the track:
 //   solid   neutral.track bar with the tone solid range (the default)
@@ -7,8 +8,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 //   ghost   no bar, the range alone
 //   gradient / alpha / ruler  the slider's own tracks (user paint, checkerboard, ticks), unchanged
 // tone colours the range, and the ruler line and knob (neutral, the ink, by default). The thumb stays the control thumb.
-// radius: xs (the default) keeps the track's own corner (xs bar, sm gradient / alpha, lg at lg, none ruler); another
-// value sets it. The track is not floating, so it has no shadow axis. size steps the root, bar (2, 4, 4 and 6 px) and thumb (xs is new).
+// radius: unset keeps the track's own corner (xs bar, sm gradient / alpha, md at lg, none ruler); a value sets that token. The track is not floating, so it has no shadow axis. size steps the root, bar (2, 4, 4 and 6 px) and thumb (xs is new).
 // label + field make the inspector row (label
 // column, the slider as `control`, a synced NumberField); levels make the discrete track (header, marks, end captions);
 // dots and bars are the two compact discrete forms. Those forms reuse the track and range below; the classes for their
@@ -60,9 +60,7 @@ export const sliderTrack = cva('relative grow', {
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     size: { xs: '', sm: '', md: '', lg: '' },
     // After variant and size, so an explicit radius wins over the track's own corner.
-    radius: {
-      none: 'rounded-none', xs: '', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md',
-    },
+    radius: blockRadiusClass,
   },
   compoundVariants: [
     { variant: ['gradient', 'alpha'], size: 'lg', className: 'h-18 rounded-md' },
@@ -80,7 +78,7 @@ export const sliderTrack = cva('relative grow', {
     { variant: 'outline', tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },
     { variant: 'outline', tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]' },
   ],
-  defaultVariants: { variant: 'solid', tone: 'neutral', size: 'md', radius: 'xs' },
+  defaultVariants: { variant: 'solid', tone: 'neutral', size: 'md' },
 });
 
 /** The amount from the start to the thumb (solid, soft, outline, ghost): the tone solid; disabled.text when disabled. */
@@ -251,7 +249,7 @@ export const sliderStepVariants = cva(
   },
 );
 
-/** Bars: a compact trigger button (the caller opens its menu). radius xs keeps its own md corner; shadow is its elevation. */
+/** Bars: a compact trigger button (the caller opens its menu). radius unset keeps its own sm corner; shadow is its elevation. */
 export const sliderBarsVariants = cva(
   [
     'group inline-flex h-control-inline items-center gap-6 rounded-sm px-8 text-small font-medium text-text-secondary outline-none',
@@ -259,11 +257,8 @@ export const sliderBarsVariants = cva(
   ],
   {
     variants: {
-      radius: {
-        none: 'rounded-none', xs: '', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md',
-      },
+      radius: blockRadiusClass,
     },
-    defaultVariants: { radius: 'xs' },
   },
 );
 

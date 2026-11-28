@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radiusClass } from '../../lib/common-props.ts';
+import { blockRadiusClass } from '../../lib/common-props.ts';
 
 // Rest is the neutral well; disabled is a colour (disabled fill and edge, marks in disabled slots), not opacity.
 // Common props this pad supports (lib/common-props.ts): variant and radius style the well, size sets the pad box.
@@ -17,7 +17,7 @@ export const alignmentPadVariants = cva(
         outline: 'bg-transparent inset-ring inset-ring-border',
         ghost: 'bg-transparent',
       },
-      radius: radiusClass,
+      radius: blockRadiusClass,
       size: { xs: 'size-48 gap-px p-4', sm: 'size-64 gap-2 p-4', md: 'size-72 gap-2 p-6', lg: 'size-pad-box gap-2 p-6' },
     },
     defaultVariants: { variant: 'soft', radius: 'md', size: 'lg' },

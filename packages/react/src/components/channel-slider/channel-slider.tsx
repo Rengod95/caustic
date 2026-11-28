@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps, CSSProperties, ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Size, Variant } from '../../lib/common-props.ts';
 import { clamp, parseHex, rgbToHex, type Rgb } from '../../lib/color-math.ts';
@@ -11,6 +11,7 @@ import { Slider } from '../slider/slider.tsx';
 import {
   channelSliderChannelVariants, channelSliderReadoutVariants, channelSliderVariants, channelSliderWellVariants,
 } from './channel-slider.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 export interface OklchValue { l: number; c: number; h: number }
 /** The rows the editor shows: OKLCH channels, HSL channels, or one hex field. The value is OKLCH in every space. */
@@ -103,7 +104,7 @@ export function ChannelSlider({
   const hex = rgbToHex(rgb);
   const hexField = useHexInput({ value: hex, disabled, onValueChange: h => { const p = parseHex(h); if (p) setV(rgbToOklch(p)); } });
   const x = rgbToHsl(rgb);
-  const vars = { '--c': swatch } as CSSProperties;
+  const vars = cssVars({ '--c': swatch });
   // The readout names each channel (tertiary letter, primary value): values to read, not a CSS string.
   const readout: [string, string][] = mode === 'hsl'
     ? [['H', `${Math.round(x.h)}°`], ['S', `${Math.round(x.s)}%`], ['L', `${Math.round(x.l)}%`]]

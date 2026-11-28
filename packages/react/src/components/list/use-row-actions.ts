@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from 'react';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 /** One row action: a tray button (swipe) or an icon button in the hover tools. */
 export interface ListRowAction {
@@ -126,7 +127,7 @@ export function useRowActions({ mode = 'hover', actions = [], onAction, open, de
     trayProps: { controller: state },
     rowProps: { ref: rowRef, onKeyDown, 'data-actions': mode },
     bodyProps: {
-      ref: bodyRef, tabIndex: swipe ? -1 : undefined, style: swipe ? ({ '--row-x': `${x}px` } as CSSProperties) : undefined,
+      ref: bodyRef, tabIndex: swipe ? -1 : undefined, style: swipe ? cssVars({ '--row-x': `${x}px` }) : undefined,
       'data-state': isOpen ? 'open' : 'closed', 'data-dragging': dragX != null || undefined,
       onPointerDown: down, onPointerMove: move, onPointerUp: up, onPointerCancel: cancel,
     },

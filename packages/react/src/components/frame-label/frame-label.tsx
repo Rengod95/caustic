@@ -15,8 +15,8 @@ export interface FrameLabelProps extends Omit<ComponentProps<'div'>, 'children'>
   dimensions?: string | undefined;
   /** Type step of the label (xs | sm | md | lg; md is the canvas label). */
   size?: Exclude<Size, 'xl'> | undefined;
-  /** ghost (default) = text only; solid, soft and outline turn the label into a tag. */
-  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** ghost (default) = text only; solid, subtle, soft and outline turn the label into a tag. */
+  variant?: Variant | undefined;
   /** Corner radius of the label tag; unset = none. */
   radius?: Radius | undefined;
   /** Padding of the label box (visible on the tag variants): none 0, xs 4/2, sm 6/3, md 8/4, lg 12/6 px (inline/block). Unset keeps the own padding. */

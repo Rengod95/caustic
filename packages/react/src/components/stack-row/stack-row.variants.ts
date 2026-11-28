@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radiusClass, shadowFlatClass } from '../../lib/common-props.ts';
+import { blockRadiusClass, shadowFlatClass } from '../../lib/common-props.ts';
 
 // Common props (owner 2026-10-26). variant is the row emphasis: ghost = no fill until hover (today); soft = the muted
 // row; outline = a 1px border edge; solid = a raised control row with the control edge. radius / shadow shape the row
@@ -15,7 +15,7 @@ export const stackRowVariants = cva(
         outline: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:bg-fill-hover',
         ghost: 'hover:bg-fill-hover',
       },
-      radius: radiusClass,
+      radius: blockRadiusClass,
       shadow: shadowFlatClass,
       size: { xs: 'h-control-lg', sm: 'h-field-compact-sm', md: 'h-field-compact-md', lg: 'h-field-compact-lg' },
       // A row that acts as one target (it has an onClick, and is not disabled or readOnly) presses like a control.

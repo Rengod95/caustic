@@ -1,6 +1,6 @@
 'use client';
 import * as G from '@radix-ui/react-toggle-group';
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
@@ -8,6 +8,7 @@ import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useIndicator } from '../../hooks/use-indicator.ts';
 import { Tooltip } from '../tooltip/tooltip.tsx';
 import { toggleGroupItem, toggleGroupThumb, toggleGroupVariants } from './toggle-group.variants.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 
 /** The track variants: the 2.0 emphasis values the track draws (subtle is not a track). */
 type ToggleVariant = Exclude<Variant, 'subtle'>;
@@ -81,7 +82,7 @@ export function ToggleGroup({
       aria-hidden
       onTransitionEnd={e => { if (e.target === e.currentTarget && e.propertyName === 'translate') setMoves(0); }}
       className={toggleGroupThumb()}
-      style={{ '--thumb-x': `${box.x}px`, '--thumb-y': `${box.y}px`, '--thumb-w': `${box.w}px`, '--thumb-h': `${box.h}px`, '--thumb-r': box.r } as CSSProperties}
+      style={cssVars({ '--thumb-x': `${box.x}px`, '--thumb-y': `${box.y}px`, '--thumb-w': `${box.w}px`, '--thumb-h': `${box.h}px`, '--thumb-r': box.r })}
     />
   );
   const items = <ItemCtx.Provider value={{ size, current }}>{thumb}{children}</ItemCtx.Provider>;
