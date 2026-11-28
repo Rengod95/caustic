@@ -6,8 +6,8 @@ const theme = <Badge token size="md" swatch="var(--cs-accent-6)">Lagoon</Badge>;
 
 export default defineFixture({
   id: 'list-description',
-  render: raw => {
-    const { code, copyValue, onCopy, term: _term, ...rest } = raw as ListDescriptionProps & Partial<Pick<ListDescriptionRowProps, 'code' | 'copyValue' | 'onCopy' | 'term'>>;
+  render: (raw: ListDescriptionProps & Partial<Pick<ListDescriptionRowProps, 'code' | 'copyValue' | 'onCopy' | 'term'>>) => {
+    const { code, copyValue, onCopy, term: _term, ...rest } = raw;
     return (
       <ListDescription {...rest}>
         <ListDescriptionRow term="Workspace ID" code={code} copyValue={copyValue ?? 'ws_8f2a91c4'} onCopy={onCopy}>ws_8f2a91c4</ListDescriptionRow>

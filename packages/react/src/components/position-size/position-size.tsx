@@ -108,6 +108,8 @@ const EMPTY: Geometry = { x: null, y: null, width: null, height: null, rotation:
 const flagged = (flags: boolean | PositionSizeFieldFlags | undefined, field: PositionSizeField) => flags === true || (typeof flags === 'object' && flags[field] === true);
 /** Attributes of a toggle or button whose field is being written elsewhere. */
 const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } as const;
+const allSizingModes: readonly SizingMode[] = ['fixed', 'hug', 'fill'];
+const isSizingMode = (v: string): v is SizingMode => allSizingModes.some(mode => mode === v);
 
 /** Geometry block of the inspector: X Y and rotation, W H with sizing modes and aspect lock, then flips and constraints. */
 export function PositionSize({
@@ -192,7 +194,7 @@ export function PositionSize({
     const isMixed = m === null || flagged(mixed, key);
     const sizing = axis === 'width' ? labels.widthSizing : labels.heightSizing;
     const allowed = sizingModes?.[axis] ?? ['fixed', 'hug', 'fill'];
-    const options = (['fixed', 'hug', 'fill'] as SizingMode[]).filter(x => x === m || allowed.includes(x));
+    const options = allSizingModes.filter(x => x === m || allowed.includes(x));
     const isReadOnly = flagged(readOnly, key);
     return (
       <Select
@@ -202,7 +204,7 @@ export function PositionSize({
         value={isMixed || m === null ? '' : m}
         placeholder={labels.mixed}
         disabled={flagged(disabled, key) || options.length < 2}
-        onValueChange={next => { if (!isReadOnly) contract.commit(key, { field: key, value: next as SizingMode }, () => onModeChange?.({ axis, mode: next as SizingMode })); }}
+        onValueChange={next => { if (!isReadOnly && isSizingMode(next)) contract.commit(key, { field: key, value: next }, () => onModeChange?.({ axis, mode: next })); }}
         {...contract.attrs(key)}
         {...(isReadOnly ? busy : {})}
       >

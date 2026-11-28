@@ -17,6 +17,9 @@ const POSITIONS: AlignmentPosition[] = [
   'top-left', 'top-center', 'top-right', 'middle-left', 'middle-center', 'middle-right', 'bottom-left', 'bottom-center', 'bottom-right',
 ];
 
+/** Narrows a string (an auto-layout align value) to a position of the pad. */
+export const isAlignmentPosition = (value: string): value is AlignmentPosition => POSITIONS.some(p => p === value);
+
 /** Common props: variant and radius style the well, size sets the pad box. */
 export interface AlignmentPadProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'dir'> {
   /** soft (default) = the neutral well with its hairline; solid = an opaque surface; outline = the edge only; ghost = no well. */
@@ -29,8 +32,8 @@ export interface AlignmentPadProps extends Omit<ComponentProps<'div'>, 'defaultV
   label: string;
   /** aria-label of each cell ("Top left" ...). Required; no built-in default. */
   cellLabels: AlignmentCellLabels;
-  /** Controlled position. */
-  value?: AlignmentPosition;
+  /** Controlled position. `null` selects no cell, for a value that differs across a multi-selection (B23). */
+  value?: AlignmentPosition | null;
   /** Uncontrolled initial position. */
   defaultValue?: AlignmentPosition;
   onValueChange?: (value: AlignmentPosition) => void;
@@ -43,7 +46,9 @@ export interface AlignmentPadProps extends Omit<ComponentProps<'div'>, 'defaultV
 export function AlignmentPad({
   label, cellLabels, value, defaultValue = 'middle-left', onValueChange, orientation = 'row', disabled = false, variant, radius, size, className, onKeyDown, ...props
 }: AlignmentPadProps) {
-  const [current, setCurrent] = useControllableState<AlignmentPosition>({ value, defaultValue, onChange: onValueChange });
+  const [current, setCurrent] = useControllableState<AlignmentPosition | null>({
+    value, defaultValue, onChange: next => { if (next !== null) onValueChange?.(next); },
+  });
   const cells = useRef<(HTMLButtonElement | null)[]>([]);
   const move = (e: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(e);
@@ -51,7 +56,7 @@ export function AlignmentPad({
     const delta = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key];
     if (!delta) return;
     e.preventDefault();
-    const at = Math.max(0, POSITIONS.indexOf(current));
+    const at = current === null ? 0 : Math.max(0, POSITIONS.indexOf(current));
     const col = Math.min(2, Math.max(0, (at % 3) + delta[0]!));
     const row = Math.min(2, Math.max(0, Math.floor(at / 3) + delta[1]!));
     const next = row * 3 + col;
@@ -82,7 +87,7 @@ export function AlignmentPad({
             aria-checked={checked}
             aria-label={cellLabels[position]}
             disabled={disabled}
-            tabIndex={checked ? 0 : -1}
+            tabIndex={checked || (current === null && i === 0) ? 0 : -1}
             className={alignmentPadCell()}
             onClick={() => setCurrent(position)}
           >

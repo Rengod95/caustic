@@ -7,7 +7,7 @@ import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContract } from '../../hooks/use-field-contract.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { Button } from '../button/button.tsx';
-import { AlignmentPad, type AlignmentCellLabels, type AlignmentPosition } from '../alignment-pad/alignment-pad.tsx';
+import { AlignmentPad, isAlignmentPosition, type AlignmentCellLabels, type AlignmentPosition } from '../alignment-pad/alignment-pad.tsx';
 import { GridTracks, type TrackList } from '../grid-tracks/grid-tracks.tsx';
 import { PickerTrigger, PickerTriggerChevron } from '../picker-trigger/picker-trigger.tsx';
 import { NumberField, type NumberFieldDraft } from '../number-field/number-field.tsx';
@@ -84,10 +84,12 @@ export const defaultAutoLayout: AutoLayoutValue = {
   tracks: [{ size: 1, unit: 'fr' }, { size: 240, unit: 'px' }, { size: null, unit: 'auto' }],
 };
 
-const FLOWS = ['free', 'row', 'column', 'grid'] as const;
-const PADDING_MODES = ['all', 'axes', 'sides'] as const;
-const DISTRIBUTIONS = ['packed', 'space-between'] as const;
+const FLOWS: readonly LayoutFlow[] = ['free', 'row', 'column', 'grid'];
+const PADDING_MODES: readonly PaddingMode[] = ['all', 'axes', 'sides'];
+const DISTRIBUTIONS: readonly LayoutDistribution[] = ['packed', 'space-between'];
 const FREE_POSITIONS = [['14px', '10px'], ['70px', '40px'], ['130px', '20px']] as const;
+const isLayoutFlow = (v: string): v is LayoutFlow => FLOWS.some(flow => flow === v);
+const isPaddingMode = (v: string): v is PaddingMode => PADDING_MODES.some(mode => mode === v);
 
 const flagged = (flags: boolean | AutoLayoutFieldFlags | undefined, field: AutoLayoutField) => flags === true || (typeof flags === 'object' && flags[field] === true);
 const anyFlagged = (flags: boolean | AutoLayoutFieldFlags | undefined, fields: AutoLayoutField[]) => fields.some(f => flagged(flags, f));
@@ -95,6 +97,8 @@ const anyFlagged = (flags: boolean | AutoLayoutFieldFlags | undefined, fields: A
 const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } as const;
 /** Attributes of a switch that shows a mixed selection: a pressed-state button, since a switch has no mixed state. */
 const mixedSwitch = { role: 'button', 'aria-pressed': 'mixed', 'aria-checked': undefined } as const;
+/** A style object with custom properties: CSSProperties has no `--*` keys, so the record is typed by its pattern. */
+const cssVars = (vars: Record<`--${string}`, string>): CSSProperties => vars;
 
 /** The bare block (no face of its own); size steps its spacing. */
 export interface AutoLayoutProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
@@ -150,8 +154,8 @@ export function AutoLayout({
   const isDisabled = (f: AutoLayoutField) => flagged(disabled, f);
   /** The slot wrapper of a field being written elsewhere carries the busy state as well. */
   const wrap = (f: AutoLayoutField, report = false) => ({ ...contract.wrapAttrs(f, report), ...(isReadOnly(f) ? { 'aria-busy': true as const, 'data-readonly': true as const } : {}) });
-  /** A discrete field: readOnly ones ignore the choice, the others commit through onFieldCommit first. */
-  const guard = <T,>(f: AutoLayoutField, set: (next: T) => void) => (next: T) => { if (!isReadOnly(f)) contract.commit(f, { field: f, value: next } as AutoLayoutChange, () => set(next)); };
+  /** A discrete field: readOnly ones ignore the choice, the others commit the change through onFieldCommit first and apply it after. */
+  const commitChoice = (change: AutoLayoutChange, apply: () => void) => { if (!isReadOnly(change.field)) contract.commit(change.field, change, apply); };
   /** Attributes and focus reporting of a discrete control. */
   const disc = (f: AutoLayoutField) => ({ ...contract.attrs(f), onFocus: () => { if (!isReadOnly(f) && !isDisabled(f)) contract.focus(f); }, onBlur: () => { if (!isReadOnly(f) && !isDisabled(f)) contract.blur(f); } });
 
@@ -159,13 +163,13 @@ export function AutoLayout({
   const column = shown.flow === 'column';
   const main = column ? row : col;
   const cross = column ? col : row;
-  const edge = { top: 'start', left: 'start', middle: 'center', center: 'center', bottom: 'end', right: 'end' } as const;
-  const justify = shown.distribution === 'space-between' ? 'between' : (edge[main as keyof typeof edge] ?? 'start');
-  const align = edge[cross as keyof typeof edge] ?? 'center';
+  const edge: Record<string, 'start' | 'center' | 'end'> = { top: 'start', left: 'start', middle: 'center', center: 'center', bottom: 'end', right: 'end' };
+  const justify = shown.distribution === 'space-between' ? 'between' : (edge[main] ?? 'start');
+  const align = edge[cross] ?? 'center';
 
   const modeMixed = isMixed('paddingMode');
   /** The props of one numeric padding field. A field that edits several sides is flagged when any of them is. */
-  const padField = (names: AutoLayoutField[], sides: (keyof Padding)[], draft: AutoLayoutDraftField) => ({
+  const padField = (names: AutoLayoutField[], sides: (keyof Padding)[], draft: 'paddingTop' | 'paddingRight' | 'paddingBottom' | 'paddingLeft') => ({
     min: 0,
     value: modeMixed || anyFlagged(mixed, names) ? null : shown.padding[sides[0]!],
     placeholder: labels.mixed,
@@ -174,7 +178,7 @@ export function AutoLayout({
     commitMode,
     ...limits?.[draft],
     ...contract.inputProps(draft, anyFlagged(readOnly, names) || anyFlagged(disabled, names)),
-    onValueChange: (n: number) => { contract.commit(draft, { field: draft as 'paddingTop', value: n, sides }, () => setV(padded(sides, n))); },
+    onValueChange: (n: number) => { contract.commit(draft, { field: draft, value: n, sides }, () => setV(padded(sides, n))); },
     onDraftChange: (d: NumberFieldDraft) => { contract.draft(draft, d); onDraftChange?.({ ...d, field: draft }); },
     onPreviewChange: (n: number | null) => { const next = n === null ? null : padded(sides, n); setPreviewing(next); onPreviewChange?.(next); },
   });
@@ -202,7 +206,7 @@ export function AutoLayout({
       <div data-slot="auto-layout-controls" className={autoLayoutColumn({ size })}>
         <SegmentedControl
           data-slot="auto-layout-flow" aria-label={labels.flowGroup} className="w-full" value={isMixed('flow') ? '' : v.flow} disabled={isDisabled('flow')}
-          onValueChange={guard('flow', (flow: string) => patch({ flow: flow as LayoutFlow }))}
+          onValueChange={(flow: string) => { if (isLayoutFlow(flow)) commitChoice({ field: 'flow', value: flow }, () => patch({ flow })); }}
           {...disc('flow')}
           {...(isReadOnly('flow') ? busy : {})}
         >
@@ -214,10 +218,9 @@ export function AutoLayout({
             label={labels.pad}
             cellLabels={labels.padCells}
             orientation={v.flow === 'row' ? 'row' : 'column'}
-            value={(padMixed ? '' : v.align) as AlignmentPosition}
+            value={padMixed || !isAlignmentPosition(v.align) ? null : v.align}
             disabled={padInert}
-            onValueChange={guard('align', (next: string) => patch({ align: next }))}
-            {...(padMixed && !padInert ? { tabIndex: 0 } : {})}
+            onValueChange={(next: string) => commitChoice({ field: 'align', value: next }, () => patch({ align: next }))}
             {...(padMixed ? { 'data-mixed': true } : {})}
             {...disc('align')}
             {...(isReadOnly('align') ? busy : {})}
@@ -240,7 +243,7 @@ export function AutoLayout({
                 mixedLabel={labels.mixed}
                 disabled={isDisabled('distribution')}
                 readOnly={isReadOnly('distribution')}
-                onValueChange={guard('distribution', (distribution: LayoutDistribution) => patch({ distribution }))}
+                onValueChange={(distribution: LayoutDistribution) => commitChoice({ field: 'distribution', value: distribution }, () => patch({ distribution }))}
                 extra={disc('distribution')}
               />
             </div>
@@ -248,7 +251,7 @@ export function AutoLayout({
               <span>{labels.wrap}</span>
               <Switch
                 size="sm" aria-label={labels.wrap} checked={isMixed('wrap') ? false : v.wrap} disabled={isDisabled('wrap')}
-                onCheckedChange={guard('wrap', (next: boolean) => patch({ wrap: next }))}
+                onCheckedChange={(next: boolean) => commitChoice({ field: 'wrap', value: next }, () => patch({ wrap: next }))}
                 {...disc('wrap')} {...(isMixed('wrap') ? mixedSwitch : {})} {...(isReadOnly('wrap') ? busy : {})}
               />
             </div>
@@ -259,7 +262,7 @@ export function AutoLayout({
             <span data-slot="auto-layout-padding-title" className={autoLayoutHeading()}>{labels.paddingTitle}</span>
             <SegmentedControl
               data-slot="auto-layout-padding-mode" aria-label={labels.paddingModeGroup} size="xs" value={modeMixed ? '' : v.paddingMode} disabled={isDisabled('paddingMode')}
-              onValueChange={guard('paddingMode', (mode: string) => patch({ paddingMode: mode as PaddingMode }))}
+              onValueChange={(mode: string) => { if (isPaddingMode(mode)) commitChoice({ field: 'paddingMode', value: mode }, () => patch({ paddingMode: mode })); }}
               {...disc('paddingMode')}
               {...(isReadOnly('paddingMode') ? busy : {})}
             >
@@ -290,7 +293,7 @@ export function AutoLayout({
           <span>{labels.clip}</span>
           <Switch
             size="sm" aria-label={labels.clip} checked={isMixed('clip') ? false : v.clip} disabled={isDisabled('clip')}
-            onCheckedChange={guard('clip', (next: boolean) => patch({ clip: next }))}
+            onCheckedChange={(next: boolean) => commitChoice({ field: 'clip', value: next }, () => patch({ clip: next }))}
             {...disc('clip')} {...(isMixed('clip') ? mixedSwitch : {})} {...(isReadOnly('clip') ? busy : {})}
           />
         </div>
@@ -302,14 +305,14 @@ export function AutoLayout({
             data-slot="auto-layout-preview"
             aria-hidden
             className={autoLayoutPreview({ flow: shown.flow, justify, align })}
-            style={{ '--gap': `${shown.gap}px` } as CSSProperties}
+            style={cssVars({ '--gap': `${shown.gap}px` })}
           >
             {(['a', 'b', 'c'] as const).map((height, i) => (
               <span
                 key={height}
                 data-slot="auto-layout-preview-item"
                 className={autoLayoutPreviewItem({ height, free: shown.flow === 'free' })}
-                style={{ '--x': FREE_POSITIONS[i]![0], '--y': FREE_POSITIONS[i]![1] } as CSSProperties}
+                style={cssVars({ '--x': FREE_POSITIONS[i]![0], '--y': FREE_POSITIONS[i]![1] })}
               />
             ))}
           </div>
@@ -324,7 +327,7 @@ export function AutoLayout({
               <Button
                 data-slot="auto-layout-add-track" variant="outline" size="sm" iconStart={<Plus />} className="w-full"
                 disabled={isDisabled('tracks') || isMixed('tracks')}
-                onClick={() => guard('tracks', (tracks: TrackList) => patch({ tracks }))([...v.tracks, { size: 1, unit: 'fr' }])}
+                onClick={() => { const tracks: TrackList = [...v.tracks, { size: 1, unit: 'fr' }]; commitChoice({ field: 'tracks', value: tracks }, () => patch({ tracks })); }}
               >
                 {labels.addTrack}
               </Button>
@@ -333,7 +336,7 @@ export function AutoLayout({
             autoLabel={labels.trackAuto}
             tracks={isMixed('tracks') ? [] : v.tracks}
             disabled={isDisabled('tracks')}
-            onTracksChange={guard('tracks', (tracks: TrackList) => patch({ tracks }))}
+            onTracksChange={tracks => commitChoice({ field: 'tracks', value: tracks }, () => patch({ tracks }))}
           />
         </div>
       </div>
@@ -351,7 +354,7 @@ interface LayoutChoiceProps<T extends string> {
   readOnly: boolean;
   onValueChange: (value: T) => void;
   /** Attributes and focus handlers of the field. */
-  extra?: object | undefined;
+  extra?: (object & { onBlur?: (() => void) | undefined }) | undefined;
 }
 
 /** A soft (inspector) PickerTrigger with a small in-place listbox; a mixed value shows the mixed label and a readOnly one does not open. */
@@ -371,12 +374,13 @@ function LayoutChoice<T extends string>({ label, options, value, mixed, mixedLab
     const items = [...e.currentTarget.querySelectorAll<HTMLElement>('[data-slot=auto-layout-option]')];
     if (items.length === 0) return;
     e.preventDefault();
-    const at = items.indexOf(document.activeElement as HTMLElement);
+    const active = document.activeElement;
+    const at = items.findIndex(item => item === active);
     const next = at < 0 ? (e.key === 'ArrowDown' ? 0 : items.length - 1) : (at + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
     items[next]!.focus();
   };
   return (
-    <div className="relative" {...extra} onBlur={e => { blur(e); (extra as { onBlur?: () => void } | undefined)?.onBlur?.(); }} onKeyDown={key} {...(readOnly ? { 'aria-busy': true, 'data-readonly': true } : {})}>
+    <div className="relative" {...extra} onBlur={e => { blur(e); extra?.onBlur?.(); }} onKeyDown={key} {...(readOnly ? { 'aria-busy': true, 'data-readonly': true } : {})}>
       <PickerTrigger
         variant="soft" trailing={<PickerTriggerChevron kind="dropdown" />} aria-label={`${label}, ${text}`} aria-controls={isOpen ? listId : undefined} open={isOpen} disabled={disabled}
         data-mixed={mixed || undefined}

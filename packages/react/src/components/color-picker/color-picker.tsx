@@ -132,6 +132,8 @@ export interface ColorPickerProps extends Omit<ComponentProps<'div'>, 'defaultVa
 
 const fallback: ColorValue = { h: 22, s: 0.72, v: 0.89, a: 1 };
 const paintTypes: PaintType[] = ['solid', 'linear', 'radial', 'angular', 'diamond', 'image'];
+const pickerModes: readonly PickerMode[] = ['custom', 'tokens'];
+const isPickerMode = (v: string): v is PickerMode => pickerModes.some(mode => mode === v);
 const hueStops = [0, 60, 120, 180, 240, 300, 360];
 const hueRamp = `linear-gradient(90deg, ${hueStops.map(h => `hsl(${h} 100% 50%)`).join(', ')})`;
 const DIALOG_SECTIONS: ColorPickerSection[] = ['types', 'plane', 'hue', 'alpha', 'eyedropper', 'fields', 'swatches'];
@@ -141,8 +143,11 @@ const gestureKeys = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 
 const flagged = (flags: boolean | ColorPickerFieldFlags | undefined, field: ColorPickerField) => flags === true || (typeof flags === 'object' && flags[field] === true);
 /** Attributes of a control whose part is being written elsewhere. */
 const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } as const;
+/** A style object with custom properties: CSSProperties has no `--*` keys, so the record is typed by its pattern. */
+const cssVars = (vars: Record<`--${string}`, string>): CSSProperties => vars;
 
 interface EyeDropperApi { new (): { open: () => Promise<{ sRGBHex: string }> } }
+const isEyeDropperApi = (v: unknown): v is EyeDropperApi => typeof v === 'function';
 
 /** Gives the thumb of the slider inside `ref` the mixed text as its value text while the selection is mixed. */
 function useMixedValueText(ref: RefObject<HTMLElement | null>, mixed: boolean, text: string) {
@@ -239,7 +244,7 @@ export function ColorPicker({
   };
   const eyedrop = async () => {
     if (isReadOnly('eyedropper')) return;
-    const Api = (window as unknown as { EyeDropper?: EyeDropperApi }).EyeDropper;
+    const Api = 'EyeDropper' in window && isEyeDropperApi(window.EyeDropper) ? window.EyeDropper : undefined;
     if (!Api) return;
     try {
       const rgb = parseHex((await new Api().open()).sRGBHex.slice(1));
@@ -258,8 +263,8 @@ export function ColorPicker({
     if (!next) return;
     e.preventDefault();
     next.focus();
-    const chosen = next.dataset.type as PaintType;
-    contract.commit('paintType', { field: 'paintType', value: chosen }, () => setType(chosen));
+    const chosen = paintTypes.find(paint => paint === next.dataset.type);
+    if (chosen !== undefined) contract.commit('paintType', { field: 'paintType', value: chosen }, () => setType(chosen));
   };
   const keyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(e);
@@ -286,7 +291,7 @@ export function ColorPicker({
         <div data-slot="color-picker-tabs" className="inline-flex" {...wrap('mode')}>
           <SegmentedControl
             aria-label={labels.tabsGroup} size="xs" value={isMixed('mode') ? '' : tab} disabled={isDisabled('mode')}
-            onValueChange={v => { if (!isReadOnly('mode')) setTab(v as PickerMode); }}
+            onValueChange={v => { if (!isReadOnly('mode') && isPickerMode(v)) setTab(v); }}
             {...(isReadOnly('mode') ? busy : {})}
           >
             <SegmentedControlItem value="custom">{labels.tabs.custom}</SegmentedControlItem>
@@ -358,7 +363,7 @@ export function ColorPicker({
                 </div>}
               </div>
               <span data-slot="color-picker-preview" aria-hidden data-mixed={previewMixed || undefined} className={colorPickerPreviewVariants()}>
-                <span className={colorPickerPreviewFillVariants({ mixed: previewMixed })} style={{ '--picked': cssColor(hex, alphaPct) } as CSSProperties} />
+                <span className={colorPickerPreviewFillVariants({ mixed: previewMixed })} style={cssVars({ '--picked': cssColor(hex, alphaPct) })} />
               </span>
             </div>}
             {has('fields') && <div data-slot="color-picker-fields" className={colorPickerFieldsVariants()}>

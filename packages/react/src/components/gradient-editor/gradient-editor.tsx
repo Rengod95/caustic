@@ -132,6 +132,8 @@ const isHexColor = (c: string) => /^#[0-9a-fA-F]{3,8}$/.test(c);
 const handleKeys: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 const gestureKeys = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'];
 const types: GradientType[] = ['linear', 'radial', 'angular'];
+const gradientEditorTypes: readonly GradientEditorType[] = ['linear', 'radial', 'angular', 'diamond'];
+const isGradientEditorType = (v: string): v is GradientEditorType => gradientEditorTypes.some(t => t === v);
 const radialLike = (t: GradientEditorType) => t === 'radial' || t === 'diamond';
 const paintable = (v: GradientEditorValue): GradientValue => ({ ...v, type: v.type === 'diamond' ? 'radial' : v.type });
 const hatch = 'repeating-linear-gradient(135deg, var(--cs-color-fill-selected) 0 6px, transparent 6px 12px)';
@@ -139,6 +141,8 @@ const hatch = 'repeating-linear-gradient(135deg, var(--cs-color-fill-selected) 0
 const flagged = (flags: boolean | GradientEditorFieldFlags | undefined, field: GradientEditorField) => flags === true || (typeof flags === 'object' && flags[field] === true);
 /** Attributes of a control whose field is being written elsewhere. */
 const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } as const;
+/** A style object with custom properties: CSSProperties has no `--*` keys, so the record is typed by its pattern. */
+const cssVars = (vars: Record<`--${string}`, string>): CSSProperties => vars;
 
 interface StopHexFieldProps {
   variant: Exclude<Variant, 'subtle'>;
@@ -384,7 +388,7 @@ export function GradientEditor({
   const numeric = (name: GradientEditorField, draft: GradientEditorDraft['field'], index?: number) => ({
     placeholder: labels.mixed, disabled: isDisabled(name), readOnly: isReadOnly(name), commitMode,
     ...(draft === 'stopPosition' && index !== undefined ? neighbors(index) : {}),
-    ...(draft in { angle: 1, stopPosition: 1, startX: 1, startY: 1, endX: 1, endY: 1 } ? limits?.[draft as 'angle'] : {}),
+    ...(draft !== 'stopColor' ? limits?.[draft] : {}),
     ...contract.inputProps(fkey(name, index), isReadOnly(name) || isDisabled(name)),
     onDraftChange: (d: NumberFieldDraft) => { contract.draft(fkey(name, index), d); onDraftChange?.({ ...d, field: draft, ...(index === undefined ? {} : { index }) }); },
   });
@@ -392,7 +396,7 @@ export function GradientEditor({
   // Strip: a press on the bar adds a stop, a handle drag moves one. GradientEditor.Strip has no release callback, so the editor sees the pointer up on its root.
   const stripBlock = (e: SyntheticEvent) => {
     stripDown.current = true;
-    const onStop = (e.target as HTMLElement).closest('[data-slot="gradient-editor-strip-stop"]') !== null;
+    const onStop = e.target instanceof Element && e.target.closest('[data-slot="gradient-editor-strip-stop"]') !== null;
     if (isReadOnly('stopPosition') || (!onStop && inert('stops'))) e.stopPropagation();
   };
   const stripUp = () => { stripDown.current = false; finish(); };
@@ -402,7 +406,7 @@ export function GradientEditor({
     if (stripDown.current) step({ ...shown, stops: next }, 'stops', { field: 'stops', value: next }); else setStops(next);
   };
 
-  const vars = (p: GradientPoint) => ({ '--hx': `${p.x}%`, '--hy': `${p.y}%` }) as CSSProperties;
+  const vars = (p: GradientPoint) => cssVars({ '--hx': `${p.x}%`, '--hy': `${p.y}%` });
   // A stop at 0 % or 100 % sits exactly under the start or end handle. The handle then shrinks to a mark inside the
   // stop diamond (its hit area stays 16px), so the two shapes no longer overlap into a broken outline.
   const startOnStop = !stopsMixed && stops.some(s => s.position <= 0);
@@ -413,7 +417,7 @@ export function GradientEditor({
   return (
     <div data-slot="gradient-editor" data-disabled={disabled === true || undefined} className={cn(gradientEditorVariants({ size }), className)} {...props}>
       <div data-slot="gradient-editor-canvas" className={gradientCanvasVariants()}>
-        <div ref={previewRef} data-slot="gradient-editor-preview" data-type={type} data-mixed={stopsMixed || undefined} className={cn(gradientPreviewVariants())} style={{ '--gradient': css } as CSSProperties}>
+        <div ref={previewRef} data-slot="gradient-editor-preview" data-type={type} data-mixed={stopsMixed || undefined} className={cn(gradientPreviewVariants())} style={cssVars({ '--gradient': css })}>
           <svg data-slot="gradient-editor-guide" aria-hidden className={gradientGuideVariants()}>
             <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
             {radial ? <circle cx={a.x} cy={a.y} r={length} /> : null}
@@ -423,7 +427,7 @@ export function GradientEditor({
               key={ids[i]} data-slot="gradient-editor-dot" data-selected={sel === i || undefined} data-disabled={isDisabled('stopPosition') || undefined} {...wrap('stopPosition')}
               onPointerDown={dotDown(i)} onPointerMove={dotMove(i)} onPointerUp={dotUp} onPointerCancel={dotCancel}
               className={gradientDotVariants()}
-              style={{ '--dx': `${start.x + ((end.x - start.x) * s.position) / 100}%`, '--dy': `${start.y + ((end.y - start.y) * s.position) / 100}%`, '--stop-color': s.color } as CSSProperties}
+              style={cssVars({ '--dx': `${start.x + ((end.x - start.x) * s.position) / 100}%`, '--dy': `${start.y + ((end.y - start.y) * s.position) / 100}%`, '--stop-color': s.color })}
             />
           ))}
           <button
@@ -444,7 +448,7 @@ export function GradientEditor({
           />
           <span
             data-slot="gradient-editor-readout" aria-hidden className={gradientReadoutVariants()}
-            style={{ '--rx': `${(start.x + end.x) / 2}%`, '--ry': `${(start.y + end.y) / 2}%` } as CSSProperties}
+            style={cssVars({ '--rx': `${(start.x + end.x) / 2}%`, '--ry': `${(start.y + end.y) / 2}%` })}
           >
             {angleMixed ? labels.mixed : radial ? labels.radiusReadout(Math.round(length)) : `${angleInt}°`}
           </span>
@@ -461,7 +465,7 @@ export function GradientEditor({
             <div data-slot="gradient-editor-type" className="inline-flex" {...fwrap('type')}>
               <SegmentedControl
                 aria-label={labels.typesGroup} size="xs" value={isMixed('type') ? '' : type} disabled={isDisabled('type')}
-                onValueChange={t => { if (!isReadOnly('type')) commit({ ...shown, type: t as GradientEditorType }, 'type', { field: 'type', value: t as GradientEditorType }); }}
+                onValueChange={t => { if (!isReadOnly('type') && isGradientEditorType(t)) commit({ ...shown, type: t }, 'type', { field: 'type', value: t }); }}
                 onFocus={() => { if (!inert('type')) contract.focus('type'); }}
                 onBlur={() => { if (!inert('type')) contract.blur('type'); }}
                 {...(isReadOnly('type') ? busy : {})}

@@ -18,9 +18,9 @@ const rows = (first: Partial<InspectorBindingsRowProps> = {}) => (
 
 export default defineFixture({
   id: 'inspector-bindings',
-  render: props => {
+  render: (props: Partial<InspectorBindingsProps> & Partial<Pick<InspectorBindingsRowProps, 'binding' | 'onUnbind' | 'onPick' | 'disabled' | 'readOnly' | 'options' | 'value' | 'placeholder' | 'onValueChange' | 'unbindDisabled'>>) => {
     // Row-level props (binding, disabled, readOnly, onUnbind, onPick) apply to the first row; the rest go to the stack.
-    const { binding, onUnbind, onPick, disabled, readOnly, options, value, placeholder, onValueChange, unbindDisabled, ...rest } = props as Partial<InspectorBindingsProps> & Pick<InspectorBindingsRowProps, 'binding' | 'onUnbind' | 'onPick' | 'disabled' | 'readOnly' | 'options' | 'value' | 'placeholder' | 'onValueChange' | 'unbindDisabled'>;
+    const { binding, onUnbind, onPick, disabled, readOnly, options, value, placeholder, onValueChange, unbindDisabled, ...rest } = props;
     return <InspectorBindings addLabel="Bind a property" {...rest}>{rows({ binding, onUnbind, onPick, disabled, readOnly, options, value, placeholder, onValueChange, unbindDisabled })}</InspectorBindings>;
   },
   frame: children => <div className="w-360">{children}</div>,
