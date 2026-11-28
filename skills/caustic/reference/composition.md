@@ -52,11 +52,11 @@ Every component accepts the same five styling props with the same meaning, so yo
 
 | Prop | Values | Meaning |
 |---|---|---|
-| `tone` | `neutral` `accent` `success` `warning` `danger` `info` `agent` | which semantic colour family the emphasis takes |
-| `variant` | `solid` `soft` `outline` `ghost` (some components add their own named variants) | emphasis: solid fill, soft tint, outline edge, or no fill until hover |
-| `radius` | `none` `2xs` `xs` `sm` `md` `lg` `xl` `2xl` `3xl` `4xl` `full` | corner radius of the root, by token |
-| `shadow` | `none` `1`–`5` | elevation of the root, by token |
-| `size` | `xs` `sm` `md` `lg` | control scale: height, padding, type and icon step together |
+| `tone` | `neutral` `success` `warning` `danger` `info` | status colour only; only status components and a few controls (button, chip, checkbox, switch, slider, radio-group) have it |
+| `variant` | `solid` `subtle` `soft` `outline` `ghost` (some components add their own named variants) | emphasis: solid fill, soft tint with a 1px edge (subtle), soft tint, outline edge, or no fill until hover |
+| `radius` | `none` `xs` `sm` `md` `lg` `xl` `full` | corner radius of the root; the value is the token name (`md` is `rounded-md`). `full` is for single-piece components only: containers take no `full` |
+| `shadow` | `none` `sm` `md` `lg` | elevation of the root, by token; only floating and card components have it |
+| `size` | `xs` `sm` `md` `lg` `xl` | control scale: height, padding, type and icon step together |
 
 - Unset means the component's own default; `show --depth api` states the default and what each value changes.
 - Prefer these props to classes. `<Button tone="danger">` keeps contrast and states; a class does not.
