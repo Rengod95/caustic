@@ -1,0 +1,18 @@
+{
+  "formatVersion": 1,
+  "id": "lib-cva-types",
+  "kind": "lib",
+  "title": "lib/cva-types.ts",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "lib/cva-types.ts",
+      "content": "// The class-variance-authority types that variant files name. The component gate only lets a component import local lib\n// files, so the variant files take ClassProp from here instead of the package's /types subpath.\nexport type { ClassProp } from 'class-variance-authority/types';\n",
+      "sha256": "b009acad6f481a4140a323a296d51c07f55a07145da326f65dcd8a0b10b8cf99"
+    }
+  ],
+  "dependencies": {
+    "class-variance-authority": "0.7.1"
+  },
+  "registryDependencies": []
+}

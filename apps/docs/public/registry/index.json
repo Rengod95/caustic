@@ -21,6 +21,7 @@
         "icons",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "lib-motion-presets"
       ]
     },
@@ -41,7 +42,8 @@
         "icons",
         "icons-orbs",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -63,7 +65,8 @@
         "icons",
         "icons-orbs",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -84,6 +87,7 @@
         "icons",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "lib-tone-scope"
       ]
     },
@@ -103,7 +107,8 @@
         "badge",
         "icons",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -121,7 +126,8 @@
       "registryDependencies": [
         "hook-use-controllable-state",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -140,7 +146,8 @@
         "hook-use-controllable-state",
         "lib-cn",
         "lib-common-props",
-        "lib-css-vars"
+        "lib-css-vars",
+        "lib-cva-types"
       ]
     },
     {
@@ -157,7 +164,8 @@
         "class-variance-authority": "0.7.1"
       },
       "registryDependencies": [
-        "lib-cn"
+        "lib-cn",
+        "lib-cva-types"
       ]
     },
     {
@@ -183,6 +191,7 @@
         "lib-cn",
         "lib-common-props",
         "lib-css-vars",
+        "lib-cva-types",
         "number-field",
         "picker-trigger",
         "segmented-control",
@@ -203,7 +212,8 @@
       },
       "registryDependencies": [
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -223,7 +233,8 @@
         "lib-category",
         "lib-cn",
         "lib-common-props",
-        "lib-css-vars"
+        "lib-css-vars",
+        "lib-cva-types"
       ]
     },
     {
@@ -242,7 +253,8 @@
         "icon-button",
         "icons",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -262,6 +274,7 @@
         "icons",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "lib-tone-scope"
       ]
     },
@@ -281,7 +294,8 @@
         "button",
         "icon-button",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -304,6 +318,7 @@
         "lib-calendar-date",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "popover"
       ]
     },
@@ -324,6 +339,8 @@
         "hook-use-presence",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
+        "lib-defined",
         "lib-overlay-rect"
       ]
     },
@@ -342,6 +359,7 @@
       "registryDependencies": [
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "lib-overlay-rect"
       ]
     },
@@ -360,7 +378,8 @@
       "registryDependencies": [
         "lib-cn",
         "lib-common-props",
-        "lib-css-vars"
+        "lib-css-vars",
+        "lib-cva-types"
       ]
     },
     {
@@ -379,6 +398,8 @@
         "lib-cn",
         "lib-common-props",
         "lib-css-vars",
+        "lib-cva-types",
+        "lib-defined",
         "lib-overlay-rect"
       ]
     },
@@ -395,7 +416,8 @@
         "class-variance-authority": "0.7.1"
       },
       "registryDependencies": [
-        "lib-cn"
+        "lib-cn",
+        "lib-cva-types"
       ]
     },
     {
@@ -412,7 +434,8 @@
       },
       "registryDependencies": [
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -431,7 +454,9 @@
         "icons",
         "lib-cn",
         "lib-common-props",
-        "lib-css-vars"
+        "lib-css-vars",
+        "lib-cva-types",
+        "lib-defined"
       ]
     },
     {
@@ -454,6 +479,8 @@
         "lib-color-math",
         "lib-common-props",
         "lib-css-vars",
+        "lib-cva-types",
+        "lib-defined",
         "segmented-control",
         "slider"
       ]
@@ -474,7 +501,8 @@
         "hook-use-controllable-state",
         "icons",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -495,7 +523,8 @@
         "icons-orbs",
         "lib-category",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -514,7 +543,8 @@
         "hook-use-controllable-state",
         "icons",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -533,7 +563,8 @@
         "hook-use-controllable-state",
         "icons",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -552,7 +583,8 @@
         "button",
         "icons",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -584,6 +616,7 @@
         "lib-color-resolve",
         "lib-common-props",
         "lib-css-vars",
+        "lib-cva-types",
         "lib-defined",
         "number-field",
         "segmented-control",
@@ -606,7 +639,8 @@
         "lib-cn",
         "lib-color-math",
         "lib-common-props",
-        "lib-css-vars"
+        "lib-css-vars",
+        "lib-cva-types"
       ]
     },
     {
@@ -624,7 +658,8 @@
       "registryDependencies": [
         "lib-cn",
         "lib-common-props",
-        "lib-css-vars"
+        "lib-css-vars",
+        "lib-cva-types"
       ]
     },
     {
@@ -648,6 +683,8 @@
         "input",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
+        "lib-defined",
         "menu",
         "picker-trigger",
         "select"
@@ -687,7 +724,8 @@
         "hook-use-controllable-state",
         "icon-button",
         "icons",
-        "lib-cn"
+        "lib-cn",
+        "lib-cva-types"
       ]
     },
     {
@@ -708,6 +746,7 @@
         "icons",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "picker-trigger"
       ]
     },
@@ -727,7 +766,8 @@
         "hook-use-controllable-state",
         "lib-cn",
         "lib-common-props",
-        "lib-css-vars"
+        "lib-css-vars",
+        "lib-cva-types"
       ]
     },
     {
@@ -747,7 +787,8 @@
         "icons",
         "lib-cn",
         "lib-common-props",
-        "lib-css-vars"
+        "lib-css-vars",
+        "lib-cva-types"
       ]
     },
     {
@@ -770,6 +811,7 @@
         "lib-cn",
         "lib-common-props",
         "lib-css-vars",
+        "lib-cva-types",
         "number-field"
       ]
     },
@@ -795,6 +837,8 @@
         "lib-calendar-date",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
+        "lib-defined",
         "picker-trigger"
       ]
     },
@@ -816,6 +860,7 @@
         "icons",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "lib-defined",
         "lib-tone-scope"
       ]
@@ -837,6 +882,7 @@
         "hook-use-field-contract",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "number-field"
       ]
     },
@@ -881,7 +927,8 @@
       "registryDependencies": [
         "button",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -900,7 +947,8 @@
       "registryDependencies": [
         "icons",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -923,6 +971,7 @@
         "icons",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "loading-indicator",
         "progress"
       ]
@@ -943,7 +992,8 @@
         "hook-use-controllable-state",
         "icons",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -963,6 +1013,7 @@
         "lib-cn",
         "lib-common-props",
         "lib-css-vars",
+        "lib-cva-types",
         "number-field",
         "slider"
       ]
@@ -983,6 +1034,7 @@
         "icons",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "lib-overlay-rect"
       ]
     },
@@ -1015,6 +1067,7 @@
         "lib-color-math",
         "lib-common-props",
         "lib-css-vars",
+        "lib-cva-types",
         "lib-gradient-math",
         "number-field",
         "segmented-control"
@@ -1038,6 +1091,7 @@
         "icons",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "number-field"
       ]
     },
@@ -1164,6 +1218,7 @@
         "lib-category",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "lib-tone-scope"
       ]
     },
@@ -1194,7 +1249,9 @@
       "registryDependencies": [
         "effect-attention-budget",
         "lib-category",
-        "lib-cn"
+        "lib-cn",
+        "lib-cva-types",
+        "lib-defined"
       ]
     },
     {
@@ -1229,6 +1286,7 @@
         "icons",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "lib-field-face"
       ]
     },
@@ -1251,6 +1309,7 @@
         "lib-cn",
         "lib-common-props",
         "lib-css-vars",
+        "lib-cva-types",
         "select"
       ]
     },
@@ -1269,7 +1328,8 @@
       "registryDependencies": [
         "icons",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -1290,7 +1350,8 @@
         "icons",
         "lib-cn",
         "lib-common-props",
-        "lib-css-vars"
+        "lib-css-vars",
+        "lib-cva-types"
       ]
     },
     {
@@ -1378,6 +1439,18 @@
         "lib/css-vars.ts"
       ],
       "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "id": "lib-cva-types",
+      "kind": "lib",
+      "title": "lib/cva-types.ts",
+      "files": [
+        "lib/cva-types.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
       "registryDependencies": []
     },
     {
@@ -1494,6 +1567,8 @@
         "lib-cn",
         "lib-common-props",
         "lib-css-vars",
+        "lib-cva-types",
+        "lib-defined",
         "lib-motion-presets"
       ]
     },
@@ -1513,7 +1588,8 @@
         "icon-button",
         "icons",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -1533,6 +1609,7 @@
         "icons",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "menu"
       ]
     },
@@ -1551,7 +1628,8 @@
       "registryDependencies": [
         "icons-orbs",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -1572,6 +1650,7 @@
         "hook-use-roving-items",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "lib-defined",
         "lib-motion",
         "lib-motion-presets",
@@ -1595,7 +1674,8 @@
         "icons",
         "icons-orbs",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -1616,6 +1696,7 @@
         "icons",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "menu"
       ]
     },
@@ -1638,6 +1719,7 @@
         "hook-use-scrub",
         "input",
         "lib-cn",
+        "lib-cva-types",
         "lib-field-face"
       ]
     },
@@ -1662,6 +1744,7 @@
         "input",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "lib-field-face"
       ]
     },
@@ -1681,7 +1764,8 @@
         "field",
         "hook-use-controllable-state",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -1700,7 +1784,8 @@
         "hook-use-controllable-state",
         "icons",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -1726,6 +1811,8 @@
         "input",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
+        "lib-defined",
         "number-field"
       ]
     },
@@ -1746,6 +1833,7 @@
         "icons",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "lib-field-face"
       ]
     },
@@ -1766,7 +1854,8 @@
         "icons",
         "lib-cn",
         "lib-common-props",
-        "lib-css-vars"
+        "lib-css-vars",
+        "lib-cva-types"
       ]
     },
     {
@@ -1789,6 +1878,7 @@
         "icons",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "lib-defined",
         "lib-tone-scope"
       ]
@@ -1812,6 +1902,7 @@
         "icon-button",
         "icons",
         "lib-cn",
+        "lib-cva-types",
         "menu",
         "number-field",
         "select"
@@ -1831,7 +1922,8 @@
       },
       "registryDependencies": [
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -1857,6 +1949,7 @@
         "icons",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "number-field",
         "popover",
         "stack-row"
@@ -1877,7 +1970,8 @@
       "registryDependencies": [
         "hook-use-controllable-state",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -1898,7 +1992,8 @@
         "hook-use-flip",
         "icons",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -2115,7 +2210,8 @@
       },
       "registryDependencies": [
         "hook-use-controllable-state",
-        "lib-cn"
+        "lib-cn",
+        "lib-cva-types"
       ]
     },
     {
@@ -2131,7 +2227,8 @@
         "class-variance-authority": "0.7.1"
       },
       "registryDependencies": [
-        "lib-cn"
+        "lib-cn",
+        "lib-cva-types"
       ]
     },
     {
@@ -2148,7 +2245,8 @@
       },
       "registryDependencies": [
         "icons",
-        "lib-cn"
+        "lib-cn",
+        "lib-cva-types"
       ]
     },
     {
@@ -2169,7 +2267,8 @@
         "hook-use-indicator",
         "lib-cn",
         "lib-common-props",
-        "lib-css-vars"
+        "lib-css-vars",
+        "lib-cva-types"
       ]
     },
     {
@@ -2193,6 +2292,7 @@
         "icons",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "lib-defined",
         "lib-field-face",
         "lib-motion",
@@ -2215,7 +2315,8 @@
       },
       "registryDependencies": [
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -2233,7 +2334,8 @@
       "registryDependencies": [
         "icons",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -2280,6 +2382,7 @@
         "lib-cn",
         "lib-common-props",
         "lib-css-vars",
+        "lib-cva-types",
         "resize-handle",
         "scroll-area"
       ]
@@ -2299,7 +2402,8 @@
       "registryDependencies": [
         "lib-cn",
         "lib-common-props",
-        "lib-css-vars"
+        "lib-css-vars",
+        "lib-cva-types"
       ]
     },
     {
@@ -2321,6 +2425,7 @@
         "lib-cn",
         "lib-common-props",
         "lib-css-vars",
+        "lib-cva-types",
         "number-field"
       ]
     },
@@ -2340,7 +2445,8 @@
         "icon-button",
         "icons",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -2360,7 +2466,8 @@
         "icons",
         "lib-cn",
         "lib-common-props",
-        "lib-css-vars"
+        "lib-css-vars",
+        "lib-cva-types"
       ]
     },
     {
@@ -2384,6 +2491,7 @@
         "lib-cn",
         "lib-common-props",
         "lib-css-vars",
+        "lib-cva-types",
         "number-field",
         "paint-well",
         "segmented-control",
@@ -2418,7 +2526,8 @@
       "registryDependencies": [
         "hook-use-controllable-state",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -2436,7 +2545,8 @@
       "registryDependencies": [
         "button",
         "icons",
-        "lib-cn"
+        "lib-cn",
+        "lib-cva-types"
       ]
     },
     {
@@ -2457,7 +2567,8 @@
         "icons",
         "lib-cn",
         "lib-common-props",
-        "lib-css-vars"
+        "lib-css-vars",
+        "lib-cva-types"
       ]
     },
     {
@@ -2478,7 +2589,8 @@
         "hook-use-indicator",
         "lib-cn",
         "lib-common-props",
-        "lib-css-vars"
+        "lib-css-vars",
+        "lib-cva-types"
       ]
     },
     {
@@ -2501,6 +2613,7 @@
         "hook-use-presence",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "lib-field-face"
       ]
     },
@@ -2523,6 +2636,7 @@
         "icons",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "number-field",
         "picker-trigger",
         "segmented-control",
@@ -2545,6 +2659,7 @@
         "field",
         "input",
         "lib-cn",
+        "lib-cva-types",
         "lib-field-face"
       ]
     },
@@ -2565,7 +2680,8 @@
         "icons",
         "lib-cn",
         "lib-common-props",
-        "lib-css-vars"
+        "lib-css-vars",
+        "lib-cva-types"
       ]
     },
     {
@@ -2585,7 +2701,8 @@
         "hook-use-controllable-state",
         "icons",
         "icons-orbs",
-        "lib-cn"
+        "lib-cn",
+        "lib-cva-types"
       ]
     },
     {
@@ -2607,7 +2724,8 @@
         "icons-orbs",
         "lib-cn",
         "lib-common-props",
-        "lib-css-vars"
+        "lib-css-vars",
+        "lib-cva-types"
       ]
     },
     {
@@ -2630,7 +2748,8 @@
         "icon-button",
         "icons",
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -2652,6 +2771,7 @@
         "lib-cn",
         "lib-common-props",
         "lib-css-vars",
+        "lib-cva-types",
         "lib-defined",
         "tooltip"
       ]
@@ -2670,7 +2790,8 @@
       },
       "registryDependencies": [
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     },
     {
@@ -2714,6 +2835,7 @@
         "hook-use-controllable-state",
         "icons",
         "lib-cn",
+        "lib-cva-types",
         "lib-motion-presets"
       ]
     },
@@ -2734,6 +2856,7 @@
         "kbd",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types",
         "lib-defined"
       ]
     },
@@ -2751,7 +2874,8 @@
       },
       "registryDependencies": [
         "lib-cn",
-        "lib-common-props"
+        "lib-common-props",
+        "lib-cva-types"
       ]
     }
   ]

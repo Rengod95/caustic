@@ -1908,15 +1908,15 @@
           "description": "The free body: AgentRequestProse, AgentRequestSummary, a TokenDiff, a ChoiceGroup."
         },
         "kind": {
-          "type": "'proposal' | 'review' | 'permission' | 'question'",
+          "type": "'proposal' | 'question' | 'review' | 'permission'",
           "default": "proposal",
           "required": false,
           "description": "Which request.",
           "values": [
             "proposal",
+            "question",
             "review",
-            "permission",
-            "question"
+            "permission"
           ]
         },
         "lead": {
@@ -2029,15 +2029,15 @@
             "description": "The free body: AgentRequestProse, AgentRequestSummary, a TokenDiff, a ChoiceGroup."
           },
           "kind": {
-            "type": "'proposal' | 'review' | 'permission' | 'question'",
+            "type": "'proposal' | 'question' | 'review' | 'permission'",
             "default": "proposal",
             "required": false,
             "description": "Which request.",
             "values": [
               "proposal",
+              "question",
               "review",
-              "permission",
-              "question"
+              "permission"
             ]
           },
           "lead": {
@@ -2204,9 +2204,9 @@
         "kind": {
           "values": [
             "proposal",
+            "question",
             "review",
-            "permission",
-            "question"
+            "permission"
           ],
           "default": "proposal",
           "description": "proposal = the plan-mode proposal; review = the batch review panel; permission = the permission prompt; question = the agent asks the person: the permission card with an info message tile, a free body for the choices (ChoiceGroup layout answer, an Input) and the default actions Deny and Answer. Sets the lead (orb or tile), the layout, the role and the default actions.",
@@ -4434,26 +4434,26 @@
       "el": "span",
       "props": {
         "color": {
-          "type": "'coral' | 'iris' | 'mint' | 'amber' | 'slate'",
+          "type": "'amber' | 'slate' | 'coral' | 'iris' | 'mint'",
           "default": "coral",
           "required": false,
           "description": "Identity color.",
           "values": [
+            "amber",
+            "slate",
             "coral",
             "iris",
-            "mint",
-            "amber",
-            "slate"
+            "mint"
           ]
         },
         "kind": {
-          "type": "'person' | 'agent'",
+          "type": "'agent' | 'person'",
           "default": "person",
           "required": false,
           "description": "Agent shows the spectrum core.",
           "values": [
-            "person",
-            "agent"
+            "agent",
+            "person"
           ]
         },
         "name": {
@@ -4525,26 +4525,26 @@
       "exportProps": {
         "Avatar": {
           "color": {
-            "type": "'coral' | 'iris' | 'mint' | 'amber' | 'slate'",
+            "type": "'amber' | 'slate' | 'coral' | 'iris' | 'mint'",
             "default": "coral",
             "required": false,
             "description": "Identity color.",
             "values": [
+              "amber",
+              "slate",
               "coral",
               "iris",
-              "mint",
-              "amber",
-              "slate"
+              "mint"
             ]
           },
           "kind": {
-            "type": "'person' | 'agent'",
+            "type": "'agent' | 'person'",
             "default": "person",
             "required": false,
             "description": "Agent shows the spectrum core.",
             "values": [
-              "person",
-              "agent"
+              "agent",
+              "person"
             ]
           },
           "name": {
@@ -4617,19 +4617,19 @@
       "variants": {
         "kind": {
           "values": [
-            "person",
-            "agent"
+            "agent",
+            "person"
           ],
           "default": "person",
           "owner": "root"
         },
         "color": {
           "values": [
+            "amber",
+            "slate",
             "coral",
             "iris",
-            "mint",
-            "amber",
-            "slate"
+            "mint"
           ],
           "default": "coral",
           "description": "Identity color for people.",
@@ -9121,7 +9121,7 @@
         {
           "id": "change-detail",
           "title": "Change detail",
-          "code": "const Changes = ({ kind, ...props }: Partial<ChangeDetailProps> & Pick<Partial<ChangeDetailItemProps>, 'kind'>) => (\n  <ChangeDetail aria-label=\"Changes in this revision\" {...props}>\n    <ChangeDetailItem kind={kind} path=\"Pro › fill\" from=\"2B1D14\" fromSwatch=\"#2b1d14\" to=\"accent/solid\" toSwatch=\"var(--cs-color-surface-inverse)\" />\n    <ChangeDetailItem path=\"Cards › radius\" from=\"12\" to=\"20\" />\n    <ChangeDetailItem kind=\"add\" path=\"Pro › Badge\" to=\"Popular\" />\n    <ChangeDetailItem kind=\"del\" path=\"Team › Divider\" from=\"Rectangle 14\" />\n  </ChangeDetail>\n);\n\n<Changes />"
+          "code": "const Changes = ({ kind, ...props }: Partial<ChangeDetailProps> & Pick<Partial<ChangeDetailItemProps>, 'kind'>) => (\n  <ChangeDetail aria-label=\"Changes in this revision\" {...props}>\n    <ChangeDetailItem {...defined({ kind })} path=\"Pro › fill\" from=\"2B1D14\" fromSwatch=\"#2b1d14\" to=\"accent/solid\" toSwatch=\"var(--cs-color-surface-inverse)\" />\n    <ChangeDetailItem path=\"Cards › radius\" from=\"12\" to=\"20\" />\n    <ChangeDetailItem kind=\"add\" path=\"Pro › Badge\" to=\"Popular\" />\n    <ChangeDetailItem kind=\"del\" path=\"Team › Divider\" from=\"Rectangle 14\" />\n  </ChangeDetail>\n);\n\n<Changes />"
         }
       ]
     },
@@ -11892,7 +11892,7 @@
         {
           "id": "realization-review",
           "title": "Realization review",
-          "code": "const lines = (kind?: CodeDiffKind, syntax?: CodeDiffSyntax) => (\n  <>\n    <CodeDiffLine number={12} kind={kind}><T syntax={syntax}>export function</T> PricingCard({'{ plan }'}) {'{'}</CodeDiffLine>\n    <CodeDiffLine number={13} kind=\"remove\">{'  '}<T syntax=\"keyword\">return</T> &lt;Card <T syntax=\"property\">radius</T>=<T syntax=\"string\">\"lg\"</T> <T syntax=\"property\">padding</T>=<T syntax=\"string\">\"6\"</T>&gt;</CodeDiffLine>\n    <CodeDiffLine number={14} kind=\"remove\">{'    '}&lt;Price <T syntax=\"property\">size</T>=<T syntax=\"string\">\"md\"</T> /&gt;</CodeDiffLine>\n    <CodeDiffLine number={13} kind=\"add\">{'  '}<T syntax=\"keyword\">return</T> &lt;Card <T syntax=\"property\">radius</T>=<T syntax=\"string\">\"card\"</T> <T syntax=\"property\">padding</T>=<T syntax=\"string\">\"card\"</T>&gt;</CodeDiffLine>\n    <CodeDiffLine number={14} kind=\"add\">{'    '}&lt;Price <T syntax=\"property\">size</T>=<T syntax=\"string\">\"lg\"</T> <T syntax=\"property\">badge</T>={'{plan.badge}'} /&gt;</CodeDiffLine>\n    <CodeDiffLine number={15} kind=\"add\">{'    '}<T syntax=\"comment\">{'{/* agent: tokens bound, no literals */}'}</T></CodeDiffLine>\n    <CodeDiffLine number={16}>{'    '}&lt;Features <T syntax=\"property\">items</T>={'{plan.features}'} /&gt;</CodeDiffLine>\n  </>\n);\n\n<CodeDiff aria-label=\"Changes to PricingCard.tsx\" filename=\"PricingCard.tsx\">{lines()}</CodeDiff>"
+          "code": "const lines = (kind?: CodeDiffKind, syntax?: CodeDiffSyntax) => (\n  <>\n    <CodeDiffLine number={12} {...defined({ kind })}><T {...defined({ syntax })}>export function</T> PricingCard({'{ plan }'}) {'{'}</CodeDiffLine>\n    <CodeDiffLine number={13} kind=\"remove\">{'  '}<T syntax=\"keyword\">return</T> &lt;Card <T syntax=\"property\">radius</T>=<T syntax=\"string\">\"lg\"</T> <T syntax=\"property\">padding</T>=<T syntax=\"string\">\"6\"</T>&gt;</CodeDiffLine>\n    <CodeDiffLine number={14} kind=\"remove\">{'    '}&lt;Price <T syntax=\"property\">size</T>=<T syntax=\"string\">\"md\"</T> /&gt;</CodeDiffLine>\n    <CodeDiffLine number={13} kind=\"add\">{'  '}<T syntax=\"keyword\">return</T> &lt;Card <T syntax=\"property\">radius</T>=<T syntax=\"string\">\"card\"</T> <T syntax=\"property\">padding</T>=<T syntax=\"string\">\"card\"</T>&gt;</CodeDiffLine>\n    <CodeDiffLine number={14} kind=\"add\">{'    '}&lt;Price <T syntax=\"property\">size</T>=<T syntax=\"string\">\"lg\"</T> <T syntax=\"property\">badge</T>={'{plan.badge}'} /&gt;</CodeDiffLine>\n    <CodeDiffLine number={15} kind=\"add\">{'    '}<T syntax=\"comment\">{'{/* agent: tokens bound, no literals */}'}</T></CodeDiffLine>\n    <CodeDiffLine number={16}>{'    '}&lt;Features <T syntax=\"property\">items</T>={'{plan.features}'} /&gt;</CodeDiffLine>\n  </>\n);\n\n<CodeDiff aria-label=\"Changes to PricingCard.tsx\" filename=\"PricingCard.tsx\">{lines()}</CodeDiff>"
         }
       ]
     },
@@ -14391,7 +14391,7 @@
         {
           "id": "model-menu",
           "title": "Model menu",
-          "code": "const tile = (initial: string) => <ComboboxTile>{initial}</ComboboxTile>;\n\nconst models = (sonnet: string): ComboboxGroupData[] => [\n  {\n    label: 'Provider A, connected',\n    options: [\n      { value: 'model-a', label: 'Model A', description: 'Deep, 1M context', leading: tile('A') },\n      { value: 'model-b', label: 'Model B', description: sonnet, leading: tile('A') },\n    ],\n  },\n  { label: 'Provider B, not connected', options: [] },\n];\n\nconst connect = (shimmer = true, onSelect?: never) => (\n  <ComboboxRow shimmer={shimmer} onSelect={onSelect} leading={<ComboboxTile><Plus /></ComboboxTile>}>Connect provider…</ComboboxRow>\n);\n\n<ComboboxInPlace.Provider value>\n  <div className=\"w-model-menu-w\">\n    <Combobox\n      mode=\"popup\" trigger={null} aria-label=\"Models\" searchLabel=\"Search models\" placeholder=\"Search models\" defaultValue=\"model-a\"\n      groups={models('Balanced')} footer={connect()}\n    />\n  </div>\n</ComboboxInPlace.Provider>"
+          "code": "const tile = (initial: string) => <ComboboxTile>{initial}</ComboboxTile>;\n\nconst models = (sonnet: string): ComboboxGroupData[] => [\n  {\n    label: 'Provider A, connected',\n    options: [\n      { value: 'model-a', label: 'Model A', description: 'Deep, 1M context', leading: tile('A') },\n      { value: 'model-b', label: 'Model B', description: sonnet, leading: tile('A') },\n    ],\n  },\n  { label: 'Provider B, not connected', options: [] },\n];\n\nconst connect = (shimmer = true, onSelect?: never) => (\n  <ComboboxRow shimmer={shimmer} {...defined({ onSelect })} leading={<ComboboxTile><Plus /></ComboboxTile>}>Connect provider…</ComboboxRow>\n);\n\n<ComboboxInPlace.Provider value>\n  <div className=\"w-model-menu-w\">\n    <Combobox\n      mode=\"popup\" trigger={null} aria-label=\"Models\" searchLabel=\"Search models\" placeholder=\"Search models\" defaultValue=\"model-a\"\n      groups={models('Balanced')} footer={connect()}\n    />\n  </div>\n</ComboboxInPlace.Provider>"
         }
       ]
     },
@@ -24152,16 +24152,16 @@
             "description": "ListRow prop. Media for the thumbnail; makes the leading element a thumb."
           },
           "tint": {
-            "type": "'coral' | 'iris' | 'mint' | 'amber' | 'slate'",
+            "type": "'amber' | 'slate' | 'coral' | 'iris' | 'mint'",
             "default": "iris",
             "required": false,
             "description": "ListRow prop. Identity color of the icon tile.",
             "values": [
+              "amber",
+              "slate",
               "coral",
               "iris",
-              "mint",
-              "amber",
-              "slate"
+              "mint"
             ]
           },
           "title": {
@@ -24269,11 +24269,11 @@
         },
         "tint": {
           "values": [
+            "amber",
+            "slate",
             "coral",
             "iris",
-            "mint",
-            "amber",
-            "slate"
+            "mint"
           ],
           "default": "iris",
           "owner": "ListRow"
@@ -29775,14 +29775,14 @@
             "description": "PolicyFindingsItem prop. Where it applies."
           },
           "severity": {
-            "type": "'warning' | 'error' | 'pass'",
+            "type": "'warning' | 'pass' | 'error'",
             "default": "error",
             "required": false,
             "description": "PolicyFindingsItem prop. Severity.",
             "values": [
               "warning",
-              "error",
-              "pass"
+              "pass",
+              "error"
             ]
           },
           "title": {
@@ -29796,8 +29796,8 @@
         "severity": {
           "values": [
             "warning",
-            "error",
-            "pass"
+            "pass",
+            "error"
           ],
           "default": "error",
           "description": "Row prop (PolicyFindingsItem). Finding severity: the colour of the severity line (danger, warning, success solid) and the hidden word.",
@@ -42747,12 +42747,12 @@
         {
           "id": "checkpoint-timeline-timeline",
           "title": "Checkpoint timeline timeline",
-          "code": "const checkpoints = ({ selected, running = true }: First = {}) => (\n  <>\n    <TimelineItem selected={selected} running={running} title=\"Caustic: spacing and radius\" detail=\"6 tokens, 3 layers\" time=\"now\" />\n    <TimelineItem selected title=\"Mina: Pro card copy\" detail=\"2 layers\" time=\"2m\" />\n    <TimelineItem title=\"Caustic: contrast fixes\" detail=\"2 tokens\" time=\"14m\" />\n    <TimelineItem title=\"Published v2.3\" detail=\"orbit-pay.caustic.app\" time=\"1h\" />\n  </>\n);\n\n<Timeline aria-label=\"Project history\">{checkpoints()}</Timeline>"
+          "code": "const checkpoints = ({ selected, running = true }: First = {}) => (\n  <>\n    <TimelineItem {...defined({ selected, running })} title=\"Caustic: spacing and radius\" detail=\"6 tokens, 3 layers\" time=\"now\" />\n    <TimelineItem selected title=\"Mina: Pro card copy\" detail=\"2 layers\" time=\"2m\" />\n    <TimelineItem title=\"Caustic: contrast fixes\" detail=\"2 tokens\" time=\"14m\" />\n    <TimelineItem title=\"Published v2.3\" detail=\"orbit-pay.caustic.app\" time=\"1h\" />\n  </>\n);\n\n<Timeline aria-label=\"Project history\">{checkpoints()}</Timeline>"
         },
         {
           "id": "revision-history-revisions",
           "title": "Revision history revisions",
-          "code": "const Revisions = ({ selected, running, ...props }: Partial<TimelineProps> & First) => (\n  <Timeline aria-label=\"Revisions\" selectionMode=\"single\" defaultValue=\"pro-card-copy\" {...props}>\n    <TimelineItem itemId=\"spacing-radius\" selected={selected} running={running} title=\"Caustic: spacing and radius\" detail=\"6 tokens, 3 layers\" time=\"2:41\" />\n    <TimelineItem itemId=\"pro-card-copy\" title=\"Mina: Pro card copy\" detail=\"2 layers\" time=\"2:36\" />\n    <TimelineItem itemId=\"contrast-fixes\" title=\"Caustic: contrast fixes\" detail=\"2 tokens\" time=\"2:12\" />\n    <TimelineItem itemId=\"v2-3\" title=\"Published v2.3\" detail=\"orbit-pay.caustic.app\" time=\"1:20\" />\n    <TimelineItem itemId=\"figma-import\" title=\"Imported from Figma\" detail=\"14 frames\" time=\"Mon\" />\n  </Timeline>\n);\n\n<Revisions />"
+          "code": "const Revisions = ({ selected, running, ...props }: Partial<TimelineProps> & First) => (\n  <Timeline aria-label=\"Revisions\" selectionMode=\"single\" defaultValue=\"pro-card-copy\" {...props}>\n    <TimelineItem itemId=\"spacing-radius\" {...defined({ selected, running })} title=\"Caustic: spacing and radius\" detail=\"6 tokens, 3 layers\" time=\"2:41\" />\n    <TimelineItem itemId=\"pro-card-copy\" title=\"Mina: Pro card copy\" detail=\"2 layers\" time=\"2:36\" />\n    <TimelineItem itemId=\"contrast-fixes\" title=\"Caustic: contrast fixes\" detail=\"2 tokens\" time=\"2:12\" />\n    <TimelineItem itemId=\"v2-3\" title=\"Published v2.3\" detail=\"orbit-pay.caustic.app\" time=\"1:20\" />\n    <TimelineItem itemId=\"figma-import\" title=\"Imported from Figma\" detail=\"14 frames\" time=\"Mon\" />\n  </Timeline>\n);\n\n<Revisions />"
         },
         {
           "id": "list-activity-activity-feed",

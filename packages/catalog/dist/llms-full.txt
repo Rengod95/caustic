@@ -1914,7 +1914,7 @@ The default value is marked with *.
 - `radius`: none, xs, sm, md*, lg, xl. Root corner (a composite takes BlockRadius2; full is for single-piece components only). Unset keeps the kind's own: proposal md, review lg, permission and question md, record md.
 - `shadow`: none*, sm, md, lg. Elevation of the root (floating only). Unset: lg for a review panel (none on ghost), none for the resting kinds, which keep their 1px hairline. A set level on a resting kind takes the hairline's place, so the card has one depth cue.
 - `status`: pending*, answered, allowed, denied. pending = the question; answered, allowed and denied collapse it into the one-line record (check on success; denied: x on the neutral track).
-- `kind`: proposal*, review, permission, question. proposal = the plan-mode proposal; review = the batch review panel; permission = the permission prompt; question = the agent asks the person: the permission card with an info message tile, a free body for the choices (ChoiceGroup layout answer, an Input) and the default actions Deny and Answer. Sets the lead (orb or tile), the layout, the role and the default actions.
+- `kind`: proposal*, question, review, permission. proposal = the plan-mode proposal; review = the batch review panel; permission = the permission prompt; question = the agent asks the person: the permission card with an info message tile, a free body for the choices (ChoiceGroup layout answer, an Input) and the default actions Deny and Answer. Sets the lead (orb or tile), the layout, the role and the default actions.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `AgentRequest`
@@ -2540,8 +2540,8 @@ Built from [alignment-pad](alignment-pad.md), [button](button.md), [grid-tracks]
 
 The default value is marked with *.
 
-- `kind`: person*, agent.
-- `color`: coral*, iris, mint, amber, slate. Identity color for people.
+- `kind`: agent, person*.
+- `color`: amber, slate, coral*, iris, mint. Identity color for people.
 - `variant`: solid*, soft, outline, ghost. solid with tone neutral = the identity colour. soft = tone soft fill with tone text; outline = a 1px tone border, no fill; ghost = the initials alone in the tone text. These replace the identity fill.
 - `tone`: neutral*, success, warning, danger, info, agent, accent. neutral keeps the identity colour in the solid variant; any other tone replaces it with the tone family (solid = tone solid with on initials).
 - `radius`: none, xs, sm, md, lg, xl, full*. Corner shape: full (circle, default), md (rounded square) or none (square). The agent core follows it.
@@ -3607,7 +3607,7 @@ Change detail:
 ```tsx
 const Changes = ({ kind, ...props }: Partial<ChangeDetailProps> & Pick<Partial<ChangeDetailItemProps>, 'kind'>) => (
   <ChangeDetail aria-label="Changes in this revision" {...props}>
-    <ChangeDetailItem kind={kind} path="Pro › fill" from="2B1D14" fromSwatch="#2b1d14" to="accent/solid" toSwatch="var(--cs-color-surface-inverse)" />
+    <ChangeDetailItem {...defined({ kind })} path="Pro › fill" from="2B1D14" fromSwatch="#2b1d14" to="accent/solid" toSwatch="var(--cs-color-surface-inverse)" />
     <ChangeDetailItem path="Cards › radius" from="12" to="20" />
     <ChangeDetailItem kind="add" path="Pro › Badge" to="Popular" />
     <ChangeDetailItem kind="del" path="Team › Divider" from="Rectangle 14" />
@@ -4232,7 +4232,7 @@ Realization review:
 ```tsx
 const lines = (kind?: CodeDiffKind, syntax?: CodeDiffSyntax) => (
   <>
-    <CodeDiffLine number={12} kind={kind}><T syntax={syntax}>export function</T> PricingCard({'{ plan }'}) {'{'}</CodeDiffLine>
+    <CodeDiffLine number={12} {...defined({ kind })}><T {...defined({ syntax })}>export function</T> PricingCard({'{ plan }'}) {'{'}</CodeDiffLine>
     <CodeDiffLine number={13} kind="remove">{'  '}<T syntax="keyword">return</T> &lt;Card <T syntax="property">radius</T>=<T syntax="string">"lg"</T> <T syntax="property">padding</T>=<T syntax="string">"6"</T>&gt;</CodeDiffLine>
     <CodeDiffLine number={14} kind="remove">{'    '}&lt;Price <T syntax="property">size</T>=<T syntax="string">"md"</T> /&gt;</CodeDiffLine>
     <CodeDiffLine number={13} kind="add">{'  '}<T syntax="keyword">return</T> &lt;Card <T syntax="property">radius</T>=<T syntax="string">"card"</T> <T syntax="property">padding</T>=<T syntax="string">"card"</T>&gt;</CodeDiffLine>
@@ -6938,7 +6938,7 @@ The default value is marked with *.
 - `reorder`: true, false*.
 
 On `ListRow`:
-- `tint`: coral, iris*, mint, amber, slate.
+- `tint`: amber, slate, coral, iris*, mint.
 
 ## Props of `List`
 
@@ -8251,7 +8251,7 @@ Used by [auto-layout](auto-layout.md), [combobox](combobox.md), [constraints-con
 The default value is marked with *.
 
 On `PolicyFindingsItem`:
-- `severity`: warning, error*, pass. Row prop (PolicyFindingsItem). Finding severity: the colour of the severity line (danger, warning, success solid) and the hidden word.
+- `severity`: warning, pass, error*. Row prop (PolicyFindingsItem). Finding severity: the colour of the severity line (danger, warning, success solid) and the hidden word.
 
 ## Props of `PolicyFindings`
 
@@ -11322,7 +11322,7 @@ Checkpoint timeline timeline:
 ```tsx
 const checkpoints = ({ selected, running = true }: First = {}) => (
   <>
-    <TimelineItem selected={selected} running={running} title="Caustic: spacing and radius" detail="6 tokens, 3 layers" time="now" />
+    <TimelineItem {...defined({ selected, running })} title="Caustic: spacing and radius" detail="6 tokens, 3 layers" time="now" />
     <TimelineItem selected title="Mina: Pro card copy" detail="2 layers" time="2m" />
     <TimelineItem title="Caustic: contrast fixes" detail="2 tokens" time="14m" />
     <TimelineItem title="Published v2.3" detail="orbit-pay.caustic.app" time="1h" />

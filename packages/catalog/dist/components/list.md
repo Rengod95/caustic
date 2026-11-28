@@ -34,7 +34,7 @@ The default value is marked with *.
 - `reorder`: true, false*.
 
 On `ListRow`:
-- `tint`: coral, iris*, mint, amber, slate.
+- `tint`: amber, slate, coral, iris*, mint.
 
 ## Props of `List`
 

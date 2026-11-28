@@ -26,7 +26,7 @@
 The default value is marked with *.
 
 On `PolicyFindingsItem`:
-- `severity`: warning, error*, pass. Row prop (PolicyFindingsItem). Finding severity: the colour of the severity line (danger, warning, success solid) and the hidden word.
+- `severity`: warning, pass, error*. Row prop (PolicyFindingsItem). Finding severity: the colour of the severity line (danger, warning, success solid) and the hidden word.
 
 ## Props of `PolicyFindings`
 
