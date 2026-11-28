@@ -6,8 +6,8 @@ export default [
     props: {},
     steps: [
       {
-        do: 'click',
-        slot: 'root',
+        do: 'press',
+        key: 'Tab',
       },
       {
         do: 'type',
@@ -210,7 +210,7 @@ export default [
     name: 'popup: mixed names the trigger',
     props: {
       mode: 'popup',
-      mixed: true,
+      value: null,
       mixedLabel: 'Mixed',
       defaultOpen: false,
     },
