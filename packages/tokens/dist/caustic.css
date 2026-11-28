@@ -681,6 +681,11 @@
   --cs-size-color-tile-md: 176px;
   --cs-size-color-tile-lg: 224px;
   --cs-size-tool-call-max-h: 320px;
+  --cs-size-card-bleed-xs: 7px;
+  --cs-size-card-bleed-lg: 19px;
+  --cs-size-tree-pad-1: 24px;
+  --cs-size-tree-pad-2: 30px;
+  --cs-size-tree-pad-3: 36px;
   --cs-size-stream-max-h: 240px;
   --cs-size-line-body: 18px;
   --cs-size-pin-stroke-sm: 3px;

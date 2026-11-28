@@ -310,6 +310,11 @@
   --spacing-color-tile-md: var(--cs-size-color-tile-md);
   --spacing-color-tile-lg: var(--cs-size-color-tile-lg);
   --spacing-tool-call-max-h: var(--cs-size-tool-call-max-h);
+  --spacing-card-bleed-xs: var(--cs-size-card-bleed-xs);
+  --spacing-card-bleed-lg: var(--cs-size-card-bleed-lg);
+  --spacing-tree-pad-1: var(--cs-size-tree-pad-1);
+  --spacing-tree-pad-2: var(--cs-size-tree-pad-2);
+  --spacing-tree-pad-3: var(--cs-size-tree-pad-3);
   --spacing-stream-max-h: var(--cs-size-stream-max-h);
   --spacing-line-body: var(--cs-size-line-body);
   --spacing-pin-stroke-sm: var(--cs-size-pin-stroke-sm);
