@@ -139,6 +139,15 @@ describe('init --client', () => {
       assert.ok(!existsSync(join(dir, instruction)), instruction);
     }
   });
+  it('leaves the project untouched when .mcp.json is broken, even with the skill and caustic.json not yet written', () => {
+    const dir = tmp();
+    writeFileSync(join(dir, '.mcp.json'), '{ "mcpServers": ');
+    const r = run(dir, 'init', '--client', 'claude');
+    assert.equal(r.status, 1, r.stderr);
+    assert.ok(r.stderr.includes('.mcp.json'), r.stderr);
+    for (const f of ['caustic.json', 'CLAUDE.md', '.claude/skills/caustic']) assert.ok(!existsSync(join(dir, f)), f);
+    assert.equal(readFileSync(join(dir, '.mcp.json'), 'utf8'), '{ "mcpServers": ');
+  });
   it('--dry-run shows the MCP change and writes no MCP file', () => {
     const dir = tmp();
     const r = run(dir, 'init', '--client', 'claude', '--dry-run');

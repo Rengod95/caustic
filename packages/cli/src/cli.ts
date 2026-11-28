@@ -459,6 +459,9 @@ async function init(p: Parsed, asJson: boolean) {
     const files = [r, ...(r.mcp ? [r.mcp] : [])];
     return out(files.flatMap(f => [f.changed ? `would ${f.created ? 'create' : 'update'} ${f.file}:` : `${f.file} is already up to date`, ...(f.diff ? [f.diff] : [])]));
   }
+  // Check the client files before anything is written. A damaged file (bad JSON, broken markers) then leaves the project
+  // untouched: no skill, no caustic.json, no instruction file.
+  if (client) writeClient(cwd, client, { dryRun: true });
   // With --client, an existing caustic.json (and skill) is kept so the command can be run again to refresh the block.
   if (client && existsSync(join(cwd, 'caustic.json')) && !p.flags.force) {
     const r = writeClient(cwd, client);
