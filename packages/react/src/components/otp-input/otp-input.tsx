@@ -40,10 +40,12 @@ const DIGIT = /^[0-9]$/, ALNUM = /^[0-9A-Za-z]$/;
 const motionOk = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function'
   && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && document.documentElement.dataset['motion'] !== 'reduce';
 
+const digitCellLabel = (index: number) => `Digit ${index + 1}`;
+
 /** One character per cell. Typing advances, Backspace steps back, pasting fills the cells. */
 export function OtpInput({
   length = 6, value, defaultValue = '', separatorAfter, inputMode = 'numeric', invalid, disabled, autoFocus = false, onValueChange, onComplete,
-  cellLabel = i => `Digit ${i + 1}`, variant, radius, size: sizeProp, className, ...props
+  cellLabel = digitCellLabel, variant, radius, size: sizeProp, className, ...props
 }: OtpInputProps): JSX.Element {
   const field = useFieldContext();
   const size = sizeProp ?? (field?.size === 'xs' || field?.size === 'sm' || field?.size === 'md' || field?.size === 'lg' ? field.size : undefined);
@@ -53,36 +55,41 @@ export function OtpInput({
   const isDisabled = disabled ?? field?.disabled ?? false;
   const accepts = (ch: string) => (inputMode === 'numeric' ? DIGIT : ALNUM).test(ch);
   const focusCell = (i: number) => cells.current[Math.max(0, Math.min(length - 1, i))]?.focus();
-  useEffect(() => { if (autoFocus) cells.current[Math.min(code.length, length - 1)]?.focus(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // The autofocus is read once, on mount: the initial values are kept so the effect does not run again as the code grows.
+  const [mountValues] = useState(() => ({ autoFocus, codeLength: code.length, length }));
+  useEffect(() => {
+    if (mountValues.autoFocus) cells.current[Math.min(mountValues.codeLength, mountValues.length - 1)]?.focus();
+  }, [mountValues]);
 
   // Motion. A character that lands pops its cell (a short overshoot); a code that turns invalid shakes the row, cell by
   // cell with a small stagger, so it reads as a wave. Neither plays on first paint or under reduced motion.
-  const [settled, setSettled] = useState(false);
+  // settled is a ref, not state: nothing renders from it, and it flips after the first effects have run.
+  const settled = useRef(false);
   const shown = useRef(code.length);
   const wasInvalid = useRef(isInvalid);
-  useEffect(() => { setSettled(true); }, []);
   useEffect(() => {
     const before = shown.current;
     shown.current = code.length;
-    if (!settled || !motionOk()) return;
+    if (!settled.current || !motionOk()) return;
     for (let i = before; i < code.length; i++) {
       cells.current[i]?.animate(
         [{ transform: 'scale(0.9)' }, { transform: 'scale(1.05)', offset: 0.55 }, { transform: 'scale(1)' }],
         { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
       );
     }
-  }, [code.length, settled]);
+  }, [code.length]);
   useEffect(() => {
     const was = wasInvalid.current;
     wasInvalid.current = isInvalid;
-    if (!settled || was || !isInvalid || !motionOk()) return;
+    if (!settled.current || was || !isInvalid || !motionOk()) return;
     cells.current.forEach((cell, i) => {
       cell?.parentElement?.animate(
         [{ transform: 'translateX(0)' }, { transform: 'translateX(-4px)', offset: 0.2 }, { transform: 'translateX(3px)', offset: 0.45 }, { transform: 'translateX(-2px)', offset: 0.7 }, { transform: 'translateX(0)' }],
         { duration: 360, delay: i * 24, easing: 'ease-out' },
       );
     });
-  }, [isInvalid, settled]);
+  }, [isInvalid]);
+  useEffect(() => { settled.current = true; }, []);
 
   // Codes are kept compact: a character always lands in the first empty cell at or before the one pressed.
   const write = (i: number, ch: string) => {
@@ -105,7 +112,7 @@ export function OtpInput({
   };
   const paste = (i: number, e: ClipboardEvent<HTMLInputElement>) => {
     e.preventDefault();
-    const text = [...e.clipboardData.getData('text')].filter(accepts).join('');
+    const text = e.clipboardData.getData('text').split('').filter(accepts).join('');
     if (!text) return;
     const at = Math.min(i, code.length);
     const next = (code.slice(0, at) + text).slice(0, length);
@@ -114,7 +121,7 @@ export function OtpInput({
   };
   // Fallback for input methods that skip key events (mobile keyboards, autofill): take the last accepted character.
   const change = (i: number, raw: string) => {
-    const ch = [...raw].filter(accepts).pop();
+    const ch = raw.split('').findLast(accepts);
     if (ch) write(i, ch);
   };
 

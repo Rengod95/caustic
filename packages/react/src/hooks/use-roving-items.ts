@@ -18,7 +18,7 @@ export function useRovingItems({ selector, onEscape, onTab, onKeyDown }: RovingO
     onKeyDown?.(e);
     if (e.defaultPrevented) return;
     const items = Array.from(e.currentTarget.querySelectorAll<HTMLElement>(selector));
-    const at = items.indexOf(document.activeElement as HTMLElement);
+    const at = items.findIndex(item => item === document.activeElement);
     const go = (i: number) => { e.preventDefault(); items[(i + items.length) % items.length]?.focus(); };
     if (e.key === 'ArrowDown') go(at < 0 ? 0 : at + 1);
     else if (e.key === 'ArrowUp') go(at < 0 ? items.length - 1 : at - 1);

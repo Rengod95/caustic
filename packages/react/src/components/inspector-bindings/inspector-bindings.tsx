@@ -1,7 +1,7 @@
 'use client';
 import { ChevronDown, Link2, Plus, Unlink } from '../../icons/index.ts';
 import {
-  cloneElement, createContext, Fragment, isValidElement, type ComponentProps, type MouseEvent, type ReactElement, type ReactNode, useContext,
+  cloneElement, createContext, Fragment, isValidElement, type ComponentProps, type MouseEvent, type ReactNode, useContext, useMemo,
   type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
@@ -83,8 +83,9 @@ export interface InspectorBindingsProps extends ComponentProps<'div'> {
 export function InspectorBindings({
   addLabel, addDisabled = false, onAdd, variant, radius, size, className, children, ...props
 }: InspectorBindingsProps): JSX.Element {
+  const style = useMemo(() => ({ variant, radius, size }), [variant, radius, size]);
   return (
-    <BindingsContext.Provider value={{ variant, radius, size }}>
+    <BindingsContext.Provider value={style}>
       <div data-slot="inspector-bindings" className={cn(inspectorBindingsVariants(), className)} {...props}>
         {children}
         <button type="button" data-slot="inspector-bindings-add" disabled={addDisabled} className={cn(inspectorBindingsAddVariants({ size }), inspectorBindingsFrameVariants({ radius }))} onClick={onAdd}>
@@ -119,7 +120,7 @@ export function InspectorBindingsRow({
   const selectorBody = (label: ReactNode) => (
     <>
       <Link2 data-slot="inspector-bindings-link" aria-hidden className={cn(inspectorBindingsGlyphVariants(glyph))} />
-      {swatch != null && (
+      {swatch !== null && swatch !== undefined && (
         <span
           data-slot="inspector-bindings-swatch" aria-hidden className={inspectorBindingsSwatchVariants()}
           style={color ? cssVars({ '--swatch': color }) : undefined}
@@ -131,6 +132,15 @@ export function InspectorBindingsRow({
       <ChevronDown data-slot="inspector-bindings-chevron" aria-hidden className={cn('ms-auto', inspectorBindingsGlyphVariants(glyph))} />
     </>
   );
+  // The Select leading slot: the link glyph and the swatch, as the selector draws them.
+  const leadingSlot = { leading: (
+    <>
+      <Link2 data-slot="inspector-bindings-link" aria-hidden className={cn(inspectorBindingsGlyphVariants(glyph))} />
+      {swatch !== null && swatch !== undefined && (
+        <span data-slot="inspector-bindings-swatch" aria-hidden className={inspectorBindingsSwatchVariants()} style={color ? cssVars({ '--swatch': color }) : undefined}>{color ? null : swatch}</span>
+      )}
+    </>
+  ) };
   return (
     <div
       data-slot="inspector-bindings-row" role="group" data-binding={binding ?? 'bound'}
@@ -138,7 +148,7 @@ export function InspectorBindingsRow({
       className={cn(inspectorBindingsRowVariants({ size }), inspectorBindingsFrameVariants({ radius }), className)} {...props}
     >
       <span data-slot="inspector-bindings-property" className={inspectorBindingsPropertyVariants()}>
-        {icon != null && <span aria-hidden className={inspectorBindingsPropertyIconVariants()}>{icon}</span>}
+        {icon !== null && icon !== undefined && <span aria-hidden className={inspectorBindingsPropertyIconVariants()}>{icon}</span>}
         {property}
       </span>
       <span data-slot="inspector-bindings-action" className={inspectorBindingsActionVariants({ reveal: !mixed })}>
@@ -152,14 +162,7 @@ export function InspectorBindingsRow({
           value={mixed || value === undefined ? '' : value} placeholder={mixed && mixedLabel ? mixedLabel : placeholder}
           disabled={disabled || readOnly}
           onValueChange={next => { if (!inert) onValueChange?.(next); }}
-          {...({ leading: (
-            <>
-              <Link2 data-slot="inspector-bindings-link" aria-hidden className={cn(inspectorBindingsGlyphVariants(glyph))} />
-              {swatch != null && (
-                <span data-slot="inspector-bindings-swatch" aria-hidden className={inspectorBindingsSwatchVariants()} style={color ? cssVars({ '--swatch': color }) : undefined}>{color ? null : swatch}</span>
-              )}
-            </>
-          ) } as object)}
+          {...leadingSlot}
         >
           {options.map((option, i) => (
             <Fragment key={option.value}>
@@ -168,14 +171,14 @@ export function InspectorBindingsRow({
             </Fragment>
           ))}
         </Select>
-      ) : selectorAsChild && isValidElement(children)
-        ? cloneElement(children as ReactElement<ComponentProps<'button'>>, selectorProps, selectorBody((children as ReactElement<{ children?: ReactNode }>).props.children ?? token))
+      ) : selectorAsChild && isValidElement<ComponentProps<'button'>>(children)
+        ? cloneElement(children, selectorProps, selectorBody(children.props.children ?? token))
         : (
           <button type="button" aria-haspopup="dialog" {...selectorProps} data-slot="inspector-bindings-selector" onClick={inert ? undefined : onPick}>
             {selectorBody(token)}
           </button>
         )}
-      {context != null && context.length > 0 && (
+      {context !== null && context !== undefined && context.length > 0 && (
         <div data-slot="inspector-bindings-context" className={inspectorBindingsContextVariants({ binding: rowBinding })}>
           {context.map((fact, i) => <span key={i}>{fact}</span>)}
         </div>

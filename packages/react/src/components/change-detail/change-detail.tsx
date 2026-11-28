@@ -1,6 +1,6 @@
 'use client';
 import { ArrowRight } from '../../icons/index.ts';
-import { createContext, useContext, type ComponentProps, type ReactNode, type JSX } from 'react';
+import { createContext, useContext, useMemo, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
@@ -23,8 +23,9 @@ export interface ChangeDetailProps extends ComponentProps<'ul'> {
 
 /** The changes of one revision: kind, layer path and old / new values. Machine output, read-only. */
 export function ChangeDetail({ variant, radius, size, className, ...props }: ChangeDetailProps): JSX.Element {
+  const contextValue = useMemo(() => defined({ variant, size }), [variant, size]);
   return (
-    <ChangeDetailContext.Provider value={defined({ variant, size })}>
+    <ChangeDetailContext.Provider value={contextValue}>
       <ul data-slot="change-detail" className={cn(changeDetailVariants({ variant, size }), changeDetailShapeVariants({ radius }), className)} {...props} />
     </ChangeDetailContext.Provider>
   );
@@ -58,15 +59,15 @@ const text = (node: ReactNode) => (typeof node === 'string' || typeof node === '
 export function ChangeDetailItem({ kind = 'mod', path, from, to, fromSwatch, toSwatch, className, ...props }: ChangeDetailItemProps): JSX.Element {
   const { variant, size } = useContext(ChangeDetailContext);
   const p = text(path), f = text(from), t = text(to);
-  const label = p == null ? undefined : `${KIND_WORD[kind]} ${p.replace(/\s*›\s*/g, ' ')}${f != null ? `, from ${f}` : ''}${t != null ? `${f != null ? ' to' : ', to'} ${t}` : ''}`;
+  const label = p === null || p === undefined ? undefined : `${KIND_WORD[kind]} ${p.replace(/\s*›\s*/g, ' ')}${f !== null && f !== undefined ? `, from ${f}` : ''}${t !== null && t !== undefined ? `${f !== null && f !== undefined ? ' to' : ', to'} ${t}` : ''}`;
   return (
     <li data-slot="change-detail-item" data-kind={kind} aria-label={label} className={cn(changeDetailItemVariants({ size }), className)} {...props}>
       <span data-slot="change-detail-kind" data-kind={kind} aria-hidden="true" className={cn(changeDetailKindVariants({ kind, variant, size }))}>{KIND_TEXT[kind]}</span>
       <span data-slot="change-detail-path" className={cn(changeDetailPathVariants({ size }))}>{path}</span>
       <span data-slot="change-detail-values" className={cn(changeDetailValuesVariants({ size }))}>
-        {from != null && <del data-slot="change-detail-from" className={changeDetailFromVariants()}>{swatch(fromSwatch)}{from}</del>}
-        {from != null && to != null && <span data-slot="change-detail-arrow" aria-hidden="true" className={cn(changeDetailArrowVariants())}><ArrowRight /></span>}
-        {to != null && <ins data-slot="change-detail-to" className={changeDetailToVariants()}>{swatch(toSwatch)}{to}</ins>}
+        {from !== null && from !== undefined && <del data-slot="change-detail-from" className={changeDetailFromVariants()}>{swatch(fromSwatch)}{from}</del>}
+        {from !== null && from !== undefined && to !== null && to !== undefined && <span data-slot="change-detail-arrow" aria-hidden="true" className={cn(changeDetailArrowVariants())}><ArrowRight /></span>}
+        {to !== null && to !== undefined && <ins data-slot="change-detail-to" className={changeDetailToVariants()}>{swatch(toSwatch)}{to}</ins>}
       </span>
     </li>
   );

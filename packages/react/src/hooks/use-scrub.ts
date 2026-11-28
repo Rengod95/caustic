@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
 
 /**
  * Drag-to-scrub for numeric labels. Every 2px of horizontal travel is one step;
@@ -30,12 +30,15 @@ export interface ScrubResult {
   handlers: ScrubHandlers;
 }
 
+const release = (e: PointerEvent<HTMLElement>) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); };
+
 export function useScrub(get: () => number, set: (v: number) => void, step = 1, options: ScrubOptions = {}): ScrubResult {
   const origin = useRef<{ x: number; v: number; moved: boolean } | null>(null);
   const [scrubbing, setScrubbing] = useState(false);
-  const opts = useRef(options); opts.current = options;
+  const opts = useRef(options);
+  useLayoutEffect(() => { opts.current = options; });
   useEffect(() => {
-    if (!scrubbing) return;
+    if (!scrubbing) return undefined;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || !origin.current) return;
       origin.current = null; setScrubbing(false); opts.current.onCancel?.();
@@ -43,7 +46,6 @@ export function useScrub(get: () => number, set: (v: number) => void, step = 1, 
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [scrubbing]);
-  const release = (e: PointerEvent<HTMLElement>) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); };
   return {
     scrubbing,
     handlers: {

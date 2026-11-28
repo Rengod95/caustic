@@ -19,7 +19,7 @@ export const defaultGradient: GradientValue = {
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 const toPx = (p: GradientPoint, box: BoxSize) => ({ x: (p.x / 100) * box.w, y: (p.y / 100) * box.h });
 
-export const sortStops = (stops: GradientStopData[]): GradientStopData[] => [...stops].sort((a, b) => a.position - b.position);
+export const sortStops = (stops: GradientStopData[]): GradientStopData[] => stops.toSorted((a, b) => a.position - b.position);
 
 /** Axis angle in degrees, clockwise from straight up, measured in px so it follows the handles on screen. */
 export function axisAngle(start: GradientPoint, end: GradientPoint, box: BoxSize): number {

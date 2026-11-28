@@ -8,7 +8,7 @@ export type { ClassProp };
  * The call signature of a cva function whose variant axes are `P`. Every axis is optional and may be null or undefined,
  * and the class and className escape hatches are always accepted.
  */
-export type VariantFn<P> = (props?: ({ [K in keyof P]?: P[K] | null | undefined } & ClassProp) | undefined) => string;
+export type VariantFn<P> = (props?: { [K in keyof P]?: P[K] | null | undefined } & ClassProp) => string;
 
 /** The call signature of a cva function with no variant axes. */
-export type StaticVariantFn = (props?: ClassProp | undefined) => string;
+export type StaticVariantFn = (props?: ClassProp) => string;

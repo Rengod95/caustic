@@ -65,7 +65,8 @@ export function Toast({
 }: ToastProps): JSX.Element {
   const t = tone ?? 'success';
   const z = size ?? 'md';
-  const duration = durationProp ?? toastDuration(t, actionLabel != null || action != null);
+  const hasAction = (actionLabel !== null && actionLabel !== undefined) || (action !== null && action !== undefined);
+  const duration = durationProp ?? toastDuration(t, hasAction);
   const [paused, setPaused] = useState(false);
   // The countdown calls the latest onDismiss; a parent that re-renders with a new function does not restart it.
   const dismissRef = useRef(onDismiss);
@@ -73,7 +74,7 @@ export function Toast({
   const timer = useRef<DismissTimer | null>(null);
   const armed = !inline && t !== 'danger' && duration > 0;
   useEffect(() => {
-    if (!armed) return;
+    if (!armed) return undefined;
     const clock = new DismissTimer(duration, () => dismissRef.current?.());
     timer.current = clock;
     return () => { clock.stop(); timer.current = null; };
@@ -94,7 +95,7 @@ export function Toast({
   return (
     <div
       role={t === 'danger' ? 'alert' : 'status'} tabIndex={-1} data-slot="toast" data-tone={t}
-      className={cn(toastVariants({ variant, tone: t, action: actionLabel != null || action != null || dismissLabel != null, size: z, radius, shadow }), className)}
+      className={cn(toastVariants({ variant, tone: t, action: hasAction || (dismissLabel !== null && dismissLabel !== undefined), size: z, radius, shadow }), className)}
       onPointerMove={(e: PointerEvent<HTMLDivElement>) => { onPointerMove?.(e); if (e.movementX !== 0 || e.movementY !== 0) setPaused(true); }}
       onPointerLeave={(e: PointerEvent<HTMLDivElement>) => { onPointerLeave?.(e); setPaused(false); }}
       onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
@@ -104,15 +105,15 @@ export function Toast({
         {t === 'neutral'
           ? null
           : <span data-slot="toast-icon" aria-hidden="true" className={toastMark({ tone: t, align: iconAlign ?? 'start', size: z })}>{glyph[t]}</span>}
-        <div data-slot="toast-title" className={cn(t === 'neutral' ? 'col-span-full' : 'col-start-2', z === 'lg' ? 'text-body font-medium' : z === 'xs' ? 'text-small font-medium' : 'text-body font-medium', 'text-text')}>{statusLabel != null && <span className="sr-only">{statusLabel}: </span>}{title}</div>
-        {description != null && <div data-slot="toast-description" className={cn(t === 'neutral' ? 'col-span-full' : 'col-start-2', 'text-small font-normal', t === 'danger' ? 'text-danger-text' : 'text-text-secondary')}>{description}</div>}
+        <div data-slot="toast-title" className={cn(t === 'neutral' ? 'col-span-full' : 'col-start-2', z === 'lg' ? 'text-body font-medium' : z === 'xs' ? 'text-small font-medium' : 'text-body font-medium', 'text-text')}>{statusLabel !== null && statusLabel !== undefined && <span className="sr-only">{statusLabel}: </span>}{title}</div>
+        {description !== null && description !== undefined && <div data-slot="toast-description" className={cn(t === 'neutral' ? 'col-span-full' : 'col-start-2', 'text-small font-normal', t === 'danger' ? 'text-danger-text' : 'text-text-secondary')}>{description}</div>}
       </div>
-      {action != null && <div data-slot="toast-action" className="flex flex-none items-center">{action}</div>}
-      {action == null && actionLabel != null && (
+      {action !== null && action !== undefined && <div data-slot="toast-action" className="flex flex-none items-center">{action}</div>}
+      {(action === null || action === undefined) && actionLabel !== null && actionLabel !== undefined && (
         <Button data-slot="toast-action" size="xs" variant="ghost" onClick={() => onAction?.()}>{actionLabel}</Button>
       )}
-      {dismissLabel != null && (
-        <IconButton data-slot="toast-close" size="xs" variant="ghost" label={dismissLabel} className={actionLabel != null || action != null ? '-ms-4' : undefined} onClick={() => onDismiss?.()}><X /></IconButton>
+      {dismissLabel !== null && dismissLabel !== undefined && (
+        <IconButton data-slot="toast-close" size="xs" variant="ghost" label={dismissLabel} className={hasAction ? '-ms-4' : undefined} onClick={() => onDismiss?.()}><X /></IconButton>
       )}
     </div>
   );

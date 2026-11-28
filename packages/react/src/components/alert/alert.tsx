@@ -61,7 +61,7 @@ export function Alert({
   const t: Tone = tone ?? 'info';
   const v = variant ?? 'outline';
   const hasActions = (actions?.length ?? 0) > 0;
-  const hasAction = action != null || hasActions;
+  const hasAction = (action !== null && action !== undefined) || hasActions;
   return (
     <div
       role={t === 'danger' ? 'alert' : 'status'} data-slot="alert" data-tone={t} data-variant={v}
@@ -77,7 +77,7 @@ export function Alert({
           {actions?.map((a, i) => {
             // Tone-matched: primary = tone solid, the rest tone soft.
             const tv = { tone: t, variant: a.primary ? 'solid' as const : 'soft' as const };
-            return a.href != null
+            return a.href !== null && a.href !== undefined
               ? <Button key={i} asChild size="xs" {...tv}><a href={a.href} onClick={a.onClick}>{a.label}</a></Button>
               : <Button key={i} size="xs" {...tv} onClick={a.onClick}>{a.label}</Button>;
           })}

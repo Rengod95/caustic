@@ -1,7 +1,7 @@
 'use client';
 import { Check, ChevronRight, GripVertical, Plus } from '../../icons/index.ts';
 import {
-  Children, cloneElement, createContext, isValidElement, useContext, useEffect, useId, useLayoutEffect, useRef, useState,
+  Children, cloneElement, createContext, isValidElement, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState,
   type ComponentProps, type KeyboardEvent, type MouseEvent, type MouseEventHandler, type PointerEvent,
   type ReactElement, type ReactNode, type Ref, type JSX,
 } from 'react';
@@ -48,15 +48,18 @@ const EnterContext = createContext(false);
 /** For a row that is leaving: List's callback that drops it once its exit has played. null while the row stays. */
 const LeaveContext = createContext<(() => void) | null>(null);
 
-const nodeKey = (n: ReactNode) => (isValidElement(n) ? String(n.key) : String(n));
+/** A child's identity: its React key, or its text. */
+const nodeKey = (n: ReactNode): string => (isValidElement(n) ? String(n.key) : typeof n === 'string' || typeof n === 'number' ? String(n) : 'node');
 const isRow = (n: ReactNode): n is ReactElement<ListRowProps> => isValidElement(n) && n.type === ListRow;
+/** The identity of a row (its itemValue), or undefined for a child that is not a row or has none. */
+const rowValue = (n: ReactNode): string | undefined => (isRow(n) ? n.props.itemValue : undefined);
 
 interface RowCtx { itemValue: string | undefined; disabled: boolean; lifted: boolean; actions: RowActions | null }
 const RowContext = createContext<RowCtx | null>(null);
 
 const setRef = <T,>(ref: Ref<T> | undefined, el: T | null) => {
   if (typeof ref === 'function') ref(el);
-  else if (ref) (ref as { current: T | null }).current = el;
+  else if (ref) ref.current = el;
 };
 
 // ── Group
@@ -169,18 +172,20 @@ export function List(props: ListProps): JSX.Element {
   // A removed row stays drawn, leaving, until its exit has played (usePresence). A list with an external reorder cannot keep a
   // leaving row in that order, so it goes at once.
   const { entries, exited } = usePresence(nodes, nodeKey);
-  const live = entries.filter(e => e.present || (isRow(e.item) && reorderProp == null));
-  const rowValue = (n: ReactNode) => (isRow(n) ? n.props.itemValue : undefined);
-  const rows = live.filter(e => rowValue(e.item) != null);
-  const items = rows.map(e => {
-    const r = (e.item as ReactElement<ListRowProps>).props;
-    return { id: r.itemValue!, title: rowText(r.title), disabled: !!r.disabled || !e.present, exiting: !e.present };
+  const live = entries.filter(e => e.present || (isRow(e.item) && (reorderProp === null || reorderProp === undefined)));
+  // The rows with an identity (itemValue) take part in the order: each with its entry and its props.
+  const rows = live.flatMap(e => {
+    const id = rowValue(e.item);
+    return isRow(e.item) && id !== undefined && id !== null ? [{ entry: e, id, row: e.item.props }] : [];
   });
+  const items = rows.map(({ entry, id, row }) => ({ id, title: rowText(row.title), disabled: !!row.disabled || !entry.present, exiting: !entry.present }));
+  // The first row that can be chosen: present, and not disabled (the same test as its item's `disabled`).
+  const firstValue = rows.find(r => !r.row.disabled && r.entry.present)?.id;
   // A controlled order does not list a leaving row: it goes back among the others, where the children still have it.
   const controlled = order && [...order];
   if (controlled) live.forEach((e, i) => {
     const id = rowValue(e.item);
-    if (!e.present && id != null && !controlled.includes(id)) controlled.splice(Math.min(i, controlled.length), 0, id);
+    if (!e.present && id !== undefined && id !== null && !controlled.includes(id)) controlled.splice(Math.min(i, controlled.length), 0, id);
   });
 
   const ownSelection = useListSelection(defined({ mode: selectionMode, indicator, value, defaultValue, onValueChange, disabled }));
@@ -199,7 +204,7 @@ export function List(props: ListProps): JSX.Element {
   useFlip(
     rootRef, ':scope > [data-slot="list-items"] > [data-flip-id]', 'flipId',
     // Rows opening or closing glide through their own height (playRowPresence), so the rows after them must not also be moved.
-    !animating && (reorder == null || (!reorder.drag && reorder.picked == null && !reorder.keyboardCommit)),
+    !animating && (reorder === null || (!reorder.drag && (reorder.picked === null || reorder.picked === undefined) && !reorder.keyboardCommit)),
   );
 
   const setRoot = (el: HTMLDivElement | null) => {
@@ -210,32 +215,22 @@ export function List(props: ListProps): JSX.Element {
   };
 
   // A reorderable list draws its rows in the current order; other children (ListAddRow) keep their place after them.
-  let shown = live;
-  if (reorder) {
-    shown = [...rows].sort((a, b) => reorder.shown.indexOf(rowValue(a.item)!) - reorder.shown.indexOf(rowValue(b.item)!));
-    shown.push(...live.filter(e => !rows.includes(e)));
-  }
-  const firstValue = items.find(i => !i.disabled)?.id;
+  const shown = reorder === null ? live : [
+    ...rows.toSorted((a, b) => reorder.shown.indexOf(a.id) - reorder.shown.indexOf(b.id)).map(r => r.entry),
+    ...live.filter(e => !rows.some(r => r.entry === e)),
+  ];
 
   // Rows get data-flip-id (their React key: the identity the DOM keeps) and, while they leave, the closed state.
   const drawEntry = (e: (typeof entries)[number]) => {
     const { key, item, present } = e;
-    if (!isValidElement(item) || item.type !== ListRow) return item;
-    const leaving = present ? {} : {
-      'data-state': 'closed', 'aria-hidden': true, inert: true,
-    };
-    return (
-      <EnterContext.Provider key={key} value={!mounted.has(key)}>
-        <LeaveContext.Provider value={present ? null : () => exited(key)}>
-          {cloneElement(item as ReactElement<Record<string, unknown>>, { 'data-flip-id': key, ...leaving })}
-        </LeaveContext.Provider>
-      </EnterContext.Provider>
-    );
+    if (!isValidElement<Record<string, unknown>>(item) || item.type !== ListRow) return item;
+    return <ListEntry key={key} entryKey={key} item={item} present={present} entered={!mounted.has(key)} exited={exited} />;
   };
   const surfaceVariant: ListVariant = variant ?? 'grouped';
+  const listCtx = useMemo<ListCtx>(() => ({ rowSize, surface, rowActions: actionsMode, disabled, firstValue }), [rowSize, surface, actionsMode, disabled, firstValue]);
 
   return (
-    <ListContext.Provider value={{ rowSize, surface, rowActions: actionsMode, disabled, firstValue }}>
+    <ListContext.Provider value={listCtx}>
       <SelectionContext.Provider value={selection}>
         <ReorderContext.Provider value={reorder}>
           <div
@@ -243,7 +238,7 @@ export function List(props: ListProps): JSX.Element {
             data-selection={selection?.mode} data-indicator={selection?.mode === 'single' ? selection.indicator : undefined}
             data-pointer-drag={reorder?.drag ? '' : undefined} data-settling={reorder?.settling ? '' : undefined}
             role={selection ? (selection.mode === 'single' ? 'radiogroup' : 'group') : undefined}
-            aria-labelledby={selection && heading != null ? headingId : undefined} aria-label={selection && heading == null ? ariaLabel : undefined}
+            aria-labelledby={selection && heading !== null && heading !== undefined ? headingId : undefined} aria-label={selection && (heading === null || heading === undefined) ? ariaLabel : undefined}
             className={cn(
               listVariants({ variant: surfaceVariant, radius }), surface === 'opaque' && listOpaqueVariants({ rowSize }),
               listDividersVariants({ dividers }), className,
@@ -251,14 +246,14 @@ export function List(props: ListProps): JSX.Element {
             onKeyDown={(e: KeyboardEvent<HTMLDivElement>) => { onKeyDown?.(e); selection?.onKeyDown(e); }}
             {...rest}
           >
-            {heading != null && (
+            {heading !== null && heading !== undefined && (
               <div data-slot="list-heading" data-band={headingBand || undefined} className={cn(listHeadingVariants({ surface, rowSize, band: headingBand }))}>
                 <span data-slot="list-heading-title" id={headingId} className={listHeadingTitleVariants()}>{heading}</span>
-                {headingEnd != null && <span data-slot="list-heading-end" className={listHeadingEndVariants({ surface })}>{headingEnd}</span>}
+                {headingEnd !== null && headingEnd !== undefined && <span data-slot="list-heading-end" className={listHeadingEndVariants({ surface })}>{headingEnd}</span>}
               </div>
             )}
             <ul
-              data-slot="list-items" role="list" aria-labelledby={heading != null ? headingId : undefined} aria-label={heading != null ? undefined : ariaLabel}
+              data-slot="list-items" role="list" aria-labelledby={heading !== null && heading !== undefined ? headingId : undefined} aria-label={heading === null || heading === undefined ? ariaLabel : undefined}
               className={listItemsVariants({ dividers, rowSize })}
             >
               {shown.map(drawEntry)}
@@ -269,6 +264,25 @@ export function List(props: ListProps): JSX.Element {
         </ReorderContext.Provider>
       </SelectionContext.Provider>
     </ListContext.Provider>
+  );
+}
+
+/** One child of a List with its enter and leave state: a row added after the list mounted rises in, and a leaving row closes until List drops it. */
+function ListEntry({ entryKey, item, present, entered, exited }: {
+  entryKey: string; item: ReactElement<Record<string, unknown>>; present: boolean; entered: boolean; exited: (key: string) => void;
+}): JSX.Element {
+  // Stable per row: the leaving row calls it once its exit has played.
+  const leave = useCallback(() => exited(entryKey), [exited, entryKey]);
+  const leaving = present ? {} : {
+    'data-state': 'closed', 'aria-hidden': true, inert: true,
+  };
+  const leaveFn = present ? null : leave;
+  return (
+    <EnterContext.Provider value={entered}>
+      <LeaveContext.Provider value={leaveFn}>
+        {cloneElement(item, { 'data-flip-id': entryKey, ...leaving })}
+      </LeaveContext.Provider>
+    </EnterContext.Provider>
   );
 }
 
@@ -335,14 +349,16 @@ export function ListRow({
   // Insert and remove (playRowPresence): a row added after the list mounted opens its height; a leaving row closes it, then List drops it.
   const leave = useContext(LeaveContext);
   const leaveRef = useRef(leave);
-  leaveRef.current = leave;
+  useLayoutEffect(() => { leaveRef.current = leave; });
   const rowEl = useRef<HTMLLIElement | null>(null);
   useLayoutEffect(() => {
     if (enter && rowEl.current) return playRowPresence(rowEl.current, 'enter');
-  }, []);
+    return undefined;
+  }, [enter]);
   const leaving = leave !== null;
   useLayoutEffect(() => {
     if (leaving && rowEl.current) return playRowPresence(rowEl.current, 'exit', () => leaveRef.current?.());
+    return undefined;
   }, [leaving]);
   const rowSize = rowSizeProp ?? list.rowSize;
   const uid = useId();
@@ -350,49 +366,51 @@ export function ListRow({
   const descId = `${uid}-desc`;
 
   const off = disabledProp || list.disabled;
-  const choice = selection && selection.mode !== 'none' && itemValue != null ? selection : null;
-  const moving = reorder && reorder.enabled && itemValue != null ? reorder : null;
+  // The row's identity (itemValue): a choice and a moving row need one.
+  const rowId = itemValue ?? null;
+  const choice = selection && selection.mode !== 'none' && rowId !== null ? selection : null;
+  const moving = reorder && reorder.enabled && rowId !== null ? reorder : null;
   const actionsMode: ListRowActionsMode = actions?.length ? list.rowActions : 'none';
   const ra = useRowActions({ mode: actionsMode === 'none' ? 'hover' : actionsMode, actions, onAction, open, defaultOpen, onOpenChange });
   const swipe = actionsMode === 'swipe';
 
-  const checked = !!choice && choice.isSelected(itemValue!);
-  const held = !!moving && moving.drag?.id === itemValue;
-  const lifted = dragging || (!!moving && (moving.picked === itemValue || held));
+  const checked = choice !== null && rowId !== null && choice.isSelected(rowId);
+  const held = moving !== null && moving.drag?.id === rowId;
+  const lifted = dragging || (moving !== null && (moving.picked === rowId || held));
   const ownIndicator = isValidElement(leading) && leading.type === ListRowIndicator;
   const leadMark = !!choice && (choice.mode === 'multiple' || choice.indicator === 'radio') && !ownIndicator;
   const endTick = !!choice && choice.mode === 'single' && choice.indicator === 'check' && !ownIndicator;
 
-  const kind = thumb != null ? 'thumb' : ownIndicator ? 'check' : leading != null ? 'avatar' : icon != null ? 'tile'
+  const kind = thumb !== null && thumb !== undefined ? 'thumb' : ownIndicator ? 'check' : leading !== null && leading !== undefined ? 'avatar' : icon !== null && icon !== undefined ? 'tile'
     : leadMark ? 'check' : moving ? (moving.numbered ? 'grip-index' : 'grip') : 'none';
-  const interactive = asChild || href != null || onClick != null;
+  const interactive = asChild || (href !== null && href !== undefined) || (onClick !== null && onClick !== undefined);
   const triggerProps = {
     'aria-labelledby': titleId,
-    'aria-describedby': description != null ? descId : undefined,
+    'aria-describedby': description !== null && description !== undefined ? descId : undefined,
     className: listTriggerVariants(),
     onClick,
   };
   let trigger: ReactNode = null;
   if (choice) {
-    const tabbable = choice.mode === 'multiple' || checked || (choice.selected.length === 0 && itemValue === list.firstValue);
+    const tabbable = choice.mode === 'multiple' || checked || (choice.selected.length === 0 && rowId === list.firstValue);
     trigger = (
       <button
         data-slot="list-trigger" type="button" role={choice.mode === 'multiple' ? 'checkbox' : 'radio'} aria-checked={checked}
         tabIndex={tabbable ? 0 : -1} disabled={off || choice.disabled} {...triggerProps}
-        onClick={(e: MouseEvent<HTMLButtonElement>) => { onClick?.(e); if (!e.defaultPrevented) choice.select(itemValue!); }}
+        onClick={(e: MouseEvent<HTMLButtonElement>) => { onClick?.(e); if (!e.defaultPrevented && rowId !== null) choice.select(rowId); }}
       />
     );
   } else if (interactive) {
-    if (asChild && isValidElement(children)) {
-      trigger = cloneElement(children as ReactElement<Record<string, unknown>>, { 'data-slot': 'list-trigger', ...triggerProps });
-    } else if (href != null) {
+    if (asChild && isValidElement<Record<string, unknown>>(children)) {
+      trigger = cloneElement(children, { 'data-slot': 'list-trigger', ...triggerProps });
+    } else if (href !== null && href !== undefined) {
       trigger = <a data-slot="list-trigger" href={href} {...triggerProps} />;
     } else {
       trigger = <button data-slot="list-trigger" type="button" disabled={off} {...triggerProps} />;
     }
   }
-  const rowDisabled = off || (choice?.disabled ?? false) || (moving?.isDisabled(itemValue!) ?? false);
-  const rowCtx: RowCtx = { itemValue, disabled: rowDisabled, lifted, actions: actionsMode === 'none' ? null : ra };
+  const rowDisabled = off || (choice?.disabled ?? false) || (moving !== null && rowId !== null ? moving.isDisabled(rowId) : false);
+  const rowCtx = useMemo<RowCtx>(() => ({ itemValue, disabled: rowDisabled, lifted, actions: actionsMode === 'none' ? null : ra }), [itemValue, rowDisabled, lifted, actionsMode, ra]);
   const setRow = (el: HTMLLIElement | null) => { rowEl.current = el; ra.rowProps.ref.current = el; setRef(ref, el); };
   const keyDown = (e: KeyboardEvent<HTMLLIElement>) => { onKeyDown?.(e); ra.rowProps.onKeyDown(e); };
   const common = {
@@ -405,31 +423,31 @@ export function ListRow({
     return (
       <li data-slot="list-row" {...common} data-lead="none" ref={setRow} className={cn(listOpaqueRowVariants({ rowSize, enter }), className)} style={style} onKeyDown={keyDown} {...props}>
         {trigger}
-        {icon != null ? <span data-slot="list-glyph" aria-hidden className={listGlyphVariants()}>{icon}</span> : (leading ?? <span aria-hidden />)}
+        {icon !== null && icon !== undefined ? <span data-slot="list-glyph" aria-hidden className={listGlyphVariants()}>{icon}</span> : (leading ?? <span aria-hidden />)}
         <span data-slot="list-text" className={listInlineTextVariants()}>
           <span data-slot="list-title" id={titleId}>{title}</span>
-          {description != null && <>{' '}<span data-slot="list-row-description" id={descId} className={listInlineDescriptionVariants()}>{description}</span></>}
+          {description !== null && description !== undefined && <>{' '}<span data-slot="list-row-description" id={descId} className={listInlineDescriptionVariants()}>{description}</span></>}
         </span>
-        {end != null && <span data-slot="list-end" className={listInlineEndVariants()}>{end}</span>}
+        {end !== null && end !== undefined && <span data-slot="list-end" className={listInlineEndVariants()}>{end}</span>}
       </li>
     );
   }
 
-  const y = moving ? moving.offset(itemValue!) : 0;
+  const y = moving !== null && rowId !== null ? moving.offset(rowId) : 0;
   const rowStyle = y !== 0 ? ({ ...style, ...cssVars({ '--li-y': `${y}px` }) }) : style;
   const leadWrap = kind === 'thumb' || kind === 'avatar' || kind === 'tile' || (kind === 'check' && ownIndicator);
   const content = (
     <>
       {trigger}
       {moving && <ListRowHandle />}
-      {moving?.numbered && <span data-slot="list-index" aria-hidden className={listIndexVariants()}>{moving.shown.indexOf(itemValue!) + 1}</span>}
+      {moving?.numbered && rowId !== null && <span data-slot="list-index" aria-hidden className={listIndexVariants()}>{moving.shown.indexOf(rowId) + 1}</span>}
       {leadMark && <ListRowIndicator />}
       {leadWrap && (
         <div data-slot="list-lead" className={listLeadWrapVariants()}>
           {kind === 'thumb' ? (
             <div data-slot="list-thumb" className={listThumbVariants()}>
               {thumb}
-              {duration != null && <span data-slot="list-duration" className={listDurationVariants()}>{duration}</span>}
+              {duration !== null && duration !== undefined && <span data-slot="list-duration" className={listDurationVariants()}>{duration}</span>}
             </div>
           ) : kind === 'tile' ? (
             <div data-slot="list-tile" aria-hidden className={listTileVariants({ tint })}>{icon}</div>
@@ -438,25 +456,25 @@ export function ListRow({
       )}
       <div data-slot="list-text" className={listTextVariants()}>
         <span data-slot="list-title" id={titleId} className={listTitleVariants({ off: !!choice && rowDisabled })}>{title}</span>
-        {description != null && <span data-slot="list-row-description" id={descId} className={listDescriptionVariants({ off: !!choice && rowDisabled })}>{description}</span>}
+        {description !== null && description !== undefined && <span data-slot="list-row-description" id={descId} className={listDescriptionVariants({ off: !!choice && rowDisabled })}>{description}</span>}
       </div>
-      {value != null && <span data-slot="list-value" className={listValueVariants()}>{value}</span>}
-      {end != null && (
+      {value !== null && value !== undefined && <span data-slot="list-value" className={listValueVariants()}>{value}</span>}
+      {end !== null && end !== undefined && (
         <div data-slot="list-end" className={listEndVariants()}>
           {end}
         </div>
       )}
       {actionsMode === 'hover' && (
         <div data-slot="list-tools" role="group" aria-label="Row actions" className={listToolsVariants()}>
-          {actions!.map(a => <IconButton key={a.id} size="xs" label={a.label} onClick={() => ra.run(a.id)}>{a.icon}</IconButton>)}
+          {actions?.map(a => <IconButton key={a.id} size="xs" label={a.label} onClick={() => ra.run(a.id)}>{a.icon}</IconButton>)}
         </div>
       )}
       {endTick && <ListRowIndicator />}
       {navigates && <ChevronRight data-slot="list-chevron" aria-hidden className={listChevronVariants()} />}
     </>
   );
-  const drag = moving ? {
-    onPointerDown: (e: PointerEvent<HTMLLIElement>) => moving.startPointer(e, itemValue!),
+  const drag = moving !== null && rowId !== null ? {
+    onPointerDown: (e: PointerEvent<HTMLLIElement>) => moving.startPointer(e, rowId),
     onPointerMove: moving.movePointer, onPointerUp: moving.endPointer, onPointerCancel: moving.cancelPointer,
   } : {};
 
@@ -502,7 +520,7 @@ export function ListRowIndicator({ itemValue, className, ...props }: ListRowIndi
   const row = useContext(RowContext);
   const selection = useContext(SelectionContext);
   const v = itemValue ?? row?.itemValue;
-  if (!selection || selection.mode === 'none' || v == null) return null;
+  if (!selection || selection.mode === 'none' || v === null || v === undefined) return null;
   const state = selection.isSelected(v) ? 'checked' : 'unchecked';
   const off = (row?.disabled ?? false) || selection.disabled ? '' : undefined;
   if (selection.mode === 'single' && selection.indicator === 'check') {
@@ -532,7 +550,7 @@ export function ListRowHandle({ itemValue, className, ...props }: ListRowHandleP
   const row = useContext(RowContext);
   const reorder = useContext(ReorderContext);
   const id = itemValue ?? row?.itemValue;
-  if (!reorder || id == null) return null;
+  if (!reorder || id === null || id === undefined) return null;
   const picked = reorder.picked === id;
   const lifted = row?.lifted ?? (picked || reorder.drag?.id === id);
   return (
@@ -567,7 +585,7 @@ export function ListRowTray({ actions: actionsProp, controller, className, ...pr
           key={a.id} type="button" data-slot="list-action"
           className={listActionVariants()} onClick={() => ra?.run(a.id)}
         >
-          {a.icon != null && <span data-slot="list-action-icon" aria-hidden className={listActionIconVariants()}>{a.icon}</span>}
+          {a.icon !== null && a.icon !== undefined && <span data-slot="list-action-icon" aria-hidden className={listActionIconVariants()}>{a.icon}</span>}
           <span data-slot="list-action-label" className={listActionLabelVariants()}>{a.label}</span>
         </button>
       ))}

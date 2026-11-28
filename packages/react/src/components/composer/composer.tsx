@@ -54,6 +54,12 @@ export interface ComposerProps extends Omit<ComponentProps<'form'>, 'onSubmit' |
   onAttach?: () => void;
 }
 
+/** Hands an element to a ref the caller passed: a callback ref is called with it, an object ref takes it as its current. */
+function setRef<T>(ref: Ref<T> | undefined, el: T | null): void {
+  if (typeof ref === 'function') ref(el);
+  else if (ref) ref.current = el;
+}
+
 /** The chat input box. Enter sends, Shift+Enter breaks the line, IME composition never submits. */
 export function Composer({
   value, defaultValue = '', placeholder, inputRef: inputRefProp, inputLabel, sendLabel, stopLabel, attachLabel,
@@ -90,8 +96,7 @@ export function Composer({
   };
   const setInput = (el: HTMLTextAreaElement | null) => {
     inputRef.current = el;
-    if (typeof inputRefProp === 'function') inputRefProp(el);
-    else if (inputRefProp) inputRefProp.current = el;
+    setRef(inputRefProp, el);
   };
 
   // Image thumbnails always take the first row and every other attachment (file chips) the row below.
@@ -100,9 +105,9 @@ export function Composer({
   const files = items.filter((it) => !(isValidElement(it) && it.type === ComposerImage));
   return (
     <form data-slot="composer" data-disabled={disabled || undefined} data-running={running || undefined} className={cn('grid min-w-0 gap-6', className)} onSubmit={handleSubmit} onMouseDown={handleMouseDown} {...props}>
-      {notice != null && <div data-slot="composer-notice" role="status" className={composerNoticeVariants()}>{notice}</div>}
+      {notice !== null && notice !== undefined && <div data-slot="composer-notice" role="status" className={composerNoticeVariants()}>{notice}</div>}
       <div data-slot="composer-box" data-disabled={disabled || undefined} className={composerVariants()}>
-        {context != null && (
+        {context !== null && context !== undefined && (
           <div data-slot="composer-context" inert={disabled || undefined} className={composerContextVariants()}>
             {images.length > 0 && <div data-slot="composer-images" className={composerContextRowVariants()}>{images}</div>}
             {files.length > 0 && <div data-slot="composer-files" className={composerContextRowVariants()}>{files}</div>}
@@ -119,7 +124,7 @@ export function Composer({
             {actions}
           </div>
           <div data-slot="composer-controls" className={composerControlsVariants()}>
-            {controls != null && <div data-slot="composer-chips" className={composerChipsVariants()}>{controls}</div>}
+            {controls !== null && controls !== undefined && <div data-slot="composer-chips" className={composerChipsVariants()}>{controls}</div>}
             <div data-slot="composer-submit" className={composerSubmitVariants()}>
             {running && (
               <IconButton data-slot="composer-stop" type="button" variant="solid" radius="full" size="sm" label={stopLabel ?? ''} aria-busy={stopping || undefined} disabled={disabled || stopping} onClick={() => onStop?.()}>

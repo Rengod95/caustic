@@ -1,6 +1,6 @@
 'use client';
 import * as P from '@radix-ui/react-popover';
-import { createContext, useContext, useEffect, useId, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
+import { createContext, useContext, useEffect, useId, useMemo, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
 import { X } from '../../icons/index.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { cn } from '../../lib/cn.ts';
@@ -55,7 +55,7 @@ export function Popover({
 }: PopoverProps): JSX.Element {
   const id = useId();
   const [titled, setTitled] = useState(false);
-  const ctx: TitleCtx = { id, register: setTitled };
+  const ctx: TitleCtx = useMemo(() => ({ id, register: setTitled }), [id]);
   const [shown, setShown] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen ?? true, onChange: onOpenChange });
   // Inline: the panel stays mounted while it exits (data-state closed, inert), then leaves the DOM.
   const presence = usePresence(inline && shown ? ['popover'] : [], key => key);
@@ -64,9 +64,9 @@ export function Popover({
   const classes = cn(popoverVariants({ size, variant, radius, shadow: shadow ?? (variant === 'ghost' ? 'none' : undefined) }), popoverPanelBound, className);
   const withContent = (close: ReactNode) => (
     <TitleContext.Provider value={ctx}>
-      {(title != null || close != null) && (
+      {((title !== null && title !== undefined) || (close !== null && close !== undefined)) && (
         <div data-slot="popover-header" className="flex items-center gap-8">
-          {title != null ? <PopoverTitle className="min-w-0 flex-1">{title}</PopoverTitle> : <span aria-hidden className="flex-1" />}
+          {title !== null && title !== undefined ? <PopoverTitle className="min-w-0 flex-1">{title}</PopoverTitle> : <span aria-hidden className="flex-1" />}
           {close}
         </div>
       )}
@@ -101,7 +101,7 @@ export function Popover({
 
   return (
     <P.Root {...defined({ open, defaultOpen, onOpenChange })}>
-      {anchor != null && <P.Trigger asChild>{anchor}</P.Trigger>}
+      {anchor !== null && anchor !== undefined && <P.Trigger asChild>{anchor}</P.Trigger>}
       <P.Portal>
         <P.Content data-slot="popover" side={side} align={align} sideOffset={GAP} onKeyDown={onKeyDown} {...common}><ToneScopeContext value={null}>{withContent(canClose ? <P.Close asChild>{closeButton()}</P.Close> : null)}</ToneScopeContext></P.Content>
       </P.Portal>
@@ -112,7 +112,8 @@ export function Popover({
 /** Semibold heading; names the panel (aria-labelledby). */
 export function PopoverTitle({ className, ...props }: ComponentProps<'b'>): JSX.Element {
   const t = useContext(TitleContext);
-  useEffect(() => { t?.register(true); return () => t?.register(false); }, [t?.register]);
+  const register = t?.register;
+  useEffect(() => { register?.(true); return () => register?.(false); }, [register]);
   return <b id={t?.id} data-slot="popover-title" className={cn('text-body font-semibold text-text', className)} {...props} />;
 }
 

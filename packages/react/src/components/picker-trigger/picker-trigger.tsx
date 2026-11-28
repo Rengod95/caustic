@@ -41,7 +41,7 @@ export function PickerTrigger({
   variant, radius, size, leading, trailing, placeholder, open = false, invalid, disabled, asChild = false, id, className, children, type, ...props
 }: PickerTriggerProps): JSX.Element {
   const Comp = asChild ? Slot : 'button';
-  const hasValue = children != null && children !== false && children !== '';
+  const hasValue = children !== null && children !== undefined && children !== false && children !== '';
   return (
     <Comp
       data-slot="picker-trigger"
@@ -56,11 +56,11 @@ export function PickerTrigger({
       className={cn(pickerTriggerVariants({ variant, size, radius }), className)}
       {...props}
     >
-      {leading != null && <span data-slot="picker-trigger-leading" aria-hidden="true" className="inline-flex h-[1lh] shrink-0 items-center text-text-tertiary [&_svg]:size-icon-md">{leading}</span>}
+      {leading !== null && leading !== undefined && <span data-slot="picker-trigger-leading" aria-hidden="true" className="inline-flex h-[1lh] shrink-0 items-center text-text-tertiary [&_svg]:size-icon-md">{leading}</span>}
       {hasValue
         ? <span data-slot="picker-trigger-value" className="min-w-0 flex-1 truncate">{children}</span>
         : <span data-slot="picker-trigger-placeholder" className="min-w-0 flex-1 truncate text-text-tertiary">{placeholder}</span>}
-      {trailing != null && <span data-slot="picker-trigger-trailing" aria-hidden="true" className="inline-flex h-[1lh] shrink-0 items-center gap-8 text-small text-text-tertiary [&_svg]:size-icon-sm">{trailing}</span>}
+      {trailing !== null && trailing !== undefined && <span data-slot="picker-trigger-trailing" aria-hidden="true" className="inline-flex h-[1lh] shrink-0 items-center gap-8 text-small text-text-tertiary [&_svg]:size-icon-sm">{trailing}</span>}
     </Comp>
   );
 }

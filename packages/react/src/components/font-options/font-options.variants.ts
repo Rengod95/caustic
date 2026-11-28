@@ -1,6 +1,6 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
+import type { ClassProp, StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // FontOptions has no variant or size: a column of the sample stage and the axis rows,
 // 16px apart. radius shapes the stage.
@@ -31,4 +31,4 @@ export const fontOptionsAxisVariants: StaticVariantFn = cva(
 
 export const fontOptionsAxisTagVariants: StaticVariantFn = cva('text-code-sm text-text-secondary');
 
-export type FontOptionsVariantProps = VariantProps<typeof fontOptionsVariants>;
+export type FontOptionsVariantProps = ClassProp;

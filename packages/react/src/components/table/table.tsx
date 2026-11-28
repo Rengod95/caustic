@@ -66,10 +66,12 @@ export interface TableProps extends Omit<ComponentProps<'div'>, 'children'> {
 const pageButton = 'inline-flex h-control-lg min-w-control-lg items-center justify-center gap-4 rounded-sm px-8 text-body tabular-nums text-text-secondary outline-none transition-control press hover:bg-fill-hover hover:text-text focus-visible:shadow-focus [&_svg]:size-icon-sm';
 /** The current page is a raised thumb: surface-raised fill and a 1px border edge; focus keeps the edge. */
 const pageCurrent = 'bg-surface-raised font-semibold text-text shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]';
+const noSelectedKeys: string[] = [];
+const colWidth = (w?: number): CSSProperties | undefined => (w === null || w === undefined ? undefined : cssVars({ '--col-w': `${w}px` }));
 
 /** Data table: toolbar, row selection, sortable columns, row actions and a footer with summary and pager. */
 export function Table({
-  columns, rows, renderCell, rowLabel, rowActions, toolbar, selectable = false, selectionMode = 'none', onRowActivate, dividers = true, selectedKeys, defaultSelectedKeys = [], onSelectedKeysChange,
+  columns, rows, renderCell, rowLabel, rowActions, toolbar, selectable = false, selectionMode = 'none', onRowActivate, dividers = true, selectedKeys, defaultSelectedKeys = noSelectedKeys, onSelectedKeysChange,
   sort, onSortChange, summary, page, pageCount, onPageChange, pagerLabel = 'Pagination', maxHeight, variant, radius, size, className, ...props
 }: TableProps): JSX.Element {
   const [selected, setSelected] = useControllableState<string[]>({ value: selectedKeys, defaultValue: defaultSelectedKeys, onChange: onSelectedKeysChange });
@@ -96,13 +98,12 @@ export function Table({
       : e.key === 'Home' ? e.currentTarget.parentElement?.firstElementChild : e.key === 'End' ? e.currentTarget.parentElement?.lastElementChild : null;
     if (to instanceof HTMLElement) { e.preventDefault(); to.focus(); }
   };
-  const pager = page != null && pageCount != null;
+  const pager = page !== null && page !== undefined && pageCount !== null && pageCount !== undefined;
   const footerSummary = summary ?? (selectable ? `${rows.filter(r => selected.includes(r.id)).length} of ${rows.length} selected` : null);
-  const hasFooter = footerSummary != null || pager;
+  const hasFooter = (footerSummary !== null && footerSummary !== undefined) || pager;
   const sizeOf = size ?? 'md';
   const heading = tableHeadingVariants({ variant, size: sizeOf, dividers });
   const cell = tableCellVariants({ size: sizeOf });
-  const colWidth = (w?: number): CSSProperties | undefined => (w == null ? undefined : cssVars({ '--col-w': `${w}px` }));
 
   return (
     <div
@@ -111,11 +112,11 @@ export function Table({
       className={cn(tableVariants({ variant, radius }), className)}
       {...props}
     >
-      {toolbar != null && <div data-slot="table-toolbar" className="flex flex-wrap items-center gap-8 border-b border-border-subtle px-12 py-10">{toolbar}</div>}
+      {toolbar !== null && toolbar !== undefined && <div data-slot="table-toolbar" className="flex flex-wrap items-center gap-8 border-b border-border-subtle px-12 py-10">{toolbar}</div>}
       <div
         data-slot="table-scroll"
-        style={maxHeight == null ? undefined : cssVars({ '--table-max-h': `${maxHeight}px` })}
-        className={cn('overflow-x-auto', maxHeight != null && 'max-h-(--table-max-h) overflow-y-auto')}
+        style={maxHeight === null || maxHeight === undefined ? undefined : cssVars({ '--table-max-h': `${maxHeight}px` })}
+        className={cn('overflow-x-auto', maxHeight !== null && maxHeight !== undefined && 'max-h-(--table-max-h) overflow-y-auto')}
       >
         <table data-slot="table-grid" className="w-full min-w-table-min-w border-collapse text-body">
           <thead data-slot="table-head">
@@ -136,7 +137,7 @@ export function Table({
                   <th
                     key={col.key} data-slot="table-heading" scope="col" aria-sort={active}
                     style={colWidth(col.width)}
-                    className={cn(heading, col.align === 'end' ? 'text-end' : 'text-start', col.width != null && 'w-[var(--col-w)]')}
+                    className={cn(heading, col.align === 'end' ? 'text-end' : 'text-start', col.width !== null && col.width !== undefined && 'w-[var(--col-w)]')}
                   >
                     {col.sortable ? (
                       <button
@@ -182,7 +183,7 @@ export function Table({
       </div>
       {hasFooter && (
         <div data-slot="table-footer" className="flex flex-wrap items-center justify-between gap-8 border-t border-border-subtle px-12 py-8 text-small font-normal text-text-tertiary">
-          {footerSummary != null ? <span data-slot="table-summary">{footerSummary}</span> : <span />}
+          {footerSummary !== null && footerSummary !== undefined ? <span data-slot="table-summary">{footerSummary}</span> : <span />}
           {pager && (
             <nav data-slot="table-pager" aria-label={pagerLabel} className="flex flex-wrap items-center gap-4">
               <button type="button" data-slot="table-page-prev" aria-label="Previous page" className={pageButton} onClick={() => onPageChange?.(Math.max(1, page - 1))}><ChevronLeft aria-hidden /></button>

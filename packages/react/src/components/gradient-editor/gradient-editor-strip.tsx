@@ -1,5 +1,5 @@
 'use client';
-import { useRef, type ComponentProps, type KeyboardEvent, type PointerEvent, type JSX } from 'react';
+import { useLayoutEffect, useRef, type ComponentProps, type KeyboardEvent, type PointerEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { clamp } from '../../lib/color-math.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -39,8 +39,9 @@ export function GradientEditorStrip({
   const [current, setCurrent] = useControllableState<number | undefined>({ value: selected, defaultValue: undefined, onChange: i => { if (i !== undefined) onSelectedChange?.(i); } });
   const rootRef = useRef<HTMLDivElement>(null);
   const drag = useRef<number | null>(null);
-  const latest = useRef(stops); latest.current = stops;
-  const ordered = stops.map((stop, index) => ({ stop, index })).sort((a, b) => a.stop.position - b.stop.position);
+  const latest = useRef(stops);
+  useLayoutEffect(() => { latest.current = stops; });
+  const ordered = stops.map((stop, index) => ({ stop, index })).toSorted((a, b) => a.stop.position - b.stop.position);
   const ramp = `linear-gradient(90deg, ${ordered.map(({ stop }) => `${stop.color} ${stop.position}%`).join(', ')})`;
   const positionAt = (clientX: number) => {
     const rect = rootRef.current?.getBoundingClientRect();
@@ -53,7 +54,7 @@ export function GradientEditorStrip({
     onStopsChange?.(next);
   };
   const addAt = (e: PointerEvent<HTMLDivElement>) => {
-    if (disabled || e.button !== 0 || (e.target as HTMLElement).closest('[data-slot="gradient-editor-strip-stop"]')) return;
+    if (disabled || e.button !== 0 || (e.target instanceof Element && e.target.closest('[data-slot="gradient-editor-strip-stop"]') !== null)) return;
     e.preventDefault();
     const next = [...latest.current, { position: positionAt(e.clientX), color: 'var(--cs-color-media-on)' }];
     latest.current = next;
@@ -82,7 +83,8 @@ export function GradientEditorStrip({
     // Slider keys: arrows step 1 (Shift 10), PageUp / PageDown step 10, Home / End go to 0 / 100.
     const at = latest.current[index]?.position ?? 0;
     const step = e.shiftKey ? 10 : 1;
-    const target = ({ ArrowRight: at + step, ArrowUp: at + step, ArrowLeft: at - step, ArrowDown: at - step, PageUp: at + 10, PageDown: at - 10, Home: 0, End: 100 } as Record<string, number>)[e.key];
+    const targets: Record<string, number> = { ArrowRight: at + step, ArrowUp: at + step, ArrowLeft: at - step, ArrowDown: at - step, PageUp: at + 10, PageDown: at - 10, Home: 0, End: 100 };
+    const target = targets[e.key];
     if (target === undefined) return;
     e.preventDefault();
     const position = clamp(target, 0, 100);

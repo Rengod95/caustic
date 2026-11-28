@@ -43,7 +43,7 @@ const same = (a: Overflow, b: Overflow) => a.yStart === b.yStart && a.yEnd === b
 
 function setRef<T>(ref: Ref<T> | undefined, node: T | null) {
   if (typeof ref === 'function') ref(node);
-  else if (ref) (ref as { current: T | null }).current = node;
+  else if (ref) ref.current = node;
 }
 
 /** A native scroller with a token-styled thin scrollbar, optional edge fade and overflow state attributes. */
@@ -66,7 +66,7 @@ export function ScrollArea({
 
   useEffect(() => {
     update();
-    if (typeof ResizeObserver === 'undefined') return;
+    if (typeof ResizeObserver === 'undefined') return undefined;
     const ro = new ResizeObserver(update);
     if (viewport.current) ro.observe(viewport.current);
     if (content.current) ro.observe(content.current);

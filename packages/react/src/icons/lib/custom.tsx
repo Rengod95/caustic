@@ -13,7 +13,7 @@ export function customIcon(name: string, children: ReactNode): Icon {
     ref,
   ) {
     const e = useIconEmphasis(emphasis);
-    const labelled = props['aria-label'] != null || props['aria-labelledby'] != null;
+    const labelled = (props['aria-label'] !== null && props['aria-label'] !== undefined) || (props['aria-labelledby'] !== null && props['aria-labelledby'] !== undefined);
     return (
       <svg
         ref={ref}

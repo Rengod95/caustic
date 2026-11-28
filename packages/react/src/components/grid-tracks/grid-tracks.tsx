@@ -50,7 +50,7 @@ export function GridTracks({
   const chooseUnit = (i: number, unit: TrackUnit) => update(i, { unit, size: unit === 'auto' ? null : (list[i]?.size ?? (unit === 'fr' ? 1 : 240)) });
   return (
     <div data-slot="grid-tracks" role="group" aria-label="Grid tracks" aria-disabled={disabled || undefined} className={cn(gridTracksVariants({ size }), className)} {...props}>
-      {heading != null && <div data-slot="grid-tracks-heading" className={gridTracksHeading()}>{heading}</div>}
+      {heading !== null && heading !== undefined && <div data-slot="grid-tracks-heading" className={gridTracksHeading()}>{heading}</div>}
       <div data-slot="grid-tracks-list" className={gridTracksList({ size })}>
         {list.map((track, i) => (
           <div key={i} data-slot="grid-tracks-row" className={gridTracksRow({ size })}>
@@ -66,7 +66,7 @@ export function GridTracks({
                 readOnly={track.unit === 'auto'}
                 disabled={disabled}
                 min={0}
-                onValueChange={size => update(i, { ...track, size })}
+                onValueChange={value => update(i, { ...track, size: value })}
               />
             </div>
             <UnitSwitch label={unitLabel(i + 1)} autoLabel={autoLabel} unit={track.unit} disabled={disabled} size={size} onChoose={unit => chooseUnit(i, unit)} />
@@ -76,7 +76,7 @@ export function GridTracks({
           </div>
         ))}
       </div>
-      {footer != null && <div data-slot="grid-tracks-footer" className={gridTracksFooter()}>{footer}</div>}
+      {footer !== null && footer !== undefined && <div data-slot="grid-tracks-footer" className={gridTracksFooter()}>{footer}</div>}
     </div>
   );
 }

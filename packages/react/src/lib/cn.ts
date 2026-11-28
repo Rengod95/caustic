@@ -1,4 +1,4 @@
-import './react-svg-compat.ts';
+import type * as _svgCompat from './react-svg-compat.ts';
 import { extendTailwindMerge } from 'tailwind-merge';
 import scales from '@caustic/tokens/tw-merge.json' with { type: 'json' };
 

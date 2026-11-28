@@ -152,6 +152,15 @@ const TreeContext = createContext<Ctx | null>(null);
 
 const textOf = (label: ReactNode, id: string) => (typeof label === 'string' ? label : id);
 const sameIds = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
+const altMoveDirection = (key: string): 'up' | 'down' | 'in' | 'out' | undefined => {
+  switch (key) {
+    case 'ArrowUp': return 'up';
+    case 'ArrowDown': return 'down';
+    case 'ArrowRight': return 'in';
+    case 'ArrowLeft': return 'out';
+    default: return undefined;
+  }
+};
 
 /**
  * The layer panel: a flat ARIA tree of the canvas objects with expansion, single and multiple selection,
@@ -185,20 +194,26 @@ export function LayerTree({
   // Row model: depth, siblings, parent.
   const rows: RowInfo[] = [];
   {
-    const parents: number[] = [];
+    // Open ancestors, innermost last: the row index and its depth.
+    const parents: { index: number; depth: number }[] = [];
     const counts = new Map<string, number>();
     nodes.forEach((n, i) => {
       const p = n.props; const depth = p.depth ?? 0;
-      while (parents.length && rows[parents[parents.length - 1]!]!.depth >= depth) parents.pop();
-      const parent = parents.length ? parents[parents.length - 1]! : -1;
+      let top = parents.at(-1);
+      while (top && top.depth >= depth) { parents.pop(); top = parents.at(-1); }
+      const parent = top ? top.index : -1;
       const key = `${parent}:${depth}`;
       const pos = (counts.get(key) ?? 0) + 1; counts.set(key, pos);
       rows.push({ id: p.itemId, depth, text: textOf(p.label, p.itemId), expandable: !!p.expandable, invisible: !!p.invisible, locked: !!p.locked, icon: p.icon, pos, size: 0, parent });
-      parents.push(i);
+      parents.push({ index: i, depth });
     });
     const sizes = new Map<string, number>();
     for (const r of rows) { const key = `${r.parent}:${r.depth}`; sizes.set(key, (sizes.get(key) ?? 0) + 1); }
-    for (const r of rows) r.size = sizes.get(`${r.parent}:${r.depth}`)!;
+    for (const r of rows) {
+      const siblings = sizes.get(`${r.parent}:${r.depth}`);
+      if (siblings === undefined) throw new Error('LayerTree: a row has no sibling count');
+      r.size = siblings;
+    }
   }
   const info = new Map(rows.map(r => [r.id, r]));
   const indexOf = (id: string) => rows.findIndex(r => r.id === id);
@@ -231,7 +246,7 @@ export function LayerTree({
     const from = indexOf(anchor.current ?? primary ?? id), to = indexOf(id);
     if (from < 0 || to < 0) { selectOnly(id); return; }
     const slice = rows.slice(Math.min(from, to), Math.max(from, to) + 1).map(r => r.id);
-    select(from <= to ? slice : slice.reverse());
+    select(from <= to ? slice : slice.toReversed());
   };
 
   // ── expansion
@@ -254,37 +269,44 @@ export function LayerTree({
     say({ type: locked ? 'locked' : 'unlocked', names: [label(id)] });
   };
   const toggleSelected = (kind: 'visibility' | 'lock') => {
-    const ids = orderedSelection(); if (!ids.length) return;
+    const ids = orderedSelection();
+    const [head] = ids; if (head === undefined) return;
     if (kind === 'visibility') {
       ids.forEach(id => onVisibilityChange?.({ id, hidden: !info.get(id)?.invisible }));
-      const hide = !info.get(ids[0]!)?.invisible;
+      const hide = !info.get(head)?.invisible;
       say({ type: hide ? 'hid' : 'showed', names: ids.map(label) });
     } else {
       ids.forEach(id => onLockChange?.({ id, locked: !info.get(id)?.locked }));
-      const lock = !info.get(ids[0]!)?.locked;
+      const lock = !info.get(head)?.locked;
       say({ type: lock ? 'locked' : 'unlocked', names: ids.map(label) });
     }
   };
 
   // ── moves from the keyboard
-  const previousSibling = (i: number) => {
-    for (let j = i - 1; j >= 0; j--) { if (rows[j]!.depth < rows[i]!.depth) return -1; if (rows[j]!.depth === rows[i]!.depth) return j; }
-    return -1;
+  // The nearest row at the same depth before (step -1) or after (step 1) row i; -1 when a shallower row comes first.
+  const siblingIndex = (i: number, step: 1 | -1) => {
+    const row = rows[i];
+    if (!row) return -1;
+    for (let j = i + step; ; j += step) {
+      const other = rows[j];
+      if (!other || other.depth < row.depth) return -1;
+      if (other.depth === row.depth) return j;
+    }
   };
-  const nextSibling = (i: number) => {
-    for (let j = i + 1; j < rows.length; j++) { if (rows[j]!.depth < rows[i]!.depth) return -1; if (rows[j]!.depth === rows[i]!.depth) return j; }
-    return -1;
-  };
+  const previousSibling = (i: number) => siblingIndex(i, -1);
+  const nextSibling = (i: number) => siblingIndex(i, 1);
   const moveSelected = (dir: 'up' | 'down' | 'in' | 'out', fallback: string) => {
     const ids = selected.size ? orderedSelection() : [fallback];
-    const first = indexOf(ids[0]!), last = indexOf(ids[ids.length - 1]!);
+    const [firstId] = ids; const lastId = ids.at(-1);
+    if (firstId === undefined || lastId === undefined) return;
+    const first = indexOf(firstId), last = indexOf(lastId);
     let target = -1; let position: LayerDropPosition = 'before';
     if (dir === 'up') { target = previousSibling(first); position = 'before'; }
     else if (dir === 'down') { target = nextSibling(last); position = 'after'; }
     else if (dir === 'in') { target = previousSibling(first); position = 'inside'; }
-    else { target = rows[first]!.parent; position = 'after'; }
-    if (target < 0) return;
-    const t = rows[target]!;
+    else { target = rows[first]?.parent ?? -1; position = 'after'; }
+    const t = rows[target];
+    if (!t) return;
     onMove?.({ ids, targetId: t.id, position });
     say({ type: 'moved', names: ids.map(label), position, target: t.text });
   };
@@ -293,12 +315,12 @@ export function LayerTree({
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(e);
     if (e.defaultPrevented) return;
-    const target = e.target as HTMLElement;
-    if (target.closest('button')) return;
+    const target = e.target;
+    if (!(target instanceof Element) || target.closest('button')) return;
     const rowEl = target.closest<HTMLElement>('[role="treeitem"]');
     const id = rowEl?.dataset.itemId; if (!id) return;
-    const i = indexOf(id); if (i < 0) return;
-    const row = rows[i]!;
+    const i = indexOf(id);
+    const row = rows[i]; if (!row) return;
     const mod = e.ctrlKey || e.metaKey;
     const key = e.key;
     const consume = () => e.preventDefault();
@@ -309,7 +331,7 @@ export function LayerTree({
       return;
     }
     if (e.altKey && !mod && !e.shiftKey) {
-      const dir = { ArrowUp: 'up', ArrowDown: 'down', ArrowRight: 'in', ArrowLeft: 'out' }[key] as 'up' | 'down' | 'in' | 'out' | undefined;
+      const dir = altMoveDirection(key);
       if (dir) { consume(); moveSelected(dir, id); }
       return;
     }
@@ -331,14 +353,16 @@ export function LayerTree({
     if (key === 'End') { go(rows.length - 1); return; }
     if (key === 'ArrowRight') {
       consume();
+      const next = rows[i + 1];
       if (row.expandable && !expanded.has(id)) { setKeys(true); toggleExpanded(id); }
-      else if (row.expandable && rows[i + 1] && rows[i + 1]!.depth > row.depth) focusRow(rows[i + 1]!.id);
+      else if (row.expandable && next && next.depth > row.depth) focusRow(next.id);
       return;
     }
     if (key === 'ArrowLeft') {
       consume();
+      const parentRow = rows[row.parent];
       if (row.expandable && expanded.has(id)) { setKeys(true); toggleExpanded(id); }
-      else if (row.parent >= 0) focusRow(rows[row.parent]!.id);
+      else if (parentRow) focusRow(parentRow.id);
       return;
     }
     if (key === ' ' || key === 'Enter') {
@@ -379,25 +403,31 @@ export function LayerTree({
   const descendantsOf = (ids: string[]) => {
     const out = new Set(ids);
     for (const id of ids) {
-      const i = indexOf(id); if (i < 0) continue;
-      for (let j = i + 1; j < rows.length && rows[j]!.depth > rows[i]!.depth; j++) out.add(rows[j]!.id);
+      const i = indexOf(id); const row = rows[i]; if (!row) continue;
+      for (let j = i + 1; ; j++) {
+        const child = rows[j];
+        if (!child || child.depth <= row.depth) break;
+        out.add(child.id);
+      }
     }
     return out;
   };
   const inPlace = (ids: string[], d: Drop) => {
-    const idx = ids.map(indexOf).sort((a, b) => a - b);
-    const first = idx[0]!, last = idx[idx.length - 1]!;
+    const idx = ids.map(indexOf).toSorted((a, b) => a - b);
+    const first = idx[0], last = idx.at(-1);
+    if (first === undefined || last === undefined) return false;
     if (idx.some((x, k) => x !== first + k)) return false;
     const t = indexOf(d.id);
-    if (d.position === 'before') return t === last + 1 && rows[t]?.depth === rows[first]!.depth;
-    if (d.position === 'after') return t === first - 1 && rows[t]?.depth === rows[first]!.depth;
+    if (d.position === 'before') return t === last + 1 && rows[t]?.depth === rows[first]?.depth;
+    if (d.position === 'after') return t === first - 1 && rows[t]?.depth === rows[first]?.depth;
     return false;
   };
 
   const pointerDown = (e: PointerEvent<HTMLElement>, id: string) => {
     suppressClick.current = false;
     if (e.button !== 0 || e.shiftKey || e.ctrlKey || e.metaKey) return;
-    if ((e.target as HTMLElement).closest('button, [data-slot="layer-tree-twisty"]')) return;
+    const target = e.target;
+    if (target instanceof Element && target.closest('button, [data-slot="layer-tree-twisty"]')) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     const ids = selected.has(id) ? orderedSelection() : [id];
     press.current = { id, pid: e.pointerId, x: e.clientX, y: e.clientY, active: false, ids, drop: null };
@@ -408,11 +438,13 @@ export function LayerTree({
       if (Math.hypot(e.clientX - p.x, e.clientY - p.y) < 4) return;
       p.active = true;
     }
-    const box = root.current!.getBoundingClientRect();
+    const rootEl = root.current;
+    if (!rootEl) throw new Error('LayerTree: the root element is not mounted');
+    const box = rootEl.getBoundingClientRect();
     const blocked = descendantsOf(p.ids);
     let drop: Drop | null = null;
     if (e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom) {
-      const els = Array.from(root.current!.querySelectorAll<HTMLElement>('[data-slot="layer-tree-row"]'));
+      const els = Array.from(rootEl.querySelectorAll<HTMLElement>('[data-slot="layer-tree-row"]'));
       const hit = els.find(el => { const b = el.getBoundingClientRect(); return e.clientY >= b.top && e.clientY <= b.bottom + 1; });
       const tid = hit?.dataset.itemId;
       if (hit && tid && !blocked.has(tid)) {
@@ -475,9 +507,9 @@ export function LayerTree({
         className={cn(layerTreeVariants({ indent }), className)} style={rootStyle} onKeyDown={handleKeyDown} {...props}
       >
         {children}
-        {ghostLabel != null && (
+        {ghostLabel !== null && ghostLabel !== undefined && (
           <div data-slot="layer-tree-ghost" aria-hidden className={layerTreeGhostVariants({ size })}>
-            {ghostIcon != null && <span data-slot="layer-tree-ghost-icon" className={layerTreeGhostIconVariants()}>{ghostIcon}</span>}
+            {ghostIcon !== null && ghostIcon !== undefined && <span data-slot="layer-tree-ghost-icon" className={layerTreeGhostIconVariants()}>{ghostIcon}</span>}
             {ghostLabel}
           </div>
         )}
@@ -492,7 +524,8 @@ export function LayerTreeItem({
   itemId, depth = 0, label, icon, expandable = false, open: _open, selected: selectedProp, secondary: secondaryProp, invisible = false, locked = false,
   component = false, agent = false, tag, caption, end, drop: dropProp, className, style, ...props
 }: LayerTreeItemProps): JSX.Element {
-  const ctx = useContext(TreeContext)!;
+  const ctx = useContext(TreeContext);
+  if (!ctx) throw new Error('LayerTreeItem must be rendered inside a LayerTree');
   const labelId = useId();
   const descId = useId();
   // Decided once, at mount: a row that mounts after the tree settled is new and rises (not during a drag); the rows present at mount do not.
@@ -505,7 +538,7 @@ export function LayerTreeItem({
   const dropPos = dropProp ?? (ctx.drop?.id === itemId ? ctx.drop.position : undefined);
   const name = textOf(label, itemId);
   const notes = [invisible && ctx.stateLabels?.hidden, locked && ctx.stateLabels?.locked, agent && ctx.stateLabels?.agent].filter(Boolean).join(', ');
-  const showEnd = isSelected || caption != null || agent || end != null || ctx.hasVisibility || ctx.hasLock;
+  const showEnd = isSelected || (caption !== null && caption !== undefined) || agent || (end !== null && end !== undefined) || ctx.hasVisibility || ctx.hasLock;
   return (
     <div
       data-slot="layer-tree-row" role="treeitem" data-item-id={itemId}
@@ -528,12 +561,12 @@ export function LayerTreeItem({
       >
         {expandable ? <ChevronRight className={layerTreeChevronVariants({ open: isExpanded, instant: ctx.keys })} /> : null}
       </span>
-      {icon != null && <span data-slot="layer-tree-icon" aria-hidden className={layerTreeIconVariants()}>{icon}</span>}
+      {icon !== null && icon !== undefined && <span data-slot="layer-tree-icon" aria-hidden className={layerTreeIconVariants()}>{icon}</span>}
       <span data-slot="layer-tree-label" id={labelId} aria-disabled={invisible || undefined} className={layerTreeLabelVariants()}>{label}</span>
-      {tag != null && <span data-slot="layer-tree-tag" className={layerTreeTagVariants()}>{tag}</span>}
+      {tag !== null && tag !== undefined && <span data-slot="layer-tree-tag" className={layerTreeTagVariants()}>{tag}</span>}
       {showEnd && (
         <div data-slot="layer-tree-end" className={layerTreeEndVariants()}>
-          {caption != null && <span data-slot="layer-tree-caption" className={layerTreeCaptionVariants()}>{caption}</span>}
+          {caption !== null && caption !== undefined && <span data-slot="layer-tree-caption" className={layerTreeCaptionVariants()}>{caption}</span>}
           {agent && <span data-slot="layer-tree-mark" aria-hidden className={layerTreeMarkVariants()} />}
           {end}
           {isSelected && <span data-slot="layer-tree-check" aria-hidden="true" className={layerTreeCheckVariants()}><Check /></span>}

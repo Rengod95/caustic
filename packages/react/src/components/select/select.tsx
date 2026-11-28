@@ -2,7 +2,7 @@
 import * as RS from '@radix-ui/react-select';
 import { Check } from '../../icons/index.ts';
 import {
-  Children, createContext, isValidElement, useContext, useId, useRef, useState, type ComponentProps, type ReactElement, type ReactNode, type JSX,
+  Children, createContext, isValidElement, useCallback, useContext, useId, useMemo, useRef, useState, type ComponentProps, type ReactNode, type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
@@ -78,14 +78,16 @@ function listboxVariantsOf(reduced: boolean): Variants {
 
 const OPTIONS = '[role="option"]:not([aria-disabled="true"])';
 
+/** The props an option element is read by: its value and its label. */
+interface OptionElementProps { value?: string; children?: ReactNode }
+
 /** Text of the option whose value is `value`, found in the static children tree (inline mode only). */
 function labelOf(children: ReactNode, value: string): ReactNode {
   let found: ReactNode = null;
   const walk = (nodes: ReactNode) => Children.forEach(nodes, node => {
-    if (found != null || !isValidElement(node)) return;
-    const el = node as ReactElement<{ value?: string; children?: ReactNode }>;
-    if (typeof el.props.value === 'string' && el.props.value === value) found = el.props.children;
-    else walk(el.props.children);
+    if ((found !== null && found !== undefined) || !isValidElement<OptionElementProps>(node)) return;
+    if (typeof node.props.value === 'string' && node.props.value === value) found = node.props.children;
+    else walk(node.props.children);
   });
   walk(children);
   return found;
@@ -124,10 +126,12 @@ export function Select({
   const size = sizeProp ?? field?.size;
   const trigger = selectTriggerVariants({ variant: variant ?? field?.variant ?? 'outline', size });
   const onKeyDown = useRovingItems({ selector: OPTIONS, onEscape: () => { setOpen(false); triggerRef.current?.focus(); }, onTab: () => setOpen(false) });
+  const choose = useCallback((next: string) => { setVal(next); setOpen(false); triggerRef.current?.focus(); }, [setVal, setOpen]);
+  const ctxValue = useMemo<SelectContextValue>(() => ({ inline, value: val, choose, size, reduced }), [inline, val, choose, size, reduced]);
 
   if (!inline) {
     return (
-      <SelectContext.Provider value={{ inline: false, value: val, choose: () => {}, size, reduced }}>
+      <SelectContext.Provider value={ctxValue}>
         {/* The Select owns the value (controlled or not), so the trigger label follows every choice even while the listbox is unmounted. */}
         <RS.Root {...defined({ disabled, name })} value={val} onValueChange={setVal} open={isOpen} onOpenChange={setOpen}>
           <RS.Trigger asChild>
@@ -159,9 +163,8 @@ export function Select({
   }
 
   const label = val ? labelOf(children, val) : null;
-  const choose = (next: string) => { setVal(next); setOpen(false); triggerRef.current?.focus(); };
   return (
-    <SelectContext.Provider value={{ inline: true, value: val, choose, size, reduced }}>
+    <SelectContext.Provider value={ctxValue}>
       <PickerTrigger
         ref={triggerRef} id={field?.id} data-slot="select-trigger" variant="bare" role="combobox" trailing={<PickerTriggerChevron />} open={isOpen} invalid={invalid} disabled={disabled}
         aria-haspopup="listbox" aria-controls={isOpen ? listId : undefined} placeholder={placeholder}

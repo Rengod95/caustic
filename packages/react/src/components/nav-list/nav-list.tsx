@@ -1,6 +1,6 @@
 'use client';
 import { Check, ChevronRight, IconEmphasisProvider, Plus } from '../../icons/index.ts';
-import { cloneElement, createContext, isValidElement, useContext, useId, type ComponentProps, type MouseEvent, type ReactNode, type JSX } from 'react';
+import { cloneElement, createContext, isValidElement, useContext, useId, useMemo, type ComponentProps, type MouseEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import type { BlockRadius, Gap, Variant } from '../../lib/common-props.ts';
@@ -101,12 +101,15 @@ export interface NavListSubItemProps extends Omit<ComponentProps<'a'>, 'ref' | '
   onExpandedChange?: (expanded: boolean) => void;
 }
 
+type ClickHandler = (e: MouseEvent<HTMLElement>) => void;
+const isClickHandler = (v: unknown): v is ClickHandler => typeof v === 'function';
+
 /** asChild: merge the link props onto the child element; the child's own props win except className and handlers, which combine. */
 function mergeChild(own: Record<string, unknown>, child: Record<string, unknown>): Record<string, unknown> {
   const merged: Record<string, unknown> = { ...own, ...child };
-  merged.className = cn(own.className as string | undefined, child.className as string | undefined);
-  const a = own.onClick as ((e: MouseEvent<HTMLElement>) => void) | undefined;
-  const b = child.onClick as ((e: MouseEvent<HTMLElement>) => void) | undefined;
+  merged.className = cn(typeof own.className === 'string' ? own.className : undefined, typeof child.className === 'string' ? child.className : undefined);
+  const a = isClickHandler(own.onClick) ? own.onClick : undefined;
+  const b = isClickHandler(child.onClick) ? child.onClick : undefined;
   merged.onClick = (e: MouseEvent<HTMLElement>) => { b?.(e); a?.(e); };
   return merged;
 }
@@ -135,8 +138,9 @@ const STATUS_WORD: Record<NavListStatus, string> = { running: 'Running', review:
  */
 export function NavList({ kind = 'navigation', as = 'nav', variant, radius, size, gap, className, ...props }: NavListProps): JSX.Element {
   const classes = cn(navListVariants({ kind, size }), navListFrameVariants({ radius }), className);
+  const navCtx = useMemo(() => ({ kind, variant, size, gap }), [kind, variant, size, gap]);
   return (
-    <NavContext.Provider value={{ kind, variant, size, gap }}>
+    <NavContext.Provider value={navCtx}>
       {as === 'div'
         ? <div data-slot="nav-list" data-kind={kind} role="group" className={classes} {...(props as ComponentProps<'div'>)} />
         : <nav data-slot="nav-list" data-kind={kind} className={classes} {...props} />}
@@ -148,18 +152,18 @@ export function NavList({ kind = 'navigation', as = 'nav', variant, radius, size
 export function NavListGroup({ heading, headingAction, addLabel, onAdd, className, children, ...props }: NavListGroupProps): JSX.Element {
   const headingId = useId();
   const { kind, gap } = useContext(NavContext);
-  const action = headingAction ?? (addLabel != null
+  const action = headingAction ?? (addLabel !== null && addLabel !== undefined
     ? <IconButton data-slot="nav-list-add" size="xs" label={addLabel} onClick={onAdd}><Plus /></IconButton>
     : null);
   return (
     <>
-      {heading != null && (
+      {heading !== null && heading !== undefined && (
         <div data-slot="nav-list-heading" id={headingId} className={navListHeading({ kind })}>
           {heading}
-          {action != null && <div data-slot="nav-list-heading-action" className={navListHeadingAction({ kind })}>{action}</div>}
+          {action !== null && action !== undefined && <div data-slot="nav-list-heading-action" className={navListHeadingAction({ kind })}>{action}</div>}
         </div>
       )}
-      <ul data-slot="nav-list-group" role="list" aria-labelledby={heading != null ? headingId : undefined} className={cn(navListGroup({ kind, gap }), className)} {...props}>
+      <ul data-slot="nav-list-group" role="list" aria-labelledby={heading !== null && heading !== undefined ? headingId : undefined} className={cn(navListGroup({ kind, gap }), className)} {...props}>
         {children}
       </ul>
     </>
@@ -172,7 +176,7 @@ export function NavListItem({
 }: NavListItemProps): JSX.Element {
   const subId = useId();
   const { kind, variant, size } = useContext(NavContext);
-  const disclosure = sub != null;
+  const disclosure = sub !== null && sub !== undefined;
   const [open, setOpen] = useControllableState({ value: expanded, defaultValue: defaultExpanded, onChange: onExpandedChange });
   const handleClick = (e: MouseEvent<HTMLElement>) => {
     onClick?.(e);
@@ -189,7 +193,7 @@ export function NavListItem({
     ...props,
   };
   let lead: ReactNode = null;
-  if (status != null) {
+  if (status !== null && status !== undefined) {
     lead = (
       <span data-slot="nav-list-status" aria-hidden="true" className={navListStatus({ status })}>
         {status === 'running' && <span data-slot="nav-list-orb" className={navListOrb({ status })} />}
@@ -197,22 +201,22 @@ export function NavListItem({
         {status === 'done' && <Check data-slot="nav-list-check" className={navListCheck()} />}
       </span>
     );
-  } else if (icon != null) lead = <span data-slot="nav-list-icon" aria-hidden="true" className={navListIcon({ kind, size })}><IconEmphasisProvider value={current ? 'selected' : undefined}>{icon}</IconEmphasisProvider></span>;
-  else if (leading != null) lead = <span data-slot="nav-list-leading" className={navListLeading()}>{leading}</span>;
+  } else if (icon !== null && icon !== undefined) lead = <span data-slot="nav-list-icon" aria-hidden="true" className={navListIcon({ kind, size })}><IconEmphasisProvider value={current ? 'selected' : undefined}>{icon}</IconEmphasisProvider></span>;
+  else if (leading !== null && leading !== undefined) lead = <span data-slot="nav-list-leading" className={navListLeading()}>{leading}</span>;
   const inner = (
     <>
       {lead}
       <span data-slot="nav-list-label" className={navListLabel({ status })}>
-        {status != null && <span className="sr-only">{statusLabels?.[status] ?? STATUS_WORD[status]}: </span>}{children}
+        {status !== null && status !== undefined && <span className="sr-only">{statusLabels?.[status] ?? STATUS_WORD[status]}: </span>}{children}
       </span>
-      {meta != null && <span data-slot="nav-list-meta" className={navListMeta()}><IconEmphasisProvider value="muted">{meta}</IconEmphasisProvider></span>}
-      {count != null && <span data-slot="nav-list-count" data-hot={hot || undefined} className={navListCount({ hot, kind, variant })}>{count}</span>}
+      {meta !== null && meta !== undefined && <span data-slot="nav-list-meta" className={navListMeta()}><IconEmphasisProvider value="muted">{meta}</IconEmphasisProvider></span>}
+      {count !== null && count !== undefined && <span data-slot="nav-list-count" data-hot={hot || undefined} className={navListCount({ hot, kind, variant })}>{count}</span>}
       {disclosure && <ChevronRight data-slot="nav-list-chevron" data-expanded={open} aria-hidden="true" className={navListChevron()} />}
     </>
   );
   let link: ReactNode;
   if (asChild && isValidElement<Record<string, unknown>>(children)) link = cloneElement(children, mergeChild({ ...common, 'data-slot': 'nav-list-link' }, children.props));
-  else if (href != null) link = <a data-slot="nav-list-link" href={href} {...common}>{inner}</a>;
+  else if (href !== null && href !== undefined) link = <a data-slot="nav-list-link" href={href} {...common}>{inner}</a>;
   else link = <button type="button" data-slot="nav-list-link" {...(common as ComponentProps<'button'>)}>{inner}</button>;
   return (
     <li data-slot="nav-list-item" className="grid">
@@ -238,7 +242,7 @@ export function NavListSubItem({
   const { size } = useContext(NavContext);
   const depth = useContext(DepthContext);
   const subId = useId();
-  const disclosure = sub != null && depth < MAX_DEPTH;
+  const disclosure = sub !== null && sub !== undefined && depth < MAX_DEPTH;
   const [open, setOpen] = useControllableState({ value: expanded, defaultValue: defaultExpanded, onChange: onExpandedChange });
   const handleClick = (e: MouseEvent<HTMLElement>) => {
     onClick?.(e);
@@ -261,7 +265,7 @@ export function NavListSubItem({
   );
   let link: ReactNode;
   if (asChild && isValidElement<Record<string, unknown>>(children)) link = cloneElement(children, mergeChild({ ...common, 'data-slot': 'nav-list-sub-link' }, children.props));
-  else if (href != null) link = <a data-slot="nav-list-sub-link" href={href} {...common}>{inner}</a>;
+  else if (href !== null && href !== undefined) link = <a data-slot="nav-list-sub-link" href={href} {...common}>{inner}</a>;
   else link = <button type="button" data-slot="nav-list-sub-link" {...(common as ComponentProps<'button'>)}>{inner}</button>;
   return (
     <li data-slot="nav-list-sub-item" className="grid">

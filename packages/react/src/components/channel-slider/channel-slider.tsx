@@ -47,6 +47,7 @@ const MAX_C = 0.37;
 const FIELD = { size: 'xs' } as const;
 const SPACES: ChannelSpace[] = ['oklch', 'hsl', 'hex'];
 const SPACE_LABEL: Record<ChannelSpace, string> = { oklch: 'OKLCH', hsl: 'HSL', hex: 'HEX' };
+const isChannelSpace = (s: string): s is ChannelSpace => s === 'oklch' || s === 'hsl' || s === 'hex';
 
 const color = (l: number, c: number, h: number) => `oklch(${l} ${c} ${h})`;
 const hsl = (h: number, s: number, l: number) => `hsl(${h} ${s}% ${l}%)`;
@@ -57,12 +58,12 @@ const round = (v: number, d: number) => Math.round(v * 10 ** d) / 10 ** d;
 // OKLCH <-> sRGB (OKLab matrices). Out-of-gamut colours clamp to the sRGB cube; the HSL and hex rows show that clamp.
 const toLinear = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
 const toGamma = (v: number) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+const ch = (v: number) => Math.round(clamp(toGamma(v), 0, 1) * 255);
 function oklchToRgb({ l: L, c, h }: OklchValue): Rgb {
   const a = c * Math.cos((h * Math.PI) / 180), b = c * Math.sin((h * Math.PI) / 180);
   const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
   const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
   const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  const ch = (v: number) => Math.round(clamp(toGamma(v), 0, 1) * 255);
   return {
     r: ch(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
     g: ch(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
@@ -70,7 +71,7 @@ function oklchToRgb({ l: L, c, h }: OklchValue): Rgb {
   };
 }
 function rgbToOklch({ r, g, b }: Rgb): OklchValue {
-  const [R, G, B] = [r, g, b].map(v => toLinear(v / 255)) as [number, number, number];
+  const R = toLinear(r / 255), G = toLinear(g / 255), B = toLinear(b / 255);
   const l = Math.cbrt(0.4122214708 * R + 0.5363325363 * G + 0.0514459929 * B);
   const m = Math.cbrt(0.2119034982 * R + 0.6806995451 * G + 0.1073969566 * B);
   const s = Math.cbrt(0.0883024619 * R + 0.2817188376 * G + 0.6299787005 * B);
@@ -128,7 +129,7 @@ export function ChannelSlider({
         {spaces.length > 1 && (
           <SegmentedControl
             data-slot="channel-slider-mode" aria-label={spaceLabel} size="xs" {...defined({ variant })} disabled={disabled}
-            value={mode} onValueChange={s => setMode(s as ChannelSpace)} className="shrink-0"
+            value={mode} onValueChange={s => { if (isChannelSpace(s)) setMode(s); }} className="shrink-0"
           >
             {spaces.map(s => <SegmentedControlItem key={s} value={s}>{SPACE_LABEL[s]}</SegmentedControlItem>)}
           </SegmentedControl>
@@ -182,7 +183,7 @@ export function ChannelSlider({
           </div>
         )}
       </div>
-      {note != null && <p data-slot="channel-slider-note" className="m-0 text-caption text-text-tertiary">{note}</p>}
+      {note !== null && note !== undefined && <p data-slot="channel-slider-note" className="m-0 text-caption text-text-tertiary">{note}</p>}
     </div>
   );
 }

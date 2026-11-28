@@ -125,7 +125,7 @@ export function Chip({
     );
   }
   return (
-    <span data-slot="chip" {...common} {...(props as ComponentProps<'span'>)} onClick={onClick as ComponentProps<'span'>['onClick']}>
+    <span data-slot="chip" {...common} {...props} onClick={onClick}>
       {content}
     </span>
   );

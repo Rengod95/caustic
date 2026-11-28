@@ -72,7 +72,7 @@ export interface SliderProps extends Omit<ComponentProps<typeof S.Root>, 'value'
 
 const round = (v: number) => Math.round(v * 1e6) / 1e6;
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-const FILL: readonly SliderVariant[] = ['solid', 'soft', 'outline', 'ghost'];
+const FILL: ReadonlySet<SliderVariant> = new Set<SliderVariant>(['solid', 'soft', 'outline', 'ghost']);
 
 /**
  * Single-thumb horizontal slider: solid fill, color gradient, alpha over a checkerboard, or a ruler. With label and field
@@ -88,7 +88,7 @@ export function Slider({
   const [current, setCurrent] = useControllableState<number>({ value: value === null ? min : value, defaultValue: defaultValue ?? (levels ? 0 : min), onChange: onValueChange });
   const [preview, setPreview] = useState<number | null>(null);
   const stripRef = useRef<HTMLDivElement>(null);
-  const fill = FILL.includes(variant);
+  const fill = FILL.has(variant);
   const vars = { ...style, ...cssVars({ ...(gradient ? { '--track': gradient } : {}), ...(thumbColor ? { '--swatch': thumbColor } : {}) }) };
   const name = ariaLabel ?? (typeof label === 'string' ? label : undefined);
   const inert = disabled || readOnly;
@@ -164,7 +164,7 @@ export function Slider({
     return (
       <div data-slot="slider" data-variant={bar} data-levels="" className={cn(toneVars, sliderLevelsVariants(), className)} style={style} onClick={onClick} {...(props as ComponentProps<'div'>)}>
         <div data-slot="slider-header" className="flex items-center justify-between">
-          {label != null && <span data-slot="slider-label" className={sliderHeaderLabelVariants()}>{label}</span>}
+          {label !== null && label !== undefined && <span data-slot="slider-label" className={sliderHeaderLabelVariants()}>{label}</span>}
           <b data-slot="slider-value" className={sliderValueVariants()}>{levelName(cur)}</b>
         </div>
         <div
@@ -196,7 +196,7 @@ export function Slider({
 
   // ── Continuous: the bare slider, or the row with label and field ─────────────────────────────────────────────────
   const release = commitMode === 'release';
-  const row = label != null || !!field;
+  const row = (label !== null && label !== undefined) || !!field;
   const control = (
     <S.Root
       data-slot={row ? 'slider-control' : 'slider'} data-appearance={fill ? 'default' : variant} data-variant={variant} data-size={size ?? 'md'}
@@ -233,7 +233,7 @@ export function Slider({
       data-slot="slider" data-variant={variant} data-size={size ?? 'md'} aria-busy={readOnly || undefined}
       className={cn(sliderRowVariants({ size }), className)} style={vars} onClick={onClick} {...(props as ComponentProps<'div'>)}
     >
-      {label != null && <span data-slot="slider-label" className={sliderLabelVariants({ size })}>{label}</span>}
+      {label !== null && label !== undefined && <span data-slot="slider-label" className={sliderLabelVariants({ size })}>{label}</span>}
       {control}
       {field && (
         <div data-slot="slider-field" className={sliderFieldVariants()}>

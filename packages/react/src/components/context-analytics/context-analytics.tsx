@@ -1,5 +1,5 @@
 'use client';
-import { createContext, useContext, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
+import { createContext, useContext, useMemo, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { type BlockRadius, type Size, type Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -35,6 +35,9 @@ export interface ContextAnalyticsSegmentData {
 const RoundCtx = createContext<{ variant?: Variant | undefined; radius?: BlockRadius | undefined }>({});
 
 const COLUMNS = 12;
+
+/** The default aria-label of one round: its 1-based number and its share of the window. */
+const defaultRoundLabel = (round: number, percent: number): string => `Round ${round}, ${percent}% of window`;
 
 export interface ContextAnalyticsRoundProps extends Omit<ComponentProps<'i'>, 'children' | 'style'> {
   /** Share of the window used by the round (0-100); at least 4% is drawn. */
@@ -111,7 +114,7 @@ export interface ContextAnalyticsProps extends Omit<ComponentProps<'figure'>, 'c
 /** How much of the model context window a session uses: rounds, a summary row, the composition bar and its legend. */
 export function ContextAnalytics({
   rounds, selectedRound, defaultSelectedRound, onSelectedRoundChange, segments, series, summary, share,
-  roundsLabel = 'Rounds', roundLabel = (n, p) => `Round ${n}, ${p}% of window`, freeLabel = 'Free',
+  roundsLabel = 'Rounds', roundLabel = defaultRoundLabel, freeLabel = 'Free',
   variant, radius, size, className, 'aria-label': ariaLabel, ...props
 }: ContextAnalyticsProps): JSX.Element {
   const [selected, setSelected] = useControllableState<number | undefined>({ value: selectedRound, defaultValue: defaultSelectedRound, onChange: v => { if (v !== undefined) onSelectedRoundChange?.(v); } });
@@ -136,8 +139,9 @@ export function ContextAnalytics({
     e.currentTarget.querySelector<HTMLElement>(`[data-index="${next}"]`)?.focus();
   };
 
+  const roundCtx = useMemo(() => ({ variant, radius }), [variant, radius]);
   return (
-    <RoundCtx.Provider value={{ variant, radius }}>
+    <RoundCtx.Provider value={roundCtx}>
     <figure
       data-slot="context-analytics" aria-label={ariaLabel}
       className={cn(contextAnalyticsVariants(), className)} {...props}

@@ -131,7 +131,7 @@ export interface GradientEditorProps extends Omit<ComponentProps<'div'>, 'defaul
 const wrapAngle = (n: number) => ((Math.round(n) % 360) + 360) % 360;
 const isHexColor = (c: string) => /^#[0-9a-fA-F]{3,8}$/.test(c);
 const handleKeys: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-const gestureKeys = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'];
+const gestureKeys: ReadonlySet<string> = new Set(['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown']);
 const types: GradientType[] = ['linear', 'radial', 'angular'];
 const gradientEditorTypes: readonly GradientEditorType[] = ['linear', 'radial', 'angular', 'diamond'];
 const isGradientEditorType = (v: string): v is GradientEditorType => gradientEditorTypes.some(t => t === v);
@@ -140,6 +140,9 @@ const paintable = (v: GradientEditorValue): GradientValue => ({ ...v, type: v.ty
 const hatch = 'repeating-linear-gradient(135deg, var(--cs-color-fill-selected) 0 6px, transparent 6px 12px)';
 
 const flagged = (flags: boolean | GradientEditorFieldFlags | undefined, field: GradientEditorField) => flags === true || (typeof flags === 'object' && flags[field] === true);
+const fkey = (name: string, index?: number) => (index === undefined ? name : `${name}:${index}`);
+const handleField = (which: 'start' | 'end'): GradientEditorField => which;
+const vars = (p: GradientPoint) => cssVars({ '--hx': `${p.x}%`, '--hy': `${p.y}%` });
 /** Attributes of a control whose field is being written elsewhere. */
 const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } as const;
 
@@ -178,19 +181,25 @@ function StopHexField({ variant, label, placeholder, color, mixed, disabled, rea
 }
 
 interface StopKeys { stops: GradientStopData[]; ids: number[] }
+const sameStop = (a: GradientStopData, b: GradientStopData) => a.position === b.position && a.color === b.color;
+/** The first index where two stop lists part (the shorter length when they agree up to it). `longer` is never shorter than `shorter`. */
+const parts = (longer: GradientStopData[], shorter: GradientStopData[]): number => {
+  let k = 0;
+  while (k < shorter.length) {
+    const a = longer[k];
+    const b = shorter[k];
+    if (a === undefined || b === undefined) throw new Error('GradientEditor: stopIdsFor compared a stop list past its end');
+    if (!sameStop(a, b)) break;
+    k++;
+  }
+  return k;
+};
 /**
  * One id per stop, so a row keeps its identity when the list changes around it. A stop added in the list mints an id where it
  * sits, a removed one drops its id, and the rest keep theirs (an edit in place keeps every id). Other changes fall back to
  * position.
  */
 function stopIdsFor(prev: StopKeys, stops: GradientStopData[], mint: () => number): number[] {
-  const same = (a: GradientStopData, b: GradientStopData) => a.position === b.position && a.color === b.color;
-  // The first index where the two lists part (the shorter length when they agree up to it).
-  const parts = (longer: GradientStopData[], shorter: GradientStopData[]) => {
-    let k = 0;
-    while (k < shorter.length && same(longer[k]!, shorter[k]!)) k++;
-    return k;
-  };
   if (stops.length === prev.stops.length + 1) {
     const k = parts(stops, prev.stops);
     return [...prev.ids.slice(0, k), mint(), ...prev.ids.slice(k)];
@@ -222,7 +231,7 @@ export function GradientEditor({
   const [box, setBox] = useState<BoxSize>({ w: 0, h: 0 });
   useEffect(() => {
     const el = previewRef.current;
-    if (!el) return;
+    if (!el) return undefined;
     const measure = () => setBox(b => (b.w === el.clientWidth && b.h === el.clientHeight ? b : { w: el.clientWidth, h: el.clientHeight }));
     measure();
     const ro = new ResizeObserver(measure);
@@ -239,11 +248,14 @@ export function GradientEditor({
   const minted = useRef(0);
   const ids = stopIdsFor(keys.current, stops, () => ++minted.current);
   useLayoutEffect(() => { keys.current = { stops, ids }; });
-  const initial = useRef<Set<number> | null>(null);
-  if (initial.current === null) initial.current = new Set(ids);
+  const [initial] = useState<ReadonlySet<number>>(() => new Set(ids));
   const rowsRef = useRef<HTMLDivElement>(null);
   useFlip(rowsRef, '[data-slot="gradient-editor-row"]', 'stopId');
-  const { entries: stopRows, exited } = usePresence(stops.map((stop, index) => ({ id: ids[index]!, stop, index })), r => String(r.id));
+  const { entries: stopRows, exited } = usePresence(stops.map((stop, index) => {
+    const id = ids[index];
+    if (id === undefined) throw new Error('GradientEditor: a stop has no row id');
+    return { id, stop, index };
+  }), r => String(r.id));
   const isReadOnly = (f: GradientEditorField) => flagged(readOnly, f);
   const isMixed = (f: GradientEditorField) => flagged(mixed, f);
   const isDisabled = (f: GradientEditorField) => flagged(disabled, f);
@@ -251,13 +263,12 @@ export function GradientEditor({
   const wrap = (f: GradientEditorField) => (isReadOnly(f) ? { 'aria-busy': true as const, 'data-readonly': true as const } : {});
   /** The wrapper of a typed or chosen field: the readOnly state plus the field contract attributes. */
   const fwrap = (f: GradientEditorField, key: string = f) => ({ ...wrap(f), ...contract.wrapAttrs(key) });
-  const fkey = (name: string, index?: number) => (index === undefined ? name : `${name}:${index}`);
   const neighbors = (i: number) => (reorderStops ? {} : { min: stops[i - 1]?.position ?? 0, max: stops[i + 1]?.position ?? 100 });
   /** A readOnly gesture control never receives the pointer or the keys that move it. */
   const block = (f: GradientEditorField) => (isReadOnly(f)
     ? {
         onPointerDownCapture: (e: SyntheticEvent) => e.stopPropagation(),
-        onKeyDownCapture: (e: KeyboardEvent) => { if (gestureKeys.includes(e.key)) e.stopPropagation(); },
+        onKeyDownCapture: (e: KeyboardEvent) => { if (gestureKeys.has(e.key)) e.stopPropagation(); },
       }
     : {});
   const inert = (f: GradientEditorField) => isDisabled(f) || isReadOnly(f);
@@ -307,7 +318,6 @@ export function GradientEditor({
     if (!r || r.width === 0 || r.height === 0) return { x: 0, y: 0 };
     return { x: clamp(((e.clientX - r.left) / r.width) * 100, 0, 100), y: clamp(((e.clientY - r.top) / r.height) * 100, 0, 100) };
   };
-  const handleField = (which: 'start' | 'end'): GradientEditorField => which;
   const moveHandle = (which: 'start' | 'end', p: GradientPoint) => step({ ...shown, [which]: p }, which, { field: which, value: p });
   const handleDown = (which: 'start' | 'end') => (e: PointerEvent<HTMLButtonElement>) => {
     if (inert(handleField(which))) return;
@@ -405,7 +415,6 @@ export function GradientEditor({
     if (stripDown.current) step({ ...shown, stops: next }, 'stops', { field: 'stops', value: next }); else setStops(next);
   };
 
-  const vars = (p: GradientPoint) => cssVars({ '--hx': `${p.x}%`, '--hy': `${p.y}%` });
   // A stop at 0 % or 100 % sits exactly under the start or end handle. The handle then shrinks to a mark inside the
   // stop diamond (its hit area stays 16px), so the two shapes no longer overlap into a broken outline.
   const startOnStop = !stopsMixed && stops.some(s => s.position <= 0);
@@ -455,7 +464,7 @@ export function GradientEditor({
         <GradientEditorStrip
           data-mixed={stopsMixed || undefined} className={gradientStripSlotVariants()} {...wrap('stopPosition')}
           onPointerDownCapture={stripBlock} onPointerUp={stripUp} onPointerCancel={stripUp}
-          onKeyDownCapture={e => { if (isReadOnly('stopPosition') && gestureKeys.includes(e.key)) e.stopPropagation(); }}
+          onKeyDownCapture={e => { if (isReadOnly('stopPosition') && gestureKeys.has(e.key)) e.stopPropagation(); }}
           stopLabel={labels.stop} stops={stopsMixed ? [] : stops} selected={sel} disabled={isDisabled('stopPosition')}
           onStopsChange={stripStops} onSelectedChange={select}
         />
@@ -529,7 +538,7 @@ export function GradientEditor({
               key={key} data-slot="gradient-editor-row" data-stop-id={key} data-state={present ? undefined : 'closed'}
               data-selected={(present && sel === i) || undefined} inert={!present || undefined} aria-hidden={!present || undefined}
               onClick={() => select(i)} onAnimationEnd={e => { if (!present && e.target === e.currentTarget) exited(key); }}
-              className={gradientRowVariants({ enter: initial.current?.has(id) !== true, leaving: !present })}
+              className={gradientRowVariants({ enter: !initial.has(id), leaving: !present })}
             >
               <div data-slot="gradient-editor-row-position" className="min-w-0" {...fwrap('stopPosition', fkey('stopPosition', i))}>
                 <NumberField
@@ -609,7 +618,7 @@ export function GradientEditor({
 }
 
 export declare namespace GradientEditor {
-  var Strip: typeof GradientEditorStrip;
+  export var Strip: typeof GradientEditorStrip;
 }
 
 GradientEditor.Strip = GradientEditorStrip;

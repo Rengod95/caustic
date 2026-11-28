@@ -61,12 +61,34 @@ export interface EasingCurveProps extends Omit<ComponentProps<'div'>, 'defaultVa
   size?: Exclude<Size, 'xl'> | undefined;
 }
 
-const POINT_LABELS = ['x1', 'y1', 'x2', 'y2'] as const;
+/** The four control point fields in bezier order: k is the index of the coordinate in the bezier. */
+const POINT_FIELDS = [{ k: 0, name: 'x1' }, { k: 1, name: 'y1' }, { k: 2, name: 'x2' }, { k: 3, name: 'y2' }] as const;
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const round = (v: number, n: number) => Math.round(v * 10 ** n) / 10 ** n;
 const X = (v: number) => v * 100;
 const Y = (v: number) => 100 - v * 100;
 const flagged = (flags: boolean | EasingCurveFieldFlags | undefined, field: EasingCurveField) => flags === true || (typeof flags === 'object' && flags[field] === true);
+/** The x and y of handle i (0 or 1), the first or the second control point of a bezier. */
+const handleOf = (c: Bezier, i: number): { x: number; y: number } => {
+  const [x1, y1, x2, y2] = c;
+  return i === 0 ? { x: x1, y: y1 } : { x: x2, y: y2 };
+};
+/** A pointer position on the graph in bezier units: x across the graph (0 to 1), y upward (0 at the bottom edge). */
+const toPoint = (e: PointerEvent<SVGSVGElement>) => {
+  const svg = e.currentTarget;
+  const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  const ctm = svg.getScreenCTM();
+  if (ctm === null) throw new Error('EasingCurve: the graph is not rendered, so it has no screen transform');
+  const q = pt.matrixTransform(ctm.inverse());
+  return { x: q.x / 100, y: (100 - q.y) / 100 };
+};
+/** A copy of base with handle i moved to (x, y), each clamped to its range and rounded to three places. */
+const nextBezier = (i: number, x: number, y: number, base: Bezier): Bezier => {
+  const px = round(clamp(x, 0, 1), 3);
+  const py = round(clamp(y, -0.4, 1.4), 3);
+  const [x1, y1, x2, y2] = base;
+  return i === 0 ? [px, py, x2, y2] : [x1, y1, px, py];
+};
 /** Attributes of a control whose part is being written elsewhere. */
 const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } as const;
 
@@ -83,7 +105,7 @@ export function EasingCurve({
   const [preview, setPreview] = useState<EasingValue | null>(null);
   const previewRef = useRef<EasingValue | null>(null);
   const view = preview ?? current;
-  const { bezier: b, duration } = view;
+  const { bezier: b } = view;
   const svgRef = useRef<SVGSVGElement>(null);
   const drag = useRef<number | null>(null);
   const bezierMixed = flagged(mixed, 'bezier');
@@ -96,12 +118,6 @@ export function EasingCurve({
     contract.commit('bezier', { field: 'bezier', value: next }, () => {
       setCurrent({ ...current, bezier: next });
     });
-  };
-  const nextBezier = (i: number, x: number, y: number, base: Bezier): Bezier => {
-    const next = [...base] as Bezier;
-    next[i * 2] = round(clamp(x, 0, 1), 3);
-    next[i * 2 + 1] = round(clamp(y, -0.4, 1.4), 3);
-    return next;
   };
   const showPreview = (next: EasingValue | null) => { previewRef.current = next; setPreview(next); onPreviewChange?.(next); };
   /** A pointer drag: live commits every move, release previews until the pointer is released. */
@@ -119,17 +135,11 @@ export function EasingCurve({
     if (commit) commitBezier(pv.bezier);
     onPreviewChange?.(null);
   };
-  const toPoint = (e: PointerEvent<SVGSVGElement>) => {
-    const svg = svgRef.current!;
-    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
-    const q = pt.matrixTransform(svg.getScreenCTM()!.inverse());
-    return { x: q.x / 100, y: (100 - q.y) / 100 };
-  };
   const onKey = (i: number) => (e: KeyboardEvent<SVGCircleElement>) => {
     if (bezierInert) return;
     if (e.key === 'Escape') { if (drag.current !== null) { e.preventDefault(); endDrag(false); } return; }
     const step = e.shiftKey ? 0.1 : 0.01;
-    const x = b[i * 2]!, y = b[i * 2 + 1]!;
+    const { x, y } = handleOf(b, i);
     const delta: Record<string, [number, number]> = { ArrowRight: [step, 0], ArrowLeft: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
     const d = delta[e.key];
     if (d) { e.preventDefault(); commitBezier(nextBezier(i, x + d[0], y + d[1], current.bezier)); }
@@ -137,21 +147,24 @@ export function EasingCurve({
     else if (e.key === 'End') { e.preventDefault(); commitBezier(nextBezier(i, 1, y, current.bezier)); }
   };
 
-  const handle = (i: number) => (
-    <circle
-      key={i} data-slot="easing-curve-handle" role="slider" tabIndex={bezierOff ? -1 : 0} aria-disabled={bezierOff || undefined}
-      aria-label={i === 0 ? labels.handle1 : labels.handle2} aria-valuemin={0} aria-valuemax={1} aria-valuenow={b[i * 2]}
-      aria-valuetext={labels.handleValueText(round(b[i * 2]!, 2), round(b[i * 2 + 1]!, 2))}
-      cx={X(b[i * 2]!)} cy={Y(b[i * 2 + 1]!)} r={5} strokeWidth={2}
-      className={easingCurveHandleVariants()}
-      onKeyDown={onKey(i)}
-      data-field="bezier" data-invalid={contract.isInvalid('bezier') || undefined} aria-describedby={contract.describedBy('bezier')}
-      onFocus={() => { if (!bezierInert) contract.focus('bezier'); }}
-      onBlur={() => { if (!bezierInert) contract.blur('bezier'); }}
-      onPointerDown={e => { if (bezierInert) return; e.preventDefault(); drag.current = i; svgRef.current?.setPointerCapture(e.pointerId); (e.currentTarget as SVGCircleElement).focus(); }}
-      {...(bezierReadOnly ? busy : {})}
-    />
-  );
+  const handle = (i: number) => {
+    const { x, y } = handleOf(b, i);
+    return (
+      <circle
+        key={i} data-slot="easing-curve-handle" role="slider" tabIndex={bezierOff ? -1 : 0} aria-disabled={bezierOff || undefined}
+        aria-label={i === 0 ? labels.handle1 : labels.handle2} aria-valuemin={0} aria-valuemax={1} aria-valuenow={x}
+        aria-valuetext={labels.handleValueText(round(x, 2), round(y, 2))}
+        cx={X(x)} cy={Y(y)} r={5} strokeWidth={2}
+        className={easingCurveHandleVariants()}
+        onKeyDown={onKey(i)}
+        data-field="bezier" data-invalid={contract.isInvalid('bezier') || undefined} aria-describedby={contract.describedBy('bezier')}
+        onFocus={() => { if (!bezierInert) contract.focus('bezier'); }}
+        onBlur={() => { if (!bezierInert) contract.blur('bezier'); }}
+        onPointerDown={e => { if (bezierInert) return; e.preventDefault(); drag.current = i; svgRef.current?.setPointerCapture(e.pointerId); e.currentTarget.focus(); }}
+        {...(bezierReadOnly ? busy : {})}
+      />
+    );
+  };
 
   return (
     <div data-slot="easing-curve" className={cn(easingCurveVariants({ size }), className)} {...props}>
@@ -180,15 +193,15 @@ export function EasingCurve({
         </svg>
       </div>
       <div data-slot="easing-curve-bezier" className={easingCurveBezierVariants()} {...contract.wrapAttrs('bezier', true)} {...(bezierReadOnly ? busy : {})}>
-        {POINT_LABELS.map((name, k) => (
+        {POINT_FIELDS.map(({ k, name }) => (
           <NumberField
             key={name} size="xs" label={name} aria-label={labels.bezierFields[k]} step={0.01}
             {...(k % 2 === 0 ? { min: 0, max: 1 } : { min: -0.4, max: 1.4 })}
             containerClassName={easingCurveBezierFieldVariants()} className={easingCurveBezierInputVariants()}
-            value={bezierMixed ? null : b[k]!} placeholder={labels.mixed} invalid={contract.isInvalid('bezier')}
+            value={bezierMixed ? null : b[k]} placeholder={labels.mixed} invalid={contract.isInvalid('bezier')}
             disabled={bezierOff} readOnly={bezierReadOnly} data-field="bezier"
             formatValue={n => String(round(n, 3))}
-            onValueChange={v => { const i = k >> 1; const base = bezierMixed ? current.bezier : b; commitBezier(nextBezier(i, k % 2 === 0 ? v : base[i * 2]!, k % 2 === 0 ? base[i * 2 + 1]! : v, current.bezier)); }}
+            onValueChange={v => { const i = k >> 1; const base = bezierMixed ? current.bezier : b; const { x, y } = handleOf(base, i); commitBezier(nextBezier(i, k % 2 === 0 ? v : x, k % 2 === 0 ? y : v, current.bezier)); }}
           />
         ))}
       </div>

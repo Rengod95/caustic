@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState, type ComponentProps, type HTMLAttributes, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import { useRef, useState, type ComponentProps, type HTMLAttributes, type PointerEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useScrub } from '../../hooks/use-scrub.ts';
 import { useFieldContext } from '../field/field-context.ts';
@@ -69,7 +69,7 @@ export function NumberField({
   const size = sizeProp ?? field?.size;
   const isDisabled = disabled ?? field?.disabled ?? false;
   const { cv, current, format, inputProps } = useNumericField({
-    value, defaultValue, onValueChange, onDraftChange, parse, formatValue, step, min, max, commitMode, mixed: value === null && props.placeholder != null, readOnly,
+    value, defaultValue, onValueChange, onDraftChange, parse, formatValue, step, min, max, commitMode, mixed: value === null && props.placeholder !== null && props.placeholder !== undefined, readOnly,
     disabled: isDisabled, invalid: invalid ?? field?.invalid ?? false, onKeyDown, onBlur,
   });
   const [preview, setPreview] = useState<number | null>(null);
@@ -99,7 +99,7 @@ export function NumberField({
       className={cn(numberFieldVariants({ variant: variant ?? field?.variant, size }), containerClassName)}
       {...containerProps}
     >
-      {label != null && (
+      {label !== null && label !== undefined && (
         <span data-slot="number-field-label" aria-hidden {...(locked || cv.inert ? {} : { ...handlers, onPointerDown: (e: PointerEvent<HTMLElement>) => { onScrubStart?.(); handlers.onPointerDown(e); } })}
           className={cn(
             'grid h-full min-w-16 shrink-0 cursor-ew-resize select-none place-items-center text-caption font-medium text-text-tertiary transition-control hover:text-text [&_svg]:size-icon-sm in-data-[scrubbing]:text-text in-data-[disabled]:text-text-disabled',
@@ -109,14 +109,14 @@ export function NumberField({
           {label}
         </span>
       )}
-      {prefix != null && <span data-slot="number-field-prefix" className={numberFieldAffixVariants({ size })}>{prefix}</span>}
+      {prefix !== null && prefix !== undefined && <span data-slot="number-field-prefix" className={numberFieldAffixVariants({ size })}>{prefix}</span>}
       <input
         data-slot="number-field-control" inputMode="decimal" disabled={locked || isDisabled}
         {...control}
         className={cn(numberFieldControlVariants({ size }), className)}
         {...props}
       />
-      {suffix != null && <span data-slot="number-field-suffix" className={numberFieldAffixVariants({ size })}>{suffix}</span>}
+      {suffix !== null && suffix !== undefined && <span data-slot="number-field-suffix" className={numberFieldAffixVariants({ size })}>{suffix}</span>}
       {locked && <span data-slot="number-field-lock" aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] outline-1 -outline-offset-1 outline-dashed outline-border-strong" />}
     </div>
   );

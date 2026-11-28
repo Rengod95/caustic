@@ -79,9 +79,9 @@ export function useRowActions({ mode = 'hover', actions = [], onAction, open, de
 
   // One open row per page, and a press outside closes this one.
   useEffect(() => {
-    if (!swipe || !isOpen) return;
-    const closeOther = (e: Event) => { if ((e as CustomEvent).detail !== uid) setOpen(false); };
-    const outside = (e: globalThis.PointerEvent) => { if (!rowRef.current?.contains(e.target as Node)) setOpen(false); };
+    if (!swipe || !isOpen) return undefined;
+    const closeOther = (e: Event) => { const detail: unknown = e instanceof CustomEvent ? e.detail : undefined; if (detail !== uid) setOpen(false); };
+    const outside = (e: globalThis.PointerEvent) => { const inside = e.target instanceof Node && rowRef.current?.contains(e.target); if (!inside) setOpen(false); };
     document.addEventListener(OPEN_EVENT, closeOther);
     document.addEventListener('pointerdown', outside);
     return () => { document.removeEventListener(OPEN_EVENT, closeOther); document.removeEventListener('pointerdown', outside); };
@@ -89,7 +89,7 @@ export function useRowActions({ mode = 'hover', actions = [], onAction, open, de
   const openRow = () => { setOpen(true); document.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: uid })); };
 
   const down = (e: PointerEvent<HTMLElement>) => {
-    if (!swipe || e.button !== 0 || (e.target as HTMLElement).closest('button, a, input, select, textarea')) return;
+    if (!swipe || e.button !== 0 || (e.target instanceof Element && e.target.closest('button, a, input, select, textarea'))) return;
     gesture.current = { pid: e.pointerId, x: e.clientX, y: e.clientY, active: false, dx: 0 };
   };
   const move = (e: PointerEvent<HTMLElement>) => {
@@ -128,7 +128,7 @@ export function useRowActions({ mode = 'hover', actions = [], onAction, open, de
     rowProps: { ref: rowRef, onKeyDown, 'data-actions': mode },
     bodyProps: {
       ref: bodyRef, tabIndex: swipe ? -1 : undefined, style: swipe ? cssVars({ '--row-x': `${x}px` }) : undefined,
-      'data-state': isOpen ? 'open' : 'closed', 'data-dragging': dragX != null || undefined,
+      'data-state': isOpen ? 'open' : 'closed', 'data-dragging': dragX !== null || undefined,
       onPointerDown: down, onPointerMove: move, onPointerUp: up, onPointerCancel: cancel,
     },
   };

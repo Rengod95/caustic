@@ -139,11 +139,11 @@ export function AgentRequest({
           <div id={titleId} data-slot="agent-request-title" className={cn(agentRequestTitleVariants({ kind: k, record, size: s }))}>
             {prefix !== '' ? <>{prefix}: {title}</> : title}
           </div>
-          {subtitle != null && <div data-slot="agent-request-subtitle" className={cn(agentRequestSubtitleVariants({ kind: k, record }))}>{subtitle}</div>}
+          {subtitle !== null && subtitle !== undefined && <div data-slot="agent-request-subtitle" className={cn(agentRequestSubtitleVariants({ kind: k, record }))}>{subtitle}</div>}
         </div>
-        {badge != null && <Badge data-slot="agent-request-badge" tone="info" className="ml-auto">{badge}</Badge>}
+        {badge !== null && badge !== undefined && <Badge data-slot="agent-request-badge" tone="info" className="ml-auto">{badge}</Badge>}
       </div>
-      {children != null && !record && <div data-slot="agent-request-body" className={agentRequestBodyVariants({ kind: k, size: s })}>{children}</div>}
+      {children !== null && children !== undefined && !record && <div data-slot="agent-request-body" className={agentRequestBodyVariants({ kind: k, size: s })}>{children}</div>}
       {footer}
     </Card>
   );

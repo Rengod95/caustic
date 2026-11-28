@@ -1,6 +1,7 @@
 'use client';
 import type { ComponentProps, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
+import { cssVars } from '../../lib/css-vars.ts';
 import type { Tone, Variant } from '../../lib/common-props.ts';
 import { progressIndicator, progressRingIndicator, progressRingTrack, progressVariants } from './progress.variants.ts';
 
@@ -48,7 +49,7 @@ export function Progress({
   const tone: Tone = toneProp ?? (meter ? meterTone(value, max, low, high) : 'neutral');
   const clamped = Math.max(0, Math.min(max, value));
   const pct = max > 0 ? (clamped / max) * 100 : 0;
-  const fill = { ['--cs-progress' as string]: `${pct}%` };
+  const fill = cssVars({ '--cs-progress': `${pct}%` });
   const role = meter ? 'meter' : 'progressbar';
   return (
     <div

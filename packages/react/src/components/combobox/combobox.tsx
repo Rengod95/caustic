@@ -124,8 +124,8 @@ export interface ComboboxRowProps extends Omit<ComponentProps<'button'>, 'onSele
 export function ComboboxRow({ leading, shimmer = false, onSelect, onClick, className, children, type, ...props }: ComboboxRowProps): JSX.Element {
   return (
     <button type={type ?? 'button'} data-slot="combobox-row" className={cn(comboboxRowVariants(), className)} onClick={e => { onClick?.(e); onSelect?.(e); }} {...props}>
-      {leading != null && <span data-slot="combobox-row-leading" aria-hidden="true" className="inline-flex shrink-0 items-center">{leading}</span>}
-      {children != null && <span data-slot="combobox-row-label" className={comboboxRowLabelVariants({ shimmer })}>{children}</span>}
+      {leading !== null && leading !== undefined && <span data-slot="combobox-row-leading" aria-hidden="true" className="inline-flex shrink-0 items-center">{leading}</span>}
+      {children !== null && children !== undefined && <span data-slot="combobox-row-label" className={comboboxRowLabelVariants({ shimmer })}>{children}</span>}
     </button>
   );
 }
@@ -184,13 +184,16 @@ export function Combobox({
 
   const declared: ComboboxOptionData[] = [
     ...(options ?? []),
-    ...Children.toArray(children).flatMap(c => (isValidElement(c) && c.type === ComboboxOption ? [c.props as ComboboxOptionProps] : [])),
+    ...Children.toArray(children).flatMap(c => (isValidElement<ComboboxOptionProps>(c) && c.type === ComboboxOption ? [c.props] : [])),
   ];
   const matchOf = (o: ComboboxOptionData) => (filter ? filter(o.label, text) : defaultFilter(o.label, text) || (plain(o.description) !== '' && defaultFilter(plain(o.description), text)));
   // Sections: the ungrouped options first, then each group with its matches. A group left empty by the search hides.
-  const sections = [
-    ...(declared.length ? [{ label: null as ReactNode, options: declared.filter(matchOf) }] : []),
-    ...(groups ?? []).map(g => ({ label: g.label, options: g.options.filter(matchOf) })).filter((g, i) => g.options.length > 0 || (text.trim() === '' && (groups ?? [])[i]!.options.length === 0)),
+  const sections: { label: ReactNode; options: ComboboxOptionData[] }[] = [
+    ...(declared.length ? [{ label: null, options: declared.filter(matchOf) }] : []),
+    ...(groups ?? []).flatMap(g => {
+      const kept = g.options.filter(matchOf);
+      return kept.length > 0 || (text.trim() === '' && g.options.length === 0) ? [{ label: g.label, options: kept }] : [];
+    }),
   ];
   const matches = sections.flatMap(s => s.options);
   const all = [...declared, ...(groups ?? []).flatMap(g => g.options)];
@@ -200,7 +203,7 @@ export function Combobox({
 
   const auto = (inline || focused) && text !== '';
   const wanted = popup ? (panelOnly || (panelOpen && !blocked)) : (open ?? manual ?? auto);
-  const showList = popup ? wanted : wanted && (matches.length > 0 || emptyMessage != null);
+  const showList = popup ? wanted : wanted && (matches.length > 0 || emptyMessage !== null && emptyMessage !== undefined);
   const focusInput = () => rootRef.current?.querySelector<HTMLInputElement>('input')?.focus();
   const optionId = (i: number) => `${listId}-${i}`;
 
@@ -259,18 +262,18 @@ export function Combobox({
         onMouseMove={() => { if (!off) setActive(i); }}
         onClick={() => { if (!off) { choose(o); if (!popup) focusInput(); } }}
       >
-        {o.leading != null && <span data-slot="combobox-leading" aria-hidden="true" className={comboboxLeadingVariants()}>{o.leading}</span>}
+        {o.leading !== null && o.leading !== undefined && <span data-slot="combobox-leading" aria-hidden="true" className={comboboxLeadingVariants()}>{o.leading}</span>}
         <span data-slot="combobox-text" className={comboboxTextVariants()}>
           {renderOption ? renderOption(o, state) : (
             <>
               <span data-slot="combobox-label" className={comboboxLabelVariants()}>{highlight(o.label, text)}</span>
-              {o.description != null && <span data-slot="combobox-description" className={comboboxDescriptionVariants()}>{o.description}</span>}
+              {o.description !== null && o.description !== undefined && <span data-slot="combobox-description" className={comboboxDescriptionVariants()}>{o.description}</span>}
             </>
           )}
         </span>
-        {o.meta != null && <span data-slot="combobox-meta" className={comboboxMetaVariants()}>{o.meta}</span>}
-        {!chosen && o.badge != null && <span data-slot="combobox-badge" className={comboboxBadgeVariants()}>{o.badge}</span>}
-        {chosen && <span data-slot="combobox-check" aria-hidden="true" className={comboboxCheckVariants({ end: o.meta == null })}><Check /></span>}
+        {o.meta !== null && o.meta !== undefined && <span data-slot="combobox-meta" className={comboboxMetaVariants()}>{o.meta}</span>}
+        {!chosen && o.badge !== null && o.badge !== undefined && <span data-slot="combobox-badge" className={comboboxBadgeVariants()}>{o.badge}</span>}
+        {chosen && <span data-slot="combobox-check" aria-hidden="true" className={comboboxCheckVariants({ end: o.meta === null || o.meta === undefined })}><Check /></span>}
       </button>
     );
   };
@@ -283,10 +286,10 @@ export function Combobox({
       id={listId} role="listbox" aria-label={listLabel ?? ariaLabel} data-slot="combobox-listbox"
       className={cn(!popup && menuSurfaceVariants({ radius, shadow: 'none' }), comboboxListboxVariants({ mode, grouped }))}
     >
-      {matches.length === 0 && emptyMessage != null
+      {matches.length === 0 && emptyMessage !== null && emptyMessage !== undefined
         ? <div role="option" aria-disabled="true" aria-selected="false" data-slot="combobox-empty" className={comboboxEmptyVariants({ size: size ?? 'md' })}>{emptyMessage}</div>
         : sections.map((s, si) => {
-          if (s.label == null) return <Fragment key="options">{s.options.map(optionRow)}</Fragment>;
+          if (s.label === null || s.label === undefined) return <Fragment key="options">{s.options.map(optionRow)}</Fragment>;
           const headingId = `${listId}-g${si}`;
           return (
             <Fragment key={headingId}>
@@ -302,7 +305,7 @@ export function Combobox({
   );
   const listbox = showList && listNode;
   // An empty list has no surface of its own: a content that has nothing to show exits invisibly.
-  const listVisible = matches.length > 0 || emptyMessage != null;
+  const listVisible = matches.length > 0 || emptyMessage !== null && emptyMessage !== undefined;
   const status = <span role="status" aria-live="polite" className="sr-only">{showList ? resultsLabel?.(matches.length) : ''}</span>;
 
   if (!popup) {
@@ -337,7 +340,7 @@ export function Combobox({
                 onAnimationEnd={e => { if (e.target === e.currentTarget) setEntering(false); }}
                 onOpenAutoFocus={e => e.preventDefault()} onCloseAutoFocus={e => e.preventDefault()}
                 onEscapeKeyDown={e => e.preventDefault()}
-                onInteractOutside={e => { if (rootRef.current?.contains(e.target as Node)) e.preventDefault(); }}
+                onInteractOutside={e => { if (e.target instanceof Node && rootRef.current?.contains(e.target)) e.preventDefault(); }}
               >
                 {listVisible && listNode}
               </Popover.Content>
@@ -385,7 +388,7 @@ export function Combobox({
         />
       </div>
       {listNode}
-      {footer != null && <div data-slot="combobox-footer" className={comboboxFooterVariants()}>{footer}</div>}
+      {footer !== null && footer !== undefined && <div data-slot="combobox-footer" className={comboboxFooterVariants()}>{footer}</div>}
       {status}
     </>
   );

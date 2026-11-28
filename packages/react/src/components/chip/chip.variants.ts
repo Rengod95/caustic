@@ -235,5 +235,8 @@ export function chipCategoryClass(variant: ChipCategoryVariant, key: CategoryHue
     case 'surface':
       // Only the text takes the hue at rest; on, the wash and hue ink override the inverted ink of the surface compound.
       return `${categoryInkClass[key]} ${h.onFace} ${h.onInk}`;
+    default:
+      // A value outside the variant type draws no hue class.
+      return '';
   }
 }

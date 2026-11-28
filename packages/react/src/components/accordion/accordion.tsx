@@ -1,7 +1,7 @@
 'use client';
 import * as A from '@radix-ui/react-accordion';
 import { ChevronDown, ChevronRight } from '../../icons/index.ts';
-import { createContext, useContext, type ComponentProps, type ReactNode, type JSX } from 'react';
+import { createContext, useContext, useMemo, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Gap, Shadow, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -68,7 +68,7 @@ export function Accordion({
     defaultValue: toOpenList(defaultValue),
     onChange: next => onValueChange?.(type === 'multiple' ? next : (next[0] ?? '')),
   });
-  const look: AccordionLook = { variant: v, size, radius, shadow, open };
+  const look = useMemo<AccordionLook>(() => ({ variant: v, size, radius, shadow, open }), [v, size, radius, shadow, open]);
   const root = cn(accordionVariants({ variant: v, gap }), className);
   return (
     <LookCtx.Provider value={look}>
@@ -92,8 +92,9 @@ export interface AccordionItemProps extends ComponentProps<typeof A.Item> {}
 export function AccordionItem({ value, className, ...props }: AccordionItemProps): JSX.Element {
   const { variant, radius, shadow, open } = useContext(LookCtx);
   const isOpen = open.includes(value);
+  const itemCtx = useMemo(() => ({ open: isOpen }), [isOpen]);
   return (
-    <ItemCtx.Provider value={{ open: isOpen }}>
+    <ItemCtx.Provider value={itemCtx}>
       <A.Item
         value={value} data-slot="accordion-item"
         className={cn(accordionItemVariants({ variant, radius: radius ?? (variant === 'flush' ? 'none' : 'md'), shadow }), className)}

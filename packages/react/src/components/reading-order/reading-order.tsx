@@ -68,6 +68,13 @@ export interface ReadingOrderProps extends Omit<ComponentProps<'ol'>, 'defaultVa
 }
 
 const text = (children: ReactNode, id: string) => (typeof children === 'string' ? children : id);
+/** The position of an id in a list, as the status messages read it. */
+const pos = (list: string[], id: string) => `position ${list.indexOf(id) + 1} of ${list.length}`;
+/** The nearest ancestor that scrolls vertically, or null. */
+const scrollParent = (el: HTMLElement | null) => {
+  for (let n = el?.parentElement; n; n = n.parentElement) { const o = getComputedStyle(n).overflowY; if (o === 'auto' || o === 'scroll') return n; }
+  return null;
+};
 
 /**
  * The order in which a screen reader reads the elements of a frame, as a numbered list that can be reordered
@@ -105,7 +112,6 @@ export function ReadingOrder({ order, defaultOrder, onReorder, variant, radius, 
   useFlip(root, '[data-item-id]', 'itemId', flipOn);
   const byId = new Map(nodes.map(n => [n.props.itemId, n.props]));
   const label = (id: string) => text(byId.get(id)?.children, id);
-  const pos = (list: string[], id: string) => `position ${list.indexOf(id) + 1} of ${list.length}`;
 
   const commit = (id: string, from: number, next: string[]) => {
     const to = next.indexOf(id);
@@ -185,20 +191,18 @@ export function ReadingOrder({ order, defaultOrder, onReorder, variant, radius, 
     e.currentTarget.setPointerCapture(e.pointerId);
     pointer.current = { id, pid: e.pointerId, x: e.clientX, y: e.clientY, active: false, drop: null };
   };
-  const scrollParent = (el: HTMLElement | null) => {
-    for (let n = el?.parentElement; n; n = n.parentElement) { const o = getComputedStyle(n).overflowY; if (o === 'auto' || o === 'scroll') return n; }
-    return null;
-  };
   const movePointer = (e: PointerEvent<HTMLElement>) => {
     const p = pointer.current; if (!p || p.pid !== e.pointerId) return;
     if (!p.active) {
       if (Math.hypot(e.clientX - p.x, e.clientY - p.y) < 4) return;
       p.active = true;
     }
-    const box = root.current!.getBoundingClientRect();
+    const list = root.current;
+    if (!list) throw new Error('ReadingOrder: a pointer move reached an unmounted list.');
+    const box = list.getBoundingClientRect();
     let drop: Drop | null = null;
     if (e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom) {
-      const rows = Array.from(root.current!.querySelectorAll<HTMLElement>('[data-slot="reading-order-row"]'));
+      const rows = Array.from(list.querySelectorAll<HTMLElement>('[data-slot="reading-order-row"]'));
       const hit = rows.find(r => { const b = r.getBoundingClientRect(); return e.clientY >= b.top && e.clientY <= b.bottom + 2; });
       const hitId = hit?.closest<HTMLElement>('[data-item-id]')?.dataset.itemId;
       if (hit && hitId && hitId !== p.id) {
@@ -241,7 +245,7 @@ export function ReadingOrder({ order, defaultOrder, onReorder, variant, radius, 
     common: { variant, radius, size }, shown, host: ids[0], picked, dragId: drag?.id ?? null, drop: drag?.drop ?? null, instructionId, message,
     startPointer, movePointer, endPointer, cancelPointer, handleKey, handleClick, handleBlur,
   };
-  const sorted = [...nodes].sort((a, b) => shown.indexOf(a.props.itemId) - shown.indexOf(b.props.itemId));
+  const sorted = [...nodes].toSorted((a, b) => shown.indexOf(a.props.itemId) - shown.indexOf(b.props.itemId));
 
   return (
     <OrderContext.Provider value={ctx}>
@@ -269,7 +273,7 @@ export function ReadingOrderItem({ itemId, children, warning = false, note, drag
       >
         <span data-slot="reading-order-index" aria-hidden className={readingOrderIndexVariants()}>{position + 1}</span>
         <span data-slot="reading-order-label" className={readingOrderLabelVariants()}>{children}</span>
-        {warning && note != null
+        {warning && note !== null && note !== undefined
           ? <Badge data-slot="reading-order-note" tone="warning">{note}</Badge>
           : !warning && <GripVertical data-slot="reading-order-handle" aria-hidden className={readingOrderHandleVariants()} />}
       </button>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type Dispatch, type SetStateAction } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type Dispatch, type SetStateAction } from 'react';
 import { useControllableState } from './use-controllable-state.ts';
 
 /** empty: blank text on a field that is not mixed; syntax: the text does not parse; range: parsed but rejected by `check` (release only). */
@@ -79,7 +79,10 @@ export function useCommittedValue<T>(options: CommittedValueOptions<T>): Committ
   const [error, setError] = useState<CommittedValueError | null>(null);
   const editing = useRef(false);
   const committedText = mixed ? '' : show(current);
-  useEffect(() => { if (!editing.current) { setDraft(show(current)); setError(null); } }, [current]);
+  // The draft follows the value. The effect reads the latest format through a ref, so only a value change runs it.
+  const formatRef = useRef(format);
+  useLayoutEffect(() => { formatRef.current = format; });
+  useEffect(() => { if (!editing.current) { setDraft(current === null ? '' : formatRef.current(current)); setError(null); } }, [current]);
 
   /** Reads text the way the commit does. A blank draft on a mixed field keeps the mixed value and is not an error. */
   const read = (raw: string): { value: T | null; error: CommittedValueError | null } => {

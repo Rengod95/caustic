@@ -64,21 +64,20 @@ export function ResizeHandle({
   const grow = axis === 'vertical' ? (reverse ? 'ArrowLeft' : 'ArrowRight') : (reverse ? 'ArrowUp' : 'ArrowDown');
   const shrink = axis === 'vertical' ? (reverse ? 'ArrowRight' : 'ArrowLeft') : (reverse ? 'ArrowDown' : 'ArrowUp');
 
-  const finish = (restore: boolean) => {
+  const finish = (restore: boolean, at: number) => {
     const d = drag.current; if (!d) return;
     drag.current = null;
     document.removeEventListener('selectstart', preventSelect);
     if (restore) set(d.start);
     onResizeEnd?.(restore ? d.start : d.last);
     if (restore || d.moved) { lastPress.current = 0; return; }
-    const at = performance.now();
     if (resetValue !== undefined && at - lastPress.current < DOUBLE_PRESS_MS) { lastPress.current = 0; set(resetValue); } else lastPress.current = at;
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(e);
     if (e.defaultPrevented || disabled) return;
-    if (e.key === 'Escape' && drag.current) { e.preventDefault(); finish(true); return; }
+    if (e.key === 'Escape' && drag.current) { e.preventDefault(); finish(true, e.timeStamp); return; }
     const delta = e.shiftKey ? largeStep : step;
     if (e.key === grow) set(now + delta);
     else if (e.key === shrink) set(now - delta);
@@ -111,7 +110,7 @@ export function ResizeHandle({
   const endPointer = (e: PointerEvent<HTMLDivElement>, restore: boolean) => {
     if (drag.current && e.pointerId === drag.current.pointerId) {
       e.currentTarget.releasePointerCapture?.(e.pointerId);
-      finish(restore);
+      finish(restore, e.timeStamp);
     }
   };
 

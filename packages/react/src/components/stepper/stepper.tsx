@@ -72,7 +72,7 @@ function useCompact(enabled: boolean) {
   const need = useRef<number[]>([]);
   useLayoutEffect(() => {
     const el = ref.current;
-    if (!enabled || !el || typeof ResizeObserver === 'undefined') return;
+    if (!enabled || !el || typeof ResizeObserver === 'undefined') return undefined;
     const fit = () => {
       const names = [...el.querySelectorAll<HTMLElement>('[data-slot="stepper-label"]')].filter(n => n.offsetParent !== null && n.clientWidth > 1);
       const clipped = names.some(n => n.scrollWidth > n.clientWidth + 0.5);
@@ -125,7 +125,7 @@ export function Stepper({
     step, i, s: step.status ? fromStatus[step.status] : i + 1 < value ? 'done' : i + 1 === value ? 'current' : 'upcoming',
   }));
   const done = rows.filter(r => r.s === 'done').length;
-  const header = children ?? (title != null && (
+  const header = children ?? (title !== null && title !== undefined && (
     <StepperHeader>
       <StepperTitle id={titleId}>{title}</StepperTitle>
       {countLabel && <StepperCount>{countLabel(done, steps.length)}</StepperCount>}
@@ -137,7 +137,7 @@ export function Stepper({
   const [columnWidth, setColumnWidth] = useState(0);
   useLayoutEffect(() => {
     const el = rowRef.current;
-    if (vertical || !el || typeof ResizeObserver === 'undefined') return;
+    if (vertical || !el || typeof ResizeObserver === 'undefined') return undefined;
     // Layout px (clientWidth), so the count does not follow the app zoom.
     const measure = () => setColumnWidth(el.clientWidth / Math.max(1, steps.length));
     measure();
@@ -155,7 +155,7 @@ export function Stepper({
       data-orientation={o}
       data-size={size}
       role={header ? 'group' : undefined}
-      aria-labelledby={title != null && children == null ? titleId : undefined}
+      aria-labelledby={title !== null && title !== undefined && (children === null || children === undefined) ? titleId : undefined}
       className={cn(stepperVariants({ size, stepGap }), className)}
       {...props}
     >
@@ -163,9 +163,9 @@ export function Stepper({
       <ol ref={rowRef} data-slot="stepper-steps" data-compact={compactLevel} className={stepperSteps({ layout: o })}>
         {rows.map(({ step, i, s }) => {
           const busy = s === 'current' && step.busy === true;
-          const press = onStepClick != null && step.clickable !== false;
+          const press = onStepClick !== null && onStepClick !== undefined && step.clickable !== false;
           const hidden = compact === 2 || (compact === 1 && s !== 'current');
-          const word_ = word(s) ?? fallbackWord[s];
+          const srWord = word(s) ?? fallbackWord[s];
           // Groove k of n sits at t(1.35 − 0.35t), t = k/n: spacing tightens about 2:1 toward the next step (a lens profile).
           // The last vertical step has no next step to run toward: its major groove alone.
           const run = vertical && i === steps.length - 1 ? 0 : s === 'skipped' ? Math.ceil(grooves / 2) : grooves;
@@ -197,13 +197,13 @@ export function Stepper({
                 : s === 'skipped' ? <Minus aria-hidden />
                 : s === 'current' ? liveMark(busy)
                 : <span aria-hidden>{String(i + 1).padStart(2, '0')}</span>}
-              {word_ != null && <span className="sr-only">{word_}</span>}
+              {srWord !== null && srWord !== undefined && <span className="sr-only">{srWord}</span>}
             </span>
           );
           const text = (
             <span className={cn(stepperTextClass, hidden && stepperCompactHideClass)}>
               <span data-slot="stepper-label" className={stepperLabel({ orientation: o, status: s, size })}>{step.label}</span>
-              {step.description != null && <span data-slot="stepper-description" className={stepperDescription({ orientation: o, size })}>{step.description}</span>}
+              {step.description !== null && step.description !== undefined && <span data-slot="stepper-description" className={stepperDescription({ orientation: o, size })}>{step.description}</span>}
             </span>
           );
           const Head = press ? 'button' : 'span';

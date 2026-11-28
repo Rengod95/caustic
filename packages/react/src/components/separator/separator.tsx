@@ -20,7 +20,7 @@ export interface SeparatorProps extends Omit<ComponentProps<'div'>, 'children'> 
 
 /** A divider that fills its container (the full width, or the full height of its row): horizontal, vertical, or a rule with a centered label. */
 export function Separator({ orientation = 'horizontal', decorative = true, label, variant, size, spacing, className, ...props }: SeparatorProps): JSX.Element {
-  const labeled = label != null && label !== false && orientation === 'horizontal';
+  const labeled = label !== null && label !== undefined && label !== false && orientation === 'horizontal';
   const a11y = decorative
     ? { role: 'none' as const }
     : { role: 'separator' as const, 'aria-orientation': orientation === 'vertical' ? ('vertical' as const) : undefined };

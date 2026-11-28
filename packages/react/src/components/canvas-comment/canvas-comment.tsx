@@ -52,10 +52,10 @@ export function CanvasComment({
   variant, radius, shadow, size, className, style, ...props
 }: CanvasCommentProps): JSX.Element {
   const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange });
-  const thread = children != null || body != null;
+  const thread = (children !== null && children !== undefined) || (body !== null && body !== undefined);
   const name = label ?? (authorName ? `Comment by ${authorName}` : author === 'agent' ? 'Comment by agent' : 'Comment');
   // The default bubble stays mounted while it closes, so its exit plays. A custom bubble (children) is shown while open.
-  const bubbles = usePresence(open && children == null && body != null ? [{ authorName, size, body }] : [], () => 'bubble');
+  const bubbles = usePresence(open && (children === null || children === undefined) && body !== null && body !== undefined ? [{ authorName, size, body }] : [], () => 'bubble');
   return (
     <div
       data-slot="canvas-comment"
@@ -128,7 +128,7 @@ export function CanvasCommentBubble({
   );
   return (
     <div data-slot="canvas-comment-bubble" className={cls} style={overlayRectStyle(rect, style)} {...props}>
-      {authorName != null && <><b data-slot="canvas-comment-author" className={canvasCommentAuthorVariants({ bubbleSize: size })}>{authorName}</b>{' '}</>}
+      {authorName !== null && authorName !== undefined && <><b data-slot="canvas-comment-author" className={canvasCommentAuthorVariants({ bubbleSize: size })}>{authorName}</b>{' '}</>}
       <span data-slot="canvas-comment-body">{children}</span>
     </div>
   );

@@ -1,6 +1,6 @@
 'use client';
 import { ChevronRight, Ellipsis } from '../../icons/index.ts';
-import { Children, createContext, isValidElement, useContext, type ComponentProps, type ReactNode, type JSX } from 'react';
+import { Children, createContext, isValidElement, useContext, useMemo, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { IconButton, type IconButtonProps } from '../icon-button/icon-button.tsx';
@@ -26,8 +26,9 @@ export interface BreadcrumbProps extends Omit<ComponentProps<'nav'>, 'aria-label
 /** Where the current page sits in a hierarchy. Separators are inserted between entries. */
 export function Breadcrumb({ 'aria-label': ariaLabel, variant, radius, size, className, children, ...props }: BreadcrumbProps): JSX.Element {
   const entries = Children.toArray(children);
+  const trail = useMemo<TrailProps>(() => ({ radius, size }), [radius, size]);
   return (
-    <TrailCtx.Provider value={{ radius, size }}>
+    <TrailCtx.Provider value={trail}>
       <nav data-slot="breadcrumb" aria-label={ariaLabel} className={cn(breadcrumbVariants({ variant, size, radius }), className)} {...props}>
         <ol data-slot="breadcrumb-list" className="contents">
           {entries.map((entry, i) => {
@@ -59,7 +60,7 @@ export function BreadcrumbItem({ icon, className, children, ...props }: Breadcru
   const { size, radius } = useContext(TrailCtx);
   return (
     <a data-slot="breadcrumb-item" className={cn(breadcrumbItem({ size, radius }), className)} {...props}>
-      {icon != null && <span data-slot="breadcrumb-icon" aria-hidden="true" className={breadcrumbIcon()}>{icon}</span>}
+      {icon !== null && icon !== undefined && <span data-slot="breadcrumb-icon" aria-hidden="true" className={breadcrumbIcon()}>{icon}</span>}
       {children}
     </a>
   );

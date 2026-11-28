@@ -35,16 +35,16 @@ export function AppTile({
 }: AppTileProps): JSX.Element {
   const content = (
     <>
-      {icon != null && (
+      {icon !== null && icon !== undefined && (
         <span data-slot="app-tile-head" className={appTileHead}>
           <span data-slot="app-tile-glyph" aria-hidden="true" className={appTileGlyph({ muted })}>{icon}</span>
         </span>
       )}
       <span data-slot="app-tile-text" className={appTileText}>
         <span data-slot="app-tile-title" className={appTileTitle({ muted })}>{title}</span>
-        {description != null && <span data-slot="app-tile-description" className={appTileDescription}>{description}</span>}
+        {description !== null && description !== undefined && <span data-slot="app-tile-description" className={appTileDescription}>{description}</span>}
       </span>
-      {meta != null && <span data-slot="app-tile-meta" className={appTileMeta}>{meta}</span>}
+      {meta !== null && meta !== undefined && <span data-slot="app-tile-meta" className={appTileMeta}>{meta}</span>}
     </>
   );
   const faceProps = {
@@ -57,7 +57,7 @@ export function AppTile({
         ? <Slot {...faceProps} {...props}><Slottable>{children}</Slottable>{content}</Slot>
         : <button type="button" {...faceProps} {...props}>{content}</button>}
       {/* The trailing slot is a sibling of the tile target: an interactive child (a Menu) never nests in the button and never reaches its click. */}
-      {trailing != null && <div data-slot="app-tile-trailing" className={appTileTrailing}>{trailing}</div>}
+      {trailing !== null && trailing !== undefined && <div data-slot="app-tile-trailing" className={appTileTrailing}>{trailing}</div>}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 'use client';
-import { createContext, useContext, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
+import { createContext, useContext, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import type { Gap, Size, Tone, Variant } from '../../lib/common-props.ts';
@@ -60,8 +60,9 @@ export function RadioGroup({
     const next = items[(i + dir + items.length) % items.length];
     next?.focus(); if (next?.dataset.value) setCurrent(next.dataset.value);
   };
+  const context = useMemo(() => ({ value: current, select: setCurrent, disabled, stop, tone, variant, size }), [current, setCurrent, disabled, stop, tone, variant, size]);
   return (
-    <RadioCtx.Provider value={{ value: current, select: setCurrent, disabled, stop, tone, variant, size }}>
+    <RadioCtx.Provider value={context}>
       <div ref={ref} role="radiogroup" data-slot="radio-group" aria-orientation={orientation} aria-disabled={disabled || undefined} onKeyDown={onKeyDown}
         className={cn(radioGroupVariants({ orientation, size, gap }), className)} {...props}>
         {children}
@@ -95,7 +96,7 @@ export function RadioGroupItem({ value, disabled, className, children, descripti
     </button>
   );
   if (!children) return radio;
-  if (description == null) return <label data-slot="radio-group-label" className={radioLabelVariants({ size: ctx?.size })}>{radio}{children}</label>;
+  if (description === null || description === undefined) return <label data-slot="radio-group-label" className={radioLabelVariants({ size: ctx?.size })}>{radio}{children}</label>;
   return (
     <label data-slot="radio-group-label" data-checked={checked || undefined} className={radioLabelVariants({ size: ctx?.size, multiline: true })}>
       {radio}

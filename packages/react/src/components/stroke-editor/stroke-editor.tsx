@@ -139,6 +139,21 @@ const DEFAULT_STROKE: StrokeValue = {
 
 const flagged = (flags: boolean | StrokeEditorFlags | undefined, field: StrokeEditorField) => flags === true || (typeof flags === 'object' && flags[field] === true);
 const busy = (on: boolean) => (on ? { 'aria-busy': true as const, 'data-readonly': true as const } : {});
+/** The fields that take a number, and so a limit. */
+type NumericKey = 'weight' | 'dash' | 'gap' | 'miterLimit' | 'opacity' | keyof StrokeSides;
+const STROKE_POSITIONS: readonly StrokePosition[] = ['inside', 'center', 'outside'];
+const STROKE_CAPS: readonly StrokeCap[] = ['butt', 'round', 'square', 'arrow', 'arrow-filled'];
+const STROKE_JOINS: readonly StrokeJoin[] = ['miter', 'round', 'bevel'];
+const oneOf = <T extends string>(options: readonly T[], v: string): v is T => options.some(option => option === v);
+
+/** Reads a dash pattern: numbers separated by commas or spaces. A pattern with a negative or no positive length is a range error. */
+const readPattern = (text: string): { value: number[] | null; error: 'empty' | 'syntax' | 'range' | null } => {
+  if (text.trim() === '') return { value: null, error: 'empty' };
+  const parts = text.split(/[\s,]+/u).filter(Boolean).map(Number);
+  if (parts.some(n => !Number.isFinite(n))) return { value: null, error: 'syntax' };
+  if (parts.some(n => n < 0) || !parts.some(n => n > 0)) return { value: parts, error: 'range' };
+  return { value: parts, error: null };
+};
 
 /** The independent sides grid, mounted while the switch is on. It takes the enter decision once, at mount: a group that appears after
  *  the first paint rises, one present at the first paint does not. */
@@ -157,8 +172,8 @@ export function StrokeEditor({
   const [patternError, setPatternError] = useState<'empty' | 'syntax' | 'range' | null>(null);
   const typedPattern = useRef('');
   // False until the first commit: the sides group that mounts later is an appearance, not part of the first paint.
-  const settled = useRef(false);
-  useLayoutEffect(() => { settled.current = true; });
+  const [settled, setSettled] = useState(false);
+  useLayoutEffect(() => { setSettled(true); }, []);
   const [committed, setStroke] = useControllableState<StrokeValue>({ value, defaultValue, onChange: onValueChange });
   const [previewing, setPreviewing] = useState<StrokeValue | null>(null);
   const stroke = previewing ?? committed;
@@ -170,30 +185,24 @@ export function StrokeEditor({
   const isOff = (k: StrokeEditorField) => flagged(disabled, k);
   const isHeld = (k: StrokeEditorField) => flagged(readOnly, k);
   const isMixed = (k: StrokeEditorField) => flagged(mixed, k);
-  /** A discrete field: readOnly ones ignore the choice, the others commit through onFieldCommit first. */
-  const choose = <T extends string | boolean,>(k: 'position' | 'cap' | 'join' | 'independent', set: (v: T) => void) => (v: T) => { if (!isHeld(k)) contract.commit(k, { field: k, value: v } as StrokeChange, () => set(v)); };
+  /** A discrete text field (position, cap, join): readOnly ones ignore the choice, the others commit through onFieldCommit first. */
+  const chooseText = (k: 'position' | 'cap' | 'join', set: (v: string) => void) => (v: string) => { if (!isHeld(k)) contract.commit(k, { field: k, value: v }, () => set(v)); };
+  /** The independent switch: the same rule for a flag. */
+  const chooseFlag = (set: (v: boolean) => void) => (v: boolean) => { if (!isHeld('independent')) contract.commit('independent', { field: 'independent', value: v }, () => set(v)); };
   const disc = (k: StrokeEditorField) => ({ ...contract.attrs(k), onFocus: () => { if (!isHeld(k) && !isOff(k)) contract.focus(k); }, onBlur: () => { if (!isHeld(k) && !isOff(k)) contract.blur(k); } });
   const wrapField = (k: StrokeEditorField) => ({ ...busy(isHeld(k)), ...contract.wrapAttrs(k) });
-  /** Shared NumberField props of a field named `k`. */
-  const field = (k: StrokeEditorField) => ({
+  /** Shared NumberField props of a numeric field named `k`. */
+  const field = (k: NumericKey) => ({
     commitMode, disabled: isOff(k), readOnly: isHeld(k), placeholder: labels.mixed,
-    ...limits?.[k as 'weight'],
+    ...limits?.[k],
     ...contract.inputProps(k, isHeld(k) || isOff(k)),
   });
-  type NumericKey = 'weight' | 'dash' | 'gap' | 'miterLimit' | 'opacity' | keyof StrokeSides;
   const draft = (k: NumericKey) => (d: NumberFieldDraft) => { contract.draft(k, d); onDraftChange?.({ ...d, field: k }); };
   /** The commit of one numeric field: onFieldCommit first, the value only when accepted. */
   const num = (k: NumericKey, apply: (v: number) => void) => (v: number) => { contract.commit(k, { field: k, value: v }, () => apply(v)); };
 
   const pattern = stroke.dashPattern;
   const patternSource = pattern?.join(', ') ?? '';
-  const readPattern = (text: string): { value: number[] | null; error: 'empty' | 'syntax' | 'range' | null } => {
-    if (text.trim() === '') return { value: null, error: 'empty' };
-    const parts = text.split(/[\s,]+/u).filter(Boolean).map(Number);
-    if (parts.some(n => !Number.isFinite(n))) return { value: null, error: 'syntax' };
-    if (parts.some(n => n < 0) || !parts.some(n => n > 0)) return { value: parts, error: 'range' };
-    return { value: parts, error: null };
-  };
   const commitPattern = () => {
     if (patternText === null) return;
     const { value: parsed, error } = readPattern(patternText);
@@ -251,7 +260,7 @@ export function StrokeEditor({
             <SegmentedControl
               data-slot="stroke-editor-position" size="xs" aria-label={labels.positionGroup} className="flex" disabled={isOff('position')}
               data-mixed={isMixed('position') || undefined} {...busy(isHeld('position'))} aria-readonly={isHeld('position') || undefined}
-              value={isMixed('position') ? '' : stroke.position} onValueChange={choose<string>('position', v => patch({ position: v as StrokePosition }))}
+              value={isMixed('position') ? '' : stroke.position} onValueChange={chooseText('position', v => { if (oneOf(STROKE_POSITIONS, v)) patch({ position: v }); })}
               {...disc('position')}
             >
               <SegmentedControlItem value="inside">{labels.position.inside}</SegmentedControlItem>
@@ -310,7 +319,7 @@ export function StrokeEditor({
             <SegmentedControl
               data-slot="stroke-editor-caps" size="xs" aria-label={labels.capsGroup} disabled={isOff('cap')}
               data-mixed={isMixed('cap') || undefined} {...busy(isHeld('cap'))} aria-readonly={isHeld('cap') || undefined}
-              value={isMixed('cap') ? '' : stroke.cap} onValueChange={choose<string>('cap', v => patch({ cap: v as StrokeCap }))}
+              value={isMixed('cap') ? '' : stroke.cap} onValueChange={chooseText('cap', v => { if (oneOf(STROKE_CAPS, v)) patch({ cap: v }); })}
               {...disc('cap')}
             >
               <SegmentedControlItem value="butt" aria-label={labels.caps.butt} icon={<Minus />} />
@@ -323,7 +332,7 @@ export function StrokeEditor({
               <SegmentedControl
                 data-slot="stroke-editor-join" size="xs" aria-label={labels.joinGroup} disabled={isOff('join')}
                 data-mixed={isMixed('join') || undefined} {...busy(isHeld('join'))} aria-readonly={isHeld('join') || undefined}
-                value={isMixed('join') ? '' : stroke.join} onValueChange={choose<string>('join', v => patch({ join: v as StrokeJoin }))}
+                value={isMixed('join') ? '' : stroke.join} onValueChange={chooseText('join', v => { if (oneOf(STROKE_JOINS, v)) patch({ join: v }); })}
                 {...disc('join')}
               >
                 <SegmentedControlItem value="miter" aria-label={labels.join.miter} icon={<CornerUpRight />} />
@@ -366,12 +375,12 @@ export function StrokeEditor({
             size="sm" aria-label={labels.independentSwitch} disabled={isOff('independent')} checked={stroke.independent}
             data-mixed={isMixed('independent') || undefined} {...(isMixed('independent') ? { 'aria-checked': 'mixed' as const } : {})}
             {...busy(isHeld('independent'))} aria-readonly={isHeld('independent') || undefined}
-            onCheckedChange={choose<boolean>('independent', toggleIndependent)}
+            onCheckedChange={chooseFlag(toggleIndependent)}
             {...disc('independent')}
           />
         </div>
         {stroke.independent ? (
-          <SidesGroup data-slot="stroke-editor-sides" role="group" aria-label={labels.sidesGroup} enter={settled.current}>
+          <SidesGroup data-slot="stroke-editor-sides" role="group" aria-label={labels.sidesGroup} enter={settled}>
             {sideField('top', 't')}
             {sideField('left', 'l')}
             <span data-slot="stroke-editor-box" aria-hidden className={strokeEditorBoxVariants()} style={boxVars} />

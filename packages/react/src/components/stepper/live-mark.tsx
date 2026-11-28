@@ -22,8 +22,8 @@ export function Particles({ moving }: { moving: boolean }): JSX.Element {
     <span data-slot="stepper-particles" aria-hidden className={particlesClass}>
       {[0, 1].map(ring => (
         <span key={ring} className={cn(orbitClass, moving && orbitBusyClass, ring === 1 && orbitReverseClass)}>
-          {PARTICLES.filter(p => p.ring === ring).map((p, k) => (
-            <span key={k} className={cn(particleClass, moving && particleBusyClass)} style={cssVars({ '--x': `${p.x}px`, '--y': `${p.y}px`, '--delay': `${p.delay}s` })} />
+          {PARTICLES.filter(p => p.ring === ring).map(p => (
+            <span key={`${p.x},${p.y}`} className={cn(particleClass, moving && particleBusyClass)} style={cssVars({ '--x': `${p.x}px`, '--y': `${p.y}px`, '--delay': `${p.delay}s` })} />
           ))}
         </span>
       ))}

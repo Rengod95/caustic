@@ -11,7 +11,7 @@ export function useIndicator(root: RefObject<HTMLElement | null>, items: string,
   const [box, setBox] = useState<IndicatorBox | null>(null);
   useLayoutEffect(() => {
     const el = root.current;
-    if (!el) return;
+    if (!el) return undefined;
     const measure = () => {
       const sel = el.querySelector<HTMLElement>(selected);
       if (!sel) { setBox(null); return; }
@@ -24,7 +24,7 @@ export function useIndicator(root: RefObject<HTMLElement | null>, items: string,
       setBox(prev => (prev && prev.x === next.x && prev.y === next.y && prev.w === next.w && prev.h === next.h && prev.r === next.r ? prev : next));
     };
     measure();
-    if (typeof ResizeObserver === 'undefined') return;
+    if (typeof ResizeObserver === 'undefined') return undefined;
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     el.querySelectorAll(items).forEach(n => ro.observe(n));

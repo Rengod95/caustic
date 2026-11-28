@@ -1,6 +1,6 @@
 'use client';
 import { ChevronDown, ChevronLeft, ChevronRight } from '../../icons/index.ts';
-import { useEffect, useId, useRef, useState, type ComponentProps, type KeyboardEvent, type JSX } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type ComponentProps, type KeyboardEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow, Size, Variant } from '../../lib/common-props.ts';
 import {
@@ -51,7 +51,7 @@ export interface CalendarProps extends Omit<ComponentProps<'div'>, 'defaultValue
   onMonthChange?: (month: string) => void;
 }
 
-const asRange = (v: DateValue | null): DateRange | null => (v == null ? null : typeof v === 'string' ? { from: v } : v);
+const asRange = (v: DateValue | null): DateRange | null => (v === null || v === undefined ? null : typeof v === 'string' ? { from: v } : v);
 
 /** Month grid for one date or a date range. Dates are ISO strings; no Date objects cross the API. */
 export function Calendar({
@@ -59,7 +59,7 @@ export function Calendar({
   onValueChange, onMonthChange, variant, radius, shadow, size, className, ...props
 }: CalendarProps): JSX.Element {
   const today = todayProp ?? todayIso();
-  const [selection, setSelection] = useControllableState<DateValue | null>({ value, defaultValue: defaultValue ?? null, onChange: v => { if (v != null) onValueChange?.(v); } });
+  const [selection, setSelection] = useControllableState<DateValue | null>({ value, defaultValue: defaultValue ?? null, onChange: v => { if (v !== null && v !== undefined) onValueChange?.(v); } });
   const sel = asRange(selection);
   const [month, setMonth] = useControllableState<string>({ value: monthProp, defaultValue: defaultMonth ?? monthOf(sel?.from ?? today), onChange: onMonthChange });
   const [hover, setHover] = useState<string | null>(null);
@@ -80,20 +80,18 @@ export function Calendar({
   const cells = Array.from({ length: count }, (_, i) => addDays(first, i - lead));
   const rows = Array.from({ length: count / 7 }, (_, r) => cells.slice(r * 7, r * 7 + 7));
 
-  const pending = mode === 'range' && sel != null && sel.to === undefined;
+  const pending = mode === 'range' && sel !== null && sel.to === undefined;
   const end = sel?.to ?? (pending ? hover : null);
   const lo = sel ? (end && end < sel.from ? end : sel.from) : null;
   const hi = sel ? (end && end > sel.from ? end : sel.from) : null;
-  const complete = mode === 'range' && sel?.to != null && sel.to !== sel.from;
+  const complete = mode === 'range' && sel?.to !== null && sel?.to !== undefined && sel.to !== sel.from;
   // The range span (endpoints and the days between, also while previewing): one continuous box per week. Corners round
   // only where a week's run of span days starts or ends (week edge, month edge or the range end).
-  const spanning = mode === 'range' && lo != null && hi != null && lo !== hi;
-  const inSpan = (d: string) => spanning && lo != null && hi != null && monthOf(d) === month && d >= lo && d <= hi;
+  const spanning = mode === 'range' && lo !== null && lo !== undefined && hi !== null && hi !== undefined && lo !== hi;
+  const inSpan = (d: string) => spanning && lo !== null && lo !== undefined && hi !== null && hi !== undefined && monthOf(d) === month && d >= lo && d <= hi;
 
-  const tabDate = (() => {
-    const inMonth = (d: string | null | undefined) => (d && monthOf(d) === month ? d : null);
-    return inMonth(focused) ?? inMonth(sel?.from) ?? inMonth(today) ?? first;
-  })();
+  const inMonth = (d: string | null | undefined) => (d && monthOf(d) === month ? d : null);
+  const tabDate = inMonth(focused) ?? inMonth(sel?.from) ?? inMonth(today) ?? first;
 
   const pick = (d: string) => {
     if (mode === 'single') setSelection(d);
@@ -151,9 +149,9 @@ export function Calendar({
               if (outside) {
                 return <button key={d} type="button" role="gridcell" disabled tabIndex={-1} data-slot="calendar-outside-day" data-date={d} aria-label={formatLongDate(d)} className={cn(calendarDayVariants({ size }))}><span>{Number(d.slice(8))}</span></button>;
               }
-              const isEnd = sel != null && (d === sel.from || d === sel.to);
+              const isEnd = sel !== null && (d === sel.from || d === sel.to);
               const selected = mode === 'single' ? d === sel?.from : isEnd;
-              const inRange = mode === 'range' && lo != null && hi != null && d > lo && d < hi;
+              const inRange = mode === 'range' && lo !== null && lo !== undefined && hi !== null && hi !== undefined && d > lo && d < hi;
               const span = inSpan(d);
               const w = weekday(d);
               return (
@@ -242,7 +240,7 @@ function PickerColumn({ label, items, value, onChange, onCommit, commitOnClick =
   const focusNext = useRef(false);
   // Scroll inside the column only (scrollIntoView would also scroll the page): centre the chosen option on open, then keep
   // it in view as the arrows move it.
-  const reveal = (center: boolean) => {
+  const reveal = useCallback((center: boolean) => {
     const box = list.current;
     const el = box?.querySelector<HTMLElement>('[aria-selected="true"]');
     if (!box || !el) return;
@@ -250,9 +248,9 @@ function PickerColumn({ label, items, value, onChange, onCommit, commitOnClick =
     else if (el.offsetTop < box.scrollTop) box.scrollTop = el.offsetTop;
     else if (el.offsetTop + el.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = el.offsetTop + el.offsetHeight - box.clientHeight;
     if (focusNext.current) { el.focus({ preventScroll: true }); focusNext.current = false; }
-  };
-  useEffect(() => reveal(false), [value]);
-  useEffect(() => reveal(true), []);
+  }, []);
+  useEffect(() => reveal(false), [reveal, value]);
+  useEffect(() => reveal(true), [reveal]);
 
   const index = Math.max(0, items.findIndex(i => i.key === value));
   const go = (i: number) => {

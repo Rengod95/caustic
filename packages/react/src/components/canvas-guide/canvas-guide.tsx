@@ -36,7 +36,7 @@ export function CanvasGuide({
       style={overlayRectStyle(rect, style)}
       {...props}
     >
-      {kind === 'measure' && children != null && <b data-slot="canvas-guide-label" className={canvasGuideLabelVariants()}>{children}</b>}
+      {kind === 'measure' && children !== null && children !== undefined &&<b data-slot="canvas-guide-label" className={canvasGuideLabelVariants()}>{children}</b>}
     </div>
   );
 }

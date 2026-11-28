@@ -8,7 +8,7 @@ export type DateValue = IsoDate | DateRange;
 const pad = (n: number, w = 2) => String(n).padStart(w, '0');
 
 export function parseIso(iso: IsoDate): Date {
-  const [y, m, d] = iso.split('-').map(Number) as [number, number, number];
+  const [y = Number.NaN, m = Number.NaN, d = Number.NaN] = iso.split('-').map(Number);
   return new Date(Date.UTC(y, m - 1, d));
 }
 
@@ -28,12 +28,12 @@ export function addDays(iso: IsoDate, n: number): IsoDate {
 }
 
 export const daysInMonth = (month: string): number => {
-  const [y, m] = month.split('-').map(Number) as [number, number];
+  const [y = Number.NaN, m = Number.NaN] = month.split('-').map(Number);
   return new Date(Date.UTC(y, m, 0)).getUTCDate();
 };
 
 export function addMonths(month: string, n: number): string {
-  const [y, m] = month.split('-').map(Number) as [number, number];
+  const [y = Number.NaN, m = Number.NaN] = month.split('-').map(Number);
   const t = y * 12 + (m - 1) + n;
   return `${pad(Math.floor(t / 12), 4)}-${pad((t % 12) + 1)}`;
 }

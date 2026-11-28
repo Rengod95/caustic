@@ -87,7 +87,7 @@ export function PolicyFindingsItem({ severity, title, location, action, classNam
         <b data-slot="policy-findings-title" className={policyFindingsTitleVariants({ size })}>{title}</b>
         <div data-slot="policy-findings-location" className={policyFindingsLocationVariants({ size })}>{location}</div>
       </div>
-      {action != null && <div data-slot="policy-findings-action" className={policyFindingsActionVariants()}>{action}</div>}
+      {action !== null && action !== undefined && <div data-slot="policy-findings-action" className={policyFindingsActionVariants()}>{action}</div>}
     </li>
   );
 }
