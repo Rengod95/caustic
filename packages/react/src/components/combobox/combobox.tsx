@@ -6,6 +6,7 @@ import {
   type ComponentProps, type KeyboardEvent, type MouseEvent, type ReactElement, type ReactNode,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
+import { defined } from '../../lib/defined.ts';
 import { radiusClass, type BlockRadius, type Shadow, type Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContext } from '../field/field-context.ts';
@@ -316,8 +317,7 @@ export function Combobox({
             <div>
               <Input
                 prefix={<Search aria-hidden className="size-icon-sm" />} autoComplete="off" aria-label={ariaLabel}
-                variant={variant} size={size} disabled={disabled} placeholder={placeholder}
-                containerClassName={radius ? radiusClass[radius] : undefined}
+                {...defined({ variant, size, disabled, placeholder, containerClassName: radius ? radiusClass[radius] : undefined })}
                 role="combobox" aria-expanded={showList} aria-controls={showList ? listId : undefined} aria-autocomplete="list"
                 aria-activedescendant={showList && active >= 0 ? optionId(active) : undefined}
                 value={text}

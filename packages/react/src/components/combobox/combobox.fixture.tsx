@@ -1,4 +1,5 @@
 import { Plus, Ruler, TriangleAlert } from '../../icons/index.ts';
+import { defined } from '../../lib/defined.ts';
 import { defineFixture } from '../../lib/fixture.ts';
 import { Badge } from '../badge/badge.tsx';
 import { Field } from '../field/field.tsx';
@@ -70,7 +71,7 @@ const models = (sonnet: string): ComboboxGroupData[] => [
   { label: 'Provider B, not connected', options: [] },
 ];
 const connect = (shimmer = true, onSelect?: never) => (
-  <ComboboxRow shimmer={shimmer} onSelect={onSelect} leading={<ComboboxTile><Plus /></ComboboxTile>}>Connect provider…</ComboboxRow>
+  <ComboboxRow shimmer={shimmer} {...defined({ onSelect })} leading={<ComboboxTile><Plus /></ComboboxTile>}>Connect provider…</ComboboxRow>
 );
 
 export default defineFixture({

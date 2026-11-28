@@ -3,6 +3,7 @@ import * as Popover from '@radix-ui/react-popover';
 import { Calendar as CalendarIcon } from '../../icons/index.ts';
 import { useRef, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
+import { defined } from '../../lib/defined.ts';
 import type { Radius, Shadow, Size, Variant } from '../../lib/common-props.ts';
 import { formatValue, parseIso, type DateValue } from '../../lib/calendar-date.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -80,12 +81,12 @@ export function DatePicker({
 
   const trigger = (
     <PickerTrigger
-      ref={triggerRef} data-slot="date-picker-trigger" variant={variant} radius={radius} size={size} leading={<CalendarIcon />} placeholder={placeholder}
+      ref={triggerRef} data-slot="date-picker-trigger" {...defined({ variant, radius, size, placeholder })} leading={<CalendarIcon />}
       trailing={<>{text && length != null ? <span data-slot="date-picker-length" className={datePickerLengthVariants()}>{length}</span> : null}<PickerTriggerChevron kind="dropdown" /></>}
-      open={isOpen} invalid={invalid ?? field?.invalid} disabled={disabled ?? field?.disabled} id={field?.id}
-      aria-haspopup="dialog" aria-describedby={field?.describedBy}
-      aria-labelledby={field ? `${field.id}-label ${field.id}` : undefined}
-      onClick={inline ? () => setOpen(!isOpen) : undefined}
+      open={isOpen} {...defined({ invalid: invalid ?? field?.invalid, disabled: disabled ?? field?.disabled, id: field?.id })}
+      aria-haspopup="dialog" {...defined({ 'aria-describedby': field?.describedBy })}
+      {...defined({ 'aria-labelledby': field ? `${field.id}-label ${field.id}` : undefined })}
+      {...defined({ onClick: inline ? () => setOpen(!isOpen) : undefined })}
     >
       {text || undefined}
     </PickerTrigger>
