@@ -216,7 +216,7 @@ The source of truth for values is `motion` in `tokens.mjs`. Components use only 
 - Don't use the 1.0 durations (quick 120, base 200, gentle 320, slow 480).
 - Move the `agent` duration (4800) and the rule "only the agent mark repeats" into the light-beam component.
 
-**Curves.** `standard` (color, size, and changes that stay on screen), `out` (appearance), `in-out` (movement within the screen), `drawer` (sheets and side panels), `in` (disappearance), `linear`. Use `ease-spring` and `duration-spring` as a pair for springs.
+**Curves.** `standard` (color, size, and changes that stay on screen), `out` (appearance), `in-out` (movement within the screen), `drawer` (sheets and side panels), `in` (disappearance), `spring-soft` (soft overshoot, see the rules below), `linear`. Use `ease-spring` and `duration-spring` as a pair for springs.
 
 **Springs.** Use springs to move position, size, and scale; use curves for color and opacity. Mass is 1, and damping ratio ζ is 1. That is critical damping, so nothing overshoots. `snappy` (stiffness 700), `spring` (380), and `bounce` (300) all have ζ 1. Only the name of `bounce` remains; it doesn't bounce.
 
@@ -224,7 +224,12 @@ The source of truth for values is `motion` in `tokens.mjs`. Components use only 
 - On press, scale down by only 2% (`scale.press` 0.98). On hover, don't change size or position: the element does not lift. When an element appears, start at 0.96 and move 4px.
 - Stagger list items in sequence at 40ms intervals, for up to 8 items.
 - Motion must have a job. Don't repeat it as decoration. Repeating motion is allowed only for agents and loading indicators.
-- With `prefers-reduced-motion`, stop both repeating motion and transitions.
+- With `prefers-reduced-motion`, stop both repeating motion and transitions. `:root[data-motion="reduce"]` has the same effect, so an application's own setting reaches every component.
+- **Where it appears.** Popups scale in from 0.96 with opacity, from the trigger's transform origin. Modal dialogs scale in from the centre. Sheets slide in from their edge. Exits use `in` at about 60% of the enter duration.
+- **Where it does not.** Don't animate keyboard-driven or high-frequency moments (command palette, moving from one tooltip to the next, typing, streaming text, canvas drag). Direct manipulation responds immediately.
+- **What moves.** Animate `transform`, `opacity`, `scale`, and `translate`, plus colors on controls. Never use `transition: all`. A collapsing height uses the measured height variable of the primitive.
+- **Utilities.** `transition-control` is the one transition list for interactive controls: color, background, border, outline, box-shadow, and opacity at `quick`, and scale and translate on the spring so a release eases back. `press` applies the press scale on `:active` when the control is enabled and motion is allowed.
+- **Springs in CSS.** The token build turns each spring into a `linear()` easing and its settle time, emitted as `ease-<name>` and `duration-<name>`, so the two always pair.
 - **No overshoot.** Nothing passes its target. The only exception is directly manipulated inputs (`slider`, `switch`), which may overshoot softly through the `ease-spring-soft` easing token and never through any other curve. `slider` uses that token for its thumb press.
 
 ## Stacking order
@@ -241,7 +246,7 @@ Same as 1.0. z-index: canvas 0, canvas-overlay 10, chrome 20, sticky 30, popover
 
 ## Components
 
-**Group (decision D4).** Components with confirmed use in product screens belong to the `active` group. Put the rest in the `reserve` group. A reserve component keeps its spec as is, is grouped separately on the documentation site and in the catalog, is left out of the agent's default context, and skips G4. When a reserve component gains a use, move it to `active`. The list is in `COMPONENT-GROUPS.md`; because the count changes with each review, count it there.
+**Group (decision D4).** Components with confirmed use in product screens belong to the `active` group. Put the rest in the `reserve` group. A reserve component keeps its spec as is, is grouped separately on the documentation site and in the catalog, is left out of the agent's default context, and skips G4. When a reserve component gains a use, move it to `active`. The group of each component is in the catalog; the count changes with each review, so count it there.
 
 **Classification and tier.** Each component belongs to one functional category based on what it does: actions, input and selection, data display, feedback, navigation, overlays, layout and structure, or domain group. A tier is either a primitive that can go anywhere, or a composite whose design is set for one situation. Each tier has different axes. The definitions and full classification are in section 2 of PRINCIPLES.md, and the per-tier axes are in section 4.2.
 
