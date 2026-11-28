@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'popover',
   intent: 'A floating panel anchored to an element, with an optional title and close button: compact controls on press.',
   roles: ['overlay.anchored'],
@@ -59,3 +59,4 @@ export default defineEntry({
     shadow: 'Elevation of the panel. Default md; none = flat. A ghost panel defaults to none.',
   },
 });
+export default entry;

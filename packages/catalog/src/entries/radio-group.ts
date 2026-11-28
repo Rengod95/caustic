@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'radio-group',
   intent: 'Pick exactly one option from a short list that stays visible, as plain form radios.',
   roles: ['choice.single'],
@@ -53,3 +53,4 @@ export default defineEntry({
     variant: 'Emphasis of the checked circle: solid = ink (neutral) or the tone solid fill, with the dot in text-inverse or the tone on colour (default); subtle = soft plus a 1px tone edge (neutral: border), tone text dot; soft = tone wash, tone edge, tone text dot; outline = surface fill, 1.5px tone solid edge, tone solid dot; ghost = the control edge stays, tone solid dot only.',
   },
 });
+export default entry;

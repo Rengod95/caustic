@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'toggle-group',
   intent: 'A row of icon toggles that keep state: several on at once, like formatting, or one of a few, like alignment.',
   roles: ['choice.multi', 'choice.single'],
@@ -59,3 +59,4 @@ export default defineEntry({
     radius: 'Track corner; xl is the built-in radius (the items keep md, track minus padding).',
   },
 });
+export default entry;

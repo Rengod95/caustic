@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'floating-bar',
   intent: 'A capsule toolbar floating over the canvas: tools and toggles, grouped with separators.',
   roles: ['canvas.control', 'action.group'],
@@ -66,3 +66,4 @@ export default defineEntry({
     orientation: 'Main axis of the capsule. horizontal = a row (the default). vertical = a column for a tool dock: items, groups and separators stack top to bottom and the arrow keys follow the axis.',
   },
 });
+export default entry;

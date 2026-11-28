@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'nav-list',
   intent: 'A sidebar column of nav items, canvas pages or agent sessions, with groups, counts and nesting.',
   roles: ['navigation.local', 'navigation.global'],
@@ -81,3 +81,4 @@ export default defineEntry({
     kind: 'What the column holds; sets the corner, the colour and the count rule. navigation = sidebar items in text-secondary (default). pages (was page-list) = md-small radius page rows in text, a small title row with the add button, the count on hover only. sessions (was session-list) = md radius session rows in text, 1px apart, with the status column.',
   },
 });
+export default entry;

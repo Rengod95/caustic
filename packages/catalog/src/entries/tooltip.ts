@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'tooltip',
   intent: 'Name an icon-only control and show its keyboard shortcut on hover or focus.',
   roles: ['overlay.hint'],
@@ -49,3 +49,4 @@ export default defineEntry({
     onOpenChange: 'the bubble opens or closes',
   },
 });
+export default entry;

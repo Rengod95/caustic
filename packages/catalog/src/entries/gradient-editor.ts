@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'gradient-editor',
   intent: 'Edit a gradient on its preview: drag handles and stops, switch linear, radial or angular, set the angle, tune each stop.',
   roles: ['input.color', 'property.editor'],
@@ -68,3 +68,4 @@ export default defineEntry({
     onSelectedChange: 'A stop is selected by its dot, strip handle, or row, or after an add.',
   },
 });
+export default entry;

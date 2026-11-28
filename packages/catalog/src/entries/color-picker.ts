@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'color-picker',
   intent: 'Pick one paint in a popover: a saturation and brightness plane, hue and alpha, eyedropper, hex fields and page swatches.',
   roles: ['input.color', 'overlay.anchored'],
@@ -81,3 +81,4 @@ export default defineEntry({
     shadow: 'Elevation: on the solid material it sets the material shadow (glass-shadow), on the other variants the elevation shadow. Default 4 (the dialog); none flattens it.',
   },
 });
+export default entry;

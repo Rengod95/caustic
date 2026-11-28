@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'button',
   intent: 'Run one action with a text label, from the main submit of a form to quiet commands in a row.',
   roles: ['action.primary', 'action.secondary'],
@@ -53,3 +53,4 @@ export default defineEntry({
     radius: 'Corner radius token. Unset keeps the size radius (xs sm, the other sizes md). full is the pill.',
   },
 });
+export default entry;

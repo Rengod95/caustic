@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'tool-call',
   intent: 'One tool the agent ran, shown in the transcript as a single quiet line: running, waiting, done, failed or blocked, opening to its result.',
   roles: ['agent.conversation', 'feedback.progress'],
@@ -50,3 +50,4 @@ export default defineEntry({
     status: 'The state of the call. Each has its own bare icon.',
   },
 });
+export default entry;

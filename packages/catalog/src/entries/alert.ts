@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'alert',
   intent: 'A message about the current context that stays on the page, inline in a card, panel or form.',
   roles: ['feedback.inline'],
@@ -50,3 +50,4 @@ export default defineEntry({
     variant: 'outline (the default) = the surface fill with a 1px status -edge border, text ink and the status icon; subtle = the status -wash fill with -text ink and a 1px status -edge (neutral: border), with soft buttons inside; soft = the status -wash fill with -text ink and no edge, and the buttons inside are soft buttons. The default is a bordered surface. Solid and ghost values are not offered.',
   },
 });
+export default entry;

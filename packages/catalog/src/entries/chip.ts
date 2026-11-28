@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'chip',
   intent: 'A compact token for a filter, a quick option, a toggle or a removable reference to a frame or file.',
   roles: ['choice.multi', 'display.status'],
@@ -60,3 +60,4 @@ export default defineEntry({
     tone: 'Status hue (common axis). neutral is ink and carries no status. category is one of the nine category hues, chosen with category, for a plugin kind or group, never for a status. A hued chip keeps its hue in every state: soft and ghost on take the wash, outline on takes the wash and a 1.5px mark edge, dashed on takes the wash and mark dashes.',
   },
 });
+export default entry;

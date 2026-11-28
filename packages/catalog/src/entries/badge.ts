@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'badge',
   intent: 'A small read-only label for a status, a count, a design token name or a contrast result.',
   roles: ['display.status'],
@@ -45,3 +45,4 @@ export default defineEntry({
     radius: 'Corner radius; default full (pill). xs is the square tag. Mono and lead default to sm.',
   },
 });
+export default entry;

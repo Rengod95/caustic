@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'calendar',
   intent: 'Pick a date or a date range on a month grid that is shown open, with quick-pick shortcuts.',
   roles: ['input.date'],
@@ -80,3 +80,4 @@ export default defineEntry({
     shadow: 'Panel elevation; default 4 (the floating glass).',
   },
 });
+export default entry;

@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'caption',
   intent: 'One or two sentences of description under a section title or beside a control, muted for hints and meta.',
   roles: ['layout.form', 'layout.structure'],
@@ -29,3 +29,4 @@ export default defineEntry({
     children: 'The text: one or two sentences.',
   },
 });
+export default entry;

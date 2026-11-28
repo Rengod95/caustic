@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'theme-gallery',
   intent: 'A grid of theme cards, each a miniature app in the theme\'s own colours and radius, to pick a theme to preview.',
   roles: ['choice.single', 'collection.list'],
@@ -63,3 +63,4 @@ export default defineEntry({
     shadow: 'Card elevation at rest; none is the default (the hairline is the one depth cue); hover still raises the shadow to elevation 3.',
   },
 });
+export default entry;

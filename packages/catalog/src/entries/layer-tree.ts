@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'layer-tree',
   intent: 'The layers panel: a keyboard tree of canvas objects with selection, visibility, lock and drag to reorder.',
   roles: ['collection.tree'],
@@ -102,3 +102,4 @@ export default defineEntry({
     radius: 'Corner radius token. The tree is frameless, so the rows take it (hover, selection and drop shapes). Unset keeps md.',
   },
 });
+export default entry;

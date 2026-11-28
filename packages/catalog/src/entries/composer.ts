@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'composer',
   intent: 'The box where a person writes to the agent: attachments inside the box above the text, attach, footer chips (model, effort) and send or stop.',
   roles: ['agent.conversation', 'input.text'],
@@ -61,3 +61,4 @@ export default defineEntry({
     onAttach: 'the attach button is pressed',
   },
 });
+export default entry;

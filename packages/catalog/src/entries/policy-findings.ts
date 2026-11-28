@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'policy-findings',
   intent: 'The result of a policy or lint check: counts of errors, warnings and passes, then one row per finding with its action.',
   roles: ['feedback.findings'],
@@ -46,3 +46,4 @@ export default defineEntry({
     severity: 'Row prop (PolicyFindingsItem). Finding severity: the colour of the severity line (danger, warning, success solid) and the hidden word.',
   },
 });
+export default entry;

@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'switch',
   intent: 'Turn a setting on or off with an effect that applies at once, with no save step.',
   roles: ['choice.toggle'],
@@ -42,3 +42,4 @@ export default defineEntry({
     variant: 'solid = tone solid track when on; the thumb is the same light control thumb on every status tone (neutral: surface-inverse track, text-inverse thumb, so the ink track inverts in both themes); subtle = off: a darker track with a border-strong edge, on: tone wash track with a tone solid thumb and no edge; outline = transparent track with a border-strong edge, tone edge when on, tone solid thumb.',
   },
 });
+export default entry;

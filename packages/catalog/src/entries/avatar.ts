@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'avatar',
   intent: 'Show who someone is with an identity colour and initials, or mark the agent with its spectrum core.',
   roles: ['display.identity'],
@@ -35,3 +35,4 @@ export default defineEntry({
     radius: 'Corner shape: full (circle, default), md (rounded square) or none (square). The agent core follows it.',
   },
 });
+export default entry;

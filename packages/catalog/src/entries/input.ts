@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'input',
   intent: 'Enter or edit one line of text, optionally with a prefix, a suffix or attached add-on segments.',
   roles: ['input.text'],
@@ -48,3 +48,4 @@ export default defineEntry({
     variant: 'Emphasis (default = outline). outline = surface fill and a 1px border hairline (the form field); subtle = the soft fill plus a 1px tone edge (border when neutral), for a soft field that needs a boundary; soft = muted grey fill, no edge (the field that reads on a grey panel, which outline cannot do; xs makes it the 32px inspector field).',
   },
 });
+export default entry;

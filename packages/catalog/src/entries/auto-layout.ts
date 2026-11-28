@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'auto-layout',
   intent: 'The auto-layout section of an inspector: flow, alignment, gap, distribution, wrap, padding, clip and grid tracks of a frame.',
   roles: ['property.panel', 'property.editor'],
@@ -57,3 +57,4 @@ export default defineEntry({
     onValueChange: 'Any control changes the layout. The payload is the whole value.',
   },
 });
+export default entry;

@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'checkbox',
   intent: 'Mark options on or off in a form that is saved, with a mixed state for a partly checked set.',
   roles: ['choice.multi', 'choice.toggle'],
@@ -42,3 +42,4 @@ export default defineEntry({
     variant: 'Checked / mixed emphasis: solid = tone solid fill with the tone on mark (default; neutral is surface-inverse with a text-inverse mark); subtle = soft plus a 1px tone edge (neutral: border); soft = tone wash fill, tone text mark; outline = 1.5px tone edge (border-strong for neutral), tone text mark; ghost = the mark alone in tone text.',
   },
 });
+export default entry;

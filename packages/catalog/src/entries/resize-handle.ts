@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'resize-handle',
   intent: 'A draggable, keyboard-operable divider that sets the size of the panel next to it.',
   roles: ['layout.structure'],
@@ -64,3 +64,4 @@ export default defineEntry({
     orientation: 'Orientation of the bar itself (the aria-orientation value). vertical: a vertical bar that resizes a width. horizontal: a horizontal bar that resizes a height.',
   },
 });
+export default entry;

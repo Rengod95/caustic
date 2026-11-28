@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'toast',
   intent: 'A short confirmation or error that floats in at the bottom end of the screen and leaves on its own.',
   roles: ['feedback.transient'],
@@ -62,3 +62,4 @@ export default defineEntry({
     shadow: 'Height shadow of the floating panel: md (default) for a toast; lg for a larger panel; none is flat.',
   },
 });
+export default entry;

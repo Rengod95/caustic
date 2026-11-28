@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'picker-trigger',
   intent: 'A field-looking button that shows the current value and opens a picker, menu or popover.',
   roles: ['input.pick'],
@@ -54,3 +54,4 @@ export default defineEntry({
     radius: 'Corner radius of the field by radius token. xl (the default) keeps the box radius: xl for the field variants, the size radius for soft; any other value replaces it.',
   },
 });
+export default entry;

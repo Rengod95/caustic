@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'alignment-pad',
   intent: 'Pick where children sit inside an auto-layout frame on a 3×3 grid; the chosen cell also shows the flow direction.',
   roles: ['property.editor', 'choice.single'],
@@ -55,3 +55,4 @@ export default defineEntry({
     radius: 'Well radius; default lg.',
   },
 });
+export default entry;

@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'agent-request',
   intent: 'Let the agent ask the person to decide inline: build a proposed plan, review a batch of changes, or allow an action.',
   roles: ['agent.request'],
@@ -64,3 +64,4 @@ export default defineEntry({
     shadow: 'Elevation of the root (floating only). Unset: lg for a review panel (none on ghost), none for the resting kinds, which keep their 1px hairline. A set level on a resting kind takes the hairline\'s place, so the card has one depth cue.',
   },
 });
+export default entry;

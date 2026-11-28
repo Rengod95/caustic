@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'reading-order',
   intent: 'Show and reorder the order a screen reader reads the elements of a frame, flagging items read out of visual order.',
   roles: ['collection.list'],
@@ -58,3 +58,4 @@ export default defineEntry({
     radius: 'Row radius; unset keeps md.',
   },
 });
+export default entry;

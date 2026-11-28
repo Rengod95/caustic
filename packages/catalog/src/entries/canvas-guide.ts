@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'canvas-guide',
   intent: 'Alignment aids over the canvas: smart and user guides, distance measurements and snap marks.',
   roles: ['canvas.annotation'],
@@ -37,3 +37,4 @@ export default defineEntry({
     radius: 'Line box radius; default full (round line ends next to the round handles); none squares them.',
   },
 });
+export default entry;

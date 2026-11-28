@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'well-card',
   intent: 'The double-bezel card: a shell with a lighter title, an inner panel for one figure, chart or short list, and a footer, with the two faces in opposite colours.',
   roles: ['layout.container'],
@@ -40,3 +40,4 @@ export default defineEntry({
     shadow: 'Shell elevation. An elevation replaces the resting line of the surface variant (one depth cue).',
   },
 });
+export default entry;

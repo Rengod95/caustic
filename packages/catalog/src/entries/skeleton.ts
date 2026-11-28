@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'skeleton',
   intent: 'Hold the place of loading content with a soft shimmering block of the same shape.',
   roles: ['feedback.progress'],
@@ -32,3 +32,4 @@ export default defineEntry({
     radius: 'Corner token: full (text lines, so the placeholder reads as text) by default, md for tiles.',
   },
 });
+export default entry;

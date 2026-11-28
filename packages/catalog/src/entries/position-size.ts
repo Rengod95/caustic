@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'position-size',
   intent: 'The geometry block of an inspector: X and Y, width and height with Fixed, Hug or Fill, ratio lock, rotation and flips.',
   roles: ['property.editor', 'property.panel'],
@@ -66,3 +66,4 @@ export default defineEntry({
     onConstraintsClick: 'the constraints button is pressed',
   },
 });
+export default entry;

@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'button-group',
   intent: 'Keep a row of related plain actions together on a small inset track, like the align bar of an inspector.',
   roles: ['action.group'],
@@ -49,3 +49,4 @@ export default defineEntry({
     radius: 'Track radius; default lg (the items keep md, concentric with the 2px padding).',
   },
 });
+export default entry;

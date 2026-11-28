@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'frame-label',
   intent: 'Write a frame name and its dimensions just above the frame on the canvas.',
   roles: ['canvas.annotation'],
@@ -37,3 +37,4 @@ export default defineEntry({
     kind: 'artboard = canvas label with a diamond and mono size; frame = quiet label with a frame icon and sans size.',
   },
 });
+export default entry;

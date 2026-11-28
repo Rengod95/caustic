@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'table',
   intent: 'A data table with sortable columns, row selection, row actions, a toolbar and a pager.',
   roles: ['display.data', 'collection.list'],
@@ -69,3 +69,4 @@ export default defineEntry({
     radius: 'Container corner by radius token. md is the card corner.',
   },
 });
+export default entry;

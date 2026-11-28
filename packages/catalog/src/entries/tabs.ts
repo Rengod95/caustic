@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'tabs',
   intent: 'Switch between sibling panels of content under the same heading.',
   roles: ['navigation.local'],
@@ -55,3 +55,4 @@ export default defineEntry({
     radius: 'Pill corner: sm (8) is the built-in corner of a pill. Underline tabs draw none.',
   },
 });
+export default entry;

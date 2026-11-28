@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'timeline',
   intent: 'A newest-first history on one spine: checkpoints, a revision to pick, or a feed of who did what.',
   roles: ['agent.plan', 'display.change'],
@@ -69,3 +69,4 @@ export default defineEntry({
     radius: 'Corner radius of the frame. A composite, so it never takes full. Shows only with a frame; the rows keep sm.',
   },
 });
+export default entry;

@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'tag-input',
   intent: 'Enter a list of short free values as removable tags, such as keywords or email addresses.',
   roles: ['input.text', 'choice.multi'],
@@ -56,3 +56,4 @@ export default defineEntry({
     gap: 'Space between the tags. auto is 4 (gap-xs); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',
   },
 });
+export default entry;

@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'card',
   intent: 'Group related content into one static surface with a header, a body and a footer.',
   roles: ['layout.container'],
@@ -49,3 +49,4 @@ export default defineEntry({
     shadow: 'Root elevation for a floating card. none keeps the resting line. An explicit elevation replaces the resting surface line (one depth cue); the subtle and outline edges still show.',
   },
 });
+export default entry;

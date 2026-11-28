@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'change-detail',
   intent: 'List the changes in one revision: modified, added or deleted, on which layer or property, with the old and new values.',
   roles: ['display.change'],
@@ -48,3 +48,4 @@ export default defineEntry({
     radius: 'Corner radius of the list; none is its own (the list has no fill, so it shows only with an elevation).',
   },
 });
+export default entry;

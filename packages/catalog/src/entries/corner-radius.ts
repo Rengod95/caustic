@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'corner-radius',
   intent: 'Edit the corner radius of a shape: one value, corner smoothing, and four independent corners behind a toggle.',
   roles: ['property.editor', 'input.number'],
@@ -57,3 +57,4 @@ export default defineEntry({
     onIndependentChange: 'the toggle is pressed',
   },
 });
+export default entry;

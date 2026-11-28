@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'separator',
   intent: 'A thin rule that divides rows, toolbar groups or inline items, optionally with a centred label.',
   roles: ['layout.structure'],
@@ -36,3 +36,4 @@ export default defineEntry({
     spacing: 'Space kept on both sides across the line: above and below a horizontal rule, left and right of a vertical one. none 0, xs 4, sm 8, md 12, lg 16, xl 24 px.',
   },
 });
+export default entry;

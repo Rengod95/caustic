@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'settings-list',
   intent: 'A settings section: a title over a surface of rows, each pairing a label with its control.',
   roles: ['layout.form', 'layout.container'],
@@ -60,3 +60,4 @@ export default defineEntry({
     layout: 'Row layout. inline (default): label block on the left, control on the right, for short controls such as a switch, select or number field. stacked: control full width under the label, for paths, lists, tables and code.',
   },
 });
+export default entry;

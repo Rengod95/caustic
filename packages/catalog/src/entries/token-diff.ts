@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'token-diff',
   intent: 'A compact before and after list of token changes: the name, the old value and the new value.',
   roles: ['display.change', 'display.token'],
@@ -36,3 +36,4 @@ export default defineEntry({
     radius: 'Corner of the value pills; xs is the built-in radius.',
   },
 });
+export default entry;

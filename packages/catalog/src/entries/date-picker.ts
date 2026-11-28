@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'date-picker',
   intent: 'Choose a date or a date range in a form, from a field that opens a calendar panel.',
   roles: ['input.date'],
@@ -62,3 +62,4 @@ export default defineEntry({
     onOpenChange: 'the trigger opens it; Escape, a completed choice or an outside press closes it',
   },
 });
+export default entry;

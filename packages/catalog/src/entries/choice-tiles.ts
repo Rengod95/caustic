@@ -1,6 +1,6 @@
-import { defineEntry } from '../schema.ts';
+import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-export default defineEntry({
+const entry: CatalogEntryInput = defineEntry({
   id: 'choice-tiles',
   intent: 'Pick one or several options from a short set shown at once as a grid of equal tiles, such as an export format or an import source.',
   roles: ['choice.single', 'choice.multi'],
@@ -64,3 +64,4 @@ export default defineEntry({
     selection: 'How the chosen tile is marked. invert (default): an ink face with paper text. tint: no inversion; the chosen tile takes the fill-selected wash with its text unchanged and a 1px inside edge one step stronger than the resting edge (border-strong). Disabled tiles drop the marking under both values.',
   },
 });
+export default entry;
