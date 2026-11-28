@@ -45,6 +45,17 @@
 - 남은 검토 항목을 마무리한다: accordion, screen-header, settings-list와 list-navigation 이름, number-stepper의 reserved와 mixed, paint-well과 color-well의 tone, radius, shadow.
 - 끝 상태: 모든 컴포넌트가 PRINCIPLES.md 점검표를 통과한다. 점검표는 grep으로 확인할 수 있는 항목(tone, font-mono, shadow)을 스크립트로 만든다.
 
+### 3단계 앞: 코드 품질 도구
+
+지금 Caustic에는 lint와 formatter가 없다. 검사는 `tsc --noEmit`, 토큰과 카탈로그 검사, 시험 파일 하나뿐이다. 2, 3단계에서 코드를 크게 바꾸기 전에 도구부터 들인다. Fresnel이 이미 쓰는 도구와 설정을 기준으로 삼아 두 저장소의 규칙을 맞춘다.
+
+- oxlint(type-aware, `--deny-warnings`)와 oxfmt를 들인다. 처음에는 경고만 모아 수를 보고, 고친 뒤 실패로 바꾼다. 규칙은 `as` 단언, `any`, `!`, default export, `console`, import 순환을 막는다.
+- knip으로 쓰이지 않는 export, 파일, 의존성을 찾는다. dependency-cruiser로 패키지 경계를 지킨다(react가 spec이나 gateway를 import하지 않음 등).
+- TypeScript는 Fresnel과 같은 설정(`exactOptionalPropertyTypes`, `isolatedDeclarations`, `verbatimModuleSyntax`)으로 올린다. `isolatedDeclarations`는 5단계의 `.d.ts` 생성을 빠르게 한다.
+- turbo는 5단계에서 패키지 빌드가 생길 때 들인다. tokens에서 react, catalog, cli로 이어지는 빌드 순서와 캐시가 그때 필요해진다. 지금은 빌드가 없어 얻는 것이 적다.
+- 공통 패키지는 따로 만들지 않는다. `lib/`와 `hooks/`(약 1,800줄)는 React 컴포넌트만 쓰므로 `@caustic/react`의 하위 경로(`@caustic/react/hooks`, `@caustic/react/utils`)로 내보낸다. 예외는 색 계산이다. tokens 빌드, react의 `color-math`, gateway의 `color-scan`, cli의 `check`가 각자 색 변환과 대비 계산을 가지고 있다. 이것만 순수 함수 패키지 `@caustic/color`로 모은다.
+- 끝 상태: lint, format, knip, 경계 검사가 PR 검사에 들어가고 경고가 0이다.
+
 ### 3단계: 중복 코드 정리
 
 2단계에서 tone과 shadow가 빠진 뒤에 해야 공용 맵이 단순해진다.
@@ -120,6 +131,11 @@
 3. **tone 범위.** 원칙 10을 그대로 적용하면 button, chip, checkbox, switch, slider 같은 컨트롤에서도 tone이 빠진다. danger 버튼처럼 꼭 필요한 경우를 남길지 정한다.
 4. **탄성 모션.** slider의 스프링 같은 넘침을 디자인 언어로 받아들일지 정한다.
 5. **이름.** settings-list, list-navigation, screen-header의 존폐와 이름을 정한다.
+6. **배포 모델.**
+   - 권장: 완전한 라이브러리(npm 패키지)를 기본으로 하고, 화면 구성(recipes)과 바꿔 써야 하는 복합 컴포넌트만 shadcn 호환 레지스트리로 함께 낸다. 레지스트리 항목은 `@caustic/react`를 의존성으로 두고, 앱 쪽에 조립 코드만 복사한다.
+   - 근거: 컴포넌트 106개 가운데 54개가 다른 컴포넌트를 import한다(icon-button 38곳, button 32곳, field 19곳). 복사해 쓰면 의존 트리를 통째로 가져가고, 이후 고친 것이 앱에 흘러가지 않는다. Fresnel이 11-17 커밋에 고정돼 검토 8차까지의 수정을 받지 못한 것이 같은 문제다. 또 스펙, 게이트, `caustic check`가 정본 소스를 기준으로 하므로 복사본은 검사 밖으로 벗어난다.
+   - 다른 길 1: shadcn처럼 전부 복사해 쓰게 한다. 에이전트가 소스를 직접 고치기 쉽지만, 업데이트와 검사가 끊긴다.
+   - 다른 길 2: 라이브러리만 낸다. 가장 단순하지만, 화면 구성 예를 앱에 바로 넣는 경로가 없다.
 
 ## 4. 진행 방식
 
