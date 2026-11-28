@@ -1,11 +1,11 @@
 import { Check, Moon, Palette, Trash2, WandSparkles } from '../../icons/index.ts';
-import { defineFixture, withParts } from '../../lib/fixture.ts';
+import { defineFixture, withParts, type Fixture } from '../../lib/fixture.ts';
 import { Badge } from '../badge/badge.tsx';
 import { Kbd } from '../kbd/kbd.tsx';
 import { PickerTrigger, PickerTriggerChevron } from '../picker-trigger/picker-trigger.tsx';
 import { Menu, MenuGroup, MenuHeading, MenuItem, MenuSeparator } from './menu.tsx';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'menu',
   // Item-level props (selected, danger, disabled, onSelect) apply to the first MenuItem.
   render: withParts(({ selected, danger, disabled, onSelect, icon: _i, end: _e, ...menu }) => (
@@ -40,3 +40,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Tone } from '../../lib/common-props.ts';
 import { DotOrb, type DotOrbTone } from '../../icons/dot-orb.tsx';
@@ -24,7 +24,7 @@ export interface LoadingIndicatorProps extends Omit<ComponentProps<'div'>, 'chil
 }
 
 /** Busy work with no known amount. For a known amount use Progress; never invent a number. */
-export function LoadingIndicator({ layout, tone: toneProp, size, label, decorative = false, className, ...props }: LoadingIndicatorProps) {
+export function LoadingIndicator({ layout, tone: toneProp, size, label, decorative = false, className, ...props }: LoadingIndicatorProps): JSX.Element {
   const kind = layout ?? 'bar';
   const tone: Tone = toneProp ?? 'neutral';
   const sz = size ?? 'md';

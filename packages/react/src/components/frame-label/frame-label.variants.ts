@@ -1,8 +1,9 @@
 import { cva } from 'class-variance-authority';
 import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 /** Name and size of a frame, written above it. Artboard labels are canvas.label with a diamond (canvas.selection when selected); frame labels are quieter. */
-export const frameLabelVariants = cva('pointer-events-none absolute top-(--rect-t) left-(--rect-l) flex items-center text-caption font-medium whitespace-nowrap transition-colors duration-quick ease-standard', {
+export const frameLabelVariants: (props?: ({ kind?: "frame" | "artboard" | null | undefined; variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('pointer-events-none absolute top-(--rect-t) left-(--rect-l) flex items-center text-caption font-medium whitespace-nowrap transition-colors duration-quick ease-standard', {
   variants: {
     kind: {
       artboard: 'gap-6 text-text-tertiary',
@@ -31,7 +32,7 @@ export const frameLabelPaddingClass = {
 export type FrameLabelPadding = keyof typeof frameLabelPaddingClass;
 
 /** Marker: a 7px diamond (artboard) or a 12px frame icon (frame). The diamond is drawn by a rotated ring so the box stays 7px square. */
-export const frameLabelMarkerVariants = cva('relative inline-flex shrink-0', {
+export const frameLabelMarkerVariants: (props?: ({ kind?: "frame" | "artboard" | null | undefined } & ClassProp) | undefined) => string = cva('relative inline-flex shrink-0', {
   variants: {
     kind: {
       artboard: 'size-canvas-handle rounded-xs before:absolute before:inset-0 before:rotate-45 before:rounded-xs before:shadow-[inset_0_0_0_1.5px_currentColor]',
@@ -42,7 +43,7 @@ export const frameLabelMarkerVariants = cva('relative inline-flex shrink-0', {
 });
 
 /** The dimensions: quiet text with tabular figures, so the numbers line up. An artboard sets them in the small code size; a frame sets them in the name's type. */
-export const frameLabelSizeVariants = cva('', {
+export const frameLabelSizeVariants: (props?: ({ kind?: "frame" | "artboard" | null | undefined } & ClassProp) | undefined) => string = cva('', {
   variants: {
     kind: {
       artboard: 'shrink-0 tabular-nums text-code-sm text-text-tertiary',

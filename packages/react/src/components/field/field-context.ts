@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react';
+import { createContext, useContext, type Context } from 'react';
 import type { FieldSize } from './field.variants.ts';
 import type { Variant } from '../../lib/common-props.ts';
 
@@ -8,5 +8,5 @@ import type { Variant } from '../../lib/common-props.ts';
  * With multiControl there is no single control: `id` is undefined and controls only read invalid, disabled and required.
  */
 export interface FieldContextValue { id?: string | undefined; describedBy?: string | undefined; invalid: boolean; disabled: boolean; required: boolean; variant?: Variant | undefined; size?: FieldSize | undefined }
-export const FieldContext = createContext<FieldContextValue | null>(null);
-export const useFieldContext = () => useContext(FieldContext);
+export const FieldContext: Context<FieldContextValue | null> = createContext<FieldContextValue | null>(null);
+export const useFieldContext = (): FieldContextValue | null => useContext(FieldContext);

@@ -1,6 +1,6 @@
 'use client';
 import { Frame } from '../../icons/index.ts';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { overlayRectStyle, type OverlayRect } from '../../lib/overlay-rect.ts';
@@ -28,7 +28,7 @@ export interface FrameLabelProps extends Omit<ComponentProps<'div'>, 'children'>
 }
 
 /** The name and size of a frame, written above it on the canvas. Decorative over the canvas: the name is also the layer name. */
-export function FrameLabel({ kind = 'artboard', name, dimensions, size, selected = false, rect, variant, radius, padding, className, style, ...props }: FrameLabelProps) {
+export function FrameLabel({ kind = 'artboard', name, dimensions, size, selected = false, rect, variant, radius, padding, className, style, ...props }: FrameLabelProps): JSX.Element {
   return (
     <div
       aria-hidden

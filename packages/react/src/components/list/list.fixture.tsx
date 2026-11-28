@@ -1,6 +1,6 @@
 import { Archive, Bell, Component, Copy, Diamond, Download, Ellipsis, Flag, Frame, KeyRound, Trash2, User, WandSparkles } from '../../icons/index.ts';
 import { defined } from '../../lib/defined.ts';
-import { defineFixture, withParts } from '../../lib/fixture.ts';
+import { defineFixture, withParts, type Fixture } from '../../lib/fixture.ts';
 import { Avatar } from '../avatar/avatar.tsx';
 import { Badge } from '../badge/badge.tsx';
 import { Button } from '../button/button.tsx';
@@ -60,7 +60,7 @@ type Props = Record<string, unknown> & {
   onClick?: ListRowProps['onClick']; onAction?: ListRowProps['onAction']; onOpenChange?: ListRowProps['onOpenChange']; onAdd?: () => void;
 };
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'list',
   render: withParts(props => {
     const {
@@ -267,3 +267,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

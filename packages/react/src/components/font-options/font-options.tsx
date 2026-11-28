@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -33,7 +33,7 @@ const DEFAULT_VALUE: FontOptionsValue = { axes: { wght: 600, opsz: 36 } };
 export function FontOptions({
   sample = 'Quiet glass, 0.5 fl oz', cssFamily, axes, value, defaultValue, disabled = false, onValueChange,
   radius, className, ...props
-}: FontOptionsProps) {
+}: FontOptionsProps): JSX.Element {
   const [current, setCurrent] = useControllableState<FontOptionsValue>({ value, defaultValue: defaultValue ?? DEFAULT_VALUE, onChange: onValueChange });
   const axisValue = (a: FontAxis) => current.axes[a.tag] ?? a.min;
   const setAxis = (tag: string, v: number) => setCurrent({ ...current, axes: { ...current.axes, [tag]: v } });

@@ -1,6 +1,6 @@
 'use client';
 import { Check, Copy, RotateCcw } from '../../icons/index.ts';
-import { useEffect, useState, type ComponentProps, type ReactNode } from 'react';
+import { useEffect, useState, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { DotOrb } from '../../icons/dot-orb.tsx';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
@@ -40,7 +40,7 @@ export interface MessageProps extends Omit<ComponentProps<'div'>, 'children'> {
 const COPIED_FOR_MS = 1500;
 
 /** One turn of the transcript: a bubble with prose, and an optional meta row with copy and retry. */
-export function Message({ variant, radius, size, streaming = false, meta, onCopy, onRetry, copyLabel, retryLabel, className, children, ...props }: MessageProps) {
+export function Message({ variant, radius, size, streaming = false, meta, onCopy, onRetry, copyLabel, retryLabel, className, children, ...props }: MessageProps): JSX.Element {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -78,6 +78,6 @@ export function Message({ variant, radius, size, streaming = false, meta, onCopy
 export type MessageCodeProps = ComponentProps<'code'>;
 
 /** Inline code inside agent prose. */
-export function MessageCode({ className, ...props }: MessageCodeProps) {
+export function MessageCode({ className, ...props }: MessageCodeProps): JSX.Element {
   return <code data-slot="message-code" className={cn('rounded-sm bg-fill-pressed px-6 py-2 font-mono text-code group-data-[variant=solid]/message:bg-fill-inverse', className)} {...props} />;
 }

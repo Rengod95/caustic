@@ -1,5 +1,5 @@
 'use client';
-import { useRef, type ComponentProps, type ReactNode } from 'react';
+import { useRef, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useFieldContext } from '../field/field-context.ts';
 import { inputAddonVariants, inputPrefixVariants, inputSuffixClass, inputVariants, type FieldSize } from './input.variants.ts';
@@ -28,7 +28,7 @@ export interface InputProps extends Omit<ComponentProps<'input'>, 'size' | 'pref
   containerClassName?: string;
 }
 
-export function Input({ size: sizeProp, variant: variantProp, prefix, suffix, addons = false, invalid, disabled, readOnly, id, value, onChange, onValueChange, className, containerClassName, ...props }: InputProps) {
+export function Input({ size: sizeProp, variant: variantProp, prefix, suffix, addons = false, invalid, disabled, readOnly, id, value, onChange, onValueChange, className, containerClassName, ...props }: InputProps): JSX.Element {
   const field = useFieldContext();
   const variant = variantProp ?? field?.variant;
   const size = sizeProp ?? field?.size;

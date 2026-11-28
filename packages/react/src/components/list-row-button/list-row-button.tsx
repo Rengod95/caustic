@@ -1,6 +1,6 @@
 'use client';
 import { Slot, Slottable } from '@radix-ui/react-slot';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, ReactNode, JSX } from 'react';
 import { ChevronRight } from '../../icons/index.ts';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius } from '../../lib/common-props.ts';
@@ -37,7 +37,7 @@ export interface ListRowButtonProps extends Omit<ComponentProps<'button'>, 'chil
 export function ListRowButton({
   icon, children, meta, value, chevron = false, selected = false, danger = false, variant = 'ghost', size = 'xs', radius = 'sm',
   type = 'button', disabled = false, asChild = false, className, ...props
-}: ListRowButtonProps) {
+}: ListRowButtonProps): JSX.Element {
   const Comp = asChild ? Slot : 'button';
   return (
     <Comp

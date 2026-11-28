@@ -1,6 +1,7 @@
 import { cva } from 'class-variance-authority';
 import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
 import { blockRadiusClass, shadowClass, subtleEdgeClass } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // The raised fill and its focus gap: a focus ring inside the panel gets the panel colour, not the page colour.
 const raised = 'bg-surface-raised [--cs-focus-offset:var(--color-surface-raised)]';
@@ -54,7 +55,7 @@ export function menuSurfaceVariants(props: MenuSurfaceProps = {}): string {
  * heading, so the groups read at a glance; caps false is the earlier sentence-case label role, kept as the default for the
  * importers that have not moved yet (Select).
  */
-export const menuHeadingVariants = cva('mb-2 mt-4 py-6 text-text-tertiary', {
+export const menuHeadingVariants: (props?: ({ caps?: boolean | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('mb-2 mt-4 py-6 text-text-tertiary', {
   variants: {
     caps: { false: 'text-caption font-medium', true: 'text-caption font-medium uppercase' },
     // The heading starts where the item label starts (the item's inline padding, optionRowSize).
@@ -84,7 +85,7 @@ export type OptionRowSize = keyof typeof optionRowSize;
  * under the pointer and the highlight. The selected item takes fill-selected and keeps its text colours;
  * the trailing check marks the choice. Disabled is colour: a disabled selected item is surface-muted with disabled text.
  */
-export const menuItemVariants = cva([
+export const menuItemVariants: (props?: ({ danger?: boolean | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva([
   // Item corner sm (8): concentric inside the md (14) surface with its 4px padding.
   'flex w-full min-w-0 cursor-pointer items-center rounded-sm text-left text-body outline-none transition-control',
   'hover:bg-fill-hover data-[highlighted]:bg-fill-hover',
@@ -109,7 +110,7 @@ export const menuItemVariants = cva([
  * on the selected item (it reads at full strength on the selected fill). Disabled is colour and the danger colour drops: the group-data
  * rules (0,2,0) beat the danger class, and the stacked disabled + selected rule (0,3,0) beats the selected one whatever their CSS order.
  */
-export const menuIconVariants = cva(
+export const menuIconVariants: (props?: ({ danger?: boolean | null | undefined } & ClassProp) | undefined) => string = cva(
   'inline-flex shrink-0 items-center [&_svg]:size-icon-md group-data-[selected]:text-text group-data-[disabled]:text-text-disabled group-data-[disabled]:group-data-[selected]:text-text-disabled',
   {
     variants: {
@@ -120,8 +121,8 @@ export const menuIconVariants = cva(
 );
 
 /** Trailing meta text, shortcut chord or check, pushed to the end. Tertiary (the selected item keeps it); disabled colour. */
-export const menuEndVariants = cva('ml-auto flex shrink-0 items-center gap-4 text-text-tertiary group-data-[disabled]:text-text-disabled');
+export const menuEndVariants: (props?: ClassProp | undefined) => string = cva('ml-auto flex shrink-0 items-center gap-4 text-text-tertiary group-data-[disabled]:text-text-disabled');
 
 /** A 1px rule. The list gap (4px) spaces it from the rows, so it has no vertical margin of its own. */
-export const menuSeparatorVariants = cva('mx-8 h-px shrink-0 bg-border-subtle');
+export const menuSeparatorVariants: (props?: ClassProp | undefined) => string = cva('mx-8 h-px shrink-0 bg-border-subtle');
 

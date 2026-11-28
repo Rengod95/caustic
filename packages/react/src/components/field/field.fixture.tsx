@@ -1,6 +1,6 @@
 import { Globe, Search } from '../../icons/index.ts';
 import { CircleCheck } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Input } from '../input/input.tsx';
 import { Select, SelectOption } from '../select/select.tsx';
 import { Textarea } from '../textarea/textarea.tsx';
@@ -9,7 +9,7 @@ import { Field } from './field.tsx';
 // The specimen's form column: 440px wide (dialog-md minus control-xl).
 const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'field',
   render: props => <Field label="Project name" hint="Shown in the share link and the browser tab." {...props}><Input defaultValue="Quarterly plan" /></Field>,
   examples: {
@@ -62,3 +62,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

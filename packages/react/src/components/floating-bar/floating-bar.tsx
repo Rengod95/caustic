@@ -1,5 +1,5 @@
 'use client';
-import { createContext, useContext, useEffect, useRef, type ComponentProps, type FocusEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, type ComponentProps, type FocusEvent, type KeyboardEvent, type MouseEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -31,7 +31,7 @@ export interface FloatingBarProps extends Omit<ComponentProps<'div'>, 'aria-labe
 }
 
 /** A capsule toolbar floating over the canvas. Compose with FloatingBarGroup, FloatingBarItem and FloatingBarSeparator. */
-export function FloatingBar({ label, size = 'lg', orientation = 'horizontal', variant, radius, shadow, className, children, onKeyDown, onFocus, ...props }: FloatingBarProps) {
+export function FloatingBar({ label, size = 'lg', orientation = 'horizontal', variant, radius, shadow, className, children, onKeyDown, onFocus, ...props }: FloatingBarProps): JSX.Element {
   const ref = useRef<HTMLDivElement>(null);
   const stop = useRef<HTMLElement | null>(null);
 
@@ -90,7 +90,7 @@ export function FloatingBar({ label, size = 'lg', orientation = 'horizontal', va
 export interface FloatingBarGroupProps extends ComponentProps<'span'> {}
 
 /** A run of items. */
-export function FloatingBarGroup({ className, ...props }: FloatingBarGroupProps) {
+export function FloatingBarGroup({ className, ...props }: FloatingBarGroupProps): JSX.Element {
   const orientation = useContext(OrientationContext);
   return <span data-slot="floating-bar-group" role="group" className={cn(floatingBarGroupVariants({ orientation }), className)} {...props} />;
 }
@@ -114,7 +114,7 @@ export interface FloatingBarItemProps extends Omit<ComponentProps<'button'>, 'ch
 /** One tool or toggle. aria-label is required by the toolbar contract. */
 export function FloatingBarItem({
   icon, shortcut, active, pressed, defaultPressed, onPressedChange, badge, disabled = false, className, onClick, ...props
-}: FloatingBarItemProps) {
+}: FloatingBarItemProps): JSX.Element {
   const size = useContext(SizeContext);
   const toggle = pressed !== undefined || defaultPressed !== undefined;
   const [on, setOn] = useControllableState({ value: pressed, defaultValue: defaultPressed ?? false, onChange: onPressedChange });
@@ -141,7 +141,7 @@ export function FloatingBarItem({
 export interface FloatingBarSeparatorProps extends ComponentProps<'span'> {}
 
 /** The hairline divider, perpendicular to the bar. */
-export function FloatingBarSeparator({ className, ...props }: FloatingBarSeparatorProps) {
+export function FloatingBarSeparator({ className, ...props }: FloatingBarSeparatorProps): JSX.Element {
   const orientation = useContext(OrientationContext);
   return <span data-slot="floating-bar-separator" role="separator" aria-orientation={orientation === 'vertical' ? 'horizontal' : 'vertical'} className={cn(floatingBarSeparatorVariants({ orientation }), className)} {...props} />;
 }

@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps, MouseEvent, ReactNode } from 'react';
+import type { ComponentProps, MouseEvent, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Tone, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -35,7 +35,7 @@ export interface IconButtonProps extends Omit<ComponentProps<'button'>, 'childre
  */
 export function IconButton({
   label, tone: toneProp, variant: variantProp, radius, size, pressed, defaultPressed, onPressedChange, disabled = false, className, children, onClick, ...props
-}: IconButtonProps) {
+}: IconButtonProps): JSX.Element {
   const toggle = pressed !== undefined || defaultPressed !== undefined;
   const [on, setOn] = useControllableState({ value: pressed, defaultValue: defaultPressed ?? false, onChange: onPressedChange });
   // Inside a coloured container (Alert) an icon button without its own tone takes the container's tone (lib/tone-scope.ts).

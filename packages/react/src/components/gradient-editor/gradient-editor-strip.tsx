@@ -1,5 +1,5 @@
 'use client';
-import { useRef, type ComponentProps, type KeyboardEvent, type PointerEvent } from 'react';
+import { useRef, type ComponentProps, type KeyboardEvent, type PointerEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { clamp } from '../../lib/color-math.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -33,7 +33,7 @@ export interface GradientEditorStripProps extends Omit<ComponentProps<'div'>, 'o
  * GradientEditor.Strip: the color-stop track of a gradient; press the bar to add a stop, drag a handle to move it.
  * GradientEditor renders it under the preview; it also works on its own.
  */
-export function GradientEditorStrip({ variant, radius, size, stopLabel, stops, selected, disabled = false, onStopsChange, onSelectedChange, className, style, ...props }: GradientEditorStripProps) {
+export function GradientEditorStrip({ variant, radius, size, stopLabel, stops, selected, disabled = false, onStopsChange, onSelectedChange, className, style, ...props }: GradientEditorStripProps): JSX.Element {
   const [current, setCurrent] = useControllableState<number | undefined>({ value: selected, defaultValue: undefined, onChange: i => { if (i !== undefined) onSelectedChange?.(i); } });
   const rootRef = useRef<HTMLDivElement>(null);
   const drag = useRef<number | null>(null);

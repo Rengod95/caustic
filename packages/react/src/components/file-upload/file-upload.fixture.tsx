@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { FileUpload, type FileUploadItem } from './file-upload.tsx';
 
 const rows: Record<FileUploadItem['status'], FileUploadItem> = {
@@ -9,7 +9,7 @@ const rows: Record<FileUploadItem['status'], FileUploadItem> = {
 };
 const hint = 'PNG, SVG, PDF or Figma file, up to 50 MB';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'file-upload',
   render: props => {
     // `status` is the row-status axis: the generated cases render one row of that status.
@@ -24,3 +24,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

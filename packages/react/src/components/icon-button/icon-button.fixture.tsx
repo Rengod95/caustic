@@ -1,9 +1,9 @@
 import { CATEGORY_KINDS, Eye, Grid3x3, Info, KindGlyph, Link, Lock, Ellipsis, Redo2, Scan, Undo2 } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Tooltip } from '../tooltip/tooltip.tsx';
 import { IconButton } from './icon-button.tsx';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'icon-button',
   render: props => <IconButton label="Undo" {...props}><Undo2 /></IconButton>,
   examples: {
@@ -56,3 +56,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

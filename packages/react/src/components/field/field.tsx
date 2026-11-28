@@ -1,6 +1,6 @@
 'use client';
 import { Check, CircleAlert, TriangleAlert } from '../../icons/index.ts';
-import { useId, type ComponentProps, type ReactNode } from 'react';
+import { useId, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Variant } from '../../lib/common-props.ts';
 import { FieldContext } from './field-context.ts';
@@ -50,7 +50,7 @@ export type FieldProps = FieldBaseProps & FieldNecessity;
 const message = fieldMessageVariants();
 const icon = fieldIconVariants();
 
-export function Field({ label, hint, hintIcon, error, warning, success, necessity, optionalLabel, optionalPlacement = 'label', count, overLimit = false, multiControl = false, disabled = false, controlId, variant, size, className, children, ...props }: FieldProps) {
+export function Field({ label, hint, hintIcon, error, warning, success, necessity, optionalLabel, optionalPlacement = 'label', count, overLimit = false, multiControl = false, disabled = false, controlId, variant, size, className, children, ...props }: FieldProps): JSX.Element {
   const auto = useId();
   const id = controlId ?? `field-${auto}`;
   const labelId = `${id}-label`;

@@ -1,6 +1,6 @@
 'use client';
 import { Copy } from '../../icons/index.ts';
-import { createContext, useContext, type ComponentProps, type ReactNode } from 'react';
+import { createContext, useContext, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Variant } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
@@ -48,7 +48,7 @@ export interface ListDescriptionProps extends ComponentProps<'dl'> {
 /**
  * Label and value pairs on the grouped surface. Compose with ListDescriptionRow.
  */
-export function ListDescription({ variant, radius, size, termWidth, flush = false, className, children, ...props }: ListDescriptionProps) {
+export function ListDescription({ variant, radius, size, termWidth, flush = false, className, children, ...props }: ListDescriptionProps): JSX.Element {
   return (
     <SizeContext.Provider value={size}>
       <dl data-slot="list-description" className={cn(listDescriptionVariants({ variant: variant ?? (flush ? 'ghost' : undefined), termWidth, flush }), listDescriptionFrameVariants({ radius: radius ?? (flush ? 'none' : undefined) }), className)} {...props}>
@@ -59,7 +59,7 @@ export function ListDescription({ variant, radius, size, termWidth, flush = fals
 }
 
 /** One term/value group; the third column holds the copy button when copyValue is set. */
-export function ListDescriptionRow({ term, code = false, copyValue, onCopy, className, children, ...props }: ListDescriptionRowProps) {
+export function ListDescriptionRow({ term, code = false, copyValue, onCopy, className, children, ...props }: ListDescriptionRowProps): JSX.Element {
   const size = useContext(SizeContext);
   const copy = () => {
     if (copyValue == null) return;

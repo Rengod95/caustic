@@ -1,5 +1,5 @@
 import { CircleX, Copy, Eye, Lock, Mail, Search } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Field } from '../field/field.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { Kbd } from '../kbd/kbd.tsx';
@@ -18,7 +18,7 @@ function HexField({ prefix, defaultValue, ...rest }: { prefix: 'hash' | 'swatch'
 // The specimen's form column: 440px wide (dialog-md minus control-xl).
 const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'input',
   render: props => props.addons
     ? <Input aria-label="Custom domain" prefix="https://" suffix=".co" placeholder="design-team" {...props} />
@@ -87,3 +87,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

@@ -1,6 +1,6 @@
 'use client';
 import { ChevronRight, FlipHorizontal2, Link2, Minus, Plus, RotateCw } from '../../icons/index.ts';
-import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type PointerEvent, type SyntheticEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type PointerEvent, type SyntheticEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 import type { Size, Variant } from '../../lib/common-props.ts';
@@ -210,7 +210,7 @@ export function GradientEditor({
   value, defaultValue = defaultGradient, selected, defaultSelected = 1, disabled = false, commitMode = 'live', mixed, readOnly, labels,
   onValueChange, onSelectedChange, onDraftChange, onPreviewChange, invalid, describedBy, limits, showTypeSwitch = true, reorderStops = true, onFieldFocus, onFieldBlur, onFieldCommit,
   variant = 'outline', size, className, children, ...props
-}: GradientEditorProps) {
+}: GradientEditorProps): JSX.Element {
   const contract = useFieldContract<GradientChange, GradientEditorField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
   const [grad, setGrad] = useControllableState<GradientEditorValue>({ value, defaultValue, onChange: v => onValueChange?.(v) });
   const [sel, setSel] = useControllableState<number>({ value: selected, defaultValue: defaultSelected, onChange: i => onSelectedChange?.(i) });
@@ -606,6 +606,10 @@ export function GradientEditor({
       </div>
     </div>
   );
+}
+
+export declare namespace GradientEditor {
+  var Strip: typeof GradientEditorStrip;
 }
 
 GradientEditor.Strip = GradientEditorStrip;

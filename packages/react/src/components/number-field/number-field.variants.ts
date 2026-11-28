@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { fieldFaceClass, fieldHeightClass, fieldInvalidClass, fieldPadXClass } from '../../lib/field-face.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 /**
  * The field family: the box is 32, 36, 40, 44 (xs, sm, md, lg), md by default. The field
@@ -30,7 +31,7 @@ const fieldType = {
 } as const;
 
 /** The field box (the root) of the scrub field. */
-export const numberFieldVariants = cva([
+export const numberFieldVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva([
   'relative flex min-w-0 items-center gap-6 rounded-md transition-control',
   hoverOverlay,
   fieldInvalidClass,
@@ -55,7 +56,7 @@ export const numberFieldVariants = cva([
 });
 
 /** The input: the bare value text, tabular figures, the type step of the size. */
-export const numberFieldControlVariants = cva(
+export const numberFieldControlVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   'h-full w-full min-w-0 flex-1 border-0 bg-transparent px-2 tabular-nums text-text outline-none placeholder:italic placeholder:text-text-secondary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
   {
     variants: { size: fieldType },
@@ -67,7 +68,7 @@ export const numberFieldControlVariants = cva(
  * The prefix and the suffix slots (as Input's): text or an icon, text-tertiary, in the value's own type step so text sits on
  * the value's baseline. An icon is 16px and centred in the field height; a clear button in the suffix keeps its own size.
  */
-export const numberFieldAffixVariants = cva(
+export const numberFieldAffixVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   'inline-flex shrink-0 items-center tabular-nums text-text-tertiary in-data-[disabled]:text-text-disabled [&_svg]:size-icon-sm',
   {
     variants: { size: fieldType },

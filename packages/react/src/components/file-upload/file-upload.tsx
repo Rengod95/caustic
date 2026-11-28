@@ -1,7 +1,7 @@
 'use client';
 import { FileText, FileX, Image, Trash2, Upload, X } from '../../icons/index.ts';
 import {
-  useRef, useState, type AnimationEvent, type ChangeEvent, type ComponentProps, type DragEvent, type KeyboardEvent, type ReactNode,
+  useRef, useState, type AnimationEvent, type ChangeEvent, type ComponentProps, type DragEvent, type KeyboardEvent, type ReactNode, type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Gap } from '../../lib/common-props.ts';
@@ -57,7 +57,7 @@ const rowIcon = (f: FileUploadItem) => f.icon ?? (f.status === 'error' ? <FileX 
 export function FileUpload({
   files = [], label = 'Drop files or', browseLabel = 'browse', hint, accept, multiple = true, disabled = false, dragOver, uploadLabel = 'Upload files',
   onFilesSelected, onRemove, gap, className, ref, ...props
-}: FileUploadProps) {
+}: FileUploadProps): JSX.Element {
   const picker = useRef<HTMLInputElement>(null);
   const root = useRef<HTMLDivElement | null>(null);
   const [dragging, setDragging] = useState(false);

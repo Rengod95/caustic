@@ -1,6 +1,6 @@
 'use client';
 import { Minus } from '../../icons/index.ts';
-import { useRef, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
+import { useRef, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
@@ -43,7 +43,7 @@ export interface GridTracksProps extends Omit<ComponentProps<'div'>, 'onChange' 
 export function GridTracks({
   tracks, defaultTracks = DEFAULT_TRACKS, onTracksChange, heading, footer, trackLabel, unitLabel, removeLabel, autoLabel, disabled = false,
   size: sizeProp, className, ...props
-}: GridTracksProps) {
+}: GridTracksProps): JSX.Element {
   const size: Exclude<Size, 'xl'> = sizeProp ?? 'md';
   const [list, setList] = useControllableState<Track[]>({ value: tracks, defaultValue: defaultTracks, onChange: onTracksChange });
   const update = (i: number, next: Track) => setList(list.map((t, at) => (at === i ? next : t)));

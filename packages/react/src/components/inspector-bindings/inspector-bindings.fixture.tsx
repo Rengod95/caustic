@@ -1,6 +1,6 @@
 import { PaintBucket, Scan, Type } from '../../icons/index.ts';
 import { defined } from '../../lib/defined.ts';
-import { defineFixture, withParts } from '../../lib/fixture.ts';
+import { defineFixture, withParts, type Fixture } from '../../lib/fixture.ts';
 import { InspectorBindings, InspectorBindingsRow, type InspectorBindingsProps, type InspectorBindingsRowProps } from './inspector-bindings.tsx';
 
 const rows = (first: Partial<InspectorBindingsRowProps> = {}) => (
@@ -17,7 +17,7 @@ const rows = (first: Partial<InspectorBindingsRowProps> = {}) => (
   </>
 );
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'inspector-bindings',
   render: withParts((props: Partial<InspectorBindingsProps> & Partial<Pick<InspectorBindingsRowProps, 'binding' | 'onUnbind' | 'onPick' | 'disabled' | 'readOnly' | 'options' | 'value' | 'placeholder' | 'onValueChange' | 'unbindDisabled'>>) => {
     // Row-level props (binding, disabled, readOnly, onUnbind, onPick) apply to the first row; the rest go to the stack.
@@ -29,3 +29,4 @@ export default defineFixture({
     'foundation-bindings': () => <InspectorBindings addLabel="Bind a property">{rows()}</InspectorBindings>,
   },
 });
+export default fixture;

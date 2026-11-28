@@ -1,5 +1,5 @@
 'use client';
-import { Children, type ComponentProps, type ReactNode } from 'react';
+import { Children, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { Command } from '../../icons/index.ts';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Tone, Variant } from '../../lib/common-props.ts';
@@ -37,7 +37,7 @@ function withGlyphs(child: ReactNode): ReactNode {
 }
 
 /** A keyboard key or shortcut chord, e.g. <Kbd>⌘K</Kbd>. an svg icon is as big as the text (1em), so icon and text share one centre line. */
-export function Kbd({ tone, variant, size, radius, className, children, ...props }: KbdProps) {
+export function Kbd({ tone, variant, size, radius, className, children, ...props }: KbdProps): JSX.Element {
   return (
     <kbd
       data-slot="kbd"

@@ -1,7 +1,7 @@
 import { Component, File, Folder, House, Image, Maximize, MessageSquare, Plus, Scan, SquareDashed, SwatchBook, ZoomIn, ZoomOut } from '../../icons/index.ts';
 import { useId, type ReactNode } from 'react';
 import { defined } from '../../lib/defined.ts';
-import { defineFixture, withParts } from '../../lib/fixture.ts';
+import { defineFixture, withParts, type Fixture } from '../../lib/fixture.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { Kbd } from '../kbd/kbd.tsx';
 import { Menu, MenuItem } from '../menu/menu.tsx';
@@ -46,7 +46,7 @@ function Cases(raw: Partial<NavListProps> & Partial<ItemCaseProps> & Pick<NavLis
   }
 }
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'nav-list',
   frame,
   render: withParts(raw => <Cases {...(raw as Parameters<typeof Cases>[0])} />),
@@ -131,3 +131,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

@@ -1,6 +1,6 @@
 'use client';
 import { Check, ChevronRight, IconEmphasisProvider, Plus } from '../../icons/index.ts';
-import { cloneElement, createContext, isValidElement, useContext, useId, type ComponentProps, type MouseEvent, type ReactNode } from 'react';
+import { cloneElement, createContext, isValidElement, useContext, useId, type ComponentProps, type MouseEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import type { BlockRadius, Gap, Variant } from '../../lib/common-props.ts';
@@ -133,7 +133,7 @@ const STATUS_WORD: Record<NavListStatus, string> = { running: 'Running', review:
 /**
  * Sidebar navigation landmark. Compose with NavListGroup and NavListItem.
  */
-export function NavList({ kind = 'navigation', as = 'nav', variant, radius, size, gap, className, ...props }: NavListProps) {
+export function NavList({ kind = 'navigation', as = 'nav', variant, radius, size, gap, className, ...props }: NavListProps): JSX.Element {
   const classes = cn(navListVariants({ kind, size }), navListFrameVariants({ radius }), className);
   return (
     <NavContext.Provider value={{ kind, variant, size, gap }}>
@@ -145,7 +145,7 @@ export function NavList({ kind = 'navigation', as = 'nav', variant, radius, size
 }
 
 /** A run of items, with an optional heading that labels it. */
-export function NavListGroup({ heading, headingAction, addLabel, onAdd, className, children, ...props }: NavListGroupProps) {
+export function NavListGroup({ heading, headingAction, addLabel, onAdd, className, children, ...props }: NavListGroupProps): JSX.Element {
   const headingId = useId();
   const { kind, gap } = useContext(NavContext);
   const action = headingAction ?? (addLabel != null
@@ -169,7 +169,7 @@ export function NavListGroup({ heading, headingAction, addLabel, onAdd, classNam
 export function NavListItem({
   icon, leading, status, statusLabels, meta, count, hot = false, current = false, href, sub, expanded, defaultExpanded = false, onExpandedChange, asChild = false,
   onClick, onSelect, className, children, ...props
-}: NavListItemProps) {
+}: NavListItemProps): JSX.Element {
   const subId = useId();
   const { kind, variant, size } = useContext(NavContext);
   const disclosure = sub != null;
@@ -234,7 +234,7 @@ export function NavListItem({
  */
 export function NavListSubItem({
   current = false, href, asChild = false, onClick, sub, expanded, defaultExpanded = false, onExpandedChange, className, children, ...props
-}: NavListSubItemProps) {
+}: NavListSubItemProps): JSX.Element {
   const { size } = useContext(NavContext);
   const depth = useContext(DepthContext);
   const subId = useId();

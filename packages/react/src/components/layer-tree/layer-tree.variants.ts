@@ -1,10 +1,11 @@
 import { cva } from 'class-variance-authority';
-import { blockRadiusClass } from '../../lib/common-props.ts';
+import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 /** The tree: a grid with a 4px row gap (owner 2026-10-27: 1px was too tight; filled rows now read apart). Relative, because
  *  the drag ghost is positioned inside it. Container-level props live here: indent (the depth step of every row). Row-level
  *  state (selected, hidden, locked, agent, component) is carried by the rows. */
-export const layerTreeVariants = cva('relative grid gap-4 font-ui text-body text-text', {
+export const layerTreeVariants: (props?: ({ indent?: "md" | "sm" | "lg" | null | undefined } & ClassProp) | undefined) => string = cva('relative grid gap-4 font-ui text-body text-text', {
   variants: {
     // The depth step of the nested rows: sm 10px, md 14px (the tree-indent token, own), lg 18px.
     indent: { sm: '[--cs-size-tree-indent:calc(var(--spacing)*10)]', md: '', lg: '[--cs-size-tree-indent:calc(var(--spacing)*18)]' },
@@ -13,7 +14,7 @@ export const layerTreeVariants = cva('relative grid gap-4 font-ui text-body text
 });
 
 /** Common radius (lib/common-props): the tree is frameless, so the rows (hover, selection, drop shapes) take it. Unset keeps sm, the rows' own corner. */
-export const layerTreeRowRadiusVariants = cva('', {
+export const layerTreeRowRadiusVariants: (props?: ({ radius?: BlockRadius | null | undefined } & ClassProp) | undefined) => string = cva('', {
   variants: {
     radius: blockRadiusClass,
   },
@@ -31,7 +32,7 @@ export const layerTreeRowRadiusVariants = cva('', {
  * size steps the row height and type (md = 28px / ui-dense, today).
  * A main component reads in one category hue (info text) on the row, its glyph, its label and its tag.
  */
-export const layerTreeRowVariants = cva(
+export const layerTreeRowVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; enter?: boolean | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'group relative flex cursor-default select-none items-center gap-6 rounded-sm px-6 text-text-secondary outline-none',
     'transition-control hover:bg-fill-hover focus-visible:shadow-focus',
@@ -63,11 +64,11 @@ export const layerTreeRowVariants = cva(
 );
 
 /** Chevron box: 12px; a leaf renders it empty so labels align. */
-export const layerTreeTwistyVariants = cva('ms-[calc(var(--depth)*var(--cs-size-tree-indent))] inline-flex size-icon-xs flex-none items-center justify-center text-text-tertiary [&_svg]:size-full');
+export const layerTreeTwistyVariants: (props?: ClassProp | undefined) => string = cva('ms-[calc(var(--depth)*var(--cs-size-tree-indent))] inline-flex size-icon-xs flex-none items-center justify-center text-text-tertiary [&_svg]:size-full');
 
 /** Branch chevron: one right-pointing glyph that turns 90 degrees when the branch opens (the same shape as the down chevron it replaces).
  *  A keyboard expand or collapse (instant) turns it at once. */
-export const layerTreeChevronVariants = cva('size-full', {
+export const layerTreeChevronVariants: (props?: ({ open?: boolean | null | undefined; instant?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('size-full', {
   variants: {
     open: { true: 'rotate-90', false: '' },
     instant: { true: 'transition-none', false: 'transition-[rotate] duration-base ease-out' },
@@ -76,38 +77,38 @@ export const layerTreeChevronVariants = cva('size-full', {
 });
 
 /** Kind glyph: 14px, tertiary; primary text on the primary row, the component hue, disabled colour when hidden. */
-export const layerTreeIconVariants = cva([
+export const layerTreeIconVariants: (props?: ClassProp | undefined) => string = cva([
   'inline-flex size-icon-sm flex-none items-center justify-center text-text-tertiary [&_svg]:size-full',
   'group-data-[component]:text-info-text group-data-[primary]:text-text group-data-[hidden]:text-text-disabled',
 ]);
 
-export const layerTreeLabelVariants = cva('min-w-0 flex-1 truncate group-data-[component]:text-info-text group-data-[hidden]:text-text-disabled');
+export const layerTreeLabelVariants: (props?: ClassProp | undefined) => string = cva('min-w-0 flex-1 truncate group-data-[component]:text-info-text group-data-[hidden]:text-text-disabled');
 
 /** Type tag after the name: 18px, info tint. An extra 8px leading margin (14px from the name in all) keeps a long, truncated
  *  name from running into it. */
-export const layerTreeTagVariants = cva('ms-8 inline-flex h-control-compact-xs flex-none items-center rounded-xs bg-info-wash px-6 text-caption font-semibold text-info-text');
+export const layerTreeTagVariants: (props?: ClassProp | undefined) => string = cva('ms-8 inline-flex h-control-compact-xs flex-none items-center rounded-xs bg-info-wash px-6 text-caption font-semibold text-info-text');
 
 /** Trailing cluster. Any svg a consumer puts here is 14px and tertiary (primary on the primary row, disabled colour on a hidden row). */
-export const layerTreeEndVariants = cva([
+export const layerTreeEndVariants: (props?: ClassProp | undefined) => string = cva([
   'ms-auto flex flex-none items-center gap-4',
   '[&_svg]:size-icon-sm [&_svg]:flex-none [:where(&)_svg]:text-text-tertiary',
   'group-data-[primary]:[&_svg]:text-text group-data-[hidden]:[&_svg]:text-text-disabled',
 ]);
 
 /** Selection check on every selected row: 14px, primary text (disabled colour on a hidden row). Its svg follows the span colour, not the end cluster's tertiary. */
-export const layerTreeCheckVariants = cva('inline-flex size-icon-sm flex-none items-center justify-center animate-pop text-text group-data-[hidden]:text-text-disabled [&_svg]:size-full [&_svg]:text-current');
+export const layerTreeCheckVariants: (props?: ClassProp | undefined) => string = cva('inline-flex size-icon-sm flex-none items-center justify-center animate-pop text-text group-data-[hidden]:text-text-disabled [&_svg]:size-full [&_svg]:text-current');
 
 // Tabular figures: a caption can carry a size or count ("auto, 12"), which should not shift from row to row.
-export const layerTreeCaptionVariants = cva('text-caption font-medium tabular-nums text-text-tertiary');
+export const layerTreeCaptionVariants: (props?: ClassProp | undefined) => string = cva('text-caption font-medium tabular-nums text-text-tertiary');
 
 /** Agent mark: a 6px spinning spectrum dot. */
-export const layerTreeMarkVariants = cva('size-6 flex-none rounded-full spectrum-fill');
+export const layerTreeMarkVariants: (props?: ClassProp | undefined) => string = cva('size-6 flex-none rounded-full spectrum-fill');
 
 /**
  * Visibility and lock toggles: a 14px glyph in a 24px hit area (pseudo-element), fading in on row hover and focus-within.
  * A hidden row always shows the eye, a locked row the lock.
  */
-export const layerTreeToggleVariants = cva(
+export const layerTreeToggleVariants: (props?: ({ kind?: "visibility" | "lock" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'relative inline-flex size-icon-sm flex-none cursor-default items-center justify-center rounded-xs text-text-tertiary opacity-0 outline-none',
     'transition-control before:absolute before:-inset-6 [&_svg]:size-full',
@@ -125,14 +126,14 @@ export const layerTreeToggleVariants = cva(
   },
 );
 
-export const layerTreeVisibilityVariants = () => layerTreeToggleVariants({ kind: 'visibility' });
-export const layerTreeLockVariants = () => layerTreeToggleVariants({ kind: 'lock' });
+export const layerTreeVisibilityVariants = (): string => layerTreeToggleVariants({ kind: 'visibility' });
+export const layerTreeLockVariants = (): string => layerTreeToggleVariants({ kind: 'lock' });
 
 /**
  * Drop line before / after a row: 2px along the edge from the text start, with an 8px ring dot at its start.
  * accent.solid, because canvas.selection is readOnly for the canvas. It fades in (opacity only) when it appears.
  */
-export const layerTreeDropVariants = cva(
+export const layerTreeDropVariants: (props?: ClassProp | undefined) => string = cva(
   [
     // Centred in the 3px row gap: half the gap plus half the 2px line above the row edge.
     // The enter offsets reset to rest: they inherit from a popover's enter modifiers, and the fade is opacity only.
@@ -145,7 +146,7 @@ export const layerTreeDropVariants = cva(
 );
 
 /** The dragged layer under the pointer: a thick glass chip, tilted, ignoring the pointer. */
-export const layerTreeGhostVariants = cva(
+export const layerTreeGhostVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   'glass glass-thick glass-shadow-4 pointer-events-none absolute left-(--ghost-x) top-(--ghost-y) z-10 flex items-center gap-6 rounded-sm px-10 text-text',
   {
     variants: { size: { xs: 'h-control-sm text-caption', sm: 'h-tree-row-sm text-small font-medium', md: 'h-control-md text-body', lg: 'h-control-lg text-body' } },
@@ -153,4 +154,4 @@ export const layerTreeGhostVariants = cva(
   },
 );
 
-export const layerTreeGhostIconVariants = cva('inline-flex size-icon-sm flex-none items-center justify-center [&_svg]:size-full');
+export const layerTreeGhostIconVariants: (props?: ClassProp | undefined) => string = cva('inline-flex size-icon-sm flex-none items-center justify-center [&_svg]:size-full');

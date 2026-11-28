@@ -1,14 +1,15 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { blockRadiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
+import { blockRadiusClass, subtleEdgeClass, type BlockRadius } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 /** The stack of binding rows and the add row. */
-export const inspectorBindingsVariants = cva('grid gap-8 font-ui');
+export const inspectorBindingsVariants: (props?: ClassProp | undefined) => string = cva('grid gap-8 font-ui');
 
 /**
  * Common radius (lib/common-props). The stack is frameless, so it applies to its cards: every row and the add row
  * (InspectorBindings passes it down). Unset keeps md, the cards' own corner.
  */
-export const inspectorBindingsFrameVariants = cva('', {
+export const inspectorBindingsFrameVariants: (props?: ({ radius?: BlockRadius | null | undefined } & ClassProp) | undefined) => string = cva('', {
   variants: {
     radius: blockRadiusClass,
   },
@@ -19,7 +20,7 @@ export const inspectorBindingsFrameVariants = cva('', {
  * One bound property: a 1fr / auto grid, 6px between lines and columns (owner 2026-10-27: the title line needs more room
  * above the selector, most visibly next to the mixed count badge), solid base surface with a subtle hairline edge.
  */
-export const inspectorBindingsRowVariants = cva(
+export const inspectorBindingsRowVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   'group/row grid grid-cols-[1fr_auto] items-center gap-6 rounded-md bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
   {
     variants: { size: { xs: 'px-4 py-6', sm: 'px-4 py-6', md: 'px-6 py-8', lg: 'px-8 py-10' } },
@@ -27,16 +28,16 @@ export const inspectorBindingsRowVariants = cva(
   },
 );
 
-export const inspectorBindingsPropertyVariants = cva('flex min-w-0 items-center gap-6 text-small font-medium text-text-secondary');
+export const inspectorBindingsPropertyVariants: (props?: ClassProp | undefined) => string = cva('flex min-w-0 items-center gap-6 text-small font-medium text-text-secondary');
 
-export const inspectorBindingsPropertyIconVariants = cva('inline-flex size-icon-sm flex-none items-center justify-center [&_svg]:size-full');
+export const inspectorBindingsPropertyIconVariants: (props?: ClassProp | undefined) => string = cva('inline-flex size-icon-sm flex-none items-center justify-center [&_svg]:size-full');
 
 /**
  * End of the first line: Unbind or the count badge. Unbind shows only while its card is hovered or holds focus
  * (owner 2026-10-27, A), so a long list does not repeat it next to every token; it stays on a coarse pointer (touch has no
  * hover). The mixed count badge is always shown.
  */
-export const inspectorBindingsActionVariants = cva('flex items-center justify-self-end', {
+export const inspectorBindingsActionVariants: (props?: ({ reveal?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('flex items-center justify-self-end', {
   variants: {
     reveal: {
       true: 'opacity-0 transition-control group-hover/row:opacity-100 group-focus-within/row:opacity-100 pointer-coarse:opacity-100',
@@ -52,7 +53,7 @@ export const inspectorBindingsActionVariants = cva('flex items-center justify-se
  * with no fill; ghost has no fill or edge. Mixed overrides the variant: warning soft with a warning edge (its compound
  * runs last).
  */
-export const inspectorBindingsSelectorVariants = cva(
+export const inspectorBindingsSelectorVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; binding?: "mixed" | "bound" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'col-span-full flex w-full min-w-0 cursor-pointer items-center gap-6 rounded-sm border-0 ps-4 pe-6 text-start font-normal text-text outline-none',
     'transition-control focus-visible:shadow-focus',
@@ -85,7 +86,7 @@ export const inspectorBindingsSelectorVariants = cva(
 export type InspectorBindingsVariantProps = Pick<VariantProps<typeof inspectorBindingsSelectorVariants>, 'binding'>;
 
 /** Link glyph and chevron: 12px in primary text (inverse text on a solid selector); warning text on a mixed row. */
-export const inspectorBindingsGlyphVariants = cva('size-icon-xs flex-none stroke-[1.75]', {
+export const inspectorBindingsGlyphVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; binding?: "mixed" | "bound" | null | undefined } & ClassProp) | undefined) => string = cva('size-icon-xs flex-none stroke-[1.75]', {
   variants: {
     variant: { solid: 'text-text-inverse', subtle: 'text-text', soft: 'text-text', outline: 'text-text', ghost: 'text-text' },
     binding: { bound: '', mixed: '' },
@@ -97,9 +98,9 @@ export const inspectorBindingsGlyphVariants = cva('size-icon-xs flex-none stroke
 });
 
 /** Token color: an 18px square with a 1px inset ring; the fill is the --swatch custom property. */
-export const inspectorBindingsSwatchVariants = cva('inline-flex size-check flex-none rounded-xs bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]');
+export const inspectorBindingsSwatchVariants: (props?: ClassProp | undefined) => string = cva('inline-flex size-check flex-none rounded-xs bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]');
 
-export const inspectorBindingsNameVariants = cva('min-w-0 truncate');
+export const inspectorBindingsNameVariants: (props?: ClassProp | undefined) => string = cva('min-w-0 truncate');
 
 /**
  * Context line across the full row: one span per fact. On a bound row it is reference only (type, alias depth, themes), so
@@ -108,7 +109,7 @@ export const inspectorBindingsNameVariants = cva('min-w-0 truncate');
  * (round 5), so screen readers still read it; the card grows by one line under the pointer. A mixed row's line explains
  * the state and is always shown.
  */
-export const inspectorBindingsContextVariants = cva('col-span-full flex flex-wrap gap-8 text-small text-text-tertiary', {
+export const inspectorBindingsContextVariants: (props?: ({ binding?: "mixed" | "bound" | null | undefined } & ClassProp) | undefined) => string = cva('col-span-full flex flex-wrap gap-8 text-small text-text-tertiary', {
   variants: {
     binding: {
       bound: 'sr-only group-hover/row:not-sr-only group-focus-within/row:not-sr-only pointer-coarse:not-sr-only',
@@ -119,7 +120,7 @@ export const inspectorBindingsContextVariants = cva('col-span-full flex flex-wra
 });
 
 /** The bind-a-property row: a dashed strong border all round. */
-export const inspectorBindingsAddVariants = cva(
+export const inspectorBindingsAddVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'flex w-full cursor-pointer items-center gap-6 rounded-md border border-dashed border-border-strong bg-transparent px-8 text-start font-ui text-body text-text-secondary outline-none',
     'transition-control hover:bg-fill-hover hover:text-text focus-visible:shadow-focus',

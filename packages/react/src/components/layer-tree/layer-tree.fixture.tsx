@@ -1,6 +1,6 @@
 import { Component, Frame, Image, LayoutGrid, Eye, EyeOff, Lock, Rows3, Search, Square, Type } from '../../icons/index.ts';
 import { defined } from '../../lib/defined.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Input } from '../input/input.tsx';
 import { LayerTree, LayerTreeItem, type LayerDropPosition, type LayerTreeAnnouncement, type LayerTreeProps } from './layer-tree.tsx';
 import { cssVars } from '../../lib/css-vars.ts';
@@ -30,7 +30,7 @@ const labels = {
 
 const ghostAt = cssVars({ '--ghost-x': '150px', '--ghost-y': '44px' });
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'layer-tree',
   render: props => {
     // Item-level state props apply to the first row; the last row is hidden and locked.
@@ -78,3 +78,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

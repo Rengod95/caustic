@@ -1,9 +1,10 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // LoadingIndicator: busy work with no known amount. A different behaviour from Progress, so a different component.
 // bar = a horizontal track with a 35% fill sliding through it; ring = a centred DotOrb (connecting, live) with no track.
 // tone colours the fill (bar) or the orb (ring); neutral is the ink. Bar height 2, 4, 6 or 8 px; ring 16, 20, 24 or 32 px.
-export const loadingIndicatorVariants = cva('relative overflow-hidden', {
+export const loadingIndicatorVariants: (props?: ({ layout?: "ring" | "bar" | null | undefined; tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('relative overflow-hidden', {
   variants: {
     layout: { bar: 'block w-full rounded-sm bg-fill-pressed', ring: 'inline-grid shrink-0 place-items-center rounded-full' },
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
@@ -27,7 +28,7 @@ export const loadingIndicatorVariants = cva('relative overflow-hidden', {
 });
 
 /** The sliding fill of the bar. */
-export const loadingIndicatorFill = cva('block h-full w-[35%] animate-indeterminate rounded-[inherit]', {
+export const loadingIndicatorFill: (props?: ({ tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined } & ClassProp) | undefined) => string = cva('block h-full w-[35%] animate-indeterminate rounded-[inherit]', {
   variants: {
     tone: { neutral: 'bg-surface-inverse', success: 'bg-success-solid', warning: 'bg-warning-solid', danger: 'bg-danger-solid', info: 'bg-info-solid' },
   },

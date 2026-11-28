@@ -1,6 +1,6 @@
 'use client';
 import * as DM from '@radix-ui/react-dropdown-menu';
-import { createContext, useCallback, useContext, useId, useState, type ComponentProps, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useId, useState, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
@@ -70,7 +70,7 @@ function InlineSurface({ children, style, ...props }: Omit<ComponentProps<'div'>
 }
 
 /** Floating menu. variant, radius and shadow style the surface; size sets the item height of every MenuItem. */
-export function Menu({ open, defaultOpen, onOpenChange, trigger, side = 'bottom', align = 'start', inline = false, variant, radius, shadow, size = 'xs', className, children, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, ...props }: MenuProps) {
+export function Menu({ open, defaultOpen, onOpenChange, trigger, side = 'bottom', align = 'start', inline = false, variant, radius, shadow, size = 'xs', className, children, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, ...props }: MenuProps): JSX.Element {
   // A floating menu starts closed, as Radix does. An inline one (a specimen) starts open.
   const [isOpen, setOpen] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen ?? inline, onChange: onOpenChange });
   const reduced = useMotionReduced();
@@ -120,7 +120,7 @@ export function Menu({ open, defaultOpen, onOpenChange, trigger, side = 'bottom'
 }
 
 /** One action or choice. Compose inside Menu. */
-export function MenuItem({ selected = false, danger = false, disabled = false, icon, end, onSelect, onClick, role = 'menuitem', className, style, children, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, ...props }: MenuItemProps) {
+export function MenuItem({ selected = false, danger = false, disabled = false, icon, end, onSelect, onClick, role = 'menuitem', className, style, children, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, ...props }: MenuItemProps): JSX.Element {
   const ctx = useContext(MenuContext);
   const [highlighted, setHighlighted] = useState(false);
   const checkable = role === 'menuitemradio' || role === 'menuitemcheckbox';
@@ -171,16 +171,16 @@ export function MenuItem({ selected = false, danger = false, disabled = false, i
 }
 
 /** Group heading label (non-interactive). Use inside MenuGroup so the group is labelled by it. */
-export function MenuHeading({ className, id, ...props }: ComponentProps<'div'>) {
+export function MenuHeading({ className, id, ...props }: ComponentProps<'div'>): JSX.Element {
   const group = useContext(GroupContext);
   return <div data-slot="menu-heading" id={id ?? group} className={cn(menuHeadingVariants({ caps: true, size: useContext(MenuContext).size }), className)} {...props} />;
 }
 
-export function MenuGroup({ children, ...props }: ComponentProps<'div'>) {
+export function MenuGroup({ children, ...props }: ComponentProps<'div'>): JSX.Element {
   const id = useId();
   return <GroupContext.Provider value={id}><div role="group" aria-labelledby={id} {...props}>{children}</div></GroupContext.Provider>;
 }
 
-export function MenuSeparator({ className, ...props }: ComponentProps<'div'>) {
+export function MenuSeparator({ className, ...props }: ComponentProps<'div'>): JSX.Element {
   return <div role="separator" aria-orientation="horizontal" data-slot="menu-separator" className={cn(menuSeparatorVariants(), className)} {...props} />;
 }

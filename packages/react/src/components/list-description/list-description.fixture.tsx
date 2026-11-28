@@ -1,11 +1,11 @@
 import { defined } from '../../lib/defined.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Badge } from '../badge/badge.tsx';
 import { ListDescription, ListDescriptionRow, type ListDescriptionProps, type ListDescriptionRowProps } from './list-description.tsx';
 
 const theme = <Badge token size="md" swatch="var(--cs-accent-6)">Lagoon</Badge>;
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'list-description',
   render: (raw: ListDescriptionProps & Partial<Pick<ListDescriptionRowProps, 'code' | 'copyValue' | 'onCopy' | 'term'>>) => {
     const { code, copyValue, onCopy, term: _term, ...rest } = raw;
@@ -31,3 +31,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

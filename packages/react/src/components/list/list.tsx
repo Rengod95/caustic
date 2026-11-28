@@ -3,7 +3,7 @@ import { Check, ChevronRight, GripVertical, Plus } from '../../icons/index.ts';
 import {
   Children, cloneElement, createContext, isValidElement, useContext, useEffect, useId, useLayoutEffect, useRef, useState,
   type ComponentProps, type KeyboardEvent, type MouseEvent, type MouseEventHandler, type PointerEvent,
-  type ReactElement, type ReactNode, type Ref,
+  type ReactElement, type ReactNode, type Ref, type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
@@ -64,15 +64,15 @@ const setRef = <T,>(ref: Ref<T> | undefined, el: T | null) => {
 export interface ListGroupProps extends ComponentProps<'div'> {}
 
 /** Outer wrapper: an outside heading above, one or more lists, a note below. */
-export function ListGroup({ className, ...props }: ListGroupProps) {
+export function ListGroup({ className, ...props }: ListGroupProps): JSX.Element {
   return <div data-slot="list-group" className={cn(listGroupVariants(), className)} {...props} />;
 }
 
-export function ListGroupHeading({ className, ...props }: ComponentProps<'div'>) {
+export function ListGroupHeading({ className, ...props }: ComponentProps<'div'>): JSX.Element {
   return <div data-slot="list-group-heading" className={cn(listGroupHeadingVariants(), className)} {...props} />;
 }
 
-export function ListGroupFooter({ className, ...props }: ComponentProps<'div'>) {
+export function ListGroupFooter({ className, ...props }: ComponentProps<'div'>): JSX.Element {
   return <div data-slot="list-group-footer" className={cn(listGroupFooterVariants(), className)} {...props} />;
 }
 
@@ -152,7 +152,7 @@ const rowText = (title: ReactNode) => (typeof title === 'string' ? title : undef
  * choices (selectionMode), reorderable (reorderable) or give them actions (rowActions); each behaviour is a headless hook
  * (useListSelection, useListReorder, useRowActions) that a custom list or row can use directly.
  */
-export function List(props: ListProps) {
+export function List(props: ListProps): JSX.Element {
   const {
     rowSize = 'md', variant, radius, heading, headingEnd, headingBand = false, dividers = true, 'aria-label': ariaLabel, disabled = false,
     selectionMode = 'none', indicator = 'check', value, defaultValue, onValueChange, selection: selectionProp,
@@ -327,7 +327,7 @@ export function ListRow({
   rowSize: rowSizeProp, title, description, icon, tint, leading, thumb, duration, value, end, navigates = false, href, asChild = false,
   onClick, itemValue, disabled: disabledProp = false, dragging = false, actions, onAction, open, defaultOpen, onOpenChange,
   className, children, style, onKeyDown, ref, ...props
-}: ListRowProps) {
+}: ListRowProps): JSX.Element {
   const list = useContext(ListContext);
   const selection = useContext(SelectionContext);
   const reorder = useContext(ReorderContext);
@@ -498,7 +498,7 @@ export interface ListRowIndicatorProps extends Omit<ComponentProps<'span'>, 'chi
  * The selection mark of a row, from the List selection: the 18px box (multiple), the radio circle (single, indicator radio)
  * or the end tick (single, indicator check). Decorative; the row trigger carries aria-checked.
  */
-export function ListRowIndicator({ itemValue, className, ...props }: ListRowIndicatorProps) {
+export function ListRowIndicator({ itemValue, className, ...props }: ListRowIndicatorProps): JSX.Element | null {
   const row = useContext(RowContext);
   const selection = useContext(SelectionContext);
   const v = itemValue ?? row?.itemValue;
@@ -528,7 +528,7 @@ export interface ListRowHandleProps extends Omit<ComponentProps<'button'>, 'chil
  * The grip of a reorderable row, from the List reorder: the keyboard and assistive entry point (Space picks up and drops,
  * arrows move, Escape cancels), aria-pressed while picked up, described by the hidden instruction.
  */
-export function ListRowHandle({ itemValue, className, ...props }: ListRowHandleProps) {
+export function ListRowHandle({ itemValue, className, ...props }: ListRowHandleProps): JSX.Element | null {
   const row = useContext(RowContext);
   const reorder = useContext(ReorderContext);
   const id = itemValue ?? row?.itemValue;
@@ -556,7 +556,7 @@ export interface ListRowTrayProps extends Omit<ComponentProps<'div'>, 'children'
 }
 
 /** The swipe tray under a row: one 72px button per action (icon over a one-word label). Focusing one opens the row. */
-export function ListRowTray({ actions: actionsProp, controller, className, ...props }: ListRowTrayProps) {
+export function ListRowTray({ actions: actionsProp, controller, className, ...props }: ListRowTrayProps): JSX.Element {
   const row = useContext(RowContext);
   const ra = controller ?? row?.actions ?? null;
   const actions = actionsProp ?? ra?.actions ?? [];
@@ -581,7 +581,7 @@ export interface ListAddRowProps extends Omit<ComponentProps<'button'>, 'onClick
 }
 
 /** The last row of a collection: a dashed top edge, a plus glyph and the label in accent.text (the list's one action). */
-export function ListAddRow({ onAdd, className, children, ...props }: ListAddRowProps) {
+export function ListAddRow({ onAdd, className, children, ...props }: ListAddRowProps): JSX.Element {
   const list = useContext(ListContext);
   return (
     <li data-slot="list-add-row" data-flip-id="add">

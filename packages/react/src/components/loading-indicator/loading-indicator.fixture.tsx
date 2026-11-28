@@ -1,7 +1,7 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { LoadingIndicator } from './loading-indicator.tsx';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'loading-indicator',
   render: props => <div className="w-240"><LoadingIndicator {...props} /></div>,
   examples: {
@@ -13,3 +13,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

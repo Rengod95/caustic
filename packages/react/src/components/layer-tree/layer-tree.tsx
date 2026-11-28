@@ -2,7 +2,7 @@
 import { Check, ChevronRight, Eye, EyeOff, Lock, LockOpen } from '../../icons/index.ts';
 import {
   Children, createContext, isValidElement, useContext, useId, useLayoutEffect, useRef, useState,
-  type ComponentProps, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactElement, type ReactNode, type RefObject,
+  type ComponentProps, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactElement, type ReactNode, type RefObject, type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -161,7 +161,7 @@ export function LayerTree({
   announce, visibilityLabel, lockLabel, stateLabels, value, defaultValue, expanded: expandedProp, defaultExpanded, dragLabel, dragIcon,
   onValueChange, onExpandedChange, onMove, onVisibilityChange, onLockChange,
   variant, radius, size, indent, className, style, children, onKeyDown, ...props
-}: LayerTreeProps) {
+}: LayerTreeProps): JSX.Element {
   const root = useRef<HTMLDivElement>(null);
   const nodes = Children.toArray(children).filter((c): c is ReactElement<LayerTreeItemProps> => isValidElement(c));
 
@@ -491,7 +491,7 @@ export function LayerTree({
 export function LayerTreeItem({
   itemId, depth = 0, label, icon, expandable = false, open: _open, selected: selectedProp, secondary: secondaryProp, invisible = false, locked = false,
   component = false, agent = false, tag, caption, end, drop: dropProp, className, style, ...props
-}: LayerTreeItemProps) {
+}: LayerTreeItemProps): JSX.Element {
   const ctx = useContext(TreeContext)!;
   const labelId = useId();
   const descId = useId();

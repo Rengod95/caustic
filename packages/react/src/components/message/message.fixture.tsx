@@ -1,8 +1,8 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Thinking } from '../thinking/thinking.tsx';
 import { Message, MessageCode } from './message.tsx';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'message',
   render: props => {
     return (
@@ -26,3 +26,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

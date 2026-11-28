@@ -1,10 +1,10 @@
 import { ArrowUp, Command } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Kbd } from './kbd.tsx';
 
 const sizes = ['xs', 'sm', 'md', 'lg'] as const;
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'kbd',
   render: props => <Kbd {...props}>⌘K</Kbd>,
   examples: {
@@ -24,3 +24,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

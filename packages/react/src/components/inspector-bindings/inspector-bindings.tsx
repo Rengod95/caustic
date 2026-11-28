@@ -1,6 +1,6 @@
 'use client';
 import { ChevronDown, Link2, Plus, Unlink } from '../../icons/index.ts';
-import { cloneElement, createContext, Fragment, isValidElement, type ComponentProps, type MouseEvent, type ReactElement, type ReactNode, useContext } from 'react';
+import { cloneElement, createContext, Fragment, isValidElement, type ComponentProps, type MouseEvent, type ReactElement, type ReactNode, useContext, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { Badge } from '../badge/badge.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
@@ -77,7 +77,7 @@ export interface InspectorBindingsProps extends ComponentProps<'div'> {
 }
 
 /** The stack of binding rows, ending with a dashed row to bind another property. */
-export function InspectorBindings({ addLabel, addDisabled = false, onAdd, variant, radius, size, className, children, ...props }: InspectorBindingsProps) {
+export function InspectorBindings({ addLabel, addDisabled = false, onAdd, variant, radius, size, className, children, ...props }: InspectorBindingsProps): JSX.Element {
   return (
     <BindingsContext.Provider value={{ variant, radius, size }}>
       <div data-slot="inspector-bindings" className={cn(inspectorBindingsVariants(), className)} {...props}>
@@ -95,7 +95,7 @@ export function InspectorBindings({ addLabel, addDisabled = false, onAdd, varian
 export function InspectorBindingsRow({
   binding, property, icon, token, selectorLabel, selectorAsChild = false, disabled = false, readOnly = false, mixedLabel, swatch, context, count, unbindLabel, onUnbind, onPick,
   options, value, placeholder, onValueChange, unbindDisabled = false, className, children, ...props
-}: InspectorBindingsRowProps) {
+}: InspectorBindingsRowProps): JSX.Element {
   const { variant, radius, size } = useContext(BindingsContext);
   const mixed = binding === 'mixed';
   const rowBinding = binding ?? 'bound';

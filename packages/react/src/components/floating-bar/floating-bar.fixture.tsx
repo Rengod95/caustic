@@ -1,12 +1,12 @@
 import { Frame, Grid3x3, Hand, Magnet, MessageCircle, MousePointer2, PenTool, Square, Type, WandSparkles } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { NumberStepper } from '../number-stepper/index.ts';
 import { formatPercent, parsePercent } from '../number-stepper/percent-format.ts';
 import { FloatingBar, FloatingBarGroup, FloatingBarItem, FloatingBarSeparator, type FloatingBarItemProps, type FloatingBarProps } from './floating-bar.tsx';
 
 const stage = 'canvas-grid flex flex-col items-center gap-14 rounded-md py-28 [background-size:var(--cs-space-16)_var(--cs-space-16)]';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'floating-bar',
   render: props => {
     const { size, label, orientation, variant, radius, shadow, children: _children, ...item } = props as Partial<FloatingBarProps> & FloatingBarItemProps;
@@ -88,3 +88,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

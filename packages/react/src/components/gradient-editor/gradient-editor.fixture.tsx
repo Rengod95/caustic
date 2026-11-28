@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { GradientEditor, type GradientEditorLabels } from './gradient-editor.tsx';
 
 const labels: GradientEditorLabels = {
@@ -31,7 +31,7 @@ const labels: GradientEditorLabels = {
   mixed: 'Mixed',
 };
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'gradient-editor',
   render: props => <GradientEditor defaultSelected={1} labels={labels} {...props} />,
   examples: {
@@ -49,3 +49,4 @@ export default defineFixture({
   },
   frame: children => <div className="w-800">{children}</div>,
 });
+export default fixture;

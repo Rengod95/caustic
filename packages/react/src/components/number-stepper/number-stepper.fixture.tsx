@@ -1,11 +1,11 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Field } from '../field/field.tsx';
 import { FloatingBar, FloatingBarItem, FloatingBarSeparator } from '../floating-bar/index.ts';
 import { formatPercent, parsePercent } from './percent-format.ts';
 import { Grid3x3, Magnet } from '../../icons/index.ts';
 import { NumberStepper } from './number-stepper.tsx';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'number-stepper',
   render: props => <NumberStepper aria-label="Seats" defaultValue={8} {...props} />,
   examples: {
@@ -47,3 +47,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

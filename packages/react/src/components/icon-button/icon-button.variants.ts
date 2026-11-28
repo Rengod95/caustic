@@ -1,6 +1,7 @@
 import { cva } from 'class-variance-authority';
 import { categoryEdgeClass, categoryFaceClass, categoryInkClass, categorySolidClass, categoryOnSolidClass } from '../../lib/category.ts';
 import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // The variant is the emphasis and the tone its status colour (lib/common-props). ghost neutral is the quiet
 // default; solid neutral is the ink action (surface-inverse, text-inverse). Hover and pressed are the fill-hover and
@@ -10,7 +11,7 @@ import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 const OVERLAY = 'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))] active:bg-[image:linear-gradient(var(--cs-color-fill-pressed),var(--cs-color-fill-pressed))]';
 const QUIET = 'hover:bg-fill-hover active:bg-fill-pressed';
 
-export const iconButtonVariants = cva(
+export const iconButtonVariants: (props?: ({ tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined; variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'relative inline-grid shrink-0 place-items-center select-none font-ui',
     'transition-control',
@@ -74,7 +75,7 @@ export const iconButtonVariants = cva(
   },
 );
 
-export const iconButtonIconVariants = cva('inline-grid place-items-center [&_svg]:size-full', {
+export const iconButtonIconVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined } & ClassProp) | undefined) => string = cva('inline-grid place-items-center [&_svg]:size-full', {
   variants: {
     size: { xs: 'size-icon-sm', sm: 'size-icon-md', md: 'size-icon-md', lg: 'size-icon-lg' },
     variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
@@ -87,12 +88,12 @@ export const iconButtonIconVariants = cva('inline-grid place-items-center [&_svg
 /** A toggle (pressed or defaultPressed set) in the ghost variant rests on a faint sunken well, so the off state reads as
  *  a two-state control and not as a plain action. Hover still takes
  *  fill-hover (or the tone text), on still inverts (selected), disabled drops the well. */
-export const iconButtonToggleVariants = cva('', {
+export const iconButtonToggleVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined } & ClassProp) | undefined) => string = cva('', {
   variants: { variant: { solid: '', subtle: '', soft: '', outline: '', ghost: 'bg-bg-sunken disabled:bg-transparent' } },
   defaultVariants: { variant: 'ghost' },
 });
 
 /** Radius token (lib/common-props), applied after the button classes so an explicit value wins. No default: unset keeps the size radius. */
-export const iconButtonFrameVariants = cva('', {
+export const iconButtonFrameVariants: (props?: ({ radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined } & ClassProp) | undefined) => string = cva('', {
   variants: { radius: radiusClass },
 });
