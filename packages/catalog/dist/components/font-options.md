@@ -23,7 +23,7 @@
 
 The default value is marked with *.
 
-- `radius`: none, xs, sm, md, lg*, xl, full. Corner radius of the sample stage.
+- `radius`: none, xs, sm, md, lg*, xl. Corner radius of the sample stage.
 
 ## Props of `FontOptions`
 

@@ -29,7 +29,7 @@ The default value is marked with *.
 - `variant`: solid*, soft, outline, ghost. The picker surface. solid (default for the dialog) = the thick floating material with its elevation; outline = surface.base with a border.default inset hairline; soft = neutral.track; ghost = no surface (the default when embedded).
 - `shadow`: none, sm, md, lg*. Elevation: on the solid material it sets the material shadow (glass-shadow), on the other variants the elevation shadow. Default 4 (the dialog); none flattens it.
 - `mixed`: true, false*.
-- `radius`: none, xs, sm, md*, lg, xl, full. Corner radius token of the dialog. Default 2xl.
+- `radius`: none, xs, sm, md*, lg, xl. Corner radius token of the dialog. Default 2xl.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `ColorPicker`

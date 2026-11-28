@@ -3092,7 +3092,7 @@ The default value is marked with *.
 - `initials`: `string`, default `MK`. Initials for the human pin (two letters).
 - `label`: `string`. Accessible name of the pin, rendered as aria-label ("Comment by Mina Kim"). Defaults to "Comment by {authorName}", or "Comment by agent" for an agent pin without a name.
 - `open`: `boolean`. The thread is open: the bubble shows beside the pin. Controlled with onOpenChange; clicking the pin toggles it.
-- `radius`: `'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'`. Corner radius token; 2xl keeps the 14px (toolbar) radius; the tail corner stays xs on the pin, square on the bubble.
+- `radius`: `'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'`. Corner radius token; 2xl keeps the 14px (toolbar) radius; the tail corner stays xs on the pin, square on the bubble.
 - `rect`: `OverlayRect`. Position in px from the canvas host origin ({ left, top }). Convert percentages of the frame width to px in your code. Applied as CSS custom properties. On CanvasCommentBubble: a place relative to the root instead of beside the pin.
 
 ## Events
@@ -4268,7 +4268,7 @@ The default value is marked with *.
 - `variant`: solid*, soft, outline, ghost. The picker surface. solid (default for the dialog) = the thick floating material with its elevation; outline = surface.base with a border.default inset hairline; soft = neutral.track; ghost = no surface (the default when embedded).
 - `shadow`: none, sm, md, lg*. Elevation: on the solid material it sets the material shadow (glass-shadow), on the other variants the elevation shadow. Default 4 (the dialog); none flattens it.
 - `mixed`: true, false*.
-- `radius`: none, xs, sm, md*, lg, xl, full. Corner radius token of the dialog. Default 2xl.
+- `radius`: none, xs, sm, md*, lg, xl. Corner radius token of the dialog. Default 2xl.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `ColorPicker`
@@ -4900,7 +4900,7 @@ Built from [button](button.md), [icon-button](icon-button.md).
 The default value is marked with *.
 
 - `variant`: solid, soft*, outline, ghost. The box emphasis. soft (default) = the sunken neutral.well with the border.subtle hairline; outline = surface.base with a border.default hairline; solid = surface.raised, no edge; ghost = no fill or edge. Disabled is disabled.fill in every variant.
-- `radius`: none, xs, sm, md*, lg, xl, full. Box corner radius token. Default lg.
+- `radius`: none, xs, sm, md*, lg, xl. Box corner radius token. Default lg.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `ConstraintsControl`
@@ -6023,7 +6023,7 @@ More examples: Vertical dock; Capsule. Read them with `caustic show floating-bar
 
 The default value is marked with *.
 
-- `radius`: none, xs, sm, md, lg*, xl, full. Corner radius of the sample stage.
+- `radius`: none, xs, sm, md, lg*, xl. Corner radius of the sample stage.
 
 ## Props of `FontOptions`
 
@@ -6571,7 +6571,7 @@ Used by [channel-slider](channel-slider.md), [color-picker](color-picker.md), [c
 
 The default value is marked with *.
 
-- `radius`: none, xs, sm, md*, lg, xl, full. Corner radius token of the cards. The stack has no frame, so every row and the add row take it. Unset keeps lg.
+- `radius`: none, xs, sm, md*, lg, xl. Corner radius token of the cards. The stack has no frame, so every row and the add row take it. Unset keeps lg.
 - `variant`: solid, subtle, soft*, outline, ghost. Emphasis of the bound selectors. soft: soft 3 fill (default). solid: solid 9 fill, with the on text and glyphs (neutral uses ink). outline: border 6 edge, no fill. ghost: no fill or edge, tone glyphs only.
 - `size`: xs, sm, md*, lg.
 
@@ -6732,7 +6732,7 @@ Used by [command-palette](command-palette.md), [tooltip](tooltip.md).
 The default value is marked with *.
 
 - `indent`: sm, md*, lg. Container prop: the depth step of the nested rows, sm 10px, md 14px (the tree-indent token, default), lg 18px.
-- `radius`: none, xs, sm*, md, lg, xl, full. Corner radius token. The tree is frameless, so the rows take it (hover, selection and drop shapes). Unset keeps md.
+- `radius`: none, xs, sm*, md, lg, xl. Corner radius token. The tree is frameless, so the rows take it (hover, selection and drop shapes). Unset keeps md.
 - `variant`: solid, subtle, soft*, outline, ghost. Emphasis of the drop-inside row. soft = soft 3 fill with a 1px dashed border-strong outline (default); solid = solid 9 fill with the on text; outline = the 1.5px solid edge alone; ghost = tint 2 fill.
 - `size`: xs, sm, md*, lg.
 
@@ -9247,7 +9247,7 @@ The default value is marked with *.
 
 - `variant`: solid*, subtle, soft, outline, ghost. Track and selection: solid = sunken track with a border-subtle edge and the raised thumb (default); subtle = soft plus a 1px tone edge (neutral: border) on the track only (the selection looks the same as in soft, outline and ghost); soft = sunken track without the edge, tone wash selection; outline = transparent track with a border edge and a flat selection; ghost = no track, flat selection.
 - `orientation`: horizontal*, vertical.
-- `radius`: none, xs, sm, md*, lg, xl, full. Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none and full also set the segments.
+- `radius`: none, xs, sm, md*, lg, xl. Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none also sets the segments.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `SegmentedControl`

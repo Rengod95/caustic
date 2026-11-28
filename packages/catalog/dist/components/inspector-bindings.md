@@ -23,7 +23,7 @@
 
 The default value is marked with *.
 
-- `radius`: none, xs, sm, md*, lg, xl, full. Corner radius token of the cards. The stack has no frame, so every row and the add row take it. Unset keeps lg.
+- `radius`: none, xs, sm, md*, lg, xl. Corner radius token of the cards. The stack has no frame, so every row and the add row take it. Unset keeps lg.
 - `variant`: solid, subtle, soft*, outline, ghost. Emphasis of the bound selectors. soft: soft 3 fill (default). solid: solid 9 fill, with the on text and glyphs (neutral uses ink). outline: border 6 edge, no fill. ghost: no fill or edge, tone glyphs only.
 - `size`: xs, sm, md*, lg.
 
