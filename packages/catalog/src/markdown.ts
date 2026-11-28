@@ -64,7 +64,7 @@ export function tokensMd(catalog: Catalog): string {
 
 // ---- components ----
 
-function propLine(name: string, p: CatalogProp): string {
+export function propLine(name: string, p: CatalogProp): string {
   const type = p.values ? p.values.map(v => `'${v}'`).join(' | ') : p.type;
   const dflt = p.default !== undefined ? `, default ${code(fmtDefault(p.default))}` : '';
   const flags = `${p.required ? ', required' : ''}${p.deprecated ? ', deprecated' : ''}`;

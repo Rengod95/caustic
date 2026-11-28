@@ -7,6 +7,9 @@ import { createRequire } from 'node:module';
 import type { Catalog, CatalogComponent, Recipe } from '@caustic/catalog';
 import { closest, parseArgs, str, UsageError, type Parsed } from './args.ts';
 import { find } from './find.ts';
+import { catalogFile, collectInfo, infoLines } from './info.ts';
+import { promptCommand } from './prompt.ts';
+import { valuesCommand } from './values.ts';
 
 class CatalogError extends Error {}
 
@@ -31,6 +34,8 @@ const NEXT = [
   ['caustic find "<need>"', 'route a need to fitting components'],
   ['caustic show <id…> --depth api', 'props, variants, events (full: + example code)'],
   ['caustic roles | recipes | tokens', 'the role taxonomy, screen layouts, token utilities'],
+  ['caustic prompt <id|recipe>', 'a ready prompt that installs and fits a component or a screen'],
+  ['caustic info', 'installed versions, catalog digest, tokens and skill'],
   ['caustic check <files…>', 'check code against the tokens and the component API'],
 ] as const;
 
@@ -43,7 +48,9 @@ usage
   caustic show <id…> [--depth brief|api|full]
   caustic roles [role]
   caustic recipes [id]
-  caustic tokens [group]
+  caustic tokens [group] [--values [--theme light|dark]]   --values: semantic colors with light and dark values
+  caustic prompt <id|recipe> [--no-source]   one prompt that installs and fits a component or a screen
+  caustic info                              installed versions, catalog digest, tokens and skill
   caustic check <files…> [--rules a,b] [--github] [--advisory] [--list-rules]
   caustic init [--dir path] [--force]     install the caustic skill (default .claude/skills/caustic)
 
@@ -417,7 +424,9 @@ const COMMANDS: Record<string, { bools: string[]; values: string[] }> = {
   show: { bools: [], values: ['depth'] },
   roles: { bools: [], values: [] },
   recipes: { bools: [], values: [] },
-  tokens: { bools: [], values: [] },
+  tokens: { bools: ['values'], values: ['theme'] },
+  prompt: { bools: ['no-source'], values: [] },
+  info: { bools: [], values: [] },
   check: { bools: ['github', 'advisory', 'list-rules'], values: ['rules'] },
   init: { bools: ['force'], values: ['dir'] },
   help: { bools: [], values: [] },
@@ -443,7 +452,9 @@ export async function main(argv: string[]): Promise<number> {
       case 'show': show(catalog, p, asJson); return 0;
       case 'roles': rolesCmd(catalog, p, asJson); return 0;
       case 'recipes': recipesCmd(catalog, p, asJson); return 0;
-      case 'tokens': tokensCmd(catalog, p, asJson); return 0;
+      case 'tokens': if (p.flags.values) valuesCommand(catalog, p, asJson); else tokensCmd(catalog, p, asJson); return 0;
+      case 'prompt': promptCommand(catalog, p, asJson); return 0;
+      case 'info': { const info = collectInfo(catalog, catalogFile(), process.cwd()); if (asJson) json(info); else out(infoLines(info)); return 0; }
       case 'check': return await checkCmd(catalog, p, asJson);
     }
     return 0;

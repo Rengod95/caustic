@@ -17,3 +17,5 @@ export function catalogPath(): string {
 export function loadCatalog(path: string = catalogPath()): Catalog {
   return JSON.parse(readFileSync(path, 'utf8')) as Catalog;
 }
+export { promptFor, componentPrompt, recipePrompt, type Prompt, type PromptOptions, type SourceFile } from './prompt.ts';
+export { componentMd, roleMd, recipeMd, guideMd, tokensMd, llmsTxt, llmsFullTxt, markdownFiles, AGENT_HEADER } from './markdown.ts';
