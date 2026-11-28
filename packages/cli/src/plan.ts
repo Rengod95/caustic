@@ -88,7 +88,7 @@ export function planFor(catalog: Catalog, requirement: string): Plan {
     regions,
     extra,
     notes: recipe ? [...recipe.notes] : ['No recipe fits this requirement. Write the regions yourself (placement, purpose, roles), then fill each with the components below.'],
-    install: { npm: 'npm install @caustic/react @caustic/tokens', add: ids.length ? `caustic add ${ids.join(' ')}` : '' },
+    install: { npm: 'npm install @caustic/react @caustic/tokens', add: ids.length ? `caustic add ${ids.join(' ')}` : '', ...(top ? { recipe: `caustic add recipe-${top.id}` } : {}) },
     prompts,
     next,
   };

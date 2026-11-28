@@ -184,7 +184,7 @@ The type and the reader are in `packages/cli/src/registry/item.ts`. An item is o
 | Field | Meaning |
 |---|---|
 | `formatVersion` | `1`. A reader refuses a version it does not know. |
-| `id`, `kind`, `title` | `kind` is `component`, `lib` or `tokens`. |
+| `id`, `kind`, `title` | `kind` is `component`, `lib`, `tokens` or `recipe`. A recipe item (`recipe-<id>`) carries one file, `recipes/<id>.md`, and lists the components of its regions in `registryDependencies`, so `caustic add recipe-<id>` installs the whole set. |
 | `version` | The `@caustic/react` version the item was built from. |
 | `files` | `{ path, content, encoding?, sha256 }`. `path` is relative to the app's Caustic folder, and the relative imports inside the sources follow that layout. `encoding: "base64"` marks binary files (fonts). |
 | `dependencies` | npm packages the files import, name to exact version. |

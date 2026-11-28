@@ -1,0 +1,37 @@
+{
+  "formatVersion": 1,
+  "id": "recipe-agent-session",
+  "kind": "recipe",
+  "title": "Agent session (screen recipe)",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "recipes/agent-session.md",
+      "content": "# Agent session\n\n> A coding or design session with an agent: past sessions, the live transcript and a review pane for what changed.\n\nRecipe id: `agent-session`. Get a prompt for it with `caustic prompt agent-session`.\n\n## Regions\n\n### start\n\nSessions grouped by day, with run status, plus the checkpoints of the session.\n\n- Roles: `navigation.local`, `display.change`, `action.icon`\n- Usually filled by: side-panel, nav-list, timeline, icon-button\n\n### stage\n\nA slim header over the transcript: session title, where it runs, its live status and options.\n\n- Roles: `layout.structure`, `display.status`, `action.icon`\n- Usually filled by: chip, icon-button, menu\n\n### transcript\n\nThe exchange itself: messages, reasoning, tool calls, the plan, diffs and requests for approval.\n\n- Roles: `agent.conversation`, `agent.plan`, `agent.request`, `display.code`\n- Usually filled by: scroll-area, message, thinking, tool-call, activity-tree, agent-request, choice-group, code-diff\n\n### transcript\n\nThe prompt area pinned under the transcript: the composer with context chips.\n\n- Roles: `agent.conversation`\n- Usually filled by: composer, chip\n\n### end\n\nReview of the agent work: preview, revisions, structural changes, policy findings, context use and model.\n\n- Roles: `display.change`, `feedback.findings`, `agent.plan`, `input.pick`\n- Usually filled by: side-panel, timeline, change-detail, policy-findings, context-analytics, combobox, button\n\n## Notes\n\n- Keep the transcript in one centred column (about 42rem) so prose, tool calls and diffs share one reading line.\n- The agent light appears only on agent things: its messages, requests, cursor and its own actions.\n- Questions the agent asks inline use ChoiceGroup layout=\"answer\"; approvals use AgentRequest, not a dialog.\n- Hide the side panels at narrow widths before shrinking the transcript.\n\nStart from this layout and change it to fit the brief. Do not keep a region that the screen does not need.\n",
+      "sha256": "1ff1a0e80ae711afb04c653211e7af43dd85edd2e29f9c53ca82ffd19c9b5342"
+    }
+  ],
+  "dependencies": {},
+  "registryDependencies": [
+    "activity-tree",
+    "agent-request",
+    "button",
+    "change-detail",
+    "chip",
+    "choice-group",
+    "code-diff",
+    "combobox",
+    "composer",
+    "context-analytics",
+    "icon-button",
+    "menu",
+    "message",
+    "nav-list",
+    "policy-findings",
+    "scroll-area",
+    "side-panel",
+    "thinking",
+    "timeline",
+    "tool-call"
+  ]
+}

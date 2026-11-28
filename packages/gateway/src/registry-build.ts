@@ -7,6 +7,7 @@ import { dirname, join, posix, relative } from 'node:path';
 import ts from 'typescript';
 import { FORMAT_VERSION, sha256, type ItemKind, type RegistryFile, type RegistryIndex, type RegistryItem } from '../../cli/src/registry/item.ts';
 import { componentsDir, reactSrc, root, tokensDist } from './paths.ts';
+import { recipeItems } from './registry-recipes.ts';
 
 const outDir = join(root, 'apps/docs/public/registry');
 const reactDir = join(root, 'packages/react');
@@ -136,6 +137,7 @@ function build(): { items: RegistryItem[]; index: RegistryIndex } {
       registryDependencies: [...registryDeps].sort(),
     });
   }
+  items.push(...recipeItems(new Set(items.filter(i => i.kind === 'component').map(i => i.id)), reactPkg.version));
   items.sort((a, b) => a.id.localeCompare(b.id));
   const index: RegistryIndex = {
     formatVersion: FORMAT_VERSION,
