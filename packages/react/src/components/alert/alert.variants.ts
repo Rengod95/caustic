@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { subtleEdgeClass, type Tone } from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
@@ -109,5 +109,3 @@ export const alertBody = '[&_b]:font-semibold';
  * line high so the taller xs button overflows into the padding and never adds height to the row (the text stays centred).
  */
 export const alertDismiss = 'inline-flex h-lh flex-none items-center justify-center self-center';
-
-export type AlertVariantProps = Pick<VariantProps<typeof alertVariants>, 'tone' | 'variant' | 'size'>;

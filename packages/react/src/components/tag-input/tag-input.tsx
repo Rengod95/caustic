@@ -12,7 +12,7 @@ import {
 } from './tag-input.variants.ts';
 
 /** The field sizes of the field family: height 32, 36, 40, 44. */
-export type TagInputSize = 'xs' | 'sm' | 'md' | 'lg';
+type TagInputSize = 'xs' | 'sm' | 'md' | 'lg';
 
 export interface TagInputProps extends Omit<ComponentProps<'input'>, 'value' | 'defaultValue' | 'onChange' | 'size' | 'type'> {
   /** Controlled tags. */

@@ -39,12 +39,12 @@ export type TextPropertiesField = 'weight' | 'size' | 'lineHeight' | 'letterSpac
 export type TextPropertiesFieldFlags = Partial<Record<TextPropertiesField, boolean>>;
 export type TextPropertiesDraftField = 'size' | 'lineHeight' | 'letterSpacing';
 export interface TextPropertiesDraft extends NumberFieldDraft { field: TextPropertiesDraftField }
-export type TextPropertiesChange =
+type TextPropertiesChange =
   | { field: TextPropertiesDraftField; value: number | null }
   | { field: 'weight'; value: string }
   | { field: 'italic'; value: boolean }
   | { field: 'align' | 'valign' | 'resize' | 'case'; value: string };
-export interface TextPropertiesLimit { min?: number | undefined; max?: number | undefined; step?: number | undefined }
+interface TextPropertiesLimit { min?: number | undefined; max?: number | undefined; step?: number | undefined }
 export interface TextPropertiesLabels {
   /** aria-label of the weight select. */
   weight: string;

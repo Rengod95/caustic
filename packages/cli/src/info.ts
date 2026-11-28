@@ -71,7 +71,7 @@ function declared(name: string, cwd: string): string | undefined {
 const sha256 = (data: string | Buffer) => createHash('sha256').update(data).digest('hex');
 
 /** Digest of a folder: every file's relative path and bytes, in path order. */
-export function folderDigest(dir: string): string {
+function folderDigest(dir: string): string {
   const hash = createHash('sha256');
   const walk = (d: string) => {
     for (const name of readdirSync(d).toSorted()) {

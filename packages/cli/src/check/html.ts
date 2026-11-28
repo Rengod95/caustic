@@ -1,7 +1,7 @@
 // A small allowlist of HTML attributes (React spelling) by tag, for props that pass through to a component's root
 // element. Not a full DOM typing: global attributes plus the common ones of the elements Caustic roots render.
 
-export const ALWAYS_ALLOWED: Set<string> = new Set(['key', 'ref', 'className', 'style', 'children', 'id']);
+const ALWAYS_ALLOWED: Set<string> = new Set(['key', 'ref', 'className', 'style', 'children', 'id']);
 
 const GLOBAL = [
   'title', 'role', 'tabIndex', 'hidden', 'dir', 'lang', 'translate', 'draggable', 'spellCheck', 'contentEditable', 'inert',

@@ -4,21 +4,20 @@ import { cpSync, existsSync, readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import type { Catalog, CatalogComponent, CatalogPart, Recipe } from '@caustic/catalog';
+import type { Catalog, CatalogComponent, Recipe } from '@caustic/catalog';
 import { closest, parseArgs, str, UsageError, type Parsed } from './args.ts';
 import { find } from './find.ts';
 import { catalogFile, collectInfo, infoLines } from './info.ts';
 import { promptCommand } from './prompt.ts';
 import { planFor, planLines } from './plan.ts';
 import { run } from './run.ts';
+import { component, DEPTHS, showData, type Depth } from './show.ts';
 import { MCP_RUN, parseClient, writeClient, type ClientResult } from './client.ts';
 import { valuesCommand } from './values.ts';
 import { INIT_FLAGS, REGISTRY_COMMANDS, initProject, registryCommand } from './registry/commands.ts';
 
 class CatalogError extends Error {}
 
-export const DEPTHS = ['brief', 'api', 'full'] as const;
-export type Depth = (typeof DEPTHS)[number];
 
 /** How an author spells each token group in a className. */
 const TOKEN_USE: Record<string, string> = {
@@ -87,7 +86,7 @@ function isCatalog(v: unknown): v is Catalog {
   return typeof v === 'object' && v !== null && 'components' in v && 'roles' in v && Boolean(v.components) && Boolean(v.roles);
 }
 
-export function loadCatalog(): Catalog {
+function loadCatalog(): Catalog {
   let path = process.env.CAUSTIC_CATALOG;
   try {
     path ??= createRequire(import.meta.url).resolve('@caustic/catalog/catalog.json');
@@ -109,16 +108,6 @@ const valueList = (values: string[], dflt?: unknown) => values.map(v => (v === d
 const fmtDefault = (v: unknown) => (typeof v === 'string' ? v : JSON.stringify(v));
 /** Orders `Object.entries` pairs by key in code-unit order, the order `Array#sort()` gives strings. */
 const byKey = ([a]: [string, unknown], [b]: [string, unknown]): number => (a < b ? -1 : a > b ? 1 : 0);
-
-export function component(catalog: Catalog, idOrName: string): CatalogComponent {
-  const byId = catalog.components[idOrName];
-  if (byId) return byId;
-  const lower = idOrName.toLowerCase();
-  const byName = Object.values(catalog.components).find(c => c.name.toLowerCase() === lower || c.exports.some(e => e.toLowerCase() === lower));
-  if (byName) return byName;
-  const ids = Object.keys(catalog.components);
-  throw new UsageError(`unknown component "${idOrName}"; to search by need: ${run(`find "${idOrName}"`)}`, closest(idOrName, [...ids, ...Object.values(catalog.components).map(c => c.name)]).map(n => catalog.components[n]?.id ?? Object.values(catalog.components).find(c => c.name === n)?.id ?? n).filter((v, i, a) => a.indexOf(v) === i));
-}
 
 /** Exact role, or a family prefix ("choice" → choice.*). */
 function roleFilter(catalog: Catalog, role: string): (r: string) => boolean {
@@ -259,19 +248,6 @@ function docs(p: Parsed, asJson: boolean) {
   const text = readFileSync(path, 'utf8');
   if (asJson) json({ name, file, text });
   else process.stdout.write(text);
-}
-
-/** The brief fields that every depth of showData returns; the api and full depths add to them. */
-type ComponentBrief = Pick<CatalogComponent, 'id' | 'name' | 'category' | 'intent' | 'roles' | 'alsoFits' | 'placement' | 'import'> & {
-  parts: Pick<CatalogPart, 'name' | 'slot' | 'el' | 'parent'>[];
-};
-
-export function showData(c: CatalogComponent, depth: Depth): ComponentBrief {
-  const brief = { id: c.id, name: c.name, category: c.category, intent: c.intent, roles: c.roles, alsoFits: c.alsoFits, placement: c.placement, import: c.import, parts: c.parts.map(p => ({ name: p.name, slot: p.slot, el: p.el, ...(p.parent ? { parent: p.parent } : {}) })) };
-  if (depth === 'brief') return brief;
-  const api = { ...brief, exports: c.exports, exportProps: c.exportProps, props: Object.fromEntries(Object.entries(c.props).map(([k, v]) => [k, { type: v.type, ...(v.default !== undefined ? { default: v.default } : {}), required: v.required, ...(v.values ? { values: v.values } : {}), ...(v.deprecated ? { deprecated: true } : {}) }])), variants: Object.fromEntries(Object.entries(c.variants).map(([k, v]) => [k, { values: v.values, default: v.default, owner: v.owner }])), ...(c.sizes ? { sizes: c.sizes } : {}), events: c.events, a11y: { labelRequired: c.a11y.labelRequired }, flags: c.flags };
-  if (depth === 'api') return api;
-  return c;
 }
 
 function showText(c: CatalogComponent, depth: Depth): string[] {

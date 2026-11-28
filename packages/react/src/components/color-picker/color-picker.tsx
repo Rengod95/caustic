@@ -31,8 +31,8 @@ export interface ColorValue { h: number; s: number; v: number; a: number }
 export type PaintType = 'solid' | 'linear' | 'radial' | 'angular' | 'diamond' | 'image';
 export type PickerMode = 'custom' | 'tokens';
 export type ColorPickerField = 'plane' | 'hue' | 'alpha' | 'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV' | 'paintType' | 'mode' | 'eyedropper' | 'swatches';
-export type ColorPickerSection = 'types' | 'plane' | 'hue' | 'alpha' | 'eyedropper' | 'fields' | 'hsv' | 'swatches';
-export type ColorPickerChange =
+type ColorPickerSection = 'types' | 'plane' | 'hue' | 'alpha' | 'eyedropper' | 'fields' | 'hsv' | 'swatches';
+type ColorPickerChange =
   | { field: 'plane'; value: { s: number; v: number } }
   | { field: 'hue' | 'alpha'; value: number }
   | { field: 'hex'; value: string }

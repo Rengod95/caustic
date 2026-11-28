@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { assertShippable } from '../../gateway/src/registry-ext.ts';
+import { assertShippable } from '../src/registry-ext.ts';
 
 void test('shipped extensions pass', () => {
   for (const f of ['a/b.ts', 'c.tsx', 'd.css', 'e.md', 'f.woff2']) assert.doesNotThrow(() => assertShippable(f));

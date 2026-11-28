@@ -19,7 +19,7 @@ const relOf = (file: string): string => relative(root, file).replace(/\\/g, '/')
 // ── Scope data (principles.json) ─────────────────────────────────────────────────────────────
 
 /** A scope flag: true (the whole component) or the cva variants (axis: values) and cva constants (cva: names) it covers. */
-export type Scope = true | Record<string, string[]>;
+type Scope = true | Record<string, string[]>;
 
 export interface Principles {
   tone: { allow: string[] };
@@ -83,7 +83,7 @@ export function loadPrinciples(): Principles {
 }
 
 /** Every component id the allowlists name (principles.json), with the list it appears in. */
-export function principleIds(p: Principles = loadPrinciples()): { id: string; list: string }[] {
+function principleIds(p: Principles = loadPrinciples()): { id: string; list: string }[] {
   const out: { id: string; list: string }[] = [];
   const add = (list: string, ids: string[]) => { for (const id of ids) out.push({ id, list }); };
   add('tone.allow', p.tone.allow); add('shadow.floating', p.shadow.floating); add('shadow.surface', p.shadow.surface);
@@ -103,7 +103,7 @@ const scopeOf = (map: Record<string, Scope>, id: string): Scope | undefined => (
 
 /** One finding of a pure rule. `where` is repo-relative file:line. `blocking: false` makes it a warning. */
 export interface Hit { check: string; where: string; message: string; fix?: string; actual?: string; blocking?: boolean }
-export interface ClassUse { cls: string; where: string }
+interface ClassUse { cls: string; where: string }
 export interface Scan {
   uses: ClassUse[];                                   // class strings in cn(), cva() and className
   hits: Hit[];                                        // dynamic-class, literal-color, inline-style
@@ -112,7 +112,7 @@ export interface Scan {
 }
 
 const callName = (n: ts.Node) => (ts.isCallExpression(n) && ts.isIdentifier(n.expression) ? n.expression.text : null);
-export const pascal = (id: string): string => id.split('-').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join('');
+const pascal = (id: string): string => id.split('-').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join('');
 const sourceFile = (rel: string, text: string) => ts.createSourceFile(rel, text, ts.ScriptTarget.Latest, true, rel.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
 const whereOf = (rel: string, sf: ts.SourceFile, n: ts.Node) => `${rel}:${sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1}`;
 /** The text of a key or a binding name with its quotes removed: 'tone' and tone both read tone. */
@@ -501,7 +501,7 @@ export function principleHits(id: string, rel: string, text: string, p: Principl
 
 /** Motion classes in one class string that move scale, translate or rotate, against the arbitrary transition lists in the
  * same string: a list that names transform but not the property moves nothing (Tailwind 4 writes them as their own properties). */
-export function motionGaps(utils: string[]): { cls: string; kind: 'scale' | 'translate' | 'rotate'; transition: string }[] {
+function motionGaps(utils: string[]): { cls: string; kind: 'scale' | 'translate' | 'rotate'; transition: string }[] {
   const moves = new Map<'scale' | 'translate' | 'rotate', string>();
   for (const u of utils) {
     const kind = /^scale-|^press(-sm)?$/.test(u) ? 'scale' : /^-?translate-|^lift$/.test(u) ? 'translate' : /^-?rotate-/.test(u) ? 'rotate' : undefined;

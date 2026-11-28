@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { radiusClass, sizeNoneClass, type Radius, type Size } from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
@@ -40,8 +40,6 @@ export const canvasSelectionVariants: VariantFn<CanvasSelectionVariantAxes> =
   ],
   defaultVariants: { mode: 'select', variant: 'outline', size: 'md' },
 });
-
-export type CanvasSelectionVariantProps = VariantProps<typeof canvasSelectionVariants>;
 
 type CanvasSelectionHandleVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 

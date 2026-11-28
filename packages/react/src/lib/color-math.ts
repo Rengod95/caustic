@@ -5,7 +5,7 @@ export interface Hsv { h: number; s: number; v: number }
 export const clamp = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
 export const round = (n: number, digits = 2): number => { const m = 10 ** digits; return Math.round(n * m) / m; };
 
-export const isHex = (v: string): boolean => /^[0-9a-fA-F]+$/.test(v) && [3, 4, 6, 8].includes(v.length);
+const isHex = (v: string): boolean => /^[0-9a-fA-F]+$/.test(v) && [3, 4, 6, 8].includes(v.length);
 
 /** Parses 3, 4, 6 or 8 hex digits into rgb (0-255) and alpha (0-100). Returns null when invalid. */
 export function parseHex(hex: string): (Rgb & { a: number }) | null {
@@ -35,7 +35,7 @@ export function rgbToHsv({ r, g, b }: Rgb): Hsv {
   return { h, s: max === 0 ? 0 : d / max, v: max };
 }
 
-export function hsvToRgb({ h, s, v }: Hsv): Rgb {
+function hsvToRgb({ h, s, v }: Hsv): Rgb {
   const c = v * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = v - c;
   const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
   return { r: (r + m) * 255, g: (g + m) * 255, b: (b + m) * 255 };

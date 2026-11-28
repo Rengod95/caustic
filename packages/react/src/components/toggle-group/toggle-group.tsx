@@ -13,7 +13,7 @@ import { cssVars } from '../../lib/css-vars.ts';
 /** The track variants: the 2.0 emphasis values the track draws (subtle is not a track). */
 type ToggleVariant = Exclude<Variant, 'subtle'>;
 /** Control heights of the items: 2.0 sizes without xl. */
-export type ToggleGroupSize = Exclude<Size, 'xl'>;
+type ToggleGroupSize = Exclude<Size, 'xl'>;
 
 const ItemCtx = createContext<{ size?: ToggleGroupSize | undefined; current?: string | string[] | undefined }>({});
 

@@ -7,8 +7,8 @@ import { UsageError } from './args.ts';
 import { find, words } from './find.ts';
 import { run } from './run.ts';
 
-export type PlanComponent = { id: string; name: string; role: string; intent: string; source: 'recipe' | 'find' };
-export type PlanRegion = { placement: string; purpose: string; roles: string[]; components: PlanComponent[] };
+type PlanComponent = { id: string; name: string; role: string; intent: string; source: 'recipe' | 'find' };
+type PlanRegion = { placement: string; purpose: string; roles: string[]; components: PlanComponent[] };
 export type Plan = {
   requirement: string;
   /** The recipe the requirement matched, or null when none was close enough. */

@@ -15,7 +15,7 @@ export interface EasingValue { bezier: Bezier; duration: number }
 export type EasingCurveField = 'bezier' | 'duration';
 export type EasingCurveFieldFlags = Partial<Record<EasingCurveField, boolean>>;
 export interface EasingCurveDraft extends NumberFieldDraft { field: 'duration' }
-export type EasingCurveChange = { field: 'bezier'; value: Bezier } | { field: 'duration'; value: number };
+type EasingCurveChange = { field: 'bezier'; value: Bezier } | { field: 'duration'; value: number };
 export interface EasingCurveLabels {
   graph: string;
   handle1: string;

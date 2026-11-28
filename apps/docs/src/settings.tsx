@@ -5,7 +5,7 @@ import { SegmentedControl, SegmentedControlItem, Switch } from '@caustic/react';
 // component (and the foundation pages) reacts through tokens, never through props.
 export type Theme = 'light' | 'dark';
 export function isTheme(v: unknown): v is Theme { return v === 'light' || v === 'dark'; }
-export interface Settings { theme: Theme; compact: boolean }
+interface Settings { theme: Theme; compact: boolean }
 interface Ctx extends Settings { set: (patch: Partial<Settings>) => void }
 
 const KEY = 'caustic-docs-settings';

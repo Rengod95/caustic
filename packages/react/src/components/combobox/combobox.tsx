@@ -48,7 +48,7 @@ export interface ComboboxOptionState { selected: boolean; highlighted: boolean; 
 export function ComboboxOption(_props: ComboboxOptionProps): null { return null; }
 
 /** Face of the field, the shared field-family set of Input and Select: outline, solid, subtle, soft or ghost. */
-export type ComboboxVariant = Variant;
+type ComboboxVariant = Variant;
 
 /**
  * The field the user sees takes variant, size and radius, and looks exactly like Input and Select: the search Input

@@ -40,14 +40,14 @@ export type AutoLayoutField = 'flow' | 'align' | 'gap' | 'columnGap' | 'rowGap' 
 export type AutoLayoutFieldFlags = Partial<Record<AutoLayoutField, boolean>>;
 export type AutoLayoutDraftField = 'gap' | 'columnGap' | 'rowGap' | 'paddingTop' | 'paddingRight' | 'paddingBottom' | 'paddingLeft';
 export interface AutoLayoutDraft extends NumberFieldDraft { field: AutoLayoutDraftField }
-export type AutoLayoutChange =
+type AutoLayoutChange =
   | { field: 'gap' | 'columnGap' | 'rowGap'; value: number }
   | { field: 'paddingTop' | 'paddingRight' | 'paddingBottom' | 'paddingLeft'; value: number; sides: (keyof Padding)[] }
   | { field: 'flow' | 'align' | 'distribution' | 'paddingMode'; value: string }
   | { field: 'wrap' | 'clip'; value: boolean }
   /** unit is a marker that only exposes the literal union to the type check; it is never set. */
   | { field: 'tracks'; value: { size: number | null; unit: 'fr' | 'px' | 'auto' }[]; unit?: 'fr' | 'px' | 'auto' };
-export interface AutoLayoutLimit { min?: number | undefined; max?: number | undefined; step?: number | undefined }
+interface AutoLayoutLimit { min?: number | undefined; max?: number | undefined; step?: number | undefined }
 export interface AutoLayoutLabels {
   flowGroup: string;
   flow: Record<LayoutFlow, string>;

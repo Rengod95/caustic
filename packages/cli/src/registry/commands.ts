@@ -168,7 +168,7 @@ function cssStep(ctx: Context, lines: string[]) {
 
 type AddResult = { added: string[]; unchanged: string[]; skipped: string[]; conflicts: string[]; items: string[] };
 
-export async function addCommand(p: Parsed): Promise<number> {
+async function addCommand(p: Parsed): Promise<number> {
   const ctx = context(p);
   if (!p.positionals.length) throw new UsageError(`usage: ${run('add <id…> [--force] [--install] [--registry location]')}; ids come from \`${run('list')}\``);
   const force = Boolean(p.flags.force);
@@ -252,7 +252,7 @@ async function mapSequentially<T, R>(values: readonly T[], fn: (value: T) => Pro
   return results;
 }
 
-export async function diffCommand(p: Parsed): Promise<number> {
+async function diffCommand(p: Parsed): Promise<number> {
   const ctx = context(p);
   const lines: string[] = [];
   const report: { id: string; path: string; state: FileState }[] = [];
@@ -278,7 +278,7 @@ export async function diffCommand(p: Parsed): Promise<number> {
 
 type UpdateResult = { updated: string[]; kept: string[]; refused: string[]; added: string[] };
 
-export async function updateCommand(p: Parsed): Promise<number> {
+async function updateCommand(p: Parsed): Promise<number> {
   const ctx = context(p);
   const force = Boolean(p.flags.force);
   const dry = Boolean(p.flags['dry-run']);

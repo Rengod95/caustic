@@ -9,10 +9,10 @@ import { UsageError } from './args.ts';
 import { unifiedDiff } from './registry/rewrite.ts';
 import { run } from './run.ts';
 
-export const CLIENTS = ['claude', 'agents', 'cursor'] as const;
+const CLIENTS = ['claude', 'agents', 'cursor'] as const;
 export type Client = (typeof CLIENTS)[number];
 
-export const BEGIN = '<!-- caustic:begin (managed by `caustic init --client`; edit outside this block only) -->';
+const BEGIN = '<!-- caustic:begin (managed by `caustic init --client`; edit outside this block only) -->';
 export const END = '<!-- caustic:end -->';
 
 const FILES: Record<Client, string> = { claude: 'CLAUDE.md', agents: 'AGENTS.md', cursor: '.cursor/rules/caustic.mdc' };

@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { radiusClass, shadowClass, subtleEdgeClass, type Radius, type Shadow } from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
@@ -81,5 +81,3 @@ export const sidePanelFooterVariants: VariantFn<SidePanelFooterVariantAxes> = cv
   },
   defaultVariants: { dividers: true, size: 'md' },
 });
-
-export type SidePanelVariantProps = VariantProps<typeof sidePanelVariants>;

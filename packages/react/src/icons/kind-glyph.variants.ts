@@ -18,5 +18,5 @@ export const kindGlyphVariants: VariantFn<KindGlyphVariantAxes> = cva('inline-bl
   defaultVariants: { size: 'xs' },
 });
 
-export type KindGlyphVariantProps = VariantProps<typeof kindGlyphVariants>;
+type KindGlyphVariantProps = VariantProps<typeof kindGlyphVariants>;
 export type KindGlyphSize = NonNullable<KindGlyphVariantProps['size']>;

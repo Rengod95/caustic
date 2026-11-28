@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { blockRadiusClass, subtleEdgeClass, type BlockRadius, type Variant } from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
@@ -119,5 +119,3 @@ export const segmentedThumbVariants: VariantFn<SegmentedThumbVariantAxes> = cva(
     },
   },
 );
-
-export type SegmentedControlVariantProps = VariantProps<typeof segmentedControlVariants>;

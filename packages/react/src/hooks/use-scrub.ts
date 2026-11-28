@@ -18,7 +18,7 @@ export interface ScrubOptions {
 }
 
 /** The pointer handlers to spread on the element that scrubs. */
-export interface ScrubHandlers {
+interface ScrubHandlers {
   onPointerDown: (e: PointerEvent<HTMLElement>) => void;
   onPointerMove: (e: PointerEvent<HTMLElement>) => void;
   onPointerUp: (e: PointerEvent<HTMLElement>) => void;

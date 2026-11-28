@@ -32,8 +32,8 @@ export interface PaintWellLabels {
 }
 
 export type PaintWellField = 'hex' | 'alpha' | 'well' | 'detach';
-export type PaintWellChange = { field: 'hex'; value: string } | { field: 'alpha'; value: number };
-export interface PaintWellLimit { min?: number | undefined; max?: number | undefined; step?: number | undefined }
+type PaintWellChange = { field: 'hex'; value: string } | { field: 'alpha'; value: number };
+interface PaintWellLimit { min?: number | undefined; max?: number | undefined; step?: number | undefined }
 
 /** What the owner is told about the text of the hex or alpha field. */
 export interface PaintWellDraft {

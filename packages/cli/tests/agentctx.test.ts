@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { promptFor } from '../../catalog/src/prompt.ts';
+import { promptFor } from '@caustic/catalog';
 import { causticBlock } from '../src/client.ts';
 import { planFor, planLines } from '../src/plan.ts';
 import { testCatalog } from './check/cli.ts';

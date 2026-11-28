@@ -397,5 +397,4 @@ export const listAddVariants: VariantFn<ListAddVariantAxes> = cva(
   },
 );
 
-export type ListVariantProps = VariantProps<typeof listRowVariants>;
 export type ListTint = NonNullable<VariantProps<typeof listTileVariants>['tint']>;

@@ -11,9 +11,9 @@ import {
   dialogBodyVariants, dialogDescriptionVariants, dialogFooterVariants, dialogHeaderVariants, dialogTitleVariants, dialogVariants, type EdgePad,
 } from './dialog.variants.ts';
 
-export type DialogPlacement = 'center' | 'right' | 'left' | 'bottom';
+type DialogPlacement = 'center' | 'right' | 'left' | 'bottom';
 /** Inset step. Dialog compact frame: sm 10, md 12 (default), lg 16. Dialog sectioned frame: sm 12, md 16 (default), lg 20. Sheet: sm 12, md 16, lg 20 (unset follows size). */
-export type DialogPadding = 'sm' | 'md' | 'lg';
+type DialogPadding = 'sm' | 'md' | 'lg';
 const edgePadStep: Record<DialogPadding, EdgePad> = { sm: '12', md: '16', lg: '20' };
 const compactPadStep: Record<DialogPadding, EdgePad> = { sm: '10', md: '12', lg: '16' };
 const sizePad: Record<DialogSize, EdgePad> = { xs: '10', sm: '12', md: '14', lg: '16' };

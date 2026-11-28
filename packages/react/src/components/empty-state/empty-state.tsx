@@ -17,7 +17,7 @@ export interface EmptyStateAction extends Omit<ButtonProps, 'children' | 'iconSt
 export type EmptyStateActions = [EmptyStateAction] | [EmptyStateAction, EmptyStateAction] | [EmptyStateAction, EmptyStateAction, EmptyStateAction];
 
 /** Empty state has no xl step: the region takes the four control-family sizes. */
-export type EmptyStateSize = Exclude<Size, 'xl'>;
+type EmptyStateSize = Exclude<Size, 'xl'>;
 /** What sits above the title: the icon glyph (with `icon`), or any node drawn in the media row. */
 export type EmptyStateMark = 'icon';
 /** Outline of the region: plain (default, none) or dashed. */

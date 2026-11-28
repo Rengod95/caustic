@@ -35,7 +35,7 @@ export interface ColorTileProps extends Omit<ComponentProps<'div'>, 'children' |
 const channel = (v: number) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
 
 /** Light or dark text for a hex background: the one with the higher contrast ratio. Other CSS colors fall back to light. */
-export function onColorFor(color: string): string {
+function onColorFor(color: string): string {
   const rgb = color.startsWith('#') ? parseHex(color.slice(1)) : null;
   if (!rgb) return '#fff';
   const lum = 0.2126 * channel(rgb.r) + 0.7152 * channel(rgb.g) + 0.0722 * channel(rgb.b);

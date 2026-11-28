@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { blockRadiusClass, shadowFlatClass, type BlockRadius, type Shadow } from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
@@ -104,5 +104,3 @@ export const stackRowActionsVariants: VariantFn<StackRowActionsVariantAxes> = cv
   },
   defaultVariants: { actions: 'hover', pinned: false },
 });
-
-export type StackRowVariantProps = VariantProps<typeof stackRowVariants>;

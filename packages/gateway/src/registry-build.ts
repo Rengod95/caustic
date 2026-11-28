@@ -5,7 +5,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix, relative } from 'node:path';
 import ts from 'typescript';
-import { FORMAT_VERSION, sha256, type ItemKind, type RegistryFile, type RegistryIndex, type RegistryItem } from '../../cli/src/registry/item.ts';
+import { FORMAT_VERSION, sha256, type ItemKind, type RegistryFile, type RegistryIndex, type RegistryItem } from '@caustic/cli/registry-item';
 import { componentsDir, reactSrc, root, tokensDist } from './paths.ts';
 import { assertShippable } from './registry-ext.ts';
 import { recipeItems } from './registry-recipes.ts';

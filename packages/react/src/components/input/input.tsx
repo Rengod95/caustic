@@ -6,7 +6,7 @@ import { inputAddonVariants, inputPrefixVariants, inputSuffixClass, inputVariant
 import { IconEmphasisProvider } from '../../icons/index.ts';
 
 /** Field emphasis (2.0): outline (default), solid (raised face with the edge), subtle (soft with a 1px edge), soft, or ghost (no face until hover). Inside a Field the Field's variant is the default. */
-export type InputVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
+type InputVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
 
 export interface InputProps extends Omit<ComponentProps<'input'>, 'size' | 'prefix' | 'value'> {
   /** The text. null is a mixed or empty value: the field is blank and shows its placeholder. */

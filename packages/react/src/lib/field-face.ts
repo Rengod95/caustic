@@ -9,7 +9,7 @@ const EDGE = 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]';
 const EDGE_FOCUS = 'focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]';
 
 /** The edge ring of an outline or solid field: the resting edge, and the same edge plus the focus ring while focused. */
-export const fieldEdgeClass: string = `${EDGE} ${EDGE_FOCUS}`;
+const fieldEdgeClass: string = `${EDGE} ${EDGE_FOCUS}`;
 
 /** Faces by emphasis. outline = surface and border edge, solid = raised surface and border edge, soft = muted fill,
  *  subtle = soft plus a 1px inside edge, ghost = no face or edge. */

@@ -59,5 +59,5 @@ export const kbdVariants: VariantFn<KbdVariantAxes> = cva('inline-flex items-cen
   defaultVariants: { tone: 'neutral', variant: 'outline', size: 'xs', radius: 'sm' },
 });
 
-export type KbdVariantProps = VariantProps<typeof kbdVariants>;
+type KbdVariantProps = VariantProps<typeof kbdVariants>;
 export type KbdSize = NonNullable<KbdVariantProps['size']>;

@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { radiusClass, subtleEdgeClass, type Radius } from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
@@ -109,5 +109,3 @@ export const tableCellVariants: VariantFn<TableCellVariantAxes> = cva('align-mid
   },
   defaultVariants: { size: 'md' },
 });
-
-export type TableVariantProps = VariantProps<typeof tableVariants>;

@@ -14,10 +14,10 @@ export interface CornerValues { tl: number; tr: number; bl: number; br: number }
 export interface CornerRadiusValue { radius: number; smoothing: number; corners: CornerValues }
 export type CornerRadiusField = 'radius' | 'smoothing' | 'independent' | 'tl' | 'tr' | 'bl' | 'br';
 export type CornerRadiusFieldFlags = Partial<Record<CornerRadiusField, boolean>>;
-export type CornerRadiusDraftField = 'radius' | 'smoothing' | 'tl' | 'tr' | 'bl' | 'br';
+type CornerRadiusDraftField = 'radius' | 'smoothing' | 'tl' | 'tr' | 'bl' | 'br';
 export interface CornerRadiusDraft extends NumberFieldDraft { field: CornerRadiusDraftField }
-export type CornerRadiusChange = { field: CornerRadiusDraftField; value: number } | { field: 'independent'; value: boolean };
-export interface CornerRadiusLimit { min?: number | undefined; max?: number | undefined; step?: number | undefined }
+type CornerRadiusChange = { field: CornerRadiusDraftField; value: number } | { field: 'independent'; value: boolean };
+interface CornerRadiusLimit { min?: number | undefined; max?: number | undefined; step?: number | undefined }
 export interface CornerRadiusLabels {
   radius: string;
   smoothing: string;

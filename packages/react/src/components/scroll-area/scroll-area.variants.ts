@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
 type ScrollAreaVariantAxes = { scrollbar?: 'hover' | 'always' };
@@ -76,5 +76,3 @@ export const scrollAreaContentVariants: VariantFn<ScrollAreaContentVariantAxes> 
   },
   defaultVariants: { orientation: 'vertical' },
 });
-
-export type ScrollAreaVariantProps = VariantProps<typeof scrollAreaVariants>;

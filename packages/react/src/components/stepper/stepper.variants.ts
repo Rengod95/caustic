@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
 type StepperVariantAxes = {
@@ -204,5 +204,3 @@ export const stepperCountClass = 'font-normal tabular-nums text-text-tertiary';
 
 /** A pressable step (onStepClick): the head (mark and name) as a button. */
 export const stepperPressClass = 'press cursor-pointer';
-
-export type StepperVariantProps = VariantProps<typeof stepperVariants>;

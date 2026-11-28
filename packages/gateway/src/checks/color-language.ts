@@ -70,7 +70,7 @@ const RAMP_RE = /^(?:(?:neutral|accent|success|warning|danger|info|agent(?:-\d)?
 /** Legacy name → the slot that replaces it (§3 old → new). Same-name aliases (danger-soft, accent-tint…) are slots, not legacy.
  *  Only names the token build no longer defines belong here: fill-hover, fill-pressed, fill-selected and text-disabled are the
  *  current interaction and text tokens (FOUNDATION colour list; theme.css --color-*), so they are not legacy. */
-export const LEGACY: Record<string, string> = {
+const LEGACY: Record<string, string> = {
   'accent-fill': 'accent-solid', 'accent-fill-hover': 'accent-solid-hover', 'accent-hover': 'accent-solid-hover',
   'accent-glow': 'agent-glow (agent family)', 'ink-hover': 'ink-solid-hover',
   'diff-add': 'diff-add-bg', 'diff-remove': 'diff-remove-bg',
@@ -78,11 +78,11 @@ export const LEGACY: Record<string, string> = {
   'spectrum-1': 'agent-stop-1', 'spectrum-2': 'agent-stop-2', 'spectrum-3': 'agent-stop-3',
 };
 const COLOR_PROP = /^-?(bg|text|border(?:-[xytrblse])?|ring(?:-offset)?|outline|fill|stroke|from|via|to|decoration|accent|caret|divide|placeholder|shadow|inset-shadow|inset-ring)-(.+)$/;
-export const LITERAL_COLOR: RegExp = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb|color-mix)\(/;
+const LITERAL_COLOR: RegExp = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb|color-mix)\(/;
 
 let themeColors: Set<string> | null = null;
 /** Colour names theme.css exposes as Tailwind colours (--color-*). */
-export function knownColors(): Set<string> {
+function knownColors(): Set<string> {
   if (themeColors) return themeColors;
   themeColors = new Set();
   const f = join(tokensDist, 'theme.css');
@@ -93,7 +93,7 @@ const isColorName = (n: string, known: Set<string>) => n === 'transparent' || kn
 
 interface Ref { name: string; raw: string }
 /** Colour references in one utility: theme colour classes (bg-danger-wash) and token variables (var(--cs-color-x), (--cs-x)). */
-export function colorRefs(util: string, known: Set<string>): Ref[] {
+function colorRefs(util: string, known: Set<string>): Ref[] {
   const out: Ref[] = [];
   for (const m of util.matchAll(/--(?:cs-color-|cs-|color-)([a-z0-9-]+)/g)) out.push({ name: group(m, 1), raw: m[0] });
   const p = util.match(COLOR_PROP);
@@ -102,7 +102,7 @@ export function colorRefs(util: string, known: Set<string>): Ref[] {
 }
 
 // ── Class parsing ──────────────────────────────────────────────────────────────────────────
-export function splitClass(cls: string): { variants: string[]; util: string } {
+function splitClass(cls: string): { variants: string[]; util: string } {
   const parts: string[] = []; let depth = 0, cur = '';
   for (const ch of cls) {
     if (ch === '[' || ch === '(') depth++;
@@ -401,7 +401,7 @@ const num = (s: string) => s.endsWith('%') ? parseFloat(s) / 100 : parseFloat(s)
 const toGamma = (x: number) => x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055;
 const toLinear = (x: number) => x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
 const toChannel = (x: number) => toGamma(Math.min(1, Math.max(0, x)));
-export function parseColor(v: string): RGBA | null {
+function parseColor(v: string): RGBA | null {
   const s = v.trim();
   const ok = s.match(/^oklch\(\s*([\d.]+%?)\s+([\d.]+%?)\s+([\d.]+)(?:deg)?\s*(?:\/\s*([\d.]+%?))?\s*\)$/);
   if (ok) {
@@ -428,7 +428,7 @@ const over = (fg: RGBA, bg: RGBA): RGBA => {
   return [fg[0] * alpha + bg[0] * (1 - alpha), fg[1] * alpha + bg[1] * (1 - alpha), fg[2] * alpha + bg[2] * (1 - alpha), 1];
 };
 const lum = (c: RGBA) => 0.2126 * toLinear(c[0]) + 0.7152 * toLinear(c[1]) + 0.0722 * toLinear(c[2]);
-export const contrast = (a: RGBA, b: RGBA): number => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+const contrast = (a: RGBA, b: RGBA): number => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 
 const CONTRAST_TONES = ['accent', 'neutral', 'success', 'warning', 'danger', 'info', 'agent'];
 /** CL7 over a token stylesheet (dist/caustic.css): light = :root, dark = :root[data-theme="dark"] over light. */

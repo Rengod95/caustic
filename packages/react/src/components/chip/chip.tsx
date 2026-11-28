@@ -11,10 +11,10 @@ import {
 } from './chip.variants.ts';
 
 /** The emphasis: solid, subtle, soft, outline and ghost are the common values; dashed (add-new) and surface (token form) are the chip's own. */
-export type ChipVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'dashed' | 'surface';
+type ChipVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'dashed' | 'surface';
 
 /** Height: xs 20px, sm 24px. */
-export type ChipSize = 'xs' | 'sm' | 'md' | 'lg';
+type ChipSize = 'xs' | 'sm' | 'md' | 'lg';
 
 export interface ChipProps extends Omit<ComponentProps<'button'>, 'children' | 'onToggle'> {
   /** Emphasis: soft (default), solid (ink), subtle (soft with a 1px tone edge), outline, ghost, dashed (add-new) or surface (token form). */

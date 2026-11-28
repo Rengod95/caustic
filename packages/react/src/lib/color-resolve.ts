@@ -1,4 +1,4 @@
-import { rgbToHex, type Rgb } from './color-math.ts';
+import { type Rgb } from './color-math.ts';
 
 /**
  * Resolves any CSS color (hex, oklch, a var(--cs-...) token color) to rgb in the browser.
@@ -23,8 +23,3 @@ export function resolveCssColor(css: string, scope: Element | null): (Rgb & { a:
   const [r = 0, g = 0, b = 0, a = 255] = ctx.getImageData(0, 0, 1, 1).data;
   return { r, g, b, a: Math.round((a / 255) * 100) };
 }
-
-export const resolveCssHex = (css: string, scope: Element | null): string | null => {
-  const rgb = resolveCssColor(css, scope);
-  return rgb ? rgbToHex(rgb) : null;
-};

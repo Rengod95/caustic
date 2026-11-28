@@ -17,7 +17,7 @@ import {
 export type { AgentRequestKind, AgentRequestStatus };
 
 /** The sizes of the request: its padding, type and action buttons. */
-export type AgentRequestSize = Exclude<Size, 'xl'>;
+type AgentRequestSize = Exclude<Size, 'xl'>;
 
 /** One outcome button. primary = the confirming action (ink); secondary = the quiet alternative; danger = the refusal. */
 export interface AgentRequestAction {

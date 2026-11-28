@@ -1156,7 +1156,11 @@ const generatedDirs = ['components', 'roles', 'recipes'];
 const onDisk = (dir: string): string[] => (existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.md')).map(f => `${relative(distDir, dir)}/${f}`) : []);
 const leftover = generatedDirs.flatMap(d => onDisk(join(distDir, d))).filter(f => !outputs.has(f));
 const stale = [...outputs].filter(([f, text]) => !existsSync(join(distDir, f)) || readFileSync(join(distDir, f), 'utf8') !== text).map(([f]) => f);
-const staleLabel = [...stale.map(f => rel(join(distDir, f))), ...leftover.map(f => `${rel(join(distDir, f))} (no longer generated)`)];
+// DESIGN.md is also kept at the repository root, where design tools and agents look for it.
+const rootDesign = join(root, 'DESIGN.md');
+const designText = outputs.get('DESIGN.md') ?? '';
+const rootDesignStale = !existsSync(rootDesign) || readFileSync(rootDesign, 'utf8') !== designText;
+const staleLabel = [...stale.map(f => rel(join(distDir, f))), ...(rootDesignStale ? [rel(rootDesign)] : []), ...leftover.map(f => `${rel(join(distDir, f))} (no longer generated)`)];
 
 const report = (label: string, items: string[]) => {
   if (items.length) console.error(`${label} (${items.length}):\n${items.slice(0, 40).map(i => `  - ${i}`).join('\n')}${items.length > 40 ? `\n  ... and ${items.length - 40} more` : ''}`);
@@ -1173,9 +1177,10 @@ if (checkMode) {
   process.exit(failed ? 1 : 0);
 }
 for (const f of leftover) rmSync(join(distDir, f));
+if (rootDesignStale) writeFileSync(rootDesign, designText);
 for (const f of stale) {
   mkdirSync(dirname(join(distDir, f)), { recursive: true });
   writeFileSync(join(distDir, f), outputs.get(f) ?? '');
 }
-console.error(`catalog: ${count} components, ${Object.keys(catalog.recipes).length} recipes, ${outputs.size} files${stale.length ? `; wrote ${stale.length}` : '; up to date'}${leftover.length ? `; removed ${leftover.length}` : ''}`);
+console.error(`catalog: ${count} components, ${Object.keys(catalog.recipes).length} recipes, ${outputs.size} files${stale.length || rootDesignStale ? `; wrote ${stale.length + (rootDesignStale ? 1 : 0)}` : '; up to date'}${leftover.length ? `; removed ${leftover.length}` : ''}`);
 process.exit(problems.invalid.length + problems.orphan.length ? 1 : 0);

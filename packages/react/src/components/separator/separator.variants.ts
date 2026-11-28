@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { sizeNoneClass, type Size } from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
@@ -73,5 +73,3 @@ export const separatorLineVariants: VariantFn<SeparatorLineVariantAxes> = cva('f
 /** The label reads as a section heading (owner 2026-10-28, proposal A): uppercase with the caption tracking, like a
  *  SectionHeader eyebrow; the size keeps its type step and the root's text.tertiary. */
 export const separatorLabelVariants: StaticVariantFn = cva('uppercase tracking-[var(--cs-text-caption-tracking)]');
-
-export type SeparatorVariantProps = VariantProps<typeof separatorVariants>;

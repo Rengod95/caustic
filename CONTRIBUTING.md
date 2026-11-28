@@ -106,6 +106,10 @@ pnpm check           # G0 foundation, G2 static source rules, then the unit test
 pnpm check:static    # G0 and G2 only (all components, or ids: pnpm check:static button chip)
 pnpm check:selftest  # the rules themselves, on synthetic snippets
 pnpm test            # unit tests only
+pnpm lint:strict     # oxlint, any warning fails
+pnpm fmt:check       # oxfmt
+pnpm knip            # unused files, exports and dependencies
+pnpm depcruise       # package boundaries and import cycles
 ```
 
 | Check | What it does |

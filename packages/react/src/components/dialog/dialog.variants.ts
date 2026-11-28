@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { radiusClass, shadowClass, type Radius, type Shadow } from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
@@ -55,7 +55,6 @@ export const dialogVariants: VariantFn<DialogVariantAxes> = cva(
     defaultVariants: { placement: 'center', frame: 'compact', size: 'md', shadow: 'lg' },
   },
 );
-export type DialogVariantProps = VariantProps<typeof dialogVariants>;
 
 /**
  * Header band of the sectioned frame. Centre: 18px inset, items start (icon tile, heading, close); a hairline only with

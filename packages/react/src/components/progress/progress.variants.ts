@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { subtleEdgeClass, type Tone, type Variant } from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
@@ -103,5 +103,3 @@ export const progressRingIndicator: VariantFn<ProgressRingIndicatorVariantAxes> 
     tone: { neutral: 'border-surface-inverse', success: 'border-success-solid', warning: 'border-warning-solid', danger: 'border-danger-solid', info: 'border-info-solid' },
   },
 });
-
-export type ProgressVariantProps = VariantProps<typeof progressVariants>;

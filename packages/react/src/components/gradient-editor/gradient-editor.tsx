@@ -30,16 +30,16 @@ export { GradientEditorStrip, type GradientEditorStripProps, type GradientStop }
 
 export type { GradientValue, GradientType, GradientPoint, GradientStopData };
 /** Diamond is painted like radial in the preview. */
-export type GradientEditorType = GradientType | 'diamond';
-export interface GradientEditorValue extends Omit<GradientValue, 'type'> { type: GradientEditorType }
-export type GradientChange =
+type GradientEditorType = GradientType | 'diamond';
+interface GradientEditorValue extends Omit<GradientValue, 'type'> { type: GradientEditorType }
+type GradientChange =
   | { field: 'angle' | 'startX' | 'startY' | 'endX' | 'endY'; value: number }
   | { field: 'stopPosition'; index: number; value: number }
   | { field: 'stopColor'; index: number; value: string }
   | { field: 'type'; value: GradientEditorType }
   | { field: 'start' | 'end'; value: GradientPoint }
   | { field: 'stops'; value: GradientStopData[] };
-export interface GradientEditorLimit { min?: number | undefined; max?: number | undefined; step?: number | undefined }
+interface GradientEditorLimit { min?: number | undefined; max?: number | undefined; step?: number | undefined }
 
 export type GradientEditorField = 'type' | 'start' | 'end' | 'angle' | 'stopPosition' | 'stopColor' | 'stops' | 'startX' | 'startY' | 'endX' | 'endY';
 export type GradientEditorFieldFlags = Partial<Record<GradientEditorField, boolean>>;
