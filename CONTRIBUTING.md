@@ -149,8 +149,7 @@ After changing the gateway, run `pnpm gate:selftest`. It applies known-bad mutat
 
 Agents that build with Caustic route through the catalog (`@caustic/catalog`), not through the specs. When you add a
 component or change what it is for, update `packages/catalog/src/entries/<id>.ts` and run `pnpm catalog`
-(`pnpm catalog:check` fails when `dist/` is stale or an entry is missing or invalid). The plan is
-[PLAN-agent-catalog.md](PLAN-agent-catalog.md).
+(`pnpm catalog:check` fails when `dist/` is stale or an entry is missing or invalid).
 
 - **Write** only what the code cannot say: `intent` (one consumer sentence), `roles` (1–2 from `roles.ts`),
   `alsoFits`, `placement`, `keywords`, `pairs`, `consider` (`{ id, when }`), at most three `guidance` notes, and an
