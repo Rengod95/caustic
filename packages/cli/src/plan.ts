@@ -5,6 +5,7 @@
 import type { Catalog, CatalogComponent } from '@caustic/catalog';
 import { UsageError } from './args.ts';
 import { find, words } from './find.ts';
+import { run } from './run.ts';
 
 export type PlanComponent = { id: string; name: string; role: string; intent: string; source: 'recipe' | 'find' };
 export type PlanRegion = { placement: string; purpose: string; roles: string[]; components: PlanComponent[] };
@@ -58,7 +59,7 @@ const entry = (c: CatalogComponent, role: string, source: PlanComponent['source'
 
 export function planFor(catalog: Catalog, requirement: string): Plan {
   const requirementText = requirement.trim();
-  if (!requirementText) throw new UsageError('plan needs a requirement in words: caustic plan "a settings screen with sections and a save bar"');
+  if (!requirementText) throw new UsageError(`plan needs a requirement in words: ${run('plan "a settings screen with sections and a save bar"')}`);
   const ranked = scoreRecipes(catalog, requirementText);
   const top = ranked[0] && ranked[0].score >= MIN_RECIPE_SCORE ? ranked[0] : undefined;
   const recipe = top ? catalog.recipes[top.id] : undefined;
@@ -77,11 +78,11 @@ export function planFor(catalog: Catalog, requirement: string): Plan {
     .flatMap(r => { const c = catalog.components[r.id]; return c ? [entry(c, c.roles[0] ?? '-', 'find')] : []; });
 
   const ids = [...new Set([...regions.flatMap(g => g.components.map(c => c.id)), ...extra.map(c => c.id)])];
-  const prompts = [...(top ? [`caustic prompt ${top.id}`] : []), ...ids.slice(0, MAX_PROMPTS).map(id => `caustic prompt ${id}`)];
+  const prompts = [...(top ? [run(`prompt ${top.id}`)] : []), ...ids.slice(0, MAX_PROMPTS).map(id => run(`prompt ${id}`))];
   // A show line needs at least one component id; a recipe with none chosen gets no such line.
   const next = top
-    ? [`caustic recipes ${top.id}`, ...(ids.length ? [`caustic show ${ids.slice(0, 4).join(' ')} --depth api`] : []), 'caustic check <files>']
-    : ['caustic roles', `caustic find "${requirementText}"`, 'caustic check <files>'];
+    ? [run(`recipes ${top.id}`), ...(ids.length ? [run(`show ${ids.slice(0, 4).join(' ')} --depth api`)] : []), run('check <files>')]
+    : [run('roles'), run(`find "${requirementText}"`), run('check <files>')];
   return {
     requirement: requirementText,
     recipe: top ? { id: top.id, title: top.title, intent: top.intent, score: top.score } : null,
@@ -89,7 +90,7 @@ export function planFor(catalog: Catalog, requirement: string): Plan {
     regions,
     extra,
     notes: recipe ? [...recipe.notes] : ['No recipe fits this requirement. Write the regions yourself (placement, purpose, roles), then fill each with the components below.'],
-    install: { npm: 'npm install @caustic/react @caustic/tokens', add: ids.length ? `caustic add ${ids.join(' ')}` : '', ...(top ? { recipe: `caustic add recipe-${top.id}` } : {}) },
+    install: { npm: 'npm install @caustic/react @caustic/tokens', add: ids.length ? run(`add ${ids.join(' ')}`) : '', ...(top ? { recipe: run(`add recipe-${top.id}`) } : {}) },
     prompts,
     next,
   };

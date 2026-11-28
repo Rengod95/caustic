@@ -111,7 +111,7 @@ describe('caustic check', () => {
     const fs = await findings('compose-reinvented.tsx');
     assert.deepEqual(fs.map(f => f.line), [6, 7, 8, 10, 11]);
     assert.ok(fs.every(f => f.rule === 'compose-reinvented' && f.severity === 'warning'));
-    assert.match(fs[0].fix, /Button .*caustic show button/);
+    assert.match(fs[0].fix, /Button .*npx @caustic\/cli show button/);
     assert.match(fs[4].fix, /Tabs/);
     assert.deepEqual(await findings('no-caustic.tsx'), []);
   });

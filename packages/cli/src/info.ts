@@ -6,6 +6,7 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import type { Catalog } from '@caustic/catalog';
+import { run } from './run.ts';
 
 /** The catalog file the CLI reads: CAUSTIC_CATALOG, else the one @caustic/catalog ships. */
 export function catalogFile(): string | undefined {
@@ -150,8 +151,8 @@ export function infoLines(i: Info): string[] {
   for (const [name, p] of Object.entries(i.packages)) lines.push(`  ${name.padEnd(17)} ${p ? `${p.installed}${p.declared ? ` (declared ${p.declared})` : ''}, ${p.source} ${p.path}` : 'not installed'}`);
   lines.push('', `catalog: ${i.catalog.version}, ${i.catalog.components} components, ${i.catalog.roles} roles, ${i.catalog.recipes} recipes`, `  built from ${i.catalog.generatedFrom}`, `  digest ${i.catalog.digest.slice(0, 19)}`);
   lines.push('', `tokens: ${i.tokens.name} ${i.tokens.designVersion}, ${i.tokens.semanticTokens} semantic tokens${i.tokens.package ? `, package ${i.tokens.package}` : ', package not installed'}`);
-  if (i.skill) lines.push('', `skill: ${i.skill.path}, ${i.skill.version ? `version ${i.skill.version}, ` : ''}digest sha256:${i.skill.digest.slice(0, 12)}${i.skill.upToDate === null ? '' : i.skill.upToDate ? ', matches the skill this CLI ships' : ', differs from the skill this CLI ships (caustic init --force updates it)'}`);
-  else lines.push('', 'skill: not installed (caustic init installs it)');
-  lines.push('', 'next: caustic find "<need>"; caustic list --tree');
+  if (i.skill) lines.push('', `skill: ${i.skill.path}, ${i.skill.version ? `version ${i.skill.version}, ` : ''}digest sha256:${i.skill.digest.slice(0, 12)}${i.skill.upToDate === null ? '' : i.skill.upToDate ? ', matches the skill this CLI ships' : `, differs from the skill this CLI ships (${run('init --force')} updates it)`}`);
+  else lines.push('', `skill: not installed (${run('init')} installs it)`);
+  lines.push('', `next: ${run('find "<need>"')}; ${run('list --tree')}`);
   return lines;
 }

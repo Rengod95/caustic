@@ -9,6 +9,7 @@ import { docsFor, isRuleId, ruleIds, rules, type RuleId, type Severity } from '.
 import { readConfig as readCausticJson } from '../registry/config.ts';
 import { findStyles, loadTheme, type Theme } from './theme.ts';
 import { defined } from './text.ts';
+import { run as npx } from '../run.ts';
 
 export type CheckOptions = { rules?: string[]; json?: boolean; github?: boolean; advisory?: boolean; listRules?: boolean; cwd: string };
 
@@ -48,7 +49,7 @@ export async function run(files: string[], opts: CheckOptions, catalog: Catalog)
   const selected = selectRules(opts.rules);
   const config = readConfig(opts.cwd);
   for (const r of config.ignoreRules) if (isRuleId(r)) selected.delete(r);
-  if (!files.length) throw new InputError('no files given. Usage: caustic check <files or directories…>');
+  if (!files.length) throw new InputError(`no files given. Usage: ${npx('check <files or directories…>')}`);
 
   const paths = collect(files, opts.cwd).filter(f => !config.ignore(relPath(opts.cwd, f)));
   let theme: Theme | undefined;
@@ -94,7 +95,7 @@ function selectRules(list: string[] | undefined): Set<RuleId> {
   const ids = (list ?? []).flatMap(r => r.split(',')).map(r => r.trim()).filter(Boolean);
   if (!ids.length) return new Set(ruleIds);
   const unknown = ids.filter(r => !isRuleId(r));
-  if (unknown.length) throw new InputError(`unknown rule ${unknown.join(', ')}. Run \`caustic check --list-rules\`.`);
+  if (unknown.length) throw new InputError(`unknown rule ${unknown.join(', ')}. Run \`${npx('check --list-rules')}\`.`);
   return new Set(ids.filter(isRuleId));
 }
 

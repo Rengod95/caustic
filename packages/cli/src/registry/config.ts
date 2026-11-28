@@ -1,6 +1,7 @@
 // caustic.json: the app's install settings and the record of what `caustic add` copied.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { run } from '../run.ts';
 
 export const CONFIG_FILE = 'caustic.json';
 export const DEFAULT_REGISTRY = 'https://caustic.dev/registry';
@@ -31,7 +32,7 @@ const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'obj
 
 export function readConfig(cwd: string): CausticConfig {
   const path = join(cwd, CONFIG_FILE);
-  if (!existsSync(path)) throw new ConfigError(`${CONFIG_FILE} not found in ${cwd}. Run \`caustic init\` in the app root first.`);
+  if (!existsSync(path)) throw new ConfigError(`${CONFIG_FILE} not found in ${cwd}. Run \`${run('init')}\` in the app root first.`);
   let text: string;
   try { text = readFileSync(path, 'utf8'); } catch (e) { throw new ConfigError(`${CONFIG_FILE} cannot be read: ${e instanceof Error ? e.message : String(e)}`); }
   let raw: unknown;

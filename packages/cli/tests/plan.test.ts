@@ -22,9 +22,9 @@ describe('planFor', () => {
       assert.ok(catalog.components[c.id], c.id);
       assert.ok(c.role.length > 0);
     }
-    assert.match(plan.install.add, /^caustic add /);
-    assert.ok(plan.prompts.includes('caustic prompt analytics-dashboard'));
-    assert.ok(plan.prompts.every(p => /^caustic prompt [a-z0-9-]+$/.test(p)));
+    assert.match(plan.install.add, /^npx @caustic\/cli add /);
+    assert.ok(plan.prompts.includes('npx @caustic/cli prompt analytics-dashboard'));
+    assert.ok(plan.prompts.every(p => /^npx @caustic\/cli prompt [a-z0-9-]+$/.test(p)));
   });
   it('picks the recipe that fits each requirement', () => {
     assert.equal(planFor(catalog, 'chat with an agent that runs tools and asks for approval').recipe?.id, 'agent-session');
@@ -43,9 +43,9 @@ describe('planFor', () => {
     assert.equal(plan.recipe?.id, 'analytics-dashboard');
     assert.equal(plan.regions.flatMap(g => g.components).length, 0);
     const text = planLines(plan).join('\n');
-    assert.doesNotMatch(text, /caustic show/);
+    assert.doesNotMatch(text, /@caustic\/cli show/);
     assert.doesNotMatch(text, /--depth api/);
-    assert.match(text, /next: caustic recipes analytics-dashboard; caustic check <files>/);
+    assert.match(text, /next: npx @caustic\/cli recipes analytics-dashboard; npx @caustic\/cli check <files>/);
   });
   it('is deterministic', () => {
     assert.deepEqual(planFor(catalog, 'settings with a save bar'), planFor(catalog, 'settings with a save bar'));

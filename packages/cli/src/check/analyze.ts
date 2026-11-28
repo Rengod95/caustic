@@ -8,6 +8,7 @@ import type { RuleId, Severity } from './rules.ts';
 import { ruleById } from './rules.ts';
 import { closest, defined, oneLine } from './text.ts';
 import type { Theme } from './theme.ts';
+import { run } from '../run.ts';
 
 export type RawFinding = { rule: RuleId; severity: Severity; line: number; column: number; snippet: string; message: string; fix: string };
 
@@ -119,7 +120,7 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
         locals.set(el.name.text, imported);
         if (idx.allExports.has(imported) || NON_COMPONENT_EXPORTS.has(imported)) continue;
         const near = closest(imported, idx.allExports, 3);
-        const fix = near.length ? `Did you mean ${near.join(', ')}? Run \`caustic find "<need>"\` to pick a component.` : 'Run `caustic list` or `caustic find "<need>"` to pick a component that exists.';
+        const fix = near.length ? `Did you mean ${near.join(', ')}? Run \`${run('find "<need>"')}\` to pick a component.` : `Run \`${run('list')}\` or \`${run('find "<need>"')}\` to pick a component that exists.`;
         // Lower-case names may be utilities (cardVariants …) the catalog does not list: advisory only.
         report('component-unknown', el.getStart(), el.getText(), `"${imported}" is not exported by @caustic/react.`, fix, /^[A-Z]/.test(imported) ? undefined : 'advisory');
       }
@@ -262,7 +263,7 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
               : 'Use a variant the theme defines (hover:, focus-visible:, data-[state=open]:, aria-selected:, group-hover: …).'));
         } else {
           report('token-unknown-class', at, cls, `"${cls}" is not a utility of the Caustic theme.`,
-            near.length ? `Nearest token utilities: ${near.join(', ')}.` : 'Run `caustic tokens` for the token utilities.');
+            near.length ? `Nearest token utilities: ${near.join(', ')}.` : `Run \`${run('tokens')}\` for the token utilities.`);
         }
       }
     }
@@ -390,13 +391,13 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
         if (!known.has(name) && !isPassThrough(name) && !html.has(name)) {
           const near = closest(name, known, 1);
           report('prop-unknown', a.getStart(), a.getText(sf), `<${tagText(o.tagName)}> has no prop "${name}".`,
-            (near.length ? `Did you mean ${near[0]}? ` : '') + `See \`caustic show ${comp.id} --depth api\` for its props.`);
+            (near.length ? `Did you mean ${near[0]}? ` : '') + `See \`${run(`show ${comp.id} --depth api`)}\` for its props.`);
           continue;
         }
         const def: Deprecatable | undefined = props[name];
         if (def?.deprecated === true) {
           report('prop-deprecated', a.getStart(), a.getText(sf), `<${tagText(o.tagName)}> ${name} is deprecated.`,
-            `${replacementOf(def) ? `Use ${replacementOf(def)}. ` : ''}See \`caustic show ${comp.id} --depth api\` for the current name.`);
+            `${replacementOf(def) ? `Use ${replacementOf(def)}. ` : ''}See \`${run(`show ${comp.id} --depth api`)}\` for the current name.`);
         }
         const oldValues = deprecatedValues(def);
         const values = def?.values;
@@ -436,7 +437,7 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
       if (ctx !== 'yes') {
         report('compose-outside-parent', o.getStart(), firstLine(o.getText(sf)),
           ctx === 'no' ? `<${exp}> is rendered outside <${comp.name}>.` : `<${exp}> has no <${comp.name}> around it in this file; it may be composed in another file or by another component.`,
-          `Render it inside <${comp.name}>${part.parent !== comp.name ? ` (in <${part.parent}>)` : ''}. See \`caustic show ${comp.id}\` for the parts.`, ctx === 'no' ? undefined : 'advisory');
+          `Render it inside <${comp.name}>${part.parent !== comp.name ? ` (in <${part.parent}>)` : ''}. See \`${run(`show ${comp.id}`)}\` for the parts.`, ctx === 'no' ? undefined : 'advisory');
       }
     }
   };
@@ -459,7 +460,7 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
     if (!names) return;
     const comps = suggestNames(names);
     if (!comps.length) return;
-    const list = comps.map(c => `${c.name} (\`caustic show ${c.id}\`)`).join(' or ');
+    const list = comps.map(c => `${c.name} (\`${run(`show ${c.id}`)}\`)`).join(' or ');
     report('compose-reinvented', o.getStart(), firstLine(o.getText(sf)), `Raw ${what} in a file that uses Caustic.`, `Use ${list}; it carries the tokens, states and accessibility.`);
   };
 

@@ -10,6 +10,7 @@ import { find } from './find.ts';
 import { catalogFile, collectInfo, infoLines } from './info.ts';
 import { promptCommand } from './prompt.ts';
 import { planFor, planLines } from './plan.ts';
+import { run } from './run.ts';
 import { MCP_RUN, parseClient, writeClient, type ClientResult } from './client.ts';
 import { valuesCommand } from './values.ts';
 import { INIT_FLAGS, REGISTRY_COMMANDS, initProject, registryCommand } from './registry/commands.ts';
@@ -32,48 +33,52 @@ const TOKEN_USE: Record<string, string> = {
   material: 'full utilities (glass and the agent spectrum only where a component allows them)',
 };
 
-const NEXT = [
-  ['caustic list --tree', 'the whole component set by category and role'],
-  ['caustic find "<need>"', 'route a need to fitting components'],
-  ['caustic show <id…> --depth api', 'props, variants, events (full: + example code)'],
-  ['caustic roles | recipes | tokens', 'the role taxonomy, screen layouts, token utilities'],
-  ['caustic prompt <id|recipe>', 'a ready prompt that installs and fits a component or a screen'],
-  ['caustic plan "<requirement>"', 'a screen composition: recipe, components, install, prompts'],
-  ['caustic info', 'installed versions, catalog digest, tokens and skill'],
-  ['caustic check <files…>', 'check code against the tokens and the component API'],
-] as const;
+const NEXT: readonly (readonly [string, string])[] = [
+  [run('list --tree'), 'the whole component set by category and role'],
+  [run('find "<need>"'), 'route a need to fitting components'],
+  [run('show <id…> --depth api'), 'props, variants, events (full: + example code)'],
+  [run('roles | recipes | tokens'), 'the role taxonomy, screen layouts, token utilities'],
+  [run('prompt <id|recipe>'), 'a ready prompt that installs and fits a component or a screen'],
+  [run('plan "<requirement>"'), 'a screen composition: recipe, components, install, prompts'],
+  [run('info'), 'installed versions, catalog digest, tokens and skill'],
+  [run('check <files…>'), 'check code against the tokens and the component API'],
+];
 
-const HELP = `caustic: the Caustic component catalog for agents
+/** Usage lines of the help text: the command to run (after the package prefix) and, when it needs one, a description. */
+const USAGE: readonly (readonly [string, string?])[] = [
+  ['', 'status and next commands'],
+  ['list [--tree] [--role r] [--category c] [--placement p]'],
+  ['find "<need>" [--role r] [--placement p] [--limit n]'],
+  ['show <id…> [--depth brief|api|full]'],
+  ['roles [role]'],
+  ['recipes [id]'],
+  ['tokens [group] [--values [--theme light|dark]]', '--values: semantic colors with light and dark values'],
+  ['prompt <id|recipe> [--no-source] [--registry dir]', 'one prompt that installs and fits a component or a screen'],
+  ['plan "<requirement>"', 'a screen composition: recipe, components with roles, install commands, prompts'],
+  ['mcp', 'run the local MCP server on stdio (list, find, info, prompt, tokens, check, plan)'],
+  ['info', 'installed versions, catalog digest, tokens and skill'],
+  ['docs <guide|tokens|design|llms|llms-full>', 'a bundled doc as plain text (the same text the Caustic block points to)'],
+  ['check <files…> [--rules a,b] [--github] [--advisory] [--list-rules]'],
+  ['init [--dir path] [--force] [--no-skill] [--target dir] [--alias a] [--css file] [--registry url]', 'install the caustic skill (default .claude/skills/caustic) and write caustic.json'],
+  ['init --client claude|agents|cursor [--dry-run]', 'write (or refresh) the Caustic block in CLAUDE.md, AGENTS.md or .cursor/rules/caustic.mdc; only the text between the caustic markers is ever replaced; --dry-run prints the diff. claude and cursor also set mcpServers.caustic in .mcp.json or .cursor/mcp.json; other servers stay'],
+  ['add <id…> [--force] [--install] [--registry location]', 'copy components (and what they use) from the registry into the app'],
+  ['diff [id…]', "show how the app's copies differ from the registry"],
+  ['update [id…] [--force] [--dry-run] [--install]', 'bring copies up to date; files you edited are not overwritten without --force'],
+];
 
-usage
-  caustic                                   status and next commands
-  caustic list [--tree] [--role r] [--category c] [--placement p]
-  caustic find "<need>" [--role r] [--placement p] [--limit n]
-  caustic show <id…> [--depth brief|api|full]
-  caustic roles [role]
-  caustic recipes [id]
-  caustic tokens [group] [--values [--theme light|dark]]   --values: semantic colors with light and dark values
-  caustic prompt <id|recipe> [--no-source] [--registry dir]   one prompt that installs and fits a component or a screen
-  caustic plan "<requirement>"              a screen composition: recipe, components with roles, install commands, prompts
-  caustic mcp                               run the local MCP server on stdio (list, find, info, prompt, tokens, check, plan)
-  caustic info                              installed versions, catalog digest, tokens and skill
-  caustic docs <guide|tokens|design|llms|llms-full>   a bundled doc as plain text (the same text the Caustic block points to)
-  caustic check <files…> [--rules a,b] [--github] [--advisory] [--list-rules]
-  caustic init [--dir path] [--force] [--no-skill] [--target dir] [--alias a] [--css file] [--registry url]
-                                            install the caustic skill (default .claude/skills/caustic) and write caustic.json
-  caustic init --client claude|agents|cursor [--dry-run]
-                                            write (or refresh) the Caustic block in CLAUDE.md, AGENTS.md or .cursor/rules/caustic.mdc;
-                                            only the text between the caustic markers is ever replaced; --dry-run prints the diff.
-                                            claude and cursor also set mcpServers.caustic in .mcp.json or .cursor/mcp.json; other servers stay
-  caustic add <id…> [--force] [--install] [--registry location]
-                                            copy components (and what they use) from the registry into the app
-  caustic diff [id…]                        show how the app's copies differ from the registry
-  caustic update [id…] [--force] [--dry-run] [--install]
-                                            bring copies up to date; files you edited are not overwritten without --force
-
-Every command takes --json. A role filter also takes a family (--role choice).
-find never drops a component for its role; --role and --placement only raise matching ones.
-exit: 0 ok, 1 bad usage or unknown id, 2 catalog or input unreadable`;
+const HELP = [
+  'caustic: the Caustic component catalog for agents',
+  '',
+  'usage',
+  ...USAGE.flatMap(([cmd, what]) => {
+    const usage = `  ${run(cmd).trimEnd()}`;
+    return what ? [usage, `      ${what}`] : [usage];
+  }),
+  '',
+  'Every command takes --json. A role filter also takes a family (--role choice).',
+  'find never drops a component for its role; --role and --placement only raise matching ones.',
+  'exit: 0 ok, 1 bad usage or unknown id, 2 catalog or input unreadable',
+].join('\n');
 
 // ---- catalog ----
 
@@ -112,7 +117,7 @@ export function component(catalog: Catalog, idOrName: string): CatalogComponent 
   const byName = Object.values(catalog.components).find(c => c.name.toLowerCase() === lower || c.exports.some(e => e.toLowerCase() === lower));
   if (byName) return byName;
   const ids = Object.keys(catalog.components);
-  throw new UsageError(`unknown component "${idOrName}"; to search by need: caustic find "${idOrName}"`, closest(idOrName, [...ids, ...Object.values(catalog.components).map(c => c.name)]).map(n => catalog.components[n]?.id ?? Object.values(catalog.components).find(c => c.name === n)?.id ?? n).filter((v, i, a) => a.indexOf(v) === i));
+  throw new UsageError(`unknown component "${idOrName}"; to search by need: ${run(`find "${idOrName}"`)}`, closest(idOrName, [...ids, ...Object.values(catalog.components).map(c => c.name)]).map(n => catalog.components[n]?.id ?? Object.values(catalog.components).find(c => c.name === n)?.id ?? n).filter((v, i, a) => a.indexOf(v) === i));
 }
 
 /** Exact role, or a family prefix ("choice" → choice.*). */
@@ -196,7 +201,7 @@ function list(catalog: Catalog, p: Parsed, asJson: boolean) {
         }
       }
     }
-    lines.push('', 'next: caustic show <id> --depth api; caustic find "<need>"');
+    lines.push('', `next: ${run('show <id> --depth api')}; ${run('find "<need>"')}`);
     return out(lines);
   }
 
@@ -208,13 +213,13 @@ function list(catalog: Catalog, p: Parsed, asJson: boolean) {
   return out([
     `${comps.length} components${filters ? ` (${filters})` : ''}${also.size ? '; ~ = also fits the role' : ''}`,
     ...comps.map(c => `${also.has(c.id) ? '~' : ' '} ${pad(c.id, wId)}  ${pad(c.name, wName)}  ${pad(c.roles.join(','), wRole)}  ${c.intent}`),
-    'next: caustic show <id> --depth api; caustic list --tree',
+    `next: ${run('show <id> --depth api')}; ${run('list --tree')}`,
   ]);
 }
 
 function findCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
   const query = p.positionals.join(' ').trim();
-  if (!query) throw new UsageError('find needs a need in words: caustic find "pick one of a few modes"');
+  if (!query) throw new UsageError(`find needs a need in words: ${run('find "pick one of a few modes"')}`);
   const roleArg = str(p.flags.role);
   if (roleArg) roleFilter(catalog, roleArg);
   const placementArg = str(p.flags.placement);
@@ -226,7 +231,7 @@ function findCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
   if (asJson) return json(r);
   const lines = [`find "${query}"${r.roles.length ? `, roles: ${r.roles.map(x => x.role).join(', ')}` : ''}`];
   if (!r.results.length) {
-    lines.push('no match. Try other words, `caustic roles` for the taxonomy, or `caustic list --tree`.');
+    lines.push(`no match. Try other words, \`${run('roles')}\` for the taxonomy, or \`${run('list --tree')}\`.`);
     return out(lines);
   }
   const wId = width(r.results.map(x => x.id));
@@ -235,7 +240,7 @@ function findCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
     lines.push('also consider:');
     for (const a of r.alsoConsider) lines.push(`  - ${a.id}: ${a.when} (from ${a.from})`);
   }
-  lines.push(`next: caustic show ${r.results.slice(0, 2).map(x => x.id).join(' ')} --depth api`);
+  lines.push(`next: ${run(`show ${r.results.slice(0, 2).map(x => x.id).join(' ')} --depth api`)}`);
   return out(lines);
 }
 
@@ -345,7 +350,7 @@ function showText(c: CatalogComponent, depth: Depth): string[] {
 }
 
 function show(catalog: Catalog, p: Parsed, asJson: boolean) {
-  if (!p.positionals.length) throw new UsageError('show needs at least one id: caustic show button tabs --depth api');
+  if (!p.positionals.length) throw new UsageError(`show needs at least one id: ${run('show button tabs --depth api')}`);
   const depthArg = str(p.flags.depth) ?? 'brief';
   const depth = DEPTHS.find((d): d is Depth => d === depthArg);
   if (!depth) throw new UsageError(`--depth must be brief, api or full, got "${depthArg}"`, closest(depthArg, DEPTHS));
@@ -353,7 +358,7 @@ function show(catalog: Catalog, p: Parsed, asJson: boolean) {
   const [first] = comps;
   if (asJson) return json(comps.length === 1 && first ? showData(first, depth) : comps.map(c => showData(c, depth)));
   const blocks = comps.map(c => showText(c, depth).join('\n'));
-  const next = depth === 'brief' ? `next: caustic show ${comps.map(c => c.id).join(' ')} --depth api` : depth === 'api' ? `next: --depth full for example code, guidance and alternatives` : `next: caustic check <file> after writing the code`;
+  const next = depth === 'brief' ? `next: ${run(`show ${comps.map(c => c.id).join(' ')} --depth api`)}` : depth === 'api' ? `next: --depth full for example code, guidance and alternatives` : `next: ${run('check <file>')} after writing the code`;
   return out([blocks.join('\n\n---\n\n'), next]);
 }
 
@@ -367,7 +372,7 @@ function rolesCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
     return out([
       `${data.length} roles (a role is the job on screen, not the ARIA role); members are primary`,
       ...data.map(d => `${pad(d.role, w)}  ${d.description}  →  ${d.components.join(', ') || '-'}`),
-      'next: caustic roles <role>; caustic list --role <role>',
+      `next: ${run('roles <role>')}; ${run('list --role <role>')}`,
     ]);
   }
   const ok = roleFilter(catalog, arg);
@@ -388,7 +393,7 @@ function rolesCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
     if (d.recipes.length) lines.push(`  in recipes: ${d.recipes.join(', ')}`);
     lines.push('');
   }
-  lines.push('next: caustic show <id> --depth api');
+  lines.push(`next: ${run('show <id> --depth api')}`);
   return out(lines);
 }
 
@@ -408,12 +413,12 @@ function recipesCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
     if (asJson) return json(recipes.map(r => ({ id: r.id, title: r.title, intent: r.intent })));
     if (!recipes.length) return out(['no recipes in this catalog yet']);
     const w = width(recipes.map(r => r.id));
-    return out([`${recipes.length} recipes (screen layouts by region)`, ...recipes.map(r => `${pad(r.id, w)}  ${r.title}: ${r.intent}`), 'next: caustic recipes <id>']);
+    return out([`${recipes.length} recipes (screen layouts by region)`, ...recipes.map(r => `${pad(r.id, w)}  ${r.title}: ${r.intent}`), `next: ${run('recipes <id>')}`]);
   }
   const r = catalog.recipes[arg];
   if (!r) throw new UsageError(`unknown recipe "${arg}"`, closest(arg, Object.keys(catalog.recipes)));
   if (asJson) return json(r);
-  return out([...recipeText(r), `next: caustic show ${[...new Set(r.regions.flatMap(g => g.suggested))].slice(0, 4).join(' ') || '<id>'}`]);
+  return out([...recipeText(r), `next: ${run(`show ${[...new Set(r.regions.flatMap(g => g.suggested))].slice(0, 4).join(' ') || '<id>'}`)}`]);
 }
 
 function tokensCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
@@ -425,7 +430,7 @@ function tokensCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
       'token groups (the theme resets every Tailwind namespace: only these names compile)',
       ...Object.entries(catalog.tokens).map(([g, names]) => `${pad(g, w)}  ${String(names.length).padStart(3)}  ${TOKEN_USE[g] ?? ''}\n${' '.repeat(w + 7)}e.g. ${names.slice(0, 6).join(' ')}`),
       'no literal colours or lengths (hairlines 0.5px–2px and var(--cs-*) are fine), no dark: variant, no /alpha modifiers',
-      'next: caustic tokens <group>',
+      `next: ${run('tokens <group>')}`,
     ]);
   }
   const group = oneOf('token group', arg, Object.keys(catalog.tokens));
@@ -437,7 +442,7 @@ function tokensCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
 
 async function checkCmd(catalog: Catalog, p: Parsed, asJson: boolean): Promise<number> {
   const rules = str(p.flags.rules)?.split(',').map(s => s.trim()).filter(Boolean);
-  if (!p.positionals.length && !p.flags['list-rules']) throw new UsageError('check needs files: caustic check src/App.tsx');
+  if (!p.positionals.length && !p.flags['list-rules']) throw new UsageError(`check needs files: ${run('check src/App.tsx')}`);
   const { check } = await import('./check/index.ts');
   return check(p.positionals, {
     ...(rules ? { rules } : {}),
@@ -470,7 +475,7 @@ function clientFileLines(r: ClientResult): string[] {
 async function init(p: Parsed, asJson: boolean) {
   const clientArg = str(p.flags.client);
   const client = clientArg ? parseClient(clientArg) : undefined;
-  if (p.flags['dry-run'] && !client) throw new UsageError('--dry-run needs --client: caustic init --client claude --dry-run');
+  if (p.flags['dry-run'] && !client) throw new UsageError(`--dry-run needs --client: ${run('init --client claude --dry-run')}`);
   const cwd = resolve(str(p.flags.cwd) ?? '.');
   if (client && p.flags['dry-run']) {
     const r = writeClient(cwd, client, { dryRun: true });
@@ -504,7 +509,7 @@ async function init(p: Parsed, asJson: boolean) {
     ...(written ? clientFileLines(written) : []),
     ...(skill ? [`installed the caustic skill in ${relative('.', target)}`] : []),
     `wrote caustic.json (folder ${dir}, ${alias ? `alias ${alias}` : 'relative imports'}, css ${css}, registry ${registry})`,
-    'next: caustic add <id…>   (copy components into the app)   or   caustic   (status and the commands to run)',
+    `next: ${run('add <id…>')}   (copy components into the app)   or   ${run('').trimEnd()}   (status and the commands to run)`,
   ]);
 }
 
@@ -518,7 +523,7 @@ async function mcpCommand(catalog: Catalog): Promise<number> {
     ({ startMcp } = await import('./mcp.ts'));
   } catch (e) {
     if (!(e instanceof Error && e.message.includes('@modelcontextprotocol/sdk'))) throw e;
-    console.error(`caustic mcp needs @modelcontextprotocol/sdk, which is not installed. Run it with: ${MCP_RUN}`);
+    console.error(`${run('mcp')} needs @modelcontextprotocol/sdk, which is not installed. Run it with: ${MCP_RUN}`);
     return 2;
   }
   await startMcp(catalog, process.cwd());
@@ -578,7 +583,7 @@ export async function main(argv: string[]): Promise<number> {
   } catch (e) {
     if (e instanceof UsageError) {
       if (asJson) json({ error: e.message, suggestions: e.suggestions });
-      else console.error(`caustic: ${e.message}${e.suggestions.length ? `\n  closest: ${e.suggestions.join(', ')}` : ''}\n  see: caustic help`);
+      else console.error(`caustic: ${e.message}${e.suggestions.length ? `\n  closest: ${e.suggestions.join(', ')}` : ''}\n  see: ${run('help')}`);
       return 1;
     }
     if (e instanceof CatalogError) {

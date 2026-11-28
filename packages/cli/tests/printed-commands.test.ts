@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const bin = fileURLToPath(new URL('../src/bin.ts', import.meta.url));
+const SUBCOMMANDS = 'list|find|show|roles|recipes|tokens|prompt|plan|mcp|info|docs|check|init|add|diff|update|help';
+// A bare `caustic <subcommand>` that is not preceded by `@` or `/` (as in `@caustic/cli`) nor part of `caustic.json`.
+const BARE = new RegExp(`(^|[^@/\\w-])caustic (${SUBCOMMANDS})\\b`, 'm');
+
+function printed(args: string[]): string {
+  const r = spawnSync(process.execPath, ['--import', 'tsx', bin, ...args], { encoding: 'utf8' });
+  return `${r.stdout}${r.stderr}`;
+}
+
+test('printed hints never start a command with the bare bin name', () => {
+  const runs = [[], ['help'], ['list'], ['find', 'pick one of a few modes'], ['show', 'button'], ['show', 'nope-component'], ['roles'], ['recipes'], ['tokens'], ['plan', 'a settings screen'], ['check']];
+  for (const args of runs) {
+    const text = printed(args);
+    assert.ok(text.length > 0, `no output for ${args.join(' ')}`);
+    assert.doesNotMatch(text, BARE, `bare command in the output of "${args.join(' ')}"`);
+  }
+});

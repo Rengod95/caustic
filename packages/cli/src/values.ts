@@ -1,6 +1,7 @@
 // `caustic tokens --values`: the semantic color tokens with their light and dark values and where to use each.
 import type { Catalog, SemanticToken } from '@caustic/catalog';
 import { closest, str, UsageError, type Parsed } from './args.ts';
+import { run } from './run.ts';
 
 /** The tokens of one group id (`surface`, `text`, ...), or one token name; every token when no filter is given. */
 export function semanticTokens(catalog: Catalog, filter: string | undefined): [string, SemanticToken][] {
@@ -39,6 +40,6 @@ export function valuesCommand(catalog: Catalog, p: Parsed, asJson: boolean): voi
       lines.push(`  ${name.padEnd(w)}  ${values}  ${t.use}`);
     }
   }
-  lines.push('', 'use them as utilities: bg-<token>, text-<token>, border-<token> (for example bg-surface, text-text-secondary)', 'next: caustic tokens <group>   (utility names of other groups: size, spacing, radius, shadow, text, font, motion)');
+  lines.push('', 'use them as utilities: bg-<token>, text-<token>, border-<token> (for example bg-surface, text-text-secondary)', `next: ${run('tokens <group>')}   (utility names of other groups: size, spacing, radius, shadow, text, font, motion)`);
   process.stdout.write(`${lines.join('\n')}\n`);
 }

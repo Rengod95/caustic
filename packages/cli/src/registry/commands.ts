@@ -9,6 +9,7 @@ import { CONFIG_FILE, ConfigError, DEFAULT_REGISTRY, readConfig, writeConfig, ty
 import { fileBytes, RegistryFormatError, sha256, type RegistryItem } from './item.ts';
 import { rewriteImports, unifiedDiff } from './rewrite.ts';
 import { openRegistry, RegistryUnavailableError, type RegistrySource } from './source.ts';
+import { run } from '../run.ts';
 
 export const REGISTRY_COMMANDS = {
   add: { bools: ['force', 'install'], values: ['cwd', 'registry'] },
@@ -139,8 +140,8 @@ function packagesStep(ctx: Context, items: RegistryItem[], install: boolean, lin
   if (install) {
     lines.push(`running: ${command.join(' ')}`);
     const [bin, ...args] = command;
-    const run = spawnSync(bin ?? 'npm', args, { cwd: ctx.cwd, stdio: 'inherit' });
-    if (run.status !== 0) lines.push(`the install command failed (exit ${run.status ?? 'unknown'}); run it yourself`);
+    const result = spawnSync(bin ?? 'npm', args, { cwd: ctx.cwd, stdio: 'inherit' });
+    if (result.status !== 0) lines.push(`the install command failed (exit ${result.status ?? 'unknown'}); run it yourself`);
   } else {
     lines.push('', 'install the npm packages these files import:', `  ${command.join(' ')}`);
   }
@@ -169,7 +170,7 @@ type AddResult = { added: string[]; unchanged: string[]; skipped: string[]; conf
 
 export async function addCommand(p: Parsed): Promise<number> {
   const ctx = context(p);
-  if (!p.positionals.length) throw new UsageError('usage: caustic add <id…> [--force] [--install]; ids come from `caustic list`');
+  if (!p.positionals.length) throw new UsageError(`usage: ${run('add <id…> [--force] [--install] [--registry location]')}; ids come from \`${run('list')}\``);
   const force = Boolean(p.flags.force);
   const installed = new Set(Object.keys(ctx.config.installed));
   const requested = [...p.positionals];
@@ -178,7 +179,7 @@ export async function addCommand(p: Parsed): Promise<number> {
   const result: AddResult = { added: [], unchanged: [], skipped: [], conflicts: [], items: [] };
   const done: RegistryItem[] = [];
   for (const item of items) {
-    if (installed.has(item.id) && !force) { result.skipped.push(item.id); lines.push(`${item.id}: already installed (use \`caustic update ${item.id}\`)`); continue; }
+    if (installed.has(item.id) && !force) { result.skipped.push(item.id); lines.push(`${item.id}: already installed (use \`${run(`update ${item.id}`)}\`)`); continue; }
     const files = materialize(ctx, item);
     const clash = files.filter(f => { const have = readIfExists(f.abs); return have !== undefined && !sameBytes(have, f.bytes); });
     if (clash.length && !force) {
@@ -208,7 +209,7 @@ export async function addCommand(p: Parsed): Promise<number> {
   }
   if (!ctx.asJson) {
     for (const r of picked.filter(i => i.kind === 'recipe')) {
-      lines.push('', `recipe ${r.id}: notes in ${r.files.map(f => toPosix(join(ctx.config.dir, f.path))).join(', ')}`, `  read them with: caustic prompt ${r.id.replace(/^recipe-/, '')}`);
+      lines.push('', `recipe ${r.id}: notes in ${r.files.map(f => toPosix(join(ctx.config.dir, f.path))).join(', ')}`, `  read them with: ${run(`prompt ${r.id.replace(/^recipe-/, '')}`)}`);
     }
   }
   if (ctx.asJson) json({ ...result, packages: missing, installCommand: missing.length ? installCommand(ctx.cwd, missing) : undefined });
@@ -306,7 +307,7 @@ export async function updateCommand(p: Parsed): Promise<number> {
       if (state === 'conflict' && !force) {
         result.refused.push(f.path);
         allApplied = false;
-        lines.push(`refused ${label}: edited in the app and changed in the registry. Review \`caustic diff ${item.id}\`; pass --force to overwrite.`);
+        lines.push(`refused ${label}: edited in the app and changed in the registry. Review \`${run(`diff ${item.id}`)}\`; pass --force to overwrite.`);
         continue;
       }
       if (!dry) write(f);

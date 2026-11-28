@@ -8,6 +8,7 @@ import { createRequire } from 'node:module';
 import { promptFor, type Catalog, type SourceFile } from '@caustic/catalog';
 import { closest, str, UsageError, type Parsed } from './args.ts';
 import { CONFIG_FILE, readConfig, type CausticConfig } from './registry/config.ts';
+import { run } from './run.ts';
 
 const isFile = (v: unknown): v is { path: string; content: string } =>
   typeof v === 'object' && v !== null && 'path' in v && 'content' in v && typeof v.path === 'string' && typeof v.content === 'string';
@@ -95,11 +96,11 @@ export function readComponentSource(id: string, cwd: string, registry?: string):
 
 export function promptCommand(catalog: Catalog, p: Parsed, asJson: boolean): void {
   const id = p.positionals[0];
-  if (!id || p.positionals.length > 1) throw new UsageError('prompt needs one component or recipe id: caustic prompt button');
+  if (!id || p.positionals.length > 1) throw new UsageError(`prompt needs one component or recipe id: ${run('prompt button')}`);
   const noSource = Boolean(p.flags['no-source']);
   const source = noSource || !catalog.components[id] ? undefined : readComponentSource(id, process.cwd(), str(p.flags.registry));
   const prompt = promptFor(catalog, id, source ? { source } : {});
-  if (!prompt) throw new UsageError(`unknown component or recipe "${id}"; to search by need: caustic find "${id}"`, closest(id, [...Object.keys(catalog.components), ...Object.keys(catalog.recipes)]));
+  if (!prompt) throw new UsageError(`unknown component or recipe "${id}"; to search by need: ${run(`find "${id}"`)}`, closest(id, [...Object.keys(catalog.components), ...Object.keys(catalog.recipes)]));
   if (asJson) process.stdout.write(`${JSON.stringify({ kind: prompt.kind, id: prompt.id, sourceIncluded: Boolean(source), prompt: prompt.text }, null, 2)}\n`);
   else process.stdout.write(prompt.text);
 }
