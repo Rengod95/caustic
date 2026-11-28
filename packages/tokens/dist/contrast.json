@@ -10,7 +10,6 @@
       "ratio": 18.71,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "text on bg and surfaces",
       "sweep": false,
       "worstHue": null
@@ -23,7 +22,6 @@
       "ratio": 19.83,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "text on bg and surfaces",
       "sweep": false,
       "worstHue": null
@@ -36,7 +34,6 @@
       "ratio": 19.83,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "text on bg and surfaces",
       "sweep": false,
       "worstHue": null
@@ -49,7 +46,6 @@
       "ratio": 6.63,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "secondary text on bg and surfaces",
       "sweep": false,
       "worstHue": null
@@ -62,7 +58,6 @@
       "ratio": 7.03,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "secondary text on bg and surfaces",
       "sweep": false,
       "worstHue": null
@@ -75,7 +70,6 @@
       "ratio": 7.03,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "secondary text on bg and surfaces",
       "sweep": false,
       "worstHue": null
@@ -88,7 +82,6 @@
       "ratio": 19.83,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "label on the ink fill (primary button)",
       "sweep": false,
       "worstHue": null
@@ -101,7 +94,6 @@
       "ratio": 7.44,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "label on a status fill",
       "sweep": false,
       "worstHue": null
@@ -114,7 +106,6 @@
       "ratio": 7.19,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "label on a status fill",
       "sweep": false,
       "worstHue": null
@@ -127,7 +118,6 @@
       "ratio": 4.65,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "label on a status fill",
       "sweep": false,
       "worstHue": null
@@ -140,7 +130,6 @@
       "ratio": 6.74,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "label on a status fill",
       "sweep": false,
       "worstHue": null
@@ -153,7 +142,6 @@
       "ratio": 5.58,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "meta text",
       "sweep": false,
       "worstHue": null
@@ -166,7 +154,6 @@
       "ratio": 5.91,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "meta text",
       "sweep": false,
       "worstHue": null
@@ -179,7 +166,6 @@
       "ratio": 5.91,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "meta text",
       "sweep": false,
       "worstHue": null
@@ -192,7 +178,6 @@
       "ratio": 5.11,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "meta text",
       "sweep": false,
       "worstHue": null
@@ -205,7 +190,6 @@
       "ratio": 4.7,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "meta text",
       "sweep": false,
       "worstHue": null
@@ -218,7 +202,6 @@
       "ratio": 4.97,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "meta text",
       "sweep": false,
       "worstHue": null
@@ -231,7 +214,6 @@
       "ratio": 4.54,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "meta text",
       "sweep": false,
       "worstHue": null
@@ -244,7 +226,6 @@
       "ratio": 5.39,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "secondary text on a selected row over a raised surface",
       "sweep": false,
       "worstHue": null
@@ -257,7 +238,6 @@
       "ratio": 5.26,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "comment on a diff line",
       "sweep": false,
       "worstHue": null
@@ -270,7 +250,6 @@
       "ratio": 4.96,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "keyword on a diff line",
       "sweep": false,
       "worstHue": null
@@ -283,7 +262,6 @@
       "ratio": 5.15,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "comment on a diff line",
       "sweep": false,
       "worstHue": null
@@ -296,7 +274,6 @@
       "ratio": 4.86,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "keyword on a diff line",
       "sweep": false,
       "worstHue": null
@@ -309,7 +286,6 @@
       "ratio": 7.44,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "initials on a category mark (avatar)",
       "sweep": false,
       "worstHue": null
@@ -322,7 +298,6 @@
       "ratio": 7.19,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "initials on a category mark (avatar)",
       "sweep": false,
       "worstHue": null
@@ -335,7 +310,6 @@
       "ratio": 4.55,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "initials on a category mark (avatar)",
       "sweep": false,
       "worstHue": null
@@ -348,7 +322,6 @@
       "ratio": 6.74,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "initials on a category mark (avatar)",
       "sweep": false,
       "worstHue": null
@@ -361,7 +334,6 @@
       "ratio": 4.5,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "initials on a category mark (avatar)",
       "sweep": false,
       "worstHue": null
@@ -374,7 +346,6 @@
       "ratio": 4.59,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "initials on a category mark (avatar)",
       "sweep": false,
       "worstHue": null
@@ -387,7 +358,6 @@
       "ratio": 7.31,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "initials on a category mark (avatar)",
       "sweep": false,
       "worstHue": null
@@ -400,7 +370,6 @@
       "ratio": 6.75,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "initials on a category mark (avatar)",
       "sweep": false,
       "worstHue": null
@@ -413,7 +382,6 @@
       "ratio": 4.57,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "initials on a category mark (avatar)",
       "sweep": false,
       "worstHue": null
@@ -426,7 +394,6 @@
       "ratio": 4.57,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "label on a canvas smart guide",
       "sweep": false,
       "worstHue": null
@@ -439,7 +406,6 @@
       "ratio": 6.74,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "label on the info fill (canvas selection label)",
       "sweep": false,
       "worstHue": null
@@ -452,7 +418,6 @@
       "ratio": 5.55,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "info text on the strip (canvas ruler band label)",
       "sweep": false,
       "worstHue": null
@@ -465,7 +430,6 @@
       "ratio": 5.55,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "info text on the raised strip (canvas ruler band label)",
       "sweep": false,
       "worstHue": null
@@ -478,7 +442,6 @@
       "ratio": 17.13,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "text on a sunken area",
       "sweep": false,
       "worstHue": null
@@ -491,7 +454,6 @@
       "ratio": 6.07,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "secondary text on a sunken area",
       "sweep": false,
       "worstHue": null
@@ -504,7 +466,6 @@
       "ratio": 15.21,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "selected row",
       "sweep": false,
       "worstHue": null
@@ -517,7 +478,6 @@
       "ratio": 5.24,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on bg",
       "sweep": false,
       "worstHue": null
@@ -530,7 +490,6 @@
       "ratio": 5.55,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on surface",
       "sweep": false,
       "worstHue": null
@@ -543,7 +502,6 @@
       "ratio": 4.93,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on its wash",
       "sweep": false,
       "worstHue": null
@@ -556,7 +514,6 @@
       "ratio": 3.3,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status mark on surface",
       "sweep": false,
       "worstHue": null
@@ -569,7 +526,6 @@
       "ratio": 5.16,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on bg",
       "sweep": false,
       "worstHue": null
@@ -582,7 +538,6 @@
       "ratio": 5.46,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on surface",
       "sweep": false,
       "worstHue": null
@@ -595,7 +550,6 @@
       "ratio": 4.79,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on its wash",
       "sweep": false,
       "worstHue": null
@@ -608,7 +562,6 @@
       "ratio": 3.34,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status mark on surface",
       "sweep": false,
       "worstHue": null
@@ -621,7 +574,6 @@
       "ratio": 5.17,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on bg",
       "sweep": false,
       "worstHue": null
@@ -634,7 +586,6 @@
       "ratio": 5.48,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on surface",
       "sweep": false,
       "worstHue": null
@@ -647,7 +598,6 @@
       "ratio": 4.76,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on its wash",
       "sweep": false,
       "worstHue": null
@@ -660,7 +610,6 @@
       "ratio": 4.65,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status mark on surface",
       "sweep": false,
       "worstHue": null
@@ -673,7 +622,6 @@
       "ratio": 5.24,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on bg",
       "sweep": false,
       "worstHue": null
@@ -686,7 +634,6 @@
       "ratio": 5.55,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on surface",
       "sweep": false,
       "worstHue": null
@@ -699,7 +646,6 @@
       "ratio": 4.89,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on its wash",
       "sweep": false,
       "worstHue": null
@@ -712,7 +658,6 @@
       "ratio": 3.31,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status mark on surface",
       "sweep": false,
       "worstHue": null
@@ -725,7 +670,6 @@
       "ratio": 1.96,
       "pass": false,
       "warn": true,
-      "margin": false,
       "note": "category mark on surface",
       "sweep": false,
       "worstHue": null
@@ -738,7 +682,6 @@
       "ratio": 10.24,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "ink on a category face",
       "sweep": false,
       "worstHue": null
@@ -751,7 +694,6 @@
       "ratio": 2.13,
       "pass": false,
       "warn": true,
-      "margin": false,
       "note": "category mark on surface",
       "sweep": false,
       "worstHue": null
@@ -764,7 +706,6 @@
       "ratio": 10.09,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "ink on a category face",
       "sweep": false,
       "worstHue": null
@@ -777,7 +718,6 @@
       "ratio": 3.63,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "category mark on surface",
       "sweep": false,
       "worstHue": null
@@ -790,7 +730,6 @@
       "ratio": 8.58,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "ink on a category face",
       "sweep": false,
       "worstHue": null
@@ -803,7 +742,6 @@
       "ratio": 2.22,
       "pass": false,
       "warn": true,
-      "margin": false,
       "note": "category mark on surface",
       "sweep": false,
       "worstHue": null
@@ -816,7 +754,6 @@
       "ratio": 10.05,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "ink on a category face",
       "sweep": false,
       "worstHue": null
@@ -829,7 +766,6 @@
       "ratio": 3.56,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "category mark on surface",
       "sweep": false,
       "worstHue": null
@@ -842,7 +778,6 @@
       "ratio": 7.9,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "ink on a category face",
       "sweep": false,
       "worstHue": null
@@ -855,7 +790,6 @@
       "ratio": 3.39,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "category mark on surface",
       "sweep": false,
       "worstHue": null
@@ -868,7 +802,6 @@
       "ratio": 7.85,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "ink on a category face",
       "sweep": false,
       "worstHue": null
@@ -881,7 +814,6 @@
       "ratio": 2.03,
       "pass": false,
       "warn": true,
-      "margin": false,
       "note": "category mark on surface",
       "sweep": false,
       "worstHue": null
@@ -894,7 +826,6 @@
       "ratio": 10.21,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "ink on a category face",
       "sweep": false,
       "worstHue": null
@@ -907,7 +838,6 @@
       "ratio": 2.3,
       "pass": false,
       "warn": true,
-      "margin": false,
       "note": "category mark on surface",
       "sweep": false,
       "worstHue": null
@@ -920,7 +850,6 @@
       "ratio": 10.1,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "ink on a category face",
       "sweep": false,
       "worstHue": null
@@ -933,7 +862,6 @@
       "ratio": 3.4,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "category mark on surface",
       "sweep": false,
       "worstHue": null
@@ -946,7 +874,6 @@
       "ratio": 8.53,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "ink on a category face",
       "sweep": false,
       "worstHue": null
@@ -959,7 +886,6 @@
       "ratio": 5.59,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "syntax on the code surface",
       "sweep": false,
       "worstHue": null
@@ -972,7 +898,6 @@
       "ratio": 5.55,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "syntax on the code surface",
       "sweep": false,
       "worstHue": null
@@ -985,7 +910,6 @@
       "ratio": 5.55,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "syntax on the code surface",
       "sweep": false,
       "worstHue": null
@@ -998,7 +922,6 @@
       "ratio": 5.65,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "syntax on the code surface",
       "sweep": false,
       "worstHue": null
@@ -1011,7 +934,6 @@
       "ratio": 5.63,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "syntax on the code surface",
       "sweep": false,
       "worstHue": null
@@ -1024,7 +946,6 @@
       "ratio": 5.47,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "syntax on the code surface",
       "sweep": false,
       "worstHue": null
@@ -1037,7 +958,6 @@
       "ratio": 5.91,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "syntax on the code surface",
       "sweep": false,
       "worstHue": null
@@ -1050,7 +970,6 @@
       "ratio": 19.83,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "focus indicator",
       "sweep": false,
       "worstHue": null
@@ -1063,7 +982,6 @@
       "ratio": 18.71,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "text on bg and surfaces",
       "sweep": false,
       "worstHue": null
@@ -1076,7 +994,6 @@
       "ratio": 17.5,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "text on bg and surfaces",
       "sweep": false,
       "worstHue": null
@@ -1089,7 +1006,6 @@
       "ratio": 15.91,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "text on bg and surfaces",
       "sweep": false,
       "worstHue": null
@@ -1102,7 +1018,6 @@
       "ratio": 8.11,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "secondary text on bg and surfaces",
       "sweep": false,
       "worstHue": null
@@ -1115,7 +1030,6 @@
       "ratio": 7.58,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "secondary text on bg and surfaces",
       "sweep": false,
       "worstHue": null
@@ -1128,7 +1042,6 @@
       "ratio": 6.89,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "secondary text on bg and surfaces",
       "sweep": false,
       "worstHue": null
@@ -1141,7 +1054,6 @@
       "ratio": 18.71,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "label on the ink fill (primary button)",
       "sweep": false,
       "worstHue": null
@@ -1154,7 +1066,6 @@
       "ratio": 7.44,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "label on a status fill",
       "sweep": false,
       "worstHue": null
@@ -1167,7 +1078,6 @@
       "ratio": 7.19,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "label on a status fill",
       "sweep": false,
       "worstHue": null
@@ -1180,7 +1090,6 @@
       "ratio": 4.65,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "label on a status fill",
       "sweep": false,
       "worstHue": null
@@ -1193,7 +1102,6 @@
       "ratio": 6.74,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "label on a status fill",
       "sweep": false,
       "worstHue": null
@@ -1206,7 +1114,6 @@
       "ratio": 6.98,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "meta text",
       "sweep": false,
       "worstHue": null
@@ -1219,7 +1126,6 @@
       "ratio": 6.53,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "meta text",
       "sweep": false,
       "worstHue": null
@@ -1232,7 +1138,6 @@
       "ratio": 5.94,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "meta text",
       "sweep": false,
       "worstHue": null
@@ -1245,7 +1150,6 @@
       "ratio": 4.9,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "meta text",
       "sweep": false,
       "worstHue": null
@@ -1258,7 +1162,6 @@
       "ratio": 5.97,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "meta text",
       "sweep": false,
       "worstHue": null
@@ -1271,7 +1174,6 @@
       "ratio": 5.35,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "meta text",
       "sweep": false,
       "worstHue": null
@@ -1284,7 +1186,6 @@
       "ratio": 4.71,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "meta text",
       "sweep": false,
       "worstHue": null
@@ -1297,7 +1198,6 @@
       "ratio": 4.8,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "secondary text on a selected row over a raised surface",
       "sweep": false,
       "worstHue": null
@@ -1310,7 +1210,6 @@
       "ratio": 5.12,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "comment on a diff line",
       "sweep": false,
       "worstHue": null
@@ -1323,7 +1222,6 @@
       "ratio": 5.84,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "keyword on a diff line",
       "sweep": false,
       "worstHue": null
@@ -1336,7 +1234,6 @@
       "ratio": 5.36,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "comment on a diff line",
       "sweep": false,
       "worstHue": null
@@ -1349,7 +1246,6 @@
       "ratio": 6.11,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "keyword on a diff line",
       "sweep": false,
       "worstHue": null
@@ -1362,7 +1258,6 @@
       "ratio": 7.44,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "initials on a category mark (avatar)",
       "sweep": false,
       "worstHue": null
@@ -1375,7 +1270,6 @@
       "ratio": 7.19,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "initials on a category mark (avatar)",
       "sweep": false,
       "worstHue": null
@@ -1388,7 +1282,6 @@
       "ratio": 4.55,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "initials on a category mark (avatar)",
       "sweep": false,
       "worstHue": null
@@ -1401,7 +1294,6 @@
       "ratio": 6.74,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "initials on a category mark (avatar)",
       "sweep": false,
       "worstHue": null
@@ -1414,7 +1306,6 @@
       "ratio": 4.5,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "initials on a category mark (avatar)",
       "sweep": false,
       "worstHue": null
@@ -1427,7 +1318,6 @@
       "ratio": 4.59,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "initials on a category mark (avatar)",
       "sweep": false,
       "worstHue": null
@@ -1440,7 +1330,6 @@
       "ratio": 7.31,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "initials on a category mark (avatar)",
       "sweep": false,
       "worstHue": null
@@ -1453,7 +1342,6 @@
       "ratio": 6.75,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "initials on a category mark (avatar)",
       "sweep": false,
       "worstHue": null
@@ -1466,7 +1354,6 @@
       "ratio": 4.57,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "initials on a category mark (avatar)",
       "sweep": false,
       "worstHue": null
@@ -1479,7 +1366,6 @@
       "ratio": 4.57,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "label on a canvas smart guide",
       "sweep": false,
       "worstHue": null
@@ -1492,7 +1378,6 @@
       "ratio": 6.74,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "label on the info fill (canvas selection label)",
       "sweep": false,
       "worstHue": null
@@ -1505,7 +1390,6 @@
       "ratio": 9.28,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "info text on the strip (canvas ruler band label)",
       "sweep": false,
       "worstHue": null
@@ -1518,7 +1402,6 @@
       "ratio": 8.44,
       "pass": true,
       "warn": false,
-      "margin": false,
       "note": "info text on the raised strip (canvas ruler band label)",
       "sweep": false,
       "worstHue": null
@@ -1531,7 +1414,6 @@
       "ratio": 19.26,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "text on a sunken area",
       "sweep": false,
       "worstHue": null
@@ -1544,7 +1426,6 @@
       "ratio": 8.34,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "secondary text on a sunken area",
       "sweep": false,
       "worstHue": null
@@ -1557,7 +1438,6 @@
       "ratio": 12.63,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "selected row",
       "sweep": false,
       "worstHue": null
@@ -1570,7 +1450,6 @@
       "ratio": 12.38,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on bg",
       "sweep": false,
       "worstHue": null
@@ -1583,7 +1462,6 @@
       "ratio": 11.58,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on surface",
       "sweep": false,
       "worstHue": null
@@ -1596,7 +1474,6 @@
       "ratio": 9.08,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on its wash",
       "sweep": false,
       "worstHue": null
@@ -1609,7 +1486,6 @@
       "ratio": 9.45,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status mark on surface",
       "sweep": false,
       "worstHue": null
@@ -1622,7 +1498,6 @@
       "ratio": 12.22,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on bg",
       "sweep": false,
       "worstHue": null
@@ -1635,7 +1510,6 @@
       "ratio": 11.43,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on surface",
       "sweep": false,
       "worstHue": null
@@ -1648,7 +1522,6 @@
       "ratio": 9.17,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on its wash",
       "sweep": false,
       "worstHue": null
@@ -1661,7 +1534,6 @@
       "ratio": 8.7,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status mark on surface",
       "sweep": false,
       "worstHue": null
@@ -1674,7 +1546,6 @@
       "ratio": 6.95,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on bg",
       "sweep": false,
       "worstHue": null
@@ -1687,7 +1558,6 @@
       "ratio": 6.5,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on surface",
       "sweep": false,
       "worstHue": null
@@ -1700,7 +1570,6 @@
       "ratio": 5.33,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on its wash",
       "sweep": false,
       "worstHue": null
@@ -1713,7 +1582,6 @@
       "ratio": 5.11,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status mark on surface",
       "sweep": false,
       "worstHue": null
@@ -1726,7 +1594,6 @@
       "ratio": 9.92,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on bg",
       "sweep": false,
       "worstHue": null
@@ -1739,7 +1606,6 @@
       "ratio": 9.28,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on surface",
       "sweep": false,
       "worstHue": null
@@ -1752,7 +1618,6 @@
       "ratio": 7.38,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status text on its wash",
       "sweep": false,
       "worstHue": null
@@ -1765,7 +1630,6 @@
       "ratio": 8.35,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "status mark on surface",
       "sweep": false,
       "worstHue": null
@@ -1778,7 +1642,6 @@
       "ratio": 9.45,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "category mark on surface",
       "sweep": false,
       "worstHue": null
@@ -1791,7 +1654,6 @@
       "ratio": 10.24,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "ink on a category face",
       "sweep": false,
       "worstHue": null
@@ -1804,7 +1666,6 @@
       "ratio": 8.7,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "category mark on surface",
       "sweep": false,
       "worstHue": null
@@ -1817,7 +1678,6 @@
       "ratio": 10.09,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "ink on a category face",
       "sweep": false,
       "worstHue": null
@@ -1830,7 +1690,6 @@
       "ratio": 5.11,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "category mark on surface",
       "sweep": false,
       "worstHue": null
@@ -1843,7 +1702,6 @@
       "ratio": 8.58,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "ink on a category face",
       "sweep": false,
       "worstHue": null
@@ -1856,7 +1714,6 @@
       "ratio": 8.35,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "category mark on surface",
       "sweep": false,
       "worstHue": null
@@ -1869,7 +1726,6 @@
       "ratio": 10.05,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "ink on a category face",
       "sweep": false,
       "worstHue": null
@@ -1882,7 +1738,6 @@
       "ratio": 5.21,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "category mark on surface",
       "sweep": false,
       "worstHue": null
@@ -1895,7 +1750,6 @@
       "ratio": 7.9,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "ink on a category face",
       "sweep": false,
       "worstHue": null
@@ -1908,7 +1762,6 @@
       "ratio": 5.47,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "category mark on surface",
       "sweep": false,
       "worstHue": null
@@ -1921,7 +1774,6 @@
       "ratio": 7.85,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "ink on a category face",
       "sweep": false,
       "worstHue": null
@@ -1934,7 +1786,6 @@
       "ratio": 9.15,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "category mark on surface",
       "sweep": false,
       "worstHue": null
@@ -1947,7 +1798,6 @@
       "ratio": 10.21,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "ink on a category face",
       "sweep": false,
       "worstHue": null
@@ -1960,7 +1810,6 @@
       "ratio": 8.06,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "category mark on surface",
       "sweep": false,
       "worstHue": null
@@ -1973,7 +1822,6 @@
       "ratio": 10.1,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "ink on a category face",
       "sweep": false,
       "worstHue": null
@@ -1986,7 +1834,6 @@
       "ratio": 5.45,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "category mark on surface",
       "sweep": false,
       "worstHue": null
@@ -1999,7 +1846,6 @@
       "ratio": 8.53,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "ink on a category face",
       "sweep": false,
       "worstHue": null
@@ -2012,7 +1858,6 @@
       "ratio": 7.45,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "syntax on the code surface",
       "sweep": false,
       "worstHue": null
@@ -2025,7 +1870,6 @@
       "ratio": 11.58,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "syntax on the code surface",
       "sweep": false,
       "worstHue": null
@@ -2038,7 +1882,6 @@
       "ratio": 9.28,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "syntax on the code surface",
       "sweep": false,
       "worstHue": null
@@ -2051,7 +1894,6 @@
       "ratio": 8.06,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "syntax on the code surface",
       "sweep": false,
       "worstHue": null
@@ -2064,7 +1906,6 @@
       "ratio": 5.47,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "syntax on the code surface",
       "sweep": false,
       "worstHue": null
@@ -2077,7 +1918,6 @@
       "ratio": 9.15,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "syntax on the code surface",
       "sweep": false,
       "worstHue": null
@@ -2090,7 +1930,6 @@
       "ratio": 6.53,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "syntax on the code surface",
       "sweep": false,
       "worstHue": null
@@ -2103,7 +1942,6 @@
       "ratio": 17.5,
       "pass": true,
       "warn": true,
-      "margin": false,
       "note": "focus indicator",
       "sweep": false,
       "worstHue": null
