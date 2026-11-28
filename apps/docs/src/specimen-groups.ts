@@ -15,7 +15,6 @@ export const specimenGroup: Record<string, string> = {
   'card-outline': 'Cards',
   'card-well': 'Cards',
   'card-media': 'Cards',
-  'card-stat': 'Cards',
   'card-feature': 'Cards',
   'card-spotlight': 'Cards',
   'card-action': 'Cards',

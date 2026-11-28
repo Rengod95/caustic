@@ -14,7 +14,7 @@
 
 Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단계(12개 추가)에서 2.0 토큰으로 옮기고 기준 그림을 다시 승인한다.
 
-`accordion`, `activity-tree`, `agent-request`, `alert`, `app-tile`, `badge`, `button`, `caption`, `card`, `card-stat`, `checkbox`, `chip`, `choice-group`, `choice-tiles`, `code-diff`, `combobox`, `context-analytics`, `copy-line`, `dialog`, `empty-state`, `field`, `floating-bar`, `icon-button`, `input`, `kbd`, `list`, `list-description`, `list-navigation`, `list-row-button`, `loading-indicator`, `menu`, `message`, `number-field`, `number-stepper`, `popover`, `progress`, `radio-group`, `screen-header`, `scroll-area`, `section-header`, `segmented-control`, `select`, `settings-list`, `sheet`, `shimmer-text`, `side-panel`, `skeleton`, `stepper`, `switch`, `table`, `tabs`, `tag-input`, `textarea`, `timeline`, `toast`, `tooltip`, `well-card`
+`accordion`, `activity-tree`, `agent-request`, `alert`, `app-tile`, `badge`, `button`, `caption`, `card`, `checkbox`, `chip`, `choice-group`, `choice-tiles`, `code-diff`, `combobox`, `context-analytics`, `copy-line`, `dialog`, `empty-state`, `field`, `floating-bar`, `icon-button`, `input`, `kbd`, `list`, `list-description`, `list-navigation`, `list-row-button`, `loading-indicator`, `menu`, `message`, `number-field`, `number-stepper`, `popover`, `progress`, `radio-group`, `screen-header`, `scroll-area`, `section-header`, `segmented-control`, `select`, `settings-list`, `sheet`, `shimmer-text`, `side-panel`, `skeleton`, `stepper`, `switch`, `table`, `tabs`, `tag-input`, `textarea`, `timeline`, `toast`, `tooltip`, `well-card`
 
 ## 카드 분리 (2026-11-27)
 
@@ -28,6 +28,11 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - `app-tile`: 새로 만들었다. Fresnel 플레이그라운드 홈의 플러그인 타일이다. 메뉴 단추는 타일 단추 밖의 형제라 따로 포커스를 받는다.
 - `notice-card`(3차에서 `alert`로 대체): 새로 만들었다. Fresnel의 안전 모드 제안과 프로젝트 알림 카드다. 제목, 한 문장, 닫기, 동작 줄로 이뤄진다.
 - 지운 것: `CardCover`와 오버레이 부품, 히어로 타일(`CardHeadline`, `CardVisual`), `CardOrb`. Fresnel 제품 화면이 쓰지 않는다.
+
+## 검토 6차 (misc6)
+- `card-stat`을 active에서 뺐다(소유자 결정). 숫자 하나는 `Card`나 `WellCard` 본문에 둔다. 호출부(카탈로그 짝과 레시피, 문서 사이트 첫 화면, 스펙, 색 언어 예외)는 옮기거나 지웠다. active 개수는 병합 때 다시 센다.
+- `picker-trigger`: `indicator` prop을 지웠다. 왼쪽 `leading`과 오른쪽 `trailing`이 둘 다 아무 아이콘이나 받는 칸이고, 호출부가 `PickerTriggerChevron`(select, dropdown)을 직접 넣는다.
+- `font-options` 축 줄 간격 4px에서 12px, `stack-row` 칸을 줄보다 한 단계 작게(줄 32는 24, 36은 28, 40은 32), `well-card` 머리글 위와 바닥글 아래 여백을 절반으로 줄이고 글을 가운데 맞춤.
 
 ## 뺀 컴포넌트 (2026-11-27 검토)
 
@@ -156,7 +161,6 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - `choice-tiles`: `tone`을 모든 곳에서 지웠다. 제목은 굵게(semibold, text), 부제는 한 단계 작게(text-tertiary), 둘 사이 간격은 3px(lg는 4px)이다. 글자는 크기마다 한 단계씩 올렸다(제목/부제 xs 12/11, sm 13/11, md 15/12, lg 17/13).
 - `number-field`: 가로 안쪽 여백을 Input과 같게 했다(xs 10, sm 10, md 12, lg 14 + 값 칸 2px).
 - `sheet`: `placement="bottom"`의 손잡이 위쪽 여백을 줄였다(손잡이 8에서 6, 높이 5에서 4, 머리글 위 여백 14에서 8). 가운데 Dialog는 그대로다.
-- `card-stat`: 스파크라인(선과 면)을 얇은 알약 막대로 바꿨다. 막대는 중립(muted)이고 마지막 막대만 ink다. tone은 변화량(delta)에만 쓴다.
 
 ## 검토 4차 (prop 정리)
 

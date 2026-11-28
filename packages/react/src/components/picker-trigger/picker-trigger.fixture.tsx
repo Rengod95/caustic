@@ -1,11 +1,11 @@
 import { Calendar, MoveHorizontal, MoveVertical } from '../../icons/index.ts';
 import { defineFixture } from '../../lib/fixture.ts';
-import { PickerTrigger } from './picker-trigger.tsx';
+import { PickerTrigger, PickerTriggerChevron } from './picker-trigger.tsx';
 
 export default defineFixture({
   id: 'picker-trigger',
   render: props => (
-    <PickerTrigger aria-label="Theme" leading={<Calendar />} placeholder="Choose a theme" {...props}>
+    <PickerTrigger aria-label="Theme" leading={<Calendar />} trailing={<PickerTriggerChevron />} placeholder="Choose a theme" {...props}>
       {'children' in props ? (props.children as never) : (
         <>
           Oct 8 – Oct 14, 2026
@@ -16,12 +16,12 @@ export default defineFixture({
     </PickerTrigger>
   ),
   examples: {
-    // Was InspectorSelect: the soft (inspector) appearance in a 192px inspector column, the chevron-down indicator.
+    // Was InspectorSelect: the soft (inspector) appearance in a 192px inspector column, the chevron-down in the trailing slot.
     'inspector-select': () => (
       <div className="grid w-192 gap-8">
-        <PickerTrigger variant="soft" indicator="dropdown" aria-label="Horizontal constraint, Left and right" leading={<MoveHorizontal />}>Left & right</PickerTrigger>
-        <PickerTrigger variant="soft" indicator="dropdown" aria-label="Vertical constraint, Top" leading={<MoveVertical />}>Top</PickerTrigger>
-        <PickerTrigger variant="soft" indicator="dropdown" aria-label="Distribution, Packed">Packed</PickerTrigger>
+        <PickerTrigger variant="soft" trailing={<PickerTriggerChevron kind="dropdown" />} aria-label="Horizontal constraint, Left and right" leading={<MoveHorizontal />}>Left & right</PickerTrigger>
+        <PickerTrigger variant="soft" trailing={<PickerTriggerChevron kind="dropdown" />} aria-label="Vertical constraint, Top" leading={<MoveVertical />}>Top</PickerTrigger>
+        <PickerTrigger variant="soft" trailing={<PickerTriggerChevron kind="dropdown" />} aria-label="Distribution, Packed">Packed</PickerTrigger>
       </div>
     ),
   },

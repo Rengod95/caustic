@@ -21,7 +21,6 @@ import canvasRuler from './components/canvas-ruler/canvas-ruler.fixture.tsx';
 import canvasSelection from './components/canvas-selection/canvas-selection.fixture.tsx';
 import caption from './components/caption/caption.fixture.tsx';
 import card from './components/card/card.fixture.tsx';
-import cardStat from './components/card-stat/card-stat.fixture.tsx';
 import changeDetail from './components/change-detail/change-detail.fixture.tsx';
 import channelSlider from './components/channel-slider/channel-slider.fixture.tsx';
 import checkbox from './components/checkbox/checkbox.fixture.tsx';
@@ -130,7 +129,6 @@ export const fixtures: Record<string, Fixture> = {
   'canvas-selection': canvasSelection,
   'caption': caption,
   'card': card,
-  'card-stat': cardStat,
   'change-detail': changeDetail,
   'channel-slider': channelSlider,
   'checkbox': checkbox,

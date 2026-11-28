@@ -6,7 +6,7 @@ export default defineSpec({
   category: 'form',
   status: 'ready',
   purpose: 'Chooses one value from a short list (up to 7). The trigger is a field, as Input; the listbox opens in the Menu surface with the Menu item anatomy.',
-  description: 'The trigger is a PickerTrigger (chevrons-up-down indicator, placeholder in the tertiary text colour) that takes the field look: an outline field by default, or a soft well. The popup is the Menu surface with role="listbox" and role="option" items; the chosen option takes the fill.selected layer with a trailing check. More than 7 options: use Combobox. The listbox opens from the trigger side with a short fade and a small scale and shows all its options at once (no stagger); reduced motion switches to a short fade.',
+  description: 'The trigger is a PickerTrigger (trailing chevrons-up-down, placeholder in the tertiary text colour) that takes the field look: an outline field by default, or a soft well. The popup is the Menu surface with role="listbox" and role="option" items; the chosen option takes the fill.selected layer with a trailing check. More than 7 options: use Combobox. The listbox opens from the trigger side with a short fade and a small scale and shows all its options at once (no stagger); reduced motion switches to a short fade.',
   role: 'listbox',
   slots: [
     { name: 'root', el: 'div', role: 'listbox', description: 'The floating listbox surface (Radix Select Content in popper mode). Rendered only while open, or in place with inline. Its height is bounded by the available viewport height (max-height var(--radix-select-content-available-height)) and the options scroll inside it (overflow-y auto); inline is not bounded.' },

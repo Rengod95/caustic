@@ -1,9 +1,21 @@
-import { Badge, Card, CardBody, CardDescription, CardHeader, CardHeading, CardStat, CardTitle, SectionHeader } from '@caustic/react';
+import { Badge, Card, CardBody, CardDescription, CardHeader, CardHeading, CardTitle, SectionHeader } from '@caustic/react';
 import { componentGroups, componentIds, foundationPages, gatedCount, policies } from '../data.ts';
 import { hrefFor } from '../router.ts';
 import { Page, PageHeader, Section } from '../ui.tsx';
 
 const grid = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] gap-14';
+
+/** One headline number with its label. */
+function Stat({ label, value, unit }: { label: string; value: string; unit?: string }) {
+  return (
+    <Card>
+      <CardBody>
+        <span className="text-small text-text-secondary">{label}</span>
+        <span className="flex items-baseline gap-6 text-stat tabular-nums text-text">{value}{unit ? <small className="text-body font-medium text-text-tertiary">{unit}</small> : null}</span>
+      </CardBody>
+    </Card>
+  );
+}
 
 export function Home() {
   return (
@@ -15,10 +27,10 @@ export function Home() {
       />
 
       <div className={grid}>
-        <CardStat label="Components" value={String(componentIds.length)} />
-        <CardStat label="Gated" value={String(gatedCount)} unit={`of ${componentIds.length}`} />
-        <CardStat label="Principles" value={String(Object.keys(policies).length)} />
-        <CardStat label="Foundation pages" value={String(foundationPages.length)} />
+        <Stat label="Components" value={String(componentIds.length)} />
+        <Stat label="Gated" value={String(gatedCount)} unit={`of ${componentIds.length}`} />
+        <Stat label="Principles" value={String(Object.keys(policies).length)} />
+        <Stat label="Foundation pages" value={String(foundationPages.length)} />
       </div>
 
       <Section id="what" title="What it is" description="Three layers, each with one job.">

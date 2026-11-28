@@ -13,11 +13,9 @@ export interface PickerTriggerProps extends Omit<ComponentProps<'button'>, 'plac
   radius?: Radius2;
   /** Field height: xs 32 · sm 36 · md 40 (default) · lg 44. */
   size?: PickerTriggerSize;
-  /** select = chevrons-up-down, dropdown = chevron-down. */
-  indicator?: 'select' | 'dropdown';
-  /** Content before the value. */
+  /** Slot before the value: any icon or chip. The box is one text line high and centres its content. */
   leading?: ReactNode;
-  /** Quiet detail at the end, just before the indicator (a day count, a unit): tertiary, never truncated. */
+  /** Slot after the value: any icon, a quiet detail (a day count), or both. Callers pass the chevron themselves (PickerTriggerChevron). The box is one text line high and centres its content. */
   trailing?: ReactNode;
   /** Shown, in the placeholder color, when there are no children. */
   placeholder?: ReactNode;
@@ -28,13 +26,19 @@ export interface PickerTriggerProps extends Omit<ComponentProps<'button'>, 'plac
   asChild?: boolean;
 }
 
+/** The usual trailing icon: chevrons-up-down for a list choice (select), chevron-down for a dropdown panel (turns over while open). */
+export function PickerTriggerChevron({ kind = 'select' }: { kind?: 'select' | 'dropdown' }) {
+  return kind === 'dropdown'
+    ? <ChevronDown data-slot="picker-trigger-chevron" className="transition-[rotate] duration-snappy ease-snappy group-data-[state=open]:rotate-180" />
+    : <ChevronsUpDown data-slot="picker-trigger-chevron" />;
+}
+
 /**
  * The field-looking button that opens a picker. It carries no popup logic. variant="soft" is the inspector appearance
  * (the sunken 32px well of an inspector row; was InspectorSelect).
  */
-export function PickerTrigger({ variant, radius, size, indicator = 'select', leading, trailing, placeholder, open = false, invalid, disabled, asChild = false, id, className, children, type, ...props }: PickerTriggerProps) {
+export function PickerTrigger({ variant, radius, size, leading, trailing, placeholder, open = false, invalid, disabled, asChild = false, id, className, children, type, ...props }: PickerTriggerProps) {
   const Comp = asChild ? Slot : 'button';
-  const Indicator = indicator === 'dropdown' ? ChevronDown : ChevronsUpDown;
   const hasValue = children != null && children !== false && children !== '';
   return (
     <Comp
@@ -50,12 +54,11 @@ export function PickerTrigger({ variant, radius, size, indicator = 'select', lea
       className={cn(pickerTriggerVariants({ variant, size, radius }), className)}
       {...props}
     >
-      {leading != null && <span data-slot="picker-trigger-leading" aria-hidden="true" className="inline-flex shrink-0 items-center text-text-tertiary [&_svg]:size-icon-md">{leading}</span>}
+      {leading != null && <span data-slot="picker-trigger-leading" aria-hidden="true" className="inline-flex h-[1lh] shrink-0 items-center text-text-tertiary [&_svg]:size-icon-md">{leading}</span>}
       {hasValue
         ? <span data-slot="picker-trigger-value" className="min-w-0 flex-1 truncate">{children}</span>
         : <span data-slot="picker-trigger-placeholder" className="min-w-0 flex-1 truncate text-text-tertiary">{placeholder}</span>}
-      {trailing != null && <span data-slot="picker-trigger-trailing" className="shrink-0 text-small text-text-tertiary">{trailing}</span>}
-      <span data-slot="picker-trigger-indicator" aria-hidden="true" className={cn('inline-flex shrink-0 items-center text-text-tertiary [&_svg]:size-icon-sm', indicator === 'dropdown' && 'transition-[rotate] duration-snappy ease-snappy group-data-[state=open]:rotate-180')}><Indicator /></span>
+      {trailing != null && <span data-slot="picker-trigger-trailing" aria-hidden="true" className="inline-flex h-[1lh] shrink-0 items-center gap-8 text-small text-text-tertiary [&_svg]:size-icon-sm">{trailing}</span>}
     </Comp>
   );
 }

@@ -105,7 +105,7 @@ Field meanings:
 2. **Count the options.** Few short options visible at once → `choice.*`; many or long → `input.pick`.
 3. **Read every `consider.when`** (the also-consider list of `find`, or `show --depth full`). If one describes your case, switch. If none does, keep your first fit.
 4. **Prefer the specific over the generic.** A `PolicyFindings` list beats a `List` of hand-made rows for findings;
-   a `CardStat` beats a `Card` with a big number. A generic container is the fallback, not the start.
+   a `WellCard` with the figure in its panel beats a `Card` with a big number. A generic container is the fallback, not the start.
 5. **Prefer composition over assembly.** If a component already composes the pieces (a `Composer` with chips and a
    mode switch, a `PropertyStack` with its rows), use it rather than arranging the pieces yourself.
 6. **Agent things get agent components.** Anything the agent says, plans, asks or touches has its own role family

@@ -71,8 +71,22 @@ export const stackRowTitleVariants = cva('truncate font-normal text-text group-d
 // Tabular figures so values like "24 px" do not shift from row to row (owner 2026-10-28, C).
 export const stackRowMetaVariants = cva('shrink-0 text-caption tabular-nums text-text-tertiary group-data-[state=hidden]/stack-row:text-text-disabled');
 
-/** The field column: the field fills the row height, the same size and the same Input face as the fields it sits beside (round 5, owner 2026-11-28). */
-export const stackRowControlVariants = cva('inline-flex h-full items-center [&_[data-slot=input]]:h-full [&_[data-slot=number-field]]:h-full');
+/**
+ * The field column: the field is one step smaller than the row and sits in the middle of it (owner 2026-11-28: the field
+ * must be clearly smaller than the row). Row 32 (xs, sm) takes a 24 field, row 36 (md) a 28 field, row 40 (lg) a 32 field.
+ * It applies to every Input and NumberField in the column; pass them the field size whose type matches (xs, xs, xs, sm).
+ */
+export const stackRowControlVariants = cva('inline-flex items-center', {
+  variants: {
+    size: {
+      xs: '[&_[data-slot=input]]:h-control-sm [&_[data-slot=number-field]]:h-control-sm',
+      sm: '[&_[data-slot=input]]:h-control-sm [&_[data-slot=number-field]]:h-control-sm',
+      md: '[&_[data-slot=input]]:h-control-md [&_[data-slot=number-field]]:h-control-md',
+      lg: '[&_[data-slot=input]]:h-control-lg [&_[data-slot=number-field]]:h-control-lg',
+    },
+  },
+  defaultVariants: { size: 'md' },
+});
 
 // A hidden layer pins the actions (pinned: always visible), so it can be shown again. A touch screen has no hover, so on a
 // coarse pointer the actions are always shown (owner 2026-10-28, B).

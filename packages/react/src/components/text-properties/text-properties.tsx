@@ -8,7 +8,7 @@ import type { CommonProps } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContract } from '../../hooks/use-field-contract.ts';
 import { Button } from '../button/button.tsx';
-import { PickerTrigger } from '../picker-trigger/picker-trigger.tsx';
+import { PickerTrigger, PickerTriggerChevron } from '../picker-trigger/picker-trigger.tsx';
 import { NumberField, type NumberFieldDraft } from '../number-field/number-field.tsx';
 import { Select, SelectOption } from '../select/select.tsx';
 import { SegmentedControl, SegmentedControlItem } from '../segmented-control/segmented-control.tsx';
@@ -183,7 +183,7 @@ export function TextProperties({
           </Select>
         ) : (
           <PickerTrigger
-            variant="soft" indicator="dropdown" data-slot="text-properties-weight" aria-label={labels.weight} disabled={isDisabled('weight')} data-mixed={weightMixed || undefined}
+            variant="soft" trailing={<PickerTriggerChevron kind="dropdown" />} data-slot="text-properties-weight" aria-label={labels.weight} disabled={isDisabled('weight')} data-mixed={weightMixed || undefined}
             onClick={() => { if (!isReserved('weight')) onWeightClick?.(); }}
             {...contract.attrs('weight')}
             {...(isReserved('weight') ? busy : {})}

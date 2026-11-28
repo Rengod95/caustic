@@ -88,7 +88,7 @@ batch runs the gate; the lead runs typecheck, `tokens:check`, `catalog`, and the
 |---|---|
 | overlays | popover, menu, select, combobox, date-picker, color-picker, picker-trigger, tooltip, dialog, sheet, toast, calendar (month picker), image-fill (crop popover), hover-card users |
 | disclosure + indicators | accordion, thinking, tool-call, agent-request, expression-editor, layer-tree, list-navigation, activity-tree, segmented-control, tabs, toggle-group, radio-group, switch, stepper, progress, slider |
-| controls | button, icon-button, button-group, chip, checkbox, choice-group, card, card-stat, theme-gallery, input, textarea, number-field, tag-input, otp-input, pagination, breadcrumb, composer, kbd |
+| controls | button, icon-button, button-group, chip, checkbox, choice-group, card, theme-gallery, input, textarea, number-field, tag-input, otp-input, pagination, breadcrumb, composer, kbd |
 | agent + canvas + lists | message, suggestions, plan, timeline, agent-cursor, agent-work-area, canvas-*, frame-label, floating-bar, zoom-control, list, reading-order, stack-row, file-upload, grid-tracks, skeleton, empty-state, alert |
 | everything else | the remaining folders: replace numeric durations, fix transition lists, adopt `transition-control`/`press` where they press |
 

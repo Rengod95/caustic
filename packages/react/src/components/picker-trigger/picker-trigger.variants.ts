@@ -14,7 +14,7 @@ export type PickerTriggerSize = Exclude<Size2, 'xl'>;
  * inspector row, no edge; ghost has no face or edge until hover; bare has neither (a wrapper brings the look).
  */
 export const pickerTriggerVariants = cva([
-  // group: the indicator turns on data-state=open (dropdown indicator).
+  // group: the dropdown chevron turns on data-state=open.
   'group flex w-full min-w-0 cursor-pointer items-center gap-8 rounded-md text-left text-text outline-none press transition-control',
   // Invalid is the danger edge; invalid + focus (or open) keeps it and adds the outer focus ring. It is for an enabled trigger.
   'data-[invalid]:not-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)] data-[invalid]:data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]',
@@ -39,7 +39,7 @@ export const pickerTriggerVariants = cva([
       variant: 'soft',
       className: [
         'gap-6 font-normal shadow-none hover:bg-fill-hover focus-visible:shadow-focus data-[state=open]:shadow-focus disabled:shadow-none',
-        '[&_[data-slot=picker-trigger-leading]]:text-text [&_[data-slot=picker-trigger-indicator]]:ml-2 [&_[data-slot=picker-trigger-indicator]]:text-text',
+        '[&_[data-slot=picker-trigger-leading]]:text-text [&_[data-slot=picker-trigger-trailing]]:ml-2 [&_[data-slot=picker-trigger-chevron]]:text-text',
         '[&_[data-slot=picker-trigger-leading]_svg]:size-icon-sm',
       ],
     },

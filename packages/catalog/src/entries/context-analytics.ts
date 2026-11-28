@@ -7,9 +7,8 @@ export default defineEntry({
   alsoFits: ['agent.plan'],
   placement: ['end', 'overlay', 'page', 'card'],
   keywords: ['token usage', 'context window', 'token budget', 'usage chart', 'quota', 'context breakdown'],
-  pairs: ['composer', 'popover', 'card', 'card-stat'],
+  pairs: ['composer', 'popover', 'card'],
   consider: [
-    { id: 'card-stat', when: 'one usage number with a trend is enough' },
     { id: 'progress', when: 'a single bar of how full the window is will do' },
   ],
   guidance: [

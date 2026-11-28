@@ -15,7 +15,7 @@ export default defineSpec({
     { name: 'label', el: 'span', parent: 'root', description: 'Flex row, 6px gap, items on the baseline, truncates (min-width 0, nowrap): the title and the meta.' },
     { name: 'title', el: 'span', parent: 'label', description: 'Name, 12px, primary ("Linear", "Drop shadow"). Mono 11.5px for token and hex names.' },
     { name: 'meta', el: 'span', parent: 'label', required: false, description: 'Detail, 11.5px, tertiary, tabular figures so values line up from row to row ("2 stops", "token", "hidden", "24 px").' },
-    { name: 'control', el: 'any', parent: 'root', required: false, description: 'Compact NumberField with variant outline (the Input face; 64 · 68 · 72px at the xs, sm and md field size, unit %, aria-label "Opacity"). The slot stretches the field to the row height (32, 32, 36, 40) so it matches the row field size: xs and sm rows use field size xs, md sm, lg md. Effects rows leave the column empty.' },
+    { name: 'control', el: 'any', parent: 'root', required: false, description: 'Compact NumberField with variant outline (the Input face; 64 · 68 · 72px at the xs, sm and md field size, unit %, aria-label "Opacity"). The slot sets every field in it one step below the row and centres it vertically: row 32 (xs, sm) gives a 24 field, row 36 (md) a 28 field, row 40 (lg) a 32 field; the field is always smaller than the row. Use field size xs for the xs, sm and md rows and sm for the lg row. Effects rows leave the column empty.' },
     { name: 'actions', el: 'span', parent: 'root', description: 'Flex row of xs IconButtons: visibility (eye / eye-off) and remove (minus). Hidden (opacity 0) until the row is hovered or has focus inside, with a quick fade; always shown with actions="always", always while the layer is hidden, and always on a coarse (touch) pointer, which has no hover.' },
     { name: 'move-up', el: 'any', parent: 'actions', required: false, description: 'IconButton xs (chevron-up), only with onMoveUp, before the visibility action. aria-disabled (disabled colour) on the first row.' },
     { name: 'move-down', el: 'any', parent: 'actions', required: false, description: 'IconButton xs (chevron-down), only with onMoveDown, after move-up. aria-disabled (disabled colour) on the last row.' },
@@ -57,7 +57,7 @@ export default defineSpec({
     leading: { type: 'ReactNode', description: 'lead swatch: a ColorWell sm. lead icon: the icon drawn inside the tile.' },
     title: { type: 'ReactNode', required: true, description: 'Row name.' },
     meta: { type: 'ReactNode', description: 'Quiet detail after the title.' },
-    control: { type: 'ReactNode', description: 'Compact field in the third column: an Input or NumberField with variant outline, field size xs for xs and sm rows, sm for md, md for lg. The column stretches it to the row height.' },
+    control: { type: 'ReactNode', description: 'Compact field in the third column: an Input or NumberField with variant outline, field size xs for the xs, sm and md rows, sm for the lg row. The column sets its height one step below the row (24, 24, 28, 32) and centres it.' },
     hidden: { type: 'boolean', default: false, description: 'The layer is hidden: name, detail and icon take disabled.text, the paint swatch steps back to 64 %, and the visibility action shows eye-off ("Show").' },
   },
   events: {
