@@ -1,7 +1,7 @@
 // A small allowlist of HTML attributes (React spelling) by tag, for props that pass through to a component's root
 // element. Not a full DOM typing: global attributes plus the common ones of the elements Caustic roots render.
 
-export const ALWAYS_ALLOWED = new Set(['key', 'ref', 'className', 'style', 'children', 'id']);
+export const ALWAYS_ALLOWED: Set<string> = new Set(['key', 'ref', 'className', 'style', 'children', 'id']);
 
 const GLOBAL = [
   'title', 'role', 'tabIndex', 'hidden', 'dir', 'lang', 'translate', 'draggable', 'spellCheck', 'contentEditable', 'inert',
@@ -45,5 +45,5 @@ export function htmlAttributes(el: string | undefined): Set<string> {
   return tag ? new Set([...GLOBAL, ...tag]) : UNION;
 }
 
-export const isPassThrough = (name: string) =>
+export const isPassThrough = (name: string): boolean =>
   ALWAYS_ALLOWED.has(name) || name.startsWith('data-') || name.startsWith('aria-') || /^on[A-Z]/.test(name);

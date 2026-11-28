@@ -245,7 +245,25 @@ function docs(p: Parsed, asJson: boolean) {
   else process.stdout.write(text);
 }
 
-export function showData(c: CatalogComponent, depth: Depth) {
+/** The brief fields that every depth of showData returns; the api and full depths add to them. */
+type ComponentBrief = {
+  id: string;
+  name: string;
+  category: string;
+  intent: string;
+  roles: ("action.primary" | "action.secondary" | "action.icon" | "action.group" | "choice.single" | "choice.multi" | "choice.toggle" | "input.text" | "input.number" | "input.pick" | "input.date" | "input.color" | "input.file" | "display.status" | "display.identity" | "display.metric" | "display.data" | "display.code" | "display.token" | "display.change" | "feedback.inline" | "feedback.transient" | "feedback.progress" | "feedback.empty" | "feedback.findings" | "navigation.global" | "navigation.local" | "navigation.steps" | "overlay.modal" | "overlay.anchored" | "overlay.hint" | "layout.container" | "layout.structure" | "layout.form" | "collection.list" | "collection.tree" | "property.editor" | "property.panel" | "agent.conversation" | "agent.plan" | "agent.request" | "agent.suggestion" | "agent.presence" | "canvas.surface" | "canvas.annotation" | "canvas.control")[];
+  alsoFits: ("action.primary" | "action.secondary" | "action.icon" | "action.group" | "choice.single" | "choice.multi" | "choice.toggle" | "input.text" | "input.number" | "input.pick" | "input.date" | "input.color" | "input.file" | "display.status" | "display.identity" | "display.metric" | "display.data" | "display.code" | "display.token" | "display.change" | "feedback.inline" | "feedback.transient" | "feedback.progress" | "feedback.empty" | "feedback.findings" | "navigation.global" | "navigation.local" | "navigation.steps" | "overlay.modal" | "overlay.anchored" | "overlay.hint" | "layout.container" | "layout.structure" | "layout.form" | "collection.list" | "collection.tree" | "property.editor" | "property.panel" | "agent.conversation" | "agent.plan" | "agent.request" | "agent.suggestion" | "agent.presence" | "canvas.surface" | "canvas.annotation" | "canvas.control")[];
+  placement: ("titlebar" | "start" | "stage" | "end" | "overlay" | "canvas" | "toolbar" | "inspector" | "transcript" | "form" | "card" | "page" | "inline")[];
+  import: string;
+  parts: {
+      parent?: string;
+      name: string;
+      slot: string;
+      el: string;
+  }[];
+};
+
+export function showData(c: CatalogComponent, depth: Depth): ComponentBrief {
   const brief = { id: c.id, name: c.name, category: c.category, intent: c.intent, roles: c.roles, alsoFits: c.alsoFits, placement: c.placement, import: c.import, parts: c.parts.map(p => ({ name: p.name, slot: p.slot, el: p.el, ...(p.parent ? { parent: p.parent } : {}) })) };
   if (depth === 'brief') return brief;
   const api = { ...brief, exports: c.exports, exportProps: c.exportProps, props: Object.fromEntries(Object.entries(c.props).map(([k, v]) => [k, { type: v.type, ...(v.default !== undefined ? { default: v.default } : {}), required: v.required, ...(v.values ? { values: v.values } : {}), ...(v.deprecated ? { deprecated: true } : {}) }])), variants: Object.fromEntries(Object.entries(c.variants).map(([k, v]) => [k, { values: v.values, default: v.default, owner: v.owner }])), ...(c.sizes ? { sizes: c.sizes } : {}), events: c.events, a11y: { labelRequired: c.a11y.labelRequired }, flags: c.flags };

@@ -23,7 +23,7 @@ export const MCP_SDK_VERSION = '1.32.2';
 const MCP_ARGS = ['-y', '-p', '@caustic/cli', '-p', `@modelcontextprotocol/sdk@${MCP_SDK_VERSION}`, 'caustic', 'mcp'];
 /** How the block names a command. The bin may not be on PATH (CLI-only use through npx, or pnpm without exec), and a bare `npx caustic` would fetch another package, so the package is named. */
 const run = (command: string): string => `npx @caustic/cli ${command}`;
-export const MCP_RUN = `npx ${MCP_ARGS.join(' ')}`;
+export const MCP_RUN: string = `npx ${MCP_ARGS.join(' ')}`;
 /** The `caustic mcp` stdio server as an MCP config entry. */
 const MCP_SERVER: { command: string; args: string[] } = { command: 'npx', args: MCP_ARGS };
 /** Where a client reads its MCP servers. AGENTS.md has no standard MCP config, so `agents` gets none. */

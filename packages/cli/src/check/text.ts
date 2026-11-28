@@ -32,7 +32,7 @@ export function closest(word: string, names: Iterable<string>, n = 1): string[] 
     .map(x => x.name);
 }
 
-export const oneLine = (s: string, max = 100) => {
+export const oneLine = (s: string, max = 100): string => {
   const t = s.replace(/\s+/g, ' ').trim();
   return t.length > max ? t.slice(0, max - 1) + '…' : t;
 };

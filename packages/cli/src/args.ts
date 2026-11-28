@@ -31,7 +31,7 @@ export function parseArgs(argv: string[], bools: readonly string[], values: read
   return { positionals, flags };
 }
 
-export const str = (v: string | true | undefined) => (typeof v === 'string' ? v : undefined);
+export const str = (v: string | true | undefined): string | undefined => (typeof v === 'string' ? v : undefined);
 
 function distance(a: string, b: string): number {
   const prev = Array.from({ length: b.length + 1 }, (_, j) => j);

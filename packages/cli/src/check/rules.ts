@@ -22,6 +22,6 @@ export const rules: Rule[] = [
   { id: 'compose-reinvented', severity: 'warning', description: 'Raw HTML that a Caustic component covers, in a file that already uses Caustic.' },
 ];
 
-export const ruleIds = rules.map(r => r.id);
-export const ruleById = new Map(rules.map(r => [r.id, r]));
+export const ruleIds: RuleId[] = rules.map(r => r.id);
+export const ruleById: Map<RuleId, Rule> = new Map(rules.map(r => [r.id, r]));
 export const docsFor = (id: string) => `skills/caustic/reference/check.md#${id}`;
